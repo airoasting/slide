@@ -66,23 +66,23 @@
         --f-mono: "IBM Plex Mono", monospace;
 
         /* ── Type Scale ───────────────────────────────────────────────────── */
-        /* Dark Magazine's defining trait: TYPE IS MASSIVE. Display is 13vw —
+        /* Dark Magazine's defining trait: TYPE IS MASSIVE. Display is 13cqw —
            on a 1440px screen that is ~187px. Words become graphic elements. */
-        --sz-display: 13vw; /* the whole point — nearly abstract at full size */
-        --sz-h1: 7.5vw; /* chapter title — still enormous                */
-        --sz-h2: 4.5vw; /* slide headline                                */
-        --sz-h3: 2.8vw; /* sub-headline                                  */
-        --sz-lead: 1.6vw; /* lead paragraph                                */
-        --sz-body: 1.2vw; /* body text                                     */
-        --sz-caption: 0.9vw; /* captions, footnotes                           */
-        --sz-label: 0.72vw; /* chrome labels, slide numbers, metadata        */
+        --sz-display: 13cqw; /* the whole point — nearly abstract at full size */
+        --sz-h1: 7.5cqw; /* chapter title — still enormous                */
+        --sz-h2: 4.5cqw; /* slide headline                                */
+        --sz-h3: 2.8cqw; /* sub-headline                                  */
+        --sz-lead: 1.6cqw; /* lead paragraph                                */
+        --sz-body: 1.2cqw; /* body text                                     */
+        --sz-caption: 0.9cqw; /* captions, footnotes                           */
+        --sz-label: 0.72cqw; /* chrome labels, slide numbers, metadata        */
 
         /* ── Spacing ─────────────────────────────────────────────────────── */
-        --pad-x: 5.5vw; /* tighter than skeleton — type fills the space  */
-        --pad-y: 5.5vh;
-        --gap-lg: 3.5vh;
-        --gap-md: 2vh;
-        --gap-sm: 1vh;
+        --pad-x: 5.5cqw; /* tighter than skeleton — type fills the space  */
+        --pad-y: 5.5cqh;
+        --gap-lg: 3.5cqh;
+        --gap-md: 2cqh;
+        --gap-sm: 1cqh;
 
         /* ── Motion ──────────────────────────────────────────────────────── */
         --ease-slide: cubic-bezier(0.77, 0, 0.175, 1);
@@ -118,17 +118,17 @@
       /* Deck container — all slides sit side by side */
       #deck {
         display: flex;
-        height: 100vh;
-        /* Width = N * 100vw, set dynamically by JS */
+        height: 100cqh;
+        /* Width = N * 100cqw, set dynamically by JS */
         transition: transform var(--dur-slide) var(--ease-slide);
         will-change: transform;
       }
 
       /* Slide base — each slide is one full viewport */
       .slide {
-        flex: 0 0 100vw;
-        width: 100vw;
-        height: 100vh;
+        flex: 0 0 100cqw;
+        width: 100cqw;
+        height: 100cqh;
         position: relative;
         padding: var(--pad-y) var(--pad-x);
         display: grid;
@@ -302,7 +302,7 @@
    ║                                                                      ║
    ║  Use only these classes for text. Never set font-family, font-size,  ║
    ║  or color inline. Exception: overriding size via                     ║
-   ║  style="--sz-h2: 2.5vw" is OK — it stays within the token system.   ║
+   ║  style="--sz-h2: 2.5cqw" is OK — it stays within the token system.   ║
    ╚══════════════════════════════════════════════════════════════════════╝ */
 
       /* Base typographic classes — all font families read from tokens */
@@ -537,20 +537,20 @@
       /* Always explicit height in vh to prevent overflow on different screens */
       .split-image img {
         width: 100%;
-        height: 55vh;
+        height: 55cqh;
         object-fit: cover;
         display: block;
       }
       .split-art {
         width: 100%;
-        height: 55vh;
+        height: 55cqh;
         display: block;
       }
       /* Placeholder shown when no real image is wired up. Same footprint
          as a real <img> so the surrounding layout stays unchanged. */
       .img-placeholder {
         width: 100%;
-        height: 55vh;
+        height: 55cqh;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -590,7 +590,7 @@
       /* The big number — orange on dark slides */
       .stat-value {
         font-family: var(--f-display);
-        font-size: 5.5vw;
+        font-size: 5.5cqw;
         font-weight: 900;
         line-height: 1;
         color: var(--c-accent);
@@ -618,7 +618,7 @@
       }
       .quote-mark {
         font-family: var(--f-display);
-        font-size: 10vw;
+        font-size: 10cqw;
         line-height: 0.6;
         color: var(--c-accent);
         margin-bottom: var(--gap-md);
@@ -626,7 +626,7 @@
       }
       .quote-text {
         font-family: var(--f-display);
-        font-size: 3.8vw;
+        font-size: 3.8cqw;
         font-weight: 700;
         line-height: 1.15;
         letter-spacing: -0.02em;
@@ -636,7 +636,7 @@
       .quote-attr {
         display: flex;
         flex-direction: column;
-        gap: 0.4vh;
+        gap: 0.4cqh;
       }
 
       /* ── 7. LIST ──────────────────────────────────────────────────────── */
@@ -785,7 +785,7 @@
         font-size: var(--sz-caption);
         letter-spacing: 0.04em;
         opacity: 0.5;
-        margin-top: 0.8vh;
+        margin-top: 0.8cqh;
       }
 
       /* ── Dark Magazine-specific: slide number ─────────────────────────────── */
@@ -793,7 +793,7 @@
          Inspired by SPACE10 deck: "01" in small mono, top-left, low opacity. */
       .broadside-num {
         font-family: var(--f-mono);
-        font-size: 1.1vw;
+        font-size: 1.1cqw;
         font-weight: 500;
         letter-spacing: 0.1em;
         color: rgba(17, 17, 17, 0.45); /* dark ink on orange */
@@ -844,7 +844,7 @@
       }
       .fadelist-item {
         font-family: var(--f-display);
-        font-size: 7.5vw;
+        font-size: 7.5cqw;
         font-weight: 900;
         letter-spacing: -0.03em;
         color: #111111;
@@ -858,7 +858,7 @@
       }
       .fadelist-title {
         font-family: var(--f-display);
-        font-size: 10.5vw;
+        font-size: 10.5cqw;
         font-weight: 900;
         line-height: 0.9;
         letter-spacing: -0.04em;
@@ -923,10 +923,10 @@
         min-height: 0;
       }
       .bar-track {
-        height: 30vh;
+        height: 30cqh;
         display: flex;
         align-items: flex-end;
-        gap: 4vw;
+        gap: 4cqw;
       }
       .bar-col {
         flex: 1;
@@ -934,7 +934,7 @@
         flex-direction: column;
         align-items: flex-start;
         justify-content: flex-end;
-        gap: 1vh;
+        gap: 1cqh;
         height: 100%;
       }
       .bar-fill {
@@ -971,8 +971,8 @@
       }
       .bar-x-row {
         display: flex;
-        gap: 4vw;
-        margin-top: 0.8vh;
+        gap: 4cqw;
+        margin-top: 0.8cqh;
       }
       .bar-x-row .bar-x-label {
         flex: 1;
@@ -1055,7 +1055,7 @@
       }
       .flow-num {
         font-family: var(--f-display);
-        font-size: 5vw;
+        font-size: 5cqw;
         font-weight: 900;
         line-height: 1;
         color: var(--c-accent);
@@ -1089,7 +1089,7 @@
         align-items: flex-start;
         padding-top: 1.2em;
         padding-right: calc(var(--pad-x) * 0.35);
-        font-size: 2.2vw;
+        font-size: 2.2cqw;
         color: var(--c-accent);
         font-weight: 300;
         flex-shrink: 0;
@@ -1118,8 +1118,8 @@
         initial-value: 0deg;
       }
       .pie-donut {
-        width: min(28vw, 44vh);
-        height: min(28vw, 44vh);
+        width: min(28cqw, 44cqh);
+        height: min(28cqw, 44cqh);
         border-radius: 50%;
         position: relative;
         flex-shrink: 0;
@@ -1231,7 +1231,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 1.5vh 2.5vw;
+        padding: 1.5cqh 2.5cqw;
         border-left: 4px solid var(--c-accent);
         transition: width 0.3s;
       }
@@ -1301,7 +1301,7 @@
         letter-spacing: 0.1em;
         color: var(--c-fg-3);
         text-align: right;
-        padding: 0 1.5vw 3.5vh 0;
+        padding: 0 1.5cqw 3.5cqh 0;
         line-height: 1.4;
       }
       .vt-spine {
@@ -1318,13 +1318,13 @@
         background: var(--c-accent);
       }
       .vt-content {
-        padding: 0 0 3.5vh 1.5vw;
+        padding: 0 0 3.5cqh 1.5cqw;
       }
       .vt-title {
         font-family: var(--f-heading);
         font-size: var(--sz-h3);
         font-weight: 900;
-        margin-bottom: 0.6vh;
+        margin-bottom: 0.6cqh;
         line-height: 1.1;
         text-transform: lowercase;
       }
@@ -1361,7 +1361,7 @@
       }
       .cycle-num {
         font-family: var(--f-display);
-        font-size: 4vw;
+        font-size: 4cqw;
         font-weight: 900;
         color: var(--c-accent);
         line-height: 1;
@@ -1384,15 +1384,33 @@
       }
       .cycle-arrow {
         color: var(--c-fg-3);
-        font-size: 2.2vw;
+        font-size: 2.2cqw;
         display: flex;
         align-items: center;
         justify-content: center;
       }
     </style>
-  </head>
+  <style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
+</head>
 
   <body>
+<div class="sl-frame">
     <div id="deck">
       <!-- ══════════════════════════════════════════════════════════════════
      LAYOUT 1 · COVER  (Dark Magazine: orange)
@@ -1474,7 +1492,7 @@
             class="rule"
             data-anim="reveal-right"
             data-delay="1"
-            style="margin: 1.8vh 0"
+            style="margin: 1.8cqh 0"
           ></div>
           <!-- The .accent class makes this orange — the punchline -->
           <h2
@@ -1505,7 +1523,7 @@
               class="rule"
               data-anim="reveal-right"
               data-delay="1"
-              style="margin: 1.5vh 0"
+              style="margin: 1.5cqh 0"
             ></div>
             <h2 class="h2" data-anim="fade-up" data-delay="2">
               이미지가 글을 받쳐 주는 자리
@@ -1729,7 +1747,7 @@
               class="bullet-list"
               data-anim="fade-up"
               data-delay="3"
-              style="--sz-lead: 1.2vw"
+              style="--sz-lead: 1.2cqw"
             >
               <li>워터폴 기획과 분기 로드맵을 따릅니다</li>
               <li>사용자 테스트는 처음이 아닌 마지막에 진행합니다</li>
@@ -1760,7 +1778,7 @@
               class="bullet-list"
               data-anim="fade-up"
               data-delay="3"
-              style="--sz-lead: 1.2vw"
+              style="--sz-lead: 1.2cqw"
             >
               <li>주간 사용자 세션과 지속적 디스커버리가 일상이 됩니다</li>
               <li>지표는 분기가 아닌 매일 확인합니다</li>
@@ -1791,19 +1809,19 @@
             <div class="bar-track">
               <div class="bar-col">
                 <span class="bar-val">$1.2M</span>
-                <div class="bar-fill" style="--bar-h: 12vh"></div>
+                <div class="bar-fill" style="--bar-h: 12cqh"></div>
               </div>
               <div class="bar-col">
                 <span class="bar-val">$1.7M</span>
-                <div class="bar-fill" style="--bar-h: 17vh"></div>
+                <div class="bar-fill" style="--bar-h: 17cqh"></div>
               </div>
               <div class="bar-col">
                 <span class="bar-val">$2.1M</span>
-                <div class="bar-fill" style="--bar-h: 21vh"></div>
+                <div class="bar-fill" style="--bar-h: 21cqh"></div>
               </div>
               <div class="bar-col">
                 <span class="bar-val hi">$2.8M</span>
-                <div class="bar-fill accent" style="--bar-h: 28vh"></div>
+                <div class="bar-fill accent" style="--bar-h: 28cqh"></div>
               </div>
             </div>
             <div class="chart-baseline"></div>
@@ -2152,7 +2170,7 @@
         let isAnimating = false;
 
         // Size the deck to fit all slides side by side
-        deck.style.width = "calc(" + total + " * 100vw)";
+        deck.style.width = "calc(" + total + " * 100cqw)";
 
         // Build navigation dots dynamically from slide count
         slides.forEach(function (_, i) {
@@ -2192,7 +2210,7 @@
           });
 
           slide.classList.add("is-active");
-          deck.style.transform = "translateX(calc(-" + current + " * 100vw))";
+          deck.style.transform = "translateX(calc(-" + current + " * 100cqw))";
 
           // Update dots
           dotsNav.querySelectorAll(".nav-dot").forEach(function (d, i) {
@@ -2264,5 +2282,57 @@
         goTo(0);
       })();
     </script>
-  </body>
+  </div>
+<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
+<div class="sl-fs" role="toolbar" aria-label="화면 조작">
+  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
+  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .sl-fs-btn:focus { outline: none; }
+  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  @media print { .sl-fs { display: none !important; } }
+</style>
+<script>
+(function () {
+  var bar = document.querySelector('.sl-fs');
+  var btn = bar.querySelector('.sl-fs-btn');
+  var timer = null;
+  function show() {
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  function toggle() {
+    var d = document;
+    if (d.fullscreenElement || d.webkitFullscreenElement) {
+      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    } else {
+      var el = d.documentElement;
+      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    }
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  document.addEventListener('mousemove', show, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  });
+})();
+</script>
+</body>
 </html>

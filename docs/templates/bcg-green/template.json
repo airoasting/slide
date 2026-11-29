@@ -1,6 +1,12 @@
 {
   "slug": "bcg-green",
   "name": "AI ROASTING 그린",
+  "aliases": [
+    "BCG",
+    "BCG 그린",
+    "보스턴컨설팅그룹",
+    "Boston Consulting Group"
+  ],
   "tagline": "시그니처 다크 그린과 절제된 그리드. 사고의 깊이를 강조하는 프로페셔널형",
   "mood": [
     "지적인",

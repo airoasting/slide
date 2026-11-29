@@ -32,14 +32,14 @@
         }
 
         .presentation {
-            width: 100vw;
-            height: 100vh;
+            width: 100cqw;
+            height: 100cqh;
             position: relative;
         }
 
         .slide {
-            width: 100vw;
-            height: 100vh;
+            width: 100cqw;
+            height: 100cqh;
             position: absolute;
             top: 0;
             left: 0;
@@ -48,7 +48,7 @@
             transition: opacity 0.6s ease, visibility 0.6s ease;
             display: flex;
             flex-direction: column;
-            padding: 4vh 4vw;
+            padding: 4cqh 4cqw;
             background: var(--bg-primary);
             overflow: hidden;
         }
@@ -63,8 +63,8 @@
             position: absolute;
             top: 0;
             right: 0;
-            width: 45vw;
-            height: 45vh;
+            width: 45cqw;
+            height: 45cqh;
             pointer-events: none;
             z-index: 0;
         }
@@ -86,7 +86,7 @@
         /* Navigation */
         .nav-dots {
             position: fixed;
-            right: 2vw;
+            right: 2cqw;
             top: 50%;
             transform: translateY(-50%);
             display: flex;
@@ -111,8 +111,8 @@
 
         .slide-counter {
             position: fixed;
-            bottom: 3vh;
-            right: 3vw;
+            bottom: 3cqh;
+            right: 3cqw;
             font-family: 'Inter', sans-serif;
             font-size: 0.75rem;
             color: var(--accent);
@@ -122,8 +122,8 @@
 
         .nav-arrows {
             position: fixed;
-            bottom: 3vh;
-            left: 3vw;
+            bottom: 3cqh;
+            left: 3cqw;
             display: flex;
             gap: 16px;
             z-index: 100;
@@ -156,20 +156,20 @@
         }
 
         h1 {
-            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-size: clamp(2.5rem, 5cqw, 4.5rem);
         }
 
         h2 {
-            font-size: clamp(1.8rem, 3.5vw, 3rem);
+            font-size: clamp(1.8rem, 3.5cqw, 3rem);
         }
 
         h3 {
-            font-size: clamp(1.2rem, 2vw, 1.6rem);
+            font-size: clamp(1.2rem, 2cqw, 1.6rem);
         }
 
         p, li {
             font-family: 'Inter', sans-serif;
-            font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+            font-size: clamp(0.9rem, 1.2cqw, 1.1rem);
             line-height: 1.6;
             color: var(--text-secondary);
         }
@@ -191,23 +191,23 @@
         .slide-title .content {
             position: relative;
             z-index: 1;
-            max-width: 65vw;
+            max-width: 65cqw;
         }
 
         .slide-title .label {
-            margin-bottom: 3vh;
+            margin-bottom: 3cqh;
         }
 
         .slide-title h1 {
-            font-size: clamp(3rem, 6vw, 5.5rem);
-            margin-bottom: 2vh;
+            font-size: clamp(3rem, 6cqw, 5.5rem);
+            margin-bottom: 2cqh;
         }
 
         .slide-title .subtitle {
             font-family: 'Inter', sans-serif;
-            font-size: clamp(1rem, 1.5vw, 1.3rem);
+            font-size: clamp(1rem, 1.5cqw, 1.3rem);
             color: var(--text-secondary);
-            max-width: 40vw;
+            max-width: 40cqw;
         }
 
         /* All geo-decoration instances are decorative overlays, not flex
@@ -223,10 +223,10 @@
         }
 
         .slide-title .geo-decoration {
-            right: 5vw;
-            bottom: 10vh;
-            width: 30vw;
-            height: 30vw;
+            right: 5cqw;
+            bottom: 10cqh;
+            width: 30cqw;
+            height: 30cqw;
             opacity: 0.4;
         }
 
@@ -245,7 +245,7 @@
         .slide-agenda .content {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 6vw;
+            gap: 6cqw;
             align-items: center;
             height: 100%;
             position: relative;
@@ -253,11 +253,11 @@
         }
 
         .slide-agenda .left-col h2 {
-            margin-bottom: 3vh;
+            margin-bottom: 3cqh;
         }
 
         .slide-agenda .left-col p {
-            max-width: 30vw;
+            max-width: 30cqw;
         }
 
         .slide-agenda .agenda-list {
@@ -265,18 +265,18 @@
         }
 
         .slide-agenda .agenda-list li {
-            padding: 2vh 0;
+            padding: 2cqh 0;
             border-bottom: 1px solid var(--line);
             display: flex;
             align-items: baseline;
-            gap: 2vw;
+            gap: 2cqw;
         }
 
         .slide-agenda .agenda-number {
             font-family: 'Playfair Display', 'Pretendard Variable', 'Pretendard', serif;
             font-size: 1.5rem;
             color: var(--accent);
-            min-width: 3vw;
+            min-width: 3cqw;
         }
 
         /* Slide 3: Statement */
@@ -287,7 +287,7 @@
         }
 
         .slide-statement .content {
-            max-width: 60vw;
+            max-width: 60cqw;
             position: relative;
             z-index: 1;
             display: flex;
@@ -304,11 +304,11 @@
             color: var(--line);
             opacity: 0.5;
             display: block;
-            margin-bottom: 2vh;
+            margin-bottom: 2cqh;
         }
 
         .slide-statement h2 {
-            margin-bottom: 3vh;
+            margin-bottom: 3cqh;
         }
 
         .slide-statement .attribution {
@@ -322,7 +322,7 @@
         .slide-barchart .content {
             display: grid;
             grid-template-columns: 1fr 1.5fr;
-            gap: 5vw;
+            gap: 5cqw;
             align-items: center;
             height: 100%;
             position: relative;
@@ -330,12 +330,12 @@
         }
 
         .slide-barchart .left-col h2 {
-            margin-bottom: 2vh;
+            margin-bottom: 2cqh;
         }
 
         .slide-barchart .chart-container {
             position: relative;
-            height: 55vh;
+            height: 55cqh;
             width: 100%;
         }
 
@@ -343,7 +343,7 @@
         .slide-twocol .content {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 5vw;
+            gap: 5cqw;
             align-items: center;
             height: 100%;
             position: relative;
@@ -352,7 +352,7 @@
 
         .slide-twocol .figure {
             width: 100%;
-            height: 60vh;
+            height: 60cqh;
             background: var(--bg-secondary);
             border: 1px solid var(--line);
             position: relative;
@@ -370,8 +370,8 @@
 
         .slide-twocol .figure-caption {
             position: absolute;
-            left: 1.5vw;
-            bottom: 1.5vh;
+            left: 1.5cqw;
+            bottom: 1.5cqh;
             font-family: 'Playfair Display', 'Pretendard Variable', serif;
             font-style: italic;
             font-size: 0.85rem;
@@ -381,8 +381,8 @@
 
         .slide-twocol .figure-tag {
             position: absolute;
-            right: 1.5vw;
-            top: 1.5vh;
+            right: 1.5cqw;
+            top: 1.5cqh;
             font-family: 'Inter', sans-serif;
             font-size: 0.7rem;
             text-transform: uppercase;
@@ -391,25 +391,25 @@
         }
 
         .slide-twocol .right-col h2 {
-            margin-bottom: 2vh;
+            margin-bottom: 2cqh;
         }
 
         .slide-twocol .right-col p {
-            margin-bottom: 2vh;
+            margin-bottom: 2cqh;
         }
 
         .slide-twocol .stats {
             display: flex;
-            gap: 3vw;
-            margin-top: 4vh;
-            padding-top: 3vh;
+            gap: 3cqw;
+            margin-top: 4cqh;
+            padding-top: 3cqh;
             border-top: 1px solid var(--line);
         }
 
         .slide-twocol .stat-item h4 {
             font-family: 'Playfair Display', 'Pretendard Variable', 'Pretendard', serif;
             font-size: 2rem;
-            margin-bottom: 0.5vh;
+            margin-bottom: 0.5cqh;
         }
 
         .slide-twocol .stat-item span {
@@ -435,22 +435,22 @@
 
         .slide-cards .header {
             text-align: center;
-            margin-bottom: 6vh;
+            margin-bottom: 6cqh;
         }
 
         .slide-cards .header h2 {
-            margin-bottom: 1vh;
+            margin-bottom: 1cqh;
         }
 
         .slide-cards .cards-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 3vw;
+            gap: 3cqw;
         }
 
         .slide-cards .card {
             border: 1px solid var(--line);
-            padding: 4vh 2vw;
+            padding: 4cqh 2cqw;
             background: rgba(255,255,255,0.3);
         }
 
@@ -462,13 +462,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 3vh;
+            margin-bottom: 3cqh;
             font-size: 1rem;
             color: var(--accent);
         }
 
         .slide-cards .card h3 {
-            margin-bottom: 2vh;
+            margin-bottom: 2cqh;
             font-size: 1.3rem;
         }
 
@@ -489,7 +489,7 @@
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            margin-bottom: 4vh;
+            margin-bottom: 4cqh;
         }
 
         .slide-linechart .chart-wrapper {
@@ -513,14 +513,14 @@
         }
 
         .slide-timeline .header {
-            margin-bottom: 6vh;
+            margin-bottom: 6cqh;
         }
 
         .slide-timeline .timeline {
             display: flex;
             justify-content: space-between;
             position: relative;
-            padding-top: 3vh;
+            padding-top: 3cqh;
         }
 
         .slide-timeline .timeline::before {
@@ -535,7 +535,7 @@
 
         .slide-timeline .timeline-item {
             flex: 1;
-            padding-right: 3vw;
+            padding-right: 3cqw;
             position: relative;
         }
 
@@ -548,8 +548,8 @@
         .slide-timeline .timeline-item h4 {
             font-family: 'Playfair Display', 'Pretendard Variable', 'Pretendard', serif;
             font-size: 1.2rem;
-            margin-bottom: 1vh;
-            margin-top: 2vh;
+            margin-bottom: 1cqh;
+            margin-top: 2cqh;
         }
 
         .slide-timeline .timeline-item .year {
@@ -557,7 +557,7 @@
             color: var(--accent);
             text-transform: uppercase;
             letter-spacing: 2px;
-            margin-bottom: 1vh;
+            margin-bottom: 1cqh;
         }
 
         .slide-timeline .timeline-item p {
@@ -576,13 +576,13 @@
 
         .slide-team .header {
             text-align: center;
-            margin-bottom: 6vh;
+            margin-bottom: 6cqh;
         }
 
         .slide-team .team-grid {
             display: flex;
             justify-content: center;
-            gap: 4vw;
+            gap: 4cqw;
         }
 
         .slide-team .team-member {
@@ -590,11 +590,11 @@
         }
 
         .slide-team .member-photo {
-            width: 12vw;
-            height: 12vw;
+            width: 12cqw;
+            height: 12cqw;
             border-radius: 50%;
             background: var(--bg-secondary);
-            margin: 0 auto 2vh;
+            margin: 0 auto 2cqh;
             border: 1px solid var(--line);
             display: flex;
             align-items: center;
@@ -606,7 +606,7 @@
         .slide-team .team-member h4 {
             font-family: 'Playfair Display', 'Pretendard Variable', 'Pretendard', serif;
             font-size: 1.2rem;
-            margin-bottom: 0.5vh;
+            margin-bottom: 0.5cqh;
         }
 
         .slide-team .team-member span {
@@ -629,11 +629,11 @@
         }
 
         .slide-closing h1 {
-            margin-bottom: 3vh;
+            margin-bottom: 3cqh;
         }
 
         .slide-closing p {
-            margin-bottom: 4vh;
+            margin-bottom: 4cqh;
             color: var(--accent);
             text-transform: uppercase;
             letter-spacing: 3px;
@@ -645,8 +645,8 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 50vw;
-            height: 50vw;
+            width: 50cqw;
+            height: 50cqw;
             border: 1px solid var(--line);
             border-radius: 50%;
             opacity: 0.3;
@@ -667,7 +667,7 @@
         /* Vertical line decoration */
         .vertical-line {
             position: absolute;
-            left: 8vw;
+            left: 8cqw;
             top: 0;
             width: 1px;
             height: 100%;
@@ -679,9 +679,9 @@
         /* Horizontal accent */
         .horizontal-accent {
             position: absolute;
-            bottom: 15vh;
+            bottom: 15cqh;
             left: 0;
-            width: 20vw;
+            width: 20cqw;
             height: 1px;
             background: var(--text-primary);
             z-index: 0;
@@ -692,7 +692,7 @@
             .slide-barchart .content,
             .slide-twocol .content {
                 grid-template-columns: 1fr;
-                gap: 3vh;
+                gap: 3cqh;
             }
 
             .slide-cards .cards-grid {
@@ -701,7 +701,7 @@
 
             .slide-timeline .timeline {
                 flex-direction: column;
-                gap: 3vh;
+                gap: 3cqh;
             }
 
             .slide-timeline .timeline::before {
@@ -710,12 +710,30 @@
 
             .slide-team .team-grid {
                 flex-direction: column;
-                gap: 3vh;
+                gap: 3cqh;
             }
         }
     </style>
+<style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
 </head>
 <body>
+<div class="sl-frame">
     <div class="presentation">
         <!-- Slide 1: Title -->
         <div class="slide slide-title active">
@@ -753,7 +771,7 @@
                 <h2>정밀히 살필수록 신호와 잡음의 경계가 드러납니다.</h2>
                 <div class="attribution">운영 원칙</div>
             </div>
-            <div class="geo-decoration" style="left: -10vw; top: 10vh; width: 40vw; height: 40vw; opacity: 0.2;"></div>
+            <div class="geo-decoration" style="left: -10cqw; top: 10cqh; width: 40cqw; height: 40cqw; opacity: 0.2;"></div>
         </div>
 
         <!-- Slide 4: Bar Chart -->
@@ -887,7 +905,7 @@
                         <div class="label">트렌드 분석</div>
                         <h2>성장 전망</h2>
                     </div>
-                    <p style="max-width: 25vw; text-align: right;">다년간의 복합 성장 패턴과 시장 침투율 추이입니다.</p>
+                    <p style="max-width: 25cqw; text-align: right;">다년간의 복합 성장 패턴과 시장 침투율 추이입니다.</p>
                 </div>
                 <div class="chart-wrapper">
                     <canvas id="lineChart"></canvas>
@@ -966,7 +984,7 @@
                 <div class="label">마무리</div>
                 <h1>감사합니다</h1>
                 <p>질의 및 토론</p>
-                <div style="margin-top: 4vh; font-size: 0.85rem; color: var(--accent);">
+                <div style="margin-top: 4cqh; font-size: 0.85rem; color: var(--accent);">
                     contact@example.com
                 </div>
             </div>
@@ -1257,5 +1275,57 @@
             lineChart = new Chart(lineCtx, lineConfigFactory());
         };
     </script>
+</div>
+<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
+<div class="sl-fs" role="toolbar" aria-label="화면 조작">
+  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
+  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .sl-fs-btn:focus { outline: none; }
+  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  @media print { .sl-fs { display: none !important; } }
+</style>
+<script>
+(function () {
+  var bar = document.querySelector('.sl-fs');
+  var btn = bar.querySelector('.sl-fs-btn');
+  var timer = null;
+  function show() {
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  function toggle() {
+    var d = document;
+    if (d.fullscreenElement || d.webkitFullscreenElement) {
+      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    } else {
+      var el = d.documentElement;
+      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    }
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  document.addEventListener('mousemove', show, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  });
+})();
+</script>
 </body>
 </html>

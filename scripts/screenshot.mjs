@@ -2,7 +2,7 @@
 /**
  * Renders one PNG per (slug, slideNumber) listed in MANIFEST.
  *
- * Strategy: 1 Chromium instance, 1 BrowserContext at 1920x1200 @2x DPR,
+ * Strategy: 1 Chromium instance, 1 BrowserContext at 1920x1080 (16:9) @2x DPR,
  * a pool of N pages pulling tasks from a shared queue. Each task loads
  * the template HTML, waits for fonts, activates the target slide, and
  * screenshots that slide's bounding box.
@@ -59,10 +59,11 @@ const MANIFEST = [
   { slug: 'neon-pixel',         shots: [1, 5, 6] },
   { slug: 'windows-95',         shots: [1, 4, 8] },
   { slug: 'retro-cassette',     shots: [1, 3, 4] },
+  { slug: 'soft-neumorph',      shots: [1, 3, 7] },
 ];
 
 const CONCURRENCY = 6;
-const VIEWPORT = { width: 1920, height: 1200 };
+const VIEWPORT = { width: 1920, height: 1080 };
 const DPR = 2;
 
 function flattenTasks(manifest) {
@@ -156,7 +157,39 @@ async function processOne(page, task) {
     el.style.setProperty('display', '', '');
   });
 
+  // Hide the deck controls (deck-stage bar, fullscreen button) so they never
+  // land in a thumbnail, then let transitions settle.
+  const hideControls = () => page.evaluate(() => {
+    document.querySelector('deck-stage')?.shadowRoot?.querySelector('.overlay')?.style.setProperty('display', 'none', 'important');
+    document.querySelector('.sl-fs')?.style.setProperty('display', 'none', 'important');
+  });
+  await hideControls();
+  await page.waitForTimeout(700);
+
   const outPath = join(SHOTS_DIR, `${slug}-${n}.png`);
+
+  // Templates that move slides with a transform (horizontal or vertical
+  // strips inside the 16:9 frame) leave the Nth slide off screen. Step to it
+  // with the keyboard the way a viewer would, then capture the frame.
+  const box = await target.boundingBox();
+  const vp = page.viewportSize();
+  const offscreen = !box || box.x < -1 || box.y < -1 || box.x + box.width > vp.width + 1 || box.y + box.height > vp.height + 1;
+  if (info.kind === 'slide-class' && offscreen) {
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.evaluate(async () => { if (document.fonts?.ready) await document.fonts.ready; });
+    await page.waitForTimeout(400);
+    for (let i = 0; i < info.idx; i++) {
+      await page.keyboard.press('ArrowRight');
+      await page.waitForTimeout(450);
+    }
+    await hideControls();
+    await page.waitForTimeout(900);
+    const frame = page.locator('.sl-frame');
+    if (await frame.count()) await frame.screenshot({ path: outPath, timeout: 30_000 });
+    else await page.screenshot({ path: outPath });
+    return { outPath, slideCount: info.count, clamped: info.idx + 1 !== n };
+  }
+
   await target.screenshot({ path: outPath, omitBackground: false, timeout: 30_000 });
   return { outPath, slideCount: info.count, clamped: info.idx + 1 !== n };
 }

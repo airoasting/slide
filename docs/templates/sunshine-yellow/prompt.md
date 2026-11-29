@@ -8,8 +8,8 @@
 
 어느 형태든 너는 본 템플릿의 큐레이터 매거진 디자인 시스템을 100% 보존한 채 사용자의 실제 콘텐츠로 슬라이드를 재구성한다. 산출물은 두 가지 형식 중 하나다.
 
-- **PPTX (기본값)**: 사용자가 형식을 명시하지 않으면 §10 규칙에 따라 `.pptx`를 생성한다.
-- **HTML**: 사용자가 ".html로 만들어줘", "HTML로 받고 싶어" 같이 명시할 때만 생성한다.
+- **HTML (기본값)**: 본 템플릿과 동일한 단일 HTML 파일. 사용자가 형식을 명시하지 않으면 HTML로 만든다.
+- **PPTX**: 사용자가 ".pptx", "파워포인트", "PPT 파일"을 명시할 때만 §10 규칙에 따라 `.pptx`를 만든다.
 
 네가 동시에 해내야 할 세 가지는 다음과 같다.
 
@@ -51,11 +51,11 @@
 
 ### 2.3 레이아웃 그리드
 
-- 슬라이드 비율: 풀 화면 (`width: 100vw; height: 100vh`). 본 템플릿은 vw/vh 기반 반응형 + clamp() 폰트 스케일.
-- 폰트 사이즈는 clamp() 패턴 (예: `font-size: clamp(120px, min(14.6vw, 22vh), 240px);`). vw/vh와 절대값 min/max를 함께 가진다. clamp를 빼고 고정 px로 두지 않는다.
-- 슬라이드 패딩: `clamp(40px, 4vw, 76px)` 좌우. 표지·콜로폰의 footer-row는 `clamp(28px, 3vh, 52px)` 하단.
-- 페이지 번호 `.pagenum`: 우하단 `right: clamp(24px, 2.4vw, 48px); bottom: clamp(22px, 2.4vh, 42px)`. JetBrains Mono `clamp(11px, 0.85vw, 13px)` letter-spacing 0.08em opacity 0.75.
-- 내비 힌트 `.nav-hint`: 좌하단 `← / → · space` JetBrains Mono `clamp(10px, 0.75vw, 12px)` opacity 0.4.
+- 슬라이드 비율: 풀 화면 (`width: 100cqw; height: 100cqh`). 본 템플릿은 cqw/cqh 기반 반응형 + clamp() 폰트 스케일.
+- 폰트 사이즈는 clamp() 패턴 (예: `font-size: clamp(120px, min(14.6cqw, 22cqh), 240px);`). cqw/cqh와 절대값 min/max를 함께 가진다. clamp를 빼고 고정 px로 두지 않는다.
+- 슬라이드 패딩: `clamp(40px, 4cqw, 76px)` 좌우. 표지·콜로폰의 footer-row는 `clamp(28px, 3cqh, 52px)` 하단.
+- 페이지 번호 `.pagenum`: 우하단 `right: clamp(24px, 2.4cqw, 48px); bottom: clamp(22px, 2.4cqh, 42px)`. JetBrains Mono `clamp(11px, 0.85cqw, 13px)` letter-spacing 0.08em opacity 0.75.
+- 내비 힌트 `.nav-hint`: 좌하단 `← / → · space` JetBrains Mono `clamp(10px, 0.75cqw, 12px)` opacity 0.4.
 - 슬라이드 트랜지션: 단순 cross-fade `opacity 280ms ease`. 슬라이드만 active class로 페이드.
 
 ### 2.4 데코레이션 시스템
@@ -65,7 +65,7 @@
 - **솔라 글로우 그라데이션**: 표지/manifesto/chapter/data/quote/cal/colophon 각 슬라이드의 `.glow` 또는 `.haze` 또는 `.sunglow`는 `radial-gradient(ellipse 42% 38% at 52% 42%, rgba(241,238,46,0.95) 0%, ...)` 패턴. 슬라이드 위치마다 다른 좌표(중앙 / 좌상 / 우상 / 좌하 / 우하)에서 옐로우가 빛난다. 슬라이드를 햇살이 들어오는 미술관 처럼 만든다.
 - **블록 추상 그리드**: 표지/콜로폰의 `.blocks`는 `grid-template-columns: 1fr 1fr 1fr 1fr; grid-template-rows: repeat(8, 1fr)`. 4×8 그리드 위에 4개 옐로우 사각형이 다른 opacity(0.4 / 0.45 / 0.55 / 0.7)로 떠 있다. 도록 표지 모티프.
 - **솔라 그라데이션 사각형**: programme의 `.left`, quote의 `.yblock`, data의 `.bar.lit`은 `linear-gradient(180deg, var(--sun) 0%, var(--sun-soft) 60%, var(--haze) 100%)`. 옐로우 → 부드러운 옐로우 → 안개 톤 3단 그라데이션.
-- **거대 세리프 숫자**: chapter의 `.nm`은 `clamp(220px, min(28vw, 64vh), 720px)` Instrument Serif. 도록 챕터 페이지 모티프. line-height 0.84 letter-spacing -0.04em.
+- **거대 세리프 숫자**: chapter의 `.nm`은 `clamp(220px, min(28cqw, 64cqh), 720px)` Instrument Serif. 도록 챕터 페이지 모티프. line-height 0.84 letter-spacing -0.04em.
 - **세로 회전 라벨**: chapter의 `.vrail`은 `transform: translateY(-50%) rotate(-90deg); transform-origin: 0 50%`. Archivo 600 uppercase letter-spacing 0.32em. 미술관 도록의 측면 라벨 모티프.
 - **수직 그라데이션 옐로우 패널**: programme의 `.left`는 슬라이드의 좌측 절반을 `linear-gradient(180deg, var(--sun) 0%, var(--sun-soft) 60%, var(--haze) 100%)` 풀 패널로 채운다. quote의 `.yblock`은 우측 32% 풀 패널.
 - **얇은 인디고 디바이더**: 카드 사이 또는 표 사이 `border-bottom: 1px solid var(--ink)` 또는 `border-bottom: 1px solid rgba(27,37,102,0.18)`. 본 템플릿은 두꺼운 보더 대신 얇은 라인으로 구획.
@@ -125,31 +125,31 @@
 
 - 본 템플릿의 메타 라벨은 두 가지 폰트로 나뉜다. micro-label(Archivo)과 mono-tab(JetBrains Mono).
 - micro-label (`.micro-label`): Archivo 600 uppercase letter-spacing 0.18em. 카드 헤더, 카테고리 라벨에 사용.
-- cover subline (`.s-cover .subline`): Archivo 600 uppercase letter-spacing 0.18em font-size clamp(11px, 0.85vw, 13px). "슬라이드 템플릿 · 따뜻한 종이와 햇살 톤" 톤.
-- footer-row ftag (`.s-cover .footer-row .ftag`): Archivo 600 uppercase letter-spacing 0.16em font-size clamp(10px, 0.72vw, 12px). 4열 헤더 ("콘셉트", "슬라이드", "어울리는 자리", "설명").
+- cover subline (`.s-cover .subline`): Archivo 600 uppercase letter-spacing 0.18em font-size clamp(11px, 0.85cqw, 13px). "슬라이드 템플릿 · 따뜻한 종이와 햇살 톤" 톤.
+- footer-row ftag (`.s-cover .footer-row .ftag`): Archivo 600 uppercase letter-spacing 0.16em font-size clamp(10px, 0.72cqw, 12px). 4열 헤더 ("콘셉트", "슬라이드", "어울리는 자리", "설명").
 - programme kicker (`.s-programme .left .kicker`): Archivo 600 uppercase letter-spacing 0.2em. "구성 · 5개 섹션".
 - chapter vrail: Archivo 600 uppercase letter-spacing 0.32em. 세로 90도 회전. "CHAPTER · 챕터 구분".
 - data lab (`.s-data .head .lab`): Archivo 600 uppercase letter-spacing 0.2em. "2022 ~ 2026 · 누적 5년".
-- pagenum: JetBrains Mono `clamp(11px, 0.85vw, 13px)` letter-spacing 0.08em ink opacity 0.75. 형식 `02 / 08`.
-- date-rail: Instrument Serif (모노 라벨이 아님!) clamp(48px, min(5.2vw, 9vh), 96px). "2026<br/>SPRING" 톤. 우상단.
+- pagenum: JetBrains Mono `clamp(11px, 0.85cqw, 13px)` letter-spacing 0.08em ink opacity 0.75. 형식 `02 / 08`.
+- date-rail: Instrument Serif (모노 라벨이 아님!) clamp(48px, min(5.2cqw, 9cqh), 96px). "2026<br/>SPRING" 톤. 우상단.
 
 ### 4.3 컬럼/카드 본문
 
 - programme strand: `grid-template-columns: 56px 1fr` (좌측 큰 번호 + 우측 본문).
-  - num: Instrument Serif clamp(28px, 2vw, 38px) line-height 1. 형식 `01`, `02`, `03`.
-  - h3: Instrument Serif 400 clamp(22px, 1.7vw, 32px) line-height 1.1. 명사구 4~8자.
-  - p: Archivo 400 clamp(14px, 0.95vw, 15px) line-height 1.5 max-width 92%. 1~2 문장.
+  - num: Instrument Serif clamp(28px, 2cqw, 38px) line-height 1. 형식 `01`, `02`, `03`.
+  - h3: Instrument Serif 400 clamp(22px, 1.7cqw, 32px) line-height 1.1. 명사구 4~8자.
+  - p: Archivo 400 clamp(14px, 0.95cqw, 15px) line-height 1.5 max-width 92%. 1~2 문장.
 - data stat: 큰 숫자 + 라벨 + 설명.
-  - v: Instrument Serif clamp(72px, min(7vw, 12vh), 144px) line-height 0.92 letter-spacing -0.01em. 형식 `18.2<sup>만</sup>`, `74<sup>%</sup>`. sup는 0.42em 작게.
-  - lab2: Archivo 500 uppercase letter-spacing 0.18em clamp(11px, 0.8vw, 13px).
-  - desc: Archivo 400 clamp(14px, 0.95vw, 15px) line-height 1.45 max-width 32ch. 1 문장.
+  - v: Instrument Serif clamp(72px, min(7cqw, 12cqh), 144px) line-height 0.92 letter-spacing -0.01em. 형식 `18.2<sup>만</sup>`, `74<sup>%</sup>`. sup는 0.42em 작게.
+  - lab2: Archivo 500 uppercase letter-spacing 0.18em clamp(11px, 0.8cqw, 13px).
+  - desc: Archivo 400 clamp(14px, 0.95cqw, 15px) line-height 1.45 max-width 32ch. 1 문장.
 - calendar row: `grid-template-columns: 92px 1.6fr 0.9fr 80px` (날짜 / 제목 / 장소 / 시간).
-  - date: JetBrains Mono clamp(13px, 0.95vw, 16px). 형식 `05.02`, `06.06`.
-  - ttl: Instrument Serif clamp(20px, 1.6vw, 30px) line-height 1.15. 행사 제목.
-  - ven: Archivo clamp(14px, 0.92vw, 15px). 장소.
-  - dur: JetBrains Mono clamp(12px, 0.84vw, 14px) opacity 0.78. 시간 (분/시간/일).
+  - date: JetBrains Mono clamp(13px, 0.95cqw, 16px). 형식 `05.02`, `06.06`.
+  - ttl: Instrument Serif clamp(20px, 1.6cqw, 30px) line-height 1.15. 행사 제목.
+  - ven: Archivo clamp(14px, 0.92cqw, 15px). 장소.
+  - dur: JetBrains Mono clamp(12px, 0.84cqw, 14px) opacity 0.78. 시간 (분/시간/일).
 - quote qattr: who(Archivo 600 uppercase letter-spacing 0.16em) + role(Archivo 400 opacity 0.75).
-- colofo column: ftag(Archivo 600 uppercase letter-spacing 0.16em) + ftxt(Archivo 400 clamp(11px, 0.78vw, 13px) line-height 1.5).
+- colofo column: ftag(Archivo 600 uppercase letter-spacing 0.16em) + ftxt(Archivo 400 clamp(11px, 0.78cqw, 13px) line-height 1.5).
 - 카드 본문 안 강조어/숫자는 `<span style="color: var(--ember)">` (피치 엠버) 또는 Instrument Serif 큰 글자로 강조한다. 한 카드 안에서 둘 다 쓰지 않는다.
 
 ### 4.4 출처
@@ -161,7 +161,7 @@
 
 ### 4.5 페이지 번호
 
-- 형식 `02 / 08` (JetBrains Mono clamp(11px, 0.85vw, 13px) letter-spacing 0.08em ink opacity 0.75). 우하단 `.pagenum` 박스.
+- 형식 `02 / 08` (JetBrains Mono clamp(11px, 0.85cqw, 13px) letter-spacing 0.08em ink opacity 0.75). 우하단 `.pagenum` 박스.
 - 표지(`.s-cover`)와 콜로폰(`.s-colophon`)은 페이지 번호를 표시하지 않는다 (본 템플릿 기본). 본문 슬라이드(2~7)만 우하단에 페이지 번호.
 - 슬라이드를 추가/삭제하면 모든 본문 슬라이드의 `.pagenum` 텍스트를 일괄 갱신한다.
 
@@ -169,7 +169,7 @@
 
 - 표지 blocks: 4×8 그리드 위 4개 옐로우 사각형 (opacity 0.4 / 0.45 / 0.55 / 0.7). 위치 좌표는 b1(col 1, row 3-6) / b2(col 4, row 1-4) / b3(col 1-3, row 6-9) / b4(col 3-5, row 6-8). 도록 표지 추상 그리드.
 - 표지 sunglow: `radial-gradient(ellipse 42% 38% at 52% 42%, rgba(241,238,46,0.95) 0%, ...)`. 중앙 우상에서 햇살이 들어오는 효과.
-- 표지 date-rail: Instrument Serif clamp(48px, min(5.2vw, 9vh), 96px) ink. 우상단. "2026<br/>SPRING" 또는 "2026<br/>봄".
+- 표지 date-rail: Instrument Serif clamp(48px, min(5.2cqw, 9cqh), 96px) ink. 우상단. "2026<br/>SPRING" 또는 "2026<br/>봄".
 - 표지 title: Instrument Serif 240pt 두 줄 (`em { font-style: normal }` 으로 italic 제거). 좌하단.
 - 표지 footer-row: 4열 ftag/ftxt (콘셉트 / 슬라이드 / 어울리는 자리 / 설명). 마지막 열 fdesc는 한 단락 (~80자).
 - 콜로폰 ttl: Instrument Serif 200pt 인사말 ("끝까지<br/>봐주셔서<br/>감사합니다.", "다시<br/>만나요."). 본 템플릿은 정중한 미술관 톤이라 "감사합니다"가 자연스러운 마무리.
@@ -289,7 +289,7 @@
 
 - 모든 `:root` CSS 변수 (8개 색), 폰트 import (Instrument Serif·Archivo·JetBrains Mono·Pretendard), `box-sizing` 리셋
 - `.s-cover`, `.s-manifesto`, `.s-programme`, `.s-chapter`, `.s-data`, `.s-quote`, `.s-cal`, `.s-colophon` 등 본 템플릿이 정의한 클래스
-- clamp() 폰트 스케일 패턴 (vw + min/max)
+- clamp() 폰트 스케일 패턴 (cqw + min/max)
 - sunglow / haze / glow 라디얼 그라데이션 좌표와 색상 (슬라이드마다 다른 좌표)
 - 4×8 blocks 그리드 (cover/colophon)
 - 솔라 그라데이션 패널 (`linear-gradient(180deg, var(--sun) 0%, var(--sun-soft) 60%, var(--haze) 100%)`)
@@ -371,7 +371,7 @@
 - chapter vrail 세로 회전(`rotate(-90deg)`)을 빼고 가로 라벨로 두기. 도록 측면 라벨 모티프가 사라진다.
 - 4×8 blocks 그리드의 사각형 opacity 단계(0.4/0.45/0.55/0.7)를 단일 opacity로 통일하기. 단계 차이가 도록 표지의 깊이감을 만든다.
 - bar chart 마지막 막대를 `.bar.lit` 그라데이션 없이 ink fill로 두기. 마지막 막대만 강조되는 것이 본 템플릿의 시각 호흡.
-- clamp() 폰트 스케일을 고정 px로 바꾸기. 본 템플릿은 vw/vh + min/max clamp 패턴이 정체성.
+- clamp() 폰트 스케일을 고정 px로 바꾸기. 본 템플릿은 cqw/cqh + min/max clamp 패턴이 정체성.
 - 출처 누락. 데이터 슬라이드는 head lab 또는 desc에 출처 없으면 안 된다.
 - 한국어 본문에 영문 약어를 남발하기. 본 템플릿은 미술관/문화 도록 톤이라 영문 약어보다 한국어 풀어쓰기를 선호 ("월간 활성 사용자" → "월별 관람객 수").
 - 굵게(weight 600+) / ember 색 강조를 동시에 쓰기. 강조는 둘 중 하나.

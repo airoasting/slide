@@ -71,21 +71,21 @@
 
         /* ── Type Scale ───────────────────────────────────────────────────── */
         /* vw units keep all sizes proportional regardless of window width */
-        --sz-display: 9.5vw; /* hero cover title — very large, commanding */
-        --sz-h1: 5.2vw; /* chapter titles */
-        --sz-h2: 3vw; /* slide headlines */
-        --sz-h3: 1.9vw; /* sub-headlines, compare panel titles */
-        --sz-lead: 1.4vw; /* lead paragraph */
-        --sz-body: 1.05vw; /* body text, bullets */
-        --sz-caption: 0.82vw; /* captions, footnotes */
-        --sz-label: 0.7vw; /* chrome, kickers, tags, mono metadata */
+        --sz-display: 9.5cqw; /* hero cover title — very large, commanding */
+        --sz-h1: 5.2cqw; /* chapter titles */
+        --sz-h2: 3cqw; /* slide headlines */
+        --sz-h3: 1.9cqw; /* sub-headlines, compare panel titles */
+        --sz-lead: 1.4cqw; /* lead paragraph */
+        --sz-body: 1.05cqw; /* body text, bullets */
+        --sz-caption: 0.82cqw; /* captions, footnotes */
+        --sz-label: 0.7cqw; /* chrome, kickers, tags, mono metadata */
 
         /* ── Spacing ─────────────────────────────────────────────────────── */
-        --pad-x: 7.5vw; /* horizontal slide padding */
-        --pad-y: 5.5vh; /* vertical slide padding */
-        --gap-lg: 4vh; /* between major content sections */
-        --gap-md: 2.5vh; /* between related elements */
-        --gap-sm: 1.2vh; /* between tightly coupled elements */
+        --pad-x: 7.5cqw; /* horizontal slide padding */
+        --pad-y: 5.5cqh; /* vertical slide padding */
+        --gap-lg: 4cqh; /* between major content sections */
+        --gap-md: 2.5cqh; /* between related elements */
+        --gap-sm: 1.2cqh; /* between tightly coupled elements */
 
         /* ── Motion ──────────────────────────────────────────────────────── */
         /* Slide pan: sharp in, sharp out — deliberate, not springy */
@@ -123,16 +123,16 @@
       /* Deck container — all slides sit side by side in one horizontal strip */
       #deck {
         display: flex;
-        height: 100vh;
+        height: 100cqh;
         transition: transform var(--dur-slide) var(--ease-slide);
         will-change: transform;
       }
 
       /* Slide base — each slide occupies exactly one full viewport */
       .slide {
-        flex: 0 0 100vw;
-        width: 100vw;
-        height: 100vh;
+        flex: 0 0 100cqw;
+        width: 100cqw;
+        height: 100cqh;
         position: relative;
         padding: var(--pad-y) var(--pad-x);
         display: grid;
@@ -502,7 +502,7 @@
       }
       .split-image img {
         width: 100%;
-        height: 55vh;
+        height: 55cqh;
         object-fit: cover;
         display: block;
       }
@@ -534,7 +534,7 @@
       }
       .stat-value {
         font-family: var(--f-display);
-        font-size: 5.5vw;
+        font-size: 5.5cqw;
         font-weight: 600;
         line-height: 1;
         color: var(--c-accent);
@@ -564,7 +564,7 @@
       }
       .quote-mark {
         font-family: var(--f-display);
-        font-size: 8vw;
+        font-size: 8cqw;
         line-height: 0.6;
         color: var(--c-accent);
         margin-bottom: var(--gap-md);
@@ -572,7 +572,7 @@
       }
       .quote-text {
         font-family: var(--f-display);
-        font-size: 3.6vw;
+        font-size: 3.6cqw;
         font-weight: 400;
         line-height: 1.28;
         letter-spacing: -0.01em;
@@ -583,7 +583,7 @@
       .quote-attr {
         display: flex;
         flex-direction: column;
-        gap: 0.4vh;
+        gap: 0.4cqh;
       }
 
       /* 7. LIST ────────────────────────────────────────────────────────────── */
@@ -685,7 +685,7 @@
       }
       .editorial-hl {
         font-family: var(--f-heading);
-        font-size: 2.75vw;
+        font-size: 2.75cqw;
         font-weight: 600;
         line-height: 1.2;
         padding-bottom: var(--gap-md);
@@ -739,7 +739,7 @@
       .log-list {
         display: flex;
         flex-direction: column;
-        gap: 1.4vh;
+        gap: 1.4cqh;
         flex: 1;
       }
       .log-row {
@@ -774,11 +774,11 @@
       }
       .stat-4-cell {
         border-top: 1px solid var(--c-border);
-        padding: 1.2vh 0 1.5vh 0;
+        padding: 1.2cqh 0 1.5cqh 0;
       }
       .stat-4-cell:nth-child(even) {
         border-left: 1px solid var(--c-border);
-        padding-left: 1.8vh;
+        padding-left: 1.8cqh;
       }
       .light .stat-4-cell {
         border-color: var(--c-border-light);
@@ -786,11 +786,11 @@
       /* Value: roman grotesque number (DM Sans 700) + serif suffix (Source Serif 4) */
       .stat-4-val {
         font-family: var(--f-body);
-        font-size: 2.5vw;
+        font-size: 2.5cqw;
         font-weight: 700;
         line-height: 1;
         color: var(--c-fg);
-        margin-bottom: 0.5vh;
+        margin-bottom: 0.5cqh;
         letter-spacing: -0.02em;
       }
       .stat-4-val em {
@@ -801,7 +801,7 @@
       }
       .stat-4-label {
         font-family: var(--f-mono);
-        font-size: 0.62vw;
+        font-size: 0.62cqw;
         letter-spacing: 0.07em;
         color: var(--c-fg-3);
         line-height: 1.4;
@@ -814,7 +814,7 @@
       /* Analysis line below columns */
       .editorial-analysis {
         font-family: var(--f-body);
-        font-size: 0.88vw;
+        font-size: 0.88cqw;
         line-height: 1.72;
         color: var(--c-fg-2);
         border-top: 1px solid var(--c-border);
@@ -831,7 +831,7 @@
       }
       .dense-hl {
         font-family: var(--f-heading);
-        font-size: 2.4vw;
+        font-size: 2.4cqw;
         font-weight: 600;
         line-height: 1.2;
         padding-bottom: var(--gap-md);
@@ -870,7 +870,7 @@
         font-size: var(--sz-body);
         line-height: 1.72;
         color: var(--c-fg-2);
-        margin-bottom: 1.4vh;
+        margin-bottom: 1.4cqh;
       }
       .light .dense-col p {
         color: var(--c-fg-light-2);
@@ -963,7 +963,7 @@
         font-size: var(--sz-caption);
         letter-spacing: 0.04em;
         opacity: 0.5;
-        margin-top: 0.8vh;
+        margin-top: 0.8cqh;
       }
       /* ── CHART ─────────────────────────────────────────────────────────── */
       .slide--chart .slide-body {
@@ -986,11 +986,11 @@
         min-height: 0;
       }
       .bar-track {
-        height: 30vh;
+        height: 30cqh;
         display: flex;
         align-items: flex-end;
-        gap: 4vw;
-        padding-left: 0.5vw;
+        gap: 4cqw;
+        padding-left: 0.5cqw;
       }
       .bar-col {
         flex: 1;
@@ -1003,7 +1003,7 @@
         position: relative;
       }
       .bar-col .bar-val {
-        margin-bottom: 1vh;
+        margin-bottom: 1cqh;
       }
       .bar-fill {
         width: 100%;
@@ -1026,7 +1026,7 @@
         color: var(--c-fg-3);
         white-space: nowrap;
         text-transform: uppercase;
-        margin-top: 1vh;
+        margin-top: 1cqh;
       }
       .light .bar-x-label {
         color: var(--c-fg-light-3);
@@ -1143,7 +1143,7 @@
       }
       .flow-num {
         font-family: var(--f-display);
-        font-size: 4.5vw;
+        font-size: 4.5cqw;
         font-weight: 700;
         line-height: 1;
         color: var(--c-accent);
@@ -1174,7 +1174,7 @@
         align-items: flex-start;
         padding-top: 1em;
         padding-right: calc(var(--pad-x) * 0.35);
-        font-size: 2vw;
+        font-size: 2cqw;
         color: var(--c-border);
         flex-shrink: 0;
       }
@@ -1198,8 +1198,8 @@
         min-height: 0;
       }
       .pie-donut {
-        width: min(26vw, 42vh);
-        height: min(26vw, 42vh);
+        width: min(26cqw, 42cqh);
+        height: min(26cqw, 42cqh);
         border-radius: 50%;
         position: relative;
         flex-shrink: 0;
@@ -1276,7 +1276,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 1.3vh 2.5vw;
+        padding: 1.3cqh 2.5cqw;
         border-left: 3px solid var(--c-accent);
         transition: width 0.3s;
       }
@@ -1342,7 +1342,7 @@
         letter-spacing: 0.08em;
         color: var(--c-fg-3);
         text-align: right;
-        padding: 0 1.5vw 3.5vh 0;
+        padding: 0 1.5cqw 3.5cqh 0;
         line-height: 1.4;
       }
       .light .vt-date {
@@ -1366,13 +1366,13 @@
         background: var(--c-accent);
       }
       .vt-content {
-        padding: 0 0 3.5vh 1.5vw;
+        padding: 0 0 3.5cqh 1.5cqw;
       }
       .vt-title {
         font-family: var(--f-heading);
         font-size: var(--sz-h3);
         font-weight: 500;
-        margin-bottom: 0.6vh;
+        margin-bottom: 0.6cqh;
         line-height: 1.25;
       }
       .vt-body {
@@ -1415,7 +1415,7 @@
       }
       .cycle-num {
         font-family: var(--f-display);
-        font-size: 3.2vw;
+        font-size: 3.2cqw;
         font-weight: 700;
         color: var(--c-accent);
         line-height: 1;
@@ -1438,7 +1438,7 @@
       }
       .cycle-arrow {
         color: var(--c-fg-3);
-        font-size: 1.8vw;
+        font-size: 1.8cqw;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1451,12 +1451,30 @@
         align-items: center;
         justify-content: center;
         color: var(--c-fg-3);
-        font-size: 1.3vw;
+        font-size: 1.3cqw;
       }
     </style>
-  </head>
+  <style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
+</head>
 
   <body>
+<div class="sl-frame">
     <!-- NAV DOTS: generated by JS -->
     <nav id="nav-dots"></nav>
     <!-- SLIDE COUNTER: generated by JS -->
@@ -1622,7 +1640,7 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                min-height: 28vh;
+                min-height: 28cqh;
               "
             >
               <span
@@ -2080,27 +2098,27 @@
             <div class="bar-track">
               <div class="bar-col">
                 <span class="bar-val">[A]</span>
-                <div class="bar-fill" style="height: 9vh"></div>
+                <div class="bar-fill" style="height: 9cqh"></div>
               </div>
               <div class="bar-col">
                 <span class="bar-val">[B]</span>
-                <div class="bar-fill" style="height: 14vh"></div>
+                <div class="bar-fill" style="height: 14cqh"></div>
               </div>
               <div class="bar-col">
                 <span class="bar-val">[C]</span>
-                <div class="bar-fill" style="height: 20vh"></div>
+                <div class="bar-fill" style="height: 20cqh"></div>
               </div>
               <div class="bar-col">
                 <span class="bar-val">[D]</span>
-                <div class="bar-fill" style="height: 26vh"></div>
+                <div class="bar-fill" style="height: 26cqh"></div>
               </div>
               <div class="bar-col">
                 <span class="bar-val hi">[E]</span>
-                <div class="bar-fill accent" style="height: 30vh"></div>
+                <div class="bar-fill accent" style="height: 30cqh"></div>
               </div>
             </div>
             <div class="chart-baseline"></div>
-            <div class="bar-track" style="height: auto; gap: 4vw; padding-left: 0.5vw; align-items: flex-start;">
+            <div class="bar-track" style="height: auto; gap: 4cqw; padding-left: 0.5cqw; align-items: flex-start;">
               <span class="bar-x-label" style="flex: 1; text-align: left;">[T1]</span>
               <span class="bar-x-label" style="flex: 1; text-align: left;">[T2]</span>
               <span class="bar-x-label" style="flex: 1; text-align: left;">[T3]</span>
@@ -2466,7 +2484,7 @@
         /* ── Bootstrap: set deck width, build nav dots ─────────────────────── */
         function init() {
           // The deck is one wide strip — width equals N full viewports
-          deck.style.width = total + "00vw";
+          deck.style.width = total + "00cqw";
 
           // Build one dot per slide
           slides.forEach(function (_, i) {
@@ -2503,11 +2521,11 @@
           if (instant) {
             // Remove transition temporarily for the initial load snap
             deck.style.transition = "none";
-            deck.style.transform = "translateX(-" + index + "00vw)";
+            deck.style.transform = "translateX(-" + index + "00cqw)";
             void deck.offsetWidth; // force reflow
             deck.style.transition = "";
           } else {
-            deck.style.transform = "translateX(-" + index + "00vw)";
+            deck.style.transform = "translateX(-" + index + "00cqw)";
           }
 
           // Activate new slide
@@ -2612,5 +2630,57 @@
         init();
       })();
     </script>
-  </body>
+  </div>
+<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
+<div class="sl-fs" role="toolbar" aria-label="화면 조작">
+  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
+  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .sl-fs-btn:focus { outline: none; }
+  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  @media print { .sl-fs { display: none !important; } }
+</style>
+<script>
+(function () {
+  var bar = document.querySelector('.sl-fs');
+  var btn = bar.querySelector('.sl-fs-btn');
+  var timer = null;
+  function show() {
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  function toggle() {
+    var d = document;
+    if (d.fullscreenElement || d.webkitFullscreenElement) {
+      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    } else {
+      var el = d.documentElement;
+      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    }
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  document.addEventListener('mousemove', show, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  });
+})();
+</script>
+</body>
 </html>

@@ -1,6 +1,12 @@
 {
   "slug": "mckinsey-navy",
   "name": "AI ROASTING 블루",
+  "aliases": [
+    "맥킨지",
+    "맥킨지 네이비",
+    "McKinsey",
+    "McKinsey Navy"
+  ],
   "tagline": "딥 네이비 캔버스, 풍부한 여백, 액션 타이틀 구조의 시그니처 무드.",
   "mood": [
     "전략적",

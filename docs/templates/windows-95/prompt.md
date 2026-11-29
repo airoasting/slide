@@ -9,7 +9,7 @@
 어느 형태든 너는 본 템플릿의 디자인 시스템을 100% 보존한 채 사용자의 실제 콘텐츠로 슬라이드를 재구성한다. 산출물은 두 가지 형식 중 하나다.
 
 - **HTML (기본값)**: 본 템플릿과 동일한 단일 HTML 파일. 모든 스타일이 인라인 `<style>` 안에, 모든 인터랙션이 인라인 `<script>` 안에 들어 있다. Chart.js CDN을 차트에 사용한다.
-- **HTML**: 사용자가 ".html로 만들어줘", "HTML로 받고 싶어" 같이 명시할 때만 생성한다.
+- **PPTX**: 사용자가 ".pptx", "파워포인트", "PPT 파일"을 명시할 때만 §10 규칙에 따라 `.pptx`를 만든다.
 
 본 템플릿의 정체성은 1995년 윈도우즈 95 데스크탑의 농담 톤이다. 회색 3D 버튼, 네이비 타이틀바, MS Sans Serif 시스템 폰트, 픽셀 단위 inset/outset 보더, CRT 스캔라인 오버레이, 진행 막대, 트리뷰, 모노 마퀴 텍스트가 모여 "Y2K 직전 운영체제의 윈도우 창"을 만든다. Press Start 2P 픽셀 디스플레이 + Pretendard / MS Sans Serif 본문 + VT323 DOS 터미널 모노가 톤의 핵심이다. 네가 동시에 해내야 할 세 가지는 다음과 같다.
 
@@ -58,9 +58,9 @@
 
 ### 2.3 레이아웃 그리드
 
-- 슬라이드 시스템: `<div class="slide" id="slide-N">` 형식, `position: fixed; top:0; left:0; width:100vw; height:100vh; display:none; opacity:0;`. `.active` 한 장만 표시 (`display: flex; opacity: 1;`).
+- 슬라이드 시스템: `<div class="slide" id="slide-N">` 형식, `position: fixed; top:0; left:0; width:100cqw; height:100cqh; display:none; opacity:0;`. `.active` 한 장만 표시 (`display: flex; opacity: 1;`).
 - 슬라이드 패딩: `padding: 24px 32px 44px 32px`.
-- 슬라이드 안에는 항상 `.win-window`(메인 윈도우 창) 하나가 들어간다. `max-width: 1200px; max-height: calc(100vh - 68px);`. 표지·마무리는 `max-width: 720px` 또는 `680px`로 작게.
+- 슬라이드 안에는 항상 `.win-window`(메인 윈도우 창) 하나가 들어간다. `max-width: 1200px; max-height: calc(100cqh - 68px);`. 표지·마무리는 `max-width: 720px` 또는 `680px`로 작게.
 - 윈도우 안 그리드 패턴: `.grid-2` (1fr 1fr), `.grid-3` (1fr 1fr 1fr), `.grid-4` (1fr × 4). `.flex`, `.flex-col`, `.flex-1` 유틸리티 클래스 풍부.
 - 모든 패널은 outset/inset 보더 패턴: 4 종류. (a) `.win-window` (외부 outset), (b) `.panel-raised` (내부 outset, btn-face), (c) `.panel-sunken` (내부 inset, white), (d) `.group-box` (라벨이 있는 outset 박스). 각 패턴이 윈도우즈 95 인터페이스의 깊이감을 만든다.
 
@@ -407,7 +407,7 @@
 
 PPTX 모드일 때는 추가로 다음을 점검한다.
 
-15. 슬라이드 사이즈가 16:10 (`Inches(13.333) × Inches(8.333)`)인가.
+15. 슬라이드 사이즈가 16:9 (`Inches(13.333) × Inches(7.5)`)인가.
 16. 모든 텍스트 run에 Latin과 East Asian typeface가 동일하게 지정됐는가.
 17. CRT 스캔라인·outset/inset 보더·마퀴 애니메이션·Press Start 2P/VT323 폰트 손실을 한 줄로 사용자에게 알렸는가.
 
@@ -418,7 +418,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 ### 10.1 도구와 슬라이드 사이즈
 
 - Python `python-pptx` 라이브러리를 기본으로 쓴다.
-- 슬라이드 크기는 16:10 와이드. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(8.333)`.
+- 슬라이드 크기는 16:9 와이드. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(7.5)`.
 - HTML 슬라이드 순서를 그대로 유지하고, 한 HTML 슬라이드 = 한 PPTX 슬라이드로 매핑한다.
 
 ### 10.2 디자인 토큰 매핑 (PPTX)

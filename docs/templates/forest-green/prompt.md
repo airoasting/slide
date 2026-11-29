@@ -6,7 +6,7 @@
 
 산출물은 두 형식 중 하나다.
 
-- **PPTX (기본값)**: 사용자가 형식을 명시하지 않으면 §10 규칙에 따라 `.pptx`를 생성한다.
+- **HTML (기본값)**: 본 템플릿과 동일한 단일 HTML 파일. 사용자가 형식을 명시하지 않으면 HTML로 만든다.
 - **PPTX**: 사용자가 ".pptx", "파워포인트", "PPT 파일", "deck 파일"을 명시할 때만 §10 규칙으로 만든다. 명시가 없으면 HTML로 응답하고 PPTX도 필요한지 한 줄로 묻는다.
 
 세 가지를 동시에 해낸다. 첫째, 단일 산출물(파일 하나)로 돌려준다. 외부 파일 분리, 새 폰트 도입, 새 색 도입 금지. 둘째, 콘텐츠는 자연 친화 카피의 차분한 어조로, 사실 + 이유 + 결심 구조를 따른다. 형용사를 빼고 동사로 끝낸다. 셋째, 요청 범위만 정확히 수정하고 나머지는 손대지 않는다.
@@ -47,20 +47,20 @@
 
 ### 2.3 레이아웃 그리드
 
-- 슬라이드 비율 16:10 풀스크린. `.slide`는 `flex: 0 0 100vw; height: 100vh`이고 `#deck`이 가로 N×100vw.
-- 모든 사이즈는 vw/vh. `--pad-x: 8vw`, `--pad-y: 6.5vh`. 본 템플릿은 의도적으로 패딩이 넓다. 숨 쉬는 여백이 미감의 일부다.
-- 갭 토큰: `--gap-lg: 4.5vh`, `--gap-md: 2.8vh`, `--gap-sm: 1.4vh`.
-- 타입 스케일: `--sz-display: 10vw`, `--sz-h1: 5.5vw`, `--sz-h2: 3.2vw`, `--sz-h3: 2vw`, `--sz-lead: 1.45vw`, `--sz-body: 1.05vw`, `--sz-caption: 0.82vw`, `--sz-label: 0.7vw`.
+- 슬라이드 비율 16:9 풀스크린. `.slide`는 `flex: 0 0 100cqw; height: 100cqh`이고 `#deck`이 가로 N×100cqw.
+- 모든 사이즈는 cqw/cqh. `--pad-x: 8cqw`, `--pad-y: 6.5cqh`. 본 템플릿은 의도적으로 패딩이 넓다. 숨 쉬는 여백이 미감의 일부다.
+- 갭 토큰: `--gap-lg: 4.5cqh`, `--gap-md: 2.8cqh`, `--gap-sm: 1.4cqh`.
+- 타입 스케일: `--sz-display: 10cqw`, `--sz-h1: 5.5cqw`, `--sz-h2: 3.2cqw`, `--sz-h3: 2cqw`, `--sz-lead: 1.45cqw`, `--sz-body: 1.05cqw`, `--sz-caption: 0.82cqw`, `--sz-label: 0.7cqw`.
 - `.slide-body { min-height: 0 }`로 grid 자식 overflow를 막는다.
 
 ### 2.4 데코레이션 시스템
 
 다섯 시각 요소가 정체성을 만든다.
 
-- **`.grove-num` 워터마크**: 우하단(또는 배경)에 `font-size: 18vw`의 거대한 Playfair 숫자가 6% opacity로 깔린다. 챕터 디바이더와 표지에서 가장 분명히 보이는 시그니처.
+- **`.grove-num` 워터마크**: 우하단(또는 배경)에 `font-size: 18cqw`의 거대한 Playfair 숫자가 6% opacity로 깔린다. 챕터 디바이더와 표지에서 가장 분명히 보이는 시그니처.
 - **`.rule` 코랄 가로선**: 36px × 1px, color = `--c-accent`. 킥커와 헤드라인 사이의 호흡 신호. `.rule.full`은 100% 폭으로 연장된 1px 디바이더.
 - **`.bullet-list li::before` 코랄 em-dash**: bullet 마커가 `—`(코랄, JetBrains Mono)로 그려진다. CSS 데코레이션이라 본문 텍스트에 em dash를 박지 않아도 된다. §4.7 em dash 금지 규칙은 그대로 유지.
-- **`.grove-stat-val` 코랄 세리프 숫자**: 4.5vw Playfair 400, color = `--c-accent`. 통계 카드의 큰 숫자가 코랄로 떠 있고, 라벨은 JetBrains Mono uppercase muted.
+- **`.grove-stat-val` 코랄 세리프 숫자**: 4.5cqw Playfair 400, color = `--c-accent`. 통계 카드의 큰 숫자가 코랄로 떠 있고, 라벨은 JetBrains Mono uppercase muted.
 - **`.bar-fill.accent` 코랄 막대**: 차트에서 강조 막대 한 개만 코랄. 나머지는 `--c-fg-3` 톤.
 
 부수 마크: `.slide-chrome` / `.slide-foot`의 1px 가로 보더, `.compare-panel.left`의 1px 세로 보더, `.bar-track`의 1px border-bottom. 모두 1px hairline.
@@ -271,7 +271,7 @@
 - 챕터 디바이더의 `chapter-num`(예: "01 / 맥락"), h1, lead, grove-num
 - chrome 좌/우 라벨, foot 페이지 번호 NN / TT (수동 갱신)
 - `.grove-stat-val` 안 텍스트와 `<em>` 단위
-- 차트 막대 height(`style="height: NNvh"`), `.bar-x-label`, `.bar-val.hi` 위치
+- 차트 막대 height(`style="height: NNcqh"`), `.bar-x-label`, `.bar-val.hi` 위치
 - 비교 패널 좌(기존)/우(새로운) 텍스트, `<em>` 강조 위치
 
 ### 5.3 추가 가능 (요청 시)
@@ -285,7 +285,7 @@
 
 본 템플릿의 10개 레이아웃에 맞지 않으면 다른 템플릿으로 갈아타지 말고 본 템플릿 안에서 새 레이아웃을 만든다.
 
-- 같은 폰트 스택(Playfair Display 400 + Jost 300 + JetBrains Mono 300 + Pretendard), 같은 색 변수, 같은 vw/vh 단위, 같은 1px hairline
+- 같은 폰트 스택(Playfair Display 400 + Jost 300 + JetBrains Mono 300 + Pretendard), 같은 색 변수, 같은 cqw/cqh 단위, 같은 1px hairline
 - 본문 슬라이드는 chrome (좌 라벨 / 우 인덱스) + body + foot (좌 / 우 라벨) 3단. cover/chapter/quote/end만 chromeless
 - 새 카드/박스는 `.grove-stat`(border-bottom 1px) 또는 `.compare-panel`(border-right 1px)의 패턴을 차용
 - 새 색이 필요해 보이면 `--c-accent` 한 색만 강조, 나머지는 `--c-fg-2` / `--c-fg-3` 톤으로 위계
@@ -299,7 +299,7 @@
 | 4단계 로드맵 | `.compare-panel` × 4 + 사이 1px 세로선 | 4컬럼. 활성 단계만 `--c-bg-light` 위 다크 텍스트 반전 |
 | 2축 매트릭스 | 라이트 슬라이드 + 1px 격자 | `--c-border-light` 1px 격자, 4분면 라벨 JetBrains Mono uppercase. 도트 코랄 한 색 |
 | FAQ / Q&A | `.list-head` + 우측 본문 | 좌측 큰 "Q"(Playfair 400 코랄) + 우측 질문 + 답변 lead |
-| 인용 / 단일 메시지 | `.slide--quote` 그대로 | chromeless. 8vw 따옴표 + 3.2vw italic Playfair + label.accent attribution |
+| 인용 / 단일 메시지 | `.slide--quote` 그대로 | chromeless. 8cqw 따옴표 + 3.2cqw italic Playfair + label.accent attribution |
 | KPI 4셀 (라이트) | `.grove-stat` × 4 | 라이트 슬라이드 위 2×2, 셀 사이 1px 디바이더 |
 | 비교 표 (와이드) | `.compare-panel` 확장 | 좌측 자사 컬럼만 코랄 라벨, 우월 셀에 `<em>` 코랄 강조. 새 색 금지 |
 | 사이드바 + 본문 | `.list-head` 좁게 + 본문 영역 | 좌 1/4 큰 kicker + 짧은 설명, 우 3/4 `.bullet-list` 또는 `.grove-stat` |
@@ -335,7 +335,7 @@
 - 한 슬라이드 안 종결 혼용(`~한다`/`~합니다`).
 - `.grove-num` 워터마크 opacity를 0.06 이상으로 키우기. 워터마크는 거의 보이지 않아야 한다.
 - `[data-anim]` / `[data-delay]` 속성을 임의 제거. 슬라이드가 멈춘 듯 보인다.
-- PPTX 비율을 4:3으로. 본 템플릿 16:10 유지.
+- PPTX 비율을 4:3으로. 본 템플릿 16:9 유지.
 - PPTX `run.font.name`만 지정하고 East Asian typeface 누락. Latin과 East Asian 둘 다 `Pretendard`로 지정.
 
 ## 9. 출력 계약
@@ -369,7 +369,7 @@
 
 PPTX 모드 추가.
 
-15. 슬라이드 사이즈 16:10 (`Inches(13.333) × Inches(8.333)`).
+15. 슬라이드 사이즈 16:9 (`Inches(13.333) × Inches(7.5)`).
 16. 모든 run에 Latin과 East Asian typeface 둘 다 `Pretendard`.
 17. 다크 슬라이드 fill = `--c-bg`(#192b1b), 본문 글자 `--c-fg`(#d4cfbf).
 18. `.grove-num` 워터마크는 PPTX 부분 재현(§10.6 참조).
@@ -380,7 +380,7 @@ PPTX 모드 추가.
 
 ### 10.1 도구와 사이즈
 
-- Python `python-pptx`. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(8.333)`. 16:10 와이드.
+- Python `python-pptx`. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(7.5)`. 16:9 와이드.
 - HTML 슬라이드 순서를 유지하고 1:1 매핑.
 
 ### 10.2 디자인 토큰 매핑

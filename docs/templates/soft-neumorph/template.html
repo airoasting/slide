@@ -265,7 +265,7 @@
 
   .slide-1 h1 {
     font-family: var(--font-display);
-    font-size: clamp(3.4rem, 8.5vw, 7.5rem);
+    font-size: clamp(3.4rem, 8.5cqw, 7.5rem);
     font-weight: 800;
     line-height: 0.95;
     letter-spacing: -0.035em;
@@ -280,7 +280,7 @@
 
   .slide-1 .sub {
     font-family: var(--font-body);
-    font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+    font-size: clamp(0.95rem, 1.3cqw, 1.15rem);
     font-weight: 400;
     color: var(--fg-mute);
     max-width: 540px;
@@ -326,7 +326,7 @@
   }
   .slide-2 .left h2 {
     font-family: var(--font-display);
-    font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+    font-size: clamp(2.1rem, 4.2cqw, 3.6rem);
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -0.025em;
@@ -339,7 +339,7 @@
     font-weight: 800;
   }
   .slide-2 .left p {
-    font-size: clamp(0.95rem, 1.15vw, 1.1rem);
+    font-size: clamp(0.95rem, 1.15cqw, 1.1rem);
     line-height: 1.7;
     color: var(--fg-soft);
     max-width: 92%;
@@ -464,7 +464,7 @@
   }
   .slide-3 .header h2 {
     font-family: var(--font-display);
-    font-size: clamp(1.9rem, 3.6vw, 3rem);
+    font-size: clamp(1.9rem, 3.6cqw, 3rem);
     font-weight: 700;
     letter-spacing: -0.02em;
   }
@@ -580,7 +580,7 @@
   }
   .slide-4 .header h2 {
     font-family: var(--font-display);
-    font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+    font-size: clamp(1.9rem, 3.5cqw, 2.9rem);
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.1;
@@ -721,7 +721,7 @@
   }
   .slide-5 blockquote {
     font-family: var(--font-display);
-    font-size: clamp(1.7rem, 3.4vw, 2.85rem);
+    font-size: clamp(1.7rem, 3.4cqw, 2.85rem);
     font-weight: 600;
     line-height: 1.35;
     letter-spacing: -0.02em;
@@ -782,7 +782,7 @@
   .slide-6 .header { text-align: center; }
   .slide-6 .header h2 {
     font-family: var(--font-display);
-    font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+    font-size: clamp(1.9rem, 3.5cqw, 2.9rem);
     font-weight: 700;
     letter-spacing: -0.02em;
   }
@@ -903,7 +903,7 @@
   }
   .slide-7 .header h2 {
     font-family: var(--font-display);
-    font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+    font-size: clamp(1.9rem, 3.5cqw, 2.9rem);
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.1;
@@ -960,7 +960,7 @@
   }
   .slide-7 .stat .num {
     font-family: var(--font-display);
-    font-size: clamp(2.2rem, 3.6vw, 3.3rem);
+    font-size: clamp(2.2rem, 3.6cqw, 3.3rem);
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.03em;
@@ -1019,7 +1019,7 @@
   .slide-8 .header { text-align: center; }
   .slide-8 .header h2 {
     font-family: var(--font-display);
-    font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+    font-size: clamp(1.9rem, 3.5cqw, 2.9rem);
     font-weight: 700;
     letter-spacing: -0.02em;
   }
@@ -1201,7 +1201,7 @@
   }
   .slide-9 .text-side h2 {
     font-family: var(--font-display);
-    font-size: clamp(2.1rem, 4vw, 3.4rem);
+    font-size: clamp(2.1rem, 4cqw, 3.4rem);
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.025em;
@@ -1421,7 +1421,7 @@
   }
   .slide-10 h2 {
     font-family: var(--font-display);
-    font-size: clamp(2.6rem, 6.5vw, 5.4rem);
+    font-size: clamp(2.6rem, 6.5cqw, 5.4rem);
     font-weight: 800;
     line-height: 0.98;
     letter-spacing: -0.035em;
@@ -1490,8 +1490,26 @@
     .slide-7 .grid { grid-template-columns: 1fr; }
   }
 </style>
+<style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
 </head>
 <body>
+<div class="sl-frame">
 
 <div class="presentation">
 
@@ -1984,5 +2002,57 @@
   }, { passive: true });
 </script>
 
+</div>
+<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
+<div class="sl-fs" role="toolbar" aria-label="화면 조작">
+  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
+  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .sl-fs-btn:focus { outline: none; }
+  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  @media print { .sl-fs { display: none !important; } }
+</style>
+<script>
+(function () {
+  var bar = document.querySelector('.sl-fs');
+  var btn = bar.querySelector('.sl-fs-btn');
+  var timer = null;
+  function show() {
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  function toggle() {
+    var d = document;
+    if (d.fullscreenElement || d.webkitFullscreenElement) {
+      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    } else {
+      var el = d.documentElement;
+      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    }
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  document.addEventListener('mousemove', show, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  });
+})();
+</script>
 </body>
 </html>

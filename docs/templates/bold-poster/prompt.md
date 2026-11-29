@@ -8,8 +8,8 @@
 
 어느 형태든 너는 본 템플릿의 잡지 표지 같은 디자인 시스템을 100% 보존한 채 사용자의 실제 콘텐츠로 슬라이드를 재구성한다. 산출물은 두 가지 형식 중 하나다.
 
-- **PPTX (기본값)**: 사용자가 형식을 명시하지 않으면 §10 규칙에 따라 `.pptx`를 생성한다.
-- **HTML**: 사용자가 ".html로 만들어줘", "HTML로 받고 싶어" 같이 명시할 때만 생성한다.
+- **HTML (기본값)**: 본 템플릿과 동일한 단일 HTML 파일. 사용자가 형식을 명시하지 않으면 HTML로 만든다.
+- **PPTX**: 사용자가 ".pptx", "파워포인트", "PPT 파일"을 명시할 때만 §10 규칙에 따라 `.pptx`를 만든다.
 
 네가 동시에 해내야 할 세 가지는 다음과 같다.
 
@@ -45,9 +45,9 @@
 
 ### 2.3 레이아웃 그리드
 
-- 슬라이드 비율: 풀 화면 (`width:100vw; height:100vh`). 최종 출력은 16:9 또는 16:10 어느 비율에서도 살아남도록 디자인됐다.
-- 슬라이드 패딩: 기본 `48px 56px`. hero/closing은 `7vw` 좌우 여백, services/pillars는 `5vh 5vw` 또는 `5vh 6vw`.
-- 폰트 스케일은 `clamp(min, vw기반, max)` 패턴 유지. 예: `clamp(72px, 16vw, 220px)` 같은 hero 타이틀.
+- 슬라이드 비율: 16:9 무대를 가득 채운다 (`width:100cqw; height:100cqh`).
+- 슬라이드 패딩: 기본 `48px 56px`. hero/closing은 `7cqw` 좌우 여백, services/pillars는 `5cqh 5cqw` 또는 `5cqh 6cqw`.
+- 폰트 스케일은 `clamp(min, cqw기반, max)` 패턴 유지. 예: `clamp(72px, 16cqw, 220px)` 같은 hero 타이틀.
 - 그리드는 `display:grid; grid-template-columns: repeat(N, 1fr)` 패턴. `gap: 0`을 두고 셀 사이 1.5px `--dark` 보더로 구획을 나눈다 (financial grid, services grid).
 - 외곽 보더: 카드 그리드는 외곽 `border: 3px solid var(--dark)`, 내부 셀은 `border: 1.5px solid var(--dark)`. 보더 굵기 변경 금지.
 - 진행바: `.progress`는 화면 하단 5px 높이, `--red` fill, 슬라이드 진행에 따라 width 갱신.
@@ -59,7 +59,7 @@
 - **회전된 타이틀**: hero/closing의 디스플레이 헤드라인은 `transform: rotate(-4deg)` 또는 `rotate(-5deg)`로 살짝 기울인다. 빨간 단어는 `--red`, 검은 단어는 `--dark`. `red-quote`의 다층 텍스트 그림자: `text-shadow: 2px 2px 0 rgba(28,20,16,0.25), 4px 4px 0 rgba(28,20,16,0.2), 6px 6px 0 rgba(28,20,16,0.15)`. 그림자 거리·투명도 변경 금지.
 - **빨간 외칠 슬라이드**: `slide-red`는 background `--red`, 본문 색 `--bg`. 큰 인용 한 줄 + 작은 출처. 덱 한 개당 1~2장만 둔다.
 - **그리드 카드 보더**: 외곽 3px + 내부 1.5px. 셀 안 큰 숫자(Shrikhand, `--red`) + 작은 영문 라벨(Space Grotesk, `--dark`, letter-spacing 2px) + 본문 한 줄 + micro 부가 정보. 이 4단 구조 유지.
-- **회전된 stat-big**: `clamp(120px, 26vw, 320px)` Shrikhand `--red` `transform: rotate(-6deg)`. 한 슬라이드에 1개만.
+- **회전된 stat-big**: `clamp(120px, 26cqw, 320px)` Shrikhand `--red` `transform: rotate(-6deg)`. 한 슬라이드에 1개만.
 - **불릿 마커**: `bullet-list li::before { content: '\2014'; color: var(--red) }`은 본 템플릿의 시각적 마크업 패턴이다. 화면상의 보더/마커로만 쓰이며 본문 카피에는 em dash(U+2014)를 절대 사용하지 않는다. CSS의 `\2014`는 디자인 토큰이고, 본문 텍스트 노드의 em dash는 §4.7 규칙에 따라 금지다. 이 둘을 혼동하지 않는다.
 - **로드맵 노드**: `rm-track::before` 가로 라인 + 14px 원형 노드. 진행 단계에 따라 `.rm-done`(빨간 fill), `.rm-current`(흰 fill + 빨간 보더 + 빨간 0.22 투명도 글로우), 미정 단계(`--dark` fill + 회색 보더). 활성 단계는 항상 1개만.
 
@@ -148,7 +148,7 @@
 
 - 표지 hero-title: 회전된 3단 디스플레이. 1줄(검정) → 2줄(빨강 -4deg, 한 단계 큰 폰트) → 3줄(검정 +2deg). 단어 길이 균형을 맞춘다.
   - 예: `Bold` / `Poster` / `Group`, `우리는` / `다르게` / `만든다`, `2027` / `Vision` / `Deck`.
-- hero-meta (좌상단 `5vh, 7vw`): 발표 맥락 한 줄. 예: "3분기 전략 개요 · 2026 회계연도".
+- hero-meta (좌상단 `5cqh, 7cqw`): 발표 맥락 한 줄. 예: "3분기 전략 개요 · 2026 회계연도".
 - hero-tagline (우하단): `.tag-label` 영문/한글 라벨 + `.tag-body` 한국어 한 문장. 라벨은 빨강, body는 검정.
 - 마무리 close-big: 빨간색 회전 디스플레이 단어 1개. "감사합니다"는 본 템플릿의 디자인 패턴에 자연스럽지만, §4.6 메시지 우선 원칙에 따라 핵심 메시지 한 단어로 대체할 수 있다 (예: `Next`, `다음`, `2027`, `결정`).
 - close-sub: 한 문장 또는 두 문장 (한국어 60자 이내). 부드러운 마침표 톤. 이메일/도시/도메인을 한 줄로 둘 수 있다.
@@ -394,7 +394,7 @@
 
 PPTX 모드일 때는 추가로 다음을 점검한다.
 
-15. 슬라이드 사이즈가 16:9 또는 16:10 (`Inches(13.333) × Inches(7.5)` 또는 `Inches(8.333)`)인가.
+15. 슬라이드 사이즈가 16:9 (`Inches(13.333) × Inches(7.5)`)인가.
 16. 모든 텍스트 run에 Latin과 East Asian typeface 둘 다 `Pretendard`로 지정됐는가.
 17. 디스플레이 헤드라인의 회전(-4deg, -5deg, -6deg, +2deg)이 텍스트 박스 회전으로 반영됐는가.
 18. 빨간 외침 슬라이드의 배경 fill이 `--red` (`RGB(216, 0, 15)`)이고 글자색이 `--bg`(흰색)인가.
@@ -406,7 +406,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 ### 10.1 도구와 슬라이드 사이즈
 
 - Python `python-pptx` 라이브러리를 기본으로 쓴다. 사용자 환경이 다르면 그 환경에 맞춘다.
-- 슬라이드 크기는 16:9 와이드 (`prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(7.5)`). 본 템플릿은 풀 화면 비율이라 16:9가 자연스럽고, 16:10도 허용한다.
+- 슬라이드 크기는 16:9 와이드 (`prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(7.5)`). 본 템플릿은 풀 화면 비율이라 16:9가 자연스럽고, 16:9도 허용한다.
 - HTML 슬라이드 순서를 그대로 유지하고, 한 HTML 슬라이드 = 한 PPTX 슬라이드로 매핑한다.
 
 ### 10.2 디자인 토큰 매핑 (PPTX)

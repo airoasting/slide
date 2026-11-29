@@ -8,8 +8,8 @@
 
 어느 형태든 너는 본 템플릿의 디자인 시스템을 100% 보존한 채 사용자의 실제 콘텐츠로 슬라이드를 재구성한다. 산출물은 두 가지 형식 중 하나다.
 
-- **PPTX (기본값)**: 사용자가 형식을 명시하지 않으면 §10 규칙에 따라 `.pptx`를 생성한다.
-- **HTML**: 사용자가 ".html로 만들어줘", "HTML로 받고 싶어" 같이 명시할 때만 생성한다.
+- **HTML (기본값)**: 본 템플릿과 동일한 단일 HTML 파일. 사용자가 형식을 명시하지 않으면 HTML로 만든다.
+- **PPTX**: 사용자가 ".pptx", "파워포인트", "PPT 파일"을 명시할 때만 §10 규칙에 따라 `.pptx`를 만든다.
 
 네가 동시에 해내야 할 세 가지는 다음과 같다.
 
@@ -54,20 +54,20 @@
 
 ### 2.3 레이아웃 그리드
 
-- 슬라이드 풀스크린: `flex: 0 0 100vw; width: 100vw; height: 100vh`. 한 슬라이드 = 한 뷰포트.
-- 패딩: `var(--pad-y) var(--pad-x)` = `6vh 6vw`. 인용 슬라이드는 1.2배 패딩.
-- 모든 사이즈는 `vw`/`vh` 단위. `px` 고정값 도입 금지(보더 1px 제외).
+- 슬라이드 풀스크린: `flex: 0 0 100cqw; width: 100cqw; height: 100cqh`. 한 슬라이드 = 한 뷰포트.
+- 패딩: `var(--pad-y) var(--pad-x)` = `6cqh 6cqw`. 인용 슬라이드는 1.2배 패딩.
+- 모든 사이즈는 `cqw`/`cqh` 단위. `px` 고정값 도입 금지(보더 1px 제외).
 - 슬라이드 그리드: `grid-template-rows: auto 1fr auto`. 본 템플릿은 슬라이드 모두 중앙 정렬 플로팅 구성을 기본으로 한다 (`.slide--cover`, `.slide--statement`, `.slide--stats`, `.slide--list`, `.slide--quote`, `.slide--end`).
 - `--dur-slide: 0s; --dur-enter: 0s`. 모션은 거의 0이며 정적 호흡이 본 템플릿의 정서다. 차트 막대만 800ms scaleY 애니메이션이 있다.
 
 ### 2.4 데코레이션 시스템
 
 - 핀 시그니처 `.pin-annotation`: 모든 슬라이드 좌하단(`bottom: var(--pad-y) * 0.9; left: var(--pad-x)`)에 위치한 mono 노트 묶음. 페이지 번호 + 1~2줄 짧은 첨언 + 출처. 본 템플릿의 핵심 정체성.
-- pin-note: `font-family: var(--f-annotation)`(Courier Prime), 1.15vw, 색 `--c-accent`(틸). 1~3줄 짧은 메모처럼 작성한다.
+- pin-note: `font-family: var(--f-annotation)`(Courier Prime), 1.15cqw, 색 `--c-accent`(틸). 1~3줄 짧은 메모처럼 작성한다.
 - chrome `.slide-chrome` / foot `.slide-foot`: 옐로우 알파 1px 보더, mono 라벨 좌/우. 표지·선언·인용·종료에서는 숨김.
 - 28px 틸 룰 `.rule`: width 28px, height 1px, background `--c-accent`. 챕터·통계 슬라이드 상단 액센트.
 - kicker `.kicker`: mono 0.1em letter-spacing, 색 `--c-accent`(틸). 모든 슬라이드의 작은 카테고리 라벨.
-- 큰 quote-mark: `font-family: var(--f-display)` 7vw, 색 `--c-accent`(틸), weight 400. 본 템플릿의 시그니처 도형.
+- 큰 quote-mark: `font-family: var(--f-display)` 7cqw, 색 `--c-accent`(틸), weight 400. 본 템플릿의 시그니처 도형.
 - bullet-list: 자동 카운터(`counter-increment: list-counter`)로 mono 번호가 좌측에 붙는다. 번호 색은 `--c-accent`(틸).
 - 컴페어 두 패널: 좌측 `#1f2858` (어두운 네이비, "이전") + 우측 `#34407a` (밝은 네이비, "이후"). 두 색은 본 템플릿이 명시한 예외 hex이며 변경하지 않는다.
 - 차트 막대: 기본 색 `--c-fg-3`(약한 옐로우 알파), 강조 막대 `--c-fg`(밝은 옐로우). 800ms scaleY pop 애니메이션.
@@ -131,7 +131,7 @@
 
 ### 4.3 컬럼/카드 본문
 
-- pin-stat (`.slide--stats`): 디스플레이 폰트로 큰 숫자 5.5vw. suffix(`%`, `×`, `#1` 등)만 `<em>`으로 밝은 옐로우 강조. 라벨은 mono caption muted.
+- pin-stat (`.slide--stats`): 디스플레이 폰트로 큰 숫자 5.5cqw. suffix(`%`, `×`, `#1` 등)만 `<em>`으로 밝은 옐로우 강조. 라벨은 mono caption muted.
 - bullet-list 항목: 자동 mono 번호가 붙는다. 각 항목은 한 문장 30~60자, 동사 종결.
 - 컴페어 패널: `.compare-label` mono uppercase + h3(`<em>` 한 단어) + lead + bullet-list 3~4개.
 - 본문에서 `<em>` 등장 횟수: 헤드라인 1개 + 본문 1~2개. 한 슬라이드에 강조어 3개를 넘기지 않는다.
@@ -279,7 +279,7 @@
 - `<em>` 의 `font-style: normal; font-weight: 600; color: var(--c-emphasis)` 재정의
 - Cormorant Garamond italic 디스플레이 폰트 (라틴 글리프의 italic은 폰트 자체의 정체성)
 - 28px 틸 룰의 dimension
-- 큰 quote-mark의 7vw 크기와 0.6 line-height
+- 큰 quote-mark의 7cqw 크기와 0.6 line-height
 - bullet-list 자동 카운터 (`counter-increment: list-counter`)
 - 컴페어 패널의 두 hex 네이비 (`#1f2858`, `#34407a`)
 - 차트 막대 800ms scaleY 애니메이션
@@ -307,7 +307,7 @@
 
 사용자 요청이 본 템플릿의 9개 레이아웃 어디에도 맞지 않으면, 다른 템플릿으로 갈아타지 말고 본 템플릿의 디자인 시스템 안에서 새 레이아웃을 만든다.
 
-- 같은 폰트 패밀리 변수, 같은 색 변수, 같은 vw/vh 단위 패딩
+- 같은 폰트 패밀리 변수, 같은 색 변수, 같은 cqw/cqh 단위 패딩
 - 모든 슬라이드는 좌하단 pin-annotation을 유지한다 (페이지 번호 + 짧은 첨언)
 - 새 카드/박스가 필요하면 `.pin-stat`(가로 보더 1px + 디스플레이 큰 숫자) 패턴을 차용. 보더는 `--c-border`(옐로우 알파).
 - 한 톤의 페리윙클 네이비를 유지한다. 컴페어를 제외하면 모든 슬라이드 배경은 `--c-bg` 단일.
@@ -358,7 +358,7 @@
 - pin-annotation 누락. 본 템플릿의 모든 슬라이드는 좌하단에 페이지 번호 + 1~2줄 첨언이 있어야 한다.
 - pin-note를 광고 문구로 채우기. mono 톤의 짧고 단정적인 메모만.
 - 컴페어 슬라이드 두 패널을 동일 색으로 두기. 좌측은 어두운 네이비(`#1f2858`), 우측은 밝은 네이비(`#34407a`).
-- 큰 quote-mark의 색·크기를 변경. 7vw + `--c-accent`(틸) 그대로.
+- 큰 quote-mark의 색·크기를 변경. 7cqw + `--c-accent`(틸) 그대로.
 - 28px 틸 룰의 폭/높이 변경.
 - 차트 막대 색에 새 hex 도입. `--c-fg-3` 기본 + `--c-fg` 강조 두 종류만.
 - 슬라이드 사이 인덴테이션과 줄바꿈을 임의로 정리하기. 기존 들여쓰기를 유지한다.
@@ -366,7 +366,7 @@
 - 영어 직역체 한국어 ("~에 있어서", "~을 통해", "이 데이터는 ~를 보여준다"). 자연스러운 능동 동사·주어로 다시 쓴다.
 - 한 슬라이드 안에서 종결을 섞기 (`~한다`와 `~합니다` 혼용). 본문은 `~합니다`/`~입니다`로 통일한다.
 - 마무리에 "감사합니다" / "Thank you" / "Q&A" 문구. 본 템플릿은 짧은 명제 + 의견 안내로 닫는다.
-- PPTX 출력에서 슬라이드 비율을 4:3으로 두기. 본 템플릿은 와이드 풀스크린이며 PPTX는 16:10을 유지한다.
+- PPTX 출력에서 슬라이드 비율을 4:3으로 두기. 본 템플릿은 와이드 풀스크린이며 PPTX는 16:9를 유지한다.
 - PPTX의 `run.font.name`만 지정하고 East Asian typeface를 누락하기. Latin과 East Asian 둘 다 `Pretendard`로 지정해야 한국어가 라틴 폰트로 깨지지 않는다.
 
 ## 9. 출력 계약
@@ -393,14 +393,14 @@
 8. 새 폰트 import가 추가되지 않았는가.
 9. mono 라벨 letter-spacing이 0.06em ~ 0.1em 범위인가. 글자 사이에 공백 문자가 끼어 있지 않은가.
 10. pin-stat-val의 suffix(`%`, `×`, `건` 등)가 `<em>`으로 감싸져 옐로우 강조됐는가.
-11. 큰 quote-mark가 7vw + `--c-accent`(틸) 색으로 유지됐는가. 28px 틸 룰이 그대로인가.
+11. 큰 quote-mark가 7cqw + `--c-accent`(틸) 색으로 유지됐는가. 28px 틸 룰이 그대로인가.
 12. 컴페어 슬라이드의 좌측이 어두운 네이비(#1f2858), 우측이 밝은 네이비(#34407a)인가.
 13. 마무리 슬라이드가 "감사합니다" / "Thank you" / "Q&A" 가 아니라 한 명제 + 짧은 메타로 닫혔는가.
 14. 한 슬라이드 안에서 종결이 섞이지 않았는가 (`~한다`와 `~합니다` 혼용 금지).
 
 PPTX 모드일 때는 추가로 다음을 점검한다.
 
-15. 슬라이드 사이즈가 16:10 (`Inches(13.333) × Inches(8.333)`)인가.
+15. 슬라이드 사이즈가 16:9 (`Inches(13.333) × Inches(7.5)`)인가.
 16. 모든 텍스트 run에 Latin과 East Asian typeface 둘 다 `Pretendard`로 지정됐는가. 디스플레이 자리는 추가로 `Cormorant Garamond Italic` 라틴 우선 지정됐는가.
 17. 슬라이드 배경 fill이 `--c-bg`(#2a3870)이고 본문 글자색이 `--c-fg`(#E8D85C)인가.
 18. 큰 quote-mark가 `--c-accent`(#3a7878 틸)이고 stat suffix는 `--c-emphasis`(#F5E168 옐로우)인가.
@@ -412,7 +412,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 ### 10.1 도구와 슬라이드 사이즈
 
 - Python `python-pptx` 라이브러리를 기본으로 쓴다. 사용자 환경이 다르면 그 환경에 맞춘다.
-- 슬라이드 크기는 16:10 와이드. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(8.333)`. 본 템플릿이 와이드 풀스크린 기준으로 설계됐기 때문이다.
+- 슬라이드 크기는 16:9 와이드. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(7.5)`. 본 템플릿이 와이드 풀스크린 기준으로 설계됐기 때문이다.
 - HTML 슬라이드 순서를 그대로 유지하고, 한 HTML 슬라이드 = 한 PPTX 슬라이드로 매핑한다.
 
 ### 10.2 디자인 토큰 매핑 (PPTX)

@@ -6,7 +6,7 @@
 
 산출물은 두 형식 중 하나다.
 
-- **PPTX (기본값)**: 사용자가 형식을 명시하지 않으면 §10 규칙에 따라 `.pptx`를 생성한다.
+- **HTML (기본값)**: 본 템플릿과 동일한 단일 HTML 파일. 사용자가 형식을 명시하지 않으면 HTML로 만든다.
 - **PPTX**: 사용자가 ".pptx", "파워포인트", "PPT 파일", "deck 파일"을 명시할 때만 §10 규칙으로 만든다. 명시가 없으면 HTML로 응답하고 PPTX도 필요한지 한 줄로 묻는다.
 
 세 가지를 동시에 해낸다. 첫째, 단일 산출물(파일 하나)로 돌려준다. 외부 파일 분리, 새 폰트, 새 색 금지. 둘째, 콘텐츠는 디자인 스튜디오의 제품 브리프 톤으로 한 명제·한 디테일·한 숫자 구조를 따른다. 자랑보다 관찰, 형용사보다 동사. 셋째, 요청 범위만 정확히 수정하고 나머지는 손대지 않는다.
@@ -47,10 +47,10 @@
 
 ### 2.3 레이아웃 그리드
 
-- 슬라이드 비율은 16:10 풀스크린 스택. `.slide`는 `flex: 0 0 100vw; height: 100vh`이며 `#deck`이 가로로 N×100vw 폭을 가진다.
-- 모든 사이즈 토큰은 vw/vh 기반. `--pad-x: 5.5vw`, `--pad-y: 5.5vh`. `px` 고정값을 새로 도입하지 않는다.
-- 갭 토큰: `--gap-lg: 4.5vh`, `--gap-md: 2.8vh`, `--gap-sm: 1.4vh`. 카드/컬럼 간격은 이 셋 중 하나로 매핑한다.
-- 타입 스케일: `--sz-display: 12vw`, `--sz-h1: 7vw`, `--sz-h2: 4vw`, `--sz-h3: 2.4vw`, `--sz-lead: 1.5vw`, `--sz-body: 1.05vw`, `--sz-caption: 0.82vw`, `--sz-label: 0.7vw`.
+- 슬라이드 비율은 16:9 풀스크린 스택. `.slide`는 `flex: 0 0 100cqw; height: 100cqh`이며 `#deck`이 가로로 N×100cqw 폭을 가진다.
+- 모든 사이즈 토큰은 cqw/cqh 기반. `--pad-x: 5.5cqw`, `--pad-y: 5.5cqh`. `px` 고정값을 새로 도입하지 않는다.
+- 갭 토큰: `--gap-lg: 4.5cqh`, `--gap-md: 2.8cqh`, `--gap-sm: 1.4cqh`. 카드/컬럼 간격은 이 셋 중 하나로 매핑한다.
+- 타입 스케일: `--sz-display: 12cqw`, `--sz-h1: 7cqw`, `--sz-h2: 4cqw`, `--sz-h3: 2.4cqw`, `--sz-lead: 1.5cqw`, `--sz-body: 1.05cqw`, `--sz-caption: 0.82cqw`, `--sz-label: 0.7cqw`.
 - 슬라이드는 `grid-template-rows: auto 1fr auto`로 chrome / body / foot 3단을 가진다. cover/quote/end 등 chromeless 레이아웃은 `display: none`으로 chrome·foot을 죽인 변형이다.
 
 ### 2.4 데코레이션 시스템
@@ -59,8 +59,8 @@
 
 - **우드 글로우**: `.slide.dark::before`가 `rgba(122,78,36,0.28)` 래디얼 그라데이션을 우하단에서 흘린다. 콘텐츠는 `.slide.dark > *`가 `z-index: 1`로 글로우 위에 뜬다. 위치/크기/opacity 변경 금지.
 - **chrome / foot 1px 라인**: 본문 슬라이드 상·하단을 `1px solid var(--c-border)`(다크) 또는 `var(--c-border-light)`(라이트)로 가른다. 좌측 라벨, 우측 페이지 번호.
-- **info-card 시그니처**: 다크 슬라이드의 cover와 end에서 좌하/우측에 끼우는 크림 인셋. `background: var(--c-bg-light)`, `color: var(--c-fg-light)`, `max-width: 28vw`. 한 덱에서 cover와 end에만 등장.
-- **kicker**: 모든 본문 슬라이드 상단 한 줄. DM Mono 0.7vw, letter-spacing 0.12em, `color: var(--c-accent)`. 본 템플릿에서 색이 살아나는 거의 유일한 지점.
+- **info-card 시그니처**: 다크 슬라이드의 cover와 end에서 좌하/우측에 끼우는 크림 인셋. `background: var(--c-bg-light)`, `color: var(--c-fg-light)`, `max-width: 28cqw`. 한 덱에서 cover와 end에만 등장.
+- **kicker**: 모든 본문 슬라이드 상단 한 줄. DM Mono 0.7cqw, letter-spacing 0.12em, `color: var(--c-accent)`. 본 템플릿에서 색이 살아나는 거의 유일한 지점.
 - **bullet-list 대시 리더**: `.bullet-list li::before`가 `—`(번트 오렌지, DM Mono)를 그린다. CSS 데코레이션이라 본문에 em dash를 박지 않아도 된다. §4.7 em dash 금지 규칙은 그대로 유지.
 
 부수 마크: `.rule`(32px × 1px 번트 오렌지), `.compare-divider-line`(1px 세로선), `.bar-track` 1px 라인, `.mat-stat`의 `border-right: 1px solid var(--c-border)` 세로 디바이더. 모두 1px hairline.
@@ -142,7 +142,7 @@
 - 표지 `h1.display`: 두 줄 내외, 짧은 단어 단위 줄바꿈. "장인 / 정신" 같은 명사구 두 단어가 가장 잘 어울린다. 25자 이내.
 - 표지 `.cover-copy > .lead`: 한 문장 80자 이내.
 - 표지 `.info-card`: 두 줄 헤딩 + 한 줄 본문. "[스튜디오명] 디자인,<br/>[하는 일] 연구소입니다." 톤.
-- 표지 우하단: "[제품 카테고리] · [연도/월]" DM Mono 0.7vw.
+- 표지 우하단: "[제품 카테고리] · [연도/월]" DM Mono 0.7cqw.
 - 마무리 `h1.h1`: 두 줄 명제. "올바른 표면에서 시작합니다" 톤.
 - 마무리 `.info-card`: 헤딩 "연락처" (라벨이므로 명사구) / 본문 이메일·핸들·지역 3줄.
 - "감사합니다" / "Thank you" / "Q&A" 금지. 결론 명제 + 연락처로 닫는다.
@@ -290,7 +290,7 @@
 
 사용자 요청이 본 템플릿의 9개 레이아웃 어디에도 맞지 않으면, 다른 템플릿으로 갈아타지 말고 본 템플릿의 디자인 시스템 안에서 새 레이아웃을 만든다.
 
-- 같은 폰트 스택 (Bricolage Grotesque + Pretendard + DM Sans + DM Mono), 같은 색 변수, 같은 vw/vh 단위, 같은 1px hairline 어휘
+- 같은 폰트 스택 (Bricolage Grotesque + Pretendard + DM Sans + DM Mono), 같은 색 변수, 같은 cqw/cqh 단위, 같은 1px hairline 어휘
 - 모든 본문 슬라이드는 chrome (좌 라벨 / 우 인덱스) + body + foot (좌/우 라벨) 3단 유지. cover/quote/end만 chromeless
 - 새 카드/박스가 필요하면 `.info-card`(크림 인셋) 또는 `.mat-stat`(세로 디바이더)의 패턴을 그대로 차용
 - 새 색이 필요해 보이면 `--c-accent` 한 색만 강조, 나머지는 `--c-fg-2`/`--c-fg-3` 톤 차이로 위계를 만든다. 그래도 부족하면 사용자에게 묻고, 임의로 새 hex를 도입하지 않는다.
@@ -306,7 +306,7 @@
 | 4단계 로드맵 | `.compare-panel` × 4 + 사이 1px 라인 | 4컬럼 grid, 활성 단계만 `.bg-light` 위 다크 텍스트로 반전 |
 | 타임라인 (수평 N단계) | `.bar-track` 베이스라인 + `.bar-col` | 1px 가로선 위 단계 라벨. 활성 단계만 `.bar-fill.accent` |
 | FAQ / Q&A | `.list-head` + `.list-items` | 좌측 큰 "Q"(번트 오렌지, Bricolage 800), 우측 질문(h3) + 답변(lead.muted) |
-| 인용 / 단일 메시지 | `.slide--quote` 그대로 | chromeless. 8vw 따옴표 + 3.4vw 인용문, 마지막 단어만 `<em>` 강조 |
+| 인용 / 단일 메시지 | `.slide--quote` 그대로 | chromeless. 8cqw 따옴표 + 3.4cqw 인용문, 마지막 단어만 `<em>` 강조 |
 | 사이드바 + 본문 | `.split-left` 좁게 + 본문 영역 | 좌측 1/4 큰 kicker + 짧은 설명, 우측 3/4 `.bullet-list` 또는 `.mat-stat` |
 | 인덱스 / 목차 | `.list-items` 변형 | 좌측 번호(DM Mono, c-accent) + 우측 제목(h3) + 한 줄 설명. 항목 사이 1px hairline |
 
@@ -339,7 +339,7 @@
 - 한 슬라이드 안 종결 혼용(`~한다`/`~합니다`).
 - `.slide.dark > *`의 z-index 규칙 죽이기. 우드 글로우 위에 콘텐츠가 떠 있어야 한다.
 - `.slide.light`에 `.dark`를 같이 붙이기. 라이트는 글로우 없이 단독 사용.
-- PPTX 비율을 4:3으로 두기. 16:10 유지.
+- PPTX 비율을 4:3으로 두기. 16:9 유지.
 - PPTX `run.font.name`만 지정하고 East Asian typeface 누락. Latin과 East Asian 둘 다 `Pretendard`로 지정.
 
 ## 9. 출력 계약
@@ -373,7 +373,7 @@
 
 PPTX 모드 추가 점검.
 
-15. 슬라이드 사이즈 16:10 (`Inches(13.333) × Inches(8.333)`).
+15. 슬라이드 사이즈 16:9 (`Inches(13.333) × Inches(7.5)`).
 16. 모든 run에 Latin과 East Asian typeface 둘 다 `Pretendard`.
 17. 다크 슬라이드 fill = `--c-bg`(#232e26), 우드 글로우 부분 재현.
 18. info-card 인셋 fill = `--c-bg-light`(#ede6d0), 글자색 = `--c-fg-light`.
@@ -385,7 +385,7 @@ PPTX 모드 추가 점검.
 ### 10.1 도구와 슬라이드 사이즈
 
 - Python `python-pptx` 라이브러리를 기본으로 쓴다. 사용자 환경이 다르면 그 환경에 맞춘다.
-- 슬라이드 크기는 16:10 와이드. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(8.333)`. 본 템플릿이 16:10 풀스크린 기준으로 설계됐기 때문이다.
+- 슬라이드 크기는 16:9 와이드. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(7.5)`. 본 템플릿이 16:9 풀스크린 기준으로 설계됐기 때문이다.
 - HTML 슬라이드 순서를 그대로 유지하고, 한 HTML 슬라이드 = 한 PPTX 슬라이드로 매핑한다.
 
 ### 10.2 디자인 토큰 매핑 (PPTX)
@@ -433,7 +433,7 @@ PPTX 모드 추가 점검.
 - **PPTX 한계 고지**: 본 템플릿의 시각 정체성 중 다음 셋은 PPTX에서 부분 재현이다.
   - **우드 글로우(`.slide.dark::before` 래디얼 그라데이션)**: HTML의 ellipse + multi-stop + 70% transparent 조합과 정확히 같지 않다. 다크 슬라이드 우하단에 큰 타원 도형(보더 없음, fill = c-wood 28% transparency)을 한 장 깔아 분위기만 흉내 낸다.
   - **`.bullet-list::before` 대시 리더**: PPTX 불릿 마커는 글머리 기호 전용. `—` 글자를 직접 넣고 c-accent 색 + 0.5em 들여쓰기로 흉내 낸다.
-  - **info-card `max-width: 28vw` 반응형 폭**: PPTX는 고정 폭 인치 단위로 둔다. 한 슬라이드에 2~3in 폭으로 잡으면 비례가 맞는다.
+  - **info-card `max-width: 28cqw` 반응형 폭**: PPTX는 고정 폭 인치 단위로 둔다. 한 슬라이드에 2~3in 폭으로 잡으면 비례가 맞는다.
 - 폰트 폴백을 한 줄로 알려준다. 예: "Pretendard 미설치 환경에서는 맑은 고딕/Apple SD Gothic Neo로 폴백되며, 영문 디스플레이는 Bricolage Grotesque 미설치 시 Pretendard로 폴백됩니다."
 
 ## 11. 우선순위

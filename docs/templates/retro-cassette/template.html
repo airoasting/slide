@@ -34,7 +34,7 @@
   .deck { position: fixed; inset: 0; display: grid; place-items: center; }
   .stage {
     position: relative;
-    width: 100vw; height: 100vh;
+    width: 100cqw; height: 100cqh;
     overflow: hidden;
     background: var(--paper);
   }
@@ -93,10 +93,10 @@
   /* Single page-number marker, shared */
   .pagenum {
     position: absolute;
-    right: clamp(24px, 2.2vw, 44px);
-    bottom: clamp(20px, 2.2vh, 36px);
+    right: clamp(24px, 2.2cqw, 44px);
+    bottom: clamp(20px, 2.2cqh, 36px);
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: clamp(11px, 0.82vw, 13px);
+    font-size: clamp(11px, 0.82cqw, 13px);
     color: var(--ink);
     letter-spacing: 0.06em;
     z-index: 9;
@@ -105,10 +105,10 @@
   /* Single fixed nav hint, classed as caption so verifier passes */
   .nav-hint {
     position: fixed;
-    left: clamp(20px, 2vw, 36px);
-    bottom: clamp(16px, 2vh, 28px);
+    left: clamp(20px, 2cqw, 36px);
+    bottom: clamp(16px, 2cqh, 28px);
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: clamp(10px, 0.75vw, 12px);
+    font-size: clamp(10px, 0.75cqw, 12px);
     color: var(--ink);
     letter-spacing: 0.08em;
     opacity: 0.36;
@@ -153,15 +153,15 @@
     z-index: 5;
     display: grid;
     place-items: center;
-    width: clamp(60px, 6vw, 110px);
-    height: clamp(60px, 6vw, 110px);
+    width: clamp(60px, 6cqw, 110px);
+    height: clamp(60px, 6cqw, 110px);
     background: var(--ink);
     color: var(--paper);
     /* 12-point starburst shape via clip-path */
     clip-path: polygon(50% 0%, 60% 8%, 73% 4%, 76% 17%, 89% 18%, 87% 31%, 100% 35%, 92% 47%, 100% 60%, 87% 64%, 90% 77%, 76% 78%, 75% 91%, 62% 88%, 53% 100%, 42% 90%, 30% 96%, 25% 84%, 12% 86%, 13% 73%, 0% 70%, 7% 58%, 0% 47%, 11% 39%, 4% 27%, 17% 25%, 13% 12%, 27% 14%, 25% 1%, 38% 7%);
     font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 900;
-    font-size: clamp(22px, 2vw, 38px);
+    font-size: clamp(22px, 2cqw, 38px);
     letter-spacing: -0.01em;
   }
   .stamp {
@@ -169,7 +169,7 @@
     background: var(--red);
     color: var(--paper);
     z-index: 5;
-    padding: clamp(8px, 1vh, 14px) clamp(12px, 1.4vw, 22px);
+    padding: clamp(8px, 1cqh, 14px) clamp(12px, 1.4cqw, 22px);
     font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 900;
     line-height: 1;
@@ -181,7 +181,7 @@
 
   .s-cover .cover-frame {
     position: absolute;
-    inset: clamp(36px, 3.6vw, 72px) clamp(36px, 3.6vw, 72px) clamp(80px, 8vh, 120px);
+    inset: clamp(36px, 3.6cqw, 72px) clamp(36px, 3.6cqw, 72px) clamp(80px, 8cqh, 120px);
     z-index: 4;
     display: grid;
     grid-template-columns: 1fr;
@@ -190,10 +190,10 @@
 
   /* Petal cluster top-left — five overlapping perfect circles */
   .s-cover .petals {
-    top: clamp(36px, 4vh, 64px);
-    left: clamp(36px, 3.6vw, 72px);
-    width: clamp(280px, 22vw, 380px);
-    height: clamp(220px, 17.6vw, 304px);
+    top: clamp(36px, 4cqh, 64px);
+    left: clamp(36px, 3.6cqw, 72px);
+    width: clamp(280px, 22cqw, 380px);
+    height: clamp(220px, 17.6cqw, 304px);
   }
   .s-cover .petals .p1 { background: var(--red);    width: 50%; left: 0;   top: 28%; }
   .s-cover .petals .p2 { background: var(--orange); width: 38%; left: 14%; top: 50%; }
@@ -204,14 +204,14 @@
   /* Brand lockup next to petals */
   .s-cover .brand {
     position: absolute;
-    top: clamp(80px, 9vh, 140px);
-    left: clamp(280px, 28vw, 460px);
+    top: clamp(80px, 9cqh, 140px);
+    left: clamp(280px, 28cqw, 460px);
     z-index: 5;
   }
   .s-cover .brand .b1 {
     font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 900;
-    font-size: clamp(32px, min(3.4vw, 5.4vh), 56px);
+    font-size: clamp(32px, min(3.4cqw, 5.4cqh), 56px);
     color: var(--ink);
     line-height: 0.92;
     letter-spacing: -0.02em;
@@ -220,7 +220,7 @@
     margin-top: 4px;
     font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
     font-weight: 600;
-    font-size: clamp(15px, 1.1vw, 20px);
+    font-size: clamp(15px, 1.1cqw, 20px);
     color: var(--ink);
     letter-spacing: 0.02em;
   }
@@ -231,11 +231,11 @@
      where the diagonal ribbons sweep behind it. */
   .s-cover .hero {
     position: absolute;
-    left: clamp(36px, 3.6vw, 72px);
-    top: clamp(290px, 30vh, 440px);
+    left: clamp(36px, 3.6cqw, 72px);
+    top: clamp(290px, 30cqh, 440px);
     font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 900;
-    font-size: clamp(120px, min(14vw, 22vh), 280px);
+    font-size: clamp(120px, min(14cqw, 22cqh), 280px);
     color: var(--ink);
     line-height: 0.84;
     letter-spacing: -0.025em;
@@ -246,17 +246,17 @@
      the hero number and the footer row. */
   .s-cover .lockup {
     position: absolute;
-    left: clamp(36px, 3.6vw, 72px);
-    bottom: clamp(150px, 16vh, 240px);
+    left: clamp(36px, 3.6cqw, 72px);
+    bottom: clamp(150px, 16cqh, 240px);
     font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 900;
-    font-size: clamp(56px, min(7vw, 11vh), 130px);
+    font-size: clamp(56px, min(7cqw, 11cqh), 130px);
     color: var(--paper);
     -webkit-text-stroke: 0;
     line-height: 0.9;
     letter-spacing: -0.015em;
     background: var(--pink);
-    padding: clamp(8px, 1.2vh, 18px) clamp(18px, 1.8vw, 32px) clamp(6px, 0.8vh, 12px);
+    padding: clamp(8px, 1.2cqh, 18px) clamp(18px, 1.8cqw, 32px) clamp(6px, 0.8cqh, 12px);
     z-index: 4;
   }
 
@@ -266,8 +266,8 @@
   .s-cover .ribbons {
     position: absolute;
     right: 0;
-    top: clamp(160px, 18vh, 280px);
-    bottom: clamp(180px, 18vh, 280px);
+    top: clamp(160px, 18cqh, 280px);
+    bottom: clamp(180px, 18cqh, 280px);
     width: 52%;
     z-index: 3;
     pointer-events: none;
@@ -288,24 +288,24 @@
   /* Spec checklist column on the right */
   .s-cover .specs {
     position: absolute;
-    right: clamp(40px, 4vw, 80px);
-    top: clamp(260px, 32vh, 440px);
+    right: clamp(40px, 4cqw, 80px);
+    top: clamp(260px, 32cqh, 440px);
     z-index: 6;
     display: flex; flex-direction: column;
-    gap: clamp(54px, 6vh, 88px);
+    gap: clamp(54px, 6cqh, 88px);
   }
   .s-cover .spec {
     font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
     font-weight: 700;
-    font-size: clamp(14px, 1.1vw, 20px);
+    font-size: clamp(14px, 1.1cqw, 20px);
     color: var(--ink);
     letter-spacing: 0.04em;
     display: flex; align-items: center; gap: 10px;
   }
   .s-cover .spec .box {
     display: inline-block;
-    width: clamp(14px, 1.1vw, 20px);
-    height: clamp(14px, 1.1vw, 20px);
+    width: clamp(14px, 1.1cqw, 20px);
+    height: clamp(14px, 1.1cqw, 20px);
     border: 2px solid var(--ink);
     background: transparent;
   }
@@ -328,21 +328,21 @@
   /* Cover footer row */
   .s-cover .cfooter {
     position: absolute;
-    left: clamp(36px, 3.6vw, 72px);
-    right: clamp(36px, 3.6vw, 72px);
-    bottom: clamp(40px, 4vh, 72px);
+    left: clamp(36px, 3.6cqw, 72px);
+    right: clamp(36px, 3.6cqw, 72px);
+    bottom: clamp(40px, 4cqh, 72px);
     border-top: 1.5px solid var(--ink);
-    padding-top: clamp(14px, 1.6vh, 22px);
+    padding-top: clamp(14px, 1.6cqh, 22px);
     display: grid;
     grid-template-columns: auto 1fr auto auto;
-    gap: clamp(20px, 2vw, 40px);
+    gap: clamp(20px, 2cqw, 40px);
     align-items: center;
     z-index: 5;
   }
   .s-cover .cfooter .made {
     font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
     font-weight: 600;
-    font-size: clamp(13px, 0.9vw, 15px);
+    font-size: clamp(13px, 0.9cqw, 15px);
     color: var(--ink);
     letter-spacing: 0.04em;
   }
@@ -355,27 +355,27 @@
     display: flex; gap: 18px; align-items: center;
     font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
     font-weight: 700;
-    font-size: clamp(13px, 0.9vw, 15px);
+    font-size: clamp(13px, 0.9cqw, 15px);
     color: var(--ink);
     letter-spacing: 0.06em;
   }
   .s-cover .cfooter .nr .opt { display: flex; align-items: center; gap: 6px; }
   .s-cover .cfooter .nr .b {
-    width: clamp(13px, 1vw, 18px); height: clamp(13px, 1vw, 18px);
+    width: clamp(13px, 1cqw, 18px); height: clamp(13px, 1cqw, 18px);
     border: 2px solid var(--ink);
   }
   .s-cover .cfooter .nr .b.fill { background: var(--ink); }
   .s-cover .cfooter .seal {
     position: relative;
-    width: clamp(70px, 5.6vw, 96px);
-    height: clamp(70px, 5.6vw, 96px);
+    width: clamp(70px, 5.6cqw, 96px);
+    height: clamp(70px, 5.6cqw, 96px);
     background: var(--ink);
     color: var(--paper);
     clip-path: polygon(50% 0%, 60% 8%, 73% 4%, 76% 17%, 89% 18%, 87% 31%, 100% 35%, 92% 47%, 100% 60%, 87% 64%, 90% 77%, 76% 78%, 75% 91%, 62% 88%, 53% 100%, 42% 90%, 30% 96%, 25% 84%, 12% 86%, 13% 73%, 0% 70%, 7% 58%, 0% 47%, 11% 39%, 4% 27%, 17% 25%, 13% 12%, 27% 14%, 25% 1%, 38% 7%);
     display: grid; place-items: center;
     font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 900;
-    font-size: clamp(20px, 1.8vw, 30px);
+    font-size: clamp(20px, 1.8cqw, 30px);
     line-height: 1;
   }
   .s-cover .cfooter .stamp {
@@ -384,7 +384,7 @@
     padding: 6px 14px;
     font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 900;
-    font-size: clamp(14px, 1.1vw, 20px);
+    font-size: clamp(14px, 1.1cqw, 20px);
     transform: none;
     line-height: 1;
     letter-spacing: 0.02em;
@@ -393,7 +393,7 @@
   .s-cover .cfooter .stamp .lab2 {
     font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
     font-weight: 700;
-    font-size: clamp(11px, 0.7vw, 12px);
+    font-size: clamp(11px, 0.7cqw, 12px);
     letter-spacing: 0.18em;
     line-height: 1;
   }
@@ -406,23 +406,23 @@
     border-radius: 50%;
     z-index: 2;
   }
-  .s-manifesto .blob.b-red    { background: var(--red);    width: 16vmin; height: 16vmin; top: 8%;  left: 6%; }
-  .s-manifesto .blob.b-orange { background: var(--orange); width: 12vmin; height: 12vmin; top: 22%; left: 16%; }
-  .s-manifesto .blob.b-yellow { background: var(--yellow); width: 12vmin; height: 12vmin; top: 75%; left: 8%; }
-  .s-manifesto .blob.b-green  { background: var(--green);  width: 14vmin; height: 14vmin; top: 70%; left: 78%; }
-  .s-manifesto .blob.b-blue   { background: var(--blue);   width: 13vmin; height: 13vmin; top: 14%; left: 78%; }
-  .s-manifesto .blob.b-pink   { background: var(--pink);   width: 11vmin; height: 11vmin; top: 30%; left: 86%; }
+  .s-manifesto .blob.b-red    { background: var(--red);    width: 16cqmin; height: 16cqmin; top: 8%;  left: 6%; }
+  .s-manifesto .blob.b-orange { background: var(--orange); width: 12cqmin; height: 12cqmin; top: 22%; left: 16%; }
+  .s-manifesto .blob.b-yellow { background: var(--yellow); width: 12cqmin; height: 12cqmin; top: 75%; left: 8%; }
+  .s-manifesto .blob.b-green  { background: var(--green);  width: 14cqmin; height: 14cqmin; top: 70%; left: 78%; }
+  .s-manifesto .blob.b-blue   { background: var(--blue);   width: 13cqmin; height: 13cqmin; top: 14%; left: 78%; }
+  .s-manifesto .blob.b-pink   { background: var(--pink);   width: 11cqmin; height: 11cqmin; top: 30%; left: 86%; }
 
   .s-manifesto .stmt-wrap {
     position: relative; z-index: 5;
     height: 100%;
     display: grid; place-items: center;
-    padding: 0 clamp(80px, 12vw, 220px);
+    padding: 0 clamp(80px, 12cqw, 220px);
   }
   .s-manifesto .stmt {
     font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 900;
-    font-size: clamp(70px, min(8.4vw, 14vh), 168px);
+    font-size: clamp(70px, min(8.4cqw, 14cqh), 168px);
     line-height: 0.86;
     color: var(--ink);
     letter-spacing: -0.022em;
@@ -433,14 +433,14 @@
   }
   .s-manifesto .kicker {
     position: absolute;
-    top: clamp(36px, 4vh, 72px);
+    top: clamp(36px, 4cqh, 72px);
     left: 50%;
     transform: translateX(-50%);
     font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.32em;
-    font-size: clamp(12px, 0.92vw, 14px);
+    font-size: clamp(12px, 0.92cqw, 14px);
     color: var(--ink);
     z-index: 6;
   }
@@ -448,20 +448,20 @@
   /* ─── SLIDE 3 — CATALOGUE GRID (4-up product cards) ──────────── */
   .s-catalogue { background: var(--paper); }
   .s-catalogue .frame {
-    position: absolute; inset: clamp(36px, 3.6vw, 72px) clamp(36px, 3.6vw, 72px) clamp(72px, 7vh, 110px);
-    display: grid; grid-template-rows: auto 1fr; gap: clamp(20px, 2.2vh, 36px);
+    position: absolute; inset: clamp(36px, 3.6cqw, 72px) clamp(36px, 3.6cqw, 72px) clamp(72px, 7cqh, 110px);
+    display: grid; grid-template-rows: auto 1fr; gap: clamp(20px, 2.2cqh, 36px);
     z-index: 4;
   }
   .s-catalogue .topbar {
     display: flex; align-items: end; justify-content: space-between;
     border-bottom: 1.5px solid var(--ink);
-    padding-bottom: clamp(12px, 1.4vh, 22px);
+    padding-bottom: clamp(12px, 1.4cqh, 22px);
     gap: 30px;
   }
   .s-catalogue .topbar .ttl {
     font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 900;
-    font-size: clamp(52px, min(5.6vw, 9vh), 100px);
+    font-size: clamp(52px, min(5.6cqw, 9cqh), 100px);
     line-height: 0.9;
     letter-spacing: -0.018em;
     color: var(--ink);
@@ -472,14 +472,14 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.18em;
-    font-size: clamp(12px, 0.9vw, 14px);
+    font-size: clamp(12px, 0.9cqw, 14px);
     color: var(--ink);
     text-align: right;
   }
   .s-catalogue .grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: clamp(16px, 1.6vw, 26px);
+    gap: clamp(16px, 1.6cqw, 26px);
   }
   .s-catalogue .card {
     background: var(--paper);
@@ -488,7 +488,7 @@
     overflow: hidden;
   }
   .s-catalogue .card .topstrip {
-    height: clamp(18px, 2vh, 32px);
+    height: clamp(18px, 2cqh, 32px);
   }
   .s-catalogue .card.c-red    .topstrip { background: var(--red); }
   .s-catalogue .card.c-pink   .topstrip { background: var(--pink); }
@@ -496,16 +496,16 @@
   .s-catalogue .card.c-blue   .topstrip { background: var(--blue); }
 
   .s-catalogue .card .body {
-    padding: clamp(16px, 1.7vw, 24px) clamp(14px, 1.4vw, 20px);
-    display: flex; flex-direction: column; gap: clamp(10px, 1.2vh, 16px);
+    padding: clamp(16px, 1.7cqw, 24px) clamp(14px, 1.4cqw, 20px);
+    display: flex; flex-direction: column; gap: clamp(10px, 1.2cqh, 16px);
     flex: 1;
   }
   .s-catalogue .card .desc + .extras {
     display: flex; flex-direction: column; gap: 4px;
     border-top: 1px dashed var(--ink);
-    padding-top: clamp(8px, 1vh, 14px);
+    padding-top: clamp(8px, 1cqh, 14px);
     font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
-    font-size: clamp(14px, 0.9vw, 15px);
+    font-size: clamp(14px, 0.9cqw, 15px);
     color: var(--ink);
     line-height: 1.45;
    
@@ -516,24 +516,24 @@
   .s-catalogue .card .nm {
     font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 900;
-    font-size: clamp(28px, min(2.6vw, 4.6vh), 48px);
+    font-size: clamp(28px, min(2.6cqw, 4.6cqh), 48px);
     line-height: 0.94;
     color: var(--ink);
     letter-spacing: -0.012em;
   }
   .s-catalogue .card .desc {
     font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
-    font-size: clamp(14px, 0.95vw, 15px);
+    font-size: clamp(14px, 0.95cqw, 15px);
     line-height: 1.4;
     color: var(--ink);
     flex: 1;
   }
   .s-catalogue .card .specs {
     border-top: 1px dashed var(--ink);
-    padding-top: clamp(8px, 1vh, 14px);
+    padding-top: clamp(8px, 1cqh, 14px);
     display: flex; flex-direction: column; gap: 4px;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: clamp(11px, 0.78vw, 12px);
+    font-size: clamp(11px, 0.78cqw, 12px);
     color: var(--ink);
     letter-spacing: 0.02em;
   }
@@ -553,7 +553,7 @@
   }
   .s-stripe .ribbon-stack .rib {
     position: absolute;
-    height: clamp(40px, 6vh, 96px);
+    height: clamp(40px, 6cqh, 96px);
     width: 160%;
     left: -20%;
     transform-origin: 50% 50%;
@@ -567,35 +567,35 @@
 
   .s-stripe .quote-wrap {
     position: absolute;
-    left: clamp(40px, 4vw, 80px);
-    right: clamp(40px, 4vw, 80px);
+    left: clamp(40px, 4cqw, 80px);
+    right: clamp(40px, 4cqw, 80px);
     top: 50%;
     transform: translateY(-50%);
     z-index: 5;
     display: flex; flex-direction: column;
     align-items: flex-start;
-    gap: clamp(16px, 2vh, 28px);
+    gap: clamp(16px, 2cqh, 28px);
   }
   .s-stripe .qkicker {
     background: var(--paper);
-    padding: clamp(6px, 0.8vh, 12px) clamp(14px, 1.4vw, 22px);
+    padding: clamp(6px, 0.8cqh, 12px) clamp(14px, 1.4cqw, 22px);
     border: 1.5px solid var(--ink);
     font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.2em;
-    font-size: clamp(12px, 0.9vw, 14px);
+    font-size: clamp(12px, 0.9cqw, 14px);
     color: var(--ink);
   }
   .s-stripe .qbody {
     background: var(--paper);
-    padding: clamp(20px, 2.4vh, 40px) clamp(28px, 2.6vw, 48px);
+    padding: clamp(20px, 2.4cqh, 40px) clamp(28px, 2.6cqw, 48px);
     border: 1.5px solid var(--ink);
     box-shadow: 8px 8px 0 var(--ink);
     max-width: 78%;
     font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 900;
-    font-size: clamp(48px, min(5.4vw, 9vh), 110px);
+    font-size: clamp(48px, min(5.4cqw, 9cqh), 110px);
     line-height: 0.92;
     color: var(--ink);
     letter-spacing: -0.018em;
@@ -604,9 +604,9 @@
   .s-stripe .qattr {
     background: var(--ink);
     color: var(--paper);
-    padding: clamp(8px, 1vh, 14px) clamp(14px, 1.4vw, 22px);
+    padding: clamp(8px, 1cqh, 14px) clamp(14px, 1.4cqw, 22px);
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: clamp(12px, 0.85vw, 14px);
+    font-size: clamp(12px, 0.85cqw, 14px);
     letter-spacing: 0.04em;
   }
 
@@ -614,44 +614,44 @@
   .s-data { background: var(--paper); }
   .s-data .frame {
     position: absolute;
-    inset: clamp(36px, 3.6vw, 72px) clamp(36px, 3.6vw, 72px) clamp(72px, 7vh, 110px);
+    inset: clamp(36px, 3.6cqw, 72px) clamp(36px, 3.6cqw, 72px) clamp(72px, 7cqh, 110px);
     display: grid;
     grid-template-rows: auto 1fr;
-    gap: clamp(18px, 2vh, 32px);
+    gap: clamp(18px, 2cqh, 32px);
     z-index: 4;
   }
   .s-data .topbar {
     display: flex; align-items: end; justify-content: space-between;
     border-bottom: 1.5px solid var(--ink);
-    padding-bottom: clamp(12px, 1.4vh, 22px);
+    padding-bottom: clamp(12px, 1.4cqh, 22px);
     gap: 30px;
   }
   .s-data .topbar .ttl {
     font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 900;
-    font-size: clamp(48px, min(5vw, 8.5vh), 96px);
+    font-size: clamp(48px, min(5cqw, 8.5cqh), 96px);
     line-height: 0.9; letter-spacing: -0.014em;
     color: var(--ink);
   }
   .s-data .topbar .lab {
     font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif; font-weight: 700;
     text-transform: uppercase; letter-spacing: 0.18em;
-    font-size: clamp(12px, 0.9vw, 14px);
+    font-size: clamp(12px, 0.9cqw, 14px);
     color: var(--ink); text-align: right;
   }
   .s-data .body {
     display: grid;
     grid-template-columns: 0.9fr 1.6fr;
-    gap: clamp(28px, 3vw, 56px);
+    gap: clamp(28px, 3cqw, 56px);
   }
   .s-data .col-a {
     display: flex; flex-direction: column; justify-content: center;
-    gap: clamp(20px, 2.4vh, 36px);
+    gap: clamp(20px, 2.4cqh, 36px);
   }
   .s-data .stat .vbig {
     font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 900;
-    font-size: clamp(110px, min(11vw, 18vh), 240px);
+    font-size: clamp(110px, min(11cqw, 18cqh), 240px);
     line-height: 0.86;
     color: var(--red);
     letter-spacing: -0.025em;
@@ -663,12 +663,12 @@
   .s-data .stat .lab-tag {
     font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif; font-weight: 700;
     text-transform: uppercase; letter-spacing: 0.16em;
-    font-size: clamp(13px, 0.95vw, 15px);
+    font-size: clamp(13px, 0.95cqw, 15px);
     color: var(--ink); margin-top: 6px;
   }
   .s-data .stat .desc {
     font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
-    font-size: clamp(14px, 1vw, 17px);
+    font-size: clamp(14px, 1cqw, 17px);
     line-height: 1.5;
     color: var(--ink);
     max-width: 30ch;
@@ -684,22 +684,22 @@
     border-bottom: 0;
     border-left: 0;
     background: var(--paper);
-    padding: clamp(18px, 2vw, 28px) clamp(20px, 2vw, 28px) clamp(14px, 1.6vh, 22px);
+    padding: clamp(18px, 2cqw, 28px) clamp(20px, 2cqw, 28px) clamp(14px, 1.6cqh, 22px);
     display: grid;
     grid-template-rows: 1fr auto;
-    gap: clamp(10px, 1.2vh, 18px);
+    gap: clamp(10px, 1.2cqh, 18px);
     overflow: hidden;
   }
   .s-data .eq .bars {
     display: grid;
     grid-template-columns: repeat(8, 1fr);
-    gap: clamp(8px, 1vw, 16px);
+    gap: clamp(8px, 1cqw, 16px);
     align-items: end;
     height: 100%;
   }
   .s-data .eq .bcol {
     display: flex; flex-direction: column-reverse; justify-content: start;
-    height: 100%; gap: clamp(4px, 0.6vh, 8px);
+    height: 100%; gap: clamp(4px, 0.6cqh, 8px);
     /* Entrance animation: bars grow from 0 -> final height with stagger */
     transform-origin: 50% 100%;
     animation: rc-bar-rise 820ms cubic-bezier(0.4, 0, 0.2, 1) both;
@@ -741,13 +741,13 @@
        Labels render BELOW this line. */
     display: grid;
     grid-template-columns: repeat(8, 1fr);
-    gap: clamp(8px, 1vw, 16px);
+    gap: clamp(8px, 1cqw, 16px);
     border-top: 1.5px solid var(--ink);
-    padding-top: clamp(8px, 1vh, 14px);
+    padding-top: clamp(8px, 1cqh, 14px);
   }
   .s-data .eq .ticks .ticklab {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: clamp(11px, 0.8vw, 12px);
+    font-size: clamp(11px, 0.8cqw, 12px);
     color: var(--ink);
     letter-spacing: 0.04em;
     text-align: center;
@@ -757,10 +757,10 @@
   .s-quote { background: var(--paper); }
   .s-quote .qpetals {
     position: absolute;
-    top: clamp(36px, 4vh, 72px);
-    right: clamp(40px, 4vw, 80px);
-    width: clamp(220px, 22vw, 360px);
-    height: clamp(160px, 16vw, 260px);
+    top: clamp(36px, 4cqh, 72px);
+    right: clamp(40px, 4cqw, 80px);
+    width: clamp(220px, 22cqw, 360px);
+    height: clamp(160px, 16cqw, 260px);
     pointer-events: none;
     z-index: 3;
   }
@@ -772,9 +772,9 @@
 
   .s-quote .qframe {
     position: absolute;
-    left: clamp(40px, 4vw, 80px);
-    right: clamp(40px, 4vw, 80px);
-    bottom: clamp(110px, 12vh, 180px);
+    left: clamp(40px, 4cqw, 80px);
+    right: clamp(40px, 4cqw, 80px);
+    bottom: clamp(110px, 12cqh, 180px);
     z-index: 4;
   }
   .s-quote .qkicker {
@@ -782,14 +782,14 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.2em;
-    font-size: clamp(12px, 0.9vw, 14px);
+    font-size: clamp(12px, 0.9cqw, 14px);
     color: var(--red);
-    margin-bottom: clamp(14px, 1.6vh, 24px);
+    margin-bottom: clamp(14px, 1.6cqh, 24px);
   }
   .s-quote .qbody {
     font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 900;
-    font-size: clamp(56px, min(6.4vw, 10.5vh), 130px);
+    font-size: clamp(56px, min(6.4cqw, 10.5cqh), 130px);
     line-height: 0.9;
     color: var(--ink);
     letter-spacing: -0.018em;
@@ -797,22 +797,22 @@
   }
   .s-quote .qbody em { color: var(--blue); font-style: normal; }
   .s-quote .qattr-row {
-    margin-top: clamp(20px, 2.4vh, 36px);
-    display: flex; gap: clamp(14px, 1.4vw, 24px); align-items: center;
+    margin-top: clamp(20px, 2.4cqh, 36px);
+    display: flex; gap: clamp(14px, 1.4cqw, 24px); align-items: center;
     border-top: 1.5px solid var(--ink);
-    padding-top: clamp(10px, 1.2vh, 18px);
+    padding-top: clamp(10px, 1.2cqh, 18px);
   }
   .s-quote .qattr-row .who-tag {
     font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.16em;
-    font-size: clamp(13px, 0.92vw, 15px);
+    font-size: clamp(13px, 0.92cqw, 15px);
     color: var(--ink);
   }
   .s-quote .qattr-row .meta-tag {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: clamp(12px, 0.85vw, 14px);
+    font-size: clamp(12px, 0.85cqw, 14px);
     color: var(--ink);
     letter-spacing: 0.04em;
     opacity: 0.78;
@@ -821,57 +821,57 @@
   /* ─── SLIDE 7 — RELEASE SCHEDULE (tabular) ─────────────────── */
   .s-cal { background: var(--paper); }
   .s-cal .frame {
-    position: absolute; inset: clamp(36px, 3.6vw, 72px) clamp(36px, 3.6vw, 72px) clamp(72px, 7vh, 110px);
+    position: absolute; inset: clamp(36px, 3.6cqw, 72px) clamp(36px, 3.6cqw, 72px) clamp(72px, 7cqh, 110px);
     display: flex; flex-direction: column;
     z-index: 4;
   }
   .s-cal .topbar {
     display: flex; align-items: end; justify-content: space-between;
     border-bottom: 1.5px solid var(--ink);
-    padding-bottom: clamp(12px, 1.4vh, 22px);
+    padding-bottom: clamp(12px, 1.4cqh, 22px);
     gap: 30px;
-    margin-bottom: clamp(14px, 1.6vh, 24px);
+    margin-bottom: clamp(14px, 1.6cqh, 24px);
   }
   .s-cal .topbar .ttl {
     font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 900;
-    font-size: clamp(48px, min(5vw, 8.5vh), 96px);
+    font-size: clamp(48px, min(5cqw, 8.5cqh), 96px);
     line-height: 0.9; letter-spacing: -0.014em;
     color: var(--ink);
   }
   .s-cal .topbar .lab {
     font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif; font-weight: 700;
     text-transform: uppercase; letter-spacing: 0.18em;
-    font-size: clamp(12px, 0.9vw, 14px);
+    font-size: clamp(12px, 0.9cqw, 14px);
     color: var(--ink); text-align: right;
   }
   .s-cal .ledger { display: flex; flex-direction: column; gap: 0; flex: 1; }
   .s-cal .row {
     display: grid;
     grid-template-columns: 96px 1.4fr 0.9fr 0.6fr 64px;
-    gap: clamp(12px, 1.4vw, 24px);
+    gap: clamp(12px, 1.4cqw, 24px);
     align-items: center;
-    padding: clamp(10px, 1.2vh, 18px) 0;
+    padding: clamp(10px, 1.2cqh, 18px) 0;
     border-bottom: 1px solid rgba(58,37,22,0.22);
   }
   .s-cal .row.headrow { border-bottom: 1.5px solid var(--ink); padding: 8px 0; }
-  .s-cal .row.headrow > div { font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; font-size: clamp(11px, 0.75vw, 12px); color: var(--ink); }
-  .s-cal .date-tag { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: clamp(14px, 0.95vw, 16px); color: var(--ink); letter-spacing: 0.02em; }
+  .s-cal .row.headrow > div { font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; font-size: clamp(11px, 0.75cqw, 12px); color: var(--ink); }
+  .s-cal .date-tag { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: clamp(14px, 0.95cqw, 16px); color: var(--ink); letter-spacing: 0.02em; }
   .s-cal .ttl-row {
     font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 700;
-    font-size: clamp(22px, 1.7vw, 30px);
+    font-size: clamp(22px, 1.7cqw, 30px);
     line-height: 1.1;
     color: var(--ink);
     letter-spacing: -0.005em;
   }
   .s-cal .ttl-row em { color: var(--red); font-style: normal; }
-  .s-cal .ven { font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif; font-size: clamp(14px, 0.95vw, 15px); color: var(--ink); }
+  .s-cal .ven { font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif; font-size: clamp(14px, 0.95cqw, 15px); color: var(--ink); }
   .s-cal .chip {
     display: inline-flex; align-items: center; justify-content: center;
     padding: 4px 10px;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: clamp(11px, 0.75vw, 12px);
+    font-size: clamp(11px, 0.75cqw, 12px);
     font-weight: 500;
     letter-spacing: 0.06em;
     color: var(--paper);
@@ -898,8 +898,8 @@
   .s-colophon .ribbons {
     position: absolute;
     left: 0;
-    top: clamp(140px, 16vh, 240px);
-    bottom: clamp(160px, 16vh, 260px);
+    top: clamp(140px, 16cqh, 240px);
+    bottom: clamp(160px, 16cqh, 260px);
     width: 60%;
     z-index: 3;
     pointer-events: none;
@@ -919,10 +919,10 @@
 
   .s-colophon .col-petals {
     position: absolute;
-    bottom: clamp(80px, 9vh, 140px);
-    right: clamp(40px, 4vw, 80px);
-    width: clamp(180px, 18vw, 280px);
-    height: clamp(140px, 14vw, 220px);
+    bottom: clamp(80px, 9cqh, 140px);
+    right: clamp(40px, 4cqw, 80px);
+    width: clamp(180px, 18cqw, 280px);
+    height: clamp(140px, 14cqw, 220px);
     pointer-events: none;
     z-index: 4;
   }
@@ -933,8 +933,8 @@
 
   .s-colophon .titlewrap {
     position: absolute;
-    left: clamp(36px, 3.6vw, 72px);
-    top: clamp(40px, 5vh, 96px);
+    left: clamp(36px, 3.6cqw, 72px);
+    top: clamp(40px, 5cqh, 96px);
     z-index: 5;
     max-width: 92%;
   }
@@ -943,14 +943,14 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.22em;
-    font-size: clamp(12px, 0.9vw, 14px);
+    font-size: clamp(12px, 0.9cqw, 14px);
     color: var(--ink);
-    margin-bottom: clamp(14px, 1.6vh, 24px);
+    margin-bottom: clamp(14px, 1.6cqh, 24px);
   }
   .s-colophon .ttl {
     font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 900;
-    font-size: clamp(80px, min(9vw, 14vh), 180px);
+    font-size: clamp(80px, min(9cqw, 14cqh), 180px);
     line-height: 0.86;
     color: var(--ink);
     letter-spacing: -0.022em;
@@ -961,64 +961,82 @@
 
   .s-colophon .col-footer {
     position: absolute;
-    left: clamp(36px, 3.6vw, 72px);
-    bottom: clamp(70px, 8vh, 110px);
-    right: clamp(220px, 22vw, 320px);
+    left: clamp(36px, 3.6cqw, 72px);
+    bottom: clamp(70px, 8cqh, 110px);
+    right: clamp(220px, 22cqw, 320px);
     display: grid;
     grid-template-columns: 1.1fr 1fr 1.1fr;
-    gap: clamp(20px, 2.4vw, 44px);
+    gap: clamp(20px, 2.4cqw, 44px);
     z-index: 5;
   }
   .s-colophon .col-footer > div {
     border-top: 1.5px solid var(--ink);
-    padding-top: clamp(10px, 1.2vh, 16px);
+    padding-top: clamp(10px, 1.2cqh, 16px);
   }
   .s-colophon .col-footer .ftag {
     text-transform: uppercase; letter-spacing: 0.18em; font-weight: 700;
-    font-size: clamp(11px, 0.78vw, 13px);
+    font-size: clamp(11px, 0.78cqw, 13px);
     margin-bottom: 6px;
     color: var(--ink);
   }
   .s-colophon .col-footer .ftxt {
     font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
-    font-size: clamp(14px, 0.95vw, 15px);
+    font-size: clamp(14px, 0.95cqw, 15px);
     line-height: 1.5;
     color: var(--ink);
   }
 
   .s-colophon .seal-stack {
     position: absolute;
-    right: clamp(40px, 4vw, 80px);
-    top: clamp(40px, 5vh, 96px);
+    right: clamp(40px, 4cqw, 80px);
+    top: clamp(40px, 5cqh, 96px);
     display: flex; flex-direction: column; gap: 14px; align-items: end;
     z-index: 6;
   }
   .s-colophon .seal {
-    width: clamp(92px, 7.4vw, 130px);
-    height: clamp(92px, 7.4vw, 130px);
+    width: clamp(92px, 7.4cqw, 130px);
+    height: clamp(92px, 7.4cqw, 130px);
     background: var(--ink); color: var(--paper);
     clip-path: polygon(50% 0%, 60% 8%, 73% 4%, 76% 17%, 89% 18%, 87% 31%, 100% 35%, 92% 47%, 100% 60%, 87% 64%, 90% 77%, 76% 78%, 75% 91%, 62% 88%, 53% 100%, 42% 90%, 30% 96%, 25% 84%, 12% 86%, 13% 73%, 0% 70%, 7% 58%, 0% 47%, 11% 39%, 4% 27%, 17% 25%, 13% 12%, 27% 14%, 25% 1%, 38% 7%);
     display: grid; place-items: center;
     font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 900;
-    font-size: clamp(28px, 2.4vw, 42px);
+    font-size: clamp(28px, 2.4cqw, 42px);
     line-height: 0.9;
     letter-spacing: -0.01em;
     text-align: center;
   }
   .s-colophon .red-stamp {
     background: var(--red); color: var(--paper);
-    padding: clamp(8px, 1vh, 14px) clamp(14px, 1.4vw, 22px);
+    padding: clamp(8px, 1cqh, 14px) clamp(14px, 1.4cqw, 22px);
     font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 900;
-    font-size: clamp(20px, 1.6vw, 28px);
+    font-size: clamp(20px, 1.6cqw, 28px);
     line-height: 1;
     letter-spacing: 0.02em;
     transform: rotate(-3deg);
   }
 </style>
+<style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
 </head>
 <body>
+<div class="sl-frame">
 
 <div class="deck">
   <div class="stage">
@@ -1206,7 +1224,7 @@
               <div class="desc">역대 최대 실적입니다. Bloom Pedal 3차 생산분까지 완판되며 성장을 이끌었습니다.</div>
             </div>
             <div class="stat">
-              <div class="vbig" style="color: var(--blue); font-size: clamp(70px, min(7vw, 11vh), 150px);">61<span style="font-size: clamp(28px, min(3vw, 5vh), 60px); color: var(--ink); margin-left: 6px;">%</span></div>
+              <div class="vbig" style="color: var(--blue); font-size: clamp(70px, min(7cqw, 11cqh), 150px);">61<span style="font-size: clamp(28px, min(3cqw, 5cqh), 60px); color: var(--ink); margin-left: 6px;">%</span></div>
               <div class="lab-tag caption">재구매 고객</div>
               <div class="desc">올해 주문 5건 중 3건이 기존 고객에게서 나왔습니다.</div>
             </div>
@@ -1430,5 +1448,57 @@
   });
 </script>
 
+</div>
+<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
+<div class="sl-fs" role="toolbar" aria-label="화면 조작">
+  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
+  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .sl-fs-btn:focus { outline: none; }
+  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  @media print { .sl-fs { display: none !important; } }
+</style>
+<script>
+(function () {
+  var bar = document.querySelector('.sl-fs');
+  var btn = bar.querySelector('.sl-fs-btn');
+  var timer = null;
+  function show() {
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  function toggle() {
+    var d = document;
+    if (d.fullscreenElement || d.webkitFullscreenElement) {
+      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    } else {
+      var el = d.documentElement;
+      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    }
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  document.addEventListener('mousemove', show, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  });
+})();
+</script>
 </body>
 </html>

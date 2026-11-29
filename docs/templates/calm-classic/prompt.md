@@ -8,8 +8,8 @@
 
 어느 형태든 너는 본 템플릿의 디자인 시스템을 100% 보존한 채 사용자의 실제 콘텐츠로 슬라이드를 재구성한다. 산출물은 두 가지 형식 중 하나다.
 
-- **PPTX (기본값)**: 사용자가 형식을 명시하지 않으면 §10 규칙에 따라 `.pptx`를 생성한다.
-- **HTML**: 사용자가 ".html로 만들어줘", "HTML로 받고 싶어" 같이 명시할 때만 생성한다.
+- **HTML (기본값)**: 본 템플릿과 동일한 단일 HTML 파일. 사용자가 형식을 명시하지 않으면 HTML로 만든다.
+- **PPTX**: 사용자가 ".pptx", "파워포인트", "PPT 파일"을 명시할 때만 §10 규칙에 따라 `.pptx`를 만든다.
 
 네가 동시에 해내야 할 세 가지는 다음과 같다.
 
@@ -40,7 +40,7 @@
   - 라벨/캡션: `'Inter', sans-serif`
 - 한국어 본문은 Pretendard가 1순위로 잡혀 한국어가 깨지지 않는다. Playfair Display는 라틴 헤딩에서 작동하고, 한국어 헤딩은 Pretendard로 자동 폴백된다.
 - weight: 헤딩 400 (의도적으로 가벼움), 본문 300~400, 라벨 mono 500.
-- 글자 크기: `clamp(rem, vw, rem)` 패턴으로 반응형. 표지 h1은 `clamp(3rem, 6vw, 5.5rem)`, 본문 h2는 `clamp(1.8rem, 3.5vw, 3rem)`.
+- 글자 크기: `clamp(rem, cqw, rem)` 패턴으로 반응형. 표지 h1은 `clamp(3rem, 6cqw, 5.5rem)`, 본문 h2는 `clamp(1.8rem, 3.5cqw, 3rem)`.
 - 라벨 letter-spacing 권장치:
   - `.label` 카테고리 라벨: 0.18em ~ 0.22em (3px 트래킹 / 3rem 환산)
   - `.attribution`, `.timeline-item .year`, `.team-member span`, `.slide-closing p`: 0.16em ~ 0.22em (2~3px 트래킹) uppercase
@@ -51,18 +51,18 @@
 
 ### 2.3 레이아웃 그리드
 
-- 슬라이드 풀스크린: `width: 100vw; height: 100vh; position: absolute`. 한 슬라이드 = 한 뷰포트.
-- 패딩: `padding: 4vh 4vw`.
+- 슬라이드 풀스크린: `width: 100cqw; height: 100cqh; position: absolute`. 한 슬라이드 = 한 뷰포트.
+- 패딩: `padding: 4cqh 4cqw`.
 - 슬라이드 전환은 opacity 0.6s ease + visibility (페이드 인·아웃). horizontal pan이 아니라 absolute layered.
-- 모든 사이즈는 `vw`/`vh` / `rem` 단위. 차트 컨테이너는 `vh` 고정.
+- 모든 사이즈는 `cqw`/`cqh` / `rem` 단위. 차트 컨테이너는 `cqh` 고정.
 - 슬라이드 안 컨텐츠는 `.content` 컨테이너로 묶인다. `position: relative; z-index: 1`로 기하 데코 위에 떠 있다.
 
 ### 2.4 데코레이션 시스템
 
 - `.geo-decoration` / `.geo-circle` / `.geo-arc` / `.geo-ring`: 본 템플릿의 시그니처. 1px solid 또는 1px dashed `--line` 원·아치 도형. opacity 0.2~0.5로 페이지 한 모서리에 떠 있다. 슬라이드별로 위치·크기를 인라인 스타일로 다르게 둔다.
-- 표지 `.slide-title .geo-decoration`: 우하단, 30vw × 30vw 원, opacity 0.4. ::before로 inset 80% dashed 원 추가.
-- 마무리 `.slide-closing .geo-ring`: 중앙 50vw × 50vw 원, opacity 0.3. ::before로 inset 70% dashed 원.
-- `.vertical-line` / `.horizontal-accent`: 1px 옅은 실선 또는 강조선. 페이지 8vw 좌측 또는 하단 15vh 위치.
+- 표지 `.slide-title .geo-decoration`: 우하단, 30cqw × 30cqw 원, opacity 0.4. ::before로 inset 80% dashed 원 추가.
+- 마무리 `.slide-closing .geo-ring`: 중앙 50cqw × 50cqw 원, opacity 0.3. ::before로 inset 70% dashed 원.
+- `.vertical-line` / `.horizontal-accent`: 1px 옅은 실선 또는 강조선. 페이지 8cqw 좌측 또는 하단 15cqh 위치.
 - 라벨 `.label`: 단일 액센트 컬러 + 0.18em letter-spacing + uppercase. 모든 슬라이드의 카테고리 표시.
 - 통계 `.stat-item h4`: Playfair serif 2rem (예: `47%`, `12x`, `3.2M`).
 - 도형 `.card-icon`: 40×40 원형 보더, 가운데 로마 숫자 (I, II, III). 카드 슬라이드의 시그니처.
@@ -75,7 +75,7 @@
 ### 2.5 인터랙션 / 런타임
 
 - 슬라이드 전환: `.slide.active`로 토글. opacity 0.6s ease.
-- 우측 nav-dots(세로 배치, `right: 2vw; top: 50%`), 좌하단 nav-arrows 두 버튼, 우하단 mono 슬라이드 카운터.
+- 우측 nav-dots(세로 배치, `right: 2cqw; top: 50%`), 좌하단 nav-arrows 두 버튼, 우하단 mono 슬라이드 카운터.
 - 화살표 키 / 스페이스 지원.
 - Chart.js 막대·라인 차트는 슬라이드 진입 시 `chartReplay[slug]()` 호출로 800ms easing 애니메이션 재생.
 - `<script>` 블록은 그대로 유지한다. 슬라이드를 추가/삭제하면 nav-dot DOM과 totalSlides도 함께 갱신해야 한다 (현재 템플릿은 정적 nav-dot. 슬라이드 추가 시 `.nav-dot data-slide="N"`을 손으로 추가).
@@ -94,8 +94,8 @@
 | 6 | 3개 카드 | `.slide-cards` | 헤더 + 3카드 (원형 로마 숫자 아이콘 + h3 + 본문) |
 | 7 | 라인 차트 | `.slide-linechart` | 헤더(label + h2 + 우측 lead) + Chart.js 라인 그래프 |
 | 8 | 4단계 타임라인 | `.slide-timeline` | 1px 가로 라인 + 4 페이즈 (year + h4 + 본문) |
-| 9 | 팀 (4명) | `.slide-team` | 헤더 + 4명 그리드 (12vw 원형 아바타 + 이름 + 직책) |
-| 10 | 마무리 | `.slide-closing` | 중앙 큰 h1 + 짧은 lead + 연락처 + 50vw 점선 원 ring |
+| 9 | 팀 (4명) | `.slide-team` | 헤더 + 4명 그리드 (12cqw 원형 아바타 + 이름 + 직책) |
+| 10 | 마무리 | `.slide-closing` | 중앙 큰 h1 + 짧은 lead + 연락처 + 50cqw 점선 원 ring |
 
 ### 3.1 레이아웃 선택 가이드
 
@@ -134,7 +134,7 @@
 - 통계 라벨 `.stat-item span`: Inter caption 0.8rem uppercase 0.16em.
 - 카드 `.slide-cards .card`: 1px line 보더 + rgba(255,255,255,0.3) 옅은 fill + 40px 원형 아이콘 (로마 숫자 I·II·III·IV) + h3 + 본문.
 - timeline `.timeline-item`: 페이즈 year(uppercase 0.18em) + h4 Playfair + 본문.
-- team `.team-member`: 12vw 원형 아바타 + h4 Playfair + 직책(uppercase 0.16em).
+- team `.team-member`: 12cqw 원형 아바타 + h4 Playfair + 직책(uppercase 0.16em).
 - 본문 강조 색·`<em>` 사용 금지. 강조는 weight·서체(Playfair vs Inter)·라벨 uppercase로만.
 
 ### 4.4 출처 / 캡션
@@ -155,7 +155,7 @@
 - 표지 `.slide-title`:
   - `.label`: 발표 카테고리 (예: `투자 명제`, `사업 보고`).
   - h1: Playfair 가장 큰 글자, 한 단어 또는 한 줄.
-  - `.subtitle`: 한 문장, max-width 40vw, 색 secondary.
+  - `.subtitle`: 한 문장, max-width 40cqw, 색 secondary.
   - `.geo-decoration`: 우하단 점선 원, 변경하지 않는다.
 - 마무리 `.slide-closing`:
   - `.label`: `마무리` 또는 `Q&A` (본 템플릿 기본). 발표 톤에 맞게 교체 가능.
@@ -297,8 +297,8 @@ data: {
 - Playfair Display 헤딩 / Inter 본문 / Pretendard 1순위 한국어 폴백 시스템
 - 점선·실선 1px 원·아치 데코의 stroke 두께와 opacity (0.2~0.5)
 - 카드 슬라이드의 40px 원형 보더 + 로마 숫자 아이콘
-- 12vw 원형 팀 아바타
-- 50vw 점선 closing ring
+- 12cqw 원형 팀 아바타
+- 50cqw 점선 closing ring
 - timeline 1px 가로 라인
 - figure-caption italic Playfair (본 템플릿 정의 예외)
 - Chart.js 색 (블랙 + 점선 보조선)
@@ -330,7 +330,7 @@ data: {
 
 사용자 요청이 본 템플릿의 10개 레이아웃 어디에도 맞지 않으면, 다른 템플릿으로 갈아타지 말고 본 템플릿의 디자인 시스템 안에서 새 레이아웃을 만든다.
 
-- 같은 폰트(Playfair 헤딩 / Inter 본문 / Pretendard 1순위), 같은 색 변수, 같은 vw/vh 단위 패딩, 같은 데코 어휘(점선·실선 원, 1px 라인, 원형 보더)
+- 같은 폰트(Playfair 헤딩 / Inter 본문 / Pretendard 1순위), 같은 색 변수, 같은 cqw/cqh 단위 패딩, 같은 데코 어휘(점선·실선 원, 1px 라인, 원형 보더)
 - 새 카드/박스가 필요하면 `.slide-cards .card`(1px line + 옅은 fill + 원형 아이콘) 또는 `.timeline-item`(1px 보더 + serif 제목) 패턴을 차용
 - 새 색이 필요해 보이면 `--bg-secondary`(스톤), `--accent`(그레이지) 안에서 가른다. 그래도 부족하면 사용자에게 묻고, 임의로 새 hex를 도입하지 않는다.
 - 검증 테스트: 새 슬라이드를 기존 슬라이드 사이에 끼웠을 때 한 덱처럼 보이면 성공. 다른 템플릿이 끼어든 것처럼 보이면 다시 만든다.
@@ -388,7 +388,7 @@ data: {
 - 본문에 em dash(U+2014) 사용. 끊어 읽기는 콜론·쉼표·줄바꿈·문장 분리로 대체한다.
 - 영어 직역체 한국어 ("~에 있어서", "~을 통해", "이 데이터는 ~를 보여준다"). 자연스러운 능동 동사·주어로 다시 쓴다.
 - 한 슬라이드 안에서 종결을 섞기 (`~한다`와 `~합니다` 혼용). 본문은 `~합니다`/`~입니다`로 통일한다.
-- PPTX 출력에서 슬라이드 비율을 4:3으로 두기. 본 템플릿은 와이드 풀스크린이며 PPTX는 16:10을 유지한다.
+- PPTX 출력에서 슬라이드 비율을 4:3으로 두기. 본 템플릿은 와이드 풀스크린이며 PPTX는 16:9를 유지한다.
 - PPTX의 `run.font.name`만 지정하고 East Asian typeface를 누락하기. Latin과 East Asian 둘 다 `Pretendard`로 지정해야 한국어가 라틴 폰트로 깨지지 않는다.
 
 ## 9. 출력 계약
@@ -422,7 +422,7 @@ data: {
 
 PPTX 모드일 때는 추가로 다음을 점검한다.
 
-15. 슬라이드 사이즈가 16:10 (`Inches(13.333) × Inches(8.333)`)인가.
+15. 슬라이드 사이즈가 16:9 (`Inches(13.333) × Inches(7.5)`)인가.
 16. 모든 텍스트 run에 Latin과 East Asian typeface 둘 다 `Pretendard`로 지정됐는가. 헤딩 자리만 `Playfair Display` 라틴 우선 지정됐는가.
 17. 슬라이드 배경 fill이 `--bg-primary`(#ede8e0 본 페이퍼)인가. 보조 표면(이미지·아바타 자리)만 `--bg-secondary`인가.
 18. Chart.js의 색이 `RGBColor(0x1A, 0x1A, 0x1A)`(블랙) + `RGBColor(0xB8, 0xB0, 0xA4)`(점선) 두 톤으로 강제됐는가.
@@ -434,7 +434,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 ### 10.1 도구와 슬라이드 사이즈
 
 - Python `python-pptx` 라이브러리를 기본으로 쓴다. 사용자 환경이 다르면 그 환경에 맞춘다.
-- 슬라이드 크기는 16:10 와이드. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(8.333)`. 본 템플릿이 와이드 풀스크린 기준으로 설계됐기 때문이다.
+- 슬라이드 크기는 16:9 와이드. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(7.5)`. 본 템플릿이 와이드 풀스크린 기준으로 설계됐기 때문이다.
 - HTML 슬라이드 순서를 그대로 유지하고, 한 HTML 슬라이드 = 한 PPTX 슬라이드로 매핑한다.
 
 ### 10.2 디자인 토큰 매핑 (PPTX)
@@ -450,13 +450,13 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 ### 10.3 데코레이션 매핑
 
 - `.geo-decoration` 점선·실선 원: 자동 도형 원형, 보더 1pt `--line`, fill 없음. 점선은 dash style 적용. opacity 50%로 슬라이드 배경 위에.
-- `.geo-ring` 마무리 큰 원: 50vw × 50vw 직사각형 자동 도형(원), 보더 1pt `--line`, opacity 30%.
+- `.geo-ring` 마무리 큰 원: 50cqw × 50cqw 직사각형 자동 도형(원), 보더 1pt `--line`, opacity 30%.
 - `.label` 라벨: 텍스트 박스, 9~10pt Inter uppercase letter-spacing 흉내, 색 = `--accent`.
 - 헤더 텍스트: 좌상단 또는 좌중단 텍스트 박스. h1은 Playfair 60~80pt, h2는 32~48pt, h3는 18~22pt. weight 400.
 - 카드 원형 아이콘: 자동 도형 원 40pt, 보더 1pt `--line`, fill 없음, 가운데 로마 숫자(I·II·III) 16pt `--accent`.
 - 통계 큰 숫자(`.stat-item h4`): 28~32pt Playfair, 색 = `--text-primary`.
 - timeline 1px 가로 라인: 풀폭 직사각형 1pt `--line`.
-- 12vw 팀 아바타: 자동 도형 원, 보더 1pt `--line`, fill = `--bg-secondary`, 가운데 한 글자 이니셜 28pt `--accent`.
+- 12cqw 팀 아바타: 자동 도형 원, 보더 1pt `--line`, fill = `--bg-secondary`, 가운데 한 글자 이니셜 28pt `--accent`.
 - 차트: `XL_CHART_TYPE.COLUMN_CLUSTERED` 또는 `XL_CHART_TYPE.LINE`. 시리즈 색은 `--text-primary` (실선) + `--line` (점선 보조). 다른 시리즈가 필요하면 `--accent` 추가.
 
 ### 10.4 레이아웃 매핑 (10개)
@@ -471,8 +471,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 | 3개 카드 (`.slide-cards`) | 본 페이퍼 fill. 헤더 가운데 + 3컬럼 카드: 1pt line 보더 + rgba(255,255,255,0.3) fill + 40pt 원형 아이콘(I·II·III) + h3 + p |
 | 라인 차트 (`.slide-linechart`) | 본 페이퍼 fill. 헤더(label + h2 + 우측 lead) + line 차트(블랙 라인 + 점선 보조) |
 | 타임라인 (`.slide-timeline`) | 본 페이퍼 fill. 헤더 + 1pt 가로 라인 + 4 페이즈(year uppercase accent + h4 Playfair + p) |
-| 팀 (`.slide-team`) | 본 페이퍼 fill. 헤더 + 4명 그리드: 12vw 원형 아바타(`--bg-secondary` fill + 1pt 보더 + 한 글자 이니셜) + h4 Playfair + 직책 uppercase |
-| 마무리 (`.slide-closing`) | 본 페이퍼 fill. 중앙 큰 점선 원 ring(50vw 자동 도형 + inset dashed 70%). h1 핵심 명제(60~80pt Playfair) + lead uppercase + 연락처 |
+| 팀 (`.slide-team`) | 본 페이퍼 fill. 헤더 + 4명 그리드: 12cqw 원형 아바타(`--bg-secondary` fill + 1pt 보더 + 한 글자 이니셜) + h4 Playfair + 직책 uppercase |
+| 마무리 (`.slide-closing`) | 본 페이퍼 fill. 중앙 큰 점선 원 ring(50cqw 자동 도형 + inset dashed 70%). h1 핵심 명제(60~80pt Playfair) + lead uppercase + 연락처 |
 
 ### 10.5 콘텐츠 규칙 재적용
 
