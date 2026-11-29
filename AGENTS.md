@@ -77,7 +77,7 @@ Five rules. Canonical source: the `korean` skill's `references/korean-rules.md` 
 4. **No metaphor subjects.** Not `갈림길은`, `주범은`, `열쇠는`, `분수령은`, `승부처는`. Write `원인은`, `차이는`, `조건은`.
 5. **No coinages.** Not `앱화`, `잔차`. Spell it out.
 
-One sentence ending per deck (default `~습니다` for headlines, noun form for labels). Numbers, units, proper nouns and sources stay exactly as the user gave them.
+One sentence ending per deck: headlines end in `~함` / `~임` (개조식, e.g. `매출은 전년 대비 5.9% 증가함`, `회복의 조건은 인건비 비중 관리임`). Subtitles and body sentences use the same ending; labels and card titles are noun phrases. Use `~습니다` only when the user explicitly asks for it. Numbers, units, proper nouns and sources stay exactly as the user gave them.
 
 Measure it: `python3 ~/.claude/skills/korean/scripts/count-patterns.py <deck.html>`, or before assembly pipe the copy as text with `--genre slide`, prefixing every headline line with `#` (lines without `#` count as body). Target: zero gate violations (two-clause headline, headline over 40 chars, body sentence over 60, personification, metaphor subject) and zero 치명. Coinage candidates are a reference signal you check by eye. Fix the three worst lines it prints, re-measure, and include the score plus the three worst lines as before → after pairs in your final message. If 치명 remain after two passes, or the user asks for it, invoke the `korean` skill with "슬라이드 카피 윤문" for the full BLACK + four-critic pass.
 
