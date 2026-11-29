@@ -8,7 +8,7 @@
 
 어느 형태든 너는 본 템플릿의 디자인 시스템을 100% 보존한 채 사용자의 실제 콘텐츠로 슬라이드를 재구성한다. 산출물은 두 가지 형식 중 하나다.
 
-- **PPTX (기본값)**: 사용자가 형식을 명시하지 않으면 §10 규칙에 따라 `.pptx`를 생성한다.
+- **HTML (기본값)**: 본 템플릿과 동일한 단일 HTML 파일. 사용자가 형식을 명시하지 않으면 HTML로 만든다.
 - **PPTX**: 사용자가 ".pptx로 만들어줘", "파워포인트로 받고 싶어", "PPT 파일", "deck 파일" 같이 명시할 때 §10 규칙에 따라 `.pptx`를 만든다. 사용자가 형식을 명시하지 않으면 HTML로 응답하고, 같은 내용을 PPTX로도 받고 싶은지 한 줄로만 묻는다. 본 템플릿은 활자·여백·종이 질감이 정체성이라 PPTX보다 HTML 산출물을 1차로 권장한다.
 
 네가 동시에 해내야 할 세 가지는 다음과 같다.
@@ -60,10 +60,10 @@
 
 ### 2.3 레이아웃 그리드
 
-- 슬라이드 풀스크린: `flex: 0 0 100vw; width: 100vw; height: 100vh`. 한 슬라이드 = 한 뷰포트.
-- 패딩: `var(--pad-y) var(--pad-x) var(--pad-y) calc(var(--pad-x) + 3.5vw)` = `6vh 8vw 6vh 11.5vw`. 좌측에 사이드바 거터를 위한 추가 여백이 있다.
+- 슬라이드 풀스크린: `flex: 0 0 100cqw; width: 100cqw; height: 100cqh`. 한 슬라이드 = 한 뷰포트.
+- 패딩: `var(--pad-y) var(--pad-x) var(--pad-y) calc(var(--pad-x) + 3.5cqw)` = `6cqh 8cqw 6cqh 11.5cqw`. 좌측에 사이드바 거터를 위한 추가 여백이 있다.
 - 인용 슬라이드는 1.3배 패딩.
-- 모든 사이즈는 `vw`/`vh` 단위. `px` 고정값 도입 금지.
+- 모든 사이즈는 `cqw`/`cqh` 단위. `px` 고정값 도입 금지.
 - 슬라이드 그리드: `grid-template-rows: auto 1fr auto`. 표지·챕터·인용·종료에서는 chrome/foot 숨김.
 - 다크/라이트/크림 3톤: `.slide.dark`(블랙 fill 흰 글자), `.slide.light`(아이보리 fill 블랙 글자), `.slide.cream`(따뜻한 크림 fill).
 
@@ -73,8 +73,8 @@
 - chrome `.slide-chrome` / foot `.slide-foot`: `border-bottom: 1px solid var(--c-border)`(다크), `var(--c-border-light)`(라이트·크림). 표지·챕터·인용·종료에서는 숨김.
 - 36px 블랙 룰 `.rule` / `.chapter-rule`: width 36px, height 1px, background `--c-accent`(블랙). 챕터 슬라이드 상단 액센트.
 - bullet-list 시그니처: `.bullet-list li::before` content는 dash 글리프(유니코드 U+2014) + mono 폰트 + 색 `--c-fg-light-3`(약화). 이는 본 템플릿이 정의한 시각 장식이며 사용자 텍스트가 아니다. 사용자 본문에는 절대 dash 부호를 쓰지 않는다 (§4.7).
-- 인사이트 카드 `.insight-card`: 16px border-radius, 3vh × 2.5vw 패딩, 배경은 cream 톤(`--c-card-a/b/c` 모두 크림).
-- 인용 슬라이드: 다크 fill, Lora serif 큰 텍스트(3.2vw weight 400), max-width 75%.
+- 인사이트 카드 `.insight-card`: 16px border-radius, 3cqh × 2.5cqw 패딩, 배경은 cream 톤(`--c-card-a/b/c` 모두 크림).
+- 인용 슬라이드: 다크 fill, Lora serif 큰 텍스트(3.2cqw weight 400), max-width 75%.
 - compare 패널: 좌·우 두 패널, 사이 1px 보더. 우측 라벨 `.compare-label.after`만 블랙으로 강조.
 - 본 템플릿은 색·도형이 아니라 활자 자체가 데코다.
 
@@ -96,10 +96,10 @@
 | 2 | 챕터 | `.slide--chapter.dark` | mono 챕터 번호 + 36px 블랙 룰 + 큰 헤드라인(weight 200) + 짧은 설명 |
 | 3 | 선언 (Statement) | `.slide--statement.light` | kicker + 큰 h1 한 명제 + 1px rule |
 | 4 | 분할 (텍스트+이미지) | `.slide--split.light` | 좌 텍스트(kicker/h2/lead/불릿), 우 이미지 + 캡션 |
-| 5 | 통계 3열 | `.slide--stats.light > .stats-grid` | 3개 디스플레이 큰 숫자(5.5vw weight 200) + 라벨 + 출처 노트 |
+| 5 | 통계 3열 | `.slide--stats.light > .stats-grid` | 3개 디스플레이 큰 숫자(5.5cqw weight 200) + 라벨 + 출처 노트 |
 | 6 | 리스트 (원칙) | `.slide--list.light` | 좌 인트로 + 우 5개 dash 불릿 |
 | 7 | 비교 (Before/After) | `.slide--compare.light` | 좌 이전 / 우 이후 (after 라벨만 블랙 액센트) |
-| 8 | 인용 | `.slide--quote.dark` | 다크 fill, 큰 Lora 인용문(3.2vw) + 두 줄 mono 출처 |
+| 8 | 인용 | `.slide--quote.dark` | 다크 fill, 큰 Lora 인용문(3.2cqw) + 두 줄 mono 출처 |
 | 9 | 밀도 본문 | `.slide--dense.light` | 두 컬럼 장문 분석, 각 3 문단 |
 | 10 | 차트 | `.slide--chart.light` | 막대 차트 또는 시계열 |
 | 11 | 다이어그램 | `.slide--diagram.light` | 프로세스·매트릭스 도식 |
@@ -147,8 +147,8 @@
 
 ### 4.3 컬럼/카드 본문
 
-- stat-card: `.stat-value`(5.5vw weight 200 블랙) + `.stat-label`(본문 weight 300) + `.stat-note`(mono caption muted).
-- 인사이트 카드 `.insight-card`: Lora serif 제목(2.8vw weight 400) + 부제(serif 1.3vw weight 500) + 본문 weight 300.
+- stat-card: `.stat-value`(5.5cqw weight 200 블랙) + `.stat-label`(본문 weight 300) + `.stat-note`(mono caption muted).
+- 인사이트 카드 `.insight-card`: Lora serif 제목(2.8cqw weight 400) + 부제(serif 1.3cqw weight 500) + 본문 weight 300.
 - 컴페어 패널: `.compare-label` mono uppercase + h3(weight 400) + lead(weight 300) + dash 불릿.
 - bullet-list 항목: 한 문장 30~80자, 동사 종결. dash bullet은 자동 시각 장식이라 사용자가 입력할 필요가 없다.
 - dense 컬럼: `<h4>` mono uppercase 0.16em + `<p>` weight 300 line-height 1.72. 강조 필요시 weight 500으로 한 단어만 굵게(별도 클래스 도입은 피한다).
@@ -171,7 +171,7 @@
 
 - 표지 `.slide--cover`:
   - 우상단 절대 배치 mono 라벨: `사용자 리서치 종합 / 2026년 4월` 형식.
-  - cover-body: 큰 디스플레이 헤드라인(weight 200, 두 줄) + 1px rule(margin 1.5vh) + lead(muted, max-width 55%).
+  - cover-body: 큰 디스플레이 헤드라인(weight 200, 두 줄) + 1px rule(margin 1.5cqh) + lead(muted, max-width 55%).
   - cover-meta footer: 좌 `<팀 또는 매체> · <시점>`, 우 `라운드 N · 내부용` (mono uppercase).
 - 챕터 `.slide--chapter.dark`: chapter-num(mono 블랙 0.2em) + 36px 블랙 룰 + h1(weight 200, 두 줄) + 50% width muted lead.
 - 종료 `.slide--end.light`: 짧은 명제 + 메타 또는 연락처. `.slide--statement` 패턴을 단순화한 형태.
@@ -256,7 +256,7 @@
 
 **적용된 규칙 (체크리스트 형태)**
 
-- 인용문: Lora serif 3.2vw weight 400, 본문 그대로 옮김. 색·강조 0.
+- 인용문: Lora serif 3.2cqw weight 400, 본문 그대로 옮김. 색·강조 0.
 - 출처(quote-attr): mono uppercase muted 두 줄 (이름·역할 + 인터뷰 메타).
 - 슬라이드 톤: dark fill (블랙 배경, 흰 글자). 인용은 무게감을 위해 다크.
 - chrome/foot 숨김(인용 슬라이드는 자동 숨김).
@@ -339,7 +339,7 @@
 
 사용자 요청이 본 템플릿의 18개 레이아웃 어디에도 맞지 않으면, 다른 템플릿으로 갈아타지 말고 본 템플릿의 디자인 시스템 안에서 새 레이아웃을 만든다.
 
-- 같은 폰트 패밀리 변수, 같은 색 변수, 같은 vw/vh 단위 패딩, 같은 ultra-light 활자 weight (디스플레이 200, 본문 300)
+- 같은 폰트 패밀리 변수, 같은 색 변수, 같은 cqw/cqh 단위 패딩, 같은 ultra-light 활자 weight (디스플레이 200, 본문 300)
 - 모든 본문 슬라이드는 chrome / body / foot 3행 그리드를 유지한다
 - 새 카드/박스가 필요하면 `.stat-card`(상단 1px 보더 + weight 200 큰 숫자) 또는 `.insight-card`(크림 fill + 16px radius + Lora 제목) 패턴을 차용
 - 색은 추가하지 않는다. 강조는 weight·서체·여백으로만.
@@ -399,7 +399,7 @@
 - 슬라이드 사이 인덴테이션과 줄바꿈을 임의로 정리하기. 기존 들여쓰기를 유지한다.
 - 영어 직역체 한국어 ("~에 있어서", "~을 통해", "이 데이터는 ~를 보여준다"). 자연스러운 능동 동사·주어로 다시 쓴다.
 - 한 슬라이드 안에서 종결을 섞기 (`~한다`와 `~합니다` 혼용). 본문은 `~합니다`/`~입니다`로 통일한다.
-- PPTX 출력에서 슬라이드 비율을 4:3으로 두기. 본 템플릿은 와이드 풀스크린이며 PPTX는 16:10을 유지한다.
+- PPTX 출력에서 슬라이드 비율을 4:3으로 두기. 본 템플릿은 와이드 풀스크린이며 PPTX는 16:9를 유지한다.
 - PPTX의 `run.font.name`만 지정하고 East Asian typeface를 누락하기. Latin과 East Asian 둘 다 `Pretendard`로 지정해야 한국어가 라틴 폰트로 깨지지 않는다.
 - PPTX에서 Lora·Jost 폰트 fallback을 직접 지정하기. OS 기본 시스템 폰트로 자연 폴백되도록 둔다.
 
@@ -434,7 +434,7 @@
 
 PPTX 모드일 때는 추가로 다음을 점검한다.
 
-15. 슬라이드 사이즈가 16:10 (`Inches(13.333) × Inches(8.333)`)인가.
+15. 슬라이드 사이즈가 16:9 (`Inches(13.333) × Inches(7.5)`)인가.
 16. 모든 텍스트 run에 Latin과 East Asian typeface 둘 다 `Pretendard`로 지정됐는가. serif 자리만 `Lora` 라틴 우선 지정됐는가.
 17. 슬라이드 배경 fill: 라이트(#fafadf), 크림(#f5f0e4), 다크(#1a1a16)가 정확히 적용됐는가.
 18. 사용자에게 PPTX 변환 시 활자·여백 손실이 발생할 수 있다는 한 줄 안내를 했는가.
@@ -446,7 +446,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 ### 10.1 도구와 슬라이드 사이즈
 
 - Python `python-pptx` 라이브러리를 기본으로 쓴다. 사용자 환경이 다르면 그 환경에 맞춘다.
-- 슬라이드 크기는 16:10 와이드. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(8.333)`. 본 템플릿이 와이드 풀스크린 기준으로 설계됐기 때문이다.
+- 슬라이드 크기는 16:9 와이드. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(7.5)`. 본 템플릿이 와이드 풀스크린 기준으로 설계됐기 때문이다.
 - HTML 슬라이드 순서를 그대로 유지하고, 한 HTML 슬라이드 = 한 PPTX 슬라이드로 매핑한다.
 
 ### 10.2 디자인 토큰 매핑 (PPTX)

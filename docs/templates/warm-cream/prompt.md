@@ -6,7 +6,7 @@
 
 산출물은 두 형식 중 하나다.
 
-- **PPTX (기본값)**: 사용자가 형식을 명시하지 않으면 §10 규칙에 따라 `.pptx`를 생성한다.
+- **HTML (기본값)**: 본 템플릿과 동일한 단일 HTML 파일. 사용자가 형식을 명시하지 않으면 HTML로 만든다.
 - **PPTX**: 사용자가 ".pptx", "파워포인트", "PPT 파일", "deck 파일"을 명시할 때만 §10 규칙으로 만든다. 명시가 없으면 HTML로 응답하고 PPTX도 필요한지 한 줄로 묻는다.
 
 세 가지를 동시에 해낸다. 첫째, 단일 산출물(파일 하나)로 돌려준다. 외부 파일 분리, 새 폰트, 새 색 도입 금지. 둘째, 콘텐츠는 supper club 호스트가 게스트에게 보내는 손편지 어조로, 환영 + 약속 + 다음 자리 구조를 따른다. 셋째, 요청 범위만 정확히 수정하고 나머지는 손대지 않는다.
@@ -40,19 +40,19 @@
 
 ### 2.3 레이아웃 그리드
 
-- 슬라이드 비율 16:10 풀스크린. `.deck.stage`가 `100vw × 100vh` 크림 페이퍼.
+- 슬라이드 비율 16:9 풀스크린. `.deck.stage`가 `100cqw × 100cqh` 크림 페이퍼.
 - 슬라이드 전환: `.slide`는 `position: absolute; inset: 0`이고 `.slide.active`만 `opacity: 1`로 표시. 280ms ease 페이드. 단순한 cross-fade 인터랙션.
-- 사이즈는 `clamp(min, vw, max)` 패턴. 예: `clamp(82px, 8.8vw, 180px)` (cover title). 모든 패딩과 폰트 크기가 viewport에 비례.
-- 페이지 번호 `.pagenum`: 우하단 `clamp(36px, 3.6vw, 80px)` 인셋, "01 / 08" 포맷. 모든 슬라이드에 표시.
+- 사이즈는 `clamp(min, cqw, max)` 패턴. 예: `clamp(82px, 8.8cqw, 180px)` (cover title). 모든 패딩과 폰트 크기가 viewport에 비례.
+- 페이지 번호 `.pagenum`: 우하단 `clamp(36px, 3.6cqw, 80px)` 인셋, "01 / 08" 포맷. 모든 슬라이드에 표시.
 - nav-hint `.nav-hint`: 좌하단 "← / → · space" 작은 텍스트.
 
 ### 2.4 데코레이션 시스템
 
 여섯 시각 요소가 정체성을 만든다.
 
-- **`.pill` outlined 버튼**: `border: 1.5px solid var(--ink)`, `border-radius: 999px`, 패딩 `clamp(8px,1vh,14px) clamp(20px,2vw,32px)`. 모든 CTA·태그·도시명 라벨이 핀 모양 핀이다.
+- **`.pill` outlined 버튼**: `border: 1.5px solid var(--ink)`, `border-radius: 999px`, 패딩 `clamp(8px,1cqh,14px) clamp(20px,2cqw,32px)`. 모든 CTA·태그·도시명 라벨이 핀 모양 핀이다.
 - **`.pill-divider`**: pill과 pill 사이를 가르는 `|` 글자 (clamp 18~24px, opacity 0.7).
-- **`.ed-badge` 둥근 번호**: `width/height: clamp(34px, 2.6vw, 44px)`, `border: 1.5px solid var(--ink)`, `border-radius: 50%`. 에디션 번호를 담는 동그라미.
+- **`.ed-badge` 둥근 번호**: `width/height: clamp(34px, 2.6cqw, 44px)`, `border: 1.5px solid var(--ink)`, `border-radius: 50%`. 에디션 번호를 담는 동그라미.
 - **`.rect-tag` 사각 라벨**: `border: 1.5px solid var(--ink)`, no border-radius. 짧은 태그 ("식사가 아닌, 저녁 한때" 톤).
 - **점선·실선 디바이더**: `.s-index .card`의 `.card-top`은 `1px solid rgba(181,61,42,0.32)`, `.meta-row`는 `1px dashed rgba(181,61,42,0.32)`. info-row나 calendar 행도 비슷한 hairline.
 - **`.seats-pill.sold-out`**: pill 내부 fill을 `--ink`로 채우고 글자를 `--paper`로 반전. 매진 / 핵심 상태 표시 전용.
@@ -335,7 +335,7 @@
 - 한 슬라이드 안 종결 혼용(`~한다`/`~합니다`).
 - `.s-quote` 인용문에서 `.it-emph`(Pretendard / Fraunces 500)를 italic으로 두기. 템플릿이 normal로 강제한다.
 - `.seats-pill.sold-out`을 일반 상태에 적용. 매진 / 활성 상태에만.
-- PPTX 비율을 4:3으로. 16:10 유지.
+- PPTX 비율을 4:3으로. 16:9 유지.
 - PPTX `run.font.name`만 지정. Latin과 East Asian 둘 다 `Pretendard`로 지정.
 
 ## 9. 출력 계약
@@ -369,7 +369,7 @@
 
 PPTX 모드 추가.
 
-15. 슬라이드 사이즈 16:10 (`Inches(13.333) × Inches(8.333)`).
+15. 슬라이드 사이즈 16:9 (`Inches(13.333) × Inches(7.5)`).
 16. 모든 run에 Latin과 East Asian typeface 둘 다 `Pretendard`.
 17. 페이퍼 fill = `RGBColor(0xFA, 0xF1, 0xE2)`, 모든 잉크 = `RGBColor(0xB5, 0x3D, 0x2A)`.
 18. 도트 텍스처는 PPTX 부분 재현(§10.6).
@@ -378,7 +378,7 @@ PPTX 모드 추가.
 
 ### 10.1 도구와 사이즈
 
-- Python `python-pptx`. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(8.333)`. 16:10.
+- Python `python-pptx`. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(7.5)`. 16:9.
 - HTML 슬라이드 순서 그대로 1:1 매핑.
 
 ### 10.2 디자인 토큰 매핑

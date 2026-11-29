@@ -1,6 +1,12 @@
 {
   "slug": "kearney-purple",
   "name": "커니 퍼플",
+  "aliases": [
+    "커니",
+    "커니 퍼플",
+    "Kearney",
+    "Kearney Purple"
+  ],
   "tagline": "화이트 캔버스 위 시그니처 퍼플 레일과 가는 숫자. 운영·조달 혁신 보고에 맞춘 실행형 톤.",
   "mood": [
     "실행 중심",

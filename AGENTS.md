@@ -10,6 +10,10 @@ This document is your operating manual. Read it once at the start of any deck-bu
 
 For every deck-building request, follow this exact sequence. Do **not** skip the clarifying step or the preview step.
 
+### Step 0. If the user names a template, skip the picking
+
+If the user names a template or a firm style ("McKinsey style", "맥킨지 스타일로", "베인 레드로"), look the name up in `docs/index.json` against `slug`, `name` and `aliases`. If exactly one template matches, skip Steps 1 to 4 and go straight to Step 5 with it. If several match or none does, start at Step 1.
+
 ### Step 1. Ask the user about occasion and mood
 
 Before reading any files, ask the user:
@@ -57,9 +61,25 @@ Wait for the user to pick.
 Once the user picks:
 
 1. Clone the chosen template's full folder into the user's project workspace.
-2. Adapt every slide per the rules in §3 (preserve / replace / extend).
+2. **Run Step 5.5 (copy gate) on the final headlines, subtitles and body copy first.** Only then adapt every slide per the rules in §3 (preserve / replace / extend).
 3. If the user's deck needs more slides than the template's demo holds, duplicate existing layouts to fit; if it needs fewer, drop slides from the bottom. Update page-number labels.
 4. **If a slide needs a layout the template doesn't have, design it from scratch using the template's design system**: same fonts, same color palette, same decorative vocabulary, same spacing rhythm, same component grammar. Do not bail back to the user; do not pick a different template; do not import a new visual language. The new slide should look like a natural extension of the template, not a graft. (See §5: designing missing layouts.)
+
+### Step 5.5. Korean copy gate (before assembling HTML)
+
+Run this on the final content (headlines, subtitles, body copy) **before** you paste anything into the template HTML. Fixing copy after assembly changes character counts and breaks layouts.
+
+Five rules. Canonical source: the `korean` skill's `references/korean-rules.md` §3, mirrored in this repo's `references/content-rules.md` §4.7.
+
+1. **One claim per headline.** Never join two claims with `~고,` / `~며,` / `~지만,`. The second claim goes to the subtitle or the body.
+2. **Headline ≤ 40 characters, body sentence ≤ 60.** Split the claim; don't clip words.
+3. **No human verbs on inanimate subjects.** Not `가격이 만들었다`, `쿠폰이 재방문을 사지 못했다`, `매장이 발목을 잡았다`. Metrics rise, fall, grow, shrink.
+4. **No metaphor subjects.** Not `갈림길은`, `주범은`, `열쇠는`, `분수령은`, `승부처는`. Write `원인은`, `차이는`, `조건은`.
+5. **No coinages.** Not `앱화`, `잔차`. Spell it out.
+
+One sentence ending per deck (default `~습니다` for headlines, noun form for labels). Numbers, units, proper nouns and sources stay exactly as the user gave them.
+
+Measure it: `python3 ~/.claude/skills/korean/scripts/count-patterns.py <deck.html>`, or before assembly pipe the copy as text with `--genre slide`, prefixing every headline line with `#` (lines without `#` count as body). Target: zero gate violations (two-clause headline, headline over 40 chars, body sentence over 60, personification, metaphor subject) and zero 치명. Coinage candidates are a reference signal you check by eye. Fix the three worst lines it prints, re-measure, and include the score plus the three worst lines as before → after pairs in your final message. If 치명 remain after two passes, or the user asks for it, invoke the `korean` skill with "슬라이드 카피 윤문" for the full BLACK + four-critic pass.
 
 ### Step 6. Open the final deck in the browser, send the file path
 
@@ -70,6 +90,12 @@ Open the finished deck with `open <path>`. Send the user a message like:
 > [One line about what you did and any caveats.]"
 
 This applies to **every artifact you produce**: preview files, intermediate iterations, final deck. Always open it, always send the path.
+
+---
+
+### Skill vs. site prompt (keep them separate)
+
+This manual is for agents using the repo as a skill. Read `template.html` (the design) and, if useful, `prompt.md` (the rules) straight from `docs/templates/<slug>/`. Do not read `prompt-bundle.md`: it is a generated copy for site visitors who download only the prompt, with `template.html` and sibling files pasted in as appendices. It repeats files you already have and costs context. The `.githooks/pre-commit` hook regenerates the bundles (and `docs/index.json` when a `template.json` changes) on every commit that touches those sources. Connect it once per clone with `git config core.hooksPath .githooks`; without it, run `node scripts/build-prompts.mjs` yourself.
 
 ---
 
@@ -129,6 +155,7 @@ Once you've cloned the template's folder into the user's workspace, follow these
 - **Slide-level CSS classes** (e.g. `.s-toc`, `.slide--quote`, `.layout-cover`). These carry the visual identity.
 - **Decorative elements**: corner brackets, paper grain, geometric shapes, illustrated SVGs, hand-drawn doodles. They are part of the system, not optional ornament.
 - **The navigation runtime**: whether it's `deck-stage.js`, an inline keyboard handler, scroll-snap, or nothing. Whatever the template uses, keep using.
+- **The 16:9 stage and the fullscreen button.** Every template is 16:9 regardless of window shape. Templates with `deck-stage.js` scale a 1920×1080 canvas and carry a control bar (prev, count, next, Reset, fullscreen). All other templates wrap the body in `<div class="sl-frame">` (styled by `<style id="sl-169">`) and add a bottom-right fullscreen button (`.sl-fs`, also the F key) just before `</body>`. Keep both. Size new content in `cqw`/`cqh` (stage units), never `vw`/`vh` (window units), or it will overflow the stage when the window is not 16:9. Deck-stage templates are drawn in px at 1920×1080.
 
 ### Always replace (this is the user's content)
 
@@ -183,16 +210,14 @@ A good test: open your new slide between two existing slides in the deck. If it 
 
 ---
 
-## 6. Common pitfalls
+## 6. Common pitfalls (design)
 
-- **Don't skip Step 1.** Even if the brief is detailed, ask about occasion and mood explicitly. The user's stated **taste** almost always reveals something the brief alone didn't.
-- **Don't skip the previews in Step 4.** A title slide is the fastest, cheapest way for the user to feel which template is right. Don't talk them through tradeoffs in prose; show them.
+- **Don't build from `prompt.md` alone.** `prompt.md` describes the rules; the design lives in `template.html`. Always clone `template.html` and replace content. Rebuilding from the prompt gets the palette and fonts right but the layouts, components and decoration wrong.
 - **Don't substitute fonts.** "Inter is similar enough", no, the typography is the design system. If the original Cormorant Garamond doesn't load, fix the import, don't replace the family.
 - **Don't recolor.** Even small accent shifts break the palette's harmony.
 - **Don't combine layouts from different templates.** Each template is a closed visual system. Mixing slide A from `rough-grid` with slide B from `neon-yellow` will look amateur. (This is **different** from §5: extending one template is fine; mashing two templates is not.)
 - **Don't strip "extra" decoration thinking it's noise.** Corner brackets, paper grain, SVG ornaments, they are part of the identity.
 - **Don't try to "modernize" old templates**: they're working as designed. If a template feels dated, pick a different template, don't edit the existing one.
-- **Don't forget to open the file in the browser.** Every preview, every iteration, every final deck. Use `open <path>`.
 
 ---
 
@@ -205,6 +230,7 @@ After **every artifact** you produce (title-slide previews, intermediate iterati
 
 For the final deck, also include:
 - A one-line note about which template you picked and why (the **tone match**).
+- The copy-gate result from Step 5.5: score, gate violations, and the three worst lines as before → after pairs.
 - Any caveats (e.g., "I designed slides 4 and 7 from scratch using the template's design system since you needed a comparison table and a 4-column timeline that the demo deck didn't include").
 
 Do not narrate every step you took. The user wants the artifact + the path + a one-line rationale, not a transcript.

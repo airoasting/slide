@@ -30,7 +30,7 @@
   .deck { position: fixed; inset: 0; display: grid; place-items: center; }
   .stage {
     position: relative;
-    width: 100vw; height: 100vh;
+    width: 100cqw; height: 100cqh;
     overflow: hidden;
     background: var(--paper);
   }
@@ -42,7 +42,7 @@
     background-image:
       linear-gradient(to right, var(--grid) 1px, transparent 1px),
       linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-    background-size: clamp(28px, 2.2vw, 44px) clamp(28px, 2.2vw, 44px);
+    background-size: clamp(28px, 2.2cqw, 44px) clamp(28px, 2.2cqw, 44px);
     pointer-events: none;
     z-index: 1;
   }
@@ -87,10 +87,10 @@
      two so the chrome elements don't collide on any slide. */
   .pagenum {
     position: absolute;
-    right: clamp(28px, 2.4vw, 48px);
-    bottom: clamp(48px, 4.8vh, 76px);
+    right: clamp(28px, 2.4cqw, 48px);
+    bottom: clamp(48px, 4.8cqh, 76px);
     font-family: 'DM Mono', ui-monospace, monospace;
-    font-size: clamp(11px, 0.82vw, 13px);
+    font-size: clamp(11px, 0.82cqw, 13px);
     color: var(--ink);
     letter-spacing: 0.06em;
     z-index: 9;
@@ -104,24 +104,24 @@
   .hairlines::after {
     content: '';
     position: absolute;
-    left: clamp(36px, 3.6vw, 80px);
-    right: clamp(36px, 3.6vw, 80px);
+    left: clamp(36px, 3.6cqw, 80px);
+    right: clamp(36px, 3.6cqw, 80px);
     height: 1.5px;
     background: var(--ink);
     z-index: 4;
     pointer-events: none;
   }
-  .hairlines::before { top: clamp(28px, 2.6vh, 48px); }
-  .hairlines::after  { bottom: clamp(20px, 2vh, 32px); }
+  .hairlines::before { top: clamp(28px, 2.6cqh, 48px); }
+  .hairlines::after  { bottom: clamp(20px, 2cqh, 32px); }
 
   /* Fixed nav hint — sits above the bottom hairline, same vertical level
      as the page number on the opposite side, so neither overlaps the rule. */
   .nav-hint {
     position: fixed;
-    left: clamp(36px, 3.6vw, 80px);
-    bottom: clamp(48px, 4.8vh, 76px);
+    left: clamp(36px, 3.6cqw, 80px);
+    bottom: clamp(48px, 4.8cqh, 76px);
     font-family: 'DM Mono', ui-monospace, monospace;
-    font-size: clamp(10px, 0.75vw, 12px);
+    font-size: clamp(10px, 0.75cqw, 12px);
     color: var(--ink);
     letter-spacing: 0.08em;
     opacity: 0.4;
@@ -168,21 +168,21 @@
 
   .s-cover .titlewrap {
     position: absolute;
-    left: clamp(36px, 3.6vw, 80px);
-    top: clamp(80px, 9vh, 160px);
+    left: clamp(36px, 3.6cqw, 80px);
+    top: clamp(80px, 9cqh, 160px);
     z-index: 5;
     max-width: 60%;
   }
   .s-cover .title {
     font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
     font-weight: 400;
-    font-size: clamp(100px, min(11vw, 18vh), 200px);
+    font-size: clamp(100px, min(11cqw, 18cqh), 200px);
     line-height: 0.92;
     letter-spacing: -0.008em;
     color: var(--ink);
   }
   .s-cover .subkicker {
-    margin-top: clamp(20px, 2.2vh, 36px);
+    margin-top: clamp(20px, 2.2cqh, 36px);
     display: flex; flex-direction: column; gap: 6px;
   }
   .s-cover .subkicker .l {
@@ -190,47 +190,47 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.18em;
-    font-size: clamp(13px, 1vw, 16px);
+    font-size: clamp(13px, 1cqw, 16px);
     color: var(--ink);
   }
   .s-cover .subkicker .ed {
     font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
-    font-size: clamp(28px, min(2.8vw, 4.6vh), 50px);
+    font-size: clamp(28px, min(2.8cqw, 4.6cqh), 50px);
     line-height: 1.1;
     color: var(--ink);
   }
 
   /* Pixel-glitch column on the right side of the cover */
   .s-cover .pixel-glitch {
-    top: clamp(60px, 6vh, 120px);
-    right: clamp(36px, 3.6vw, 80px);
-    width: clamp(280px, 32vw, 560px);
-    bottom: clamp(110px, 12vh, 200px);
+    top: clamp(60px, 6cqh, 120px);
+    right: clamp(36px, 3.6cqw, 80px);
+    width: clamp(280px, 32cqw, 560px);
+    bottom: clamp(110px, 12cqh, 200px);
   }
 
   /* QR block top-right */
   .s-cover .qr-block {
-    top: clamp(60px, 6vh, 120px);
-    right: clamp(120px, 8vw, 200px);
-    width: clamp(58px, 4.2vw, 84px);
-    height: clamp(58px, 4.2vw, 84px);
+    top: clamp(60px, 6cqh, 120px);
+    right: clamp(120px, 8cqw, 200px);
+    width: clamp(58px, 4.2cqw, 84px);
+    height: clamp(58px, 4.2cqw, 84px);
   }
 
   /* Vertical right-side label column (reads as a stack of micro-text,
      replacing the Korean column in the reference). */
   .s-cover .vstack {
     position: absolute;
-    right: clamp(36px, 3.6vw, 60px);
+    right: clamp(36px, 3.6cqw, 60px);
     top: 50%;
     transform: translateY(-50%);
     z-index: 5;
     display: flex; flex-direction: column;
-    gap: clamp(10px, 1.2vh, 18px);
+    gap: clamp(10px, 1.2cqh, 18px);
     align-items: end;
   }
   .s-cover .vstack .v-row {
     font-family: 'DM Mono', ui-monospace, monospace;
-    font-size: clamp(12px, 0.9vw, 15px);
+    font-size: clamp(12px, 0.9cqw, 15px);
     line-height: 1;
     color: var(--ink);
     letter-spacing: 0.04em;
@@ -243,23 +243,23 @@
     /* Constrained to the left half so it never runs under the right-side
        pixel-glitch column on any viewport. */
     position: absolute;
-    left: clamp(36px, 3.6vw, 80px);
-    right: clamp(680px, 40vw, 880px);
-    bottom: clamp(82px, 8vh, 120px);
+    left: clamp(36px, 3.6cqw, 80px);
+    right: clamp(680px, 40cqw, 880px);
+    bottom: clamp(82px, 8cqh, 120px);
     display: flex; justify-content: flex-start; align-items: end;
     z-index: 5;
-    gap: clamp(28px, 3vw, 56px);
+    gap: clamp(28px, 3cqw, 56px);
   }
   .s-cover .cfooter .colf {
     font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
-    font-size: clamp(14px, 0.92vw, 15px);
+    font-size: clamp(14px, 0.92cqw, 15px);
     line-height: 1.45;
     color: var(--ink);
   }
   .s-cover .cfooter .colf .ftag {
     font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
     font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em;
-    font-size: clamp(11px, 0.78vw, 13px);
+    font-size: clamp(11px, 0.78cqw, 13px);
     margin-bottom: 4px;
     color: var(--ink);
   }
@@ -270,8 +270,8 @@
   .s-manifesto { background: var(--paper); }
   .s-manifesto .stmt-wrap {
     position: absolute;
-    left: clamp(60px, 8vw, 160px);
-    right: clamp(60px, 8vw, 160px);
+    left: clamp(60px, 8cqw, 160px);
+    right: clamp(60px, 8cqw, 160px);
     top: 50%;
     transform: translateY(-50%);
     z-index: 5;
@@ -280,7 +280,7 @@
   .s-manifesto .stmt {
     font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
     font-weight: 400;
-    font-size: clamp(56px, min(6.4vw, 11vh), 120px);
+    font-size: clamp(56px, min(6.4cqw, 11cqh), 120px);
     line-height: 1.05;
     letter-spacing: -0.005em;
     color: var(--ink);
@@ -290,22 +290,22 @@
     font-weight: 500;
   }
   .s-manifesto .attr {
-    margin-top: clamp(28px, 3vh, 50px);
-    display: flex; gap: clamp(14px, 1.4vw, 24px); align-items: center;
+    margin-top: clamp(28px, 3cqh, 50px);
+    display: flex; gap: clamp(14px, 1.4cqw, 24px); align-items: center;
     border-top: 1px solid var(--ink);
-    padding-top: clamp(10px, 1.2vh, 18px);
+    padding-top: clamp(10px, 1.2cqh, 18px);
   }
   .s-manifesto .attr .who {
     font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.16em;
-    font-size: clamp(12px, 0.85vw, 14px);
+    font-size: clamp(12px, 0.85cqw, 14px);
     color: var(--ink);
   }
   .s-manifesto .attr .meta-tag {
     font-family: 'DM Mono', ui-monospace, monospace;
-    font-size: clamp(12px, 0.82vw, 14px);
+    font-size: clamp(12px, 0.82cqw, 14px);
     color: var(--ink);
     letter-spacing: 0.04em;
     opacity: 0.78;
@@ -317,48 +317,48 @@
   .s-index { background: var(--paper); }
   .s-index .frame {
     position: absolute;
-    inset: clamp(76px, 8vh, 130px) clamp(36px, 3.6vw, 80px) clamp(100px, 10vh, 150px);
+    inset: clamp(76px, 8cqh, 130px) clamp(36px, 3.6cqw, 80px) clamp(100px, 10cqh, 150px);
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
-    gap: clamp(20px, 2.2vh, 36px);
+    gap: clamp(20px, 2.2cqh, 36px);
     z-index: 5;
   }
   .s-index .topbar {
     display: flex; align-items: end; justify-content: space-between;
     border-bottom: 1.5px solid var(--ink);
-    padding-bottom: clamp(12px, 1.4vh, 22px);
+    padding-bottom: clamp(12px, 1.4cqh, 22px);
     gap: 30px;
   }
   .s-index .topbar .h {
     font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
-    font-size: clamp(48px, min(5vw, 8.5vh), 100px);
+    font-size: clamp(48px, min(5cqw, 8.5cqh), 100px);
     line-height: 0.95;
     color: var(--ink);
   }
   .s-index .topbar .lab-tag {
     font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
     font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em;
-    font-size: clamp(12px, 0.9vw, 14px);
+    font-size: clamp(12px, 0.9cqw, 14px);
     color: var(--ink); text-align: right;
   }
   .s-index .list {
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr 1fr;
-    gap: clamp(14px, 2vh, 28px) clamp(28px, 3vw, 56px);
+    gap: clamp(14px, 2cqh, 28px) clamp(28px, 3cqw, 56px);
   }
   .s-index .row { align-self: stretch; }
   .s-index .row {
     display: grid;
     grid-template-columns: 56px 1fr;
-    gap: clamp(12px, 1.4vw, 22px);
+    gap: clamp(12px, 1.4cqw, 22px);
     border-bottom: 1px solid rgba(31, 43, 224, 0.18);
-    padding-bottom: clamp(12px, 1.4vh, 20px);
+    padding-bottom: clamp(12px, 1.4cqh, 20px);
   }
   .s-index .row .num-tag {
     font-family: 'DM Mono', ui-monospace, monospace;
-    font-size: clamp(13px, 0.9vw, 15px);
+    font-size: clamp(13px, 0.9cqw, 15px);
     color: var(--ink);
     letter-spacing: 0.04em;
     padding-top: 6px;
@@ -367,14 +367,14 @@
     margin: 0 0 6px 0;
     font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
     font-weight: 400;
-    font-size: clamp(26px, 2vw, 40px);
+    font-size: clamp(26px, 2cqw, 40px);
     line-height: 1.05;
     color: var(--ink);
   }
   .s-index .row p {
     margin: 0;
     font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
-    font-size: clamp(14px, 0.95vw, 15px);
+    font-size: clamp(14px, 0.95cqw, 15px);
     line-height: 1.5;
     color: var(--ink);
     max-width: 92%;
@@ -385,33 +385,33 @@
      ────────────────────────────────────────────────────────────── */
   .s-chapter { background: var(--paper); }
   .s-chapter .pixel-glitch {
-    top: clamp(60px, 6vh, 120px);
-    right: clamp(0px, 0vw, 0px);
-    width: clamp(220px, 26vw, 460px);
-    bottom: clamp(110px, 12vh, 200px);
+    top: clamp(60px, 6cqh, 120px);
+    right: clamp(0px, 0cqw, 0px);
+    width: clamp(220px, 26cqw, 460px);
+    bottom: clamp(110px, 12cqh, 200px);
     opacity: 0.75;
   }
   .s-chapter .frame {
     position: absolute;
-    left: clamp(36px, 3.6vw, 80px);
-    right: clamp(280px, 30vw, 540px);
-    top: clamp(80px, 9vh, 140px);
-    bottom: clamp(110px, 11vh, 170px);
+    left: clamp(36px, 3.6cqw, 80px);
+    right: clamp(280px, 30cqw, 540px);
+    top: clamp(80px, 9cqh, 140px);
+    bottom: clamp(110px, 11cqh, 170px);
     display: flex; flex-direction: column;
     justify-content: center;
     z-index: 5;
-    gap: clamp(18px, 2vh, 32px);
+    gap: clamp(18px, 2cqh, 32px);
   }
   .s-chapter .nm-tag {
     font-family: 'DM Mono', ui-monospace, monospace;
-    font-size: clamp(13px, 0.92vw, 15px);
+    font-size: clamp(13px, 0.92cqw, 15px);
     color: var(--ink);
     letter-spacing: 0.06em;
   }
   .s-chapter .ttl {
     font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
     font-weight: 400;
-    font-size: clamp(56px, min(6vw, 10vh), 130px);
+    font-size: clamp(56px, min(6cqw, 10cqh), 130px);
     line-height: 1.0;
     color: var(--ink);
     letter-spacing: -0.005em;
@@ -419,7 +419,7 @@
   .s-chapter .lede {
     font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
     font-weight: 400;
-    font-size: clamp(15px, 1vw, 18px);
+    font-size: clamp(15px, 1cqw, 18px);
     line-height: 1.5;
     color: var(--ink);
     max-width: 56ch;
@@ -431,43 +431,43 @@
   .s-data { background: var(--paper); }
   .s-data .frame {
     position: absolute;
-    inset: clamp(76px, 8vh, 130px) clamp(36px, 3.6vw, 80px) clamp(100px, 10vh, 150px);
+    inset: clamp(76px, 8cqh, 130px) clamp(36px, 3.6cqw, 80px) clamp(100px, 10cqh, 150px);
     display: grid;
     grid-template-rows: auto 1fr;
-    gap: clamp(20px, 2vh, 36px);
+    gap: clamp(20px, 2cqh, 36px);
     z-index: 5;
   }
   .s-data .topbar {
     display: flex; align-items: end; justify-content: space-between;
     border-bottom: 1.5px solid var(--ink);
-    padding-bottom: clamp(12px, 1.4vh, 22px);
+    padding-bottom: clamp(12px, 1.4cqh, 22px);
     gap: 30px;
   }
   .s-data .topbar .h {
     font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
-    font-size: clamp(46px, min(4.8vw, 8.2vh), 92px);
+    font-size: clamp(46px, min(4.8cqw, 8.2cqh), 92px);
     line-height: 0.95;
     color: var(--ink);
   }
   .s-data .topbar .lab-tag {
     font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
     font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em;
-    font-size: clamp(12px, 0.9vw, 14px);
+    font-size: clamp(12px, 0.9cqw, 14px);
     color: var(--ink); text-align: right;
   }
   .s-data .body {
     display: grid;
     grid-template-columns: 0.8fr 1.6fr;
-    gap: clamp(28px, 3vw, 56px);
+    gap: clamp(28px, 3cqw, 56px);
   }
   .s-data .col-a {
     display: flex; flex-direction: column; justify-content: center;
-    gap: clamp(20px, 2.4vh, 36px);
+    gap: clamp(20px, 2.4cqh, 36px);
   }
   .s-data .stat .vbig {
     font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
     font-weight: 400;
-    font-size: clamp(110px, min(11vw, 18vh), 240px);
+    font-size: clamp(110px, min(11cqw, 18cqh), 240px);
     line-height: 0.92;
     color: var(--ink);
     letter-spacing: -0.015em;
@@ -477,13 +477,13 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.16em;
-    font-size: clamp(13px, 0.95vw, 15px);
+    font-size: clamp(13px, 0.95cqw, 15px);
     color: var(--ink);
     margin-top: 6px;
   }
   .s-data .stat .desc {
     font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
-    font-size: clamp(15px, 1vw, 17px);
+    font-size: clamp(15px, 1cqw, 17px);
     line-height: 1.5;
     color: var(--ink);
     max-width: 30ch;
@@ -500,10 +500,10 @@
   .s-data .chart .bars {
     display: grid;
     grid-template-columns: repeat(8, 1fr);
-    gap: clamp(10px, 1vw, 18px);
+    gap: clamp(10px, 1cqw, 18px);
     align-items: end;
     height: 100%;
-    min-height: clamp(280px, 38vh, 540px);
+    min-height: clamp(280px, 38cqh, 540px);
     border-bottom: 1.5px solid var(--ink);
   }
   .s-data .chart .stack {
@@ -533,12 +533,12 @@
   .s-data .chart .ticks {
     display: grid;
     grid-template-columns: repeat(8, 1fr);
-    gap: clamp(10px, 1vw, 18px);
-    padding-top: clamp(8px, 1vh, 14px);
+    gap: clamp(10px, 1cqw, 18px);
+    padding-top: clamp(8px, 1cqh, 14px);
   }
   .s-data .chart .ticks .ticklab {
     font-family: 'DM Mono', ui-monospace, monospace;
-    font-size: clamp(12px, 0.85vw, 14px);
+    font-size: clamp(12px, 0.85cqw, 14px);
     color: var(--ink);
     letter-spacing: 0.04em;
     text-align: center;
@@ -549,16 +549,16 @@
      ────────────────────────────────────────────────────────────── */
   .s-quote { background: var(--paper); }
   .s-quote .pixel-glitch {
-    top: clamp(40px, 4vh, 80px);
-    right: clamp(36px, 3.6vw, 80px);
-    width: clamp(160px, 16vw, 280px);
-    bottom: clamp(40px, 4vh, 80px);
+    top: clamp(40px, 4cqh, 80px);
+    right: clamp(36px, 3.6cqw, 80px);
+    width: clamp(160px, 16cqw, 280px);
+    bottom: clamp(40px, 4cqh, 80px);
     opacity: 0.6;
   }
   .s-quote .qframe {
     position: absolute;
-    left: clamp(36px, 3.6vw, 80px);
-    right: clamp(220px, 22vw, 380px);
+    left: clamp(36px, 3.6cqw, 80px);
+    right: clamp(220px, 22cqw, 380px);
     top: 50%;
     transform: translateY(-50%);
     z-index: 5;
@@ -568,38 +568,38 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.2em;
-    font-size: clamp(12px, 0.9vw, 14px);
+    font-size: clamp(12px, 0.9cqw, 14px);
     color: var(--ink);
-    margin-bottom: clamp(16px, 1.8vh, 28px);
+    margin-bottom: clamp(16px, 1.8cqh, 28px);
   }
   .s-quote .qbody {
     font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
     font-weight: 400;
-    font-size: clamp(50px, min(5.6vw, 9vh), 110px);
+    font-size: clamp(50px, min(5.6cqw, 9cqh), 110px);
     line-height: 1.05;
     color: var(--ink);
     letter-spacing: -0.005em;
     max-width: 92%;
   }
   .s-quote .qattr {
-    margin-top: clamp(24px, 2.6vh, 40px);
+    margin-top: clamp(24px, 2.6cqh, 40px);
     display: grid; grid-template-columns: auto 1fr;
-    gap: clamp(14px, 1.4vw, 24px);
+    gap: clamp(14px, 1.4cqw, 24px);
     align-items: end;
     border-top: 1px solid var(--ink);
-    padding-top: clamp(10px, 1.2vh, 18px);
+    padding-top: clamp(10px, 1.2cqh, 18px);
   }
   .s-quote .qattr .who-tag {
     font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.16em;
-    font-size: clamp(13px, 0.92vw, 15px);
+    font-size: clamp(13px, 0.92cqw, 15px);
     color: var(--ink);
   }
   .s-quote .qattr .role-meta {
     font-family: 'DM Mono', ui-monospace, monospace;
-    font-size: clamp(12px, 0.85vw, 14px);
+    font-size: clamp(12px, 0.85cqw, 14px);
     color: var(--ink);
     letter-spacing: 0.04em;
     opacity: 0.78;
@@ -611,27 +611,27 @@
   .s-table { background: var(--paper); }
   .s-table .frame {
     position: absolute;
-    inset: clamp(76px, 8vh, 130px) clamp(36px, 3.6vw, 80px) clamp(100px, 10vh, 150px);
+    inset: clamp(76px, 8cqh, 130px) clamp(36px, 3.6cqw, 80px) clamp(100px, 10cqh, 150px);
     display: flex; flex-direction: column;
     z-index: 5;
   }
   .s-table .topbar {
     display: flex; align-items: end; justify-content: space-between;
     border-bottom: 1.5px solid var(--ink);
-    padding-bottom: clamp(12px, 1.4vh, 22px);
-    margin-bottom: clamp(14px, 1.6vh, 24px);
+    padding-bottom: clamp(12px, 1.4cqh, 22px);
+    margin-bottom: clamp(14px, 1.6cqh, 24px);
     gap: 30px;
   }
   .s-table .topbar .h {
     font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
-    font-size: clamp(46px, min(4.8vw, 8.2vh), 92px);
+    font-size: clamp(46px, min(4.8cqw, 8.2cqh), 92px);
     line-height: 0.95;
     color: var(--ink);
   }
   .s-table .topbar .lab-tag {
     font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
     font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em;
-    font-size: clamp(12px, 0.9vw, 14px);
+    font-size: clamp(12px, 0.9cqw, 14px);
     color: var(--ink); text-align: right;
   }
   .s-table .ledger {
@@ -646,11 +646,11 @@
   .s-table .row {
     display: grid;
     grid-template-columns: 76px 0.6fr 1.4fr 0.7fr 0.5fr;
-    gap: clamp(14px, 1.4vw, 28px);
+    gap: clamp(14px, 1.4cqw, 28px);
     align-items: center;
     padding: 0;
     flex: 1 1 0;
-    min-height: clamp(46px, 6vh, 80px);
+    min-height: clamp(46px, 6cqh, 80px);
     border-bottom: 1px solid rgba(31, 43, 224, 0.18);
   }
   .s-table .row.headrow {
@@ -662,36 +662,36 @@
   .s-table .row.headrow > div {
     font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
     font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em;
-    font-size: clamp(11px, 0.75vw, 12px);
+    font-size: clamp(11px, 0.75cqw, 12px);
     color: var(--ink);
   }
   .s-table .num-tag {
     font-family: 'DM Mono', ui-monospace, monospace;
-    font-size: clamp(13px, 0.95vw, 15px);
+    font-size: clamp(13px, 0.95cqw, 15px);
     color: var(--ink);
     letter-spacing: 0.04em;
   }
   .s-table .nm {
     font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
-    font-size: clamp(20px, 1.6vw, 28px);
+    font-size: clamp(20px, 1.6cqw, 28px);
     line-height: 1.15;
     color: var(--ink);
   }
   .s-table .desc {
     font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
-    font-size: clamp(14px, 0.95vw, 15px);
+    font-size: clamp(14px, 0.95cqw, 15px);
     line-height: 1.4;
     color: var(--ink);
   }
   .s-table .mood-tag {
     font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
     font-weight: 600;
-    font-size: clamp(13px, 0.92vw, 15px);
+    font-size: clamp(13px, 0.92cqw, 15px);
     color: var(--ink);
   }
   .s-table .delta-tag {
     font-family: 'DM Mono', ui-monospace, monospace;
-    font-size: clamp(13px, 0.92vw, 15px);
+    font-size: clamp(13px, 0.92cqw, 15px);
     text-align: right;
     color: var(--ink);
     letter-spacing: 0.04em;
@@ -705,21 +705,21 @@
      ────────────────────────────────────────────────────────────── */
   .s-colophon { background: var(--paper); }
   .s-colophon .pixel-glitch {
-    top: clamp(80px, 9vh, 160px);
-    left: clamp(36px, 3.6vw, 80px);
-    width: clamp(220px, 26vw, 460px);
-    bottom: clamp(220px, 22vh, 360px);
+    top: clamp(80px, 9cqh, 160px);
+    left: clamp(36px, 3.6cqw, 80px);
+    width: clamp(220px, 26cqw, 460px);
+    bottom: clamp(220px, 22cqh, 360px);
     opacity: 0.75;
   }
   .s-colophon .qr-block {
-    top: clamp(80px, 9vh, 160px);
-    right: clamp(36px, 3.6vw, 80px);
-    width: clamp(72px, 5vw, 100px);
-    height: clamp(72px, 5vw, 100px);
+    top: clamp(80px, 9cqh, 160px);
+    right: clamp(36px, 3.6cqw, 80px);
+    width: clamp(72px, 5cqw, 100px);
+    height: clamp(72px, 5cqw, 100px);
   }
   .s-colophon .titlewrap {
     position: absolute;
-    right: clamp(36px, 3.6vw, 80px);
+    right: clamp(36px, 3.6cqw, 80px);
     top: 28%;
     z-index: 5;
     max-width: 56%;
@@ -730,50 +730,68 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.22em;
-    font-size: clamp(12px, 0.9vw, 14px);
+    font-size: clamp(12px, 0.9cqw, 14px);
     color: var(--ink);
-    margin-bottom: clamp(14px, 1.6vh, 24px);
+    margin-bottom: clamp(14px, 1.6cqh, 24px);
   }
   .s-colophon .ttl {
     font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
     font-weight: 400;
-    font-size: clamp(72px, min(8.4vw, 14vh), 180px);
+    font-size: clamp(72px, min(8.4cqw, 14cqh), 180px);
     line-height: 0.96;
     color: var(--ink);
     letter-spacing: -0.005em;
   }
   .s-colophon .col-footer {
     position: absolute;
-    left: clamp(36px, 3.6vw, 80px);
-    right: clamp(36px, 3.6vw, 80px);
-    bottom: clamp(106px, 10.4vh, 160px);
+    left: clamp(36px, 3.6cqw, 80px);
+    right: clamp(36px, 3.6cqw, 80px);
+    bottom: clamp(106px, 10.4cqh, 160px);
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1.2fr;
-    gap: clamp(20px, 2.4vw, 44px);
+    gap: clamp(20px, 2.4cqw, 44px);
     z-index: 5;
   }
   .s-colophon .col-footer > div {
     border-top: 1.5px solid var(--ink);
-    padding-top: clamp(10px, 1.2vh, 16px);
+    padding-top: clamp(10px, 1.2cqh, 16px);
   }
   .s-colophon .col-footer .ftag {
     font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.18em;
-    font-size: clamp(11px, 0.78vw, 13px);
+    font-size: clamp(11px, 0.78cqw, 13px);
     margin-bottom: 6px;
     color: var(--ink);
   }
   .s-colophon .col-footer .ftxt {
     font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
-    font-size: clamp(14px, 0.95vw, 15px);
+    font-size: clamp(14px, 0.95cqw, 15px);
     line-height: 1.5;
     color: var(--ink);
   }
 </style>
+<style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
 </head>
 <body>
+<div class="sl-frame">
 
 <!-- Reusable SVG that draws the staircase of vertical-scanline blocks.
      Used on cover, chapter divider, quote, and colophon. -->
@@ -950,7 +968,7 @@
               <div class="desc">오픈율이 창간호 대비 2.1배 올랐습니다. 일요일 아침에 읽히는 장문 챕터가 상승을 이끌었습니다.</div>
             </div>
             <div class="stat">
-              <div class="vbig" style="font-size: clamp(72px, min(7vw, 11vh), 150px);">11k</div>
+              <div class="vbig" style="font-size: clamp(72px, min(7cqw, 11cqh), 150px);">11k</div>
               <div class="lab2 caption">활성 구독자</div>
               <div class="desc">독자는 조용한 편입니다. 대부분 소셜 미디어를 쓰지 않고, 유료로 구독합니다. 추천 프로그램은 따로 운영하지 않습니다.</div>
             </div>
@@ -1204,5 +1222,57 @@
   });
 </script>
 
+</div>
+<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
+<div class="sl-fs" role="toolbar" aria-label="화면 조작">
+  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
+  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .sl-fs-btn:focus { outline: none; }
+  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  @media print { .sl-fs { display: none !important; } }
+</style>
+<script>
+(function () {
+  var bar = document.querySelector('.sl-fs');
+  var btn = bar.querySelector('.sl-fs-btn');
+  var timer = null;
+  function show() {
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  function toggle() {
+    var d = document;
+    if (d.fullscreenElement || d.webkitFullscreenElement) {
+      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    } else {
+      var el = d.documentElement;
+      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    }
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  document.addEventListener('mousemove', show, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  });
+})();
+</script>
 </body>
 </html>

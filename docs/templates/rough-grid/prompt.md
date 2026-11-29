@@ -6,7 +6,7 @@
 
 산출물은 두 형식 중 하나다.
 
-- **PPTX (기본값)**: 사용자가 형식을 명시하지 않으면 §10 규칙에 따라 `.pptx`를 생성한다.
+- **HTML (기본값)**: 본 템플릿과 동일한 단일 HTML 파일. 사용자가 형식을 명시하지 않으면 HTML로 만든다.
 - **PPTX**: 사용자가 ".pptx", "파워포인트", "PPT 파일", "deck 파일"을 명시할 때만 §10 규칙으로 만든다. 명시가 없으면 HTML로 응답하고 PPTX도 필요한지 한 줄로 묻는다.
 
 세 가지를 동시에 해낸다. 첫째, 단일 산출물(파일 하나)로 돌려준다. 외부 파일 분리, 새 폰트, 새 색 도입 금지. 둘째, 콘텐츠는 파운더 피치의 직접 화법으로, 구조 + 숫자 + 다음 행동의 명령형 직전까지 가는 단정 어조다. 셋째, 요청 범위만 정확히 수정하고 나머지는 손대지 않는다.
@@ -43,9 +43,9 @@
 
 ### 2.3 레이아웃 그리드
 
-- 슬라이드 비율 16:10 풀스크린. `.slide-deck`이 `100vw × 100vh`.
+- 슬라이드 비율 16:9 풀스크린. `.slide-deck`이 `100cqw × 100cqh`.
 - 슬라이드 전환은 `.slide.active`만 `display: flex`로 표시. 즉시 전환(transition 없음). 단순한 toggle.
-- 사이즈는 `clamp(min, vw, max)`. 예: `clamp(48px, 7vw, 96px)` (display).
+- 사이즈는 `clamp(min, cqw, max)`. 예: `clamp(48px, 7cqw, 96px)` (display).
 - 슬라이드별 grid는 §3 카탈로그 참조. 거의 모든 슬라이드가 2 column 또는 4 cell grid.
 - 페이지 번호가 별도로 없다. 슬라이드 자체에 번호가 박혀 있지 않다.
 - print: `@media print` 1슬라이드 1페이지.
@@ -359,7 +359,7 @@
 - §3 차트 막대 height를 100% 초과로 두기. `--bar-w` 값은 0~100%.
 - §7 도넛 segment의 stroke-dasharray 합을 502 초과로 두기. 502는 2π × 80 둘레.
 - `.label.arrow`의 `\2192\00a0` (→ + nbsp) 대신 직접 `→` 글자 박기. CSS `::before`로만 prefix.
-- PPTX 비율 4:3. 16:10 유지.
+- PPTX 비율 4:3. 16:9 유지.
 - PPTX `run.font.name`만 지정. Latin과 East Asian 둘 다 `Pretendard`.
 
 ## 9. 출력 계약
@@ -393,7 +393,7 @@
 
 PPTX 모드 추가.
 
-15. 슬라이드 사이즈 16:10 (`Inches(13.333) × Inches(8.333)`).
+15. 슬라이드 사이즈 16:9 (`Inches(13.333) × Inches(7.5)`).
 16. 모든 run에 Latin과 East Asian typeface 둘 다 `Pretendard`.
 17. 모든 보더 fill = `RGBColor(0x0A, 0x0A, 0x0A)`, 두께 3pt.
 18. 6px offset shadow는 PPTX 부분 재현(§10.6).
@@ -402,7 +402,7 @@ PPTX 모드 추가.
 
 ### 10.1 도구와 사이즈
 
-- Python `python-pptx`. `Inches(13.333) × Inches(8.333)`. 16:10.
+- Python `python-pptx`. `Inches(13.333) × Inches(7.5)`. 16:9.
 - HTML 슬라이드 순서 그대로 1:1 매핑.
 
 ### 10.2 디자인 토큰 매핑

@@ -72,22 +72,22 @@
 
         /* ── Type Scale ───────────────────────────────────────────────────── */
         /* vw units keep all sizes proportional regardless of window width */
-        --sz-display: 10vw; /* hero cover title — very large, commanding */
-        --sz-h1: 5.5vw; /* chapter and statement titles */
-        --sz-h2: 3.2vw; /* slide headlines */
-        --sz-h3: 2vw; /* sub-headlines, compare panel titles */
-        --sz-lead: 1.45vw; /* lead paragraph */
-        --sz-body: 1.05vw; /* body text, bullets */
-        --sz-caption: 0.82vw; /* captions, footnotes, chart sources */
-        --sz-label: 0.7vw; /* chrome labels, kickers, mono metadata */
+        --sz-display: 10cqw; /* hero cover title — very large, commanding */
+        --sz-h1: 5.5cqw; /* chapter and statement titles */
+        --sz-h2: 3.2cqw; /* slide headlines */
+        --sz-h3: 2cqw; /* sub-headlines, compare panel titles */
+        --sz-lead: 1.45cqw; /* lead paragraph */
+        --sz-body: 1.05cqw; /* body text, bullets */
+        --sz-caption: 0.82cqw; /* captions, footnotes, chart sources */
+        --sz-label: 0.7cqw; /* chrome labels, kickers, mono metadata */
 
         /* ── Spacing ─────────────────────────────────────────────────────── */
         /* Grove is intentionally spacious — breathing room is the aesthetic */
-        --pad-x: 8vw; /* horizontal slide padding */
-        --pad-y: 6.5vh; /* vertical slide padding */
-        --gap-lg: 4.5vh; /* between major content sections */
-        --gap-md: 2.8vh; /* between related elements */
-        --gap-sm: 1.4vh; /* between tightly coupled elements */
+        --pad-x: 8cqw; /* horizontal slide padding */
+        --pad-y: 6.5cqh; /* vertical slide padding */
+        --gap-lg: 4.5cqh; /* between major content sections */
+        --gap-md: 2.8cqh; /* between related elements */
+        --gap-sm: 1.4cqh; /* between tightly coupled elements */
 
         /* ── Motion ──────────────────────────────────────────────────────── */
         /* Slide pan: sharp and deliberate — Grove moves with intention */
@@ -125,16 +125,16 @@
       /* Deck container — all slides sit side by side in one horizontal strip */
       #deck {
         display: flex;
-        height: 100vh;
+        height: 100cqh;
         transition: transform var(--dur-slide) var(--ease-slide);
         will-change: transform;
       }
 
       /* Slide base — each slide occupies exactly one full viewport */
       .slide {
-        flex: 0 0 100vw;
-        width: 100vw;
-        height: 100vh;
+        flex: 0 0 100cqw;
+        width: 100cqw;
+        height: 100cqh;
         position: relative;
         padding: var(--pad-y) var(--pad-x);
         display: grid;
@@ -432,7 +432,7 @@
          Near-invisible: only 6% opacity. Positions in bottom-right corner. */
       .grove-num {
         font-family: var(--f-display);
-        font-size: 18vw;
+        font-size: 18cqw;
         font-weight: 400;
         line-height: 1;
         color: rgba(212, 207, 191, 0.06); /* near-invisible watermark on dark */
@@ -472,7 +472,7 @@
       /* Large serif stat value in terracotta coral */
       .grove-stat-val {
         font-family: var(--f-display);
-        font-size: 4.5vw;
+        font-size: 4.5cqw;
         font-weight: 400;
         line-height: 1;
         color: var(--c-accent);
@@ -510,7 +510,7 @@
         color: var(--c-fg-3);
         width: 100%;
         flex: 1;
-        min-height: 30vh;
+        min-height: 30cqh;
       }
       .light .img-placeholder {
         background: var(--c-border-light);
@@ -583,7 +583,7 @@
          shorter viewports. min() takes the smallest of width-based, height-
          based, and absolute caps, ensuring the line-stack always fits. */
       .slide--statement .h1 {
-        font-size: min(4.5vw, 7.5vh, 88px);
+        font-size: min(4.5cqw, 7.5cqh, 88px);
         line-height: 1.15;
       }
 
@@ -636,10 +636,10 @@
         padding-top: var(--gap-sm);
       }
       /* Body copy on the list slide: bumped up for legibility. The default
-         --sz-body of 1.05vw reads as ~12px on typical laptop viewports. */
+         --sz-body of 1.05cqw reads as ~12px on typical laptop viewports. */
       .slide--list .body,
       .slide--list .bullet-list {
-        font-size: max(1.4vw, 17px);
+        font-size: max(1.4cqw, 17px);
         line-height: 1.6;
       }
 
@@ -654,7 +654,7 @@
       /* Large decorative opening quote mark in coral */
       .quote-mark {
         font-family: var(--f-display);
-        font-size: 8vw;
+        font-size: 8cqw;
         line-height: 0.6;
         color: var(--c-accent);
         margin-bottom: var(--gap-md);
@@ -663,7 +663,7 @@
       /* Large italic serif quote body */
       .quote-text {
         font-family: var(--f-display);
-        font-size: 3.2vw;
+        font-size: 3.2cqw;
         font-weight: 400;
         line-height: 1.35;
         letter-spacing: -0.01em;
@@ -673,7 +673,7 @@
       .quote-attr {
         display: flex;
         flex-direction: column;
-        gap: 0.4vh;
+        gap: 0.4cqh;
       }
 
       /* ── 8. COMPARE ─────────────────────────────────────────────────────── */
@@ -746,11 +746,11 @@
       }
       /* Bars aligned with bottom baseline (left axis removed) */
       .bar-track {
-        height: 30vh;
+        height: 30cqh;
         display: flex;
         align-items: flex-end;
-        gap: 4vw;
-        padding-left: 0.5vw;
+        gap: 4cqw;
+        padding-left: 0.5cqw;
         border-bottom: 1px solid var(--c-border);
         position: relative;
       }
@@ -763,7 +763,7 @@
         flex-direction: column;
         align-items: flex-start;
         justify-content: flex-end;
-        gap: 1vh;
+        gap: 1cqh;
         height: 100%;
         position: relative;
       }
@@ -772,7 +772,7 @@
         position: absolute;
         top: 100%;
         left: 0;
-        margin-top: 0.9vh;
+        margin-top: 0.9cqh;
       }
       /* Default bar: muted fg-3 color */
       .bar-fill {
@@ -829,7 +829,7 @@
         font-family: var(--f-mono);
         /* Bumped from var(--sz-caption) (~10px on laptop) so the category
            labels are actually readable. */
-        font-size: max(1.1vw, 13px);
+        font-size: max(1.1cqw, 13px);
         letter-spacing: 0.1em;
         /* Lifted from --c-fg-3 (32% opacity) to --c-fg-2 (60% opacity);
            the 32% reading was nearly invisible on the dark background. */
@@ -858,7 +858,7 @@
       .chart-baseline {
         height: 0;
         flex-shrink: 0;
-        margin-top: calc(0.9vh + max(1.1vw, 13px) * 1.4);
+        margin-top: calc(0.9cqh + max(1.1cqw, 13px) * 1.4);
       }
       .light .chart-baseline {
         background: transparent;
@@ -876,9 +876,27 @@
         color: var(--c-fg-light-3);
       }
     </style>
-  </head>
+  <style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
+</head>
 
   <body>
+<div class="sl-frame">
     <!-- NAV DOTS: generated by JS -->
     <nav id="nav-dots"></nav>
     <!-- SLIDE COUNTER: generated by JS -->
@@ -1452,28 +1470,28 @@
             <div class="bar-track">
               <div class="bar-col">
                 <span class="bar-val">38</span>
-                <div class="bar-fill" style="height: 12vh"></div>
+                <div class="bar-fill" style="height: 12cqh"></div>
                 <span class="bar-x-label">금융</span>
               </div>
               <div class="bar-col">
                 <span class="bar-val">44</span>
-                <div class="bar-fill" style="height: 15vh"></div>
+                <div class="bar-fill" style="height: 15cqh"></div>
                 <span class="bar-x-label">미디어</span>
               </div>
               <div class="bar-col">
                 <span class="bar-val">56</span>
-                <div class="bar-fill" style="height: 18vh"></div>
+                <div class="bar-fill" style="height: 18cqh"></div>
                 <span class="bar-x-label">유통</span>
               </div>
               <div class="bar-col">
                 <span class="bar-val">62</span>
-                <div class="bar-fill" style="height: 21vh"></div>
+                <div class="bar-fill" style="height: 21cqh"></div>
                 <span class="bar-x-label">헬스케어</span>
               </div>
               <!-- Highest bar: coral accent fill, coral value label -->
               <div class="bar-col">
                 <span class="bar-val hi">79</span>
-                <div class="bar-fill accent" style="height: 27vh"></div>
+                <div class="bar-fill accent" style="height: 27cqh"></div>
                 <span class="bar-x-label">커뮤니티</span>
               </div>
             </div>
@@ -1564,7 +1582,7 @@
         /* ── Bootstrap: set deck width, build nav dots ─────────────────────── */
         function init() {
           // The deck is one wide strip — width equals N full viewports
-          deck.style.width = total + "00vw";
+          deck.style.width = total + "00cqw";
 
           // Build one dot per slide
           slides.forEach(function (_, i) {
@@ -1601,11 +1619,11 @@
           if (instant) {
             // Remove transition temporarily for the initial load snap
             deck.style.transition = "none";
-            deck.style.transform = "translateX(-" + index + "00vw)";
+            deck.style.transform = "translateX(-" + index + "00cqw)";
             void deck.offsetWidth; // force reflow
             deck.style.transition = "";
           } else {
-            deck.style.transform = "translateX(-" + index + "00vw)";
+            deck.style.transform = "translateX(-" + index + "00cqw)";
           }
 
           // Activate new slide
@@ -1710,5 +1728,57 @@
         init();
       })();
     </script>
-  </body>
+  </div>
+<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
+<div class="sl-fs" role="toolbar" aria-label="화면 조작">
+  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
+  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .sl-fs-btn:focus { outline: none; }
+  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  @media print { .sl-fs { display: none !important; } }
+</style>
+<script>
+(function () {
+  var bar = document.querySelector('.sl-fs');
+  var btn = bar.querySelector('.sl-fs-btn');
+  var timer = null;
+  function show() {
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  function toggle() {
+    var d = document;
+    if (d.fullscreenElement || d.webkitFullscreenElement) {
+      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    } else {
+      var el = d.documentElement;
+      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    }
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  document.addEventListener('mousemove', show, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  });
+})();
+</script>
+</body>
 </html>

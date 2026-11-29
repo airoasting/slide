@@ -9,7 +9,7 @@
 어느 형태든 너는 본 템플릿의 디자인 시스템을 100% 보존한 채 사용자의 실제 콘텐츠로 슬라이드를 재구성한다. 산출물은 두 가지 형식 중 하나다.
 
 - **HTML (기본값)**: 본 템플릿과 동일한 단일 HTML 파일. 모든 스타일이 인라인 `<style>` 안에, 모든 인터랙션이 인라인 `<script>` 안에 들어 있다.
-- **HTML**: 사용자가 ".html로 만들어줘", "HTML로 받고 싶어" 같이 명시할 때만 생성한다.
+- **PPTX**: 사용자가 ".pptx", "파워포인트", "PPT 파일"을 명시할 때만 §10 규칙에 따라 `.pptx`를 만든다.
 
 본 템플릿의 정체성은 1980년대 일본 카세트 패키지의 카탈로그 톤이다. 따뜻한 크림 종이 위에 다섯 가지 원색 페탈, 사선 무지개 리본, 검정 잉크의 굵고 좁은 디스플레이 활자, JIS 스타일 스펙 체크박스, 별 모양 봉인 도장이 모여 "TDK·Sony·Sakura Color 제품 카탈로그" 분위기를 만든다. Big Shoulders Display + Albert Sans / Pretendard 본문 + JetBrains Mono 라벨 + Noto Sans JP 작은 한자 장식이 톤의 핵심이다. 네가 동시에 해내야 할 세 가지는 다음과 같다.
 
@@ -58,8 +58,8 @@
 ### 2.3 레이아웃 그리드
 
 - 슬라이드 시스템: `<div class="deck"> <div class="stage"> <section class="slide s-{type}"> ... </section> ... </div></div>`. `.slide.active` 한 장만 보이고 인라인 스크립트가 키·터치로 슬라이드를 전환한다.
-- 슬라이드 크기는 stage 안에서 100vw × 100vh 풀 화면. 16:10 비율을 가정.
-- 패딩: 슬라이드별로 `clamp()` 단위로 정의. 표지의 cover-frame은 `inset: clamp(36px, 3.6vw, 72px) clamp(36px, 3.6vw, 72px) clamp(80px, 8vh, 120px)`.
+- 슬라이드 크기는 stage 안에서 100cqw × 100cqh 풀 화면. 16:9 비율을 가정.
+- 패딩: 슬라이드별로 `clamp()` 단위로 정의. 표지의 cover-frame은 `inset: clamp(36px, 3.6cqw, 72px) clamp(36px, 3.6cqw, 72px) clamp(80px, 8cqh, 120px)`.
 - 그리드: `.s-catalogue .grid` (4 카드 그리드), `.s-data .body` (좌측 통계 + 우측 EQ), `.s-cal .ledger` (캘린더 표).
 
 ### 2.4 데코레이션 시스템 (이 템플릿의 정체성)
@@ -379,7 +379,7 @@
 
 PPTX 모드일 때는 추가로 다음을 점검한다.
 
-15. 슬라이드 사이즈가 16:10 (`Inches(13.333) × Inches(8.333)`)인가.
+15. 슬라이드 사이즈가 16:9 (`Inches(13.333) × Inches(7.5)`)인가.
 16. 모든 텍스트 run에 Latin과 East Asian typeface가 동일하게 지정됐는가.
 17. 페탈·리본·종이 반점·12-point seal·Big Shoulders 폰트 손실을 한 줄로 사용자에게 알렸는가.
 
@@ -390,7 +390,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 ### 10.1 도구와 슬라이드 사이즈
 
 - Python `python-pptx` 라이브러리를 기본으로 쓴다.
-- 슬라이드 크기는 16:10 와이드. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(8.333)`.
+- 슬라이드 크기는 16:9 와이드. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(7.5)`.
 - HTML 슬라이드 순서를 그대로 유지하고, 한 HTML 슬라이드 = 한 PPTX 슬라이드로 매핑한다.
 
 ### 10.2 디자인 토큰 매핑 (PPTX)

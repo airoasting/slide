@@ -39,9 +39,9 @@
 
 ### 2.3 레이아웃 그리드
 
-- 슬라이드 비율: 풀스크린 (`100% × 100%`). 16:9 ~ 16:10 가정.
-- 본문 슬라이드 패딩: `clamp(40px, 6vh, 80px) clamp(40px, 8vw, 100px)`.
-- 표지/마무리 패딩: 좌우 패널마다 `clamp(40px, 8vh, 100px) clamp(40px, 6vw, 80px)`.
+- 슬라이드 비율: 풀스크린 (`100% × 100%`). 16:9.
+- 본문 슬라이드 패딩: `clamp(40px, 6cqh, 80px) clamp(40px, 8cqw, 100px)`.
+- 표지/마무리 패딩: 좌우 패널마다 `clamp(40px, 8cqh, 100px) clamp(40px, 6cqw, 80px)`.
 - 표지 슬라이드: `grid-template-rows: 32% 68%` (상단 coral / 하단 cream).
 - 2분할 슬라이드: `grid-template-columns: 1fr 1fr` (slide-3) 또는 `40% 60%` (slide-7) 또는 `55% 45%` (slide-10).
 - 그리드/간격은 모두 `clamp()` 기반 반응형 단위. 픽셀 고정값은 라벨 폰트와 보더에서만 허용한다.

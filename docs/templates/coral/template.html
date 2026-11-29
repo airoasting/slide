@@ -165,7 +165,7 @@
             display: flex;
             align-items: flex-start;
             justify-content: flex-start;
-            padding: clamp(24px, 4vh, 48px) clamp(40px, 8vw, 100px);
+            padding: clamp(24px, 4cqh, 48px) clamp(40px, 8cqw, 100px);
         }
 
         .slide-1 .zigzag-layer {
@@ -195,7 +195,7 @@
 
         .slide-1 .bottom-section {
             background: var(--cream);
-            padding: clamp(28px, 4.5vh, 60px) clamp(40px, 8vw, 100px) clamp(24px, 3.5vh, 44px);
+            padding: clamp(28px, 4.5cqh, 60px) clamp(40px, 8cqw, 100px) clamp(24px, 3.5cqh, 44px);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -208,7 +208,7 @@
             /* Cap by both viewport WIDTH and HEIGHT so the 3-line title
                can never grow taller than the bottom-section can hold.
                Without the vh cap the title overflows on short laptops. */
-            font-size: min(120px, 9vw, 13vh);
+            font-size: min(120px, 9cqw, 13cqh);
             color: var(--black);
             line-height: 0.9;
             letter-spacing: 4px;
@@ -218,7 +218,7 @@
             width: 100%;
             height: 3px;
             background: var(--black);
-            margin-top: clamp(16px, 2.5vh, 32px);
+            margin-top: clamp(16px, 2.5cqh, 32px);
             opacity: 0.15;
         }
 
@@ -227,7 +227,7 @@
             justify-content: space-between;
             align-items: baseline;
             margin-top: auto;
-            padding-top: clamp(16px, 2.5vh, 32px);
+            padding-top: clamp(16px, 2.5cqh, 32px);
         }
 
         .slide-1 .meta-left {
@@ -254,7 +254,7 @@
 
         .slide-1 .meta-value {
             font-family: 'Bebas Neue', 'Pretendard Variable', 'Pretendard', sans-serif;
-            font-size: min(44px, 3.5vw, 5.5vh);
+            font-size: min(44px, 3.5cqw, 5.5cqh);
             color: var(--black);
             letter-spacing: 2px;
             line-height: 1;
@@ -262,7 +262,7 @@
 
         .slide-1 .meta-date {
             font-family: 'Bebas Neue', 'Pretendard Variable', 'Pretendard', sans-serif;
-            font-size: min(38px, 3vw, 4.8vh);
+            font-size: min(38px, 3cqw, 4.8cqh);
             color: var(--black);
             letter-spacing: 2px;
             line-height: 1;
@@ -273,7 +273,7 @@
             background: var(--cream);
             display: flex;
             flex-direction: column;
-            padding: clamp(40px, 6vh, 80px) clamp(40px, 8vw, 100px);
+            padding: clamp(40px, 6cqh, 80px) clamp(40px, 8cqw, 100px);
         }
 
         .slide-2 .section-label {
@@ -288,7 +288,7 @@
 
         .slide-2 .big-statement {
             font-family: 'Bebas Neue', 'Pretendard Variable', 'Pretendard', sans-serif;
-            font-size: clamp(42px, 7vw, 100px);
+            font-size: clamp(42px, 7cqw, 100px);
             color: var(--black);
             line-height: 1.0;
             letter-spacing: 2px;
@@ -298,7 +298,7 @@
 
         .slide-2 .body-text {
             font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
-            font-size: clamp(15px, 1.4vw, 20px);
+            font-size: clamp(15px, 1.4cqw, 20px);
             line-height: 1.7;
             color: var(--gray);
             max-width: 600px;
@@ -320,7 +320,7 @@
 
         .slide-3 .left-col {
             background: var(--coral);
-            padding: clamp(40px, 6vh, 80px) clamp(32px, 4vw, 60px);
+            padding: clamp(40px, 6cqh, 80px) clamp(32px, 4cqw, 60px);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -346,7 +346,7 @@
 
         .slide-3 .left-col .number {
             font-family: 'Bebas Neue', 'Pretendard Variable', 'Pretendard', sans-serif;
-            font-size: clamp(100px, 15vw, 200px);
+            font-size: clamp(100px, 15cqw, 200px);
             color: rgba(0,0,0,0.12);
             line-height: 1;
             position: relative;
@@ -354,7 +354,7 @@
 
         .slide-3 .left-col .col-title {
             font-family: 'Bebas Neue', 'Pretendard Variable', 'Pretendard', sans-serif;
-            font-size: clamp(36px, 5vw, 72px);
+            font-size: clamp(36px, 5cqw, 72px);
             color: var(--black);
             line-height: 1;
             letter-spacing: 2px;
@@ -363,7 +363,7 @@
         }
 
         .slide-3 .right-col {
-            padding: clamp(40px, 6vh, 80px) clamp(32px, 4vw, 60px);
+            padding: clamp(40px, 6cqh, 80px) clamp(32px, 4cqw, 60px);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -389,7 +389,7 @@
 
         .slide-3 .right-col .item-text {
             font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
-            font-size: clamp(14px, 1.2vw, 18px);
+            font-size: clamp(14px, 1.2cqw, 18px);
             color: var(--cream);
             line-height: 1.6;
         }
@@ -399,7 +399,7 @@
             background: var(--cream);
             display: flex;
             flex-direction: column;
-            padding: clamp(40px, 6vh, 80px) clamp(40px, 8vw, 100px);
+            padding: clamp(40px, 6cqh, 80px) clamp(40px, 8cqw, 100px);
         }
 
         .slide-4 .slide-header {
@@ -421,7 +421,7 @@
 
         .slide-4 .header-left .slide-title {
             font-family: 'Bebas Neue', 'Pretendard Variable', 'Pretendard', sans-serif;
-            font-size: clamp(40px, 6vw, 80px);
+            font-size: clamp(40px, 6cqw, 80px);
             color: var(--black);
             line-height: 1;
             letter-spacing: 2px;
@@ -433,7 +433,7 @@
 
         .slide-4 .stat-number {
             font-family: 'Bebas Neue', 'Pretendard Variable', 'Pretendard', sans-serif;
-            font-size: clamp(48px, 7vw, 96px);
+            font-size: clamp(48px, 7cqw, 96px);
             color: var(--coral);
             line-height: 1;
         }
@@ -480,7 +480,7 @@
 
         .slide-4 .sidebar-item .value {
             font-family: 'Bebas Neue', 'Pretendard Variable', 'Pretendard', sans-serif;
-            font-size: clamp(28px, 3vw, 48px);
+            font-size: clamp(28px, 3cqw, 48px);
             color: var(--black);
             line-height: 1;
         }
@@ -527,7 +527,7 @@
 
         .slide-5 .visual-area .center-text {
             font-family: 'Bebas Neue', 'Pretendard Variable', 'Pretendard', sans-serif;
-            font-size: clamp(80px, 15vw, 200px);
+            font-size: clamp(80px, 15cqw, 200px);
             color: var(--black);
             letter-spacing: 12px;
             position: relative;
@@ -537,7 +537,7 @@
 
         .slide-5 .info-bar {
             background: var(--cream);
-            padding: clamp(24px, 4vh, 40px) clamp(40px, 8vw, 100px);
+            padding: clamp(24px, 4cqh, 40px) clamp(40px, 8cqw, 100px);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -545,7 +545,7 @@
 
         .slide-5 .info-bar .bar-title {
             font-family: 'Bebas Neue', 'Pretendard Variable', 'Pretendard', sans-serif;
-            font-size: clamp(28px, 4vw, 56px);
+            font-size: clamp(28px, 4cqw, 56px);
             color: var(--black);
             letter-spacing: 2px;
         }
@@ -564,12 +564,12 @@
             background: var(--cream);
             display: flex;
             flex-direction: column;
-            padding: clamp(40px, 6vh, 80px) clamp(40px, 8vw, 100px);
+            padding: clamp(40px, 6cqh, 80px) clamp(40px, 8cqw, 100px);
         }
 
         .slide-6 .slide-title {
             font-family: 'Bebas Neue', 'Pretendard Variable', 'Pretendard', sans-serif;
-            font-size: clamp(40px, 6vw, 80px);
+            font-size: clamp(40px, 6cqw, 80px);
             color: var(--black);
             line-height: 1;
             letter-spacing: 2px;
@@ -593,7 +593,7 @@
 
         .slide-6 .column-card {
             background: white;
-            padding: clamp(24px, 3vh, 40px);
+            padding: clamp(24px, 3cqh, 40px);
             border-top: 5px solid var(--coral);
             display: flex;
             flex-direction: column;
@@ -614,7 +614,7 @@
 
         .slide-6 .column-card .card-title {
             font-family: 'Bebas Neue', 'Pretendard Variable', 'Pretendard', sans-serif;
-            font-size: clamp(24px, 2.5vw, 36px);
+            font-size: clamp(24px, 2.5cqw, 36px);
             color: var(--black);
             letter-spacing: 1px;
             margin-bottom: 12px;
@@ -623,7 +623,7 @@
 
         .slide-6 .column-card .card-text {
             font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
-            font-size: clamp(13px, 1.1vw, 16px);
+            font-size: clamp(13px, 1.1cqw, 16px);
             color: var(--gray);
             line-height: 1.6;
             flex: 1;
@@ -631,7 +631,7 @@
 
         .slide-6 .column-card .card-stat {
             font-family: 'Bebas Neue', 'Pretendard Variable', 'Pretendard', sans-serif;
-            font-size: clamp(36px, 4vw, 56px);
+            font-size: clamp(36px, 4cqw, 56px);
             color: var(--coral);
             line-height: 1;
             margin-top: auto;
@@ -672,7 +672,7 @@
 
         .slide-7 .quote-left .giant-mark {
             font-family: 'Bebas Neue', 'Pretendard Variable', 'Pretendard', sans-serif;
-            font-size: clamp(140px, 20vw, 280px);
+            font-size: clamp(140px, 20cqw, 280px);
             color: var(--black);
             opacity: 0.35;
             line-height: 1;
@@ -684,12 +684,12 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: clamp(40px, 8vh, 100px) clamp(48px, 7vw, 100px);
+            padding: clamp(40px, 8cqh, 100px) clamp(48px, 7cqw, 100px);
         }
 
         .slide-7 .quote-text {
             font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
-            font-size: clamp(20px, 2.5vw, 36px);
+            font-size: clamp(20px, 2.5cqw, 36px);
             font-weight: 300;
             color: var(--cream);
             line-height: 1.5;
@@ -725,7 +725,7 @@
             background: var(--cream);
             display: flex;
             flex-direction: column;
-            padding: clamp(40px, 6vh, 80px) clamp(40px, 8vw, 100px);
+            padding: clamp(40px, 6cqh, 80px) clamp(40px, 8cqw, 100px);
         }
 
         .slide-8 .slide-header {
@@ -744,7 +744,7 @@
 
         .slide-8 .slide-title {
             font-family: 'Bebas Neue', 'Pretendard Variable', 'Pretendard', sans-serif;
-            font-size: clamp(40px, 6vw, 80px);
+            font-size: clamp(40px, 6cqw, 80px);
             color: var(--black);
             line-height: 1;
             letter-spacing: 2px;
@@ -820,15 +820,15 @@
         }
 
         .slide-8 .t-bubble {
-            width: clamp(60px, 8vw, 100px);
-            height: clamp(60px, 8vw, 100px);
+            width: clamp(60px, 8cqw, 100px);
+            height: clamp(60px, 8cqw, 100px);
             border-radius: 50%;
             background: var(--coral);
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: 'Bebas Neue', 'Pretendard Variable', 'Pretendard', sans-serif;
-            font-size: clamp(20px, 2vw, 32px);
+            font-size: clamp(20px, 2cqw, 32px);
             color: white;
             border: 4px solid var(--black);
             flex-shrink: 0;
@@ -846,7 +846,7 @@
 
         .slide-8 .t-info .t-desc {
             font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
-            font-size: clamp(12px, 1vw, 14px);
+            font-size: clamp(12px, 1cqw, 14px);
             color: var(--gray);
             line-height: 1.4;
         }
@@ -856,12 +856,12 @@
             background: var(--black);
             display: flex;
             flex-direction: column;
-            padding: clamp(40px, 6vh, 80px) clamp(40px, 8vw, 100px);
+            padding: clamp(40px, 6cqh, 80px) clamp(40px, 8cqw, 100px);
         }
 
         .slide-9 .slide-title {
             font-family: 'Bebas Neue', 'Pretendard Variable', 'Pretendard', sans-serif;
-            font-size: clamp(40px, 6vw, 80px);
+            font-size: clamp(40px, 6cqw, 80px);
             color: var(--cream);
             line-height: 1;
             letter-spacing: 2px;
@@ -885,7 +885,7 @@
 
         .slide-9 .team-member {
             background: rgba(245, 240, 232, 0.05);
-            padding: clamp(20px, 2vh, 32px);
+            padding: clamp(20px, 2cqh, 32px);
             border: 1px solid rgba(245, 240, 232, 0.1);
             display: flex;
             flex-direction: column;
@@ -900,8 +900,8 @@
         }
 
         .slide-9 .member-avatar {
-            width: clamp(60px, 8vw, 100px);
-            height: clamp(60px, 8vw, 100px);
+            width: clamp(60px, 8cqw, 100px);
+            height: clamp(60px, 8cqw, 100px);
             border-radius: 50%;
             background: linear-gradient(135deg, var(--coral) 0%, var(--coral-dark) 100%);
             margin-bottom: 16px;
@@ -909,7 +909,7 @@
             align-items: center;
             justify-content: center;
             font-family: 'Bebas Neue', 'Pretendard Variable', 'Pretendard', sans-serif;
-            font-size: clamp(28px, 3vw, 40px);
+            font-size: clamp(28px, 3cqw, 40px);
             color: white;
         }
 
@@ -936,7 +936,7 @@
 
         .slide-10 .left-panel {
             background: var(--coral);
-            padding: clamp(40px, 8vh, 100px) clamp(40px, 6vw, 80px);
+            padding: clamp(40px, 8cqh, 100px) clamp(40px, 6cqw, 80px);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -946,7 +946,7 @@
 
         .slide-10 .left-panel .closing-title {
             font-family: 'Bebas Neue', 'Pretendard Variable', 'Pretendard', sans-serif;
-            font-size: clamp(48px, 8vw, 120px);
+            font-size: clamp(48px, 8cqw, 120px);
             color: var(--black);
             line-height: 0.95;
             letter-spacing: 4px;
@@ -955,7 +955,7 @@
 
         .slide-10 .left-panel .closing-subtitle {
             font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
-            font-size: clamp(14px, 1.3vw, 20px);
+            font-size: clamp(14px, 1.3cqw, 20px);
             color: rgba(0,0,0,0.7);
             line-height: 1.6;
             max-width: 400px;
@@ -972,7 +972,7 @@
 
         .slide-10 .right-panel {
             background: var(--cream);
-            padding: clamp(40px, 8vh, 100px) clamp(40px, 6vw, 80px);
+            padding: clamp(40px, 8cqh, 100px) clamp(40px, 6cqw, 80px);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -998,7 +998,7 @@
 
         .slide-10 .contact-value {
             font-family: 'Bebas Neue', 'Pretendard Variable', 'Pretendard', sans-serif;
-            font-size: clamp(24px, 3vw, 40px);
+            font-size: clamp(24px, 3cqw, 40px);
             color: var(--black);
             letter-spacing: 2px;
             line-height: 1.1;
@@ -1073,8 +1073,26 @@
             }
         }
     </style>
+<style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
 </head>
 <body>
+<div class="sl-frame">
     <div class="presentation">
         <!-- Slide 1: Title / Cover -->
         <div class="slide slide-1 active">
@@ -1502,5 +1520,57 @@
         // Initial nav update
         updateNav();
     </script>
+</div>
+<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
+<div class="sl-fs" role="toolbar" aria-label="화면 조작">
+  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
+  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .sl-fs-btn:focus { outline: none; }
+  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  @media print { .sl-fs { display: none !important; } }
+</style>
+<script>
+(function () {
+  var bar = document.querySelector('.sl-fs');
+  var btn = bar.querySelector('.sl-fs-btn');
+  var timer = null;
+  function show() {
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  function toggle() {
+    var d = document;
+    if (d.fullscreenElement || d.webkitFullscreenElement) {
+      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    } else {
+      var el = d.documentElement;
+      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    }
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  document.addEventListener('mousemove', show, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  });
+})();
+</script>
 </body>
 </html>

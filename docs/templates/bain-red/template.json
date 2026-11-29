@@ -1,6 +1,12 @@
 {
   "slug": "bain-red",
   "name": "AI ROASTING 레드",
+  "aliases": [
+    "베인",
+    "베인 레드",
+    "Bain",
+    "Bain Red"
+  ],
   "tagline": "화이트 캔버스 위 시그니처 레드. 깔끔한 그리드와 명확한 결과 중심 톤.",
   "mood": [
     "결과 지향",

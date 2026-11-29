@@ -33,7 +33,7 @@
   .deck { position: fixed; inset: 0; display: grid; place-items: center; }
   .stage {
     position: relative;
-    width: 100vw; height: 100vh;
+    width: 100cqw; height: 100cqh;
     overflow: hidden;
     background: var(--paper);
   }
@@ -56,10 +56,10 @@
   /* Page number — single, bottom-right, on every slide */
   .pagenum {
     position: absolute;
-    right: clamp(24px, 2.4vw, 48px);
-    bottom: clamp(22px, 2.4vh, 42px);
+    right: clamp(24px, 2.4cqw, 48px);
+    bottom: clamp(22px, 2.4cqh, 42px);
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: clamp(11px, 0.85vw, 13px);
+    font-size: clamp(11px, 0.85cqw, 13px);
     color: var(--ink);
     letter-spacing: 0.08em;
     z-index: 8;
@@ -69,10 +69,10 @@
   /* Persistent navigation hint — bottom-left, single appearance */
   .nav-hint {
     position: fixed;
-    left: clamp(20px, 2vw, 36px);
-    bottom: clamp(16px, 2vh, 28px);
+    left: clamp(20px, 2cqw, 36px);
+    bottom: clamp(16px, 2cqh, 28px);
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: clamp(10px, 0.75vw, 12px);
+    font-size: clamp(10px, 0.75cqw, 12px);
     color: var(--ink);
     letter-spacing: 0.08em;
     opacity: 0.4;
@@ -108,10 +108,10 @@
 
   .s-cover .date-rail {
     position: absolute;
-    top: clamp(28px, 3.2vh, 56px);
-    right: clamp(40px, 4vw, 76px);
+    top: clamp(28px, 3.2cqh, 56px);
+    right: clamp(40px, 4cqw, 76px);
     font-family: 'Instrument Serif', 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: clamp(48px, min(5.2vw, 9vh), 96px);
+    font-size: clamp(48px, min(5.2cqw, 9cqh), 96px);
     color: var(--ink);
     line-height: 0.96;
     text-align: right;
@@ -121,56 +121,56 @@
 
   .s-cover .titlewrap {
     position: absolute;
-    left: clamp(40px, 4vw, 76px);
-    bottom: clamp(132px, 16vh, 220px);
+    left: clamp(40px, 4cqw, 76px);
+    bottom: clamp(132px, 16cqh, 220px);
     z-index: 5;
     max-width: 88%;
   }
   .s-cover .title {
     font-family: 'Instrument Serif', 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: clamp(120px, min(14.6vw, 22vh), 240px);
+    font-size: clamp(120px, min(14.6cqw, 22cqh), 240px);
     line-height: 0.86;
     color: var(--ink);
     letter-spacing: -0.018em;
   }
   .s-cover .title em { font-style: normal; }
   .s-cover .subline {
-    margin-top: clamp(8px, 1vh, 18px);
+    margin-top: clamp(8px, 1cqh, 18px);
     font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.18em;
-    font-size: clamp(11px, 0.85vw, 13px);
+    font-size: clamp(11px, 0.85cqw, 13px);
     color: var(--ink);
   }
 
   .s-cover .footer-row {
     position: absolute;
-    left: clamp(40px, 4vw, 76px);
-    right: clamp(40px, 4vw, 76px);
-    bottom: clamp(28px, 3vh, 52px);
+    left: clamp(40px, 4cqw, 76px);
+    right: clamp(40px, 4cqw, 76px);
+    bottom: clamp(28px, 3cqh, 52px);
     display: grid;
     grid-template-columns: 1.1fr 1fr 1.4fr 2fr;
-    gap: clamp(20px, 2.4vw, 44px);
+    gap: clamp(20px, 2.4cqw, 44px);
     z-index: 5;
   }
   .s-cover .footer-row > div {
     border-top: 1px solid var(--ink);
-    padding-top: clamp(10px, 1.2vh, 16px);
+    padding-top: clamp(10px, 1.2cqh, 16px);
   }
   .s-cover .footer-row .ftag {
     text-transform: uppercase; letter-spacing: 0.16em; font-weight: 600;
-    font-size: clamp(10px, 0.72vw, 12px);
+    font-size: clamp(10px, 0.72cqw, 12px);
     margin-bottom: 6px;
   }
   .s-cover .footer-row .ftxt {
     font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: clamp(11px, 0.78vw, 13px);
+    font-size: clamp(11px, 0.78cqw, 13px);
     line-height: 1.45;
   }
   .s-cover .footer-row .fdesc {
     font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: clamp(11px, 0.74vw, 12px);
+    font-size: clamp(11px, 0.74cqw, 12px);
     line-height: 1.5;
     color: var(--ink);
   }
@@ -188,10 +188,10 @@
   .s-manifesto .quote {
     position: relative; z-index: 4;
     max-width: min(86%, 1480px);
-    padding: 0 clamp(40px, 6vw, 120px);
+    padding: 0 clamp(40px, 6cqw, 120px);
     font-family: 'Instrument Serif', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 400;
-    font-size: clamp(56px, min(7vw, 11vh), 120px);
+    font-size: clamp(56px, min(7cqw, 11cqh), 120px);
     line-height: 1.04;
     color: var(--ink);
     letter-spacing: -0.005em;
@@ -199,13 +199,13 @@
   }
   .s-manifesto .attr {
     position: absolute;
-    left: clamp(40px, 4vw, 76px);
-    bottom: clamp(56px, 6vh, 96px);
+    left: clamp(40px, 4cqw, 76px);
+    bottom: clamp(56px, 6cqh, 96px);
     font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.2em;
-    font-size: clamp(11px, 0.85vw, 13px);
+    font-size: clamp(11px, 0.85cqw, 13px);
     color: var(--ink);
     z-index: 4;
   }
@@ -217,25 +217,25 @@
   .s-programme .left {
     background: linear-gradient(180deg, var(--sun) 0%, var(--sun-soft) 60%, var(--haze) 100%);
     position: relative;
-    padding: clamp(40px, 4.2vw, 80px);
+    padding: clamp(40px, 4.2cqw, 80px);
     display: flex; flex-direction: column; justify-content: space-between;
   }
   .s-programme .left .kicker {
     font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em;
-    font-size: clamp(11px, 0.85vw, 14px);
+    font-size: clamp(11px, 0.85cqw, 14px);
     color: var(--ink);
   }
   .s-programme .left .word {
     font-family: 'Instrument Serif', 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: clamp(110px, min(11vw, 18vh), 200px);
+    font-size: clamp(110px, min(11cqw, 18cqh), 200px);
     line-height: 0.86;
     color: var(--ink);
     letter-spacing: -0.018em;
   }
   .s-programme .left .meta {
     font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: clamp(13px, 0.95vw, 16px);
+    font-size: clamp(13px, 0.95cqw, 16px);
     line-height: 1.5;
     max-width: 88%;
     color: var(--ink);
@@ -243,30 +243,30 @@
   .s-programme .right {
     background: var(--paper);
     position: relative;
-    padding: clamp(40px, 4.2vw, 80px) clamp(40px, 4.2vw, 80px) clamp(56px, 5vh, 88px);
-    display: flex; flex-direction: column; gap: clamp(18px, 2.2vh, 32px);
+    padding: clamp(40px, 4.2cqw, 80px) clamp(40px, 4.2cqw, 80px) clamp(56px, 5cqh, 88px);
+    display: flex; flex-direction: column; gap: clamp(18px, 2.2cqh, 32px);
   }
   .s-programme .right .head {
     font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em;
-    font-size: clamp(11px, 0.85vw, 14px);
+    font-size: clamp(11px, 0.85cqw, 14px);
     border-bottom: 1px solid var(--ink);
     padding-bottom: 14px;
   }
   .s-programme .strands {
     display: flex; flex-direction: column;
-    gap: clamp(14px, 1.8vh, 22px);
+    gap: clamp(14px, 1.8cqh, 22px);
   }
   .s-programme .strand {
     display: grid;
     grid-template-columns: 56px 1fr;
-    gap: clamp(14px, 1.4vw, 24px);
+    gap: clamp(14px, 1.4cqw, 24px);
     border-bottom: 1px solid rgba(27,37,102,0.18);
-    padding-bottom: clamp(12px, 1.6vh, 22px);
+    padding-bottom: clamp(12px, 1.6cqh, 22px);
   }
   .s-programme .strand .num {
     font-family: 'Instrument Serif', 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: clamp(28px, 2vw, 38px);
+    font-size: clamp(28px, 2cqw, 38px);
     color: var(--ink);
     line-height: 1;
   }
@@ -274,14 +274,14 @@
     margin: 0 0 4px 0;
     font-family: 'Instrument Serif', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 400;
-    font-size: clamp(22px, 1.7vw, 32px);
+    font-size: clamp(22px, 1.7cqw, 32px);
     line-height: 1.1;
     color: var(--ink);
   }
   .s-programme .strand p {
     margin: 0;
     font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: clamp(14px, 0.95vw, 15px);
+    font-size: clamp(14px, 0.95cqw, 15px);
     line-height: 1.5;
     color: var(--ink);
     max-width: 92%;
@@ -299,7 +299,7 @@
   }
   .s-chapter .vrail {
     position: absolute;
-    left: clamp(40px, 4vw, 76px);
+    left: clamp(40px, 4cqw, 76px);
     top: 50%;
     transform: translateY(-50%) rotate(-90deg);
     transform-origin: 0 50%;
@@ -307,39 +307,39 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.32em;
-    font-size: clamp(11px, 0.85vw, 13px);
+    font-size: clamp(11px, 0.85cqw, 13px);
     color: var(--ink);
     white-space: nowrap;
     z-index: 4;
   }
   .s-chapter .stack {
     position: absolute;
-    left: clamp(120px, 12vw, 220px);
-    top: clamp(40px, 5vh, 96px);
-    bottom: clamp(80px, 9vh, 130px);
-    right: clamp(40px, 4vw, 76px);
+    left: clamp(120px, 12cqw, 220px);
+    top: clamp(40px, 5cqh, 96px);
+    bottom: clamp(80px, 9cqh, 130px);
+    right: clamp(40px, 4cqw, 76px);
     display: flex; flex-direction: column; justify-content: center;
     z-index: 4;
   }
   .s-chapter .nm {
     font-family: 'Instrument Serif', 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: clamp(220px, min(28vw, 64vh), 720px);
+    font-size: clamp(220px, min(28cqw, 64cqh), 720px);
     line-height: 0.84;
     color: var(--ink);
     letter-spacing: -0.04em;
   }
   .s-chapter .ttl {
-    margin-top: clamp(12px, 1.6vh, 28px);
+    margin-top: clamp(12px, 1.6cqh, 28px);
     font-family: 'Instrument Serif', 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: clamp(40px, min(4.4vw, 7vh), 90px);
+    font-size: clamp(40px, min(4.4cqw, 7cqh), 90px);
     line-height: 1.05;
     color: var(--ink);
     max-width: 78%;
   }
   .s-chapter .lede {
-    margin-top: clamp(18px, 2.2vh, 36px);
+    margin-top: clamp(18px, 2.2cqh, 36px);
     font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: clamp(15px, 1.05vw, 18px);
+    font-size: clamp(15px, 1.05cqw, 18px);
     line-height: 1.55;
     color: var(--ink);
     max-width: 56ch;
@@ -354,49 +354,49 @@
     background: radial-gradient(ellipse 50% 40% at 92% 8%, rgba(241,238,46,0.55) 0%, rgba(241,238,46,0) 70%);
   }
   .s-data .frame {
-    position: absolute; inset: clamp(40px, 4vw, 76px) clamp(40px, 4vw, 76px) clamp(70px, 7vh, 120px);
+    position: absolute; inset: clamp(40px, 4cqw, 76px) clamp(40px, 4cqw, 76px) clamp(70px, 7cqh, 120px);
     display: grid;
     grid-template-columns: 1fr 1.4fr;
     grid-template-rows: auto 1fr;
-    gap: clamp(20px, 2.5vw, 48px);
+    gap: clamp(20px, 2.5cqw, 48px);
     z-index: 4;
   }
-  .s-data .head { grid-column: 1 / 3; display: flex; align-items: end; justify-content: space-between; gap: 32px; border-bottom: 1px solid var(--ink); padding-bottom: clamp(14px, 1.6vh, 24px); }
-  .s-data .head .lab { font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; font-size: clamp(11px, 0.85vw, 13px); color: var(--ink); }
-  .s-data .head .h { font-family: 'Instrument Serif', 'Pretendard Variable', 'Pretendard', sans-serif; font-size: clamp(32px, min(3.6vw, 6vh), 56px); line-height: 1; color: var(--ink); }
+  .s-data .head { grid-column: 1 / 3; display: flex; align-items: end; justify-content: space-between; gap: 32px; border-bottom: 1px solid var(--ink); padding-bottom: clamp(14px, 1.6cqh, 24px); }
+  .s-data .head .lab { font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; font-size: clamp(11px, 0.85cqw, 13px); color: var(--ink); }
+  .s-data .head .h { font-family: 'Instrument Serif', 'Pretendard Variable', 'Pretendard', sans-serif; font-size: clamp(32px, min(3.6cqw, 6cqh), 56px); line-height: 1; color: var(--ink); }
 
-  .s-data .col-a { display: flex; flex-direction: column; justify-content: center; gap: clamp(18px, 2vh, 32px); }
+  .s-data .col-a { display: flex; flex-direction: column; justify-content: center; gap: clamp(18px, 2cqh, 32px); }
   .s-data .stat { display: flex; flex-direction: column; gap: 4px; }
-  .s-data .stat .v { font-family: 'Instrument Serif', 'Pretendard Variable', 'Pretendard', sans-serif; font-size: clamp(72px, min(7vw, 12vh), 144px); line-height: 0.92; color: var(--ink); letter-spacing: -0.01em; }
+  .s-data .stat .v { font-family: 'Instrument Serif', 'Pretendard Variable', 'Pretendard', sans-serif; font-size: clamp(72px, min(7cqw, 12cqh), 144px); line-height: 0.92; color: var(--ink); letter-spacing: -0.01em; }
   .s-data .stat .v sup { font-size: 0.42em; vertical-align: super; opacity: 0.7; }
-  .s-data .stat .lab2 { font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: 0.18em; font-size: clamp(11px, 0.8vw, 13px); color: var(--ink); }
-  .s-data .stat .desc { font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif; font-size: clamp(14px, 0.95vw, 15px); line-height: 1.45; color: var(--ink); max-width: 32ch; margin-top: 4px; }
+  .s-data .stat .lab2 { font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: 0.18em; font-size: clamp(11px, 0.8cqw, 13px); color: var(--ink); }
+  .s-data .stat .desc { font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif; font-size: clamp(14px, 0.95cqw, 15px); line-height: 1.45; color: var(--ink); max-width: 32ch; margin-top: 4px; }
 
   .s-data .chart {
     display: flex; flex-direction: column;
-    gap: clamp(14px, 2.2vh, 28px);
+    gap: clamp(14px, 2.2cqh, 28px);
     justify-content: center;
     /* No left vertical axis line; bottom horizontal axis line aligned with bars' baseline */
     border-left: 0;
     border-bottom: 1px solid var(--ink);
-    padding-bottom: clamp(10px, 1.2vh, 18px);
+    padding-bottom: clamp(10px, 1.2cqh, 18px);
     position: relative;
   }
-  .s-data .row { display: grid; grid-template-columns: 64px 1fr 80px; align-items: center; gap: clamp(12px, 1vw, 22px); }
-  .s-data .row .yr { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: clamp(13px, 0.95vw, 16px); color: var(--ink); letter-spacing: 0.04em; }
-  .s-data .row .val { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: clamp(13px, 0.95vw, 16px); color: var(--ink); text-align: right; letter-spacing: 0.02em; }
+  .s-data .row { display: grid; grid-template-columns: 64px 1fr 80px; align-items: center; gap: clamp(12px, 1cqw, 22px); }
+  .s-data .row .yr { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: clamp(13px, 0.95cqw, 16px); color: var(--ink); letter-spacing: 0.04em; }
+  .s-data .row .val { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: clamp(13px, 0.95cqw, 16px); color: var(--ink); text-align: right; letter-spacing: 0.02em; }
   /* Tick labels placed BELOW the bottom axis line */
   .s-data .axis-ticks {
     display: grid;
     grid-template-columns: 64px 1fr 80px;
-    gap: clamp(12px, 1vw, 22px);
-    margin-top: clamp(8px, 1vh, 14px);
+    gap: clamp(12px, 1cqw, 22px);
+    margin-top: clamp(8px, 1cqh, 14px);
   }
   .s-data .axis-ticks .tick-row {
     grid-column: 2;
     display: flex; justify-content: space-between;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: clamp(11px, 0.78vw, 13px);
+    font-size: clamp(11px, 0.78cqw, 13px);
     color: var(--ink);
     letter-spacing: 0.04em;
     opacity: 0.75;
@@ -406,7 +406,7 @@
     to   { transform: scaleX(1); }
   }
   .s-data .bar {
-    height: clamp(28px, 4.4vh, 56px);
+    height: clamp(28px, 4.4cqh, 56px);
     background: var(--ink);
     transform: scaleX(0);
     transform-origin: left center;
@@ -438,7 +438,7 @@
   }
   .s-quote .qwrap {
     position: absolute;
-    left: clamp(40px, 4vw, 76px);
+    left: clamp(40px, 4cqw, 76px);
     right: 36%;
     top: 50%;
     transform: translateY(-50%);
@@ -447,34 +447,34 @@
   .s-quote .qkicker {
     font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif; font-weight: 600;
     text-transform: uppercase; letter-spacing: 0.22em;
-    font-size: clamp(11px, 0.82vw, 13px);
+    font-size: clamp(11px, 0.82cqw, 13px);
     color: var(--ink);
-    margin-bottom: clamp(14px, 1.8vh, 26px);
+    margin-bottom: clamp(14px, 1.8cqh, 26px);
   }
   .s-quote .qbody {
     font-family: 'Instrument Serif', 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: clamp(40px, min(4.6vw, 7vh), 88px);
+    font-size: clamp(40px, min(4.6cqw, 7cqh), 88px);
     line-height: 1.06;
     color: var(--ink);
     letter-spacing: -0.005em;
   }
   .s-quote .qattr {
-    margin-top: clamp(20px, 2.4vh, 36px);
+    margin-top: clamp(20px, 2.4cqh, 36px);
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: clamp(14px, 1.4vw, 24px);
+    gap: clamp(14px, 1.4cqw, 24px);
     align-items: end;
     border-top: 1px solid var(--ink);
-    padding-top: clamp(10px, 1.4vh, 18px);
+    padding-top: clamp(10px, 1.4cqh, 18px);
   }
-  .s-quote .qattr .who { font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; font-size: clamp(11px, 0.85vw, 13px); color: var(--ink); }
-  .s-quote .qattr .role { font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif; font-size: clamp(11px, 0.78vw, 13px); color: var(--ink); opacity: 0.75; }
+  .s-quote .qattr .who { font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; font-size: clamp(11px, 0.85cqw, 13px); color: var(--ink); }
+  .s-quote .qattr .role { font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif; font-size: clamp(11px, 0.78cqw, 13px); color: var(--ink); opacity: 0.75; }
   .s-quote .y-mark {
     position: absolute;
-    right: clamp(40px, 4vw, 76px);
-    bottom: clamp(70px, 8vh, 130px);
+    right: clamp(40px, 4cqw, 76px);
+    bottom: clamp(70px, 8cqh, 130px);
     font-family: 'Instrument Serif', 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: clamp(120px, min(15vw, 22vh), 280px);
+    font-size: clamp(120px, min(15cqw, 22cqh), 280px);
     line-height: 0.9;
     color: var(--ink);
     letter-spacing: -0.04em;
@@ -491,40 +491,40 @@
   }
   .s-cal .frame {
     position: absolute;
-    inset: clamp(40px, 4vw, 76px) clamp(40px, 4vw, 76px) clamp(70px, 7vh, 120px);
+    inset: clamp(40px, 4cqw, 76px) clamp(40px, 4cqw, 76px) clamp(70px, 7cqh, 120px);
     display: flex; flex-direction: column;
     z-index: 4;
   }
   .s-cal .frame .topbar {
     display: flex; align-items: end; justify-content: space-between;
     border-bottom: 1px solid var(--ink);
-    padding-bottom: clamp(12px, 1.4vh, 22px);
-    margin-bottom: clamp(16px, 1.8vh, 26px);
+    padding-bottom: clamp(12px, 1.4cqh, 22px);
+    margin-bottom: clamp(16px, 1.8cqh, 26px);
   }
   .s-cal .frame .topbar .h {
     font-family: 'Instrument Serif', 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: clamp(40px, min(4.4vw, 7vh), 80px);
+    font-size: clamp(40px, min(4.4cqw, 7cqh), 80px);
     line-height: 1;
     color: var(--ink);
   }
-  .s-cal .frame .topbar .lab { font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; font-size: clamp(11px, 0.82vw, 13px); color: var(--ink); }
+  .s-cal .frame .topbar .lab { font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; font-size: clamp(11px, 0.82cqw, 13px); color: var(--ink); }
   .s-cal .ledger { flex: 1; display: flex; flex-direction: column; gap: 0; }
   .s-cal .row {
     display: grid;
     grid-template-columns: 92px 1.6fr 0.9fr 80px;
-    gap: clamp(14px, 1.4vw, 28px);
+    gap: clamp(14px, 1.4cqw, 28px);
     align-items: center;
     flex: 1;
     border-bottom: 1px solid rgba(27,37,102,0.2);
   }
   .s-cal .row.headrow { flex: 0 0 auto; }
-  .s-cal .row .date { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: clamp(13px, 0.95vw, 16px); color: var(--ink); letter-spacing: 0.02em; }
-  .s-cal .row .ttl  { font-family: 'Instrument Serif', 'Pretendard Variable', 'Pretendard', sans-serif; font-size: clamp(20px, 1.6vw, 30px); line-height: 1.15; color: var(--ink); }
+  .s-cal .row .date { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: clamp(13px, 0.95cqw, 16px); color: var(--ink); letter-spacing: 0.02em; }
+  .s-cal .row .ttl  { font-family: 'Instrument Serif', 'Pretendard Variable', 'Pretendard', sans-serif; font-size: clamp(20px, 1.6cqw, 30px); line-height: 1.15; color: var(--ink); }
   .s-cal .row .ttl em { font-style: normal; }
-  .s-cal .row .ven  { font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif; font-size: clamp(14px, 0.92vw, 15px); color: var(--ink); }
-  .s-cal .row .dur  { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: clamp(12px, 0.84vw, 14px); color: var(--ink); text-align: right; letter-spacing: 0.04em; opacity: 0.78; }
+  .s-cal .row .ven  { font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif; font-size: clamp(14px, 0.92cqw, 15px); color: var(--ink); }
+  .s-cal .row .dur  { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: clamp(12px, 0.84cqw, 14px); color: var(--ink); text-align: right; letter-spacing: 0.04em; opacity: 0.78; }
   .s-cal .row.headrow { border-bottom: 1px solid var(--ink); padding-bottom: 8px; }
-  .s-cal .row.headrow > div { font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; font-size: clamp(10px, 0.7vw, 12px); color: var(--ink); }
+  .s-cal .row.headrow > div { font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; font-size: clamp(10px, 0.7cqw, 12px); color: var(--ink); }
 
   /* ──────────────────────────────────────────────────────────────────
      SLIDE 8 — COLOPHON (mirror of cover, inverted)
@@ -545,18 +545,18 @@
   .s-colophon .blocks .b2 { background: rgba(241,238,46,0.4);  grid-column: 4; grid-row: 5 / 8; }
   .s-colophon .titlewrap {
     position: absolute;
-    left: clamp(40px, 4vw, 76px);
-    top: clamp(36px, 4vh, 72px);
+    left: clamp(40px, 4cqw, 76px);
+    top: clamp(36px, 4cqh, 72px);
     z-index: 5;
     max-width: 92%;
   }
   .s-colophon .ktag {
     font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.22em; font-size: clamp(11px, 0.82vw, 13px); color: var(--ink); margin-bottom: clamp(12px, 1.4vh, 22px);
+    letter-spacing: 0.22em; font-size: clamp(11px, 0.82cqw, 13px); color: var(--ink); margin-bottom: clamp(12px, 1.4cqh, 22px);
   }
   .s-colophon .ttl {
     font-family: 'Instrument Serif', 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: clamp(80px, min(10vw, 16vh), 200px);
+    font-size: clamp(80px, min(10cqw, 16cqh), 200px);
     line-height: 0.86;
     color: var(--ink);
     letter-spacing: -0.018em;
@@ -565,23 +565,41 @@
 
   .s-colophon .colofo {
     position: absolute;
-    left: clamp(40px, 4vw, 76px);
-    bottom: clamp(70px, 8vh, 120px);
-    right: clamp(40px, 4vw, 76px);
+    left: clamp(40px, 4cqw, 76px);
+    bottom: clamp(70px, 8cqh, 120px);
+    right: clamp(40px, 4cqw, 76px);
     display: grid;
     grid-template-columns: 1.2fr 1.1fr 1fr 1.4fr;
-    gap: clamp(20px, 2.4vw, 44px);
+    gap: clamp(20px, 2.4cqw, 44px);
     z-index: 5;
   }
   .s-colophon .colofo > div {
     border-top: 1px solid var(--ink);
-    padding-top: clamp(10px, 1.2vh, 16px);
+    padding-top: clamp(10px, 1.2cqh, 16px);
   }
-  .s-colophon .colofo .ftag { text-transform: uppercase; letter-spacing: 0.16em; font-weight: 600; font-size: clamp(10px, 0.72vw, 12px); margin-bottom: 6px; color: var(--ink); }
-  .s-colophon .colofo .ftxt { font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif; font-size: clamp(11px, 0.78vw, 13px); line-height: 1.5; color: var(--ink); }
+  .s-colophon .colofo .ftag { text-transform: uppercase; letter-spacing: 0.16em; font-weight: 600; font-size: clamp(10px, 0.72cqw, 12px); margin-bottom: 6px; color: var(--ink); }
+  .s-colophon .colofo .ftxt { font-family: 'Archivo', 'Pretendard Variable', 'Pretendard', sans-serif; font-size: clamp(11px, 0.78cqw, 13px); line-height: 1.5; color: var(--ink); }
+</style>
+<style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
 </style>
 </head>
 <body>
+<div class="sl-frame">
 
 <div class="deck">
   <div class="stage">
@@ -871,5 +889,57 @@
   });
 </script>
 
+</div>
+<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
+<div class="sl-fs" role="toolbar" aria-label="화면 조작">
+  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
+  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .sl-fs-btn:focus { outline: none; }
+  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  @media print { .sl-fs { display: none !important; } }
+</style>
+<script>
+(function () {
+  var bar = document.querySelector('.sl-fs');
+  var btn = bar.querySelector('.sl-fs-btn');
+  var timer = null;
+  function show() {
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  function toggle() {
+    var d = document;
+    if (d.fullscreenElement || d.webkitFullscreenElement) {
+      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    } else {
+      var el = d.documentElement;
+      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    }
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  document.addEventListener('mousemove', show, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  });
+})();
+</script>
 </body>
 </html>

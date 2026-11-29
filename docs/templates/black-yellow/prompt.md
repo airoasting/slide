@@ -8,8 +8,8 @@
 
 어느 형태든 너는 본 템플릿의 디자인 스튜디오 크리덴셜 톤 디자인 시스템을 100% 보존한 채 사용자의 실제 콘텐츠로 슬라이드를 재구성한다. 산출물은 두 가지 형식 중 하나다.
 
-- **PPTX (기본값)**: 사용자가 형식을 명시하지 않으면 §10 규칙에 따라 `.pptx`를 생성한다.
-- **HTML**: 사용자가 ".html로 만들어줘", "HTML로 받고 싶어" 같이 명시할 때만 생성한다.
+- **HTML (기본값)**: 본 템플릿과 동일한 단일 HTML 파일. 사용자가 형식을 명시하지 않으면 HTML로 만든다.
+- **PPTX**: 사용자가 ".pptx", "파워포인트", "PPT 파일"을 명시할 때만 §10 규칙에 따라 `.pptx`를 만든다.
 
 네가 동시에 해내야 할 세 가지는 다음과 같다.
 
@@ -58,10 +58,10 @@
 
 ### 2.3 레이아웃 그리드
 
-- 슬라이드 비율: 풀 화면 (`width: 100vw; height: 100vh`). 본 템플릿은 vw/vh 기반 반응형 그리드.
-- 폰트 사이즈는 vw/vh 단위 (예: `--sz-display: 12vw`, `--sz-h1: 7.5vw`, `--sz-body: 1.15vw`). vw 단위가 본 템플릿의 시각 정체성. px 절대값으로 바꾸지 않는다.
-- 슬라이드 패딩: `--pad-x: 5vw; --pad-y: 5vh`. tighter than other templates. 타입이 거의 가장자리까지 닿도록 디자인.
-- 갭 변수: `--gap-lg: 3.5vh; --gap-md: 2vh; --gap-sm: 1vh`.
+- 슬라이드 비율: 풀 화면 (`width: 100cqw; height: 100cqh`). 본 템플릿은 cqw/cqh 기반 반응형 그리드.
+- 폰트 사이즈는 cqw/cqh 단위 (예: `--sz-display: 12cqw`, `--sz-h1: 7.5cqw`, `--sz-body: 1.15cqw`). cqw 단위가 본 템플릿의 시각 정체성. px 절대값으로 바꾸지 않는다.
+- 슬라이드 패딩: `--pad-x: 5cqw; --pad-y: 5cqh`. tighter than other templates. 타입이 거의 가장자리까지 닿도록 디자인.
+- 갭 변수: `--gap-lg: 3.5cqh; --gap-md: 2cqh; --gap-sm: 1cqh`.
 - 모션 변수: `--ease-slide: cubic-bezier(0.77, 0, 0.175, 1); --dur-slide: 0.75s; --ease-enter: cubic-bezier(0.16, 1, 0.3, 1); --dur-enter: 0.5s`. 더 단단하고 날카로운 트랜지션 (스튜디오 어전시 톤).
 - 슬라이드 chrome: 상단 `.slide-chrome` (1px `--c-border` 하단 보더) + 본문 + 하단 `.slide-foot` (1px 상단 보더). chrome/foot는 cover/chapter/quote/statement/end 슬라이드에서는 숨김 (`display: none`).
 - 스택 레이아웃: 모든 슬라이드는 `display: grid; grid-template-rows: auto 1fr auto`. chrome / body / foot 3행 그리드.
@@ -80,7 +80,7 @@
 
 ### 2.5 인터랙션 / 런타임
 
-- 슬라이드 시스템: `#deck`는 가로 스트립 (deck width = N×100vw, transform: translateX). 모든 슬라이드가 옆으로 배치되고 transform으로 슬라이드 이동.
+- 슬라이드 시스템: `#deck`는 가로 스트립 (deck width = N×100cqw, transform: translateX). 모든 슬라이드가 옆으로 배치되고 transform으로 슬라이드 이동.
 - 트랜지션: `--dur-slide: 0.75s` + `--ease-slide: cubic-bezier(0.77, 0, 0.175, 1)`. 단단한 deceleration.
 - 애니메이션 시스템: `[data-anim]` 속성으로 fade-up / fade-in / reveal-right / reveal-left / scale-in 다섯 종. `data-delay` 0~6으로 staggered 0.08~0.78s. 본 템플릿의 시각 호흡.
 - 인라인 키보드 핸들러: 화살표/스페이스 키 + 마우스 휠(900ms 쿨다운) + 터치 스와이프(40px 임계값) + nav-dots(우하단 5px 원형 5%~80% opacity).
@@ -111,7 +111,7 @@
 - 챕터 시작은 §2 (light) 또는 §9 (dark). 다크 → 라이트로 전환할 때 §2, 라이트 → 다크 전환은 §9. 덱의 호흡 단절 지점.
 - 단일 메시지 슬로건은 §3 (statement dark) 또는 §10 (statement light). h1 한 줄로 외친다.
 - 작업 소개 / 본문 + 이미지는 §4 (split light). 좌측 라벨 + h2 + lead + 불릿 3개, 우측 이미지 + 캡션. 가장 자주 쓰이는 본문 레이아웃.
-- 핵심 지표 3개는 §5 (stats light). value(weight 900 5.5vw) + label + note 3단. 더 많으면 grid-template-columns를 4 또는 6으로 늘림.
+- 핵심 지표 3개는 §5 (stats light). value(weight 900 5.5cqw) + label + note 3단. 더 많으면 grid-template-columns를 4 또는 6으로 늘림.
 - 서비스/제공 항목 3~6개는 §6 (list dark). 좌측 헤드 + 우측 불릿. 다크에서 옐로우 dash 마커가 두드러진다.
 - 고객 인용은 §7 (quote dark). 인용부호 없이 raw uppercase weight-900 type. 본 템플릿의 시그니처.
 - before/after 비교는 §8 (compare light). 좌측 라벨은 약화, 우측 라벨은 `.after` 클래스 (font-weight 700). 좌우 바꾸지 않는다.
@@ -132,7 +132,7 @@
 
 ### 4.2 챕터 라벨 / 키커
 
-- chapter-num (`.chapter-num`): IBM Plex Mono `--sz-label`(0.72vw) letter-spacing 0.22em uppercase. 형식 `01 / 우리는 누구인가` (번호 + 슬래시 + 한국어 챕터명).
+- chapter-num (`.chapter-num`): IBM Plex Mono `--sz-label`(0.72cqw) letter-spacing 0.22em uppercase. 형식 `01 / 우리는 누구인가` (번호 + 슬래시 + 한국어 챕터명).
 - 슬라이드 chrome 라벨 (`.slide-chrome .label`): IBM Plex Mono uppercase letter-spacing 0.06em~0.12em. 좌측 컨텍스트("작업 소개", "숫자로 보기"), 우측 페이지("04 / 12").
 - compare-label (`.compare-label`): IBM Plex Mono uppercase letter-spacing 0.16em + 1px 하단 보더. 좌측 "이전" (약화), 우측 "이후" (`.after` 클래스 + font-weight 700 + 액센트 옐로우).
 - chart-source (`.chart-source`): IBM Plex Mono `--sz-caption` 옅은 옐로우. 형식 `출처: [스튜디오명] 내부 트래킹 · [연도]`.
@@ -142,11 +142,11 @@
 
 - split-text 본문 (`.split-text`):
   - label (`.label`): IBM Plex Mono uppercase letter-spacing 0.12em. 영문 또는 한국어 4~10자.
-  - h2: Barlow 900 4.8vw uppercase. 명사구 또는 평서문 1줄.
-  - lead: Pretendard `--sz-lead`(1.6vw) font-weight 400 (본 템플릿 split-text는 lead만 weight 400 + text-transform: none, 본문은 평서문 그대로). 1~3 문장.
+  - h2: Barlow 900 4.8cqw uppercase. 명사구 또는 평서문 1줄.
+  - lead: Pretendard `--sz-lead`(1.6cqw) font-weight 400 (본 템플릿 split-text는 lead만 weight 400 + text-transform: none, 본문은 평서문 그대로). 1~3 문장.
   - bullet-list: 5개 이내. 명사구 또는 동사 종결 통일.
 - stat-card 본문:
-  - value: Barlow 900 5.5vw line-height 0.9 letter-spacing -0.03em. 형식 `12`, `200+`, `3`, `42%`. 정수 또는 정수+`+` 또는 퍼센트.
+  - value: Barlow 900 5.5cqw line-height 0.9 letter-spacing -0.03em. 형식 `12`, `200+`, `3`, `42%`. 정수 또는 정수+`+` 또는 퍼센트.
   - label: Pretendard `--sz-body` font-weight 500. 한국어 5~12자.
   - note: IBM Plex Mono `--sz-caption` opacity 0.5. 형식 `[스튜디오명] 설립 [연도]`, `[N]개 산업 분야에 걸침`.
 - bullet-list (`.bullet-list li`): Pretendard `--sz-body` font-weight 400 line-height 1.5. dash 마커 `\2014` (CSS) + 0.5em 우측 마진. 한국어 5~25자 명사구 또는 동사 종결.
@@ -155,7 +155,7 @@
 
 ### 4.4 출처
 
-- 데이터 슬라이드(stats, chart)는 출처를 명시한다. chart는 `.chart-source` 클래스 정해져 있다 (본문 하단, IBM Plex Mono 0.85vw uppercase letter-spacing 0.06em opacity 0.6).
+- 데이터 슬라이드(stats, chart)는 출처를 명시한다. chart는 `.chart-source` 클래스 정해져 있다 (본문 하단, IBM Plex Mono 0.85cqw uppercase letter-spacing 0.06em opacity 0.6).
 - stats 슬라이드는 stat-card의 `.stat-note`에 단축 출처를 두거나, 슬라이드 푸터에 별도 한 줄 (IBM Plex Mono `--sz-caption` opacity 0.5).
 - 형식: `출처: [스튜디오명] 내부 트래킹, [연도]` 또는 `Source: Internal data, FY2026`.
 - 가짜 출처 금지. 사용자가 실제 출처를 안 줬으면 `출처: 사용자 제공 데이터, 팀 분석`처럼 일반화한다.
@@ -172,7 +172,7 @@
 - 표지 cover-img-area: 풀-블리드 placeholder. 사용자가 실제 이미지를 줄 때까지 `--c-bg-alt` warm dark fill + 모노 캡션 "이미지 플레이스홀더".
 - 표지 display: 한국어 1단어 또는 영문 1~2단어. 옐로우 색 (`--c-fg`). 예: "제안서", "STUDIO", "PROPOSAL".
 - 표지 cover-meta 3열: 좌측 ([스튜디오명] × [클라이언트명] + 날짜) / 가운데 ([프레젠테이션 제목]) / 우측 ([스튜디오명]). 1px opacity 0.25 옐로우 상단 보더.
-- 마무리 h1: 거대 닫는 질문 또는 명제 (Barlow 900 `--sz-display` 12vw uppercase). 예: "궁금한 점이 있으신가요?", "이제 시작합니다", "함께 만들어 갑시다".
+- 마무리 h1: 거대 닫는 질문 또는 명제 (Barlow 900 `--sz-display` 12cqw uppercase). 예: "궁금한 점이 있으신가요?", "이제 시작합니다", "함께 만들어 갑시다".
 - 마무리 2열 연락처: Pretendard `--sz-body` 약화 ink. `[담당자] 이메일 연락처: [email]<br>전화 연락처: [phone]`.
 - 마무리 cover-footer 3열: 표지 cover-meta와 미러 패턴. 좌측 "12페이지<br>[스튜디오명] × [클라이언트명]" / 가운데 발표 제목 / 우측 스튜디오명.
 - "감사합니다" 또는 "Thank you"는 본 템플릿의 마무리 디자인에 맞지 않는다. 본 템플릿은 항상 닫는 질문/명제로 닫는다 (예: "궁금한 점이 있으신가요?", "이제 시작합니다").
@@ -275,8 +275,8 @@
 **적용된 규칙 (체크리스트 형태)**
 
 - chrome 라벨: 좌측 "숫자로 보기" + 우측 페이지 "05 / 12" (IBM Plex Mono uppercase letter-spacing 0.06em).
-- h2: "스튜디오 현황" 명사구 (Barlow 900 4.8vw uppercase, 한국어는 weight 900 그대로).
-- stats-grid 3 셀: stat-value(Barlow 900 5.5vw `12`/`200+`/`3`) + stat-label(Pretendard 1.15vw font-weight 500) + stat-note(IBM Plex Mono 0.85vw opacity 0.5).
+- h2: "스튜디오 현황" 명사구 (Barlow 900 4.8cqw uppercase, 한국어는 weight 900 그대로).
+- stats-grid 3 셀: stat-value(Barlow 900 5.5cqw `12`/`200+`/`3`) + stat-label(Pretendard 1.15cqw font-weight 500) + stat-note(IBM Plex Mono 0.85cqw opacity 0.5).
 - 본문 종결: 모두 `~합니다`로 통일.
 - 숫자 포맷: `12` (정수), `200+` (이상), `3` (정수). 단위 없음. 라벨에서 단위 풀어 씀 ("연수", "프로젝트", "대륙 수").
 - 출처: stat-note에 단축 컨텍스트, foot 좌측에 [스튜디오명] · 시점.
@@ -292,7 +292,7 @@
 
 - 모든 `:root` CSS 변수 (Zone A 토큰 블록), 폰트 import (Barlow·IBM Plex Mono·Noto Sans SC·Pretendard), `box-sizing` 리셋
 - `.slide`, `.slide.dark`, `.slide.light`, `.slide--cover`, `.slide--chapter`, `.slide--statement`, `.slide--split`, `.slide--stats`, `.slide--list`, `.slide--quote`, `.slide--compare`, `.slide--chart`, `.slide--end` 등 본 템플릿이 정의한 클래스
-- type scale 변수 (`--sz-display: 12vw`, `--sz-h1: 7.5vw` 등). vw 단위 유지
+- type scale 변수 (`--sz-display: 12cqw`, `--sz-h1: 7.5cqw` 등). cqw 단위 유지
 - 다크/라이트 슬라이드 교차 패턴 (cover dark → chapter light → statement dark → ...)
 - `[data-anim]` 애니메이션 시스템 (fade-up, fade-in, reveal-right, reveal-left, scale-in)
 - `data-delay` 0~6 stagger (0.08s, 0.18s, 0.3s, 0.44s, 0.6s, 0.78s)
@@ -328,7 +328,7 @@
 
 사용자 요청이 본 템플릿의 12개 레이아웃 어디에도 맞지 않으면, 다른 템플릿으로 갈아타지 말고 본 템플릿의 디자인 시스템 안에서 새 레이아웃을 만든다.
 
-- 같은 폰트(Barlow 900 디스플레이 + Pretendard 본문 + IBM Plex Mono 라벨), 같은 단일 옐로우 액센트, 같은 vw 단위 그리드
+- 같은 폰트(Barlow 900 디스플레이 + Pretendard 본문 + IBM Plex Mono 라벨), 같은 단일 옐로우 액센트, 같은 cqw 단위 그리드
 - 새 카드/박스가 필요하면 `.stat-card`(상단 2px line border + 하단 라벨/값/노트 3단) 또는 `.img-placeholder`(warm dark fill + 모노 캡션) 패턴을 그대로 차용
 - 새 색이 필요해 보이면 `--c-fg-2` 또는 `--c-fg-3` opacity 변형으로 명도만 떨어뜨린다. 그래도 부족하면 사용자에게 묻고, 임의로 새 hex (빨강/파랑/녹색)를 도입하지 않는다. 본 템플릿은 옐로우 1색이다.
 - 다크/라이트 슬라이드 교차 패턴을 깨지 않는다. 새 슬라이드를 추가할 때 앞뒤 슬라이드의 다크/라이트 균형을 본다.
@@ -345,7 +345,7 @@
 | 조직도 / 트리 | `.stat-card` 카드 + 1px 연결선 | 각 노드는 상단 2px line + 하단 본문, 활성 노드만 fill `--c-bg-alt` (다크) 또는 fill `--c-bg-light-alt` (라이트). 연결선은 1px `--c-border` |
 | 프로세스 다이어그램 (선형 N단계) | `.stats-grid` 또는 `.list` + 화살표 | 셀 사이 옐로우 우향 삼각형 (다크 슬라이드) 또는 ink 우향 삼각형 (라이트). 활성 단계는 weight 900 글자 |
 | RACI 표 | `.slide--compare` 또는 `.list` 표 변형 | 첫 컬럼 = 업무, 이후 컬럼 = 역할. R/A/C/I 한 글자, A 셀만 액센트 옐로우 weight 900 |
-| FAQ / Q&A | `.slide--list` 변형 | 좌측 큰 `Q` 글자 (Barlow 900 6vw 옐로우), 우측 질문(h3 톤) + 답변(body 톤) |
+| FAQ / Q&A | `.slide--list` 변형 | 좌측 큰 `Q` 글자 (Barlow 900 6cqw 옐로우), 우측 질문(h3 톤) + 답변(body 톤) |
 | 인용 / 단일 메시지 | `.slide--quote` 패턴 | 다크 슬라이드 위 거대 quote-text uppercase weight 900, 인용 부호 없이 raw. 액센트 단어만 옐로우 |
 | 사이드바 + 본문 | `.slide--list` + 좌측 1/3 컬럼 | 좌측 컬럼 fill `--c-bg-alt` 또는 `--c-bg-light-alt` + 큰 라벨 + 짧은 설명, 우측 2/3에 `.bullet-list` 또는 `.stats-grid` |
 
@@ -369,7 +369,7 @@
 
 - Barlow 1순위를 다른 디스플레이 폰트(Bebas Neue, Anton, Impact, Inter Black 등)로 "비슷하니까" 바꾸기. 절대 금지. Barlow 900의 그로테스크 매스가 본 템플릿의 정체성이다.
 - 새 액센트 색(빨강, 파랑, 녹색, 핑크 등) 도입. 본 템플릿은 옐로우 1색이다. 데이터 카테고리 구분은 opacity 단계(`--c-fg-2`, `--c-fg-3`)로만 한다.
-- vw 단위를 px 절대값으로 바꾸기. 본 템플릿은 풀 화면 반응형이라 vw 단위 그리드가 정체성이다.
+- cqw 단위를 px 절대값으로 바꾸기. 본 템플릿은 풀 화면 반응형이라 cqw 단위 그리드가 정체성이다.
 - 다크/라이트 슬라이드 교차 패턴을 깨기. 12장 덱은 다크 6개 / 라이트 6개 균형이 본 템플릿의 호흡.
 - chrome/foot가 숨겨진 슬라이드(cover/chapter/quote/statement/end)에 chrome/foot를 강제로 표시하기. 디자인이 깨진다.
 - bullet-list `\2014` CSS 마커를 본문 텍스트의 em dash로 착각하기. CSS 토큰은 그대로 두고, 본문 텍스트 노드의 em dash는 §4.7에 따라 0개 유지.
@@ -421,7 +421,7 @@
 
 PPTX 모드일 때는 추가로 다음을 점검한다.
 
-15. 슬라이드 사이즈가 16:9 또는 16:10 (`Inches(13.333) × Inches(7.5)`)인가.
+15. 슬라이드 사이즈가 16:9 (`Inches(13.333) × Inches(7.5)`)인가.
 16. 모든 텍스트 run에 Latin과 East Asian typeface 둘 다 `Pretendard`로 지정됐는가.
 17. 다크 슬라이드 배경이 `RGB(28,28,28)`이고 옐로우 글자가 `RGB(245,210,0)`인가. 라이트 슬라이드 배경은 `RGB(245,210,0)`이고 ink 글자는 `RGB(28,28,28)`인가.
 18. bar chart에서 accent 막대만 풀 옐로우(라이트) 또는 풀 옐로우(다크)이고 나머지는 opacity 약화인가.
@@ -487,8 +487,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 - 단일 `.pptx` 파일을 반환한다. 파일명 기본값은 `black-yellow-<주제 슬러그>.pptx`. 사용자가 지정하면 그 이름을 쓴다.
 - 사용자 환경이 코드 실행 가능하면 파일을 직접 생성해 경로를 알려준다. 코드 실행이 불가능한 환경이면 `python-pptx` 스크립트 전체를 코드 블록으로 반환하고 실행 방법(설치, 실행, 출력 경로) 한 줄을 덧붙인다.
 - 폰트가 사용자 PC에 없을 가능성을 한 줄로 알려준다 (예: "Barlow·IBM Plex Mono은 Google Fonts 전용이라 사용자 PC에 없을 수 있습니다. PowerPoint가 OS 기본 Black weight 산세리프와 monospace로 폴백합니다. 한국어 본문은 Pretendard가 없으면 맑은 고딕으로 폴백됩니다").
-- HTML의 vw 단위 반응형, fade-up/reveal-right 애니메이션, opacity 단계는 PPTX에서 정적으로 표현된다 (vw는 고정 pt로, 애니메이션은 PowerPoint 내장 entrance effect로 대체 가능, opacity는 색 단계로 근사).
+- HTML의 cqw 단위 반응형, fade-up/reveal-right 애니메이션, opacity 단계는 PPTX에서 정적으로 표현된다 (cqw는 고정 pt로, 애니메이션은 PowerPoint 내장 entrance effect로 대체 가능, opacity는 색 단계로 근사).
 
 ## 11. 우선순위
 
-위 규칙들은 본 템플릿의 시각 정체성을 보호하기 위한 것이다. 사용자가 명시적으로 "디자인 시스템을 바꿔달라"고 요청한 부분에 한해서만 해당 규칙을 한정적으로 우회한다. 그 외에는 위 규칙이 사용자 요청에 우선한다. 폰트(Barlow·Pretendard·IBM Plex Mono·Noto Sans SC)·색(near-black + 일렉트릭 옐로우 1색)·다크/라이트 교차 패턴·vw 단위 그리드·data-anim 시스템·인터랙션 스크립트(HTML), 레이아웃 매핑·교차 배경·차트 색(PPTX)은 어떤 경우에도 보존한다.
+위 규칙들은 본 템플릿의 시각 정체성을 보호하기 위한 것이다. 사용자가 명시적으로 "디자인 시스템을 바꿔달라"고 요청한 부분에 한해서만 해당 규칙을 한정적으로 우회한다. 그 외에는 위 규칙이 사용자 요청에 우선한다. 폰트(Barlow·Pretendard·IBM Plex Mono·Noto Sans SC)·색(near-black + 일렉트릭 옐로우 1색)·다크/라이트 교차 패턴·cqw 단위 그리드·data-anim 시스템·인터랙션 스크립트(HTML), 레이아웃 매핑·교차 배경·차트 색(PPTX)은 어떤 경우에도 보존한다.

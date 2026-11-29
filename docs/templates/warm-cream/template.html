@@ -30,7 +30,7 @@
   .deck { position: fixed; inset: 0; display: grid; place-items: center; }
   .stage {
     position: relative;
-    width: 100vw; height: 100vh;
+    width: 100cqw; height: 100cqh;
     overflow: hidden;
     background: var(--paper);
   }
@@ -80,20 +80,20 @@
   /* Page-number marker */
   .pagenum {
     position: absolute;
-    right: clamp(36px, 3.6vw, 80px);
-    bottom: clamp(40px, 4vh, 64px);
+    right: clamp(36px, 3.6cqw, 80px);
+    bottom: clamp(40px, 4cqh, 64px);
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
-    font-size: clamp(14px, 0.95vw, 16px);
+    font-size: clamp(14px, 0.95cqw, 16px);
     color: var(--ink);
     letter-spacing: 0.02em;
     z-index: 9;
   }
   .nav-hint {
     position: fixed;
-    left: clamp(36px, 3.6vw, 80px);
-    bottom: clamp(40px, 4vh, 64px);
+    left: clamp(36px, 3.6cqw, 80px);
+    bottom: clamp(40px, 4cqh, 64px);
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
-    font-size: clamp(11px, 0.78vw, 13px);
+    font-size: clamp(11px, 0.78cqw, 13px);
     color: var(--ink);
     letter-spacing: 0.02em;
     opacity: 0.45;
@@ -105,12 +105,12 @@
   .pill {
     display: inline-flex;
     align-items: center; justify-content: center;
-    padding: clamp(8px, 1vh, 14px) clamp(20px, 2vw, 32px);
+    padding: clamp(8px, 1cqh, 14px) clamp(20px, 2cqw, 32px);
     border: 1.5px solid var(--ink);
     border-radius: 999px;
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(15px, 1.1vw, 20px);
+    font-size: clamp(15px, 1.1cqw, 20px);
     color: var(--ink);
     line-height: 1;
     white-space: nowrap;
@@ -119,7 +119,7 @@
     color: var(--ink);
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(18px, 1.4vw, 24px);
+    font-size: clamp(18px, 1.4cqw, 24px);
     line-height: 1;
     align-self: center;
     opacity: 0.7;
@@ -129,13 +129,13 @@
   .ed-badge {
     display: inline-flex;
     align-items: center; justify-content: center;
-    width: clamp(34px, 2.6vw, 44px);
-    height: clamp(34px, 2.6vw, 44px);
+    width: clamp(34px, 2.6cqw, 44px);
+    height: clamp(34px, 2.6cqw, 44px);
     border: 1.5px solid var(--ink);
     border-radius: 50%;
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(15px, 1.05vw, 18px);
+    font-size: clamp(15px, 1.05cqw, 18px);
     color: var(--ink);
     line-height: 1;
   }
@@ -144,11 +144,11 @@
   .rect-tag {
     display: inline-flex;
     align-items: center;
-    padding: clamp(7px, 0.9vh, 12px) clamp(14px, 1.4vw, 22px);
+    padding: clamp(7px, 0.9cqh, 12px) clamp(14px, 1.4cqw, 22px);
     border: 1.5px solid var(--ink);
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(15px, 1.1vw, 20px);
+    font-size: clamp(15px, 1.1cqw, 20px);
     color: var(--ink);
     line-height: 1.1;
   }
@@ -160,23 +160,23 @@
 
   .s-cover .grid {
     position: absolute;
-    inset: clamp(60px, 6vh, 100px) clamp(60px, 5vw, 110px) clamp(110px, 11vh, 170px);
+    inset: clamp(60px, 6cqh, 100px) clamp(60px, 5cqw, 110px) clamp(110px, 11cqh, 170px);
     display: grid;
     grid-template-columns: 1.05fr 1fr;
-    gap: clamp(40px, 4vw, 80px);
+    gap: clamp(40px, 4cqw, 80px);
     z-index: 5;
   }
   .s-cover .left {
     display: flex; flex-direction: column;
-    gap: clamp(18px, 2vh, 30px);
+    gap: clamp(18px, 2cqh, 30px);
   }
   .s-cover .ed-row {
-    display: flex; align-items: center; gap: clamp(12px, 1.2vw, 18px);
+    display: flex; align-items: center; gap: clamp(12px, 1.2cqw, 18px);
   }
   .s-cover .ed-row .ed-label {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(20px, 1.6vw, 30px);
+    font-size: clamp(20px, 1.6cqw, 30px);
     color: var(--ink);
     line-height: 1;
   }
@@ -184,19 +184,19 @@
     font-family: 'Bricolage Grotesque', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 800;
     text-transform: uppercase;
-    font-size: clamp(82px, min(8.8vw, 15vh), 180px);
+    font-size: clamp(82px, min(8.8cqw, 15cqh), 180px);
     line-height: 0.92;
     letter-spacing: -0.012em;
     color: var(--ink);
   }
   .s-cover .actions {
-    display: flex; gap: clamp(8px, 0.8vw, 14px); align-items: center;
+    display: flex; gap: clamp(8px, 0.8cqw, 14px); align-items: center;
     flex-wrap: wrap;
   }
   .s-cover .stats {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(17px, 1.2vw, 22px);
+    font-size: clamp(17px, 1.2cqw, 22px);
     line-height: 1.4;
     color: var(--ink);
   }
@@ -207,13 +207,13 @@
   .s-cover .left .bottom-block {
     margin-top: auto;
     display: flex; flex-direction: column;
-    gap: clamp(12px, 1.4vh, 22px);
+    gap: clamp(12px, 1.4cqh, 22px);
     align-items: flex-start;
   }
   .s-cover .tagline {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(18px, 1.4vw, 26px);
+    font-size: clamp(18px, 1.4cqw, 26px);
     line-height: 1.35;
     color: var(--ink);
     max-width: 40ch;
@@ -231,25 +231,25 @@
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
     font-weight: 400;
-    font-size: clamp(180px, min(22vw, 38vh), 480px);
+    font-size: clamp(180px, min(22cqw, 38cqh), 480px);
     line-height: 0.86;
     letter-spacing: -0.02em;
     color: var(--ink);
   }
   .s-cover .big-edition-lab {
-    margin-top: clamp(8px, 1vh, 16px);
+    margin-top: clamp(8px, 1cqh, 16px);
     font-family: 'Bricolage Grotesque', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 700;
     text-transform: uppercase;
-    font-size: clamp(15px, 1.1vw, 18px);
+    font-size: clamp(15px, 1.1cqw, 18px);
     letter-spacing: 0.18em;
     color: var(--ink);
   }
   .s-cover .big-edition-meta {
-    margin-top: clamp(20px, 2.4vh, 36px);
+    margin-top: clamp(20px, 2.4cqh, 36px);
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(17px, 1.2vw, 22px);
+    font-size: clamp(17px, 1.2cqw, 22px);
     line-height: 1.4;
     color: var(--ink);
     max-width: 30ch;
@@ -262,28 +262,28 @@
   .s-manifesto { background: var(--paper); }
   .s-manifesto .frame {
     position: absolute;
-    inset: clamp(96px, 10vh, 160px) clamp(80px, 8vw, 200px) clamp(110px, 11vh, 170px);
+    inset: clamp(96px, 10cqh, 160px) clamp(80px, 8cqw, 200px) clamp(110px, 11cqh, 170px);
     display: grid;
     grid-template-columns: 0.85fr 1fr;
-    gap: clamp(50px, 5vw, 100px);
+    gap: clamp(50px, 5cqw, 100px);
     align-items: center;
     z-index: 5;
   }
   .s-manifesto .left .ed-row {
     display: flex; align-items: center; gap: 14px;
-    margin-bottom: clamp(20px, 2.4vh, 36px);
+    margin-bottom: clamp(20px, 2.4cqh, 36px);
   }
   .s-manifesto .left .ed-row .ed-label {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(18px, 1.4vw, 24px);
+    font-size: clamp(18px, 1.4cqw, 24px);
     color: var(--ink);
   }
   .s-manifesto .left .h {
     font-family: 'Bricolage Grotesque', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 800;
     text-transform: uppercase;
-    font-size: clamp(72px, min(7.6vw, 13vh), 160px);
+    font-size: clamp(72px, min(7.6cqw, 13cqh), 160px);
     line-height: 0.9;
     letter-spacing: -0.012em;
     color: var(--ink);
@@ -291,20 +291,20 @@
   .s-manifesto .right p {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(20px, 1.5vw, 28px);
+    font-size: clamp(20px, 1.5cqw, 28px);
     line-height: 1.45;
     color: var(--ink);
-    margin: 0 0 clamp(16px, 1.6vh, 24px);
+    margin: 0 0 clamp(16px, 1.6cqh, 24px);
   }
   .s-manifesto .right p .empha {
     font-style: normal;
     font-weight: 600;
   }
   .s-manifesto .right .sig {
-    margin-top: clamp(18px, 2vh, 30px);
+    margin-top: clamp(18px, 2cqh, 30px);
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(16px, 1.2vw, 20px);
+    font-size: clamp(16px, 1.2cqw, 20px);
     color: var(--ink);
     display: flex; flex-direction: column; gap: 4px;
   }
@@ -319,23 +319,23 @@
   .s-index { background: var(--paper); }
   .s-index .frame {
     position: absolute;
-    inset: clamp(96px, 10vh, 160px) clamp(60px, 5vw, 110px) clamp(110px, 11vh, 170px);
+    inset: clamp(96px, 10cqh, 160px) clamp(60px, 5cqw, 110px) clamp(110px, 11cqh, 170px);
     display: grid;
     grid-template-rows: auto 1fr;
-    gap: clamp(28px, 3vh, 50px);
+    gap: clamp(28px, 3cqh, 50px);
     z-index: 5;
   }
   .s-index .topbar {
     display: flex; align-items: end; justify-content: space-between;
     border-bottom: 1.5px solid var(--ink);
-    padding-bottom: clamp(14px, 1.6vh, 24px);
+    padding-bottom: clamp(14px, 1.6cqh, 24px);
     gap: 30px;
   }
   .s-index .topbar .h {
     font-family: 'Bricolage Grotesque', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 800;
     text-transform: uppercase;
-    font-size: clamp(56px, min(6vw, 10vh), 120px);
+    font-size: clamp(56px, min(6cqw, 10cqh), 120px);
     line-height: 0.9;
     letter-spacing: -0.012em;
     color: var(--ink);
@@ -343,7 +343,7 @@
   .s-index .topbar .lab-tag {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(15px, 1.05vw, 18px);
+    font-size: clamp(15px, 1.05cqw, 18px);
     color: var(--ink);
     text-align: right;
     line-height: 1.4;
@@ -352,30 +352,30 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: auto;
-    gap: clamp(20px, 2.4vw, 36px);
+    gap: clamp(20px, 2.4cqw, 36px);
     align-self: center;
     align-items: start;
   }
   .s-index .card {
     border: 1.5px solid var(--ink);
-    padding: clamp(20px, 2vh, 32px) clamp(20px, 1.8vw, 30px);
-    display: flex; flex-direction: column; gap: clamp(10px, 1.2vh, 18px);
+    padding: clamp(20px, 2cqh, 32px) clamp(20px, 1.8cqw, 30px);
+    display: flex; flex-direction: column; gap: clamp(10px, 1.2cqh, 18px);
   }
   .s-index .card .card-top {
-    display: flex; align-items: center; gap: clamp(10px, 1vw, 16px);
+    display: flex; align-items: center; gap: clamp(10px, 1cqw, 16px);
     border-bottom: 1px solid rgba(181, 61, 42, 0.32);
-    padding-bottom: clamp(10px, 1.2vh, 16px);
+    padding-bottom: clamp(10px, 1.2cqh, 16px);
   }
   .s-index .card .card-top .num-tag {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(15px, 1.05vw, 18px);
+    font-size: clamp(15px, 1.05cqw, 18px);
     color: var(--ink);
   }
   .s-index .card .card-top .city-tag {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(15px, 1.05vw, 18px);
+    font-size: clamp(15px, 1.05cqw, 18px);
     color: var(--ink);
     margin-left: auto;
   }
@@ -383,7 +383,7 @@
     font-family: 'Bricolage Grotesque', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 800;
     text-transform: uppercase;
-    font-size: clamp(28px, 2.4vw, 44px);
+    font-size: clamp(28px, 2.4cqw, 44px);
     line-height: 0.95;
     color: var(--ink);
     letter-spacing: -0.008em;
@@ -391,22 +391,22 @@
   .s-index .card .desc {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(15px, 1vw, 17px);
+    font-size: clamp(15px, 1cqw, 17px);
     line-height: 1.45;
     color: var(--ink);
     flex: 1;
   }
   .s-index .card .meta-row {
-    display: flex; align-items: center; gap: clamp(10px, 1vw, 16px);
+    display: flex; align-items: center; gap: clamp(10px, 1cqw, 16px);
     margin-top: auto;
     border-top: 1px dashed rgba(181, 61, 42, 0.32);
-    padding-top: clamp(10px, 1.2vh, 16px);
+    padding-top: clamp(10px, 1.2cqh, 16px);
   }
   .s-index .card .meta-row .seats-tag,
   .s-index .card .meta-row .date-tag {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(14px, 0.95vw, 16px);
+    font-size: clamp(14px, 0.95cqw, 16px);
     color: var(--ink);
   }
   .s-index .card .meta-row .seats-tag { margin-right: auto; }
@@ -419,28 +419,28 @@
     /* Bottom inset enlarged so content can never run into the page-num /
        nav-hint chrome at the bottom of the slide. */
     position: absolute;
-    inset: clamp(96px, 10vh, 160px) clamp(80px, 7vw, 160px) clamp(150px, 14vh, 220px);
+    inset: clamp(96px, 10cqh, 160px) clamp(80px, 7cqw, 160px) clamp(150px, 14cqh, 220px);
     display: grid;
     grid-template-columns: 1.1fr 1fr;
-    gap: clamp(40px, 4vw, 80px);
+    gap: clamp(40px, 4cqw, 80px);
     align-items: center;
     z-index: 5;
   }
-  .s-featured .left { display: flex; flex-direction: column; gap: clamp(18px, 2vh, 32px); }
+  .s-featured .left { display: flex; flex-direction: column; gap: clamp(18px, 2cqh, 32px); }
   .s-featured .left .ed-row {
     display: flex; align-items: center; gap: 14px;
   }
   .s-featured .left .ed-row .ed-label {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(18px, 1.3vw, 22px);
+    font-size: clamp(18px, 1.3cqw, 22px);
     color: var(--ink);
   }
   .s-featured .left .ttl {
     font-family: 'Bricolage Grotesque', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 800;
     text-transform: uppercase;
-    font-size: clamp(60px, min(6.4vw, 10.5vh), 140px);
+    font-size: clamp(60px, min(6.4cqw, 10.5cqh), 140px);
     line-height: 0.9;
     letter-spacing: -0.012em;
     color: var(--ink);
@@ -448,13 +448,13 @@
   .s-featured .left .lede {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(17px, 1.2vw, 22px);
+    font-size: clamp(17px, 1.2cqw, 22px);
     line-height: 1.5;
     color: var(--ink);
     max-width: 44ch;
   }
   .s-featured .left .stats-line {
-    display: flex; gap: clamp(20px, 2vw, 36px); align-items: center;
+    display: flex; gap: clamp(20px, 2cqw, 36px); align-items: center;
     flex-wrap: wrap;
   }
   /* Right side of featured edition — text info card replacing the illustration. */
@@ -463,22 +463,22 @@
     justify-content: center;
     color: var(--ink);
     border: 1.5px solid var(--ink);
-    padding: clamp(28px, 3vw, 56px) clamp(28px, 2.4vw, 48px);
-    gap: clamp(16px, 2vh, 28px);
+    padding: clamp(28px, 3cqw, 56px) clamp(28px, 2.4cqw, 48px);
+    gap: clamp(16px, 2cqh, 28px);
   }
   .s-featured .right .info-row {
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: clamp(20px, 2vw, 36px);
+    gap: clamp(20px, 2cqw, 36px);
     align-items: baseline;
     border-bottom: 1px dashed rgba(181, 61, 42, 0.32);
-    padding-bottom: clamp(12px, 1.4vh, 20px);
+    padding-bottom: clamp(12px, 1.4cqh, 20px);
   }
   .s-featured .right .info-row:last-child { border-bottom: none; padding-bottom: 0; }
   .s-featured .right .info-row .k {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(14px, 0.95vw, 16px);
+    font-size: clamp(14px, 0.95cqw, 16px);
     color: var(--ink);
     letter-spacing: 0.02em;
     text-transform: uppercase;
@@ -488,7 +488,7 @@
     font-family: 'Bricolage Grotesque', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 700;
     text-transform: uppercase;
-    font-size: clamp(20px, 1.6vw, 28px);
+    font-size: clamp(20px, 1.6cqw, 28px);
     line-height: 1.1;
     color: var(--ink);
     letter-spacing: -0.005em;
@@ -500,7 +500,7 @@
     font-weight: 400;
     text-transform: none;
     letter-spacing: 0;
-    font-size: clamp(20px, 1.5vw, 26px);
+    font-size: clamp(20px, 1.5cqw, 26px);
   }
 
   /* ──────────────────────────────────────────────────────────────
@@ -512,28 +512,28 @@
        course rows, so the menu sits up against the title instead of the
        rows being pushed apart by space-between distribution. */
     position: absolute;
-    inset: clamp(40px, 4vh, 70px) clamp(120px, 12vw, 280px) clamp(110px, 11vh, 170px);
+    inset: clamp(40px, 4cqh, 70px) clamp(120px, 12cqw, 280px) clamp(110px, 11cqh, 170px);
     display: flex;
     flex-direction: column;
-    gap: clamp(14px, 1.6vh, 24px);
+    gap: clamp(14px, 1.6cqh, 24px);
     z-index: 5;
   }
   .s-menu .top-row {
     text-align: center;
     display: flex; flex-direction: column; align-items: center;
-    gap: clamp(8px, 1vh, 14px);
+    gap: clamp(8px, 1cqh, 14px);
   }
   .s-menu .top-row .kicker {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(16px, 1.2vw, 20px);
+    font-size: clamp(16px, 1.2cqw, 20px);
     color: var(--ink);
   }
   .s-menu .top-row .h {
     font-family: 'Bricolage Grotesque', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 800;
     text-transform: uppercase;
-    font-size: clamp(48px, min(5vw, 8.4vh), 100px);
+    font-size: clamp(48px, min(5cqw, 8.4cqh), 100px);
     line-height: 0.92;
     letter-spacing: -0.012em;
     color: var(--ink);
@@ -545,15 +545,15 @@
   .s-menu .course {
     display: grid;
     grid-template-columns: 64px 1fr auto;
-    gap: clamp(14px, 1.4vw, 28px);
+    gap: clamp(14px, 1.4cqw, 28px);
     align-items: center;
-    padding: clamp(14px, 1.6vh, 24px) 0;
+    padding: clamp(14px, 1.6cqh, 24px) 0;
     border-bottom: 1px solid rgba(181, 61, 42, 0.32);
   }
   .s-menu .course .num-tag {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(16px, 1.1vw, 20px);
+    font-size: clamp(16px, 1.1cqw, 20px);
     color: var(--ink);
     line-height: 1;
   }
@@ -564,7 +564,7 @@
     font-family: 'Bricolage Grotesque', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 700;
     text-transform: uppercase;
-    font-size: clamp(20px, 1.5vw, 28px);
+    font-size: clamp(20px, 1.5cqw, 28px);
     line-height: 1.05;
     letter-spacing: -0.005em;
     color: var(--ink);
@@ -572,7 +572,7 @@
   .s-menu .course .item .desc {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(15px, 1vw, 17px);
+    font-size: clamp(15px, 1cqw, 17px);
     line-height: 1.4;
     color: var(--ink);
     max-width: 60ch;
@@ -580,7 +580,7 @@
   .s-menu .course .pair-tag {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(14px, 0.95vw, 16px);
+    font-size: clamp(14px, 0.95cqw, 16px);
     color: var(--ink);
     text-align: right;
     white-space: nowrap;
@@ -594,7 +594,7 @@
   .s-quote .frame {
     /* Single centred quote — no illustration. */
     position: absolute;
-    inset: clamp(96px, 10vh, 160px) clamp(120px, 12vw, 280px) clamp(150px, 14vh, 220px);
+    inset: clamp(96px, 10cqh, 160px) clamp(120px, 12cqw, 280px) clamp(150px, 14cqh, 220px);
     display: flex; flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -603,21 +603,21 @@
   }
   .s-quote .right {
     display: flex; flex-direction: column;
-    gap: clamp(18px, 2vh, 32px);
+    gap: clamp(18px, 2cqh, 32px);
     align-items: center;
     width: 100%;
   }
   .s-quote .right .kicker {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(16px, 1.2vw, 20px);
+    font-size: clamp(16px, 1.2cqw, 20px);
     color: var(--ink);
   }
   .s-quote .right .qbody {
     font-family: 'Bricolage Grotesque', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 700;
     text-transform: uppercase;
-    font-size: clamp(40px, min(4.4vw, 7.4vh), 96px);
+    font-size: clamp(40px, min(4.4cqw, 7.4cqh), 96px);
     line-height: 0.95;
     letter-spacing: -0.012em;
     color: var(--ink);
@@ -633,21 +633,21 @@
   .s-quote .right .who-row {
     display: flex; flex-direction: column; gap: 4px;
     border-top: 1.5px solid var(--ink);
-    padding-top: clamp(12px, 1.4vh, 20px);
+    padding-top: clamp(12px, 1.4cqh, 20px);
     align-items: center;
   }
   .s-quote .right .who-row .who-tag {
     font-family: 'Bricolage Grotesque', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 700;
     text-transform: uppercase;
-    font-size: clamp(15px, 1.05vw, 18px);
+    font-size: clamp(15px, 1.05cqw, 18px);
     color: var(--ink);
     letter-spacing: -0.005em;
   }
   .s-quote .right .who-row .meta-tag {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(14px, 0.95vw, 16px);
+    font-size: clamp(14px, 0.95cqw, 16px);
     color: var(--ink);
     opacity: 0.78;
   }
@@ -658,22 +658,22 @@
   .s-cal { background: var(--paper); }
   .s-cal .frame {
     position: absolute;
-    inset: clamp(96px, 10vh, 160px) clamp(80px, 7vw, 160px) clamp(110px, 11vh, 170px);
+    inset: clamp(96px, 10cqh, 160px) clamp(80px, 7cqw, 160px) clamp(110px, 11cqh, 170px);
     display: flex; flex-direction: column;
     z-index: 5;
   }
   .s-cal .topbar {
     display: flex; align-items: end; justify-content: space-between;
     border-bottom: 1.5px solid var(--ink);
-    padding-bottom: clamp(14px, 1.6vh, 24px);
-    margin-bottom: clamp(20px, 2.4vh, 32px);
+    padding-bottom: clamp(14px, 1.6cqh, 24px);
+    margin-bottom: clamp(20px, 2.4cqh, 32px);
     gap: 30px;
   }
   .s-cal .topbar .h {
     font-family: 'Bricolage Grotesque', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 800;
     text-transform: uppercase;
-    font-size: clamp(56px, min(6vw, 10vh), 120px);
+    font-size: clamp(56px, min(6cqw, 10cqh), 120px);
     line-height: 0.9;
     letter-spacing: -0.012em;
     color: var(--ink);
@@ -681,7 +681,7 @@
   .s-cal .topbar .lab-tag {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(15px, 1.05vw, 18px);
+    font-size: clamp(15px, 1.05cqw, 18px);
     color: var(--ink);
     text-align: right;
     line-height: 1.4;
@@ -693,12 +693,12 @@
   .s-cal .row {
     display: grid;
     grid-template-columns: 80px 130px 1.6fr 0.9fr auto;
-    gap: clamp(14px, 1.4vw, 28px);
+    gap: clamp(14px, 1.4cqw, 28px);
     align-items: center;
-    padding: clamp(11px, 1.3vh, 18px) 0;
+    padding: clamp(11px, 1.3cqh, 18px) 0;
     border-bottom: 1px solid rgba(181, 61, 42, 0.30);
     flex: 1 1 0;
-    min-height: clamp(56px, 7vh, 90px);
+    min-height: clamp(56px, 7cqh, 90px);
   }
   .s-cal .row.headrow {
     flex: 0 0 auto;
@@ -709,35 +709,35 @@
   .s-cal .row.headrow > div {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(13px, 0.92vw, 15px);
+    font-size: clamp(13px, 0.92cqw, 15px);
     color: var(--ink);
     letter-spacing: 0.04em;
   }
   .s-cal .row .num-tag {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(15px, 1.05vw, 18px);
+    font-size: clamp(15px, 1.05cqw, 18px);
     color: var(--ink);
   }
   .s-cal .row .city-tag {
     font-family: 'Bricolage Grotesque', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 700;
     text-transform: uppercase;
-    font-size: clamp(18px, 1.3vw, 24px);
+    font-size: clamp(18px, 1.3cqw, 24px);
     color: var(--ink);
     letter-spacing: -0.005em;
   }
   .s-cal .row .theme {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(17px, 1.2vw, 22px);
+    font-size: clamp(17px, 1.2cqw, 22px);
     color: var(--ink);
     line-height: 1.3;
   }
   .s-cal .row .date-tag {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(15px, 1.05vw, 17px);
+    font-size: clamp(15px, 1.05cqw, 17px);
     color: var(--ink);
   }
   .s-cal .row .seats-pill {
@@ -746,7 +746,7 @@
     padding: 6px 16px;
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(13px, 0.95vw, 16px);
+    font-size: clamp(13px, 0.95cqw, 16px);
     color: var(--ink);
     line-height: 1;
     white-space: nowrap;
@@ -766,29 +766,29 @@
      page-num chrome. Three discrete bands, no overlap zones. */
   .s-closing .frame {
     position: absolute;
-    left: clamp(80px, 7vw, 160px);
-    right: clamp(80px, 7vw, 160px);
-    top: clamp(96px, 10vh, 160px);
-    bottom: clamp(280px, 28vh, 400px);
+    left: clamp(80px, 7cqw, 160px);
+    right: clamp(80px, 7cqw, 160px);
+    top: clamp(96px, 10cqh, 160px);
+    bottom: clamp(280px, 28cqh, 400px);
     display: flex; flex-direction: column;
     justify-content: center;
     z-index: 5;
   }
-  .s-closing .left { display: flex; flex-direction: column; gap: clamp(20px, 2.4vh, 38px); max-width: 60ch; }
+  .s-closing .left { display: flex; flex-direction: column; gap: clamp(20px, 2.4cqh, 38px); max-width: 60ch; }
   .s-closing .left .ed-row {
     display: flex; align-items: center; gap: 14px;
   }
   .s-closing .left .ed-row .ed-label {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(18px, 1.3vw, 22px);
+    font-size: clamp(18px, 1.3cqw, 22px);
     color: var(--ink);
   }
   .s-closing .left .h {
     font-family: 'Bricolage Grotesque', 'Pretendard Variable', 'Pretendard', sans-serif;
     font-weight: 800;
     text-transform: uppercase;
-    font-size: clamp(60px, min(6.4vw, 10vh), 130px);
+    font-size: clamp(60px, min(6.4cqw, 10cqh), 130px);
     line-height: 0.92;
     letter-spacing: -0.012em;
     color: var(--ink);
@@ -797,13 +797,13 @@
   .s-closing .left .desc-it {
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(17px, 1.2vw, 22px);
+    font-size: clamp(17px, 1.2cqw, 22px);
     line-height: 1.5;
     color: var(--ink);
     max-width: 42ch;
   }
   .s-closing .left .actions {
-    display: flex; gap: clamp(12px, 1.2vw, 20px); align-items: center;
+    display: flex; gap: clamp(12px, 1.2cqw, 20px); align-items: center;
     flex-wrap: wrap;
   }
   .s-closing .right {
@@ -814,18 +814,18 @@
   .s-closing .footer-line {
     /* Footer band sits above the page-num chrome; clear gap below. */
     position: absolute;
-    left: clamp(80px, 7vw, 160px);
-    right: clamp(80px, 7vw, 160px);
-    bottom: clamp(110px, 11vh, 160px);
-    display: flex; gap: clamp(40px, 4vw, 70px);
+    left: clamp(80px, 7cqw, 160px);
+    right: clamp(80px, 7cqw, 160px);
+    bottom: clamp(110px, 11cqh, 160px);
+    display: flex; gap: clamp(40px, 4cqw, 70px);
     z-index: 5;
   }
   .s-closing .footer-line .colf {
     border-top: 1px solid var(--ink);
-    padding-top: clamp(8px, 1vh, 14px);
+    padding-top: clamp(8px, 1cqh, 14px);
     font-family: 'Pretendard Variable', 'Pretendard', 'Fraunces', Georgia, serif;
 
-    font-size: clamp(14px, 0.95vw, 16px);
+    font-size: clamp(14px, 0.95cqw, 16px);
     color: var(--ink);
     line-height: 1.4;
     flex: 1;
@@ -837,8 +837,26 @@
     display: block;
   }
 </style>
+<style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
 </head>
 <body>
+<div class="sl-frame">
 
 <div class="deck">
   <div class="stage">
@@ -1187,5 +1205,57 @@
   });
 </script>
 
+</div>
+<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
+<div class="sl-fs" role="toolbar" aria-label="화면 조작">
+  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
+  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .sl-fs-btn:focus { outline: none; }
+  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  @media print { .sl-fs { display: none !important; } }
+</style>
+<script>
+(function () {
+  var bar = document.querySelector('.sl-fs');
+  var btn = bar.querySelector('.sl-fs-btn');
+  var timer = null;
+  function show() {
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  function toggle() {
+    var d = document;
+    if (d.fullscreenElement || d.webkitFullscreenElement) {
+      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    } else {
+      var el = d.documentElement;
+      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    }
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  document.addEventListener('mousemove', show, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  });
+})();
+</script>
 </body>
 </html>

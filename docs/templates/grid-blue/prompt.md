@@ -6,7 +6,7 @@
 
 산출물은 두 형식 중 하나다.
 
-- **PPTX (기본값)**: 사용자가 형식을 명시하지 않으면 §10 규칙에 따라 `.pptx`를 생성한다.
+- **HTML (기본값)**: 본 템플릿과 동일한 단일 HTML 파일. 사용자가 형식을 명시하지 않으면 HTML로 만든다.
 - **PPTX**: 사용자가 ".pptx", "파워포인트", "PPT 파일", "deck 파일"을 명시할 때만 §10 규칙으로 만든다. 명시가 없으면 HTML로 응답하고 PPTX도 필요한지 한 줄로 묻는다.
 
 세 가지를 동시에 해낸다. 첫째, 단일 산출물(파일 하나)로 돌려준다. 외부 파일 분리, 새 폰트, 새 색 도입 금지. 둘째, 콘텐츠는 디자인 리서치 회보의 블루프린트 라벨 톤으로, 트렌드·관찰·인용·장부 구조를 따른다. 셋째, 요청 범위만 정확히 수정하고 나머지는 손대지 않는다.
@@ -26,7 +26,7 @@
 
 위 변수만 사용한다. 본 템플릿은 strict bichromatic이다. 페이퍼와 코발트 두 색만으로 모든 텍스트·보더·픽셀 글리치·QR 패턴을 그린다. 새 hex, 새 그라데이션, 두 번째 액센트는 절대 도입하지 않는다. 약화 톤이 필요하면 `rgba(31, 43, 224, 0.18)` 또는 0.78 opacity로 본 색을 흐리게 둔다(원본 표 row 보더 패턴).
 
-배경 그리드: `.stage::before`가 1px linear-gradient를 가로/세로 두 방향으로 깔고 `background-size: clamp(28px, 2.2vw, 44px)`로 모눈을 그린다. 본 템플릿의 가장 분명한 시그니처. 임의로 끄거나 spacing을 바꾸지 않는다.
+배경 그리드: `.stage::before`가 1px linear-gradient를 가로/세로 두 방향으로 깔고 `background-size: clamp(28px, 2.2cqw, 44px)`로 모눈을 그린다. 본 템플릿의 가장 분명한 시그니처. 임의로 끄거나 spacing을 바꾸지 않는다.
 
 ### 2.2 타이포그래피
 
@@ -40,9 +40,9 @@
 
 ### 2.3 레이아웃 그리드
 
-- 슬라이드 비율 16:10 풀스크린. `.deck.stage`가 `100vw × 100vh` 페이퍼.
+- 슬라이드 비율 16:9 풀스크린. `.deck.stage`가 `100cqw × 100cqh` 페이퍼.
 - 슬라이드 전환은 `opacity` 280ms ease cross-fade. translateX 없음.
-- 사이즈는 `clamp(min, vw, max)` 패턴. 예: `clamp(100px, 11vw, 200px)` (cover title).
+- 사이즈는 `clamp(min, cqw, max)` 패턴. 예: `clamp(100px, 11cqw, 200px)` (cover title).
 - 페이지 번호 `.pagenum`: 우하단 DM Mono 11~13px, "01 / 08" 포맷. 모든 슬라이드 표시.
 - nav-hint: 좌하단 DM Mono "← / → · space" 12px 0.4 opacity.
 - `.hairlines` 클래스: 슬라이드 상단·하단을 1.5px 코발트 라인으로 가른다. 본 템플릿의 모든 본문 슬라이드는 이 클래스를 단다.
@@ -220,7 +220,7 @@
           <div class="desc">오픈율이 창간호 대비 2.1배 올랐습니다. 일요일 아침에 읽히는 장문 챕터가 상승을 이끌었습니다.</div>
         </div>
         <div class="stat">
-          <div class="vbig" style="font-size: clamp(72px, min(7vw, 11vh), 150px);">11k</div>
+          <div class="vbig" style="font-size: clamp(72px, min(7cqw, 11cqh), 150px);">11k</div>
           <div class="lab2 caption">활성 구독자</div>
           <div class="desc">독자는 조용한 편입니다. 대부분 소셜 미디어를 쓰지 않고, 유료로 구독합니다.</div>
         </div>
@@ -348,7 +348,7 @@
 - 영어 직역체 한국어("~에 있어서", "~을 통해").
 - 한 슬라이드 안 종결 혼용.
 - `.s-data .chart .stack`의 `flex-direction: column-reverse`를 `column`으로 바꾸기. baseline-stacking이 망가진다.
-- PPTX 비율 4:3. 16:10 유지.
+- PPTX 비율 4:3. 16:9 유지.
 - PPTX `run.font.name`만 지정. Latin과 East Asian 둘 다 `Pretendard`.
 
 ## 9. 출력 계약
@@ -382,7 +382,7 @@
 
 PPTX 모드 추가.
 
-15. 슬라이드 사이즈 16:10.
+15. 슬라이드 사이즈 16:9.
 16. Latin과 East Asian typeface 둘 다 `Pretendard`.
 17. 페이퍼 fill = `RGBColor(0xF0, 0xEB, 0xDE)`, 모든 잉크 = `RGBColor(0x1F, 0x2B, 0xE0)`.
 18. 모눈 그리드, 픽셀 글리치, QR 블록은 PPTX 부분 재현(§10.6).
@@ -391,7 +391,7 @@ PPTX 모드 추가.
 
 ### 10.1 도구와 사이즈
 
-- Python `python-pptx`. `Inches(13.333) × Inches(8.333)`. 16:10.
+- Python `python-pptx`. `Inches(13.333) × Inches(7.5)`. 16:9.
 - HTML 슬라이드 순서 그대로 1:1 매핑.
 
 ### 10.2 디자인 토큰 매핑

@@ -1,0 +1,37 @@
+#!/bin/sh
+# 커밋 직전에 사이트용 생성 파일을 원본과 맞춘다.
+#
+# - 템플릿 원본(prompt.md, template.html, deck-stage.js, styles.css)이나
+#   묶음 스크립트를 커밋하면 prompt-bundle.md 35개를 다시 만들어 함께 커밋한다.
+# - template.json이나 색인 스크립트를 커밋하면 docs/index.json을 다시 만든다.
+#
+# 연결: git config core.hooksPath .githooks (저장소마다 한 번)
+# 건너뛰기: git commit --no-verify
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$staged" ] && exit 0
+
+need_bundle=$(printf '%s\n' "$staged" | grep -E '^docs/templates/[^/]+/(prompt\.md|template\.html|deck-stage\.js|styles\.css)$|^scripts/build-prompts\.mjs$')
+need_index=$(printf '%s\n' "$staged" | grep -E '^docs/templates/[^/]+/template\.json$|^scripts/build-index\.mjs$')
+
+[ -z "$need_bundle" ] && [ -z "$need_index" ] && exit 0
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-commit: node가 없어 생성 파일을 갱신하지 못했다. node를 설치하거나 --no-verify로 건너뛴다." >&2
+  exit 1
+fi
+
+root=$(git rev-parse --show-toplevel)
+cd "$root" || exit 1
+
+if [ -n "$need_bundle" ]; then
+  node scripts/build-prompts.mjs || { echo "pre-commit: prompt-bundle.md 생성 실패" >&2; exit 1; }
+  git add docs/templates/*/prompt-bundle.md
+fi
+
+if [ -n "$need_index" ]; then
+  node scripts/build-index.mjs || { echo "pre-commit: index.json 생성 실패" >&2; exit 1; }
+  git add docs/index.json
+fi
+
+exit 0

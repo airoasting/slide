@@ -9,7 +9,7 @@
 어느 형태든 너는 본 템플릿의 디자인 시스템을 100% 보존한 채 사용자의 실제 콘텐츠로 슬라이드를 재구성한다. 산출물은 두 가지 형식 중 하나다.
 
 - **HTML (기본값)**: 본 템플릿과 동일한 단일 HTML 파일. 모든 스타일이 인라인 `<style>` 안에, 모든 인터랙션이 인라인 `<script>` 안에 들어 있다.
-- **HTML**: 사용자가 ".html로 만들어줘", "HTML로 받고 싶어" 같이 명시할 때만 생성한다.
+- **PPTX**: 사용자가 ".pptx", "파워포인트", "PPT 파일"을 명시할 때만 §10 규칙에 따라 `.pptx`를 만든다.
 
 본 템플릿의 정체성은 새벽 2시에 켜둔 CRT 모니터의 사이버펑크 톤이다. 깊은 네이비 보이드 위에 네온 시안·핑크·옐로우가 뜨고, 픽셀 보더와 8비트 텍스트 그림자가 8비트 아케이드의 향수를 만든다. Tektur 디스플레이 + Chakra Petch / Pretendard 본문 + Space Mono 라벨이 "콘솔 게임 부팅 화면" 분위기를 만든다. 네가 동시에 해내야 할 세 가지는 다음과 같다.
 
@@ -53,11 +53,11 @@
 
 ### 2.3 레이아웃 그리드
 
-- 슬라이드 시스템은 `<section class="slide bg-{variant}" data-slide="N">` 형태. 모든 슬라이드는 `.slides-container` 안에 세로로 쌓이고 `transform: translateY(-N*100vh)`로 이동한다.
-- 슬라이드 패딩: `padding: 3vh 4vw`. 안 컨테이너 `.slide-content` max-width: 1200px.
+- 슬라이드 시스템은 `<section class="slide bg-{variant}" data-slide="N">` 형태. 모든 슬라이드는 `.slides-container` 안에 세로로 쌓이고 `transform: translateY(-N*100cqh)`로 이동한다.
+- 슬라이드 패딩: `padding: 3cqh 4cqw`. 안 컨테이너 `.slide-content` max-width: 1200px.
 - 그리드 패턴: `.split-layout` (1fr 1fr), `.feature-grid` (4열), `.tier-grid` (3열), `.stats-grid` (4열), `.timeline-container` (좌·중·우 zigzag), `.pixel-bar-chart` (가로 5열), `.pixel-hbar-chart` (세로 5행).
 - 모든 카드/패널은 픽셀 단위 그림자(`box-shadow: 4px 4px 0 var(--neon-yellow), 8px 8px 0 var(--deep-navy)` 등)를 갖는다. blur는 0. 픽셀 그림자가 본 템플릿의 정체성이다.
-- 슬라이드 비율은 100vw × 100vh. PPTX 변환 시 16:10 비율이 가장 적합.
+- 슬라이드 비율은 100cqw × 100cqh. PPTX 변환 시 16:9 비율이 가장 적합.
 
 ### 2.4 데코레이션 시스템 (이 템플릿의 정체성)
 
@@ -381,7 +381,7 @@
 
 PPTX 모드일 때는 추가로 다음을 점검한다.
 
-15. 슬라이드 사이즈가 16:10 (`Inches(13.333) × Inches(8.333)`)인가.
+15. 슬라이드 사이즈가 16:9 (`Inches(13.333) × Inches(7.5)`)인가.
 16. 모든 텍스트 run에 Latin과 East Asian typeface가 동일하게 지정됐는가.
 17. 픽셀 보더·스캔라인·CRT glow·다단 그림자·Tektur/Space Mono 폰트 손실을 한 줄로 사용자에게 알렸는가.
 
@@ -392,7 +392,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 ### 10.1 도구와 슬라이드 사이즈
 
 - Python `python-pptx` 라이브러리를 기본으로 쓴다.
-- 슬라이드 크기는 16:10 와이드. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(8.333)`.
+- 슬라이드 크기는 16:9 와이드. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(7.5)`.
 - HTML 슬라이드 순서를 그대로 유지하고, 한 HTML 슬라이드 = 한 PPTX 슬라이드로 매핑한다.
 
 ### 10.2 디자인 토큰 매핑 (PPTX)

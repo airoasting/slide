@@ -9,7 +9,7 @@
 어느 형태든 너는 본 템플릿의 디자인 시스템을 100% 보존한 채 사용자의 실제 콘텐츠로 슬라이드를 재구성한다. 산출물은 두 가지 형식 중 하나다.
 
 - **HTML (기본값)**: 본 템플릿과 동일한 단일 HTML 파일. 모든 스타일이 인라인 `<style>` 블록 안에 들어 있고 외부 의존성은 Google Fonts와 Pretendard CDN뿐이다.
-- **HTML**: 사용자가 ".html로 만들어줘", "HTML로 받고 싶어" 같이 명시할 때만 생성한다.
+- **PPTX**: 사용자가 ".pptx", "파워포인트", "PPT 파일"을 명시할 때만 §10 규칙에 따라 `.pptx`를 만든다.
 
 본 템플릿의 정체성은 코르크보드와 데스크 종이 위에 압정과 마스킹 테이프로 붙인 파스텔 포스트잇의 워크숍 톤이다. 노란색·블루·핑크·그린·오렌지·퍼플 6종 포스트잇이 회전 각도(`rotate(-3deg)`~`rotate(2deg)`)로 무심하게 흩어져 있고, Shrikhand 디스플레이 + Caveat 손글씨 + Zilla Slab 본문이 "디자이너의 화이트보드" 느낌을 만든다. 네가 동시에 해내야 할 세 가지는 다음과 같다.
 
@@ -63,7 +63,7 @@
 - 패딩: 슬라이드 본체는 `padding: 3rem`. 슬라이드 안 컨테이너 `.slide-content`의 max-width는 1200px.
 - 그리드 패턴: `.two-col-layout` (1fr 1fr), `.three-col-layout` (1fr 1fr 1fr), `.chart-layout` (1.2fr 0.8fr), `.diagram-layout` (1fr 1fr), `.timeline-layout` (세로 행 + 행마다 노드/커넥터/본문), `.compare-layout` (1fr vs 1fr).
 - 모든 포스트잇은 `transform: rotate(-3deg)`~`rotate(2deg)` 범위에서 미세 회전. 한 슬라이드의 카드들이 모두 같은 방향으로 회전하지 않는다(자연스러운 흐트러짐).
-- 슬라이드 비율은 100vw × 100vh. PPTX 변환 시 16:10 비율이 가장 적합.
+- 슬라이드 비율은 100cqw × 100cqh. PPTX 변환 시 16:9 비율이 가장 적합.
 
 ### 2.4 데코레이션 시스템 (이 템플릿의 정체성)
 
@@ -82,7 +82,7 @@
 ### 2.5 인터랙션 / 런타임
 
 - 인라인 `<script>` 블록이 슬라이드 인터랙션을 담당한다. 화살표 키, 스페이스, PgUp/PgDn, Home/End, 터치 스와이프, 마우스 휠(700ms 잠금)로 이동.
-- `body { overflow: hidden; height: 100vh; }`, `.slide { width: 100vw; height: 100vh; position: absolute; top:0; left:0; display:none; }`, `.slide.active { display: flex; }` 풀스크린 스택.
+- `body { overflow: hidden; height: 100cqh; }`, `.slide { width: 100cqw; height: 100cqh; position: absolute; top:0; left:0; display:none; }`, `.slide.active { display: flex; }` 풀스크린 스택.
 - `@keyframes growBar` (막대 차트), `@keyframes donutReveal` (도넛 차트), `@keyframes lineReveal` (라인 차트) 애니메이션이 슬라이드 4·8 등에 정의돼 있다. 슬라이드 추가 시 동일 패턴으로 재사용.
 - `@media print`로 PDF 변환 시 1슬라이드 = 1페이지.
 - `<script>` 블록은 그대로 유지한다. 슬라이드 추가/삭제 후에도 keyboard handler가 자동으로 작동한다.
@@ -387,7 +387,7 @@
 
 PPTX 모드일 때는 추가로 다음을 점검한다.
 
-15. 슬라이드 사이즈가 16:10 (`Inches(13.333) × Inches(8.333)`)인가.
+15. 슬라이드 사이즈가 16:9 (`Inches(13.333) × Inches(7.5)`)인가.
 16. 모든 텍스트 run에 Latin과 East Asian typeface가 동일하게 지정됐는가.
 17. 압정·테이프·종이 그레인·Shrikhand·Caveat 폰트 손실을 한 줄로 사용자에게 알렸는가.
 
@@ -398,7 +398,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 ### 10.1 도구와 슬라이드 사이즈
 
 - Python `python-pptx` 라이브러리를 기본으로 쓴다.
-- 슬라이드 크기는 16:10 와이드. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(8.333)`.
+- 슬라이드 크기는 16:9 와이드. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(7.5)`.
 - HTML 슬라이드 순서를 그대로 유지하고, 한 HTML 슬라이드 = 한 PPTX 슬라이드로 매핑한다.
 
 ### 10.2 디자인 토큰 매핑 (PPTX)

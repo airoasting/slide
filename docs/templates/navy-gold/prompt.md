@@ -8,8 +8,8 @@
 
 어느 형태든 너는 본 템플릿의 디자인 시스템을 100% 보존한 채 사용자의 실제 콘텐츠로 슬라이드를 재구성한다. 산출물은 두 가지 형식 중 하나다.
 
-- **PPTX (기본값)**: 사용자가 형식을 명시하지 않으면 §10 규칙에 따라 `.pptx`를 생성한다.
-- **HTML**: 사용자가 ".html로 만들어줘", "HTML로 받고 싶어" 같이 명시할 때만 생성한다.
+- **HTML (기본값)**: 본 템플릿과 동일한 단일 HTML 파일. 사용자가 형식을 명시하지 않으면 HTML로 만든다.
+- **PPTX**: 사용자가 ".pptx", "파워포인트", "PPT 파일"을 명시할 때만 §10 규칙에 따라 `.pptx`를 만든다.
 
 네가 동시에 해내야 할 세 가지는 다음과 같다.
 
@@ -61,9 +61,9 @@
 
 ### 2.3 레이아웃 그리드
 
-- 슬라이드 풀스크린: `flex: 0 0 100vw; width: 100vw; height: 100vh`. 한 슬라이드 = 한 뷰포트.
-- 패딩: `var(--pad-y) var(--pad-x)` = `5.5vh 7.5vw`. 인용 슬라이드는 1.2배 패딩.
-- 모든 사이즈는 `vw`/`vh` 단위. `px` 고정값 도입 금지(보더 1px과 nav 컴포넌트는 예외).
+- 슬라이드 풀스크린: `flex: 0 0 100cqw; width: 100cqw; height: 100cqh`. 한 슬라이드 = 한 뷰포트.
+- 패딩: `var(--pad-y) var(--pad-x)` = `5.5cqh 7.5cqw`. 인용 슬라이드는 1.2배 패딩.
+- 모든 사이즈는 `cqw`/`cqh` 단위. `px` 고정값 도입 금지(보더 1px과 nav 컴포넌트는 예외).
 - 슬라이드 그리드: `grid-template-rows: auto 1fr auto` (chrome / body / foot 3행).
 - 표지·챕터·인용·종료(`slide--cover`, `slide--chapter`, `slide--quote`, `slide--end`)는 chrome/foot 영역을 숨긴다.
 - 다크 슬라이드는 `.slide.dark`, 라이트 슬라이드는 `.slide.light`. 한 덱 안에서 자유롭게 교차 사용해 호흡을 만든다.
@@ -74,8 +74,8 @@
 - chrome/foot 보더: `border-bottom: 1px solid var(--c-border)` (다크), `var(--c-border-light)` (라이트). 표지·챕터·인용·종료에서는 숨김.
 - 골드 룰 `.rule`: 36px × 1px 골드 가로선. 챕터·통계 슬라이드에서 reveal-right 애니메이션과 함께 등장.
 - 챕터 룰 `.chapter-rule`: `width: 36px; height: 1px; background: var(--c-accent)`.
-- 인용 부호 `.quote-mark`: 디스플레이 폰트 8vw 골드, line-height 0.6, weight 300. 본 템플릿의 시그니처 도형.
-- 통계 카드 `.stat-card`: 상단 1px 보더, 큰 숫자 5.5vw 골드, 라벨·노트 분리.
+- 인용 부호 `.quote-mark`: 디스플레이 폰트 8cqw 골드, line-height 0.6, weight 300. 본 템플릿의 시그니처 도형.
+- 통계 카드 `.stat-card`: 상단 1px 보더, 큰 숫자 5.5cqw 골드, 라벨·노트 분리.
 - 에디토리얼 `.editorial-hl`: 헤드라인 하단 1px 보더, log/2×2 stat 분할 본문.
 - 컴페어 `.compare-panel`: 좌우 두 패널, 좌측에 우측 보더 1px. 우측 라벨에 `.compare-label.after` 적용 시 골드.
 - bullet 리스트 `.bullet-list li::before`: 골드 dash 모양 글리프(유니코드 U+2014)지만 mono 폰트로 처리되어 시각적 dash 표시. 본 템플릿이 정의한 dash bullet은 CSS가 자동 생성하는 시각 장식이라 보존하되, 한국어 본문 텍스트 안에는 dash 부호를 절대 쓰지 않는다.
@@ -150,9 +150,9 @@
 
 ### 4.3 컬럼/카드 본문
 
-- 통계 카드 `.stat-card`: `.stat-value`(5.5vw 골드 weight 600) + `.stat-label`(본문) + `.stat-note`(mono caption muted).
+- 통계 카드 `.stat-card`: `.stat-value`(5.5cqw 골드 weight 600) + `.stat-label`(본문) + `.stat-note`(mono caption muted).
 - 에디토리얼 log `.log-row`: `.log-dt`(mono 날짜 8em width) + `.log-dd`(본문, 강조 단어 `<em>`).
-- 에디토리얼 2×2 stat `.stat-4-cell`: `.stat-4-val`(2.5vw weight 700, suffix만 `<em>` 골드 serif) + `.stat-4-label`(0.62vw mono uppercase muted).
+- 에디토리얼 2×2 stat `.stat-4-cell`: `.stat-4-val`(2.5cqw weight 700, suffix만 `<em>` 골드 serif) + `.stat-4-label`(0.62cqw mono uppercase muted).
 - 컴페어 패널: `.compare-label` mono uppercase + h3 + lead + dash bullet 3개.
 - dense 컬럼: `<h4>` mono uppercase 0.16em + `<p>` 본문 1.72 line-height + 강조 단어 `<em>` 골드 serif.
 - 카드 본문 안의 강조 단어/숫자는 `<em>`(또는 `.accent` 클래스)로만 강조한다. bold 별도 사용 금지.
@@ -360,7 +360,7 @@
 
 - 동일 레이아웃 복제로 슬라이드 추가 (페이지 번호 일괄 갱신 필수)
 - stats-grid 3열 → 4열 (`.cols-4` 클래스 추가)
-- 에디토리얼 log 행 수 6 → 4/8 변형 (gap 1.4vh 유지)
+- 에디토리얼 log 행 수 6 → 4/8 변형 (gap 1.4cqh 유지)
 - dense 컬럼 2 → 3 변형 (grid-template-columns 변경)
 - 다크/라이트 슬라이드 비율 조정 (한 덱 안에서 두 톤이 호흡하도록)
 
@@ -368,7 +368,7 @@
 
 사용자 요청이 본 템플릿의 18개 레이아웃 어디에도 맞지 않으면, 다른 템플릿으로 갈아타지 말고 본 템플릿의 디자인 시스템 안에서 새 레이아웃을 만든다.
 
-- 같은 폰트 패밀리 변수, 같은 색 변수, 같은 vw/vh 단위 패딩, 같은 데코 어휘 (36px 골드 룰, 1px 보더, 80px 그리드 텍스처)
+- 같은 폰트 패밀리 변수, 같은 색 변수, 같은 cqw/cqh 단위 패딩, 같은 데코 어휘 (36px 골드 룰, 1px 보더, 80px 그리드 텍스처)
 - 모든 본문 슬라이드는 chrome / body / foot 3행 그리드를 유지한다 (선언·인용·표지·종료 제외)
 - 새 카드/박스가 필요하면 `.stat-card`(상단 1px 보더 + 큰 골드 숫자) 또는 `.stat-4-cell`(2×2 그리드 1px 분할) 패턴을 차용
 - 새 색이 필요해 보이면 `--c-fg-2`(블루 그레이), `--c-fg-3`(약화), `--c-bg-alt`(다크 보조)로 대체한다. 그래도 부족하면 사용자에게 묻고, 임의로 새 hex를 도입하지 않는다.
@@ -427,7 +427,7 @@
 - 슬라이드 사이 인덴테이션과 줄바꿈을 임의로 정리하기. 기존 들여쓰기를 유지한다.
 - 영어 직역체 한국어 ("~에 있어서", "~을 통해", "이 데이터는 ~를 보여준다"). 자연스러운 능동 동사·주어로 다시 쓴다.
 - 한 슬라이드 안에서 종결을 섞기 (`~한다`와 `~합니다` 혼용). 본문은 `~합니다`/`~입니다`로 통일한다.
-- PPTX 출력에서 슬라이드 비율을 4:3으로 두기. 본 템플릿은 16:10이며 PPTX도 동일 비율을 유지한다.
+- PPTX 출력에서 슬라이드 비율을 4:3으로 두기. 본 템플릿은 16:9이며 PPTX도 동일 비율을 유지한다.
 - PPTX의 `run.font.name`만 지정하고 East Asian typeface를 누락하기. Latin과 East Asian 둘 다 `Pretendard`로 지정해야 한국어가 라틴 폰트로 깨지지 않는다.
 
 ## 9. 출력 계약
@@ -461,7 +461,7 @@
 
 PPTX 모드일 때는 추가로 다음을 점검한다.
 
-15. 슬라이드 사이즈가 16:10 (`Inches(13.333) × Inches(8.333)`)인가.
+15. 슬라이드 사이즈가 16:9 (`Inches(13.333) × Inches(7.5)`)인가.
 16. 모든 텍스트 run에 Latin과 East Asian typeface 둘 다 `Pretendard`로 지정됐는가. 헤딩 자리만 `Source Serif 4`로 추가 지정됐는가.
 17. 다크 슬라이드 배경 fill이 `--c-bg`(#1c2644)이고 텍스트 색이 `--c-fg`(#e2dcd0, 따뜻한 오프 화이트)인가. 라이트 슬라이드 배경 fill이 `--c-bg-light`(#f0ece3)인가.
 18. 골드 강조가 한 슬라이드에 1~3회 이내로 제한됐는가. 골드를 fill 색으로 쓰지 않았는가.
@@ -473,7 +473,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 ### 10.1 도구와 슬라이드 사이즈
 
 - Python `python-pptx` 라이브러리를 기본으로 쓴다. 사용자 환경이 다르면 그 환경에 맞춘다.
-- 슬라이드 크기는 16:10 와이드. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(8.333)`. 본 템플릿이 와이드 풀스크린 기준으로 설계됐기 때문이다.
+- 슬라이드 크기는 16:9 와이드. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(7.5)`. 본 템플릿이 와이드 풀스크린 기준으로 설계됐기 때문이다.
 - HTML 슬라이드 순서를 그대로 유지하고, 한 HTML 슬라이드 = 한 PPTX 슬라이드로 매핑한다.
 
 ### 10.2 디자인 토큰 매핑 (PPTX)
