@@ -12,7 +12,7 @@ For every deck-building request, follow this exact sequence. Do **not** skip the
 
 ### Step 0. If the user names a template, skip the picking
 
-If the user names a template or a firm style ("McKinsey style", "맥킨지 스타일로", "전략 컨설팅 보고서로"), look the name up in `docs/index.json` against `slug`, `name` and `aliases`. If exactly one template matches, skip Steps 1 to 4 and go straight to Step 5 with it. If several match or none does, start at Step 1.
+If the user names a template or a style ("전략 컨설팅 스타일로", "전략 컨설팅 보고서로"), look the name up in `docs/index.json` against `slug`, `name` and `aliases`. If exactly one template matches, skip Steps 1 to 4 and go straight to Step 5 with it. If several match or none does, start at Step 1. If the user names a real consulting firm's style, treat it as "전략 컨설팅 스타일" (consulting-deck) and never write the firm's name into the deck.
 
 ### Step 1. Ask the user about occasion and mood
 
