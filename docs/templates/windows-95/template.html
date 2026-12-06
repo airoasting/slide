@@ -3,11 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>윈도우 95 - AI ROASTING</title>
+<title>레트로 윈도우 리뷰 - AI ROASTING</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap');
 
   :root {
     --bg-gray: #c0c0c0;
@@ -39,7 +38,7 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    font-family: 'Pretendard Variable', 'Pretendard', "MS Sans Serif", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: 16px;
     background: var(--bg-dark);
     color: var(--text-dark);
@@ -251,12 +250,12 @@
 
   /* === TEXT STYLES === */
   .pixel-font {
-    font-family: 'Press Start 2P', 'Pretendard Variable', 'Pretendard', cursive;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 800;
   }
 
   .terminal-font {
-    font-family: 'VT323', 'Pretendard Variable', 'Pretendard', monospace;
-    font-size: 22px;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums;
   }
 
   .text-center { text-align: center; }
@@ -372,53 +371,6 @@
     width: 100%;
   }
 
-  /* === NAVIGATION DOTS === */
-  .nav-dots {
-    position: fixed;
-    bottom: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 8px;
-    z-index: 100;
-  }
-
-  .nav-dot {
-    width: 12px;
-    height: 12px;
-    background: var(--bg-gray);
-    border: 2px solid var(--btn-highlight);
-    border-right-color: var(--btn-dark-shadow);
-    border-bottom-color: var(--btn-dark-shadow);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .nav-dot.active {
-    background: var(--blue-navy);
-  }
-
-  .nav-dot.active::after {
-    content: "";
-    width: 4px;
-    height: 4px;
-    background: var(--white);
-  }
-
-  .slide-counter {
-    position: fixed;
-    bottom: 10px;
-    right: 16px;
-    font-size: 12px;
-    color: var(--bg-dark);
-    background: var(--bg-light);
-    padding: 3px 10px;
-    border: 1px solid var(--btn-shadow);
-    z-index: 100;
-  }
-
   .nav-hint {
     position: fixed;
     bottom: 10px;
@@ -426,7 +378,7 @@
     font-size: 16px;
     color: #505050;
     z-index: 100;
-    font-family: 'VT323', 'Pretendard Variable', 'Pretendard', monospace;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums;
   }
 
   /* === TABLE === */
@@ -522,6 +474,38 @@
     font-size: 40px;
   }
 
+  /* === 헤더 블록과 콘텐츠 영역 (콘텐츠 장 공통) ===
+     1600x900 기준. 창(.win-window)은 모든 콘텐츠 장에서 같은 자리(위 24px, 1200x832)다.
+     창 안 헤더 블록 높이 168px(10.5cqw): 헤드라인 위 58px, 왼쪽 226px, 45px(2.8cqw) bold 한 줄, 서브타이틀 24px(1.5cqw) bold 잉크색은 헤더 아래쪽 top 145px, 콘텐츠 시작선(222px) 45px 위.
+     콘텐츠 영역은 위 222px에서 아래 818px까지, 그 밑 36px(2.25cqw)는 상태 표시줄(.ft, 출처)이다.
+     헤드라인이 1줄이어도 콘텐츠 시작선은 222px에서 움직이지 않는다. */
+  :root { --hd-h: 10.5cqw; --ft-h: 2.25cqw; }
+  .hd-slide .win-body { padding: 0 24px; display: grid; grid-template-rows: var(--hd-h) minmax(0, 1fr); }
+  .hd { padding-top: 0.25cqw; padding-bottom: 2.75cqw; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; overflow: hidden; border-bottom: 1px solid var(--btn-shadow); box-shadow: 0 1px 0 var(--btn-highlight); }
+  .hd-title { font-size: 2.8cqw; font-weight: bold; line-height: 1.2; color: var(--blue-navy); max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .hd-sub { margin-top: 0.5cqw; font-size: 1.5cqw; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; color: var(--text-dark); }
+  .win-content { min-height: 0; display: flex; flex-direction: column; padding: 18px 0 16px; overflow: hidden; }
+  .ft { height: var(--ft-h); flex-shrink: 0; display: flex; gap: 3px; padding: 3px; border-top: 1px solid var(--btn-shadow); background: var(--bg-light); }
+  .ft-cell { display: flex; align-items: center; padding: 0 10px; font-size: 15px; color: var(--text-dark); border: 1px solid var(--btn-shadow); border-right-color: var(--btn-highlight); border-bottom-color: var(--btn-highlight); white-space: nowrap; }
+  .ft-cell:first-child { flex: 1; }
+  .ft .ft-cell { font-size: 0.75cqw; font-weight: 400; color: #555; } /* 주석과 출처는 12px(1600 기준) */
+  /* 아젠다: 항목마다 윈도우 버튼처럼 볼록한 박스 하나 */
+  .agenda-boxes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .agenda-boxes li { display: flex; align-items: center; gap: 14px; padding: 10px 14px; font-size: 17px; color: var(--text-dark);
+    background: var(--bg-light); border: 2px solid var(--btn-highlight); border-right-color: var(--btn-dark-shadow); border-bottom-color: var(--btn-dark-shadow); }
+  .agenda-boxes .agenda-num { flex-shrink: 0; min-width: 40px; text-align: center; padding: 2px 6px; font-weight: bold; font-variant-numeric: tabular-nums;
+    background: var(--white); border: 2px solid var(--btn-shadow); border-right-color: var(--btn-highlight); border-bottom-color: var(--btn-highlight); }
+  /* 15px 하한 (1600x900 기준) */
+  .text-sm, .text-xs, .group-box-title, table.retro-table, .tree-item, .tree-icon, .retro-check, .check-box, .win-titlebar, .win-icon, .win-btn, .btn-retro { font-size: 15px; }
+  .win-icon { width: 20px; height: 20px; }
+  .check-box { width: 18px; height: 18px; }
+  .win-btn { height: 20px; }
+  .hd-slide .panel-raised:has(> .chart-container-sm) { display: flex; flex-direction: column; }
+  .hd-slide .panel-raised > .chart-container-sm { flex: 1; height: auto; min-height: 0; }
+  .hd-slide .group-box-title { top: -11px; }
+  .hd-slide .tree-item { padding: 0; }
+  .hd-slide .tree-icon { height: 20px; line-height: 20px; }
+
   /* === RESPONSIVE === */
   @media (max-width: 900px) {
     .grid-4 { grid-template-columns: 1fr 1fr; }
@@ -540,6 +524,13 @@
     contain: layout;
     overflow: hidden;
   }
+  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
+  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
   @page { size: 1600px 900px; margin: 0; }
   @media print {
     .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
@@ -552,7 +543,7 @@
 <div class="crt-overlay"></div>
 
 <!-- ======================== SLIDE 1: TITLE / SPLASH ======================== -->
-<div class="slide active" id="slide-0">
+<div class="slide active" id="slide-0" data-hd-skip>
   <div class="win-window" style="max-width: 720px;">
     <div class="win-titlebar">
       <div class="win-title-left">
@@ -567,11 +558,11 @@
     </div>
     <div class="win-body flex flex-col items-center justify-center" style="padding: 40px;">
       <div class="hourglass mb-3">&#x231B;</div>
-      <h1 class="pixel-font text-blue text-center" style="font-size: 24px; line-height: 1.8; margin-bottom: 28px;">분기 개요</h1>
+      <h1 class="pixel-font text-blue text-center" style="font-size: 24px; line-height: 1.8; margin-bottom: 28px;">4분기 보고</h1>
 
       <div class="panel-sunken mb-3" style="width: 100%; max-width: 540px;">
         <div class="marquee-container">
-          <span class="marquee-text">프레젠테이션 템플릿에 오신 것을 환영합니다 &bull; 화살표 키 또는 내비게이션 도트로 슬라이드를 이동하실 수 있음</span>
+          <span class="marquee-text">도트웍스 2026년 4분기 경영 보고 &bull; 화살표 키로 다음 장으로 넘김</span>
         </div>
       </div>
 
@@ -588,48 +579,48 @@
       </div>
 
       <hr class="retro" style="width: 100%; margin-top: 28px;">
-      <p class="text-xs text-gray">Version 1.0 &bull; Build 2026.05.01 &bull; 전 시스템 정상 가동 중임</p>
+      <p class="text-xs text-gray">전 시스템 정상 가동 중임</p>
     </div>
   </div>
 </div>
 
 <!-- ======================== SLIDE 2: AGENDA ======================== -->
-<div class="slide" id="slide-1">
+<div class="slide hd-slide" id="slide-1">
   <div class="win-window">
     <div class="win-titlebar">
       <div class="win-title-left"><div class="win-icon">A</div><span>AGENDA.TXT</span></div>
       <div class="win-buttons"><div class="win-btn">_</div><div class="win-btn">[]</div><div class="win-btn">X</div></div>
     </div>
     <div class="win-body">
-      <div class="shrink-0">
-        <p class="text-lg text-blue" style="font-weight: bold;">오늘의 논의 주제</p>
-        <p class="text-sm text-gray mb-1">항목을 선택해 이동하실 수 있음. 키보드 단축키를 쓰면 더 빠름.</p>
-        <hr class="retro">
-      </div>
+      <header class="hd">
+        <h2 class="hd-title" data-hd="title">아젠다</h2>
+        <p class="hd-sub" data-hd="sub">회의 안건 10개(주요 5개, 보조 5개, 예상 소요 45분, 2027년 1월 15일 기준)</p>
+      </header>
+      <div class="win-content" data-hd="body">
 
       <div class="grid-2 gap-4 flex-1" style="min-height: 0;">
         <div class="group-box flex flex-col">
           <span class="group-box-title">주요 항목</span>
           <div class="flex-1 flex flex-col justify-center">
-            <ul class="retro-list">
-              <li>경영 요약과 핵심 하이라이트</li>
-              <li>재무 성과 지표</li>
-              <li>제품 개발 로드맵</li>
-              <li>시장 분석과 경쟁 환경</li>
-              <li>고객 만족도 개요</li>
-            </ul>
+            <ol class="agenda-boxes">
+              <li><span class="agenda-num">01</span>경영 요약과 핵심 하이라이트</li>
+              <li><span class="agenda-num">02</span>재무 성과 지표</li>
+              <li><span class="agenda-num">03</span>제품 개발 로드맵</li>
+              <li><span class="agenda-num">04</span>시장 분석과 경쟁 환경</li>
+              <li><span class="agenda-num">05</span>고객 만족도 개요</li>
+            </ol>
           </div>
         </div>
         <div class="group-box flex flex-col">
           <span class="group-box-title">보조 항목</span>
           <div class="flex-1 flex flex-col justify-center">
-            <ul class="retro-list">
-              <li>팀 구조와 리소스 배분</li>
-              <li>리스크 평가 매트릭스</li>
-              <li>차기 분기 전략 이니셔티브</li>
-              <li>예산 전망과 배분 계획</li>
-              <li>자유 토론과 Q&amp;A 세션</li>
-            </ul>
+            <ol class="agenda-boxes">
+              <li><span class="agenda-num">06</span>팀 구조와 리소스 배분</li>
+              <li><span class="agenda-num">07</span>리스크 평가 매트릭스</li>
+              <li><span class="agenda-num">08</span>차기 분기 전략 이니셔티브</li>
+              <li><span class="agenda-num">09</span>예산 전망과 배분 계획</li>
+              <li><span class="agenda-num">10</span>자유 토론과 Q&amp;A 세션</li>
+            </ol>
           </div>
         </div>
       </div>
@@ -648,29 +639,33 @@
       <div class="mt-3 panel-sunken shrink-0">
         <div class="flex justify-between text-sm text-gray">
           <span>예상 소요 시간: 45분</span>
-          <span>최종 업데이트: 2026/05/01</span>
+          <span>최종 업데이트: 2027/01/15</span>
           <span>항목: 총 10개</span>
         </div>
       </div>
+      </div>
     </div>
+    <div class="ft"><span class="ft-cell">출처: 경영기획팀 회의 안건, 2027년 1월 15일</span><span class="ft-cell">AGENDA.TXT</span></div>
   </div>
 </div>
 
 <!-- ======================== SLIDE 3: EXECUTIVE SUMMARY ======================== -->
-<div class="slide" id="slide-2">
+<div class="slide hd-slide" id="slide-2">
   <div class="win-window">
     <div class="win-titlebar">
       <div class="win-title-left"><div class="win-icon">R</div><span>README.DOC</span></div>
       <div class="win-buttons"><div class="win-btn">_</div><div class="win-btn">[]</div><div class="win-btn">X</div></div>
     </div>
     <div class="win-body">
-      <div class="panel-raised mb-3 shrink-0" style="background: var(--white); padding: 18px;">
-        <p class="text-xl text-blue" style="font-size: 24px;">경영 요약</p>
-      </div>
+      <header class="hd">
+        <h2 class="hd-title" data-hd="title">4분기 매출 210만 달러, 유지율 94.2%로 연간 목표를 넘김</h2>
+        <p class="hd-sub" data-hd="sub">4분기 경영 요약(2027년 1월 15일 기준)</p>
+      </header>
+      <div class="win-content" data-hd="body">
 
       <div class="flex-1 flex flex-col gap-4" style="min-height: 0;">
         <p class="text-md" style="line-height: 1.7;">
-          이번 분기 전 사업 부문이 강한 모멘텀을 유지하며 주요 재무·운영 목표를 초과 달성함. 핵심 제품 라인의 성장이 가속됐고 고객 확보와 유지 지표 모두 상승세임.
+          4분기 매출은 210만 달러로 전 분기보다 11% 늘었음. 신규 고객 124곳이 들어왔고 유지율은 94.2%로 2.1%p 올랐음.
         </p>
 
         <div class="grid-2 gap-4 flex-1" style="min-height: 0;">
@@ -678,7 +673,7 @@
             <span class="group-box-title">핵심 목표</span>
             <div class="flex-1 flex flex-col justify-center">
               <p class="text-md" style="line-height: 1.7;">
-                시장 점유율을 확대하고 운영 효율성을 개선함. 차세대 플랫폼 기능을 출시해 경쟁 우위를 굳힘. 전략 파트너십 구축과 글로벌 확장 기반 마련에 집중함.
+                2027년 목표는 세 가지임. 점유율을 8.4%에서 10%로 올리고, AI 어시스턴트를 1분기에 베타로 내고, EU 고객을 20곳으로 늘림.
               </p>
             </div>
           </div>
@@ -686,7 +681,7 @@
             <span class="group-box-title">주요 성과</span>
             <div class="flex-1 flex flex-col justify-center">
               <p class="text-md" style="line-height: 1.7;">
-                매출이 전년 대비 18% 성장했고 신규 고객 124사를 확보하며 고객 유지율 94.2%를 달성함. 제품 로드맵의 86%를 예정대로 이행함. NPS 점수는 업계 평균을 크게 웃돎.
+                2026년 매출은 670만 달러로 계획을 6% 웃돎. 제품 로드맵의 86%를 일정대로 마쳤고, NPS는 72로 업계 평균 45보다 27점 높음.
               </p>
             </div>
           </div>
@@ -694,30 +689,32 @@
       </div>
 
       <div class="flex gap-4 mt-4 shrink-0">
-        <div class="panel-sunken flex-1 text-center"><p class="text-xs text-gray mb-1">작성자</p><p class="text-md" style="font-weight: bold;">부서명</p></div>
-        <div class="panel-sunken flex-1 text-center"><p class="text-xs text-gray mb-1">일자</p><p class="text-md" style="font-weight: bold;">2026년 5월 1일</p></div>
+        <div class="panel-sunken flex-1 text-center"><p class="text-xs text-gray mb-1">작성자</p><p class="text-md" style="font-weight: bold;">경영기획팀</p></div>
+        <div class="panel-sunken flex-1 text-center"><p class="text-xs text-gray mb-1">일자</p><p class="text-md" style="font-weight: bold;">2027년 1월 15일</p></div>
         <div class="panel-sunken flex-1 text-center"><p class="text-xs text-gray mb-1">분류</p><p class="text-md" style="font-weight: bold;">내부용</p></div>
         <div class="panel-sunken flex-1 text-center"><p class="text-xs text-gray mb-1">검토 상태</p><p class="text-md text-green" style="font-weight: bold;">승인 완료</p></div>
       </div>
+      </div>
     </div>
+    <div class="ft"><span class="ft-cell">출처: 내부 리포팅 시스템, 2027년 1월 (가상 데이터)</span><span class="ft-cell">README.DOC</span></div>
   </div>
 </div>
 
 <!-- ======================== SLIDE 4: BAR CHART ======================== -->
-<div class="slide" id="slide-3">
+<div class="slide hd-slide" id="slide-3">
   <div class="win-window">
     <div class="win-titlebar">
       <div class="win-title-left"><div class="win-icon">D</div><span>DATAVIEW.CSV</span></div>
       <div class="win-buttons"><div class="win-btn">_</div><div class="win-btn">[]</div><div class="win-btn">X</div></div>
     </div>
     <div class="win-body">
-      <div class="shrink-0 flex justify-between items-center mb-1">
-        <p class="text-lg text-blue" style="font-weight: bold;">분기별 매출 비교</p>
-        <div class="flex gap-2"><button class="btn-retro text-sm">내보내기</button><button class="btn-retro text-sm">인쇄</button></div>
-      </div>
-      <hr class="retro">
+      <header class="hd">
+        <h2 class="hd-title" data-hd="title">4분기 매출 210만 달러, 1분기보다 75% 늘며 4분기 연속 성장함</h2>
+        <p class="hd-sub" data-hd="sub">분기별 매출과 전분기 대비 성장률(백만 달러, 2026년)</p>
+      </header>
+      <div class="win-content" data-hd="body">
 
-      <div class="grid-2 gap-5 flex-1 mt-2" style="min-height: 0;">
+      <div class="grid-2 gap-5 flex-1" style="min-height: 0;">
         <div class="panel-raised" style="min-height: 0;">
           <div class="chart-container"><canvas id="barChart"></canvas></div>
         </div>
@@ -725,49 +722,44 @@
           <div class="group-box">
             <span class="group-box-title">하이라이트</span>
             <ul class="retro-list">
-              <li>Q3 예상치를 18% 초과 달성함</li>
+              <li>4분기 매출이 계획을 8% 웃돎</li>
               <li>엔터프라이즈 부문이 전년 대비 24% 성장함</li>
-              <li>반복 매출이 전체의 62%에 도달함</li>
+              <li>반복 매출 비중이 62%로 올라감</li>
             </ul>
           </div>
           <div class="panel-sunken flex-1" style="overflow: auto;">
             <table class="retro-table">
               <tr><th>분기</th><th>매출</th><th>성장률</th></tr>
               <tr><td>Q1 2026</td><td>$1.2M</td><td class="text-green" style="font-weight: bold;">+5%</td></tr>
-              <tr><td>Q2 2026</td><td>$1.5M</td><td class="text-green" style="font-weight: bold;">+12%</td></tr>
-              <tr><td>Q3 2026</td><td>$1.9M</td><td class="text-green" style="font-weight: bold;">+18%</td></tr>
-              <tr><td>Q4 2026</td><td>$2.1M</td><td class="text-green" style="font-weight: bold;">+22%</td></tr>
+              <tr><td>Q2 2026</td><td>$1.5M</td><td class="text-green" style="font-weight: bold;">+25%</td></tr>
+              <tr><td>Q3 2026</td><td>$1.9M</td><td class="text-green" style="font-weight: bold;">+27%</td></tr>
+              <tr><td>Q4 2026</td><td>$2.1M</td><td class="text-green" style="font-weight: bold;">+11%</td></tr>
             </table>
           </div>
         </div>
       </div>
 
-      <div class="panel-raised mt-3 shrink-0">
-        <div class="flex justify-between text-sm text-gray">
-          <span>데이터 소스: 내부 리포팅 시스템</span>
-          <span>업데이트: 2026년 5월</span>
-          <span>통화: USD (백만)</span>
-        </div>
       </div>
     </div>
+    <div class="ft"><span class="ft-cell">출처: 내부 리포팅 시스템 (가상 데이터)</span><span class="ft-cell">업데이트: 2027년 1월</span><span class="ft-cell">통화: USD (백만)</span></div>
   </div>
 </div>
 
 <!-- ======================== SLIDE 5: TWO COLUMN FEATURES ======================== -->
-<div class="slide" id="slide-4">
+<div class="slide hd-slide" id="slide-4">
   <div class="win-window">
     <div class="win-titlebar">
       <div class="win-title-left"><div class="win-icon">F</div><span>FEATURES.INI</span></div>
       <div class="win-buttons"><div class="win-btn">_</div><div class="win-btn">[]</div><div class="win-btn">X</div></div>
     </div>
     <div class="win-body">
-      <div class="shrink-0">
-        <p class="text-lg text-blue" style="font-weight: bold;">제품 기능 개요</p>
-        <p class="text-sm text-gray mb-1">현재 플랫폼 기능과 구현 현황을 상세히 분석함.</p>
-        <hr class="retro">
-      </div>
+      <header class="hd">
+        <h2 class="hd-title" data-hd="title">핵심 모듈 4개 중 3개가 가동 중이고 전체 완료율은 86%임</h2>
+        <p class="hd-sub" data-hd="sub">플랫폼 모듈별 구현 현황(완료율 %, 2027년 1월 기준)</p>
+      </header>
+      <div class="win-content" data-hd="body">
 
-      <div class="grid-2 gap-5 flex-1 mt-2" style="min-height: 0;">
+      <div class="grid-2 gap-5 flex-1" style="min-height: 0;">
         <div class="flex flex-col gap-4" style="min-height: 0;">
           <div class="group-box flex-1 flex flex-col">
             <span class="group-box-title">핵심 모듈</span>
@@ -804,7 +796,7 @@
               <div class="panel-sunken"><p class="text-sm" style="line-height: 1.6;"><strong>인증 서비스:</strong> SSO, MFA, 역할 기반 접근 제어를 지원함. 전 리전에 배포 완료, 99.99% 가동률을 유지함.</p></div>
               <div class="panel-sunken"><p class="text-sm" style="line-height: 1.6;"><strong>데이터 엔진:</strong> 일 1,000만 건 이상을 처리하며, 1초 미만 쿼리 응답과 자동 스케일링을 지원함.</p></div>
               <div class="panel-sunken"><p class="text-sm" style="line-height: 1.6;"><strong>대시보드:</strong> 25종 이상 위젯, 커스텀 레이아웃, 예약 리포트를 갖춘 실시간 시각화 도구임.</p></div>
-              <div class="panel-sunken"><p class="text-sm" style="line-height: 1.6;"><strong>애널리틱스:</strong> 예측 모델링과 트렌드 예측 기능을 제공함. 베타 출시는 2026년 3분기 예정임.</p></div>
+              <div class="panel-sunken"><p class="text-sm" style="line-height: 1.6;"><strong>애널리틱스:</strong> 예측 모델링과 트렌드 예측 기능을 제공함. 베타는 2027년 1분기에 냄.</p></div>
             </div>
           </div>
           <div class="flex gap-3 shrink-0">
@@ -814,24 +806,27 @@
           </div>
         </div>
       </div>
+      </div>
     </div>
+    <div class="ft"><span class="ft-cell">출처: 내부 리포팅 시스템, 2027년 1월 (가상 데이터)</span><span class="ft-cell">FEATURES.INI</span></div>
   </div>
 </div>
 
 <!-- ======================== SLIDE 6: PIE CHART ======================== -->
-<div class="slide" id="slide-5">
+<div class="slide hd-slide" id="slide-5">
   <div class="win-window">
     <div class="win-titlebar">
       <div class="win-title-left"><div class="win-icon">G</div><span>GRAPHS.BMP</span></div>
       <div class="win-buttons"><div class="win-btn">_</div><div class="win-btn">[]</div><div class="win-btn">X</div></div>
     </div>
     <div class="win-body">
-      <div class="shrink-0">
-        <p class="text-lg text-blue mb-1" style="font-weight: bold;">시장 세그먼트 분포</p>
-        <hr class="retro">
-      </div>
+      <header class="hd">
+        <h2 class="hd-title" data-hd="title">매출의 42%는 엔터프라이즈이고 성장은 미드마켓이 가장 빠름</h2>
+        <p class="hd-sub" data-hd="sub">고객 세그먼트별 매출 비중(%)</p>
+      </header>
+      <div class="win-content" data-hd="body">
 
-      <div class="grid-2 gap-5 flex-1 mt-2" style="min-height: 0;">
+      <div class="grid-2 gap-5 flex-1" style="min-height: 0;">
         <div class="panel-raised flex items-center justify-center" style="min-height: 0;">
           <div class="chart-container"><canvas id="pieChart"></canvas></div>
         </div>
@@ -857,35 +852,38 @@
           </div>
           <div class="panel-raised flex-1 flex flex-col justify-center">
             <p class="text-md" style="font-weight: bold; margin-bottom: 8px;">핵심 인사이트</p>
-            <p class="text-sm" style="line-height: 1.6;">엔터프라이즈 고객이 매출 대부분을 견인하며, 평균 계약 금액은 전년 대비 15% 증가함. 미드마켓 세그먼트가 성장률 32%로 가장 빠름.</p>
+            <p class="text-sm" style="line-height: 1.6;">엔터프라이즈는 매출의 42%를 차지하고 평균 계약 금액이 전년보다 15% 늘어남. 미드마켓은 성장률 32%로 가장 빠름.</p>
           </div>
           <div class="panel-sunken shrink-0">
-            <p class="text-sm text-gray">전체 시장 규모: <strong>$4.2B</strong> &bull; 우리 점유율: <strong>8.3%</strong></p>
+            <p class="text-sm text-gray">전체 시장 규모: <strong>$100M</strong> &bull; 우리 점유율: <strong>8.4%</strong></p>
           </div>
         </div>
       </div>
+      </div>
     </div>
+    <div class="ft"><span class="ft-cell">출처: 내부 리포팅 시스템, 2027년 1월 (가상 데이터)</span><span class="ft-cell">GRAPHS.BMP</span></div>
   </div>
 </div>
 
 <!-- ======================== SLIDE 7: METRICS DASHBOARD ======================== -->
-<div class="slide" id="slide-6">
+<div class="slide hd-slide" id="slide-6">
   <div class="win-window">
     <div class="win-titlebar">
       <div class="win-title-left"><div class="win-icon">M</div><span>METRICS.LOG</span></div>
       <div class="win-buttons"><div class="win-btn">_</div><div class="win-btn">[]</div><div class="win-btn">X</div></div>
     </div>
     <div class="win-body">
-      <div class="shrink-0">
-        <p class="text-lg text-blue mb-1" style="font-weight: bold;">성과 지표 대시보드</p>
-        <hr class="retro">
-      </div>
+      <header class="hd">
+        <h2 class="hd-title" data-hd="title">매출, 고객, 유지율, NPS 4개 지표가 모두 전 분기보다 좋아짐</h2>
+        <p class="hd-sub" data-hd="sub">핵심 성과 지표와 운영 KPI(전분기 대비)</p>
+      </header>
+      <div class="win-content" data-hd="body">
 
       <div class="grid-4 gap-4 shrink-0 mt-2">
         <div class="group-box text-center">
           <span class="group-box-title">매출</span>
           <p class="text-xl" style="font-size: 30px; margin: 10px 0; color: var(--blue-navy);">$2.1M</p>
-          <p class="text-sm text-green" style="font-weight: bold;">&#9650; +18.3%</p>
+          <p class="text-sm text-green" style="font-weight: bold;">&#9650; +10.5%</p>
           <p class="text-xs text-gray mt-1">전분기 대비</p>
         </div>
         <div class="group-box text-center">
@@ -897,7 +895,7 @@
         <div class="group-box text-center">
           <span class="group-box-title">유지율</span>
           <p class="text-xl" style="font-size: 30px; margin: 10px 0; color: var(--blue-navy);">94.2%</p>
-          <p class="text-sm text-green" style="font-weight: bold;">&#9650; +2.1%</p>
+          <p class="text-sm text-green" style="font-weight: bold;">&#9650; +2.1%p</p>
           <p class="text-xs text-gray mt-1">연간 기준</p>
         </div>
         <div class="group-box text-center">
@@ -930,24 +928,27 @@
           </div>
         </div>
       </div>
+      </div>
     </div>
+    <div class="ft"><span class="ft-cell">출처: 내부 리포팅 시스템, 2027년 1월 (가상 데이터)</span><span class="ft-cell">METRICS.LOG</span></div>
   </div>
 </div>
 
 <!-- ======================== SLIDE 8: ORG STRUCTURE ======================== -->
-<div class="slide" id="slide-7">
+<div class="slide hd-slide" id="slide-7">
   <div class="win-window">
     <div class="win-titlebar">
       <div class="win-title-left"><div class="win-icon">E</div><span>EXPLORER.EXE</span></div>
       <div class="win-buttons"><div class="win-btn">_</div><div class="win-btn">[]</div><div class="win-btn">X</div></div>
     </div>
     <div class="win-body">
-      <div class="shrink-0">
-        <p class="text-lg text-blue mb-1" style="font-weight: bold;">조직 구조</p>
-        <hr class="retro">
-      </div>
+      <header class="hd">
+        <h2 class="hd-title" data-hd="title">전체 180명 가운데 엔지니어링이 84명으로 47%를 차지함</h2>
+        <p class="hd-sub" data-hd="sub">부서별 조직 구조와 인원(명, 오픈 포지션 포함)</p>
+      </header>
+      <div class="win-content" data-hd="body">
 
-      <div class="grid-2 gap-5 flex-1 mt-2" style="min-height: 0;">
+      <div class="grid-2 gap-5 flex-1" style="min-height: 0;">
         <div class="panel-sunken flex flex-col" style="background: var(--white); min-height: 0;">
           <p class="text-sm text-gray mb-2 shrink-0">C:\ORG\STRUCTURE</p>
           <div class="flex-1 flex flex-col justify-around" style="overflow: auto;">
@@ -996,10 +997,10 @@
           </div>
           <div class="panel-raised flex-1 flex flex-col justify-center">
             <p class="text-sm" style="font-weight: bold; margin-bottom: 10px;">성장 계획</p>
-            <p class="text-sm" style="line-height: 1.6; margin-bottom: 10px;">향후 2개 분기 동안 엔지니어링을 25%, 커머셜 팀을 18% 확대해 예상 성장을 뒷받침할 계획임.</p>
+            <p class="text-sm" style="line-height: 1.6; margin-bottom: 10px;">앞으로 2개 분기에 엔지니어링을 25%(21명), 커머셜을 18%(10명) 늘리고 지원 인력 6명을 뽑음.</p>
             <div class="flex gap-2">
               <span class="text-xs panel-sunken p-1">엔지니어링: +21</span>
-              <span class="text-xs panel-sunken p-1">세일즈: +10</span>
+              <span class="text-xs panel-sunken p-1">커머셜: +10</span>
               <span class="text-xs panel-sunken p-1">서포트: +6</span>
             </div>
           </div>
@@ -1009,26 +1010,29 @@
           </div>
         </div>
       </div>
+      </div>
     </div>
+    <div class="ft"><span class="ft-cell">출처: 인사 시스템, 2027년 1월 (가상 데이터)</span><span class="ft-cell">EXPLORER.EXE</span></div>
   </div>
 </div>
 
 <!-- ======================== SLIDE 9: TIMELINE ======================== -->
-<div class="slide" id="slide-8">
+<div class="slide hd-slide" id="slide-8">
   <div class="win-window">
     <div class="win-titlebar">
       <div class="win-title-left"><div class="win-icon">T</div><span>TIMELINE.PRJ</span></div>
       <div class="win-buttons"><div class="win-btn">_</div><div class="win-btn">[]</div><div class="win-btn">X</div></div>
     </div>
     <div class="win-body">
-      <div class="shrink-0">
-        <p class="text-lg text-blue mb-1" style="font-weight: bold;">2026 프로젝트 로드맵</p>
-        <hr class="retro">
-      </div>
+      <header class="hd">
+        <h2 class="hd-title" data-hd="title">하반기 과제 6건을 마쳤고 1분기 마일스톤은 11개 중 6개를 끝냄</h2>
+        <p class="hd-sub" data-hd="sub">분기별 프로젝트 로드맵과 마일스톤 진행률(2026년 3분기~2027년 2분기)</p>
+      </header>
+      <div class="win-content" data-hd="body">
 
-      <div class="flex gap-3 shrink-0 mt-2" style="align-items: stretch;">
+      <div class="flex gap-3 flex-1" style="align-items: stretch; min-height: 0;">
         <div class="win-window flex-1" style="max-width: none;">
-          <div class="win-titlebar inactive"><span style="font-size: 12px;">Q1 2026</span></div>
+          <div class="win-titlebar inactive"><span style="font-size: 15px;">Q3 2026</span></div>
           <div class="p-2">
             <div class="retro-check mb-1"><div class="check-box">x</div><strong> 완료</strong></div>
             <ul class="retro-list">
@@ -1039,7 +1043,7 @@
           </div>
         </div>
         <div class="win-window flex-1" style="max-width: none;">
-          <div class="win-titlebar inactive"><span style="font-size: 12px;">Q2 2026</span></div>
+          <div class="win-titlebar inactive"><span style="font-size: 15px;">Q4 2026</span></div>
           <div class="p-2">
             <div class="retro-check mb-1"><div class="check-box">x</div><strong> 완료</strong></div>
             <ul class="retro-list">
@@ -1050,7 +1054,7 @@
           </div>
         </div>
         <div class="win-window flex-1" style="max-width: none;">
-          <div class="win-titlebar"><span style="font-size: 12px;">Q3 2026</span></div>
+          <div class="win-titlebar"><span style="font-size: 15px;">Q1 2027</span></div>
           <div class="p-2">
             <div class="retro-check mb-1"><div class="check-box"></div><strong> 진행 중</strong></div>
             <ul class="retro-list">
@@ -1061,7 +1065,7 @@
           </div>
         </div>
         <div class="win-window flex-1" style="max-width: none;">
-          <div class="win-titlebar inactive"><span style="font-size: 12px;">Q4 2026</span></div>
+          <div class="win-titlebar inactive"><span style="font-size: 15px;">Q2 2027</span></div>
           <div class="p-2">
             <div class="retro-check mb-1"><div class="check-box"></div><strong> 계획됨</strong></div>
             <ul class="retro-list">
@@ -1074,14 +1078,14 @@
       </div>
 
       <div class="panel-raised mt-4 shrink-0">
-        <p class="text-sm" style="font-weight: bold; margin-bottom: 10px;">현재 마일스톤: Q3 2026</p>
+        <p class="text-sm" style="font-weight: bold; margin-bottom: 10px;">현재 마일스톤: Q1 2027</p>
         <div class="flex gap-4 items-center">
           <div class="flex-1"><div class="progress-bar"><div class="progress-fill" style="width: 55%;"></div></div></div>
           <div style="text-align: right;"><p class="text-md" style="font-weight: bold;">55%</p><p class="text-xs text-gray">마일스톤 11개 중 6개</p></div>
         </div>
       </div>
 
-      <div class="grid-3 gap-4 flex-1 mt-4" style="align-content: start;">
+      <div class="grid-3 gap-4 shrink-0 mt-4">
         <div class="group-box text-center">
           <span class="group-box-title">리스크 수준</span>
           <p class="text-lg text-yellow-retro" style="font-weight: bold; margin-top: 6px;">보통</p>
@@ -1094,16 +1098,18 @@
         </div>
         <div class="group-box text-center">
           <span class="group-box-title">다음 검토</span>
-          <p class="text-lg text-blue" style="font-weight: bold; margin-top: 6px;">7월 15일</p>
-          <p class="text-xs text-gray">Q3 체크포인트</p>
+          <p class="text-lg text-blue" style="font-weight: bold; margin-top: 6px;">3월 16일</p>
+          <p class="text-xs text-gray">Q1 체크포인트</p>
         </div>
       </div>
+      </div>
     </div>
+    <div class="ft"><span class="ft-cell">출처: PMO 마일스톤 관리표, 2027년 1월 (가상 데이터)</span><span class="ft-cell">TIMELINE.PRJ</span></div>
   </div>
 </div>
 
 <!-- ======================== SLIDE 10: CLOSING ======================== -->
-<div class="slide" id="slide-9">
+<div class="slide" id="slide-9" data-hd-skip>
   <div class="win-window" style="max-width: 680px;">
     <div class="win-titlebar">
       <div class="win-title-left"><div class="win-icon">?</div><span>SHUTDOWN.EXE</span></div>
@@ -1113,22 +1119,22 @@
       <div style="font-size: 52px; margin-bottom: 20px;">&#x1F4A4;</div>
       <h2 class="pixel-font text-blue text-center" style="font-size: 20px; margin-bottom: 20px; line-height: 1.8;">경청해 주셔서 감사합니다</h2>
       <p class="text-md text-center mb-3" style="line-height: 1.7;">
-        이번 분기 개요 발표를 마침.<br>
-        질문과 피드백은 언제든 환영합니다.
+        4분기 경영 보고를 마침.<br>
+        질문은 1월 23일까지 경영기획팀이 받음.
       </p>
 
       <div class="panel-sunken mb-3" style="width: 100%; max-width: 520px;">
         <div class="marquee-container">
-          <span class="marquee-text">연락처: hello@company.example &bull; 웹사이트: www.company.example &bull; 팔로우: @companyhandle</span>
+          <span class="marquee-text">연락처: ir@dotworks.example &bull; 웹사이트: www.dotworks.example &bull; 팔로우: @dotworks</span>
         </div>
       </div>
 
       <div class="flex gap-4 mb-3 items-center">
-        <div class="text-center"><p class="text-xs text-gray mb-1">이메일</p><p class="text-sm" style="font-weight: bold;">hello@example.com</p></div>
+        <div class="text-center"><p class="text-xs text-gray mb-1">이메일</p><p class="text-sm" style="font-weight: bold;">ir@dotworks.example</p></div>
         <div class="separator"></div>
         <div class="text-center"><p class="text-xs text-gray mb-1">전화</p><p class="text-sm" style="font-weight: bold;">+1 (555) 000-0000</p></div>
         <div class="separator"></div>
-        <div class="text-center"><p class="text-xs text-gray mb-1">웹사이트</p><p class="text-sm" style="font-weight: bold;">www.example.com</p></div>
+        <div class="text-center"><p class="text-xs text-gray mb-1">웹사이트</p><p class="text-sm" style="font-weight: bold;">dotworks.example</p></div>
       </div>
 
       <div class="flex gap-2 mt-2">
@@ -1138,14 +1144,12 @@
       </div>
 
       <hr class="retro" style="width: 100%; margin-top: 28px;">
-      <p class="text-xs text-gray">&copy; 2026 Company Name &bull; All rights reserved &bull; Confidential &amp; Proprietary</p>
+      <p class="text-xs text-gray">&copy; 2026 DotWorks &bull; All rights reserved &bull; Confidential &amp; Proprietary</p>
     </div>
   </div>
 </div>
 
 <!-- Navigation -->
-<div class="nav-dots" id="navDots"></div>
-<div class="slide-counter" id="slideCounter">1 / 10</div>
 <div class="nav-hint">&lt;-- 화살표 키로 탐색 --&gt;</div>
 
 <script>
@@ -1154,11 +1158,10 @@ const totalSlides = slides.length;
 let currentSlide = 0;
 
 function showSlide(index) {
+  currentSlide = index; /* 공통 스크롤 모드와 전체화면 전환이 바로 부를 때도 현재 장 번호를 맞춘다 */
   slides.forEach((s, i) => {
     s.classList.toggle('active', i === index);
   });
-  updateNavDots();
-  updateCounter();
   if (index === 3) renderBarChart();
   if (index === 5) renderPieChart();
   if (index === 6) renderLineChart();
@@ -1196,24 +1199,6 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-const dotsContainer = document.getElementById('navDots');
-for (let i = 0; i < totalSlides; i++) {
-  const dot = document.createElement('div');
-  dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
-  dot.addEventListener('click', () => { currentSlide = i; showSlide(i); });
-  dotsContainer.appendChild(dot);
-}
-
-function updateNavDots() {
-  document.querySelectorAll('.nav-dot').forEach((d, i) => {
-    d.classList.toggle('active', i === currentSlide);
-  });
-}
-
-function updateCounter() {
-  document.getElementById('slideCounter').textContent = (currentSlide + 1) + ' / ' + totalSlides;
-}
-
 let barChartInstance = null;
 let pieChartInstance = null;
 let lineChartInstance = null;
@@ -1244,12 +1229,12 @@ function renderBarChart() {
       plugins: { legend: { display: false } },
       scales: {
         x: {
-          ticks: { font: { family: 'MS Sans Serif', size: 12 }, color: '#222' },
+          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 12 }, color: '#222' },
           grid: { display: false, drawBorder: true },
           border: { color: '#000000', width: 1 }
         },
         y: {
-          ticks: { font: { family: 'MS Sans Serif', size: 12 }, color: '#222' },
+          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 12 }, color: '#222' },
           grid: { color: '#c0c0c0', lineWidth: 1, drawBorder: false },
           border: { display: false },
           beginAtZero: true
@@ -1283,7 +1268,7 @@ function renderPieChart() {
         animateScale: false
       },
       plugins: {
-        legend: { position: 'bottom', labels: { font: { family: 'MS Sans Serif', size: 12 }, color: '#222', padding: 14 } }
+        legend: { position: 'bottom', labels: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 12 }, color: '#222', padding: 14 } }
       }
     }
   });
@@ -1341,12 +1326,12 @@ function renderLineChart() {
       plugins: { legend: { display: false } },
       scales: {
         x: {
-          ticks: { font: { family: 'MS Sans Serif', size: 11 }, color: '#222' },
+          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 11 }, color: '#222' },
           grid: { display: false, drawBorder: true },
           border: { color: '#000000', width: 1 }
         },
         y: {
-          ticks: { font: { family: 'MS Sans Serif', size: 11 }, color: '#222' },
+          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 11 }, color: '#222' },
           grid: { color: '#d4d0c8', drawBorder: false },
           border: { display: false },
           beginAtZero: false
@@ -1359,55 +1344,330 @@ function renderLineChart() {
 showSlide(0);
 </script>
 </div>
-<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
-<div class="sl-fs" role="toolbar" aria-label="화면 조작">
-  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
+  <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <span class="sl-nav-count" aria-live="polite"><span class="sl-nav-cur">1</span> / <span class="sl-nav-total">1</span></span>
+  <button class="sl-nav-btn sl-nav-next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+  <span class="sl-nav-div" aria-hidden="true"></span>
+  <button class="sl-nav-btn sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
     <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
     <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
   </button>
 </div>
 <style>
-  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
-  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
-  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
-  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
-  .sl-fs-btn:focus { outline: none; }
-  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
+  @media screen {
+    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+    html.sl-black body::before, html.sl-black body::after { display: none !important; }
+  }
+  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+  .sl-nav-btn:focus { outline: none; }
+  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
   .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
   :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
-  @media print { .sl-fs { display: none !important; } }
+  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
+     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
+  @media screen {
+    html.sl-pending .sl-frame { visibility: hidden; }
+    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+  }
+  @media print { .sl-cell { display: contents !important; } }
 </style>
 <script>
 (function () {
-  var bar = document.querySelector('.sl-fs');
-  var btn = bar.querySelector('.sl-fs-btn');
+  var d = document, root = d.documentElement, W = window;
+  var bar = d.querySelector('.sl-nav');
+  var frame = d.querySelector('.sl-frame');
+  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+
+  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
+  if (frame) {
+    var cs = getComputedStyle(d.body);
+    var bg = cs.backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+      frame.style.backgroundImage = cs.backgroundImage;
+      frame.style.backgroundSize = cs.backgroundSize;
+      frame.style.backgroundRepeat = cs.backgroundRepeat;
+      frame.style.backgroundPosition = cs.backgroundPosition;
+    }
+    root.classList.add('sl-black');
+  }
+
+  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
+  var C = W.SL_SCROLL || {};
+  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  if (canScroll) root.classList.add('sl-pending');
+
+  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
+  function slides() {
+    var scope = frame || d;
+    var all = scope.querySelectorAll(C.slides || '.slide');
+    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+  }
+  function shown(el) {
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+  }
+  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+
+  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
+  function presIndex() {
+    var l = slides(), i;
+    if (C.current) return clamp(C.current(), l.length);
+    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+    return 0;
+  }
+  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+  function presGo(i) {
+    if (C.go) return C.go(i);
+    if (typeof W.showSlide === 'function') return W.showSlide(i);
+    var n = slides().length, k;
+    for (k = 0; k < n; k++) key('ArrowLeft', 37);
+    for (k = 0; k < i; k++) key('ArrowRight', 39);
+  }
+
+  /* ===== 스크롤 모드 ===== */
+  function mark(s, on) {
+    if (act) s.classList.toggle(act, on);
+    s.classList.toggle('sl-seen', on);
+  }
+  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
+  function reveal(k) {
+    if (seen[k]) return;
+    seen[k] = true;
+    var s = list[k];
+    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+    if (fn) {
+      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
+      var els = [];
+      list.forEach(function (el, j) {
+        els.push(el);
+        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+      });
+      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+      var y = W.scrollY, url = location.href;
+      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
+      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+      els.forEach(function (el, j) {
+        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+      });
+      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+      if (W.scrollY !== y) W.scrollTo(0, y);
+    }
+    mark(s, true);
+  }
+  function onIO(entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+    });
+  }
+  function scrollCur() {
+    var n = cells.length;
+    if (!n) return 0;
+    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+    var h = cells[0].getBoundingClientRect().height;
+    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+    return c;
+  }
+  function toCell(i, smooth) {
+    var c = cells[clamp(i, cells.length)];
+    if (!c) return;
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function enterScroll(i) {
+    if (scrollOn || !canScroll) return;
+    list = slides();
+    if (!list.length) return;
+    scrollOn = true;
+    if (seen.length !== list.length) seen = list.map(function () { return false; });
+    i = clamp(i, list.length);
+    seen[i] = true;
+    cells = list.map(function (s) {
+      var c = d.createElement('div');
+      c.className = 'sl-cell';
+      if (cellBg) c.style.cssText = cellBg;
+      s.parentNode.insertBefore(c, s);
+      c.appendChild(s);
+      return c;
+    });
+    root.classList.add('sl-scroll');
+    list.forEach(function (s, k) { mark(s, seen[k]); });
+    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+    cells.forEach(function (c) { io.observe(c); });
+    toCell(i, false);
+    cur = i;
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function leaveScroll() {
+    if (!scrollOn) return;
+    var i = scrollCur();
+    io.disconnect();
+    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+    cells = [];
+    scrollOn = false;
+    root.classList.remove('sl-scroll');
+    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+    W.scrollTo(0, 0);
+    presGo(i);
+    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function scrollStep(dir) {
+    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+    aim = clamp(base + dir, cells.length);
+    aimAt = Date.now();
+    toCell(aim, true);
+  }
+  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+
+  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
+  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+  guard('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key;
+    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+    e.stopImmediatePropagation();
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+  });
+  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+  });
+  guard('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+    var go = t.closest('[data-go]');
+    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+  });
+
+  function sync() {
+    var l = scrollOn ? list : slides(), c = 0;
+    if (scrollOn) c = cur;
+    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+    curEl.textContent = l.length ? c + 1 : 0;
+    totalEl.textContent = l.length;
+    prevBtn.disabled = c <= 0;
+    nextBtn.disabled = c >= l.length - 1;
+  }
+  function step(dir) {
+    if (scrollOn) { scrollStep(dir); return; }
+    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+    setTimeout(sync, 60); setTimeout(sync, 400);
+  }
+  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
+  function toggleFs() {
+    if (!hasFsApi) {
+      if (!canScroll) return;
+      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+      root.classList.toggle('sl-fake', fake);
+      return;
+    }
+    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+  function onFs() {
+    if (isFs()) leaveScroll();
+    else if (!fake) enterScroll(presIndex());
+  }
+  d.addEventListener('fullscreenchange', onFs);
+  d.addEventListener('webkitfullscreenchange', onFs);
+  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+
   var timer = null;
   function show() {
+    sync();
     bar.setAttribute('data-visible', '');
     clearTimeout(timer);
     timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
   }
-  function toggle() {
-    var d = document;
-    if (d.fullscreenElement || d.webkitFullscreenElement) {
-      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-    } else {
-      var el = d.documentElement;
-      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-    }
-  }
-  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
-  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
     bar.addEventListener(t, function (e) { e.stopPropagation(); });
   });
   bar.addEventListener('mouseleave', show);
-  document.addEventListener('mousemove', show, { passive: true });
-  document.addEventListener('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    var t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  d.addEventListener('mousemove', show, { passive: true });
+  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+  d.addEventListener('keydown', function (e) {
+    setTimeout(sync, 60); setTimeout(sync, 400);
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'Escape' && fake) toggleFs();
   });
+  var ticking = 0;
+  W.addEventListener('scroll', function () {
+    if (!scrollOn || ticking) return;
+    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+  }, { passive: true });
+  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
+  var pending = 0;
+  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+  d.addEventListener('transitionend', later, true);
+  W.addEventListener('load', sync);
+
+  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
+  function start() {
+    list = slides();
+    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+    if (canScroll && !isFs()) {
+      var fc = getComputedStyle(frame);
+      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+      enterScroll(h ? h - 1 : presIndex());
+    }
+    root.classList.remove('sl-pending');
+    sync();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 </body>

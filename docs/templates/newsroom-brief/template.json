@@ -1,0 +1,62 @@
+{
+  "slug": "newsroom-brief",
+  "name": "사내 뉴스레터",
+  "aliases": [
+    "뉴스룸 브리프",
+    "CEO 레터",
+    "사내 신문",
+    "사내 브리핑",
+    "뉴스레터"
+  ],
+  "tagline": "신문 용지에 제호와 단 괘선, 세리프 헤드라인으로 월간 소식을 1면처럼 편집한 사내 브리핑입니다.",
+  "mood": [
+    "신문 지면",
+    "단정한",
+    "밀도 있는",
+    "신뢰감 있는",
+    "사내 소통"
+  ],
+  "occasion": [
+    "대표이사 월간 레터",
+    "전 직원 월간 브리핑",
+    "타운홀 미팅",
+    "분기 실적 사내 공유",
+    "사내 뉴스레터"
+  ],
+  "tone": [
+    "보도형",
+    "차분한",
+    "근거 중심",
+    "직원 친화적"
+  ],
+  "formality": "medium",
+  "density": "high",
+  "palette": {
+    "bg": "#F1EEE6",
+    "accent": "#1C46B8",
+    "ink": "#17191C",
+    "ink_2": "#3A3C40",
+    "ink_3": "#5B5D62",
+    "rule": "#8E8C85",
+    "rule_2": "#C8C4B8",
+    "paper_2": "#E6E2D6",
+    "spot_tint": "#C9D3EE",
+    "description": "신문 용지색 바탕에 잉크 단색으로 찍고, 별색 파랑은 장마다 결론 값 한 곳에만 쓴다. 모든 장이 밝은 지면이다."
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "light",
+  "best_for": "대표이사나 경영진이 전 직원에게 한 달 실적, 수주, 고객 사례, 인사 소식, 다음 달 일정을 사내 신문 1면처럼 전하는 월간 브리핑과 타운홀 자료에 적합함.",
+  "avoid_for": "투자자 대상 IR, 감성 위주 브랜드 캠페인, 숫자가 거의 없는 비전 선포처럼 기사 밀도와 괘선 문법이 맞지 않는 발표에는 어울리지 않음.",
+  "slide_count": 10,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "ppt-print-first-newspaper",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

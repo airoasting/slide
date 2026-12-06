@@ -2,11 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
-<title>핀 노트 - AI ROASTING</title>
+<title>메모 보드 발표 - AI ROASTING</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
 <link rel="stylesheet" href="styles.css" />
 <script src="deck-stage.js"></script>
@@ -60,37 +57,45 @@
 </svg>
 
 <script type="application/json" id="speaker-notes">[]</script>
+<style id="sl-print">
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+</style>
 </head>
 <body>
 
 <deck-stage>
 
   <!-- ============ 01 COVER ============ -->
-  <section class="slide s-cover" data-screen-label="01 Cover" data-om-validate="false">
+  <section class="slide s-cover" data-hd-skip data-screen-label="01 Cover" data-om-validate="false">
     <svg class="pin-1" viewBox="0 0 360 110"><use href="#pin"/></svg>
     <svg class="pin-2" viewBox="0 0 360 130"><use href="#pin-open"/></svg>
     <div class="stage">
-      <div class="super">필드 가이드 · Vol. I</div>
-      <h1>고객을<br/>락인하기<br/><em>위하여</em></h1>
+      <div class="super">필드 가이드</div>
+      <h1>고객이<br/>남는<br/><em>72시간</em></h1>
       <div class="row">
-        <div class="who">발표자: <span class="underline-thin">A. Speaker</span>
-          <small>직책 · 팀 · 2026년 봄</small>
+        <div class="who">발표자: <span class="underline-thin">이서윤</span>
+          <small>고객성공 리드 · 2026년 5월</small>
         </div>
       </div>
     </div>
     <div class="handwritten">
-      <span class="underline">대상:</span> 이 자리에 계신 모든 분임.<br/>
-      한 가지 요청을 드리고자 함.
+      <span class="underline">대상:</span> 라이프사이클팀, 성공팀, 분석팀<br/>
+      요청: 금요일까지 파일럿 2개 승인.
     </div>
   </section>
 
   <!-- ============ 02 AGENDA ============ -->
-  <section class="slide s-agenda" data-screen-label="02 Agenda" data-om-validate="false">
+  <section class="slide s-agenda hd-slide" data-screen-label="02 Agenda" data-om-validate="false">
     <div class="top">
       <span class="lockup"><svg><use href="#mark"/></svg> Pin &amp; Paper</span>
-      <span class="meta"><span>AI ROASTING</span><span>Phase I</span></span>
+      <span class="meta"><span>AI ROASTING</span></span>
     </div>
-    <h2>목차임.</h2>
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title">아젠다</h2>
+      <div class="hd-sub" data-hd="sub">발표 주제 4개와 주제별 소요 시간(분, 총 36분)</div>
+    </header>
+    <div class="hd-body" data-hd="body">
     <div class="list">
       <div class="row">
         <span class="num">01</span>
@@ -117,73 +122,77 @@
         <span class="meta">의사결정 · 8분</span>
       </div>
     </div>
-    <div class="footer"><span>AI ROASTING</span><span>02 / 11</span></div>
+    </div>
+    <div class="footer"><span>AI ROASTING</span></div>
   </section>
 
   <!-- ============ 03 NOTECARDS ============ -->
-  <section class="slide s-notes" data-screen-label="03 Principles" data-om-validate="false">
+  <section class="slide s-notes hd-slide" data-screen-label="03 Principles" data-om-validate="false">
     <div class="top">
       <span class="lockup"><svg><use href="#mark"/></svg> 원칙</span>
-      <span class="meta"><span>AI ROASTING</span><span>Phase II</span></span>
+      <span class="meta"><span>AI ROASTING</span></span>
     </div>
-    <div class="head">
-      <h2>첫 72시간에 지키는 <em>세 가지 원칙임.</em></h2>
-      <div class="sub">고객을 락인하려면 처음 3일이 전부임. 헷갈릴 때마다 이 세 가지로 돌아옴.</div>
-    </div>
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title">가입 후 72시간은 <em>사람이 쓰고 빨리 답함</em></h2>
+      <div class="hd-sub" data-hd="sub">가입 후 72시간 고객 응대 원칙 3개</div>
+    </header>
+    <div class="hd-body" data-hd="body">
     <div class="grid">
       <div class="card">
         <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
         <span class="num">규칙 · 01</span>
-        <h3>진짜 문장을<br/>씀.</h3>
-        <p>고객이 읽지 않을 이메일이라면 의미가 없음. 쉬운 말로 쓰고, 사람이 서명하고, 화요일에 보냄.</p>
+        <h3>사람 말투로<br/>씀.</h3>
+        <p>읽히지 않는 메일은 보낸 것이 아님. 쉬운 말로 쓰고, 담당자가 서명해 화요일에 보냄.</p>
         <div class="scribble">먼저 <span class="underline">손으로</span> 써봄.</div>
       </div>
       <div class="card alt">
         <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
         <span class="num">규칙 · 02</span>
-        <h3>두 번째 기회를<br/>잡음.</h3>
-        <p>첫 72시간의 접점 1건이 3주차 접점 4건만큼 무거움. 그만큼 투자함.</p>
+        <h3>첫 접점에<br/>공을 들임.</h3>
+        <p>첫 72시간의 메일 1통은 3주차 메일 4통과 효과가 같음. 인력도 그만큼 먼저 배정함.</p>
         <div class="scribble">자동응답은 절대 안 씀.</div>
       </div>
       <div class="card alt2">
         <svg class="pin" viewBox="0 0 360 130"><use href="#pin-open"/></svg>
         <span class="num">규칙 · 03</span>
-        <h3>손글씨를<br/>지킴.</h3>
-        <p>시스템은 얼마든지 키워도, 고객을 직접 상대하는 사람 수는 지난주에 누구에게 편지를 보냈는지 기억할 만큼만 둠.</p>
-        <div class="scribble">최대 200명임.</div>
+        <h3>담당 규모를<br/>지킴.</h3>
+        <p>발송 시스템은 키워도, 담당자 1명이 맡는 신규 고객은 지난주 누구에게 썼는지 기억할 만큼만 둠.</p>
+        <div class="scribble">하루 최대 200명임.</div>
       </div>
     </div>
-    <div class="footer"><span>AI ROASTING</span><span>03 / 11</span></div>
+    </div>
+    <div class="footer"><span>AI ROASTING</span></div>
   </section>
 
   <!-- ============ 04 SECTION DIVIDER ============ -->
-  <section class="slide s-sec ink" data-screen-label="04 Section · Direction" data-om-validate="false">
+  <section class="slide s-sec ink" data-hd-skip data-screen-label="04 Section · Direction" data-om-validate="false">
     <div class="marker">섹션 II</div>
-    <div class="label">방향<br/>&amp; 원칙</div>
+    <div class="label">방향과<br/>원칙</div>
     <svg class="pin-big" viewBox="0 0 360 110"><use href="#pin"/></svg>
-    <h2>첫 72시간이<br/>모든 걸<br/><em>가름.</em></h2>
-    <div class="scribble">페이지를 넘기세요</div>
-    <div class="footer"><span>AI ROASTING</span><span>04 / 11</span></div>
+    <h2>첫 72시간이<br/>잔존을<br/><em>가름.</em></h2>
+    <div class="scribble">다음 장으로</div>
+    <div class="footer"><span>AI ROASTING</span></div>
   </section>
 
   <!-- ============ 05 NOTICE ============ -->
-  <section class="slide s-notice" data-screen-label="05 Findings · Detail" data-om-validate="false">
+  <section class="slide s-notice hd-slide" data-screen-label="05 Findings · Detail" data-om-validate="false">
     <div class="top">
       <span class="lockup"><svg><use href="#mark"/></svg> 발견 사항 · 상세</span>
-      <span class="meta"><span>AI ROASTING</span><span>Phase III</span></span>
+      <span class="meta"><span>AI ROASTING</span></span>
     </div>
-    <div class="head">
-      <div class="pre">공지 · 05<br/>핵심 발견</div>
-      <h2>신뢰가 쌓이는 시간은 7일이 아니라 첫 72시간임. 이때를 놓친 대가는 고객 평생에 걸쳐 <em>누적됨.</em></h2>
-    </div>
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title">잔존을 가르는 시기는 첫 7일이 아니라 <em>72시간임</em></h2>
+      <div class="hd-sub" data-hd="sub">가입 후 72시간 행동 분석의 발견, 영향, 실행안(N = 14,200, 2026년 1분기)</div>
+    </header>
+    <div class="hd-body" data-hd="body">
     <div class="grid">
       <div class="col">
         <h3>무엇을 봤나</h3>
-        <p>가입 후 첫 72시간 안에 보인 <strong>행동 3가지</strong>가, 1년 반 뒤 누가 남을지를 어떤 기능 사용량보다 잘 맞춤.</p>
+        <p>가입 후 72시간 안의 <strong>행동 3가지</strong>로 18개월 뒤 잔존 여부를 기능 사용량보다 정확히 예측함.</p>
         <ul>
-          <li><strong>두 번째 이메일을 한 번 더 열어본 고객</strong>은 90일 뒤 19% 더 남음.</li>
-          <li><strong>사람이 직접 쓴 환영 메일</strong>을 받은 고객은 그렇지 않은 고객보다 2.4배 더 남음.</li>
-          <li>가장 효과 큰 한 가지는 <strong>24시간 안에 사람이 보낸 답장 1통</strong>임.</li>
+          <li><strong>두 번째 메일을 다시 연 고객</strong>은 90일 잔존율이 11%p 높음.</li>
+          <li><strong>직접 쓴 환영 메일과 사람 답장</strong>을 받은 고객은 템플릿 고객보다 2.4배 더 남음.</li>
+          <li>효과가 가장 큰 단일 조치는 <strong>24시간 안에 사람이 보낸 답장 1통</strong>임.</li>
         </ul>
         <div class="src">N = 14,200 · 2026년 1분기</div>
       </div>
@@ -191,8 +200,8 @@
         <h3>왜 중요한가</h3>
         <div class="meta">이 3일을 잘 쓰면 ARR 약 $4.1M을 더 지킬 수 있음.</div>
         <p>고객이 메일을 열고 답장까지 하는 시기는 첫 3일뿐임. 이때 보낸 메일 1통이, 3주가 지난 뒤 보낸 메일 4통과 같은 효과를 냄.</p>
-        <p>이 시기를 놓치면 환불로 떠나는 게 아님. 받은편지함을 다시 열지 않은 채 조용히 사라짐.</p>
-        <div class="src">FY24 코호트 행동 기반 모델링</div>
+        <p>이 시기를 놓친 고객은 환불을 요청하지 않음. 메일을 열지 않은 채 조용히 떠나고, 손실은 고객 생애가치 전체에 쌓임.</p>
+        <div class="src">2026년 1분기 코호트 기반 모델링</div>
       </div>
       <div class="col">
         <h3>이렇게 함</h3>
@@ -204,11 +213,12 @@
         <div class="src">파일럿 범위: 상위 10% 가입자</div>
       </div>
     </div>
-    <div class="footer"><span>AI ROASTING</span><span>05 / 11</span></div>
+    </div>
+    <div class="footer"><span>AI ROASTING</span></div>
   </section>
 
   <!-- ============ 06 CHART ============ -->
-  <section class="slide s-chart ink" data-screen-label="06 Retention Curve" data-om-validate="false">
+  <section class="slide s-chart ink hd-slide" data-screen-label="06 Retention Curve" data-om-validate="false">
     <style>
       /* chart axis overrides (template-scoped) */
       .s-chart .plot { border-left: 0 !important; border-bottom: 1.5px solid var(--ink) !important; }
@@ -232,14 +242,18 @@
     </style>
     <div class="top">
       <span class="lockup"><svg><use href="#mark"/></svg> 코호트별 리텐션</span>
-      <span class="meta"><span>Phase III</span><span>근거</span></span>
+      <span class="meta"><span>근거</span></span>
     </div>
     <svg class="pin-deco" viewBox="0 0 360 130"><use href="#pin-open"/></svg>
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title">리텐션 곡선이 갈라지는 시점은 <em>3일차</em>임</h2>
+      <div class="hd-sub" data-hd="sub">코호트별 일별 활성 비율(%, 가입 후 0일부터 90일까지)</div>
+    </header>
+    <div class="hd-body" data-hd="body">
     <div class="left">
-      <h2>곡선은<br/><em>3일차</em>에<br/>갈라짐.</h2>
-      <p>직접 쓴 환영 메시지와 24시간 내 사람 답장을 받은 코호트는 템플릿 코호트보다 약 2배 더 남음. 이 격차는 90일 동안 유지됨.</p>
+      <p>직접 쓴 환영 메일과 24시간 내 사람 답장을 받은 코호트는 D90 활성 비율이 64%로, 템플릿 코호트(27%)의 2.4배임.</p>
       <div class="legend">
-        <div class="li"><i style="height:2px;background:transparent;background-image:repeating-linear-gradient(to right, rgba(239,229,106,.7) 0 5px, transparent 5px 9px);"></i> 이메일 템플릿 활용 (대조군)</div>
+        <div class="li"><i style="height:2px;background:transparent;background-image:repeating-linear-gradient(to right, rgba(239,229,106,.7) 0 5px, transparent 5px 9px);"></i> 템플릿 메일(대조군)</div>
         <div class="li"><i style="height:4px;background:#F5ECA0;"></i> 직접 작성</div>
         <div class="li"><i style="height:7px;background:#EFE56A;"></i> 직접 작성 + 사람 답장</div>
       </div>
@@ -256,7 +270,7 @@
         <div class="gline" style="top:75%"></div>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <polyline class="pn-line pn-dashed pn-l1" fill="none" stroke="#1F3A8A" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"
-            points="0,4 16,30 32,50 48,64 64,76 80,84 100,90" />
+            points="0,4 16,26 32,42 48,54 64,62 80,68 100,73" />
           <polyline class="pn-line pn-l2" fill="none" stroke="#2D4FB8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="--pn-len:220"
             points="0,4 16,18 32,28 48,38 64,46 80,52 100,56" />
           <polyline class="pn-line pn-l3" fill="none" stroke="#1F3A8A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="--pn-len:220"
@@ -267,19 +281,21 @@
         <span>D0</span><span>D7</span><span>D14</span><span>D30</span><span>D45</span><span>D60</span><span>D90</span>
       </div>
     </div>
-    <div class="footer"><span>AI ROASTING</span><span>06 / 11</span></div>
+    </div>
+    <div class="footer"><span>AI ROASTING</span></div>
   </section>
 
   <!-- ============ 07 PROCESS ============ -->
-  <section class="slide s-process" data-screen-label="07 Process" data-om-validate="false">
+  <section class="slide s-process hd-slide" data-screen-label="07 Process" data-om-validate="false">
     <div class="top">
       <span class="lockup"><svg><use href="#mark"/></svg> 업무 방식</span>
-      <span class="meta"><span>AI ROASTING</span><span>Phase IV</span></span>
+      <span class="meta"><span>AI ROASTING</span></span>
     </div>
-    <div class="head">
-      <h2><em>72시간 가설</em>을<br/>5단계로 검증함.</h2>
-      <div class="sub">각 파일럿이 모든 고객의 기본값으로 자리 잡기까지 매번 거치는 5단계임.</div>
-    </div>
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title"><em>72시간 가설</em>은 5단계, 8주에 걸쳐 검증함</h2>
+      <div class="hd-sub" data-hd="sub">파일럿이 기본값이 되기까지의 단계와 주차별 일정(1주차부터 8주차까지)</div>
+    </header>
+    <div class="hd-body" data-hd="body">
     <div class="flow">
       <div class="node">
         <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
@@ -292,14 +308,14 @@
         <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
         <div class="n">2</div>
         <h3>설계</h3>
-        <p>한 사이클 안에 가설을 깔끔하게 검증할 만큼의 변경안만 짬.</p>
+        <p>한 사이클 안에 검증할 수 있는 만큼만 변경안을 설계함.</p>
         <svg class="arr" viewBox="0 0 32 32"><use href="#arr"/></svg>
       </div>
       <div class="node alt2">
         <svg class="pin" viewBox="0 0 360 130"><use href="#pin-open"/></svg>
         <div class="n">3</div>
         <h3>파일럿</h3>
-        <p>한 세그먼트에서 50/50 홀드아웃으로 배포함. 결과 확인 전까지 2사이클을 유지함.</p>
+        <p>한 고객군의 절반은 대조군으로 남기고 배포함. 결과가 나올 때까지 2사이클을 유지함.</p>
         <svg class="arr" viewBox="0 0 32 32"><use href="#arr"/></svg>
       </div>
       <div class="node alt">
@@ -318,26 +334,28 @@
     </div>
     <div class="timeline">
       <span>1주차 · 프레임</span>
-      <span>2~3주차 · 설계</span>
+      <span>2주차 · 설계</span>
       <span>3~6주차 · 파일럿</span>
       <span>7주차 · 판독</span>
       <span>8주차 · 기본값</span>
     </div>
-    <div class="footer"><span>AI ROASTING</span><span>07 / 11</span></div>
+    </div>
+    <div class="footer"><span>AI ROASTING</span></div>
   </section>
 
   <!-- ============ 08 LEDGER ============ -->
-  <section class="slide s-matrix" data-screen-label="08 Comparison" data-om-validate="false">
+  <section class="slide s-matrix hd-slide" data-screen-label="08 Comparison" data-om-validate="false">
     <div class="top">
       <span class="lockup"><svg><use href="#mark"/></svg> 3개 파일럿 비교</span>
-      <span class="meta"><span>AI ROASTING</span><span>Phase IV</span></span>
+      <span class="meta"><span>AI ROASTING</span></span>
     </div>
-    <div class="head">
-      <h2>어떤 <em>파일럿</em>이<br/>72시간을 가장 잘 잡나.</h2>
-      <div class="sub">핵심 레버 4가지로 평가함. 2개 이상에서 우위를 보이는 파일럿만 다음 단계로 끌고 감.</div>
-    </div>
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title"><em>환영 메시지 다시 쓰기</em>가 평가 항목 4개에서 모두 앞섬</h2>
+      <div class="hd-sub" data-hd="sub">파일럿 3개의 평가 항목 4개(리텐션 상승은 D90 모델값)</div>
+    </header>
+    <div class="hd-body" data-hd="body">
     <div class="table">
-      <div class="cell head-row">레버</div>
+      <div class="cell head-row">평가 항목</div>
       <div class="cell head-row">환영 메시지 다시 쓰기</div>
       <div class="cell head-row">조용한 업그레이드</div>
       <div class="cell head-row">받은편지함 검색</div>
@@ -353,81 +371,86 @@
       <div class="cell"><span class="pill yes">낮음</span></div>
 
       <div class="cell row-label">리텐션 상승 (모델)</div>
-      <div class="cell"><span class="pill yes">+19 pts D90</span></div>
-      <div class="cell"><span class="pill part">+7 pts D90</span></div>
-      <div class="cell"><span class="pill part">+5 pts D90</span></div>
+      <div class="cell"><span class="pill yes">+19%p</span></div>
+      <div class="cell"><span class="pill part">+7%p</span></div>
+      <div class="cell"><span class="pill part">+5%p</span></div>
 
-      <div class="cell row-label last">파워 유저 리스크</div>
+      <div class="cell row-label last">핵심 사용자 이탈 위험</div>
       <div class="cell last"><span class="pill yes">없음</span></div>
-      <div class="cell last"><span class="pill no">상당함</span></div>
-      <div class="cell last"><span class="pill part">약함, 되돌릴 수 있음</span></div>
+      <div class="cell last"><span class="pill no">큼</span></div>
+      <div class="cell last"><span class="pill part">작음, 되돌릴 수 있음</span></div>
     </div>
-    <div class="footer"><span>AI ROASTING</span><span>08 / 11</span></div>
+    <div class="hd-note">판정 기준: 4개 항목 중 2개 이상에서 앞선 파일럿만 다음 단계로 넘김.</div>
+    </div>
+    <div class="footer"><span>AI ROASTING</span></div>
   </section>
 
   <!-- ============ 09 STATS ============ -->
-  <section class="slide s-stats" data-screen-label="09 In Numbers" data-om-validate="false">
+  <section class="slide s-stats hd-slide" data-screen-label="09 In Numbers" data-om-validate="false">
     <div class="top">
       <span class="lockup"><svg><use href="#mark"/></svg> 주요 수치</span>
-      <span class="meta"><span>Phase III</span><span>근거</span></span>
+      <span class="meta"><span>근거</span></span>
     </div>
-    <div class="head">
-      <h2>숫자로 보는<br/><em>근거임.</em></h2>
-      <div class="sub">매 사이클 보고할 3가지 수치임. 하나라도 움직이지 않으면 그 과제는 종료함.</div>
-    </div>
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title">리텐션 <em>2.4배</em>와 지킬 ARR $4.1M이 승인 근거임</h2>
+      <div class="hd-sub" data-hd="sub">매 사이클 보고하는 핵심 지표 3개(D90 기준, 현재 분기 가입 코호트)</div>
+    </header>
+    <div class="hd-body" data-hd="body">
     <div class="grid">
       <div class="stat">
         <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
         <div class="big">2.4<small>×</small></div>
         <h3>리텐션<br/>배율</h3>
-        <p>직접 작성 환영 + 사람 답장 코호트 vs. 템플릿 대조군임. D90까지 유지됨.</p>
+        <p>직접 쓴 환영 메일과 사람 답장을 받은 코호트를 템플릿 대조군과 비교함. D90 기준임.</p>
       </div>
       <div class="stat alt">
         <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
         <div class="big">$4.1<small>M</small></div>
         <h3>예상 유지<br/>ARR</h3>
-        <p>현재 분기 가입 코호트로 모델링했고, 나머지 입력값은 고정함.</p>
+        <p>현재 분기 가입 코호트로 추정했고, 다른 입력값은 고정함.</p>
       </div>
       <div class="stat alt2">
         <svg class="pin" viewBox="0 0 360 130"><use href="#pin-open"/></svg>
         <div class="big">72<small>hr</small></div>
         <h3>결정적<br/>시간대</h3>
-        <p>첫 72시간 안의 행동이 어떤 기능 지표보다 18개월 리텐션을 정확히 예측함.</p>
+        <p>첫 72시간의 행동으로 18개월 리텐션을 기능 지표보다 정확히 예측함.</p>
       </div>
     </div>
-    <div class="footer"><span>AI ROASTING</span><span>09 / 11</span></div>
+    <div class="hd-note">세 지표 중 하나라도 움직이지 않으면 그 과제는 종료함.</div>
+    </div>
+    <div class="footer"><span>AI ROASTING</span></div>
   </section>
 
   <!-- ============ 10 QUOTE ============ -->
-  <section class="slide s-quote" data-screen-label="10 Voice" data-om-validate="false">
+  <section class="slide s-quote" data-hd-skip data-screen-label="10 Voice" data-om-validate="false">
     <div class="top">
       <span class="lockup"><svg><use href="#mark"/></svg> 고객의 목소리</span>
-      <span class="meta"><span>Phase III</span><span>근거</span></span>
+      <span class="meta"><span>근거</span></span>
     </div>
     <div class="panel">
       <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
       <div class="qmark">"</div>
       <div>
-        <blockquote>3일째 되던 날, 누군가 <em>손편지를</em> 보내줬음. 9개월 동안 사용했는데, 그동안 다른 회사를 알아볼 이유가 없었음.</blockquote>
+        <blockquote>3일째 되던 날, 누군가 <em>손편지를</em> 보내줬음. 14개월째 쓰는 동안 다른 회사를 알아볼 이유가 없었음.</blockquote>
         <div class="who">Margaux Lévêque
           <small>CFO · 중견 유통 기업 · 14개월차</small>
         </div>
       </div>
     </div>
-    <div class="footer"><span>AI ROASTING</span><span>10 / 11</span></div>
+    <div class="footer"><span>AI ROASTING</span></div>
   </section>
 
   <!-- ============ 11 CTA ============ -->
-  <section class="slide s-cta" data-screen-label="11 Next" data-om-validate="false">
+  <section class="slide s-cta" data-hd-skip data-screen-label="11 Next" data-om-validate="false">
     <div class="top">
       <span class="lockup"><svg><use href="#mark"/></svg> 다음 단계</span>
-      <span class="meta"><span>AI ROASTING</span><span>Phase V</span></span>
+      <span class="meta"><span>AI ROASTING</span></span>
     </div>
     <div class="stage">
       <div class="pane l">
         <div class="super">여기서부터</div>
-        <h2><em>72시간을</em><br/>잡을<br/>3가지임.</h2>
-        <p>8주간 파일럿 3개를 돌릴 예정임.</p>
+        <h2><em>이번 주</em><br/>정할<br/>3가지임.</h2>
+        <p>8주간 파일럿 2개를 돌림.</p>
         <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
       </div>
       <div class="pane r">
@@ -450,12 +473,12 @@
           <div class="n">3</div>
           <div>
             <h4>금요일 리뷰 정례화</h4>
-            <p>파일럿마다 슬라이드 1장, 매주 금요일임. 과제가 기본값으로 전환되거나 종료될 때까지임. 예외는 없음.</p>
+            <p>매주 금요일 파일럿마다 1장씩 보고함. 기본값으로 전환되거나 종료될 때까지 이어 감.</p>
           </div>
         </div>
       </div>
     </div>
-    <div class="footer"><span>AI ROASTING</span><span>11 / 11</span></div>
+    <div class="footer"><span>AI ROASTING</span></div>
   </section>
 
 </deck-stage>

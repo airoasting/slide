@@ -1,0 +1,60 @@
+{
+  "slug": "sand-diagram",
+  "name": "조직 진단 보고서",
+  "aliases": [
+    "샌드 다이어그램",
+    "조직 진단",
+    "변화 관리",
+    "조직 개편",
+    "HR 제안"
+  ],
+  "tagline": "샌드 바탕에 갈색 선 도식과 테라코타 교차점으로 조직의 병목을 진단하는 덱입니다.",
+  "mood": [
+    "차분한",
+    "정밀한",
+    "따뜻한",
+    "진단적",
+    "절제된"
+  ],
+  "occasion": [
+    "조직 진단 보고",
+    "변화 관리 제안",
+    "조직 개편안 보고",
+    "HR 전략 보고",
+    "경영위원회 사전 보고"
+  ],
+  "tone": [
+    "분석적",
+    "담백한",
+    "임원급",
+    "구조적"
+  ],
+  "formality": "high",
+  "density": "medium",
+  "palette": {
+    "bg": "#EFE6D6",
+    "accent": "#B9623A",
+    "ivory": "#F8F2E6",
+    "ink": "#3A3024",
+    "muted": "#554A3A",
+    "rule": "#BFB094",
+    "description": "샌드 캔버스와 아이보리 리듬 장, 잉크 브라운 선과 다크 장, 결론 한 점에만 쓰는 테라코타(작은 글자는 진한 테라코타)",
+    "terra_ink": "#9A4A26"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "mixed",
+  "best_for": "조직 진단, 변화 관리, 직급과 권한 재설계, 의사결정 프로세스 개선처럼 구조와 흐름을 선 다이어그램으로 보여야 하는 경영진 보고에 적합함.",
+  "avoid_for": "제품 출시나 마케팅 캠페인처럼 사진, 강한 색면, 에너지가 필요한 발표에는 지나치게 조용할 수 있음.",
+  "slide_count": 12,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "ppt-warm-minimal-diagram-deck",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

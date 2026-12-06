@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10년 비전 발표 - AI ROASTING</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+/* =========================================================
+   비스타 시네마 (vista-cinema) · AI ROASTING Slide Library
+   순흑 레터박스(2.39:1) 무대 + 텅스텐 한 색 + 리더 다이얼
+   기준 창 1600x900: 1cqw = 16px, 1cqh = 9px
+   표지만 12.8cqh 바(2.39:1), 본문 장(.slide.wide)은 9cqh 바로 무대를 넓힘
+   ========================================================= */
+:root{
+  --bar:#000000;        /* 레터박스 바 */
+  --pic:#0B0C0C;        /* 화면 영역(2.39:1) */
+  --film:#151616;       /* 프레임·클립·트랙 면 */
+  --ink:#EEECE6;        /* 1차 텍스트 */
+  --ink-2:#CBC9C2;      /* 서브타이틀 */
+  --muted:#A3A19A;      /* 2차 텍스트, 캡션, 출처 */
+  --line:#2E3030;       /* 헤어라인 */
+  --data:#7C8080;       /* 중립 데이터 (밝은 회의실 노트북에서도 보이게 올림) */
+  --data-2:#3F4343;     /* 중립 데이터(약) */
+  --accent:#E3B867;     /* 텅스텐(영사기 전구) 금색 한 점, 바탕 대비 10.6:1 */
+  --accent-soft:#3A2F18;/* 텅스텐 면(부족분, 공장 매출 영역) */
+  --hole:#2A2C2C;       /* 필름 퍼포레이션 */
+  --f-sans:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --f-num:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --f-mono:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bar);color:var(--ink);font-family:var(--f-sans);overflow:hidden;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.sl-frame{background:var(--bar)}
+
+/* ---------- 슬라이드 스택 ---------- */
+.slide{position:absolute;inset:0;background:var(--bar);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s ease}
+.slide.active{opacity:1;visibility:visible}
+
+/* ---------- 레터박스 바 (필름 메타데이터만) ---------- */
+.bar{position:absolute;left:0;right:0;height:12.8cqh;display:flex;align-items:center;justify-content:space-between;padding:0 6cqw;background:var(--bar);z-index:2}
+.bar.top{top:0}
+.bar.bot{bottom:0}
+.slug{display:flex;align-items:baseline;gap:1.1cqw}
+.sc{font-family:var(--f-mono);font-size:1.15cqw;color:var(--accent);letter-spacing:.06em}
+.sct{font-size:1.15cqw;color:var(--muted);letter-spacing:.02em}
+.lockup{font-family:var(--f-num);font-weight:500;font-size:1.25cqw;letter-spacing:.32em;color:var(--ink)}
+/* 주석과 출처는 12px(1600x900 기준), 굵기 400, 보조 회색. 15px 하한의 유일한 예외다 */
+.src{font-size:.75cqw;font-weight:400;color:var(--muted);max-width:64cqw;line-height:1.4}
+.reel{display:flex;align-items:center;gap:1cqw}
+.reel-name{font-family:var(--f-num);font-weight:500;font-size:1.05cqw;letter-spacing:.18em;color:var(--muted)}
+
+/* ---------- 화면 영역 2.39:1 ---------- */
+.pic{position:absolute;left:0;right:0;top:12.8cqh;bottom:12.8cqh;background:var(--pic);overflow:hidden}
+/* 본문 장: 바 9cqh(81px), 화면 82cqh(738px), 무대 1408 x 513px */
+.slide.wide .bar{height:9cqh}
+.slide.wide .pic{top:9cqh;bottom:9cqh}
+/* 헤더 블록 높이 고정: 헤드라인 최대 2줄 + 서브타이틀 1줄 = 16cqh(144px). 콘텐츠 영역(.stage)은 모든 본문 장에서 화면 영역 기준 21.5cqh에서 아래 5cqh까지(1600×900 기준 274.5px에서 774px) */
+.slide.wide .stage{top:21.5cqh;bottom:5cqh}
+.hd{position:absolute;left:6cqw;right:6cqw;top:2.4cqh;height:17.1cqh;display:flex;flex-direction:column}
+.hd>[data-hd="sub"]{margin-top:auto;margin-bottom:1.8cqw}
+.hl{font-size:2.8cqw;font-weight:700;letter-spacing:-.02em;line-height:1.22;color:var(--ink)}
+.sub{margin-top:1.4cqh;font-size:1.5cqw;font-weight:700;letter-spacing:-.015em;line-height:1.45;color:var(--ink)}
+.stage{position:absolute;left:6cqw;right:6cqw;top:19cqh;bottom:4.5cqh}
+.stage > svg.full{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cap{font-size:1.15cqw;color:var(--muted);letter-spacing:.02em}
+.caps{font-family:var(--f-num);font-weight:500;font-size:1.05cqw;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.acc{color:var(--accent)}
+
+/* SVG 공통 클래스 (인쇄 팔레트가 변수로 바뀌도록 색은 클래스에만 둠) */
+svg text{font-family:var(--f-sans)}
+.t-ink{fill:var(--ink)} .t-ink2{fill:var(--ink-2)} .t-mut{fill:var(--muted)} .t-acc{fill:var(--accent)}
+.t-num{font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif} .t-mono{font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif}
+.f-data{fill:var(--data)} .f-data2{fill:var(--data-2)} .f-acc{fill:var(--accent)} .f-soft{fill:var(--accent-soft)} .f-film{fill:var(--film)} .f-pic{fill:var(--pic)} .f-ink{fill:var(--ink)}
+.s-line{stroke:var(--line)} .s-data{stroke:var(--data)} .s-acc{stroke:var(--accent)} .s-ink{stroke:var(--ink)} .s-mut{stroke:var(--muted)} .s-pic{stroke:var(--pic)}
+.nofill{fill:none}
+
+/* ---------- 01 타이틀 카드 ---------- */
+.cover-l{position:absolute;left:6cqw;top:9cqh;width:52cqw}
+.cover-kick{font-family:var(--f-num);font-weight:500;font-size:1.15cqw;letter-spacing:.3em;color:var(--accent)}
+.cover-co{margin-top:4cqh;font-size:2.1cqw;font-weight:400;color:var(--ink-2);letter-spacing:-.01em}
+.cover-title{margin-top:.6cqh;font-size:7.4cqw;font-weight:300;letter-spacing:-.035em;line-height:1.02;color:var(--ink)}
+.cover-title .yr{font-family:var(--f-num);font-weight:300;letter-spacing:-.01em}
+.cover-sub{margin-top:3.4cqh;font-size:1.4cqw;line-height:1.5;color:var(--ink-2);max-width:48cqw}
+.credits{margin-top:5.2cqh;display:grid;grid-template-columns:auto 1fr;column-gap:1.6cqw;row-gap:1.1cqh;font-size:1.15cqw}
+.credits dt{color:var(--muted);letter-spacing:.04em}
+.credits dd{color:var(--ink)}
+.cover-dial{position:absolute;right:7cqw;top:50%;width:35cqw;height:35cqw;transform:translateY(-50%)}
+
+/* ---------- 02 필름 스트립 요약 ---------- */
+.strip{position:absolute;left:0;right:0;top:0;height:42cqh;background:var(--bar);padding:4.6cqh 1.2cqw}
+.strip::before,.strip::after{content:"";position:absolute;left:1.2cqw;right:1.2cqw;height:1.6cqh;background:repeating-linear-gradient(90deg,var(--hole) 0 1.1cqw,transparent 1.1cqw 2.3cqw);border-radius:2px}
+.strip::before{top:1.4cqh}
+.strip::after{bottom:1.4cqh}
+.frames{display:grid;grid-template-columns:repeat(5,1fr);gap:1cqw;height:100%} /* 열 수는 JS가 장면 수로 다시 정함 */
+.frame{background:var(--film);border:1px solid var(--line);padding:1.6cqh 1.1cqw;display:flex;flex-direction:column}
+.frame.key{border:2px solid var(--accent)}
+.fr-top{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:1.15cqw;color:var(--muted)}
+.fr-name{margin-top:1.6cqh;font-size:1.45cqw;font-weight:500;color:var(--ink)}
+.fr-num{margin-top:auto;font-family:var(--f-num);font-weight:400;font-size:3.2cqw;line-height:1;color:var(--ink);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fr-num small{font-family:var(--f-sans);font-size:1.3cqw;font-weight:400;margin-left:.3cqw;color:var(--ink-2)}
+.frame.key .fr-num{color:var(--accent)}
+.fr-cap{margin-top:1.2cqh;font-size:1.15cqw;line-height:1.4;color:var(--muted)}
+.runtime{position:absolute;left:0;right:0;top:49cqh}
+.rt-bar{display:flex;height:1.8cqh;gap:2px}
+.rt-bar span{background:var(--data-2)}
+.rt-bar span.key{background:var(--accent)}
+.rt-lab{position:relative;height:3cqh;margin-top:1cqh}
+.rt-lab span{position:absolute;top:0;font-family:var(--f-mono);font-size:1.15cqw;color:var(--muted);transform:translateX(-50%)}
+.rt-lab span:first-child{transform:none}
+.rt-lab span:last-child{transform:translateX(-100%)}
+.rt-title{position:absolute;right:0;top:-4.6cqh;font-size:1.15cqw;color:var(--muted)}
+
+/* ---------- 03 막대 + 사이드 수치 ---------- */
+.side{position:absolute;left:0;top:0;bottom:0;width:20cqw;display:flex;flex-direction:column;justify-content:center;gap:4cqh}
+.stat .cap{display:block}
+.stat b{display:block;margin-top:.6cqh;font-family:var(--f-num);font-weight:400;font-size:3.6cqw;line-height:1;color:var(--ink)}
+.stat b small{font-family:var(--f-sans);font-size:1.15cqw;margin-left:.3cqw;color:var(--ink-2);font-weight:400}
+.stat + .stat{border-top:1px solid var(--line);padding-top:3cqh}
+.chart-r{position:absolute;left:24cqw;right:0;top:0;bottom:0}
+.chart-r svg{width:100%;height:100%;overflow:visible}
+
+/* ---------- 05 장면 + 자막 ---------- */
+.scene{position:absolute;left:0;right:0;top:0;height:31cqh;background:var(--bar);border:1px solid var(--line);overflow:hidden}
+.scene-slug:empty{display:none}
+.scene-slug{position:absolute;left:2cqw;top:2.6cqh;font-family:var(--f-mono);font-size:1.1cqw;color:var(--muted);letter-spacing:.04em}
+.scene-horizon{position:absolute;left:0;right:0;top:17cqh;height:1px;background:var(--line)}
+.chain{position:absolute;left:12cqw;right:12cqw;top:8cqh;display:flex;align-items:center;gap:1.2cqw}
+.chain span{font-size:1.15cqw;color:var(--ink-2);white-space:nowrap}
+.chain i{flex:1;height:1px;background:var(--data)}
+.chain-one{position:absolute;left:12cqw;right:12cqw;top:12.4cqh;height:2px;background:var(--accent)}
+.chain-one span{position:absolute;left:50%;top:-1.3cqh;transform:translateX(-50%);background:var(--bar);padding:0 1cqw;font-size:1.15cqw;color:var(--accent);line-height:2.6cqh}
+.subtitle{position:absolute;left:0;right:0;bottom:4.2cqh;text-align:center}
+.subtitle q{quotes:"\201C" "\201D";font-size:2cqw;font-weight:500;color:var(--ink);letter-spacing:-.01em}
+.subtitle .who{display:block;margin-top:1.4cqh;font-size:1.15cqw;color:var(--muted)}
+.dots-row{position:absolute;left:0;right:0;top:37cqh;display:flex;align-items:center;gap:3cqw}
+.dots{display:flex;gap:.9cqw;flex:0 1 auto}
+/* 응답 수가 24를 넘으면 점 대신 비율 막대: 금색 폭 = yes / total × 100% */
+.ratio-bar{flex:0 0 54cqw;height:3cqh;display:flex;gap:3px}
+.ratio-bar span{display:block;height:100%}
+.ratio-bar .on{background:var(--accent)} .ratio-bar .off{background:var(--data-2);border:1px solid var(--data)}
+.dots i{display:block;width:2.1cqw;height:2.1cqw;border-radius:50%;background:var(--data-2);border:1px solid var(--data)}
+.dots i.on{background:var(--accent);border-color:var(--accent)}
+.dots-lab{font-size:1.15cqw;color:var(--ink-2);line-height:1.45}
+.dots-lab b{display:block;font-family:var(--f-num);font-weight:400;font-size:3.2cqw;line-height:1;color:var(--accent)}
+.dots-lab .note{display:block;margin-top:.6cqh;font-size:1.15cqw;color:var(--muted)}
+
+/* ---------- 06 누적 막대 + 원장 열 ---------- */
+.fund-head{position:absolute;left:0;right:0;top:2cqh;display:flex;align-items:baseline;justify-content:space-between}
+.fund-tot b{font-family:var(--f-num);font-weight:300;font-size:5.2cqw;line-height:1;color:var(--ink)}
+.fund-tot small{font-size:1.3cqw;margin-left:.5cqw;color:var(--ink-2)}
+.fund-tot .cap{display:block;margin-bottom:.8cqh}
+.fund-per{font-size:1.1cqw;color:var(--ink-2)}
+.fund-bar{position:absolute;left:0;right:0;top:18cqh;height:7.5cqh;display:flex;gap:3px}
+.fund-bar span{display:block;height:100%}
+.fund-bar .a{background:var(--accent)} .fund-bar .d{background:var(--data)} .fund-bar .d2{background:var(--data-2);border:1px solid var(--data)}
+.fund-cols{position:absolute;left:0;right:0;top:28cqh;display:grid;column-gap:3px}
+.fc{border-left:1px solid var(--line);padding:0 1.4cqw 0 1cqw}
+.fc-name{font-size:1.25cqw;color:var(--ink)}
+.fc-val{margin-top:1cqh;font-family:var(--f-num);font-size:3cqw;line-height:1;color:var(--ink)}
+.fc-val small{font-family:var(--f-sans);font-size:1.05cqw;margin-left:.3cqw;color:var(--ink-2)}
+.fc-note{margin-top:1.2cqh;font-size:1.15cqw;line-height:1.45;color:var(--muted)}
+.fc.key .fc-name,.fc.key .fc-val{color:var(--accent)}
+.fc.key{border-left-color:var(--accent)}
+.fund-foot{position:absolute;left:0;right:0;top:44cqh;padding-top:1.6cqh;border-top:1px solid var(--line);font-size:1.15cqw;color:var(--ink-2);line-height:1.6}
+.fund-foot .hr{color:var(--ink)}
+
+/* ---------- 07 분할 화면 ---------- */
+.split{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+.split::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.half{padding:0 4.4cqw;display:flex;flex-direction:column}
+.half.l{align-items:flex-end;text-align:right}
+.half-tag{font-family:var(--f-mono);font-size:1.1cqw;color:var(--muted);letter-spacing:.06em}
+.half-name{margin-top:.8cqh;font-size:1.35cqw;color:var(--ink)}
+.big{margin-top:3.4cqh;font-family:var(--f-num);font-weight:300;font-size:5.4cqw;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:.95;color:var(--ink)}
+.big small{font-family:var(--f-sans);font-weight:400;font-size:1.4cqw;margin-left:.4cqw;color:var(--ink-2)}
+.half.r .big{color:var(--accent)}
+.big-cap{margin-top:.8cqh;font-size:1.15cqw;color:var(--muted)}
+.hbar{margin-top:2.4cqh;height:2.2cqh;width:100%;display:flex}
+.half.l .hbar{justify-content:flex-end}
+.hbar span{display:block;height:100%;background:var(--data)}
+.half.r .hbar span{background:var(--accent)}
+.rows{margin-top:3.4cqh;width:100%}
+.rows div{display:flex;justify-content:space-between;padding:1.5cqh 0;border-top:1px solid var(--line);font-size:1.1cqw;color:var(--ink)}
+.rows div span:first-child{color:var(--muted);font-size:1.15cqw}
+.half-note{margin-top:2.4cqh;font-size:1.15cqw;line-height:1.45;color:var(--muted)}
+.ratio{position:absolute;left:50%;top:15cqh;transform:translateX(-50%);background:var(--pic);border:1.5px solid var(--accent);color:var(--accent);font-family:var(--f-num);font-size:1.6cqw;padding:.6cqh 1cqw;z-index:1;white-space:nowrap}
+
+/* ---------- 10 카운트다운 띠 + 엔드 크레딧 ---------- */
+.count-box{position:absolute;left:0;top:50%;width:29cqw;transform:translateY(-50%)}
+.cd-num{margin-top:1cqh;display:flex;align-items:baseline;gap:.6cqw}
+.cd-num b{font-family:var(--f-num);font-weight:300;font-size:12cqw;line-height:.9;color:var(--ink)}
+.cd-num small{font-size:1.6cqw;color:var(--ink-2)}
+.cd-strip{margin-top:4cqh;display:grid;gap:4px;height:8cqh}
+.cd-strip i{display:block;background:var(--data-2);border:1px solid var(--data)}
+.cd-strip i.key{background:var(--accent);border-color:var(--accent)}
+.cd-lab{margin-top:1cqh;display:grid;gap:4px}
+.cd-lab span{font-family:var(--f-mono);font-size:1.15cqw;color:var(--muted);text-align:center}
+.cd-lab span.key{color:var(--accent)}
+.cd-end{margin-top:2.6cqh;font-size:1.15cqw;color:var(--muted);line-height:1.45}
+.roll{position:absolute;left:35cqw;right:0;top:50%;transform:translateY(-50%)}
+.roll-title{margin-bottom:2cqh}
+.roll-row{display:grid;grid-template-columns:9cqw 1fr;column-gap:2.4cqw;padding:2.3cqh 0;align-items:baseline}
+.roll-row .d{font-family:var(--f-mono);font-size:1.25cqw;color:var(--muted);text-align:right}
+.roll-row .w{font-size:1.55cqw;color:var(--ink)}
+.roll-row.key .d,.roll-row.key .w{color:var(--accent)}
+.roll-axis{position:absolute;left:10.2cqw;top:5cqh;bottom:0;width:1px;background:var(--line)}
+
+/* ---------- 인쇄: 밝은 종이 팔레트 ---------- */
+@media print{
+  :root{
+    --bar:#E4E1D9; --pic:#F8F6F1; --film:#FFFFFF; --ink:#151616; --ink-2:#2F3030;
+    --muted:#55534E; --line:#C9C5BB; --data:#8A8781; --data-2:#DAD6CD;
+    --accent:#7A560F; --accent-soft:#F1E5C8; --hole:#F8F6F1;
+  }
+  html,body{overflow:visible;background:var(--pic)}
+  .slide{position:relative!important;opacity:1!important;visibility:visible!important;transform:none!important;width:100%;height:100cqh;break-after:page;transition:none}
+}
+</style>
+<style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
+  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
+</head>
+<body>
+<div class="sl-frame">
+
+<!-- ===================== 01 타이틀 카드 ===================== -->
+<!-- 위 바의 장면 번호(.sc), 장면 이름(.sct)은 JS가 data-sc와 DATA.scenes[].min으로 계산함. 손으로 쓰지 않음 -->
+<section class="slide active" data-role="cover" data-hd-skip>
+  <div class="bar top"><div class="lockup">AI ROASTING</div></div>
+  <div class="pic">
+    <div class="cover-l">
+      <div class="cover-kick">FOUNDER KEYNOTE</div>
+      <div class="cover-co">솔빛머티리얼즈</div>
+      <h1 class="cover-title"><span class="yr">2036</span> 비전</h1>
+      <p class="cover-sub">2036년 매출 1조 2,000억 원 중 60%를 통합 재생 공장에서 거둘 계획</p>
+      <dl class="credits">
+        <dt>발표</dt><dd>대표이사 겸 창업자</dd>
+        <dt>대상</dt><dd>경영진, 전략 파트너</dd>
+        <dt>일시</dt><dd>2026년 12월 5일, 본사 대강당</dd>
+      </dl>
+    </div>
+    <!-- 리더 다이얼(표지): JS drawDial()이 그림. 가운데 숫자 = 남은 햇수, 쐐기 = 첫 1년(36°) -->
+    <svg class="cover-dial" id="dial-cover" viewBox="0 0 560 560" aria-hidden="true"></svg>
+  </div>
+  <div class="bar bot"><div class="src">대외비 · 경영진 및 전략 파트너 한정 배포</div><div class="reel"><span class="reel-name">SOLBIT · VISION 2036</span></div></div>
+</section>
+
+<!-- ===================== 02 아젠다: 필름 스트립 ===================== -->
+<section class="slide wide" data-role="prologue">
+  <div class="bar top"><div class="slug"><span class="sc">AGENDA</span><span class="sct" id="pro-sct"></span></div></div>
+  <div class="pic">
+    <div class="hd">
+      <h2 class="hl" data-hd="title">아젠다</h2>
+      <p class="sub" data-hd="sub">여섯 장면의 핵심 숫자와 장면별 길이(분)</p>
+    </div>
+    <div class="stage" data-hd="body">
+      <div class="strip"><div class="frames" id="frames"></div></div>
+      <div class="runtime">
+        <div class="rt-title" id="rt-title"></div>
+        <div class="rt-bar" id="rt-bar"></div>
+        <div class="rt-lab" id="rt-lab"></div>
+      </div>
+    </div>
+  </div>
+  <div class="bar bot"><div class="src">출처: 솔빛머티리얼즈 전략기획실, 2026년 11월 경영계획</div><div class="reel"><span class="reel-name">SOLBIT · VISION 2036</span></div></div>
+</section>
+
+<!-- ===================== 03 지나온 10년: 세로 막대 ===================== -->
+<section class="slide wide" data-sc="1">
+  <div class="bar top"><div class="slug"><span class="sc"></span><span class="sct"></span></div></div>
+  <div class="pic">
+    <div class="hd">
+      <h2 class="hl" data-hd="title">창업 10년 만에 매출 2,600억 원에 도달함</h2>
+      <p class="sub" data-hd="sub">연도별 매출과 성장 지표(억 원, 2016~2026년)</p>
+    </div>
+    <div class="stage" data-hd="body">
+      <div class="side">
+        <div class="stat"><span class="cap">연평균 성장률, 2016~2026년</span><b>52<small>%</small></b></div>
+        <div class="stat"><span class="cap">전국 수거 거점</span><b>22<small>곳</small></b></div>
+        <div class="stat"><span class="cap">창업 첫해 매출</span><b>40<small>억 원</small></b></div>
+      </div>
+      <div class="chart-r"><svg id="c-rev" viewBox="0 0 1024 458" aria-label="연도별 매출 막대"></svg></div>
+    </div>
+  </div>
+  <div class="bar bot"><div class="src">출처: 솔빛머티리얼즈 연도별 감사보고서, 단위 억 원</div><div class="reel"><span class="reel-name">SOLBIT · VISION 2036</span></div></div>
+</section>
+
+<!-- ===================== 04 다가올 변화: 교차 라인 ===================== -->
+<section class="slide wide" data-sc="2">
+  <div class="bar top"><div class="slug"><span class="sc"></span><span class="sct"></span></div></div>
+  <div class="pic">
+    <div class="hd">
+      <h2 class="hl" data-hd="title">폐배터리 발생량이 처리 능력을 앞지르는 해는 2030년임</h2>
+      <p class="sub" data-hd="sub">폐배터리 발생량과 국내 처리 능력 전망(만 톤, 2026~2036년, 전망 모델 예측치)</p>
+    </div>
+    <div class="stage" data-hd="body"><svg class="full" id="c-waste" viewBox="0 0 1408 458" aria-label="폐배터리 발생량과 처리 능력"></svg></div>
+  </div>
+  <div class="bar bot"><div class="src">출처: 솔빛머티리얼즈 전략기획실 폐배터리 발생 전망 모델, 2026년 10월</div><div class="reel"><span class="reel-name">SOLBIT · VISION 2036</span></div></div>
+</section>
+
+<!-- ===================== 05 고객의 요구: 장면 + 자막 + 점 ===================== -->
+<section class="slide wide" data-sc="3">
+  <div class="bar top"><div class="slug"><span class="sc"></span><span class="sct"></span></div></div>
+  <div class="pic">
+    <div class="hd">
+      <h2 class="hl" data-hd="title">고객사 18곳 중 15곳이 회수부터 재공급까지 일괄 계약을 원함</h2>
+      <p class="sub" data-hd="sub">고객사 심층 인터뷰의 일괄 계약 선호 응답(곳, 2026년 8~9월)</p>
+    </div>
+    <div class="stage" data-hd="body">
+      <div class="scene">
+        <div class="scene-slug">INT. 완성차 A사 구매본부 회의실 · 낮</div>
+        <div class="chain"><span>회수</span><i></i><span>운송</span><i></i><span>전처리</span><i></i><span>습식 제련</span><i></i><span>원료 재공급</span></div>
+        <div class="chain-one"><span>계약 1건</span></div>
+        <div class="scene-horizon"></div>
+        <div class="subtitle"><q>회수에서 원료 재공급까지, 계약은 하나로.</q><span class="who">완성차 A사 구매 담당 임원, 2026년 9월 인터뷰</span></div>
+      </div>
+      <div class="dots-row"><div class="dots" id="dots"></div><div class="dots-lab"><b id="dots-n"></b>일괄 계약 선호 고객사<span class="note" id="dots-seg"></span><span class="note">선호 응답이며 계약으로 확보한 물량은 아님</span></div></div>
+    </div>
+  </div>
+  <div class="bar bot"><div class="src">출처: 솔빛머티리얼즈 고객 심층 인터뷰 18곳, 2026년 8~9월</div><div class="reel"><span class="reel-name">SOLBIT · VISION 2036</span></div></div>
+</section>
+
+<!-- ===================== 06 베팅: 리더 다이얼 + 원장 ===================== -->
+<section class="slide wide" data-sc="4">
+  <div class="bar top"><div class="slug"><span class="sc"></span><span class="sct"></span></div></div>
+  <div class="pic">
+    <div class="hd">
+      <h2 class="hl" data-hd="title">통합 재생 공장 3곳에 5,400억 원을 투자함</h2>
+      <p class="sub" data-hd="sub">통합 재생 공장 3곳의 투자 조달 구성(억 원, %)</p>
+    </div>
+    <div class="stage" data-hd="body">
+      <div class="fund-head">
+        <div class="fund-tot"><span class="cap">총 투자, 통합 재생 공장 3곳</span><b id="fund-tot"></b><small>억 원</small></div>
+        <div class="fund-per" id="fund-per"></div>
+      </div>
+      <!-- 누적 막대: 조각 폭 = 금액 / 합계 × 100% (flex-grow = 금액), 아래 열 폭도 같은 비율 -->
+      <div class="fund-bar" id="fund-bar"></div>
+      <div class="fund-cols" id="fund-cols"></div>
+      <div class="fund-foot" id="fund-foot"></div>
+    </div>
+  </div>
+  <div class="bar bot"><div class="src">출처: 솔빛머티리얼즈 이사회 승인 투자계획안, 2026년 11월</div><div class="reel"><span class="reel-name">SOLBIT · VISION 2036</span></div></div>
+</section>
+
+<!-- ===================== 07 분할 화면: 현재 vs 통합 공장 ===================== -->
+<section class="slide wide" data-sc="4">
+  <div class="bar top"><div class="slug"><span class="sc"></span><span class="sct"></span></div></div>
+  <div class="pic">
+    <div class="hd">
+      <h2 class="hl" data-hd="title">시범 라인에서 제련까지 맡으면 톤당 매출총이익이 6배 넘게 늘어남</h2>
+      <p class="sub" data-hd="sub">현재 방식과 통합 재생 공장의 투입 1톤당 수익 비교(만 원, %, 시범 라인 실측)</p>
+    </div>
+    <div class="stage" data-hd="body">
+      <div class="split">
+        <div class="half l">
+          <div class="half-tag">A · 현재</div>
+          <div class="half-name">전처리 후 블랙매스 판매</div>
+          <div class="big" id="u-now"></div>
+          <div class="big-cap">투입 폐배터리 1톤당 매출총이익</div>
+          <div class="hbar"><span id="b-now"></span></div>
+          <div class="rows">
+            <div><span>투입 1톤당 매출</span><span>600만 원</span></div>
+            <div><span>매출총이익률</span><span>12%</span></div>
+          </div>
+        </div>
+        <div class="half r">
+          <div class="half-tag">B · 통합 재생 공장</div>
+          <div class="half-name">습식 제련으로 원료까지 회수</div>
+          <div class="big" id="u-hub"></div>
+          <div class="big-cap">투입 폐배터리 1톤당 매출총이익</div>
+          <div class="hbar"><span id="b-hub"></span></div>
+          <div class="rows">
+            <div><span>투입 1톤당 매출</span><span>1,800만 원</span></div>
+            <div><span>매출총이익률</span><span>25%</span></div>
+          </div>
+          <p class="half-note">시범 라인 실측치임. 상업 공장 수치는 가동률과 원료 단가에 따라 달라짐</p>
+        </div>
+      </div>
+      <div class="ratio" id="u-ratio"></div>
+    </div>
+  </div>
+  <div class="bar bot"><div class="src">출처: 울산 시범 라인 2026년 4~9월 실측, A와 B 모두 투입 1톤 기준 매출총이익(영업이익 아님)</div><div class="reel"><span class="reel-name">SOLBIT · VISION 2036</span></div></div>
+</section>
+
+<!-- ===================== 08 편집 타임라인 로드맵 ===================== -->
+<section class="slide wide" data-sc="5">
+  <div class="bar top"><div class="slug"><span class="sc"></span><span class="sct"></span></div></div>
+  <div class="pic">
+    <div class="hd">
+      <h2 class="hl" data-hd="title">공장 3곳을 2년 간격으로 지어 2033년 처리 능력 4.5만 톤을 확보함</h2>
+      <p class="sub" data-hd="sub">공장별 건설과 가동 일정, 누적 처리 능력(만 톤, 2027~2036년)</p>
+    </div>
+    <div class="stage" data-hd="body"><svg class="full" id="c-time" viewBox="0 0 1408 513" aria-label="실행 타임라인"></svg></div>
+  </div>
+  <div class="bar bot"><div class="src">출처: 솔빛머티리얼즈 공장 건설 기본계획, 2026년 11월</div><div class="reel"><span class="reel-name">SOLBIT · VISION 2036</span></div></div>
+</section>
+
+<!-- ===================== 09 누적 영역: 2036 매출 ===================== -->
+<section class="slide wide" data-sc="5">
+  <div class="bar top"><div class="slug"><span class="sc"></span><span class="sct"></span></div></div>
+  <div class="pic">
+    <div class="hd">
+      <h2 class="hl" data-hd="title">2036년 목표 매출 1조 2,000억 원의 60%는 공장 매출임</h2>
+      <p class="sub" data-hd="sub">2026년 대비 2036년 매출 증감 요인(억 원)</p>
+    </div>
+    <div class="stage" data-hd="body"><svg class="full" id="c-plan" viewBox="0 0 1408 513" aria-label="2026년에서 2036년까지 매출 증감 브리지"></svg></div>
+  </div>
+  <div class="bar bot"><div class="src">출처: 솔빛머티리얼즈 10개년 재무계획(기준안), 2026년 11월</div><div class="reel"><span class="reel-name">SOLBIT · VISION 2036</span></div></div>
+</section>
+
+<!-- ===================== 10 엔드 크레딧: 요청과 다음 단계 ===================== -->
+<section class="slide wide" data-sc="6">
+  <div class="bar top"><div class="slug"><span class="sc"></span><span class="sct"></span></div></div>
+  <div class="pic">
+    <div class="hd">
+      <h2 class="hl" data-hd="title">2027년 3월까지 공동투자 1,600억 원 확정을 요청함</h2>
+      <p class="sub" data-hd="sub">착공까지 남은 기간과 다음 단계 일정(2026년 12월~2027년 6월)</p>
+    </div>
+    <div class="stage" data-hd="body">
+      <!-- 카운트다운 띠: 칸 수 = 첫 단계 달부터 착공 달까지의 개월 수(DATA.roll 첫 행과 마지막 행에서 계산), 텅스텐 칸 = 요청 기한 달 -->
+      <div class="count-box">
+        <div class="caps">COUNTDOWN · 착공까지</div>
+        <div class="cd-num"><b id="cd-left"></b><small>개월</small></div>
+        <div class="cd-strip" id="cd-strip"></div>
+        <div class="cd-lab" id="cd-lab"></div>
+        <div class="cd-end" id="cd-end"></div>
+      </div>
+      <div class="roll">
+        <div class="caps roll-title">NEXT SCENES · 다음 단계</div>
+        <div class="roll-axis"></div>
+        <div id="roll"></div>
+      </div>
+    </div>
+  </div>
+  <div class="bar bot"><div class="src">문의: 솔빛머티리얼즈 전략기획실 · 파트너 실사 자료실 2026년 12월 개방</div><div class="reel"><span class="reel-name">SOLBIT · VISION 2036</span></div></div>
+</section>
+
+</div>
+<script>
+/* =========================================================
+   DATA: 차트 숫자는 모두 여기서 고친다. 슬라이드 사이 숫자 일치 확인 필수.
+   ========================================================= */
+/* 지원 범위: scenes 3~6개(장면 번호, 02 프레임 열 수, 발표 시간 눈금이 모두 자동. 7개 이상이면 이웃 장면을 묶어 6개로 줄임),
+   한 장면은 1~2장. 3장 이상 이어지면 장면을 둘로 나눔(이 샘플의 베팅과 로드맵),
+   revenue 4~8개, waste 4~8개 시점, funding 2~4개, timeline 트랙 2~4개·기간 5~12년, plan 시점 2개 이상(브리지는 첫 해와 끝 해),
+   roll 3~6행(첫 행 = 지금, 마지막 행 = 착공. 카운트다운 칸 3~12개) */
+/* scenes[].cap(프레임 아래 한 줄)은 선택. 비우면 숫자만 보임(기본).
+   장면별 분 계획이 없으면 min을 비우는 것이 기본 경로임.
+   scenes[].min을 하나라도 비우면 프레임의 분 표시, 02 발표 시간 띠를 모두 숨김(장면 번호는 유지) */
+const DATA = {
+  scenes: [ // 02 필름 스트립 + 발표 시간 띠 + 모든 장의 SC 번호 (min = 장면 길이, 분)
+    { name:'지나온 10년', num:'2,600', unit:'억 원', min:6 },
+    { name:'다가올 변화', num:'11.5', unit:'만 톤', min:8 },
+    { name:'고객의 요구', num:'83', unit:'%', min:6 },
+    { name:'우리의 베팅', num:'5,400', unit:'억 원', min:8, key:true },
+    { name:'로드맵', num:'4.5', unit:'만 톤', min:8 },
+    { name:'요청', num:'1,600', unit:'억 원', min:6 }
+  ],
+  revenue: { years:[2016,2018,2020,2022,2024,2026], v:[40,180,520,1100,1900,2600] },          // 억 원
+  waste: { years:[2026,2028,2030,2032,2034,2036], gen:[1.8,3.4,7.2,11.6,16.8,21.0], cap:[4.0,5.5,7.0,8.0,8.8,9.5], own:4.5 }, // 만 톤. cap = 국내 전체 처리 능력(솔빛 공장 own 포함)
+  interview: { total:18, yes:15, seg:[ { k:'완성차', yes:8, total:9 }, { k:'셀 제조사', yes:7, total:9 } ] }, // seg 합계 = total, yes와 같아야 함 // total 6~24는 점, 25 이상이면 비율 막대로 자동 전환
+  funding: [ // 억 원, 합계 5,400
+    { k:'자체 현금', v:2600, cls:'d', note:'2027~2032년 기존 사업 영업현금흐름 예상분 재투자' },
+    { k:'파트너 공동투자', v:1600, cls:'a', note:'완성차·셀 제조사 전략 투자, 원료 우선 공급권 연계', key:true },
+    { k:'차입', v:1200, cls:'d2', note:'정책금융 시설자금, 공장 담보' }
+  ],
+  cashFlow: { period:'2027~2032년', total:3000, undrawn:600 }, // 억 원. 자체 현금 비중과 여유 재원을 JS가 계산(재무계획 기준안)
+  unit: { now:72, hub:450 },   // 투입 폐배터리 1톤당 매출총이익, 만 원 (600×12%, 1,800×25%)
+  timeline: { start:2027, end:2037, now:'지금 2026.12', tracks:[ // 공장 1곳 = 트랙 1개. 클립 = [시작, 끝, 제목, 보조, 목표 여부]
+    { id:'P1', name:'울산 1호', clips:[[2027.5,2029.25,'건설','2027.06 착공'],[2029.25,2037,'가동, 누적 1.5만 톤','2029년 가동']] },
+    { id:'P2', name:'새만금 2호', clips:[[2029.25,2031.25,'건설','2029 착공'],[2031.25,2037,'가동, 누적 3.0만 톤','2031년 가동']] },
+    { id:'P3', name:'포항 3호', clips:[[2031.25,2033.25,'건설','2031 착공'],[2033.25,2037,'가동, 누적 4.5만 톤','2036년 가동률 89%',true]] }
+  ], note:'장기 공급 계약 목표: 2027년 3곳, 2030년 누적 6곳, 2034년 누적 10곳(완성차·셀 제조사)' },
+  plan: { years:[2026,2028,2030,2032,2034,2036], base:[2600,3300,3400,3600,4000,4800], plant:[0,0,1200,3300,5400,7200] }, // 억 원
+  plantMath: { tons:4.0, perTon:1800, util:89, sens:20 }, // 2036년 공장 처리량(만 톤) × 톤당 매출(만 원) = 7,200억 원. sens = 톤당 가격 민감도 ±%
+  plantAssume: ['원료는 장기 공급 계약 고객사의 회수분임', '2034년까지 누적 10곳 계약을 전제로 함', '기존 블랙매스 매출과 겹쳐 세지 않음'],
+  roll: [
+    ['2026.12','파트너 실사 자료실 개방'],
+    ['2027.01','완성차·셀 제조사 3곳과 장기 공급 조건 협의'],
+    ['2027.03','공동투자 1,600억 원 확정', true],
+    ['2027.04','울산 1호 공장 시공사 선정'],
+    ['2027.06','울산 1호 공장 착공']
+  ]
+};
+
+const fmt = n => n.toLocaleString('ko-KR');
+const rad = d => (d - 90) * Math.PI / 180;
+const pt = (cx, cy, r, d) => [cx + r * Math.cos(rad(d)), cy + r * Math.sin(rad(d))];
+function arc(cx, cy, r0, r1, a0, a1) { // 도넛 조각 (a는 12시 기준 시계 방향 각도)
+  const big = (a1 - a0) > 180 ? 1 : 0;
+  const [x0, y0] = pt(cx, cy, r1, a0), [x1, y1] = pt(cx, cy, r1, a1);
+  const [x2, y2] = pt(cx, cy, r0, a1), [x3, y3] = pt(cx, cy, r0, a0);
+  return `M${x0} ${y0}A${r1} ${r1} 0 ${big} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${big} 0 ${x3} ${y3}Z`;
+}
+function wedge(cx, cy, r, a0, a1) {
+  if (a1 - a0 >= 359.9) return `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+  const [x0, y0] = pt(cx, cy, r, a0), [x1, y1] = pt(cx, cy, r, a1);
+  return `M${cx} ${cy}L${x0} ${y0}A${r} ${r} 0 ${(a1 - a0) > 180 ? 1 : 0} 1 ${x1} ${y1}Z`;
+}
+/* 시그니처: 리더 다이얼 골격 (바깥 눈금 링 + 십자선 + 겹원) */
+function dialFrame(cx, cy, r, ticks) {
+  let s = `<circle cx="${cx}" cy="${cy}" r="${r}" class="nofill s-line" stroke-width="1.5"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${r * 0.62}" class="nofill s-line" stroke-width="1"/>`;
+  s += `<line x1="${cx - r - 14}" y1="${cy}" x2="${cx + r + 14}" y2="${cy}" class="s-line" stroke-width="1"/>`;
+  s += `<line x1="${cx}" y1="${cy - r - 14}" x2="${cx}" y2="${cy + r + 14}" class="s-line" stroke-width="1"/>`;
+  for (let i = 0; i < ticks; i++) {
+    const long = i % (ticks / 12) === 0;
+    const [x0, y0] = pt(cx, cy, r + 4, i * 360 / ticks), [x1, y1] = pt(cx, cy, r + (long ? 16 : 9), i * 360 / ticks);
+    s += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" class="${long ? 's-mut' : 's-line'}" stroke-width="${long ? 2 : 1.2}"/>`;
+  }
+  return s;
+}
+
+/* 01 표지 다이얼: 10 = 2036년까지 남은 햇수, 쐐기 = 10년 중 첫 1년 */
+(function () {
+  const cx = 280, cy = 280, r = 250;
+  let s = dialFrame(cx, cy, r, 120);
+  s += `<path d="${arc(cx, cy, r * 0.62, r - 2, 0, 36)}" class="f-soft"/>`;
+  const [ix, iy] = pt(cx, cy, r * 0.62, 36), [hx, hy] = pt(cx, cy, r, 36);
+  s += `<line x1="${ix}" y1="${iy}" x2="${hx}" y2="${hy}" class="s-acc" stroke-width="3"/>`;
+  s += `<circle cx="${hx}" cy="${hy}" r="7" class="f-acc"/>`;
+  s += `<text x="${cx}" y="${cy + 70}" text-anchor="middle" class="t-ink t-num" font-size="210" font-weight="300">10</text>`;
+  s += `<text x="${cx}" y="${cy + 118}" text-anchor="middle" class="t-mut t-mono" font-size="19" letter-spacing="2">YEARS · 2027 ~ 2036</text>`;
+  document.getElementById('dial-cover').innerHTML = s;
+})();
+
+/* 02 필름 스트립 + 발표 시간 막대: 프레임 열 수 = 장면 수, 막대 조각 폭 = 장면 분 / 전체 분 × 100%, 눈금 = 누적 분 */
+(function () {
+  const sc = DATA.scenes, n = sc.length, pad = x => String(x).padStart(2, '0'), hasMin = sc.every(f => typeof f.min === 'number');
+  const fr = document.getElementById('frames');
+  fr.style.gridTemplateColumns = `repeat(${n},1fr)`;
+  fr.innerHTML = sc.map((f, i) =>
+    `<div class="frame${f.key ? ' key' : ''}"><div class="fr-top"><span>SC.${pad(i + 1)}</span><span>${hasMin ? f.min + '분' : ''}</span></div>
+     <div class="fr-name">${f.name}</div><div class="fr-num">${f.num}<small>${f.unit}</small></div>${f.cap ? `<div class="fr-cap">${f.cap}</div>` : ''}</div>`).join('');
+  document.getElementById('pro-sct').textContent = `${({ 3:'세', 4:'네', 5:'다섯', 6:'여섯' })[n] || n + '개'} 장면`;
+  if (!hasMin) { document.querySelector('.runtime').style.display = 'none'; return; }
+  const total = sc.reduce((a, f) => a + f.min, 0);
+  document.getElementById('rt-title').textContent = `발표 시간 ${total}분, 장면 길이에 비례`;
+  document.getElementById('rt-bar').innerHTML = sc.map(f => `<span class="${f.key ? 'key' : ''}" style="flex:${f.min}"></span>`).join('');
+  let acc = 0, labs = [];
+  sc.forEach(f => { labs.push(acc); acc += f.min; }); labs.push(acc);
+  document.getElementById('rt-lab').innerHTML = labs.map(m => `<span style="left:${m / total * 100}%">${m}분</span>`).join('');
+})();
+
+/* 03 연도별 매출 막대: y = 400 − v × k, k = 338 / 최댓값 (2,600억 원 → 높이 338), 칸 폭 = 1024 / 막대 수 */
+(function () {
+  const d = DATA.revenue, W = 1024, base = 400, k = 338 / Math.max(...d.v), slot = W / d.v.length, bw = Math.min(96, slot * 0.6);
+  let s = `<line x1="0" y1="${base}" x2="${W}" y2="${base}" class="s-data" stroke-width="1.5"/>`;
+  s += `<text x="0" y="20" class="t-mut" font-size="16">단위: 억 원</text>`;
+  d.v.forEach((v, i) => {
+    const last = i === d.v.length - 1, x = slot * i + (slot - bw) / 2, h = v * k;
+    s += `<rect x="${x}" y="${base - h}" width="${bw}" height="${h}" class="${last ? 'f-acc' : 'f-data'}"/>`;
+    s += `<text x="${x + bw / 2}" y="${base - h - 14}" text-anchor="middle" class="${last ? 't-acc' : 't-ink'} t-num" font-size="${last ? 34 : 24}" font-weight="500">${fmt(v)}</text>`;
+    s += `<text x="${x + bw / 2}" y="${base + 34}" text-anchor="middle" class="t-mut t-mono" font-size="19">${d.years[i]}</text>`;
+  });
+  document.getElementById('c-rev').innerHTML = s;
+})();
+
+/* 04 폐배터리 발생량 vs 처리 능력: x = 70 + 1050 × i / (n − 1), y = 400 − v × k,
+   k = 360 / 축 최댓값, 축 최댓값 = 최댓값을 5 단위로 올림 (21 → 25, k = 14.4) */
+(function () {
+  const d = DATA.waste, X0 = 70, X1 = 1120, base = 400, n = d.gen.length;
+  const vmax = Math.ceil(Math.max(...d.gen, ...d.cap) / 5) * 5, k = 360 / vmax, step = vmax > 20 ? 10 : 5;
+  const X = i => X0 + (X1 - X0) * i / (n - 1), Y = v => base - v * k;
+  let s = `<text x="0" y="20" class="t-mut" font-size="16">단위: 만 톤</text>`;
+  Array.from({ length: Math.floor(vmax / step) + 1 }, (_, j) => j * step).forEach(v => {
+    s += `<line x1="${X0}" y1="${Y(v)}" x2="${X1}" y2="${Y(v)}" class="${v ? 's-line' : 's-data'}" stroke-width="${v ? 1 : 1.5}"/>`;
+    s += `<text x="${X0 - 14}" y="${Y(v) + 6}" text-anchor="end" class="t-mut t-mono" font-size="19">${v}</text>`;
+  });
+  // 교차점 (선형 보간)
+  let ci = 0; while (ci < n - 1 && !(d.gen[ci] <= d.cap[ci] && d.gen[ci + 1] > d.cap[ci + 1])) ci++;
+  const g0 = d.gen[ci] - d.cap[ci], g1 = d.gen[ci + 1] - d.cap[ci + 1], t = -g0 / (g1 - g0);
+  const cx = X(ci) + (X(ci + 1) - X(ci)) * t, cy = Y(d.cap[ci] + (d.cap[ci + 1] - d.cap[ci]) * t);
+  // 부족분 면
+  let poly = `${cx},${cy} `;
+  for (let i = ci + 1; i < n; i++) poly += `${X(i)},${Y(d.gen[i])} `;
+  for (let i = n - 1; i > ci; i--) poly += `${X(i)},${Y(d.cap[i])} `;
+  s += `<polygon points="${poly}" class="f-soft"/>`;
+  const line = arr => arr.map((v, i) => `${X(i)},${Y(v)}`).join(' ');
+  s += `<polyline points="${line(d.cap)}" class="nofill s-data" stroke-width="3"/>`;
+  s += `<polyline points="${line(d.gen)}" class="nofill s-ink" stroke-width="3"/>`;
+  d.years.forEach((y, i) => s += `<text x="${X(i)}" y="${base + 34}" text-anchor="middle" class="t-mut t-mono" font-size="19">${y}</text>`);
+  // 교차 표시
+  s += `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${base}" class="s-mut" stroke-width="1" stroke-dasharray="4 5"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="8" class="f-ink s-pic" stroke-width="3"/>`;
+  s += `<text x="${cx - 16}" y="${cy - 22}" text-anchor="end" class="t-ink" font-size="18" font-weight="600">${Math.round(d.years[ci] + (d.years[ci + 1] - d.years[ci]) * t)}년 역전</text>`;
+  // 끝값과 부족분 브래킷
+  const yg = Y(d.gen[n - 1]), yc = Y(d.cap[n - 1]);
+  s += `<circle cx="${X1}" cy="${yg}" r="7" class="f-ink"/><circle cx="${X1}" cy="${yc}" r="7" class="f-data"/>`;
+  s += `<text x="${X1 + 26}" y="${yg + 7}" class="t-ink" font-size="19">발생량 <tspan class="t-num" font-size="26" font-weight="500">${d.gen[n - 1]}</tspan>만 톤</text>`;
+  s += `<text x="${X1 + 26}" y="${yc + 7}" class="t-mut" font-size="19">처리 능력 <tspan class="t-num" font-size="26" font-weight="500">${d.cap[n - 1]}</tspan>만 톤</text>`;
+  if (d.own) s += `<text x="${X1 + 26}" y="${yc + 36}" class="t-mut" font-size="19">솔빛 ${d.own}만 톤 포함</text>`;
+  s += `<line x1="${X1 + 12}" y1="${yg + 14}" x2="${X1 + 12}" y2="${yc - 14}" class="s-acc" stroke-width="3"/>`;
+  const gap = Math.round((d.gen[n - 1] - d.cap[n - 1]) * 10) / 10;
+  s += `<text x="${X1 + 26}" y="${(yg + yc) / 2 - 4}" class="t-acc" font-size="19">부족분</text>`;
+  s += `<text x="${X1 + 26}" y="${(yg + yc) / 2 + 40}" class="t-acc t-num" font-size="50" font-weight="500">${gap}<tspan font-size="20" class="t-acc" style="font-family:var(--f-sans)"> 만 톤</tspan></text>`;
+  document.getElementById('c-waste').innerHTML = s;
+})();
+
+/* 05 인터뷰 점 */
+(function () {
+  const iv = DATA.interview, el = document.getElementById('dots');
+  document.getElementById('dots-n').textContent = `${iv.yes} / ${iv.total}`;
+  document.getElementById('dots-seg').textContent = (iv.seg || []).map(g => `${g.k} ${g.total}곳 중 ${g.yes}곳`).join(', ');
+  if (iv.total <= 24) el.innerHTML = Array.from({ length: iv.total }, (_, i) => `<i class="${i < iv.yes ? 'on' : ''}"></i>`).join('');
+  else { el.className = 'ratio-bar'; el.innerHTML = `<span class="on" style="flex:${iv.yes}"></span><span class="off" style="flex:${iv.total - iv.yes}"></span>`; } // 폭 = 응답 수 비율
+})();
+
+/* 06 조달 누적 막대 + 원장 열: 조각 폭과 열 폭 = 금액 / 합계 × 100% */
+(function () {
+  const F = DATA.funding, tot = F.reduce((a, f) => a + f.v, 0);
+  document.getElementById('fund-tot').textContent = fmt(tot);
+  document.getElementById('fund-per').textContent = `공장 1곳당 ${fmt(Math.round(tot / 3))}억 원`;
+  document.getElementById('fund-bar').innerHTML = F.map(f => `<span class="${f.cls}" style="flex:${f.v} 1 0"></span>`).join('');
+  const cols = document.getElementById('fund-cols');
+  cols.style.gridTemplateColumns = F.map(f => `${f.v}fr`).join(' ');
+  cols.innerHTML = F.map(f =>
+    `<div class="fc${f.key ? ' key' : ''}"><div class="fc-name">${f.k} · ${Math.round(f.v / tot * 100)}%</div>
+     <div class="fc-val">${fmt(f.v)}<small>억 원</small></div><div class="fc-note">${f.note}</div></div>`).join('');
+  const cf = DATA.cashFlow, own = (F.find(f => f.k === '자체 현금') || F[0]).v;
+  document.getElementById('fund-foot').innerHTML =
+    `자체 현금 근거: ${cf.period} 기존 사업 영업현금흐름 누적 예상 ${fmt(cf.total)}억 원의 ${Math.round(own / cf.total * 100)}%를 배정함<br>` +
+    `<span class="hr">여유 재원: 남는 ${fmt(cf.total - own)}억 원과 미사용 차입 한도 ${fmt(cf.undrawn)}억 원으로 유지 투자, 세금, 배당을 충당함</span>`;
+})();
+
+/* 07 분할 화면: 막대 폭 = 값 / 큰 값 × 100% */
+(function () {
+  const u = DATA.unit;
+  document.getElementById('u-now').innerHTML = `${u.now}<small>만 원</small>`;
+  document.getElementById('u-hub').innerHTML = `${u.hub}<small>만 원</small>`;
+  document.getElementById('b-now').style.width = (u.now / u.hub * 100) + '%';
+  document.getElementById('b-hub').style.width = '100%';
+  document.getElementById('u-ratio').textContent = `× ${(u.hub / u.now).toFixed(2)}`;
+})();
+
+/* 08 편집 타임라인: x = 220 + (연도 − 시작) × 1188 / (끝 − 시작), 트랙 y = 70 + i × 트랙 간격,
+   트랙 간격 = 340 / 트랙 수, 클립 높이 = 간격 − 20 (viewBox 1408 x 513). 트랙에 넣지 않은 보조 일정은 timeline.note 한 줄로 아래에 적음 */
+(function () {
+  const T = DATA.timeline, X0 = 220, X1 = 1408, py = (X1 - X0) / (T.end - T.start), X = y => X0 + (y - T.start) * py;
+  let s = '';
+  for (let y = T.start; y < T.end; y++) {
+    s += `<line x1="${X(y)}" y1="14" x2="${X(y)}" y2="48" class="s-mut" stroke-width="1.5"/>`;
+    s += `<text x="${X(y) + 8}" y="34" class="t-ink2 t-mono" font-size="20">${y}</text>`;
+    for (let q = 1; q < 4; q++) s += `<line x1="${X(y + q / 4)}" y1="40" x2="${X(y + q / 4)}" y2="48" class="s-data" stroke-width="1"/>`;
+  }
+  s += `<line x1="${X0}" y1="48" x2="${X1}" y2="48" class="s-data" stroke-width="1"/>`;
+  T.tracks.forEach((tr, i) => {
+    const gap = 340 / T.tracks.length, y = 70 + i * gap, h = gap - 20;
+    s += `<rect x="0" y="${y}" width="200" height="${h}" class="f-film"/>`;
+    s += `<text x="18" y="${y + h / 2 - 8}" class="t-mut t-mono" font-size="17">${tr.id}</text>`;
+    s += `<text x="18" y="${y + h / 2 + 24}" class="t-ink" font-size="24" font-weight="500">${tr.name}</text>`;
+    tr.clips.forEach(c => {
+      const x = X(c[0]) + 3, w = X(c[1]) - X(c[0]) - 6, goal = c[4];
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="f-film ${goal ? 's-acc' : 's-line'}" stroke-width="${goal ? 2.5 : 1}"/>`;
+      s += `<text x="${x + 22}" y="${y + h / 2 - 6}" class="${goal ? 't-acc' : 't-ink'}" font-size="25" font-weight="600">${c[2]}</text>`;
+      s += `<text x="${x + 22}" y="${y + h / 2 + 26}" class="t-mut" font-size="20">${c[3]}</text>`;
+    });
+  });
+  s += `<line x1="${X0}" y1="44" x2="${X0}" y2="414" class="s-ink" stroke-width="2"/>`;
+  s += `<path d="M${X0 - 8} 44L${X0 + 8} 44L${X0} 56Z" class="f-ink"/>`;
+  s += `<text x="${X0 - 10}" y="440" text-anchor="end" class="t-ink" font-size="19">${T.now}</text>`;
+  if (T.note) s += `<line x1="0" y1="462" x2="1408" y2="462" class="s-line" stroke-width="1"/><text x="0" y="498" class="t-ink2" font-size="20">${T.note}</text>`;
+  document.getElementById('c-time').innerHTML = s;
+})();
+
+/* 09 매출 브리지(첫 해 → 끝 해): y = 440 − v × k, k = 380 / 끝 해 합계 (1조 2,000억 원 → 높이 380),
+   칸 폭 = 940 / 4, 떠 있는 막대는 앞 막대 꼭대기에서 시작 */
+(function () {
+  const d = DATA.plan, L = d.years.length - 1, base = 440, W = 940, slot = W / 4, bw = 132;
+  const start = d.base[0] + d.plant[0], dBase = d.base[L] - d.base[0], dPlant = d.plant[L] - d.plant[0], end = d.base[L] + d.plant[L];
+  const k = 380 / Math.max(end, start), Y = v => base - v * k, share = Math.round(d.plant[L] / end * 100);
+  const bars = [
+    { lab:`${d.years[0]}년 매출`, cap:'기준점', from:0, to:start, cls:'f-data', t:'t-ink' },
+    { lab:'기존 사업 성장', cap:`연 ${((Math.pow(d.base[L] / d.base[0], 1 / (d.years[L] - d.years[0])) - 1) * 100).toFixed(1)}% 성장 전망`, from:start, to:start + dBase, cls:'f-data2 s-data', t:'t-ink', plus:true },
+    { lab:'통합 재생 공장', cap:`증가분의 ${Math.round(dPlant / (dBase + dPlant) * 100)}%`, from:start + dBase, to:end, cls:'f-acc', t:'t-acc', plus:true }
+  ];
+  let s = `<text x="0" y="20" class="t-mut" font-size="16">단위: 억 원</text>`;
+  s += `<line x1="0" y1="${base}" x2="${W}" y2="${base}" class="s-data" stroke-width="1.5"/>`;
+  bars.forEach((b, i) => {
+    const x = slot * i + (slot - bw) / 2, v = b.to - b.from;
+    s += `<rect x="${x}" y="${Y(b.to)}" width="${bw}" height="${v * k}" class="${b.cls}" stroke-width="1"/>`;
+    s += `<text x="${x + bw / 2}" y="${Y(b.to) - 14}" text-anchor="middle" class="${b.t} t-num" font-size="28" font-weight="500">${b.plus ? '+' : ''}${fmt(v)}</text>`;
+    s += `<line x1="${x + bw}" y1="${Y(b.to)}" x2="${x + slot + bw}" y2="${Y(b.to)}" class="s-mut" stroke-width="1" stroke-dasharray="4 5"/>`;
+    s += `<text x="${x + bw / 2}" y="${base + 30}" text-anchor="middle" class="t-ink" font-size="18">${b.lab}</text>`;
+    s += `<text x="${x + bw / 2}" y="${base + 56}" text-anchor="middle" class="${b.t === 't-acc' ? 't-acc' : 't-mut'}" font-size="19">${b.cap}</text>`;
+  });
+  // 끝 해 합계 막대: 아래 기존 사업, 위 공장 매출
+  const x = slot * 3 + (slot - bw) / 2;
+  s += `<rect x="${x}" y="${Y(d.base[L])}" width="${bw}" height="${d.base[L] * k}" class="f-data"/>`;
+  s += `<rect x="${x}" y="${Y(end)}" width="${bw}" height="${d.plant[L] * k}" class="f-soft s-acc" stroke-width="2"/>`;
+  s += `<text x="${x + bw / 2}" y="${Y(end) - 14}" text-anchor="middle" class="t-ink t-num" font-size="30" font-weight="500">${fmt(end)}</text>`;
+  s += `<text x="${x + bw / 2}" y="${Y(end) + d.plant[L] * k / 2 + 10}" text-anchor="middle" class="t-acc t-num" font-size="28" font-weight="500">${share}%</text>`;
+  s += `<text x="${x + bw / 2}" y="${Y(d.base[L]) + d.base[L] * k / 2 + 10}" text-anchor="middle" class="t-ink t-num" font-size="26" font-weight="500">${100 - share}%</text>`;
+  s += `<text x="${x + bw / 2}" y="${base + 30}" text-anchor="middle" class="t-ink" font-size="18">${d.years[L]}년 목표</text>`;
+  s += `<text x="${x + bw / 2}" y="${base + 56}" text-anchor="middle" class="t-mut" font-size="19">위 공장, 아래 기존</text>`;
+  // 오른쪽 산식과 가정
+  const m = DATA.plantMath, R = 1010;
+  s += `<line x1="${R - 30}" y1="60" x2="${R - 30}" y2="${base}" class="s-line" stroke-width="1"/>`;
+  // 민감도: 공장 매출 = 처리량 × 톤당 가격 × (1 ± sens%), 총매출 = 기존 사업 + 공장 매출
+  const pm = m.tons * m.perTon, lo = Math.round(pm * (1 - m.sens / 100)), hi = Math.round(pm * (1 + m.sens / 100));
+  const jo = v => v >= 10000 ? `${Math.floor(v / 10000)}조${v % 10000 ? ' ' + fmt(v % 10000) + '억' : ''}` : `${fmt(v)}억`; // 10560 → 1조 560억
+  s += `<text x="${R}" y="70" class="t-mut" font-size="19" letter-spacing="1">공장 매출 산식, ${d.years[L]}년</text>`;
+  s += `<text x="${R}" y="114" class="t-ink" font-size="22"><tspan class="t-num" font-size="32" font-weight="500">${m.tons.toFixed(1)}</tspan>만 톤 × 톤당 <tspan class="t-num" font-size="32" font-weight="500">${fmt(m.perTon)}</tspan>만 원</text>`;
+  s += `<text x="${R}" y="152" class="t-acc" font-size="22">= ${fmt(pm)}억 원, 가동률 ${m.util}%</text>`;
+  s += `<text x="${R}" y="212" class="t-mut" font-size="19" letter-spacing="1">톤당 가격 ±${m.sens}% 민감도</text>`;
+  s += `<text x="${R}" y="248" class="t-ink2" font-size="19">공장 매출 ${fmt(lo)}~${fmt(hi)}억 원</text>`;
+  s += `<text x="${R}" y="280" class="t-ink2" font-size="19">총매출 ${jo(d.base[L] + lo)}~${jo(d.base[L] + hi)} 원</text>`;
+  s += `<text x="${R}" y="340" class="t-mut" font-size="19" letter-spacing="1">원료 가정</text>`;
+  DATA.plantAssume.forEach((t, i) =>
+    s += `<text x="${R}" y="${376 + i * 32}" class="t-ink2" font-size="19">${t}</text>`);
+  document.getElementById('c-plan').innerHTML = s;
+})();
+
+/* 10 카운트다운 띠 + 엔드 크레딧: 칸 수 = 첫 행 달부터 마지막 행(착공) 달까지 개월 수, 텅스텐 칸 = 요청(key) 행의 달 */
+(function () {
+  const R = DATA.roll, ym = t => { const [y, m] = t.split('.').map(Number); return y * 12 + (m - 1); };
+  const t0 = ym(R[0][0]), t1 = ym(R[R.length - 1][0]), n = t1 - t0, keyRow = R.find(r => r[2]);
+  const keyM = keyRow ? ym(keyRow[0]) : -1;
+  document.getElementById('cd-left').textContent = n;
+  const cols = `repeat(${n},1fr)`;
+  const strip = document.getElementById('cd-strip'), lab = document.getElementById('cd-lab');
+  strip.style.gridTemplateColumns = cols; lab.style.gridTemplateColumns = cols;
+  strip.innerHTML = Array.from({ length: n }, (_, i) => `<i class="${t0 + i === keyM ? 'key' : ''}"></i>`).join('');
+  lab.innerHTML = Array.from({ length: n }, (_, i) => `<span class="${t0 + i === keyM ? 'key' : ''}">${(t0 + i) % 12 + 1}월</span>`).join('');
+  document.getElementById('cd-end').textContent = `한 칸 = 1개월, 금색 칸 = 투자 확정 기한, 띠 끝 = ${R[R.length - 1][0]} 착공, 자금 확정이 착공의 선행 조건`;
+  document.getElementById('roll').innerHTML = R.map(r => `<div class="roll-row${r[2] ? ' key' : ''}"><span class="d">${r[0]}</span><span class="w">${r[1]}</span></div>`).join('');
+})();
+
+/* =========================================================
+   내비게이션 + 쪽 번호 + 크롬 미니 다이얼(쐐기 = 진행률)
+   ========================================================= */
+(function () {
+  const frame = document.querySelector('.sl-frame');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const n = slides.length, pad = x => String(x).padStart(2, '0');
+  let cur = Math.max(0, slides.findIndex(s => s.classList.contains('active')));
+  /* 장면 번호: data-sc = 장면 순번(1부터). 장면 시작 분 = 앞 장면 min의 합,
+     타임코드와 쪽 번호는 표시하지 않음 */
+  const SC = DATA.scenes, starts = []; SC.reduce((a, f, i) => (starts[i] = a, a + f.min), 0);
+  const hasMin = SC.every(f => typeof f.min === 'number');
+  const seen = {};
+  slides.forEach(s => { const k = s.dataset.sc; if (k) seen[k] = (seen[k] || 0) + 1; });
+  const idx = {};
+  slides.forEach(s => {
+    const k = s.dataset.sc;
+    if (k) {
+      const i = +k - 1, f = SC[i], j = idx[k] = (idx[k] || 0) + 1;
+      s.querySelector('.sc').textContent = `SC.${pad(+k)}`;
+      s.querySelector('.sct').textContent = f ? f.name : '';
+    }
+  });
+  function showSlide(i) {
+    cur = Math.max(0, Math.min(n - 1, i));
+    slides.forEach((s, k) => s.classList.toggle('active', k === cur));
+  }
+  window.showSlide = showSlide;
+  document.addEventListener('keydown', e => {
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (['ArrowRight', 'PageDown', ' ', 'Spacebar'].includes(e.key)) { e.preventDefault(); showSlide(cur + 1); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); showSlide(cur - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); showSlide(0); }
+    else if (e.key === 'End') { e.preventDefault(); showSlide(n - 1); }
+  });
+  frame.addEventListener('click', e => {
+    if (e.target.closest('.sl-fs, a, button, input, select, textarea, [data-interactive]')) return;
+    const r = frame.getBoundingClientRect();
+    showSlide(e.clientX - r.left > r.width / 2 ? cur + 1 : cur - 1);
+  });
+})();
+</script>
+<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
+  <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <span class="sl-nav-count" aria-live="polite"><span class="sl-nav-cur">1</span> / <span class="sl-nav-total">1</span></span>
+  <button class="sl-nav-btn sl-nav-next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+  <span class="sl-nav-div" aria-hidden="true"></span>
+  <button class="sl-nav-btn sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
+  @media screen {
+    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+    html.sl-black body::before, html.sl-black body::after { display: none !important; }
+  }
+  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+  .sl-nav-btn:focus { outline: none; }
+  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
+     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
+  @media screen {
+    html.sl-pending .sl-frame { visibility: hidden; }
+    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+  }
+  @media print { .sl-cell { display: contents !important; } }
+</style>
+<script>
+(function () {
+  var d = document, root = d.documentElement, W = window;
+  var bar = d.querySelector('.sl-nav');
+  var frame = d.querySelector('.sl-frame');
+  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+
+  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
+  if (frame) {
+    var cs = getComputedStyle(d.body);
+    var bg = cs.backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+      frame.style.backgroundImage = cs.backgroundImage;
+      frame.style.backgroundSize = cs.backgroundSize;
+      frame.style.backgroundRepeat = cs.backgroundRepeat;
+      frame.style.backgroundPosition = cs.backgroundPosition;
+    }
+    root.classList.add('sl-black');
+  }
+
+  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
+  var C = W.SL_SCROLL || {};
+  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  if (canScroll) root.classList.add('sl-pending');
+
+  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
+  function slides() {
+    var scope = frame || d;
+    var all = scope.querySelectorAll(C.slides || '.slide');
+    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+  }
+  function shown(el) {
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+  }
+  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+
+  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
+  function presIndex() {
+    var l = slides(), i;
+    if (C.current) return clamp(C.current(), l.length);
+    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+    return 0;
+  }
+  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+  function presGo(i) {
+    if (C.go) return C.go(i);
+    if (typeof W.showSlide === 'function') return W.showSlide(i);
+    var n = slides().length, k;
+    for (k = 0; k < n; k++) key('ArrowLeft', 37);
+    for (k = 0; k < i; k++) key('ArrowRight', 39);
+  }
+
+  /* ===== 스크롤 모드 ===== */
+  function mark(s, on) {
+    if (act) s.classList.toggle(act, on);
+    s.classList.toggle('sl-seen', on);
+  }
+  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
+  function reveal(k) {
+    if (seen[k]) return;
+    seen[k] = true;
+    var s = list[k];
+    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+    if (fn) {
+      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
+      var els = [];
+      list.forEach(function (el, j) {
+        els.push(el);
+        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+      });
+      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+      var y = W.scrollY, url = location.href;
+      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
+      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+      els.forEach(function (el, j) {
+        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+      });
+      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+      if (W.scrollY !== y) W.scrollTo(0, y);
+    }
+    mark(s, true);
+  }
+  function onIO(entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+    });
+  }
+  function scrollCur() {
+    var n = cells.length;
+    if (!n) return 0;
+    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+    var h = cells[0].getBoundingClientRect().height;
+    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+    return c;
+  }
+  function toCell(i, smooth) {
+    var c = cells[clamp(i, cells.length)];
+    if (!c) return;
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function enterScroll(i) {
+    if (scrollOn || !canScroll) return;
+    list = slides();
+    if (!list.length) return;
+    scrollOn = true;
+    if (seen.length !== list.length) seen = list.map(function () { return false; });
+    i = clamp(i, list.length);
+    seen[i] = true;
+    cells = list.map(function (s) {
+      var c = d.createElement('div');
+      c.className = 'sl-cell';
+      if (cellBg) c.style.cssText = cellBg;
+      s.parentNode.insertBefore(c, s);
+      c.appendChild(s);
+      return c;
+    });
+    root.classList.add('sl-scroll');
+    list.forEach(function (s, k) { mark(s, seen[k]); });
+    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+    cells.forEach(function (c) { io.observe(c); });
+    toCell(i, false);
+    cur = i;
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function leaveScroll() {
+    if (!scrollOn) return;
+    var i = scrollCur();
+    io.disconnect();
+    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+    cells = [];
+    scrollOn = false;
+    root.classList.remove('sl-scroll');
+    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+    W.scrollTo(0, 0);
+    presGo(i);
+    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function scrollStep(dir) {
+    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+    aim = clamp(base + dir, cells.length);
+    aimAt = Date.now();
+    toCell(aim, true);
+  }
+  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+
+  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
+  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+  guard('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key;
+    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+    e.stopImmediatePropagation();
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+  });
+  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+  });
+  guard('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+    var go = t.closest('[data-go]');
+    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+  });
+
+  function sync() {
+    var l = scrollOn ? list : slides(), c = 0;
+    if (scrollOn) c = cur;
+    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+    curEl.textContent = l.length ? c + 1 : 0;
+    totalEl.textContent = l.length;
+    prevBtn.disabled = c <= 0;
+    nextBtn.disabled = c >= l.length - 1;
+  }
+  function step(dir) {
+    if (scrollOn) { scrollStep(dir); return; }
+    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+    setTimeout(sync, 60); setTimeout(sync, 400);
+  }
+  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
+  function toggleFs() {
+    if (!hasFsApi) {
+      if (!canScroll) return;
+      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+      root.classList.toggle('sl-fake', fake);
+      return;
+    }
+    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+  function onFs() {
+    if (isFs()) leaveScroll();
+    else if (!fake) enterScroll(presIndex());
+  }
+  d.addEventListener('fullscreenchange', onFs);
+  d.addEventListener('webkitfullscreenchange', onFs);
+  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+
+  var timer = null;
+  function show() {
+    sync();
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  d.addEventListener('mousemove', show, { passive: true });
+  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+  d.addEventListener('keydown', function (e) {
+    setTimeout(sync, 60); setTimeout(sync, 400);
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'Escape' && fake) toggleFs();
+  });
+  var ticking = 0;
+  W.addEventListener('scroll', function () {
+    if (!scrollOn || ticking) return;
+    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+  }, { passive: true });
+  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
+  var pending = 0;
+  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+  d.addEventListener('transitionend', later, true);
+  W.addEventListener('load', sync);
+
+  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
+  function start() {
+    list = slides();
+    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+    if (canScroll && !isFs()) {
+      var fc = getComputedStyle(frame);
+      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+      enterScroll(h ? h - 1 : presIndex());
+    }
+    root.classList.remove('sl-pending');
+    sync();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+</body>
+</html>

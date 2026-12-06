@@ -1,0 +1,60 @@
+{
+  "slug": "figure-report",
+  "name": "산업 분석 리포트",
+  "aliases": [
+    "피겨 리포트",
+    "산업 리포트",
+    "리서치 리포트",
+    "인포그래픽 리포트"
+  ],
+  "tagline": "색은 데이터에만 사용하고 모든 도표에 FIG 번호, 단위, 출처를 명기하는 산업 리포트입니다.",
+  "mood": [
+    "분석적",
+    "정밀한",
+    "데이터 중심",
+    "리서치",
+    "절제된"
+  ],
+  "occasion": [
+    "산업 동향 리포트",
+    "시장 전망 보고",
+    "임원 리서치 브리핑",
+    "투자 검토 자료",
+    "연구소 정기 간행물"
+  ],
+  "tone": [
+    "객관적",
+    "근거 중심",
+    "임원급",
+    "차분한"
+  ],
+  "formality": "high",
+  "density": "high",
+  "palette": {
+    "bg": "#EDF0F3",
+    "accent": "#2350D8",
+    "panel": "#FFFFFF",
+    "ink": "#141820",
+    "cat2": "#0E8F74",
+    "cat3": "#D18E12",
+    "cat4": "#C23C68",
+    "dark": "#151A22",
+    "description": "쿨 그레이 종이와 흰 그림 패널, 무채색 크롬. 색은 데이터에만 쓰며 범주 4색(코발트, 제이드, 오커, 베리)의 뜻을 덱 전체에서 고정하고, 순서형 값은 코발트 6단, 전망은 점무늬 채움으로 그림"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "light",
+  "best_for": "연구소나 전략실이 내는 산업 동향 리포트, 시장 규모와 전망, 부문 구성 변화처럼 차트가 주인공인 임원 보고에 적합함.",
+  "avoid_for": "차트 없이 메시지만 전하는 비전 발표, 감성 브랜드 피치, 캐주얼한 팀 공유에는 밀도가 높음.",
+  "slide_count": 10,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "ppt-data-infographic-heavy",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

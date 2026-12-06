@@ -8,9 +8,9 @@
  * screenshots that slide's bounding box.
  *
  * Templates fall into 3 patterns:
- *   1. Vertical-scroll deck — every slide stacked, all visible. Just locate.
- *   2. Carousel deck — only `.slide.active` shown. We toggle `.active` on Nth.
- *   3. <deck-stage> web component — only `[data-deck-active]` shown. We set it
+ *   1. Vertical-scroll deck, every slide stacked, all visible. Just locate.
+ *   2. Carousel deck, only `.slide.active` shown. We toggle `.active` on Nth.
+ *   3. <deck-stage> web component, only `[data-deck-active]` shown. We set it
  *      on Nth slotted child, plus disable scaling for authored-size capture.
  */
 
@@ -25,10 +25,7 @@ const TEMPLATES_DIR = join(REPO_ROOT, 'docs', 'templates');
 const SHOTS_DIR = join(REPO_ROOT, 'docs', 'assets', 'screenshots');
 
 const MANIFEST = [
-  { slug: 'mckinsey-navy',      shots: [1, 2, 3] },
-  { slug: 'bain-red',           shots: [1, 2, 3] },
-  { slug: 'bcg-green',          shots: [1, 2, 3] },
-  { slug: 'kearney-purple',     shots: [1, 4, 9] },
+  { slug: 'consulting-deck',    shots: [1, 2, 3] },
   { slug: 'navy-gold',          shots: [1, 8, 18] },
   { slug: 'navy-library',       shots: [1, 4, 8] },
   { slug: 'bw-typo',            shots: [1, 4, 12] },
@@ -39,17 +36,9 @@ const MANIFEST = [
   { slug: 'bold-poster',        shots: [1, 4, 8] },
   { slug: 'campaign-poster',    shots: [1, 4, 8] },
   { slug: 'tri-color-magazine', shots: [1, 3, 4] },
-  { slug: 'retro-magazine',     shots: [1, 4, 8] },
-  { slug: 'earth-archive',      shots: [1, 3, 8] },
-  { slug: 'sunshine-yellow',    shots: [1, 5, 8] },
   { slug: 'pin-note',           shots: [1, 3, 11] },
-  { slug: 'night-pink',         shots: [1, 4, 8] },
   { slug: 'forest-green',       shots: [1, 4, 8] },
-  { slug: 'coral',              shots: [1, 4, 8] },
   { slug: 'olive-modern',       shots: [1, 4, 8] },
-  { slug: 'warm-cream',         shots: [1, 3, 7] },
-  { slug: 'peach-tone',         shots: [1, 6, 8] },
-  { slug: 'pastel-card',        shots: [1, 4, 8] },
   { slug: 'black-yellow',       shots: [1, 4, 8] },
   { slug: 'neon-yellow',        shots: [1, 3, 8] },
   { slug: 'color-block',        shots: [1, 4, 8] },
@@ -60,6 +49,32 @@ const MANIFEST = [
   { slug: 'windows-95',         shots: [1, 4, 8] },
   { slug: 'retro-cassette',     shots: [1, 3, 4] },
   { slug: 'soft-neumorph',      shots: [1, 3, 7] },
+  { slug: 'horizon-board',      shots: [1, 5, 8] },
+  { slug: 'quarter-trace',      shots: [1, 2, 6] },
+  { slug: 'roadshow-yellow',    shots: [1, 3, 6] },
+  { slug: 'risk-mono',          shots: [1, 3, 4] },
+  { slug: 'bulletin-navy',      shots: [1, 6, 8] },
+  { slug: 'strategy-atlas',     shots: [3, 5, 9] },
+  { slug: 'scenario-lab',       shots: [1, 5, 8] },
+  { slug: 'sand-diagram',       shots: [1, 5, 8] },
+  { slug: 'marker-brief',       shots: [1, 4, 5] },
+  { slug: 'amber-scope',        shots: [1, 5, 8] },
+  { slug: 'board-preread',      shots: [1, 4, 8] },
+  { slug: 'infra-ledger',       shots: [1, 4, 8] },
+  { slug: 'overlay-brief',      shots: [1, 4, 8] },
+  { slug: 'iso-platform',       shots: [1, 5, 7] },
+  { slug: 'sketch-workshop',    shots: [1, 4, 7] },
+  { slug: 'figure-report',      shots: [1, 4, 8] },
+  { slug: 'isotype-review',     shots: [1, 4, 8] },
+  { slug: 'signal-dark',        shots: [1, 4, 8] },
+  { slug: 'impact-blocks',      shots: [1, 4, 8] },
+  { slug: 'keynote-mono',       shots: [1, 4, 8] },
+  { slug: 'vista-cinema',       shots: [1, 4, 8] },
+  { slug: 'newsroom-brief',     shots: [1, 4, 8] },
+  { slug: 'chapter-pitch',      shots: [1, 4, 8] },
+  { slug: 'pmo-status',         shots: [1, 3, 6] },
+  { slug: 'townhall-letter',    shots: [1, 6, 9] },
+  { slug: 'commercial-review',  shots: [1, 3, 7] },
 ];
 
 const CONCURRENCY = 6;
@@ -243,7 +258,7 @@ async function main() {
 
   const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
   process.stdout.write('\n');
-  console.log(`Done in ${elapsed}s — ${done}/${total} screenshots written.`);
+  console.log(`Done in ${elapsed}s, ${done}/${total} screenshots written.`);
 
   if (clamps.length) {
     console.warn(`\n${clamps.length} shots were clamped (requested index > slide count):`);

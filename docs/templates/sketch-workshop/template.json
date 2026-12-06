@@ -1,0 +1,60 @@
+{
+  "slug": "sketch-workshop",
+  "name": "워크숍 결과 보고",
+  "aliases": [
+    "스케치 워크숍",
+    "워크숍",
+    "오프사이트",
+    "퍼실리테이션"
+  ],
+  "tagline": "크림 지면과 점 격자 위에 펜 선과 해칭으로 워크숍의 근거와 결정을 기록하는 플레이북입니다.",
+  "mood": [
+    "손으로 그린",
+    "따뜻한",
+    "기록적인",
+    "참여적",
+    "정돈된"
+  ],
+  "occasion": [
+    "임원 오프사이트 결과 공유",
+    "리더십 워크숍 플레이북",
+    "전략 워크숍 사전 자료",
+    "퍼실리테이션 결과 보고",
+    "조직 진단 워크숍"
+  ],
+  "tone": [
+    "현장감 있는",
+    "담백한",
+    "근거 중심",
+    "협업적"
+  ],
+  "formality": "medium",
+  "density": "medium",
+  "palette": {
+    "bg": "#F3ECDD",
+    "accent": "#B23A26",
+    "mustard": "#E2B23A",
+    "ink": "#26221E",
+    "muted": "#645C51",
+    "rule": "#CBBDA0",
+    "paper_tint": "#FBF7EE",
+    "accent_on_dark": "#EE8468",
+    "description": "크림 종이와 점 격자, 펜 잉크 선과 잉크 장 하나, 머스터드 해칭과 형광펜, 결정 한 곳에만 쓰는 빨간 연필"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "mixed",
+  "best_for": "임원 오프사이트, 리더십 워크숍, 전략 워크숍처럼 사전 설문 근거와 연습 산출물, 결정 사항과 후속 담당을 한 덱에 남겨야 하는 자리에 적합함.",
+  "avoid_for": "이사회 의결 자료, 재무 실적 보고, 대외 IR처럼 격식과 정밀 수치가 우선인 자리에는 손그림 톤이 가볍게 보일 수 있음.",
+  "slide_count": 10,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "ppt-hand-drawn-sketch",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

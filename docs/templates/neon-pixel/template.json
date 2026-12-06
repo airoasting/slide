@@ -1,7 +1,7 @@
 {
   "slug": "neon-pixel",
-  "name": "Neon Pixel",
-  "tagline": "Pixel-art neon arcade aesthetic on a deep navy void.",
+  "name": "픽셀 게임 발표",
+  "tagline": "어두운 우주 배경에 네온 픽셀 아트를 쓴 디자인입니다. 게임형 발표에 적합합니다.",
   "mood": [
     "retro-tech",
     "playful",
@@ -34,14 +34,15 @@
     "description": "deep navy/black void with neon pink, cyan, and yellow pops; pixel art accents and CRT-monitor energy"
   },
   "typography": {
-    "display": "Tektur",
-    "body": "Chakra Petch",
-    "mono": "Space Mono",
-    "style": "boxy display sans paired with technical mono, all unmistakably digital and pixel-flavored"
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "dark",
   "best_for": "Anything that should feel like a CRT screen at 2am: cyberpunk, gaming, web3, indie dev tools, hackathon demos. Just as good for a tech talk that wants to lean into nostalgic-digital craft, a synthwave brand deck, or a creative review that wants to feel like a console.",
-  "avoid_for": "Contexts where the dark neon palette would actively work against the message \u2014 quiet institutional finance disclosures, healthcare patient-facing materials, traditional luxury.",
+  "avoid_for": "Contexts where the dark neon palette would actively work against the message, quiet institutional finance disclosures, healthcare patient-facing materials, traditional luxury.",
   "slide_count": 10,
-  "navigation": "inline keyboard handler with on-page nav dots and slide counter"
+  "navigation": "inline keyboard handler with on-page nav dots and slide counter",
+  "aliases": [
+    "Neon Pixel"
+  ]
 }

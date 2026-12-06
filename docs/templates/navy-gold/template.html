@@ -3,26 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>네이비 골드 - AI ROASTING</title>
+    <title>격식형 전략 검토 - AI ROASTING</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!--
-      Signal style uses four font families:
-        1. Source Serif 4     — editorial serif for headlines
-        2. DM Sans            — clean grotesque for body, stats numbers
-        3. IBM Plex Mono      — condensed mono labels, chrome, kickers
-        4. Noto Serif SC / Noto Sans SC — Chinese fallbacks for every role
+      글꼴은 Pretendard 하나다. 헤드라인, 본문, 숫자, 라벨 모두 같은 스택을 쓰고
+      위계는 굵기와 크기로 만든다.
     -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600;8..60,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
 
     <style>
       /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE A · TOKENS  —  SIGNAL STYLE                                    ║
+   ║  ZONE A · TOKENS, SIGNAL STYLE                                    ║
    ║                                                                      ║
    ║  Replace this block to change the visual style entirely.             ║
    ║  Every color, font, and size in this file reads from these vars.     ║
@@ -30,7 +21,7 @@
    ╚══════════════════════════════════════════════════════════════════════╝ */
       :root {
         /* ── Palette ──────────────────────────────────────────────────────── */
-        /* Dark navy: intelligence, authority, depth — the editorial tone */
+        /* Dark navy: intelligence, authority, depth, the editorial tone */
         --c-bg: #1c2644;
         /* Slightly lighter navy for secondary dark surfaces */
         --c-bg-alt: #232f55;
@@ -52,7 +43,7 @@
         /* Tertiary text on light */
         --c-fg-light-3: #9aa0a8;
 
-        /* Accent: warm antique gold — the single hot colour; used for serif em */
+        /* Accent: warm antique gold, the single hot colour; used for serif em */
         --c-accent: #c8a870;
         /* Dividers on dark: dark navy border */
         --c-border: #2e3d5c;
@@ -60,24 +51,22 @@
         --c-border-light: #cac4b4;
 
         /* ── Typography ──────────────────────────────────────────────────── */
-        /* Display + Heading: Source Serif 4 — editorial, authoritative.
-           Mix font families mid-sentence for the Signal look. */
-        --f-display: "Source Serif 4", "Pretendard Variable", "Pretendard", "Noto Serif SC", Georgia, serif;
-        --f-heading: "Source Serif 4", "Pretendard Variable", "Pretendard", "Noto Serif SC", Georgia, serif;
-        /* Body: DM Sans — clean grotesque, steps back so the serif leads */
-        --f-body: "Pretendard Variable", "Pretendard", "DM Sans", "Noto Sans SC", system-ui, sans-serif;
-        /* Mono: IBM Plex Mono — the condensed editorial timestamp */
-        --f-mono: "IBM Plex Mono", "JetBrains Mono", monospace;
+        /* 글꼴은 Pretendard 하나. 디스플레이와 헤딩은 굵기로 위계를 만든다 */
+        --f-display: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        --f-heading: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        --f-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        --f-mono: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
         /* ── Type Scale ───────────────────────────────────────────────────── */
         /* vw units keep all sizes proportional regardless of window width */
-        --sz-display: 9.5cqw; /* hero cover title — very large, commanding */
+        --sz-display: 9.5cqw; /* hero cover title, very large, commanding */
         --sz-h1: 5.2cqw; /* chapter titles */
         --sz-h2: 3cqw; /* slide headlines */
         --sz-h3: 1.9cqw; /* sub-headlines, compare panel titles */
         --sz-lead: 1.4cqw; /* lead paragraph */
         --sz-body: 1.05cqw; /* body text, bullets */
-        --sz-caption: 0.82cqw; /* captions, footnotes */
+        --sz-caption: 0.82cqw; /* captions, axis dates */
+        --sz-note: 0.75cqw; /* 주석, 출처, 각주: 1600x900에서 12px */
         --sz-label: 0.7cqw; /* chrome, kickers, tags, mono metadata */
 
         /* ── Spacing ─────────────────────────────────────────────────────── */
@@ -88,7 +77,7 @@
         --gap-sm: 1.2cqh; /* between tightly coupled elements */
 
         /* ── Motion ──────────────────────────────────────────────────────── */
-        /* Slide pan: sharp in, sharp out — deliberate, not springy */
+        /* Slide pan: sharp in, sharp out, deliberate, not springy */
         --ease-slide: cubic-bezier(0.77, 0, 0.175, 1);
         --dur-slide: 0.85s;
         /* Element entrance: spring-y ease-out for content reveals */
@@ -97,7 +86,7 @@
       }
 
       /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE B · ENGINE — DO NOT MODIFY                                     ║
+   ║  ZONE B · ENGINE, DO NOT MODIFY                                     ║
    ║                                                                      ║
    ║  Layout engine, transitions, animation system, navigation.           ║
    ║  Touching this breaks the mechanics.                                 ║
@@ -120,7 +109,7 @@
         -webkit-font-smoothing: antialiased;
       }
 
-      /* Deck container — all slides sit side by side in one horizontal strip */
+      /* Deck container, all slides sit side by side in one horizontal strip */
       #deck {
         display: flex;
         height: 100cqh;
@@ -128,7 +117,7 @@
         will-change: transform;
       }
 
-      /* Slide base — each slide occupies exactly one full viewport */
+      /* Slide base, each slide occupies exactly one full viewport */
       .slide {
         flex: 0 0 100cqw;
         width: 100cqw;
@@ -179,7 +168,7 @@
         animation-name: kScaleIn;
       }
 
-      /* Staggered delays via data-delay attribute (0–6) */
+      /* Staggered delays via data-delay attribute (0~6) */
       [data-delay="0"] {
         animation-delay: 0s;
       }
@@ -252,43 +241,7 @@
       }
 
       /* ── Navigation UI ───────────────────────────────────────────────── */
-      #nav-dots {
-        position: fixed;
-        bottom: 24px;
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        gap: 7px;
-        z-index: 100;
-      }
-      .nav-dot {
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        border: none;
-        background: rgba(255, 255, 255, 0.22);
-        cursor: pointer;
-        transition:
-          background 0.3s,
-          transform 0.3s;
-        padding: 0;
-      }
-      .nav-dot.is-active {
-        background: rgba(255, 255, 255, 0.8);
-        transform: scale(1.4);
-      }
-
-      #slide-counter {
-        position: fixed;
-        bottom: 20px;
-        right: 28px;
-        font-family: var(--f-mono);
-        font-size: 10px;
-        letter-spacing: 0.12em;
-        color: rgba(255, 255, 255, 0.25);
-        z-index: 100;
-        user-select: none;
-      }
+      /* 슬라이드 안에는 진행 점이나 쪽수 표시를 두지 않는다. 쪽수는 조작 바에만 보인다. */
 
       /* ╔══════════════════════════════════════════════════════════════════════╗
    ║  ZONE C · TYPOGRAPHY                                                 ║
@@ -297,10 +250,9 @@
       .display {
         font-family: var(--f-display);
         font-size: var(--sz-display);
-        font-weight: 700;
+        font-weight: 800;
         line-height: 0.96;
-        letter-spacing: -0.02em;
-      }
+        letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
       .h1 {
         font-family: var(--f-heading);
         font-size: var(--sz-h1);
@@ -334,7 +286,7 @@
       }
       .caption {
         font-family: var(--f-body);
-        font-size: var(--sz-caption);
+        font-size: var(--sz-note);
         font-weight: 400;
         line-height: 1.5;
       }
@@ -343,8 +295,7 @@
         font-size: var(--sz-label);
         font-weight: 500;
         letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
+        text-transform: uppercase; font-variant-numeric: tabular-nums; }
 
       /* Signal signature: serif in accent gold for em tags inside headings */
       .display em,
@@ -374,7 +325,7 @@
    ║  ZONE D · CHROME + GRID TEXTURE                                      ║
    ╚══════════════════════════════════════════════════════════════════════╝ */
 
-      /* Subtle grid overlay — the Signal visual fingerprint */
+      /* Subtle grid overlay, the Signal visual fingerprint */
       .slide.dark::before {
         content: "";
         position: absolute;
@@ -407,6 +358,10 @@
         padding-top: var(--gap-sm);
         border-top: 1px solid var(--c-border);
         margin-top: var(--gap-md);
+      }
+      /* 쪽 번호를 뺀 꼬리말도 한 줄 높이를 지켜 콘텐츠 끝선을 같게 둔다 */
+      .slide-foot > .label:empty::before {
+        content: "\00a0";
       }
       .light .slide-chrome,
       .light .slide-foot {
@@ -466,8 +421,7 @@
         letter-spacing: 0.2em;
         text-transform: uppercase;
         color: var(--c-accent);
-        margin-bottom: var(--gap-md);
-      }
+        margin-bottom: var(--gap-md); font-variant-numeric: tabular-nums; }
       .chapter-rule {
         width: 36px;
         height: 1px;
@@ -538,8 +492,7 @@
         font-weight: 600;
         line-height: 1;
         color: var(--c-accent);
-        letter-spacing: -0.02em;
-      }
+        letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
       .stat-label {
         font-family: var(--f-body);
         font-size: var(--sz-body);
@@ -547,10 +500,9 @@
       }
       .stat-note {
         font-family: var(--f-mono);
-        font-size: var(--sz-caption);
+        font-size: var(--sz-note);
         letter-spacing: 0.05em;
-        color: var(--c-fg-3);
-      }
+        color: var(--c-fg-3); font-variant-numeric: tabular-nums; }
       .light .stat-note {
         color: var(--c-fg-light-3);
       }
@@ -568,8 +520,7 @@
         line-height: 0.6;
         color: var(--c-accent);
         margin-bottom: var(--gap-md);
-        font-weight: 300;
-      }
+        font-weight: 300; font-variant-numeric: tabular-nums; }
       .quote-text {
         font-family: var(--f-display);
         font-size: 3.6cqw;
@@ -577,9 +528,7 @@
         line-height: 1.28;
         letter-spacing: -0.01em;
         max-width: 78%;
-        margin-bottom: var(--gap-lg);
-
-      }
+        margin-bottom: var(--gap-lg); font-variant-numeric: tabular-nums; }
       .quote-attr {
         display: flex;
         flex-direction: column;
@@ -614,10 +563,9 @@
         line-height: 1.5;
       }
       .bullet-list li::before {
-        content: "—";
+        content: ""; display: inline-block; width: 0.9em; height: 0.09em; background: currentColor; vertical-align: 0.3em; align-self: start; margin-top: 0.72em;
         color: var(--c-accent);
-        font-family: var(--f-mono);
-      }
+        font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
       .dark .bullet-list li {
         color: var(--c-fg);
       }
@@ -653,8 +601,7 @@
         letter-spacing: 0.16em;
         text-transform: uppercase;
         padding-bottom: var(--gap-sm);
-        border-bottom: 1px solid var(--c-border);
-      }
+        border-bottom: 1px solid var(--c-border); font-variant-numeric: tabular-nums; }
       .compare-label.after {
         color: var(--c-accent);
       }
@@ -670,7 +617,7 @@
         gap: var(--gap-md);
       }
 
-      /* 10. EDITORIAL — Editorial newsletter style ─────────────────── */
+      /* 10. EDITORIAL, Editorial newsletter style ─────────────────── */
       .slide--editorial {
         grid-template-rows: auto auto auto 1fr auto;
       }
@@ -678,8 +625,7 @@
         font-family: var(--f-mono);
         font-size: var(--sz-label);
         letter-spacing: 0.22em;
-        color: var(--c-fg-3);
-      }
+        color: var(--c-fg-3); font-variant-numeric: tabular-nums; }
       .editorial-stamp .accent {
         color: var(--c-accent);
       }
@@ -728,8 +674,7 @@
         color: var(--c-fg-3);
         padding-bottom: var(--gap-sm);
         border-bottom: 1px solid var(--c-border);
-        margin-bottom: var(--gap-sm);
-      }
+        margin-bottom: var(--gap-sm); font-variant-numeric: tabular-nums; }
       .light .editorial-col-head {
         border-color: var(--c-border-light);
         color: var(--c-fg-light-3);
@@ -753,8 +698,7 @@
         font-size: var(--sz-caption);
         letter-spacing: 0.1em;
         color: var(--c-fg-3);
-        white-space: nowrap;
-      }
+        white-space: nowrap; font-variant-numeric: tabular-nums; }
       .log-dd {
         font-family: var(--f-body);
         font-size: var(--sz-body);
@@ -783,7 +727,7 @@
       .light .stat-4-cell {
         border-color: var(--c-border-light);
       }
-      /* Value: roman grotesque number (DM Sans 700) + serif suffix (Source Serif 4) */
+      /* Value: 숫자 700 + 접미 단위 */
       .stat-4-val {
         font-family: var(--f-body);
         font-size: 2.5cqw;
@@ -797,16 +741,14 @@
         font-family: var(--f-display);
         font-style: normal;
         color: var(--c-accent);
-        font-weight: 600;
-      }
+        font-weight: 600; font-variant-numeric: tabular-nums; }
       .stat-4-label {
         font-family: var(--f-mono);
         font-size: 0.62cqw;
         letter-spacing: 0.07em;
         color: var(--c-fg-3);
         line-height: 1.4;
-        text-transform: uppercase;
-      }
+        text-transform: uppercase; font-variant-numeric: tabular-nums; }
       .light .stat-4-label {
         color: var(--c-fg-light-3);
       }
@@ -825,7 +767,7 @@
         color: var(--c-fg-light-2);
       }
 
-      /* 11. DENSE — Two-column editorial text ─────────────────────────────── */
+      /* 11. DENSE, Two-column editorial text ─────────────────────────────── */
       .slide--dense {
         grid-template-rows: auto auto 1fr auto;
       }
@@ -859,8 +801,7 @@
         color: var(--c-fg-3);
         margin-bottom: var(--gap-sm);
         padding-bottom: var(--gap-sm);
-        border-bottom: 1px solid var(--c-border);
-      }
+        border-bottom: 1px solid var(--c-border); font-variant-numeric: tabular-nums; }
       .light .dense-col h4 {
         border-color: var(--c-border-light);
         color: var(--c-fg-light-3);
@@ -941,8 +882,7 @@
         font-size: var(--sz-label);
         letter-spacing: 0.14em;
         text-transform: uppercase;
-        color: var(--c-accent);
-      }
+        color: var(--c-accent); font-variant-numeric: tabular-nums; }
 
       /* Outlined tag */
       .tag {
@@ -954,17 +894,15 @@
         color: var(--c-accent);
         border: 1px solid var(--c-accent);
         padding: 0.3em 0.8em;
-        line-height: 1;
-      }
+        line-height: 1; font-variant-numeric: tabular-nums; }
 
       /* Image caption */
       .img-caption {
         font-family: var(--f-mono);
-        font-size: var(--sz-caption);
+        font-size: var(--sz-note);
         letter-spacing: 0.04em;
         opacity: 0.5;
-        margin-top: 0.8cqh;
-      }
+        margin-top: 0.8cqh; font-variant-numeric: tabular-nums; }
       /* ── CHART ─────────────────────────────────────────────────────────── */
       .slide--chart .slide-body {
         display: flex;
@@ -1026,8 +964,7 @@
         color: var(--c-fg-3);
         white-space: nowrap;
         text-transform: uppercase;
-        margin-top: 1cqh;
-      }
+        margin-top: 1cqh; font-variant-numeric: tabular-nums; }
       .light .bar-x-label {
         color: var(--c-fg-light-3);
       }
@@ -1112,11 +1049,10 @@
       .chart-source {
         flex-shrink: 0;
         font-family: var(--f-mono);
-        font-size: var(--sz-caption);
+        font-size: var(--sz-note);
         color: var(--c-fg-3);
         letter-spacing: 0.06em;
-        margin-top: var(--gap-sm);
-      }
+        margin-top: var(--gap-sm); font-variant-numeric: tabular-nums; }
       .light .chart-source {
         color: var(--c-fg-light-3);
       }
@@ -1147,9 +1083,7 @@
         font-weight: 700;
         line-height: 1;
         color: var(--c-accent);
-        letter-spacing: -0.02em;
-
-      }
+        letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
       .flow-title {
         font-family: var(--f-heading);
         font-size: var(--sz-h3);
@@ -1239,8 +1173,7 @@
         font-size: var(--sz-body);
         font-weight: 500;
         letter-spacing: 0.06em;
-        color: var(--c-accent);
-      }
+        color: var(--c-accent); font-variant-numeric: tabular-nums; }
       .pie-total {
         margin-top: var(--gap-sm);
         padding-top: var(--gap-sm);
@@ -1248,8 +1181,7 @@
         font-family: var(--f-mono);
         font-size: var(--sz-label);
         letter-spacing: 0.1em;
-        color: var(--c-fg-3);
-      }
+        color: var(--c-fg-3); font-variant-numeric: tabular-nums; }
       .light .pie-donut::after {
         background: var(--c-bg-light);
       }
@@ -1343,8 +1275,7 @@
         color: var(--c-fg-3);
         text-align: right;
         padding: 0 1.5cqw 3.5cqh 0;
-        line-height: 1.4;
-      }
+        line-height: 1.4; font-variant-numeric: tabular-nums; }
       .light .vt-date {
         color: var(--c-fg-light-3);
       }
@@ -1419,8 +1350,7 @@
         font-weight: 700;
         color: var(--c-accent);
         line-height: 1;
-        letter-spacing: -0.02em;
-      }
+        letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
       .cycle-title {
         font-family: var(--f-heading);
         font-size: var(--sz-h3);
@@ -1453,7 +1383,87 @@
         color: var(--c-fg-3);
         font-size: 1.3cqw;
       }
-    </style>
+
+      /* ╔══════════════════════════════════════════════════════════════════════╗
+   ║  ZONE G · HEADER LOCK                                                ║
+   ║  콘텐츠 장(class="has-hd")은 크롬, 헤더 블록(고정 높이), 콘텐츠 영역,  ║
+   ║  꼬리말 네 줄 그리드다. 헤드라인 줄 수와 상관없이 시작선이 같다.       ║
+   ║  1600x900 기준: 헤드라인 top 76px, 서브타이틀 top 209px, 본문 287~802px. ║
+   ╚══════════════════════════════════════════════════════════════════════╝ */
+      .slide.has-hd {
+        --hd-h: 23.4cqh;
+        grid-template-rows: auto var(--hd-h) minmax(0, 1fr) auto;
+        padding-top: 4cqh;
+      }
+      .has-hd > .slide-chrome {
+        margin-bottom: 1.6cqh;
+      }
+      .hd {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: var(--gap-sm);
+        min-height: 0;
+      }
+      .hd .h2 {
+        font-weight: 700;
+        line-height: 1.12;
+        max-height: calc(2 * 1.12em);
+        overflow: hidden;
+      }
+      .hd-sub {
+        font-family: var(--f-body);
+        font-size: 1.5cqw;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        line-height: 1.4;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .hd {
+        padding-bottom: 2.9cqw;
+      }
+      .hd > [data-hd="sub"] {
+        margin-top: auto;
+      }
+      .dark .hd-sub {
+        color: var(--c-fg);
+      }
+      .light .hd-sub {
+        color: var(--c-fg-light);
+      }
+      .has-hd > .slide-body {
+        min-height: 0;
+      }
+      /* 서브타이틀은 콘텐츠의 제목이므로 콘텐츠는 영역 위쪽에서 시작한다. */
+      .slide--stats.has-hd > .slide-body,
+      .slide--diagram.has-hd > .slide-body,
+      .slide--pyramid.has-hd > .slide-body {
+        justify-content: flex-start;
+      }
+      .slide--split.has-hd > .slide-body,
+      .slide--list.has-hd > .slide-body {
+        align-items: start;
+      }
+      .slide--editorial .editorial-body {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-md);
+      }
+      .slide--editorial .editorial-cols {
+        flex: 1;
+      }
+      .slide--dense .dense-cols {
+        padding-top: 0;
+        align-content: start;
+      }
+      .slide--vtimeline .vtimeline {
+        padding-top: 0;
+      }
+      /* 숫자 세로 정렬 */
+  .slide svg text, .slide table { font-variant-numeric: tabular-nums; }
+</style>
   <style id="sl-169">
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
      슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
@@ -1466,6 +1476,13 @@
     contain: layout;
     overflow: hidden;
   }
+  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
+  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
   @page { size: 1600px 900px; margin: 0; }
   @media print {
     .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
@@ -1475,21 +1492,17 @@
 
   <body>
 <div class="sl-frame">
-    <!-- NAV DOTS: generated by JS -->
-    <nav id="nav-dots"></nav>
-    <!-- SLIDE COUNTER: generated by JS -->
-    <div id="slide-counter"></div>
 
     <!-- ═══════════════════════════════════════════════════════════════════════
-         DECK — all slides live here, side by side
+         DECK, all slides live here, side by side
          ═══════════════════════════════════════════════════════════════════════ -->
     <div id="deck">
       <!-- ═══════ SLIDE 1 · COVER dark ══════════════════════════════════════ -->
-      <section class="slide dark slide--cover">
+      <section class="slide dark slide--cover" data-hd-skip>
         <div class="cover-body">
           <!-- Session stamp: condensed mono label top-left -->
           <div class="label muted" data-anim="fade-in" data-delay="0">
-            [Period] · [Audience] · [Deck Type]
+            2026.12 · 이사회 · 전략 검토
           </div>
 
           <!-- Gold rule reveal -->
@@ -1497,7 +1510,7 @@
 
           <!-- Display title: roman + accent -->
           <h1 class="display" data-anim="fade-up" data-delay="2">
-            [Presentation]<br /><em>Title</em>
+            만성질환 중심<br /><em>포트폴리오 전환</em>
           </h1>
 
           <!-- Subtitle: serif -->
@@ -1512,22 +1525,22 @@
             data-anim="fade-up"
             data-delay="3"
           >
-            발표 목적과 다루는 의사결정을 짧게 정리함.
+            3년간 1,800억 원을 투자해 2029년 영업이익률 12%를 목표로 함. 오늘 투자 승인을 요청함.
           </p>
 
           <!-- Meta bar: name left, version right -->
           <div class="cover-meta" data-anim="fade-in" data-delay="4">
-            <span class="label muted">[Author Name] · [Role]</span>
-            <span class="label muted">[Version] · [Status] · [Period]</span>
+            <span class="label muted">청운제약 전략기획실 · 이사회 보고</span>
+            <span class="label muted">v1.0 · 승인 요청 · 2026.12</span>
           </div>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 2 · CHAPTER dark ════════════════════════════════════ -->
-      <section class="slide dark slide--chapter">
+      <section class="slide dark slide--chapter" data-hd-skip>
         <!-- Chapter number: mono label -->
         <div class="chapter-num" data-anim="fade-in" data-delay="0">
-          01 · [Section]
+          01 · 현황 진단
         </div>
         <!-- Gold rule -->
         <div class="chapter-rule" data-anim="reveal-right" data-delay="1"></div>
@@ -1538,7 +1551,7 @@
           data-anim="fade-up"
           data-delay="2"
         >
-          한 가지 <em>핵심</em> 메시지를 담은 섹션 헤드라인임
+          제네릭 <em>약가 인하</em>로 이익률이 3년째 하락함
         </h1>
         <!-- Description -->
         <p
@@ -1547,25 +1560,24 @@
           data-anim="fade-up"
           data-delay="3"
         >
-          이 섹션이 다루는 내용과 그 의미를 짚는 도입부임.
+          2023년 11.2%였던 영업이익률이 2026년 8.4%로 낮아진 원인을 짚음.
         </p>
       </section>
 
       <!-- ═══════ SLIDE 3 · STATEMENT dark ══════════════════════════════════ -->
-      <section class="slide dark slide--statement">
+      <section class="slide dark slide--statement" data-hd-skip>
         <!-- Chrome bar -->
         <div class="slide-chrome">
           <span class="label muted" data-anim="fade-in" data-delay="0"
-            >[Slide Label]</span
+            >핵심 판단</span
           >
-          <span class="label muted" data-anim="fade-in" data-delay="0">03</span>
         </div>
 
         <div class="slide-body">
           <div class="statement-body">
             <!-- Kicker -->
             <div class="kicker" data-anim="fade-in" data-delay="1">
-              [Kicker Label]
+              이사회 판단 요청
             </div>
             <!-- Gold rule -->
             <div class="rule" data-anim="reveal-right" data-delay="2"></div>
@@ -1576,19 +1588,18 @@
               data-anim="fade-up"
               data-delay="3"
             >
-              핵심 주장을 <em>기억에 남는</em> 한 문장으로 압축한 선언임.
+              제네릭 의존을 줄이지 않으면 <em>2027년</em> 이익률은 6%대로 내려감.
             </h1>
           </div>
         </div>
 
         <div class="slide-foot">
           <span class="label muted"></span>
-          <span class="label muted">03 / 18</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 4 · SPLIT light ═════════════════════════════════════ -->
-      <section class="slide light slide--split">
+      <section class="slide light slide--split has-hd">
         <!-- Chrome bar -->
         <div class="slide-chrome">
           <span
@@ -1596,32 +1607,26 @@
             style="color: var(--c-fg-light-2)"
             data-anim="fade-in"
             data-delay="0"
-            >[Category] · [Topic]</span
-          >
-          <span
-            class="label"
-            style="color: var(--c-fg-light-2)"
-            data-anim="fade-in"
-            data-delay="0"
-            >04</span
+            >현황 · 매출 구성</span
           >
         </div>
 
-        <div class="slide-body">
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">매출의 58%가 약가 인하 대상인 제네릭임</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">제네릭 매출 노출도와 생산 기반(억 원, 2026년 전망)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
           <!-- Left: text content -->
           <div class="split-text" data-anim="fade-up" data-delay="1">
-            <div class="kicker">[Kicker Label]</div>
-            <h2 class="h2">
-              분할 레이아웃 슬라이드의 메인 헤드라인임
-            </h2>
+            <div class="kicker">약가 인하 노출</div>
             <p class="lead" style="color: var(--c-fg-light-2)">
-              본문은 짧고 구체적으로 씀. 한눈에 훑을 수 있어야 함.
+              제네릭 매출 3,600억 원이 2027년 약가 재평가 대상임.
             </p>
             <!-- Bullet list -->
             <ul class="bullet-list" style="font-size: var(--sz-body)">
-              <li>맥락을 짧게 덧붙인 첫 번째 핵심임</li>
-              <li>맥락을 짧게 덧붙인 두 번째 핵심임</li>
-              <li>맥락을 짧게 덧붙인 세 번째 핵심임</li>
+              <li>재평가로 제네릭 평균 약가가 4% 내려갈 전망임</li>
+              <li>인하분 144억 원은 올해 영업이익의 28%임</li>
+              <li>개량신약 매출은 1,490억 원으로 전체의 24%임</li>
             </ul>
           </div>
 
@@ -1651,88 +1656,85 @@
                   letter-spacing: 0.12em;
                   text-transform: uppercase;
                 "
-                >이미지 자리</span
+                >오송 공장 생산 라인 사진</span
               >
             </div>
             <p class="img-caption" style="color: var(--c-fg-light-3)">
-              [Caption for image]
+              오송 공장 개량신약 전용 라인(2025년 준공)
             </p>
           </div>
         </div>
 
         <div class="slide-foot">
           <span class="label" style="color: var(--c-fg-light-2)"></span>
-          <span class="label" style="color: var(--c-fg-light-2)">04 / 18</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 5 · STATS dark ═══════════════════════════════════════ -->
-      <section class="slide dark slide--stats">
+      <section class="slide dark slide--stats has-hd">
         <!-- Chrome bar -->
         <div class="slide-chrome">
           <span class="label muted" data-anim="fade-in" data-delay="0"
-            >[Category] · [Metrics]</span
+            >현황 · 수익성</span
           >
-          <span class="label muted" data-anim="fade-in" data-delay="0">05</span>
         </div>
 
-        <div class="slide-body">
-          <!-- Headline above stats -->
-          <h2 class="h2" data-anim="fade-up" data-delay="1">
-            현재 상태를 보여주는 세 지표임
-          </h2>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">영업이익률은 3년간 2.8%p 떨어져 8.4%가 됨</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">수익성 지표 3개의 현재 값(%, 배, 억 원, 2026년 전망)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
 
           <!-- 3-column stat grid -->
           <div class="stats-grid" data-anim="fade-up" data-delay="2">
             <div class="stat-card">
-              <div class="stat-value">[X]%</div>
+              <div class="stat-value">8.4%</div>
               <div class="stat-label">
-                첫 번째 지표와 그 의미를 짧게 요약함
+                영업이익률. 2023년 11.2%에서 2.8%p 하락함
               </div>
-              <div class="stat-note">[출처] · [날짜]</div>
+              <div class="stat-note">재무팀 손익 집계 · 2026.11</div>
             </div>
             <div class="stat-card">
-              <div class="stat-value">[Y]×</div>
+              <div class="stat-value">1.9×</div>
               <div class="stat-label">
-                두 번째 지표와 그 의미를 짧게 요약함
+                개량신약 이익률(15.2%)이 제네릭(8.0%)의 1.9배임
               </div>
-              <div class="stat-note">[방법 또는 출처]</div>
+              <div class="stat-note">제품군별 손익 · 공통비 배부 후</div>
             </div>
             <div class="stat-card">
-              <div class="stat-value">[Z]</div>
+              <div class="stat-value">144억</div>
               <div class="stat-label">
-                세 번째 지표와 그 의미를 짧게 요약함
+                2027년 약가 재평가로 줄어들 영업이익
               </div>
-              <div class="stat-note">[벤치마크]</div>
+              <div class="stat-note">제네릭 평균 약가 -4% 가정</div>
             </div>
           </div>
         </div>
 
         <div class="slide-foot">
           <span class="label muted"></span>
-          <span class="label muted">05 / 18</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 6 · QUOTE dark ═══════════════════════════════════════ -->
-      <section class="slide dark slide--quote">
+      <section class="slide dark slide--quote" data-hd-skip>
         <!-- Opening quote mark in accent gold -->
         <div class="quote-mark" data-anim="fade-in" data-delay="0">"</div>
 
         <!-- Quote body: large serif -->
         <p class="quote-text" data-anim="fade-up" data-delay="1">
-          짧은 인용이나 강조하고 싶은 관찰을 여기에 둠.
+          약가 인하는 해마다 반복됨. 제네릭 비중을 낮추지 않고는 이익률을 지킬 수 없음.
         </p>
 
         <!-- Attribution -->
         <div class="quote-attr" data-anim="fade-up" data-delay="3">
-          <span class="label accent">[Source Name]</span>
-          <span class="label muted">[Source Role] · [Context]</span>
+          <span class="label accent">전략기획실 진단 보고서</span>
+          <span class="label muted">2026.11 · 경영위원회 보고</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 7 · LIST light ═══════════════════════════════════════ -->
-      <section class="slide light slide--list">
+      <section class="slide light slide--list has-hd">
         <!-- Chrome bar -->
         <div class="slide-chrome">
           <span
@@ -1740,176 +1742,171 @@
             style="color: var(--c-fg-light-2)"
             data-anim="fade-in"
             data-delay="0"
-            >[Framework]</span
-          >
-          <span
-            class="label"
-            style="color: var(--c-fg-light-2)"
-            data-anim="fade-in"
-            data-delay="0"
-            >07</span
+            >전환 원칙</span
           >
         </div>
 
-        <div class="slide-body">
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1"><em>개량신약</em> 중심 전환은 다섯 원칙으로 운영함</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">포트폴리오 전환의 운영 원칙 5개(2027~2029년)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
           <!-- Left column: intro -->
           <div class="list-head" data-anim="fade-up" data-delay="1">
-            <div class="kicker">[Kicker Label]</div>
-            <h2 class="h2">
-              <em>권장</em> 접근법을 떠받치는 다섯 원칙임
-            </h2>
+            <div class="kicker">투자 판단 기준</div>
             <p class="body" style="color: var(--c-fg-light-2)">
-              목록의 의도가 무엇이고 각 항목을 어떻게 읽을지 안내함.
+              신규 투자와 품목 정리는 아래 순서로 판단함.
             </p>
           </div>
 
           <!-- Right column: bullets -->
           <ul class="bullet-list" data-anim="fade-up" data-delay="2">
             <li>
-              온전한 문장으로 적은 첫 번째 원칙임
+              R&D 예산의 70%를 당뇨·고혈압 개량신약에 배정함
             </li>
             <li>
-              온전한 문장으로 적은 두 번째 원칙임
+              이익률 3% 미만 제네릭 42개 품목은 2028년까지 정리함
             </li>
             <li>
-              온전한 문장으로 적은 세 번째 원칙임
+              신규 품목은 출시 3년 안에 이익률 12%를 넘어야 함
             </li>
-            <li>온전한 문장으로 적은 네 번째 원칙임</li>
-            <li>온전한 문장으로 적은 다섯 번째 원칙임</li>
+            <li>동남아 3개국은 현지 파트너와 공동 판매로 진출함</li>
+            <li>품목별 손익은 분기마다 이사회에 보고함</li>
           </ul>
         </div>
 
         <div class="slide-foot">
           <span class="label" style="color: var(--c-fg-light-2)"></span>
-          <span class="label" style="color: var(--c-fg-light-2)">07 / 18</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 8 · COMPARE dark ════════════════════════════════════ -->
-      <section class="slide dark slide--compare">
+      <section class="slide dark slide--compare has-hd">
         <!-- Chrome bar -->
         <div class="slide-chrome">
           <span class="label muted" data-anim="fade-in" data-delay="0"
-            >[Before] · [After]</span
+            >2026 현재 · 2029 목표</span
           >
-          <span class="label muted" data-anim="fade-in" data-delay="0">08</span>
         </div>
 
-        <div class="slide-body">
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">제네릭 물량 경쟁에서 <em>개량신약</em> 중심으로 옮겨야 함</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">현재 방식과 제안 방식의 매출 구조, 한계, 기대 효과(2026년 대비 2029년)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
           <!-- Left panel: Before -->
           <div class="compare-panel left" data-anim="fade-up" data-delay="1">
-            <div class="compare-label">[현재 상태]</div>
+            <div class="compare-label">현재 · 2026</div>
             <h3 class="h3">
-              현재 상태를 짚는 헤드라인임
+              제네릭 물량으로 매출을 지킴
             </h3>
             <p class="lead" style="color: var(--c-fg-2)">
-              지금 방식과 그 마찰, 바꿔야 할 이유를 설명함.
+              품목 수를 늘려 매출은 지켰으나 약가 인하로 이익이 줄고 있음.
             </p>
             <ul class="bullet-list" style="font-size: var(--sz-body)">
-              <li>현재의 한계나 마찰 요인임</li>
-              <li>현재의 한계나 마찰 요인임</li>
-              <li>현재의 한계나 마찰 요인임</li>
+              <li>제네릭 비중 58%, 판매 품목 186개</li>
+              <li>약가 재평가 때마다 이익 100억 원 이상 감소</li>
+              <li>영업 인력의 60%가 저마진 품목 담당</li>
             </ul>
           </div>
 
           <!-- Right panel: After -->
           <div class="compare-panel right" data-anim="fade-up" data-delay="2">
-            <div class="compare-label after">[제안 상태]</div>
+            <div class="compare-label after">제안 · 2029</div>
             <h3 class="h3">
-              제안 <em>접근법</em>을 짚는 헤드라인임
+              개량신약으로 <em>이익률</em>을 올림
             </h3>
             <p class="lead" style="color: var(--c-fg-2)">
-              개선된 방식, 이를 만들 행동, 기대 성과를 설명함.
+              R&D와 생산 투자를 개량신약에 모아 이익률 12%를 달성함.
             </p>
             <ul class="bullet-list" style="font-size: var(--sz-body)">
-              <li>기대 효과 또는 역량임</li>
-              <li>기대 효과 또는 역량임</li>
-              <li>기대 효과 또는 역량임</li>
+              <li>개량신약 비중 24%에서 45%로 확대</li>
+              <li>제네릭 품목 186개에서 144개로 축소</li>
+              <li>영업이익 520억 원에서 960억 원으로 증가</li>
             </ul>
           </div>
         </div>
 
         <div class="slide-foot">
           <span class="label muted"></span>
-          <span class="label muted">08 / 18</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 9 · EDITORIAL dark ══════════════════════════════════
-           The signature dense layout — editorial newsletter style
+           The signature dense layout, editorial newsletter style
            Chrome: condensed mono section marker
            Headline: roman serif + gold word
            Left col: date log with em-tagged entries
-           Right col: 2x2 mixed-font stat grid (DM Sans number + Source Serif suffix)
+           Right col: 2x2 mixed-font stat grid (숫자 + 접미 단위)
            Bottom: analysis line + sources footer
            ══════════════════════════════════════════════════════════════════ -->
-      <section class="slide dark slide--editorial">
+      <section class="slide dark slide--editorial has-hd">
         <!-- Chrome: section marker left, issue ID right -->
         <div class="slide-chrome">
           <span class="label muted" data-anim="fade-in" data-delay="0"
-            >— § [Section]</span
+            >§ 2026 경과</span
           >
           <span class="label muted" data-anim="fade-in" data-delay="0"
-            >[Deck Name] · [Period] · <span class="accent">[Year]</span></span
+            >포트폴리오 전환 · 2026 · <span class="accent">Q4</span></span
           >
         </div>
 
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">올해 주요 사건 6건 중 4건이 <em>이익</em> 감소 요인임</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">2026년 주요 사건 6건과 핵심 지표 4개(2026년 11월 기준)</p>
+        </header>
+        <div class="slide-body editorial-body" data-hd="body">
         <!-- Week stamp: condensed mono with accent number -->
         <div class="editorial-stamp" data-anim="fade-in" data-delay="1">
-          [Issue] <span class="accent">[N]</span> · [Review Label]
+          Issue <span class="accent">06</span> · 연간 점검
         </div>
-
-        <!-- Headline: roman serif + single gold word -->
-        <h2 class="editorial-hl" data-anim="fade-up" data-delay="2">
-          한 단어를 <em>강조해</em> 풀어낸 에디토리얼 헤드라인임.
-        </h2>
 
         <!-- Two-column body -->
         <div class="editorial-cols" data-anim="fade-up" data-delay="3">
           <!-- Left: date log -->
           <div class="editorial-col-left">
-            <div class="editorial-col-head">[Sequence]</div>
+            <div class="editorial-col-head">주요 사건</div>
             <div class="log-list">
               <div class="log-row">
-                <span class="log-dt">[Date]</span>
+                <span class="log-dt">02.14</span>
                 <span class="log-dd"
-                  >첫 번째 사건이나 관찰이 여기 들어감.
-                  <em>짧은 시사점임.</em></span
+                  >정부가 2027년 약가 재평가 일정을 고시함.
+                  <em>평균 4% 인하 전망.</em></span
                 >
               </div>
               <div class="log-row">
-                <span class="log-dt">[Date]</span>
+                <span class="log-dt">04.01</span>
                 <span class="log-dd"
-                  >두 번째 사건이나 관찰이 여기 들어감.
-                  <em>짧은 시사점임.</em></span
+                  >당뇨 개량신약 CW-201을 출시함.
+                  <em>첫 분기 매출 62억 원.</em></span
                 >
               </div>
               <div class="log-row">
-                <span class="log-dt">[Date]</span>
+                <span class="log-dt">06.20</span>
                 <span class="log-dd"
-                  >세 번째 사건이나 관찰이 여기 들어감.
-                  <em>짧은 시사점임.</em></span
+                  >경쟁사 2곳이 고혈압 제네릭 가격을 내림.
+                  <em>점유율 1.2%p 하락.</em></span
                 >
               </div>
               <div class="log-row">
-                <span class="log-dt">[Date]</span>
+                <span class="log-dt">08.05</span>
                 <span class="log-dd"
-                  >네 번째 사건이 맥락을 더함. 핵심 패턴은 데이터 전반에서
-                  <em>유지됨.</em></span
+                  >원료의약품 수입 단가가 11% 오름.
+                  <em>원가율 0.9%p 상승.</em></span
                 >
               </div>
               <div class="log-row">
-                <span class="log-dt">[Date]</span>
+                <span class="log-dt">09.30</span>
                 <span class="log-dd"
-                  >다섯 번째 사건은 가설 일부를 입증하고 다른
-                  <em>가정을 흔듦.</em></span
+                  >베트남 파트너와 공동 판매 계약을 맺음.
+                  <em>2028년 출시 예정.</em></span
                 >
               </div>
               <div class="log-row">
-                <span class="log-dt">[Date]</span>
+                <span class="log-dt">11.12</span>
                 <span class="log-dd"
-                  >마지막 사건이 흐름을 닫고 다음 질문을
-                  <em>또렷하게 함.</em></span
+                  >3분기 누적 영업이익률이 8.1%로 집계됨.
+                  <em>연간 8.4% 전망.</em></span
                 >
               </div>
             </div>
@@ -1917,29 +1914,29 @@
 
           <!-- Right: 2x2 mixed-font stat grid -->
           <div class="editorial-col-right">
-            <div class="editorial-col-head">[Key Readings]</div>
+            <div class="editorial-col-head">핵심 지표</div>
             <!-- 2x2 grid: roman grotesque number + serif suffix in gold -->
             <div class="stat-4">
               <div class="stat-4-cell">
-                <div class="stat-4-val">[A]<em>%</em></div>
-                <div class="stat-4-label">지표 라벨 · [세그먼트] · [기간]</div>
+                <div class="stat-4-val">8.4<em>%</em></div>
+                <div class="stat-4-label">영업이익률 · 전사 · 2026년 전망</div>
               </div>
               <div class="stat-4-cell">
-                <div class="stat-4-val">[B]<em>x</em></div>
+                <div class="stat-4-val">1.9<em>x</em></div>
                 <div class="stat-4-label">
-                  지표 라벨 vs. 비교 기간
+                  개량신약 이익률 · 제네릭 대비
                 </div>
               </div>
               <div class="stat-4-cell">
-                <div class="stat-4-val">[C]<em>pt</em></div>
+                <div class="stat-4-val">-1.2<em>%p</em></div>
                 <div class="stat-4-label">
-                  지표 라벨 · [세그먼트]
+                  고혈압 제네릭 점유율 · 전년 대비
                 </div>
               </div>
               <div class="stat-4-cell">
-                <div class="stat-4-val">+<em>[D]</em></div>
+                <div class="stat-4-val">+<em>62</em></div>
                 <div class="stat-4-label">
-                  선정 그룹 전체의 순변동
+                  CW-201 첫 분기 매출 · 억 원
                 </div>
               </div>
             </div>
@@ -1948,88 +1945,83 @@
 
         <!-- Analysis line below the columns -->
         <div class="editorial-analysis" data-anim="fade-in" data-delay="4">
-          위 흐름을 종합한 분석임. 무엇이 바뀌었고 왜 중요하며 어떤 결정이 필요한지 밝힘.
+          약가와 원가 압력은 해마다 반복됨. 개량신약 한 품목이 첫 분기에 62억 원을 낸 만큼 투자를 개량신약에 모으는 안을 권고함.
+        </div>
         </div>
 
         <!-- Footer: sources left, page right -->
         <div class="slide-foot">
           <span class="label muted"
-            >Sources: [Source A] · [Source B] · [Source C] · [Source D]</span
+            >Sources: 재무팀 손익 집계 · 약가 고시 · 처방 데이터 패널 · 2026.11</span
           >
-          <span class="label muted">09 / 18</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 10 · DENSE dark ══════════════════════════════════════ -->
-      <section class="slide dark slide--dense">
+      <section class="slide dark slide--dense has-hd" data-hd-nosub>
         <!-- Chrome bar -->
         <div class="slide-chrome">
           <span class="label muted" data-anim="fade-in" data-delay="0"
-            >[Deep Dive]</span
+            >심층 분석</span
           >
-          <span class="label muted" data-anim="fade-in" data-delay="0">10</span>
         </div>
 
-        <!-- Headline with gold emphasis -->
-        <h2 class="dense-hl" data-anim="fade-up" data-delay="1">
-          <em>핵심</em> 트레이드오프를 짚어내는 장문 헤드라인임
-        </h2>
-
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1"><em>속도</em>와 재무 부담을 따져 3년 분할 투자를 택함</h2>
+</header>
         <!-- Two-column analysis text -->
-        <div class="dense-cols slide-body" data-anim="fade-up" data-delay="2">
+        <div class="dense-cols slide-body" data-hd="body" data-anim="fade-in" data-delay="2">
           <!-- Left column -->
           <div class="dense-col">
-            <h4>[논점 A]</h4>
+            <h4>빠른 전환의 근거</h4>
             <p>
-              첫 문단은 논점의 한 측면을 풂. 핵심 메시지에 무게가 더 필요하면
-              <em>강조 문구</em>를 함께 씀.
+              약가 재평가는 2027년 상반기에 적용됨. 개량신약 2개를 2028년까지 내놓지 못하면
+              <em>이익률 6%대</em>가 2년 넘게 이어짐.
             </p>
             <p>
-              두 번째 문단은 근거, 실행 내역, 사례를 더해
-              논거를 단단히 굳힘.
+              CW-201은 출시 첫 분기에 62억 원을 냈고,
+              후속 품목 CW-305는 임상 3상을 마쳤음.
             </p>
             <p>
-              마지막은 시사점으로 닫음. 독자가 권고안을 이해하도록
-              논리를 또렷하게 정리함.
+              CW-305 출시를 1년 앞당기면
+              3년 누적 영업이익이 약 210억 원 늘어남.
             </p>
           </div>
 
           <!-- Right column -->
           <div class="dense-col">
-            <h4>[논점 B]</h4>
+            <h4>재무 부담의 근거</h4>
             <p>
-              첫 문단은 논점의 다른 측면을 풂.
-              대비되는 원칙을 <em>강조 문구</em>로 부각함.
+              1,800억 원을 한 해에 집행하면
+              순차입금이 EBITDA의 <em>3.1배</em>까지 오름.
             </p>
             <p>
-              두 번째 문단에 보조 근거를 채움. 이 단은
-              왼쪽 단과 의도한 균형을 이뤄야 함.
+              3년에 나눠 집행하면 배율은 최고 2.2배로,
+              내부 기준 2.5배 아래에 머묾.
             </p>
             <p>
-              실용적인 시사점으로 닫고, 논점을 이 발표가
-              뒷받침하려는 의사결정과 다시 이음.
+              그래서 R&D는 2027년에 먼저 집행하고,
+              설비와 해외 투자는 2028년 이후로 나누는 안을 권고함.
             </p>
           </div>
         </div>
 
         <div class="slide-foot">
-          <span class="label muted">[Analysis Label] · [Period]</span>
-          <span class="label muted">10 / 18</span>
+          <span class="label muted">전략기획실 분석 · 2026.11</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 11 · STATEMENT dark (replaces broken fullbleed) ════════════════ -->
-      <section class="slide dark slide--statement">
+      <section class="slide dark slide--statement" data-hd-skip>
         <div class="slide-chrome">
           <span class="label muted" data-anim="fade-in" data-delay="0"
-            >[Perspective]</span
+            >권고</span
           >
-          <span class="label muted" data-anim="fade-in" data-delay="0">11</span>
         </div>
         <div class="slide-body">
           <div class="statement-body">
             <div class="kicker" data-anim="fade-in" data-delay="1">
-              [Kicker Label]
+              이사회 결정 사항
             </div>
             <div class="rule" data-anim="reveal-right" data-delay="2"></div>
             <h1
@@ -2038,21 +2030,20 @@
               data-anim="fade-up"
               data-delay="3"
             >
-              두 번째 선언 슬라이드는 한층 날카로운 <em>마무리</em> 문장으로 논점을 굳힘.
+              3년간 1,800억 원을 투자해 <em>2029년</em> 영업이익률 12%를 달성함.
             </h1>
           </div>
         </div>
         <div class="slide-foot">
           <span class="label muted"></span>
-          <span class="label muted">11 / 18</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 12 · END dark ════════════════════════════════════════ -->
-      <section class="slide dark slide--end">
+      <section class="slide dark slide--end" data-hd-skip>
         <!-- Kicker: organization placeholder -->
         <div class="kicker" data-anim="fade-in" data-delay="0">
-          [Organization]
+          청운제약 전략기획실
         </div>
 
         <!-- Gold rule -->
@@ -2065,7 +2056,7 @@
           data-anim="fade-up"
           data-delay="2"
         >
-          한 구절을 <em>강조해</em> 닫아주는 마무리 헤드라인임.
+          12월 18일 이사회에서 <em>투자 승인</em>을 요청함.
         </h1>
 
         <!-- Contact line -->
@@ -2075,132 +2066,123 @@
           data-anim="fade-up"
           data-delay="3"
         >
-          [Author Name] · [email@example.com] · [website.example]
+          전략기획실장 한도윤 · strategy@cheongwoon.example · 내선 2400
         </p>
       </section>
 
-      <!-- SLIDE 11 · CHART  (dark — bar chart with gold accent bar) -->
-      <section class="slide slide--chart dark">
+      <!-- SLIDE 11 · CHART  (dark, bar chart with gold accent bar) -->
+      <section class="slide slide--chart dark has-hd">
         <header class="slide-chrome">
-          <span class="label muted">§ [Metrics]</span>
-          <span class="label muted">13</span>
+          <span class="label muted">§ 성장 근거</span>
         </header>
-        <div class="slide-body">
-          <div class="chart-header">
-            <h2 class="h2" data-anim="fade-up" data-delay="0">
-              <em>강조</em>를 담은 차트 헤드라인임
-            </h2>
-            <span class="caption muted" data-anim="fade-in" data-delay="1"
-              >[Unit] · [Scope] · [Period]</span
-            >
-          </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">개량신약 매출이 4년 만에 <em>3.3배</em>로 늘어남</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">개량신약 매출 추이(억 원, 2022~2026년 전망)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
           <div class="chart-wrapper" data-anim="fade-up" data-delay="2">
             <div class="bar-track">
               <div class="bar-col">
-                <span class="bar-val">[A]</span>
+                <span class="bar-val">450</span>
                 <div class="bar-fill" style="height: 9cqh"></div>
               </div>
               <div class="bar-col">
-                <span class="bar-val">[B]</span>
+                <span class="bar-val">700</span>
                 <div class="bar-fill" style="height: 14cqh"></div>
               </div>
               <div class="bar-col">
-                <span class="bar-val">[C]</span>
+                <span class="bar-val">1,000</span>
                 <div class="bar-fill" style="height: 20cqh"></div>
               </div>
               <div class="bar-col">
-                <span class="bar-val">[D]</span>
+                <span class="bar-val">1,290</span>
                 <div class="bar-fill" style="height: 26cqh"></div>
               </div>
               <div class="bar-col">
-                <span class="bar-val hi">[E]</span>
+                <span class="bar-val hi">1,490</span>
                 <div class="bar-fill accent" style="height: 30cqh"></div>
               </div>
             </div>
             <div class="chart-baseline"></div>
             <div class="bar-track" style="height: auto; gap: 4cqw; padding-left: 0.5cqw; align-items: flex-start;">
-              <span class="bar-x-label" style="flex: 1; text-align: left;">[T1]</span>
-              <span class="bar-x-label" style="flex: 1; text-align: left;">[T2]</span>
-              <span class="bar-x-label" style="flex: 1; text-align: left;">[T3]</span>
-              <span class="bar-x-label" style="flex: 1; text-align: left;">[T4]</span>
-              <span class="bar-x-label" style="flex: 1; text-align: left;">[T5]</span>
+              <span class="bar-x-label" style="flex: 1; text-align: left;">2022</span>
+              <span class="bar-x-label" style="flex: 1; text-align: left;">2023</span>
+              <span class="bar-x-label" style="flex: 1; text-align: left;">2024</span>
+              <span class="bar-x-label" style="flex: 1; text-align: left;">2025</span>
+              <span class="bar-x-label" style="flex: 1; text-align: left;">2026E</span>
             </div>
           </div>
           <p class="chart-source" data-anim="fade-in" data-delay="3">
-            Source: [Source] · [Period]
+            Source: 재무팀 제품군별 매출 · 2026.11
           </p>
         </div>
         <footer class="slide-foot">
-          <span class="label muted">[Organization] · [Period]</span>
-          <span class="label muted">13 / 18</span>
+          <span class="label muted">청운제약 · 2026.12</span>
         </footer>
       </section>
 
-      <!-- SLIDE 12 · DIAGRAM  (light cream — 4-step investment process) -->
-      <section class="slide slide--diagram light">
+      <!-- SLIDE 12 · DIAGRAM  (light cream~4-step investment process) -->
+      <section class="slide slide--diagram light has-hd" data-hd-nosub>
         <header class="slide-chrome">
-          <span class="label muted">프로세스</span>
-          <span class="label muted">14</span>
+          <span class="label muted">투자 심사</span>
         </header>
-        <div class="slide-body">
-          <h2 class="h2" data-anim="fade-up" data-delay="0">
-            <em>강조</em>를 담은 4단계 프로세스임
-          </h2>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">신규 개량신약은 <em>4단계</em> 관문을 거쳐 투자함</h2>
+</header>
+        <div class="slide-body" data-hd="body">
           <div class="flow" data-anim="fade-up" data-delay="1">
             <div class="flow-step">
               <div class="flow-num">01</div>
-              <div class="flow-title">1단계</div>
+              <div class="flow-title">후보 발굴</div>
               <div class="flow-desc">
-                작업 흐름의 첫 단계를 짧게 소개함.
+                처방 데이터로 시장 규모 500억 원 이상 품목을 고름.
               </div>
             </div>
             <div class="flow-arrow">→</div>
             <div class="flow-step">
               <div class="flow-num">02</div>
-              <div class="flow-title">2단계</div>
+              <div class="flow-title">타당성 검토</div>
               <div class="flow-desc">
-                작업 흐름의 두 번째 단계를 짧게 소개함.
+                개발비 대비 5년 누적 이익 2배 이상을 확인함.
               </div>
             </div>
             <div class="flow-arrow">→</div>
             <div class="flow-step">
               <div class="flow-num">03</div>
-              <div class="flow-title">3단계</div>
+              <div class="flow-title">임상·허가</div>
               <div class="flow-desc">
-                작업 흐름의 세 번째 단계를 짧게 소개함.
+                임상 단계마다 이사회 보고 후 다음 예산을 집행함.
               </div>
             </div>
             <div class="flow-arrow">→</div>
             <div class="flow-step">
               <div class="flow-num">04</div>
-              <div class="flow-title">4단계</div>
+              <div class="flow-title">출시·점검</div>
               <div class="flow-desc">
-                작업 흐름의 네 번째 단계를 짧게 소개함.
+                출시 3년 안에 이익률 12%에 못 미치면 판매 전략을 다시 짬.
               </div>
             </div>
           </div>
         </div>
         <footer class="slide-foot">
-          <span class="label muted">[Organization] · [Period]</span>
-          <span class="label muted">14 / 18</span>
+          <span class="label muted">청운제약 · 2026.12</span>
         </footer>
       </section>
 
       <!-- ═══════ SLIDE 13 · PIE CHART dark ════════════════════════════════ -->
-      <section class="slide dark slide--pie">
+      <section class="slide dark slide--pie has-hd">
         <!-- Chrome bar -->
         <div class="slide-chrome">
           <span class="label muted" data-anim="fade-in" data-delay="0"
-            >[Breakdown]</span
+            >투자 배분</span
           >
-          <span class="label muted" data-anim="fade-in" data-delay="0">15</span>
         </div>
 
-        <div class="slide-body">
-          <!-- Headline -->
-          <h2 class="h2" data-anim="fade-up" data-delay="1">
-            <em>카테고리</em>별 비중임
-          </h2>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">투자 1,800억 원 중 <em>65%</em>를 R&D에 배정함</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">투자 항목 4개의 비중(%, 2027~2029년 누적)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
 
           <!-- Donut + legend row -->
           <div class="pie-row" data-anim="fade-in" data-delay="2">
@@ -2234,180 +2216,173 @@
                   class="pie-swatch"
                   style="background: var(--c-accent)"
                 ></div>
-                <span class="pie-item-label">Category A</span>
+                <span class="pie-item-label">후기 임상(CW-305 외)</span>
                 <span class="pie-item-val">35%</span>
               </div>
               <div class="pie-item">
                 <div class="pie-swatch" style="background: #3d5475"></div>
-                <span class="pie-item-label">Category B</span>
+                <span class="pie-item-label">초기 파이프라인</span>
                 <span class="pie-item-val">30%</span>
               </div>
               <div class="pie-item">
                 <div class="pie-swatch" style="background: #526880"></div>
-                <span class="pie-item-label">Category C</span>
+                <span class="pie-item-label">오송 공장 자동화</span>
                 <span class="pie-item-val">22%</span>
               </div>
               <div class="pie-item">
                 <div class="pie-swatch" style="background: #2d3f55"></div>
-                <span class="pie-item-label">Category D</span>
+                <span class="pie-item-label">동남아 판매망</span>
                 <span class="pie-item-val">13%</span>
               </div>
-              <div class="pie-total">Total: [N] · As of [Period]</div>
+              <div class="pie-total">합계 1,800억 원 · 2027~2029년</div>
             </div>
           </div>
 
           <p class="chart-source" data-anim="fade-in" data-delay="3">
-            Source: [Source] · [Period]
+            Source: 재무팀 투자 계획안 · 2026.11
           </p>
         </div>
 
         <div class="slide-foot">
-          <span class="label muted">[Organization] · [Period]</span>
-          <span class="label muted">15 / 18</span>
+          <span class="label muted">청운제약 · 2026.12</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 14 · PYRAMID dark ══════════════════════════════════ -->
-      <section class="slide dark slide--pyramid">
+      <section class="slide dark slide--pyramid has-hd" data-hd-nosub>
         <!-- Chrome bar -->
         <div class="slide-chrome">
           <span class="label muted" data-anim="fade-in" data-delay="0"
-            >[Hierarchy]</span
+            >우선순위</span
           >
-          <span class="label muted" data-anim="fade-in" data-delay="0">16</span>
         </div>
 
-        <div class="slide-body">
-          <!-- Headline -->
-          <h2 class="h2" data-anim="fade-up" data-delay="1">
-            우선순위 <em>체계</em>임
-          </h2>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">투자 우선순위는 <em>5단계</em> 기준으로 정함</h2>
+</header>
+        <div class="slide-body" data-hd="body">
 
           <!-- Pyramid levels, narrowest at top -->
           <div class="pyramid" data-anim="fade-up" data-delay="2">
             <div class="pyr-level">
               <span class="pyr-name">1단계</span>
               <span class="pyr-desc"
-                >최상위 원칙 · 의사결정 기준</span
+                >품질·안전 기준 충족</span
               >
             </div>
             <div class="pyr-level">
               <span class="pyr-name">2단계</span>
               <span class="pyr-desc"
-                >차상위 원칙 · 의사결정 기준</span
+                >약가 인하 품목 대체</span
               >
             </div>
             <div class="pyr-level">
               <span class="pyr-name">3단계</span>
-              <span class="pyr-desc">3차 원칙 · 의사결정 기준</span>
+              <span class="pyr-desc">이익률 12% 이상 신규 품목</span>
             </div>
             <div class="pyr-level">
               <span class="pyr-name">4단계</span>
-              <span class="pyr-desc">지원 계층 · 운영 기준</span>
+              <span class="pyr-desc">생산 원가 절감 설비</span>
             </div>
             <div class="pyr-level">
               <span class="pyr-name">5단계</span>
               <span class="pyr-desc"
-                >기반 계층 · 상시 실행 영역</span
+                >해외 판매망과 영업 역량</span
               >
             </div>
           </div>
         </div>
 
         <div class="slide-foot">
-          <span class="label muted">[Organization] · [Period]</span>
-          <span class="label muted">16 / 18</span>
+          <span class="label muted">청운제약 · 2026.12</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 15 · VERTICAL TIMELINE dark ═════════════════════════ -->
-      <section class="slide dark slide--vtimeline">
+      <section class="slide dark slide--vtimeline has-hd">
         <!-- Chrome bar -->
         <div class="slide-chrome">
           <span class="label muted" data-anim="fade-in" data-delay="0"
-            >[Timeline]</span
+            >로드맵</span
           >
-          <span class="label muted" data-anim="fade-in" data-delay="0">17</span>
         </div>
 
-        <!-- Section headline with em -->
-        <h2 class="vt-hl" data-anim="fade-up" data-delay="1">
-          출발점에서 <em>현재</em>까지임
-        </h2>
-
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">개량신약 전환은 <em>2028년</em> CW-305 출시로 1차 완료됨</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">2025~2028년 주요 마일스톤 4개</p>
+        </header>
         <!-- Timeline: 3-column grid: date | spine | content -->
+        <div class="slide-body" data-hd="body">
         <div class="vtimeline" data-anim="fade-up" data-delay="2">
           <!-- Event 1 -->
-          <div class="vt-date">[Year 1]</div>
+          <div class="vt-date">2025</div>
           <div class="vt-spine"></div>
           <div class="vt-content">
-            <div class="vt-title">마일스톤 1</div>
+            <div class="vt-title">전용 라인 준공</div>
             <p class="vt-body">
-              첫 마일스톤과 거기서 나온 성과를 다룸.
+              오송 공장에 개량신약 전용 라인을 짓고 CW-201 허가를 받음.
             </p>
           </div>
 
           <!-- Event 2 -->
-          <div class="vt-date">[Year 2]</div>
+          <div class="vt-date">2026</div>
           <div class="vt-spine"></div>
           <div class="vt-content">
-            <div class="vt-title">마일스톤 2</div>
+            <div class="vt-title">CW-201 출시</div>
             <p class="vt-body">
-              두 번째 마일스톤을 다루고, 핵심 시사점은 <em>강조</em>로 표시함.
+              첫 분기 매출 62억 원을 냈고 <em>CW-305</em> 임상 3상을 마침.
             </p>
           </div>
 
           <!-- Event 3 -->
-          <div class="vt-date">[Year 3]</div>
+          <div class="vt-date">2027</div>
           <div class="vt-spine"></div>
           <div class="vt-content">
-            <div class="vt-title">마일스톤 3</div>
+            <div class="vt-title">약가 재평가 대응</div>
             <p class="vt-body">
-              세 번째 마일스톤과 범위 변경 내용을 다룸.
+              제네릭 평균 약가가 4% 내려감. 저마진 품목 정리를 시작함.
             </p>
           </div>
 
           <!-- Event 4 -->
-          <div class="vt-date">[Year 4]</div>
+          <div class="vt-date">2028</div>
           <div class="vt-spine"></div>
           <div class="vt-content">
-            <div class="vt-title">마일스톤 4</div>
+            <div class="vt-title">CW-305 출시</div>
             <p class="vt-body">
-              현재 마일스톤과 거기 담긴 <em>집중 영역</em>을 다룸.
+              고혈압 복합제 CW-305를 출시하고 <em>베트남</em> 공동 판매를 시작함.
             </p>
           </div>
         </div>
+        </div>
 
         <div class="slide-foot">
-          <span class="label muted">[Organization] · [Period]</span>
-          <span class="label muted">17 / 18</span>
+          <span class="label muted">청운제약 · 2026.12</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 16 · CYCLE PROCESS dark ════════════════════════════ -->
-      <section class="slide dark slide--cycle">
+      <section class="slide dark slide--cycle has-hd" data-hd-nosub>
         <!-- Chrome bar -->
         <div class="slide-chrome">
           <span class="label muted" data-anim="fade-in" data-delay="0"
-            >[Process]</span
+            >운영 사이클</span
           >
-          <span class="label muted" data-anim="fade-in" data-delay="0">18</span>
         </div>
 
-        <div class="slide-body">
-          <!-- Headline -->
-          <h2 class="h2" data-anim="fade-up" data-delay="1">
-            <em>운영</em> 사이클임
-          </h2>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">품목 손익은 <em>분기</em>마다 4단계로 점검함</h2>
+</header>
+        <div class="slide-body" data-hd="body">
 
           <!-- 2×2 cycle grid -->
           <div class="cycle-grid" data-anim="fade-up" data-delay="2">
             <!-- Step 01: top-left -->
             <div class="cycle-step">
               <div class="cycle-num">01</div>
-              <div class="cycle-title">1단계</div>
+              <div class="cycle-title">손익 집계</div>
               <div class="cycle-desc">
-                사이클이 어떻게 출발하고 어떤 입력으로 작업을 시작하는지 살펴봄.
+                분기 마감 후 2주 안에 전 품목의 손익을 집계함.
               </div>
             </div>
 
@@ -2417,9 +2392,9 @@
             <!-- Step 02: top-right -->
             <div class="cycle-step">
               <div class="cycle-num">02</div>
-              <div class="cycle-title">2단계</div>
+              <div class="cycle-title">기준 대조</div>
               <div class="cycle-desc">
-                입력을 검토·다듬기·검증하는 방식을 살펴봄.
+                이익률 3% 미만이 2분기 이어진 품목을 정리 후보로 올림.
               </div>
             </div>
 
@@ -2435,9 +2410,9 @@
             <!-- Step 04: bottom-left -->
             <div class="cycle-step">
               <div class="cycle-num">04</div>
-              <div class="cycle-title">4단계</div>
+              <div class="cycle-title">이사회 보고</div>
               <div class="cycle-desc">
-                결과를 실행·지원·개선하는 방식을 살펴봄.
+                결정 내역과 이익 영향을 다음 분기 이사회에 보고함.
               </div>
             </div>
 
@@ -2447,17 +2422,16 @@
             <!-- Step 03: bottom-right -->
             <div class="cycle-step">
               <div class="cycle-num">03</div>
-              <div class="cycle-title">3단계</div>
+              <div class="cycle-title">정리 결정</div>
               <div class="cycle-desc">
-                의사결정 지점과 다음 단계로 넘어가는 기준을 살펴봄.
+                경영위원회가 판매 중단 또는 가격 조정을 결정함.
               </div>
             </div>
           </div>
         </div>
 
         <div class="slide-foot">
-          <span class="label muted">[Organization] · [Period]</span>
-          <span class="label muted">18 / 18</span>
+          <span class="label muted">청운제약 · 2026.12</span>
         </div>
       </section>
     </div>
@@ -2466,7 +2440,7 @@
     <script>
       /* ══════════════════════════════════════════════════════════════════════
          SIGNAL PRESENTATION ENGINE
-         Self-contained navigation: keyboard, touch, mouse-wheel, nav-dots.
+         Self-contained navigation: keyboard, touch, mouse-wheel.
          No external dependencies.
          ══════════════════════════════════════════════════════════════════════ */
       (function () {
@@ -2475,33 +2449,22 @@
         /* ── State ─────────────────────────────────────────────────────────── */
         const deck = document.getElementById("deck");
         const slides = Array.from(document.querySelectorAll(".slide"));
-        const dotsEl = document.getElementById("nav-dots");
-        const counter = document.getElementById("slide-counter");
         const total = slides.length;
         let current = 0;
         let animating = false;
 
-        /* ── Bootstrap: set deck width, build nav dots ─────────────────────── */
+        /* ── Bootstrap: set deck width ─────────────────────────────────────── */
         function init() {
-          // The deck is one wide strip — width equals N full viewports
+          // The deck is one wide strip, width equals N full viewports
           deck.style.width = total + "00cqw";
-
-          // Build one dot per slide
-          slides.forEach(function (_, i) {
-            const btn = document.createElement("button");
-            btn.className = "nav-dot";
-            btn.setAttribute("aria-label", "Go to slide " + (i + 1));
-            btn.addEventListener("click", function () {
-              goTo(i);
-            });
-            dotsEl.appendChild(btn);
-          });
 
           // Activate the first slide immediately
           goTo(0, true); // true = skip transition on load
         }
 
         /* ── goTo: the single source of truth for navigation ───────────────── */
+        /* 공통 스크롤 모드와 전체화면 전환이 부르는 장 이동(0부터) */
+        window.showSlide = function (i) { animating = false; goTo(i, true); };
         function goTo(index, instant) {
           // Clamp to valid range
           index = Math.max(0, Math.min(total - 1, index));
@@ -2532,14 +2495,6 @@
           current = index;
           const next = slides[current];
           next.classList.add("is-active");
-
-          // Update nav dots
-          Array.from(dotsEl.children).forEach(function (dot, i) {
-            dot.classList.toggle("is-active", i === current);
-          });
-
-          // Update counter: "3 / 12"
-          counter.textContent = current + 1 + " / " + total;
 
           // Unlock after transition completes
           const delay = instant
@@ -2631,55 +2586,330 @@
       })();
     </script>
   </div>
-<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
-<div class="sl-fs" role="toolbar" aria-label="화면 조작">
-  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
+  <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <span class="sl-nav-count" aria-live="polite"><span class="sl-nav-cur">1</span> / <span class="sl-nav-total">1</span></span>
+  <button class="sl-nav-btn sl-nav-next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+  <span class="sl-nav-div" aria-hidden="true"></span>
+  <button class="sl-nav-btn sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
     <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
     <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
   </button>
 </div>
 <style>
-  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
-  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
-  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
-  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
-  .sl-fs-btn:focus { outline: none; }
-  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
+  @media screen {
+    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+    html.sl-black body::before, html.sl-black body::after { display: none !important; }
+  }
+  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+  .sl-nav-btn:focus { outline: none; }
+  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
   .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
   :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
-  @media print { .sl-fs { display: none !important; } }
+  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
+     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
+  @media screen {
+    html.sl-pending .sl-frame { visibility: hidden; }
+    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+  }
+  @media print { .sl-cell { display: contents !important; } }
 </style>
 <script>
 (function () {
-  var bar = document.querySelector('.sl-fs');
-  var btn = bar.querySelector('.sl-fs-btn');
+  var d = document, root = d.documentElement, W = window;
+  var bar = d.querySelector('.sl-nav');
+  var frame = d.querySelector('.sl-frame');
+  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+
+  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
+  if (frame) {
+    var cs = getComputedStyle(d.body);
+    var bg = cs.backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+      frame.style.backgroundImage = cs.backgroundImage;
+      frame.style.backgroundSize = cs.backgroundSize;
+      frame.style.backgroundRepeat = cs.backgroundRepeat;
+      frame.style.backgroundPosition = cs.backgroundPosition;
+    }
+    root.classList.add('sl-black');
+  }
+
+  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
+  var C = W.SL_SCROLL || {};
+  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  if (canScroll) root.classList.add('sl-pending');
+
+  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
+  function slides() {
+    var scope = frame || d;
+    var all = scope.querySelectorAll(C.slides || '.slide');
+    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+  }
+  function shown(el) {
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+  }
+  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+
+  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
+  function presIndex() {
+    var l = slides(), i;
+    if (C.current) return clamp(C.current(), l.length);
+    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+    return 0;
+  }
+  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+  function presGo(i) {
+    if (C.go) return C.go(i);
+    if (typeof W.showSlide === 'function') return W.showSlide(i);
+    var n = slides().length, k;
+    for (k = 0; k < n; k++) key('ArrowLeft', 37);
+    for (k = 0; k < i; k++) key('ArrowRight', 39);
+  }
+
+  /* ===== 스크롤 모드 ===== */
+  function mark(s, on) {
+    if (act) s.classList.toggle(act, on);
+    s.classList.toggle('sl-seen', on);
+  }
+  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
+  function reveal(k) {
+    if (seen[k]) return;
+    seen[k] = true;
+    var s = list[k];
+    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+    if (fn) {
+      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
+      var els = [];
+      list.forEach(function (el, j) {
+        els.push(el);
+        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+      });
+      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+      var y = W.scrollY, url = location.href;
+      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
+      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+      els.forEach(function (el, j) {
+        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+      });
+      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+      if (W.scrollY !== y) W.scrollTo(0, y);
+    }
+    mark(s, true);
+  }
+  function onIO(entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+    });
+  }
+  function scrollCur() {
+    var n = cells.length;
+    if (!n) return 0;
+    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+    var h = cells[0].getBoundingClientRect().height;
+    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+    return c;
+  }
+  function toCell(i, smooth) {
+    var c = cells[clamp(i, cells.length)];
+    if (!c) return;
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function enterScroll(i) {
+    if (scrollOn || !canScroll) return;
+    list = slides();
+    if (!list.length) return;
+    scrollOn = true;
+    if (seen.length !== list.length) seen = list.map(function () { return false; });
+    i = clamp(i, list.length);
+    seen[i] = true;
+    cells = list.map(function (s) {
+      var c = d.createElement('div');
+      c.className = 'sl-cell';
+      if (cellBg) c.style.cssText = cellBg;
+      s.parentNode.insertBefore(c, s);
+      c.appendChild(s);
+      return c;
+    });
+    root.classList.add('sl-scroll');
+    list.forEach(function (s, k) { mark(s, seen[k]); });
+    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+    cells.forEach(function (c) { io.observe(c); });
+    toCell(i, false);
+    cur = i;
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function leaveScroll() {
+    if (!scrollOn) return;
+    var i = scrollCur();
+    io.disconnect();
+    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+    cells = [];
+    scrollOn = false;
+    root.classList.remove('sl-scroll');
+    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+    W.scrollTo(0, 0);
+    presGo(i);
+    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function scrollStep(dir) {
+    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+    aim = clamp(base + dir, cells.length);
+    aimAt = Date.now();
+    toCell(aim, true);
+  }
+  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+
+  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
+  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+  guard('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key;
+    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+    e.stopImmediatePropagation();
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+  });
+  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+  });
+  guard('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+    var go = t.closest('[data-go]');
+    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+  });
+
+  function sync() {
+    var l = scrollOn ? list : slides(), c = 0;
+    if (scrollOn) c = cur;
+    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+    curEl.textContent = l.length ? c + 1 : 0;
+    totalEl.textContent = l.length;
+    prevBtn.disabled = c <= 0;
+    nextBtn.disabled = c >= l.length - 1;
+  }
+  function step(dir) {
+    if (scrollOn) { scrollStep(dir); return; }
+    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+    setTimeout(sync, 60); setTimeout(sync, 400);
+  }
+  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
+  function toggleFs() {
+    if (!hasFsApi) {
+      if (!canScroll) return;
+      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+      root.classList.toggle('sl-fake', fake);
+      return;
+    }
+    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+  function onFs() {
+    if (isFs()) leaveScroll();
+    else if (!fake) enterScroll(presIndex());
+  }
+  d.addEventListener('fullscreenchange', onFs);
+  d.addEventListener('webkitfullscreenchange', onFs);
+  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+
   var timer = null;
   function show() {
+    sync();
     bar.setAttribute('data-visible', '');
     clearTimeout(timer);
     timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
   }
-  function toggle() {
-    var d = document;
-    if (d.fullscreenElement || d.webkitFullscreenElement) {
-      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-    } else {
-      var el = d.documentElement;
-      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-    }
-  }
-  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
-  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
     bar.addEventListener(t, function (e) { e.stopPropagation(); });
   });
   bar.addEventListener('mouseleave', show);
-  document.addEventListener('mousemove', show, { passive: true });
-  document.addEventListener('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    var t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  d.addEventListener('mousemove', show, { passive: true });
+  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+  d.addEventListener('keydown', function (e) {
+    setTimeout(sync, 60); setTimeout(sync, 400);
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'Escape' && fake) toggleFs();
   });
+  var ticking = 0;
+  W.addEventListener('scroll', function () {
+    if (!scrollOn || ticking) return;
+    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+  }, { passive: true });
+  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
+  var pending = 0;
+  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+  d.addEventListener('transitionend', later, true);
+  W.addEventListener('load', sync);
+
+  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
+  function start() {
+    list = slides();
+    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+    if (canScroll && !isFs()) {
+      var fc = getComputedStyle(frame);
+      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+      enterScroll(h ? h - 1 : presIndex());
+    }
+    root.classList.remove('sl-pending');
+    sync();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 </body>

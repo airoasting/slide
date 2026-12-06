@@ -3,26 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>블랙 옐로 - AI ROASTING</title>
+    <title>브랜드 리뉴얼 제안 - AI ROASTING</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!--
-      Studio style uses three font families:
-        1. Barlow 900       — the entire display and heading system; becomes graphic at scale
-        2. Barlow 400/500   — body, lead paragraphs
-        3. IBM Plex Mono    — footer metadata, slide counters, caption labels
-        4. Noto Sans SC     — Chinese fallback for all roles
+      Studio style uses one font family, Pretendard:
+        1. Pretendard 900, the display and heading system; becomes graphic at scale
+        2. Pretendard 400/500, body, lead paragraphs
+        3. Pretendard 500, footer metadata and caption labels
     -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
 
     <style>
       /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE A · TOKENS  —  STUDIO STYLE                                    ║
+   ║  ZONE A · TOKENS, STUDIO STYLE                                    ║
    ║                                                                      ║
    ║  Replace this block to change the visual style entirely.             ║
    ║  Every color, font, and size in this file reads from these vars.     ║
@@ -30,18 +23,18 @@
    ╚══════════════════════════════════════════════════════════════════════╝ */
       :root {
         /* ── Palette ──────────────────────────────────────────────────────── */
-        /* Near-black: the dark slide background — warm dark, not cold neutral */
+        /* Near-black: the dark slide background, warm dark, not cold neutral */
         --c-bg: #1c1c1c;
         /* Slightly lighter near-black for secondary dark surfaces */
         --c-bg-alt: #242422;
-        /* Acid yellow: THE light slide background — yellow is the environment, not an accent */
+        /* Acid yellow: THE light slide background, yellow is the environment, not an accent */
         --c-bg-light: #f5d200;
         /* Slightly cooler yellow for secondary light surfaces */
         --c-bg-light-alt: #f0cc00;
 
-        /* Primary text on dark: acid yellow — the only colour on dark slides */
+        /* Primary text on dark: acid yellow, the only colour on dark slides */
         --c-fg: #f5d200;
-        /* Secondary text on dark: yellow at 58% opacity — muted but still warm */
+        /* Secondary text on dark: yellow at 58% opacity, muted but still warm */
         --c-fg-2: rgba(245, 210, 0, 0.58);
         /* Tertiary / hint text on dark: yellow at 32% */
         --c-fg-3: rgba(245, 210, 0, 0.32);
@@ -60,35 +53,44 @@
         --c-border-light: rgba(28, 28, 28, 0.18);
 
         /* ── Typography ──────────────────────────────────────────────────── */
-        /* Display + Heading: Barlow 900 — grotesque at max weight becomes a graphic object */
-        --f-display: "Barlow", "Pretendard Variable", "Pretendard", "Noto Sans SC", sans-serif;
-        --f-heading: "Barlow", "Pretendard Variable", "Pretendard", "Noto Sans SC", sans-serif;
-        /* Body: Barlow 400/500 — same family, steps back as weight drops */
-        --f-body: "Pretendard Variable", "Pretendard", "Barlow", "Noto Sans SC", system-ui, sans-serif;
-        /* Mono: IBM Plex Mono — metadata, counters, footer columns */
-        --f-mono: "IBM Plex Mono", monospace;
+        /* Display + Heading: Pretendard 900, grotesque at max weight becomes a graphic object */
+        --f-display: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        --f-heading: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        /* Body: Pretendard 400/500, same family, steps back as weight drops */
+        --f-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        /* Labels: Pretendard 500, metadata and footer columns */
+        --f-mono: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
         /* ── Type Scale ───────────────────────────────────────────────────── */
-        /* Studio runs type LARGER than Signal — the headline IS the layout */
-        --sz-display: 12cqw; /* cover hero — type at maximum scale */
+        /* Studio runs type LARGER than Signal, the headline IS the layout */
+        --sz-display: 12cqw; /* cover hero, type at maximum scale */
         --sz-h1: 7.5cqw; /* chapter titles, statement headlines */
         --sz-h2: 4.8cqw; /* section headers */
         --sz-h3: 2.8cqw; /* sub-headlines */
         --sz-lead: 1.6cqw; /* intro paragraphs */
         --sz-body: 1.15cqw; /* body text, bullets */
-        --sz-caption: 0.85cqw; /* captions, footnotes */
-        --sz-label: 0.72cqw; /* mono metadata, chrome */
+        --sz-caption: 0.94cqw; /* captions, footnotes */
+        --sz-label: 0.94cqw; /* mono metadata, chrome */
 
         /* ── Spacing ─────────────────────────────────────────────────────── */
-        /* Studio pads tighter than Signal — type runs to near-edge */
+        /* Studio pads tighter than Signal, type runs to near-edge */
         --pad-x: 5cqw;
         --pad-y: 5cqh;
         --gap-lg: 3.5cqh;
         --gap-md: 2cqh;
         --gap-sm: 1cqh;
 
+        /* ── Header block (SPEC4) ───────────────────────────────────────── */
+        /* Content slides: chrome, fixed header block (headline up to 2 lines
+           + noun subtitle), body, foot. Measured values at 1600x900 are in
+           prompt.md section 2.3.1. */
+        --hd-h: 24.67cqh; /* fixed header block height */
+        --hd-gap: 1.2cqh; /* minimum headline to subtitle gap */
+        --hd-sub-gap: 5.3cqh; /* subtitle to content gap */
+        --sz-sub: 1.3cqw; /* subtitle size */
+
         /* ── Motion ──────────────────────────────────────────────────────── */
-        /* Harder, sharper transitions — agency urgency, not editorial grace */
+        /* Harder, sharper transitions, agency urgency, not editorial grace */
         --ease-slide: cubic-bezier(0.77, 0, 0.175, 1);
         --dur-slide: 0.75s;
         --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
@@ -96,7 +98,7 @@
       }
 
       /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE B · ENGINE — DO NOT MODIFY                                     ║
+   ║  ZONE B · ENGINE, DO NOT MODIFY                                     ║
    ║                                                                      ║
    ║  Layout engine, transitions, animation system, navigation.           ║
    ║  Touching this breaks the mechanics.                                 ║
@@ -119,7 +121,7 @@
         -webkit-font-smoothing: antialiased;
       }
 
-      /* Deck container — all slides sit side by side in one horizontal strip */
+      /* Deck container, all slides sit side by side in one horizontal strip */
       #deck {
         display: flex;
         height: 100cqh;
@@ -127,7 +129,7 @@
         will-change: transform;
       }
 
-      /* Slide base — each slide occupies exactly one full viewport */
+      /* Slide base, each slide occupies exactly one full viewport */
       .slide {
         flex: 0 0 100cqw;
         width: 100cqw;
@@ -178,7 +180,7 @@
         animation-name: kScaleIn;
       }
 
-      /* Staggered delays via data-delay attribute (0–6) */
+      /* Staggered delays via data-delay attribute (0~6) */
       [data-delay="0"] {
         animation-delay: 0s;
       }
@@ -250,53 +252,16 @@
         }
       }
 
-      /* ── Navigation UI ───────────────────────────────────────────────── */
-      #nav-dots {
-        position: fixed;
-        bottom: 24px;
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        gap: 7px;
-        z-index: 100;
-      }
-      .nav-dot {
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        border: none;
-        background: rgba(255, 255, 255, 0.22);
-        cursor: pointer;
-        transition:
-          background 0.3s,
-          transform 0.3s;
-        padding: 0;
-      }
-      .nav-dot.is-active {
-        background: rgba(255, 255, 255, 0.8);
-        transform: scale(1.4);
-      }
 
-      #slide-counter {
-        position: fixed;
-        bottom: 20px;
-        right: 28px;
-        font-family: var(--f-mono);
-        font-size: 10px;
-        letter-spacing: 0.12em;
-        color: rgba(255, 255, 255, 0.25);
-        z-index: 100;
-        user-select: none;
-      }
 
       /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE C · TYPOGRAPHY  —  STUDIO OVERRIDES                            ║
+   ║  ZONE C · TYPOGRAPHY, STUDIO OVERRIDES                            ║
    ║                                                                      ║
    ║  All headings: weight 900, uppercase, tight tracking.                ║
-   ║  The headline is not decoration — it IS the design.                  ║
+   ║  The headline is not decoration, it IS the design.                  ║
    ╚══════════════════════════════════════════════════════════════════════╝ */
 
-      /* Display: maximum weight, maximum scale, uppercase — type as visual mass */
+      /* Display: maximum weight, maximum scale, uppercase, type as visual mass */
       .display {
         font-size: var(--sz-display);
         font-weight: 900;
@@ -346,7 +311,7 @@
         line-height: 1.5;
         font-family: var(--f-body);
       }
-      /* Label: mono metadata — the only non-bold text that gets prominence */
+      /* Label: mono metadata, the only non-bold text that gets prominence */
       .label {
         font-size: var(--sz-label);
         font-weight: 500;
@@ -354,7 +319,7 @@
         font-family: var(--f-mono);
       }
 
-      /* Muted variants — context-aware opacity */
+      /* Muted variants, context-aware opacity */
       .muted {
         color: var(--c-fg-2);
       }
@@ -371,7 +336,7 @@
         color: var(--c-fg-light);
       }
 
-      /* Bullet list — Studio signature: dash bullet in accent, tight spacing */
+      /* Bullet list, Studio signature: dash bullet in accent, tight spacing */
       .bullet-list {
         list-style: none;
         display: flex;
@@ -413,7 +378,7 @@
         text-align: right;
       }
 
-      /* Image placeholder box — dark warm grey rectangle, mono label centered */
+      /* Image placeholder box, dark warm grey rectangle, mono label centered */
       .img-placeholder {
         background: var(--c-bg-alt);
         display: flex;
@@ -448,6 +413,9 @@
         border-bottom: 1px solid var(--c-border);
         margin-bottom: var(--gap-md);
       }
+      .slide:has(> .hd) .slide-chrome {
+        margin-bottom: calc(var(--gap-md) - 0.7cqh);
+      }
       .slide-foot {
         padding-top: var(--gap-sm);
         border-top: 1px solid var(--c-border);
@@ -473,7 +441,7 @@
       }
 
       /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE E · LAYOUT PATTERNS  —  STUDIO-SPECIFIC                       ║
+   ║  ZONE E · LAYOUT PATTERNS, STUDIO-SPECIFIC                       ║
    ╚══════════════════════════════════════════════════════════════════════╝ */
 
       /* 1. COVER ─────────────────────────────────────────────────────────── */
@@ -491,7 +459,7 @@
         inset: 0;
         background: var(
           --c-bg-alt
-        ); /* warm dark placeholder — replace with real image */
+        ); /* warm dark placeholder, replace with real image */
         display: flex;
         align-items: center;
         justify-content: center;
@@ -531,7 +499,7 @@
       }
 
       /* 2. CHAPTER ───────────────────────────────────────────────────────── */
-      /* Yellow or dark chapter divider — huge uppercase section number + title */
+      /* Yellow or dark chapter divider, huge uppercase section number + title */
       .slide--chapter {
         display: flex;
         flex-direction: column;
@@ -551,7 +519,7 @@
       }
 
       /* 3. STATEMENT ─────────────────────────────────────────────────────── */
-      /* Full-slide statement — huge uppercase type, zero decoration */
+      /* Full-slide statement, huge uppercase type, zero decoration */
       .slide--statement {
         display: flex;
         flex-direction: column;
@@ -611,8 +579,9 @@
       .dark .stat-card {
         border-top-color: var(--c-fg-3);
       }
-      /* Value: weight-900 display type — the number IS the stat */
+      /* Value: weight-900 display type, the number IS the stat */
       .stat-value {
+        font-variant-numeric: tabular-nums;
         font-family: var(--f-display);
         font-size: 5.5cqw;
         font-weight: 900;
@@ -630,9 +599,11 @@
         font-weight: 500;
         line-height: 1.4;
       }
+      /* 주석과 기준 설명은 12px, 굵기 400 */
       .stat-note {
         font-family: var(--f-mono);
-        font-size: var(--sz-caption);
+        font-size: 0.75cqw;
+        font-weight: 400;
         letter-spacing: 0.05em;
         color: var(--c-fg-light-3);
       }
@@ -659,7 +630,7 @@
       }
 
       /* 7. QUOTE ─────────────────────────────────────────────────────────── */
-      /* Dark slide — large quote with no quote mark, just raw type */
+      /* Dark slide, large quote with no quote mark, just raw type */
       .slide--quote {
         display: flex;
         flex-direction: column;
@@ -800,6 +771,7 @@
         color: var(--c-fg-light-3);
       }
       .bar-val {
+        font-variant-numeric: tabular-nums;
         font-family: var(--f-body);
         font-size: var(--sz-body);
         font-weight: 700;
@@ -833,10 +805,12 @@
       .bar-x-row .bar-x-label {
         flex: 1;
       }
+      /* 주석과 출처는 12px(1600x900 기준), 굵기 400, 보조 회색. 15px 하한의 유일한 예외다 */
       .chart-source {
         flex-shrink: 0;
         font-family: var(--f-mono);
-        font-size: var(--sz-caption);
+        font-size: 0.75cqw;
+        font-weight: 400;
         color: var(--c-fg-3);
         letter-spacing: 0.06em;
         margin-top: var(--gap-sm);
@@ -846,11 +820,53 @@
       }
 
       /* 10. END ─────────────────────────────────────────────────────────── */
-      /* Yellow slide — huge question fills top 60%, two-column contact below */
+      /* Yellow slide, huge question fills top 60%, two-column contact below */
       .slide--end {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+      }
+
+      /* ── SPEC4 · fixed header block ─────────────────────────────────── */
+      /* Every content slide uses one grid, so the headline and the body
+         start and end on the same lines whatever the layout type. */
+      .slide:has(> .hd) {
+        display: grid;
+        grid-template-rows: auto var(--hd-h) minmax(0, 1fr) auto;
+        justify-content: stretch;
+        align-content: stretch;
+      }
+      .hd {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: var(--hd-gap);
+        padding-bottom: var(--hd-sub-gap);
+        box-sizing: border-box;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .hd .h2 {
+        font-size: var(--sz-h2);
+        line-height: 1;
+        max-width: 100%;
+      }
+      .hd-sub {
+        margin-top: auto;
+        font-family: var(--f-body);
+        font-size: 1.5cqw;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        line-height: 1.4;
+        text-transform: none;
+        color: var(--c-fg);
+      }
+      .light .hd-sub {
+        color: var(--c-fg-light);
+      }
+      .slide:has(> .hd) .slide-body {
+        height: auto;
+        min-height: 0;
       }
     </style>
   <style id="sl-169">
@@ -865,6 +881,13 @@
     contain: layout;
     overflow: hidden;
   }
+  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
+  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
   @page { size: 1600px 900px; margin: 0; }
   @media print {
     .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
@@ -874,13 +897,9 @@
 
   <body>
 <div class="sl-frame">
-    <!-- NAV DOTS: generated by JS -->
-    <nav id="nav-dots"></nav>
-    <!-- SLIDE COUNTER: generated by JS -->
-    <div id="slide-counter"></div>
 
     <!-- ═══════════════════════════════════════════════════════════════════════
-         DECK — all 12 slides live here, side by side
+         DECK, all 12 slides live here, side by side
          ═══════════════════════════════════════════════════════════════════════ -->
     <div id="deck">
       <!-- ═══════ SLIDE 1 · COVER dark ══════════════════════════════════════
@@ -888,13 +907,13 @@
            "PROPOSAL" in huge yellow display type across the top.
            Three-column meta footer at bottom edge.
            ═══════════════════════════════════════════════════════════════════ -->
-      <section class="slide dark slide--cover">
+      <section data-hd-skip class="slide dark slide--cover">
         <!-- Full-bleed image placeholder: sits behind all content -->
         <div class="cover-img-area" data-anim="fade-in" data-delay="0">
-          이미지 플레이스홀더
+          한결제과 매장 사진
         </div>
 
-        <!-- Type block: "PROPOSAL" at display scale — type over image -->
+        <!-- Type block: "PROPOSAL" at display scale, type over image -->
         <div class="cover-type">
           <h1
             class="display"
@@ -909,26 +928,25 @@
         <!-- Three-column footer: studio × client · presentation title · studio name -->
         <div class="cover-meta" data-anim="fade-in" data-delay="3">
           <div class="cover-meta-col">
-            [스튜디오명] × [클라이언트명]<br />
-            [날짜]
+            스튜디오 오프셋 × 한결제과<br />            2026년 12월 9일
+
           </div>
           <div class="cover-meta-col" style="text-align: center">
-            [프레젠테이션 제목]
+            한결제과 브랜드 리뉴얼 제안
           </div>
           <div class="cover-meta-col" style="text-align: right">
-            [스튜디오명]
+            스튜디오 오프셋
           </div>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 2 · CHAPTER light (yellow bg) ═══════════════════════
            Section divider: mono section number + huge black title.
-           Yellow background — no decoration, type IS the design.
+           Yellow background, no decoration, type IS the design.
            ═══════════════════════════════════════════════════════════════════ -->
-      <section class="slide light slide--chapter">
+      <section data-hd-skip class="slide light slide--chapter">
         <!-- Section number: mono label in muted near-black -->
-        <div class="chapter-num" data-anim="fade-in" data-delay="0">
-          01 / 우리는 누구인가
+        <div class="chapter-num" data-anim="fade-in" data-delay="0">          01 / 스튜디오 소개
         </div>
 
         <!-- Chapter title: maximum weight, runs wide -->
@@ -937,8 +955,8 @@
           style="max-width: 90%; color: var(--c-fg-light)"
           data-anim="fade-up"
           data-delay="1"
-        >
-          우리는 누구인가
+        >          스튜디오 소개
+
         </h1>
       </section>
 
@@ -946,7 +964,7 @@
            Single huge statement on near-black.
            Yellow type, no decoration, no chrome.
            ═══════════════════════════════════════════════════════════════════ -->
-      <section class="slide dark slide--statement">
+      <section data-hd-skip class="slide dark slide--statement">
         <div
           class="statement-body"
           style="
@@ -963,14 +981,14 @@
             data-anim="fade-up"
             data-delay="0"
           >
-            좋은 작업은 우연히 나오지 않음
+            지난 3년 리뉴얼 고객 23곳 중 19곳이 재계약함
           </h1>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 4 · SPLIT light (yellow bg) ════════════════════════
            Text left + image placeholder right.
-           Black on yellow — tight, structured, zero ornament.
+           Black on yellow, tight, structured, zero ornament.
            ═══════════════════════════════════════════════════════════════════ -->
       <section class="slide light slide--split">
         <!-- Chrome bar -->
@@ -982,16 +1000,18 @@
             data-delay="0"
             >작업 소개</span
           >
-          <span
-            class="label"
-            style="color: var(--c-fg-light-2)"
-            data-anim="fade-in"
-            data-delay="0"
-            >04 / 12</span
-          >
         </div>
 
-        <div class="slide-body">
+        <div class="hd">
+          <h2 class="h2" data-hd="title" style="color: var(--c-fg-light)" data-anim="fade-in" data-delay="0">
+            모든 프로젝트는 4주 진단으로 시작함
+          </h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="0">
+            스튜디오의 작업 방식과 원칙 3가지
+          </p>
+        </div>
+
+        <div class="slide-body" data-hd="body">
           <!-- Left: text content -->
           <div class="split-text" data-anim="fade-up" data-delay="1">
             <p
@@ -1000,9 +1020,6 @@
             >
               접근 방식
             </p>
-            <h2 class="h2" style="color: var(--c-fg-light)">
-              남들이 계획할 때 우리는 만듦
-            </h2>
             <p
               class="lead"
               style="
@@ -1011,14 +1028,12 @@
                 text-transform: none;
               "
             >
-              우리 스튜디오는 전략을 먼저 세우고 장인의 기준으로 만듦.
-              모든 프로젝트는 하나의 질문에서 출발함. 이게 굴러가려면
-              무엇이 있어야 하는가? 답은 작업 자체로 보여드림.
+              디자인에 들어가기 전 4주 동안 매출 자료와 고객 인터뷰로 풀 문제를 정함. 시안은 그 문제를 푸는지로 평가함.
             </p>
             <ul class="bullet-list">
-              <li>미학보다 전략 우선</li>
-              <li>제약을 창의의 연료로</li>
-              <li>언젠가가 아닌 정시 납품</li>
+              <li>시안보다 진단 먼저</li>
+              <li>예산과 일정 안에서 설계</li>
+              <li>최근 3년 납기 준수율 96%</li>
             </ul>
           </div>
 
@@ -1034,28 +1049,27 @@
             "
           >
             <div class="img-placeholder" style="min-height: 40cqh">
-              이미지 플레이스홀더
+              작업 사례 사진
             </div>
             <p
               class="caption"
               style="color: var(--c-fg-light-3); font-family: var(--f-mono)"
             >
-              [캡션, 프로젝트명, 연도]
+              온담식품 패키지 리뉴얼, 2025년
             </p>
           </div>
         </div>
 
         <div class="slide-foot">
           <span class="label" style="color: var(--c-fg-light-3)"
-            >[스튜디오명] · [날짜]</span
+            >스튜디오 오프셋 · 2026년 12월</span
           >
-          <span class="label" style="color: var(--c-fg-light-2)">04 / 12</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 5 · STATS light (yellow bg) ════════════════════════
            3 huge stats with weight-900 display numbers.
-           Numbers at near-display scale — the numbers are the layout.
+           Numbers at near-display scale, the numbers are the layout.
            ═══════════════════════════════════════════════════════════════════ -->
       <section class="slide light slide--stats">
         <!-- Chrome bar -->
@@ -1067,25 +1081,18 @@
             data-delay="0"
             >숫자로 보기</span
           >
-          <span
-            class="label"
-            style="color: var(--c-fg-light-2)"
-            data-anim="fade-in"
-            data-delay="0"
-            >05 / 12</span
-          >
         </div>
 
-        <div class="slide-body">
-          <!-- Section label above stats -->
-          <h2
-            class="h2"
-            style="color: var(--c-fg-light)"
-            data-anim="fade-up"
-            data-delay="1"
-          >
-            스튜디오 현황
+        <div class="hd">
+          <h2 class="h2" data-hd="title" style="color: var(--c-fg-light)" data-anim="fade-in" data-delay="0">
+            12년 동안 200개 넘는 프로젝트를 납품함
           </h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="0">
+            스튜디오 운영 지표(실무 연수, 납품 프로젝트 수, 활동 대륙 수)
+          </p>
+        </div>
+
+        <div class="slide-body" data-hd="body">
 
           <!-- 3-column stat grid: numbers at display scale -->
           <div class="stats-grid" data-anim="fade-up" data-delay="2">
@@ -1094,30 +1101,29 @@
               <div class="stat-label" style="color: var(--c-fg-light)">
                 실무 경력 연수
               </div>
-              <div class="stat-note">[스튜디오명] 설립 [연도]</div>
+              <div class="stat-note">2014년 설립</div>
             </div>
             <div class="stat-card">
               <div class="stat-value">200+</div>
               <div class="stat-label" style="color: var(--c-fg-light)">
                 납품 완료 프로젝트
               </div>
-              <div class="stat-note">[N]개 산업 분야 전반</div>
+              <div class="stat-note">식품, 유통, 금융 등 9개 산업</div>
             </div>
             <div class="stat-card">
               <div class="stat-value">3</div>
               <div class="stat-label" style="color: var(--c-fg-light)">
                 활동 대륙 수
               </div>
-              <div class="stat-note">[도시 A], [도시 B], [도시 C]</div>
+              <div class="stat-note">서울, 싱가포르, 런던 사무소</div>
             </div>
           </div>
         </div>
 
         <div class="slide-foot">
           <span class="label" style="color: var(--c-fg-light-3)"
-            >[스튜디오명] · [날짜]</span
+            >스튜디오 오프셋 · 2026년 12월</span
           >
-          <span class="label" style="color: var(--c-fg-light-2)">05 / 12</span>
         </div>
       </section>
 
@@ -1125,27 +1131,30 @@
            "WHAT WE OFFER" heading left, 5 yellow bullets right.
            Dark background, yellow type throughout.
            ═══════════════════════════════════════════════════════════════════ -->
-      <section class="slide dark slide--list">
+      <section class="slide dark slide--list" data-hd-nosub>
         <!-- Chrome bar -->
         <div class="slide-chrome">
           <span class="label muted" data-anim="fade-in" data-delay="0"
             >서비스</span
           >
-          <span class="label muted" data-anim="fade-in" data-delay="0"
-            >06 / 12</span
-          >
         </div>
 
-        <div class="slide-body">
-          <!-- Left: heading -->
+        <div class="hd">
+          <h2 class="h2" data-hd="title" style="color: var(--c-fg)" data-anim="fade-in" data-delay="0">
+            한결제과 제안 범위는 서비스 5개 중 3개임
+          </h2>
+          <!-- 서브타이틀 없음: 오른쪽 목록이 서비스 5개를 그대로 보여 주므로 되풀이하지 않는다(data-hd-nosub) -->
+        </div>
+
+        <div class="slide-body" data-hd="body">
+          <!-- Left: kicker and intro -->
           <div class="list-head" data-anim="fade-up" data-delay="1">
-            <h2 class="h2" style="color: var(--c-fg)">제공 서비스</h2>
+            <p class="label muted" style="letter-spacing: 0.12em">제공 서비스</p>
             <p
               class="lead muted"
               style="text-transform: none; font-weight: 400; max-width: 90%"
             >
-              크리에이티브와 비즈니스 과제를 함께 풀어내는
-              핵심 서비스임.
+              앞의 3개가 이번 제안 범위임. 나머지 2개는 2027년 하반기에 따로 견적함.
             </p>
           </div>
 
@@ -1160,13 +1169,12 @@
             <li>캠페인과 콘텐츠 디렉션</li>
             <li>디지털 경험 디자인과 구축</li>
             <li>모션과 영상 프로덕션</li>
-            <li>지속적인 크리에이티브 파트너십과 리테이너</li>
+            <li>월 단위 크리에이티브 운영 계약</li>
           </ul>
         </div>
 
         <div class="slide-foot">
-          <span class="label muted">[스튜디오명] · [날짜]</span>
-          <span class="label muted">06 / 12</span>
+          <span class="label muted">스튜디오 오프셋 · 2026년 12월</span>
         </div>
       </section>
 
@@ -1174,7 +1182,7 @@
            Large client quote, no quote mark, just raw uppercase weight-900 type.
            Attribution below in mono label.
            ═══════════════════════════════════════════════════════════════════ -->
-      <section class="slide dark slide--quote">
+      <section data-hd-skip class="slide dark slide--quote">
         <!-- Quote body: uppercase grotesque, no quote marks needed -->
         <p
           class="quote-text"
@@ -1182,15 +1190,15 @@
           data-anim="fade-up"
           data-delay="0"
         >
-          그들은 보기 좋게만 만들지 않음. 제대로 작동하게 만듦.
+          패키지만 바꾼 게 아니라 매대에서 팔리는 이유를 같이 찾았습니다.
         </p>
 
         <!-- Attribution: mono label -->
         <div class="quote-attr" data-anim="fade-in" data-delay="2">
           <span class="label" style="color: var(--c-fg); letter-spacing: 0.1em"
-            >[클라이언트명]</span
+            >온담식품 마케팅 이사</span
           >
-          <span class="label muted">CMO · [회사명] · [연도]</span>
+          <span class="label muted">프로젝트 종료 인터뷰 · 2025년 11월</span>
         </div>
       </section>
 
@@ -1208,23 +1216,25 @@
             data-delay="0"
             >이전 / 이후</span
           >
-          <span
-            class="label"
-            style="color: var(--c-fg-light-2)"
-            data-anim="fade-in"
-            data-delay="0"
-            >08 / 12</span
-          >
         </div>
 
-        <div class="slide-body">
+        <div class="hd">
+          <h2 class="h2" data-hd="title" style="color: var(--c-fg-light)" data-anim="fade-in" data-delay="0">
+            보조 인지도는 1년 새 22%에서 41%로 오름
+          </h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="0">
+            온담식품 리뉴얼 전후의 아이덴티티와 캠페인 비교
+          </p>
+        </div>
+
+        <div class="slide-body" data-hd="body">
           <!-- Left panel: Before -->
           <div class="compare-panel left" data-anim="fade-up" data-delay="1">
             <div class="compare-label" style="color: var(--c-fg-light-2)">
               이전
             </div>
             <h3 class="h3" style="color: var(--c-fg-light)">
-              평범한 아이덴티티, 기억에 남지 않는 캠페인
+              제품마다 다른 로고와 색
             </h3>
             <p
               class="lead"
@@ -1234,13 +1244,12 @@
                 font-weight: 400;
               "
             >
-              여러 손을 거치며 개성이 사라진 브랜드임.
-              틀린 점은 없지만 기억에도 남지 않음. 카테고리 평균과 구분되지 않음.
+              제품군 14개가 서로 다른 디자인을 썼음. 매대에서 같은 회사 제품으로 묶여 보이지 않았음.
             </p>
             <ul class="bullet-list">
-              <li>명확한 관점 부재</li>
-              <li>터치포인트 간 일관성 없는 실행</li>
-              <li>출시 후 사라진 캠페인</li>
+              <li>브랜드 보조 인지도 22%</li>
+              <li>제품군별 디자인 규칙 없음</li>
+              <li>캠페인을 분기마다 새로 만듦</li>
             </ul>
           </div>
 
@@ -1250,7 +1259,7 @@
               이후
             </div>
             <h3 class="h3" style="color: var(--c-fg-light)">
-              사람들이 알아보는 차별화된 목소리
+              하나의 로고와 색 체계
             </h3>
             <p
               class="lead"
@@ -1260,29 +1269,27 @@
                 font-weight: 400;
               "
             >
-              관점이 분명한 브랜드임. 작업이 쌓이고, 캠페인이
-              앞선 캠페인을 단단히 받쳐 기억과 신뢰를 만듦.
+              제품군 14개를 한 디자인 규칙으로 묶음. 캠페인도 같은 문구 틀을 1년 내내 이어 씀.
             </p>
             <ul class="bullet-list">
-              <li>우리만의 시각적·언어적 영역</li>
-              <li>확장해도 흐려지지 않는 시스템</li>
-              <li>오래 기억에 남는 캠페인</li>
+              <li>브랜드 보조 인지도 41%</li>
+              <li>신제품 패키지 제작 6주에서 2주로 단축</li>
+              <li>캠페인 문구 틀 1년 유지</li>
             </ul>
           </div>
         </div>
 
         <div class="slide-foot">
           <span class="label" style="color: var(--c-fg-light-3)"
-            >[스튜디오명] · [날짜]</span
+            >스튜디오 오프셋 · 2026년 12월</span
           >
-          <span class="label" style="color: var(--c-fg-light-2)">08 / 12</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 9 · CHAPTER dark ════════════════════════════════════
-           Dark chapter divider — "THE WORK" in huge yellow type.
+           Dark chapter divider, "THE WORK" in huge yellow type.
            ═══════════════════════════════════════════════════════════════════ -->
-      <section class="slide dark slide--chapter">
+      <section data-hd-skip class="slide dark slide--chapter">
         <!-- Section number -->
         <div class="chapter-num" data-anim="fade-in" data-delay="0">
           02 / 작업 사례
@@ -1300,9 +1307,9 @@
       </section>
 
       <!-- ═══════ SLIDE 10 · STATEMENT light (yellow bg) ════════════════════
-           Huge statement on yellow — black type filling most of the slide.
+           Huge statement on yellow, black type filling most of the slide.
            ═══════════════════════════════════════════════════════════════════ -->
-      <section class="slide light slide--statement">
+      <section data-hd-skip class="slide light slide--statement">
         <div
           class="statement-body"
           style="
@@ -1319,7 +1326,7 @@
             data-anim="fade-up"
             data-delay="0"
           >
-            대담한 아이디어에는 대담한 실행이 따름
+            한결제과 리뉴얼은 12주, 2억 4,000만 원으로 제안함
           </h1>
         </div>
       </section>
@@ -1334,34 +1341,18 @@
           <span class="label muted" data-anim="fade-in" data-delay="0"
             >프로젝트 실적</span
           >
-          <span class="label muted" data-anim="fade-in" data-delay="0"
-            >11 / 12</span
-          >
         </div>
 
-        <div class="slide-body">
-          <div class="chart-header">
-            <h2
-              class="h2"
-              style="color: var(--c-fg)"
-              data-anim="fade-up"
-              data-delay="0"
-            >
-              연도별 프로젝트
-            </h2>
-            <span
-              class="caption muted"
-              style="
-                font-family: var(--f-mono);
-                text-transform: uppercase;
-                letter-spacing: 0.08em;
-              "
-              data-anim="fade-in"
-              data-delay="1"
-            >
-              건수 · [스튜디오명] 포트폴리오
-            </span>
-          </div>
+        <div class="hd">
+          <h2 class="h2" data-hd="title" style="color: var(--c-fg)" data-anim="fade-in" data-delay="0">
+            프로젝트 수는 4년 사이 3배 넘게 증가함
+          </h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="0">
+            연도별 납품 프로젝트 수(건, 2022~2026년, 스튜디오 오프셋 포트폴리오)
+          </p>
+        </div>
+
+        <div class="slide-body" data-hd="body">
 
           <div class="chart-wrapper" data-anim="fade-up" data-delay="2">
             <div class="bar-track">
@@ -1389,22 +1380,21 @@
             </div>
             <div class="chart-baseline"></div>
             <div class="bar-x-row">
-              <span class="bar-x-label">[Y-4]</span>
-              <span class="bar-x-label">[Y-3]</span>
-              <span class="bar-x-label">[Y-2]</span>
-              <span class="bar-x-label">[Y-1]</span>
-              <span class="bar-x-label">[Year]</span>
+              <span class="bar-x-label">2022</span>
+              <span class="bar-x-label">2023</span>
+              <span class="bar-x-label">2024</span>
+              <span class="bar-x-label">2025</span>
+              <span class="bar-x-label">2026</span>
             </div>
           </div>
 
           <p class="chart-source" data-anim="fade-in" data-delay="3">
-            출처: [스튜디오명] 내부 트래킹 · [연도]
+            출처: 스튜디오 오프셋 프로젝트 기록 · 2026년 11월
           </p>
         </div>
 
         <div class="slide-foot">
-          <span class="label muted">[스튜디오명] · [날짜]</span>
-          <span class="label muted">11 / 12</span>
+          <span class="label muted">스튜디오 오프셋 · 2026년 12월</span>
         </div>
       </section>
 
@@ -1412,7 +1402,7 @@
            Huge closing question fills top portion, two-column contact info below.
            Studio signature ending layout from the Boring Studios reference.
            ═══════════════════════════════════════════════════════════════════ -->
-      <section class="slide light slide--end">
+      <section data-hd-skip class="slide light slide--end">
         <!-- Main closing statement: display scale, fills the top of the slide -->
         <h1
           class="h1"
@@ -1441,14 +1431,14 @@
         >
           <div>
             <p class="body" style="color: var(--c-fg-light-2)">
-              [담당자 A] 이메일 연락처: [name@studio.com]<br />
-              전화 연락처: [+00 000 000 000]
+              김도현 기획 이사<br />
+              12월 16일까지 제안 범위 회신 요청
             </p>
           </div>
           <div>
             <p class="body" style="color: var(--c-fg-light-2)">
-              [담당자 B] 이메일 연락처: [name@studio.com]<br />
-              전화 연락처: [+00 000 000 000]
+              박서윤 디자인 디렉터<br />
+              승인 시 1월 6일 착수 회의 진행
             </p>
           </div>
         </div>
@@ -1461,16 +1451,16 @@
           data-delay="4"
         >
           <span class="cover-footer-col" style="color: var(--c-fg-light-2)">
-            12페이지<br />[스튜디오명] × [클라이언트명]
+            스튜디오 오프셋 × 한결제과
           </span>
           <span
             class="cover-footer-col"
             style="text-align: center; color: var(--c-fg-light-2)"
           >
-            [프레젠테이션 제목]
+            한결제과 브랜드 리뉴얼 제안
           </span>
           <span class="cover-footer-col" style="color: var(--c-fg-light-2)">
-            [스튜디오명]
+            스튜디오 오프셋
           </span>
         </div>
       </section>
@@ -1480,7 +1470,7 @@
     <script>
       /* ══════════════════════════════════════════════════════════════════════
          STUDIO PRESENTATION ENGINE
-         Self-contained navigation: keyboard, touch, mouse-wheel, nav-dots.
+         Self-contained navigation: keyboard, touch, mouse-wheel.
          No external dependencies.
          ══════════════════════════════════════════════════════════════════════ */
       (function () {
@@ -1489,33 +1479,23 @@
         /* ── State ─────────────────────────────────────────────────────────── */
         const deck = document.getElementById("deck");
         const slides = Array.from(document.querySelectorAll(".slide"));
-        const dotsEl = document.getElementById("nav-dots");
-        const counter = document.getElementById("slide-counter");
         const total = slides.length;
         let current = 0;
         let animating = false;
 
-        /* ── Bootstrap: set deck width, build nav dots ─────────────────────── */
+        /* ── Bootstrap: set deck width, ─────────────────────── */
         function init() {
-          // The deck is one wide strip — width equals N full viewports
+          // The deck is one wide strip, width equals N full viewports
           deck.style.width = total + "00cqw";
 
-          // Build one dot per slide
-          slides.forEach(function (_, i) {
-            const btn = document.createElement("button");
-            btn.className = "nav-dot";
-            btn.setAttribute("aria-label", "Go to slide " + (i + 1));
-            btn.addEventListener("click", function () {
-              goTo(i);
-            });
-            dotsEl.appendChild(btn);
-          });
 
           // Activate the first slide immediately
           goTo(0, true); // true = skip transition on load
         }
 
         /* ── goTo: the single source of truth for navigation ───────────────── */
+        /* 공통 스크롤 모드와 전체화면 전환이 부르는 장 이동(0부터) */
+        window.showSlide = function (i) { animating = false; goTo(i, true); };
         function goTo(index, instant) {
           // Clamp to valid range
           index = Math.max(0, Math.min(total - 1, index));
@@ -1547,13 +1527,6 @@
           const next = slides[current];
           next.classList.add("is-active");
 
-          // Update nav dots
-          Array.from(dotsEl.children).forEach(function (dot, i) {
-            dot.classList.toggle("is-active", i === current);
-          });
-
-          // Update counter: "3 / 12"
-          counter.textContent = current + 1 + " / " + total;
 
           // Unlock after transition completes
           const delay = instant
@@ -1645,55 +1618,330 @@
       })();
     </script>
   </div>
-<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
-<div class="sl-fs" role="toolbar" aria-label="화면 조작">
-  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
+  <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <span class="sl-nav-count" aria-live="polite"><span class="sl-nav-cur">1</span> / <span class="sl-nav-total">1</span></span>
+  <button class="sl-nav-btn sl-nav-next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+  <span class="sl-nav-div" aria-hidden="true"></span>
+  <button class="sl-nav-btn sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
     <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
     <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
   </button>
 </div>
 <style>
-  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
-  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
-  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
-  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
-  .sl-fs-btn:focus { outline: none; }
-  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
+  @media screen {
+    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+    html.sl-black body::before, html.sl-black body::after { display: none !important; }
+  }
+  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+  .sl-nav-btn:focus { outline: none; }
+  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
   .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
   :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
-  @media print { .sl-fs { display: none !important; } }
+  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
+     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
+  @media screen {
+    html.sl-pending .sl-frame { visibility: hidden; }
+    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+  }
+  @media print { .sl-cell { display: contents !important; } }
 </style>
 <script>
 (function () {
-  var bar = document.querySelector('.sl-fs');
-  var btn = bar.querySelector('.sl-fs-btn');
+  var d = document, root = d.documentElement, W = window;
+  var bar = d.querySelector('.sl-nav');
+  var frame = d.querySelector('.sl-frame');
+  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+
+  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
+  if (frame) {
+    var cs = getComputedStyle(d.body);
+    var bg = cs.backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+      frame.style.backgroundImage = cs.backgroundImage;
+      frame.style.backgroundSize = cs.backgroundSize;
+      frame.style.backgroundRepeat = cs.backgroundRepeat;
+      frame.style.backgroundPosition = cs.backgroundPosition;
+    }
+    root.classList.add('sl-black');
+  }
+
+  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
+  var C = W.SL_SCROLL || {};
+  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  if (canScroll) root.classList.add('sl-pending');
+
+  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
+  function slides() {
+    var scope = frame || d;
+    var all = scope.querySelectorAll(C.slides || '.slide');
+    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+  }
+  function shown(el) {
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+  }
+  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+
+  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
+  function presIndex() {
+    var l = slides(), i;
+    if (C.current) return clamp(C.current(), l.length);
+    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+    return 0;
+  }
+  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+  function presGo(i) {
+    if (C.go) return C.go(i);
+    if (typeof W.showSlide === 'function') return W.showSlide(i);
+    var n = slides().length, k;
+    for (k = 0; k < n; k++) key('ArrowLeft', 37);
+    for (k = 0; k < i; k++) key('ArrowRight', 39);
+  }
+
+  /* ===== 스크롤 모드 ===== */
+  function mark(s, on) {
+    if (act) s.classList.toggle(act, on);
+    s.classList.toggle('sl-seen', on);
+  }
+  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
+  function reveal(k) {
+    if (seen[k]) return;
+    seen[k] = true;
+    var s = list[k];
+    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+    if (fn) {
+      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
+      var els = [];
+      list.forEach(function (el, j) {
+        els.push(el);
+        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+      });
+      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+      var y = W.scrollY, url = location.href;
+      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
+      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+      els.forEach(function (el, j) {
+        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+      });
+      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+      if (W.scrollY !== y) W.scrollTo(0, y);
+    }
+    mark(s, true);
+  }
+  function onIO(entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+    });
+  }
+  function scrollCur() {
+    var n = cells.length;
+    if (!n) return 0;
+    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+    var h = cells[0].getBoundingClientRect().height;
+    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+    return c;
+  }
+  function toCell(i, smooth) {
+    var c = cells[clamp(i, cells.length)];
+    if (!c) return;
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function enterScroll(i) {
+    if (scrollOn || !canScroll) return;
+    list = slides();
+    if (!list.length) return;
+    scrollOn = true;
+    if (seen.length !== list.length) seen = list.map(function () { return false; });
+    i = clamp(i, list.length);
+    seen[i] = true;
+    cells = list.map(function (s) {
+      var c = d.createElement('div');
+      c.className = 'sl-cell';
+      if (cellBg) c.style.cssText = cellBg;
+      s.parentNode.insertBefore(c, s);
+      c.appendChild(s);
+      return c;
+    });
+    root.classList.add('sl-scroll');
+    list.forEach(function (s, k) { mark(s, seen[k]); });
+    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+    cells.forEach(function (c) { io.observe(c); });
+    toCell(i, false);
+    cur = i;
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function leaveScroll() {
+    if (!scrollOn) return;
+    var i = scrollCur();
+    io.disconnect();
+    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+    cells = [];
+    scrollOn = false;
+    root.classList.remove('sl-scroll');
+    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+    W.scrollTo(0, 0);
+    presGo(i);
+    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function scrollStep(dir) {
+    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+    aim = clamp(base + dir, cells.length);
+    aimAt = Date.now();
+    toCell(aim, true);
+  }
+  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+
+  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
+  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+  guard('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key;
+    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+    e.stopImmediatePropagation();
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+  });
+  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+  });
+  guard('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+    var go = t.closest('[data-go]');
+    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+  });
+
+  function sync() {
+    var l = scrollOn ? list : slides(), c = 0;
+    if (scrollOn) c = cur;
+    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+    curEl.textContent = l.length ? c + 1 : 0;
+    totalEl.textContent = l.length;
+    prevBtn.disabled = c <= 0;
+    nextBtn.disabled = c >= l.length - 1;
+  }
+  function step(dir) {
+    if (scrollOn) { scrollStep(dir); return; }
+    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+    setTimeout(sync, 60); setTimeout(sync, 400);
+  }
+  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
+  function toggleFs() {
+    if (!hasFsApi) {
+      if (!canScroll) return;
+      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+      root.classList.toggle('sl-fake', fake);
+      return;
+    }
+    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+  function onFs() {
+    if (isFs()) leaveScroll();
+    else if (!fake) enterScroll(presIndex());
+  }
+  d.addEventListener('fullscreenchange', onFs);
+  d.addEventListener('webkitfullscreenchange', onFs);
+  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+
   var timer = null;
   function show() {
+    sync();
     bar.setAttribute('data-visible', '');
     clearTimeout(timer);
     timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
   }
-  function toggle() {
-    var d = document;
-    if (d.fullscreenElement || d.webkitFullscreenElement) {
-      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-    } else {
-      var el = d.documentElement;
-      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-    }
-  }
-  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
-  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
     bar.addEventListener(t, function (e) { e.stopPropagation(); });
   });
   bar.addEventListener('mouseleave', show);
-  document.addEventListener('mousemove', show, { passive: true });
-  document.addEventListener('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    var t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  d.addEventListener('mousemove', show, { passive: true });
+  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+  d.addEventListener('keydown', function (e) {
+    setTimeout(sync, 60); setTimeout(sync, 400);
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'Escape' && fake) toggleFs();
   });
+  var ticking = 0;
+  W.addEventListener('scroll', function () {
+    if (!scrollOn || ticking) return;
+    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+  }, { passive: true });
+  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
+  var pending = 0;
+  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+  d.addEventListener('transitionend', later, true);
+  W.addEventListener('load', sync);
+
+  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
+  function start() {
+    list = slides();
+    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+    if (canScroll && !isFs()) {
+      var fc = getComputedStyle(frame);
+      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+      enterScroll(h ? h - 1 : presIndex());
+    }
+    root.classList.remove('sl-pending');
+    sync();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 </body>

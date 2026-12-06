@@ -1,7 +1,7 @@
 {
   "slug": "tri-color-magazine",
-  "name": "Editorial Tri-Tone",
-  "tagline": "Three-color editorial system: dusty pink, mustard cream, and deep burgundy, set in Bricolage + Instrument Serif.",
+  "name": "패션 매거진",
+  "tagline": "분홍, 크림, 와인색 3색 배합의 패션 매거진형 디자인입니다.",
   "mood": [
     "editorial",
     "warm",
@@ -30,14 +30,15 @@
     "description": "dusty pink, mustard cream, and deep burgundy used as full-bleed color blocks; very high contrast tri-tone with no fourth color"
   },
   "typography": {
-    "display": "Bricolage Grotesque",
-    "serif": "Instrument Serif",
-    "mono": "JetBrains Mono",
-    "style": "expressive variable grotesk + literary serif + technical mono; magazine-page typographic system"
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "mixed",
-  "best_for": "Anything that should feel like a fashion-magazine spread: editorial pitches, fashion brand decks, lifestyle media, art direction reviews. Equally good for any deck \u2014 including tech, research, or business \u2014 that wants tri-tone discipline and serif/sans contrast instead of the usual neutrals.",
-  "avoid_for": "Decks that need to read as soft or comforting \u2014 the burgundy/pink/cream tri-tone is intentionally high-contrast and styled.",
+  "best_for": "Anything that should feel like a fashion-magazine spread: editorial pitches, fashion brand decks, lifestyle media, art direction reviews. Equally good for any deck, including tech, research, or business, that wants tri-tone discipline and serif/sans contrast instead of the usual neutrals.",
+  "avoid_for": "Decks that need to read as soft or comforting, the burgundy/pink/cream tri-tone is intentionally high-contrast and styled.",
   "slide_count": 8,
-  "navigation": "deck-stage runtime (arrow keys, space, PgUp/PgDn, Home/End)"
+  "navigation": "deck-stage runtime (arrow keys, space, PgUp/PgDn, Home/End)",
+  "aliases": [
+    "Editorial Tri-Tone"
+  ]
 }

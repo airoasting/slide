@@ -1,0 +1,61 @@
+{
+  "slug": "iso-platform",
+  "name": "시스템 구축 제안서",
+  "aliases": [
+    "아이소 플랫폼",
+    "아키텍처 제안",
+    "B2B 제안서",
+    "플랫폼 소개"
+  ],
+  "tagline": "쿨그레이 바탕 위 30도 등각 블록으로 시스템 구조와 전환 효과를 설명하는 B2B 제안서입니다.",
+  "mood": [
+    "정밀한",
+    "기술적",
+    "차분한",
+    "구조적",
+    "신뢰감 있는"
+  ],
+  "occasion": [
+    "B2B 플랫폼 제안",
+    "시스템 아키텍처 설명",
+    "IT 전환 계획 보고",
+    "CIO·COO 대상 발표",
+    "SaaS 고객 제안"
+  ],
+  "tone": [
+    "분석적",
+    "담백한",
+    "임원급",
+    "기술 중심"
+  ],
+  "formality": "high",
+  "density": "medium",
+  "palette": {
+    "bg": "#ECEFF4",
+    "accent": "#4C7BEA",
+    "accent_left": "#2E58BD",
+    "accent_right": "#1D3B8A",
+    "accent_ink": "#23469C",
+    "ink": "#16202D",
+    "muted": "#4F5B6E",
+    "neutral": "#C9D0DA",
+    "hair": "#A6B0C0",
+    "description": "쿨그레이 캔버스, 무채 3단(유지)과 화이트 3단(신규), 빗금 윗면(종료 예정), 결론 한 점에만 쓰는 코발트 3단(윗면, 좌면, 우면)"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "light",
+  "best_for": "SaaS, 클라우드, 물류 플랫폼의 아키텍처 제안, 레거시 통합과 전환 계획, IT 투자 효과 보고처럼 시스템 구조를 입체로 보여야 하는 B2B 발표에 적합함.",
+  "avoid_for": "감성 브랜딩, 소비자 캠페인, 사람과 현장 사진이 중심인 발표에는 지나치게 기계적으로 보일 수 있음.",
+  "slide_count": 10,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "ppt-isometric-platform-deck",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

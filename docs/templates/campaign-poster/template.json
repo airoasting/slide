@@ -1,7 +1,7 @@
 {
   "slug": "campaign-poster",
-  "name": "People's Platform (Block & Bold)",
-  "tagline": "Activist poster energy: blue, orange, red on cream, with Alfa Slab + Caveat Brush.",
+  "name": "캠페인 포스터",
+  "tagline": "크림 바탕에 청색, 주황, 적색을 배치한 디자인입니다. 캠페인, 커뮤니티 발표에 적합합니다.",
   "mood": [
     "activist",
     "loud",
@@ -33,15 +33,15 @@
     "description": "saturated political-poster palette: cobalt blue, signal orange, warning red, on warm cream with deep ink"
   },
   "typography": {
-    "display": "Alfa Slab One",
-    "secondary": "Archivo Narrow",
-    "script": "Caveat Brush",
-    "mono": "DM Mono",
-    "style": "heavy slab display + narrow grotesk + brush script + mono; protest-poster typographic stack"
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "light",
-  "best_for": "Anything that should feel honest, loud, and graphic: cultural commentary, manifestos, civic and community decks, design talks, campaign pitches. Excellent for founder-vision moments, mission statements, or any deck \u2014 including across industries \u2014 that wants protest-poster energy instead of corporate polish.",
-  "avoid_for": "Contexts where institutional restraint is the actual goal \u2014 the saturated political-poster palette commits hard to expressive energy.",
+  "best_for": "Anything that should feel honest, loud, and graphic: cultural commentary, manifestos, civic and community decks, design talks, campaign pitches. Excellent for founder-vision moments, mission statements, or any deck, including across industries, that wants protest-poster energy instead of corporate polish.",
+  "avoid_for": "Contexts where institutional restraint is the actual goal, the saturated political-poster palette commits hard to expressive energy.",
   "slide_count": 10,
-  "navigation": "deck-stage runtime (arrow keys, space, PgUp/PgDn, Home/End)"
+  "navigation": "deck-stage runtime (arrow keys, space, PgUp/PgDn, Home/End)",
+  "aliases": [
+    "People's Platform (Block & Bold)"
+  ]
 }

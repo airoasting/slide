@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조직 진단 보고서 - AI ROASTING</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{
+  --sand:#EFE6D6; --ivory:#F8F2E6; --ink:#3A3024; --muted:#554A3A; --rule:#BFB094; --terra:#B9623A; --terra-ink:#9A4A26;
+  --terra-08:rgba(185,98,58,.08); --terra-16:rgba(185,98,58,.16);
+  --f-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --f-mono: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#1f1a14;}
+body{font-family:var(--f-sans);-webkit-font-smoothing:antialiased;}
+.sl-frame{background:var(--sand);}
+.slide{position:absolute;inset:0;background:var(--sand);color:var(--ink);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s;overflow:hidden}
+.slide.active{opacity:1;visibility:visible}
+.slide.ivory{background:var(--ivory)}
+.slide.ink{background:var(--ink);color:var(--sand)}
+
+/* chrome */
+.kicker{position:absolute;left:5.5cqw;top:6cqh;font:500 clamp(15px,.95cqw,18px)/1 var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:.16em;color:var(--muted);white-space:pre}
+.pin{position:absolute;right:5.5cqw;top:4.6cqh;width:2.2cqw;height:2.2cqw;overflow:visible}
+.pin line{stroke:var(--ink);stroke-width:1.2;opacity:.7}
+.pin .pin-o{fill:none;stroke:var(--ink);stroke-width:1.5}
+.pin .pin-i{fill:var(--terra)}
+.ink .pin line,.ink .pin .pin-o{stroke:var(--sand)}
+/* 헤더 블록 높이 고정: 헤드라인(최대 2줄) + 서브타이틀(명사형 1줄). 콘텐츠 시작선 28cqh는 헤드라인 줄 수와 상관없이 같다. */
+.slide:not([data-hd-skip])>.kicker{top:4.6cqh}
+.hd{position:absolute;left:5.5cqw;top:7.3cqh;width:76cqw;height:17.5cqh;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:1.75cqw}
+.ttl{margin:0;font-weight:700;font-size:2.8cqw;line-height:1.28;letter-spacing:-.02em;max-height:calc(2.8cqw * 1.28 * 2);overflow:hidden}
+.sub{margin:0;font-size:1.5cqw;line-height:1.5;font-weight:700;letter-spacing:-.015em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ink .sub{color:var(--sand)}
+.foot{position:absolute;left:5.5cqw;right:5.5cqw;bottom:4cqh;border-top:1px solid var(--rule);padding-top:1.3cqh;display:flex;justify-content:space-between;gap:2cqw;font-size:clamp(15px,.95cqw,18px);color:var(--muted);line-height:1.4}
+.ink .foot{border-top-color:rgba(239,230,214,.22);color:#A99E89}
+.foot .src{font-size:.75cqw;font-weight:400}
+.foot .doc{font-family:var(--f-mono); font-variant-numeric: tabular-nums;letter-spacing:.06em;white-space:nowrap;display:flex;align-items:center;gap:1cqw}
+.body{position:absolute;left:5.5cqw;right:5.5cqw;top:27cqh;bottom:12.5cqh}
+.body>svg,.viz>svg{width:100%;height:100%;display:block;overflow:visible}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 25cqw;gap:3cqw}
+.viz{min-width:0;min-height:0}
+
+/* svg vocabulary */
+svg text{font-family:var(--f-sans);fill:var(--ink)}
+.t-mono{font-family:var(--f-mono); font-variant-numeric: tabular-nums;font-size:16px;font-weight:500;fill:var(--muted);letter-spacing:.04em}
+.lead{stroke:var(--muted);stroke-width:1.2;fill:none}
+[data-id="survey"] .t-mono{font-size:17px}
+[data-id="quickwin"] .t-mono{font-size:18px;font-weight:600;fill:var(--ink)}
+[data-id="quickwin"] .t-tick{font-family:var(--f-mono); font-variant-numeric: tabular-nums;font-size:17px;font-weight:500;fill:var(--muted)}
+[data-id="survey"] .t-num,[data-id="quickwin"] .t-lab{font-size:18px}
+.t-lab{font-size:17px;font-weight:500;fill:var(--ink)}
+.t-lab .b{font-weight:700}
+.t-node{font-size:17px;font-weight:500}
+.t-num{font-family:var(--f-mono); font-variant-numeric: tabular-nums;font-size:16px;font-weight:500;fill:var(--ink)}
+.t-acc{font-size:17px;fill:var(--terra-ink);font-weight:600}
+.t-acc .b{font-weight:700}
+.t-acc-b{font-size:17px;fill:var(--terra-ink);font-weight:700}
+.t-gap{font-family:var(--f-mono); font-variant-numeric: tabular-nums;font-size:18px;font-weight:500;fill:var(--muted)}
+.t-gap-acc{font-family:var(--f-mono); font-variant-numeric: tabular-nums;font-size:22px;font-weight:600;fill:var(--terra-ink)}
+.t-seg{font-family:var(--f-mono); font-variant-numeric: tabular-nums;font-size:16px;font-weight:500;fill:var(--ink)}
+.t-seg-acc{font-size:20px;font-weight:700;fill:var(--terra-ink)}
+.t-big{font-size:40px;font-weight:400;letter-spacing:-.02em}
+.t-big-acc{font-size:40px;font-weight:500;letter-spacing:-.02em;fill:var(--terra-ink)}
+.t-hub{font-size:19px;font-weight:600}
+.trk{stroke:var(--rule);stroke-width:6}
+.trk-v{stroke:var(--ink);stroke-width:6;opacity:.7}
+.trk-acc{stroke:var(--terra);stroke-width:6}
+.ln{fill:none;stroke:var(--ink);stroke-width:2;opacity:.75}
+.nd{fill:var(--sand);stroke:var(--ink);stroke-width:2}
+.glass{fill:rgba(58,48,36,.035);stroke:none}
+.cross{stroke:var(--muted);stroke-width:2;stroke-dasharray:4 6;opacity:.8}
+.cross-acc{stroke:var(--terra);stroke-width:2}
+.pin-ring{fill:var(--sand);stroke:var(--ink);stroke-width:2}
+.pin-acc{fill:var(--terra)}
+.ax{stroke:var(--ink);stroke-width:2}
+.grid{stroke:var(--rule);stroke-width:2}
+.row{stroke:var(--rule);stroke-width:2}
+.sl{stroke:var(--ink);stroke-width:2;opacity:.6}
+.sl.avg{stroke-dasharray:5 5;opacity:.9}
+.sl.acc{stroke:var(--terra);stroke-width:4;opacity:1}
+.dot{fill:var(--sand);stroke:var(--ink);stroke-width:2}
+.dot-acc{fill:var(--terra)}
+.dot-ink{fill:var(--ink)}
+.ring{fill:var(--ivory);stroke:var(--ink);stroke-width:2}
+.bar{stroke:var(--ink);stroke-width:2.5;opacity:.6}
+.bar-acc{stroke:var(--terra);stroke-width:4}
+.node{fill:var(--sand);stroke:var(--ink);stroke-width:2}
+.node-acc{fill:var(--terra-08);stroke:var(--terra);stroke-width:2.5}
+.arr{stroke:var(--ink);stroke-width:2}
+.tip{fill:var(--ink)}
+.drop{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:4 5}
+.drop.acc{stroke:var(--terra);stroke-dasharray:none;stroke-width:2}
+.seg{fill:none;stroke:var(--ink);stroke-width:2}
+.seg-scope{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5}
+.brk{fill:none;stroke:var(--ink);stroke-width:2}
+.seg-acc{fill:var(--terra-16);stroke:var(--terra);stroke-width:2.5}
+.tick{stroke:var(--muted);stroke-width:2}
+.lbar{fill:var(--ivory);stroke:var(--ink);stroke-width:2}
+.lbar-acc{fill:var(--terra-08);stroke:var(--terra);stroke-width:2.5}
+.conn{fill:none;stroke:var(--muted);stroke-width:2}
+.conn.acc{stroke:var(--terra)}
+.colband{fill:none;stroke:var(--terra);stroke-width:2}
+.slot{fill:var(--rule)}
+.mk-ink{fill:var(--ink)}
+.bub{fill:none;stroke:var(--ink);stroke-width:2}
+.b-acc{fill:var(--terra)}
+.ring-acc{fill:none;stroke:var(--terra);stroke-width:2}
+/* dark */
+.ink svg text{fill:var(--sand)}
+.ink .t-mono{fill:#C9BEA8}
+.ink .t-acc-b,.ink .t-acc{fill:#D98A62}
+.ink .kicker{color:#A99E89}
+.ink .grid{stroke:rgba(239,230,214,.34);stroke-width:2}
+.ink .ax{stroke:rgba(239,230,214,.85);stroke-width:2.5}
+.ink .pill{fill:none;stroke:rgba(239,230,214,.9);stroke-width:2.5}
+[data-id="roadmap"] svg text{paint-order:stroke;stroke:var(--ink);stroke-width:6px;stroke-linejoin:round}
+[data-id="roadmap"] .t-mono{font-size:17px}
+[data-id="roadmap"] .t-lab{font-size:18px;font-weight:600}
+[data-id="roadmap"] .t-node{font-size:18px;font-weight:600}
+[data-id="roadmap"] .t-num{font-size:18px;font-weight:600}
+.mk-dark{fill:var(--sand);stroke:var(--sand);stroke-width:2}
+.kline{fill:none;stroke:var(--sand);stroke-width:3.5}
+.kdot{fill:var(--ink);stroke:var(--sand);stroke-width:3}
+.ln-d{fill:none;stroke:rgba(239,230,214,.42);stroke-width:1}
+.cross-d{stroke:rgba(239,230,214,.3);stroke-width:.75;stroke-dasharray:3 5}
+.pin-ring-d{fill:var(--ink);stroke:var(--sand);stroke-width:1}
+
+/* panel */
+.panel{border-left:2px solid var(--rule);padding:1cqh 0 0 2.2cqw;display:flex;flex-direction:column;gap:1.4cqh;min-width:0}
+.p-lab{font:500 clamp(15px,.95cqw,18px)/1.2 var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:.14em;color:var(--muted)}
+.p-num{font-weight:400;font-size:6.4cqw;line-height:.95;letter-spacing:-.04em}
+.p-num small{font-size:1.6cqw;font-weight:400;letter-spacing:0;margin-left:.3cqw}
+.p-head{margin:0;font-weight:500;font-size:1.25cqw;line-height:1.45}
+.p-body{margin:0;font-size:1.02cqw;line-height:1.6;font-weight:450;color:var(--muted)}
+.p-row{display:flex;justify-content:space-between;gap:1cqw;border-top:1px solid var(--rule);padding-top:1cqh;font-size:1cqw}
+.p-row span{color:var(--muted);font-weight:500} .p-row b{font-weight:500;font-family:var(--f-mono); font-variant-numeric: tabular-nums;}
+.legend{display:flex;flex-direction:column;gap:.8cqh;margin-top:auto;font-size:.95cqw;font-weight:500;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:.7cqw}
+.lg{display:inline-block;width:2.2cqw;border-top:2px solid var(--ink);opacity:.6}
+.lg.acc{border-top:4px solid var(--terra);opacity:1}
+.lg.avg{border-top:2px dashed var(--ink);opacity:1}
+.lg.box{height:1.1cqw;width:1.6cqw;border:2px solid var(--ink);opacity:1}
+.lg.box.dash{border-style:dashed}
+
+/* cover */
+.lockup{position:absolute;left:5.5cqw;top:6cqh;font:600 clamp(15px,.95cqw,18px)/1 var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:.22em;color:var(--ink)}
+.ink .lockup{color:var(--sand)}
+.cover-kicker{position:absolute;left:5.5cqw;top:24cqh;font:500 clamp(15px,.95cqw,18px)/1 var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:.16em;color:var(--muted)}
+.cover-l{position:absolute;left:5.5cqw;top:30cqh;width:50cqw}
+.cover-ttl{margin:0;font-weight:500;font-size:4.5cqw;line-height:1.14;letter-spacing:-.035em}
+.cover-sub{margin:3.2cqh 0 0;font-size:1.4cqw;line-height:1.5;font-weight:500;color:var(--muted)}
+.cover-meta{margin:6cqh 0 0;display:flex;gap:3cqw;border-top:1px solid var(--rule);padding-top:2cqh}
+.cover-meta dt{font:500 clamp(15px,.95cqw,18px)/1.2 var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:.12em;color:var(--muted);margin-bottom:.8cqh}
+.cover-meta dd{margin:0;font-size:1.05cqw;font-weight:500}
+.cover-art .t-mono{font-size:18px}
+.cover-art .t-acc{font-size:19px}
+.cover-r{position:absolute;right:4cqw;top:8cqh;bottom:11cqh;width:40cqw}
+.cover-art{width:100%;height:100%;display:block}
+
+/* summary spine */
+.spine{display:flex;flex-direction:column;justify-content:space-between;padding-left:3cqw}
+.sp-line{position:absolute;left:.85cqw;top:5cqh;bottom:5cqh;border-left:1px solid var(--ink);opacity:.5}
+.sp-row{position:relative;display:grid;grid-template-columns:11cqw 13cqw minmax(0,1fr) 7cqw;align-items:baseline;gap:2cqw;padding:2cqh 0;border-bottom:1px solid var(--rule)}
+.sp-row:last-of-type{border-bottom:0}
+.sp-mk{position:absolute;left:-3cqw;top:50%;width:1.7cqw;height:1.7cqw;transform:translateY(-50%)}
+.sp-mk svg{width:100%;height:100%;display:block}
+.sp-mk .mk{fill:var(--ivory);stroke:var(--ink);stroke-width:2}
+.sp-row.is-acc .sp-mk .mk{fill:var(--terra);stroke:var(--terra)}
+.sp-lab{font-size:1.25cqw;font-weight:500}
+.sp-lab span{font:500 clamp(15px,.95cqw,18px)/1 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted);letter-spacing:.1em;margin-right:.9cqw}
+.sp-num{font-weight:400;font-size:4.2cqw;line-height:1;letter-spacing:-.04em}
+.sp-num small{font-size:1.2cqw;font-weight:400;letter-spacing:0;margin-left:.3cqw;color:var(--muted)}
+.sp-row.is-acc .sp-num,.sp-row.is-acc .sp-lab{color:var(--terra-ink)}
+.sp-txt{font-size:1.28cqw;line-height:1.45;font-weight:500}
+.sp-pg{font:500 clamp(15px,.95cqw,18px)/1 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+
+/* quick win list */
+.qw-head,.qw-row{display:grid;grid-template-columns:minmax(0,1fr) 6.4cqw 4.6cqw;gap:.8cqw;align-items:baseline}
+.qw-head{font:500 clamp(15px,.95cqw,18px)/1 var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:.08em;color:var(--muted);padding-bottom:.8cqh;border-bottom:1px solid var(--ink)}
+.qw-row{padding:1.3cqh 0;border-bottom:1px solid var(--rule);font-size:1cqw;font-weight:500}
+.qw-head+.qw-row .qw-n{color:var(--terra-ink);font-weight:700}
+.qw-o{color:var(--muted)} .qw-d{font-family:var(--f-mono); font-variant-numeric: tabular-nums;font-size:.95cqw;text-align:right}
+
+/* closing */
+.closing .pin{top:4.6cqh}
+.closing .kicker{top:12cqh}
+.cl-l{position:absolute;left:5.5cqw;top:20cqh;width:48cqw}
+.cl-ttl{margin:0;font-weight:500;font-size:3.3cqw;line-height:1.3;letter-spacing:-.03em}
+.cl-sub{margin:3cqh 0 0;font-size:1.2cqw;line-height:1.6;color:#B8AD98}
+.cl-r{position:absolute;right:5.5cqw;top:19cqh;width:36cqw;display:flex;flex-direction:column}
+.closing .p-lab{color:#A99E89;padding-bottom:1.2cqh;border-bottom:1px solid rgba(239,230,214,.6)}
+.nx-row{display:grid;grid-template-columns:9.5cqw minmax(0,1fr);gap:1.2cqw;padding:1.5cqh 0;border-bottom:1px solid rgba(239,230,214,.2);align-items:baseline}
+.nx-d{font:500 clamp(15px,.95cqw,18px)/1.3 var(--f-mono);font-variant-numeric:tabular-nums;color:#A99E89}
+.nx-t{font-size:1.1cqw;line-height:1.5;font-weight:450}
+.kpi{position:absolute;left:5.5cqw;right:5.5cqw;bottom:13cqh;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.4cqw}
+.kpi-c{border-top:1px solid rgba(239,230,214,.6);padding-top:1.8cqh;display:flex;flex-direction:column;gap:1.1cqh}
+.kpi-l{font:500 clamp(15px,.95cqw,18px)/1.2 var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:.1em;color:#A99E89}
+.kpi-v{font-size:2.5cqw;font-weight:400;line-height:1.1;letter-spacing:-.02em}
+.kpi-v small{font-size:1.1cqw;margin-left:.2cqw}
+.kpi-t{font-size:.95cqw;line-height:1.45;color:#B8AD98;font-weight:450}
+.kpi-c.is-acc{border-top:2px solid #D98A62}
+.kpi-c.is-acc .kpi-v{color:#D98A62}
+.kpi-hd{position:absolute;left:5.5cqw;bottom:31cqh;font:500 clamp(15px,.95cqw,18px)/1 var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:.14em;color:#A99E89}
+.kpi-hd .pin-mini{display:inline-block;width:.7cqw;height:.7cqw;margin-right:.8cqw;background:var(--terra);transform:rotate(45deg)}
+
+@media print{
+  html,body{background:none}
+  .slide{position:relative!important;opacity:1!important;visibility:visible!important;transform:none!important;width:100%;height:100cqh;break-after:page}
+  .sl-frame{background:none}
+  /* 다크 장(10 로드맵, 12 마무리)은 종이에 밝게 찍는다: 아이보리 바탕, 잉크 글자, 테라코타 강조는 진한 판 */
+  .slide.ink{background:var(--ivory)!important;color:var(--ink)}
+  .ink .pin line,.ink .pin .pin-o{stroke:var(--ink)}
+  .ink .cl-sub,.ink .kpi-t{color:var(--muted)}
+  .ink .sub{color:var(--ink)}
+  .ink .kicker,.ink .foot,.ink .nx-d,.ink .kpi-l,.ink .kpi-hd,.closing .p-lab{color:var(--muted)}
+  .ink .foot{border-top-color:var(--rule)}
+  .ink .lockup{color:var(--ink)}
+  .ink svg text{fill:var(--ink)}
+  .ink .t-mono{fill:var(--muted)}
+  .ink .t-acc-b,.ink .t-acc{fill:var(--terra-ink)}
+  [data-id="roadmap"] svg text{stroke:var(--ivory)}
+  .ink .grid{stroke:var(--rule)}
+  .ink .ax{stroke:var(--ink)}
+  .ink .pill{stroke:var(--ink)}
+  .mk-dark{fill:var(--ink);stroke:var(--ink)}
+  .kline{stroke:var(--ink)}
+  .kdot{fill:var(--ivory);stroke:var(--ink)}
+  .ln-d{stroke:var(--muted)}
+  .cross-d{stroke:var(--rule)}
+  .pin-ring-d{fill:var(--ivory);stroke:var(--ink)}
+  .closing .p-lab{border-bottom-color:var(--ink)}
+  .nx-row{border-bottom-color:var(--rule)}
+  .kpi-c{border-top-color:var(--ink)}
+  .kpi-c.is-acc{border-top-color:var(--terra)}
+  .kpi-c.is-acc .kpi-v{color:var(--terra-ink)}
+}
+</style>
+<style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
+  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
+
+</head>
+<body>
+<div class="sl-frame">
+<section class="slide cover active" data-id="cover" data-hd-skip>
+<div class="lockup">AI ROASTING</div><div class="cover-kicker">ORGANIZATION DIAGNOSIS · 2026.12</div>
+<div class="cover-l">
+<h1 class="cover-ttl">청람식품 조직 진단과<br>변화 관리</h1>
+<p class="cover-sub">결재 리드타임을 19일에서 8일로 줄이는 12개월 실행안을 제안함</p>
+<dl class="cover-meta"><div><dt>보고 대상</dt><dd>대표이사, 인사본부장</dd></div><div><dt>작성</dt><dd>조직개발 TF</dd></div><div><dt>기준</dt><dd>2026년 12월</dd></div></dl>
+</div>
+<div class="cover-r">
+<!-- 표지 모래시계: 선과 노드는 스크립트의 DATA.fan(왼쪽, 오른쪽 노드 수)에서 그림. 노드 y = 70 + i × 492 / (n − 1), 목은 (360, 330) -->
+<svg class="cover-art" id="cover-fan" viewBox="0 0 720 660" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<polygon class="glass" points="70,70 650,70 380,330 650,592 70,592 340,330"/>
+<line class="cross" x1="0" y1="330" x2="720" y2="330"/><line class="cross" x1="360" y1="0" x2="360" y2="660"/>
+<g id="fan-lines"></g>
+<polygon class="pin-ring" points="360,306 384,330 360,354 336,330"/><polygon class="pin-acc" points="360,317 373,330 360,343 347,330"/>
+<text class="t-mono" x="70" y="40">현장 요청</text><text class="t-mono" x="650" y="40" text-anchor="end">실행 결정</text>
+<rect x="386" y="354" width="228" height="34" fill="var(--sand)"/><text class="t-acc" x="394" y="378">본부장 승인 대기 8.2일</text>
+<text class="t-mono" x="70" y="636">결재 6단계 · 평균 19일</text><text class="t-mono" x="650" y="636" text-anchor="end">목표 3단계 · 8일</text>
+</svg></div>
+<footer class="foot"><span class="src">대외비 · 경영위원회 사전 보고용</span><span class="doc">청람식품 조직 진단 2026</span></footer>
+</section>
+<section class="slide ivory" data-id="summary">
+<div class="kicker" data-k="EXECUTIVE SUMMARY"></div><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><line x1="0" y1="12" x2="24" y2="12"/><line x1="12" y1="0" x2="12" y2="24"/><polygon class="pin-o" points="12,5 19,12 12,19 5,12"/><polygon class="pin-i" points="12,9.2 14.8,12 12,14.8 9.2,12"/></svg><header class="hd"><h2 class="ttl" data-hd="title">진단으로 확인한 핵심 병목은 본부장 승인 단계임</h2><p class="sub" data-hd="sub">진단 결과 4개 영역별 핵심 지표(조직 진단 TF, 2026년 9~11월)</p></header><footer class="foot"><span class="src">출처: 청람식품 조직 진단 TF (2026.09~11), 전 직원 설문 n=1,212</span><span class="doc">청람식품 조직 진단 2026</span></footer>
+<!-- 쪽 참조(p.NN)는 data-ref에 적은 장의 data-id로 스크립트가 계산함 -->
+<div class="body spine" data-hd="body"><div class="sp-line"></div><div class="sp-row"><div class="sp-mk"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon class="mk" points="10,3 17,10 10,17 3,10"/></svg></div><div class="sp-lab"><span>01</span>증상</div><div class="sp-num">54<small>점</small></div><div class="sp-txt">몰입도는 3년간 9점 하락했고 이직률은 13.0%임</div><div class="sp-pg" data-ref="symptoms,survey"></div></div><div class="sp-row"><div class="sp-mk"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon class="mk" points="10,3 17,10 10,17 3,10"/></svg></div><div class="sp-lab"><span>02</span>핵심 병목</div><div class="sp-num">19<small>일</small></div><div class="sp-txt">결재 6단계 중 본부장 승인 대기에 8.2일(43%)이 걸림</div><div class="sp-pg" data-ref="flow"></div></div><div class="sp-row is-acc"><div class="sp-mk"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon class="mk" points="10,3 17,10 10,17 3,10"/></svg></div><div class="sp-lab"><span>03</span>처방</div><div class="sp-num">8<small>일</small></div><div class="sp-txt">처리 속도 개선 6.9일과 범위 조정 4.1일을 더해 8일로 줄임</div><div class="sp-pg" data-ref="roles,bridge"></div></div><div class="sp-row"><div class="sp-mk"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon class="mk" points="10,3 17,10 10,17 3,10"/></svg></div><div class="sp-lab"><span>04</span>실행</div><div class="sp-num">12<small>개월</small></div><div class="sp-txt">보직 전환 54명 면담부터 시작해 4단계로 실행함</div><div class="sp-pg" data-ref="people,quickwin"></div></div></div>
+</section>
+<section class="slide" data-id="symptoms">
+<div class="kicker" data-k="SYMPTOMS"></div><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><line x1="0" y1="12" x2="24" y2="12"/><line x1="12" y1="0" x2="12" y2="24"/><polygon class="pin-o" points="12,5 19,12 12,19 5,12"/><polygon class="pin-i" points="12,9.2 14.8,12 12,14.8 9.2,12"/></svg><header class="hd"><h2 class="ttl" data-hd="title">3년간 몰입도 하락 폭이 가장 큰 곳은 생산본부(−14점)임</h2><p class="sub" data-hd="sub">본부별 조직 몰입도 점수 변화(점, 2023년과 2026년)</p></header><footer class="foot"><span class="src">주: 본부별 점수의 인원 가중 평균이 전사 점수임 &nbsp;출처: 청람식품 연례 조직문화 설문 (2023~2026)</span><span class="doc">청람식품 조직 진단 2026</span></footer>
+<div class="body split" data-hd="body"><div class="viz">
+<!-- 슬로프: DATA.slope에서 그림. y = 480 − (점수 − 45) × 17.6, 2023 x = 150, 2026 x = 660. 라벨은 최소 22(2023), 24(2026) 간격으로 자동으로 벌리고, 밀린 라벨은 지시선(.lead)으로 점과 이음 -->
+<svg id="slope" viewBox="0 0 880 520" preserveAspectRatio="xMidYMid meet" aria-label="본부별 몰입도 변화">
+<line class="ax" x1="150" y1="30" x2="150" y2="490"/><line class="ax" x1="660" y1="30" x2="660" y2="490"/>
+<text class="t-mono" x="150" y="512" text-anchor="middle">2023</text><text class="t-mono" x="660" y="512" text-anchor="middle">2026</text>
+<text class="t-mono" x="20" y="22">단위: 점(100점 만점), 축은 45점부터</text>
+<g id="slope-g"></g></svg></div>
+<aside class="panel"><div class="p-lab">PRODUCTION · 760명</div><div class="p-num">−14<small>점</small></div>
+<p class="p-head">인원의 51%인 생산본부의 몰입도가 가장 크게 하락함</p>
+<p class="p-body">2026년 퇴사자 192명(이직률 13.0%) 중 118명이 생산본부 소속임. 본부 이직률은 15.5%임.</p>
+<div class="legend"><span><i class="lg acc"></i>생산본부</span><span><i class="lg avg"></i>전사 평균</span><span><i class="lg"></i>기타 본부</span></div></aside></div>
+</section>
+<section class="slide ivory" data-id="survey">
+<div class="kicker" data-k="SURVEY FINDINGS"></div><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><line x1="0" y1="12" x2="24" y2="12"/><line x1="12" y1="0" x2="12" y2="24"/><polygon class="pin-o" points="12,5 19,12 12,19 5,12"/><polygon class="pin-i" points="12,9.2 14.8,12 12,14.8 9.2,12"/></svg><header class="hd"><h2 class="ttl" data-hd="title">8개 동인 중 업계 대비 격차가 가장 큰 것은 의사결정 속도임</h2><p class="sub" data-hd="sub">몰입 동인 8개별 자사 점수와 업계 중앙값(점, 2026년)</p></header><footer class="foot"><span class="src">주: ● 청람식품 2026, ○ 식품 제조업 중앙값(14개사) &nbsp;출처: 전 직원 설문 n=1,212 (응답률 81.9%), 업계 벤치마크 DB</span><span class="doc">청람식품 조직 진단 2026</span></footer>
+<div class="body" data-hd="body">
+<!-- 덤벨: x = 300 + (점수 − 30) × 17.6, 행 y = 74 + i × 58 (격차 순 정렬), 격차 열 x = 1410 -->
+<svg viewBox="0 0 1424 540" preserveAspectRatio="xMidYMid meet" aria-label="몰입 동인별 업계 비교">
+<text class="t-mono" x="1410" y="30" text-anchor="end">업계 대비(점)</text>
+<text class="t-lab" x="0" y="534">의사결정 속도의 격차 25점은 두 번째 동인(업무 자율, 14점)의 1.8배임</text>
+<line class="grid" x1="300" y1="44" x2="300" y2="500"/><text class="t-mono" x="300" y="30" text-anchor="middle">30</text><line class="grid" x1="476" y1="44" x2="476" y2="500"/><text class="t-mono" x="476" y="30" text-anchor="middle">40</text><line class="grid" x1="652" y1="44" x2="652" y2="500"/><text class="t-mono" x="652" y="30" text-anchor="middle">50</text><line class="grid" x1="828" y1="44" x2="828" y2="500"/><text class="t-mono" x="828" y="30" text-anchor="middle">60</text><line class="grid" x1="1004" y1="44" x2="1004" y2="500"/><text class="t-mono" x="1004" y="30" text-anchor="middle">70</text><line class="grid" x1="1180" y1="44" x2="1180" y2="500"/><text class="t-mono" x="1180" y="30" text-anchor="middle">80</text><line class="row" x1="0" y1="103" x2="1424" y2="103"/><text class="t-acc-b" x="0" y="80">의사결정 속도</text><line class="bar-acc" x1="440.8" y1="74" x2="880.8" y2="74"/><circle class="ring" cx="880.8" cy="74" r="8"/><circle class="dot-acc" cx="440.8" cy="74" r="7"/><text class="t-num" x="424.8" y="79" text-anchor="end">38</text><text class="t-mono" x="896.8" y="79">63</text><text class="t-gap-acc" x="1410" y="81" text-anchor="end">−25</text><line class="row" x1="0" y1="161" x2="1424" y2="161"/><text class="t-lab" x="0" y="138">업무 자율</text><line class="bar" x1="599.2" y1="132" x2="845.6" y2="132"/><circle class="ring" cx="845.6" cy="132" r="8"/><circle class="dot-ink" cx="599.2" cy="132" r="7"/><text class="t-num" x="583.2" y="137" text-anchor="end">47</text><text class="t-mono" x="861.6" y="137">61</text><text class="t-gap" x="1410" y="139" text-anchor="end">−14</text><line class="row" x1="0" y1="219" x2="1424" y2="219"/><text class="t-lab" x="0" y="196">정보 공유</text><line class="bar" x1="634.4" y1="190" x2="863.2" y2="190"/><circle class="ring" cx="863.2" cy="190" r="8"/><circle class="dot-ink" cx="634.4" cy="190" r="7"/><text class="t-num" x="618.4" y="195" text-anchor="end">49</text><text class="t-mono" x="879.2" y="195">62</text><text class="t-gap" x="1410" y="197" text-anchor="end">−13</text><line class="row" x1="0" y1="277" x2="1424" y2="277"/><text class="t-lab" x="0" y="254">성장 기회</text><line class="bar" x1="687.2" y1="248" x2="845.6" y2="248"/><circle class="ring" cx="845.6" cy="248" r="8"/><circle class="dot-ink" cx="687.2" cy="248" r="7"/><text class="t-num" x="671.2" y="253" text-anchor="end">52</text><text class="t-mono" x="861.6" y="253">61</text><text class="t-gap" x="1410" y="255" text-anchor="end">−9</text><line class="row" x1="0" y1="335" x2="1424" y2="335"/><text class="t-lab" x="0" y="312">리더 신뢰</text><line class="bar" x1="757.6" y1="306" x2="898.4" y2="306"/><circle class="ring" cx="898.4" cy="306" r="8"/><circle class="dot-ink" cx="757.6" cy="306" r="7"/><text class="t-num" x="741.6" y="311" text-anchor="end">56</text><text class="t-mono" x="914.4" y="311">64</text><text class="t-gap" x="1410" y="313" text-anchor="end">−8</text><line class="row" x1="0" y1="393" x2="1424" y2="393"/><text class="t-lab" x="0" y="370">보상 공정성</text><line class="bar" x1="740" y1="364" x2="828" y2="364"/><circle class="ring" cx="828" cy="364" r="8"/><circle class="dot-ink" cx="740" cy="364" r="7"/><text class="t-num" x="724" y="369" text-anchor="end">55</text><text class="t-mono" x="844" y="369">60</text><text class="t-gap" x="1410" y="371" text-anchor="end">−5</text><line class="row" x1="0" y1="451" x2="1424" y2="451"/><text class="t-lab" x="0" y="428">동료 협력</text><line class="bar" x1="968.8" y1="422" x2="933.6" y2="422"/><circle class="ring" cx="933.6" cy="422" r="8"/><circle class="dot-ink" cx="968.8" cy="422" r="7"/><text class="t-num" x="984.8" y="427">68</text><text class="t-mono" x="917.6" y="427" text-anchor="end">66</text><text class="t-gap" x="1410" y="429" text-anchor="end">+2</text><line class="row" x1="0" y1="509" x2="1424" y2="509"/><text class="t-lab" x="0" y="486">직무 의미</text><line class="bar" x1="1021.6" y1="480" x2="1004" y2="480"/><circle class="ring" cx="1004" cy="480" r="8"/><circle class="dot-ink" cx="1021.6" cy="480" r="7"/><text class="t-num" x="1037.6" y="485">71</text><text class="t-mono" x="988" y="485" text-anchor="end">70</text><text class="t-gap" x="1410" y="487" text-anchor="end">+1</text></svg></div>
+</section>
+<section class="slide" data-id="flow">
+<div class="kicker" data-k="DECISION FLOW"></div><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><line x1="0" y1="12" x2="24" y2="12"/><line x1="12" y1="0" x2="12" y2="24"/><polygon class="pin-o" points="12,5 19,12 12,19 5,12"/><polygon class="pin-i" points="12,9.2 14.8,12 12,14.8 9.2,12"/></svg><header class="hd"><h2 class="ttl" data-hd="title">본부장 승인 대기는 두 번째로 긴 협의 대기의 2.4배임</h2><p class="sub" data-hd="sub">결재 6단계별 평균 대기일(일, 2026년 1~9월 품의 3,940건)</p></header><footer class="foot"><span class="src">주: 단계별 대기일은 전 품의 평균, 대표 결재는 품의의 6%만 거침 &nbsp;출처: 전자결재 로그 분석 (2026.01~09, 품의 3,940건)</span><span class="doc">청람식품 조직 진단 2026</span></footer>
+<div class="body" data-hd="body">
+<!-- 흐름: 노드 x = 17 + i × 240 (폭 190). 비례 띠 x0 = 40, 폭 = 일수 × 1344 / 19.0, 눈금 5일 = 353.7 -->
+<svg viewBox="0 0 1424 520" preserveAspectRatio="xMidYMid meet" aria-label="결재 단계별 대기일">
+<rect class="node" x="17" y="40" width="190" height="70" rx="10"/><text class="t-node" x="112" y="72" text-anchor="middle">기안</text><text class="t-mono" x="112" y="96" text-anchor="middle">1.2일</text><line class="arr" x1="207" y1="75" x2="251" y2="75"/><polygon class="tip" points="257,75 249,70 249,80"/><rect class="node" x="257" y="40" width="190" height="70" rx="10"/><text class="t-node" x="352" y="72" text-anchor="middle">팀장 검토</text><text class="t-mono" x="352" y="96" text-anchor="middle">2.1일</text><line class="arr" x1="447" y1="75" x2="491" y2="75"/><polygon class="tip" points="497,75 489,70 489,80"/><rect class="node" x="497" y="40" width="190" height="70" rx="10"/><text class="t-node" x="592" y="72" text-anchor="middle">유관부서 협의</text><text class="t-mono" x="592" y="96" text-anchor="middle">3.4일</text><line class="arr" x1="687" y1="75" x2="731" y2="75"/><polygon class="tip" points="737,75 729,70 729,80"/><rect class="node-acc" x="737" y="40" width="190" height="70" rx="10"/><text class="t-acc-b" x="832" y="72" text-anchor="middle">본부장 승인</text><text class="t-mono" x="832" y="96" text-anchor="middle">8.2일</text><line class="arr" x1="927" y1="75" x2="971" y2="75"/><polygon class="tip" points="977,75 969,70 969,80"/><rect class="node" x="977" y="40" width="190" height="70" rx="10"/><text class="t-node" x="1072" y="72" text-anchor="middle">재무 검토</text><text class="t-mono" x="1072" y="96" text-anchor="middle">2.6일</text><line class="arr" x1="1167" y1="75" x2="1211" y2="75"/><polygon class="tip" points="1217,75 1209,70 1209,80"/><rect class="node" x="1217" y="40" width="190" height="70" rx="10"/><text class="t-node" x="1312" y="72" text-anchor="middle">대표 결재</text><text class="t-mono" x="1312" y="96" text-anchor="middle">1.5일</text><path class="drop" d="M112 110 C 112 200, 82.4 200, 82.4 290"/><rect class="seg" x="40" y="290" width="84.9" height="64"/><text class="t-seg" x="82.4" y="328" text-anchor="middle">1.2</text><path class="drop" d="M352 110 C 352 200, 199.2 200, 199.2 290"/><rect class="seg" x="124.9" y="290" width="148.5" height="64"/><text class="t-seg" x="199.2" y="328" text-anchor="middle">2.1</text><path class="drop" d="M592 110 C 592 200, 393.7 200, 393.7 290"/><rect class="seg" x="273.4" y="290" width="240.5" height="64"/><text class="t-seg" x="393.7" y="328" text-anchor="middle">3.4</text><path class="drop acc" d="M832 110 C 832 200, 804 200, 804 290"/><rect class="seg-acc" x="513.9" y="290" width="580" height="64"/><text class="t-seg-acc" x="804" y="332" text-anchor="middle">8.2일 · 43%</text><line class="cross-acc" x1="804" y1="262" x2="804" y2="290"/><polygon class="pin-acc" points="804,279 815,290 804,301 793,290"/><path class="drop" d="M1072 110 C 1072 200, 1185.9 200, 1185.9 290"/><rect class="seg" x="1094" y="290" width="183.9" height="64"/><text class="t-seg" x="1185.9" y="328" text-anchor="middle">2.6</text><path class="drop" d="M1312 110 C 1312 200, 1330.9 200, 1330.9 290"/><rect class="seg" x="1277.9" y="290" width="106.1" height="64"/><text class="t-seg" x="1330.9" y="328" text-anchor="middle">1.5</text><line class="tick" x1="40" y1="354" x2="40" y2="366"/><text class="t-mono" x="40" y="388" text-anchor="middle">0일</text><line class="tick" x1="393.7" y1="354" x2="393.7" y2="366"/><text class="t-mono" x="393.7" y="388" text-anchor="middle">5일</text><line class="tick" x1="747.4" y1="354" x2="747.4" y2="366"/><text class="t-mono" x="747.4" y="388" text-anchor="middle">10일</text><line class="tick" x1="1101.1" y1="354" x2="1101.1" y2="366"/><text class="t-mono" x="1101.1" y="388" text-anchor="middle">15일</text><line class="tick" x1="1384" y1="354" x2="1384" y2="366"/><text class="t-mono" x="1384" y="388" text-anchor="middle">19일</text>
+<text class="t-mono" x="40" y="470">가로 길이 = 단계별 평균 대기일 (합계 19.0일)</text>
+<text class="t-lab" x="1384" y="470" text-anchor="end">본부장 승인 단계의 보완 요청 회송은 건당 평균 1.8회임</text>
+</svg></div>
+</section>
+<section class="slide ivory" data-id="roles" data-hd-nosub>
+<div class="kicker" data-k="ROLE REDESIGN"></div><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><line x1="0" y1="12" x2="24" y2="12"/><line x1="12" y1="0" x2="12" y2="24"/><polygon class="pin-o" points="12,5 19,12 12,19 5,12"/><polygon class="pin-i" points="12,9.2 14.8,12 12,14.8 9.2,12"/></svg><header class="hd"><h2 class="ttl" data-hd="title">직급을 7단계에서 4단계로 줄여 결재선을 3단계로 단축함</h2></header><footer class="foot"><span class="src">출처: 청람식품 인사 데이터 (2026.10 기준 1,480명), 조직개발 TF 설계안</span><span class="doc">청람식품 조직 진단 2026</span></footer>
+<div class="body split" data-hd="body"><div class="viz">
+<!-- 사다리: DATA.ladder에서 그림. AS-IS 층 y = 40 + i × 64 (높이 44, 폭 120 + i × 40, 중심 x 190). TO-BE 층 y = 원래 층 중심의 평균, 폭 120 + j × 80, 중심 x 760 -->
+<svg id="ladder" viewBox="0 0 960 520" preserveAspectRatio="xMidYMid meet" aria-label="직급 단계 축소">
+<text class="t-mono" id="ladder-a" x="190" y="20" text-anchor="middle"></text><text class="t-mono" id="ladder-b" x="760" y="20" text-anchor="middle"></text>
+<g id="ladder-g"></g>
+<text class="t-mono" x="760" y="500" text-anchor="middle">곡선 = 직급 전환 경로</text>
+</svg></div>
+<aside class="panel"><div class="p-lab">APPROVAL LINE</div><div class="p-num">3<small>단계</small></div>
+<p class="p-head">매니저, 팀장, 본부장으로 결재선을 고정함</p>
+<p class="p-body">부장과 차장은 팀장으로, 과장과 대리는 책임으로 통합함. 직책을 내려놓는 54명은 책임 직급으로 전환하고 보상은 2년간 유지함.</p>
+<div class="p-row"><span>관리 직책</span><b>212 → 158개</b></div><div class="p-row"><span>결재 단계</span><b>6 → 3단계</b></div></aside></div>
+</section>
+<section class="slide" data-id="rights">
+<div class="kicker" data-k="GOVERNANCE"></div><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><line x1="0" y1="12" x2="24" y2="12"/><line x1="12" y1="0" x2="12" y2="24"/><polygon class="pin-o" points="12,5 19,12 12,19 5,12"/><polygon class="pin-i" points="12,9.2 14.8,12 12,14.8 9.2,12"/></svg><header class="hd"><h2 class="ttl" data-hd="title">의사결정 권한 6개 중 4개를 팀장에게 위임함</h2><p class="sub" data-hd="sub">결정 사안 6개의 결정권자 변경안(현재와 변경 후)</p></header><footer class="foot"><span class="src">주: ○ 현재 결정권자, ◆ 변경 후 결정권자, 품의 비중은 2026.01~09 품의 3,940건 기준 &nbsp;출처: 위임전결 규정 (2024 개정판), 전자결재 로그</span><span class="doc">청람식품 조직 진단 2026</span></footer>
+<div class="body" data-hd="body">
+<!-- 행렬: 결정권자 열 x = 560 + j × 220, 사안 행 y = 108 + i × 66. ○ 현재, ◆ 변경 후 -->
+<svg viewBox="0 0 1424 520" preserveAspectRatio="xMidYMid meet" aria-label="의사결정 권한 재배치">
+<text class="t-mono" x="0" y="44">결정 사안</text><text class="t-mono" x="1424" y="44" text-anchor="end">변경</text>
+<rect class="colband" x="470" y="8" width="180" height="474" rx="10"/><text class="t-acc-b" x="560" y="44" text-anchor="middle">팀장</text><text class="t-node" x="780" y="44" text-anchor="middle">본부장</text><text class="t-node" x="1000" y="44" text-anchor="middle">대표이사</text><text class="t-node" x="1220" y="44" text-anchor="middle">경영위원회</text><line class="ax" x1="0" y1="66" x2="1424" y2="66"/><text class="t-lab" x="0" y="114">예산 집행 (5천만 원 이하)</text><circle class="slot" cx="560" cy="108" r="3"/><circle class="slot" cx="780" cy="108" r="3"/><circle class="slot" cx="1000" cy="108" r="3"/><circle class="slot" cx="1220" cy="108" r="3"/><circle class="ring" cx="780" cy="108" r="11"/><line class="arr" x1="762" y1="108" x2="582" y2="108"/><polygon class="tip" points="576,108 585,103 585,113"/><polygon class="mk-ink" points="560,96 572,108 560,120 548,108"/><text class="t-lab" x="1424" y="114" text-anchor="end">팀장 위임</text><line class="row" x1="0" y1="141" x2="1424" y2="141"/><text class="t-lab" x="0" y="180">팀 내 인력 재배치</text><circle class="slot" cx="560" cy="174" r="3"/><circle class="slot" cx="780" cy="174" r="3"/><circle class="slot" cx="1000" cy="174" r="3"/><circle class="slot" cx="1220" cy="174" r="3"/><circle class="ring" cx="780" cy="174" r="11"/><line class="arr" x1="762" y1="174" x2="582" y2="174"/><polygon class="tip" points="576,174 585,169 585,179"/><polygon class="mk-ink" points="560,162 572,174 560,186 548,174"/><text class="t-lab" x="1424" y="180" text-anchor="end">팀장 위임</text><line class="row" x1="0" y1="207" x2="1424" y2="207"/><text class="t-lab" x="0" y="246">결원 충원 채용</text><circle class="slot" cx="560" cy="240" r="3"/><circle class="slot" cx="780" cy="240" r="3"/><circle class="slot" cx="1000" cy="240" r="3"/><circle class="slot" cx="1220" cy="240" r="3"/><circle class="ring" cx="780" cy="240" r="11"/><line class="arr" x1="762" y1="240" x2="582" y2="240"/><polygon class="tip" points="576,240 585,235 585,245"/><polygon class="mk-ink" points="560,228 572,240 560,252 548,240"/><text class="t-lab" x="1424" y="246" text-anchor="end">팀장 위임</text><line class="row" x1="0" y1="273" x2="1424" y2="273"/><text class="t-lab" x="0" y="312">협력사 단가 조정 (3% 이내)</text><circle class="slot" cx="560" cy="306" r="3"/><circle class="slot" cx="780" cy="306" r="3"/><circle class="slot" cx="1000" cy="306" r="3"/><circle class="slot" cx="1220" cy="306" r="3"/><circle class="ring" cx="780" cy="306" r="11"/><line class="arr" x1="762" y1="306" x2="582" y2="306"/><polygon class="tip" points="576,306 585,301 585,311"/><polygon class="mk-ink" points="560,294 572,306 560,318 548,306"/><text class="t-lab" x="1424" y="312" text-anchor="end">팀장 위임</text><line class="row" x1="0" y1="339" x2="1424" y2="339"/><text class="t-lab" x="0" y="378">신제품 출시 일정</text><circle class="slot" cx="560" cy="372" r="3"/><circle class="slot" cx="780" cy="372" r="3"/><circle class="slot" cx="1000" cy="372" r="3"/><circle class="slot" cx="1220" cy="372" r="3"/><circle class="ring" cx="1000" cy="372" r="11"/><line class="arr" x1="982" y1="372" x2="802" y2="372"/><polygon class="tip" points="796,372 805,367 805,377"/><polygon class="mk-ink" points="780,360 792,372 780,384 768,372"/><text class="t-mono" x="1424" y="378" text-anchor="end">본부장 위임 (별도)</text><line class="row" x1="0" y1="405" x2="1424" y2="405"/><text class="t-lab" x="0" y="444">조직 신설과 폐지</text><circle class="slot" cx="560" cy="438" r="3"/><circle class="slot" cx="780" cy="438" r="3"/><circle class="slot" cx="1000" cy="438" r="3"/><circle class="slot" cx="1220" cy="438" r="3"/><polygon class="mk-ink" points="1000,426 1012,438 1000,450 988,438"/><text class="t-mono" x="1424" y="444" text-anchor="end">유지</text><line class="row" x1="0" y1="471" x2="1424" y2="471"/><text class="t-lab" x="0" y="508">팀장 위임 4개 사안은 품의의 45%임</text></svg></div>
+</section>
+<section class="slide ivory" data-id="bridge">
+<div class="kicker" data-k="LEAD TIME BRIDGE"></div><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><line x1="0" y1="12" x2="24" y2="12"/><line x1="12" y1="0" x2="12" y2="24"/><polygon class="pin-o" points="12,5 19,12 12,19 5,12"/><polygon class="pin-i" points="12,9.2 14.8,12 12,14.8 9.2,12"/></svg><header class="hd"><h2 class="ttl" data-hd="title">단축분 11일 중 처리 속도 개선은 6.9일, 나머지는 범위 조정임</h2><p class="sub" data-hd="sub">결재 리드타임 단계별 단축 기여(일, 현재 19.0일에서 목표 8.0일)</p></header><footer class="foot"><span class="src">주: 대표 결재 1.5일은 전 품의 평균이며, 대상 품의(6%)만 보면 건당 약 25일임 &nbsp;출처: 전자결재 로그 (2026.01~09), 조직개발 TF 설계안</span><span class="doc">청람식품 조직 진단 2026</span></footer>
+<div class="body split" data-hd="body"><div class="viz">
+<!-- 브리지: DATA.bridge에서 그림. y = 430 − 일수 × 18, 열 x = 40 + i × (800 / 열 수). kind 'speed'는 실선, 'scope'는 점선 막대. 묶음 괄호와 합계, 목표값은 단계 합으로 계산함 -->
+<svg id="bridge" viewBox="0 0 880 520" preserveAspectRatio="xMidYMid meet" aria-label="결재 리드타임 단축 브리지">
+<g id="bridge-g"></g></svg></div>
+<aside class="panel"><div class="p-lab">TO-BE · 결재선 3단계</div><div class="p-num">3.3<small>일</small></div>
+<p class="p-head">본부장 승인 대기를 8.2일에서 3.3일로 단축함</p>
+<p class="p-body">위임 사안(품의의 45%)은 본부장 단계를 거치지 않고, 나머지 55%의 목표는 6.0일임. 협의는 결재 단계에서 빠지지만 승인 전에 끝내야 해 리드타임에 1.4일이 남음.</p>
+<div class="p-row"><span>결재선 3단계 (기안, 팀장, 본부장)</span><b>6.6일</b></div><div class="p-row"><span>유관부서 협의 (승인 전 완료)</span><b>1.4일</b></div><div class="p-row"><span>결재 후 재무 사후 점검</span><b>2.6일</b></div><div class="p-row"><span>대표 결재 대상 6%</span><b>별도 트랙</b></div>
+<div class="legend"><span><i class="lg box"></i>처리 속도 개선</span><span><i class="lg box dash"></i>범위 조정 (결재선 밖)</span></div></aside></div>
+</section>
+<section class="slide" data-id="people">
+<div class="kicker" data-k="STAKEHOLDERS"></div><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><line x1="0" y1="12" x2="24" y2="12"/><line x1="12" y1="0" x2="12" y2="24"/><polygon class="pin-o" points="12,5 19,12 12,19 5,12"/><polygon class="pin-i" points="12,9.2 14.8,12 12,14.8 9.2,12"/></svg><header class="hd"><h2 class="ttl" data-hd="title">변화안 우려가 가장 큰 집단은 보직이 바뀌는 관리자 54명임</h2><p class="sub" data-hd="sub">이해관계자 4개 집단별 우려 응답 비율과 대응(%, 2026년 11월)</p></header><footer class="foot"><span class="src">주: 우려 비율 = "변화안이 나에게 불리함" 동의 응답, 본부장은 인터뷰 6명 기준 &nbsp;출처: 변화안 설명 후 펄스 설문 (2026.11, n=1,034)</span><span class="doc">청람식품 조직 진단 2026</span></footer>
+<div class="body" data-hd="body">
+<!-- 이해관계자 지도: DATA.people에서 그림. 가운데 허브 (712, 236), 집단 블록은 좌우 두 열(x 0, 984), 행 y = 18 + r × (480 / 행 수). 막대 길이 = 우려 비율 × 3.2 -->
+<svg id="people" viewBox="0 0 1424 520" preserveAspectRatio="xMidYMid meet" aria-label="이해관계자별 우려와 대응">
+<g id="people-g"></g></svg></div>
+</section>
+<section class="slide ink" data-id="roadmap">
+<div class="kicker" data-k="CHANGE ROADMAP"></div><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><line x1="0" y1="12" x2="24" y2="12"/><line x1="12" y1="0" x2="12" y2="24"/><polygon class="pin-o" points="12,5 19,12 12,19 5,12"/><polygon class="pin-i" points="12,9.2 14.8,12 12,14.8 9.2,12"/></svg><header class="hd"><h2 class="ttl" data-hd="title">12개월 로드맵을 4단계로 나눠 2027년 말에 완료함</h2><p class="sub" data-hd="sub">4단계 실행 일정과 리드타임 목표(일, 2027년 1~12월)</p></header><footer class="foot"><span class="src">출처: 조직개발 TF 실행 계획안 (2027.01~12), 목표치는 TF 추정</span><span class="doc">청람식품 조직 진단 2026</span></footer>
+<div class="body" data-hd="body">
+<!-- 로드맵: 월 시작 x = 150 + (월 − 1) × 104, 리드타임 y = 337 + (19 − 일수) × 7 -->
+<svg viewBox="0 0 1424 500" preserveAspectRatio="xMidYMid meet" aria-label="12개월 변화 로드맵"><text class="t-mono" x="202" y="30" text-anchor="middle">1월</text><line class="grid" x1="150" y1="44" x2="150" y2="480"/><text class="t-mono" x="306" y="30" text-anchor="middle">2월</text><line class="grid" x1="254" y1="44" x2="254" y2="480"/><text class="t-mono" x="410" y="30" text-anchor="middle">3월</text><line class="grid" x1="358" y1="44" x2="358" y2="480"/><text class="t-mono" x="514" y="30" text-anchor="middle">4월</text><line class="grid" x1="462" y1="44" x2="462" y2="480"/><text class="t-mono" x="618" y="30" text-anchor="middle">5월</text><line class="grid" x1="566" y1="44" x2="566" y2="480"/><text class="t-mono" x="722" y="30" text-anchor="middle">6월</text><line class="grid" x1="670" y1="44" x2="670" y2="480"/><text class="t-mono" x="826" y="30" text-anchor="middle">7월</text><line class="grid" x1="774" y1="44" x2="774" y2="480"/><text class="t-mono" x="930" y="30" text-anchor="middle">8월</text><line class="grid" x1="878" y1="44" x2="878" y2="480"/><text class="t-mono" x="1034" y="30" text-anchor="middle">9월</text><line class="grid" x1="982" y1="44" x2="982" y2="480"/><text class="t-mono" x="1138" y="30" text-anchor="middle">10월</text><line class="grid" x1="1086" y1="44" x2="1086" y2="480"/><text class="t-mono" x="1242" y="30" text-anchor="middle">11월</text><line class="grid" x1="1190" y1="44" x2="1190" y2="480"/><text class="t-mono" x="1346" y="30" text-anchor="middle">12월</text><line class="grid" x1="1294" y1="44" x2="1294" y2="480"/><line class="grid" x1="1398" y1="44" x2="1398" y2="480"/><text class="t-lab" x="0" y="100">단계</text><rect class="pill" x="156" y="72" width="196" height="46" rx="23"/><text class="t-node" x="254" y="101" text-anchor="middle">설계와 공유</text><rect class="pill" x="364" y="72" width="300" height="46" rx="23"/><text class="t-node" x="514" y="101" text-anchor="middle">시범 운영 (생산, 영업)</text><rect class="pill" x="676" y="72" width="404" height="46" rx="23"/><text class="t-node" x="878" y="101" text-anchor="middle">전사 확대</text><rect class="pill" x="1092" y="72" width="300" height="46" rx="23"/><text class="t-node" x="1242" y="101" text-anchor="middle">정착과 평가</text><text class="t-lab" x="0" y="214">마일스톤</text><line class="ax" x1="150" y1="210" x2="1398" y2="210"/><polygon class="mk-dark" points="358,201 367,210 358,219 349,210"/><text class="t-lab" x="358" y="188" text-anchor="middle">직급 체계 확정</text><polygon class="mk-dark" points="462,201 471,210 462,219 453,210"/><text class="t-lab" x="462" y="246" text-anchor="middle">위임 규정 시행</text><polygon class="mk-dark" points="670,201 679,210 670,219 661,210"/><text class="t-lab" x="670" y="188" text-anchor="middle">시범 평가</text><polygon class="mk-dark" points="1086,201 1095,210 1086,219 1077,210"/><text class="t-lab" x="1086" y="246" text-anchor="middle">전사 적용</text><polygon class="mk-dark" points="1398,201 1407,210 1398,219 1389,210"/><text class="t-lab" x="1398" y="188" text-anchor="end">최종 점검</text><text class="t-lab" x="0" y="350">리드타임</text><text class="t-mono" x="0" y="374">(일)</text><polyline class="kline" points="150,337 462,372 670,386 1086,400 1398,414"/><circle class="kdot" cx="150" cy="337" r="6"/><text class="t-num" x="164" y="325">19일</text><circle class="kdot" cx="462" cy="372" r="6"/><text class="t-num" x="476" y="360">14일</text><circle class="kdot" cx="670" cy="386" r="6"/><text class="t-num" x="684" y="374">12일</text><circle class="kdot" cx="1086" cy="400" r="6"/><text class="t-num" x="1100" y="388">10일</text><line class="cross-acc" x1="1398" y1="380" x2="1398" y2="448"/><polygon class="pin-acc" points="1398,402 1410,414 1398,426 1386,414"/><text class="t-acc-b" x="1388" y="456" text-anchor="end">목표 8일 (범위 조정 4.1일 포함)</text></svg></div>
+</section>
+<section class="slide ivory" data-id="quickwin">
+<div class="kicker" data-k="QUICK WINS"></div><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><line x1="0" y1="12" x2="24" y2="12"/><line x1="12" y1="0" x2="12" y2="24"/><polygon class="pin-o" points="12,5 19,12 12,19 5,12"/><polygon class="pin-i" points="12,9.2 14.8,12 12,14.8 9.2,12"/></svg><header class="hd"><h2 class="ttl" data-hd="title">90일 퀵윈 4개로 리드타임을 19일에서 14일로 줄임</h2><p class="sub" data-hd="sub">과제별 실행 부담과 기대 효과(점, 10점 척도)와 90일 계획(2027년 1분기)</p></header><footer class="foot"><span class="src">주: 원 크기 = 연간 결재 건수 영향 규모, 평가는 TF와 본부장 6명의 합의 점수 &nbsp;출처: 조직개발 TF 과제 평가 워크숍 (2026.11)</span><span class="doc">청람식품 조직 진단 2026</span></footer>
+<div class="body split" data-hd="body"><div class="viz">
+<!-- 2×2: x = 70 + 실행 부담(0~10) × 74, y = 460 − 기대 효과(0~10) × 42, 축은 5점에서 교차(x 440, y 250), 눈금 2점 간격(.tick, .t-tick). 반지름은 연간 영향 결재 건수의 제곱근에 비례 -->
+<svg viewBox="0 0 860 520" preserveAspectRatio="xMidYMid meet" aria-label="과제 효과와 부담 매트릭스"><line class="ax" x1="70" y1="250" x2="810" y2="250"/><line class="ax" x1="440" y1="460" x2="440" y2="40"/>
+<text class="t-mono" x="70" y="34">퀵윈</text><text class="t-mono" x="810" y="34" text-anchor="end">대형 과제</text>
+<text class="t-mono" x="70" y="484">보완 과제</text><text class="t-mono" x="810" y="484" text-anchor="end">재검토</text>
+<line class="tick" x1="70" y1="244" x2="70" y2="256"/>
+<text class="t-tick" x="76" y="278" text-anchor="start">0</text>
+<line class="tick" x1="218" y1="244" x2="218" y2="256"/>
+<text class="t-tick" x="218" y="278" text-anchor="middle">2</text>
+<line class="tick" x1="366" y1="244" x2="366" y2="256"/>
+<text class="t-tick" x="366" y="278" text-anchor="middle">4</text>
+<line class="tick" x1="514" y1="244" x2="514" y2="256"/>
+<text class="t-tick" x="514" y="278" text-anchor="middle">6</text>
+<line class="tick" x1="662" y1="244" x2="662" y2="256"/>
+<text class="t-tick" x="662" y="278" text-anchor="middle">8</text>
+<line class="tick" x1="810" y1="244" x2="810" y2="256"/>
+<text class="t-tick" x="810" y="278" text-anchor="end">10</text>
+<line class="tick" x1="434" y1="376" x2="446" y2="376"/>
+<text class="t-tick" x="428" y="382" text-anchor="end">2</text>
+<line class="tick" x1="434" y1="292" x2="446" y2="292"/>
+<text class="t-tick" x="428" y="298" text-anchor="end">4</text>
+<line class="tick" x1="434" y1="208" x2="446" y2="208"/>
+<text class="t-tick" x="428" y="214" text-anchor="end">6</text>
+<line class="tick" x1="434" y1="124" x2="446" y2="124"/>
+<text class="t-tick" x="428" y="130" text-anchor="end">8</text>
+<line class="tick" x1="434" y1="40" x2="446" y2="40"/>
+<text class="t-tick" x="428" y="46" text-anchor="end">10</text>
+<text class="t-mono" x="810" y="306" text-anchor="end">실행 부담 (점) →</text>
+<text class="t-mono" x="452" y="64">↑ 기대 효과 (점)</text><circle class="b-acc" cx="144" cy="90.4" r="22"/><circle class="ring-acc" cx="144" cy="90.4" r="30"/><text class="t-acc-b" x="182" y="96.4">결재 단계 임시 지침</text><circle class="bub" cx="232.8" cy="140.8" r="17"/><text class="t-lab" x="259.8" y="146.8">팀장 전결 한도 상향</text><circle class="bub" cx="129.2" cy="182.8" r="15"/><text class="t-lab" x="154.2" y="188.8">협의 부서 2곳 이하 제한</text><circle class="bub" cx="218" cy="220.6" r="13"/><text class="t-lab" x="241" y="226.6">주간 보고 회의 축소</text><circle class="bub" cx="662" cy="90.4" r="24"/><text class="t-lab" x="696" y="96.4">직급 체계 개편</text><circle class="bub" cx="632.4" cy="191.2" r="18"/><text class="t-lab" x="660.4" y="197.2">평가 제도 개편</text><circle class="bub" cx="528.8" cy="359.2" r="12"/><text class="t-lab" x="550.8" y="365.2">사내 메신저 교체</text></svg></div>
+<aside class="panel"><div class="p-lab">90일 계획 · 2027 Q1</div>
+<div class="qw-head"><span>과제</span><span>주관</span><span>완료</span></div><div class="qw-row"><span class="qw-n">결재 단계 임시 지침</span><span class="qw-o">경영기획팀</span><span class="qw-d">1월 2주</span></div><div class="qw-row"><span class="qw-n">팀장 전결 한도 상향</span><span class="qw-o">재무팀</span><span class="qw-d">2월 1주</span></div><div class="qw-row"><span class="qw-n">협의 부서 2곳 이하 제한</span><span class="qw-o">경영기획팀</span><span class="qw-d">2월 3주</span></div><div class="qw-row"><span class="qw-n">주간 보고 회의 축소</span><span class="qw-o">각 본부</span><span class="qw-d">3월 4주</span></div>
+<p class="p-body">전결 한도 상향은 위임전결 규정을 부분 개정해 2월에 먼저 시행함. 나머지 3개는 지침과 회의 운영만 바꿔 시행함. 14일은 TF 추정 목표임. 퀵윈 4개는 실행 부담 2.2점 이하, 기대 효과 5.7점 이상임.</p></aside></div>
+</section>
+<section class="slide ink closing" data-id="close" data-hd-skip>
+<div class="lockup">AI ROASTING</div><div class="kicker" data-k="NEXT STEPS"></div><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><line x1="0" y1="12" x2="24" y2="12"/><line x1="12" y1="0" x2="12" y2="24"/><polygon class="pin-o" points="12,5 19,12 12,19 5,12"/><polygon class="pin-i" points="12,9.2 14.8,12 12,14.8 9.2,12"/></svg>
+<div class="cl-l"><h2 class="cl-ttl">결재 리드타임을 12개월 안에<br>19일에서 8일로 단축함</h2>
+<p class="cl-sub">처리 속도 개선 6.9일과 범위 조정 4.1일을 합쳐 11일을 줄임</p></div>
+<div class="cl-r"><div class="p-lab">결정이 필요한 다음 단계</div><div class="nx-row"><span class="nx-d">12월 3주</span><span class="nx-t">경영위원회에 직급과 권한 재설계안 승인을 요청함</span></div><div class="nx-row"><span class="nx-d">2027년 1월 2주</span><span class="nx-t">조직개발 TF 8명을 상설 조직으로 전환함</span></div><div class="nx-row"><span class="nx-d">2027년 1월 말</span><span class="nx-t">보직 전환 54명 면담을 마치고 임시 지침을 시행함</span></div></div>
+<div class="kpi-hd"><i class="pin-mini"></i>12개월 성과 기준</div>
+<div class="kpi">
+<div class="kpi-c is-acc"><div class="kpi-l">결재 리드타임</div><div class="kpi-v">19.0 → 8.0<small>일</small></div><div class="kpi-t">목표, 범위 조정 4.1일 포함, 12월 결재 로그로 확인함</div></div>
+<div class="kpi-c"><div class="kpi-l">결재 단계</div><div class="kpi-v">6 → 3<small>단계</small></div><div class="kpi-t">목표, 2027년 4월 위임 규정 시행과 함께 적용함</div></div>
+<div class="kpi-c"><div class="kpi-l">의사결정 속도 설문</div><div class="kpi-v">38 → 50<small>점</small></div><div class="kpi-t">목표, 2027년 11월 연례 설문으로 확인함</div></div>
+<div class="kpi-c"><div class="kpi-l">몰입도 · 이직률</div><div class="kpi-v">54<small>점</small> · 13.0<small>%</small></div><div class="kpi-t">관찰 지표, 분기마다 리드타임과 함께 추적함</div></div>
+</div>
+<footer class="foot"><span class="src">문의: 조직개발 TF · 인사본부</span><span class="doc">청람식품 조직 진단 2026</span></footer>
+</section>
+</div>
+
+<script>
+/* ===== DATA: 차트 데이터는 이 블록만 고친다. 장 수, 쪽 번호, 키커 번호는 자동으로 계산함 ===== */
+var DATA = {
+  fan: { left: 7, right: 7 },
+  slope: { base: 45, k: 17.6, x0: 150, x1: 660, series: [
+    { name: 'R&D', a: 66, b: 60 },
+    { name: '경영지원', a: 60, b: 57 },
+    { name: '영업', a: 62, b: 56 },
+    { name: '전사', a: 63, b: 54, avg: true },
+    { name: '생산', a: 64, b: 50, acc: true } ] },
+  ladder: { asis: ['본부장', '부장', '차장', '과장', '대리', '주임', '사원'],
+    tobe: [ { n: '본부장', from: [0] }, { n: '팀장', from: [1, 2], acc: true }, { n: '책임', from: [3, 4] }, { n: '매니저', from: [5, 6] } ] },
+  /* bridge.kind: 'speed' = 같은 일을 더 빨리 처리, 'scope' = 일을 결재선 밖으로 옮김(일은 남음) */
+  bridge: { k: 18, base: 430, start: { label: '현재', v: 19.0 }, endLabel: '목표', groups: { speed: '처리 속도 개선', scope: '범위 조정' }, steps: [
+    { label: '본부장 승인', note: '8.2 → 3.3', v: -4.9, kind: 'speed', acc: true },
+    { label: '유관부서 협의', note: '3.4 → 1.4', v: -2.0, kind: 'speed' },
+    { label: '재무 검토', note: '결재 후 점검', v: -2.6, kind: 'scope' },
+    { label: '대표 결재', note: '6% 별도 트랙', v: -1.5, kind: 'scope' } ] },
+  people: [
+    { name: '보직 전환 관리자', n: '54명', pct: 74, worry: '직책과 보상이 줄어들 우려', act: '보상 2년 유지, 1월 1:1 면담', acc: true },
+    { name: '본부장', n: '6명', pct: 50, worry: '본부 통제력 약화 우려', act: '월 1회 위임 결과 리뷰 주재' },
+    { name: '신임 팀장', n: '152명', pct: 41, worry: '전결 권한의 책임 부담', act: '전결 기준서, 리더십 교육 2회' },
+    { name: '일반 구성원', n: '1,268명', pct: 26, worry: '현장 결재는 그대로일 우려', act: '격주 설명회, 리드타임 월간 공개' } ]
+};
+
+(function(){
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(parent, tag, attrs, text){
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    parent.appendChild(e); return e;
+  }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function fmt(v){ return (v < 0 ? '−' : '') + Math.abs(v).toFixed(1); }
+  function nudge(ys, gap){ /* 라벨 y를 위에서부터 최소 gap 간격으로 벌림 */
+    var idx = ys.map(function(y, i){ return i; }).sort(function(a, b){ return ys[a] - ys[b]; });
+    var out = ys.slice(), last = -1e9;
+    idx.forEach(function(i){ out[i] = Math.max(ys[i], last + gap); last = out[i]; });
+    return out;
+  }
+
+  /* 키커, 요약 쪽 참조 */
+  var slides = [].slice.call(document.querySelectorAll('.slide')), T = slides.length;
+  slides.forEach(function(s, i){
+    var k = s.querySelector('.kicker[data-k]'); if (k) k.textContent = k.getAttribute('data-k');
+  });
+  [].forEach.call(document.querySelectorAll('[data-ref]'), function(e){
+    var nums = e.getAttribute('data-ref').split(',').map(function(id){
+      for (var i = 0; i < T; i++) if (slides[i].getAttribute('data-id') === id.trim()) return i + 1; return 0;
+    }).filter(Boolean);
+    if (nums.length) e.textContent = 'p.' + pad(nums[0]) + (nums.length > 1 ? '~' + pad(nums[nums.length - 1]) : '');
+  });
+
+  /* 표지 모래시계 */
+  var fan = document.getElementById('fan-lines');
+  if (fan) {
+    var cx = 360, cy = 330, top = 70, bot = 562;
+    [['L', DATA.fan.left, 70], ['R', DATA.fan.right, 650]].forEach(function(side){
+      var n = side[1], x = side[2], dir = side[0] === 'L' ? 1 : -1;
+      for (var i = 0; i < n; i++) {
+        var y = n > 1 ? top + i * (bot - top) / (n - 1) : cy;
+        el(fan, 'path', { 'class': 'ln', d: 'M' + x + ' ' + y + ' C ' + (x + dir * 160) + ' ' + y + ', ' + (cx - dir * 60) + ' ' + cy + ', ' + cx + ' ' + cy });
+      }
+      for (var j = 0; j < n; j++) {
+        var yy = n > 1 ? top + j * (bot - top) / (n - 1) : cy;
+        el(fan, 'circle', { 'class': 'nd', cx: x, cy: yy, r: 9 });
+      }
+    });
+  }
+
+  /* 슬로프 */
+  var sg = document.getElementById('slope-g');
+  if (sg) {
+    var S = DATA.slope, Y = function(v){ return 480 - (v - S.base) * S.k; };
+    var la = nudge(S.series.map(function(s){ return Y(s.a) + 5; }), 22);
+    var lb = nudge(S.series.map(function(s){ return Y(s.b) + 5; }), 24);
+    S.series.forEach(function(s, i){
+      var cls = s.acc ? 'sl acc' : s.avg ? 'sl avg' : 'sl';
+      el(sg, 'line', { 'class': cls, x1: S.x0, y1: Y(s.a), x2: S.x1, y2: Y(s.b) });
+      el(sg, 'circle', { 'class': s.acc ? 'dot-acc' : 'dot', cx: S.x0, cy: Y(s.a), r: 6 });
+      el(sg, 'circle', { 'class': s.acc ? 'dot-acc' : 'dot', cx: S.x1, cy: Y(s.b), r: 6 });
+      /* 라벨이 점에서 3 넘게 밀렸으면 점과 라벨을 잇는 지시선을 그림 */
+      if (Math.abs(la[i] - 5 - Y(s.a)) > 3) el(sg, 'path', { 'class': 'lead', d: 'M' + (S.x0 - 7) + ' ' + Y(s.a) + ' L' + (S.x0 - 12) + ' ' + (la[i] - 5) });
+      if (Math.abs(lb[i] - 5 - Y(s.b)) > 3) el(sg, 'path', { 'class': 'lead', d: 'M' + (S.x1 + 7) + ' ' + Y(s.b) + ' L' + (S.x1 + 16) + ' ' + (lb[i] - 5) });
+      el(sg, 'text', { 'class': s.acc ? 't-acc' : 't-num', x: S.x0 - 16, y: la[i], 'text-anchor': 'end' }, s.a);
+      var t = el(sg, 'text', { 'class': s.acc ? 't-acc' : 't-lab', x: S.x1 + 20, y: lb[i] });
+      el(t, 'tspan', { 'class': 'b' }, s.b); el(t, 'tspan', {}, '  ' + s.name);
+    });
+  }
+
+  /* 직급 사다리 */
+  var lg = document.getElementById('ladder-g');
+  if (lg) {
+    var A = DATA.ladder.asis, B = DATA.ladder.tobe, H = 44, mid = [];
+    document.getElementById('ladder-a').textContent = 'AS-IS · ' + A.length + '단계';
+    document.getElementById('ladder-b').textContent = 'TO-BE · ' + B.length + '단계';
+    A.forEach(function(name, i){
+      var w = 120 + i * 40, y = 40 + i * 64; mid.push(y + H / 2);
+      el(lg, 'rect', { 'class': 'lbar', x: 190 - w / 2, y: y, width: w, height: H, rx: 10 });
+      el(lg, 'text', { 'class': 't-node', x: 190, y: y + 28, 'text-anchor': 'middle' }, name);
+    });
+    B.forEach(function(t, j){
+      var w = 120 + j * 80, cyy = t.from.reduce(function(a, f){ return a + mid[f]; }, 0) / t.from.length;
+      t.from.forEach(function(f){
+        var x1 = 190 + (120 + f * 40) / 2 + 6, x2 = 760 - w / 2 - 8, xm = (x1 + x2) / 2;
+        el(lg, 'path', { 'class': t.acc ? 'conn acc' : 'conn', d: 'M' + x1 + ' ' + mid[f] + ' C ' + xm + ' ' + mid[f] + ', ' + xm + ' ' + cyy + ', ' + x2 + ' ' + cyy });
+      });
+      el(lg, 'rect', { 'class': t.acc ? 'lbar-acc' : 'lbar', x: 760 - w / 2, y: cyy - H / 2, width: w, height: H, rx: 10 });
+      el(lg, 'text', { 'class': t.acc ? 't-acc-b' : 't-node', x: 760, y: cyy + 6, 'text-anchor': 'middle' }, t.n);
+    });
+  }
+
+  /* 리드타임 브리지 */
+  var bg = document.getElementById('bridge-g');
+  if (bg) {
+    var D = DATA.bridge, cols = D.steps.length + 2, cw = 800 / cols, bw = cw * 0.6;
+    var Yb = function(v){ return D.base - v * D.k; };
+    var end = D.steps.reduce(function(a, s){ return a + s.v; }, D.start.v);
+    el(bg, 'line', { 'class': 'ax', x1: 20, y1: D.base, x2: 860, y2: D.base });
+    var run = D.start.v, grp = {};
+    function cat(i, label, note, acc){
+      var cxx = 40 + i * cw + cw / 2 - 20;
+      el(bg, 'text', { 'class': acc ? 't-acc-b' : 't-lab', x: cxx, y: D.base + 32, 'text-anchor': 'middle' }, label);
+      el(bg, 'text', { 'class': 't-mono', x: cxx, y: D.base + 56, 'text-anchor': 'middle' }, note);
+      return cxx;
+    }
+    var c0 = cat(0, D.start.label, D.start.v.toFixed(1) + '일');
+    el(bg, 'rect', { 'class': 'seg', x: c0 - bw / 2, y: Yb(run), width: bw, height: run * D.k });
+    el(bg, 'text', { 'class': 't-num', x: c0, y: Yb(run) - 12, 'text-anchor': 'middle' }, run.toFixed(1));
+    D.steps.forEach(function(s, i){
+      var c = cat(i + 1, s.label, s.note, s.acc), prev = run; run = run + s.v;
+      el(bg, 'line', { 'class': 'drop', x1: c - cw + bw / 2, y1: Yb(prev), x2: c - bw / 2, y2: Yb(prev) });
+      el(bg, 'rect', { 'class': s.acc ? 'seg-acc' : s.kind === 'scope' ? 'seg-scope' : 'seg', x: c - bw / 2, y: Yb(prev), width: bw, height: -s.v * D.k });
+      var g = grp[s.kind] || (grp[s.kind] = { x0: c, x1: c, sum: 0 }); g.x1 = c; g.sum += s.v;
+      el(bg, 'text', { 'class': s.acc ? 't-seg-acc' : 't-num', x: c, y: Yb(run) + (s.acc ? 28 : 22), 'text-anchor': 'middle' }, fmt(s.v));
+      if (s.acc) {
+        el(bg, 'line', { 'class': 'cross-acc', x1: c, y1: Yb(prev) - 24, x2: c, y2: Yb(prev) });
+        el(bg, 'polygon', { 'class': 'pin-acc', points: c + ',' + (Yb(prev) - 11) + ' ' + (c + 11) + ',' + Yb(prev) + ' ' + c + ',' + (Yb(prev) + 11) + ' ' + (c - 11) + ',' + Yb(prev) });
+      }
+    });
+    /* 묶음 괄호: y = 40, 합계는 단계 v의 합 */
+    Object.keys(grp).forEach(function(k){
+      var g = grp[k], xa = g.x0 - bw / 2, xb = g.x1 + bw / 2;
+      el(bg, 'path', { 'class': 'brk', d: 'M' + xa + ' 52 L' + xa + ' 40 L' + xb + ' 40 L' + xb + ' 52' });
+      el(bg, 'text', { 'class': k === 'speed' ? 't-acc-b' : 't-lab', x: (xa + xb) / 2, y: 26, 'text-anchor': 'middle' }, D.groups[k] + ' ' + Math.abs(g.sum).toFixed(1) + '일');
+    });
+    var ce = cat(cols - 1, D.endLabel, end.toFixed(1) + '일');
+    el(bg, 'line', { 'class': 'drop', x1: ce - cw + bw / 2, y1: Yb(end), x2: ce - bw / 2, y2: Yb(end) });
+    el(bg, 'rect', { 'class': 'seg', x: ce - bw / 2, y: Yb(end), width: bw, height: end * D.k });
+    el(bg, 'text', { 'class': 't-num', x: ce, y: Yb(end) - 12, 'text-anchor': 'middle' }, end.toFixed(1));
+  }
+
+  /* 이해관계자 지도 */
+  var pg = document.getElementById('people-g');
+  if (pg) {
+    var P = DATA.people, rows = Math.ceil(P.length / 2), rh = 480 / rows, hx = 712, hy = 236, hr = 84;
+    P.forEach(function(p, i){
+      var left = i % 2 === 0, r = Math.floor(i / 2), y0 = 18 + r * rh, bx = left ? 0 : 984, inner = left ? 440 : 984;
+      var my = y0 + 58, sx = left ? hx - hr : hx + hr;
+      el(pg, 'path', { 'class': p.acc ? 'conn acc' : 'conn', d: 'M' + sx + ' ' + hy + ' C ' + (sx + (left ? -90 : 90)) + ' ' + hy + ', ' + (inner + (left ? 90 : -90)) + ' ' + my + ', ' + (inner + (left ? 16 : -16)) + ' ' + my, 'stroke-width': p.acc ? 2.5 : 2 });
+      el(pg, 'polygon', { 'class': p.acc ? 'pin-acc' : 'mk-ink', points: (inner + (left ? 16 : -16)) + ',' + (my - 7) + ' ' + (inner + (left ? 23 : -9)) + ',' + my + ' ' + (inner + (left ? 16 : -16)) + ',' + (my + 7) + ' ' + (inner + (left ? 9 : -23)) + ',' + my });
+      var t = el(pg, 'text', { 'class': p.acc ? 't-acc-b' : 't-node', x: bx, y: y0 + 20 }); el(t, 'tspan', {}, p.name + '  '); el(t, 'tspan', { 'class': 't-mono' }, p.n);
+      el(pg, 'text', { 'class': p.acc ? 't-big-acc' : 't-big', x: bx, y: y0 + 72 }, p.pct + '%');
+      el(pg, 'line', { 'class': 'trk', x1: bx + 110, y1: y0 + 58, x2: bx + 430, y2: y0 + 58 });
+      el(pg, 'line', { 'class': p.acc ? 'trk-acc' : 'trk-v', x1: bx + 110, y1: y0 + 58, x2: bx + 110 + p.pct * 3.2, y2: y0 + 58 });
+      el(pg, 'text', { 'class': 't-mono', x: bx + 110, y: y0 + 82 }, '우려 응답 비율');
+      var w = el(pg, 'text', { 'class': 't-lab', x: bx, y: y0 + 120 }); el(w, 'tspan', { 'class': 't-mono' }, '우려  '); el(w, 'tspan', {}, p.worry);
+      var a = el(pg, 'text', { 'class': 't-lab', x: bx, y: y0 + 150 }); el(a, 'tspan', { 'class': 't-mono' }, '대응  '); el(a, 'tspan', {}, p.act);
+      el(pg, 'line', { 'class': 'row', x1: bx, y1: y0 + 172, x2: bx + 440, y2: y0 + 172 });
+    });
+    el(pg, 'circle', { 'class': 'nd', cx: hx, cy: hy, r: hr });
+    el(pg, 'line', { 'class': 'cross', x1: hx, y1: hy - hr - 40, x2: hx, y2: hy - hr });
+    el(pg, 'line', { 'class': 'cross', x1: hx, y1: hy + hr, x2: hx, y2: hy + hr + 40 });
+    el(pg, 'text', { 'class': 't-hub', x: hx, y: hy - 4, 'text-anchor': 'middle' }, '직급과 권한');
+    el(pg, 'text', { 'class': 't-hub', x: hx, y: hy + 22, 'text-anchor': 'middle' }, '재설계안');
+    el(pg, 'text', { 'class': 't-mono', x: hx, y: hy + hr + 64, 'text-anchor': 'middle' }, '1,480명 · 4개 집단');
+  }
+})();
+
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var cur=0;
+  function show(i){
+    if(i<0)i=0; if(i>slides.length-1)i=slides.length-1;
+    slides[cur].classList.remove('active'); cur=i; slides[cur].classList.add('active');
+  }
+  window.showSlide=function(i){show(+i||0);};
+  document.addEventListener('keydown',function(e){
+    var t=e.target;
+    if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var k=e.key;
+    if(k==='ArrowRight'||k===' '||k==='Spacebar'||k==='PageDown'){e.preventDefault();show(cur+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1);}
+    else if(k==='Home'){e.preventDefault();show(0);}
+    else if(k==='End'){e.preventDefault();show(slides.length-1);}
+  });
+  var frame=document.querySelector('.sl-frame');
+  frame.addEventListener('click',function(e){
+    if(e.target.closest('.sl-fs,a,button,input,select,textarea,label,[role="button"],[contenteditable]'))return;
+    var r=frame.getBoundingClientRect();
+    if(e.clientX-r.left>r.width/2)show(cur+1);else show(cur-1);
+  });
+})();
+</script>
+
+<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
+  <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <span class="sl-nav-count" aria-live="polite"><span class="sl-nav-cur">1</span> / <span class="sl-nav-total">1</span></span>
+  <button class="sl-nav-btn sl-nav-next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+  <span class="sl-nav-div" aria-hidden="true"></span>
+  <button class="sl-nav-btn sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
+  @media screen {
+    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+    html.sl-black body::before, html.sl-black body::after { display: none !important; }
+  }
+  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+  .sl-nav-btn:focus { outline: none; }
+  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
+     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
+  @media screen {
+    html.sl-pending .sl-frame { visibility: hidden; }
+    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+  }
+  @media print { .sl-cell { display: contents !important; } }
+</style>
+<script>
+(function () {
+  var d = document, root = d.documentElement, W = window;
+  var bar = d.querySelector('.sl-nav');
+  var frame = d.querySelector('.sl-frame');
+  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+
+  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
+  if (frame) {
+    var cs = getComputedStyle(d.body);
+    var bg = cs.backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+      frame.style.backgroundImage = cs.backgroundImage;
+      frame.style.backgroundSize = cs.backgroundSize;
+      frame.style.backgroundRepeat = cs.backgroundRepeat;
+      frame.style.backgroundPosition = cs.backgroundPosition;
+    }
+    root.classList.add('sl-black');
+  }
+
+  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
+  var C = W.SL_SCROLL || {};
+  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  if (canScroll) root.classList.add('sl-pending');
+
+  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
+  function slides() {
+    var scope = frame || d;
+    var all = scope.querySelectorAll(C.slides || '.slide');
+    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+  }
+  function shown(el) {
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+  }
+  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+
+  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
+  function presIndex() {
+    var l = slides(), i;
+    if (C.current) return clamp(C.current(), l.length);
+    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+    return 0;
+  }
+  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+  function presGo(i) {
+    if (C.go) return C.go(i);
+    if (typeof W.showSlide === 'function') return W.showSlide(i);
+    var n = slides().length, k;
+    for (k = 0; k < n; k++) key('ArrowLeft', 37);
+    for (k = 0; k < i; k++) key('ArrowRight', 39);
+  }
+
+  /* ===== 스크롤 모드 ===== */
+  function mark(s, on) {
+    if (act) s.classList.toggle(act, on);
+    s.classList.toggle('sl-seen', on);
+  }
+  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
+  function reveal(k) {
+    if (seen[k]) return;
+    seen[k] = true;
+    var s = list[k];
+    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+    if (fn) {
+      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
+      var els = [];
+      list.forEach(function (el, j) {
+        els.push(el);
+        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+      });
+      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+      var y = W.scrollY, url = location.href;
+      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
+      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+      els.forEach(function (el, j) {
+        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+      });
+      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+      if (W.scrollY !== y) W.scrollTo(0, y);
+    }
+    mark(s, true);
+  }
+  function onIO(entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+    });
+  }
+  function scrollCur() {
+    var n = cells.length;
+    if (!n) return 0;
+    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+    var h = cells[0].getBoundingClientRect().height;
+    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+    return c;
+  }
+  function toCell(i, smooth) {
+    var c = cells[clamp(i, cells.length)];
+    if (!c) return;
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function enterScroll(i) {
+    if (scrollOn || !canScroll) return;
+    list = slides();
+    if (!list.length) return;
+    scrollOn = true;
+    if (seen.length !== list.length) seen = list.map(function () { return false; });
+    i = clamp(i, list.length);
+    seen[i] = true;
+    cells = list.map(function (s) {
+      var c = d.createElement('div');
+      c.className = 'sl-cell';
+      if (cellBg) c.style.cssText = cellBg;
+      s.parentNode.insertBefore(c, s);
+      c.appendChild(s);
+      return c;
+    });
+    root.classList.add('sl-scroll');
+    list.forEach(function (s, k) { mark(s, seen[k]); });
+    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+    cells.forEach(function (c) { io.observe(c); });
+    toCell(i, false);
+    cur = i;
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function leaveScroll() {
+    if (!scrollOn) return;
+    var i = scrollCur();
+    io.disconnect();
+    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+    cells = [];
+    scrollOn = false;
+    root.classList.remove('sl-scroll');
+    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+    W.scrollTo(0, 0);
+    presGo(i);
+    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function scrollStep(dir) {
+    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+    aim = clamp(base + dir, cells.length);
+    aimAt = Date.now();
+    toCell(aim, true);
+  }
+  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+
+  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
+  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+  guard('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key;
+    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+    e.stopImmediatePropagation();
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+  });
+  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+  });
+  guard('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+    var go = t.closest('[data-go]');
+    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+  });
+
+  function sync() {
+    var l = scrollOn ? list : slides(), c = 0;
+    if (scrollOn) c = cur;
+    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+    curEl.textContent = l.length ? c + 1 : 0;
+    totalEl.textContent = l.length;
+    prevBtn.disabled = c <= 0;
+    nextBtn.disabled = c >= l.length - 1;
+  }
+  function step(dir) {
+    if (scrollOn) { scrollStep(dir); return; }
+    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+    setTimeout(sync, 60); setTimeout(sync, 400);
+  }
+  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
+  function toggleFs() {
+    if (!hasFsApi) {
+      if (!canScroll) return;
+      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+      root.classList.toggle('sl-fake', fake);
+      return;
+    }
+    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+  function onFs() {
+    if (isFs()) leaveScroll();
+    else if (!fake) enterScroll(presIndex());
+  }
+  d.addEventListener('fullscreenchange', onFs);
+  d.addEventListener('webkitfullscreenchange', onFs);
+  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+
+  var timer = null;
+  function show() {
+    sync();
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  d.addEventListener('mousemove', show, { passive: true });
+  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+  d.addEventListener('keydown', function (e) {
+    setTimeout(sync, 60); setTimeout(sync, 400);
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'Escape' && fake) toggleFs();
+  });
+  var ticking = 0;
+  W.addEventListener('scroll', function () {
+    if (!scrollOn || ticking) return;
+    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+  }, { passive: true });
+  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
+  var pending = 0;
+  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+  d.addEventListener('transitionend', later, true);
+  W.addEventListener('load', sync);
+
+  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
+  function start() {
+    list = slides();
+    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+    if (canScroll && !isFs()) {
+      var fc = getComputedStyle(frame);
+      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+      enterScroll(h ? h - 1 : presIndex());
+    }
+    root.classList.remove('sl-pending');
+    sync();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+
+</body>
+</html>

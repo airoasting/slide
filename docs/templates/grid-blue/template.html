@@ -2,11 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
-<title>모눈종이 블루 - AI ROASTING</title>
+<title>모눈 트렌드 리포트 - AI ROASTING</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500&family=Hanken+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
 <style>
   :root {
@@ -20,13 +17,13 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; height: 100%; background: #0a0a0a; }
   body {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', 'Helvetica Neue', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     color: var(--ink);
     overflow: hidden;
     word-break: keep-all;
   }
 
-  /* Deck wrapper — fills the viewport */
+  /* Deck wrapper, fills the viewport */
   .deck { position: fixed; inset: 0; display: grid; place-items: center; }
   .stage {
     position: relative;
@@ -57,44 +54,33 @@
 
   /* ─── TYPE SYSTEM ──────────────────────────────────────────── */
   .disp {
-    font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
-    font-weight: 400;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
     line-height: 0.92;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.03em;
     color: var(--ink);
   }
   .body-tx {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 400;
     line-height: 1.5;
     color: var(--ink);
   }
   .micro {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.16em;
     color: var(--ink);
   }
   .mono {
-    font-family: 'DM Mono', ui-monospace, monospace;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
     font-weight: 400;
     color: var(--ink);
   }
 
-  /* Single page-number marker, shared across slides.
-     Sits ABOVE the bottom hairline rule, with deliberate space between the
-     two so the chrome elements don't collide on any slide. */
-  .pagenum {
-    position: absolute;
-    right: clamp(28px, 2.4cqw, 48px);
-    bottom: clamp(48px, 4.8cqh, 76px);
-    font-family: 'DM Mono', ui-monospace, monospace;
-    font-size: clamp(11px, 0.82cqw, 13px);
-    color: var(--ink);
-    letter-spacing: 0.06em;
-    z-index: 9;
-  }
 
   /* Top + bottom slim hairlines that frame each slide.
      Echo of the reference's thin rule above and below the composition. The
@@ -114,13 +100,14 @@
   .hairlines::before { top: clamp(28px, 2.6cqh, 48px); }
   .hairlines::after  { bottom: clamp(20px, 2cqh, 32px); }
 
-  /* Fixed nav hint — sits above the bottom hairline, same vertical level
+  /* Fixed nav hint, sits above the bottom hairline, same vertical level
      as the page number on the opposite side, so neither overlaps the rule. */
   .nav-hint {
     position: fixed;
     left: clamp(36px, 3.6cqw, 80px);
     bottom: clamp(48px, 4.8cqh, 76px);
-    font-family: 'DM Mono', ui-monospace, monospace;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
     font-size: clamp(10px, 0.75cqw, 12px);
     color: var(--ink);
     letter-spacing: 0.08em;
@@ -131,7 +118,7 @@
 
   /* ─── DECORATIVE: pixel-glitch stair (reusable SVG) ─────────── */
   /* The SVG below renders a column of stair-stepped rectangles, each
-     filled with vertical scanlines — a direct echo of the reference's
+     filled with vertical scanlines, a direct echo of the reference's
      "pixelated" shape on the right side. Decorative only, pointer-events
      disabled, sits behind content. */
   .pixel-glitch {
@@ -143,7 +130,7 @@
 
   /* ─── DECORATIVE: small QR-style block ───────────────────────── */
   /* The QR is paper-backgrounded so it reads as a discrete patch when it
-     overlaps the pixel-glitch column behind it — without the paper fill,
+     overlaps the pixel-glitch column behind it, without the paper fill,
      the empty grid cells let the glitch's vertical scanlines bleed
      through and the QR loses its shape. */
   .qr-block {
@@ -162,7 +149,7 @@
   .qr-block .px.on { background: var(--ink); }
 
   /* ──────────────────────────────────────────────────────────────
-     SLIDE 1 — COVER
+     SLIDE 1, COVER
      ────────────────────────────────────────────────────────────── */
   .s-cover { background: var(--paper); }
 
@@ -174,11 +161,12 @@
     max-width: 60%;
   }
   .s-cover .title {
-    font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
-    font-weight: 400;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
     font-size: clamp(100px, min(11cqw, 18cqh), 200px);
     line-height: 0.92;
-    letter-spacing: -0.008em;
+    letter-spacing: -0.03em;
     color: var(--ink);
   }
   .s-cover .subkicker {
@@ -186,7 +174,7 @@
     display: flex; flex-direction: column; gap: 6px;
   }
   .s-cover .subkicker .l {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.18em;
@@ -194,7 +182,9 @@
     color: var(--ink);
   }
   .s-cover .subkicker .ed {
-    font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
     font-size: clamp(28px, min(2.8cqw, 4.6cqh), 50px);
     line-height: 1.1;
     color: var(--ink);
@@ -229,7 +219,8 @@
     align-items: end;
   }
   .s-cover .vstack .v-row {
-    font-family: 'DM Mono', ui-monospace, monospace;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
     font-size: clamp(12px, 0.9cqw, 15px);
     line-height: 1;
     color: var(--ink);
@@ -251,13 +242,13 @@
     gap: clamp(28px, 3cqw, 56px);
   }
   .s-cover .cfooter .colf {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: clamp(14px, 0.92cqw, 15px);
     line-height: 1.45;
     color: var(--ink);
   }
   .s-cover .cfooter .colf .ftag {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em;
     font-size: clamp(11px, 0.78cqw, 13px);
     margin-bottom: 4px;
@@ -265,7 +256,7 @@
   }
 
   /* ──────────────────────────────────────────────────────────────
-     SLIDE 2 — MANIFESTO
+     SLIDE 2, MANIFESTO
      ────────────────────────────────────────────────────────────── */
   .s-manifesto { background: var(--paper); }
   .s-manifesto .stmt-wrap {
@@ -278,11 +269,12 @@
     text-align: left;
   }
   .s-manifesto .stmt {
-    font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
-    font-weight: 400;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
     font-size: clamp(56px, min(6.4cqw, 11cqh), 120px);
     line-height: 1.05;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.03em;
     color: var(--ink);
   }
   .s-manifesto .stmt .roman {
@@ -296,7 +288,7 @@
     padding-top: clamp(10px, 1.2cqh, 18px);
   }
   .s-manifesto .attr .who {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.16em;
@@ -304,7 +296,8 @@
     color: var(--ink);
   }
   .s-manifesto .attr .meta-tag {
-    font-family: 'DM Mono', ui-monospace, monospace;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
     font-size: clamp(12px, 0.82cqw, 14px);
     color: var(--ink);
     letter-spacing: 0.04em;
@@ -312,7 +305,7 @@
   }
 
   /* ──────────────────────────────────────────────────────────────
-     SLIDE 3 — INDEX (numbered list of trends)
+     SLIDE 3, INDEX (numbered list of trends)
      ────────────────────────────────────────────────────────────── */
   .s-index { background: var(--paper); }
   .s-index .frame {
@@ -331,13 +324,15 @@
     gap: 30px;
   }
   .s-index .topbar .h {
-    font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
     font-size: clamp(48px, min(5cqw, 8.5cqh), 100px);
     line-height: 0.95;
     color: var(--ink);
   }
   .s-index .topbar .lab-tag {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em;
     font-size: clamp(12px, 0.9cqw, 14px);
     color: var(--ink); text-align: right;
@@ -357,7 +352,8 @@
     padding-bottom: clamp(12px, 1.4cqh, 20px);
   }
   .s-index .row .num-tag {
-    font-family: 'DM Mono', ui-monospace, monospace;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
     font-size: clamp(13px, 0.9cqw, 15px);
     color: var(--ink);
     letter-spacing: 0.04em;
@@ -365,15 +361,16 @@
   }
   .s-index .row h3 {
     margin: 0 0 6px 0;
-    font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
-    font-weight: 400;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
     font-size: clamp(26px, 2cqw, 40px);
     line-height: 1.05;
     color: var(--ink);
   }
   .s-index .row p {
     margin: 0;
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: clamp(14px, 0.95cqw, 15px);
     line-height: 1.5;
     color: var(--ink);
@@ -381,7 +378,7 @@
   }
 
   /* ──────────────────────────────────────────────────────────────
-     SLIDE 4 — CHAPTER (display + intro on glitch background)
+     SLIDE 4, CHAPTER (display + intro on glitch background)
      ────────────────────────────────────────────────────────────── */
   .s-chapter { background: var(--paper); }
   .s-chapter .pixel-glitch {
@@ -403,21 +400,23 @@
     gap: clamp(18px, 2cqh, 32px);
   }
   .s-chapter .nm-tag {
-    font-family: 'DM Mono', ui-monospace, monospace;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
     font-size: clamp(13px, 0.92cqw, 15px);
     color: var(--ink);
     letter-spacing: 0.06em;
   }
   .s-chapter .ttl {
-    font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
-    font-weight: 400;
-    font-size: clamp(56px, min(6cqw, 10cqh), 130px);
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    font-size: clamp(56px, min(5.6cqw, 10cqh), 130px);
     line-height: 1.0;
     color: var(--ink);
-    letter-spacing: -0.005em;
+    letter-spacing: -0.03em;
   }
   .s-chapter .lede {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 400;
     font-size: clamp(15px, 1cqw, 18px);
     line-height: 1.5;
@@ -426,7 +425,7 @@
   }
 
   /* ──────────────────────────────────────────────────────────────
-     SLIDE 5 — DATA (vertical pixel-stack bar chart)
+     SLIDE 5, DATA (vertical pixel-stack bar chart)
      ────────────────────────────────────────────────────────────── */
   .s-data { background: var(--paper); }
   .s-data .frame {
@@ -444,13 +443,15 @@
     gap: 30px;
   }
   .s-data .topbar .h {
-    font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
     font-size: clamp(46px, min(4.8cqw, 8.2cqh), 92px);
     line-height: 0.95;
     color: var(--ink);
   }
   .s-data .topbar .lab-tag {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em;
     font-size: clamp(12px, 0.9cqw, 14px);
     color: var(--ink); text-align: right;
@@ -465,15 +466,16 @@
     gap: clamp(20px, 2.4cqh, 36px);
   }
   .s-data .stat .vbig {
-    font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
-    font-weight: 400;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
     font-size: clamp(110px, min(11cqw, 18cqh), 240px);
     line-height: 0.92;
     color: var(--ink);
     letter-spacing: -0.015em;
   }
   .s-data .stat .lab2 {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.16em;
@@ -482,7 +484,7 @@
     margin-top: 6px;
   }
   .s-data .stat .desc {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: clamp(15px, 1cqw, 17px);
     line-height: 1.5;
     color: var(--ink);
@@ -490,7 +492,7 @@
     margin-top: 6px;
   }
 
-  /* The chart itself: a row of vertical "pixel stacks" — each track is
+  /* The chart itself: a row of vertical "pixel stacks", each track is
      a column of small filled cells, with cell count proportional to the
      value. Visually echoes the reference's pixel-glitch decoration. */
   .s-data .chart {
@@ -537,7 +539,8 @@
     padding-top: clamp(8px, 1cqh, 14px);
   }
   .s-data .chart .ticks .ticklab {
-    font-family: 'DM Mono', ui-monospace, monospace;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
     font-size: clamp(12px, 0.85cqw, 14px);
     color: var(--ink);
     letter-spacing: 0.04em;
@@ -545,7 +548,7 @@
   }
 
   /* ──────────────────────────────────────────────────────────────
-     SLIDE 6 — QUOTE
+     SLIDE 6, QUOTE
      ────────────────────────────────────────────────────────────── */
   .s-quote { background: var(--paper); }
   .s-quote .pixel-glitch {
@@ -564,7 +567,7 @@
     z-index: 5;
   }
   .s-quote .qkicker {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.2em;
@@ -573,12 +576,13 @@
     margin-bottom: clamp(16px, 1.8cqh, 28px);
   }
   .s-quote .qbody {
-    font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
-    font-weight: 400;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
     font-size: clamp(50px, min(5.6cqw, 9cqh), 110px);
     line-height: 1.05;
     color: var(--ink);
-    letter-spacing: -0.005em;
+    letter-spacing: -0.03em;
     max-width: 92%;
   }
   .s-quote .qattr {
@@ -590,7 +594,7 @@
     padding-top: clamp(10px, 1.2cqh, 18px);
   }
   .s-quote .qattr .who-tag {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.16em;
@@ -598,7 +602,8 @@
     color: var(--ink);
   }
   .s-quote .qattr .role-meta {
-    font-family: 'DM Mono', ui-monospace, monospace;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
     font-size: clamp(12px, 0.85cqw, 14px);
     color: var(--ink);
     letter-spacing: 0.04em;
@@ -606,7 +611,7 @@
   }
 
   /* ──────────────────────────────────────────────────────────────
-     SLIDE 7 — TREND TABLE (dense ledger)
+     SLIDE 7, TREND TABLE (dense ledger)
      ────────────────────────────────────────────────────────────── */
   .s-table { background: var(--paper); }
   .s-table .frame {
@@ -623,13 +628,15 @@
     gap: 30px;
   }
   .s-table .topbar .h {
-    font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
     font-size: clamp(46px, min(4.8cqw, 8.2cqh), 92px);
     line-height: 0.95;
     color: var(--ink);
   }
   .s-table .topbar .lab-tag {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em;
     font-size: clamp(12px, 0.9cqw, 14px);
     color: var(--ink); text-align: right;
@@ -660,37 +667,41 @@
     padding: 8px 0;
   }
   .s-table .row.headrow > div {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em;
     font-size: clamp(11px, 0.75cqw, 12px);
     color: var(--ink);
   }
   .s-table .num-tag {
-    font-family: 'DM Mono', ui-monospace, monospace;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
     font-size: clamp(13px, 0.95cqw, 15px);
     color: var(--ink);
     letter-spacing: 0.04em;
   }
   .s-table .nm {
-    font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
     font-size: clamp(20px, 1.6cqw, 28px);
     line-height: 1.15;
     color: var(--ink);
   }
   .s-table .desc {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: clamp(14px, 0.95cqw, 15px);
     line-height: 1.4;
     color: var(--ink);
   }
   .s-table .mood-tag {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 600;
     font-size: clamp(13px, 0.92cqw, 15px);
     color: var(--ink);
   }
   .s-table .delta-tag {
-    font-family: 'DM Mono', ui-monospace, monospace;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
     font-size: clamp(13px, 0.92cqw, 15px);
     text-align: right;
     color: var(--ink);
@@ -701,7 +712,7 @@
   .s-table .delta-tag.flat::before { content: '· '; opacity: 0.6; }
 
   /* ──────────────────────────────────────────────────────────────
-     SLIDE 8 — COLOPHON / CLOSING
+     SLIDE 8, COLOPHON / CLOSING
      ────────────────────────────────────────────────────────────── */
   .s-colophon { background: var(--paper); }
   .s-colophon .pixel-glitch {
@@ -726,7 +737,7 @@
     text-align: right;
   }
   .s-colophon .ktag {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.22em;
@@ -735,12 +746,13 @@
     margin-bottom: clamp(14px, 1.6cqh, 24px);
   }
   .s-colophon .ttl {
-    font-family: 'Newsreader', 'Pretendard Variable', 'Pretendard', Georgia, serif;
-    font-weight: 400;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
     font-size: clamp(72px, min(8.4cqw, 14cqh), 180px);
     line-height: 0.96;
     color: var(--ink);
-    letter-spacing: -0.005em;
+    letter-spacing: -0.03em;
   }
   .s-colophon .col-footer {
     position: absolute;
@@ -757,7 +769,7 @@
     padding-top: clamp(10px, 1.2cqh, 16px);
   }
   .s-colophon .col-footer .ftag {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.18em;
@@ -766,10 +778,67 @@
     color: var(--ink);
   }
   .s-colophon .col-footer .ftxt {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Hanken Grotesk', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: clamp(14px, 0.95cqw, 15px);
     line-height: 1.5;
     color: var(--ink);
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     공통 헤더 블록 (콘텐츠 장: 3, 5, 7)
+     헤더 블록 높이와 콘텐츠 영역의 위아래 선을 모든 콘텐츠 장에서 같게 둔다.
+     1600x900 기준: 헤드라인 top 76px, 서브타이틀 top 182px, 헤더 블록 162px(아래 패딩 3.6cqh), 헤드라인과 서브타이틀 간격 54px, 서브타이틀과 콘텐츠 간격 48px, 콘텐츠 영역 252px에서 799px.
+     ────────────────────────────────────────────────────────────── */
+  .stage {
+    --hd-top: 8.4cqh;      /* 헤더 블록 위치 */
+    --hd-h: 18cqh;         /* 헤더 블록 높이 (헤드라인 2줄 + 서브타이틀 자리) */
+    --hd-gap: 1.6cqh;      /* 헤더 아래 선과 콘텐츠 영역 사이 */
+    --bd-bottom: 11.2cqh;  /* 콘텐츠 영역 끝선 (쪽 번호 위) */
+    --hd-x: 3.6cqw;
+  }
+  .s-index .frame, .s-data .frame, .s-table .frame {
+    inset: var(--hd-top) var(--hd-x) var(--bd-bottom);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--hd-h) minmax(0, 1fr);
+    gap: var(--hd-gap);
+  }
+  .hd {
+    display: flex; flex-direction: column; justify-content: space-between;
+    gap: 1.4cqh;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 3.6cqh;
+    min-height: 0; overflow: hidden;
+  }
+  .hd .h {
+    margin: 0;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 5.4cqh;
+    line-height: 1.08;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+    max-width: 88%;
+  }
+  .hd .sub {
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 1.5cqw;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .s-table .ledger { min-height: 0; }
+  .s-data .body { min-height: 0; }
+  .s-data .chart .bars { min-height: 0; }
+  .s-data .col-a { gap: 2.6cqh; }
+  .s-data .stat .vbig { font-size: 15cqh; }
+  .s-data .stat .vbig.v2 { font-size: 10cqh; }
+  .note {
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 0.75cqw; font-weight: 400; line-height: 1.4; color: var(--ink); opacity: 0.7;
+    padding-top: 1cqh;
   }
 </style>
 <style id="sl-169">
@@ -784,6 +853,13 @@
     contain: layout;
     overflow: hidden;
   }
+  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
+  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
   @page { size: 1600px 900px; margin: 0; }
   @media print {
     .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
@@ -807,11 +883,11 @@
   <div class="stage">
 
     <!-- 1. COVER ──────────────────────────────────────────────── -->
-    <section class="slide s-cover hairlines active">
+    <section data-hd-skip class="slide s-cover hairlines active">
       <div class="titlewrap">
         <h1 class="title">인덱스<br/>2026</h1>
         <div class="subkicker">
-          <div class="l caption">필드 오피스 분기보고 · 제4호</div>
+          <div class="l caption">필드 오피스 분기보고 · 제9호</div>
           <div class="ed">현장 리포트.</div>
         </div>
       </div>
@@ -837,12 +913,10 @@
 
       <!-- Vertical stack of micro-text on far right (replaces Korean) -->
       <div class="vstack">
-        <div class="v-row caption">issue.04</div>
         <div class="v-row caption">2026년 봄</div>
-        <div class="v-row caption">field-office.co</div>
       </div>
 
-      <!-- Footer row — two columns, sized to clear the right-side pixel-glitch -->
+      <!-- Footer row, two columns, sized to clear the right-side pixel-glitch -->
       <div class="cfooter">
         <div class="colf">
           <div class="ftag caption">편집</div>
@@ -850,82 +924,78 @@
         </div>
         <div class="colf">
           <div class="ftag caption">배포</div>
-          <div>구독자와 오픈 웹 · 분기마다 발송</div>
+          <div>유료 구독자 1.1만 명 · 분기마다 발송</div>
         </div>
       </div>
 
-      <div class="pagenum">01 / 08</div>
     </section>
 
     <!-- 2. MANIFESTO ───────────────────────────────────────────── -->
-    <section class="slide s-manifesto hairlines">
+    <section data-hd-skip class="slide s-manifesto hairlines">
       <div class="stmt-wrap">
-        <p class="stmt">트렌드란 <span class="roman">사람들이 서로 다른 공간에서 거의 같은 시기에 조용히 꺼내는 공통 질문임.</span></p>
+        <p class="stmt">트렌드란 <span class="roman">서로 다른 업계가 같은 분기에 같은 문제를 풀기 시작했다는 신호임.</span></p>
         <div class="attr">
           <div class="who caption">편집자 노트에서</div>
           <div class="meta-tag caption">인덱스 2026 · 서문</div>
         </div>
       </div>
-      <div class="pagenum">02 / 08</div>
     </section>
 
     <!-- 3. INDEX OF TRENDS ─────────────────────────────────────── -->
-    <section class="slide s-index hairlines">
+    <section class="slide s-index hairlines" data-hd-nosub>
       <div class="frame">
-        <div class="topbar">
-          <div class="h">아젠다</div>
-          <div class="lab-tag caption">2026년 봄 · 선별 트렌드</div>
+        <div class="hd">
+          <h2 class="h" data-hd="title">올봄 호는 브랜드 240곳에서 고른 트렌드 6개를 다룸</h2>
         </div>
-        <div class="list">
+        <div class="list" data-hd="body">
           <div class="row">
             <div class="num-tag caption">01.</div>
             <div>
               <h3>느린 소프트웨어</h3>
-              <p>긴급함을 부추기지 않는 도구. 기본값이 차분하고 사려 깊음.</p>
+              <p>알림과 마감 압박을 줄인 도구. 조사한 앱 42곳 중 17곳이 기본 알림을 끔.</p>
             </div>
           </div>
           <div class="row">
             <div class="num-tag caption">02.</div>
             <div>
               <h3>가정용 인터페이스</h3>
-              <p>거실에 어울리는 화면. 글자는 부드럽고 색은 따뜻하며, 굳이 보지 않아도 괜찮은 여유가 있음.</p>
+              <p>거실 기기에 맞춘 화면. 큰 글자와 따뜻한 색을 쓰고, 켜 두기만 해도 읽히는 정보량에 맞춤.</p>
             </div>
           </div>
           <div class="row">
             <div class="num-tag caption">03.</div>
             <div>
               <h3>수작업 인쇄의 귀환</h3>
-              <p>활판, 리소그래프, 소량 에디션이 다시 돌아옴. 디지털 색이 가장 짙은 브랜드와도 만남.</p>
+              <p>활판, 리소그래프, 소량 에디션 의뢰가 다시 늚. 디지털 전용 브랜드 11곳도 인쇄물을 냄.</p>
             </div>
           </div>
           <div class="row">
             <div class="num-tag caption">04.</div>
             <div>
-              <h3>조용히 이상한 서체</h3>
-              <p>한 군데 디테일이 살짝 어긋난 디스플레이 서체. 기울어진 귀와 긴 꼬리에 시선이 두 번 머묾.</p>
+              <h3>한 곳만 비튼 서체</h3>
+              <p>획 하나에 기울기나 긴 꼬리를 준 디스플레이 서체. 눈길은 끌지만 가독성 논란이 따름.</p>
             </div>
           </div>
           <div class="row">
             <div class="num-tag caption">05.</div>
             <div>
               <h3>영수증과 장부</h3>
-              <p>소비가 아니라 보관을 위해 설계한 정보. 표 형식 레이아웃과 점선 리더가 다시 펼쳐 볼 이유가 됨.</p>
+              <p>한 번 읽고 버리지 않고 보관하게 만든 정보. 표와 점선 리더를 쓴 요금 명세서가 늚.</p>
             </div>
           </div>
           <div class="row">
             <div class="num-tag caption">06.</div>
             <div>
-              <h3>공개된 날씨</h3>
-              <p>그날의 날씨, 팀의 분위기, 아직 정리되지 않은 생각까지 그대로 담는 브랜드·제품 글쓰기.</p>
+              <h3>꾸밈없는 브랜드 글</h3>
+              <p>팀의 고민과 아직 정하지 못한 결정까지 공개하는 브랜드 글. 제품 업데이트 노트부터 이런 글이 늚.</p>
             </div>
           </div>
         </div>
       </div>
-      <div class="pagenum">03 / 08</div>
     </section>
 
     <!-- 4. CHAPTER DIVIDER ─────────────────────────────────────── -->
-    <section class="slide s-chapter hairlines">
+    <section data-hd-skip class="slide s-chapter hairlines">
       <div class="pixel-glitch" aria-hidden="true">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none">
           <defs>
@@ -946,31 +1016,30 @@
 
       <div class="frame">
         <div class="nm-tag caption">제1장, 느린 소프트웨어를 위한 변론</div>
-        <h2 class="ttl">소프트웨어는 하나의 방임. 그 방을 사람이 천천히 머물 수 있도록 설계함.</h2>
-        <p class="lede">제1장은 지난 10년간 익숙해진 긴급함에서 벗어난 스튜디오, 제품, 조용한 미들웨어 프로젝트를 다룸. 채근은 줄이고, 다시 돌아오고 싶은 마음은 키움. 먼저 알림을 보내지 않는 도구부터 읽어 나감.</p>
+        <h2 class="ttl">기본 알림을 끈 앱 17곳의 1년 유지율은 평균보다 9%p 높음.</h2>
+        <p class="lede">제1장은 알림과 마감 압박을 줄인 스튜디오, 제품, 미들웨어 프로젝트를 다룸. 먼저 알림을 보내지 않는 앱 17곳을 살펴보고, 유지율과 유료 전환율을 조사 대상 평균과 비교함.</p>
       </div>
 
-      <div class="pagenum">04 / 08</div>
     </section>
 
     <!-- 5. DATA / PIXEL-STACK CHART ───────────────────────────── -->
     <section class="slide s-data hairlines">
       <div class="frame">
-        <div class="topbar">
-          <div class="h">독자 반응을 분기별로 살핌.</div>
-          <div class="lab-tag caption">뉴스레터 오픈율 · 2024 Q1~2026 Q1</div>
+        <div class="hd">
+          <h2 class="h" data-hd="title">뉴스레터 오픈율은 2026년 1분기 82%로 최고치임</h2>
+          <div class="sub" data-hd="sub">분기별 뉴스레터 오픈율(%, 한 칸 10%, 2024년 2분기~2026년 1분기)</div>
         </div>
-        <div class="body">
+        <div class="body" data-hd="body">
           <div class="col-a">
             <div class="stat">
               <div class="vbig">82%</div>
               <div class="lab2 caption">오픈율 · 2026 Q1</div>
-              <div class="desc">오픈율이 창간호 대비 2.1배 올랐음. 일요일 아침에 읽히는 장문 챕터가 상승을 이끌었음.</div>
+              <div class="desc">2024년 2분기 39%의 2.1배임. 장문 챕터를 일요일 오전에 보내기 시작한 뒤 분기마다 6%p 이상 오름.</div>
             </div>
             <div class="stat">
-              <div class="vbig" style="font-size: clamp(72px, min(7cqw, 11cqh), 150px);">11k</div>
+              <div class="vbig v2">11k</div>
               <div class="lab2 caption">활성 구독자</div>
-              <div class="desc">독자는 조용한 편임. 대부분 소셜 미디어를 쓰지 않고, 유료로 구독함. 추천 프로그램은 따로 운영하지 않음.</div>
+              <div class="desc">2024년 2분기 3,200명에서 3.4배로 늚. 광고와 추천 보상 없이 유료 구독만 받음.</div>
             </div>
           </div>
           <div class="chart">
@@ -978,57 +1047,56 @@
                  in source order sits at the BOTTOM of the column, so .on cells
                  stack up from baseline like a real pixel-bar chart. -->
             <div class="bars">
-              <div class="stack"><!-- Q1 2024: 4 -->
+              <div class="stack"><!-- Q2 2024: 39% = 4칸 -->
                 <div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div>
                 <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
               </div>
-              <div class="stack"><!-- Q2 2024: 5 -->
+              <div class="stack"><!-- Q3 2024: 46% = 5칸 -->
                 <div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div>
                 <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
               </div>
-              <div class="stack"><!-- Q3 2024: 5 -->
+              <div class="stack"><!-- Q4 2024: 52% = 5칸 -->
                 <div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div>
                 <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
               </div>
-              <div class="stack"><!-- Q4 2024: 6 -->
+              <div class="stack"><!-- Q1 2025: 58% = 6칸 -->
                 <div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div>
                 <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
               </div>
-              <div class="stack"><!-- Q1 2025: 7 -->
+              <div class="stack"><!-- Q2 2025: 63% = 6칸 -->
+                <div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div>
+                <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              </div>
+              <div class="stack"><!-- Q3 2025: 69% = 7칸 -->
                 <div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div>
                 <div class="cell"></div><div class="cell"></div><div class="cell"></div>
               </div>
-              <div class="stack"><!-- Q2 2025: 7 -->
-                <div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div>
-                <div class="cell"></div><div class="cell"></div><div class="cell"></div>
-              </div>
-              <div class="stack"><!-- Q4 2025: 8 -->
+              <div class="stack"><!-- Q4 2025: 76% = 8칸 -->
                 <div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div>
                 <div class="cell"></div><div class="cell"></div>
               </div>
-              <div class="stack"><!-- Q1 2026: 9 -->
-                <div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div>
-                <div class="cell"></div>
+              <div class="stack"><!-- Q1 2026: 82% = 8칸 -->
+                <div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div>
+                <div class="cell"></div><div class="cell"></div>
               </div>
             </div>
             <div class="ticks">
-              <div class="ticklab caption">Q1 24</div>
               <div class="ticklab caption">Q2 24</div>
               <div class="ticklab caption">Q3 24</div>
               <div class="ticklab caption">Q4 24</div>
               <div class="ticklab caption">Q1 25</div>
               <div class="ticklab caption">Q2 25</div>
+              <div class="ticklab caption">Q3 25</div>
               <div class="ticklab caption">Q4 25</div>
               <div class="ticklab caption">Q1 26</div>
             </div>
           </div>
         </div>
       </div>
-      <div class="pagenum">05 / 08</div>
     </section>
 
     <!-- 6. QUOTE ──────────────────────────────────────────────── -->
-    <section class="slide s-quote hairlines">
+    <section data-hd-skip class="slide s-quote hairlines">
       <div class="pixel-glitch" aria-hidden="true">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none">
           <defs>
@@ -1047,23 +1115,22 @@
       </div>
       <div class="qframe">
         <div class="qkicker caption">스튜디오에서 보내는 메모</div>
-        <p class="qbody">"가장 시끄러운 디자인 담론이 우리가 두고두고 다시 읽는 것들을 덮어 가고 있었음. 그래서 이 회보를 시작함."</p>
+        <p class="qbody">"디자인 담론은 시끄러워지는데 다시 읽을 글은 줄고 있었음. 그래서 이 회보를 시작함."</p>
         <div class="qattr">
           <div class="who-tag caption">김지윤</div>
           <div class="role-meta caption">편집자 · 필드 오피스 분기보고 · 구독자에게 보내는 편지, 2025년 3월</div>
         </div>
       </div>
-      <div class="pagenum">06 / 08</div>
     </section>
 
     <!-- 7. TREND TABLE ─────────────────────────────────────────── -->
     <section class="slide s-table hairlines">
       <div class="frame">
-        <div class="topbar">
-          <div class="h">트렌드 장부 · 상세본</div>
-          <div class="lab-tag caption">전체 목록 · 항목별 해석 포함</div>
+        <div class="hd">
+          <h2 class="h" data-hd="title">트렌드 8개 중 6개의 언급 지수가 전년보다 오름</h2>
+          <div class="sub" data-hd="sub">트렌드별 해석, 분위기, 언급 지수 전년 대비 변화(점, 2026년 봄 기준)</div>
         </div>
-        <div class="ledger">
+        <div class="ledger" data-hd="body">
           <div class="row headrow">
             <div class="caption">No.</div>
             <div class="caption">트렌드</div>
@@ -1074,66 +1141,65 @@
           <div class="row">
             <div class="num-tag caption">01.</div>
             <div class="nm">느린 소프트웨어</div>
-            <div class="desc">기본값으로 긴급함을 거부하는 도구.</div>
+            <div class="desc">기본 알림을 끈 도구.</div>
             <div class="mood-tag">고요 · 환영</div>
-            <div class="delta-tag up caption">14 pts</div>
+            <div class="delta-tag up caption">14점</div>
           </div>
           <div class="row">
             <div class="num-tag caption">02.</div>
             <div class="nm">가정용 인터페이스</div>
-            <div class="desc">거실에 놓이도록 설계한 화면.</div>
+            <div class="desc">거실 기기에 맞춘 화면.</div>
             <div class="mood-tag">따뜻 · 은은</div>
-            <div class="delta-tag up caption">9 pts</div>
+            <div class="delta-tag up caption">9점</div>
           </div>
           <div class="row">
             <div class="num-tag caption">03.</div>
             <div class="nm">수작업 인쇄</div>
-            <div class="desc">활판과 리소그래프, 디지털 브랜드 작업과의 만남.</div>
+            <div class="desc">활판과 리소그래프를 쓰는 디지털 브랜드.</div>
             <div class="mood-tag">촉각적 · 세심</div>
-            <div class="delta-tag up caption">7 pts</div>
+            <div class="delta-tag up caption">7점</div>
           </div>
           <div class="row">
             <div class="num-tag caption">04.</div>
-            <div class="nm">조용히 이상한 서체</div>
-            <div class="desc">한 군데 디테일이 살짝 어긋난 디스플레이 서체.</div>
+            <div class="nm">한 곳만 비튼 서체</div>
+            <div class="desc">획 하나를 비튼 디스플레이 서체.</div>
             <div class="mood-tag">호기심 · 경계</div>
             <div class="delta-tag flat caption">보합</div>
           </div>
           <div class="row">
             <div class="num-tag caption">05.</div>
             <div class="nm">영수증과 장부</div>
-            <div class="desc">소비가 아닌 보관을 위해 설계한 정보.</div>
+            <div class="desc">보관용으로 설계한 명세와 정보.</div>
             <div class="mood-tag">담백 · 솔직</div>
-            <div class="delta-tag up caption">5 pts</div>
+            <div class="delta-tag up caption">5점</div>
           </div>
           <div class="row">
             <div class="num-tag caption">06.</div>
-            <div class="nm">공개된 날씨</div>
-            <div class="desc">그날의 분위기를 그대로 드러내는 브랜드 보이스.</div>
+            <div class="nm">꾸밈없는 브랜드 글</div>
+            <div class="desc">결정 과정까지 공개하는 브랜드 글.</div>
             <div class="mood-tag">개방적 · 섬세</div>
-            <div class="delta-tag up caption">11 pts</div>
+            <div class="delta-tag up caption">11점</div>
           </div>
           <div class="row">
             <div class="num-tag caption">07.</div>
-            <div class="nm">장문의 영수증</div>
-            <div class="desc">인쇄된 소책자처럼 읽히는 뉴스레터.</div>
-            <div class="mood-tag">느긋 · 출처 있음</div>
-            <div class="delta-tag up caption">3 pts</div>
+            <div class="nm">소책자형 뉴스레터</div>
+            <div class="desc">인쇄물처럼 길게 읽히는 장문 뉴스레터.</div>
+            <div class="mood-tag">느긋 · 근거 중시</div>
+            <div class="delta-tag up caption">3점</div>
           </div>
           <div class="row">
             <div class="num-tag caption">08.</div>
-            <div class="nm">이미 사랑받은 물건</div>
-            <div class="desc">재판매와 수리를 브랜드 전면에 내세우는 흐름.</div>
-            <div class="mood-tag">닳은 · 돌봄</div>
-            <div class="delta-tag down caption">2 pts</div>
+            <div class="nm">수리와 재판매</div>
+            <div class="desc">재판매와 수리를 앞세운 브랜드.</div>
+            <div class="mood-tag">실용 · 돌봄</div>
+            <div class="delta-tag down caption">2점</div>
           </div>
         </div>
       </div>
-      <div class="pagenum">07 / 08</div>
     </section>
 
     <!-- 8. COLOPHON / CLOSING ─────────────────────────────────── -->
-    <section class="slide s-colophon hairlines">
+    <section data-hd-skip class="slide s-colophon hairlines">
       <div class="pixel-glitch" aria-hidden="true">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none">
           <defs>
@@ -1175,19 +1241,18 @@
         </div>
         <div>
           <div class="ftag caption">디자인</div>
-          <div class="ftxt">Newsreader, Hanken Grotesk,<br/>DM Mono · 크림 위의 코발트</div>
+          <div class="ftxt">Pretendard 한 벌<br/>크림 위의 코발트</div>
         </div>
         <div>
           <div class="ftag caption">구독</div>
-          <div class="ftxt">field-office.co · 분기마다 발송<br/>조용히, 유료로, 천천히 읽힘</div>
+          <div class="ftxt">분기마다 발송<br/>유료 구독, 오픈율 82%</div>
         </div>
         <div>
           <div class="ftag caption">가을까지</div>
-          <div class="ftxt">다음 호는 2026년 10월에 보냄. 월요일 아침, 받은편지함에서 코발트색 봉투를 찾아보면 됨.</div>
+          <div class="ftxt">다음 호는 2026년 10월 첫째 주 월요일에 발송함. 제보와 문의는 편집자 김지윤이 받음.</div>
         </div>
       </div>
 
-      <div class="pagenum">08 / 08</div>
     </section>
 
   </div>
@@ -1199,6 +1264,8 @@
   // Plain vanilla navigation: arrows, space, home/end, swipe.
   const slides = Array.from(document.querySelectorAll('.slide'));
   let current = 0;
+  /* 공통 스크롤 모드와 전체화면 전환이 부르는 장 이동(0부터) */
+  window.showSlide = function (i) { show(i); };
   function show(i) {
     if (i < 0) i = 0;
     if (i > slides.length - 1) i = slides.length - 1;
@@ -1223,55 +1290,330 @@
 </script>
 
 </div>
-<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
-<div class="sl-fs" role="toolbar" aria-label="화면 조작">
-  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
+  <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <span class="sl-nav-count" aria-live="polite"><span class="sl-nav-cur">1</span> / <span class="sl-nav-total">1</span></span>
+  <button class="sl-nav-btn sl-nav-next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+  <span class="sl-nav-div" aria-hidden="true"></span>
+  <button class="sl-nav-btn sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
     <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
     <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
   </button>
 </div>
 <style>
-  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
-  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
-  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
-  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
-  .sl-fs-btn:focus { outline: none; }
-  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
+  @media screen {
+    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+    html.sl-black body::before, html.sl-black body::after { display: none !important; }
+  }
+  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+  .sl-nav-btn:focus { outline: none; }
+  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
   .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
   :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
-  @media print { .sl-fs { display: none !important; } }
+  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
+     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
+  @media screen {
+    html.sl-pending .sl-frame { visibility: hidden; }
+    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+  }
+  @media print { .sl-cell { display: contents !important; } }
 </style>
 <script>
 (function () {
-  var bar = document.querySelector('.sl-fs');
-  var btn = bar.querySelector('.sl-fs-btn');
+  var d = document, root = d.documentElement, W = window;
+  var bar = d.querySelector('.sl-nav');
+  var frame = d.querySelector('.sl-frame');
+  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+
+  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
+  if (frame) {
+    var cs = getComputedStyle(d.body);
+    var bg = cs.backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+      frame.style.backgroundImage = cs.backgroundImage;
+      frame.style.backgroundSize = cs.backgroundSize;
+      frame.style.backgroundRepeat = cs.backgroundRepeat;
+      frame.style.backgroundPosition = cs.backgroundPosition;
+    }
+    root.classList.add('sl-black');
+  }
+
+  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
+  var C = W.SL_SCROLL || {};
+  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  if (canScroll) root.classList.add('sl-pending');
+
+  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
+  function slides() {
+    var scope = frame || d;
+    var all = scope.querySelectorAll(C.slides || '.slide');
+    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+  }
+  function shown(el) {
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+  }
+  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+
+  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
+  function presIndex() {
+    var l = slides(), i;
+    if (C.current) return clamp(C.current(), l.length);
+    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+    return 0;
+  }
+  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+  function presGo(i) {
+    if (C.go) return C.go(i);
+    if (typeof W.showSlide === 'function') return W.showSlide(i);
+    var n = slides().length, k;
+    for (k = 0; k < n; k++) key('ArrowLeft', 37);
+    for (k = 0; k < i; k++) key('ArrowRight', 39);
+  }
+
+  /* ===== 스크롤 모드 ===== */
+  function mark(s, on) {
+    if (act) s.classList.toggle(act, on);
+    s.classList.toggle('sl-seen', on);
+  }
+  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
+  function reveal(k) {
+    if (seen[k]) return;
+    seen[k] = true;
+    var s = list[k];
+    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+    if (fn) {
+      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
+      var els = [];
+      list.forEach(function (el, j) {
+        els.push(el);
+        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+      });
+      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+      var y = W.scrollY, url = location.href;
+      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
+      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+      els.forEach(function (el, j) {
+        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+      });
+      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+      if (W.scrollY !== y) W.scrollTo(0, y);
+    }
+    mark(s, true);
+  }
+  function onIO(entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+    });
+  }
+  function scrollCur() {
+    var n = cells.length;
+    if (!n) return 0;
+    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+    var h = cells[0].getBoundingClientRect().height;
+    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+    return c;
+  }
+  function toCell(i, smooth) {
+    var c = cells[clamp(i, cells.length)];
+    if (!c) return;
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function enterScroll(i) {
+    if (scrollOn || !canScroll) return;
+    list = slides();
+    if (!list.length) return;
+    scrollOn = true;
+    if (seen.length !== list.length) seen = list.map(function () { return false; });
+    i = clamp(i, list.length);
+    seen[i] = true;
+    cells = list.map(function (s) {
+      var c = d.createElement('div');
+      c.className = 'sl-cell';
+      if (cellBg) c.style.cssText = cellBg;
+      s.parentNode.insertBefore(c, s);
+      c.appendChild(s);
+      return c;
+    });
+    root.classList.add('sl-scroll');
+    list.forEach(function (s, k) { mark(s, seen[k]); });
+    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+    cells.forEach(function (c) { io.observe(c); });
+    toCell(i, false);
+    cur = i;
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function leaveScroll() {
+    if (!scrollOn) return;
+    var i = scrollCur();
+    io.disconnect();
+    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+    cells = [];
+    scrollOn = false;
+    root.classList.remove('sl-scroll');
+    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+    W.scrollTo(0, 0);
+    presGo(i);
+    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function scrollStep(dir) {
+    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+    aim = clamp(base + dir, cells.length);
+    aimAt = Date.now();
+    toCell(aim, true);
+  }
+  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+
+  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
+  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+  guard('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key;
+    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+    e.stopImmediatePropagation();
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+  });
+  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+  });
+  guard('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+    var go = t.closest('[data-go]');
+    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+  });
+
+  function sync() {
+    var l = scrollOn ? list : slides(), c = 0;
+    if (scrollOn) c = cur;
+    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+    curEl.textContent = l.length ? c + 1 : 0;
+    totalEl.textContent = l.length;
+    prevBtn.disabled = c <= 0;
+    nextBtn.disabled = c >= l.length - 1;
+  }
+  function step(dir) {
+    if (scrollOn) { scrollStep(dir); return; }
+    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+    setTimeout(sync, 60); setTimeout(sync, 400);
+  }
+  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
+  function toggleFs() {
+    if (!hasFsApi) {
+      if (!canScroll) return;
+      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+      root.classList.toggle('sl-fake', fake);
+      return;
+    }
+    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+  function onFs() {
+    if (isFs()) leaveScroll();
+    else if (!fake) enterScroll(presIndex());
+  }
+  d.addEventListener('fullscreenchange', onFs);
+  d.addEventListener('webkitfullscreenchange', onFs);
+  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+
   var timer = null;
   function show() {
+    sync();
     bar.setAttribute('data-visible', '');
     clearTimeout(timer);
     timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
   }
-  function toggle() {
-    var d = document;
-    if (d.fullscreenElement || d.webkitFullscreenElement) {
-      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-    } else {
-      var el = d.documentElement;
-      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-    }
-  }
-  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
-  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
     bar.addEventListener(t, function (e) { e.stopPropagation(); });
   });
   bar.addEventListener('mouseleave', show);
-  document.addEventListener('mousemove', show, { passive: true });
-  document.addEventListener('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    var t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  d.addEventListener('mousemove', show, { passive: true });
+  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+  d.addEventListener('keydown', function (e) {
+    setTimeout(sync, 60); setTimeout(sync, 400);
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'Escape' && fake) toggleFs();
   });
+  var ticking = 0;
+  W.addEventListener('scroll', function () {
+    if (!scrollOn || ticking) return;
+    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+  }, { passive: true });
+  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
+  var pending = 0;
+  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+  d.addEventListener('transitionend', later, true);
+  W.addEventListener('load', sync);
+
+  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
+  function start() {
+    list = slides();
+    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+    if (canScroll && !isFs()) {
+      var fc = getComputedStyle(frame);
+      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+      enterScroll(h ? h - 1 : presIndex());
+    }
+    root.classList.remove('sl-pending');
+    sync();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 </body>

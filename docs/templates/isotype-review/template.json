@@ -1,0 +1,59 @@
+{
+  "slug": "isotype-review",
+  "name": "인포그래픽 인력 리포트",
+  "aliases": [
+    "아이소타입 리뷰",
+    "싱크탱크 리포트",
+    "그래픽 리포트",
+    "정책 브리핑"
+  ],
+  "tagline": "신문지 회색 지면에 인물 기호로 인원을 집계하는 싱크탱크형 그래픽 리포트입니다.",
+  "mood": [
+    "차분한",
+    "분석적",
+    "저널리즘",
+    "신뢰감 있는",
+    "인간 중심"
+  ],
+  "occasion": [
+    "정책 브리핑",
+    "ESG·사회 영향 보고",
+    "인력 계획 보고",
+    "경영회의 안건 보고",
+    "연구소 정기 리포트"
+  ],
+  "tone": [
+    "객관적",
+    "서술적",
+    "절제된",
+    "임원급"
+  ],
+  "formality": "high",
+  "density": "medium",
+  "palette": {
+    "bg": "#EEEDE7",
+    "accent": "#B4371C",
+    "ink": "#151E26",
+    "data": "#26313B",
+    "muted": "#525C66",
+    "tone3": "#8C949B",
+    "rule": "#BFC3C2",
+    "description": "서늘한 신문지 회색 지면 위 청흑 잉크 단색 데이터, 한 장에 한 대상만 칠하는 주홍 잉크, 잉크 바탕 장 2장"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "mixed",
+  "best_for": "인력 고령화, 지역 일자리, 사회 영향처럼 사람 수가 핵심인 주제를 경영진에게 그래픽 리포트로 보고할 때 적합함.",
+  "avoid_for": "제품 출시나 마케팅 피치처럼 에너지와 색이 필요한 발표, 사람 수로 셀 수 없는 재무 지표 위주의 보고에는 맞지 않음.",
+  "slide_count": 10,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "ppt-editorial-infographic-deck",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

@@ -1,0 +1,1255 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>워크숍 결과 보고 - AI ROASTING</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+  /* 스케치 워크숍: 크림 종이, 점 격자, 펜 잉크 선, 머스터드 해칭, 빨간 연필 결정 꺾쇠 */
+  :root {
+    --paper: #F3ECDD;
+    --paper-2: #FBF7EE;
+    --shade: #E7DCC6;
+    --ink: #26221E;
+    --muted: #645C51;
+    --rule: #CBBDA0;
+    --dot: rgba(150, 134, 104, .5);
+    --mustard: #E2B23A;
+    --mustard-ink: #7E5E0C;
+    --red: #B23A26;
+    --red-lt: #EE8468;
+    --night: #26221E;
+    --night-muted: #B9AF9F;
+    --night-rule: #4D463E;
+    --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    /* 주석(--hand)과 라벨(--mono)도 Pretendard 하나로 씀. 변수 이름은 역할 구분으로만 남음 */
+    --hand: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --mono: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #1d1a17; word-break: keep-all; font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .sl-frame { background: var(--paper); }
+  #defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+  /* 슬라이드 무대 */
+  .slide {
+    position: absolute; inset: 0; overflow: hidden;
+    background-color: var(--paper);
+    background-image: radial-gradient(circle, var(--dot) 0.11cqw, transparent 0.14cqw);
+    background-size: 1.875cqw 1.875cqw; background-position: 0.9cqw 0.9cqw;
+    opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s;
+  }
+  .slide.active { opacity: 1; visibility: visible; }
+  .slide.night { background-color: var(--night); color: var(--paper); background-image: radial-gradient(circle, rgba(243,236,221,.13) 0.11cqw, transparent 0.14cqw); }
+  .slide.field { background-color: var(--mustard); background-image: radial-gradient(circle, rgba(38,34,30,.16) 0.11cqw, transparent 0.14cqw); }
+
+  /* 크롬: 키커, 제목, 부제, 제목 룰, 바닥글 */
+  .kicker { position: absolute; left: 5cqw; top: 4cqh; font: 600 clamp(15px, .95cqw, 19px)/1 var(--mono); letter-spacing: .12em; color: var(--muted); display: flex; gap: 1cqw; align-items: baseline; }
+  .kicker b { color: var(--red); font-weight: 600; }
+  .kicker span { font-family: var(--sans); letter-spacing: 0; font-weight: 600; color: var(--ink); }
+  .night .kicker, .night .kicker span { color: var(--night-muted); }
+  .night .kicker b { color: var(--red-lt); }
+  .hd { position: absolute; left: 5cqw; right: 5cqw; top: 7.4cqh; }
+  .ttl { font-weight: 800; font-size: 2.8cqw; line-height: 1.15; letter-spacing: -0.025em; max-height: calc(2.8cqw * 1.15 * 2); overflow: hidden; }
+  .ttl .hl { background: linear-gradient(transparent 52%, rgba(226,178,58,.62) 52%, rgba(226,178,58,.62) 92%, transparent 92%); padding: 0 .04em; }
+  .hd { height: 16.8cqh; display: flex; flex-direction: column; }
+  .sub { margin-top: auto; margin-bottom: 2cqw; font-size: 1.5cqw; font-weight: 700; letter-spacing: -0.015em; color: var(--ink); line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .night .sub { color: var(--paper); }
+  .trule { position: absolute; left: 5cqw; right: 5cqw; top: 24.6cqh; width: 90cqw; height: 1.4cqh; overflow: visible; }
+  /* 헤더 블록: 9cqh부터 24.2cqh까지(헤드라인은 위, 서브타이틀은 아래). 콘텐츠 영역: 26cqh에서 꼬리말 위 89.5cqh까지. 모든 콘텐츠 장이 같음 */
+  .body { position: absolute; left: 5cqw; right: 5cqw; top: 26cqh; bottom: 10.5cqh; }
+  .body > svg.full { width: 100%; height: 100%; display: block; overflow: visible; }
+  .foot { position: absolute; left: 5cqw; right: 5cqw; bottom: 3.4cqh; display: flex; justify-content: space-between; align-items: flex-end; gap: 3cqw; font-size: clamp(15px, .95cqw, 19px); color: var(--muted); }
+  /* 주석과 출처는 12px(1600x900 기준), 굵기 400, 보조 회색. 15px 하한의 유일한 예외다 */
+  .foot .src { line-height: 1.4; max-width: 62cqw; font-size: 0.75cqw; font-weight: 400; color: var(--muted); }
+  .foot .src b { font-weight: 400; color: var(--ink); }
+  .night .foot, .night .foot .src b { color: var(--night-muted); }
+  .foot .doc { display: flex; align-items: baseline; gap: 1.2cqw; white-space: nowrap; font: 500 clamp(15px, .95cqw, 19px)/1 var(--mono); letter-spacing: .06em; }
+
+  /* SVG 손그림 문법: 흔들리는 펜 선(#rough), 해칭 패턴, 주석 */
+  .pen { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; filter: url(#rough); }
+  .pen.thin { stroke-width: 1.6; }
+  .pen.soft { stroke: var(--rule); stroke-width: 2; }
+  .pen.mut { stroke: var(--muted); }
+  .pen.red { stroke: var(--red); }
+  .pen.dash { stroke-dasharray: 7 7; }
+  .night .pen { stroke: var(--paper); }
+  .night .pen.soft { stroke: var(--night-rule); }
+  .t { font-family: var(--sans); fill: var(--ink); font-size: 18px; font-weight: 500; }
+  .t.b { font-weight: 700; }
+  .t.xb { font-weight: 800; }
+  .t.m { fill: var(--muted); }
+  .t.r { fill: var(--red); }
+  .t.mono { font-family: var(--mono); font-weight: 600; letter-spacing: .08em; font-size: 16px; fill: var(--muted); }
+  /* 주석(.hand)은 Pretendard 600, viewBox 단위 30~35(호출마다 font-size로 지정). 장 안에 이미 찍힌 숫자만 되풀이하고, 새 숫자나 사실은 본문 라벨로 쓴다 */
+  .t.hand { font-family: var(--hand); font-weight: 600; font-size: 30px; letter-spacing: -0.01em; }
+  /* 주석은 보조색 대신 잉크색으로 씀(잉크 장은 아래 .night 규칙이 덮음) */
+  .t.hand.m { fill: var(--ink); }
+  .night .t { fill: var(--paper); }
+  .night .t.m, .night .t.mono { fill: var(--night-muted); }
+  .night .t.r { fill: var(--red-lt); }
+  .plate { fill: var(--paper-2); }
+
+  /* 시그니처: 결정 꺾쇠. 빨간 연필 모서리 두 개 + 머스터드 해칭 견본 + 번호표 */
+  .dec-ln { fill: none; stroke: var(--red); stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; filter: url(#rough); }
+  .dec-bg { fill: url(#h-mus); opacity: .75; }
+  .dec-tag { font-family: var(--mono); font-weight: 600; font-size: 18px; letter-spacing: .04em; fill: var(--red); }
+  .night .dec-ln { stroke: var(--red-lt); }
+  .night .dec-tag { fill: var(--red-lt); }
+  .dec { position: relative; display: inline-block; padding: .35cqw .7cqw; }
+  .dec::before, .dec::after { content: ''; position: absolute; width: 1.2cqw; height: 1.2cqw; border: 0 solid var(--red); }
+  .dec::before { left: 0; top: 0; border-left-width: 3px; border-top-width: 3px; transform: rotate(-3deg); border-top-left-radius: 3px; }
+  .dec::after { right: 0; bottom: 0; border-right-width: 3px; border-bottom-width: 3px; transform: rotate(2deg); border-bottom-right-radius: 3px; }
+  .dec.fill { background: repeating-linear-gradient(-58deg, rgba(226,178,58,.55) 0 2px, transparent 2px 7px); }
+  .tag { font-family: var(--mono); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--red); font-size: 1.1cqw; letter-spacing: .04em; line-height: 1; white-space: nowrap; }
+
+  /* 01 표지 */
+  .cover .lockup { position: absolute; left: 5cqw; top: 6cqh; font: 600 clamp(15px, 1cqw, 20px)/1 var(--mono); letter-spacing: .2em; display: flex; gap: 1.4cqw; }
+  .cover .lockup span { color: var(--muted); letter-spacing: .1em; }
+  .cover-l { position: absolute; left: 5cqw; top: 19cqh; width: 46cqw; }
+  .cover-kick { font: 600 clamp(15px, .95cqw, 19px)/1 var(--mono); letter-spacing: .14em; color: var(--red); }
+  .cover-ttl { margin-top: 3cqh; font-weight: 900; font-size: 4.6cqw; line-height: 1.16; letter-spacing: -0.035em; }
+  .cover-ttl .hl { background: linear-gradient(transparent 48%, rgba(226,178,58,.75) 48%, rgba(226,178,58,.75) 90%, transparent 90%); padding: 0 .1em; }
+  .cover-sub { margin-top: 3.6cqh; font-size: 1.35cqw; line-height: 1.55; font-weight: 500; color: var(--ink); max-width: 40cqw; }
+  .cover-meta { position: absolute; left: 5cqw; bottom: 9cqh; width: 44cqw; display: grid; grid-template-columns: 1fr 1fr; gap: 2.6cqh 3cqw; padding-top: 3cqh; }
+  .cover-meta dt { font: 600 clamp(15px, .95cqw, 19px)/1 var(--mono); letter-spacing: .12em; color: var(--muted); }
+  .cover-meta dd { margin-top: .9cqh; font-size: 1.1cqw; font-weight: 600; }
+  .cover-art { position: absolute; right: 0; top: 0; width: 50cqw; height: 100cqh; overflow: visible; }
+  .cover-rule { position: absolute; left: 5cqw; bottom: 25cqh; width: 44cqw; height: 1.2cqh; overflow: visible; }
+
+  /* 03 사전 진단: 점 행렬 */
+  /* 04 회의 시간: 해칭 도넛 + 행 */
+  .split { display: grid; grid-template-columns: 40cqw 1fr; gap: 4cqw; height: 100%; }
+  .rows { display: flex; flex-direction: column; justify-content: center; gap: 0; }
+  .mrow { display: grid; grid-template-columns: 4.2cqw 1fr 7cqw 9cqw; align-items: center; gap: 1.4cqw; padding: 2.3cqh 0; border-bottom: 2px solid var(--night-rule); }
+  .mrow:first-child { border-top: 2px solid var(--night-rule); }
+  .mrow .sw { width: 4.2cqw; height: 3.2cqw; border: 2px solid var(--paper); border-radius: 2px; }
+  .mrow .k { font-size: 1.35cqw; font-weight: 700; }
+  .mrow .k small { display: block; font-size: 1cqw; font-weight: 500; color: var(--night-muted); margin-top: .5cqh; }
+  .mrow .p { font-size: 2.6cqw; font-weight: 800; text-align: right; letter-spacing: -0.02em; }
+  .mrow .h { font: 600 1.15cqw/1.2 var(--sans); text-align: right; color: var(--night-muted); }
+  .mrow.acc .p, .mrow.acc .k { color: var(--red-lt); }
+  .mrow-total { margin-top: 2.2cqh; display: flex; justify-content: space-between; font-size: 1.05cqw; color: var(--night-muted); }
+  .target { margin-top: 3.2cqh; display: flex; align-items: center; gap: 1.2cqw; }
+  .target .dec { font-size: 1.15cqw; font-weight: 600; color: var(--paper); }
+  .night .dec::before, .night .dec::after { border-color: var(--red-lt); }
+  .night .tag { color: var(--red-lt); }
+
+  /* 05 군집 + 문제 정의 패널 */
+  .split5 { display: grid; grid-template-columns: 62cqw 1fr; gap: 2cqw; height: 100%; }
+  .pdef { align-self: center; }
+  .pdef .lab { font: 600 clamp(15px, .95cqw, 19px)/1 var(--mono); letter-spacing: .12em; color: var(--muted); }
+  .pdef .q { margin-top: 1.6cqh; position: relative; padding: 2.4cqh 1.6cqw; font-size: 1.55cqw; font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; }
+  .pdef .q { isolation: isolate; }
+  .pdef .q svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: -1; }
+  .steps { margin-top: 3.4cqh; }
+  .pnote { margin-top: 2cqh; font-size: 1.05cqw; font-weight: 600; color: var(--ink); line-height: 1.45; }
+  .lg-note { margin-top: 1.8cqh; font-size: 1.05cqw; font-weight: 600; color: var(--muted); }
+  .steps li { list-style: none; display: grid; grid-template-columns: 6.4cqw 1fr; align-items: baseline; padding: 1.3cqh 0; border-bottom: 2px solid var(--rule); font-size: 1.05cqw; }
+  .steps li b { font-size: 1.7cqw; font-weight: 800; }
+  .steps li span { color: var(--ink); }
+  .steps li small { display: block; color: var(--muted); font-size: 1cqw; margin-top: .4cqh; }
+
+  /* 08 결정 기록지 */
+  .ledger { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+  .lg-row { display: grid; grid-template-columns: 6.5cqw 1fr 13cqw 20cqw 12cqw; gap: 1.6cqw; align-items: center; padding: 2.2cqh 0; border-bottom: 2px solid var(--rule); }
+  .lg-row.head { padding: 0 0 1.2cqh; border-bottom: 2.5px solid var(--ink); font: 600 clamp(15px, .95cqw, 19px)/1.2 var(--mono); letter-spacing: .1em; color: var(--muted); }
+  .lg-row .no { font-weight: 800; font-size: 1.55cqw; letter-spacing: -0.01em; }
+  .lg-row .what { font-size: 1.3cqw; font-weight: 700; line-height: 1.35; }
+  .lg-row .what small { display: block; font-size: 1cqw; font-weight: 500; color: var(--muted); margin-top: .4cqh; }
+  .lg-row .who { font-size: 1.12cqw; font-weight: 600; }
+  .lg-row .kpi { font-size: 1.05cqw; color: var(--ink); line-height: 1.4; }
+  /* 확인 시점 열: 머스터드 띠로 한 열을 묶음(행 패딩만큼 음수 여백으로 이어 붙임) */
+  .lg-row .when { font: 700 1.3cqw/1 var(--sans); color: var(--ink); white-space: nowrap; align-self: stretch; display: flex; align-items: center; margin: -2.2cqh 0; padding: 0 1cqw; background: rgba(226,178,58,.3); border-left: 2.5px solid var(--mustard); }
+  .lg-row.head .when-h { align-self: stretch; margin-bottom: -1.2cqh; padding: 0 1cqw 1.2cqh; background: rgba(226,178,58,.5); border-left: 2.5px solid var(--mustard); color: var(--ink); display: flex; align-items: flex-end; }
+
+  /* 10 마무리: 머스터드 색면 */
+  .field .kicker, .field .kicker span { color: #3E3210; }
+  .field .kicker b { color: var(--ink); }
+  .close-l { position: absolute; left: 5cqw; top: 13cqh; width: 47cqw; }
+  .close-ttl { font-weight: 900; font-size: 4.1cqw; line-height: 1.2; letter-spacing: -0.035em; }
+  .close-ttl .dec { padding: 0 .5cqw; }
+  .close-ttl .dec::before, .close-ttl .dec::after { width: 2cqw; height: 2cqw; border-color: var(--ink); }
+  .close-sub { margin-top: 3.4cqh; font-size: 1.3cqw; line-height: 1.55; font-weight: 600; color: #3E3210; max-width: 42cqw; }
+  .close-kpi { margin-top: 3.4cqh; display: flex; align-items: baseline; gap: 1.4cqw; }
+  .close-kpi .from { font-size: 3.4cqw; font-weight: 300; color: #3E3210; }
+  .close-kpi .to { font-size: 5.4cqw; font-weight: 900; letter-spacing: -0.03em; }
+  .close-kpi .lab { font-size: 1.05cqw; font-weight: 600; color: #3E3210; line-height: 1.4; }
+  .close-kpi svg { width: 5cqw; height: 3cqw; overflow: visible; }
+  .next { position: absolute; right: 5cqw; top: 12cqh; width: 37cqw; background: var(--paper-2); padding: 3.2cqh 2.2cqw 1.6cqh; transform: rotate(-1deg); }
+  .next h3 { font: 600 clamp(15px, .95cqw, 19px)/1 var(--mono); letter-spacing: .14em; color: var(--muted); }
+  .next li { list-style: none; display: grid; grid-template-columns: 7.6cqw 1fr; gap: 1cqw; align-items: baseline; padding: 2.2cqh 0; border-bottom: 2px solid var(--rule); }
+  .next li:last-child { border-bottom: 0; }
+  .next .d { font: 800 1.3cqw/1.2 var(--sans); color: var(--red); white-space: nowrap; }
+  .next .a { font-size: 1.22cqw; font-weight: 700; line-height: 1.4; }
+  .next .a small { display: block; font-size: 1cqw; font-weight: 500; color: var(--muted); margin-top: .3cqh; }
+  .field .foot, .field .foot .src b { color: #3E3210; }
+  .dstrip { position: absolute; left: 5cqw; right: 5cqw; bottom: 11cqh; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1.6cqw; padding-top: 2.4cqh; border-top: 2.5px solid var(--ink); }
+  .dstrip h3 { position: absolute; left: 0; top: -3.6cqh; font: 600 clamp(15px, .95cqw, 19px)/1 var(--mono); letter-spacing: .14em; color: #3E3210; }
+  .dstrip .dec { display: block; padding: 1.4cqh 1cqw 1.6cqh; }
+  .dstrip .dec::before, .dstrip .dec::after { border-color: var(--ink); }
+  .dstrip .n { font: 600 1.1cqw/1 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: .06em; color: var(--ink); }
+  .dstrip .w { margin-top: .8cqh; font-size: 1.12cqw; font-weight: 700; line-height: 1.38; }
+
+  @media print {
+    body { background: none; }
+    .slide { position: relative !important; opacity: 1 !important; visibility: visible !important; transform: none !important; width: 100%; height: 100cqh; break-after: page; }
+  }
+</style>
+<style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
+  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
+</head>
+<body>
+<div class="sl-frame">
+
+<!-- 공용 정의: 흔들리는 펜(#rough), 해칭 패턴 -->
+<svg id="defs" aria-hidden="true">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="h-ink" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><line x1="2" y1="0" x2="2" y2="10" stroke="#26221E" stroke-width="2.4"/></pattern>
+    <pattern id="h-ink-sp" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><line x1="2" y1="0" x2="2" y2="15" stroke="#26221E" stroke-width="1.6"/></pattern>
+    <pattern id="h-mut" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><line x1="2" y1="0" x2="2" y2="12" stroke="#645C51" stroke-width="1.8"/></pattern>
+    <pattern id="h-red" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><line x1="2" y1="0" x2="2" y2="10" stroke="#B23A26" stroke-width="2.6"/></pattern>
+    <pattern id="h-red-sp" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><line x1="2" y1="0" x2="2" y2="14" stroke="#B23A26" stroke-width="1.5"/></pattern>
+    <pattern id="h-mus" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><line x1="2" y1="0" x2="2" y2="8" stroke="#E2B23A" stroke-width="3"/></pattern>
+    <pattern id="h-redlt" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><line x1="2" y1="0" x2="2" y2="10" stroke="#EE8468" stroke-width="2.6"/></pattern>
+    <pattern id="h-paper" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><line x1="2" y1="0" x2="2" y2="12" stroke="#F3ECDD" stroke-width="1.8"/></pattern>
+    <pattern id="h-nmut" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><line x1="2" y1="0" x2="2" y2="18" stroke="#B9AF9F" stroke-width="1.5"/></pattern>
+  </defs>
+</svg>
+
+<!-- 01 표지 -->
+<section class="slide cover active" data-id="cover" data-hd-skip>
+  <div class="lockup">AI ROASTING <span>라온정밀 · LEADERSHIP OFFSITE</span></div>
+  <div class="cover-l">
+    <div class="cover-kick">WORKSHOP PLAYBOOK · 2026.12</div>
+    <h1 class="cover-ttl">2027 경영 우선순위<br><span class="hl">임원 오프사이트</span></h1>
+    <p class="cover-sub">전사 과제 31개를 3대 과제로 재편하고 결정 5건을 기록함</p>
+  </div>
+  <svg class="cover-rule" viewBox="0 0 700 16" preserveAspectRatio="none"><path class="pen" d="M2 8 C 180 4, 420 12, 698 7"/></svg>
+  <dl class="cover-meta">
+    <div><dt>FOR</dt><dd>라온정밀 임원 24명</dd></div>
+    <div><dt>WHEN</dt><dd>2026.12.10 ~ 12.11 (1박 2일)</dd></div>
+    <div><dt>PREPARED BY</dt><dd>경영기획실 퍼실리테이션팀</dd></div>
+    <div><dt>SHARED</dt><dd>2026.12.14 경영회의 공유본</dd></div>
+  </dl>
+  <!-- 표지 그림: DATA.cover로 그림. mode "narrow"는 해칭한 "31"을 긋고 결정 꺾쇠 안에 "3"을 남김, mode "single"은 줄이지 않는 덱용으로 결정 꺾쇠 안 숫자 하나만 둠 (viewBox 800×900 = 무대 오른쪽 절반) -->
+  <svg class="cover-art" id="cover-art" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid meet"></svg>
+</section>
+
+<!-- 02 아젠다 -->
+<section class="slide" data-id="agenda">
+  <div class="kicker"><b class="sec"></b><span>이틀 일정</span>AGENDA</div>
+  <div class="hd">
+    <h2 class="ttl" data-hd="title">아젠다</h2>
+    <p class="sub" data-hd="sub">세션별 시간 배분과 산출물(시간, 2026년 12월 10~11일)</p>
+  </div>
+  <!-- 시간 띠: x = 시작 + 시간 × k, k = (1440 − 40 − 70 × (일수 − 1)) ÷ 총 시간, 날 사이 간격 70 -->
+  <div class="body" data-hd="body"><svg class="full" id="agenda-svg" viewBox="0 0 1440 585" preserveAspectRatio="xMidYMid meet"></svg></div>
+  <div class="foot"><span class="src"><b>출처:</b> 경영기획실 오프사이트 운영안(2026.12.10~11, 가평 연수원)</span><span class="doc">라온정밀 · 2027 OFFSITE</span></div>
+</section>
+
+<!-- 03 사전 진단 1: 점 행렬 -->
+<section class="slide" data-id="clarity">
+  <div class="kicker"><b class="sec"></b><span>사전 진단</span>PRE-READ SURVEY</div>
+  <div class="hd">
+    <h2 class="ttl" data-hd="title">팀장 186명 중 우선순위가 <span class="hl">명확하다는 응답은 29%</span>에 그침</h2>
+    <p class="sub" data-hd="sub">직급별 '우선순위가 명확하다' 응답 비율(%, 팀장 186명, 임원 24명)</p>
+  </div>
+  <!-- 점 행렬: 원 1개 = 응답자 u명(u = ⌈인원 ÷ 192⌉, 192명까지 1명), 열마다 6개, x = 22 + 열 × 27, y = 위 + 행 × 27 -->
+  <div class="body" data-hd="body"><svg class="full" id="clarity-svg" viewBox="0 0 1440 585" preserveAspectRatio="xMidYMid meet"></svg></div>
+  <div class="foot"><span class="src"><b>주:</b> '올해 우리 팀의 우선순위가 명확하다' 5점 척도 중 4~5점 응답 비율. <b>출처:</b> 경영기획실 사전 설문(2026.11.16~27, 팀장 186명, 임원 24명)</span><span class="doc">라온정밀 · 2027 OFFSITE</span></div>
+</section>
+
+<!-- 04 사전 진단 2: 해칭 도넛 (잉크 장) -->
+<section class="slide night" data-id="meeting">
+  <div class="kicker"><b class="sec"></b><span>사전 진단</span>MEETING LOG</div>
+  <div class="hd">
+    <h2 class="ttl" data-hd="title">임원회의 시간의 62%가 보고 청취에 쓰임</h2>
+    <p class="sub" data-hd="sub">임원회의 시간의 용도별 비중(%, 월 시간, 2026년 7~11월 20회)</p>
+  </div>
+  <div class="body" data-hd="body">
+    <div class="split">
+      <!-- 도넛: 조각 각도 = 비율 × 3.6도, 12시 방향에서 시계 방향 -->
+      <svg id="donut-svg" viewBox="0 0 600 585" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;overflow:visible"></svg>
+      <div class="rows">
+        <div id="meet-rows"></div>
+        <div class="mrow-total"><span>합계: 주 1회 4시간 × 월 4회</span><span>월 16시간 = 100%</span></div>
+        <div class="target"><span class="tag" data-dec="meeting"></span><span class="dec">3월부터 결정 논의 비중 50% 이상으로 운영</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="src"><b>출처:</b> 경영기획실 임원회의 기록 분석(2026.7~11, 20회, 80시간). 시간은 월평균</span><span class="doc">라온정밀 · 2027 OFFSITE</span></div>
+</section>
+
+<!-- 05 연습 1: 친화도 군집 -->
+<section class="slide" data-id="problem">
+  <div class="kicker"><b class="sec"></b><span>연습 1 · 문제 문장 쓰기</span>PROBLEM FRAMING</div>
+  <div class="hd">
+    <h2 class="ttl" data-hd="title">문제 문장 96개 중 39개가 '계획 불일치' 군집에 모임</h2>
+    <p class="sub" data-hd="sub">군집별 문제 문장 수와 합의한 문제 정의(개, 연습 1)</p>
+  </div>
+  <div class="body" data-hd="body">
+    <div class="split5">
+      <!-- 군집 원: 반지름 = k × √문장 수, k = min(24, √(0.3 × 그림 면적 ÷ (π × 문장 합계))). 위치는 스크립트가 자동 배치(가장 큰 군집을 왼쪽 가운데, 나머지는 큰 순서로 겹치지 않는 가장 가까운 자리) -->
+      <svg id="cluster-svg" viewBox="0 0 960 585" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;overflow:visible"></svg>
+      <div class="pdef">
+        <div class="lab">합의한 문제 정의</div>
+        <div class="q"><svg id="pdef-box" viewBox="0 0 400 170" preserveAspectRatio="none"></svg>수주, 생산, 구매 계획을 부서마다 다른 기준 수량으로 작성함</div>
+        <ul class="steps">
+          <li><b>96</b><span>문제 문장<small>임원 24명 × 1인 4장</small></span></li>
+          <li><b>7</b><span>군집<small>같은 원인을 말하는 문장의 묶음</small></span></li>
+          <li><b>1</b><span>문제 정의<small>가장 큰 군집을 한 문장으로 다시 쓴 정의</small></span></li>
+        </ul>
+        <p class="pnote">'계획 불일치' 39개는 두 번째 군집 '데이터 단절' 18개의 2.2배</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="src"><b>출처:</b> 오프사이트 연습 1 기록지(2026.12.10, 문제 문장 96장 전수 분류)</span><span class="doc">라온정밀 · 2027 OFFSITE</span></div>
+</section>
+
+<!-- 06 연습 2: 점 투표 막대 -->
+<section class="slide" data-id="vote">
+  <div class="kicker"><b class="sec"></b><span>연습 2 · 점 투표</span>DOT VOTING</div>
+  <div class="hd">
+    <h2 class="ttl" data-hd="title">점 투표 72표 중 64%가 상위 3개 과제에 모임</h2>
+    <p class="sub" data-hd="sub">과제별 점 투표 득표 수(표, 임원 24명 × 3표)</p>
+  </div>
+  <!-- 세로 막대: y = 470 − 표 × k, k = 340 ÷ 최다 득표, 열 간격 step = 1386 ÷ 막대 수, 막대 폭 = step × 0.6 -->
+  <div class="body" data-hd="body"><svg class="full" id="vote-svg" viewBox="0 0 1440 585" preserveAspectRatio="xMidYMid meet"></svg></div>
+  <div class="foot"><span class="src"><b>주:</b> 임원 24명 × 1인 3표 = 72표, 한 과제에 최대 2표. <b>출처:</b> 오프사이트 연습 2 투표 기록(2026.12.11)</span><span class="doc">라온정밀 · 2027 OFFSITE</span></div>
+</section>
+
+<!-- 07 연습 3: 과제 분류 흐름 -->
+<section class="slide" data-id="sort">
+  <div class="kicker"><b class="sec"></b><span>연습 3 · 과제 분류</span>PORTFOLIO SORT</div>
+  <div class="hd">
+    <h2 class="ttl" data-hd="title">진행 과제 31개 중 9개를 12월 말에 중단함</h2>
+    <p class="sub" data-hd="sub">진행 과제 31개의 분류 결과(개, 2026년 11월 목록 기준)</p>
+  </div>
+  <!-- 가닥: 과제 1개 = 선 1개, 왼쪽 간격 = 522 ÷ (과제 수 − 1), 상자 높이 = 20 + 과제 수 × u, u = (557 − 14 × (상자 수 − 1) − 20 × 상자 수) ÷ 과제 수 -->
+  <div class="body" data-hd="body"><svg class="full" id="sort-svg" viewBox="0 0 1440 585" preserveAspectRatio="xMidYMid meet"></svg></div>
+  <div class="foot"><span class="src"><b>주:</b> 23억 원은 중단 과제 9개의 2027 예산 요청액 합계(본부별 예산 요청서, 2026.11). <b>출처:</b> 경영기획실 전사 과제 목록(2026.11 기준 31개), 오프사이트 연습 3 기록지(2026.12.11)</span><span class="doc">라온정밀 · 2027 OFFSITE</span></div>
+</section>
+
+<!-- 08 결정 기록지 -->
+<section class="slide" data-id="decisions">
+  <div class="kicker"><b class="sec"></b><span>결정 기록</span>DECISION LOG</div>
+  <div class="hd">
+    <h2 class="ttl" data-hd="title">결정 5건 모두 담당 임원과 확인 시점을 정함</h2>
+    <p class="sub" data-hd="sub">결정별 담당 임원, 확인 지표, 확인 시점(2026년 12월 11일 결정 기록지)</p>
+  </div>
+  <!-- 결정 기록지: DATA.decisions에서 행을 만듦(3~6행). 부제의 "N건 중 M건은 ~까지 확인할 예정임"도 DATA.ledgerCut으로 계산함 -->
+  <div class="body" data-hd="body">
+    <div class="ledger" id="ledger">
+      <div class="lg-row head"><span>NO.</span><span>결정</span><span>담당</span><span>확인 지표</span><span class="when-h">확인 시점</span></div>
+    </div>
+  </div>
+  <div class="foot"><span class="src"><b>주:</b> 23억 원은 중단 과제 9개의 2027 예산 요청액 합계(본부별 예산 요청서, 2026.11). <b>출처:</b> 오프사이트 결정 기록지(2026.12.11, 대표이사 서명)</span><span class="doc">라온정밀 · 2027 OFFSITE</span></div>
+</section>
+
+<!-- 09 후속 일정: 스윔레인 -->
+<section class="slide" data-id="roadmap">
+  <div class="kicker"><b class="sec"></b><span>후속 일정</span>FOLLOW-UP</div>
+  <div class="hd">
+    <h2 class="ttl" data-hd="title">3대 과제는 2027년 3월 4일 경영회의에서 처음 점검함</h2>
+    <p class="sub" data-hd="sub">과제별 준비, 실행, 점검 일정(2026년 12월~2027년 6월)</p>
+  </div>
+  <!-- 날짜 x = 250 + (월 순번 + (일 − 1) ÷ 그달 일수) × MW, MW = 1190 ÷ 월 수, 레인 y = 70 + i × LH, LH = min(110, 480 ÷ 레인 수) -->
+  <div class="body" data-hd="body"><svg class="full" id="road-svg" viewBox="0 0 1440 585" preserveAspectRatio="xMidYMid meet"></svg></div>
+  <div class="foot"><span class="src"><b>출처:</b> 경영기획실 2027 상반기 점검 일정안(2026.12.14 경영회의 상정)</span><span class="doc">라온정밀 · 2027 OFFSITE</span></div>
+</section>
+
+<!-- 10 마무리 -->
+<section class="slide field" data-id="close" data-hd-skip>
+  <div class="kicker"><b class="sec"></b><span>마무리</span>NEXT STEPS</div>
+  <div class="close-l">
+    <h2 class="close-ttl">다음 걸음은 12월 31일<br><span class="dec">종료 보고</span>로 시작함</h2>
+    <p class="close-sub">중단 9건 종료 보고와 실행 계획서 3건 제출을 3월 4일 1차 점검 전에 마칠 예정임</p>
+    <div class="close-kpi">
+      <span class="from">29%</span>
+      <svg viewBox="0 0 100 60"><path class="pen" d="M4 34 C 30 22, 60 22, 92 30 M78 18 L93 30 L77 42"/></svg>
+      <span class="to">6월</span>
+      <span class="lab">팀장 우선순위 명확도<br>재측정 시점 (<span data-dec="clarity"></span>, 참고 지표)</span>
+    </div>
+  </div>
+  <div class="next">
+    <h3>다음 걸음 3가지</h3>
+    <ul>
+      <li><span class="d">12월 31일</span><span class="a">중단 과제 9건 종료 보고<small>경영기획실장 · <span data-dec="stop"></span></small></span></li>
+      <li><span class="d">1월 15일</span><span class="a">과제별 실행 계획서 3건 제출<small>생산, 품질, 영업본부장 · <span data-dec="priority"></span></small></span></li>
+      <li><span class="d">3월 4일</span><span class="a">경영회의 1차 점검<small>대표이사 주재 · 3대 과제 진척 확인</small></span></li>
+    </ul>
+  </div>
+  <!-- 결정 띠: DATA.decisions의 short로 칸을 만듦 -->
+  <div class="dstrip" id="dstrip"><h3>결정 기록 <span data-count="decisions"></span>건</h3></div>
+  <div class="foot"><span class="src"><b>주:</b> 명확도는 설문으로 잰 참고 지표이며 결정의 성과를 증명하지 않음. <b>AI ROASTING</b> · 라온정밀 경영기획실 퍼실리테이션팀</span><span class="doc">라온정밀 · 2027 OFFSITE</span></div>
+</section>
+
+</div>
+
+<script>
+/* =========================================================
+   DATA: 차트 숫자는 여기만 고친다. 덱 전체 숫자 원장
+   과제 31 = 편입 19(8 + 6 + 5) + 중단 9 + 이관 3
+   투표 72 = 24명 × 3표, 상위 3개 20 + 15 + 11 = 46표(64%)
+   문제 문장 96 = 24명 × 4장 = 39 + 18 + 14 + 9 + 7 + 5 + 4
+   회의 16시간 = 보고 9.9 + 결정 3.4 + 기타 2.7 (62 / 21 / 17%)
+   지원 범위(간격과 축 최댓값은 모두 개수와 최댓값으로 계산함)
+   agenda 세션 3~6개, 이틀 이내 / clarity 인원 제한 없음(192명 넘으면 원 1개 = 여러 명)
+   meeting 조각 2~4개 / clusters 3~8개 / votes 막대 6~16개
+   buckets 상자 3~6개, route 과제 10~40개(40개를 넘으면 선 1개 = 과제 ⌈n ÷ 40⌉개로 자동 묶고 라벨에 적음, 80개까지 권장)
+   lanes 3~6개, months 4~9칸 / decisions 3~6건
+   결정 번호(결정 01…)는 손으로 쓰지 않음: data-dec="id"와 decLabel(id)가 DATA.decisions 순서로 계산함
+   주석 문자열은 DATA.notes와 DATA.cover, DATA.agenda[].mode에 모여 있음. 같은 정보가 Pretendard 텍스트로도 장 안에 있음
+   ========================================================= */
+const DATA = {
+  /* 표지: mode 'narrow' = from(비우면 route 길이)을 긋고 to를 남김, 'single' = 줄이지 않는 덱용으로 to 하나만 결정 꺾쇠에 둠.
+     line을 비우면 buckets의 kind별 개수로 "31개 전부를 편입 19, 이관 3, 중단 9로 분류함"을 만듦 */
+  cover: { mode: 'narrow', from: null, to: 3, dec: 'priority', toLabel: '3대 우선 과제', fromNote: '오프사이트 전에 진행 중이던 전사 과제', toNote: '이틀 뒤 남긴 것', line: '' },
+  /* 결정 기록 부제의 기준 시점: 이 날짜까지 확인할 결정 수를 셈 */
+  ledgerCut: { due: '2027-03-31', label: '3월 말' },
+  notes: { span: '문제 정의와 투표에', night: '1박', gap: '차이', clusterKey: '원 넓이 = 문장 수', now: '지금 여기' },
+  /* 결정 기록: 순서가 곧 결정 번호. due는 확인 시점 정렬용(YYYY-MM-DD) */
+  decisions: [
+    { id: 'priority', what: '3대 우선 과제 확정', sub: '계획 통합, 불량 데이터 공유, 핵심 고객 2곳 집중', short: '3대 우선 과제 확정', who: '경영기획실장', kpi: '과제별 실행 계획서 3건 제출', when: '1월 15일', due: '2027-01-15', fill: true },
+    { id: 'stop', what: '진행 과제 9개 중단, 3개 부서 이관', sub: '중단 과제 2027 예산안 23억 원 재검토', short: '과제 9개 중단, 3개 이관', who: '경영기획실장', kpi: '종료 보고 9건 접수', when: '12월 31일', due: '2026-12-31' },
+    { id: 'meeting', what: '임원회의 결정 논의 비중 50% 이상', short: '회의 결정 논의 50% 이상', who: '대표이사', kpi: '회의 기록 시간 비중 (현재 21%)', when: '3월 말', due: '2027-03-31' },
+    { id: 'preread', what: '보고 자료는 회의 2일 전 배포', short: '보고 자료 2일 전 배포', who: '각 본부장', kpi: '사전 배포 준수율 90% 이상', when: '3월 말', due: '2027-03-31' },
+    { id: 'clarity', what: '팀장 우선순위 명확도 6월 재측정', sub: '성과 목표가 아닌 참고 지표로 관찰', short: '팀장 명확도 6월 재측정', who: '인사본부장', kpi: '재조사 결과 공유 (현재 29%)', when: '6월 중순', due: '2027-06-17' },
+  ],
+  agenda: [
+    { id: 'S1', day: 0, start: '13:00', name: '진단 공유', h: 2, mode: '듣기', method: '사전 설문과 회의 기록 읽기', out: '3건', outTxt: ['사전 진단 결과', '명확도, 회의 시간, 과제 수'], refs: ['clarity', 'meeting'], fill: 'h-ink-sp' },
+    { id: 'S2', day: 0, start: '15:00', name: '문제 정의', h: 3, mode: '그리기', method: '문제 문장 쓰기와 군집 묶기', out: '96장', outTxt: ['문제 문장', '군집 7개, 문제 정의 1개'], refs: ['problem'], fill: 'h-mus' },
+    { id: 'S3', day: 1, start: '09:00', name: '우선순위 투표', h: 3, mode: '고르기', method: '점 투표와 진행 과제 분류', out: '72표', outTxt: ['점 투표', '후보 14개 중 3개 선정'], refs: ['vote', 'sort'], fill: 'h-ink' },
+    { id: 'S4', day: 1, start: '13:00', name: '결정과 담당', h: 2, mode: '정하기', method: '결정 기록지 작성과 서명', out: '5건', outTxt: ['결정 기록', '담당 임원과 확인 시점'], refs: ['decisions', 'roadmap'], fill: 'h-red', acc: true },
+  ],
+  days: ['DAY 1 · 12월 10일 (목)', 'DAY 2 · 12월 11일 (금)'],
+  clarity: { lead: { n: 186, yes: 54 }, exec: { n: 24, yes: 17 } },
+  meeting: { hours: 16, parts: [
+    { k: '보고 청취', s: '본부별 실적, 진행 보고', p: 62, h: 9.9, acc: true },
+    { k: '결정 논의', s: '안건 토론과 의결', p: 21, h: 3.4 },
+    { k: '기타', s: '공지, 일정 조율', p: 17, h: 2.7 },
+  ] },
+  clusters: [
+    { k: '계획 불일치', n: 39, acc: true },
+    { k: '데이터 단절', n: 18 },
+    { k: '결정 지연', n: 14 },
+    { k: '인력 배치', n: 9 },
+    { k: '고객 대응', n: 7 },
+    { k: '설비 투자', n: 5 },
+    { k: '기타', n: 4 },
+  ],
+  votes: [
+    ['계획 통합', 20], ['불량 데이터', 15], ['핵심 고객', 11], ['스마트 공장', 6], ['원가 표준', 5], ['구매 단가', 4], ['ERP 고도화', 3],
+    ['인재 육성', 2], ['해외 거점', 2], ['협력사 평가', 1], ['예지 보전', 1], ['소통 플랫폼', 1], ['친환경 포장', 1], ['신규 사업', 0],
+  ],
+  buckets: [
+    { k: 'A', kind: '편입', name: '계획 통합', n: 8, note: '3대 과제 1 · 생산본부장' },
+    { k: 'B', kind: '편입', name: '불량 데이터 공유', n: 6, note: '3대 과제 2 · 품질본부장' },
+    { k: 'C', kind: '편입', name: '핵심 고객 2곳 집중', n: 5, note: '3대 과제 3 · 영업본부장' },
+    { k: 'D', kind: '이관', name: '부서 과제로 이관', n: 3, note: '본부 자체 관리' },
+    { k: 'E', kind: '중단', name: '중단', n: 9, note: '2027 예산안 23억 원 재검토', acc: true, dec: 'stop' },
+  ],
+  /* 왼쪽 과제 31개가 어느 상자로 가는지 (위에서부터 순서대로) */
+  route: 'AABACABEABACDBAEBCEBDEAEDEEECEC',
+  months: [['12월', 31], ['1월', 31], ['2월', 28], ['3월', 31], ['4월', 30], ['5월', 31], ['6월', 30]],
+  lanes: [
+    { k: '계획 통합', o: '생산본부장', prep: [[0, 14], [1, 15]], run: [[1, 15], [6, 30]], marks: [[3, 4], [4, 15], [5, 27]] },
+    { k: '불량 데이터 공유', o: '품질본부장', prep: [[0, 14], [1, 15]], run: [[1, 15], [6, 30]], marks: [[3, 4], [4, 15], [5, 27]] },
+    { k: '핵심 고객 집중', o: '영업본부장', prep: [[0, 14], [1, 15]], run: [[1, 15], [6, 30]], marks: [[3, 4], [4, 15], [5, 27]] },
+    { k: '회의 방식', o: '대표이사, 각 본부장', prep: [[0, 14], [1, 6]], run: [[1, 6], [6, 30]], marks: [[3, 31]], markTxt: ['결정 비중 확인'] },
+    { k: '중단, 재조사', o: '경영기획실장, 인사본부장', prep: null, run: null, marks: [[0, 31], [6, 17]], markTxt: ['종료 보고', '팀장 재조사'] },
+  ],
+  now: [0, 14],
+};
+
+/* ---------- 공용 그리기 도구 ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  /* 클래스 CSS보다 앞서도록 표현 속성은 인라인 style로 넣는다 */
+  const PRES = ['font-size', 'fill', 'stroke', 'stroke-width', 'letter-spacing', 'opacity'];
+  let st = '';
+  for (const k in attrs) {
+    if (PRES.includes(k)) st += `${k}:${typeof attrs[k] === 'number' && k !== 'opacity' ? attrs[k] + 'px' : attrs[k]};`;
+    else if (k === 'style') st += attrs[k] + ';';
+    else e.setAttribute(k, attrs[k]);
+  }
+  if (st) e.setAttribute('style', st);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const T = (p, x, y, cls, txt, extra = {}) => el('text', Object.assign({ x, y, class: 't ' + cls }, extra), p, txt);
+/* 손그림 상자: 시작 모서리를 지나 한 번 더 긋는 겹침 */
+function boxD(x, y, w, h) { return `M${x - 3} ${y + 2} L${x + w} ${y} L${x + w + 1} ${y + h} L${x} ${y + h + 1} L${x + 1} ${y - 8}`; }
+/* 결정 꺾쇠(시그니처): 왼쪽 위와 오른쪽 아래 모서리 + 머스터드 해칭 견본 + 번호표 */
+function decMark(g, x, y, w, h, tag, o = {}) {
+  const L = o.L || Math.min(34, w / 3, h / 3);
+  if (o.bg !== false) el('rect', { x: x + 6, y: y + 6, width: w - 12, height: h - 12, class: 'dec-bg' }, g);
+  el('path', { class: 'dec-ln', d: `M${x} ${y + L} L${x} ${y} L${x + L} ${y + 1}` }, g);
+  el('path', { class: 'dec-ln', d: `M${x + w - L} ${y + h} L${x + w} ${y + h - 1} L${x + w + 1} ${y + h - L}` }, g);
+  if (tag) el('text', { x: o.tx != null ? o.tx : x + w, y: o.ty != null ? o.ty : y - 12, class: 'dec-tag', 'text-anchor': o.anchor || 'end', style: o.size ? `font-size:${o.size}px` : '' }, g, tag);
+}
+/* 펜 화살표: 2차 곡선 + 두 획 화살촉 */
+function arrow(g, x1, y1, x2, y2, bend = 0.25, cls = 'pen') {
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1;
+  const cx = mx - dy * bend, cy = my + dx * bend;
+  el('path', { class: cls, d: `M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}` }, g);
+  const a = Math.atan2(y2 - cy, x2 - cx), L = 14;
+  const p1 = [x2 - L * Math.cos(a - .45), y2 - L * Math.sin(a - .45)], p2 = [x2 - L * 1.1 * Math.cos(a + .5), y2 - L * 1.1 * Math.sin(a + .5)];
+  el('path', { class: cls, d: `M${p1[0]} ${p1[1]} L${x2} ${y2} L${p2[0]} ${p2[1]}` }, g);
+}
+const byId = id => document.getElementById(id);
+const slideNo = id => [...document.querySelectorAll('.slide')].findIndex(s => s.dataset.id === id) + 1;
+const pad = n => String(n).padStart(2, '0');
+/* 결정 번호: DATA.decisions 순서로 계산 */
+const decLabel = id => { const i = DATA.decisions.findIndex(d => d.id === id); return i < 0 ? '' : `결정 ${pad(i + 1)}`; };
+/* 숫자 뒤 조사: 끝자리 0, 3, 6은 '으로', 나머지는 '로' */
+const ro = n => /[036]$/.test(String(n)) ? '으로' : '로';
+
+/* ---------- 01 표지 ---------- */
+(function cover() {
+  const s = byId('cover-art'), C = DATA.cover;
+  const from = C.from != null ? C.from : DATA.route.length;
+  const tag = `${decLabel(C.dec)} · ${C.toLabel}`;
+  /* 숫자 글자 크기: 두 자리 기준, 자릿수가 늘면 2 ÷ 자릿수 배로 줄임 */
+  const fs = (v, base) => base * Math.min(1, 2 / String(v).length);
+  let line = C.line;
+  if (!line) {
+    const kinds = [];
+    DATA.buckets.forEach(b => { const o = kinds.find(k => k.k === b.kind); if (o) o.n += b.n; else kinds.push({ k: b.kind, n: b.n }); });
+    const last = kinds[kinds.length - 1];
+    line = `${from}개 전부를 ${kinds.map(k => `${k.k} ${k.n}`).join(', ')}${ro(last.n)} 분류함`;
+  }
+  if (C.mode === 'single') {
+    /* 줄이지 않는 덱: 결정 꺾쇠 안 숫자 하나 + 위 주석 + 아래 요약 한 줄 */
+    T(s, 120, 236, 'hand', C.toNote, { 'font-size': 34 });
+    decMark(s, 120, 290, 520, 420, tag, { tx: 640, ty: 272, L: 60, size: 21 });
+    T(s, 380, 640, 'xb', String(C.to), { 'font-size': fs(C.to, 380), 'text-anchor': 'middle', 'letter-spacing': -10 });
+    T(s, 120, 768, 'm', line, { 'font-size': 22 });
+    return;
+  }
+  /* 해칭 숫자 from과 그 위를 긋는 펜 두 줄 */
+  T(s, 30, 470, 'xb', String(from), { 'font-size': fs(from, 400), fill: 'url(#h-mut)', stroke: '#645C51', 'stroke-width': 2.5, 'letter-spacing': -24 });
+  el('path', { class: 'pen', d: 'M24 330 C 160 300, 330 290, 490 250', 'stroke-width': 7 }, s);
+  el('path', { class: 'pen', d: 'M40 372 C 190 340, 340 330, 500 296', 'stroke-width': 4 }, s);
+  T(s, 60, 132, 'hand m', C.fromNote, { 'font-size': 33 });
+  /* 결정 꺾쇠 안의 to */
+  decMark(s, 470, 480, 290, 340, tag, { tx: 760, ty: 462, L: 52, size: 21 });
+  T(s, 615, 772, 'xb', String(C.to), { 'font-size': fs(C.to, 380), 'text-anchor': 'middle', 'letter-spacing': -10 });
+  arrow(s, 470, 410, 540, 520, -0.35, 'pen');
+  T(s, 20, 640, 'hand', C.toNote, { 'font-size': 34 });
+  T(s, 20, 684, 'm', line, { 'font-size': 22 });
+})();
+
+/* ---------- 02 진행 개요: 시간 띠 ---------- */
+(function agenda() {
+  const s = byId('agenda-svg');
+  const nd = new Set(DATA.agenda.map(a => a.day)).size;
+  const totalH = DATA.agenda.reduce((t, a) => t + a.h, 0);
+  const k = (1440 - 40 - 70 * (nd - 1)) / totalH, y0 = 86, bh = 112;
+  let x = 30; const xs = [];
+  DATA.agenda.forEach((a, i) => { if (i > 0 && a.day !== DATA.agenda[i - 1].day) x += 70; xs.push(x); x += a.h * k; });
+  /* 날짜 라벨과 시간 눈금 */
+  [...Array(nd).keys()].forEach(d => {
+    const items = DATA.agenda.map((a, i) => ({ a, x: xs[i] })).filter(o => o.a.day === d);
+    const L = items[0].x, R = items[items.length - 1].x + items[items.length - 1].a.h * k;
+    T(s, L, 34, 'mono', DATA.days[d]);
+    el('path', { class: 'pen soft', d: `M${L} 56 L${R} 56` }, s);
+    for (let t = L; t <= R + 1; t += k) el('path', { class: 'pen soft', d: `M${t} 50 L${t} 62` }, s);
+  });
+  DATA.agenda.forEach((a, i) => {
+    const bx = xs[i], bw = a.h * k - 14;
+    el('rect', { x: bx + 4, y: y0 + 4, width: bw - 8, height: bh - 8, fill: `url(#${a.fill})`, opacity: a.fill === 'h-mus' ? .9 : .55 }, s);
+    el('path', { class: 'pen' + (a.acc ? ' red' : ''), d: boxD(bx, y0, bw, bh) }, s);
+    el('rect', { x: bx + 14, y: y0 + 22, width: Math.min(bw - 28, 218), height: 66, class: 'plate' }, s);
+    T(s, bx + 26, y0 + 50, 'mono', `${a.id} · ${a.start}`);
+    T(s, bx + 26, y0 + 78, 'b' + (a.acc ? ' r' : ''), `${a.name} · ${a.h}시간`, { 'font-size': 20 });
+    /* 모드와 방법 */
+    T(s, bx, 252, 'hand' + (a.acc ? ' r' : ''), a.mode, { 'font-size': 33 });
+    T(s, bx, 284, 'm', a.method, { 'font-size': 17 });
+    el('path', { class: 'pen soft', d: `M${bx} 312 L${bx + bw} 312` }, s);
+    /* 산출물 */
+    T(s, bx, 380, 'xb' + (a.acc ? ' r' : ''), a.out, { 'font-size': 54, 'letter-spacing': -1.5 });
+    T(s, bx, 420, 'b', a.outTxt[0], { 'font-size': 19 });
+    T(s, bx, 448, 'm', a.outTxt[1], { 'font-size': 17 });
+    if (a.acc) decMark(s, bx - 16, 330, 124, 72, `${decLabel(DATA.decisions[0].id)}~${pad(DATA.decisions.length)}`, { tx: bx + 122, ty: 350, anchor: 'start', bg: false, L: 22 });
+  });
+  /* 문제 정의와 투표 6시간 묶음 표시 */
+  const L = xs[1], R = xs[2] + DATA.agenda[2].h * k - 14;
+  el('path', { class: 'pen mut thin', d: `M${L} 548 L${L} 560 L${R} 560 L${R} 548` }, s);
+  T(s, (L + R) / 2, 542, 'hand m', `${DATA.notes.span} ${DATA.agenda[1].h + DATA.agenda[2].h}시간`, { 'font-size': 30, 'text-anchor': 'middle' });
+  const d1 = DATA.agenda.findIndex(a => a.day === 1);
+  if (d1 > 0) T(s, (xs[d1 - 1] + DATA.agenda[d1 - 1].h * k - 14 + xs[d1]) / 2, y0 + bh / 2 + 10, 'hand m', DATA.notes.night, { 'font-size': 30, 'text-anchor': 'middle' });
+})();
+
+/* ---------- 03 사전 진단: 점 행렬 ---------- */
+(function clarity() {
+  const s = byId('clarity-svg'), st = 27, r = 9.5;
+  /* 원 1개 = u명. 한 줄에 최대 32열 × 6개 = 192개 */
+  const u = Math.max(1, Math.ceil(Math.max(DATA.clarity.lead.n, DATA.clarity.exec.n) / 192));
+  const yesCols = yes => Math.ceil(Math.round(yes / u) / 6);
+  function matrix(n0, yes0, ox, oy, accCls) {
+    const n = Math.round(n0 / u), yes = Math.round(yes0 / u);
+    for (let i = 0; i < n; i++) {
+      const c = Math.floor(i / 6), rr = i % 6, cx = ox + c * st, cy = oy + rr * st;
+      if (i < yes) el('circle', { cx, cy, r, fill: accCls, stroke: accCls, 'stroke-width': 1.5 }, s);
+      else el('circle', { cx, cy, r: r - 1, fill: 'none', stroke: '#645C51', 'stroke-width': 1.6 }, s);
+    }
+  }
+  const L = DATA.clarity.lead, E = DATA.clarity.exec;
+  const pl = Math.round(L.yes / L.n * 100), pe = Math.round(E.yes / E.n * 100);
+  T(s, 10, 36, 'b', `팀장 ${L.n}명`, { 'font-size': 21 });
+  T(s, 128, 36, 'mono', `원 1개 = ${u}명`);
+  matrix(L.n, L.yes, 22, 78, '#B23A26');
+  /* 명확하다고 답한 열 아래 괄호와 주석 */
+  const yc = yesCols(L.yes);
+  el('path', { class: 'pen red thin', d: `M12 238 L12 248 L${22 + (yc - 1) * st + 10} 248 L${22 + (yc - 1) * st + 10} 238` }, s);
+  T(s, 12, 290, 'b r', `명확함 ${L.yes}명, 10명 중 ${Math.round(L.yes / L.n * 10)}명꼴`, { 'font-size': 24 }); /* 비율 풀이는 새 사실이라 Pretendard로 씀 */
+  T(s, 950, 190, 'xb r', `${pl}%`, { 'font-size': 128, 'letter-spacing': -4 });
+  T(s, 956, 232, 'm', `${L.yes}명 / ${L.n}명`, { 'font-size': 19 });
+
+  T(s, 10, 356, 'b', `임원 ${E.n}명`, { 'font-size': 21 });
+  matrix(E.n, E.yes, 22, 398, '#26221E');
+  T(s, 22 + Math.ceil(Math.round(E.n / u) / 6) * st + 24, 470, 'b', `명확함 ${E.yes}명, 10명 중 ${Math.round(E.yes / E.n * 10)}명꼴`, { 'font-size': 24 });
+  el('path', { class: 'pen mut thin dash', d: 'M480 466 L930 466' }, s);
+  T(s, 950, 510, 'xb', `${pe}%`, { 'font-size': 128, 'letter-spacing': -4 });
+  T(s, 956, 552, 'm', `${E.yes}명 / ${E.n}명`, { 'font-size': 19 });
+  /* 두 값을 잇는 괄호와 격차 */
+  el('path', { class: 'pen', d: 'M1262 110 C 1290 114, 1296 150, 1294 290 C 1296 320, 1306 326, 1322 328 C 1306 332, 1296 340, 1294 370 C 1296 450, 1290 490, 1262 496' }, s);
+  T(s, 1332, 334, 'xb', `${pe - pl}%p`, { 'font-size': 40, 'letter-spacing': -1 });
+  T(s, 1334, 372, 'hand m', DATA.notes.gap, { 'font-size': 34 });
+})();
+
+/* ---------- 04 회의 시간: 해칭 도넛 ---------- */
+(function meeting() {
+  const s = byId('donut-svg'), cx = 290, cy = 292, R = 240, r = 140;
+  const fills = ['h-redlt', 'h-paper', 'h-nmut'];
+  let a0 = -90;
+  const pt = (rad, deg) => [cx + rad * Math.cos(deg * Math.PI / 180), cy + rad * Math.sin(deg * Math.PI / 180)];
+  DATA.meeting.parts.forEach((p, i) => {
+    const a1 = a0 + p.p * 3.6, big = p.p > 50 ? 1 : 0;
+    const [x1, y1] = pt(R, a0 + 1.2), [x2, y2] = pt(R, a1 - 1.2), [x3, y3] = pt(r, a1 - 1.2), [x4, y4] = pt(r, a0 + 1.2);
+    const d = `M${x1} ${y1} A${R} ${R} 0 ${big} 1 ${x2} ${y2} L${x3} ${y3} A${r} ${r} 0 ${big} 0 ${x4} ${y4} Z`;
+    el('path', { d, fill: `url(#${fills[i]})` }, s);
+    el('path', { d, class: 'pen', style: p.acc ? 'stroke:#EE8468;stroke-width:3' : 'stroke-width:2' }, s);
+    /* 바깥 주석 비율 */
+    const [lx, ly] = pt(R + 34, (a0 + a1) / 2);
+    T(s, lx, ly + 10, 'b' + (p.acc ? ' r' : ' m'), `${p.p}%`, { 'font-size': 26, 'text-anchor': lx < cx ? 'end' : 'start' });
+    a0 = a1;
+  });
+  T(s, cx, cy + 14, 'xb r', `${DATA.meeting.parts[0].p}%`, { 'font-size': 84, 'text-anchor': 'middle', 'letter-spacing': -3 });
+  T(s, cx, cy + 52, 'm', '보고 청취', { 'font-size': 20, 'text-anchor': 'middle' });
+  /* 오른쪽 행 */
+  const sw = ['repeating-linear-gradient(-58deg,#EE8468 0 2.6px,transparent 2.6px 9px)', 'repeating-linear-gradient(-58deg,#F3ECDD 0 1.8px,transparent 1.8px 10px)', 'repeating-linear-gradient(-58deg,#B9AF9F 0 1.5px,transparent 1.5px 15px)'];
+  byId('meet-rows').innerHTML = DATA.meeting.parts.map((p, i) =>
+    `<div class="mrow${p.acc ? ' acc' : ''}"><span class="sw" style="background:${sw[i]}${p.acc ? ';border-color:#EE8468' : ''}"></span><span class="k">${p.k}<small>${p.s}</small></span><span class="p">${p.p}%</span><span class="h">월 ${p.h}시간</span></div>`).join('');
+})();
+
+/* ---------- 05 연습 1: 군집 원 ---------- */
+(function clusters() {
+  const s = byId('cluster-svg'), W = 960, H = 585, foot = 64, gap = 16;
+  const sum = DATA.clusters.reduce((t, c) => t + c.n, 0);
+  const list = [...DATA.clusters].sort((p, q) => q.n - p.n);
+  /* 자동 배치: 큰 군집부터, 이미 놓은 원과 gap 이상 떨어진 자리 중 가장 큰 원 중심에 가장 가까운 곳(6 단위 격자 탐색).
+     자리가 모자라면 k를 0.92배씩 줄여 다시 놓음 */
+  let k = Math.min(24, Math.sqrt(0.3 * W * (H - foot) / (Math.PI * sum))), placed;
+  for (let tries = 0; tries < 8; tries++, k *= 0.92) {
+    placed = [];
+    let ok = true;
+    for (const c of list) {
+      const R = k * Math.sqrt(c.n);
+      let best = null;
+      if (!placed.length) best = { x: R + 40, y: (H - foot) / 2 };
+      else for (let x = R + 4; x <= W - R - 4; x += 6) for (let y = R + 4; y <= H - foot - R; y += 6) {
+        if (placed.some(p => Math.hypot(p.x - x, p.y - y) < p.R + R + gap)) continue;
+        const d = Math.hypot(x - placed[0].x, y - placed[0].y);
+        if (!best || d < best.d) best = { x, y, d };
+      }
+      if (!best) { ok = false; break; }
+      placed.push(Object.assign({}, c, { R, x: best.x, y: best.y }));
+    }
+    if (ok) break;
+  }
+  placed.forEach(c => {
+    const R = c.R;
+    if (c.acc) el('circle', { cx: c.x, cy: c.y, r: R - 8, fill: 'url(#h-red-sp)', opacity: .55 }, s);
+    /* 한 바퀴 조금 넘게 그은 펜 원 */
+    const d = `M${c.x + R} ${c.y} A${R} ${R} 0 1 1 ${c.x + R * Math.cos(-0.35)} ${c.y + R * Math.sin(-0.35)} A${R} ${R} 0 0 1 ${c.x + R * Math.cos(0.12)} ${c.y + R * Math.sin(0.12)}`;
+    el('path', { class: 'pen' + (c.acc ? ' red' : ''), d, style: c.acc ? 'stroke-width:3.4' : '' }, s);
+    if (c.acc) {
+      el('rect', { x: c.x - 92, y: c.y - 58, width: 184, height: 132, class: 'plate', opacity: .92 }, s);
+      T(s, c.x, c.y - 18, 'b', c.k, { 'font-size': 24, 'text-anchor': 'middle' });
+      T(s, c.x, c.y + 52, 'xb r', `${c.n}개`, { 'font-size': 62, 'text-anchor': 'middle', 'letter-spacing': -2 });
+    } else {
+      T(s, c.x, c.y - 4, 'b', c.k, { 'font-size': 18, 'text-anchor': 'middle' });
+      T(s, c.x, c.y + 26, 'xb', `${c.n}개`, { 'font-size': 24, 'text-anchor': 'middle' });
+    }
+  });
+  T(s, 40, 560, 'hand m', DATA.notes.clusterKey, { 'font-size': 33 });
+})();
+(function pdefBox() {
+  const s = byId('pdef-box');
+  el('rect', { x: 0, y: 0, width: 400, height: 170, fill: '#FBF7EE' }, s);
+  el('path', { class: 'pen', d: boxD(2, 2, 396, 166) }, s);
+  el('path', { class: 'pen', d: boxD(8, 7, 396, 166), style: 'stroke-width:1.3;opacity:.45' }, s);
+})();
+
+/* ---------- 06 연습 2: 점 투표 막대 ---------- */
+(function vote() {
+  const s = byId('vote-svg'), base = 470, x0 = 40;
+  const n = DATA.votes.length, maxV = Math.max(...DATA.votes.map(v => v[1]));
+  const k = 340 / maxV, step = 1386 / n, bw = step * 0.6;
+  const total = DATA.votes.reduce((a, v) => a + v[1], 0);
+  const top = DATA.votes.slice(0, 3).reduce((a, v) => a + v[1], 0);
+  decMark(s, x0 - 22, base - maxV * k - 60, step * 3 - 4, maxV * k + 60 + 80, `${decLabel('priority')} · 3대 우선 과제`, { tx: x0 - 22, ty: base - maxV * k - 74, anchor: 'start', bg: false, L: 40 });
+  DATA.votes.forEach(([lab, v], i) => {
+    const x = x0 + i * step, h = v * k, acc = i < 3;
+    if (h > 0) {
+      el('rect', { x: x + 3, y: base - h + 3, width: bw - 6, height: h - 3, fill: `url(#${acc ? 'h-red' : 'h-ink'})`, opacity: acc ? .85 : .7 }, s);
+      el('path', { class: 'pen' + (acc ? ' red' : ''), d: boxD(x, base - h, bw, h), style: 'stroke-width:2' }, s);
+    }
+    T(s, x + bw / 2, base - h - 14, 'b' + (acc ? ' r' : ''), `${v}표`, { 'font-size': acc ? 26 : 20, 'text-anchor': 'middle' });
+    const parts = lab.split(' ');
+    /* 막대 이름: 19px, 띄어쓰기에서 두 줄. 이름은 6자 이내 약칭으로 씀 */
+    parts.forEach((p, j) => T(s, x + bw / 2, base + 34 + j * 25, 'b', p, { 'font-size': 19, 'text-anchor': 'middle', fill: acc ? 'var(--ink)' : '#4A4238' }));
+  });
+  el('path', { class: 'pen', d: `M10 ${base} C 400 ${base + 3}, 900 ${base - 2}, 1430 ${base + 1}`, style: 'stroke-width:3' }, s);
+  /* 상위 3개 합계 주석 */
+  T(s, 340, 150, 'b r', `세 과제 합계 ${top}표, ${Math.round(top / total * 100)}%`, { 'font-size': 26 });
+  arrow(s, 470, 168, x0 + step * 3 - 20, 250, 0.25, 'pen red thin');
+  /* 나머지 11개 */
+  const rx = x0 + 3 * step, rw = step * (n - 3) - (step - bw), ry = Math.min(318, base - DATA.votes[3][1] * k - 40);
+  el('path', { class: 'pen mut thin', d: `M${rx} ${ry + 12} L${rx} ${ry} L${rx + rw} ${ry} L${rx + rw} ${ry + 12}` }, s);
+  T(s, rx + rw / 2, ry - 16, 'b m', `나머지 ${n - 3}개 과제 합계 ${total - top}표`, { 'font-size': 20, 'text-anchor': 'middle' });
+  T(s, 1430, 40, 'mono', `24명 × 3표 = ${total}표`, { 'text-anchor': 'end' });
+})();
+
+/* ---------- 07 연습 3: 과제 가닥 ---------- */
+(function sort() {
+  const s = byId('sort-svg');
+  const bx = 960, bw = 470, gap = 14;
+  const all = DATA.route.split(''), nb = DATA.buckets.length;
+  /* 과제 40개 이하는 과제 1개 = 가닥 1개. 40개를 넘으면 가닥 대신 상자별 띠 하나로 그림(띠 두께 = 과제 수 × 522 ÷ 전체 과제 수) */
+  const bands = all.length > 40, route = all;
+  const sc = {}; route.forEach(k => { sc[k] = (sc[k] || 0) + 1; });
+  const u = (557 - gap * (nb - 1) - 20 * nb) / all.length;
+  let y = 14; const box = {};
+  DATA.buckets.forEach(b => { const h = 20 + b.n * u; box[b.k] = Object.assign({ y, h, used: 0 }, b); y += h + gap; });
+  const tstep = 522 / (route.length - 1);
+  const ty = i => 30 + i * tstep;
+  /* 왼쪽 과제 수와 이름 */
+  T(s, 0, 220, 'xb', String(all.length), { 'font-size': 96, 'letter-spacing': -3 });
+  T(s, 4, 262, 'b', '진행 과제', { 'font-size': 21 });
+  T(s, 4, 290, 'm', '2026년 11월 기준', { 'font-size': 17 });
+  if (bands) T(s, 4, 318, 'm', '띠 두께 = 과제 수', { 'font-size': 17 });
+  const g = el('g', {}, s);
+  if (bands) {
+    let ly = 30; const lu = 522 / all.length;
+    DATA.buckets.forEach(b0 => {
+      const b = box[b0.k], th = b.n * lu, eh = Math.min(b.h - 24, th);
+      const y1 = ly, y2 = ly + th, e1 = b.y + (b.h - eh) / 2, e2 = e1 + eh;
+      el('path', { d: `M212 ${y1} C 560 ${y1}, 640 ${e1}, ${bx - 6} ${e1} L${bx - 6} ${e2} C 640 ${e2}, 560 ${y2}, 212 ${y2} Z`, fill: b.acc ? 'url(#h-red)' : 'url(#h-ink)', opacity: b.acc ? .85 : .35 }, g);
+      ly = y2;
+    });
+  }
+  if (!bands) route.forEach((k, i) => {
+    const b = box[k], j = b.used++, n = sc[k];
+    /* 가닥은 상자 가운데로 모여 다발이 됨: 끝점 폭 = min(상자 높이 − 24, 44) */
+    const fan = Math.min(b.h - 24, 44);
+    const ey = b.y + b.h / 2 + (n > 1 ? (j / (n - 1) - 0.5) * fan : 0);
+    const yy = ty(i);
+    el('path', { class: 'pen thin' + (b.acc ? ' red' : ''), d: `M176 ${yy} L206 ${yy}`, style: 'stroke-width:2.2' }, g);
+    /* 중단 가닥만 빨간 연필로 굵게, 계속 가는 가닥은 옅고 가늘게 */
+    const cls = b.acc ? 'pen red' : (b.kind === '이관' ? 'pen mut thin dash' : 'pen mut thin');
+    el('path', { class: cls, d: `M212 ${yy} C 560 ${yy}, 640 ${ey}, ${bx - 6} ${ey}`, style: b.acc ? 'stroke-width:4.2' : 'stroke-width:1.1;opacity:.32' }, b.acc ? s : g);
+  });
+  DATA.buckets.forEach(b0 => {
+    const b = box[b0.k];
+    el('rect', { x: bx, y: b.y, width: bw, height: b.h, class: 'plate' }, s);
+    if (b.acc) el('rect', { x: bx + 4, y: b.y + 4, width: 118, height: b.h - 8, fill: 'url(#h-red-sp)', opacity: .6 }, s);
+    el('path', { class: 'pen' + (b.acc ? ' red' : ''), d: boxD(bx, b.y, bw, b.h), style: 'stroke-width:2' }, s);
+    const mid = b.y + b.h / 2;
+    T(s, bx + 62, mid + 18, 'xb' + (b.acc ? ' r' : ''), b.n, { 'font-size': b.h > 80 ? 54 : 40, 'text-anchor': 'middle' });
+    T(s, bx + 136, mid - 4, 'b' + (b.acc ? ' r' : ''), b.name, { 'font-size': 21 });
+    T(s, bx + 136, mid + 24, 'm', b.note, { 'font-size': 17 });
+    if (b.dec) decMark(s, bx - 14, b.y - 10, bw + 28, b.h + 20, decLabel(b.dec), { bg: false, tx: bx + bw - 16, ty: b.y + 40, L: 30 });
+  });
+})();
+
+/* ---------- 08 결정 기록지 ---------- */
+(function ledger() {
+  const D = DATA.decisions;
+  byId('ledger').insertAdjacentHTML('beforeend', D.map((d, i) =>
+    `<div class="lg-row"><span class="no dec${d.fill ? ' fill' : ''}">${pad(i + 1)}</span><span class="what">${d.what}${d.sub ? `<small>${d.sub}</small>` : ''}</span><span class="who">${d.who}</span><span class="kpi">${d.kpi}</span><span class="when">${d.when}</span></div>`).join(''));
+  /* 부제: 확인 시점을 due 순으로 중복 없이 나열 */
+  /* 부제: DATA.ledgerCut(날짜, 말) 이전에 확인할 결정 수를 셈 */
+  const cutN = D.filter(d => d.due <= DATA.ledgerCut.due).length;
+  byId('ledger').insertAdjacentHTML('beforeend', `<p class="lg-note">${D.length}건 중 ${cutN}건은 ${DATA.ledgerCut.label}까지 확인 예정</p>`);
+  /* 10 결정 띠 */
+  byId('dstrip').insertAdjacentHTML('beforeend', D.map(d => `<div class="dec"><div class="n">${decLabel(d.id)}</div><div class="w">${d.short}</div></div>`).join(''));
+})();
+
+/* ---------- 09 후속 일정: 스윔레인 ---------- */
+(function road() {
+  const s = byId('road-svg'), X0 = 250, L0 = 70;
+  const MW = 1190 / DATA.months.length, LH = Math.min(110, 480 / DATA.lanes.length);
+  const X = ([m, d]) => X0 + (m + (d - 1) / DATA.months[m][1]) * MW;
+  DATA.months.forEach(([lab], i) => {
+    T(s, X0 + i * MW + 10, 30, 'mono', i === 0 ? `${lab} 2026` : (i === 1 ? `${lab} 2027` : lab));
+    el('path', { class: 'pen soft', d: `M${X0 + i * MW} 44 L${X0 + i * MW} ${L0 + DATA.lanes.length * LH - 10}`, style: 'stroke-width:1.5' }, s);
+  });
+  DATA.lanes.forEach((ln, i) => {
+    const y = L0 + i * LH, cy = y + 34;
+    T(s, 0, y + 30, 'b', ln.k, { 'font-size': 20 });
+    T(s, 0, y + 56, 'm', ln.o, { 'font-size': 16.5 });
+    el('path', { class: 'pen soft', d: `M0 ${y + LH - 10} L1440 ${y + LH - 10}`, style: 'stroke-width:1.5' }, s);
+    if (ln.prep) {
+      const a = X(ln.prep[0]), b = X(ln.prep[1]);
+      el('rect', { x: a, y: cy - 16, width: b - a, height: 32, fill: 'url(#h-mus)' }, s);
+      el('path', { class: 'pen thin', d: boxD(a, cy - 16, b - a, 32) }, s);
+    }
+    if (ln.run) {
+      const a = X(ln.run[0]), b = X(ln.run[1]);
+      el('path', { class: 'pen', d: boxD(a + 4, cy - 16, b - a - 4, 32), style: 'stroke-width:2' }, s);
+    }
+    ln.marks.forEach((m, j) => {
+      const x = X(m), first = i < 3 && j === 0;
+      const d = `M${x} ${cy - 15} L${x + 15} ${cy} L${x} ${cy + 15} L${x - 15} ${cy} Z`;
+      el('path', { d, fill: first ? '#B23A26' : '#26221E', class: 'pen', style: first ? 'stroke:#B23A26' : '' }, s);
+      const lab = ln.markTxt ? ln.markTxt[j] : '';
+      const dlab = `${m[0] === 0 ? 12 : m[0]}/${m[1]}`;
+      if (ln.markTxt) {
+        const left = x > 1200;
+        el('rect', { x: left ? x - 180 : x + 20, y: cy - 14, width: 160, height: 28, fill: '#F3ECDD' }, s);
+        T(s, left ? x - 24 : x + 24, cy + 7, 'b', `${lab} ${dlab}`, { 'font-size': 17, 'text-anchor': left ? 'end' : 'start' });
+      } else T(s, x, cy - 24, 'b' + (first ? ' r' : ''), dlab, { 'font-size': 18, 'text-anchor': 'middle' });
+    });
+  });
+  /* 지금 여기 */
+  const nx = X(DATA.now);
+  el('path', { class: 'pen red dash', d: `M${nx} 40 L${nx} ${L0 + DATA.lanes.length * LH - 10}`, style: 'stroke-width:2' }, s);
+  T(s, nx + 8, 60, 'hand m', DATA.notes.now, { 'font-size': 30 });
+  /* 첫 점검 결정 꺾쇠: 점검 다이아몬드가 있는 레인(markTxt 없는 레인) 전체를 감쌈 */
+  const fm = DATA.lanes.find(l => !l.markTxt).marks[0], fx = X(fm);
+  const nl = DATA.lanes.filter(l => !l.markTxt).length;
+  decMark(s, fx - 42, L0 + 16, 84, LH * nl - 38, '', { bg: false, L: 18 });
+  T(s, fx + 30, 60, 'b r', `1차 점검, ${fm[0]}월 ${fm[1]}일 경영회의`, { 'font-size': 20 });
+  /* 범례 */
+  const lg = 1440;
+  el('rect', { x: lg - 520, y: 548, width: 40, height: 20, fill: 'url(#h-mus)' }, s);
+  el('path', { class: 'pen thin', d: boxD(lg - 520, 548, 40, 20) }, s);
+  T(s, lg - 470, 565, 'm', '준비', { 'font-size': 17 });
+  el('path', { class: 'pen thin', d: boxD(lg - 400, 548, 40, 20) }, s);
+  T(s, lg - 350, 565, 'm', '실행', { 'font-size': 17 });
+  el('path', { d: `M${lg - 270} 546 L${lg - 258} 558 L${lg - 270} 570 L${lg - 282} 558 Z`, fill: '#26221E' }, s);
+  T(s, lg - 246, 565, 'm', '점검과 확인 (월/일)', { 'font-size': 17 });
+  /* 왼쪽 아래 요약: 첫 레인의 준비 끝(계획서 제출)과 점검 간격을 DATA.lanes에서 계산 */
+  const l0 = DATA.lanes.find(l => !l.markTxt), md = ([m, d]) => `${m === 0 ? 12 : m}월 ${d}일`;
+  const dt = ([m, d]) => new Date(m === 0 ? 2026 : 2027, m === 0 ? 11 : m - 1, d);
+  const wk = Math.round((dt(l0.marks[1]) - dt(l0.marks[0])) / 864e5 / 7);
+  T(s, 0, 565, 'b', `${md(l0.prep[1])} 실행 계획서 제출 뒤 ${md(l0.marks[0])}부터 ${wk}주 간격으로 ${l0.marks.length}번 점검`, { 'font-size': 17 });
+})();
+
+/* ---------- 제목 룰, 쪽 번호 ---------- */
+(function chrome() {
+  document.querySelectorAll('[data-dec]').forEach(e => { e.textContent = decLabel(e.dataset.dec); });
+  document.querySelectorAll('[data-count]').forEach(e => { e.textContent = DATA[e.dataset.count].length; });
+  const slides = [...document.querySelectorAll('.slide')];
+  slides.forEach((sl, i) => {
+    /* 키커 섹션 번호: 아젠다 00, 세션 refs에 든 장은 세션 순번, 그 뒤 마무리는 세션 수 + 1 */
+    const sec = sl.querySelector('.kicker .sec');
+    if (sec) {
+      const si = DATA.agenda.findIndex(a => a.refs.includes(sl.dataset.id));
+      sec.textContent = sl.dataset.id === 'agenda' ? '00' : pad(si >= 0 ? si + 1 : DATA.agenda.length + 1);
+    }
+    if (sl.querySelector('.hd')) {
+      const r = el('svg', { class: 'trule', viewBox: '0 0 1440 12', preserveAspectRatio: 'none' });
+      el('path', { class: 'pen soft', d: 'M2 6 C 400 4, 900 8, 1438 5' }, r);
+      sl.insertBefore(r, sl.querySelector('.body'));
+    }
+  });
+})();
+
+/* ---------- 내비게이션 ---------- */
+(function nav() {
+  const slides = [...document.querySelectorAll('.slide')];
+  let cur = Math.max(0, slides.findIndex(s => s.classList.contains('active')));
+  window.showSlide = i => {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    slides[cur].classList.remove('active');
+    slides[i].classList.add('active');
+    cur = i;
+  };
+  document.addEventListener('keydown', e => {
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); showSlide(cur + 1); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); showSlide(cur - 1); }
+    else if (e.key === 'Home') showSlide(0);
+    else if (e.key === 'End') showSlide(slides.length - 1);
+  });
+  document.querySelector('.sl-frame').addEventListener('click', e => {
+    if (e.target.closest('.sl-fs, a, button, input, select, textarea, [role="button"]')) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    showSlide(e.clientX - r.left > r.width / 2 ? cur + 1 : cur - 1);
+  });
+})();
+</script>
+<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
+  <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <span class="sl-nav-count" aria-live="polite"><span class="sl-nav-cur">1</span> / <span class="sl-nav-total">1</span></span>
+  <button class="sl-nav-btn sl-nav-next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+  <span class="sl-nav-div" aria-hidden="true"></span>
+  <button class="sl-nav-btn sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
+  @media screen {
+    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+    html.sl-black body::before, html.sl-black body::after { display: none !important; }
+  }
+  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+  .sl-nav-btn:focus { outline: none; }
+  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
+     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
+  @media screen {
+    html.sl-pending .sl-frame { visibility: hidden; }
+    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+  }
+  @media print { .sl-cell { display: contents !important; } }
+</style>
+<script>
+(function () {
+  var d = document, root = d.documentElement, W = window;
+  var bar = d.querySelector('.sl-nav');
+  var frame = d.querySelector('.sl-frame');
+  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+
+  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
+  if (frame) {
+    var cs = getComputedStyle(d.body);
+    var bg = cs.backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+      frame.style.backgroundImage = cs.backgroundImage;
+      frame.style.backgroundSize = cs.backgroundSize;
+      frame.style.backgroundRepeat = cs.backgroundRepeat;
+      frame.style.backgroundPosition = cs.backgroundPosition;
+    }
+    root.classList.add('sl-black');
+  }
+
+  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
+  var C = W.SL_SCROLL || {};
+  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  if (canScroll) root.classList.add('sl-pending');
+
+  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
+  function slides() {
+    var scope = frame || d;
+    var all = scope.querySelectorAll(C.slides || '.slide');
+    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+  }
+  function shown(el) {
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+  }
+  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+
+  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
+  function presIndex() {
+    var l = slides(), i;
+    if (C.current) return clamp(C.current(), l.length);
+    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+    return 0;
+  }
+  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+  function presGo(i) {
+    if (C.go) return C.go(i);
+    if (typeof W.showSlide === 'function') return W.showSlide(i);
+    var n = slides().length, k;
+    for (k = 0; k < n; k++) key('ArrowLeft', 37);
+    for (k = 0; k < i; k++) key('ArrowRight', 39);
+  }
+
+  /* ===== 스크롤 모드 ===== */
+  function mark(s, on) {
+    if (act) s.classList.toggle(act, on);
+    s.classList.toggle('sl-seen', on);
+  }
+  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
+  function reveal(k) {
+    if (seen[k]) return;
+    seen[k] = true;
+    var s = list[k];
+    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+    if (fn) {
+      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
+      var els = [];
+      list.forEach(function (el, j) {
+        els.push(el);
+        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+      });
+      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+      var y = W.scrollY, url = location.href;
+      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
+      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+      els.forEach(function (el, j) {
+        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+      });
+      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+      if (W.scrollY !== y) W.scrollTo(0, y);
+    }
+    mark(s, true);
+  }
+  function onIO(entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+    });
+  }
+  function scrollCur() {
+    var n = cells.length;
+    if (!n) return 0;
+    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+    var h = cells[0].getBoundingClientRect().height;
+    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+    return c;
+  }
+  function toCell(i, smooth) {
+    var c = cells[clamp(i, cells.length)];
+    if (!c) return;
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function enterScroll(i) {
+    if (scrollOn || !canScroll) return;
+    list = slides();
+    if (!list.length) return;
+    scrollOn = true;
+    if (seen.length !== list.length) seen = list.map(function () { return false; });
+    i = clamp(i, list.length);
+    seen[i] = true;
+    cells = list.map(function (s) {
+      var c = d.createElement('div');
+      c.className = 'sl-cell';
+      if (cellBg) c.style.cssText = cellBg;
+      s.parentNode.insertBefore(c, s);
+      c.appendChild(s);
+      return c;
+    });
+    root.classList.add('sl-scroll');
+    list.forEach(function (s, k) { mark(s, seen[k]); });
+    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+    cells.forEach(function (c) { io.observe(c); });
+    toCell(i, false);
+    cur = i;
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function leaveScroll() {
+    if (!scrollOn) return;
+    var i = scrollCur();
+    io.disconnect();
+    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+    cells = [];
+    scrollOn = false;
+    root.classList.remove('sl-scroll');
+    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+    W.scrollTo(0, 0);
+    presGo(i);
+    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function scrollStep(dir) {
+    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+    aim = clamp(base + dir, cells.length);
+    aimAt = Date.now();
+    toCell(aim, true);
+  }
+  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+
+  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
+  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+  guard('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key;
+    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+    e.stopImmediatePropagation();
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+  });
+  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+  });
+  guard('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+    var go = t.closest('[data-go]');
+    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+  });
+
+  function sync() {
+    var l = scrollOn ? list : slides(), c = 0;
+    if (scrollOn) c = cur;
+    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+    curEl.textContent = l.length ? c + 1 : 0;
+    totalEl.textContent = l.length;
+    prevBtn.disabled = c <= 0;
+    nextBtn.disabled = c >= l.length - 1;
+  }
+  function step(dir) {
+    if (scrollOn) { scrollStep(dir); return; }
+    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+    setTimeout(sync, 60); setTimeout(sync, 400);
+  }
+  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
+  function toggleFs() {
+    if (!hasFsApi) {
+      if (!canScroll) return;
+      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+      root.classList.toggle('sl-fake', fake);
+      return;
+    }
+    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+  function onFs() {
+    if (isFs()) leaveScroll();
+    else if (!fake) enterScroll(presIndex());
+  }
+  d.addEventListener('fullscreenchange', onFs);
+  d.addEventListener('webkitfullscreenchange', onFs);
+  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+
+  var timer = null;
+  function show() {
+    sync();
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  d.addEventListener('mousemove', show, { passive: true });
+  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+  d.addEventListener('keydown', function (e) {
+    setTimeout(sync, 60); setTimeout(sync, 400);
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'Escape' && fake) toggleFs();
+  });
+  var ticking = 0;
+  W.addEventListener('scroll', function () {
+    if (!scrollOn || ticking) return;
+    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+  }, { passive: true });
+  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
+  var pending = 0;
+  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+  d.addEventListener('transitionend', later, true);
+  W.addEventListener('load', sync);
+
+  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
+  function start() {
+    list = slides();
+    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+    if (canScroll && !isFs()) {
+      var fc = getComputedStyle(frame);
+      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+      enterScroll(h ? h - 1 : presIndex());
+    }
+    root.classList.remove('sl-pending');
+    sync();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+</body>
+</html>

@@ -2,11 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
-<title>소프트 클래식 - AI ROASTING</title>
+<title>고객 리서치 보고 - AI ROASTING</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
 <script src="deck-stage.js"></script>
 <style>
@@ -22,8 +19,8 @@
     --lilac:    #C9BEDC;     /* lilac (extra) */
   }
   html, body { margin:0; padding:0; background:#1a1a1a; }
-  body { font-family: "Pretendard Variable", "Pretendard", "Work Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); word-break: keep-all; }
-  deck-stage { background: #1a1a1a; }
+  body { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: var(--ink); word-break: keep-all; }
+  deck-stage { background: #000; }
 
   section.slide {
     background: var(--paper);
@@ -36,7 +33,7 @@
   .eyebrow {
     position: absolute;
     top: 60px; left: 80px;
-    font-family: "Pretendard Variable", "Pretendard", "Work Sans", sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: 28px;
     font-weight: 400;
     color: var(--ink);
@@ -47,46 +44,37 @@
     left: 80px; right: 80px; bottom: 50px;
     display: flex;
     justify-content: space-between;
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", "Garamond", serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: 26px;
 
     color: var(--ink-soft);
   }
-  .pagedot {
-    position: absolute;
-    right: 80px; top: 60px;
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
-
-    font-size: 26px;
-    color: var(--ink-soft);
-  }
-
   /* Typography */
   h1, h2, h3, p { margin: 0; }
-  .serif      { font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", "Garamond", serif; font-weight: 500; }
-  .serif-it   { font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif; font-weight: 500; }
+  .serif      { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 600; }
+  .serif-it   { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 600; }
   .display {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
-    font-weight: 500;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
     font-size: 188px;
     line-height: 0.95;
     letter-spacing: -0.015em;
   }
   .title {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
-    font-weight: 500;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
     font-size: 124px;
     line-height: 0.98;
     letter-spacing: -0.01em;
   }
   .subtitle {
-    font-family: "Pretendard Variable", "Pretendard", "Work Sans", sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 500;
     font-size: 44px;
     line-height: 1.1;
   }
   .body {
-    font-family: "Pretendard Variable", "Pretendard", "Work Sans", sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 400;
     font-size: 26px;
     line-height: 1.5;
@@ -100,14 +88,14 @@
     display: flex; flex-direction: column; gap: 36px;
   }
   .s-cover .kicker {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
     font-size: 38px;
     color: var(--ink-soft);
   }
   .s-cover h1 {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
-    font-weight: 500;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
     font-size: 232px;
     line-height: 0.92;
     letter-spacing: -0.02em;
@@ -136,7 +124,7 @@
     left: 80px; top: 200px; width: 760px;
   }
   .s-foreword .col-l .opener {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
     font-size: 56px;
     line-height: 1.1;
@@ -164,7 +152,7 @@
   .s-foreword .col-r p:first-child { color: var(--ink); }
   .s-foreword .signoff {
     margin-top: 24px;
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
     font-size: 30px;
     color: var(--ink);
@@ -186,15 +174,15 @@
     justify-content: space-between;
   }
   .s-method .step .n {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
     font-size: 92px;
     line-height: 0.9;
     color: var(--ink);
   }
   .s-method .step h3 {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
-    font-weight: 500;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
     font-size: 44px;
     line-height: 1.05;
     margin-top: 16px;
@@ -230,8 +218,8 @@
   .s-insights .card.lemon { background: var(--lemon); }
   .s-insights .card.blush { background: var(--blush); }
   .s-insights .card .head h3 {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
-    font-weight: 500;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
     font-size: 72px;
     line-height: 1;
     letter-spacing: -0.01em;
@@ -239,7 +227,7 @@
     white-space: nowrap;
   }
   .s-insights .card .head .sub {
-    font-family: "Pretendard Variable", "Pretendard", "Work Sans", sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 500;
     font-size: 32px;
     line-height: 1.1;
@@ -253,7 +241,6 @@
   /* ============== 5. A CLOSER LOOK (full-bleed) ============= */
   .s-closer { background: var(--pink); }
   .s-closer .eyebrow,
-  .s-closer .pagedot,
   .s-closer .footer { color: var(--ink); }
   .s-closer .footer { color: rgba(42,36,27,.7); }
   .s-closer .center {
@@ -264,15 +251,15 @@
     text-align: center;
   }
   .s-closer .marker {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
     font-size: 38px;
     color: var(--ink);
     margin-bottom: 32px;
   }
   .s-closer h2 {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
-    font-weight: 500;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
     font-size: 168px;
     line-height: 0.95;
     letter-spacing: -0.015em;
@@ -302,8 +289,8 @@
     justify-content: space-between;
   }
   .s-numbers .stat .v {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
-    font-weight: 500;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
     font-size: 200px;
     line-height: 0.9;
     letter-spacing: -0.02em;
@@ -328,7 +315,7 @@
     text-align: center;
   }
   .s-quote .qmark {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
     font-size: 220px;
     line-height: 0.7;
@@ -336,8 +323,8 @@
     margin-bottom: 12px;
   }
   .s-quote blockquote {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
-    font-weight: 500;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
     font-size: 88px;
     line-height: 1.05;
     letter-spacing: -0.01em;
@@ -348,13 +335,13 @@
   .s-quote blockquote em { font-style: normal; font-weight: 400; }
   .s-quote .attr {
     margin-top: 48px;
-    font-family: "Pretendard Variable", "Pretendard", "Work Sans", sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 500;
     font-size: 24px;
     color: var(--ink);
   }
   .s-quote .attr .role {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
     font-weight: 400;
     font-size: 24px;
@@ -382,8 +369,8 @@
     justify-content: center;
   }
   .s-next .panel.l h2 {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
-    font-weight: 500;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
     font-size: 124px;
     line-height: 0.95;
     letter-spacing: -0.015em;
@@ -413,14 +400,14 @@
   .s-next .item.lemon { background: var(--lemon); }
   .s-next .item.blush { background: var(--blush); }
   .s-next .item .n {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
     font-size: 64px;
     line-height: 1;
   }
   .s-next .item h3 {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
-    font-weight: 500;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
     font-size: 38px;
     line-height: 1.05;
     margin-bottom: 4px;
@@ -434,7 +421,6 @@
 
   /* ============== CONSULT (text-dense) ====================== */
   .s-consult .eyebrow,
-  .s-consult .pagedot,
   .s-consult .footer { color: var(--ink-soft); }
   .s-consult .action {
     position: absolute;
@@ -445,7 +431,7 @@
     display: flex; align-items: center; gap: 24px;
   }
   .s-consult .action .tag {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
     font-size: 28px;
     color: var(--ink);
@@ -454,8 +440,8 @@
     padding-right: 24px;
   }
   .s-consult .action h2 {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
-    font-weight: 500;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
     font-size: 40px;
     line-height: 1.15;
     letter-spacing: -0.005em;
@@ -475,8 +461,8 @@
     gap: 16px;
   }
   .s-consult .col h3 {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
-    font-weight: 500;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
 
     font-size: 32px;
     line-height: 1.05;
@@ -485,7 +471,7 @@
     padding-bottom: 14px;
   }
   .s-consult .col .meta {
-    font-family: "Pretendard Variable", "Pretendard", "Work Sans", sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: 24px;
     line-height: 1.4;
     color: var(--ink);
@@ -503,11 +489,12 @@
   }
   .s-consult .col ul li { margin-bottom: 8px; }
   .s-consult .col ul li strong { color: var(--ink); font-weight: 500; }
+  /* 주석과 출처는 12px(1600x900 렌더 기준, 1920 무대에서 14.4px), 굵기 400, 보조 회색. 15px 하한의 유일한 예외다 */
   .s-consult .source {
     margin-top: auto;
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
-
-    font-size: 24px;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 14.4px;
+    font-weight: 400;
     color: var(--ink-soft);
     padding-top: 12px;
     border-top: 1px dashed rgba(42,36,27,.18);
@@ -520,8 +507,8 @@
     display: flex; flex-direction: column; gap: 24px;
   }
   .s-chart .left h2 {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
-    font-weight: 500;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
     font-size: 96px;
     line-height: 0.98;
     letter-spacing: -0.01em;
@@ -551,7 +538,7 @@
     overflow: hidden;
   }
   .s-chart .right .yhead {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
     font-size: 24px;
     color: var(--ink-soft);
@@ -582,14 +569,14 @@
     position: absolute; left: -56px; top: 0; bottom: 0;
     display: flex; flex-direction: column; justify-content: space-between;
     font-size: 24px; color: var(--ink-soft);
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   }
   .s-chart .right svg { width: 100%; height: 100%; display: block; position: absolute; inset: 12px 12px 0 12px; overflow: visible; }
   .s-chart .right .xticks {
     display: flex; justify-content: space-between;
     margin-top: 12px;
     font-size: 24px; color: var(--ink-soft);
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   }
 
   /* ============== PROCESS DIAGRAM ========================= */
@@ -599,15 +586,15 @@
     display: flex; align-items: baseline; justify-content: space-between;
   }
   .s-process .head h2 {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
-    font-weight: 500;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
     font-size: 88px;
     line-height: 1;
     letter-spacing: -0.01em;
   }
   .s-process .head h2 em { font-style: normal; font-weight: 400; }
   .s-process .head .sub {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
     font-size: 28px;
     color: var(--ink-soft);
@@ -629,14 +616,14 @@
     position: relative;
   }
   .s-process .node .n {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
     font-size: 56px;
     line-height: 0.9;
   }
   .s-process .node h3 {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
-    font-weight: 500;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
     font-size: 32px;
     line-height: 1.05;
   }
@@ -666,7 +653,7 @@
     border-radius: 18px;
     padding: 14px 28px;
     display: flex; justify-content: space-between; align-items: center;
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
     font-size: 24px;
     color: var(--ink);
@@ -680,8 +667,8 @@
     gap: 40px;
   }
   .s-matrix .head h2 {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
-    font-weight: 500;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
     font-size: 76px;
     line-height: 1;
     letter-spacing: -0.01em;
@@ -689,7 +676,7 @@
   }
   .s-matrix .head h2 em { font-style: normal; font-weight: 400; }
   .s-matrix .head .sub {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
     font-size: 26px;
     color: var(--ink-soft);
@@ -719,7 +706,7 @@
   }
   .s-matrix .table .cell:nth-child(4n) { border-right: 0; }
   .s-matrix .table .cell.head-row {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
     font-size: 28px;
     color: var(--ink);
@@ -727,8 +714,8 @@
     align-items: center;
   }
   .s-matrix .table .cell.row-label {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
-    font-weight: 500;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
     font-size: 28px;
     color: var(--ink);
     align-items: center;
@@ -746,7 +733,7 @@
   .s-matrix .pill.yes  { background: var(--lemon); }
   .s-matrix .pill.part { background: var(--blush); }
   .s-matrix .pill.no   { background: var(--pink); }
-  .s-matrix .pill.note { background: rgba(255,255,255,0.6); border: 1px solid rgba(42,36,27,.18); color: var(--ink-soft); font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif; font-weight: 400; }
+  .s-matrix .pill.note { background: rgba(255,255,255,0.6); border: 1px solid rgba(42,36,27,.18); color: var(--ink-soft); font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 400; }
 
   /* ============== 9. DESIGN SYSTEM ========================== */
   .s-system .wrap {
@@ -759,9 +746,9 @@
   }
   .s-system .wrap > * { background: rgba(255,255,255,.55); border-radius: 24px; padding: 22px 26px; }
   .s-system h4 {
-    font-family: "Cormorant Garamond", "Pretendard Variable", "Pretendard", serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
-    font-weight: 500;
+    font-weight: 600;
     font-size: 26px;
     margin-bottom: 12px;
     color: var(--ink);
@@ -772,7 +759,7 @@
 
   .s-system .pal { grid-column: 1 / span 5; grid-row: 1 / span 2; }
   .s-system .pal .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-  .s-system .pal .sw { aspect-ratio: 1/1.2; border-radius: 16px; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; font-family: "Pretendard Variable", "Pretendard", "Work Sans", sans-serif; font-size: 11px; color: var(--ink); }
+  .s-system .pal .sw { aspect-ratio: 1/1.2; border-radius: 16px; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 11px; color: var(--ink); }
   .s-system .pal .sw.s1 { background: var(--paper); border: 1px solid rgba(0,0,0,0.06); }
   .s-system .pal .sw.s2 { background: var(--pink); }
   .s-system .pal .sw.s3 { background: var(--lemon); }
@@ -786,7 +773,7 @@
   }
   .s-system .type .row:last-child { border-bottom: 0; }
   .s-system .type .lbl {
-    font-family: "Pretendard Variable", "Pretendard", "Work Sans", sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
     color: var(--ink-soft); margin-left: auto; white-space: nowrap;
   }
@@ -803,6 +790,116 @@
   .s-system .corners .box.r1 { border-radius: 14px; background: var(--lemon); }
   .s-system .corners .box.r2 { border-radius: 22px; background: var(--blush); }
   .s-system .corners .box.r3 { border-radius: 50%; background: var(--sage); }
+
+  /* ============== HEADER LOCK (content slides) ============= */
+  /* 콘텐츠 장(class="has-hd")은 헤더 블록(top 130px, 높이 205px, 부제는 블록 아래쪽)과 콘텐츠 영역(365~950px)을 같은 좌표에 둔다.
+     1920x1080 기준. 1600x900으로 줄이면 헤드라인 top 108px, 부제 top 249px, 콘텐츠 영역 304~792px이다.
+     헤드라인이 한 줄이든 두 줄이든 콘텐츠 영역은 움직이지 않는다. 넘치는 본문은 줄이고 영역을 늘리지 않는다. */
+  section.slide.has-hd {
+    --hd-top: 130px;
+    --hd-h: 205px;
+    --bd-top: 365px;
+    --bd-bottom: 130px;
+  }
+  .has-hd .hd {
+    position: absolute;
+    left: 80px; right: 80px;
+    top: var(--hd-top);
+    height: var(--hd-h);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .has-hd .hd h2 {
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 72px;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    max-height: 2.08em;
+    overflow: hidden;
+    color: var(--ink);
+  }
+  .has-hd .hd h2 em { font-style: normal; font-weight: 400; }
+  .has-hd .hd .hd-sub {
+    margin-top: auto;
+    margin-bottom: 28px;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .has-hd .bd {
+    position: absolute;
+    left: 80px; right: 80px;
+    top: var(--bd-top);
+    bottom: var(--bd-bottom);
+  }
+  .has-hd .bd > .grid,
+  .has-hd .bd > .row,
+  .has-hd .bd > .body,
+  .has-hd .bd > .table { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+
+  /* 서문 */
+  .s-foreword.has-hd .bd { display: grid; grid-template-columns: 760px 820px; justify-content: space-between; align-items: center; }
+  .s-foreword.has-hd .col-l,
+  .s-foreword.has-hd .col-r { position: static; width: auto; }
+  .s-foreword.has-hd .col-l .opener { font-size: 52px; }
+  .s-foreword.has-hd .col-r p { margin-bottom: 18px; }
+
+  /* 인사이트 */
+  .s-insights.has-hd .card { padding: 48px 44px; gap: 28px; }
+
+  /* 숫자 */
+  .s-numbers.has-hd .stat { padding: 34px 40px; }
+  .s-numbers.has-hd .b .v,
+  .s-numbers.has-hd .c .v { font-size: 160px; }
+  .s-numbers.has-hd .a .v { font-size: 300px; }
+
+  /* 다음 단계 */
+  .s-next.has-hd .panel.l .lead-serif {
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 52px;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .s-next.has-hd .panel.l .lead-serif em { font-style: normal; font-weight: 400; }
+  .s-next.has-hd .panel.l p.note { font-size: 24px; line-height: 1.5; color: var(--ink-soft); margin-top: 12px; }
+  .s-next.has-hd .panel.r { justify-content: space-between; }
+
+  /* 상세 */
+  .s-consult.has-hd .col { padding: 24px 28px; gap: 12px; }
+  .s-consult.has-hd .col.act { background: var(--lemon); }
+  .s-consult.has-hd .col.act ul, .s-consult.has-hd .col.act .source { color: var(--ink); }
+  .s-consult.has-hd .col ul li { margin-bottom: 6px; }
+
+  /* 차트 */
+  .s-chart.has-hd .left { position: absolute; left: 0; top: 0; bottom: 0; width: 540px; }
+  .s-chart.has-hd .right { position: absolute; left: 600px; right: 0; top: 0; bottom: 0; }
+
+  /* 프로세스 */
+  .s-process.has-hd .flow { position: absolute; left: 0; right: 0; top: 0; bottom: 96px; }
+  .s-process.has-hd .timeline { position: absolute; left: 0; right: 0; bottom: 0; }
+
+  /* 매트릭스 */
+  .s-matrix.has-hd .bd > .table { bottom: 56px; }
+  .s-matrix.has-hd .rule-note {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 14.4px;
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+</style>
+<style id="sl-print">
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
 </style>
 </head>
 <body>
@@ -810,7 +907,7 @@
 <deck-stage width="1920" height="1080">
 
   <!-- 1. COVER -->
-  <section class="slide s-cover" data-label="01 Cover">
+  <section class="slide s-cover" data-label="01 Cover" data-hd-skip>
     <div class="eyebrow">현장 기록</div>
     <div class="swatches" aria-hidden="true">
       <span style="background:var(--pink)"></span>
@@ -818,257 +915,284 @@
       <span style="background:var(--blush)"></span>
     </div>
     <div class="stack">
-      <div class="kicker">리서치 디브리핑, vol. iii</div>
-      <h1>이번 <em>분기에</em> 배운 것임.</h1>
-      <div class="lede">1월부터 3월까지 고객이 들려준 이야기를 짧고 솔직하게 정리함. 무엇이 잘 굴러가는지, 무엇이 조용히 무너져 있는지, 다음에 무엇을 시도할지 짚음.</div>
+      <div class="kicker">하루보드 1분기 고객 리서치 보고</div>
+      <h1><em>첫 72시간</em>의 발견</h1>
+      <div class="lede">1~3월 고객 인터뷰와 지원 문의를 분석한 결과임. 신규 계정이 남을지는 첫 72시간의 응대로 대부분 갈림. 다음 분기에 시험할 과제 3가지도 함께 정리함.</div>
     </div>
     <div class="footer">
       <span>2026년 4월 29일</span>
-      <span>현장 기록 · Vol. III</span>
+      <span>하루보드 리서치팀 · 3호</span>
     </div>
   </section>
 
   <!-- 2. FOREWORD -->
-  <section class="slide s-foreword" data-label="02 Foreword">
+  <section class="slide s-foreword has-hd" data-label="02 Foreword">
     <div class="eyebrow">서문</div>
-    <div class="pagedot">ii</div>
+    <header class="hd">
+      <h2 data-hd="title">신규 고객 이탈의 원인은 기능보다 <em>첫 응대</em>에 있음</h2>
+      <p class="hd-sub" data-hd="sub">리서치 개요(심층 인터뷰 28건, 현장 관찰 9개 팀, 지원 문의 10일치)</p>
+    </header>
+    <div class="bd" data-hd="body">
     <div class="col-l">
-      <p class="opener">8주간 경청했고, 돌아온 이야기는 뜻밖이었고 무엇보다 따뜻했음.</p>
+      <p class="opener">고객 28명을 8주 동안 만나고 지원 문의 10일치를 읽었음.</p>
     </div>
     <div class="col-r">
-      <p>팀은 심층 인터뷰 28건을 진행했고, 9개 팀의 가장 바쁜 한 주를 현장에서 관찰했으며, 10일간 고객 지원 인박스에 끊김 없이 머물렀음.</p>
-      <p>떠오른 테마는 애초에 찾으려던 것이 아니었음. 브리프는 온보딩을 물었지만, 돌아온 답은 신뢰였음. 그래서 그 실마리를 따라갔음.</p>
-      <p>이 자료는 요약본임. 인사이트는 저마다 하나의 선택지임. 이번 분기 팀에 가장 중요한 것만 고르고, 나머지는 그대로 두시기 바람.</p>
-      <div class="signoff">· 리서치 데스크</div>
+      <p>심층 인터뷰 28건을 진행하고 9개 팀의 가장 바쁜 한 주를 현장에서 관찰함. 지원 문의함에 들어온 10일치 문의도 모두 읽었음.</p>
+      <p>처음 질문은 온보딩 화면이었음. 고객이 더 많이 말한 것은 가입 직후 받은 메일과 답장이었음. 그래서 조사 범위를 첫 응대까지 넓혔음.</p>
+      <p>이 자료는 요약본임. 인사이트 3개 가운데 이번 분기에 실행할 과제는 5월 6일 제품 회의에서 정하기를 제안함.</p>
+      <div class="signoff">· 하루보드 리서치팀</div>
+    </div>
     </div>
     <div class="footer">
       <span>2026년 4월 29일</span>
-      <span>현장 기록 · Vol. III</span>
+      <span>하루보드 리서치팀 · 3호</span>
     </div>
   </section>
 
   <!-- 3. THE METHOD -->
-  <section class="slide s-method" data-label="03 The Method">
+  <section class="slide s-method has-hd" data-label="03 The Method">
     <div class="eyebrow">방법론</div>
-    <div class="pagedot">iii</div>
+    <header class="hd">
+      <h2 data-hd="title">인터뷰, 관찰, 문의 분석, 정리 4단계로 <em>주제 8개</em>를 추림</h2>
+      <p class="hd-sub" data-hd="sub">리서치 방법 4단계와 단계별 규모(2026년 1~3월)</p>
+    </header>
+    <div class="bd" data-hd="body">
     <div class="grid">
       <div class="step pink">
         <div class="n">i.</div>
         <div>
-          <h3>경청</h3>
-          <p>4개 세그먼트, 3개 지역 고객과 심층 대화 28건을 진행함.</p>
+          <h3>인터뷰</h3>
+          <p>4개 고객군, 3개 지역 고객과 심층 인터뷰 28건을 진행함.</p>
         </div>
       </div>
       <div class="step lemon">
         <div class="n">ii.</div>
         <div>
           <h3>관찰</h3>
-          <p>피크 워크플로우 기간 9건의 현장 쉐도잉. 영상 대신 메모로 남겼음.</p>
+          <p>업무가 가장 몰리는 주간에 9개 팀을 관찰함. 영상 대신 메모로 기록함.</p>
         </div>
       </div>
       <div class="step blush">
         <div class="n">iii.</div>
         <div>
-          <h3>읽기</h3>
-          <p>10일간 고객 지원 인박스에 머물며 모든 메시지를 의도와 감정 톤으로 태깅함.</p>
+          <h3>문의 분석</h3>
+          <p>지원 문의 10일치를 모두 읽고 요청 의도와 감정으로 분류함.</p>
         </div>
       </div>
       <div class="step sage">
         <div class="n">iv.</div>
         <div>
-          <h3>정제</h3>
-          <p>디자인팀, 정책팀과 주제별 클러스터링을 3회 거쳐 8개 테마를 추렸음.</p>
+          <h3>정리</h3>
+          <p>디자인팀, 정책팀과 세 차례 묶고 나눠 주제 8개로 좁혔음.</p>
         </div>
       </div>
     </div>
+    </div>
     <div class="footer">
       <span>2026년 4월 29일</span>
-      <span>현장 기록 · Vol. III</span>
+      <span>하루보드 리서치팀 · 3호</span>
     </div>
   </section>
 
   <!-- 4. INSIGHTS (reference) -->
-  <section class="slide s-insights" data-label="04 Insights">
+  <section class="slide s-insights has-hd" data-label="04 Insights">
     <div class="eyebrow">인사이트</div>
-    <div class="pagedot">iv</div>
+    <header class="hd">
+      <h2 data-hd="title">인사이트 3가지 중 이탈을 가장 크게 줄일 것은 <em>첫 응대</em>임</h2>
+      <p class="hd-sub" data-hd="sub">인사이트 3개와 인사이트별 근거</p>
+    </header>
+    <div class="bd" data-hd="body">
     <div class="row">
       <div class="card pink">
         <div class="head">
           <h3 class="serif">인사이트 #1</h3>
-          <div class="sub">신뢰가 곧 온보딩</div>
+          <div class="sub">첫 응대가 곧 온보딩</div>
         </div>
-        <p>고객은 제품이 어려워서 첫날 이탈하지 않음. 처음 받는 이메일 세 통이 낯선 사람처럼 읽히기 때문임.</p>
+        <p>고객은 제품이 어려워서 첫날 떠나지 않음. 가입 직후 받는 메일 세 통이 형식적인 안내문처럼 읽혀서 떠남.</p>
       </div>
       <div class="card lemon">
         <div class="head">
           <h3 class="serif">인사이트 #2</h3>
-          <div class="sub">파워 유저는 업그레이드가 두려움</div>
+          <div class="sub">장기 고객은 잦은 변경을 꺼림</div>
         </div>
-        <p>새 기능을 가장 반길 거라 기대한 사람들이 오히려 조용히 반감을 품고 있었음. 이들이 원하는 건 더 큰 변화가 아니라 더 적은 변화임.</p>
+        <p>새 기능을 가장 반길 것으로 본 장기 고객의 불만이 오히려 컸음. 이들은 화면이 덜 자주 바뀌기를 원함.</p>
       </div>
       <div class="card blush">
         <div class="head">
           <h3 class="serif">인사이트 #3</h3>
-          <div class="sub">고객 지원이 곧 제품</div>
+          <div class="sub">지원 문의가 곧 제품 과제</div>
         </div>
-        <p>인박스로 들어오는 "기능 요청" 절반은 고객이 못 찾은 기존 기능임. 로드맵 문제로 보이지만, 실은 발견성 문제임.</p>
+        <p>"기능 요청" 문의의 절반은 이미 있는 기능을 못 찾은 경우였음. 새 기능보다 찾기 쉬운 화면이 먼저임.</p>
       </div>
+    </div>
     </div>
     <div class="footer">
       <span>2026년 4월 29일</span>
-      <span>현장 기록 · Vol. III</span>
+      <span>하루보드 리서치팀 · 3호</span>
     </div>
   </section>
 
   <!-- 5. A CLOSER LOOK (full bleed) -->
-  <section class="slide s-closer" data-label="05 A Closer Look">
-    <div class="eyebrow">심층 분석 · 1/3</div>
-    <div class="pagedot">v</div>
+  <section class="slide s-closer" data-label="05 A Closer Look" data-hd-skip>
+    <div class="eyebrow">심층 분석</div>
     <div class="center">
       <div class="marker">인사이트 #1에 대하여</div>
-      <h2>신뢰가 곧 <em>온보딩임.</em></h2>
-      <p>제품이 첫날부터 완벽해도, 환영 이메일이 계약서처럼 읽히면 신규 계정 절반은 다시 로그인하지 않음. 해법은 기술이 아니라 작지만 정성 어린 글쓰기에 있음.</p>
+      <h2>첫 응대가 곧 <em>온보딩임.</em></h2>
+      <p>템플릿 환영 메일만 받은 계정은 90일 뒤 30%만 남았음. 고칠 것은 기능이 아니라 첫 메일 세 통의 문장과 답장 속도임.</p>
     </div>
     <div class="footer">
       <span>2026년 4월 29일</span>
-      <span>현장 기록 · Vol. III</span>
+      <span>하루보드 리서치팀 · 3호</span>
     </div>
   </section>
 
   <!-- 6. BY THE NUMBERS -->
-  <section class="slide s-numbers" data-label="06 By the Numbers">
+  <section class="slide s-numbers has-hd" data-label="06 By the Numbers">
     <div class="eyebrow">숫자로 보기</div>
-    <div class="pagedot">vi</div>
+    <header class="hd">
+      <h2 data-hd="title">세 번째 안내 메일 오픈율은 41%에서 <em>68%</em>로 오름</h2>
+      <p class="hd-sub" data-hd="sub">리서치 핵심 수치 3개(오픈율 %, 인터뷰 건수, 관찰 팀 수)</p>
+    </header>
+    <div class="bd" data-hd="body">
     <div class="grid">
       <div class="stat a">
-        <div class="lab serif-it" style="font-size:30px">신규 계정 중 세 번째 이메일을 여는 비율,<br/>전 분기 41%에서 상승함.</div>
+        <div class="lab serif-it" style="font-size:30px">신규 계정 중 세 번째 메일을 연 비율,<br/>전 분기 41%에서 오름.</div>
         <div class="v">68<em>%</em></div>
       </div>
       <div class="stat b">
         <div class="v">28</div>
-        <div class="lab">4개 세그먼트에 걸친 심층 고객 인터뷰임.</div>
+        <div class="lab">4개 고객군에서 진행한 심층 인터뷰임.</div>
       </div>
       <div class="stat c">
         <div class="v">9</div>
-        <div class="lab">연중 가장 바쁜 주간에 쉐도잉한 팀임.</div>
+        <div class="lab">업무가 가장 몰리는 주간에 관찰한 팀임.</div>
       </div>
+    </div>
     </div>
     <div class="footer">
       <span>2026년 4월 29일</span>
-      <span>현장 기록 · Vol. III</span>
+      <span>하루보드 리서치팀 · 3호</span>
     </div>
   </section>
 
   <!-- 7. IN THEIR WORDS -->
-  <section class="slide s-quote" data-label="07 In Their Words">
+  <section class="slide s-quote" data-label="07 In Their Words" data-hd-skip>
     <div class="eyebrow">고객의 목소리</div>
-    <div class="pagedot">vii</div>
     <div class="center">
       <div class="qmark">"</div>
-      <blockquote>저는 <em>더 나은</em> 제품이 필요한 게 아니었음. 저를 기억하는 것처럼 움직이는 제품이 필요했음.</blockquote>
+      <blockquote><em>기능이 더 많은</em> 서비스보다 저희 팀을 기억해 주는 서비스가 필요했어요.</blockquote>
       <div class="attr">
-        Renée, 3년차 고객
-        <span class="role">7인 스튜디오, 리스본</span>
+        박소연, 3년 차 고객
+        <span class="role">7인 디자인 스튜디오, 부산</span>
       </div>
     </div>
     <div class="footer">
       <span>2026년 4월 29일</span>
-      <span>현장 기록 · Vol. III</span>
+      <span>하루보드 리서치팀 · 3호</span>
     </div>
   </section>
 
   <!-- 8. WHAT WE'LL DO NEXT -->
-  <section class="slide s-next" data-label="08 What's Next">
+  <section class="slide s-next has-hd" data-label="08 What's Next">
     <div class="eyebrow">다음 단계</div>
-    <div class="pagedot">viii</div>
+    <header class="hd">
+      <h2 data-hd="title">6월 14일까지 <em>실행 과제 3가지</em>를 출시함</h2>
+      <p class="hd-sub" data-hd="sub">실행 과제 3개의 담당과 기한(5월 17일~6월 14일)</p>
+    </header>
+    <div class="bd" data-hd="body">
     <div class="grid">
       <div class="panel l">
-        <h2>다음 리뷰 전까지<br/>세 가지 작은 <em>실행임.</em></h2>
-        <p>모두 한 스프린트 안에 출시할 만큼 작고, 6주 뒤 성과를 측정할 수 있도록 짰음.</p>
+        <p class="lead-serif">출시는 한 스프린트 안,<br/>측정은 <em>6주 뒤</em>임.</p>
+        <p class="note">세 과제 모두 2주 스프린트 하나로 끝낼 수 있게 범위를 줄였음. 효과는 출시 6주 뒤에 잼.</p>
       </div>
       <div class="panel r">
         <div class="item pink">
           <div class="n">i.</div>
           <div>
-            <h3>처음 세 통의 이메일 재작성</h3>
-            <p>템플릿에서 직접 작성으로 바꿈. 담당: 라이프사이클. 기한: 5월 17일.</p>
+            <h3>첫 안내 메일 3통 재작성</h3>
+            <p>템플릿 문안을 담당자가 직접 쓴 문장으로 바꿈. 담당: 라이프사이클팀. 기한: 5월 17일.</p>
           </div>
         </div>
         <div class="item lemon">
           <div class="n">ii.</div>
           <div>
-            <h3>조용한 업그레이드를 기본값으로</h3>
-            <p>파워 유저는 옵트인, 나머지는 소프트 롤아웃임. 담당: 프로덕트. 기한: 6월 1일.</p>
+            <h3>화면 변경 사전 고지를 기본값으로</h3>
+            <p>장기 고객은 새 화면을 직접 켜고, 나머지는 단계적으로 적용함. 담당: 제품팀. 기한: 6월 1일.</p>
           </div>
         </div>
         <div class="item blush">
           <div class="n">iii.</div>
           <div>
-            <h3>인박스를 검색창으로 전환</h3>
-            <p>요청이 기존 기능과 맞물릴 때 인프로덕트 도움말을 띄움. 담당: 고객지원 x 프로덕트. 기한: 6월 14일.</p>
+            <h3>문의 화면에 기능 안내 연결</h3>
+            <p>문의 내용이 기존 기능과 맞으면 해당 도움말을 바로 띄움. 담당: 고객지원팀, 제품팀. 기한: 6월 14일.</p>
           </div>
         </div>
       </div>
     </div>
+    </div>
     <div class="footer">
       <span>2026년 4월 29일</span>
-      <span>현장 기록 · Vol. III</span>
+      <span>하루보드 리서치팀 · 3호</span>
     </div>
   </section>
 
   <!-- 9. CONSULT -->
-  <section class="slide s-consult" data-label="09 Findings · Detail">
+  <section class="slide s-consult has-hd" data-label="09 Findings · Detail">
     <div class="eyebrow">발견 사항 · 상세</div>
-    <div class="pagedot">ix</div>
-    <div class="action">
-      <div class="tag">핵심 조치</div>
-      <h2>신뢰 격차는 첫 7일이 아니라 첫 72시간에 갈림. 그 비용은 라이프사이클 전체에 걸쳐 복리로 쌓임.</h2>
-    </div>
+    <header class="hd">
+      <h2 data-hd="title">신규 계정이 남을지 갈리는 시점은 <em>첫 72시간</em>임</h2>
+      <p class="hd-sub" data-hd="sub">첫 72시간 행동 신호의 발견, 영향, 조치(신규 계정 14,200개, 2026년 1~3월)</p>
+    </header>
+    <div class="bd" data-hd="body">
     <div class="body">
       <div class="col">
         <h3>발견한 것</h3>
-        <p><strong style="color:var(--ink); font-weight:500">세 가지 행동 신호</strong>가 첫 72시간 안에 드러남. 추적한 어떤 기능 사용 지표보다 18개월 리텐션을 더 정확히 예측함.</p>
+        <p><strong style="color:var(--ink); font-weight:500">세 가지 행동 신호</strong>가 첫 72시간 안에 나타남. 이 신호로 본 18개월 리텐션 예측이 기능 사용량 기준보다 정확했음.</p>
         <ul>
-          <li><strong>이메일 오픈 #2</strong>, 두 번째 라이프사이클 이메일을 여는 것만으로 D90 리텐션이 19포인트 오름.</li>
-          <li><strong>개인화된 인사</strong>, 템플릿이 아닌 직접 작성 환영 메시지를 받은 계정은 코호트 대비 2.4배 남았음.</li>
-          <li><strong>답장 수신</strong>, 가입 후 24시간 내 사람 답장 단 한 번이 가장 큰 레버였음.</li>
+          <li><strong>두 번째 메일 열람</strong>, 두 번째 안내 메일을 연 계정은 D90 활성 비율이 12%포인트 높음.</li>
+          <li><strong>직접 쓴 환영 메일</strong>, 템플릿 대신 직접 쓴 환영 메일을 받은 계정은 D90 활성 비율이 19%포인트 높음.</li>
+          <li><strong>24시간 내 답장</strong>, 사람이 쓴 답장까지 받은 계정은 D90 활성 비율이 템플릿 계정의 2배임.</li>
         </ul>
-        <div class="source">출처: 14,200개 코호트 계정, 2026년 1~3월.</div>
+        <div class="source">출처: 신규 계정 14,200개, 2026년 1~3월.</div>
       </div>
       <div class="col">
         <h3>왜 중요한가</h3>
-        <div class="meta">현재 코호트만으로 예상 유지 ARR $4.1M임.</div>
-        <p>처음 3일은 고객이 관심을 기울이면서 동시에 답장할 마음이 있는 유일한 구간임. 이 시기 상호작용 1건은 3주차 상호작용 약 4건에 해당함.</p>
-        <p>잘못 처리한 비용은 환불이 아님. 인박스로 다시는 돌아오지 않는 계정이 길고 조용하게 빠져나감.</p>
-        <div class="source">FY24 코호트 행동 기반 모델링.</div>
+        <div class="meta">현재 코호트에서 지킬 수 있는 ARR은 약 55억 원임.</div>
+        <p>가입 후 3일은 고객의 관심도 크고 답장할 의향도 있는 유일한 기간임. 이때의 응대 1건은 3주 차 응대 약 4건과 효과가 같음.</p>
+        <p>놓쳤을 때의 비용은 환불이 아님. 문의 한 번 없이 조용히 떠나는 계정이 늘어남.</p>
+        <div class="source">2025 회계연도 코호트 행동 데이터로 추정.</div>
       </div>
-      <div class="col">
+      <div class="col act">
         <h3>해야 할 일</h3>
         <ul>
-          <li><strong>이메일 1~3 재작성</strong>, 사람 목소리로 바꿈. 50/50 홀드아웃 뒤 출시함. 담당: 라이프사이클. 기한: 5월 17일.</li>
-          <li><strong>모든 가입을 지정된 담당자에게 라우팅</strong>, 24시간 내 개인 답장 1건, 일 200계정 상한임. 담당: 고객 성공. 기한: 5월 24일.</li>
-          <li><strong>72시간 윈도우 계기화</strong>, 주간 리뷰의 1급 지표로 올림. 담당: 애널리틱스. 기한: 6월 1일.</li>
+          <li><strong>안내 메일 1~3 재작성</strong>, 담당자 문장으로 바꿈. 대조군 50% 시험 뒤 출시함. 담당: 라이프사이클팀. 기한: 5월 17일.</li>
+          <li><strong>신규 가입마다 담당자 배정</strong>, 24시간 안에 개인 답장 1건, 하루 200계정 한도임. 담당: 고객성공팀. 기한: 5월 24일.</li>
+          <li><strong>72시간 지표 신설</strong>, 주간 리뷰의 핵심 지표로 올림. 담당: 데이터분석팀. 기한: 6월 1일.</li>
         </ul>
-        <div class="source">파일럿 범위: ICP 점수 상위 10% 가입자임.</div>
+        <div class="source">시범 대상: 목표 고객 적합도 점수 상위 10% 가입자.</div>
       </div>
+    </div>
     </div>
     <div class="footer">
       <span>2026년 4월 29일</span>
-      <span>현장 기록 · Vol. III</span>
+      <span>하루보드 리서치팀 · 3호</span>
     </div>
   </section>
 
   <!-- 10. CHART -->
-  <section class="slide s-chart" data-label="10 Retention Curve">
+  <section class="slide s-chart has-hd" data-label="10 Retention Curve">
     <div class="eyebrow">코호트별 리텐션</div>
-    <div class="pagedot">x</div>
+    <header class="hd">
+      <h2 data-hd="title">사람 답장까지 받은 계정의 D90 활성 비율은 템플릿의 <em>2배</em>임</h2>
+      <p class="hd-sub" data-hd="sub">환영 방식별 일별 코호트 활성 비율(%, D0~D90)</p>
+    </header>
+    <div class="bd" data-hd="body">
     <div class="left">
-      <h2>곡선은 3일차 부근에서<br/><em>꺾임.</em></h2>
-      <p>직접 작성한 환영 메시지와 24시간 내 사람 답장을 받은 코호트는 템플릿 코호트 대비 약 2배의 리텐션을 유지함. 이 격차는 첫 90일간 안정적으로 이어짐.</p>
+      <p>템플릿 계정은 3일 차 전후에 가장 많이 빠지고 D90에 30%가 남음. 직접 쓴 환영 메일을 받으면 49%, 사람 답장까지 받으면 60%가 남음.</p>
       <div class="legend">
-        <div class="li"><span style="background:var(--pink)"></span> 템플릿 환영 (대조군)</div>
-        <div class="li"><span style="background:var(--lemon)"></span> 직접 작성 환영</div>
-        <div class="li"><span style="background:var(--ink); height:14px"></span> 직접 작성 + 사람 답장</div>
+        <div class="li"><span style="background:var(--pink)"></span> 템플릿 환영 메일(대조군)</div>
+        <div class="li"><span style="background:var(--lemon)"></span> 직접 쓴 환영 메일</div>
+        <div class="li"><span style="background:var(--ink); height:14px"></span> 직접 쓴 메일과 사람 답장</div>
       </div>
     </div>
     <div class="right">
@@ -1083,108 +1207,112 @@
         <div class="gline" style="top:75%"></div>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <polyline fill="none" stroke="#E1A4C2" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"
-            points="0,4 16,28 32,46 48,60 64,72 80,80 100,86" />
+            points="0,4 16,30 32,44 48,54 64,62 80,66 100,70" />
           <polyline fill="none" stroke="#D6DD63" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"
-            points="0,4 16,16 32,26 48,36 64,44 80,50 100,54" />
+            points="0,4 16,20 32,30 48,38 64,44 80,48 100,51" />
           <polyline fill="none" stroke="#2A241B" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"
-            points="0,4 16,10 32,16 48,22 64,28 80,32 100,36" />
+            points="0,4 16,14 32,22 48,28 64,33 80,37 100,40" />
         </svg>
       </div>
       <div class="xticks">
         <span>D0</span><span>D7</span><span>D14</span><span>D30</span><span>D45</span><span>D60</span><span>D90</span>
       </div>
     </div>
+    </div>
     <div class="footer">
       <span>2026년 4월 29일</span>
-      <span>현장 기록 · Vol. III</span>
+      <span>하루보드 리서치팀 · 3호</span>
     </div>
   </section>
 
   <!-- 11. PROCESS -->
-  <section class="slide s-process" data-label="11 Process">
+  <section class="slide s-process has-hd" data-label="11 Process">
     <div class="eyebrow">작업 방식</div>
-    <div class="pagedot">xi</div>
-    <div class="head">
-      <h2><em>인사이트</em>에서<br/>출시된 변화까지임.</h2>
-      <div class="sub">파일럿이 기본 경험으로 승격되기까지 따르는 5단계 경로임.</div>
-    </div>
+    <header class="hd">
+      <h2 data-hd="title">시범 운영부터 전면 적용까지 5단계, <em>8주</em>가 걸림</h2>
+      <p class="hd-sub" data-hd="sub">시범 과제의 단계별 일정(1~8주 차)</p>
+    </header>
+    <div class="bd" data-hd="body">
     <div class="flow">
       <div class="node n1">
         <div class="n">i.</div>
-        <h3>프레임</h3>
-        <p>인사이트를 반증 가능한 단일 행동 가설로 옮김.</p>
+        <h3>가설 설정</h3>
+        <p>인사이트를 검증할 수 있는 행동 가설 하나로 바꿈.</p>
         <svg class="arrow" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16 H26 M20 9 L26 16 L20 23"/></svg>
       </div>
       <div class="node n2">
         <div class="n">ii.</div>
         <h3>설계</h3>
-        <p>가설을 한 스프린트 안에 검증할 최소 엔드투엔드 변경을 짬.</p>
+        <p>한 스프린트 안에 검증할 수 있는 가장 작은 변경을 정함.</p>
         <svg class="arrow" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16 H26 M20 9 L26 16 L20 23"/></svg>
       </div>
       <div class="node n3">
         <div class="n">iii.</div>
-        <h3>파일럿</h3>
-        <p>단일 세그먼트에 50/50 홀드아웃으로 출시함. 두 사이클 동안 유지함.</p>
+        <h3>시범 운영</h3>
+        <p>한 고객군에 대조군 50%를 두고 2주 주기로 두 번 운영함.</p>
         <svg class="arrow" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16 H26 M20 9 L26 16 L20 23"/></svg>
       </div>
       <div class="node n4">
         <div class="n">iv.</div>
-        <h3>판독</h3>
-        <p>사전 등록된 지표 대비 코호트를 검토함. 중단, 확장, 연장을 결정함.</p>
+        <h3>결과 판정</h3>
+        <p>미리 정한 지표로 결과를 보고 중단, 확대, 연장 중 하나를 정함.</p>
         <svg class="arrow" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16 H26 M20 9 L26 16 L20 23"/></svg>
       </div>
       <div class="node n5">
         <div class="n">v.</div>
-        <h3>기본화</h3>
-        <p>변경 사항을 기본 화면으로 승격함. 동일 릴리스에서 레거시 경로를 걷어냄.</p>
+        <h3>전면 적용</h3>
+        <p>변경을 기본 화면에 적용하고 같은 배포에서 기존 화면을 없앰.</p>
       </div>
     </div>
     <div class="timeline">
-      <span>1주차</span><span>2~3주차</span><span>3~6주차</span><span>7주차</span><span>8주차</span>
+      <span>1주차</span><span>2~3주차</span><span>4~6주차</span><span>7주차</span><span>8주차</span>
+    </div>
     </div>
     <div class="footer">
       <span>2026년 4월 29일</span>
-      <span>현장 기록 · Vol. III</span>
+      <span>하루보드 리서치팀 · 3호</span>
     </div>
   </section>
 
   <!-- 12. COMPARISON MATRIX -->
-  <section class="slide s-matrix" data-label="12 Comparison">
-    <div class="eyebrow">세 파일럿 비교</div>
-    <div class="pagedot">xii</div>
-    <div class="head">
-      <h2>각 <em>파일럿</em>이<br/>가치를 증명하는 지점임.</h2>
-      <div class="sub">이번 사이클에서 가장 중요한 4개 레버로 평가함. 최소 2개에서 이긴 시도만 다음으로 끌고 감.</div>
-    </div>
+  <section class="slide s-matrix has-hd" data-label="12 Comparison">
+    <div class="eyebrow">시범 과제 비교</div>
+    <header class="hd">
+      <h2 data-hd="title">평가 기준 4개 모두에서 앞선 과제는 <em>환영 메일 재작성</em>임</h2>
+      <p class="hd-sub" data-hd="sub">시범 과제 3개의 기준별 평가(D90 리텐션 상승은 모델 추정)</p>
+    </header>
+    <div class="bd" data-hd="body">
     <div class="table">
-      <div class="cell head-row">레버</div>
-      <div class="cell head-row">환영 메시지 재작성</div>
-      <div class="cell head-row">조용한 업그레이드</div>
-      <div class="cell head-row">인박스 검색화</div>
+      <div class="cell head-row">평가 기준</div>
+      <div class="cell head-row">환영 메일 재작성</div>
+      <div class="cell head-row">화면 변경 사전 고지</div>
+      <div class="cell head-row">문의 화면 기능 안내</div>
 
-      <div class="cell row-label">영향 도달 시간</div>
-      <div class="cell"><span class="pill yes">≤ 4주</span></div>
+      <div class="cell row-label">효과가 나타나는 시점</div>
+      <div class="cell"><span class="pill yes">4주 이내</span></div>
       <div class="cell"><span class="pill part">6~8주</span></div>
-      <div class="cell"><span class="pill yes">≤ 4주</span></div>
+      <div class="cell"><span class="pill yes">4주 이내</span></div>
 
-      <div class="cell row-label">구축 비용</div>
+      <div class="cell row-label">개발 비용</div>
       <div class="cell"><span class="pill yes">낮음</span></div>
       <div class="cell"><span class="pill part">중간</span></div>
       <div class="cell"><span class="pill yes">낮음</span></div>
 
-      <div class="cell row-label">리텐션 상승 (모델)</div>
-      <div class="cell"><span class="pill yes">+19 pts D90</span></div>
-      <div class="cell"><span class="pill part">+7 pts D90</span></div>
-      <div class="cell"><span class="pill part">+5 pts D90</span></div>
+      <div class="cell row-label">D90 리텐션 상승(추정)</div>
+      <div class="cell"><span class="pill yes">+19%p</span></div>
+      <div class="cell"><span class="pill part">+7%p</span></div>
+      <div class="cell"><span class="pill part">+5%p</span></div>
 
-      <div class="cell row-label last">파워 유저 리스크</div>
+      <div class="cell row-label last">장기 고객 반발 위험</div>
       <div class="cell last"><span class="pill yes">없음</span></div>
-      <div class="cell last"><span class="pill no">상당함</span></div>
-      <div class="cell last"><span class="pill note">경미, 되돌릴 수 있음</span></div>
+      <div class="cell last"><span class="pill no">큼</span></div>
+      <div class="cell last"><span class="pill note">작음, 되돌릴 수 있음</span></div>
+    </div>
+    <div class="rule-note">기준 4개 중 2개 이상에서 앞선 과제만 다음 주기로 넘김.</div>
     </div>
     <div class="footer">
       <span>2026년 4월 29일</span>
-      <span>현장 기록 · Vol. III</span>
+      <span>하루보드 리서치팀 · 3호</span>
     </div>
   </section>
 

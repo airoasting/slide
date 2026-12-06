@@ -3,10 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>포스트잇 보드 - AI ROASTING</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zilla+Slab:wght@300;400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>아이디어 워크숍 보드 - AI ROASTING</title>
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
     <style>
         :root {
@@ -39,7 +36,7 @@
         }
 
         body {
-            font-family: 'Pretendard Variable', 'Pretendard', 'Zilla Slab', serif;
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             background: var(--paper);
             color: var(--ink);
             word-break: keep-all;
@@ -78,7 +75,7 @@
         }
 
         /* Slides stack on top of each other; only .active is shown.
-           Same visual layout as before — just hidden until activated. */
+           Same visual layout as before, just hidden until activated. */
         .slide {
             width: 100cqw;
             height: 100cqh;
@@ -234,8 +231,8 @@
 
         /* Typography */
         h1, h2, h3 {
-            font-family: 'Shrikhand', 'Pretendard Variable', 'Pretendard', cursive;
-            font-weight: 400;
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            font-weight: 800;
             line-height: 1.1;
             letter-spacing: 0.02em;
         }
@@ -256,24 +253,24 @@
         }
 
         p {
-            font-family: 'Pretendard Variable', 'Pretendard', 'Zilla Slab', serif;
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             font-size: clamp(1rem, 1.5cqw, 1.25rem);
             line-height: 1.7;
             color: var(--ink-light);
         }
 
         .handwritten {
-            font-family: 'Caveat', 'Pretendard Variable', 'Pretendard', cursive;
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             font-size: clamp(1.2rem, 2cqw, 1.6rem);
-            line-height: 1.4;
+            line-height: 1.4; font-weight: 600;
         }
 
         .label {
-            font-family: 'Caveat', 'Pretendard Variable', 'Pretendard', cursive;
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             font-size: 0.9rem;
             text-transform: uppercase;
             letter-spacing: 0.15em;
-            color: var(--ink-light);
+            color: var(--ink-light); font-weight: 600;
         }
 
         /* Slide content containers */
@@ -307,9 +304,9 @@
             right: -60px;
             padding: 1.5rem 2rem;
             transform: rotate(12deg);
-            font-family: 'Caveat', 'Pretendard Variable', 'Pretendard', cursive;
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             font-size: 1.5rem;
-            z-index: 2;
+            z-index: 2; font-weight: 600;
         }
 
         .title-accent-2 {
@@ -332,14 +329,14 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: 'Caveat', 'Pretendard Variable', 'Pretendard', cursive;
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             font-size: 2rem;
-            z-index: 0;
+            z-index: 0; font-weight: 600;
         }
 
         .subtitle-text {
             margin-top: 3rem;
-            font-family: 'Pretendard Variable', 'Pretendard', 'Zilla Slab', serif;
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             font-size: 1.3rem;
            
             color: var(--ink-light);
@@ -406,7 +403,7 @@
         }
 
         .col-postit li {
-            font-family: 'Pretendard Variable', 'Pretendard', 'Zilla Slab', serif;
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             font-size: 1.1rem;
             padding: 0.5rem 0;
             padding-left: 1.5rem;
@@ -451,7 +448,7 @@
             align-items: center;
             gap: 0.8rem;
             margin-bottom: 1rem;
-            font-family: 'Pretendard Variable', 'Pretendard', 'Zilla Slab', serif;
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             font-size: 1.1rem;
         }
 
@@ -540,8 +537,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: 'Shrikhand', 'Pretendard Variable', 'Pretendard', cursive;
-            font-size: 1.5rem;
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            font-size: 1.5rem; font-weight: 800;
         }
 
         .feature-postit h3 {
@@ -600,9 +597,9 @@
         }
 
         .phase-label {
-            font-family: 'Caveat', 'Pretendard Variable', 'Pretendard', cursive;
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             font-size: 1.2rem;
-            margin-top: 0.5rem;
+            margin-top: 0.5rem; font-weight: 600;
         }
 
         /* ===== SLIDE 7: Image + Text ===== */
@@ -642,11 +639,11 @@
         }
 
         .photo-placeholder {
-            font-family: 'Shrikhand', 'Pretendard Variable', 'Pretendard', cursive;
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             font-size: 1.5rem;
             color: var(--ink-light);
             opacity: 0.4;
-            z-index: 1;
+            z-index: 1; font-weight: 800;
         }
 
         .text-cluster {
@@ -665,9 +662,9 @@
             right: -20px;
             padding: 1rem 1.5rem;
             transform: rotate(5deg);
-            font-family: 'Caveat', 'Pretendard Variable', 'Pretendard', cursive;
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             font-size: 1.3rem;
-            z-index: 2;
+            z-index: 2; font-weight: 600;
         }
 
         /* ===== SLIDE 8: Data Diagram ===== */
@@ -707,13 +704,13 @@
         }
 
         .stat-value {
-            font-family: 'Shrikhand', 'Pretendard Variable', 'Pretendard', cursive;
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             font-size: 1.8rem;
-            color: var(--ink);
+            color: var(--ink); font-weight: 800;
         }
 
         .stat-label {
-            font-family: 'Pretendard Variable', 'Pretendard', 'Zilla Slab', serif;
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             font-size: 1.1rem;
             color: var(--ink-light);
         }
@@ -755,10 +752,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: 'Shrikhand', 'Pretendard Variable', 'Pretendard', cursive;
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             font-size: 1.2rem;
             z-index: 10;
-            box-shadow: 0 2px 8px var(--shadow-deep);
+            box-shadow: 0 2px 8px var(--shadow-deep); font-weight: 800;
         }
 
         .compare-postit h3 {
@@ -774,7 +771,7 @@
         }
 
         .compare-list li {
-            font-family: 'Pretendard Variable', 'Pretendard', 'Zilla Slab', serif;
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             font-size: 1.1rem;
             padding: 0.8rem 0;
             line-height: 1.5;
@@ -807,9 +804,9 @@
             left: -80px;
             padding: 1.5rem;
             transform: rotate(-12deg);
-            font-family: 'Caveat', 'Pretendard Variable', 'Pretendard', cursive;
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             font-size: 1.4rem;
-            z-index: 2;
+            z-index: 2; font-weight: 600;
         }
 
         .closing-accent-2 {
@@ -900,6 +897,43 @@
             }
         }
 
+        /* ===== 헤더 블록과 콘텐츠 영역 (콘텐츠 장 공통) =====
+           1600x900 기준. 헤더 블록 0~216px(13.5cqw), 콘텐츠 영역 216~836px, 꼬리말 836~900px(4cqw).
+           헤드라인은 위 48px(3cqw), 왼쪽 64px(4cqw)에 붙고, 서브타이틀은 헤더 아래쪽 top 169px, 콘텐츠 시작선 20px 위에 붙는다.
+           헤드라인이 1줄이어도 콘텐츠 시작선은 216px에서 움직이지 않는다. */
+        .presentation { --hd-h: 13.5cqw; --ft-h: 4cqw; --hd-pt: 3cqw; --px: 4cqw; }
+        .slide.hd-slide.active { display: grid; grid-template-rows: var(--hd-h) minmax(0, 1fr) var(--ft-h); grid-template-columns: 100%; padding: 0; align-items: stretch; justify-items: stretch; justify-content: stretch; align-content: stretch; }
+        .hd { position: relative; z-index: 2; padding: var(--hd-pt) var(--px) 3cqw; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; overflow: hidden; }
+        .hd-title { font-size: 2.8cqw; line-height: 1.15; letter-spacing: 0.01em; color: var(--ink); max-width: 80cqw; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .hd-sub { margin-top: 0.75cqw; font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 1.5cqw; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; color: var(--ink); }
+        .slide.hd-slide > .slide-content { max-width: none; width: 100%; height: auto; min-height: 0; padding: 1.75cqw var(--px); display: flex; flex-direction: column; justify-content: center; }
+        .slide.hd-slide > .slide-content > * { width: 100%; }
+        .ft { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--px); border-top: 2px dashed rgba(45, 42, 38, 0.25); font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.75cqw; font-weight: 400; color: var(--ink-light); } /* 주석과 출처는 12px(1600 기준) */
+        /* 콘텐츠 영역 620px 안에 들어가도록 다듬은 값 */
+        .label { font-size: 15px; }
+        .hd-slide .statement-postit { padding: 2.5rem 3.5rem; }
+        .hd-slide .statement-postit h2 { font-size: 2.4cqw; margin-bottom: 0.5rem; }
+        .hd-slide .side-note { top: 4%; }
+        .hd-slide .col-postit { padding: 2rem 2.5rem; }
+        .hd-slide .col-postit li { padding: 0.25rem 0 0.25rem 1.5rem; }
+        .hd-slide .two-col-layout { max-width: 1200px; margin: 0 auto; }
+        .hd-slide .two-col-layout .col-postit + .col-postit { margin-top: 1.5rem !important; }
+        .hd-slide .chart-layout, .hd-slide .imgtext-layout, .hd-slide .diagram-layout, .hd-slide .three-col-layout { max-width: 1200px; margin: 0 auto; }
+        .hd-slide .chart-container { padding: 1.5rem 2.5rem; }
+        .hd-slide .chart-container h3 { margin-bottom: 1rem !important; }
+        .hd-slide .timeline-layout { gap: 1.25rem; }
+        .hd-slide .timeline-node { padding: 1.1rem 2rem; }
+        .hd-slide .timeline-content { padding: 1.25rem 2rem; display: flex; align-items: center; }
+        .hd-slide .photo-frame { max-width: 560px; justify-self: center; width: 100%; }
+        .hd-slide .diagram-canvas { padding: 1.75rem 2.5rem; }
+        .hd-slide .diagram-canvas h3 { margin-bottom: 1rem; }
+        .hd-slide .diagram-canvas svg { max-width: 420px !important; width: 100%; }
+        .hd-slide .diagram-note { padding: 1.5rem 2rem; }
+        .hd-slide .stat-row { padding: 0.6rem 0; }
+        .hd-slide .compare-postit { padding: 2.25rem 3rem; }
+        .hd-slide .compare-list li { padding: 0.55rem 0; }
+        .body-note { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 1.5rem; color: var(--ink); text-align: center; margin-top: 1.25rem; font-weight: 600; }
+
         /* Print styles */
         @media print {
             .slide {
@@ -920,6 +954,13 @@
     contain: layout;
     overflow: hidden;
   }
+  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
+  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
   @page { size: 1600px 900px; margin: 0; }
   @media print {
     .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
@@ -931,18 +972,18 @@
     <div class="presentation">
 
         <!-- SLIDE 1: Title -->
-        <section class="slide bg-cork slide-title active">
+        <section class="slide bg-cork slide-title active" data-hd-skip>
             <div class="slide-content">
                 <div class="title-cluster">
                     <div class="post-it post-it-yellow main-title-postit pin">
-                        <h1>포스트잇 보드</h1>
-                        <p class="handwritten" style="margin-top: 0.5rem; color: var(--ink-light);">포스트잇에서 출발한 템플릿</p>
+                        <h1>사전 주문 개편</h1>
+                        <p class="handwritten" style="margin-top: 0.5rem; color: var(--ink-light);">모음커피 매장 운영 워크숍</p>
                     </div>
-                    <div class="post-it post-it-blue title-accent-1 pin-blue">잊지 말기!</div>
-                    <div class="post-it post-it-pink title-accent-2 pin">메모 & 아이디어</div>
+                    <div class="post-it post-it-blue title-accent-1 pin-blue">메모 412장</div>
+                    <div class="post-it post-it-pink title-accent-2 pin">과제 5개</div>
                     <div class="post-it post-it-green title-accent-3">!</div>
                 </div>
-                <p class="subtitle-text">생각을 모으고 아이디어를 붙여둠. 흩어진 메모 사이에서 큰 그림이 드러남.</p>
+                <p class="subtitle-text">매장 직원 메모 412장을 모아 사전 주문 개편 과제 5개로 추렸음.</p>
             </div>
             <svg class="doodle" style="top: 10%; left: 5%; width: 100px; height: 100px;" viewBox="0 0 100 100">
                 <circle cx="50" cy="50" r="40" stroke="#2d2a26" stroke-width="3" fill="none" opacity="0.15"/>
@@ -953,48 +994,57 @@
         </section>
 
         <!-- SLIDE 2: Big Statement -->
-        <section class="slide bg-paper">
-            <div class="slide-content">
+        <section class="slide bg-paper hd-slide">
+            <header class="hd">
+                <h2 class="hd-title" data-hd="title">매장 메모 412장 가운데 38%가 피크 시간 주문 대기를 지적함</h2>
+                <p class="hd-sub" data-hd="sub">매장 직원 메모 주제 분류(장, %, 2026년 3~4월)</p>
+            </header>
+            <div class="slide-content" data-hd="body">
                 <div class="statement-layout">
                     <div class="post-it post-it-yellow statement-postit pin tape">
-                        <h2>"좋은 아이디어는 대개 포스트잇 한 장에서 시작됨."</h2>
-                        <p style="margin-top: 1.5rem;">회의 중 메모 한 장, 지나가듯 떠오른 생각, 잊기 전에 붙잡아 둔 한 줄이 큰 프로젝트의 출발점이 되곤 함.</p>
-                        <p class="handwritten" style="margin-top: 1rem; text-align: right;">· 크리에이티브 프로세스</p>
+                        <h2>"점심 피크에 주문 줄이 문밖까지 섬."</h2>
+                        <p style="margin-top: 1.5rem;">강남역점 바리스타의 메모 한 장에서 이번 개편이 시작됐음. 같은 내용의 메모가 32개 매장에서 157장 나왔음.</p>
+                        <p class="handwritten" style="margin-top: 1rem; text-align: right;">· 강남역점 바리스타 메모</p>
                     </div>
                 </div>
                 <div class="post-it post-it-blue side-note pin-blue">
-                    <p class="handwritten">잊기 전에 적어둠!</p>
+                    <p class="handwritten">157장이 같은 말!</p>
                 </div>
             </div>
             <svg class="doodle" style="top: 20%; left: 8%; width: 80px; height: 80px;" viewBox="0 0 80 80">
                 <rect x="10" y="10" width="60" height="60" stroke="#2d2a26" stroke-width="3" fill="none" opacity="0.15" transform="rotate(10 40 40)"/>
             </svg>
+            <footer class="ft"><span>출처: 팀 프로젝트 보드 기록, 2026년 (가상 데이터)</span></footer>
         </section>
 
         <!-- SLIDE 3: Two Column -->
-        <section class="slide bg-warm">
-            <div class="slide-content">
+        <section class="slide bg-warm hd-slide">
+            <header class="hd">
+                <h2 class="hd-title" data-hd="title">6주 발견과 6주 설계로 12주 안에 개편안을 확정함</h2>
+                <p class="hd-sub" data-hd="sub">프로젝트 2단계 구성과 단계별 활동(2026년 3~5월)</p>
+            </header>
+            <div class="slide-content" data-hd="body">
                 <div class="two-col-layout">
                     <div class="post-it post-it-blue col-postit pin-blue" style="transform: rotate(-2deg);">
                         <span class="label">01 / 발견</span>
                         <h3 style="margin-top: 1rem;">문제를 찾아냄</h3>
-                        <p>모든 해법은 이해에서 시작함. 리서치와 인터뷰, 관찰로 진짜 중요한 것을 끌어냄.</p>
+                        <p>피크 시간 매장 12곳을 관찰하고 고객 40명을 인터뷰해 대기가 생기는 원인을 찾음.</p>
                         <ul style="margin-top: 1rem;">
-                            <li>사용자 리서치 세션</li>
-                            <li>시장 분석</li>
-                            <li>이해관계자 인터뷰</li>
-                            <li>경쟁 환경 분석</li>
+                            <li>피크 시간 매장 관찰</li>
+                            <li>고객 인터뷰 40명</li>
+                            <li>점장 인터뷰 12명</li>
+                            <li>경쟁사 앱 주문 비교</li>
                         </ul>
                     </div>
                     <div class="post-it post-it-yellow col-postit pin-gold" style="transform: rotate(1deg); margin-top: 3rem;">
                         <span class="label">02 / 솔루션</span>
                         <h3 style="margin-top: 1rem;">답을 설계함</h3>
-                        <p>발견한 내용을 바로 쓸 수 있는 전략과 구체적인 디자인으로 정리함.</p>
+                        <p>원인마다 해결안을 만들고 매장 3곳에서 4주간 시험해 개편안을 확정함.</p>
                         <ul style="margin-top: 1rem;">
-                            <li>아이디에이션 워크숍</li>
-                            <li>프로토타입 개발</li>
-                            <li>반복 테스트</li>
-                            <li>최종 전달</li>
+                            <li>해결안 워크숍</li>
+                            <li>주문 화면 시제품</li>
+                            <li>매장 3곳 시범 운영</li>
+                            <li>개편안 보고</li>
                         </ul>
                     </div>
                 </div>
@@ -1004,14 +1054,19 @@
                 <circle cx="10" cy="40" r="5" fill="#2d2a26" opacity="0.15"/>
                 <circle cx="140" cy="40" r="5" fill="#2d2a26" opacity="0.15"/>
             </svg>
+            <footer class="ft"><span>출처: 팀 프로젝트 보드 기록, 2026년 (가상 데이터)</span></footer>
         </section>
 
         <!-- SLIDE 4: Chart/Data -->
-        <section class="slide bg-cork">
-            <div class="slide-content">
+        <section class="slide bg-cork hd-slide">
+            <header class="hd">
+                <h2 class="hd-title" data-hd="title">시범 매장의 사전 주문 비중이 4주 만에 24%에서 71%로 늘어남</h2>
+                <p class="hd-sub" data-hd="sub">시범 매장 3곳의 주차별 사전 주문 비중(%, 2026년 5월)</p>
+            </header>
+            <div class="slide-content" data-hd="body">
                 <div class="chart-layout">
                     <div class="chart-container pin tape">
-                        <h3 style="text-align: center; margin-bottom: 2rem;">분기별 성장</h3>
+                        <h3 style="text-align: center; margin-bottom: 2rem;">주차별 사전 주문 비중</h3>
                         <svg class="sketch-chart" viewBox="0 0 400 250" style="max-height: 300px;">
                             <!-- Grid lines -->
                             <line x1="50" y1="200" x2="380" y2="200" stroke="#c9b8a0" stroke-width="1" stroke-dasharray="4"/>
@@ -1026,63 +1081,68 @@
                             <rect class="bar-group" x="280" y="30" width="50" height="170" fill="#b2f2bb" stroke="#2d2a26" stroke-width="2" rx="4"/>
 
                             <!-- Labels -->
-                            <text x="95" y="225" text-anchor="middle" font-family="Zilla Slab" font-size="14" fill="#5c5750">Q1</text>
-                            <text x="165" y="225" text-anchor="middle" font-family="Zilla Slab" font-size="14" fill="#5c5750">Q2</text>
-                            <text x="235" y="225" text-anchor="middle" font-family="Zilla Slab" font-size="14" fill="#5c5750">Q3</text>
-                            <text x="305" y="225" text-anchor="middle" font-family="Zilla Slab" font-size="14" fill="#5c5750">Q4</text>
+                            <text x="95" y="225" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" fill="#5c5750">1주</text>
+                            <text x="165" y="225" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" fill="#5c5750">2주</text>
+                            <text x="235" y="225" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" fill="#5c5750">3주</text>
+                            <text x="305" y="225" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" fill="#5c5750">4주</text>
 
                             <!-- Value labels on bars -->
-                            <text x="95" y="110" text-anchor="middle" font-family="Caveat" font-size="18" fill="#2d2a26">24</text>
-                            <text x="165" y="80" text-anchor="middle" font-family="Caveat" font-size="18" fill="#2d2a26">38</text>
-                            <text x="235" y="50" text-anchor="middle" font-family="Caveat" font-size="18" fill="#2d2a26">52</text>
-                            <text x="305" y="20" text-anchor="middle" font-family="Caveat" font-size="18" fill="#2d2a26">71</text>
+                            <text x="95" y="110" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="18" fill="#2d2a26">24</text>
+                            <text x="165" y="80" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="18" fill="#2d2a26">38</text>
+                            <text x="235" y="50" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="18" fill="#2d2a26">52</text>
+                            <text x="305" y="20" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="18" fill="#2d2a26">71</text>
 
                             <!-- Axis: bottom only, aligned with bars' baseline -->
                             <line x1="50" y1="200" x2="380" y2="200" stroke="#2d2a26" stroke-width="2"/>
                         </svg>
                     </div>
                     <div class="chart-legend post-it post-it-green pin-green">
-                        <h3>핵심 지표</h3>
+                        <h3>주차별 조치</h3>
                         <div class="legend-item">
                             <div class="legend-swatch" style="background: var(--yellow);"></div>
-                            <span>매출 채널</span>
+                            <span>1주: 앱 공지</span>
                         </div>
                         <div class="legend-item">
                             <div class="legend-swatch" style="background: var(--blue);"></div>
-                            <span>사용자 획득</span>
+                            <span>2주: 픽업대 설치</span>
                         </div>
                         <div class="legend-item">
                             <div class="legend-swatch" style="background: var(--pink);"></div>
-                            <span>시장 확장</span>
+                            <span>3주: 픽업 알림</span>
                         </div>
                         <div class="legend-item">
                             <div class="legend-swatch" style="background: var(--green);"></div>
-                            <span>제품 라인</span>
+                            <span>4주: 전담 인력</span>
                         </div>
-                        <p class="handwritten" style="margin-top: 1.5rem; border-top: 2px solid var(--ink); padding-top: 1rem;">지표 네 개 모두 이번 회계연도 내내 꾸준히 올랐음.</p>
+                        <p class="handwritten" style="margin-top: 1.5rem; border-top: 2px solid var(--ink); padding-top: 1rem;">조치를 하나 더할 때마다 14~19%p씩 올랐음.</p>
                     </div>
                 </div>
             </div>
+            <footer class="ft"><span>출처: 팀 프로젝트 보드 기록, 2026년 (가상 데이터)</span></footer>
         </section>
 
         <!-- SLIDE 5: Three Features -->
-        <section class="slide bg-paper">
-            <div class="slide-content">
+        <section class="slide bg-paper hd-slide">
+            <header class="hd">
+                <h2 class="hd-title" data-hd="title">개편안은 주문 화면, 픽업 동선, 직원 역할 3개 축으로 구성함</h2>
+                <p class="hd-sub" data-hd="sub">개편안 3개 축과 담당 조직</p>
+            </header>
+            <div class="slide-content" data-hd="body">
                 <div class="three-col-layout">
                     <div class="post-it post-it-yellow feature-postit pin">
                         <div class="feature-icon">A</div>
-                        <h3>전략</h3>
-                        <p>명확한 목적 위에서 비전을 설계함. 목표를 정의하고 마일스톤을 짜고 팀의 방향을 맞춤.</p>
+                        <h3>주문 화면</h3>
+                        <p>메뉴 선택부터 결제까지 7단계를 3단계로 줄임. 앱 개발팀이 맡음.</p>
                     </div>
                     <div class="post-it post-it-blue feature-postit pin-blue">
                         <div class="feature-icon">B</div>
-                        <h3>디자인</h3>
-                        <p>공감을 끌어내는 경험을 만듦. 와이어프레임부터 완성된 인터페이스까지 모든 픽셀에 역할이 있음.</p>
+                        <h3>픽업 동선</h3>
+                        <p>입구 옆에 사전 주문 전용 픽업대를 둠. 현장 주문 줄과 섞이지 않게 매장기획팀이 배치함.</p>
                     </div>
                     <div class="post-it post-it-pink feature-postit pin">
                         <div class="feature-icon">C</div>
-                        <h3>런칭</h3>
-                        <p>자신 있게 출시함. 테스트와 반복을 거쳐 사용자가 진심으로 좋아하는 제품을 내놓음.</p>
+                        <h3>직원 역할</h3>
+                        <p>피크 시간에는 바리스타 1명이 사전 주문만 맡음. 점장이 매일 배치를 조정함.</p>
                     </div>
                 </div>
             </div>
@@ -1092,16 +1152,21 @@
             <svg class="doodle" style="bottom: 12%; left: 8%; width: 80px; height: 80px;" viewBox="0 0 80 80">
                 <circle cx="40" cy="40" r="30" stroke="#2d2a26" stroke-width="3" fill="none" opacity="0.15" stroke-dasharray="10 5"/>
             </svg>
+            <footer class="ft"><span>출처: 팀 프로젝트 보드 기록, 2026년 (가상 데이터)</span></footer>
         </section>
 
         <!-- SLIDE 6: Timeline -->
-        <section class="slide bg-warm">
-            <div class="slide-content">
+        <section class="slide bg-warm hd-slide">
+            <header class="hd">
+                <h2 class="hd-title" data-hd="title">시범 매장 3곳에서 시작해 8월까지 전 매장 32곳에 적용함</h2>
+                <p class="hd-sub" data-hd="sub">단계별 실행 로드맵(2026년 5~8월)</p>
+            </header>
+            <div class="slide-content" data-hd="body">
                 <div class="timeline-layout">
                     <div class="timeline-row">
                         <div class="post-it post-it-yellow timeline-node pin">
                             <h3>1단계</h3>
-                            <p class="phase-label">기반 구축</p>
+                            <p class="phase-label">시범 운영</p>
                         </div>
                         <div class="timeline-connector">
                             <svg viewBox="0 0 200 60" preserveAspectRatio="none">
@@ -1110,13 +1175,13 @@
                             </svg>
                         </div>
                         <div class="post-it post-it-white timeline-content" style="border: 2px solid var(--ink);">
-                            <p>핵심 원칙을 세우고 요구사항을 모음. 이후 모든 작업의 토대가 될 아키텍처를 구축함.</p>
+                            <p>5월에 강남역점 등 3곳에서 4주간 운영함. 대기 시간과 주문 오류를 매일 기록함.</p>
                         </div>
                     </div>
                     <div class="timeline-row">
                         <div class="post-it post-it-blue timeline-node pin-blue">
                             <h3>2단계</h3>
-                            <p class="phase-label">창조</p>
+                            <p class="phase-label">확대</p>
                         </div>
                         <div class="timeline-connector">
                             <svg viewBox="0 0 200 60" preserveAspectRatio="none">
@@ -1125,13 +1190,13 @@
                             </svg>
                         </div>
                         <div class="post-it post-it-white timeline-content" style="border: 2px solid var(--ink);">
-                            <p>프로토타입을 디자인하고 피드백을 반복함. 모든 디테일에 의도가 담길 때까지 제품을 다듬음.</p>
+                            <p>6~7월에 피크 주문이 많은 12곳으로 넓힘. 매장 유형별 픽업대 위치와 인력 기준을 정함.</p>
                         </div>
                     </div>
                     <div class="timeline-row">
                         <div class="post-it post-it-green timeline-node pin-green">
                             <h3>3단계</h3>
-                            <p class="phase-label">전달</p>
+                            <p class="phase-label">전 매장 적용</p>
                         </div>
                         <div class="timeline-connector">
                             <svg viewBox="0 0 200 60" preserveAspectRatio="none">
@@ -1140,31 +1205,36 @@
                             </svg>
                         </div>
                         <div class="post-it post-it-white timeline-content" style="border: 2px solid var(--ink);">
-                            <p>세상에 런칭하고 임팩트를 측정함. 인사이트를 모아 다음 시도를 준비함.</p>
+                            <p>8월에 남은 17곳까지 적용함. 매월 대기 시간과 재주문율을 점검함.</p>
                         </div>
                     </div>
                 </div>
             </div>
+            <footer class="ft"><span>출처: 팀 프로젝트 보드 기록, 2026년 (가상 데이터)</span></footer>
         </section>
 
         <!-- SLIDE 7: Image + Text -->
-        <section class="slide bg-cork">
-            <div class="slide-content">
+        <section class="slide bg-cork hd-slide">
+            <header class="hd">
+                <h2 class="hd-title" data-hd="title">픽업대를 입구 옆으로 옮기자 피크 대기 인원이 절반 아래로 줄어듦</h2>
+                <p class="hd-sub" data-hd="sub">강남역점 픽업대 배치(2026년 5월 시범 운영)</p>
+            </header>
+            <div class="slide-content" data-hd="body">
                 <div class="imgtext-layout">
                     <div class="photo-frame pin tape">
                         <div class="photo-inner">
-                            <span class="photo-placeholder">[ 비주얼 콘텐츠 ]</span>
+                            <span class="photo-placeholder">[ 강남역점 픽업대 사진 ]</span>
                         </div>
                     </div>
                     <div class="text-cluster">
                         <div class="post-it post-it-pink main-text-postit pin">
-                            <span class="label">스포트라이트</span>
-                            <h3 style="margin-top: 1rem;">순간을 포착함</h3>
-                            <p>비주얼로 이야기하면 막연하던 생각이 눈에 보임. 이미지 한 장이 여러 문단으로도 설명하기 어려운 것을 전달함.</p>
-                            <p style="margin-top: 1rem;">이미지는 빈틈을 메우고 마음을 움직임. 글만으로는 닿기 어려운 인상을 남김.</p>
+                            <span class="label">현장 사진</span>
+                            <h3 style="margin-top: 1rem;">입구 옆 픽업대</h3>
+                            <p>사전 주문 고객은 줄을 서지 않고 바로 음료를 가져감. 현장 주문 줄은 계산대 앞에만 생김.</p>
+                            <p style="margin-top: 1rem;">피크 시간 입구 대기 인원은 평균 14명에서 6명으로 줄었음.</p>
                         </div>
                         <div class="post-it post-it-yellow mini-note pin-gold">
-                            <p class="handwritten">비주얼 먼저, 텍스트는 그다음임.</p>
+                            <p class="handwritten">위치만 바꿨음!</p>
                         </div>
                     </div>
                 </div>
@@ -1172,14 +1242,19 @@
             <svg class="doodle" style="top: 15%; right: 5%; width: 100px; height: 100px;" viewBox="0 0 100 100">
                 <path d="M20 50 Q50 20, 80 50 Q50 80, 20 50" stroke="#2d2a26" stroke-width="3" fill="none" opacity="0.15"/>
             </svg>
+            <footer class="ft"><span>출처: 팀 프로젝트 보드 기록, 2026년 (가상 데이터)</span></footer>
         </section>
 
         <!-- SLIDE 8: Data Diagram -->
-        <section class="slide bg-paper">
-            <div class="slide-content">
+        <section class="slide bg-paper hd-slide">
+            <header class="hd">
+                <h2 class="hd-title" data-hd="title">시범 4주간 사전 주문 12.8K건 중 절반이 출근·점심 시간에 몰림</h2>
+                <p class="hd-sub" data-hd="sub">시간대별 사전 주문 비중과 핵심 통계(건, %, 5점 척도)</p>
+            </header>
+            <div class="slide-content" data-hd="body">
                 <div class="diagram-layout">
                     <div class="diagram-canvas pin tape">
-                        <h3>분포 개요</h3>
+                        <h3>시간대별 비중</h3>
                         <svg viewBox="0 0 280 200" style="max-width: 280px;">
                             <!-- Pie chart -->
                             <circle class="donut-slice" cx="100" cy="100" r="80" fill="#ffe066" stroke="#2d2a26" stroke-width="2"/>
@@ -1190,75 +1265,79 @@
 
                             <!-- Center hole for donut effect -->
                             <circle cx="100" cy="100" r="25" fill="#fff" stroke="#2d2a26" stroke-width="2"/>
-                            <text x="100" y="105" text-anchor="middle" font-family="Shrikhand" font-size="14" fill="#2d2a26">합계</text>
+                            <text x="100" y="105" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" fill="#2d2a26">12.8K</text>
 
                             <!-- Legend -->
                             <rect x="200" y="40" width="15" height="15" fill="#ffe066" stroke="#2d2a26" stroke-width="1"/>
-                            <text x="225" y="52" font-family="Zilla Slab" font-size="12" fill="#5c5750">Alpha</text>
+                            <text x="225" y="52" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" fill="#5c5750">점심</text>
 
                             <rect x="200" y="70" width="15" height="15" fill="#a5d8ff" stroke="#2d2a26" stroke-width="1"/>
-                            <text x="225" y="82" font-family="Zilla Slab" font-size="12" fill="#5c5750">Beta</text>
+                            <text x="225" y="82" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" fill="#5c5750">출근</text>
 
                             <rect x="200" y="100" width="15" height="15" fill="#ffc9c9" stroke="#2d2a26" stroke-width="1"/>
-                            <text x="225" y="112" font-family="Zilla Slab" font-size="12" fill="#5c5750">Gamma</text>
+                            <text x="225" y="112" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" fill="#5c5750">오전</text>
 
                             <rect x="200" y="130" width="15" height="15" fill="#b2f2bb" stroke="#2d2a26" stroke-width="1"/>
-                            <text x="225" y="142" font-family="Zilla Slab" font-size="12" fill="#5c5750">Delta</text>
+                            <text x="225" y="142" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" fill="#5c5750">오후</text>
 
                             <rect x="200" y="160" width="15" height="15" fill="#ffcc80" stroke="#2d2a26" stroke-width="1"/>
-                            <text x="225" y="172" font-family="Zilla Slab" font-size="12" fill="#5c5750">Epsilon</text>
+                            <text x="225" y="172" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" fill="#5c5750">저녁</text>
                         </svg>
                     </div>
                     <div class="diagram-note post-it post-it-yellow pin">
                         <h3>핵심 통계</h3>
                         <div class="stat-row">
-                            <span class="stat-label">총 도달</span>
-                            <span class="stat-value">128K</span>
+                            <span class="stat-label">사전 주문</span>
+                            <span class="stat-value">12.8K건</span>
                         </div>
                         <div class="stat-row">
-                            <span class="stat-label">참여율</span>
+                            <span class="stat-label">제시간 픽업</span>
                             <span class="stat-value">84%</span>
                         </div>
                         <div class="stat-row">
-                            <span class="stat-label">리텐션</span>
+                            <span class="stat-label">4주 재주문율</span>
                             <span class="stat-value">62%</span>
                         </div>
                         <div class="stat-row">
-                            <span class="stat-label">만족도</span>
+                            <span class="stat-label">만족도(5점)</span>
                             <span class="stat-value">4.8</span>
                         </div>
-                        <p class="handwritten" style="margin-top: 1.5rem;">숫자 안에 담긴 이야기를 하나씩 읽음.</p>
+                        <p class="handwritten" style="margin-top: 1.5rem;">출근과 점심이 각각 25%임.</p>
                     </div>
                 </div>
             </div>
             <svg class="doodle" style="bottom: 10%; left: 5%; width: 120px; height: 50px;" viewBox="0 0 120 50">
                 <line x1="10" y1="25" x2="110" y2="25" stroke="#2d2a26" stroke-width="3" opacity="0.15" stroke-linecap="round"/>
             </svg>
+            <footer class="ft"><span>출처: 팀 프로젝트 보드 기록, 2026년 (가상 데이터)</span></footer>
         </section>
 
         <!-- SLIDE 9: Comparison -->
-        <section class="slide bg-warm">
-            <div class="slide-content">
+        <section class="slide bg-warm hd-slide" data-hd-nosub>
+            <header class="hd">
+                <h2 class="hd-title" data-hd="title">주문 줄을 둘로 나눠 피크 시간 매장 운영 방식을 바꿈</h2>
+            </header>
+            <div class="slide-content" data-hd="body">
                 <div class="compare-layout">
                     <div class="post-it post-it-blue compare-postit left pin-blue">
                         <h3>이전</h3>
                         <ul class="compare-list">
-                            <li>분산된 문서</li>
-                            <li>불명확한 오너십</li>
-                            <li>일관성 없는 프로세스</li>
-                            <li>사후 대응식 문제 해결</li>
-                            <li>팀 간 사일로</li>
+                            <li>현장·앱 주문이 한 줄</li>
+                            <li>픽업 위치 안내 없음</li>
+                            <li>피크 시간 역할 미정</li>
+                            <li>혼잡해진 뒤 대응</li>
+                            <li>매장마다 다른 방식</li>
                         </ul>
                     </div>
                     <div class="compare-vs">vs</div>
                     <div class="post-it post-it-yellow compare-postit right pin-gold">
                         <h3>이후</h3>
                         <ul class="compare-list">
-                            <li>중앙 집중형 지식 베이스</li>
-                            <li>명확한 책임 정의</li>
-                            <li>군더더기 없는 업무 흐름</li>
-                            <li>선제적 계획 수립</li>
-                            <li>방향 맞춘 팀</li>
+                            <li>사전 주문 전용 픽업대</li>
+                            <li>앱 알림으로 픽업 안내</li>
+                            <li>전담 바리스타 1명</li>
+                            <li>혼잡 예보로 미리 배치</li>
+                            <li>32개 매장 공통 기준</li>
                         </ul>
                     </div>
                 </div>
@@ -1266,21 +1345,22 @@
             <svg class="doodle" style="top: 12%; left: 50%; width: 100px; height: 100px; transform: translateX(-50%);" viewBox="0 0 100 100">
                 <path d="M50 10 L50 90 M10 50 L90 50" stroke="#2d2a26" stroke-width="3" opacity="0.1" stroke-linecap="round"/>
             </svg>
+            <footer class="ft"><span>출처: 팀 프로젝트 보드 기록, 2026년 (가상 데이터)</span></footer>
         </section>
 
         <!-- SLIDE 10: Closing -->
-        <section class="slide bg-cork slide-title">
+        <section class="slide bg-cork slide-title" data-hd-skip>
             <div class="slide-content">
                 <div class="closing-cluster">
                     <div class="post-it post-it-yellow closing-main pin">
                         <h2>끝까지 함께해 주셔서 감사합니다</h2>
-                        <p class="handwritten" style="margin-top: 1rem;">큰 아이디어도 처음엔 메모 한 장이었음.</p>
+                        <p class="handwritten" style="margin-top: 1rem;">이번 개편도 바리스타 메모 한 장에서 시작했음.</p>
                     </div>
                     <div class="post-it post-it-blue closing-accent-1 pin-blue">
-                        <p class="handwritten">아이디어를 계속 이어감!</p>
+                        <p class="handwritten">다음 메모도 보드에!</p>
                     </div>
                     <div class="post-it post-it-pink closing-accent-2 pin">
-                        <p class="handwritten">안전한 곳에 붙여둠.</p>
+                        <p class="handwritten">6월 5일 확대 회의</p>
                     </div>
                     <div class="post-it post-it-green closing-accent-3 pin-green">
                         <p class="handwritten">OK</p>
@@ -1289,7 +1369,7 @@
                         <p class="handwritten">:)</p>
                     </div>
                 </div>
-                <p style="margin-top: 3rem; font-family: 'Pretendard Variable', 'Pretendard', 'Zilla Slab', serif; color: var(--ink-light); font-size: 1.1rem;">질문이든 생각이든 가벼운 인사든 자유롭게 남겨주세요.</p>
+                <p style="margin-top: 3rem; font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: var(--ink-light); font-size: 1.1rem;">의견 접수: 6월 5일 확대 회의 전까지, 매장 운영 프로젝트 보드</p>
             </div>
             <svg class="doodle" style="top: 8%; right: 8%; width: 80px; height: 80px;" viewBox="0 0 80 80">
                 <polygon points="40,10 70,70 10,70" stroke="#2d2a26" stroke-width="3" fill="none" opacity="0.15"/>
@@ -1303,7 +1383,7 @@
 
     <script>
       // Page-by-page navigation: arrow keys, space, PgUp/PgDn, Home/End,
-      // touch swipe, and mouse wheel — same vocabulary as the rest of the
+      // touch swipe, and mouse wheel, same vocabulary as the rest of the
       // template library. Pure JS, no dependencies. Visual styling unchanged.
       (function () {
         const slides = Array.from(document.querySelectorAll('.slide'));
@@ -1314,6 +1394,8 @@
           slides[0].classList.add('active');
         }
 
+        /* 공통 스크롤 모드와 전체화면 전환이 부르는 장 이동(0부터) */
+        window.showSlide = function (i) { go(i); };
         function go(n) {
           n = Math.max(0, Math.min(total - 1, n));
           if (n === current) return;
@@ -1359,7 +1441,7 @@
           }
         }, { passive: true });
 
-        // Mouse wheel — locked for 700ms to prevent multi-skip on trackpads
+        // Mouse wheel, locked for 700ms to prevent multi-skip on trackpads
         let wheelLocked = false;
         document.addEventListener('wheel', e => {
           if (wheelLocked) return;
@@ -1372,55 +1454,330 @@
       })();
     </script>
 </div>
-<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
-<div class="sl-fs" role="toolbar" aria-label="화면 조작">
-  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
+  <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <span class="sl-nav-count" aria-live="polite"><span class="sl-nav-cur">1</span> / <span class="sl-nav-total">1</span></span>
+  <button class="sl-nav-btn sl-nav-next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+  <span class="sl-nav-div" aria-hidden="true"></span>
+  <button class="sl-nav-btn sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
     <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
     <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
   </button>
 </div>
 <style>
-  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
-  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
-  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
-  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
-  .sl-fs-btn:focus { outline: none; }
-  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
+  @media screen {
+    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+    html.sl-black body::before, html.sl-black body::after { display: none !important; }
+  }
+  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+  .sl-nav-btn:focus { outline: none; }
+  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
   .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
   :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
-  @media print { .sl-fs { display: none !important; } }
+  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
+     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
+  @media screen {
+    html.sl-pending .sl-frame { visibility: hidden; }
+    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+  }
+  @media print { .sl-cell { display: contents !important; } }
 </style>
 <script>
 (function () {
-  var bar = document.querySelector('.sl-fs');
-  var btn = bar.querySelector('.sl-fs-btn');
+  var d = document, root = d.documentElement, W = window;
+  var bar = d.querySelector('.sl-nav');
+  var frame = d.querySelector('.sl-frame');
+  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+
+  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
+  if (frame) {
+    var cs = getComputedStyle(d.body);
+    var bg = cs.backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+      frame.style.backgroundImage = cs.backgroundImage;
+      frame.style.backgroundSize = cs.backgroundSize;
+      frame.style.backgroundRepeat = cs.backgroundRepeat;
+      frame.style.backgroundPosition = cs.backgroundPosition;
+    }
+    root.classList.add('sl-black');
+  }
+
+  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
+  var C = W.SL_SCROLL || {};
+  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  if (canScroll) root.classList.add('sl-pending');
+
+  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
+  function slides() {
+    var scope = frame || d;
+    var all = scope.querySelectorAll(C.slides || '.slide');
+    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+  }
+  function shown(el) {
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+  }
+  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+
+  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
+  function presIndex() {
+    var l = slides(), i;
+    if (C.current) return clamp(C.current(), l.length);
+    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+    return 0;
+  }
+  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+  function presGo(i) {
+    if (C.go) return C.go(i);
+    if (typeof W.showSlide === 'function') return W.showSlide(i);
+    var n = slides().length, k;
+    for (k = 0; k < n; k++) key('ArrowLeft', 37);
+    for (k = 0; k < i; k++) key('ArrowRight', 39);
+  }
+
+  /* ===== 스크롤 모드 ===== */
+  function mark(s, on) {
+    if (act) s.classList.toggle(act, on);
+    s.classList.toggle('sl-seen', on);
+  }
+  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
+  function reveal(k) {
+    if (seen[k]) return;
+    seen[k] = true;
+    var s = list[k];
+    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+    if (fn) {
+      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
+      var els = [];
+      list.forEach(function (el, j) {
+        els.push(el);
+        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+      });
+      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+      var y = W.scrollY, url = location.href;
+      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
+      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+      els.forEach(function (el, j) {
+        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+      });
+      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+      if (W.scrollY !== y) W.scrollTo(0, y);
+    }
+    mark(s, true);
+  }
+  function onIO(entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+    });
+  }
+  function scrollCur() {
+    var n = cells.length;
+    if (!n) return 0;
+    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+    var h = cells[0].getBoundingClientRect().height;
+    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+    return c;
+  }
+  function toCell(i, smooth) {
+    var c = cells[clamp(i, cells.length)];
+    if (!c) return;
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function enterScroll(i) {
+    if (scrollOn || !canScroll) return;
+    list = slides();
+    if (!list.length) return;
+    scrollOn = true;
+    if (seen.length !== list.length) seen = list.map(function () { return false; });
+    i = clamp(i, list.length);
+    seen[i] = true;
+    cells = list.map(function (s) {
+      var c = d.createElement('div');
+      c.className = 'sl-cell';
+      if (cellBg) c.style.cssText = cellBg;
+      s.parentNode.insertBefore(c, s);
+      c.appendChild(s);
+      return c;
+    });
+    root.classList.add('sl-scroll');
+    list.forEach(function (s, k) { mark(s, seen[k]); });
+    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+    cells.forEach(function (c) { io.observe(c); });
+    toCell(i, false);
+    cur = i;
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function leaveScroll() {
+    if (!scrollOn) return;
+    var i = scrollCur();
+    io.disconnect();
+    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+    cells = [];
+    scrollOn = false;
+    root.classList.remove('sl-scroll');
+    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+    W.scrollTo(0, 0);
+    presGo(i);
+    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function scrollStep(dir) {
+    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+    aim = clamp(base + dir, cells.length);
+    aimAt = Date.now();
+    toCell(aim, true);
+  }
+  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+
+  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
+  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+  guard('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key;
+    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+    e.stopImmediatePropagation();
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+  });
+  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+  });
+  guard('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+    var go = t.closest('[data-go]');
+    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+  });
+
+  function sync() {
+    var l = scrollOn ? list : slides(), c = 0;
+    if (scrollOn) c = cur;
+    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+    curEl.textContent = l.length ? c + 1 : 0;
+    totalEl.textContent = l.length;
+    prevBtn.disabled = c <= 0;
+    nextBtn.disabled = c >= l.length - 1;
+  }
+  function step(dir) {
+    if (scrollOn) { scrollStep(dir); return; }
+    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+    setTimeout(sync, 60); setTimeout(sync, 400);
+  }
+  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
+  function toggleFs() {
+    if (!hasFsApi) {
+      if (!canScroll) return;
+      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+      root.classList.toggle('sl-fake', fake);
+      return;
+    }
+    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+  function onFs() {
+    if (isFs()) leaveScroll();
+    else if (!fake) enterScroll(presIndex());
+  }
+  d.addEventListener('fullscreenchange', onFs);
+  d.addEventListener('webkitfullscreenchange', onFs);
+  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+
   var timer = null;
   function show() {
+    sync();
     bar.setAttribute('data-visible', '');
     clearTimeout(timer);
     timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
   }
-  function toggle() {
-    var d = document;
-    if (d.fullscreenElement || d.webkitFullscreenElement) {
-      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-    } else {
-      var el = d.documentElement;
-      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-    }
-  }
-  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
-  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
     bar.addEventListener(t, function (e) { e.stopPropagation(); });
   });
   bar.addEventListener('mouseleave', show);
-  document.addEventListener('mousemove', show, { passive: true });
-  document.addEventListener('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    var t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  d.addEventListener('mousemove', show, { passive: true });
+  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+  d.addEventListener('keydown', function (e) {
+    setTimeout(sync, 60); setTimeout(sync, 400);
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'Escape' && fake) toggleFs();
   });
+  var ticking = 0;
+  W.addEventListener('scroll', function () {
+    if (!scrollOn || ticking) return;
+    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+  }, { passive: true });
+  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
+  var pending = 0;
+  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+  d.addEventListener('transitionend', later, true);
+  W.addEventListener('load', sync);
+
+  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
+  function start() {
+    list = slides();
+    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+    if (canScroll && !isFs()) {
+      var fc = getComputedStyle(frame);
+      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+      enterScroll(h ? h - 1 : presIndex());
+    }
+    root.classList.remove('sl-pending');
+    sync();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 </body>

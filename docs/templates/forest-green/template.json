@@ -1,7 +1,7 @@
 {
   "slug": "forest-green",
-  "name": "Grove",
-  "tagline": "Forest-green canvas with cream type, classical Playfair serifs, and a single rust accent.",
+  "name": "브랜드 전략 제안",
+  "tagline": "짙은 녹색 바탕에 크림색 글자를 쓴 디자인입니다. 자연, 웰니스 브랜드에 적합합니다.",
   "mood": [
     "organic",
     "considered",
@@ -35,16 +35,15 @@
     "description": "deep forest green canvas with warm bone type and a single rust-red accent; alternate cream-paper mode for breathing room"
   },
   "typography": {
-    "display": "Playfair Display",
-    "body": "Jost",
-    "mono": "JetBrains Mono",
-    "serif_cn": "Noto Serif SC",
-    "sans_cn": "Noto Sans SC",
-    "style": "transitional serif headlines + clean geometric sans body + technical mono; full Chinese serif/sans support"
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "mixed",
   "best_for": "Anything that should feel organic, considered, and grown-up: sustainability and wellness brands, outdoor / nature products, wineries and restaurants, literary or arts decks, advisory deliverables, bilingual EN/CN reports. Also a calm, distinctive choice for tech, research, or business decks that want patience over urgency.",
-  "avoid_for": "Decks that need neon energy or rapid-fire pop \u2014 the forest-green canvas and Playfair serif commit to a slow, classical voice.",
+  "avoid_for": "Decks that need neon energy or rapid-fire pop, the forest-green canvas and Playfair serif commit to a slow, classical voice.",
   "slide_count": 12,
-  "navigation": "inline keyboard handler"
+  "navigation": "inline keyboard handler",
+  "aliases": [
+    "Grove"
+  ]
 }

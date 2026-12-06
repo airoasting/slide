@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개조식 추진 보고서 - AI ROASTING</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+  :root {
+    --navy:   #163061;  /* 헤더 바, 구조, 합계, □ 글머리 */
+    --navy-2: #2A4A82;  /* 보조 구조, 2순위 계열 */
+    --seal:   #D9512C;  /* 주홍 인주색: 결론 값, 결정 요청 */
+    --ink:    #1B1F27;  /* 본문 */
+    --muted:  #5F6878;  /* 보조 텍스트, - 글머리, 출처 */
+    --line:   #CDD5E2;  /* 표 구분선, 외곽선 */
+    --sub:    #AEBBD0;  /* 비교 계열, 비활성 막대 */
+    --tint:   #EDF1F8;  /* 표 머리, 요약 상자 */
+    --tint-2: #F6F8FB;  /* 라벨 칸, 면 음영 */
+    --paper:  #FFFFFF;
+    --on-navy: #9FB2D2; /* 네이비 위 보조 글자 (대비 6.0:1) */
+    --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #0E1626; overflow: hidden; }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .sl-frame { background: var(--paper); }
+  .slide { position: absolute; inset: 0; background: var(--paper); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; word-break: keep-all; font-size: 1.1cqw; line-height: 1.5; }
+  .slide.active { opacity: 1; visibility: visible; }
+
+  /* ---------- 크롬: 헤더 바 + 바닥글. 슬라이드 안에는 쪽 번호, 진행 레일 같은 위치 표시를 두지 않는다 ---------- */
+  .hb { position: absolute; left: 0; right: 0; top: 0; height: 12.5cqh; background: var(--navy); display: flex; align-items: center; padding: 0 4cqw; gap: 1.6cqw; }
+  /* 헤더 블록은 0~23.4cqh로 고정: 남색 띠(헤드라인 1줄) + 띠 밑 서브타이틀. 콘텐츠 영역 .bd는 모든 콘텐츠 장에서 23.4cqh~91.4cqh */
+  .hb-sub { position: absolute; left: 4cqw; right: 4cqw; bottom: 81.7cqh; /* 아래 끝을 콘텐츠 시작선(23.4cqh) 위 5.1cqh(46px)에 맞춤 */ white-space: nowrap; font-size: 1.5cqw; font-weight: 700; color: var(--ink); letter-spacing: -0.015em; line-height: 1.4; }
+  /* 반올림 값 앞의 '약'. 큰 숫자 안에서도 1.1cqw로 고정함 */
+  .sl-frame .slide small.approx { font-size: 1.1cqw; font-weight: 700; margin: 0 0.3cqw 0 0; letter-spacing: 0; }
+  .hb-txt { flex: 1; min-width: 0; }
+  .hb-kicker { font-size: 0.95cqw; color: var(--on-navy); font-weight: 600; letter-spacing: 0.04em; margin-bottom: 0.5cqh; }
+  .hb-title { font-size: 2.8cqw; font-weight: 700; color: #fff; letter-spacing: -0.025em; line-height: 1.25; white-space: nowrap; }
+  .ft { position: absolute; left: 4cqw; right: 4cqw; bottom: 0; height: 6.6cqh; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; font-size: 0.95cqw; color: var(--muted); }
+  .ft .cls { color: var(--seal); font-weight: 700; letter-spacing: 0.1em; border: 1px solid var(--seal); padding: 0.1cqh 0.5cqw; margin-left: 0.8cqw; }
+
+  .bd { position: absolute; left: 4cqw; right: 4cqw; top: 23.4cqh; bottom: 8.6cqh; }
+  /* 주석과 출처는 12px(0.75cqw), 굵기 400, 보조 회색 */
+  .src { position: absolute; left: 0; bottom: 0; font-size: 0.75cqw; font-weight: 400; color: var(--muted); }
+  .src b { font-weight: 600; color: var(--ink); }
+
+  /* ---------- 개조식 위계 □ ○ - ※ ---------- */
+  .gae p { position: relative; }
+  .gae .sq { font-size: 1.25cqw; font-weight: 700; color: var(--navy); padding-left: 1.7cqw; margin-top: 2.6cqh; line-height: 1.4; }
+  .gae .sq:first-child { margin-top: 0; }
+  .gae .sq::before { content: ""; position: absolute; left: 0; top: 0.42em; width: 0.66em; height: 0.66em; border: 2px solid var(--navy); }
+  .gae .ci { font-size: 1.08cqw; padding-left: 3.1cqw; margin-top: 1.1cqh; line-height: 1.5; }
+  .gae .ci::before { content: ""; position: absolute; left: 1.7cqw; top: 0.5em; width: 0.5em; height: 0.5em; border: 1.5px solid var(--navy-2); border-radius: 50%; }
+  .gae .da { font-size: 1cqw; color: var(--muted); padding-left: 4.2cqw; margin-top: 0.4cqh; }
+  .gae .da::before { content: "-"; position: absolute; left: 3.25cqw; top: 0; }
+  .gae .nt { font-size: 0.75cqw; font-weight: 400; color: var(--muted); padding-left: 1.5cqw; margin-top: 1.6cqh; }
+  .gae .nt::before { content: "※"; position: absolute; left: 0; top: 0; }
+  .gae .kw { color: var(--navy); font-weight: 600; }
+  .gae .hot { color: var(--seal); font-weight: 700; }
+
+  .ctitle { font-size: 1.08cqw; font-weight: 700; color: var(--ink); padding-bottom: 1cqh; border-bottom: 2px solid var(--navy); margin-bottom: 1.4cqh; display: flex; justify-content: space-between; align-items: baseline; }
+  .ctitle small { font-size: 0.95cqw; font-weight: 500; color: var(--muted); }
+
+  /* ---------- 01 표지 ---------- */
+  .cv-top { position: absolute; left: 0; right: 0; top: 0; height: 1.4cqh; background: var(--navy); }
+  .cv-lock { position: absolute; left: 6cqw; top: 7cqh; font-size: 0.95cqw; font-weight: 700; letter-spacing: 0.22em; color: var(--navy); }
+  .cv-main { position: absolute; left: 6cqw; top: 33cqh; width: 58cqw; }
+  .cv-eyebrow { font-size: 1.05cqw; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+  .cv-title { font-size: 4.1cqw; font-weight: 800; color: var(--navy); letter-spacing: -0.035em; line-height: 1.22; margin-top: 1.6cqh; }
+  .cv-bar { width: 7cqw; height: 0.9cqh; background: var(--seal); margin: 3.2cqh 0 2.6cqh; }
+  .cv-sub { font-size: 1.4cqw; color: var(--ink); font-weight: 500; }
+  .cv-meta { position: absolute; left: 6cqw; bottom: 17cqh; display: grid; grid-template-columns: repeat(4, auto); column-gap: 3.2cqw; font-size: 0.98cqw; }
+  .cv-meta dt { color: var(--muted); font-size: 0.95cqw; margin-bottom: 0.5cqh; }
+  .cv-meta dd { font-weight: 600; color: var(--ink); }
+  /* 표지 아젠다: 항목마다 옅은 남색 박스 하나. 결정 요청은 주홍 테두리 박스 */
+  .cv-stage { position: absolute; right: 6cqw; top: 33cqh; width: 19cqw; }
+  .cv-stage h4 { font-size: 0.95cqw; font-weight: 700; letter-spacing: 0.12em; color: var(--navy); margin-bottom: 1.4cqh; }
+  .cv-stage ol { list-style: none; display: flex; flex-direction: column; gap: 0.7cqh; }
+  .cv-stage li { display: flex; align-items: center; gap: 0.9cqw; font-size: 1.02cqw; color: var(--ink); line-height: 1; padding: 0.9cqh 0.9cqw; background: var(--tint); border: 1px solid var(--tint); }
+  .cv-stage li em { font-style: normal; font-weight: 700; color: var(--navy); width: 1.6cqw; font-variant-numeric: tabular-nums; }
+  .cv-stage li.dec { color: var(--seal); font-weight: 700; background: #fff; border: 1.5px solid var(--seal); }
+  .cv-stage li.dec em { color: var(--seal); }
+  .cv-band { position: absolute; left: 0; right: 0; bottom: 0; height: 11cqh; background: var(--navy); display: flex; align-items: center; justify-content: space-between; padding: 0 6cqw; color: #fff; }
+  .cv-co { font-size: 1.35cqw; font-weight: 700; letter-spacing: 0.02em; }
+  .cv-co small { font-size: 0.95cqw; color: var(--on-navy); font-weight: 500; margin-left: 1cqw; letter-spacing: 0.04em; }
+  .cv-band .lock { font-size: 0.95cqw; letter-spacing: 0.2em; color: var(--on-navy); font-weight: 600; }
+
+  /* ---------- 02 보고 요지 ---------- */
+  .sum { display: grid; grid-template-columns: 1fr 31cqw; gap: 3.4cqw; height: 100%; }
+  .sum-box { background: var(--tint); border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy); padding: 1.6cqh 1.4cqw 1.6cqh 6.6cqw; position: relative; font-size: 1.12cqw; font-weight: 600; color: var(--navy); line-height: 1.55; margin-bottom: 2.6cqh; }
+  .sum-box::before { content: "요약"; position: absolute; left: 1.4cqw; top: 1.8cqh; background: var(--navy); color: #fff; font-size: 0.95cqw; font-weight: 700; padding: 0.35cqh 0.7cqw; letter-spacing: 0.08em; }
+  .kf { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--navy); border-bottom: 1px solid var(--line); margin-bottom: 3.4cqh; }
+  .kf div { padding: 2cqh 1.4cqw 2.2cqh; border-right: 1px solid var(--line); }
+  .kf div:last-child { border-right: 0; }
+  .kf dt { font-size: 0.95cqw; font-weight: 700; color: var(--muted); }
+  .kf dd { font-size: 2.9cqw; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; line-height: 1.1; margin: 0.9cqh 0 0.8cqh; font-variant-numeric: tabular-nums; }
+  .kf dd small { font-size: 1.1cqw; font-weight: 700; margin-left: 0.25cqw; }
+  .kf dd.hot { color: var(--seal); }
+  .kf p { font-size: 0.95cqw; color: var(--muted); }
+  .map h4 { font-size: 1.1cqw; font-weight: 700; color: var(--ink); padding-bottom: 1cqh; border-bottom: 2px solid var(--navy); display: flex; justify-content: space-between; }
+  .map h4 small { font-size: 0.95cqw; color: var(--muted); font-weight: 500; }
+  .map ol { list-style: none; display: flex; flex-direction: column; gap: 0.8cqh; margin-top: 1.4cqh; }
+  .map li { display: grid; grid-template-columns: 2.8cqw 4.8cqw 1fr; align-items: center; padding: 1.05cqh 1cqw; background: var(--tint); border: 1px solid var(--tint); font-size: 1.02cqw; }
+  .map li .n { font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .map li .st { font-weight: 700; color: var(--navy); }
+  .map li .t { color: var(--ink); }
+  .map li.dec { background: #fff; border: 1.5px solid var(--seal); }
+  .map li.dec .n, .map li.dec .st, .map li.dec .t { color: var(--seal); font-weight: 700; }
+
+  /* ---------- 03 콤보 차트 ---------- */
+  .split { display: grid; grid-template-columns: 1fr 30cqw; gap: 3.2cqw; height: calc(100% - 3.4cqh); }
+  .chart { display: flex; flex-direction: column; min-height: 0; }
+  .chart svg { flex: 1; width: 100%; min-height: 0; display: block; }
+  .chart svg text { font-family: var(--font); }
+  .side { border-left: 1px solid var(--line); padding-left: 2.2cqw; }
+
+  /* ---------- 05 KPI 비교 막대 ---------- */
+  .kpi { width: 100%; }
+  .kpi-h, .kpi-r { display: grid; grid-template-columns: 18cqw 8.5cqw 1fr 10.5cqw 8.5cqw; align-items: center; column-gap: 1.6cqw; }
+  .kpi-h { font-size: 0.98cqw; color: var(--muted); font-weight: 600; padding-bottom: 1cqh; border-bottom: 2px solid var(--navy); }
+  .kpi-h span:nth-child(2), .kpi-h span:nth-child(4), .kpi-h span:nth-child(5) { text-align: right; }
+  .kpi-r { padding: 2.2cqh 0; border-bottom: 1px solid var(--line); }
+  .kpi-name { font-size: 1.28cqw; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .kpi-name small { display: block; font-size: 0.95cqw; color: var(--muted); font-weight: 500; margin-top: 0.3cqh; }
+  .kpi-base { text-align: right; font-size: 1.4cqw; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .kpi-goal { text-align: right; font-size: 2cqw; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .kpi-goal small { font-size: 0.95cqw; font-weight: 600; margin-left: 0.2cqw; }
+  .kpi-delta { text-align: right; font-size: 1.2cqw; font-weight: 600; color: var(--navy-2); font-variant-numeric: tabular-nums; }
+  .bars2 { position: relative; height: 5cqh; }
+  .bars2 i { position: absolute; left: 0; height: 1.5cqh; display: block; }
+  .bars2 .b0 { top: 0.2cqh; height: 1.8cqh; background: var(--sub); }
+  .bars2 .b1 { top: 2.6cqh; height: 2.2cqh; background: var(--navy); }
+  .kpi-r.key { background: linear-gradient(var(--tint-2), var(--tint-2)); }
+  .kpi-r.key .kpi-goal, .kpi-r.key .kpi-delta { color: var(--seal); }
+  .kpi-r.key .bars2 .b1 { background: var(--seal); }
+  .kpi-leg { display: flex; gap: 2.4cqw; font-size: 0.95cqw; color: var(--muted); margin-top: 1.4cqh; }
+  .kpi-leg i { display: inline-block; width: 1.4cqw; height: 1.1cqh; margin-right: 0.4cqw; vertical-align: middle; }
+
+  /* ---------- 06 추진 체계도 ---------- */
+  .tree { display: flex; flex-direction: column; height: calc(100% - 3.4cqh); }
+  .tree-goal { display: grid; grid-template-columns: 9cqw 1fr; border: 2px solid var(--navy); }
+  .tree-goal .val em.hot { font-style: normal; color: var(--seal); font-weight: 800; }
+  .tree-goal .lab, .tree-base .lab { background: var(--navy); color: #fff; font-weight: 700; font-size: 1cqw; display: flex; align-items: center; justify-content: center; letter-spacing: 0.1em; }
+  .tree-goal .val { padding: 1.5cqh 1.6cqw; display: flex; align-items: baseline; gap: 1.4cqw; font-size: 1.15cqw; color: var(--ink); font-weight: 600; }
+  .tree-goal .val b { font-size: 2.2cqw; color: var(--navy); letter-spacing: -0.02em; font-weight: 800; }
+  .tree-link { height: 4cqh; position: relative; }
+  .tree-link::before { content: ""; position: absolute; left: 46cqw; top: 0; height: 2cqh; border-left: 2px solid var(--navy); }
+  .tree-link::after { content: ""; position: absolute; left: 10.975cqw; right: 10.975cqw; top: 2cqh; border-top: 2px solid var(--navy); }
+  .tree-link i { position: absolute; top: 2cqh; height: 2cqh; border-left: 2px solid var(--navy); }
+  .tree-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4cqw; flex: 1; min-height: 0; }
+  .task { border: 1px solid var(--line); border-top: 4px solid var(--navy); display: flex; flex-direction: column; padding: 1.5cqh 1.2cqw 1.4cqh; }
+  .task .code { font-size: 0.95cqw; font-weight: 700; color: var(--navy-2); letter-spacing: 0.06em; }
+  .task h3 { font-size: 1.24cqw; font-weight: 700; color: var(--ink); margin: 0.6cqh 0 1cqh; line-height: 1.3; }
+  .task .one { font-size: 1.12cqw; color: var(--ink); line-height: 1.45; }
+  .task .share i { display: block; height: 0.9cqh; background: var(--navy); }
+  .task.lead .share i { background: var(--seal); }
+  .task .share em { display: block; font-style: normal; font-size: 0.98cqw; font-weight: 600; color: var(--muted); margin-top: 0.5cqh; }
+  .task .own { order: 1; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.6cqh; font-size: 0.95cqw; color: var(--muted); border-top: 1px solid var(--line); margin-top: 1.6cqh; }
+  .task .own b { order: -1; font-size: 3.4cqw; line-height: 1; color: var(--navy); font-weight: 800; letter-spacing: -0.02em; }
+  .task .share { order: 2; }
+  .task.lead { border-top-color: var(--seal); }
+  .task.lead .own b { color: var(--seal); }
+  .tree-base { display: grid; grid-template-columns: 9cqw 1fr; border: 1px solid var(--navy); margin-top: 1.8cqh; }
+  .tree-base .lab { font-size: 0.95cqw; }
+  .tree-base .val { padding: 1.1cqh 1.6cqw; font-size: 1cqw; color: var(--ink); background: var(--tint-2); }
+
+  /* ---------- 07 과제 정의서 표 ---------- */
+  table.sheet { width: 100%; border-collapse: collapse; font-size: 1.22cqw; }
+  .sheet thead th { background: var(--tint); color: var(--navy); font-weight: 700; font-size: 1.12cqw; padding: 1.1cqh 0.8cqw; text-align: left; border-top: 2px solid var(--navy); border-bottom: 1px solid var(--navy); }
+  .sheet td { padding: 0.95cqh 0.9cqw; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .sheet td.grp { background: var(--tint-2); font-weight: 700; color: var(--navy); border-right: 1px solid var(--line); width: 13cqw; line-height: 1.35; }
+  .sheet td.grp small { display: block; font-size: 1.05cqw; color: var(--muted); font-weight: 500; }
+  .sheet td.cd { color: var(--navy-2); font-weight: 700; width: 4cqw; font-variant-numeric: tabular-nums; }
+  .sheet td.num, .sheet th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .sheet tr.gend td { border-bottom: 1px solid var(--navy); }
+  .sheet tfoot td { font-weight: 700; color: var(--navy); background: var(--tint); border-bottom: 2px solid var(--navy); padding: 1.1cqh 0.8cqw; }
+  .sheet .due { display: inline-block; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .sheet .q4 { color: #A63A1C; font-weight: 700; }
+  .sheet tr.warn td:not(.grp) { background: #FBECE6; }
+  .sheet tr.warn td.cd { box-shadow: inset 0.3cqw 0 0 var(--seal); }
+  .sheet .ew { display: inline-block; margin-left: 0.6cqw; font-size: 0.95cqw; font-weight: 700; color: #fff; background: #A63A1C; padding: 0.1cqh 0.5cqw; vertical-align: 0.1em; }
+
+  /* ---------- 08 예산 면적 ---------- */
+  .bud { display: grid; grid-template-columns: 1fr 25cqw; gap: 3cqw; height: calc(100% - 3.4cqh); }
+  .tm { display: grid; grid-template-columns: 49.5fr 50.5fr; gap: 0.35cqw; height: 100%; }
+  .tm-r { display: grid; grid-template-rows: 38fr 56fr; gap: 0.35cqw; }
+  .tm-rb { display: grid; grid-template-columns: 35fr 21fr; gap: 0.35cqw; }
+  .cell { position: relative; padding: 1.8cqh 1.3cqw; color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+  .cell .c { font-size: 0.95cqw; font-weight: 700; letter-spacing: 0.06em; }
+  .cell h3 { font-size: 1.2cqw; font-weight: 700; line-height: 1.3; margin-top: 0.5cqh; }
+  .cell .v { font-size: 3cqw; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .cell .v small { font-size: 1cqw; font-weight: 600; margin-left: 0.3cqw; }
+  .cell .v span { font-size: 1.05cqw; font-weight: 600; margin-left: 0.8cqw; }
+  .cell.k1 { background: var(--seal); }
+  .cell.k1 .v { font-size: 5.2cqw; }
+  .cell.k2 { background: var(--navy); }
+  .cell.k4 { background: var(--navy-2); }
+  .cell.k3 { background: var(--tint); color: var(--navy); }
+  .cell.k3 .v { font-size: 2.4cqw; }
+  .qx h4 { font-size: 1.1cqw; font-weight: 700; padding-bottom: 1cqh; border-bottom: 2px solid var(--navy); display: flex; justify-content: space-between; }
+  .qx h4 small { font-size: 0.95cqw; color: var(--muted); font-weight: 500; }
+  .qx .tot { display: flex; align-items: baseline; gap: 0.5cqw; margin: 2cqh 0 1cqh; }
+  .qx .tot b { font-size: 3.6cqw; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; line-height: 1; }
+  .qx .tot span { font-size: 1.1cqw; font-weight: 600; color: var(--navy); }
+  .qx p.cap { font-size: 0.95cqw; color: var(--muted); margin-bottom: 2.2cqh; line-height: 1.45; }
+  .qrow { display: grid; grid-template-columns: 3.4cqw 1fr 4.2cqw; align-items: center; gap: 0.8cqw; font-size: 1cqw; padding: 0.8cqh 0; }
+  .qrow .bar { height: 2cqh; background: var(--sub); }
+  .qrow.h .bar { background: var(--navy); }
+  .qrow .n { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .qrow .q { color: var(--muted); font-weight: 600; }
+  .qx .half { margin-top: 1.4cqh; padding-top: 1.2cqh; border-top: 1px solid var(--line); font-size: 1cqw; display: flex; justify-content: space-between; }
+  .qx .half b { color: var(--navy); }
+  .qnote { margin-top: 1.8cqh; }
+  .qnote .ci { font-size: 1cqw; padding-left: 1.4cqw; }
+  .qnote .ci::before { left: 0; }
+
+  /* ---------- 09 로드맵 간트 ---------- */
+  .gantt { display: grid; grid-template-columns: 23cqw repeat(12, 1fr); font-size: 1cqw; position: relative; }
+  .g-q { grid-column: span 3; text-align: center; font-weight: 700; color: #fff; background: var(--navy); padding: 1.1cqh 0; border-right: 2px solid #fff; font-size: 1.1cqw; letter-spacing: 0.04em; }
+  .g-q:last-child { border-right: 0; }
+  .g-m { text-align: center; color: var(--muted); font-size: 1cqw; padding: 0.6cqh 0; border-bottom: 1px solid var(--navy); background: var(--tint-2); }
+  .g-lab { padding: 1.35cqh 0.6cqw 1.35cqh 0; font-size: 1.15cqw; border-bottom: 1px solid var(--line); display: flex; gap: 0.6cqw; align-items: center; white-space: nowrap; }
+  .g-lab b { color: var(--navy-2); font-variant-numeric: tabular-nums; width: 2.4cqw; }
+  .g-row { grid-column: 2 / span 12; position: relative; border-bottom: 1px solid var(--line); background-image: linear-gradient(to right, var(--line) 1px, transparent 1px); background-size: calc(100% / 12) 100%; }
+  .g-row.alt { background-color: transparent; }
+  .g-bar { position: absolute; top: 32%; height: 36%; background: var(--sub); }
+  .g-bar.core { background: var(--navy); }
+  .g-ms { position: absolute; top: 50%; width: 1.2cqw; height: 1.2cqw; transform: translate(-50%, -50%) rotate(45deg); background: var(--seal); }
+  .g-sec { grid-column: 1 / -1; font-size: 0.95cqw; font-weight: 700; color: var(--navy); padding: 0.6cqh 0 0.3cqh; border-bottom: 1px solid var(--line); background: var(--tint-2); padding-left: 0.4cqw; }
+  .g-gate { grid-column: 2 / span 12; position: relative; height: 4.2cqh; }
+  .g-gate span { position: absolute; top: 0.8cqh; transform: translateX(-100%); font-size: 1cqw; font-weight: 700; color: var(--navy); border: 1px solid var(--navy); padding: 0.2cqh 0.4cqw; white-space: nowrap; background: #fff; }
+  .g-lines { position: absolute; top: 0; bottom: 4.2cqh; left: 23cqw; right: 0; pointer-events: none; }
+  .g-lines i { position: absolute; top: 0; bottom: 0; border-left: 1.5px dashed var(--navy); }
+  .g-leg { display: flex; gap: 2.2cqw; font-size: 1cqw; color: var(--muted); align-items: center; position: absolute; right: 0; bottom: 0; }
+  .g-leg i { display: inline-block; width: 1.8cqw; height: 1.3cqh; margin-right: 0.4cqw; vertical-align: middle; }
+  .g-leg i.d { width: 0.95cqw; height: 0.95cqw; transform: rotate(45deg); background: var(--seal); }
+
+  /* ---------- 10 결론과 다음 단계 ---------- */
+  .end { display: grid; grid-template-columns: 1fr 1fr; gap: 3.2cqw; height: 100%; }
+  .ask { list-style: none; }
+  .ask li { display: grid; grid-template-columns: 4cqw 1fr; gap: 1cqw; padding: 2.1cqh 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .ask li .no { width: 3.2cqw; height: 3.2cqw; border: 2px solid var(--seal); border-radius: 50%; color: var(--seal); font-weight: 800; font-size: 1.1cqw; display: flex; align-items: center; justify-content: center; transform: rotate(-6deg); }
+  .ask li h3 { font-size: 1.28cqw; font-weight: 700; color: var(--ink); line-height: 1.35; }
+  .ask li p { font-size: 1.02cqw; color: var(--muted); margin-top: 0.4cqh; }
+  .concl { margin-top: 3cqh; background: var(--navy); color: #fff; padding: 2cqh 1.6cqw; font-size: 1.15cqw; font-weight: 600; line-height: 1.55; display: flex; align-items: center; gap: 1.8cqw; }
+  .concl .big { font-size: 4.6cqw; font-weight: 800; color: #fff; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; padding-right: 1.8cqw; border-right: 1px solid #5B739E; }
+  .concl .big small { font-size: 1.8cqw; font-weight: 700; margin-left: 0.2cqw; }
+  .concl span { display: inline-block; background: var(--seal); color: #fff; font-size: 0.95cqw; font-weight: 700; padding: 0.3cqh 0.6cqw; margin-right: 0.8cqw; letter-spacing: 0.08em; vertical-align: 0.15em; }
+  .org { display: flex; flex-direction: column; align-items: center; margin-bottom: 2.6cqh; }
+  .org .node { border: 1px solid var(--navy); padding: 1.1cqh 1.6cqw; font-size: 1.25cqw; font-weight: 700; color: var(--navy); background: #fff; text-align: center; line-height: 1.3; }
+  .org .node small { display: block; font-size: 1cqw; color: var(--muted); font-weight: 500; }
+  .org .node.top { background: var(--navy); color: #fff; }
+  .org .node.top small { color: #B9C6DD; }
+  .org .node.pmo { border: 2px solid var(--seal); }
+  .org .v { width: 0; height: 2.2cqh; border-left: 1.5px solid var(--navy); }
+  .org .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8cqw; width: 100%; position: relative; padding-top: 2.2cqh; }
+  .org .row::before { content: ""; position: absolute; top: 0; left: 12.5%; right: 12.5%; height: 2.2cqh; border: 1.5px solid var(--navy); border-bottom: 0; }
+  .org .row .node { font-size: 1.2cqw; padding: 1cqh 0.4cqw; }
+  .nx { width: 100%; border-collapse: collapse; font-size: 1.12cqw; }
+  .nx th { text-align: left; font-size: 1cqw; color: var(--navy); background: var(--tint); padding: 0.8cqh 0.7cqw; border-top: 2px solid var(--navy); font-weight: 700; }
+  .nx td { padding: 1.15cqh 0.7cqw; border-bottom: 1px solid var(--line); }
+  .nx td:first-child { font-weight: 700; color: var(--navy); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .nx tr.first td { background: var(--tint-2); }
+  .nx tr.first td:first-child { color: var(--seal); }
+
+  @media print {
+    html, body { overflow: visible; background: #fff; }
+    .slide { position: relative !important; opacity: 1 !important; visibility: visible !important; transform: none !important; width: 100%; height: 100cqh; break-after: page; }
+  }
+
+  /* 숫자 세로 정렬 */
+  .slide svg text, .slide table { font-variant-numeric: tabular-nums; }
+</style>
+<style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
+  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
+</head>
+<body>
+<div class="sl-frame">
+
+<!-- 01 표지 -->
+<section class="slide active" data-hd-skip>
+  <div class="cv-top"></div>
+  <div class="cv-lock">AI ROASTING</div>
+  <div class="cv-main">
+    <p class="cv-eyebrow">대표이사 보고 · 2026년 12월 경영회의 안건 제3호</p>
+    <h1 class="cv-title">2027 전사 추진계획<br>수익성 회복과 전동화 전환</h1>
+    <div class="cv-bar"></div>
+    <p class="cv-sub">4대 과제에 186억 원을 투자해 영업이익률을 약 5.0%로 끌어올림</p>
+  </div>
+  <aside class="cv-stage">
+    <h4>아젠다</h4>
+    <ol>
+      <li><em>Ⅰ</em>추진 배경</li>
+      <li><em>Ⅱ</em>현황 진단</li>
+      <li><em>Ⅲ</em>목표와 KPI</li>
+      <li><em>Ⅳ</em>4대 핵심 과제</li>
+      <li><em>Ⅴ</em>과제별 책임</li>
+      <li><em>Ⅵ</em>투자 예산</li>
+      <li><em>Ⅶ</em>추진 일정</li>
+      <li class="dec"><em>Ⅷ</em>결정 요청</li>
+    </ol>
+  </aside>
+  <dl class="cv-meta">
+    <div><dt>보고 부서</dt><dd>경영기획실</dd></div>
+    <div><dt>보고 일자</dt><dd>2026. 12. 3.</dd></div>
+    <div><dt>계획 기간</dt><dd>2027. 1. ~ 2027. 12.</dd></div>
+    <div><dt>공개 구분</dt><dd>대외비</dd></div>
+  </dl>
+  <div class="cv-band">
+    <span class="cv-co">한결정밀㈜<small>자동차 전장 부품</small></span>
+    <span class="lock">AI ROASTING</span>
+  </div>
+</section>
+
+<!-- 02 보고 요지 -->
+<section class="slide" data-kicker="보고 요지">
+  <header class="hb"><div class="hb-txt"><p class="hb-kicker">보고 요지</p><h2 class="hb-title" data-hd="title">2027년 영업이익률을 약 5.0%로 끌어올리는 계획임</h2></div></header>
+  <p class="hb-sub" data-hd="sub">2027년 목표 핵심 수치와 아젠다(억 원, %)</p>
+  <div class="bd" data-hd="body">
+    <div class="sum">
+      <div>
+        <div class="sum-box">매출은 4년간 22% 늘었으나 영업이익률은 2026년 3.1%까지 낮아짐</div>
+        <dl class="kf">
+          <div><dt>2027 영업이익률</dt><dd class="hot"><small class="approx">약</small>5.0<small>%</small></dd><p>228 ÷ 4,600 = 4.96%, 3.1% 대비 +1.9%p</p></div>
+          <div><dt>2027 영업이익</dt><dd>228<small>억 원</small></dd><p>2026E 130억 원에 4대 과제 85억 원 반영</p></div>
+          <div><dt>투자</dt><dd>186<small>억 원</small></dd><p>회수 약 1.5년</p></div>
+        </dl>
+        <div class="gae">
+          <p class="sq">추진 방식</p>
+          <p class="ci">4대 과제, 세부 과제 8개, 책임자 8명</p>
+          <p class="sq">요청 사항</p>
+          <p class="ci">계획 확정, 투자 승인, 추진단 신설</p>
+        </div>
+      </div>
+      <div class="map">
+        <h4>아젠다<small>단계 · 내용</small></h4>
+        <ol>
+          <li><span class="n">Ⅰ</span><span class="st">배경</span><span class="t">매출과 이익률의 엇갈림</span></li>
+          <li><span class="n">Ⅱ</span><span class="st">진단</span><span class="t">이익률 하락 요인 분해</span></li>
+          <li><span class="n">Ⅲ</span><span class="st">목표</span><span class="t">2027년 KPI 5개</span></li>
+          <li><span class="n">Ⅳ</span><span class="st">과제</span><span class="t">효과 시작 월과 2027 반영액</span></li>
+          <li><span class="n">Ⅴ</span><span class="st">책임</span><span class="t">세부 과제 정의서</span></li>
+          <li><span class="n">Ⅵ</span><span class="st">예산</span><span class="t">투자 186억 원 배분</span></li>
+          <li><span class="n">Ⅶ</span><span class="st">일정</span><span class="t">12개월 로드맵과 점검</span></li>
+          <li class="dec"><span class="n">Ⅷ</span><span class="st">결정</span><span class="t">승인 요청 3건</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <footer class="ft"><span>한결정밀㈜ 2027 전사 추진계획<span class="cls">대외비</span></span></footer>
+</section>
+
+<!-- 03 추진 배경: 2단 콤보 차트 -->
+<section class="slide" data-hd-nosub>
+  <header class="hb"><div class="hb-txt"><p class="hb-kicker">Ⅰ. 추진 배경</p><h2 class="hb-title" data-hd="title">4년간 매출 22% 증가에도 이익률은 3.1%로 하락함</h2></div></header>
+  <div class="bd" data-hd="body">
+    <div class="split">
+      <div class="chart">
+        <div class="ctitle">매출과 영업이익률 추이, 2022~2026E<small>매출: 억 원 · 이익률: %</small></div>
+        <!-- 눈금 공식 (viewBox 900x470). x = 150 + 연도 순번 × 150 (2022 = 0).
+             위 패널 이익률 선: y = 180 − 이익률(%) × 20, 라벨은 점 위 18 또는 아래 28.
+             아래 패널 매출 막대: 바닥 y = 430, 높이 = 매출(억 원) ÷ 22.5, rect x = 중심 − 35, 폭 70. -->
+        <svg viewBox="0 0 900 470" aria-label="매출 막대와 영업이익률 선 그래프">
+          <text x="0" y="22" font-size="15" font-weight="700" fill="#163061">영업이익률 (%)</text>
+          <line x1="70" y1="190" x2="880" y2="190" stroke="#CDD5E2"/>
+          <line x1="70" y1="110" x2="880" y2="110" stroke="#EDF1F8"/>
+          <polyline points="150,58 300,52 450,76 600,100 750,118" fill="none" stroke="#163061" stroke-width="3"/>
+          <g fill="#fff" stroke="#163061" stroke-width="2.5">
+            <circle cx="150" cy="58" r="6"/><circle cx="300" cy="52" r="6"/><circle cx="450" cy="76" r="6"/><circle cx="600" cy="100" r="6"/>
+          </g>
+          <circle cx="750" cy="118" r="8" fill="#D9512C"/>
+          <g font-size="16" font-weight="700" fill="#163061" text-anchor="middle">
+            <text x="150" y="40">6.1</text><text x="300" y="34">6.4</text><text x="450" y="104">5.2</text><text x="600" y="128">4.0</text>
+          </g>
+          <text x="750" y="152" font-size="22" font-weight="800" fill="#D9512C" text-anchor="middle">3.1</text>
+          <line x1="300" y1="52" x2="800" y2="52" stroke="#5F6878" stroke-dasharray="4 4"/>
+          <text x="808" y="57" font-size="15" fill="#5F6878">고점 6.4</text>
+          <path d="M790 60 L790 112" stroke="#D9512C" stroke-width="2" fill="none"/>
+          <path d="M784 60 L796 60 M784 112 L796 112" stroke="#D9512C" stroke-width="2"/>
+          <text x="808" y="92" font-size="15" font-weight="700" fill="#D9512C">-3.3%p</text>
+
+          <text x="0" y="236" font-size="15" font-weight="700" fill="#163061">매출 (억 원)</text>
+          <line x1="70" y1="430" x2="880" y2="430" stroke="#163061" stroke-width="1.5"/>
+          <g fill="#AEBBD0">
+            <rect x="115" y="278" width="70" height="152"/>
+            <rect x="265" y="265" width="70" height="165"/>
+            <rect x="415" y="257" width="70" height="173"/>
+            <rect x="565" y="251" width="70" height="179"/>
+          </g>
+          <rect x="715" y="244" width="70" height="186" fill="#AEBBD0" stroke="#163061" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <g font-size="15" font-weight="600" fill="#1B1F27" text-anchor="middle">
+            <text x="150" y="268">3,420</text><text x="300" y="255">3,710</text><text x="450" y="247">3,890</text><text x="600" y="241">4,020</text><text x="750" y="234">4,180</text>
+          </g>
+          <g font-size="15" fill="#5F6878" text-anchor="middle">
+            <text x="150" y="456">2022</text><text x="300" y="456">2023</text><text x="450" y="456">2024</text><text x="600" y="456">2025</text><text x="750" y="456">2026E</text>
+          </g>
+        </svg>
+      </div>
+      <div class="side gae">
+        <p class="sq">현황</p>
+        <p class="ci">매출은 2022년 3,420억 원에서 2026E 4,180억 원으로 22% 증가함</p>
+        <p class="ci">영업이익률은 2023년 6.4%를 고점으로 3년 연속 하락해 2026E 3.1%(영업이익 약 130억 원)임</p>
+        <p class="sq">대응 방향</p>
+        <p class="ci"><span class="kw">(제품)</span> 이익률이 높은 전동화 부품 비중 확대</p>
+        <p class="ci"><span class="kw">(원가)</span> 원재료, 품질, 물류 비용의 동시 관리</p>
+        <p class="nt">2026E는 1~10월 실적과 11~12월 전망치의 합임</p>
+      </div>
+    </div>
+    <p class="src"><b>출처:</b> 한결정밀 경영기획실 월간 손익 집계(2026. 11.)</p>
+  </div>
+  <footer class="ft"><span>한결정밀㈜ 2027 전사 추진계획<span class="cls">대외비</span></span></footer>
+</section>
+
+<!-- 04 현황 진단: 폭포 차트 -->
+<section class="slide" data-hd-nosub>
+  <header class="hb"><div class="hb-txt"><p class="hb-kicker">Ⅱ. 현황 진단</p><h2 class="hb-title" data-hd="title">이익률 하락 3.3%p 중 2.5%p가 원재료와 인건비 몫임</h2></div></header>
+  <div class="bd" data-hd="body">
+    <div class="split">
+      <div class="chart">
+        <div class="ctitle">영업이익률 변동 요인 분해, 2023 대비 2026E<small>단위: %p</small></div>
+        <!-- 눈금 공식 (viewBox 900x470). 바닥 y = 420, 1%p = 50. 막대 x = 37 + 순번 × 125, 폭 76.
+             시작·끝 막대: y = 420 − 값 × 50, 높이 = 값 × 50. 요인 막대: 위쪽 y = 420 − (직전 누계와 새 누계 중 큰 값) × 50, 높이 = |요인| × 50.
+             검산: 6.4 − 1.6 − 0.9 − 0.7 − 0.4 + 0.3 = 3.1 -->
+        <svg viewBox="0 0 900 470" aria-label="영업이익률 폭포 차트">
+          <line x1="20" y1="420" x2="890" y2="420" stroke="#163061" stroke-width="1.5"/>
+          <!-- 2023 -->
+          <rect x="37" y="100" width="76" height="320" fill="#163061"/>
+          <text x="75" y="88" font-size="18" font-weight="700" fill="#163061" text-anchor="middle">6.4%</text>
+          <!-- 원재료 -->
+          <rect x="162" y="100" width="76" height="80" fill="#D9512C"/>
+          <text x="200" y="146" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">-1.6</text>
+          <!-- 인건비 -->
+          <rect x="287" y="180" width="76" height="45" fill="#D9512C"/>
+          <text x="325" y="208" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">-0.9</text>
+          <!-- 품질비용 -->
+          <rect x="412" y="225" width="76" height="35" fill="#AEBBD0"/>
+          <text x="450" y="282" font-size="16" font-weight="700" fill="#1B1F27" text-anchor="middle">-0.7</text>
+          <!-- 물류비 -->
+          <rect x="537" y="260" width="76" height="20" fill="#AEBBD0"/>
+          <text x="575" y="302" font-size="16" font-weight="700" fill="#1B1F27" text-anchor="middle">-0.4</text>
+          <!-- 판가 -->
+          <rect x="662" y="265" width="76" height="15" fill="#fff" stroke="#163061" stroke-width="1.5"/>
+          <text x="700" y="255" font-size="16" font-weight="700" fill="#163061" text-anchor="middle">+0.3</text>
+          <!-- 2026 -->
+          <rect x="787" y="265" width="76" height="155" fill="#163061"/>
+          <text x="825" y="253" font-size="18" font-weight="700" fill="#163061" text-anchor="middle">3.1%</text>
+          <!-- connectors -->
+          <g stroke="#5F6878" stroke-dasharray="3 3">
+            <line x1="113" y1="100" x2="162" y2="100"/><line x1="238" y1="180" x2="287" y2="180"/><line x1="363" y1="225" x2="412" y2="225"/><line x1="488" y1="260" x2="537" y2="260"/><line x1="613" y1="280" x2="662" y2="280"/><line x1="738" y1="265" x2="787" y2="265"/>
+          </g>
+          <!-- bracket -->
+          <path d="M162 70 L162 60 L363 60 L363 70" fill="none" stroke="#D9512C" stroke-width="2"/>
+          <text x="262" y="48" font-size="17" font-weight="800" fill="#D9512C" text-anchor="middle">-2.5%p (하락분의 76%)</text>
+          <g font-size="15" fill="#1B1F27" text-anchor="middle">
+            <text x="75" y="446">2023</text><text x="200" y="446">원재료</text><text x="325" y="446">인건비</text><text x="450" y="446">품질비용</text><text x="575" y="446">물류비</text><text x="700" y="446">판가 인상</text><text x="825" y="446">2026E</text>
+          </g>
+        </svg>
+      </div>
+      <div class="side gae">
+        <p class="sq">주요 원인</p>
+        <p class="ci"><span class="kw">(원재료)</span> 구리·알루미늄 단가 상승분의 판가 전가율 20%에 불과</p>
+        <p class="ci"><span class="kw">(인건비)</span> 내연기관 부품 라인 가동률 하락과 함께 단위 인건비 증가</p>
+        <p class="ci"><span class="kw">(품질비용)</span> 불량률 1,800ppm, 재작업·클레임 비용 확대</p>
+        <p class="sq">진단</p>
+        <p class="ci">원재료와 인건비 대응 없이 이익률 회복은 어려움</p>
+        <p class="da">품질비용과 물류비 1.1%p(약 46억 원)는 내부 개선 영역</p>
+        <p class="sq">회복 목표</p>
+        <p class="ci">하락분 3.3%p 중 1.9%p를 2027년에 회복함</p>
+        <p class="nt">판가 인상 +0.3%p는 2025년 단가 협상 반영분임</p>
+      </div>
+    </div>
+    <p class="src"><b>출처:</b> 한결정밀 재무팀 원가 분석(2026. 11.), 경영기획실 재분류</p>
+  </div>
+  <footer class="ft"><span>한결정밀㈜ 2027 전사 추진계획<span class="cls">대외비</span></span></footer>
+</section>
+
+<!-- 05 목표와 KPI: 기준 대비 목표 막대 -->
+<section class="slide">
+  <header class="hb"><div class="hb-txt"><p class="hb-kicker">Ⅲ. 목표와 KPI</p><h2 class="hb-title" data-hd="title">KPI 5개 중 불량률은 1,800ppm에서 900ppm으로 절반을 줄임</h2></div></header>
+  <p class="hb-sub" data-hd="sub">2027년 KPI 5개의 2026E 기준과 목표</p>
+  <div class="bd" data-hd="body">
+    <!-- 막대 공식: width(%) = 값 ÷ 지표별 상한 × 100. 상한은 매출 5,000, 이익률 7.0, 전동화 비중 40, 불량률 2,000, 재고일수 70.
+         b0 = 2026E 기준, b1 = 2027 목표. -->
+    <div class="kpi">
+      <div class="kpi-h"><span>성과지표</span><span>2026E 기준</span><span>기준과 목표 비교</span><span>2027 목표</span><span>변화</span></div>
+      <div class="kpi-r">
+        <div class="kpi-name">매출<small>전사 연결 기준, 억 원</small></div>
+        <div class="kpi-base">4,180</div>
+        <div class="bars2"><i class="b0" style="width:83.6%"></i><i class="b1" style="width:92%"></i></div>
+        <div class="kpi-goal">4,600<small>억 원</small></div>
+        <div class="kpi-delta">+10.0%</div>
+      </div>
+      <div class="kpi-r key">
+        <div class="kpi-name">영업이익률<small>228억 원 ÷ 4,600억 원 = 4.96%</small></div>
+        <div class="kpi-base">3.1%</div>
+        <div class="bars2"><i class="b0" style="width:44.3%"></i><i class="b1" style="width:70.9%"></i></div>
+        <div class="kpi-goal"><small class="approx">약</small>5.0<small>%</small></div>
+        <div class="kpi-delta">+1.9%p</div>
+      </div>
+      <div class="kpi-r">
+        <div class="kpi-name">전동화 부품 매출 비중<small>4분기 매출 기준</small></div>
+        <div class="kpi-base">22%</div>
+        <div class="bars2"><i class="b0" style="width:55%"></i><i class="b1" style="width:87.5%"></i></div>
+        <div class="kpi-goal">35<small>%</small></div>
+        <div class="kpi-delta">+13%p</div>
+      </div>
+      <div class="kpi-r">
+        <div class="kpi-name">공정 불량률<small>낮을수록 좋음, ppm</small></div>
+        <div class="kpi-base">1,800</div>
+        <div class="bars2"><i class="b0" style="width:90%"></i><i class="b1" style="width:45%"></i></div>
+        <div class="kpi-goal">900<small>ppm</small></div>
+        <div class="kpi-delta">-50%</div>
+      </div>
+      <div class="kpi-r">
+        <div class="kpi-name">재고 보유일수<small>낮을수록 좋음, 일</small></div>
+        <div class="kpi-base">64</div>
+        <div class="bars2"><i class="b0" style="width:91.4%"></i><i class="b1" style="width:64.3%"></i></div>
+        <div class="kpi-goal">45<small>일</small></div>
+        <div class="kpi-delta">-19일</div>
+      </div>
+      <div class="kpi-leg"><span><i style="background:var(--sub)"></i>2026E 기준</span><span><i style="background:var(--navy)"></i>2027 목표</span><span><i style="background:var(--seal)"></i>최상위 목표</span><span>※ 막대 길이는 지표별 상한 대비 비율임</span></div>
+    </div>
+    <p class="src"><b>출처:</b> 한결정밀 경영기획실 2027 사업계획 초안(2026. 11.)</p>
+  </div>
+  <footer class="ft"><span>한결정밀㈜ 2027 전사 추진계획<span class="cls">대외비</span></span></footer>
+</section>
+
+<!-- 06 4대 핵심 과제: 체계도 -->
+<section class="slide">
+  <header class="hb"><div class="hb-txt"><p class="hb-kicker">Ⅳ. 4대 핵심 과제</p><h2 class="hb-title" data-hd="title">이익 개선 98억 원 중 85억 원이 4대 과제 몫임</h2></div></header>
+  <p class="hb-sub" data-hd="sub">4대 과제별 2027년 이익 반영액과 효과 시작 월(억 원)</p>
+  <div class="bd" data-hd="body">
+    <div class="tree">
+      <div class="tree-goal"><div class="lab">목표</div><div class="val">2027년 영업이익 <b>228억 원</b><span>2026E 130억 원 + 매출 성장 13억 원 + 4대 과제 <em class="hot">85억 원</em></span></div></div>
+      <div class="tree-link"><i style="left:10.975cqw"></i><i style="left:34.325cqw"></i><i style="left:57.675cqw"></i><i style="left:81.025cqw"></i></div>
+      <!-- 반영액 공식: 세부 과제 2027 반영액 = 연간 효과 × 효과 개월 수 ÷ 12. 효과는 완료 다음 달부터 시작함.
+           1-1 32×9/12=24, 1-2 28×3/12=7 / 2-1 48×5/12=20, 2-2 12×0=0 / 3-1 36×9/12=27, 3-2 12×1/12=1 / 4-1 18×4/12=6, 4-2 14×0=0.
+           .share i 폭 = 과제의 2027 반영액 ÷ 최대 반영액(31) × 100. 반영 비중 = 반영액 ÷ 85. -->
+      <div class="tree-cols">
+        <div class="task">
+          <span class="code">과제 1</span>
+          <h3>전동화 부품 라인 전환</h3>
+          <p class="one">인버터 라인 2기 전환, 효과 4월과 10월</p>
+          <div class="share"><i style="width:100%"></i><em>연간 60억 원 중 52% 반영</em></div>
+          <div class="own"><span>2027 반영액 · 생산본부</span><b>+31억 원</b></div>
+        </div>
+        <div class="task">
+          <span class="code">과제 2</span>
+          <h3>품질비용 절반 감축</h3>
+          <p class="one">검사 자동화 8월, 협력사 등급제 2028년 1월</p>
+          <div class="share"><i style="width:64.5%"></i><em>연간 60억 원 중 33% 반영</em></div>
+          <div class="own"><span>2027 반영액 · 품질경영실</span><b>+20억 원</b></div>
+        </div>
+        <div class="task">
+          <span class="code">과제 3</span>
+          <h3>원재료 구매 단가 인하</h3>
+          <p class="one">단가 재협상 4월, 대체 소재 12종 12월</p>
+          <div class="share"><i style="width:90.3%"></i><em>연간 48억 원 중 58% 반영</em></div>
+          <div class="own"><span>2027 반영액 · 구매본부</span><b>+28억 원</b></div>
+        </div>
+        <div class="task">
+          <span class="code">과제 4</span>
+          <h3>재고·물류 최적화</h3>
+          <p class="one">수요 예측 9월, 물류 거점 통합 2028년 1월</p>
+          <div class="share"><i style="width:19.4%"></i><em>연간 32억 원 중 19% 반영</em></div>
+          <div class="own"><span>2027 반영액 · SCM실</span><b>+6억 원</b></div>
+        </div>
+      </div>
+      <div class="tree-base"><div class="lab">2028 효과</div><div class="val">12개월 모두 반영되면 연간 200억 원임. 매출 성장 13억 원은 이익률 3.1% 유지 시 매출 420억 원 증가분의 이익임</div></div>
+    </div>
+    <p class="src"><b>출처:</b> 경영기획실 과제별 효과 추정(2026. 11.) · 과제 2와 4의 연간 92억 원은 2023년 이후 상승분 46억 원(1.1%p)과 기존 품질비용, 재고 보유비 절감 46억 원의 합</p>
+  </div>
+  <footer class="ft"><span>한결정밀㈜ 2027 전사 추진계획<span class="cls">대외비</span></span></footer>
+</section>
+
+<!-- 07 과제 정의서: 책임 표 -->
+<section class="slide">
+  <header class="hb"><div class="hb-txt"><p class="hb-kicker">Ⅴ. 과제별 책임</p><h2 class="hb-title" data-hd="title">세부 과제 8개마다 책임자와 완료 시점을 지정함</h2></div></header>
+  <p class="hb-sub" data-hd="sub">세부 과제 8개의 책임자, 완료 시점, 성과지표, 예산(억 원)</p>
+  <div class="bd" data-hd="body">
+    <table class="sheet">
+      <thead><tr><th>핵심 과제</th><th>코드</th><th>세부 과제</th><th>책임자</th><th>완료 시점</th><th>성과지표</th><th class="num">예산(억 원)</th></tr></thead>
+      <tbody>
+        <tr><td class="grp" rowspan="2">전동화 라인 전환<small>과제 1 · 92억 원</small></td><td class="cd">1-1</td><td>1호기 설비 도입과 양산 개시</td><td>생산본부장</td><td><span class="due">2027. 3.</span></td><td>1호기 가동률 85%</td><td class="num">48</td></tr>
+        <tr class="gend"><td class="cd">1-2</td><td>2호기 설비 도입과 양산 승인</td><td>생산기술팀장</td><td><span class="due">2027. 9.</span></td><td>4분기 전동화 비중 35%</td><td class="num">44</td></tr>
+        <tr><td class="grp" rowspan="2">품질비용 감축<small>과제 2 · 38억 원</small></td><td class="cd">2-1</td><td>공정 검사 자동화</td><td>품질경영실장</td><td><span class="due">2027. 7.</span></td><td>불량률 900ppm</td><td class="num">30</td></tr>
+        <tr class="gend warn"><td class="cd">2-2</td><td>협력사 품질 등급제 시행</td><td>구매품질팀장</td><td><span class="due q4">2027. 12.</span><span class="ew">조기 경보</span></td><td>입고 불량 50% 감축</td><td class="num">8</td></tr>
+        <tr><td class="grp" rowspan="2">구매 단가 인하<small>과제 3 · 21억 원</small></td><td class="cd">3-1</td><td>원재료 3종 단가 재협상</td><td>구매본부장</td><td><span class="due">2027. 3.</span></td><td>구매 단가 4% 인하</td><td class="num">4</td></tr>
+        <tr class="gend"><td class="cd">3-2</td><td>대체 소재 승인과 전환</td><td>기술연구소장</td><td><span class="due">2027. 11.</span></td><td>전환 품목 12종</td><td class="num">17</td></tr>
+        <tr><td class="grp" rowspan="2">재고·물류 최적화<small>과제 4 · 35억 원</small></td><td class="cd">4-1</td><td>수요 예측 기반 생산 계획</td><td>SCM실장</td><td><span class="due">2027. 8.</span></td><td>재고 보유일수 45일</td><td class="num">14</td></tr>
+        <tr class="gend warn"><td class="cd">4-2</td><td>물류 거점 2곳 통합</td><td>물류팀장</td><td><span class="due q4">2027. 12.</span><span class="ew">조기 경보</span></td><td>물류비 15% 절감</td><td class="num">21</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="6">합계 (세부 과제 8개, 책임자 8명)</td><td class="num">186</td></tr></tfoot>
+    </table>
+    <p class="src"><b>출처:</b> 각 본부 과제 정의서 취합(2026. 11.)</p>
+  </div>
+  <footer class="ft"><span>한결정밀㈜ 2027 전사 추진계획<span class="cls">대외비</span></span></footer>
+</section>
+
+<!-- 08 투자 예산: 면적 분할 -->
+<section class="slide">
+  <header class="hb"><div class="hb-txt"><p class="hb-kicker">Ⅵ. 투자 예산</p><h2 class="hb-title" data-hd="title">투자 186억 원 중 49%를 전동화 라인 전환에 배정함</h2></div></header>
+  <p class="hb-sub" data-hd="sub">과제별 투자 예산과 분기별 집행 계획(억 원, 2027년)</p>
+  <div class="bd" data-hd="body">
+    <!-- 면적 공식: .tm 열 = 92fr : (38+21+35)fr, .tm-r 행 = 38fr : (35+21)fr, .tm-rb 열 = 35fr : 21fr (예산 억 원 그대로).
+         분기 막대: width(%) = 분기 집행액 ÷ 최대 분기(62) × 100. -->
+    <div class="bud">
+      <div class="tm" aria-label="과제별 예산 면적 비교" style="grid-template-columns:92fr 94fr">
+        <div class="cell k1"><div><span class="c">과제 1</span><h3>전동화 부품 라인 전환</h3></div><div class="v">92<small>억 원</small><span>49%</span></div></div>
+        <div class="tm-r" style="grid-template-rows:38fr 56fr">
+          <div class="cell k2"><div><span class="c">과제 2</span><h3>품질비용 감축</h3></div><div class="v">38<small>억 원</small><span>20%</span></div></div>
+          <div class="tm-rb" style="grid-template-columns:35fr 21fr">
+            <div class="cell k4"><div><span class="c">과제 4</span><h3>재고·물류 최적화</h3></div><div class="v">35<small>억 원</small><span>19%</span></div></div>
+            <div class="cell k3"><div><span class="c">과제 3</span><h3>구매 단가 인하</h3></div><div class="v">21<small>억 원</small><span>11%</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="qx">
+        <h4>분기별 집행 계획<small>억 원</small></h4>
+        <div class="tot"><b>186</b><span>억 원</span></div>
+        <p class="cap">세전 영업이익 기준임. 2027년 효과 85억 원, 2028년 월 16.7억 원으로 2028년 7월 초 누적 회수</p>
+        <div class="qrow h"><span class="q">1분기</span><div><div class="bar" style="width:77%"></div></div><span class="n">48</span></div>
+        <div class="qrow h"><span class="q">2분기</span><div><div class="bar" style="width:100%"></div></div><span class="n">62</span></div>
+        <div class="qrow"><span class="q">3분기</span><div><div class="bar" style="width:71%"></div></div><span class="n">44</span></div>
+        <div class="qrow"><span class="q">4분기</span><div><div class="bar" style="width:52%"></div></div><span class="n">32</span></div>
+        <div class="half"><span>상반기 집행</span><b>110억 원 (59%)</b></div>
+        <div class="gae qnote">
+          <p class="ci">설비 발주가 몰린 2분기에 62억 원으로 가장 많이 집행함</p>
+          <p class="ci">하반기 76억 원은 2분기 점검 결과로 집행 여부를 확정함</p>
+        </div>
+      </div>
+    </div>
+    <p class="src"><b>출처:</b> 재무팀 2027 투자 예산안(2026. 11.) · 면적은 과제별 예산 비중, 비중은 반올림 값</p>
+  </div>
+  <footer class="ft"><span>한결정밀㈜ 2027 전사 추진계획<span class="cls">대외비</span></span></footer>
+</section>
+
+<!-- 09 추진 일정: 간트 로드맵 -->
+<section class="slide">
+  <header class="hb"><div class="hb-txt"><p class="hb-kicker">Ⅶ. 추진 일정</p><h2 class="hb-title" data-hd="title">전동화 효과 반영 시점은 1호기 4월, 2호기 10월임</h2></div></header>
+  <p class="hb-sub" data-hd="sub">세부 과제 8개의 12개월 추진 일정과 분기 점검(2027년)</p>
+  <div class="bd" data-hd="body">
+    <!-- 막대 공식: left = (시작 월 − 1) × 8.333%, width = 기간(개월) × 8.333%, 마일스톤 left = 완료 월 × 8.333%. 점검선은 25%, 50%, 75%. -->
+    <div class="gantt">
+      <div></div><div class="g-q">1분기</div><div class="g-q">2분기</div><div class="g-q">3분기</div><div class="g-q">4분기</div>
+      <div class="g-m" style="background:transparent;border-bottom-color:var(--navy)"></div>
+      <div class="g-m">1월</div><div class="g-m">2월</div><div class="g-m">3월</div><div class="g-m">4월</div><div class="g-m">5월</div><div class="g-m">6월</div><div class="g-m">7월</div><div class="g-m">8월</div><div class="g-m">9월</div><div class="g-m">10월</div><div class="g-m">11월</div><div class="g-m">12월</div>
+
+      <div class="g-lab"><b>1-1</b>1호기 설비 도입과 양산 개시</div><div class="g-row"><i class="g-bar core" style="left:0;width:25%"></i><i class="g-ms" style="left:25%"></i></div>
+      <div class="g-lab"><b>1-2</b>2호기 설비 도입과 양산 승인</div><div class="g-row"><i class="g-bar core" style="left:25%;width:50%"></i><i class="g-ms" style="left:75%"></i></div>
+      <div class="g-lab"><b>2-1</b>공정 검사 자동화</div><div class="g-row"><i class="g-bar core" style="left:8.33%;width:50%"></i></div>
+      <div class="g-lab"><b>2-2</b>협력사 품질 등급제 시행</div><div class="g-row"><i class="g-bar" style="left:25%;width:75%"></i></div>
+      <div class="g-lab"><b>3-1</b>원재료 3종 단가 재협상</div><div class="g-row"><i class="g-bar core" style="left:0;width:25%"></i><i class="g-ms" style="left:25%"></i></div>
+      <div class="g-lab"><b>3-2</b>대체 소재 승인과 전환</div><div class="g-row"><i class="g-bar" style="left:33.33%;width:58.33%"></i></div>
+      <div class="g-lab"><b>4-1</b>수요 예측 기반 생산 계획</div><div class="g-row"><i class="g-bar core" style="left:8.33%;width:58.33%"></i></div>
+      <div class="g-lab"><b>4-2</b>물류 거점 2곳 통합</div><div class="g-row"><i class="g-bar" style="left:50%;width:50%"></i></div>
+
+      <div></div>
+      <div class="g-gate"><span style="left:25%">1분기 점검</span><span style="left:50%">2분기 점검</span><span style="left:75%">3분기 점검</span><span style="left:100%">연간 평가</span></div>
+      <div class="g-lines"><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i></div>
+    </div>
+    <div class="g-leg"><span><i style="background:var(--navy)"></i>상반기 착수 핵심 과제</span><span><i style="background:var(--sub)"></i>연중 상시 과제</span><span><i class="d"></i>완료 마일스톤</span><span>점선은 분기 점검 회의</span></div>
+    <p class="src"><b>출처:</b> 경영기획실 2027 실행 일정안(2026. 11.)</p>
+  </div>
+  <footer class="ft"><span>한결정밀㈜ 2027 전사 추진계획<span class="cls">대외비</span></span></footer>
+</section>
+
+<!-- 10 결론과 다음 단계 -->
+<section class="slide">
+  <header class="hb"><div class="hb-txt"><p class="hb-kicker">Ⅷ. 결정 요청</p><h2 class="hb-title" data-hd="title">대표이사 승인 사항은 계획, 투자, 추진단의 3건임</h2></div></header>
+  <p class="hb-sub" data-hd="sub">승인 요청 3건, 추진 체계, 다음 단계(2026년 12월 경영회의)</p>
+  <div class="bd" data-hd="body">
+    <div class="end">
+      <div>
+        <div class="ctitle">승인 요청<small>2026. 12. 경영회의</small></div>
+        <ol class="ask">
+          <li><span class="no">1</span><div><h3>2027 전사 추진계획과 KPI 5개 확정</h3><p>영업이익률 약 5.0%(4.96%), 영업이익 228억 원을 목표로 확정함</p></div></li>
+          <li><span class="no">2</span><div><h3>4대 과제 투자 186억 원 승인</h3><p>상반기 110억 원을 우선 집행하고 분기 점검 결과로 하반기 집행을 조정함</p></div></li>
+          <li><span class="no">3</span><div><h3>전사 추진단(PMO) 신설</h3><p>단장은 COO, 사무국은 경영기획실이 맡고 매월 실적을 보고함</p></div></li>
+        </ol>
+        <div class="concl"><div class="big"><small class="approx">약</small>5.0<small>%</small></div><div><span>결론</span>2027 영업이익률 목표(4.96%)<br>186억 원 투자, 약 1.5년에 회수함</div></div>
+      </div>
+      <div>
+        <div class="ctitle">추진 체계<small>보고선</small></div>
+        <div class="org">
+          <div class="node top">대표이사<small>분기 점검 회의 주관</small></div>
+          <div class="v"></div>
+          <div class="node pmo">전사 추진단 (단장 COO)<small>사무국 경영기획실 · 월간 실적 보고</small></div>
+          <div class="row">
+            <div class="node">과제 1 TF<small>생산본부</small></div>
+            <div class="node">과제 2 TF<small>품질경영실</small></div>
+            <div class="node">과제 3 TF<small>구매본부</small></div>
+            <div class="node">과제 4 TF<small>SCM실</small></div>
+          </div>
+        </div>
+        <table class="nx">
+          <thead><tr><th>시점</th><th>다음 단계</th><th>담당</th></tr></thead>
+          <tbody>
+            <tr class="first"><td>12월 2주</td><td>추진단 구성과 과제 TF 인선</td><td>경영기획실</td></tr>
+            <tr><td>12월 4주</td><td>세부 과제별 실행계획 확정</td><td>각 과제 TF</td></tr>
+            <tr><td>1월 1주</td><td>전사 킥오프와 KPI 공유</td><td>전사 추진단</td></tr>
+            <tr><td>3월 말</td><td>1분기 점검 회의</td><td>대표이사</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <footer class="ft"><span>한결정밀㈜ 2027 전사 추진계획<span class="cls">대외비</span></span></footer>
+</section>
+
+</div>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  // 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
+  var cur = 0;
+  function showSlide(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    slides[cur].classList.remove('active');
+    slides[i].classList.add('active');
+    cur = i;
+  }
+  window.showSlide = showSlide;
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); showSlide(cur + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); showSlide(cur - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); showSlide(0); }
+    else if (e.key === 'End') { e.preventDefault(); showSlide(slides.length - 1); }
+  });
+  var frame = document.querySelector('.sl-frame');
+  frame.addEventListener('click', function (e) {
+    if (e.target.closest('.sl-fs, a, button, input, select, textarea, [role="button"], label')) return;
+    var r = frame.getBoundingClientRect();
+    if (e.clientX - r.left > r.width / 2) showSlide(cur + 1); else showSlide(cur - 1);
+  });
+})();
+</script>
+<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
+  <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <span class="sl-nav-count" aria-live="polite"><span class="sl-nav-cur">1</span> / <span class="sl-nav-total">1</span></span>
+  <button class="sl-nav-btn sl-nav-next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+  <span class="sl-nav-div" aria-hidden="true"></span>
+  <button class="sl-nav-btn sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
+  @media screen {
+    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+    html.sl-black body::before, html.sl-black body::after { display: none !important; }
+  }
+  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+  .sl-nav-btn:focus { outline: none; }
+  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
+     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
+  @media screen {
+    html.sl-pending .sl-frame { visibility: hidden; }
+    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+  }
+  @media print { .sl-cell { display: contents !important; } }
+</style>
+<script>
+(function () {
+  var d = document, root = d.documentElement, W = window;
+  var bar = d.querySelector('.sl-nav');
+  var frame = d.querySelector('.sl-frame');
+  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+
+  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
+  if (frame) {
+    var cs = getComputedStyle(d.body);
+    var bg = cs.backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+      frame.style.backgroundImage = cs.backgroundImage;
+      frame.style.backgroundSize = cs.backgroundSize;
+      frame.style.backgroundRepeat = cs.backgroundRepeat;
+      frame.style.backgroundPosition = cs.backgroundPosition;
+    }
+    root.classList.add('sl-black');
+  }
+
+  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
+  var C = W.SL_SCROLL || {};
+  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  if (canScroll) root.classList.add('sl-pending');
+
+  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
+  function slides() {
+    var scope = frame || d;
+    var all = scope.querySelectorAll(C.slides || '.slide');
+    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+  }
+  function shown(el) {
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+  }
+  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+
+  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
+  function presIndex() {
+    var l = slides(), i;
+    if (C.current) return clamp(C.current(), l.length);
+    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+    return 0;
+  }
+  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+  function presGo(i) {
+    if (C.go) return C.go(i);
+    if (typeof W.showSlide === 'function') return W.showSlide(i);
+    var n = slides().length, k;
+    for (k = 0; k < n; k++) key('ArrowLeft', 37);
+    for (k = 0; k < i; k++) key('ArrowRight', 39);
+  }
+
+  /* ===== 스크롤 모드 ===== */
+  function mark(s, on) {
+    if (act) s.classList.toggle(act, on);
+    s.classList.toggle('sl-seen', on);
+  }
+  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
+  function reveal(k) {
+    if (seen[k]) return;
+    seen[k] = true;
+    var s = list[k];
+    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+    if (fn) {
+      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
+      var els = [];
+      list.forEach(function (el, j) {
+        els.push(el);
+        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+      });
+      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+      var y = W.scrollY, url = location.href;
+      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
+      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+      els.forEach(function (el, j) {
+        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+      });
+      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+      if (W.scrollY !== y) W.scrollTo(0, y);
+    }
+    mark(s, true);
+  }
+  function onIO(entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+    });
+  }
+  function scrollCur() {
+    var n = cells.length;
+    if (!n) return 0;
+    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+    var h = cells[0].getBoundingClientRect().height;
+    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+    return c;
+  }
+  function toCell(i, smooth) {
+    var c = cells[clamp(i, cells.length)];
+    if (!c) return;
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function enterScroll(i) {
+    if (scrollOn || !canScroll) return;
+    list = slides();
+    if (!list.length) return;
+    scrollOn = true;
+    if (seen.length !== list.length) seen = list.map(function () { return false; });
+    i = clamp(i, list.length);
+    seen[i] = true;
+    cells = list.map(function (s) {
+      var c = d.createElement('div');
+      c.className = 'sl-cell';
+      if (cellBg) c.style.cssText = cellBg;
+      s.parentNode.insertBefore(c, s);
+      c.appendChild(s);
+      return c;
+    });
+    root.classList.add('sl-scroll');
+    list.forEach(function (s, k) { mark(s, seen[k]); });
+    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+    cells.forEach(function (c) { io.observe(c); });
+    toCell(i, false);
+    cur = i;
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function leaveScroll() {
+    if (!scrollOn) return;
+    var i = scrollCur();
+    io.disconnect();
+    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+    cells = [];
+    scrollOn = false;
+    root.classList.remove('sl-scroll');
+    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+    W.scrollTo(0, 0);
+    presGo(i);
+    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function scrollStep(dir) {
+    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+    aim = clamp(base + dir, cells.length);
+    aimAt = Date.now();
+    toCell(aim, true);
+  }
+  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+
+  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
+  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+  guard('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key;
+    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+    e.stopImmediatePropagation();
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+  });
+  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+  });
+  guard('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+    var go = t.closest('[data-go]');
+    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+  });
+
+  function sync() {
+    var l = scrollOn ? list : slides(), c = 0;
+    if (scrollOn) c = cur;
+    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+    curEl.textContent = l.length ? c + 1 : 0;
+    totalEl.textContent = l.length;
+    prevBtn.disabled = c <= 0;
+    nextBtn.disabled = c >= l.length - 1;
+  }
+  function step(dir) {
+    if (scrollOn) { scrollStep(dir); return; }
+    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+    setTimeout(sync, 60); setTimeout(sync, 400);
+  }
+  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
+  function toggleFs() {
+    if (!hasFsApi) {
+      if (!canScroll) return;
+      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+      root.classList.toggle('sl-fake', fake);
+      return;
+    }
+    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+  function onFs() {
+    if (isFs()) leaveScroll();
+    else if (!fake) enterScroll(presIndex());
+  }
+  d.addEventListener('fullscreenchange', onFs);
+  d.addEventListener('webkitfullscreenchange', onFs);
+  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+
+  var timer = null;
+  function show() {
+    sync();
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  d.addEventListener('mousemove', show, { passive: true });
+  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+  d.addEventListener('keydown', function (e) {
+    setTimeout(sync, 60); setTimeout(sync, 400);
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'Escape' && fake) toggleFs();
+  });
+  var ticking = 0;
+  W.addEventListener('scroll', function () {
+    if (!scrollOn || ticking) return;
+    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+  }, { passive: true });
+  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
+  var pending = 0;
+  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+  d.addEventListener('transitionend', later, true);
+  W.addEventListener('load', sync);
+
+  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
+  function start() {
+    list = slides();
+    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+    if (canScroll && !isFs()) {
+      var fc = getComputedStyle(frame);
+      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+      enterScroll(h ? h - 1 : presIndex());
+    }
+    root.classList.remove('sl-pending');
+    sync();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+</body>
+</html>

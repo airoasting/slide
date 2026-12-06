@@ -1,0 +1,59 @@
+{
+  "slug": "strategy-atlas",
+  "name": "사업 포트폴리오 지도",
+  "aliases": [
+    "전략 아틀라스",
+    "전략 지도",
+    "로드맵",
+    "전략 교육"
+  ],
+  "tagline": "사업 구역도 한 장을 확대와 이동으로 탐색하며 포트폴리오, 성장 영역, 로드맵을 제시하는 전략 지도입니다.",
+  "mood": [
+    "전략적",
+    "탐색적",
+    "공간적",
+    "차분한",
+    "설명적"
+  ],
+  "occasion": [
+    "중장기 전략 설명",
+    "임원 전략 워크숍",
+    "사내 전략 교육",
+    "사업 포트폴리오 재편",
+    "실행 로드맵 공유"
+  ],
+  "tone": [
+    "분석적",
+    "구조적",
+    "임원급",
+    "안내형"
+  ],
+  "formality": "high",
+  "density": "medium",
+  "palette": {
+    "bg": "#F2F1EC",
+    "accent": "#D9472B",
+    "ink": "#1F2523",
+    "core": "#C6D3BC",
+    "grow": "#EDD29B",
+    "exit": "#D6D4CD",
+    "card": "#FCFBF8",
+    "description": "밝은 도시계획 구역도 종이 위에 세이지(성숙), 오커(성장), 버밀리언 빗금(육성), 회색 빗금(정리) 구역 채움과 차콜 잉크, 결론 값과 시야 프레임에만 버밀리언"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "light",
+  "best_for": "사업 포트폴리오, 어디서 싸울지, 경쟁 지형, 역량 공백, 매출 경로, 로드맵을 하나의 지도 위에서 이어 설명해야 하는 경영진 전략 설명과 사내 전략 교육에 적합함. 사업 단위 3~6개를 데이터만 바꿔 그림.",
+  "avoid_for": "지도 은유가 맞지 않는 단일 지표 보고, 표가 많은 재무 결산, 빠르게 넘기는 속보성 브리핑에는 맞지 않음. 사업 단위가 7개 이상이면 작은 단위를 묶어 6개 이하로 줄이고, 묶을 수 없으면 다른 템플릿을 고름.",
+  "slide_count": 11,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "deck-zoom-atlas",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

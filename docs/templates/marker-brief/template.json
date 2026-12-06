@@ -1,0 +1,60 @@
+{
+  "slug": "marker-brief",
+  "name": "경영진 데이터 브리핑",
+  "aliases": [
+    "마커 브리프",
+    "데이터 브리핑",
+    "리서치 브리핑",
+    "경영진 브리핑"
+  ],
+  "tagline": "순백 지면에 핵심 수치 하나만 형광으로 강조하는 경영진 데이터 브리핑입니다.",
+  "mood": [
+    "명료한",
+    "분석적",
+    "절제된",
+    "데이터 중심",
+    "보고서형"
+  ],
+  "occasion": [
+    "경영진 데이터 브리핑",
+    "원인 분석 보고",
+    "리서치 결과 공유",
+    "경영위원회 결정 요청",
+    "월간 지표 리뷰"
+  ],
+  "tone": [
+    "단정한",
+    "객관적",
+    "임원급",
+    "근거 중심"
+  ],
+  "formality": "high",
+  "density": "medium",
+  "palette": {
+    "bg": "#FFFFFF",
+    "accent": "#FFE45C",
+    "ink": "#141414",
+    "ink_2": "#3D3D3D",
+    "ink_3": "#6E6E6E",
+    "ink_4": "#B0B0B0",
+    "ink_5": "#D9D9D9",
+    "ink_6": "#F0F0F0",
+    "description": "순백 바탕과 잉크 계조만으로 그리고, 형광펜 노랑은 장마다 결론 값 한 곳(제목과 차트의 마커 짝)에만 쓴다. 마무리 장만 잉크 바탕이다."
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "light",
+  "best_for": "전략팀이나 데이터팀이 CEO와 경영진에게 지표 변화의 원인과 대응안을 보고하고 결정을 요청하는 브리핑에 적합함.",
+  "avoid_for": "브랜드 캠페인, 감성 피치, 사진 중심 발표처럼 색과 이미지가 주인공인 덱에는 맞지 않음.",
+  "slide_count": 10,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "deck-scrolly-brief",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

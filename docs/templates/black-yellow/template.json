@@ -1,7 +1,7 @@
 {
   "slug": "black-yellow",
-  "name": "Studio",
-  "tagline": "Black canvas with electric-yellow type; high-voltage design studio aesthetic.",
+  "name": "브랜드 리뉴얼 제안",
+  "tagline": "흑색 바탕에 황색 글자를 쓴 고대비 디자인입니다. 디자인 스튜디오의 강렬한 인상입니다.",
   "mood": [
     "electric",
     "bold",
@@ -34,15 +34,15 @@
     "description": "near-black canvas with one signature electric-yellow that doubles as foreground type AND accent; reverses to yellow-paper mode for breathing room"
   },
   "typography": {
-    "display": "Barlow",
-    "body": "Barlow",
-    "mono": "IBM Plex Mono",
-    "cn": "Noto Sans SC",
-    "style": "broadcast-grotesk display + technical mono captions; ultra-high-contrast typographic system"
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "dark",
   "best_for": "Anything that should feel electric and design-led: studio credentials, creative agency pitches, brand showcases, art-direction reviews, fashion / sneaker brand work. Also a striking unexpected choice for tech, research, or business decks where the speaker wants the deck to *be* a brand statement.",
-  "avoid_for": "Contexts that should feel quiet or institutional \u2014 the black-and-electric-yellow palette is the loudest in the library.",
+  "avoid_for": "Contexts that should feel quiet or institutional, the black-and-electric-yellow palette is the loudest in the library.",
   "slide_count": 12,
-  "navigation": "inline keyboard handler"
+  "navigation": "inline keyboard handler",
+  "aliases": [
+    "Studio"
+  ]
 }

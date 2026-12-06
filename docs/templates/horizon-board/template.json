@@ -1,0 +1,61 @@
+{
+  "slug": "horizon-board",
+  "name": "이사회 의결 문서",
+  "aliases": [
+    "호라이즌 보드",
+    "이사회",
+    "이사회 보고",
+    "중장기 전략",
+    "의안"
+  ],
+  "tagline": "상아색 지면에 먹색 세리프 결론을 배치하고, 주홍 인장으로 의결 요청을 표시하는 이사회 문서입니다.",
+  "mood": [
+    "격식 있는",
+    "절제된",
+    "권위 있는",
+    "문서적",
+    "단단한"
+  ],
+  "occasion": [
+    "이사회 보고",
+    "중장기 전략 보고",
+    "자본 배분 계획",
+    "지주사 포트폴리오 재편",
+    "의결 요청 안건"
+  ],
+  "tone": [
+    "분석적",
+    "임원급",
+    "단정한",
+    "결론 중심"
+  ],
+  "formality": "high",
+  "density": "high",
+  "palette": {
+    "bg": "#F4F0E6",
+    "accent": "#C23B22",
+    "ink": "#1C1A17",
+    "surface": "#EAE4D6",
+    "stone": "#A79E8E",
+    "muted": "#5F584E",
+    "rule": "#D3CBBB",
+    "accent_on_dark": "#E2603F",
+    "description": "상아색 종이 바탕에 먹색 잉크, 주홍 인주색 한 가지만 결론 지점에 쓰고, 표지와 쇼피스 장만 먹색 다크 면으로 뒤집는다"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "mixed",
+  "best_for": "지주사·대기업의 이사회 보고, 중장기 전략과 자본 배분 계획, 포트폴리오 재편, 의결 요청 안건처럼 결론과 숫자를 한 장씩 의결받는 고격식 문서에 맞음.",
+  "avoid_for": "캐주얼한 팀 공유, 제품 런칭, 크리에이티브 피치처럼 가볍고 화려한 톤이 필요한 발표에는 무거움.",
+  "slide_count": 10,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "ppt-strategy-navy-deck",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

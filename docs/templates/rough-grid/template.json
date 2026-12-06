@@ -1,7 +1,7 @@
 {
   "slug": "rough-grid",
-  "name": "Raw Grid",
-  "tagline": "Neo-brutalist deck with thick borders, offset shadows, and a pink/sage/ink palette.",
+  "name": "데모데이 피치",
+  "tagline": "두꺼운 윤곽선과 그림자에 분홍, 녹색, 잉크색을 써서 역동적인 인상을 주는 디자인입니다.",
   "mood": [
     "raw",
     "punchy",
@@ -33,13 +33,15 @@
     "description": "white background with ink-black structure, soft pink and sage green as flat color blocks, hard 3px borders and 6px offset shadows"
   },
   "typography": {
-    "display": "Segoe UI / system-ui",
-    "body": "Segoe UI / system-ui",
-    "style": "system sans set in heavy weights with strong uppercase tracking; functional rather than expressive"
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "light",
   "best_for": "Anything that should feel direct and graphic-confident: founder pitches, accelerator demos, brand decks, indie launches, creator portfolios. Strong for stat slides, comparison tables, and process flows. Equally good for tech, research, or finance when the speaker wants the deck to feel scrappy-confident rather than buttoned-up.",
-  "avoid_for": "Contexts that need to feel soft, warm, or intentionally quiet \u2014 the brutalist borders and offset shadows commit to a graphic voice.",
+  "avoid_for": "Contexts that need to feel soft, warm, or intentionally quiet, the brutalist borders and offset shadows commit to a graphic voice.",
   "slide_count": 10,
-  "navigation": "inline keyboard handler"
+  "navigation": "inline keyboard handler",
+  "aliases": [
+    "Raw Grid"
+  ]
 }
