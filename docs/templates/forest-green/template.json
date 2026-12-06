@@ -1,7 +1,7 @@
 {
   "slug": "forest-green",
   "name": "브랜드 전략 제안",
-  "tagline": "짙은 녹색 바탕에 크림색 글자를 쓴 디자인입니다. 자연, 웰니스 브랜드에 적합합니다.",
+  "tagline": "짙은 숲 녹색과 크림색 장을 번갈아 쓰고 빨강 하나로 결론을 짚는 디자인입니다. 나이테 진행 표시와 빨간 줄기 괘선이 장의 흐름을 이끌어 브랜드 전환, 자문 보고에 적합합니다.",
   "mood": [
     "organic",
     "considered",
@@ -28,7 +28,7 @@
   "density": "medium",
   "palette": {
     "bg": "#192b1b",
-    "bg_alt": "#1e3221",
+    "bg_alt": "#213824",
     "fg": "#d4cfbf",
     "accent": "#c8524a",
     "bg_light": "#e8e4d6",
@@ -40,8 +40,8 @@
   },
   "scheme": "mixed",
   "best_for": "Anything that should feel organic, considered, and grown-up: sustainability and wellness brands, outdoor / nature products, wineries and restaurants, literary or arts decks, advisory deliverables, bilingual EN/CN reports. Also a calm, distinctive choice for tech, research, or business decks that want patience over urgency.",
-  "avoid_for": "Decks that need neon energy or rapid-fire pop, the forest-green canvas and Playfair serif commit to a slow, classical voice.",
-  "slide_count": 12,
+  "avoid_for": "Decks that need neon energy or rapid-fire pop; the forest-green canvas, cream pages and single red accent commit to a patient, evidence-led voice.",
+  "slide_count": 17,
   "navigation": "inline keyboard handler",
   "aliases": [
     "Grove"

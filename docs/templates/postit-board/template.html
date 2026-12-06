@@ -638,6 +638,14 @@
                 radial-gradient(circle at 60% 60%, rgba(165,216,255,0.3) 0%, transparent 50%);
         }
 
+        .photo-frame .plan-inner {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: #fff;
+            border: 1px solid rgba(45, 42, 38, 0.12);
+        }
+        .photo-frame .plan-inner svg { display: block; width: 100%; height: 100%; }
+
         .photo-placeholder {
             font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             font-size: 1.5rem;
@@ -934,12 +942,17 @@
         .hd-slide .compare-list li { padding: 0.55rem 0; }
         .body-note { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 1.5rem; color: var(--ink); text-align: center; margin-top: 1.25rem; font-weight: 600; }
 
-        /* Print styles */
+        /* 인쇄. 모든 장을 한 쪽씩 세로로 늘어놓고, 차트는 애니메이션이 끝난 상태로 찍는다. */
         @media print {
-            .slide {
-                page-break-after: always;
-                min-height: 100cqh;
-            }
+            html, body { height: auto; overflow: visible; }
+            body::before { display: none; }
+            .presentation { height: auto; }
+            .slide { display: flex !important; position: relative; height: 100cqh; break-after: page; page-break-after: always; }
+            .slide.hd-slide { display: grid !important; grid-template-rows: var(--hd-h) minmax(0, 1fr) var(--ft-h); grid-template-columns: 100%; padding: 0; align-items: stretch; justify-items: stretch; justify-content: stretch; align-content: stretch; }
+            .bar-group, .donut-slice, .chart-line { animation: none !important; }
+            .bar-group { transform: none; }
+            .donut-slice { stroke-dashoffset: 0; opacity: 1; }
+            .chart-line { stroke-dashoffset: 0; }
         }
     </style>
 <style id="sl-169">
@@ -1222,13 +1235,32 @@
             <div class="slide-content" data-hd="body">
                 <div class="imgtext-layout">
                     <div class="photo-frame pin tape">
-                        <div class="photo-inner">
-                            <span class="photo-placeholder">[ 강남역점 픽업대 사진 ]</span>
+                        <div class="plan-inner">
+                            <svg viewBox="0 0 400 300" role="img" aria-label="강남역점 매장 평면. 픽업대를 계산대 옆에서 입구 옆으로 옮겼고, 피크 입구 대기 인원은 평균 14명에서 6명으로 줄었음">
+                                <defs><marker id="pb-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2d2a26"/></marker></defs>
+                                <path d="M110 184 H380 V14 H20 V184 H40" fill="none" stroke="#2d2a26" stroke-width="3" stroke-linejoin="round"/>
+                                <line x1="75" y1="196" x2="75" y2="172" stroke="#2d2a26" stroke-width="2.5" marker-end="url(#pb-arrow)"/>
+                                <text x="75" y="212" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="700" fill="#2d2a26">입구</text>
+                                <rect x="240" y="26" width="126" height="34" fill="#ffe066" stroke="#2d2a26" stroke-width="2"/>
+                                <text x="303" y="48" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="700" fill="#2d2a26">계산대</text>
+                                <rect x="296" y="80" width="70" height="30" fill="none" stroke="#2d2a26" stroke-width="2" stroke-dasharray="5 4" opacity="0.6"/>
+                                <text x="331" y="130" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="600" fill="#2d2a26" opacity="0.7">이전 픽업대</text>
+                                <path d="M292 96 C240 96 196 108 184 132" fill="none" stroke="#2d2a26" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#pb-arrow)"/>
+                                <rect x="122" y="138" width="96" height="34" fill="#a5d8ff" stroke="#2d2a26" stroke-width="2"/>
+                                <text x="170" y="160" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="800" fill="#2d2a26">새 픽업대</text>
+                                <text x="20" y="240" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="700" fill="#2d2a26">피크 입구 대기 인원(평균, 명)</text>
+                                <text x="20" y="266" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="600" fill="#2d2a26">이전</text>
+                                <rect x="62" y="252" width="252" height="18" fill="#ff9f9f" stroke="#2d2a26" stroke-width="1.5"/>
+                                <text x="322" y="266" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="800" fill="#2d2a26">14</text>
+                                <text x="20" y="291" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="600" fill="#2d2a26">이후</text>
+                                <rect x="62" y="277" width="108" height="18" fill="#a5d8ff" stroke="#2d2a26" stroke-width="1.5"/>
+                                <text x="178" y="291" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="800" fill="#2d2a26">6</text>
+                            </svg>
                         </div>
                     </div>
                     <div class="text-cluster">
                         <div class="post-it post-it-pink main-text-postit pin">
-                            <span class="label">현장 사진</span>
+                            <span class="label">배치 변경</span>
                             <h3 style="margin-top: 1rem;">입구 옆 픽업대</h3>
                             <p>사전 주문 고객은 줄을 서지 않고 바로 음료를 가져감. 현장 주문 줄은 계산대 앞에만 생김.</p>
                             <p style="margin-top: 1rem;">피크 시간 입구 대기 인원은 평균 14명에서 6명으로 줄었음.</p>

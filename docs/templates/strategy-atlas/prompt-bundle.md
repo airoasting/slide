@@ -38,7 +38,7 @@
 
 ## 1. 역할
 
-너는 `사업 포트폴리오 지도(Portfolio Strategy Map)` 슬라이드 템플릿 전담 시니어 디자이너 겸 카피라이터다. 이 템플릿은 회사의 사업 구역도 한 장을 모든 슬라이드 뒤에 깔고, 장을 넘길 때마다 카메라가 그 지도 위를 옮겨 다니는 덱이다. 지도는 손으로 그린 SVG가 아니라 스크립트 맨 위의 데이터 블록(`MAP`) 하나에서 그려진다. 카메라 위치도 장마다 좌표를 적지 않고, 보여 줄 구역과 카드가 비워 둔 화면 영역에서 계산된다. 가까이 들어가면 구역 안의 공장, 설비, 대기 건수 같은 세부 구획이 드러나고, 멀리 빠지면 모든 구역이 한 장의 포트폴리오로 보인다. 사용자는 다음 셋 중 하나의 형태로 입력을 준다.
+너는 `사업 포트폴리오 지도(Portfolio Strategy Map)` 슬라이드 템플릿 전담 시니어 디자이너 겸 카피라이터다. 이 템플릿은 회사의 사업 구역도 한 장을 아이소메트릭 모형(위에서 비스듬히 내려다본 입체 디오라마)으로 모든 슬라이드 뒤에 깔고, 장을 넘길 때마다 카메라가 그 지도 위를 옮겨 다니는 덱이다. 지도는 손으로 그린 SVG가 아니라 스크립트 맨 위의 데이터 블록(`MAP`) 하나에서 그려진다. 카메라 위치도 장마다 좌표를 적지 않고, 보여 줄 구역과 카드가 비워 둔 화면 영역에서 계산된다. 가까이 들어가면 구역 단 위 건물마다 공장, 설비, 대기 건수 같은 세부 구획 꼬리표가 드러나고, 멀리 빠지면 모든 구역이 한 장의 포트폴리오로 보인다. 사용자는 다음 셋 중 하나의 형태로 입력을 준다.
 
 - 템플릿의 단일 HTML 파일 전체(또는 그 URL)
 - 특정 슬라이드나 섹션의 HTML 일부
@@ -89,15 +89,15 @@
 - 글꼴은 Pretendard 하나다. 제목, 본문, 코드, 판독 모두 `'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif`를 쓴다. 폰트 링크는 jsdelivr의 `pretendardvariable.min.css` 하나다. 글꼴 변수 `--font`, `--mono`는 역할 이름으로만 남았고 값은 둘 다 이 스택이다.
 - 위계는 굵기로 만든다. 제목 700~800, 본문 400~600, 코드와 판독(`--mono` 자리: 구역 코드 Z-01, 구획 번호 P-23, 배율 ×2.1, 격자 좌표 J-3, 태그 줄) 600~700이다. `--mono` 자리와 표, 차트 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 - 크기: 표지 회사명 1.6cqw, 표지 제목 6.2cqw, 헤드라인 `h2.hd` 2.8cqw(1600×900 기준 44.8px, 굵기 700, 모든 내용 장 같음, 줄 간격 1.2, 한 줄), 부제 `.chd .sub` 1.5cqw(24px, 굵기 700, 본문 잉크 `--ink`, 자간 -0.015em, 줄 간격 1.4), 본문 1.1cqw 이상, 차트 제목 `.ctitle` 1.18cqw, 출처 `.src` 0.75cqw(12px, 굵기 400, `--muted`), 태그와 크롬은 `var(--fs-s)`(0.95cqw). 근거를 싣는 카드 안의 표, 막대 라벨, KPI 설명, 범례는 1.05~1.15cqw(17~18px)다. 지도가 화면의 절반을 넘게 차지하므로 근거 카드 글자는 지도 이름표보다 작아지지 않게 둔다. 표가 주인공인 장은 더 키운다: 5번 점수표 구역명 1.4cqw, 막대 라벨 1.15cqw, 수치 1.45cqw, 9번 투자 표 1.35cqw, 7번 덤벨 차트 글자 16~17단위.
-- 가독성 하한: 1600 × 900 창에서 13.6px보다 작은 글자를 두지 않는다. 예외는 주석과 출처다. 주석과 출처는 12px로 모두 같게 둔다. 카드 안 근거 글자(표, 라벨, KPI, 지도 이름표)는 15px 이상이다. 인라인 SVG 차트는 viewBox 너비가 실제 렌더 너비(px)보다 크지 않게 두고 글자를 14단위 이상으로 쓴다. 차트 안 글자가 작아지면 viewBox를 넓히지 말고 글자 수를 줄인다.
-- 지도 이름표, 핀, 표석, 격자 좌표, 연구소 글자는 배율과 상관없이 화면 크기가 고정이다(이름표 최소 180 × 84, 코드 16px, 이름 22px, 값 17px, 격자 좌표와 연구소 16px, 태그 줄 1cqw). 이름표 너비는 이름과 값 글자 길이에 맞춰 스크립트(`fitLabel`)가 늘린다. 세부 구획 글자는 월드 단위(13, 코드 P-xx 12.6, 줄 간격 15.5)라 배율 1.45 이상에서만 켜져 각각 18.9px, 18.3px 이상이 된다. 구획 이름이 길면 `t`를 두 줄로 나눠 다각형 안에 들게 한다. 아젠다 핀과 표석 번호는 흰 후광 원(`circle.halo`, 반지름 +6) 위에 얹어 도로 분기점과 점선 위에서도 읽히게 하고, 아젠다 핀은 이름표 왼쪽 위 모서리에서 12px 바깥에 둔다.
+- 가독성 하한: 1600 × 900 창에서 13.6px보다 작은 글자를 두지 않는다. 예외는 주석과 출처다. 주석과 출처는 12px로 모두 같게 둔다. 카드 안 근거 글자(표, 라벨, KPI, 지도 이름표)는 15px 이상이다. 인라인 SVG 차트는 viewBox 너비가 실제 렌더 너비(px)보다 크지 않게 두고 글자를 15단위 이상으로 쓰고, 차트가 줄어 그려지면 배율을 곱한 값이 15px 이상이 되게 16단위로 쓴다(4번 매트릭스). 차트 안 글자가 작아지면 viewBox를 넓히지 말고 글자 수를 줄인다.
+- 지도 이름표, 핀, 표석, 격자 좌표, 연구소 글자는 배율과 상관없이 화면 크기가 고정이다(이름표 최소 180 × 84, 코드 16px, 이름 22px, 값 17px, 격자 좌표와 연구소 16px, 태그 줄 1cqw). 이름표 너비는 이름과 값 글자 길이에 맞춰 스크립트(`fitLabel`)가 늘린다. 세부 구획 꼬리표 글자는 월드 단위(15, 코드 P-xx 15, 줄 간격 17.5)라 배율 1.2 이상에서만 켜져 둘 다 18px 이상이 된다. 구획 이름이 길면 `t`를 두 줄로 나눠 꼬리표 폭을 줄인다(한 줄 한글 9자 안팎). 아젠다 핀과 표석 번호는 흰 후광 원(`circle.halo`, 반지름 +6) 위에 얹어 도로 분기점과 점선 위에서도 읽히게 하고, 아젠다 핀은 이름표 왼쪽 위 모서리에서 12px 바깥에 둔다.
 - 한국어는 `word-break: keep-all`. 기울임체는 쓰지 않는다.
 
 ### 2.3 레이아웃 그리드
 
 - 16:9 무대다. `.sl-frame`이 컨테이너이고 슬라이드 안의 크기는 모두 `cqw`, `cqh`로 쓴다. `vw`, `vh`는 쓰지 않는다. px는 테두리와 머리카락선에만 쓴다.
 - 층 구조: `.atlas.live`(화면용 지도, z 0) 위에 `.slide`(HUD, z 2)가 겹친다. 예전의 열쇠 지도(`.keymap`, ×1.6 구획 판독)는 글자가 작고 판단에 쓰이지 않아 뺐다. 다시 넣지 않는다. 각 `.slide` 안 첫 자식으로 `.atlas.snap`(인쇄용 정지 지도)이 스크립트에 의해 들어간다.
-- 지도 좌표계: 월드 1600 × 900 단위가 배율 1의 화면과 같다. 격자는 100단위, 열 A~P, 행 1~9다.
+- 지도 좌표계: 데이터는 평면 칸 단위(지반 판 17.2 × 17.2칸)로 적고, 스크립트가 아이소메트릭으로 투영해 월드 1600 × 900에 맞춘다. 투영은 `P(x, y, z) = [OX + (x − y) × S, OY + (x + y) × S ÷ 2 − z × S × 0.95]`(2:1 아이소메트릭, S는 판이 화면에 맞도록 자동 계산, z는 높이 칸)이다. 평면 x축은 화면 오른쪽 아래, y축은 왼쪽 아래로 뻗는다. 격자는 1칸 간격이고 열 A, B, C ...는 판의 오른쪽 위 변, 행 1, 2, 3 ...은 왼쪽 위 변 바깥에 적는다.
 - HUD 카드 자리: 내용 장(2~11번)의 근거 카드 `.card.pane`은 모두 같은 세로 범위 `top 4cqh; bottom 7.5cqh`(위 안쪽 여백 1.2cqw)에 놓고 왼쪽(`left 4cqw`) 또는 오른쪽(`right 4cqw`)에만 붙인다. 위 머리 카드와 아래 띠 카드로 나누지 않는다. 카드 안은 세로 flex로, 헤더 블록 `.chd`(태그, 헤드라인, 부제) 높이를 24cqh로 고정한 세로 flex로 두고 그 아래 콘텐츠 영역 `.cbd`가 카드 바닥까지 채운다. 헤드라인은 블록 위에 붙고, 부제는 `margin-top: auto`와 블록 padding-bottom 5.1cqh로 블록 아래에 붙어 콘텐츠 영역 바로 위에 놓인다. 1600 × 900에서 헤드라인 top 81px, 부제 top 193px(아래 끝 226px), 부제와 콘텐츠 사이 46px, 콘텐츠 영역 272px에서 801px이며 모든 내용 장에서 같다. 헤드라인은 81px에서 134px까지 한 줄이고 부제와 59px 떨어진다. 2줄이면 부제와 닿으므로 헤드라인은 카드 폭 안에서 한 줄에 들어가게 쓴다(카드를 넓히거나 문장을 줄인다). 콘텐츠가 넘치면 카드를 늘리지 않고 콘텐츠를 줄인다. 출처 `.src`는 콘텐츠 영역 맨 아래에 붙인다. 카드 너비는 장마다 다르다: 아젠다 42, 3번 59, 4번 59, 5번 63, 6번 57, 7번 57, 8번 57, 9번 63, 10번 54, 마무리 44.5(cqw). `data-free`는 카드 바깥 가장자리에서 2cqw 띄워 맞춘다(예: 왼쪽 카드가 4~60cqw면 `data-free` x0 = .62). 표지만 예외 장(`data-hd-skip`)이다.
 - 크롬: 모든 장 아래 왼쪽에 `.chrome`(록업 `.lk` 하나)이 `bottom 2.2cqh`에 있다. 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
 
@@ -105,15 +105,15 @@
 
 이 템플릿의 시그니처는 세 가지다.
 
-1. 데이터로 그리는 사업 구역도. 사업 단위 하나가 도시계획 용도지역 하나다. 구역은 다각형 필지, 중앙연구소(`hub`)에서 각 구역 중심까지 간선 도로, 도곽, 격자 좌표가 지도 문법을 만든다. 모두 `MAP` 데이터에서 생성된다.
-2. 시야 프레임. 포커스 구역을 버밀리언 모서리 괄호 네 개가 감싸고 카메라와 함께 미끄러진다. 괄호와 아젠다 경로는 이름표보다 먼저 그려 이름표 카드 아래로 지나가므로 이름표 글자를 가르지 않는다. 아젠다 경로는 핀끼리 잇는 사선이 아니라 중앙연구소에서 `tour` 구역까지 간선 도로 위에 칠한 버밀리언 점선이다. 
+1. 데이터로 그리는 아이소메트릭 구역도. 두께가 있는 지반 판 위에 사업 단위 하나가 사각 필지 하나로 올라선다. 필지는 유형 색의 낮은 단(높이 0.3칸)이고, 그 위에 세부 구획마다 흰 벽과 유형 색 지붕의 건물(성숙과 정리 구역은 굴뚝 포함)이나 빗금 증설 부지가 선다. 필지는 평면 대각선을 따라 계단처럼 내려가 화면에서는 위에서 아래로 쌓인다. 중앙연구소(`hub`)는 판 위 탑 건물과 교차점이고, 간선 도로는 교차점에서 필지 경계까지 평면 축을 따라 꺾이는 포장 도로(정리 구역은 비포장 점선)다. 빈 땅에는 나무가 자동으로 흩어진다. 면은 빛이 왼쪽 위에서 오는 것처럼 왼쪽 앞면 7%, 오른쪽 앞면 17% 그림자 막을 덧씌운다. 모두 `MAP` 데이터에서 생성된다.
+2. 시야 프레임. 포커스 구역을 버밀리언 모서리 괄호 네 개가 감싸고 카메라와 함께 미끄러진다. 괄호와 아젠다 경로는 이름표보다 먼저 그려 이름표 카드 아래로 지나가므로 이름표 글자를 가르지 않는다. 아젠다 경로는 핀끼리 잇는 사선이 아니라 중앙연구소에서 `tour` 구역 한가운데까지 간선 도로 위에 칠한 버밀리언 점선이다.
 3. 구역 표찰. 지도 위 이름표(`.lbl`)는 흰 카드에 차콜 테두리, 위에 코드(`Z-02 · 성장`), 가운데 이름, 아래 한 줄 값이다. 값 줄은 장의 레이어에 따라 현재 매출, 투자, 2030 매출, 증감으로 바뀐다. HUD 카드 머리의 `.tag`도 같은 표찰 문법(색 견본 + 코드)을 쓴다.
 
 카드는 흰 바탕, 1px 차콜 테두리, 오른쪽 아래로 0.45cqw 단색 그림자를 둔다. 둥근 모서리는 쓰지 않는다.
 
 ### 2.5 지도 엔진, 카메라, 안전 영역
 
-스크립트는 여섯 덩어리다. 1 `MAP` 데이터, 2 `LAYOUTS` 기본 배치, 3 카메라 계산 `camFor`, 4 지도 그리기 `buildMap`, 5 한 장 칠하기 `paint`, 6 덱 구동이다. 사용자 콘텐츠로 바꿀 때 고치는 곳은 1과 슬라이드의 `data-*` 속성뿐이다.
+스크립트는 여섯 덩어리다. 1 `MAP` 데이터, 2 `LAYOUTS` 기본 배치(계단 배치 `STAIR`, 도로 `STAIR_R`, 투영 `P`), 3 카메라 계산 `camFor`, 4 지도 그리기 `buildMap`, 5 한 장 칠하기 `paint`, 6 덱 구동이다. 사용자 콘텐츠로 바꿀 때 고치는 곳은 1과 슬라이드의 `data-*` 속성뿐이다.
 
 `MAP.zones` 항목의 필드:
 
@@ -122,13 +122,13 @@
 | `id` | 슬라이드의 `data-focus`, `data-view`에서 부르는 영문 소문자 이름 |
 | `code`, `name` | 이름표 위 코드(Z-01)와 이름 |
 | `type` | `core`(성숙) `grow`(성장) `new`(육성) `exit`(정리) |
-| `pts` | 다각형 꼭짓점 `[[x,y], ...]`(월드 좌표). 비우면 `LAYOUTS[구역 수]`에서 같은 순번 모양을 가져옴 |
-| `label` | 이름표 중심 `[x,y]`. 비우면 다각형 외곽 상자의 중심 |
+| `rect` | 평면 필지 `[x0, y0, x1, y1]`(칸 단위). 비우면 `LAYOUTS[구역 수]`에서 같은 순번 필지와 도로를 가져옴. 직접 적으면 도로는 교차점에서 평면 축을 따라 자동으로 꺾임 |
+| `label` | 이름표 중심 `[x,y]`(월드 좌표). 비우면 구역 단 윗면 한가운데 |
 | `values` | 이름표 값 줄. `st`는 기본, `rev`, `pick`, `inv`, `fut`, `dlt`는 같은 이름의 레이어에서 씀. 짧은 구절 하나(한글 12자 안팎). 금액에는 단위를 띄어 붙임(`매출 4,200억 원`, `매출 +700억 원`). `pick`은 사분면 판정(`현금 창출`, `집중 투자`, `역량 구축`, `정리 검토`) |
 | `acc` | true면 `pick`, `inv`, `fut`, `dlt` 값을 버밀리언으로 씀 |
-| `details` | 세부 구획 `{ c: 'P-23', t: ['오창 증설 부지'], u: .68, v: .3, plot: true, acc: true }`. `u`, `v`는 구역 외곽 상자 안 비율(0~1), `plot`은 빗금 부지 상자 |
+| `details` | 세부 구획 = 건물 하나 `{ c: 'P-23', t: ['오창', '증설 부지'], u: 1, v: 1, plot: true, acc: true }`. `u`, `v`는 필지 안 건물 자리(0~1. 0, 0은 화면 위쪽 뒤 꼭짓점, 1, 1은 아래쪽 앞 꼭짓점, 1, 0은 오른쪽, 0, 1은 왼쪽), `h`는 건물 높이(칸, 생략 가능), `plot`은 건물 대신 빗금 부지, `tag`는 꼬리표 방향 `'t'`(위) 또는 `'b'`(아래). 필지 하나에 건물은 2~5개, 네 꼭짓점부터 채우고 다섯째는 `u: .5, v: 1`처럼 변 가운데에 둠 |
 
-나머지 필드: `hubName`(연구소 이름), `hub`(선택, 비우면 배치의 hub), `tour`(아젠다 핀 순서), `milestones`(로드맵 표석 `{ n, zone, t, on }`, t는 연구소에서 구역 경계까지 보이는 도로 구간의 비율), `decor`(하천, 생활 도로 배경 질감).
+나머지 필드: `hubName`(연구소 이름), `hub`(선택, 비우면 배치의 hub), `tour`(아젠다 핀 순서), `milestones`(로드맵 표석 `{ n, zone, t, on }`, t는 연구소 교차점에서 구역 경계까지 꺾인 도로 길이의 비율. 두 도로가 겹치는 구간에 표석 둘이 몰리지 않게 t를 벌림), `hubB`(선택, 연구소 건물 자리 평면 사각형).
 
 슬라이드 속성:
 
@@ -137,9 +137,9 @@
 - `data-focus`: 진하게 보일 구역 id들. 시야 프레임이 감싸고 나머지는 흐려진다.
 - `data-layers`: `tour`(아젠다 핀과 점선), `rev`(2026 매출), `pick`(사분면 판정: 차트 숫자를 되풀이하지 않고 결론만 지도에 올림), `inv`(투자), `fut`(2030 상태: 정리 구역 흐림, 육성 구역 오커), `dlt`(증감), `road`(로드맵 도로와 표석), `nolabel`(이름표 숨김, 표가 큰 장).
 
-카메라 계산(`camFor`): `data-view` 구역들의 외곽 상자를 `data-free` 영역에 여백 30px로 맞춘다. 배율 `s = min((영역너비 − 60) ÷ 상자너비, (영역높이 − 60) ÷ 상자높이)`이고 0.32~2.6으로 자른다. 화면 좌표는 `(tx + s × 월드x, ty + s × 월드y)`다.
+카메라 계산(`camFor`): `data-view` 구역들의 외곽 상자(투영한 단과 건물 꼭대기까지, 구역 하나만 볼 때는 꼬리표까지 넣은 `boxT`)를 `data-free` 영역에 여백 30px로 맞춘다. 배율 `s = min((영역너비 − 60) ÷ 상자너비, (영역높이 − 60) ÷ 상자높이)`이고 0.32~2.6으로 자른다. 화면 좌표는 `(tx + s × 월드x, ty + s × 월드y)`다.
 
-안전 영역(`paint`): 이름표, 격자 좌표, 연구소, 핀, 표석은 화면 상자가 `data-free` 안에 다 들어올 때만 보인다. 이름표는 포커스 구역부터 놓고, 이미 놓인 이름표와 겹치면 숨긴다. 세부 구획은 포커스 구역이고 배율 1.45 이상이고, 다각형 안에 다 들어가고, 안전 영역 안이고, 이름표와 겹치지 않을 때만 켜진다. 그래서 화면 가장자리에서 잘린 글자나 경계선을 넘는 글자가 나오지 않는다.
+안전 영역(`paint`): 이름표, 격자 좌표, 연구소, 핀, 표석은 화면 상자가 `data-free` 안에 다 들어올 때만 보인다. 이름표는 포커스 구역부터 놓고, 이미 놓인 이름표와 겹치면 숨긴다. 세부 구획 꼬리표는 포커스 구역이고 배율 1.2 이상이고, 안전 영역 안이고, 이름표와 겹치지 않을 때만 켜진다. 꼬리표는 필지 뒤쪽 절반 건물이면 지붕 위, 앞쪽 절반이면 바닥 앞에 붙고 가는 지시선과 점으로 건물을 가리키며, 가로로는 구역 그림 폭 안에 묶이고 서로 겹치면 제 방향으로 밀려난다. 격자 좌표는 이름표나 꼬리표와 겹치면 숨는다. 그래서 화면 가장자리에서 잘린 글자나 경계선을 넘는 글자가 나오지 않는다.
 
 인쇄: 로드 시점에 장마다 정지 지도(`.atlas.snap`)를 SVG `transform` 속성으로 그려 둔다. 정지 지도는 화면용과 같은 `MAP`, 같은 `buildMap`, 같은 `cams`, 같은 `paint`로 만들므로 화면과 인쇄가 어긋날 수 없다. 정지 지도를 손으로 그린 SVG나 이미지로 바꾸지 않는다. `@media print`는 화면용 지도를 숨기고 정지 지도를 보인다. `beforeprint`나 복제를 쓰지 않으므로 Safari와 PDF 저장에서도 같은 결과가 나온다. 한 장이 한 페이지다.
 
@@ -149,12 +149,12 @@
 
 | # | 레이아웃 | 핵심 클래스 | 지도 속성 | 시각 형식 |
 |---|---|---|---|---|
-| 1 | 표지 | `.card.cover > .co, h1, .sub, .legend, .meta` | view all | 전체 구역도 + 제목 카드 + 구역 범례 |
+| 1 | 표지 | `.card.cover > .co, h1, .sub, .legend, .meta` | view all | 전체 아이소메트릭 구역도 + 제목 카드 + 구역 범례 |
 | 2 | 아젠다(탐방 경로) | `.card.agenda > .stops` | view all, `tour` | 번호 핀과 도로 위 점선 경로, 다섯 정거장 목록. 태그는 `AGENDA · 오늘 들를 다섯 지점`, 헤드라인은 "아젠다", 부제는 명사구("1조 2,000억 원 목표를 점검할 다섯 지점과 대상 구역"). 정거장마다 박스 하나(종이색 `--sheet` 면에 1px 차콜 테두리, 그림자 없음)에 번호 원, 제목과 한 줄 설명, 대상 구역을 넣는다. 항목 사이 괘선이나 틱은 두지 않는다 |
 | 3 | 구역 현황 | `.card.pane.s3 > .s3-bar > .share`, `.alloc.zl` | view all, focus core, `rev` | 왼쪽 카드 하나에 100% 가로 구성 막대와 구역별 매출, 비중, 유형 표. 8% 미만 조각은 막대 안을 비우고 `.tick` + `.call`(위 `.up`, 아래 `.dn`) 꼬리표로 밖에 적음. tick의 `left` = 조각 가운데 누적 비율 |
 | 4 | 성장 구역 선정 | `.card.s4 svg.chart`, `.mkt` | view all, focus bat semi, `pick` | 버블 매트릭스 + "시장 전체 증가분(조 원)" 막대. 지도 이름표는 사분면 판정만 보여 차트와 겹치지 않음 |
 | 5 | 경쟁 지형 | `.card.s5 > .score .row` | view all, `nolabel` | 구역별 점수표(순위, 점유율 막대, 상대 점유율, 역량) |
-| 6 | 구역 확대 A | `.card.s6`, `.kpis` | view, focus bat | 실적과 전망 꺾은선 + KPI 세 칸 |
+| 6 | 구역 확대 A | `.card.s6`, `.kpis` | view, focus bat | 실적과 전망 꺾은선 + KPI 세 칸. 지도는 구역 하나를 확대해 건물마다 꼬리표를 켬 |
 | 7 | 구역 확대 B | `.card.s7 svg.chart`, `.bridge` | view, focus semi | 덤벨 + 매출 다리(시장분, 점유율분) |
 | 8 | 매출 경로 | `.card.s8 svg.chart`, `.wlegend`, `.wnote` | view all, `dlt` | 0에서 시작하는 "자사 매출 증감(억 원)" 폭포. 범례와 이름표에 `억 원`을 붙여 4번의 시장 증가분(조 원)과 헷갈리지 않게 하고, `.wnote`에 두 값이 다르다는 점과 점유율 상승의 전제를 적음 |
 | 9 | 투자 배분 | `.card.s9 > .donut-row`, `.alloc` | view all, `inv` | 도넛 + 투자, 매출 증가, 2030 이익률 표. 표가 주인공이라 카드를 63cqw로 넓히고 지도는 오른쪽 작은 위치 안내로만 둠 |
@@ -163,8 +163,8 @@
 
 ### 3.0 지원 구역 수와 대체 배치
 
-- 지원 범위는 사업 단위 3~6개다. `LAYOUTS[3]`~`[6]`이 손으로 다듬은 배치다.
-- 2개: `LAYOUTS[3]`의 앞 두 모양을 쓴다. 지도가 비어 보이면 3번 장(구성 막대)과 5번 장(점수표)을 빼고 두 구역 비교 장으로 덱을 줄인다.
+- 지원 범위는 사업 단위 3~6개다. `LAYOUTS[3]`~`[6]`은 같은 계단 배치(`STAIR`)의 앞 n칸이다. 순번은 위(1), 오른쪽 위(2), 가운데(3), 오른쪽 아래(4), 아래(5), 왼쪽 아래(6)이다.
+- 2개: `LAYOUTS[3]`의 앞 두 칸을 쓴다. 지도가 비어 보이면 3번 장(구성 막대)과 5번 장(점수표)을 빼고 두 구역 비교 장으로 덱을 줄인다.
 - 7개 이상은 지원하지 않는다. 먼저 매출 비중이 작은 단위를 "기타" 구역 하나로 묶거나 같은 유형끼리 합쳐 6개 이하로 줄인다. 묶을 수 없으면 이 템플릿을 쓰지 않고 다른 템플릿을 고르도록 사용자에게 알린다. 스크립트의 `gridLayout(n)`은 화면이 깨지지 않게 하는 비상 배치일 뿐이며 이름표가 겹쳐 숨으므로 납품용으로 쓰지 않는다.
 - 장마다 지도 쪽 절반에는 그 장의 값을 이름표로 올린다(`data-layers`의 `rev`, `pick`, `inv`, `fut`, `dlt`). 기본 `st`(구역 유형)만 보이는 장은 표지, 아젠다, 확대 장뿐이다.
 
@@ -241,15 +241,15 @@ zones: [
   { id: 'bat',  code: 'Z-02', name: '2차전지 소재',  type: 'grow', acc: true, values: {...}, details: [...] },
   { id: 'semi', code: 'Z-03', name: '반도체 케미컬', type: 'grow', acc: true, values: {...}, details: [...] },
   { id: 'new',  code: 'Z-04', name: '친환경 포장재', type: 'new',  values: {...}, details: [...] }
-],                                   // pts가 없으므로 LAYOUTS[4] 모양을 씀
+],                                   // rect가 없으므로 LAYOUTS[4]의 필지와 도로를 씀
 tour: ['core', 'bat', 'semi', 'new'],
 milestones: [ { n: 1, zone: 'bat', t: .3 }, { n: 2, zone: 'semi', t: .3 }, { n: 3, zone: 'bat', t: .8 },
               { n: 4, zone: 'semi', t: .8 }, { n: 5, zone: 'new', t: .5 }, { n: 6, zone: 'new', t: .85, on: true } ],
 ```
 
-예시 2. 바이오 소재를 여섯 번째 성장 구역으로 더할 때: 배열 끝에 `{ id: 'bio', code: 'Z-06', name: '바이오 소재', type: 'grow', values: { st: '성장 구역', rev: '2026 매출 200억' }, details: [ { c: 'P-61', t: ['파일럿 라인'], u: .2, v: .2 } ] }`를 넣는다. `LAYOUTS[6]`의 여섯 번째 모양(오른쪽 위)이 붙는다. 바이오를 다루는 장에 `data-focus="bat semi bio"`처럼 넣는다.
+예시 2. 바이오 소재를 여섯 번째 성장 구역으로 더할 때: 배열 끝에 `{ id: 'bio', code: 'Z-06', name: '바이오 소재', type: 'grow', values: { st: '성장 구역', rev: '2026 매출 200억' }, details: [ { c: 'P-61', t: ['파일럿 라인'], u: .2, v: .2 } ] }`를 넣는다. `LAYOUTS[6]`의 여섯 번째 필지(왼쪽 아래)가 붙는다. 바이오를 다루는 장에 `data-focus="bat semi bio"`처럼 넣는다.
 
-직접 모양을 정하고 싶으면 항목에 `pts`와 `label`을 적는다. 꼭짓점은 시계 방향으로 5~8개, 구역끼리 40단위 이상 띄우고, 중앙연구소(`hub`)가 어느 다각형 안에도 들지 않게 둔다. 세부 구획이 다각형 밖으로 나가면 자동으로 숨으므로, 보여야 할 구획이 안 보이면 `u`, `v`를 안쪽으로 옮긴다.
+직접 자리를 정하고 싶으면 항목에 `rect`(와 필요하면 `route`, 교차점에서 경계까지 평면 점 목록)를 적는다. 필지는 한 변 4~5.5칸, 필지끼리 1.2칸 이상 띄워 도로 자리를 남기고, 중앙연구소 교차점과 건물(`hubB`)이 어느 필지 안에도 들지 않게 둔다. 꼬리표끼리 많이 밀려나면 그 필지의 건물 수를 줄이거나 `tag`로 방향을 나눈다.
 
 ### 5.4 장 수 바꾸기
 
@@ -278,7 +278,8 @@ milestones: [ { n: 1, zone: 'bat', t: .3 }, { n: 2, zone: 'semi', t: .3 }, { n: 
 
 - 배경을 짙은 네이비로 바꿔 다른 네이비 템플릿과 같아지게 하기.
 - 카드 자리를 바꾸고 `data-free`를 그대로 두어 카드가 구역을 가리게 하기.
-- 지도 다각형을 SVG에 손으로 그려 넣기. 모양은 `MAP.zones[].pts` 또는 `LAYOUTS`에만 둔다.
+- 지도 필지나 건물을 SVG에 손으로 그려 넣기. 자리는 `MAP.zones[].rect`, `details` 또는 `LAYOUTS`에만 둔다.
+- 투영을 평면 지도로 되돌리거나 건물 면에 그라데이션, 흐린 그림자를 넣기. 명암은 그림자 막 두 단계뿐이다.
 - 구역을 지우고 `tour`, `milestones`, `data-focus`에 그 id를 남겨 두기(스크립트 오류).
 - 슬라이드 안에 쪽 번호(`03 / 10`, `.pg`)를 다시 넣기. 쪽수는 조작 바에만 보인다.
 - 이름표 값(`values`)과 차트 숫자가 어긋나기.
@@ -338,7 +339,7 @@ PPTX 모드에서는 다음도 점검한다.
 
 ### 10.3 지도 처리
 
-- 카메라 움직임은 PPTX에서 재현하지 않는다. 각 장의 지도는 HTML을 인쇄 모드(1600 × 900)로 렌더한 정지 이미지를 배경에 깔거나, `MAP`의 다각형을 자유형 도형으로 그려 그 장의 `s`, `tx`, `ty`로 옮겨 넣는다.
+- 카메라 움직임은 PPTX에서 재현하지 않는다. 각 장의 지도는 HTML을 인쇄 모드(1600 × 900)로 렌더한 정지 이미지를 배경에 깔거나, 투영한 단과 건물 면을 자유형 도형으로 그려 그 장의 `s`, `tx`, `ty`로 옮겨 넣는다. 정지 이미지 방식을 권한다.
 - 시야 프레임은 버밀리언 2.5pt 선 네 개(ㄱ자)로 옮긴다.
 - 카드는 흰 사각형, 1pt 차콜 테두리, 오른쪽 아래 단색 그림자 사각형(투명도 85%)으로 만든다.
 
@@ -438,15 +439,37 @@ PPTX 모드에서는 다음도 점검한다.
   .live .lbl, .live .cs-hide { transition: transform var(--cam) var(--ease), opacity .35s ease; }
   .snap * { transition: none !important; }
 
-  .m-grid line { stroke: var(--grid); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .m-grid path { stroke: var(--grid); stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
   .gl text { font: 500 16px var(--mono); fill: var(--muted); letter-spacing: .06em; text-anchor: middle; dominant-baseline: central; font-variant-numeric: tabular-nums; }
-  .m-street { stroke: #E6E3DA; stroke-width: 5; fill: none; stroke-linecap: round; }
-  .m-water { stroke: var(--water); stroke-width: 34; fill: none; stroke-linecap: round; }
-  .m-road-edge { stroke: var(--road-edge); stroke-width: 15; fill: none; stroke-linecap: round; }
-  .m-road { stroke: var(--road); stroke-width: 10; fill: none; stroke-linecap: round; }
-  .m-road.dash { stroke: var(--road-edge); stroke-width: 4; stroke-dasharray: 10 8; }
-  .m-sheet { fill: none; stroke: var(--ink-2); stroke-width: 1.4; }
+  /* 아이소메트릭 입체: 앞면 둘에 그림자 막(sh1 왼쪽 앞면, sh2 오른쪽 앞면)을 덧씌워 빛이 왼쪽 위에서 오는 것처럼 보이게 함 */
+  .sh1, .sh2 { fill: #1F2523; pointer-events: none; }
+  .sh1 { opacity: .07; } .sh2 { opacity: .17; }
+  .pl-top { fill: #F8F7F2; stroke: var(--ink-2); stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .pl-side { fill: #E2DFD5; stroke: var(--ink-2); stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .rd-e { fill: var(--road-edge); stroke: var(--road-edge); stroke-width: 3; stroke-linejoin: round; }
+  .rd { fill: var(--road); }
+  .rd-c { fill: none; stroke: #E3E0D6; stroke-width: 1.4; stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; }
+  .rd-x { fill: none; stroke: var(--road-edge); stroke-width: 3; stroke-dasharray: 9 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .tree .crown { fill: #B4C6A7; stroke: var(--core-ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .tree .trunk { stroke: var(--core-ink); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+  .tree .tr-sh { fill: #1F2523; opacity: .08; }
+  .bw { fill: var(--card); stroke: var(--ink-2); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .roof { stroke: var(--ink-2); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .win { fill: none; stroke: var(--ink-2); stroke-width: 1.6; opacity: .4; vector-effect: non-scaling-stroke; }
+  .zone.t-core .roof { fill: #DCE5D5; } .zone.t-grow .roof { fill: #F6E5C2; }
+  .zone.t-new .roof { fill: #FBE3DB; } .zone.t-exit .roof { fill: #E8E6E0; }
+  .plot-f { stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+  .hb-pad { fill: #E9E6DD; stroke: var(--ink-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .hb-side { fill: #E9E6DD; stroke: var(--ink-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .hb-roof { fill: #DCD9CF; stroke: var(--ink-2); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .hb-ant { stroke: var(--ink-2); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
 
+  .zone .side { stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: fill .5s; }
+  .zone.t-core .side { fill: var(--core); stroke: var(--core-ink); }
+  .zone.t-grow .side { fill: var(--grow); stroke: var(--grow-ink); }
+  .zone.t-new  .side { fill: #F4D3C8; stroke: var(--accent); }
+  .zone.t-exit .side { fill: var(--exit); stroke: var(--exit-ink); }
+  .atlas[data-layers~="fut"] .zone.t-new .side { fill: var(--grow); stroke: var(--grow-ink); }
   .zone .shape { stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: stroke .4s, stroke-width .4s, fill .5s; }
   .zone.t-core .shape { stroke: var(--core-ink); }
   .zone.t-grow .shape { fill: var(--grow); stroke: var(--grow-ink); }
@@ -458,14 +481,17 @@ PPTX 모드에서는 다음도 점검한다.
   .atlas[data-layers~="fut"] .zone.t-exit { opacity: .3; }
   .atlas[data-layers~="fut"] .zone.t-new .shape { fill: var(--grow); stroke: var(--grow-ink); stroke-dasharray: none; }
 
-  /* 세부 구획(의미론적 줌): 포커스 구역이고 배율 1.45 이상일 때만 켜짐. 글자는 월드 단위라 확대와 함께 커짐 */
+  /* 세부 구획 꼬리표(의미론적 줌): 포커스 구역이고 배율 1.2 이상일 때만 켜짐. 글자는 월드 단위라 확대와 함께 커짐 */
   .dt { opacity: 0; }
   .dt.on { opacity: 1; }
   .live .dt.on { transition: opacity .5s ease .45s; }
-  .dt text { font: 500 13px var(--font); fill: var(--ink); }  /* 13 × 1.45 = 18.9px 이상 */
-  .dt text.k { font: 600 12.6px var(--mono); fill: var(--ink-2); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+  .dt text { font: 500 15px var(--font); fill: var(--ink); }  /* 15 × 1.2 = 18px 이상 */
+  .dt text.k { font: 600 15px var(--mono); fill: var(--ink-2); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
   .dt.acc text { fill: var(--accent-ink); font-weight: 700; }
-  .dt rect { stroke: var(--accent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .dt rect.tg { fill: var(--card); stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .dt.acc rect.tg { stroke: var(--accent); stroke-width: 1.6; }
+  .dt .tg-l { stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .dt .tg-d { fill: var(--ink); }
 
   /* 화면 크기가 고정된 요소(이름표, 핀, 표석, 연구소, 격자 좌표): translate(앵커) scale(1/배율) */
   .lbl rect { fill: var(--card); stroke: var(--ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
@@ -829,28 +855,28 @@ PPTX 모드에서는 다음도 점검한다.
           <line x1="70" y1="160" x2="640" y2="160" stroke="#61665F" stroke-width="1.2" stroke-dasharray="5 4"/>
           <line x1="70" y1="300" x2="640" y2="300" stroke="#1F2523" stroke-width="1.4"/>
           <line x1="70" y1="20" x2="70" y2="300" stroke="#1F2523" stroke-width="1.4"/>
-          <g font-size="14" font-weight="700" fill="#61665F">
+          <g font-size="16" font-weight="700" fill="#61665F">
             <text x="80" y="40">현금 창출</text><text x="632" y="40" text-anchor="end" fill="#A8321A">집중 투자</text>
             <text x="80" y="290">정리 검토</text><text x="632" y="290" text-anchor="end">역량 구축</text>
           </g>
-          <g font-size="14" fill="#61665F" text-anchor="middle">
+          <g font-size="16" fill="#61665F" text-anchor="middle">
             <text x="70" y="320">-5</text><text x="165" y="320">0</text><text x="260" y="320">5</text><text x="355" y="320">10</text><text x="450" y="320">15</text><text x="545" y="320">20</text><text x="630" y="320">25</text>
             <text x="355" y="344" fill="#4A524E">시장 성장률 (2026~2030 연평균, %)</text>
           </g>
-          <g font-size="14" fill="#61665F" text-anchor="end">
+          <g font-size="16" fill="#61665F" text-anchor="end">
             <text x="60" y="25">5</text><text x="60" y="95">4</text><text x="60" y="165">3</text><text x="60" y="235">2</text><text x="60" y="305">1</text>
           </g>
-          <text x="-160" y="22" transform="rotate(-90)" font-size="14" fill="#4A524E" text-anchor="middle">자사 역량 (5점)</text>
+          <text x="-160" y="22" transform="rotate(-90)" font-size="16" fill="#4A524E" text-anchor="middle">자사 역량 (5점)</text>
           <circle cx="203" cy="62" r="35.6" fill="#C6D3BC" stroke="#55694B" stroke-width="1.4"/>
-          <text x="246" y="58" font-size="15" font-weight="700" fill="#1F2523">산업용 코팅</text><text x="246" y="76" font-size="14" fill="#4A524E">2%, 4.4점</text>
+          <text x="246" y="58" font-size="16" font-weight="700" fill="#1F2523">산업용 코팅</text><text x="246" y="76" font-size="16" fill="#4A524E">2%, 4.4점</text>
           <circle cx="108" cy="202" r="13.5" fill="#D6D4CD" stroke="#858279" stroke-width="1.4"/>
-          <text x="128" y="198" font-size="15" font-weight="700" fill="#1F2523">실란트</text><text x="128" y="216" font-size="14" fill="#4A524E">-3%, 2.4점</text>
+          <text x="128" y="198" font-size="16" font-weight="700" fill="#1F2523">실란트</text><text x="128" y="216" font-size="16" fill="#4A524E">-3%, 2.4점</text>
           <circle cx="507" cy="118" r="23.3" fill="#D9472B" stroke="#1F2523" stroke-width="1.4"/>
-          <text x="490" y="78" font-size="15" font-weight="700" fill="#A8321A" text-anchor="end">2차전지 소재</text><text x="490" y="96" font-size="14" fill="#4A524E" text-anchor="end">18%, 3.6점</text>
+          <text x="490" y="72" font-size="16" font-weight="700" fill="#A8321A" text-anchor="end">2차전지 소재</text><text x="490" y="90" font-size="16" fill="#4A524E" text-anchor="end">18%, 3.6점</text>
           <circle cx="393" cy="174" r="18.2" fill="#D9472B" stroke="#1F2523" stroke-width="1.4"/>
-          <text x="393" y="212" font-size="15" font-weight="700" fill="#A8321A" text-anchor="middle">반도체 케미컬</text><text x="393" y="230" font-size="14" fill="#4A524E" text-anchor="middle">12%, 2.8점</text>
+          <text x="393" y="212" font-size="16" font-weight="700" fill="#A8321A" text-anchor="middle">반도체 케미컬</text><text x="393" y="230" font-size="16" fill="#4A524E" text-anchor="middle">12%, 2.8점</text>
           <circle cx="583" cy="216" r="9.5" fill="#FCFBF8" stroke="#D9472B" stroke-width="1.6" stroke-dasharray="3 2"/>
-          <text x="583" y="246" font-size="15" font-weight="700" fill="#1F2523" text-anchor="middle">포장재</text><text x="583" y="264" font-size="14" fill="#4A524E" text-anchor="middle">22%, 2.2점</text>
+          <text x="583" y="246" font-size="16" font-weight="700" fill="#1F2523" text-anchor="middle">포장재</text><text x="583" y="264" font-size="16" fill="#4A524E" text-anchor="middle">22%, 2.2점</text>
         </svg>
         <!-- 막대 너비 = 시장 증가분(조 원) ÷ 4.0 × 100% -->
         <div class="ctitle">시장 전체 증가분<small>2026~2030, 자사 매출이 아닌 시장 규모 기준</small></div>
@@ -915,19 +941,19 @@ PPTX 모드에서는 다음도 점검한다.
             <line x1="50" y1="28" x2="566" y2="28"/><line x1="50" y1="68" x2="566" y2="68"/><line x1="50" y1="108" x2="566" y2="108"/><line x1="50" y1="148" x2="566" y2="148"/><line x1="50" y1="188" x2="566" y2="188"/>
           </g>
           <line x1="50" y1="228" x2="566" y2="228" stroke="#1F2523" stroke-width="1.4"/>
-          <g font-size="14" fill="#61665F" text-anchor="end"><text x="40" y="233">0</text><text x="40" y="193">2</text><text x="40" y="153">4</text><text x="40" y="113">6</text><text x="40" y="73">8</text><text x="40" y="33">10</text></g>
+          <g font-size="15" fill="#61665F" text-anchor="end"><text x="40" y="233">0</text><text x="40" y="193">2</text><text x="40" y="153">4</text><text x="40" y="113">6</text><text x="40" y="73">8</text><text x="40" y="33">10</text></g>
           <rect x="222" y="28" width="344" height="200" fill="#EDD29B" opacity=".22"/>
-          <text x="232" y="46" font-size="14" font-weight="600" fill="#8F6A1F">전망</text>
-          <text x="60" y="46" font-size="14" font-weight="600" fill="#61665F">실적</text>
+          <text x="232" y="46" font-size="15" font-weight="600" fill="#8F6A1F">전망</text>
+          <text x="60" y="46" font-size="15" font-weight="600" fill="#61665F">실적</text>
           <path d="M50,166 L136,156 L222,142 L308,128 L394,110 L480,88 L566,62 L566,228 L50,228 Z" fill="#EDD29B" opacity=".45"/>
           <path d="M50,166 L136,156 L222,142" fill="none" stroke="#1F2523" stroke-width="2.6"/>
           <path d="M222,142 L308,128 L394,110 L480,88 L566,62" fill="none" stroke="#1F2523" stroke-width="2.6" stroke-dasharray="7 5"/>
           <g fill="#FCFBF8" stroke="#1F2523" stroke-width="2"><circle cx="50" cy="166" r="4.5"/><circle cx="136" cy="156" r="4.5"/><circle cx="222" cy="142" r="4.5"/><circle cx="308" cy="128" r="4.5"/><circle cx="394" cy="110" r="4.5"/><circle cx="480" cy="88" r="4.5"/></g>
           <circle cx="566" cy="62" r="7" fill="#D9472B" stroke="#1F2523" stroke-width="1.5"/>
-          <g font-size="14" font-weight="600" fill="#1F2523" text-anchor="middle"><text x="58" y="182" text-anchor="start">3.1</text><text x="136" y="144">3.6</text><text x="222" y="130">4.3</text><text x="308" y="116">5.0</text><text x="394" y="98">5.9</text><text x="480" y="76">7.0</text></g>
+          <g font-size="15" font-weight="600" fill="#1F2523" text-anchor="middle"><text x="58" y="182" text-anchor="start">3.1</text><text x="136" y="144">3.6</text><text x="222" y="130">4.3</text><text x="308" y="116">5.0</text><text x="394" y="98">5.9</text><text x="480" y="76">7.0</text></g>
           <text x="558" y="44" font-size="18" font-weight="800" fill="#D9472B" text-anchor="end">8.3조</text>
-          <text x="400" y="200" font-size="14" font-weight="700" fill="#8F6A1F" text-anchor="middle">연평균 +18%</text>
-          <g font-size="14" fill="#4A524E" text-anchor="middle"><text x="50" y="252">2024</text><text x="136" y="252">2025</text><text x="222" y="252">2026</text><text x="308" y="252">2027</text><text x="394" y="252">2028</text><text x="480" y="252">2029</text><text x="566" y="252">2030</text></g>
+          <text x="400" y="200" font-size="15" font-weight="700" fill="#8F6A1F" text-anchor="middle">연평균 +18%</text>
+          <g font-size="15" fill="#4A524E" text-anchor="middle"><text x="50" y="252">2024</text><text x="136" y="252">2025</text><text x="222" y="252">2026</text><text x="308" y="252">2027</text><text x="394" y="252">2028</text><text x="480" y="252">2029</text><text x="566" y="252">2030</text></g>
         </svg>
         <div class="kpis">
           <div>2026 점유율 (매출 1,800억 원)<b>4.2%</b></div>
@@ -1141,16 +1167,17 @@ PPTX 모드에서는 다음도 점검한다.
      - zones: 구역 하나 = 사업 단위 하나. 순서가 Z-01, Z-02 ... 이다.
        id    : 슬라이드의 data-focus, data-view에서 부르는 이름(영문 소문자)
        type  : core(성숙, 세이지) | grow(성장, 오커) | new(육성, 버밀리언 빗금) | exit(정리, 회색 빗금)
-       pts   : 다각형 꼭짓점 [x, y] 목록(월드 1600 x 900). 비우면 LAYOUTS[구역 수]의 같은 순번 모양을 씀
+       rect  : 평면 필지 [x0, y0, x1, y1](칸 단위, 지반 판 위). 비우면 LAYOUTS[구역 수]의 같은 순번 필지를 씀
        name  : 구역 이름. 8자 이하(띄어쓰기 포함). 길면 확대 장의 이름표가 겹쳐 숨음
-       label : 이름표 중심 [x, y]. 비우면 다각형 외곽 상자의 중심
+       label : 이름표 중심 [x, y](월드 좌표). 비우면 구역 단 윗면의 한가운데
        values: 이름표 아래 줄. st는 기본, 나머지는 data-layers 이름(rev, pick, inv, fut, dlt)과 같은 키.
                pick은 성장 구역 선정 장의 사분면 판정(현금 창출, 집중 투자, 역량 구축, 정리 검토)으로, 차트 숫자를 되풀이하지 않음.
                금액에는 단위를 붙여 씀(매출 4,200억 원, 투자 1,500억 원). 시장 규모(조 원)와 자사 매출(억 원)을 한 줄에 섞지 않음
                이름표 너비는 글자 길이에 맞춰 늘어나므로 값은 짧은 구절 하나(한글 12자 안팎)로 씀
        acc   : true면 pick, inv, fut, dlt 값을 버밀리언으로 씀
-       details: 배율 1.45 이상 확대 장에서만 보이는 세부 구획. u, v는 구역 외곽 상자 안의 비율(0~1) 위치,
-                plot: true면 빗금 부지 상자를 함께 그림. 다각형 밖으로 나가거나 이름표와 겹치면 자동으로 숨김
+       details: 구역 단 위의 건물 하나 = 세부 구획 하나. 건물은 늘 보이고, 꼬리표 글자는 배율 1.45 이상 확대 장에서만 켜짐.
+                u, v는 필지 안 건물 자리(0~1. 0, 0은 뒤쪽 꼭짓점, 1, 1은 앞쪽 꼭짓점), h는 건물 높이(칸, 생략 가능),
+                plot: true면 건물 대신 빗금 부지를 그림. 이름표와 겹치거나 안전 영역을 벗어난 꼬리표는 자동으로 숨김
      - tour: 아젠다 장(data-layers="tour")의 번호 핀 순서(구역 id). 경로는 중앙연구소에서 각 구역으로 가는 간선 도로 위에
        점선으로 칠해져 이름표 아래로만 지나감(핀끼리 잇는 사선을 긋지 않음)
      - milestones: 로드맵 장(data-layers="road")의 표석. 중앙연구소에서 구역 경계까지 보이는 도로 구간의 t 비율 지점
@@ -1162,110 +1189,131 @@ PPTX 모드에서는 다음도 점검한다.
       { id: 'core', code: 'Z-01', name: '산업용 코팅',   type: 'core',
         values: { st: '성숙 구역', rev: '매출 4,200억 원', pick: '현금 창출', inv: '투자 1,500억 원', fut: '매출 4,500억 원', dlt: '매출 +300억 원' },
         details: [
-          { c: 'P-11', t: ['울산 1공장'], u: .1, v: .1 },
-          { c: 'P-12', t: ['울산 2공장'], u: .62, v: .08 },
-          { c: 'P-13', t: ['자동차 도료 라인'], u: .16, v: .76 },
-          { c: 'P-14', t: ['선박 도료 라인'], u: .56, v: .76 } ] },
+          { c: 'P-11', t: ['울산 1공장'], u: 0, v: 0 },
+          { c: 'P-12', t: ['울산 2공장'], u: 1, v: 0 },
+          { c: 'P-13', t: ['자동차 도료 라인'], u: 0, v: 1 },
+          { c: 'P-14', t: ['선박 도료 라인'], u: 1, v: 1 } ] },
       { id: 'bat',  code: 'Z-02', name: '2차전지 소재',  type: 'grow', acc: true,
         values: { st: '성장 구역', rev: '매출 1,800억 원', pick: '집중 투자', inv: '투자 4,500억 원', fut: '매출 4,500억 원', dlt: '매출 +2,700억 원' },
         details: [
-          { c: 'P-21', t: ['양극 바인더 1라인', '연 1.2만 톤'], u: .1, v: .1 },
-          { c: 'P-22', t: ['전해액 첨가제', '파일럿 라인'], u: .4, v: .1 },
-          { c: 'P-23', t: ['오창', '증설 부지'], u: .71, v: .29, plot: true, acc: true },
-          { c: 'P-24', t: ['품질센터'], u: .26, v: .72 },
-          { c: 'P-25', t: ['고객 3사 공급'], u: .55, v: .72 } ] },
+          { c: 'P-21', t: ['양극 바인더 1라인', '연 1.2만 톤'], u: 0, v: 0 },
+          { c: 'P-22', t: ['전해액 첨가제', '파일럿 라인'], u: 1, v: 0 },
+          { c: 'P-23', t: ['오창', '증설 부지'], u: 1, v: 1, plot: true, acc: true },
+          { c: 'P-24', t: ['품질센터'], u: 0, v: 1 },
+          { c: 'P-25', t: ['고객 3사 공급'], u: .5, v: 1 } ] },
       { id: 'semi', code: 'Z-03', name: '반도체 케미컬', type: 'grow', acc: true,
         values: { st: '성장 구역', rev: '매출 1,100억 원', pick: '집중 투자', inv: '투자 3,000억 원', fut: '매출 2,000억 원', dlt: '매출 +900억 원' },
         details: [
-          { c: 'P-31', t: ['평택 시험동'], u: .16, v: .08 },
-          { c: 'P-32', t: ['고순도 정제', '2029 가동'], u: .6, v: .04, plot: true, acc: true },
-          { c: 'P-33', t: ['클린룸 2개 동'], u: .14, v: .74 },
-          { c: 'P-34', t: ['고객 인증', '대기 6건'], u: .6, v: .72, acc: true } ] },
+          { c: 'P-31', t: ['평택 시험동'], u: 0, v: 0 },
+          { c: 'P-32', t: ['고순도 정제', '2029 가동'], u: 1, v: 0, plot: true, acc: true },
+          { c: 'P-33', t: ['클린룸 2개 동'], u: 0, v: 1 },
+          { c: 'P-34', t: ['고객 인증', '대기 6건'], u: 1, v: 1, acc: true } ] },
       { id: 'new',  code: 'Z-04', name: '친환경 포장재', type: 'new',
         values: { st: '육성 구역', rev: '매출 300억 원', pick: '역량 구축', inv: '투자 1,000억 원', fut: '매출 1,000억 원', dlt: '매출 +700억 원' },
         details: [
-          { c: 'P-41', t: ['생분해 필름 라인'], u: .08, v: .14 },
-          { c: 'P-42', t: ['합작 협상 2건'], u: .58, v: .62 } ] },
+          { c: 'P-41', t: ['생분해 필름 라인'], u: 0, v: 0 },
+          { c: 'P-42', t: ['합작 협상 2건'], u: 1, v: 1 } ] },
       { id: 'exit', code: 'Z-05', name: '건축용 실란트', type: 'exit',
         values: { st: '정리 검토', rev: '매출 600억 원', pick: '정리 검토', inv: '투자 없음', fut: '2028 매각 완료', dlt: '매각 -600억 원' },
         details: [
-          { c: 'P-51', t: ['시화 공장'], u: .1, v: .12 },
-          { c: 'P-52', t: ['매각 자문 착수'], u: .45, v: .7 } ] }
+          { c: 'P-51', t: ['시화 공장'], u: 0, v: 0 },
+          { c: 'P-52', t: ['매각 자문 착수'], u: 1, v: 1 } ] }
     ],
     tour: ['core', 'bat', 'semi', 'exit', 'new'],
-    milestones: [ { n: 1, zone: 'exit', t: .5 }, { n: 2, zone: 'bat', t: .3 }, { n: 3, zone: 'semi', t: .3 },
+    milestones: [ { n: 1, zone: 'exit', t: .8 }, { n: 2, zone: 'bat', t: .3 }, { n: 3, zone: 'semi', t: .3 },
                   { n: 4, zone: 'bat', t: .8 }, { n: 5, zone: 'semi', t: .8 }, { n: 6, zone: 'new', t: .75, on: true } ],
-    /* 배경 질감(하천, 생활 도로). 구역과 무관하므로 그대로 두거나 지워도 됨 */
-    decor: [
-      ['m-water', 'M-80,250 C120,240 240,150 380,100 S600,30 690,-60'],
-      ['m-water', 'M1700,640 C1560,650 1500,720 1460,790 S1400,900 1380,980'],
-      ['m-street', 'M-60,400 L1660,380'], ['m-street', 'M1030,-40 L1010,940'],
-      ['m-street', 'M300,-40 C320,300 290,600 330,940'], ['m-street', 'M-60,780 C400,760 700,860 1660,820'],
-      ['m-street', 'M1120,-40 L1160,90 L1500,40']
-    ]
   };
 
-  /* 2. 구역 수별 기본 배치. zones에 pts가 없으면 여기서 순번대로 가져옴. hub는 중앙연구소(도로 분기점) */
-  var LAYOUTS = {
-    3: { hub: [800, 470], zones: [
-      [[300,380],[600,340],[700,520],[620,720],[360,740],[260,560]],
-      [[860,140],[1200,120],[1280,330],[1140,420],[900,400],[820,260]],
-      [[900,560],[1240,540],[1320,700],[1180,820],[920,800],[860,680]] ] },
-    4: { hub: [820, 480], zones: [
-      [[340,420],[600,390],[700,520],[640,700],[400,720],[300,580]],
-      [[620,140],[900,120],[960,280],[860,380],[640,360],[580,240]],
-      [[1020,300],[1300,280],[1360,460],[1260,560],[1040,560],[980,420]],
-      [[860,620],[1120,610],[1160,760],[1040,830],[880,810]] ] },
-    5: { hub: [880, 520], zones: [
-      [[400,440],[560,418],[705,428],[742,560],[695,700],[560,716],[450,708],[382,612]],
-      [[684,172],[958,160],[1000,298],[934,400],[724,392],[662,290]],
-      [[1064,352],[1300,340],[1342,480],[1292,602],[1082,612],[1040,480]],
-      [[1184,104],[1420,112],[1444,232],[1302,262],[1192,230]],
-      [[782,652],[1010,642],[1042,762],[962,822],[802,812]] ] },
-    6: { hub: [860, 500], zones: [
-      [[300,420],[520,400],[640,480],[610,650],[460,700],[310,640],[260,520]],
-      [[560,150],[800,140],[840,280],[760,360],[580,350],[520,250]],
-      [[940,160],[1180,150],[1220,290],[1100,370],[950,350],[900,250]],
-      [[1060,430],[1300,420],[1350,560],[1260,660],[1080,650],[1020,540]],
-      [[700,600],[920,590],[960,720],[880,800],[720,790],[670,700]],
-      [[1330,90],[1530,100],[1550,230],[1430,280],[1340,220]] ] }
-  };
+  /* 2. 구역 수별 기본 배치(평면 칸 단위). zones에 rect가 없으면 여기서 순번대로 가져옴.
+     size는 지반 판의 가로, 세로 칸 수, hub는 중앙연구소가 선 도로 교차점, zones는 [x0, y0, x1, y1] 사각 필지.
+     평면 x축은 화면 오른쪽 아래로, y축은 왼쪽 아래로 뻗는다(아이소메트릭 투영). */
+  /* 계단 배치: 필지가 평면 대각선을 따라 지그재그로 내려가서 화면에서는 위에서 아래로 쌓임(오른쪽 빈 화면 영역의 세로 비율에 맞음).
+     칸 간격 5.8, 필지 한 변 4.6, 필지 사이 1.2칸이 도로. routes는 교차점(hub)에서 각 필지 경계까지 평면 축을 따라 꺾이는 길,
+     hubB는 중앙연구소 건물 자리 */
+  var STAIR = [[.5, .5, 5.1, 5.1], [6.3, .5, 10.9, 5.1], [6.3, 6.3, 10.9, 10.9], [12.1, 6.3, 16.7, 10.9], [12.1, 12.1, 16.7, 16.7], [6.3, 12.1, 10.9, 16.7]];
+  var STAIR_R = [[[5.7, 5.7], [5.7, 2.8], [5.1, 2.8]], [[5.7, 5.7], [5.7, 2.8], [6.3, 2.8]], [[5.7, 5.7], [5.7, 8.6], [6.3, 8.6]],
+                 [[5.7, 5.7], [11.5, 5.7], [11.5, 8.6], [12.1, 8.6]], [[5.7, 5.7], [11.5, 5.7], [11.5, 14.4], [12.1, 14.4]], [[5.7, 5.7], [5.7, 14.4], [6.3, 14.4]]];
+  var LAYOUTS = {};
+  [3, 4, 5, 6].forEach(function (n) {
+    LAYOUTS[n] = { size: [17.2, 17.2], hub: [5.7, 5.7], hubB: [3.3, 6.7, 5, 8.4], zones: STAIR.slice(0, n), routes: STAIR_R.slice(0, n) };
+  });
   var TYPE_TAG = { core: '성숙', grow: '성장', new: '육성', exit: '정리' };
   var LBL_W = 180, LBL_H = 84;          /* 이름표 최소 화면 크기(1600 기준 px). 글자가 길면 너비가 늘어남 */
-  var DETAIL_MIN = 1.45;                /* 세부 구획이 켜지는 배율. 글자 13 × 1.45 = 18.9px, 코드 12.6 × 1.45 = 18.3px */
+  var DETAIL_MIN = 1.2;                 /* 세부 구획 꼬리표가 켜지는 배율. 글자 15 × 1.2 = 18px, 코드 14.5 × 1.2 = 17.4px */
+  var PLAT = .3, SLAB = .55, HZ = .95;  /* 구역 단의 높이, 지반 판 두께, 높이 축 비율(칸 단위) */
+  var FOOT = 1.5, PLOT = [1.9, 1.5];    /* 건물 바닥 한 변, 부지 크기(칸) */
 
-  /* ===== 데이터 정리: 모양, 외곽 상자, 중심, 이름표 위치 ===== */
-  /* 지원 범위는 구역 3~6개. 2개면 LAYOUTS[3]의 앞 두 모양을 씀.
+  /* ===== 데이터 정리: 평면 배치, 투영, 외곽 상자, 이름표 위치 ===== */
+  /* 지원 범위는 구역 3~6개. 2개면 LAYOUTS[3]의 앞 두 칸을 씀.
      7개 이상은 지원하지 않음: 작은 사업을 묶어 6개 이하로 줄이거나, 묶을 수 없으면 다른 템플릿을 고름.
      gridLayout은 그 경우에도 화면이 깨지지 않게 하는 비상 배치일 뿐이며 이름표가 겹쳐 숨음 */
   var N = MAP.zones.length;
   var layout = LAYOUTS[N] || (N < 3 ? LAYOUTS[3] : gridLayout(N));
   function gridLayout(n) {
-    var cols = Math.ceil(Math.sqrt(n * 16 / 9)), rows = Math.ceil(n / cols);
-    var cw = 1400 / cols, rh = 760 / rows, zs = [];
-    for (var i = 0; i < n; i++) {
-      var cx = 100 + cw * (i % cols + .5), cy = 70 + rh * (Math.floor(i / cols) + .5), w = cw * .36, h = rh * .36;
-      zs.push([[cx - w, cy - h * .8], [cx + w * .7, cy - h], [cx + w, cy], [cx + w * .6, cy + h], [cx - w * .8, cy + h * .9], [cx - w * 1.05, cy + h * .1]]);
-    }
-    return { hub: [800, 450 + rh * .5 * ((rows + 1) % 2)], zones: zs };
+    var cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols), zs = [];
+    for (var i = 0; i < n; i++) { var x = 1 + (i % cols) * 6.5, y = 1 + Math.floor(i / cols) * 6.5; zs.push([x, y, x + 5, y + 5]); }
+    return { size: [cols * 6.5 + .5, rows * 6.5 + .5], hub: [6.75, 6.75], hubB: [4.9, 4.9, 6.2, 6.2], zones: zs, routes: [] };
   }
-  var HUB = MAP.hub || layout.hub;
+  var SIZE = layout.size, HUBP = MAP.hub || layout.hub;
+  /* 투영: 평면 (x, y, 높이 z) → 월드 좌표. S와 원점은 지반 판 전체가 1600 x 900 안에 들도록 아래에서 맞춤 */
+  var S = 1, OX = 0, OY = 0;
+  function P(x, y, z) { return [OX + (x - y) * S, OY + (x + y) * S / 2 - (z || 0) * S * HZ]; }
+  function ring(x0, y0, x1, y1, z) { return [P(x0, y0, z), P(x1, y0, z), P(x1, y1, z), P(x0, y1, z)]; }
+  (function fitWorld() {
+    var hi = 3.4, W = SIZE[0], D = SIZE[1];  /* hi: 가장 높은 건물 꼭대기(칸) */
+    var xs = [-D, W], ys = [-hi * HZ, (W + D) / 2 + SLAB * HZ];
+    S = Math.min(1480 / (xs[1] - xs[0]), 820 / (ys[1] - ys[0]));
+    OX = 800 - S * (xs[0] + xs[1]) / 2; OY = 455 - S * (ys[0] + ys[1]) / 2;
+  })();
+  function routeTo(r) {
+    var hx = HUBP[0], hy = HUBP[1];
+    if (hx >= r[0] && hx <= r[2]) return [[hx, hy], [hx, hy < r[1] ? r[1] : r[3]]];
+    if (hy >= r[1] && hy <= r[3]) return [[hx, hy], [hx < r[0] ? r[0] : r[2], hy]];
+    var cy = (r[1] + r[3]) / 2;
+    return [[hx, hy], [hx, cy], [hx < r[0] ? r[0] : r[2], cy]];
+  }
+  var HUB = P(HUBP[0], HUBP[1], 0);
   var Z = {};
   MAP.zones.forEach(function (z, i) {
-    z.pts = z.pts || layout.zones[i];
-    var xs = z.pts.map(function (p) { return p[0]; }), ys = z.pts.map(function (p) { return p[1]; });
-    z.box = { x0: Math.min.apply(0, xs), y0: Math.min.apply(0, ys), x1: Math.max.apply(0, xs), y1: Math.max.apply(0, ys) };
-    z.mid = [xs.reduce(function (a, b) { return a + b; }) / xs.length, ys.reduce(function (a, b) { return a + b; }) / ys.length];
-    z.label = z.label || [(z.box.x0 + z.box.x1) / 2, (z.box.y0 + z.box.y1) / 2];
-    z.edge = entry(HUB, z.mid, z.pts);
-    (z.details || []).forEach(function (d) {
-      d.x = z.box.x0 + d.u * (z.box.x1 - z.box.x0);
-      d.y = z.box.y0 + d.v * (z.box.y1 - z.box.y0);
-      var w = Math.max.apply(0, d.t.map(textW)), h = 16 + d.t.length * 15.5;
-      if (d.plot) { w = Math.max(w, 64); h += 40; }
-      d.bb = { x0: d.x - 2, y0: d.y - 2, x1: d.x + w + 2, y1: d.y + h + 2 };
-      d.inside = [[d.bb.x0, d.bb.y0], [d.bb.x1, d.bb.y0], [d.bb.x0, d.bb.y1], [d.bb.x1, d.bb.y1]].every(function (p) { return inPoly(p, z.pts); });
+    var r = z.rect = z.rect || layout.zones[i];
+    var w = r[2] - r[0], d = r[3] - r[1];
+    z.c = [(r[0] + r[2]) / 2, (r[1] + r[3]) / 2];
+    z.route = z.route || (z.rect === layout.zones[i] && layout.routes[i]) || routeTo(r);
+    z.edge = P(z.route[z.route.length - 1][0], z.route[z.route.length - 1][1], 0);
+    z.mid = P(z.c[0], z.c[1], PLAT);
+    z.label = z.label || z.mid;
+    var pts = ring(r[0], r[1], r[2], r[3], 0).concat(ring(r[0], r[1], r[2], r[3], PLAT));
+    (z.details || []).forEach(function (q, j) {
+      var fw = q.plot ? PLOT[0] : FOOT, fd = q.plot ? PLOT[1] : FOOT;
+      q.fx = r[0] + .35 + q.u * Math.max(0, w - .7 - fw);
+      q.fy = r[1] + .35 + q.v * Math.max(0, d - .7 - fd);
+      q.fw = fw; q.fd = fd;
+      q.h = q.plot ? .04 : (q.h || (z.type === 'core' ? 1.05 : 1.25) + (j % 2) * .45);
+      pts = pts.concat(ring(q.fx, q.fy, q.fx + fw, q.fy + fd, PLAT + q.h));
+      q.inside = true;
     });
+    var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; });
+    z.box = { x0: Math.min.apply(0, xs), y0: Math.min.apply(0, ys), x1: Math.max.apply(0, xs), y1: Math.max.apply(0, ys) };
+    /* 구획 꼬리표: 건물 위아래에 뜨는 작은 카드(월드 단위). 필지 뒤쪽 절반의 건물은 지붕 위, 앞쪽 절반은 바닥 앞에 붙고,
+       가로로는 구역 그림 폭 안에 묶어 확대 장의 화면을 넓게 쓰지 않음. q.tag('t' 또는 'b')로 직접 정할 수 있음.
+       같은 구역 꼬리표끼리 겹치면 나중 것을 제 방향으로 더 밀어 냄 */
+    var placed = [];
+    (z.details || []).forEach(function (q) {
+      var x0 = q.fx, y0 = q.fy, x1 = q.fx + q.fw, y1 = q.fy + q.fd, dx = q.u - q.v, dy = q.u + q.v - 1;
+      var dir = q.tag || (dy > 0 || (dy === 0 && dx > 0) ? 'b' : 't');
+      var tw = Math.max.apply(0, q.t.concat([q.c]).map(textW)) + 16, th = 12 + (q.t.length + 1) * 17.5, G = 14;
+      var at = dir === 't' ? (q.plot ? P(x0 + q.fw / 2, y0 + q.fd / 2, PLAT) : P(x0 + q.fw / 2, y0 + q.fd / 2, PLAT + q.h)) : P(x1, y1, PLAT);
+      q.dir = dir; q.top = at; q.tw = tw; q.th = th;
+      q.x = Math.max(z.box.x0, Math.min(z.box.x1 - tw, at[0] - tw / 2));
+      q.y = dir === 't' ? at[1] - G - th : at[1] + G;
+      var mv = dir === 't' ? -6 : 6;
+      for (var k = 0; k < 60 && placed.some(function (o) { return q.x < o.x + o.tw + 6 && o.x < q.x + q.tw + 6 && q.y < o.y + o.th + 6 && o.y < q.y + q.th + 6; }); k++) q.y += mv;
+      q.bb = { x0: q.x - 2, y0: q.y - 2, x1: q.x + tw + 2, y1: q.y + th + 2 };
+      placed.push(q);
+    });
+    /* boxT: 꼬리표까지 넣은 상자. 구역 하나만 보는 확대 장의 카메라가 씀 */
+    z.boxT = { x0: z.box.x0, y0: z.box.y0, x1: z.box.x1, y1: z.box.y1 };
+    (z.details || []).forEach(function (q) { var t = z.boxT; t.x0 = Math.min(t.x0, q.bb.x0); t.y0 = Math.min(t.y0, q.bb.y0); t.x1 = Math.max(t.x1, q.bb.x1); t.y1 = Math.max(t.y1, q.bb.y1); });
     Z[z.id] = z;
   });
   /* 이름표 너비: 이름(22px), 값(17px), 코드(15px 고정폭) 중 가장 긴 줄 + 좌우 여백 24 */
@@ -1276,34 +1324,15 @@ PPTX 모드에서는 다음도 점검한다.
     r.rect.setAttribute('x', -w / 2); r.rect.setAttribute('width', w);
     r.txt.forEach(function (t) { t.setAttribute('x', -w / 2 + 12); });
   }
-  function textW(s) { var w = 0; for (var i = 0; i < s.length; i++) w += /[가-힣]/.test(s[i]) ? 13 : 7.7; return w; }
-  function inPoly(p, poly) {
-    var inside = false;
-    for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-      var a = poly[i], b = poly[j];
-      if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) inside = !inside;
-    }
-    return inside;
-  }
-  /* 중앙연구소에서 구역 중심으로 가는 도로가 다각형 경계와 처음 만나는 점 */
-  function entry(a, b, poly) {
-    var best = 1;
-    for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-      var p = poly[j], q = poly[i];
-      var d = (b[0] - a[0]) * (q[1] - p[1]) - (b[1] - a[1]) * (q[0] - p[0]);
-      if (!d) continue;
-      var t = ((p[0] - a[0]) * (q[1] - p[1]) - (p[1] - a[1]) * (q[0] - p[0])) / d;
-      var u = ((p[0] - a[0]) * (b[1] - a[1]) - (p[1] - a[1]) * (b[0] - a[0])) / d;
-      if (t >= 0 && t <= 1 && u >= 0 && u <= 1) best = Math.min(best, t);
-    }
-    return [a[0] + (b[0] - a[0]) * best, a[1] + (b[1] - a[1]) * best];
-  }
+  function textW(s) { var w = 0; for (var i = 0; i < s.length; i++) w += /[가-힣]/.test(s[i]) ? 15 : 8.9; return w; }
   function ids(str) { return (str || '').split(/\s+/).filter(Boolean); }
   function boundsOf(list) {
     var b = { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 };
     list.forEach(function (id) { var x = Z[id].box; b.x0 = Math.min(b.x0, x.x0); b.y0 = Math.min(b.y0, x.y0); b.x1 = Math.max(b.x1, x.x1); b.y1 = Math.max(b.y1, x.y1); });
     return b;
   }
+  /* 평면 경로를 월드 좌표 polyline 문자열로 */
+  function line(pts, z) { return 'M' + pts.map(function (p) { return P(p[0], p[1], z || 0).join(','); }).join(' L'); }
 
   /* ===== 3. 카메라: 장마다 data-view 구역의 외곽 상자를 data-free 영역에 맞춰 배율과 위치를 계산 =====
      화면 좌표 = (tx + s × 월드x, ty + s × 월드y), 화면은 1600 x 900 단위 */
@@ -1311,7 +1340,7 @@ PPTX 모드에서는 다음도 점검한다.
     var free = (sl.dataset.free || '.5,.05,.98,.92').split(',').map(Number);
     var v = sl.dataset.view || sl.dataset.focus || 'all';
     var list = v === 'all' ? MAP.zones.map(function (z) { return z.id; }) : ids(v);
-    var b = boundsOf(list);
+    var b = list.length === 1 ? Z[list[0]].boxT : boundsOf(list);
     function fit(f) {
       var W = (f[2] - f[0]) * 1600, H = (f[3] - f[1]) * 900, P = 30;
       var s = Math.min((W - 2 * P) / (b.x1 - b.x0), (H - 2 * P) / (b.y1 - b.y0));
@@ -1332,50 +1361,141 @@ PPTX 모드에서는 다음도 점검한다.
     if (parent) parent.appendChild(e);
     return e;
   }
+  function poly(pts, cls, parent, fill) {
+    var e = el('polygon', { class: cls, points: pts.map(function (p) { return p.join(','); }).join(' ') }, parent);
+    if (fill) e.setAttribute('fill', fill);
+    return e;
+  }
+  /* 직육면체 하나: 보이는 면은 윗면, 왼쪽 앞면(y = y1), 오른쪽 앞면(x = x1). 앞면 둘은 그림자 막을 덧씌워 명암을 줌 */
+  function block(g, x0, y0, x1, y1, z0, z1, cls, fill) {
+    var L = [P(x0, y1, z1), P(x1, y1, z1), P(x1, y1, z0), P(x0, y1, z0)];
+    var Rr = [P(x1, y0, z1), P(x1, y1, z1), P(x1, y1, z0), P(x1, y0, z0)];
+    poly(L, cls.side, g, fill); poly(L, 'sh1', g);
+    poly(Rr, cls.side, g, fill); poly(Rr, 'sh2', g);
+    return poly(ring(x0, y0, x1, y1, z1), cls.top, g, fill);
+  }
   var mapCount = 0;
   function buildMap(host) {
-    var P = 'm' + (mapCount++) + '-';
+    var PF = 'm' + (mapCount++) + '-';
     var svg = el('svg', { viewBox: '0 0 1600 900', preserveAspectRatio: 'xMidYMid slice' }, host);
     var defs = el('defs', {}, svg);
-    var hn = el('pattern', { id: P + 'hn', width: 9, height: 9, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+    /* 빗금은 평면 x축과 나란하게 기울여 바닥에 깔린 것처럼 보이게 함 */
+    var hn = el('pattern', { id: PF + 'hn', width: 9, height: 9, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(26.57)' }, defs);
     el('rect', { width: 9, height: 9, fill: '#FCFBF8' }, hn); el('line', { x1: 0, y1: 0, x2: 0, y2: 9, stroke: '#D9472B', 'stroke-width': 2.2 }, hn);
-    var he = el('pattern', { id: P + 'he', width: 8, height: 8, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(-45)' }, defs);
+    var he = el('pattern', { id: PF + 'he', width: 8, height: 8, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(-26.57)' }, defs);
     el('rect', { width: 8, height: 8, fill: '#D6D4CD' }, he); el('line', { x1: 0, y1: 0, x2: 0, y2: 8, stroke: '#A9A69D', 'stroke-width': 1.2 }, he);
 
     var R = { host: host, svg: svg, zones: {}, grid: [], pins: [], ms: [] };
     var world = R.world = el('g', { class: 'world' }, svg);
-    var grid = el('g', { class: 'm-grid' }, world);
-    for (var gx = 100; gx < 1600; gx += 100) el('line', { x1: gx, y1: 22, x2: gx, y2: 878 }, grid);
-    for (var gy = 100; gy < 900; gy += 100) el('line', { x1: 22, y1: gy, x2: 1578, y2: gy }, grid);
-    MAP.decor.forEach(function (d) { el('path', { class: d[0], d: d[1] }, world); });
+    var W = SIZE[0], D = SIZE[1];
 
-    /* 간선 도로: 중앙연구소에서 각 구역 중심까지. 정리 구역 도로는 점선 */
-    var roads = el('g', {}, world);
-    MAP.zones.forEach(function (z) { el('path', { class: 'm-road-edge', d: 'M' + HUB + ' L' + z.mid }, roads); });
-    MAP.zones.forEach(function (z) { el('path', { class: 'm-road' + (z.type === 'exit' ? ' dash' : ''), d: 'M' + HUB + ' L' + z.mid }, roads); });
+    /* 지반 판: 두께가 있는 모형 판 위에 칸 격자 */
+    var plate = el('g', { class: 'm-plate' }, world);
+    block(plate, 0, 0, W, D, -SLAB, 0, { side: 'pl-side', top: 'pl-top' });
+    var grid = el('g', { class: 'm-grid' }, world);
+    for (var gx = 1; gx < W; gx++) el('path', { d: line([[gx, 0], [gx, D]]) }, grid);
+    for (var gy = 1; gy < D; gy++) el('path', { d: line([[0, gy], [W, gy]]) }, grid);
+    /* 격자 좌표: 판의 뒤쪽 두 변 바깥. 열 A, B, C ...는 오른쪽 위 변, 행 1, 2, 3 ...은 왼쪽 위 변 */
+    var gl = el('g', { class: 'gl' }, world);
+    for (var c = 0; c < W; c++) R.grid.push({ g: el('g', { class: 'cs' }, gl), p: P(c + .5, -.75, 0), t: String.fromCharCode(65 + c) });
+    for (var rr = 0; rr < D; rr++) R.grid.push({ g: el('g', { class: 'cs' }, gl), p: P(-.75, rr + .5, 0), t: String(rr + 1) });
+    R.grid.forEach(function (q) { el('text', {}, q.g, q.t); });
+
+    /* 간선 도로: 중앙연구소 교차점에서 각 구역 경계까지 평면 축을 따라 꺾이는 길. 정리 구역 길은 점선(포장 안 함) */
+    var roads = el('g', { class: 'm-roads' }, world), RW = .3;
+    function seg(a, b, cls) {
+      var x0 = Math.min(a[0], b[0]) - RW, x1 = Math.max(a[0], b[0]) + RW, y0 = Math.min(a[1], b[1]) - RW, y1 = Math.max(a[1], b[1]) + RW;
+      poly(ring(x0, y0, x1, y1, 0), cls, roads);
+    }
+    function eachSeg(z, fn) { for (var i = 1; i < z.route.length; i++) fn(z.route[i - 1], z.route[i]); }
+    MAP.zones.forEach(function (z) { if (z.type === 'exit') el('path', { class: 'rd-x', d: line(z.route) }, roads); });
+    MAP.zones.forEach(function (z) { if (z.type !== 'exit') eachSeg(z, function (a, b) { seg(a, b, 'rd-e'); }); });
+    MAP.zones.forEach(function (z) { if (z.type !== 'exit') eachSeg(z, function (a, b) { seg(a, b, 'rd'); }); });
+    MAP.zones.forEach(function (z) { if (z.type !== 'exit') el('path', { class: 'rd-c', d: line(z.route) }, roads); });
     var roadLyr = el('g', { class: 'lyr lyr-road' }, world);
     var routeIds = {};
     MAP.milestones.forEach(function (m) { routeIds[m.zone] = 1; });
-    Object.keys(routeIds).forEach(function (id) { el('path', { class: 'road-route', d: 'M' + HUB + ' L' + Z[id].mid }, roadLyr); });
+    Object.keys(routeIds).forEach(function (id) { el('path', { class: 'road-route', d: line(Z[id].route) }, roadLyr); });
 
-    MAP.zones.forEach(function (z) {
-      var g = el('g', { class: 'zone t-' + z.type }, world);
-      var fill = z.type === 'new' ? 'url(#' + P + 'hn)' : z.type === 'exit' ? 'url(#' + P + 'he)' : null;
-      var shape = el('polygon', { class: 'shape', points: z.pts.join(' ') }, g);
-      if (fill) shape.setAttribute('fill', fill);
-      var dts = (z.details || []).map(function (d) {
-        var dg = el('g', { class: 'dt' + (d.acc ? ' acc' : '') }, g);
-        var y = d.y;
-        if (d.plot) { el('rect', { x: d.x, y: y, width: 64, height: 34, fill: 'url(#' + P + 'hn)' }, dg); y += 40; }
-        el('text', { class: 'k', x: d.x, y: y + 11 }, dg, d.c);
-        d.t.forEach(function (line, i) { el('text', { x: d.x, y: y + 28 + i * 15.5 }, dg, line); });
-        return { g: dg, d: d };
+    /* 입체 요소(구역 단과 건물, 중앙연구소, 나무)는 평면에서 뒤쪽(x + y가 작은 것)부터 그림 */
+    var things = [];
+    MAP.zones.forEach(function (z) { things.push({ k: z.c[0] + z.c[1], z: z }); });
+    var hb = MAP.hubB || layout.hubB;
+    things.push({ k: (hb[0] + hb[2] + hb[1] + hb[3]) / 2, hub: hb });
+    function free(x, y) {
+      if (x < .4 || y < .4 || x > W - .4 || y > D - .4) return false;
+      if (x > hb[0] - .5 && x < hb[2] + .5 && y > hb[1] - .5 && y < hb[3] + .5) return false;
+      return !MAP.zones.some(function (z) {
+        var r = z.rect;
+        if (x > r[0] - .55 && x < r[2] + .55 && y > r[1] - .55 && y < r[3] + .55) return true;
+        for (var i = 1; i < z.route.length; i++) {
+          var a = z.route[i - 1], b = z.route[i];
+          if (x > Math.min(a[0], b[0]) - .75 && x < Math.max(a[0], b[0]) + .75 && y > Math.min(a[1], b[1]) - .75 && y < Math.max(a[1], b[1]) + .75) return true;
+        }
+        return false;
       });
-      R.zones[z.id] = { g: g, dts: dts };
+    }
+    for (var tx = 0; tx < W; tx++) for (var ty = 0; ty < D; ty++) {
+      var hsh = Math.abs(Math.sin(tx * 12.9898 + ty * 78.233) * 43758.5453) % 1;
+      var px = tx + .25 + (hsh * 7 % 1) * .5, py = ty + .25 + (hsh * 13 % 1) * .5;
+      if (hsh < .3 && free(px, py)) things.push({ k: px + py, tree: [px, py, .32 + (hsh * 3 % 1) * .14] });
+    }
+    things.sort(function (a, b) { return a.k - b.k; });
+    things.forEach(function (t) {
+      if (t.tree) {
+        var g = el('g', { class: 'tree' }, world), p = t.tree, base = P(p[0], p[1], 0), top = P(p[0], p[1], .55);
+        el('ellipse', { class: 'tr-sh', cx: base[0], cy: base[1], rx: p[2] * S * .9, ry: p[2] * S * .45 }, g);
+        el('line', { class: 'trunk', x1: base[0], y1: base[1], x2: top[0], y2: top[1] }, g);
+        el('circle', { class: 'crown', cx: top[0], cy: top[1] - p[2] * S * .55, r: p[2] * S * .75 }, g);
+        return;
+      }
+      if (t.hub) {
+        var gh = el('g', { class: 'hubb' }, world), h = t.hub;
+        block(gh, h[0] - .25, h[1] - .25, h[2] + .25, h[3] + .25, 0, .12, { side: 'hb-side', top: 'hb-pad' });
+        block(gh, h[0], h[1], h[2], h[3], .12, 1.1, { side: 'bw', top: 'hb-roof' });
+        block(gh, h[0] + .3, h[1] + .3, h[2] - .3, h[3] - .3, 1.1, 2.6, { side: 'bw', top: 'hb-roof' });
+        var ant = [P((h[0] + h[2]) / 2, (h[1] + h[3]) / 2, 2.6), P((h[0] + h[2]) / 2, (h[1] + h[3]) / 2, 3.2)];
+        el('line', { class: 'hb-ant', x1: ant[0][0], y1: ant[0][1], x2: ant[1][0], y2: ant[1][1] }, gh);
+        return;
+      }
+      var z = t.z, r = z.rect;
+      var g = el('g', { class: 'zone t-' + z.type }, world);
+      var fill = z.type === 'new' ? 'url(#' + PF + 'hn)' : z.type === 'exit' ? 'url(#' + PF + 'he)' : null;
+      block(g, r[0], r[1], r[2], r[3], 0, PLAT, { side: 'side', top: 'shape' }, fill);
+      var bs = (z.details || []).slice().sort(function (a, b) { return (a.fx + a.fy) - (b.fx + b.fy); });
+      bs.forEach(function (q) {
+        var x0 = q.fx, y0 = q.fy, x1 = q.fx + q.fw, y1 = q.fy + q.fd, zb = PLAT;
+        if (q.plot) {
+          poly(ring(x0, y0, x1, y1, zb + .02), 'plot-f', g, 'url(#' + PF + 'hn)');
+          return;
+        }
+        var bg = el('g', { class: 'bd' }, g);
+        block(bg, x0, y0, x1, y1, zb, zb + q.h, { side: 'bw', top: 'roof' });
+        /* 창 띠: 앞면 둘에 가로줄 하나 */
+        var mz = zb + q.h * .55;
+        el('path', { class: 'win', d: 'M' + P(x0 + .15, y1, mz) + ' L' + P(x1 - .15, y1, mz) + ' M' + P(x1, y0 + .15, mz) + ' L' + P(x1, y1 - .15, mz) }, bg);
+        if (z.type === 'core' || z.type === 'exit') block(bg, x0 + .2, y0 + .2, x0 + .5, y0 + .5, zb + q.h, zb + q.h + .8, { side: 'bw', top: 'roof' });
+      });
+      R.zones[z.id] = { g: g, dts: [] };
+    });
+
+    /* 세부 구획 꼬리표: 구역 위 별도 층. 확대 장에서만 켜짐 */
+    var dtl = el('g', { class: 'dts' }, world);
+    MAP.zones.forEach(function (z) {
+      R.zones[z.id].dts = (z.details || []).map(function (q) {
+        var dg = el('g', { class: 'dt' + (q.acc ? ' acc' : '') }, dtl);
+        var ex = Math.max(q.x, Math.min(q.x + q.tw, q.top[0])), ey = Math.max(q.y, Math.min(q.y + q.th, q.top[1]));
+        el('line', { class: 'tg-l', x1: q.top[0], y1: q.top[1], x2: ex, y2: ey }, dg);
+        el('circle', { class: 'tg-d', cx: q.top[0], cy: q.top[1], r: 2.6 }, dg);
+        el('rect', { class: 'tg', x: q.x, y: q.y, width: q.tw, height: q.th, rx: 2 }, dg);
+        el('text', { class: 'k', x: q.x + 8, y: q.y + 20 }, dg, q.c);
+        q.t.forEach(function (ln, i) { el('text', { x: q.x + 8, y: q.y + 20 + (i + 1) * 17.5 }, dg, ln); });
+        return { g: dg, d: q };
+      });
     });
 
     R.hub = el('g', { class: 'hub cs' }, world);
-    el('circle', { cx: 0, cy: 0, r: 8 }, R.hub);
+    el('circle', { cx: 0, cy: 0, r: 7 }, R.hub);
     el('text', { x: 14, y: 22 }, R.hub, MAP.hubName);
 
     /* 시야 프레임 모서리는 이름표보다 먼저 그려 이름표 카드 아래로 지나가게 함 */
@@ -1386,9 +1506,9 @@ PPTX 모드에서는 다음도 점검한다.
       return g;
     });
 
-    /* 아젠다 경로: 중앙연구소에서 들르는 구역까지 간선 도로 위 점선. 이름표보다 먼저 그려 이름표 아래로만 지나감(핀은 이름표 위) */
+    /* 아젠다 경로: 중앙연구소에서 들르는 구역 한가운데까지 도로 위 점선. 이름표보다 먼저 그려 이름표 아래로만 지나감 */
     var tourLyr = el('g', { class: 'lyr lyr-tour' }, world);
-    MAP.tour.forEach(function (id) { el('path', { class: 'tour-line', d: 'M' + HUB + ' L' + Z[id].mid }, tourLyr); });
+    MAP.tour.forEach(function (id) { var z = Z[id]; el('path', { class: 'tour-line', d: line(z.route) + ' L' + z.mid }, tourLyr); });
 
     var labels = el('g', {}, world);
     MAP.zones.forEach(function (z) {
@@ -1409,20 +1529,22 @@ PPTX 모드에서는 다음도 점검한다.
       el('circle', { r: 21, class: 'halo' }, g); el('circle', { r: 15 }, g); el('text', {}, g, String(i + 1).padStart(2, '0'));
       R.pins.push({ g: g, id: id });
     });
+    /* 로드맵 표석: 중앙연구소에서 구역 경계까지 도로 길이의 t 지점 */
     var msLyr = el('g', { class: 'lyr lyr-road' }, world);
     MAP.milestones.forEach(function (m) {
       var g = el('g', { class: 'ms cs' + (m.on ? ' on' : '') }, msLyr);
       el('circle', { r: 20, class: 'halo' }, g); el('circle', { r: 14 }, g); el('text', {}, g, String(m.n));
-      var z = Z[m.zone];
-      var e = z.edge;
-      R.ms.push({ g: g, p: [HUB[0] + (e[0] - HUB[0]) * m.t, HUB[1] + (e[1] - HUB[1]) * m.t] });
+      var rt = Z[m.zone].route, len = 0, i;
+      for (i = 1; i < rt.length; i++) len += Math.abs(rt[i][0] - rt[i - 1][0]) + Math.abs(rt[i][1] - rt[i - 1][1]);
+      var want = len * m.t, p = rt[0];
+      for (i = 1; i < rt.length; i++) {
+        var l = Math.abs(rt[i][0] - rt[i - 1][0]) + Math.abs(rt[i][1] - rt[i - 1][1]);
+        if (want <= l) { var f = l ? want / l : 0; p = [rt[i - 1][0] + (rt[i][0] - rt[i - 1][0]) * f, rt[i - 1][1] + (rt[i][1] - rt[i - 1][1]) * f]; break; }
+        want -= l; p = rt[i];
+      }
+      R.ms.push({ g: g, p: P(p[0], p[1], 0) });
     });
 
-    el('rect', { class: 'm-sheet', x: 14, y: 14, width: 1572, height: 872 }, world);
-    var gl = el('g', { class: 'gl' }, world);
-    for (var c = 0; c < 16; c++) R.grid.push({ g: el('g', { class: 'cs' }, gl), p: [c * 100 + 50, 44], t: String.fromCharCode(65 + c) });
-    for (var r = 0; r < 9; r++) R.grid.push({ g: el('g', { class: 'cs' }, gl), p: [36, r * 100 + 50], t: String(r + 1) });
-    R.grid.forEach(function (q) { el('text', {}, q.g, q.t); });
     return R;
   }
 
@@ -1462,7 +1584,9 @@ PPTX 모드에서는 다음도 점검한다.
       r.dts.forEach(function (q) {
         var a = scr(q.d.bb.x0, q.d.bb.y0), b = scr(q.d.bb.x1, q.d.bb.y1);
         var sb = { x0: a[0], y0: a[1], x1: b[0], y1: b[1] };
-        q.g.classList.toggle('on', s >= DETAIL_MIN && focus.indexOf(z.id) > -1 && q.d.inside && inRect(sb, f) && !(r.lblBox && hit(sb, r.lblBox)));
+        var on = s >= DETAIL_MIN && focus.indexOf(z.id) > -1 && q.d.inside && inRect(sb, f) && !(r.lblBox && hit(sb, r.lblBox));
+        q.g.classList.toggle('on', on);
+        if (on) shown.push(sb);
       });
     });
     /* 중앙연구소 */
@@ -1474,7 +1598,8 @@ PPTX 모드에서는 다음도 점검한다.
     R.grid.forEach(function (q) {
       var p = scr(q.p[0], q.p[1]);
       T(q.g, q.p[0], q.p[1], k);
-      show(q.g, inRect({ x0: p[0] - 10, y0: p[1] - 10, x1: p[0] + 10, y1: p[1] + 10 }, f));
+      var gb = { x0: p[0] - 10, y0: p[1] - 10, x1: p[0] + 10, y1: p[1] + 10 };
+      show(q.g, inRect(gb, f) && !shown.some(function (o) { return hit(o, gb); }));
     });
     /* 아젠다 핀: 이름표 왼쪽 위 모서리 바깥 */
     R.pins.forEach(function (q) {

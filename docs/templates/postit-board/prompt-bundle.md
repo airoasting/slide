@@ -167,7 +167,7 @@
 | 4 | 차트 + 범례 | `.slide.bg-cork` + `.chart-layout` (1.2fr 0.8fr) | 좌측 차트 컨테이너(테이프) + 우측 그린 포스트잇 범례·코멘트 |
 | 5 | 3개 피처 | `.slide.bg-paper` + `.three-col-layout` | 노랑/블루/핑크 카드 3장. 각 카드 상단 둥근 ink 아이콘(A/B/C) + 헤드 + 본문 |
 | 6 | 타임라인 | `.slide.bg-warm` + `.timeline-layout` | 3행 지그재그(짝수 행은 row-reverse). 좌측 노드 + 점선 화살표 + 우측 본문 |
-| 7 | 사진 + 텍스트 | `.slide.bg-cork` + `.imgtext-layout` | 좌측 사진 프레임(테이프) + 우측 핑크 메인 카드 + 노랑 미니 노트 |
+| 7 | 도식 + 텍스트 | `.slide.bg-cork` + `.imgtext-layout` | 좌측 흰 프레임(테이프) 안 도식 SVG(`.plan-inner`, 예시는 매장 평면도와 대기 인원 막대) + 우측 핑크 메인 카드 + 노랑 미니 노트 |
 | 8 | 도넛 + 통계 | `.slide.bg-paper` + `.diagram-layout` | 좌측 SVG 도넛 차트(테이프) + 우측 노랑 카드 통계 행들 + 600 메모 |
 | 9 | vs 비교 | `.slide.bg-warm` + `.compare-layout` | 블루 vs 노랑 카드 + 가운데 ink 원의 "vs" 토큰. 각 카드는 ul 리스트 |
 | 10 | 마무리 | `.slide.bg-cork.slide-title` + `.closing-cluster` | 큰 노랑 메인 + 액센트 포스트잇 4장 (블루 인사, 핑크 권유, 그린 OK, 오렌지 :)) |
@@ -179,7 +179,7 @@
 - 시계열/세그먼트 데이터는 §4 막대 차트 또는 §8 도넛 차트. 본 템플릿은 정확한 차트보다 분위기 차트에 강하다.
 - 3개 피처/원칙은 §5. 카드마다 색을 다르게(노랑·블루·핑크가 표준).
 - 단계 흐름은 §6 타임라인. 3~4단계가 균형 좋다. 5단계 이상이면 폰트만 줄이고 행 추가.
-- 인용·이미지 + 설명은 §7. 사진 자리에는 placeholder 또는 실제 이미지.
+- 도식·이미지 + 설명은 §7. 프레임 안에는 실제 이미지나 헤드라인 숫자에 맞는 도식(평면도, 전후 비교 막대, 흐름도)을 넣는다. 회색 상자나 "[ OO 사진 ]" 자리표시는 두지 않는다. SVG 글자는 viewBox 단위로도 15px 이상이다.
 - 통계 4~5개는 §8 다이어그램 카드 + 통계 행. 도넛 차트는 5조각 이내가 가장 깔끔.
 - 두 옵션 비교는 §9 vs. 옵션이 3개면 카드 3장으로 늘리되 가운데 vs 토큰은 제거.
 - 마무리는 §10. 큰 메인 포스트잇 + 액센트 포스트잇 3~4장. "감사합니다" 자리에는 미션·다음 약속을 쓴다.
@@ -190,7 +190,7 @@
 
 - 본 템플릿은 정제된 결론보다 책상 위에 흩뿌린 메모처럼 읽힌다. 800 헤드는 큰 결정타 한 줄, 600 메모는 헤드를 보조하거나 카드 사이를 잇는 사적인 한 마디다.
 - `.handwritten` 메모는 한 줄 또는 두 줄. 카드 한 장에 한 개. "157장이 같은 말!", "위치만 바꿨음!", "출근과 점심이 각각 25%임." 같은 톤.
-- `.label`은 카드 상단에 두는 작은 라벨(예: `01 / 발견`, `현장 사진`). 대문자 + 0.15em 자간. 본문이 시작되는 신호다.
+- `.label`은 카드 상단에 두는 작은 라벨(예: `01 / 발견`, `배치 변경`). 대문자 + 0.15em 자간. 본문이 시작되는 신호다.
 - 800 헤드 좋은 예: "문제를 찾아냄", "답을 설계함", "입구 옆 픽업대", "끝까지 함께해 주셔서 감사합니다".
 - 나쁜 예: "현황 분석", "Section 1", "Q3 Report", "Update". 명사구 단독, 영어 단일 단어 종결 금지.
 - 길이: 800 헤드는 한국어 6~18자. 두 줄로 끊을 때는 `<br/>`로 의미 단위에 맞춰 끊는다.
@@ -231,7 +231,7 @@
 ### 4.5 페이지 번호 / 슬라이드 라벨
 
 - 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
-- 슬라이드 라벨(예: `01 / 발견`, `현장 사진`)은 카드 상단의 `.label`로 처리한다. 카드 한 장에 한 개.
+- 슬라이드 라벨(예: `01 / 발견`, `배치 변경`)은 카드 상단의 `.label`로 처리한다. 카드 한 장에 한 개.
 
 ### 4.6 표지 / 마무리
 
@@ -409,7 +409,7 @@ After (`bg-warm` + `two-col-layout` 슬라이드)
 | 프로세스 다이어그램 (선형 N단계) | `.timeline-layout` 가로 변형 | 5셀 가로 + 셀 사이 두들 화살표. 단계 수가 4개를 넘으면 폰트만 한 단계 줄이고 그리드 컬럼 늘림 |
 | RACI 표 | retro-table 패턴 | 첫 컬럼 = 업무, 이후 컬럼 = 역할. R/A/C/I 한 글자, A 셀만 노랑 포스트잇 칩으로 강조 |
 | FAQ / Q&A | `.two-col-layout` 변형 | 좌측 큰 Pretendard 800 `Q`(--ink), 우측 핑크 포스트잇 답변 |
-| 인용 모음 (3명) | `.three-col-layout` + 사진 프레임 | 3개 카드 각각 사진 프레임 + 인용 + 화자. 사진은 placeholder 가능 |
+| 인용 모음 (3명) | `.three-col-layout` + 사진 프레임 | 3개 카드 각각 프레임 + 인용 + 화자. 프레임에는 실제 사진이나 화자 이니셜 원을 둔다(회색 자리표시 금지) |
 | 사이드바 + 본문 | 좌측 1/4 흰 컨테이너 + 우측 3/4 포스트잇 그리드 | 좌측에 큰 Pretendard 800 라벨 + 짧은 설명, 우측에 카드 3장 |
 
 표에 없는 요청은 위 패턴 중 가장 가까운 것을 변형해 만든다. 새 색·새 폰트·새 도형 어휘를 도입하지 않는다.
@@ -522,7 +522,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 | 차트 | cork 배경. 좌측 흰 차트 컨테이너(테이프) + 우측 그린 사각형 범례. 차트는 `XL_CHART_TYPE.COLUMN_CLUSTERED`, 시리즈 색은 6색 포스트잇 |
 | 3개 피처 | paper 배경. 노랑·블루·핑크 사각형 3개. 각각 둥근 ink 원 + 글자(A/B/C) |
 | 타임라인 | warm 배경. 3행 지그재그. 좌측 노랑 노드 + 점선 화살표(자유 도형) + 우측 흰 사각형 본문 |
-| 사진 + 텍스트 | cork 배경. 좌측 사진 프레임(흰 사각형 + 그림자) + 우측 핑크 메인 + 노랑 미니 노트 |
+| 도식 + 텍스트 | cork 배경. 좌측 도식 프레임(흰 사각형 + 그림자) + 우측 핑크 메인 + 노랑 미니 노트 |
 | 도넛 | paper 배경. 좌측 `XL_CHART_TYPE.DOUGHNUT`, 시리즈 색은 6색 포스트잇. 우측 노랑 사각형 통계 행들 |
 | vs 비교 | warm 배경. 좌측 블루 + 우측 노랑 사각형. 가운데 ink 원에 흰 "vs" 글자 |
 | 마무리 | cork 배경. 가운데 큰 노랑 사각형(rotation -1°) + 액센트 사각형 4개(블루/핑크/그린/오렌지) |
@@ -549,7 +549,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 - 슬라이드는 언제나 16:9다. 창 비율이 달라도 16:9 무대는 그대로이고, 무대 바깥 여백은 화면에서 검정으로 칠한다. 원래 페이지 배경은 무대 안에만 남는다.
 - 우측 하단에 조작 바를 둔다. 순서는 이전 버튼, 쪽수(`3 / 10` 형식), 다음 버튼, 세로 구분선, 전체화면 버튼이다. 어두운 반투명 바탕의 둥근 바이고, 마우스를 움직이면 나타났다가 잠시 뒤 사라진다. 첫 장에서는 이전 버튼이, 마지막 장에서는 다음 버튼이 흐려진다.
 - 방향키로 넘기고, F 키로 전체화면을 켜고 끈다. 조작 바 위의 클릭은 슬라이드 넘김으로 전달하지 않는다.
-- 인쇄와 PDF 저장에서는 조작 바가 숨고, 한 장이 한 쪽으로 나온다.
+- 인쇄와 PDF 저장에서는 조작 바가 숨고, 한 장이 한 쪽으로 나온다. 등장 애니메이션과 차트(막대, 도넛, 숫자)는 끝난 상태로 찍힌다. 장을 고치면 `@media print` 블록이 새 애니메이션도 끄는지 확인한다.
 - 이 템플릿의 조작 바는 `</body>` 바로 앞의 `<div class="sl-fs sl-nav">` 블록(스타일과 스크립트 포함)이다. 이 블록과 `<style id="sl-169">` 무대 CSS는 고치지 않고 그대로 옮긴다. 쪽수는 화면에 보이는 `.slide`(없으면 `section`)를 세어 스스로 맞추므로, 장을 더하거나 빼도 손댈 곳이 없다.
 
 ---
@@ -1199,6 +1199,14 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
                 radial-gradient(circle at 60% 60%, rgba(165,216,255,0.3) 0%, transparent 50%);
         }
 
+        .photo-frame .plan-inner {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: #fff;
+            border: 1px solid rgba(45, 42, 38, 0.12);
+        }
+        .photo-frame .plan-inner svg { display: block; width: 100%; height: 100%; }
+
         .photo-placeholder {
             font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
             font-size: 1.5rem;
@@ -1495,12 +1503,17 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         .hd-slide .compare-list li { padding: 0.55rem 0; }
         .body-note { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 1.5rem; color: var(--ink); text-align: center; margin-top: 1.25rem; font-weight: 600; }
 
-        /* Print styles */
+        /* 인쇄. 모든 장을 한 쪽씩 세로로 늘어놓고, 차트는 애니메이션이 끝난 상태로 찍는다. */
         @media print {
-            .slide {
-                page-break-after: always;
-                min-height: 100cqh;
-            }
+            html, body { height: auto; overflow: visible; }
+            body::before { display: none; }
+            .presentation { height: auto; }
+            .slide { display: flex !important; position: relative; height: 100cqh; break-after: page; page-break-after: always; }
+            .slide.hd-slide { display: grid !important; grid-template-rows: var(--hd-h) minmax(0, 1fr) var(--ft-h); grid-template-columns: 100%; padding: 0; align-items: stretch; justify-items: stretch; justify-content: stretch; align-content: stretch; }
+            .bar-group, .donut-slice, .chart-line { animation: none !important; }
+            .bar-group { transform: none; }
+            .donut-slice { stroke-dashoffset: 0; opacity: 1; }
+            .chart-line { stroke-dashoffset: 0; }
         }
     </style>
 <style id="sl-169">
@@ -1783,13 +1796,32 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
             <div class="slide-content" data-hd="body">
                 <div class="imgtext-layout">
                     <div class="photo-frame pin tape">
-                        <div class="photo-inner">
-                            <span class="photo-placeholder">[ 강남역점 픽업대 사진 ]</span>
+                        <div class="plan-inner">
+                            <svg viewBox="0 0 400 300" role="img" aria-label="강남역점 매장 평면. 픽업대를 계산대 옆에서 입구 옆으로 옮겼고, 피크 입구 대기 인원은 평균 14명에서 6명으로 줄었음">
+                                <defs><marker id="pb-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2d2a26"/></marker></defs>
+                                <path d="M110 184 H380 V14 H20 V184 H40" fill="none" stroke="#2d2a26" stroke-width="3" stroke-linejoin="round"/>
+                                <line x1="75" y1="196" x2="75" y2="172" stroke="#2d2a26" stroke-width="2.5" marker-end="url(#pb-arrow)"/>
+                                <text x="75" y="212" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="700" fill="#2d2a26">입구</text>
+                                <rect x="240" y="26" width="126" height="34" fill="#ffe066" stroke="#2d2a26" stroke-width="2"/>
+                                <text x="303" y="48" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="700" fill="#2d2a26">계산대</text>
+                                <rect x="296" y="80" width="70" height="30" fill="none" stroke="#2d2a26" stroke-width="2" stroke-dasharray="5 4" opacity="0.6"/>
+                                <text x="331" y="130" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="600" fill="#2d2a26" opacity="0.7">이전 픽업대</text>
+                                <path d="M292 96 C240 96 196 108 184 132" fill="none" stroke="#2d2a26" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#pb-arrow)"/>
+                                <rect x="122" y="138" width="96" height="34" fill="#a5d8ff" stroke="#2d2a26" stroke-width="2"/>
+                                <text x="170" y="160" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="800" fill="#2d2a26">새 픽업대</text>
+                                <text x="20" y="240" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="700" fill="#2d2a26">피크 입구 대기 인원(평균, 명)</text>
+                                <text x="20" y="266" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="600" fill="#2d2a26">이전</text>
+                                <rect x="62" y="252" width="252" height="18" fill="#ff9f9f" stroke="#2d2a26" stroke-width="1.5"/>
+                                <text x="322" y="266" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="800" fill="#2d2a26">14</text>
+                                <text x="20" y="291" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="600" fill="#2d2a26">이후</text>
+                                <rect x="62" y="277" width="108" height="18" fill="#a5d8ff" stroke="#2d2a26" stroke-width="1.5"/>
+                                <text x="178" y="291" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" font-weight="800" fill="#2d2a26">6</text>
+                            </svg>
                         </div>
                     </div>
                     <div class="text-cluster">
                         <div class="post-it post-it-pink main-text-postit pin">
-                            <span class="label">현장 사진</span>
+                            <span class="label">배치 변경</span>
                             <h3 style="margin-top: 1rem;">입구 옆 픽업대</h3>
                             <p>사전 주문 고객은 줄을 서지 않고 바로 음료를 가져감. 현장 주문 줄은 계산대 앞에만 생김.</p>
                             <p style="margin-top: 1rem;">피크 시간 입구 대기 인원은 평균 14명에서 6명으로 줄었음.</p>

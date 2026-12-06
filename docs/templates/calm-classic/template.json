@@ -1,7 +1,7 @@
 {
   "slug": "calm-classic",
   "name": "연간 사업 검토",
-  "tagline": "따뜻한 중립색과 클래식 서체로 정제되고 차분한 인상을 주는 디자인입니다.",
+  "tagline": "따뜻한 본 페이퍼와 먹색 단계, 장 다이얼과 각주 꼬리말로 차분하면서도 근거가 촘촘한 경영 보고 디자인입니다.",
   "mood": [
     "quiet",
     "considered",
@@ -23,7 +23,7 @@
     "confident-quiet"
   ],
   "formality": "high",
-  "density": "low",
+  "density": "high",
   "palette": {
     "bg_primary": "#EDE8E0",
     "bg_secondary": "#E2DBD1",
@@ -40,8 +40,8 @@
   "scheme": "light",
   "best_for": "Anything that should feel quiet, considered, and grown-up: investment theses, white papers, advisory work, longform research, gallery / cultural decks. Also a strong choice for editorial features, founder reflections, or any deck where restraint is the message, including across tech and finance.",
   "avoid_for": "Decks that need visual heat, multiple accents, or a sense of urgency, the warm-neutral palette is intentionally low-energy.",
-  "slide_count": 10,
-  "navigation": "inline keyboard handler with on-page nav dots and slide counter",
+  "slide_count": 18,
+  "navigation": "keyboard handler (arrows, Home, End) with shared bottom-right nav bar; in-slide chapter dial instead of page numbers",
   "aliases": [
     "Calm Classic"
   ]

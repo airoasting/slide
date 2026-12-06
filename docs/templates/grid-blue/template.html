@@ -840,6 +840,22 @@
     font-size: 0.75cqw; font-weight: 400; line-height: 1.4; color: var(--ink); opacity: 0.7;
     padding-top: 1cqh;
   }
+  /* 1600×900에서 본문과 라벨은 15px 아래로 내려가지 않는다(출처와 각주만 12px) */
+  .s-cover .vstack .v-row, .s-cover .cfooter .colf, .s-cover .cfooter .colf .ftag,
+  .s-manifesto .attr .who, .s-manifesto .attr .meta-tag,
+  .s-index .row .num-tag, .s-chapter .nm-tag, .s-data .chart .ticks .ticklab,
+  .s-quote .qkicker, .s-quote .qattr .who-tag, .s-quote .qattr .role-meta,
+  .s-table .num-tag, .s-table .mood-tag, .s-table .delta-tag, .s-colophon .ktag { font-size: 15px; }
+  /* 인쇄: 모든 장을 한 쪽씩, 전환 없이 찍는다 */
+  @media print {
+    html, body { height: auto; overflow: visible; background: var(--paper); }
+    .deck { position: static; display: block; }
+    .stage { width: 1600px; height: auto; overflow: visible; }
+    .stage::before { display: none; }
+    .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1 !important; pointer-events: auto; transition: none !important; overflow: hidden; container-type: size; break-after: page; page-break-after: always; background-color: var(--paper); background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px); background-size: 35.2px 35.2px; }
+    .slide *, .slide *::before, .slide *::after { animation: none !important; transition: none !important; }
+    .stage > .slide:last-of-type, .stage > .sl-cell:last-of-type > .slide { break-after: auto; page-break-after: auto; }
+  }
 </style>
 <style id="sl-169">
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.

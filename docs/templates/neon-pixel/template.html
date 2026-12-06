@@ -1127,6 +1127,17 @@
       .starfield .star, .pixel-particles .p { animation: none; }
       .chart-bar, .hbar-fill { transition: none; }
     }
+
+    /* 인쇄. 모든 장을 한 쪽씩 세로로 늘어놓고, 막대와 숫자는 애니메이션이 끝난 상태로 찍는다. */
+    @media print {
+      html, body { height: auto; overflow: visible; }
+      .deck { height: auto; overflow: visible; }
+      .slides-container { height: auto; transform: none !important; transition: none !important; }
+      .slide { height: 100cqh; break-after: page; page-break-after: always; }
+      .chart-bar { transform: scaleY(var(--bar-scale, 1)) !important; animation: none !important; }
+      .hbar-fill { transform: scaleX(var(--bar-scale, 1)) !important; animation: none !important; }
+      .nav-hint { display: none !important; }
+    }
   </style>
 <style id="sl-169">
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
@@ -1254,37 +1265,37 @@
         <div class="chart-slide-layout">
           <div class="pixel-bar-chart" id="barChart">
             <div class="chart-bar-group">
-              <div class="chart-value" data-value="78">0</div>
+              <div class="chart-value" data-value="78">78</div>
               <div class="chart-bar-track">
-                <div class="chart-bar" data-height="78" style="transform: scaleY(0);"></div>
+                <div class="chart-bar" data-height="78" style="transform: scaleY(0); --bar-scale: 0.78;"></div>
               </div>
               <div class="chart-bar-label">액션</div>
             </div>
             <div class="chart-bar-group">
-              <div class="chart-value" data-value="92">0</div>
+              <div class="chart-value" data-value="92">92</div>
               <div class="chart-bar-track">
-                <div class="chart-bar alt" data-height="92" style="transform: scaleY(0);"></div>
+                <div class="chart-bar alt" data-height="92" style="transform: scaleY(0); --bar-scale: 0.92;"></div>
               </div>
               <div class="chart-bar-label">퍼즐</div>
             </div>
             <div class="chart-bar-group">
-              <div class="chart-value" data-value="64">0</div>
+              <div class="chart-value" data-value="64">64</div>
               <div class="chart-bar-track">
-                <div class="chart-bar alt2" data-height="64" style="transform: scaleY(0);"></div>
+                <div class="chart-bar alt2" data-height="64" style="transform: scaleY(0); --bar-scale: 0.64;"></div>
               </div>
               <div class="chart-bar-label">RPG</div>
             </div>
             <div class="chart-bar-group">
-              <div class="chart-value" data-value="85">0</div>
+              <div class="chart-value" data-value="85">85</div>
               <div class="chart-bar-track">
-                <div class="chart-bar" data-height="85" style="transform: scaleY(0);"></div>
+                <div class="chart-bar" data-height="85" style="transform: scaleY(0); --bar-scale: 0.85;"></div>
               </div>
               <div class="chart-bar-label">플랫포머</div>
             </div>
             <div class="chart-bar-group">
-              <div class="chart-value" data-value="56">0</div>
+              <div class="chart-value" data-value="56">56</div>
               <div class="chart-bar-track">
-                <div class="chart-bar alt" data-height="56" style="transform: scaleY(0);"></div>
+                <div class="chart-bar alt" data-height="56" style="transform: scaleY(0); --bar-scale: 0.56;"></div>
               </div>
               <div class="chart-bar-label">슈팅</div>
             </div>
@@ -1307,35 +1318,35 @@
             <div class="hbar-row">
               <div class="hbar-label">컴퓨팅</div>
               <div class="hbar-track">
-                <div class="hbar-fill" data-width="88" style="transform: scaleX(0);"></div>
+                <div class="hbar-fill" data-width="88" style="transform: scaleX(0); --bar-scale: 0.88;"></div>
               </div>
               <div class="hbar-value">88%</div>
             </div>
             <div class="hbar-row">
               <div class="hbar-label">스토리지</div>
               <div class="hbar-track">
-                <div class="hbar-fill alt" data-width="72" style="transform: scaleX(0);"></div>
+                <div class="hbar-fill alt" data-width="72" style="transform: scaleX(0); --bar-scale: 0.72;"></div>
               </div>
               <div class="hbar-value">72%</div>
             </div>
             <div class="hbar-row">
               <div class="hbar-label">네트워크</div>
               <div class="hbar-track">
-                <div class="hbar-fill alt2" data-width="95" style="transform: scaleX(0);"></div>
+                <div class="hbar-fill alt2" data-width="95" style="transform: scaleX(0); --bar-scale: 0.95;"></div>
               </div>
               <div class="hbar-value">95%</div>
             </div>
             <div class="hbar-row">
               <div class="hbar-label">메모리</div>
               <div class="hbar-track">
-                <div class="hbar-fill" data-width="61" style="transform: scaleX(0);"></div>
+                <div class="hbar-fill" data-width="61" style="transform: scaleX(0); --bar-scale: 0.61;"></div>
               </div>
               <div class="hbar-value">61%</div>
             </div>
             <div class="hbar-row">
               <div class="hbar-label">그래픽</div>
               <div class="hbar-track">
-                <div class="hbar-fill alt" data-width="44" style="transform: scaleX(0);"></div>
+                <div class="hbar-fill alt" data-width="44" style="transform: scaleX(0); --bar-scale: 0.44;"></div>
               </div>
               <div class="hbar-value">44%</div>
             </div>
@@ -1417,19 +1428,19 @@
       <div class="slide-content" data-hd="body">
         <div class="stats-grid" id="statsGrid">
           <div class="stat-block">
-            <div class="stat-number" data-target="847">0</div>
+            <div class="stat-number" data-target="847">847</div>
             <div class="stat-label">활성 월드</div>
           </div>
           <div class="stat-block">
-            <div class="stat-number" data-target="12.4" data-suffix="M">0</div>
+            <div class="stat-number" data-target="12.4" data-suffix="M">12.4M</div>
             <div class="stat-label">월간 플레이</div>
           </div>
           <div class="stat-block">
-            <div class="stat-number" data-target="99.9" data-suffix="%">0</div>
+            <div class="stat-number" data-target="99.9" data-suffix="%">99.9%</div>
             <div class="stat-label">가동률</div>
           </div>
           <div class="stat-block">
-            <div class="stat-number" data-target="980">0</div>
+            <div class="stat-number" data-target="980">980</div>
             <div class="stat-label">유료 창작자(명)</div>
           </div>
         </div>
@@ -1601,6 +1612,7 @@
       });
       document.querySelectorAll('#barChart .chart-value').forEach((val, i) => {
         const target = parseInt(val.dataset.value);
+        val.textContent = '0';
         setTimeout(() => animateNumber(val, target, '', 800), i * 120);
       });
     } else {
@@ -1634,10 +1646,11 @@
         const target = parseFloat(el.dataset.target);
         const suffix = el.dataset.suffix || '';
         const isFloat = target % 1 !== 0;
+        el.textContent = '0' + suffix;
         setTimeout(() => animateNumber(el, target, suffix, 1200, isFloat), i * 150);
       });
     } else {
-      document.querySelectorAll('#statsGrid .stat-number').forEach(el => el.textContent = '0');
+      document.querySelectorAll('#statsGrid .stat-number').forEach(el => el.textContent = el.dataset.target + (el.dataset.suffix || ''));
     }
   }
 

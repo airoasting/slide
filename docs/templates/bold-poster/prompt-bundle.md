@@ -72,8 +72,8 @@
 
 - 글꼴은 Pretendard 하나다. 모든 `font-family`는 `'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif` 스택 하나로 둔다. 위계는 굵기와 크기로만 나눈다.
 - 디스플레이(hero-title, red-quote, stat-big, close-big, 카드 큰 숫자, 카드 제목): Pretendard 800. hero-title `clamp(72px, 16cqw, 220px)`(빨간 둘째 줄 `clamp(84px, 18cqw, 260px)`), stat-big `clamp(120px, 26cqw, 320px)`, 재무 셀 숫자 `clamp(28px, 3.5cqw, 48px)`, 콘텐츠 장 헤드라인 `.hd-title` 3.6cqw.
-- 본문(tag-body, 카드 본문, 불릿): Pretendard 400. `clamp(13px, 1.2cqw, 16px)` 안팎, 불릿과 보조 본문은 `clamp(10px, 0.9cqw, 12px)`~`clamp(11px, 1cqw, 13px)`.
-- 라벨과 메타(tag-label, fc-label): Pretendard 600. 영문 라벨은 10~12px.
+- 본문(tag-body, 카드 본문, 불릿): Pretendard 400. `clamp(13px, 1.2cqw, 16px)` 안팎, 불릿과 보조 본문은 15px. 1600×900에서 15px 아래로 내려가지 않는다(템플릿 끝의 15px 하한 규칙이 덮어쓴다).
+- 라벨과 메타(tag-label, fc-label, 아이브로): Pretendard 600, 15px, 자간 1px. 15px 미만은 주석과 출처에만 허용한다.
 - 콘텐츠 장 서브타이틀 `.hd-sub`: Pretendard 700, 1.5cqw(1600×900 기준 24px), 자간 -0.015em, 색 `--dark`(로드맵 다크 장은 흰색).
 - 주석과 출처는 12px(1600×900 기준 `0.75cqw`), 굵기 400, `--dark` 0.55 투명도의 보조 회색이다. `.fc-micro`가 이 규칙을 맡는다.
 - CDN은 jsdelivr의 Pretendard Variable(`pretendardvariable.min.css`) 하나만 불러온다. 로드에 실패하면 시스템 산세리프로 폴백한다.
@@ -521,7 +521,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 - 슬라이드는 언제나 16:9다. 창 비율이 달라도 16:9 무대는 그대로이고, 무대 바깥 여백은 화면에서 검정으로 칠한다. 원래 페이지 배경은 무대 안에만 남는다.
 - 우측 하단에 조작 바를 둔다. 순서는 이전 버튼, 쪽수(`3 / 10` 형식), 다음 버튼, 세로 구분선, 전체화면 버튼이다. 어두운 반투명 바탕의 둥근 바이고, 마우스를 움직이면 나타났다가 잠시 뒤 사라진다. 첫 장에서는 이전 버튼이, 마지막 장에서는 다음 버튼이 흐려진다.
 - 방향키로 넘기고, F 키로 전체화면을 켜고 끈다. 조작 바 위의 클릭은 슬라이드 넘김으로 전달하지 않는다.
-- 인쇄와 PDF 저장에서는 조작 바가 숨고, 한 장이 한 쪽으로 나온다.
+- 인쇄와 PDF 저장에서는 조작 바가 숨고, 한 장이 한 쪽으로 나온다. 등장 애니메이션과 차트(막대, 도넛, 숫자)는 끝난 상태로 찍힌다. 장을 고치면 `@media print` 블록이 새 애니메이션도 끄는지 확인한다.
 - 이 템플릿의 조작 바는 `</body>` 바로 앞의 `<div class="sl-fs sl-nav">` 블록(스타일과 스크립트 포함)이다. 이 블록과 `<style id="sl-169">` 무대 CSS는 고치지 않고 그대로 옮긴다. 쪽수는 화면에 보이는 `.slide`(없으면 `section`)를 세어 스스로 맞추므로, 장을 더하거나 빼도 손댈 곳이 없다.
 
 ---
@@ -1145,6 +1145,25 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     .slide-stat .hd-body { align-items: center; text-align: center; }
     .hd-slide .summary-inner, .hd-slide .fin-grid, .hd-slide .svc-grid, .hd-slide .global-inner { max-width: none; width: 100%; }
     .hd-slide .stat-big { font-size: 18cqw; }
+
+    /* 15px 하한 (1600x900 기준). 출처와 각주(.fc-micro, 꼬리말)만 12px로 둔다. */
+    .hint, .bullet-list li, .hero-meta, .hero-tagline .tag-label,
+    .summary-hl .hl-label, .summary-hl .hl-body,
+    .fin-cell .fc-label, .fin-cell .fc-body, .stat-item .si-label,
+    .svc-eyebrow, .svc-card .svc-body, .svc-card .svc-bullets li,
+    .rm-eyebrow, .rm-phase .rm-period, .rm-phase .rm-body, .rm-phase .rm-bullets li,
+    .pillars-eyebrow, .pillar .p-lead, .pillar .p-bullets li,
+    .global-card .gc-label, .global-card .gc-body, .global-card .gc-stat, .close-links { font-size: 15px; }
+    .hero-tagline .tag-label, .summary-hl .hl-label, .fin-cell .fc-label, .stat-item .si-label,
+    .svc-eyebrow, .rm-eyebrow, .rm-phase .rm-period, .pillars-eyebrow, .global-card .gc-label, .close-links { letter-spacing: 1px; }
+
+    /* 인쇄. 모든 장을 한 쪽씩 세로로 늘어놓고, 전환 효과 없이 찍는다. */
+    @media print {
+      html, body { height: auto; overflow: visible; }
+      .hint { display: none !important; }
+      .slides { height: auto; }
+      .slide { position: relative !important; inset: auto; height: 100cqh; opacity: 1 !important; transform: none !important; transition: none !important; break-after: page; page-break-after: always; }
+    }
   </style>
 <style id="sl-169">
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.

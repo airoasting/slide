@@ -102,7 +102,7 @@
 | 2 | 분할 피처 | `.slide.s2` | 헤더 블록 / 좌 45% (line + caption + title + 본문) / 우 55% 상하 분할 (큰 숫자 + green fill) |
 | 3 | 데이터 막대 차트 | `.slide.s3` | 헤더 블록 / 본문 좌 4개 horizontal bar (핑크/그린/블랙) + 우 3개 stat-box |
 | 4 | 4-카드 그리드 | `.slide.s4` | 헤더 블록 / 본문 2×2 grid (흰/그린/핑크/그레이). 큰 숫자 + 보더 아이콘 |
-| 5 | 이미지 + 텍스트 | `.slide.s5` | 헤더 블록 / 좌 55% 블랙 fill + 흰 보더 placeholder / 우 45% label + title + body + line |
+| 5 | 도식 + 텍스트 | `.slide.s5` | 헤더 블록 / 좌 55% 블랙 fill + 12주 일정 간트(`.s5-plan`, 주차 눈금과 단계 막대) / 우 45% label + title + body + line |
 | 6 | 타임라인 / 프로세스 | `.slide.s6` | 헤더 블록 / 4단계 가로 grid. 큰 숫자(20% opacity) + connector arrow + title + body. step 3=그린, step 4=핑크 |
 | 7 | 도넛 차트 + 메트릭 | `.slide.s7` | 헤더 블록 / 좌 도넛 SVG(블랙/핑크/그린 segment) + legend / 우 4 metric row (그린/핑크 교차) |
 | 8 | 명제 / 인용 | `.slide.s8` | 헤더 블록 / 그린 fill + 거대 인용 따옴표 + title + line / 하단 4 stat (흰/핑크/그레이/블랙 반전) |
@@ -115,7 +115,7 @@
 - 단일 메시지 + 핵심 숫자 두 개는 §2. 우측은 항상 큰 숫자(`.t-number`) + 부설명.
 - 분기·기간 비교 막대는 §3. 막대 4개가 표준. 더 많으면 막대 길이 그대로 두고 stat-box를 줄임.
 - 핵심 서비스·기능 4개는 §4. 5개 이상이면 두 슬라이드로 나눈다.
-- 한 프로그램·캠페인 디테일은 §5. 이미지 자리에 placeholder 또는 SVG 일러스트.
+- 한 프로그램·캠페인 디테일은 §5. 왼쪽 블랙 패널에는 실제 이미지나 내용에 맞는 도식(일정 간트, 흐름도, 수치 비교)을 둔다. 회색 상자나 "[ OO 사진 ]" 자리표시는 두지 않는다.
 - 4단계 프로세스는 §6. 단계가 5개면 grid를 5 column으로 늘리지 말고 폰트만 한 단계 줄여 5칸으로 분할.
 - 시장 점유 / 매출 구성 비율은 §7. 도넛 segment 3개가 표준.
 - 인용 / 슬로건 + 핵심 통계 4개는 §8. 결론은 헤더 블록의 헤드라인에, 인용은 콘텐츠 영역의 `.t-title` 하나에 둔다.
@@ -156,7 +156,7 @@
 - §4 4-card grid의 `.t-subtitle` (16~22px uppercase letter-spacing 0.04em): 카드 제목 한국어 4~10자. "벤처 펀딩", "멘토십", "워크스페이스", "커뮤니티" 톤.
 - 카드 `.t-body`: 한 줄, 30~60자. "[누가/무엇이] [동사] 함" 구조.
 - §3 stat-box `.s3-stat-number` (36~56px weight 900): 큰 숫자. `+47%`, `$27.6M`, `12.4K` 톤.
-- §3 `.s3-stat-label` (12px uppercase): 한국어 6~12자. "전년 대비 성장률", "연간 총 매출".
+- §3 `.s3-stat-label` (15px uppercase): 한국어 6~12자. "전년 대비 성장률", "연간 총 매출".
 - §6 step `.t-subtitle` 단계 제목: 한국어 2~6자. "제출", "심사", "인터뷰", "온보딩" 톤.
 - §6 step `.t-body`: 한 줄, 25~50자. 단계의 행동 동사 종결.
 - §7 metric `.s7-metric-num`: 큰 숫자 (퍼센트, 배수, 정수). `89%`, `3.2x`, `156`, `$42M`.
@@ -324,7 +324,7 @@ After (Bar Chart 레이아웃, .s3)
 - §2 좌측 line + caption + headline + body, 우측 두 stat (number + subtitle + body)
 - §3 4개 bar (Q label, fill 색, --bar-w, 안 글자 $X.XM), 3개 stat-box
 - §4 4 카드 (s4-num, s4-icon, t-subtitle, t-body)
-- §5 image placeholder 자리, label, headline, body
+- §5 도식(`.s5-plan` 단계 이름, 주차, 막대 위치), label, headline, body
 - §6 4 step (s6-step-num, t-subtitle, t-body)
 - §7 도넛 segment 3개 stroke-dasharray와 fill, 도넛 center 큰 숫자, legend 3 항목, 4 metric row(num + subtitle + caption)
 - §8 인용 본문, 4 stat (num + caption)
@@ -467,7 +467,7 @@ PPTX 모드 추가.
 | 분할 피처 (`.s2`) | 좌 45% line + caption + headline 32~64pt + body. 우 55% 상하 분할: 위 흰 fill 큰 숫자 64~120pt, 아래 그린 fill |
 | 막대 차트 (`.s3`) | 헤더 블록. 좌 chart-area: 4 horizontal bar(track 보더 3pt, fill 핑크/그린/블랙/핑크). 우 insights: 3 stat-box(흰/그린/핑크) 큰 숫자 + uppercase 라벨 |
 | 4-카드 (`.s4`) | 헤더 블록. 본문 2×2 grid. 카드 fill 흰/그린/핑크/그레이. 큰 숫자 40~72pt opacity 35% + 보더 아이콘 박스 |
-| 이미지 + 텍스트 (`.s5`) | 좌 55% 검은 fill + 흰 보더 placeholder. 우 45% label + headline 32~64pt + body 두 단락 + line |
+| 도식 + 텍스트 (`.s5`) | 좌 55% 검은 fill + 흰 글자 간트 도식. 우 45% label + headline 32~64pt + body 두 단락 + line |
 | 타임라인 (`.s6`) | 4단계 가로 grid, 셀 사이 보더 left 3pt. step 3=그린 fill, step 4=핑크. 큰 숫자 48~80pt opacity 20%, connector 검은 사각형 32×32pt + 우향 화살표 |
 | 도넛 (`.s7`) | 좌 도넛 SVG export PNG 또는 PowerPoint chart `XL_CHART_TYPE.DOUGHNUT`(시리즈 색 black/pink/green) + legend. 우 4 metric row(흰/그린/흰/핑크) |
 | 명제 (`.s8`) | 상단 그린 fill + 거대 따옴표 80~160pt opacity 15% + headline 32~64pt + line. 하단 4 stat(흰/핑크/그레이/블랙 반전) |
@@ -501,6 +501,6 @@ PPTX 모드 추가.
 - 슬라이드는 언제나 16:9다. 창 비율이 달라도 16:9 무대는 그대로이고, 무대 바깥 여백은 화면에서 검정으로 칠한다. 원래 페이지 배경은 무대 안에만 남는다.
 - 우측 하단에 조작 바를 둔다. 순서는 이전 버튼, 쪽수(`3 / 10` 형식), 다음 버튼, 세로 구분선, 전체화면 버튼이다. 어두운 반투명 바탕의 둥근 바이고, 마우스를 움직이면 나타났다가 잠시 뒤 사라진다. 첫 장에서는 이전 버튼이, 마지막 장에서는 다음 버튼이 흐려진다.
 - 방향키로 넘기고, F 키로 전체화면을 켜고 끈다. 조작 바 위의 클릭은 슬라이드 넘김으로 전달하지 않는다.
-- 인쇄와 PDF 저장에서는 조작 바가 숨고, 한 장이 한 쪽으로 나온다.
+- 인쇄와 PDF 저장에서는 조작 바가 숨고, 한 장이 한 쪽으로 나온다. 등장 애니메이션과 차트(막대, 도넛, 숫자)는 끝난 상태로 찍힌다. 장을 고치면 `@media print` 블록이 새 애니메이션도 끄는지 확인한다.
 - 이 템플릿의 조작 바는 `</body>` 바로 앞의 `<div class="sl-fs sl-nav">` 블록(스타일과 스크립트 포함)이다. 이 블록과 `<style id="sl-169">` 무대 CSS는 고치지 않고 그대로 옮긴다. 쪽수는 화면에 보이는 `.slide`(없으면 `section`)를 세어 스스로 맞추므로, 장을 더하거나 빼도 손댈 곳이 없다.
 

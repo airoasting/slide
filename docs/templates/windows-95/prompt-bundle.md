@@ -83,15 +83,16 @@
 
 ### 2.2 타이포그래피
 
-- 글꼴은 Pretendard 하나다. 모든 요소의 `font-family`는 `'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif` 한 스택이다. Chart.js의 축 눈금과 범례 글꼴도 `'Pretendard Variable', Pretendard, system-ui, sans-serif`로 맞춘다(눈금 11~12px, 범례 12px).
+- 글꼴은 Pretendard 하나다. 모든 요소의 `font-family`는 `'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif` 한 스택이다. Chart.js의 축 눈금과 범례 글꼴도 `'Pretendard Variable', Pretendard, system-ui, sans-serif`로 맞춘다(눈금, 범례, 축 제목 모두 15px). 선 그래프와 막대 그래프는 점과 막대 위에 값을 적고(`w95ValueLabels`), 세로축 제목에 단위를 쓴다. 선 그래프 애니메이션은 기본 등장 효과만 쓰고 점을 하나씩 늦게 그리는 효과는 쓰지 않는다(뒤 점이 그려지지 않는 문제가 있었다).
 - CDN은 jsdelivr의 Pretendard Variable 링크 하나만 둔다(Chart.js CDN은 별개로 유지). 다른 글꼴 import를 추가하지 않고, 다른 글꼴을 섞지 않는다.
 - 유틸리티 클래스. `.pixel-font`는 Pretendard 800으로 표지·마무리의 큰 헤드에 쓴다(표지 24px, 마무리 20px, line-height 1.8). `.terminal-font`는 Pretendard 600 22px에 `font-variant-numeric: tabular-nums`를 붙인 DOS 터미널 자리다. `.nav-hint`도 600 16px + `tabular-nums`다.
-- 위계는 굵기와 크기로 만든다. 콘텐츠 장 헤드라인 bold(700) 2.8cqw, 서브타이틀 bold(700) 1.5cqw, 타이틀바 bold 14px, `.text-xl` 32px bold, 그룹 박스 제목 bold 13px, 본문 400(body 16px, 마퀴 14px).
-- 텍스트 사이즈 클래스: `.text-xl` (32px bold), `.text-lg` (22px), `.text-md` (18px), `.text-sm` (14px), `.text-xs` (12px). 본문은 14~16px가 표준 (윈도우즈 95 시스템 글자 크기).
+- 위계는 굵기와 크기로 만든다. 콘텐츠 장 헤드라인 bold(700) 2.8cqw, 서브타이틀 bold(700) 1.5cqw, 타이틀바 bold 15px, `.text-xl` 32px bold, 그룹 박스 제목 bold 15px, 본문 400(body 16px, 마퀴 15px).
+- 텍스트 사이즈 클래스: `.text-xl` (32px bold), `.text-lg` (22px), `.text-md` (18px), `.text-sm`과 `.text-xs`는 15px 하한 규칙으로 둘 다 15px다. 본문은 15~16px가 표준이다. 주석과 출처만 12px다.
 - 레트로 느낌은 글꼴이 아니라 시스템 팔레트, outset/inset 보더, 타이틀바, 스캔라인으로 만든다. 픽셀 글꼴이나 고정폭 글꼴을 들이지 않는다. letter-spacing은 기본값(0.5px 정도)을 쓴다.
 - 자간을 넓히고 싶을 때 절대 글자 사이에 공백 문자를 끼워 넣지 않는다. `letter-spacing` CSS로만 조절한다.
 - 본문 line-height: 1.6 ~ 1.8 (`line-height: 1.7`이 본 템플릿의 기본).
 - 본문 `word-break: keep-all` 유지
+- 인쇄(`@media print`)에서는 모든 장이 한 쪽씩 나온다. 흐르는 글자(마퀴)는 멈추고, Chart.js 차트는 `beforeprint`에서 애니메이션 없이 다시 그린다.
 - 주석과 출처는 12px(0.75cqw), 굵기 400, 회색(#555)이다. 상태 표시줄 `.ft-cell`의 출처 칸이 여기에 해당한다. 15px 미만 금지 규칙은 주석에만 예외다.
 - italic·`<em>`·`<i>` 사용 금지. 강조는 `<strong>` 또는 색상 클래스(`.text-blue`, `.text-green`, `.text-red`, `.text-gray`)로만.
 
@@ -855,6 +856,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   .items-center { align-items: center; }
   .justify-center { justify-content: center; }
   .justify-between { justify-content: space-between; }
+  .justify-around { justify-content: space-around; }
   .gap-1 { gap: 6px; }
   .gap-2 { gap: 10px; }
   .gap-3 { gap: 16px; }
@@ -996,7 +998,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   .marquee-text {
     display: inline-block;
     animation: marquee 14s linear infinite;
-    font-size: 14px;
+    font-size: 15px;
     color: var(--text-dark);
   }
 
@@ -1083,6 +1085,15 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   .hd-slide .group-box-title { top: -11px; }
   .hd-slide .tree-item { padding: 0; }
   .hd-slide .tree-icon { height: 20px; line-height: 20px; }
+
+  /* 인쇄: 모든 장을 한 쪽씩, 전환과 흐르는 글자 없이 찍는다 */
+  @media print {
+    html, body { width: auto; height: auto; overflow: visible; }
+    .crt-overlay, .nav-hint { display: none !important; }
+    .slide { position: relative; display: flex !important; opacity: 1 !important; transition: none !important; width: 1600px; height: 900px; container-type: size; background: var(--bg-dark); break-after: page; page-break-after: always; }
+    .slide:last-of-type, .sl-cell:last-of-type > .slide { break-after: auto; page-break-after: auto; }
+    .marquee-text { animation: none !important; transform: none !important; }
+  }
 
   /* === RESPONSIVE === */
   @media (max-width: 900px) {
@@ -1490,7 +1501,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
           <div class="chart-container-sm"><canvas id="lineChart"></canvas></div>
         </div>
         <div class="flex flex-col gap-4" style="min-height: 0;">
-          <div class="group-box flex-1">
+          <div class="group-box flex-1" style="display: flex; flex-direction: column;">
             <span class="group-box-title">운영 KPI</span>
             <div class="flex-1 flex flex-col justify-around" style="min-height: 0;">
               <div class="flex justify-between text-sm"><span>평균 응답 시간</span><span style="font-weight: bold;">124ms</span></div>
@@ -1778,6 +1789,20 @@ document.addEventListener('keydown', (e) => {
 });
 
 let barChartInstance = null;
+let w95Printed = false;
+/* 막대와 점 위에 값을 적는다 */
+const w95ValueLabels = {
+  id: 'w95ValueLabels',
+  afterDatasetsDraw(chart) {
+    const c = chart.ctx; c.save();
+    c.font = "700 15px 'Pretendard Variable', Pretendard, system-ui, sans-serif";
+    c.fillStyle = '#000080'; c.textAlign = 'center'; c.textBaseline = 'bottom';
+    chart.data.datasets.forEach((ds, di) => chart.getDatasetMeta(di).data.forEach((el, i) => {
+      c.fillText(String(ds.data[i]), el.x, el.y - 8);
+    }));
+    c.restore();
+  }
+};
 let pieChartInstance = null;
 let lineChartInstance = null;
 
@@ -1796,10 +1821,11 @@ function renderBarChart() {
         borderWidth: 1
       }]
     },
+    plugins: [w95ValueLabels],
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      animation: {
+      animation: w95Printed ? false : {
         duration: 800,
         easing: 'easeInOutQuart',
         delay: (context) => context.type === 'data' && context.mode === 'default' ? context.dataIndex * 100 : 0
@@ -1807,15 +1833,16 @@ function renderBarChart() {
       plugins: { legend: { display: false } },
       scales: {
         x: {
-          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 12 }, color: '#222' },
+          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 15 }, color: '#222' },
           grid: { display: false, drawBorder: true },
           border: { color: '#000000', width: 1 }
         },
         y: {
-          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 12 }, color: '#222' },
+          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 15 }, color: '#222' },
+          title: { display: true, text: '매출(백만 달러)', font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 15 }, color: '#222' },
           grid: { color: '#c0c0c0', lineWidth: 1, drawBorder: false },
           border: { display: false },
-          beginAtZero: true
+          beginAtZero: true, max: 2.5
         }
       }
     }
@@ -1839,14 +1866,14 @@ function renderPieChart() {
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      animation: {
+      animation: w95Printed ? false : {
         duration: 900,
         easing: 'easeInOutQuart',
         animateRotate: true,
         animateScale: false
       },
       plugins: {
-        legend: { position: 'bottom', labels: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 12 }, color: '#222', padding: 14 } }
+        legend: { position: 'bottom', labels: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 15 }, color: '#222', padding: 14 } }
       }
     }
   });
@@ -1872,47 +1899,25 @@ function renderLineChart() {
         pointRadius: 5
       }]
     },
+    plugins: [w95ValueLabels],
     options: {
+      layout: { padding: { top: 8, right: 16 } },
       responsive: true,
       maintainAspectRatio: false,
-      animation: {
-        duration: 900,
-        easing: 'easeInOutQuart',
-        x: {
-          type: 'number',
-          easing: 'linear',
-          duration: 900,
-          from: NaN,
-          delay(ctx) {
-            if (ctx.type !== 'data' || ctx.xStarted) return 0;
-            ctx.xStarted = true;
-            return ctx.index * 120;
-          }
-        },
-        y: {
-          type: 'number',
-          easing: 'easeInOutQuart',
-          duration: 900,
-          from: (ctx) => ctx.chart.scales.y.getPixelForValue(ctx.chart.scales.y.min),
-          delay(ctx) {
-            if (ctx.type !== 'data' || ctx.yStarted) return 0;
-            ctx.yStarted = true;
-            return ctx.index * 120;
-          }
-        }
-      },
+      animation: w95Printed ? false : { duration: 900, easing: 'easeInOutQuart' },
       plugins: { legend: { display: false } },
       scales: {
         x: {
-          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 11 }, color: '#222' },
+          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 15 }, color: '#222' },
           grid: { display: false, drawBorder: true },
           border: { color: '#000000', width: 1 }
         },
         y: {
-          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 11 }, color: '#222' },
+          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 15 }, color: '#222', stepSize: 10 },
+          title: { display: true, text: '활성 사용자(천 명)', font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 15 }, color: '#222' },
           grid: { color: '#d4d0c8', drawBorder: false },
           border: { display: false },
-          beginAtZero: false
+          min: 30, max: 90
         }
       }
     }
@@ -1920,6 +1925,17 @@ function renderLineChart() {
 }
 
 showSlide(0);
+/* 인쇄할 때는 모든 장의 차트를 애니메이션 없이 미리 그린다 */
+function renderAllForPrint() {
+  if (w95Printed) return;
+  w95Printed = true;
+  Chart.defaults.animation = false;
+  [barChartInstance, pieChartInstance, lineChartInstance].forEach(c => { if (c) c.destroy(); });
+  barChartInstance = pieChartInstance = lineChartInstance = null;
+  renderBarChart(); renderPieChart(); renderLineChart();
+}
+window.addEventListener('beforeprint', renderAllForPrint);
+if (window.matchMedia) window.matchMedia('print').addEventListener('change', e => { if (e.matches) renderAllForPrint(); });
 </script>
 </div>
 <!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->

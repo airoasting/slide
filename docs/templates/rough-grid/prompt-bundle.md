@@ -140,7 +140,7 @@
 | 2 | 분할 피처 | `.slide.s2` | 헤더 블록 / 좌 45% (line + caption + title + 본문) / 우 55% 상하 분할 (큰 숫자 + green fill) |
 | 3 | 데이터 막대 차트 | `.slide.s3` | 헤더 블록 / 본문 좌 4개 horizontal bar (핑크/그린/블랙) + 우 3개 stat-box |
 | 4 | 4-카드 그리드 | `.slide.s4` | 헤더 블록 / 본문 2×2 grid (흰/그린/핑크/그레이). 큰 숫자 + 보더 아이콘 |
-| 5 | 이미지 + 텍스트 | `.slide.s5` | 헤더 블록 / 좌 55% 블랙 fill + 흰 보더 placeholder / 우 45% label + title + body + line |
+| 5 | 도식 + 텍스트 | `.slide.s5` | 헤더 블록 / 좌 55% 블랙 fill + 12주 일정 간트(`.s5-plan`, 주차 눈금과 단계 막대) / 우 45% label + title + body + line |
 | 6 | 타임라인 / 프로세스 | `.slide.s6` | 헤더 블록 / 4단계 가로 grid. 큰 숫자(20% opacity) + connector arrow + title + body. step 3=그린, step 4=핑크 |
 | 7 | 도넛 차트 + 메트릭 | `.slide.s7` | 헤더 블록 / 좌 도넛 SVG(블랙/핑크/그린 segment) + legend / 우 4 metric row (그린/핑크 교차) |
 | 8 | 명제 / 인용 | `.slide.s8` | 헤더 블록 / 그린 fill + 거대 인용 따옴표 + title + line / 하단 4 stat (흰/핑크/그레이/블랙 반전) |
@@ -153,7 +153,7 @@
 - 단일 메시지 + 핵심 숫자 두 개는 §2. 우측은 항상 큰 숫자(`.t-number`) + 부설명.
 - 분기·기간 비교 막대는 §3. 막대 4개가 표준. 더 많으면 막대 길이 그대로 두고 stat-box를 줄임.
 - 핵심 서비스·기능 4개는 §4. 5개 이상이면 두 슬라이드로 나눈다.
-- 한 프로그램·캠페인 디테일은 §5. 이미지 자리에 placeholder 또는 SVG 일러스트.
+- 한 프로그램·캠페인 디테일은 §5. 왼쪽 블랙 패널에는 실제 이미지나 내용에 맞는 도식(일정 간트, 흐름도, 수치 비교)을 둔다. 회색 상자나 "[ OO 사진 ]" 자리표시는 두지 않는다.
 - 4단계 프로세스는 §6. 단계가 5개면 grid를 5 column으로 늘리지 말고 폰트만 한 단계 줄여 5칸으로 분할.
 - 시장 점유 / 매출 구성 비율은 §7. 도넛 segment 3개가 표준.
 - 인용 / 슬로건 + 핵심 통계 4개는 §8. 결론은 헤더 블록의 헤드라인에, 인용은 콘텐츠 영역의 `.t-title` 하나에 둔다.
@@ -194,7 +194,7 @@
 - §4 4-card grid의 `.t-subtitle` (16~22px uppercase letter-spacing 0.04em): 카드 제목 한국어 4~10자. "벤처 펀딩", "멘토십", "워크스페이스", "커뮤니티" 톤.
 - 카드 `.t-body`: 한 줄, 30~60자. "[누가/무엇이] [동사] 함" 구조.
 - §3 stat-box `.s3-stat-number` (36~56px weight 900): 큰 숫자. `+47%`, `$27.6M`, `12.4K` 톤.
-- §3 `.s3-stat-label` (12px uppercase): 한국어 6~12자. "전년 대비 성장률", "연간 총 매출".
+- §3 `.s3-stat-label` (15px uppercase): 한국어 6~12자. "전년 대비 성장률", "연간 총 매출".
 - §6 step `.t-subtitle` 단계 제목: 한국어 2~6자. "제출", "심사", "인터뷰", "온보딩" 톤.
 - §6 step `.t-body`: 한 줄, 25~50자. 단계의 행동 동사 종결.
 - §7 metric `.s7-metric-num`: 큰 숫자 (퍼센트, 배수, 정수). `89%`, `3.2x`, `156`, `$42M`.
@@ -362,7 +362,7 @@ After (Bar Chart 레이아웃, .s3)
 - §2 좌측 line + caption + headline + body, 우측 두 stat (number + subtitle + body)
 - §3 4개 bar (Q label, fill 색, --bar-w, 안 글자 $X.XM), 3개 stat-box
 - §4 4 카드 (s4-num, s4-icon, t-subtitle, t-body)
-- §5 image placeholder 자리, label, headline, body
+- §5 도식(`.s5-plan` 단계 이름, 주차, 막대 위치), label, headline, body
 - §6 4 step (s6-step-num, t-subtitle, t-body)
 - §7 도넛 segment 3개 stroke-dasharray와 fill, 도넛 center 큰 숫자, legend 3 항목, 4 metric row(num + subtitle + caption)
 - §8 인용 본문, 4 stat (num + caption)
@@ -505,7 +505,7 @@ PPTX 모드 추가.
 | 분할 피처 (`.s2`) | 좌 45% line + caption + headline 32~64pt + body. 우 55% 상하 분할: 위 흰 fill 큰 숫자 64~120pt, 아래 그린 fill |
 | 막대 차트 (`.s3`) | 헤더 블록. 좌 chart-area: 4 horizontal bar(track 보더 3pt, fill 핑크/그린/블랙/핑크). 우 insights: 3 stat-box(흰/그린/핑크) 큰 숫자 + uppercase 라벨 |
 | 4-카드 (`.s4`) | 헤더 블록. 본문 2×2 grid. 카드 fill 흰/그린/핑크/그레이. 큰 숫자 40~72pt opacity 35% + 보더 아이콘 박스 |
-| 이미지 + 텍스트 (`.s5`) | 좌 55% 검은 fill + 흰 보더 placeholder. 우 45% label + headline 32~64pt + body 두 단락 + line |
+| 도식 + 텍스트 (`.s5`) | 좌 55% 검은 fill + 흰 글자 간트 도식. 우 45% label + headline 32~64pt + body 두 단락 + line |
 | 타임라인 (`.s6`) | 4단계 가로 grid, 셀 사이 보더 left 3pt. step 3=그린 fill, step 4=핑크. 큰 숫자 48~80pt opacity 20%, connector 검은 사각형 32×32pt + 우향 화살표 |
 | 도넛 (`.s7`) | 좌 도넛 SVG export PNG 또는 PowerPoint chart `XL_CHART_TYPE.DOUGHNUT`(시리즈 색 black/pink/green) + legend. 우 4 metric row(흰/그린/흰/핑크) |
 | 명제 (`.s8`) | 상단 그린 fill + 거대 따옴표 80~160pt opacity 15% + headline 32~64pt + line. 하단 4 stat(흰/핑크/그레이/블랙 반전) |
@@ -539,7 +539,7 @@ PPTX 모드 추가.
 - 슬라이드는 언제나 16:9다. 창 비율이 달라도 16:9 무대는 그대로이고, 무대 바깥 여백은 화면에서 검정으로 칠한다. 원래 페이지 배경은 무대 안에만 남는다.
 - 우측 하단에 조작 바를 둔다. 순서는 이전 버튼, 쪽수(`3 / 10` 형식), 다음 버튼, 세로 구분선, 전체화면 버튼이다. 어두운 반투명 바탕의 둥근 바이고, 마우스를 움직이면 나타났다가 잠시 뒤 사라진다. 첫 장에서는 이전 버튼이, 마지막 장에서는 다음 버튼이 흐려진다.
 - 방향키로 넘기고, F 키로 전체화면을 켜고 끈다. 조작 바 위의 클릭은 슬라이드 넘김으로 전달하지 않는다.
-- 인쇄와 PDF 저장에서는 조작 바가 숨고, 한 장이 한 쪽으로 나온다.
+- 인쇄와 PDF 저장에서는 조작 바가 숨고, 한 장이 한 쪽으로 나온다. 등장 애니메이션과 차트(막대, 도넛, 숫자)는 끝난 상태로 찍힌다. 장을 고치면 `@media print` 블록이 새 애니메이션도 끄는지 확인한다.
 - 이 템플릿의 조작 바는 `</body>` 바로 앞의 `<div class="sl-fs sl-nav">` 블록(스타일과 스크립트 포함)이다. 이 블록과 `<style id="sl-169">` 무대 CSS는 고치지 않고 그대로 옮긴다. 쪽수는 화면에 보이는 `.slide`(없으면 `section`)를 세어 스스로 맞추므로, 장을 더하거나 빼도 손댈 곳이 없다.
 
 ---
@@ -1002,6 +1002,19 @@ html, body {
   letter-spacing: 0.1em;
   opacity: 0.6;
 }
+.s5-plan { width: 84%; display: flex; flex-direction: column; gap: 28px; color: var(--white); }
+.s5-plan-title { font-size: 18px; font-weight: 800; letter-spacing: 0.02em; }
+.s5-gantt { position: relative; display: grid; grid-template-columns: 132px repeat(12, 1fr); row-gap: 18px; align-items: center; }
+.s5-gantt::before { content: ''; position: absolute; left: 132px; right: 0; top: 0; bottom: 0; border-right: 1px solid rgba(255,255,255,0.18); background: repeating-linear-gradient(90deg, rgba(255,255,255,0.18) 0 1px, transparent 1px calc(100% / 12)); pointer-events: none; }
+.s5-bar, .s5-wk { position: relative; }
+.s5-wk { font-size: 15px; font-weight: 700; text-align: center; opacity: 0.7; padding-bottom: 4px; }
+.s5-ph { grid-column: 1; font-size: 17px; font-weight: 800; }
+.s5-bar { height: 52px; display: flex; align-items: center; padding: 0 14px; border: 3px solid var(--white); color: var(--black); font-size: 16px; font-weight: 800; white-space: nowrap; }
+.s5-pink { background: var(--pink); }
+.s5-green { background: var(--green); }
+.s5-white { background: var(--white); }
+.s5-plan-foot { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 700; }
+.s5-dd { background: var(--white); color: var(--black); padding: 6px 10px; font-size: 15px; font-weight: 800; }
 .s5-text-area {
   display: flex;
   flex-direction: column;
@@ -1098,16 +1111,16 @@ html, body {
 .s7-donut-seg.seg-2 { animation-name: s7Seg2; animation-delay: 180ms; }
 .s7-donut-seg.seg-3 { animation-name: s7Seg3; animation-delay: 360ms; }
 @keyframes s7Seg1 {
-  from { stroke-dasharray: 0 502; }
-  to { stroke-dasharray: 314 502; }
+  from { stroke-dasharray: 0 503; }
+  to { stroke-dasharray: 317 503; }
 }
 @keyframes s7Seg2 {
-  from { stroke-dasharray: 0 502; }
-  to { stroke-dasharray: 126 502; }
+  from { stroke-dasharray: 0 503; }
+  to { stroke-dasharray: 126 503; }
 }
 @keyframes s7Seg3 {
-  from { stroke-dasharray: 0 502; }
-  to { stroke-dasharray: 50 502; }
+  from { stroke-dasharray: 0 503; }
+  to { stroke-dasharray: 60 503; }
 }
 .s7-donut-center {
   position: absolute;
@@ -1335,9 +1348,14 @@ html, body {
 /* =============================================
    PRINT
    ============================================= */
+/* 모든 장을 한 쪽씩 세로로 늘어놓고, 막대는 애니메이션이 끝난 상태로 찍는다. */
 @media print {
-  /* print styles */
-  .slide { position: static; display: flex !important; page-break-after: always; }
+  html, body { height: auto; overflow: visible; }
+  .slide-deck { height: auto; overflow: visible; }
+  .slide { position: relative; display: flex !important; height: 100cqh; break-after: page; page-break-after: always; }
+  .slide.hd-slide { display: grid !important; grid-template-rows: var(--hd-h) minmax(0, 1fr) var(--ft-h); }
+  .s3-bar-fill { animation: none !important; width: var(--bar-w, 0%); }
+  .s7-donut-seg { animation: none !important; }
 }
 </style>
 <style id="sl-169">
@@ -1539,7 +1557,17 @@ html, body {
   </header>
   <div class="slide-content" data-hd="body">
     <div class="s5-image-area">
-      <div class="s5-image-placeholder">[ Founders Lab 데모 데이 사진 ]</div>
+      <div class="s5-plan" role="img" aria-label="12주 코호트 일정. 문제 정의 1~2주, 시제품 제작 3~6주, 고객 검증 7~10주, 출시 준비 11~12주, 12주차 데모 데이">
+        <div class="s5-plan-title">12주 코호트 일정(주차)</div>
+        <div class="s5-gantt">
+        <span class="s5-ph s5-ph-head"></span><span class="s5-wk">1</span><span class="s5-wk">2</span><span class="s5-wk">3</span><span class="s5-wk">4</span><span class="s5-wk">5</span><span class="s5-wk">6</span><span class="s5-wk">7</span><span class="s5-wk">8</span><span class="s5-wk">9</span><span class="s5-wk">10</span><span class="s5-wk">11</span><span class="s5-wk">12</span>
+        <span class="s5-ph">문제 정의</span><span class="s5-bar s5-pink" style="grid-column: 2 / 4;">1~2주</span>
+        <span class="s5-ph">시제품 제작</span><span class="s5-bar s5-green" style="grid-column: 4 / 8;">3~6주</span>
+        <span class="s5-ph">고객 검증</span><span class="s5-bar s5-white" style="grid-column: 8 / 12;">7~10주</span>
+        <span class="s5-ph">출시 준비</span><span class="s5-bar s5-pink" style="grid-column: 12 / 14;">11~12주</span>
+        </div>
+        <div class="s5-plan-foot"><span class="s5-dd">12주차</span>투자자 데모 데이 발표</div>
+      </div>
     </div>
     <div class="s5-text-area">
       <div class="label s5-badge">주요 프로그램</div>
@@ -1597,9 +1625,9 @@ html, body {
     <div class="s7-left">
       <div class="s7-donut-container">
         <svg viewBox="0 0 200 200" width="100%" height="100%">
-          <circle class="s7-donut-seg seg-1" cx="100" cy="100" r="80" fill="none" stroke="#0a0a0a" stroke-width="24" stroke-dasharray="314 502" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
-          <circle class="s7-donut-seg seg-2" cx="100" cy="100" r="80" fill="none" stroke="#f2d4cf" stroke-width="24" stroke-dasharray="126 502" stroke-dashoffset="-314" transform="rotate(-90 100 100)"/>
-          <circle class="s7-donut-seg seg-3" cx="100" cy="100" r="80" fill="none" stroke="#e5edd6" stroke-width="24" stroke-dasharray="50 502" stroke-dashoffset="-440" transform="rotate(-90 100 100)"/>
+          <circle class="s7-donut-seg seg-1" cx="100" cy="100" r="80" fill="none" stroke="#0a0a0a" stroke-width="24" stroke-dasharray="317 503" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+          <circle class="s7-donut-seg seg-2" cx="100" cy="100" r="80" fill="none" stroke="#f2d4cf" stroke-width="24" stroke-dasharray="126 503" stroke-dashoffset="-317" transform="rotate(-90 100 100)"/>
+          <circle class="s7-donut-seg seg-3" cx="100" cy="100" r="80" fill="none" stroke="#e5edd6" stroke-width="24" stroke-dasharray="60 503" stroke-dashoffset="-443" transform="rotate(-90 100 100)"/>
           <circle cx="100" cy="100" r="68" fill="none" stroke="#0a0a0a" stroke-width="1.5" opacity="0.1"/>
         </svg>
         <div class="s7-donut-center">
@@ -1608,9 +1636,9 @@ html, body {
         </div>
       </div>
       <div class="s7-legend">
-        <div class="s7-legend-item"><div class="s7-legend-swatch bg-black"></div>엔터프라이즈</div>
-        <div class="s7-legend-item"><div class="s7-legend-swatch bg-pink"></div>컨슈머</div>
-        <div class="s7-legend-item"><div class="s7-legend-swatch bg-green"></div>비영리</div>
+        <div class="s7-legend-item"><div class="s7-legend-swatch bg-black"></div>엔터프라이즈 63%</div>
+        <div class="s7-legend-item"><div class="s7-legend-swatch bg-pink"></div>컨슈머 25%</div>
+        <div class="s7-legend-item"><div class="s7-legend-swatch bg-green"></div>비영리 12%</div>
       </div>
     </div>
     <div class="s7-right">

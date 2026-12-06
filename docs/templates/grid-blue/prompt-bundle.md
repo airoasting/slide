@@ -180,7 +180,8 @@
 - 본 템플릿에 chrome 라벨은 없다. `.hairlines` 위·아래 1.5px 가로선이 chrome 역할.
 - 콘텐츠 장은 `.hd .sub` 서브타이틀에 지표, 단위, 시점을 명사형 한 줄로 적는다. 예: "분기별 뉴스레터 오픈율(%, 한 칸 10%, 2024년 2분기~2026년 1분기)". 이 줄은 출처 역할도 겸한다.
 - 별도 `.chart-source`는 본 템플릿에 없다. 인용 attribution(`.qattr .role-meta`)이나 colophon col-footer가 출처를 대신한다.
-- 주석과 출처는 12px이다. 차트 아래 주석, 산식이나 기준 설명, 출처 줄을 따로 두어야 하면 `.note`(0.75cqw, 굵기 400, 코발트 70% 불투명도) 한 클래스로 쓴다. 15px 하한의 유일한 예외이며, 인라인 font-size를 쓰지 않는다.
+- 주석과 출처는 12px이다. 차트 아래 주석, 산식이나 기준 설명, 출처 줄을 따로 두어야 하면 `.note`(0.75cqw, 굵기 400, 코발트 70% 불투명도) 한 클래스로 쓴다. 15px 하한의 유일한 예외이며, 인라인 font-size를 쓰지 않는다. 그 밖의 라벨(표지 세로 글자, 번호 태그, 차트 눈금, 표의 분위기와 증감 태그, 콜로폰 태그)은 모두 15px 이상이다.
+- 인쇄(`@media print`)에서는 모든 장이 한 쪽씩, 전환 없이 나온다. 모눈 배경은 장마다 다시 깐다.
 
 ### 4.5 페이지 번호
 
@@ -1355,6 +1356,22 @@ PPTX 모드 추가.
     font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: 0.75cqw; font-weight: 400; line-height: 1.4; color: var(--ink); opacity: 0.7;
     padding-top: 1cqh;
+  }
+  /* 1600×900에서 본문과 라벨은 15px 아래로 내려가지 않는다(출처와 각주만 12px) */
+  .s-cover .vstack .v-row, .s-cover .cfooter .colf, .s-cover .cfooter .colf .ftag,
+  .s-manifesto .attr .who, .s-manifesto .attr .meta-tag,
+  .s-index .row .num-tag, .s-chapter .nm-tag, .s-data .chart .ticks .ticklab,
+  .s-quote .qkicker, .s-quote .qattr .who-tag, .s-quote .qattr .role-meta,
+  .s-table .num-tag, .s-table .mood-tag, .s-table .delta-tag, .s-colophon .ktag { font-size: 15px; }
+  /* 인쇄: 모든 장을 한 쪽씩, 전환 없이 찍는다 */
+  @media print {
+    html, body { height: auto; overflow: visible; background: var(--paper); }
+    .deck { position: static; display: block; }
+    .stage { width: 1600px; height: auto; overflow: visible; }
+    .stage::before { display: none; }
+    .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1 !important; pointer-events: auto; transition: none !important; overflow: hidden; container-type: size; break-after: page; page-break-after: always; background-color: var(--paper); background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px); background-size: 35.2px 35.2px; }
+    .slide *, .slide *::before, .slide *::after { animation: none !important; transition: none !important; }
+    .stage > .slide:last-of-type, .stage > .sl-cell:last-of-type > .slide { break-after: auto; page-break-after: auto; }
   }
 </style>
 <style id="sl-169">

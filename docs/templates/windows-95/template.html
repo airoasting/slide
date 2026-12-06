@@ -277,6 +277,7 @@
   .items-center { align-items: center; }
   .justify-center { justify-content: center; }
   .justify-between { justify-content: space-between; }
+  .justify-around { justify-content: space-around; }
   .gap-1 { gap: 6px; }
   .gap-2 { gap: 10px; }
   .gap-3 { gap: 16px; }
@@ -418,7 +419,7 @@
   .marquee-text {
     display: inline-block;
     animation: marquee 14s linear infinite;
-    font-size: 14px;
+    font-size: 15px;
     color: var(--text-dark);
   }
 
@@ -505,6 +506,15 @@
   .hd-slide .group-box-title { top: -11px; }
   .hd-slide .tree-item { padding: 0; }
   .hd-slide .tree-icon { height: 20px; line-height: 20px; }
+
+  /* 인쇄: 모든 장을 한 쪽씩, 전환과 흐르는 글자 없이 찍는다 */
+  @media print {
+    html, body { width: auto; height: auto; overflow: visible; }
+    .crt-overlay, .nav-hint { display: none !important; }
+    .slide { position: relative; display: flex !important; opacity: 1 !important; transition: none !important; width: 1600px; height: 900px; container-type: size; background: var(--bg-dark); break-after: page; page-break-after: always; }
+    .slide:last-of-type, .sl-cell:last-of-type > .slide { break-after: auto; page-break-after: auto; }
+    .marquee-text { animation: none !important; transform: none !important; }
+  }
 
   /* === RESPONSIVE === */
   @media (max-width: 900px) {
@@ -912,7 +922,7 @@
           <div class="chart-container-sm"><canvas id="lineChart"></canvas></div>
         </div>
         <div class="flex flex-col gap-4" style="min-height: 0;">
-          <div class="group-box flex-1">
+          <div class="group-box flex-1" style="display: flex; flex-direction: column;">
             <span class="group-box-title">운영 KPI</span>
             <div class="flex-1 flex flex-col justify-around" style="min-height: 0;">
               <div class="flex justify-between text-sm"><span>평균 응답 시간</span><span style="font-weight: bold;">124ms</span></div>
@@ -1200,6 +1210,20 @@ document.addEventListener('keydown', (e) => {
 });
 
 let barChartInstance = null;
+let w95Printed = false;
+/* 막대와 점 위에 값을 적는다 */
+const w95ValueLabels = {
+  id: 'w95ValueLabels',
+  afterDatasetsDraw(chart) {
+    const c = chart.ctx; c.save();
+    c.font = "700 15px 'Pretendard Variable', Pretendard, system-ui, sans-serif";
+    c.fillStyle = '#000080'; c.textAlign = 'center'; c.textBaseline = 'bottom';
+    chart.data.datasets.forEach((ds, di) => chart.getDatasetMeta(di).data.forEach((el, i) => {
+      c.fillText(String(ds.data[i]), el.x, el.y - 8);
+    }));
+    c.restore();
+  }
+};
 let pieChartInstance = null;
 let lineChartInstance = null;
 
@@ -1218,10 +1242,11 @@ function renderBarChart() {
         borderWidth: 1
       }]
     },
+    plugins: [w95ValueLabels],
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      animation: {
+      animation: w95Printed ? false : {
         duration: 800,
         easing: 'easeInOutQuart',
         delay: (context) => context.type === 'data' && context.mode === 'default' ? context.dataIndex * 100 : 0
@@ -1229,15 +1254,16 @@ function renderBarChart() {
       plugins: { legend: { display: false } },
       scales: {
         x: {
-          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 12 }, color: '#222' },
+          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 15 }, color: '#222' },
           grid: { display: false, drawBorder: true },
           border: { color: '#000000', width: 1 }
         },
         y: {
-          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 12 }, color: '#222' },
+          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 15 }, color: '#222' },
+          title: { display: true, text: '매출(백만 달러)', font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 15 }, color: '#222' },
           grid: { color: '#c0c0c0', lineWidth: 1, drawBorder: false },
           border: { display: false },
-          beginAtZero: true
+          beginAtZero: true, max: 2.5
         }
       }
     }
@@ -1261,14 +1287,14 @@ function renderPieChart() {
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      animation: {
+      animation: w95Printed ? false : {
         duration: 900,
         easing: 'easeInOutQuart',
         animateRotate: true,
         animateScale: false
       },
       plugins: {
-        legend: { position: 'bottom', labels: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 12 }, color: '#222', padding: 14 } }
+        legend: { position: 'bottom', labels: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 15 }, color: '#222', padding: 14 } }
       }
     }
   });
@@ -1294,47 +1320,25 @@ function renderLineChart() {
         pointRadius: 5
       }]
     },
+    plugins: [w95ValueLabels],
     options: {
+      layout: { padding: { top: 8, right: 16 } },
       responsive: true,
       maintainAspectRatio: false,
-      animation: {
-        duration: 900,
-        easing: 'easeInOutQuart',
-        x: {
-          type: 'number',
-          easing: 'linear',
-          duration: 900,
-          from: NaN,
-          delay(ctx) {
-            if (ctx.type !== 'data' || ctx.xStarted) return 0;
-            ctx.xStarted = true;
-            return ctx.index * 120;
-          }
-        },
-        y: {
-          type: 'number',
-          easing: 'easeInOutQuart',
-          duration: 900,
-          from: (ctx) => ctx.chart.scales.y.getPixelForValue(ctx.chart.scales.y.min),
-          delay(ctx) {
-            if (ctx.type !== 'data' || ctx.yStarted) return 0;
-            ctx.yStarted = true;
-            return ctx.index * 120;
-          }
-        }
-      },
+      animation: w95Printed ? false : { duration: 900, easing: 'easeInOutQuart' },
       plugins: { legend: { display: false } },
       scales: {
         x: {
-          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 11 }, color: '#222' },
+          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 15 }, color: '#222' },
           grid: { display: false, drawBorder: true },
           border: { color: '#000000', width: 1 }
         },
         y: {
-          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 11 }, color: '#222' },
+          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 15 }, color: '#222', stepSize: 10 },
+          title: { display: true, text: '활성 사용자(천 명)', font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 15 }, color: '#222' },
           grid: { color: '#d4d0c8', drawBorder: false },
           border: { display: false },
-          beginAtZero: false
+          min: 30, max: 90
         }
       }
     }
@@ -1342,6 +1346,17 @@ function renderLineChart() {
 }
 
 showSlide(0);
+/* 인쇄할 때는 모든 장의 차트를 애니메이션 없이 미리 그린다 */
+function renderAllForPrint() {
+  if (w95Printed) return;
+  w95Printed = true;
+  Chart.defaults.animation = false;
+  [barChartInstance, pieChartInstance, lineChartInstance].forEach(c => { if (c) c.destroy(); });
+  barChartInstance = pieChartInstance = lineChartInstance = null;
+  renderBarChart(); renderPieChart(); renderLineChart();
+}
+window.addEventListener('beforeprint', renderAllForPrint);
+if (window.matchMedia) window.matchMedia('print').addEventListener('change', e => { if (e.matches) renderAllForPrint(); });
 </script>
 </div>
 <!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->

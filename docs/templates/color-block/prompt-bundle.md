@@ -564,7 +564,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 - 슬라이드는 언제나 16:9다. 창 비율이 달라도 16:9 무대는 그대로이고, 무대 바깥 여백은 화면에서 검정으로 칠한다. 원래 페이지 배경은 무대 안에만 남는다.
 - 우측 하단에 조작 바를 둔다. 순서는 이전 버튼, 쪽수(`3 / 10` 형식), 다음 버튼, 세로 구분선, 전체화면 버튼이다. 어두운 반투명 바탕의 둥근 바이고, 마우스를 움직이면 나타났다가 잠시 뒤 사라진다. 첫 장에서는 이전 버튼이, 마지막 장에서는 다음 버튼이 흐려진다.
 - 방향키로 넘기고, F 키로 전체화면을 켜고 끈다. 조작 바 위의 클릭은 슬라이드 넘김으로 전달하지 않는다.
-- 인쇄와 PDF 저장에서는 조작 바가 숨고, 한 장이 한 쪽으로 나온다.
+- 인쇄와 PDF 저장에서는 조작 바가 숨고, 한 장이 한 쪽으로 나온다. 등장 애니메이션과 차트(막대, 도넛, 숫자)는 끝난 상태로 찍힌다. 장을 고치면 `@media print` 블록이 새 애니메이션도 끄는지 확인한다.
 - 이 템플릿의 조작 바는 `</body>` 바로 앞의 `<div class="sl-fs sl-nav">` 블록(스타일과 스크립트 포함)이다. 이 블록과 `<style id="sl-169">` 무대 CSS는 고치지 않고 그대로 옮긴다. 쪽수는 화면에 보이는 `.slide`(없으면 `section`)를 세어 스스로 맞추므로, 장을 더하거나 빼도 손댈 곳이 없다.
 
 ---
@@ -1770,6 +1770,16 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     .slide-9 .bd { display: flex; flex-direction: column; justify-content: center; }
     .slide-9 .bd .team-card { padding: 1.8cqh 1.4cqw; gap: 0.8cqh; }
     .slide-9 .bd .team-avatar { width: 7cqh; height: 7cqh; }
+
+    /* 인쇄. 모든 장을 한 쪽씩 세로로 늘어놓고, 막대와 지표 카드는 애니메이션이 끝난 상태로 찍는다. */
+    @media print {
+      html, body { height: auto; overflow: visible; }
+      .slides-container { height: auto; }
+      .slide { position: relative !important; opacity: 1 !important; visibility: visible !important; transition: none !important; break-after: page; page-break-after: always; }
+      .chart-svg .bar { transform: none !important; animation: none !important; }
+      .slide-8 .stat-card { opacity: 1 !important; animation: none !important; }
+      .nav-controls { display: none !important; }
+    }
   </style>
 <style id="sl-169">
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
@@ -1909,10 +1919,10 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
           <line x1="60" y1="215" x2="780" y2="215" stroke="#000" stroke-width="1" stroke-dasharray="4,4" opacity="0.3"/>
 
           <!-- Y labels -->
-          <text x="48" y="285" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="14" font-weight="600">0</text>
-          <text x="48" y="220" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="14" font-weight="600">33</text>
-          <text x="48" y="155" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="14" font-weight="600">66</text>
-          <text x="48" y="85"  text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="14" font-weight="600">100</text>
+          <text x="48" y="285" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="16" font-weight="600">0</text>
+          <text x="48" y="220" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="16" font-weight="600">33</text>
+          <text x="48" y="155" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="16" font-weight="600">66</text>
+          <text x="48" y="85"  text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="16" font-weight="600">100</text>
 
           <!-- Bars: Revenue (pink), three series per quarter, 5 quarters -->
           <rect class="bar bar-q1" x="80"  y="197.4" width="32" height="82.6"  fill="#FE90E8" stroke="#000" stroke-width="2"/>

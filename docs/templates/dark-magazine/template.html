@@ -67,8 +67,8 @@
         --sz-h3: 2.8cqw; /* sub-headline                                  */
         --sz-lead: 1.6cqw; /* lead paragraph                                */
         --sz-body: 1.2cqw; /* body text                                     */
-        --sz-caption: 0.9cqw; /* captions, footnotes                           */
-        --sz-label: 0.72cqw; /* chrome labels, metadata                      */
+        --sz-caption: 0.9375cqw; /* captions, 15px at 1600 (15px 하한)        */
+        --sz-label: 0.9375cqw; /* chrome labels, metadata, 15px at 1600       */
 
         /* ── Spacing ─────────────────────────────────────────────────────── */
         --pad-x: 5.5cqw; /* tighter than skeleton, type fills the space  */
@@ -880,26 +880,62 @@
         justify-content: flex-end;
         min-height: 0;
       }
+      /* 막대 그래프. 눈금은 0~30(억 원), 막대 높이와 값 라벨 위치는 --v / 30 비율로 계산한다.
+         왼쪽 4cqw는 눈금 숫자 자리다. */
+      .bar-plot {
+        position: relative;
+        height: 34cqh;
+        padding-left: 4cqw;
+        border-bottom: 1px solid var(--c-fg-3);
+      }
+      .bar-grid {
+        position: absolute;
+        inset: 0 0 0 4cqw;
+        pointer-events: none;
+      }
+      .bar-grid span {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: calc(var(--v) / 30 * 100%);
+        border-top: 1px dashed var(--c-border);
+      }
+      .bar-grid span::before {
+        content: attr(data-v);
+        position: absolute;
+        right: calc(100% + 1cqw);
+        top: 0;
+        transform: translateY(-50%);
+        font-family: var(--f-mono);
+        font-size: var(--sz-label);
+        font-variant-numeric: tabular-nums;
+        color: var(--c-fg-2);
+        white-space: nowrap;
+      }
       .bar-track {
-        height: 30cqh;
+        position: relative;
+        height: 100%;
         display: flex;
-        align-items: flex-end;
         gap: 4cqw;
       }
       .bar-col {
         flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: flex-end;
-        gap: 1cqh;
+        position: relative;
         height: 100%;
       }
       .bar-fill {
-        width: 100%;
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
         background: var(--c-fg-3);
-        height: var(--bar-h, 0);
+        height: calc(var(--v, 0) / 30 * 100%);
         transform-origin: bottom;
+      }
+      .bar-col .bar-val {
+        position: absolute;
+        left: 0;
+        bottom: calc(var(--v, 0) / 30 * 100% + 1cqh);
       }
       .slide.is-active .bar-fill {
         animation-name: kBarRise;
@@ -930,7 +966,8 @@
       .bar-x-row {
         display: flex;
         gap: 4cqw;
-        margin-top: 0.8cqh;
+        margin-top: 1cqh;
+        padding-left: 4cqw;
       }
       .bar-x-row .bar-x-label {
         flex: 1;
@@ -948,7 +985,7 @@
         font-family: var(--f-mono);
         font-size: var(--sz-caption);
         letter-spacing: 0.1em;
-        color: var(--c-fg-3);
+        color: var(--c-fg-2);
         white-space: nowrap;
         text-transform: uppercase;
       }
@@ -1090,13 +1127,13 @@
           from -90deg,
           #000 0deg,
           #000 var(--donut-reveal),
-          transparent var(--donut-reveal)
+          transparent calc(var(--donut-reveal) + 0.5deg)
         );
         mask: conic-gradient(
           from -90deg,
           #000 0deg,
           #000 var(--donut-reveal),
-          transparent var(--donut-reveal)
+          transparent calc(var(--donut-reveal) + 0.5deg)
         );
       }
       .slide.is-active .pie-donut {
@@ -1410,6 +1447,16 @@
         letter-spacing: -0.04em;
         color: var(--c-accent);
       }
+
+      /* 인쇄. 모든 장을 한 쪽씩 세로로 늘어놓고, 등장 효과와 차트는 끝난 상태로 찍는다. */
+      @media print {
+        html, body { height: auto; overflow: visible; }
+        #deck { display: block; height: auto; transform: none !important; transition: none; }
+        .slide { break-after: page; page-break-after: always; }
+        [data-anim] { opacity: 1 !important; animation: none !important; clip-path: none !important; transform: none !important; }
+        .bar-fill { animation: none !important; transform: none !important; }
+        .pie-donut { animation: none !important; -webkit-mask: none !important; mask: none !important; }
+      }
     </style>
   <style id="sl-169">
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
@@ -1580,17 +1627,17 @@
                 x="60"
                 y="80"
                 font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
-                font-size="14"
+                font-size="22"
                 fill="#888880"
-                letter-spacing="2.5"
+                letter-spacing="2"
               >COVER</text>
               <text
                 x="740"
                 y="80"
                 font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
-                font-size="14"
+                font-size="22"
                 fill="#888880"
-                letter-spacing="2.5"
+                letter-spacing="2"
                 text-anchor="end"
               >FIELDNOTE</text>
               <line x1="60" y1="100" x2="740" y2="100" stroke="#282826" stroke-width="1" />
@@ -1616,10 +1663,10 @@
               <line x1="60" y1="510" x2="740" y2="510" stroke="#282826" stroke-width="1" />
               <text
                 x="60"
-                y="540"
+                y="548"
                 font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
-                font-size="12"
-                fill="#505048"
+                font-size="22"
+                fill="#888880"
                 letter-spacing="2"
               >2026 / VOL 01 / FIELDNOTE</text>
             </svg>
@@ -1829,30 +1876,37 @@
         </div>
         <div class="slide-body" data-hd="body">
           <div class="chart-wrapper" data-anim="fade-up" data-delay="2">
-            <div class="bar-track">
+            <div class="bar-plot" role="img" aria-label="분기별 매출. 1분기 12억 원, 2분기 17억 원, 3분기 21억 원, 4분기 28억 원">
+              <div class="bar-grid" aria-hidden="true">
+                <span data-v="0" style="--v: 0"></span>
+                <span data-v="10" style="--v: 10"></span>
+                <span data-v="20" style="--v: 20"></span>
+                <span data-v="30억" style="--v: 30"></span>
+              </div>
+              <div class="bar-track">
               <div class="bar-col">
-                <span class="bar-val">12억</span>
-                <div class="bar-fill" style="--bar-h: 12cqh"></div>
+                <div class="bar-fill" style="--v: 12"></div>
+                <span class="bar-val" style="--v: 12">12억</span>
               </div>
               <div class="bar-col">
-                <span class="bar-val">17억</span>
-                <div class="bar-fill" style="--bar-h: 17cqh"></div>
+                <div class="bar-fill" style="--v: 17"></div>
+                <span class="bar-val" style="--v: 17">17억</span>
               </div>
               <div class="bar-col">
-                <span class="bar-val">21억</span>
-                <div class="bar-fill" style="--bar-h: 21cqh"></div>
+                <div class="bar-fill" style="--v: 21"></div>
+                <span class="bar-val" style="--v: 21">21억</span>
               </div>
               <div class="bar-col">
-                <span class="bar-val hi">28억</span>
-                <div class="bar-fill accent" style="--bar-h: 28cqh"></div>
+                <div class="bar-fill accent" style="--v: 28"></div>
+                <span class="bar-val hi" style="--v: 28">28억</span>
+              </div>
               </div>
             </div>
-            <div class="chart-baseline"></div>
             <div class="bar-x-row">
-              <span class="bar-x-label">Q1</span>
-              <span class="bar-x-label">Q2</span>
-              <span class="bar-x-label">Q3</span>
-              <span class="bar-x-label">Q4</span>
+              <span class="bar-x-label">1분기</span>
+              <span class="bar-x-label">2분기</span>
+              <span class="bar-x-label">3분기</span>
+              <span class="bar-x-label">4분기</span>
             </div>
           </div>
           <p class="chart-source" data-anim="fade-in" data-delay="3">
@@ -1928,9 +1982,9 @@
               style="
                 background: conic-gradient(
                   var(--c-accent) 0% 40%,
-                  #3a3a38 40% 68%,
-                  #555550 68% 88%,
-                  #282826 88% 100%
+                  #b8b4ac 40% 68%,
+                  #66665e 68% 88%,
+                  #3a3a38 88% 100%
                 );
               "
             ></div>
@@ -1944,17 +1998,17 @@
                 <span class="pie-item-val">40%</span>
               </div>
               <div class="pie-item">
-                <div class="pie-swatch" style="background: #3a3a38"></div>
+                <div class="pie-swatch" style="background: #b8b4ac"></div>
                 <span class="pie-item-label">필드노트</span>
                 <span class="pie-item-val">28%</span>
               </div>
               <div class="pie-item">
-                <div class="pie-swatch" style="background: #555550"></div>
+                <div class="pie-swatch" style="background: #66665e"></div>
                 <span class="pie-item-label">B사</span>
                 <span class="pie-item-val">20%</span>
               </div>
               <div class="pie-item">
-                <div class="pie-swatch" style="background: #282826"></div>
+                <div class="pie-swatch" style="background: #3a3a38"></div>
                 <span class="pie-item-label">기타</span>
                 <span class="pie-item-val">12%</span>
               </div>

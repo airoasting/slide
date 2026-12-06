@@ -45,15 +45,16 @@
 
 ### 2.2 타이포그래피
 
-- 글꼴은 Pretendard 하나다. 모든 요소의 `font-family`는 `'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif` 한 스택이다. Chart.js의 축 눈금과 범례 글꼴도 `'Pretendard Variable', Pretendard, system-ui, sans-serif`로 맞춘다(눈금 11~12px, 범례 12px).
+- 글꼴은 Pretendard 하나다. 모든 요소의 `font-family`는 `'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif` 한 스택이다. Chart.js의 축 눈금과 범례 글꼴도 `'Pretendard Variable', Pretendard, system-ui, sans-serif`로 맞춘다(눈금, 범례, 축 제목 모두 15px). 선 그래프와 막대 그래프는 점과 막대 위에 값을 적고(`w95ValueLabels`), 세로축 제목에 단위를 쓴다. 선 그래프 애니메이션은 기본 등장 효과만 쓰고 점을 하나씩 늦게 그리는 효과는 쓰지 않는다(뒤 점이 그려지지 않는 문제가 있었다).
 - CDN은 jsdelivr의 Pretendard Variable 링크 하나만 둔다(Chart.js CDN은 별개로 유지). 다른 글꼴 import를 추가하지 않고, 다른 글꼴을 섞지 않는다.
 - 유틸리티 클래스. `.pixel-font`는 Pretendard 800으로 표지·마무리의 큰 헤드에 쓴다(표지 24px, 마무리 20px, line-height 1.8). `.terminal-font`는 Pretendard 600 22px에 `font-variant-numeric: tabular-nums`를 붙인 DOS 터미널 자리다. `.nav-hint`도 600 16px + `tabular-nums`다.
-- 위계는 굵기와 크기로 만든다. 콘텐츠 장 헤드라인 bold(700) 2.8cqw, 서브타이틀 bold(700) 1.5cqw, 타이틀바 bold 14px, `.text-xl` 32px bold, 그룹 박스 제목 bold 13px, 본문 400(body 16px, 마퀴 14px).
-- 텍스트 사이즈 클래스: `.text-xl` (32px bold), `.text-lg` (22px), `.text-md` (18px), `.text-sm` (14px), `.text-xs` (12px). 본문은 14~16px가 표준 (윈도우즈 95 시스템 글자 크기).
+- 위계는 굵기와 크기로 만든다. 콘텐츠 장 헤드라인 bold(700) 2.8cqw, 서브타이틀 bold(700) 1.5cqw, 타이틀바 bold 15px, `.text-xl` 32px bold, 그룹 박스 제목 bold 15px, 본문 400(body 16px, 마퀴 15px).
+- 텍스트 사이즈 클래스: `.text-xl` (32px bold), `.text-lg` (22px), `.text-md` (18px), `.text-sm`과 `.text-xs`는 15px 하한 규칙으로 둘 다 15px다. 본문은 15~16px가 표준이다. 주석과 출처만 12px다.
 - 레트로 느낌은 글꼴이 아니라 시스템 팔레트, outset/inset 보더, 타이틀바, 스캔라인으로 만든다. 픽셀 글꼴이나 고정폭 글꼴을 들이지 않는다. letter-spacing은 기본값(0.5px 정도)을 쓴다.
 - 자간을 넓히고 싶을 때 절대 글자 사이에 공백 문자를 끼워 넣지 않는다. `letter-spacing` CSS로만 조절한다.
 - 본문 line-height: 1.6 ~ 1.8 (`line-height: 1.7`이 본 템플릿의 기본).
 - 본문 `word-break: keep-all` 유지
+- 인쇄(`@media print`)에서는 모든 장이 한 쪽씩 나온다. 흐르는 글자(마퀴)는 멈추고, Chart.js 차트는 `beforeprint`에서 애니메이션 없이 다시 그린다.
 - 주석과 출처는 12px(0.75cqw), 굵기 400, 회색(#555)이다. 상태 표시줄 `.ft-cell`의 출처 칸이 여기에 해당한다. 15px 미만 금지 규칙은 주석에만 예외다.
 - italic·`<em>`·`<i>` 사용 금지. 강조는 `<strong>` 또는 색상 클래스(`.text-blue`, `.text-green`, `.text-red`, `.text-gray`)로만.
 

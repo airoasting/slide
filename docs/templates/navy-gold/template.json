@@ -1,7 +1,7 @@
 {
   "slug": "navy-gold",
   "name": "격식형 전략 검토",
-  "tagline": "남색 바탕에 금색 강조를 더한 격식형 디자인입니다. 이사회, IR, 정책 보고에 적합합니다.",
+  "tagline": "남색 바탕에 금색 이중 괘선, 문서 머리, 각주 꼬리말을 갖춘 격식형 보고서 디자인입니다. 이사회, 투자심의, 정책 보고에 적합합니다.",
   "mood": [
     "institutional",
     "trustworthy",
@@ -31,7 +31,7 @@
     "fg": "#e2dcd0",
     "accent": "#c8a870",
     "bg_light": "#f0ece3",
-    "description": "deep navy primary with warm bone paper alternate and a single muted-gold accent; restrained, institutional, no decorative color"
+    "description": "deep navy primary with warm bone paper alternate, a single muted-gold accent (gold ink on paper) and four navy chart steps; restrained, institutional, no signal colors"
   },
   "typography": {
     "family": "Pretendard Variable",
@@ -40,7 +40,7 @@
   "scheme": "mixed",
   "best_for": "Anything that should feel weighty, considered, and credibly institutional: investor decks, board presentations, consulting deliverables, legal / policy briefs, advisory pitches. Also a strong choice for tech, research, or brand work that wants to read as quietly authoritative rather than loud.",
   "avoid_for": "Contexts that should feel hot, fast, or intentionally playful, the navy + gold restraint commits to a sober voice.",
-  "slide_count": 18,
+  "slide_count": 20,
   "navigation": "inline keyboard handler",
   "aliases": [
     "Signal"

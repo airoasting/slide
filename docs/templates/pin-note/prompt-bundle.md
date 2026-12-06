@@ -85,7 +85,7 @@
 - 본문: Pretendard 400 (카드 본문 19~22px). 서브타이틀 `.hd-sub`는 700 29px, 색은 그 장의 기본 글자색(종이 장은 ink, 잉크 장은 paper), 자간 -0.015em, 불투명도 1.
 - 손글씨 톤(`.scribble`, `.handwritten`): Pretendard 600, 살짝 회전(`.handwritten`은 rotate(-3deg), 38px). 표지 메모, 카드 하단 메모에 쓴다.
 - 라벨(`.top` lockup, `.meta`, `.footer`, `.num`, 스탬프, 비교 표 라벨): Pretendard 500, `font-variant-numeric: tabular-nums`, 대문자, 14~18px.
-- 주석과 출처는 12px(1920 기준 14.4px, `.src`와 `.hd-note`), Pretendard 400, 0.7 투명도의 보조 톤이다. 15px 미만은 주석에만 허용한다. 차트 눈금은 18px(1600 기준 15px)이다.
+- 주석과 출처는 12px(1920 기준 14.4px, `.src`와 `.hd-note`), Pretendard 400, 0.7 투명도의 보조 톤이다. 15px 미만은 주석에만 허용한다. 차트 눈금, 범례, 라벨, 꼬리말, 표지 발표자 줄은 모두 18px(1600 기준 15px) 이상이다. 6번 차트처럼 잉크 장 위의 노란 종이 카드 안에서는 축 글자를 잉크색으로 쓰고, 선 끝에 값 라벨을 단다.
 - CDN은 jsdelivr의 Pretendard Variable(`pretendardvariable.min.css`) 하나만 불러온다. 새 폰트 import를 추가하지 않는다. 다른 글꼴을 섞지 않는다.
 - `<em>` 태그는 본 템플릿의 핵심 타이포그래피 장치다. CSS에서 `font-style: normal`로 두고 굵기와 크기만 바꾼다(헤드 안 `em`은 600, 표지와 `.hd-title`의 `em`은 700에 크기 1.05~1.08em). 절대 italic으로 보이게 만들지 않는다. 새 슬라이드를 만들 때도 동일 규칙을 지킨다.
 - 디스플레이 letter-spacing: -0.03em ~ -0.04em (큰 헤드라인은 더 좁게 -0.04em).
@@ -753,6 +753,9 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       /* chart axis overrides (template-scoped) */
       .s-chart .plot { border-left: 0 !important; border-bottom: 1.5px solid var(--ink) !important; }
       .s-chart .right .xticks { padding-top: 10px; }
+      /* 노란 종이 위 축 글자는 잉크색으로 쓴다(장 전체 글자색이 노랑이라 보이지 않던 문제) */
+      .s-chart .right { color: var(--ink); }
+      .s-chart .plot .endv { position: absolute; right: 0; transform: translateY(-130%); font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif; font-weight: 700; font-size: 18px; color: var(--ink); font-variant-numeric: tabular-nums; }
       /* line entrance animation: stroke-dashoffset reveal */
       @keyframes pn-line-reveal { from { stroke-dashoffset: var(--pn-len, 220); } to { stroke-dashoffset: 0; } }
       .s-chart .plot svg polyline.pn-line {
@@ -806,6 +809,9 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
           <polyline class="pn-line pn-l3" fill="none" stroke="#1F3A8A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="--pn-len:220"
             points="0,4 16,10 32,16 48,22 64,28 80,32 100,36" />
         </svg>
+        <span class="endv" style="top:36%; transform: translateY(-190%);">D90 64%</span>
+        <span class="endv" style="top:56%">44%</span>
+        <span class="endv" style="top:73%">27%</span>
       </div>
       <div class="xticks">
         <span>D0</span><span>D7</span><span>D14</span><span>D30</span><span>D45</span><span>D60</span><span>D90</span>
@@ -1911,7 +1917,7 @@ section.slide.ink .top { color: var(--paper); }
   position: absolute; left: 64px; right: 64px; bottom: 36px;
   display: flex; justify-content: space-between; align-items: center;
   font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  font-weight: 500; font-size: 15px;
+  font-weight: 500; font-size: 18px;
   letter-spacing: .14em; text-transform: uppercase;
   opacity: .65; font-variant-numeric: tabular-nums;
 }
@@ -1930,7 +1936,7 @@ section.slide.ink .footer { color: var(--paper); opacity: .75; }
   padding: 6px 16px;
   font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   font-weight: 500;
-  font-size: 16px;
+  font-size: 18px;
   letter-spacing: .18em;
   text-transform: uppercase;
   transform: rotate(-4deg); font-variant-numeric: tabular-nums;
@@ -2002,14 +2008,14 @@ section.slide.ink .footer { color: var(--paper); opacity: .75; }
 }
 .s-cover .row .who {
   font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 16px; letter-spacing: .18em; text-transform: uppercase; font-variant-numeric: tabular-nums;
+  font-size: 18px; letter-spacing: .18em; text-transform: uppercase; font-variant-numeric: tabular-nums;
 }
 .s-cover .row .who small {
-  display: block; opacity: .7; margin-top: 6px; letter-spacing: .14em;
+  display: block; font-size: 18px; opacity: .7; margin-top: 6px; letter-spacing: .14em;
 }
 .s-cover .row .date {
   font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 16px; letter-spacing: .18em; text-transform: uppercase;
+  font-size: 18px; letter-spacing: .18em; text-transform: uppercase;
   text-align: right; font-variant-numeric: tabular-nums;
 }
 
@@ -2091,7 +2097,7 @@ section.slide.ink .footer { color: var(--paper); opacity: .75; }
 }
 .s-notes .card .num {
   font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 16px; letter-spacing: .2em; text-transform: uppercase;
+  font-size: 18px; letter-spacing: .2em; text-transform: uppercase;
   opacity: .65; margin-top: 8px; font-variant-numeric: tabular-nums;
 }
 .s-notes .card h3 {
@@ -2113,13 +2119,13 @@ section.slide.ink .footer { color: var(--paper); opacity: .75; }
 .s-sec .marker {
   position: absolute; left: 64px; top: 110px;
   font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 16px; letter-spacing: .22em; text-transform: uppercase;
+  font-size: 18px; letter-spacing: .22em; text-transform: uppercase;
   color: var(--paper); opacity: .8; font-variant-numeric: tabular-nums;
 }
 .s-sec .label {
   position: absolute; right: 64px; top: 110px;
   font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 16px; letter-spacing: .22em; text-transform: uppercase;
+  font-size: 18px; letter-spacing: .22em; text-transform: uppercase;
   color: var(--paper); opacity: .8; text-align: right; font-variant-numeric: tabular-nums;
 }
 .s-sec h2 {
@@ -2150,7 +2156,7 @@ section.slide.ink .footer { color: var(--paper); opacity: .75; }
 }
 .s-notice .head .pre {
   font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 16px; letter-spacing: .2em; text-transform: uppercase;
+  font-size: 18px; letter-spacing: .2em; text-transform: uppercase;
   border-right: 2px solid var(--ink);
   padding-right: 28px; padding-top: 14px;
   white-space: nowrap; font-variant-numeric: tabular-nums;
@@ -2209,7 +2215,7 @@ section.slide.ink .footer { color: var(--paper); opacity: .75; }
 .s-chart .left .legend .li {
   display: flex; align-items: center; gap: 14px;
   font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: var(--paper); font-variant-numeric: tabular-nums;
+  font-size: 18px; letter-spacing: .12em; text-transform: uppercase; color: var(--paper); font-variant-numeric: tabular-nums;
 }
 .s-chart .left .legend .li i { width: 32px; height: 4px; }
 .s-chart .right {
@@ -2298,7 +2304,7 @@ section.slide.ink .footer { color: var(--paper); opacity: .75; }
   border-bottom: 1.5px solid var(--ink);
   padding: 0 24px; display: flex; align-items: center; justify-content: space-between;
   font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 16px; letter-spacing: .12em; text-transform: uppercase; font-variant-numeric: tabular-nums;
+  font-size: 18px; letter-spacing: .12em; text-transform: uppercase; font-variant-numeric: tabular-nums;
 }
 
 /* ============ 08 LEDGER (comparison) ============ */
@@ -2352,7 +2358,7 @@ section.slide.ink .footer { color: var(--paper); opacity: .75; }
 .s-matrix .pill.part { background: var(--paper-2); color: var(--ink); }
 .s-matrix .pill.no   {
   background: transparent; color: var(--red); border-color: var(--red);
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500; font-size: 16px;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500; font-size: 18px;
   letter-spacing: .14em; text-transform: uppercase; font-variant-numeric: tabular-nums;
 }
 .s-matrix .pill.note { background: transparent; }
@@ -2444,7 +2450,7 @@ section.slide.ink .footer { color: var(--paper); opacity: .75; }
   color: var(--ink); font-variant-numeric: tabular-nums;
 }
 .s-quote .panel .who small {
-  display: block; font-weight: 500; font-size: 16px; opacity: .7; margin-top: 6px;
+  display: block; font-weight: 500; font-size: 18px; opacity: .7; margin-top: 6px;
 }
 .s-quote .panel .pin {
   position: absolute; top: -22px; left: 90px;
@@ -2476,7 +2482,7 @@ section.slide.ink .footer { color: var(--paper); opacity: .75; }
 }
 .s-cta .pane.l .super {
   font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 16px; letter-spacing: .22em; text-transform: uppercase;
+  font-size: 18px; letter-spacing: .22em; text-transform: uppercase;
   opacity: .8; font-variant-numeric: tabular-nums;
 }
 .s-cta .pane.l h2 {

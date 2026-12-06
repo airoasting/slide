@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T03:27:12.401Z",
+  "generated_at": "2026-12-06T07:47:59.465Z",
   "template_count": 50,
   "templates": [
     {
@@ -46,7 +46,7 @@
       "aliases": [
         "Studio"
       ],
-      "tagline": "흑색 바탕에 황색 글자를 쓴 고대비 디자인입니다. 디자인 스튜디오의 강렬한 인상입니다.",
+      "tagline": "흑색 바탕에 황색 글자를 쓴 고대비 디자인입니다. 재단선과 스펙 머리로 디자인 스튜디오의 제안서 인상을 만듭니다.",
       "mood": [
         "electric",
         "bold",
@@ -57,10 +57,10 @@
       "occasion": [
         "design studio credentials",
         "creative agency pitch",
-        "brand showcase",
+        "brand renewal proposal",
+        "client proposal",
         "art-direction review",
-        "fashion / sneaker brand",
-        "bilingual EN/CN deck"
+        "fashion / sneaker brand"
       ],
       "tone": [
         "graphic",
@@ -69,11 +69,11 @@
         "intentional"
       ],
       "formality": "medium",
-      "density": "medium",
+      "density": "high",
       "scheme": "dark",
       "best_for": "Anything that should feel electric and design-led: studio credentials, creative agency pitches, brand showcases, art-direction reviews, fashion / sneaker brand work. Also a striking unexpected choice for tech, research, or business decks where the speaker wants the deck to *be* a brand statement.",
       "avoid_for": "Contexts that should feel quiet or institutional, the black-and-electric-yellow palette is the loudest in the library.",
-      "slide_count": 12
+      "slide_count": 18
     },
     {
       "slug": "board-preread",
@@ -189,7 +189,7 @@
       "aliases": [
         "Monochrome"
       ],
-      "tagline": "아이보리 지면에 흑색 활자만 사용해 색 없이 타이포그래피로 전달하는 덱입니다.",
+      "tagline": "아이보리 지면에 먹 한 색으로 원장 머리, 근거 띠, 대괄호 각주를 갖춘 리서치 보고서 디자인입니다. 사용자 리서치 종합, 화이트페이퍼, 정책 보고에 적합합니다.",
       "mood": [
         "restrained",
         "literary",
@@ -224,7 +224,7 @@
       "aliases": [
         "Calm Classic"
       ],
-      "tagline": "따뜻한 중립색과 클래식 서체로 정제되고 차분한 인상을 주는 디자인입니다.",
+      "tagline": "따뜻한 본 페이퍼와 먹색 단계, 장 다이얼과 각주 꼬리말로 차분하면서도 근거가 촘촘한 경영 보고 디자인입니다.",
       "mood": [
         "quiet",
         "considered",
@@ -246,11 +246,11 @@
         "confident-quiet"
       ],
       "formality": "high",
-      "density": "low",
+      "density": "high",
       "scheme": "light",
       "best_for": "Anything that should feel quiet, considered, and grown-up: investment theses, white papers, advisory work, longform research, gallery / cultural decks. Also a strong choice for editorial features, founder reflections, or any deck where restraint is the message, including across tech and finance.",
       "avoid_for": "Decks that need visual heat, multiple accents, or a sense of urgency, the warm-neutral palette is intentionally low-energy.",
-      "slide_count": 10
+      "slide_count": 18
     },
     {
       "slug": "campaign-poster",
@@ -547,7 +547,7 @@
       "aliases": [
         "Grove"
       ],
-      "tagline": "짙은 녹색 바탕에 크림색 글자를 쓴 디자인입니다. 자연, 웰니스 브랜드에 적합합니다.",
+      "tagline": "짙은 숲 녹색과 크림색 장을 번갈아 쓰고 빨강 하나로 결론을 짚는 디자인입니다. 나이테 진행 표시와 빨간 줄기 괘선이 장의 흐름을 이끌어 브랜드 전환, 자문 보고에 적합합니다.",
       "mood": [
         "organic",
         "considered",
@@ -574,8 +574,8 @@
       "density": "medium",
       "scheme": "mixed",
       "best_for": "Anything that should feel organic, considered, and grown-up: sustainability and wellness brands, outdoor / nature products, wineries and restaurants, literary or arts decks, advisory deliverables, bilingual EN/CN reports. Also a calm, distinctive choice for tech, research, or business decks that want patience over urgency.",
-      "avoid_for": "Decks that need neon energy or rapid-fire pop, the forest-green canvas and Playfair serif commit to a slow, classical voice.",
-      "slide_count": 12
+      "avoid_for": "Decks that need neon energy or rapid-fire pop; the forest-green canvas, cream pages and single red accent commit to a patient, evidence-led voice.",
+      "slide_count": 17
     },
     {
       "slug": "grid-blue",
@@ -880,7 +880,7 @@
       "aliases": [
         "Signal"
       ],
-      "tagline": "남색 바탕에 금색 강조를 더한 격식형 디자인입니다. 이사회, IR, 정책 보고에 적합합니다.",
+      "tagline": "남색 바탕에 금색 이중 괘선, 문서 머리, 각주 꼬리말을 갖춘 격식형 보고서 디자인입니다. 이사회, 투자심의, 정책 보고에 적합합니다.",
       "mood": [
         "institutional",
         "trustworthy",
@@ -907,7 +907,7 @@
       "scheme": "mixed",
       "best_for": "Anything that should feel weighty, considered, and credibly institutional: investor decks, board presentations, consulting deliverables, legal / policy briefs, advisory pitches. Also a strong choice for tech, research, or brand work that wants to read as quietly authoritative rather than loud.",
       "avoid_for": "Contexts that should feel hot, fast, or intentionally playful, the navy + gold restraint commits to a sober voice.",
-      "slide_count": 18
+      "slide_count": 20
     },
     {
       "slug": "navy-library",
@@ -939,11 +939,11 @@
         "intelligent"
       ],
       "formality": "high",
-      "density": "low",
+      "density": "medium",
       "scheme": "dark",
       "best_for": "Anything that should feel scholarly, literary, and quietly intelligent: research synthesis, white papers, academic and policy briefs, advisory deliverables, longform editorial pieces, founder reflections. Equally strong for any deck, including tech, business, or creator work, that wants a calm, considered atmosphere instead of energetic visuals.",
-      "avoid_for": "Contexts that need visual heat or pop, the navy + warm-yellow italic-Cormorant aesthetic is intentionally low-tempo.",
-      "slide_count": 9
+      "avoid_for": "Contexts that need visual heat or pop. The single navy canvas with warm-yellow type and footnoted figures is intentionally low-tempo and document-like.",
+      "slide_count": 17
     },
     {
       "slug": "neon-pixel",
@@ -1057,7 +1057,7 @@
       "aliases": [
         "Mat"
       ],
-      "tagline": "올리브색 바탕에 크림과 주황 강조색을 쓴 디자인입니다. 건축, 인테리어, 공예 브랜드에 적합합니다.",
+      "tagline": "올리브 녹색 바탕에 크림 밝은 장과 주황 강조를 쓴 제품 리뷰 디자인입니다. 재단 매트 격자와 자 눈금 머리가 특징이며, 제품 출시 점검, 공방과 디자인 브랜드 보고에 적합합니다.",
       "mood": [
         "warm-modern",
         "considered",
@@ -1079,11 +1079,11 @@
         "considered"
       ],
       "formality": "medium",
-      "density": "medium",
+      "density": "high",
       "scheme": "mixed",
       "best_for": "Anything that should feel mid-century, tactile, and intentional: design studio credentials, architecture / interior brands, ceramics / craft / furniture, advisory decks. Also a warm, distinctive choice for tech, research, or business decks that want a considered analog feel instead of digital-cool.",
       "avoid_for": "Contexts that need fast tech energy or institutional restraint, the muted sage and burnt-orange palette is intentionally warm and slow.",
-      "slide_count": 9
+      "slide_count": 17
     },
     {
       "slug": "overlay-brief",

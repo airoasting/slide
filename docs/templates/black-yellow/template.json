@@ -1,7 +1,7 @@
 {
   "slug": "black-yellow",
   "name": "브랜드 리뉴얼 제안",
-  "tagline": "흑색 바탕에 황색 글자를 쓴 고대비 디자인입니다. 디자인 스튜디오의 강렬한 인상입니다.",
+  "tagline": "흑색 바탕에 황색 글자를 쓴 고대비 디자인입니다. 재단선과 스펙 머리로 디자인 스튜디오의 제안서 인상을 만듭니다.",
   "mood": [
     "electric",
     "bold",
@@ -12,10 +12,10 @@
   "occasion": [
     "design studio credentials",
     "creative agency pitch",
-    "brand showcase",
+    "brand renewal proposal",
+    "client proposal",
     "art-direction review",
-    "fashion / sneaker brand",
-    "bilingual EN/CN deck"
+    "fashion / sneaker brand"
   ],
   "tone": [
     "graphic",
@@ -24,10 +24,10 @@
     "intentional"
   ],
   "formality": "medium",
-  "density": "medium",
+  "density": "high",
   "palette": {
     "bg": "#1c1c1c",
-    "bg_alt": "#242422",
+    "bg_alt": "#272724",
     "fg": "#f5d200",
     "accent": "#f5d200",
     "bg_light": "#f5d200",
@@ -40,7 +40,7 @@
   "scheme": "dark",
   "best_for": "Anything that should feel electric and design-led: studio credentials, creative agency pitches, brand showcases, art-direction reviews, fashion / sneaker brand work. Also a striking unexpected choice for tech, research, or business decks where the speaker wants the deck to *be* a brand statement.",
   "avoid_for": "Contexts that should feel quiet or institutional, the black-and-electric-yellow palette is the loudest in the library.",
-  "slide_count": 12,
+  "slide_count": 18,
   "navigation": "inline keyboard handler",
   "aliases": [
     "Studio"

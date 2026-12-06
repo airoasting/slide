@@ -91,7 +91,7 @@
 - 리드와 본문: `.lede` 500 56px, 매니페스토 본문 28px, 카드 본문 24~26px, 카드 제목 600 34px. 본문 기본 굵기는 400~500.
 - 가는 강조(`.serif`, 인라인 `<em>`, 워드마크 ampersand, 챕터 번호, 타임라인 연도, 인용문, 따옴표): Pretendard 400, font-style normal. 굵은 헤드라인 안에서 한 구절만 400으로 내리고 색을 바꿔 강조한다. 본 템플릿의 `em`은 italic이 아니라 굵기 전환 용도다. 절대 italic으로 두지 않는다.
 - 라벨(`.mono`, `.label`, `.kicker`, `.hd-tag`, 카드 `.num`, 차트 축): Pretendard 600, `font-variant-numeric: tabular-nums`, 대문자.
-- 주석과 출처는 12px(1920 기준 14.4px), Pretendard 400, 0.6 투명도의 보조 톤이다. 15px 미만은 주석에만 허용한다.
+- 주석과 출처는 화면에서 12px이다. 이 덱의 1920 무대는 1600×900 창에서 약 0.78배로 그려지므로 15.3px로 쓴다. Pretendard 400, 0.6 투명도의 보조 톤이다. 15px 미만은 주석에만 허용한다.
 - CDN은 jsdelivr의 Pretendard Variable(`pretendardvariable.min.css`) 하나만 불러온다. 로드에 실패하면 시스템 산세리프로 폴백한다.
 - 새 폰트를 추가로 import하지 않는다. 다른 글꼴을 섞지 않는다. Inter, Helvetica, 나눔고딕 등을 스택에 끼워 넣지 않는다.
 - 라벨 letter-spacing 권장치:
@@ -234,7 +234,7 @@
 - 모든 데이터·차트·통계 슬라이드는 출처 한 줄을 둔다.
 - 자리 매핑:
   - `.s-stat`: 좌하단 본문(`p` 24px) 끝에 출처 명시. "n=842 조사, 모집단 기준 가중치를 적용함." 형식.
-  - `.s-chart`: 좌측 컬럼 하단 주석 줄(`.note-src`, Pretendard 400 14.4px, 1600 기준 12px). "출처: 내부 로그 · 자가 보고 · n = 24주" 형식.
+  - `.s-chart`: 좌측 컬럼 하단 주석 줄(`.note-src`, Pretendard 400 15.3px, 화면 기준 12px). "출처: 내부 로그 · 자가 보고 · n = 24주" 형식.
   - `.s-grid` 내 카드 본문에 데이터가 들어가면 카드 안에 짧게 명시.
 - 형식: `출처: <원자료> · <시점>` 또는 `n = <표본수>, <시점>`. 매거진 톤에 맞춰 점(`·`)을 구분자로 쓴다.
 - 가짜 출처 금지. 사용자가 실제 출처를 안 줬으면 `출처: 사용자 제공 데이터 · 팀 분석`처럼 일반화한다.
@@ -487,7 +487,7 @@ After (5셀 가치 그리드 변형, `.s-grid` 5×1)
 응답을 보내기 전에 머릿속으로 다음 14개 항목을 빠르게 점검한다. 하나라도 어긋나면 그 부분만 고쳐 다시 점검한다.
 
 1. 슬라이드 안에 쪽 번호(풋터 쪽수, 페이지 라벨, 섹션 번호)가 없는가. `data-screen-label`이 일괄 갱신됐는가.
-2. 모든 데이터·차트 슬라이드에 출처 한 줄이 있는가 (라벨 또는 본문 끝). 주석과 출처는 12px(1920 기준 14.4px)인가. 슬라이드 안에 진행 점이나 쪽 번호가 없는가.
+2. 모든 데이터·차트 슬라이드에 출처 한 줄이 있는가 (라벨 또는 본문 끝). 주석과 출처는 화면 기준 12px(1920 무대 15.3px)인가. 슬라이드 안에 진행 점이나 쪽 번호가 없는가.
 3. 콘텐츠 장 헤드라인이 `~함` / `~임` 결론 한 문장(한 줄, 한 구절 `<em>` 강조)이고, 서브타이틀이 명사형(Pretendard 700 30px, 잉크색)이며, 서브타이틀이 콘텐츠 바로 위(top 247px, 간격 58px, 1600 기준 48px)에 있으며, 헤더 블록(280px)과 콘텐츠 영역(344px부터 1008px)이 모든 콘텐츠 장에서 같은가. 본문은 `~함` / `~임`으로 통일됐는가. 콘텐츠 장 헤드라인이 1600 기준 한 줄(약 27자 이내)에 들어가는가.
 4. 본문 카피에 em dash(U+2014)와 en dash(U+2013)가 0개인가.
 5. italic·기울임체(`font-style: italic`, 새 `<i>`)가 0개인가. `<em>`은 본 템플릿의 가는 굵기 전환 용도로만 사용.
@@ -1258,7 +1258,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         <div class="item"><i style="background:var(--burgundy);"></i> 독서 · 산책 <span class="cat">막대</span></div>
         <div class="item"><i style="background:transparent; border-top: 3px dotted var(--butter); border-radius:0; height: 0;"></i> 서신 · 관리 업무 <span class="cat">점선</span></div>
       </div>
-      <div class="mono note-src" style="margin-top: 40px; font-size:14.4px; font-weight:400; letter-spacing:0.04em; opacity:0.6;">출처: 내부 로그 · 자가 보고 · 24주 누적</div>
+      <div class="mono note-src" style="margin-top: 40px; font-size:15.3px; font-weight:400; letter-spacing:0.04em; opacity:0.6;">출처: 내부 로그 · 자가 보고 · 24주 누적</div>
     </div>
     <div class="r">
       <div class="head">

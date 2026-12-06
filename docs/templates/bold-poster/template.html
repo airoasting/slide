@@ -612,6 +612,25 @@
     .slide-stat .hd-body { align-items: center; text-align: center; }
     .hd-slide .summary-inner, .hd-slide .fin-grid, .hd-slide .svc-grid, .hd-slide .global-inner { max-width: none; width: 100%; }
     .hd-slide .stat-big { font-size: 18cqw; }
+
+    /* 15px 하한 (1600x900 기준). 출처와 각주(.fc-micro, 꼬리말)만 12px로 둔다. */
+    .hint, .bullet-list li, .hero-meta, .hero-tagline .tag-label,
+    .summary-hl .hl-label, .summary-hl .hl-body,
+    .fin-cell .fc-label, .fin-cell .fc-body, .stat-item .si-label,
+    .svc-eyebrow, .svc-card .svc-body, .svc-card .svc-bullets li,
+    .rm-eyebrow, .rm-phase .rm-period, .rm-phase .rm-body, .rm-phase .rm-bullets li,
+    .pillars-eyebrow, .pillar .p-lead, .pillar .p-bullets li,
+    .global-card .gc-label, .global-card .gc-body, .global-card .gc-stat, .close-links { font-size: 15px; }
+    .hero-tagline .tag-label, .summary-hl .hl-label, .fin-cell .fc-label, .stat-item .si-label,
+    .svc-eyebrow, .rm-eyebrow, .rm-phase .rm-period, .pillars-eyebrow, .global-card .gc-label, .close-links { letter-spacing: 1px; }
+
+    /* 인쇄. 모든 장을 한 쪽씩 세로로 늘어놓고, 전환 효과 없이 찍는다. */
+    @media print {
+      html, body { height: auto; overflow: visible; }
+      .hint { display: none !important; }
+      .slides { height: auto; }
+      .slide { position: relative !important; inset: auto; height: 100cqh; opacity: 1 !important; transform: none !important; transition: none !important; break-after: page; page-break-after: always; }
+    }
   </style>
 <style id="sl-169">
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.

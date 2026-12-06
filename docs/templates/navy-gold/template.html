@@ -6,1463 +6,474 @@
     <title>격식형 전략 검토 - AI ROASTING</title>
 
     <!--
-      글꼴은 Pretendard 하나다. 헤드라인, 본문, 숫자, 라벨 모두 같은 스택을 쓰고
-      위계는 굵기와 크기로 만든다.
+      격식형 전략 검토(navy-gold). 남색 바탕, 본 페이퍼 밝은 장, 금색 강조 두 색 위계.
+      글꼴은 Pretendard 하나다. 위계는 굵기와 크기로 만든다.
+      시그니처: 금색 이중 괘선, 문서 머리(장 이름, 섹션 진행 표시, 기밀 표기), 각주 꼬리말(①②와 출처, 문서 번호), 80px 격자.
     -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
 
     <style>
-      /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE A · TOKENS, SIGNAL STYLE                                    ║
-   ║                                                                      ║
-   ║  Replace this block to change the visual style entirely.             ║
-   ║  Every color, font, and size in this file reads from these vars.     ║
-   ║  Never write raw hex values, font names, or px sizes outside here.   ║
-   ╚══════════════════════════════════════════════════════════════════════╝ */
+      /* ZONE A · 토큰
+         색은 남색과 금색 두 위계만 쓴다. 차트의 보조 단계는 남색 명도 단계(--c-n1~n4)와 본 페이퍼 색으로 만든다.
+         크기는 모두 cqw, cqh 단위다. 1600x900에서 1cqw = 16px, 1cqh = 9px이다. */
       :root {
-        /* ── Palette ──────────────────────────────────────────────────────── */
-        /* Dark navy: intelligence, authority, depth, the editorial tone */
-        --c-bg: #1c2644;
-        /* Slightly lighter navy for secondary dark surfaces */
-        --c-bg-alt: #232f55;
-        /* Warm cream: the light slide background, like aged paper */
-        --c-bg-light: #f0ece3;
-        /* Slightly cooler cream for secondary light surfaces */
-        --c-bg-light-alt: #e6e0d4;
+        --c-bg: #1c2644;          /* 남색 바탕 */
+        --c-bg-alt: #232f55;      /* 남색 보조 면(카드, 표 머리) */
+        --c-bg-deep: #161e37;     /* 남색 깊은 면(표지 띠, 결론 상자) */
+        --c-bg-light: #f0ece3;    /* 본 페이퍼 밝은 장 */
+        --c-bg-light-alt: #e6e0d4;/* 본 페이퍼 보조 면 */
+        --c-fg: #e2dcd0;          /* 남색 위 본문 */
+        --c-fg-2: #9aa5b8;        /* 남색 위 보조 글자(대비 6.0:1) */
+        --c-fg-3: #4e5a6e;        /* 남색 위 장식 선, 비활성 표시(글자에 쓰지 않음) */
+        --c-fg-light: #1a2030;    /* 본 페이퍼 위 본문 */
+        --c-fg-light-2: #545c6a;  /* 본 페이퍼 위 보조 글자(대비 5.7:1) */
+        --c-fg-light-3: #9aa0a8;  /* 본 페이퍼 위 장식 선(글자에 쓰지 않음) */
+        --c-accent: #c8a870;      /* 금색. 남색 위 강조 글자, 괘선, 차트 강조 막대 */
+        --c-accent-ink: #7d5f26;  /* 금색 잉크. 본 페이퍼 위 강조 글자(대비 5.0:1) */
+        --c-border: #34446a;      /* 남색 위 구분선 */
+        --c-border-light: #cac4b4;/* 본 페이퍼 위 구분선 */
+        /* 차트 남색 명도 단계: n1이 가장 진하고 n4가 가장 밝다 */
+        --c-n1: #2c3a62;
+        --c-n2: #3f5080;
+        --c-n3: #6577a0;
+        --c-n4: #9aa5b8;
 
-        /* Primary text on dark: warm off-white, never pure white */
-        --c-fg: #e2dcd0;
-        /* Secondary text on dark: muted blue-grey */
-        --c-fg-2: #8a96a8;
-        /* Tertiary / hint text on dark */
-        --c-fg-3: #4e5a6e;
-        /* Primary text on light: very dark navy near-black */
-        --c-fg-light: #1a2030;
-        /* Secondary text on light */
-        --c-fg-light-2: #5a6270;
-        /* Tertiary text on light */
-        --c-fg-light-3: #9aa0a8;
-
-        /* Accent: warm antique gold, the single hot colour; used for serif em */
-        --c-accent: #c8a870;
-        /* Dividers on dark: dark navy border */
-        --c-border: #2e3d5c;
-        /* Dividers on light: warm greige border */
-        --c-border-light: #cac4b4;
-
-        /* ── Typography ──────────────────────────────────────────────────── */
-        /* 글꼴은 Pretendard 하나. 디스플레이와 헤딩은 굵기로 위계를 만든다 */
         --f-display: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
         --f-heading: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
         --f-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
         --f-mono: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
-        /* ── Type Scale ───────────────────────────────────────────────────── */
-        /* vw units keep all sizes proportional regardless of window width */
-        --sz-display: 9.5cqw; /* hero cover title, very large, commanding */
-        --sz-h1: 5.2cqw; /* chapter titles */
-        --sz-h2: 3cqw; /* slide headlines */
-        --sz-h3: 1.9cqw; /* sub-headlines, compare panel titles */
-        --sz-lead: 1.4cqw; /* lead paragraph */
-        --sz-body: 1.05cqw; /* body text, bullets */
-        --sz-caption: 0.82cqw; /* captions, axis dates */
-        --sz-note: 0.75cqw; /* 주석, 출처, 각주: 1600x900에서 12px */
-        --sz-label: 0.7cqw; /* chrome, kickers, tags, mono metadata */
+        /* 글자 크기(1600x900 기준 px) */
+        --sz-display: 6.6cqw;   /* 106px 표지 제목 */
+        --sz-h1: 3.75cqw;       /* 60px 장 구분, 마무리 제목 */
+        --sz-h2: 3cqw;          /* 48px 콘텐츠 장 헤드라인 */
+        --sz-kpi: 3.5cqw;       /* 56px 큰 수치 */
+        --sz-h3: 1.5cqw;        /* 24px 카드 제목, 서브타이틀 */
+        --sz-lead: 1.375cqw;    /* 22px 리드 */
+        --sz-body: 1.125cqw;    /* 18px 본문 */
+        --sz-small: 1.0625cqw;  /* 17px 표 본문, 카드 설명 */
+        --sz-label: 0.9375cqw;  /* 15px 라벨, 축, 문서 머리 */
+        --sz-note: 0.75cqw;     /* 12px 각주와 출처(유일한 15px 미만) */
 
-        /* ── Spacing ─────────────────────────────────────────────────────── */
-        --pad-x: 7.5cqw; /* horizontal slide padding */
-        --pad-y: 5.5cqh; /* vertical slide padding */
-        --gap-lg: 4cqh; /* between major content sections */
-        --gap-md: 2.5cqh; /* between related elements */
-        --gap-sm: 1.2cqh; /* between tightly coupled elements */
+        --pad-x: 7.5cqw;
+        --pad-y: 5.5cqh;
+        --gap-lg: 4cqh;
+        --gap-md: 2.5cqh;
+        --gap-sm: 1.2cqh;
 
-        /* ── Motion ──────────────────────────────────────────────────────── */
-        /* Slide pan: sharp in, sharp out, deliberate, not springy */
         --ease-slide: cubic-bezier(0.77, 0, 0.175, 1);
         --dur-slide: 0.85s;
-        /* Element entrance: spring-y ease-out for content reveals */
         --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
         --dur-enter: 0.65s;
       }
 
-      /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE B · ENGINE, DO NOT MODIFY                                     ║
-   ║                                                                      ║
-   ║  Layout engine, transitions, animation system, navigation.           ║
-   ║  Touching this breaks the mechanics.                                 ║
-   ╚══════════════════════════════════════════════════════════════════════╝ */
+      /* ZONE B · 엔진(바꾸지 않음) */
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: var(--c-bg); word-break: keep-all; -webkit-font-smoothing: antialiased; }
+      #deck { display: flex; height: 100cqh; transition: transform var(--dur-slide) var(--ease-slide); will-change: transform; }
+      .slide { flex: 0 0 100cqw; width: 100cqw; height: 100cqh; position: relative; padding: var(--pad-y) var(--pad-x); display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; font-family: var(--f-body); font-variant-numeric: tabular-nums; }
+      .slide-body { min-height: 0; }
+      .slide.dark { background: var(--c-bg); color: var(--c-fg); }
+      .slide.light { background: var(--c-bg-light); color: var(--c-fg-light); }
 
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      html,
-      body {
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        background: var(--c-bg);
-        word-break: keep-all;
-        -webkit-font-smoothing: antialiased;
-      }
+      [data-anim] { opacity: 0; }
+      .slide.is-active [data-anim] { animation-duration: var(--dur-enter); animation-timing-function: var(--ease-enter); animation-fill-mode: forwards; }
+      .slide.is-active [data-anim="fade-up"] { animation-name: kFadeUp; }
+      .slide.is-active [data-anim="fade-in"] { animation-name: kFadeIn; }
+      .slide.is-active [data-anim="reveal-right"] { animation-name: kRevealRight; }
+      .slide.is-active [data-anim="reveal-left"] { animation-name: kRevealLeft; }
+      .slide.is-active [data-anim="scale-in"] { animation-name: kScaleIn; }
+      [data-delay="0"] { animation-delay: 0s; }
+      [data-delay="1"] { animation-delay: 0.08s; }
+      [data-delay="2"] { animation-delay: 0.18s; }
+      [data-delay="3"] { animation-delay: 0.3s; }
+      [data-delay="4"] { animation-delay: 0.44s; }
+      [data-delay="5"] { animation-delay: 0.6s; }
+      [data-delay="6"] { animation-delay: 0.78s; }
+      @keyframes kFadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+      @keyframes kFadeIn { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes kRevealRight { from { clip-path: inset(0 100% 0 0); opacity: 1; } to { clip-path: inset(0 0% 0 0); opacity: 1; } }
+      @keyframes kRevealLeft { from { clip-path: inset(0 0 0 100%); opacity: 1; } to { clip-path: inset(0 0 0 0%); opacity: 1; } }
+      @keyframes kScaleIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+      /* 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다. */
 
-      /* Deck container, all slides sit side by side in one horizontal strip */
-      #deck {
-        display: flex;
-        height: 100cqh;
-        transition: transform var(--dur-slide) var(--ease-slide);
-        will-change: transform;
-      }
+      /* ZONE C · 글자 */
+      .display { font-family: var(--f-display); font-size: var(--sz-display); font-weight: 800; line-height: 1.04; letter-spacing: -0.025em; }
+      .h1 { font-family: var(--f-heading); font-size: var(--sz-h1); font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; }
+      .h2 { font-family: var(--f-heading); font-size: var(--sz-h2); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; }
+      .h3 { font-family: var(--f-heading); font-size: var(--sz-h3); font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+      .lead { font-size: var(--sz-lead); font-weight: 500; line-height: 1.55; }
+      .body { font-size: var(--sz-body); font-weight: 400; line-height: 1.6; }
+      .label { font-size: var(--sz-label); font-weight: 600; letter-spacing: 0.04em; }
+      .note { font-size: var(--sz-note); font-weight: 400; line-height: 1.5; }
+      .display em, .h1 em, .h2 em, .h3 em, .lead em, .body em { font-style: normal; color: var(--c-accent); }
+      .light .display em, .light .h1 em, .light .h2 em, .light .h3 em, .light .lead em, .light .body em { color: var(--c-accent-ink); }
+      .dark .muted { color: var(--c-fg-2); }
+      .light .muted { color: var(--c-fg-light-2); }
+      .dark .gold { color: var(--c-accent); }
+      .light .gold { color: var(--c-accent-ink); }
+      .num { font-variant-numeric: tabular-nums; }
 
-      /* Slide base, each slide occupies exactly one full viewport */
-      .slide {
-        flex: 0 0 100cqw;
-        width: 100cqw;
-        height: 100cqh;
-        position: relative;
-        padding: var(--pad-y) var(--pad-x);
-        display: grid;
-        grid-template-rows: auto 1fr auto;
-        overflow: hidden;
-      }
-      .slide-body {
-        min-height: 0;
-      }
+      /* ZONE D · 격식형 시그니처: 격자, 문서 머리, 섹션 진행 표시, 각주 꼬리말, 금색 이중 괘선 */
+      .slide.dark::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 80px 80px; pointer-events: none; z-index: 0; }
+      .slide.dark > * { position: relative; z-index: 1; }
 
-      /* Slide themes */
-      .slide.dark {
-        background: var(--c-bg);
-        color: var(--c-fg);
-      }
-      .slide.light {
-        background: var(--c-bg-light);
-        color: var(--c-fg-light);
-      }
+      /* 문서 머리: 왼쪽 장 이름, 가운데 섹션 진행 표시, 오른쪽 기밀 표기 */
+      .slide-chrome { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 2cqw; padding-bottom: 0.9cqh; border-bottom: 1px solid var(--c-border); }
+      .light .slide-chrome { border-color: var(--c-border-light); }
+      .chrome-sec { font-size: var(--sz-label); font-weight: 700; letter-spacing: 0.02em; }
+      .chrome-sec b { font-weight: 800; margin-right: 0.6em; }
+      .dark .chrome-sec b { color: var(--c-accent); }
+      .light .chrome-sec b { color: var(--c-accent-ink); }
+      .chrome-doc { justify-self: end; font-size: var(--sz-label); font-weight: 600; letter-spacing: 0.04em; }
+      .dark .chrome-doc { color: var(--c-fg-2); }
+      .light .chrome-doc { color: var(--c-fg-light-2); }
+      .prog { display: flex; gap: 0.5cqw; }
+      .prog span { min-width: 7.2cqw; padding-top: 0.6cqh; border-top: 3px solid var(--c-fg-3); font-size: var(--sz-label); font-weight: 600; text-align: left; }
+      .dark .prog span { color: var(--c-fg-2); }
+      .light .prog span { color: var(--c-fg-light-2); border-top-color: var(--c-border-light); }
+      .dark .prog span.on { color: var(--c-accent); border-top-color: var(--c-accent); }
+      .light .prog span.on { color: var(--c-accent-ink); border-top-color: var(--c-accent-ink); }
 
-      /* ── Animation system ─────────────────────────────────────────────── */
-      /* Elements start invisible; become visible only when slide is active */
-      [data-anim] {
-        opacity: 0;
-      }
-      .slide.is-active [data-anim] {
-        animation-duration: var(--dur-enter);
-        animation-timing-function: var(--ease-enter);
-        animation-fill-mode: forwards;
-      }
-      .slide.is-active [data-anim="fade-up"] {
-        animation-name: kFadeUp;
-      }
-      .slide.is-active [data-anim="fade-in"] {
-        animation-name: kFadeIn;
-      }
-      .slide.is-active [data-anim="reveal-right"] {
-        animation-name: kRevealRight;
-      }
-      .slide.is-active [data-anim="reveal-left"] {
-        animation-name: kRevealLeft;
-      }
-      .slide.is-active [data-anim="scale-in"] {
-        animation-name: kScaleIn;
-      }
+      /* 각주 꼬리말: 왼쪽 각주와 출처(12px), 오른쪽 문서 번호 */
+      .slide-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 3cqw; padding-top: 0.9cqh; margin-top: 1.6cqh; border-top: 1px solid var(--c-border); }
+      .light .slide-foot { border-color: var(--c-border-light); }
+      .fn { font-size: var(--sz-note); font-weight: 400; line-height: 1.5; }
+      .dark .fn { color: var(--c-fg-2); }
+      .light .fn { color: var(--c-fg-light-2); }
+      .fn i { font-style: normal; margin-right: 1.6em; }
+      .docno { font-size: var(--sz-label); font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; margin-right: 6cqw; }
+      .dark .docno { color: var(--c-fg-2); }
+      .light .docno { color: var(--c-fg-light-2); }
+      .docno b { font-weight: 700; }
+      .dark .docno b { color: var(--c-accent); }
+      .light .docno b { color: var(--c-accent-ink); }
+      /* 본문 안의 각주 번호(①②)는 본문 글자 크기 그대로 금색으로 단다 */
+      .fr { font-weight: 600; margin-left: 0.15em; }
+      .dark .fr { color: var(--c-accent); }
+      .light .fr { color: var(--c-accent-ink); }
 
-      /* Staggered delays via data-delay attribute (0~6) */
-      [data-delay="0"] {
-        animation-delay: 0s;
-      }
-      [data-delay="1"] {
-        animation-delay: 0.08s;
-      }
-      [data-delay="2"] {
-        animation-delay: 0.18s;
-      }
-      [data-delay="3"] {
-        animation-delay: 0.3s;
-      }
-      [data-delay="4"] {
-        animation-delay: 0.44s;
-      }
-      [data-delay="5"] {
-        animation-delay: 0.6s;
-      }
-      [data-delay="6"] {
-        animation-delay: 0.78s;
-      }
+      /* 금색 이중 괘선: 굵은 선 3px과 가는 선 1px, 간격 4px */
+      .dbl { height: 8px; border-top: 3px solid var(--c-accent); border-bottom: 1px solid var(--c-accent); }
+      .rule { width: 36px; height: 1px; background: var(--c-accent); }
 
-      @keyframes kFadeUp {
-        from {
-          opacity: 0;
-          transform: translateY(28px);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-      @keyframes kFadeIn {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
-      }
-      @keyframes kRevealRight {
-        from {
-          clip-path: inset(0 100% 0 0);
-          opacity: 1;
-        }
-        to {
-          clip-path: inset(0 0% 0 0);
-          opacity: 1;
-        }
-      }
-      @keyframes kRevealLeft {
-        from {
-          clip-path: inset(0 0 0 100%);
-          opacity: 1;
-        }
-        to {
-          clip-path: inset(0 0 0 0%);
-          opacity: 1;
-        }
-      }
-      @keyframes kScaleIn {
-        from {
-          opacity: 0;
-          transform: scale(0.94);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
+      /* ZONE G · 헤더 고정(콘텐츠 장 공통)
+         1600x900 기준: 헤드라인 top 89px(48px), 서브타이틀 186~219px(24px), 서브타이틀과 콘텐츠 간격 47px, 콘텐츠 영역 266~808px. */
+      .slide.has-hd { --hd-h: 19.6cqh; grid-template-rows: auto var(--hd-h) minmax(0, 1fr) auto; padding-top: 4cqh; }
+      .has-hd > .slide-chrome { margin-bottom: 2cqh; }
+      .hd { display: flex; flex-direction: column; justify-content: flex-start; min-height: 0; padding-bottom: 2.9cqw; }
+      .hd .h2 { white-space: nowrap; overflow: hidden; }
+      .hd-sub { margin-top: auto; font-size: var(--sz-h3); font-weight: 700; letter-spacing: -0.015em; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .dark .hd-sub { color: var(--c-fg); }
+      .light .hd-sub { color: var(--c-fg-light); }
+      .has-hd > .slide-body { min-height: 0; }
 
-      /* ── Navigation UI ───────────────────────────────────────────────── */
-      /* 슬라이드 안에는 진행 점이나 쪽수 표시를 두지 않는다. 쪽수는 조작 바에만 보인다. */
+      /* ZONE E · 공통 컴포넌트 */
+      .kicker { font-size: var(--sz-label); font-weight: 700; letter-spacing: 0.06em; }
+      .dark .kicker { color: var(--c-accent); }
+      .light .kicker { color: var(--c-accent-ink); }
+      .rowline { border-top: 1px solid var(--c-border); }
+      .light .rowline { border-color: var(--c-border-light); }
+      .panel { padding: 1.6cqw 1.8cqw; }
+      .dark .panel { background: var(--c-bg-alt); }
+      .light .panel { background: var(--c-bg-light-alt); }
+      .panel-deep { background: var(--c-bg); color: var(--c-fg); padding: 2cqw 2.2cqw; }
+      .two { display: grid; gap: 3cqw; height: 100%; min-height: 0; }
+      .side { display: flex; flex-direction: column; gap: 0; border-left: 1px solid var(--c-border); padding-left: 2.2cqw; }
+      .light .side { border-color: var(--c-border-light); }
+      .side-item { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 1.2cqh 0 1.4cqh; border-bottom: 1px solid var(--c-border); }
+      .light .side-item { border-color: var(--c-border-light); }
+      .side-item:last-child { border-bottom: 0; }
+      .side-item .kicker { margin-bottom: 0.6cqh; display: block; }
+      .side-val { font-size: 2.5cqw; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+      .dark .side-val { color: var(--c-fg); }
+      .side-val em { font-style: normal; }
+      .dark .side-val em { color: var(--c-accent); }
+      .light .side-val em { color: var(--c-accent-ink); }
+      .side-val small { font-size: var(--sz-body); font-weight: 600; margin-left: 0.3em; }
+      .side-txt { font-size: var(--sz-small); line-height: 1.55; margin-top: 0.5cqh; }
+      .dark .side-txt { color: var(--c-fg-2); }
+      .light .side-txt { color: var(--c-fg-light-2); }
+      .legend { display: flex; gap: 2cqw; font-size: var(--sz-label); font-weight: 600; margin-bottom: 1cqh; }
+      .legend span { display: inline-flex; align-items: center; gap: 0.5em; }
+      .legend i { width: 14px; height: 14px; display: inline-block; }
+      .chart svg { display: block; overflow: visible; }
+      .chart text { font-family: var(--f-body); font-variant-numeric: tabular-nums; }
 
-      /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE C · TYPOGRAPHY                                                 ║
-   ╚══════════════════════════════════════════════════════════════════════╝ */
+      /* 표 */
+      .tbl { width: 100%; border-collapse: collapse; font-size: var(--sz-small); }
+      .tbl th { font-size: var(--sz-label); font-weight: 700; text-align: left; padding: 0.9cqh 0.8cqw; border-bottom: 2px solid currentColor; white-space: nowrap; }
+      .tbl td { padding: 0.95cqh 0.8cqw; border-bottom: 1px solid var(--c-border-light); vertical-align: middle; line-height: 1.4; }
+      .dark .tbl td { border-color: var(--c-border); }
+      .tbl .r { text-align: right; }
+      .tbl tr.grp td { font-weight: 700; }
+      .light .tbl tr.grp td { background: var(--c-bg-light-alt); }
+      .dark .tbl tr.grp td { background: var(--c-bg-alt); }
+      .tbl tr.tot td { font-weight: 800; border-top: 2px solid currentColor; border-bottom: 0; }
+      .tbl td.sub { padding-left: 2cqw; }
+      .light .tbl th { color: var(--c-fg-light); }
+      .dark .tbl th { color: var(--c-fg); }
+      .inbar { display: flex; align-items: center; gap: 0.6cqw; }
+      .inbar i { display: block; height: 12px; background: var(--c-n2); }
+      .inbar i.hi { background: var(--c-accent); }
+      .tag { display: inline-block; font-size: var(--sz-label); font-weight: 700; padding: 0.15em 0.7em; border: 1px solid currentColor; line-height: 1.35; white-space: nowrap; min-width: 6.2em; text-align: center; }
+      .light .tag.hi { color: var(--c-accent-ink); }
+      .dark .tag.hi { color: var(--c-accent); }
+      .light .tag.lo { color: var(--c-fg-light-2); }
+      .dark .tag.lo { color: var(--c-fg-2); }
+      .dots { letter-spacing: 0.15em; font-size: var(--sz-small); }
+      .light .dots b { color: var(--c-accent-ink); font-weight: 400; }
+      .light .dots s { color: var(--c-fg-light-3); text-decoration: none; }
 
-      .display {
-        font-family: var(--f-display);
-        font-size: var(--sz-display);
-        font-weight: 800;
-        line-height: 0.96;
-        letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-      .h1 {
-        font-family: var(--f-heading);
-        font-size: var(--sz-h1);
-        font-weight: 600;
-        line-height: 1.08;
-        letter-spacing: -0.01em;
-      }
-      .h2 {
-        font-family: var(--f-heading);
-        font-size: var(--sz-h2);
-        font-weight: 600;
-        line-height: 1.18;
-      }
-      .h3 {
-        font-family: var(--f-heading);
-        font-size: var(--sz-h3);
-        font-weight: 500;
-        line-height: 1.3;
-      }
-      .lead {
-        font-family: var(--f-body);
-        font-size: var(--sz-lead);
-        font-weight: 400;
-        line-height: 1.58;
-      }
-      .body {
-        font-family: var(--f-body);
-        font-size: var(--sz-body);
-        font-weight: 400;
-        line-height: 1.65;
-      }
-      .caption {
-        font-family: var(--f-body);
-        font-size: var(--sz-note);
-        font-weight: 400;
-        line-height: 1.5;
-      }
-      .label {
-        font-family: var(--f-mono);
-        font-size: var(--sz-label);
-        font-weight: 500;
-        letter-spacing: 0.14em;
-        text-transform: uppercase; font-variant-numeric: tabular-nums; }
+      /* ZONE F · 장 레이아웃 */
+      /* 표지 */
+      .slide--cover { display: flex; flex-direction: column; padding: 6cqh var(--pad-x) 6cqh; }
+      .cover-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.6cqh; }
+      .stamp { font-size: var(--sz-label); font-weight: 800; letter-spacing: 0.12em; color: var(--c-accent); border: 1.5px solid var(--c-accent); padding: 0.45em 1em; }
+      .cover-main { flex: 1; display: grid; grid-template-columns: 1fr 30cqw; gap: 4cqw; align-items: center; }
+      .cover-title .kicker { margin-bottom: 2.4cqh; display: block; }
+      .cover-title .lead { margin-top: 3cqh; max-width: 44cqw; color: var(--c-fg-2); }
+      .ask { border-top: 3px solid var(--c-accent); background: var(--c-bg-deep); padding: 2.4cqh 2cqw 1cqh; }
+      .ask .kicker { display: block; margin-bottom: 1cqh; }
+      .ask-row { padding: 1.5cqh 0; border-top: 1px solid var(--c-border); display: flex; align-items: baseline; justify-content: space-between; gap: 1cqw; }
+      .ask-row:first-of-type { border-top: 0; }
+      .ask-row b { font-size: 2.4cqw; font-weight: 800; letter-spacing: -0.02em; color: var(--c-fg); line-height: 1.1; }
+      .ask-row b em { font-style: normal; color: var(--c-accent); }
+      .ask-row span { font-size: var(--sz-label); color: var(--c-fg-2); font-weight: 600; text-align: right; }
+      .cover-meta { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 1.4cqh; }
+      .cover-meta div { padding: 1.4cqh 1.2cqw 0 0; }
+      .cover-meta dt { font-size: var(--sz-label); color: var(--c-fg-2); font-weight: 600; margin-bottom: 0.4cqh; }
+      .cover-meta dd { font-size: var(--sz-body); font-weight: 700; }
 
-      /* Signal signature: serif in accent gold for em tags inside headings */
-      .display em,
-      .h1 em,
-      .h2 em,
-      .h3 em {
-        font-style: normal;
-        color: var(--c-accent);
-      }
-      .lead em {
-        font-style: normal;
-        color: var(--c-accent);
-        font-family: var(--f-heading);
-      }
+      /* 장 구분 */
+      .slide--chapter { display: grid; grid-template-columns: 1fr 34cqw; grid-template-rows: auto 1fr auto; column-gap: 5cqw; padding: 6cqh var(--pad-x); }
+      .chap-top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.6cqh; }
+      .chap-main { display: flex; flex-direction: column; justify-content: center; }
+      .chap-no { font-size: 11cqw; font-weight: 800; line-height: 0.9; color: var(--c-accent); letter-spacing: -0.04em; margin-bottom: 3cqh; }
+      .chap-main .h1 { margin-bottom: 2.6cqh; }
+      .chap-main .lead { color: var(--c-fg-2); max-width: 46cqw; }
+      .toc { align-self: center; border-top: 3px solid var(--c-accent); }
+      .toc-item { padding: 2cqh 0 2.2cqh; border-bottom: 1px solid var(--c-border); color: var(--c-fg-2); }
+      .toc-item .toc-h { display: flex; gap: 1cqw; align-items: baseline; font-size: var(--sz-h3); font-weight: 700; margin-bottom: 0.8cqh; }
+      .toc-item .toc-h b { font-weight: 800; min-width: 2.4cqw; }
+      .toc-item p { font-size: var(--sz-small); line-height: 1.6; padding-left: 3.4cqw; }
+      .toc-item.on { color: var(--c-fg); }
+      .toc-item.on .toc-h b { color: var(--c-accent); }
+      .chap-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; padding-top: 1.2cqh; margin-top: 1.6cqh; }
 
-      .dark .muted {
-        color: var(--c-fg-2);
-      }
-      .light .muted {
-        color: var(--c-fg-light-2);
-      }
-      .accent {
-        color: var(--c-accent);
-      }
+      /* 인용 */
+      .slide--quote { display: flex; flex-direction: column; padding: 6cqh var(--pad-x); }
+      .quote-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+      .quote-wrap { border-left: 6px solid var(--c-accent); padding-left: 3cqw; margin: 4cqh 0; }
+      .quote-text { font-size: 3.6cqw; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; max-width: 76cqw; margin: 0 0 3.4cqh; }
+      .quote-text em { font-style: normal; color: var(--c-accent); }
+      .quote-attr { display: flex; gap: 1.2cqw; align-items: center; font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); }
+      .quote-attr b { color: var(--c-accent); font-weight: 700; }
+      .evid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--c-border); }
+      .evid div { padding: 2.6cqh 1.6cqw 0 0; }
+      .evid div + div { padding-left: 1.6cqw; border-left: 1px solid var(--c-border); }
+      .evid b { display: block; font-size: 3.2cqw; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+      .evid b em { font-style: normal; color: var(--c-accent); }
+      .evid span { display: block; font-size: var(--sz-small); color: var(--c-fg-2); margin-top: 0.6cqh; line-height: 1.5; }
 
-      /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE D · CHROME + GRID TEXTURE                                      ║
-   ╚══════════════════════════════════════════════════════════════════════╝ */
+      /* 마무리 */
+      .slide--end { display: flex; flex-direction: column; padding: 6cqh var(--pad-x); }
+      .end-main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+      .end-main .h1 { margin: 1.6cqh 0 4.4cqh; }
+      .decide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6cqw; }
+      .decide > div { background: var(--c-bg-alt); border-top: 3px solid var(--c-accent); padding: 2.8cqh 1.8cqw 3.2cqh; }
+      .decide .d-no { font-size: var(--sz-label); font-weight: 800; color: var(--c-accent); letter-spacing: 0.04em; }
+      .decide .d-amt { font-size: 3cqw; font-weight: 800; letter-spacing: -0.02em; margin: 1cqh 0 0.6cqh; line-height: 1.1; }
+      .decide p { font-size: var(--sz-body); color: var(--c-fg-2); line-height: 1.55; }
+      .next { display: grid; grid-template-columns: auto 1fr 1fr 1fr 1fr; gap: 0 2cqw; margin-top: 4.4cqh; padding-top: 1.6cqh; border-top: 1px solid var(--c-border); align-items: baseline; }
+      .next > span { font-size: var(--sz-label); font-weight: 700; color: var(--c-accent); }
+      .next > div { font-size: var(--sz-body); color: var(--c-fg); line-height: 1.5; }
+      .next > div b { display: block; font-size: var(--sz-label); color: var(--c-fg-2); font-weight: 600; }
+      .end-meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: 1.2cqh; }
 
-      /* Subtle grid overlay, the Signal visual fingerprint */
-      .slide.dark::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background-image:
-          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-        background-size: 80px 80px;
-        pointer-events: none;
-        z-index: 0;
-      }
-      .slide.dark > * {
-        position: relative;
-        z-index: 1;
-      }
+      /* 요약 */
+      .sum { grid-template-columns: 34cqw 1fr; }
+      .sum-concl { display: flex; flex-direction: column; justify-content: space-between; }
+      .sum-concl .h3 { font-size: 1.75cqw; line-height: 1.42; margin: 1.2cqh 0 2cqh; }
+      .sum-concl .h3 em { color: var(--c-accent); font-style: normal; }
+      .sum-kpi { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--c-border); }
+      .sum-kpi div { padding-top: 1.6cqh; }
+      .sum-kpi div + div { padding-left: 1cqw; border-left: 1px solid var(--c-border); }
+      .sum-kpi b { display: block; font-size: 2cqw; font-weight: 800; line-height: 1.1; }
+      .sum-kpi b em { font-style: normal; color: var(--c-accent); }
+      .sum-kpi span { display: block; font-size: var(--sz-label); color: var(--c-fg-2); margin-top: 0.5cqh; font-weight: 600; }
+      .scqa { display: flex; flex-direction: column; height: 100%; }
+      .scqa-row { flex: 1; display: grid; grid-template-columns: 9.5cqw 1fr; gap: 1.6cqw; padding: 1.4cqh 0; border-bottom: 1px solid var(--c-border-light); align-content: center; align-items: baseline; }
+      .scqa-row:first-child { border-top: 2px solid var(--c-fg-light); }
+      .scqa-row > b { font-size: var(--sz-label); font-weight: 800; color: var(--c-accent-ink); letter-spacing: 0.02em; }
+      .scqa-row h4 { font-size: var(--sz-body); font-weight: 700; margin-bottom: 0.3cqh; }
+      .scqa-row p { font-size: var(--sz-small); line-height: 1.5; color: var(--c-fg-light-2); }
+      .scqa-row.req { border-bottom: 2px solid var(--c-fg-light); }
+      .scqa-row.req h4 { color: var(--c-accent-ink); }
 
-      /* Chrome (top bar) and footer */
-      .slide-chrome,
-      .slide-foot {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .slide-chrome {
-        padding-bottom: var(--gap-sm);
-        border-bottom: 1px solid var(--c-border);
-        margin-bottom: var(--gap-md);
-      }
-      .slide-foot {
-        padding-top: var(--gap-sm);
-        border-top: 1px solid var(--c-border);
-        margin-top: var(--gap-md);
-      }
-      /* 쪽 번호를 뺀 꼬리말도 한 줄 높이를 지켜 콘텐츠 끝선을 같게 둔다 */
-      .slide-foot > .label:empty::before {
-        content: "\00a0";
-      }
-      .light .slide-chrome,
-      .light .slide-foot {
-        border-color: var(--c-border-light);
-      }
+      /* 사건 타임라인(가로): 월 축 위 번호 표지와 같은 번호의 사건 카드 6장 */
+      .tl2-axis { position: relative; height: 7.4cqh; border-bottom: 2px solid var(--c-fg-2); margin-bottom: 2.6cqh; }
+      .tl2-months { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: grid; grid-template-columns: repeat(12, 1fr); font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); }
+      .tl2-months span { padding: 0 0 0 0.4cqw; border-left: 1px solid var(--c-border); }
+      .tl2-axis i { position: absolute; bottom: -15px; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; font-style: normal; font-size: var(--sz-label); font-weight: 800; display: flex; align-items: center; justify-content: center; border: 2px solid var(--c-bg); }
+      .tl2-axis i.neg { background: var(--c-fg); color: var(--c-bg); }
+      .tl2-axis i.pos { background: var(--c-accent); color: var(--c-bg); }
+      .tl2-cards { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.4cqw; margin-top: 4.4cqh; }
+      .tl2-card { background: var(--c-bg-alt); border-top: 3px solid var(--c-fg); padding: 2.6cqh 1.4cqw 2.4cqh; display: flex; flex-direction: column; }
+      .tl2-card .amt { margin-top: auto; padding-top: 1.6cqh; font-size: var(--sz-body); font-weight: 700; color: var(--c-fg-2); }
+      .tl2-card .amt b { font-size: 2.4cqw; font-weight: 800; color: var(--c-fg); margin-right: 0.15em; letter-spacing: -0.02em; }
+      .tl2-card.pos .amt b { color: var(--c-accent); }
+      .tl2-card .amt span { display: block; font-size: var(--sz-label); font-weight: 600; margin-top: 0.3cqh; }
+      .tl2-card .amt span b { font-size: inherit; font-weight: 800; color: var(--c-fg); margin: 0; letter-spacing: 0; }
+      .tl2-card.pos .amt span b { color: var(--c-accent); }
+      .tl2-card.pos { border-top-color: var(--c-accent); }
+      .tl2-card .d { font-size: var(--sz-label); font-weight: 700; color: var(--c-fg-2); display: flex; gap: 0.5em; align-items: center; }
+      .tl2-card .d b { color: var(--c-fg); }
+      .tl2-card.pos .d b { color: var(--c-accent); }
+      .tl2-card h4 { font-size: var(--sz-h3); font-weight: 700; line-height: 1.35; margin: 1.4cqh 0 2cqh; min-height: 2.7em; }
+      .tl2-card .eff { font-size: var(--sz-small); font-weight: 700; line-height: 1.45; color: var(--c-fg); min-height: 2.9em; margin-bottom: 1.6cqh; padding-bottom: 1.6cqh; border-bottom: 1px solid var(--c-border); box-sizing: content-box; }
+      .tl2-card.pos .eff { color: var(--c-accent); }
+      .tl2-card p { font-size: var(--sz-small); line-height: 1.55; color: var(--c-fg-2); }
+      .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--c-border); margin-top: 2cqh; }
+      .kpi-strip div { padding: 1.6cqh 1.4cqw 0 0; }
+      .kpi-strip div + div { padding-left: 1.4cqw; border-left: 1px solid var(--c-border); }
+      .kpi-strip b { font-size: 2.6cqw; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+      .kpi-strip b em { font-style: normal; color: var(--c-accent); }
+      .kpi-strip span { display: block; font-size: var(--sz-label); color: var(--c-fg-2); margin-top: 0.4cqh; font-weight: 600; }
 
-      /* Special layouts that don't use chrome/foot */
-      .slide--cover .slide-chrome,
-      .slide--cover .slide-foot,
-      .slide--chapter .slide-chrome,
-      .slide--chapter .slide-foot,
-      .slide--quote .slide-chrome,
-      .slide--quote .slide-foot,
-      .slide--end .slide-chrome,
-      .slide--end .slide-foot {
-        display: none;
-      }
+      /* 덤벨 비교 */
+      .db { display: flex; flex-direction: column; }
+      .db-head, .db-row { display: grid; grid-template-columns: 22cqw 1fr 15cqw; gap: 2cqw; align-items: center; }
+      .db-head { font-size: var(--sz-label); font-weight: 700; color: var(--c-fg-2); padding-bottom: 1cqh; border-bottom: 2px solid var(--c-fg); }
+      .db-head .lg { display: flex; gap: 2cqw; }
+      .db-head .lg span { display: inline-flex; gap: 0.5em; align-items: center; }
+      .db-head .lg i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+      .db-row { padding: 2.6cqh 0 1.1cqh; border-bottom: 1px solid var(--c-border); }
+      .db-row.cnt { border-top: 2px dashed var(--c-fg-3); margin-top: 1cqh; }
+      .db-axis { display: grid; grid-template-columns: 22cqw 1fr 15cqw; gap: 2cqw; height: 3cqh; }
+      .db-axis > div { position: relative; }
+      .db-axis > div span { position: absolute; top: 0.6cqh; transform: translateX(-50%); font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); }
+      .db-axis > div span:first-child { transform: none; }
+      .db-tick { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--c-border); }
+      .db-row h4 { font-size: var(--sz-body); font-weight: 700; }
+      .db-row h4 small { display: block; font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); margin-top: 0.2cqh; }
+      .db-track { position: relative; height: 4.4cqh; border-left: 1px solid var(--c-fg-3); }
+      .db-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--c-border); }
+      .db-line { position: absolute; top: calc(50% - 2px); height: 4px; background: var(--c-fg-3); }
+      .db-dot { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; }
+      .db-dot.a { background: var(--c-n4); }
+      .db-dot.b { background: var(--c-accent); }
+      .db-val { position: absolute; top: -0.6cqh; transform: translate(-50%, -100%); font-size: var(--sz-label); font-weight: 700; white-space: nowrap; }
+      .db-val.a { color: var(--c-fg-2); }
+      .db-val.b { color: var(--c-accent); }
+      .db-chg { font-size: var(--sz-body); font-weight: 800; text-align: right; }
+      .db-chg small { display: block; font-size: var(--sz-label); color: var(--c-fg-2); font-weight: 600; }
 
-      /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE E · LAYOUT PATTERNS                                            ║
-   ╚══════════════════════════════════════════════════════════════════════╝ */
+      /* 관문 도식 */
+      .gates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+      .gate { position: relative; padding: 0 2.4cqw 0 0; }
+      .gate-hd { position: relative; display: flex; align-items: baseline; gap: 0.8cqw; background: var(--c-bg); color: var(--c-fg); padding: 1.4cqh 1.4cqw 1.4cqh 2.8cqw; margin-right: -1.2cqw; clip-path: polygon(0 0, calc(100% - 1.6cqw) 0, 100% 50%, calc(100% - 1.6cqw) 100%, 0 100%, 1.6cqw 50%); }
+      .gate:first-child .gate-hd { padding-left: 1.4cqw; clip-path: polygon(0 0, calc(100% - 1.6cqw) 0, 100% 50%, calc(100% - 1.6cqw) 100%, 0 100%); }
+      .gate-hd b { font-size: var(--sz-h3); font-weight: 800; color: var(--c-accent); }
+      .gate-hd span { font-size: var(--sz-body); font-weight: 700; }
+      .gate.last .gate-hd { background: var(--c-accent-ink); }
+      .gate.last .gate-hd b { color: var(--c-bg-light); }
+      .gate dl { padding: 1.2cqh 0 0 0.2cqw; }
+      .gate dt { font-size: var(--sz-label); font-weight: 700; color: var(--c-accent-ink); margin-top: 1.2cqh; }
+      .gate dt:first-child { margin-top: 0; }
+      .gate dd { font-size: var(--sz-small); line-height: 1.5; min-height: 3em; box-sizing: content-box; margin-top: 0.3cqh; padding-bottom: 1.2cqh; border-bottom: 1px solid var(--c-border-light); }
+      .gate dd:last-child { border-bottom: 0; }
+      .budget { margin-top: 2cqh; }
+      .budget-bar { display: grid; grid-template-columns: 10fr 15fr 45fr 30fr; height: 4.6cqh; }
+      .budget-bar span { display: flex; align-items: center; padding-left: 0.8cqw; font-size: var(--sz-label); font-weight: 700; border-right: 2px solid var(--c-bg-light); white-space: nowrap; }
+      .budget-scale span { text-align: right; padding-right: 0.4cqw; border-right: 2px solid var(--c-fg-light-2); }
+      .budget-scale { display: grid; grid-template-columns: 10fr 15fr 45fr 30fr; font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-light-2); margin-top: 0.6cqh; }
 
-      /* 1. COVER ─────────────────────────────────────────────────────────── */
-      .slide--cover {
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-      }
-      .cover-body {
-        display: flex;
-        flex-direction: column;
-        flex: 1;
-        justify-content: flex-end;
-        gap: var(--gap-md);
-      }
-      .cover-meta {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        margin-top: var(--gap-lg);
-        padding-top: var(--gap-sm);
-        border-top: 1px solid var(--c-border);
-      }
-      .light .cover-meta {
-        border-color: var(--c-border-light);
-      }
+      /* 간트 */
+      .gantt { display: grid; grid-template-columns: 19cqw repeat(12, 1fr); position: relative; }
+      .g-yr { font-size: var(--sz-label); font-weight: 800; padding: 0 0 0.4cqh 0.4cqw; border-left: 1px solid var(--c-fg-3); color: var(--c-fg); }
+      .g-q { font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); padding: 0.3cqh 0 0.9cqh 0.4cqw; border-left: 1px solid var(--c-border); border-bottom: 2px solid var(--c-fg); }
+      .g-lab { font-size: var(--sz-small); font-weight: 700; padding: 0 1cqw 0 0; display: flex; flex-direction: column; justify-content: center; height: 5.9cqh; border-bottom: 1px solid var(--c-border); line-height: 1.25; }
+      .g-lab small { font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); }
+      .g-cell { height: 5.9cqh; border-left: 1px solid var(--c-border); border-bottom: 1px solid var(--c-border); position: relative; }
+      .g-bar { position: absolute; top: 3cqh; height: 2.4cqh; background: var(--c-n2); z-index: 1; }
+      .g-bar.hi { background: var(--c-accent); }
+      .g-bar.cond { background: transparent; border: 2px dashed var(--c-n4); }
+      .g-ms { position: absolute; top: 4.2cqh; width: 16px; height: 16px; margin: -8px 0 0 -8px; transform: rotate(45deg); background: var(--c-fg); border: 2px solid var(--c-bg); z-index: 2; }
+      .g-ms.hi { background: var(--c-accent); border: 2px solid var(--c-fg); width: 22px; height: 22px; margin: -11px 0 0 -11px; }
+      .g-mt { position: absolute; top: 0.3cqh; font-size: var(--sz-label); font-weight: 700; white-space: nowrap; z-index: 2; color: var(--c-fg); }
+      .g-mt.hi { color: var(--c-accent); }
+      .g-mark { position: absolute; top: 0; bottom: 0; border-left: 2px dashed var(--c-accent); z-index: 0; }
 
-      /* 2. CHAPTER ────────────────────────────────────────────────────────── */
-      .slide--chapter {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .chapter-num {
-        font-family: var(--f-mono);
-        font-size: var(--sz-label);
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--c-accent);
-        margin-bottom: var(--gap-md); font-variant-numeric: tabular-nums; }
-      .chapter-rule {
-        width: 36px;
-        height: 1px;
-        background: var(--c-accent);
-        margin-bottom: var(--gap-md);
-      }
+      /* KPI 카드 */
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4cqw; }
+      .kpi { background: var(--c-bg-alt); border-top: 3px solid var(--c-fg-3); padding: 1.1cqh 1.6cqw 1.1cqh; }
+      .kpi.hi { border-top-color: var(--c-accent); }
+      .kpi .kicker { color: var(--c-fg-2); }
+      .kpi.hi .kicker { color: var(--c-accent); }
+      .kpi-v { font-size: var(--sz-kpi); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0.4cqh 0 0.6cqh; }
+      .kpi-v small { font-size: var(--sz-lead); font-weight: 700; margin-left: 0.2em; letter-spacing: 0; }
+      .kpi.hi .kpi-v { color: var(--c-accent); }
+      .kpi-cmp { display: flex; justify-content: space-between; font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); border-top: 1px solid var(--c-border); padding-top: 1cqh; }
+      .kpi-cmp b { color: var(--c-fg); font-weight: 700; }
+      .kpi-prog { height: 6px; background: var(--c-n1); margin-top: 1.2cqh; position: relative; }
+      .kpi-prog i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--c-n4); }
+      .kpi.hi .kpi-prog i { background: var(--c-accent); }
 
-      /* 3. STATEMENT ──────────────────────────────────────────────────────── */
-      .slide--statement .statement-body {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: var(--gap-md);
-      }
 
-      /* 4. SPLIT ──────────────────────────────────────────────────────────── */
-      .slide--split .slide-body {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: calc(var(--pad-x) * 0.7);
-        align-items: center;
-      }
-      .split-text {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-md);
-      }
-      .split-image {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-sm);
-      }
-      .split-image img {
-        width: 100%;
-        height: 55cqh;
-        object-fit: cover;
-        display: block;
-      }
-
-      /* 5. STATS ───────────────────────────────────────────────────────────── */
-      .slide--stats .slide-body {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: var(--gap-lg);
-      }
-      .stats-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0;
-      }
-      .stats-grid.cols-4 {
-        grid-template-columns: repeat(4, 1fr);
-      }
-      .stat-card {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-sm);
-        padding: var(--gap-md) var(--gap-md) var(--gap-md) 0;
-        border-top: 1px solid var(--c-border);
-      }
-      .light .stat-card {
-        border-color: var(--c-border-light);
-      }
-      .stat-value {
-        font-family: var(--f-display);
-        font-size: 5.5cqw;
-        font-weight: 600;
-        line-height: 1;
-        color: var(--c-accent);
-        letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-      .stat-label {
-        font-family: var(--f-body);
-        font-size: var(--sz-body);
-        line-height: 1.5;
-      }
-      .stat-note {
-        font-family: var(--f-mono);
-        font-size: var(--sz-note);
-        letter-spacing: 0.05em;
-        color: var(--c-fg-3); font-variant-numeric: tabular-nums; }
-      .light .stat-note {
-        color: var(--c-fg-light-3);
-      }
-
-      /* 6. QUOTE ───────────────────────────────────────────────────────────── */
-      .slide--quote {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        padding: calc(var(--pad-y) * 1.2) calc(var(--pad-x) * 1.1);
-      }
-      .quote-mark {
-        font-family: var(--f-display);
-        font-size: 8cqw;
-        line-height: 0.6;
-        color: var(--c-accent);
-        margin-bottom: var(--gap-md);
-        font-weight: 300; font-variant-numeric: tabular-nums; }
-      .quote-text {
-        font-family: var(--f-display);
-        font-size: 3.6cqw;
-        font-weight: 400;
-        line-height: 1.28;
-        letter-spacing: -0.01em;
-        max-width: 78%;
-        margin-bottom: var(--gap-lg); font-variant-numeric: tabular-nums; }
-      .quote-attr {
-        display: flex;
-        flex-direction: column;
-        gap: 0.4cqh;
-      }
-
-      /* 7. LIST ────────────────────────────────────────────────────────────── */
-      .slide--list .slide-body {
-        display: grid;
-        grid-template-columns: 2fr 3fr;
-        gap: calc(var(--pad-x) * 0.8);
-        align-items: center;
-      }
-      .list-head {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-md);
-        padding-top: var(--gap-sm);
-      }
-      .bullet-list {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-md);
-      }
-      .bullet-list li {
-        display: grid;
-        grid-template-columns: 1.2em 1fr;
-        gap: 0.5em;
-        font-family: var(--f-body);
-        font-size: var(--sz-lead);
-        line-height: 1.5;
-      }
-      .bullet-list li::before {
-        content: ""; display: inline-block; width: 0.9em; height: 0.09em; background: currentColor; vertical-align: 0.3em; align-self: start; margin-top: 0.72em;
-        color: var(--c-accent);
-        font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
-      .dark .bullet-list li {
-        color: var(--c-fg);
-      }
-      .light .bullet-list li {
-        color: var(--c-fg-light);
-      }
-
-      /* 8. COMPARE ─────────────────────────────────────────────────────────── */
-      .slide--compare .slide-body {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        height: 100%;
-      }
-      .compare-panel {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-md);
-        padding: var(--gap-md) 0;
-      }
-      .compare-panel.left {
-        padding-right: calc(var(--pad-x) * 0.55);
-        border-right: 1px solid var(--c-border);
-      }
-      .compare-panel.right {
-        padding-left: calc(var(--pad-x) * 0.55);
-      }
-      .light .compare-panel.left {
-        border-color: var(--c-border-light);
-      }
-      .compare-label {
-        font-family: var(--f-mono);
-        font-size: var(--sz-label);
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        padding-bottom: var(--gap-sm);
-        border-bottom: 1px solid var(--c-border); font-variant-numeric: tabular-nums; }
-      .compare-label.after {
-        color: var(--c-accent);
-      }
-      .light .compare-label {
-        border-color: var(--c-border-light);
-      }
-
-      /* 9. END ─────────────────────────────────────────────────────────────── */
-      .slide--end {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: var(--gap-md);
-      }
-
-      /* 10. EDITORIAL, Editorial newsletter style ─────────────────── */
-      .slide--editorial {
-        grid-template-rows: auto auto auto 1fr auto;
-      }
-      .editorial-stamp {
-        font-family: var(--f-mono);
-        font-size: var(--sz-label);
-        letter-spacing: 0.22em;
-        color: var(--c-fg-3); font-variant-numeric: tabular-nums; }
-      .editorial-stamp .accent {
-        color: var(--c-accent);
-      }
-      .editorial-hl {
-        font-family: var(--f-heading);
-        font-size: 2.75cqw;
-        font-weight: 600;
-        line-height: 1.2;
-        padding-bottom: var(--gap-md);
-        border-bottom: 1px solid var(--c-border);
-      }
-      .editorial-hl em {
-        font-style: normal;
-        color: var(--c-accent);
-      }
-      .light .editorial-hl {
-        border-color: var(--c-border-light);
-      }
-
-      /* Two-column layout */
-      .editorial-cols {
-        display: grid;
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 0;
-        min-height: 0;
-      }
-      .editorial-col-left {
-        padding-right: calc(var(--pad-x) * 0.38);
-        border-right: 1px solid var(--c-border);
-        display: flex;
-        flex-direction: column;
-      }
-      .editorial-col-right {
-        padding-left: calc(var(--pad-x) * 0.38);
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-md);
-      }
-      .light .editorial-col-left {
-        border-color: var(--c-border-light);
-      }
-      .editorial-col-head {
-        font-family: var(--f-mono);
-        font-size: var(--sz-label);
-        letter-spacing: 0.18em;
-        color: var(--c-fg-3);
-        padding-bottom: var(--gap-sm);
-        border-bottom: 1px solid var(--c-border);
-        margin-bottom: var(--gap-sm); font-variant-numeric: tabular-nums; }
-      .light .editorial-col-head {
-        border-color: var(--c-border-light);
-        color: var(--c-fg-light-3);
-      }
-
-      /* Date log in left column */
-      .log-list {
-        display: flex;
-        flex-direction: column;
-        gap: 1.4cqh;
-        flex: 1;
-      }
-      .log-row {
-        display: grid;
-        grid-template-columns: 5em 1fr;
-        gap: 1em;
-        align-items: baseline;
-      }
-      .log-dt {
-        font-family: var(--f-mono);
-        font-size: var(--sz-caption);
-        letter-spacing: 0.1em;
-        color: var(--c-fg-3);
-        white-space: nowrap; font-variant-numeric: tabular-nums; }
-      .log-dd {
-        font-family: var(--f-body);
-        font-size: var(--sz-body);
-        line-height: 1.52;
-      }
-      .log-dd em {
-        font-style: normal;
-        color: var(--c-accent);
-        font-family: var(--f-heading);
-      }
-
-      /* 2x2 mixed-font stat grid in right column */
-      .stat-4 {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0;
-      }
-      .stat-4-cell {
-        border-top: 1px solid var(--c-border);
-        padding: 1.2cqh 0 1.5cqh 0;
-      }
-      .stat-4-cell:nth-child(even) {
-        border-left: 1px solid var(--c-border);
-        padding-left: 1.8cqh;
-      }
-      .light .stat-4-cell {
-        border-color: var(--c-border-light);
-      }
-      /* Value: 숫자 700 + 접미 단위 */
-      .stat-4-val {
-        font-family: var(--f-body);
-        font-size: 2.5cqw;
-        font-weight: 700;
-        line-height: 1;
-        color: var(--c-fg);
-        margin-bottom: 0.5cqh;
-        letter-spacing: -0.02em;
-      }
-      .stat-4-val em {
-        font-family: var(--f-display);
-        font-style: normal;
-        color: var(--c-accent);
-        font-weight: 600; font-variant-numeric: tabular-nums; }
-      .stat-4-label {
-        font-family: var(--f-mono);
-        font-size: 0.62cqw;
-        letter-spacing: 0.07em;
-        color: var(--c-fg-3);
-        line-height: 1.4;
-        text-transform: uppercase; font-variant-numeric: tabular-nums; }
-      .light .stat-4-label {
-        color: var(--c-fg-light-3);
-      }
-
-      /* Analysis line below columns */
-      .editorial-analysis {
-        font-family: var(--f-body);
-        font-size: 0.88cqw;
-        line-height: 1.72;
-        color: var(--c-fg-2);
-        border-top: 1px solid var(--c-border);
-        padding-top: var(--gap-sm);
-      }
-      .light .editorial-analysis {
-        border-color: var(--c-border-light);
-        color: var(--c-fg-light-2);
-      }
-
-      /* 11. DENSE, Two-column editorial text ─────────────────────────────── */
-      .slide--dense {
-        grid-template-rows: auto auto 1fr auto;
-      }
-      .dense-hl {
-        font-family: var(--f-heading);
-        font-size: 2.4cqw;
-        font-weight: 600;
-        line-height: 1.2;
-        padding-bottom: var(--gap-md);
-        border-bottom: 1px solid var(--c-border);
-        max-width: 88%;
-      }
-      .dense-hl em {
-        font-style: normal;
-        color: var(--c-accent);
-      }
-      .light .dense-hl {
-        border-color: var(--c-border-light);
-      }
-      .dense-cols {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: calc(var(--pad-x) * 0.45);
-        padding-top: var(--gap-md);
-        min-height: 0;
-      }
-      .dense-col h4 {
-        font-family: var(--f-mono);
-        font-size: var(--sz-label);
-        letter-spacing: 0.16em;
-        color: var(--c-fg-3);
-        margin-bottom: var(--gap-sm);
-        padding-bottom: var(--gap-sm);
-        border-bottom: 1px solid var(--c-border); font-variant-numeric: tabular-nums; }
-      .light .dense-col h4 {
-        border-color: var(--c-border-light);
-        color: var(--c-fg-light-3);
-      }
-      .dense-col p {
-        font-family: var(--f-body);
-        font-size: var(--sz-body);
-        line-height: 1.72;
-        color: var(--c-fg-2);
-        margin-bottom: 1.4cqh;
-      }
-      .light .dense-col p {
-        color: var(--c-fg-light-2);
-      }
-      .dense-col p:last-child {
-        margin-bottom: 0;
-      }
-      .dense-col p em {
-        font-style: normal;
-        color: var(--c-accent);
-        font-family: var(--f-heading);
-      }
-
-      /* 12. FULLBLEED ──────────────────────────────────────────────────────── */
-      .slide--fullbleed {
-        padding: 0;
-        display: block;
-        position: relative;
-      }
-      .slide--fullbleed::before {
-        display: none !important;
-      }
-      .fb-img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-      }
-      .fb-content {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        padding: var(--pad-y) var(--pad-x);
-        background: linear-gradient(
-          to bottom,
-          transparent 0%,
-          rgba(15, 20, 36, 0.9) 35%
-        );
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-sm);
-      }
-
-      /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE F · COMPONENTS                                                 ║
-   ╚══════════════════════════════════════════════════════════════════════╝ */
-
-      /* Decorative rule lines */
-      .rule {
-        width: 36px;
-        height: 1px;
-        background: var(--c-accent);
-      }
-      .rule.full {
-        width: 100%;
-        background: var(--c-border);
-      }
-      .light .rule.full {
-        background: var(--c-border-light);
-      }
-
-      /* Kicker label (above headlines) */
-      .kicker {
-        font-family: var(--f-mono);
-        font-size: var(--sz-label);
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--c-accent); font-variant-numeric: tabular-nums; }
-
-      /* Outlined tag */
-      .tag {
-        display: inline-block;
-        font-family: var(--f-mono);
-        font-size: var(--sz-label);
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--c-accent);
-        border: 1px solid var(--c-accent);
-        padding: 0.3em 0.8em;
-        line-height: 1; font-variant-numeric: tabular-nums; }
-
-      /* Image caption */
-      .img-caption {
-        font-family: var(--f-mono);
-        font-size: var(--sz-note);
-        letter-spacing: 0.04em;
-        opacity: 0.5;
-        margin-top: 0.8cqh; font-variant-numeric: tabular-nums; }
-      /* ── CHART ─────────────────────────────────────────────────────────── */
-      .slide--chart .slide-body {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-md);
-        min-height: 0;
-      }
-      .chart-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        flex-shrink: 0;
-      }
-      .chart-wrapper {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        min-height: 0;
-      }
-      .bar-track {
-        height: 30cqh;
-        display: flex;
-        align-items: flex-end;
-        gap: 4cqw;
-        padding-left: 0.5cqw;
-      }
-      .bar-col {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: flex-end;
-        gap: 0;
-        height: 100%;
-        position: relative;
-      }
-      .bar-col .bar-val {
-        margin-bottom: 1cqh;
-      }
-      .bar-fill {
-        width: 100%;
-        background: var(--c-fg-3);
-        transform-origin: bottom center;
-      }
-      .bar-fill.accent {
-        background: var(--c-accent);
-      }
-      .light .bar-fill {
-        background: var(--c-fg-light-3);
-      }
-      .light .bar-fill.accent {
-        background: var(--c-accent);
-      }
-      .bar-x-label {
-        font-family: var(--f-mono);
-        font-size: var(--sz-caption);
-        letter-spacing: 0.1em;
-        color: var(--c-fg-3);
-        white-space: nowrap;
-        text-transform: uppercase;
-        margin-top: 1cqh; font-variant-numeric: tabular-nums; }
-      .light .bar-x-label {
-        color: var(--c-fg-light-3);
-      }
-      .bar-val {
-        font-family: var(--f-body);
-        font-size: var(--sz-body);
-        font-weight: 500;
-        color: var(--c-fg-2);
-      }
-      .bar-val.hi {
-        color: var(--c-accent);
-        font-weight: 600;
-      }
-      .light .bar-val {
-        color: var(--c-fg-light-2);
-      }
-      .chart-baseline {
-        height: 1px;
-        background: var(--c-border);
-        flex-shrink: 0;
-        margin: 0;
-      }
-      .light .chart-baseline {
-        background: var(--c-border-light);
-      }
-
-      /* Chart entrance animations: bars grow from baseline with stagger */
-      @keyframes kBarGrow {
-        from {
-          transform: scaleY(0);
-        }
-        to {
-          transform: scaleY(1);
-        }
-      }
-      .slide.is-active .bar-fill {
-        animation: kBarGrow 0.85s cubic-bezier(0.4, 0, 0.2, 1);
-        animation-fill-mode: both;
-      }
-      .slide.is-active .bar-col:nth-child(1) .bar-fill { animation-delay: 0.30s; }
-      .slide.is-active .bar-col:nth-child(2) .bar-fill { animation-delay: 0.42s; }
-      .slide.is-active .bar-col:nth-child(3) .bar-fill { animation-delay: 0.54s; }
-      .slide.is-active .bar-col:nth-child(4) .bar-fill { animation-delay: 0.66s; }
-      .slide.is-active .bar-col:nth-child(5) .bar-fill { animation-delay: 0.78s; }
-      .slide.is-active .bar-col:nth-child(6) .bar-fill { animation-delay: 0.90s; }
-      .slide.is-active .bar-col:nth-child(7) .bar-fill { animation-delay: 1.02s; }
-
-      /* Donut/pie reveal: stroke-dashoffset animates the segment in.
-         Each circle uses pathLength="100"; dasharray sets segment %, then
-         offset starts at the segment % (hides) and ends at 0 (full reveal). */
-      .pie-svg {
-        width: 100%;
-        height: 100%;
-        transform: rotate(-90deg);
-      }
-      .pie-svg circle {
-        fill: none;
-        stroke-width: 22;
-      }
-      @property --seg-pct {
-        syntax: "<number>";
-        inherits: false;
-        initial-value: 100;
-      }
-      @keyframes kDonutReveal {
-        from { stroke-dashoffset: var(--seg-pct, 100); }
-        to { stroke-dashoffset: 0; }
-      }
-      .slide.is-active .pie-svg circle.pie-seg {
-        animation: kDonutReveal 0.85s cubic-bezier(0.4, 0, 0.2, 1);
-        animation-fill-mode: both;
-      }
-      .slide.is-active .pie-svg circle.pie-seg:nth-of-type(1) { animation-delay: 0.30s; }
-      .slide.is-active .pie-svg circle.pie-seg:nth-of-type(2) { animation-delay: 0.45s; }
-      .slide.is-active .pie-svg circle.pie-seg:nth-of-type(3) { animation-delay: 0.60s; }
-      .slide.is-active .pie-svg circle.pie-seg:nth-of-type(4) { animation-delay: 0.75s; }
-      .slide.is-active .pie-svg circle.pie-seg:nth-of-type(5) { animation-delay: 0.90s; }
-      /* Hide the donut hole pseudo when SVG is present */
-      .pie-donut:has(.pie-svg)::after {
-        display: none;
-      }
-      .chart-source {
-        flex-shrink: 0;
-        font-family: var(--f-mono);
-        font-size: var(--sz-note);
-        color: var(--c-fg-3);
-        letter-spacing: 0.06em;
-        margin-top: var(--gap-sm); font-variant-numeric: tabular-nums; }
-      .light .chart-source {
-        color: var(--c-fg-light-3);
-      }
-
-      /* ── DIAGRAM ────────────────────────────────────────────────────────── */
-      .slide--diagram .slide-body {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: var(--gap-lg);
-        min-height: 0;
-      }
-      .flow {
-        display: flex;
-        align-items: stretch;
-        gap: 0;
-      }
-      .flow-step {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-sm);
-        padding-right: calc(var(--pad-x) * 0.35);
-      }
-      .flow-num {
-        font-family: var(--f-display);
-        font-size: 4.5cqw;
-        font-weight: 700;
-        line-height: 1;
-        color: var(--c-accent);
-        letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-      .flow-title {
-        font-family: var(--f-heading);
-        font-size: var(--sz-h3);
-        font-weight: 600;
-        line-height: 1.15;
-        color: var(--c-fg);
-      }
-      .light .flow-title {
-        color: var(--c-fg-light);
-      }
-      .flow-desc {
-        font-family: var(--f-body);
-        font-size: var(--sz-body);
-        color: var(--c-fg-2);
-        line-height: 1.62;
-      }
-      .light .flow-desc {
-        color: var(--c-fg-light-2);
-      }
-      .flow-arrow {
-        display: flex;
-        align-items: flex-start;
-        padding-top: 1em;
-        padding-right: calc(var(--pad-x) * 0.35);
-        font-size: 2cqw;
-        color: var(--c-border);
-        flex-shrink: 0;
-      }
-      .light .flow-arrow {
-        color: var(--c-border-light);
-      }
-
-      /* ── PIE / DONUT CHART ──────────────────────────────────────────────── */
-      .slide--pie .slide-body {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-md);
-        min-height: 0;
-      }
-      .pie-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: calc(var(--pad-x) * 0.7);
-        align-items: center;
-        flex: 1;
-        min-height: 0;
-      }
-      .pie-donut {
-        width: min(26cqw, 42cqh);
-        height: min(26cqw, 42cqh);
-        border-radius: 50%;
-        position: relative;
-        flex-shrink: 0;
-        justify-self: center;
-      }
-      .pie-donut::after {
-        content: "";
-        position: absolute;
-        inset: 22%;
-        border-radius: 50%;
-        background: var(--c-bg);
-      }
-      .pie-legend {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-md);
-      }
-      .pie-item {
-        display: grid;
-        grid-template-columns: 0.8em 1fr auto;
-        gap: 1em;
-        align-items: center;
-      }
-      .pie-swatch {
-        width: 0.8em;
-        height: 0.8em;
-        border-radius: 2px;
-        flex-shrink: 0;
-      }
-      .pie-item-label {
-        font-family: var(--f-body);
-        font-size: var(--sz-lead);
-        line-height: 1.4;
-      }
-      .pie-item-val {
-        font-family: var(--f-mono);
-        font-size: var(--sz-body);
-        font-weight: 500;
-        letter-spacing: 0.06em;
-        color: var(--c-accent); font-variant-numeric: tabular-nums; }
-      .pie-total {
-        margin-top: var(--gap-sm);
-        padding-top: var(--gap-sm);
-        border-top: 1px solid var(--c-border);
-        font-family: var(--f-mono);
-        font-size: var(--sz-label);
-        letter-spacing: 0.1em;
-        color: var(--c-fg-3); font-variant-numeric: tabular-nums; }
-      .light .pie-donut::after {
-        background: var(--c-bg-light);
-      }
-      .light .pie-total {
-        border-color: var(--c-border-light);
-        color: var(--c-fg-light-3);
-      }
-
-      /* ── PYRAMID ─────────────────────────────────────────────────────────── */
-      .slide--pyramid .slide-body {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: var(--gap-md);
-        min-height: 0;
-      }
-      .pyramid {
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
-        align-items: center;
-      }
-      .pyr-level {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 1.3cqh 2.5cqw;
-        border-left: 3px solid var(--c-accent);
-        transition: width 0.3s;
-      }
-      .pyr-level:nth-child(1) {
-        background: color-mix(in srgb, var(--c-accent) 70%, var(--c-bg));
-        width: 38%;
-      }
-      .pyr-level:nth-child(2) {
-        background: color-mix(in srgb, var(--c-accent) 45%, var(--c-bg));
-        width: 54%;
-      }
-      .pyr-level:nth-child(3) {
-        background: color-mix(in srgb, var(--c-accent) 27%, var(--c-bg));
-        width: 70%;
-      }
-      .pyr-level:nth-child(4) {
-        background: color-mix(in srgb, var(--c-accent) 15%, var(--c-bg));
-        width: 86%;
-      }
-      .pyr-level:nth-child(5) {
-        background: color-mix(in srgb, var(--c-accent) 8%, var(--c-bg));
-        width: 100%;
-      }
-      .pyr-name {
-        font-family: var(--f-heading);
-        font-size: var(--sz-h3);
-        font-weight: 500;
-        line-height: 1.2;
-      }
-      .pyr-desc {
-        font-family: var(--f-body);
-        font-size: var(--sz-body);
-        color: var(--c-fg-2);
-        text-align: right;
-        max-width: 55%;
-        line-height: 1.4;
-      }
-
-      /* ── VERTICAL TIMELINE ───────────────────────────────────────────────── */
-      .slide--vtimeline {
-        grid-template-rows: auto auto 1fr auto;
-      }
-      .vt-hl {
-        font-family: var(--f-heading);
-        font-size: var(--sz-h2);
-        font-weight: 600;
-        padding-bottom: var(--gap-md);
-        border-bottom: 1px solid var(--c-border);
-      }
-      .light .vt-hl {
-        border-color: var(--c-border-light);
-      }
-      .vtimeline {
-        display: grid;
-        grid-template-columns: 8em 1px 1fr;
-        gap: 0;
-        min-height: 0;
-        padding-top: var(--gap-md);
-      }
-      .vt-date {
-        font-family: var(--f-mono);
-        font-size: var(--sz-caption);
-        letter-spacing: 0.08em;
-        color: var(--c-fg-3);
-        text-align: right;
-        padding: 0 1.5cqw 3.5cqh 0;
-        line-height: 1.4; font-variant-numeric: tabular-nums; }
-      .light .vt-date {
-        color: var(--c-fg-light-3);
-      }
-      .vt-spine {
-        background: var(--c-border);
-        position: relative;
-      }
-      .light .vt-spine {
-        background: var(--c-border-light);
-      }
-      .vt-spine::before {
-        content: "";
-        position: absolute;
-        top: 0.25em;
-        left: -4px;
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: var(--c-accent);
-      }
-      .vt-content {
-        padding: 0 0 3.5cqh 1.5cqw;
-      }
-      .vt-title {
-        font-family: var(--f-heading);
-        font-size: var(--sz-h3);
-        font-weight: 500;
-        margin-bottom: 0.6cqh;
-        line-height: 1.25;
-      }
-      .vt-body {
-        font-family: var(--f-body);
-        font-size: var(--sz-body);
-        color: var(--c-fg-2);
-        line-height: 1.65;
-      }
-      .light .vt-body {
-        color: var(--c-fg-light-2);
-      }
-      .vt-body em {
-        font-style: normal;
-        color: var(--c-accent);
-        font-family: var(--f-heading);
-      }
-
-      /* ── CYCLE PROCESS ───────────────────────────────────────────────────── */
-      .slide--cycle .slide-body {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-md);
-        min-height: 0;
-      }
-      .cycle-grid {
-        display: grid;
-        grid-template-columns: 1fr 3em 1fr;
-        grid-template-rows: 1fr 3em 1fr;
-        gap: var(--gap-sm);
-        flex: 1;
-        min-height: 0;
-        align-items: center;
-      }
-      .cycle-step {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-sm);
-        padding: var(--gap-md);
-        border-top: 2px solid var(--c-accent);
-      }
-      .cycle-num {
-        font-family: var(--f-display);
-        font-size: 3.2cqw;
-        font-weight: 700;
-        color: var(--c-accent);
-        line-height: 1;
-        letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-      .cycle-title {
-        font-family: var(--f-heading);
-        font-size: var(--sz-h3);
-        font-weight: 500;
-        line-height: 1.2;
-      }
-      .cycle-desc {
-        font-family: var(--f-body);
-        font-size: var(--sz-body);
-        color: var(--c-fg-2);
-        line-height: 1.6;
-      }
-      .light .cycle-desc {
-        color: var(--c-fg-light-2);
-      }
-      .cycle-arrow {
-        color: var(--c-fg-3);
-        font-size: 1.8cqw;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .light .cycle-arrow {
-        color: var(--c-fg-light-3);
-      }
-      .cycle-corner {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--c-fg-3);
-        font-size: 1.3cqw;
-      }
-
-      /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE G · HEADER LOCK                                                ║
-   ║  콘텐츠 장(class="has-hd")은 크롬, 헤더 블록(고정 높이), 콘텐츠 영역,  ║
-   ║  꼬리말 네 줄 그리드다. 헤드라인 줄 수와 상관없이 시작선이 같다.       ║
-   ║  1600x900 기준: 헤드라인 top 76px, 서브타이틀 top 209px, 본문 287~802px. ║
-   ╚══════════════════════════════════════════════════════════════════════╝ */
-      .slide.has-hd {
-        --hd-h: 23.4cqh;
-        grid-template-rows: auto var(--hd-h) minmax(0, 1fr) auto;
-        padding-top: 4cqh;
-      }
-      .has-hd > .slide-chrome {
-        margin-bottom: 1.6cqh;
-      }
-      .hd {
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
-        gap: var(--gap-sm);
-        min-height: 0;
-      }
-      .hd .h2 {
-        font-weight: 700;
-        line-height: 1.12;
-        max-height: calc(2 * 1.12em);
-        overflow: hidden;
-      }
-      .hd-sub {
-        font-family: var(--f-body);
-        font-size: 1.5cqw;
-        font-weight: 700;
-        letter-spacing: -0.015em;
-        line-height: 1.4;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .hd {
-        padding-bottom: 2.9cqw;
-      }
-      .hd > [data-hd="sub"] {
-        margin-top: auto;
-      }
-      .dark .hd-sub {
-        color: var(--c-fg);
-      }
-      .light .hd-sub {
-        color: var(--c-fg-light);
-      }
-      .has-hd > .slide-body {
-        min-height: 0;
-      }
-      /* 서브타이틀은 콘텐츠의 제목이므로 콘텐츠는 영역 위쪽에서 시작한다. */
-      .slide--stats.has-hd > .slide-body,
-      .slide--diagram.has-hd > .slide-body,
-      .slide--pyramid.has-hd > .slide-body {
-        justify-content: flex-start;
-      }
-      .slide--split.has-hd > .slide-body,
-      .slide--list.has-hd > .slide-body {
-        align-items: start;
-      }
-      .slide--editorial .editorial-body {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-md);
-      }
-      .slide--editorial .editorial-cols {
-        flex: 1;
-      }
-      .slide--dense .dense-cols {
-        padding-top: 0;
-        align-content: start;
-      }
-      .slide--vtimeline .vtimeline {
-        padding-top: 0;
-      }
+      /* 밝은 장의 띠 수치, 요약 이익률 경로, 이익 기여 막대, 큰 표 */
+      .light .kpi-strip { border-color: var(--c-border-light); }
+      .light .kpi-strip div + div { border-color: var(--c-border-light); }
+      .light .kpi-strip span { color: var(--c-fg-light-2); }
+      .light .kpi-strip b em { color: var(--c-accent-ink); }
+      .mpath { display: flex; flex-direction: column; gap: 1.1cqh; margin-bottom: 2.4cqh; }
+      .mpath div { display: grid; grid-template-columns: 7.4cqw auto 1fr; align-items: center; gap: 0.8cqw; font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); }
+      .mpath i { display: block; height: 2.2cqh; background: var(--c-n3); }
+      .mpath b { font-size: var(--sz-small); color: var(--c-fg); font-weight: 800; }
+      .mpath .hi i { background: var(--c-accent); }
+      .mpath .hi b, .mpath .hi span { color: var(--c-accent); }
+      .br-row { display: grid; grid-template-columns: 13cqw 9cqw 1fr; align-items: center; padding: 0.05cqh 0; border-bottom: 1px solid var(--c-border); font-size: var(--sz-body); }
+      .br-row > span { font-weight: 600; }
+      .br-pos { grid-column: 3; display: flex; align-items: center; gap: 0.6cqw; border-left: 2px solid var(--c-fg-2); min-height: 3.4cqh; }
+      .br-pos i { display: block; height: 3cqh; background: var(--c-accent); }
+      .br-pos b { color: var(--c-accent); font-weight: 800; }
+      .br-pos small, .br-neg + .br-pos small { font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); margin-left: 1cqw; }
+      .br-neg + .br-pos small { margin-left: 0.8cqw; }
+      .br-neg { grid-column: 2; display: flex; align-items: center; justify-content: flex-end; gap: 0.6cqw; min-height: 3.4cqh; }
+      .br-neg i { display: block; height: 3cqh; background: var(--c-fg); }
+      .br-neg b { font-weight: 800; }
+      .br-row.tot { border-bottom: 0; border-top: 2px solid var(--c-fg); font-weight: 800; }
+      .br-row.tot .br-pos { border-left-color: transparent; }
+      .br-na { color: var(--c-fg); border-top: 1px solid var(--c-border); padding-top: 0.7cqh; margin-top: -1.2cqh; }
+      .slide--quote .chap-foot { margin-top: 4.4cqh; }
+      .tbl-lg { font-size: var(--sz-body); }
+      .tbl-lg td { padding: 1.55cqh 0.8cqw; }
       /* 숫자 세로 정렬 */
-  .slide svg text, .slide table { font-variant-numeric: tabular-nums; }
+      .slide svg text, .slide table { font-variant-numeric: tabular-nums; }
+      /* 1차 수정에서 더한 부품 */
+      .tbl-sm td { padding-top: 0.55cqh; padding-bottom: 0.55cqh; }
+      .tbl-xs th, .tbl-xs td { padding-left: 0.45cqw; padding-right: 0.45cqw; }
+      .tbl-xs td.sub { padding-left: 1.2cqw; }
+      .effs { margin-top: 1.8cqh; display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; }
+      .effs div { border-top: 2px solid var(--c-accent); padding-top: 1.2cqh; }
+      .effs span { display: block; margin-top: 0.6cqh; }
+      .effs span span { display: inline; margin-top: 0; }
+      .effs b { font-size: 2.2cqw; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+      .effs b em { font-style: normal; color: var(--c-accent); }
+      .effs span { font-size: var(--sz-label); line-height: 1.5; color: var(--c-fg-2); }
+      .rk-note { margin-top: 2cqh; display: grid; grid-template-columns: auto 1fr; gap: 1cqh 2cqw; align-items: baseline; }
+      .rk-note p { font-size: var(--sz-small); line-height: 1.5; color: var(--c-fg-light); }
+      .rk-note p b { color: var(--c-fg-light); letter-spacing: -0.1em; }
+      .end-cmp { font-size: var(--sz-lead); font-weight: 600; margin-top: 3.4cqh; color: var(--c-fg); }
+      .end-cmp em { font-style: normal; color: var(--c-accent); }
+      /* 인쇄와 PDF 저장: 장을 세로로 풀고 한 장을 한 쪽에 찍는다. 진입 연출은 끈 상태로 보인다. */
+      @media print {
+        html, body { height: auto; overflow: visible; }
+        #deck { display: block; height: auto; transform: none !important; transition: none; }
+        .slide { break-after: page; page-break-after: always; }
+        .docno { margin-right: 0; }
+        [data-anim] { opacity: 1 !important; animation: none !important; clip-path: none !important; transform: none !important; }
+      }
 </style>
   <style id="sl-169">
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
@@ -1492,946 +503,614 @@
 
   <body>
 <div class="sl-frame">
-
-    <!-- ═══════════════════════════════════════════════════════════════════════
-         DECK, all slides live here, side by side
-         ═══════════════════════════════════════════════════════════════════════ -->
     <div id="deck">
-      <!-- ═══════ SLIDE 1 · COVER dark ══════════════════════════════════════ -->
+      <!-- 1 · 표지(dark). 금색 이중 괘선, 기밀 도장, 결정 요청 요지 상자, 문서 정보 4칸 -->
       <section class="slide dark slide--cover" data-hd-skip>
-        <div class="cover-body">
-          <!-- Session stamp: condensed mono label top-left -->
-          <div class="label muted" data-anim="fade-in" data-delay="0">
-            2026.12 · 이사회 · 전략 검토
+        <div class="cover-top" data-anim="fade-in" data-delay="0">
+          <span class="label muted">청운제약 전략기획실 · 이사회 보고 안건 제3호</span>
+          <span class="stamp">기밀 · 대외비</span>
+        </div>
+        <div class="dbl" data-anim="reveal-right" data-delay="1"></div>
+        <div class="cover-main">
+          <div class="cover-title">
+            <span class="kicker" data-anim="fade-in" data-delay="2">2027~2029 중기 전략 · 투자 승인 요청</span>
+            <h1 class="display" data-anim="fade-up" data-delay="2">만성질환 중심<br /><em>포트폴리오 전환</em></h1>
+            <p class="lead" data-anim="fade-up" data-delay="3">제네릭 약가 인하로 3년째 떨어진 이익률을 개량신약 투자로 되돌림. 1,800억&nbsp;원을 3년에 나눠 집행하는 안의 승인을 요청함.</p>
           </div>
-
-          <!-- Gold rule reveal -->
-          <div class="rule" data-anim="reveal-right" data-delay="1"></div>
-
-          <!-- Display title: roman + accent -->
-          <h1 class="display" data-anim="fade-up" data-delay="2">
-            만성질환 중심<br /><em>포트폴리오 전환</em>
-          </h1>
-
-          <!-- Subtitle: serif -->
-          <p
-            class="lead"
-            style="
-      
-              font-family: var(--f-heading);
-              max-width: 52%;
-              color: var(--c-fg-2);
-            "
-            data-anim="fade-up"
-            data-delay="3"
-          >
-            3년간 1,800억 원을 투자해 2029년 영업이익률 12%를 목표로 함. 오늘 투자 승인을 요청함.
-          </p>
-
-          <!-- Meta bar: name left, version right -->
-          <div class="cover-meta" data-anim="fade-in" data-delay="4">
-            <span class="label muted">청운제약 전략기획실 · 이사회 보고</span>
-            <span class="label muted">v1.0 · 승인 요청 · 2026.12</span>
+          <div class="ask" data-anim="fade-up" data-delay="4">
+            <span class="kicker">결정 요청 요지</span>
+            <div class="ask-row"><b><em>1,800</em>억&nbsp;원</b><span>투자 총액<br />2027~2029년</span></div>
+            <div class="ask-row"><b><em>12.0</em>%</b><span>2029년 영업이익률<br />2026년 8.4%</span></div>
+            <div class="ask-row"><b><em>700</em>억&nbsp;원</b><span>1차 연도 집행<br />2027년</span></div>
           </div>
+        </div>
+        <div class="dbl" data-anim="reveal-right" data-delay="4"></div>
+        <dl class="cover-meta" data-anim="fade-in" data-delay="5">
+          <div><dt>문서 번호</dt><dd>SP-2612</dd></div>
+          <div><dt>보고 대상</dt><dd>이사회(12월 18일)</dd></div>
+          <div><dt>보고자</dt><dd>전략기획실장 한도윤</dd></div>
+          <div><dt>기준 시점</dt><dd>2026년 11월 손익 집계</dd></div>
+        </dl>
+      </section>
+
+      <section class="slide light slide--summary has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>요약</b>결론과 요청 사항</span>
+          <div class="prog"><span>I 진단</span><span>II 방안</span><span>III 재무</span></div>
+          <span class="chrome-doc">기밀 · 이사회 보고 · 2026.12</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">3년 분할 투자로 2029년 이익률 <em>12%</em>를 회복함</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">영업이익률 8.4%에서 12%로 가는 경로와 근거, 요청(2023~2029년)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
+          <div class="two sum" data-anim="fade-up" data-delay="2">
+            <div class="panel-deep sum-concl">
+              <div>
+                <span class="kicker">결론</span>
+                <p class="h3">만성질환 <em>개량신약</em>에 1,800억&nbsp;원을 3년에 나눠 투자하고, 저마진 제네릭 42개 품목을 2028년까지 정리함.</p>
+              </div>
+              <!-- 이익률 경로 막대. 폭(cqw) = 이익률(%) × 1.3. 2027, 2028년 계획값은 18장 손익 계획(영업이익 265억 원 ÷ 매출 6,330억 원 = 4.2%, 505억 원 ÷ 6,880억 원 = 7.3%). 무대응 2029년 403억 원 ÷ 6,244억 원 = 6.5% -->
+              <div class="mpath">
+                <div><span>2023 실적</span><i style="width: 14.56cqw"></i><b>11.2%</b></div>
+                <div><span>2026 전망</span><i style="width: 10.92cqw"></i><b>8.4%</b></div>
+                <div><span>2027 계획<span class="fr">②</span></span><i style="width: 5.46cqw"></i><b>4.2%</b></div>
+                <div><span>2028 계획</span><i style="width: 9.49cqw"></i><b>7.3%</b></div>
+                <div class="hi"><span>2029 목표</span><i style="width: 15.6cqw"></i><b>12.0%</b></div>
+                <p style="font-size: var(--sz-small); color: var(--c-fg-2); line-height: 1.5">2027년 하락은 R&amp;D 비용 180억&nbsp;원 때문이며 2028년부터 무대응 경로를 앞섬. 전환 계획을 하지 않으면 2029년 6.5%에 머묾.</p>
+              </div>
+              <div class="sum-kpi">
+                <div><b>1,800<em>억</em></b><span>투자 총액</span></div>
+                <div><b>45<em>%</em></b><span>2029 개량신약 비중</span></div>
+                <div><b>2.2<em>배</em></b><span>최고 차입 배율</span></div>
+              </div>
+            </div>
+            <div class="scqa">
+              <div class="scqa-row"><b>I 현황 진단</b><div><h4>매출의 58%가 약가 인하 대상인 제네릭임</h4><p>영업이익률은 2023년 11.2%에서 2026년 8.4%로 하락함<span class="fr">①</span>. 2027년 약가 재평가로 이익 144억&nbsp;원이 더 줄어 대응이 없으면 2027년 6.2%가 됨.</p></div></div>
+              <div class="scqa-row"><b>II 전환 방안</b><div><h4>개량신약 이익률은 제네릭의 1.9배임</h4><p>개량신약 매출을 2029년 3,600억&nbsp;원(비중 45%)으로 키움. 신규 품목 예산은 관문을 하나 통과할 때마다 나눠 집행함.</p></div></div>
+              <div class="scqa-row"><b>III 투자와 재무</b><div><h4>3년 분할 집행으로 내부 차입 기준 안에 머묾</h4><p>투자의 65%는 R&amp;D에 배정함. 투자 첫해 이익률은 4.2%로 낮아지나 차입 배율은 최고 2.2배로 내부 기준 2.5배 아래임.</p></div></div>
+              <div class="scqa-row req"><b>요청 사항</b><div><h4>투자 총액 1,800억&nbsp;원과 2027년 1차 집행 700억&nbsp;원 승인</h4><p>품목 손익의 분기별 이사회 보고 체계를 함께 승인 요청함.</p></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span class="fn"><i>① 2026년은 11월까지 실적과 12월 전망의 합</i><i>② 2027년 265 ÷ 6,330, 2028년 505 ÷ 6,880(영업이익 ÷ 매출, 억&nbsp;원)</i><i>출처: 전략기획실 중기 손익 계획, 2026.11</i></span>
+          <span class="docno">청운제약 전략기획실 · 문서 <b>SP-2612</b></span>
         </div>
       </section>
 
-      <!-- ═══════ SLIDE 2 · CHAPTER dark ════════════════════════════════════ -->
+      <!-- 3 · 장 구분 I(dark). 큰 장 번호, 금색 이중 괘선, 목차와 현재 장 표시 -->
       <section class="slide dark slide--chapter" data-hd-skip>
-        <!-- Chapter number: mono label -->
-        <div class="chapter-num" data-anim="fade-in" data-delay="0">
-          01 · 현황 진단
+        <div class="chap-top" data-anim="fade-in" data-delay="0">
+          <span class="label muted">제1장 · 현황 진단</span>
+          <span class="label muted">기밀 · 이사회 보고 · 2026.12</span>
         </div>
-        <!-- Gold rule -->
-        <div class="chapter-rule" data-anim="reveal-right" data-delay="1"></div>
-        <!-- Chapter title -->
-        <h1
-          class="h1"
-          style="max-width: 62%; margin-bottom: var(--gap-md)"
-          data-anim="fade-up"
-          data-delay="2"
-        >
-          제네릭 <em>약가 인하</em>로 이익률이 3년째 하락함
-        </h1>
-        <!-- Description -->
-        <p
-          class="lead muted"
-          style="max-width: 50%"
-          data-anim="fade-up"
-          data-delay="3"
-        >
-          2023년 11.2%였던 영업이익률이 2026년 8.4%로 낮아진 원인을 짚음.
-        </p>
-      </section>
-
-      <!-- ═══════ SLIDE 3 · STATEMENT dark ══════════════════════════════════ -->
-      <section class="slide dark slide--statement" data-hd-skip>
-        <!-- Chrome bar -->
-        <div class="slide-chrome">
-          <span class="label muted" data-anim="fade-in" data-delay="0"
-            >핵심 판단</span
-          >
+        <div class="chap-main">
+          <div class="chap-no num" data-anim="fade-in" data-delay="1">01</div>
+          <div class="dbl" style="width: 12cqw; margin-bottom: 3cqh" data-anim="reveal-right" data-delay="2"></div>
+          <h1 class="h1" data-anim="fade-up" data-delay="2">제네릭 <em>약가 인하</em>로<br />이익률이 3년째 하락함</h1>
+          <p class="lead" data-anim="fade-up" data-delay="3">2023년 11.2%였던 영업이익률이 2026년 8.4%로 낮아진 원인을 매출 구성과 제품군 손익으로 짚음.</p>
         </div>
-
-        <div class="slide-body">
-          <div class="statement-body">
-            <!-- Kicker -->
-            <div class="kicker" data-anim="fade-in" data-delay="1">
-              이사회 판단 요청
-            </div>
-            <!-- Gold rule -->
-            <div class="rule" data-anim="reveal-right" data-delay="2"></div>
-            <!-- Main statement -->
-            <h1
-              class="h1"
-              style="max-width: 68%"
-              data-anim="fade-up"
-              data-delay="3"
-            >
-              제네릭 의존을 줄이지 않으면 <em>2027년</em> 이익률은 6%대로 내려감.
-            </h1>
-          </div>
+        <div class="toc" data-anim="fade-up" data-delay="3">
+            <div class="toc-item on"><div class="toc-h"><b>I</b>현황 진단</div><p>매출 구성, 이익률 변동 요인, 제품군 수익성, 2026년 경과</p></div>
+            <div class="toc-item"><div class="toc-h"><b>II</b>전환 방안</div><p>개량신약 성장, 포트폴리오 재편, 구조 지표 목표, 투자 관문</p></div>
+            <div class="toc-item"><div class="toc-h"><b>III</b>투자와 재무</div><p>투자 배분, 차입 배율, 실행 일정, 재무 목표, 위험 관리</p></div>
         </div>
-
-        <div class="slide-foot">
-          <span class="label muted"></span>
+        <div class="chap-foot" data-anim="fade-in" data-delay="4">
+          <span class="fn">본 문서는 이사회 심의용이며 외부 공유를 금함</span>
+          <span class="docno">청운제약 전략기획실 · 문서 <b>SP-2612</b></span>
         </div>
       </section>
 
-      <!-- ═══════ SLIDE 4 · SPLIT light ═════════════════════════════════════ -->
-      <section class="slide light slide--split has-hd">
-        <!-- Chrome bar -->
-        <div class="slide-chrome">
-          <span
-            class="label"
-            style="color: var(--c-fg-light-2)"
-            data-anim="fade-in"
-            data-delay="0"
-            >현황 · 매출 구성</span
-          >
+      <section class="slide light slide--chart has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>I</b>현황 진단 · 매출 구성</span>
+          <div class="prog"><span class="on">I 진단</span><span>II 방안</span><span>III 재무</span></div>
+          <span class="chrome-doc">기밀 · 이사회 보고 · 2026.12</span>
         </div>
-
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">매출의 58%가 약가 인하 대상인 제네릭임</h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">제네릭 매출 노출도와 생산 기반(억 원, 2026년 전망)</p>
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">매출의 <em>58%</em>가 약가 인하 대상인 제네릭임</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">제품군별 매출 구성 추이(%, 막대 위는 매출 총액 억&nbsp;원, 2022~2026년)</p>
         </header>
         <div class="slide-body" data-hd="body">
-          <!-- Left: text content -->
-          <div class="split-text" data-anim="fade-up" data-delay="1">
-            <div class="kicker">약가 인하 노출</div>
-            <p class="lead" style="color: var(--c-fg-light-2)">
-              제네릭 매출 3,600억 원이 2027년 약가 재평가 대상임.
-            </p>
-            <!-- Bullet list -->
-            <ul class="bullet-list" style="font-size: var(--sz-body)">
-              <li>재평가로 제네릭 평균 약가가 4% 내려갈 전망임</li>
-              <li>인하분 144억 원은 올해 영업이익의 28%임</li>
-              <li>개량신약 매출은 1,490억 원으로 전체의 24%임</li>
-            </ul>
-          </div>
-
-          <!-- Right: image placeholder -->
-          <div
-            class="split-image"
-            data-anim="fade-in"
-            data-delay="3"
-            style="display: flex; flex-direction: column; gap: var(--gap-sm)"
-          >
-            <div
-              style="
-                flex: 1;
-                background: var(--c-bg-light-alt);
-                border: 1px solid var(--c-border-light);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                min-height: 28cqh;
-              "
-            >
-              <span
-                style="
-                  font-family: var(--f-mono);
-                  font-size: var(--sz-label);
-                  color: var(--c-fg-light-3);
-                  letter-spacing: 0.12em;
-                  text-transform: uppercase;
-                "
-                >오송 공장 생산 라인 사진</span
-              >
+          <!-- 100% 누적 세로 막대. 비중은 제품군 매출 ÷ 연간 매출. 눈금: y = 420 - 누적 비중(%) × 3.8 (100% = y 40, 0% = y 420), x = 70 + 연도 순번 × 160 -->
+          <div class="two" style="grid-template-columns: 53.75cqw 1fr" data-anim="fade-up" data-delay="2">
+            <div class="chart">
+              <div class="legend"><span><i style="background: var(--c-bg)"></i>제네릭</span><span><i style="background: var(--c-n4)"></i>기타(일반의약품, 수탁생산)</span><span><i style="background: var(--c-accent)"></i>개량신약</span></div>
+              <svg viewBox="0 0 860 470" style="width: 53.75cqw; height: 29.375cqw" role="img" aria-label="제품군별 매출 구성 추이"><line x1="60" x2="850" y1="420.0" y2="420.0" stroke="#cac4b4" stroke-width="1"/><text x="50" y="425.0" text-anchor="end" font-size="15" fill="#545c6a">0%</text><line x1="60" x2="850" y1="325.0" y2="325.0" stroke="#cac4b4" stroke-width="1"/><text x="50" y="330.0" text-anchor="end" font-size="15" fill="#545c6a">25%</text><line x1="60" x2="850" y1="230.0" y2="230.0" stroke="#cac4b4" stroke-width="1"/><text x="50" y="235.0" text-anchor="end" font-size="15" fill="#545c6a">50%</text><line x1="60" x2="850" y1="135.0" y2="135.0" stroke="#cac4b4" stroke-width="1"/><text x="50" y="140.0" text-anchor="end" font-size="15" fill="#545c6a">75%</text><line x1="60" x2="850" y1="40.0" y2="40.0" stroke="#cac4b4" stroke-width="1"/><text x="50" y="45.0" text-anchor="end" font-size="15" fill="#545c6a">100%</text><rect x="70" y="154.7" width="104" height="265.3" fill="#1c2644"/><text x="122" y="293.4" text-anchor="middle" font-size="17" font-weight="700" fill="#e2dcd0">70%</text><rect x="70" y="72.3" width="104" height="82.5" fill="#9aa5b8"/><text x="122" y="119.5" text-anchor="middle" font-size="17" font-weight="700" fill="#1a2030">22%</text><rect x="70" y="40.0" width="104" height="32.3" fill="#c8a870"/><text x="122" y="62.1" text-anchor="middle" font-size="17" font-weight="700" fill="#1a2030">8%</text><text x="122" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#1a2030">5,300</text><text x="122" y="452" text-anchor="middle" font-size="16" font-weight="600" fill="#1a2030">2022</text><rect x="230" y="160.8" width="104" height="259.2" fill="#1c2644"/><text x="282" y="296.4" text-anchor="middle" font-size="17" font-weight="700" fill="#e2dcd0">68%</text><rect x="230" y="86.1" width="104" height="74.6" fill="#9aa5b8"/><text x="282" y="129.5" text-anchor="middle" font-size="17" font-weight="700" fill="#1a2030">20%</text><rect x="230" y="40.0" width="104" height="46.1" fill="#c8a870"/><text x="282" y="69.1" text-anchor="middle" font-size="17" font-weight="700" fill="#1a2030">12%</text><text x="282" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#1a2030">5,600</text><text x="282" y="452" text-anchor="middle" font-size="16" font-weight="600" fill="#1a2030">2023</text><rect x="390" y="176.4" width="104" height="243.6" fill="#1c2644"/><text x="442" y="304.2" text-anchor="middle" font-size="17" font-weight="700" fill="#e2dcd0">64%</text><rect x="390" y="105.0" width="104" height="71.5" fill="#9aa5b8"/><text x="442" y="146.7" text-anchor="middle" font-size="17" font-weight="700" fill="#1a2030">19%</text><rect x="390" y="40.0" width="104" height="65.0" fill="#c8a870"/><text x="442" y="78.5" text-anchor="middle" font-size="17" font-weight="700" fill="#1a2030">17%</text><text x="442" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#1a2030">5,850</text><text x="442" y="452" text-anchor="middle" font-size="16" font-weight="600" fill="#1a2030">2024</text><rect x="550" y="188.9" width="104" height="231.1" fill="#1c2644"/><text x="602" y="310.4" text-anchor="middle" font-size="17" font-weight="700" fill="#e2dcd0">61%</text><rect x="550" y="121.0" width="104" height="67.8" fill="#9aa5b8"/><text x="602" y="160.9" text-anchor="middle" font-size="17" font-weight="700" fill="#1a2030">18%</text><rect x="550" y="40.0" width="104" height="81.0" fill="#c8a870"/><text x="602" y="86.5" text-anchor="middle" font-size="17" font-weight="700" fill="#1a2030">21%</text><text x="602" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#1a2030">6,050</text><text x="602" y="452" text-anchor="middle" font-size="16" font-weight="600" fill="#1a2030">2025</text><rect x="710" y="199.4" width="104" height="220.6" fill="#1c2644"/><text x="762" y="315.7" text-anchor="middle" font-size="17" font-weight="700" fill="#e2dcd0">58%</text><rect x="710" y="131.3" width="104" height="68.0" fill="#9aa5b8"/><text x="762" y="171.3" text-anchor="middle" font-size="17" font-weight="700" fill="#1a2030">18%</text><rect x="710" y="40.0" width="104" height="91.3" fill="#c8a870"/><text x="762" y="91.7" text-anchor="middle" font-size="17" font-weight="700" fill="#1a2030">24%</text><text x="762" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#1a2030">6,200</text><text x="762" y="452" text-anchor="middle" font-size="16" font-weight="800" fill="#1a2030">2026E</text></svg>
             </div>
-            <p class="img-caption" style="color: var(--c-fg-light-3)">
-              오송 공장 개량신약 전용 라인(2025년 준공)
-            </p>
+            <div class="side">
+              <div class="side-item"><span class="kicker">제네릭 매출 · 2026E</span><div class="side-val">3,600<small>억&nbsp;원</small></div><p class="side-txt">전액이 2027년 상반기 약가 재평가 대상임<span class="fr">①</span></p></div>
+              <div class="side-item"><span class="kicker">재평가 영향 · 2027</span><div class="side-val"><em>-144</em><small>억&nbsp;원</small></div><p class="side-txt">3,600억&nbsp;원 × 평균 인하율 4%. 2026년 영업이익 520억&nbsp;원의 28%임</p></div>
+              <div class="side-item"><span class="kicker">개량신약 비중</span><div class="side-val">8%에서 <em>24%</em></div><p class="side-txt">4년간 16%p 늘었으나 제네릭 의존을 덜기에는 아직 작음</p></div>
+            </div>
           </div>
         </div>
-
         <div class="slide-foot">
-          <span class="label" style="color: var(--c-fg-light-2)"></span>
+          <span class="fn"><i>① 약가 재평가 일정 고시, 2026.02</i><i>출처: 재무팀 제품군별 매출 집계, 2026.11(2026E는 12월 전망 포함)</i></span>
+          <span class="docno">청운제약 전략기획실 · 문서 <b>SP-2612</b></span>
         </div>
       </section>
 
-      <!-- ═══════ SLIDE 5 · STATS dark ═══════════════════════════════════════ -->
-      <section class="slide dark slide--stats has-hd">
-        <!-- Chrome bar -->
-        <div class="slide-chrome">
-          <span class="label muted" data-anim="fade-in" data-delay="0"
-            >현황 · 수익성</span
-          >
+      <section class="slide dark slide--chart has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>I</b>현황 진단 · 수익성</span>
+          <div class="prog"><span class="on">I 진단</span><span>II 방안</span><span>III 재무</span></div>
+          <span class="chrome-doc">기밀 · 이사회 보고 · 2026.12</span>
         </div>
-
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">영업이익률은 3년간 2.8%p 떨어져 8.4%가 됨</h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">수익성 지표 3개의 현재 값(%, 배, 억 원, 2026년 전망)</p>
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">영업이익률이 3년간 <em>2.8%p</em> 하락해 8.4%임</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">영업이익률 변동 요인(%p, 2023년 대비 2026년 전망)</p>
         </header>
         <div class="slide-body" data-hd="body">
-
-          <!-- 3-column stat grid -->
-          <div class="stats-grid" data-anim="fade-up" data-delay="2">
-            <div class="stat-card">
-              <div class="stat-value">8.4%</div>
-              <div class="stat-label">
-                영업이익률. 2023년 11.2%에서 2.8%p 하락함
-              </div>
-              <div class="stat-note">재무팀 손익 집계 · 2026.11</div>
+          <!-- 워터폴. 눈금: y = 420 - 이익률(%) × 30 (0% = y 420, 12% = y 60). 11.2 - 1.6 - 0.9 - 0.7 - 0.2 + 0.6 = 8.4 -->
+          <div class="two" style="grid-template-columns: 55cqw 1fr" data-anim="fade-up" data-delay="2">
+            <div class="chart">
+              <div class="legend"><span><i style="background: var(--c-n3)"></i>2023 이익률</span><span><i style="background: var(--c-fg)"></i>감소 요인</span><span><i style="background: var(--c-accent)"></i>개선 요인과 2026E</span></div>
+              <svg viewBox="0 0 880 470" style="width: 55cqw; height: 29.375cqw" role="img" aria-label="영업이익률 변동 요인 워터폴"><line x1="70" x2="870" y1="420" y2="420" stroke="#9aa5b8" stroke-width="1"/><text x="58" y="425" text-anchor="end" font-size="15" fill="#9aa5b8">0%</text><line x1="70" x2="870" y1="330" y2="330" stroke="#34446a" stroke-width="1"/><text x="58" y="335" text-anchor="end" font-size="15" fill="#9aa5b8">3%</text><line x1="70" x2="870" y1="240" y2="240" stroke="#34446a" stroke-width="1"/><text x="58" y="245" text-anchor="end" font-size="15" fill="#9aa5b8">6%</text><line x1="70" x2="870" y1="150" y2="150" stroke="#34446a" stroke-width="1"/><text x="58" y="155" text-anchor="end" font-size="15" fill="#9aa5b8">9%</text><line x1="70" x2="870" y1="60" y2="60" stroke="#34446a" stroke-width="1"/><text x="58" y="65" text-anchor="end" font-size="15" fill="#9aa5b8">12%</text><rect x="80" y="84.0" width="76" height="336.0" fill="#6577a0"/><text x="118" y="74.0" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">11.2%</text><line x1="156" x2="192" y1="84.0" y2="84.0" stroke="#9aa5b8" stroke-width="1" stroke-dasharray="3 3"/><text x="118" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#e2dcd0">2023</text><text x="118" y="465" text-anchor="middle" font-size="15" font-weight="600" fill="#e2dcd0">이익률</text><rect x="192" y="84.0" width="76" height="48.0" fill="#e2dcd0"/><text x="230" y="74.0" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">-1.6%p</text><line x1="268" x2="304" y1="132.0" y2="132.0" stroke="#9aa5b8" stroke-width="1" stroke-dasharray="3 3"/><text x="230" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#e2dcd0">약가 인하</text><rect x="304" y="132.0" width="76" height="27.0" fill="#e2dcd0"/><text x="342" y="122.0" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">-0.9%p</text><line x1="380" x2="416" y1="159.0" y2="159.0" stroke="#9aa5b8" stroke-width="1" stroke-dasharray="3 3"/><text x="342" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#e2dcd0">원료 단가 상승</text><rect x="416" y="159.0" width="76" height="21.0" fill="#e2dcd0"/><text x="454" y="149.0" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">-0.7%p</text><line x1="492" x2="528" y1="180.0" y2="180.0" stroke="#9aa5b8" stroke-width="1" stroke-dasharray="3 3"/><text x="454" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#e2dcd0">경쟁사 가격 인하</text><rect x="528" y="180.0" width="76" height="6.0" fill="#e2dcd0"/><text x="566" y="170.0" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">-0.2%p</text><line x1="604" x2="640" y1="186.0" y2="186.0" stroke="#9aa5b8" stroke-width="1" stroke-dasharray="3 3"/><text x="566" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#e2dcd0">판관비</text><text x="566" y="465" text-anchor="middle" font-size="15" font-weight="600" fill="#e2dcd0">증가</text><rect x="640" y="168.0" width="76" height="18.0" fill="#c8a870"/><text x="678" y="158.0" text-anchor="middle" font-size="17" font-weight="800" fill="#c8a870">+0.6%p</text><line x1="716" x2="752" y1="168.0" y2="168.0" stroke="#9aa5b8" stroke-width="1" stroke-dasharray="3 3"/><text x="678" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#e2dcd0">개량신약</text><text x="678" y="465" text-anchor="middle" font-size="15" font-weight="600" fill="#e2dcd0">믹스</text><rect x="752" y="168.0" width="76" height="252.0" fill="#c8a870"/><text x="790" y="158.0" text-anchor="middle" font-size="17" font-weight="800" fill="#c8a870">8.4%</text><text x="790" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#e2dcd0">2026E</text><text x="790" y="465" text-anchor="middle" font-size="15" font-weight="600" fill="#e2dcd0">이익률</text></svg>
             </div>
-            <div class="stat-card">
-              <div class="stat-value">1.9×</div>
-              <div class="stat-label">
-                개량신약 이익률(15.2%)이 제네릭(8.0%)의 1.9배임
-              </div>
-              <div class="stat-note">제품군별 손익 · 공통비 배부 후</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value">144억</div>
-              <div class="stat-label">
-                2027년 약가 재평가로 줄어들 영업이익
-              </div>
-              <div class="stat-note">제네릭 평균 약가 -4% 가정</div>
+            <!-- 요인표. 외부 합계 -1.6 - 0.9 - 0.7 = -3.2, 내부 합계 -0.2 + 0.6 = +0.4, 전체 -2.8 -->
+            <div>
+              <table class="tbl">
+                <thead><tr><th>요인</th><th>성격</th><th class="r">변동(%p)</th></tr></thead>
+                <tbody>
+                  <tr><td>약가 인하<span class="fr">①</span></td><td>외부</td><td class="r" style="font-weight: 800">-1.6</td></tr>
+                  <tr><td>원료 단가 상승<span class="fr">②</span></td><td>외부</td><td class="r">-0.9</td></tr>
+                  <tr><td>경쟁사 가격 인하</td><td>외부</td><td class="r">-0.7</td></tr>
+                  <tr class="grp"><td>외부 요인 소계</td><td></td><td class="r">-3.2</td></tr>
+                  <tr><td>판관비 증가</td><td>내부</td><td class="r">-0.2</td></tr>
+                  <tr><td>개량신약 믹스</td><td>내부</td><td class="r" style="color: var(--c-accent); font-weight: 800">+0.6</td></tr>
+                  <tr class="grp"><td>내부 요인 소계</td><td></td><td class="r">+0.4</td></tr>
+                  <tr class="tot"><td>합계</td><td></td><td class="r">-2.8</td></tr>
+                </tbody>
+              </table>
+              <p class="side-txt" style="margin-top: 2cqh">약가 인하가 하락폭의 57%임. 개량신약 믹스가 유일한 개선 요인이라 전환 방안의 출발점으로 삼음</p>
             </div>
           </div>
         </div>
-
         <div class="slide-foot">
-          <span class="label muted"></span>
+          <span class="fn"><i>① 약가 재평가 일정 고시, 2026.02</i><i>② 2023~2026년 원료 단가 누적 상승분. 2026년 8월 인상분은 -0.4%p</i><i>출처: 재무팀 손익 집계, 2026.11</i></span>
+          <span class="docno">청운제약 전략기획실 · 문서 <b>SP-2612</b></span>
         </div>
       </section>
 
-      <!-- ═══════ SLIDE 6 · QUOTE dark ═══════════════════════════════════════ -->
+      <section class="slide light slide--table has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>I</b>현황 진단 · 제품군 수익성</span>
+          <div class="prog"><span class="on">I 진단</span><span>II 방안</span><span>III 재무</span></div>
+          <span class="chrome-doc">기밀 · 이사회 보고 · 2026.12</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">개량신약 이익률은 제네릭의 <em>1.9배</em>임</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">제품군별 매출, 성장률, 영업이익률(억&nbsp;원, %, 2026년 전망)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
+          <!-- 비교표. 막대 폭(cqw) = 영업이익률(%) × 0.9. 개량신약 15.2% ÷ 제네릭 8.0% = 1.9배. 영업이익 합계 226 + 288 + 6 = 520. 재평가 뒤 제네릭 이익률 (288 - 144) ÷ (3,600 - 144) = 4.2% -->
+          <table class="tbl" data-anim="fade-up" data-delay="2">
+            <thead><tr><th style="width: 24%">제품군</th><th class="r">매출</th><th class="r">비중</th><th class="r">전년 대비</th><th style="width: 22%">영업이익률<span class="fr">①</span></th><th class="r">영업이익</th><th>방향</th></tr></thead>
+            <tbody><tr class="grp"><td>개량신약</td><td class="r">1,490</td><td class="r">24.0%</td><td class="r">+15.5%</td><td><div class="inbar"><i class="hi" style="width: 13.68cqw"></i><span>15.2%</span></div></td><td class="r">226</td><td><span class="tag hi">육성</span></td></tr><tr><td class="sub">당뇨 개량신약(CW-201 외)</td><td class="r">820</td><td class="r">13.2%</td><td class="r">+20.6%</td><td><div class="inbar"><i class="hi" style="width: 14.40cqw"></i><span>16.0%</span></div></td><td class="r">131</td><td><span class="tag hi">육성</span></td></tr><tr><td class="sub">고혈압 개량신약</td><td class="r">670</td><td class="r">10.8%</td><td class="r">+9.8%</td><td><div class="inbar"><i class="hi" style="width: 12.78cqw"></i><span>14.2%</span></div></td><td class="r">95</td><td><span class="tag hi">육성</span></td></tr><tr class="grp"><td>제네릭</td><td class="r">3,600</td><td class="r">58.1%</td><td class="r">-2.2%</td><td><div class="inbar"><i style="width: 7.20cqw"></i><span>8.0%</span></div></td><td class="r">288</td><td><span class="tag lo">재편</span></td></tr><tr><td class="sub">만성질환 제네릭</td><td class="r">2,050</td><td class="r">33.1%</td><td class="r">+1.0%</td><td><div class="inbar"><i style="width: 9.45cqw"></i><span>10.5%</span></div></td><td class="r">215</td><td><span class="tag lo">수익 방어</span></td></tr><tr><td class="sub">일반 제네릭</td><td class="r">1,140</td><td class="r">18.4%</td><td class="r">-3.4%</td><td><div class="inbar"><i style="width: 5.40cqw"></i><span>6.0%</span></div></td><td class="r">68</td><td><span class="tag lo">효율화</span></td></tr><tr><td class="sub">저마진 제네릭 42개 품목</td><td class="r">410</td><td class="r">6.6%</td><td class="r">-12.8%</td><td><div class="inbar"><i style="width: 1.08cqw"></i><span>1.2%</span></div></td><td class="r">5</td><td><span class="tag lo">정리</span></td></tr><tr class="grp"><td>기타(일반의약품, 수탁생산)</td><td class="r">1,110</td><td class="r">17.9%</td><td class="r">+2.8%</td><td><div class="inbar"><i style="width: 0.45cqw"></i><span>0.5%</span></div></td><td class="r">6</td><td><span class="tag lo">효율화</span></td></tr><tr class="tot"><td>전사</td><td class="r">6,200</td><td class="r">100.0%</td><td class="r">+2.5%</td><td><div class="inbar"><i style="width: 7.56cqw"></i><span>8.4%</span></div></td><td class="r">520</td><td></td></tr></tbody>
+          </table>
+          <div class="kpi-strip" style="grid-template-columns: repeat(3, 1fr)" data-anim="fade-up" data-delay="3">
+            <div><b><em>43</em>%</b><span>개량신약이 낸 영업이익 비중(226억&nbsp;원 ÷ 520억&nbsp;원)</span></div>
+            <div><b>1<em>%</em></b><span>저마진 42개 품목의 이익 기여. 매출 비중은 6.6%</span></div>
+            <div><b><em>-3.8</em>%p</b><span>재평가 뒤 제네릭 이익률, 8.0%에서 4.2%로</span></div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span class="fn"><i>① 공통비 배부 후 제품군별 손익</i><i>출처: 재무팀 제품군별 손익, 2026.11(2026E는 12월 전망 포함)</i></span>
+          <span class="docno">청운제약 전략기획실 · 문서 <b>SP-2612</b></span>
+        </div>
+      </section>
+
+      <section class="slide dark slide--timeline has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>I</b>현황 진단 · 2026년 경과</span>
+          <div class="prog"><span class="on">I 진단</span><span>II 방안</span><span>III 재무</span></div>
+          <span class="chrome-doc">기밀 · 이사회 보고 · 2026.12</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">올해 사건 5건 중 <em>3건</em>이 이익 감소 요인임</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">2026년 주요 사건과 손익 영향(월별, 2026년 11월 기준)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
+          <!-- 가로 타임라인. 표지 위치 left = (월 - 1 + (일 - 1) ÷ 월 일수) ÷ 12 × 100%. 번호는 아래 사건 카드와 짝. 흰 표지는 이익 감소, 금색은 이익 증가 -->
+          <div style="display: flex; flex-direction: column; height: 100%" data-anim="fade-up" data-delay="2">
+            <div class="tl2-axis"><div class="tl2-months"><span>1월</span><span>2월</span><span>3월</span><span>4월</span><span>5월</span><span>6월</span><span>7월</span><span>8월</span><span>9월</span><span>10월</span><span>11월</span><span>12월</span></div><i class="neg" style="left: 12.20%">1</i><i class="pos" style="left: 25.00%">2</i><i class="neg" style="left: 46.94%">3</i><i class="neg" style="left: 59.41%">4</i><i class="pos" style="left: 74.72%">5</i></div>
+            <div class="tl2-cards"><div class="tl2-card neg"><div class="d"><b>1</b>02.14</div><h4>약가 재평가 일정 고시</h4><p class="eff">이익 감소 · 평균 약가 -4%&nbsp;전망</p><p>제네릭 3,600억&nbsp;원 전체가 대상. 2027년 상반기 적용</p><div class="amt"><b>-144</b>억&nbsp;원<span><b>2027년</b> 이익 영향</span></div></div><div class="tl2-card pos"><div class="d"><b>2</b>04.01</div><h4>개량신약 CW-201 출시</h4><p class="eff">이익 증가 · 첫 분기 매출 62억&nbsp;원</p><p>사업계획 45억&nbsp;원을 38% 넘음</p><div class="amt"><b>+22</b>억&nbsp;원<span><b>첫 분기</b> 이익 기여</span></div></div><div class="tl2-card neg"><div class="d"><b>3</b>06.20</div><h4>경쟁사 고혈압 제네릭 가격 인하</h4><p class="eff">이익 감소 · 점유율 -1.2%p</p><p>제네릭 매출 40억&nbsp;원 감소. 올해 감소분 80억&nbsp;원의 절반</p><div class="amt"><b>-12</b>억&nbsp;원<span><b>올해</b> 이익 영향</span></div></div><div class="tl2-card neg"><div class="d"><b>4</b>08.05</div><h4>원료의약품 수입 단가 11% 상승</h4><p class="eff">이익 감소 · 원가율 +0.9%p(연간)</p><p>올해는 8월 이후 5개월분 23억&nbsp;원만 반영. 나머지는 2027년부터</p><div class="amt"><b>-56</b>억&nbsp;원<span><b>연간</b> 이익 영향</span></div></div><div class="tl2-card pos"><div class="d"><b>5</b>09.30</div><h4>베트남 공동 판매 계약</h4><p class="eff">이익 증가 · 2028년 출시 예정</p><p>동남아 3개국 진출의 첫 계약. 2029년 매출 목표 320억&nbsp;원</p><div class="amt"><b>+64</b>억&nbsp;원<span><b>2029년</b> 이익 목표</span></div></div></div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span class="fn"><i>출처: 재무팀 손익 집계, 약가 고시, 처방 데이터 패널, 2026.11</i></span>
+          <span class="docno">청운제약 전략기획실 · 문서 <b>SP-2612</b></span>
+        </div>
+      </section>
+
+      <!-- 8 · 인용(dark). 진단 결론을 덱 자신의 문서 문장으로 인용하고, 아래에 근거 수치 4개를 단다 -->
       <section class="slide dark slide--quote" data-hd-skip>
-        <!-- Opening quote mark in accent gold -->
-        <div class="quote-mark" data-anim="fade-in" data-delay="0">"</div>
-
-        <!-- Quote body: large serif -->
-        <p class="quote-text" data-anim="fade-up" data-delay="1">
-          약가 인하는 해마다 반복됨. 제네릭 비중을 낮추지 않고는 이익률을 지킬 수 없음.
-        </p>
-
-        <!-- Attribution -->
-        <div class="quote-attr" data-anim="fade-up" data-delay="3">
-          <span class="label accent">전략기획실 진단 보고서</span>
-          <span class="label muted">2026.11 · 경영위원회 보고</span>
+        <div class="chap-top" data-anim="fade-in" data-delay="0">
+          <span class="label muted">제1장 · 현황 진단 결론</span>
+          <span class="label muted">기밀 · 이사회 보고 · 2026.12</span>
+        </div>
+        <div class="dbl" data-anim="reveal-right" data-delay="0"></div>
+        <div class="quote-wrap">
+          <p class="quote-text" data-anim="fade-up" data-delay="2">약가 인하는 해마다 옴. 제네릭에 기대는 구조로는 이익률을 <em>2023년 수준</em>으로 되돌릴 수 없음.</p>
+          <div class="quote-attr" data-anim="fade-up" data-delay="3"><b>제1장 현황 진단의 결론</b></div>
+        </div>
+        <div class="evid" data-anim="fade-up" data-delay="4">
+          <div><b><em>58</em>%</b><span>제네릭 매출 비중, 2026년 전망</span></div>
+          <div><b><em>-2.8</em>%p</b><span>영업이익률 하락폭, 2023~2026년</span></div>
+          <div><b><em>-144</em>억&nbsp;원</b><span>2027년 약가 재평가 영향</span></div>
+          <div><b><em>6.2</em>%</b><span>2027년 이익률, 대응이 없을 때 추정</span></div>
+        </div>
+        <div class="chap-foot" data-anim="fade-in" data-delay="4">
+          <span class="fn"><i>출처: 재무팀 손익 집계, 제품군별 매출, 약가 재평가 일정 고시, 2026.11</i></span>
+          <span class="docno">청운제약 전략기획실 · 문서 <b>SP-2612</b></span>
         </div>
       </section>
 
-      <!-- ═══════ SLIDE 7 · LIST light ═══════════════════════════════════════ -->
-      <section class="slide light slide--list has-hd">
-        <!-- Chrome bar -->
-        <div class="slide-chrome">
-          <span
-            class="label"
-            style="color: var(--c-fg-light-2)"
-            data-anim="fade-in"
-            data-delay="0"
-            >전환 원칙</span
-          >
+      <!-- 9 · 장 구분 II(dark) -->
+      <section class="slide dark slide--chapter" data-hd-skip>
+        <div class="chap-top" data-anim="fade-in" data-delay="0">
+          <span class="label muted">제2장 · 전환 방안</span>
+          <span class="label muted">기밀 · 이사회 보고 · 2026.12</span>
         </div>
+        <div class="chap-main">
+          <div class="chap-no num" data-anim="fade-in" data-delay="1">02</div>
+          <div class="dbl" style="width: 12cqw; margin-bottom: 3cqh" data-anim="reveal-right" data-delay="2"></div>
+          <h1 class="h1" data-anim="fade-up" data-delay="2">이익의 중심을<br /><em>개량신약</em>으로 전환함</h1>
+          <p class="lead" data-anim="fade-up" data-delay="3">성장하는 개량신약에 자원을 모으고 저마진 제네릭을 정리해 매출 구조를 바꾸는 방안을 제시함.</p>
+        </div>
+        <div class="toc" data-anim="fade-up" data-delay="3">
+            <div class="toc-item"><div class="toc-h"><b>I</b>현황 진단</div><p>매출 구성, 이익률 변동 요인, 제품군 수익성, 2026년 경과</p></div>
+            <div class="toc-item on"><div class="toc-h"><b>II</b>전환 방안</div><p>개량신약 성장, 포트폴리오 재편, 구조 지표 목표, 투자 관문</p></div>
+            <div class="toc-item"><div class="toc-h"><b>III</b>투자와 재무</div><p>투자 배분, 차입 배율, 실행 일정, 재무 목표, 위험 관리</p></div>
+        </div>
+        <div class="chap-foot" data-anim="fade-in" data-delay="4">
+          <span class="fn">본 문서는 이사회 심의용이며 외부 공유를 금함</span>
+          <span class="docno">청운제약 전략기획실 · 문서 <b>SP-2612</b></span>
+        </div>
+      </section>
 
+      <section class="slide dark slide--chart has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>II</b>전환 방안 · 성장 근거</span>
+          <div class="prog"><span>I 진단</span><span class="on">II 방안</span><span>III 재무</span></div>
+          <span class="chrome-doc">기밀 · 이사회 보고 · 2026.12</span>
+        </div>
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1"><em>개량신약</em> 중심 전환은 다섯 원칙으로 운영함</h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">포트폴리오 전환의 운영 원칙 5개(2027~2029년)</p>
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">개량신약 매출은 4년간 <em>3.3배</em> 성장함</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">개량신약 매출 추이와 2029년 목표의 구성(억&nbsp;원, 2022~2029년)</p>
         </header>
         <div class="slide-body" data-hd="body">
-          <!-- Left column: intro -->
-          <div class="list-head" data-anim="fade-up" data-delay="1">
-            <div class="kicker">투자 판단 기준</div>
-            <p class="body" style="color: var(--c-fg-light-2)">
-              신규 투자와 품목 정리는 아래 순서로 판단함.
-            </p>
+          <!-- 세로 막대. 눈금: y = 420 - 매출(억 원) × 0.09 (4,000 = y 60). 1,490 ÷ 450 = 3.3배. 전년 대비 +51, +47, +29, +16%. 필요 성장 (3,600 ÷ 1,490)^(1/3) - 1 = 34%. 기존 품목 1,490 × 1.156^3 = 2,300. 2029 목표 = 기존 2,300 + CW-305 800 + 제형 추가 3건 500 = 3,600(y 213, 141, 96) -->
+          <div class="two" style="grid-template-columns: 55cqw 1fr" data-anim="fade-up" data-delay="2">
+            <div class="chart">
+              <div class="legend"><span><i style="background: var(--c-n3)"></i>실적, 기존 품목</span><span><i style="background: var(--c-n4)"></i>2026년 전망</span><span><i style="background: var(--c-accent)"></i>CW-305</span><span><i style="border: 2px dashed var(--c-fg)"></i>제형 추가 3건</span></div>
+              <svg viewBox="0 0 880 470" style="width: 55cqw; height: 29.375cqw" role="img" aria-label="개량신약 매출 추이와 2029년 목표 구성"><line x1="70" x2="870" y1="420" y2="420" stroke="#9aa5b8" stroke-width="1"/><text x="58" y="425" text-anchor="end" font-size="15" fill="#9aa5b8">0</text><line x1="70" x2="870" y1="330" y2="330" stroke="#34446a" stroke-width="1"/><text x="58" y="335" text-anchor="end" font-size="15" fill="#9aa5b8">1,000</text><line x1="70" x2="870" y1="240" y2="240" stroke="#34446a" stroke-width="1"/><text x="58" y="245" text-anchor="end" font-size="15" fill="#9aa5b8">2,000</text><line x1="70" x2="870" y1="150" y2="150" stroke="#34446a" stroke-width="1"/><text x="58" y="155" text-anchor="end" font-size="15" fill="#9aa5b8">3,000</text><line x1="70" x2="870" y1="60" y2="60" stroke="#34446a" stroke-width="1"/><text x="58" y="65" text-anchor="end" font-size="15" fill="#9aa5b8">4,000</text><rect x="80" y="379.5" width="80" height="40.5" fill="#6577a0"/><text x="120" y="369.5" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">450</text><text x="120" y="448" text-anchor="middle" font-size="16" font-weight="600" fill="#e2dcd0">2022</text><rect x="198" y="358.8" width="80" height="61.2" fill="#6577a0"/><text x="238" y="348.8" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">680</text><text x="238" y="448" text-anchor="middle" font-size="16" font-weight="600" fill="#e2dcd0">2023</text><text x="179" y="315" text-anchor="middle" font-size="15" font-weight="700" fill="#9aa5b8">+51%</text><rect x="316" y="330.0" width="80" height="90.0" fill="#6577a0"/><text x="356" y="320.0" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">1,000</text><text x="356" y="448" text-anchor="middle" font-size="16" font-weight="600" fill="#e2dcd0">2024</text><text x="297" y="286" text-anchor="middle" font-size="15" font-weight="700" fill="#9aa5b8">+47%</text><rect x="434" y="303.9" width="80" height="116.1" fill="#6577a0"/><text x="474" y="293.9" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">1,290</text><text x="474" y="448" text-anchor="middle" font-size="16" font-weight="600" fill="#e2dcd0">2025</text><text x="415" y="260" text-anchor="middle" font-size="15" font-weight="700" fill="#9aa5b8">+29%</text><rect x="552" y="285.9" width="80" height="134.1" fill="#9aa5b8"/><text x="592" y="275.9" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">1,490</text><text x="592" y="448" text-anchor="middle" font-size="16" font-weight="600" fill="#e2dcd0">2026E</text><text x="533" y="242" text-anchor="middle" font-size="15" font-weight="700" fill="#9aa5b8">+16%</text><line x1="676" x2="676" y1="60" y2="420" stroke="#9aa5b8" stroke-width="1" stroke-dasharray="4 4"/><rect x="726" y="213" width="80" height="207" fill="#6577a0"/><rect x="726" y="141" width="80" height="72" fill="#c8a870"/><rect x="727" y="97" width="78" height="44" fill="none" stroke="#e2dcd0" stroke-width="2" stroke-dasharray="6 4"/><text x="766" y="322" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">2,300</text><text x="766" y="183" text-anchor="middle" font-size="17" font-weight="800" fill="#1a2030">800</text><text x="766" y="125" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">500</text><text x="766" y="84" text-anchor="middle" font-size="17" font-weight="800" fill="#c8a870">3,600</text><text x="766" y="448" text-anchor="middle" font-size="16" font-weight="800" fill="#c8a870">2029 목표</text></svg>
+            </div>
+            <div class="side">
+              <div class="side-item"><span class="kicker">2026~2029 연평균 필요 성장률</span><div class="side-val"><em>+34%</em></div><p class="side-txt">성장률은 연 51%에서 16%로 둔화함. 기존 품목이 연 16%를 이어 가도 2,300억&nbsp;원에 그침</p></div>
+              <div class="side-item"><span class="kicker">신규 품목이 채울 몫</span><div class="side-val">1,300<small>억&nbsp;원</small></div><p class="side-txt">CW-305 800억&nbsp;원(2028년 2분기 출시, 기존 품목과 성분 안 겹침)<span class="fr">①</span>과 기존 개량신약의 제형 추가와 적응증 확대 3건 500억&nbsp;원(2027~2028년 출시)<span class="fr">②</span></p></div>
+              <div class="side-item"><span class="kicker">신제품 검증</span><div class="side-val">62<small>억&nbsp;원</small></div><p class="side-txt">CW-201 출시 첫 분기 매출. 사업계획 45억&nbsp;원을 38% 넘음</p></div>
+            </div>
           </div>
-
-          <!-- Right column: bullets -->
-          <ul class="bullet-list" data-anim="fade-up" data-delay="2">
-            <li>
-              R&D 예산의 70%를 당뇨·고혈압 개량신약에 배정함
-            </li>
-            <li>
-              이익률 3% 미만 제네릭 42개 품목은 2028년까지 정리함
-            </li>
-            <li>
-              신규 품목은 출시 3년 안에 이익률 12%를 넘어야 함
-            </li>
-            <li>동남아 3개국은 현지 파트너와 공동 판매로 진출함</li>
-            <li>품목별 손익은 분기마다 이사회에 보고함</li>
-          </ul>
         </div>
-
         <div class="slide-foot">
-          <span class="label" style="color: var(--c-fg-light-2)"></span>
+          <span class="fn"><i>① 고혈압 복합제 시장 8,000억&nbsp;원 × 점유율 1년 차 4%, 2년 차 10%(출시 사례 평균)</i><i>② 생동성 시험만 필요, 기존 연구비로 집행</i><i>출처: 전략기획실 중기 계획안, 2026.11</i></span>
+          <span class="docno">청운제약 전략기획실 · 문서 <b>SP-2612</b></span>
         </div>
       </section>
 
-      <!-- ═══════ SLIDE 8 · COMPARE dark ════════════════════════════════════ -->
+      <section class="slide light slide--matrix has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>II</b>전환 방안 · 포트폴리오 재편</span>
+          <div class="prog"><span>I 진단</span><span class="on">II 방안</span><span>III 재무</span></div>
+          <span class="chrome-doc">기밀 · 이사회 보고 · 2026.12</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">저마진 품목 <em>42개</em>를 정리하고 개량신약을 육성함</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">제품군 6개의 성장률과 영업이익률(%, 원 크기는 매출 억&nbsp;원, 2026년 전망)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
+          <!-- 버블 매트릭스. 눈금: x = 90 + (성장률 + 15) × 19, y = 440 - 이익률 × 20, 반지름 = √매출 × 0.62. 세로선 성장 기준 +5%, 가로 점선 전사 평균 8.4%, 금색 점선 정리 기준 이익률 3% -->
+          <div class="two" style="grid-template-columns: 55cqw 1fr" data-anim="fade-up" data-delay="2">
+            <div class="chart"><svg viewBox="0 0 880 490" style="width: 55cqw; height: 30.625cqw" role="img" aria-label="제품군 성장률과 이익률 매트릭스"><rect x="470" y="40" width="380" height="232" fill="#e6e0d4"/><line x1="90" x2="90" y1="40" y2="440" stroke="#cac4b4" stroke-width="1"/><text x="90" y="464" text-anchor="middle" font-size="15" fill="#545c6a">-15%</text><line x1="185" x2="185" y1="40" y2="440" stroke="#cac4b4" stroke-width="1"/><text x="185" y="464" text-anchor="middle" font-size="15" fill="#545c6a">-10%</text><line x1="280" x2="280" y1="40" y2="440" stroke="#cac4b4" stroke-width="1"/><text x="280" y="464" text-anchor="middle" font-size="15" fill="#545c6a">-5%</text><line x1="375" x2="375" y1="40" y2="440" stroke="#cac4b4" stroke-width="1"/><text x="375" y="464" text-anchor="middle" font-size="15" fill="#545c6a">0%</text><line x1="470" x2="470" y1="40" y2="440" stroke="#cac4b4" stroke-width="1"/><text x="470" y="464" text-anchor="middle" font-size="15" fill="#545c6a">+5%</text><line x1="565" x2="565" y1="40" y2="440" stroke="#cac4b4" stroke-width="1"/><text x="565" y="464" text-anchor="middle" font-size="15" fill="#545c6a">+10%</text><line x1="660" x2="660" y1="40" y2="440" stroke="#cac4b4" stroke-width="1"/><text x="660" y="464" text-anchor="middle" font-size="15" fill="#545c6a">+15%</text><line x1="755" x2="755" y1="40" y2="440" stroke="#cac4b4" stroke-width="1"/><text x="755" y="464" text-anchor="middle" font-size="15" fill="#545c6a">+20%</text><line x1="850" x2="850" y1="40" y2="440" stroke="#cac4b4" stroke-width="1"/><text x="850" y="464" text-anchor="middle" font-size="15" fill="#545c6a">+25%</text><line x1="90" x2="850" y1="440" y2="440" stroke="#cac4b4" stroke-width="1"/><text x="80" y="445" text-anchor="end" font-size="15" fill="#545c6a">0%</text><line x1="90" x2="850" y1="340" y2="340" stroke="#cac4b4" stroke-width="1"/><text x="80" y="345" text-anchor="end" font-size="15" fill="#545c6a">5%</text><line x1="90" x2="850" y1="240" y2="240" stroke="#cac4b4" stroke-width="1"/><text x="80" y="245" text-anchor="end" font-size="15" fill="#545c6a">10%</text><line x1="90" x2="850" y1="140" y2="140" stroke="#cac4b4" stroke-width="1"/><text x="80" y="145" text-anchor="end" font-size="15" fill="#545c6a">15%</text><line x1="90" x2="850" y1="40" y2="40" stroke="#cac4b4" stroke-width="1"/><text x="80" y="45" text-anchor="end" font-size="15" fill="#545c6a">20%</text><line x1="470" x2="470" y1="40" y2="440" stroke="#1a2030" stroke-width="1.5"/><text x="478" y="65" font-size="15" font-weight="700" fill="#1a2030">성장 기준 +5%</text><line x1="90" x2="470" y1="380" y2="380" stroke="#7d5f26" stroke-width="1.5" stroke-dasharray="3 3"/><text x="462" y="372" text-anchor="end" font-size="15" font-weight="700" fill="#7d5f26">제네릭 정리 기준 3%</text><line x1="90" x2="850" y1="272" y2="272" stroke="#1a2030" stroke-width="1.5" stroke-dasharray="6 4"/><text x="846" y="264" text-anchor="end" font-size="15" font-weight="700" fill="#1a2030">전사 평균 8.4%</text><text x="842" y="64" text-anchor="end" font-size="17" font-weight="800" fill="#7d5f26">육성</text><text x="100" y="64" font-size="17" font-weight="800" fill="#545c6a">수익 방어</text><text x="842" y="298" text-anchor="end" font-size="17" font-weight="800" fill="#545c6a">선별 투자</text><text x="100" y="298" font-size="17" font-weight="800" fill="#545c6a">효율화와 정리</text><circle cx="766.4" cy="120.0" r="17.8" fill="#c8a870" fill-opacity="0.95" stroke="#f0ece3" stroke-width="2"/><text x="740.6" y="125.0" text-anchor="end" font-size="16" font-weight="700" fill="#1a2030">당뇨 개량신약 820</text><circle cx="561.2" cy="156.0" r="16.0" fill="#c8a870" fill-opacity="0.95" stroke="#f0ece3" stroke-width="2"/><text x="561.2" y="192.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1a2030">고혈압 개량신약 670</text><circle cx="394.0" cy="230.0" r="28.1" fill="#1c2644" fill-opacity="0.85" stroke="#f0ece3" stroke-width="2"/><text x="430.1" y="235.0" text-anchor="start" font-size="16" font-weight="700" fill="#1a2030">만성질환 제네릭 2,050</text><circle cx="310.4" cy="320.0" r="20.9" fill="#1c2644" fill-opacity="0.85" stroke="#f0ece3" stroke-width="2"/><text x="281.5" y="325.0" text-anchor="end" font-size="16" font-weight="700" fill="#1a2030">일반 제네릭 1,140</text><circle cx="131.8" cy="416.0" r="12.6" fill="#1c2644" fill-opacity="0.85" stroke="#f0ece3" stroke-width="2"/><text x="152.4" y="412.0" text-anchor="start" font-size="16" font-weight="700" fill="#1a2030">저마진 42개 품목 410</text><circle cx="428.2" cy="430.0" r="20.7" fill="#1c2644" fill-opacity="0.85" stroke="#f0ece3" stroke-width="2"/><text x="399.5" y="435.0" text-anchor="end" font-size="16" font-weight="700" fill="#1a2030">기타 1,110</text><text x="470" y="486" text-anchor="middle" font-size="15" font-weight="600" fill="#545c6a">매출 성장률(전년 대비)</text></svg></div>
+            <div class="side">
+              <div class="side-item"><span class="kicker">육성 · 1,490억&nbsp;원</span><p class="side-txt" style="color: var(--c-fg-light)">당뇨와 고혈압 개량신약. R&amp;D 1,170억&nbsp;원의 70%(820억&nbsp;원)를 배정하고 신규 품목은 출시 3년 안에 이익률 12%를 넘김</p></div>
+              <div class="side-item"><span class="kicker">수익 방어 · 2,050억&nbsp;원</span><p class="side-txt" style="color: var(--c-fg-light)">만성질환 제네릭. 처방 기반을 유지하며 개량신약 영업에 활용함</p></div>
+              <div class="side-item"><span class="kicker">효율화 · 2,250억&nbsp;원</span><p class="side-txt" style="color: var(--c-fg-light)">일반 제네릭과 기타. 기타는 이익률이 0.5%지만 제네릭이 아니어서, 정리하지 않고 수탁 단가 재협상과 자동화로 원가를 낮춤<span class="fr">①</span></p></div>
+              <div class="side-item"><span class="kicker">정리 · 410억&nbsp;원</span><p class="side-txt" style="color: var(--c-fg-light)">이익률 3% 미만 제네릭 42개 품목. 2028년까지 판매를 중단해 186개를 144개로 줄임</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span class="fn"><i>① 정리 기준은 제네릭 품목에만 적용</i><i>출처: 재무팀 제품군별 손익, 처방 데이터 패널, 2026.11</i></span>
+          <span class="docno">청운제약 전략기획실 · 문서 <b>SP-2612</b></span>
+        </div>
+      </section>
+
       <section class="slide dark slide--compare has-hd">
-        <!-- Chrome bar -->
-        <div class="slide-chrome">
-          <span class="label muted" data-anim="fade-in" data-delay="0"
-            >2026 현재 · 2029 목표</span
-          >
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>II</b>전환 방안 · 구조 목표</span>
+          <div class="prog"><span>I 진단</span><span class="on">II 방안</span><span>III 재무</span></div>
+          <span class="chrome-doc">기밀 · 이사회 보고 · 2026.12</span>
         </div>
-
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">제네릭 물량 경쟁에서 <em>개량신약</em> 중심으로 옮겨야 함</h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">현재 방식과 제안 방식의 매출 구조, 한계, 기대 효과(2026년 대비 2029년)</p>
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">2029년 개량신약 비중을 <em>45%</em>까지 높임</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">매출 구조 지표 6개의 2026년 전망과 2029년 목표(%, 개)</p>
         </header>
         <div class="slide-body" data-hd="body">
-          <!-- Left panel: Before -->
-          <div class="compare-panel left" data-anim="fade-up" data-delay="1">
-            <div class="compare-label">현재 · 2026</div>
-            <h3 class="h3">
-              제네릭 물량으로 매출을 지킴
-            </h3>
-            <p class="lead" style="color: var(--c-fg-2)">
-              품목 수를 늘려 매출은 지켰으나 약가 인하로 이익이 줄고 있음.
-            </p>
-            <ul class="bullet-list" style="font-size: var(--sz-body)">
-              <li>제네릭 비중 58%, 판매 품목 186개</li>
-              <li>약가 재평가 때마다 이익 100억 원 이상 감소</li>
-              <li>영업 인력의 60%가 저마진 품목 담당</li>
-            </ul>
-          </div>
-
-          <!-- Right panel: After -->
-          <div class="compare-panel right" data-anim="fade-up" data-delay="2">
-            <div class="compare-label after">제안 · 2029</div>
-            <h3 class="h3">
-              개량신약으로 <em>이익률</em>을 올림
-            </h3>
-            <p class="lead" style="color: var(--c-fg-2)">
-              R&D와 생산 투자를 개량신약에 모아 이익률 12%를 달성함.
-            </p>
-            <ul class="bullet-list" style="font-size: var(--sz-body)">
-              <li>개량신약 비중 24%에서 45%로 확대</li>
-              <li>제네릭 품목 186개에서 144개로 축소</li>
-              <li>영업이익 520억 원에서 960억 원으로 증가</li>
-            </ul>
+          <!-- 덤벨 비교. 비중 지표 5개는 공통 눈금: 위치(%) = 값 ÷ 80 × 92. 품목 수는 점선 아래 별도 눈금: 위치(%) = 개수 ÷ 200 × 92 -->
+          <div class="db" data-anim="fade-up" data-delay="2">
+            <div class="db-head"><span>지표</span><div class="lg"><span><i style="background: var(--c-n4)"></i>2026년 전망</span><span><i style="background: var(--c-accent)"></i>2029년 목표</span></div><span style="text-align: right">변화</span></div>
+            <div class="db-axis"><span></span><div><span style="left: 0.0%">0%</span><span style="left: 23.0%">20%</span><span style="left: 46.0%">40%</span><span style="left: 69.0%">60%</span><span style="left: 92.0%">80%</span></div><span></span></div>
+              <div class="db-row"><h4>개량신약 매출 비중<small>전체 매출 대비</small></h4><div class="db-track"><i class="db-tick" style="left: 23.0%"></i><i class="db-tick" style="left: 46.0%"></i><i class="db-tick" style="left: 69.0%"></i><i class="db-tick" style="left: 92.0%"></i><div class="db-line" style="left: 27.6%; width: 24.2%"></div><div class="db-dot a" style="left: 27.6%"></div><div class="db-dot b" style="left: 51.8%"></div><span class="db-val a" style="left: 27.6%">24%</span><span class="db-val b" style="left: 51.8%">45%</span></div><div class="db-chg">+21%p<small>1,490억&nbsp;원에서 3,600억&nbsp;원</small></div></div>
+              <div class="db-row"><h4>제네릭 매출 비중<small>전체 매출 대비</small></h4><div class="db-track"><i class="db-tick" style="left: 23.0%"></i><i class="db-tick" style="left: 46.0%"></i><i class="db-tick" style="left: 69.0%"></i><i class="db-tick" style="left: 92.0%"></i><div class="db-line" style="left: 43.7%; width: 23.0%"></div><div class="db-dot a" style="left: 66.7%"></div><div class="db-dot b" style="left: 43.7%"></div><span class="db-val a" style="left: 66.7%">58%</span><span class="db-val b" style="left: 43.7%">38%</span></div><div class="db-chg">-20%p<small>3,600억&nbsp;원에서 3,040억&nbsp;원</small></div></div>
+              <div class="db-row"><h4>저마진 품목 담당 영업 인력<small>영업 인력 전체 대비</small></h4><div class="db-track"><i class="db-tick" style="left: 23.0%"></i><i class="db-tick" style="left: 46.0%"></i><i class="db-tick" style="left: 69.0%"></i><i class="db-tick" style="left: 92.0%"></i><div class="db-line" style="left: 40.2%; width: 28.8%"></div><div class="db-dot a" style="left: 69.0%"></div><div class="db-dot b" style="left: 40.2%"></div><span class="db-val a" style="left: 69.0%">60%</span><span class="db-val b" style="left: 40.2%">35%</span></div><div class="db-chg">-25%p<small>개량신약 영업으로 재배치</small></div></div>
+              <div class="db-row"><h4>당뇨와 고혈압 R&amp;D 비중<small>R&amp;D 예산 대비</small></h4><div class="db-track"><i class="db-tick" style="left: 23.0%"></i><i class="db-tick" style="left: 46.0%"></i><i class="db-tick" style="left: 69.0%"></i><i class="db-tick" style="left: 92.0%"></i><div class="db-line" style="left: 55.2%; width: 25.3%"></div><div class="db-dot a" style="left: 55.2%"></div><div class="db-dot b" style="left: 80.5%"></div><span class="db-val a" style="left: 55.2%">48%</span><span class="db-val b" style="left: 80.5%">70%</span></div><div class="db-chg">+22%p<small>R&amp;D 1,170억&nbsp;원 중 820억&nbsp;원</small></div></div>
+              <div class="db-row"><h4>해외 매출 비중<small>동남아 3개국</small></h4><div class="db-track"><i class="db-tick" style="left: 23.0%"></i><i class="db-tick" style="left: 46.0%"></i><i class="db-tick" style="left: 69.0%"></i><i class="db-tick" style="left: 92.0%"></i><div class="db-line" style="left: 0.0%; width: 4.6%"></div><div class="db-dot a" style="left: 0.0%"></div><div class="db-dot b" style="left: 4.6%"></div><span class="db-val a" style="left: 0.0%">0%</span><span class="db-val b" style="left: 4.6%">4%</span></div><div class="db-chg">+4%p<small>320억&nbsp;원, 파트너 공동 판매</small></div></div>
+              <div class="db-row cnt"><h4>판매 품목 수<small>별도 눈금 0~200개</small></h4><div class="db-track"><div class="db-line" style="left: 66.2%; width: 19.3%"></div><div class="db-dot a" style="left: 85.6%"></div><div class="db-dot b" style="left: 66.2%"></div><span class="db-val a" style="left: 85.6%">186개</span><span class="db-val b" style="left: 66.2%">144개</span></div><div class="db-chg">-42개<small>저마진 제네릭 정리</small></div></div>
           </div>
         </div>
-
         <div class="slide-foot">
-          <span class="label muted"></span>
+          <span class="fn"><i>출처: 전략기획실 중기 계획안, 인사팀 영업 인력 배치 현황, 2026.11</i></span>
+          <span class="docno">청운제약 전략기획실 · 문서 <b>SP-2612</b></span>
         </div>
       </section>
 
-      <!-- ═══════ SLIDE 9 · EDITORIAL dark ══════════════════════════════════
-           The signature dense layout, editorial newsletter style
-           Chrome: condensed mono section marker
-           Headline: roman serif + gold word
-           Left col: date log with em-tagged entries
-           Right col: 2x2 mixed-font stat grid (숫자 + 접미 단위)
-           Bottom: analysis line + sources footer
-           ══════════════════════════════════════════════════════════════════ -->
-      <section class="slide dark slide--editorial has-hd">
-        <!-- Chrome: section marker left, issue ID right -->
-        <div class="slide-chrome">
-          <span class="label muted" data-anim="fade-in" data-delay="0"
-            >§ 2026 경과</span
-          >
-          <span class="label muted" data-anim="fade-in" data-delay="0"
-            >포트폴리오 전환 · 2026 · <span class="accent">Q4</span></span
-          >
+      <section class="slide light slide--diagram has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>II</b>전환 방안 · 투자 관문</span>
+          <div class="prog"><span>I 진단</span><span class="on">II 방안</span><span>III 재무</span></div>
+          <span class="chrome-doc">기밀 · 이사회 보고 · 2026.12</span>
         </div>
-
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">올해 주요 사건 6건 중 4건이 <em>이익</em> 감소 요인임</h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">2026년 주요 사건 6건과 핵심 지표 4개(2026년 11월 기준)</p>
-        </header>
-        <div class="slide-body editorial-body" data-hd="body">
-        <!-- Week stamp: condensed mono with accent number -->
-        <div class="editorial-stamp" data-anim="fade-in" data-delay="1">
-          Issue <span class="accent">06</span> · 연간 점검
-        </div>
-
-        <!-- Two-column body -->
-        <div class="editorial-cols" data-anim="fade-up" data-delay="3">
-          <!-- Left: date log -->
-          <div class="editorial-col-left">
-            <div class="editorial-col-head">주요 사건</div>
-            <div class="log-list">
-              <div class="log-row">
-                <span class="log-dt">02.14</span>
-                <span class="log-dd"
-                  >정부가 2027년 약가 재평가 일정을 고시함.
-                  <em>평균 4% 인하 전망.</em></span
-                >
-              </div>
-              <div class="log-row">
-                <span class="log-dt">04.01</span>
-                <span class="log-dd"
-                  >당뇨 개량신약 CW-201을 출시함.
-                  <em>첫 분기 매출 62억 원.</em></span
-                >
-              </div>
-              <div class="log-row">
-                <span class="log-dt">06.20</span>
-                <span class="log-dd"
-                  >경쟁사 2곳이 고혈압 제네릭 가격을 내림.
-                  <em>점유율 1.2%p 하락.</em></span
-                >
-              </div>
-              <div class="log-row">
-                <span class="log-dt">08.05</span>
-                <span class="log-dd"
-                  >원료의약품 수입 단가가 11% 오름.
-                  <em>원가율 0.9%p 상승.</em></span
-                >
-              </div>
-              <div class="log-row">
-                <span class="log-dt">09.30</span>
-                <span class="log-dd"
-                  >베트남 파트너와 공동 판매 계약을 맺음.
-                  <em>2028년 출시 예정.</em></span
-                >
-              </div>
-              <div class="log-row">
-                <span class="log-dt">11.12</span>
-                <span class="log-dd"
-                  >3분기 누적 영업이익률이 8.1%로 집계됨.
-                  <em>연간 8.4% 전망.</em></span
-                >
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: 2x2 mixed-font stat grid -->
-          <div class="editorial-col-right">
-            <div class="editorial-col-head">핵심 지표</div>
-            <!-- 2x2 grid: roman grotesque number + serif suffix in gold -->
-            <div class="stat-4">
-              <div class="stat-4-cell">
-                <div class="stat-4-val">8.4<em>%</em></div>
-                <div class="stat-4-label">영업이익률 · 전사 · 2026년 전망</div>
-              </div>
-              <div class="stat-4-cell">
-                <div class="stat-4-val">1.9<em>x</em></div>
-                <div class="stat-4-label">
-                  개량신약 이익률 · 제네릭 대비
-                </div>
-              </div>
-              <div class="stat-4-cell">
-                <div class="stat-4-val">-1.2<em>%p</em></div>
-                <div class="stat-4-label">
-                  고혈압 제네릭 점유율 · 전년 대비
-                </div>
-              </div>
-              <div class="stat-4-cell">
-                <div class="stat-4-val">+<em>62</em></div>
-                <div class="stat-4-label">
-                  CW-201 첫 분기 매출 · 억 원
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Analysis line below the columns -->
-        <div class="editorial-analysis" data-anim="fade-in" data-delay="4">
-          약가와 원가 압력은 해마다 반복됨. 개량신약 한 품목이 첫 분기에 62억 원을 낸 만큼 투자를 개량신약에 모으는 안을 권고함.
-        </div>
-        </div>
-
-        <!-- Footer: sources left, page right -->
-        <div class="slide-foot">
-          <span class="label muted"
-            >Sources: 재무팀 손익 집계 · 약가 고시 · 처방 데이터 패널 · 2026.11</span
-          >
-        </div>
-      </section>
-
-      <!-- ═══════ SLIDE 10 · DENSE dark ══════════════════════════════════════ -->
-      <section class="slide dark slide--dense has-hd" data-hd-nosub>
-        <!-- Chrome bar -->
-        <div class="slide-chrome">
-          <span class="label muted" data-anim="fade-in" data-delay="0"
-            >심층 분석</span
-          >
-        </div>
-
-        <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1"><em>속도</em>와 재무 부담을 따져 3년 분할 투자를 택함</h2>
-</header>
-        <!-- Two-column analysis text -->
-        <div class="dense-cols slide-body" data-hd="body" data-anim="fade-in" data-delay="2">
-          <!-- Left column -->
-          <div class="dense-col">
-            <h4>빠른 전환의 근거</h4>
-            <p>
-              약가 재평가는 2027년 상반기에 적용됨. 개량신약 2개를 2028년까지 내놓지 못하면
-              <em>이익률 6%대</em>가 2년 넘게 이어짐.
-            </p>
-            <p>
-              CW-201은 출시 첫 분기에 62억 원을 냈고,
-              후속 품목 CW-305는 임상 3상을 마쳤음.
-            </p>
-            <p>
-              CW-305 출시를 1년 앞당기면
-              3년 누적 영업이익이 약 210억 원 늘어남.
-            </p>
-          </div>
-
-          <!-- Right column -->
-          <div class="dense-col">
-            <h4>재무 부담의 근거</h4>
-            <p>
-              1,800억 원을 한 해에 집행하면
-              순차입금이 EBITDA의 <em>3.1배</em>까지 오름.
-            </p>
-            <p>
-              3년에 나눠 집행하면 배율은 최고 2.2배로,
-              내부 기준 2.5배 아래에 머묾.
-            </p>
-            <p>
-              그래서 R&D는 2027년에 먼저 집행하고,
-              설비와 해외 투자는 2028년 이후로 나누는 안을 권고함.
-            </p>
-          </div>
-        </div>
-
-        <div class="slide-foot">
-          <span class="label muted">전략기획실 분석 · 2026.11</span>
-        </div>
-      </section>
-
-      <!-- ═══════ SLIDE 11 · STATEMENT dark (replaces broken fullbleed) ════════════════ -->
-      <section class="slide dark slide--statement" data-hd-skip>
-        <div class="slide-chrome">
-          <span class="label muted" data-anim="fade-in" data-delay="0"
-            >권고</span
-          >
-        </div>
-        <div class="slide-body">
-          <div class="statement-body">
-            <div class="kicker" data-anim="fade-in" data-delay="1">
-              이사회 결정 사항
-            </div>
-            <div class="rule" data-anim="reveal-right" data-delay="2"></div>
-            <h1
-              class="h1"
-              style="max-width: 68%"
-              data-anim="fade-up"
-              data-delay="3"
-            >
-              3년간 1,800억 원을 투자해 <em>2029년</em> 영업이익률 12%를 달성함.
-            </h1>
-          </div>
-        </div>
-        <div class="slide-foot">
-          <span class="label muted"></span>
-        </div>
-      </section>
-
-      <!-- ═══════ SLIDE 12 · END dark ════════════════════════════════════════ -->
-      <section class="slide dark slide--end" data-hd-skip>
-        <!-- Kicker: organization placeholder -->
-        <div class="kicker" data-anim="fade-in" data-delay="0">
-          청운제약 전략기획실
-        </div>
-
-        <!-- Gold rule -->
-        <div class="rule" data-anim="reveal-right" data-delay="1"></div>
-
-        <!-- Closing headline -->
-        <h1
-          class="h1"
-          style="max-width: 55%"
-          data-anim="fade-up"
-          data-delay="2"
-        >
-          12월 18일 이사회에서 <em>투자 승인</em>을 요청함.
-        </h1>
-
-        <!-- Contact line -->
-        <p
-          class="lead muted"
-          style="max-width: 42%"
-          data-anim="fade-up"
-          data-delay="3"
-        >
-          전략기획실장 한도윤 · strategy@cheongwoon.example · 내선 2400
-        </p>
-      </section>
-
-      <!-- SLIDE 11 · CHART  (dark, bar chart with gold accent bar) -->
-      <section class="slide slide--chart dark has-hd">
-        <header class="slide-chrome">
-          <span class="label muted">§ 성장 근거</span>
-        </header>
-        <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">개량신약 매출이 4년 만에 <em>3.3배</em>로 늘어남</h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">개량신약 매출 추이(억 원, 2022~2026년 전망)</p>
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1"><em>관문</em>을 하나 통과할 때마다 예산을 나눠 집행함</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">관문별 통과 기준, 결정 주체, 기간과 예산 집행 비율</p>
         </header>
         <div class="slide-body" data-hd="body">
-          <div class="chart-wrapper" data-anim="fade-up" data-delay="2">
-            <div class="bar-track">
-              <div class="bar-col">
-                <span class="bar-val">450</span>
-                <div class="bar-fill" style="height: 9cqh"></div>
+          <div data-anim="fade-up" data-delay="2">
+            <div class="gates"><div class="gate"><div class="gate-hd"><b>G1</b><span>후보 발굴</span></div><dl><dt>통과 기준</dt><dd>처방 시장 500억&nbsp;원 이상, 특허 회피 경로 확보</dd><dt>결정과 기간</dt><dd>경영위원회, 3개월</dd><dt>현재 품목</dt><dd>후보 3개 검토 중</dd><dt>탈락 시</dt><dd>후보에서 제외, 추가 비용 없음</dd></dl></div><div class="gate"><div class="gate-hd"><b>G2</b><span>타당성 검토</span></div><dl><dt>통과 기준</dt><dd>5년 누적 이익이 개발비의 2배 이상</dd><dt>결정과 기간</dt><dd>경영위원회, 6개월</dd><dt>현재 품목</dt><dd>당뇨 3제 복합제(후속 품목)</dd><dt>탈락 시</dt><dd>손실을 품목 예산 10% 안으로 한정</dd></dl></div><div class="gate"><div class="gate-hd"><b>G3</b><span>임상과 허가</span></div><dl><dt>통과 기준</dt><dd>허가 성공 확률 70% 이상, 단계마다 이사회 보고</dd><dt>결정과 기간</dt><dd>이사회, 24~36개월</dd><dt>현재 품목</dt><dd>CW-305, 초기 파이프라인 2개</dd><dt>탈락 시</dt><dd>기술 이전이나 공동 개발로 전환</dd></dl></div><div class="gate last"><div class="gate-hd"><b>G4</b><span>출시와 점검</span></div><dl><dt>통과 기준</dt><dd>출시 3년 안에 이익률 12%</dd><dt>결정과 기간</dt><dd>이사회 분기 보고, 36개월</dd><dt>현재 품목</dt><dd>CW-201(당뇨 개량신약군 16.0%), 제형 추가 3건 출시 준비</dd><dt>탈락 시</dt><dd>2년 연속 미달이면 정리 후보</dd></dl></div></div>
+            <!-- 예산 집행 막대. 칸 폭 = 관문별 집행 비율(10, 15, 45, 30%). 누적 10, 25, 70, 100% -->
+            <div class="budget">
+              <div class="legend" style="color: var(--c-fg-light)">관문을 통과할 때마다 풀리는 품목 예산(%, 누적)</div>
+              <div class="budget-bar">
+                <span style="background: var(--c-n4); color: var(--c-fg-light)">10%</span>
+                <span style="background: var(--c-n3); color: var(--c-fg)">15% · 누적 25%</span>
+                <span style="background: var(--c-bg); color: var(--c-fg)">45% · 누적 70%</span>
+                <span style="background: var(--c-accent); color: var(--c-fg-light)">30% · 누적 100%</span>
               </div>
-              <div class="bar-col">
-                <span class="bar-val">700</span>
-                <div class="bar-fill" style="height: 14cqh"></div>
-              </div>
-              <div class="bar-col">
-                <span class="bar-val">1,000</span>
-                <div class="bar-fill" style="height: 20cqh"></div>
-              </div>
-              <div class="bar-col">
-                <span class="bar-val">1,290</span>
-                <div class="bar-fill" style="height: 26cqh"></div>
-              </div>
-              <div class="bar-col">
-                <span class="bar-val hi">1,490</span>
-                <div class="bar-fill accent" style="height: 30cqh"></div>
-              </div>
-            </div>
-            <div class="chart-baseline"></div>
-            <div class="bar-track" style="height: auto; gap: 4cqw; padding-left: 0.5cqw; align-items: flex-start;">
-              <span class="bar-x-label" style="flex: 1; text-align: left;">2022</span>
-              <span class="bar-x-label" style="flex: 1; text-align: left;">2023</span>
-              <span class="bar-x-label" style="flex: 1; text-align: left;">2024</span>
-              <span class="bar-x-label" style="flex: 1; text-align: left;">2025</span>
-              <span class="bar-x-label" style="flex: 1; text-align: left;">2026E</span>
-            </div>
-          </div>
-          <p class="chart-source" data-anim="fade-in" data-delay="3">
-            Source: 재무팀 제품군별 매출 · 2026.11
-          </p>
-        </div>
-        <footer class="slide-foot">
-          <span class="label muted">청운제약 · 2026.12</span>
-        </footer>
-      </section>
-
-      <!-- SLIDE 12 · DIAGRAM  (light cream~4-step investment process) -->
-      <section class="slide slide--diagram light has-hd" data-hd-nosub>
-        <header class="slide-chrome">
-          <span class="label muted">투자 심사</span>
-        </header>
-        <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">신규 개량신약은 <em>4단계</em> 관문을 거쳐 투자함</h2>
-</header>
-        <div class="slide-body" data-hd="body">
-          <div class="flow" data-anim="fade-up" data-delay="1">
-            <div class="flow-step">
-              <div class="flow-num">01</div>
-              <div class="flow-title">후보 발굴</div>
-              <div class="flow-desc">
-                처방 데이터로 시장 규모 500억 원 이상 품목을 고름.
-              </div>
-            </div>
-            <div class="flow-arrow">→</div>
-            <div class="flow-step">
-              <div class="flow-num">02</div>
-              <div class="flow-title">타당성 검토</div>
-              <div class="flow-desc">
-                개발비 대비 5년 누적 이익 2배 이상을 확인함.
-              </div>
-            </div>
-            <div class="flow-arrow">→</div>
-            <div class="flow-step">
-              <div class="flow-num">03</div>
-              <div class="flow-title">임상·허가</div>
-              <div class="flow-desc">
-                임상 단계마다 이사회 보고 후 다음 예산을 집행함.
-              </div>
-            </div>
-            <div class="flow-arrow">→</div>
-            <div class="flow-step">
-              <div class="flow-num">04</div>
-              <div class="flow-title">출시·점검</div>
-              <div class="flow-desc">
-                출시 3년 안에 이익률 12%에 못 미치면 판매 전략을 다시 짬.
-              </div>
+              <div class="budget-scale"><span>G1 10%</span><span>G2 25%</span><span>G3 70%</span><span>G4 100%</span></div>
             </div>
           </div>
         </div>
-        <footer class="slide-foot">
-          <span class="label muted">청운제약 · 2026.12</span>
-        </footer>
+        <div class="slide-foot">
+          <span class="fn"><i>출처: 전략기획실 투자 심사 기준안, 2026.11</i></span>
+          <span class="docno">청운제약 전략기획실 · 문서 <b>SP-2612</b></span>
+        </div>
       </section>
 
-      <!-- ═══════ SLIDE 13 · PIE CHART dark ════════════════════════════════ -->
+      <!-- 14 · 장 구분 III(dark) -->
+      <section class="slide dark slide--chapter" data-hd-skip>
+        <div class="chap-top" data-anim="fade-in" data-delay="0">
+          <span class="label muted">제3장 · 투자와 재무</span>
+          <span class="label muted">기밀 · 이사회 보고 · 2026.12</span>
+        </div>
+        <div class="chap-main">
+          <div class="chap-no num" data-anim="fade-in" data-delay="1">03</div>
+          <div class="dbl" style="width: 12cqw; margin-bottom: 3cqh" data-anim="reveal-right" data-delay="2"></div>
+          <h1 class="h1" data-anim="fade-up" data-delay="2">1,800억&nbsp;원을<br /><em>3년</em>에 나눠 집행함</h1>
+          <p class="lead" data-anim="fade-up" data-delay="3">투자 배분과 재무 안정성, 실행 일정, 2029년 재무 목표, 핵심 위험과 대응을 보고함.</p>
+        </div>
+        <div class="toc" data-anim="fade-up" data-delay="3">
+            <div class="toc-item"><div class="toc-h"><b>I</b>현황 진단</div><p>매출 구성, 이익률 변동 요인, 제품군 수익성, 2026년 경과</p></div>
+            <div class="toc-item"><div class="toc-h"><b>II</b>전환 방안</div><p>개량신약 성장, 포트폴리오 재편, 구조 지표 목표, 투자 관문</p></div>
+            <div class="toc-item on"><div class="toc-h"><b>III</b>투자와 재무</div><p>투자 배분, 차입 배율, 실행 일정, 재무 목표, 위험 관리</p></div>
+        </div>
+        <div class="chap-foot" data-anim="fade-in" data-delay="4">
+          <span class="fn">본 문서는 이사회 심의용이며 외부 공유를 금함</span>
+          <span class="docno">청운제약 전략기획실 · 문서 <b>SP-2612</b></span>
+        </div>
+      </section>
+
       <section class="slide dark slide--pie has-hd">
-        <!-- Chrome bar -->
-        <div class="slide-chrome">
-          <span class="label muted" data-anim="fade-in" data-delay="0"
-            >투자 배분</span
-          >
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>III</b>투자와 재무 · 투자 배분</span>
+          <div class="prog"><span>I 진단</span><span>II 방안</span><span class="on">III 재무</span></div>
+          <span class="chrome-doc">기밀 · 이사회 보고 · 2026.12</span>
         </div>
-
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">투자 1,800억 원 중 <em>65%</em>를 R&D에 배정함</h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">투자 항목 4개의 비중(%, 2027~2029년 누적)</p>
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">투자 1,800억&nbsp;원 중 <em>65%</em>를 R&amp;D에 배정함</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">투자 항목 4개의 금액과 비중(억&nbsp;원, %, 2027~2029년 누적)</p>
         </header>
         <div class="slide-body" data-hd="body">
-
-          <!-- Donut + legend row -->
-          <div class="pie-row" data-anim="fade-in" data-delay="2">
-            <!-- Donut chart: SVG with stroke-dashoffset reveal (pathLength=100).
-                 dasharray "L 999" = single visible dash of length L%, huge gap.
-                 dashoffset L hides it, animates to 0 to draw. -->
-            <div class="pie-donut" style="background: transparent;">
-              <svg class="pie-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                <circle class="pie-seg" cx="50" cy="50" r="45" pathLength="100"
-                  stroke="var(--c-accent)"
-                  style="--seg-pct: 35; stroke-dasharray: 35 999;"></circle>
-                <circle class="pie-seg" cx="50" cy="50" r="45" pathLength="100"
-                  stroke="#3d5475"
-                  transform="rotate(126 50 50)"
-                  style="--seg-pct: 30; stroke-dasharray: 30 999;"></circle>
-                <circle class="pie-seg" cx="50" cy="50" r="45" pathLength="100"
-                  stroke="#526880"
-                  transform="rotate(234 50 50)"
-                  style="--seg-pct: 22; stroke-dasharray: 22 999;"></circle>
-                <circle class="pie-seg" cx="50" cy="50" r="45" pathLength="100"
-                  stroke="#2d3f55"
-                  transform="rotate(313.2 50 50)"
-                  style="--seg-pct: 13; stroke-dasharray: 13 999;"></circle>
-              </svg>
-            </div>
-
-            <!-- Legend -->
-            <div class="pie-legend">
-              <div class="pie-item">
-                <div
-                  class="pie-swatch"
-                  style="background: var(--c-accent)"
-                ></div>
-                <span class="pie-item-label">후기 임상(CW-305 외)</span>
-                <span class="pie-item-val">35%</span>
+          <!-- 도넛. 조각 각도 = 금액 ÷ 1,800 × 360도, 12시 방향에서 시계 방향. 바깥 반지름 200, 안쪽 128. 조각 양쪽 끝을 0.8도씩 깎아 조각 사이 틈은 1.6도. 630 + 540 + 396 + 234 = 1,800. 당뇨와 고혈압 R&D 330 + 300 + 190 = 820, 820 ÷ 1,170 = 70%. CW-305 효과 = (800 - 250) × 36% - (33 - 25) = 190. 자동화 회수 396 ÷ 68 = 5.8년 -->
+          <div class="two" style="grid-template-columns: 30cqw 1fr; align-items: start; column-gap: 5cqw" data-anim="fade-up" data-delay="2">
+            <div class="chart"><svg viewBox="0 0 480 480" style="width: 30cqw; height: 30cqw" role="img" aria-label="투자 배분 도넛"><path d="M242.79 40.02 A200 200 0 0 1 403.43 355.29 L344.59 313.78 A128 128 0 0 0 241.79 112.01 Z" fill="#c8a870"/><text x="386.1" y="172.5" text-anchor="middle" font-size="20" font-weight="800" fill="#1a2030">35%</text><path d="M400.15 359.80 A200 200 0 0 1 79.85 359.80 L137.51 316.68 A128 128 0 0 0 342.49 316.68 Z" fill="#e2dcd0"/><text x="240.0" y="411.0" text-anchor="middle" font-size="20" font-weight="800" fill="#1a2030">30%</text><path d="M76.57 355.29 A200 200 0 0 1 92.31 105.14 L145.48 153.69 A128 128 0 0 0 135.41 313.78 Z" fill="#9aa5b8"/><text x="76.3" y="236.7" text-anchor="middle" font-size="20" font-weight="800" fill="#1a2030">22%</text><path d="M96.13 101.07 A200 200 0 0 1 237.21 40.02 L238.21 112.01 A128 128 0 0 0 147.92 151.08 Z" fill="#6577a0"/><text x="174.9" y="96.5" text-anchor="middle" font-size="20" font-weight="800" fill="#e2dcd0">13%</text><text x="240" y="234" text-anchor="middle" font-size="40" font-weight="800" fill="#e2dcd0">1,800</text><text x="240" y="266" text-anchor="middle" font-size="16" font-weight="600" fill="#9aa5b8">억&nbsp;원, 3년 누적</text></svg></div>
+            <div>
+              <table class="tbl tbl-sm">
+                <thead><tr><th>항목</th><th>구분</th><th class="r">금액</th><th class="r">비중</th><th>용도와 조건</th></tr></thead>
+                <tbody><tr><td><span style="display: inline-block; width: 14px; height: 14px; background: #c8a870; margin-right: 0.6em; vertical-align: -1px"></span>후기 임상</td><td>R&amp;D</td><td class="r">630</td><td class="r">35%</td><td></td></tr><tr><td class="sub">CW-305 허가와 출시</td><td></td><td class="r">330</td><td></td><td>고혈압 복합제, 2028년 2분기 출시</td></tr><tr><td class="sub">당뇨 3제 복합제 3상</td><td></td><td class="r">300</td><td></td><td>G2, G3 통과 시 집행</td></tr><tr><td><span style="display: inline-block; width: 14px; height: 14px; background: #e2dcd0; margin-right: 0.6em; vertical-align: -1px"></span>초기 파이프라인 2개</td><td>R&amp;D</td><td class="r">540</td><td class="r">30%</td><td></td></tr><tr><td class="sub">고혈압 3제 복합제</td><td></td><td class="r">190</td><td></td><td>임상 1~2상</td></tr><tr><td class="sub">고지혈증 복합제</td><td></td><td class="r">350</td><td></td><td>임상 1~2상</td></tr><tr><td><span style="display: inline-block; width: 14px; height: 14px; background: #9aa5b8; margin-right: 0.6em; vertical-align: -1px"></span>오송 공장 자동화</td><td>설비</td><td class="r">396</td><td class="r">22%</td><td>포장과 검사 2단계, 연 68억&nbsp;원 절감</td></tr><tr><td><span style="display: inline-block; width: 14px; height: 14px; background: #6577a0; margin-right: 0.6em; vertical-align: -1px"></span>동남아 판매망</td><td>해외</td><td class="r">234</td><td class="r">13%</td><td>베트남 외 2개국 허가와 공동 판매</td></tr><tr class="tot"><td>합계</td><td></td><td class="r">1,800</td><td class="r">100%</td><td>2027년 700, 2028년 650, 2029년 450</td></tr></tbody>
+              </table>
+              <p class="side-txt" style="margin-top: 1cqh">R&amp;D 1,170억&nbsp;원 중 당뇨와 고혈압이 820억&nbsp;원으로 <b style="color: var(--c-accent)">70%</b>임<span class="fr">①</span></p>
+              <div class="effs">
+                <div><b>CW-305 <em>+190</em>억&nbsp;원</b><span>정시 출시와 1년 지연의 2029년 이익 <span style="white-space: nowrap">차이<span class="fr">②</span></span></span></div>
+                <div><b>5.8<em>년</em></b><span>자동화 396억&nbsp;원의 회수 기간. 2단계 완료 뒤 연 68억&nbsp;원 절감</span></div>
               </div>
-              <div class="pie-item">
-                <div class="pie-swatch" style="background: #3d5475"></div>
-                <span class="pie-item-label">초기 파이프라인</span>
-                <span class="pie-item-val">30%</span>
-              </div>
-              <div class="pie-item">
-                <div class="pie-swatch" style="background: #526880"></div>
-                <span class="pie-item-label">오송 공장 자동화</span>
-                <span class="pie-item-val">22%</span>
-              </div>
-              <div class="pie-item">
-                <div class="pie-swatch" style="background: #2d3f55"></div>
-                <span class="pie-item-label">동남아 판매망</span>
-                <span class="pie-item-val">13%</span>
-              </div>
-              <div class="pie-total">합계 1,800억 원 · 2027~2029년</div>
-            </div>
-          </div>
-
-          <p class="chart-source" data-anim="fade-in" data-delay="3">
-            Source: 재무팀 투자 계획안 · 2026.11
-          </p>
-        </div>
-
-        <div class="slide-foot">
-          <span class="label muted">청운제약 · 2026.12</span>
-        </div>
-      </section>
-
-      <!-- ═══════ SLIDE 14 · PYRAMID dark ══════════════════════════════════ -->
-      <section class="slide dark slide--pyramid has-hd" data-hd-nosub>
-        <!-- Chrome bar -->
-        <div class="slide-chrome">
-          <span class="label muted" data-anim="fade-in" data-delay="0"
-            >우선순위</span
-          >
-        </div>
-
-        <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">투자 우선순위는 <em>5단계</em> 기준으로 정함</h2>
-</header>
-        <div class="slide-body" data-hd="body">
-
-          <!-- Pyramid levels, narrowest at top -->
-          <div class="pyramid" data-anim="fade-up" data-delay="2">
-            <div class="pyr-level">
-              <span class="pyr-name">1단계</span>
-              <span class="pyr-desc"
-                >품질·안전 기준 충족</span
-              >
-            </div>
-            <div class="pyr-level">
-              <span class="pyr-name">2단계</span>
-              <span class="pyr-desc"
-                >약가 인하 품목 대체</span
-              >
-            </div>
-            <div class="pyr-level">
-              <span class="pyr-name">3단계</span>
-              <span class="pyr-desc">이익률 12% 이상 신규 품목</span>
-            </div>
-            <div class="pyr-level">
-              <span class="pyr-name">4단계</span>
-              <span class="pyr-desc">생산 원가 절감 설비</span>
-            </div>
-            <div class="pyr-level">
-              <span class="pyr-name">5단계</span>
-              <span class="pyr-desc"
-                >해외 판매망과 영업 역량</span
-              >
             </div>
           </div>
         </div>
-
         <div class="slide-foot">
-          <span class="label muted">청운제약 · 2026.12</span>
+          <span class="fn"><i>① CW-305 330 + 당뇨 3제 300 + 고혈압 3제 190</i><i>② 19장 R1과 같은 산식. 매출 차이 550억&nbsp;원 × 36% - 상각 차이 8억&nbsp;원</i><i>출처: 재무팀 투자 계획안, 2026.11</i></span>
+          <span class="docno">청운제약 전략기획실 · 문서 <b>SP-2612</b></span>
         </div>
       </section>
 
-      <!-- ═══════ SLIDE 15 · VERTICAL TIMELINE dark ═════════════════════════ -->
-      <section class="slide dark slide--vtimeline has-hd">
-        <!-- Chrome bar -->
-        <div class="slide-chrome">
-          <span class="label muted" data-anim="fade-in" data-delay="0"
-            >로드맵</span
-          >
+      <section class="slide light slide--chart has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>III</b>투자와 재무 · 재무 안정성</span>
+          <div class="prog"><span>I 진단</span><span>II 방안</span><span class="on">III 재무</span></div>
+          <span class="chrome-doc">기밀 · 이사회 보고 · 2026.12</span>
         </div>
-
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">개량신약 전환은 <em>2028년</em> CW-305 출시로 1차 완료됨</h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">2025~2028년 주요 마일스톤 4개</p>
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">분할 집행 시 차입 배율은 최고 <em>2.2배</em>임</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">EBITDA 대비 순차입금 배율<span class="fr">①</span> 시나리오 3개와 계산 근거(배, 억&nbsp;원)</p>
         </header>
-        <!-- Timeline: 3-column grid: date | spine | content -->
         <div class="slide-body" data-hd="body">
-        <div class="vtimeline" data-anim="fade-up" data-delay="2">
-          <!-- Event 1 -->
-          <div class="vt-date">2025</div>
-          <div class="vt-spine"></div>
-          <div class="vt-content">
-            <div class="vt-title">전용 라인 준공</div>
-            <p class="vt-body">
-              오송 공장에 개량신약 전용 라인을 짓고 CW-201 허가를 받음.
-            </p>
-          </div>
-
-          <!-- Event 2 -->
-          <div class="vt-date">2026</div>
-          <div class="vt-spine"></div>
-          <div class="vt-content">
-            <div class="vt-title">CW-201 출시</div>
-            <p class="vt-body">
-              첫 분기 매출 62억 원을 냈고 <em>CW-305</em> 임상 3상을 마침.
-            </p>
-          </div>
-
-          <!-- Event 3 -->
-          <div class="vt-date">2027</div>
-          <div class="vt-spine"></div>
-          <div class="vt-content">
-            <div class="vt-title">약가 재평가 대응</div>
-            <p class="vt-body">
-              제네릭 평균 약가가 4% 내려감. 저마진 품목 정리를 시작함.
-            </p>
-          </div>
-
-          <!-- Event 4 -->
-          <div class="vt-date">2028</div>
-          <div class="vt-spine"></div>
-          <div class="vt-content">
-            <div class="vt-title">CW-305 출시</div>
-            <p class="vt-body">
-              고혈압 복합제 CW-305를 출시하고 <em>베트남</em> 공동 판매를 시작함.
-            </p>
+          <!-- 선 차트. 눈금: x = 100 + 연도 순번 × 180, y = 420 - 배율 × 100 (3.5배 = y 70). 음영은 내부 기준 2.5배 초과 구간.
+               순차입금 = 전년 + 투자 현금 - EBITDA × 30%. 2027 분할 1,498 + 520 - 815 × 0.3 = 1,774, 1,774 ÷ 815 = 2.2배. 위험 동시 1,498 + 520 - 745 × 0.3 = 1,794, 1,794 ÷ 745 = 2.4배. 민감도: 상환 여력 25%면 하방 1,832 ÷ 745 = 2.46배(2.5배), 2028년 2,087 ÷ 860 = 2.43배. 당뇨 3제 3상 집행분(2027년 60, 2028년 120)을 미루면 1,772 ÷ 745 = 2.38배, 1,907 ÷ 860 = 2.22배로 최고 2.4배.
+               일시 집행 2027 1,498 + 1,260 - 815 × 0.3 = 2,514, 2,514 ÷ 815 = 3.1배 -->
+          <div class="two" style="grid-template-columns: 55cqw 1fr; column-gap: 2cqw" data-anim="fade-up" data-delay="2">
+            <div class="chart">
+              <div class="legend"><span><i style="background: var(--c-accent-ink)"></i>3년 분할 집행(제안)</span><span><i style="background: var(--c-fg-light-2)"></i>2027년 일시 집행</span><span><i style="border-top: 2px dashed var(--c-bg); height: 0; width: 18px"></i>분할 집행에 위험 5건 동시 발생</span><span><i style="background: var(--c-bg-light-alt); border: 1px solid var(--c-border-light)"></i>기준 초과 구간</span></div>
+              <svg viewBox="0 0 880 470" style="width: 55cqw; height: 29.375cqw" role="img" aria-label="차입 배율 시나리오"><line x1="80" x2="840" y1="420" y2="420" stroke="#545c6a" stroke-width="1"/><text x="68" y="425" text-anchor="end" font-size="15" fill="#545c6a">0.0배</text><line x1="80" x2="840" y1="370" y2="370" stroke="#cac4b4" stroke-width="1"/><text x="68" y="375" text-anchor="end" font-size="15" fill="#545c6a">0.5배</text><line x1="80" x2="840" y1="320" y2="320" stroke="#cac4b4" stroke-width="1"/><text x="68" y="325" text-anchor="end" font-size="15" fill="#545c6a">1.0배</text><line x1="80" x2="840" y1="270" y2="270" stroke="#cac4b4" stroke-width="1"/><text x="68" y="275" text-anchor="end" font-size="15" fill="#545c6a">1.5배</text><line x1="80" x2="840" y1="220" y2="220" stroke="#cac4b4" stroke-width="1"/><text x="68" y="225" text-anchor="end" font-size="15" fill="#545c6a">2.0배</text><line x1="80" x2="840" y1="170" y2="170" stroke="#cac4b4" stroke-width="1"/><text x="68" y="175" text-anchor="end" font-size="15" fill="#545c6a">2.5배</text><line x1="80" x2="840" y1="120" y2="120" stroke="#cac4b4" stroke-width="1"/><text x="68" y="125" text-anchor="end" font-size="15" fill="#545c6a">3.0배</text><line x1="80" x2="840" y1="70" y2="70" stroke="#cac4b4" stroke-width="1"/><text x="68" y="75" text-anchor="end" font-size="15" fill="#545c6a">3.5배</text><rect x="80" y="70" width="760" height="100" fill="#e6e0d4"/><line x1="80" x2="840" y1="170" y2="170" stroke="#1a2030" stroke-width="1.5" stroke-dasharray="6 4"/><text x="830" y="160" text-anchor="end" font-size="15" font-weight="700" fill="#1a2030">내부 기준 2.5배</text><polyline points="100,280 280,180 460,190 640,250 820,310" fill="none" stroke="#1c2644" stroke-width="2" stroke-dasharray="7 5"/><circle cx="100" cy="280" r="4" fill="#1c2644"/><circle cx="280" cy="180" r="4" fill="#1c2644"/><circle cx="460" cy="190" r="4" fill="#1c2644"/><circle cx="640" cy="250" r="4" fill="#1c2644"/><circle cx="820" cy="310" r="4" fill="#1c2644"/><text x="342" y="208" text-anchor="start" font-size="17" font-weight="800" fill="#1c2644" stroke="#f0ece3" stroke-width="5" paint-order="stroke">2.4배</text><text x="472" y="185" text-anchor="start" font-size="17" font-weight="800" fill="#1c2644" stroke="#f0ece3" stroke-width="5" paint-order="stroke">2.3배</text><text x="640" y="234" text-anchor="middle" font-size="17" font-weight="800" fill="#1c2644" stroke="#f0ece3" stroke-width="5" paint-order="stroke">1.7배</text><text x="820" y="294" text-anchor="middle" font-size="17" font-weight="800" fill="#1c2644" stroke="#f0ece3" stroke-width="5" paint-order="stroke">1.1배</text><polyline points="100,280 280,110 460,220 640,310 820,350" fill="none" stroke="#545c6a" stroke-width="2.5"/><circle cx="100" cy="280" r="6" fill="#545c6a"/><circle cx="280" cy="110" r="6" fill="#545c6a"/><circle cx="460" cy="220" r="6" fill="#545c6a"/><circle cx="640" cy="310" r="6" fill="#545c6a"/><circle cx="820" cy="350" r="6" fill="#545c6a"/><text x="280" y="94" text-anchor="middle" font-size="17" font-weight="800" fill="#545c6a" stroke="#f0ece3" stroke-width="5" paint-order="stroke">3.1배</text><polyline points="100,280 280,200 460,240 640,310 820,350" fill="none" stroke="#7d5f26" stroke-width="4"/><circle cx="100" cy="280" r="6" fill="#7d5f26"/><circle cx="280" cy="200" r="6" fill="#7d5f26"/><circle cx="460" cy="240" r="6" fill="#7d5f26"/><circle cx="640" cy="310" r="6" fill="#7d5f26"/><circle cx="820" cy="350" r="6" fill="#7d5f26"/><text x="280" y="230" text-anchor="middle" font-size="17" font-weight="800" fill="#7d5f26" stroke="#f0ece3" stroke-width="5" paint-order="stroke">2.2배</text><text x="460" y="270" text-anchor="middle" font-size="17" font-weight="800" fill="#7d5f26" stroke="#f0ece3" stroke-width="5" paint-order="stroke">1.8배</text><text x="640" y="340" text-anchor="middle" font-size="17" font-weight="800" fill="#7d5f26" stroke="#f0ece3" stroke-width="5" paint-order="stroke">1.1배</text><text x="820" y="380" text-anchor="middle" font-size="17" font-weight="800" fill="#7d5f26" stroke="#f0ece3" stroke-width="5" paint-order="stroke">0.7배</text><circle cx="640" cy="310" r="3" fill="#545c6a"/><circle cx="820" cy="350" r="3" fill="#545c6a"/><text x="114" y="308" text-anchor="start" font-size="17" font-weight="800" fill="#1a2030">1.4배</text><text x="100" y="452" text-anchor="middle" font-size="16" font-weight="600" fill="#1a2030">2026E</text><text x="280" y="452" text-anchor="middle" font-size="16" font-weight="600" fill="#1a2030">2027</text><text x="460" y="452" text-anchor="middle" font-size="16" font-weight="600" fill="#1a2030">2028</text><text x="640" y="452" text-anchor="middle" font-size="16" font-weight="600" fill="#1a2030">2029</text><text x="820" y="452" text-anchor="middle" font-size="16" font-weight="600" fill="#1a2030">2030</text></svg>
+            </div>
+            <div>
+              <table class="tbl tbl-sm tbl-xs">
+                <thead><tr><th>억&nbsp;원</th><th class="r">2026E</th><th class="r">2027</th><th class="r">2028</th><th class="r">2029</th><th class="r">2030</th></tr></thead>
+                <tbody>
+                  <tr><td>투자 집행</td><td class="r"></td><td class="r" style="color: var(--c-accent-ink); font-weight: 800">700</td><td class="r">650</td><td class="r">450</td><td class="r"></td></tr>
+                  <tr class="grp"><td colspan="6">3년 분할 집행(제안)</td></tr>
+                  <tr><td class="sub">EBITDA</td><td class="r">1,070</td><td class="r">815</td><td class="r">1,080</td><td class="r">1,587</td><td class="r">1,673</td></tr>
+                  <tr><td class="sub">순차입금</td><td class="r">1,498</td><td class="r">1,774</td><td class="r">1,920</td><td class="r">1,713</td><td class="r">1,212</td></tr>
+                  <tr class="grp"><td colspan="6">2027년 일시 집행(손익은 제안안과 같음)</td></tr>
+                  <tr><td class="sub">투자 집행</td><td class="r"></td><td class="r">1,800</td><td class="r">0</td><td class="r">0</td><td class="r"></td></tr>
+                  <tr><td class="sub">순차입금</td><td class="r">1,498</td><td class="r">2,514</td><td class="r">2,190</td><td class="r">1,713</td><td class="r">1,212</td></tr>
+                  <tr class="grp"><td colspan="6">위험 5건 동시 발생</td></tr>
+                  <tr><td class="sub">EBITDA</td><td class="r">1,070</td><td class="r">745</td><td class="r">860</td><td class="r">1,154</td><td class="r">1,383</td></tr>
+                  <tr><td class="sub">순차입금</td><td class="r">1,498</td><td class="r">1,794</td><td class="r">2,006</td><td class="r">1,930</td><td class="r">1,515</td></tr>
+                </tbody>
+              </table>
+              <p class="side-txt" style="margin-top: 2.4cqh; font-size: var(--sz-body); color: var(--c-fg-light)">R&amp;D를 먼저 집행하고 설비와 해외 투자는 2028년 이후 비중을 높임. 위험 5건이 한꺼번에 일어나도 2027년 <b>2.4배</b>로 기준 2.5배 아래에 머묾. 상환 여력이 줄어 배율이 2.5배에 닿으면 당뇨 3제 3상 착수를 미룸<span class="fr">②</span>.</p>
+            </div>
           </div>
         </div>
-        </div>
-
         <div class="slide-foot">
-          <span class="label muted">청운제약 · 2026.12</span>
+          <span class="fn"><i>① 순차입금 = 전년 + 투자 현금 - EBITDA × 30%(세금, 배당, 유지 투자, 이자 뒤)</i><i>② 상환 여력 25%면 하방 최고 2.5배, 당뇨 3제 180억&nbsp;원 연기 시 2.4배</i><i>출처: 재무팀 자금 계획, 2026.11</i></span>
+          <span class="docno">청운제약 전략기획실 · 문서 <b>SP-2612</b></span>
         </div>
       </section>
 
-      <!-- ═══════ SLIDE 16 · CYCLE PROCESS dark ════════════════════════════ -->
-      <section class="slide dark slide--cycle has-hd" data-hd-nosub>
-        <!-- Chrome bar -->
-        <div class="slide-chrome">
-          <span class="label muted" data-anim="fade-in" data-delay="0"
-            >운영 사이클</span
-          >
+      <section class="slide dark slide--gantt has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>III</b>투자와 재무 · 실행 일정</span>
+          <div class="prog"><span>I 진단</span><span>II 방안</span><span class="on">III 재무</span></div>
+          <span class="chrome-doc">기밀 · 이사회 보고 · 2026.12</span>
         </div>
-
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">품목 손익은 <em>분기</em>마다 4단계로 점검함</h2>
-</header>
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">2028년 <em>CW-305</em> 출시가 전환의 첫 이정표임</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">실행 과제 7개의 분기별 일정과 마일스톤(2027~2029년)</p>
+        </header>
         <div class="slide-body" data-hd="body">
+          <!-- 간트. 칸 하나 = 1분기(2027 Q1부터 12칸). 막대는 시작 분기 칸에서 시작하고 폭 = 기간(분기) × 100%. 마름모는 마일스톤, 금색 마름모는 핵심 마일스톤. 점선 테두리 막대는 관문 통과 시에만 집행. 세로 점선은 약가 재평가 적용 시점(2027 Q2 초) -->
+          <div class="gantt" data-anim="fade-up" data-delay="2">
+            <div></div><div class="g-yr" style="grid-column: span 4">2027</div><div class="g-yr" style="grid-column: span 4">2028</div><div class="g-yr" style="grid-column: span 4">2029</div><div class="g-q" style="border-left: 0; padding-left: 0">과제와 예산</div><div class="g-q">Q1</div><div class="g-q">Q2</div><div class="g-q">Q3</div><div class="g-q">Q4</div><div class="g-q">Q1</div><div class="g-q">Q2</div><div class="g-q">Q3</div><div class="g-q">Q4</div><div class="g-q">Q1</div><div class="g-q">Q2</div><div class="g-q">Q3</div><div class="g-q">Q4</div><div class="g-lab">CW-305 허가와 출시<small>후기 임상 330억&nbsp;원</small></div><div class="g-cell"><div class="g-bar hi" style="left: 0; width: 600%"></div><div class="g-ms hi" style="left: 550%"></div><div class="g-mt hi" style="left: calc(550% + 12px)">출시 2028&nbsp;Q2</div></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-lab">당뇨 3제 복합제 3상<small>300억&nbsp;원, G2와 G3 통과 시</small></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"><div class="g-bar cond" style="left: 0; width: 1000%"></div><div class="g-ms" style="left: 0%"></div><div class="g-mt" style="left: calc(0% + 12px)">G2 통과 시 착수</div></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-lab">초기 파이프라인 2개 임상<small>540억&nbsp;원</small></div><div class="g-cell"></div><div class="g-cell"><div class="g-bar" style="left: 0; width: 1100%"></div><div class="g-ms" style="left: 650%"></div><div class="g-mt" style="left: calc(650% + 12px)">2상 완료</div></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-lab">제형 추가와 적응증 확대 3건<small>기존 연구비, 생동성 시험</small></div><div class="g-cell"><div class="g-bar" style="left: 0; width: 700%"></div><div class="g-ms" style="left: 250%"></div><div class="g-mt" style="left: calc(250% + 12px)">1건 출시</div><div class="g-ms" style="left: 450%"></div><div class="g-mt" style="left: calc(450% + 12px)">2건</div><div class="g-ms" style="left: 650%"></div><div class="g-mt" style="left: calc(650% + 12px)">3건</div></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-lab">오송 공장 자동화<small>396억&nbsp;원, 2단계</small></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"><div class="g-bar" style="left: 0; width: 800%"></div><div class="g-ms" style="left: 600%"></div><div class="g-mt" style="left: calc(600% + 12px)">1단계 가동</div><div class="g-ms" style="left: 800%"></div><div class="g-mt" style="left: calc(800% + 12px)">2단계 완료</div></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-lab">저마진 42개 품목 정리<small>186개에서 144개</small></div><div class="g-cell"><div class="g-bar" style="left: 0; width: 800%"></div><div class="g-ms" style="left: 350%"></div><div class="g-mt" style="left: calc(350% + 12px)">1차 20개</div><div class="g-ms" style="left: 750%"></div><div class="g-mt" style="left: calc(750% + 12px)">2차 22개</div></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-lab">동남아 3개국 진출<small>234억&nbsp;원</small></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"><div class="g-bar" style="left: 0; width: 900%"></div><div class="g-ms" style="left: 350%"></div><div class="g-mt" style="left: calc(350% + 12px)">베트남 출시</div></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-lab">이사회 품목 손익 보고<small>분기마다, 첫 보고 2027&nbsp;Q2</small></div><div class="g-cell"></div><div class="g-cell"><div class="g-ms" style="left: 20%; background: var(--c-n4)"></div></div><div class="g-cell"><div class="g-ms" style="left: 20%; background: var(--c-n4)"></div></div><div class="g-cell"><div class="g-ms" style="left: 20%; background: var(--c-n4)"></div></div><div class="g-cell"><div class="g-ms" style="left: 20%; background: var(--c-n4)"></div></div><div class="g-cell"><div class="g-ms" style="left: 20%; background: var(--c-n4)"></div></div><div class="g-cell"><div class="g-ms" style="left: 20%; background: var(--c-n4)"></div></div><div class="g-cell"><div class="g-ms" style="left: 20%; background: var(--c-n4)"></div></div><div class="g-cell"><div class="g-ms" style="left: 20%; background: var(--c-n4)"></div></div><div class="g-cell"><div class="g-ms" style="left: 20%; background: var(--c-n4)"></div></div><div class="g-cell"><div class="g-ms" style="left: 20%; background: var(--c-n4)"></div></div><div class="g-cell"><div class="g-ms" style="left: 20%; background: var(--c-n4)"></div></div>
+            <div class="g-mark" style="left: calc(19cqw + (100% - 19cqw) / 12)"></div>
+          </div>
+          <p class="side-txt" style="margin-top: 1.4cqh; color: var(--c-accent); font-weight: 600">세로 점선: 2027년 약가 재평가 적용(2분기 초). 크림 테두리의 금색 마름모: 이사회 승인 핵심 마일스톤. 점선 막대: 관문 통과 시 집행</p>
+        </div>
+        <div class="slide-foot">
+          <span class="fn"><i>출처: 전략기획실 실행 계획안, 2026.11</i></span>
+          <span class="docno">청운제약 전략기획실 · 문서 <b>SP-2612</b></span>
+        </div>
+      </section>
 
-          <!-- 2×2 cycle grid -->
-          <div class="cycle-grid" data-anim="fade-up" data-delay="2">
-            <!-- Step 01: top-left -->
-            <div class="cycle-step">
-              <div class="cycle-num">01</div>
-              <div class="cycle-title">손익 집계</div>
-              <div class="cycle-desc">
-                분기 마감 후 2주 안에 전 품목의 손익을 집계함.
-              </div>
+      <section class="slide dark slide--kpi has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>III</b>투자와 재무 · 재무 목표</span>
+          <div class="prog"><span>I 진단</span><span>II 방안</span><span class="on">III 재무</span></div>
+          <span class="chrome-doc">기밀 · 이사회 보고 · 2026.12</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">2029년 영업이익률 목표는 <em>12%</em>임</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">2029년 재무 목표와 영업이익 증가 요인(억&nbsp;원, %, 2026년 대비)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
+          <div class="two" style="grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; gap: 2cqh 0" data-anim="fade-up" data-delay="2">
+            <!-- KPI 카드. 진행 막대 폭 = 2026 값 ÷ 2029 목표(6,200 ÷ 8,000 = 78%, 520 ÷ 960 = 54%, 8.4 ÷ 12.0 = 70%).
+                 무대응 영업이익 = 520 + 기존 개량신약 연 8% 성장(43, 89, 139) - 약가(144, 174, 205) - 원료 33 - 저마진 물량 감소(6, 12, 18) = 2027년 380, 2028년 390, 2029년 403.
+                 계획 영업이익 2027년 265, 2028년 505, 2029년 960. 증분 현금 = (계획 - 무대응 - 정리 효과 0, 25, 51) + 비용 처리 R&D 180 + 투자 상각(0, 25, 77) = 65, 295, 763. 누적 65, 360, 1,123. 2030년을 2029년과 같게 두면 1,886으로 1,800을 넘음(전환 계획 전체 기준 2030년).
+                 투자분만: 인력 재배치 몫(기존 품목 16%와 8%의 매출 차이 113, 253, 423 × 36% = 41, 91, 152)과 제형 추가 몫(50, 250, 500 × 36% = 18, 90, 180)을 빼면 6, 114, 431. 누적 6, 120, 551, 2030년 982, 2031년 1,413, 2032년 1,844로 1,800을 넘음. 넷째 카드 진행 막대 = 2029년까지 누적 551 ÷ 1,800 = 30.6% -->
+            <div class="kpis">
+              <div class="kpi"><span class="kicker">매출</span><div class="kpi-v">8,000<small>억&nbsp;원</small></div><div class="kpi-cmp"><span>2026E <b>6,200</b>, 목표의 78%</span><span>+29%</span></div><div class="kpi-prog"><i style="width: 77.5%"></i></div></div>
+              <div class="kpi"><span class="kicker">영업이익</span><div class="kpi-v">960<small>억&nbsp;원</small></div><div class="kpi-cmp"><span>2026E <b>520</b>, 목표의 54%</span><span>+440</span></div><div class="kpi-prog"><i style="width: 54.2%"></i></div></div>
+              <div class="kpi hi"><span class="kicker">영업이익률</span><div class="kpi-v">12.0<small>%</small></div><div class="kpi-cmp"><span>2026E <b>8.4%</b>, 목표의 70%</span><span>+3.6%p</span></div><div class="kpi-prog"><i style="width: 70%"></i></div></div>
+              <div class="kpi"><span class="kicker">1,800억&nbsp;원 투자분 회수<span class="fr">①</span></span><div class="kpi-v">2032년</div><div class="kpi-cmp"><span>인력 재배치와 제형 추가 포함 시 <b>2030년</b></span></div><div class="kpi-prog"><i style="width: 30.6%"></i></div></div>
             </div>
-
-            <!-- Arrow right: col 2 row 1 -->
-            <div class="cycle-arrow">→</div>
-
-            <!-- Step 02: top-right -->
-            <div class="cycle-step">
-              <div class="cycle-num">02</div>
-              <div class="cycle-title">기준 대조</div>
-              <div class="cycle-desc">
-                이익률 3% 미만이 2분기 이어진 품목을 정리 후보로 올림.
-              </div>
+            <!-- 기여 막대(양방향). 폭(cqw) = 금액의 절댓값 × 0.03. 760 + 51 + 60 + 64 - 205 - 33 - 180 - 77 = 440 -->
+            <div class="bridge">
+              <div class="kicker" style="margin-bottom: 0.6cqh">영업이익 증가 440억&nbsp;원의 구성(2026년 대비 2029년, 억&nbsp;원)<span class="fr">②</span></div>
+              <div class="br-row"><span>개량신약 매출 증가</span><div class="br-pos"><i style="width: 22.80cqw"></i><b>+760</b><small>증분 매출 2,110억&nbsp;원 × 공헌이익률 36%</small></div></div><div class="br-row"><span>저마진 품목 정리</span><div class="br-pos"><i style="width: 1.53cqw"></i><b>+51</b><small>품목 정리와 유지비 절감</small></div></div><div class="br-row"><span>자동화 원가 절감</span><div class="br-pos"><i style="width: 1.80cqw"></i><b>+60</b><small>오송 자동화</small></div></div><div class="br-row"><span>동남아 판매</span><div class="br-pos"><i style="width: 1.92cqw"></i><b>+64</b><small>매출 320억&nbsp;원</small></div></div><div class="br-row"><span>약가 인하</span><div class="br-neg"><b>-205</b><i style="width: 6.15cqw"></i></div><div class="br-pos"><small>재평가 -144, 연 1% -61</small></div></div><div class="br-row"><span>원료 단가 연간 반영</span><div class="br-neg"><b>-33</b><i style="width: 0.99cqw"></i></div><div class="br-pos"><small>8월 인상분 연간 반영</small></div></div><div class="br-row"><span>R&amp;D 비용 증가</span><div class="br-neg"><b>-180</b><i style="width: 5.40cqw"></i></div><div class="br-pos"><small>초기 파이프라인 2개</small></div></div><div class="br-row"><span>상각비 증가</span><div class="br-neg"><b>-77</b><i style="width: 2.31cqw"></i></div><div class="br-pos"><small>설비와 CW-305 상각</small></div></div><div class="br-row tot"><span>합계</span><div class="br-pos"><b>+440억&nbsp;원</b><small>2026년 520억&nbsp;원에서 2029년 960억&nbsp;원</small></div></div>
             </div>
+            <p class="side-txt br-na">무대응이면 2029년 영업이익은 403억&nbsp;원(6.5%)에 그침. 기존 개량신약 성장만으로는 약가와 원가 부담을 메우지 못함. 인력 재배치와 제형 추가 3건은 투자 없이도 할 수 있어 투자분 회수에서는 뺌.</p>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span class="fn"><i>① 무대응 대비 누적 증분 현금, 2030년부터 2029년 수준 가정</i><i>② 후기 임상 10년, 설비 8년 상각. 초기 R&amp;D 비용. 동남아 234억&nbsp;원은 선급 수수료로 공헌이익에 반영</i><i>출처: 중기 손익 계획</i></span>
+          <span class="docno">청운제약 전략기획실 · 문서 <b>SP-2612</b></span>
+        </div>
+      </section>
 
-            <!-- Arrow down: col 1 row 2 -->
-            <div class="cycle-arrow">↓</div>
-
-            <!-- Empty center: col 2 row 2 -->
-            <div></div>
-
-            <!-- Arrow down: col 3 row 2 -->
-            <div class="cycle-arrow">↓</div>
-
-            <!-- Step 04: bottom-left -->
-            <div class="cycle-step">
-              <div class="cycle-num">04</div>
-              <div class="cycle-title">이사회 보고</div>
-              <div class="cycle-desc">
-                결정 내역과 이익 영향을 다음 분기 이사회에 보고함.
-              </div>
-            </div>
-
-            <!-- Arrow left: col 2 row 3 -->
-            <div class="cycle-arrow">←</div>
-
-            <!-- Step 03: bottom-right -->
-            <div class="cycle-step">
-              <div class="cycle-num">03</div>
-              <div class="cycle-title">정리 결정</div>
-              <div class="cycle-desc">
-                경영위원회가 판매 중단 또는 가격 조정을 결정함.
-              </div>
+      <section class="slide light slide--risk has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>III</b>투자와 재무 · 위험 관리</span>
+          <div class="prog"><span>I 진단</span><span>II 방안</span><span class="on">III 재무</span></div>
+          <span class="chrome-doc">기밀 · 이사회 보고 · 2026.12</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">핵심 위험 5건은 <em>조기 경보</em> 지표로 관리함</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">위험별 발생 가능성, 2029년 이익 영향, 대응과 경보 기준(억&nbsp;원)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
+          <!-- 위험 표. 가능성 점: 3개 50% 이상, 2개 20~50%, 1개 20% 미만. 영향 막대 폭(cqw) = 영향의 절댓값 × 0.05.
+               R1 = -(800 - 250) × 36% + 상각 지연 8 = -190, R2 = -3,040 × 2% = -61, R3 = -수입 원료 520 × 10% = -52, R4 = -320 × 50% × 20% = -32, R5 = -(500 - 250) × 36% = -90. 합계 -425, 960 - 425 = 535, 매출 8,000 - 550 - 61 - 160 - 250 = 6,979, 535 ÷ 6,979 = 7.7% -->
+          <div data-anim="fade-up" data-delay="2">
+            <table class="tbl tbl-lg">
+              <thead><tr><th style="width: 21%">위험</th><th style="width: 8%">가능성</th><th style="width: 14%">이익 영향</th><th>대응</th><th style="width: 20%">조기 경보 기준</th><th style="width: 9%">담당</th></tr></thead>
+              <tbody><tr><td style="font-weight: 700">R1 CW-305 허가 1년 지연</td><td><span class="dots"><b>●</b><b>●</b><s>●</s></span></td><td><div class="inbar"><i style="width: 9.50cqw; background: var(--c-bg)"></i><span>-190</span></div></td><td>후기 임상 예산 우선 집행, 허가 전담팀 운영</td><td>허가 보완 요구 2회 이상</td><td>개발본부</td></tr><tr><td style="font-weight: 700">R2 약가 추가 인하 2%</td><td><span class="dots"><b>●</b><b>●</b><s>●</s></span></td><td><div class="inbar"><i style="width: 3.05cqw; background: var(--c-bg)"></i><span>-61</span></div></td><td>저마진 품목 정리를 1년 앞당김</td><td>재평가 예고 고시</td><td>전략기획실</td></tr><tr><td style="font-weight: 700">R3 원료 단가 10% 추가 상승</td><td><span class="dots"><b>●</b><b>●</b><s>●</s></span></td><td><div class="inbar"><i style="width: 2.60cqw; background: var(--c-bg)"></i><span>-52</span></div></td><td>물량 80%는 2028년까지 고정 단가. 2029년 갱신은 공급처 2곳 경쟁 입찰로 인상 폭을 낮춤</td><td>수입 단가 2분기 연속 +5%</td><td>구매팀</td></tr><tr><td style="font-weight: 700">R4 동남아 판매 부진</td><td><span class="dots"><b>●</b><s>●</s><s>●</s></span></td><td><div class="inbar"><i style="width: 1.60cqw; background: var(--c-bg)"></i><span>-32</span></div></td><td>파트너 공동 판매로 고정비 최소화</td><td>출시 2분기 매출 목표 50% 미만</td><td>해외사업팀</td></tr><tr><td style="font-weight: 700">R5 제형 추가 3건 출시 1년 지연</td><td><span class="dots"><b>●</b><b>●</b><s>●</s></span></td><td><div class="inbar"><i style="width: 4.50cqw; background: var(--c-bg)"></i><span>-90</span></div></td><td>생동성 시험 기관 2곳에 나눠 맡김</td><td>시험 일정 1분기 이상 지연</td><td>개발본부</td></tr><tr class="tot"><td>5건 동시 발생</td><td></td><td>-425</td><td colspan="3">2029년 영업이익 535억&nbsp;원, 매출 6,979억&nbsp;원의 7.7%. 무대응 6.5%보다 높음</td></tr></tbody>
+            </table>
+            <div class="panel rk-note">
+              <span class="kicker">읽는 법</span>
+              <p>가능성 <b>●●●</b> 50% 이상, <b>●●</b> 20~50%, <b>●</b> 20% 미만. 영향은 2029년 한 해 영업이익 기준<span class="fr">①</span>.</p>
+              <span class="kicker">보고 체계</span>
+              <p>경보 기준을 넘으면 경영위원회가 2주 안에 대응안을 정하고, 다음 분기 이사회에 품목 손익과 함께 보고함.</p>
             </div>
           </div>
         </div>
-
         <div class="slide-foot">
-          <span class="label muted">청운제약 · 2026.12</span>
+          <span class="fn"><i>① R1은 CW-305 매출 550억&nbsp;원 감소 × 36%에서 늦어진 상각 8억&nbsp;원을 뺌. R5는 매출 250억&nbsp;원 감소 × 36%</i><i>출처: 전략기획실 위험 분석, 2026.11</i></span>
+          <span class="docno">청운제약 전략기획실 · 문서 <b>SP-2612</b></span>
+        </div>
+      </section>
+
+      <!-- 20 · 마무리(dark). 결의 요청 3건, 다음 단계, 담당자와 연락처, 금색 이중 괘선 -->
+      <section class="slide dark slide--end" data-hd-skip>
+        <div class="chap-top" data-anim="fade-in" data-delay="0">
+          <span class="label muted">이사회 결의 요청</span>
+          <span class="label muted">기밀 · 이사회 보고 · 2026.12</span>
+        </div>
+        <div class="dbl" data-anim="reveal-right" data-delay="0"></div>
+        <div class="end-main">
+          <span class="kicker" data-anim="fade-in" data-delay="1">12월 18일 정기 이사회 · 안건 제3호</span>
+          <h1 class="h1" data-anim="fade-up" data-delay="1">결의 <em>3건</em>의 승인을 요청함</h1>
+          <div class="decide" data-anim="fade-up" data-delay="2">
+            <div><span class="d-no">결의 1 · 투자 총액</span><div class="d-amt">1,800억&nbsp;원</div><p>2027~2029년 포트폴리오 전환 투자의 총액</p></div>
+            <div><span class="d-no">결의 2 · 결의 1 중 1차 집행</span><div class="d-amt">700억&nbsp;원</div><p>2027년 집행분. R&amp;D 520억&nbsp;원, 설비 120억&nbsp;원, 해외 60억&nbsp;원</p></div>
+            <div><span class="d-no">결의 3 · 관리 체계</span><div class="d-amt">분기 보고</div><p>품목 손익과 관문 결과의 분기별 이사회 보고</p></div>
+          </div>
+          <p class="end-cmp" data-anim="fade-up" data-delay="3">전환 계획을 하지 않으면 2029년 영업이익률은 6.5%에 머묾. 실행하면 <em>12.0%</em>로 회복함.</p>
+          <div class="next" data-anim="fade-up" data-delay="3">
+            <span>승인 후 일정</span>
+            <div><b>2027&nbsp;Q1</b>1차 집행 개시, 저마진 품목 정리 착수</div>
+            <div><b>2027&nbsp;Q2</b>1분기 품목 손익 첫 이사회 보고(4월)</div>
+            <div><b>2027&nbsp;Q4</b>저마진 품목 1차 20개 정리 완료</div>
+            <div><b>2028&nbsp;Q2</b>CW-305 출시, 1차 전환 점검</div>
+          </div>
+        </div>
+        <div class="dbl" data-anim="reveal-right" data-delay="4"></div>
+        <div class="end-meta" data-anim="fade-in" data-delay="4">
+          <span class="label muted">전략기획실장 한도윤 · strategy@cheongwoon.example · 내선 2400</span>
+          <span class="docno">청운제약 전략기획실 · 문서 <b>SP-2612</b></span>
         </div>
       </section>
     </div>

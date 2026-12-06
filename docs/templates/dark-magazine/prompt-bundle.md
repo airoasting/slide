@@ -122,7 +122,7 @@
 - 다크 슬라이드 하단 footer `.slide-foot`: 좌측 `.label.muted` + 우측 `.label.muted`, 상단 1px `--c-border` 라인.
 - 오렌지 슬라이드 상단 `.broadside-top-chrome`: `.corner-label`(섹션명) 하나. 라인 없음.
 - 액센트 룰 `.rule`: 36px × 2px 오렌지 막대. 다크 슬라이드의 헤드라인 직전 또는 카드 상단에서만 사용. 오렌지 슬라이드에서는 까만 막대(`#111111`)로 자동 전환.
-- 카테고리 라벨 `.kicker`: Pretendard 500, 0.72cqw, 0.14em 자간, 대문자, 색은 `--c-accent`(오렌지). 오렌지 슬라이드에서는 `rgba(17,17,17,0.55)` 다크 잉크로 자동 전환.
+- 카테고리 라벨 `.kicker`: Pretendard 500, 15px(`--sz-label` 0.9375cqw), 0.14em 자간, 대문자, 색은 `--c-accent`(오렌지). 오렌지 슬라이드에서는 `rgba(17,17,17,0.55)` 다크 잉크로 자동 전환.
 - 쪽 번호: 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
 - 큰 인용부호 `.quote-mark`: Pretendard 10cqw 900, 오렌지. 인용 슬라이드에서만 사용.
 - bullet `.bullet-list li::before`: Pretendard 700의 `/` 글리프, 오렌지 컬러. 다크 매거진의 시그니처 불릿이다. ▪ ● → 같은 다른 글리프로 바꾸지 않는다.
@@ -145,13 +145,13 @@
 | 1 | 표지 | `.slide--cover.orange` | orange | 큰 디스플레이 타이틀 + 짧은 lede + 좌상 섹션명 |
 | 2 | 챕터 디바이더 | `.slide--chapter.orange` | orange | 섹션 진입. 큰 h1 + 한 줄 부제 |
 | 3 | 단일 명제 | `.slide--statement.dark` | dark | 핵심 한 명제(8단어 이내). `.h1.accent`로 오렌지 강조 |
-| 4 | 좌텍스트 + 우이미지 | `.slide--split.dark` | dark | 공통 헤더 블록. 콘텐츠 영역 좌측 kicker·리드·`.bullet-list`, 우측 `.split-art` 또는 placeholder |
+| 4 | 좌텍스트 + 우이미지 | `.slide--split.dark` | dark | 공통 헤더 블록. 콘텐츠 영역 좌측 kicker·리드·`.bullet-list`, 우측 `.split-art` 도식 SVG(회색 상자나 "사진" 자리표시 금지) |
 | 5 | 통계 카드 3·4개 | `.slide--stats` (`.dark` 또는 `.orange`) | both | `.stats-grid` 3열 (`.cols-4`로 4열). 각 `.stat-card`: 큰 숫자 + 라벨 + 작은 라벨 출처 |
 | 6 | 페이드 리스트 (3단계) | `.slide--fadelist.orange` | orange | "지난 / 이번 / 다음" 같은 3단 비교. 위로 갈수록 opacity 1 → 0.5 → 0.22 |
 | 7 | 헤드라인 + 불릿 | `.slide--list.dark` | dark | 공통 헤더 블록. 콘텐츠 영역 좌측 kicker + 큰 개수 숫자(`.list-big`), 우측 `.bullet-list` 최대 4 항목 |
 | 8 | 풀쿼트 | `.slide--quote.dark` | dark | 큰 오렌지 따옴표 + 3.8cqw 인용문 + attribution |
 | 9 | 좌우 비교 (Before/After) | `.slide--compare.dark` | dark | 좌 `.compare-panel.left`(다크), 우 `.compare-panel.panel-orange`(오렌지) |
-| 10 | 누적 막대 차트 | `.slide--chart.dark` | dark | `.bar-track` 4개 막대 + `.chart-baseline` + 출처 한 줄. 강조 막대만 `.accent` |
+| 10 | 막대 차트 | `.slide--chart.dark` | dark | `.bar-plot` 안 눈금선 4개(`.bar-grid`, 0~30) + `.bar-track` 4개 막대와 값 라벨 + `.bar-x-label` + 출처 한 줄. 강조 막대만 `.accent` |
 | 11 | 4단계 프로세스 | `.slide--diagram` (`.dark` 또는 `.orange`) | both | `.flow > .flow-step × N + .flow-arrow`. 각 step에 큰 번호 + 제목 + 설명 |
 | 12 | 도넛/파이 차트 | `.slide--pie.dark` | dark | `.pie-donut`(conic-gradient) + `.pie-legend`. 가장 큰 세그먼트만 오렌지 |
 | 13 | 우선순위 피라미드 | `.slide--pyramid.dark` | dark | `.pyramid > .pyr-level × 5`. 폭이 좁아질수록 오렌지 진해짐 |
@@ -164,7 +164,7 @@
 - 표지는 항상 §1. 한 덱에 한 번만 등장한다.
 - 섹션 진입은 §2. 한 덱에 2~4번 등장한다. 챕터 번호는 장의 순서가 아니라 챕터의 순서를 센다.
 - 단어 4~8개로 결판나는 핵심 명제는 §3. 길어지면 §7로 옮긴다.
-- 사진/일러스트가 있으면 §4. 없으면 `.split-art` SVG placeholder를 두거나 §7로 대체한다.
+- 사진/일러스트가 있으면 §4. 없으면 `.split-art`에 내용과 숫자가 맞는 도식 SVG를 그리거나 §7로 대체한다. 회색 상자나 "OO 사진" 자리표시는 두지 않는다.
 - 핵심 지표 3개는 §5(`.stats-grid` 3열). 4개면 `.stats-grid.cols-4`. 그 이상이면 별도 슬라이드로 나눈다.
 - "지난 → 이번 → 다음" 구조나 시간축 위 3단계 변화는 §6.
 - 단순 불릿 3~4개는 §7. 5개 이상이면 두 슬라이드로 나눈다.
@@ -218,7 +218,7 @@
 - 통계 카드(`.stat-card`):
   - `.stat-value`: 5.5cqw, Pretendard 900, 오렌지(다크) 또는 다크 잉크(오렌지). 숫자 + 단위.
   - `.stat-label`: 본문 톤, 한 문장으로 그 숫자가 무엇인지 풀어 쓴다.
-  - `.stat-note`: Pretendard 500, 0.9cqw, `--c-fg-3`. 출처 또는 시점 한 줄.
+  - `.stat-note`: Pretendard 400, 12px(0.75cqw), `--c-fg-3`. 출처 또는 시점 한 줄(주석 예외).
 - 본문 안의 강조어/숫자는 `<span class="accent">` 또는 `class="text-...":` 같은 임의 인라인 스타일이 아닌, 본 템플릿이 정의한 `.accent` 클래스로만 처리한다.
 
 ### 4.4 출처
@@ -379,7 +379,7 @@ After (오렌지 슬라이드, 통계 카드 3개)
 - 모든 헤드라인, 리드, 본문, 라벨, 숫자, 출처.
 - 표지 lockup, 표지 footer 좌/우.
 - 통계 카드의 `.stat-value`, `.stat-label`, `.stat-note`.
-- 차트 막대의 `--bar-h` 백분율, `.bar-val` 라벨, `.bar-x-label` 카테고리, `.accent` 클래스 위치(강조 막대 1개).
+- 차트 막대의 `--v` 값(막대와 `.bar-val`에 같은 값, 높이는 `--v / 30`으로 계산하므로 눈금 최댓값이 바뀌면 CSS의 30과 `.bar-grid` 눈금을 함께 바꾼다), `.bar-val` 라벨, `.bar-x-label` 카테고리, `.accent` 클래스 위치(강조 막대 1개).
 - 도넛 conic-gradient 비율, `.pie-item-val` 숫자, `.pie-item-label`.
 - 비교 패널의 좌/우 헤드라인, 본문, `.bullet-list`. 우측 패널은 항상 "결과/이후" 쪽.
 
@@ -528,7 +528,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 | 표지 (`.slide--cover.orange`) | 오렌지 배경 슬라이드. 좌상 작은 섹션명 lockup, 중앙·하단 큰 디스플레이(80~120pt, Pretendard 900), 하단 footer 좌/우 분할 |
 | 챕터 (`.slide--chapter.orange`) | 오렌지 배경. 상단 작은 챕터 번호 + 큰 h1 (60~80pt, Pretendard 800) + 짧은 lead |
 | 단일 명제 (`.slide--statement.dark`) | 다크 배경. 상단 chrome + 중앙 h1 (50~70pt, Pretendard 800), 마지막 단어만 오렌지 |
-| 좌텍스트 + 우이미지 (`.slide--split.dark`) | 다크 배경. 좌 텍스트 박스 + 우 이미지 placeholder 1:1 비율. 상단 공통 헤더(헤드라인 + 명사형 서브타이틀), 좌측에 kicker(오렌지) + 리드 + bullet 3개 |
+| 좌텍스트 + 우이미지 (`.slide--split.dark`) | 다크 배경. 좌 텍스트 박스 + 우 도식 일러스트 1:1 비율. 상단 공통 헤더(헤드라인 + 명사형 서브타이틀), 좌측에 kicker(오렌지) + 리드 + bullet 3개 |
 | 통계 카드 (`.slide--stats`) | 3 또는 4컬럼 분할. 각 컬럼: 상단 1px 보더, 큰 숫자(60~80pt 오렌지 또는 `#111`) + 한 문장 라벨 + 작은 라벨 출처 |
 | 페이드 리스트 (`.slide--fadelist.orange`) | 오렌지 배경. 우상에 단어 3개를 위에서 아래로 opacity 1 → 0.5 → 0.22로 쌓고, 좌하에 큰 디스플레이 |
 | 헤드라인 + 불릿 (`.slide--list.dark`) | 다크 배경. 상단 공통 헤더, 좌측 kicker + 큰 개수 숫자, 우측 불릿 리스트(슬래시 글리프 오렌지) |
@@ -564,7 +564,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 - 슬라이드는 언제나 16:9다. 창 비율이 달라도 16:9 무대는 그대로이고, 무대 바깥 여백은 화면에서 검정으로 칠한다. 원래 페이지 배경은 무대 안에만 남는다.
 - 우측 하단에 조작 바를 둔다. 순서는 이전 버튼, 쪽수(`3 / 10` 형식), 다음 버튼, 세로 구분선, 전체화면 버튼이다. 어두운 반투명 바탕의 둥근 바이고, 마우스를 움직이면 나타났다가 잠시 뒤 사라진다. 첫 장에서는 이전 버튼이, 마지막 장에서는 다음 버튼이 흐려진다.
 - 방향키로 넘기고, F 키로 전체화면을 켜고 끈다. 조작 바 위의 클릭은 슬라이드 넘김으로 전달하지 않는다.
-- 인쇄와 PDF 저장에서는 조작 바가 숨고, 한 장이 한 쪽으로 나온다.
+- 인쇄와 PDF 저장에서는 조작 바가 숨고, 한 장이 한 쪽으로 나온다. 등장 애니메이션과 차트(막대, 도넛, 숫자)는 끝난 상태로 찍힌다. 장을 고치면 `@media print` 블록이 새 애니메이션도 끄는지 확인한다.
 - 이 템플릿의 조작 바는 `</body>` 바로 앞의 `<div class="sl-fs sl-nav">` 블록(스타일과 스크립트 포함)이다. 이 블록과 `<style id="sl-169">` 무대 CSS는 고치지 않고 그대로 옮긴다. 쪽수는 화면에 보이는 `.slide`(없으면 `section`)를 세어 스스로 맞추므로, 장을 더하거나 빼도 손댈 곳이 없다.
 
 ---
@@ -643,8 +643,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         --sz-h3: 2.8cqw; /* sub-headline                                  */
         --sz-lead: 1.6cqw; /* lead paragraph                                */
         --sz-body: 1.2cqw; /* body text                                     */
-        --sz-caption: 0.9cqw; /* captions, footnotes                           */
-        --sz-label: 0.72cqw; /* chrome labels, metadata                      */
+        --sz-caption: 0.9375cqw; /* captions, 15px at 1600 (15px 하한)        */
+        --sz-label: 0.9375cqw; /* chrome labels, metadata, 15px at 1600       */
 
         /* ── Spacing ─────────────────────────────────────────────────────── */
         --pad-x: 5.5cqw; /* tighter than skeleton, type fills the space  */
@@ -1456,26 +1456,62 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         justify-content: flex-end;
         min-height: 0;
       }
+      /* 막대 그래프. 눈금은 0~30(억 원), 막대 높이와 값 라벨 위치는 --v / 30 비율로 계산한다.
+         왼쪽 4cqw는 눈금 숫자 자리다. */
+      .bar-plot {
+        position: relative;
+        height: 34cqh;
+        padding-left: 4cqw;
+        border-bottom: 1px solid var(--c-fg-3);
+      }
+      .bar-grid {
+        position: absolute;
+        inset: 0 0 0 4cqw;
+        pointer-events: none;
+      }
+      .bar-grid span {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: calc(var(--v) / 30 * 100%);
+        border-top: 1px dashed var(--c-border);
+      }
+      .bar-grid span::before {
+        content: attr(data-v);
+        position: absolute;
+        right: calc(100% + 1cqw);
+        top: 0;
+        transform: translateY(-50%);
+        font-family: var(--f-mono);
+        font-size: var(--sz-label);
+        font-variant-numeric: tabular-nums;
+        color: var(--c-fg-2);
+        white-space: nowrap;
+      }
       .bar-track {
-        height: 30cqh;
+        position: relative;
+        height: 100%;
         display: flex;
-        align-items: flex-end;
         gap: 4cqw;
       }
       .bar-col {
         flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: flex-end;
-        gap: 1cqh;
+        position: relative;
         height: 100%;
       }
       .bar-fill {
-        width: 100%;
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
         background: var(--c-fg-3);
-        height: var(--bar-h, 0);
+        height: calc(var(--v, 0) / 30 * 100%);
         transform-origin: bottom;
+      }
+      .bar-col .bar-val {
+        position: absolute;
+        left: 0;
+        bottom: calc(var(--v, 0) / 30 * 100% + 1cqh);
       }
       .slide.is-active .bar-fill {
         animation-name: kBarRise;
@@ -1506,7 +1542,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       .bar-x-row {
         display: flex;
         gap: 4cqw;
-        margin-top: 0.8cqh;
+        margin-top: 1cqh;
+        padding-left: 4cqw;
       }
       .bar-x-row .bar-x-label {
         flex: 1;
@@ -1524,7 +1561,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         font-family: var(--f-mono);
         font-size: var(--sz-caption);
         letter-spacing: 0.1em;
-        color: var(--c-fg-3);
+        color: var(--c-fg-2);
         white-space: nowrap;
         text-transform: uppercase;
       }
@@ -1666,13 +1703,13 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
           from -90deg,
           #000 0deg,
           #000 var(--donut-reveal),
-          transparent var(--donut-reveal)
+          transparent calc(var(--donut-reveal) + 0.5deg)
         );
         mask: conic-gradient(
           from -90deg,
           #000 0deg,
           #000 var(--donut-reveal),
-          transparent var(--donut-reveal)
+          transparent calc(var(--donut-reveal) + 0.5deg)
         );
       }
       .slide.is-active .pie-donut {
@@ -1986,6 +2023,16 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         letter-spacing: -0.04em;
         color: var(--c-accent);
       }
+
+      /* 인쇄. 모든 장을 한 쪽씩 세로로 늘어놓고, 등장 효과와 차트는 끝난 상태로 찍는다. */
+      @media print {
+        html, body { height: auto; overflow: visible; }
+        #deck { display: block; height: auto; transform: none !important; transition: none; }
+        .slide { break-after: page; page-break-after: always; }
+        [data-anim] { opacity: 1 !important; animation: none !important; clip-path: none !important; transform: none !important; }
+        .bar-fill { animation: none !important; transform: none !important; }
+        .pie-donut { animation: none !important; -webkit-mask: none !important; mask: none !important; }
+      }
     </style>
   <style id="sl-169">
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
@@ -2156,17 +2203,17 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
                 x="60"
                 y="80"
                 font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
-                font-size="14"
+                font-size="22"
                 fill="#888880"
-                letter-spacing="2.5"
+                letter-spacing="2"
               >COVER</text>
               <text
                 x="740"
                 y="80"
                 font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
-                font-size="14"
+                font-size="22"
                 fill="#888880"
-                letter-spacing="2.5"
+                letter-spacing="2"
                 text-anchor="end"
               >FIELDNOTE</text>
               <line x1="60" y1="100" x2="740" y2="100" stroke="#282826" stroke-width="1" />
@@ -2192,10 +2239,10 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
               <line x1="60" y1="510" x2="740" y2="510" stroke="#282826" stroke-width="1" />
               <text
                 x="60"
-                y="540"
+                y="548"
                 font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
-                font-size="12"
-                fill="#505048"
+                font-size="22"
+                fill="#888880"
                 letter-spacing="2"
               >2026 / VOL 01 / FIELDNOTE</text>
             </svg>
@@ -2405,30 +2452,37 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         </div>
         <div class="slide-body" data-hd="body">
           <div class="chart-wrapper" data-anim="fade-up" data-delay="2">
-            <div class="bar-track">
+            <div class="bar-plot" role="img" aria-label="분기별 매출. 1분기 12억 원, 2분기 17억 원, 3분기 21억 원, 4분기 28억 원">
+              <div class="bar-grid" aria-hidden="true">
+                <span data-v="0" style="--v: 0"></span>
+                <span data-v="10" style="--v: 10"></span>
+                <span data-v="20" style="--v: 20"></span>
+                <span data-v="30억" style="--v: 30"></span>
+              </div>
+              <div class="bar-track">
               <div class="bar-col">
-                <span class="bar-val">12억</span>
-                <div class="bar-fill" style="--bar-h: 12cqh"></div>
+                <div class="bar-fill" style="--v: 12"></div>
+                <span class="bar-val" style="--v: 12">12억</span>
               </div>
               <div class="bar-col">
-                <span class="bar-val">17억</span>
-                <div class="bar-fill" style="--bar-h: 17cqh"></div>
+                <div class="bar-fill" style="--v: 17"></div>
+                <span class="bar-val" style="--v: 17">17억</span>
               </div>
               <div class="bar-col">
-                <span class="bar-val">21억</span>
-                <div class="bar-fill" style="--bar-h: 21cqh"></div>
+                <div class="bar-fill" style="--v: 21"></div>
+                <span class="bar-val" style="--v: 21">21억</span>
               </div>
               <div class="bar-col">
-                <span class="bar-val hi">28억</span>
-                <div class="bar-fill accent" style="--bar-h: 28cqh"></div>
+                <div class="bar-fill accent" style="--v: 28"></div>
+                <span class="bar-val hi" style="--v: 28">28억</span>
+              </div>
               </div>
             </div>
-            <div class="chart-baseline"></div>
             <div class="bar-x-row">
-              <span class="bar-x-label">Q1</span>
-              <span class="bar-x-label">Q2</span>
-              <span class="bar-x-label">Q3</span>
-              <span class="bar-x-label">Q4</span>
+              <span class="bar-x-label">1분기</span>
+              <span class="bar-x-label">2분기</span>
+              <span class="bar-x-label">3분기</span>
+              <span class="bar-x-label">4분기</span>
             </div>
           </div>
           <p class="chart-source" data-anim="fade-in" data-delay="3">
@@ -2504,9 +2558,9 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
               style="
                 background: conic-gradient(
                   var(--c-accent) 0% 40%,
-                  #3a3a38 40% 68%,
-                  #555550 68% 88%,
-                  #282826 88% 100%
+                  #b8b4ac 40% 68%,
+                  #66665e 68% 88%,
+                  #3a3a38 88% 100%
                 );
               "
             ></div>
@@ -2520,17 +2574,17 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
                 <span class="pie-item-val">40%</span>
               </div>
               <div class="pie-item">
-                <div class="pie-swatch" style="background: #3a3a38"></div>
+                <div class="pie-swatch" style="background: #b8b4ac"></div>
                 <span class="pie-item-label">필드노트</span>
                 <span class="pie-item-val">28%</span>
               </div>
               <div class="pie-item">
-                <div class="pie-swatch" style="background: #555550"></div>
+                <div class="pie-swatch" style="background: #66665e"></div>
                 <span class="pie-item-label">B사</span>
                 <span class="pie-item-val">20%</span>
               </div>
               <div class="pie-item">
-                <div class="pie-swatch" style="background: #282826"></div>
+                <div class="pie-swatch" style="background: #3a3a38"></div>
                 <span class="pie-item-label">기타</span>
                 <span class="pie-item-val">12%</span>
               </div>

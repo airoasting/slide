@@ -818,19 +818,19 @@
         <line x1="70" y1="380" x2="730" y2="380" stroke="#0E1A2E" stroke-width="1.5"/>
         <line x1="70" y1="30" x2="70" y2="380" stroke="#0E1A2E" stroke-width="1.5"/>
         <g stroke="#8E9AAD" stroke-dasharray="4 5" stroke-width="1.2"><line x1="398" y1="30" x2="398" y2="380"/><line x1="70" y1="161" x2="730" y2="161"/></g>
-        <g class="mono" font-size="14" fill="#56627A">
+        <g class="mono" font-size="15" fill="#56627A">
           <text x="404" y="50">전사 12.4%</text>
           <text x="76" y="155">전사 7.5%</text>
           <text x="722" y="150" text-anchor="end">고성장 · 고수익</text>
         </g>
-        <g class="mono" font-size="14" fill="#56627A" text-anchor="middle">
+        <g class="mono" font-size="15" fill="#56627A" text-anchor="middle">
           <text x="70" y="402">-5</text><text x="164.3" y="402">0</text><text x="258.6" y="402">5</text><text x="352.9" y="402">10</text><text x="447.1" y="402">15</text><text x="541.4" y="402">20</text><text x="635.7" y="402">25</text><text x="718" y="402">30</text>
           <text x="400" y="436">매출 성장률 (YoY, %)</text>
         </g>
-        <g class="mono" font-size="14" fill="#56627A" text-anchor="end">
+        <g class="mono" font-size="15" fill="#56627A" text-anchor="end">
           <text x="60" y="384">0</text><text x="60" y="296.5">3</text><text x="60" y="209">6</text><text x="60" y="121.5">9</text><text x="60" y="34">12</text>
         </g>
-        <text class="mono" font-size="14" fill="#56627A" transform="translate(22 205) rotate(-90)" text-anchor="middle">영업이익률 (%)</text>
+        <text class="mono" font-size="15" fill="#56627A" transform="translate(22 205) rotate(-90)" text-anchor="middle">영업이익률 (%)</text>
         <!-- bubbles: r = sqrt(rev)*2.2 -->
         <circle cx="203.9" cy="251.7" r="39.2" fill="#BCC6D3" fill-opacity="0.75"/>
         <circle cx="239.7" cy="117.5" r="33.8" fill="#BCC6D3" fill-opacity="0.75"/>
@@ -841,7 +841,7 @@
           <text x="239.7" y="122.3" fill="#0E1A2E">소스·양념</text>
           <text x="682.9" y="212.7" fill="#0E1A2E">해외</text>
           <text x="507.5" y="103" fill="#fff">간편식</text>
-          <text x="507.5" y="122" fill="#fff" font-size="14" font-weight="400">512억 원</text>
+          <text x="507.5" y="122" fill="#fff" font-size="15" font-weight="400">512억 원</text>
         </g>
       </svg>
       <div class="side">
@@ -923,12 +923,12 @@
           <text x="164" y="142" fill="#4A47D9" font-weight="600">자사몰  35%</text>
         </g>
         <g font-size="15" fill="#34425A">
-          <text x="518" y="317">17%  <tspan fill="#56627A" font-size="13">-1%p</tspan></text>
-          <text x="518" y="278">21%  <tspan fill="#56627A" font-size="13">-1%p</tspan></text>
-          <text x="518" y="190">30%  <tspan fill="#56627A" font-size="13">+1%p</tspan></text>
+          <text x="518" y="317">17%  <tspan fill="#56627A" font-size="15">-1%p</tspan></text>
+          <text x="518" y="278">21%  <tspan fill="#56627A" font-size="15">-1%p</tspan></text>
+          <text x="518" y="190">30%  <tspan fill="#56627A" font-size="15">+1%p</tspan></text>
           <text x="518" y="86" fill="#4A47D9" font-size="22" font-weight="600">41%  <tspan font-size="15">+6%p</tspan></text>
         </g>
-        <text class="mono" x="180" y="430" font-size="14" fill="#56627A" text-anchor="middle">90일 재구매율, %</text>
+        <text class="mono" x="180" y="430" font-size="15" fill="#56627A" text-anchor="middle">90일 재구매율, %</text>
       </svg>
       <div class="side">
         <span class="label">자사몰 고객 지표</span>
@@ -1086,7 +1086,7 @@
     var n1 = cp(done / 4, r - w), n2 = cp(done / 4, r + w);
     el('line', { x1: n1[0], y1: n1[1], x2: n2[0], y2: n2[1], stroke: C.ink, 'stroke-width': 4 }, s);
     var t1 = el('text', { x: 410, y: 408, 'text-anchor': 'end', 'font-size': 120, 'font-weight': 200, fill: C.ink, 'letter-spacing': -5 }, s); t1.textContent = 'Q' + done;
-    var t2 = el('text', { x: 410, y: 290, 'text-anchor': 'end', 'font-size': 14, fill: C.muted, 'font-family': 'Pretendard Variable, Pretendard, system-ui, sans-serif', 'letter-spacing': 1 }, s); t2.textContent = DATA.coverYearText;
+    var t2 = el('text', { x: 410, y: 290, 'text-anchor': 'end', 'font-size': 15, fill: C.muted, 'font-family': 'Pretendard Variable, Pretendard, system-ui, sans-serif', 'letter-spacing': 1 }, s); t2.textContent = DATA.coverYearText;
   });
   document.querySelectorAll('.bigarc').forEach(function (s) {
     var f = DATA.annualProgress; s.setAttribute('viewBox', '0 0 400 400');
@@ -1100,11 +1100,11 @@
     var edges = [0].concat(DATA.quarterMarks, [1]);
     for (var i = 0; i < 4; i++) {
       var mid = (edges[i] + edges[i + 1]) / 2, p = pt(cx, cy, r + w + 14, mid);
-      var tx = el('text', { x: p[0], y: p[1], 'font-size': 14, fill: i < DATA.quarterMarks.length ? C.ink : C.muted, 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'font-family': 'Pretendard Variable, Pretendard, system-ui, sans-serif' }, s); tx.textContent = 'Q' + (i + 1);
+      var tx = el('text', { x: p[0], y: p[1], 'font-size': 15, fill: i < DATA.quarterMarks.length ? C.ink : C.muted, 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'font-family': 'Pretendard Variable, Pretendard, system-ui, sans-serif' }, s); tx.textContent = 'Q' + (i + 1);
     }
     var t1 = el('text', { x: 46, y: 300, 'font-size': 84, 'font-weight': 200, fill: C.acc, 'letter-spacing': -4 }, s); t1.textContent = (f * 100).toFixed(1) + '%';
-    var t2 = el('text', { x: 50, y: 334, 'font-size': 14, fill: C.muted, 'font-family': 'Pretendard Variable, Pretendard, system-ui, sans-serif' }, s); t2.textContent = DATA.progressText;
-    var t3 = el('text', { x: 50, y: 214, 'font-size': 14, fill: C.muted, 'font-family': 'Pretendard Variable, Pretendard, system-ui, sans-serif', 'letter-spacing': 1 }, s); t3.textContent = 'FY2026 매출 진척';
+    var t2 = el('text', { x: 50, y: 334, 'font-size': 15, fill: C.muted, 'font-family': 'Pretendard Variable, Pretendard, system-ui, sans-serif' }, s); t2.textContent = DATA.progressText;
+    var t3 = el('text', { x: 50, y: 214, 'font-size': 15, fill: C.muted, 'font-family': 'Pretendard Variable, Pretendard, system-ui, sans-serif', 'letter-spacing': 1 }, s); t3.textContent = 'FY2026 매출 진척';
   });
 
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));

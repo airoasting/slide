@@ -87,7 +87,7 @@
 - 키커 `.kicker`: 번호 + 영문 대문자 라벨(Pretendard 500~600, 자간 0.12em) + 한글 소제목(Pretendard 500).
 - 본문: `clamp(10px, 1cqw, 19px)` 이상, 행간 1.45~1.55. `word-break: keep-all`을 유지한다.
 - 주석과 출처는 12px이다. 바닥글 `.ft`(주, 출처, 문서 번호)는 `0.75cqw`(1600×900에서 12px), 굵기 400, 보조 회색 `--g2`이고 `주:`, `출처:` 라벨도 굵게 하지 않는다. 15px 하한의 유일한 예외다.
-- 투사 가독성 하한: 최소 15px (0.95cqw). 1600×900 창에서 15px 미만 글자는 없다. 축 라벨, 범례, 데이터 라벨, 표, 키커, 태그, 스파인 라벨은 `clamp(15px, 0.95cqw, …)` 이상, 본문은 `1cqw` 이상이다. `em` 단위로 작게 줄이지 말고 `cqw`로 직접 지정한다. SVG 글자는 화면 배율을 곱한 값이 15px 이상이어야 한다(워터폴은 viewBox 기준 16 이상, 손실 타임라인은 12.5 이상).
+- 투사 가독성 하한: 최소 15px (0.95cqw). 1600×900 창에서 15px 미만 글자는 없다. 축 라벨, 범례, 데이터 라벨, 표, 키커, 태그, 스파인 라벨은 `clamp(15px, 0.95cqw, …)` 이상, 본문은 `1cqw` 이상이다. `em` 단위로 작게 줄이지 말고 `cqw`로 직접 지정한다. SVG 글자는 화면 배율을 곱한 값이 15px 이상이어야 한다(워터폴은 viewBox 기준 17 이상, 손실 타임라인은 15 이상).
 - 보조 글자는 바탕 대비 4.5:1 이상이다. 흰 바탕에서 `--g3`을 글자색으로 쓰지 않는다.
 - 자간을 넓히려고 글자 사이에 공백을 넣지 않는다. `letter-spacing`으로만 조절한다.
 - 기울임체는 쓰지 않는다.
@@ -878,7 +878,7 @@ PPTX 모드에서는 다음을 추가로 본다.
       <div class="wf-wrap">
         <!-- 워터폴 좌표: y = 540 − 값 × 0.31875 (0~1,600억), 막대 x = 80 + 순번 × 140 (순번 0~5), 폭 88. 감소 막대는 직전 막대 윗변에서 시작. 하한 200억 y = 476.25 -->
         <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="영업이익 워터폴">
-          <g class="svg-t" font-size="16" fill="#6E6E6E">
+          <g class="svg-t" font-size="17" fill="#6E6E6E">
             <line x1="56" y1="30" x2="980" y2="30" stroke="#E4E4E2"/><text x="48" y="34" text-anchor="end">1,600</text>
             <line x1="56" y1="157.5" x2="980" y2="157.5" stroke="#E4E4E2"/><text x="48" y="161.5" text-anchor="end">1,200</text>
             <line x1="56" y1="285" x2="980" y2="285" stroke="#E4E4E2"/><text x="48" y="289" text-anchor="end">800</text>
@@ -901,11 +901,11 @@ PPTX 모드에서는 다음을 추가로 본다.
           </g>
           <line x1="56" y1="476.25" x2="870" y2="476.25" stroke="#0B0B0B" stroke-width="3"/>
           <line x1="780" y1="476.25" x2="868" y2="476.25" stroke="#FFFFFF" stroke-width="3"/>
-          <text x="380" y="499" text-anchor="start" class="svg-t" font-size="16" font-weight="600" fill="#0B0B0B">하한 200억 (리스크 성향)</text>
+          <text x="380" y="499" text-anchor="start" class="svg-t" font-size="17" font-weight="600" fill="#0B0B0B">하한 200억 (리스크 성향)</text>
           <path d="M874 431.625 H890 V476.25 H874" fill="none" stroke="#0B0B0B" stroke-width="3"/>
-          <rect x="896" y="433" width="80" height="42" fill="#0B0B0B"/>
-          <text x="936" y="450" text-anchor="middle" class="svg-t" font-size="16" fill="#FFFFFF">여유</text>
-          <text x="936" y="468" text-anchor="middle" class="svg-t" font-size="16" font-weight="700" fill="#FFFFFF">140억</text>
+          <rect x="896" y="428" width="80" height="50" fill="#0B0B0B"/>
+          <text x="936" y="448" text-anchor="middle" class="svg-t" font-size="17" fill="#FFFFFF">여유</text>
+          <text x="936" y="470" text-anchor="middle" class="svg-t" font-size="17" font-weight="700" fill="#FFFFFF">140억</text>
           <g class="svg-t" font-size="18" font-weight="700" fill="#0B0B0B" text-anchor="middle">
             <text x="124" y="58">1,480</text>
             <text x="264" y="225">−420</text>
@@ -915,13 +915,13 @@ PPTX 모드에서는 다음을 추가로 본다.
             <text x="824" y="421">340</text>
           </g>
           <line x1="56" y1="540" x2="980" y2="540" stroke="#0B0B0B" stroke-width="2"/>
-          <g font-size="16" fill="#0B0B0B" text-anchor="middle" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif">
+          <g font-size="17" fill="#0B0B0B" text-anchor="middle" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif">
             <text x="124" y="566">2027 계획</text>
-            <text x="264" y="566">원자재</text><text x="264" y="587" fill="#6E6E6E" font-size="16">가격 +30%</text>
-            <text x="404" y="566">고객 감산</text><text x="404" y="587" fill="#6E6E6E" font-size="16">물량 −18%</text>
-            <text x="544" y="566">공급 중단</text><text x="544" y="587" fill="#6E6E6E" font-size="16">6주</text>
-            <text x="684" y="566">환율</text><text x="684" y="587" fill="#6E6E6E" font-size="16">원화 +15%</text>
-            <text x="824" y="566" font-weight="800">스트레스 결과</text><text x="824" y="587" fill="#6E6E6E" font-size="16">계획 대비 23%</text>
+            <text x="264" y="566">원자재</text><text x="264" y="587" fill="#6E6E6E" font-size="17">가격 +30%</text>
+            <text x="404" y="566">고객 감산</text><text x="404" y="587" fill="#6E6E6E" font-size="17">물량 −18%</text>
+            <text x="544" y="566">공급 중단</text><text x="544" y="587" fill="#6E6E6E" font-size="17">6주</text>
+            <text x="684" y="566">환율</text><text x="684" y="587" fill="#6E6E6E" font-size="17">원화 +15%</text>
+            <text x="824" y="566" font-weight="800">스트레스 결과</text><text x="824" y="587" fill="#6E6E6E" font-size="17">계획 대비 23%</text>
           </g>
         </svg>
         <div class="scn">
@@ -956,7 +956,7 @@ PPTX 모드에서는 다음을 추가로 본다.
       <div class="inc">
         <!-- 타임라인 좌표: 막대 중심 x = 40 + (10월 1일부터 지난 일수) × 15.08 (61일 = 920), 막대 폭 18. y = 320 − 손실액 × 9.259 (27억 = 250) -->
         <svg viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="손실 사건 타임라인">
-          <text x="0" y="14" class="svg-t" font-size="13" fill="#3A3A3A">손실액 (억 원)</text>
+          <text x="0" y="14" class="svg-t" font-size="15" fill="#3A3A3A">손실액 (억 원)</text>
           <rect x="121.5" y="70" width="18" height="250" fill="#0B0B0B"/>
           <rect x="332.6" y="310.74" width="18" height="9.26" fill="#A8A8A8" stroke="#0B0B0B" stroke-width="1.2"/>
           <rect x="543.7" y="264.44" width="18" height="55.56" fill="#A8A8A8" stroke="#0B0B0B" stroke-width="1.2"/>
@@ -965,24 +965,24 @@ PPTX 모드에서는 다음을 추가로 본다.
           <g text-anchor="middle">
             <text x="130.5" y="58" class="svg-t" font-size="24" font-weight="700" fill="#0B0B0B">27</text>
             <text x="152" y="100" text-anchor="start" font-size="15" font-weight="700" fill="#0B0B0B" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif">구미 2공장 전해액 저장소 화재</text>
-            <text x="152" y="120" text-anchor="start" font-size="13" fill="#6E6E6E" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif">설비 손상 19억, 가동 중단 3일 8억</text>
+            <text x="152" y="122" text-anchor="start" font-size="15" fill="#6E6E6E" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif">설비 손상 19억, 가동 중단 3일 8억</text>
             <text x="341.6" y="276" class="svg-t" font-size="16" font-weight="700" fill="#0B0B0B">1</text>
-            <text x="341.6" y="297" font-size="13" fill="#3A3A3A" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif">ERP 랜섬웨어 차단</text>
+            <text x="341.6" y="297" font-size="15" fill="#3A3A3A" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif">ERP 랜섬웨어 차단</text>
             <text x="552.7" y="230" class="svg-t" font-size="16" font-weight="700" fill="#0B0B0B">6</text>
-            <text x="552.7" y="251" font-size="13" fill="#3A3A3A" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif">니켈 납기 지연</text>
+            <text x="552.7" y="251" font-size="15" fill="#3A3A3A" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif">니켈 납기 지연</text>
             <text x="673.4" y="258" class="svg-t" font-size="16" font-weight="700" fill="#0B0B0B">3</text>
-            <text x="673.4" y="279" font-size="13" fill="#3A3A3A" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif">셀 케이스 불량 반품</text>
+            <text x="673.4" y="279" font-size="15" fill="#3A3A3A" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif">셀 케이스 불량 반품</text>
             <text x="869.4" y="276" class="svg-t" font-size="16" font-weight="700" fill="#0B0B0B">1</text>
-            <text x="869.4" y="297" font-size="13" fill="#3A3A3A" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif">협력사 작업자 부상</text>
+            <text x="869.4" y="297" font-size="15" fill="#3A3A3A" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif">협력사 작업자 부상</text>
           </g>
           <line x1="40" y1="320" x2="960" y2="320" stroke="#0B0B0B" stroke-width="2.5"/>
           <g stroke="#0B0B0B" stroke-width="1.5">
             <line x1="40" y1="320" x2="40" y2="330"/><line x1="251" y1="320" x2="251" y2="327"/><line x1="507.5" y1="320" x2="507.5" y2="330"/><line x1="718.6" y1="320" x2="718.6" y2="327"/><line x1="960" y1="320" x2="960" y2="330"/>
           </g>
-          <g class="svg-t" font-size="12.5" fill="#3A3A3A" text-anchor="middle">
+          <g class="svg-t" font-size="15" fill="#3A3A3A" text-anchor="middle">
             <text x="40" y="348">10.01</text><text x="251" y="348">10.15</text><text x="507.5" y="348">11.01</text><text x="718.6" y="348">11.15</text><text x="960" y="348">11.30</text>
           </g>
-          <g class="svg-t" font-size="12.5" fill="#6E6E6E" text-anchor="middle">
+          <g class="svg-t" font-size="15" fill="#6E6E6E" text-anchor="middle">
             <text x="130.5" y="370">10.07</text><text x="341.6" y="370">10.21</text><text x="552.7" y="370">11.04</text><text x="673.4" y="370">11.12</text><text x="869.4" y="370">11.25</text>
           </g>
         </svg>

@@ -1078,9 +1078,21 @@
   .s-stripe .qkicker, .s-stripe .qattr,
   .s-data .stat .lab-tag, .s-data .stat .desc, .s-data .eq .ticks .ticklab,
   .s-quote .qkicker, .s-quote .qattr-row .who-tag, .s-quote .qattr-row .meta-tag,
-  .s-cal .row.headrow > div, .s-cal .date-tag, .s-cal .ven, .s-cal .chip { font-size: 15px; }
+  .s-cal .row.headrow > div, .s-cal .date-tag, .s-cal .ven, .s-cal .chip ,
+  .s-cover .cfooter .nr, .s-cover .cfooter .stamp .lab2,
+  .s-manifesto .kicker, .s-colophon .ktag { font-size: 15px; }
   .hd-slide.s-catalogue .card .nm { font-size: 2.3cqw; letter-spacing: -0.03em; line-height: 1; }
   .hd-slide.s-catalogue .card .desc { font-size: 1.0625cqw; line-height: 1.55; }
+  /* 인쇄: 모든 장을 한 쪽씩, 전환과 등장 애니메이션 없이 찍는다 */
+  @media print {
+    html, body { height: auto; overflow: visible; background: var(--paper); }
+    .deck { position: static; display: block; }
+    .stage { width: 1600px; height: auto; overflow: visible; container-type: inline-size; }
+    .stage::before { display: none; }
+    .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1 !important; pointer-events: auto; transition: none !important; overflow: hidden; break-after: page; page-break-after: always; background: var(--paper); }
+    .slide *, .slide *::before, .slide *::after { animation: none !important; transition: none !important; }
+    .stage > .slide:last-of-type, .stage > .sl-cell:last-of-type > .slide { break-after: auto; page-break-after: auto; }
+  }
 </style>
 <style id="sl-169">
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.

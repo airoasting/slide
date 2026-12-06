@@ -41,7 +41,7 @@
 - 글꼴은 Pretendard 하나다. 모든 요소의 `font-family`는 `'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif` 한 스택이다. 디스플레이, 본문, 라벨, `.jp` 한자 장식이 모두 같은 스택이다.
 - CDN은 jsdelivr의 Pretendard Variable 링크 하나만 둔다. 다른 글꼴 import를 추가하지 않고, 다른 글꼴을 섞지 않는다.
 - 유틸리티 클래스와 굵기. `.disp` 900(line-height 0.84), `.disp-700` 700, `.micro` 700 대문자, `.body-tx` 400(line-height 1.5), `.mono` 400 + `tabular-nums`, `.jp` 500.
-- 위계는 굵기와 크기로 만든다. 디스플레이는 Pretendard 900이다. 표지 hero 숫자 clamp(120px~280px), 락업 clamp(56px~130px), 매니페스토 `.stmt` clamp(70px~168px), 콜로폰 `.ttl` clamp(80px~180px), 통계 `.vbig` clamp(110px~240px), 콘텐츠 장 헤드라인 2.8cqw(1600 기준 45px). 카드 제품명 `.nm`도 900 clamp(28px~48px)이다. 캘린더 제목 행과 kicker·라벨은 700, 서브타이틀은 700(1.5cqw, 1600 기준 24px, ink), 본문은 400(약 14~17px)이다.
+- 위계는 굵기와 크기로 만든다. 디스플레이는 Pretendard 900이다. 표지 hero 숫자 clamp(120px~280px), 락업 clamp(56px~130px), 매니페스토 `.stmt` clamp(70px~168px), 콜로폰 `.ttl` clamp(80px~180px), 통계 `.vbig` clamp(110px~240px), 콘텐츠 장 헤드라인 2.8cqw(1600 기준 45px). 카드 제품명 `.nm`도 900 clamp(28px~48px)이다. 캘린더 제목 행과 kicker·라벨은 700, 서브타이틀은 700(1.5cqw, 1600 기준 24px, ink), 본문은 400(15~17px)이다. 표지 체크 라벨, 스탬프 라벨, 키커, 콜로폰 태그도 15px 아래로 내리지 않는다.
 - 숫자가 들어가는 라벨(카드 spec, EQ 눈금, 날짜 태그, 인용 출처, 칩, nav-hint)은 Pretendard 600(칩은 500)에 `font-variant-numeric: tabular-nums`를 붙여 숫자 폭을 맞춘다.
 - 900은 헤드, 트랙 라벨, 카탈로그 번호, EQ 큰 숫자에만 쓴다. 본문은 400으로 둔다. 레트로 느낌은 글꼴이 아니라 색, 보더, 모티프로 만든다.
 - 디스플레이 letter-spacing: -0.012em ~ -0.025em (큰 헤드는 더 좁게). hero 숫자는 -0.025em.

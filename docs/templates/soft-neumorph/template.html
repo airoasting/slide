@@ -1532,6 +1532,15 @@
   .slide-8 .node-meta, .slide-8 .b-num, .slide-8 .branch p,
   .slide-9 .check, .slide-9 .feat span, .slide-9 .url, .slide-9 .kpi .lab, .slide-9 .toggle-label,
   .nav-hint { font-size: 15px !important; }
+  /* 인쇄. 모든 장을 한 쪽씩 세로로 늘어놓고, 막대와 지표 카드는 애니메이션이 끝난 상태로 찍는다. */
+  @media print {
+    html, body { height: auto; overflow: visible; }
+    body::before, .nav-hint { display: none !important; }
+    .presentation { height: auto; }
+    .slide { position: relative !important; inset: auto; height: 100cqh; opacity: 1 !important; pointer-events: auto; transition: none !important; break-after: page; page-break-after: always; }
+    .slide-4 .row .fill { animation: none !important; }
+    .slide-7 .stat { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
 </style>
 <style id="sl-169">
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.

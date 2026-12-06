@@ -451,6 +451,19 @@ html, body {
   letter-spacing: 0.1em;
   opacity: 0.6;
 }
+.s5-plan { width: 84%; display: flex; flex-direction: column; gap: 28px; color: var(--white); }
+.s5-plan-title { font-size: 18px; font-weight: 800; letter-spacing: 0.02em; }
+.s5-gantt { position: relative; display: grid; grid-template-columns: 132px repeat(12, 1fr); row-gap: 18px; align-items: center; }
+.s5-gantt::before { content: ''; position: absolute; left: 132px; right: 0; top: 0; bottom: 0; border-right: 1px solid rgba(255,255,255,0.18); background: repeating-linear-gradient(90deg, rgba(255,255,255,0.18) 0 1px, transparent 1px calc(100% / 12)); pointer-events: none; }
+.s5-bar, .s5-wk { position: relative; }
+.s5-wk { font-size: 15px; font-weight: 700; text-align: center; opacity: 0.7; padding-bottom: 4px; }
+.s5-ph { grid-column: 1; font-size: 17px; font-weight: 800; }
+.s5-bar { height: 52px; display: flex; align-items: center; padding: 0 14px; border: 3px solid var(--white); color: var(--black); font-size: 16px; font-weight: 800; white-space: nowrap; }
+.s5-pink { background: var(--pink); }
+.s5-green { background: var(--green); }
+.s5-white { background: var(--white); }
+.s5-plan-foot { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 700; }
+.s5-dd { background: var(--white); color: var(--black); padding: 6px 10px; font-size: 15px; font-weight: 800; }
 .s5-text-area {
   display: flex;
   flex-direction: column;
@@ -547,16 +560,16 @@ html, body {
 .s7-donut-seg.seg-2 { animation-name: s7Seg2; animation-delay: 180ms; }
 .s7-donut-seg.seg-3 { animation-name: s7Seg3; animation-delay: 360ms; }
 @keyframes s7Seg1 {
-  from { stroke-dasharray: 0 502; }
-  to { stroke-dasharray: 314 502; }
+  from { stroke-dasharray: 0 503; }
+  to { stroke-dasharray: 317 503; }
 }
 @keyframes s7Seg2 {
-  from { stroke-dasharray: 0 502; }
-  to { stroke-dasharray: 126 502; }
+  from { stroke-dasharray: 0 503; }
+  to { stroke-dasharray: 126 503; }
 }
 @keyframes s7Seg3 {
-  from { stroke-dasharray: 0 502; }
-  to { stroke-dasharray: 50 502; }
+  from { stroke-dasharray: 0 503; }
+  to { stroke-dasharray: 60 503; }
 }
 .s7-donut-center {
   position: absolute;
@@ -784,9 +797,14 @@ html, body {
 /* =============================================
    PRINT
    ============================================= */
+/* 모든 장을 한 쪽씩 세로로 늘어놓고, 막대는 애니메이션이 끝난 상태로 찍는다. */
 @media print {
-  /* print styles */
-  .slide { position: static; display: flex !important; page-break-after: always; }
+  html, body { height: auto; overflow: visible; }
+  .slide-deck { height: auto; overflow: visible; }
+  .slide { position: relative; display: flex !important; height: 100cqh; break-after: page; page-break-after: always; }
+  .slide.hd-slide { display: grid !important; grid-template-rows: var(--hd-h) minmax(0, 1fr) var(--ft-h); }
+  .s3-bar-fill { animation: none !important; width: var(--bar-w, 0%); }
+  .s7-donut-seg { animation: none !important; }
 }
 </style>
 <style id="sl-169">
@@ -988,7 +1006,17 @@ html, body {
   </header>
   <div class="slide-content" data-hd="body">
     <div class="s5-image-area">
-      <div class="s5-image-placeholder">[ Founders Lab 데모 데이 사진 ]</div>
+      <div class="s5-plan" role="img" aria-label="12주 코호트 일정. 문제 정의 1~2주, 시제품 제작 3~6주, 고객 검증 7~10주, 출시 준비 11~12주, 12주차 데모 데이">
+        <div class="s5-plan-title">12주 코호트 일정(주차)</div>
+        <div class="s5-gantt">
+        <span class="s5-ph s5-ph-head"></span><span class="s5-wk">1</span><span class="s5-wk">2</span><span class="s5-wk">3</span><span class="s5-wk">4</span><span class="s5-wk">5</span><span class="s5-wk">6</span><span class="s5-wk">7</span><span class="s5-wk">8</span><span class="s5-wk">9</span><span class="s5-wk">10</span><span class="s5-wk">11</span><span class="s5-wk">12</span>
+        <span class="s5-ph">문제 정의</span><span class="s5-bar s5-pink" style="grid-column: 2 / 4;">1~2주</span>
+        <span class="s5-ph">시제품 제작</span><span class="s5-bar s5-green" style="grid-column: 4 / 8;">3~6주</span>
+        <span class="s5-ph">고객 검증</span><span class="s5-bar s5-white" style="grid-column: 8 / 12;">7~10주</span>
+        <span class="s5-ph">출시 준비</span><span class="s5-bar s5-pink" style="grid-column: 12 / 14;">11~12주</span>
+        </div>
+        <div class="s5-plan-foot"><span class="s5-dd">12주차</span>투자자 데모 데이 발표</div>
+      </div>
     </div>
     <div class="s5-text-area">
       <div class="label s5-badge">주요 프로그램</div>
@@ -1046,9 +1074,9 @@ html, body {
     <div class="s7-left">
       <div class="s7-donut-container">
         <svg viewBox="0 0 200 200" width="100%" height="100%">
-          <circle class="s7-donut-seg seg-1" cx="100" cy="100" r="80" fill="none" stroke="#0a0a0a" stroke-width="24" stroke-dasharray="314 502" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
-          <circle class="s7-donut-seg seg-2" cx="100" cy="100" r="80" fill="none" stroke="#f2d4cf" stroke-width="24" stroke-dasharray="126 502" stroke-dashoffset="-314" transform="rotate(-90 100 100)"/>
-          <circle class="s7-donut-seg seg-3" cx="100" cy="100" r="80" fill="none" stroke="#e5edd6" stroke-width="24" stroke-dasharray="50 502" stroke-dashoffset="-440" transform="rotate(-90 100 100)"/>
+          <circle class="s7-donut-seg seg-1" cx="100" cy="100" r="80" fill="none" stroke="#0a0a0a" stroke-width="24" stroke-dasharray="317 503" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+          <circle class="s7-donut-seg seg-2" cx="100" cy="100" r="80" fill="none" stroke="#f2d4cf" stroke-width="24" stroke-dasharray="126 503" stroke-dashoffset="-317" transform="rotate(-90 100 100)"/>
+          <circle class="s7-donut-seg seg-3" cx="100" cy="100" r="80" fill="none" stroke="#e5edd6" stroke-width="24" stroke-dasharray="60 503" stroke-dashoffset="-443" transform="rotate(-90 100 100)"/>
           <circle cx="100" cy="100" r="68" fill="none" stroke="#0a0a0a" stroke-width="1.5" opacity="0.1"/>
         </svg>
         <div class="s7-donut-center">
@@ -1057,9 +1085,9 @@ html, body {
         </div>
       </div>
       <div class="s7-legend">
-        <div class="s7-legend-item"><div class="s7-legend-swatch bg-black"></div>엔터프라이즈</div>
-        <div class="s7-legend-item"><div class="s7-legend-swatch bg-pink"></div>컨슈머</div>
-        <div class="s7-legend-item"><div class="s7-legend-swatch bg-green"></div>비영리</div>
+        <div class="s7-legend-item"><div class="s7-legend-swatch bg-black"></div>엔터프라이즈 63%</div>
+        <div class="s7-legend-item"><div class="s7-legend-swatch bg-pink"></div>컨슈머 25%</div>
+        <div class="s7-legend-item"><div class="s7-legend-swatch bg-green"></div>비영리 12%</div>
       </div>
     </div>
     <div class="s7-right">

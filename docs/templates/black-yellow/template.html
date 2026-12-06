@@ -6,869 +6,502 @@
     <title>브랜드 리뉴얼 제안 - AI ROASTING</title>
 
     <!--
-      Studio style uses one font family, Pretendard:
-        1. Pretendard 900, the display and heading system; becomes graphic at scale
-        2. Pretendard 400/500, body, lead paragraphs
-        3. Pretendard 500, footer metadata and caption labels
+      브랜드 리뉴얼 제안(black-yellow). 흑색 바탕과 전기 황색 두 색, 황색 바탕 장과 흑색 바탕 장을 번갈아 씀.
+      글꼴은 Pretendard 하나다. 위계는 굵기(900 중심)와 크기로 만든다.
+      시그니처: 재단선, 스펙 머리(장 번호 칩, 블록 진행 표시, 작업 번호), 반전 강조 칩, 스펙 꼬리말.
     -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
 
     <style>
-      /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE A · TOKENS, STUDIO STYLE                                    ║
-   ║                                                                      ║
-   ║  Replace this block to change the visual style entirely.             ║
-   ║  Every color, font, and size in this file reads from these vars.     ║
-   ║  Never write raw hex values, font names, or px sizes outside here.   ║
-   ╚══════════════════════════════════════════════════════════════════════╝ */
+      /* ZONE A · 토큰
+         흑색 바탕과 전기 황색 두 색만 쓴다. 황색은 어두운 장의 글자이자 밝은 장의 바탕이다.
+         차트 보조 단계는 황색 명도 단계(--c-y2, --c-y3, --c-y4와 --c-k2, --c-k3)로 만든다. 다른 색은 들이지 않는다.
+         크기는 모두 cqw, cqh 단위다. 1600x900에서 1cqw = 16px, 1cqh = 9px이다. */
       :root {
-        /* ── Palette ──────────────────────────────────────────────────────── */
-        /* Near-black: the dark slide background, warm dark, not cold neutral */
-        --c-bg: #1c1c1c;
-        /* Slightly lighter near-black for secondary dark surfaces */
-        --c-bg-alt: #242422;
-        /* Acid yellow: THE light slide background, yellow is the environment, not an accent */
-        --c-bg-light: #f5d200;
-        /* Slightly cooler yellow for secondary light surfaces */
-        --c-bg-light-alt: #f0cc00;
-
-        /* Primary text on dark: acid yellow, the only colour on dark slides */
-        --c-fg: #f5d200;
-        /* Secondary text on dark: yellow at 58% opacity, muted but still warm */
-        --c-fg-2: rgba(245, 210, 0, 0.58);
-        /* Tertiary / hint text on dark: yellow at 32% */
-        --c-fg-3: rgba(245, 210, 0, 0.32);
-        /* Primary text on light: near-black on yellow */
-        --c-fg-light: #1c1c1c;
-        /* Secondary text on light: near-black at 62% */
-        --c-fg-light-2: rgba(28, 28, 28, 0.62);
-        /* Tertiary text on light */
-        --c-fg-light-3: rgba(28, 28, 28, 0.35);
-
-        /* Accent: yellow on dark / same yellow (var reused by engine) */
+        --c-bg: #1c1c1c;          /* 흑색 바탕 */
+        --c-bg-alt: #272724;      /* 흑색 보조 면(범위 밖 카드 머리) */
+        --c-bg-deep: #111111;     /* 흑색 깊은 면 */
+        --c-bg-light: #f5d200;    /* 황색 바탕(밝은 장) */
+        --c-bg-light-alt: #e6c400;/* 황색 보조 면 */
+        --c-fg: #f5d200;          /* 흑색 위 글자(황색) */
+        --c-fg-2: #c2a614;        /* 흑색 위 보조 글자(대비 7.2:1) */
+        --c-fg-3: #5c5110;        /* 흑색 위 장식 선, 비활성 표시(글자에 쓰지 않음) */
+        --c-fg-light: #1c1c1c;    /* 황색 위 글자 */
+        --c-fg-light-2: #4d4410;  /* 황색 위 보조 글자(대비 6.6:1) */
+        --c-fg-light-3: #a08a00;  /* 황색 위 장식 선(글자에 쓰지 않음) */
         --c-accent: #f5d200;
-        /* Dividers on dark: very dark warm border */
-        --c-border: #2e2e2c;
-        /* Dividers on light: near-black at 18% opacity on yellow */
-        --c-border-light: rgba(28, 28, 28, 0.18);
+        --c-border: #3d3a2a;      /* 흑색 위 구분선 */
+        --c-border-light: #b89e00;/* 황색 위 구분선 */
+        /* 흑색 장 차트 단계: y1이 가장 밝다 */
+        --c-y2: #a38c0a;
+        --c-y3: #6b5d0e;
+        --c-y4: #3d3612;
+        /* 황색 장 차트 단계: k1(흑색)이 가장 진하다 */
+        --c-k2: #6b5d0e;
+        --c-k3: #b39a00;
 
-        /* ── Typography ──────────────────────────────────────────────────── */
-        /* Display + Heading: Pretendard 900, grotesque at max weight becomes a graphic object */
         --f-display: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
         --f-heading: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-        /* Body: Pretendard 400/500, same family, steps back as weight drops */
         --f-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-        /* Labels: Pretendard 500, metadata and footer columns */
         --f-mono: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
-        /* ── Type Scale ───────────────────────────────────────────────────── */
-        /* Studio runs type LARGER than Signal, the headline IS the layout */
-        --sz-display: 12cqw; /* cover hero, type at maximum scale */
-        --sz-h1: 7.5cqw; /* chapter titles, statement headlines */
-        --sz-h2: 4.8cqw; /* section headers */
-        --sz-h3: 2.8cqw; /* sub-headlines */
-        --sz-lead: 1.6cqw; /* intro paragraphs */
-        --sz-body: 1.15cqw; /* body text, bullets */
-        --sz-caption: 0.94cqw; /* captions, footnotes */
-        --sz-label: 0.94cqw; /* mono metadata, chrome */
+        /* 글자 크기(1600x900 기준 px) */
+        --sz-display: 7.5cqw;   /* 120px 표지 제목 */
+        --sz-chap: 15cqw;       /* 240px 장 구분 큰 번호 */
+        --sz-h1: 4cqw;          /* 64px 장 구분, 인용, 마무리 제목 */
+        --sz-h2: 3cqw;          /* 48px 콘텐츠 장 헤드라인 */
+        --sz-kpi: 3.5cqw;       /* 56px 큰 수치 */
+        --sz-h3: 1.5cqw;        /* 24px 서브타이틀, 카드 제목 */
+        --sz-lead: 1.375cqw;    /* 22px 리드 */
+        --sz-body: 1.125cqw;    /* 18px 본문 */
+        --sz-small: 1.0625cqw;  /* 17px 표 본문, 카드 설명 */
+        --sz-label: 0.9375cqw;  /* 15px 라벨, 축, 스펙 머리 */
+        --sz-note: 0.75cqw;     /* 12px 각주와 출처(유일한 15px 미만) */
 
-        /* ── Spacing ─────────────────────────────────────────────────────── */
-        /* Studio pads tighter than Signal, type runs to near-edge */
         --pad-x: 5cqw;
-        --pad-y: 5cqh;
-        --gap-lg: 3.5cqh;
-        --gap-md: 2cqh;
-        --gap-sm: 1cqh;
+        --pad-y: 5.5cqh;
 
-        /* ── Header block (SPEC4) ───────────────────────────────────────── */
-        /* Content slides: chrome, fixed header block (headline up to 2 lines
-           + noun subtitle), body, foot. Measured values at 1600x900 are in
-           prompt.md section 2.3.1. */
-        --hd-h: 24.67cqh; /* fixed header block height */
-        --hd-gap: 1.2cqh; /* minimum headline to subtitle gap */
-        --hd-sub-gap: 5.3cqh; /* subtitle to content gap */
-        --sz-sub: 1.3cqw; /* subtitle size */
-
-        /* ── Motion ──────────────────────────────────────────────────────── */
-        /* Harder, sharper transitions, agency urgency, not editorial grace */
         --ease-slide: cubic-bezier(0.77, 0, 0.175, 1);
         --dur-slide: 0.75s;
         --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
         --dur-enter: 0.5s;
       }
 
-      /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE B · ENGINE, DO NOT MODIFY                                     ║
-   ║                                                                      ║
-   ║  Layout engine, transitions, animation system, navigation.           ║
-   ║  Touching this breaks the mechanics.                                 ║
-   ╚══════════════════════════════════════════════════════════════════════╝ */
+      /* ZONE B · 엔진(바꾸지 않음) */
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: var(--c-bg); word-break: keep-all; -webkit-font-smoothing: antialiased; }
+      #deck { display: flex; height: 100cqh; transition: transform var(--dur-slide) var(--ease-slide); will-change: transform; }
+      .slide { flex: 0 0 100cqw; width: 100cqw; height: 100cqh; position: relative; padding: var(--pad-y) var(--pad-x); display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; font-family: var(--f-body); font-variant-numeric: tabular-nums; }
+      .slide-body { min-height: 0; }
+      .slide.dark { background: var(--c-bg); color: var(--c-fg); --mk: var(--c-fg-2); }
+      .slide.light { background: var(--c-bg-light); color: var(--c-fg-light); --mk: var(--c-fg-light); }
 
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      html,
-      body {
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        background: var(--c-bg);
-        word-break: keep-all;
-        -webkit-font-smoothing: antialiased;
-      }
+      [data-anim] { opacity: 0; }
+      .slide.is-active [data-anim] { animation-duration: var(--dur-enter); animation-timing-function: var(--ease-enter); animation-fill-mode: forwards; }
+      .slide.is-active [data-anim="fade-up"] { animation-name: kFadeUp; }
+      .slide.is-active [data-anim="fade-in"] { animation-name: kFadeIn; }
+      .slide.is-active [data-anim="reveal-right"] { animation-name: kRevealRight; }
+      .slide.is-active [data-anim="reveal-left"] { animation-name: kRevealLeft; }
+      .slide.is-active [data-anim="scale-in"] { animation-name: kScaleIn; }
+      [data-delay="0"] { animation-delay: 0s; }
+      [data-delay="1"] { animation-delay: 0.08s; }
+      [data-delay="2"] { animation-delay: 0.18s; }
+      [data-delay="3"] { animation-delay: 0.3s; }
+      [data-delay="4"] { animation-delay: 0.44s; }
+      [data-delay="5"] { animation-delay: 0.6s; }
+      [data-delay="6"] { animation-delay: 0.78s; }
+      @keyframes kFadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+      @keyframes kFadeIn { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes kRevealRight { from { clip-path: inset(0 100% 0 0); opacity: 1; } to { clip-path: inset(0 0% 0 0); opacity: 1; } }
+      @keyframes kRevealLeft { from { clip-path: inset(0 0 0 100%); opacity: 1; } to { clip-path: inset(0 0 0 0%); opacity: 1; } }
+      @keyframes kScaleIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+      /* 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다. */
 
-      /* Deck container, all slides sit side by side in one horizontal strip */
-      #deck {
-        display: flex;
-        height: 100cqh;
-        transition: transform var(--dur-slide) var(--ease-slide);
-        will-change: transform;
-      }
+      /* ZONE C · 글자 */
+      .display { font-family: var(--f-display); font-size: var(--sz-display); font-weight: 900; line-height: 1.02; letter-spacing: -0.035em; }
+      .h1 { font-family: var(--f-heading); font-size: var(--sz-h1); font-weight: 900; line-height: 1.16; letter-spacing: -0.03em; }
+      .h2 { font-family: var(--f-heading); font-size: var(--sz-h2); font-weight: 900; line-height: 1.12; letter-spacing: -0.025em; }
+      .h3 { font-family: var(--f-heading); font-size: var(--sz-h3); font-weight: 800; line-height: 1.35; letter-spacing: -0.015em; }
+      .lead { font-size: var(--sz-lead); font-weight: 500; line-height: 1.55; }
+      .body { font-size: var(--sz-body); font-weight: 400; line-height: 1.6; }
+      .label { font-size: var(--sz-label); font-weight: 700; letter-spacing: 0.02em; }
+      .dark .muted { color: var(--c-fg-2); }
+      .light .muted { color: var(--c-fg-light-2); }
+      .num { font-variant-numeric: tabular-nums; }
 
-      /* Slide base, each slide occupies exactly one full viewport */
-      .slide {
-        flex: 0 0 100cqw;
-        width: 100cqw;
-        height: 100cqh;
-        position: relative;
-        padding: var(--pad-y) var(--pad-x);
-        display: grid;
-        grid-template-rows: auto 1fr auto;
-        overflow: hidden;
-      }
-      .slide-body {
-        min-height: 0;
-      }
+      /* 반전 강조 칩: 흑색 장에서는 황색 면에 흑색 글자, 황색 장에서는 흑색 면에 황색 글자 */
+      .slide em { font-style: normal; padding: 0 0.18em 0 0.12em; letter-spacing: 0; margin: 0 0.02em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+      .dark em { background: var(--c-fg); color: var(--c-bg); }
+      .light em { background: var(--c-fg-light); color: var(--c-bg-light); }
 
-      /* Slide themes */
-      .slide.dark {
-        background: var(--c-bg);
-        color: var(--c-fg);
-      }
-      .slide.light {
-        background: var(--c-bg-light);
-        color: var(--c-fg-light);
-      }
+      /* ZONE D · 스튜디오 시그니처: 재단선, 스펙 머리, 블록 진행 표시, 스펙 꼬리말 */
+      /* 재단선: 네 모서리에 인쇄용 재단 표시 두 줄씩. 콘텐츠 여백(80px) 밖에 있다 */
+      .slide::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+        background:
+          linear-gradient(var(--mk), var(--mk)) left 0.375cqw top 1.75cqw / 1.375cqw 2px no-repeat,
+          linear-gradient(var(--mk), var(--mk)) left 1.75cqw top 0.375cqw / 2px 1.375cqw no-repeat,
+          linear-gradient(var(--mk), var(--mk)) right 0.375cqw top 1.75cqw / 1.375cqw 2px no-repeat,
+          linear-gradient(var(--mk), var(--mk)) right 1.75cqw top 0.375cqw / 2px 1.375cqw no-repeat,
+          linear-gradient(var(--mk), var(--mk)) left 0.375cqw bottom 1.75cqw / 1.375cqw 2px no-repeat,
+          linear-gradient(var(--mk), var(--mk)) left 1.75cqw bottom 0.375cqw / 2px 1.375cqw no-repeat,
+          linear-gradient(var(--mk), var(--mk)) right 0.375cqw bottom 1.75cqw / 1.375cqw 2px no-repeat,
+          linear-gradient(var(--mk), var(--mk)) right 1.75cqw bottom 0.375cqw / 2px 1.375cqw no-repeat; }
 
-      /* ── Animation system ─────────────────────────────────────────────── */
-      /* Elements start invisible; become visible only when slide is active */
-      [data-anim] {
-        opacity: 0;
-      }
-      .slide.is-active [data-anim] {
-        animation-duration: var(--dur-enter);
-        animation-timing-function: var(--ease-enter);
-        animation-fill-mode: forwards;
-      }
-      .slide.is-active [data-anim="fade-up"] {
-        animation-name: kFadeUp;
-      }
-      .slide.is-active [data-anim="fade-in"] {
-        animation-name: kFadeIn;
-      }
-      .slide.is-active [data-anim="reveal-right"] {
-        animation-name: kRevealRight;
-      }
-      .slide.is-active [data-anim="reveal-left"] {
-        animation-name: kRevealLeft;
-      }
-      .slide.is-active [data-anim="scale-in"] {
-        animation-name: kScaleIn;
-      }
+      /* 스펙 머리: 왼쪽 장 번호 칩과 주제, 가운데 블록 진행 표시, 오른쪽 작업 번호 */
+      .slide-chrome { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2cqw; padding-bottom: 1cqh; border-bottom: 3px solid currentColor; }
+      .chrome-sec { display: flex; align-items: center; gap: 0.75cqw; font-size: var(--sz-label); font-weight: 700; white-space: nowrap; }
+      .chrome-sec b { display: inline-block; font-weight: 900; padding: 0.1em 0.45em; letter-spacing: 0.02em; }
+      .dark .chrome-sec b { background: var(--c-fg); color: var(--c-bg); }
+      .light .chrome-sec b { background: var(--c-fg-light); color: var(--c-bg-light); }
+      .chrome-code { justify-self: end; font-size: var(--sz-label); font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+      .dark .chrome-code { color: var(--c-fg-2); }
+      .light .chrome-code { color: var(--c-fg-light-2); }
+      .prog { display: flex; gap: 0.3cqw; }
+      .prog span { min-width: 6.4cqw; padding: 0.15em 0.6em; font-size: var(--sz-label); font-weight: 800; text-align: left; white-space: nowrap; border: 2px solid; }
+      .dark .prog span { color: var(--c-fg-2); border-color: var(--c-fg-3); }
+      .light .prog span { color: var(--c-fg-light-2); border-color: var(--c-border-light); }
+      .dark .prog span.on { background: var(--c-fg); color: var(--c-bg); border-color: var(--c-fg); }
+      .light .prog span.on { background: var(--c-fg-light); color: var(--c-bg-light); border-color: var(--c-fg-light); }
 
-      /* Staggered delays via data-delay attribute (0~6) */
-      [data-delay="0"] {
-        animation-delay: 0s;
-      }
-      [data-delay="1"] {
-        animation-delay: 0.08s;
-      }
-      [data-delay="2"] {
-        animation-delay: 0.18s;
-      }
-      [data-delay="3"] {
-        animation-delay: 0.3s;
-      }
-      [data-delay="4"] {
-        animation-delay: 0.44s;
-      }
-      [data-delay="5"] {
-        animation-delay: 0.6s;
-      }
-      [data-delay="6"] {
-        animation-delay: 0.78s;
-      }
+      /* 스펙 꼬리말: 왼쪽 각주와 출처(12px), 오른쪽 스튜디오와 고객 표기 */
+      .slide-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 3cqw; padding-top: 0.9cqh; margin-top: 1.6cqh; border-top: 1px solid var(--c-border); }
+      .light .slide-foot { border-color: var(--c-border-light); }
+      .fn { font-size: var(--sz-note); font-weight: 400; line-height: 1.5; }
+      .dark .fn { color: var(--c-fg-2); }
+      .light .fn { color: var(--c-fg-light-2); }
+      .fn i { font-style: normal; margin-right: 1.6em; }
+      .sig { font-size: var(--sz-label); font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; margin-right: 10cqw; }
+      .dark .sig { color: var(--c-fg-2); }
+      .light .sig { color: var(--c-fg-light-2); }
+      .sig b { font-weight: 900; }
+      .dark .sig b { color: var(--c-fg); }
+      .light .sig b { color: var(--c-fg-light); }
+      /* 본문 안 각주 번호 */
+      .fr { font-weight: 800; margin-left: 0.15em; }
 
-      @keyframes kFadeUp {
-        from {
-          opacity: 0;
-          transform: translateY(28px);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-      @keyframes kFadeIn {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
-      }
-      @keyframes kRevealRight {
-        from {
-          clip-path: inset(0 100% 0 0);
-          opacity: 1;
-        }
-        to {
-          clip-path: inset(0 0% 0 0);
-          opacity: 1;
-        }
-      }
-      @keyframes kRevealLeft {
-        from {
-          clip-path: inset(0 0 0 100%);
-          opacity: 1;
-        }
-        to {
-          clip-path: inset(0 0 0 0%);
-          opacity: 1;
-        }
-      }
-      @keyframes kScaleIn {
-        from {
-          opacity: 0;
-          transform: scale(0.94);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
+      /* ZONE G · 헤더 고정(콘텐츠 장 공통) */
+      .slide.has-hd { --hd-h: 19.6cqh; grid-template-rows: auto var(--hd-h) minmax(0, 1fr) auto; padding-top: 4cqh; }
+      .has-hd > .slide-chrome { margin-bottom: 2.4cqh; }
+      .hd { display: flex; flex-direction: column; justify-content: flex-start; min-height: 0; padding-bottom: 2.9cqw; }
+      .hd .h2 { white-space: nowrap; overflow: hidden; }
+      .hd-sub { margin-top: auto; font-size: var(--sz-h3); font-weight: 700; letter-spacing: -0.015em; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .dark .hd-sub { color: var(--c-fg); }
+      .light .hd-sub { color: var(--c-fg-light); }
 
+      /* ZONE E · 공통 컴포넌트 */
+      .kicker { font-size: var(--sz-label); font-weight: 800; letter-spacing: 0.04em; }
+      .dark .kicker { color: var(--c-fg-2); }
+      .light .kicker { color: var(--c-fg-light-2); }
+      .two { display: grid; gap: 3cqw; height: 100%; min-height: 0; }
+      .side { display: flex; flex-direction: column; border-left: 3px solid currentColor; padding-left: 2cqw; }
+      .side-item { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 1cqh 0 1.2cqh; border-bottom: 1px solid var(--c-border); }
+      .light .side-item { border-color: var(--c-border-light); }
+      .side-item:last-child { border-bottom: 0; }
+      .side-item .kicker { display: block; margin-bottom: 0.4cqh; }
+      .side-val { font-size: 2.5cqw; font-weight: 900; line-height: 1.1; letter-spacing: -0.03em; }
+      .side-val small { font-size: var(--sz-body); font-weight: 700; margin-left: 0.25em; letter-spacing: 0; }
+      .side-txt { font-size: var(--sz-small); line-height: 1.5; margin-top: 0.5cqh; }
+      .dark .side-txt { color: var(--c-fg-2); }
+      .light .side-txt { color: var(--c-fg-light-2); }
+      .legend { display: flex; gap: 1.8cqw; font-size: var(--sz-label); font-weight: 700; margin-bottom: 1cqh; flex-wrap: wrap; }
+      .legend span { display: inline-flex; align-items: center; gap: 0.5em; }
+      .legend i { width: 16px; height: 16px; display: inline-block; box-sizing: border-box; }
+      .chart svg { display: block; overflow: visible; }
+      .slide svg text { font-family: var(--f-body); font-variant-numeric: tabular-nums; }
+      .kstrip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 3px solid currentColor; }
+      .kstrip > div { padding: 1.4cqh 1.2cqw 0 0; }
+      .kstrip > div + div { padding-left: 1.2cqw; border-left: 1px solid var(--c-border); }
+      .light .kstrip > div + div { border-color: var(--c-border-light); }
+      .kstrip b { display: block; font-size: 2.5cqw; font-weight: 900; line-height: 1.1; letter-spacing: -0.03em; }
+      .kstrip b small { font-size: var(--sz-body); font-weight: 700; margin-left: 0.2em; letter-spacing: 0; }
+      .kstrip span { display: block; font-size: var(--sz-small); line-height: 1.45; margin-top: 0.5cqh; }
+      .dark .kstrip span { color: var(--c-fg-2); }
+      .light .kstrip span { color: var(--c-fg-light-2); }
 
+      /* 표 */
+      .tbl { width: 100%; border-collapse: collapse; font-size: var(--sz-small); }
+      .tbl th { font-size: var(--sz-label); font-weight: 800; text-align: left; padding: 0.7cqh 0.6cqw; border-bottom: 3px solid currentColor; white-space: nowrap; }
+      .tbl td { padding: 0.62cqh 0.6cqw; border-bottom: 1px solid var(--c-border-light); vertical-align: middle; line-height: 1.35; white-space: nowrap; }
+      .dark .tbl td { border-color: var(--c-border); }
+      .tbl .r { text-align: right; }
+      .tbl .c { text-align: center; }
+      .tbl tr.tot td { font-weight: 900; border-top: 3px solid currentColor; border-bottom: 0; }
+      .light .tbl .m { color: var(--c-fg-light-2); }
+      .dark .tbl .m { color: var(--c-fg-2); }
+      .inbar { display: flex; align-items: center; gap: 0.6cqw; font-weight: 800; }
+      .inbar i { display: block; height: 14px; }
+      .light .inbar i { background: var(--c-fg-light); }
+      .light .inbar i.lo { background: transparent; border: 2px solid var(--c-fg-light); }
+      .lg { display: inline-flex; align-items: center; justify-content: center; width: 1.9em; height: 1.6em; font-weight: 900; font-size: var(--sz-label); }
+      .light .lg { background: var(--c-fg-light); color: var(--c-bg-light); }
+      .light .lg.o { background: transparent; color: var(--c-fg-light); border: 2px solid var(--c-fg-light); }
 
-      /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE C · TYPOGRAPHY, STUDIO OVERRIDES                            ║
-   ║                                                                      ║
-   ║  All headings: weight 900, uppercase, tight tracking.                ║
-   ║  The headline is not decoration, it IS the design.                  ║
-   ╚══════════════════════════════════════════════════════════════════════╝ */
+      /* ZONE F · 장 레이아웃 */
+      /* 표지 */
+      .slide--cover { display: flex; flex-direction: column; padding: 6cqh var(--pad-x) 5.5cqh; }
+      .cover-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1.4cqh; border-bottom: 3px solid var(--c-fg); }
+      .tagbox { font-size: var(--sz-label); font-weight: 900; letter-spacing: 0.04em; background: var(--c-fg); color: var(--c-bg); padding: 0.3em 0.8em; }
+      .cover-main { flex: 1; display: grid; grid-template-columns: 1fr 31cqw; gap: 4cqw; align-items: center; }
+      .cover-title .kicker { display: block; margin-bottom: 2.4cqh; }
+      .cover-title .lead { margin-top: 3.2cqh; max-width: 46cqw; color: var(--c-fg-2); }
+      .ask { border: 3px solid var(--c-fg); }
+      .ask > .kicker { display: block; background: var(--c-fg); color: var(--c-bg); padding: 0.9cqh 1.4cqw; }
+      .ask-row { padding: 1.5cqh 1.4cqw; border-top: 1px solid var(--c-fg-3); display: flex; align-items: baseline; justify-content: space-between; gap: 1cqw; }
+      .ask > .kicker + .ask-row { border-top: 0; }
+      .ask-row b { font-size: 2.6cqw; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; white-space: nowrap; }
+      .ask-row b small { font-size: var(--sz-body); font-weight: 700; margin-left: 0.2em; letter-spacing: 0; }
+      .ask-row span { font-size: var(--sz-label); color: var(--c-fg-2); font-weight: 700; text-align: right; line-height: 1.4; }
+      .shift { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 3px solid var(--c-fg); }
+      .shift > div { padding: 1.6cqh 1.6cqw 1.6cqh 0; display: grid; grid-template-columns: auto auto auto 1fr; align-items: center; gap: 1cqw; }
+      .shift > div + div { padding-left: 1.6cqw; border-left: 1px solid var(--c-fg-3); }
+      .shift h4 { grid-column: 1 / -1; font-size: var(--sz-label); font-weight: 800; color: var(--c-fg-2); }
+      .shift .sq { display: flex; gap: 5px; flex-wrap: nowrap; }
+      .shift .sq i { width: 22px; height: 22px; border: 2px solid var(--c-fg-2); }
+      .shift .sq.on i { background: var(--c-fg); border-color: var(--c-fg); }
+      .shift .ar { font-size: var(--sz-body); font-weight: 800; color: var(--c-fg-2); }
+      .shift p { grid-column: 1 / -1; font-size: var(--sz-body); font-weight: 800; }
+      .cover-meta { display: grid; grid-template-columns: 1fr 1fr 1fr; padding-top: 1.4cqh; border-top: 1px solid var(--c-fg-3); font-size: var(--sz-label); font-weight: 700; color: var(--c-fg-2); }
+      .cover-meta > :nth-child(2) { text-align: center; }
+      .cover-meta > :last-child { text-align: right; margin-right: 10cqw; }
 
-      /* Display: maximum weight, maximum scale, uppercase, type as visual mass */
-      .display {
-        font-size: var(--sz-display);
-        font-weight: 900;
-        line-height: 0.9;
-        letter-spacing: -0.02em;
-        text-transform: uppercase;
-        font-family: var(--f-display);
-      }
-      .h1 {
-        font-size: var(--sz-h1);
-        font-weight: 900;
-        line-height: 0.92;
-        letter-spacing: -0.02em;
-        text-transform: uppercase;
-        font-family: var(--f-heading);
-      }
-      .h2 {
-        font-size: var(--sz-h2);
-        font-weight: 900;
-        line-height: 0.95;
-        letter-spacing: -0.01em;
-        text-transform: uppercase;
-        font-family: var(--f-heading);
-      }
-      .h3 {
-        font-size: var(--sz-h3);
-        font-weight: 700;
-        line-height: 1.1;
-        text-transform: uppercase;
-        font-family: var(--f-heading);
-      }
-      .lead {
-        font-size: var(--sz-lead);
-        font-weight: 500;
-        line-height: 1.45;
-        font-family: var(--f-body);
-      }
-      .body {
-        font-size: var(--sz-body);
-        font-weight: 400;
-        line-height: 1.6;
-        font-family: var(--f-body);
-      }
-      .caption {
-        font-size: var(--sz-caption);
-        font-weight: 400;
-        line-height: 1.5;
-        font-family: var(--f-body);
-      }
-      /* Label: mono metadata, the only non-bold text that gets prominence */
-      .label {
-        font-size: var(--sz-label);
-        font-weight: 500;
-        letter-spacing: 0.06em;
-        font-family: var(--f-mono);
-      }
+      /* 장 구분 */
+      .slide--chapter { display: grid; grid-template-columns: 1fr 34cqw; grid-template-rows: auto 1fr auto; column-gap: 4cqw; padding: 6cqh var(--pad-x) 5.5cqh; }
+      .chap-top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; padding-bottom: 1.2cqh; border-bottom: 3px solid currentColor; }
+      .chap-main { display: flex; flex-direction: column; justify-content: flex-start; padding-top: 4cqh; }
+      .chap-no { font-size: var(--sz-chap); font-weight: 900; line-height: 0.82; letter-spacing: -0.06em; margin: 1cqh 0 3.4cqh -0.06em; }
+      .chap-main .h1 { margin-bottom: 2.4cqh; }
+      .chap-main .lead { max-width: 52cqw; }
+      .dark .chap-main .lead { color: var(--c-fg-2); }
+      .light .chap-main .lead { color: var(--c-fg-light-2); }
+      .toc { align-self: start; margin-top: 7cqh; border-top: 3px solid currentColor; }
+      .toc-item { display: grid; grid-template-columns: 4cqw 1fr; gap: 0.6cqh 1cqw; padding: 1.8cqh 0 2cqh; border-bottom: 1px solid var(--c-border); }
+      .light .toc-item { border-color: var(--c-border-light); }
+      .toc-item b { font-size: var(--sz-h3); font-weight: 900; }
+      .toc-item h4 { font-size: var(--sz-h3); font-weight: 800; }
+      .toc-item p { grid-column: 2; font-size: var(--sz-small); line-height: 1.5; }
+      .dark .toc-item { color: var(--c-fg-2); }
+      .light .toc-item { color: var(--c-fg-light-2); }
+      .dark .toc-item.on { color: var(--c-fg); }
+      .light .toc-item.on { color: var(--c-fg-light); }
+      .toc-item.on b { padding: 0 0.3em; justify-self: start; }
+      .dark .toc-item.on b { background: var(--c-fg); color: var(--c-bg); }
+      .light .toc-item.on b { background: var(--c-fg-light); color: var(--c-bg-light); }
+      .chap-figs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 3px solid currentColor; margin-top: 3cqh; }
+      .chap-figs > div { display: flex; align-items: baseline; gap: 1cqw; padding: 1.6cqh 1.4cqw 0 0; }
+      .chap-figs > div + div { padding-left: 1.4cqw; border-left: 1px solid var(--c-border); }
+      .light .chap-figs > div + div { border-color: var(--c-border-light); }
+      .chap-figs b { font-size: 2.5cqw; font-weight: 900; letter-spacing: -0.03em; white-space: nowrap; }
+      .chap-figs b small { font-size: var(--sz-body); font-weight: 700; margin-left: 0.15em; letter-spacing: 0; }
+      .chap-figs span { font-size: var(--sz-small); line-height: 1.4; }
+      .dark .chap-figs span { color: var(--c-fg-2); }
+      .light .chap-figs span { color: var(--c-fg-light-2); }
 
-      /* Muted variants, context-aware opacity */
-      .muted {
-        color: var(--c-fg-2);
-      }
-      .light .muted {
-        color: var(--c-fg-light-2);
-      }
+      /* 인용 */
+      .slide--quote { display: flex; flex-direction: column; padding: 6cqh var(--pad-x) 5.5cqh; }
+      .quote-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+      .quote-mark { font-size: 12cqw; font-weight: 900; line-height: 0.6; height: 6cqw; color: var(--c-fg); }
+      .quote-text { font-size: 4cqw; font-weight: 900; line-height: 1.3; letter-spacing: -0.03em; max-width: 84cqw; margin-bottom: 3.6cqh; }
+      .quote-attr { display: flex; gap: 1.2cqw; align-items: center; font-size: var(--sz-label); font-weight: 700; color: var(--c-fg-2); }
+      .quote-attr b { background: var(--c-fg); color: var(--c-bg); padding: 0.15em 0.6em; font-weight: 900; }
+      .evid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 3px solid var(--c-fg); }
+      .evid div { padding: 2cqh 1.6cqw 0 0; }
+      .evid div + div { padding-left: 1.6cqw; border-left: 1px solid var(--c-fg-3); }
+      .evid b { display: block; font-size: 3.2cqw; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; }
+      .evid b small { font-size: var(--sz-body); font-weight: 700; margin-left: 0.2em; letter-spacing: 0; }
+      .evid span { display: block; font-size: var(--sz-small); color: var(--c-fg-2); margin-top: 0.6cqh; line-height: 1.5; }
+      .qfoot { display: flex; justify-content: space-between; align-items: baseline; padding-top: 0.9cqh; margin-top: 2.4cqh; border-top: 1px solid var(--c-border); }
 
-      /* Accent colour class */
-      .accent {
-        color: var(--c-accent);
-      }
-      /* On light slides, accent is the dark foreground */
-      .light .accent {
-        color: var(--c-fg-light);
-      }
+      /* 요약 */
+      .sum { grid-template-columns: 36cqw 1fr; }
+      .panel-ink { background: var(--c-fg-light); color: var(--c-bg-light); padding: 2.4cqh 2cqw; display: flex; flex-direction: column; justify-content: space-between; }
+      .panel-ink .kicker { color: var(--c-bg-light); background: none; }
+      .panel-ink .h3 { font-size: 1.625cqw; line-height: 1.45; margin: 1cqh 0 0; }
+      .panel-ink em { background: var(--c-bg-light); color: var(--c-fg-light); }
+      .apath { display: flex; flex-direction: column; gap: 1cqh; }
+      .apath h5 { font-size: var(--sz-label); font-weight: 800; color: var(--c-fg-2); }
+      .apath div { display: grid; grid-template-columns: 13cqw 1fr; align-items: center; gap: 0.8cqw; font-size: var(--sz-label); font-weight: 700; }
+      .apath div p { display: flex; align-items: center; gap: 0.6cqw; }
+      .apath i { display: block; height: 2.4cqh; background: var(--c-y3); }
+      .apath .hi i { background: var(--c-bg-light); }
+      .apath b { font-weight: 900; font-size: var(--sz-small); }
+      .sum-kpi { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--c-bg-light); }
+      .sum-kpi div { padding-top: 1.2cqh; }
+      .sum-kpi div + div { padding-left: 1cqw; border-left: 1px solid var(--c-y3); }
+      .sum-kpi b { display: block; font-size: 2.1cqw; font-weight: 900; line-height: 1.1; letter-spacing: -0.03em; white-space: nowrap; }
+      .sum-kpi b small { font-size: var(--sz-small); font-weight: 700; margin-left: 0.15em; }
+      .sum-kpi span { display: block; font-size: var(--sz-label); font-weight: 700; margin-top: 0.4cqh; color: var(--c-fg-2); }
+      .scqa { display: flex; flex-direction: column; height: 100%; }
+      .scqa-row { flex: 1; display: grid; grid-template-columns: 7cqw 1fr; gap: 1.4cqw; padding: 1cqh 0; border-bottom: 1px solid var(--c-border-light); align-content: center; align-items: baseline; }
+      .scqa-row:first-child { border-top: 3px solid var(--c-fg-light); }
+      .scqa-row > b { font-size: var(--sz-label); font-weight: 900; justify-self: start; padding: 0.1em 0.45em; border: 2px solid var(--c-fg-light); }
+      .scqa-row h4 { font-size: var(--sz-body); font-weight: 800; margin-bottom: 0.3cqh; }
+      .scqa-row p { font-size: var(--sz-small); line-height: 1.5; color: var(--c-fg-light-2); }
+      .scqa-row.req { border-bottom: 3px solid var(--c-fg-light); }
+      .scqa-row.req > b { background: var(--c-fg-light); color: var(--c-bg-light); }
 
-      /* Bullet list, Studio signature: dash bullet in accent, tight spacing */
-      .bullet-list {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-sm);
-        font-family: var(--f-body);
-        font-size: var(--sz-body);
-        font-weight: 400;
-        line-height: 1.5;
-        padding-left: 1em;
-      }
-      .bullet-list li::before {
-        content: "\2014"; /* em dash used as bullet marker */
-        margin-left: -1em;
-        margin-right: 0.5em;
-        color: var(--c-accent);
-      }
-      .light .bullet-list li::before {
-        color: var(--c-fg-light);
-      }
+      /* 서비스 모듈 카드 */
+      .mods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1cqw; }
+      .mod { display: flex; flex-direction: column; border: 2px solid var(--c-fg); min-height: 0; }
+      .mod-hd { background: var(--c-fg); color: var(--c-bg); padding: 1cqh 1cqw 1.2cqh; }
+      .mod-hd .kicker { color: var(--c-bg); }
+      .mod-hd h4 { font-size: var(--sz-body); font-weight: 900; line-height: 1.35; margin-top: 0.4cqh; min-height: 2.7em; }
+      .mod ul { list-style: none; padding: 1.2cqh 1cqw 0; flex: 1; }
+      .mod li { font-size: var(--sz-small); line-height: 1.4; padding: 0.55cqh 0; border-bottom: 1px solid var(--c-border); }
+      .mod li:last-child { border-bottom: 0; }
+      .mod-ft { padding: 1cqh 1cqw 1.2cqh; border-top: 2px solid var(--c-fg); display: flex; justify-content: space-between; align-items: baseline; }
+      .mod-ft b { font-size: 1.75cqw; font-weight: 900; letter-spacing: -0.02em; white-space: nowrap; }
+      .mod-ft b small { font-size: var(--sz-small); font-weight: 700; margin-left: 0.15em; }
+      .mod-ft span { font-size: var(--sz-label); font-weight: 800; color: var(--c-fg-2); }
+      .mod.out { border: 2px dashed var(--c-fg-3); color: var(--c-fg-2); }
+      .mod.out .mod-hd { background: var(--c-bg-alt); color: var(--c-fg-2); }
+      .mod.out .mod-hd .kicker { color: var(--c-fg-2); }
+      .mod.out .mod-ft { border-top: 2px dashed var(--c-fg-3); }
+      .mod.out .mod-ft b { font-size: var(--sz-body); }
+      .budget { margin-top: 2.2cqh; }
+      .budget-hd { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--sz-label); font-weight: 800; color: var(--c-fg-2); margin-bottom: 0.8cqh; }
+      .budget-hd b { color: var(--c-fg); font-size: var(--sz-body); font-weight: 900; }
+      .budget-bar { display: grid; height: 5cqh; }
+      .budget-bar span { display: flex; align-items: center; padding-left: 0.8cqw; font-size: var(--sz-label); font-weight: 900; border-right: 3px solid var(--c-bg); white-space: nowrap; }
 
-      /* ── Studio cover footer: three-column metadata bar ──────────────────── */
-      /* The signature Boring Studios three-column foot: studio × client, title, name */
-      .cover-footer {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 0;
-        padding-top: var(--gap-md);
-        border-top: 1px solid var(--c-fg-3);
-        margin-top: auto;
-      }
-      .cover-footer-col {
-        font-family: var(--f-mono);
-        font-size: var(--sz-caption);
-        font-weight: 400;
-        line-height: 1.5;
-      }
-      .cover-footer-col:last-child {
-        text-align: right;
-      }
+      /* 전후 막대 비교 */
+      .ba { display: flex; flex-direction: column; height: 100%; }
+      .ba-head, .ba-row { display: grid; grid-template-columns: 13cqw 27cqw 7cqw 1fr; gap: 1.6cqw; align-items: center; }
+      .ba-head { font-size: var(--sz-label); font-weight: 800; padding-bottom: 0.9cqh; border-bottom: 3px solid var(--c-fg-light); }
+      .ba-head .lgd { display: flex; gap: 1.6cqw; }
+      .ba-head .lgd span { display: inline-flex; align-items: center; gap: 0.5em; }
+      .ba-head .lgd i { width: 16px; height: 16px; display: inline-block; }
+      .ba-row { flex: 1; border-bottom: 1px solid var(--c-border-light); padding: 0.6cqh 0; }
+      .ba-row:last-child { border-bottom: 3px solid var(--c-fg-light); }
+      .ba-row h4 { font-size: var(--sz-body); font-weight: 900; line-height: 1.3; }
+      .ba-row h4 small { display: block; font-size: var(--sz-label); font-weight: 700; color: var(--c-fg-light-2); }
+      .ba-bars { display: flex; flex-direction: column; gap: 0.6cqh; }
+      .ba-bars div { display: flex; align-items: center; gap: 0.6cqw; font-size: var(--sz-small); font-weight: 800; }
+      .ba-bars i { display: block; height: 1.9cqh; }
+      .ba-bars .b i { border: 2px solid var(--c-fg-light); }
+      .ba-bars .b { color: var(--c-fg-light-2); }
+      .ba-bars .a i { background: var(--c-fg-light); }
+      .ba-chg { font-size: 1.75cqw; font-weight: 900; letter-spacing: -0.02em; text-align: right; }
+      .ba-row p { font-size: var(--sz-small); line-height: 1.45; color: var(--c-fg-light); }
 
-      /* Image placeholder box, dark warm grey rectangle, mono label centered */
-      .img-placeholder {
-        background: var(--c-bg-alt);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--f-mono);
-        font-size: var(--sz-label);
-        letter-spacing: 0.1em;
-        color: var(--c-fg-3);
-        width: 100%;
-        flex: 1;
-      }
-      .light .img-placeholder {
-        background: var(--c-bg-light-alt);
-        color: var(--c-fg-light-3);
-        border: 1px solid var(--c-border-light);
-      }
+      /* 단위 차트(재계약) */
+      .units { display: flex; flex-direction: column; }
+      .u-row { display: grid; grid-template-columns: 8cqw 1fr 6.4cqw; align-items: center; gap: 1.2cqw; padding: 1.7cqh 0; border-bottom: 1px solid var(--c-border-light); }
+      .u-row:first-child { border-top: 3px solid var(--c-fg-light); }
+      .u-row h4 { font-size: var(--sz-body); font-weight: 900; }
+      .u-row h4 small { display: block; font-size: var(--sz-label); font-weight: 700; color: var(--c-fg-light-2); }
+      .u-cells { display: flex; gap: 0.6cqw; }
+      .u-cells i { width: 4.1cqw; height: 4.1cqw; background: var(--c-fg-light); display: flex; align-items: center; justify-content: center; font-style: normal; font-size: var(--sz-label); font-weight: 900; color: var(--c-bg-light); }
+      .u-cells i.x { background: transparent; border: 2px dashed var(--c-fg-light); color: var(--c-fg-light); }
+      .u-row .r { font-size: 1.75cqw; font-weight: 900; text-align: right; letter-spacing: -0.02em; }
+      .u-row .r small { display: block; font-size: var(--sz-label); font-weight: 700; color: var(--c-fg-light-2); letter-spacing: 0; }
+      .u-note { display: grid; grid-template-columns: auto 1fr; gap: 0.6cqh 1.4cqw; margin-top: 2cqh; align-items: baseline; }
+      .u-note b { font-size: var(--sz-label); font-weight: 900; }
+      .u-note p { font-size: var(--sz-small); line-height: 1.5; }
 
-      /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE D · CHROME                                                     ║
-   ╚══════════════════════════════════════════════════════════════════════╝ */
+      /* 간트(주 단위) */
+      .gantt { display: grid; grid-template-columns: 19cqw repeat(12, 1fr); }
+      .g-wk { font-size: var(--sz-label); font-weight: 900; padding: 0 0 0.2cqh 0.4cqw; border-left: 1px solid var(--c-border-light); }
+      .g-dt { font-size: var(--sz-label); font-weight: 700; color: var(--c-fg-light-2); padding: 0 0 0.7cqh 0.4cqw; border-left: 1px solid var(--c-border-light); border-bottom: 3px solid var(--c-fg-light); }
+      .g-lab { font-size: var(--sz-small); font-weight: 800; display: flex; align-items: center; gap: 0.6cqw; height: 5.2cqh; border-bottom: 1px solid var(--c-border-light); white-space: nowrap; }
+      .g-lab small { font-size: var(--sz-label); font-weight: 800; padding: 0 0.35em; border: 2px solid var(--c-fg-light); }
+      .g-cell { height: 5.2cqh; border-left: 1px solid var(--c-border-light); border-bottom: 1px solid var(--c-border-light); position: relative; }
+      .g-bar { position: absolute; top: 1.3cqh; height: 2.6cqh; z-index: 1; display: flex; align-items: center; padding-left: 0.5cqw; font-size: var(--sz-label); font-weight: 900; white-space: nowrap; }
+      .g-bar.s1 { background: var(--c-fg-light); color: var(--c-bg-light); }
+      .g-bar.s2 { background: var(--c-k2); color: var(--c-bg-light); }
+      .g-bar.s3 { background: transparent; border: 2px solid var(--c-fg-light); color: var(--c-fg-light); }
+      .g-ms { position: absolute; top: 2.6cqh; width: 20px; height: 20px; margin: -10px 0 0 -10px; transform: rotate(45deg); background: var(--c-fg-light); border: 3px solid var(--c-bg-light); outline: 2px solid var(--c-fg-light); z-index: 2; }
+      .g-mt { position: absolute; top: 0.2cqh; font-size: var(--sz-label); font-weight: 900; white-space: nowrap; z-index: 2; }
+      .prep { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 3px solid var(--c-fg-light); margin-top: 1.6cqh; }
+      .prep > div { padding: 1.2cqh 1.2cqw 0 0; }
+      .prep > div + div { padding-left: 1.2cqw; border-left: 1px solid var(--c-border-light); }
+      .prep b { font-size: var(--sz-label); font-weight: 900; }
+      .prep p { font-size: var(--sz-small); line-height: 1.45; margin-top: 0.3cqh; }
 
-      /* Chrome (top bar) and footer */
-      .slide-chrome,
-      .slide-foot {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .slide-chrome {
-        padding-bottom: var(--gap-sm);
-        border-bottom: 1px solid var(--c-border);
-        margin-bottom: var(--gap-md);
-      }
-      .slide:has(> .hd) .slide-chrome {
-        margin-bottom: calc(var(--gap-md) - 0.7cqh);
-      }
-      .slide-foot {
-        padding-top: var(--gap-sm);
-        border-top: 1px solid var(--c-border);
-        margin-top: var(--gap-md);
-      }
-      .light .slide-chrome,
-      .light .slide-foot {
-        border-color: var(--c-border-light);
-      }
+      /* 지급 계단과 목표 카드 */
+      .pay-bar { display: grid; grid-template-columns: 30fr 20fr 30fr 20fr; height: 6cqh; margin-top: 0.6cqh; }
+      .pay-bar span { display: flex; flex-direction: column; justify-content: center; padding-left: 0.7cqw; font-size: var(--sz-label); font-weight: 900; border-right: 3px solid var(--c-bg); line-height: 1.25; }
+      .pay-scale { display: grid; grid-template-columns: 30fr 20fr 30fr 20fr; font-size: var(--sz-label); font-weight: 700; color: var(--c-fg-2); margin-top: 0.6cqh; }
+      .pay-scale span { text-align: right; padding-right: 0.4cqw; border-right: 2px solid var(--c-fg-2); }
+      .kgoal { display: grid; grid-template-columns: 1fr 1fr; gap: 1cqw; }
+      .kg { border: 2px solid var(--c-fg-3); padding: 1.3cqh 1.2cqw 1.4cqh; display: flex; flex-direction: column; }
+      .kg.hi { border-color: var(--c-fg); }
+      .kg-v { font-size: var(--sz-kpi); font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; margin: 0.4cqh 0 0.6cqh; white-space: nowrap; }
+      .kg-v small { font-size: var(--sz-lead); font-weight: 800; margin-left: 0.15em; letter-spacing: 0; }
+      .kg-cmp { display: flex; justify-content: space-between; font-size: var(--sz-label); font-weight: 700; color: var(--c-fg-2); border-top: 1px solid var(--c-border); padding-top: 0.8cqh; }
+      .kg-cmp b { color: var(--c-fg); font-weight: 900; }
+      .kg-prog { height: 8px; background: var(--c-y4); margin-top: 1cqh; position: relative; }
+      .kg-prog i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--c-fg); }
 
-      /* Special layouts that don't use chrome/foot */
-      .slide--cover .slide-chrome,
-      .slide--cover .slide-foot,
-      .slide--chapter .slide-chrome,
-      .slide--chapter .slide-foot,
-      .slide--quote .slide-chrome,
-      .slide--quote .slide-foot,
-      .slide--statement .slide-chrome,
-      .slide--statement .slide-foot,
-      .slide--end .slide-chrome,
-      .slide--end .slide-foot {
-        display: none;
-      }
+      /* 마무리 */
+      .slide--end { display: flex; flex-direction: column; padding: 6cqh var(--pad-x) 5.5cqh; }
+      .end-main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+      .end-main .h1 { font-size: 4.5cqw; margin: 1.4cqh 0 4.4cqh; }
+      .decide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2cqw; }
+      .decide > div { background: var(--c-fg-light); color: var(--c-bg-light); padding: 3.6cqh 1.6cqw 4cqh; }
+      .decide .d-no { font-size: var(--sz-label); font-weight: 900; display: inline-block; background: var(--c-bg-light); color: var(--c-fg-light); padding: 0.1em 0.5em; }
+      .decide .d-amt { font-size: 2.75cqw; font-weight: 900; letter-spacing: -0.03em; margin: 1.2cqh 0 0.6cqh; line-height: 1.1; white-space: nowrap; }
+      .decide p { font-size: var(--sz-body); line-height: 1.5; color: var(--c-fg-2); }
+      .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2cqw; margin-top: 4cqh; }
+      .contact div { border: 2px solid var(--c-fg-light); padding: 2cqh 1.4cqw; }
+      .contact div { font-size: var(--sz-body); line-height: 1.5; }
+      .contact div b { font-weight: 900; margin-right: 0.6em; }
+      .contact div span { color: var(--c-fg-light-2); }
+      .end-meta { display: grid; grid-template-columns: 1fr 1fr 1fr; padding-top: 1.2cqh; margin-top: 2.4cqh; border-top: 1px solid var(--c-border-light); font-size: var(--sz-label); font-weight: 700; color: var(--c-fg-light-2); }
+      .end-meta > :nth-child(2) { text-align: center; }
+      .end-meta > :last-child { text-align: right; margin-right: 10cqw; }
 
-      /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE E · LAYOUT PATTERNS, STUDIO-SPECIFIC                       ║
-   ╚══════════════════════════════════════════════════════════════════════╝ */
+      .tbl-lg td { padding-top: 1.35cqh; padding-bottom: 1.35cqh; font-size: var(--sz-body); }
+      .qdist { margin-top: 4cqh; }
+      .qdist .kicker { display: block; margin-bottom: 1cqh; }
+      .qbar { display: grid; height: 5.4cqh; }
+      .qbar span { display: flex; align-items: center; padding-left: 0.8cqw; font-size: var(--sz-label); font-weight: 900; white-space: nowrap; border-right: 3px solid var(--c-bg); }
+      .qbar .a { background: var(--c-fg); color: var(--c-bg); }
+      .qbar .b { background: var(--c-y2); color: var(--c-bg); }
+      .qbar .c { background: transparent; color: var(--c-fg); border: 2px solid var(--c-fg-2); }
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2cqw; margin-top: 4.4cqh; }
+      .steps > div { border-top: 8px solid var(--c-fg-light-3); padding-top: 1.2cqh; }
+      .steps > div.done { border-top-color: var(--c-fg-light); }
+      .steps > div.on { border-top-color: var(--c-fg-light); }
+      .steps b { font-size: var(--sz-label); font-weight: 900; color: var(--c-fg-light-2); }
+      .steps .on b { display: inline-block; background: var(--c-fg-light); color: var(--c-bg-light); padding: 0 0.4em; }
+      .steps p { font-size: var(--sz-lead); font-weight: 800; line-height: 1.4; margin-top: 0.5cqh; }
 
-      /* 1. COVER ─────────────────────────────────────────────────────────── */
-      /* Full dark slide, image placeholder fills the background, type overlaid */
-      .slide--cover {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding: 0;
-        position: relative;
-      }
-      /* Image placeholder sits absolute behind everything */
-      .cover-img-area {
-        position: absolute;
-        inset: 0;
-        background: var(
-          --c-bg-alt
-        ); /* warm dark placeholder, replace with real image */
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--f-mono);
-        font-size: var(--sz-label);
-        letter-spacing: 0.1em;
-        color: var(--c-fg-3);
-      }
-      /* Type area: z-index above the image, padded normally */
-      .cover-type {
-        position: relative;
-        z-index: 1;
-        padding: var(--pad-y) var(--pad-x) 0;
-        flex: 1;
-        display: flex;
-        align-items: flex-start;
-      }
-      /* Three-column meta footer over the image */
-      .cover-meta {
-        position: relative;
-        z-index: 1;
-        padding: var(--gap-md) var(--pad-x) var(--pad-y);
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 0;
-        border-top: 1px solid rgba(245, 210, 0, 0.25);
-      }
-      .cover-meta-col {
-        font-family: var(--f-mono);
-        font-size: var(--sz-caption);
-        font-weight: 400;
-        line-height: 1.6;
-        color: var(--c-fg-2);
-      }
-      .cover-meta-col:last-child {
-        text-align: right;
+      /* 인쇄와 PDF 저장: 장을 세로로 풀고 한 장을 한 쪽에 찍는다. 진입 연출은 끈 상태로 보인다. */
+      @media print {
+        html, body { height: auto; overflow: visible; }
+        #deck { display: block; height: auto; width: auto !important; transform: none !important; transition: none; }
+        .slide { break-after: page; page-break-after: always; }
+        [data-anim] { opacity: 1 !important; animation: none !important; clip-path: none !important; transform: none !important; }
       }
 
-      /* 2. CHAPTER ───────────────────────────────────────────────────────── */
-      /* Yellow or dark chapter divider, huge uppercase section number + title */
-      .slide--chapter {
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        padding-bottom: calc(var(--pad-y) * 1.5);
-      }
-      .chapter-num {
-        font-family: var(--f-mono);
-        font-size: var(--sz-label);
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        color: var(--c-fg-2);
-        margin-bottom: var(--gap-lg);
-      }
-      .light .chapter-num {
-        color: var(--c-fg-light-2);
-      }
-
-      /* 3. STATEMENT ─────────────────────────────────────────────────────── */
-      /* Full-slide statement, huge uppercase type, zero decoration */
-      .slide--statement {
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        padding-bottom: calc(var(--pad-y) * 1.5);
-      }
-      .statement-body {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-md);
-      }
-
-      /* 4. SPLIT ─────────────────────────────────────────────────────────── */
-      .slide--split .slide-body {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: calc(var(--pad-x) * 0.8);
-        align-items: center;
-      }
-      .split-text {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-md);
-      }
-      .split-image {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-sm);
-        height: 100%;
-      }
-
-      /* 5. STATS ─────────────────────────────────────────────────────────── */
-      .slide--stats {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .slide--stats .slide-body {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: var(--gap-lg);
-      }
-      /* Stats numbers: huge weight-900 display, near-black on yellow */
-      .stats-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0;
-      }
-      .stat-card {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-sm);
-        padding: var(--gap-md) var(--gap-md) var(--gap-md) 0;
-        border-top: 2px solid var(--c-fg-light);
-      }
-      .dark .stat-card {
-        border-top-color: var(--c-fg-3);
-      }
-      /* Value: weight-900 display type, the number IS the stat */
-      .stat-value {
-        font-variant-numeric: tabular-nums;
-        font-family: var(--f-display);
-        font-size: 5.5cqw;
-        font-weight: 900;
-        line-height: 0.9;
-        color: var(--c-fg-light);
-        letter-spacing: -0.03em;
-        text-transform: uppercase;
-      }
-      .dark .stat-value {
-        color: var(--c-fg);
-      }
-      .stat-label {
-        font-family: var(--f-body);
-        font-size: var(--sz-body);
-        font-weight: 500;
-        line-height: 1.4;
-      }
-      /* 주석과 기준 설명은 12px, 굵기 400 */
-      .stat-note {
-        font-family: var(--f-mono);
-        font-size: 0.75cqw;
-        font-weight: 400;
-        letter-spacing: 0.05em;
-        color: var(--c-fg-light-3);
-      }
-      .dark .stat-note {
-        color: var(--c-fg-3);
-      }
-
-      /* 6. LIST ─────────────────────────────────────────────────────────── */
-      .slide--list {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .slide--list .slide-body {
-        display: grid;
-        grid-template-columns: 2fr 3fr;
-        gap: calc(var(--pad-x) * 0.8);
-        align-items: center;
-      }
-      .list-head {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-md);
-      }
-
-      /* 7. QUOTE ─────────────────────────────────────────────────────────── */
-      /* Dark slide, large quote with no quote mark, just raw type */
-      .slide--quote {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .quote-text {
-        font-family: var(--f-heading);
-        font-size: 3.8cqw;
-        font-weight: 900;
-        line-height: 1.05;
-        letter-spacing: -0.02em;
-        text-transform: uppercase;
-        max-width: 82%;
-        margin-bottom: var(--gap-lg);
-      }
-      .quote-attr {
-        display: flex;
-        flex-direction: column;
-        gap: 0.4cqh;
-      }
-
-      /* 8. COMPARE ─────────────────────────────────────────────────────────── */
-      .slide--compare .slide-body {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        height: 100%;
-      }
-      .compare-panel {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-md);
-        padding: var(--gap-md) 0;
-      }
-      .compare-panel.left {
-        padding-right: calc(var(--pad-x) * 0.55);
-        border-right: 2px solid var(--c-fg-light);
-      }
-      .compare-panel.right {
-        padding-left: calc(var(--pad-x) * 0.55);
-      }
-      .dark .compare-panel.left {
-        border-right-color: var(--c-fg-3);
-      }
-      .compare-label {
-        font-family: var(--f-mono);
-        font-size: var(--sz-label);
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        padding-bottom: var(--gap-sm);
-        border-bottom: 1px solid var(--c-border-light);
-      }
-      .dark .compare-label {
-        border-bottom-color: var(--c-border);
-      }
-      .compare-label.after {
-        color: var(--c-accent);
-      }
-      .light .compare-label.after {
-        color: var(--c-fg-light);
-        font-weight: 700;
-      }
-
-      /* 9. CHART ─────────────────────────────────────────────────────────── */
-      .slide--chart .slide-body {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-md);
-        min-height: 0;
-      }
-      .chart-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        flex-shrink: 0;
-      }
-      .chart-wrapper {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        min-height: 0;
-      }
-      /* Bar chart track: bars sit in a horizontal row along a baseline */
-      .bar-track {
-        height: 30cqh;
-        display: flex;
-        align-items: flex-end;
-        gap: 4cqw;
-        padding-left: 0.5cqw;
-      }
-      .bar-col {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: flex-end;
-        gap: 1cqh;
-        height: 100%;
-      }
-      /* Bar fill: default is dark muted, accent is full yellow */
-      .bar-fill {
-        width: 100%;
-        background: var(--c-fg-3);
-        transform-origin: bottom center;
-        transform: scaleY(0);
-      }
-      .slide.is-active .bar-fill {
-        animation: kBarRise 800ms cubic-bezier(0.4, 0, 0.2, 1) both;
-      }
-      .slide.is-active .bar-col:nth-child(1) .bar-fill { animation-delay: 0ms; }
-      .slide.is-active .bar-col:nth-child(2) .bar-fill { animation-delay: 80ms; }
-      .slide.is-active .bar-col:nth-child(3) .bar-fill { animation-delay: 160ms; }
-      .slide.is-active .bar-col:nth-child(4) .bar-fill { animation-delay: 240ms; }
-      .slide.is-active .bar-col:nth-child(5) .bar-fill { animation-delay: 320ms; }
-      .slide.is-active .bar-col:nth-child(6) .bar-fill { animation-delay: 400ms; }
-      @keyframes kBarRise {
-        from { transform: scaleY(0); }
-        to { transform: scaleY(1); }
-      }
-      .bar-fill.accent {
-        background: var(--c-accent);
-      }
-      .light .bar-fill {
-        background: var(--c-fg-light-3);
-      }
-      .light .bar-fill.accent {
-        background: var(--c-fg-light);
-      }
-      .bar-x-label {
-        font-family: var(--f-mono);
-        font-size: var(--sz-caption);
-        letter-spacing: 0.1em;
-        color: var(--c-fg-3);
-        white-space: nowrap;
-        text-transform: uppercase;
-      }
-      .light .bar-x-label {
-        color: var(--c-fg-light-3);
-      }
-      .bar-val {
-        font-variant-numeric: tabular-nums;
-        font-family: var(--f-body);
-        font-size: var(--sz-body);
-        font-weight: 700;
-        color: var(--c-fg-2);
-      }
-      .bar-val.hi {
-        color: var(--c-accent);
-        font-weight: 900;
-      }
-      .light .bar-val {
-        color: var(--c-fg-light-2);
-      }
-      .light .bar-val.hi {
-        color: var(--c-fg-light);
-      }
-      .chart-baseline {
-        height: 2px;
-        background: var(--c-fg-3);
-        flex-shrink: 0;
-        margin-top: 0;
-      }
-      .light .chart-baseline {
-        background: var(--c-border-light);
-      }
-      .bar-x-row {
-        display: flex;
-        gap: 4cqw;
-        padding-left: 0.5cqw;
-        margin-top: 1cqh;
-      }
-      .bar-x-row .bar-x-label {
-        flex: 1;
-      }
-      /* 주석과 출처는 12px(1600x900 기준), 굵기 400, 보조 회색. 15px 하한의 유일한 예외다 */
-      .chart-source {
-        flex-shrink: 0;
-        font-family: var(--f-mono);
-        font-size: 0.75cqw;
-        font-weight: 400;
-        color: var(--c-fg-3);
-        letter-spacing: 0.06em;
-        margin-top: var(--gap-sm);
-      }
-      .light .chart-source {
-        color: var(--c-fg-light-3);
-      }
-
-      /* 10. END ─────────────────────────────────────────────────────────── */
-      /* Yellow slide, huge question fills top 60%, two-column contact below */
-      .slide--end {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-      }
-
-      /* ── SPEC4 · fixed header block ─────────────────────────────────── */
-      /* Every content slide uses one grid, so the headline and the body
-         start and end on the same lines whatever the layout type. */
-      .slide:has(> .hd) {
-        display: grid;
-        grid-template-rows: auto var(--hd-h) minmax(0, 1fr) auto;
-        justify-content: stretch;
-        align-content: stretch;
-      }
-      .hd {
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
-        gap: var(--hd-gap);
-        padding-bottom: var(--hd-sub-gap);
-        box-sizing: border-box;
-        min-height: 0;
-        overflow: hidden;
-      }
-      .hd .h2 {
-        font-size: var(--sz-h2);
-        line-height: 1;
-        max-width: 100%;
-      }
-      .hd-sub {
-        margin-top: auto;
-        font-family: var(--f-body);
-        font-size: 1.5cqw;
-        font-weight: 700;
-        letter-spacing: -0.015em;
-        line-height: 1.4;
-        text-transform: none;
-        color: var(--c-fg);
-      }
-      .light .hd-sub {
-        color: var(--c-fg-light);
-      }
-      .slide:has(> .hd) .slide-body {
-        height: auto;
-        min-height: 0;
-      }
-    </style>
+      /* 장 구분 아래 장치. 장마다 다른 장치 하나. 오른쪽 10cqw는 조작 바 자리 */
+      .chap-extra { grid-column: 1 / -1; height: 20cqh; margin-top: 3cqh; padding: 1.6cqh 10cqw 0 0; border-top: 3px solid currentColor; display: grid; align-content: start; align-items: start; column-gap: 2.4cqw; }
+      .chap-extra .kicker { display: block; margin-bottom: 1cqh; }
+      .dark .chap-extra .kicker, .dark .chap-extra p, .dark .chap-extra small { color: var(--c-fg-2); }
+      .light .chap-extra .kicker, .light .chap-extra p, .light .chap-extra small { color: var(--c-fg-light-2); }
+      .cx-cmp { grid-template-columns: 1fr 1fr; }
+      .cx-row { display: grid; grid-template-columns: 9cqw 1fr; align-items: center; gap: 1cqw; margin-top: 0.8cqh; font-size: var(--sz-body); font-weight: 800; }
+      .cx-row p { display: flex; align-items: center; gap: 0.8cqw; }
+      .cx-row i { display: block; height: 2.6cqh; background: var(--c-fg); }
+      .cx-row.mute i { background: var(--c-y3); }
+      .cx-row b { font-size: var(--sz-h3); font-weight: 900; color: var(--c-fg); }
+      .cx-note { font-size: var(--sz-small); line-height: 1.5; }
+      .cx-mods { grid-template-columns: 11fr 6fr 7fr 4fr 4fr; column-gap: 0.6cqw; }
+      .cx-mods > div { padding: 1.2cqh 0.9cqw 1.4cqh; border: 2px solid var(--c-fg-light); min-height: 9cqh; display: flex; flex-direction: column; justify-content: space-between; }
+      .cx-mods > div.on { background: var(--c-fg-light); color: var(--c-bg-light); }
+      .cx-mods > div.out { border-style: dashed; color: var(--c-fg-light-2); }
+      .cx-mods b { font-size: var(--sz-label); font-weight: 900; }
+      .cx-mods span { font-size: var(--sz-body); font-weight: 900; white-space: nowrap; }
+      .cx-spark { grid-template-columns: auto 1fr; }
+      .cx-bars { display: flex; align-items: flex-end; gap: 1.2cqw; }
+      .cx-bars > div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 4.4cqw; height: 100%; }
+      .cx-bars b { font-size: var(--sz-body); font-weight: 900; margin-bottom: 0.4cqh; }
+      .cx-bars i { display: block; width: 100%; background: var(--c-y3); }
+      .cx-bars i.f { background: var(--c-fg); }
+      .cx-bars small { font-size: var(--sz-label); font-weight: 800; margin-top: 0.5cqh; }
+      .cx-facts { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 2cqw; align-self: end; }
+      .cx-spark { align-items: end; }
+      .cx-facts div { border-left: 1px solid var(--c-fg-3); padding-left: 1.4cqw; }
+      .cx-facts b { display: block; font-size: 2.5cqw; font-weight: 900; letter-spacing: -0.03em; }
+      .cx-facts b small { font-size: var(--sz-body); font-weight: 700; margin-left: 0.15em; }
+      .cx-weeks { grid-template-columns: 1fr; }
+      .cx-wk { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; height: 3.4cqh; }
+      .cx-wk > i { box-shadow: inset 0 0 0 2px var(--c-fg-3); display: flex; align-items: center; justify-content: center; font-style: normal; font-size: var(--sz-label); font-weight: 900; color: var(--c-fg-2); }
+      .cx-wk > i.g { background: var(--c-fg); box-shadow: none; color: var(--c-bg); }
+      .cx-ms { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin-top: 1cqh; }
+      .cx-ms div { font-size: var(--sz-small); font-weight: 800; line-height: 1.4; white-space: nowrap; }
+      .cx-ms div b { display: block; font-size: var(--sz-body); font-weight: 900; color: var(--c-fg); }
+      .budget-note { font-size: var(--sz-small); line-height: 1.5; color: var(--c-fg-2); margin-top: 1cqh; }
+      .budget-note b { color: var(--c-fg); }
+      /* 팀 표: 주 단위 투입 띠. 칸 하나 = 1주. 채움 = 전담, 옅은 채움 = 겸임 */
+      .wk { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; height: 1.9cqh; min-width: 17cqw; }
+      .wk i { border: 1px solid var(--c-border-light); }
+      .wk i.on { background: var(--c-fg-light); border-color: var(--c-fg-light); }
+      .wk i.pt { background: var(--c-k3); border-color: var(--c-k3); }
+      .svc { display: inline-block; font-size: var(--sz-label); font-weight: 900; border: 2px solid var(--c-fg-light); padding: 0 0.35em; margin-right: 0.25em; line-height: 1.4; }
+      .end-lead { font-size: var(--sz-lead); font-weight: 700; color: var(--c-fg-light-2); margin: -2.4cqh 0 3.2cqh; }
+      .end-lead b { color: var(--c-fg-light); font-weight: 900; }
+</style>
   <style id="sl-169">
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
      슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
@@ -897,571 +530,515 @@
 
   <body>
 <div class="sl-frame">
-
-    <!-- ═══════════════════════════════════════════════════════════════════════
-         DECK, all 12 slides live here, side by side
-         ═══════════════════════════════════════════════════════════════════════ -->
     <div id="deck">
-      <!-- ═══════ SLIDE 1 · COVER dark ══════════════════════════════════════
-           Image placeholder fills the background.
-           "PROPOSAL" in huge yellow display type across the top.
-           Three-column meta footer at bottom edge.
-           ═══════════════════════════════════════════════════════════════════ -->
-      <section data-hd-skip class="slide dark slide--cover">
-        <!-- Full-bleed image placeholder: sits behind all content -->
-        <div class="cover-img-area" data-anim="fade-in" data-delay="0">
-          한결제과 매장 사진
+      <!-- 1 · 표지(dark). 스펙 머리 띠, 큰 제목, 제안 요지 상자(숫자 3개), 전후 체계 띠(로고, 주색, 서체 개수를 칸 수로), 3칸 메타 꼬리말 -->
+      <section class="slide dark slide--cover" data-hd-skip>
+        <div class="cover-top" data-anim="fade-in" data-delay="0">
+          <span class="label">스튜디오 오프셋 × 한결제과 · 2026년 12월 9일 제안 발표</span>
+          <span class="tagbox">제안서 OF-2612</span>
         </div>
-
-        <!-- Type block: "PROPOSAL" at display scale, type over image -->
-        <div class="cover-type">
-          <h1
-            class="display"
-            style="color: var(--c-fg)"
-            data-anim="fade-up"
-            data-delay="1"
-          >
-            제안서
-          </h1>
-        </div>
-
-        <!-- Three-column footer: studio × client · presentation title · studio name -->
-        <div class="cover-meta" data-anim="fade-in" data-delay="3">
-          <div class="cover-meta-col">
-            스튜디오 오프셋 × 한결제과<br />            2026년 12월 9일
-
+        <div class="cover-main">
+          <div class="cover-title">
+            <span class="kicker" data-anim="fade-in" data-delay="1">한결제과 브랜드 리뉴얼 · 12주 제안</span>
+            <h1 class="display" data-anim="fade-up" data-delay="2">흩어진 11개를<br /><em>하나의 한결</em>로</h1>
+            <p class="lead" data-anim="fade-up" data-delay="3">제품군 11개가 로고 4종, 주색 9개, 서체 5종을 섞어 써서 매대에서 한 회사로 보이지 않음. 12주 안에 하나의 체계로 묶는 안을 제안함.</p>
           </div>
-          <div class="cover-meta-col" style="text-align: center">
-            한결제과 브랜드 리뉴얼 제안
-          </div>
-          <div class="cover-meta-col" style="text-align: right">
-            스튜디오 오프셋
+          <div class="ask" data-anim="fade-up" data-delay="4">
+            <span class="kicker">제안 요지</span>
+            <div class="ask-row"><b>12<small>주</small></b><span>2027년 1월 6일 착수<br />3월 30일 최종 납품</span></div>
+            <div class="ask-row"><b>2억&nbsp;4,000<small>만&nbsp;원</small></b><span>서비스 3개<br />4번 나눠 지급</span></div>
+            <div class="ask-row"><b>45<small>%</small></b><span>보조 인지도 목표<br />2027년 말, 지금 33%</span></div>
           </div>
         </div>
-      </section>
-
-      <!-- ═══════ SLIDE 2 · CHAPTER light (yellow bg) ═══════════════════════
-           Section divider: mono section number + huge black title.
-           Yellow background, no decoration, type IS the design.
-           ═══════════════════════════════════════════════════════════════════ -->
-      <section data-hd-skip class="slide light slide--chapter">
-        <!-- Section number: mono label in muted near-black -->
-        <div class="chapter-num" data-anim="fade-in" data-delay="0">          01 / 스튜디오 소개
+        <!-- 전후 체계 띠. 칸 하나 = 1개. 지금 개수는 빈 칸, 리뉴얼 후 개수는 채운 칸 -->
+        <div class="shift" data-anim="fade-up" data-delay="5">
+          <div><h4>로고</h4><span class="sq"><i></i><i></i><i></i><i></i></span><span class="ar">에서</span><span class="sq on"><i></i></span><p>4종에서 1종으로</p></div>
+          <div><h4>주색</h4><span class="sq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ar">에서</span><span class="sq on"><i></i><i></i><i></i></span><p>9개에서 3개로</p></div>
+          <div><h4>서체</h4><span class="sq"><i></i><i></i><i></i><i></i><i></i></span><span class="ar">에서</span><span class="sq on"><i></i><i></i></span><p>5종에서 2종으로</p></div>
         </div>
-
-        <!-- Chapter title: maximum weight, runs wide -->
-        <h1
-          class="h1"
-          style="max-width: 90%; color: var(--c-fg-light)"
-          data-anim="fade-up"
-          data-delay="1"
-        >          스튜디오 소개
-
-        </h1>
-      </section>
-
-      <!-- ═══════ SLIDE 3 · STATEMENT dark ══════════════════════════════════
-           Single huge statement on near-black.
-           Yellow type, no decoration, no chrome.
-           ═══════════════════════════════════════════════════════════════════ -->
-      <section data-hd-skip class="slide dark slide--statement">
-        <div
-          class="statement-body"
-          style="
-            justify-content: flex-end;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            padding-bottom: calc(var(--pad-y) * 0.5);
-          "
-        >
-          <h1
-            class="h1"
-            style="max-width: 90%"
-            data-anim="fade-up"
-            data-delay="0"
-          >
-            지난 3년 리뉴얼 고객 23곳 중 19곳이 재계약함
-          </h1>
+        <div class="cover-meta" data-anim="fade-in" data-delay="6">
+          <span>스튜디오 오프셋 × 한결제과</span>
+          <span>한결제과 브랜드 리뉴얼 제안</span>
+          <span>작업 번호 OF-2612</span>
         </div>
       </section>
-
-      <!-- ═══════ SLIDE 4 · SPLIT light (yellow bg) ════════════════════════
-           Text left + image placeholder right.
-           Black on yellow, tight, structured, zero ornament.
-           ═══════════════════════════════════════════════════════════════════ -->
-      <section class="slide light slide--split">
-        <!-- Chrome bar -->
-        <div class="slide-chrome">
-          <span
-            class="label"
-            style="color: var(--c-fg-light-2)"
-            data-anim="fade-in"
-            data-delay="0"
-            >작업 소개</span
-          >
+      <!-- 2 · 요약(light). 왼쪽 흑색 결론 상자(결론, 보조 인지도 막대 4행, 수치 3개), 오른쪽 요지 표 5행 -->
+      <section class="slide light slide--summary has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>요약</b>결론과 요청 사항</span>
+          <div class="prog"><span>01 진단</span><span>02 제안</span><span>03 근거</span><span>04 실행</span></div>
+          <span class="chrome-code">OF-2612 · 한결제과 브랜드 리뉴얼 제안</span>
         </div>
-
-        <div class="hd">
-          <h2 class="h2" data-hd="title" style="color: var(--c-fg-light)" data-anim="fade-in" data-delay="0">
-            모든 프로젝트는 4주 진단으로 시작함
-          </h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="0">
-            스튜디오의 작업 방식과 원칙 3가지
-          </p>
-        </div>
-
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">12주, 2억&nbsp;4,000만&nbsp;원으로 브랜드 체계를 <em>통합</em>함</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">진단, 제안, 근거, 실행의 요지와 요청 사항(2026년 12월 기준)</p>
+        </header>
         <div class="slide-body" data-hd="body">
-          <!-- Left: text content -->
-          <div class="split-text" data-anim="fade-up" data-delay="1">
-            <p
-              class="label"
-              style="color: var(--c-fg-light-2); letter-spacing: 0.12em"
-            >
-              접근 방식
-            </p>
-            <p
-              class="lead"
-              style="
-                color: var(--c-fg-light-2);
-                font-weight: 400;
-                text-transform: none;
-              "
-            >
-              디자인에 들어가기 전 4주 동안 매출 자료와 고객 인터뷰로 풀 문제를 정함. 시안은 그 문제를 푸는지로 평가함.
-            </p>
-            <ul class="bullet-list">
-              <li>시안보다 진단 먼저</li>
-              <li>예산과 일정 안에서 설계</li>
-              <li>최근 3년 납기 준수율 96%</li>
-            </ul>
-          </div>
-
-          <!-- Right: image placeholder -->
-          <div
-            data-anim="fade-in"
-            data-delay="3"
-            style="
-              display: flex;
-              flex-direction: column;
-              gap: var(--gap-sm);
-              height: 100%;
-            "
-          >
-            <div class="img-placeholder" style="min-height: 40cqh">
-              작업 사례 사진
+          <div class="two sum" data-anim="fade-up" data-delay="2">
+            <div class="panel-ink">
+              <div>
+                <span class="kicker">결론</span>
+                <p class="h3">제품군 11개를 로고 1종, 주색 3개, 공용 패키지 틀 3개로 묶고 <em>2027년 말 보조 인지도 45%</em>를 목표로 함.</p>
+              </div>
+              <!-- 보조 인지도 막대. 폭(cqw) = 값(%) × 0.3. 33, 45는 5장, 41은 13장과 같은 값 -->
+              <div class="apath"><h5>보조 인지도(%)</h5><div class=""><span>한결제과 지금</span><p><i style="width: 9.90cqw"></i><b>33%</b></p></div><div class=""><span>경쟁 3사 평균</span><p><i style="width: 13.50cqw"></i><b>45%</b></p></div><div class=""><span>온담식품 리뉴얼 1년 뒤</span><p><i style="width: 12.30cqw"></i><b>41%</b></p></div><div class="hi"><span>한결제과 2027년 말 목표</span><p><i style="width: 13.50cqw"></i><b>45%</b></p></div></div>
+              <div class="sum-kpi">
+                <div><b>12<small>주</small></b><span>착수에서 납품까지</span></div>
+                <div><b>3<small>개</small></b><span>제안 서비스</span></div>
+                <div><b>19<small>곳</small></b><span>리뉴얼 고객 재계약</span></div>
+              </div>
             </div>
-            <p
-              class="caption"
-              style="color: var(--c-fg-light-3); font-family: var(--f-mono)"
-            >
-              온담식품 패키지 리뉴얼, 2025년
-            </p>
+            <div class="scqa">
+              <div class="scqa-row"><b>01 진단</b><div><h4>제품군 11개가 한 회사 제품으로 읽히지 않음</h4><p>로고 4종, 주색 9개, 서체 5종이 섞임. 회사 인지 응답률 47%(매출 가중 평균), 20대 보조 인지도 18%로 경쟁사 평균 41%의 절반 이하임.</p></div></div>
+              <div class="scqa-row"><b>02 제안</b><div><h4>서비스 3개로 체계와 첫 캠페인, 자사몰까지 바꿈</h4><p>아이덴티티 시스템 1억&nbsp;1,000만&nbsp;원, 캠페인 6,000만&nbsp;원, 자사몰 7,000만&nbsp;원. 패키지는 공용 틀 3개로 정리함.</p></div></div>
+              <div class="scqa-row"><b>03 근거</b><div><h4>같은 문제를 푼 온담식품은 1년 새 인지도 22%에서 41%</h4><p>리뉴얼 고객 23곳 중 19곳이 재계약함. 최근 3년 납기 준수율 96%.</p></div></div>
+              <div class="scqa-row"><b>04 실행</b><div><h4>12주 일정을 확정 회의 3번으로 나눠 진행함</h4><p>1월 6일 착수, 2월 2일 전략 확정, 3월 2일 아이덴티티 확정, 3월 30일 최종 납품.</p></div></div>
+              <div class="scqa-row req"><b>요청</b><div><h4>12월 16일까지 범위 3개와 2억&nbsp;4,000만&nbsp;원 회신</h4><p>회신 후 12월 23일 계약, 1월 6일 착수 회의 진행.</p></div></div>
+            </div>
           </div>
         </div>
-
         <div class="slide-foot">
-          <span class="label" style="color: var(--c-fg-light-3)"
-            >스튜디오 오프셋 · 2026년 12월</span
-          >
+          <span class="fn"><i>33%와 45%는 진단 설문(n=600, 2026.11), 온담식품 41%는 분기 추적 조사(n=400, 2025.12)로 조사가 다름</i><i>출처: 스튜디오 오프셋 진단 설문, 온담식품 브랜드 추적 조사</i></span>
+          <span class="sig">스튜디오 오프셋 × <b>한결제과</b></span>
         </div>
       </section>
-
-      <!-- ═══════ SLIDE 5 · STATS light (yellow bg) ════════════════════════
-           3 huge stats with weight-900 display numbers.
-           Numbers at near-display scale, the numbers are the layout.
-           ═══════════════════════════════════════════════════════════════════ -->
-      <section class="slide light slide--stats">
-        <!-- Chrome bar -->
-        <div class="slide-chrome">
-          <span
-            class="label"
-            style="color: var(--c-fg-light-2)"
-            data-anim="fade-in"
-            data-delay="0"
-            >숫자로 보기</span
-          >
+      <!-- 3 · 장 구분 01(dark). 큰 장 번호, 제목, 목차(지금 장 칩), 아래 보조 인지도 비교 막대 2줄 -->
+      <section class="slide dark slide--chapter" data-hd-skip>
+        <div class="chap-top" data-anim="fade-in" data-delay="0">
+          <span class="label">01 · 진단</span>
+          <span class="label muted">OF-2612 · 한결제과 브랜드 리뉴얼 제안</span>
         </div>
-
-        <div class="hd">
-          <h2 class="h2" data-hd="title" style="color: var(--c-fg-light)" data-anim="fade-in" data-delay="0">
-            12년 동안 200개 넘는 프로젝트를 납품함
-          </h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="0">
-            스튜디오 운영 지표(실무 연수, 납품 프로젝트 수, 활동 대륙 수)
-          </p>
+        <div class="chap-main">
+          <div class="chap-no num" data-anim="fade-in" data-delay="1">01</div>
+          <h1 class="h1" data-anim="fade-up" data-delay="2">제품군 11개가 한 회사<br />제품으로 <em>읽히지 않는</em> 상태임</h1>
+          <p class="lead" data-anim="fade-up" data-delay="3">매대, 설문, 매출, 인터뷰 네 갈래로 한결제과 브랜드가 지금 어디서 새는지 짚음.</p>
         </div>
-
+        <div class="toc" data-anim="fade-up" data-delay="3"><div class="toc-item on"><b>01</b><h4>진단</h4><p>로고와 색 사용, 보조 인지도, 매출 흐름, 소비자 인터뷰</p></div><div class="toc-item"><b>02</b><h4>제안</h4><p>서비스 범위와 비용, 리뉴얼 전후 체계</p></div><div class="toc-item"><b>03</b><h4>근거</h4><p>투입 팀, 온담식품 사례, 재계약</p></div><div class="toc-item"><b>04</b><h4>실행</h4><p>12주 일정, 지급 조건, 목표 지표</p></div></div>
+        <!-- 비교 막대 2줄. 폭(cqw) = 보조 인지도(%) × 0.5. 33, 45는 5장 전체 행과 같은 값 -->
+        <div class="chap-extra cx-cmp" data-anim="fade-up" data-delay="4">
+          <div><span class="kicker">보조 인지도(%, 2026년 11월, n=600)</span>
+            <div class="cx-row"><span>한결제과</span><p><i style="width: 16.5cqw"></i><b>33%</b></p></div>
+            <div class="cx-row mute"><span>경쟁 3사 평균</span><p><i style="width: 22.5cqw"></i><b>45%</b></p></div></div>
+          <p class="cx-note" style="align-self: end">격차 12%p는 20대에서 23%p로 가장 큼. 같은 기간 매출 성장률은 2026년 1.7%로 4년 중 가장 낮음. 단독 로고 D 제품군 3개는 회사 인지 응답률이 18%로, 나머지 8개 56%의 3분의 1 수준임</p>
+        </div>
+      </section>
+      <!-- 4 · 진단표(light). 묶음 없는 11행 표, 로고 칩(D는 빈 칩), 셀 안 막대, 합계 행, 오른쪽 곁 패널 3항목 -->
+      <section class="slide light slide--table has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>01</b>진단 · 제품군별 사용 현황</span>
+          <div class="prog"><span class="on">01 진단</span><span>02 제안</span><span>03 근거</span><span>04 실행</span></div>
+          <span class="chrome-code">OF-2612 · 한결제과 브랜드 리뉴얼 제안</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">제품군 11개에 쓰인 로고가 <em>4종</em>임</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">제품군별 매출, 로고, 주색, 서체, 패키지 도입 연도, 회사 인지 응답률(억&nbsp;원, %, 2026년)</p>
+        </header>
         <div class="slide-body" data-hd="body">
-
-          <!-- 3-column stat grid: numbers at display scale -->
-          <div class="stats-grid" data-anim="fade-up" data-delay="2">
-            <div class="stat-card">
-              <div class="stat-value">12</div>
-              <div class="stat-label" style="color: var(--c-fg-light)">
-                실무 경력 연수
-              </div>
-              <div class="stat-note">2014년 설립</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value">200+</div>
-              <div class="stat-label" style="color: var(--c-fg-light)">
-                납품 완료 프로젝트
-              </div>
-              <div class="stat-note">식품, 유통, 금융 등 9개 산업</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value">3</div>
-              <div class="stat-label" style="color: var(--c-fg-light)">
-                활동 대륙 수
-              </div>
-              <div class="stat-note">서울, 싱가포르, 런던 사무소</div>
+          <!-- 진단표. 막대 폭(cqw) = 회사 인지 응답률(%) × 0.09. 전체 행은 매출 가중 평균 Σ(매출 × 응답률) ÷ 1,840 = 47.3%. D 로고 3개 매출 가중 평균 (220 × 22 + 125 × 15 + 80 × 12) ÷ 425 = 18.1%, 나머지 8개 매출 가중 평균 = 56.1%. 평균은 모두 매출 가중. 매출 합계 1,840. 비중 열은 반올림해 합 99.8% -->
+          <div class="two" style="grid-template-columns: 1fr 22cqw" data-anim="fade-up" data-delay="2">
+            <table class="tbl">
+              <thead><tr><th>제품군</th><th class="r">2026년 전망 매출</th><th class="r">비중</th><th class="c">로고</th><th>주색</th><th>서체</th><th class="r">패키지 도입 연도</th><th style="width: 15%">회사 인지 응답률<span class="fr">①</span></th></tr></thead>
+              <tbody><tr><td style="font-weight: 800">한결 버터쿠키</td><td class="r">310</td><td class="r m">16.8%</td><td class="c"><span class="lg">C</span></td><td>빨강</td><td>명조</td><td class="r">2016</td><td><div class="inbar"><i style="width: 6.39cqw"></i><span>71%</span></div></td></tr><tr><td style="font-weight: 800">보리건빵</td><td class="r">240</td><td class="r m">13.0%</td><td class="c"><span class="lg">A</span></td><td>갈색</td><td>고딕</td><td class="r">2009</td><td><div class="inbar"><i style="width: 5.76cqw"></i><span>64%</span></div></td></tr><tr><td style="font-weight: 800">쌀과자 소담</td><td class="r">220</td><td class="r m">12.0%</td><td class="c"><span class="lg o">D</span></td><td>연두</td><td>손글씨</td><td class="r">2021</td><td><div class="inbar"><i class="lo" style="width: 1.98cqw"></i><span>22%</span></div></td></tr><tr><td style="font-weight: 800">초코칩 쿠키</td><td class="r">205</td><td class="r m">11.1%</td><td class="c"><span class="lg">C</span></td><td>남색</td><td>고딕</td><td class="r">2018</td><td><div class="inbar"><i style="width: 5.22cqw"></i><span>58%</span></div></td></tr><tr><td style="font-weight: 800">카스텔라</td><td class="r">190</td><td class="r m">10.3%</td><td class="c"><span class="lg">B</span></td><td>노랑</td><td>명조</td><td class="r">2012</td><td><div class="inbar"><i style="width: 4.23cqw"></i><span>47%</span></div></td></tr><tr><td style="font-weight: 800">웨하스</td><td class="r">170</td><td class="r m">9.2%</td><td class="c"><span class="lg">B</span></td><td>분홍</td><td>둥근 고딕</td><td class="r">2013</td><td><div class="inbar"><i style="width: 3.51cqw"></i><span>39%</span></div></td></tr><tr><td style="font-weight: 800">양갱</td><td class="r">140</td><td class="r m">7.6%</td><td class="c"><span class="lg">A</span></td><td>갈색</td><td>명조</td><td class="r">2008</td><td><div class="inbar"><i style="width: 4.68cqw"></i><span>52%</span></div></td></tr><tr><td style="font-weight: 800">감자칩 바삭</td><td class="r">125</td><td class="r m">6.8%</td><td class="c"><span class="lg o">D</span></td><td>주황</td><td>손글씨</td><td class="r">2022</td><td><div class="inbar"><i class="lo" style="width: 1.35cqw"></i><span>15%</span></div></td></tr><tr><td style="font-weight: 800">약과</td><td class="r">90</td><td class="r m">4.9%</td><td class="c"><span class="lg">C</span></td><td>금색</td><td>붓글씨</td><td class="r">2019</td><td><div class="inbar"><i style="width: 2.97cqw"></i><span>33%</span></div></td></tr><tr><td style="font-weight: 800">젤리 츄잉</td><td class="r">80</td><td class="r m">4.3%</td><td class="c"><span class="lg o">D</span></td><td>보라</td><td>둥근 고딕</td><td class="r">2023</td><td><div class="inbar"><i class="lo" style="width: 1.08cqw"></i><span>12%</span></div></td></tr><tr><td style="font-weight: 800">선물세트</td><td class="r">70</td><td class="r m">3.8%</td><td class="c"><span class="lg">C</span></td><td>빨강</td><td>명조</td><td class="r">2020</td><td><div class="inbar"><i style="width: 5.49cqw"></i><span>61%</span></div></td></tr><tr class="tot"><td>전체 11개</td><td class="r">1,840</td><td class="r">100%</td><td class="c">4종</td><td>9개</td><td>5종</td><td class="r"></td><td><div class="inbar"><i style="width: 4.26cqw"></i><span>가중 평균 47%</span></div></td></tr></tbody>
+            </table>
+            <div class="side">
+              <div class="side-item"><span class="kicker">로고 4종</span><div class="side-val">A · B · C · D</div><p class="side-txt">A 1998년, B 2009년, C 2016년. D는 2021년 이후 단독 로고</p></div>
+              <div class="side-item"><span class="kicker">단독 로고 D 제품군 3개</span><div class="side-val">18<small>%</small></div><p class="side-txt">회사 인지 응답률 가중 평균. 나머지 8개 56%의 3분의 1 수준</p></div>
+              <div class="side-item"><span class="kicker">매대 탐색 시간<span class="fr">②</span></span><div class="side-val">14<small>초</small></div><p class="side-txt">한결 제품 3개를 찾는 시간. 경쟁사&nbsp;8초</p></div>
             </div>
           </div>
         </div>
-
         <div class="slide-foot">
-          <span class="label" style="color: var(--c-fg-light-3)"
-            >스튜디오 오프셋 · 2026년 12월</span
-          >
+          <span class="fn"><i>① 매대 진열 화면을 보고 제조사를 한결제과로 고른 비율(n=600). 전체와 D는 매출 가중 평균</i><i>② 매장 6곳 관찰, 24명 평균</i><i>출처: 한결제과 제품별 매출(2026년 전망), 진단 설문, 2026.11. 비중은 반올림 값</i></span>
+          <span class="sig">스튜디오 오프셋 × <b>한결제과</b></span>
         </div>
       </section>
-
-      <!-- ═══════ SLIDE 6 · LIST dark ═══════════════════════════════════════
-           "WHAT WE OFFER" heading left, 5 yellow bullets right.
-           Dark background, yellow type throughout.
-           ═══════════════════════════════════════════════════════════════════ -->
-      <section class="slide dark slide--list" data-hd-nosub>
-        <!-- Chrome bar -->
-        <div class="slide-chrome">
-          <span class="label muted" data-anim="fade-in" data-delay="0"
-            >서비스</span
-          >
+      <!-- 5 · 가로 묶음 막대(dark). 연령대 4개와 전체, 오른쪽 끝 격차 열, 곁 패널 3항목 -->
+      <section class="slide dark slide--chart has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>01</b>진단 · 보조 인지도</span>
+          <div class="prog"><span class="on">01 진단</span><span>02 제안</span><span>03 근거</span><span>04 실행</span></div>
+          <span class="chrome-code">OF-2612 · 한결제과 브랜드 리뉴얼 제안</span>
         </div>
-
-        <div class="hd">
-          <h2 class="h2" data-hd="title" style="color: var(--c-fg)" data-anim="fade-in" data-delay="0">
-            한결제과 제안 범위는 서비스 5개 중 3개임
-          </h2>
-          <!-- 서브타이틀 없음: 오른쪽 목록이 서비스 5개를 그대로 보여 주므로 되풀이하지 않는다(data-hd-nosub) -->
-        </div>
-
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">20대 보조 인지도는 18%로 경쟁사의 <em>절반 이하</em>임</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">연령대별 보조 인지도, 한결제과와 경쟁 3사 평균(%, 2026년 11월, n=600)</p>
+        </header>
         <div class="slide-body" data-hd="body">
-          <!-- Left: kicker and intro -->
-          <div class="list-head" data-anim="fade-up" data-delay="1">
-            <p class="label muted" style="letter-spacing: 0.12em">제공 서비스</p>
-            <p
-              class="lead muted"
-              style="text-transform: none; font-weight: 400; max-width: 90%"
-            >
-              앞의 3개가 이번 제안 범위임. 나머지 2개는 2027년 하반기에 따로 견적함.
-            </p>
+          <!-- 가로 묶음 막대. 눈금: x = 140 + 인지도(%) × 11 (60% = x 800). 묶음 위치 y = 30 + 순번 × 84(전체 행은 12 더 내림). 전체 = 네 연령대 단순 평균(연령대별 150명씩): (18 + 29 + 38 + 47) ÷ 4 = 33, (41 + 44 + 46 + 49) ÷ 4 = 45 -->
+          <div class="two" style="grid-template-columns: 55cqw 1fr" data-anim="fade-up" data-delay="2">
+            <div class="chart">
+              <div class="legend"><span><i style="background: var(--c-fg)"></i>한결제과</span><span><i style="background: var(--c-y3)"></i>경쟁 3사 평균<span class="fr">①</span></span></div>
+              <svg viewBox="0 0 880 470" style="width: 55cqw; height: 29.375cqw" role="img" aria-label="연령대별 보조 인지도 비교"><line x1="140" y1="22" x2="140" y2="446" stroke="#c2a614" stroke-width="1"/><text x="140" y="468" text-anchor="middle" font-size="15" font-weight="600" fill="#c2a614">0%</text><line x1="360" y1="22" x2="360" y2="446" stroke="#3d3a2a" stroke-width="1" stroke-dasharray="3 4"/><text x="360" y="468" text-anchor="middle" font-size="15" font-weight="600" fill="#c2a614">20%</text><line x1="580" y1="22" x2="580" y2="446" stroke="#3d3a2a" stroke-width="1" stroke-dasharray="3 4"/><text x="580" y="468" text-anchor="middle" font-size="15" font-weight="600" fill="#c2a614">40%</text><line x1="800" y1="22" x2="800" y2="446" stroke="#3d3a2a" stroke-width="1" stroke-dasharray="3 4"/><text x="800" y="468" text-anchor="middle" font-size="15" font-weight="600" fill="#c2a614">60%</text><text x="870" y="16" text-anchor="end" font-size="15" font-weight="700" fill="#c2a614">격차(%p)</text><text x="126" y="66" text-anchor="end" font-size="17" font-weight="800" fill="#f5d200">20대</text><rect x="140" y="30" width="198" height="28" fill="#f5d200"/><text x="346" y="50" text-anchor="start" font-size="17" font-weight="800" fill="#f5d200">18%</text><rect x="140" y="62" width="451" height="28" fill="#6b5d0e"/><text x="599" y="82" text-anchor="start" font-size="17" font-weight="700" fill="#c2a614">41%</text><text x="870" y="68" text-anchor="end" font-size="22" font-weight="900" fill="#f5d200">-23</text><text x="126" y="150" text-anchor="end" font-size="17" font-weight="800" fill="#f5d200">30대</text><rect x="140" y="114" width="319" height="28" fill="#f5d200"/><text x="467" y="134" text-anchor="start" font-size="17" font-weight="800" fill="#f5d200">29%</text><rect x="140" y="146" width="484" height="28" fill="#6b5d0e"/><text x="632" y="166" text-anchor="start" font-size="17" font-weight="700" fill="#c2a614">44%</text><text x="870" y="152" text-anchor="end" font-size="22" font-weight="900" fill="#c2a614">-15</text><text x="126" y="234" text-anchor="end" font-size="17" font-weight="800" fill="#f5d200">40대</text><rect x="140" y="198" width="418" height="28" fill="#f5d200"/><text x="566" y="218" text-anchor="start" font-size="17" font-weight="800" fill="#f5d200">38%</text><rect x="140" y="230" width="506" height="28" fill="#6b5d0e"/><text x="654" y="250" text-anchor="start" font-size="17" font-weight="700" fill="#c2a614">46%</text><text x="870" y="236" text-anchor="end" font-size="22" font-weight="900" fill="#c2a614">-8</text><text x="126" y="318" text-anchor="end" font-size="17" font-weight="800" fill="#f5d200">50대 이상</text><rect x="140" y="282" width="517" height="28" fill="#f5d200"/><text x="665" y="302" text-anchor="start" font-size="17" font-weight="800" fill="#f5d200">47%</text><rect x="140" y="314" width="539" height="28" fill="#6b5d0e"/><text x="687" y="334" text-anchor="start" font-size="17" font-weight="700" fill="#c2a614">49%</text><text x="870" y="320" text-anchor="end" font-size="22" font-weight="900" fill="#c2a614">-2</text><line x1="20" y1="364" x2="870" y2="364" stroke="#c2a614" stroke-width="1" stroke-dasharray="6 4"/><text x="126" y="414" text-anchor="end" font-size="17" font-weight="800" fill="#f5d200">전체</text><rect x="140" y="378" width="363" height="28" fill="#f5d200"/><text x="511" y="398" text-anchor="start" font-size="17" font-weight="800" fill="#f5d200">33%</text><rect x="140" y="410" width="495" height="28" fill="#6b5d0e"/><text x="643" y="430" text-anchor="start" font-size="17" font-weight="700" fill="#c2a614">45%</text><text x="870" y="416" text-anchor="end" font-size="22" font-weight="900" fill="#c2a614">-12</text></svg>
+            </div>
+            <div class="side">
+              <div class="side-item"><span class="kicker">20대 격차</span><div class="side-val">-23<small>%p</small></div><p class="side-txt">18%로 경쟁 3사 평균 41%의 0.44배. 연령이 낮을수록 격차가 커짐</p></div>
+              <div class="side-item"><span class="kicker">50대 이상 격차</span><div class="side-val">-2<small>%p</small></div><p class="side-txt">오래된 A, B 로고를 기억하는 층에서는 경쟁사와 비슷한 수준임</p></div>
+              <div class="side-item"><span class="kicker">전체 목표 · 2027년 말</span><div class="side-val">33%에서 45<small>%</small></div><p class="side-txt">경쟁 3사 평균까지 12%p. 20대는 18%에서 30%가 목표</p></div>
+            </div>
           </div>
-
-          <!-- Right: bullet list -->
-          <ul
-            class="bullet-list"
-            style="font-size: var(--sz-lead); font-weight: 500"
-            data-anim="fade-up"
-            data-delay="2"
-          >
-            <li>브랜드 전략과 아이덴티티 시스템</li>
-            <li>캠페인과 콘텐츠 디렉션</li>
-            <li>디지털 경험 디자인과 구축</li>
-            <li>모션과 영상 프로덕션</li>
-            <li>월 단위 크리에이티브 운영 계약</li>
-          </ul>
         </div>
-
         <div class="slide-foot">
-          <span class="label muted">스튜디오 오프셋 · 2026년 12월</span>
+          <span class="fn"><i>① 제과 매출 상위 3사, 브랜드명 제시 후 아는지 물음</i><i>출처: 스튜디오 오프셋 진단 설문, 연령대별 150명, 2026.11</i></span>
+          <span class="sig">스튜디오 오프셋 × <b>한결제과</b></span>
         </div>
       </section>
-
-      <!-- ═══════ SLIDE 7 · QUOTE dark ══════════════════════════════════════
-           Large client quote, no quote mark, just raw uppercase weight-900 type.
-           Attribution below in mono label.
-           ═══════════════════════════════════════════════════════════════════ -->
-      <section data-hd-skip class="slide dark slide--quote">
-        <!-- Quote body: uppercase grotesque, no quote marks needed -->
-        <p
-          class="quote-text"
-          style="color: var(--c-fg)"
-          data-anim="fade-up"
-          data-delay="0"
-        >
-          패키지만 바꾼 게 아니라 매대에서 팔리는 이유를 같이 찾았습니다.
-        </p>
-
-        <!-- Attribution: mono label -->
-        <div class="quote-attr" data-anim="fade-in" data-delay="2">
-          <span class="label" style="color: var(--c-fg); letter-spacing: 0.1em"
-            >온담식품 마케팅 이사</span
-          >
-          <span class="label muted">프로젝트 종료 인터뷰 · 2025년 11월</span>
+      <!-- 6 · 세로 막대와 비중 띠(light). 2026년 전망은 점선, 아래 신제품 비중 띠, 곁 패널 3항목 -->
+      <section class="slide light slide--chart has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>01</b>진단 · 매출 흐름</span>
+          <div class="prog"><span class="on">01 진단</span><span>02 제안</span><span>03 근거</span><span>04 실행</span></div>
+          <span class="chrome-code">OF-2612 · 한결제과 브랜드 리뉴얼 제안</span>
         </div>
-      </section>
-
-      <!-- ═══════ SLIDE 8 · COMPARE light (yellow bg) ══════════════════════
-           Before/after on yellow background.
-           Two panels divided by a heavy vertical rule.
-           ═══════════════════════════════════════════════════════════════════ -->
-      <section class="slide light slide--compare">
-        <!-- Chrome bar -->
-        <div class="slide-chrome">
-          <span
-            class="label"
-            style="color: var(--c-fg-light-2)"
-            data-anim="fade-in"
-            data-delay="0"
-            >이전 / 이후</span
-          >
-        </div>
-
-        <div class="hd">
-          <h2 class="h2" data-hd="title" style="color: var(--c-fg-light)" data-anim="fade-in" data-delay="0">
-            보조 인지도는 1년 새 22%에서 41%로 오름
-          </h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="0">
-            온담식품 리뉴얼 전후의 아이덴티티와 캠페인 비교
-          </p>
-        </div>
-
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">매출 성장률은 2026년 <em>1.7%</em>로 4년 중 최저임</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">연간 매출과 전년 대비 성장률, 신제품 매출 비중(억&nbsp;원, %, 2022~2026년)</p>
+        </header>
         <div class="slide-body" data-hd="body">
-          <!-- Left panel: Before -->
-          <div class="compare-panel left" data-anim="fade-up" data-delay="1">
-            <div class="compare-label" style="color: var(--c-fg-light-2)">
-              이전
+          <!-- 위: 세로 막대. 눈금: y = 320 - 매출(억 원) × 0.135 (2,000 = y 50). 전년 대비 1,700 ÷ 1,610 = +5.6%, 1,770 ÷ 1,700 = +4.1%, 1,810 ÷ 1,770 = +2.3%, 1,840 ÷ 1,810 = +1.7%. 연평균 (1,840 ÷ 1,610)^(1/4) - 1 = 3.4%. 2026년 전망은 위 막대와 아래 비중 띠 모두 점선 테두리.
+               아래: 신제품(출시 3년 이내) 매출 비중 띠. 바닥 y 492, 높이 = 비중(%) × 5 -->
+          <div class="two" style="grid-template-columns: 52cqw 1fr" data-anim="fade-up" data-delay="2">
+            <div class="chart">
+              <div class="legend"><span><i style="background: var(--c-fg-light)"></i>매출 실적</span><span><i style="border: 3px dashed var(--c-fg-light)"></i>2026년 전망</span><span><i style="background: var(--c-k2)"></i>신제품 매출 비중<span class="fr">①</span></span></div>
+              <svg viewBox="0 0 880 500" style="width: 52cqw; height: 29.545cqw" role="img" aria-label="매출 추이와 신제품 매출 비중"><line x1="90" y1="320" x2="870" y2="320" stroke="#1c1c1c" stroke-width="1.5"/><text x="80" y="325" text-anchor="end" font-size="15" font-weight="600" fill="#4d4410">0</text><line x1="90" y1="252.5" x2="870" y2="252.5" stroke="#b89e00" stroke-width="1"/><text x="80" y="257.5" text-anchor="end" font-size="15" font-weight="600" fill="#4d4410">500</text><line x1="90" y1="185" x2="870" y2="185" stroke="#b89e00" stroke-width="1"/><text x="80" y="190" text-anchor="end" font-size="15" font-weight="600" fill="#4d4410">1,000</text><line x1="90" y1="117.5" x2="870" y2="117.5" stroke="#b89e00" stroke-width="1"/><text x="80" y="122.5" text-anchor="end" font-size="15" font-weight="600" fill="#4d4410">1,500</text><line x1="90" y1="50" x2="870" y2="50" stroke="#b89e00" stroke-width="1"/><text x="80" y="55" text-anchor="end" font-size="15" font-weight="600" fill="#4d4410">2,000</text><text x="80" y="360" text-anchor="end" font-size="15" font-weight="700" fill="#4d4410">전년 대비</text><rect x="110" y="102.65" width="100" height="217.35" fill="#1c1c1c"/><text x="160" y="90.65" text-anchor="middle" font-size="18" font-weight="900" fill="#1c1c1c">1,610</text><text x="160" y="340" text-anchor="middle" font-size="16" font-weight="800" fill="#1c1c1c">2022</text><rect x="130" y="422" width="60" height="70" fill="#6b5d0e"/><text x="160" y="414" text-anchor="middle" font-size="17" font-weight="900" fill="#1c1c1c">14%</text><rect x="265" y="90.5" width="100" height="229.5" fill="#1c1c1c"/><text x="315" y="78.5" text-anchor="middle" font-size="18" font-weight="900" fill="#1c1c1c">1,700</text><text x="315" y="340" text-anchor="middle" font-size="16" font-weight="800" fill="#1c1c1c">2023</text><text x="315" y="362" text-anchor="middle" font-size="16" font-weight="900" fill="#1c1c1c">+5.6%</text><rect x="285" y="432" width="60" height="60" fill="#6b5d0e"/><text x="315" y="424" text-anchor="middle" font-size="17" font-weight="900" fill="#1c1c1c">12%</text><rect x="420" y="81.05" width="100" height="238.95" fill="#1c1c1c"/><text x="470" y="69.05" text-anchor="middle" font-size="18" font-weight="900" fill="#1c1c1c">1,770</text><text x="470" y="340" text-anchor="middle" font-size="16" font-weight="800" fill="#1c1c1c">2024</text><text x="470" y="362" text-anchor="middle" font-size="16" font-weight="900" fill="#1c1c1c">+4.1%</text><rect x="440" y="437" width="60" height="55" fill="#6b5d0e"/><text x="470" y="429" text-anchor="middle" font-size="17" font-weight="900" fill="#1c1c1c">11%</text><rect x="575" y="75.65" width="100" height="244.35" fill="#1c1c1c"/><text x="625" y="63.65" text-anchor="middle" font-size="18" font-weight="900" fill="#1c1c1c">1,810</text><text x="625" y="340" text-anchor="middle" font-size="16" font-weight="800" fill="#1c1c1c">2025</text><text x="625" y="362" text-anchor="middle" font-size="16" font-weight="900" fill="#1c1c1c">+2.3%</text><rect x="595" y="442" width="60" height="50" fill="#6b5d0e"/><text x="625" y="434" text-anchor="middle" font-size="17" font-weight="900" fill="#1c1c1c">10%</text><rect x="731.5" y="73.1" width="97" height="246.9" fill="none" stroke="#1c1c1c" stroke-width="3" stroke-dasharray="8 5"/><text x="780" y="59.6" text-anchor="middle" font-size="18" font-weight="900" fill="#1c1c1c">1,840</text><text x="780" y="340" text-anchor="middle" font-size="16" font-weight="800" fill="#1c1c1c">2026 전망</text><text x="780" y="362" text-anchor="middle" font-size="16" font-weight="900" fill="#1c1c1c">+1.7%</text><rect x="751.5" y="448.5" width="57" height="43.5" fill="none" stroke="#1c1c1c" stroke-width="3" stroke-dasharray="6 4"/><text x="780" y="439" text-anchor="middle" font-size="17" font-weight="900" fill="#1c1c1c">9%</text><line x1="90" y1="492" x2="870" y2="492" stroke="#1c1c1c" stroke-width="1.5"/><line x1="90" y1="384" x2="870" y2="384" stroke="#b89e00" stroke-width="1" stroke-dasharray="6 4"/><text x="80" y="446" text-anchor="end" font-size="15" font-weight="700" fill="#4d4410">신제품</text><text x="80" y="466" text-anchor="end" font-size="15" font-weight="700" fill="#4d4410">매출 비중</text></svg>
             </div>
-            <h3 class="h3" style="color: var(--c-fg-light)">
-              제품마다 다른 로고와 색
-            </h3>
-            <p
-              class="lead"
-              style="
-                color: var(--c-fg-light-2);
-                text-transform: none;
-                font-weight: 400;
-              "
-            >
-              제품군 14개가 서로 다른 디자인을 썼음. 매대에서 같은 회사 제품으로 묶여 보이지 않았음.
-            </p>
-            <ul class="bullet-list">
-              <li>브랜드 보조 인지도 22%</li>
-              <li>제품군별 디자인 규칙 없음</li>
-              <li>캠페인을 분기마다 새로 만듦</li>
-            </ul>
-          </div>
-
-          <!-- Right panel: After -->
-          <div class="compare-panel right" data-anim="fade-up" data-delay="2">
-            <div class="compare-label after" style="font-weight: 700">
-              이후
+            <div class="side">
+              <div class="side-item"><span class="kicker">연평균 성장률 · 2022~2026</span><div class="side-val">3.4<small>%</small></div><p class="side-txt">성장률은 해마다 낮아져 2026년 1.7%가 4년 중 가장 낮음</p></div>
+              <div class="side-item"><span class="kicker">신제품 매출 비중</span><div class="side-val">14%에서 9<small>%</small></div><p class="side-txt">단독 로고 제품군 3개를 낸 2021년 이후와 시기가 겹침. 소담은 매출 3위라 로고만으로 설명되지 않음</p></div>
+              <div class="side-item"><span class="kicker">20~30대 구매 비중<span class="fr">②</span></span><div class="side-val">31%에서 24<small>%</small></div><p class="side-txt">2022년 대비 7%p 낮아짐. 5장의 젊은 층 인지도 격차와 같은 방향</p></div>
             </div>
-            <h3 class="h3" style="color: var(--c-fg-light)">
-              하나의 로고와 색 체계
-            </h3>
-            <p
-              class="lead"
-              style="
-                color: var(--c-fg-light-2);
-                text-transform: none;
-                font-weight: 400;
-              "
-            >
-              제품군 14개를 한 디자인 규칙으로 묶음. 캠페인도 같은 문구 틀을 1년 내내 이어 씀.
-            </p>
-            <ul class="bullet-list">
-              <li>브랜드 보조 인지도 41%</li>
-              <li>신제품 패키지 제작 6주에서 2주로 단축</li>
-              <li>캠페인 문구 틀 1년 유지</li>
-            </ul>
           </div>
         </div>
-
         <div class="slide-foot">
-          <span class="label" style="color: var(--c-fg-light-3)"
-            >스튜디오 오프셋 · 2026년 12월</span
-          >
+          <span class="fn"><i>① 출시 3년 이내 제품 매출 ÷ 전체 매출</i><i>② 구매 패널 기준, 한결제과 구매 금액 중 20~30대 비중</i><i>출처: 한결제과 연간 매출(2026년 전망은 11월까지 실적과 12월 전망), 구매 패널, 2026.11</i></span>
+          <span class="sig">스튜디오 오프셋 × <b>한결제과</b></span>
         </div>
       </section>
-
-      <!-- ═══════ SLIDE 9 · CHAPTER dark ════════════════════════════════════
-           Dark chapter divider, "THE WORK" in huge yellow type.
-           ═══════════════════════════════════════════════════════════════════ -->
-      <section data-hd-skip class="slide dark slide--chapter">
-        <!-- Section number -->
-        <div class="chapter-num" data-anim="fade-in" data-delay="0">
-          02 / 작업 사례
+      <!-- 7 · 인용(dark). 큰 인용 부호, 소비자 인터뷰 한 문장, 인터뷰와 매대 관찰 근거 수치 4개, 꼬리말 -->
+      <section class="slide dark slide--quote" data-hd-skip>
+        <div class="chap-top" data-anim="fade-in" data-delay="0">
+          <span class="label">01 · 진단 · 소비자 인터뷰</span>
+          <span class="label muted">OF-2612 · 한결제과 브랜드 리뉴얼 제안</span>
         </div>
-
-        <!-- Chapter title: yellow on dark at h1 scale -->
-        <h1
-          class="h1"
-          style="max-width: 90%; color: var(--c-fg)"
-          data-anim="fade-up"
-          data-delay="1"
-        >
-          작업 사례
-        </h1>
-      </section>
-
-      <!-- ═══════ SLIDE 10 · STATEMENT light (yellow bg) ════════════════════
-           Huge statement on yellow, black type filling most of the slide.
-           ═══════════════════════════════════════════════════════════════════ -->
-      <section data-hd-skip class="slide light slide--statement">
-        <div
-          class="statement-body"
-          style="
-            justify-content: flex-end;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            padding-bottom: calc(var(--pad-y) * 0.5);
-          "
-        >
-          <h1
-            class="h1"
-            style="max-width: 95%; color: var(--c-fg-light)"
-            data-anim="fade-up"
-            data-delay="0"
-          >
-            한결제과 리뉴얼은 12주, 2억 4,000만 원으로 제안함
-          </h1>
+        <div class="quote-wrap">
+          <div class="quote-mark" data-anim="fade-in" data-delay="1">“</div>
+          <p class="quote-text" data-anim="fade-up" data-delay="2">봉지를 뒤집어 보기 전에는 <em>한결 과자인 줄</em> 몰랐어요. 다른 회사 제품인 줄 알았어요.</p>
+          <div class="quote-attr" data-anim="fade-up" data-delay="3"><b>응답자 C-07</b><span>20대, 쌀과자 소담 구매자 · 진단 인터뷰 2026년 11월</span></div>
+          <!-- 응답 분포 막대. 칸 폭 = 인원 ÷ 48. 31 + 9 + 8 = 48명 -->
+          <div class="qdist" data-anim="fade-up" data-delay="4">
+            <span class="kicker">인터뷰 48명에게 한결 제품 5개를 보여 주고 제조사를 물은 결과</span>
+            <div class="qbar" style="grid-template-columns: 31fr 9fr 8fr"><span class="a">2개 이상을 다른 회사로 답함 31명</span><span class="b">1개만 틀림 9명</span><span class="c">모두 맞힘 8명</span></div>
+          </div>
+        </div>
+        <!-- 31 ÷ 48 = 64.6%, 반올림 65% -->
+        <div class="evid" data-anim="fade-up" data-delay="4">
+          <div><b>48<small>명</small></b><span>심층 인터뷰 참가자, 20~50대</span></div>
+          <div><b>65<small>%</small></b><span>31명이 한결 제품 2개 이상을 다른 회사 것으로 답함</span></div>
+          <div><b>14<small>초</small></b><span>매대에서 한결 제품 3개를 찾는 시간, 경쟁사&nbsp;8초</span></div>
+          <div><b>47<small>%</small></b><span>회사 인지 응답률, 제품군 11개 매출 가중 평균</span></div>
+        </div>
+        <div class="qfoot" data-anim="fade-in" data-delay="4">
+          <span class="fn"><i>출처: 스튜디오 오프셋 진단 인터뷰(48명), 매장 6곳 관찰(24명), 온라인 설문(n=600), 2026.11</i></span>
+          <span class="sig">스튜디오 오프셋 × <b>한결제과</b></span>
         </div>
       </section>
-
-      <!-- ═══════ SLIDE 11 · CHART dark ════════════════════════════════════
-           Bar chart with yellow accent on the highlight bar.
-           Near-black background, yellow accent bar, muted bars for others.
-           ═══════════════════════════════════════════════════════════════════ -->
-      <section class="slide dark slide--chart">
-        <!-- Chrome bar -->
-        <div class="slide-chrome">
-          <span class="label muted" data-anim="fade-in" data-delay="0"
-            >프로젝트 실적</span
-          >
+      <!-- 8 · 장 구분 02(light). 아래 서비스 5칸 띠(제안 범위 3칸은 금액 비례 폭) -->
+      <section class="slide light slide--chapter" data-hd-skip>
+        <div class="chap-top" data-anim="fade-in" data-delay="0">
+          <span class="label">02 · 제안</span>
+          <span class="label muted">OF-2612 · 한결제과 브랜드 리뉴얼 제안</span>
         </div>
-
-        <div class="hd">
-          <h2 class="h2" data-hd="title" style="color: var(--c-fg)" data-anim="fade-in" data-delay="0">
-            프로젝트 수는 4년 사이 3배 넘게 증가함
-          </h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="0">
-            연도별 납품 프로젝트 수(건, 2022~2026년, 스튜디오 오프셋 포트폴리오)
-          </p>
+        <div class="chap-main">
+          <div class="chap-no num" data-anim="fade-in" data-delay="1">02</div>
+          <h1 class="h1" data-anim="fade-up" data-delay="2">제품군 11개를 하나의 체계로<br />묶는 안을 <em>제안</em>함</h1>
+          <p class="lead" data-anim="fade-up" data-delay="3">서비스 5개 중 3개로 아이덴티티, 첫 캠페인, 자사몰을 함께 바꾸고 나머지 2개는 2027년 하반기에 따로 정함.</p>
         </div>
-
+        <div class="toc" data-anim="fade-up" data-delay="3"><div class="toc-item"><b>01</b><h4>진단</h4><p>로고와 색 사용, 보조 인지도, 매출 흐름, 소비자 인터뷰</p></div><div class="toc-item on"><b>02</b><h4>제안</h4><p>서비스 범위와 비용, 리뉴얼 전후 체계</p></div><div class="toc-item"><b>03</b><h4>근거</h4><p>투입 팀, 온담식품 사례, 재계약</p></div><div class="toc-item"><b>04</b><h4>실행</h4><p>12주 일정, 지급 조건, 목표 지표</p></div></div>
+        <!-- 서비스 띠. 범위 안 칸 폭 = 금액(만 원): 11,000, 6,000, 7,000. 범위 밖 2칸은 고정 폭 4 -->
+        <div class="chap-extra cx-mods" data-anim="fade-up" data-delay="4">
+          <div class="on"><b>S1 아이덴티티</b><span>1억&nbsp;1,000만&nbsp;원</span></div>
+          <div class="on"><b>S2 캠페인</b><span>6,000만&nbsp;원</span></div>
+          <div class="on"><b>S3 자사몰</b><span>7,000만&nbsp;원</span></div>
+          <div class="out"><b>S4 영상</b><span>범위 밖</span></div>
+          <div class="out"><b>S5 운영</b><span>범위 밖</span></div>
+          <p class="cx-note" style="grid-column: 1 / -1; margin-top: 1.4cqh">범위 안 3개 합계 2억&nbsp;4,000만&nbsp;원, 부가세 별도. S4, S5는 2027년 하반기에 따로 견적함</p>
+        </div>
+      </section>
+      <!-- 9 · 모듈 카드와 예산 막대(dark). 범위 안 3개는 황색 머리, 범위 밖 2개는 점선 테두리 -->
+      <section class="slide dark slide--scope has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>02</b>제안 · 서비스 범위와 비용</span>
+          <div class="prog"><span>01 진단</span><span class="on">02 제안</span><span>03 근거</span><span>04 실행</span></div>
+          <span class="chrome-code">OF-2612 · 한결제과 브랜드 리뉴얼 제안</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">제안 범위는 서비스 5개 중 3개, <em>2억&nbsp;4,000만&nbsp;원</em>임</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">서비스 모듈별 산출물, 투입 주차, 금액(만&nbsp;원, 2027년 1~3월)</p>
+        </header>
         <div class="slide-body" data-hd="body">
-
-          <div class="chart-wrapper" data-anim="fade-up" data-delay="2">
-            <div class="bar-track">
-              <div class="bar-col">
-                <span class="bar-val">14</span>
-                <div class="bar-fill" style="height: 8cqh"></div>
-              </div>
-              <div class="bar-col">
-                <span class="bar-val">21</span>
-                <div class="bar-fill" style="height: 12cqh"></div>
-              </div>
-              <div class="bar-col">
-                <span class="bar-val">28</span>
-                <div class="bar-fill" style="height: 17cqh"></div>
-              </div>
-              <div class="bar-col">
-                <span class="bar-val">35</span>
-                <div class="bar-fill" style="height: 22cqh"></div>
-              </div>
-              <div class="bar-col">
-                <!-- Accent bar: the highlighted year -->
-                <span class="bar-val hi">47</span>
-                <div class="bar-fill accent" style="height: 30cqh"></div>
-              </div>
-            </div>
-            <div class="chart-baseline"></div>
-            <div class="bar-x-row">
-              <span class="bar-x-label">2022</span>
-              <span class="bar-x-label">2023</span>
-              <span class="bar-x-label">2024</span>
-              <span class="bar-x-label">2025</span>
-              <span class="bar-x-label">2026</span>
+          <!-- 모듈 카드 5개(앞 3개 제안 범위). 예산 막대 칸 폭 = 금액 비율: 11,000 ÷ 24,000 = 45.8%, 6,000 ÷ 24,000 = 25.0%, 7,000 ÷ 24,000 = 29.2%. 합계 11,000 + 6,000 + 7,000 = 24,000만 원 -->
+          <div style="display: flex; flex-direction: column; height: 100%" data-anim="fade-up" data-delay="2">
+            <div class="mods" style="flex: 1"><div class="mod"><div class="mod-hd"><span class="kicker">S1 · 제안 범위</span><h4>브랜드 전략과 아이덴티티 시스템</h4></div><ul><li>브랜드 원칙 1쪽과 말투 기준</li><li>로고 1종과 변형 4개</li><li>주색 3개, 보조색 6개, 서체 2종</li><li>공용 패키지 틀 3개, 11종 적용</li><li>브랜드 가이드북 64쪽</li><li>패키지 교정쇄 감수 11종</li></ul><div class="mod-ft"><b>1억&nbsp;1,000<small>만&nbsp;원</small></b><span>1~10주</span></div></div><div class="mod"><div class="mod-hd"><span class="kicker">S2 · 제안 범위</span><h4>캠페인과 콘텐츠 디렉션</h4></div><ul><li>리뉴얼 출시 캠페인 1편</li><li>1년 쓰는 문구 틀 1종</li><li>매대 홍보물 4종, SNS 틀 6종</li><li>촬영 디렉션 2회</li><li>캠페인 핵심 문구 3안</li><li>출시 보도 자료 디자인</li></ul><div class="mod-ft"><b>6,000<small>만&nbsp;원</small></b><span>7~12주</span></div></div><div class="mod"><div class="mod-hd"><span class="kicker">S3 · 제안 범위</span><h4>디지털 경험 디자인과 구축</h4></div><ul><li>자사몰 개편 화면 24개</li><li>상세 페이지 틀 2종</li><li>디자인 컴포넌트 60개</li><li>구축과 검수, 운영 교육 1회</li><li>모바일 우선 화면 설계</li><li>출시 뒤 4주 오류 대응</li></ul><div class="mod-ft"><b>7,000<small>만&nbsp;원</small></b><span>5~12주</span></div></div><div class="mod out"><div class="mod-hd"><span class="kicker">S4 · 범위 밖</span><h4>모션과 영상 프로덕션</h4></div><ul><li>로고 모션 가이드</li><li>15초 광고 영상, 제품 소개 영상</li><li>제외 이유: 아이덴티티 확정 뒤에 만들어야 재작업이 없음</li><li>견적 시점: 3월 2일 확정 뒤</li></ul><div class="mod-ft"><b>2027년 하반기</b><span>별도 견적</span></div></div><div class="mod out"><div class="mod-hd"><span class="kicker">S5 · 범위 밖</span><h4>월 단위 크리에이티브 운영</h4></div><ul><li>신제품 패키지 적용</li><li>월간 콘텐츠, 분기 브랜드 점검</li><li>제외 이유: 출시 3개월 뒤 물량을 보고 범위를 정함</li><li>견적 시점: 납품 3개월 뒤</li></ul><div class="mod-ft"><b>2027년 하반기</b><span>별도 견적</span></div></div></div>
+            <div class="budget">
+              <div class="budget-hd"><span>제안 금액 구성(만&nbsp;원, 부가세 별도)</span><b>합계 2억&nbsp;4,000만&nbsp;원</b></div>
+              <div class="budget-bar" style="grid-template-columns: 110fr 60fr 70fr"><span style="background: var(--c-fg); color: var(--c-bg)">S1 아이덴티티 1억&nbsp;1,000만&nbsp;원 · 46%</span><span style="background: var(--c-y2); color: var(--c-bg)">S2 캠페인 6,000만&nbsp;원 · 25%</span><span style="box-shadow: inset 0 0 0 2px var(--c-fg); color: var(--c-fg)">S3 자사몰 7,000만&nbsp;원 · 29%</span></div>
+              <p class="budget-note"><b>S1만 선택하면</b> 1억&nbsp;1,000만&nbsp;원, 10주. 적용 목표는 회사 인지 응답률 58%와 신제품 패키지 제작 2주이고, 캠페인과 자사몰이 맡는 보조 인지도 목표는 빠짐</p>
             </div>
           </div>
-
-          <p class="chart-source" data-anim="fade-in" data-delay="3">
-            출처: 스튜디오 오프셋 프로젝트 기록 · 2026년 11월
-          </p>
         </div>
-
         <div class="slide-foot">
-          <span class="label muted">스튜디오 오프셋 · 2026년 12월</span>
+          <span class="fn"><i>출처: 스튜디오 오프셋 견적, 2026.12. 금액은 부가세 별도, 인쇄와 촬영 실비 별도</i></span>
+          <span class="sig">스튜디오 오프셋 × <b>한결제과</b></span>
         </div>
       </section>
-
-      <!-- ═══════ SLIDE 12 · END light (yellow bg) ══════════════════════════
-           Huge closing question fills top portion, two-column contact info below.
-           Studio signature ending layout from the Boring Studios reference.
-           ═══════════════════════════════════════════════════════════════════ -->
-      <section data-hd-skip class="slide light slide--end">
-        <!-- Main closing statement: display scale, fills the top of the slide -->
-        <h1
-          class="h1"
-          style="
-            max-width: 85%;
-            line-height: 0.9;
-            font-size: var(--sz-display);
-            color: var(--c-fg-light);
-          "
-          data-anim="fade-up"
-          data-delay="0"
-        >
-          궁금한 점이 있으신가요?
-        </h1>
-
-        <!-- Two-column contact info below the statement -->
-        <div
-          style="
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: var(--gap-lg);
-            margin-top: var(--gap-lg);
-          "
-          data-anim="fade-up"
-          data-delay="2"
-        >
-          <div>
-            <p class="body" style="color: var(--c-fg-light-2)">
-              김도현 기획 이사<br />
-              12월 16일까지 제안 범위 회신 요청
-            </p>
-          </div>
-          <div>
-            <p class="body" style="color: var(--c-fg-light-2)">
-              박서윤 디자인 디렉터<br />
-              승인 시 1월 6일 착수 회의 진행
-            </p>
+      <!-- 10 · 전후 막대 비교(light). 행 6개, 지금은 빈 막대, 리뉴얼 후는 채운 막대, 변화율과 방법 -->
+      <section class="slide light slide--compare has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>02</b>제안 · 리뉴얼 전후 체계</span>
+          <div class="prog"><span>01 진단</span><span class="on">02 제안</span><span>03 근거</span><span>04 실행</span></div>
+          <span class="chrome-code">OF-2612 · 한결제과 브랜드 리뉴얼 제안</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">로고 4종을 1종으로, 주색 9개를 <em>3개</em>로 정리함</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">브랜드 체계 항목 6개의 지금과 리뉴얼 후 값, 변화율(종, 개, 주, 초)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
+          <!-- 전후 막대. 행마다 지금 값을 24cqw로 두고 리뉴얼 후 폭 = 리뉴얼 후 ÷ 지금 × 24cqw. 변화율 = 리뉴얼 후 ÷ 지금 - 1: 1 ÷ 4 = -75%, 3 ÷ 9 = -67%, 2 ÷ 5 = -60%, 3 ÷ 11 = -73%, 2 ÷ 7 = -71%, 8 ÷ 14 = -43% -->
+          <div class="ba" data-anim="fade-up" data-delay="2">
+            <div class="ba-head"><span>항목</span><span class="lgd"><span><i style="border: 2px solid var(--c-fg-light)"></i>지금</span><span><i style="background: var(--c-fg-light)"></i>리뉴얼 후</span></span><span style="text-align: right">변화</span><span>바꾸는 방법</span></div>
+            <div class="ba-row"><h4>로고<small>단위 종</small></h4><div class="ba-bars"><div class="b"><i style="width: 24cqw"></i>4종</div><div class="a"><i style="width: 6.00cqw"></i>1종</div></div><div class="ba-chg">-75%</div><p>C 로고를 다듬어 1종으로 줄임. 가로형, 세로형, 기호형, 단색형 변형 4개</p></div><div class="ba-row"><h4>주색<small>단위 개</small></h4><div class="ba-bars"><div class="b"><i style="width: 24cqw"></i>9개</div><div class="a"><i style="width: 8.00cqw"></i>3개</div></div><div class="ba-chg">-67%</div><p>한결 노랑, 먹색, 크림 3개. 제품군 구분은 보조색 6개가 맡음</p></div><div class="ba-row"><h4>서체<small>단위 종</small></h4><div class="ba-bars"><div class="b"><i style="width: 24cqw"></i>5종</div><div class="a"><i style="width: 9.60cqw"></i>2종</div></div><div class="ba-chg">-60%</div><p>제목용 1종과 본문용 1종. 손글씨와 붓글씨는 일러스트 안에만 씀</p></div><div class="ba-row"><h4>패키지 틀<small>단위 개</small></h4><div class="ba-bars"><div class="b"><i style="width: 24cqw"></i>11개</div><div class="a"><i style="width: 6.55cqw"></i>3개</div></div><div class="ba-chg">-73%</div><p>봉지, 상자, 선물세트 공용 틀 3개. 로고 자리와 제품명 크기 고정</p></div><div class="ba-row"><h4>신제품 패키지 제작<small>단위 주</small></h4><div class="ba-bars"><div class="b"><i style="width: 24cqw"></i>7주</div><div class="a"><i style="width: 6.86cqw"></i>2주</div></div><div class="ba-chg">-71%</div><p>틀 안에서 제품명과 일러스트만 바꿈. 온담식품은 6주에서 2주</p></div><div class="ba-row"><h4>매대 탐색 시간<small>단위 초</small></h4><div class="ba-bars"><div class="b"><i style="width: 24cqw"></i>14초</div><div class="a"><i style="width: 13.71cqw"></i>8초</div></div><div class="ba-chg">-43%</div><p>한결 제품 3개를 찾는 시간. 경쟁사 평균 8초 수준이 목표</p></div>
           </div>
         </div>
-
-        <!-- Three-column footer: the Studio signature cover footer pattern -->
-        <div
-          class="cover-footer"
-          style="border-top-color: var(--c-border-light)"
-          data-anim="fade-in"
-          data-delay="4"
-        >
-          <span class="cover-footer-col" style="color: var(--c-fg-light-2)">
-            스튜디오 오프셋 × 한결제과
-          </span>
-          <span
-            class="cover-footer-col"
-            style="text-align: center; color: var(--c-fg-light-2)"
-          >
-            한결제과 브랜드 리뉴얼 제안
-          </span>
-          <span class="cover-footer-col" style="color: var(--c-fg-light-2)">
-            스튜디오 오프셋
-          </span>
+        <div class="slide-foot">
+          <span class="fn"><i>출처: 한결제과 패키지 원본 전수 검토(제품군 11개), 매장 6곳 관찰, 스튜디오 오프셋 제안, 2026.12</i></span>
+          <span class="sig">스튜디오 오프셋 × <b>한결제과</b></span>
+        </div>
+      </section>
+      <!-- 11 · 장 구분 03(dark). 아래 연간 납품 작은 누적 막대와 수치 2개 -->
+      <section class="slide dark slide--chapter" data-hd-skip>
+        <div class="chap-top" data-anim="fade-in" data-delay="0">
+          <span class="label">03 · 근거</span>
+          <span class="label muted">OF-2612 · 한결제과 브랜드 리뉴얼 제안</span>
+        </div>
+        <div class="chap-main">
+          <div class="chap-no num" data-anim="fade-in" data-delay="1">03</div>
+          <h1 class="h1" data-anim="fade-up" data-delay="2">식품 9곳을 포함한<br />리뉴얼 고객 <em>23곳</em>이 근거임</h1>
+          <p class="lead" data-anim="fade-up" data-delay="3">2014년부터 13년 동안 식품과 유통 브랜드를 주로 다뤘음. 2024~2026년 리뉴얼 고객 23곳 중 19곳이 다음 일을 다시 맡김.</p>
+        </div>
+        <div class="toc" data-anim="fade-up" data-delay="3"><div class="toc-item"><b>01</b><h4>진단</h4><p>로고와 색 사용, 보조 인지도, 매출 흐름, 소비자 인터뷰</p></div><div class="toc-item"><b>02</b><h4>제안</h4><p>서비스 범위와 비용, 리뉴얼 전후 체계</p></div><div class="toc-item on"><b>03</b><h4>근거</h4><p>투입 팀, 온담식품 사례, 재계약</p></div><div class="toc-item"><b>04</b><h4>실행</h4><p>12주 일정, 지급 조건, 목표 지표</p></div></div>
+        <!-- 연간 납품 막대. 높이(cqh) = 건수 × 0.17. 아래 조각 식품과 유통 5, 8, 11, 14, 20, 위 조각 그 밖의 산업 9, 13, 17, 21, 27. 합계 14, 21, 28, 35, 47 = 145건. 47 ÷ 14 = 3.4배 -->
+        <div class="chap-extra cx-spark" data-anim="fade-up" data-delay="4">
+          <div><span class="kicker">연간 납품 프로젝트(건, 아래 칸 식품과 유통)</span><div class="cx-bars"><div><b>14</b><i style="height: 1.53cqh"></i><i class="f" style="height: 0.85cqh"></i><small>2022</small></div><div><b>21</b><i style="height: 2.21cqh"></i><i class="f" style="height: 1.36cqh"></i><small>2023</small></div><div><b>28</b><i style="height: 2.89cqh"></i><i class="f" style="height: 1.87cqh"></i><small>2024</small></div><div><b>35</b><i style="height: 3.57cqh"></i><i class="f" style="height: 2.38cqh"></i><small>2025</small></div><div><b>47</b><i style="height: 4.59cqh"></i><i class="f" style="height: 3.40cqh"></i><small>2026</small></div></div></div>
+          <div class="cx-facts">
+            <div><b>212<small>건</small></b><p>누적 납품, 2014~2026년. 연 14건에서 47건으로 3.4배</p></div>
+            <div><b>5에서 20<small>건</small></b><p>식품과 유통 연간 납품, 2022~2026년</p></div>
+          </div>
+        </div>
+      </section>
+      <!-- 12 · 팀 표와 주 단위 투입 띠(light). 역할 7행, 서비스 칩, 곁 패널 3항목 -->
+      <section class="slide light slide--team has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>03</b>근거 · 투입 팀</span>
+          <div class="prog"><span>01 진단</span><span>02 제안</span><span class="on">03 근거</span><span>04 실행</span></div>
+          <span class="chrome-code">OF-2612 · 한결제과 브랜드 리뉴얼 제안</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">팀은 <em>전담 12명</em>과 디렉터 2명으로 구성함</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">역할별 인원, 경력, 담당 서비스, 주 단위 투입(명, 년, 2027년 1~3월)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
+          <!-- 팀 표. 투입 띠 칸 하나 = 1주. 채운 칸 = 전담, 옅은 칸 = 겸임(디렉터 2명). 인원 1 + 1 + 2 + 3 + 2 + 2 + 3 = 14명, 전담 12명. 평균 경력 = Σ(인원 × 경력) ÷ 14 = 118 ÷ 14 = 8.4년. 투입 주차는 16장 간트, 9장 서비스 주차와 같음 -->
+          <div class="two" style="grid-template-columns: 1fr 24cqw" data-anim="fade-up" data-delay="2">
+            <table class="tbl tbl-lg">
+              <thead><tr><th>역할</th><th class="r">인원</th><th class="r">경력</th><th>담당 서비스</th><th class="r">투입</th><th>주 단위 투입(W1~W12)</th></tr></thead>
+              <tbody><tr><td style="font-weight: 800">총괄 · 김도현 기획 이사</td><td class="r">1명</td><td class="r">18년</td><td><span class="svc">S1</span><span class="svc">S2</span><span class="svc">S3</span></td><td class="r m">1~12주 · 30%</td><td><div class="wk"><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i></div></td></tr><tr><td style="font-weight: 800">디자인 디렉터 · 박서윤</td><td class="r">1명</td><td class="r">15년</td><td><span class="svc">S1</span><span class="svc">S2</span></td><td class="r m">1~12주 · 60%</td><td><div class="wk"><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i></div></td></tr><tr><td style="font-weight: 800">브랜드 전략</td><td class="r">2명</td><td class="r">9년</td><td><span class="svc">S1</span></td><td class="r m">1~4주 · 전담</td><td><div class="wk"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td></tr><tr><td style="font-weight: 800">아이덴티티 디자인</td><td class="r">3명</td><td class="r">7년</td><td><span class="svc">S1</span></td><td class="r m">4~8주 · 전담</td><td><div class="wk"><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div></td></tr><tr><td style="font-weight: 800">패키지 디자인</td><td class="r">2명</td><td class="r">6년</td><td><span class="svc">S1</span></td><td class="r m">6~10주 · 전담</td><td><div class="wk"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></td></tr><tr><td style="font-weight: 800">캠페인 디렉션</td><td class="r">2명</td><td class="r">8년</td><td><span class="svc">S2</span></td><td class="r m">7~12주 · 전담</td><td><div class="wk"><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></td></tr><tr><td style="font-weight: 800">디지털 디자인과 개발</td><td class="r">3명</td><td class="r">6년</td><td><span class="svc">S3</span></td><td class="r m">5~12주 · 전담</td><td><div class="wk"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></td></tr><tr class="tot"><td>합계</td><td class="r">14명</td><td class="r">평균 8.4년</td><td></td><td class="r">전담 12명</td><td></td></tr></tbody>
+            </table>
+            <div class="side">
+              <div class="side-item"><span class="kicker">이번 건 전담</span><div class="side-val">12<small>명</small></div><p class="side-txt">12주 동안 이 일만 맡음. 디렉터 2명 겸임</p></div>
+              <div class="side-item"><span class="kicker">동시 진행 상한</span><div class="side-val">3<small>건</small></div><p class="side-txt">디렉터 1명이 함께 맡는 프로젝트 수. 박서윤 디렉터의 다른 2건은 2월, 3월에 끝남</p></div>
+              <div class="side-item"><span class="kicker">온담식품 리뉴얼 참여</span><div class="side-val">6<small>명</small></div><p class="side-txt">14명 중 6명이 같은 일을 먼저 수행함. 전략 2명, 아이덴티티 3명, 디렉터 1명</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span class="fn"><i>출처: 스튜디오 오프셋 인력 계획, 2026.12. 경력은 업계 경력 연수, 겸임 비율은 주당 근무 시간 기준</i></span>
+          <span class="sig">스튜디오 오프셋 × <b>한결제과</b></span>
+        </div>
+      </section>
+      <!-- 13 · 선 차트와 교체 띠(dark). 리뉴얼 전 기준 점선, 사건 표시 2개, 곁 패널 3항목 -->
+      <section class="slide dark slide--chart has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>03</b>근거 · 온담식품 사례</span>
+          <div class="prog"><span>01 진단</span><span>02 제안</span><span class="on">03 근거</span><span>04 실행</span></div>
+          <span class="chrome-code">OF-2612 · 한결제과 브랜드 리뉴얼 제안</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">온담식품 보조 인지도는 1년 새 <em>41%</em>로 상승함</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">온담식품 분기별 보조 인지도와 패키지 교체 제품군 수(%, 개, 2024&nbsp;Q4~2025&nbsp;Q4)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
+          <!-- 선 차트. 눈금: y = 330 - 인지도(%) × 6 (50% = y 30), x = 130 + 분기 순번 × 170. 41 - 22 = +19%p. 아래 띠: 분기별 패키지 교체 제품군 수, 바닥 y 456, 높이 = 개수 × 6. 합계 6 + 8 = 14개 -->
+          <div class="two" style="grid-template-columns: 55cqw 1fr" data-anim="fade-up" data-delay="2">
+            <div class="chart">
+              <div class="legend"><span><i style="background: var(--c-fg)"></i>온담식품 보조 인지도</span><span><i style="background: var(--c-y3)"></i>패키지 교체 제품군 수</span></div>
+              <svg viewBox="0 0 880 470" style="width: 55cqw; height: 29.375cqw" role="img" aria-label="온담식품 분기별 보조 인지도"><line x1="80" y1="330" x2="870" y2="330" stroke="#c2a614" stroke-width="1"/><text x="70" y="335" text-anchor="end" font-size="15" font-weight="600" fill="#c2a614">0%</text><line x1="80" y1="270" x2="870" y2="270" stroke="#3d3a2a" stroke-width="1"/><text x="70" y="275" text-anchor="end" font-size="15" font-weight="600" fill="#c2a614">10%</text><line x1="80" y1="210" x2="870" y2="210" stroke="#3d3a2a" stroke-width="1"/><text x="70" y="215" text-anchor="end" font-size="15" font-weight="600" fill="#c2a614">20%</text><line x1="80" y1="150" x2="870" y2="150" stroke="#3d3a2a" stroke-width="1"/><text x="70" y="155" text-anchor="end" font-size="15" font-weight="600" fill="#c2a614">30%</text><line x1="80" y1="90" x2="870" y2="90" stroke="#3d3a2a" stroke-width="1"/><text x="70" y="95" text-anchor="end" font-size="15" font-weight="600" fill="#c2a614">40%</text><line x1="80" y1="30" x2="870" y2="30" stroke="#3d3a2a" stroke-width="1"/><text x="70" y="35" text-anchor="end" font-size="15" font-weight="600" fill="#c2a614">50%</text><line x1="80" y1="198" x2="870" y2="198" stroke="#c2a614" stroke-width="1.5" stroke-dasharray="6 5"/><text x="866" y="190" text-anchor="end" font-size="15" font-weight="700" fill="#c2a614">리뉴얼 전 22%</text><line x1="215" y1="34" x2="215" y2="330" stroke="#c2a614" stroke-width="1" stroke-dasharray="2 4"/><text x="223" y="30" text-anchor="start" font-size="15" font-weight="800" fill="#c2a614">1월 새 로고 공개</text><line x1="555" y1="34" x2="555" y2="330" stroke="#c2a614" stroke-width="1" stroke-dasharray="2 4"/><text x="563" y="30" text-anchor="start" font-size="15" font-weight="800" fill="#c2a614">7월 캠페인 시작</text><polyline points="130,198 300,180 470,144 640,114 810,84" fill="none" stroke="#f5d200" stroke-width="5"/><circle cx="130" cy="198" r="9" fill="#1c1c1c" stroke="#f5d200" stroke-width="3"/><text x="130" y="232" text-anchor="middle" font-size="18" font-weight="900" fill="#f5d200">22%</text><text x="130" y="356" text-anchor="middle" font-size="15" font-weight="700" fill="#f5d200">2024&nbsp;Q4</text><text x="130" y="450" text-anchor="middle" font-size="15" font-weight="700" fill="#c2a614">0</text><circle cx="300" cy="180" r="9" fill="#f5d200" stroke="#f5d200" stroke-width="3"/><text x="300" y="160" text-anchor="middle" font-size="18" font-weight="900" fill="#f5d200">25%</text><text x="300" y="356" text-anchor="middle" font-size="15" font-weight="700" fill="#f5d200">2025&nbsp;Q1</text><rect x="270" y="420" width="60" height="36" fill="#6b5d0e"/><text x="300" y="412" text-anchor="middle" font-size="16" font-weight="900" fill="#f5d200">6개</text><circle cx="470" cy="144" r="9" fill="#f5d200" stroke="#f5d200" stroke-width="3"/><text x="470" y="124" text-anchor="middle" font-size="18" font-weight="900" fill="#f5d200">31%</text><text x="470" y="356" text-anchor="middle" font-size="15" font-weight="700" fill="#f5d200">2025&nbsp;Q2</text><rect x="440" y="408" width="60" height="48" fill="#6b5d0e"/><text x="470" y="400" text-anchor="middle" font-size="16" font-weight="900" fill="#f5d200">8개</text><circle cx="640" cy="114" r="9" fill="#f5d200" stroke="#f5d200" stroke-width="3"/><text x="640" y="94" text-anchor="middle" font-size="18" font-weight="900" fill="#f5d200">36%</text><text x="640" y="356" text-anchor="middle" font-size="15" font-weight="700" fill="#f5d200">2025&nbsp;Q3</text><text x="640" y="450" text-anchor="middle" font-size="15" font-weight="700" fill="#c2a614">0</text><circle cx="810" cy="84" r="9" fill="#f5d200" stroke="#f5d200" stroke-width="3"/><text x="810" y="64" text-anchor="middle" font-size="20" font-weight="900" fill="#f5d200">41%</text><text x="810" y="356" text-anchor="middle" font-size="15" font-weight="700" fill="#f5d200">2025&nbsp;Q4</text><text x="810" y="450" text-anchor="middle" font-size="15" font-weight="700" fill="#c2a614">0</text><line x1="80" y1="456" x2="870" y2="456" stroke="#c2a614" stroke-width="1"/><text x="70" y="400" text-anchor="end" font-size="15" font-weight="700" fill="#c2a614">패키지</text><text x="70" y="420" text-anchor="end" font-size="15" font-weight="700" fill="#c2a614">교체</text><text x="70" y="440" text-anchor="end" font-size="15" font-weight="700" fill="#c2a614">제품군</text></svg>
+            </div>
+            <div class="side">
+              <div class="side-item"><span class="kicker">1년 변화</span><div class="side-val">+19<small>%p</small></div><p class="side-txt">22%에서 41%. 캠페인 시작 뒤 두 분기에 10%p가 오름</p></div>
+              <div class="side-item"><span class="kicker">통합한 제품군</span><div class="side-val">14<small>개</small></div><p class="side-txt">2개 분기에 걸쳐 모두 교체. 로고 3종을 1종으로 줄임</p></div>
+              <div class="side-item"><span class="kicker">신제품 패키지 제작</span><div class="side-val">6주에서 2<small>주</small></div><p class="side-txt">공용 틀 도입 뒤 2025년 하반기 신제품 4종에 적용함</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span class="fn"><i>출처: 온담식품 분기 브랜드 추적 조사(분기별 n=400), 2025.12. 고객사 동의를 받아 공개함</i></span>
+          <span class="sig">스튜디오 오프셋 × <b>한결제과</b></span>
+        </div>
+      </section>
+      <!-- 14 · 단위 차트(light). 산업별 행, 칸 하나가 고객 1곳, 곁 패널 3항목 -->
+      <section class="slide light slide--units has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>03</b>근거 · 재계약</span>
+          <div class="prog"><span>01 진단</span><span>02 제안</span><span class="on">03 근거</span><span>04 실행</span></div>
+          <span class="chrome-code">OF-2612 · 한결제과 브랜드 리뉴얼 제안</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">리뉴얼 고객 23곳 중 <em>19곳</em>이 재계약함</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">산업별 리뉴얼 고객과 재계약 수(곳, 2024~2026년)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
+          <!-- 단위 차트. 칸 하나 = 리뉴얼 고객 1곳. 채운 칸은 재계약, 점선 칸은 재계약 없음. 합계 8 + 6 + 3 + 2 = 19, 9 + 7 + 4 + 3 = 23. 19 ÷ 23 = 82.6%. 납기 106 ÷ 110 = 96.4% -->
+          <div class="two" style="grid-template-columns: 1fr 26cqw" data-anim="fade-up" data-delay="2">
+            <div>
+              <div class="units"><div class="u-row"><h4>식품<small>제과, 음료, 간편식</small></h4><div class="u-cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i></div><div class="r">89%<small>9곳 중 8곳</small></div></div><div class="u-row"><h4>유통<small>자체 상품</small></h4><div class="u-cells"><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i></div><div class="r">86%<small>7곳 중 6곳</small></div></div><div class="u-row"><h4>금융<small>카드, 보험</small></h4><div class="u-cells"><i></i><i></i><i></i><i class="x"></i></div><div class="r">75%<small>4곳 중 3곳</small></div></div><div class="u-row"><h4>그 밖의 산업<small>공공, 교육</small></h4><div class="u-cells"><i></i><i></i><i class="x"></i></div><div class="r">67%<small>3곳 중 2곳</small></div></div></div>
+              <div class="u-note"><b>칸 하나</b><p>리뉴얼 고객 1곳. 채운 칸은 재계약, 점선 칸은 재계약 없음</p><b>재계약 없음 4곳</b><p>사업 철수 2곳, 사내 디자인팀 신설 2곳. 결과 불만으로 끝난 곳은 없음</p></div>
+            </div>
+            <div class="side">
+              <div class="side-item"><span class="kicker">재계약률</span><div class="side-val">83<small>%</small></div><p class="side-txt">2024~2026년 리뉴얼 고객 23곳 중 19곳</p></div>
+              <div class="side-item"><span class="kicker">재계약 규모</span><div class="side-val">1.6<small>배</small></div><p class="side-txt">첫 계약 금액 대비 재계약 금액 평균. 대개 운영 계약으로 이어짐</p></div>
+              <div class="side-item"><span class="kicker">납기 준수율</span><div class="side-val">96<small>%</small></div><p class="side-txt">최근 3년 납품 110건 중 106건. 늦은 4건도 2주 이내</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span class="fn"><i>출처: 스튜디오 오프셋 계약 기록, 2026.11. 재계약은 리뉴얼 납품 뒤 12개월 안의 새 계약</i></span>
+          <span class="sig">스튜디오 오프셋 × <b>한결제과</b></span>
+        </div>
+      </section>
+      <!-- 15 · 장 구분 04(dark). 아래 12주 띠와 관문 날짜 4개 -->
+      <section class="slide dark slide--chapter" data-hd-skip>
+        <div class="chap-top" data-anim="fade-in" data-delay="0">
+          <span class="label">04 · 실행</span>
+          <span class="label muted">OF-2612 · 한결제과 브랜드 리뉴얼 제안</span>
+        </div>
+        <div class="chap-main">
+          <div class="chap-no num" data-anim="fade-in" data-delay="1">04</div>
+          <h1 class="h1" data-anim="fade-up" data-delay="2">착수부터 납품까지<br /><em>12주</em>로 설계함</h1>
+          <p class="lead" data-anim="fade-up" data-delay="3">확정 회의 3번을 관문으로 두고, 비용도 그 관문에 맞춰 4번 나눠 받음.</p>
+        </div>
+        <div class="toc" data-anim="fade-up" data-delay="3"><div class="toc-item"><b>01</b><h4>진단</h4><p>로고와 색 사용, 보조 인지도, 매출 흐름, 소비자 인터뷰</p></div><div class="toc-item"><b>02</b><h4>제안</h4><p>서비스 범위와 비용, 리뉴얼 전후 체계</p></div><div class="toc-item"><b>03</b><h4>근거</h4><p>투입 팀, 온담식품 사례, 재계약</p></div><div class="toc-item on"><b>04</b><h4>실행</h4><p>12주 일정, 지급 조건, 목표 지표</p></div></div>
+        <!-- 12주 띠. 칸 하나 = 1주. 채운 칸은 착수 주(W1)와 확정 회의 주(W4, W8, W12). 16장 간트와 같은 날짜 -->
+        <div class="chap-extra cx-weeks" data-anim="fade-up" data-delay="4">
+          <span class="kicker">12주 일정, 착수와 확정 회의 3번(2027년)</span>
+          <div class="cx-wk"><i class="g">W1</i><i>W2</i><i>W3</i><i class="g">W4</i><i>W5</i><i>W6</i><i>W7</i><i class="g">W8</i><i>W9</i><i>W10</i><i>W11</i><i class="g">W12</i></div>
+          <div class="cx-ms"><div style="grid-column: 1"><b>01.06</b>착수 회의</div><div style="grid-column: 4"><b>02.02</b>전략 확정</div><div style="grid-column: 8"><b>03.02</b>아이덴티티 확정</div><div style="grid-column: 12"><b>03.30</b>최종 납품</div></div>
+        </div>
+      </section>
+      <!-- 16 · 주 단위 간트(light). 서비스별 막대 3종, 확정 회의 마름모, 아래 준비 사항 4칸 -->
+      <section class="slide light slide--gantt has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>04</b>실행 · 12주 일정</span>
+          <div class="prog"><span>01 진단</span><span>02 제안</span><span>03 근거</span><span class="on">04 실행</span></div>
+          <span class="chrome-code">OF-2612 · 한결제과 브랜드 리뉴얼 제안</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">12주를 확정 회의 <em>3번</em>으로 나눠 진행함</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">과제 7개의 주 단위 일정과 확정 회의, 한결제과 준비 사항(2027년 1월 6일~3월 30일)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
+          <!-- 간트. 칸 하나 = 1주(W1 = 2027.01.06 수요일 시작). 막대 폭 = 기간(주) × 100%. 마름모는 그 주 끝(left 100%), 착수만 주 시작(left 0), 마지막 W12는 콘텐츠 안쪽에 두려고 끝에서 18px 안. 패키지 틀 시안(W6~W8)과 자사몰 화면(W5~W9)은 W8 확정 전 시안 단계로 병행하고 확정 뒤 보정함. S1 1~10주, S2 7~12주, S3 5~12주는 9장 카드와 같음 -->
+          <div style="display: flex; flex-direction: column; height: 100%" data-anim="fade-up" data-delay="2">
+            <div class="legend"><span><i style="background: var(--c-fg-light)"></i>S1 아이덴티티</span><span><i style="background: var(--c-k2)"></i>S2 캠페인</span><span><i style="border: 2px solid var(--c-fg-light)"></i>S3 자사몰</span><span><i style="background: var(--c-fg-light); transform: rotate(45deg) scale(0.8)"></i>착수 회의와 확정 회의 3번</span></div>
+            <div class="gantt"><div></div><div class="g-wk">W1</div><div class="g-wk">W2</div><div class="g-wk">W3</div><div class="g-wk">W4</div><div class="g-wk">W5</div><div class="g-wk">W6</div><div class="g-wk">W7</div><div class="g-wk">W8</div><div class="g-wk">W9</div><div class="g-wk">W10</div><div class="g-wk">W11</div><div class="g-wk">W12</div><div class="g-dt" style="border-left: 0">주 시작일</div><div class="g-dt">01.06</div><div class="g-dt">01.13</div><div class="g-dt">01.20</div><div class="g-dt">01.27</div><div class="g-dt">02.03</div><div class="g-dt">02.10</div><div class="g-dt">02.17</div><div class="g-dt">02.24</div><div class="g-dt">03.03</div><div class="g-dt">03.10</div><div class="g-dt">03.17</div><div class="g-dt">03.24</div><div class="g-lab"><small>S1</small>진단 보강과 브랜드 전략</div><div class="g-cell"><span class="g-bar s1" style="left: 0; width: calc(4 * 100% + 3px)">4주</span></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-lab"><small>S1</small>아이덴티티 디자인</div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"><span class="g-bar s1" style="left: 0; width: calc(5 * 100% + 4px)">5주</span></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-lab"><small>S1</small>패키지 틀 시안</div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"><span class="g-bar s1" style="left: 0; width: calc(3 * 100% + 2px)">3주</span></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-lab"><small>S1</small>패키지 11종 적용과 교정</div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"><span class="g-bar s1" style="left: 0; width: calc(2 * 100% + 1px)">2주</span></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-lab"><small>S3</small>자사몰 화면 디자인</div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"><span class="g-bar s3" style="left: 0; width: calc(5 * 100% + 4px)">5주</span></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-lab"><small>S3</small>자사몰 구축과 검수</div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"><span class="g-bar s3" style="left: 0; width: calc(4 * 100% + 3px)">4주</span></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-lab"><small>S2</small>캠페인 디렉션</div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"><span class="g-bar s2" style="left: 0; width: calc(6 * 100% + 5px)">6주</span></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-cell"></div><div class="g-lab" style="border-bottom: 3px solid var(--c-fg-light)">착수와 확정 회의</div><div class="g-cell" style="border-bottom: 3px solid var(--c-fg-light)"><i class="g-ms" style="left: 0%"></i><span class="g-mt" style="left: 1.1cqw; top: 1.45cqh">착수 회의 01.06</span></div><div class="g-cell" style="border-bottom: 3px solid var(--c-fg-light)"></div><div class="g-cell" style="border-bottom: 3px solid var(--c-fg-light)"></div><div class="g-cell" style="border-bottom: 3px solid var(--c-fg-light)"><i class="g-ms" style="left: 100%"></i><span class="g-mt" style="right: 1.1cqw; top: 1.45cqh">전략 확정 02.02</span></div><div class="g-cell" style="border-bottom: 3px solid var(--c-fg-light)"></div><div class="g-cell" style="border-bottom: 3px solid var(--c-fg-light)"></div><div class="g-cell" style="border-bottom: 3px solid var(--c-fg-light)"></div><div class="g-cell" style="border-bottom: 3px solid var(--c-fg-light)"><i class="g-ms" style="left: 100%"></i><span class="g-mt" style="right: 1.1cqw; top: 1.45cqh">아이덴티티 확정 03.02</span></div><div class="g-cell" style="border-bottom: 3px solid var(--c-fg-light)"></div><div class="g-cell" style="border-bottom: 3px solid var(--c-fg-light)"></div><div class="g-cell" style="border-bottom: 3px solid var(--c-fg-light)"></div><div class="g-cell" style="border-bottom: 3px solid var(--c-fg-light)"><i class="g-ms" style="left: calc(100% - 18px)"></i><span class="g-mt" style="right: 2.5cqw; top: 1.45cqh">최종 납품 03.30</span></div></div>
+            <div class="prep">
+              <div><b>W1 · 한결제과 준비</b><p>최근 3년 제품별 매출, 패키지 원본 파일 11종</p></div>
+              <div><b>W4 · 전략 확정</b><p>경영진 의견 한 번에 취합, 결정권자 2명 참석</p></div>
+              <div><b>W8 · 아이덴티티 확정</b><p>인쇄처 사양 공유, W10까지 교정쇄 승인</p></div>
+              <div><b>W12 · 최종 납품</b><p>자사몰 운영 담당 지정, 운영 교육 1회 참석</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span class="fn"><i>W8 전 패키지 틀과 자사몰 화면은 시안 단계로 병행하고 확정 뒤 보정</i><i>출처: 스튜디오 오프셋 작업 계획, 2026.12. 확정 회의가 1주 늦어지면 뒤 일정도 1주씩 밀림</i></span>
+          <span class="sig">스튜디오 오프셋 × <b>한결제과</b></span>
+        </div>
+      </section>
+      <!-- 17 · 목표 카드와 지급 막대(dark). 왼쪽 목표 카드 4개(진행 막대), 오른쪽 지급 막대와 표 -->
+      <section class="slide dark slide--kpi has-hd">
+        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
+          <span class="chrome-sec"><b>04</b>실행 · 지급과 목표</span>
+          <div class="prog"><span>01 진단</span><span>02 제안</span><span>03 근거</span><span class="on">04 실행</span></div>
+          <span class="chrome-code">OF-2612 · 한결제과 브랜드 리뉴얼 제안</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">2027년 말 보조 인지도 <em>45%</em>를 목표로 함</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">2027년 말 목표 지표와 단계별 지급 비율, 금액(%, 주, 만&nbsp;원)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
+          <!-- 왼쪽: 지급 막대 칸 폭 = 지급 비율(%). 7,200 + 4,800 + 7,200 + 4,800 = 24,000만 원. 부가세 포함 24,000 × 1.1 = 26,400만 원. 눈금은 누적 금액.
+               오른쪽: 목표 카드 진행 막대 폭 = 지금 ÷ 목표(높을수록 좋은 지표), 목표 ÷ 지금(짧을수록 좋은 제작 기간). 33 ÷ 45 = 73%, 18 ÷ 30 = 60%, 47 ÷ 58 = 81%, 2 ÷ 7 = 29%. 회사 인지 58% = (나머지 8개 매출 1,415 × (56.1 + 2) + D 3개 매출 425 × 56.1) ÷ 1,840 = 57.6%, 반올림 -->
+          <div class="two" style="grid-template-columns: 1fr 1fr" data-anim="fade-up" data-delay="2">
+            <div style="display: flex; flex-direction: column">
+              <span class="kicker">목표 지표(2027년 12월 측정. 매대 교체 완료를 2027년 6월로 가정, 그 뒤 6개월)</span>
+              <div class="kgoal" style="margin-top: 0.8cqh; flex: 1"><div class="kg hi"><span class="kicker">보조 인지도 · 전체</span><div class="kg-v">45<small>%</small></div><div class="kg-cmp"><span>지금 <b>33%</b></span><span>지금이 목표의 <b>73%</b></span></div><div class="kg-prog"><i style="width: 73%"></i></div><p class="side-txt" style="margin-top: 0.6cqh">경쟁 3사 평균과 같은 수준. 온담식품은 1년에 +19%p(조사 다름)</p></div><div class="kg"><span class="kicker">보조 인지도 · 20대</span><div class="kg-v">30<small>%</small></div><div class="kg-cmp"><span>지금 <b>18%</b></span><span>지금이 목표의 <b>60%</b></span></div><div class="kg-prog"><i style="width: 60%"></i></div><p class="side-txt" style="margin-top: 0.6cqh">격차 23%p 중 12%p를 줄임. 온담식품 1년 +19%p의 3분의 2 수준으로 잡음</p></div><div class="kg"><span class="kicker">회사 인지 응답률</span><div class="kg-v">58<small>%</small></div><div class="kg-cmp"><span>지금 <b>47%</b></span><span>지금이 목표의 <b>81%</b></span></div><div class="kg-prog"><i style="width: 81%"></i></div><p class="side-txt" style="margin-top: 0.6cqh">D 3개가 나머지 수준(56%)에 닿고 8개가 +2%p 오르면 58%. +2%p는 매대 노출 효과를 낮게 잡은 값</p></div><div class="kg"><span class="kicker">신제품 패키지 제작</span><div class="kg-v">2<small>주</small></div><div class="kg-cmp"><span>지금 <b>7주</b></span><span>목표가 지금의 <b>29%</b></span></div><div class="kg-prog"><i style="width: 29%"></i></div><p class="side-txt" style="margin-top: 0.6cqh">공용 틀 3개 안에서 제작. 2027년 하반기 신제품부터 적용</p></div></div>
+              <p class="side-txt" style="margin-top: 1.4cqh">목표는 지급 조건이 아님. 미달하면 원인 진단 1회를 추가 비용 없이 진행함</p>
+            </div>
+            <div style="display: flex; flex-direction: column">
+              <span class="kicker">지급은 확정 회의 통과에 맞춤(만&nbsp;원, 누적)</span>
+              <div class="pay-bar"><span style="background: var(--c-fg); color: var(--c-bg)">착수 30%</span><span style="background: var(--c-y2); color: var(--c-bg)">전략 20%</span><span style="background: var(--c-fg); color: var(--c-bg)">아이덴티티 30%</span><span style="background: var(--c-y2); color: var(--c-bg)">납품 20%</span></div>
+              <div class="pay-scale"><span>7,200</span><span>12,000</span><span>19,200</span><span>24,000</span></div>
+              <table class="tbl tbl-lg" style="margin-top: 2.4cqh">
+                <thead><tr><th>단계</th><th>시점</th><th class="r">비율</th><th class="r">금액(만&nbsp;원)</th><th>지급 조건</th></tr></thead>
+                <tbody><tr><td style="font-weight: 800">착수</td><td>1월 6일</td><td class="r">30%</td><td class="r" style="font-weight: 800">7,200</td><td class="m">계약 체결</td></tr><tr><td style="font-weight: 800">전략 확정</td><td>2월 2일</td><td class="r">20%</td><td class="r" style="font-weight: 800">4,800</td><td class="m">W4 확정 회의 통과</td></tr><tr><td style="font-weight: 800">아이덴티티 확정</td><td>3월 2일</td><td class="r">30%</td><td class="r" style="font-weight: 800">7,200</td><td class="m">W8 확정 회의 통과</td></tr><tr><td style="font-weight: 800">최종 납품</td><td>3월 30일</td><td class="r">20%</td><td class="r" style="font-weight: 800">4,800</td><td class="m">검수 완료</td></tr><tr class="tot"><td>합계</td><td></td><td class="r">100%</td><td class="r">24,000</td><td></td></tr><tr><td class="m">부가세 포함</td><td></td><td></td><td class="r m">26,400</td><td class="m">부가세 10%는 지급마다 따로 청구</td></tr></tbody>
+              </table>
+              <p class="side-txt" style="margin-top: auto">확정 회의를 못 통과하면 다음 지급은 통과 시점으로 미룸</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span class="fn"><i>목표는 4·5장과 같은 진단 설문(n=600)으로 측정. 온담식품 수치는 분기 추적 조사(n=400)로 조사가 다름</i><i>출처: 스튜디오 오프셋 견적과 계약 조건안, 2026.12</i></span>
+          <span class="sig">스튜디오 오프셋 × <b>한결제과</b></span>
+        </div>
+      </section>
+      <!-- 18 · 마무리(light). 결정 요청 카드 3개(흑색 반전), 일정 4단계, 담당자, 3칸 메타 꼬리말 -->
+      <section class="slide light slide--end" data-hd-skip>
+        <div class="chap-top" data-anim="fade-in" data-delay="0">
+          <span class="label">다음 단계 · 회신 요청</span>
+          <span class="label muted">OF-2612 · 한결제과 브랜드 리뉴얼 제안</span>
+        </div>
+        <div class="end-main">
+          <span class="kicker" data-anim="fade-in" data-delay="1">2026년 12월 9일 제안 발표</span>
+          <h1 class="h1" data-anim="fade-up" data-delay="1">12월 16일에 회신하면 <em>1월 6일</em>에 착수함</h1>
+          <p class="end-lead" data-anim="fade-up" data-delay="2">흩어진 11개를 <b>하나의 한결</b>로 묶는 첫 결정임. 로고 4종은 1종, 주색 9개는 3개, 서체 5종은 2종으로 줄임</p>
+          <div class="decide" data-anim="fade-up" data-delay="2">
+            <div><span class="d-no">결정 1</span><div class="d-amt">서비스 3개</div><p>S1, S2, S3. S1만 고르면 1억&nbsp;1,000만&nbsp;원, 10주</p></div>
+            <div><span class="d-no">결정 2</span><div class="d-amt">2억&nbsp;4,000만&nbsp;원</div><p>부가세 별도. 착수와 확정 회의 3번에 맞춰 4번 지급</p></div>
+            <div><span class="d-no">요청</span><div class="d-amt">결정권자 2명 지정</div><p>확정 회의 3번에 참석해 의견을 한 번에 정리</p></div>
+          </div>
+          <div class="steps" data-anim="fade-up" data-delay="3">
+            <div class="done"><b>12월 9일 · 오늘</b><p>제안 발표와 질의</p></div>
+            <div class="on"><b>12월 16일 · 회신 기한</b><p>범위와 금액 회신</p></div>
+            <div><b>12월 23일</b><p>계약, 매출과 패키지 원본 자료 전달</p></div>
+            <div><b>2027년 1월 6일</b><p>착수 회의, W1 시작</p></div>
+          </div>
+          <div class="contact" data-anim="fade-up" data-delay="4">
+            <div><b>김도현</b><span>기획 이사 · 범위, 금액, 계약 문의</span></div>
+            <div><b>박서윤</b><span>디자인 디렉터 · 작업 방식과 일정 문의</span></div>
+          </div>
+        </div>
+        <div class="end-meta" data-anim="fade-in" data-delay="5">
+          <span>스튜디오 오프셋 × 한결제과</span>
+          <span>한결제과 브랜드 리뉴얼 제안</span>
+          <span>작업 번호 OF-2612</span>
         </div>
       </section>
     </div>

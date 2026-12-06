@@ -531,7 +531,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 - 슬라이드는 언제나 16:9다. 창 비율이 달라도 16:9 무대는 그대로이고, 무대 바깥 여백은 화면에서 검정으로 칠한다. 원래 페이지 배경은 무대 안에만 남는다.
 - 우측 하단에 조작 바를 둔다. 순서는 이전 버튼, 쪽수(`3 / 10` 형식), 다음 버튼, 세로 구분선, 전체화면 버튼이다. 어두운 반투명 바탕의 둥근 바이고, 마우스를 움직이면 나타났다가 잠시 뒤 사라진다. 첫 장에서는 이전 버튼이, 마지막 장에서는 다음 버튼이 흐려진다.
 - 방향키로 넘기고, F 키로 전체화면을 켜고 끈다. 조작 바 위의 클릭은 슬라이드 넘김으로 전달하지 않는다.
-- 인쇄와 PDF 저장에서는 조작 바가 숨고, 한 장이 한 쪽으로 나온다.
+- 인쇄와 PDF 저장에서는 조작 바가 숨고, 한 장이 한 쪽으로 나온다. 등장 애니메이션과 차트(막대, 도넛, 숫자)는 끝난 상태로 찍힌다. 장을 고치면 `@media print` 블록이 새 애니메이션도 끄는지 확인한다.
 - 이 템플릿의 조작 바는 `</body>` 바로 앞의 `<div class="sl-fs sl-nav">` 블록(스타일과 스크립트 포함)이다. 이 블록과 `<style id="sl-169">` 무대 CSS는 고치지 않고 그대로 옮긴다. 쪽수는 화면에 보이는 `.slide`(없으면 `section`)를 세어 스스로 맞추므로, 장을 더하거나 빼도 손댈 곳이 없다.
 
 ---
@@ -1670,6 +1670,17 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       .starfield .star, .pixel-particles .p { animation: none; }
       .chart-bar, .hbar-fill { transition: none; }
     }
+
+    /* 인쇄. 모든 장을 한 쪽씩 세로로 늘어놓고, 막대와 숫자는 애니메이션이 끝난 상태로 찍는다. */
+    @media print {
+      html, body { height: auto; overflow: visible; }
+      .deck { height: auto; overflow: visible; }
+      .slides-container { height: auto; transform: none !important; transition: none !important; }
+      .slide { height: 100cqh; break-after: page; page-break-after: always; }
+      .chart-bar { transform: scaleY(var(--bar-scale, 1)) !important; animation: none !important; }
+      .hbar-fill { transform: scaleX(var(--bar-scale, 1)) !important; animation: none !important; }
+      .nav-hint { display: none !important; }
+    }
   </style>
 <style id="sl-169">
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
@@ -1797,37 +1808,37 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         <div class="chart-slide-layout">
           <div class="pixel-bar-chart" id="barChart">
             <div class="chart-bar-group">
-              <div class="chart-value" data-value="78">0</div>
+              <div class="chart-value" data-value="78">78</div>
               <div class="chart-bar-track">
-                <div class="chart-bar" data-height="78" style="transform: scaleY(0);"></div>
+                <div class="chart-bar" data-height="78" style="transform: scaleY(0); --bar-scale: 0.78;"></div>
               </div>
               <div class="chart-bar-label">액션</div>
             </div>
             <div class="chart-bar-group">
-              <div class="chart-value" data-value="92">0</div>
+              <div class="chart-value" data-value="92">92</div>
               <div class="chart-bar-track">
-                <div class="chart-bar alt" data-height="92" style="transform: scaleY(0);"></div>
+                <div class="chart-bar alt" data-height="92" style="transform: scaleY(0); --bar-scale: 0.92;"></div>
               </div>
               <div class="chart-bar-label">퍼즐</div>
             </div>
             <div class="chart-bar-group">
-              <div class="chart-value" data-value="64">0</div>
+              <div class="chart-value" data-value="64">64</div>
               <div class="chart-bar-track">
-                <div class="chart-bar alt2" data-height="64" style="transform: scaleY(0);"></div>
+                <div class="chart-bar alt2" data-height="64" style="transform: scaleY(0); --bar-scale: 0.64;"></div>
               </div>
               <div class="chart-bar-label">RPG</div>
             </div>
             <div class="chart-bar-group">
-              <div class="chart-value" data-value="85">0</div>
+              <div class="chart-value" data-value="85">85</div>
               <div class="chart-bar-track">
-                <div class="chart-bar" data-height="85" style="transform: scaleY(0);"></div>
+                <div class="chart-bar" data-height="85" style="transform: scaleY(0); --bar-scale: 0.85;"></div>
               </div>
               <div class="chart-bar-label">플랫포머</div>
             </div>
             <div class="chart-bar-group">
-              <div class="chart-value" data-value="56">0</div>
+              <div class="chart-value" data-value="56">56</div>
               <div class="chart-bar-track">
-                <div class="chart-bar alt" data-height="56" style="transform: scaleY(0);"></div>
+                <div class="chart-bar alt" data-height="56" style="transform: scaleY(0); --bar-scale: 0.56;"></div>
               </div>
               <div class="chart-bar-label">슈팅</div>
             </div>
@@ -1850,35 +1861,35 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
             <div class="hbar-row">
               <div class="hbar-label">컴퓨팅</div>
               <div class="hbar-track">
-                <div class="hbar-fill" data-width="88" style="transform: scaleX(0);"></div>
+                <div class="hbar-fill" data-width="88" style="transform: scaleX(0); --bar-scale: 0.88;"></div>
               </div>
               <div class="hbar-value">88%</div>
             </div>
             <div class="hbar-row">
               <div class="hbar-label">스토리지</div>
               <div class="hbar-track">
-                <div class="hbar-fill alt" data-width="72" style="transform: scaleX(0);"></div>
+                <div class="hbar-fill alt" data-width="72" style="transform: scaleX(0); --bar-scale: 0.72;"></div>
               </div>
               <div class="hbar-value">72%</div>
             </div>
             <div class="hbar-row">
               <div class="hbar-label">네트워크</div>
               <div class="hbar-track">
-                <div class="hbar-fill alt2" data-width="95" style="transform: scaleX(0);"></div>
+                <div class="hbar-fill alt2" data-width="95" style="transform: scaleX(0); --bar-scale: 0.95;"></div>
               </div>
               <div class="hbar-value">95%</div>
             </div>
             <div class="hbar-row">
               <div class="hbar-label">메모리</div>
               <div class="hbar-track">
-                <div class="hbar-fill" data-width="61" style="transform: scaleX(0);"></div>
+                <div class="hbar-fill" data-width="61" style="transform: scaleX(0); --bar-scale: 0.61;"></div>
               </div>
               <div class="hbar-value">61%</div>
             </div>
             <div class="hbar-row">
               <div class="hbar-label">그래픽</div>
               <div class="hbar-track">
-                <div class="hbar-fill alt" data-width="44" style="transform: scaleX(0);"></div>
+                <div class="hbar-fill alt" data-width="44" style="transform: scaleX(0); --bar-scale: 0.44;"></div>
               </div>
               <div class="hbar-value">44%</div>
             </div>
@@ -1960,19 +1971,19 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       <div class="slide-content" data-hd="body">
         <div class="stats-grid" id="statsGrid">
           <div class="stat-block">
-            <div class="stat-number" data-target="847">0</div>
+            <div class="stat-number" data-target="847">847</div>
             <div class="stat-label">활성 월드</div>
           </div>
           <div class="stat-block">
-            <div class="stat-number" data-target="12.4" data-suffix="M">0</div>
+            <div class="stat-number" data-target="12.4" data-suffix="M">12.4M</div>
             <div class="stat-label">월간 플레이</div>
           </div>
           <div class="stat-block">
-            <div class="stat-number" data-target="99.9" data-suffix="%">0</div>
+            <div class="stat-number" data-target="99.9" data-suffix="%">99.9%</div>
             <div class="stat-label">가동률</div>
           </div>
           <div class="stat-block">
-            <div class="stat-number" data-target="980">0</div>
+            <div class="stat-number" data-target="980">980</div>
             <div class="stat-label">유료 창작자(명)</div>
           </div>
         </div>
@@ -2144,6 +2155,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       });
       document.querySelectorAll('#barChart .chart-value').forEach((val, i) => {
         const target = parseInt(val.dataset.value);
+        val.textContent = '0';
         setTimeout(() => animateNumber(val, target, '', 800), i * 120);
       });
     } else {
@@ -2177,10 +2189,11 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         const target = parseFloat(el.dataset.target);
         const suffix = el.dataset.suffix || '';
         const isFloat = target % 1 !== 0;
+        el.textContent = '0' + suffix;
         setTimeout(() => animateNumber(el, target, suffix, 1200, isFloat), i * 150);
       });
     } else {
-      document.querySelectorAll('#statsGrid .stat-number').forEach(el => el.textContent = '0');
+      document.querySelectorAll('#statsGrid .stat-number').forEach(el => el.textContent = el.dataset.target + (el.dataset.suffix || ''));
     }
   }
 

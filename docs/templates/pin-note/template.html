@@ -223,6 +223,9 @@
       /* chart axis overrides (template-scoped) */
       .s-chart .plot { border-left: 0 !important; border-bottom: 1.5px solid var(--ink) !important; }
       .s-chart .right .xticks { padding-top: 10px; }
+      /* 노란 종이 위 축 글자는 잉크색으로 쓴다(장 전체 글자색이 노랑이라 보이지 않던 문제) */
+      .s-chart .right { color: var(--ink); }
+      .s-chart .plot .endv { position: absolute; right: 0; transform: translateY(-130%); font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif; font-weight: 700; font-size: 18px; color: var(--ink); font-variant-numeric: tabular-nums; }
       /* line entrance animation: stroke-dashoffset reveal */
       @keyframes pn-line-reveal { from { stroke-dashoffset: var(--pn-len, 220); } to { stroke-dashoffset: 0; } }
       .s-chart .plot svg polyline.pn-line {
@@ -276,6 +279,9 @@
           <polyline class="pn-line pn-l3" fill="none" stroke="#1F3A8A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="--pn-len:220"
             points="0,4 16,10 32,16 48,22 64,28 80,32 100,36" />
         </svg>
+        <span class="endv" style="top:36%; transform: translateY(-190%);">D90 64%</span>
+        <span class="endv" style="top:56%">44%</span>
+        <span class="endv" style="top:73%">27%</span>
       </div>
       <div class="xticks">
         <span>D0</span><span>D7</span><span>D14</span><span>D30</span><span>D45</span><span>D60</span><span>D90</span>

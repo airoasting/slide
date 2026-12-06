@@ -46,7 +46,7 @@
 - 본문: Pretendard 400 (카드 본문 19~22px). 서브타이틀 `.hd-sub`는 700 29px, 색은 그 장의 기본 글자색(종이 장은 ink, 잉크 장은 paper), 자간 -0.015em, 불투명도 1.
 - 손글씨 톤(`.scribble`, `.handwritten`): Pretendard 600, 살짝 회전(`.handwritten`은 rotate(-3deg), 38px). 표지 메모, 카드 하단 메모에 쓴다.
 - 라벨(`.top` lockup, `.meta`, `.footer`, `.num`, 스탬프, 비교 표 라벨): Pretendard 500, `font-variant-numeric: tabular-nums`, 대문자, 14~18px.
-- 주석과 출처는 12px(1920 기준 14.4px, `.src`와 `.hd-note`), Pretendard 400, 0.7 투명도의 보조 톤이다. 15px 미만은 주석에만 허용한다. 차트 눈금은 18px(1600 기준 15px)이다.
+- 주석과 출처는 12px(1920 기준 14.4px, `.src`와 `.hd-note`), Pretendard 400, 0.7 투명도의 보조 톤이다. 15px 미만은 주석에만 허용한다. 차트 눈금, 범례, 라벨, 꼬리말, 표지 발표자 줄은 모두 18px(1600 기준 15px) 이상이다. 6번 차트처럼 잉크 장 위의 노란 종이 카드 안에서는 축 글자를 잉크색으로 쓰고, 선 끝에 값 라벨을 단다.
 - CDN은 jsdelivr의 Pretendard Variable(`pretendardvariable.min.css`) 하나만 불러온다. 새 폰트 import를 추가하지 않는다. 다른 글꼴을 섞지 않는다.
 - `<em>` 태그는 본 템플릿의 핵심 타이포그래피 장치다. CSS에서 `font-style: normal`로 두고 굵기와 크기만 바꾼다(헤드 안 `em`은 600, 표지와 `.hd-title`의 `em`은 700에 크기 1.05~1.08em). 절대 italic으로 보이게 만들지 않는다. 새 슬라이드를 만들 때도 동일 규칙을 지킨다.
 - 디스플레이 letter-spacing: -0.03em ~ -0.04em (큰 헤드라인은 더 좁게 -0.04em).

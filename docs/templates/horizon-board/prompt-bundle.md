@@ -97,10 +97,10 @@
   - 마무리 명제 `.stmt` 3.3cqw
   - 큰 숫자 `.big-n` 15cqw, 비중 숫자 `.share .to` 8.4cqw
   - 본문 1~1.12cqw, 행간 1.45~1.55
-  - 라벨 `.kick`, `.mod-h`, `.side .k`, 표 머리글, 단위 0.85~0.9cqw, 자간 0.12~0.18em
+  - 라벨 `.kick`, `.mod-h`, `.side .k`, 표 머리글, 단위 0.9375cqw(15px), 자간 0.12~0.18em
   - 주석과 출처 `.src` 0.75cqw(12px), 굵기 400, `--muted`. 주석과 출처는 12px로 모두 같게 쓴다
-  - SVG 차트 글자(viewBox 1단위 ≈ 1px): `.t-cap` 14px, `.t-lab` 15px, `.t-name` 16px, `.t-val` 20px. 08 기울기 차트는 `.sl-name` 18px, `.sl-val` 22px, `.sl-yr` 20px로 한 단계 크게 쓴다.
-- 투영 가독성 하한: 1600×900 창에서 어떤 글자도 13px보다 작지 않다. 라벨, 범례, 데이터 라벨, 표는 0.85cqw 이상, 본문은 1cqw 이상이다. 주석과 출처만 예외로 12px(0.75cqw)다. 자리가 모자라면 글자를 줄이지 말고 문구를 합치거나 뺀다.
+  - SVG 차트 글자(viewBox 1단위 ≈ 1px): `.t-cap` 16px, `.t-lab` 16px, `.t-name` 16px(차트가 약 0.95배로 줄어 그려지므로 화면에서 15px 이상), `.t-val` 20px. 08 기울기 차트는 `.sl-name` 18px, `.sl-val` 22px, `.sl-yr` 20px로 한 단계 크게 쓴다.
+- 투영 가독성 하한: 1600×900 창에서 주석과 출처를 뺀 어떤 글자도 15px보다 작지 않다. 라벨, 범례, 데이터 라벨, 표, 러닝 헤드는 0.9375cqw 이상, 본문은 1cqw 이상이다. 주석과 출처만 예외로 12px(0.75cqw)다. 자리가 모자라면 글자를 줄이지 말고 문구를 합치거나 뺀다.
 - 보조 글자색은 바탕 대비 4.5:1 이상이다. 상아 바탕과 `--paper-2` 위에서는 `--muted`, 다크 장에서는 `--dk-mute`가 그 하한이다. `--stone`은 글자에 쓰지 않는다.
 - 자간을 늘리려고 글자 사이에 공백을 넣지 않는다. `letter-spacing`으로만 조절한다.
 - 본문은 `word-break: keep-all`을 유지한다. 기울임체는 쓰지 않는다.
@@ -460,7 +460,7 @@ PPTX 모드 추가 점검:
   .slide.dark { background: var(--ink); color: var(--on-dark); }
 
   /* ---------- 크롬: 러닝 헤드, 키커, 제목, 바닥 ---------- */
-  .run { position: absolute; top: 3.6cqh; left: 4.5cqw; right: 4.5cqw; display: flex; justify-content: space-between; align-items: baseline; font-size: .86cqw; letter-spacing: .14em; color: var(--muted); padding-bottom: 1.2cqh; border-bottom: 1px solid var(--rule); }
+  .run { position: absolute; top: 3.6cqh; left: 4.5cqw; right: 4.5cqw; display: flex; justify-content: space-between; align-items: baseline; font-size: .9375cqw; letter-spacing: .14em; color: var(--muted); padding-bottom: 1.2cqh; border-bottom: 1px solid var(--rule); }
   .run b { font-weight: 600; color: var(--ink); letter-spacing: .14em; }
   .dark .run { color: var(--dk-mute); border-bottom-color: var(--dk-rule); }
   .dark .run b { color: var(--on-dark); }
@@ -470,7 +470,7 @@ PPTX 모드 추가 점검:
   .head { position: absolute; top: 7.4cqh; left: 4.5cqw; right: 4.5cqw; height: 20.7cqh; }
   .head .sub { position: absolute; left: 0; bottom: 0; margin-top: 0; }
   .closing .head { top: 11cqh; }
-  .kick { display: flex; align-items: baseline; gap: .8cqw; font-size: .88cqw; font-weight: 600; letter-spacing: .16em; color: var(--muted); margin-bottom: 1cqh; }
+  .kick { display: flex; align-items: baseline; gap: .8cqw; font-size: .9375cqw; font-weight: 600; letter-spacing: .16em; color: var(--muted); margin-bottom: 1cqh; }
   .kick .no { font-family: var(--num); font-size: 1.15cqw; font-weight: 500; letter-spacing: 0; color: var(--cin); font-variant-numeric: tabular-nums; }
   .ttl { font-family: var(--serif); font-weight: 700; font-size: 2.8cqw; line-height: 1.22; letter-spacing: -.02em; max-width: 91cqw; }
   .sub { margin-top: 1.4cqh; font-size: 1.5cqw; font-weight: 700; color: var(--ink); letter-spacing: -.015em; max-width: 91cqw; white-space: nowrap; }
@@ -488,11 +488,11 @@ PPTX 모드 추가 점검:
 
   /* ---------- 시그니처 1: 호라이즌 눈금자 ---------- */
   .ruler { position: relative; width: 32cqw; height: 5.6cqh; flex: none; }
-  .ruler .cap { position: absolute; left: 0; top: -1.2cqh; line-height: 1; font-size: .85cqw; font-weight: 600; letter-spacing: .16em; color: var(--muted); }
+  .ruler .cap { position: absolute; left: 0; top: -1.2cqh; line-height: 1; font-size: .9375cqw; font-weight: 600; letter-spacing: .16em; color: var(--muted); }
   .ruler .line { position: absolute; left: 0; right: 0; top: 2.3cqh; height: 1px; background: var(--ink-2); }
   .ruler .tk { position: absolute; top: calc(2.3cqh - .7cqh); width: 1px; height: 1.4cqh; background: var(--ink-2); }
   .ruler .tk.half { top: calc(2.3cqh - .35cqh); height: .7cqh; background: var(--stone); }
-  .ruler .yr { position: absolute; top: 3.7cqh; transform: translateX(-50%); font-family: var(--num); font-size: .9cqw; line-height: 1; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ruler .yr { position: absolute; top: 3.7cqh; transform: translateX(-50%); font-family: var(--num); font-size: .9375cqw; line-height: 1; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .ruler .yr.on { color: var(--cin); font-weight: 500; }
   .ruler .seg { position: absolute; top: calc(2.3cqh - .22cqh); height: .44cqh; background: var(--cin); }
   .ruler .dot { position: absolute; top: 2.3cqh; width: .8cqw; height: .8cqw; margin: -.4cqw 0 0 -.4cqw; border-radius: 50%; background: var(--cin); box-shadow: 0 0 0 .3cqw var(--paper); }
@@ -511,8 +511,8 @@ PPTX 모드 추가 점검:
   /* ---------- 01 표지 ---------- */
   .cover .mark { position: absolute; top: 6cqh; left: 4.5cqw; }
   .cover .mark .ko { font-family: var(--serif); font-weight: 700; font-size: 1.5cqw; letter-spacing: .04em; }
-  .cover .mark .en { font-size: .85cqw; letter-spacing: .32em; color: var(--muted); margin-top: .4cqh; }
-  .cover .lock { position: absolute; top: 6.6cqh; right: 4.5cqw; text-align: right; font-size: .86cqw; letter-spacing: .22em; font-weight: 600; }
+  .cover .mark .en { font-size: .9375cqw; letter-spacing: .32em; color: var(--muted); margin-top: .4cqh; }
+  .cover .lock { position: absolute; top: 6.6cqh; right: 4.5cqw; text-align: right; font-size: .9375cqw; letter-spacing: .22em; font-weight: 600; }
   .cover .c-kick { position: absolute; top: 22cqh; left: 4.5cqw; font-size: .95cqw; font-weight: 600; letter-spacing: .14em; color: var(--muted); display: flex; align-items: center; gap: .8cqw; }
   .cover .c-kick::before { content: ""; width: .7cqw; height: .7cqw; background: var(--cin); }
   .cover .c-ttl { position: absolute; top: 27cqh; left: 4.5cqw; font-family: var(--serif); font-weight: 700; font-size: 4.3cqw; line-height: 1.24; letter-spacing: -.02em; }
@@ -524,7 +524,7 @@ PPTX 모드 추가 점검:
   .bigrule .tk.q { top: 5.4cqh; width: 1px; height: 1.2cqh; background: var(--stone); }
   .bigrule .yr { position: absolute; top: 8.4cqh; transform: translateX(-50%); font-family: var(--num); font-weight: 300; font-size: 2.6cqw; line-height: 1; color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .bigrule .yr.e { color: var(--cin); font-weight: 400; }
-  .bigrule .yr small { font-family: var(--sans); font-size: .85cqw; font-weight: 600; letter-spacing: .14em; display: block; text-align: center; margin-top: .9cqh; color: var(--muted); }
+  .bigrule .yr small { font-family: var(--sans); font-size: .9375cqw; font-weight: 600; letter-spacing: .14em; display: block; text-align: center; margin-top: .9cqh; color: var(--muted); }
   .bigrule .seg { position: absolute; top: calc(6cqh - .55cqh); height: 1.1cqh; background: var(--cin); }
   .bigrule .seg-lb { position: absolute; top: 1.2cqh; font-size: .95cqw; font-weight: 600; color: var(--cin); letter-spacing: .04em; }
   .bigrule .start { position: absolute; top: 6cqh; width: 1.3cqw; height: 1.3cqw; margin: -.65cqw 0 0 -.65cqw; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
@@ -532,7 +532,7 @@ PPTX 모드 추가 점검:
   .cover .c-seal .seal { width: 6.4cqw; height: 6.4cqw; font-size: 1.15cqw; }
   .cover .meta { position: absolute; left: 4.5cqw; right: 4.5cqw; bottom: 4.4cqh; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); padding-top: 1.4cqh; }
   .cover .meta div { font-size: 1cqw; color: var(--ink-2); }
-  .cover .meta span { display: block; font-size: .85cqw; font-weight: 600; letter-spacing: .18em; color: var(--muted); margin-bottom: .3cqh; }
+  .cover .meta span { display: block; font-size: .9375cqw; font-weight: 600; letter-spacing: .18em; color: var(--muted); margin-bottom: .3cqh; }
 
   /* ---------- 02 보고 순서 ---------- */
   .agenda { display: grid; grid-template-rows: repeat(3, 1fr); row-gap: 1.6cqh; height: 82%; }
@@ -541,25 +541,25 @@ PPTX 모드 추가 점검:
   .ag-no { font-family: var(--num); font-weight: 300; font-size: 4.4cqw; line-height: 1; color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .ag-row.now .ag-no { color: var(--cin); }
   .ag-t { font-family: var(--serif); font-weight: 700; font-size: 1.45cqw; line-height: 1.35; }
-  .ag-t span { display: block; font-family: var(--sans); font-size: .86cqw; font-weight: 600; letter-spacing: .16em; color: var(--muted); margin-bottom: .4cqh; }
+  .ag-t span { display: block; font-family: var(--sans); font-size: .9375cqw; font-weight: 600; letter-spacing: .16em; color: var(--muted); margin-bottom: .4cqh; }
   .ag-d { font-size: 1.02cqw; color: var(--ink-2); }
   .ag-m { font-family: var(--num); font-size: 1.9cqw; font-weight: 300; text-align: right; font-variant-numeric: tabular-nums; }
-  .ag-m small { font-family: var(--sans); font-size: .9cqw; color: var(--muted); margin-left: .2cqw; }
+  .ag-m small { font-family: var(--sans); font-size: .9375cqw; color: var(--muted); margin-left: .2cqw; }
   .ag-note { margin-top: 2.6cqh; display: flex; align-items: center; gap: 1.2cqw; font-size: 1.02cqw; }
-  .ag-note b { font-weight: 600; font-size: .86cqw; letter-spacing: .16em; color: var(--cin); border: 1px solid var(--cin); padding: .3cqh .6cqw; }
+  .ag-note b { font-weight: 600; font-size: .9375cqw; letter-spacing: .16em; color: var(--cin); border: 1px solid var(--cin); padding: .3cqh .6cqw; }
 
   /* ---------- 03 요약 원장 ---------- */
   .sum { display: grid; grid-template-columns: 38cqw 1fr; gap: 4cqw; height: 100%; }
-  .mod-h { font-size: .86cqw; font-weight: 600; letter-spacing: .16em; color: var(--muted); padding-bottom: 1cqh; border-bottom: 1.5px solid var(--ink); }
+  .mod-h { font-size: .9375cqw; font-weight: 600; letter-spacing: .16em; color: var(--muted); padding-bottom: 1cqh; border-bottom: 1.5px solid var(--ink); }
   .ledger { width: 100%; border-collapse: collapse; }
-  .ledger th { font-size: .86cqw; font-weight: 600; letter-spacing: .12em; color: var(--muted); text-align: right; padding: 1.4cqh 0 1cqh; border-bottom: 1px solid var(--rule); }
+  .ledger th { font-size: .9375cqw; font-weight: 600; letter-spacing: .12em; color: var(--muted); text-align: right; padding: 1.4cqh 0 1cqh; border-bottom: 1px solid var(--rule); }
   .ledger th:first-child { text-align: left; }
   .ledger td { padding: 2cqh 0; border-bottom: 1px solid var(--hair); font-size: 1.02cqw; vertical-align: baseline; }
   .ledger td.v { text-align: right; font-family: var(--num); font-size: 1.9cqw; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums; }
-  .ledger td.v small { font-family: var(--sans); font-size: .86cqw; color: var(--muted); margin-left: .25cqw; }
+  .ledger td.v small { font-family: var(--sans); font-size: .9375cqw; color: var(--muted); margin-left: .25cqw; }
   .ledger td.t { background: var(--paper-2); padding-right: 1cqw; }
   .ledger td.acc { color: var(--cin); }
-  .ledger td.l small { display: block; font-size: .86cqw; color: var(--muted); }
+  .ledger td.l small { display: block; font-size: .9375cqw; color: var(--muted); }
   .concl { display: grid; grid-template-rows: repeat(3, 1fr); }
   .cc { display: grid; grid-template-columns: 4cqw 1fr; padding: 1.6cqh 0; border-bottom: 1px solid var(--rule); align-content: center; }
   .cc .no { font-family: var(--num); font-size: 1.6cqw; color: var(--cin); line-height: 1.2; font-variant-numeric: tabular-nums; }
@@ -570,7 +570,7 @@ PPTX 모드 추가 점검:
   .big { display: grid; grid-template-columns: 50cqw 1fr; height: 62%; align-items: end; }
   .big-n { font-family: var(--num); font-weight: 300; font-size: 15cqw; line-height: .8; letter-spacing: -.03em; color: var(--cin); font-variant-numeric: tabular-nums; }
   .big-n small { font-size: 4.4cqw; letter-spacing: 0; margin-left: .6cqw; }
-  .big-cap { font-size: .9cqw; font-weight: 600; letter-spacing: .16em; color: var(--muted); margin-top: 2.2cqh; }
+  .big-cap { font-size: .9375cqw; font-weight: 600; letter-spacing: .16em; color: var(--muted); margin-top: 2.2cqh; }
   .big-r { padding-bottom: 1cqh; border-left: 1px solid var(--rule); padding-left: 2.6cqw; }
   .big-r h3 { font-family: var(--serif); font-weight: 700; font-size: 1.4cqw; line-height: 1.45; }
   .big-r ul { list-style: none; margin-top: 1.6cqh; }
@@ -579,28 +579,28 @@ PPTX 모드 추가 점검:
 
   /* ---------- 공통 차트 텍스트 (SVG) ---------- */
   svg text { font-family: var(--sans); }
-  .t-lab { font-size: 15px; fill: var(--muted); }
+  .t-lab { font-size: 16px; fill: var(--muted); }
   .t-name { font-size: 16px; font-weight: 600; fill: var(--ink); }
   .t-val { font-family: var(--num); font-size: 20px; fill: var(--ink); font-variant-numeric: tabular-nums; }
   .t-val.acc, .t-acc { fill: var(--cin); }
-  .t-cap { font-size: 14px; font-weight: 600; letter-spacing: .12em; fill: var(--muted); }
+  .t-cap { font-size: 16px; font-weight: 600; letter-spacing: .12em; fill: var(--muted); }
 
   /* ---------- 05 경제적 이익 가변폭 막대 ---------- */
   .ep { display: grid; grid-template-columns: 1fr 20cqw; gap: 2.4cqw; height: 100%; }
   .ep svg, .mx svg, .wf svg, .slope svg { width: 100%; height: 100%; display: block; }
   .side { display: flex; flex-direction: column; justify-content: flex-end; border-left: 1px solid var(--rule); padding-left: 1.8cqw; }
-  .side .k { font-size: .86cqw; font-weight: 600; letter-spacing: .16em; color: var(--muted); }
+  .side .k { font-size: .9375cqw; font-weight: 600; letter-spacing: .16em; color: var(--muted); }
   .side .n { font-family: var(--num); font-size: 3.2cqw; font-weight: 300; line-height: 1.05; margin: .6cqh 0 1.4cqh; font-variant-numeric: tabular-nums; }
-  .side .n small { font-family: var(--sans); font-size: .9cqw; color: var(--muted); margin-left: .3cqw; }
+  .side .n small { font-family: var(--sans); font-size: .9375cqw; color: var(--muted); margin-left: .3cqw; }
   .side p { font-size: 1cqw; line-height: 1.5; color: var(--ink-2); padding: 1cqh 0; border-top: 1px solid var(--hair); }
-  .side .legend { font-size: .88cqw; color: var(--muted); line-height: 1.7; margin-bottom: auto; }
+  .side .legend { font-size: .9375cqw; color: var(--muted); line-height: 1.7; margin-bottom: auto; }
   .side .legend i { display: inline-block; width: .8cqw; height: .8cqw; margin-right: .5cqw; vertical-align: -.05cqw; }
 
   /* ---------- 06 포트폴리오 매트릭스 ---------- */
   .mx { display: grid; grid-template-columns: 1fr 27cqw; gap: 2.6cqw; height: 100%; }
   .roles { display: flex; flex-direction: column; border-top: 1.5px solid var(--ink); }
   .role { display: grid; grid-template-columns: 6.2cqw 1fr; padding: 1.5cqh 0; border-bottom: 1px solid var(--rule); align-items: start; }
-  .role .tag { font-size: .86cqw; font-weight: 700; letter-spacing: .12em; display: flex; align-items: center; gap: .5cqw; }
+  .role .tag { font-size: .9375cqw; font-weight: 700; letter-spacing: .12em; display: flex; align-items: center; gap: .5cqw; }
   .role .tag i { width: .9cqw; height: .9cqw; border-radius: 50%; flex: none; }
   .role h4 { font-family: var(--serif); font-size: 1.08cqw; font-weight: 700; }
   .role p { font-size: 1cqw; line-height: 1.45; color: var(--ink-2); margin-top: .3cqh; }
@@ -621,9 +621,9 @@ PPTX 모드 추가 점검:
   .dark .t-cap { fill: var(--dk-mute); }
   .dark .t-acc, .dark .t-val.acc { fill: var(--cin-dk); }
   .share { border-left: 1px solid var(--dk-rule); padding-left: 2.4cqw; display: flex; flex-direction: column; justify-content: center; }
-  .share .k { font-size: .86cqw; font-weight: 600; letter-spacing: .16em; color: var(--dk-mute); }
+  .share .k { font-size: .9375cqw; font-weight: 600; letter-spacing: .16em; color: var(--dk-mute); }
   .share .from { font-family: var(--num); font-weight: 300; font-size: 3cqw; color: var(--dk-mute); margin-top: 1.6cqh; line-height: 1; font-variant-numeric: tabular-nums; }
-  .share .from small, .share .to small { font-family: var(--sans); font-size: .86cqw; margin-left: .5cqw; letter-spacing: .06em; }
+  .share .from small, .share .to small { font-family: var(--sans); font-size: .9375cqw; margin-left: .5cqw; letter-spacing: .06em; }
   .share .to { font-family: var(--num); font-weight: 300; font-size: 8.4cqw; line-height: .95; color: var(--cin-dk); margin-top: 1.2cqh; font-variant-numeric: tabular-nums; }
   .share p { font-size: 1cqw; color: var(--on-dark); margin-top: 2.4cqh; padding-top: 1.4cqh; border-top: 1px solid var(--dk-rule); }
   .share p + p { margin-top: 0; border-top: 0; padding-top: .4cqh; color: var(--dk-mute); }
@@ -632,20 +632,20 @@ PPTX 모드 추가 점검:
   .res { border-top: 1.5px solid var(--ink); }
   .rs { display: grid; grid-template-columns: 7cqw 1fr 13cqw 19cqw 5.6cqw; column-gap: 1.6cqw; align-items: center; padding: 1.8cqh 0; border-bottom: 1px solid var(--rule); }
   .rs .no { font-family: var(--serif); font-weight: 700; font-size: 1.7cqw; line-height: 1; }
-  .rs .no small { display: block; font-family: var(--sans); font-size: .85cqw; font-weight: 600; letter-spacing: .18em; color: var(--muted); margin-top: .8cqh; }
+  .rs .no small { display: block; font-family: var(--sans); font-size: .9375cqw; font-weight: 600; letter-spacing: .18em; color: var(--muted); margin-top: .8cqh; }
   .rs h3 { font-family: var(--serif); font-weight: 700; font-size: 1.22cqw; line-height: 1.35; }
   .rs p { font-size: 1cqw; line-height: 1.45; color: var(--ink-2); margin-top: .4cqh; }
   .rs .rv { font-family: var(--serif); font-size: 1cqw; color: var(--ink); margin-top: .7cqh; padding-top: .6cqh; border-top: 1px solid var(--hair); }
-  .rs .rv b { font-family: var(--sans); font-size: .86cqw; font-weight: 700; letter-spacing: .12em; color: var(--muted); margin-right: .7cqw; }
+  .rs .rv b { font-family: var(--sans); font-size: .9375cqw; font-weight: 700; letter-spacing: .12em; color: var(--muted); margin-right: .7cqw; }
   .rs .fig { font-family: var(--num); font-size: 2.1cqw; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums; }
-  .rs .fig small { display: block; font-family: var(--sans); font-size: .86cqw; line-height: 1.4; color: var(--muted); margin-top: .8cqh; letter-spacing: .02em; }
+  .rs .fig small { display: block; font-family: var(--sans); font-size: .9375cqw; line-height: 1.4; color: var(--muted); margin-top: .8cqh; letter-spacing: .02em; }
   .rs .fig small.loss { color: var(--ink); font-weight: 600; margin-top: .4cqh; }
   .rs .fig.acc { color: var(--cin); }
-  .rs .how { font-size: .9cqw; color: var(--ink-2); line-height: 1.5; }
+  .rs .how { font-size: .9375cqw; color: var(--ink-2); line-height: 1.5; }
   .rs .how b { display: block; font-weight: 700; color: var(--ink); }
   .rs .how .gm { display: block; margin: .3cqh 0; }
   .rs .how .gm i { font-style: normal; font-weight: 600; color: var(--ink); }
-  .rs .seal { width: 4cqw; height: 4cqw; font-size: .86cqw; }
+  .rs .seal { width: 4cqw; height: 4cqw; font-size: .9375cqw; }
   .res-note { margin-top: 1.1cqh; font-size: 1cqw; line-height: 1.5; color: var(--ink-2); }
   .res-note b { font-weight: 700; color: var(--ink); margin-right: .5cqw; }
 
@@ -664,13 +664,13 @@ PPTX 모드 추가 점검:
   .tl .pt .w { position: absolute; top: 9.4cqh; left: 0; right: 1cqw; font-size: 1cqw; color: var(--dk-mute); line-height: 1.45; }
   .tl .pt .w b { display: block; color: var(--on-dark); font-weight: 600; }
   .closing .goal { position: absolute; left: 4.5cqw; right: 4.5cqw; bottom: 14cqh; display: flex; align-items: baseline; gap: 3cqw; padding: 1.6cqh 1.6cqw; background: var(--ink-raise); }
-  .closing .goal .k { font-size: .86cqw; font-weight: 600; letter-spacing: .18em; color: var(--dk-mute); }
+  .closing .goal .k { font-size: .9375cqw; font-weight: 600; letter-spacing: .18em; color: var(--dk-mute); }
   .closing .goal div { font-size: 1cqw; color: var(--dk-mute); }
   .closing .goal b { font-family: var(--num); font-weight: 400; font-size: 1.6cqw; color: var(--on-dark); margin-right: .4cqw; font-variant-numeric: tabular-nums; }
   .closing .goal .acc b { color: var(--cin-dk); }
   .closing .colo { position: absolute; left: 4.5cqw; right: 4.5cqw; bottom: 4.4cqh; display: grid; grid-template-columns: 1.1fr 1fr 1.4fr; border-top: 1px solid var(--dk-rule); padding-top: 1.4cqh; }
   .closing .colo div { font-size: 1cqw; color: var(--on-dark); }
-  .closing .colo span { display: block; font-size: .85cqw; font-weight: 600; letter-spacing: .18em; color: var(--dk-mute); margin-bottom: .3cqh; }
+  .closing .colo span { display: block; font-size: .9375cqw; font-weight: 600; letter-spacing: .18em; color: var(--dk-mute); margin-bottom: .3cqh; }
   .closing .c-seal { position: absolute; right: 6cqw; top: 19cqh; }
   .closing .seal { width: 6cqw; height: 6cqw; font-size: 1.05cqw; border-color: var(--cin-dk); color: var(--cin-dk); }
   .closing .seal::after { border-color: var(--cin-dk); }
@@ -1024,10 +1024,10 @@ PPTX 모드 추가 점검:
           <text class="t-name" x="811" y="434">주주환원</text><text class="t-lab" x="811" y="452">배당·자사주</text>
           <text class="t-name" x="919" y="434">재무 완충</text><text class="t-lab" x="919" y="452">차입 상환</text>
         </g>
-        <path d="M20 476 V484 H306 V476" fill="none" stroke="var(--muted)"/>
-        <text class="t-cap" x="163" y="500" text-anchor="middle">조달</text>
-        <path d="M452 476 V484 H954 V476" fill="none" stroke="var(--muted)"/>
-        <text class="t-cap" x="703" y="500" text-anchor="middle">배분</text>
+        <path d="M20 470 V478 H306 V470" fill="none" stroke="var(--muted)"/>
+        <text class="t-cap" x="163" y="495" text-anchor="middle">조달</text>
+        <path d="M452 470 V478 H954 V470" fill="none" stroke="var(--muted)"/>
+        <text class="t-cap" x="703" y="495" text-anchor="middle">배분</text>
         <text class="t-cap" x="0" y="14">조달 10.6조 원 중 8.6조 원(81%)은 영업현금흐름</text>
       </svg>
       <div class="side">

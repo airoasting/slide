@@ -1,7 +1,7 @@
 {
   "slug": "olive-modern",
   "name": "제품 출시 리뷰",
-  "tagline": "올리브색 바탕에 크림과 주황 강조색을 쓴 디자인입니다. 건축, 인테리어, 공예 브랜드에 적합합니다.",
+  "tagline": "올리브 녹색 바탕에 크림 밝은 장과 주황 강조를 쓴 제품 리뷰 디자인입니다. 재단 매트 격자와 자 눈금 머리가 특징이며, 제품 출시 점검, 공방과 디자인 브랜드 보고에 적합합니다.",
   "mood": [
     "warm-modern",
     "considered",
@@ -23,7 +23,7 @@
     "considered"
   ],
   "formality": "medium",
-  "density": "medium",
+  "density": "high",
   "palette": {
     "bg": "#232e26",
     "bg_alt": "#2e3d30",
@@ -40,7 +40,7 @@
   "scheme": "mixed",
   "best_for": "Anything that should feel mid-century, tactile, and intentional: design studio credentials, architecture / interior brands, ceramics / craft / furniture, advisory decks. Also a warm, distinctive choice for tech, research, or business decks that want a considered analog feel instead of digital-cool.",
   "avoid_for": "Contexts that need fast tech energy or institutional restraint, the muted sage and burnt-orange palette is intentionally warm and slow.",
-  "slide_count": 9,
+  "slide_count": 17,
   "navigation": "inline keyboard handler",
   "aliases": [
     "Mat"

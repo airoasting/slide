@@ -1,7 +1,7 @@
 {
   "slug": "bw-typo",
   "name": "흑백 리서치 리포트",
-  "tagline": "아이보리 지면에 흑색 활자만 사용해 색 없이 타이포그래피로 전달하는 덱입니다.",
+  "tagline": "아이보리 지면에 먹 한 색으로 원장 머리, 근거 띠, 대괄호 각주를 갖춘 리서치 보고서 디자인입니다. 사용자 리서치 종합, 화이트페이퍼, 정책 보고에 적합합니다.",
   "mood": [
     "restrained",
     "literary",
@@ -31,7 +31,7 @@
     "bg_cream": "#f5f0e4",
     "fg": "#1a1a16",
     "fg_2": "#5e5e54",
-    "description": "ivory and pale-cream paper with deep ink-black type only; no color at all; the system runs on typography, line, and white space"
+    "description": "ivory paper with ink-black type and four grey chart steps; no hue at all; emphasis by weight, solid ink fills and hatching"
   },
   "typography": {
     "family": "Pretendard Variable",

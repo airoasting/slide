@@ -104,16 +104,6 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 
 > 딥 네이비 바탕, 충분한 여백, 액션 타이틀로 결론을 먼저 제시하는 전략 컨설팅 덱입니다.
 
-### [격식형 전략 검토 (Formal Strategy Review)](./docs/templates/navy-gold/)
-
-<p>
-  <img src="./docs/assets/screenshots/navy-gold-1.png" width="32.5%" alt="격식형 전략 검토 슬라이드 1" />
-  <img src="./docs/assets/screenshots/navy-gold-8.png" width="32.5%" alt="격식형 전략 검토 슬라이드 8" />
-  <img src="./docs/assets/screenshots/navy-gold-18.png" width="32.5%" alt="격식형 전략 검토 슬라이드 18" />
-</p>
-
-> 남색 바탕에 금색 강조를 더한 격식형 디자인입니다. 이사회, IR, 정책 보고에 적합합니다.
-
 ### [사업 포트폴리오 지도 (Portfolio Strategy Map)](./docs/templates/strategy-atlas/)
 
 <p>
@@ -133,6 +123,16 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 </p>
 
 > 모눈 실험지 위에서 가격, 인력, 투자 변수를 조정해 이익과 회수 시점을 재산출하는 시나리오 분석 덱입니다.
+
+### [격식형 전략 검토 (Formal Strategy Review)](./docs/templates/navy-gold/)
+
+<p>
+  <img src="./docs/assets/screenshots/navy-gold-1.png" width="32.5%" alt="격식형 전략 검토 슬라이드 1" />
+  <img src="./docs/assets/screenshots/navy-gold-8.png" width="32.5%" alt="격식형 전략 검토 슬라이드 8" />
+  <img src="./docs/assets/screenshots/navy-gold-18.png" width="32.5%" alt="격식형 전략 검토 슬라이드 18" />
+</p>
+
+> 남색 바탕에 금색 강조를 더한 격식형 디자인입니다. 이사회, IR, 정책 보고에 적합합니다.
 
 ### [경영진 데이터 브리핑 (Executive Data Briefing)](./docs/templates/marker-brief/)
 

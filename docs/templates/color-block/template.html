@@ -1194,6 +1194,16 @@
     .slide-9 .bd { display: flex; flex-direction: column; justify-content: center; }
     .slide-9 .bd .team-card { padding: 1.8cqh 1.4cqw; gap: 0.8cqh; }
     .slide-9 .bd .team-avatar { width: 7cqh; height: 7cqh; }
+
+    /* 인쇄. 모든 장을 한 쪽씩 세로로 늘어놓고, 막대와 지표 카드는 애니메이션이 끝난 상태로 찍는다. */
+    @media print {
+      html, body { height: auto; overflow: visible; }
+      .slides-container { height: auto; }
+      .slide { position: relative !important; opacity: 1 !important; visibility: visible !important; transition: none !important; break-after: page; page-break-after: always; }
+      .chart-svg .bar { transform: none !important; animation: none !important; }
+      .slide-8 .stat-card { opacity: 1 !important; animation: none !important; }
+      .nav-controls { display: none !important; }
+    }
   </style>
 <style id="sl-169">
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
@@ -1333,10 +1343,10 @@
           <line x1="60" y1="215" x2="780" y2="215" stroke="#000" stroke-width="1" stroke-dasharray="4,4" opacity="0.3"/>
 
           <!-- Y labels -->
-          <text x="48" y="285" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="14" font-weight="600">0</text>
-          <text x="48" y="220" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="14" font-weight="600">33</text>
-          <text x="48" y="155" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="14" font-weight="600">66</text>
-          <text x="48" y="85"  text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="14" font-weight="600">100</text>
+          <text x="48" y="285" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="16" font-weight="600">0</text>
+          <text x="48" y="220" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="16" font-weight="600">33</text>
+          <text x="48" y="155" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="16" font-weight="600">66</text>
+          <text x="48" y="85"  text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="16" font-weight="600">100</text>
 
           <!-- Bars: Revenue (pink), three series per quarter, 5 quarters -->
           <rect class="bar bar-q1" x="80"  y="197.4" width="32" height="82.6"  fill="#FE90E8" stroke="#000" stroke-width="2"/>

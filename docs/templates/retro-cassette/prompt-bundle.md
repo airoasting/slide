@@ -79,7 +79,7 @@
 - 글꼴은 Pretendard 하나다. 모든 요소의 `font-family`는 `'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif` 한 스택이다. 디스플레이, 본문, 라벨, `.jp` 한자 장식이 모두 같은 스택이다.
 - CDN은 jsdelivr의 Pretendard Variable 링크 하나만 둔다. 다른 글꼴 import를 추가하지 않고, 다른 글꼴을 섞지 않는다.
 - 유틸리티 클래스와 굵기. `.disp` 900(line-height 0.84), `.disp-700` 700, `.micro` 700 대문자, `.body-tx` 400(line-height 1.5), `.mono` 400 + `tabular-nums`, `.jp` 500.
-- 위계는 굵기와 크기로 만든다. 디스플레이는 Pretendard 900이다. 표지 hero 숫자 clamp(120px~280px), 락업 clamp(56px~130px), 매니페스토 `.stmt` clamp(70px~168px), 콜로폰 `.ttl` clamp(80px~180px), 통계 `.vbig` clamp(110px~240px), 콘텐츠 장 헤드라인 2.8cqw(1600 기준 45px). 카드 제품명 `.nm`도 900 clamp(28px~48px)이다. 캘린더 제목 행과 kicker·라벨은 700, 서브타이틀은 700(1.5cqw, 1600 기준 24px, ink), 본문은 400(약 14~17px)이다.
+- 위계는 굵기와 크기로 만든다. 디스플레이는 Pretendard 900이다. 표지 hero 숫자 clamp(120px~280px), 락업 clamp(56px~130px), 매니페스토 `.stmt` clamp(70px~168px), 콜로폰 `.ttl` clamp(80px~180px), 통계 `.vbig` clamp(110px~240px), 콘텐츠 장 헤드라인 2.8cqw(1600 기준 45px). 카드 제품명 `.nm`도 900 clamp(28px~48px)이다. 캘린더 제목 행과 kicker·라벨은 700, 서브타이틀은 700(1.5cqw, 1600 기준 24px, ink), 본문은 400(15~17px)이다. 표지 체크 라벨, 스탬프 라벨, 키커, 콜로폰 태그도 15px 아래로 내리지 않는다.
 - 숫자가 들어가는 라벨(카드 spec, EQ 눈금, 날짜 태그, 인용 출처, 칩, nav-hint)은 Pretendard 600(칩은 500)에 `font-variant-numeric: tabular-nums`를 붙여 숫자 폭을 맞춘다.
 - 900은 헤드, 트랙 라벨, 카탈로그 번호, EQ 큰 숫자에만 쓴다. 본문은 400으로 둔다. 레트로 느낌은 글꼴이 아니라 색, 보더, 모티프로 만든다.
 - 디스플레이 letter-spacing: -0.012em ~ -0.025em (큰 헤드는 더 좁게). hero 숫자는 -0.025em.
@@ -1614,9 +1614,21 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   .s-stripe .qkicker, .s-stripe .qattr,
   .s-data .stat .lab-tag, .s-data .stat .desc, .s-data .eq .ticks .ticklab,
   .s-quote .qkicker, .s-quote .qattr-row .who-tag, .s-quote .qattr-row .meta-tag,
-  .s-cal .row.headrow > div, .s-cal .date-tag, .s-cal .ven, .s-cal .chip { font-size: 15px; }
+  .s-cal .row.headrow > div, .s-cal .date-tag, .s-cal .ven, .s-cal .chip ,
+  .s-cover .cfooter .nr, .s-cover .cfooter .stamp .lab2,
+  .s-manifesto .kicker, .s-colophon .ktag { font-size: 15px; }
   .hd-slide.s-catalogue .card .nm { font-size: 2.3cqw; letter-spacing: -0.03em; line-height: 1; }
   .hd-slide.s-catalogue .card .desc { font-size: 1.0625cqw; line-height: 1.55; }
+  /* 인쇄: 모든 장을 한 쪽씩, 전환과 등장 애니메이션 없이 찍는다 */
+  @media print {
+    html, body { height: auto; overflow: visible; background: var(--paper); }
+    .deck { position: static; display: block; }
+    .stage { width: 1600px; height: auto; overflow: visible; container-type: inline-size; }
+    .stage::before { display: none; }
+    .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1 !important; pointer-events: auto; transition: none !important; overflow: hidden; break-after: page; page-break-after: always; background: var(--paper); }
+    .slide *, .slide *::before, .slide *::after { animation: none !important; transition: none !important; }
+    .stage > .slide:last-of-type, .stage > .sl-cell:last-of-type > .slide { break-after: auto; page-break-after: auto; }
+  }
 </style>
 <style id="sl-169">
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.

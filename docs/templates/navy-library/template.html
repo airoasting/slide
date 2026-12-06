@@ -5,802 +5,382 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>리서치 에세이 - AI ROASTING</title>
 
+    <!--
+      리서치 에세이(navy-library). 짙은 남색 바탕 한 가지에 따뜻한 황색 글자, 청록은 학술 장치에만 쓴다.
+      글꼴은 Pretendard 하나다. 위계는 굵기와 크기로 만든다.
+      시그니처: 청록 여백선, 러닝 헤드(장 기호와 장 진행 표시, 그림 번호), 각주 체계(청록 각주 번호와 12px 꼬리말, 표본 표지), 청록 밑줄 강조.
+    -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
 
     <style>
-      /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE A · TOKENS                                                     ║
-   ║                                                                      ║
-   ║  Vellum template: navy + chartreuse all-dark aesthetic.              ║
-   ║  Pretendard only, weight contrast for display and labels.          ║
-   ╚══════════════════════════════════════════════════════════════════════╝ */
+      /* ZONE A · 토큰
+         리서치 에세이(navy-library). 짙은 남색 바탕 한 가지 위에 따뜻한 황색 글자를 쓰고, 청록은 인용 부호, 여백선, 각주 번호에만 쓴다.
+         색 위계: 황색(본문과 강조) > 연황색(보조 글자) > 청록(학술 장치) > 라벤더 남색 단계(차트 보조 계열).
+         크기는 모두 cqw, cqh 단위다. 1600x900에서 1cqw = 16px, 1cqh = 9px이다. */
       :root {
-        /* Vellum: deep navy with warm yellow type. Single palette across all
-           slides. The "light" tokens are aliased to "dark" so any inline
-           reference to --c-bg-light or --c-fg-light renders identically. */
-        --c-bg: #2a3870;       /* deep periwinkle, every slide        */
-        --c-bg-alt: #343f80;
-        --c-bg-light: #2a3870; /* alias, no inverted theme            */
+        --c-bg: #2a3870;          /* 남색 바탕, 모든 장 */
+        --c-bg-alt: #343f80;      /* 남색 보조 면(카드, 표 머리) */
+        --c-bg-deep: #222d5e;     /* 남색 깊은 면(초록 상자, 결론 상자) */
+        --c-bg-light: #2a3870;    /* 별칭. 밝은 장은 없다 */
         --c-bg-light-alt: #343f80;
+        --c-fg: #E8D85C;          /* 황색 본문(대비 7.6:1) */
+        --c-fg-2: #cfc58a;        /* 연황색 보조 글자(대비 6.3:1, 보조 면 위 5.5:1) */
+        --c-fg-3: #5a6698;        /* 장식 선, 눈금선(글자에 쓰지 않음) */
+        --c-fg-light: #E8D85C;    /* 별칭 */
+        --c-fg-light-2: #cfc58a;
+        --c-fg-light-3: #5a6698;
+        --c-emphasis: #F5E168;    /* 밝은 황색. 헤드라인 강조어 */
+        --c-accent: #3a7878;      /* 청록. 큰 인용 부호, 여백선, 면 장식(글자에 쓰지 않음) */
+        --c-teal: #86c2ba;        /* 청록 잉크. 각주 번호, 그림 번호, 감소분 표시 글자(대비 5.5:1) */
+        --c-border: #4a5590;      /* 구분선 */
+        --c-border-light: #4a5590;
+        --c-ink: #1d2550;         /* 황색, 라벤더 면 위 글자(대비 10.1:1, 6.6:1) */
+        /* 차트 남색 단계: n2가 가장 진하고 n4가 가장 밝다 */
+        --c-n2: #4a58a0;
+        --c-n3: #6f7cc0;
+        --c-n4: #a3acd9;          /* 라벤더(대비 5.0:1) */
 
-        --c-fg: #E8D85C;       /* warm yellow type, every slide       */
-        --c-fg-2: rgba(232, 216, 92, 0.62);
-        --c-fg-3: rgba(232, 216, 92, 0.32);
-        --c-fg-light: #E8D85C; /* alias                                */
-        --c-fg-light-2: rgba(232, 216, 92, 0.62);
-        --c-fg-light-3: rgba(232, 216, 92, 0.32);
-
-        --c-accent: #3a7878;       /* dusty teal, only used on the large quote-mark glyph */
-        --c-emphasis: #F5E168;     /* brighter yellow, used for <em> emphasis and small accent text */
-        --c-border: rgba(232, 216, 92, 0.20);
-        --c-border-light: rgba(232, 216, 92, 0.20);
-
-        /* ── Typography ──────────────────────────────────────────────────── */
-        /* Display and heading: Pretendard 600 against the chromatic field. */
         --f-display: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
         --f-heading: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-        /* Body: Pretendard 400 */
         --f-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-        /* Labels: Pretendard with tabular numbers */
         --f-mono: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-        /* Annotation: Pretendard 500 */
-        --f-annotation: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
-        /* ── Type Scale ──────────────────────────────────────────────────── */
-        --sz-display: 11cqw;
-        --sz-h1: 7cqw;
-        --sz-h2: 4cqw;
-        --sz-h3: 2.4cqw;
-        --sz-lead: 1.5cqw;
-        --sz-body: 1.05cqw;
-        --sz-caption: 0.85cqw;
-        --sz-label: 0.72cqw;
+        /* 글자 크기(1600x900 기준 px) */
+        --sz-display: 6.6cqw;   /* 106px 표지 제목 */
+        --sz-sec: 10cqw;        /* 160px 장 구분 장 번호 */
+        --sz-h1: 3.75cqw;       /* 60px 장 구분, 마무리 제목 */
+        --sz-h2: 3cqw;          /* 48px 콘텐츠 장 헤드라인 */
+        --sz-kpi: 3.5cqw;       /* 56px 큰 수치 */
+        --sz-h3: 1.5cqw;        /* 24px 카드 제목, 서브타이틀 */
+        --sz-lead: 1.375cqw;    /* 22px 리드 */
+        --sz-body: 1.125cqw;    /* 18px 본문 */
+        --sz-small: 1.0625cqw;  /* 17px 표 본문, 카드 설명 */
+        --sz-label: 0.9375cqw;  /* 15px 라벨, 축, 러닝 헤드 */
+        --sz-note: 0.75cqw;     /* 12px 각주와 출처(유일한 15px 미만) */
 
-        /* ── Spacing, generous, the field breathes ─────────────────────── */
-        --pad-x: 6cqw;
-        --pad-y: 6cqh;
-        --gap-lg: 5cqh;
-        --gap-md: 3cqh;
-        --gap-sm: 1.5cqh;
+        --pad-x: 7.5cqw;
+        --pad-y: 5.5cqh;
+        --margin-line: 4.2cqw;  /* 청록 여백선 위치(67px) */
 
-        /* ── Motion: zero ────────────────────────────────────────────────── */
         --ease-slide: cubic-bezier(0.77, 0, 0.175, 1);
         --dur-slide: 0s;
-        --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
-        --dur-enter: 0s;
       }
 
-      /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE B · ENGINE, DO NOT MODIFY                                     ║
-   ║                                                                      ║
-   ║  Layout engine, transitions, navigation chrome.                      ║
-   ║  Animation system removed, this skeleton is fully static.           ║
-   ║  Touching the engine mechanics breaks navigation.                    ║
-   ╚══════════════════════════════════════════════════════════════════════╝ */
+      /* ZONE B · 엔진(바꾸지 않음) */
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: var(--c-bg); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+      #deck { display: flex; height: 100cqh; transition: transform var(--dur-slide) var(--ease-slide); will-change: transform; }
+      .slide { flex: 0 0 100cqw; width: 100cqw; height: 100cqh; position: relative; padding: var(--pad-y) var(--pad-x); display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; font-family: var(--f-body); font-variant-numeric: tabular-nums; background: var(--c-bg); color: var(--c-fg); }
+      .slide-body { min-height: 0; }
+      .slide.dark, .slide.light { background: var(--c-bg); color: var(--c-fg); }
 
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      html,
-      body {
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        background: var(--c-bg);
-        -webkit-font-smoothing: antialiased;
-        word-break: keep-all;
-      }
-
-      /* Deck container, all slides sit side by side */
-      #deck {
-        display: flex;
-        height: 100cqh;
-        /* Width = N * 100cqw, set dynamically by JS */
-        transition: transform var(--dur-slide) var(--ease-slide);
-        will-change: transform;
-      }
-
-      /* Slide base, each slide is one full viewport */
-      .slide {
-        flex: 0 0 100cqw;
-        width: 100cqw;
-        height: 100cqh;
-        position: relative;
-        padding: var(--pad-y) var(--pad-x);
-        display: grid;
-        grid-template-rows: auto 1fr auto;
-        overflow: hidden;
-      }
-      /* Prevent grid children from overflowing */
-      .slide-body {
-        min-height: 0;
-      }
-
-      /* Slide themes */
-      .slide.dark {
-        background: var(--c-bg);
-        color: var(--c-fg);
-      }
-      /* Vellum: every slide uses the navy + chartreuse aesthetic.
-         The .light class is preserved for backwards compatibility but
-         renders identically to .dark, no inverted theme. */
-      .slide.light {
-        background: var(--c-bg);
-        color: var(--c-fg);
-      }
-
-
-
-      /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE C · TYPOGRAPHY                                                 ║
-   ║                                                                      ║
-   ║  Vellum: serif is structural, not decorative. em tags are used        ║
-   ║  for emphasis within headings.                                        ║
-   ╚══════════════════════════════════════════════════════════════════════╝ */
-
-      /* Vellum: Pretendard 600 at display size against the chromatic field. */
-      .display {
-        font-family: var(--f-display); font-variant-numeric: tabular-nums;
-        font-size: var(--sz-display);
-        font-weight: 600;
-
-        line-height: 0.92;
-        letter-spacing: -0.01em;
-      }
-      .h1 {
-        font-family: var(--f-heading);
-        font-size: var(--sz-h1);
-        font-weight: 600;
-
-        line-height: 0.95;
-        letter-spacing: -0.01em;
-      }
-      .h2 {
-        font-family: var(--f-heading);
-        font-size: var(--sz-h2);
-        font-weight: 600;
-
-        line-height: 1.05;
-      }
-      .h3 {
-        font-family: var(--f-heading);
-        font-size: var(--sz-h3);
-        font-weight: 600;
-
-        line-height: 1.15;
-      }
-      /* Pretendard has no true italic: keep every em upright */
+      /* ZONE C · 글자 */
+      .display { font-size: var(--sz-display); font-weight: 800; line-height: 1.04; letter-spacing: -0.025em; }
+      .h1 { font-size: var(--sz-h1); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+      .h2 { font-size: var(--sz-h2); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; }
+      .h3 { font-size: var(--sz-h3); font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
+      .lead { font-size: var(--sz-lead); font-weight: 500; line-height: 1.55; }
+      .body { font-size: var(--sz-body); font-weight: 400; line-height: 1.6; }
+      .label { font-size: var(--sz-label); font-weight: 600; letter-spacing: 0.03em; }
+      .note { font-size: var(--sz-note); font-weight: 400; line-height: 1.5; }
       .slide em { font-style: normal; }
-      /* Emphasis styling for em tags within headlines */
-      .h1 em,
-      .h2 em,
-      .display em {
-        font-style: normal;
-        font-weight: 800;
-        color: var(--c-emphasis);
-      }
-      .light .h1 em,
-      .light .h2 em,
-      .light .display em {
-        color: var(--c-emphasis);
-      }
+      .display em, .h1 em, .h2 em, .h3 em { color: var(--c-emphasis); font-weight: 800; box-shadow: inset 0 -0.12em 0 var(--c-accent); }
+      .muted { color: var(--c-fg-2); }
+      .teal { color: var(--c-teal); }
+      .num { font-variant-numeric: tabular-nums; }
+      .nw { white-space: nowrap; }
 
-      .lead {
-        font-family: var(--f-body);
-        font-size: var(--sz-lead);
-        font-weight: 400;
-        line-height: 1.6;
-      }
-      .body {
-        font-family: var(--f-body);
-        font-size: var(--sz-body);
-        font-weight: 400;
-        line-height: 1.65;
-      }
-      .caption {
-        font-family: var(--f-body);
-        font-size: var(--sz-caption);
-        font-weight: 400;
-        line-height: 1.5;
-      }
-      .label {
-        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
-        font-size: var(--sz-label);
-        font-weight: 400;
-        letter-spacing: 0.06em;
-      }
-      .muted {
-        color: var(--c-fg-2);
-      }
-      /* .accent: small text emphasis. Uses brighter yellow for legibility.
-         The teal --c-accent is reserved for large graphic marks (quote-mark). */
-      .accent {
-        color: var(--c-emphasis);
-      }
-      .light .muted {
-        color: var(--c-fg-light-2);
-      }
+      /* ZONE D · 리서치 에세이 시그니처
+         1) 청록 여백선: 모든 장의 왼쪽 여백(67px)에 세로 청록 선 하나. 공책의 여백선처럼 본문 영역을 가른다.
+         2) 러닝 헤드: 왼쪽 장 기호(§)와 장 이름, 가운데 장 진행 표시(§1 §2 §3), 오른쪽 그림 번호.
+         3) 각주 체계: 본문 안 청록 각주 번호(①②)와 꼬리말의 12px 각주, 출처. 꼬리말 오른쪽에 표본 표지(n=412).
+         4) 청록 밑줄 강조: 헤드라인 강조어는 밝은 황색에 청록 밑줄을 깐다. */
+      .slide::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--margin-line); width: 1px; background: var(--c-accent); pointer-events: none; }
+      .slide > * { position: relative; z-index: 1; }
 
-      /* Annotation: the handwriting font, only used for .pin-note */
-      /* 주석과 출처: 15px 하한의 유일한 예외. 1600x900 기준 12px, 굵기 400, 보조색 */
-      .pin-note {
-        font-family: var(--f-annotation); font-variant-numeric: tabular-nums;
-        font-size: 0.75cqw;
-        font-weight: 400;
-        line-height: 1.5;
-        color: var(--c-accent);
-        letter-spacing: 0.01em;
-      }
-      .light .pin-note {
-        color: var(--c-accent);
-      }
+      .slide-chrome { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 2cqw; padding-bottom: 0.9cqh; border-bottom: 1px solid var(--c-border); }
+      .rh-l { font-size: var(--sz-label); font-weight: 700; color: var(--c-fg); }
+      .rh-l b { font-weight: 800; color: var(--c-teal); margin-right: 0.6em; }
+      .rh-prog { display: flex; gap: 1.6cqw; font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); }
+      .rh-prog i { font-style: normal; position: relative; padding-bottom: 0.2cqh; }
+      .rh-prog i.on { color: var(--c-fg); font-weight: 800; box-shadow: inset 0 -3px 0 var(--c-accent); }
+      .rh-r { justify-self: end; font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); letter-spacing: 0.02em; }
+      .rh-r b { color: var(--c-teal); font-weight: 800; }
 
-      /* ── Bullet list: numbered annotation style ───────────────────────── */
-      .bullet-list {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-md);
-        padding: 0;
-        counter-reset: list-counter;
-      }
-      .bullet-list li {
-        font-family: var(--f-body);
-        font-size: var(--sz-lead);
-        font-weight: 400;
-        line-height: 1.5;
-        display: grid;
-        grid-template-columns: 2em 1fr;
-        gap: 0.5em;
-      }
-      .bullet-list li::before {
-        content: counter(list-counter);
-        counter-increment: list-counter;
-        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
-        font-size: var(--sz-label);
-        color: var(--c-accent);
-        padding-top: 0.3em;
-      }
+      .slide-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 3cqw; padding-top: 0.9cqh; margin-top: 1.6cqh; border-top: 1px solid var(--c-border); }
+      .fn { font-size: var(--sz-note); font-weight: 400; line-height: 1.5; color: var(--c-fg-2); }
+      .fn i { font-style: normal; margin-right: 1.6em; }
+      .nmark { font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); white-space: nowrap; margin-right: 6cqw; letter-spacing: 0.02em; }
+      .nmark b { color: var(--c-fg); font-weight: 800; }
+      .fr { color: var(--c-teal); font-weight: 700; margin-left: 0.12em; }
 
-      /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE D · PIN LAYOUT PATTERNS, written from scratch                 ║
-   ║                                                                      ║
-   ║  Centered float on chromatic field. Content in middle third.         ║
-   ║  Bottom-left .pin-annotation on every slide. No containers.          ║
-   ╚══════════════════════════════════════════════════════════════════════╝ */
+      /* ZONE G · 헤더 고정(콘텐츠 장 공통)
+         헤드라인 48px 한 줄, 서브타이틀 24px. 헤드라인과 서브타이틀 간격 40px 안팎, 서브타이틀과 콘텐츠 간격 47px. */
+      .slide.has-hd { --hd-h: 19.6cqh; grid-template-rows: auto var(--hd-h) minmax(0, 1fr) auto; padding-top: 4cqh; }
+      .has-hd > .slide-chrome { margin-bottom: 2cqh; }
+      .hd { display: flex; flex-direction: column; justify-content: flex-start; min-height: 0; padding-bottom: 2.9cqw; }
+      .hd .h2 { white-space: nowrap; overflow: hidden; padding-bottom: 0.06em; }
+      .hd-sub { margin-top: auto; font-size: var(--sz-h3); font-weight: 700; letter-spacing: -0.015em; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--c-fg); }
+      .has-hd > .slide-body { min-height: 0; }
 
-      /* ── Slide themes ────────────────────────────────────────────────── */
-      .slide.dark {
-        background: var(--c-bg);
-        color: var(--c-fg);
-      }
-      /* Vellum: every slide uses the navy + chartreuse aesthetic.
-         The .light class is preserved for backwards compatibility but
-         renders identically to .dark, no inverted theme. */
-      .slide.light {
-        background: var(--c-bg);
-        color: var(--c-fg);
-      }
+      /* ZONE E · 공통 컴포넌트 */
+      .kicker { display: block; font-size: var(--sz-label); font-weight: 700; letter-spacing: 0.05em; color: var(--c-teal); }
+      .two { display: grid; gap: 3cqw; height: 100%; min-height: 0; }
+      .panel { background: var(--c-bg-alt); padding: 1.6cqw 1.8cqw; }
+      .panel-deep { background: var(--c-bg-deep); padding: 1.8cqw 2cqw; border-top: 3px solid var(--c-fg); }
+      .legend { display: flex; flex-wrap: wrap; gap: 0.6cqh 2cqw; font-size: var(--sz-label); font-weight: 600; color: var(--c-fg); margin-bottom: 1.2cqh; }
+      .legend span { display: inline-flex; align-items: center; gap: 0.5em; }
+      .legend i { width: 14px; height: 14px; display: inline-block; }
+      .legend i.ln { height: 3px; width: 22px; }
+      .legend i.dash { height: 0; width: 22px; border-top: 2px dashed var(--c-teal); }
+      .chart svg { display: block; overflow: visible; }
+      .chart text { font-family: var(--f-body); font-variant-numeric: tabular-nums; }
 
-      /* Chrome + foot, minimal, type-only, no strong borders */
-      .slide-chrome,
-      .slide-foot {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .slide-chrome {
-        padding-bottom: var(--gap-sm);
-        border-bottom: 1px solid var(--c-border);
-        margin-bottom: var(--gap-md);
-      }
-      .slide-foot {
-        padding-top: var(--gap-sm);
-        border-top: 1px solid var(--c-border);
-        margin-top: var(--gap-md);
-      }
-      .light .slide-chrome,
-      .light .slide-foot {
-        border-color: var(--c-border-light);
-      }
+      /* 곁 수치 열: 차트 오른쪽의 세로 수치 묶음 */
+      .side { display: flex; flex-direction: column; border-left: 1px solid var(--c-border); padding-left: 2.2cqw; min-height: 0; }
+      .side-item { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 1.1cqh 0 1.3cqh; border-bottom: 1px solid var(--c-border); }
+      .side-item:last-child { border-bottom: 0; }
+      .side-item .kicker { margin-bottom: 0.5cqh; }
+      .side-val { font-size: 2.5cqw; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+      .side-val small { font-size: var(--sz-body); font-weight: 600; margin: 0 0.3em; color: var(--c-fg-2); }
+      .side-val em { color: var(--c-teal); }
+      .side-txt { font-size: var(--sz-small); line-height: 1.5; margin-top: 0.5cqh; color: var(--c-fg-2); }
 
-      /* Kicker + rule */
-      .kicker {
-        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
-        font-size: var(--sz-label);
-        letter-spacing: 0.1em;
-        color: var(--c-accent);
-      }
-      .rule {
-        width: 28px;
-        height: 1px;
-        background: var(--c-accent);
-      }
+      /* 표 */
+      .tbl { width: 100%; border-collapse: collapse; font-size: var(--sz-small); }
+      .tbl th { font-size: var(--sz-label); font-weight: 700; text-align: left; padding: 0.9cqh 0.8cqw; border-bottom: 2px solid var(--c-fg); white-space: nowrap; color: var(--c-fg); }
+      .tbl td { padding: 1cqh 0.8cqw; border-bottom: 1px solid var(--c-border); vertical-align: middle; line-height: 1.4; }
+      .tbl .r { text-align: right; }
+      .tbl td.m { color: var(--c-fg-2); }
+      .tbl-lg { font-size: var(--sz-body); }
+      .tbl-lg td { padding: 1.7cqh 0.8cqw; }
+      .tbl tr.tot td { font-weight: 800; border-top: 2px solid var(--c-fg); border-bottom: 0; }
+      .tbl tr.hi td { background: var(--c-bg-alt); }
+      .inbar { display: flex; align-items: center; gap: 0.7cqw; }
+      .inbar i { display: block; height: 14px; background: var(--c-n3); }
+      .inbar i.hi { background: var(--c-fg); }
 
-      /* Image placeholder */
-      .img-placeholder {
-        background: rgba(42, 56, 112, 0.12);
-        border: 1px dashed var(--c-border);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
-        font-size: var(--sz-label);
-        letter-spacing: 0.08em;
-        color: var(--c-fg-3);
-        width: 100%;
-        height: 100%;
-        min-height: 28cqh;
-      }
-      .light .img-placeholder {
-        background: rgba(42, 56, 112, 0.08);
-        color: var(--c-fg-light-3);
-      }
+      /* ZONE F · 장 레이아웃 */
+      /* 1 · 표지 */
+      .slide--cover { display: flex; flex-direction: column; padding: 6cqh var(--pad-x); }
+      .cv-top { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 1.2cqh; border-bottom: 1px solid var(--c-border); }
+      .cv-main { flex: 1; display: grid; grid-template-columns: 1fr 30cqw; gap: 5cqw; align-items: center; min-height: 0; }
+      .cv-title .kicker { margin-bottom: 3cqh; }
+      .cv-title .lead { margin-top: 3.6cqh; max-width: 40cqw; color: var(--c-fg-2); }
+      .abs { background: var(--c-bg-deep); border-top: 3px solid var(--c-fg); padding: 2cqw 2.2cqw; }
+      .abs .kicker { margin-bottom: 1cqh; }
+      .abs-row { display: grid; grid-template-columns: 9.5cqw 1fr; align-items: baseline; gap: 1.2cqw; padding: 1.6cqh 0; border-bottom: 1px solid var(--c-border); }
+      .abs-row:last-child { border-bottom: 0; padding-bottom: 0; }
+      .abs-row b { font-size: var(--sz-kpi); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+      .abs-row b small { font-size: var(--sz-h3); font-weight: 700; margin-left: 0.1em; }
+      .abs-row span { font-size: var(--sz-small); line-height: 1.45; color: var(--c-fg-2); }
+      .cv-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2cqw; padding-top: 1.6cqh; border-top: 1px solid var(--c-border); }
+      .cv-meta dt { font-size: var(--sz-label); font-weight: 700; color: var(--c-teal); margin-bottom: 0.5cqh; }
+      .cv-meta dd { font-size: var(--sz-body); font-weight: 600; }
 
-      /* ── PIN SIGNATURE: annotation note ─────────────────────────────── */
-      /* Sits bottom-left on every slide. Mono attribution.
-         Contains source attribution or a small label. */
-      .pin-annotation {
-        position: absolute;
-        bottom: calc(var(--pad-y) * 0.9);
-        left: var(--pad-x);
-        display: flex;
-        flex-direction: column;
-        gap: 0.3cqh;
-        z-index: 10;
-        max-width: 22cqw;
-        text-align: left;
-      }
+      /* 2 · 요약(발견 목록과 결론 상자) */
+      .finds { display: flex; flex-direction: column; min-height: 0; }
+      .find { flex: 1; display: grid; grid-template-columns: 10.5cqw 1fr; gap: 1.6cqw; align-items: center; border-bottom: 1px solid var(--c-border); }
+      .find:first-child { border-top: 2px solid var(--c-fg); }
+      .find > b { font-size: 3.1cqw; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+      .find > b small { font-size: var(--sz-h3); margin-left: 0.08em; }
+      .find h4 { font-size: 1.25cqw; font-weight: 700; line-height: 1.35; margin-bottom: 0.4cqh; }
+      .find h4 .kicker { display: inline; margin-right: 0.8em; }
+      .find p { font-size: var(--sz-small); line-height: 1.5; color: var(--c-fg-2); text-wrap: balance; }
+      .concl { display: flex; flex-direction: column; justify-content: flex-start; gap: 5.5cqh; }
+      .tscale span { position: absolute; top: 0; transform: translateX(-50%); }
+      .tscale span:first-child { transform: none; }
+      .tscale span:last-child { transform: translateX(-100%); }
+      .concl .h3 { font-size: 1.75cqw; line-height: 1.4; }
+      .stack { display: flex; height: 4.4cqh; }
+      .stack div { display: flex; align-items: center; padding-left: 0.4cqw; font-size: var(--sz-label); font-weight: 800; color: var(--c-ink); white-space: nowrap; }
+      .stack-cap { display: flex; font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); margin-top: 0.8cqh; }
+      .stack-cap span { white-space: nowrap; padding-left: 0.4cqw; }
+      .stack div.sm { justify-content: center; padding-left: 0; letter-spacing: -0.02em; }
+      .stack-cap span + span { text-align: center; padding-left: 0; }
+      .ask { border-top: 1px solid var(--c-border); padding-top: 1.6cqh; }
+      .ask p { font-size: var(--sz-small); line-height: 1.55; margin-top: 0.6cqh; }
 
-      /* ── 1. COVER, centered float on the chromatic field ────────────── */
-      /* The entire slide is the color field. Title floats centered.
-         Annotation sits bottom-left. No chrome. */
-      .slide--cover {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-        text-align: center;
-      }
-      .cover-title {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--gap-md);
-        max-width: 70%;
-      }
+      /* 장 구분 */
+      .slide--sec { display: grid; grid-template-columns: 1fr 36cqw; grid-template-rows: auto 1fr auto; column-gap: 5cqw; padding: 6cqh var(--pad-x); }
+      .sec-top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 1.2cqh; border-bottom: 1px solid var(--c-border); }
+      .sec-main { display: flex; flex-direction: column; justify-content: flex-start; padding-top: 7cqh; min-height: 0; }
+      .sec-no { font-size: var(--sz-sec); font-weight: 800; line-height: 0.9; letter-spacing: -0.04em; color: var(--c-fg); }
+      .sec-no span { color: var(--c-teal); font-weight: 600; margin-right: 0.04em; }
+      .sec-main .h1 { margin-top: 3.6cqh; }
+      .sec-main .lead { margin-top: 2.6cqh; color: var(--c-fg-2); max-width: 44cqw; }
+      .figs { margin-top: 3.6cqh; border-top: 2px solid var(--c-fg); }
+      .figs div { display: grid; grid-template-columns: 6.4cqw 1fr auto; gap: 1cqw; align-items: baseline; padding: 1.15cqh 0; border-bottom: 1px solid var(--c-border); font-size: var(--sz-small); }
+      .figs div b { color: var(--c-teal); font-weight: 800; font-size: var(--sz-label); }
+      .figs div em { font-weight: 800; color: var(--c-fg); }
+      .toc { display: flex; flex-direction: column; justify-content: center; gap: 1.4cqh; min-height: 0; }
+      .toc-item { padding: 2cqh 1.8cqw; border-left: 3px solid var(--c-border); }
+      .toc-item.on { background: var(--c-bg-alt); border-left-color: var(--c-fg); }
+      .toc-h { font-size: var(--sz-h3); font-weight: 800; margin-bottom: 0.8cqh; color: var(--c-fg-2); }
+      .toc-item.on .toc-h { color: var(--c-fg); }
+      .toc-h b { color: var(--c-teal); margin-right: 0.6em; }
+      .toc-item p { font-size: var(--sz-small); line-height: 1.5; color: var(--c-fg-2); }
+      .sec-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; padding-top: 1cqh; border-top: 1px solid var(--c-border); }
 
-      /* ── 2. STATEMENT, centered, one thought ────────────────────────── */
-      .slide--statement {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-        text-align: center;
-      }
-      .slide--statement .slide-body {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--gap-md);
-        max-width: 62%;
-        min-height: 0;
-      }
+      /* 4 · 가로 막대와 감소분 */
+      .ghost-note { font-size: var(--sz-label); }
 
-      /* ── 3. SPLIT, stacked vertical: image top, text below ──────────── */
-      /* Maintains the centered float but adds an image above the text.
-         More like a pinned photo with a caption below. */
-      .slide--split {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        position: relative;
-      }
-      .slide--split .slide-body {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--gap-lg);
-        min-height: 0;
-      }
-      .split-visual {
-        width: 55%;
-        height: 34cqh;
-      }
-      .split-text {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--gap-sm);
-        text-align: center;
-        max-width: 55%;
-      }
+      /* 5 · 와플과 편집자 점 띠 */
+      .waf { display: grid; grid-template-columns: repeat(10, 2.5cqw); grid-auto-rows: 2.5cqw; gap: 0.375cqw; }
+      .waf i { display: block; background: var(--c-n4); }
+      .waf i.d { background: var(--c-fg); }
+      .waf i.a { background: var(--c-n3); }
+      .strip-cap { display: flex; justify-content: space-between; align-items: baseline; margin-top: 2.6cqh; margin-bottom: 0.6cqh; }
 
-      /* ── 4. STATS, three numbers across the center band ─────────────── */
-      /* Like three objects pinned in a row */
-      .slide--stats {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-      }
-      .slide--stats .slide-body {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--gap-lg);
-        min-height: 0;
-        width: 100%;
-      }
-      .stats-row {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0;
-        width: 80%;
-        max-width: 80%;
-      }
-      .pin-stat {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: var(--gap-sm);
-        padding: var(--gap-md);
-        border-right: 1px solid var(--c-border);
-      }
-      .pin-stat:last-child {
-        border-right: none;
-      }
-      .light .pin-stat {
-        border-color: var(--c-border-light);
-      }
-      .pin-stat-val {
-        font-family: var(--f-display); font-variant-numeric: tabular-nums;
-        font-size: 5.5cqw;
-        font-weight: 600;
+      /* 8 · 교정 견본 */
+      .spec { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4cqw; }
+      .sheet { background: var(--c-bg-deep); padding: 1.8cqw 2cqw; border-top: 3px solid var(--c-n4); display: flex; flex-direction: column; gap: 1.4cqh; }
+      .sheet.after { border-top-color: var(--c-fg); }
+      .sheet-h { display: flex; justify-content: space-between; align-items: baseline; }
+      .sheet-txt { font-size: 1.4cqw; line-height: 1.85; }
+      .sheet-txt s { text-decoration: line-through; text-decoration-color: var(--c-teal); text-decoration-thickness: 2px; color: var(--c-fg-2); }
+      .sheet-txt sup { color: var(--c-teal); font-weight: 800; font-size: var(--sz-label); vertical-align: 0.5em; margin: 0 0.15em; }
+      .sheet-txt mark { background: none; color: var(--c-emphasis); font-weight: 800; box-shadow: inset 0 -0.14em 0 var(--c-accent); }
+      .marks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2cqw; border-top: 1px solid var(--c-border); padding-top: 1.4cqh; margin-top: auto; }
+      .marks div { font-size: var(--sz-small); line-height: 1.45; color: var(--c-fg-2); }
+      .marks b { display: block; color: var(--c-teal); font-weight: 800; }
+      .metrics { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 2.2cqh; border-top: 2px solid var(--c-fg); }
+      .metrics div { padding: 1.4cqh 1.2cqw 0 0; }
+      .metrics div + div { padding-left: 1.4cqw; border-left: 1px solid var(--c-border); }
+      .metrics b { display: block; font-size: 2.1cqw; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+      .metrics b small { font-size: var(--sz-body); color: var(--c-fg-2); font-weight: 600; margin: 0 0.25em; }
+      .metrics span { font-size: var(--sz-label); color: var(--c-fg-2); font-weight: 600; }
 
-        line-height: 1;
-        letter-spacing: -0.02em;
-      }
-      .pin-stat-label {
-        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
-        font-size: var(--sz-caption);
-        color: var(--c-fg-2);
-        letter-spacing: 0.06em;
-      }
-      .light .pin-stat-label {
-        color: var(--c-fg-light-2);
-      }
+      /* 13 · 규칙 카드 */
+      .rules { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.6cqw; height: 100%; }
+      .rule-c { background: var(--c-bg-alt); padding: 1.5cqw 1.8cqw; display: grid; grid-template-columns: 1fr 19cqw; gap: 2cqw; align-items: stretch; border-left: 3px solid var(--c-fg); }
+      .rule-c .kicker { margin-bottom: 0.6cqh; }
+      .rule-c h4 { font-size: var(--sz-h3); font-weight: 800; line-height: 1.3; }
+      .rule-c p { font-size: var(--sz-small); line-height: 1.5; color: var(--c-fg-2); margin-top: 0.8cqh; }
+      .rule-c .hits { font-size: var(--sz-label); font-weight: 700; color: var(--c-fg); margin-top: 1cqh; }
+      .rule-c .hits b { color: var(--c-teal); }
+      .pair { display: flex; flex-direction: column; justify-content: center; gap: 1.2cqh; border-left: 1px solid var(--c-border); padding-left: 1.6cqw; }
+      .pair-cap { font-size: var(--sz-label); font-weight: 700; color: var(--c-fg); }
+      .pair-row { display: grid; grid-template-columns: 4.2cqw 1fr; align-items: center; gap: 0.6cqw; font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); }
+      .pair-row div { display: flex; align-items: center; gap: 0.5cqw; }
+      .pair-row i { display: block; height: 2.4cqh; background: var(--c-n3); }
+      .pair-row.post i { background: var(--c-fg); }
+      .pair-row b { font-size: var(--sz-body); font-weight: 800; color: var(--c-fg); }
 
-      /* ── 5. QUOTE, centered, the quote IS the slide ─────────────────── */
-      .slide--quote {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-        padding: calc(var(--pad-y) * 1.2) calc(var(--pad-x) * 1.4);
-        text-align: center;
-      }
-      .quote-mark {
-        font-family: var(--f-display); font-variant-numeric: tabular-nums;
-        font-size: 7cqw;
-        line-height: 0.6;
-        color: var(--c-accent);
-        margin-bottom: var(--gap-md);
-        font-weight: 600;
+      /* 14 · 인용 */
+      .slide--quote { display: flex; flex-direction: column; padding: 6cqh var(--pad-x); }
+      .q-main { flex: 1; display: grid; grid-template-columns: 10cqw 1fr; gap: 2cqw; align-items: stretch; padding-top: 2cqh; min-height: 0; }
+      .q-main > div:last-child { display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+      .q-mark { font-size: 15cqw; font-weight: 800; line-height: 0.78; color: var(--c-accent); }
+      .q-text { font-size: 3.6cqw; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
+      .q-text em { color: var(--c-emphasis); box-shadow: inset 0 -0.12em 0 var(--c-accent); }
+      .q-attr { margin-top: 3cqh; font-size: var(--sz-body); font-weight: 600; color: var(--c-fg-2); }
+      .q-attr b { color: var(--c-teal); font-weight: 800; margin-right: 0.8em; }
+      .q-foot { display: flex; justify-content: space-between; align-items: baseline; padding-top: 1cqh; margin-top: 3cqh; border-top: 1px solid var(--c-border); }
 
-      }
-      .quote-text {
-        font-family: var(--f-heading);
-        font-size: 3.2cqw;
-        font-weight: 500;
+      /* 16 · 절차 */
+      .tbar { display: flex; height: 5.4cqh; }
+      .tbar div { display: flex; align-items: center; justify-content: space-between; padding: 0 1cqw; font-size: var(--sz-label); font-weight: 800; color: var(--c-ink); border-right: 2px solid var(--c-bg); }
+      .tscale { position: relative; height: 2.6cqh; display: block; font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); margin-top: 0.6cqh; }
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4cqw; margin-top: 2.6cqh; flex: 1; min-height: 0; }
+      .step { background: var(--c-bg-alt); padding: 1.4cqw 1.5cqw; display: flex; flex-direction: column; gap: 1cqh; }
+      .step h4 { font-size: var(--sz-h3); font-weight: 800; }
+      .step h4 b { color: var(--c-teal); margin-right: 0.5em; }
+      .step ul { list-style: none; display: flex; flex-direction: column; gap: 0.7cqh; }
+      .step li { font-size: var(--sz-small); line-height: 1.45; padding-left: 1.1em; position: relative; }
+      .step li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.5em; height: 2px; background: var(--c-teal); }
+      .step .out { margin-top: auto; padding-top: 1cqh; border-top: 1px solid var(--c-border); font-size: var(--sz-small); color: var(--c-fg-2); line-height: 1.45; }
+      .step .out b { color: var(--c-fg); font-weight: 700; }
 
-        line-height: 1.25;
-        max-width: 70%;
-        margin-bottom: var(--gap-lg);
-      }
-      .quote-attr {
-        display: flex;
-        flex-direction: column;
-        gap: 0.4cqh;
-        align-items: center;
-      }
+      /* 17 · 마무리 */
+      .slide--end { display: flex; flex-direction: column; padding: 6cqh var(--pad-x); }
+      .end-main { flex: 1; display: grid; grid-template-columns: 1fr 32cqw; gap: 4cqw; align-items: center; min-height: 0; }
+      .end-main .h1 { font-size: var(--sz-h1); }
+      .end-main .lead { margin-top: 3cqh; color: var(--c-fg-2); }
+      .recap { margin-top: 6cqh; border-top: 2px solid var(--c-fg); padding-top: 1.6cqh; }
+      .recap-row { display: grid; grid-template-columns: auto 1fr; gap: 2cqw; align-items: center; margin-top: 1cqh; }
+      .recap-row b { font-size: 5cqw; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--c-fg); }
+      .recap-row b small { font-size: var(--sz-h3); margin-left: 0.08em; }
+      .recap-row p { font-size: var(--sz-body); line-height: 1.6; color: var(--c-fg-2); }
+      .next { display: flex; flex-direction: column; gap: 1.6cqh; }
+      .next > div { background: var(--c-bg-alt); padding: 1.6cqw 1.8cqw; border-left: 3px solid var(--c-border); }
+      .next > div.on { border-left-color: var(--c-fg); background: var(--c-bg-deep); }
+      .next h4 { font-size: var(--sz-h3); font-weight: 800; margin-top: 0.4cqh; }
+      .next p { font-size: var(--sz-small); line-height: 1.5; color: var(--c-fg-2); margin-top: 0.5cqh; }
+      .next p b { color: var(--c-fg); }
 
-      /* ── 6. LIST, centered column, numbered annotation style ────────── */
-      .slide--list {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-      }
-      .slide--list .slide-body {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--gap-lg);
-        min-height: 0;
-        width: 60%;
-      }
-      .list-header {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--gap-sm);
-        text-align: center;
-      }
-      .list-items {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-md);
-        width: 100%;
-      }
 
-      /* ── 7. COMPARE, two colored panels side by side ────────────────── */
-      /* Left panel: chartreuse (light). Right panel: deep periwinkle (dark).
-         Like two sheets of colored paper side by side. */
-      .slide--compare {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        padding: 0;
-        position: relative;
-      }
-      .slide--compare .slide-body {
-        display: contents;
-      }
-      .compare-panel {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: var(--gap-md);
-        padding: var(--pad-y) var(--pad-x);
-        height: 100%;
-        min-height: 100cqh;
-      }
-      /* Two visually distinct navy shades.
-         Left = darker (the past, the unedited). Right = lighter (the present). */
-      .compare-panel.left {
-        background: #1f2858;   /* darker navy */
-        color: var(--c-fg);
-      }
-      .compare-panel.right {
-        background: #34407a;   /* lighter navy */
-        color: var(--c-fg);
-        border-left: 1px solid rgba(232, 216, 92, 0.18);
-      }
-      .slide--compare.light,
-      .slide--compare.dark {
-        background: none;
-      }
-      .compare-label {
-        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
-        font-size: var(--sz-label);
-        letter-spacing: 0.1em;
-        color: var(--c-accent);
-        margin-bottom: var(--gap-sm);
-      }
+      .concl .ask { margin-top: auto; }
+      .concl .stack { height: 10cqh; }
+      /* 8 · 견본 묶음 */
+      .spec-wrap { display: flex; flex-direction: column; height: 100%; }
+      .spec-wrap .spec { flex: 1; min-height: 0; }
+      /* 14 · 주장 수 분포 */
+      .dist { margin-top: 6cqh; display: flex; flex-direction: column; gap: 1.8cqh; border-top: 2px solid var(--c-fg); padding-top: 1.6cqh; }
+      .dist-row { display: grid; grid-template-columns: 9cqw 1fr; align-items: center; gap: 1cqw; font-size: var(--sz-body); font-weight: 700; }
+      .dist-row > span small { display: block; font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); margin-top: 0.3cqh; }
+      .dist-bar { display: flex; height: 10cqh; }
+      .dist-bar div { display: flex; align-items: center; padding-left: 0.7cqw; font-size: var(--sz-body); font-weight: 800; color: var(--c-ink); white-space: nowrap; overflow: hidden; }
+      .dist-axis { position: relative; height: 2.4cqh; margin-left: 10cqw; border-top: 1px solid var(--c-fg-3); }
+      .dist-axis span { position: absolute; top: 0.6cqh; transform: translateX(-50%); font-size: var(--sz-label); color: var(--c-fg-2); }
+      .dist-axis span:first-child { transform: none; }
+      .dist-axis span:last-child { transform: translateX(-100%); }
+      .dist-cap { font-size: var(--sz-label); color: var(--c-fg-2); margin-left: 10cqw; }
+      /* 16 · 적용 일정 */
+      .slide-body:has(> .steps) { display: flex; flex-direction: column; }
+      .roll { display: grid; grid-template-columns: 9cqw repeat(4, 1fr); gap: 1.2cqw; align-items: stretch; margin-top: 2.6cqh; border-top: 2px solid var(--c-fg); padding-top: 1.6cqh; }
+      .roll .kicker { align-self: center; }
+      .roll div { font-size: var(--sz-small); line-height: 1.45; color: var(--c-fg-2); border-left: 1px solid var(--c-border); padding-left: 1.2cqw; }
+      .roll div b { display: block; font-size: var(--sz-body); color: var(--c-fg); font-weight: 800; margin-bottom: 0.3cqh; }
 
-      /* ── 8. CHART, centered, minimal, on the field ──────────────────── */
-      .slide--chart {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-      }
-      .slide--chart .slide-body {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-md);
-        min-height: 0;
-        width: 72%;
-      }
-      .chart-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-      }
-      .chart-wrapper {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        min-height: 0;
-      }
-      .bar-track {
-        height: 28cqh;
-        display: flex;
-        align-items: flex-end;
-        gap: 3cqw;
-        padding-left: 0.5cqw;
-        border-bottom: 1px solid var(--c-border);
-      }
-      .light .bar-track {
-        border-color: var(--c-border-light);
-      }
-      .bar-col {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: flex-end;
-        gap: 1cqh;
-        height: 100%;
-      }
-      .bar-fill {
-        width: 100%;
-        background: var(--c-fg-3);
-        transform-origin: bottom;
-        animation: bar-grow 800ms cubic-bezier(0.4, 0, 0.2, 1) both;
-      }
-      .bar-col:nth-child(1) .bar-fill { animation-delay: 0ms; }
-      .bar-col:nth-child(2) .bar-fill { animation-delay: 100ms; }
-      .bar-col:nth-child(3) .bar-fill { animation-delay: 200ms; }
-      .bar-col:nth-child(4) .bar-fill { animation-delay: 300ms; }
-      .bar-col:nth-child(5) .bar-fill { animation-delay: 400ms; }
-      .bar-col:nth-child(6) .bar-fill { animation-delay: 500ms; }
-      @keyframes bar-grow {
-        from { transform: scaleY(0); }
-        to { transform: scaleY(1); }
-      }
-      .bar-fill.accent {
-        background: var(--c-fg);
-      }
-      .light .bar-fill {
-        background: var(--c-fg-light-3);
-      }
-      .light .bar-fill.accent {
-        background: var(--c-fg-light);
-      }
-      .bar-x-label {
-        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
-        font-size: var(--sz-caption);
-        color: var(--c-fg-3);
-        white-space: nowrap;
-      }
-      .light .bar-x-label {
-        color: var(--c-fg-light-3);
-      }
-      .bar-val {
-        font-family: var(--f-annotation); font-variant-numeric: tabular-nums;
-        font-size: 1.1cqw;
-        color: var(--c-fg-2);
-      }
-      .bar-val.hi {
-        color: var(--c-fg);
-        font-size: 1.15cqw;
-      }
-      .light .bar-val {
-        color: var(--c-fg-light-2);
-      }
-      .light .bar-val.hi {
-        color: var(--c-fg-light);
-      }
-      .chart-baseline {
-        height: 0;
-        background: transparent;
-      }
-      .light .chart-baseline {
-        background: transparent;
-      }
-      .bar-x-row {
-        display: flex;
-        gap: 3cqw;
-        padding-left: 0.5cqw;
-        margin-top: 1cqh;
-      }
-      .bar-x-row .bar-x-label {
-        flex: 1;
-        text-align: left;
-      }
+      .slide svg text, .slide table { font-variant-numeric: tabular-nums; }
 
-      /* ── 9. END, mirror of cover ────────────────────────────────────── */
-      .slide--end {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-        text-align: center;
-      }
-      .end-body {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--gap-md);
-        max-width: 60%;
-      }
+      /* 색 위계(r1): 콘텐츠 장 본문 글자는 연황색, 황색은 제목, 강조 행, 장마다 핵심 숫자 하나(.key)에만 쓴다 */
+      .has-hd > .slide-body { color: var(--c-fg-2); }
+      .has-hd .h3, .has-hd h4, .tbl tr.hi td, .tbl tr.tot td { color: var(--c-fg); }
+      .find > b, .side-val, .metrics b { color: var(--c-fg-2); }
+      .find.key > b, .side-item.key .side-val, .metrics .key b, .rule-sum b { color: var(--c-fg); }
+      .side-val em { color: var(--c-teal); }
+      .find.key { background: var(--c-bg-alt); }
+      .sheet-txt { color: var(--c-fg); }
+      /* 7 · 표 아래 지표 3칸(.metrics.m3): 칸마다 라벨, 큰 수치, 해석 한 문장 */
+      .stackv { display: flex; flex-direction: column; height: 100%; }
+      .metrics.m3 { grid-template-columns: repeat(3, 1fr); margin-top: auto; }
+      .metrics p { font-size: var(--sz-small); line-height: 1.45; color: var(--c-fg-2); margin-top: 0.4cqh; }
+      /* 8 · 편집 순서 */
+      .order { list-style: none; display: flex; flex-direction: column; gap: 0.8cqh; border-top: 1px solid var(--c-border); padding-top: 1.2cqh; }
+      .order li { display: grid; grid-template-columns: 3.6cqw 1fr; font-size: var(--sz-small); line-height: 1.45; color: var(--c-fg-2); }
+      .order li b { color: var(--c-teal); font-weight: 800; }
+      /* 10 · 오른쪽 수치 하나 */
+      .side-one { justify-content: flex-start; gap: 3cqh; }
+      .side-one .side-item { flex: none; padding-top: 0; border-bottom: 0; }
+      .side-one { min-width: 0; }
+      .metrics.m-stack { grid-template-columns: 1fr; margin-top: auto; }
+      .metrics.m-stack div { display: flex; justify-content: space-between; align-items: baseline; padding: 1.7cqh 0; }
+      .metrics.m-stack div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--c-border); }
+      .side-one .metrics b { font-size: 1.75cqw; white-space: nowrap; }
+      .side-one .metrics b small { margin: 0 0.15em; }
+      .side-one .tbl td { padding-top: 1.4cqh; padding-bottom: 1.4cqh; }
+      .side-one .tbl td, .side-one .tbl th { padding-left: 0.5cqw; padding-right: 0.5cqw; }
+      .side-one .side-val { font-size: 2.25cqw; white-space: nowrap; }
+      .side-one .side-txt { font-size: var(--sz-body); line-height: 1.6; margin-top: 1.4cqh; }
+      /* 13 · 위 띠와 카드 */
+      .rule-wrap { display: flex; flex-direction: column; gap: 1.6cqw; height: 100%; }
+      .rule-wrap .rules { flex: 1; height: auto; min-height: 0; }
+      .rule-sum { display: grid; grid-template-columns: 17cqw auto 1fr; gap: 2.4cqw; align-items: center; border-top: 2px solid var(--c-fg); padding-top: 1.2cqh; }
+      .rule-sum b { font-size: 2.6cqw; font-weight: 800; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
+      .rule-sum b small { font-size: var(--sz-body); font-weight: 600; color: var(--c-fg-2); margin: 0 0.3em; }
+      .rule-sum p { font-size: var(--sz-small); line-height: 1.5; }
+      .rule-c { grid-template-columns: 1fr 17cqw; }
+      .pair-cap small { display: block; font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); margin-top: 0.2cqh; }
 
-      /* ── HEADER LOCK ──────────────────────────────────────────────────── */
-      /* 콘텐츠 장(class="has-hd")은 크롬, 헤더 블록(21cqh 고정), 콘텐츠 영역,
-         하단 주석 자리(12cqh) 네 줄 그리드다. 헤드라인 줄 수와 상관없이
-         콘텐츠 시작선과 끝선이 같다. 1600x900 기준 헤드라인 top 110px, 서브타이틀 top 235px(콘텐츠 시작선 48px 위),
-         콘텐츠 영역 317~738px. 하단 주석(.pin-annotation)은 끝선 아래에 놓인다. */
-      .slide.has-hd {
-        --hd-h: 23cqh;
-        --ft-h: 12cqh;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto var(--hd-h) minmax(0, 1fr) var(--ft-h);
-        row-gap: 0;
-        align-items: stretch;
-        justify-items: stretch;
-        padding: var(--pad-y) var(--pad-x);
-        text-align: left;
-      }
-      .has-hd > .slide-chrome {
-        margin-bottom: var(--gap-md);
-      }
-      .hd {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: flex-start;
-        text-align: center;
-        gap: var(--gap-sm);
-        min-height: 0;
-      }
-      .hd .h2 {
-        font-weight: 700;
-        max-height: calc(2 * 1.05em);
-        overflow: hidden;
-      }
-      .hd-sub {
-        font-family: var(--f-body);
-        font-size: var(--sz-lead);
-        font-weight: 700;
-        line-height: 1.4;
-        letter-spacing: -0.015em;
-        color: var(--c-fg);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-width: 100%;
-      }
-      .hd {
-        padding-bottom: 3cqw;
-      }
-      .hd > [data-hd="sub"] {
-        margin-top: auto;
-      }
-      .has-hd > .slide-body {
-        grid-row: 3;
-        min-height: 0;
-        width: 100%;
-        align-self: stretch;
-        justify-self: center;
-      }
-      .slide--stats.has-hd > .slide-body,
-      .slide--list.has-hd > .slide-body {
-        justify-content: flex-start;
-      }
-      .slide--list.has-hd > .slide-body {
-        width: 60%;
-      }
-      .slide--chart.has-hd > .slide-body {
-        width: 72%;
-      }
-      .slide--compare.has-hd {
-        background: var(--c-bg);
-        color: var(--c-fg);
-      }
-      .slide--compare.has-hd > .slide-body {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-      }
-      .slide--compare.has-hd .compare-panel {
-        min-height: 0;
-        height: 100%;
-        padding: var(--gap-md) calc(var(--pad-x) * 0.6);
-        gap: var(--gap-sm);
+
+      /* 인쇄와 PDF 저장: 장을 세로로 풀고 한 장을 한 쪽에 찍는다. */
+      @media print {
+        html, body { height: auto; overflow: visible; }
+        #deck { display: block; height: auto; width: auto !important; transform: none !important; transition: none; }
+        .slide { break-after: page; page-break-after: always; }
+        .nmark { margin-right: 0; }
       }
     </style>
   <style id="sl-169">
@@ -831,233 +411,683 @@
   <body>
 <div class="sl-frame">
     <div id="deck">
-      <!-- ═══ SLIDE 01 · COVER ═══════════════════════════════════════════ -->
-      <section class="slide light slide--cover" data-slide="1" data-hd-skip style="position: relative">
-        <div class="cover-title">
-          <span class="kicker">에세이 01 · 2026</span>
-          <h1 class="display"><em>덜어내는</em> 편집</h1>
-          <p class="lead" style="max-width: 70%; text-align: center; color: var(--c-fg-2)">
-            보고서 412건을 1년간 편집하며 무엇을 지우고 무엇을 남겼는지 기록함.
-          </p>
+      <!-- 1 · 표지. 왼쪽 제목과 리드, 오른쪽 초록 상자(핵심 수치 3개), 아래 문헌 정보 4칸 -->
+      <section class="slide dark slide--cover" data-slide="1" data-hd-skip>
+        <div class="cv-top">
+          <span class="label">고요편집실 연구 노트 · 에세이 01</span>
+          <span class="label muted">2026년&nbsp;12월 · 제1판</span>
         </div>
-        <div class="pin-annotation">
-          <span class="pin-note">The Quiet Studio.</span>
-          <span class="pin-note">제1판임.</span>
+        <div class="cv-main">
+          <div class="cv-title">
+            <span class="kicker">편집 기록 연구 · 보고서 412건 · 2026년&nbsp;1~11월</span>
+            <h1 class="display">덜어내는<br /><em>편집</em></h1>
+            <p class="lead">보고서 412건을 11개월 동안 편집하며 무엇을 지우고 무엇을 남겼는지 기록함. 수정 18,540건을 유형별로 나눠 읽고, 덜어내는 기준을 규칙 4개로 정리함.</p>
+          </div>
+          <div class="abs">
+            <span class="kicker">초록 · 세 가지 숫자</span>
+            <div class="abs-row"><b>73<small>%</small></b><span>수정 18,540건 가운데 문장을 지운 수정의 비중</span></div>
+            <div class="abs-row"><b>42<small>%</small></b><span>편집에서 덜어낸 초안 단어의 비중. 평균 4,800단어에서 2,784단어로 감소함</span></div>
+            <div class="abs-row"><b>1.66<small>배</small></b><span>편집본 완독률(41%에서 68%). 짧아진 글을 끝까지 읽은 독자가 증가함</span></div>
+          </div>
         </div>
+        <dl class="cv-meta">
+          <div><dt>저자</dt><dd>고요편집실 편집장 서하린</dd></div>
+          <div><dt>표본</dt><dd>보고서 412건 · 편집자 12명</dd></div>
+          <div><dt>기간</dt><dd>2026년&nbsp;1월~11월</dd></div>
+          <div><dt>의견 마감</dt><dd>2027년&nbsp;1월&nbsp;31일</dd></div>
+        </dl>
       </section>
 
-      <!-- ═══ SLIDE 02 · STATEMENT (single thesis, chromeless) ═══════════ -->
-      <section class="slide dark slide--statement" data-slide="2" data-hd-skip style="position: relative">
-        <div class="slide-body">
-          <span class="kicker">[논지]</span>
-          <h1 class="h1">
-            수정의 73%는<br /><em>삭제</em>였음.
-          </h1>
+      <!-- 2 · 요약(초록). 발견 4개 목록과 결론 상자, 수정 구성 누적 막대 -->
+      <section class="slide dark has-hd" data-slide="2">
+        <div class="slide-chrome">
+          <span class="rh-l"><b>초록</b>결론과 근거</span>
+          <span class="rh-prog"><i>§1 문제</i><i>§2 관찰</i><i>§3 원칙</i></span>
+          <span class="rh-r">덜어내는 편집 · 에세이 01</span>
         </div>
-        <div class="pin-annotation">
-          <span class="pin-note">1년치 편집 기록임.</span>
-          <span class="pin-note">더하기보다 빼기가 많았음.</span>
-        </div>
-      </section>
-
-      <!-- ═══ SLIDE 03 · OBSERVATION (full text, no image) ═══════════════ -->
-      <section class="slide light slide--text has-hd" data-slide="3" style="position: relative">
-        <header class="slide-chrome">
-          <span class="label">[현장 기록 03]</span>
-        </header>
         <header class="hd">
-          <h2 class="h2" data-hd="title">분량을 42% <em>덜어내도</em> 핵심 주장은 남음.</h2>
-          <p class="hd-sub" data-hd="sub">초안과 편집본을 비교한 현장 관찰(현장 기록 03)</p>
-        </header>
-        <div class="slide-body" data-hd="body" style="display: flex; flex-direction: column; justify-content: flex-start; align-items: center; gap: var(--gap-md); text-align: center; padding: 0 8cqw">
-          <span class="kicker">관찰</span>
-          <p class="lead" style="max-width: 64ch; color: var(--c-fg-2)">
-            초안은 평균 4,800단어, 편집본은 2,800단어였음. 빠진 2,000단어는 대부분 같은 주장을 되풀이한 문단이었음.
-          </p>
-        </div>
-        <div class="pin-annotation">
-          <span class="pin-note">반복 문단부터 지움.</span>
-        </div>
-      </section>
-
-      <!-- ═══ SLIDE 04 · STATS (three findings) ══════════════════════════ -->
-      <section class="slide light slide--stats has-hd" data-slide="4" style="position: relative">
-        <header class="slide-chrome">
-          <span class="label">[숫자로 보기]</span>
-        </header>
-        <header class="hd">
-          <h2 class="h2" data-hd="title">숙련 편집자일수록 <em>삭제</em>에 시간을 더 씀.</h2>
-          <p class="hd-sub" data-hd="sub">1년간 편집 기록에서 나온 지표 3개(비율, 배수, 순위, n=412)</p>
+          <h2 class="h2" data-hd="title">덜어내는 편집은 <em>기준</em>이 있어야 반복 가능함</h2>
+          <p class="hd-sub" data-hd="sub">에세이의 결론과 근거 네 가지(보고서 412건, 2026년&nbsp;1~11월)</p>
         </header>
         <div class="slide-body" data-hd="body">
-          <div class="stats-row">
-            <div class="pin-stat">
-              <div class="pin-stat-val">73<em>%</em></div>
-              <div class="pin-stat-label">편집 중 수정 건 가운데 삭제가 차지한 비율</div>
+          <!-- 발견 4개(왼쪽)와 결론 상자(오른쪽). 수정 구성 누적 막대 폭과 아래 건수 칸 폭은 건수 ÷ 18,540.
+               제안의 54분 = (128 × 51 + 176 × 52 + 108 × 60) ÷ 412 = 53.8분, 90 - 53.8 = 36.2분 -->
+          <div class="two" style="grid-template-columns: 1fr 46cqw">
+            <div class="finds">
+              <div class="find"><b>42<small>%</small></b><div><h4><span class="kicker">§1</span>초안 단어의 42%를 삭제함</h4><p>평균 4,800단어 초안이 최종본에서 2,784단어로 감소함. 가장 많이 줄어든 단계는 2차 검토(-672단어)임.</p></div></div>
+              <div class="find key"><b>73<small>%</small></b><div><h4><span class="kicker">§1</span>수정 18,540건 중 13,534건이 삭제임</h4><p>편집자 12명 모두 삭제 비중이 60% 이상이며, 가장 낮은 편집자도 61%임.</p></div></div>
+              <div class="find"><b>38<small>%</small></b><div><h4><span class="kicker">§2</span>지운 문장의 38%는 반복 문단임</h4><p>완충어와 수식어가 24%로 2위임. 숫자가 든 문장은 지운 경우가 드문 편임<span class="fr">①</span>.</p></div></div>
+              <div class="find"><b>1.66<small>배</small></b><div><h4><span class="kicker">§3</span>편집본 완독률은 초안의 1.66배임</h4><p>완독률 41%에서 68%로, 독자 평가는 6.1점에서 7.8점으로 상승함(10점 척도).</p></div></div>
             </div>
-            <div class="pin-stat">
-              <div class="pin-stat-val">1.4<em>×</em></div>
-              <div class="pin-stat-label">경력 10년 이상 편집자가 추가보다 삭제에 쓴 시간</div>
-            </div>
-            <div class="pin-stat">
-              <div class="pin-stat-val">#<em>1</em></div>
-              <div class="pin-stat-label">독자 평가 점수를 가장 잘 설명한 변수: 여백 비율 (n=412)</div>
+            <div class="panel-deep concl">
+              <div>
+                <span class="kicker">결론</span>
+                <p class="h3" style="margin-top: 0.8cqh">삭제 기준을 규칙 4개와 4단계 점검으로 고정해, 편집 결과를 같은 지표로 다시 잴 수 있게 함.</p>
+              </div>
+              <div>
+                <span class="kicker" style="margin-bottom: 1cqh">수정 18,540건의 구성</span>
+                <div class="stack">
+                  <div style="width: 73%; background: #E8D85C">삭제 73%</div>
+                  <div class="sm" style="width: 16%; background: #6f7cc0">추가 16%</div>
+                  <div class="sm" style="width: 11%; background: #a3acd9">이동 11%</div>
+                </div>
+                <div class="stack-cap"><span style="width: 73%">13,534건</span><span style="width: 16%">2,966건</span><span style="width: 11%">2,040건</span></div>
+              </div>
+              <div class="ask">
+                <span class="kicker">제안</span>
+                <p>2027년&nbsp;1월부터 모든 보고서에 4단계 점검(90분)을 적용함. 지금 삭제와 추가에 쓰는 54분보다 보고서당 36분 늘어나는 안이며, 분기마다 삭제 기록을 다시 집계해 효과를 확인함<span class="fr">②</span>.</p>
+              </div>
             </div>
           </div>
         </div>
-        <div class="pin-annotation">
-          <span class="pin-note">세 지표가 같은 쪽을 가리킴.</span>
-          <span class="pin-note">표본은 412건임.</span>
+        <div class="slide-foot">
+          <span class="fn"><i>① 숫자가 든 문장의 삭제 비율은 4.2%(전체 문장 평균 31%)</i><i>② 54분은 그림 05의 경력별 삭제와 추가 시간을 보고서 수로 가중 평균한 값</i><i>출처: 고요편집실 편집 기록 시스템, 2026.11 집계</i></span>
+          <span class="nmark">표본 <b>n=412</b> · 2026.1~11</span>
         </div>
       </section>
 
-      <!-- ═══ SLIDE 05 · LIST (four numbered principles) ═════════════════ -->
-      <section class="slide light slide--list has-hd" data-slide="5" data-hd-nosub style="position: relative">
-        <header class="slide-chrome">
-          <span class="label">[방법론]</span>
-        </header>
+      <!-- 3 · 장 구분 1. 큰 장 기호, 제목과 리드, 이 장의 그림 목록(핵심 수치), 오른쪽 목차와 현재 장 -->
+      <section class="slide dark slide--sec" data-slide="3" data-hd-skip>
+        <div class="sec-top">
+          <span class="label"><span class="teal" style="font-weight: 800; margin-right: 0.6em">§1</span>문제</span>
+          <span class="label muted">덜어내는 편집 · 에세이 01</span>
+        </div>
+        <div class="sec-main">
+          <div class="sec-no"><span>§</span>1</div>
+          <h1 class="h1">초안이 길어지는 이유를<br /><em>편집 기록</em>으로 확인함</h1>
+          <p class="lead">보고서 412건의 초안과 최종본을 단계별로 비교함. 줄어든 분량과 수정의 종류부터 집계함.</p>
+          <div class="figs">
+              <div><b>그림 01</b><span>편집 단계별 평균 단어 수</span><em>4,800에서 2,784</em></div>
+              <div><b>그림 02</b><span>수정 유형별 건수와 편집자별 삭제 비중</span><em>삭제 73%</em></div>
+          </div>
+        </div>
+        <div class="toc">
+            <div class="toc-item on"><div class="toc-h"><b>§1</b>문제</div><p>초안은 얼마나 길고, 편집에서 무엇이 줄어드는가</p></div>
+            <div class="toc-item"><div class="toc-h"><b>§2</b>관찰</div><p>무엇을 지웠고, 누가 얼마나 시간을 들였으며, 독자는 어떻게 읽었는가</p></div>
+            <div class="toc-item"><div class="toc-h"><b>§3</b>원칙</div><p>덜어내는 기준을 규칙 4개와 4단계 점검으로 고정함</p></div>
+        </div>
+        <div class="sec-foot" style="margin-top: 3cqh">
+          <span class="fn">그림 번호는 본문 전체에서 연속 번호를 사용함. 숫자는 모두 2026년&nbsp;11월&nbsp;30일 집계 기준</span>
+          <span class="nmark">표본 <b>n=412</b> · 2026.1~11</span>
+        </div>
+      </section>
+
+      <!-- 4 · 그림 01. 가로 막대와 감소분 점선 상자, 오른쪽 곁 수치 3개 -->
+      <section class="slide dark has-hd" data-slide="4">
+        <div class="slide-chrome">
+          <span class="rh-l"><b>§1</b>문제 · 분량</span>
+          <span class="rh-prog"><i class="on">§1 문제</i><i>§2 관찰</i><i>§3 원칙</i></span>
+          <span class="rh-r">그림 <b>01</b> · 덜어내는 편집 · 에세이 01</span>
+        </div>
         <header class="hd">
-          <h2 class="h2" data-hd="title">무엇을 지울지는 <em>규칙</em> 4개로 정함.</h2>
+          <h2 class="h2" data-hd="title">편집 단계에서 초안 단어의 <em>42%</em>를 삭제함</h2>
+          <p class="hd-sub" data-hd="sub">편집 단계별 평균 단어 수와 앞 단계 대비 감소분(단어, 보고서 412건 평균)</p>
         </header>
         <div class="slide-body" data-hd="body">
-          <div class="list-header">
-            <span class="kicker">[편집 규칙]</span>
-          </div>
-          <div class="list-items">
-            <ul class="bullet-list">
-              <li>스프레드마다 강조색은 하나만 씀. 둘째 색은 지움.</li>
-              <li>본문은 그리드에 맞춤. 큰 제목만 그리드를 벗어남.</li>
-              <li>여백은 남는 자리가 아니라 처음부터 정해 둠.</li>
-              <li>더 뺄 수 없을 때까지 줄이고, 그 한 단계 전에 멈춤.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="pin-annotation">
-          <span class="pin-note">네 가지 규칙임.</span>
-          <span class="pin-note">예외 없음.</span>
-        </div>
-      </section>
-
-      <!-- ═══ SLIDE 06 · QUOTE (chromeless, the big quote) ═══════════════ -->
-      <section class="slide dark slide--quote" data-slide="6" data-hd-skip style="position: relative">
-        <div class="quote-mark">"</div>
-        <div class="quote-text">
-          한 장에는 주장 하나만 둠.<br />
-          나머지는 <em>부록</em>으로 보냄.
-        </div>
-        <div class="quote-attr">
-          <span class="label accent">The Quiet Studio 편집 원칙</span>
-          <span class="label" style="color: var(--c-fg-2)">2026년 개정판</span>
-        </div>
-        <div class="pin-annotation">
-          <span class="pin-note">원칙 1번임.</span>
-          <span class="pin-note">412건 모두에 적용함.</span>
-        </div>
-      </section>
-
-      <!-- ═══ SLIDE 07 · COMPARE (before / after on one canvas) ══════════ -->
-      <section class="slide light slide--compare has-hd" data-slide="7" style="position: relative">
-        <header class="slide-chrome">
-          <span class="label">[편집 전후]</span>
-        </header>
-        <header class="hd">
-          <h2 class="h2" data-hd="title">편집에서 주장 3개를 1개로 줄여 <em>초점</em>을 세움.</h2>
-          <p class="hd-sub" data-hd="sub">같은 에세이의 편집 전후 비교(주장, 강조색, 본문)</p>
-        </header>
-        <div class="slide-body" data-hd="body">
-          <div class="compare-panel left">
-            <span class="compare-label" style="color: var(--c-fg-2)">이전</span>
-            <h3 class="h3"><em>초점 없는</em> 초안</h3>
-            <p class="lead" style="color: var(--c-fg-2)">
-              제목 자리에 주장 3개가 함께 올라옴. 강조색은 2개. 본문 두 문단은 생각이 끝나기 전에 끊김.
-            </p>
-            <ul class="bullet-list" style="--sz-lead: var(--sz-body)">
-              <li>주장은 셋, 어느 것도 핵심이 아님</li>
-              <li>강조색 2개 때문에 시선이 흩어짐</li>
-              <li>다듬지 않은 본문을 독자가 스스로 해석해야 함</li>
-            </ul>
-          </div>
-          <div class="compare-panel right">
-            <span class="compare-label" style="color: var(--c-fg-2)">이후</span>
-            <h3 class="h3"><em>편집된</em> 결과물</h3>
-            <p class="lead" style="color: var(--c-fg-2)">
-              제목에는 주장 1개만 남김. 강조색은 1개만 씀. 생각이 끝나는 자리에서 문단을 끝냄.
-            </p>
-            <ul class="bullet-list" style="--sz-lead: var(--sz-body)">
-              <li>주장은 하나, 끝까지 밀어붙임</li>
-              <li>강조색은 하나, 단 한 번만 씀</li>
-              <li>본문을 뼈대까지 다듬음</li>
-            </ul>
-          </div>
-        </div>
-        <div class="pin-annotation">
-          <span class="pin-note">편집 전과 후를 나란히 둠.</span>
-          <span class="pin-note">같은 에세이임.</span>
-        </div>
-      </section>
-
-      <!-- ═══ SLIDE 08 · CHART (how drafts shrink) ═══════════════════════ -->
-      <section class="slide light slide--chart has-hd" data-slide="8" style="position: relative">
-        <header class="slide-chrome">
-          <span class="label">[패턴]</span>
-        </header>
-        <header class="hd">
-          <h2 class="h2" data-hd="title">최종본 단어 수는 초안의 <em>58%</em>로 줄어듦.</h2>
-          <p class="hd-sub" data-hd="sub">편집 단계별 단어 수(지수, 초안 = 100, 2026년 412건 평균)</p>
-        </header>
-        <div class="slide-body" data-hd="body">
-          <div class="chart-wrapper">
-            <div class="bar-track">
-              <div class="bar-col">
-                <span class="bar-val hi">100</span>
-                <div class="bar-fill" style="height: 100%"></div>
-              </div>
-              <div class="bar-col">
-                <span class="bar-val">92</span>
-                <div class="bar-fill" style="height: 92%"></div>
-              </div>
-              <div class="bar-col">
-                <span class="bar-val">78</span>
-                <div class="bar-fill" style="height: 78%"></div>
-              </div>
-              <div class="bar-col">
-                <span class="bar-val">65</span>
-                <div class="bar-fill" style="height: 65%"></div>
-              </div>
-              <div class="bar-col">
-                <span class="bar-val hi">58</span>
-                <div class="bar-fill accent" style="height: 58%"></div>
-              </div>
+          <!-- 가로 막대. 눈금: 막대 폭(px) = 단어 수 × 0.13 (5,000단어 = 650px), x 시작 150. 행 y = 34 + 순번 × 82, 막대 높이 44.
+               청록 점선 상자는 앞 단계에서 줄어든 분량(앞 단계 끝 ~ 이번 단계 끝). 지수 = 단어 수 ÷ 4,800 × 100.
+               감소분 384 + 672 + 624 + 336 = 2,016단어 = 초안의 42% -->
+          <div class="two" style="grid-template-columns: 53.75cqw 1fr">
+            <div class="chart">
+              <div class="legend"><span><i style="background: #6f7cc0"></i>단계별 평균 단어 수</span><span><i style="background: #E8D85C"></i>최종본</span><span><i style="border: 1.5px dashed #86c2ba; background: none"></i>앞 단계 대비 감소분</span></div>
+              <svg viewBox="0 0 860 470" style="width: 53.75cqw; height: 29.375cqw" role="img" aria-label="편집 단계별 평균 단어 수"><line x1="150.0" x2="150.0" y1="18" y2="440" stroke="#5a6698" stroke-width="1"/><text x="150.0" y="462" text-anchor="middle" font-size="15" fill="#cfc58a">0</text><line x1="280.0" x2="280.0" y1="18" y2="440" stroke="#5a6698" stroke-width="1"/><text x="280.0" y="462" text-anchor="middle" font-size="15" fill="#cfc58a">1,000</text><line x1="410.0" x2="410.0" y1="18" y2="440" stroke="#5a6698" stroke-width="1"/><text x="410.0" y="462" text-anchor="middle" font-size="15" fill="#cfc58a">2,000</text><line x1="540.0" x2="540.0" y1="18" y2="440" stroke="#5a6698" stroke-width="1"/><text x="540.0" y="462" text-anchor="middle" font-size="15" fill="#cfc58a">3,000</text><line x1="670.0" x2="670.0" y1="18" y2="440" stroke="#5a6698" stroke-width="1"/><text x="670.0" y="462" text-anchor="middle" font-size="15" fill="#cfc58a">4,000</text><line x1="800.0" x2="800.0" y1="18" y2="440" stroke="#5a6698" stroke-width="1"/><text x="800.0" y="462" text-anchor="middle" font-size="15" fill="#cfc58a">5,000</text><text x="136" y="62" text-anchor="end" font-size="17" font-weight="800" fill="#E8D85C">초안</text><rect x="150" y="34" width="624.0" height="44" fill="#6f7cc0"/><text x="786.0" y="62" font-size="17" font-weight="800" fill="#E8D85C">4,800<tspan font-size="15" font-weight="600" fill="#cfc58a">  지수 100</tspan></text><text x="136" y="144" text-anchor="end" font-size="17" font-weight="600" fill="#E8D85C">1차 검토</text><rect x="150" y="116" width="574.1" height="44" fill="#6f7cc0"/><rect x="724.1" y="117" width="49.9" height="42" fill="none" stroke="#86c2ba" stroke-width="1.5" stroke-dasharray="4 3"/><text x="749.0" y="108" text-anchor="middle" font-size="15" font-weight="800" fill="#86c2ba">-384</text><text x="786.0" y="144" font-size="17" font-weight="800" fill="#E8D85C">4,416<tspan font-size="15" font-weight="600" fill="#cfc58a">  지수 92</tspan></text><text x="136" y="226" text-anchor="end" font-size="17" font-weight="600" fill="#E8D85C">2차 검토</text><rect x="150" y="198" width="486.7" height="44" fill="#6f7cc0"/><rect x="636.7" y="199" width="87.4" height="42" fill="none" stroke="#86c2ba" stroke-width="1.5" stroke-dasharray="4 3"/><text x="680.4" y="190" text-anchor="middle" font-size="15" font-weight="800" fill="#86c2ba">-672</text><text x="736.1" y="226" font-size="17" font-weight="800" fill="#E8D85C">3,744<tspan font-size="15" font-weight="600" fill="#cfc58a">  지수 78</tspan></text><text x="136" y="308" text-anchor="end" font-size="17" font-weight="600" fill="#E8D85C">동료 검토</text><rect x="150" y="280" width="405.6" height="44" fill="#6f7cc0"/><rect x="555.6" y="281" width="81.1" height="42" fill="none" stroke="#86c2ba" stroke-width="1.5" stroke-dasharray="4 3"/><text x="596.2" y="272" text-anchor="middle" font-size="15" font-weight="800" fill="#86c2ba">-624</text><text x="648.7" y="308" font-size="17" font-weight="800" fill="#E8D85C">3,120<tspan font-size="15" font-weight="600" fill="#cfc58a">  지수 65</tspan></text><text x="136" y="390" text-anchor="end" font-size="17" font-weight="800" fill="#E8D85C">최종본</text><rect x="150" y="362" width="361.9" height="44" fill="#E8D85C"/><rect x="511.9" y="363" width="43.7" height="42" fill="none" stroke="#86c2ba" stroke-width="1.5" stroke-dasharray="4 3"/><text x="533.8" y="354" text-anchor="middle" font-size="15" font-weight="800" fill="#86c2ba">-336</text><text x="567.6" y="390" font-size="17" font-weight="800" fill="#E8D85C">2,784<tspan font-size="15" font-weight="600" fill="#cfc58a">  지수 58</tspan></text></svg>
             </div>
-            <div class="bar-x-row">
-              <span class="bar-x-label">초안</span>
-              <span class="bar-x-label">1차 검토</span>
-              <span class="bar-x-label">2차 검토</span>
-              <span class="bar-x-label">동료 검토</span>
-              <span class="bar-x-label">최종</span>
+            <div class="side">
+              <div class="side-item"><span class="kicker">줄어든 분량 · 초안 대비</span><div class="side-val"><em>-2,016</em><small>단어</small></div><p class="side-txt">초안 4,800단어의 42%. 보고서 한 건에서 A4 약 4쪽 분량임<span class="fr">①</span></p></div>
+              <div class="side-item"><span class="kicker">가장 많이 줄인 단계</span><div class="side-val"><span class="muted" style="font-size: 0.6em">2차 검토</span> <em>-672</em><small>단어</small></div><p class="side-txt">전체 감소분의 33%. 반복 문단을 묶어 지우는 단계임</p></div>
+              <div class="side-item"><span class="kicker">동료 검토 이후</span><div class="side-val"><em>-336</em><small>단어</small></div><p class="side-txt">감소분의 17%. 마지막 단계에서도 덜어낼 것이 남은 상태임</p></div>
             </div>
           </div>
         </div>
-        <div class="pin-annotation">
-          <span class="pin-note">2차 검토에서 가장 많이 줄어듦.</span>
-          <span class="pin-note">표본은 412건임.</span>
+        <div class="slide-foot">
+          <span class="fn"><i>① A4 한 쪽을 500단어로 환산</i><i>출처: 고요편집실 편집 기록 시스템, 단계별 저장본 단어 수, 2026.11</i></span>
+          <span class="nmark">표본 <b>n=412</b> · 2026.1~11</span>
         </div>
       </section>
 
-      <!-- ═══ SLIDE 09 · END (closing thought) ═══════════════════════════ -->
-      <section class="slide light slide--end" data-slide="9" data-hd-skip style="position: relative">
-        <div class="end-body">
-          <span class="kicker">[마무리 노트]</span>
-          <h1 class="h1">
-            <em>편집</em>한 티가 사라질 때까지<br />편집함.
-          </h1>
-          <p class="lead" style="color: var(--c-fg-2); max-width: 56ch">
-            의견과 반론은 2027년 1월 31일까지 <span style="color: var(--c-emphasis)">notes@quietstudio.example</span>로 받음.
-          </p>
+      <!-- 5 · 그림 02. 와플 100칸과 유형 표, 편집자별 점 띠 -->
+      <section class="slide dark has-hd" data-slide="5">
+        <div class="slide-chrome">
+          <span class="rh-l"><b>§1</b>문제 · 수정 유형</span>
+          <span class="rh-prog"><i class="on">§1 문제</i><i>§2 관찰</i><i>§3 원칙</i></span>
+          <span class="rh-r">그림 <b>02</b> · 덜어내는 편집 · 에세이 01</span>
         </div>
-        <div class="pin-annotation">
-          <span class="pin-note">The Quiet Studio.</span>
-          <span class="pin-note">에세이 02는 2027년 3월에 냄.</span>
+        <header class="hd">
+          <h2 class="h2" data-hd="title">편집자 12명 모두의 삭제 비중이 <em>60%</em> 이상임</h2>
+          <p class="hd-sub" data-hd="sub">수정 유형별 건수와 비중, 편집자별 삭제 비중(건, %, 2026년&nbsp;1~11월)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
+          <!-- 와플 10×10: 한 칸 = 수정 1%(185.4건). 황색 73칸 삭제, 남색 16칸 추가, 라벤더 11칸 이동. 강조색은 황색 하나(삭제와 가중 평균선).
+               점 띠 눈금: x = 30 + (삭제 비중 - 50) × 15.6 (50% = 30, 100% = 810). 편집자 12명의 점은 위아래로 엇갈려 겹침을 피함 -->
+          <div class="two" style="grid-template-columns: 28.75cqw 1fr">
+            <div>
+              <div class="legend"><span><i style="background: #E8D85C"></i>삭제</span><span><i style="background: #6f7cc0"></i>추가</span><span><i style="background: #a3acd9"></i>이동</span></div>
+              <div class="waf"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div style="display: flex; flex-direction: column; min-height: 0">
+              <table class="tbl">
+                <thead><tr><th>수정 유형</th><th class="r">건수</th><th class="r">비중</th><th class="r">보고서당</th><th>판단 기준</th></tr></thead>
+                <tbody>
+                  <tr class="hi"><td style="font-weight: 800">삭제</td><td class="r" style="font-weight: 800">13,534</td><td class="r" style="font-weight: 800">73.0%</td><td class="r">32.8건</td><td class="m">문장이나 문단을 삭제함</td></tr>
+                  <tr><td>추가</td><td class="r">2,966</td><td class="r">16.0%</td><td class="r">7.2건</td><td class="m">근거, 숫자, 연결 문장을 더함</td></tr>
+                  <tr><td>이동</td><td class="r">2,040</td><td class="r">11.0%</td><td class="r">5.0건</td><td class="m">순서를 바꾸거나 부록으로 이동함</td></tr>
+                  <tr class="tot"><td>합계</td><td class="r">18,540</td><td class="r">100%</td><td class="r">45.0건</td><td></td></tr>
+                </tbody>
+              </table>
+              <div class="strip-cap"><span class="kicker">편집자 12명의 삭제 비중</span><span class="label muted">점 하나 = 편집자 1명, 황색 세로선 = 가중 평균</span></div>
+              <div class="chart"><svg viewBox="0 0 852 118" style="width: 53.25cqw; height: 7.375cqw" role="img" aria-label="편집자별 삭제 비중"><line x1="30" x2="810.0" y1="52" y2="52" stroke="#5a6698" stroke-width="2"/><line x1="30.0" x2="30.0" y1="44" y2="60" stroke="#5a6698" stroke-width="1"/><text x="30.0" y="84" text-anchor="middle" font-size="15" fill="#cfc58a">50%</text><line x1="186.0" x2="186.0" y1="44" y2="60" stroke="#5a6698" stroke-width="1"/><text x="186.0" y="84" text-anchor="middle" font-size="15" fill="#cfc58a">60%</text><line x1="342.0" x2="342.0" y1="44" y2="60" stroke="#5a6698" stroke-width="1"/><text x="342.0" y="84" text-anchor="middle" font-size="15" fill="#cfc58a">70%</text><line x1="498.0" x2="498.0" y1="44" y2="60" stroke="#5a6698" stroke-width="1"/><text x="498.0" y="84" text-anchor="middle" font-size="15" fill="#cfc58a">80%</text><line x1="654.0" x2="654.0" y1="44" y2="60" stroke="#5a6698" stroke-width="1"/><text x="654.0" y="84" text-anchor="middle" font-size="15" fill="#cfc58a">90%</text><line x1="810.0" x2="810.0" y1="44" y2="60" stroke="#5a6698" stroke-width="1"/><text x="810.0" y="84" text-anchor="middle" font-size="15" fill="#cfc58a">100%</text><line x1="186.0" x2="186.0" y1="22" y2="66" stroke="#cfc58a" stroke-width="1.5" stroke-dasharray="4 3"/><text x="180.0" y="18" text-anchor="end" font-size="15" font-weight="700" fill="#cfc58a">기준 60%</text><circle cx="201.6" cy="43" r="8" fill="#a3acd9" stroke="#2a3870" stroke-width="2"/><circle cx="248.4" cy="61" r="8" fill="#a3acd9" stroke="#2a3870" stroke-width="2"/><circle cx="279.6" cy="43" r="8" fill="#a3acd9" stroke="#2a3870" stroke-width="2"/><circle cx="310.8" cy="61" r="8" fill="#a3acd9" stroke="#2a3870" stroke-width="2"/><circle cx="342.0" cy="43" r="8" fill="#a3acd9" stroke="#2a3870" stroke-width="2"/><circle cx="373.2" cy="61" r="8" fill="#a3acd9" stroke="#2a3870" stroke-width="2"/><circle cx="404.4" cy="43" r="8" fill="#a3acd9" stroke="#2a3870" stroke-width="2"/><circle cx="420.0" cy="61" r="8" fill="#a3acd9" stroke="#2a3870" stroke-width="2"/><circle cx="451.2" cy="43" r="8" fill="#a3acd9" stroke="#2a3870" stroke-width="2"/><circle cx="482.4" cy="61" r="8" fill="#a3acd9" stroke="#2a3870" stroke-width="2"/><circle cx="513.5999999999999" cy="43" r="8" fill="#a3acd9" stroke="#2a3870" stroke-width="2"/><circle cx="560.4" cy="61" r="8" fill="#a3acd9" stroke="#2a3870" stroke-width="2"/><line x1="388.8" x2="388.8" y1="28" y2="76" stroke="#E8D85C" stroke-width="2"/><text x="388.8" y="18" text-anchor="middle" font-size="15" font-weight="800" fill="#E8D85C">가중 평균 73.0%</text><text x="201.6" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#cfc58a">최저 61%</text><text x="560.4" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#cfc58a">최고 84%</text></svg></div>
+              <div class="metrics" style="margin-top: auto; grid-template-columns: repeat(3, 1fr)">
+                <div class="key"><span>편집자별 중앙값</span><b>73<small>%</small></b></div>
+                <div><span>70%를 넘는 편집자</span><b>7<small>명</small></b></div>
+                <div><span>최저와 최고의 차이</span><b>23<small>%p</small></b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span class="fn"><i>건수는 편집 기록 시스템의 수정 단위(한 번 저장한 변경 묶음) 기준. 보고서당 = 건수 ÷ 412</i><i>출처: 고요편집실 편집 기록 시스템, 2026.11 집계</i></span>
+          <span class="nmark">표본 <b>n=412</b> · 2026.1~11</span>
+        </div>
+      </section>
+
+      <!-- 6 · 장 구분 2. 큰 장 기호, 제목과 리드, 이 장의 그림 목록(핵심 수치), 오른쪽 목차와 현재 장 -->
+      <section class="slide dark slide--sec" data-slide="6" data-hd-skip>
+        <div class="sec-top">
+          <span class="label"><span class="teal" style="font-weight: 800; margin-right: 0.6em">§2</span>관찰</span>
+          <span class="label muted">덜어내는 편집 · 에세이 01</span>
+        </div>
+        <div class="sec-main">
+          <div class="sec-no"><span>§</span>2</div>
+          <h1 class="h1">지운 문장의 첫째 유형은<br /><em>되풀이</em>였음을 확인함</h1>
+          <p class="lead">삭제 13,534건을 유형별로 나누고, 실제 문단 하나를 교정 기호로 제시함. 편집자 경력과 월별 추세, 독자 평가도 함께 분석함.</p>
+          <div class="figs">
+              <div><b>그림 03</b><span>삭제 유형별 건수와 대표 사례</span><em>반복 38%</em></div>
+              <div><b>그림 04</b><span>교정 견본 한 문단</span><em>3문장에서 2문장</em></div>
+              <div><b>그림 05</b><span>경력별 삭제와 추가 시간</span><em>1.4배</em></div>
+              <div><b>그림 06</b><span>월별 단어 삭제 비율</span><em>34%에서 48%</em></div>
+              <div><b>그림 07</b><span>여백 비율과 독자 평가</span><em>8.2점</em></div>
+          </div>
+        </div>
+        <div class="toc">
+            <div class="toc-item"><div class="toc-h"><b>§1</b>문제</div><p>초안은 얼마나 길고, 편집에서 무엇이 줄어드는가</p></div>
+            <div class="toc-item on"><div class="toc-h"><b>§2</b>관찰</div><p>무엇을 지웠고, 누가 얼마나 시간을 들였으며, 독자는 어떻게 읽었는가</p></div>
+            <div class="toc-item"><div class="toc-h"><b>§3</b>원칙</div><p>덜어내는 기준을 규칙 4개와 4단계 점검으로 고정함</p></div>
+        </div>
+        <div class="sec-foot" style="margin-top: 3cqh">
+          <span class="fn">그림 번호는 본문 전체에서 연속 번호를 사용함. 숫자는 모두 2026년&nbsp;11월&nbsp;30일 집계 기준</span>
+          <span class="nmark">표본 <b>n=412</b> · 2026.1~11</span>
+        </div>
+      </section>
+
+      <!-- 7 · 그림 03. 삭제 유형 표(표 안 막대, 사례, 판단 기준)와 아래 지표 3칸 -->
+      <section class="slide dark has-hd" data-slide="7">
+        <div class="slide-chrome">
+          <span class="rh-l"><b>§2</b>관찰 · 삭제 유형</span>
+          <span class="rh-prog"><i>§1 문제</i><i class="on">§2 관찰</i><i>§3 원칙</i></span>
+          <span class="rh-r">그림 <b>03</b> · 덜어내는 편집 · 에세이 01</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title">삭제 13,534건 중 <em>38%</em>가 반복 문단임</h2>
+          <p class="hd-sub" data-hd="sub">삭제 유형별 건수와 비중, 대표 사례와 판단 기준(건, %, 2026년&nbsp;1~11월)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
+          <!-- 표 안 막대 폭(cqw) = 비중(%) × 0.36 (38% = 13.68cqw). 비중 = 유형 건수 ÷ 13,534.
+               5,143 + 3,248 + 1,895 + 1,759 + 1,489 = 13,534 -->
+          <div class="stackv">
+          <table class="tbl tbl-lg">
+            <thead><tr><th style="width: 13cqw">삭제 유형</th><th class="r" style="width: 7cqw">건수</th><th style="width: 19cqw">비중</th><th>대표 사례</th><th style="width: 22cqw">판단 기준</th></tr></thead>
+            <tbody>
+              <tr class="hi"><td style="font-weight: 800">반복 문단</td><td class="r">5,143</td><td><div class="inbar"><i class="hi" style="width: 13.68cqw"></i><b>38%</b></div></td><td class="m">앞 장의 주장을 다른 말로 되풀이한 문단</td><td>같은 주장이 두 번 나오면 뒤쪽을 삭제함</td></tr><tr><td style="font-weight: 600">완충어와 수식어</td><td class="r">3,248</td><td><div class="inbar"><i class="" style="width: 8.64cqw"></i><b>24%</b></div></td><td class="m">다양한 관점에서, 매우 중요한, 종합적으로</td><td>빼도 뜻이 같으면 삭제함</td></tr><tr><td style="font-weight: 600">중복 도표</td><td class="r">1,895</td><td><div class="inbar"><i class="" style="width: 5.04cqw"></i><b>14%</b></div></td><td class="m">본문 숫자를 그대로 다시 그린 표와 그래프</td><td>본문과 도표 중 하나만 유지함</td></tr><tr><td style="font-weight: 600">배경 설명</td><td class="r">1,759</td><td><div class="inbar"><i class="" style="width: 4.68cqw"></i><b>13%</b></div></td><td class="m">독자가 이미 아는 회사 연혁과 용어 풀이</td><td>첫 독자가 묻지 않을 내용은 삭제하고, 필요한 것만 부록으로 이동함(이동으로 집계)</td></tr><tr><td style="font-weight: 600">기타</td><td class="r">1,489</td><td><div class="inbar"><i class="" style="width: 3.96cqw"></i><b>11%</b></div></td><td class="m">오탈자 수정 중 문장 삭제, 중복 인사말</td><td>개별 판단</td></tr>
+              <tr class="tot"><td>합계</td><td class="r">13,534</td><td>100%</td><td class="m" style="font-weight: 600">보고서당 32.8건, 수정 18,540건의 73.0%</td><td></td></tr>
+            </tbody>
+          </table>
+          <!-- 아래 지표 3칸(.metrics.m3). 62% = (5,143 + 3,248) ÷ 13,534 = 62.0%. 4.2%와 31%는 문장 단위 삭제 비율. 4.6개 = 부록 이동 문단 1,890개 ÷ 412 -->
+          <div class="metrics m3">
+            <div class="key"><span>상위 2개 유형 · 반복 문단과 완충어</span><b>62<small>%</small></b><p>두 유형이 삭제의 5분의 3을 넘는 수준임</p></div>
+            <div><span>숫자가 든 문장의 삭제 비율</span><b>4.2<small>%</small></b><p>전체 문장 평균 31%보다 크게 낮은 수준임</p></div>
+            <div><span>보고서당 부록으로 옮긴 문단</span><b>4.6<small>개</small></b><p>배경 설명에서 지우지 않고 옮긴 문단임<span class="fr">①</span></p></div>
+          </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span class="fn"><i>① 부록으로 옮긴 문단은 이동 2,040건 안에 들어 있고 삭제 건수에서 제외함. 보고서 412건 합계 1,890개</i><i>출처: 고요편집실 편집 기록 시스템, 삭제 사유 태그 집계, 2026.11</i></span>
+          <span class="nmark">표본 <b>n=412</b> · 2026.1~11</span>
+        </div>
+      </section>
+
+      <!-- 8 · 그림 04. 교정 견본 두 장(초안 취소선과 사유 번호, 편집본)과 아래 지표 띠 -->
+      <section class="slide dark has-hd" data-slide="8">
+        <div class="slide-chrome">
+          <span class="rh-l"><b>§2</b>관찰 · 교정 견본</span>
+          <span class="rh-prog"><i>§1 문제</i><i class="on">§2 관찰</i><i>§3 원칙</i></span>
+          <span class="rh-r">그림 <b>04</b> · 덜어내는 편집 · 에세이 01</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title">숫자 3개를 지키며 문단을 <em>절반 이하</em>로 압축함</h2>
+          <p class="hd-sub" data-hd="sub">실제 보고서 한 문단의 편집 전후와 삭제 사유(교정 기호, 글자 수)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
+          <!-- 교정 견본. 글자 수는 공백을 뺀 수(초안 125자, 편집본 44자, 감소 65%). 청록 취소선 = 삭제, 위첨자 = 삭제 사유 번호, 황색 밑줄 = 지킨 숫자.
+               취소선 5곳: ① 2곳, ② 2곳, ③ 1곳. 편집 순서 4단계 × 1분 = 걸린 시간 4분 -->
+          <div class="spec-wrap">
+          <div class="spec">
+            <div class="sheet">
+              <div class="sheet-h"><span class="kicker">초안 · 3문장</span><span class="label muted">공백 제외 125자</span></div>
+              <p class="sheet-txt"><s>본 보고서에서는 상반기 고객 이탈 현황을 다양한 관점에서 종합적으로 살펴보고자 함.</s><sup>①</sup> <s>앞서 언급한 바와 같이</s><sup>②</sup> 이탈률은 상반기 동안 <s>지속적으로</s><sup>③</sup> <s>상승하는 추세를 보였으며, 이는 매우 중요한 시사점을 가진다고 할 수 있음</s><sup>①</sup>. <s>특히</s><sup>②</sup> 2분기 이탈률은 <mark>4.8%</mark>로 1분기 <mark>3.9%</mark>보다 <mark>0.9%p</mark> 높은 수치임.</p>
+              <div class="marks">
+                <div><b>① 반복</b>앞 문장과 같은 뜻의 도입과 결론</div>
+                <div><b>② 연결어</b>앞서 언급한 바와 같이, 특히</div>
+                <div><b>③ 수식어</b>지속적으로, 매우, 종합적으로</div>
+              </div>
+            </div>
+            <div class="sheet after">
+              <div class="sheet-h"><span class="kicker">편집본 · 2문장</span><span class="label muted">공백 제외 44자</span></div>
+              <p class="sheet-txt" style="font-size: 1.75cqw; line-height: 1.65">2분기 고객 이탈률은 <mark>4.8%</mark>로 1분기 <mark>3.9%</mark>보다 <mark>0.9%p</mark> 높은 수치임. 상반기 내내 오름세임.</p>
+              <p class="side-txt">주어(고객 이탈률)를 문장 맨 앞으로 옮기고, 취소선으로 지운 &lsquo;상승하는 추세&rsquo;는 짧은 둘째 문장으로 복원함. 평가는 숫자로 대신함.</p>
+              <ol class="order">
+                <li><b>1분</b>지킬 숫자 3개에 밑줄을 긋고 주어를 찾음</li>
+                <li><b>1분</b>반복과 연결어, 수식어에 사유 번호를 달아 지움</li>
+                <li><b>1분</b>주어를 문장 맨 앞으로 옮기고 숫자를 대조함</li>
+                <li><b>1분</b>뜻이 흐려진 오름세를 짧은 문장으로 복원함</li>
+              </ol>
+              <div class="marks">
+                <div><b>남긴 숫자</b>3개 중 3개</div>
+                <div><b>되살린 내용</b>상반기 오름세 1건</div>
+                <div><b>걸린 시간</b>4분</div>
+              </div>
+            </div>
+          </div>
+          <div class="metrics">
+            <div><span>글자 수(공백 제외)</span><b>125<small>에서</small>44</b></div>
+            <div class="key"><span>감소율</span><b>65%</b></div>
+            <div><span>문장 수</span><b>3<small>에서</small>2</b></div>
+            <div><span>취소선 삭제</span><b>5<small>곳</small></b></div>
+          </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span class="fn"><i>보고서 본문을 그대로 옮기되 회사명은 삭제함</i><i>출처: 고요편집실 2026년&nbsp;7월 편집본 R-0284, 2차 검토 단계</i></span>
+          <span class="nmark">표본 <b>n=412</b> · 2026.1~11</span>
+        </div>
+      </section>
+
+      <!-- 9 · 그림 05. 덤벨(경력별 삭제와 추가 시간)과 경력별 표(작업 시간 열), 읽는 법 상자 -->
+      <section class="slide dark has-hd" data-slide="9">
+        <div class="slide-chrome">
+          <span class="rh-l"><b>§2</b>관찰 · 편집자 경력</span>
+          <span class="rh-prog"><i>§1 문제</i><i class="on">§2 관찰</i><i>§3 원칙</i></span>
+          <span class="rh-r">그림 <b>05</b> · 덜어내는 편집 · 에세이 01</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title">숙련 편집자의 삭제 시간은 추가 시간의 <em>1.4배</em>임</h2>
+          <p class="hd-sub" data-hd="sub">경력별 보고서 한 건당 삭제와 추가에 쓴 시간(분, 편집자 12명, 보고서 412건)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
+          <!-- 덤벨. 눈금: x = 170 + 분 × 14 (0분 = 170, 40분 = 730). 행 y = 80 + 순번 × 120. 오른쪽 끝 숫자 = 삭제 시간 ÷ 추가 시간.
+               독자 평가 가중 평균: (128 × 7.3 + 176 × 7.8 + 108 × 8.4) ÷ 412 = 7.8.
+               작업 시간 = 삭제 + 추가(51, 52, 60분). 전체 = (128 × 51 + 176 × 52 + 108 × 60) ÷ 412 = 53.8분.
+               전체 삭제 ÷ 추가 = 26.8분 ÷ 27.0분 = 1.0배 -->
+          <div class="two" style="grid-template-columns: 52.5cqw 1fr">
+            <div class="chart">
+              <div class="legend"><span><i style="background: #E8D85C; border-radius: 50%"></i>삭제에 쓴 시간</span><span><i style="background: #a3acd9; border-radius: 50%"></i>추가에 쓴 시간</span><span style="color: var(--c-fg-2)">오른쪽 끝: 삭제 ÷ 추가</span></div>
+              <svg viewBox="0 0 840 440" style="width: 52.5cqw; height: 27.5cqw" role="img" aria-label="경력별 보고서당 삭제와 추가 시간"><line x1="170" x2="170" y1="20" y2="392" stroke="#5a6698" stroke-width="1"/><text x="170" y="420" text-anchor="middle" font-size="15" fill="#cfc58a">0분</text><line x1="310" x2="310" y1="20" y2="392" stroke="#5a6698" stroke-width="1"/><text x="310" y="420" text-anchor="middle" font-size="15" fill="#cfc58a">10분</text><line x1="450" x2="450" y1="20" y2="392" stroke="#5a6698" stroke-width="1"/><text x="450" y="420" text-anchor="middle" font-size="15" fill="#cfc58a">20분</text><line x1="590" x2="590" y1="20" y2="392" stroke="#5a6698" stroke-width="1"/><text x="590" y="420" text-anchor="middle" font-size="15" fill="#cfc58a">30분</text><line x1="730" x2="730" y1="20" y2="392" stroke="#5a6698" stroke-width="1"/><text x="730" y="420" text-anchor="middle" font-size="15" fill="#cfc58a">40분</text><text x="0" y="76" font-size="18" font-weight="800" fill="#E8D85C">3년 미만</text><text x="0" y="100" font-size="15" fill="#cfc58a">편집자 4명</text><line x1="464" x2="590" y1="80" y2="80" stroke="#cfc58a" stroke-width="3"/><circle cx="590" cy="80" r="11" fill="#a3acd9"/><circle cx="464" cy="80" r="11" fill="#E8D85C"/><text x="446" y="86" text-anchor="end" font-size="16" font-weight="800" fill="#E8D85C">삭제 21</text><text x="608" y="86" text-anchor="start" font-size="16" font-weight="700" fill="#a3acd9">추가 30</text><text x="836" y="86" text-anchor="end" font-size="20" font-weight="800" fill="#86c2ba">0.7배</text><text x="0" y="196" font-size="18" font-weight="800" fill="#E8D85C">3~10년</text><text x="0" y="220" font-size="15" fill="#cfc58a">편집자 5명</text><circle cx="534" cy="200" r="11" fill="#a3acd9"/><circle cx="534" cy="200" r="11" fill="#E8D85C"/><text x="534" y="178" text-anchor="middle" font-size="16" font-weight="800" fill="#E8D85C">삭제 26 · 추가 26</text><text x="836" y="206" text-anchor="end" font-size="20" font-weight="800" fill="#86c2ba">1.0배</text><text x="0" y="316" font-size="18" font-weight="800" fill="#E8D85C">10년 이상</text><text x="0" y="340" font-size="15" fill="#cfc58a">편집자 3명</text><line x1="520" x2="660" y1="320" y2="320" stroke="#cfc58a" stroke-width="3"/><circle cx="520" cy="320" r="11" fill="#a3acd9"/><circle cx="660" cy="320" r="11" fill="#E8D85C"/><text x="678" y="326" text-anchor="start" font-size="16" font-weight="800" fill="#E8D85C">삭제 35</text><text x="502" y="326" text-anchor="end" font-size="16" font-weight="700" fill="#a3acd9">추가 25</text><text x="836" y="326" text-anchor="end" font-size="20" font-weight="800" fill="#E8D85C">1.4배</text></svg>
+            </div>
+            <div style="display: flex; flex-direction: column; justify-content: space-between; min-height: 0">
+              <table class="tbl tbl-lg">
+                <thead><tr><th>경력</th><th class="r">보고서</th><th class="r">작업 시간</th><th class="r">삭제 ÷ 추가</th><th class="r">독자 평가</th></tr></thead>
+                <tbody>
+                  <tr><td>3년 미만</td><td class="r">128건</td><td class="r">51분</td><td class="r">0.7배</td><td class="r">7.3점</td></tr>
+                  <tr><td>3~10년</td><td class="r">176건</td><td class="r">52분</td><td class="r">1.0배</td><td class="r">7.8점</td></tr>
+                  <tr class="hi"><td style="font-weight: 800">10년 이상</td><td class="r">108건</td><td class="r">60분</td><td class="r" style="font-weight: 800">1.4배</td><td class="r" style="font-weight: 800">8.4점</td></tr>
+                  <tr class="tot"><td>전체</td><td class="r">412건</td><td class="r">54분</td><td class="r">1.0배</td><td class="r">7.8점</td></tr>
+                </tbody>
+              </table>
+              <div class="panel" style="border-left: 3px solid var(--c-fg)">
+                <span class="kicker">읽는 법</span>
+                <p class="body" style="margin-top: 0.6cqh">경력이 길수록 추가 시간은 30분에서 25분으로 감소하고 삭제 시간은 21분에서 35분으로 증가함. 삭제에 시간을 더 쓴 집단의 독자 평가가 1.1점 높은 결과임<span class="fr">①</span>.</p>
+                <p class="body" style="margin-top: 0.8cqh">전체 작업 시간 54분은 그림 10의 90분 점검과 비교하는 출발점임<span class="fr">②</span>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span class="fn"><i>① 경력과 난이도가 겹칠 수 있어 인과로 보지 않는 수치임(난이도 상위 20% 제외 시 1.0점 차)</i><i>② 삭제와 추가 시간의 합, 전체는 가중 평균</i><i>출처: 작업 시간 로그, 독자 설문, 2026.11</i></span>
+          <span class="nmark">표본 <b>n=412</b> · 2026.1~11</span>
+        </div>
+      </section>
+
+      <!-- 10 · 그림 06. 월별 막대(보고서 수)와 선(삭제 비율), 규칙 도입 표시선, 오른쪽 수치 1개 -->
+      <section class="slide dark has-hd" data-slide="10">
+        <div class="slide-chrome">
+          <span class="rh-l"><b>§2</b>관찰 · 월별 추세</span>
+          <span class="rh-prog"><i>§1 문제</i><i class="on">§2 관찰</i><i>§3 원칙</i></span>
+          <span class="rh-r">그림 <b>06</b> · 덜어내는 편집 · 에세이 01</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title">단어 삭제 비율이 11개월간 <em>14%p</em> 상승함</h2>
+          <p class="hd-sub" data-hd="sub">월별 편집 보고서 수와 초안 대비 단어 삭제 비율(건, %, 2026년&nbsp;1~11월)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
+          <!-- 막대와 선. x = 70 + (월 - 1) × 84, 막대 폭 44. 막대 높이 = 보고서 수 × 6 (기준선 y 400). 선 y = 400 - 삭제 비율(%) × 7.
+               모든 달에서 삭제 비율 × 7 > 보고서 수 × 6 이므로 선은 막대 위에 놓임. 보고서 수 합계 412건,
+               보고서 수 가중 평균 삭제 비율 41.6% (초안 대비 42%와 같음).
+               도입 전 = (30 × 34 + 32 × 35 + 35 × 37) ÷ 97 = 35.41%, 도입 후 = Σ(4~11월 건수 × 비율) ÷ 315 = 43.55%, 차이 8.1%p -->
+          <div class="two" style="grid-template-columns: 61cqw 1fr">
+            <div class="chart">
+              <div class="legend"><span><i class="ln" style="background: #E8D85C"></i>초안 대비 단어 삭제 비율(%)</span><span><i style="background: #4a58a0"></i>보고서 수, 규칙 도입 전</span><span><i style="background: #6f7cc0"></i>보고서 수, 규칙 도입 후(막대 안 숫자, 건)</span></div>
+              <svg viewBox="0 0 976 450" style="width: 61cqw; height: 28.125cqw" role="img" aria-label="월별 보고서 수와 단어 삭제 비율"><line x1="40" x2="966" y1="400" y2="400" stroke="#cfc58a" stroke-width="1"/><line x1="280.0" x2="280.0" y1="40" y2="400" stroke="#86c2ba" stroke-width="1.5" stroke-dasharray="5 4"/><text x="288.0" y="36" font-size="15" font-weight="800" fill="#86c2ba">4월 규칙 4개 도입</text><rect x="48" y="220" width="44" height="180" fill="#4a58a0"/><text x="70" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">30</text><text x="70" y="424" text-anchor="middle" font-size="15" font-weight="800" fill="#E8D85C">1월</text><rect x="132" y="208" width="44" height="192" fill="#4a58a0"/><text x="154" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">32</text><text x="154" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#E8D85C">2월</text><rect x="216" y="190" width="44" height="210" fill="#4a58a0"/><text x="238" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">35</text><text x="238" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#E8D85C">3월</text><rect x="300" y="184" width="44" height="216" fill="#6f7cc0"/><text x="322" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">36</text><text x="322" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#E8D85C">4월</text><rect x="384" y="172" width="44" height="228" fill="#6f7cc0"/><text x="406" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">38</text><text x="406" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#E8D85C">5월</text><rect x="468" y="178" width="44" height="222" fill="#6f7cc0"/><text x="490" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">37</text><text x="490" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#E8D85C">6월</text><rect x="552" y="166" width="44" height="234" fill="#6f7cc0"/><text x="574" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">39</text><text x="574" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#E8D85C">7월</text><rect x="636" y="160" width="44" height="240" fill="#6f7cc0"/><text x="658" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">40</text><text x="658" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#E8D85C">8월</text><rect x="720" y="154" width="44" height="246" fill="#6f7cc0"/><text x="742" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">41</text><text x="742" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#E8D85C">9월</text><rect x="804" y="148" width="44" height="252" fill="#6f7cc0"/><text x="826" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">42</text><text x="826" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#E8D85C">10월</text><rect x="888" y="148" width="44" height="252" fill="#6f7cc0"/><text x="910" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">42</text><text x="910" y="424" text-anchor="middle" font-size="15" font-weight="800" fill="#E8D85C">11월</text><polyline points="70,162 154,155 238,141 322,134 406,120 490,113 574,99 658,92 742,78 826,71 910,64" fill="none" stroke="#E8D85C" stroke-width="3"/><circle cx="70" cy="162" r="7" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="70" y="148" text-anchor="middle" font-size="18" font-weight="800" fill="#E8D85C">34%</text><circle cx="154" cy="155" r="5" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="154" y="141" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">35%</text><circle cx="238" cy="141" r="5" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="238" y="127" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">37%</text><circle cx="322" cy="134" r="5" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="322" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">38%</text><circle cx="406" cy="120" r="5" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="406" y="106" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">40%</text><circle cx="490" cy="113" r="5" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="490" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">41%</text><circle cx="574" cy="99" r="5" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="574" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">43%</text><circle cx="658" cy="92" r="5" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="658" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">44%</text><circle cx="742" cy="78" r="5" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="742" y="64" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">46%</text><circle cx="826" cy="71" r="5" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="826" y="57" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">47%</text><circle cx="910" cy="64" r="7" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="910" y="50" text-anchor="middle" font-size="18" font-weight="800" fill="#E8D85C">48%</text></svg>
+            </div>
+            <div class="side side-one">
+              <div class="side-item key"><span class="kicker">규칙 도입 전후 · 가중 평균</span><div class="side-val">35.4%<small>에서</small>43.5%</div><p class="side-txt">차이 8.1%p는 1월부터 이어진 상승 추세와 겹쳐 규칙만의 효과로 나눠 보기 어려운 수치임<span class="fr">①</span></p></div>
+              <!-- 월평균 보고서 수 = 보고서 수 ÷ 개월 수. 97 ÷ 3 = 32.3건, 315 ÷ 8 = 39.4건, 412 ÷ 11 = 37.5건 -->
+              <table class="tbl">
+                <thead><tr><th>기간</th><th class="r">보고서</th><th class="r">월평균</th><th class="r">삭제 비율</th></tr></thead>
+                <tbody>
+                  <tr><td>1~3월</td><td class="r">97건</td><td class="r">32.3건</td><td class="r">35.4%</td></tr>
+                  <tr><td>4~11월</td><td class="r">315건</td><td class="r">39.4건</td><td class="r">43.5%</td></tr>
+                  <tr class="tot"><td>전체</td><td class="r">412건</td><td class="r">37.5건</td><td class="r">41.6%</td></tr>
+                </tbody>
+              </table>
+              <!-- 아래 2칸은 차트의 1월과 11월 값을 그대로 옮긴 것. 48 - 34 = 14%p, 42 - 30 = 12건 -->
+              <div class="metrics m-stack">
+                <div><span>삭제 비율 · 1월과 11월</span><b>34<small>%에서</small>48<small>%</small></b></div>
+                <div><span>월 보고서 · 1월과 11월</span><b>30<small>건에서</small>42<small>건</small></b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span class="fn"><i>① 1~3월 보고서 97건과 4~11월 315건의 보고서 수 가중 평균. 11개월 전체 가중 평균은 41.6%로 그림 01의 감소분 42%와 같음</i><i>출처: 고요편집실 편집 기록 시스템, 월별 집계, 2026.11</i></span>
+          <span class="nmark">표본 <b>n=412</b> · 2026.1~11</span>
+        </div>
+      </section>
+
+      <!-- 11 · 그림 07. 세로 막대(여백 구간별 독자 평가)와 평균 기준선 2개, 오른쪽 구간 표 -->
+      <section class="slide dark has-hd" data-slide="11">
+        <div class="slide-chrome">
+          <span class="rh-l"><b>§2</b>관찰 · 독자 평가</span>
+          <span class="rh-prog"><i>§1 문제</i><i class="on">§2 관찰</i><i>§3 원칙</i></span>
+          <span class="rh-r">그림 <b>07</b> · 덜어내는 편집 · 에세이 01</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title">여백 비율 <em>30~35%</em> 구간의 독자 평가가 최고임</h2>
+          <p class="hd-sub" data-hd="sub">최종본 여백 비율 구간별 독자 평가 평균과 보고서 수(10점 척도, 건)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
+          <!-- 세로 막대. 눈금: y = 390 - 점수 × 33 (0점 = 390, 10점 = 60), x = 120 + 구간 순번 × 120, 막대 폭 76.
+               기준선 2개는 막대보다 먼저 그려 막대 뒤로 지나가게 하고, 값 라벨은 막대 안(막대 위 끝 + 30)에 남색 글자로 둔다.
+               최종본 평균 = Σ(보고서 수 × 구간 평균) ÷ 412 = 7.79점. 보고서 수 12 + 30 + 64 + 118 + 136 + 52 = 412 -->
+          <div class="two" style="grid-template-columns: 53.75cqw 1fr">
+            <div class="chart">
+              <div class="legend"><span><i style="background: #6f7cc0"></i>구간별 독자 평가 평균</span><span><i style="background: #E8D85C"></i>최고 구간</span><span><i class="dash"></i>초안 평균</span><span><i class="dash" style="border-top-color: #E8D85C"></i>최종본 평균</span></div>
+              <svg viewBox="0 0 860 460" style="width: 53.75cqw; height: 28.75cqw" role="img" aria-label="여백 비율 구간별 독자 평가"><line x1="56" x2="850" y1="390" y2="390" stroke="#cfc58a" stroke-width="1"/><text x="44" y="395" text-anchor="end" font-size="15" fill="#cfc58a">0점</text><line x1="56" x2="850" y1="324" y2="324" stroke="#5a6698" stroke-width="1"/><text x="44" y="329" text-anchor="end" font-size="15" fill="#cfc58a">2점</text><line x1="56" x2="850" y1="258" y2="258" stroke="#5a6698" stroke-width="1"/><text x="44" y="263" text-anchor="end" font-size="15" fill="#cfc58a">4점</text><line x1="56" x2="850" y1="192" y2="192" stroke="#5a6698" stroke-width="1"/><text x="44" y="197" text-anchor="end" font-size="15" fill="#cfc58a">6점</text><line x1="56" x2="850" y1="126" y2="126" stroke="#5a6698" stroke-width="1"/><text x="44" y="131" text-anchor="end" font-size="15" fill="#cfc58a">8점</text><line x1="56" x2="850" y1="60" y2="60" stroke="#5a6698" stroke-width="1"/><text x="44" y="65" text-anchor="end" font-size="15" fill="#cfc58a">10점</text><line x1="56" x2="850" y1="188.7" y2="188.7" stroke="#86c2ba" stroke-width="2" stroke-dasharray="6 4"/><line x1="56" x2="850" y1="133.0" y2="133.0" stroke="#E8D85C" stroke-width="2" stroke-dasharray="6 4"/><rect x="82" y="185.4" width="76" height="204.6" fill="#6f7cc0"/><text x="120" y="215.4" text-anchor="middle" font-size="18" font-weight="800" fill="#1d2550">6.2</text><text x="120" y="414" text-anchor="middle" font-size="16" font-weight="600" fill="#E8D85C">10~15%</text><text x="120" y="436" text-anchor="middle" font-size="15" fill="#cfc58a">12건</text><rect x="202" y="162.3" width="76" height="227.7" fill="#6f7cc0"/><text x="240" y="192.3" text-anchor="middle" font-size="18" font-weight="800" fill="#1d2550">6.9</text><text x="240" y="414" text-anchor="middle" font-size="16" font-weight="600" fill="#E8D85C">15~20%</text><text x="240" y="436" text-anchor="middle" font-size="15" fill="#cfc58a">30건</text><rect x="322" y="145.8" width="76" height="244.2" fill="#6f7cc0"/><text x="360" y="175.8" text-anchor="middle" font-size="18" font-weight="800" fill="#1d2550">7.4</text><text x="360" y="414" text-anchor="middle" font-size="16" font-weight="600" fill="#E8D85C">20~25%</text><text x="360" y="436" text-anchor="middle" font-size="15" fill="#cfc58a">64건</text><rect x="442" y="129.3" width="76" height="260.7" fill="#6f7cc0"/><text x="480" y="159.3" text-anchor="middle" font-size="18" font-weight="800" fill="#1d2550">7.9</text><text x="480" y="414" text-anchor="middle" font-size="16" font-weight="600" fill="#E8D85C">25~30%</text><text x="480" y="436" text-anchor="middle" font-size="15" fill="#cfc58a">118건</text><rect x="562" y="119.4" width="76" height="270.6" fill="#E8D85C"/><text x="600" y="149.4" text-anchor="middle" font-size="18" font-weight="800" fill="#1d2550">8.2</text><text x="600" y="414" text-anchor="middle" font-size="16" font-weight="800" fill="#E8D85C">30~35%</text><text x="600" y="436" text-anchor="middle" font-size="15" fill="#cfc58a">136건</text><rect x="682" y="132.6" width="76" height="257.4" fill="#6f7cc0"/><text x="720" y="162.6" text-anchor="middle" font-size="18" font-weight="800" fill="#1d2550">7.8</text><text x="720" y="414" text-anchor="middle" font-size="16" font-weight="600" fill="#E8D85C">35~40%</text><text x="720" y="436" text-anchor="middle" font-size="15" fill="#cfc58a">52건</text><text x="850" y="210.7" text-anchor="end" font-size="15" font-weight="800" fill="#86c2ba">초안 평균</text><text x="850" y="229.7" text-anchor="end" font-size="15" font-weight="800" fill="#86c2ba">6.1점</text><text x="56" y="123.0" font-size="15" font-weight="800" fill="#E8D85C">최종본 평균 7.8점</text></svg>
+            </div>
+            <div style="display: flex; flex-direction: column; justify-content: space-between; min-height: 0">
+              <table class="tbl tbl-lg">
+                <thead><tr><th>여백 구간</th><th class="r">보고서</th><th class="r">평균</th><th class="r">초안 대비</th></tr></thead>
+                <tbody><tr><td style="font-weight: 600">10~15%</td><td class="r">12건</td><td class="r">6.2점</td><td class="r">+0.1점</td></tr><tr><td style="font-weight: 600">15~20%</td><td class="r">30건</td><td class="r">6.9점</td><td class="r">+0.8점</td></tr><tr><td style="font-weight: 600">20~25%</td><td class="r">64건</td><td class="r">7.4점</td><td class="r">+1.3점</td></tr><tr><td style="font-weight: 600">25~30%</td><td class="r">118건</td><td class="r">7.9점</td><td class="r">+1.8점</td></tr><tr class="hi"><td style="font-weight: 800">30~35%</td><td class="r">136건</td><td class="r">8.2점</td><td class="r">+2.1점</td></tr><tr><td style="font-weight: 600">35~40%</td><td class="r">52건</td><td class="r">7.8점</td><td class="r">+1.7점</td></tr>
+                  <tr class="tot"><td>전체</td><td class="r">412건</td><td class="r">7.8점</td><td class="r">+1.7점</td></tr>
+                </tbody>
+              </table>
+              <p class="body" style="border-top: 2px solid var(--c-fg); padding-top: 1.2cqh">35%를 넘는 구간은 30~35% 구간보다 0.4점 낮아, 여백이 너무 넓으면 평가가 하락한 것으로 보임<span class="fr">①</span>.</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span class="fn"><i>① 30~35% 구간 8.2점과 35~40% 구간 7.8점의 차이. 원인은 따로 검증하지 않은 수치임</i><i>초안 대비 = 구간 평균 - 초안 6.1점</i><i>출처: 독자 설문(보고서당 23명), 쪽 여백 자동 측정, 2026.11</i></span>
+          <span class="nmark">표본 <b>n=412</b> · 2026.1~11</span>
+        </div>
+      </section>
+
+      <!-- 12 · 장 구분 3. 큰 장 기호, 제목과 리드, 이 장의 그림 목록(핵심 수치), 오른쪽 목차와 현재 장 -->
+      <section class="slide dark slide--sec" data-slide="12" data-hd-skip>
+        <div class="sec-top">
+          <span class="label"><span class="teal" style="font-weight: 800; margin-right: 0.6em">§3</span>원칙</span>
+          <span class="label muted">덜어내는 편집 · 에세이 01</span>
+        </div>
+        <div class="sec-main">
+          <div class="sec-no"><span>§</span>3</div>
+          <h1 class="h1">덜어내는 기준을<br /><em>규칙 4개</em>로 고정함</h1>
+          <p class="lead">관찰에서 나온 기준을 규칙으로 바꾸고 4월부터 모든 보고서에 적용함. 규칙의 효과, 편집 전후 지표, 한 건을 편집하는 절차를 정리함.</p>
+          <div class="figs">
+              <div><b>그림 08</b><span>편집 규칙 4개와 도입 전후 지표</span><em>7.3점과 8.0점</em></div>
+              <div><b>그림 09</b><span>초안과 편집본의 지표 6개</span><em>완독률 1.66배</em></div>
+              <div><b>그림 10</b><span>편집 한 건의 4단계 점검</span><em>90분</em></div>
+          </div>
+        </div>
+        <div class="toc">
+            <div class="toc-item"><div class="toc-h"><b>§1</b>문제</div><p>초안은 얼마나 길고, 편집에서 무엇이 줄어드는가</p></div>
+            <div class="toc-item"><div class="toc-h"><b>§2</b>관찰</div><p>무엇을 지웠고, 누가 얼마나 시간을 들였으며, 독자는 어떻게 읽었는가</p></div>
+            <div class="toc-item on"><div class="toc-h"><b>§3</b>원칙</div><p>덜어내는 기준을 규칙 4개와 4단계 점검으로 고정함</p></div>
+        </div>
+        <div class="sec-foot" style="margin-top: 3cqh">
+          <span class="fn">그림 번호는 본문 전체에서 연속 번호를 사용함. 숫자는 모두 2026년&nbsp;11월&nbsp;30일 집계 기준</span>
+          <span class="nmark">표본 <b>n=412</b> · 2026.1~11</span>
+        </div>
+      </section>
+
+      <!-- 13 · 그림 08. 규칙 카드 2×2(규칙, 판단 기준, 도입 전후 짝 막대) -->
+      <section class="slide dark has-hd" data-slide="13">
+        <div class="slide-chrome">
+          <span class="rh-l"><b>§3</b>원칙 · 편집 규칙</span>
+          <span class="rh-prog"><i>§1 문제</i><i>§2 관찰</i><i class="on">§3 원칙</i></span>
+          <span class="rh-r">그림 <b>08</b> · 덜어내는 편집 · 에세이 01</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title">규칙 도입 전후 독자 평가는 7.3점과 <em>8.0점</em>임</h2>
+          <p class="hd-sub" data-hd="sub">편집 규칙별 판단 기준과 도입 전후 지표(1~3월 97건, 4~11월 315건 평균)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
+          <!-- 위 띠: 최종본 독자 평가 도입 전후(7.3점, 8.0점). (97 × 7.3 + 315 × 8.0) ÷ 412 = 7.8점(그림 07 최종본 평균과 같음).
+               규칙 카드 2×2. 카드 안 막대 폭(cqw) = 값 ÷ 눈금 최댓값 × 6 (주장, 강조색 2.0개, 여백 35%, 되살림 10%).
+               도입 전 = 1~3월 최종본 97건 평균, 도입 후 = 4~11월 최종본 315건 평균. 97 + 315 = 412 -->
+          <div class="rule-wrap">
+            <div class="rule-sum">
+              <span class="kicker">최종본 독자 평가<br />도입 전 97건, 도입 후 315건</span>
+              <b>7.3<small>점에서</small>8.0<small>점</small></b>
+              <p>두 기간의 편집자 구성은 동일함. 다만 1월부터 이어진 상승 추세와 구분하지 않은 전후 비교임<span class="fr">①</span>.</p>
+            </div>
+            <div class="rules">
+            <div class="rule-c">
+              <div style="display: flex; flex-direction: column">
+                <span class="kicker">규칙 1</span>
+                <h4>한 장에 주장 하나만 배치함</h4>
+                <p>주장이 둘이면 하나를 다음 장으로 넘기고, 셋째부터는 부록으로 이동함</p>
+                <span class="hits" style="margin-top: auto">보고서당 부록으로 옮긴 문단 <b>4.6개</b></span>
+              </div>
+              <div class="pair">
+                <span class="pair-cap">장당 주장 수<small>눈금 최대 2.0개</small></span>
+                <div class="pair-row"><span>도입 전</span><div><i style="width: 5.40cqw"></i><b>1.8개</b></div></div>
+                <div class="pair-row post"><span>도입 후</span><div><i style="width: 3.00cqw"></i><b>1.0개</b></div></div>
+              </div>
+            </div>
+            <div class="rule-c">
+              <div style="display: flex; flex-direction: column">
+                <span class="kicker">규칙 2</span>
+                <h4>도판당 강조색은 하나임</h4>
+                <p>둘째 강조색은 회색 계열로 내리고, 범례 대신 직접 라벨을 부착함</p>
+                <span class="hits" style="margin-top: auto">보고서당 직접 라벨로 바꾼 범례 <b>2.1개</b></span>
+              </div>
+              <div class="pair">
+                <span class="pair-cap">도판당 강조색 수<small>눈금 최대 2.0개</small></span>
+                <div class="pair-row"><span>도입 전</span><div><i style="width: 4.20cqw"></i><b>1.4개</b></div></div>
+                <div class="pair-row post"><span>도입 후</span><div><i style="width: 3.00cqw"></i><b>1.0개</b></div></div>
+              </div>
+            </div>
+            <div class="rule-c">
+              <div style="display: flex; flex-direction: column">
+                <span class="kicker">규칙 3</span>
+                <h4>여백을 처음부터 확보함</h4>
+                <p>쪽 여백 30% 안팎을 먼저 비워 두고 남은 면에 본문과 도표를 배치함</p>
+                <span class="hits" style="margin-top: auto">여백 30~35% 구간 <b>136건</b>(412건 전체)</span>
+              </div>
+              <div class="pair">
+                <span class="pair-cap">평균 여백 비율<small>눈금 최대 35.0%</small></span>
+                <div class="pair-row"><span>도입 전</span><div><i style="width: 3.77cqw"></i><b>22.0%</b></div></div>
+                <div class="pair-row post"><span>도입 후</span><div><i style="width: 5.23cqw"></i><b>30.5%</b></div></div>
+              </div>
+            </div>
+            <div class="rule-c">
+              <div style="display: flex; flex-direction: column">
+                <span class="kicker">규칙 4</span>
+                <h4>마지막 삭제는 동료가 확인함</h4>
+                <p>더 뺄 수 없다고 느끼는 한 단계 전에 멈추고, 뜻이 흐려진 곳은 복원함</p>
+                <span class="hits" style="margin-top: auto">동료 확인에 쓰는 시간 <b>15분</b></span>
+              </div>
+              <div class="pair">
+                <span class="pair-cap">삭제 후 되살린 비율<small>눈금 최대 10.0%</small></span>
+                <div class="pair-row"><span>도입 전</span><div><i style="width: 5.76cqw"></i><b>9.6%</b></div></div>
+                <div class="pair-row post"><span>도입 후</span><div><i style="width: 1.86cqw"></i><b>3.1%</b></div></div>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span class="fn"><i>① 1월부터 이어진 상승 추세(그림 06)와 구분하지 않은 전후 비교라 인과로 단정하지 않는 수치임. 2027년 타 부서 시범 운영에서 대조군과 비교함</i><i>출처: 고요편집실 편집 기록 시스템, 독자 설문, 2026.11</i></span>
+          <span class="nmark">표본 <b>n=412</b> · 2026.1~11</span>
+        </div>
+      </section>
+
+      <!-- 14 · 인용. 큰 청록 인용 부호, 원칙 문장, 출처, 아래에 장당 주장 수 분포 막대 하나(1개만 황색, 나머지는 라벤더 한 계열) -->
+      <section class="slide dark slide--quote" data-slide="14" data-hd-skip>
+        <div class="cv-top">
+          <span class="label"><span class="teal" style="font-weight: 800; margin-right: 0.6em">§3</span>원칙 · 편집 원칙 1번</span>
+          <span class="label muted">덜어내는 편집 · 에세이 01</span>
+        </div>
+        <div class="q-main">
+          <div class="q-mark">&ldquo;</div>
+          <div>
+            <p class="q-text">한 장에는 주장 하나만 배치함.<br />나머지는 지우지 말고 <em>부록</em>으로 이동함.</p>
+            <p class="q-attr"><b>고요편집실 편집 원칙 1번</b>2026년&nbsp;4월 개정판, 보고서 315건에 적용함</p>
+            <!-- 장당 주장 수 분포 100% 막대. 구간 폭(%) = 해당 장 수 비중. 눈금 라벨 left(%) = 값.
+                 초안 평균 1 × 0.12 + 2 × 0.24 + 3 × 0.30 + 4.7 × 0.34 = 3.1개, 최종본 1 × 0.82 + 2 × 0.14 + 3 × 0.04 = 1.2개 -->
+            <div class="dist">
+              <span class="kicker">장당 주장 수 분포 · 보고서 412건 전체 장의 비중</span>
+              <div class="dist-row"><span>초안<small>평균 3.1개</small></span><div class="dist-bar"><div style="width: 12%; background: #E8D85C">1개 12%</div><div style="width: 24%; background: #a3acd9">2개 24%</div><div style="width: 30%; background: #8d97cf">3개 30%</div><div style="width: 34%; background: #7884c4">4개 이상 34%</div></div></div>
+              <div class="dist-row"><span>최종본<small>평균 1.2개</small></span><div class="dist-bar"><div style="width: 82%; background: #E8D85C">1개 82%</div><div style="width: 14%; background: #a3acd9">2개 14%</div><div style="width: 4%; background: #8d97cf"></div></div></div>
+              <div class="dist-axis"><span style="left: 0%">0%</span><span style="left: 25%">25%</span><span style="left: 50%">50%</span><span style="left: 75%">75%</span><span style="left: 100%">100%</span></div>
+              <p class="dist-cap">최종본의 3개 4%, 4개 이상 0%. 황색은 주장이 하나인 장만 칠함</p>
+            </div>
+          </div>
+        </div>
+        <div class="q-foot">
+          <span class="fn">장당 주장 수는 초안 전체 평균 3.1개와 최종본 전체 평균 1.2개(412건). 그림 08의 규칙 도입 전후 값과는 기간이 다른 값임</span>
+          <span class="nmark">표본 <b>n=412</b> · 2026.1~11</span>
+        </div>
+      </section>
+
+      <!-- 15 · 그림 09. 기울기 차트(지표 6개, 초안 = 100)와 원값 표(차이 열) -->
+      <section class="slide dark has-hd" data-slide="15">
+        <div class="slide-chrome">
+          <span class="rh-l"><b>§3</b>원칙 · 편집 전후</span>
+          <span class="rh-prog"><i>§1 문제</i><i>§2 관찰</i><i class="on">§3 원칙</i></span>
+          <span class="rh-r">그림 <b>09</b> · 덜어내는 편집 · 에세이 01</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title">편집본은 초안보다 짧지만 완독률은 <em>1.66배</em>임</h2>
+          <p class="hd-sub" data-hd="sub">초안과 편집본의 지표 6개(초안 = 100 지수, 보고서 412건 평균)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
+          <!-- 기울기 차트. 눈금: y = 410 - 지수 × 2.1 (0 = 410, 180 = 32). 지수 = 편집본 ÷ 초안 × 100, 왼쪽은 모두 100.
+               오른쪽 라벨은 위에서부터 24px 이상 띄우고 짧은 지시선으로 점과 잇는다. 늘어난 지표는 황색, 줄어든 지표는 청록 -->
+          <div class="two" style="grid-template-columns: 53.75cqw 1fr">
+            <div class="chart">
+              <div class="legend"><span><i class="ln" style="background: #E8D85C"></i>늘린 지표</span><span><i class="ln" style="background: #86c2ba"></i>줄인 지표</span><span style="color: var(--c-fg-2)">초안 = 100 지수</span></div>
+              <svg viewBox="0 0 860 450" style="width: 53.75cqw; height: 28.125cqw" role="img" aria-label="초안과 편집본의 지표 6개 지수"><line x1="110" x2="560" y1="410.0" y2="410.0" stroke="#5a6698" stroke-width="1"/><text x="98" y="415.0" text-anchor="end" font-size="15" fill="#cfc58a">0</text><line x1="110" x2="560" y1="347.0" y2="347.0" stroke="#5a6698" stroke-width="1"/><text x="98" y="352.0" text-anchor="end" font-size="15" fill="#cfc58a">30</text><line x1="110" x2="560" y1="284.0" y2="284.0" stroke="#5a6698" stroke-width="1"/><text x="98" y="289.0" text-anchor="end" font-size="15" fill="#cfc58a">60</text><line x1="110" x2="560" y1="221.0" y2="221.0" stroke="#5a6698" stroke-width="1"/><text x="98" y="226.0" text-anchor="end" font-size="15" fill="#cfc58a">90</text><line x1="110" x2="560" y1="158.0" y2="158.0" stroke="#5a6698" stroke-width="1"/><text x="98" y="163.0" text-anchor="end" font-size="15" fill="#cfc58a">120</text><line x1="110" x2="560" y1="95.0" y2="95.0" stroke="#5a6698" stroke-width="1"/><text x="98" y="100.0" text-anchor="end" font-size="15" fill="#cfc58a">150</text><line x1="110" x2="560" y1="32.0" y2="32.0" stroke="#5a6698" stroke-width="1"/><text x="98" y="37.0" text-anchor="end" font-size="15" fill="#cfc58a">180</text><text x="150" y="440" text-anchor="middle" font-size="17" font-weight="800" fill="#E8D85C">초안</text><text x="520" y="440" text-anchor="middle" font-size="17" font-weight="800" fill="#E8D85C">편집본</text><line x1="150" x2="520" y1="200.0" y2="61.4" stroke="#E8D85C" stroke-width="3"/><circle cx="520" cy="61.4" r="6" fill="#E8D85C"/><text x="556" y="67.4" font-size="17" font-weight="800" fill="#E8D85C">166<tspan font-weight="600" fill="#E8D85C">  완독률</tspan></text><line x1="150" x2="520" y1="200.0" y2="80.3" stroke="#E8D85C" stroke-width="3"/><circle cx="520" cy="80.3" r="6" fill="#E8D85C"/><line x1="528" x2="550" y1="80.3" y2="85.4" stroke="#E8D85C" stroke-width="1"/><text x="556" y="91.4" font-size="17" font-weight="800" fill="#E8D85C">157<tspan font-weight="600" fill="#E8D85C">  여백 비율</tspan></text><line x1="150" x2="520" y1="200.0" y2="141.2" stroke="#E8D85C" stroke-width="3"/><circle cx="520" cy="141.2" r="6" fill="#E8D85C"/><text x="556" y="147.2" font-size="17" font-weight="800" fill="#E8D85C">128<tspan font-weight="600" fill="#E8D85C">  독자 평가</tspan></text><line x1="150" x2="520" y1="200.0" y2="288.2" stroke="#86c2ba" stroke-width="3"/><circle cx="520" cy="288.2" r="6" fill="#86c2ba"/><text x="556" y="294.2" font-size="17" font-weight="800" fill="#86c2ba">58<tspan font-weight="600" fill="#E8D85C">  단어 수</tspan></text><line x1="150" x2="520" y1="200.0" y2="313.4" stroke="#86c2ba" stroke-width="3"/><circle cx="520" cy="313.4" r="6" fill="#86c2ba"/><text x="556" y="319.4" font-size="17" font-weight="800" fill="#86c2ba">46<tspan font-weight="600" fill="#E8D85C">  도판당 강조색</tspan></text><line x1="150" x2="520" y1="200.0" y2="328.1" stroke="#86c2ba" stroke-width="3"/><circle cx="520" cy="328.1" r="6" fill="#86c2ba"/><line x1="528" x2="550" y1="328.1" y2="337.4" stroke="#86c2ba" stroke-width="1"/><text x="556" y="343.4" font-size="17" font-weight="800" fill="#86c2ba">39<tspan font-weight="600" fill="#E8D85C">  장당 주장 수</tspan></text><circle cx="150" cy="200.0" r="7" fill="#E8D85C"/><text x="150" y="184.0" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">모두 100</text></svg>
+            </div>
+            <div style="display: flex; flex-direction: column; justify-content: space-between; min-height: 0">
+              <table class="tbl tbl-lg">
+                <thead><tr><th>지표</th><th class="r">초안</th><th class="r">편집본</th><th class="r">차이</th><th class="r">지수</th></tr></thead>
+                <tbody><tr class="hi"><td style="font-weight: 800">완독률</td><td class="r">41%</td><td class="r" style="font-weight: 800">68%</td><td class="r">+27%p</td><td class="r" style="color: var(--c-fg); font-weight: 700">166</td></tr><tr><td style="font-weight: 600">여백 비율</td><td class="r">18.2%</td><td class="r" style="font-weight: 800">28.5%</td><td class="r">+10.3%p</td><td class="r" style="color: var(--c-fg); font-weight: 700">157</td></tr><tr><td style="font-weight: 600">독자 평가</td><td class="r">6.1점</td><td class="r" style="font-weight: 800">7.8점</td><td class="r">+1.7점</td><td class="r" style="color: var(--c-fg); font-weight: 700">128</td></tr><tr><td style="font-weight: 600">단어 수</td><td class="r">4,800</td><td class="r" style="font-weight: 800">2,784</td><td class="r">-2,016</td><td class="r" style="color: var(--c-teal); font-weight: 700">58</td></tr><tr><td style="font-weight: 600">도판당 강조색</td><td class="r">2.4개</td><td class="r" style="font-weight: 800">1.1개</td><td class="r">-1.3개</td><td class="r" style="color: var(--c-teal); font-weight: 700">46</td></tr><tr><td style="font-weight: 600">장당 주장 수</td><td class="r">3.1개</td><td class="r" style="font-weight: 800">1.2개</td><td class="r">-1.9개</td><td class="r" style="color: var(--c-teal); font-weight: 700">39</td></tr></tbody>
+              </table>
+              <p class="body" style="border-top: 2px solid var(--c-fg); padding-top: 1.2cqh">줄인 지표 3개는 모두 초안의 60% 아래로, 늘린 지표 3개는 모두 125 위로 움직임. 독자가 끝까지 읽은 비율이 가장 크게 상승함<span class="fr">①</span>.</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span class="fn"><i>① 완독률(끝까지 스크롤한 비율)과 독자 평가는 초안과 편집본을 같은 독자군에 나눠 배포한 시범 열람 기준. 보고서당 23명(초안 11명, 편집본 12명)</i><i>출처: 편집 기록 시스템, 열람 기록, 독자 설문, 2026.11</i></span>
+          <span class="nmark">표본 <b>n=412</b> · 2026.1~11</span>
+        </div>
+      </section>
+
+      <!-- 16 · 그림 10. 90분 시간 막대와 4단계 점검 카드(점검 항목, 산출물, 통과 기준) -->
+      <section class="slide dark has-hd" data-slide="16">
+        <div class="slide-chrome">
+          <span class="rh-l"><b>§3</b>원칙 · 적용 절차</span>
+          <span class="rh-prog"><i>§1 문제</i><i>§2 관찰</i><i class="on">§3 원칙</i></span>
+          <span class="rh-r">그림 <b>10</b> · 덜어내는 편집 · 에세이 01</span>
+        </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title">편집 한 건은 4단계 점검, <em>90분</em> 기준으로 운영함</h2>
+          <p class="hd-sub" data-hd="sub">단계별 점검 항목, 산출물과 통과 기준(분, 2027년&nbsp;1월 적용안)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
+          <!-- 시간 막대. 구간 폭(cqw) = 분 ÷ 90 × 85 (85cqw = 콘텐츠 폭 1,360px). 20 + 35 + 20 + 15 = 90분.
+               2단계 35분은 그림 05의 10년 이상 편집자 삭제 시간과 같음. 지금 작업 시간 53.8분(그림 05 전체), 90 - 53.8 = 36.2분 증가 -->
+          <div class="tbar"><div style="width: 18.89cqw; background: #a3acd9"><span>1 구조 점검</span><span>20분</span></div><div style="width: 33.06cqw; background: #6fb3ad"><span>2 반복 삭제</span><span>35분</span></div><div style="width: 18.89cqw; background: #a3acd9"><span>3 여백 배정</span><span>20분</span></div><div style="width: 14.17cqw; background: #E8D85C"><span>4 멈춤 점검</span><span>15분</span></div></div>
+          <div class="tscale"><span style="left: 0.00%">0분</span><span style="left: 22.22%">20분</span><span style="left: 61.11%">55분</span><span style="left: 83.33%">75분</span><span style="left: 100.00%">90분</span></div>
+          <div class="steps">
+            <div class="step">
+              <h4><b>1</b>구조 점검 <span class="label muted" style="margin-left: 0.4em">20분</span></h4>
+              <ul><li>장마다 주장을 한 문장으로 정리함</li><li>주장이 둘인 장을 분리함</li><li>부록으로 보낼 문단을 표시함</li><li>장별 주장 목록을 동료와 공유함</li></ul>
+              <p class="out"><b>담당</b> 편집자 본인<br /><b>산출물</b> 장별 주장 목록<br /><b>통과 기준</b> 장당 주장 1개</p>
+            </div>
+            <div class="step">
+              <h4><b>2</b>반복 삭제 <span class="label muted" style="margin-left: 0.4em">35분</span></h4>
+              <ul><li>같은 주장을 되풀이한 문단을 삭제함</li><li>완충어와 수식어를 제거함</li><li>본문과 겹치는 도표를 하나로 통합함</li><li>삭제 사유 태그를 기록함</li></ul>
+              <p class="out"><b>담당</b> 편집자 본인<br /><b>산출물</b> 삭제 표시본<br /><b>통과 기준</b> 초안 대비 40% 이상 감소</p>
+            </div>
+            <div class="step">
+              <h4><b>3</b>여백 배정 <span class="label muted" style="margin-left: 0.4em">20분</span></h4>
+              <ul><li>쪽 여백 30% 안팎을 먼저 확보함</li><li>도판마다 강조색 하나만 유지함</li><li>범례 대신 직접 라벨을 부착함</li><li>도판 크기를 여백 확보 뒤 조정함</li></ul>
+              <p class="out"><b>담당</b> 편집자와 디자이너<br /><b>산출물</b> 조판 시안<br /><b>통과 기준</b> 여백 비율 30~35%</p>
+            </div>
+            <div class="step">
+              <h4><b>4</b>멈춤 점검 <span class="label muted" style="margin-left: 0.4em">15분</span></h4>
+              <ul><li>동료가 마지막 삭제를 재검토함</li><li>뜻이 흐려진 곳을 복원함</li><li>숫자 문장이 남았는지 대조함</li><li>복원한 문장 수를 시스템에 입력함</li></ul>
+              <p class="out"><b>담당</b> 동료 편집자<br /><b>산출물</b> 최종본<br /><b>통과 기준</b> 되살림 5% 이하</p>
+            </div>
+          </div>
+          <div class="roll">
+            <span class="kicker">2027년 적용 일정</span>
+            <div><b>1분기</b>편집실 12명 전원 적용, 보고서당 시간 54분에서 90분<span class="fr">①</span></div>
+            <div><b>2분기</b>타 부서 3개 팀 시범 운영, 단계별 시간 기록</div>
+            <div><b>3분기</b>점검표 2판 개정, 완독률 68% 재집계</div>
+            <div><b>4분기</b>412건 기준과 같은 방식으로 전 지표 재집계</div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span class="fn"><i>① 지금 삭제와 추가 시간은 보고서당 54분(그림 05). 90분 점검은 36분 늘어나는 안임</i><i>숙련 편집자 기준. 3년 미만은 1, 4단계에 동료를 붙여 90분 안에서 운영함</i><i>출처: 편집 운영안, 2026.12</i></span>
+          <span class="nmark">표본 <b>n=412</b> · 2026.1~11</span>
+        </div>
+      </section>
+
+      <!-- 17 · 마무리. 닫는 문장과 2027년에 다시 잴 숫자 하나, 오른쪽에 의견 받는 곳, 다음 에세이, 공개 자료 -->
+      <section class="slide dark slide--end" data-slide="17" data-hd-skip>
+        <div class="cv-top">
+          <span class="label">고요편집실 연구 노트 · 에세이 01</span>
+          <span class="label muted">2026년&nbsp;12월 · 제1판</span>
+        </div>
+        <div class="end-main">
+          <div>
+            <span class="kicker" style="margin-bottom: 2.4cqh">마무리 노트</span>
+            <h1 class="h1"><em>편집</em>한 티가 사라질 때까지<br />편집함</h1>
+            <p class="lead">덜어내는 일은 감각보다 기록에서 배우는 일임. 2027년에도 같은 방식으로 기록을 모아 아래 숫자를 다시 집계함.</p>
+            <div class="recap">
+              <span class="kicker">2027년에 다시 잴 숫자</span>
+              <div class="recap-row"><b>68<small>%</small></b><p>편집본 완독률. 2027년&nbsp;3분기에 같은 시범 열람 방식으로 다시 집계하고, 68%에 못 미치면 규칙 4개를 다시 검토함</p></div>
+            </div>
+          </div>
+          <div class="next">
+            <div class="on"><span class="kicker">의견과 반론</span><h4>notes@goyo-edit.example</h4><p><b>2027년&nbsp;1월&nbsp;31일</b>까지 접수함. 반론은 다음 판의 각주로 게재함.</p></div>
+            <div><span class="kicker">다음 에세이</span><h4>에세이 02 · 도판을 덜어내는 법</h4><p><b>2027년&nbsp;3월</b> 발행 예정. 도판 1,236개의 삭제 기록을 분석함.</p></div>
+            <div><span class="kicker">공개 자료</span><h4>부록 A · 편집 기록 요약표</h4><p>보고서 412건의 단계별 단어 수와 수정 유형 집계를 함께 공개함.</p></div>
+          </div>
+        </div>
+        <div class="q-foot">
+          <span class="fn">이 에세이의 숫자는 모두 고요편집실 편집 기록 시스템 2026년&nbsp;11월&nbsp;30일 집계 기준임</span>
+          <span class="nmark">표본 <b>n=412</b> · 2026.1~11</span>
         </div>
       </section>
     </div>
