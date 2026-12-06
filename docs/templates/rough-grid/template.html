@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>거친 그리드 - AI ROASTING</title>
+<title>데모데이 피치 - AI ROASTING</title>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
 <style>
 /* =============================================
-   RAW GRID — Neobrutalist Presentation Template
+   RAW GRID, Neobrutalist Presentation Template
    ============================================= */
 
 /* --- RESET & BASE --- */
@@ -25,7 +25,7 @@
 }
 html, body {
   width: 100%; height: 100%;
-  font-family: 'Pretendard Variable', 'Pretendard', 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   background: var(--white);
   color: var(--black);
   overflow: hidden;
@@ -153,7 +153,7 @@ html, body {
 }
 
 /* =============================================
-   SLIDE 1 — TITLE / COVER
+   SLIDE 1, TITLE / COVER
    ============================================= */
 .s1 .slide-content {
   display: grid;
@@ -216,7 +216,7 @@ html, body {
 }
 
 /* =============================================
-   SLIDE 2 — SPLIT FEATURE
+   SLIDE 2, SPLIT FEATURE
    ============================================= */
 .s2 .slide-content {
   display: grid;
@@ -249,7 +249,7 @@ html, body {
 .s2-block:first-child { border-bottom: var(--border); }
 
 /* =============================================
-   SLIDE 3 — DATA BAR CHART
+   SLIDE 3, DATA BAR CHART
    ============================================= */
 .s3 .slide-content {
   display: flex;
@@ -369,7 +369,7 @@ html, body {
 }
 
 /* =============================================
-   SLIDE 4 — 4-CARD GRID
+   SLIDE 4~4-CARD GRID
    ============================================= */
 .s4 .slide-content {
   display: flex;
@@ -422,7 +422,7 @@ html, body {
 }
 
 /* =============================================
-   SLIDE 5 — FULL IMAGE + TEXT OVERLAY
+   SLIDE 5, FULL IMAGE + TEXT OVERLAY
    ============================================= */
 .s5 .slide-content {
   display: grid;
@@ -464,7 +464,7 @@ html, body {
 }
 
 /* =============================================
-   SLIDE 6 — TIMELINE / PROCESS
+   SLIDE 6, TIMELINE / PROCESS
    ============================================= */
 .s6 .slide-content {
   display: flex;
@@ -517,7 +517,7 @@ html, body {
 .s6-step:nth-child(4) { background: var(--pink); }
 
 /* =============================================
-   SLIDE 7 — PIE / DONUT CHART + METRICS
+   SLIDE 7, PIE / DONUT CHART + METRICS
    ============================================= */
 .s7 .slide-content {
   display: grid;
@@ -615,7 +615,7 @@ html, body {
 .s7-metric-title { margin-bottom: 4px; }
 
 /* =============================================
-   SLIDE 8 — STATEMENT / QUOTE
+   SLIDE 8, STATEMENT / QUOTE
    ============================================= */
 .s8 .slide-content {
   display: flex;
@@ -671,7 +671,7 @@ html, body {
 .s8-stat:nth-child(4) { background: var(--black); color: var(--white); }
 
 /* =============================================
-   SLIDE 9 — COMPARISON TABLE
+   SLIDE 9, COMPARISON TABLE
    ============================================= */
 .s9 .slide-content {
   display: flex;
@@ -715,7 +715,7 @@ html, body {
 .s9-table tr:hover td { background: var(--green); }
 
 /* =============================================
-   SLIDE 10 — CLOSING / CTA
+   SLIDE 10, CLOSING / CTA
    ============================================= */
 .s10 .slide-content {
   display: grid;
@@ -760,6 +760,28 @@ html, body {
 .s10-rb-block:last-child { background: var(--black); color: var(--white); }
 
 /* =============================================
+   헤더 블록과 콘텐츠 영역 (콘텐츠 장 공통)
+   1600x900 기준. 헤더 블록 0~216px(13.5cqw), 콘텐츠 영역 216~836px, 꼬리말 836~900px(4cqw).
+   헤드라인은 위에서 48px(3cqw), 왼쪽 64px(4cqw)에 붙고, 서브타이틀은 헤더 아래쪽 top 169px, 콘텐츠 시작선 20px 위에 붙는다.
+   헤드라인이 1줄이어도 콘텐츠 시작선은 216px에서 움직이지 않는다.
+   ============================================= */
+.slide-deck { --hd-h: 13.5cqw; --ft-h: 4cqw; --hd-pt: 3cqw; --px: 4cqw; }
+.slide.hd-slide.active { display: grid; grid-template-rows: var(--hd-h) minmax(0, 1fr) var(--ft-h); }
+.hd { padding: var(--hd-pt) var(--px) 3cqw; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; overflow: hidden; }
+.hd-title { font-size: 2.8cqw; font-weight: 900; line-height: 1.15; letter-spacing: -0.01em; max-width: 78cqw; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hd-sub { margin-top: 0.75cqw; font-size: 1.5cqw; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; }
+.slide.hd-slide > .slide-content { height: auto; min-height: 0; border-top: var(--border); }
+.ft { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--px); border-top: var(--border); font-size: 0.75cqw; font-weight: 400; letter-spacing: 0.02em; } /* 주석과 출처는 12px(1600 기준) */
+.ft > span { opacity: 0.65; }
+.body-note { font-size: 15px; font-weight: 700; opacity: 0.75; margin-top: 12px; }
+/* 15px 미만 글자를 없앤다 (1600x900 기준) */
+.t-caption, .label, .s3-bar-label, .s3-bar-fill, .s3-bar-axis-labels, .s3-stat-label, .s7-donut-label, .s7-legend-item, .s10-rb-block, .s9-table th, .s9-table td, .s5-image-placeholder { font-size: 15px; }
+.s2 .t-number { font-size: 5.5cqw; }
+.s3-bar-group { margin-bottom: 14px; }
+.s9-table th, .s9-table td { padding: 1.45cqw 1.25cqw; }
+.s9-table-wrap { padding: 2cqw var(--px); overflow: hidden; }
+
+/* =============================================
    PRINT
    ============================================= */
 @media print {
@@ -779,6 +801,13 @@ html, body {
     contain: layout;
     overflow: hidden;
   }
+  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
+  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
   @page { size: 1600px 900px; margin: 0; }
   @media print {
     .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
@@ -791,7 +820,7 @@ html, body {
 <div class="slide-deck" id="deck">
 
 <!-- ====== SLIDE 1: COVER ====== -->
-<div class="slide s1 active">
+<div class="slide s1 active" data-hd-skip>
   <div class="slide-content">
     <div class="s1-left">
       <div class="s1-brand">
@@ -818,38 +847,43 @@ html, body {
 </div>
 
 <!-- ====== SLIDE 2: SPLIT FEATURE ====== -->
-<div class="slide s2">
-  <div class="slide-content">
+<div class="slide s2 hd-slide">
+  <header class="hd">
+    <h2 class="hd-title" data-hd="title">14개 도시에서 스타트업 250곳 이상에 투자와 공간을 함께 제공함</h2>
+    <p class="hd-sub" data-hd="sub">플랫폼 개요와 네트워크 규모(2026년 기준)</p>
+  </header>
+  <div class="slide-content" data-hd="body">
     <div class="s2-left">
       <div class="s2-meta">
         <div class="line"></div>
         <span class="t-caption">플랫폼 소개</span>
       </div>
-      <div class="t-headline" style="margin-bottom: 24px;">창업자와 기회를 이음</div>
-      <p class="t-body" style="max-width: 420px;">신생 벤처가 글로벌 시장에서 빠르게 확장하도록, 필요한 리소스를 한곳에 모아 둔 통합 플랫폼임.</p>
+      <div class="t-title" style="margin-bottom: 20px;">창업자와 기회를 이음</div>
+      <p class="t-body" style="max-width: 420px;">초기 스타트업에 투자자, 멘토, 사무 공간을 한곳에서 연결함. 해외 진출 지원도 함께 맡음.</p>
     </div>
     <div class="s2-right">
       <div class="s2-block">
         <span class="t-number">250+</span>
         <span class="t-subtitle" style="margin-top: 8px;">활성 스타트업</span>
-        <p class="t-body" style="margin-top: 12px; opacity: 0.7;">네트워크에 등록되어 성장 중인 벤처 수임.</p>
+        <p class="t-body" style="margin-top: 12px; opacity: 0.7;">현재 네트워크에서 지원받는 스타트업이 250곳을 넘음.</p>
       </div>
       <div class="s2-block bg-green">
         <span class="t-number">14</span>
         <span class="t-subtitle" style="margin-top: 8px;">거점 도시</span>
-        <p class="t-body" style="margin-top: 12px; opacity: 0.7;">북미와 유럽 주요 도시의 테크 허브임.</p>
+        <p class="t-body" style="margin-top: 12px; opacity: 0.7;">북미 9곳, 유럽 5곳에 거점을 둠.</p>
       </div>
     </div>
   </div>
+  <footer class="ft"><span>출처: Raw Grid 내부 집계, 2026년 (가상 데이터)</span></footer>
 </div>
 
 <!-- ====== SLIDE 3: BAR CHART ====== -->
-<div class="slide s3">
-  <div class="slide-content">
-    <div class="s3-header">
-      <span class="t-title">분기별 성장 지표</span>
-      <span class="label">2026 회계연도</span>
-    </div>
+<div class="slide s3 hd-slide">
+  <header class="hd">
+    <h2 class="hd-title" data-hd="title">Q4 매출이 910만 달러로 Q1의 2배로 늘어남</h2>
+    <p class="hd-sub" data-hd="sub">분기별 매출과 연간 핵심 지표($M, 2026 회계연도)</p>
+  </header>
+  <div class="slide-content" data-hd="body">
     <div class="s3-body">
       <div class="s3-chart-area">
         <div class="t-subtitle s3-chart-title">분기별 매출 ($M)</div>
@@ -891,15 +925,15 @@ html, body {
       </div>
     </div>
   </div>
+  <footer class="ft"><span>출처: Raw Grid 내부 집계, 2026년 (가상 데이터)</span></footer>
 </div>
 
 <!-- ====== SLIDE 4: 4-CARD GRID ====== -->
-<div class="slide s4">
-  <div class="slide-content">
-    <div class="s4-header">
-      <span class="t-title">핵심 서비스</span>
-      <span class="t-caption">제공 내용</span>
-    </div>
+<div class="slide s4 hd-slide" data-hd-nosub>
+  <header class="hd">
+    <h2 class="hd-title" data-hd="title">펀딩부터 커뮤니티까지 4개 서비스로 창업 전 과정을 지원함</h2>
+  </header>
+  <div class="slide-content" data-hd="body">
     <div class="s4-grid">
       <div class="s4-card">
         <div class="s4-card-top">
@@ -908,7 +942,7 @@ html, body {
         </div>
         <div>
           <div class="t-subtitle" style="margin-bottom: 10px;">벤처 펀딩</div>
-          <p class="t-body">엄선된 투자자 네트워크로 시드와 시리즈 펀딩을 직접 이음.</p>
+          <p class="t-body">검증한 투자자 120명과 시드, 시리즈 A 투자를 직접 연결함.</p>
         </div>
       </div>
       <div class="s4-card">
@@ -918,7 +952,7 @@ html, body {
         </div>
         <div>
           <div class="t-subtitle" style="margin-bottom: 10px;">멘토십</div>
-          <p class="t-body">창업과 엑싯을 모두 경험한 업계 베테랑이 1:1로 안내함.</p>
+          <p class="t-body">창업과 매각을 모두 경험한 멘토가 1:1로 조언함.</p>
         </div>
       </div>
       <div class="s4-card">
@@ -928,7 +962,7 @@ html, body {
         </div>
         <div>
           <div class="t-subtitle" style="margin-bottom: 10px;">워크스페이스</div>
-          <p class="t-body">모든 파트너 도시 핵심 입지에 자리한 유연한 오피스임.</p>
+          <p class="t-body">14개 거점 도시 중심가에 월 단위로 쓰는 사무실을 둠.</p>
         </div>
       </div>
       <div class="s4-card">
@@ -938,35 +972,41 @@ html, body {
         </div>
         <div>
           <div class="t-subtitle" style="margin-bottom: 10px;">커뮤니티</div>
-          <p class="t-body">리소스와 레퍼럴, 지원을 함께 나누는 긴밀한 창업자 네트워크임.</p>
+          <p class="t-body">창업자끼리 채용, 고객 소개, 운영 노하우를 나누는 모임을 매월 엶.</p>
         </div>
       </div>
     </div>
   </div>
+  <footer class="ft"><span>출처: Raw Grid 내부 집계, 2026년 (가상 데이터)</span></footer>
 </div>
 
 <!-- ====== SLIDE 5: IMAGE + TEXT ====== -->
-<div class="slide s5">
-  <div class="slide-content">
+<div class="slide s5 hd-slide">
+  <header class="hd">
+    <h2 class="hd-title" data-hd="title">Founders Lab은 12주 안에 아이디어를 출시 가능한 제품으로 만듦</h2>
+    <p class="hd-sub" data-hd="sub">주요 프로그램 개요(12주 코호트, 분기별 모집)</p>
+  </header>
+  <div class="slide-content" data-hd="body">
     <div class="s5-image-area">
-      <div class="s5-image-placeholder">[ Image Placeholder ]</div>
+      <div class="s5-image-placeholder">[ Founders Lab 데모 데이 사진 ]</div>
     </div>
     <div class="s5-text-area">
       <div class="label s5-badge">주요 프로그램</div>
-      <div class="t-headline" style="margin-bottom: 20px;">The Founders Lab</div>
-      <p class="t-body" style="margin-bottom: 20px;">초기 콘셉트를 검증된 트랙션과 출시 가능한 제품으로 끌어올리는 12주 집중 프로그램임.</p>
-      <p class="t-body" style="opacity: 0.7; margin-bottom: 32px;">코호트는 매 분기 전용 워크스페이스, 엔지니어링 지원, 투자자 데모 데이 직결 채널을 함께 받음.</p>
+      <div class="t-title" style="margin-bottom: 16px;">The Founders Lab</div>
+      <p class="t-body" style="margin-bottom: 20px;">초기 아이디어를 12주 동안 고객 검증을 거쳐 출시 가능한 제품으로 다듬음.</p>
+      <p class="t-body" style="opacity: 0.7; margin-bottom: 32px;">분기마다 뽑는 코호트는 전용 사무 공간, 개발 지원, 투자자 데모 데이 발표 기회를 받음.</p>
       <div class="line"></div>
     </div>
   </div>
+  <footer class="ft"><span>출처: Raw Grid 내부 집계, 2026년 (가상 데이터)</span></footer>
 </div>
 
 <!-- ====== SLIDE 6: TIMELINE ====== -->
-<div class="slide s6">
-  <div class="slide-content">
-    <div class="s6-header">
-      <div class="t-title">지원 프로세스</div>
-    </div>
+<div class="slide s6 hd-slide" data-hd-nosub>
+  <header class="hd">
+    <h2 class="hd-title" data-hd="title">지원부터 온보딩까지 4단계 심사로 코호트를 선발함</h2>
+  </header>
+  <div class="slide-content" data-hd="body">
     <div class="s6-body">
       <div class="s6-step">
         <span class="s6-step-num">01</span>
@@ -989,15 +1029,20 @@ html, body {
       <div class="s6-step">
         <span class="s6-step-num">04</span>
         <div class="t-subtitle s6-step-title">온보딩</div>
-        <p class="t-body">선정 벤처는 모든 리소스 접근 권한을 받고 다음 코호트에 합류함.</p>
+        <p class="t-body">선정된 팀은 모든 서비스 이용 권한을 받고 다음 코호트에 합류함.</p>
       </div>
     </div>
   </div>
+  <footer class="ft"><span>출처: Raw Grid 내부 집계, 2026년 (가상 데이터)</span></footer>
 </div>
 
 <!-- ====== SLIDE 7: DONUT CHART + METRICS ====== -->
-<div class="slide s7">
-  <div class="slide-content">
+<div class="slide s7 hd-slide">
+  <header class="hd">
+    <h2 class="hd-title" data-hd="title">매출의 63%가 엔터프라이즈 고객에서 나옴</h2>
+    <p class="hd-sub" data-hd="sub">고객군별 매출 비중과 핵심 성과 지표(%, 배수, 2026년 기준)</p>
+  </header>
+  <div class="slide-content" data-hd="body">
     <div class="s7-left">
       <div class="s7-donut-container">
         <svg viewBox="0 0 200 200" width="100%" height="100%">
@@ -1008,7 +1053,7 @@ html, body {
         </svg>
         <div class="s7-donut-center">
           <div class="s7-donut-value">63%</div>
-          <div class="s7-donut-label">시장 점유율</div>
+          <div class="s7-donut-label">매출 비중</div>
         </div>
       </div>
       <div class="s7-legend">
@@ -1048,15 +1093,20 @@ html, body {
       </div>
     </div>
   </div>
+  <footer class="ft"><span>출처: Raw Grid 내부 집계, 2026년 (가상 데이터)</span></footer>
 </div>
 
 <!-- ====== SLIDE 8: STATEMENT / QUOTE ====== -->
-<div class="slide s8">
-  <div class="slide-content">
+<div class="slide s8 hd-slide">
+  <header class="hd">
+    <h2 class="hd-title" data-hd="title">졸업생 500명 이상 가운데 98%가 프로그램에 만족함</h2>
+    <p class="hd-sub" data-hd="sub">프로그램 성과 지표(누적 기준)</p>
+  </header>
+  <div class="slide-content" data-hd="body">
     <div class="s8-top">
       <div class="s8-quote-mark">"</div>
       <div class="s8-statement">
-        <div class="t-headline" style="margin-bottom: 24px;">우리는 아이디어를 키우지 않음. 직접 만들 만큼 대담한 사람의 속도를 높임.</div>
+        <div class="t-title" style="margin-bottom: 20px;">아이디어보다 직접 만드는 팀에 시간을 씀. 졸업 기업 가치는 합계 10억 달러를 넘음.</div>
         <div class="line"></div>
       </div>
     </div>
@@ -1075,19 +1125,20 @@ html, body {
       </div>
       <div class="s8-stat">
         <span class="s8-stat-num">$1B+</span>
-        <span class="t-caption">기업가치</span>
+        <span class="t-caption">졸업 기업 가치</span>
       </div>
     </div>
   </div>
+  <footer class="ft"><span>출처: Raw Grid 내부 집계, 2026년 (가상 데이터)</span></footer>
 </div>
 
 <!-- ====== SLIDE 9: COMPARISON TABLE ====== -->
-<div class="slide s9">
-  <div class="slide-content">
-    <div class="s9-header">
-      <span class="t-title">플랜 비교</span>
-      <span class="label">요금제 티어</span>
-    </div>
+<div class="slide s9 hd-slide">
+  <header class="hd">
+    <h2 class="hd-title" data-hd="title">엔터프라이즈 플랜은 멘토 시간 무제한과 4시간 응답을 보장함</h2>
+    <p class="hd-sub" data-hd="sub">요금제 티어별 제공 기능 비교</p>
+  </header>
+  <div class="slide-content" data-hd="body">
     <div class="s9-table-wrap">
       <table class="s9-table">
         <thead>
@@ -1127,7 +1178,7 @@ html, body {
             <td>이벤트 참여</td>
             <td>온라인 전용</td>
             <td>오프라인</td>
-            <td>VIP와 연사</td>
+            <td>VIP 초청</td>
           </tr>
           <tr>
             <td>지원 응답</td>
@@ -1139,15 +1190,16 @@ html, body {
       </table>
     </div>
   </div>
+  <footer class="ft"><span>출처: Raw Grid 내부 집계, 2026년 (가상 데이터)</span></footer>
 </div>
 
 <!-- ====== SLIDE 10: CLOSING / CTA ====== -->
-<div class="slide s10">
+<div class="slide s10" data-hd-skip>
   <div class="slide-content">
     <div class="s10-left">
-      <div class="t-display" style="margin-bottom: 24px;">함께<br>만들 차례임.</div>
-      <p class="t-body" style="margin-bottom: 32px; max-width: 380px;">벤처를 다음 단계로 끌어올릴 준비가 됐다면, Raw Grid 커뮤니티에 합류해 오늘부터 규모를 키울 수 있음.</p>
-      <span class="label arrow">지금 시작하기</span>
+      <div class="t-display" style="margin-bottom: 24px;">다음 코호트<br>1월 시작.</div>
+      <p class="t-body" style="margin-bottom: 32px; max-width: 380px;">2027년 1분기 코호트 지원은 12월 20일에 마감함. 선정 결과는 1월 6일에 알림.</p>
+      <span class="label arrow">지금 지원하기</span>
     </div>
     <div class="s10-right">
       <div class="s10-r-top">
@@ -1199,55 +1251,330 @@ document.addEventListener('touchend', e => {
 });
 </script>
 </div>
-<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
-<div class="sl-fs" role="toolbar" aria-label="화면 조작">
-  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
+  <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <span class="sl-nav-count" aria-live="polite"><span class="sl-nav-cur">1</span> / <span class="sl-nav-total">1</span></span>
+  <button class="sl-nav-btn sl-nav-next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+  <span class="sl-nav-div" aria-hidden="true"></span>
+  <button class="sl-nav-btn sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
     <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
     <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
   </button>
 </div>
 <style>
-  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
-  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
-  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
-  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
-  .sl-fs-btn:focus { outline: none; }
-  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
+  @media screen {
+    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+    html.sl-black body::before, html.sl-black body::after { display: none !important; }
+  }
+  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+  .sl-nav-btn:focus { outline: none; }
+  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
   .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
   :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
-  @media print { .sl-fs { display: none !important; } }
+  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
+     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
+  @media screen {
+    html.sl-pending .sl-frame { visibility: hidden; }
+    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+  }
+  @media print { .sl-cell { display: contents !important; } }
 </style>
 <script>
 (function () {
-  var bar = document.querySelector('.sl-fs');
-  var btn = bar.querySelector('.sl-fs-btn');
+  var d = document, root = d.documentElement, W = window;
+  var bar = d.querySelector('.sl-nav');
+  var frame = d.querySelector('.sl-frame');
+  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+
+  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
+  if (frame) {
+    var cs = getComputedStyle(d.body);
+    var bg = cs.backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+      frame.style.backgroundImage = cs.backgroundImage;
+      frame.style.backgroundSize = cs.backgroundSize;
+      frame.style.backgroundRepeat = cs.backgroundRepeat;
+      frame.style.backgroundPosition = cs.backgroundPosition;
+    }
+    root.classList.add('sl-black');
+  }
+
+  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
+  var C = W.SL_SCROLL || {};
+  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  if (canScroll) root.classList.add('sl-pending');
+
+  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
+  function slides() {
+    var scope = frame || d;
+    var all = scope.querySelectorAll(C.slides || '.slide');
+    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+  }
+  function shown(el) {
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+  }
+  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+
+  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
+  function presIndex() {
+    var l = slides(), i;
+    if (C.current) return clamp(C.current(), l.length);
+    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+    return 0;
+  }
+  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+  function presGo(i) {
+    if (C.go) return C.go(i);
+    if (typeof W.showSlide === 'function') return W.showSlide(i);
+    var n = slides().length, k;
+    for (k = 0; k < n; k++) key('ArrowLeft', 37);
+    for (k = 0; k < i; k++) key('ArrowRight', 39);
+  }
+
+  /* ===== 스크롤 모드 ===== */
+  function mark(s, on) {
+    if (act) s.classList.toggle(act, on);
+    s.classList.toggle('sl-seen', on);
+  }
+  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
+  function reveal(k) {
+    if (seen[k]) return;
+    seen[k] = true;
+    var s = list[k];
+    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+    if (fn) {
+      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
+      var els = [];
+      list.forEach(function (el, j) {
+        els.push(el);
+        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+      });
+      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+      var y = W.scrollY, url = location.href;
+      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
+      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+      els.forEach(function (el, j) {
+        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+      });
+      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+      if (W.scrollY !== y) W.scrollTo(0, y);
+    }
+    mark(s, true);
+  }
+  function onIO(entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+    });
+  }
+  function scrollCur() {
+    var n = cells.length;
+    if (!n) return 0;
+    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+    var h = cells[0].getBoundingClientRect().height;
+    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+    return c;
+  }
+  function toCell(i, smooth) {
+    var c = cells[clamp(i, cells.length)];
+    if (!c) return;
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function enterScroll(i) {
+    if (scrollOn || !canScroll) return;
+    list = slides();
+    if (!list.length) return;
+    scrollOn = true;
+    if (seen.length !== list.length) seen = list.map(function () { return false; });
+    i = clamp(i, list.length);
+    seen[i] = true;
+    cells = list.map(function (s) {
+      var c = d.createElement('div');
+      c.className = 'sl-cell';
+      if (cellBg) c.style.cssText = cellBg;
+      s.parentNode.insertBefore(c, s);
+      c.appendChild(s);
+      return c;
+    });
+    root.classList.add('sl-scroll');
+    list.forEach(function (s, k) { mark(s, seen[k]); });
+    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+    cells.forEach(function (c) { io.observe(c); });
+    toCell(i, false);
+    cur = i;
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function leaveScroll() {
+    if (!scrollOn) return;
+    var i = scrollCur();
+    io.disconnect();
+    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+    cells = [];
+    scrollOn = false;
+    root.classList.remove('sl-scroll');
+    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+    W.scrollTo(0, 0);
+    presGo(i);
+    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function scrollStep(dir) {
+    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+    aim = clamp(base + dir, cells.length);
+    aimAt = Date.now();
+    toCell(aim, true);
+  }
+  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+
+  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
+  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+  guard('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key;
+    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+    e.stopImmediatePropagation();
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+  });
+  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+  });
+  guard('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+    var go = t.closest('[data-go]');
+    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+  });
+
+  function sync() {
+    var l = scrollOn ? list : slides(), c = 0;
+    if (scrollOn) c = cur;
+    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+    curEl.textContent = l.length ? c + 1 : 0;
+    totalEl.textContent = l.length;
+    prevBtn.disabled = c <= 0;
+    nextBtn.disabled = c >= l.length - 1;
+  }
+  function step(dir) {
+    if (scrollOn) { scrollStep(dir); return; }
+    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+    setTimeout(sync, 60); setTimeout(sync, 400);
+  }
+  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
+  function toggleFs() {
+    if (!hasFsApi) {
+      if (!canScroll) return;
+      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+      root.classList.toggle('sl-fake', fake);
+      return;
+    }
+    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+  function onFs() {
+    if (isFs()) leaveScroll();
+    else if (!fake) enterScroll(presIndex());
+  }
+  d.addEventListener('fullscreenchange', onFs);
+  d.addEventListener('webkitfullscreenchange', onFs);
+  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+
   var timer = null;
   function show() {
+    sync();
     bar.setAttribute('data-visible', '');
     clearTimeout(timer);
     timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
   }
-  function toggle() {
-    var d = document;
-    if (d.fullscreenElement || d.webkitFullscreenElement) {
-      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-    } else {
-      var el = d.documentElement;
-      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-    }
-  }
-  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
-  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
     bar.addEventListener(t, function (e) { e.stopPropagation(); });
   });
   bar.addEventListener('mouseleave', show);
-  document.addEventListener('mousemove', show, { passive: true });
-  document.addEventListener('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    var t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  d.addEventListener('mousemove', show, { passive: true });
+  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+  d.addEventListener('keydown', function (e) {
+    setTimeout(sync, 60); setTimeout(sync, 400);
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'Escape' && fake) toggleFs();
   });
+  var ticking = 0;
+  W.addEventListener('scroll', function () {
+    if (!scrollOn || ticking) return;
+    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+  }, { passive: true });
+  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
+  var pending = 0;
+  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+  d.addEventListener('transitionend', later, true);
+  W.addEventListener('load', sync);
+
+  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
+  function start() {
+    list = slides();
+    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+    if (canScroll && !isFs()) {
+      var fc = getComputedStyle(frame);
+      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+      enterScroll(h ? h - 1 : presIndex());
+    }
+    root.classList.remove('sl-pending');
+    sync();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 </body>

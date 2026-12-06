@@ -1,86 +1,52 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T00:17:16.187Z",
-  "template_count": 35,
+  "generated_at": "2026-12-06T03:27:12.401Z",
+  "template_count": 50,
   "templates": [
     {
-      "slug": "bain-red",
-      "name": "AI ROASTING 레드",
+      "slug": "amber-scope",
+      "name": "시장 분석 리포트",
       "aliases": [
-        "베인",
-        "베인 레드",
-        "Bain",
-        "Bain Red"
+        "앰버 스코프",
+        "시장 리포트",
+        "연간 리포트",
+        "데이터 리포트"
       ],
-      "tagline": "화이트 캔버스 위 시그니처 레드. 깔끔한 그리드와 명확한 결과 중심 톤.",
+      "tagline": "인디고 블랙 바탕에 앰버 단색과 계측선으로 핵심 구간을 부각하는 시장 리포트입니다.",
       "mood": [
-        "결과 지향",
-        "명료한",
-        "구조적",
-        "실행 중심",
-        "컨설팅"
+        "정밀한",
+        "차분한",
+        "데이터 중심",
+        "계측기 같은",
+        "야간 관측"
       ],
       "occasion": [
-        "프로젝트 결과 보고",
-        "실행 로드맵",
-        "성장 전략",
-        "PE 듀딜리전스",
-        "경영진 워크숍"
+        "연간 시장 리포트",
+        "산업 동향 보고",
+        "경영진 데이터 브리핑",
+        "수요 전망 보고",
+        "전략연구소 정기 시장 보고"
       ],
       "tone": [
-        "실행적",
-        "명확한",
-        "결과 중심",
-        "구조적"
+        "분석적",
+        "절제된",
+        "임원급",
+        "근거 중심"
       ],
       "formality": "high",
-      "density": "high",
-      "scheme": "light",
-      "best_for": "프로젝트 결과 보고, 실행 로드맵, 성장 전략 발표, PE 듀딜리전스 등 명확한 결과와 실행을 강조하는 문서에 적합함.",
-      "avoid_for": "탐색적이거나 열린 질문 중심의 발표에는 톤이 단정적일 수 있음.",
+      "density": "medium",
+      "scheme": "dark",
+      "best_for": "연간 시장 리포트, 산업 데이터 브리핑, 수요 전망과 시나리오 보고처럼 시계열 숫자와 전망 범위를 경영진에게 보여 주는 발표에 적합함.",
+      "avoid_for": "감성 브랜딩, 제품 출시 행사, 사진 중심 발표처럼 데이터보다 분위기가 중요한 자리에는 건조하게 보일 수 있음.",
       "slide_count": 12
     },
     {
-      "slug": "bcg-green",
-      "name": "AI ROASTING 그린",
-      "aliases": [
-        "BCG",
-        "BCG 그린",
-        "보스턴컨설팅그룹",
-        "Boston Consulting Group"
-      ],
-      "tagline": "시그니처 다크 그린과 절제된 그리드. 사고의 깊이를 강조하는 프로페셔널형",
-      "mood": [
-        "지적인",
-        "사려 깊은",
-        "구조적",
-        "조용한 권위",
-        "컨설팅"
-      ],
-      "occasion": [
-        "전략 권고안",
-        "성장 점유율 분석",
-        "디지털 전환 로드맵",
-        "시니어 경영진 인사이트",
-        "포트폴리오 전략"
-      ],
-      "tone": [
-        "지적인",
-        "사려 깊은",
-        "학자적",
-        "구조적"
-      ],
-      "formality": "high",
-      "density": "medium-high",
-      "scheme": "light",
-      "best_for": "전략 권고안, 포트폴리오 분석, 성장 점유율 매트릭스, 시니어 경영진 대상 인사이트 등 깊이와 절제가 필요한 문서에 적합함.",
-      "avoid_for": "빠른 실행 보고나 데이터 중심의 대시보드형 발표에는 속도감이 부족할 수 있음.",
-      "slide_count": 13
-    },
-    {
       "slug": "black-yellow",
-      "name": "Studio",
-      "tagline": "Black canvas with electric-yellow type; high-voltage design studio aesthetic.",
+      "name": "브랜드 리뉴얼 제안",
+      "aliases": [
+        "Studio"
+      ],
+      "tagline": "흑색 바탕에 황색 글자를 쓴 고대비 디자인입니다. 디자인 스튜디오의 강렬한 인상입니다.",
       "mood": [
         "electric",
         "bold",
@@ -106,13 +72,53 @@
       "density": "medium",
       "scheme": "dark",
       "best_for": "Anything that should feel electric and design-led: studio credentials, creative agency pitches, brand showcases, art-direction reviews, fashion / sneaker brand work. Also a striking unexpected choice for tech, research, or business decks where the speaker wants the deck to *be* a brand statement.",
-      "avoid_for": "Contexts that should feel quiet or institutional — the black-and-electric-yellow palette is the loudest in the library.",
+      "avoid_for": "Contexts that should feel quiet or institutional, the black-and-electric-yellow palette is the loudest in the library.",
       "slide_count": 12
     },
     {
+      "slug": "board-preread",
+      "name": "이사회 사전 자료",
+      "aliases": [
+        "보드 프리리드",
+        "이사회 사전자료",
+        "프리리드",
+        "사전 배포 자료"
+      ],
+      "tagline": "도표 번호와 주석을 갖추고 결정 요청으로 마무리하는 이사회 사전 배포 자료입니다.",
+      "mood": [
+        "정밀한",
+        "절제된",
+        "문서형",
+        "신뢰감 있는",
+        "밀도 높은"
+      ],
+      "occasion": [
+        "이사회 사전 배포 자료",
+        "투자 심의 안건",
+        "경영위원회 보고서",
+        "감사위원회 검토 자료",
+        "중기 사업계획 승인"
+      ],
+      "tone": [
+        "분석적",
+        "건조한",
+        "임원급",
+        "결정 지향"
+      ],
+      "formality": "high",
+      "density": "high",
+      "scheme": "light",
+      "best_for": "이사회, 투자심의위원회처럼 참석자가 회의 전에 자료를 읽고 와서 승인, 동의, 논의를 정하는 자리에 적합함. 숫자가 장마다 맞물리는 재무 근거 문서에 맞음.",
+      "avoid_for": "현장에서 말로 끌고 가는 발표, 브랜드 캠페인, 감성 스토리텔링 피치에는 밀도가 높고 건조함.",
+      "slide_count": 10
+    },
+    {
       "slug": "bold-poster",
-      "name": "Bold Poster",
-      "tagline": "Editorial poster aesthetic with massive Shrikhand display and a single fire-engine red accent.",
+      "name": "포스터형 피치",
+      "aliases": [
+        "Bold Poster"
+      ],
+      "tagline": "대형 활자에 적색 강조 하나를 더한 디자인입니다. 포스터형 고강도 발표에 적합합니다.",
       "mood": [
         "bold",
         "editorial",
@@ -135,14 +141,55 @@
       "formality": "medium",
       "density": "low",
       "scheme": "light",
-      "best_for": "Anything that should land like a magazine cover: brand manifestos, founder vision decks, editorial / cultural pitches, creative reviews. Excellent any time you want a few words to feel like a poster — including unexpected fits like a tech keynote or a finance manifesto that wants to be quotable.",
-      "avoid_for": "Decks that need to communicate dense information per slide — the layout is built around a few large statements, not paragraphs of detail.",
+      "best_for": "Anything that should land like a magazine cover: brand manifestos, founder vision decks, editorial / cultural pitches, creative reviews. Excellent any time you want a few words to feel like a poster, including unexpected fits like a tech keynote or a finance manifesto that wants to be quotable.",
+      "avoid_for": "Decks that need to communicate dense information per slide, the layout is built around a few large statements, not paragraphs of detail.",
+      "slide_count": 10
+    },
+    {
+      "slug": "bulletin-navy",
+      "name": "개조식 추진 보고서",
+      "aliases": [
+        "개조식 네이비",
+        "개조식",
+        "추진계획",
+        "업무보고",
+        "공공 보고서"
+      ],
+      "tagline": "네이비 헤더와 보고 단계 표시 위에 □ ○ - ※ 개조식으로 구성한 결재용 추진계획 보고서입니다.",
+      "mood": [
+        "단정한",
+        "공식적",
+        "체계적",
+        "실무적",
+        "신뢰감 있는"
+      ],
+      "occasion": [
+        "전사 추진계획 보고",
+        "대표이사 업무보고",
+        "연간 사업계획",
+        "경영회의 안건",
+        "공공 보고서"
+      ],
+      "tone": [
+        "개조식",
+        "단정적",
+        "보고형",
+        "근거 중심"
+      ],
+      "formality": "high",
+      "density": "high",
+      "scheme": "light",
+      "best_for": "전사 추진계획, 연간 사업계획, 대표이사 업무보고, 경영회의 안건처럼 배경, 진단, 목표, 과제, 책임, 예산, 일정, 결정 요청을 한 흐름으로 결재받는 보고서에 적합함.",
+      "avoid_for": "브랜드 런칭, 크리에이티브 피치, 감성적인 비전 발표처럼 개조식 문서 톤이 딱딱하게 느껴지는 자리에는 맞지 않음.",
       "slide_count": 10
     },
     {
       "slug": "bw-typo",
-      "name": "Monochrome",
-      "tagline": "Ivory ledger paper with all-black type; Lora serif headlines, Jost body, no color at all.",
+      "name": "흑백 리서치 리포트",
+      "aliases": [
+        "Monochrome"
+      ],
+      "tagline": "아이보리 지면에 흑색 활자만 사용해 색 없이 타이포그래피로 전달하는 덱입니다.",
       "mood": [
         "restrained",
         "literary",
@@ -168,13 +215,16 @@
       "density": "high",
       "scheme": "light",
       "best_for": "Anything that should feel like a hand-typeset ledger: user research synthesis, white papers, longform reports, academic and policy briefs, advisory deliverables, bilingual EN/CN reports. Equally good for tech, design, or brand decks that want their words to be the only thing on the page.",
-      "avoid_for": "Decks that need visual personality or color-led storytelling — the all-ink palette is intentionally austere.",
+      "avoid_for": "Decks that need visual personality or color-led storytelling, the all-ink palette is intentionally austere.",
       "slide_count": 18
     },
     {
       "slug": "calm-classic",
-      "name": "Calm Classic",
-      "tagline": "Quiet warm-neutral palette with classical Playfair serifs; tasteful and unhurried.",
+      "name": "연간 사업 검토",
+      "aliases": [
+        "Calm Classic"
+      ],
+      "tagline": "따뜻한 중립색과 클래식 서체로 정제되고 차분한 인상을 주는 디자인입니다.",
       "mood": [
         "quiet",
         "considered",
@@ -198,14 +248,17 @@
       "formality": "high",
       "density": "low",
       "scheme": "light",
-      "best_for": "Anything that should feel quiet, considered, and grown-up: investment theses, white papers, advisory work, longform research, gallery / cultural decks. Also a strong choice for editorial features, founder reflections, or any deck where restraint is the message — including across tech and finance.",
-      "avoid_for": "Decks that need visual heat, multiple accents, or a sense of urgency — the warm-neutral palette is intentionally low-energy.",
+      "best_for": "Anything that should feel quiet, considered, and grown-up: investment theses, white papers, advisory work, longform research, gallery / cultural decks. Also a strong choice for editorial features, founder reflections, or any deck where restraint is the message, including across tech and finance.",
+      "avoid_for": "Decks that need visual heat, multiple accents, or a sense of urgency, the warm-neutral palette is intentionally low-energy.",
       "slide_count": 10
     },
     {
       "slug": "campaign-poster",
-      "name": "People's Platform (Block & Bold)",
-      "tagline": "Activist poster energy: blue, orange, red on cream, with Alfa Slab + Caveat Brush.",
+      "name": "캠페인 포스터",
+      "aliases": [
+        "People's Platform (Block & Bold)"
+      ],
+      "tagline": "크림 바탕에 청색, 주황, 적색을 배치한 디자인입니다. 캠페인, 커뮤니티 발표에 적합합니다.",
       "mood": [
         "activist",
         "loud",
@@ -229,14 +282,54 @@
       "formality": "medium-low",
       "density": "medium-high",
       "scheme": "light",
-      "best_for": "Anything that should feel honest, loud, and graphic: cultural commentary, manifestos, civic and community decks, design talks, campaign pitches. Excellent for founder-vision moments, mission statements, or any deck — including across industries — that wants protest-poster energy instead of corporate polish.",
-      "avoid_for": "Contexts where institutional restraint is the actual goal — the saturated political-poster palette commits hard to expressive energy.",
+      "best_for": "Anything that should feel honest, loud, and graphic: cultural commentary, manifestos, civic and community decks, design talks, campaign pitches. Excellent for founder-vision moments, mission statements, or any deck, including across industries, that wants protest-poster energy instead of corporate polish.",
+      "avoid_for": "Contexts where institutional restraint is the actual goal, the saturated political-poster palette commits hard to expressive energy.",
+      "slide_count": 10
+    },
+    {
+      "slug": "chapter-pitch",
+      "name": "투자 유치 피치",
+      "aliases": [
+        "챕터 피치",
+        "시리즈 A",
+        "스타트업 피치",
+        "시드 투자"
+      ],
+      "tagline": "흰 바탕에 네 가지 챕터 색과 색인 탭으로 초기 투자 피치를 장별로 구분하는 덱입니다.",
+      "mood": [
+        "밝은",
+        "명료한",
+        "숫자 중심",
+        "경쾌한",
+        "초기 단계"
+      ],
+      "occasion": [
+        "시드에서 시리즈 A 투자 유치",
+        "데모데이",
+        "엔젤과 액셀러레이터 미팅",
+        "정부 지원사업 발표",
+        "신사업 사내 피치"
+      ],
+      "tone": [
+        "단정한",
+        "근거 중심",
+        "친근한",
+        "투자자 친화"
+      ],
+      "formality": "medium",
+      "density": "medium",
+      "scheme": "light",
+      "best_for": "시드에서 시리즈 A 사이의 스타트업이 문제, 해결, 트랙션, 단위경제, 시장, 경쟁, 팀, 투자 요청을 장별 챕터로 나눠 설명하는 피치에 적합함.",
+      "avoid_for": "숫자가 큰 후기 라운드 로드쇼, 무게감이 필요한 이사회 보고, 색을 절제해야 하는 위기 대응 문서에는 밝기가 과함.",
       "slide_count": 10
     },
     {
       "slug": "color-block",
-      "name": "Color Block",
-      "tagline": "Neobrutalist deck with pastel-neon color blocks and chunky black borders.",
+      "name": "컬러 블록 제안서",
+      "aliases": [
+        "Color Block"
+      ],
+      "tagline": "파스텔 색면에 굵은 흑색 윤곽선을 둘러 산뜻하고 대담한 인상을 주는 디자인입니다.",
       "mood": [
         "bold",
         "playful",
@@ -265,8 +358,11 @@
     },
     {
       "slug": "colorful-creative",
-      "name": "Creative Mode",
-      "tagline": "Cream paper canvas with confident multi-color (green, pink, orange, yellow) accents and Archivo Black display.",
+      "name": "크리에이티브 리브랜딩",
+      "aliases": [
+        "Creative Mode"
+      ],
+      "tagline": "크림 바탕에 녹색, 분홍, 주황, 황색을 고루 배치한 밝고 경쾌한 디자인입니다.",
       "mood": [
         "creative",
         "confident",
@@ -289,42 +385,99 @@
       "density": "medium-high",
       "scheme": "light",
       "best_for": "Anything that should feel design-led and confident: creative agency pitches, design studio decks, ad shop credentials, brand creative reviews, art-direction reviews. Also a great unexpected pick for a tech talk, research findings, or finance review when the speaker wants to lead with taste rather than convention.",
-      "avoid_for": "Contexts that demand institutional restraint and a quiet authority — the saturated multi-accent palette will read as expressive, not formal.",
+      "avoid_for": "Contexts that demand institutional restraint and a quiet authority, the saturated multi-accent palette will read as expressive, not formal.",
       "slide_count": 8
     },
     {
-      "slug": "coral",
-      "name": "Coral",
-      "tagline": "Cream and coral on near-black, set in oversized Bebas Neue.",
+      "slug": "commercial-review",
+      "name": "분기 영업 리뷰",
+      "aliases": [
+        "커머셜 리뷰",
+        "QBR",
+        "분기 영업 리뷰",
+        "세일즈 리뷰",
+        "영업 실적 보고",
+        "파이프라인 리뷰",
+        "GTM 리뷰"
+      ],
+      "tagline": "모든 장 상단의 시세 띠에 핵심 지표 7개를 고정하고 분기 수주, 커버리지, ARR, 차기 전망을 수치로 보고하는 영업 리뷰 덱입니다.",
       "mood": [
-        "bold",
-        "warm",
-        "modern",
-        "confident"
+        "숫자 중심의",
+        "단단한",
+        "시세판 같은",
+        "절제된",
+        "결정 지향의"
       ],
       "occasion": [
-        "fashion / beauty pitch",
-        "fitness brand",
-        "F&B brand deck",
-        "lifestyle launch",
-        "creative agency"
+        "분기 영업 리뷰(QBR)",
+        "CEO 파이프라인 점검",
+        "영업 포캐스트 콜",
+        "GTM 전략 회의",
+        "연간 영업 계획 중간 점검"
       ],
       "tone": [
-        "graphic",
-        "punchy",
-        "magazine"
+        "직설적",
+        "실적 중심",
+        "임원급",
+        "실행 지향"
       ],
-      "formality": "medium",
+      "formality": "high",
       "density": "medium",
       "scheme": "mixed",
-      "best_for": "Anything that should feel warm-graphic and editorial: fashion, beauty, fitness, F&B, lifestyle brands, agency credentials. Just as strong for a creator portfolio, a manifesto, or a tech / research deck that wants warmth and a single bold accent instead of corporate cool.",
-      "avoid_for": "Contexts that should feel quiet or institutional — the coral accent and oversized Bebas Neue commit hard to a confident magazine voice.",
+      "best_for": "CRO, 영업본부장이 CEO와 경영위원에게 분기 수주 실적, 세그먼트와 채널 구성, 파이프라인 커버리지, 영업 주기, 거래 집중도, ARR 증감과 해지, 다음 분기 전망을 보고하고 승인을 받는 자리에 맞음. 목표 대비 진도와 상한 대비 실적이 핵심인 B2B 영업 리뷰에 적합함.",
+      "avoid_for": "목표 수치가 없는 브랜드 캠페인, 감성 스토리텔링, 투자 유치 피치, 회의 전에 혼자 읽는 장문 사전 배포 자료에는 맞지 않음.",
       "slide_count": 10
     },
     {
+      "slug": "consulting-deck",
+      "name": "전략 컨설팅 보고서",
+      "aliases": [
+        "컨설팅 덱",
+        "Consulting Deck",
+        "컨설팅",
+        "전략 컨설팅 스타일",
+        "Strategy Consulting Style",
+        "경영 컨설팅",
+        "이사회 보고서",
+        "전략 컨설팅",
+        "액션 타이틀"
+      ],
+      "tagline": "흰 바탕에 딥 네이비 강조 장을 두고 액션 타이틀로 결론을 먼저 말하고, 폭포, 가치·용이성 버블, 간트, 민감도 차트로 근거를 쌓는 전략 컨설팅 덱입니다.",
+      "mood": [
+        "전략적",
+        "권위 있는",
+        "구조적",
+        "데이터 중심",
+        "컨설팅"
+      ],
+      "occasion": [
+        "전략 보고서",
+        "이사회 발표",
+        "경영진 발표",
+        "AI 전략 수립",
+        "투자 의사결정",
+        "컨설팅 산출물"
+      ],
+      "tone": [
+        "분석적",
+        "차분한",
+        "임원급",
+        "구조적"
+      ],
+      "formality": "high",
+      "density": "high",
+      "scheme": "mixed",
+      "best_for": "이사회와 경영진에게 전략, 투자, 조직 결정을 요청하는 고격식 문서에 적합함. 상황, 문제, 해법 스토리라인과 가치 폭포, 가치·용이성 버블 차트, 투자 회수, 민감도, 18개월 로드맵 차트를 기본으로 갖춤.",
+      "avoid_for": "캐주얼한 팀 미팅이나 크리에이티브 피치에는 톤이 무거울 수 있음.",
+      "slide_count": 16
+    },
+    {
       "slug": "dark-magazine",
-      "name": "Dark Magazine",
-      "tagline": "어두운 매거진 캔버스에 단 하나의 오렌지 악센트가 박힌 에디토리얼 데크.",
+      "name": "매거진형 연간 리뷰",
+      "aliases": [
+        "Dark Magazine"
+      ],
+      "tagline": "어두운 바탕에 오렌지 강조색 하나로 매거진 표지 같은 인상을 주는 덱입니다.",
       "mood": [
         "editorial",
         "dramatic",
@@ -352,40 +505,49 @@
       "slide_count": 20
     },
     {
-      "slug": "earth-archive",
-      "name": "Stencil & Tablet",
-      "tagline": "Bone paper with stencil-cut headlines and a six-color earth palette: archaeology meets brand.",
+      "slug": "figure-report",
+      "name": "산업 분석 리포트",
+      "aliases": [
+        "피겨 리포트",
+        "산업 리포트",
+        "리서치 리포트",
+        "인포그래픽 리포트"
+      ],
+      "tagline": "색은 데이터에만 사용하고 모든 도표에 FIG 번호, 단위, 출처를 명기하는 산업 리포트입니다.",
       "mood": [
-        "archival",
-        "earthy",
-        "tactile",
-        "considered",
-        "graphic"
+        "분석적",
+        "정밀한",
+        "데이터 중심",
+        "리서치",
+        "절제된"
       ],
       "occasion": [
-        "museum / cultural institution",
-        "art / architecture brand",
-        "longform research",
-        "heritage / craft brand",
-        "manifesto"
+        "산업 동향 리포트",
+        "시장 전망 보고",
+        "임원 리서치 브리핑",
+        "투자 검토 자료",
+        "연구소 정기 간행물"
       ],
       "tone": [
-        "weighty",
-        "considered",
-        "tactile",
-        "literary"
+        "객관적",
+        "근거 중심",
+        "임원급",
+        "차분한"
       ],
-      "formality": "medium-high",
-      "density": "medium",
+      "formality": "high",
+      "density": "high",
       "scheme": "light",
-      "best_for": "Anything that should feel archival, tactile, and weighty-graphic: museum and cultural-institution decks, art / architecture brands, longform research, heritage and craft brands, manifestos. A great choice anytime — including across tech and business — when you want the deck to feel like a field manual rather than a slide deck.",
-      "avoid_for": "Contexts that demand digital-native polish or playful pop — the stencil-cut display and earth-tone palette commit to a deliberate analog feel.",
-      "slide_count": 11
+      "best_for": "연구소나 전략실이 내는 산업 동향 리포트, 시장 규모와 전망, 부문 구성 변화처럼 차트가 주인공인 임원 보고에 적합함.",
+      "avoid_for": "차트 없이 메시지만 전하는 비전 발표, 감성 브랜드 피치, 캐주얼한 팀 공유에는 밀도가 높음.",
+      "slide_count": 10
     },
     {
       "slug": "forest-green",
-      "name": "Grove",
-      "tagline": "Forest-green canvas with cream type, classical Playfair serifs, and a single rust accent.",
+      "name": "브랜드 전략 제안",
+      "aliases": [
+        "Grove"
+      ],
+      "tagline": "짙은 녹색 바탕에 크림색 글자를 쓴 디자인입니다. 자연, 웰니스 브랜드에 적합합니다.",
       "mood": [
         "organic",
         "considered",
@@ -412,13 +574,16 @@
       "density": "medium",
       "scheme": "mixed",
       "best_for": "Anything that should feel organic, considered, and grown-up: sustainability and wellness brands, outdoor / nature products, wineries and restaurants, literary or arts decks, advisory deliverables, bilingual EN/CN reports. Also a calm, distinctive choice for tech, research, or business decks that want patience over urgency.",
-      "avoid_for": "Decks that need neon energy or rapid-fire pop — the forest-green canvas and Playfair serif commit to a slow, classical voice.",
+      "avoid_for": "Decks that need neon energy or rapid-fire pop, the forest-green canvas and Playfair serif commit to a slow, classical voice.",
       "slide_count": 12
     },
     {
       "slug": "grid-blue",
-      "name": "Grid Blue",
-      "tagline": "Electric cobalt italic serifs on a graph-paper canvas, anchored by stair-stepped pixel-glitch decorations and slim hairline rules.",
+      "name": "모눈 트렌드 리포트",
+      "aliases": [
+        "Grid Blue"
+      ],
+      "tagline": "모눈종이 바탕에 짙은 청색 서체를 쓴 디자인입니다. 리서치, 디자인 리포트에 적합합니다.",
       "mood": [
         "editorial",
         "design-research",
@@ -446,87 +611,276 @@
       "density": "medium",
       "scheme": "light",
       "best_for": "Anything that should feel like a quietly serious design / research bulletin, art publication, or curated trend report. Strong for studio annuals, agency capabilities decks, design-research publications, architecture / art / academic decks, and any deck wanting one strict accent colour and a printed-ledger calmness rather than corporate polish.",
-      "avoid_for": "Decks that need warmth, multi-colour energy, or a casual / playful voice — the strict cobalt + cream + grid palette is intentionally austere.",
+      "avoid_for": "Decks that need warmth, multi-colour energy, or a casual / playful voice, the strict cobalt + cream + grid palette is intentionally austere.",
       "slide_count": 8
     },
     {
-      "slug": "kearney-purple",
-      "name": "커니 퍼플",
+      "slug": "horizon-board",
+      "name": "이사회 의결 문서",
       "aliases": [
-        "커니",
-        "커니 퍼플",
-        "Kearney",
-        "Kearney Purple"
+        "호라이즌 보드",
+        "이사회",
+        "이사회 보고",
+        "중장기 전략",
+        "의안"
       ],
-      "tagline": "화이트 캔버스 위 시그니처 퍼플 레일과 가는 숫자. 운영·조달 혁신 보고에 맞춘 실행형 톤.",
+      "tagline": "상아색 지면에 먹색 세리프 결론을 배치하고, 주홍 인장으로 의결 요청을 표시하는 이사회 문서입니다.",
       "mood": [
-        "실행 중심",
-        "정밀한",
-        "구조적",
-        "운영 지향",
-        "컨설팅"
-      ],
-      "occasion": [
-        "운영 혁신 보고",
-        "조달·공급망 전략",
-        "비용 절감 프로그램",
-        "최고 경영진 의사결정",
-        "PMO 진행 보고"
-      ],
-      "tone": [
-        "단정한",
-        "수치 중심",
-        "실행적",
-        "절제된"
-      ],
-      "formality": "high",
-      "density": "high",
-      "scheme": "light",
-      "best_for": "운영 혁신, 조달·공급망 전략, 비용 절감 프로그램, 최고 경영진 의사결정 요청 등 수치와 실행 계획을 함께 보여야 하는 고격식 보고에 적합함.",
-      "avoid_for": "브랜드 무드나 감성 스토리텔링이 중심인 발표, 탐색적 워크숍에는 톤이 건조할 수 있음.",
-      "slide_count": 10
-    },
-    {
-      "slug": "mckinsey-navy",
-      "name": "AI ROASTING 블루",
-      "aliases": [
-        "맥킨지",
-        "맥킨지 네이비",
-        "McKinsey",
-        "McKinsey Navy"
-      ],
-      "tagline": "딥 네이비 캔버스, 풍부한 여백, 액션 타이틀 구조의 시그니처 무드.",
-      "mood": [
-        "전략적",
+        "격식 있는",
+        "절제된",
         "권위 있는",
-        "구조적",
-        "데이터 중심",
-        "컨설팅"
+        "문서적",
+        "단단한"
       ],
       "occasion": [
-        "전략 보고서",
-        "경영진 발표",
-        "M&A 자문",
-        "컨설팅 산출물",
-        "이사회 발표"
+        "이사회 보고",
+        "중장기 전략 보고",
+        "자본 배분 계획",
+        "지주사 포트폴리오 재편",
+        "의결 요청 안건"
       ],
       "tone": [
         "분석적",
-        "차분한",
         "임원급",
-        "구조적"
+        "단정한",
+        "결론 중심"
       ],
       "formality": "high",
       "density": "high",
       "scheme": "mixed",
-      "best_for": "전략 보고서, 경영진 대상 발표, M&A 자문 산출물, 이사회 브리핑 등 권위와 구조가 필요한 고격식 문서에 적합함.",
-      "avoid_for": "캐주얼한 팀 미팅이나 크리에이티브 피치에는 톤이 무거울 수 있음.",
-      "slide_count": 14
+      "best_for": "지주사·대기업의 이사회 보고, 중장기 전략과 자본 배분 계획, 포트폴리오 재편, 의결 요청 안건처럼 결론과 숫자를 한 장씩 의결받는 고격식 문서에 맞음.",
+      "avoid_for": "캐주얼한 팀 공유, 제품 런칭, 크리에이티브 피치처럼 가볍고 화려한 톤이 필요한 발표에는 무거움.",
+      "slide_count": 10
+    },
+    {
+      "slug": "impact-blocks",
+      "name": "ESG 임팩트 리포트",
+      "aliases": [
+        "임팩트 블록",
+        "ESG 보고",
+        "임팩트 리포트",
+        "연차 보고서"
+      ],
+      "tagline": "흰 바탕 위 단색 블록 하나하나가 데이터 단위가 되는 연차 임팩트 리포트입니다.",
+      "mood": [
+        "명료한",
+        "단단한",
+        "데이터 중심",
+        "인포그래픽",
+        "신뢰감 있는"
+      ],
+      "occasion": [
+        "ESG 연차 보고",
+        "사회공헌 성과 보고",
+        "이사회 지속가능경영 보고",
+        "재단 연차 보고서",
+        "이해관계자 설명회"
+      ],
+      "tone": [
+        "사실 중심",
+        "절제된",
+        "임원급",
+        "보고서형"
+      ],
+      "formality": "high",
+      "density": "high",
+      "scheme": "mixed",
+      "best_for": "ESG·사회공헌 연차 보고, 재단 임팩트 리포트, 이사회 지속가능경영 보고처럼 성과 숫자를 목표 대비로 촘촘하게 보여줘야 하는 자리에 맞음.",
+      "avoid_for": "숫자가 적은 비전 발표나 감성 브랜드 피치에는 블록 밀도가 무겁게 느껴질 수 있음.",
+      "slide_count": 10
+    },
+    {
+      "slug": "infra-ledger",
+      "name": "펀드 운용 보고서",
+      "aliases": [
+        "인프라 레저",
+        "LP 총회",
+        "펀드 보고",
+        "투자자 보고"
+      ],
+      "tagline": "미색 제도 용지에 잉크 선과 표제란으로 펀드 실적을 도면처럼 정리하는 투자자 보고서입니다.",
+      "mood": [
+        "정밀한",
+        "기술 도면",
+        "절제된",
+        "신뢰감 있는",
+        "데이터 중심"
+      ],
+      "occasion": [
+        "LP 연례 총회",
+        "인프라·실물자산 펀드 운용 보고",
+        "투자자 반기 보고",
+        "자산별 운영 실적 보고",
+        "투자위원회 보고"
+      ],
+      "tone": [
+        "사실 위주",
+        "차분한",
+        "임원급",
+        "검증 가능한"
+      ],
+      "formality": "high",
+      "density": "high",
+      "scheme": "light",
+      "best_for": "인프라·부동산·실물자산 펀드의 LP 총회, 투자자 정기 보고, 자산별 운영 실적과 분배·NAV를 숫자로 검증해야 하는 보고에 적합함.",
+      "avoid_for": "감성 브랜딩, 신제품 출시, 캐주얼한 팀 회의처럼 도면 문법과 높은 정보 밀도가 무겁게 느껴지는 자리에는 맞지 않음.",
+      "slide_count": 10
+    },
+    {
+      "slug": "iso-platform",
+      "name": "시스템 구축 제안서",
+      "aliases": [
+        "아이소 플랫폼",
+        "아키텍처 제안",
+        "B2B 제안서",
+        "플랫폼 소개"
+      ],
+      "tagline": "쿨그레이 바탕 위 30도 등각 블록으로 시스템 구조와 전환 효과를 설명하는 B2B 제안서입니다.",
+      "mood": [
+        "정밀한",
+        "기술적",
+        "차분한",
+        "구조적",
+        "신뢰감 있는"
+      ],
+      "occasion": [
+        "B2B 플랫폼 제안",
+        "시스템 아키텍처 설명",
+        "IT 전환 계획 보고",
+        "CIO·COO 대상 발표",
+        "SaaS 고객 제안"
+      ],
+      "tone": [
+        "분석적",
+        "담백한",
+        "임원급",
+        "기술 중심"
+      ],
+      "formality": "high",
+      "density": "medium",
+      "scheme": "light",
+      "best_for": "SaaS, 클라우드, 물류 플랫폼의 아키텍처 제안, 레거시 통합과 전환 계획, IT 투자 효과 보고처럼 시스템 구조를 입체로 보여야 하는 B2B 발표에 적합함.",
+      "avoid_for": "감성 브랜딩, 소비자 캠페인, 사람과 현장 사진이 중심인 발표에는 지나치게 기계적으로 보일 수 있음.",
+      "slide_count": 10
+    },
+    {
+      "slug": "isotype-review",
+      "name": "인포그래픽 인력 리포트",
+      "aliases": [
+        "아이소타입 리뷰",
+        "싱크탱크 리포트",
+        "그래픽 리포트",
+        "정책 브리핑"
+      ],
+      "tagline": "신문지 회색 지면에 인물 기호로 인원을 집계하는 싱크탱크형 그래픽 리포트입니다.",
+      "mood": [
+        "차분한",
+        "분석적",
+        "저널리즘",
+        "신뢰감 있는",
+        "인간 중심"
+      ],
+      "occasion": [
+        "정책 브리핑",
+        "ESG·사회 영향 보고",
+        "인력 계획 보고",
+        "경영회의 안건 보고",
+        "연구소 정기 리포트"
+      ],
+      "tone": [
+        "객관적",
+        "서술적",
+        "절제된",
+        "임원급"
+      ],
+      "formality": "high",
+      "density": "medium",
+      "scheme": "mixed",
+      "best_for": "인력 고령화, 지역 일자리, 사회 영향처럼 사람 수가 핵심인 주제를 경영진에게 그래픽 리포트로 보고할 때 적합함.",
+      "avoid_for": "제품 출시나 마케팅 피치처럼 에너지와 색이 필요한 발표, 사람 수로 셀 수 없는 재무 지표 위주의 보고에는 맞지 않음.",
+      "slide_count": 10
+    },
+    {
+      "slug": "keynote-mono",
+      "name": "CEO 키노트",
+      "aliases": [
+        "키노트 모노",
+        "CEO 키노트",
+        "타운홀",
+        "전사 발표"
+      ],
+      "tagline": "흑백 무대를 교차하며 한 장에 한 메시지를 민트 강조색으로 비추는 CEO 키노트입니다.",
+      "mood": [
+        "절제된",
+        "무대형",
+        "선언적",
+        "여백 중심",
+        "자신감 있는"
+      ],
+      "occasion": [
+        "CEO 타운홀",
+        "전사 발표",
+        "연말 성과 공유",
+        "전략 전환 선포",
+        "신년 키노트"
+      ],
+      "tone": [
+        "단호한",
+        "간결한",
+        "리더십",
+        "투명한"
+      ],
+      "formality": "high",
+      "density": "low",
+      "scheme": "mixed",
+      "best_for": "CEO 타운홀, 전사 발표, 연말 성과 공유처럼 한 장에 한 메시지를 크게 말하고 숫자 몇 개로 방향을 선언하는 자리에 적합함.",
+      "avoid_for": "숫자와 표가 빽빽한 이사회 보고서나 컨설팅식 분석 문서에는 정보 밀도가 낮아 맞지 않음.",
+      "slide_count": 10
+    },
+    {
+      "slug": "marker-brief",
+      "name": "경영진 데이터 브리핑",
+      "aliases": [
+        "마커 브리프",
+        "데이터 브리핑",
+        "리서치 브리핑",
+        "경영진 브리핑"
+      ],
+      "tagline": "순백 지면에 핵심 수치 하나만 형광으로 강조하는 경영진 데이터 브리핑입니다.",
+      "mood": [
+        "명료한",
+        "분석적",
+        "절제된",
+        "데이터 중심",
+        "보고서형"
+      ],
+      "occasion": [
+        "경영진 데이터 브리핑",
+        "원인 분석 보고",
+        "리서치 결과 공유",
+        "경영위원회 결정 요청",
+        "월간 지표 리뷰"
+      ],
+      "tone": [
+        "단정한",
+        "객관적",
+        "임원급",
+        "근거 중심"
+      ],
+      "formality": "high",
+      "density": "medium",
+      "scheme": "light",
+      "best_for": "전략팀이나 데이터팀이 CEO와 경영진에게 지표 변화의 원인과 대응안을 보고하고 결정을 요청하는 브리핑에 적합함.",
+      "avoid_for": "브랜드 캠페인, 감성 피치, 사진 중심 발표처럼 색과 이미지가 주인공인 덱에는 맞지 않음.",
+      "slide_count": 10
     },
     {
       "slug": "navy-gold",
-      "name": "Signal",
-      "tagline": "Deep navy canvas with bone paper and a single muted-gold accent; institutional with quiet weight.",
+      "name": "격식형 전략 검토",
+      "aliases": [
+        "Signal"
+      ],
+      "tagline": "남색 바탕에 금색 강조를 더한 격식형 디자인입니다. 이사회, IR, 정책 보고에 적합합니다.",
       "mood": [
         "institutional",
         "trustworthy",
@@ -552,13 +906,16 @@
       "density": "high",
       "scheme": "mixed",
       "best_for": "Anything that should feel weighty, considered, and credibly institutional: investor decks, board presentations, consulting deliverables, legal / policy briefs, advisory pitches. Also a strong choice for tech, research, or brand work that wants to read as quietly authoritative rather than loud.",
-      "avoid_for": "Contexts that should feel hot, fast, or intentionally playful — the navy + gold restraint commits to a sober voice.",
+      "avoid_for": "Contexts that should feel hot, fast, or intentionally playful, the navy + gold restraint commits to a sober voice.",
       "slide_count": 18
     },
     {
       "slug": "navy-library",
-      "name": "Vellum",
-      "tagline": "Deep navy canvas with warm-yellow italic Cormorant serifs and a single dusty teal accent. A quiet, scholarly aesthetic.",
+      "name": "리서치 에세이",
+      "aliases": [
+        "Vellum"
+      ],
+      "tagline": "짙은 남색 바탕에 따뜻한 황색 글씨를 쓴 디자인입니다. 논문, 리서치 보고서에 적합합니다.",
       "mood": [
         "scholarly",
         "literary",
@@ -584,14 +941,17 @@
       "formality": "high",
       "density": "low",
       "scheme": "dark",
-      "best_for": "Anything that should feel scholarly, literary, and quietly intelligent: research synthesis, white papers, academic and policy briefs, advisory deliverables, longform editorial pieces, founder reflections. Equally strong for any deck — including tech, business, or creator work — that wants a calm, considered atmosphere instead of energetic visuals.",
-      "avoid_for": "Contexts that need visual heat or pop — the navy + warm-yellow italic-Cormorant aesthetic is intentionally low-tempo.",
+      "best_for": "Anything that should feel scholarly, literary, and quietly intelligent: research synthesis, white papers, academic and policy briefs, advisory deliverables, longform editorial pieces, founder reflections. Equally strong for any deck, including tech, business, or creator work, that wants a calm, considered atmosphere instead of energetic visuals.",
+      "avoid_for": "Contexts that need visual heat or pop, the navy + warm-yellow italic-Cormorant aesthetic is intentionally low-tempo.",
       "slide_count": 9
     },
     {
       "slug": "neon-pixel",
-      "name": "Neon Pixel",
-      "tagline": "Pixel-art neon arcade aesthetic on a deep navy void.",
+      "name": "픽셀 게임 발표",
+      "aliases": [
+        "Neon Pixel"
+      ],
+      "tagline": "어두운 우주 배경에 네온 픽셀 아트를 쓴 디자인입니다. 게임형 발표에 적합합니다.",
       "mood": [
         "retro-tech",
         "playful",
@@ -616,13 +976,16 @@
       "density": "medium",
       "scheme": "dark",
       "best_for": "Anything that should feel like a CRT screen at 2am: cyberpunk, gaming, web3, indie dev tools, hackathon demos. Just as good for a tech talk that wants to lean into nostalgic-digital craft, a synthwave brand deck, or a creative review that wants to feel like a console.",
-      "avoid_for": "Contexts where the dark neon palette would actively work against the message — quiet institutional finance disclosures, healthcare patient-facing materials, traditional luxury.",
+      "avoid_for": "Contexts where the dark neon palette would actively work against the message, quiet institutional finance disclosures, healthcare patient-facing materials, traditional luxury.",
       "slide_count": 10
     },
     {
       "slug": "neon-yellow",
-      "name": "Neo-Grid Bold",
-      "tagline": "Editorial neo-brutalism with a single neon yellow accent on off-white paper.",
+      "name": "스타트업 실적 발표",
+      "aliases": [
+        "Neo-Grid Bold"
+      ],
+      "tagline": "흰 지면에 형광 황색 강조 하나를 더한 강렬하고 현대적인 디자인입니다.",
       "mood": [
         "confident",
         "punchy",
@@ -647,44 +1010,54 @@
       "density": "high",
       "scheme": "light",
       "best_for": "Anything that should feel confident and editorial-graphic: design-led pitches, brand work, founder talks, conference keynotes. Excellent for stat-heavy slides, comparisons, and process flows. Just as strong for tech, research, or finance when the speaker wants to read as design-led rather than corporate.",
-      "avoid_for": "Contexts that need to feel quiet, traditional, or warm — the neon-yellow accent and uppercase display commit to a confident editorial voice.",
+      "avoid_for": "Contexts that need to feel quiet, traditional, or warm, the neon-yellow accent and uppercase display commit to a confident editorial voice.",
       "slide_count": 13
     },
     {
-      "slug": "night-pink",
-      "name": "Pink Script — After Hours",
-      "tagline": "Black canvas, hot pink accent, pearl-cream paper, Instrument Serif headlines: late-night editorial luxury.",
+      "slug": "newsroom-brief",
+      "name": "사내 뉴스레터",
+      "aliases": [
+        "뉴스룸 브리프",
+        "CEO 레터",
+        "사내 신문",
+        "사내 브리핑",
+        "뉴스레터"
+      ],
+      "tagline": "신문 용지에 제호와 단 괘선, 세리프 헤드라인으로 월간 소식을 1면처럼 편집한 사내 브리핑입니다.",
       "mood": [
-        "nocturnal",
-        "moody",
-        "intentional",
-        "luxe",
-        "expressive"
+        "신문 지면",
+        "단정한",
+        "밀도 있는",
+        "신뢰감 있는",
+        "사내 소통"
       ],
       "occasion": [
-        "fashion brand deck",
-        "creator personal brand",
-        "after-hours product (nightlife / dating / spirits)",
-        "luxury launch",
-        "editorial feature"
+        "대표이사 월간 레터",
+        "전 직원 월간 브리핑",
+        "타운홀 미팅",
+        "분기 실적 사내 공유",
+        "사내 뉴스레터"
       ],
       "tone": [
-        "literary",
-        "sultry",
-        "considered",
-        "magazine"
+        "보도형",
+        "차분한",
+        "근거 중심",
+        "직원 친화적"
       ],
-      "formality": "medium-high",
-      "density": "low",
-      "scheme": "dark",
-      "best_for": "Anything that should feel nocturnal, intentional, and a little luxe: fashion brand decks, creator personal brands, after-hours / nightlife / spirits launches, luxury product reveals, editorial features. Also a striking unexpected pick for a tech keynote, research synthesis, or business pitch that wants to land with magnetic confidence.",
-      "avoid_for": "Daytime corporate-professional and traditional B2B contexts where the dark canvas with hot-pink accent reads as too styled or too expressive.",
-      "slide_count": 9
+      "formality": "medium",
+      "density": "high",
+      "scheme": "light",
+      "best_for": "대표이사나 경영진이 전 직원에게 한 달 실적, 수주, 고객 사례, 인사 소식, 다음 달 일정을 사내 신문 1면처럼 전하는 월간 브리핑과 타운홀 자료에 적합함.",
+      "avoid_for": "투자자 대상 IR, 감성 위주 브랜드 캠페인, 숫자가 거의 없는 비전 선포처럼 기사 밀도와 괘선 문법이 맞지 않는 발표에는 어울리지 않음.",
+      "slide_count": 10
     },
     {
       "slug": "olive-modern",
-      "name": "Mat",
-      "tagline": "Dark sage canvas with bone paper and burnt-orange accent; mid-century modern with wood undertones.",
+      "name": "제품 출시 리뷰",
+      "aliases": [
+        "Mat"
+      ],
+      "tagline": "올리브색 바탕에 크림과 주황 강조색을 쓴 디자인입니다. 건축, 인테리어, 공예 브랜드에 적합합니다.",
       "mood": [
         "warm-modern",
         "considered",
@@ -709,73 +1082,53 @@
       "density": "medium",
       "scheme": "mixed",
       "best_for": "Anything that should feel mid-century, tactile, and intentional: design studio credentials, architecture / interior brands, ceramics / craft / furniture, advisory decks. Also a warm, distinctive choice for tech, research, or business decks that want a considered analog feel instead of digital-cool.",
-      "avoid_for": "Contexts that need fast tech energy or institutional restraint — the muted sage and burnt-orange palette is intentionally warm and slow.",
+      "avoid_for": "Contexts that need fast tech energy or institutional restraint, the muted sage and burnt-orange palette is intentionally warm and slow.",
       "slide_count": 9
     },
     {
-      "slug": "pastel-card",
-      "name": "Pastel Card",
-      "tagline": "Modular pill-shaped cards on warm bone with a full pastel-pop palette.",
+      "slug": "overlay-brief",
+      "name": "주민 설명회 자료",
+      "aliases": [
+        "오버레이 브리프",
+        "주민 설명회",
+        "이해관계자 브리핑",
+        "정책 설명"
+      ],
+      "tagline": "현행 도면 위에 계획 레이어를 한 장씩 겹쳐 변경 지점을 제시하는 공개 브리핑입니다.",
       "mood": [
-        "playful",
-        "modern",
-        "warm",
-        "fresh",
-        "fun"
+        "투명한",
+        "차분한",
+        "공적인",
+        "설명적인",
+        "정돈된"
       ],
       "occasion": [
-        "lifestyle brand",
-        "creator portfolio",
-        "DTC product launch",
-        "wellness or beauty pitch",
-        "Y2K-tinged brand work"
+        "주민 설명회",
+        "지자체·의회 보고",
+        "가맹점주 설명회",
+        "이해관계자 브리핑",
+        "정책 변경 안내"
       ],
       "tone": [
-        "upbeat",
-        "graphic",
-        "approachable",
-        "cool"
+        "평이한",
+        "근거 중심",
+        "공개적",
+        "책임 있는"
       ],
-      "formality": "medium-low",
+      "formality": "high",
       "density": "medium",
       "scheme": "light",
-      "best_for": "Anything that should feel modular, modern, and a little Y2K: lifestyle brands, creator portfolios, DTC launches, beauty / wellness, agency credentials. Also fun for a playful tech demo or a research deck that wants pop-art clarity instead of gravitas.",
-      "avoid_for": "Contexts that require traditional institutional weight — the capsule shapes and pastel pops actively soften authority.",
-      "slide_count": 10
-    },
-    {
-      "slug": "peach-tone",
-      "name": "Playful",
-      "tagline": "Sun-warm peach background with Syne display: a friendly indie launch deck.",
-      "mood": [
-        "warm",
-        "approachable",
-        "indie",
-        "friendly"
-      ],
-      "occasion": [
-        "creator portfolio",
-        "indie product launch",
-        "lifestyle brand",
-        "small-business pitch",
-        "newsletter / community"
-      ],
-      "tone": [
-        "upbeat",
-        "informal",
-        "welcoming"
-      ],
-      "formality": "low",
-      "density": "medium",
-      "scheme": "light",
-      "best_for": "Anything that should feel warm, indie, and approachable: creator portfolios, indie product launches, lifestyle brands, small-business pitches, newsletter / community decks. Also welcoming for any deck — including tech or research — that wants to feel friendly and human rather than corporate.",
-      "avoid_for": "Contexts where institutional credibility matters more than warmth — the peach palette is intentionally informal.",
+      "best_for": "현행 상태 위에 계획 변경을 겹쳐 보여야 하는 주민 설명회, 의회·지자체 보고, 가맹점 재편 설명회, 공사·이전·재배치 안내처럼 전후 비교와 영향, 완화책, 일정을 공개 자리에서 설명할 때 적합함.",
+      "avoid_for": "투자 유치 피치, 브랜드 캠페인, 내부 실적 리뷰처럼 겹쳐 볼 현행 밑그림이 없는 발표에는 장치가 남음.",
       "slide_count": 10
     },
     {
       "slug": "pin-note",
-      "name": "Pin & Paper",
-      "tagline": "Yellow paper with safety-pin illustrations, ink-blue handwritten Caveat, paper-grain texture.",
+      "name": "메모 보드 발표",
+      "aliases": [
+        "Pin & Paper"
+      ],
+      "tagline": "황색 메모지에 핀 도안과 손글씨를 더한 수공예풍 디자인입니다.",
       "mood": [
         "crafted",
         "handmade",
@@ -799,14 +1152,55 @@
       "formality": "medium",
       "density": "medium",
       "scheme": "light",
-      "best_for": "Anything that should feel hand-crafted, warm, and literary: qualitative research findings, founder reflections, longform brand stories, workshop debriefs. The signature safety-pin illustrations and paper-grain texture make it especially good for any deck — including tech or business — that wants personality and warmth over polish.",
-      "avoid_for": "Decks that need to feel digital-native polished or rigorously data-driven — handwritten Caveat is intentionally informal.",
+      "best_for": "Anything that should feel hand-crafted, warm, and literary: qualitative research findings, founder reflections, longform brand stories, workshop debriefs. The signature safety-pin illustrations and paper-grain texture make it especially good for any deck, including tech or business, that wants personality and warmth over polish.",
+      "avoid_for": "Decks that need to feel digital-native polished or rigorously data-driven, handwritten Caveat is intentionally informal.",
       "slide_count": 11
     },
     {
+      "slug": "pmo-status",
+      "name": "프로젝트 현황 보고",
+      "aliases": [
+        "PMO 스테이터스",
+        "PMO 보고",
+        "주간 현황 보고",
+        "프로그램 현황",
+        "스티어링 커미티"
+      ],
+      "tagline": "워크스트림별 상태, 일정, 예산, 이슈를 신호 체계로 정리하고 운영위원회 결정 요청으로 마무리하는 운영 보고서입니다.",
+      "mood": [
+        "운영형",
+        "정돈된",
+        "밀도 높은",
+        "신호가 분명한",
+        "실무적인"
+      ],
+      "occasion": [
+        "전환 프로그램 운영위원회(스티어링 커미티) 보고",
+        "PMO 주간·월간 현황 보고",
+        "ERP·시스템 구축 프로젝트 점검 회의",
+        "CEO 프로그램 리뷰",
+        "구조조정·통합 과제 진척 보고"
+      ],
+      "tone": [
+        "사실 중심",
+        "간결한",
+        "임원급",
+        "결정 지향"
+      ],
+      "formality": "high",
+      "density": "high",
+      "scheme": "light",
+      "best_for": "PMO 실장이 CEO와 운영위원회에 매주 또는 매달 전환 프로그램의 상태를 보고하고 일정, 예산, 인력에 관한 결정을 받는 자리에 적합함. 워크스트림 4~8개, 마일스톤 8~14개 규모에 맞음.",
+      "avoid_for": "단일 과제의 아이디어 피치, 브랜드 발표, 감성 스토리텔링에는 상태 신호와 표가 많아 건조함. 결정 요청이 없는 단순 진척 공유에는 과함.",
+      "slide_count": 10
+    },
+    {
       "slug": "postit-board",
-      "name": "Scatterbrain",
-      "tagline": "Post-it inspired: pastel sticky notes, Caveat handwriting, Shrikhand and Zilla Slab type stack.",
+      "name": "아이디어 워크숍 보드",
+      "aliases": [
+        "Scatterbrain"
+      ],
+      "tagline": "파스텔 포스트잇과 손글씨가 특징인 디자인입니다. 브레인스토밍, 워크숍에 적합합니다.",
       "mood": [
         "playful",
         "creative",
@@ -830,14 +1224,55 @@
       "formality": "low",
       "density": "high",
       "scheme": "light",
-      "best_for": "Anything that should feel like a designer's whiteboard: brainstorms, workshops, creative-agency credentials, design-thinking sessions, ideation pitches, art-direction reviews. Equally fun for any deck — including tech, research, or business — that wants to read as in-progress thinking rather than polished conclusions.",
-      "avoid_for": "Contexts that demand precision and institutional weight — the post-it sticky-note aesthetic intentionally reads as warm and unfinished.",
+      "best_for": "Anything that should feel like a designer's whiteboard: brainstorms, workshops, creative-agency credentials, design-thinking sessions, ideation pitches, art-direction reviews. Equally fun for any deck, including tech, research, or business, that wants to read as in-progress thinking rather than polished conclusions.",
+      "avoid_for": "Contexts that demand precision and institutional weight, the post-it sticky-note aesthetic intentionally reads as warm and unfinished.",
+      "slide_count": 10
+    },
+    {
+      "slug": "quarter-trace",
+      "name": "분기 실적 보고",
+      "aliases": [
+        "쿼터 트레이스",
+        "분기 실적",
+        "QBR",
+        "사업 리뷰",
+        "실적 보고"
+      ],
+      "tagline": "순백 바탕에 인디고 강조색과 90도 쿼터 아크로 분기 실적과 목표 달성도를 보고합니다.",
+      "mood": [
+        "정밀한",
+        "차분한",
+        "데이터 중심",
+        "현대적",
+        "절제된"
+      ],
+      "occasion": [
+        "분기 사업 리뷰(QBR)",
+        "경영진 실적 보고",
+        "월간 경영 회의",
+        "사업부 성과 점검",
+        "이사회 사전 보고"
+      ],
+      "tone": [
+        "분석적",
+        "단정한",
+        "임원급",
+        "숫자 우선"
+      ],
+      "formality": "high",
+      "density": "medium",
+      "scheme": "light",
+      "best_for": "분기 실적 리뷰, 매출과 이익 브리지, 부문 성과, KPI 목표 대비 점검, 다음 분기 우선과제처럼 숫자로 판단하는 경영진 보고에 적합함.",
+      "avoid_for": "감성 브랜딩, 캠페인 피치, 숫자가 거의 없는 비전 선언 자료에는 건조하게 보일 수 있음.",
       "slide_count": 10
     },
     {
       "slug": "retro-cassette",
-      "name": "Sakura Chroma",
-      "tagline": "Vintage Japanese cassette-package aesthetic: cream paper, diagonal rainbow ribbons, condensed bold type, JIS-style spec checkboxes.",
+      "name": "레트로 제품 카탈로그",
+      "aliases": [
+        "Sakura Chroma"
+      ],
+      "tagline": "크림 지면에 무지개 리본을 두른 복고풍 카세트 포장 디자인입니다.",
       "mood": [
         "retro",
         "playful",
@@ -865,43 +1300,90 @@
       "density": "medium",
       "scheme": "light",
       "best_for": "Anything that should feel like a vintage Japanese cassette package or a TDK / Sony / Sakura Color product catalogue: indie hardware brand decks, music-label release schedules, analog studio retrospectives, zine and magazine pitches, kawaii-tech product launches, creative-studio annual reports. Equally good for any deck wanting bold colour, condensed display type, and a tactile printed-product personality.",
-      "avoid_for": "Decks that need restrained, corporate, or quiet typography — the bold condensed lockups, ribbon stripes, and primary-colour palette are intentionally loud and product-page-y.",
+      "avoid_for": "Decks that need restrained, corporate, or quiet typography, the bold condensed lockups, ribbon stripes, and primary-colour palette are intentionally loud and product-page-y.",
       "slide_count": 8
     },
     {
-      "slug": "retro-magazine",
-      "name": "Retro Zine",
-      "tagline": "Beige paper with green accent and Bebas Neue + Caveat: a riso-printed zine in HTML form.",
+      "slug": "risk-mono",
+      "name": "리스크 위원회 보고",
+      "aliases": [
+        "리스크 모노",
+        "리스크 보고",
+        "리스크위원회",
+        "감사 보고"
+      ],
+      "tagline": "먹색과 회색에 신호색 하나로 한도 대비 잔여 여력을 측정하는 리스크위원회 보고서입니다.",
       "mood": [
-        "crafted",
-        "lo-fi",
-        "underground",
-        "warm-retro"
+        "엄정한",
+        "절제된",
+        "경고형",
+        "구조적",
+        "모노크롬"
       ],
       "occasion": [
-        "indie zine / publication",
-        "music or arts brand",
-        "creator portfolio",
-        "small-batch / craft launch",
-        "cultural / community deck"
+        "리스크관리위원회 보고",
+        "감사위원회 보고",
+        "내부통제 점검 결과",
+        "스트레스 테스트 결과",
+        "이사회 리스크 안건"
       ],
       "tone": [
-        "scrappy",
-        "warm",
-        "intentional",
-        "DIY"
+        "단정한",
+        "분석적",
+        "임원급",
+        "보수적"
       ],
-      "formality": "medium-low",
-      "density": "medium",
-      "scheme": "light",
-      "best_for": "Anything that should feel printed, lo-fi, and crafted: indie zines and publications, music / arts brands, creator portfolios, small-batch craft launches, community decks. Also a great underdog choice for tech, research, or business decks that want a riso-print warmth instead of digital polish.",
-      "avoid_for": "Contexts that demand digital-native polish or fast modern-tech energy — the layered zine aesthetic intentionally feels handmade.",
+      "formality": "high",
+      "density": "high",
+      "scheme": "mixed",
+      "best_for": "리스크 한도 소진율, 상위 리스크 지도, 스트레스 테스트, 손실 사건, 통제 점검, 개선 계획과 의결 요청처럼 경고 수준을 분명히 보여야 하는 위원회 보고에 적합함.",
+      "avoid_for": "브랜드 캠페인, 신제품 소개, 감성적인 비전 발표처럼 색과 이미지로 분위기를 만들어야 하는 자리에는 너무 건조함.",
       "slide_count": 10
     },
     {
+      "slug": "roadshow-yellow",
+      "name": "IR 로드쇼",
+      "aliases": [
+        "로드쇼 옐로",
+        "IR 피치",
+        "투자 피치",
+        "로드쇼"
+      ],
+      "tagline": "신호 황색 바탕에 흑색 패널과 숫자 드럼으로 투자 지표를 순차 제시하는 IR 로드쇼 덱입니다.",
+      "mood": [
+        "자신감 있는",
+        "선명한",
+        "숫자 중심",
+        "기계적",
+        "속도감 있는"
+      ],
+      "occasion": [
+        "시리즈 A~C 투자 유치",
+        "IR 로드쇼",
+        "투자심의위원회 발표",
+        "데모데이",
+        "주주 업데이트"
+      ],
+      "tone": [
+        "단정한",
+        "근거 중심",
+        "전진하는",
+        "투자자 친화"
+      ],
+      "formality": "medium",
+      "density": "medium",
+      "scheme": "mixed",
+      "best_for": "시리즈 투자 유치, IR 로드쇼, 투자심의위원회처럼 ARR, 고객 수, 경쟁 위치, 팀, 회수 기간, 모집액 같은 숫자를 순서대로 세워 설득해야 하는 발표에 적합함.",
+      "avoid_for": "조용한 내부 보고, 문장이 긴 정책 문서, 숫자가 거의 없는 브랜드 스토리에는 색과 리듬이 과함.",
+      "slide_count": 12
+    },
+    {
       "slug": "rough-grid",
-      "name": "Raw Grid",
-      "tagline": "Neo-brutalist deck with thick borders, offset shadows, and a pink/sage/ink palette.",
+      "name": "데모데이 피치",
+      "aliases": [
+        "Raw Grid"
+      ],
+      "tagline": "두꺼운 윤곽선과 그림자에 분홍, 녹색, 잉크색을 써서 역동적인 인상을 주는 디자인입니다.",
       "mood": [
         "raw",
         "punchy",
@@ -926,13 +1408,165 @@
       "density": "high",
       "scheme": "light",
       "best_for": "Anything that should feel direct and graphic-confident: founder pitches, accelerator demos, brand decks, indie launches, creator portfolios. Strong for stat slides, comparison tables, and process flows. Equally good for tech, research, or finance when the speaker wants the deck to feel scrappy-confident rather than buttoned-up.",
-      "avoid_for": "Contexts that need to feel soft, warm, or intentionally quiet — the brutalist borders and offset shadows commit to a graphic voice.",
+      "avoid_for": "Contexts that need to feel soft, warm, or intentionally quiet, the brutalist borders and offset shadows commit to a graphic voice.",
+      "slide_count": 10
+    },
+    {
+      "slug": "sand-diagram",
+      "name": "조직 진단 보고서",
+      "aliases": [
+        "샌드 다이어그램",
+        "조직 진단",
+        "변화 관리",
+        "조직 개편",
+        "HR 제안"
+      ],
+      "tagline": "샌드 바탕에 갈색 선 도식과 테라코타 교차점으로 조직의 병목을 진단하는 덱입니다.",
+      "mood": [
+        "차분한",
+        "정밀한",
+        "따뜻한",
+        "진단적",
+        "절제된"
+      ],
+      "occasion": [
+        "조직 진단 보고",
+        "변화 관리 제안",
+        "조직 개편안 보고",
+        "HR 전략 보고",
+        "경영위원회 사전 보고"
+      ],
+      "tone": [
+        "분석적",
+        "담백한",
+        "임원급",
+        "구조적"
+      ],
+      "formality": "high",
+      "density": "medium",
+      "scheme": "mixed",
+      "best_for": "조직 진단, 변화 관리, 직급과 권한 재설계, 의사결정 프로세스 개선처럼 구조와 흐름을 선 다이어그램으로 보여야 하는 경영진 보고에 적합함.",
+      "avoid_for": "제품 출시나 마케팅 캠페인처럼 사진, 강한 색면, 에너지가 필요한 발표에는 지나치게 조용할 수 있음.",
+      "slide_count": 12
+    },
+    {
+      "slug": "scenario-lab",
+      "name": "시나리오 분석",
+      "aliases": [
+        "시나리오 랩",
+        "시나리오 분석",
+        "시뮬레이션",
+        "의사결정 워크숍"
+      ],
+      "tagline": "모눈 실험지 위에서 가격, 인력, 투자 변수를 조정해 이익과 회수 시점을 재산출하는 시나리오 분석 덱입니다.",
+      "mood": [
+        "실험적",
+        "정밀한",
+        "분석적",
+        "참여형",
+        "계측적"
+      ],
+      "occasion": [
+        "사업계획 시나리오 워크숍",
+        "경영전략회의",
+        "가격 정책 검토",
+        "투자 시점 의사결정",
+        "인력 계획 검토"
+      ],
+      "tone": [
+        "분석적",
+        "단정한",
+        "임원급",
+        "인터랙티브"
+      ],
+      "formality": "high",
+      "density": "medium",
+      "scheme": "mixed",
+      "best_for": "가격, 인력, 투자 시점처럼 가정을 바꿔 가며 결과를 비교해야 하는 경영진 의사결정 회의와 사업계획 워크숍에 적합함.",
+      "avoid_for": "감성 브랜딩, 채용 홍보, 숫자 모델이 없는 비전 발표에는 계측 장비 톤이 딱딱하게 느껴질 수 있음. 회의 중에 움직여 볼 입력 변수가 없으면 quarter-trace(분기 실적)나 bulletin-navy(공지, 현황 보고)를 고름.",
+      "slide_count": 10
+    },
+    {
+      "slug": "signal-dark",
+      "name": "AI 전환 기술 보고",
+      "aliases": [
+        "시그널 다크",
+        "AI 도입 보고",
+        "기술 브리핑",
+        "CTO 보고"
+      ],
+      "tagline": "차콜 바탕에 시안 결론과 신호 파형으로 기술 지표를 경영 언어로 전환하는 보고서입니다.",
+      "mood": [
+        "기술적",
+        "정밀한",
+        "차분한",
+        "데이터 중심",
+        "현대적"
+      ],
+      "occasion": [
+        "AI 도입 성과 보고",
+        "CTO 경영위원회 보고",
+        "IT 인프라 투자 요청",
+        "디지털 전환 점검",
+        "기술 운영 지표 리뷰"
+      ],
+      "tone": [
+        "분석적",
+        "절제된",
+        "임원급",
+        "근거 중심"
+      ],
+      "formality": "high",
+      "density": "medium",
+      "scheme": "dark",
+      "best_for": "AI 도입, 클라우드, 데이터 플랫폼처럼 기술 지표(처리량, 단가, 응답 시간, 가용성, 통제 현황)를 경영진이 판단할 숫자로 바꿔 보고하고 예산을 요청하는 자리에 적합함.",
+      "avoid_for": "개발자 컨퍼런스의 코드 중심 발표, 브랜드 캠페인, 밝고 따뜻한 톤이 필요한 사내 행사에는 맞지 않음.",
+      "slide_count": 10
+    },
+    {
+      "slug": "sketch-workshop",
+      "name": "워크숍 결과 보고",
+      "aliases": [
+        "스케치 워크숍",
+        "워크숍",
+        "오프사이트",
+        "퍼실리테이션"
+      ],
+      "tagline": "크림 지면과 점 격자 위에 펜 선과 해칭으로 워크숍의 근거와 결정을 기록하는 플레이북입니다.",
+      "mood": [
+        "손으로 그린",
+        "따뜻한",
+        "기록적인",
+        "참여적",
+        "정돈된"
+      ],
+      "occasion": [
+        "임원 오프사이트 결과 공유",
+        "리더십 워크숍 플레이북",
+        "전략 워크숍 사전 자료",
+        "퍼실리테이션 결과 보고",
+        "조직 진단 워크숍"
+      ],
+      "tone": [
+        "현장감 있는",
+        "담백한",
+        "근거 중심",
+        "협업적"
+      ],
+      "formality": "medium",
+      "density": "medium",
+      "scheme": "mixed",
+      "best_for": "임원 오프사이트, 리더십 워크숍, 전략 워크숍처럼 사전 설문 근거와 연습 산출물, 결정 사항과 후속 담당을 한 덱에 남겨야 하는 자리에 적합함.",
+      "avoid_for": "이사회 의결 자료, 재무 실적 보고, 대외 IR처럼 격식과 정밀 수치가 우선인 자리에는 손그림 톤이 가볍게 보일 수 있음.",
       "slide_count": 10
     },
     {
       "slug": "soft-classic",
-      "name": "Soft Editorial",
-      "tagline": "Cormorant Garamond serif on warm paper with sage, blush, and lemon accents.",
+      "name": "고객 리서치 보고",
+      "aliases": [
+        "Soft Editorial"
+      ],
+      "tagline": "따뜻한 지면에 파스텔 강조색을 더한 디자인입니다. 우아하고 정적인 인상입니다.",
       "mood": [
         "literary",
         "elegant",
@@ -957,7 +1591,7 @@
       "density": "low",
       "scheme": "light",
       "best_for": "Anything that should feel literary, elegant, and unhurried: editorial features, longform brand stories, gallery / museum decks, advisory deliverables, wedding / lifestyle media, founder essays. Equally good for tech, research, or business decks that want a Sunday-supplement warmth instead of corporate polish.",
-      "avoid_for": "Decks that need visual heat or punch — the warm-paper palette and Cormorant serif are intentionally quiet.",
+      "avoid_for": "Decks that need visual heat or punch, the warm-paper palette and Cormorant serif are intentionally quiet.",
       "slide_count": 12,
       "shots": [
         4,
@@ -967,8 +1601,11 @@
     },
     {
       "slug": "soft-neumorph",
-      "name": "Soft Neumorph",
-      "tagline": "부드러운 블루-그레이 캔버스 위 뉴모피즘 양각·음각 그림자로 만든 촉각형 프레젠테이션 시스템.",
+      "name": "UX 디자인 리뷰",
+      "aliases": [
+        "Soft Neumorph"
+      ],
+      "tagline": "청회색 바탕에 양각과 음각 그림자로 입체감을 표현한 촉각형 디자인입니다.",
       "mood": [
         "부드러운",
         "촉각적인",
@@ -997,42 +1634,87 @@
       "slide_count": 10
     },
     {
-      "slug": "sunshine-yellow",
-      "name": "Sunshine Yellow",
-      "tagline": "Solar yellow on warm parchment with deep indigo serif and atmospheric sun-glow gradients.",
+      "slug": "strategy-atlas",
+      "name": "사업 포트폴리오 지도",
+      "aliases": [
+        "전략 아틀라스",
+        "전략 지도",
+        "로드맵",
+        "전략 교육"
+      ],
+      "tagline": "사업 구역도 한 장을 확대와 이동으로 탐색하며 포트폴리오, 성장 영역, 로드맵을 제시하는 전략 지도입니다.",
       "mood": [
-        "editorial",
-        "atmospheric",
-        "warm",
-        "cultural-institution",
-        "poster-like"
+        "전략적",
+        "탐색적",
+        "공간적",
+        "차분한",
+        "설명적"
       ],
       "occasion": [
-        "exhibition or biennale",
-        "arts institution programme",
-        "design or typography conference",
-        "literary or curatorial publication",
-        "studio annual report",
-        "museum season announcement"
+        "중장기 전략 설명",
+        "임원 전략 워크숍",
+        "사내 전략 교육",
+        "사업 포트폴리오 재편",
+        "실행 로드맵 공유"
       ],
       "tone": [
-        "literary",
-        "considered",
-        "contemplative",
-        "warm-modern",
-        "Dutch-editorial"
+        "분석적",
+        "구조적",
+        "임원급",
+        "안내형"
       ],
       "formality": "high",
       "density": "medium",
       "scheme": "light",
-      "best_for": "Anything that should feel like an art-biennale poster or a museum's annual programme: exhibition decks, arts-institution announcements, design conference brochures, curatorial pitches, literary publications, studio retrospectives. Equally good for any deck wanting Dutch-editorial atmosphere with an unmistakable single-color signature.",
-      "avoid_for": "Decks that need visual punch or saturated multi-color energy — the warm-paper canvas and one-yellow palette are intentionally quiet and atmospheric.",
-      "slide_count": 8
+      "best_for": "사업 포트폴리오, 어디서 싸울지, 경쟁 지형, 역량 공백, 매출 경로, 로드맵을 하나의 지도 위에서 이어 설명해야 하는 경영진 전략 설명과 사내 전략 교육에 적합함. 사업 단위 3~6개를 데이터만 바꿔 그림.",
+      "avoid_for": "지도 은유가 맞지 않는 단일 지표 보고, 표가 많은 재무 결산, 빠르게 넘기는 속보성 브리핑에는 맞지 않음. 사업 단위가 7개 이상이면 작은 단위를 묶어 6개 이하로 줄이고, 묶을 수 없으면 다른 템플릿을 고름.",
+      "slide_count": 11
+    },
+    {
+      "slug": "townhall-letter",
+      "name": "전 직원 타운홀",
+      "aliases": [
+        "타운홀 레터",
+        "타운홀",
+        "전사 미팅",
+        "올핸즈",
+        "CEO 메시지"
+      ],
+      "tagline": "대표가 전 직원에게 보내는 서신처럼 성과, 변화, 감사, 난제, 당부를 큰 글자로 전하는 타운홀 덱입니다.",
+      "mood": [
+        "따뜻한",
+        "솔직한",
+        "사람 중심의",
+        "차분한",
+        "큰 글자"
+      ],
+      "occasion": [
+        "CEO 전 직원 타운홀",
+        "반기 결산 올핸즈",
+        "성과급과 보상 설명회",
+        "조직 개편 공지 미팅",
+        "본부장 사내 설명회"
+      ],
+      "tone": [
+        "인간적",
+        "근거 우선",
+        "솔직한",
+        "간결한"
+      ],
+      "formality": "medium",
+      "density": "low",
+      "scheme": "light",
+      "best_for": "대표나 본부장이 전 직원 앞에서 반기 결산, 조직 변화, 성과급처럼 사람에게 닿는 소식을 숫자와 함께 솔직하게 전하는 자리에 적합함.",
+      "avoid_for": "이사회 결정 요청, 투자 유치 피치, 숫자가 촘촘한 재무 보고, 외부 고객 대상 제품 발표에는 말랑하고 밀도가 낮음.",
+      "slide_count": 10
     },
     {
       "slug": "tri-color-magazine",
-      "name": "Editorial Tri-Tone",
-      "tagline": "Three-color editorial system: dusty pink, mustard cream, and deep burgundy, set in Bricolage + Instrument Serif.",
+      "name": "패션 매거진",
+      "aliases": [
+        "Editorial Tri-Tone"
+      ],
+      "tagline": "분홍, 크림, 와인색 3색 배합의 패션 매거진형 디자인입니다.",
       "mood": [
         "editorial",
         "warm",
@@ -1055,51 +1737,54 @@
       "formality": "medium-high",
       "density": "medium",
       "scheme": "mixed",
-      "best_for": "Anything that should feel like a fashion-magazine spread: editorial pitches, fashion brand decks, lifestyle media, art direction reviews. Equally good for any deck — including tech, research, or business — that wants tri-tone discipline and serif/sans contrast instead of the usual neutrals.",
-      "avoid_for": "Decks that need to read as soft or comforting — the burgundy/pink/cream tri-tone is intentionally high-contrast and styled.",
+      "best_for": "Anything that should feel like a fashion-magazine spread: editorial pitches, fashion brand decks, lifestyle media, art direction reviews. Equally good for any deck, including tech, research, or business, that wants tri-tone discipline and serif/sans contrast instead of the usual neutrals.",
+      "avoid_for": "Decks that need to read as soft or comforting, the burgundy/pink/cream tri-tone is intentionally high-contrast and styled.",
       "slide_count": 8
     },
     {
-      "slug": "warm-cream",
-      "name": "Long Table",
-      "tagline": "Warm cream and rust-red supper-club aesthetic with bold uppercase grotesk headlines, italic Fraunces, and pill-shaped outlined buttons.",
+      "slug": "vista-cinema",
+      "name": "10년 비전 발표",
+      "aliases": [
+        "비스타 시네마",
+        "비전 발표",
+        "창업자 키노트",
+        "장기 비전"
+      ],
+      "tagline": "흑색 레터박스 무대에 웜 골드 단색으로 10년 비전을 장면 단위로 상영하는 키노트입니다.",
       "mood": [
-        "warm",
-        "intimate",
-        "modern",
-        "friendly",
-        "small-batch",
-        "social",
-        "hospitality"
+        "시네마틱",
+        "장엄한",
+        "절제된",
+        "서사적",
+        "확신 있는"
       ],
       "occasion": [
-        "supper club or dinner series",
-        "event or community gathering",
-        "small hospitality / restaurant brand",
-        "creative studio open house",
-        "membership or subscription pitch",
-        "wine or food brand catalogue",
-        "modern lifestyle brand"
+        "창업자 비전 발표",
+        "중장기 전략 선포",
+        "전략 파트너 설명회",
+        "임직원 타운홀",
+        "투자 유치 키노트"
       ],
       "tone": [
-        "warm",
-        "playful",
-        "considered",
-        "social",
-        "magazine-friendly",
-        "modern-editorial"
+        "서사적",
+        "단정한",
+        "리더십",
+        "미래 지향"
       ],
-      "formality": "medium",
+      "formality": "high",
       "density": "medium",
-      "scheme": "light",
-      "best_for": "Anything that should feel like a warm, intimate, modern hospitality / community brand: supper clubs, dinner series, small restaurants, creative-studio events, membership pitches, lifestyle and wine brands. Equally good for any deck wanting a single warm accent colour, italic-meets-bold typography, and a social-media-aware modern-editorial voice.",
-      "avoid_for": "Decks that need corporate polish, technical density, or a cold / minimalist register — the rust-red palette and bold-italic mix are intentionally warm and people-facing.",
-      "slide_count": 8
+      "scheme": "dark",
+      "best_for": "창업자나 CEO가 경영진과 파트너 앞에서 지나온 길, 다가올 변화, 큰 베팅, 마일스톤, 요청을 한 편의 이야기로 발표하는 10년 비전 키노트에 적합함.",
+      "avoid_for": "표와 숫자가 빽빽한 월간 실적 보고나 밝은 회의실에서 인쇄물로 돌려 읽는 검토 자료에는 무대 연출이 과함.",
+      "slide_count": 10
     },
     {
       "slug": "windows-95",
-      "name": "Retro Windows",
-      "tagline": "Windows 95 chrome: gray title bars, MS Sans Serif, pixel typography, full nostalgia.",
+      "name": "레트로 윈도우 리뷰",
+      "aliases": [
+        "Retro Windows"
+      ],
+      "tagline": "회색 창과 픽셀 서체까지 1990년대 윈도우 화면을 재현한 복고풍 디자인입니다.",
       "mood": [
         "nostalgic",
         "retro",
@@ -1123,7 +1808,7 @@
       "density": "medium",
       "scheme": "light",
       "best_for": "Anything that should feel knowingly nostalgic: retro gaming, Y2K-aesthetic brands, creator portfolios with a 90s vibe, tech-history talks, deliberately tongue-in-cheek decks. A great choice anywhere a playful retro reference is the entire point.",
-      "avoid_for": "Decks that need to read as modern, elegant, or institutionally credible — the Win95 chrome will always read as a costume.",
+      "avoid_for": "Decks that need to read as modern, elegant, or institutionally credible, the Win95 chrome will always read as a costume.",
       "slide_count": 10
     }
   ]

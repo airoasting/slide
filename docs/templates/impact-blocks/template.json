@@ -1,0 +1,59 @@
+{
+  "slug": "impact-blocks",
+  "name": "ESG 임팩트 리포트",
+  "aliases": [
+    "임팩트 블록",
+    "ESG 보고",
+    "임팩트 리포트",
+    "연차 보고서"
+  ],
+  "tagline": "흰 바탕 위 단색 블록 하나하나가 데이터 단위가 되는 연차 임팩트 리포트입니다.",
+  "mood": [
+    "명료한",
+    "단단한",
+    "데이터 중심",
+    "인포그래픽",
+    "신뢰감 있는"
+  ],
+  "occasion": [
+    "ESG 연차 보고",
+    "사회공헌 성과 보고",
+    "이사회 지속가능경영 보고",
+    "재단 연차 보고서",
+    "이해관계자 설명회"
+  ],
+  "tone": [
+    "사실 중심",
+    "절제된",
+    "임원급",
+    "보고서형"
+  ],
+  "formality": "high",
+  "density": "high",
+  "palette": {
+    "bg": "#FFFFFF",
+    "accent": "#E9A11B",
+    "ink": "#22262E",
+    "petrol": "#1F6F8B",
+    "petrol_light": "#6FA4B8",
+    "tint": "#EEEFF1",
+    "alert": "#B83A26",
+    "description": "흰 바탕 위 차콜 잉크 블록과 페트롤 블루 대비 블록, 결론 값 한 곳에만 앰버, 목표 미달에만 적갈색"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "mixed",
+  "best_for": "ESG·사회공헌 연차 보고, 재단 임팩트 리포트, 이사회 지속가능경영 보고처럼 성과 숫자를 목표 대비로 촘촘하게 보여줘야 하는 자리에 맞음.",
+  "avoid_for": "숫자가 적은 비전 발표나 감성 브랜드 피치에는 블록 밀도가 무겁게 느껴질 수 있음.",
+  "slide_count": 10,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "ppt-bold-block-infographic-deck",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

@@ -3,22 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>흑백 타이포 - AI ROASTING</title>
+    <title>흑백 리서치 리포트 - AI ROASTING</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!--
-      Ivory Ledger font stack:
-        Jost          — geometric sans, the backbone (weights 200–600)
-        JetBrains Mono— chrome labels, sidebar metadata, mono elements
-        Lora          — serif for insight card titles and quotes
-        Noto Serif SC — CJK serif fallback
-        Noto Sans SC  — CJK sans fallback
-    -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Lora:wght@400;500;600&family=Noto+Serif+SC:wght@300;400;500&family=Noto+Sans+SC:wght@200;300;400;500&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Ivory Ledger 글꼴: Pretendard 한 벌. 굵기 200~500의 가벼운 대비로 위계를 만든다. -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
 
     <style>
@@ -55,24 +42,25 @@
         --c-card-c: #fafadf;
 
         /* ── Typography ──────────────────────────────────────────────────── */
-        --f-display: 'Pretendard Variable', 'Pretendard', "Jost", "Noto Sans SC", system-ui, sans-serif;
-        --f-heading: 'Pretendard Variable', 'Pretendard', "Jost", "Noto Sans SC", system-ui, sans-serif;
-        --f-body: 'Pretendard Variable', 'Pretendard', "Jost", "Noto Sans SC", system-ui, sans-serif;
-        --f-serif: "Lora", 'Pretendard Variable', 'Pretendard', "Noto Serif SC", Georgia, serif;
-        --f-mono: "JetBrains Mono", 'Pretendard Variable', 'Pretendard', monospace;
+        --f-display: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        --f-heading: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        --f-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        --f-serif: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        --f-mono: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
         /* ── Type Scale ───────────────────────────────────────────────────── */
-        --sz-display: 8.5cqw; /* hero/cover — very large, very light         */
+        --sz-display: 8.5cqw; /* hero/cover, very large, very light         */
         --sz-h1: 5cqw; /* chapter / statement headline                */
         --sz-h2: 3.2cqw; /* slide headline                              */
         --sz-h3: 2cqw; /* sub-headline                                */
         --sz-lead: 1.5cqw; /* generous lead text                          */
         --sz-body: 1.1cqw; /* body text                                   */
-        --sz-caption: 0.85cqw; /* captions, footnotes                         */
+        --sz-caption: 0.85cqw; /* captions                                    */
+        --sz-note: 0.75cqw; /* footnotes and sources, 12px at 1600 wide      */
         --sz-label: 0.72cqw; /* chrome labels, sidebar labels               */
 
         /* ── Spacing ─────────────────────────────────────────────────────── */
-        --pad-x: 8cqw; /* generous horizontal padding — space is the design */
+        --pad-x: 8cqw; /* generous horizontal padding, space is the design */
         --pad-y: 6cqh;
         --gap-lg: 5cqh;
         --gap-md: 3cqh;
@@ -86,7 +74,7 @@
       }
 
       /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE B · ENGINE — DO NOT MODIFY                                     ║
+   ║  ZONE B · ENGINE, DO NOT MODIFY                                     ║
    ║                                                                      ║
    ║  Layout engine, slide transitions, animation system, navigation.     ║
    ║  Touching this breaks the mechanics.                                 ║
@@ -109,7 +97,7 @@
         word-break: keep-all;
       }
 
-      /* Deck container — all slides sit side by side in a single row */
+      /* Deck container, all slides sit side by side in a single row */
       #deck {
         display: flex;
         height: 100cqh;
@@ -118,7 +106,7 @@
         will-change: transform;
       }
 
-      /* Slide base — each slide is exactly one full viewport */
+      /* Slide base, each slide is exactly one full viewport */
       .slide {
         flex: 0 0 100cqw;
         width: 100cqw;
@@ -145,7 +133,7 @@
         background: var(--c-bg-light);
         color: var(--c-fg-light);
       }
-      /* Cream variant — insights + timeline slides */
+      /* Cream variant, insights + timeline slides */
       .slide.cream {
         background: var(--c-bg-cream);
         color: var(--c-fg-light);
@@ -182,7 +170,7 @@
         animation-name: kScaleIn;
       }
 
-      /* Stagger delays — add data-delay="N" to offset elements */
+      /* Stagger delays, add data-delay="N" to offset elements */
       [data-delay="0"] {
         animation-delay: 0s;
       }
@@ -257,54 +245,13 @@
         }
       }
 
-      /* ── Navigation dots ──────────────────────────────────────────────── */
-      #nav-dots {
-        position: fixed;
-        bottom: 24px;
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        gap: 7px;
-        z-index: 100;
-      }
-      .nav-dot {
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        border: none;
-        /* Default: semi-transparent near-black, readable on cream bg */
-        background: rgba(26, 26, 22, 0.3);
-        cursor: pointer;
-        transition:
-          background 0.3s,
-          transform 0.3s;
-        padding: 0;
-      }
-      .nav-dot.is-active {
-        background: rgba(26, 26, 22, 0.8);
-        transform: scale(1.4);
-      }
-
-      /* Slide counter — bottom-right, barely-there */
-      #slide-counter {
-        position: fixed;
-        bottom: 20px;
-        right: 28px;
-        font-family: var(--f-mono);
-        font-size: 10px;
-        letter-spacing: 0.12em;
-        color: rgba(26, 26, 22, 0.28);
-        z-index: 100;
-        user-select: none;
-      }
-
       /* ╔══════════════════════════════════════════════════════════════════════╗
    ║  ZONE C · TYPOGRAPHY  (Ivory Ledger: ultra-light weights, generous spacing) ║
    ╚══════════════════════════════════════════════════════════════════════╝ */
 
-      /* Display: hero headline, weight 200 — maximum airiness */
+      /* Display: hero headline, weight 200, maximum airiness */
       .display {
-        font-family: var(--f-display);
+        font-family: var(--f-display); font-variant-numeric: tabular-nums;
         font-size: var(--sz-display);
         font-weight: 200;
         line-height: 0.96;
@@ -347,15 +294,15 @@
         font-weight: 300;
         line-height: 1.55;
       }
-      /* Labels: the one exception — tracked mono uppercase for structural chrome */
+      /* Labels: the one exception, tracked uppercase with tabular numbers for structural chrome */
       .label {
-        font-family: var(--f-mono);
+        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
         font-size: var(--sz-label);
         font-weight: 400;
         letter-spacing: 0.12em;
         text-transform: uppercase;
       }
-      /* Serif: Lora — used for insight card titles and quote text */
+      /* Title face: Pretendard, used for insight card titles and quote text */
       .serif {
         font-family: var(--f-serif);
       }
@@ -379,7 +326,7 @@
    ║  ZONE D · CHROME + SIDEBAR                                           ║
    ║                                                                      ║
    ║  Standard header/footer on light slides.                             ║
-   ║  Sidebar: the Ivory Ledger signature — a thin vertical line in the left     ║
+   ║  Sidebar: the Ivory Ledger signature, a thin vertical line in the left     ║
    ║  gutter with rotated mono labels reading bottom-to-top.              ║
    ╚══════════════════════════════════════════════════════════════════════╝ */
 
@@ -467,9 +414,9 @@
       .dark .slide-sidebar::before {
         background: var(--c-border);
       }
-      /* Individual rotated label — reads bottom-to-top along the line */
+      /* Individual rotated label, reads bottom-to-top along the line */
       .sidebar-label {
-        font-family: var(--f-mono);
+        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
         font-size: 0.65cqw;
         letter-spacing: 0.18em;
         text-transform: uppercase;
@@ -521,16 +468,16 @@
         flex-direction: column;
         justify-content: center;
       }
-      /* Chapter number in tracked mono — colored accent */
+      /* Chapter number, tracked, colored accent */
       .chapter-num {
-        font-family: var(--f-mono);
+        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
         font-size: var(--sz-label);
         letter-spacing: 0.2em;
         text-transform: uppercase;
         color: var(--c-accent);
         margin-bottom: var(--gap-md);
       }
-      /* Thin horizontal rule — monochrome accent, matches chapter-num color */
+      /* Thin horizontal rule, monochrome accent, matches chapter-num color */
       .chapter-rule {
         width: 36px;
         height: 1px;
@@ -565,7 +512,7 @@
         flex-direction: column;
         gap: var(--gap-sm);
       }
-      /* Always specify explicit height in vh — never auto or aspect-ratio */
+      /* Always specify explicit height in vh, never auto or aspect-ratio */
       .split-image img,
       .img-placeholder {
         width: 100%;
@@ -582,7 +529,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font-family: var(--f-mono);
+        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
         font-size: var(--sz-label);
         font-weight: 400;
       }
@@ -609,7 +556,7 @@
       }
       /* The big number: weight 200, maximum lightness */
       .stat-value {
-        font-family: var(--f-display);
+        font-family: var(--f-display); font-variant-numeric: tabular-nums;
         font-size: 5.5cqw;
         font-weight: 200;
         line-height: 1;
@@ -623,16 +570,16 @@
         font-weight: 300;
         color: var(--c-fg-light);
       }
-      /* Source attribution in small mono */
+      /* Source attribution in small tracked text */
       .stat-note {
-        font-family: var(--f-mono);
+        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
         font-size: var(--sz-caption);
         letter-spacing: 0.05em;
         color: var(--c-fg-light-3);
       }
 
       /* ── 6. QUOTE ─────────────────────────────────────────────────────── */
-      /* Dark slide: large Lora quote, no quote mark decoration */
+      /* Dark slide: large quote, no quote mark decoration */
       .slide--quote {
         display: flex;
         flex-direction: column;
@@ -641,7 +588,7 @@
         padding: calc(var(--pad-y) * 1.3) calc(var(--pad-x) * 1.2)
           calc(var(--pad-y) * 1.3) calc(var(--pad-x) + 3.5cqw + 1.2cqw);
       }
-      /* The quote itself: Lora serif, large, no decoration */
+      /* The quote itself: large, no decoration */
       .quote-text {
         font-family: var(--f-serif);
         font-size: 3.2cqw;
@@ -653,7 +600,7 @@
 
         color: var(--c-fg);
       }
-      /* Attribution: two lines of small mono text */
+      /* Attribution: two lines of small tracked text */
       .quote-attr {
         display: flex;
         flex-direction: column;
@@ -689,11 +636,11 @@
         font-weight: 300;
         line-height: 1.5;
       }
-      /* Ivory Ledger bullet: em dash in muted tan — never a heavy accent dot */
+      /* Ivory Ledger bullet: em dash in muted tan, never a heavy accent dot */
       .bullet-list li::before {
-        content: "—";
+        content: ""; display: inline-block; width: 0.9em; height: 0.09em; background: currentColor; vertical-align: 0.3em; align-self: start; margin-top: 0.72em;
         color: var(--c-fg-light-3);
-        font-family: var(--f-mono);
+        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
       }
       .light .bullet-list li {
         color: var(--c-fg-light);
@@ -723,7 +670,7 @@
         padding-left: calc(var(--pad-x) * 0.55);
       }
       .compare-label {
-        font-family: var(--f-mono);
+        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
         font-size: var(--sz-label);
         letter-spacing: 0.16em;
         text-transform: uppercase;
@@ -750,14 +697,14 @@
       /*
        * The signature "insight cards" pattern: cream background with 3 tall
        * rounded-rectangle cards in quiet cream tones. Each card has a
-       * large Lora serif title and body text below.
+       * large title and body text below.
        */
       .slide--insights {
         background: var(--c-bg-cream);
         color: var(--c-fg-light);
         grid-template-rows: auto 1fr auto;
       }
-      /* The three-card grid — equal columns, stretching to fill the middle row */
+      /* The three-card grid, equal columns, stretching to fill the middle row */
       .insights-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -781,7 +728,7 @@
       .insight-card:nth-child(3) {
         background: var(--c-card-c);
       }
-      /* Large serif title: the visual anchor of each card */
+      /* Large title: the visual anchor of each card */
       .insight-title {
         font-family: var(--f-serif);
         font-size: 2.8cqw;
@@ -792,7 +739,7 @@
       .insight-title em {
 
       }
-      /* Smaller serif subtitle under the title */
+      /* Smaller subtitle under the title */
       .insight-subtitle {
         font-family: var(--f-serif);
         font-size: 1.3cqw;
@@ -827,7 +774,7 @@
         border-bottom: 1px solid var(--c-border-light);
         max-width: 70%;
       }
-      /* The horizontal track container — equal-width steps side by side */
+      /* The horizontal track container, equal-width steps side by side */
       .timeline-track {
         display: flex;
         align-items: flex-start;
@@ -869,7 +816,7 @@
         flex-shrink: 0;
       }
       .timeline-date {
-        font-family: var(--f-mono);
+        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
         font-size: var(--sz-caption);
         letter-spacing: 0.1em;
         color: var(--c-fg-light-3);
@@ -910,9 +857,9 @@
         padding-top: var(--gap-md);
         min-height: 0;
       }
-      /* Section heading within each column: tracked mono uppercase */
+      /* Section heading within each column: tracked uppercase */
       .dense-col h4 {
-        font-family: var(--f-mono);
+        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
         font-size: var(--sz-label);
         letter-spacing: 0.16em;
         text-transform: uppercase;
@@ -937,7 +884,7 @@
    ║  ZONE F · COMPONENTS                                                 ║
    ╚══════════════════════════════════════════════════════════════════════╝ */
 
-      /* Thin accent rule — 36px default, full-width with .full */
+      /* Thin accent rule~36px default, full-width with .full */
       .rule {
         width: 36px;
         height: 1px;
@@ -951,9 +898,9 @@
         background: var(--c-border-light);
       }
 
-      /* Eyebrow kicker label: mono uppercase, muted */
+      /* Eyebrow kicker label: uppercase, muted */
       .kicker {
-        font-family: var(--f-mono);
+        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
         font-size: var(--sz-label);
         letter-spacing: 0.14em;
         text-transform: uppercase;
@@ -966,7 +913,7 @@
       /* Bordered inline tag: used for version numbers, status labels */
       .tag {
         display: inline-block;
-        font-family: var(--f-mono);
+        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
         font-size: var(--sz-label);
         letter-spacing: 0.12em;
         text-transform: uppercase;
@@ -980,9 +927,9 @@
         border-color: var(--c-border);
       }
 
-      /* Image caption: barely-there mono text below photos */
+      /* Image caption: barely-there text below photos */
       .img-caption {
-        font-family: var(--f-mono);
+        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
         font-size: var(--sz-caption);
         letter-spacing: 0.04em;
         opacity: 0.45;
@@ -1071,7 +1018,7 @@
         to   { transform: scaleY(1); opacity: 1; }
       }
       .bar-x-label {
-        font-family: var(--f-mono);
+        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
         font-size: var(--sz-caption);
         font-weight: 300;
         letter-spacing: 0.1em;
@@ -1080,7 +1027,7 @@
         text-transform: uppercase;
       }
       .bar-val {
-        font-family: var(--f-body);
+        font-family: var(--f-body); font-variant-numeric: tabular-nums;
         font-size: var(--sz-body);
         font-weight: 300;
         color: var(--c-fg-light-2);
@@ -1100,7 +1047,7 @@
       }
       .chart-source {
         flex-shrink: 0;
-        font-family: var(--f-mono);
+        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
         font-size: var(--sz-caption);
         font-weight: 300;
         color: var(--c-fg-light-3);
@@ -1131,7 +1078,7 @@
         border-top: 1px solid var(--c-border-light);
       }
       .flow-num {
-        font-family: var(--f-display);
+        font-family: var(--f-display); font-variant-numeric: tabular-nums;
         font-size: 3.5cqw;
         font-weight: 200;
         line-height: 1;
@@ -1152,7 +1099,7 @@
         color: var(--c-fg-light-2);
         line-height: 1.68;
       }
-      /* Ivory Ledger diagram uses no arrows — whitespace between steps implies flow */
+      /* Ivory Ledger diagram uses no arrows, whitespace between steps implies flow */
 
       /* ── PIE / DONUT CHART ──────────────────────────────────────────────── */
       .slide--pie .slide-body {
@@ -1221,7 +1168,7 @@
         color: var(--c-fg-light);
       }
       .pie-item-val {
-        font-family: var(--f-mono);
+        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
         font-size: var(--sz-body);
         font-weight: 400;
         letter-spacing: 0.08em;
@@ -1231,7 +1178,7 @@
         margin-top: var(--gap-sm);
         padding-top: var(--gap-sm);
         border-top: 1px solid var(--c-border-light);
-        font-family: var(--f-mono);
+        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
         font-size: var(--sz-label);
         letter-spacing: 0.1em;
         color: var(--c-fg-light-3);
@@ -1315,7 +1262,7 @@
         padding-top: var(--gap-md);
       }
       .vt-date {
-        font-family: var(--f-mono);
+        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
         font-size: var(--sz-caption);
         font-weight: 300;
         letter-spacing: 0.08em;
@@ -1381,7 +1328,7 @@
         border-top: 1px solid var(--c-border-light);
       }
       .cycle-num {
-        font-family: var(--f-display);
+        font-family: var(--f-display); font-variant-numeric: tabular-nums;
         font-size: 3cqw;
         font-weight: 200;
         color: var(--c-fg-light-3);
@@ -1410,7 +1357,7 @@
         justify-content: center;
       }
 
-      /* ── PIE / DONUT CHART (v2 — legend variant) ───────────────────── */
+      /* ── PIE / DONUT CHART (v2, legend variant) ───────────────────── */
       /* Used by slide--pie v2: donut on left, legend items on right */
       .slide--pie .slide-body {
         display: flex;
@@ -1468,7 +1415,7 @@
         flex-shrink: 0;
       }
 
-      /* ── PYRAMID (v2 — centered stack variant) ─────────────────────── */
+      /* ── PYRAMID (v2, centered stack variant) ─────────────────────── */
       /* Used by slide--pyramid v2: centered levels, solid fills */
       .slide--pyramid .slide-body {
         display: flex;
@@ -1520,7 +1467,7 @@
         width: 100%;
       }
 
-      /* ── VERTICAL TIMELINE (v2 — grid spine variant) ───────────────── */
+      /* ── VERTICAL TIMELINE (v2, grid spine variant) ───────────────── */
       /* Used by slide--vtimeline v2: date | spine | content grid layout */
       .slide--vtimeline .slide-body {
         display: flex;
@@ -1540,7 +1487,7 @@
         display: contents;
       }
       .vt-date {
-        font-family: var(--f-mono);
+        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
         font-size: var(--sz-label);
         color: var(--c-accent);
         padding: 0.4cqh 1.5cqw 2.5cqh 0;
@@ -1574,7 +1521,7 @@
         line-height: 1.5;
       }
 
-      /* ── CYCLE PROCESS (v2 — boxed cell variant) ───────────────────── */
+      /* ── CYCLE PROCESS (v2, boxed cell variant) ───────────────────── */
       /* Used by slide--cycle v2: 2×2 grid of bordered cells with center label */
       .slide--cycle .slide-body {
         display: flex;
@@ -1600,7 +1547,7 @@
         border-radius: 3px;
       }
       .cycle-num {
-        font-family: var(--f-mono);
+        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
         font-size: var(--sz-label);
         color: var(--c-accent);
         font-weight: 500;
@@ -1616,13 +1563,74 @@
         justify-content: center;
         font-size: 1.8cqw;
         color: var(--c-accent);
-        font-family: var(--f-mono);
+        font-family: var(--f-mono); font-variant-numeric: tabular-nums;
       }
       .cycle-center {
         display: block;
         background: transparent;
         border-radius: 0;
         margin: 0;
+      }
+
+      /* ╔══════════════════════════════════════════════════════════════════════╗
+   ║  ZONE H · HEADER LOCK                                                ║
+   ║  콘텐츠 장(class="has-hd")은 크롬, 헤더 블록(22cqh 고정), 콘텐츠 영역, ║
+   ║  꼬리말 네 줄 그리드다. 헤드라인 줄 수와 상관없이 시작선이 같다.       ║
+   ╚══════════════════════════════════════════════════════════════════════╝ */
+      .slide.has-hd {
+        --hd-h: 22cqh;
+        grid-template-rows: auto var(--hd-h) minmax(0, 1fr) auto;
+      }
+      .hd {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: var(--gap-sm);
+        min-height: 0;
+      }
+      .hd .h2 {
+        font-weight: 700;
+        max-height: calc(2 * 1.2em);
+        overflow: hidden;
+      }
+      .hd-sub {
+        font-family: var(--f-body);
+        font-size: var(--sz-lead);
+        font-weight: 700;
+        line-height: 1.4;
+        letter-spacing: -0.015em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .hd {
+        padding-bottom: 3cqw;
+      }
+      /* 주석과 출처: 15px 하한의 유일한 예외. 1600x900 기준 12px, 굵기 400, 보조 회색 */
+      .stat-note,
+      .chart-source {
+        font-size: var(--sz-note);
+        font-weight: 400;
+        color: var(--c-fg-light-3);
+      }
+      .hd > [data-hd="sub"] {
+        margin-top: auto;
+      }
+      .light .hd-sub,
+      .cream .hd-sub {
+        color: var(--c-fg-light);
+      }
+      .dark .hd-sub {
+        color: var(--c-fg);
+      }
+      .has-hd > .slide-body {
+        min-height: 0;
+      }
+      .slide--dense.has-hd .dense-cols {
+        padding-top: 0;
+      }
+      .slide--split.has-hd .img-placeholder {
+        height: 40cqh;
       }
     </style>
   <style id="sl-169">
@@ -1637,6 +1645,13 @@
     contain: layout;
     overflow: hidden;
   }
+  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
+  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
   @page { size: 1600px 900px; margin: 0; }
   @media print {
     .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
@@ -1647,7 +1662,7 @@
 <div class="sl-frame">
     <div id="deck">
       <!-- ══════════════════════════════════════════════════════════════════
-       SLIDE 01 · COVER (light — cream)
+       SLIDE 01 · COVER (light, cream)
        ──────────────────────────────────────────────────────────────────
        Opening slide. Content anchors to the bottom of the slide.
        Top-right mono label: deck title and date.
@@ -1655,11 +1670,11 @@
        Lead sentence in muted warm gray below the headline.
        Bottom meta bar: team and round/version info.
        ══════════════════════════════════════════════════════════════════ -->
-      <section class="slide slide--cover light">
+      <section class="slide slide--cover light" data-hd-skip>
         <!-- Sidebar: research context above, date below -->
         <div class="slide-sidebar" data-anim="fade-in" data-delay="0">
           <span class="sidebar-label">리서치 종합</span>
-          <span class="sidebar-label">[Month, Year]</span>
+          <span class="sidebar-label">2026년 11월</span>
         </div>
 
         <!-- Top-right deck label: title and date -->
@@ -1674,7 +1689,7 @@
           data-delay="1"
         >
           <span class="label muted"
-            >사용자 리서치 종합 / [Month, Year]</span
+            >사용자 리서치 종합 / 2026년 11월</span
           >
         </div>
 
@@ -1699,17 +1714,17 @@
             data-delay="4"
             style="max-width: 55%"
           >
-            인터뷰 24건에서 얻은 인사이트와 제품 시사점을 정리함.
+            인터뷰 24건으로 온보딩 이탈 원인 2개와 개선안 5개를 정리함.
           </p>
         </div>
 
         <!-- Bottom meta bar: team left, round right -->
         <div class="cover-meta" data-anim="fade-in" data-delay="5">
-          <span class="label muted">리서치팀 · [Month, Year]</span>
-          <span class="label muted">라운드 [N] · 내부용</span>
+          <span class="label muted">리서치팀 · 2026년 11월</span>
+          <span class="label muted">라운드 3 · 내부용</span>
         </div>
       </section>
-      <section class="slide slide--chapter dark">
+      <section class="slide slide--chapter dark" data-hd-skip>
         <!-- Sidebar on dark: adapts automatically via .dark .sidebar-label -->
         <div class="slide-sidebar" data-anim="fade-in" data-delay="0">
           <span class="sidebar-label">맥락</span>
@@ -1726,7 +1741,7 @@
 
         <!-- Chapter headline: weight 200, very large -->
         <h2 class="h1" data-anim="fade-up" data-delay="3">
-          사용자에게 다시<br />돌아간 이유
+          이탈률이 오른 이유를<br />사용자에게 물음
         </h2>
 
         <!-- Short description: muted, capped at 50% width -->
@@ -1740,28 +1755,27 @@
           data-anim="fade-up"
           data-delay="4"
         >
-          출시 3개월 후 리텐션 수치는 지표로 알 수 없었던 사실을 드러냈음.
+          14일 이탈률이 54%에서 68%로 오름. 로그로는 어디서 떠나는지만 알 수 있어 이유는 인터뷰로 확인함.
         </p>
       </section>
-      <section class="slide slide--statement light">
+      <section class="slide slide--statement light" data-hd-skip>
         <!-- Sidebar: three contextual labels -->
         <div class="slide-sidebar" data-anim="fade-in" data-delay="0">
-          <span class="sidebar-label">[Month, Year]</span>
-          <span class="sidebar-label">라운드 [N]</span>
+          <span class="sidebar-label">2026년 11월</span>
+          <span class="sidebar-label">라운드 3</span>
           <span class="sidebar-label">목적</span>
         </div>
 
         <!-- Chrome header -->
         <header class="slide-chrome">
           <span class="label muted">핵심 발견</span>
-          <span class="label muted">03</span>
         </header>
 
         <!-- Statement body: centered vertically -->
         <div class="statement-body">
           <!-- Objective label in mono muted at top of content area -->
           <p class="kicker" data-anim="fade-in" data-delay="1">
-            주요 목적 · 라운드 [N] 종합
+            핵심 발견 · 라운드 3 종합
           </p>
 
           <!-- The big claim: weight 200, sentence case, max 65% width -->
@@ -1789,28 +1803,28 @@
           <span class="label muted">리서치팀</span>
         </footer>
       </section>
-      <section class="slide slide--split light">
+      <section class="slide has-hd slide--split light">
         <div class="slide-sidebar" data-anim="fade-in" data-delay="0">
           <span class="sidebar-label">사용자 행동</span>
-          <span class="sidebar-label">[Month, Year]</span>
+          <span class="sidebar-label">2026년 11월</span>
         </div>
 
         <!-- Chrome header -->
         <header class="slide-chrome">
           <span class="label muted">사용자 행동</span>
-          <span class="label muted">04</span>
         </header>
 
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">48시간 안에 핵심 행동 3가지를 마친 사용자만 남음</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">가입 후 48시간의 사용자 행동 패턴(세션 레코딩 240건, 2026년 10월)</p>
+        </header>
         <!-- Two-column body -->
-        <div class="slide-body">
+        <div class="slide-body" data-hd="body">
           <!-- Left: text content -->
           <div class="split-text">
             <p class="kicker" data-anim="fade-in" data-delay="1">패턴</p>
-            <h2 class="h2" data-anim="fade-up" data-delay="2">
-              첫 48시간이 모든 것을 결정함
-            </h2>
             <p class="lead muted" data-anim="fade-up" data-delay="3">
-              이틀 안에 핵심 액션 3가지를 완료한 사용자는 90일 리텐션이 4배 높음. 대부분은 그 단계까지 가지 못함.
+              이틀 안에 핵심 행동 3가지를 마친 사용자는 90일 리텐션이 4배 높음. 그러나 이 단계까지 가는 사용자는 18%뿐임.
             </p>
             <!-- Small bullet list below the lead -->
             <ul
@@ -1819,17 +1833,17 @@
               data-anim="fade-up"
               data-delay="4"
             >
-              <li>온보딩 이탈은 3단계에서 최고점을 찍음</li>
-              <li>"다음에 뭘 해야 하지?"가 가장 흔한 이탈 요인임</li>
+              <li>설정 6단계에서 이탈이 가장 많음(41%)</li>
+              <li>"다음에 뭘 해야 하지?"가 가장 흔한 이탈 이유임</li>
               <li>팀원을 초대한 사용자는 리텐션이 2배 높음</li>
             </ul>
           </div>
 
           <!-- Right: image with caption -->
           <div class="split-image" data-anim="fade-in" data-delay="3">
-            <div class="img-placeholder">이미지 플레이스홀더</div>
+            <div class="img-placeholder">설정 6단계 화면 캡처</div>
             <p class="img-caption">
-              세션 레코딩 리뷰 · [조사 월]
+              세션 레코딩 리뷰 · 2026년 10월
             </p>
           </div>
         </div>
@@ -1840,27 +1854,25 @@
           <span class="label muted">리서치팀</span>
         </footer>
       </section>
-      <section class="slide slide--stats light">
+      <section class="slide has-hd slide--stats light">
         <div class="slide-sidebar" data-anim="fade-in" data-delay="0">
           <span class="sidebar-label">주요 수치</span>
-          <span class="sidebar-label">[Month, Year]</span>
+          <span class="sidebar-label">2026년 11월</span>
         </div>
 
         <!-- Chrome header -->
         <header class="slide-chrome">
           <span class="label muted">주요 수치</span>
-          <span class="label muted">05</span>
         </header>
 
         <!-- Stats body: headline + three-col stat grid -->
-        <div class="slide-body">
-          <h2 class="h2" data-anim="fade-up" data-delay="1">
-            데이터가 보여준 것
-          </h2>
-
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">사용자 68%가 14일 안에 이탈함</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">온보딩 핵심 지표 3개(이탈률, 이탈까지 시간, 리텐션 배율)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
           <div
             class="stats-grid"
-            style="margin-top: var(--gap-lg)"
             data-anim="fade-up"
             data-delay="2"
           >
@@ -1870,12 +1882,12 @@
               <p class="stat-label muted">
                 14일 안에 이탈한 사용자 비율. 코호트 2의 54%에서 상승
               </p>
-              <p class="stat-note">[분석 도구] · [출시 월]</p>
+              <p class="stat-note">제품 로그 · 코호트 3</p>
             </div>
 
             <!-- Stat 2: time to abandonment -->
             <div class="stat-card">
-              <div class="stat-value">3.2min</div>
+              <div class="stat-value">3.2분</div>
               <p class="stat-label muted">
                 설정 플로우에서 이탈까지 걸린 평균 시간
               </p>
@@ -1886,7 +1898,7 @@
             <div class="stat-card">
               <div class="stat-value">4×</div>
               <p class="stat-label muted">
-                온보딩을 끝낸 사용자의 90일 리텐션 배율
+                핵심 행동 3가지를 마친 사용자의 90일 리텐션 배율
               </p>
               <p class="stat-note">코호트 분석</p>
             </div>
@@ -1899,40 +1911,39 @@
           <span class="label muted">리서치팀</span>
         </footer>
       </section>
-      <section class="slide slide--list light">
+      <section class="slide has-hd slide--list light" data-hd-nosub>
         <div class="slide-sidebar" data-anim="fade-in" data-delay="0">
           <span class="sidebar-label">권장 사항</span>
-          <span class="sidebar-label">[Month, Year]</span>
+          <span class="sidebar-label">2026년 11월</span>
         </div>
 
         <!-- Chrome header -->
         <header class="slide-chrome">
           <span class="label muted">권장 사항</span>
-          <span class="label muted">06</span>
         </header>
 
         <!-- List body: left head + right bullets -->
-        <div class="slide-body">
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">개선안 5개 중 설정 단계 축소를 가장 먼저 진행해야 함</h2>
+        </header>
+        <div class="slide-body" data-hd="body">
           <div class="list-head">
             <p class="kicker" data-anim="fade-in" data-delay="1">개선 사항</p>
-            <h2 class="h2" data-anim="fade-up" data-delay="2">
-              영향도 순으로 정렬한 개선안 5가지
-            </h2>
             <p class="body muted" data-anim="fade-up" data-delay="3">
-              순서대로 해결하기를 권장함. 후순위 항목은 첫 번째 항목이 끝나야 진행할 수 있음.
+              영향도 순으로 진행함. 2번부터는 1번 설정 플로우 개편이 끝나야 시작할 수 있음.
             </p>
           </div>
 
           <!-- Five bullets: weight-300 lead size, em dash markers -->
           <ul class="bullet-list" data-anim="fade-up" data-delay="3">
             <li>설정 플로우를 최대 3단계로 다시 설계함</li>
-            <li>사용자 유형별 "여기서 시작" 프롬프트를 첫날 추가함</li>
+            <li>첫날 사용자 유형별 "여기서 시작" 안내를 띄움</li>
             <li>
-              첫 의미 있는 액션 이후 협업 초대를 노출함
+              첫 문서를 만든 직후 팀원 초대를 보여 줌
             </li>
-            <li>기능 투어를 성과 시연으로 바꿈</li>
+            <li>기능 투어 대신 완성된 예시 문서를 먼저 보여 줌</li>
             <li>
-              제품 내 진행 상황을 반영한 7일 이메일 시퀀스를 구축함
+              설정 진행 단계에 맞춘 7일 안내 메일을 보냄
             </li>
           </ul>
         </div>
@@ -1943,45 +1954,48 @@
           <span class="label muted">리서치팀</span>
         </footer>
       </section>
-      <section class="slide slide--compare light">
+      <section class="slide has-hd slide--compare light">
         <div class="slide-sidebar" data-anim="fade-in" data-delay="0">
           <span class="sidebar-label">현재 vs 제안</span>
-          <span class="sidebar-label">[Month, Year]</span>
+          <span class="sidebar-label">2026년 11월</span>
         </div>
 
         <!-- Chrome header -->
         <header class="slide-chrome">
           <span class="label muted">현재 · 제안</span>
-          <span class="label muted">07</span>
         </header>
 
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">9단계 설정을 역할별 3단계 경로로 줄여야 함</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">현재 온보딩과 제안 플로우 비교(단계 수, 첫 가치 도달 시간)</p>
+        </header>
         <!-- Two-panel body -->
-        <div class="slide-body">
+        <div class="slide-body" data-hd="body">
           <!-- Left panel: current state -->
           <div class="compare-panel left" data-anim="fade-up" data-delay="1">
             <div class="compare-label">현재 온보딩</div>
-            <h3 class="h3">9단계 설정, 순서 무관</h3>
+            <h3 class="h3">9단계 설정, 순서 자유</h3>
             <p class="lead muted">
-              사용자가 설정 경로를 자유롭게 고름. 대부분은 잘못된 경로를 고름.
+              사용자가 설정 순서를 직접 고름. 대부분 핵심 기능과 먼 단계부터 시작함.
             </p>
             <ul class="bullet-list" style="font-size: var(--sz-body)">
-              <li>첫 가치 도달까지 평균 3.2분</li>
+              <li>첫 가치 도달까지 평균 6.4분</li>
               <li>6단계에서 41%가 이탈</li>
-              <li>사용자 유형 기반 적응형 로직 없음</li>
+              <li>사용자 유형과 관계없이 같은 경로</li>
             </ul>
           </div>
 
           <!-- Right panel: proposed state -->
           <div class="compare-panel right" data-anim="fade-up" data-delay="2">
             <div class="compare-label after">제안 플로우</div>
-            <h3 class="h3">3단계 가이드 경로, 적응형</h3>
+            <h3 class="h3">3단계 안내 경로, 역할별 분기</h3>
             <p class="lead muted">
-              가입 시 사용자 유형을 감지하고 경로를 자동 조정함. 90초 안에 첫 가치에 도달함.
+              가입할 때 고른 역할에 따라 경로가 바뀜. 사용자는 90초 안에 첫 문서를 완성함.
             </p>
             <ul class="bullet-list" style="font-size: var(--sz-body)">
               <li>목표: 첫 가치 도달까지 90초</li>
-              <li>단계 진입 시 결정 마비를 없앰</li>
-              <li>이탈 신호 감지 시 인라인 도움말을 띄움</li>
+              <li>단계마다 고를 선택지를 하나로 줄임</li>
+              <li>30초 넘게 멈추면 그 자리에 도움말을 띄움</li>
             </ul>
           </div>
         </div>
@@ -1992,18 +2006,18 @@
           <span class="label muted">리서치팀</span>
         </footer>
       </section>
-      <section class="slide slide--quote dark">
+      <section class="slide slide--quote dark" data-hd-skip>
         <div class="slide-sidebar" data-anim="fade-in" data-delay="0">
           <span class="sidebar-label">참가자 목소리</span>
-          <span class="sidebar-label">[조사 월]</span>
+          <span class="sidebar-label">2026년 10월</span>
         </div>
 
-        <!-- Quote text: Lora serif, large, no decoration -->
+        <!-- Quote text: large, no decoration -->
         <p class="quote-text" data-anim="fade-up" data-delay="1">
           "앱을 열었다가 계속 다시 닫곤 했어요. 무엇을 해야 하는지 전혀 몰랐거든요."
         </p>
 
-        <!-- Attribution: two lines of small mono -->
+        <!-- Attribution: two lines of small labels -->
         <div class="quote-attr" data-anim="fade-in" data-delay="3">
           <span
             class="label"
@@ -2015,55 +2029,52 @@
             class="label"
             style="color: var(--c-fg-3); letter-spacing: 0.12em"
           >
-            인터뷰 · [조사 월]
+            인터뷰 · 2026년 10월
           </span>
         </div>
       </section>
-      <section class="slide slide--dense light">
+      <section class="slide has-hd slide--dense light" data-hd-nosub>
         <div class="slide-sidebar" data-anim="fade-in" data-delay="0">
           <span class="sidebar-label">분석</span>
-          <span class="sidebar-label">[Month, Year]</span>
+          <span class="sidebar-label">2026년 11월</span>
         </div>
 
         <!-- Chrome header -->
         <header class="slide-chrome">
           <span class="label muted">분석</span>
-          <span class="label muted">09</span>
         </header>
 
-        <!-- Dense headline -->
-        <h2 class="dense-hl" data-anim="fade-up" data-delay="1">
-          온보딩 문제가 시간이 지날수록 복합적으로 악화되는 이유
-        </h2>
-
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">이탈은 늦은 활성화와 늦은 초대 노출이 겹쳐 커짐</h2>
+        </header>
         <!-- Two-column analysis body -->
-        <div class="slide-body">
+        <div class="slide-body" data-hd="body">
           <div class="dense-cols" data-anim="fade-up" data-delay="2">
             <!-- Left column: The Activation Trap -->
             <div class="dense-col">
-              <h4>활성화 함정</h4>
+              <h4>활성화 지연</h4>
               <p>
-                활성화는 사용자가 제품의 핵심 가치를 처음 경험하는 순간임. 이 순간이 늦어지거나 오지 않으면 사용자가 쌓는 제품 멘탈 모델은 완전히 굳지 못함. 이후 모든 세션은 흐릿하고 정리되지 않은 인상을 안은 채 시작됨.
+                활성화는 사용자가 제품의 핵심 가치를 처음 경험하는 순간임. 이 순간이 늦어지면 사용자는 제품이 무엇을 해 주는지 끝내 정리하지 못함. 그 뒤의 세션도 목적 없이 시작됨.
               </p>
               <p>
-                활성화 없이 끝나는 세션은 이탈 패턴을 강화함. 사용자는 의식적으로 떠나기로 결정하지 않음. 제품이 아직 일상에 자리 잡지 못했기에 앱을 열지 않게 됨. 다운로드와 습관 사이의 간극에서 대부분의 제품이 사용자를 영영 잃음.
+                활성화 없이 끝난 세션이 쌓이면 사용자는 결국 떠남. 사용자는 떠나겠다고 마음먹지 않음. 일상에 자리 잡지 못한 앱을 다시 열지 않을 뿐임. 설치와 습관 사이에서 사용자 대부분을 잃음.
               </p>
               <p>
-                리텐션 데이터도 이 사실을 뒷받침함. 첫 세션에서 활성화에 도달한 사용자는 2주차에 복귀할 확률이 3배 높음. 기회는 오래 열려 있지 않음. 가치 창출을 앞당긴 제품이 여러 세션에 나눠 둔 제품을 앞섬.
+                리텐션 데이터에서도 같은 결과가 나옴. 첫 세션에서 활성화한 사용자는 2주차 복귀율이 3배 높음. 가치는 첫 세션 안에 보여 줘야 함. 여러 세션에 나눠 보여 주면 사용자는 그 전에 떠남.
               </p>
             </div>
 
             <!-- Right column: The Network Effect Delay -->
             <div class="dense-col">
-              <h4>네트워크 효과 지연</h4>
+              <h4>초대 노출 지연</h4>
               <p>
-                협업 제품은 복합적인 문제에 부딪힘. 제품 가치는 팀원이 늘수록 커지지만, 사용자는 누군가를 초대하기 전에 혼자서 가치 임계점을 넘어야 함. 대부분은 그 지점까지 가지 못함.
+                협업 제품은 팀원이 늘수록 가치가 커짐. 그런데 사용자는 누군가를 초대하기 전에 혼자서 먼저 가치를 느껴야 함. 대부분은 그 단계에 이르지 못함.
               </p>
               <p>
-                데이터에 따르면 사용자 절반은 4번째 세션이 되어서야 초대 플로우를 발견함. 그 시점에는 이미 60%가 이탈한 상태임. 제품의 가장 강력한 리텐션 메커니즘이 유지냐 이탈이냐를 가르는 첫 세션 동안 보이지 않음.
+                사용자 절반은 4번째 세션에서야 초대 기능을 처음 봄. 그때는 이미 60%가 떠났음. 리텐션을 2배로 높이는 초대 기능이 정작 첫 세션에는 보이지 않음.
               </p>
               <p>
-                해결책은 초대 프롬프트를 방해가 되는 방식으로 앞당기는 것이 아님. 단독 사용자 경험에서 협업 경험으로 자연스럽게 이어지도록 연결 지점을 분명히 설계해야 함. 모든 개인 작업이 언제든 확장할 수 있는 밑작업처럼 느껴져야 함.
+                초대 안내를 더 일찍, 더 자주 띄우자는 뜻이 아님. 혼자 만든 문서를 팀과 나누는 지점을 분명히 만들어야 함. 첫 문서를 만든 직후가 그 지점임.
               </p>
             </div>
           </div>
@@ -2075,129 +2086,106 @@
           <span class="label muted">리서치팀</span>
         </footer>
       </section>
-      <section class="slide slide--chart light">
+      <section class="slide has-hd slide--chart light">
         <header class="slide-chrome">
           <span class="label muted">리텐션 분석</span>
-          <span class="label muted">11</span>
         </header>
-        <div class="slide-body">
-          <div class="chart-header">
-            <h2
-              class="h2"
-              style="font-weight: 200"
-              data-anim="fade-up"
-              data-delay="0"
-            >
-              온보딩 코호트별 90일 리텐션
-            </h2>
-            <span class="caption muted" data-anim="fade-in" data-delay="1"
-              >유지율 (%) · n=480 · [조사 기간 1분기]</span
-            >
-          </div>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">제안 플로우로 90일 리텐션을 21%에서 40%로 올릴 계획임</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">가입 분기별 90일 리텐션과 제안 목표(%, n=480, 2025년 4분기~2026년 2분기)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
           <div class="chart-wrapper" data-anim="fade-up" data-delay="2">
             <div class="bar-track">
               <div class="bar-col">
-                <span class="bar-val">34%</span>
+                <span class="bar-val">31%</span>
                 <div class="bar-fill" style="height: 10cqh"></div>
                 <span class="bar-x-label">코호트 1</span>
               </div>
               <div class="bar-col">
-                <span class="bar-val">41%</span>
-                <div class="bar-fill" style="height: 13cqh"></div>
+                <span class="bar-val">26%</span>
+                <div class="bar-fill" style="height: 8.4cqh"></div>
                 <span class="bar-x-label">코호트 2</span>
               </div>
               <div class="bar-col">
-                <span class="bar-val">48%</span>
-                <div class="bar-fill" style="height: 16cqh"></div>
+                <span class="bar-val">21%</span>
+                <div class="bar-fill" style="height: 6.8cqh"></div>
                 <span class="bar-x-label">코호트 3</span>
               </div>
               <div class="bar-col">
-                <span class="bar-val hi">67%</span>
-                <div class="bar-fill accent" style="height: 22cqh"></div>
+                <span class="bar-val hi">40%</span>
+                <div class="bar-fill accent" style="height: 12.9cqh"></div>
                 <span class="bar-x-label">제안</span>
               </div>
             </div>
             <div class="chart-baseline"></div>
           </div>
           <p class="chart-source" data-anim="fade-in" data-delay="3">
-            출처: [분석 도구] · 코호트 분석 · 재설계 온보딩 플로우 기준 목표치
+            출처: 제품 로그 코호트 분석 · 제안 값은 재설계 온보딩 플로우의 목표치
           </p>
         </div>
         <footer class="slide-foot">
-          <span class="label muted">리서치팀 · [Month, Year]</span>
-          <span class="label muted">11 / 18</span>
+          <span class="label muted">리서치팀 · 2026년 11월</span>
         </footer>
       </section>
-      <section class="slide slide--diagram light">
+      <section class="slide has-hd slide--diagram light" data-hd-nosub>
         <header class="slide-chrome">
           <span class="label muted">방법론</span>
-          <span class="label muted">12</span>
         </header>
-        <div class="slide-body">
-          <h2
-            class="h2"
-            style="font-weight: 200"
-            data-anim="fade-up"
-            data-delay="0"
-          >
-            이번 리서치는 이렇게 수행함
-          </h2>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">참가자 24명을 인터뷰하고 로그로 교차 검증함</h2>
+        </header>
+        <div class="slide-body" data-hd="body">
           <div class="flow" data-anim="fade-up" data-delay="1">
             <div class="flow-step">
               <div class="flow-num">01</div>
               <div class="flow-title">모집</div>
               <div class="flow-desc">
-                활성 사용자 기반에서 참가자 24명을 선별함. 90일 이내 파워 유저, 일반 사용자, 이탈 사용자를 섞어 구성함.
+                가입자와 대기 명단에서 참가자 24명을 뽑음. 파워 유저, 일반 사용자, 이탈 사용자, 잠재 고객을 섞음.
               </div>
             </div>
             <div class="flow-step">
               <div class="flow-num">02</div>
               <div class="flow-title">인터뷰</div>
               <div class="flow-desc">
-                60분 모더레이팅 세션을 진행함. 핵심 플로우의 인지적 워크스루를 수행함. 전 과정에 씽크 얼라우드 프로토콜을 적용함.
+                60분 진행자 동반 세션을 24건 진행함. 참가자가 핵심 플로우를 직접 밟으며 생각을 소리 내어 말하게 함.
               </div>
             </div>
             <div class="flow-step">
               <div class="flow-num">03</div>
               <div class="flow-title">분석</div>
               <div class="flow-desc">
-                관찰 항목 340개를 어피니티 매핑함. 진술한 선호가 아닌 행동 유형별로 패턴을 묶음.
+                관찰 항목 340개를 어피니티 매핑함. 말로 밝힌 선호보다 실제 행동을 기준으로 묶음.
               </div>
             </div>
             <div class="flow-step">
               <div class="flow-num">04</div>
               <div class="flow-title">검증</div>
               <div class="flow-desc">
-                종합 전에 세션 레코딩과 지원 티켓 데이터로 핵심 발견을 스트레스 테스트함.
+                종합 전에 세션 레코딩 240건과 지원 티켓 500건으로 핵심 발견을 교차 검증함.
               </div>
             </div>
           </div>
         </div>
         <footer class="slide-foot">
-          <span class="label muted">리서치팀 · [Month, Year]</span>
-          <span class="label muted">12 / 18</span>
+          <span class="label muted">리서치팀 · 2026년 11월</span>
         </footer>
       </section>
-      <section class="slide slide--pie light">
+      <section class="slide has-hd slide--pie light">
         <div class="slide-sidebar" data-anim="fade-in" data-delay="0">
           <span class="sidebar-label">참가자</span>
-          <span class="sidebar-label">[Month, Year]</span>
+          <span class="sidebar-label">2026년 11월</span>
         </div>
 
         <header class="slide-chrome">
           <span class="label muted">참가자 구성</span>
-          <span class="label muted">13</span>
         </header>
 
-        <div class="slide-body">
-          <h2
-            class="h2"
-            style="font-weight: 200"
-            data-anim="fade-up"
-            data-delay="1"
-          >
-            인터뷰 대상자
-          </h2>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">참가자 24명 중 이탈 사용자와 잠재 고객이 10명임</h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">참가자 유형별 구성 비율(%, 2026년 10월)</p>
+        </header>
+        <div class="slide-body" data-hd="body">
 
           <div class="pie-row" data-anim="fade-up" data-delay="2">
             <!-- Donut chart: conic-gradient with 4 segments -->
@@ -2205,12 +2193,12 @@
               class="pie-donut"
               style="
                 background: conic-gradient(
-                  var(--c-accent) 0% 38%,
-                  color-mix(in srgb, var(--c-accent) 60%, var(--c-bg-light)) 38%
-                    63%,
-                  color-mix(in srgb, var(--c-accent) 34%, var(--c-bg-light)) 63%
-                    85%,
-                  var(--c-bg-light-alt) 85% 100%
+                  var(--c-accent) 0% 33%,
+                  color-mix(in srgb, var(--c-accent) 60%, var(--c-bg-light)) 33%
+                    58%,
+                  color-mix(in srgb, var(--c-accent) 34%, var(--c-bg-light)) 58%
+                    83%,
+                  var(--c-bg-light-alt) 83% 100%
                 );
               "
             ></div>
@@ -2220,7 +2208,7 @@
               <div class="pie-item">
                 <div class="pie-swatch" style="background: var(--c-accent)"></div>
                 <span class="pie-item-label">파워 유저</span>
-                <span class="pie-item-val">38%</span>
+                <span class="pie-item-val">33%</span>
               </div>
               <div class="pie-item">
                 <div
@@ -2248,7 +2236,7 @@
                   "
                 ></div>
                 <span class="pie-item-label">이탈 사용자</span>
-                <span class="pie-item-val">22%</span>
+                <span class="pie-item-val">25%</span>
               </div>
               <div class="pie-item">
                 <div
@@ -2256,102 +2244,93 @@
                   style="background: var(--c-bg-light-alt)"
                 ></div>
                 <span class="pie-item-label">잠재 고객</span>
-                <span class="pie-item-val">15%</span>
+                <span class="pie-item-val">17%</span>
               </div>
-              <p class="pie-total">총 참가자: [N]명 · [조사 기간]</p>
+              <p class="pie-total">총 참가자: 24명 · 2026년 10월</p>
             </div>
           </div>
 
           <p class="chart-source" data-anim="fade-in" data-delay="3">
-            출처: 모집 스크리너 · [조사 기간]
+            출처: 모집 스크리너 · 2026년 10월
           </p>
         </div>
 
         <footer class="slide-foot">
-          <span class="label muted">[리서치팀] · [Month, Year]</span>
+          <span class="label muted">리서치팀 · 2026년 11월</span>
         </footer>
       </section>
-      <section class="slide slide--vtimeline light">
+      <section class="slide has-hd slide--vtimeline light" data-hd-nosub>
         <div class="slide-sidebar" data-anim="fade-in" data-delay="0">
           <span class="sidebar-label">프로세스</span>
-          <span class="sidebar-label">[Month, Year]</span>
+          <span class="sidebar-label">2026년 11월</span>
         </div>
 
         <header class="slide-chrome">
           <span class="label muted">프로세스</span>
-          <span class="label muted">14</span>
         </header>
 
-        <h2 class="vt-hl" data-anim="fade-up" data-delay="1">
-          리서치에서 권장 사항까지
-        </h2>
-
-        <div class="slide-body">
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">5주 동안 4단계를 거쳐 개선안 5개를 도출함</h2>
+        </header>
+        <div class="slide-body" data-hd="body">
           <div class="vtimeline" data-anim="fade-up" data-delay="2">
             <!-- Row 1 -->
-            <div class="vt-date">[1주차]</div>
+            <div class="vt-date">1주차</div>
             <div class="vt-spine"></div>
             <div class="vt-content">
               <div class="vt-title">모집</div>
               <p class="vt-body">
-                지원자 [N]명을 스크리닝하고, 사용자 세그먼트 전반에서 참가자 [N]명을 선발함.
+                지원자 312명을 스크리닝하고, 유형 4개에 걸쳐 참가자 24명을 뽑음.
               </p>
             </div>
             <!-- Row 2 -->
-            <div class="vt-date">[2~3주차]</div>
+            <div class="vt-date">2~3주차</div>
             <div class="vt-spine"></div>
             <div class="vt-content">
               <div class="vt-title">현장 조사</div>
               <p class="vt-body">
-                모더레이팅 세션 [N]건을 진행하고 씽크 얼라우드 프로토콜을 적용함. 모든 세션은 녹화·전사함.
+                진행자 동반 세션 24건을 진행함. 모든 세션은 녹화하고 전사함.
               </p>
             </div>
             <!-- Row 3 -->
-            <div class="vt-date">[4주차]</div>
+            <div class="vt-date">4주차</div>
             <div class="vt-spine"></div>
             <div class="vt-content">
               <div class="vt-title">종합</div>
               <p class="vt-body">
-                관찰 항목 [N]건을 어피니티 매핑하고, 행동 유형별로 패턴을 묶었음.
+                관찰 항목 340건을 어피니티 매핑하고, 행동 유형별로 패턴을 묶음.
               </p>
             </div>
             <!-- Row 4 -->
-            <div class="vt-date">[5주차]</div>
+            <div class="vt-date">5주차</div>
             <div class="vt-spine"></div>
             <div class="vt-content">
               <div class="vt-title">검증</div>
               <p class="vt-body">
-                [분석 도구] 데이터와 지원 티켓 샘플 [N]건으로 발견 사항을 스트레스 테스트함.
+                세션 레코딩 240건과 지원 티켓 500건으로 발견 사항을 교차 검증함.
               </p>
             </div>
           </div>
         </div>
 
         <footer class="slide-foot">
-          <span class="label muted">[리서치팀] · [Month, Year]</span>
-          <span class="label muted">14</span>
+          <span class="label muted">리서치팀 · 2026년 11월</span>
         </footer>
       </section>
-      <section class="slide slide--cycle light">
+      <section class="slide has-hd slide--cycle light" data-hd-nosub>
         <div class="slide-sidebar" data-anim="fade-in" data-delay="0">
           <span class="sidebar-label">디자인 프로세스</span>
-          <span class="sidebar-label">[Month, Year]</span>
+          <span class="sidebar-label">2026년 11월</span>
         </div>
 
         <header class="slide-chrome">
           <span class="label muted">디자인 프로세스</span>
-          <span class="label muted">15</span>
         </header>
 
-        <div class="slide-body">
-          <h2
-            class="h2"
-            style="font-weight: 200"
-            data-anim="fade-up"
-            data-delay="1"
-          >
-            디자인 씽킹 사이클
-          </h2>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">개선안마다 공감에서 테스트까지 4단계를 2주 주기로 반복함</h2>
+        </header>
+        <div class="slide-body" data-hd="body">
 
           <div class="cycle-grid" data-anim="fade-up" data-delay="2">
             <!-- Step 01: top-left -->
@@ -2359,7 +2338,7 @@
               <div class="cycle-num">01</div>
               <div class="cycle-title">공감</div>
               <p class="cycle-desc">
-                사용자가 놓인 맥락 안에서 이해함. 가정은 잠시 미룸. 해석보다 관찰이 먼저임.
+                사용자를 실제 쓰는 맥락 안에서 이해함. 가정은 잠시 미룸. 해석보다 관찰이 먼저임.
               </p>
             </div>
             <!-- Arrow right: top-center -->
@@ -2369,7 +2348,7 @@
               <div class="cycle-num">02</div>
               <div class="cycle-title">정의</div>
               <p class="cycle-desc">
-                문제를 관점으로 재구성함. 한 문장으로, 검증할 수 있게, 관찰을 근거로 씀.
+                문제를 한 문장으로 다시 씀. 관찰을 근거로, 검증할 수 있게 씀.
               </p>
             </div>
             <!-- Arrow down-left: mid-left -->
@@ -2383,7 +2362,7 @@
               <div class="cycle-num">04</div>
               <div class="cycle-title">테스트</div>
               <p class="cycle-desc">
-                프로토타입을 실제 사용자 앞에 놓음. 말이 아닌 행동을 포착함.
+                프로토타입을 실제 사용자 5명에게 써 보게 함. 말보다 행동을 기록함.
               </p>
             </div>
             <!-- Arrow left: bottom-center -->
@@ -2393,40 +2372,30 @@
               <div class="cycle-num">03</div>
               <div class="cycle-title">프로토타입</div>
               <p class="cycle-desc">
-                출시가 아닌 사고를 위해 만듦. 질문에 답할 수 있는 최소 충실도로 제작함.
+                출시용이 아니라 질문 하나에 답하려고 만듦. 답을 얻을 만큼만 다듬음.
               </p>
             </div>
           </div>
         </div>
 
         <footer class="slide-foot">
-          <span class="label muted">[리서치팀] · [Month, Year]</span>
-          <span class="label muted">15</span>
+          <span class="label muted">리서치팀 · 2026년 11월</span>
         </footer>
       </section>
-      <section class="slide slide--pyramid light" data-slide="17">
+      <section class="slide has-hd slide--pyramid light" data-slide="17" data-hd-nosub>
         <div class="slide-sidebar" data-anim="fade-in" data-delay="0">
           <span class="sidebar-label">리서치 프레임워크</span>
-          <span class="sidebar-label">[Month, Year]</span>
+          <span class="sidebar-label">2026년 11월</span>
         </div>
 
         <header class="slide-chrome">
           <span class="label muted">리서치 프레임워크</span>
-          <span class="label muted">17</span>
         </header>
 
-        <div class="slide-body">
-          <p class="kicker" data-anim="fade-in" data-delay="1">
-            리서치 프레임워크
-          </p>
-
-          <h2 class="h2" data-anim="fade-up" data-delay="2">
-            분석 계층 구조
-          </h2>
-
-          <p class="lead muted" data-anim="fade-up" data-delay="3">
-            원시 관찰에서 전략적 인사이트까지
-          </p>
+        <header class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">현장 노트 340건을 5단계로 묶어 인사이트 2개로 좁힘</h2>
+        </header>
+        <div class="slide-body" data-hd="body">
 
           <!-- Centered pyramid: narrowest at top, widest at bottom -->
           <div class="pyr-wrap" data-anim="fade-up" data-delay="4">
@@ -2443,10 +2412,10 @@
           <span class="label muted">리서치팀</span>
         </footer>
       </section>
-      <section class="slide slide--end light">
+      <section class="slide slide--end light" data-hd-skip>
         <div class="slide-sidebar" data-anim="fade-in" data-delay="0">
           <span class="sidebar-label">리서치팀</span>
-          <span class="sidebar-label">[Month, Year]</span>
+          <span class="sidebar-label">2026년 11월</span>
         </div>
 
         <!-- Kicker: team attribution in muted mono -->
@@ -2467,7 +2436,7 @@
           data-delay="3"
           style="max-width: 55%"
         >
-          질문, 피드백, 다음 단계
+          12월 12일 개선안 1번 착수를 결정함
         </h2>
 
         <!-- Contact lead: muted, links styled as plain text -->
@@ -2477,25 +2446,17 @@
           data-delay="4"
           style="max-width: 42%; margin-top: var(--gap-md)"
         >
-          [research@org.com] · [Slack #research] · 전체 보고서: [link]
+          research@flownote.example · 사내 메신저 #research · 전체 보고서는 12월 5일 공유함
         </p>
       </section>
 
     </div>
     <!-- /#deck -->
 
-    <!-- Navigation dots: built dynamically by JS -->
-    <nav id="nav-dots" aria-label="Slide navigation"></nav>
-
-    <!-- Slide counter: bottom-right, barely visible -->
-    <div id="slide-counter"></div>
-
     <script>
       (function () {
         /* ── DOM references ─────────────────────────────────────────────── */
         const deck = document.getElementById("deck");
-        const dotsNav = document.getElementById("nav-dots");
-        const counter = document.getElementById("slide-counter");
         const slides = Array.from(deck.querySelectorAll(".slide"));
         const total = slides.length;
         let current = 0;
@@ -2504,23 +2465,9 @@
         /* ── Size the deck to fit all slides in a single horizontal row ── */
         deck.style.width = "calc(" + total + " * 100cqw)";
 
-        /* ── Build one nav dot per slide ─────────────────────────────────  */
-        slides.forEach(function (_, i) {
-          var dot = document.createElement("button");
-          dot.className = "nav-dot";
-          dot.setAttribute("aria-label", "Slide " + (i + 1));
-          dot.addEventListener("click", function () {
-            goTo(i);
-          });
-          dotsNav.appendChild(dot);
-        });
-
-        /* ── Helpers ─────────────────────────────────────────────────────  */
-        function pad(n) {
-          return String(n).padStart(2, "0");
-        }
-
         /* ── goTo: the central navigation function ───────────────────────  */
+        /* 공통 스크롤 모드와 전체화면 전환이 부르는 장 이동(0부터) */
+        window.showSlide = function (i) { isAnimating = false; goTo(i); };
         function goTo(index) {
           /* Guard: no double-firing while a transition is running */
           if (isAnimating) return;
@@ -2546,24 +2493,13 @@
            */
           slide.querySelectorAll("[data-anim]").forEach(function (el) {
             el.style.animation = "none";
-            void el.offsetHeight; /* force reflow — critical for reset to work */
+            void el.offsetHeight; /* force reflow, critical for reset to work */
             el.style.animation = "";
           });
 
           /* Activate the incoming slide and scroll the deck */
           slide.classList.add("is-active");
           deck.style.transform = "translateX(calc(-" + current + " * 100cqw))";
-
-          /* ── Update nav dots ─────────────────────────────────────────── */
-          dotsNav.querySelectorAll(".nav-dot").forEach(function (d, i) {
-            d.classList.toggle("is-active", i === current);
-            d.style.background =
-              i === current ? "rgba(26,26,22,0.8)" : "rgba(26,26,22,0.3)";
-          });
-
-          /* ── Update slide counter ────────────────────────────────────── */
-          counter.textContent = pad(current + 1) + " / " + pad(total);
-          counter.style.color = "rgba(26,26,22,0.28)";
 
           /* Unlock after the slide transition completes */
           setTimeout(function () {
@@ -2632,55 +2568,330 @@
       })();
     </script>
   </div>
-<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
-<div class="sl-fs" role="toolbar" aria-label="화면 조작">
-  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
+  <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <span class="sl-nav-count" aria-live="polite"><span class="sl-nav-cur">1</span> / <span class="sl-nav-total">1</span></span>
+  <button class="sl-nav-btn sl-nav-next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+  <span class="sl-nav-div" aria-hidden="true"></span>
+  <button class="sl-nav-btn sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
     <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
     <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
   </button>
 </div>
 <style>
-  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
-  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
-  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
-  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
-  .sl-fs-btn:focus { outline: none; }
-  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
+  @media screen {
+    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+    html.sl-black body::before, html.sl-black body::after { display: none !important; }
+  }
+  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+  .sl-nav-btn:focus { outline: none; }
+  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
   .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
   :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
-  @media print { .sl-fs { display: none !important; } }
+  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
+     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
+  @media screen {
+    html.sl-pending .sl-frame { visibility: hidden; }
+    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+  }
+  @media print { .sl-cell { display: contents !important; } }
 </style>
 <script>
 (function () {
-  var bar = document.querySelector('.sl-fs');
-  var btn = bar.querySelector('.sl-fs-btn');
+  var d = document, root = d.documentElement, W = window;
+  var bar = d.querySelector('.sl-nav');
+  var frame = d.querySelector('.sl-frame');
+  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+
+  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
+  if (frame) {
+    var cs = getComputedStyle(d.body);
+    var bg = cs.backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+      frame.style.backgroundImage = cs.backgroundImage;
+      frame.style.backgroundSize = cs.backgroundSize;
+      frame.style.backgroundRepeat = cs.backgroundRepeat;
+      frame.style.backgroundPosition = cs.backgroundPosition;
+    }
+    root.classList.add('sl-black');
+  }
+
+  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
+  var C = W.SL_SCROLL || {};
+  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  if (canScroll) root.classList.add('sl-pending');
+
+  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
+  function slides() {
+    var scope = frame || d;
+    var all = scope.querySelectorAll(C.slides || '.slide');
+    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+  }
+  function shown(el) {
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+  }
+  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+
+  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
+  function presIndex() {
+    var l = slides(), i;
+    if (C.current) return clamp(C.current(), l.length);
+    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+    return 0;
+  }
+  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+  function presGo(i) {
+    if (C.go) return C.go(i);
+    if (typeof W.showSlide === 'function') return W.showSlide(i);
+    var n = slides().length, k;
+    for (k = 0; k < n; k++) key('ArrowLeft', 37);
+    for (k = 0; k < i; k++) key('ArrowRight', 39);
+  }
+
+  /* ===== 스크롤 모드 ===== */
+  function mark(s, on) {
+    if (act) s.classList.toggle(act, on);
+    s.classList.toggle('sl-seen', on);
+  }
+  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
+  function reveal(k) {
+    if (seen[k]) return;
+    seen[k] = true;
+    var s = list[k];
+    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+    if (fn) {
+      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
+      var els = [];
+      list.forEach(function (el, j) {
+        els.push(el);
+        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+      });
+      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+      var y = W.scrollY, url = location.href;
+      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
+      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+      els.forEach(function (el, j) {
+        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+      });
+      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+      if (W.scrollY !== y) W.scrollTo(0, y);
+    }
+    mark(s, true);
+  }
+  function onIO(entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+    });
+  }
+  function scrollCur() {
+    var n = cells.length;
+    if (!n) return 0;
+    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+    var h = cells[0].getBoundingClientRect().height;
+    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+    return c;
+  }
+  function toCell(i, smooth) {
+    var c = cells[clamp(i, cells.length)];
+    if (!c) return;
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function enterScroll(i) {
+    if (scrollOn || !canScroll) return;
+    list = slides();
+    if (!list.length) return;
+    scrollOn = true;
+    if (seen.length !== list.length) seen = list.map(function () { return false; });
+    i = clamp(i, list.length);
+    seen[i] = true;
+    cells = list.map(function (s) {
+      var c = d.createElement('div');
+      c.className = 'sl-cell';
+      if (cellBg) c.style.cssText = cellBg;
+      s.parentNode.insertBefore(c, s);
+      c.appendChild(s);
+      return c;
+    });
+    root.classList.add('sl-scroll');
+    list.forEach(function (s, k) { mark(s, seen[k]); });
+    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+    cells.forEach(function (c) { io.observe(c); });
+    toCell(i, false);
+    cur = i;
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function leaveScroll() {
+    if (!scrollOn) return;
+    var i = scrollCur();
+    io.disconnect();
+    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+    cells = [];
+    scrollOn = false;
+    root.classList.remove('sl-scroll');
+    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+    W.scrollTo(0, 0);
+    presGo(i);
+    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function scrollStep(dir) {
+    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+    aim = clamp(base + dir, cells.length);
+    aimAt = Date.now();
+    toCell(aim, true);
+  }
+  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+
+  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
+  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+  guard('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key;
+    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+    e.stopImmediatePropagation();
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+  });
+  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+  });
+  guard('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+    var go = t.closest('[data-go]');
+    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+  });
+
+  function sync() {
+    var l = scrollOn ? list : slides(), c = 0;
+    if (scrollOn) c = cur;
+    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+    curEl.textContent = l.length ? c + 1 : 0;
+    totalEl.textContent = l.length;
+    prevBtn.disabled = c <= 0;
+    nextBtn.disabled = c >= l.length - 1;
+  }
+  function step(dir) {
+    if (scrollOn) { scrollStep(dir); return; }
+    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+    setTimeout(sync, 60); setTimeout(sync, 400);
+  }
+  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
+  function toggleFs() {
+    if (!hasFsApi) {
+      if (!canScroll) return;
+      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+      root.classList.toggle('sl-fake', fake);
+      return;
+    }
+    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+  function onFs() {
+    if (isFs()) leaveScroll();
+    else if (!fake) enterScroll(presIndex());
+  }
+  d.addEventListener('fullscreenchange', onFs);
+  d.addEventListener('webkitfullscreenchange', onFs);
+  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+
   var timer = null;
   function show() {
+    sync();
     bar.setAttribute('data-visible', '');
     clearTimeout(timer);
     timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
   }
-  function toggle() {
-    var d = document;
-    if (d.fullscreenElement || d.webkitFullscreenElement) {
-      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-    } else {
-      var el = d.documentElement;
-      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-    }
-  }
-  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
-  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
     bar.addEventListener(t, function (e) { e.stopPropagation(); });
   });
   bar.addEventListener('mouseleave', show);
-  document.addEventListener('mousemove', show, { passive: true });
-  document.addEventListener('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    var t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  d.addEventListener('mousemove', show, { passive: true });
+  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+  d.addEventListener('keydown', function (e) {
+    setTimeout(sync, 60); setTimeout(sync, 400);
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'Escape' && fake) toggleFs();
   });
+  var ticking = 0;
+  W.addEventListener('scroll', function () {
+    if (!scrollOn || ticking) return;
+    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+  }, { passive: true });
+  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
+  var pending = 0;
+  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+  d.addEventListener('transitionend', later, true);
+  W.addEventListener('load', sync);
+
+  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
+  function start() {
+    list = slides();
+    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+    if (canScroll && !isFs()) {
+      var fc = getComputedStyle(frame);
+      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+      enterScroll(h ? h - 1 : presIndex());
+    }
+    root.classList.remove('sl-pending');
+    sync();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 </body>

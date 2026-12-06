@@ -1,7 +1,7 @@
 {
   "slug": "color-block",
-  "name": "Color Block",
-  "tagline": "Neobrutalist deck with pastel-neon color blocks and chunky black borders.",
+  "name": "컬러 블록 제안서",
+  "tagline": "파스텔 색면에 굵은 흑색 윤곽선을 둘러 산뜻하고 대담한 인상을 주는 디자인입니다.",
   "mood": [
     "bold",
     "playful",
@@ -34,13 +34,15 @@
     "description": "off-white background with neon pastel blocks (hot pink, sky blue, lime green, golden yellow) framed in heavy black borders"
   },
   "typography": {
-    "display": "Space Grotesk",
-    "body": "Inter",
-    "style": "geometric sans display + neutral body, used in heavy weights for a poster-like feel"
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "light",
   "best_for": "Anything that should feel pop-graphic and design-led: indie SaaS launches, agency credentials, creative reviews, brand redesigns. Also a strong unexpected pick for tech, finance, or research when the speaker wants to land as confident and contemporary rather than buttoned-up.",
   "avoid_for": "Contexts that require quiet institutional restraint or traditional weight (regulated disclosures, formal legal briefs).",
   "slide_count": 10,
-  "navigation": "inline keyboard handler with on-page slide counter"
+  "navigation": "inline keyboard handler with on-page slide counter",
+  "aliases": [
+    "Color Block"
+  ]
 }

@@ -1,0 +1,59 @@
+{
+  "slug": "infra-ledger",
+  "name": "펀드 운용 보고서",
+  "aliases": [
+    "인프라 레저",
+    "LP 총회",
+    "펀드 보고",
+    "투자자 보고"
+  ],
+  "tagline": "미색 제도 용지에 잉크 선과 표제란으로 펀드 실적을 도면처럼 정리하는 투자자 보고서입니다.",
+  "mood": [
+    "정밀한",
+    "기술 도면",
+    "절제된",
+    "신뢰감 있는",
+    "데이터 중심"
+  ],
+  "occasion": [
+    "LP 연례 총회",
+    "인프라·실물자산 펀드 운용 보고",
+    "투자자 반기 보고",
+    "자산별 운영 실적 보고",
+    "투자위원회 보고"
+  ],
+  "tone": [
+    "사실 위주",
+    "차분한",
+    "임원급",
+    "검증 가능한"
+  ],
+  "formality": "high",
+  "density": "high",
+  "palette": {
+    "bg": "#F4F3EE",
+    "accent": "#0E6B4C",
+    "ink": "#151515",
+    "muted": "#5C5C58",
+    "line": "#A9A8A2",
+    "tint": "#E7E5DC",
+    "accent_tint": "#D7E8DF",
+    "description": "미색 제도 용지와 옅은 모눈 위에 순흑에 가까운 잉크, 회색 두 단계, 결론 값 하나에만 쓰는 측량 초록"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "light",
+  "best_for": "인프라·부동산·실물자산 펀드의 LP 총회, 투자자 정기 보고, 자산별 운영 실적과 분배·NAV를 숫자로 검증해야 하는 보고에 적합함.",
+  "avoid_for": "감성 브랜딩, 신제품 출시, 캐주얼한 팀 회의처럼 도면 문법과 높은 정보 밀도가 무겁게 느껴지는 자리에는 맞지 않음.",
+  "slide_count": 10,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "ppt-monochrome-infrastructure-deck",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

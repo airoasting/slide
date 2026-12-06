@@ -1,7 +1,7 @@
 {
   "slug": "grid-blue",
-  "name": "Grid Blue",
-  "tagline": "Electric cobalt italic serifs on a graph-paper canvas, anchored by stair-stepped pixel-glitch decorations and slim hairline rules.",
+  "name": "모눈 트렌드 리포트",
+  "tagline": "모눈종이 바탕에 짙은 청색 서체를 쓴 디자인입니다. 리서치, 디자인 리포트에 적합합니다.",
   "mood": [
     "editorial",
     "design-research",
@@ -35,14 +35,15 @@
     "description": "warm cream / ivory paper canvas with one strict accent of electric cobalt royal blue. The grid is a faint cobalt overlay, and decorations (pixel stair-blocks, QR-style mini-grids, hairline rules) all use the same blue, keeping the deck strictly bichromatic"
   },
   "typography": {
-    "display": "Newsreader (italic)",
-    "body": "Hanken Grotesk",
-    "mono": "DM Mono",
-    "style": "transitional italic serif for hero type and section heads, paired with a neutral grotesk for body and a clean mono for tabular data and micro-captions; strictly cobalt-on-cream"
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "light",
   "best_for": "Anything that should feel like a quietly serious design / research bulletin, art publication, or curated trend report. Strong for studio annuals, agency capabilities decks, design-research publications, architecture / art / academic decks, and any deck wanting one strict accent colour and a printed-ledger calmness rather than corporate polish.",
-  "avoid_for": "Decks that need warmth, multi-colour energy, or a casual / playful voice — the strict cobalt + cream + grid palette is intentionally austere.",
+  "avoid_for": "Decks that need warmth, multi-colour energy, or a casual / playful voice, the strict cobalt + cream + grid palette is intentionally austere.",
   "slide_count": 8,
-  "navigation": "vanilla JS (arrow keys, space, Home/End, touch swipe)"
+  "navigation": "vanilla JS (arrow keys, space, Home/End, touch swipe)",
+  "aliases": [
+    "Grid Blue"
+  ]
 }

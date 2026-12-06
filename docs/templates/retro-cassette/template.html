@@ -2,11 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
-<title>레트로 카세트 - AI ROASTING</title>
+<title>레트로 제품 카탈로그 - AI ROASTING</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Albert+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
 <style>
   :root {
@@ -24,13 +21,13 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; height: 100%; background: #0e0e0e; }
   body {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', 'Helvetica Neue', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     color: var(--ink);
     overflow: hidden;
     word-break: keep-all;
   }
 
-  /* Deck wrapper — fills the viewport */
+  /* Deck wrapper, fills the viewport */
   .deck { position: fixed; inset: 0; display: grid; place-items: center; }
   .stage {
     position: relative;
@@ -59,47 +56,35 @@
 
   /* ─── TYPE SYSTEM ────────────────────────────────────────────── */
   .disp {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 900;
     line-height: 0.84;
     letter-spacing: -0.012em;
   }
   .disp-700 {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 700;
     line-height: 0.9;
     letter-spacing: 0;
   }
   .micro {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.16em;
   }
   .body-tx {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 400;
     line-height: 1.5;
   }
   .mono {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-weight: 400;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 400; font-variant-numeric: tabular-nums;
   }
   .jp {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Noto Sans JP', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 500;
-  }
-
-  /* Single page-number marker, shared */
-  .pagenum {
-    position: absolute;
-    right: clamp(24px, 2.2cqw, 44px);
-    bottom: clamp(20px, 2.2cqh, 36px);
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: clamp(11px, 0.82cqw, 13px);
-    color: var(--ink);
-    letter-spacing: 0.06em;
-    z-index: 9;
   }
 
   /* Single fixed nav hint, classed as caption so verifier passes */
@@ -107,13 +92,13 @@
     position: fixed;
     left: clamp(20px, 2cqw, 36px);
     bottom: clamp(16px, 2cqh, 28px);
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: clamp(10px, 0.75cqw, 12px);
     color: var(--ink);
     letter-spacing: 0.08em;
     opacity: 0.36;
     z-index: 12;
-    pointer-events: none;
+    pointer-events: none; font-weight: 600; font-variant-numeric: tabular-nums;
   }
 
   /* ─── DECORATIVE: petal-blob cluster ────────────────────────── */
@@ -134,7 +119,7 @@
 
   /* ─── DECORATIVE: diagonal stripe band ──────────────────────── */
   /* A bundle of coloured ribbons that sweep diagonally then bend
-     to horizontal — echoes the cassette-label motif. Built from
+     to horizontal, echoes the cassette-label motif. Built from
      a rotated container with stacked horizontal coloured bars. */
   .stripe-rail {
     position: absolute;
@@ -159,7 +144,7 @@
     color: var(--paper);
     /* 12-point starburst shape via clip-path */
     clip-path: polygon(50% 0%, 60% 8%, 73% 4%, 76% 17%, 89% 18%, 87% 31%, 100% 35%, 92% 47%, 100% 60%, 87% 64%, 90% 77%, 76% 78%, 75% 91%, 62% 88%, 53% 100%, 42% 90%, 30% 96%, 25% 84%, 12% 86%, 13% 73%, 0% 70%, 7% 58%, 0% 47%, 11% 39%, 4% 27%, 17% 25%, 13% 12%, 27% 14%, 25% 1%, 38% 7%);
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 900;
     font-size: clamp(22px, 2cqw, 38px);
     letter-spacing: -0.01em;
@@ -170,13 +155,13 @@
     color: var(--paper);
     z-index: 5;
     padding: clamp(8px, 1cqh, 14px) clamp(12px, 1.4cqw, 22px);
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 900;
     line-height: 1;
     transform: rotate(-3deg);
   }
 
-  /* ─── SLIDE 1 — COVER (cassette package echo) ────────────────── */
+  /* ─── SLIDE 1, COVER (cassette package echo) ────────────────── */
   .s-cover { background: var(--paper); }
 
   .s-cover .cover-frame {
@@ -188,7 +173,7 @@
     grid-template-rows: auto 1fr auto;
   }
 
-  /* Petal cluster top-left — five overlapping perfect circles */
+  /* Petal cluster top-left, five overlapping perfect circles */
   .s-cover .petals {
     top: clamp(36px, 4cqh, 64px);
     left: clamp(36px, 3.6cqw, 72px);
@@ -209,7 +194,7 @@
     z-index: 5;
   }
   .s-cover .brand .b1 {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 900;
     font-size: clamp(32px, min(3.4cqw, 5.4cqh), 56px);
     color: var(--ink);
@@ -218,14 +203,14 @@
   }
   .s-cover .brand .b2 {
     margin-top: 4px;
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 600;
     font-size: clamp(15px, 1.1cqw, 20px);
     color: var(--ink);
     letter-spacing: 0.02em;
   }
 
-  /* Hero number — gigantic ink-coloured T-26.
+  /* Hero number, gigantic ink-coloured T-26.
      We anchor it well below the petal cluster so the two never collide
      on shorter viewports, and use ink (not red) so it stays readable
      where the diagonal ribbons sweep behind it. */
@@ -233,7 +218,7 @@
     position: absolute;
     left: clamp(36px, 3.6cqw, 72px);
     top: clamp(290px, 30cqh, 440px);
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 900;
     font-size: clamp(120px, min(14cqw, 22cqh), 280px);
     color: var(--ink);
@@ -242,13 +227,13 @@
     z-index: 4;
   }
 
-  /* The big condensed lockup — pink bar with cream type, sitting between
+  /* The big condensed lockup, pink bar with cream type, sitting between
      the hero number and the footer row. */
   .s-cover .lockup {
     position: absolute;
     left: clamp(36px, 3.6cqw, 72px);
     bottom: clamp(150px, 16cqh, 240px);
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 900;
     font-size: clamp(56px, min(7cqw, 11cqh), 130px);
     color: var(--paper);
@@ -295,7 +280,7 @@
     gap: clamp(54px, 6cqh, 88px);
   }
   .s-cover .spec {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 700;
     font-size: clamp(14px, 1.1cqw, 20px);
     color: var(--ink);
@@ -318,7 +303,7 @@
     position: absolute;
     inset: 0;
     color: var(--paper);
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 900;
     display: grid; place-items: center;
     font-size: 1.2em;
@@ -340,20 +325,20 @@
     z-index: 5;
   }
   .s-cover .cfooter .made {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 600;
     font-size: clamp(13px, 0.9cqw, 15px);
     color: var(--ink);
     letter-spacing: 0.04em;
   }
   .s-cover .cfooter .made .jp {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Noto Sans JP', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 500;
     margin-right: 12px;
   }
   .s-cover .cfooter .nr {
     display: flex; gap: 18px; align-items: center;
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 700;
     font-size: clamp(13px, 0.9cqw, 15px);
     color: var(--ink);
@@ -373,7 +358,7 @@
     color: var(--paper);
     clip-path: polygon(50% 0%, 60% 8%, 73% 4%, 76% 17%, 89% 18%, 87% 31%, 100% 35%, 92% 47%, 100% 60%, 87% 64%, 90% 77%, 76% 78%, 75% 91%, 62% 88%, 53% 100%, 42% 90%, 30% 96%, 25% 84%, 12% 86%, 13% 73%, 0% 70%, 7% 58%, 0% 47%, 11% 39%, 4% 27%, 17% 25%, 13% 12%, 27% 14%, 25% 1%, 38% 7%);
     display: grid; place-items: center;
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 900;
     font-size: clamp(20px, 1.8cqw, 30px);
     line-height: 1;
@@ -382,7 +367,7 @@
     position: relative;
     background: var(--red); color: var(--paper);
     padding: 6px 14px;
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 900;
     font-size: clamp(14px, 1.1cqw, 20px);
     transform: none;
@@ -391,14 +376,14 @@
     display: flex; flex-direction: column; gap: 2px;
   }
   .s-cover .cfooter .stamp .lab2 {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 700;
     font-size: clamp(11px, 0.7cqw, 12px);
     letter-spacing: 0.18em;
     line-height: 1;
   }
 
-  /* ─── SLIDE 2 — MANIFESTO (single bold statement, scattered blobs) ─ */
+  /* ─── SLIDE 2, MANIFESTO (single bold statement, scattered blobs) ─ */
   .s-manifesto { background: var(--paper); }
   .s-manifesto .blob {
     /* Perfect circles: width === height since we use vmin units. */
@@ -420,7 +405,7 @@
     padding: 0 clamp(80px, 12cqw, 220px);
   }
   .s-manifesto .stmt {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 900;
     font-size: clamp(70px, min(8.4cqw, 14cqh), 168px);
     line-height: 0.86;
@@ -436,7 +421,7 @@
     top: clamp(36px, 4cqh, 72px);
     left: 50%;
     transform: translateX(-50%);
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.32em;
@@ -445,7 +430,7 @@
     z-index: 6;
   }
 
-  /* ─── SLIDE 3 — CATALOGUE GRID (4-up product cards) ──────────── */
+  /* ─── SLIDE 3, CATALOGUE GRID (4-up product cards) ──────────── */
   .s-catalogue { background: var(--paper); }
   .s-catalogue .frame {
     position: absolute; inset: clamp(36px, 3.6cqw, 72px) clamp(36px, 3.6cqw, 72px) clamp(72px, 7cqh, 110px);
@@ -459,7 +444,7 @@
     gap: 30px;
   }
   .s-catalogue .topbar .ttl {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 900;
     font-size: clamp(52px, min(5.6cqw, 9cqh), 100px);
     line-height: 0.9;
@@ -468,7 +453,7 @@
   }
   .s-catalogue .topbar .ttl em { color: var(--red); font-style: normal; }
   .s-catalogue .topbar .lab {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.18em;
@@ -504,7 +489,7 @@
     display: flex; flex-direction: column; gap: 4px;
     border-top: 1px dashed var(--ink);
     padding-top: clamp(8px, 1cqh, 14px);
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: clamp(14px, 0.9cqw, 15px);
     color: var(--ink);
     line-height: 1.45;
@@ -514,7 +499,7 @@
     margin-top: auto;
   }
   .s-catalogue .card .nm {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 900;
     font-size: clamp(28px, min(2.6cqw, 4.6cqh), 48px);
     line-height: 0.94;
@@ -522,7 +507,7 @@
     letter-spacing: -0.012em;
   }
   .s-catalogue .card .desc {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: clamp(14px, 0.95cqw, 15px);
     line-height: 1.4;
     color: var(--ink);
@@ -532,17 +517,17 @@
     border-top: 1px dashed var(--ink);
     padding-top: clamp(8px, 1cqh, 14px);
     display: flex; flex-direction: column; gap: 4px;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: clamp(11px, 0.78cqw, 12px);
     color: var(--ink);
-    letter-spacing: 0.02em;
+    letter-spacing: 0.02em; font-weight: 600; font-variant-numeric: tabular-nums;
   }
   .s-catalogue .card .specs .row {
     display: flex; justify-content: space-between; gap: 8px;
   }
   .s-catalogue .card .specs .row .k { opacity: 0.7; }
 
-  /* ─── SLIDE 4 — DIAGONAL STRIPE SPREAD ───────────────────────── */
+  /* ─── SLIDE 4, DIAGONAL STRIPE SPREAD ───────────────────────── */
   .s-stripe { background: var(--paper); }
   .s-stripe .ribbon-stack {
     position: absolute;
@@ -580,7 +565,7 @@
     background: var(--paper);
     padding: clamp(6px, 0.8cqh, 12px) clamp(14px, 1.4cqw, 22px);
     border: 1.5px solid var(--ink);
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.2em;
@@ -593,7 +578,7 @@
     border: 1.5px solid var(--ink);
     box-shadow: 8px 8px 0 var(--ink);
     max-width: 78%;
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 900;
     font-size: clamp(48px, min(5.4cqw, 9cqh), 110px);
     line-height: 0.92;
@@ -605,12 +590,12 @@
     background: var(--ink);
     color: var(--paper);
     padding: clamp(8px, 1cqh, 14px) clamp(14px, 1.4cqw, 22px);
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: clamp(12px, 0.85cqw, 14px);
-    letter-spacing: 0.04em;
+    letter-spacing: 0.04em; font-weight: 600; font-variant-numeric: tabular-nums;
   }
 
-  /* ─── SLIDE 5 — DATA / EQUALIZER BARS ─────────────────────────── */
+  /* ─── SLIDE 5, DATA / EQUALIZER BARS ─────────────────────────── */
   .s-data { background: var(--paper); }
   .s-data .frame {
     position: absolute;
@@ -627,14 +612,14 @@
     gap: 30px;
   }
   .s-data .topbar .ttl {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 900;
     font-size: clamp(48px, min(5cqw, 8.5cqh), 96px);
     line-height: 0.9; letter-spacing: -0.014em;
     color: var(--ink);
   }
   .s-data .topbar .lab {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif; font-weight: 700;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
     text-transform: uppercase; letter-spacing: 0.18em;
     font-size: clamp(12px, 0.9cqw, 14px);
     color: var(--ink); text-align: right;
@@ -649,7 +634,7 @@
     gap: clamp(20px, 2.4cqh, 36px);
   }
   .s-data .stat .vbig {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 900;
     font-size: clamp(110px, min(11cqw, 18cqh), 240px);
     line-height: 0.86;
@@ -661,13 +646,13 @@
     color: var(--ink); letter-spacing: 0; margin-left: 8px;
   }
   .s-data .stat .lab-tag {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif; font-weight: 700;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
     text-transform: uppercase; letter-spacing: 0.16em;
     font-size: clamp(13px, 0.95cqw, 15px);
     color: var(--ink); margin-top: 6px;
   }
   .s-data .stat .desc {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: clamp(14px, 1cqw, 17px);
     line-height: 1.5;
     color: var(--ink);
@@ -705,7 +690,7 @@
     animation: rc-bar-rise 820ms cubic-bezier(0.4, 0, 0.2, 1) both;
   }
   .s-data .slide.active .eq .bcol,
-  .slide.active .s-data .eq .bcol { /* defensive — current selectors below */ }
+  .slide.active .s-data .eq .bcol { /* defensive, current selectors below */ }
   .s-data .eq .bcol:nth-child(1) { animation-delay:   0ms; }
   .s-data .eq .bcol:nth-child(2) { animation-delay:  60ms; }
   .s-data .eq .bcol:nth-child(3) { animation-delay: 120ms; }
@@ -728,7 +713,7 @@
     background: rgba(58, 37, 22, 0.10);
     border: 1px solid rgba(58, 37, 22, 0.22);
   }
-  /* Eight tracks — varying heights, varying colours */
+  /* Eight tracks, varying heights, varying colours */
   .s-data .eq .bcol[data-c="r"]  .seg.on { background: var(--red);    border-color: var(--red); }
   .s-data .eq .bcol[data-c="p"]  .seg.on { background: var(--pink);   border-color: var(--pink); }
   .s-data .eq .bcol[data-c="o"]  .seg.on { background: var(--orange); border-color: var(--orange); }
@@ -737,7 +722,7 @@
   .s-data .eq .bcol[data-c="b"]  .seg.on { background: var(--blue);   border-color: var(--blue); }
 
   .s-data .eq .ticks {
-    /* Bottom horizontal axis line — sits exactly at bars' baseline.
+    /* Bottom horizontal axis line, sits exactly at bars' baseline.
        Labels render BELOW this line. */
     display: grid;
     grid-template-columns: repeat(8, 1fr);
@@ -746,14 +731,14 @@
     padding-top: clamp(8px, 1cqh, 14px);
   }
   .s-data .eq .ticks .ticklab {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: clamp(11px, 0.8cqw, 12px);
     color: var(--ink);
     letter-spacing: 0.04em;
-    text-align: center;
+    text-align: center; font-weight: 600; font-variant-numeric: tabular-nums;
   }
 
-  /* ─── SLIDE 6 — QUOTE + PETALS ─────────────────────────────── */
+  /* ─── SLIDE 6, QUOTE + PETALS ─────────────────────────────── */
   .s-quote { background: var(--paper); }
   .s-quote .qpetals {
     position: absolute;
@@ -778,7 +763,7 @@
     z-index: 4;
   }
   .s-quote .qkicker {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.2em;
@@ -787,7 +772,7 @@
     margin-bottom: clamp(14px, 1.6cqh, 24px);
   }
   .s-quote .qbody {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 900;
     font-size: clamp(56px, min(6.4cqw, 10.5cqh), 130px);
     line-height: 0.9;
@@ -803,7 +788,7 @@
     padding-top: clamp(10px, 1.2cqh, 18px);
   }
   .s-quote .qattr-row .who-tag {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.16em;
@@ -811,14 +796,14 @@
     color: var(--ink);
   }
   .s-quote .qattr-row .meta-tag {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: clamp(12px, 0.85cqw, 14px);
     color: var(--ink);
     letter-spacing: 0.04em;
-    opacity: 0.78;
+    opacity: 0.78; font-weight: 600; font-variant-numeric: tabular-nums;
   }
 
-  /* ─── SLIDE 7 — RELEASE SCHEDULE (tabular) ─────────────────── */
+  /* ─── SLIDE 7, RELEASE SCHEDULE (tabular) ─────────────────── */
   .s-cal { background: var(--paper); }
   .s-cal .frame {
     position: absolute; inset: clamp(36px, 3.6cqw, 72px) clamp(36px, 3.6cqw, 72px) clamp(72px, 7cqh, 110px);
@@ -833,14 +818,14 @@
     margin-bottom: clamp(14px, 1.6cqh, 24px);
   }
   .s-cal .topbar .ttl {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 900;
     font-size: clamp(48px, min(5cqw, 8.5cqh), 96px);
     line-height: 0.9; letter-spacing: -0.014em;
     color: var(--ink);
   }
   .s-cal .topbar .lab {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif; font-weight: 700;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
     text-transform: uppercase; letter-spacing: 0.18em;
     font-size: clamp(12px, 0.9cqw, 14px);
     color: var(--ink); text-align: right;
@@ -855,10 +840,10 @@
     border-bottom: 1px solid rgba(58,37,22,0.22);
   }
   .s-cal .row.headrow { border-bottom: 1.5px solid var(--ink); padding: 8px 0; }
-  .s-cal .row.headrow > div { font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; font-size: clamp(11px, 0.75cqw, 12px); color: var(--ink); }
-  .s-cal .date-tag { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: clamp(14px, 0.95cqw, 16px); color: var(--ink); letter-spacing: 0.02em; }
+  .s-cal .row.headrow > div { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; font-size: clamp(11px, 0.75cqw, 12px); color: var(--ink); }
+  .s-cal .date-tag { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: clamp(14px, 0.95cqw, 16px); color: var(--ink); letter-spacing: 0.02em; font-weight: 600; font-variant-numeric: tabular-nums; }
   .s-cal .ttl-row {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 700;
     font-size: clamp(22px, 1.7cqw, 30px);
     line-height: 1.1;
@@ -866,17 +851,17 @@
     letter-spacing: -0.005em;
   }
   .s-cal .ttl-row em { color: var(--red); font-style: normal; }
-  .s-cal .ven { font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif; font-size: clamp(14px, 0.95cqw, 15px); color: var(--ink); }
+  .s-cal .ven { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: clamp(14px, 0.95cqw, 15px); color: var(--ink); }
   .s-cal .chip {
     display: inline-flex; align-items: center; justify-content: center;
     padding: 4px 10px;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: clamp(11px, 0.75cqw, 12px);
     font-weight: 500;
     letter-spacing: 0.06em;
     color: var(--paper);
     text-transform: uppercase;
-    width: fit-content;
+    width: fit-content; font-variant-numeric: tabular-nums;
   }
   .s-cal .chip.c-red    { background: var(--red); }
   .s-cal .chip.c-pink   { background: var(--pink); }
@@ -893,7 +878,7 @@
   }
   .s-cal .nr-cell .b.fill { background: var(--ink); }
 
-  /* ─── SLIDE 8 — COLOPHON / CLOSING (mirror of cover) ────────── */
+  /* ─── SLIDE 8, COLOPHON / CLOSING (mirror of cover) ────────── */
   .s-colophon { background: var(--paper); }
   .s-colophon .ribbons {
     position: absolute;
@@ -939,7 +924,7 @@
     max-width: 92%;
   }
   .s-colophon .ktag {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.22em;
@@ -948,14 +933,14 @@
     margin-bottom: clamp(14px, 1.6cqh, 24px);
   }
   .s-colophon .ttl {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 900;
     font-size: clamp(80px, min(9cqw, 14cqh), 180px);
     line-height: 0.86;
     color: var(--ink);
     letter-spacing: -0.022em;
   }
-  /* Colophon emphasis stays ink — the ribbons behind the title are
+  /* Colophon emphasis stays ink, the ribbons behind the title are
      too colour-saturated for a red em to clear contrast. */
   .s-colophon .ttl em { color: var(--ink); font-style: normal; font-weight: 900; }
 
@@ -980,7 +965,7 @@
     color: var(--ink);
   }
   .s-colophon .col-footer .ftxt {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: clamp(14px, 0.95cqw, 15px);
     line-height: 1.5;
     color: var(--ink);
@@ -999,7 +984,7 @@
     background: var(--ink); color: var(--paper);
     clip-path: polygon(50% 0%, 60% 8%, 73% 4%, 76% 17%, 89% 18%, 87% 31%, 100% 35%, 92% 47%, 100% 60%, 87% 64%, 90% 77%, 76% 78%, 75% 91%, 62% 88%, 53% 100%, 42% 90%, 30% 96%, 25% 84%, 12% 86%, 13% 73%, 0% 70%, 7% 58%, 0% 47%, 11% 39%, 4% 27%, 17% 25%, 13% 12%, 27% 14%, 25% 1%, 38% 7%);
     display: grid; place-items: center;
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 900;
     font-size: clamp(28px, 2.4cqw, 42px);
     line-height: 0.9;
@@ -1009,13 +994,93 @@
   .s-colophon .red-stamp {
     background: var(--red); color: var(--paper);
     padding: clamp(8px, 1cqh, 14px) clamp(14px, 1.4cqw, 22px);
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-weight: 900;
     font-size: clamp(20px, 1.6cqw, 28px);
     line-height: 1;
     letter-spacing: 0.02em;
     transform: rotate(-3deg);
   }
+
+  /* ─── 헤더 블록과 콘텐츠 영역 (콘텐츠 장 공통) ──────────────────
+     1600×900 기준 값. 헤더 블록 0~216px(헤드라인 top 48px, left 64px,
+     45px(2.8cqw) 900, 줄 간격 1.15, 한 줄, 서브타이틀 24px(1.5cqw) 700 ink, top 135px, 콘텐츠 시작선 49px 위),
+     콘텐츠 영역 216~836px, 꼬리말 836~900px(출처).
+     표지, 선언문 간지, 콜로폰에는 data-hd-skip을 붙여 원래 디자인을 둔다. */
+  .stage { --hd-h: 13.5cqw; --ft-h: 4cqw; --hd-pt: 3cqw; --px: 4cqw; }
+  .slide.hd-slide {
+    display: grid;
+    grid-template-rows: var(--hd-h) minmax(0, 1fr) var(--ft-h);
+    grid-template-columns: 100%;
+  }
+  .hd-slide .hd {
+    grid-row: 1;
+    position: relative; z-index: 6;
+    background: var(--paper);
+    padding: var(--hd-pt) var(--px) 3cqw;
+    border-bottom: 1.5px solid var(--ink);
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 0; overflow: hidden;
+  }
+  .hd-slide .hd-title {
+    margin: 0;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 900;
+    font-size: 2.8cqw;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    max-width: 82%;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .hd-slide .hd-title em { color: var(--red); font-style: normal; }
+  .hd-slide .hd-sub {
+    margin: 0.75cqw 0 0;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 1.5cqw;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .hd-slide .slide-content {
+    grid-row: 2;
+    position: relative; z-index: 4;
+    min-height: 0;
+    padding: 1.75cqw var(--px) 1.5cqw;
+  }
+  .hd-slide .ft {
+    grid-row: 3;
+    position: relative; z-index: 6;
+    background: var(--paper);
+    border-top: 1.5px solid var(--ink);
+    display: flex; align-items: center; justify-content: flex-end;
+    padding: 0 calc(var(--px) + 9cqw) 0 var(--px); /* 오른쪽 끝은 조작 바 자리 */
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 0.75cqw; font-weight: 400; /* 주석과 출처는 12px(1600 기준) */
+    color: var(--ink);
+    opacity: 0.7;
+  }
+  /* 기존 프레임을 콘텐츠 영역으로 쓴다 */
+  .hd-slide .frame { position: relative; inset: auto; }
+  .hd-slide.s-catalogue .frame { grid-template-rows: minmax(0, 1fr); }
+  .hd-slide.s-data .frame { grid-template-rows: minmax(0, 1fr); }
+  .hd-slide.s-cal .ledger .row:not(.headrow) { flex: 1; }
+  /* 인용 장: 리본과 꽃잎은 그대로 두고 인용문을 콘텐츠 영역 안에 놓는다 */
+  .hd-slide.s-stripe .slide-content { z-index: 5; display: flex; flex-direction: column; justify-content: center; }
+  .hd-slide.s-stripe .quote-wrap { position: static; transform: none; }
+  .hd-slide.s-quote .slide-content { display: flex; flex-direction: column; justify-content: flex-end; }
+  .hd-slide.s-quote .qframe { position: static; }
+  .hd-slide.s-quote .qpetals { top: calc(var(--hd-h) + 2cqw); }
+  /* 1600×900에서 15px 아래로 내려가지 않게 한다 */
+  .hd-slide .s-catalogue .card .specs, .s-catalogue .card .specs,
+  .s-catalogue .card .desc, .s-catalogue .card .desc + .extras,
+  .s-stripe .qkicker, .s-stripe .qattr,
+  .s-data .stat .lab-tag, .s-data .stat .desc, .s-data .eq .ticks .ticklab,
+  .s-quote .qkicker, .s-quote .qattr-row .who-tag, .s-quote .qattr-row .meta-tag,
+  .s-cal .row.headrow > div, .s-cal .date-tag, .s-cal .ven, .s-cal .chip { font-size: 15px; }
+  .hd-slide.s-catalogue .card .nm { font-size: 2.3cqw; letter-spacing: -0.03em; line-height: 1; }
+  .hd-slide.s-catalogue .card .desc { font-size: 1.0625cqw; line-height: 1.55; }
 </style>
 <style id="sl-169">
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
@@ -1029,6 +1094,13 @@
     contain: layout;
     overflow: hidden;
   }
+  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
+  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
   @page { size: 1600px 900px; margin: 0; }
   @media print {
     .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
@@ -1042,7 +1114,7 @@
   <div class="stage">
 
     <!-- 1. COVER ─────────────────────────────────────────────── -->
-    <section class="slide s-cover active">
+    <section class="slide s-cover active" data-hd-skip>
       <!-- petal cluster top-left -->
       <div class="petals" aria-hidden="true">
         <div class="petal p1"></div>
@@ -1093,11 +1165,10 @@
         </div>
       </div>
 
-      <div class="pagenum">01 / 08</div>
     </section>
 
     <!-- 2. MANIFESTO ─────────────────────────────────────────── -->
-    <section class="slide s-manifesto">
+    <section class="slide s-manifesto" data-hd-skip>
       <div class="kicker caption">스튜디오에서 보내는 짧은 편지, 2026년 1월</div>
       <div class="blob b-red"   aria-hidden="true"></div>
       <div class="blob b-orange" aria-hidden="true"></div>
@@ -1108,22 +1179,21 @@
       <div class="stmt-wrap">
         <h1 class="stmt">책상 위에 테이프 레코더를 두는 사람에게 작은 <em>아날로그</em> 제품을 보냄.</h1>
       </div>
-      <div class="pagenum">02 / 08</div>
     </section>
 
     <!-- 3. CATALOGUE GRID ────────────────────────────────────── -->
-    <section class="slide s-catalogue">
-      <div class="frame">
-        <div class="topbar">
-          <div class="ttl">2026 <em>카탈로그</em></div>
-          <div class="lab caption">4개 제품 · 봄 &amp; 여름 출시</div>
-        </div>
+    <section class="slide s-catalogue hd-slide">
+      <header class="hd">
+        <h2 class="hd-title" data-hd="title">신제품 4종을 7,200엔부터 42만 엔까지 네 가격대로 냄</h2>
+        <p class="hd-sub" data-hd="sub">2026년 봄·여름 출시 제품 4종의 사양, 가격(엔), 출시일</p>
+      </header>
+      <div class="frame slide-content" data-hd="body">
         <div class="grid">
           <div class="card c-red">
             <div class="topstrip"></div>
             <div class="body">
               <div class="nm">SC-01<br/>BLOOM&nbsp;PEDAL</div>
-              <div class="desc">70년대 후반 가정용 카세트 데크의 음색을 살린 테이프 새추레이션 페달. 노브 3개, 스위치 1개로 어떤 클린 신호든 기억 속 소리처럼 따뜻하게 바꿔 줌.</div>
+              <div class="desc">70년대 후반 가정용 카세트 데크의 음색을 되살린 테이프 새추레이션 페달임. 노브 3개와 스위치 1개로 클린 신호에 테이프 특유의 따뜻한 왜곡을 더함.</div>
               <div class="extras">
                 <div>마쓰모토 공방에서 한 배치씩 수작업으로 배선하고, 바닥 판에 작은 크림색 로제트를 새김.</div>
               </div>
@@ -1140,7 +1210,7 @@
             <div class="topstrip"></div>
             <div class="body">
               <div class="nm">SC-02<br/>CHROMA&nbsp;DECK</div>
-              <div class="desc">1981년 설계를 복각한 스튜디오 카세트 데크. 쿼츠 락 트랜스포트, 페릭·크롬 테이프 전환 바이어스, 20년이 지나도 작동하는 대형 VU 미터 1개를 갖췄음.</div>
+              <div class="desc">1981년 설계를 복각한 스튜디오 카세트 데크임. 쿼츠 락 트랜스포트, 페릭·크롬 테이프 전환 바이어스, 대형 VU 미터 1개를 갖추고 20년 수리 보증을 붙임.</div>
               <div class="extras">
                 <div>각 유닛에는 넘버링 플레이트, 수작업 슬리브, 천천히 길들이는 방법을 적은 편지가 함께 들어감.</div>
               </div>
@@ -1157,7 +1227,7 @@
             <div class="topstrip"></div>
             <div class="body">
               <div class="nm">SC-03<br/>SUPER&nbsp;TAPE</div>
-              <div class="desc">C-60 카세트 7개를 묶은 박스 세트. 테이프마다 색상, 계절, 면을 표기하고 크림색 종이에 인서트를 손으로 그려 넣었음. 포장일이 찍힌 스티커 한 장으로 마무리함.</div>
+              <div class="desc">C-60 카세트 7개를 묶은 박스 세트임. 테이프마다 색상, 계절, 면을 적고 크림색 종이 인서트를 손으로 그림. 봉인 스티커에는 포장일을 찍음.</div>
               <div class="extras">
                 <div>리필 팩은 연 4회 보냄. 구독자에게는 배송마다 스튜디오의 짧은 메모를 함께 넣음.</div>
               </div>
@@ -1174,7 +1244,7 @@
             <div class="topstrip"></div>
             <div class="body">
               <div class="nm">SC-04<br/>MIX&nbsp;CHAIR</div>
-              <div class="desc">마쓰모토 공방에서 스튜디오 자투리 테이프로 카세트 루프 패브릭을 짜 만든 리스닝 체어. 촬영 전에 늘 완판되지만, 그래도 하나씩 천천히 만들어 감.</div>
+              <div class="desc">마쓰모토 공방에서 스튜디오 자투리 테이프로 카세트 루프 패브릭을 짜 만든 리스닝 체어임. 주문을 받은 뒤 한 점씩 만들며, 제작에 6주가 걸림.</div>
               <div class="extras">
                 <div>체어 하단에는 제작자의 서명과 공방을 떠난 날짜를 새김.</div>
               </div>
@@ -1189,11 +1259,11 @@
           </div>
         </div>
       </div>
-      <div class="pagenum">03 / 08</div>
+      <div class="ft">출처: Tape Garden 카탈로그 No. 7 (가상 데이터)</div>
     </section>
 
     <!-- 4. STRIPE SPREAD ─────────────────────────────────────── -->
-    <section class="slide s-stripe">
+    <section class="slide s-stripe hd-slide">
       <div class="ribbon-stack" aria-hidden="true">
         <div class="rib r1"></div>
         <div class="rib r2"></div>
@@ -1201,32 +1271,38 @@
         <div class="rib r4"></div>
         <div class="rib r5"></div>
       </div>
+      <header class="hd">
+        <h2 class="hd-title" data-hd="title">스튜디오는 제품을 먼저 만들고 스펙 시트는 나중에 정함</h2>
+        <p class="hd-sub" data-hd="sub">창립자의 작업 원칙(작업대 메모, 2024년)</p>
+      </header>
+      <div class="slide-content" data-hd="body">
       <div class="quote-wrap">
         <div class="qkicker caption">작업대 위에 붙어 있는 메모</div>
-        <h2 class="qbody">먼저 <em>물건</em>을 만듦. 스펙 시트는 그다음임.</h2>
+        <p class="qbody">먼저 <em>물건</em>을 만듦. 스펙 시트는 그다음임.</p>
         <div class="qattr caption">· Ren Kobayashi · 창립자 · 2024</div>
       </div>
-      <div class="pagenum">04 / 08</div>
+      </div>
+      <div class="ft">출처: Tape Garden 스튜디오 기록 (가상 인물)</div>
     </section>
 
     <!-- 5. DATA / EQUALIZER ──────────────────────────────────── -->
-    <section class="slide s-data">
-      <div class="frame">
-        <div class="topbar">
-          <div class="ttl">연도별 생산량</div>
-          <div class="lab caption">출하 수량 · 2019~2026 · 3분기 추정</div>
-        </div>
+    <section class="slide s-data hd-slide">
+      <header class="hd">
+        <h2 class="hd-title" data-hd="title">2026년 출하량은 2만 6천 개로 <em>역대 최대</em>가 될 것으로 봄</h2>
+        <p class="hd-sub" data-hd="sub">연도별 출하 수량(개, 2019~2026년, 2026년은 3분기 기준 추정)</p>
+      </header>
+      <div class="frame slide-content" data-hd="body">
         <div class="body">
           <div class="col-a">
             <div class="stat">
               <div class="vbig">26<sub>K</sub></div>
               <div class="lab-tag caption">2026년 출하 수량</div>
-              <div class="desc">역대 최대 실적임. Bloom Pedal 3차 생산분까지 완판되며 성장을 이끌었음.</div>
+              <div class="desc">물량의 4분의 3은 Super Tape 박스와 월간 리필임. Bloom Pedal은 3차 생산분까지 완판됨.</div>
             </div>
             <div class="stat">
               <div class="vbig" style="color: var(--blue); font-size: clamp(70px, min(7cqw, 11cqh), 150px);">61<span style="font-size: clamp(28px, min(3cqw, 5cqh), 60px); color: var(--ink); margin-left: 6px;">%</span></div>
               <div class="lab-tag caption">재구매 고객</div>
-              <div class="desc">올해 주문 5건 중 3건이 기존 고객에게서 나왔음.</div>
+              <div class="desc">올해 주문 5건 가운데 3건은 기존 고객이 냄.</div>
             </div>
           </div>
           <div class="eq">
@@ -1279,11 +1355,15 @@
           </div>
         </div>
       </div>
-      <div class="pagenum">05 / 08</div>
+      <div class="ft">출처: Tape Garden 출하 집계, 2026년 3분기 (가상 데이터)</div>
     </section>
 
     <!-- 6. QUOTE + PETALS ────────────────────────────────────── -->
-    <section class="slide s-quote">
+    <section class="slide s-quote hd-slide">
+      <header class="hd">
+        <h2 class="hd-title" data-hd="title">Bloom Pedal 소유자는 제품을 장비보다 책상의 일부로 여김</h2>
+        <p class="hd-sub" data-hd="sub">Bloom Pedal 소유자의 독자 편지(2025년 4월)</p>
+      </header>
       <div class="qpetals" aria-hidden="true">
         <div class="petal p1"></div>
         <div class="petal p2"></div>
@@ -1291,24 +1371,26 @@
         <div class="petal p4"></div>
         <div class="petal p5"></div>
       </div>
+      <div class="slide-content" data-hd="body">
       <div class="qframe">
         <div class="qkicker caption">독자가 보낸 편지</div>
-        <p class="qbody">"<em>가젯</em>이라기보다는, 제 책상과 친해지기로 결심한 작은 기계 같은 느낌임."</p>
+        <p class="qbody">"<em>장비</em>라기보다 제 책상에 눌러앉기로 한 작은 기계 같음."</p>
         <div class="qattr-row">
           <div class="who-tag caption">Mei Tanaka</div>
           <div class="meta-tag caption">독자 편지 · Bloom Pedal 소유자 · 2025년 4월</div>
         </div>
       </div>
-      <div class="pagenum">06 / 08</div>
+      </div>
+      <div class="ft">출처: Tape Garden 독자 편지함 (가상 인물)</div>
     </section>
 
     <!-- 7. RELEASE SCHEDULE ──────────────────────────────────── -->
-    <section class="slide s-cal">
-      <div class="frame">
-        <div class="topbar">
-          <div class="ttl">출시 일정</div>
-          <div class="lab caption">봄 &amp; 여름 · 2026</div>
-        </div>
+    <section class="slide s-cal hd-slide">
+      <header class="hd">
+        <h2 class="hd-title" data-hd="title">신제품 4종을 3~8월에 차례로 내고 10월 3일 공방을 엶</h2>
+        <p class="hd-sub" data-hd="sub">2026년 출시와 행사 일정(날짜는 일.월 표기)</p>
+      </header>
+      <div class="frame slide-content" data-hd="body">
         <div class="ledger">
           <div class="row headrow">
             <div class="caption">날짜</div>
@@ -1368,11 +1450,11 @@
           </div>
         </div>
       </div>
-      <div class="pagenum">07 / 08</div>
+      <div class="ft">출처: Tape Garden 2026 출시 계획 (가상 데이터)</div>
     </section>
 
     <!-- 8. COLOPHON / CLOSING ───────────────────────────────── -->
-    <section class="slide s-colophon">
+    <section class="slide s-colophon" data-hd-skip>
       <div class="ribbons" aria-hidden="true">
         <div class="ribbon r-blue"   style="bottom: 0%;   height: 18%; transform: rotate(22deg);"></div>
         <div class="ribbon r-green"  style="bottom: 18%;  height: 16%; transform: rotate(22deg);"></div>
@@ -1405,15 +1487,14 @@
         </div>
         <div>
           <div class="ftag caption">디자인</div>
-          <div class="ftxt">테이프 아카이브 옆 작은 방에서<br/>6개월에 걸쳐 만들었음</div>
+          <div class="ftxt">테이프 아카이브 옆 작은 방에서<br/>6개월에 걸쳐 만듦</div>
         </div>
         <div>
           <div class="ftag caption">내년까지</div>
-          <div class="ftxt">카탈로그 No. 8은 2027년 1월 출시함. 메일링 리스트는 눈이 오면 엶.</div>
+          <div class="ftxt">카탈로그 No. 8은 2027년 1월 출시함. 메일링 리스트 신청은 12월 1일에 엶.</div>
         </div>
       </div>
 
-      <div class="pagenum">08 / 08</div>
     </section>
 
   </div>
@@ -1425,6 +1506,8 @@
   // Plain vanilla navigation: arrows, space, home/end, swipe.
   const slides = Array.from(document.querySelectorAll('.slide'));
   let current = 0;
+  /* 공통 스크롤 모드와 전체화면 전환이 부르는 장 이동(0부터) */
+  window.showSlide = function (i) { show(i); };
   function show(i) {
     if (i < 0) i = 0;
     if (i > slides.length - 1) i = slides.length - 1;
@@ -1449,55 +1532,330 @@
 </script>
 
 </div>
-<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
-<div class="sl-fs" role="toolbar" aria-label="화면 조작">
-  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
+  <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <span class="sl-nav-count" aria-live="polite"><span class="sl-nav-cur">1</span> / <span class="sl-nav-total">1</span></span>
+  <button class="sl-nav-btn sl-nav-next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+  <span class="sl-nav-div" aria-hidden="true"></span>
+  <button class="sl-nav-btn sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
     <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
     <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
   </button>
 </div>
 <style>
-  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
-  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
-  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
-  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
-  .sl-fs-btn:focus { outline: none; }
-  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
+  @media screen {
+    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+    html.sl-black body::before, html.sl-black body::after { display: none !important; }
+  }
+  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+  .sl-nav-btn:focus { outline: none; }
+  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
   .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
   :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
-  @media print { .sl-fs { display: none !important; } }
+  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
+     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
+  @media screen {
+    html.sl-pending .sl-frame { visibility: hidden; }
+    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+  }
+  @media print { .sl-cell { display: contents !important; } }
 </style>
 <script>
 (function () {
-  var bar = document.querySelector('.sl-fs');
-  var btn = bar.querySelector('.sl-fs-btn');
+  var d = document, root = d.documentElement, W = window;
+  var bar = d.querySelector('.sl-nav');
+  var frame = d.querySelector('.sl-frame');
+  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+
+  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
+  if (frame) {
+    var cs = getComputedStyle(d.body);
+    var bg = cs.backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+      frame.style.backgroundImage = cs.backgroundImage;
+      frame.style.backgroundSize = cs.backgroundSize;
+      frame.style.backgroundRepeat = cs.backgroundRepeat;
+      frame.style.backgroundPosition = cs.backgroundPosition;
+    }
+    root.classList.add('sl-black');
+  }
+
+  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
+  var C = W.SL_SCROLL || {};
+  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  if (canScroll) root.classList.add('sl-pending');
+
+  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
+  function slides() {
+    var scope = frame || d;
+    var all = scope.querySelectorAll(C.slides || '.slide');
+    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+  }
+  function shown(el) {
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+  }
+  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+
+  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
+  function presIndex() {
+    var l = slides(), i;
+    if (C.current) return clamp(C.current(), l.length);
+    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+    return 0;
+  }
+  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+  function presGo(i) {
+    if (C.go) return C.go(i);
+    if (typeof W.showSlide === 'function') return W.showSlide(i);
+    var n = slides().length, k;
+    for (k = 0; k < n; k++) key('ArrowLeft', 37);
+    for (k = 0; k < i; k++) key('ArrowRight', 39);
+  }
+
+  /* ===== 스크롤 모드 ===== */
+  function mark(s, on) {
+    if (act) s.classList.toggle(act, on);
+    s.classList.toggle('sl-seen', on);
+  }
+  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
+  function reveal(k) {
+    if (seen[k]) return;
+    seen[k] = true;
+    var s = list[k];
+    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+    if (fn) {
+      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
+      var els = [];
+      list.forEach(function (el, j) {
+        els.push(el);
+        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+      });
+      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+      var y = W.scrollY, url = location.href;
+      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
+      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+      els.forEach(function (el, j) {
+        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+      });
+      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+      if (W.scrollY !== y) W.scrollTo(0, y);
+    }
+    mark(s, true);
+  }
+  function onIO(entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+    });
+  }
+  function scrollCur() {
+    var n = cells.length;
+    if (!n) return 0;
+    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+    var h = cells[0].getBoundingClientRect().height;
+    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+    return c;
+  }
+  function toCell(i, smooth) {
+    var c = cells[clamp(i, cells.length)];
+    if (!c) return;
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function enterScroll(i) {
+    if (scrollOn || !canScroll) return;
+    list = slides();
+    if (!list.length) return;
+    scrollOn = true;
+    if (seen.length !== list.length) seen = list.map(function () { return false; });
+    i = clamp(i, list.length);
+    seen[i] = true;
+    cells = list.map(function (s) {
+      var c = d.createElement('div');
+      c.className = 'sl-cell';
+      if (cellBg) c.style.cssText = cellBg;
+      s.parentNode.insertBefore(c, s);
+      c.appendChild(s);
+      return c;
+    });
+    root.classList.add('sl-scroll');
+    list.forEach(function (s, k) { mark(s, seen[k]); });
+    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+    cells.forEach(function (c) { io.observe(c); });
+    toCell(i, false);
+    cur = i;
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function leaveScroll() {
+    if (!scrollOn) return;
+    var i = scrollCur();
+    io.disconnect();
+    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+    cells = [];
+    scrollOn = false;
+    root.classList.remove('sl-scroll');
+    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+    W.scrollTo(0, 0);
+    presGo(i);
+    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function scrollStep(dir) {
+    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+    aim = clamp(base + dir, cells.length);
+    aimAt = Date.now();
+    toCell(aim, true);
+  }
+  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+
+  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
+  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+  guard('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key;
+    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+    e.stopImmediatePropagation();
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+  });
+  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+  });
+  guard('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+    var go = t.closest('[data-go]');
+    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+  });
+
+  function sync() {
+    var l = scrollOn ? list : slides(), c = 0;
+    if (scrollOn) c = cur;
+    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+    curEl.textContent = l.length ? c + 1 : 0;
+    totalEl.textContent = l.length;
+    prevBtn.disabled = c <= 0;
+    nextBtn.disabled = c >= l.length - 1;
+  }
+  function step(dir) {
+    if (scrollOn) { scrollStep(dir); return; }
+    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+    setTimeout(sync, 60); setTimeout(sync, 400);
+  }
+  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
+  function toggleFs() {
+    if (!hasFsApi) {
+      if (!canScroll) return;
+      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+      root.classList.toggle('sl-fake', fake);
+      return;
+    }
+    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+  function onFs() {
+    if (isFs()) leaveScroll();
+    else if (!fake) enterScroll(presIndex());
+  }
+  d.addEventListener('fullscreenchange', onFs);
+  d.addEventListener('webkitfullscreenchange', onFs);
+  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+
   var timer = null;
   function show() {
+    sync();
     bar.setAttribute('data-visible', '');
     clearTimeout(timer);
     timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
   }
-  function toggle() {
-    var d = document;
-    if (d.fullscreenElement || d.webkitFullscreenElement) {
-      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-    } else {
-      var el = d.documentElement;
-      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-    }
-  }
-  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
-  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
     bar.addEventListener(t, function (e) { e.stopPropagation(); });
   });
   bar.addEventListener('mouseleave', show);
-  document.addEventListener('mousemove', show, { passive: true });
-  document.addEventListener('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    var t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  d.addEventListener('mousemove', show, { passive: true });
+  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+  d.addEventListener('keydown', function (e) {
+    setTimeout(sync, 60); setTimeout(sync, 400);
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'Escape' && fake) toggleFs();
   });
+  var ticking = 0;
+  W.addEventListener('scroll', function () {
+    if (!scrollOn || ticking) return;
+    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+  }, { passive: true });
+  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
+  var pending = 0;
+  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+  d.addEventListener('transitionend', later, true);
+  W.addEventListener('load', sync);
+
+  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
+  function start() {
+    list = slides();
+    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+    if (canScroll && !isFs()) {
+      var fc = getComputedStyle(frame);
+      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+      enterScroll(h ? h - 1 : presIndex());
+    }
+    root.classList.remove('sl-pending');
+    sync();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 </body>

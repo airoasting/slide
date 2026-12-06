@@ -1,0 +1,62 @@
+{
+  "slug": "vista-cinema",
+  "name": "10년 비전 발표",
+  "aliases": [
+    "비스타 시네마",
+    "비전 발표",
+    "창업자 키노트",
+    "장기 비전"
+  ],
+  "tagline": "흑색 레터박스 무대에 웜 골드 단색으로 10년 비전을 장면 단위로 상영하는 키노트입니다.",
+  "mood": [
+    "시네마틱",
+    "장엄한",
+    "절제된",
+    "서사적",
+    "확신 있는"
+  ],
+  "occasion": [
+    "창업자 비전 발표",
+    "중장기 전략 선포",
+    "전략 파트너 설명회",
+    "임직원 타운홀",
+    "투자 유치 키노트"
+  ],
+  "tone": [
+    "서사적",
+    "단정한",
+    "리더십",
+    "미래 지향"
+  ],
+  "formality": "high",
+  "density": "medium",
+  "palette": {
+    "bg": "#000000",
+    "picture": "#0B0C0C",
+    "film": "#151616",
+    "ink": "#EEECE6",
+    "muted": "#A3A19A",
+    "data": "#7C8080",
+    "accent": "#E3B867",
+    "accent_soft": "#3A2F18",
+    "print_paper": "#F8F6F1",
+    "print_accent": "#7A560F",
+    "description": "순흑 레터박스 바와 한 톤 밝은 2.39:1 화면 위에 웜 실버 글자, 회색 데이터, 결론 값 하나에만 쓰는 텅스텐. 인쇄할 때는 종이 바탕과 짙은 텅스텐로 바뀜"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "dark",
+  "best_for": "창업자나 CEO가 경영진과 파트너 앞에서 지나온 길, 다가올 변화, 큰 베팅, 마일스톤, 요청을 한 편의 이야기로 발표하는 10년 비전 키노트에 적합함.",
+  "avoid_for": "표와 숫자가 빽빽한 월간 실적 보고나 밝은 회의실에서 인쇄물로 돌려 읽는 검토 자료에는 무대 연출이 과함.",
+  "slide_count": 10,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "ppt-cinematic-keynote-deck",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

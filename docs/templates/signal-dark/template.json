@@ -1,0 +1,58 @@
+{
+  "slug": "signal-dark",
+  "name": "AI 전환 기술 보고",
+  "aliases": [
+    "시그널 다크",
+    "AI 도입 보고",
+    "기술 브리핑",
+    "CTO 보고"
+  ],
+  "tagline": "차콜 바탕에 시안 결론과 신호 파형으로 기술 지표를 경영 언어로 전환하는 보고서입니다.",
+  "mood": [
+    "기술적",
+    "정밀한",
+    "차분한",
+    "데이터 중심",
+    "현대적"
+  ],
+  "occasion": [
+    "AI 도입 성과 보고",
+    "CTO 경영위원회 보고",
+    "IT 인프라 투자 요청",
+    "디지털 전환 점검",
+    "기술 운영 지표 리뷰"
+  ],
+  "tone": [
+    "분석적",
+    "절제된",
+    "임원급",
+    "근거 중심"
+  ],
+  "formality": "high",
+  "density": "medium",
+  "palette": {
+    "bg": "#0B0D11",
+    "accent": "#3FE6D4",
+    "reference": "#A68CFF",
+    "panel": "#13161C",
+    "neutral": "#4A505C",
+    "ink": "#E7E9EE",
+    "description": "차콜 바탕, 결론 하나에만 쓰는 시안, 목표선과 기준선에만 쓰는 바이올렛, 회색 두 단계의 비강조 데이터. 인쇄하면 흰 종이, 먹색 글자, 짙은 청록과 짙은 보라로 바뀜"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "dark",
+  "best_for": "AI 도입, 클라우드, 데이터 플랫폼처럼 기술 지표(처리량, 단가, 응답 시간, 가용성, 통제 현황)를 경영진이 판단할 숫자로 바꿔 보고하고 예산을 요청하는 자리에 적합함.",
+  "avoid_for": "개발자 컨퍼런스의 코드 중심 발표, 브랜드 캠페인, 밝고 따뜻한 톤이 필요한 사내 행사에는 맞지 않음.",
+  "slide_count": 10,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "ppt-dark-tech",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

@@ -12,7 +12,7 @@ For every deck-building request, follow this exact sequence. Do **not** skip the
 
 ### Step 0. If the user names a template, skip the picking
 
-If the user names a template or a firm style ("McKinsey style", "맥킨지 스타일로", "베인 레드로"), look the name up in `docs/index.json` against `slug`, `name` and `aliases`. If exactly one template matches, skip Steps 1 to 4 and go straight to Step 5 with it. If several match or none does, start at Step 1.
+If the user names a template or a style ("전략 컨설팅 스타일로", "전략 컨설팅 보고서로"), look the name up in `docs/index.json` against `slug`, `name` and `aliases`. If exactly one template matches, skip Steps 1 to 4 and go straight to Step 5 with it. If several match or none does, start at Step 1. If the user names a real consulting firm's style, treat it as "전략 컨설팅 스타일" (consulting-deck) and never write the firm's name into the deck.
 
 ### Step 1. Ask the user about occasion and mood
 
@@ -71,13 +71,15 @@ Run this on the final content (headlines, subtitles, body copy) **before** you p
 
 Five rules. Canonical source: the `korean` skill's `references/korean-rules.md` §3, mirrored in this repo's `references/content-rules.md` §4.7.
 
-1. **One claim per headline.** Never join two claims with `~고,` / `~며,` / `~지만,`. The second claim goes to the subtitle or the body.
+1. **One claim per headline.** Never join two claims with `~고,` / `~며,` / `~지만,`. The second claim goes to the body.
 2. **Headline ≤ 40 characters, body sentence ≤ 60.** Split the claim; don't clip words.
 3. **No human verbs on inanimate subjects.** Not `가격이 만들었다`, `쿠폰이 재방문을 사지 못했다`, `매장이 발목을 잡았다`. Metrics rise, fall, grow, shrink.
 4. **No metaphor subjects.** Not `갈림길은`, `주범은`, `열쇠는`, `분수령은`, `승부처는`. Write `원인은`, `차이는`, `조건은`.
 5. **No coinages.** Not `앱화`, `잔차`. Spell it out.
 
-One sentence ending per deck: headlines end in `~함` / `~임` (개조식, e.g. `매출은 전년 대비 5.9% 증가함`, `회복의 조건은 인건비 비중 관리임`). Subtitles and body sentences use the same ending; labels and card titles are noun phrases. Use `~습니다` only when the user explicitly asks for it. Numbers, units, proper nouns and sources stay exactly as the user gave them.
+One sentence ending per deck: headlines end in `~함` / `~임` (개조식, e.g. `매출은 전년 대비 5.9% 증가함`, `인건비 비중이 3분기 연속 하락함`). Body sentences use the same ending; labels and card titles are noun phrases. On content slides the subtitle under the headline is a noun phrase, never a sentence: it names what is shown, in which unit, as of when (e.g. `제품군별 3개년 기여 이익(억 원, 2026~2028년)`). A sentence such as `기여는 첫해 −12억 원임` does not go in the subtitle; move it into the content area as a note or summary line. The headline sits at the top of the header block and the subtitle sits just above the content area (a fixed 16 to 32px gap at 1600×900), because the subtitle titles the content. Within a deck every content slide puts the headline and the subtitle at the same positions and starts and ends the content area at the same vertical lines (templates mark them with `data-hd="title"`, `data-hd="sub"`, `data-hd="body"`; cover and divider slides carry `data-hd-skip`). Use `~습니다` only when the user explicitly asks for it. The deck title on the cover is a noun phrase, never a sentence (e.g. `구매 혁신 전략`, `2026년 3분기 사업 리뷰`); put the cover's claim in the cover subtitle as a `~함`/`~임` sentence. The cover subtitle is the one place for a sentence under a title; it never ends in commentary such as `~한 상황임`, `~하는 추세임`, `~양상임`. Numbers, units, proper nouns and sources stay exactly as the user gave them.
+
+No page numbers inside slides (no `04 / 10`, no chapter numbers that mirror slide order, no fake timecodes, version or issue numbers); the page count shows only in the control bar at bottom right. Refer to other slides by chapter name. All text uses Pretendard only; build hierarchy with weight and size, and set `font-variant-numeric: tabular-nums` on table and metric numbers.
 
 Measure it: `python3 ~/.claude/skills/korean/scripts/count-patterns.py <deck.html>`, or before assembly pipe the copy as text with `--genre slide`, prefixing every headline line with `#` (lines without `#` count as body). Target: zero gate violations (two-clause headline, headline over 40 chars, body sentence over 60, personification, metaphor subject) and zero 치명. Coinage candidates are a reference signal you check by eye. Fix the three worst lines it prints, re-measure, and include the score plus the three worst lines as before → after pairs in your final message. If 치명 remain after two passes, or the user asks for it, invoke the `korean` skill with "슬라이드 카피 윤문" for the full BLACK + four-critic pass.
 
@@ -104,11 +106,11 @@ This manual is for agents using the repo as a skill. Read `template.html` (the d
 ```jsonc
 {
   "schema_version": 1,
-  "template_count": 35,
+  "template_count": 50,
   "templates": [
     {
       "slug": "neon-yellow",
-      "name": "Neo-Grid Bold",
+      "name": "스타트업 실적 발표",
       "tagline": "Editorial neo-brutalism with a single neon yellow accent on off-white paper.",
       "mood": ["confident", "punchy", "editorial", "modern"],
       "occasion": ["product launch", "design review", "founder pitch", ...],
@@ -155,7 +157,7 @@ Once you've cloned the template's folder into the user's workspace, follow these
 - **Slide-level CSS classes** (e.g. `.s-toc`, `.slide--quote`, `.layout-cover`). These carry the visual identity.
 - **Decorative elements**: corner brackets, paper grain, geometric shapes, illustrated SVGs, hand-drawn doodles. They are part of the system, not optional ornament.
 - **The navigation runtime**: whether it's `deck-stage.js`, an inline keyboard handler, scroll-snap, or nothing. Whatever the template uses, keep using.
-- **The 16:9 stage and the fullscreen button.** Every template is 16:9 regardless of window shape. Templates with `deck-stage.js` scale a 1920×1080 canvas and carry a control bar (prev, count, next, Reset, fullscreen). All other templates wrap the body in `<div class="sl-frame">` (styled by `<style id="sl-169">`) and add a bottom-right fullscreen button (`.sl-fs`, also the F key) just before `</body>`. Keep both. Size new content in `cqw`/`cqh` (stage units), never `vw`/`vh` (window units), or it will overflow the stage when the window is not 16:9. Deck-stage templates are drawn in px at 1920×1080.
+- **The 16:9 stage and the control bar.** Every template is 16:9 regardless of window shape, and the area outside the stage is black on screen. Every template shows the same bottom-right control bar: prev, page count (`3 / 10`), next, a divider, fullscreen (also arrow keys and F). Templates with `deck-stage.js` scale a 1920×1080 canvas and draw that bar themselves. All other templates wrap the body in `<div class="sl-frame">` (styled by `<style id="sl-169">`) and carry the shared `<div class="sl-fs sl-nav">` block (style plus script) just before `</body>`; it moves the page background into the stage, paints the outside black, and counts visible `.slide` (or `section`) elements itself. Keep both unchanged. Size new content in `cqw`/`cqh` (stage units), never `vw`/`vh` (window units), or it will overflow the stage when the window is not 16:9. Deck-stage templates are drawn in px at 1920×1080. On screen the control-bar code (or `deck-stage.js`) stacks every slide vertically in its own 16:9 cell so the deck scrolls like a page, with a gap between slides; fullscreen (button or F) switches to one-slide presentation at the slide in view. For this to work, each deck exposes `window.showSlide(i)` (0-based, updates the deck's current index, clears any transition lock), and everything a slide shows lives inside that slide element.
 
 ### Always replace (this is the user's content)
 
@@ -224,7 +226,7 @@ Data decks fail when every insight gets the same bar chart and nothing tells the
    - One number is the message: big-number card
    - Status or rating per item: table, Harvey balls, heatmap
 3. **Make each slide visibly different.** Use a different chart or visual on each slide so every page reads as a new point. Several insights must not become the same bar chart repeated. Adjacent slides never share the same chart form or layout. If the same form is truly needed, change the sort, the highlighted bar and the annotation so the conclusion looks different.
-4. **Charts the template lacks are allowed.** Draw them in inline SVG or HTML/CSS with the template's color variables, fonts, stroke widths, label sizes and axis/grid style. No new colors, no new chart library; keep any library the template already uses.
+4. **Charts the template lacks are allowed.** Draw them in inline SVG or HTML/CSS with the template's color variables, fonts, stroke widths, label sizes and axis/grid style. No new colors. The one allowed library is the bundled chart catalog (`docs/charts/index.json`, rules in `references/chart-rules.md`), and only where its card fits the template.
 5. **One accent.** Give the accent color only to the value (or group) that carries the conclusion; everything else stays in the template's neutrals.
 6. **Titles state the conclusion.** Units go on the axis or legend, the source at the bottom of the slide.
 

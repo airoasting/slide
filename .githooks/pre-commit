@@ -2,7 +2,7 @@
 # 커밋 직전에 사이트용 생성 파일을 원본과 맞춘다.
 #
 # - 템플릿 원본(prompt.md, template.html, deck-stage.js, styles.css)이나
-#   묶음 스크립트를 커밋하면 prompt-bundle.md 35개를 다시 만들어 함께 커밋한다.
+#   묶음 스크립트를 커밋하면 템플릿마다 prompt-bundle.md를 다시 만들어 함께 커밋한다.
 # - template.json이나 색인 스크립트를 커밋하면 docs/index.json을 다시 만든다.
 #
 # 연결: git config core.hooksPath .githooks (저장소마다 한 번)

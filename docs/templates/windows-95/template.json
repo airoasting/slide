@@ -1,7 +1,7 @@
 {
   "slug": "windows-95",
-  "name": "Retro Windows",
-  "tagline": "Windows 95 chrome: gray title bars, MS Sans Serif, pixel typography, full nostalgia.",
+  "name": "레트로 윈도우 리뷰",
+  "tagline": "회색 창과 픽셀 서체까지 1990년대 윈도우 화면을 재현한 복고풍 디자인입니다.",
   "mood": [
     "nostalgic",
     "retro",
@@ -33,14 +33,15 @@
     "description": "Windows 95 system palette: 3D-button gray, navy title bars, pixel-perfect inset/outset borders, no anti-aliasing aesthetic"
   },
   "typography": {
-    "display": "Press Start 2P",
-    "body": "MS Sans Serif",
-    "mono": "VT323",
-    "style": "8-bit pixel display + Microsoft system sans + DOS terminal mono"
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "light",
   "best_for": "Anything that should feel knowingly nostalgic: retro gaming, Y2K-aesthetic brands, creator portfolios with a 90s vibe, tech-history talks, deliberately tongue-in-cheek decks. A great choice anywhere a playful retro reference is the entire point.",
-  "avoid_for": "Decks that need to read as modern, elegant, or institutionally credible \u2014 the Win95 chrome will always read as a costume.",
+  "avoid_for": "Decks that need to read as modern, elegant, or institutionally credible, the Win95 chrome will always read as a costume.",
   "slide_count": 10,
-  "navigation": "inline keyboard handler with on-page nav dots and slide counter"
+  "navigation": "inline keyboard handler with on-page nav dots and slide counter",
+  "aliases": [
+    "Retro Windows"
+  ]
 }

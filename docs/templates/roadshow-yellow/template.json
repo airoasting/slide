@@ -1,0 +1,60 @@
+{
+  "slug": "roadshow-yellow",
+  "name": "IR 로드쇼",
+  "aliases": [
+    "로드쇼 옐로",
+    "IR 피치",
+    "투자 피치",
+    "로드쇼"
+  ],
+  "tagline": "신호 황색 바탕에 흑색 패널과 숫자 드럼으로 투자 지표를 순차 제시하는 IR 로드쇼 덱입니다.",
+  "mood": [
+    "자신감 있는",
+    "선명한",
+    "숫자 중심",
+    "기계적",
+    "속도감 있는"
+  ],
+  "occasion": [
+    "시리즈 A~C 투자 유치",
+    "IR 로드쇼",
+    "투자심의위원회 발표",
+    "데모데이",
+    "주주 업데이트"
+  ],
+  "tone": [
+    "단정한",
+    "근거 중심",
+    "전진하는",
+    "투자자 친화"
+  ],
+  "formality": "medium",
+  "density": "medium",
+  "palette": {
+    "bg": "#F6C400",
+    "accent": "#141311",
+    "plate": "#141311",
+    "plate_2": "#24221D",
+    "chalk": "#F4F0E4",
+    "paper": "#FBF6E7",
+    "sig_deep": "#D2A600",
+    "sig_dim": "#8A6E00",
+    "description": "신호 옐로 바탕과 무광 블랙 판이 한 장씩 번갈아 나오고, 결론 값만 옐로 위 블랙 판 또는 블랙 위 옐로로 반전하는 2색 체계. 종이색은 기본 덱에 쓰지 않고 예비 토큰으로만 둠"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "mixed",
+  "best_for": "시리즈 투자 유치, IR 로드쇼, 투자심의위원회처럼 ARR, 고객 수, 경쟁 위치, 팀, 회수 기간, 모집액 같은 숫자를 순서대로 세워 설득해야 하는 발표에 적합함.",
+  "avoid_for": "조용한 내부 보고, 문장이 긴 정책 문서, 숫자가 거의 없는 브랜드 스토리에는 색과 리듬이 과함.",
+  "slide_count": 12,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "deck-flap-board",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

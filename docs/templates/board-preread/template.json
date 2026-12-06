@@ -1,0 +1,62 @@
+{
+  "slug": "board-preread",
+  "name": "이사회 사전 자료",
+  "aliases": [
+    "보드 프리리드",
+    "이사회 사전자료",
+    "프리리드",
+    "사전 배포 자료"
+  ],
+  "tagline": "도표 번호와 주석을 갖추고 결정 요청으로 마무리하는 이사회 사전 배포 자료입니다.",
+  "mood": [
+    "정밀한",
+    "절제된",
+    "문서형",
+    "신뢰감 있는",
+    "밀도 높은"
+  ],
+  "occasion": [
+    "이사회 사전 배포 자료",
+    "투자 심의 안건",
+    "경영위원회 보고서",
+    "감사위원회 검토 자료",
+    "중기 사업계획 승인"
+  ],
+  "tone": [
+    "분석적",
+    "건조한",
+    "임원급",
+    "결정 지향"
+  ],
+  "formality": "high",
+  "density": "high",
+  "palette": {
+    "bg": "#FFFFFF",
+    "accent": "#1747E5",
+    "ink": "#15171C",
+    "ink2": "#3B4049",
+    "muted": "#5B616B",
+    "neutral": "#C7CBD1",
+    "pale": "#E4E6EA",
+    "line": "#D3D6DB",
+    "surface": "#F3F4F6",
+    "tint": "#EAF0FE",
+    "description": "흰 종이 위 잉크 단색과 회색 단계, 결론이 걸린 값 하나에만 포인트 블루를 쓰는 문서형 팔레트"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "light",
+  "best_for": "이사회, 투자심의위원회처럼 참석자가 회의 전에 자료를 읽고 와서 승인, 동의, 논의를 정하는 자리에 적합함. 숫자가 장마다 맞물리는 재무 근거 문서에 맞음.",
+  "avoid_for": "현장에서 말로 끌고 가는 발표, 브랜드 캠페인, 감성 스토리텔링 피치에는 밀도가 높고 건조함.",
+  "slide_count": 10,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "ppt-consulting-precision-grid",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

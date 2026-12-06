@@ -1,0 +1,59 @@
+{
+  "slug": "townhall-letter",
+  "name": "전 직원 타운홀",
+  "aliases": [
+    "타운홀 레터",
+    "타운홀",
+    "전사 미팅",
+    "올핸즈",
+    "CEO 메시지"
+  ],
+  "tagline": "대표가 전 직원에게 보내는 서신처럼 성과, 변화, 감사, 난제, 당부를 큰 글자로 전하는 타운홀 덱입니다.",
+  "mood": [
+    "따뜻한",
+    "솔직한",
+    "사람 중심의",
+    "차분한",
+    "큰 글자"
+  ],
+  "occasion": [
+    "CEO 전 직원 타운홀",
+    "반기 결산 올핸즈",
+    "성과급과 보상 설명회",
+    "조직 개편 공지 미팅",
+    "본부장 사내 설명회"
+  ],
+  "tone": [
+    "인간적",
+    "근거 우선",
+    "솔직한",
+    "간결한"
+  ],
+  "formality": "medium",
+  "density": "low",
+  "palette": {
+    "bg": "#F6EFE2",
+    "accent": "#B5432A",
+    "ink": "#2A221C",
+    "ink2": "#54473D",
+    "muted": "#6E6054",
+    "neutral": "#BDAF9C",
+    "pale": "#E2D6C2",
+    "line": "#D9CBB4",
+    "card": "#FFFCF6",
+    "apricot": "#F3CDAA",
+    "sage": "#D2DDC3",
+    "sky": "#CCDCE6",
+    "butter": "#F1E1A9",
+    "description": "따뜻한 편지지 바탕에 살구, 세이지, 하늘, 버터 네 가지 부드러운 색면을 깔고, 결론 값 한 곳에만 감 빛 포인트를 쓰는 팔레트"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "light",
+  "best_for": "대표나 본부장이 전 직원 앞에서 반기 결산, 조직 변화, 성과급처럼 사람에게 닿는 소식을 숫자와 함께 솔직하게 전하는 자리에 적합함.",
+  "avoid_for": "이사회 결정 요청, 투자 유치 피치, 숫자가 촘촘한 재무 보고, 외부 고객 대상 제품 발표에는 말랑하고 밀도가 낮음.",
+  "slide_count": 10,
+  "navigation": "click"
+}

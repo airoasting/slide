@@ -1,7 +1,7 @@
 {
   "slug": "bold-poster",
-  "name": "Bold Poster",
-  "tagline": "Editorial poster aesthetic with massive Shrikhand display and a single fire-engine red accent.",
+  "name": "포스터형 피치",
+  "tagline": "대형 활자에 적색 강조 하나를 더한 디자인입니다. 포스터형 고강도 발표에 적합합니다.",
   "mood": [
     "bold",
     "editorial",
@@ -31,14 +31,15 @@
     "description": "white and warm-cream paper with deep almost-black ink, lifted by a single saturated fire-engine red"
   },
   "typography": {
-    "display": "Shrikhand",
-    "serif": "Libre Baskerville",
-    "body": "Space Grotesk",
-    "style": "groovy display + editorial serif + grotesk body; very high typographic contrast"
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "light",
-  "best_for": "Anything that should land like a magazine cover: brand manifestos, founder vision decks, editorial / cultural pitches, creative reviews. Excellent any time you want a few words to feel like a poster \u2014 including unexpected fits like a tech keynote or a finance manifesto that wants to be quotable.",
-  "avoid_for": "Decks that need to communicate dense information per slide \u2014 the layout is built around a few large statements, not paragraphs of detail.",
+  "best_for": "Anything that should land like a magazine cover: brand manifestos, founder vision decks, editorial / cultural pitches, creative reviews. Excellent any time you want a few words to feel like a poster, including unexpected fits like a tech keynote or a finance manifesto that wants to be quotable.",
+  "avoid_for": "Decks that need to communicate dense information per slide, the layout is built around a few large statements, not paragraphs of detail.",
   "slide_count": 10,
-  "navigation": "inline keyboard handler"
+  "navigation": "inline keyboard handler",
+  "aliases": [
+    "Bold Poster"
+  ]
 }

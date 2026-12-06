@@ -1,8 +1,12 @@
 {
   "slug": "soft-classic",
-  "name": "Soft Editorial",
-  "shots": [4, 6, 10],
-  "tagline": "Cormorant Garamond serif on warm paper with sage, blush, and lemon accents.",
+  "name": "고객 리서치 보고",
+  "shots": [
+    4,
+    6,
+    10
+  ],
+  "tagline": "따뜻한 지면에 파스텔 강조색을 더한 디자인입니다. 우아하고 정적인 인상입니다.",
   "mood": [
     "literary",
     "elegant",
@@ -35,13 +39,15 @@
     "description": "warm paper canvas with deep ink type, accented by soft pink, lemon, blush, and sage; reads like a Sunday editorial spread"
   },
   "typography": {
-    "display": "Cormorant Garamond",
-    "body": "Work Sans",
-    "style": "high-contrast garalde serif headlines paired with a clean humanist sans body"
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "light",
   "best_for": "Anything that should feel literary, elegant, and unhurried: editorial features, longform brand stories, gallery / museum decks, advisory deliverables, wedding / lifestyle media, founder essays. Equally good for tech, research, or business decks that want a Sunday-supplement warmth instead of corporate polish.",
-  "avoid_for": "Decks that need visual heat or punch \u2014 the warm-paper palette and Cormorant serif are intentionally quiet.",
+  "avoid_for": "Decks that need visual heat or punch, the warm-paper palette and Cormorant serif are intentionally quiet.",
   "slide_count": 12,
-  "navigation": "deck-stage runtime (arrow keys, space, PgUp/PgDn, Home/End)"
+  "navigation": "deck-stage runtime (arrow keys, space, PgUp/PgDn, Home/End)",
+  "aliases": [
+    "Soft Editorial"
+  ]
 }

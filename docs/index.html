@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>SLIDE LIBRARY | AI ROASTING</title>
+<title>SLIDE · CHART LIBRARY | AI ROASTING</title>
 <link rel="icon" type="image/png" href="./assets/favicon-256.png" />
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
-<meta name="description" content="35개의 재사용 가능한 HTML 슬라이드 템플릿입니다. 카드를 클릭하면 모든 스크린샷 미리보기와 함께 실제 템플릿을 열 수 있습니다." />
+<meta name="description" content="50개의 재사용 가능한 HTML 슬라이드 템플릿입니다. 카드를 클릭하면 모든 스크린샷 미리보기와 함께 실제 템플릿을 열 수 있습니다." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="slide library" />
 <meta property="og:title" content="AI ROASTING · Slide Library" />
@@ -19,2240 +19,15 @@
 <meta name="twitter:title" content="AI ROASTING · Slide Library" />
 <meta name="twitter:description" content="AI에게 한 문장만 던지면 주제에 맞는 템플릿을 골라 슬라이드를 만들어 줍니다." />
 <meta name="twitter:image" content="./assets/og-image.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Albert+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
 <script>
   (function() {
-    const stored = localStorage.getItem('theme');
-    const theme = stored || 'light';
-    document.documentElement.setAttribute('data-theme', theme);
+    // 다크 모드는 내렸다. 예전에 저장된 값이 있어도 밝은 화면으로 연다.
+    try { localStorage.removeItem('theme'); } catch (e) {}
+    document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<style>
-  :root {
-    --paper: #F1E6CB;
-    --paper-rgb: 241, 230, 203;
-    --paper-dk: #E5D6B0;
-    --ink: #3A2516;
-    --ink-2: #3A2516;
-    --muted: #8C7256;
-    --line: #3A2516;
-    --line-soft: rgba(58, 37, 22, 0.2);
-    --red:    #E5392A;
-    --pink:   #E54489;
-    --orange: #F09131;
-    --green:  #3D9F47;
-    --blue:   #3F8BC4;
-    --yellow: #F0BC2A;
-    --focus-ring: var(--yellow);
-    --shadow-card: 0 0 0 1px var(--ink), 4px 4px 0 0 var(--ink);
-    --shadow-card-hover: 0 0 0 1px var(--ink), 6px 6px 0 0 var(--ink);
-    --easing: cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-
-  [data-theme="dark"] {
-    --paper: #1A140A;
-    --paper-rgb: 26, 20, 10;
-    --paper-dk: #251C10;
-    --ink: #F1E6CB;
-    --ink-2: #F1E6CB;
-    --muted: #B59A75;
-    --line: #F1E6CB;
-    --line-soft: rgba(241, 230, 203, 0.2);
-    --red:    #FF5040;
-    --pink:   #FF5A9F;
-    --orange: #FFA847;
-    --green:  #5DB868;
-    --blue:   #5AA5DC;
-    --yellow: #FFD040;
-    --focus-ring: var(--yellow);
-    --shadow-card: 0 0 0 1px var(--ink), 4px 4px 0 0 var(--ink);
-    --shadow-card-hover: 0 0 0 1px var(--ink), 6px 6px 0 0 var(--ink);
-  }
-
-  * { box-sizing: border-box; }
-
-  html, body {
-    margin: 0;
-    padding: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', 'Helvetica Neue', 'Arial', sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    word-break: keep-all;
-    transition: background-color 0.3s var(--easing), color 0.3s var(--easing);
-  }
-
-  body { overflow-x: hidden; }
-
-  ::selection { background: var(--ink); color: var(--paper); }
-
-  a { color: inherit; text-decoration: none; }
-
-  .serif { font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', 'Helvetica Neue', 'Arial', sans-serif; font-weight: 700; letter-spacing: -0.02em; }
-  .serif-ko { font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', 'Helvetica Neue', 'Arial', sans-serif; font-weight: 700; letter-spacing: -0.02em; }
-  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-
-  /* ========== Paper grain texture (JIS dot pattern) ========== */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.16;
-    background-image: radial-gradient(circle at 1px 1px, rgba(58,37,22,0.55) 1px, transparent 1.6px);
-    background-size: 4px 4px;
-  }
-  [data-theme="dark"] body::before {
-    opacity: 0.08;
-    background-image: radial-gradient(circle at 1px 1px, rgba(241,230,203,0.4) 1px, transparent 1.6px);
-  }
-
-  /* ========== Retro Cassette utility classes ========== */
-  .disp {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-weight: 900;
-    letter-spacing: -0.012em;
-    line-height: 0.88;
-  }
-  .disp-700 { font-weight: 700; }
-  .micro {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-  .mono-label {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    letter-spacing: 0.06em;
-  }
-  .jp {
-    font-family: 'Noto Sans JP', 'Pretendard Variable', sans-serif;
-  }
-  em {
-    font-style: normal;
-    color: var(--red);
-  }
-
-  /* ========== Petal cluster ========== */
-  .petals {
-    position: absolute;
-    display: block;
-    pointer-events: none;
-    z-index: 1;
-  }
-  .petal {
-    position: absolute;
-    border-radius: 50%;
-    width: 56px;
-    height: 56px;
-  }
-  .petal.p1 { background: var(--red);    top: 0;    left: 32px; }
-  .petal.p2 { background: var(--orange); top: 28px; left: 0; }
-  .petal.p3 { background: var(--blue);   top: 28px; left: 64px; }
-  .petal.p4 { background: var(--green);  top: 60px; left: 16px; }
-  .petal.p5 { background: var(--yellow); top: 60px; left: 56px; }
-  @media (max-width: 640px) { .petals { display: none; } }
-
-  /* ========== Diagonal ribbons ========== */
-  .ribbons {
-    position: absolute;
-    pointer-events: none;
-    z-index: 1;
-    overflow: hidden;
-  }
-  .ribbon {
-    position: absolute;
-    height: 18px;
-    width: 280px;
-    transform: rotate(-22deg);
-    transform-origin: 0 0;
-  }
-  .ribbon.r1 { background: var(--red);    top: 0;   left: 40px; }
-  .ribbon.r2 { background: var(--orange); top: 28px; left: 30px; }
-  .ribbon.r3 { background: var(--yellow); top: 56px; left: 20px; }
-  .ribbon.r4 { background: var(--green);  top: 84px; left: 10px; }
-  .ribbon.r5 { background: var(--blue);   top: 112px; left: 0; }
-
-  /* ========== 12-point seal ========== */
-  .seal {
-    width: 64px;
-    height: 64px;
-    background: var(--ink);
-    color: var(--paper);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Big Shoulders Display', sans-serif;
-    font-weight: 900;
-    font-size: 16px;
-    letter-spacing: 0.04em;
-    clip-path: polygon(
-      50% 0%, 60% 18%, 78% 12%, 78% 30%, 95% 35%,
-      85% 50%, 95% 65%, 78% 70%, 78% 88%, 60% 82%,
-      50% 100%, 40% 82%, 22% 88%, 22% 70%, 5% 65%,
-      15% 50%, 5% 35%, 22% 30%, 22% 12%, 40% 18%
-    );
-  }
-
-  /* ========== Red stamp ========== */
-  .stamp {
-    display: inline-block;
-    background: var(--red);
-    color: var(--paper);
-    padding: 6px 14px;
-    font-family: 'Big Shoulders Display', sans-serif;
-    font-weight: 900;
-    font-size: 14px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transform: rotate(-3deg);
-    border: 1px solid var(--ink);
-  }
-
-  /* ========== Top bar ========== */
-  .topbar {
-    position: relative;
-    z-index: 3;
-    background: transparent;
-    border-bottom: 2px solid var(--line);
-  }
-  .topbar-inner {
-    max-width: 1480px;
-    margin: 0 auto;
-    padding: 18px 32px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: 14px;
-    letter-spacing: 0.02em;
-  }
-  .brand-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    object-fit: cover;
-    display: block;
-    flex-shrink: 0;
-    background: var(--paper);
-    box-shadow: 0 0 0 2px var(--ink);
-    margin-left: 1px;
-  }
-  .brand-name {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', sans-serif;
-    font-size: 18px;
-    font-weight: 900;
-    letter-spacing: 0.02em;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-  .brand-name .divider {
-    color: var(--red);
-    font-weight: 900;
-    margin: 0 10px;
-    opacity: 1;
-  }
-  .brand-name .secondary {
-    color: var(--ink);
-    font-weight: 900;
-    letter-spacing: 0.02em;
-  }
-  .brand-tag { color: var(--muted); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
-
-  .topbar-meta {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--ink);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .topbar-meta a {
-    border-bottom: 2px solid var(--ink);
-    padding-bottom: 1px;
-    transition: background 0.2s, color 0.2s;
-  }
-  .topbar-meta a:hover { background: var(--ink); color: var(--paper); }
-
-  .theme-toggle {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 2px solid var(--ink);
-    background: var(--yellow);
-    color: var(--ink);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    transition: all 0.2s var(--easing);
-    flex-shrink: 0;
-  }
-  .theme-toggle:hover {
-    background: var(--ink);
-    color: var(--paper);
-    border-color: var(--ink);
-    transform: rotate(15deg);
-  }
-  .theme-toggle svg { width: 16px; height: 16px; }
-  .theme-toggle .icon-sun { display: none; }
-  .theme-toggle .icon-moon { display: block; }
-  [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
-  [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
-
-  /* ========== Hero (위쪽 헤드라인 가운데 + 그 아래 3-up 캐러셀) ========== */
-  .hero {
-    max-width: 1480px;
-    margin: 0 auto;
-    padding: 16px 32px 16px;
-    position: relative;
-    z-index: 2;
-  }
-  .hero-stage {
-    position: relative;
-    min-height: calc(100vh - 110px);
-    max-height: calc(100vh - 110px);
-    isolation: isolate;
-    background: var(--paper);
-    color: var(--ink);
-    border: 2px solid var(--ink);
-    overflow: hidden;
-    padding: clamp(36px, 5vh, 56px) 48px clamp(56px, 8vh, 80px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-  }
-  .hero-stage::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.16;
-    background-image: radial-gradient(circle at 1px 1px, rgba(58,37,22,0.55) 1px, transparent 1.6px);
-    background-size: 4px 4px;
-  }
-  .hero-stage > * { position: relative; z-index: 2; }
-  .hero-petals {
-    position: absolute;
-    top: 32px;
-    left: 32px;
-    width: 120px;
-    height: 116px;
-    z-index: 2;
-  }
-  .hero-petals .petal { width: 56px; height: 56px; }
-  .hero-ribbons {
-    position: absolute;
-    top: 28px;
-    right: 32px;
-    width: 240px;
-    height: 200px;
-    z-index: 2;
-    overflow: hidden;
-  }
-  .hero-ribbons .ribbon { width: 320px; height: 16px; }
-  .hero-ribbons .ribbon.r1 { background: var(--red);    top: 8px;  left: 50px; }
-  .hero-ribbons .ribbon.r2 { background: var(--orange); top: 32px; left: 40px; }
-  .hero-ribbons .ribbon.r3 { background: var(--yellow); top: 56px; left: 30px; }
-  .hero-ribbons .ribbon.r4 { background: var(--green);  top: 80px; left: 20px; }
-  .hero-ribbons .ribbon.r5 { background: var(--blue);   top: 104px; left: 10px; }
-  .hero-corner {
-    position: absolute;
-    bottom: 24px;
-    left: 32px;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .hero-corner .stamp { font-size: 12px; }
-  @media (max-width: 640px) { .hero-corner { display: none; } }
-  .hero-corner-right {
-    position: absolute;
-    bottom: 24px;
-    right: 32px;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    color: var(--ink);
-    text-transform: uppercase;
-  }
-  .spec-box {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .spec-box .box {
-    width: 12px;
-    height: 12px;
-    border: 1.5px solid var(--ink);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    font-weight: 900;
-    line-height: 1;
-  }
-  .spec-box .box.on::before { content: '×'; }
-
-  .hero-mast {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--ink);
-    font-weight: 600;
-    margin: 0 0 clamp(12px, 2vh, 20px);
-  }
-  .hero-mast strong { font-weight: 700; color: var(--ink); }
-  .hero-mast .sep { color: var(--red); padding: 0 8px; font-weight: 900; }
-
-  .hero-title {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', sans-serif;
-    font-size: clamp(40px, 6vw, 84px);
-    line-height: 0.92;
-    letter-spacing: -0.025em;
-    margin: 0 0 clamp(14px, 2.4vh, 24px);
-    font-weight: 900;
-    color: var(--ink);
-    text-align: center;
-    text-transform: uppercase;
-    white-space: normal;
-  }
-  .hero-title .accent { color: var(--red); font-style: normal; font-weight: 900; }
-  .hero-lede {
-    font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: clamp(13px, 1vw, 16px);
-    line-height: 1.5;
-    color: var(--ink);
-    margin: 0 auto clamp(16px, 2.8vh, 28px);
-    max-width: none;
-    text-align: center;
-    white-space: nowrap;
-    word-break: keep-all;
-  }
-  .hero-lede em { color: var(--red); font-style: normal; }
-
-  .hero-stats {
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    gap: clamp(36px, 5vw, 72px);
-    margin: 0 0 clamp(36px, 5vh, 56px);
-  }
-  .hero-stat {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-  }
-  .hero-stat {
-    transition: transform 0.4s var(--easing);
-  }
-  .hero-stat:hover { transform: translateY(-3px); }
-  .hero-stat .num {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', sans-serif;
-    font-size: clamp(32px, 3.6vw, 52px);
-    font-weight: 900;
-    letter-spacing: -0.025em;
-    line-height: 0.9;
-    transition: color 0.2s var(--easing);
-    color: var(--ink);
-  }
-  .hero-stat:nth-child(1) .num { color: var(--red); }
-  .hero-stat:nth-child(2) .num { color: var(--blue); }
-  .hero-stat:nth-child(3) .num { color: var(--orange); }
-  .hero-stat .label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink);
-    font-weight: 600;
-  }
-
-  .hero-carousel-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 24px;
-    width: 100%;
-    max-width: 1100px;
-  }
-  .hero-nav-btn {
-    flex: 0 0 auto;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    border: 2px solid var(--ink);
-    background: var(--yellow);
-    color: var(--ink);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.18s var(--easing), color 0.18s var(--easing);
-  }
-  .hero-nav-btn:hover { background: var(--ink); color: var(--paper); }
-  .hero-nav-btn:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 3px;
-    box-shadow: 0 0 0 4px var(--focus-ring);
-  }
-  .hero-nav-btn svg { width: 18px; height: 18px; }
-
-  .hero-carousel {
-    flex: 1;
-    position: relative;
-    height: clamp(160px, 22vh, 240px);
-    pointer-events: none;
-  }
-  .hero-card {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 44%;
-    aspect-ratio: 16 / 9;
-    margin: 0;
-    border-radius: 0;
-    overflow: hidden;
-    background: var(--paper);
-    border: 2px solid var(--ink);
-    box-shadow: 6px 6px 0 0 var(--ink);
-    transition:
-      transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
-      filter 600ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 220ms var(--easing);
-    transform-origin: 50% 50%;
-    pointer-events: none;
-    will-change: transform, opacity;
-  }
-  .hero-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .hero-card.is-active {
-    transform: translate(-50%, -50%) scale(1);
-    z-index: 3;
-    opacity: 1;
-    pointer-events: auto;
-    cursor: pointer;
-  }
-  .hero-card.is-active:hover {
-    transform: translate(-50%, calc(-50% - 6px)) scale(1.018);
-    box-shadow: 0 32px 56px -18px rgba(0, 0, 0, 0.55);
-  }
-  .hero-card.is-active:focus-visible {
-    outline: 3px solid var(--focus-ring);
-    outline-offset: 4px;
-  }
-
-  /* Always-visible CTA badge on active card */
-  .hero-card-badge {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: rgba(var(--paper-rgb), 0.94);
-    border: 1px solid var(--ink);
-    color: var(--ink);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 2;
-    opacity: 0;
-    transform: scale(0.8);
-    transition: opacity 320ms var(--easing), transform 320ms var(--easing), background 0.18s var(--easing), color 0.18s var(--easing);
-    pointer-events: none;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-  }
-  .hero-card-badge svg { width: 14px; height: 14px; }
-  .hero-card.is-active .hero-card-badge {
-    opacity: 1;
-    transform: scale(1);
-  }
-  .hero-card.is-active:hover .hero-card-badge {
-    background: var(--ink);
-    color: var(--paper);
-    transform: scale(1.08);
-  }
-  .hero-card.is-prev {
-    transform: translate(calc(-50% - 70%), -50%) scale(0.78);
-    z-index: 2;
-    opacity: 0.55;
-    filter: brightness(0.88) saturate(0.9);
-  }
-  .hero-card.is-next {
-    transform: translate(calc(-50% + 70%), -50%) scale(0.78);
-    z-index: 2;
-    opacity: 0.55;
-    filter: brightness(0.88) saturate(0.9);
-  }
-  .hero-card.is-hidden {
-    transform: translate(-50%, -50%) scale(0.5);
-    opacity: 0;
-    z-index: 1;
-    pointer-events: none;
-  }
-
-  .hero-card-overlay {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0, 0, 0, 0.38);
-    opacity: 0;
-    transition: opacity 220ms var(--easing);
-    pointer-events: none;
-  }
-  .hero-card.is-active:hover .hero-card-overlay {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .hero-card-open {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', 'Helvetica Neue', 'Arial', sans-serif;
-    background: var(--paper);
-    color: var(--ink);
-    border: 1px solid var(--ink);
-    border-radius: 999px;
-    padding: 12px 22px;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: background 0.18s var(--easing), color 0.18s var(--easing), transform 0.18s var(--easing);
-  }
-  .hero-card-open:hover {
-    background: var(--ink);
-    color: var(--paper);
-    transform: translateY(-1px);
-  }
-  .hero-card-open:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 2px;
-    box-shadow: 0 0 0 4px var(--focus-ring);
-  }
-  .hero-card-open svg { width: 14px; height: 14px; }
-
-  .hero-carousel-meta {
-    margin-top: clamp(28px, 4vh, 44px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    font-family: 'JetBrains Mono', monospace;
-    text-transform: uppercase;
-    color: var(--ink);
-  }
-  .hero-progress {
-    position: relative;
-    width: 100%;
-    max-width: 320px;
-    height: 4px;
-    background: var(--paper-dk);
-    border: 1px solid var(--ink);
-    overflow: hidden;
-  }
-  .hero-progress-bar {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 100%;
-    height: 100%;
-    background: var(--red);
-    transform: translateX(-100%);
-    transform-origin: 0 50%;
-    will-change: transform;
-  }
-  .hero-progress.is-running .hero-progress-bar {
-    animation: heroProgressFill 3000ms linear infinite;
-  }
-  .hero-progress.is-paused .hero-progress-bar {
-    animation-play-state: paused;
-  }
-  @keyframes heroProgressFill {
-    0%   { transform: translateX(-100%); }
-    100% { transform: translateX(0); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero-progress { display: none; }
-  }
-  .hero-counter-line {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 14px;
-    min-width: 280px;
-    justify-content: center;
-  }
-  .hero-carousel-meta .num {
-    font-family: 'Big Shoulders Display', sans-serif;
-    font-weight: 900;
-    color: var(--ink);
-    font-size: 28px;
-    letter-spacing: -0.012em;
-    line-height: 1;
-  }
-  .hero-carousel-meta .dotsep { color: var(--red); font-size: 14px; padding: 0 4px; font-weight: 900; }
-  .hero-carousel-meta .name {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', sans-serif;
-    font-weight: 900;
-    color: var(--ink);
-    font-size: 16px;
-    letter-spacing: 0.02em;
-    line-height: 1.2;
-    text-transform: uppercase;
-  }
-  .hero-carousel-meta .name .dotsep {
-    color: var(--red);
-    padding: 0 8px;
-    font-weight: 900;
-  }
-  .hero-carousel-meta .name .name-en {
-    color: var(--muted);
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    font-size: 11px;
-  }
-
-  /* hero stats removed; tiny meta strip in mast covers count info */
-
-  /* ========== Filter bar ========== */
-  .controls {
-    margin: 40px 0 0;
-    padding: 0;
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    background: rgba(var(--paper-rgb), 0.94);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-top: 2px solid var(--ink);
-    border-bottom: 2px solid var(--ink);
-  }
-  @media (max-width: 640px) {
-    .controls { margin-top: 24px; }
-  }
-  .controls-inner {
-    max-width: 1480px;
-    margin: 0 auto;
-    padding: 0 32px;
-  }
-  .controls-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    align-items: center;
-    padding: 14px 0;
-  }
-  .search {
-    flex: 1 1 320px;
-    min-width: 240px;
-    position: relative;
-  }
-  .search input {
-    width: 100%;
-    border: none;
-    background: transparent;
-    font: inherit;
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', 'Helvetica Neue', 'Arial', sans-serif;
-    font-weight: 500;
-    font-size: 16px;
-    letter-spacing: 0em;
-    color: var(--ink);
-    padding: 8px 0 8px 30px;
-    outline: none;
-  }
-  .search input::placeholder { color: var(--muted); }
-  .search-icon {
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--ink);
-    pointer-events: none;
-  }
-  .filter-group {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-  .filter-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    color: var(--ink);
-    margin-right: 8px;
-    text-transform: uppercase;
-    font-weight: 600;
-  }
-  .chip {
-    border: 2px solid var(--ink);
-    background: var(--paper);
-    color: var(--ink);
-    font: inherit;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 7px 14px;
-    border-radius: 0;
-    cursor: pointer;
-    transition: all 0.18s var(--easing);
-  }
-  .chip:hover { color: var(--ink); background: var(--yellow); border-color: var(--ink); }
-  .chip.is-active {
-    background: var(--red);
-    color: var(--paper);
-    border-color: var(--ink);
-  }
-
-  .results-count-wrap {
-    max-width: 1480px;
-    margin: 32px auto 0;
-    padding: 0 32px;
-    position: relative;
-    z-index: 2;
-  }
-  .catalog-header {
-    background: var(--paper);
-    border: 2px solid var(--ink);
-    border-radius: 0;
-    padding: 32px 36px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-    position: relative;
-    box-shadow: 6px 6px 0 0 var(--ink);
-  }
-  .catalog-header::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 14px;
-    background: linear-gradient(
-      to right,
-      var(--red) 0%, var(--red) 16.66%,
-      var(--orange) 16.66%, var(--orange) 33.33%,
-      var(--yellow) 33.33%, var(--yellow) 50%,
-      var(--green) 50%, var(--green) 66.66%,
-      var(--blue) 66.66%, var(--blue) 83.33%,
-      var(--pink) 83.33%, var(--pink) 100%
-    );
-  }
-  .catalog-header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-    width: 100%;
-    padding-top: 8px;
-  }
-  .catalog-header-title {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', sans-serif;
-    font-weight: 900;
-    font-size: clamp(32px, 4.4vw, 52px);
-    letter-spacing: -0.025em;
-    line-height: 0.92;
-    color: var(--ink);
-    margin: 0;
-    text-transform: uppercase;
-  }
-  .catalog-header-title em { color: var(--red); font-style: normal; }
-  .catalog-header-mono {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink);
-    font-weight: 600;
-  }
-  .results-count {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    color: var(--ink);
-    text-transform: uppercase;
-  }
-  .results-count strong { color: var(--red); font-weight: 700; }
-  @media (max-width: 640px) {
-    .results-count-wrap { padding: 0 16px; margin-top: 24px; }
-    .catalog-header { padding: 28px 24px; box-shadow: 4px 4px 0 0 var(--ink); }
-  }
-
-  /* ========== Featured Section (cassette product cards) ========== */
-  .featured-section {
-    max-width: 1480px;
-    margin: 32px auto 0;
-    padding: 0 32px;
-    position: relative;
-    z-index: 2;
-  }
-  .featured-block {
-    background: var(--paper);
-    border: 2px solid var(--ink);
-    padding: 40px 36px 36px;
-    position: relative;
-    box-shadow: 6px 6px 0 0 var(--ink);
-  }
-  .featured-eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--ink);
-    margin: 0 0 10px;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .featured-eyebrow::before {
-    content: '';
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--red);
-    display: inline-block;
-    flex-shrink: 0;
-  }
-  .featured-title {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', sans-serif;
-    font-weight: 900;
-    font-size: clamp(28px, 3.6vw, 44px);
-    letter-spacing: -0.025em;
-    line-height: 0.92;
-    color: var(--ink);
-    margin: 0 0 28px;
-    text-transform: uppercase;
-  }
-  .featured-title em { color: var(--red); font-style: normal; }
-  .featured-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 18px;
-  }
-  .featured-item {
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.25s var(--easing), box-shadow 0.25s var(--easing);
-    border: 2px solid var(--ink);
-    background: var(--paper);
-    position: relative;
-  }
-  .featured-item::before {
-    content: '';
-    height: 8px;
-    width: 100%;
-    display: block;
-  }
-  .featured-item:nth-child(1)::before { background: var(--red); }
-  .featured-item:nth-child(2)::before { background: var(--pink); }
-  .featured-item:nth-child(3)::before { background: var(--orange); }
-  .featured-item:nth-child(4)::before { background: var(--green); }
-  .featured-item:nth-child(5)::before { background: var(--blue); }
-  .featured-item:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: 6px 6px 0 0 var(--ink);
-  }
-  .featured-item-frame {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background: var(--paper-dk);
-    border-bottom: 2px solid var(--ink);
-  }
-  .featured-item-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-  }
-  .featured-item-body {
-    padding: 12px 14px 14px;
-  }
-  .featured-item-code {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    color: var(--red);
-    text-transform: uppercase;
-    margin: 0 0 4px;
-  }
-  .featured-item-name {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', sans-serif;
-    font-size: 16px;
-    font-weight: 900;
-    letter-spacing: -0.012em;
-    color: var(--ink);
-    margin: 0;
-    line-height: 1.05;
-    text-transform: uppercase;
-  }
-  @media (max-width: 1080px) {
-    .featured-grid { grid-template-columns: repeat(3, 1fr); }
-    .featured-block { padding: 32px 28px; }
-    .featured-item:nth-child(n+4) { display: none; }
-  }
-  @media (max-width: 640px) {
-    .featured-section { padding: 0 16px; margin-top: 24px; }
-    .featured-block { padding: 24px 20px 20px; box-shadow: 4px 4px 0 0 var(--ink); }
-    .featured-grid {
-      display: flex;
-      grid-template-columns: none;
-      gap: 14px;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      margin: 0 -20px;
-      padding: 4px 20px 14px;
-      scroll-padding-left: 20px;
-    }
-    .featured-grid::-webkit-scrollbar { display: none; }
-    .featured-item {
-      flex: 0 0 76%;
-      min-width: 0;
-      scroll-snap-align: start;
-    }
-    .featured-item:nth-child(n+3) { display: flex; }
-    .featured-item:hover {
-      transform: none;
-      box-shadow: none;
-    }
-  }
-
-  /* ========== Grid ========== */
-  .grid {
-    max-width: 1480px;
-    margin: 0 auto;
-    padding: 32px 32px 120px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px 32px;
-    position: relative;
-    z-index: 2;
-  }
-  @media (max-width: 1080px) {
-    .grid { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
-  }
-  @media (max-width: 1080px) {
-    .hero { padding: 20px 24px 18px; }
-    .hero-stage { padding: 48px 32px; min-height: clamp(560px, 85vh, 720px); border-radius: 12px; }
-    .hero-mast { margin-bottom: 24px; }
-    .hero-lede { margin-bottom: 36px; white-space: normal; max-width: 92vw; }
-    .hero-carousel { height: clamp(190px, 28vw, 280px); }
-    .hero-card { width: 50%; }
-    .hero-card.is-prev { transform: translate(calc(-50% - 65%), -50%) scale(0.78); }
-    .hero-card.is-next { transform: translate(calc(-50% + 65%), -50%) scale(0.78); }
-  }
-  @media (max-width: 640px) {
-    .grid { grid-template-columns: 1fr; gap: 56px; padding: 24px 20px 80px; }
-    .hero { padding: 14px 16px 12px; }
-    .hero-stage { padding: 40px 20px; min-height: 480px; border-radius: 12px; }
-    .hero-mast { font-size: 9px; letter-spacing: 0.18em; margin-bottom: 18px; }
-    .hero-mast-right { display: none; }
-    .hero-title { margin-bottom: 12px; white-space: normal; font-size: clamp(36px, 10vw, 56px); }
-    .hero-lede { margin-bottom: 28px; font-size: 13px; white-space: normal; max-width: 90vw; }
-    .hero-carousel-wrap { gap: 8px; }
-    .hero-nav-btn { width: 36px; height: 36px; }
-    .hero-carousel { height: clamp(140px, 36vw, 200px); }
-    .hero-card { width: 64%; }
-    .hero-card.is-prev { transform: translate(calc(-50% - 60%), -50%) scale(0.72); }
-    .hero-card.is-next { transform: translate(calc(-50% + 60%), -50%) scale(0.72); }
-    .hero-carousel-meta { margin-top: 16px; min-width: 220px; }
-    .hero-carousel-meta .num { font-size: 16px; }
-    .topbar-inner { padding: 12px 16px; }
-    .controls-inner { padding: 0 16px; }
-    .results-count-wrap { padding: 16px 16px 0; }
-    .search input { font-size: 15px; }
-    .topbar-meta > span,
-    .topbar-meta > a { display: none; }
-    .brand-name { display: none; }
-    .controls { display: none; }
-    .topbar-meta .theme-toggle { display: none; }
-    .hamburger-toggle {
-      display: inline-flex;
-      position: fixed;
-      top: 14px;
-      right: 16px;
-      z-index: 95;
-      background: rgba(var(--paper-rgb), 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-  }
-  @media (min-width: 641px) {
-    .hamburger-toggle { display: none; }
-    .mobile-drawer, .mobile-drawer-backdrop { display: none !important; }
-  }
-
-  .hamburger-toggle {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--ink);
-    cursor: pointer;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    transition: all 0.2s var(--easing);
-    flex-shrink: 0;
-  }
-  .hamburger-toggle:hover, .hamburger-toggle.is-open {
-    background: var(--ink);
-    color: var(--paper);
-    border-color: var(--ink);
-  }
-  .hamburger-toggle svg { width: 18px; height: 18px; }
-
-  .mobile-drawer-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.45);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s var(--easing);
-    z-index: 90;
-  }
-  .mobile-drawer-backdrop.is-open {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .mobile-drawer {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 86vw;
-    max-width: 360px;
-    background: var(--paper);
-    border-left: 1px solid var(--line);
-    transform: translate3d(100%, 0, 0);
-    transition: transform 0.28s var(--easing);
-    z-index: 100;
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    will-change: transform;
-  }
-  .mobile-drawer.is-open { transform: translate3d(0, 0, 0); }
-  .mobile-drawer-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--line);
-  }
-  .mobile-drawer-title {
-    font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-  .mobile-drawer-close {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--ink);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-  }
-  .mobile-drawer-close svg { width: 16px; height: 16px; }
-  .mobile-drawer-section {
-    padding: 18px 20px;
-    border-bottom: 1px solid var(--line);
-  }
-  .mobile-drawer-section:last-child { border-bottom: none; }
-  .mobile-drawer-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 0;
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--ink);
-    border-bottom: 1px solid var(--line);
-    background: transparent;
-    border-left: none;
-    border-right: none;
-    border-top: none;
-    width: 100%;
-    text-align: left;
-    font-family: inherit;
-    cursor: pointer;
-  }
-  .mobile-drawer-link:last-child { border-bottom: none; }
-  .mobile-drawer-link span.arrow { color: var(--muted); font-weight: 400; }
-  .mobile-drawer-search {
-    position: relative;
-    display: flex;
-    align-items: center;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 10px 16px;
-  }
-  .mobile-drawer-search svg { width: 18px; height: 18px; color: var(--muted); flex-shrink: 0; margin-right: 10px; }
-  .mobile-drawer-search input {
-    flex: 1;
-    border: none;
-    background: transparent;
-    font: inherit;
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', 'Helvetica Neue', 'Arial', sans-serif;
-    font-size: 15px;
-    color: var(--ink);
-    outline: none;
-    min-width: 0;
-  }
-  .mobile-drawer-search input::placeholder { color: var(--muted); }
-  .mobile-filter-label {
-    display: block;
-    font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 10px;
-  }
-  .mobile-filter-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .card {
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.7s var(--easing), transform 0.7s var(--easing);
-    border: 2px solid var(--ink);
-    background: var(--paper);
-    position: relative;
-  }
-  .card.is-in {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .card.hidden {
-    display: none;
-  }
-  .card::before {
-    content: '';
-    height: 12px;
-    width: 100%;
-    display: block;
-    flex-shrink: 0;
-  }
-  .card:nth-child(6n+1)::before { background: var(--red); }
-  .card:nth-child(6n+2)::before { background: var(--pink); }
-  .card:nth-child(6n+3)::before { background: var(--orange); }
-  .card:nth-child(6n+4)::before { background: var(--yellow); }
-  .card:nth-child(6n+5)::before { background: var(--green); }
-  .card:nth-child(6n)::before   { background: var(--blue); }
-
-  .card-frame {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    background: var(--paper-dk);
-    overflow: hidden;
-    border-radius: 0;
-    border-bottom: 2px solid var(--ink);
-    transition: transform 0.4s var(--easing);
-  }
-  .card:hover {
-    transform: translate(-4px, -4px);
-    box-shadow: 8px 8px 0 0 var(--ink);
-  }
-  .card-frame img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    opacity: 0;
-    transition: opacity 0.45s var(--easing), transform 6s ease;
-  }
-  .card-frame img.is-active { opacity: 1; }
-  .card:hover .card-frame img.is-active { transform: scale(1.02); }
-
-  .card-pager {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 5px;
-    padding: 5px 8px;
-    background: rgba(13, 13, 12, 0.55);
-    backdrop-filter: blur(8px);
-    border-radius: 999px;
-    opacity: 0;
-    transition: opacity 0.2s var(--easing);
-  }
-  .card:hover .card-pager { opacity: 1; }
-  .card-pager span {
-    width: 18px;
-    height: 3px;
-    background: rgba(255,255,255,0.35);
-    border-radius: 2px;
-    transition: background 0.2s;
-  }
-  .card-pager span.is-active { background: #fff; }
-
-  .card-scheme {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    background: var(--yellow);
-    color: var(--ink);
-    padding: 4px 10px;
-    border-radius: 0;
-    border: 2px solid var(--ink);
-    text-transform: uppercase;
-  }
-  .card-scheme[data-scheme="dark"] {
-    background: var(--blue);
-    color: var(--paper);
-    border-color: var(--ink);
-  }
-  .card-scheme[data-scheme="mixed"] {
-    background: var(--green);
-    color: var(--paper);
-    border-color: var(--ink);
-  }
-
-  .card-body {
-    padding: 18px 20px 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .card-meta-line {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    color: var(--ink);
-    text-transform: uppercase;
-    font-weight: 600;
-  }
-  .card-meta-line .num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    color: var(--red);
-    letter-spacing: 0.16em;
-    font-weight: 700;
-  }
-  .card-name {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', sans-serif;
-    font-weight: 900;
-    font-size: 24px;
-    line-height: 0.95;
-    letter-spacing: -0.018em;
-    margin: 6px 0 0;
-    transition: color 0.2s;
-    color: var(--ink);
-    text-transform: uppercase;
-  }
-  .card-name-en {
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 600;
-    font-size: 10px;
-    color: var(--ink);
-    margin: 4px 0 0;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-  .card:hover .card-name { color: var(--red); }
-  .card-tagline {
-    font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: 13px;
-    line-height: 1.55;
-    color: var(--ink);
-    margin: 8px 0 0;
-    word-break: keep-all;
-  }
-  .card-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 10px;
-  }
-  .card-chip {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9.5px;
-    letter-spacing: 0.12em;
-    color: var(--ink);
-    border: 1.5px solid var(--ink);
-    padding: 3px 8px;
-    border-radius: 0;
-    text-transform: uppercase;
-    font-weight: 600;
-  }
-
-  /* ========== Modal ========== */
-  .modal {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: rgba(58, 37, 22, 0.72);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    display: none;
-    align-items: stretch;
-    justify-content: center;
-    padding: 32px;
-    overflow-y: auto;
-  }
-  .modal.is-open {
-    display: flex;
-    animation: fadeIn 0.3s var(--easing);
-  }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-  .modal-card {
-    background: var(--paper);
-    width: 100%;
-    max-width: 1280px;
-    border: 2px solid var(--ink);
-    border-radius: 0;
-    overflow: hidden;
-    position: relative;
-    margin: auto;
-    animation: slideUp 0.4s var(--easing);
-  }
-  .modal-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 12px;
-    background: linear-gradient(
-      to right,
-      var(--red) 0%, var(--red) 16.66%,
-      var(--orange) 16.66%, var(--orange) 33.33%,
-      var(--yellow) 33.33%, var(--yellow) 50%,
-      var(--green) 50%, var(--green) 66.66%,
-      var(--blue) 66.66%, var(--blue) 83.33%,
-      var(--pink) 83.33%, var(--pink) 100%
-    );
-    z-index: 1;
-  }
-  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-
-  .modal-close {
-    position: absolute;
-    top: 28px;
-    right: 28px;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 2px solid var(--ink);
-    background: var(--yellow);
-    color: var(--ink);
-    cursor: pointer;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-  }
-  [data-theme="dark"] .modal-close {
-    background: var(--yellow);
-    border-color: var(--ink);
-  }
-  .modal-close:hover { background: var(--red); color: var(--paper); border-color: var(--ink); }
-
-  .modal-head {
-    padding: 64px 56px 32px;
-    border-bottom: 2px solid var(--ink);
-  }
-  .modal-eyebrow {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    color: var(--ink);
-    margin-bottom: 18px;
-    text-transform: uppercase;
-    font-weight: 600;
-  }
-  .modal-eyebrow .num { color: var(--red); font-family: 'JetBrains Mono', monospace; font-weight: 700; }
-  .modal-title {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', sans-serif;
-    font-weight: 900;
-    font-size: clamp(36px, 5.6vw, 64px);
-    line-height: 0.92;
-    letter-spacing: -0.025em;
-    margin: 0 0 12px;
-    color: var(--ink);
-    text-transform: uppercase;
-  }
-  .modal-title-en {
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 600;
-    font-size: clamp(11px, 1.1vw, 13px);
-    color: var(--ink);
-    margin: 0 0 16px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-  .modal-tagline {
-    font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--ink);
-    max-width: 64ch;
-    margin: 0 0 28px;
-    word-break: keep-all;
-  }
-  .modal-tagline em { color: var(--red); font-style: normal; }
-  .modal-actions {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 22px;
-    font: inherit;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    border-radius: 0;
-    cursor: pointer;
-    border: 2px solid var(--ink);
-    transition: all 0.2s var(--easing);
-    text-decoration: none;
-  }
-  .btn-primary { background: var(--red); color: var(--paper); border-color: var(--ink); }
-  .btn-primary:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: translate(-2px, -2px); box-shadow: 4px 4px 0 0 var(--ink); }
-  .btn-ghost { background: var(--paper); color: var(--ink); }
-  .btn-ghost:hover { background: var(--yellow); color: var(--ink); border-color: var(--ink); transform: translate(-2px, -2px); box-shadow: 4px 4px 0 0 var(--ink); }
-  .btn svg { width: 14px; height: 14px; }
-
-  .modal-shots {
-    padding: 32px 56px 56px;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .modal-shot {
-    border: 2px solid var(--ink);
-    border-radius: 0;
-    overflow: hidden;
-    background: var(--paper-dk);
-  }
-  .modal-shot img { width: 100%; height: auto; display: block; }
-  .modal-shot-caption {
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-    padding: 10px 4px 0;
-    display: flex;
-    justify-content: space-between;
-    font-family: 'JetBrains Mono', monospace;
-  }
-
-  .modal-meta {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 36px;
-    padding: 0 56px 56px;
-  }
-  .modal-meta-block h4 {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    color: var(--red);
-    margin: 0 0 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-  }
-  .modal-meta-block p {
-    font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: 14px;
-    line-height: 1.65;
-    color: var(--ink);
-    margin: 0;
-    word-break: keep-all;
-  }
-
-  @media (max-width: 720px) {
-    .modal { padding: 12px; }
-    .modal-head { padding: 48px 24px 24px; }
-    .modal-shots, .modal-meta { padding-left: 24px; padding-right: 24px; }
-    .modal-meta { grid-template-columns: 1fr; gap: 24px; padding-bottom: 32px; }
-  }
-
-  /* ========== Guide modal ========== */
-  .guide-card {
-    background: var(--paper);
-    width: 100%;
-    max-width: 880px;
-    border: 2px solid var(--ink);
-    border-radius: 0;
-    overflow: hidden;
-    position: relative;
-    margin: auto;
-    animation: slideUp 0.4s var(--easing);
-  }
-  .guide-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 12px;
-    background: linear-gradient(
-      to right,
-      var(--red) 0%, var(--red) 16.66%,
-      var(--orange) 16.66%, var(--orange) 33.33%,
-      var(--yellow) 33.33%, var(--yellow) 50%,
-      var(--green) 50%, var(--green) 66.66%,
-      var(--blue) 66.66%, var(--blue) 83.33%,
-      var(--pink) 83.33%, var(--pink) 100%
-    );
-    z-index: 1;
-  }
-  .guide-head {
-    padding: 64px 56px 28px;
-    border-bottom: 2px solid var(--ink);
-  }
-  .guide-eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    color: var(--red);
-    text-transform: uppercase;
-    margin-bottom: 14px;
-    font-weight: 700;
-  }
-  .guide-title {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', sans-serif;
-    font-weight: 900;
-    font-size: clamp(32px, 4.4vw, 52px);
-    line-height: 0.92;
-    letter-spacing: -0.025em;
-    margin: 0 0 14px;
-    color: var(--ink);
-    text-transform: uppercase;
-  }
-  .guide-title em { color: var(--red); font-style: normal; }
-  .guide-lede {
-    font-size: 16px;
-    line-height: 1.7;
-    color: var(--ink-2);
-    margin: 0;
-    max-width: 60ch;
-  }
-  .guide-body {
-    padding: 36px 56px 56px;
-    display: grid;
-    gap: 28px;
-  }
-  .guide-step {
-    display: grid;
-    grid-template-columns: 56px 1fr;
-    gap: 20px;
-    align-items: start;
-  }
-  .guide-step-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 700;
-    font-size: 28px;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    line-height: 1;
-    border-top: 2px solid var(--ink);
-    padding-top: 10px;
-  }
-  .guide-step h3 {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', 'Helvetica Neue', 'Arial', sans-serif;
-    font-weight: 700;
-    font-size: 18px;
-    letter-spacing: -0.02em;
-    margin: 0 0 8px;
-    color: var(--ink);
-  }
-  .guide-step p {
-    font-size: 14.5px;
-    line-height: 1.7;
-    color: var(--ink-2);
-    margin: 0;
-  }
-  .guide-step .note {
-    font-size: 13px;
-    color: var(--muted);
-    margin-top: 6px;
-    line-height: 1.6;
-  }
-  .guide-step code {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    background: var(--paper-2);
-    padding: 2px 7px;
-    border-radius: 6px;
-    color: var(--ink);
-  }
-  .guide-tips {
-    background: var(--paper-2);
-    border-radius: 12px;
-    padding: 24px 28px;
-    margin-top: 8px;
-  }
-  .guide-tips h4 {
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 0 0 12px;
-    font-weight: 600;
-  }
-  .guide-tips ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: 10px;
-  }
-  .guide-tips li {
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--ink-2);
-    padding-left: 18px;
-    position: relative;
-  }
-  .guide-tips li::before {
-    content: '→';
-    position: absolute;
-    left: 0;
-    color: var(--ink);
-    font-weight: 700;
-  }
-  .guide-credit {
-    margin-top: 12px;
-    padding: 22px 26px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    display: grid;
-    gap: 8px;
-  }
-  .guide-credit-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px;
-    letter-spacing: 0.18em;
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-  .guide-credit a {
-    font-family: 'Pretendard Variable', 'Pretendard', 'Albert Sans', 'Helvetica Neue', 'Arial', sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    letter-spacing: 0em;
-    color: var(--ink);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 2px;
-    width: fit-content;
-    transition: border-color 0.2s, color 0.2s;
-  }
-  .guide-credit a:hover {
-    color: var(--ink);
-    border-bottom-color: var(--ink);
-  }
-  .guide-credit a svg { width: 12px; height: 12px; }
-  .guide-credit p {
-    font-size: 13.5px;
-    line-height: 1.65;
-    color: var(--muted);
-    margin: 4px 0 0;
-  }
-
-  .guide-author {
-    margin-top: 4px;
-    padding-top: 22px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .guide-author-name {
-    font-family: 'Inter Variable', 'Inter', 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    color: var(--ink);
-  }
-  .guide-author-social {
-    display: flex;
-    gap: 8px;
-  }
-  .guide-author-social a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    color: #fff;
-    transition: transform 0.18s var(--easing), filter 0.18s;
-  }
-  .guide-author-social a[aria-label="LinkedIn"] { background: #0A66C2; }
-  .guide-author-social a[aria-label="Facebook"] { background: #1877F2; }
-  .guide-author-social a:hover { transform: translateY(-1px); filter: brightness(1.08); }
-  .guide-author-social svg { width: 16px; height: 16px; }
-  @media (max-width: 720px) {
-    .guide-head { padding: 48px 24px 22px; }
-    .guide-body { padding: 28px 24px 36px; gap: 22px; }
-    .guide-step { grid-template-columns: 44px 1fr; gap: 14px; }
-    .guide-step-num { font-size: 26px; }
-    .guide-tips { padding: 20px 22px; }
-    .guide-credit { padding: 18px 20px; }
-  }
-
-  /* ========== Prompt modal ========== */
-  .prompt-card {
-    background: var(--paper);
-    width: 100%;
-    max-width: 980px;
-    border: 2px solid var(--ink);
-    border-radius: 0;
-    overflow: hidden;
-    position: relative;
-    margin: auto;
-    animation: slideUp 0.4s var(--easing);
-    display: flex;
-    flex-direction: column;
-    max-height: calc(100vh - 64px);
-  }
-  .prompt-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 12px;
-    background: linear-gradient(
-      to right,
-      var(--red) 0%, var(--red) 16.66%,
-      var(--orange) 16.66%, var(--orange) 33.33%,
-      var(--yellow) 33.33%, var(--yellow) 50%,
-      var(--green) 50%, var(--green) 66.66%,
-      var(--blue) 66.66%, var(--blue) 83.33%,
-      var(--pink) 83.33%, var(--pink) 100%
-    );
-    z-index: 1;
-  }
-  .prompt-head {
-    padding: 48px 56px 24px;
-    border-bottom: 1px solid var(--line);
-    display: grid;
-    gap: 14px;
-  }
-  .prompt-eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    color: var(--red);
-    text-transform: uppercase;
-    font-weight: 700;
-  }
-  .prompt-title {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', sans-serif;
-    font-weight: 900;
-    font-size: clamp(28px, 3.2vw, 40px);
-    line-height: 0.92;
-    letter-spacing: -0.022em;
-    margin: 0;
-    color: var(--ink);
-    text-transform: uppercase;
-  }
-  .prompt-title em { color: var(--red); font-style: normal; }
-  .prompt-lede {
-    font-size: 14.5px;
-    line-height: 1.7;
-    color: var(--ink-2);
-    margin: 0;
-    max-width: 70ch;
-  }
-  .prompt-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 4px;
-  }
-  .prompt-actions .btn { padding: 10px 18px; font-size: 13px; }
-  .prompt-body {
-    padding: 24px 56px 48px;
-    overflow-y: auto;
-    flex: 1;
-    min-height: 0;
-  }
-  .prompt-pre {
-    font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
-    font-size: 12px;
-    line-height: 1.7;
-    color: var(--ink);
-    background: var(--paper-dk);
-    border: 2px solid var(--ink);
-    border-radius: 0;
-    padding: 24px 26px;
-    white-space: pre-wrap;
-    word-break: break-word;
-    margin: 0;
-  }
-  .prompt-loading {
-    font-size: 14px;
-    color: var(--muted);
-    text-align: center;
-    padding: 48px 0;
-  }
-  .copy-toast {
-    position: fixed;
-    bottom: 32px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: var(--ink);
-    color: var(--paper);
-    font-size: 13px;
-    padding: 10px 18px;
-    border-radius: 999px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s var(--easing), transform 0.25s var(--easing);
-    z-index: 9999;
-    letter-spacing: 0.02em;
-  }
-  .copy-toast.is-visible {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-  @media (max-width: 720px) {
-    .prompt-head { padding: 40px 22px 20px; }
-    .prompt-body { padding: 20px 22px 32px; }
-    .prompt-pre { padding: 18px 18px; font-size: 12px; }
-  }
-
-  /* ========== Footer (colophon) ========== */
-  .site-footer {
-    --footer-bg: var(--paper);
-    --footer-text: var(--ink);
-    --footer-muted: var(--ink);
-    --footer-border: var(--ink);
-    background: var(--footer-bg);
-    color: var(--footer-text);
-    margin-top: 80px;
-    position: relative;
-    z-index: 2;
-    font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
-    border-top: 2px solid var(--ink);
-    overflow: hidden;
-  }
-  .site-footer::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 8px;
-    background: linear-gradient(
-      to right,
-      var(--red) 0%, var(--red) 16.66%,
-      var(--orange) 16.66%, var(--orange) 33.33%,
-      var(--yellow) 33.33%, var(--yellow) 50%,
-      var(--green) 50%, var(--green) 66.66%,
-      var(--blue) 66.66%, var(--blue) 83.33%,
-      var(--pink) 83.33%, var(--pink) 100%
-    );
-  }
-  .footer-petals {
-    position: absolute;
-    top: 32px;
-    right: max(32px, calc((100% - 1480px) / 2 + 32px));
-    width: 120px;
-    height: 116px;
-    pointer-events: none;
-    z-index: 1;
-  }
-  .footer-petals .petal { width: 56px; height: 56px; }
-  .footer-inner {
-    max-width: 1480px;
-    margin: 0 auto;
-    padding: 56px 32px 28px;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 40px;
-    align-items: start;
-  }
-  .footer-brand-block { display: flex; flex-direction: column; gap: 14px; }
-  .footer-brand {
-    font-family: 'Big Shoulders Display', 'Pretendard Variable', sans-serif;
-    font-size: 32px;
-    font-weight: 900;
-    letter-spacing: -0.012em;
-    color: var(--footer-text);
-    text-transform: uppercase;
-    line-height: 0.92;
-  }
-  .footer-brand em { color: var(--red); font-style: normal; }
-  .footer-stamp-row {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-top: 6px;
-  }
-  .footer-desc {
-    font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
-    font-size: 14px;
-    line-height: 1.65;
-    color: var(--footer-text);
-    max-width: none;
-    margin: 8px 0 0;
-    word-break: keep-all;
-    white-space: nowrap;
-  }
-  @media (max-width: 760px) {
-    .footer-desc { white-space: normal; }
-  }
-  .footer-desc em { color: var(--red); font-style: normal; }
-  .footer-side {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 16px;
-    position: relative;
-    z-index: 2;
-  }
-  .footer-heading {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--footer-text);
-  }
-  .footer-social {
-    display: flex;
-    gap: 10px;
-  }
-  .footer-social a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 0;
-    border: 2px solid var(--ink);
-    background: var(--paper);
-    color: var(--ink);
-    transition: background 0.2s, color 0.2s;
-  }
-  .footer-social a:hover {
-    background: var(--ink);
-    color: var(--paper);
-  }
-  .footer-social svg { width: 16px; height: 16px; }
-  .footer-bottom {
-    max-width: 1480px;
-    margin: 0 auto;
-    padding: 18px 32px 28px;
-    border-top: 2px solid var(--footer-border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--footer-text);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  .footer-bottom .author { color: var(--ink); font-weight: 700; }
-  .footer-bottom-right {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .footer-bottom .footer-social { gap: 8px; }
-  .footer-bottom .footer-social a { width: 32px; height: 32px; }
-  @media (max-width: 720px) {
-    .footer-inner { grid-template-columns: 1fr; padding: 40px 20px 24px; gap: 28px; }
-    .footer-side { align-items: flex-start; }
-    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 20px 24px; }
-  }
-
-  .empty {
-    padding: 80px 32px;
-    text-align: center;
-    color: var(--muted);
-    grid-column: 1 / -1;
-  }
-  .empty .serif { font-size: 36px; color: var(--ink); display: block; margin-bottom: 12px; font-weight: 700; letter-spacing: -0.04em; }
-
-  /* ========== Page load entrance ========== */
-  @keyframes fadeUpIn {
-    from { opacity: 0; transform: translate3d(0, 14px, 0); }
-    to   { opacity: 1; transform: translate3d(0, 0, 0); }
-  }
-  @keyframes fadeDownIn {
-    from { opacity: 0; transform: translate3d(0, -8px, 0); }
-    to   { opacity: 1; transform: translate3d(0, 0, 0); }
-  }
-  @keyframes softFadeIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-  }
-
-  .topbar { animation: fadeDownIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .hero-title { opacity: 0; animation: fadeUpIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards; }
-  .hero-lede { opacity: 0; animation: fadeUpIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards; }
-  .hero-stats { opacity: 0; animation: fadeUpIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.46s forwards; }
-  .hero-carousel-wrap { opacity: 0; animation: softFadeIn 0.95s ease-out 0.62s forwards; }
-  .hero-carousel-meta { opacity: 0; animation: fadeUpIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.82s forwards; }
-  .featured-section { opacity: 0; animation: fadeUpIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.94s forwards; }
-  .controls { animation: softFadeIn 0.8s ease-out 0.6s both; }
-  .results-count-wrap { opacity: 0; animation: fadeUpIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards; }
-
-  /* ========== Wave-on-hover text ========== */
-  .wave-text { cursor: default; }
-  .wave-text .char {
-    display: inline-block;
-    will-change: transform;
-    transform-origin: 50% 100%;
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .wave-text:hover .char {
-    animation: charWave 1s cubic-bezier(0.45, 0, 0.55, 1) both;
-    animation-delay: calc(var(--i, 0) * 45ms);
-  }
-  @keyframes charWave {
-    0%, 100% { transform: translate3d(0, 0, 0); }
-    50%      { transform: translate3d(0, -18px, 0); }
-  }
-
-  .card-name.wave-text:hover .char {
-    animation-name: charWaveSmall;
-    animation-duration: 0.75s;
-    animation-delay: calc(var(--i, 0) * 32ms);
-  }
-  @keyframes charWaveSmall {
-    0%, 100% { transform: translate3d(0, 0, 0); }
-    50%      { transform: translate3d(0, -9px, 0); }
-  }
-
-  /* ========== Brand entrance + hover ========== */
-  @keyframes brandMarkIn {
-    0%   { opacity: 0; transform: scale(0.45) rotate(-180deg); }
-    100% { opacity: 1; transform: scale(1) rotate(0); }
-  }
-  .brand-mark {
-    animation: brandMarkIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
-    transition: transform 0.75s cubic-bezier(0.34, 1.2, 0.64, 1),
-                box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .brand:hover .brand-mark {
-    transform: rotate(360deg) scale(1.06);
-    box-shadow: 0 0 0 1px #fff, 0 0 22px -6px rgba(0, 0, 0, 0.25);
-  }
-
-  .brand-name .char {
-    display: inline-block;
-    will-change: transform;
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .brand:hover .brand-name .char {
-    animation: charWaveBrand 0.65s cubic-bezier(0.45, 0, 0.55, 1) both;
-    animation-delay: calc(var(--i, 0) * 22ms);
-  }
-  @keyframes charWaveBrand {
-    0%, 100% { transform: translate3d(0, 0, 0); }
-    50%      { transform: translate3d(0, -3px, 0); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .topbar, .hero-title, .hero-lede, .hero-stats,
-    .hero-carousel-wrap, .hero-carousel-meta,
-    .featured-section,
-    .controls, .results-count-wrap, .brand-mark {
-      animation: none !important;
-      opacity: 1 !important;
-      transform: none !important;
-    }
-    .wave-text:hover .char,
-    .card-name.wave-text:hover .char,
-    .brand:hover .brand-name .char { animation: none !important; }
-    .brand:hover .brand-mark { transform: none !important; }
-    .hero-card { transition: none !important; }
-  }
-</style>
+<link rel="stylesheet" href="./assets/site.css" />
 </head>
 <body>
 
@@ -2260,21 +35,14 @@
   <div class="topbar-inner">
     <a class="brand" href="#" id="brandLink">
       <img class="brand-mark" src="./assets/logo.png" alt="AI ROASTING 로고" />
-      <span class="brand-name">AI ROASTING<span class="divider">/</span><span class="secondary">SLIDE LIBRARY</span></span>
+      <span class="brand-name">AI ROASTING<span class="divider">/</span><span class="secondary">SLIDE · CHART LIBRARY</span></span>
     </a>
     <div class="topbar-meta">
-      <span><span id="visibleCount">35</span> / 35</span>
-      <a href="https://github.com/airoasting/slide_library" target="_blank" rel="noopener">GitHub ↗</a>
+      <span><span id="visibleCount">50</span> / 50</span>
       <a href="#" id="guideLink">사용 가이드 ↗</a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크모드 전환" title="다크모드 전환">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-        </svg>
-      </button>
+      <a class="gh-link" href="https://github.com/airoasting/slide_library" target="_blank" rel="noopener" aria-label="GitHub 저장소 열기" title="GitHub 저장소">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
     </div>
   </div>
 </header>
@@ -2302,10 +70,6 @@
     <a href="https://github.com/airoasting/slide_library" target="_blank" rel="noopener" class="mobile-drawer-link">
       GitHub <span class="arrow">↗</span>
     </a>
-    <button type="button" class="mobile-drawer-link" id="mobileThemeToggle">
-      <span id="mobileThemeLabel">다크 모드</span>
-      <span class="arrow" id="mobileThemeState">켜기</span>
-    </button>
   </div>
   <div class="mobile-drawer-section">
     <label class="mobile-drawer-search">
@@ -2351,23 +115,32 @@
       <span class="ribbon r4"></span>
       <span class="ribbon r5"></span>
     </div>
-    <h1 class="hero-title">AI ROASTING<br/><span class="accent">SLIDE LIBRARY</span></h1>
+    <h1 class="hero-title">AI ROASTING<br/><span class="accent">SLIDE · CHART LIBRARY</span></h1>
     <p class="hero-lede">
-      컨설팅 펌부터 레트로 카세트, 다크 매거진까지 슬라이드 디자인 <em>35종</em>을 한 카탈로그에 담았습니다.
+      컨설팅 보고와 이사회 의안부터 PMO 현황, 타운홀, 매거진까지 슬라이드 템플릿 <em>50종</em>과 차트 <em>50종</em>을 한 카탈로그에 담았습니다.
     </p>
     <div class="hero-stats">
       <div class="hero-stat">
-        <div class="num">35</div>
-        <div class="label">템플릿</div>
+        <div class="num">50</div>
+        <div class="label">슬라이드 템플릿</div>
       </div>
       <div class="hero-stat">
         <div class="num"><span id="totalSlides">0</span></div>
         <div class="label">슬라이드 장수</div>
       </div>
+      <div class="hero-stat-sep" aria-hidden="true"></div>
+      <div class="hero-stat">
+        <div class="num">50</div>
+        <div class="label">차트</div>
+      </div>
       <div class="hero-stat">
         <div class="num">6</div>
-        <div class="label">카테고리</div>
+        <div class="label">차트 카테고리</div>
       </div>
+    </div>
+    <div class="hero-mode" role="tablist" aria-label="보여 줄 라이브러리">
+      <button class="hero-mode-btn is-on" type="button" role="tab" aria-selected="true" data-mode="slide">슬라이드</button>
+      <button class="hero-mode-btn" type="button" role="tab" aria-selected="false" data-mode="chart">차트</button>
     </div>
     <div class="hero-carousel-wrap">
       <button class="hero-nav-btn" id="heroPrev" type="button" aria-label="이전 템플릿">
@@ -2381,14 +154,10 @@
     <div class="hero-carousel-meta">
       <div class="hero-progress" id="heroProgress" aria-hidden="true"><div class="hero-progress-bar"></div></div>
       <div class="hero-counter-line">
-        <span class="num" id="heroCounterNum">01 / 35</span>
+        <span class="num" id="heroCounterNum">01 / 05</span>
         <span class="dotsep">·</span>
         <span class="name" id="heroCounterName">MCKINSEY NAVY</span>
       </div>
-    </div>
-    <div class="hero-corner">
-      <span class="seal">VOL 35</span>
-      <span class="stamp">CATALOGUE</span>
     </div>
     <div class="hero-corner-right">
       <span class="spec-box"><span class="box on"></span>COLOR</span>
@@ -2402,7 +171,7 @@
 <section class="featured-section" id="featuredSection">
   <div class="featured-block">
     <div class="featured-eyebrow">추천</div>
-    <h2 class="featured-title">먼저 보여드릴 <em>다섯 가지</em></h2>
+    <h2 class="featured-title">추천 템플릿 <em>5종</em></h2>
     <div class="featured-grid" id="featuredGrid"></div>
   </div>
 </section>
@@ -2433,11 +202,14 @@
     </div>
   </div>
 </section>
-<div class="results-count-wrap">
+<div class="results-count-wrap" id="catalog">
   <div class="catalog-header">
     <div class="catalog-header-inner">
-      <h2 class="catalog-header-title">슬라이드 <em>카탈로그</em></h2>
-      <span class="catalog-header-mono">Total <strong id="visibleCount2">35</strong> Templates</span>
+      <nav class="catalog-tabs" aria-label="라이브러리 고르기">
+        <a class="catalog-tab" href="./#catalog" aria-current="page">슬라이드 <em>라이브러리</em></a>
+        <a class="catalog-tab" href="./charts/#catalog">차트 <em>라이브러리</em></a>
+      </nav>
+      <span class="catalog-header-mono">Total <strong id="visibleCount2">50</strong> Templates</span>
     </div>
   </div>
 </div>
@@ -2485,7 +257,7 @@
       <div class="guide-eyebrow">사용 가이드 · USER GUIDE</div>
       <h2 class="guide-title">처음 <em>오셨나요?</em></h2>
       <p class="guide-lede">
-        35개 HTML 슬라이드 템플릿을 둘러보고, 마음에 드는 디자인을 골라 내 발표 자료에 바로 활용할 수 있습니다. 4단계만 따라 하면 됩니다.
+        50개 HTML 슬라이드 템플릿을 둘러보고, 마음에 드는 디자인을 골라 내 발표 자료에 바로 활용할 수 있습니다. 4단계만 따라 하면 됩니다.
       </p>
     </div>
     <div class="guide-body">
@@ -2559,8 +331,9 @@
   </div>
   <div class="footer-inner">
     <div class="footer-brand-block">
-      <span class="footer-brand"><em>SLIDE LIBRARY</em></span>
-      <p class="footer-desc">AI와 함께 쓰는 슬라이드 라이브러리입니다. AI 시대의 비즈니스 리더에게 필요한 인사이트를 한곳에 모았습니다.</p>
+      <span class="footer-brand"><em>SLIDE · CHART LIBRARY</em></span>
+      <p class="footer-desc">경영 보고에 바로 쓰는 슬라이드 템플릿 50종과 차트 50종입니다.</p>
+      <p class="footer-desc footer-credit">슬라이드 라이브러리는 <a href="https://github.com/zarazhangrui/beautiful-html-templates" target="_blank" rel="noopener">beautiful-html-templates</a>(zarazhangrui)에서 영감을 받았습니다. 차트는 오픈소스 <a href="https://github.com/Junhan2/ztd-charts" target="_blank" rel="noopener">ztd-charts</a>(Junhan2, MIT 라이선스)를 활용했습니다. 회사명과 숫자는 모두 가상입니다.</p>
     </div>
   </div>
   <div class="footer-bottom">
@@ -2583,227 +356,307 @@
   // -------- DATA (한국어) --------
   // name = 한국어 메인 / nameEn = 영문 슬러그 표기
   const TEMPLATES = [
-    // ========== 1. 컨설팅 펌 ==========
-    {slug:"mckinsey-navy", name:"맥킨지 네이비", nameEn:"McKinsey Navy",
-      tagline:"딥 네이비 캔버스, 풍부한 여백, 액션 타이틀 구조의 시그니처 무드입니다.",
+    // 경영 보고에서 많이 쓰는 순서다. 전략 컨설팅 보고서가 맨 앞이다.
+    {slug:"consulting-deck", name:"전략 컨설팅 보고서", nameEn:"Strategy Consulting Report",
+      tagline:"딥 네이비 바탕, 충분한 여백, 액션 타이틀로 결론을 먼저 제시하는 전략 컨설팅 덱입니다.",
       scheme:"mixed", formality:"high", density:"high", slides:10,
       mood:["전략적","권위 있는","구조적","데이터 중심","컨설팅"],
       occasion:["전략 보고서","경영진 발표","M&A 자문","컨설팅 산출물","이사회 발표"],
       shots:[1,2,3], hasPrompt:true},
-    {slug:"bain-red", name:"베인 레드", nameEn:"Bain Red",
-      tagline:"화이트 캔버스에 시그니처 레드를 입혔습니다. 깔끔한 그리드와 결과 중심의 톤입니다.",
+    {slug:"quarter-trace", name:"분기 실적 보고", nameEn:"Quarterly Results Report",
+      tagline:"순백 바탕에 인디고 강조색과 90도 쿼터 아크로 분기 실적과 목표 달성도를 보고합니다.",
+      scheme:"light", formality:"high", density:"medium", slides:10,
+      mood:["정밀한","차분한","데이터 중심","현대적","절제된"],
+      occasion:["분기 사업 리뷰(QBR)","경영진 실적 보고","월간 경영 회의","사업부 성과 점검","이사회 사전 보고"],
+      shots:[1, 2, 6], hasPrompt:true},
+    {slug:"horizon-board", name:"이사회 의결 문서", nameEn:"Board Resolution Paper",
+      tagline:"상아색 지면에 먹색 세리프 결론을 배치하고, 주홍 인장으로 의결 요청을 표시하는 이사회 문서입니다.",
+      scheme:"mixed", formality:"high", density:"high", slides:10,
+      mood:["격식 있는","절제된","권위 있는","문서적","단단한"],
+      occasion:["이사회 보고","중장기 전략 보고","자본 배분 계획","지주사 포트폴리오 재편","의결 요청 안건"],
+      shots:[1, 5, 8], hasPrompt:true},
+    {slug:"board-preread", name:"이사회 사전 자료", nameEn:"Board Pre-read",
+      tagline:"도표 번호와 주석을 갖추고 결정 요청으로 마무리하는 이사회 사전 배포 자료입니다.",
       scheme:"light", formality:"high", density:"high", slides:10,
-      mood:["결과 지향","명료한","구조적","실행 중심","컨설팅"],
-      occasion:["프로젝트 결과 보고","실행 로드맵","성장 전략","PE 듀딜리전스","경영진 워크숍"],
-      shots:[1,2,3]},
-    {slug:"bcg-green", name:"비씨지 그린", nameEn:"BCG Green",
-      tagline:"시그니처 다크 그린과 절제된 그리드입니다. 사고의 깊이를 강조하는 프로페셔널 스타일입니다.",
-      scheme:"light", formality:"high", density:"medium-high", slides:10,
-      mood:["지적인","사려 깊은","구조적","조용한 권위","컨설팅"],
-      occasion:["전략 권고안","성장 점유율 분석","디지털 전환 로드맵","시니어 경영진 인사이트","포트폴리오 전략"],
-      shots:[1,2,3]},
-    {slug:"kearney-purple", name:"커니 퍼플", nameEn:"Kearney Purple",
-      tagline:"화이트 캔버스에 시그니처 퍼플 레일과 가는 숫자를 얹었습니다. 운영·조달 혁신 보고에 맞는 실행형 톤입니다.",
+      mood:["정밀한","절제된","문서형","신뢰감 있는","밀도 높은"],
+      occasion:["이사회 사전 배포 자료","투자 심의 안건","경영위원회 보고서","감사위원회 검토 자료","중기 사업계획 승인"],
+      shots:[1, 4, 8], hasPrompt:true},
+    {slug:"commercial-review", name:"분기 영업 리뷰", nameEn:"Quarterly Sales Review",
+      tagline:"모든 장 상단의 시세 띠에 핵심 지표 7개를 고정하고 분기 수주, 커버리지, ARR, 차기 전망을 수치로 보고하는 영업 리뷰 덱입니다.",
+      scheme:"mixed", formality:"high", density:"medium", slides:10,
+      mood:["자신감 있는","숫자 중심","단호한","따뜻한 종이감","긴장감 있는"],
+      occasion:["분기 영업 실적 리뷰","CEO 파이프라인 점검","GTM 전략 회의","영업 포캐스트 콜","연간 영업 계획 중간 점검"],
+      shots:[1, 3, 7], hasPrompt:true},
+    {slug:"pmo-status", name:"프로젝트 현황 보고", nameEn:"Project Status Report",
+      tagline:"워크스트림별 상태, 일정, 예산, 이슈를 신호 체계로 정리하고 운영위원회 결정 요청으로 마무리하는 운영 보고서입니다.",
       scheme:"light", formality:"high", density:"high", slides:10,
-      mood:["실행 중심","정밀한","구조적","운영 지향","컨설팅"],
-      occasion:["운영 혁신 보고","조달·공급망 전략","비용 절감 프로그램","최고 경영진 의사결정","PMO 진행 보고"],
-      shots:[1,4,9], hasPrompt:true},
-
-    // ========== 2. 정중·기관형 (IR / 이사회 / 학술 / 화이트페이퍼) ==========
-    {slug:"navy-gold", name:"네이비 골드", nameEn:"Navy Gold",
-      tagline:"짙은 남색 배경에 골드 포인트입니다. 이사회, IR, 정책 보고에 어울립니다.",
+      mood:["운영형","정돈된","밀도 높은","신호가 분명한","실무적인"],
+      occasion:["전환 프로그램 운영위원회 보고","PMO 주간·월간 현황 보고","ERP 구축 프로젝트 점검","CEO 프로그램 리뷰","통합 과제 진척 보고"],
+      shots:[1, 3, 6], hasPrompt:true},
+    {slug:"strategy-atlas", name:"사업 포트폴리오 지도", nameEn:"Portfolio Strategy Map",
+      tagline:"사업 구역도 한 장을 확대와 이동으로 탐색하며 포트폴리오, 성장 영역, 로드맵을 제시하는 전략 지도입니다.",
+      scheme:"light", formality:"high", density:"medium", slides:11,
+      mood:["전략적","탐색적","공간적","차분한","설명적"],
+      occasion:["중장기 전략 설명","임원 전략 워크숍","사내 전략 교육","사업 포트폴리오 재편","실행 로드맵 공유"],
+      shots:[3, 5, 9], hasPrompt:true},
+    {slug:"bulletin-navy", name:"개조식 추진 보고서", nameEn:"Bullet-point Action Plan",
+      tagline:"네이비 헤더와 보고 단계 표시 위에 □ ○ - ※ 개조식으로 구성한 결재용 추진계획 보고서입니다.",
+      scheme:"light", formality:"high", density:"high", slides:10,
+      mood:["단정한","공식적","체계적","실무적","신뢰감 있는"],
+      occasion:["전사 추진계획 보고","대표이사 업무보고","연간 사업계획","경영회의 안건","공공 보고서"],
+      shots:[1, 6, 8], hasPrompt:true},
+    {slug:"risk-mono", name:"리스크 위원회 보고", nameEn:"Risk Committee Report",
+      tagline:"먹색과 회색에 신호색 하나로 한도 대비 잔여 여력을 측정하는 리스크위원회 보고서입니다.",
+      scheme:"mixed", formality:"high", density:"high", slides:10,
+      mood:["엄정한","절제된","경고형","구조적","모노크롬"],
+      occasion:["리스크관리위원회 보고","감사위원회 보고","내부통제 점검 결과","스트레스 테스트 결과","이사회 리스크 안건"],
+      shots:[1, 3, 4], hasPrompt:true},
+    {slug:"navy-gold", name:"격식형 전략 검토", nameEn:"Formal Strategy Review",
+      tagline:"남색 바탕에 금색 강조를 더한 격식형 디자인입니다. 이사회, IR, 정책 보고에 적합합니다.",
       scheme:"mixed", formality:"high", density:"high", slides:18,
       mood:["기관적인","신뢰감","사려 깊은","무게감 있는"],
       occasion:["IR 덱","컨설팅 산출물","이사회 발표","법무·정책 브리프"],
       shots:[1,8,18]},
-    {slug:"navy-library", name:"딥 네이비 서재", nameEn:"Deep Navy Library",
-      tagline:"어두운 남색에 따뜻한 노란 글씨입니다. 논문, 리서치 보고서에 어울립니다.",
-      scheme:"dark", formality:"high", density:"low", slides:9,
-      mood:["학자적인","문학적인","사려 깊은","조용한","지적인"],
-      occasion:["리서치 결과물","화이트 페이퍼·롱폼 리포트","대학·학술 덱","어드바이저리 산출물"],
-      shots:[1,4,8]},
-    {slug:"bw-typo", name:"흑백 타이포", nameEn:"Black & White Typo",
-      tagline:"아이보리 종이에 검정 글자만 썼습니다. 색 없이 글자로만 말하는 덱입니다.",
-      scheme:"light", formality:"high", density:"high", slides:18,
-      mood:["절제된","문학적인","아카이브풍","장부 같은"],
-      occasion:["사용자 리서치 합의문","화이트 페이퍼","롱폼 리포트","학술 덱"],
-      shots:[1,4,12]},
-    {slug:"calm-classic", name:"차분한 클래식", nameEn:"Calm Classic",
-      tagline:"따뜻한 중립 색상에 클래식 글꼴입니다. 정제되고 여유로운 톤입니다.",
-      scheme:"light", formality:"high", density:"low", slides:10,
-      mood:["조용한","사려 깊은","우아한","웜 미니멀"],
-      occasion:["투자 논제","화이트 페이퍼","어드바이저리 산출물","리서치 리포트"],
-      shots:[1,4,8]},
-    {slug:"soft-classic", name:"소프트 클래식", nameEn:"Soft Classic",
-      tagline:"따뜻한 종이에 파스텔 포인트입니다. 우아하고 조용한 느낌입니다.",
-      scheme:"light", formality:"high", density:"low", slides:12,
-      mood:["문학적인","우아한","조용한","웜 클래식"],
-      occasion:["에디토리얼 피처","롱폼 브랜드 스토리","갤러리·미술관","웨딩·라이프스타일 미디어"],
-      shots:[4,6,10]},
-    {slug:"grid-blue", name:"모눈종이 블루", nameEn:"Grid Paper Blue",
-      tagline:"모눈종이 위 짙은 파랑 글꼴입니다. 리서치, 디자인 리포트에 어울립니다.",
+    {slug:"roadshow-yellow", name:"IR 로드쇼", nameEn:"IR Roadshow",
+      tagline:"신호 황색 바탕에 흑색 패널과 숫자 드럼으로 투자 지표를 순차 제시하는 IR 로드쇼 덱입니다.",
+      scheme:"mixed", formality:"medium", density:"medium", slides:12,
+      mood:["자신감 있는","선명한","숫자 중심","기계적","속도감 있는"],
+      occasion:["시리즈 A~C 투자 유치","IR 로드쇼","투자심의위원회 발표","데모데이","주주 업데이트"],
+      shots:[1, 3, 6], hasPrompt:true},
+    {slug:"scenario-lab", name:"시나리오 분석", nameEn:"Scenario Analysis",
+      tagline:"모눈 실험지 위에서 가격, 인력, 투자 변수를 조정해 이익과 회수 시점을 재산출하는 시나리오 분석 덱입니다.",
+      scheme:"mixed", formality:"high", density:"medium", slides:10,
+      mood:["실험적","정밀한","분석적","참여형","계측적"],
+      occasion:["사업계획 시나리오 워크숍","경영전략회의","가격 정책 검토","투자 시점 의사결정","인력 계획 검토"],
+      shots:[1, 5, 8], hasPrompt:true},
+    {slug:"figure-report", name:"산업 분석 리포트", nameEn:"Industry Analysis Report",
+      tagline:"색은 데이터에만 사용하고 모든 도표에 FIG 번호, 단위, 출처를 명기하는 산업 리포트입니다.",
+      scheme:"light", formality:"high", density:"high", slides:10,
+      mood:["분석적","정밀한","데이터 중심","리서치","절제된"],
+      occasion:["산업 동향 리포트","시장 전망 보고","임원 리서치 브리핑","투자 검토 자료","연구소 정기 간행물"],
+      shots:[1, 4, 8], hasPrompt:true},
+    {slug:"amber-scope", name:"시장 분석 리포트", nameEn:"Market Analysis Report",
+      tagline:"인디고 블랙 바탕에 앰버 단색과 계측선으로 핵심 구간을 부각하는 시장 리포트입니다.",
+      scheme:"dark", formality:"high", density:"medium", slides:12,
+      mood:["정밀한","차분한","데이터 중심","계측기 같은","야간 관측"],
+      occasion:["연간 시장 리포트","산업 동향 보고","경영진 데이터 브리핑","수요 전망 보고","전략연구소 정기 판독"],
+      shots:[1, 5, 8], hasPrompt:true},
+    {slug:"impact-blocks", name:"ESG 임팩트 리포트", nameEn:"ESG Impact Report",
+      tagline:"흰 바탕 위 단색 블록 하나하나가 데이터 단위가 되는 연차 임팩트 리포트입니다.",
+      scheme:"mixed", formality:"high", density:"high", slides:10,
+      mood:["명료한","단단한","데이터 중심","인포그래픽","신뢰감 있는"],
+      occasion:["ESG 연차 보고","사회공헌 성과 보고","이사회 지속가능경영 보고","재단 연차 보고서","이해관계자 설명회"],
+      shots:[1, 4, 8], hasPrompt:true},
+    {slug:"signal-dark", name:"AI 전환 기술 보고", nameEn:"AI Transformation Tech Report",
+      tagline:"차콜 바탕에 시안 결론과 신호 파형으로 기술 지표를 경영 언어로 전환하는 보고서입니다.",
+      scheme:"dark", formality:"high", density:"medium", slides:10,
+      mood:["기술적","정밀한","차분한","데이터 중심","현대적"],
+      occasion:["AI 도입 성과 보고","CTO 경영위원회 보고","IT 인프라 투자 요청","디지털 전환 점검","기술 운영 지표 리뷰"],
+      shots:[1, 4, 8], hasPrompt:true},
+    {slug:"infra-ledger", name:"펀드 운용 보고서", nameEn:"Fund Performance Report",
+      tagline:"미색 제도 용지에 잉크 선과 표제란으로 펀드 실적을 도면처럼 정리하는 투자자 보고서입니다.",
+      scheme:"light", formality:"high", density:"high", slides:10,
+      mood:["정밀한","기술 도면","절제된","신뢰감 있는","데이터 중심"],
+      occasion:["LP 연례 총회","인프라·실물자산 펀드 운용 보고","투자자 반기 보고","자산별 운영 실적 보고","투자위원회 보고"],
+      shots:[1, 4, 8], hasPrompt:true},
+    {slug:"overlay-brief", name:"주민 설명회 자료", nameEn:"Public Briefing",
+      tagline:"현행 도면 위에 계획 레이어를 한 장씩 겹쳐 변경 지점을 제시하는 공개 브리핑입니다.",
+      scheme:"light", formality:"high", density:"medium", slides:10,
+      mood:["투명한","차분한","공적인","설명적인","정돈된"],
+      occasion:["주민 설명회","지자체·의회 보고","가맹점주 설명회","이해관계자 브리핑","정책 변경 안내"],
+      shots:[1, 4, 8], hasPrompt:true},
+    {slug:"iso-platform", name:"시스템 구축 제안서", nameEn:"System Proposal",
+      tagline:"쿨그레이 바탕 위 30도 등각 블록으로 시스템 구조와 전환 효과를 설명하는 B2B 제안서입니다.",
+      scheme:"light", formality:"high", density:"medium", slides:10,
+      mood:["정밀한","기술적","차분한","구조적","신뢰감 있는"],
+      occasion:["B2B 플랫폼 제안","시스템 아키텍처 설명","IT 전환 계획 보고","CIO·COO 대상 발표","SaaS 고객 제안"],
+      shots:[1, 5, 7], hasPrompt:true},
+    {slug:"isotype-review", name:"인포그래픽 인력 리포트", nameEn:"Infographic Workforce Report",
+      tagline:"신문지 회색 지면에 인물 기호로 인원을 집계하는 싱크탱크형 그래픽 리포트입니다.",
+      scheme:"mixed", formality:"high", density:"medium", slides:10,
+      mood:["차분한","분석적","저널리즘","신뢰감 있는","인간 중심"],
+      occasion:["정책 브리핑","ESG·사회 영향 보고","인력 계획 보고","경영회의 안건 보고","연구소 정기 리포트"],
+      shots:[1, 4, 8], hasPrompt:true},
+    {slug:"sand-diagram", name:"조직 진단 보고서", nameEn:"Organization Diagnosis",
+      tagline:"샌드 바탕에 갈색 선 도식과 테라코타 교차점으로 조직의 병목을 진단하는 덱입니다.",
+      scheme:"mixed", formality:"high", density:"medium", slides:12,
+      mood:["차분한","정밀한","따뜻한","진단적","절제된"],
+      occasion:["조직 진단 보고","변화 관리 제안","조직 개편안 보고","HR 전략 보고","경영위원회 사전 보고"],
+      shots:[1, 5, 8], hasPrompt:true},
+    {slug:"marker-brief", name:"경영진 데이터 브리핑", nameEn:"Executive Data Briefing",
+      tagline:"순백 지면에 핵심 수치 하나만 형광으로 강조하는 경영진 데이터 브리핑입니다.",
+      scheme:"light", formality:"high", density:"medium", slides:10,
+      mood:["명료한","분석적","절제된","데이터 중심","보고서형"],
+      occasion:["경영진 데이터 브리핑","원인 분석 보고","리서치 결과 공유","경영위원회 결정 요청","월간 지표 리뷰"],
+      shots:[1, 4, 5], hasPrompt:true},
+    {slug:"grid-blue", name:"모눈 트렌드 리포트", nameEn:"Grid Trend Report",
+      tagline:"모눈종이 바탕에 짙은 청색 서체를 쓴 디자인입니다. 리서치, 디자인 리포트에 적합합니다.",
       scheme:"light", formality:"high", density:"medium", slides:8,
       mood:["에디토리얼","디자인 리서치","학구적","모더니스트","테크 인쇄물"],
       occasion:["디자인 트렌드 / 리서치 리포트","스튜디오 연간·시즌 회보","에이전시 역량 덱"],
       shots:[1,3,5]},
-
-    // ========== 3. 에디토리얼·매거진·포스터 ==========
-    {slug:"dark-magazine", name:"다크 매거진", nameEn:"Dark Magazine",
-      tagline:"어두운 캔버스에 오렌지 단 한 점입니다. 매거진 표지처럼 떨어지는 덱입니다.",
+    {slug:"calm-classic", name:"연간 사업 검토", nameEn:"Annual Business Review",
+      tagline:"따뜻한 중립색과 클래식 서체로 정제되고 차분한 인상을 주는 디자인입니다.",
+      scheme:"light", formality:"high", density:"low", slides:10,
+      mood:["조용한","사려 깊은","우아한","웜 미니멀"],
+      occasion:["투자 논제","화이트 페이퍼","어드바이저리 산출물","리서치 리포트"],
+      shots:[1,4,8]},
+    {slug:"navy-library", name:"리서치 에세이", nameEn:"Research Essay",
+      tagline:"짙은 남색 바탕에 따뜻한 황색 글씨를 쓴 디자인입니다. 논문, 리서치 보고서에 적합합니다.",
+      scheme:"dark", formality:"high", density:"low", slides:9,
+      mood:["학자적인","문학적인","사려 깊은","조용한","지적인"],
+      occasion:["리서치 결과물","화이트 페이퍼·롱폼 리포트","대학·학술 덱","어드바이저리 산출물"],
+      shots:[1,4,8]},
+    {slug:"bw-typo", name:"흑백 리서치 리포트", nameEn:"Monochrome Research Report",
+      tagline:"아이보리 지면에 흑색 활자만 사용해 색 없이 타이포그래피로 전달하는 덱입니다.",
+      scheme:"light", formality:"high", density:"high", slides:18,
+      mood:["절제된","문학적인","아카이브풍","장부 같은"],
+      occasion:["사용자 리서치 합의문","화이트 페이퍼","롱폼 리포트","학술 덱"],
+      shots:[1,4,12]},
+    {slug:"townhall-letter", name:"전 직원 타운홀", nameEn:"All-hands Town Hall",
+      tagline:"대표가 전 직원에게 보내는 서신처럼 성과, 변화, 감사, 난제, 당부를 큰 글자로 전하는 타운홀 덱입니다.",
+      scheme:"light", formality:"medium", density:"low", slides:10,
+      mood:["따뜻한","솔직한","사람 중심","차분한","큰 글자"],
+      occasion:["CEO 전 직원 타운홀","반기 결산 올핸즈","성과급과 보상 설명회","조직 개편 공지 미팅","본부장 사내 설명회"],
+      shots:[1, 6, 9], hasPrompt:true},
+    {slug:"keynote-mono", name:"CEO 키노트", nameEn:"CEO Keynote",
+      tagline:"흑백 무대를 교차하며 한 장에 한 메시지를 민트 강조색으로 비추는 CEO 키노트입니다.",
+      scheme:"mixed", formality:"high", density:"low", slides:10,
+      mood:["절제된","무대형","선언적","여백 중심","자신감 있는"],
+      occasion:["CEO 타운홀","전사 발표","연말 성과 공유","전략 전환 선포","신년 키노트"],
+      shots:[1, 4, 8], hasPrompt:true},
+    {slug:"chapter-pitch", name:"투자 유치 피치", nameEn:"Investor Pitch",
+      tagline:"흰 바탕에 네 가지 챕터 색과 색인 탭으로 초기 투자 피치를 장별로 구분하는 덱입니다.",
+      scheme:"light", formality:"medium", density:"medium", slides:10,
+      mood:["밝은","명료한","숫자 중심","경쾌한","초기 단계"],
+      occasion:["시드에서 시리즈 A 투자 유치","데모데이","엔젤과 액셀러레이터 미팅","정부 지원사업 발표","신사업 사내 피치"],
+      shots:[1, 4, 8], hasPrompt:true},
+    {slug:"newsroom-brief", name:"사내 뉴스레터", nameEn:"Company Newsletter",
+      tagline:"신문 용지에 제호와 단 괘선, 세리프 헤드라인으로 월간 소식을 1면처럼 편집한 사내 브리핑입니다.",
+      scheme:"light", formality:"medium", density:"high", slides:10,
+      mood:["신문 지면","단정한","밀도 있는","신뢰감 있는","사내 소통"],
+      occasion:["대표이사 월간 레터","전 직원 월간 브리핑","타운홀 미팅","분기 실적 사내 공유","사내 뉴스레터"],
+      shots:[1, 4, 8], hasPrompt:true},
+    {slug:"sketch-workshop", name:"워크숍 결과 보고", nameEn:"Workshop Readout",
+      tagline:"크림 지면과 점 격자 위에 펜 선과 해칭으로 워크숍의 근거와 결정을 기록하는 플레이북입니다.",
+      scheme:"mixed", formality:"medium", density:"medium", slides:10,
+      mood:["손으로 그린","따뜻한","기록적인","참여적","정돈된"],
+      occasion:["임원 오프사이트 결과 공유","리더십 워크숍 플레이북","전략 워크숍 사전 자료","퍼실리테이션 결과 보고","조직 진단 워크숍"],
+      shots:[1, 4, 7], hasPrompt:true},
+    {slug:"soft-classic", name:"고객 리서치 보고", nameEn:"Customer Research Report",
+      tagline:"따뜻한 지면에 파스텔 강조색을 더한 디자인입니다. 우아하고 정적인 인상입니다.",
+      scheme:"light", formality:"high", density:"low", slides:12,
+      mood:["문학적인","우아한","조용한","웜 클래식"],
+      occasion:["에디토리얼 피처","롱폼 브랜드 스토리","갤러리·미술관","웨딩·라이프스타일 미디어"],
+      shots:[4,6,10]},
+    {slug:"vista-cinema", name:"10년 비전 발표", nameEn:"10-year Vision Keynote",
+      tagline:"흑색 레터박스 무대에 웜 골드 단색으로 10년 비전을 장면 단위로 상영하는 키노트입니다.",
+      scheme:"dark", formality:"high", density:"medium", slides:10,
+      mood:["시네마틱","장엄한","절제된","서사적","확신 있는"],
+      occasion:["창업자 비전 발표","중장기 전략 선포","전략 파트너 설명회","임직원 타운홀","투자 유치 키노트"],
+      shots:[1, 4, 8], hasPrompt:true},
+    {slug:"forest-green", name:"브랜드 전략 제안", nameEn:"Brand Strategy Proposal",
+      tagline:"짙은 녹색 바탕에 크림색 글자를 쓴 디자인입니다. 자연, 웰니스 브랜드에 적합합니다.",
+      scheme:"mixed", formality:"medium-high", density:"medium", slides:12,
+      mood:["유기적인","사려 깊은","따뜻한","문학적인","자연적인"],
+      occasion:["지속가능성 브랜드","웰니스 브랜드","아웃도어 / 자연 제품","와이너리·레스토랑"],
+      shots:[1,4,8]},
+    {slug:"olive-modern", name:"제품 출시 리뷰", nameEn:"Product Launch Review",
+      tagline:"올리브색 바탕에 크림과 주황 강조색을 쓴 디자인입니다. 건축, 인테리어, 공예 브랜드에 적합합니다.",
+      scheme:"mixed", formality:"medium", density:"medium", slides:9,
+      mood:["웜 모던","사려 깊은","촉각적인","미드센추리"],
+      occasion:["디자인 스튜디오 크레덴셜","건축·인테리어 브랜드","세라믹·공예 브랜드"],
+      shots:[1,4,8]},
+    {slug:"dark-magazine", name:"매거진형 연간 리뷰", nameEn:"Magazine Annual Review",
+      tagline:"어두운 바탕에 오렌지 강조색 하나로 매거진 표지 같은 인상을 주는 덱입니다.",
       scheme:"dark", formality:"medium-high", density:"medium", slides:16,
       mood:["에디토리얼","드라마틱","강렬한","매거진"],
       occasion:["브랜드 매니페스토","창업자 비전 덱","매거진 / 문화 피치","디자인 토크"],
       shots:[1,4,13]},
-    {slug:"bold-poster", name:"대형 포스터", nameEn:"Bold Poster",
-      tagline:"큰 글씨에 빨간 포인트 하나를 더했습니다. 포스터처럼 강렬한 발표에 어울립니다.",
+    {slug:"black-yellow", name:"브랜드 리뉴얼 제안", nameEn:"Rebrand Proposal",
+      tagline:"흑색 바탕에 황색 글자를 쓴 고대비 디자인입니다. 디자인 스튜디오의 강렬한 인상입니다.",
+      scheme:"dark", formality:"medium", density:"medium", slides:12,
+      mood:["일렉트릭","대담한","그래픽","디자인 주도","고대비"],
+      occasion:["디자인 스튜디오 크레덴셜","에이전시 피치","브랜드 쇼케이스","패션·스니커 브랜드"],
+      shots:[1,4,8]},
+    {slug:"color-block", name:"컬러 블록 제안서", nameEn:"Color Block Proposal",
+      tagline:"파스텔 색면에 굵은 흑색 윤곽선을 둘러 산뜻하고 대담한 인상을 주는 디자인입니다.",
+      scheme:"light", formality:"medium-low", density:"high", slides:10,
+      mood:["대담한","유쾌한","그래픽","산뜻한"],
+      occasion:["크리에이티브 에이전시 피치","인디 SaaS 런칭","디자이너 포트폴리오","브랜드 리디자인"],
+      shots:[1,4,8]},
+    {slug:"bold-poster", name:"포스터형 피치", nameEn:"Poster Pitch",
+      tagline:"대형 활자에 적색 강조 하나를 더한 디자인입니다. 포스터형 고강도 발표에 적합합니다.",
       scheme:"light", formality:"medium", density:"low", slides:10,
       mood:["대담한","에디토리얼","강렬한","당당한"],
       occasion:["브랜드 매니페스토","크리에이티브 피치","매거진 / 에디토리얼","창업자 비전 덱"],
       shots:[1,4,8]},
     {slug:"campaign-poster", name:"캠페인 포스터", nameEn:"Campaign Poster",
-      tagline:"크림 위에 파랑, 주황, 빨강을 얹었습니다. 캠페인, 커뮤니티 발표에 어울립니다.",
+      tagline:"크림 바탕에 청색, 주황, 적색을 배치한 디자인입니다. 캠페인, 커뮤니티 발표에 적합합니다.",
       scheme:"light", formality:"medium-low", density:"medium-high", slides:10,
       mood:["액티비스트","강렬한","그래픽","솔직한"],
       occasion:["문화 비평","매니페스토","커뮤니티 / 시민 덱","캠페인 피치"],
       shots:[1,4,8]},
-    {slug:"tri-color-magazine", name:"3색 매거진", nameEn:"Tri-Color Magazine",
-      tagline:"분홍, 크림, 와인색 세 가지 톤입니다. 패션, 매거진 느낌입니다.",
+    {slug:"tri-color-magazine", name:"패션 매거진", nameEn:"Fashion Magazine",
+      tagline:"분홍, 크림, 와인색 3색 배합의 패션 매거진형 디자인입니다.",
       scheme:"mixed", formality:"medium-high", density:"medium", slides:8,
       mood:["에디토리얼","따뜻한","의도적인","무드 있는"],
       occasion:["에디토리얼 / 매거진 피치","패션 브랜드 덱","라이프스타일 미디어","아트 디렉션 리뷰"],
       shots:[1,3,4]},
-    {slug:"retro-magazine", name:"레트로 잡지", nameEn:"Retro Magazine",
-      tagline:"베이지 종이에 초록 포인트입니다. 인디 잡지, 수공예 느낌입니다.",
-      scheme:"light", formality:"medium-low", density:"medium", slides:10,
-      mood:["수공예적인","로파이","언더그라운드","웜 레트로"],
-      occasion:["인디 진 / 출판물","음악·예술 브랜드","크리에이터 포트폴리오","스몰배치 / 공예 런칭"],
-      shots:[1,4,8]},
-    {slug:"earth-archive", name:"흙빛 아카이브", nameEn:"Earth Archive",
-      tagline:"흙빛 6색 팔레트에 스텐실 글씨입니다. 박물관, 공예 브랜드에 어울립니다.",
-      scheme:"light", formality:"medium-high", density:"medium", slides:11,
-      mood:["아카이브풍","흙 같은","촉각적인","사려 깊은","그래픽"],
-      occasion:["박물관·문화 기관","예술·건축 브랜드","롱폼 리서치","헤리티지·공예 브랜드"],
-      shots:[1,3,8]},
-    {slug:"sunshine-yellow", name:"선샤인 옐로", nameEn:"Sunshine Yellow",
-      tagline:"따뜻한 종이 위 노란 햇살 톤입니다. 전시, 문화 행사에 어울립니다.",
-      scheme:"light", formality:"high", density:"medium", slides:8,
-      mood:["에디토리얼","분위기 있는","따뜻한","문화 기관","포스터적"],
-      occasion:["전시 / 비엔날레","예술 기관 프로그램","디자인·타이포 콘퍼런스","문학·큐레이션 출판물"],
-      shots:[1,5,8]},
-    {slug:"pin-note", name:"핀 노트", nameEn:"Pin Note",
-      tagline:"노란 종이에 핀 그림과 손글씨를 얹었습니다. 정성 들인 수공예 느낌입니다.",
+    {slug:"pin-note", name:"메모 보드 발표", nameEn:"Pinned Note Deck",
+      tagline:"황색 메모지에 핀 도안과 손글씨를 더한 수공예풍 디자인입니다.",
       scheme:"light", formality:"medium", density:"medium", slides:11,
       mood:["수공예적인","핸드메이드","따뜻한","사색적인","문학적인"],
       occasion:["개성 있는 리서치 결과","정성 리포트","창업자 회고","크리에이터 에세이 덱"],
       shots:[1,3,11]},
-
-    // ========== 4. 브랜드·라이프스타일·호스피탈리티 ==========
-    {slug:"night-pink", name:"나이트 핑크", nameEn:"Night Pink",
-      tagline:"검정 배경에 핫핑크 포인트입니다. 세련되고 럭셔리한 느낌입니다.",
-      scheme:"dark", formality:"medium-high", density:"low", slides:9,
-      mood:["밤의","무드 있는","의도적인","럭스","표현적인"],
-      occasion:["패션 브랜드 덱","크리에이터 퍼스널 브랜드","나이트라이프·주류·데이팅 제품","럭셔리 런칭"],
-      shots:[1,4,8]},
-    {slug:"forest-green", name:"숲속 그린", nameEn:"Forest Green",
-      tagline:"짙은 초록 배경에 크림색 글자입니다. 자연, 웰니스 브랜드에 어울립니다.",
-      scheme:"mixed", formality:"medium-high", density:"medium", slides:12,
-      mood:["유기적인","사려 깊은","따뜻한","문학적인","자연적인"],
-      occasion:["지속가능성 브랜드","웰니스 브랜드","아웃도어 / 자연 제품","와이너리·레스토랑"],
-      shots:[1,4,8]},
-    {slug:"coral", name:"다크 코랄", nameEn:"Dark Coral",
-      tagline:"어두운 배경에 산호색과 크림을 더했습니다. 패션, 라이프스타일에 어울립니다.",
-      scheme:"mixed", formality:"medium", density:"medium", slides:10,
-      mood:["대담한","따뜻한","모던","당당한"],
-      occasion:["패션·뷰티 피치","피트니스 브랜드","F&B 브랜드 덱","라이프스타일 런칭"],
-      shots:[1,4,8]},
-    {slug:"olive-modern", name:"올리브 모던", nameEn:"Olive Modern",
-      tagline:"올리브색 배경에 크림과 주황 포인트입니다. 건축, 인테리어, 공예 브랜드에 어울립니다.",
-      scheme:"mixed", formality:"medium", density:"medium", slides:9,
-      mood:["웜 모던","사려 깊은","촉각적인","미드센추리"],
-      occasion:["디자인 스튜디오 크레덴셜","건축·인테리어 브랜드","세라믹·공예 브랜드"],
-      shots:[1,4,8]},
-    {slug:"warm-cream", name:"따뜻한 크림", nameEn:"Warm Cream",
-      tagline:"크림색 배경에 벽돌색 포인트입니다. 모임, 레스토랑, 이벤트에 어울립니다.",
-      scheme:"light", formality:"medium", density:"medium", slides:8,
-      mood:["따뜻한","친밀한","모던","다정한","스몰배치","사교적인","호스피탈리티"],
-      occasion:["서퍼 클럽·디너 시리즈","이벤트·커뮤니티 모임","스몰 호스피탈리티·레스토랑 브랜드"],
-      shots:[1,3,7]},
-    {slug:"peach-tone", name:"복숭아 톤", nameEn:"Peach Tone",
-      tagline:"복숭아색 배경에 다정한 느낌입니다. 소규모 브랜드, 크리에이터에 어울립니다.",
-      scheme:"light", formality:"low", density:"medium", slides:10,
-      mood:["따뜻한","친근한","인디","다정한"],
-      occasion:["크리에이터 포트폴리오","인디 제품 런칭","라이프스타일 브랜드","스몰 비즈니스 피치"],
-      shots:[1,6,8]},
-    {slug:"pastel-card", name:"파스텔 카드", nameEn:"Pastel Card",
-      tagline:"둥근 카드 모양에 파스텔 팝 색상입니다. 밝고 귀여운 느낌입니다.",
-      scheme:"light", formality:"medium-low", density:"medium", slides:10,
-      mood:["유쾌한","모던","따뜻한","산뜻한","즐거운"],
-      occasion:["라이프스타일 브랜드","크리에이터 포트폴리오","DTC 제품 런칭","뷰티·웰니스 피치"],
-      shots:[1,4,8]},
-
-    // ========== 5. 크리에이티브 스튜디오·에이전시·스타트업 ==========
-    {slug:"black-yellow", name:"블랙 옐로", nameEn:"Black Yellow",
-      tagline:"검정 배경에 노란 글자입니다. 강렬하고 대비가 높은 디자인 스튜디오 느낌입니다.",
-      scheme:"dark", formality:"medium", density:"medium", slides:12,
-      mood:["일렉트릭","대담한","그래픽","디자인 주도","고대비"],
-      occasion:["디자인 스튜디오 크레덴셜","에이전시 피치","브랜드 쇼케이스","패션·스니커 브랜드"],
-      shots:[1,4,8]},
-    {slug:"neon-yellow", name:"형광 옐로", nameEn:"Neon Yellow",
-      tagline:"흰 종이에 형광 노랑 포인트 하나를 더했습니다. 강렬하고 모던한 느낌입니다.",
-      scheme:"light", formality:"medium", density:"high", slides:13,
-      mood:["당당한","강렬한","에디토리얼","모던"],
-      occasion:["제품 런칭","디자인 리뷰","창업자 피치","브랜드 덱"],
-      shots:[1,3,8]},
-    {slug:"soft-neumorph", name:"소프트 뉴모피즘", nameEn:"Soft Neumorph",
-      tagline:"부드러운 블루-그레이 캔버스에 양각·음각 그림자로 깊이를 표현한 촉각형 디자인입니다.",
-      scheme:"light", formality:"medium-high", density:"medium", slides:10,
-      mood:["부드러운","촉각적인","현대적인","정제된","디지털"],
-      occasion:["프로덕트 디자인 리뷰","디자인 시스템 발표","테크 제품 런칭","UX 리서치 공유","스타트업 피치"],
-      shots:[1,3,7]},
-    {slug:"color-block", name:"컬러 블록", nameEn:"Color Block",
-      tagline:"파스텔 컬러 블록에 굵은 검정 테두리입니다. 산뜻하고 대담한 느낌입니다.",
-      scheme:"light", formality:"medium-low", density:"high", slides:10,
-      mood:["대담한","유쾌한","그래픽","산뜻한"],
-      occasion:["크리에이티브 에이전시 피치","인디 SaaS 런칭","디자이너 포트폴리오","브랜드 리디자인"],
-      shots:[1,4,8]},
-    {slug:"colorful-creative", name:"알록달록 크리에이티브", nameEn:"Colorful Creative",
-      tagline:"크림 배경에 초록·분홍·주황·노랑을 두루 썼습니다. 밝고 활기찬 느낌입니다.",
-      scheme:"light", formality:"medium", density:"medium-high", slides:8,
-      mood:["크리에이티브","당당한","유쾌한","디자인 주도"],
-      occasion:["크리에이티브 에이전시 피치","디자인 스튜디오 덱","광고 회사 크레덴셜","브랜드 크리에이티브 리뷰"],
-      shots:[1,4,6]},
-    {slug:"rough-grid", name:"거친 그리드", nameEn:"Rough Grid",
-      tagline:"두꺼운 테두리와 그림자가 특징입니다. 분홍, 초록, 잉크색으로 에너지가 넘칩니다.",
-      scheme:"light", formality:"medium-low", density:"high", slides:10,
-      mood:["거친","강렬한","에너제틱","당당한"],
-      occasion:["스타트업 피치","액셀러레이터 데모데이","창업자 피치","인디 제품 런칭"],
-      shots:[1,4,8]},
-    {slug:"postit-board", name:"포스트잇 보드", nameEn:"Post-it Board",
-      tagline:"파스텔 포스트잇과 손글씨가 특징입니다. 브레인스토밍, 워크숍에 어울립니다.",
+    {slug:"postit-board", name:"아이디어 워크숍 보드", nameEn:"Idea Workshop Board",
+      tagline:"파스텔 포스트잇과 손글씨가 특징인 디자인입니다. 브레인스토밍, 워크숍에 적합합니다.",
       scheme:"light", formality:"low", density:"high", slides:10,
       mood:["유쾌한","크리에이티브","따뜻한","의도된 흐트러짐","워크숍"],
       occasion:["브레인스토밍 / 워크숍","에이전시 크레덴셜","디자인 씽킹 세션","아이데이션 피치"],
       shots:[1,4,8]},
-
-    // ========== 6. 레트로·플레이풀·노스탤지어 ==========
-    {slug:"neon-pixel", name:"네온 픽셀", nameEn:"Neon Pixel",
-      tagline:"어두운 우주 배경에 네온 픽셀 아트입니다. 게임 느낌의 발표에 어울립니다.",
+    {slug:"rough-grid", name:"데모데이 피치", nameEn:"Demo Day Pitch",
+      tagline:"두꺼운 윤곽선과 그림자에 분홍, 녹색, 잉크색을 써서 역동적인 인상을 주는 디자인입니다.",
+      scheme:"light", formality:"medium-low", density:"high", slides:10,
+      mood:["거친","강렬한","에너제틱","당당한"],
+      occasion:["스타트업 피치","액셀러레이터 데모데이","창업자 피치","인디 제품 런칭"],
+      shots:[1,4,8]},
+    {slug:"colorful-creative", name:"크리에이티브 리브랜딩", nameEn:"Creative Rebrand",
+      tagline:"크림 바탕에 녹색, 분홍, 주황, 황색을 고루 배치한 밝고 경쾌한 디자인입니다.",
+      scheme:"light", formality:"medium", density:"medium-high", slides:8,
+      mood:["크리에이티브","당당한","유쾌한","디자인 주도"],
+      occasion:["크리에이티브 에이전시 피치","디자인 스튜디오 덱","광고 회사 크레덴셜","브랜드 크리에이티브 리뷰"],
+      shots:[1,4,6]},
+    {slug:"soft-neumorph", name:"UX 디자인 리뷰", nameEn:"UX Design Review",
+      tagline:"청회색 바탕에 양각과 음각 그림자로 입체감을 표현한 촉각형 디자인입니다.",
+      scheme:"light", formality:"medium-high", density:"medium", slides:10,
+      mood:["부드러운","촉각적인","현대적인","정제된","디지털"],
+      occasion:["프로덕트 디자인 리뷰","디자인 시스템 발표","테크 제품 런칭","UX 리서치 공유","스타트업 피치"],
+      shots:[1,3,7]},
+    {slug:"neon-yellow", name:"스타트업 실적 발표", nameEn:"Startup Results Deck",
+      tagline:"흰 지면에 형광 황색 강조 하나를 더한 강렬하고 현대적인 디자인입니다.",
+      scheme:"light", formality:"medium", density:"high", slides:13,
+      mood:["당당한","강렬한","에디토리얼","모던"],
+      occasion:["제품 런칭","디자인 리뷰","창업자 피치","브랜드 덱"],
+      shots:[1,3,8]},
+    {slug:"neon-pixel", name:"픽셀 게임 발표", nameEn:"Pixel Game Deck",
+      tagline:"어두운 우주 배경에 네온 픽셀 아트를 쓴 디자인입니다. 게임형 발표에 적합합니다.",
       scheme:"dark", formality:"low", density:"medium", slides:10,
       mood:["레트로 테크","유쾌한","사이버펑크","에너제틱"],
       occasion:["게이밍 피치","해커톤 데모","Web3 / 크립토 덱","인디 제품 런칭"],
       shots:[1,5,6]},
-    {slug:"windows-95", name:"윈도우 95", nameEn:"Windows 95",
-      tagline:"90년대 윈도우 그대로입니다. 회색 창과 픽셀 글꼴까지 완벽한 복고입니다.",
-      scheme:"light", formality:"low", density:"medium", slides:10,
-      mood:["노스탤지어","레트로","긱","유쾌한"],
-      occasion:["레트로 게이밍 피치","Y2K 브랜드","90년대 무드 크리에이터 포트폴리오","테크 역사 토크"],
-      shots:[1,4,8]},
-    {slug:"retro-cassette", name:"레트로 카세트", nameEn:"Retro Cassette",
-      tagline:"옛날 카세트 포장 느낌입니다. 크림 종이에 무지개 리본을 둘렀습니다.",
+    {slug:"retro-cassette", name:"레트로 제품 카탈로그", nameEn:"Retro Product Catalog",
+      tagline:"크림 지면에 무지개 리본을 두른 복고풍 카세트 포장 디자인입니다.",
       scheme:"light", formality:"low", density:"medium", slides:8,
       mood:["레트로","유쾌한","카와이 테크","따뜻한","촉각적인"],
       occasion:["제품 런칭·카탈로그","인디 하드웨어·아날로그 스튜디오 브랜드","음악 레이블 릴리스 스케줄"],
       shots:[1,3,4]},
+    {slug:"windows-95", name:"레트로 윈도우 리뷰", nameEn:"Retro Windows Review",
+      tagline:"회색 창과 픽셀 서체까지 1990년대 윈도우 화면을 재현한 복고풍 디자인입니다.",
+      scheme:"light", formality:"low", density:"medium", slides:10,
+      mood:["노스탤지어","레트로","긱","유쾌한"],
+      occasion:["레트로 게이밍 피치","Y2K 브랜드","90년대 무드 크리에이터 포트폴리오","테크 역사 토크"],
+      shots:[1,4,8]}
   ];
 
   // Normalize formality buckets
@@ -2834,19 +687,20 @@
   const visibleCountEl2 = document.getElementById('visibleCount2');
 
   totalSlidesEl.textContent = TEMPLATES.reduce((s, t) => s + (t.slides || 0), 0);
+  fetch('./index.json').then(r => r.json()).then(j => { const n = (j.templates || j).reduce((s, t) => s + (t.slide_count || 0), 0); if (n) totalSlidesEl.textContent = n; }).catch(() => {});
 
   // -------- FEATURED SECTION (5 templates) --------
   (function renderFeatured() {
     const featuredGrid = document.getElementById('featuredGrid');
     if (!featuredGrid) return;
-    const FEATURED_SLUGS = ['mckinsey-navy', 'tri-color-magazine', 'sunshine-yellow', 'warm-cream', 'soft-neumorph'];
+    const FEATURED_SLUGS = ['consulting-deck', 'horizon-board', 'quarter-trace', 'keynote-mono', 'vista-cinema'];
     const featured = FEATURED_SLUGS
       .map(s => ({ template: TEMPLATES.find(t => t.slug === s), idx: TEMPLATES.findIndex(t => t.slug === s) }))
       .filter(x => x.template);
     featuredGrid.innerHTML = featured.map(({ template: t, idx }, i) => {
       const ext = t.ext || 'png';
       const shot = (t.shots && t.shots[0]) || 1;
-      const code = `SC-${String(i + 1).padStart(2, '0')}`;
+      const code = `SC-${String(idx + 1).padStart(2, '0')}`;
       return `<div class="featured-item" data-idx="${idx}" role="button" tabindex="0" aria-label="${t.name} 자세히 보기">
         <div class="featured-item-frame">
           <img loading="lazy" src="./assets/screenshots/${t.slug}-${shot}.${ext}" alt="${t.name}" />
@@ -2882,33 +736,75 @@
     const nextBtn = document.getElementById('heroNext');
     if (!root || !counterNum || !counterName) return null;
 
-    const total = TEMPLATES.length;
-    const totalStr = String(total).padStart(2, '0');
+    // 슬라이드와 차트 두 모드를 같은 캐러셀로 보여 준다. 차트 모드는 처음 누를 때 차트 번들을 불러온다.
+    let mode = 'slide';
+    let items = TEMPLATES;
+    let total = items.length;
+    let totalStr = String(total).padStart(2, '0');
+    const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+    let cards = [];
+    const build = () => {
+      if (mode === 'slide') {
+        root.innerHTML = TEMPLATES.map((t, i) => {
+          const ext = t.ext || 'png';
+          const shots = (t.shots && t.shots.length) ? t.shots : [1];
+          const shot = shots[Math.floor(Math.random() * shots.length)];
+          return `<div class="hero-card" data-idx="${i}" role="button" tabindex="-1" aria-label="${t.name} 템플릿 자세히 보기">
+            <img loading="${i < 6 ? 'eager' : 'lazy'}" src="./assets/screenshots/${t.slug}-${shot}.${ext}" alt="${t.name}" />
+            <div class="hero-card-badge" aria-hidden="true">${arrow}</div>
+            <div class="hero-card-overlay"><button class="hero-card-open" type="button" data-idx="${i}" tabindex="-1">이 템플릿 보기 ${arrow}</button></div>
+          </div>`;
+        }).join('');
+      } else {
+        root.innerHTML = items.map((c, i) => `<div class="hero-card hero-card-chart" data-idx="${i}" role="button" tabindex="-1" aria-label="${c.name} 차트 보기">
+            <div class="hero-chart-box"></div>
+            <div class="hero-card-badge" aria-hidden="true">${arrow}</div>
+          </div>`).join('');
+      }
+      cards = root.querySelectorAll('.hero-card');
+    };
 
-    root.innerHTML = TEMPLATES.map((t, i) => {
-      const ext = t.ext || 'png';
-      const shots = (t.shots && t.shots.length) ? t.shots : [1];
-      const shot = shots[Math.floor(Math.random() * shots.length)];
-      return `<div class="hero-card" data-idx="${i}" role="button" tabindex="-1" aria-label="${t.name} 템플릿 자세히 보기">
-        <img loading="${i < 6 ? 'eager' : 'lazy'}" src="./assets/screenshots/${t.slug}-${shot}.${ext}" alt="${t.name}" />
-        <div class="hero-card-badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </div>
-        <div class="hero-card-overlay">
-          <button class="hero-card-open" type="button" data-idx="${i}" tabindex="-1">
-            이 템플릿 보기
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </button>
-        </div>
-      </div>`;
-    }).join('');
-    const cards = root.querySelectorAll('.hero-card');
+    // 차트 아래 결론 문장은 한 줄로 둔다. 자리가 모자라면 글자를 줄이고(최소 12px), 그래도 넘치면 어절 단위로만 줄을 바꾼다.
+    function fitTake(box) {
+      box.querySelectorAll('.ztd-card > footer > span').forEach(function (s) {
+        if (!/font-weight:\s*800/.test(s.getAttribute('style') || '')) return;
+        var w = s.parentElement.clientWidth; if (!w) return;
+        s.style.fontSize = ''; s.style.whiteSpace = 'nowrap'; s.style.wordBreak = 'keep-all'; s.style.maxWidth = '100%';
+        var r = document.createRange(); r.selectNodeContents(s);
+        var need = r.getBoundingClientRect().width / (box.getBoundingClientRect().width / box.offsetWidth || 1);
+        if (need > w) {
+          var fs = parseFloat(getComputedStyle(s).fontSize);
+          var nf = Math.max(12, Math.floor(fs * w / need * 10) / 10 - 0.2);
+          s.style.fontSize = nf + 'px';
+          if (nf === 12 && r.getBoundingClientRect().width / (box.getBoundingClientRect().width / box.offsetWidth || 1) > w) s.style.whiteSpace = 'normal';
+        }
+      });
+    }
+    function watchTake(box) { if (box.__take) return; box.__take = 1; if (window.MutationObserver) new MutationObserver(function () { fitTake(box); }).observe(box, { childList: true, subtree: true }); }
+    const drawn = new Set();
+    const drawChart = (i) => {
+      if (mode !== 'chart' || drawn.has(i) || !window.ZtdCharts) return;
+      const box = cards[i] && cards[i].querySelector('.hero-chart-box');
+      if (!box) return;
+      drawn.add(i);
+      watchTake(box);
+      const spec = JSON.parse(JSON.stringify(items[i].spec));
+      spec.options = Object.assign({}, spec.options, { animate: false });
+      try { window.ZtdCharts.render(box, spec, { theme: 'light', locale: 'ko-KR', height: 280 }); } catch (err) { console.error(items[i].id, err); }
+    };
+    build();
+    const fitCharts = () => {
+      root.querySelectorAll('.hero-card-chart').forEach(card => {
+        const box = card.querySelector('.hero-chart-box');
+        if (box && card.clientWidth) box.style.transform = `scale(${card.clientWidth / 800})`;
+      });
+    };
+    window.addEventListener('resize', () => { if (mode === 'chart') fitCharts(); });
 
     const FEATURED_SLUGS = [
-      'mckinsey-navy', 'dark-magazine', 'navy-gold', 'navy-library',
-      'tri-color-magazine', 'campaign-poster', 'bold-poster',
-      'forest-green', 'night-pink', 'neon-pixel', 'rough-grid',
-      'colorful-creative', 'retro-magazine'
+      'consulting-deck', 'horizon-board', 'quarter-trace', 'board-preread',
+      'keynote-mono', 'vista-cinema', 'signal-dark', 'isotype-review',
+      'tri-color-magazine', 'dark-magazine', 'chapter-pitch', 'campaign-poster', 'bold-poster'
     ];
     const featuredIndices = FEATURED_SLUGS
       .map(s => TEMPLATES.findIndex(t => t.slug === s))
@@ -2926,7 +822,7 @@
     };
 
     const apply = (opts) => {
-      const t = TEMPLATES[activeIdx];
+      const t = items[activeIdx];
       const prevIdx = (activeIdx - 1 + total) % total;
       const nextIdx = (activeIdx + 1) % total;
       cards.forEach((card, i) => {
@@ -2934,7 +830,7 @@
         if (i === activeIdx) {
           card.classList.add('is-active');
           card.setAttribute('tabindex', '0');
-          card.setAttribute('aria-label', `${TEMPLATES[i].name} 템플릿 자세히 보기`);
+          card.setAttribute('aria-label', mode === 'slide' ? `${items[i].name} 템플릿 자세히 보기` : `${items[i].name} 차트 보기`);
         } else {
           if (i === prevIdx) card.classList.add('is-prev');
           else if (i === nextIdx) card.classList.add('is-next');
@@ -2944,7 +840,8 @@
       });
       counterNum.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${totalStr}`;
       const nameKo = t.name || '';
-      const nameEn = (t.nameEn || '').toUpperCase();
+      const nameEn = (mode === 'slide' ? (t.nameEn || '') : (t.type || '')).toUpperCase();
+      if (mode === 'chart') { [activeIdx, prevIdx, nextIdx].forEach(drawChart); fitCharts(); }
       counterName.innerHTML = nameEn
         ? `${nameKo}<span class="dotsep">·</span><span class="name-en">${nameEn}</span>`
         : nameKo;
@@ -2999,6 +896,7 @@
       const card = e.target.closest('.hero-card.is-active');
       if (!card) return;
       const idx = parseInt(card.dataset.idx, 10);
+      if (mode === 'chart') { location.href = './charts/#' + items[idx].id; return; }
       if (!isNaN(idx) && typeof openModal === 'function') openModal(TEMPLATES[idx], idx);
     });
     // keyboard activation on focused active card
@@ -3008,6 +906,7 @@
       if (!card) return;
       e.preventDefault();
       const idx = parseInt(card.dataset.idx, 10);
+      if (mode === 'chart') { location.href = './charts/#' + items[idx].id; return; }
       if (!isNaN(idx) && typeof openModal === 'function') openModal(TEMPLATES[idx], idx);
     });
 
@@ -3037,6 +936,31 @@
       if (dx < 0) { go(1); restartAutoplay(); }
       else { go(-1); restartAutoplay(); }
     }, { passive: true });
+
+    // ----- 슬라이드와 차트 모드 전환 -----
+    const loadScript = (src) => new Promise((res, rej) => { const el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = rej; document.head.appendChild(el); });
+    let chartsReady = null;
+    const modeBtns = document.querySelectorAll('.hero-mode-btn');
+    const setMode = async (m) => {
+      if (m === mode) return;
+      if (m === 'chart') {
+        chartsReady = chartsReady || Promise.all([loadScript('./vendor/ztd-charts-html.js'), loadScript('./charts/charts.js')]);
+        try { await chartsReady; } catch (err) { console.error(err); return; }
+      }
+      mode = m;
+      items = m === 'slide' ? TEMPLATES : (window.CHART_LIBRARY || []);
+      total = items.length;
+      totalStr = String(total).padStart(2, '0');
+      drawn.clear();
+      modeBtns.forEach(b => { const on = b.dataset.mode === m; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', String(on)); });
+      build();
+      activeIdx = 0;
+      apply();
+      restartProgress();
+      restartAutoplay();
+    };
+    // 차트를 누르면 첫 화면과 아래 카탈로그가 모두 차트 라이브러리인 차트 페이지로 간다.
+    modeBtns.forEach(b => b.addEventListener('click', () => { if (b.dataset.mode === 'chart') location.href = './charts/'; else setMode('slide'); }));
 
     startAutoplay();
     return { go, getIndex: () => activeIdx };
@@ -3391,6 +1315,7 @@
     e.preventDefault();
     openGuide();
   });
+  if (location.hash === '#guide') openGuide();
 
   // -------- MOBILE DRAWER --------
   const hamburgerToggle = document.getElementById('hamburgerToggle');
@@ -3430,32 +1355,7 @@
     if (e.key === 'Escape' && mobileDrawer.classList.contains('is-open')) closeDrawer();
   });
 
-  // -------- THEME TOGGLE --------
-  const themeToggle = document.getElementById('themeToggle');
-  const mobileThemeToggle = document.getElementById('mobileThemeToggle');
-  const mobileThemeLabel = document.getElementById('mobileThemeLabel');
-  const mobileThemeState = document.getElementById('mobileThemeState');
-  function syncMobileThemeLabel() {
-    if (!mobileThemeLabel || !mobileThemeState) return;
-    const current = document.documentElement.getAttribute('data-theme') || 'light';
-    if (current === 'dark') {
-      mobileThemeLabel.textContent = '라이트 모드';
-      mobileThemeState.textContent = '켜기';
-    } else {
-      mobileThemeLabel.textContent = '다크 모드';
-      mobileThemeState.textContent = '켜기';
-    }
-  }
-  function toggleTheme() {
-    const current = document.documentElement.getAttribute('data-theme') || 'light';
-    const next = current === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-    syncMobileThemeLabel();
-  }
-  themeToggle.addEventListener('click', toggleTheme);
-  if (mobileThemeToggle) mobileThemeToggle.addEventListener('click', toggleTheme);
-  syncMobileThemeLabel();
+  // 다크 모드 전환은 내렸다(상단 오른쪽은 GitHub 링크).
 
   // -------- BRAND TO TOP --------
   const brandLink = document.getElementById('brandLink');

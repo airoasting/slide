@@ -1,7 +1,7 @@
 {
   "slug": "postit-board",
-  "name": "Scatterbrain",
-  "tagline": "Post-it inspired: pastel sticky notes, Caveat handwriting, Shrikhand and Zilla Slab type stack.",
+  "name": "아이디어 워크숍 보드",
+  "tagline": "파스텔 포스트잇과 손글씨가 특징인 디자인입니다. 브레인스토밍, 워크숍에 적합합니다.",
   "mood": [
     "playful",
     "creative",
@@ -36,14 +36,15 @@
     "description": "off-white paper with a full pastel sticky-note palette (yellow, blue, pink, green, orange, purple) and ink-brown text; soft drop shadows everywhere"
   },
   "typography": {
-    "display": "Shrikhand",
-    "script": "Caveat",
-    "body": "Zilla Slab",
-    "style": "groovy display + handwritten script + warm slab body; reads like a designer's whiteboard"
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "light",
-  "best_for": "Anything that should feel like a designer's whiteboard: brainstorms, workshops, creative-agency credentials, design-thinking sessions, ideation pitches, art-direction reviews. Equally fun for any deck \u2014 including tech, research, or business \u2014 that wants to read as in-progress thinking rather than polished conclusions.",
-  "avoid_for": "Contexts that demand precision and institutional weight \u2014 the post-it sticky-note aesthetic intentionally reads as warm and unfinished.",
+  "best_for": "Anything that should feel like a designer's whiteboard: brainstorms, workshops, creative-agency credentials, design-thinking sessions, ideation pitches, art-direction reviews. Equally fun for any deck, including tech, research, or business, that wants to read as in-progress thinking rather than polished conclusions.",
+  "avoid_for": "Contexts that demand precision and institutional weight, the post-it sticky-note aesthetic intentionally reads as warm and unfinished.",
   "slide_count": 10,
-  "navigation": "inline keyboard handler (arrows, space, PgUp/PgDn, Home/End) plus touch swipe and mouse-wheel"
+  "navigation": "inline keyboard handler (arrows, space, PgUp/PgDn, Home/End) plus touch swipe and mouse-wheel",
+  "aliases": [
+    "Scatterbrain"
+  ]
 }

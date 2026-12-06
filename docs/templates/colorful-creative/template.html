@@ -2,11 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
-<title>알록달록 크리에이티브 - AI ROASTING</title>
+<title>크리에이티브 리브랜딩 - AI ROASTING</title>
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
 <script src="deck-stage.js"></script>
 <style>
@@ -22,9 +19,15 @@
     --ink:#0F0F0F;
     --ink-2:#2A2A2A;
     --rule:#0F0F0F;
+    /* 콘텐츠 장 헤더 블록과 콘텐츠 영역 (1920x1080 기준) */
+    --hd-top:120px;
+    --hd-h:230px;
+    --hd-gap:18px;
+    --hd-sub-gap:58px;
+    --bd-bottom:110px;
   }
   html, body { margin:0; padding:0; background:#000; }
-  body { font-family:"Pretendard Variable", "Pretendard", "Space Grotesk", system-ui, sans-serif; color:var(--ink); word-break:keep-all; }
+  body { font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color:var(--ink); word-break:keep-all; }
 
   deck-stage > section{
     width:1920px; height:1080px;
@@ -36,25 +39,40 @@
   }
 
   /* shared */
-  .display { font-family:"Archivo Black", "Pretendard Variable", "Pretendard", sans-serif; letter-spacing:-.01em; line-height:.92; text-transform:uppercase; }
-  .mono { font-family:"JetBrains Mono", monospace; }
-  .body { font-family:"Pretendard Variable", "Pretendard", "Space Grotesk", sans-serif; }
+  .display { font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; letter-spacing:-.01em; line-height:.92; text-transform:uppercase; font-weight: 800; }
+  .mono { font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .body { font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
 
   .slide-meta{
     position:absolute; left:64px; right:64px; bottom:40px;
     display:flex; justify-content:space-between; align-items:center;
-    font-family:"JetBrains Mono", monospace; font-size:24px; letter-spacing:.06em; text-transform:uppercase;
-    color:var(--ink);
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--ink); font-weight: 600; font-variant-numeric: tabular-nums;
   }
-  .slide-meta .dot{ width:10px; height:10px; background:var(--ink); border-radius:50%; display:inline-block; margin:0 14px; transform:translateY(-2px); }
 
   .topbar{
     position:absolute; left:64px; right:64px; top:48px;
     display:flex; justify-content:space-between; align-items:center;
-    font-family:"JetBrains Mono", monospace; font-size:24px; letter-spacing:.08em; text-transform:uppercase;
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.08em; text-transform:uppercase; font-weight: 600; font-variant-numeric: tabular-nums;
   }
   .topbar .pill{
     border:2px solid var(--ink); padding:6px 14px; border-radius:999px;
+  }
+
+  /* content slides: fixed header block + body area */
+  .hd{
+    position:absolute; left:96px; right:96px; top:var(--hd-top); height:var(--hd-h);
+    display:flex; flex-direction:column; justify-content:flex-start; gap:var(--hd-gap);
+    padding-bottom:var(--hd-sub-gap); box-sizing:border-box;
+  }
+  .hd .hd-title{ margin:0; font-size:72px; line-height:1.02; color:var(--ink); }
+  .hd .hd-sub{
+    margin:auto 0 0; font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size:29px; font-weight:700; line-height:1.3; letter-spacing:-0.015em; color:var(--ink);
+  }
+  .bd{
+    position:absolute; left:96px; right:96px;
+    top:calc(var(--hd-top) + var(--hd-h)); bottom:var(--bd-bottom);
   }
 
   /* --- SLIDE 1: TITLE / POSTER --- */
@@ -85,28 +103,28 @@
     background:var(--pink-dark); border:4px solid var(--ink); border-top:0;
   }
   .s1 .poster .switch .label-on{
-    position:absolute; top:78px; right:60px; font-family:"Archivo Black", "Pretendard Variable", "Pretendard"; font-size:32px; color:var(--ink);
+    position:absolute; top:78px; right:60px; font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:32px; color:var(--ink); font-weight: 800;
   }
   .s1 .poster .switch .label-off{
     position:absolute; bottom:48px; left:0; right:0; text-align:center;
-    font-family:"Archivo Black", "Pretendard Variable", "Pretendard"; font-size:32px; color:var(--ink);
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:32px; color:var(--ink); font-weight: 800;
   }
   .s1 .tagline{
     position:absolute; left:96px; top:160px;
-    font-family:"JetBrains Mono", monospace; font-size:24px; letter-spacing:.16em; text-transform:uppercase;
-    color:var(--ink);
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--ink); font-weight: 600; font-variant-numeric: tabular-nums;
   }
   .s1 .tagline span{ display:inline-block; width:60px; height:3px; background:var(--ink); vertical-align:middle; margin-right:18px; transform:translateY(-3px);}
   .s1 .footnote{
     position:absolute; left:96px; bottom:140px;
-    font-family:"Pretendard Variable", "Pretendard", "Space Grotesk", sans-serif; font-size:24px; color:var(--ink-2); max-width:640px; line-height:1.4;
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; color:var(--ink-2); max-width:640px; line-height:1.4;
   }
 
   /* --- SLIDE 2: SECTION INTRO / TWO COL --- */
   .s2 .kicker{
     position:absolute; left:96px; top:200px;
-    font-family:"JetBrains Mono", monospace; font-size:24px; letter-spacing:.14em; text-transform:uppercase;
-    background:var(--ink); color:var(--cream); padding:8px 16px; display:inline-block; white-space:nowrap;
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.14em; text-transform:uppercase;
+    background:var(--ink); color:var(--cream); padding:8px 16px; display:inline-block; white-space:nowrap; font-weight: 600; font-variant-numeric: tabular-nums;
   }
   .s2 .h{
     position:absolute; left:96px; top:300px; right:1000px;
@@ -122,7 +140,7 @@
     position:absolute; left:96px; bottom:160px;
     width:560px; height:120px; background:var(--pink); border:4px solid var(--ink);
     display:flex; align-items:center; justify-content:center;
-    font-family:"Archivo Black", "Pretendard Variable", "Pretendard"; font-size:46px;
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:46px; font-weight: 800;
   }
   .s2 .marker:after{
     content:""; position:absolute; right:-24px; bottom:-24px; width:100%; height:100%;
@@ -139,22 +157,18 @@
   }
 
   /* --- SLIDE 3: STAT GRID 2x2 --- */
-  .s3 .h{
-    position:absolute; left:96px; top:130px; right:96px;
-    font-size:72px; line-height:.95; color:var(--ink);
-  }
   .s3 .grid{
-    position:absolute; left:96px; right:96px; top:380px;
+    position:absolute; inset:0;
     display:grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
-    gap:28px; bottom:110px;
+    gap:28px;
   }
   .s3 .cell{
     border:4px solid var(--ink); padding:28px 32px; position:relative; overflow:hidden;
     display:flex; flex-direction:column; justify-content:space-between;
   }
-  .s3 .cell .num-wrap{ padding-top:32px; }
-  .s3 .cell .num{ font-family:"Archivo Black", "Pretendard Variable", "Pretendard"; font-size:96px; line-height:.9; }
-  .s3 .cell .lbl{ font-family:"JetBrains Mono", monospace; font-size:24px; letter-spacing:.12em; text-transform:uppercase; }
+  .s3 .cell .num-wrap{ padding-top:8px; }
+  .s3 .cell .num{ font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:96px; line-height:.9; font-weight: 800; }
+  .s3 .cell .lbl{ font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.12em; text-transform:uppercase; font-weight: 600; font-variant-numeric: tabular-nums; }
   .s3 .cell .desc{ font-size:24px; line-height:1.3; max-width:520px; color:var(--ink-2); margin-top:6px;}
   .s3 .c1{ background:var(--green); color:var(--cream); }
   .s3 .c1 .desc{ color:var(--cream); }
@@ -162,27 +176,24 @@
   .s3 .c3{ background:var(--cream); }
   .s3 .c4{ background:var(--orange); color:var(--cream);}
   .s3 .c4 .desc{ color:var(--cream); }
-  .s3 .cell .corner{ position:absolute; top:24px; right:28px; font-family:"JetBrains Mono"; font-size:24px; letter-spacing:.1em; }
+  .s3 .cell .corner{ position:absolute; top:24px; right:28px; font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.1em; font-weight: 600; font-variant-numeric: tabular-nums; }
 
   /* --- SLIDE 4: ISOMETRIC DIAGRAM --- */
-  .s4 .h{
-    position:absolute; left:96px; top:96px; right:900px; font-size:100px; color:var(--ink);
-  }
-  .s4 .sub{
-    position:absolute; left:96px; top:460px; right:1000px;
-    font-size:24px; line-height:1.45; color:var(--ink-2);
+  .s4 .desc{
+    position:absolute; left:0; top:0; width:700px; margin:0;
+    font-size:28px; line-height:1.45; color:var(--ink-2);
   }
   .s4 .legend{
-    position:absolute; left:96px; bottom:140px; display:flex; flex-direction:column; gap:18px;
+    position:absolute; left:0; bottom:0; display:flex; flex-direction:column; gap:18px;
   }
-  .s4 .legend .row{ display:flex; align-items:center; gap:16px; font-family:"JetBrains Mono"; font-size:24px; letter-spacing:.06em; text-transform:uppercase; }
+  .s4 .legend .row{ display:flex; align-items:center; gap:16px; font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.06em; text-transform:uppercase; font-weight: 600; font-variant-numeric: tabular-nums; }
   .s4 .legend .sw{ width:28px; height:28px; border:3px solid var(--ink); }
   .s4 .iso{
-    position:absolute; right:80px; top:120px; width:920px; height:840px;
+    position:absolute; right:0; top:0; bottom:0; width:920px; box-sizing:border-box;
     background:var(--green); border:4px solid var(--ink);
     display:flex; align-items:center; justify-content:center;
   }
-  .s4 .stack{ position:relative; width:560px; height:560px; }
+  .s4 .stack{ position:relative; width:560px; height:560px; transform:scale(.9); }
   .s4 .blk{
     position:absolute; width:300px; height:120px; border:4px solid var(--ink);
     box-shadow: 18px 18px 0 var(--ink);
@@ -191,20 +202,17 @@
   .s4 .b2{ background:var(--yellow); top:200px; left:60px; width:380px; }
   .s4 .b3{ background:var(--orange); top:340px; left:160px; }
   .s4 .b4{ background:var(--cream); top:460px; left:80px; width:340px; }
-  .s4 .blk .tag{ position:absolute; left:14px; top:10px; font-family:"JetBrains Mono"; font-size:24px; letter-spacing:.1em; text-transform:uppercase;}
+  .s4 .blk .tag{ position:absolute; left:14px; top:10px; font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.1em; text-transform:uppercase; font-weight: 600; font-variant-numeric: tabular-nums;}
 
   /* --- SLIDE 5: BAR CHART --- */
-  .s5 .h{
-    position:absolute; left:96px; top:96px; right:600px; font-size:84px; color:var(--ink);
-  }
   .s5 .axis-y{
-    position:absolute; left:96px; top:380px; width:64px; height:520px;
+    position:absolute; left:0; top:64px; width:64px; height:440px;
     display:flex; flex-direction:column-reverse; justify-content:space-between;
-    font-family:"JetBrains Mono"; font-size:24px;
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; font-weight: 600; font-variant-numeric: tabular-nums;
   }
   .s5 .axis-y span{ transform:translate(-12px, 6px); text-align:right; width:60px; }
   .s5 .chart{
-    position:absolute; left:160px; right:96px; top:380px; height:520px;
+    position:absolute; left:64px; right:0; top:64px; height:440px;
     display:flex; align-items:flex-end; justify-content:space-around; gap:36px;
     padding:0 40px 0 40px; box-sizing:border-box;
   }
@@ -228,37 +236,34 @@
   .s5 .chart .bar:nth-child(7){ animation-delay:480ms; }
   .s5 .bar .v{
     position:absolute; left:0; right:0; top:-44px; text-align:center;
-    font-family:"Archivo Black", "Pretendard Variable", "Pretendard"; font-size:30px;
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:30px; font-weight: 800;
   }
   .s5 .bar .x{
     position:absolute; left:0; right:0; bottom:-50px; text-align:center;
-    font-family:"JetBrains Mono"; font-size:24px; letter-spacing:.1em; text-transform:uppercase;
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.1em; text-transform:uppercase; font-weight: 600; font-variant-numeric: tabular-nums;
   }
   .s5 .legend2{
-    position:absolute; right:96px; top:130px; display:flex; flex-direction:column; gap:14px;
-    font-family:"JetBrains Mono"; font-size:24px; letter-spacing:.08em; text-transform:uppercase;
+    position:absolute; right:0; top:0; display:flex; flex-direction:row; gap:28px;
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.08em; text-transform:uppercase; font-weight: 600; font-variant-numeric: tabular-nums;
   }
   .s5 .legend2 .row{ display:flex; align-items:center; gap:10px; }
   .s5 .legend2 .sw{ width:22px; height:22px; border:3px solid var(--ink); }
   .s5 .note{
-    position:absolute; left:160px; right:600px; bottom:90px;
-    font-family:"JetBrains Mono"; font-size:24px; letter-spacing:.06em; color:var(--ink-2);
+    position:absolute; left:64px; right:0; bottom:0;
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:14.4px; letter-spacing:.04em; color:var(--ink-2); opacity:.75; font-weight:400; font-variant-numeric: tabular-nums; /* 주석과 출처는 12px(1600 기준) */
   }
 
   /* --- SLIDE 6: PROCESS / FLOW --- */
-  .s6 .h{
-    position:absolute; left:96px; top:96px; right:96px; font-size:96px; color:var(--ink);
-  }
   .s6 .flow{
-    position:absolute; left:96px; right:96px; top:380px;
+    position:absolute; left:0; right:0; top:48px; bottom:0;
     display:grid; grid-template-columns: repeat(4, 1fr); gap:28px;
   }
   .s6 .step{
-    border:4px solid var(--ink); padding:28px; height:420px; position:relative;
+    border:4px solid var(--ink); padding:28px; position:relative; box-sizing:border-box;
     display:flex; flex-direction:column;
   }
-  .s6 .step .n{ font-family:"Archivo Black", "Pretendard Variable", "Pretendard"; font-size:140px; line-height:.85; }
-  .s6 .step .t{ font-family:"Archivo Black", "Pretendard Variable", "Pretendard"; font-size:34px; margin-top:16px; line-height:1; text-transform:uppercase; }
+  .s6 .step .n{ font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:140px; line-height:.85; font-weight: 800; }
+  .s6 .step .t{ font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:34px; margin-top:auto; line-height:1; text-transform:uppercase; font-weight: 800; }
   .s6 .step .d{ font-size:24px; line-height:1.4; margin-top:14px; color:var(--ink-2); }
   .s6 .step .arrow{
     position:absolute; right:-22px; top:50%; transform:translateY(-50%);
@@ -272,16 +277,13 @@
   .s6 .s-4{ background:var(--green); color:var(--cream); }
   .s6 .s-4 .d{ color:var(--cream); }
   .s6 .header-line{
-    position:absolute; left:96px; right:96px; top:280px; height:0;
+    position:absolute; left:0; right:0; top:0; height:0;
     border-top:3px dashed var(--ink);
   }
 
   /* --- SLIDE 7: COMPARISON TABLE --- */
-  .s7 .h{
-    position:absolute; left:96px; top:130px; right:500px; font-size:84px; color:var(--ink);
-  }
   .s7 .table{
-    position:absolute; left:96px; right:96px; top:380px; bottom:140px;
+    position:absolute; inset:0;
     border:4px solid var(--ink);
     display:grid; grid-template-rows: 110px repeat(4, 1fr);
     background:var(--cream-2);
@@ -298,25 +300,24 @@
   .s7 .table .row > div:last-child{ border-right:0; }
   .s7 .table .head{ background:var(--ink); color:var(--cream); }
   .s7 .table .head > div{
-    font-family:"Archivo Black", "Pretendard Variable", "Pretendard"; font-size:28px; text-transform:uppercase;
-    border-right:3px solid var(--cream);
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:28px; text-transform:uppercase;
+    border-right:3px solid var(--cream); font-weight: 800;
   }
-  .s7 .table .row .label{ font-family:"Archivo Black", "Pretendard Variable", "Pretendard"; font-size:28px; text-transform:uppercase; background:var(--cream);}
+  .s7 .table .row .label{ font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:28px; text-transform:uppercase; background:var(--cream); font-weight: 800;}
   .s7 .table .row .col-pink{ background:var(--pink); }
   .s7 .table .row .col-green{ background:var(--green); color:var(--cream); }
   .s7 .table .row .col-orange{ background:var(--orange); color:var(--cream); }
   .s7 .badge{
-    position:absolute; right:120px; top:240px;
+    position:absolute; right:24px; top:-34px; z-index:2;
     background:var(--yellow); border:4px solid var(--ink);
-    padding:14px 22px; font-family:"Archivo Black", "Pretendard Variable", "Pretendard"; font-size:28px; text-transform:uppercase;
-    transform:rotate(-4deg);
+    padding:14px 22px; font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:28px; text-transform:uppercase;
+    transform:rotate(-4deg); font-weight: 800;
   }
 
   /* --- SLIDE 8: CLOSING / BIG MARK --- */
   .s8{ background:var(--green) !important; color:var(--cream); }
   .s8 .topbar, .s8 .slide-meta{ color:var(--cream); }
   .s8 .topbar .pill{ border-color:var(--cream); }
-  .s8 .slide-meta .dot{ background:var(--cream); }
   .s8 .h{
     position:absolute; left:96px; top:200px; right:700px;
     font-size:220px; color:var(--cream);
@@ -337,9 +338,13 @@
     display:flex; flex-direction:column; align-items:center; justify-content:center;
     text-align:center; padding:20px; box-sizing:border-box;
   }
-  .s8 .stamp .num{ font-family:"Archivo Black", "Pretendard Variable", "Pretendard"; font-size:64px; line-height:.9; margin-bottom:10px; }
-  .s8 .stamp .lbl{ font-family:"JetBrains Mono"; font-size:24px; letter-spacing:.12em; text-transform:uppercase; margin-top:6px;}
+  .s8 .stamp .num{ font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:64px; line-height:.9; margin-bottom:10px; font-weight: 800; }
+  .s8 .stamp .lbl{ font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.12em; text-transform:uppercase; margin-top:6px; font-weight: 600; font-variant-numeric: tabular-nums;}
 
+</style>
+<style id="sl-print">
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
 </style>
 </head>
 <body>
@@ -347,18 +352,18 @@
 <deck-stage>
 
   <!-- ============ 1: TITLE / POSTER ============ -->
-  <section class="s1" data-screen-label="01 Title">
+  <section class="s1" data-screen-label="01 Title" data-hd-skip>
     <div class="tagline">
-      <span></span>VOL.&nbsp;01 &nbsp;/&nbsp; EDITION&nbsp;2026
+      <span></span>EDITION&nbsp;2026
     </div>
 
     <div class="title display">
-      <span class="row">알록달록</span>
-      <span class="row" style="color:var(--orange)">크리에이티브</span>
+      <span class="row">루프</span>
+      <span class="row" style="color:var(--orange)">리브랜딩</span>
     </div>
 
     <div class="footnote">
-      8페이지, 8개 레이아웃의 프레젠테이션 템플릿임. 본문은 모두 플레이스홀더 텍스트이니 자유롭게 교체함.
+      음악 앱 루프의 리브랜딩 1년 성과를 보고하고 2026년 캠페인 안을 정함.
     </div>
 
     <div class="poster" aria-hidden="true">
@@ -372,13 +377,12 @@
     </div>
 
     <div class="slide-meta">
-      <div>프레젠테이션 템플릿</div>
-      <div>01<span class="dot"></span>08</div>
+      <div>스튜디오 결산 보고</div>
     </div>
   </section>
 
   <!-- ============ 2: SECTION INTRO / TWO COL ============ -->
-  <section class="s2" data-screen-label="02 Intro">
+  <section class="s2" data-screen-label="02 Intro" data-hd-skip>
     <div class="topbar">
       <div>섹션 01</div>
       <div class="pill">챕터&nbsp;오프너</div>
@@ -388,9 +392,9 @@
     <h1 class="h display">스위치를<br/>켤 차례임.</h1>
 
     <div class="body-col body">
-      <p>오프닝 선언용 플레이스홀더 문단임. 이 칼럼에서 챕터를 열거나 발표자를 소개하거나, 다음 슬라이드에서 다룰 질문을 먼저 던짐.</p>
-      <p>두 번째 문단은 차분한 톤으로 페이지 균형을 잡음. 맥락과 논지, 간단한 정의를 담음. 문장은 짧고 선언적으로 써서 리듬을 살림.</p>
-      <p>세 번째 줄은 남은 슬라이드의 흐름을 짚음. 지금은 플레이스홀더 텍스트만 들어 있고 실제 카피는 아직 없음.</p>
+      <p>2024년 초 루프의 보조 인지도는 34%에 그쳤음. 20대 이용자는 앱을 써도 이름을 기억하지 못했음.</p>
+      <p>스튜디오는 1년 동안 로고와 색, 말투를 바꾸고 크리에이터 118명과 콘텐츠를 만들었음.</p>
+      <p>오늘은 1년 성과를 보고하고, 2026년 캠페인 안 3개 가운데 하나를 고름.</p>
     </div>
 
     <div class="marker display">재생 &nbsp; 시작</div>
@@ -398,7 +402,6 @@
 
     <div class="slide-meta">
       <div>챕터&nbsp;오프너</div>
-      <div>02<span class="dot"></span>08</div>
     </div>
   </section>
 
@@ -406,50 +409,53 @@
   <section class="s3" data-screen-label="03 Stats">
     <div class="topbar">
       <div>숫자로&nbsp;보기</div>
-      <div class="pill">FY&nbsp;플레이스홀더</div>
+      <div class="pill">FY&nbsp;2025</div>
     </div>
 
-    <h1 class="h display">네 개의 숫자,
-하나의 이야기임.</h1>
+    <div class="hd">
+      <h1 class="hd-title display" data-hd="title">리브랜딩 1년 만에 참여율이 42% 오르고 제작량은 2.7배가 됨</h1>
+      <p class="hd-sub" data-hd="sub">핵심 지표 4개(참여율, 월 제작량, 협업 크리에이터, 기여 매출, FY2025 기준)</p>
+    </div>
 
+    <div class="bd" data-hd="body">
     <div class="grid">
       <div class="cell c1">
         <div class="corner mono">/01</div>
         <div class="num-wrap"><div class="num">42%</div></div>
         <div>
-          <div class="lbl">참여도 상승폭</div>
-          <div class="desc">지표 설명용 플레이스홀더 캡션임. 무엇을 어떻게 측정했고 왜 중요한지 적음.</div>
+          <div class="lbl">참여율 상승폭</div>
+          <div class="desc">주간 활성 이용자 가운데 공유나 저장을 한 비율이 전년보다 42% 올랐음.</div>
         </div>
       </div>
       <div class="cell c2">
         <div class="corner mono">/02</div>
         <div class="num-wrap"><div class="num">2.7×</div></div>
         <div>
-          <div class="lbl">처리량 배수</div>
-          <div class="desc">짧은 설명 문구임. 나중에 실제 수치로 교체하고, 간결한 리듬을 유지함.</div>
+          <div class="lbl">월 제작량 배수</div>
+          <div class="desc">제작 템플릿과 가이드를 만든 뒤 월 콘텐츠 제작량이 2.7배로 늘었음.</div>
         </div>
       </div>
       <div class="cell c3">
         <div class="corner mono">/03</div>
         <div class="num-wrap"><div class="num">118</div></div>
         <div>
-          <div class="lbl">활성 플레이스홀더</div>
-          <div class="desc">수치 보충 설명임. 셀이 여유 있게 보이도록 최대 두 줄로 적음.</div>
+          <div class="lbl">협업 크리에이터</div>
+          <div class="desc">20대 음악 크리에이터 118명과 연간 계약을 맺었음.</div>
         </div>
       </div>
       <div class="cell c4">
         <div class="corner mono">/04</div>
         <div class="num-wrap"><div class="num">$9.4M</div></div>
         <div>
-          <div class="lbl">총 샘플 가치</div>
-          <div class="desc">마지막 통계 캡션임. 숫자는 크게, 텍스트는 의도적으로 작게 유지함.</div>
+          <div class="lbl">캠페인 기여 매출</div>
+          <div class="desc">캠페인으로 들어온 구독자가 1년간 낸 구독료를 합산함.</div>
         </div>
       </div>
+    </div>
     </div>
 
     <div class="slide-meta">
       <div>지표&nbsp;개요</div>
-      <div>03<span class="dot"></span>08</div>
     </div>
   </section>
 
@@ -460,17 +466,21 @@
       <div class="pill">개략도&nbsp;/&nbsp;A</div>
     </div>
 
-    <h1 class="h display">여러 부품이<br/>함께 움직이는<br/>구조임.</h1>
+    <div class="hd">
+      <h1 class="hd-title display" data-hd="title">브랜드 운영을 4개 층으로 나눠 캠페인 1건을 2주 안에 냄</h1>
+      <p class="hd-sub" data-hd="sub">브랜드 운영 체계 4개 층(2025년 기준)</p>
+    </div>
 
-    <p class="sub body">
-      우측 개략도의 플레이스홀더 설명임. 네 블록은 가상 시스템의 레이어를 나타냄. 템플릿을 채울 때 레이어마다 라벨과 짧은 메모를 덧붙임.
+    <div class="bd" data-hd="body">
+    <p class="desc body">
+      맨 아래 브랜드 원칙이 위 세 층의 기준이 됨. 층마다 담당 팀과 기준 문서를 하나씩 둠.
     </p>
 
     <div class="legend">
-      <div class="row"><span class="sw" style="background:var(--pink)"></span> 레이어 알파 · 인터페이스</div>
-      <div class="row"><span class="sw" style="background:var(--yellow)"></span> 레이어 베타 · 오케스트레이션</div>
-      <div class="row"><span class="sw" style="background:var(--orange)"></span> 레이어 감마 · 서비스</div>
-      <div class="row"><span class="sw" style="background:var(--cream-2)"></span> 레이어 델타 · 기반층</div>
+      <div class="row"><span class="sw" style="background:var(--pink)"></span> 01 · 채널 배포</div>
+      <div class="row"><span class="sw" style="background:var(--yellow)"></span> 02 · 콘텐츠 제작</div>
+      <div class="row"><span class="sw" style="background:var(--orange)"></span> 03 · 크리에이터 운영</div>
+      <div class="row"><span class="sw" style="background:var(--cream-2)"></span> 04 · 브랜드 원칙</div>
     </div>
 
     <div class="iso" aria-hidden="true">
@@ -481,10 +491,10 @@
         <div class="blk b4"><span class="tag">레이어 / 04</span></div>
       </div>
     </div>
+    </div>
 
     <div class="slide-meta">
-      <div>아키텍처</div>
-      <div>04<span class="dot"></span>08</div>
+      <div>운영&nbsp;체계</div>
     </div>
   </section>
 
@@ -495,12 +505,16 @@
       <div class="pill">차트&nbsp;/&nbsp;바</div>
     </div>
 
-    <h1 class="h display">플레이스홀더 지표를 분기별로 봄.</h1>
+    <div class="hd">
+      <h1 class="hd-title display" data-hd="title">보조 인지도가 7개 분기 만에 34%에서 91%로 오름</h1>
+      <p class="hd-sub" data-hd="sub">루프 보조 브랜드 인지도(%, 2024년 1분기~2025년 3분기)</p>
+    </div>
 
+    <div class="bd" data-hd="body">
     <div class="legend2">
-      <div class="row"><span class="sw" style="background:var(--green)"></span> 시리즈 A</div>
-      <div class="row"><span class="sw" style="background:var(--pink)"></span> 시리즈 B</div>
-      <div class="row"><span class="sw" style="background:var(--orange)"></span> 시리즈 C</div>
+      <div class="row"><span class="sw" style="background:var(--green)"></span> 자체 채널 집중 분기</div>
+      <div class="row"><span class="sw" style="background:var(--pink)"></span> 크리에이터 캠페인 분기</div>
+      <div class="row"><span class="sw" style="background:var(--orange)"></span> 유료 광고 분기</div>
     </div>
 
     <div class="axis-y">
@@ -517,54 +531,57 @@
       <div class="bar" style="height:91%; background:var(--green);"><span class="v">91</span><span class="x">Q3 ’25</span></div>
     </div>
 
-    <div class="note mono">FIG. 01 · 값은 플레이스홀더 · 출처: 샘플 데이터셋 / 내부 자료</div>
+    <div class="note mono">FIG. 01 · 출처: 분기별 인지도 조사(응답자 1,000명), 가상 데이터</div>
+    </div>
 
     <div class="slide-meta">
       <div>그림&nbsp;01</div>
-      <div>05<span class="dot"></span>08</div>
     </div>
   </section>
 
   <!-- ============ 6: PROCESS / FLOW ============ -->
-  <section class="s6" data-screen-label="06 Process">
+  <section class="s6" data-screen-label="06 Process" data-hd-nosub>
     <div class="topbar">
       <div>작동&nbsp;방식</div>
       <div class="pill">4단계</div>
     </div>
 
-    <h1 class="h display">4단계 프로세스임.</h1>
+    <div class="hd">
+      <h1 class="hd-title display" data-hd="title">캠페인 1건을 발견부터 실행까지 4단계, 14일 안에 냄</h1>
+    </div>
 
+    <div class="bd" data-hd="body">
     <div class="header-line"></div>
 
     <div class="flow">
       <div class="step s-1">
         <div class="n">01</div>
         <div class="t">발견</div>
-        <div class="d">첫 번째 단계 플레이스홀더 설명임. 깔끔하게 읽히도록 설명은 두세 줄로 유지함.</div>
+        <div class="d">크리에이터 반응 데이터에서 소재 후보 5개를 고름. 2일이 걸림.</div>
         <div class="arrow"></div>
       </div>
       <div class="step s-2">
         <div class="n">02</div>
         <div class="t">정의</div>
-        <div class="d">프로세스 두 번째 단계 보충 텍스트임. 템플릿을 채울 때 직접 쓴 카피로 교체함.</div>
+        <div class="d">후보 1개의 메시지와 성공 지표를 정하고 브랜드 원칙으로 검토함. 1일이 걸림.</div>
         <div class="arrow"></div>
       </div>
       <div class="step s-3">
         <div class="n">03</div>
         <div class="t">개발</div>
-        <div class="d">세 번째 단계 플레이스홀더임. 카드 배경색이 교차하면서 슬라이드 전체에 시각적 리듬을 만듦.</div>
+        <div class="d">크리에이터 3~5명이 제작 템플릿으로 영상과 이미지를 만듦. 7일이 걸림.</div>
         <div class="arrow"></div>
       </div>
       <div class="step s-4">
         <div class="n">04</div>
         <div class="t">실행</div>
-        <div class="d">마지막 단계 카피임. 최종 카드는 덱 주요 색상으로 마무리해 행 끝에서 시선을 잡음.</div>
+        <div class="d">채널 3곳에 배포하고 4일 동안 참여율을 매일 확인함.</div>
       </div>
+    </div>
     </div>
 
     <div class="slide-meta">
       <div>방법론&nbsp;흐름</div>
-      <div>06<span class="dot"></span>08</div>
     </div>
   </section>
 
@@ -575,72 +592,75 @@
       <div class="pill">비교</div>
     </div>
 
-    <h1 class="h display">옵션 세 가지를 비교함.</h1>
+    <div class="hd">
+      <h1 class="hd-title display" data-hd="title">B안(크리에이터 확대)은 부담 대비 인지도 효과가 가장 큼</h1>
+      <p class="hd-sub" data-hd="sub">2026년 캠페인 안 3개 비교(A 자체 채널, B 크리에이터 확대, C TV·옥외 광고)</p>
+    </div>
 
+    <div class="bd" data-hd="body">
     <div class="badge">하나&nbsp;선택</div>
 
     <div class="table">
       <div class="row head">
         <div>속성</div>
-        <div>옵션 A</div>
-        <div>옵션 B</div>
-        <div>옵션 C</div>
+        <div>A안</div>
+        <div>B안</div>
+        <div>C안</div>
       </div>
       <div class="row">
-        <div class="label">속도</div>
+        <div class="label">성과 시점</div>
         <div class="col-pink">빠름</div>
         <div class="col-green">더 빠름</div>
         <div class="col-orange">가장 빠름</div>
       </div>
       <div class="row">
-        <div class="label">규모</div>
-        <div class="col-pink">경량</div>
+        <div class="label">예산 규모</div>
+        <div class="col-pink">소규모</div>
         <div class="col-green">중간</div>
         <div class="col-orange">대형</div>
       </div>
       <div class="row">
-        <div class="label">노력</div>
+        <div class="label">운영 부담</div>
         <div class="col-pink">낮음</div>
         <div class="col-green">중간</div>
         <div class="col-orange">높음</div>
       </div>
       <div class="row">
-        <div class="label">성과</div>
-        <div class="col-pink">샘플</div>
-        <div class="col-green">샘플</div>
-        <div class="col-orange">샘플</div>
+        <div class="label">인지도 상승(예상)</div>
+        <div class="col-pink">+3%p</div>
+        <div class="col-green">+5%p</div>
+        <div class="col-orange">+6%p</div>
       </div>
+    </div>
     </div>
 
     <div class="slide-meta">
       <div>옵션&nbsp;매트릭스</div>
-      <div>07<span class="dot"></span>08</div>
     </div>
   </section>
 
   <!-- ============ 8: CLOSING / BIG MARK ============ -->
-  <section class="s8" data-screen-label="08 Closing">
+  <section class="s8" data-screen-label="08 Closing" data-hd-skip>
     <div class="topbar">
       <div>덱&nbsp;종료</div>
-      <div class="pill">끝임.</div>
+      <div class="pill">끝.</div>
     </div>
 
     <h1 class="h display">감사<br/>함.</h1>
 
     <p class="strap body">
-      마지막 슬라이드용 플레이스홀더 마무리 문구임. 이 공간을 인사말이나 연락처, 방금 본 내용을 한 줄로 요약한 메시지로 채움.
+      2026년 캠페인 안은 12월 19일 경영 회의에서 정함. B안이면 1월 첫 주에 바로 시작함.
     </p>
 
     <div class="stamp" aria-hidden="true">
       <div class="inner">
-        <div class="num">08/08</div>
-        <div class="lbl">템플릿 세트</div>
+        <div class="num">118명</div>
+        <div class="lbl">협업 크리에이터</div>
       </div>
     </div>
 
     <div class="slide-meta">
       <div>클로징&nbsp;카드</div>
-      <div>08<span class="dot"></span>08</div>
     </div>
   </section>
 

@@ -1,0 +1,58 @@
+{
+  "slug": "scenario-lab",
+  "name": "시나리오 분석",
+  "aliases": [
+    "시나리오 랩",
+    "시나리오 분석",
+    "시뮬레이션",
+    "의사결정 워크숍"
+  ],
+  "tagline": "모눈 실험지 위에서 가격, 인력, 투자 변수를 조정해 이익과 회수 시점을 재산출하는 시나리오 분석 덱입니다.",
+  "mood": [
+    "실험적",
+    "정밀한",
+    "분석적",
+    "참여형",
+    "계측적"
+  ],
+  "occasion": [
+    "사업계획 시나리오 워크숍",
+    "경영전략회의",
+    "가격 정책 검토",
+    "투자 시점 의사결정",
+    "인력 계획 검토"
+  ],
+  "tone": [
+    "분석적",
+    "단정한",
+    "임원급",
+    "인터랙티브"
+  ],
+  "formality": "high",
+  "density": "medium",
+  "palette": {
+    "bg": "#DDE3E8",
+    "accent": "#EC6A1E",
+    "ink": "#141A20",
+    "paper": "#FBFCFC",
+    "base": "#34414E",
+    "night": "#12181E",
+    "description": "쿨그레이 모눈 실험지와 흰 시트 위에 먹색 괘선, 재계산 결과에만 쓰는 오렌지 하나, 비교 기준은 먹색 빗금으로 표시함"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "mixed",
+  "best_for": "가격, 인력, 투자 시점처럼 가정을 바꿔 가며 결과를 비교해야 하는 경영진 의사결정 회의와 사업계획 워크숍에 적합함.",
+  "avoid_for": "감성 브랜딩, 채용 홍보, 숫자 모델이 없는 비전 발표에는 계측 장비 톤이 딱딱하게 느껴질 수 있음. 회의 중에 움직여 볼 입력 변수가 없으면 quarter-trace(분기 실적)나 bulletin-navy(공지, 현황 보고)를 고름.",
+  "slide_count": 10,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "deck-explorable-lab",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

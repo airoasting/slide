@@ -50,7 +50,7 @@ async function activateAndDescribe(page, n) {
       return { kind: 'deck-stage-child', count, idx };
     }
 
-    // Pattern B: .slide carousel — covers both `.active` and `.is-active` styles
+    // Pattern B: .slide carousel, covers both `.active` and `.is-active` styles
     const slides = Array.from(document.querySelectorAll('.slide'));
     if (slides.length) {
       const count = slides.length;
@@ -67,7 +67,7 @@ async function activateAndDescribe(page, n) {
         s.classList.toggle('is-active', i === idx);
       });
 
-      // Force inactive slides hidden, active slide visible — overrides any
+      // Force inactive slides hidden, active slide visible, overrides any
       // template CSS that uses opacity/visibility transitions.
       slides.forEach((s, i) => {
         if (i === idx) {
@@ -188,7 +188,7 @@ async function main() {
 
   const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
   process.stdout.write('\n');
-  console.log(`Done in ${elapsed}s — ${done}/${total} screenshots written.`);
+  console.log(`Done in ${elapsed}s, ${done}/${total} screenshots written.`);
 
   if (clamps.length) {
     console.warn(`\n${clamps.length} shots were clamped (requested index > slide count):`);

@@ -1,7 +1,7 @@
 {
   "slug": "pin-note",
-  "name": "Pin & Paper",
-  "tagline": "Yellow paper with safety-pin illustrations, ink-blue handwritten Caveat, paper-grain texture.",
+  "name": "메모 보드 발표",
+  "tagline": "황색 메모지에 핀 도안과 손글씨를 더한 수공예풍 디자인입니다.",
   "mood": [
     "crafted",
     "handmade",
@@ -32,14 +32,15 @@
     "description": "saturated yellow paper, soft cream alternate, deep ink-blue type, plus rust red, kraft, and olive accents; visible paper grain texture"
   },
   "typography": {
-    "display": "Caveat",
-    "body": "Space Grotesk",
-    "mono": "DM Mono",
-    "style": "handwritten script for warmth + grotesk for legibility + mono for captions; textbook annotation feel"
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "light",
-  "best_for": "Anything that should feel hand-crafted, warm, and literary: qualitative research findings, founder reflections, longform brand stories, workshop debriefs. The signature safety-pin illustrations and paper-grain texture make it especially good for any deck \u2014 including tech or business \u2014 that wants personality and warmth over polish.",
-  "avoid_for": "Decks that need to feel digital-native polished or rigorously data-driven \u2014 handwritten Caveat is intentionally informal.",
+  "best_for": "Anything that should feel hand-crafted, warm, and literary: qualitative research findings, founder reflections, longform brand stories, workshop debriefs. The signature safety-pin illustrations and paper-grain texture make it especially good for any deck, including tech or business, that wants personality and warmth over polish.",
+  "avoid_for": "Decks that need to feel digital-native polished or rigorously data-driven, handwritten Caveat is intentionally informal.",
   "slide_count": 11,
-  "navigation": "deck-stage runtime (arrow keys, space, PgUp/PgDn, Home/End)"
+  "navigation": "deck-stage runtime (arrow keys, space, PgUp/PgDn, Home/End)",
+  "aliases": [
+    "Pin & Paper"
+  ]
 }

@@ -1,0 +1,62 @@
+{
+  "slug": "bulletin-navy",
+  "name": "개조식 추진 보고서",
+  "aliases": [
+    "개조식 네이비",
+    "개조식",
+    "추진계획",
+    "업무보고",
+    "공공 보고서"
+  ],
+  "tagline": "네이비 헤더와 보고 단계 표시 위에 □ ○ - ※ 개조식으로 구성한 결재용 추진계획 보고서입니다.",
+  "mood": [
+    "단정한",
+    "공식적",
+    "체계적",
+    "실무적",
+    "신뢰감 있는"
+  ],
+  "occasion": [
+    "전사 추진계획 보고",
+    "대표이사 업무보고",
+    "연간 사업계획",
+    "경영회의 안건",
+    "공공 보고서"
+  ],
+  "tone": [
+    "개조식",
+    "단정적",
+    "보고형",
+    "근거 중심"
+  ],
+  "formality": "high",
+  "density": "high",
+  "palette": {
+    "bg": "#FFFFFF",
+    "accent": "#D9512C",
+    "navy": "#163061",
+    "navy2": "#2A4A82",
+    "sub": "#AEBBD0",
+    "tint": "#EDF1F8",
+    "line": "#CDD5E2",
+    "ink": "#1B1F27",
+    "on_navy": "#9FB2D2",
+    "description": "흰 문서 바탕에 네이비 헤더 바와 표 선으로 구조를 세우고, 결재 인주색 주홍을 결론 값과 현재 보고 단계에만 쓰는 배색"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "light",
+  "best_for": "전사 추진계획, 연간 사업계획, 대표이사 업무보고, 경영회의 안건처럼 배경, 진단, 목표, 과제, 책임, 예산, 일정, 결정 요청을 한 흐름으로 결재받는 보고서에 적합함.",
+  "avoid_for": "브랜드 런칭, 크리에이티브 피치, 감성적인 비전 발표처럼 개조식 문서 톤이 딱딱하게 느껴지는 자리에는 맞지 않음.",
+  "slide_count": 10,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "ppt-korea-policy-navy",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

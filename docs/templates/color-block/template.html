@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>컬러 블록 - AI ROASTING</title>
+  <title>컬러 블록 제안서 - AI ROASTING</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap');
     @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css');
 
     :root {
@@ -22,6 +21,14 @@
       --shadow-sm: 4px 4px 0px var(--black);
       --radius: 0px;
       --radius-sm: 4px;
+      /* Header block (SPEC4, SPEC5): label chip + headline (up to 2 lines)
+         on top, noun subtitle at the bottom just above the body. Fixed
+         height on every content slide. */
+      --hd-h: 26.68cqh;
+      --hd-gap: 1.3cqh;
+      --hd-sub-gap: 5.3cqh;
+      --sz-hd: 3.6cqw;
+      --sz-sub: 1.25cqw;
     }
 
     * {
@@ -33,7 +40,7 @@
     html, body {
       height: 100%;
       overflow: hidden;
-      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       background: var(--offwhite);
       color: var(--black);
       word-break: keep-all;
@@ -90,7 +97,7 @@
       border: 3px solid var(--black);
       background: var(--white);
       cursor: pointer;
-      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-weight: 700;
       font-size: 18px;
       display: flex;
@@ -110,21 +117,6 @@
       box-shadow: 2px 2px 0px var(--black);
     }
 
-    .slide-counter {
-      position: fixed;
-      bottom: 24px;
-      left: 24px;
-      z-index: 1000;
-      font-family: 'Space Grotesk', monospace;
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      border: 3px solid var(--black);
-      background: var(--white);
-      padding: 10px 18px;
-      box-shadow: var(--shadow-sm);
-    }
 
     /* ============ UTILITY COMPONENTS ============ */
 
@@ -143,8 +135,8 @@
       display: inline-block;
       border: 3px solid var(--black);
       padding: 6px 16px;
-      font-family: 'Space Grotesk', monospace;
-      font-size: 13px;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-size: 15px;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -162,7 +154,7 @@
       display: inline-block;
       border: 3px solid var(--black);
       padding: 14px 32px;
-      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-weight: 700;
       font-size: 16px;
       text-decoration: none;
@@ -179,7 +171,7 @@
     }
 
     .nb-heading-xl {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-weight: 900;
       font-size: clamp(48px, 6cqw, 96px);
       line-height: 0.95;
@@ -188,7 +180,7 @@
     }
 
     .nb-heading-lg {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-weight: 800;
       font-size: clamp(32px, 4cqw, 64px);
       line-height: 1.0;
@@ -197,7 +189,7 @@
     }
 
     .nb-heading-md {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-weight: 700;
       font-size: clamp(24px, 2.5cqw, 40px);
       line-height: 1.1;
@@ -205,14 +197,14 @@
     }
 
     .nb-body {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-size: clamp(16px, 1.2cqw, 20px);
       line-height: 1.6;
       font-weight: 500;
     }
 
     .nb-mono {
-      font-family: 'Space Grotesk', monospace;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-weight: 500;
       font-size: 15px;
       letter-spacing: 0.02em;
@@ -269,7 +261,7 @@
     }
 
     .slide-1 .hero-subtitle {
-      font-family: 'Space Grotesk', monospace;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-size: 18px;
       font-weight: 500;
       max-width: 500px;
@@ -313,8 +305,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Space Grotesk', monospace;
-      font-size: 13px;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-size: 15px;
       font-weight: 600;
       z-index: 5;
     }
@@ -360,7 +352,7 @@
     }
 
     .slide-2 .intro-card h3 {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-weight: 700;
       font-size: 20px;
       margin-bottom: 12px;
@@ -380,8 +372,8 @@
       border: 3px solid var(--black);
       padding: 10px 20px;
       background: var(--yellow);
-      font-family: 'Space Grotesk', monospace;
-      font-size: 14px;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-size: 15px;
       font-weight: 600;
     }
 
@@ -428,7 +420,7 @@
     .slide-3 .icon-green { background: var(--green); }
 
     .slide-3 .feature-card h3 {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-weight: 700;
       font-size: 22px;
       margin-bottom: 14px;
@@ -494,8 +486,8 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-family: 'Space Grotesk', monospace;
-      font-size: 13px;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-size: 15px;
       font-weight: 600;
     }
 
@@ -505,7 +497,7 @@
       border: 2px solid var(--black);
     }
 
-    /* Chart body — chart on the left, stat boxes stacked on the right.
+    /* Chart body, chart on the left, stat boxes stacked on the right.
        This is a flex row that fills the remaining space below the header. */
     .slide-4 .chart-body {
       display: flex;
@@ -516,7 +508,7 @@
       width: 100%;
     }
 
-    /* SVG Chart — fills the left side of chart-body. Width auto-derives
+    /* SVG Chart, fills the left side of chart-body. Width auto-derives
        from viewBox aspect; flex-1 lets it claim available width. */
     .chart-svg {
       display: block;
@@ -529,7 +521,7 @@
       max-height: 100%;
     }
 
-    /* Data column — vertical stack of stat boxes on the right. */
+    /* Data column, vertical stack of stat boxes on the right. */
     .slide-4 .data-column {
       display: flex;
       flex-direction: column;
@@ -553,7 +545,7 @@
     }
 
     .slide-4 .data-box .data-num {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-weight: 900;
       font-size: 36px;
       display: block;
@@ -561,8 +553,8 @@
     }
 
     .slide-4 .data-box .data-label {
-      font-family: 'Space Grotesk', monospace;
-      font-size: 13px;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-size: 15px;
       font-weight: 600;
       text-transform: uppercase;
     }
@@ -608,7 +600,7 @@
     }
 
     .slide-5 .quote-text {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-weight: 900;
       font-size: clamp(28px, 3.5cqw, 52px);
       line-height: 1.15;
@@ -618,7 +610,7 @@
     }
 
     .slide-5 .quote-author {
-      font-family: 'Space Grotesk', monospace;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-size: 15px;
       font-weight: 600;
       letter-spacing: 0.05em;
@@ -703,8 +695,7 @@
     }
 
     .slide-6 .split-visual .visual-label {
-      /* Top-right of the dark panel so it never collides with the
-         fixed slide-counter pill at bottom-left of the viewport. */
+      /* Top-right of the dark panel. */
       position: absolute;
       top: 40px;
       right: 40px;
@@ -712,8 +703,8 @@
       background: var(--green);
       color: var(--black);
       padding: 8px 16px;
-      font-family: 'Space Grotesk', monospace;
-      font-size: 13px;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-size: 15px;
       font-weight: 600;
       transform: rotate(-4deg);
     }
@@ -754,9 +745,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Space Grotesk', monospace;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 15px;
     }
 
     /* ============ SLIDE 7: TIMELINE / PROCESS ============ */
@@ -809,7 +800,7 @@
     }
 
     .slide-7 .step-num {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-weight: 900;
       font-size: 48px;
       line-height: 1;
@@ -818,7 +809,7 @@
     }
 
     .slide-7 .step-title {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-weight: 700;
       font-size: 20px;
       text-transform: uppercase;
@@ -826,7 +817,7 @@
     }
 
     .slide-7 .step-desc {
-      font-size: 14px;
+      font-size: 15px;
       line-height: 1.5;
       font-weight: 500;
     }
@@ -906,7 +897,7 @@
     }
 
     .slide-8 .stat-number {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-weight: 900;
       font-size: clamp(36px, 4cqw, 64px);
       line-height: 1;
@@ -914,8 +905,8 @@
     }
 
     .slide-8 .stat-label {
-      font-family: 'Space Grotesk', monospace;
-      font-size: 13px;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-size: 15px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -937,7 +928,7 @@
       flex-direction: column;
       justify-content: center;
       /* Extra bottom padding so the second card row clears the fixed
-         slide-counter (bottom-left) and nav-controls (bottom-right). */
+         nav-controls (bottom-right). */
       padding-bottom: 110px;
     }
 
@@ -971,7 +962,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-weight: 900;
       font-size: 28px;
       text-transform: uppercase;
@@ -991,22 +982,22 @@
     .slide-9 .team-card:nth-child(6) .team-avatar { background: var(--blue); }
 
     .slide-9 .team-name {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-weight: 700;
       font-size: 20px;
       text-transform: uppercase;
     }
 
     .slide-9 .team-role {
-      font-family: 'Space Grotesk', monospace;
-      font-size: 14px;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-size: 15px;
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
 
     .slide-9 .team-bio {
-      font-size: 13px;
+      font-size: 15px;
       line-height: 1.45;
       font-weight: 500;
     }
@@ -1030,7 +1021,7 @@
     }
 
     .slide-10 .close-title {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-weight: 900;
       font-size: clamp(40px, 5cqw, 80px);
       line-height: 0.95;
@@ -1041,7 +1032,7 @@
     }
 
     .slide-10 .close-subtitle {
-      font-family: 'Space Grotesk', monospace;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-size: 18px;
       font-weight: 500;
       color: var(--cream);
@@ -1052,7 +1043,7 @@
       display: inline-block;
       border: 3px solid var(--white);
       padding: 16px 40px;
-      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', sans-serif;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       font-weight: 700;
       font-size: 16px;
       text-decoration: none;
@@ -1140,6 +1131,69 @@
         padding: 32px;
       }
     }
+    /* Numbers that must line up use tabular figures. */
+    .slide-4 .data-box .data-num,
+    .slide-8 .stat-number,
+    .chart-svg text { font-variant-numeric: tabular-nums; }
+
+    /* ============ SPEC4 · FIXED HEADER BLOCK ============ */
+    /* Content slides: fixed header block, then the body. Same padding on
+       every content slide, so the headline and the body start and end on
+       the same lines. The bottom padding keeps the body clear of the
+       fixed nav buttons. 1600x900: headline top 105px,
+       body 294px to 801px. */
+    .slide:has(> .hd) {
+      display: grid;
+      grid-template-rows: var(--hd-h) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr);
+      justify-content: stretch;
+      align-content: stretch;
+      align-items: stretch;
+      gap: 0;
+      padding: 5.97cqh 3.75cqw 11cqh;
+      text-align: left;
+    }
+    .hd {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: var(--hd-gap);
+      padding-bottom: var(--hd-sub-gap);
+      min-height: 0;
+    }
+    .hd .nb-label { margin-bottom: 0.4cqh; }
+    .hd .hd-title {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-weight: 800;
+      font-size: var(--sz-hd);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      max-width: 100%;
+    }
+    .hd .hd-sub {
+      margin-top: auto;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-size: 1.5cqw;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.4;
+    }
+    .bd { min-height: 0; }
+    .slide-2 .bd { display: flex; gap: 3cqw; align-items: center; }
+    .slide-3 .bd, .slide-7 .bd, .slide-8 .bd { display: flex; flex-direction: column; justify-content: center; }
+    .slide-4 .bd { display: flex; }
+    .slide-4 .bd .chart-frame { max-height: none; height: 100%; width: calc(100% - 8px); max-width: none; margin: 0; }
+    .slide-4 .bd .chart-header { justify-content: flex-end; }
+    .slide-6 .bd { display: flex; padding-right: 8px; padding-bottom: 8px; }
+    .slide-6 .bd .split-visual { border: var(--border); box-shadow: var(--shadow-sm); padding: 3cqh 2cqw; }
+    .slide-6 .bd .split-visual .visual-box { width: min(100%, 36cqh); }
+    .slide-6 .bd .split-visual .visual-label { top: 2.5cqh; right: 1.5cqw; }
+    .slide-6 .bd .split-content { border: var(--border); border-left: none; padding: 3.5cqh 2.5cqw; gap: 2.2cqh; }
+    .slide-9 .bd { display: flex; flex-direction: column; justify-content: center; }
+    .slide-9 .bd .team-card { padding: 1.8cqh 1.4cqw; gap: 0.8cqh; }
+    .slide-9 .bd .team-avatar { width: 7cqh; height: 7cqh; }
   </style>
 <style id="sl-169">
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
@@ -1153,6 +1207,13 @@
     contain: layout;
     overflow: hidden;
   }
+  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
+  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
   @page { size: 1600px 900px; margin: 0; }
   @media print {
     .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
@@ -1162,98 +1223,103 @@
 <body>
 <div class="sl-frame">
 
-  <div class="slide-counter" id="slideCounter">01 / 10</div>
-
-  <div class="nav-controls">
-    <button class="nav-btn" onclick="prevSlide()">&#8592;</button>
-    <button class="nav-btn" onclick="nextSlide()">&#8594;</button>
-  </div>
 
   <div class="slides-container">
 
     <!-- SLIDE 1: Title Hero -->
-    <section class="slide slide-1 active">
+    <section data-hd-skip class="slide slide-1 active">
       <div class="deco-dots"></div>
       <div class="hero-frame">
         <div class="corner-bracket tl"></div>
         <div class="corner-bracket tr"></div>
         <div class="corner-bracket bl"></div>
         <div class="corner-bracket br"></div>
-        <div class="nb-label hero-label">프레젠테이션 템플릿</div>
-        <h1 class="nb-heading-xl hero-title">Color<br>Block<br>Style</h1>
-        <p class="hero-subtitle">선명한 색 블록과 두꺼운 검정 테두리가 메시지를 또렷하게 전달함.</p>
+        <div class="nb-label hero-label">모아노트 리브랜딩 제안서</div>
+        <h1 class="nb-heading-xl hero-title">Moa<br>Note<br>2027</h1>
+        <p class="hero-subtitle">첫 주 이탈률을 38%에서 2027년 말 29%로 낮추는 안임.</p>
         <div class="deco-pink-rect"></div>
         <div class="deco-green-circle"></div>
-        <div class="deco-yellow-bar">시작하기</div>
+        <div class="deco-yellow-bar">2026.12 제안</div>
       </div>
     </section>
 
     <!-- SLIDE 2: Two Column Intro -->
     <section class="slide slide-2">
+      <div class="hd">
+        <div class="nb-label nb-label-yellow">현황 진단</div>
+        <h2 class="hd-title" data-hd="title">모아노트 신규 가입자의 38%가 첫 주에 이탈함</h2>
+        <p class="hd-sub" data-hd="sub">이탈 원인 진단과 스튜디오 블록스의 접근 방식 3가지</p>
+      </div>
+      <div class="bd" data-hd="body">
       <div class="col-left">
-        <div class="nb-label nb-label-yellow">개요</div>
-        <h2 class="nb-heading-lg">이 템플릿이<br>제공하는 것</h2>
-        <p class="nb-body" style="max-width: 480px;">모든 슬라이드가 강한 인상을 남기면서 정보도 분명하게 전함. 창의적인 표현과 정돈된 구성을 동시에 갖춤.</p>
+        <p class="nb-body" style="max-width: 480px;">월 신규 가입자는 약 4만 명임. 이탈의 원인은 기능 부족이 아니라 첫 화면에서 쓰임새가 보이지 않는 데 있음.</p>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <span class="stat-pill">12년 이상</span>
-          <span class="stat-pill">500건 이상</span>
+          <span class="stat-pill">업력 12년</span>
+          <span class="stat-pill">누적 510건</span>
         </div>
       </div>
       <div class="col-right">
         <div class="intro-card">
-          <h3>전략부터 시작</h3>
-          <p>리서치와 핵심 메시지 정리에서 출발함. 모든 슬라이드가 분명한 목표 위에 자리함.</p>
+          <h3>진단 먼저</h3>
+          <p>가입 흐름 로그 3개월치와 이탈 고객 인터뷰 30건으로 원인 구간을 좁힘.</p>
         </div>
         <div class="intro-card">
-          <h3>디자인 시스템</h3>
-          <p>비주얼 요소를 부품처럼 조합함. 일관된 룩을 유지하면서 자유롭게 변형할 수 있음.</p>
+          <h3>부품형 디자인 체계</h3>
+          <p>로고, 색, 화면 부품을 한 번에 정리해 제품팀이 직접 화면을 고칠 수 있게 함.</p>
         </div>
         <div class="intro-card">
-          <h3>바로 쓸 수 있는 결과물</h3>
-          <p>테스트와 문서화를 마친 상태로 전달함. 가이드를 보며 곧바로 발표에 활용할 수 있음.</p>
+          <h3>출시 후 8주 동행</h3>
+          <p>가이드 문서와 피그마 라이브러리를 넘긴 뒤 출시 후 8주간 지표를 함께 점검함.</p>
         </div>
+      </div>
       </div>
     </section>
 
     <!-- SLIDE 3: Three Feature Cards -->
     <section class="slide slide-3">
-      <div class="slide-header">
-        <div class="nb-label nb-label-pink">핵심 기능</div>
+      <div class="hd">
+        <div class="nb-label nb-label-pink">제안 범위</div>
+        <h2 class="hd-title" data-hd="title">이탈률을 가장 크게 낮출 과제는 온보딩 재설계임</h2>
+        <p class="hd-sub" data-hd="sub">제안 과제 3가지와 과제별 목표</p>
       </div>
+      <div class="bd" data-hd="body">
       <div class="cards-row">
         <div class="feature-card">
           <div class="card-deco"></div>
           <div class="feature-icon icon-pink">A</div>
-          <h3>모듈형 레이아웃</h3>
-          <p>준비된 블록을 조합하면 새 덱이 완성됨. 매번 처음부터 만들 필요가 없음.</p>
+          <h3>브랜드 재정의</h3>
+          <p>로고와 색 체계를 바꿔 '팀 메모'라는 쓰임새가 첫눈에 보이게 함.</p>
         </div>
         <div class="feature-card">
           <div class="card-deco"></div>
           <div class="feature-icon icon-blue">B</div>
-          <h3>반응형 대응</h3>
-          <p>어떤 화면에서 열어도 강한 인상이 그대로 살아남.</p>
+          <h3>온보딩 재설계</h3>
+          <p>가입 단계를 7개에서 4개로 줄이고 첫 3분 안에 팀원 초대를 끝내게 함.</p>
         </div>
         <div class="feature-card">
           <div class="card-deco"></div>
           <div class="feature-icon icon-green">C</div>
-          <h3>데이터 친화적</h3>
-          <p>차트와 숫자가 많은 슬라이드도 한눈에 들어오게 정돈됨.</p>
+          <h3>디자인 체계 정비</h3>
+          <p>화면 부품 120종을 정리해 화면 수정 기간을 2주에서 3일로 줄임.</p>
         </div>
+      </div>
       </div>
     </section>
 
     <!-- SLIDE 4: Chart / Data -->
     <section class="slide slide-4">
-      <div class="slide-header">
-        <div class="nb-label nb-label-blue">성과 데이터</div>
+      <div class="hd">
+        <div class="nb-label nb-label-blue">유사 사례</div>
+        <h2 class="hd-title" data-hd="title">유사 사례 핏로그는 리브랜딩 후 5개 분기 만에 매출이 142% 늘었음</h2>
+        <p class="hd-sub" data-hd="sub">분기별 매출 지수와 활성 사용자 지수(Q5=100), 4주 리텐션(%)</p>
       </div>
+      <div class="bd" data-hd="body">
       <div class="chart-frame">
         <div class="chart-header">
-          <h2 class="nb-heading-md">분기별 성장 지표</h2>
           <div class="chart-legend">
-            <div class="legend-item"><div class="legend-swatch" style="background: var(--pink);"></div>매출</div>
-            <div class="legend-item"><div class="legend-swatch" style="background: var(--blue);"></div>사용자</div>
-            <div class="legend-item"><div class="legend-swatch" style="background: var(--green);"></div>유지율</div>
+            <div class="legend-item"><div class="legend-swatch" style="background: var(--pink);"></div>매출 지수</div>
+            <div class="legend-item"><div class="legend-swatch" style="background: var(--blue);"></div>활성 사용자 지수</div>
+            <div class="legend-item"><div class="legend-swatch" style="background: var(--green);"></div>4주 리텐션(%)</div>
           </div>
         </div>
         <div class="chart-body">
@@ -1267,85 +1333,92 @@
           <line x1="60" y1="215" x2="780" y2="215" stroke="#000" stroke-width="1" stroke-dasharray="4,4" opacity="0.3"/>
 
           <!-- Y labels -->
-          <text x="48" y="285" text-anchor="end" font-family="Space Grotesk, monospace" font-size="14" font-weight="600">0</text>
-          <text x="48" y="220" text-anchor="end" font-family="Space Grotesk, monospace" font-size="14" font-weight="600">33</text>
-          <text x="48" y="155" text-anchor="end" font-family="Space Grotesk, monospace" font-size="14" font-weight="600">66</text>
-          <text x="48" y="85"  text-anchor="end" font-family="Space Grotesk, monospace" font-size="14" font-weight="600">100</text>
+          <text x="48" y="285" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="14" font-weight="600">0</text>
+          <text x="48" y="220" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="14" font-weight="600">33</text>
+          <text x="48" y="155" text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="14" font-weight="600">66</text>
+          <text x="48" y="85"  text-anchor="end" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="14" font-weight="600">100</text>
 
-          <!-- Bars: Revenue (pink) — three series per quarter, 5 quarters -->
-          <rect class="bar bar-q1" x="80"  y="200" width="32" height="80"  fill="#FE90E8" stroke="#000" stroke-width="2"/>
-          <rect class="bar bar-q2" x="224" y="160" width="32" height="120" fill="#FE90E8" stroke="#000" stroke-width="2"/>
-          <rect class="bar bar-q3" x="368" y="120" width="32" height="160" fill="#FE90E8" stroke="#000" stroke-width="2"/>
-          <rect class="bar bar-q4" x="512" y="80"  width="32" height="200" fill="#FE90E8" stroke="#000" stroke-width="2"/>
-          <rect class="bar bar-q5" x="656" y="60"  width="32" height="220" fill="#FE90E8" stroke="#000" stroke-width="2"/>
+          <!-- Bars: Revenue (pink), three series per quarter, 5 quarters -->
+          <rect class="bar bar-q1" x="80"  y="197.4" width="32" height="82.6"  fill="#FE90E8" stroke="#000" stroke-width="2"/>
+          <rect class="bar bar-q2" x="224" y="164" width="32" height="116" fill="#FE90E8" stroke="#000" stroke-width="2"/>
+          <rect class="bar bar-q3" x="368" y="132" width="32" height="148" fill="#FE90E8" stroke="#000" stroke-width="2"/>
+          <rect class="bar bar-q4" x="512" y="104" width="32" height="176" fill="#FE90E8" stroke="#000" stroke-width="2"/>
+          <rect class="bar bar-q5" x="656" y="80"  width="32" height="200" fill="#FE90E8" stroke="#000" stroke-width="2"/>
 
           <!-- Bars: Users (blue) -->
           <rect class="bar bar-q1" x="118" y="220" width="32" height="60"  fill="#C0F7FE" stroke="#000" stroke-width="2"/>
           <rect class="bar bar-q2" x="262" y="190" width="32" height="90"  fill="#C0F7FE" stroke="#000" stroke-width="2"/>
           <rect class="bar bar-q3" x="406" y="150" width="32" height="130" fill="#C0F7FE" stroke="#000" stroke-width="2"/>
           <rect class="bar bar-q4" x="550" y="110" width="32" height="170" fill="#C0F7FE" stroke="#000" stroke-width="2"/>
-          <rect class="bar bar-q5" x="694" y="90"  width="32" height="190" fill="#C0F7FE" stroke="#000" stroke-width="2"/>
+          <rect class="bar bar-q5" x="694" y="80"  width="32" height="200" fill="#C0F7FE" stroke="#000" stroke-width="2"/>
 
           <!-- Bars: Retention (green) -->
-          <rect class="bar bar-q1" x="156" y="180" width="32" height="100" fill="#99E885" stroke="#000" stroke-width="2"/>
-          <rect class="bar bar-q2" x="300" y="160" width="32" height="120" fill="#99E885" stroke="#000" stroke-width="2"/>
-          <rect class="bar bar-q3" x="444" y="130" width="32" height="150" fill="#99E885" stroke="#000" stroke-width="2"/>
-          <rect class="bar bar-q4" x="588" y="110" width="32" height="170" fill="#99E885" stroke="#000" stroke-width="2"/>
-          <rect class="bar bar-q5" x="732" y="92"  width="32" height="188" fill="#99E885" stroke="#000" stroke-width="2"/>
+          <rect class="bar bar-q1" x="156" y="218" width="32" height="62" fill="#99E885" stroke="#000" stroke-width="2"/>
+          <rect class="bar bar-q2" x="300" y="208" width="32" height="72" fill="#99E885" stroke="#000" stroke-width="2"/>
+          <rect class="bar bar-q3" x="444" y="200" width="32" height="80" fill="#99E885" stroke="#000" stroke-width="2"/>
+          <rect class="bar bar-q4" x="588" y="192" width="32" height="88" fill="#99E885" stroke="#000" stroke-width="2"/>
+          <rect class="bar bar-q5" x="732" y="186" width="32" height="94" fill="#99E885" stroke="#000" stroke-width="2"/>
 
-          <!-- X labels — bigger, sit comfortably below the baseline -->
-          <text x="134" y="320" text-anchor="middle" font-family="Space Grotesk, monospace" font-size="18" font-weight="700">Q1</text>
-          <text x="278" y="320" text-anchor="middle" font-family="Space Grotesk, monospace" font-size="18" font-weight="700">Q2</text>
-          <text x="422" y="320" text-anchor="middle" font-family="Space Grotesk, monospace" font-size="18" font-weight="700">Q3</text>
-          <text x="566" y="320" text-anchor="middle" font-family="Space Grotesk, monospace" font-size="18" font-weight="700">Q4</text>
-          <text x="710" y="320" text-anchor="middle" font-family="Space Grotesk, monospace" font-size="18" font-weight="700">Q5</text>
+          <!-- X labels, bigger, sit comfortably below the baseline -->
+          <text x="134" y="320" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="18" font-weight="700">Q1</text>
+          <text x="278" y="320" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="18" font-weight="700">Q2</text>
+          <text x="422" y="320" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="18" font-weight="700">Q3</text>
+          <text x="566" y="320" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="18" font-weight="700">Q4</text>
+          <text x="710" y="320" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="18" font-weight="700">Q5</text>
         </svg>
         <div class="data-column">
           <div class="data-box">
             <span class="data-num">+142%</span>
-            <span class="data-label">매출 성장률</span>
+            <span class="data-label">매출 증가율(Q1 대비 Q5)</span>
           </div>
           <div class="data-box">
-            <span class="data-num">2.4M</span>
-            <span class="data-label">활성 사용자</span>
+            <span class="data-num">24만</span>
+            <span class="data-label">Q5 월간 활성 사용자</span>
           </div>
           <div class="data-box">
-            <span class="data-num">94%</span>
-            <span class="data-label">유지율</span>
+            <span class="data-num">47%</span>
+            <span class="data-label">Q5 4주 리텐션(Q1 31%)</span>
           </div>
         </div>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- SLIDE 5: Big Statement / Quote -->
-    <section class="slide slide-5">
+    <section data-hd-skip class="slide slide-5">
       <div class="quote-frame">
         <div class="deco-quote-marks">"</div>
         <div class="corner-bracket tl"></div>
         <div class="corner-bracket tr"></div>
         <div class="corner-bracket bl"></div>
         <div class="corner-bracket br"></div>
-        <p class="quote-text">디자인은 단순한 외형이 아님. 어떻게 작동하고, 어떻게 느껴지고, 어떻게 지속되는가의 문제임.</p>
-        <p class="quote-author">핵심 원칙, 버전 4.0</p>
+        <p class="quote-text">이탈 고객 30명 중 21명이 "가입하고 나서 무엇부터 해야 할지 몰랐다"고 답함.</p>
+        <p class="quote-author">모아노트 이탈 고객 인터뷰(2026년 11월, 30명)</p>
       </div>
       <div class="deco-stripes"></div>
     </section>
 
     <!-- SLIDE 6: Split Image + Text -->
     <section class="slide slide-6">
+      <div class="hd">
+        <div class="nb-label nb-label-green">진행 방식</div>
+        <h2 class="hd-title" data-hd="title">진단부터 사양서 인계까지 12주, 4단계로 진행함</h2>
+        <p class="hd-sub" data-hd="sub">단계별 기간과 산출물(주차)</p>
+      </div>
+      <div class="bd" data-hd="body">
       <div class="split-visual">
         <div class="visual-box">
           <svg class="pen-art" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <!-- Color block behind subject (offset) -->
             <rect x="68" y="118" width="248" height="226" fill="#FFDC8B"/>
 
-            <!-- Branch — tall, curving left -->
+            <!-- Branch, tall, curving left -->
             <path d="M 200 208
                      C 196 168 188 128 174 96
                      C 162 70 146 50 128 38"
                   fill="none" stroke="#000" stroke-width="4.5" stroke-linecap="round"/>
-            <!-- Branch — curving right -->
+            <!-- Branch, curving right -->
             <path d="M 214 208
                      C 222 184 234 158 252 138
                      C 264 124 280 114 296 110"
@@ -1406,99 +1479,106 @@
         <div class="visual-label">비주얼 시스템</div>
       </div>
       <div class="split-content">
-        <div class="nb-label nb-label-green">방법론</div>
-        <h2 class="nb-heading-md">프로젝트를<br>꾸려 나가는 방식</h2>
         <ul class="content-list">
           <li>
             <span class="list-num">01</span>
-            <span>디자인에 들어가기 전 요구사항과 제약을 먼저 정리함.</span>
+            <span>1~2주: 로그와 인터뷰로 이탈 구간을 확정함.</span>
           </li>
           <li>
             <span class="list-num">02</span>
-            <span>와이어프레임을 빠르게 돌려보며 정보 구조를 검증함.</span>
+            <span>3~5주: 브랜드와 온보딩 시안 3개를 1개로 좁힘.</span>
           </li>
           <li>
             <span class="list-num">03</span>
-            <span>실제 텍스트와 이미지로 프로토타입을 만들어 가독성을 확인함.</span>
+            <span>6~10주: 시제품으로 신규 가입자 A/B 테스트를 진행함.</span>
           </li>
           <li>
             <span class="list-num">04</span>
-            <span>스타일 가이드와 주석 사양서를 함께 전달하며 마무리함.</span>
+            <span>11~12주: 스타일 가이드와 주석 사양서를 제품팀에 인계함.</span>
           </li>
         </ul>
-        <div><a class="nb-btn" href="#">프로세스 보기</a></div>
+        <div><a class="nb-btn" href="#">주차별 일정 보기</a></div>
+      </div>
       </div>
     </section>
 
     <!-- SLIDE 7: Timeline / Process -->
     <section class="slide slide-7">
-      <div class="slide-header">
-        <div class="nb-label nb-label-cream">로드맵</div>
-        <h2 class="nb-heading-lg" style="margin-top: 16px;">프로젝트 타임라인</h2>
+      <div class="hd">
+        <div class="nb-label nb-label-cream">마일스톤</div>
+        <h2 class="hd-title" data-hd="title">새 브랜드와 온보딩은 2027년 4월 1일에 출시함</h2>
+        <p class="hd-sub" data-hd="sub">2027년 마일스톤 4개와 점검 기준</p>
       </div>
+      <div class="bd" data-hd="body">
       <div class="timeline">
         <div class="timeline-step">
           <div class="step-connector"></div>
           <div class="step-num">01</div>
-          <div class="step-title">리서치</div>
-          <div class="step-desc">시장 분석과 사용자 인터뷰로 단단한 기초를 다짐.</div>
+          <div class="step-title">착수</div>
+          <div class="step-desc">1월 6일 킥오프. 2주 안에 이탈 구간 진단을 마침.</div>
         </div>
         <div class="timeline-step">
           <div class="step-connector"></div>
           <div class="step-num">02</div>
-          <div class="step-title">컨셉</div>
-          <div class="step-desc">무드보드와 스케치로 시각 방향을 잡음.</div>
+          <div class="step-title">시안 확정</div>
+          <div class="step-desc">2월 6일 경영진 보고에서 시안 1개를 확정함.</div>
         </div>
         <div class="timeline-step">
           <div class="step-connector"></div>
           <div class="step-num">03</div>
-          <div class="step-title">빌드</div>
-          <div class="step-desc">주간 리뷰를 거치며 디테일까지 완성함.</div>
+          <div class="step-title">출시</div>
+          <div class="step-desc">4월 1일 새 로고와 온보딩을 전 사용자에게 적용함.</div>
         </div>
         <div class="timeline-step">
           <div class="step-num">04</div>
-          <div class="step-title">론칭</div>
-          <div class="step-desc">배포를 지원하고 성과를 살피며 최적화를 이어감.</div>
+          <div class="step-title">중간 점검</div>
+          <div class="step-desc">7월 첫 주 이탈률이 33% 아래인지 확인함.</div>
         </div>
+      </div>
       </div>
     </section>
 
     <!-- SLIDE 8: Statistics / Numbers -->
     <section class="slide slide-8">
-      <div class="slide-header">
-        <div class="nb-label nb-label-green">숫자로 보기</div>
-        <h2 class="nb-heading-lg" style="margin-top: 16px;">한눈에 보는 성과</h2>
+      <div class="hd">
+        <div class="nb-label nb-label-green">수행 실적</div>
+        <h2 class="hd-title" data-hd="title">최근 3년 리브랜딩 46건에서 첫 주 이탈률을 평균 9%포인트 낮춤</h2>
+        <p class="hd-sub" data-hd="sub">스튜디오 블록스 수행 실적 4개 지표(2024~2026년)</p>
       </div>
+      <div class="bd" data-hd="body">
       <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-deco" style="background: var(--pink);"></div>
-          <div class="stat-number">98%</div>
-          <div class="stat-label">고객 만족도</div>
+          <div class="stat-number">46건</div>
+          <div class="stat-label">구독 서비스 리브랜딩</div>
         </div>
         <div class="stat-card">
           <div class="stat-deco" style="background: var(--blue);"></div>
-          <div class="stat-number">14</div>
-          <div class="stat-label">업계 수상</div>
+          <div class="stat-number">−9%p</div>
+          <div class="stat-label">첫 주 이탈률 평균 변화</div>
         </div>
         <div class="stat-card">
           <div class="stat-deco" style="background: var(--green);"></div>
-          <div class="stat-number">3.2x</div>
-          <div class="stat-label">평균 ROI 증가율</div>
+          <div class="stat-number">87%</div>
+          <div class="stat-label">재계약률</div>
         </div>
         <div class="stat-card">
           <div class="stat-deco" style="background: var(--yellow);"></div>
-          <div class="stat-number">50+</div>
-          <div class="stat-label">팀 구성원</div>
+          <div class="stat-number">38명</div>
+          <div class="stat-label">스튜디오 인원</div>
         </div>
+      </div>
       </div>
     </section>
 
     <!-- SLIDE 9: Team / Grid -->
     <section class="slide slide-9">
-      <div class="slide-header">
-        <div class="nb-label nb-label-pink">팀 소개</div>
-        <h2 class="nb-heading-lg" style="margin-top: 16px;">함께 만든 사람들</h2>
+      <div class="hd">
+        <div class="nb-label nb-label-pink">투입 인력</div>
+        <h2 class="hd-title" data-hd="title">전담 6명이 진단부터 출시 후 8주까지 맡음</h2>
+        <p class="hd-sub" data-hd="sub">투입 인력 6명의 역할과 담당 업무</p>
       </div>
+      <div class="bd" data-hd="body">
       <div class="team-grid">
         <div class="team-card">
           <div class="team-avatar">
@@ -1514,7 +1594,7 @@
           </div>
           <div class="team-name">김지훈</div>
           <div class="team-role">크리에이티브 리드</div>
-          <div class="team-bio">프로젝트 전반의 시각 방향을 잡고 일관된 흐름을 유지함.</div>
+          <div class="team-bio">브랜드 방향을 정하고 경영진 보고를 맡음.</div>
         </div>
         <div class="team-card">
           <div class="team-avatar">
@@ -1533,7 +1613,7 @@
           </div>
           <div class="team-name">이서연</div>
           <div class="team-role">기술 디렉터</div>
-          <div class="team-bio">디자인을 안정적인 기술 구조와 워크플로로 옮김.</div>
+          <div class="team-bio">디자인 체계를 제품 코드 구조에 맞춤.</div>
         </div>
         <div class="team-card">
           <div class="team-avatar">
@@ -1549,7 +1629,7 @@
           </div>
           <div class="team-name">박민준</div>
           <div class="team-role">전략가</div>
-          <div class="team-bio">리서치와 분석으로 비즈니스 목표와 사용자 니즈를 이음.</div>
+          <div class="team-bio">가입 로그 분석과 이탈 고객 인터뷰를 맡음.</div>
         </div>
         <div class="team-card">
           <div class="team-avatar">
@@ -1568,7 +1648,7 @@
           </div>
           <div class="team-name">정수아</div>
           <div class="team-role">프로듀서</div>
-          <div class="team-bio">일정과 예산, 팀 간 협업을 챙기며 흐름을 만듦.</div>
+          <div class="team-bio">일정과 예산, 모아노트 제품팀과의 협업을 관리함.</div>
         </div>
         <div class="team-card">
           <div class="team-avatar">
@@ -1584,7 +1664,7 @@
           </div>
           <div class="team-name">최도윤</div>
           <div class="team-role">디자이너</div>
-          <div class="team-bio">사용자가 닿는 모든 화면을 디테일까지 설계함.</div>
+          <div class="team-bio">새 온보딩 4단계 화면을 설계함.</div>
         </div>
         <div class="team-card">
           <div class="team-avatar">
@@ -1603,19 +1683,20 @@
           </div>
           <div class="team-name">한지유</div>
           <div class="team-role">개발자</div>
-          <div class="team-bio">디자인에 움직임을 더해 살아 있는 화면으로 만듦.</div>
+          <div class="team-bio">시제품 구현과 A/B 테스트 환경을 맡음.</div>
         </div>
+      </div>
       </div>
     </section>
 
     <!-- SLIDE 10: Closing -->
-    <section class="slide slide-10">
+    <section data-hd-skip class="slide slide-10">
       <div class="deco-dots-bottom"></div>
       <div class="close-frame">
         <div class="deco-star"></div>
-        <h2 class="close-title">대담한 작업을<br>함께 만듦</h2>
-        <p class="close-subtitle">다음 프로젝트, 함께 시작하시겠습니까?</p>
-        <a class="close-btn" href="#">연락하기</a>
+        <h2 class="close-title">착수 결정은<br>12월 20일까지</h2>
+        <p class="close-subtitle">승인하면 1월 6일에 착수해 4월 1일에 출시함. 문의: 박민준 전략가</p>
+        <a class="close-btn" href="#">착수 승인 요청</a>
       </div>
     </section>
 
@@ -1624,14 +1705,14 @@
   <script>
     let currentSlide = 0;
     const slides = document.querySelectorAll('.slide');
-    const counter = document.getElementById('slideCounter');
     const totalSlides = slides.length;
 
+    /* 공통 스크롤 모드와 전체화면 전환이 부르는 장 이동(0부터) */
+    window.showSlide = function (i) { currentSlide = i; updateSlide(); };
     function updateSlide() {
       slides.forEach((slide, index) => {
         slide.classList.toggle('active', index === currentSlide);
       });
-      counter.textContent = String(currentSlide + 1).padStart(2, '0') + ' / ' + String(totalSlides).padStart(2, '0');
     }
 
     function nextSlide() {
@@ -1678,55 +1759,330 @@
   </script>
 
 </div>
-<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
-<div class="sl-fs" role="toolbar" aria-label="화면 조작">
-  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
+  <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <span class="sl-nav-count" aria-live="polite"><span class="sl-nav-cur">1</span> / <span class="sl-nav-total">1</span></span>
+  <button class="sl-nav-btn sl-nav-next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+  <span class="sl-nav-div" aria-hidden="true"></span>
+  <button class="sl-nav-btn sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
     <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
     <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
   </button>
 </div>
 <style>
-  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
-  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
-  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
-  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
-  .sl-fs-btn:focus { outline: none; }
-  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
+  @media screen {
+    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+    html.sl-black body::before, html.sl-black body::after { display: none !important; }
+  }
+  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+  .sl-nav-btn:focus { outline: none; }
+  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
   .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
   :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
-  @media print { .sl-fs { display: none !important; } }
+  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
+     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
+  @media screen {
+    html.sl-pending .sl-frame { visibility: hidden; }
+    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+  }
+  @media print { .sl-cell { display: contents !important; } }
 </style>
 <script>
 (function () {
-  var bar = document.querySelector('.sl-fs');
-  var btn = bar.querySelector('.sl-fs-btn');
+  var d = document, root = d.documentElement, W = window;
+  var bar = d.querySelector('.sl-nav');
+  var frame = d.querySelector('.sl-frame');
+  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+
+  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
+  if (frame) {
+    var cs = getComputedStyle(d.body);
+    var bg = cs.backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+      frame.style.backgroundImage = cs.backgroundImage;
+      frame.style.backgroundSize = cs.backgroundSize;
+      frame.style.backgroundRepeat = cs.backgroundRepeat;
+      frame.style.backgroundPosition = cs.backgroundPosition;
+    }
+    root.classList.add('sl-black');
+  }
+
+  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
+  var C = W.SL_SCROLL || {};
+  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  if (canScroll) root.classList.add('sl-pending');
+
+  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
+  function slides() {
+    var scope = frame || d;
+    var all = scope.querySelectorAll(C.slides || '.slide');
+    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+  }
+  function shown(el) {
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+  }
+  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+
+  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
+  function presIndex() {
+    var l = slides(), i;
+    if (C.current) return clamp(C.current(), l.length);
+    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+    return 0;
+  }
+  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+  function presGo(i) {
+    if (C.go) return C.go(i);
+    if (typeof W.showSlide === 'function') return W.showSlide(i);
+    var n = slides().length, k;
+    for (k = 0; k < n; k++) key('ArrowLeft', 37);
+    for (k = 0; k < i; k++) key('ArrowRight', 39);
+  }
+
+  /* ===== 스크롤 모드 ===== */
+  function mark(s, on) {
+    if (act) s.classList.toggle(act, on);
+    s.classList.toggle('sl-seen', on);
+  }
+  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
+  function reveal(k) {
+    if (seen[k]) return;
+    seen[k] = true;
+    var s = list[k];
+    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+    if (fn) {
+      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
+      var els = [];
+      list.forEach(function (el, j) {
+        els.push(el);
+        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+      });
+      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+      var y = W.scrollY, url = location.href;
+      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
+      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+      els.forEach(function (el, j) {
+        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+      });
+      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+      if (W.scrollY !== y) W.scrollTo(0, y);
+    }
+    mark(s, true);
+  }
+  function onIO(entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+    });
+  }
+  function scrollCur() {
+    var n = cells.length;
+    if (!n) return 0;
+    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+    var h = cells[0].getBoundingClientRect().height;
+    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+    return c;
+  }
+  function toCell(i, smooth) {
+    var c = cells[clamp(i, cells.length)];
+    if (!c) return;
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function enterScroll(i) {
+    if (scrollOn || !canScroll) return;
+    list = slides();
+    if (!list.length) return;
+    scrollOn = true;
+    if (seen.length !== list.length) seen = list.map(function () { return false; });
+    i = clamp(i, list.length);
+    seen[i] = true;
+    cells = list.map(function (s) {
+      var c = d.createElement('div');
+      c.className = 'sl-cell';
+      if (cellBg) c.style.cssText = cellBg;
+      s.parentNode.insertBefore(c, s);
+      c.appendChild(s);
+      return c;
+    });
+    root.classList.add('sl-scroll');
+    list.forEach(function (s, k) { mark(s, seen[k]); });
+    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+    cells.forEach(function (c) { io.observe(c); });
+    toCell(i, false);
+    cur = i;
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function leaveScroll() {
+    if (!scrollOn) return;
+    var i = scrollCur();
+    io.disconnect();
+    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+    cells = [];
+    scrollOn = false;
+    root.classList.remove('sl-scroll');
+    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+    W.scrollTo(0, 0);
+    presGo(i);
+    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function scrollStep(dir) {
+    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+    aim = clamp(base + dir, cells.length);
+    aimAt = Date.now();
+    toCell(aim, true);
+  }
+  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+
+  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
+  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+  guard('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key;
+    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+    e.stopImmediatePropagation();
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+  });
+  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+  });
+  guard('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+    var go = t.closest('[data-go]');
+    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+  });
+
+  function sync() {
+    var l = scrollOn ? list : slides(), c = 0;
+    if (scrollOn) c = cur;
+    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+    curEl.textContent = l.length ? c + 1 : 0;
+    totalEl.textContent = l.length;
+    prevBtn.disabled = c <= 0;
+    nextBtn.disabled = c >= l.length - 1;
+  }
+  function step(dir) {
+    if (scrollOn) { scrollStep(dir); return; }
+    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+    setTimeout(sync, 60); setTimeout(sync, 400);
+  }
+  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
+  function toggleFs() {
+    if (!hasFsApi) {
+      if (!canScroll) return;
+      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+      root.classList.toggle('sl-fake', fake);
+      return;
+    }
+    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+  function onFs() {
+    if (isFs()) leaveScroll();
+    else if (!fake) enterScroll(presIndex());
+  }
+  d.addEventListener('fullscreenchange', onFs);
+  d.addEventListener('webkitfullscreenchange', onFs);
+  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+
   var timer = null;
   function show() {
+    sync();
     bar.setAttribute('data-visible', '');
     clearTimeout(timer);
     timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
   }
-  function toggle() {
-    var d = document;
-    if (d.fullscreenElement || d.webkitFullscreenElement) {
-      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-    } else {
-      var el = d.documentElement;
-      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-    }
-  }
-  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
-  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
     bar.addEventListener(t, function (e) { e.stopPropagation(); });
   });
   bar.addEventListener('mouseleave', show);
-  document.addEventListener('mousemove', show, { passive: true });
-  document.addEventListener('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    var t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  d.addEventListener('mousemove', show, { passive: true });
+  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+  d.addEventListener('keydown', function (e) {
+    setTimeout(sync, 60); setTimeout(sync, 400);
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'Escape' && fake) toggleFs();
   });
+  var ticking = 0;
+  W.addEventListener('scroll', function () {
+    if (!scrollOn || ticking) return;
+    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+  }, { passive: true });
+  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
+  var pending = 0;
+  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+  d.addEventListener('transitionend', later, true);
+  W.addEventListener('load', sync);
+
+  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
+  function start() {
+    list = slides();
+    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+    if (canScroll && !isFs()) {
+      var fc = getComputedStyle(frame);
+      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+      enterScroll(h ? h - 1 : presIndex());
+    }
+    root.classList.remove('sl-pending');
+    sync();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 </body>

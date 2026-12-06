@@ -1,0 +1,66 @@
+{
+  "slug": "amber-scope",
+  "name": "시장 분석 리포트",
+  "aliases": [
+    "앰버 스코프",
+    "시장 리포트",
+    "연간 리포트",
+    "데이터 리포트"
+  ],
+  "tagline": "인디고 블랙 바탕에 앰버 단색과 계측선으로 핵심 구간을 부각하는 시장 리포트입니다.",
+  "mood": [
+    "정밀한",
+    "차분한",
+    "데이터 중심",
+    "계측기 같은",
+    "야간 관측"
+  ],
+  "occasion": [
+    "연간 시장 리포트",
+    "산업 동향 보고",
+    "경영진 데이터 브리핑",
+    "수요 전망 보고",
+    "전략연구소 정기 시장 보고"
+  ],
+  "tone": [
+    "분석적",
+    "절제된",
+    "임원급",
+    "근거 중심"
+  ],
+  "formality": "high",
+  "density": "medium",
+  "palette": {
+    "bg": "#0D0F1E",
+    "accent": "#FFA91F",
+    "deep": "#080913",
+    "plate": "#12152A",
+    "ink": "#ECE8DC",
+    "muted": "#9896AC",
+    "grey_series": "#4A4D68",
+    "description": "인디고 블랙 바탕 위 나트륨 앰버 한 색만 결론 값에 쓰고, 나머지 계열은 인디고 회색 단계와 1px 계측선으로 나눈다. 큰 숫자 한 장만 앰버 전면 바탕으로 뒤집는다",
+    "on_amber_2": "#4A3412",
+    "print": {
+      "bg": "#FFFFFF",
+      "ink": "#14162A",
+      "accent": "#A86400",
+      "description": "인쇄할 때는 흰 종이 바탕, 먹색 글자, 짙은 앰버 강조로 바뀜"
+    }
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "dark",
+  "best_for": "연간 시장 리포트, 산업 데이터 브리핑, 수요 전망과 시나리오 보고처럼 시계열 숫자와 전망 범위를 경영진에게 보여 주는 발표에 적합함.",
+  "avoid_for": "감성 브랜딩, 제품 출시 행사, 사진 중심 발표처럼 데이터보다 분위기가 중요한 자리에는 건조하게 보일 수 있음.",
+  "slide_count": 12,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "deck-observatory-timeline",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

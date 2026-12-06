@@ -3,26 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>숲속 그린 - AI ROASTING</title>
+    <title>브랜드 전략 제안 - AI ROASTING</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!--
-      Grove style uses four font families:
-        1. Playfair Display    — editorial serif for headlines, italic in coral for accent emphasis
-        2. Jost                — clean light grotesque for body copy (weight 300 — the "good paper" feel)
-        3. JetBrains Mono      — labels, metadata, vertical sidebar text
-        4. Noto Serif SC / Noto Sans SC — Chinese fallbacks for every role
+      글꼴은 Pretendard 하나다. 위계는 굵기로 낸다.
+        헤드라인과 디스플레이 600(강조 em은 400, 코랄), 본문 400, 라벨 500.
     -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Playfair+Display:wght@400;500&family=JetBrains+Mono:wght@300;400&family=Noto+Serif+SC:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
 
     <style>
       /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE A · TOKENS  —  GROVE STYLE                                     ║
+   ║  ZONE A · TOKENS, GROVE STYLE                                     ║
    ║                                                                      ║
    ║  Replace this block to change the visual style entirely.             ║
    ║  Every color, font, and size in this file reads from these vars.     ║
@@ -30,11 +21,11 @@
    ╚══════════════════════════════════════════════════════════════════════╝ */
       :root {
         /* ── Palette ──────────────────────────────────────────────────────── */
-        /* Deep forest green: grounded, considered, editorial — the Grove base */
+        /* Deep forest green: grounded, considered, editorial, the Grove base */
         --c-bg: #192b1b;
         /* Slightly lighter forest green for secondary dark surfaces */
         --c-bg-alt: #1e3221;
-        /* Warm parchment: light slide background — feels like good paper */
+        /* Warm parchment: light slide background, feels like good paper */
         --c-bg-light: #e8e4d6;
         /* Slightly cooler parchment for secondary light surfaces */
         --c-bg-light-alt: #dedad0;
@@ -43,7 +34,7 @@
         --c-fg: #d4cfbf;
         /* Secondary text on dark: muted cream at 60% opacity */
         --c-fg-2: rgba(212, 207, 191, 0.6);
-        /* Tertiary / hint text on dark: 32% opacity — near-invisible */
+        /* Tertiary / hint text on dark: 32% opacity, near-invisible */
         --c-fg-3: rgba(212, 207, 191, 0.32);
         /* Primary text on light: forest green near-black */
         --c-fg-light: #192b1b;
@@ -52,7 +43,7 @@
         /* Tertiary text on light */
         --c-fg-light-3: rgba(25, 43, 27, 0.33);
 
-        /* Accent: terracotta coral — the single warm note; used sparingly */
+        /* Accent: terracotta coral, the single warm note; used sparingly */
         --c-accent: #c8524a;
         /* Dividers on dark: faint cream border at 12% opacity */
         --c-border: rgba(212, 207, 191, 0.12);
@@ -60,37 +51,43 @@
         --c-border-light: rgba(25, 43, 27, 0.14);
 
         /* ── Typography ──────────────────────────────────────────────────── */
-        /* Display + Heading: Playfair Display — editorial serif.
-           Italic in accent coral is the Grove signature move.
-           NEVER use weight 700 or bold on a serif in Grove. */
-        --f-display: "Playfair Display", "Pretendard Variable", "Pretendard", "Noto Serif SC", Georgia, serif;
-        --f-heading: "Playfair Display", "Pretendard Variable", "Pretendard", "Noto Serif SC", Georgia, serif;
-        /* Body: Jost weight 300 — light grotesque that steps back so the serif leads */
-        --f-body: "Pretendard Variable", "Pretendard", "Jost", "Noto Sans SC", system-ui, sans-serif;
-        /* Mono: JetBrains Mono — labels, vertical sidebar text, metadata */
-        --f-mono: "JetBrains Mono", monospace;
+        /* 모든 역할이 Pretendard 하나. 변수 이름은 역할 구분으로만 남음 */
+        --f-display: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        --f-heading: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        --f-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        --f-mono: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
         /* ── Type Scale ───────────────────────────────────────────────────── */
         /* vw units keep all sizes proportional regardless of window width */
-        --sz-display: 10cqw; /* hero cover title — very large, commanding */
+        --sz-display: 10cqw; /* hero cover title, very large, commanding */
         --sz-h1: 5.5cqw; /* chapter and statement titles */
         --sz-h2: 3.2cqw; /* slide headlines */
         --sz-h3: 2cqw; /* sub-headlines, compare panel titles */
         --sz-lead: 1.45cqw; /* lead paragraph */
         --sz-body: 1.05cqw; /* body text, bullets */
-        --sz-caption: 0.82cqw; /* captions, footnotes, chart sources */
-        --sz-label: 0.7cqw; /* chrome labels, kickers, mono metadata */
+        --sz-caption: 0.94cqw; /* captions, footnotes, chart sources */
+        --sz-label: 0.94cqw; /* chrome labels, kickers, mono metadata */
 
         /* ── Spacing ─────────────────────────────────────────────────────── */
-        /* Grove is intentionally spacious — breathing room is the aesthetic */
+        /* Grove is intentionally spacious, breathing room is the aesthetic */
         --pad-x: 8cqw; /* horizontal slide padding */
         --pad-y: 6.5cqh; /* vertical slide padding */
         --gap-lg: 4.5cqh; /* between major content sections */
         --gap-md: 2.8cqh; /* between related elements */
         --gap-sm: 1.4cqh; /* between tightly coupled elements */
 
+        /* ── Header block (SPEC4) ─────────────────────────────────────────── */
+        /* Every content slide: chrome, then a fixed-height header block
+           (headline on top, noun subtitle at the bottom), then the body.
+           1600x900: headline top 117px, subtitle top 261px,
+           subtitle to body 18px, body 306px to 783px. */
+        --hd-h: 23.03cqh; /* fixed header block height */
+        --hd-gap: 1.2cqh; /* minimum headline to subtitle gap */
+        --hd-sub-gap: 5.3cqh; /* subtitle to content gap */
+        --sz-sub: 1.2cqw; /* subtitle size */
+
         /* ── Motion ──────────────────────────────────────────────────────── */
-        /* Slide pan: sharp and deliberate — Grove moves with intention */
+        /* Slide pan: sharp and deliberate, Grove moves with intention */
         --ease-slide: cubic-bezier(0.77, 0, 0.175, 1);
         --dur-slide: 0.9s;
         /* Element entrance: spring-y ease-out for content reveals */
@@ -99,7 +96,7 @@
       }
 
       /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  ZONE B · ENGINE — DO NOT MODIFY                                     ║
+   ║  ZONE B · ENGINE, DO NOT MODIFY                                     ║
    ║                                                                      ║
    ║  Layout engine, transitions, animation system, navigation.           ║
    ║  Touching this breaks the mechanics.                                 ║
@@ -122,7 +119,7 @@
         word-break: keep-all;
       }
 
-      /* Deck container — all slides sit side by side in one horizontal strip */
+      /* Deck container, all slides sit side by side in one horizontal strip */
       #deck {
         display: flex;
         height: 100cqh;
@@ -130,7 +127,7 @@
         will-change: transform;
       }
 
-      /* Slide base — each slide occupies exactly one full viewport */
+      /* Slide base, each slide occupies exactly one full viewport */
       .slide {
         flex: 0 0 100cqw;
         width: 100cqw;
@@ -181,7 +178,7 @@
         animation-name: kScaleIn;
       }
 
-      /* Staggered delays via data-delay attribute (0–6) */
+      /* Staggered delays via data-delay attribute (0~6) */
       [data-delay="0"] {
         animation-delay: 0s;
       }
@@ -253,67 +250,36 @@
         }
       }
 
-      /* ── Navigation UI ───────────────────────────────────────────────── */
-      #nav-dots {
-        position: fixed;
-        bottom: 24px;
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        gap: 7px;
-        z-index: 100;
-      }
-      .nav-dot {
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        border: none;
-        background: rgba(255, 255, 255, 0.22);
-        cursor: pointer;
-        transition:
-          background 0.3s,
-          transform 0.3s;
-        padding: 0;
-      }
-      .nav-dot.is-active {
-        background: rgba(255, 255, 255, 0.8);
-        transform: scale(1.4);
-      }
 
-      /* Disabled: the slide-foot bar already shows "NN / TT" on every
-         slide; the fixed counter at the viewport edge was a duplicate. */
-      #slide-counter {
-        display: none;
-      }
 
       /* ╔══════════════════════════════════════════════════════════════════════╗
    ║  ZONE C · TYPOGRAPHY                                                 ║
    ╚══════════════════════════════════════════════════════════════════════╝ */
 
-      /* Display: Playfair 400 — the Grove rule: never bold on serif */
+      /* Display: Pretendard 600 */
       .display {
         font-family: var(--f-display);
         font-size: var(--sz-display);
-        font-weight: 400;
+        font-weight: 600;
         line-height: 1;
         letter-spacing: -0.01em;
       }
       .h1 {
         font-family: var(--f-heading);
         font-size: var(--sz-h1);
-        font-weight: 400;
+        font-weight: 600;
         line-height: 1.1;
       }
       .h2 {
         font-family: var(--f-heading);
         font-size: var(--sz-h2);
-        font-weight: 400;
+        font-weight: 600;
         line-height: 1.2;
       }
       .h3 {
         font-family: var(--f-heading);
         font-size: var(--sz-h3);
-        font-weight: 400;
+        font-weight: 600;
         line-height: 1.3;
       }
 
@@ -328,29 +294,29 @@
       .lead {
         font-family: var(--f-body);
         font-size: var(--sz-lead);
-        font-weight: 300;
+        font-weight: 400;
         line-height: 1.65;
       }
       .body {
         font-family: var(--f-body);
         font-size: var(--sz-body);
-        font-weight: 300;
+        font-weight: 400;
         line-height: 1.75;
       }
       .caption {
         font-family: var(--f-body);
         font-size: var(--sz-caption);
-        font-weight: 300;
+        font-weight: 400;
         line-height: 1.55;
       }
       .label {
         font-family: var(--f-mono);
         font-size: var(--sz-label);
-        font-weight: 300;
+        font-weight: 500;
         letter-spacing: 0.12em;
       }
 
-      /* Muted text — adapts to dark/light context automatically */
+      /* Muted text, adapts to dark/light context automatically */
       .muted {
         color: var(--c-fg-2);
       }
@@ -361,7 +327,7 @@
         color: var(--c-fg-light-2);
       }
 
-      /* Bullet list — clean coral dash leaders, Jost 300 */
+      /* Bullet list, clean coral dash leaders, Pretendard 400 */
       .bullet-list {
         list-style: none;
         display: flex;
@@ -369,7 +335,7 @@
         gap: var(--gap-md);
         font-family: var(--f-body);
         font-size: var(--sz-body);
-        font-weight: 300;
+        font-weight: 400;
         line-height: 1.65;
         padding-left: 0;
       }
@@ -380,7 +346,7 @@
       }
       /* Coral em-dash replaces bullet point */
       .bullet-list li::before {
-        content: "—";
+        content: ""; display: inline-block; width: 0.9em; height: 0.09em; background: currentColor; vertical-align: 0.3em; align-self: start; margin-top: 0.72em;
         color: var(--c-accent);
         font-family: var(--f-mono);
       }
@@ -406,12 +372,16 @@
         border-top: 1px solid var(--c-border);
         margin-top: var(--gap-md);
       }
+      /* 빈 꼬리말도 한 줄 높이를 지켜 콘텐츠 끝선이 모든 장에서 같게 한다(쪽 번호는 두지 않음) */
+      .slide-foot .label:empty::before {
+        content: "\00a0";
+      }
       .light .slide-chrome,
       .light .slide-foot {
         border-color: var(--c-border-light);
       }
 
-      /* Layouts that are chromeless — no top bar or footer */
+      /* Layouts that are chromeless, no top bar or footer */
       .slide--cover .slide-chrome,
       .slide--cover .slide-foot,
       .slide--chapter .slide-chrome,
@@ -427,8 +397,8 @@
    ║  ZONE E · GROVE COMPONENTS + LAYOUT PATTERNS                        ║
    ╚══════════════════════════════════════════════════════════════════════╝ */
 
-      /* ── Grove: large decorative watermark number ────────────────────────── */
-      /* Massive serif digit in the background — compositional texture, not UI.
+      /* ── Grove: section-number watermark (chapter dividers only) ────────────────────────── */
+      /* Massive serif digit in the background, compositional texture, not UI.
          Near-invisible: only 6% opacity. Positions in bottom-right corner. */
       .grove-num {
         font-family: var(--f-display);
@@ -452,7 +422,7 @@
       /* Disabled: vertical/rotated sidebar text was added as a chapter-tab
          decoration but read as overflow / clutter on most viewports.
          Hidden across the deck; the slide-chrome bar and slide-foot already
-         provide section name and page number. */
+         provide the section name. */
       .grove-sidebar {
         display: none !important;
       }
@@ -498,7 +468,7 @@
       }
 
       /* ── Image placeholder ────────────────────────────────────────────── */
-      /* Used in place of <img> tags — marks where real images will go */
+      /* Used in place of <img> tags, marks where real images will go */
       .img-placeholder {
         background: var(--c-bg-alt);
         display: flex;
@@ -518,7 +488,7 @@
       }
 
       /* ── Decorative rule lines ────────────────────────────────────────── */
-      /* Short coral horizontal rule — a compositional beat between kicker and headline */
+      /* Short coral horizontal rule, a compositional beat between kicker and headline */
       .rule {
         width: 36px;
         height: 1px;
@@ -542,7 +512,7 @@
       }
 
       /* ── 1. COVER ───────────────────────────────────────────────────────── */
-      /* Chromeless — flex column, fills full viewport height */
+      /* Chromeless, flex column, fills full viewport height */
       .slide--cover {
         display: flex;
         flex-direction: column;
@@ -574,6 +544,7 @@
 
       /* ── 3. STATEMENT ───────────────────────────────────────────────────── */
       .slide--statement .statement-body {
+        height: 100%;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -614,7 +585,7 @@
         justify-content: center;
         gap: var(--gap-lg);
       }
-      /* Three grove-stat cards in a row — generous spacing between them */
+      /* Three grove-stat cards in a row, generous spacing between them */
       .stats-row {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -644,7 +615,7 @@
       }
 
       /* ── 7. QUOTE ───────────────────────────────────────────────────────── */
-      /* Chromeless — the emotional centerpiece of the deck */
+      /* Chromeless, the emotional centerpiece of the deck */
       .slide--quote {
         display: flex;
         flex-direction: column;
@@ -716,7 +687,7 @@
       }
 
       /* ── 9. END ─────────────────────────────────────────────────────────── */
-      /* Chromeless — closes the deck with generosity of space */
+      /* Chromeless, closes the deck with generosity of space */
       .slide--end {
         display: flex;
         flex-direction: column;
@@ -864,15 +835,74 @@
         background: transparent;
       }
       /* Source attribution below chart */
+      /* 주석과 출처는 12px(1600x900 기준), 굵기 400, 보조 회색. 15px 하한의 유일한 예외다 */
       .chart-source {
         flex-shrink: 0;
         font-family: var(--f-mono);
-        font-size: var(--sz-caption);
+        font-size: 0.75cqw;
+        font-weight: 400;
         color: var(--c-fg-3);
         letter-spacing: 0.06em;
         margin-top: var(--gap-sm);
       }
       .light .chart-source {
+        color: var(--c-fg-light-3);
+      }
+
+      /* ── SPEC4 · fixed header block ─────────────────────────────────── */
+      /* Content slides: chrome / header block / body / foot. The header
+         block height never changes, so the body starts and ends on the
+         same lines on every content slide. */
+      .slide:has(> .hd) {
+        grid-template-rows: auto var(--hd-h) minmax(0, 1fr) auto;
+      }
+      .hd {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: var(--hd-gap);
+        padding-bottom: var(--hd-sub-gap);
+        box-sizing: border-box;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .hd .h2 {
+        font-size: var(--sz-h2);
+        line-height: 1.2;
+        font-weight: 700;
+        max-width: 100%;
+      }
+      .hd-sub {
+        margin-top: auto;
+        font-family: var(--f-body);
+        font-size: 1.5cqw;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        line-height: 1.4;
+        color: var(--c-fg);
+      }
+      .light .hd-sub {
+        color: var(--c-fg-light);
+      }
+      .slide:has(> .hd) .slide-chrome {
+        margin-bottom: 0.7cqh;
+      }
+      /* Statement slides keep a large serif line inside the body */
+      .statement-line {
+        font-family: var(--f-heading);
+        font-size: min(3.8cqw, 7cqh);
+        font-weight: 400;
+        line-height: 1.2;
+        max-width: 72%;
+      }
+      .statement-line em {
+        font-style: normal;
+        color: var(--c-accent);
+      }
+      .statement-line .was {
+        color: var(--c-fg-3);
+      }
+      .light .statement-line .was {
         color: var(--c-fg-light-3);
       }
     </style>
@@ -888,6 +918,13 @@
     contain: layout;
     overflow: hidden;
   }
+  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
+  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
   @page { size: 1600px 900px; margin: 0; }
   @media print {
     .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
@@ -897,27 +934,21 @@
 
   <body>
 <div class="sl-frame">
-    <!-- NAV DOTS: generated by JS -->
-    <nav id="nav-dots"></nav>
-    <!-- SLIDE COUNTER: generated by JS -->
-    <div id="slide-counter"></div>
 
     <!-- ═══════════════════════════════════════════════════════════════════════
-         DECK — all slides live here, side by side in one horizontal strip
+         DECK, all slides live here, side by side in one horizontal strip
          ═══════════════════════════════════════════════════════════════════════ -->
     <div id="deck">
       <!-- ═══════ SLIDE 1 · COVER dark ══════════════════════════════════════
            Chromeless. grove-sidebar rotated along left edge.
-           grove-num watermark "01" in bottom-right corner.
-           Display title in Playfair 400 with italic coral emphasis word.
+           no page number on the slide.
+           Display title in Pretendard 600 with italic coral emphasis word.
            ══════════════════════════════════════════════════════════════════ -->
-      <section class="slide dark slide--cover">
+      <section data-hd-skip class="slide dark slide--cover">
         <!-- Vertical sidebar label: rotated text on the left edge -->
         <div class="grove-sidebar" data-anim="fade-in" data-delay="0">
-          전략 · 프레젠테이션
+          브랜드 전략 · 경영진 보고
         </div>
-        <!-- Watermark number: near-invisible serif "01" in background -->
-        <div class="grove-num">01</div>
 
         <!-- Main content: grows to fill, centers vertically -->
         <div
@@ -931,7 +962,7 @@
         >
           <!-- Studio name kicker: mono uppercase, coral -->
           <div class="kicker" data-anim="fade-in" data-delay="1">
-            [스튜디오명] · [연도]
+            그로브 파트너스 · 2026
           </div>
           <!-- Short coral rule revealing right -->
           <div
@@ -940,23 +971,23 @@
             data-delay="2"
             style="margin: var(--gap-sm) 0"
           ></div>
-          <!-- h1 headline: Playfair 400, max 55% width, italic em in coral -->
+          <!-- h1 headline: Pretendard 600, max 55% width, italic em in coral -->
           <h1
             class="h1"
             style="max-width: 55%; margin-top: var(--gap-md)"
             data-anim="fade-up"
             data-delay="3"
           >
-            [프레젠테이션 제목을 <em>여기에</em> 입력]
+            솔길 브랜드 운영을 광고에서 <em>크루</em> 중심으로 바꾸는 안
           </h1>
-          <!-- Lead subtitle: Jost 300, muted, generous line-height -->
+          <!-- Lead subtitle: Pretendard 400, muted, generous line-height -->
           <p
             class="lead muted"
             style="max-width: 40%; margin-top: var(--gap-md)"
             data-anim="fade-up"
             data-delay="4"
           >
-            [대상 또는 상황]을 위한 [작업 유형]임. [월, 연도].
+            솔길 경영회의 보고 자료. 2026년 12월.
           </p>
         </div>
 
@@ -971,8 +1002,8 @@
           data-anim="fade-in"
           data-delay="5"
         >
-          <span class="label muted">[작성자]</span>
-          <span class="label muted">[대외비]</span>
+          <span class="label muted">그로브 파트너스 브랜드전략팀</span>
+          <span class="label muted">대외비</span>
         </div>
       </section>
 
@@ -980,7 +1011,7 @@
            Section 01 divider. Giant watermark number creates depth.
            Kicker shows "01 / CONTEXT" then rule then h1 title.
            ══════════════════════════════════════════════════════════════════ -->
-      <section class="slide dark slide--chapter">
+      <section data-hd-skip class="slide dark slide--chapter">
         <!-- Watermark: massive near-invisible "01" in background -->
         <div class="grove-num">01</div>
         <!-- Section kicker: "01 / CONTEXT" in mono coral -->
@@ -989,70 +1020,72 @@
         </div>
         <!-- Short coral rule -->
         <div class="chapter-rule" data-anim="reveal-right" data-delay="1"></div>
-        <!-- Chapter title: Playfair 400, max 62% width -->
+        <!-- Chapter title: Pretendard 600, max 62% width -->
         <h1
           class="h1"
           style="max-width: 62%; margin-bottom: var(--gap-md)"
           data-anim="fade-up"
           data-delay="2"
         >
-          판이 바뀌었음. 이제 어디에 <em>설</em>지 정해야 함.
+          광고비는 2.1배로 늘었지만 재구매율은 <em>제자리</em>임.
         </h1>
-        <!-- Supporting line: Jost 300 muted -->
+        <!-- Supporting line: Pretendard 400 muted -->
         <p
           class="lead muted"
           style="max-width: 48%"
           data-anim="fade-up"
           data-delay="3"
         >
-          시장과 기회의 위치를 솔직하게 짚어봄.
+          광고 효율과 재구매 현황(2023~2026년)
         </p>
       </section>
 
       <!-- ═══════ SLIDE 3 · STATEMENT dark ══════════════════════════════════
-           Single bold thesis — the most important idea in the deck.
+           Single bold thesis, the most important idea in the deck.
            One sentence, max 62% width. Italic coral emphasis word.
            grove-sidebar provides category context.
            ══════════════════════════════════════════════════════════════════ -->
       <section class="slide dark slide--statement">
         <!-- Vertical sidebar label -->
         <div class="grove-sidebar">논제</div>
-        <!-- Chrome bar: section name left, page number right -->
+        <!-- Chrome bar: section name left. No page number on slides; the nav bar shows it. -->
         <div class="slide-chrome">
           <span class="label muted" data-anim="fade-in" data-delay="0"
-            >핵심 인사이트</span
+            >핵심 진단</span
           >
-          <span class="label muted" data-anim="fade-in" data-delay="0">03</span>
         </div>
 
-        <div class="slide-body">
+        <div class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">
+            광고비 1원당 매출은 3년 새 <em>41%</em> 줄었음
+          </h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">
+            광고비와 매출, 광고비 대비 매출 추이(억 원, 배, 2023~2026년)
+          </p>
+        </div>
+
+        <div class="slide-body" data-hd="body">
           <div class="statement-body">
-            <div class="kicker" data-anim="fade-in" data-delay="1">
-              논거
+            <div class="kicker" data-anim="fade-in" data-delay="2">
+              3년간 변화
             </div>
             <div class="rule" data-anim="reveal-right" data-delay="2"></div>
             <!-- Main thesis: large serif, generous white space around it -->
-            <h1
-              class="h1"
-              style="max-width: 62%"
-              data-anim="fade-up"
-              data-delay="3"
-            >
-              앞으로 10년을 이끌 브랜드는 최고의 제품을 만든 곳이 아님.
-              가장 깊이 <em>이해</em>하는 곳임.
-            </h1>
+            <p class="statement-line" data-anim="fade-up" data-delay="3">
+              <span class="was">광고비는 60억 원에서 126억 원으로 늘었음.</span><br />
+              매출은 <em>24%</em> 느는 데 그침.
+            </p>
           </div>
         </div>
 
         <div class="slide-foot">
           <span class="label muted"></span>
-          <span class="label muted">03 / 12</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 4 · SPLIT light ═════════════════════════════════════
            Text left, image placeholder right.
-           Warm parchment background — editorial, considered.
+           Warm parchment background, editorial, considered.
            grove-sidebar provides section context.
            ══════════════════════════════════════════════════════════════════ -->
       <section class="slide light slide--split">
@@ -1063,35 +1096,33 @@
             style="color: var(--c-fg-light-2)"
             data-anim="fade-in"
             data-delay="0"
-            >리서치 · 인사이트</span
-          >
-          <span
-            class="label"
-            style="color: var(--c-fg-light-2)"
-            data-anim="fade-in"
-            data-delay="0"
-            >04</span
+            >고객 조사 · 재구매</span
           >
         </div>
 
-        <div class="slide-body">
+        <div class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">
+            크루 소개 고객의 재구매율은 광고 유입 고객의 <em>2.3배</em>임
+          </h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">
+            유입 경로별 1년 재구매율과 구매액(6개 도시, 3,200명, 2026년 9월)
+          </p>
+        </div>
+
+        <div class="slide-body" data-hd="body">
           <!-- Left: text content -->
           <div class="split-text" data-anim="fade-up" data-delay="1">
             <div class="kicker">발견한 것</div>
-            <h2 class="h2">
-              오디언스는 자신을 다룬 스토리를 이미 <em>넘어섰음</em>
-            </h2>
             <p class="lead" style="color: var(--c-fg-light-2)">
-              6개 시장에서 3년간 진행한 1차 조사에서 같은 패턴이 반복됨.
-              브랜드의 화법과 사람들의 실제 삶 사이 거리가 점점 벌어짐.
+              6개 도시 고객 3,200명을 조사함. 광고를 보고 처음 산 고객보다 크루에서 소개받은 고객이 더 자주, 더 많이 다시 삼.
             </p>
             <ul class="bullet-list" style="color: var(--c-fg-light)">
               <li>
-                모든 카테고리에서 열망보다 진정성을 더 높이 침
+                광고 유입 고객의 1년 재구매율은 18%임
               </li>
-              <li>신뢰는 캠페인이 아니라 일관성에서 나옴</li>
+              <li>크루 소개 고객의 1년 재구매율은 41%임</li>
               <li>
-                커뮤니티는 제품 기능이 아니라 공유된 가치로 묶임
+                크루 참여 고객의 연 구매액은 비참여 고객의 1.7배임
               </li>
             </ul>
           </div>
@@ -1107,7 +1138,7 @@
               height: 100%;
             "
           >
-            <div class="img-placeholder">[이미지 플레이스홀더]</div>
+            <div class="img-placeholder">크루 현장 사진</div>
             <p
               class="caption"
               style="
@@ -1116,112 +1147,106 @@
                 letter-spacing: 0.08em;
               "
             >
-              [캡션: 리서치 맥락 또는 시각적 주석]
+              북한산 토요 크루 모임, 참가자 48명(2026년 10월)
             </p>
           </div>
         </div>
 
         <div class="slide-foot">
           <span class="label" style="color: var(--c-fg-light-2)"></span>
-          <span class="label" style="color: var(--c-fg-light-2)">04 / 12</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 5 · STATS dark ═══════════════════════════════════════
            Three grove-stat cards in a row.
-           Large serif numbers in terracotta coral — let them breathe.
+           Large serif numbers in terracotta coral, let them breathe.
            grove-sidebar provides section context.
            ══════════════════════════════════════════════════════════════════ -->
       <section class="slide dark slide--stats">
         <div class="grove-sidebar">숫자로 보기</div>
         <div class="slide-chrome">
           <span class="label muted" data-anim="fade-in" data-delay="0"
-            >시장 · 지표</span
+            >고객 확보 비용</span
           >
-          <span class="label muted" data-anim="fade-in" data-delay="0">05</span>
         </div>
 
-        <div class="slide-body">
-          <!-- Section headline above stats -->
-          <h2 class="h2" data-anim="fade-up" data-delay="1">
-            기회를 보여주는 세 <em>숫자</em>임
+        <div class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">
+            크루로 얻은 고객의 확보 비용은 광고의 <em>3분의 1</em>임
           </h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">
+            크루 소개 고객의 재구매율, 구매액, 확보 비용(%, 배, 만 원)
+          </p>
+        </div>
 
-          <!-- Three stat cards — spacious, no crowding -->
+        <div class="slide-body" data-hd="body">
+
+          <!-- Three stat cards, spacious, no crowding -->
           <div class="stats-row" data-anim="fade-up" data-delay="2">
             <div class="grove-stat">
               <!-- Serif stat value in coral: 73 + italic % suffix -->
-              <div class="grove-stat-val">73<em>%</em></div>
+              <div class="grove-stat-val">41<em>%</em></div>
               <div class="grove-stat-label">
-                브랜드 제작 콘텐츠를 믿지 않는 소비자
+                크루 소개 고객의 1년 재구매율(광고 유입 18%)
               </div>
             </div>
             <div class="grove-stat">
-              <div class="grove-stat-val">4.8<em>×</em></div>
+              <div class="grove-stat-val">1.7<em>×</em></div>
               <div class="grove-stat-label">
-                커뮤니티 주도 캠페인 참여도 격차
+                크루 참여 고객의 연 구매액(비참여 대비)
               </div>
             </div>
             <div class="grove-stat">
-              <div class="grove-stat-val">#1</div>
+              <div class="grove-stat-val">3.1<em>만 원</em></div>
               <div class="grove-stat-label">
-                구매 결정의 핵심 동인, 지인 추천
+                크루 소개 고객 1명 확보 비용(광고 9.4만 원)
               </div>
             </div>
           </div>
 
           <!-- Source line below stats -->
-          <p
-            class="caption muted"
-            style="font-family: var(--f-mono); letter-spacing: 0.08em"
-            data-anim="fade-in"
-            data-delay="3"
-          >
-            출처: [1차 조사] · [연도] · N=[표본 크기],
-            [지역]
+          <p class="chart-source" data-anim="fade-in" data-delay="3">
+            출처: 솔길 고객 조사 · 2026년 9월 · N=3,200, 6개 도시. 확보 비용은 2026년 1~10월 CRM 기준
           </p>
         </div>
 
         <div class="slide-foot">
           <span class="label muted"></span>
-          <span class="label muted">05 / 12</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 6 · LIST light ══════════════════════════════════════
            Two-column layout: intro heading left, bullet list right.
            grove-sidebar on left edge.
-           Light parchment — feels like a printed document.
+           Light parchment, feels like a printed document.
            ══════════════════════════════════════════════════════════════════ -->
       <section class="slide light slide--list">
-        <div class="grove-sidebar">우리의 접근법</div>
+        <div class="grove-sidebar">실행 과제</div>
         <div class="slide-chrome">
           <span
             class="label"
             style="color: var(--c-fg-light-2)"
             data-anim="fade-in"
             data-delay="0"
-            >프레임워크</span
-          >
-          <span
-            class="label"
-            style="color: var(--c-fg-light-2)"
-            data-anim="fade-in"
-            data-delay="0"
-            >06</span
+            >2027년 실행 계획</span
           >
         </div>
 
-        <div class="slide-body">
-          <!-- Left: heading and intro -->
+        <div class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">
+            2027년 광고비 중 <em>40억 원</em>을 크루 운영 5개 과제로 옮김
+          </h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">
+            실행 과제 5개와 운영 방식(2027년)
+          </p>
+        </div>
+
+        <div class="slide-body" data-hd="body">
+          <!-- Left: kicker and intro -->
           <div class="list-head" data-anim="fade-up" data-delay="1">
             <div class="kicker">무엇이 바뀌는가</div>
-            <h2 class="h2">
-              브랜드를 보는 관점을 <em>다시 짜는</em> 다섯 원칙임
-            </h2>
             <p class="body" style="color: var(--c-fg-light-2)">
-              전술이 아님. 나머지 모든 것을 떠받치는
-              근본 약속임.
+              광고비 총액 126억 원은 그대로 둠. 광고에 86억 원, 크루 운영에 40억 원을 씀.
             </p>
           </div>
 
@@ -1233,55 +1258,52 @@
             data-delay="2"
           >
             <li>
-              제품이 아니라 커뮤니티에서 출발함 · 존재를 주장하기 전에
-              먼저 자격을 얻음
+              크루를 30개에서 120개로 늘림 · 매장 직원이 리더를 맡음
             </li>
             <li>
-              일방 발신을 대화로 바꿈 · 말하기 전에 들음
+              매장 18곳을 주말 오전 크루 집결지로 엶
             </li>
             <li>
-              메시지뿐 아니라 운영에서도 가치를 드러냄
+              크루 리더 360명에게 신제품을 출시 8주 전에 지급함
             </li>
             <li>
-              도달이 아니라 장기 관계를 핵심 지표로 삼음
+              크루 소개 할인을 회원 등급과 연결함
             </li>
             <li>
-              오디언스에게 내러티브의 주도권을 넘김 · 퍼포먼스보다 참여
+              핵심 지표를 도달에서 1년 재구매율로 바꿈 · 분기마다 공개
             </li>
           </ul>
         </div>
 
         <div class="slide-foot">
           <span class="label" style="color: var(--c-fg-light-2)"></span>
-          <span class="label" style="color: var(--c-fg-light-2)">06 / 12</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 7 · QUOTE dark ═══════════════════════════════════════
-           Long italic serif quote — emotional centerpiece of the deck.
+           Long italic serif quote, emotional centerpiece of the deck.
            Chromeless. Large coral opening quote mark.
            Attribution below: coral name, muted role/year.
            ══════════════════════════════════════════════════════════════════ -->
-      <section class="slide dark slide--quote">
+      <section data-hd-skip class="slide dark slide--quote">
         <!-- Large decorative opening quote mark in terracotta coral -->
         <div class="quote-mark" data-anim="fade-in" data-delay="0">"</div>
 
-        <!-- Quote body: italic Playfair, spacious line-height -->
+        <!-- Quote body: Pretendard, spacious line-height -->
         <p class="quote-text" data-anim="fade-up" data-delay="1">
-          지금 브랜드가 할 수 있는 가장 과감한 행동은 자신이 무엇이고
-          무엇이 아닌지 솔직히 말하는 일임.
+          광고 보고 온 손님은 세일 때 오고, 크루에서 온 손님은 계절마다 옴.
         </p>
 
         <!-- Attribution: coral name, muted role -->
         <div class="quote-attr" data-anim="fade-up" data-delay="3">
-          <span class="label accent">[저자명]</span>
-          <span class="label muted">[직함] · [연도]</span>
+          <span class="label accent">솔길 성수점 점장</span>
+          <span class="label muted">고객 조사 현장 인터뷰 · 2026년 9월</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 8 · COMPARE light ════════════════════════════════════
            Before and after in two panels, divided by vertical rule.
-           Light parchment — document-like, considered.
+           Light parchment, document-like, considered.
            Left panel: old model (no coral). Right panel: new model (coral label).
            ══════════════════════════════════════════════════════════════════ -->
       <section class="slide light slide--compare">
@@ -1294,67 +1316,67 @@
             data-delay="0"
             >전환</span
           >
-          <span
-            class="label"
-            style="color: var(--c-fg-light-2)"
-            data-anim="fade-in"
-            data-delay="0"
-            >08</span
-          >
         </div>
 
-        <div class="slide-body">
-          <!-- Left panel: the old way — muted label, no coral -->
+        <div class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">
+            브랜드 운영의 중심을 광고에서 <em>크루</em>로 옮김
+          </h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">
+            현재 운영 방식과 2027년 운영 방식 비교
+          </p>
+        </div>
+
+        <div class="slide-body" data-hd="body">
+          <!-- Left panel: the old way, muted label, no coral -->
           <div class="compare-panel left" data-anim="fade-up" data-delay="1">
             <div class="compare-label" style="color: var(--c-fg-light-2)">
-              기존 모델
+              현재(2026년)
+
             </div>
-            <h3 class="h3">발신자 브랜드 · 메시지를 바깥으로 내보냄</h3>
+            <h3 class="h3">광고 중심 · 시즌마다 캠페인을 집행함</h3>
             <p class="lead" style="color: var(--c-fg-light-2)">
-              조직이 말하고 오디언스가 받음. 피드백은 연간 설문으로 모아
-              이듬해 메시지 브리프에 반영함.
+              본사 마케팅팀이 캠페인을 만들고 매장은 판매만 맡음. 고객 의견은 연 1회 설문으로 모음.
             </p>
             <ul
               class="bullet-list"
               style="font-size: var(--sz-body); color: var(--c-fg-light)"
             >
-              <li>캠페인이 대화를 대신함</li>
-              <li>도달이 핵심 지표임</li>
-              <li>커뮤니티는 유통 채널임</li>
+              <li>광고비 126억 원을 모두 캠페인에 씀</li>
+              <li>핵심 지표는 도달과 광고비 대비 매출임</li>
+              <li>매장은 판매 채널임</li>
             </ul>
           </div>
 
-          <!-- Right panel: the new way — coral label, italic emphasis -->
+          <!-- Right panel: the new way, coral label, italic emphasis -->
           <div class="compare-panel right" data-anim="fade-up" data-delay="2">
-            <div class="compare-label after">새로운 모델</div>
+            <div class="compare-label after">2027년</div>
             <h3 class="h3">
-              참여자 브랜드 · <em>커뮤니티</em> 안에서 움직임
+              크루 중심 · <em>크루</em> 120개를 직접 운영함
             </h3>
             <p class="lead" style="color: var(--c-fg-light-2)">
-              조직이 먼저 듣고 그 자리에서 응답함. 피드백은 프로젝트가 아니라
-              일상임. 커뮤니티도 브랜드만큼 스토리를 소유함.
+              매장 직원이 크루 리더를 맡아 현장에서 의견을 받음. 받은 의견은 매주 상품팀에 넘김.
             </p>
             <ul
               class="bullet-list"
               style="font-size: var(--sz-body); color: var(--c-fg-light)"
             >
-              <li>관계가 캠페인을 대신함</li>
-              <li>신뢰가 핵심 지표임</li>
-              <li>커뮤니티가 전략의 원천임</li>
+              <li>광고 86억 원, 크루 운영 40억 원</li>
+              <li>핵심 지표는 1년 재구매율임</li>
+              <li>매장은 크루 집결지임</li>
             </ul>
           </div>
         </div>
 
         <div class="slide-foot">
           <span class="label" style="color: var(--c-fg-light-2)"></span>
-          <span class="label" style="color: var(--c-fg-light-2)">08 / 12</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 9 · CHAPTER dark ════════════════════════════════════
-           Section 02 divider — same pattern as slide 2, watermark "02".
+           Section 02 divider, same pattern as slide 2, watermark "02".
            ══════════════════════════════════════════════════════════════════ -->
-      <section class="slide dark slide--chapter">
+      <section data-hd-skip class="slide dark slide--chapter">
         <!-- Watermark: massive near-invisible "02" -->
         <div class="grove-num">02</div>
         <div class="chapter-num" data-anim="fade-in" data-delay="0">
@@ -1367,7 +1389,7 @@
           data-anim="fade-up"
           data-delay="2"
         >
-          우리가 제안하는 것 · 이것이 <em>효과</em>를 낸다고 보는 이유임
+          2028년 재구매율 <em>32%</em> 달성안
         </h1>
         <p
           class="lead muted"
@@ -1375,13 +1397,12 @@
           data-anim="fade-up"
           data-delay="3"
         >
-          근거 위에 세운 실용적 프레임워크임. 우선순위는 명확하고
-          성과는 측정 가능함.
+          재구매율 목표, 매출 효과, 유입 경로별 근거(2027~2028년)
         </p>
       </section>
 
       <!-- ═══════ SLIDE 10 · STATEMENT light ════════════════════════════════
-           Strong thesis on warm parchment — a change of emotional register.
+           Strong thesis on warm parchment, a change of emotional register.
            Light version of the statement slide. Same structure, different texture.
            ══════════════════════════════════════════════════════════════════ -->
       <section class="slide light slide--statement">
@@ -1392,107 +1413,103 @@
             style="color: var(--c-fg-light-2)"
             data-anim="fade-in"
             data-delay="0"
-            >전략적 방향</span
-          >
-          <span
-            class="label"
-            style="color: var(--c-fg-light-2)"
-            data-anim="fade-in"
-            data-delay="0"
-            >10</span
+            >목표와 효과</span
           >
         </div>
 
-        <div class="slide-body">
+        <div class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">
+            2028년 전체 재구매율을 24%에서 <em>32%</em>로 올림
+          </h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">
+            재구매율 목표와 연 매출 효과(2028년, 2026년 고객 기준)
+          </p>
+        </div>
+
+        <div class="slide-body" data-hd="body">
           <div class="statement-body">
-            <div class="kicker" data-anim="fade-in" data-delay="1">
-              앞으로의 길
+            <div class="kicker" data-anim="fade-in" data-delay="2">
+              매출 효과
+
             </div>
             <div class="rule" data-anim="reveal-right" data-delay="2"></div>
-            <!-- Forest green text on parchment, coral italic emphasis -->
-            <h1
-              class="h1"
-              style="max-width: 65%; color: var(--c-fg-light)"
+            <!-- Forest green text on parchment, coral emphasis -->
+            <p
+              class="statement-line"
+              style="color: var(--c-fg-light)"
               data-anim="fade-up"
               data-delay="3"
             >
-              이미지 관리를 멈춤. <em>자격</em>을 갖추기 시작함.
-            </h1>
+              재구매율이 8%포인트 오르면 연 매출이 <em>약 120억 원</em> 늘어남.
+            </p>
             <p
               class="lead"
-              style="
-                max-width: 52%;
-                color: var(--c-fg-light-2);
-                margin-top: var(--gap-md);
-              "
+              style="max-width: 52%; color: var(--c-fg-light-2)"
               data-anim="fade-up"
               data-delay="4"
             >
-              앞으로 10년을 이끌 조직은 완벽한 메시지가 아니라
-              일관된 행동으로 신뢰를 천천히 쌓음.
+              2026년 구매 고객 62만 명, 1인 연 구매액 24만 원 기준임. 재구매율 1%포인트는 연 매출 약 15억 원에 해당함.
             </p>
           </div>
         </div>
 
         <div class="slide-foot">
           <span class="label" style="color: var(--c-fg-light-2)"></span>
-          <span class="label" style="color: var(--c-fg-light-2)">10 / 12</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 11 · CHART dark ═════════════════════════════════════
            Simple bar chart using grove design tokens.
            Muted bars for most values, accent coral bar for the highlight.
-           All colors from CSS vars — no raw hex values.
+           All colors from CSS vars, no raw hex values.
            ══════════════════════════════════════════════════════════════════ -->
       <section class="slide dark slide--chart">
         <div class="grove-sidebar">데이터</div>
         <div class="slide-chrome">
           <span class="label muted" data-anim="fade-in" data-delay="0"
-            >신뢰 지수 · 카테고리 벤치마크</span
+            >재구매율 · 유입 경로별</span
           >
-          <span class="label muted" data-anim="fade-in" data-delay="0">11</span>
         </div>
 
-        <div class="slide-body">
-          <!-- Chart header: headline left, unit annotation right -->
-          <div class="chart-header">
-            <h2 class="h2" data-anim="fade-up" data-delay="1">
-              <em>카테고리</em>별 소비자 신뢰도
-            </h2>
-            <span class="caption muted" data-anim="fade-in" data-delay="1"
-              >100점 만점 · [연도] · N=[X]</span
-            >
-          </div>
+        <div class="hd">
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">
+            크루 소개 고객의 1년 재구매율이 <em>41%</em>로 가장 높음
+          </h2>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">
+            유입 경로별 1년 재구매율(%, 2025년 첫 구매 고객 기준)
+          </p>
+        </div>
+
+        <div class="slide-body" data-hd="body">
 
           <!-- Bar chart: 5 categories, coral accent on the highest bar -->
           <div class="chart-wrapper" data-anim="fade-up" data-delay="2">
             <div class="bar-track">
               <div class="bar-col">
-                <span class="bar-val">38</span>
-                <div class="bar-fill" style="height: 12cqh"></div>
-                <span class="bar-x-label">금융</span>
+                <span class="bar-val">12</span>
+                <div class="bar-fill" style="height: 8cqh"></div>
+                <span class="bar-x-label">할인 행사</span>
               </div>
               <div class="bar-col">
-                <span class="bar-val">44</span>
-                <div class="bar-fill" style="height: 15cqh"></div>
-                <span class="bar-x-label">미디어</span>
+                <span class="bar-val">16</span>
+                <div class="bar-fill" style="height: 10.5cqh"></div>
+                <span class="bar-x-label">SNS 광고</span>
               </div>
               <div class="bar-col">
-                <span class="bar-val">56</span>
-                <div class="bar-fill" style="height: 18cqh"></div>
-                <span class="bar-x-label">유통</span>
+                <span class="bar-val">20</span>
+                <div class="bar-fill" style="height: 13cqh"></div>
+                <span class="bar-x-label">검색 광고</span>
               </div>
               <div class="bar-col">
-                <span class="bar-val">62</span>
-                <div class="bar-fill" style="height: 21cqh"></div>
-                <span class="bar-x-label">헬스케어</span>
+                <span class="bar-val">29</span>
+                <div class="bar-fill" style="height: 19cqh"></div>
+                <span class="bar-x-label">매장 방문</span>
               </div>
               <!-- Highest bar: coral accent fill, coral value label -->
               <div class="bar-col">
-                <span class="bar-val hi">79</span>
+                <span class="bar-val hi">41</span>
                 <div class="bar-fill accent" style="height: 27cqh"></div>
-                <span class="bar-x-label">커뮤니티</span>
+                <span class="bar-x-label">크루 소개</span>
               </div>
             </div>
             <!-- Thin baseline rule below all bars -->
@@ -1501,28 +1518,26 @@
 
           <!-- Source attribution -->
           <p class="chart-source" data-anim="fade-in" data-delay="3">
-            출처: [조사 기관] · 소비자 신뢰 지수 · [연도]
+            출처: 솔길 CRM · 유입 경로별 재구매 분석 · 2026년 11월
           </p>
         </div>
 
         <div class="slide-foot">
-          <span class="label muted">[조직명] · [연도]</span>
-          <span class="label muted">11 / 12</span>
+          <span class="label muted">그로브 파트너스</span>
         </div>
       </section>
 
       <!-- ═══════ SLIDE 12 · END dark ════════════════════════════════════════
            Closing thought + contact information. Chromeless.
            The deck ends as it began: with generosity of space.
-           Watermark "12" in the background grounds the composition.
+           No page number on the slide.
            ══════════════════════════════════════════════════════════════════ -->
-      <section class="slide dark slide--end">
-        <!-- Watermark number in the background -->
-        <div class="grove-num">12</div>
+      <section data-hd-skip class="slide dark slide--end">
 
         <!-- Organization kicker -->
         <div class="kicker" data-anim="fade-in" data-delay="0">
-          [조직명]
+          솔길 × 그로브 파트너스
+
         </div>
 
         <!-- Short coral rule -->
@@ -1535,7 +1550,7 @@
           data-anim="fade-up"
           data-delay="2"
         >
-          진짜 작업은 프레젠테이션이 <em>끝나는</em> 순간부터임.
+          크루 확대 1단계는 <em>1월 13일</em>에 착수함.
         </h1>
 
         <!-- Contact information: lead size, muted, spacious -->
@@ -1545,7 +1560,7 @@
           data-anim="fade-up"
           data-delay="3"
         >
-          [저자명] · [author@organization.com] · [organization.com]
+          담당: 그로브 파트너스 윤서진 · 12월 19일 경영회의에서 크루 운영 예산 40억 원 승인 요청
         </p>
 
         <!-- Small follow-up line: mono, very muted -->
@@ -1555,7 +1570,7 @@
           data-anim="fade-in"
           data-delay="4"
         >
-          [덱 버전] · [날짜] · [기밀 사항]
+          v1.0 · 2026년 12월 12일 · 대외비
         </p>
       </section>
     </div>
@@ -1564,7 +1579,7 @@
     <script>
       /* ══════════════════════════════════════════════════════════════════════
          GROVE PRESENTATION ENGINE
-         Self-contained navigation: keyboard, touch, mouse-wheel, nav-dots.
+         Self-contained navigation: keyboard, touch, mouse-wheel.
          No external dependencies.
          ══════════════════════════════════════════════════════════════════════ */
       (function () {
@@ -1573,33 +1588,23 @@
         /* ── State ─────────────────────────────────────────────────────────── */
         const deck = document.getElementById("deck");
         const slides = Array.from(document.querySelectorAll(".slide"));
-        const dotsEl = document.getElementById("nav-dots");
-        const counter = document.getElementById("slide-counter");
         const total = slides.length;
         let current = 0;
         let animating = false;
 
-        /* ── Bootstrap: set deck width, build nav dots ─────────────────────── */
+        /* ── Bootstrap: set deck width, ─────────────────────── */
         function init() {
-          // The deck is one wide strip — width equals N full viewports
+          // The deck is one wide strip, width equals N full viewports
           deck.style.width = total + "00cqw";
 
-          // Build one dot per slide
-          slides.forEach(function (_, i) {
-            const btn = document.createElement("button");
-            btn.className = "nav-dot";
-            btn.setAttribute("aria-label", "슬라이드로 이동 " + (i + 1));
-            btn.addEventListener("click", function () {
-              goTo(i);
-            });
-            dotsEl.appendChild(btn);
-          });
 
           // Activate the first slide immediately
           goTo(0, true); // true = skip transition on load
         }
 
         /* ── goTo: the single source of truth for navigation ───────────────── */
+        /* 공통 스크롤 모드와 전체화면 전환이 부르는 장 이동(0부터) */
+        window.showSlide = function (i) { animating = false; goTo(i, true); };
         function goTo(index, instant) {
           // Clamp to valid range
           index = Math.max(0, Math.min(total - 1, index));
@@ -1631,13 +1636,7 @@
           const next = slides[current];
           next.classList.add("is-active");
 
-          // Update nav dots
-          Array.from(dotsEl.children).forEach(function (dot, i) {
-            dot.classList.toggle("is-active", i === current);
-          });
 
-          // Update counter: "3 / 12"
-          counter.textContent = current + 1 + " / " + total;
 
           // Unlock after transition completes
           const delay = instant
@@ -1729,55 +1728,330 @@
       })();
     </script>
   </div>
-<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
-<div class="sl-fs" role="toolbar" aria-label="화면 조작">
-  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
+  <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <span class="sl-nav-count" aria-live="polite"><span class="sl-nav-cur">1</span> / <span class="sl-nav-total">1</span></span>
+  <button class="sl-nav-btn sl-nav-next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+  <span class="sl-nav-div" aria-hidden="true"></span>
+  <button class="sl-nav-btn sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
     <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
     <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
   </button>
 </div>
 <style>
-  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
-  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
-  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
-  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
-  .sl-fs-btn:focus { outline: none; }
-  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
+  @media screen {
+    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+    html.sl-black body::before, html.sl-black body::after { display: none !important; }
+  }
+  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+  .sl-nav-btn:focus { outline: none; }
+  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
   .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
   :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
-  @media print { .sl-fs { display: none !important; } }
+  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
+     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
+  @media screen {
+    html.sl-pending .sl-frame { visibility: hidden; }
+    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+  }
+  @media print { .sl-cell { display: contents !important; } }
 </style>
 <script>
 (function () {
-  var bar = document.querySelector('.sl-fs');
-  var btn = bar.querySelector('.sl-fs-btn');
+  var d = document, root = d.documentElement, W = window;
+  var bar = d.querySelector('.sl-nav');
+  var frame = d.querySelector('.sl-frame');
+  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+
+  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
+  if (frame) {
+    var cs = getComputedStyle(d.body);
+    var bg = cs.backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+      frame.style.backgroundImage = cs.backgroundImage;
+      frame.style.backgroundSize = cs.backgroundSize;
+      frame.style.backgroundRepeat = cs.backgroundRepeat;
+      frame.style.backgroundPosition = cs.backgroundPosition;
+    }
+    root.classList.add('sl-black');
+  }
+
+  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
+  var C = W.SL_SCROLL || {};
+  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  if (canScroll) root.classList.add('sl-pending');
+
+  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
+  function slides() {
+    var scope = frame || d;
+    var all = scope.querySelectorAll(C.slides || '.slide');
+    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+  }
+  function shown(el) {
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+  }
+  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+
+  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
+  function presIndex() {
+    var l = slides(), i;
+    if (C.current) return clamp(C.current(), l.length);
+    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+    return 0;
+  }
+  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+  function presGo(i) {
+    if (C.go) return C.go(i);
+    if (typeof W.showSlide === 'function') return W.showSlide(i);
+    var n = slides().length, k;
+    for (k = 0; k < n; k++) key('ArrowLeft', 37);
+    for (k = 0; k < i; k++) key('ArrowRight', 39);
+  }
+
+  /* ===== 스크롤 모드 ===== */
+  function mark(s, on) {
+    if (act) s.classList.toggle(act, on);
+    s.classList.toggle('sl-seen', on);
+  }
+  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
+  function reveal(k) {
+    if (seen[k]) return;
+    seen[k] = true;
+    var s = list[k];
+    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+    if (fn) {
+      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
+      var els = [];
+      list.forEach(function (el, j) {
+        els.push(el);
+        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+      });
+      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+      var y = W.scrollY, url = location.href;
+      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
+      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+      els.forEach(function (el, j) {
+        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+      });
+      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+      if (W.scrollY !== y) W.scrollTo(0, y);
+    }
+    mark(s, true);
+  }
+  function onIO(entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+    });
+  }
+  function scrollCur() {
+    var n = cells.length;
+    if (!n) return 0;
+    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+    var h = cells[0].getBoundingClientRect().height;
+    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+    return c;
+  }
+  function toCell(i, smooth) {
+    var c = cells[clamp(i, cells.length)];
+    if (!c) return;
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function enterScroll(i) {
+    if (scrollOn || !canScroll) return;
+    list = slides();
+    if (!list.length) return;
+    scrollOn = true;
+    if (seen.length !== list.length) seen = list.map(function () { return false; });
+    i = clamp(i, list.length);
+    seen[i] = true;
+    cells = list.map(function (s) {
+      var c = d.createElement('div');
+      c.className = 'sl-cell';
+      if (cellBg) c.style.cssText = cellBg;
+      s.parentNode.insertBefore(c, s);
+      c.appendChild(s);
+      return c;
+    });
+    root.classList.add('sl-scroll');
+    list.forEach(function (s, k) { mark(s, seen[k]); });
+    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+    cells.forEach(function (c) { io.observe(c); });
+    toCell(i, false);
+    cur = i;
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function leaveScroll() {
+    if (!scrollOn) return;
+    var i = scrollCur();
+    io.disconnect();
+    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+    cells = [];
+    scrollOn = false;
+    root.classList.remove('sl-scroll');
+    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+    W.scrollTo(0, 0);
+    presGo(i);
+    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function scrollStep(dir) {
+    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+    aim = clamp(base + dir, cells.length);
+    aimAt = Date.now();
+    toCell(aim, true);
+  }
+  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+
+  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
+  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+  guard('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key;
+    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+    e.stopImmediatePropagation();
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+  });
+  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+  });
+  guard('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+    var go = t.closest('[data-go]');
+    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+  });
+
+  function sync() {
+    var l = scrollOn ? list : slides(), c = 0;
+    if (scrollOn) c = cur;
+    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+    curEl.textContent = l.length ? c + 1 : 0;
+    totalEl.textContent = l.length;
+    prevBtn.disabled = c <= 0;
+    nextBtn.disabled = c >= l.length - 1;
+  }
+  function step(dir) {
+    if (scrollOn) { scrollStep(dir); return; }
+    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+    setTimeout(sync, 60); setTimeout(sync, 400);
+  }
+  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
+  function toggleFs() {
+    if (!hasFsApi) {
+      if (!canScroll) return;
+      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+      root.classList.toggle('sl-fake', fake);
+      return;
+    }
+    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+  function onFs() {
+    if (isFs()) leaveScroll();
+    else if (!fake) enterScroll(presIndex());
+  }
+  d.addEventListener('fullscreenchange', onFs);
+  d.addEventListener('webkitfullscreenchange', onFs);
+  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+
   var timer = null;
   function show() {
+    sync();
     bar.setAttribute('data-visible', '');
     clearTimeout(timer);
     timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
   }
-  function toggle() {
-    var d = document;
-    if (d.fullscreenElement || d.webkitFullscreenElement) {
-      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-    } else {
-      var el = d.documentElement;
-      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-    }
-  }
-  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
-  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
     bar.addEventListener(t, function (e) { e.stopPropagation(); });
   });
   bar.addEventListener('mouseleave', show);
-  document.addEventListener('mousemove', show, { passive: true });
-  document.addEventListener('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    var t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  d.addEventListener('mousemove', show, { passive: true });
+  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+  d.addEventListener('keydown', function (e) {
+    setTimeout(sync, 60); setTimeout(sync, 400);
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'Escape' && fake) toggleFs();
   });
+  var ticking = 0;
+  W.addEventListener('scroll', function () {
+    if (!scrollOn || ticking) return;
+    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+  }, { passive: true });
+  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
+  var pending = 0;
+  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+  d.addEventListener('transitionend', later, true);
+  W.addEventListener('load', sync);
+
+  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
+  function start() {
+    list = slides();
+    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+    if (canScroll && !isFs()) {
+      var fc = getComputedStyle(frame);
+      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+      enterScroll(h ? h - 1 : presIndex());
+    }
+    root.classList.remove('sl-pending');
+    sync();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 </body>

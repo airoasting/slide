@@ -1,0 +1,58 @@
+{
+  "slug": "keynote-mono",
+  "name": "CEO 키노트",
+  "aliases": [
+    "키노트 모노",
+    "CEO 키노트",
+    "타운홀",
+    "전사 발표"
+  ],
+  "tagline": "흑백 무대를 교차하며 한 장에 한 메시지를 민트 강조색으로 비추는 CEO 키노트입니다.",
+  "mood": [
+    "절제된",
+    "무대형",
+    "선언적",
+    "여백 중심",
+    "자신감 있는"
+  ],
+  "occasion": [
+    "CEO 타운홀",
+    "전사 발표",
+    "연말 성과 공유",
+    "전략 전환 선포",
+    "신년 키노트"
+  ],
+  "tone": [
+    "단호한",
+    "간결한",
+    "리더십",
+    "투명한"
+  ],
+  "formality": "high",
+  "density": "low",
+  "palette": {
+    "bg": "#000000",
+    "paper": "#FFFFFF",
+    "ink": "#141416",
+    "accent": "#008462",
+    "accent_dark_stage": "#3EE3B4",
+    "mute": "#62626A",
+    "description": "검정과 흰색 두 무대만 쓰고, 결론 한 곳에만 민트(흰 무대 #008462, 검정 무대 #3EE3B4)를 쓰는 모노톤 팔레트"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "mixed",
+  "best_for": "CEO 타운홀, 전사 발표, 연말 성과 공유처럼 한 장에 한 메시지를 크게 말하고 숫자 몇 개로 방향을 선언하는 자리에 적합함.",
+  "avoid_for": "숫자와 표가 빽빽한 이사회 보고서나 컨설팅식 분석 문서에는 정보 밀도가 낮아 맞지 않음.",
+  "slide_count": 10,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "ppt-keynote-minimal-fullbleed",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

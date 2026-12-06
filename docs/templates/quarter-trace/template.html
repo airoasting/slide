@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>분기 실적 보고 - AI ROASTING</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --s1: #F5F7FA;
+    --s2: #EBEFF5;
+    --s3: #DDE3EC;
+    --line: #E2E7EE;
+    --ink: #0E1A2E;
+    --ink-2: #34425A;
+    --muted: #56627A;
+    --neutral: #BCC6D3;
+    --neutral-2: #8E9AAD;
+    --accent: #4A47D9;
+    --accent-soft: #8D8BE8;
+    --accent-tint: #ECECFC;
+    --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --mono: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #E9ECF1; }
+  body { overflow: hidden; font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .sl-frame { background: var(--bg); }
+
+  .slide {
+    position: absolute; inset: 0; width: 100cqw; height: 100cqh;
+    background: var(--bg); color: var(--ink);
+    opacity: 0; visibility: hidden; transition: opacity 380ms ease, visibility 380ms;
+    font-size: clamp(9px, 1.05cqw, 20px);
+    word-break: keep-all; overflow: hidden;
+  }
+  .slide.active { opacity: 1; visibility: visible; }
+
+  /* chrome */
+  .chrome { position: absolute; left: 4.6cqw; right: 4.6cqw; top: 3.4cqw; display: flex; align-items: center; justify-content: space-between; }
+  .kicker { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.95cqw; font-weight: 500; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; font-variant-numeric: tabular-nums; }
+  .kicker .sep { color: var(--neutral); margin: 0 0.7em; }
+  .meta { display: flex; align-items: center; gap: 1.1cqw; font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.95cqw; letter-spacing: 0.08em; color: var(--muted); font-variant-numeric: tabular-nums; }
+  /* 진행 레일: JS가 .slide 수만큼 칸을 만들고 현재 장까지 채운다 */
+  /* 헤더 블록: top 6.1cqw부터 높이 9.2cqw 고정. 헤드라인(최대 2줄)은 위에, 서브타이틀은 블록 아래 1.1cqw에 붙어 본문 바로 위에 놓임. 본문 시작선은 15.3cqw로 고정 */
+  .hd { position: absolute; left: 4.6cqw; right: 4.6cqw; top: 5.4cqw; height: 8.8cqw; }
+  .hd .sub { position: absolute; left: 0; bottom: 0; }
+  .title { font-size: 2.8cqw; font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
+  .sub { margin-top: 0.35cqw; font-size: 1.5cqw; font-weight: 700; color: var(--ink); letter-spacing: -0.015em; line-height: 1.4; white-space: nowrap; }
+  .stage { position: absolute; left: 4.6cqw; right: 4.6cqw; top: 17.1cqw; bottom: 5.4cqw; }
+  .foot { position: absolute; left: 4.6cqw; right: 4.6cqw; bottom: 2.2cqw; display: flex; justify-content: space-between; align-items: baseline; font-size: 0.75cqw; font-weight: 400; color: var(--muted); }
+  .foot b { font-weight: 400; color: var(--muted); }
+  .foot .doc { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; letter-spacing: 0.08em; font-size: 0.95cqw; font-variant-numeric: tabular-nums; }
+
+  .label { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.95cqw; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; font-variant-numeric: tabular-nums; }
+  .num-xl { font-weight: 200; letter-spacing: -0.055em; line-height: 0.86; }
+  .unit { font-weight: 500; color: var(--ink-2); letter-spacing: -0.01em; }
+  .acc { color: var(--accent); }
+  svg text { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+  svg .mono { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+
+  /* split helpers */
+  .split { display: grid; gap: 3cqw; height: 100%; }
+  .split.s84 { grid-template-columns: 8fr 4fr; }
+  .split.s75 { grid-template-columns: 7fr 5fr; }
+  .side { display: flex; flex-direction: column; justify-content: flex-start; }
+  .call-num { font-size: 4.6cqw; font-weight: 200; letter-spacing: -0.045em; color: var(--accent); line-height: 1; }
+  .call-num small { font-size: 1.3cqw; font-weight: 500; color: var(--ink-2); letter-spacing: 0; margin-left: 0.3cqw; }
+  .call-text { font-size: 1.02cqw; line-height: 1.55; color: var(--ink-2); margin-top: 1cqw; }
+
+  /* ledger (hairline list, no cards) */
+  .ledger { list-style: none; border-top: 1.5px solid var(--ink); }
+  .ledger li { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: 1.05cqw 0 0.95cqw; border-bottom: 1px solid var(--line); row-gap: 0.25cqw; }
+  .ledger .k { font-size: 1cqw; color: var(--ink-2); }
+  .ledger .d { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.95cqw; color: var(--muted); text-align: right; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+  .ledger .d.acc { color: var(--accent); }
+  .ledger .v { grid-column: 1 / -1; font-size: 2.05cqw; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
+  .ledger .v small { font-size: 0.95cqw; font-weight: 500; color: var(--muted); margin-left: 0.25cqw; letter-spacing: 0; }
+
+  /* 01 cover */
+  .cover-brand { position: absolute; left: 4.6cqw; top: 3.6cqw; display: flex; align-items: center; gap: 0.8cqw; }
+  .cover-brand .mark { width: 1.9cqw; height: 1.9cqw; }
+  .cover-brand .name { font-size: 1.05cqw; font-weight: 700; letter-spacing: 0.04em; }
+  .cover-brand .lock { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.95cqw; letter-spacing: 0.16em; color: var(--muted); padding-left: 0.8cqw; border-left: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .cover-date { position: absolute; right: 4.6cqw; top: 3.9cqw; font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.95cqw; letter-spacing: 0.1em; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .cover-eyebrow { position: absolute; left: 4.6cqw; top: 14.2cqw; }
+  .cover-title { position: absolute; left: 4.6cqw; width: 50cqw; top: 17cqw; font-size: 4.1cqw; font-weight: 600; letter-spacing: -0.035em; line-height: 1.12; }
+  .cover-sub { position: absolute; left: 4.6cqw; width: 44cqw; top: 29.6cqw; font-size: 1.2cqw; color: var(--ink-2); line-height: 1.6; }
+  .cover-facts { position: absolute; left: 4.6cqw; bottom: 4.6cqw; display: flex; gap: 3.2cqw; }
+  .cover-facts div { border-top: 1.5px solid var(--ink); padding-top: 0.8cqw; min-width: 10cqw; }
+  .cover-facts b { display: block; font-size: 1.9cqw; font-weight: 300; letter-spacing: -0.03em; margin-top: 0.4cqw; }
+  .cover-facts b small { font-size: 0.95cqw; font-weight: 500; color: var(--muted); margin-left: 0.2cqw; letter-spacing: 0; }
+  .cover-arc { position: absolute; right: 0; bottom: 0; width: 44cqw; height: 44cqw; background: var(--s1); border-top-left-radius: 100% 100%; }
+  .cover-arc svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* 02 summary */
+  .s2-left { position: relative; }
+  .s2-big { font-size: 19cqw; color: var(--ink); }
+  .s2-big .unit { font-size: 2.6cqw; margin-left: 0.6cqw; }
+  .s2-cap { margin-top: 3.2cqw; font-size: 1.05cqw; color: var(--muted); line-height: 1.6; }
+  .s2-cap b { color: var(--accent); font-weight: 600; }
+  .route { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5cqw; }
+  .route a { display: block; text-decoration: none; color: var(--ink-2); background: var(--s1); padding: 0.7cqw 0.8cqw 0.8cqw; font-size: 1cqw; line-height: 1.3; }
+  .route a span { display: block; font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.95cqw; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.3cqw; font-variant-numeric: tabular-nums; }
+  .route a:hover { background: var(--s2); }
+
+  /* 03 columns with target notches */
+  .chart { width: 100%; height: 100%; display: block; }
+
+  /* 04 horizontal bridge */
+  .bridge { display: grid; grid-template-columns: 14cqw 1fr 5cqw; row-gap: 0; height: 100%; align-content: start; }
+  .bridge .row { display: contents; }
+  .bridge .lab { font-size: 1cqw; color: var(--ink-2); display: flex; flex-direction: column; justify-content: center; height: 3.45cqw; border-bottom: 1px solid var(--line); }
+  .bridge .lab small { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.95cqw; letter-spacing: 0.08em; color: var(--muted); margin-top: 0.15cqw; font-variant-numeric: tabular-nums; }
+  .bridge .trk { position: relative; height: 3.45cqw; border-bottom: 1px solid var(--line); }
+  .bridge .bar { position: absolute; top: 0.85cqw; height: 2.05cqw; }
+  .bridge .bar.base { background: var(--neutral-2); }
+  .bridge .bar.up { background: var(--accent-soft); }
+  .bridge .bar.down { background: #fff; border: 1.5px solid var(--neutral-2); }
+  .bridge .bar.end { background: var(--accent); }
+  .bridge .link { position: absolute; top: -0.85cqw; height: 1.7cqw; border-left: 1px dashed var(--neutral-2); }
+  .bridge .val { font-size: 1.2cqw; font-weight: 600; letter-spacing: -0.02em; text-align: right; display: flex; align-items: center; justify-content: flex-end; height: 3.45cqw; border-bottom: 1px solid var(--line); }
+  .bridge .val.neg { color: #2A3448; font-weight: 600; }
+  .bridge .val.acc { color: var(--accent); }
+  .bridge .axis { grid-column: 2; position: relative; height: 1.6cqw; }
+  .bridge .axis span { white-space: nowrap; position: absolute; top: 0.4cqw; transform: translateX(-50%); font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.95cqw; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bridge .grp { position: absolute; left: -10.6cqw; width: 0.25cqw; background: var(--s3); }
+  .margin-pair { display: flex; align-items: flex-end; gap: 1.4cqw; margin-top: 1.4cqw; }
+  .margin-pair div { font-size: 2.6cqw; font-weight: 200; letter-spacing: -0.04em; line-height: 1; }
+  .margin-pair div small { display: block; font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.95cqw; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.4cqw; font-weight: 400; font-variant-numeric: tabular-nums; }
+  .margin-pair .arrow { font-size: 1.4cqw; color: var(--neutral-2); padding-bottom: 0.4cqw; }
+
+  /* 05 bubble matrix */
+  .seg-table { width: 100%; border-collapse: collapse; font-size: 1cqw; }
+  .seg-table th { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500; font-size: 0.95cqw; letter-spacing: 0.08em; color: var(--muted); text-align: right; padding: 0 0 0.6cqw; border-bottom: 1.5px solid var(--ink); font-variant-numeric: tabular-nums; }
+  .seg-table th:first-child, .seg-table td:first-child { text-align: left; }
+  .seg-table td { padding: 0.7cqw 0; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+  .seg-table tr.hl td { color: var(--accent); font-weight: 600; }
+  .seg-table tr.tot td { font-weight: 600; border-bottom: none; border-top: 1.5px solid var(--ink); }
+
+  /* 06 scorecard with quarter arcs */
+  .score { width: 100%; border-collapse: collapse; }
+  .score th { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500; font-size: 0.95cqw; letter-spacing: 0.08em; color: var(--muted); text-align: right; padding: 0 1cqw 0.7cqw; border-bottom: 1.5px solid var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .score th:first-child, .score td:first-child { text-align: left; padding-left: 0; }
+  .score td { padding: 1.35cqw 1cqw; border-bottom: 1px solid var(--line); text-align: right; font-size: 1.02cqw; font-variant-numeric: tabular-nums; vertical-align: middle; }
+  .score td.k { font-size: 1.02cqw; color: var(--ink); }
+  .score td.k small { display: block; font-size: 0.95cqw; color: var(--muted); margin-top: 0.15cqw; }
+  .score td.now { background: var(--s1); font-weight: 600; font-size: 1.3cqw; letter-spacing: -0.02em; }
+  .score td.pct { font-size: 1.3cqw; font-weight: 300; letter-spacing: -0.02em; }
+  .score td.gap { font-size: 1.1cqw; font-weight: 600; color: var(--ink-2); }
+  .score td.state { font-size: 1.1cqw; font-weight: 600; text-align: left; width: 8cqw; white-space: nowrap; }
+  .score td.state.up { color: var(--ink); }
+  .score td.state.near { color: var(--ink-2); }
+  .score td.state.down { color: var(--muted); }
+  .score tr.hl td.now, .score tr.hl td.pct, .score tr.hl td.gap, .score tr.hl td.state { color: var(--accent); }
+  /* 달성률 막대: 축 80%~120%. 막대 폭 = (달성률 − 80) ÷ 40 × 100%, 100% 기준선은 50% 지점 */
+  .score td.ach { width: 15cqw; padding-left: 0; }
+  .score th.ach-h { text-align: center; padding-left: 0; }
+  .score .ab { position: relative; display: block; height: 1.1cqw; background: var(--s2); }
+  .score .ab i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--neutral-2); }
+  .score .ab.up i { background: var(--ink-2); }
+  .score tr.hl .ab i { background: var(--accent); }
+  .score .ab::after { content: ''; position: absolute; left: 50%; top: -0.35cqw; bottom: -0.35cqw; width: 2px; background: var(--ink); }
+
+  /* 07 slope */
+  /* 08 risk grid */
+  /* 심각도 = 영향 점수 × 가능성 점수(각 1~3). 칸 색은 심각도 단계로 칠한다: 1~2 sv1, 3~4 sv2, 6 sv3, 9 sv4 */
+  .risk { display: grid; grid-template-columns: 6.4cqw repeat(3, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.55fr) 2.6cqw; gap: 0.35cqw; height: 100%; }
+  .risk .ylab { font-size: 1cqw; font-weight: 600; color: var(--ink-2); display: flex; align-items: center; justify-content: flex-end; text-align: right; padding-right: 0.9cqw; line-height: 1.35; }
+  .risk .cell { position: relative; padding: 0.7cqw 0.8cqw 1.8cqw; display: flex; flex-direction: column; align-items: flex-start; gap: 0.3cqw; }
+  .risk .sv1 { background: var(--s1); }
+  .risk .sv2 { background: var(--s2); }
+  .risk .sv3 { background: #D6D5F6; }
+  .risk .sv4 { background: #B9B8F2; }
+  .risk .cell .lv { position: absolute; right: 0.8cqw; bottom: 0.6cqw; font-size: 1cqw; font-weight: 600; color: var(--ink-2); }
+  .risk .sv1 .lv, .risk .sv2 .lv { color: var(--muted); font-weight: 500; }
+  .risk .xlab { font-size: 1cqw; font-weight: 600; color: var(--ink-2); display: flex; align-items: center; justify-content: center; }
+  .chip { display: block; align-self: stretch; background: #fff; padding: 0.6cqw 0.9cqw; font-size: 1.3cqw; font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .chip i { font-style: normal; font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 1cqw; margin-right: 0.5cqw; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .chip em { display: block; font-style: normal; font-size: 1.1cqw; font-weight: 600; margin-top: 0.15cqw; color: var(--ink-2); }
+  .chip.hot { background: var(--accent); color: #fff; }
+  .chip.hot i, .chip.hot em { color: #fff; }
+  .issues { list-style: none; border-top: 1.5px solid var(--ink); }
+  .issues li { display: grid; grid-template-columns: 2.8cqw 1fr; padding: 0.95cqw 0; border-bottom: 1px solid var(--line); }
+  .issues li > i { font-style: normal; font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.95cqw; font-weight: 600; color: var(--muted); padding-top: 0.1cqw; font-variant-numeric: tabular-nums; }
+  .issues li.hot > i, .issues li.hot .t { color: var(--accent); }
+  .issues .t { font-size: 1.08cqw; font-weight: 600; }
+  .issues .r { font-size: 1cqw; color: var(--ink-2); line-height: 1.5; margin-top: 0.25cqw; }
+  .issues .o { font-size: 0.95cqw; color: var(--muted); margin-top: 0.25cqw; }
+
+  /* 09 13-week plan */
+  .plan { position: relative; height: 100%; display: flex; flex-direction: column; }
+  .plan .prow { flex: 1; }
+  .weeks { display: grid; grid-template-columns: 15cqw repeat(13, 1fr) 11cqw; align-items: end; border-bottom: 1.5px solid var(--ink); padding-bottom: 0.5cqw; }
+  .weeks .m { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.95cqw; letter-spacing: 0.08em; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .weeks .m.mon { color: var(--ink); font-weight: 600; }
+  .prow { display: grid; grid-template-columns: 15cqw 1fr 11cqw; border-bottom: 1px solid var(--line); min-height: 10.2cqw; }
+  .prow .pl { padding: 1.2cqw 1cqw 1cqw 0; }
+  .prow .pl .n { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.95cqw; letter-spacing: 0.08em; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .prow .pl .t { font-size: 1.12cqw; font-weight: 600; margin-top: 0.3cqw; }
+  .prow .pl .o { font-size: 0.95cqw; color: var(--muted); margin-top: 0.3cqw; }
+  .prow.hl .pl .n, .prow.hl .pl .t { color: var(--accent); }
+  .lane { position: relative; background-image: repeating-linear-gradient(90deg, transparent 0, transparent calc(100% / 13 - 1px), var(--line) calc(100% / 13 - 1px), var(--line) calc(100% / 13)); }
+  .task { position: absolute; height: 2.4cqw; background: var(--s3); font-size: 1cqw; font-weight: 500; line-height: 2.4cqw; padding: 0 0.6cqw; white-space: nowrap; color: var(--ink); }
+  .task { z-index: 3; }
+  .task.hl { background: var(--accent); color: #fff; }
+  .task.soft { background: var(--accent-soft); }
+  .ms { position: absolute; width: 0; height: 2.6cqw; border-left: 2px solid var(--ink); }
+  .ms span { position: absolute; left: 0.5cqw; top: 0.1cqw; font-size: 1cqw; white-space: nowrap; color: var(--ink-2); }
+  .ms.acc { border-color: var(--accent); }
+  .ms.acc span { color: var(--accent); font-weight: 600; }
+  .prow .fx { padding: 1.2cqw 0 1cqw 1.2cqw; text-align: right; }
+  .prow .fx b { display: block; font-size: 1.7cqw; font-weight: 300; letter-spacing: -0.03em; }
+  .prow .fx small { display: block; font-size: 0.95cqw; line-height: 1.45; margin-top: 0.3cqw; color: var(--muted); }
+  .prow.hl .fx b { color: var(--accent); }
+  .today { position: absolute; top: 2.2cqw; bottom: 0; left: calc(15cqw + (100% - 26cqw) * 0.154); width: 0; border-left: 1.5px dashed var(--accent); pointer-events: none; z-index: 2; }
+  .today span { position: absolute; bottom: 0.5cqw; left: 0.5cqw; font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.95cqw; background: #fff; padding: 0 0.3cqw; letter-spacing: 0.08em; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  /* 10 closing */
+  .close-title { position: absolute; left: 4.6cqw; width: 50cqw; top: 8.4cqw; font-size: 3.2cqw; font-weight: 600; letter-spacing: -0.03em; line-height: 1.16; }
+  .close-sub { position: absolute; left: 4.6cqw; width: 48cqw; top: 17.4cqw; font-size: 1.1cqw; color: var(--ink-2); line-height: 1.6; }
+  .steps { position: absolute; left: 4.6cqw; width: 50cqw; top: 22.4cqw; list-style: none; border-top: 1.5px solid var(--ink); }
+  .steps li { display: grid; grid-template-columns: 4.2cqw 1fr 11cqw; align-items: baseline; padding: 1.05cqw 0; border-bottom: 1px solid var(--line); }
+  .steps .n { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.95cqw; font-weight: 600; color: var(--accent); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+  .steps .t { font-size: 1.12cqw; font-weight: 600; }
+  .steps .t small { display: block; font-size: 0.95cqw; font-weight: 400; color: var(--muted); margin-top: 0.3cqw; }
+  .steps .w { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.95cqw; letter-spacing: 0.04em; color: var(--ink-2); text-align: right; font-variant-numeric: tabular-nums; }
+  .ask { position: absolute; left: 4.6cqw; width: 50cqw; bottom: 4.2cqw; background: var(--s1); padding: 1.1cqw 1.4cqw; display: grid; grid-template-columns: 9cqw 1fr; align-items: center; }
+  .ask .label { color: var(--accent); }
+  .ask p { font-size: 1cqw; line-height: 1.5; }
+  .close-arc { position: absolute; right: 4.6cqw; top: 8.4cqw; width: 34cqw; height: 34cqw; }
+  .close-arc svg { width: 100%; height: 100%; }
+
+
+  @media print {
+    html, body { background: #fff; overflow: visible; }
+    .slide { position: relative !important; opacity: 1 !important; visibility: visible !important; transform: none !important; width: 100%; height: 100cqh; break-after: page; }
+  }
+  /* 숫자 세로 정렬 */
+  .slide svg text, .slide table { font-variant-numeric: tabular-nums; }
+</style>
+<style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
+  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
+</head>
+<body>
+<div class="sl-frame">
+
+<!-- 01 표지 -->
+<section class="slide cover active" data-title="표지" data-hd-skip>
+  <div class="cover-brand">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 6 A28 28 0 0 1 34 34" fill="none" stroke="#DDE3EC" stroke-width="5"/><path d="M6 6 A28 28 0 0 1 30.2 20" fill="none" stroke="#4A47D9" stroke-width="5"/><line x1="27" y1="21.8" x2="33.4" y2="18.2" stroke="#0E1A2E" stroke-width="2"/></svg>
+    <span class="name">해람식품</span>
+    <span class="lock">AI ROASTING</span>
+  </div>
+  <div class="cover-date">2026.10.14 · 경영진 내부 보고</div>
+  <div class="cover-eyebrow kicker">Q3 2026<span class="sep">/</span>Quarterly Business Review</div>
+  <h1 class="cover-title">2026년 3분기<br>사업 리뷰</h1>
+  <p class="cover-sub">매출은 목표를 34억 원 넘었으나 영업이익률은 목표보다 1.0%p 낮음.</p>
+  <div class="cover-facts">
+    <div><span class="label">3분기 매출</span><b>1,284<small>억 원</small></b></div>
+    <div><span class="label">영업이익률</span><b>7.5<small>% (목표 8.5%)</small></b></div>
+    <div><span class="label">연간 목표 진척</span><b>74.7<small>%</small></b></div>
+  </div>
+  <div class="cover-arc">
+    <svg class="coverarc" viewBox="0 0 440 440" aria-label="2026년 분기 진행: 3분기까지 완료"></svg>
+  </div>
+</section>
+
+<!-- 02 요약 -->
+<section class="slide" data-title="한눈에">
+  <div class="chrome"><div class="kicker">00<span class="sep">/</span>At a glance</div><div class="meta"><span>AI ROASTING · 해람식품 Q3 2026 QBR</span></div></div>
+  <header class="hd">
+    <h2 class="title" data-hd="title">3분기 매출은 1,284억 원으로 목표를 2.7% 초과함</h2>
+    <p class="sub" data-hd="sub">3분기 연결 매출과 핵심 지표 4개(억 원, %, 2026년 3분기)</p>
+  </header>
+  <div class="stage" data-hd="body">
+    <div class="split s84">
+      <div class="s2-left">
+        <div class="s2-big num-xl">1,284<span class="unit">억 원</span></div>
+        <p class="s2-cap">2026년 3분기 연결 매출 · 전년 동기 1,142억 원 대비 <b>+12.4%</b> · 분기 목표 1,250억 원 대비 +34억 원</p>
+        <nav class="route" aria-label="아젠다">
+          <a href="#" data-go="2"><span></span>매출 추이</a>
+          <a href="#" data-go="3"><span></span>이익 브리지</a>
+          <a href="#" data-go="4"><span></span>부문 성과</a>
+          <a href="#" data-go="5"><span></span>KPI 점검</a>
+          <a href="#" data-go="6"><span></span>고객 지표</a>
+          <a href="#" data-go="7"><span></span>주요 이슈</a>
+          <a href="#" data-go="8"><span></span>4분기 과제</a>
+        </nav>
+      </div>
+      <ul class="ledger">
+        <li><span class="k">영업이익</span><span class="d">+7.9% YoY</span><span class="v">96<small>억 원</small></span></li>
+        <li><span class="k">영업이익률</span><span class="d acc">목표 대비 -1.0%p</span><span class="v acc">7.5<small>%</small></span></li>
+        <li><span class="k">해외 매출</span><span class="d">+27.5% YoY</span><span class="v">218<small>억 원</small></span></li>
+        <li><span class="k">자사몰 90일 재구매율</span><span class="d">+6%p QoQ</span><span class="v">41<small>%</small></span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span><b>주:</b> 연결 기준, 억 원 단위 반올림. <b>출처:</b> 해람식품 재무기획팀 분기 마감 자료(가상), 2026.10</span></div>
+</section>
+
+<!-- 03 매출 추이 -->
+<section class="slide" data-title="매출 추이">
+  <div class="chrome"><div class="kicker">01<span class="sep">/</span>Revenue</div><div class="meta"><span>AI ROASTING · 해람식품 Q3 2026 QBR</span></div></div>
+  <header class="hd">
+    <h2 class="title" data-hd="title">매출은 5개 분기 연속 목표를 초과 달성함</h2>
+    <p class="sub" data-hd="sub">분기별 매출 실적과 목표, 부문별 목표 대비 차이(억 원, 최근 8개 분기)</p>
+  </header>
+  <div class="stage" data-hd="body">
+    <div class="split s84">
+      <!-- 막대 차트 스케일: i = 0..7 (Q4·24부터), 막대 x = 64 + i × 112.5 (폭 64), 라벨 중심 x = 96 + i × 112.5
+           막대 높이 = 매출(억 원) × 0.242857, 막대 y = 380 − 높이. 목표 눈금 y = 380 − 목표 × 0.242857, x1 = 막대 x − 10, x2 = 막대 x + 74
+           값 라벨 y = 막대 y − 12. 아래 "목표 대비" 줄은 실적 − 목표(억 원). -->
+      <svg class="chart" viewBox="0 0 960 460" preserveAspectRatio="xMidYMid meet" aria-label="분기 매출과 목표">
+        <g stroke="#E2E7EE" stroke-width="1"><line x1="20" y1="380" x2="950" y2="380" stroke="#0E1A2E" stroke-width="1.5"/></g>
+        <g font-size="16" fill="#56627A" class="mono">
+          <text x="20" y="22">단위: 억 원</text>
+        </g>
+        <g>
+          <rect x="64" y="132.8" width="64" height="247.2" fill="#BCC6D3"/>
+          <rect x="176.5" y="126.0" width="64" height="254.0" fill="#BCC6D3"/>
+          <rect x="289" y="117.2" width="64" height="262.8" fill="#BCC6D3"/>
+          <rect x="401.5" y="102.7" width="64" height="277.3" fill="#8D8BE8"/>
+          <rect x="514" y="95.6" width="64" height="284.4" fill="#8D8BE8"/>
+          <rect x="626.5" y="87.4" width="64" height="292.6" fill="#8D8BE8"/>
+          <rect x="739" y="79.8" width="64" height="300.2" fill="#8D8BE8"/>
+          <rect x="851.5" y="68.2" width="64" height="311.8" fill="#4A47D9"/>
+        </g>
+        <!-- target notches -->
+        <g stroke="#0E1A2E" stroke-width="2.5">
+          <line x1="54" y1="127.4" x2="138" y2="127.4"/>
+          <line x1="166.5" y1="122.6" x2="250.5" y2="122.6"/>
+          <line x1="279" y1="115.3" x2="363" y2="115.3"/>
+          <line x1="391.5" y1="108" x2="475.5" y2="108"/>
+          <line x1="504" y1="100.7" x2="588" y2="100.7"/>
+          <line x1="616.5" y1="93.4" x2="700.5" y2="93.4"/>
+          <line x1="729" y1="84.9" x2="813" y2="84.9"/>
+          <line x1="841.5" y1="76.4" x2="925.5" y2="76.4"/>
+        </g>
+        <g font-size="16" font-weight="600" fill="#0E1A2E" text-anchor="middle">
+          <text x="96" y="114">1,018</text>
+          <text x="208.5" y="109">1,046</text>
+          <text x="321" y="101">1,082</text>
+          <text x="433.5" y="92">1,142</text>
+          <text x="546" y="85">1,171</text>
+          <text x="658.5" y="77">1,205</text>
+          <text x="771" y="69">1,236</text>
+          <text x="883.5" y="56" fill="#4A47D9" font-size="17">1,284</text>
+        </g>
+        <g class="mono" font-size="16" fill="#56627A" text-anchor="middle">
+          <text x="96" y="404">Q4·24</text><text x="208.5" y="404">Q1·25</text><text x="321" y="404">Q2·25</text><text x="433.5" y="404">Q3·25</text>
+          <text x="546" y="404">Q4·25</text><text x="658.5" y="404">Q1·26</text><text x="771" y="404">Q2·26</text><text x="883.5" y="404" fill="#0E1A2E" font-weight="600">Q3·26</text>
+        </g>
+        <g font-size="16" text-anchor="middle" fill="#56627A">
+          <text x="20" y="444" text-anchor="start" font-size="16">목표 대비</text>
+          <text x="96" y="444">-22</text><text x="208.5" y="444">-14</text><text x="321" y="444">-8</text>
+          <text x="433.5" y="444" fill="#0E1A2E">+22</text><text x="546" y="444" fill="#0E1A2E">+21</text><text x="658.5" y="444" fill="#0E1A2E">+25</text><text x="771" y="444" fill="#0E1A2E">+21</text>
+          <text x="883.5" y="444" fill="#4A47D9" font-weight="700">+34</text>
+        </g>
+        <line x1="20" y1="422" x2="950" y2="422" stroke="#E2E7EE"/>
+      </svg>
+      <div class="side">
+        <span class="label">Q3 2026 목표 대비</span>
+        <div class="call-num" style="margin-top:0.8cqw">+34<small>억 원</small></div>
+        <p class="call-text">분기 목표 1,250억 원 대비 102.7% 달성함. 초과 폭은 8개 분기 중 최대이고, 34억 원 중 30억 원이 간편식과 해외에서 나옴.</p>
+        <table class="seg-table" style="margin-top:1.4cqw">
+          <thead><tr><th>부문</th><th>목표</th><th>실적</th><th>차이</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td>간편식</td><td>492</td><td>512</td><td>+20</td></tr>
+            <tr class="hl"><td>해외</td><td>208</td><td>218</td><td>+10</td></tr>
+            <tr><td>소스·양념</td><td>224</td><td>236</td><td>+12</td></tr>
+            <tr><td>음료</td><td>326</td><td>318</td><td>-8</td></tr>
+            <tr class="tot"><td>전사</td><td>1,250</td><td>1,284</td><td>+34</td></tr>
+          </tbody>
+        </table>
+        <p class="call-text" style="margin-top:1.2cqw">1~3분기 누적 매출 3,725억 원으로 누적 목표 3,645억 원도 넘음.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span><b>주:</b> 막대 = 분기 실적, 검은 눈금 = 분기 목표, 부문표 단위 억 원. <b>출처:</b> 해람식품 재무기획팀 분기 실적 집계(가상), 2026.10</span></div>
+</section>
+
+<!-- 04 이익 브리지 -->
+<section class="slide" data-title="이익 브리지">
+  <div class="chrome"><div class="kicker">02<span class="sep">/</span>Profit bridge</div><div class="meta"><span>AI ROASTING · 해람식품 Q3 2026 QBR</span></div></div>
+  <header class="hd">
+    <h2 class="title" data-hd="title">영업이익 7억 원 증가에도 이익률은 0.3%p 하락함</h2>
+    <p class="sub" data-hd="sub">3분기 영업이익 증감 요인 분해(억 원, 전년 동기 89억 원 기준)</p>
+  </header>
+  <div class="stage" data-hd="body">
+    <div class="split s84">
+      <!-- 브리지 스케일: 100% = 125억 원, 즉 % = 억 원 × 0.8.
+           증가 막대 left = 직전 누계 × 0.8, width = 값 × 0.8. 감소 막대 left = (직전 누계 − 값) × 0.8, width = 값 × 0.8.
+           .link left = 직전 막대 끝 누계 × 0.8. 누계 89, 93, 108, 111, 121, 107, 101, 96. 마지막 누계가 END 값과 같아야 한다. -->
+      <div class="bridge">
+        <div class="row"><div class="lab">Q3 2025 영업이익<small>BASE</small></div><div class="trk"><div class="bar base" style="left:0;width:71.2%"></div></div><div class="val">89</div></div>
+        <div class="row"><div class="lab">판가 효과<small>PRICE · 간편식 7월 인상</small></div><div class="trk"><div class="link" style="left:71.2%"></div><div class="bar up" style="left:71.2%;width:3.2%"></div></div><div class="val">+4</div></div>
+        <div class="row"><div class="lab">물량 효과<small>VOLUME · 판매량 증가</small></div><div class="trk"><div class="link" style="left:74.4%"></div><div class="bar up" style="left:74.4%;width:12%"></div></div><div class="val">+15</div></div>
+        <div class="row"><div class="lab">제품 믹스<small>MIX · 간편식 비중 확대</small></div><div class="trk"><div class="link" style="left:86.4%"></div><div class="bar up" style="left:86.4%;width:2.4%"></div></div><div class="val">+3</div></div>
+        <div class="row"><div class="lab">생산성 개선<small>1공장 자동화</small></div><div class="trk"><div class="link" style="left:88.8%"></div><div class="bar up" style="left:88.8%;width:8%"></div></div><div class="val">+10</div></div>
+        <div class="row"><div class="lab">원재료 단가<small>밀가루·원당</small></div><div class="trk"><div class="link" style="left:96.8%"></div><div class="bar down" style="left:85.6%;width:11.2%"></div></div><div class="val neg">-14</div></div>
+        <div class="row"><div class="lab">물류비<small>운임 인상</small></div><div class="trk"><div class="link" style="left:85.6%"></div><div class="bar down" style="left:80.8%;width:4.8%"></div></div><div class="val neg">-6</div></div>
+        <div class="row"><div class="lab">판촉비<small>편의점 채널</small></div><div class="trk"><div class="link" style="left:80.8%"></div><div class="bar down" style="left:76.8%;width:4%"></div></div><div class="val neg">-5</div></div>
+        <div class="row"><div class="lab"><span class="acc" style="font-weight:600">Q3 2026 영업이익</span><small>END</small></div><div class="trk"><div class="link" style="left:76.8%"></div><div class="bar end" style="left:0;width:76.8%"></div></div><div class="val acc">96</div></div>
+        <div class="axis"><span style="left:0">0</span><span style="left:20%">25</span><span style="left:40%">50</span><span style="left:60%">75</span><span style="left:80%">100</span><span style="left:95%">억 원</span></div>
+      </div>
+      <div class="side">
+        <span class="label">영업이익률 변화</span>
+        <div class="margin-pair">
+          <div><small>Q3·25</small>7.8%</div>
+          <span class="arrow">→</span>
+          <div class="acc"><small>Q3·26</small>7.5%</div>
+        </div>
+        <p class="call-text">영업이익 증가율 7.9%가 매출 증가율 12.4%보다 낮음. 가장 큰 감소 요인은 원재료 단가(-14억 원)임.</p>
+        <ul class="ledger" style="margin-top:2cqw">
+          <li><span class="k">증가 요인 합계</span><span class="d">판가, 물량, 믹스, 생산성</span><span class="v">+32<small>억 원</small></span></li>
+          <li><span class="k">감소 요인 합계</span><span class="d">원재료, 물류, 판촉</span><span class="v">-25<small>억 원</small></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span><b>주:</b> 89 + 4 + 15 + 3 + 10 - 14 - 6 - 5 = 96. 판가 = 가격 변동 × 당기 물량, 믹스 = 제품 구성 변화분. <b>출처:</b> 해람식품 재무기획팀 손익 분해(가상), 2026.10</span></div>
+</section>
+
+<!-- 05 부문 성과 -->
+<section class="slide" data-title="부문 성과">
+  <div class="chrome"><div class="kicker">03<span class="sep">/</span>Segments</div><div class="meta"><span>AI ROASTING · 해람식품 Q3 2026 QBR</span></div></div>
+  <header class="hd">
+    <h2 class="title" data-hd="title">성장률과 이익률이 모두 전사 평균을 넘은 부문은 간편식뿐임</h2>
+    <p class="sub" data-hd="sub">부문별 매출 성장률과 영업이익률(%, 원 크기 = 3분기 매출)</p>
+  </header>
+  <div class="stage" data-hd="body">
+    <div class="split s75">
+      <!-- 버블 스케일: cx = 164.3 + 성장률(%) × 18.86 (−5%가 x=70, 30%가 x=730), cy = 380 − 이익률(%) × 29.17 (0%가 y=380, 12%가 y=30)
+           r = √매출(억 원) × 2.2. 전사 기준선: x = 164.3 + 12.4 × 18.86, y = 380 − 7.5 × 29.17. -->
+      <svg class="chart" viewBox="0 0 760 450" preserveAspectRatio="xMidYMid meet" aria-label="부문별 성장률과 이익률">
+        <rect x="398" y="30" width="332" height="131" fill="#F5F7FA"/>
+        <g stroke="#E2E7EE"><line x1="70" y1="30" x2="730" y2="30"/><line x1="70" y1="117.5" x2="730" y2="117.5"/><line x1="70" y1="205" x2="730" y2="205"/><line x1="70" y1="292.5" x2="730" y2="292.5"/></g>
+        <line x1="70" y1="380" x2="730" y2="380" stroke="#0E1A2E" stroke-width="1.5"/>
+        <line x1="70" y1="30" x2="70" y2="380" stroke="#0E1A2E" stroke-width="1.5"/>
+        <g stroke="#8E9AAD" stroke-dasharray="4 5" stroke-width="1.2"><line x1="398" y1="30" x2="398" y2="380"/><line x1="70" y1="161" x2="730" y2="161"/></g>
+        <g class="mono" font-size="14" fill="#56627A">
+          <text x="404" y="50">전사 12.4%</text>
+          <text x="76" y="155">전사 7.5%</text>
+          <text x="722" y="150" text-anchor="end">고성장 · 고수익</text>
+        </g>
+        <g class="mono" font-size="14" fill="#56627A" text-anchor="middle">
+          <text x="70" y="402">-5</text><text x="164.3" y="402">0</text><text x="258.6" y="402">5</text><text x="352.9" y="402">10</text><text x="447.1" y="402">15</text><text x="541.4" y="402">20</text><text x="635.7" y="402">25</text><text x="718" y="402">30</text>
+          <text x="400" y="436">매출 성장률 (YoY, %)</text>
+        </g>
+        <g class="mono" font-size="14" fill="#56627A" text-anchor="end">
+          <text x="60" y="384">0</text><text x="60" y="296.5">3</text><text x="60" y="209">6</text><text x="60" y="121.5">9</text><text x="60" y="34">12</text>
+        </g>
+        <text class="mono" font-size="14" fill="#56627A" transform="translate(22 205) rotate(-90)" text-anchor="middle">영업이익률 (%)</text>
+        <!-- bubbles: r = sqrt(rev)*2.2 -->
+        <circle cx="203.9" cy="251.7" r="39.2" fill="#BCC6D3" fill-opacity="0.75"/>
+        <circle cx="239.7" cy="117.5" r="33.8" fill="#BCC6D3" fill-opacity="0.75"/>
+        <circle cx="682.9" cy="207.9" r="32.5" fill="#BCC6D3" fill-opacity="0.75"/>
+        <circle cx="507.5" cy="105.8" r="49.8" fill="#4A47D9" fill-opacity="0.92"/>
+        <g font-size="15.5" font-weight="600" text-anchor="middle">
+          <text x="203.9" y="256.5" fill="#0E1A2E">음료</text>
+          <text x="239.7" y="122.3" fill="#0E1A2E">소스·양념</text>
+          <text x="682.9" y="212.7" fill="#0E1A2E">해외</text>
+          <text x="507.5" y="103" fill="#fff">간편식</text>
+          <text x="507.5" y="122" fill="#fff" font-size="14" font-weight="400">512억 원</text>
+        </g>
+      </svg>
+      <div class="side">
+        <span class="label">부문별 3분기 실적</span>
+        <table class="seg-table" style="margin-top:1cqw">
+          <thead><tr><th>부문</th><th>매출(억 원)</th><th>YoY</th><th>이익률</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td>간편식</td><td>512</td><td>+18.2%</td><td>9.4%</td></tr>
+            <tr><td>음료</td><td>318</td><td>+2.1%</td><td>4.4%</td></tr>
+            <tr><td>소스·양념</td><td>236</td><td>+4.0%</td><td>9.0%</td></tr>
+            <tr><td>해외</td><td>218</td><td>+27.5%</td><td>5.9%</td></tr>
+            <tr class="tot"><td>전사</td><td>1,284</td><td>+12.4%</td><td>7.5%</td></tr>
+          </tbody>
+        </table>
+        <p class="call-text" style="margin-top:1.6cqw">간편식 한 부문이 전사 영업이익 96억 원 중 48억 원을 차지함.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span><b>주:</b> 원 크기 = 3분기 매출. 부문 이익률은 공통비 배부 후 기준. <b>출처:</b> 해람식품 사업부별 손익(가상), 2026.10</span></div>
+</section>
+
+<!-- 06 KPI 점검 -->
+<section class="slide" data-title="KPI 점검">
+  <div class="chrome"><div class="kicker">04<span class="sep">/</span>KPI vs target</div><div class="meta"><span>AI ROASTING · 해람식품 Q3 2026 QBR</span></div></div>
+  <header class="hd">
+    <h2 class="title" data-hd="title">KPI 6개 중 이익률이 목표에 가장 크게 미달함</h2>
+    <p class="sub" data-hd="sub">KPI 6개의 목표 대비 달성률과 판정(2026년 3분기)</p>
+  </header>
+  <div class="stage" data-hd="body">
+    <!-- 달성률 막대 스케일: 폭(%) = (달성률 − 80) ÷ 40 × 100, 80% 미만은 0, 120% 초과는 100. 검은 세로선 = 100% -->
+    <table class="score">
+      <thead><tr><th>KPI</th><th>Q2·26 실적</th><th>Q3·26 목표</th><th>Q3·26 실적</th><th>달성률</th><th class="ach-h">80% · 100% · 120%</th><th>목표 대비</th><th>판정</th></tr></thead>
+      <tbody>
+        <tr><td class="k">매출<small>연결 기준, 억 원</small></td><td>1,236</td><td>1,250</td><td class="now">1,284</td><td class="pct">102.7%</td><td class="ach"><span class="ab up"><i style="width:56.75%"></i></span></td><td class="gap">+34억 원</td><td class="state up">▲ 초과</td></tr>
+        <tr><td class="k">신제품 매출 비중<small>출시 12개월 이내 제품</small></td><td>12.8%</td><td>12.0%</td><td class="now">14.0%</td><td class="pct">116.7%</td><td class="ach"><span class="ab up"><i style="width:91.75%"></i></span></td><td class="gap">+2.0%p</td><td class="state up">▲ 초과</td></tr>
+        <tr><td class="k">해외 매출 비중<small>매출 대비</small></td><td>16.1%</td><td>16.0%</td><td class="now">17.0%</td><td class="pct">106.3%</td><td class="ach"><span class="ab up"><i style="width:65.75%"></i></span></td><td class="gap">+1.0%p</td><td class="state up">▲ 초과</td></tr>
+        <tr><td class="k">납기 준수율<small>B2B 주문 기준</small></td><td>97.6%</td><td>98.0%</td><td class="now">97.2%</td><td class="pct">99.2%</td><td class="ach"><span class="ab"><i style="width:48%"></i></span></td><td class="gap">-0.8%p</td><td class="state near">● 근접</td></tr>
+        <tr><td class="k">재고 회전일수<small>낮을수록 좋음, 일</small></td><td>39</td><td>38</td><td class="now">41</td><td class="pct">92.7%</td><td class="ach"><span class="ab"><i style="width:31.75%"></i></span></td><td class="gap">+3일</td><td class="state down">▼ 미달</td></tr>
+        <tr class="hl"><td class="k">영업이익률<small>연결 기준</small></td><td>7.9%</td><td>8.5%</td><td class="now">7.5%</td><td class="pct">88.2%</td><td class="ach"><span class="ab"><i style="width:20.5%"></i></span></td><td class="gap">-1.0%p</td><td class="state down">▼ 미달</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot"><span><b>주:</b> 재고 회전일수 달성률 = 목표 ÷ 실적. 판정 기준: 100% 이상 초과, 98~100% 근접, 98% 미만 미달. <b>출처:</b> 해람식품 경영기획팀 KPI 대시보드(가상), 2026.10</span></div>
+</section>
+
+<!-- 07 고객 지표 -->
+<section class="slide" data-title="고객 지표">
+  <div class="chrome"><div class="kicker">05<span class="sep">/</span>Customers</div><div class="meta"><span>AI ROASTING · 해람식품 Q3 2026 QBR</span></div></div>
+  <header class="hd">
+    <h2 class="title" data-hd="title">자사몰 재구매율은 한 분기 만에 6%p 올라 41%를 기록함</h2>
+    <p class="sub" data-hd="sub">채널별 90일 재구매율 변화와 고객 지표(%, 2026년 2분기와 3분기)</p>
+  </header>
+  <div class="stage" data-hd="body">
+    <div class="split s75">
+      <svg class="chart" viewBox="0 0 680 440" preserveAspectRatio="xMidYMid meet" aria-label="채널별 90일 재구매율 변화">
+        <g class="mono" font-size="15" fill="#56627A" text-anchor="middle">
+          <text x="180" y="30">Q2·26</text><text x="500" y="30" fill="#0E1A2E" font-weight="600">Q3·26</text>
+        </g>
+        <line x1="180" y1="44" x2="180" y2="400" stroke="#E2E7EE"/>
+        <line x1="500" y1="44" x2="500" y2="400" stroke="#0E1A2E" stroke-width="1.5"/>
+        <!-- 기울기 차트 스케일: y = 380 − (재구매율(%) − 10) × 9.714 (10%가 y=380, 41%가 y=78.9). 왼쪽 점 x = 180(Q2·26), 오른쪽 점 x = 500(Q3·26)
+             라벨 y = 점 y + 5. 강조 채널(자사몰)만 #4A47D9, 나머지 #BCC6D3 -->
+        <g stroke-width="2" fill="none">
+          <line x1="180" y1="302.3" x2="500" y2="312.0" stroke="#BCC6D3"/>
+          <line x1="180" y1="263.4" x2="500" y2="273.1" stroke="#BCC6D3"/>
+          <line x1="180" y1="195.4" x2="500" y2="185.7" stroke="#BCC6D3"/>
+          <line x1="180" y1="137.1" x2="500" y2="78.9" stroke="#4A47D9" stroke-width="3.5"/>
+        </g>
+        <g>
+          <circle cx="180" cy="302.3" r="5" fill="#BCC6D3"/><circle cx="500" cy="312.0" r="5" fill="#BCC6D3"/>
+          <circle cx="180" cy="263.4" r="5" fill="#BCC6D3"/><circle cx="500" cy="273.1" r="5" fill="#BCC6D3"/>
+          <circle cx="180" cy="195.4" r="5" fill="#BCC6D3"/><circle cx="500" cy="185.7" r="5" fill="#BCC6D3"/>
+          <circle cx="180" cy="137.1" r="6" fill="#4A47D9"/><circle cx="500" cy="78.9" r="7" fill="#4A47D9"/>
+        </g>
+        <g font-size="15" text-anchor="end" fill="#34425A">
+          <text x="164" y="307">편의점  18%</text>
+          <text x="164" y="268">대형마트  22%</text>
+          <text x="164" y="200">오픈마켓  29%</text>
+          <text x="164" y="142" fill="#4A47D9" font-weight="600">자사몰  35%</text>
+        </g>
+        <g font-size="15" fill="#34425A">
+          <text x="518" y="317">17%  <tspan fill="#56627A" font-size="13">-1%p</tspan></text>
+          <text x="518" y="278">21%  <tspan fill="#56627A" font-size="13">-1%p</tspan></text>
+          <text x="518" y="190">30%  <tspan fill="#56627A" font-size="13">+1%p</tspan></text>
+          <text x="518" y="86" fill="#4A47D9" font-size="22" font-weight="600">41%  <tspan font-size="15">+6%p</tspan></text>
+        </g>
+        <text class="mono" x="180" y="430" font-size="14" fill="#56627A" text-anchor="middle">90일 재구매율, %</text>
+      </svg>
+      <div class="side">
+        <span class="label">자사몰 고객 지표</span>
+        <ul class="ledger" style="margin-top:1cqw">
+          <li><span class="k">활성 회원</span><span class="d">+2.4만 명 QoQ</span><span class="v">18.6<small>만 명</small></span></li>
+          <li><span class="k">자사몰 매출</span><span class="d">매출의 9.8%</span><span class="v">126<small>억 원</small></span></li>
+          <li><span class="k">고객 추천 지수(NPS)</span><span class="d">+5 QoQ</span><span class="v">42<small>점</small></span></li>
+        </ul>
+        <p class="call-text" style="margin-top:1.4cqw">나머지 세 채널의 변동 폭은 1%p 이내임. 상승 시점은 7월 간편식 정기배송 시범 운영과 겹침. 대조군이 없어 효과는 4분기 정식 출시 때 비교 집단을 두고 검증함.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span><b>주:</b> 90일 재구매율 = 분기 첫 구매 고객 중 90일 안에 다시 산 고객 비율. <b>출처:</b> 해람식품 CRM팀 채널 패널(가상), 2026.10</span></div>
+</section>
+
+<!-- 08 주요 이슈 -->
+<section class="slide" data-title="주요 이슈">
+  <div class="chrome"><div class="kicker">06<span class="sep">/</span>Issues</div><div class="meta"><span>AI ROASTING · 해람식품 Q3 2026 QBR</span></div></div>
+  <header class="hd">
+    <h2 class="title" data-hd="title">위험 4건 중 원재료 단가 상승의 영향과 가능성이 가장 높음</h2>
+    <p class="sub" data-hd="sub">주요 이슈 4건의 이익 영향과 발생 가능성(분기 영업이익 기준)</p>
+  </header>
+  <div class="stage" data-hd="body">
+    <div class="split s75">
+      <!-- 위험 행렬: 위험이 없는 낮음 행은 0.55fr로 줄여 칩이 들어간 두 행에 높이를 준다. 행 = 가능성(위에서 높음 3, 중간 2, 낮음 1), 열 = 영향(왼쪽 낮음 1, 중간 2, 높음 3).
+           칸 클래스는 심각도(가능성 × 영향)로 정한다: 1~2 sv1 관찰, 3~4 sv2 주의, 6 sv3 경계, 9 sv4 즉시 대응. -->
+      <div class="risk">
+        <div class="ylab">가능성<br>높음</div>
+        <div class="cell sv2"><span class="lv">주의</span></div>
+        <div class="cell sv3"><span class="chip"><i>R2</i>편의점 판촉 경쟁<em>이익 -5억 원</em></span><span class="lv">경계</span></div>
+        <div class="cell sv4"><span class="chip hot"><i>R1</i>원재료 단가 상승<em>이익 -14억 원</em></span><span class="lv">즉시 대응</span></div>
+        <div class="ylab">가능성<br>중간</div>
+        <div class="cell sv1"><span class="lv">관찰</span></div>
+        <div class="cell sv2"><span class="chip"><i>R3</i>2공장 증설 지연<em>이익 -4억 원</em></span><span class="chip"><i>R4</i>원·달러 환율<em>10원당 -1.2억 원</em></span><span class="lv">주의</span></div>
+        <div class="cell sv3"><span class="lv">경계</span></div>
+        <div class="ylab">가능성<br>낮음</div>
+        <div class="cell sv1"><span class="lv">관찰</span></div>
+        <div class="cell sv1"><span class="lv">관찰</span></div>
+        <div class="cell sv2"><span class="lv">주의</span></div>
+        <div></div>
+        <div class="xlab">영향 낮음</div>
+        <div class="xlab">영향 중간</div>
+        <div class="xlab">영향 높음</div>
+      </div>
+      <ul class="issues">
+        <li class="hot"><i>R1</i><div><div class="t">원재료 단가 상승</div><div class="r">밀가루와 원당 매입가가 전년 대비 9% 상승함. 분기 이익 영향 -14억 원임.</div><div class="o">대응: 장기계약 재협상, 구매본부</div></div></li>
+        <li><i>R2</i><div><div class="t">편의점 판촉 경쟁</div><div class="r">경쟁사 1+1 행사가 늘어 판촉비가 5억 원 증가함.</div><div class="o">대응: 행사 품목 축소, 영업본부</div></div></li>
+        <li><i>R3</i><div><div class="t">2공장 증설 지연</div><div class="r">설비 반입이 6주 늦어 간편식 공급 42억 원이 부족함. 이익 영향 -4억 원임.</div><div class="o">대응: 시운전 일정 압축, 생산본부</div></div></li>
+        <li><i>R4</i><div><div class="t">원·달러 환율</div><div class="r">수입 원료 비중이 31%라 환율 10원 상승마다 이익 -1.2억 원임.</div><div class="o">대응: 선물환 50% 헤지, 재무팀</div></div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span><b>주:</b> 영향 = 분기 영업이익 기준(높음 10억 원 이상, 중간 3~10억 원), R3 = 매출 42억 원 × 간편식 이익률 9.4%, 가능성 = 4분기 안 발생 확률, 심각도 = 영향 × 가능성(각 1~3점). <b>출처:</b> 해람식품 리스크관리위원회 점검표(가상), 2026.10</span></div>
+</section>
+
+<!-- 09 4분기 우선과제 -->
+<section class="slide" data-title="4분기 과제">
+  <div class="chrome"><div class="kicker">07<span class="sep">/</span>Q4 priorities</div><div class="meta"><span>AI ROASTING · 해람식품 Q3 2026 QBR</span></div></div>
+  <header class="hd">
+    <h2 class="title" data-hd="title">4분기 세 과제로 매출 38억 원과 이익률 0.5%p를 회복할 계획임</h2>
+    <p class="sub" data-hd="sub">4분기 13주 과제별 일정, 이정표, 목표 효과(억 원, %p)</p>
+  </header>
+  <div class="stage" data-hd="body">
+    <div class="plan">
+      <div class="today"><span>오늘 10.14</span></div>
+      <div class="weeks">
+        <span></span>
+        <span class="m mon">10월</span><span class="m">W2</span><span class="m">W3</span><span class="m">W4</span>
+        <span class="m mon">11월</span><span class="m">W6</span><span class="m">W7</span><span class="m">W8</span><span class="m">W9</span>
+        <span class="m mon">12월</span><span class="m">W11</span><span class="m">W12</span><span class="m">W13</span>
+        <span class="m" style="text-align:right">목표 효과</span>
+      </div>
+      <!-- 간트 스케일: 13주 = 100%. 막대 left = (시작 주 − 1) ÷ 13 × 100%, width = 기간(주) ÷ 13 × 100%.
+           마일스톤 left = (해당 주 − 1) ÷ 13 × 100%. 줄 위치 top: 1줄 1.2cqw, 2줄 4.3cqw, 마일스톤 7.2cqw (막대 높이 2.4cqw, 글자 1cqw). -->
+      <div class="prow hl">
+        <div class="pl"><div class="n">P1 · 구매본부</div><div class="t">원가 회복</div><div class="o">원재료 계약과 판가 조정</div></div>
+        <div class="lane">
+          <div class="task hl" style="left:7.7%;width:38.5%;top:1.2cqw">장기계약 재협상 (밀가루·원당) W2~W6</div>
+          <div class="task soft" style="left:15.4%;width:23.1%;top:4.3cqw">거래처 판가 협의 W3~W5</div>
+          <div class="ms acc" style="left:46.2%;top:7.2cqw"><span>W7 소스·양념 판가 4% 인상 적용 (승인 시)</span></div>
+        </div>
+        <div class="fx"><b>+0.4%p</b><small>4분기 영업이익률</small></div>
+      </div>
+      <div class="prow">
+        <div class="pl"><div class="n">P2 · 생산본부</div><div class="t">2공장 증설 만회</div><div class="o">간편식 공급 여력 확보</div></div>
+        <div class="lane">
+          <div class="task" style="left:7.7%;width:23.1%;top:1.2cqw">설비 반입 마무리 W2~W4</div>
+          <div class="task" style="left:30.8%;width:30.8%;top:4.3cqw">라인 시운전 4주 (6주에서 단축)</div>
+          <div class="ms" style="left:69.2%;top:7.2cqw"><span>W10 양산 개시</span></div>
+        </div>
+        <div class="fx"><b>+20억 원</b><small>4분기 매출<br>공급 부족 42억 원 중 만회</small></div>
+      </div>
+      <div class="prow">
+        <div class="pl"><div class="n">P3 · 온라인사업부</div><div class="t">자사몰 정기배송</div><div class="o">시범 운영에서 정식 출시로</div></div>
+        <div class="lane">
+          <div class="task" style="left:15.4%;width:23.1%;top:1.2cqw">상품 12종 구성 W3~W5</div>
+          <div class="task soft" style="left:30.8%;width:46.2%;top:4.3cqw">정식 출시와 비교 집단 운영 W5~W10</div>
+          <div class="ms" style="left:84.6%;top:7.2cqw"><span>W12 재구매율 45% 점검</span></div>
+        </div>
+        <div class="fx"><b>+18억 원</b><small>4분기 매출<br>영업이익률 +0.1%p</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span><b>주:</b> 주차는 4분기 13주 기준(10월 1주 = W1). 효과는 담당 본부 추정치이며, 세 과제 합산 목표는 매출 38억 원과 영업이익률 0.5%p 회복. <b>출처:</b> 해람식품 경영기획팀 4분기 실행계획(가상), 2026.10</span></div>
+</section>
+
+<!-- 10 마무리 -->
+<section class="slide" data-title="결론과 다음 단계" data-hd-skip>
+  <div class="chrome"><div class="kicker">08<span class="sep">/</span>Decision &amp; next steps</div><div class="meta"><span>AI ROASTING · 해람식품 Q3 2026 QBR</span></div></div>
+  <h2 class="close-title">4분기 목표는 매출 1,340억 원과 영업이익률 8.0%임</h2>
+  <p class="close-sub">기본 전망 1,302억 원에 세 과제 효과 38억 원을 더한 목표임.</p>
+  <ol class="steps">
+    <li><span class="n">01</span><span class="t">원재료 장기계약 재협상 착수<small>밀가루·원당 2개 품목, 단가 5% 인하 목표</small></span><span class="w">구매본부 · 10.21</span></li>
+    <li><span class="n">02</span><span class="t">2공장 시운전 일정 4주로 압축<small>12월 W10 양산 개시, 공급 부족 42억 원 중 20억 원 만회</small></span><span class="w">생산본부 · 10.28</span></li>
+    <li><span class="n">03</span><span class="t">자사몰 정기배송 정식 출시<small>상품 12종, 비교 집단을 두고 재구매율 45% 검증</small></span><span class="w">온라인사업부 · 11.04</span></li>
+  </ol>
+  <div class="ask"><span class="label">오늘 결정할 일</span><p>소스·양념 판가 4% 인상안 승인 여부. 승인 시 11월 W7부터 적용함.</p></div>
+  <div class="close-arc"><svg class="bigarc" data-f="0.747" aria-label="연간 매출 목표 진척 74.7%"></svg></div>
+  <div class="foot"><span><b>주:</b> 4분기 매출 1,340 = 3분기 1,284 + 성수기 60 - 2공장 공급 부족 42 + P2 만회 20 + P3 정기배송 18. <b>출처:</b> 해람식품 재무기획팀, 경영기획팀(가상), 2026.10. 다음 리뷰 2027.01.13</span></div>
+</section>
+
+</div>
+
+<script>
+(function () {
+  /* ===== 데이터 블록: 새 분기로 다시 만들 때 이 값만 바꾼다 ===== */
+  var DATA = {
+    coverQuarter: 3,                        /* 표지 아크: 완료한 분기 수(1~4) */
+    annualProgress: 0.747,                  /* 마무리 아크: 누적 매출 ÷ 연간 목표 */
+    quarterMarks: [0.2417, 0.4897, 0.7472], /* 마무리 아크 흰 눈금: 분기별 누적 실적 매출 ÷ 연간 목표 (1,205, 2,441, 3,725 ÷ 4,985) */
+    progressText: '누적 3,725 / 연간 목표 4,985억 원',
+    coverYearText: 'FY2026 · 3 / 4'
+  };
+  /* ============================================================ */
+  var NS = 'http://www.w3.org/2000/svg';
+  var C = { track: '#DDE3EC', fill: '#8E9AAD', acc: '#4A47D9', ink: '#0E1A2E', muted: '#56627A' };
+  function pt(cx, cy, r, t) { var a = t * Math.PI / 2; return [cx + r * Math.sin(a), cy - r * Math.cos(a)]; }
+  function arc(cx, cy, r, t0, t1) {
+    var a = pt(cx, cy, r, t0), b = pt(cx, cy, r, t1);
+    return 'M' + a[0].toFixed(2) + ' ' + a[1].toFixed(2) + ' A' + r + ' ' + r + ' 0 0 1 ' + b[0].toFixed(2) + ' ' + b[1].toFixed(2);
+  }
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+  document.querySelectorAll('.coverarc').forEach(function (s) {
+    var cx = 440, cy = 440, r = 320, w = 30, done = DATA.coverQuarter;
+    function cp(t, rr) { var a = t * Math.PI / 2; return [cx - rr * Math.cos(a), cy - rr * Math.sin(a)]; }
+    function carc(t0, t1, rr) { var a = cp(t0, rr), b = cp(t1, rr); return 'M' + a[0].toFixed(2) + ' ' + a[1].toFixed(2) + ' A' + rr + ' ' + rr + ' 0 0 1 ' + b[0].toFixed(2) + ' ' + b[1].toFixed(2); }
+    var g = 0.012;
+    for (var q = 0; q < 4; q++) {
+      var col = q + 1 < done ? C.fill : (q + 1 === done ? C.acc : C.track);
+      var a = el('path', { d: carc(q / 4 + g, (q + 1) / 4 - g, r), fill: 'none', stroke: col, 'stroke-width': w }, s);
+      if (q + 1 > done) a.setAttribute('stroke-dasharray', '5 6');
+      var lp = cp(q / 4 + 0.125, r - w - 22);
+      var tx = el('text', { x: lp[0], y: lp[1], 'font-size': 15, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: q + 1 === done ? C.acc : C.muted, 'font-weight': q + 1 === done ? 600 : 400, 'font-family': 'Pretendard Variable, Pretendard, system-ui, sans-serif' }, s); tx.textContent = 'Q' + (q + 1);
+    }
+    var n1 = cp(done / 4, r - w), n2 = cp(done / 4, r + w);
+    el('line', { x1: n1[0], y1: n1[1], x2: n2[0], y2: n2[1], stroke: C.ink, 'stroke-width': 4 }, s);
+    var t1 = el('text', { x: 410, y: 408, 'text-anchor': 'end', 'font-size': 120, 'font-weight': 200, fill: C.ink, 'letter-spacing': -5 }, s); t1.textContent = 'Q' + done;
+    var t2 = el('text', { x: 410, y: 290, 'text-anchor': 'end', 'font-size': 14, fill: C.muted, 'font-family': 'Pretendard Variable, Pretendard, system-ui, sans-serif', 'letter-spacing': 1 }, s); t2.textContent = DATA.coverYearText;
+  });
+  document.querySelectorAll('.bigarc').forEach(function (s) {
+    var f = DATA.annualProgress; s.setAttribute('viewBox', '0 0 400 400');
+    var cx = 30, cy = 370, r = 300, w = 34;
+    el('path', { d: arc(cx, cy, r, 0, 1), fill: 'none', stroke: C.track, 'stroke-width': w }, s);
+    el('path', { d: arc(cx, cy, r, 0, f), fill: 'none', stroke: C.acc, 'stroke-width': w }, s);
+    DATA.quarterMarks.forEach(function (q) { var a = pt(cx, cy, r - w / 2, q), b = pt(cx, cy, r + w / 2, q); el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: '#fff', 'stroke-width': 3 }, s); });
+    var n1 = pt(cx, cy, r - w, f), n2 = pt(cx, cy, r + w, f);
+    el('line', { x1: n1[0], y1: n1[1], x2: n2[0], y2: n2[1], stroke: C.ink, 'stroke-width': 4 }, s);
+    /* 분기 라벨은 각 분기 구간의 가운데에 둔다 */
+    var edges = [0].concat(DATA.quarterMarks, [1]);
+    for (var i = 0; i < 4; i++) {
+      var mid = (edges[i] + edges[i + 1]) / 2, p = pt(cx, cy, r + w + 14, mid);
+      var tx = el('text', { x: p[0], y: p[1], 'font-size': 14, fill: i < DATA.quarterMarks.length ? C.ink : C.muted, 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'font-family': 'Pretendard Variable, Pretendard, system-ui, sans-serif' }, s); tx.textContent = 'Q' + (i + 1);
+    }
+    var t1 = el('text', { x: 46, y: 300, 'font-size': 84, 'font-weight': 200, fill: C.acc, 'letter-spacing': -4 }, s); t1.textContent = (f * 100).toFixed(1) + '%';
+    var t2 = el('text', { x: 50, y: 334, 'font-size': 14, fill: C.muted, 'font-family': 'Pretendard Variable, Pretendard, system-ui, sans-serif' }, s); t2.textContent = DATA.progressText;
+    var t3 = el('text', { x: 50, y: 214, 'font-size': 14, fill: C.muted, 'font-family': 'Pretendard Variable, Pretendard, system-ui, sans-serif', 'letter-spacing': 1 }, s); t3.textContent = 'FY2026 매출 진척';
+  });
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  /* 한눈에 장의 목차 번호는 data-go로 계산한다. 슬라이드 안에는 쪽 번호를 두지 않는다 */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  document.querySelectorAll('.route a[data-go] span').forEach(function (sp, i) { sp.textContent = pad(i + 1); });
+  var cur = 0;
+  function showSlide(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i | 0));
+    slides[cur].classList.remove('active');
+    cur = i;
+    slides[cur].classList.add('active');
+  }
+  window.showSlide = showSlide;
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); showSlide(cur + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); showSlide(cur - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); showSlide(0); }
+    else if (e.key === 'End') { e.preventDefault(); showSlide(slides.length - 1); }
+  });
+  var frame = document.querySelector('.sl-frame');
+  frame.addEventListener('click', function (e) {
+    var go = e.target.closest('[data-go]');
+    if (go) { e.preventDefault(); showSlide(+go.dataset.go); return; }
+    if (e.target.closest('.sl-fs, a, button, input, select, textarea, label, [role="button"]')) return;
+    var r = frame.getBoundingClientRect();
+    if (e.clientX - r.left > r.width / 2) showSlide(cur + 1); else showSlide(cur - 1);
+  });
+})();
+</script>
+<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
+  <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <span class="sl-nav-count" aria-live="polite"><span class="sl-nav-cur">1</span> / <span class="sl-nav-total">1</span></span>
+  <button class="sl-nav-btn sl-nav-next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+  <span class="sl-nav-div" aria-hidden="true"></span>
+  <button class="sl-nav-btn sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
+  @media screen {
+    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+    html.sl-black body::before, html.sl-black body::after { display: none !important; }
+  }
+  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+  .sl-nav-btn:focus { outline: none; }
+  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
+     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
+  @media screen {
+    html.sl-pending .sl-frame { visibility: hidden; }
+    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+  }
+  @media print { .sl-cell { display: contents !important; } }
+</style>
+<script>
+(function () {
+  var d = document, root = d.documentElement, W = window;
+  var bar = d.querySelector('.sl-nav');
+  var frame = d.querySelector('.sl-frame');
+  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+
+  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
+  if (frame) {
+    var cs = getComputedStyle(d.body);
+    var bg = cs.backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+      frame.style.backgroundImage = cs.backgroundImage;
+      frame.style.backgroundSize = cs.backgroundSize;
+      frame.style.backgroundRepeat = cs.backgroundRepeat;
+      frame.style.backgroundPosition = cs.backgroundPosition;
+    }
+    root.classList.add('sl-black');
+  }
+
+  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
+  var C = W.SL_SCROLL || {};
+  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  if (canScroll) root.classList.add('sl-pending');
+
+  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
+  function slides() {
+    var scope = frame || d;
+    var all = scope.querySelectorAll(C.slides || '.slide');
+    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+  }
+  function shown(el) {
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+  }
+  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+
+  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
+  function presIndex() {
+    var l = slides(), i;
+    if (C.current) return clamp(C.current(), l.length);
+    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+    return 0;
+  }
+  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+  function presGo(i) {
+    if (C.go) return C.go(i);
+    if (typeof W.showSlide === 'function') return W.showSlide(i);
+    var n = slides().length, k;
+    for (k = 0; k < n; k++) key('ArrowLeft', 37);
+    for (k = 0; k < i; k++) key('ArrowRight', 39);
+  }
+
+  /* ===== 스크롤 모드 ===== */
+  function mark(s, on) {
+    if (act) s.classList.toggle(act, on);
+    s.classList.toggle('sl-seen', on);
+  }
+  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
+  function reveal(k) {
+    if (seen[k]) return;
+    seen[k] = true;
+    var s = list[k];
+    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+    if (fn) {
+      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
+      var els = [];
+      list.forEach(function (el, j) {
+        els.push(el);
+        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+      });
+      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+      var y = W.scrollY, url = location.href;
+      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
+      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+      els.forEach(function (el, j) {
+        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+      });
+      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+      if (W.scrollY !== y) W.scrollTo(0, y);
+    }
+    mark(s, true);
+  }
+  function onIO(entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+    });
+  }
+  function scrollCur() {
+    var n = cells.length;
+    if (!n) return 0;
+    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+    var h = cells[0].getBoundingClientRect().height;
+    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+    return c;
+  }
+  function toCell(i, smooth) {
+    var c = cells[clamp(i, cells.length)];
+    if (!c) return;
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function enterScroll(i) {
+    if (scrollOn || !canScroll) return;
+    list = slides();
+    if (!list.length) return;
+    scrollOn = true;
+    if (seen.length !== list.length) seen = list.map(function () { return false; });
+    i = clamp(i, list.length);
+    seen[i] = true;
+    cells = list.map(function (s) {
+      var c = d.createElement('div');
+      c.className = 'sl-cell';
+      if (cellBg) c.style.cssText = cellBg;
+      s.parentNode.insertBefore(c, s);
+      c.appendChild(s);
+      return c;
+    });
+    root.classList.add('sl-scroll');
+    list.forEach(function (s, k) { mark(s, seen[k]); });
+    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+    cells.forEach(function (c) { io.observe(c); });
+    toCell(i, false);
+    cur = i;
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function leaveScroll() {
+    if (!scrollOn) return;
+    var i = scrollCur();
+    io.disconnect();
+    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+    cells = [];
+    scrollOn = false;
+    root.classList.remove('sl-scroll');
+    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+    W.scrollTo(0, 0);
+    presGo(i);
+    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function scrollStep(dir) {
+    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+    aim = clamp(base + dir, cells.length);
+    aimAt = Date.now();
+    toCell(aim, true);
+  }
+  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+
+  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
+  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+  guard('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key;
+    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+    e.stopImmediatePropagation();
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+  });
+  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+  });
+  guard('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+    var go = t.closest('[data-go]');
+    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+  });
+
+  function sync() {
+    var l = scrollOn ? list : slides(), c = 0;
+    if (scrollOn) c = cur;
+    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+    curEl.textContent = l.length ? c + 1 : 0;
+    totalEl.textContent = l.length;
+    prevBtn.disabled = c <= 0;
+    nextBtn.disabled = c >= l.length - 1;
+  }
+  function step(dir) {
+    if (scrollOn) { scrollStep(dir); return; }
+    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+    setTimeout(sync, 60); setTimeout(sync, 400);
+  }
+  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
+  function toggleFs() {
+    if (!hasFsApi) {
+      if (!canScroll) return;
+      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+      root.classList.toggle('sl-fake', fake);
+      return;
+    }
+    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+  function onFs() {
+    if (isFs()) leaveScroll();
+    else if (!fake) enterScroll(presIndex());
+  }
+  d.addEventListener('fullscreenchange', onFs);
+  d.addEventListener('webkitfullscreenchange', onFs);
+  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+
+  var timer = null;
+  function show() {
+    sync();
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  d.addEventListener('mousemove', show, { passive: true });
+  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+  d.addEventListener('keydown', function (e) {
+    setTimeout(sync, 60); setTimeout(sync, 400);
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'Escape' && fake) toggleFs();
+  });
+  var ticking = 0;
+  W.addEventListener('scroll', function () {
+    if (!scrollOn || ticking) return;
+    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+  }, { passive: true });
+  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
+  var pending = 0;
+  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+  d.addEventListener('transitionend', later, true);
+  W.addEventListener('load', sync);
+
+  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
+  function start() {
+    list = slides();
+    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+    if (canScroll && !isFs()) {
+      var fc = getComputedStyle(frame);
+      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+      enterScroll(h ? h - 1 : presIndex());
+    }
+    root.classList.remove('sl-pending');
+    sync();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "slug": "risk-mono",
+  "name": "리스크 위원회 보고",
+  "aliases": [
+    "리스크 모노",
+    "리스크 보고",
+    "리스크위원회",
+    "감사 보고"
+  ],
+  "tagline": "먹색과 회색에 신호색 하나로 한도 대비 잔여 여력을 측정하는 리스크위원회 보고서입니다.",
+  "mood": [
+    "엄정한",
+    "절제된",
+    "경고형",
+    "구조적",
+    "모노크롬"
+  ],
+  "occasion": [
+    "리스크관리위원회 보고",
+    "감사위원회 보고",
+    "내부통제 점검 결과",
+    "스트레스 테스트 결과",
+    "이사회 리스크 안건"
+  ],
+  "tone": [
+    "단정한",
+    "분석적",
+    "임원급",
+    "보수적"
+  ],
+  "formality": "high",
+  "density": "high",
+  "palette": {
+    "bg": "#FFFFFF",
+    "accent": "#0B0B0B",
+    "signal": "#D23B1E",
+    "g1": "#3A3A3A",
+    "g2": "#6E6E6E",
+    "g3": "#A8A8A8",
+    "g4": "#E4E4E2",
+    "description": "흰 바탕에 잉크 검정과 회색 4단계만 쓰고, 한도 초과 값 하나에만 신호 주황빨강을 허용하는 모노크롬 체계"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "mixed",
+  "best_for": "리스크 한도 소진율, 상위 리스크 지도, 스트레스 테스트, 손실 사건, 통제 점검, 개선 계획과 의결 요청처럼 경고 수준을 분명히 보여야 하는 위원회 보고에 적합함.",
+  "avoid_for": "브랜드 캠페인, 신제품 소개, 감성적인 비전 발표처럼 색과 이미지로 분위기를 만들어야 하는 자리에는 너무 건조함.",
+  "slide_count": 10,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "ppt-monochrome-risk",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

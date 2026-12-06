@@ -1,0 +1,61 @@
+{
+  "slug": "chapter-pitch",
+  "name": "투자 유치 피치",
+  "aliases": [
+    "챕터 피치",
+    "시리즈 A",
+    "스타트업 피치",
+    "시드 투자"
+  ],
+  "tagline": "흰 바탕에 네 가지 챕터 색과 색인 탭으로 초기 투자 피치를 장별로 구분하는 덱입니다.",
+  "mood": [
+    "밝은",
+    "명료한",
+    "숫자 중심",
+    "경쾌한",
+    "초기 단계"
+  ],
+  "occasion": [
+    "시드에서 시리즈 A 투자 유치",
+    "데모데이",
+    "엔젤과 액셀러레이터 미팅",
+    "정부 지원사업 발표",
+    "신사업 사내 피치"
+  ],
+  "tone": [
+    "단정한",
+    "근거 중심",
+    "친근한",
+    "투자자 친화"
+  ],
+  "formality": "medium",
+  "density": "medium",
+  "palette": {
+    "bg": "#FFFFFF",
+    "accent": "#FF5B35",
+    "chapter_1": "#FF5B35",
+    "chapter_2": "#19B877",
+    "chapter_3": "#3355FF",
+    "chapter_4": "#FFB81C",
+    "ink": "#17181C",
+    "muted": "#565862",
+    "surface": "#F4F5F9",
+    "description": "흰 바탕 위에 토마토, 그린, 코발트, 해바라기 네 색을 챕터마다 하나씩 배정함. 한 장 안에서는 그 장의 챕터 색만 결론 값에 쓰고 나머지는 잉크와 회색 단계로 둠"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "light",
+  "best_for": "시드에서 시리즈 A 사이의 스타트업이 문제, 해결, 트랙션, 단위경제, 시장, 경쟁, 팀, 투자 요청을 장별 챕터로 나눠 설명하는 피치에 적합함.",
+  "avoid_for": "숫자가 큰 후기 라운드 로드쇼, 무게감이 필요한 이사회 보고, 색을 절제해야 하는 위기 대응 문서에는 밝기가 과함.",
+  "slide_count": 10,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "ppt-startup-pitch-colorful",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

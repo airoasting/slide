@@ -1,0 +1,62 @@
+{
+  "slug": "quarter-trace",
+  "name": "분기 실적 보고",
+  "aliases": [
+    "쿼터 트레이스",
+    "분기 실적",
+    "QBR",
+    "사업 리뷰",
+    "실적 보고"
+  ],
+  "tagline": "순백 바탕에 인디고 강조색과 90도 쿼터 아크로 분기 실적과 목표 달성도를 보고합니다.",
+  "mood": [
+    "정밀한",
+    "차분한",
+    "데이터 중심",
+    "현대적",
+    "절제된"
+  ],
+  "occasion": [
+    "분기 사업 리뷰(QBR)",
+    "경영진 실적 보고",
+    "월간 경영 회의",
+    "사업부 성과 점검",
+    "이사회 사전 보고"
+  ],
+  "tone": [
+    "분석적",
+    "단정한",
+    "임원급",
+    "숫자 우선"
+  ],
+  "formality": "high",
+  "density": "medium",
+  "palette": {
+    "bg": "#FFFFFF",
+    "accent": "#4A47D9",
+    "surface": "#F5F7FA",
+    "surface_2": "#EBEFF5",
+    "surface_3": "#DDE3EC",
+    "ink": "#0E1A2E",
+    "muted": "#66738A",
+    "neutral": "#BCC6D3",
+    "accent_soft": "#8D8BE8",
+    "description": "순백 캔버스 위 블루그레이 면 3단계로 구획하고, 인디고 한 색은 장마다 결론 값 한 곳에만 쓴다"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "light",
+  "best_for": "분기 실적 리뷰, 매출과 이익 브리지, 부문 성과, KPI 목표 대비 점검, 다음 분기 우선과제처럼 숫자로 판단하는 경영진 보고에 적합함.",
+  "avoid_for": "감성 브랜딩, 캠페인 피치, 숫자가 거의 없는 비전 선언 자료에는 건조하게 보일 수 있음.",
+  "slide_count": 10,
+  "navigation": "click",
+  "inspiration": {
+    "source": "design-diversity",
+    "pack": "ppt-precision-fintech-deck",
+    "url": "https://github.com/epoko77-ai/design-diversity",
+    "license": "MIT",
+    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
+  }
+}

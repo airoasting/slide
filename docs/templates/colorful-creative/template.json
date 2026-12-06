@@ -1,7 +1,7 @@
 {
   "slug": "colorful-creative",
-  "name": "Creative Mode",
-  "tagline": "Cream paper canvas with confident multi-color (green, pink, orange, yellow) accents and Archivo Black display.",
+  "name": "크리에이티브 리브랜딩",
+  "tagline": "크림 바탕에 녹색, 분홍, 주황, 황색을 고루 배치한 밝고 경쾌한 디자인입니다.",
   "mood": [
     "creative",
     "confident",
@@ -33,14 +33,15 @@
     "description": "warm cream paper background with a saturated multi-accent palette (forest green, hot pink, orange, mustard yellow) on ink-black structure"
   },
   "typography": {
-    "display": "Archivo Black",
-    "body": "Space Grotesk",
-    "mono": "JetBrains Mono",
-    "style": "ultra-heavy poster sans + clean grotesk + technical mono"
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "light",
   "best_for": "Anything that should feel design-led and confident: creative agency pitches, design studio decks, ad shop credentials, brand creative reviews, art-direction reviews. Also a great unexpected pick for a tech talk, research findings, or finance review when the speaker wants to lead with taste rather than convention.",
-  "avoid_for": "Contexts that demand institutional restraint and a quiet authority \u2014 the saturated multi-accent palette will read as expressive, not formal.",
+  "avoid_for": "Contexts that demand institutional restraint and a quiet authority, the saturated multi-accent palette will read as expressive, not formal.",
   "slide_count": 8,
-  "navigation": "deck-stage runtime (arrow keys, space, PgUp/PgDn, Home/End)"
+  "navigation": "deck-stage runtime (arrow keys, space, PgUp/PgDn, Home/End)",
+  "aliases": [
+    "Creative Mode"
+  ]
 }
