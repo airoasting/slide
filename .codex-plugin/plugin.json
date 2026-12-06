@@ -1,6 +1,6 @@
 {
   "name": "slide-library",
   "description": "슬라이드 템플릿 50종과 차트 50종으로 결과물의 형식을 잡는 스킬",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "skills": "./.codex-plugin/skills/"
 }
