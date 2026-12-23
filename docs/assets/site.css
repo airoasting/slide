@@ -71,18 +71,18 @@ h1, h2, h3, h4, p { margin: 0; }
 .gh-link { width: 40px; padding: 0 !important; }
 .gh-link svg { width: 22px; height: 22px; }
 
-/* 두 세계를 오가는 단추. 슬라이드는 각지고 차트는 둥글다. */
-.worlds { display: flex; gap: 6px; }
-.worlds a { position: relative; display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 20px; font-size: 17px; font-weight: 800; border: 2px solid var(--ink); background: var(--paper); transition: background .25s, transform .25s var(--ease); }
+/* 두 세계를 오가는 단추. 모양은 둘 다 둥근 알약이고 색으로 가른다. */
+.worlds { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.worlds a { position: relative; display: flex; align-items: center; justify-content: center; white-space: nowrap; gap: 9px; height: 46px; padding: 0 20px; font-size: 17px; font-weight: 800; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); transition: background .25s, transform .25s var(--ease); }
 .worlds a:active { transform: translateY(2px); }
 .worlds a span { font-weight: 600; font-variant-numeric: tabular-nums; }
 .worlds i { flex: none; width: 18px; height: 12px; border: 2px solid currentColor; }
-.worlds .to-slide { border-radius: 0; }
-.worlds .to-slide i { box-shadow: 3px -3px 0 -1px var(--paper), 3px -3px 0 1px currentColor; }
-.worlds .to-chart { border-radius: 999px; }
+.worlds .to-slide i { margin-right: 3px; box-shadow: 3px -3px 0 -1px var(--paper), 3px -3px 0 1px currentColor; }
 .worlds .to-chart i { width: 16px; height: 16px; border-radius: 50%; background: conic-gradient(currentColor 0 34%, transparent 0); }
-.worlds .to-slide:hover, .worlds .to-slide[aria-current] { background: var(--slide); }
-.worlds .to-slide:hover i, .worlds .to-slide[aria-current] i { box-shadow: 3px -3px 0 -1px var(--slide), 3px -3px 0 1px currentColor; }
+.worlds .to-slide:hover { background: var(--slide-tint); }
+.worlds .to-slide[aria-current] { background: var(--slide); border-color: var(--slide); }
+.worlds .to-slide:hover i { box-shadow: 3px -3px 0 -1px var(--slide-tint), 3px -3px 0 1px currentColor; }
+.worlds .to-slide[aria-current] i { box-shadow: 3px -3px 0 -1px var(--slide), 3px -3px 0 1px currentColor; }
 .worlds .to-chart:hover { background: var(--chart-tint); }
 .worlds .to-chart[aria-current] { background: var(--chart); color: #fff; border-color: var(--chart); }
 
@@ -245,7 +245,7 @@ body[data-world="chart"] .chip.is-active { background: var(--chart); border-colo
 .site-footer { padding: clamp(40px, 5vw, 72px) var(--pad) 32px; border-top: 2px solid var(--ink); background: #fff; }
 .site-footer::before { content: ""; display: block; height: 40px; margin: calc(clamp(40px, 5vw, 72px) * -1) calc(var(--pad) * -1) clamp(32px, 4vw, 56px); background: linear-gradient(90deg, transparent 50%, var(--chart-paper) 50%), var(--x) var(--slide); border-bottom: 2px solid var(--ink); }
 .footer-brand { font-size: clamp(26px, 4.6vw, 68px); font-weight: 900; letter-spacing: -.05em; line-height: 1; }
-.footer-desc { margin-top: 14px; font-size: 16px; line-height: 1.65; max-width: 62em; }
+.footer-desc { margin-top: 14px; font-size: 16px; line-height: 1.65; }
 .footer-desc a { text-decoration: underline; text-underline-offset: 3px; }
 .footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 32px; font-size: 15px; font-weight: 600; }
 .footer-bottom-right { display: flex; align-items: center; gap: 16px; }
@@ -256,7 +256,7 @@ body[data-world="chart"] .chip.is-active { background: var(--chart); border-colo
   .topbar-inner { grid-template-columns: auto 1fr auto; gap: 8px; }
   .brand-name { display: none; }
   .brand-mark { width: 36px; height: 36px; }
-  .worlds { justify-content: center; }
+  .worlds { justify-self: center; }
   .worlds a { height: 40px; padding: 0 12px; font-size: 15px; gap: 7px; }
   .topbar-meta { gap: 0; }
   .topbar-meta a { padding: 0 6px; }
@@ -284,8 +284,8 @@ body[data-world="chart"] .chip.is-active { background: var(--chart); border-colo
   .chip-row { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + var(--pad) * 2); margin-inline: calc(var(--pad) * -1); padding: 4px var(--pad); scrollbar-width: none; }
   .modal-shots, .modal-meta { grid-template-columns: 1fr; }
 }
-@media (max-width: 440px) { .worlds a span { display: none; } }
-@media (max-width: 350px) { .worlds a i { display: none; } }
+@media (max-width: 440px) { .worlds a { padding: 0 6px; } .worlds a span { display: none; } }
+@media (max-width: 380px) { .worlds a i { display: none; } }
 
 /* ---------- 화면 전환 ---------- */
 ::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }

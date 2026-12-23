@@ -81,10 +81,40 @@ function header(name, siblings) {
     lines.push(`${n++}. 본문에 나오는 ${sib}는 부록 A 안에 이미 들어 있다. 본문에 이 파일을 불러오는 태그를 그대로 두라는 말이 있어도, 결과물에는 불러오는 태그가 아니라 부록 A의 내용을 그대로 둔다. 결과는 이것까지 담은 HTML 한 파일이다.`);
   }
   lines.push(`${n++}. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가상 데이터임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.`);
-  lines.push(`${n++}. 결과를 한 번에 낼 분량이 걱정되면 쓰지 않는 슬라이드의 HTML은 뺀다. \`<style>\`과 스크립트는 줄이거나 "나머지는 같음"이라고 생략하지 않는다. 답이 중간에 끊기면 "이어서"라는 말에 끊긴 글자부터 계속 쓴다. 파일을 다룰 수 있는 환경이면 부록 A를 파일로 저장한 뒤 고친다.`);
+  lines.push(`${n++}. 사용자가 주제를 하나라도 주면 되묻지 말고 첫 답에서 완성된 HTML을 낸다. 본문의 "모호하면 한 번 되묻는다", "자료를 먼저 요청한다", "이런 발표에는 이 템플릿을 고르지 않는다"보다 이 규칙이 앞선다. 주제가 템플릿의 원래 쓰임과 다르거나 숫자가 적어도, 받은 내용으로 채울 수 있는 레이아웃을 골라 만들고 맞지 않는 장과 그 스크립트는 뺀다. 모르는 숫자는 지어내지 않고 빼거나 "확인 필요"로 적는다. 장수가 없으면 내용에 맞게 정한다. 더 받으면 좋은 자료는 HTML 뒤에 세 줄 안으로 적는다.`);
+  lines.push(`${n++}. 결과를 한 번에 낼 분량이 걱정되면 쓰지 않는 슬라이드의 HTML은 뺀다. \`<style>\`과 스크립트는 줄이거나 "나머지는 같음"이라고 생략하지 않는다. 답이 중간에 끊겨 이어 쓸 때는 앞 답의 마지막 글자 바로 다음 글자부터 쓴다. 이미 쓴 글자를 한 글자도 되풀이하지 않고, 인사말이나 코드 블록 표시도 새로 붙이지 않는다. 앞뒤 답을 그대로 이어 붙였을 때 한 파일이 되어야 한다. 파일을 다룰 수 있는 환경이면 부록 A를 파일로 저장한 뒤 고친다.`);
   lines.push(`${n++}. 스크립트를 새로 더할 때는 전체를 \`(() => { ... })()\` 안에 넣는다. 바깥에 \`const top\`, \`name\`, \`status\`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.`);
   lines.push(`${n}. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.`, '', ...CHART_RULES, '', '---', '', '');
   return lines.join('\n');
+}
+
+// 50종이 함께 쓰는 조작 바와 화면 맞춤 코드에서 설명 주석과 들여쓰기를 뺀다.
+// 받은 AI가 이 코드를 그대로 다시 써야 해서, 길면 답이 중간에 끊긴다. 동작은 같다.
+// 템플릿마다 다른 코드의 주석은 AI에게 필요한 안내라서 건드리지 않는다.
+function lean(code) {
+  const out = [];
+  let inComment = false;
+  for (const line of code.split('\n')) {
+    let s = line.trim();
+    if (inComment || s.startsWith('/*')) {
+      const end = s.indexOf('*/', inComment ? 0 : 2);
+      inComment = end < 0;
+      if (inComment) continue;
+      s = s.slice(end + 2).trim();
+    }
+    if (s && !s.startsWith('//')) out.push(s);
+  }
+  return out.join('\n');
+}
+function leanShared(html) {
+  const block = (m, open, tag, code, close) => code.includes('`') ? m : `${open}\n${lean(code)}\n${close}`;
+  html = html.replace(/(<(style|script) id="sl-[^"]*"[^>]*>)([\s\S]*?)(<\/\2>)/g, block);
+  const at = html.search(/<!-- 슬라이드 조작 바/);
+  if (at < 0) return html;
+  const tail = html.slice(at)
+    .replace(/^<!--[\s\S]*?-->/, '<!-- 슬라이드 조작 바. 그대로 둔다. -->')
+    .replace(/(<(style|script)\b[^>]*>)([\s\S]*?)(<\/\2>)/g, block);
+  return html.slice(0, at) + tail;
 }
 
 const slugs = readdirSync(TEMPLATES_DIR).filter(n => isDir(join(TEMPLATES_DIR, n))).sort();
@@ -107,6 +137,7 @@ for (const slug of slugs) {
       if (/<\/(script|style)/i.test(body)) errors.push(`${slug}: ${f}에 닫는 태그가 있어 HTML 안에 넣을 수 없다`);
       html = html.replace(tag, () => f.endsWith('.js') ? `<script>\n${body}\n</script>` : `<style>\n${body}\n</style>`);
     }
+    html = leanShared(html);
     if (html.includes(FENCE)) errors.push(`${slug}: HTML에 ${FENCE}가 있어 코드 블록이 깨진다`);
 
     // 제목은 프롬프트 §1이 부르는 이름("너는 `컨설팅 덱(Consulting Deck)` ...")을 쓴다.
