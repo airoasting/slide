@@ -304,7 +304,7 @@ After (오렌지 슬라이드, 통계 카드 3개)
   </div>
   <footer class="slide-foot" style="border-color: rgba(17, 17, 17, 0.15)">
     <span class="broadside-num" style="opacity: 0.4">필드노트 연간 리뷰</span>
-    <span class="broadside-num" style="opacity: 0.4">AI ROASTING</span>
+    <span class="broadside-num" style="opacity: 0.4">{회사 이름}</span>
   </footer>
 </section>
 ```
@@ -319,7 +319,7 @@ After (오렌지 슬라이드, 통계 카드 3개)
 - 숫자 포맷: `68%`, `47개`, `8억 원`. 단위 위치 일관, 천 단위 표현은 한국어 어휘(`8억 원`).
 - 쪽 번호: 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
 - 상단 lockup: 섹션명(`숫자로 보기`) 하나.
-- 하단 footer: 좌측 덱 lockup(`필드노트 연간 리뷰`) + 우측 lockup(`AI ROASTING`). 두 lockup을 한 덱에서 통일.
+- 하단 footer: 좌측 덱 lockup(`필드노트 연간 리뷰`) + 우측 lockup(`{회사 이름}`). 두 lockup을 한 덱에서 통일.
 - 애니메이션: 그리드 자체 `fade-up` 1단계, 각 stat-value `scale-in` stagger 1·2·3.
 - em dash 0개, italic 0개, `~한다`/`~함` 혼용 0회.
 

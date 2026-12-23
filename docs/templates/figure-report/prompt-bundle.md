@@ -14,7 +14,8 @@
 8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
-11. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
+11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
+12. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
 
 ## 0.1 차트와 비주얼 고르기
 
@@ -173,7 +174,7 @@
 - 헤드라인은 한 줄을 원칙으로 한다(1600 기준 공백 제외 약 39자 이내, 템플릿 실측). 두 줄로 넘치면 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 이미 있는 기간, 단위, 수식어, 연결구를 덜어 줄인다. 글자 크기를 줄여 맞추지 않는다.
 - 부제(`.sub`)는 문장이 아니라 명사형 한 줄이다. 이 장이 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적고 `~함`, `~임`, `~다` 같은 종결과 마침표를 쓰지 않는다. 좋은 예: "나이와 진료 항목별 반려견 1마리당 연간 진료비(만 원, 2025년)", "부문별 증가분과 연평균 성장률(조 원, %, 2025~2030E 기본 시나리오)". 나쁜 예: "증가분 86만 원 중 종양·만성이 39만 원으로 가장 큼."(문장). 근거 숫자와 비교는 콘텐츠 영역(그림 주석 `.note`, 측면 패널, 차트 라벨)에 둔다.
 - 예외: 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 data-hd-nosub를 단다. 서브타이틀에만 있던 단위나 기준 시점은 그림 제목이나 주석으로 옮기고, 헤드라인 위치와 콘텐츠 시작선은 다른 장과 같게 둔다(서브타이틀 자리는 비운다).
-- 표지 제목은 명사구("반려동물 헬스케어 산업 리포트 2026")이고, 표지 부제가 숫자가 든 주장 한 문장을 맡는다. 표지에는 `AI ROASTING` 로크업(`.lock`)을 둔다.
+- 표지 제목은 명사구("반려동물 헬스케어 산업 리포트 2026")이고, 표지 부제가 숫자가 든 주장 한 문장을 맡는다. 표지에는 `{회사 이름}` 로크업(`.lock`)을 둔다.
 - 라벨, 그림 제목, 축은 명사구다. `~습니다/~입니다/~합니다`는 슬라이드에 쓰지 않는다.
 - 무생물 주어에 사람 동사를 붙이지 않는다("가격이 만들었다" 금지). "열쇠는", "갈림길은" 같은 은유 주어와 신조어를 쓰지 않는다.
 - 줄표(em dash, en dash)는 쓰지 않는다. 쉼표, 쌍점, 괄호를 쓴다. 기간은 물결표(2021~25)로 쓴다.
@@ -249,7 +250,7 @@
 ## 9. 출력 계약
 
 - 기본 산출물은 HTML 파일 하나다. 외부 요청은 Google Fonts와 Pretendard CDN만 허용한다.
-- `<html lang="ko">`, `<meta charset="utf-8">`, `<title>{덱 이름} - AI ROASTING</title>`.
+- `<html lang="ko">`, `<meta charset="utf-8">`, `<title>{덱 이름} - {회사 이름}</title>`.
 - 16:9 무대, `cqw/cqh` 단위, 슬라이드 하나만 `.active`로 시작.
 - 제목은 `~함`/`~임`, 모든 장이 서로 다른 시각 형태, 줄표 0개.
 
@@ -592,6 +593,33 @@ python-pptx로 만들고 슬라이드 크기는 `Inches(13.333) × Inches(7.5)`(
     .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
   }
 </style>
+<style id="sl-fit">
+  /* 축소 무대 (slide-library 공통). 칸이 1600px보다 좁으면 슬라이드를 1600×900으로 그린 뒤 통째로 줄인다.
+     글자 크기의 px 하한이 작은 화면에서 넘치지 않게 한다. 배율은 바로 아래 스크립트가 정하고, 인쇄에는 걸리지 않는다. */
+  @media screen {
+    html.sl-fit:not(.sl-scroll) .sl-frame { left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important; margin: -450px 0 0 -800px !important; width: 1600px !important; height: 900px !important; transform: scale(var(--sl-k, 1)) !important; transform-origin: 50% 50% !important; }
+    html.sl-fit-cell.sl-scroll body { overflow-x: clip !important; }
+    html.sl-fit-cell.sl-scroll .sl-frame { width: 1600px !important; margin: 0 calc(50% - 800px) !important; }
+    html.sl-fit-cell.sl-scroll .sl-cell { width: 1600px; height: 900px; aspect-ratio: auto; transform: scale(var(--sl-kc, 1)); transform-origin: 50% 0; margin-bottom: calc(900px * (var(--sl-kc, 1) - 1)); }
+  }
+</style>
+<script id="sl-fit-js">
+/* 축소 무대 배율 (slide-library 공통). 발표 모드는 창에, 스크롤 모드는 칸에 맞춘다. */
+(function () {
+  var root = document.documentElement;
+  function lim(min, v, max) { return Math.max(min, Math.min(v, max)); }
+  function fit() {
+    var w = root.clientWidth || innerWidth, h = innerHeight;
+    var k = Math.min(w / 1600, h / 900);
+    var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+    var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
+    root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
+    root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
+  }
+  fit();
+  addEventListener('resize', fit);
+})();
+</script>
 </head>
 <body>
 <div class="sl-frame">
@@ -872,10 +900,8 @@ function L(x1, y1, x2, y2, st = 'var(--line)', w = 1, extra = '') { return `<lin
 function R(x, y, w, h, fill, extra = '') { return `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" fill="${fill}" ${extra}/>`; }
 function mount(id, draw) {
   const box = document.getElementById(id); if (!box) return;
-  const fr = document.querySelector('.sl-frame').getBoundingClientRect();
-  const k = 1600 / (fr.width || 1600);
-  const r = box.getBoundingClientRect();
-  const W = Math.round(r.width * k), H = Math.round(r.height * k);
+  const k = 1600 / (document.querySelector('.sl-frame').clientWidth || 1600);
+  const W = Math.round(box.offsetWidth * k), H = Math.round(box.offsetHeight * k);
   if (W < 10 || H < 10) return;
   box.innerHTML = `<svg xmlns="${NS}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${draw(W, H)}</svg>`;
 }

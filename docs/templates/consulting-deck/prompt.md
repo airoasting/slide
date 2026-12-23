@@ -53,7 +53,7 @@
 - 글꼴은 Pretendard 하나다. 모든 글자에 `font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif`를 쓴다. jsdelivr의 `pretendardvariable.min.css` 하나만 불러온다. 새 폰트를 import하지 않는다.
 - 위계는 굵기와 크기로 만든다. 헤드라인 700, 서브타이틀 700, 카드 제목 700, 큰 숫자 600, 라벨 600, 본문 400이다.
 - 숫자가 세로로 맞아야 하는 곳(표, 통계, 차트, 번호)에는 `font-variant-numeric: tabular-nums`를 준다.
-- 자간을 넓히려고 글자 사이에 공백을 끼우지 않는다. 한글이 든 라벨(eyebrow, 카드 머리, 섹션 라벨, 다음 단계 라벨, 꼬리말)의 `letter-spacing`은 0~0.02em이다. 넓은 자간(0.4em)은 영문 lockup `AI ROASTING`에만 쓴다. 한글에 넓은 자간을 주면 음절이 띄어 쓴 것처럼 읽힌다.
+- 자간을 넓히려고 글자 사이에 공백을 끼우지 않는다. 한글이 든 라벨(eyebrow, 카드 머리, 섹션 라벨, 다음 단계 라벨, 꼬리말)의 `letter-spacing`은 0~0.02em이다. 넓은 자간(0.4em)은 영문 회사 이름 lockup에만 쓴다. 한글에 넓은 자간을 주면 음절이 띄어 쓴 것처럼 읽힌다.
 - 본문 `word-break: keep-all`을 유지한다. 기울임체(`<em>`, `<i>`, italic)는 쓰지 않는다.
 - `.slide`의 `font-size`는 `max(8px, 1cqi)`이고 1600×900에서 1cqi는 16px이다. 크기는 `:root`의 `--t-*` 변수로만 정한다.
 
@@ -131,7 +131,7 @@
 
 ### 2.4 데코레이션
 
-- 표지에만 `AI ROASTING` lockup을 둔다. 콘텐츠 장에는 두지 않는다.
+- 표지에만 `{회사 이름}` lockup을 둔다. 콘텐츠 장에는 두지 않는다.
 - 슬라이드 안에 쪽 번호, 진행 점, 진행 막대, "3 of 10" 같은 위치 표시를 두지 않는다. 쪽수는 조작 바 `.sl-nav`에만 보인다.
 - 강조 막대는 네 가지다. 헤드라인 위 `.action-rule`(9cqi × 0.3cqi), 카드 제목 아래 `.card-rule`(4cqi × 0.18cqi), 표지 `.accent-line`(9cqi × 0.25cqi), 마무리 `.closing-divider`(9cqi × 0.25cqi). 길이, 굵기, 색을 바꾸지 않는다.
 - 콘텐츠 장 아래에는 `::after`로 자동 생성되는 1px 구분선이 있고, 그 아래 `.source`가 놓인다. `.source`는 오른쪽을 16.25cqi(260px) 비워 발표 모드의 조작 바가 주석을 가리지 않게 한다. 폭은 1,260px이고 두 줄까지 쓴다. 세 줄이 되면 구분선 위로 올라가므로 문장을 줄인다.

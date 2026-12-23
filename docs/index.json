@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T13:00:52.104Z",
+  "generated_at": "2026-12-23T13:44:51.508Z",
   "template_count": 50,
   "templates": [
     {
@@ -465,7 +465,7 @@
       "scheme": "dark",
       "best_for": "다크 매거진 표지처럼 묵직하게 떨어지는 발표. 브랜드 매니페스토, 매거진과 문화 피치, 디자인 토크, 창업자 비전 발표에 어울린다. 오렌지 단일 악센트의 드라마틱한 에디토리얼 무드가 필요한 테크·리서치·비즈니스 데크에도 잘 맞는다.",
       "avoid_for": "조용하거나 따뜻하거나 보수적인 인상을 원하는 데크. 어두운 캔버스와 오렌지 악센트가 드라마를 만든다.",
-      "slide_count": 20
+      "slide_count": 16
     },
     {
       "slug": "figure-report",
@@ -974,7 +974,7 @@
       "scheme": "light",
       "best_for": "Anything that should feel confident and editorial-graphic: design-led pitches, brand work, founder talks, conference keynotes. Excellent for stat-heavy slides, comparisons, and process flows. Just as strong for tech, research, or finance when the speaker wants to read as design-led rather than corporate.",
       "avoid_for": "Contexts that need to feel quiet, traditional, or warm, the neon-yellow accent and uppercase display commit to a confident editorial voice.",
-      "slide_count": 13
+      "slide_count": 12
     },
     {
       "slug": "newsroom-brief",

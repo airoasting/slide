@@ -129,11 +129,11 @@
 
 - 본 템플릿의 디스플레이 헤드라인은 에디토리얼 매거진처럼 짧고 단정적. Pretendard 700 + uppercase + 음수 letter-spacing.
 - cover .title (`.s-cover .title`): Pretendard 88px 700 line-height 0.95. 한국어 8~16자 또는 영문 12~20자 두 줄. 예: "실시간 / 금융 결정 / 보고서".
-- 콘텐츠 장 헤드라인(`.hd .hd-title[data-hd="title"]`, 목차·통계·기능·차트·CTA·컨설트·프로세스·매트릭스 모두): Pretendard 700 64px uppercase line-height 1.02. 결론 한 문장, 끝은 `~함` 또는 `~임`, 1줄, 한국어 15~28자, `<mark>` 1개. 좋은 예: "1분기 데이터 처리량이 <mark>8,560만 건</mark>으로 98.7% 늘어남", "환영 메시지 재작성이 <mark>평가 항목 4개</mark>에서 모두 앞섬". 나쁜 예: "핵심 기능", "숫자로 보는 현황"(명사구). 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 34자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
-- 콘텐츠 장 서브타이틀(`.hd-sub[data-hd="sub"]`): 콘텐츠 영역 바로 위(헤더 카드 아래쪽) 700 29px ink. 명사형이다. 문장이 아니고 `~함`·`~임`·`~다` 종결이 없다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다. 좋은 예: "지역별 도달 범위 지수(FY23 = 100, FY24 대비 FY25)", "온보딩 첫 72시간 행동 신호 분석(N = 14,200, 2026년 1분기)". 나쁜 예: "도달 범위가 늘어남"(문장). 서브타이틀이 없던 장에도 새로 만들고, 숫자나 근거 문장은 본문 카드(카피, 캡션, src)로 옮긴다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 `data-hd-nosub`를 단다.
+- 콘텐츠 장 헤드라인(`.hd .hd-title[data-hd="title"]`, 목차·통계·기능·차트·CTA·컨설트·프로세스·매트릭스 모두): Pretendard 700 64px uppercase line-height 1.02. 결론 한 문장, 끝은 `~함` 또는 `~임`, 1줄, 한국어 15~28자, `<mark>` 1개. 좋은 예: "1분기 데이터 처리량이 <mark>8,560만 건</mark>으로 98.7% 늘어남", "운전자금 이체가 <mark>파일럿 후보 3개</mark> 가운데 가장 앞섬". 나쁜 예: "핵심 기능", "숫자로 보는 현황"(명사구). 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 34자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
+- 콘텐츠 장 서브타이틀(`.hd-sub[data-hd="sub"]`): 콘텐츠 영역 바로 위(헤더 카드 아래쪽) 700 29px ink. 명사형이다. 문장이 아니고 `~함`·`~임`·`~다` 종결이 없다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다. 좋은 예: "지역별 대상 기업 가운데 이용 기업 비율(%, FY24 대비 FY25)", "도입 전 재무 결정 소요 시간 분석(1,840건, 2026년 1분기)". 나쁜 예: "도달 범위가 늘어남"(문장). 서브타이틀이 없던 장에도 새로 만들고, 숫자나 근거 문장은 본문 카드(카피, 캡션, src)로 옮긴다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 `data-hd-nosub`를 단다.
 - 아래 항목들은 예외 장(표지, 섹션 디바이더, 인용)과 본문 카드 안 제목의 규격이다. 콘텐츠 장의 큰 헤드라인은 위 헤더 규칙만 따른다.
 - section pane-title h2: Pretendard 132px 700 uppercase line-height 0.9. 거대 헤드라인 2~3줄. 예: "결정 시간을 / 분 단위로 / <mark>줄임.</mark>".
-- chart pane-l `.big`: 160px 700 옐로우. 차트의 핵심 배수나 수치 한 개(예: "2배").
+- chart pane-l `.big`: 160px 700 옐로우. 차트의 핵심 배수나 수치 한 개(예: "1.6배").
 - 종결: 평서문 `~함` / `~임`. 단어형 명사구는 명사구로 끝낸다.
 
 ### 4.2 라벨 / 키커
@@ -143,7 +143,7 @@
 - card num (toc, cta, process, consult): Pretendard 600 18~22px letter-spacing 0.08~0.12em. 형식 `01 / 소개`, `01 · 오늘`, `01 · 프레임`.
 - 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
 - consult head tag: Pretendard 600 18px letter-spacing 0.12em uppercase opacity 0.7 + 1px right border separator. 예: "핵심 발견 · 09".
-- src (consult bottom): 주석과 출처는 12px(1920 기준 14.4px), Pretendard 400, opacity 0.65 + 1px dashed top border. 예: "N = 14,200 · 2026년 1분기".
+- src (consult bottom): 주석과 출처는 12px(1920 기준 14.4px), Pretendard 400, opacity 0.65 + 1px dashed top border. 예: "재무 결정 1,840건 · 2026년 1분기".
 
 ### 4.3 컬럼/카드 본문
 
@@ -152,16 +152,16 @@
 - stats accent-l: plus(48px 700 ink) + lab(Pretendard 600 24px letter-spacing 0.08em uppercase) + 우하단 corner-mark.
 - stats stat-a/b/c: stat-num.sm(96px 700 letter-spacing -0.03em) + label(Pretendard 600 24px letter-spacing 0.08em).
 - consult col h3: 24px 700 uppercase letter-spacing 0.04em + 2px ink 하단 보더. 예: "발견 사항", "중요한 이유", "실행 방안".
-- consult col p: 18px line-height 1.45.
+- consult col p와 li: 24px line-height 1.5.
 - consult col ul li: 18px line-height 1.5. `<strong>`로 핵심 명사 강조.
-- consult col meta: 32px 700 line-height 1.1. 주요 수치 한 줄. 예: "$4.1M 예상 유지 ARR, 현재 코호트 기준". 라벨이므로 명사구로 끝낸다.
+- consult col meta: 32px 700 line-height 1.1. 주요 수치 한 줄. 예: "고객사 1곳당 연간 대기 1,728일". 라벨이므로 명사구로 끝낸다.
 - process2 node: n(Pretendard 600 18px letter-spacing 0.12em) + h3(26px 700 uppercase line-height 1) + p(18px line-height 1.4).
 - 카드 본문 안 강조어/숫자는 `<mark>` (옐로우 fill 인라인) 또는 `<strong>` (font-weight 700) 둘 중 하나만 쓴다. mark는 한 헤드라인에 1번.
 
 ### 4.4 출처
 
 - 데이터 슬라이드의 출처는 카드 안 src 또는 chrome label에 둔다.
-- consult col 하단 src (`.col .src`): 주석과 출처는 12px(1920 기준 14.4px), Pretendard 400, opacity 0.65 + 1px dashed 상단 보더. 예: "N = 14,200 · 2026년 1분기", "2026년 1분기 코호트 기반 모델링".
+- consult col 하단 src (`.col .src`): 주석과 출처는 12px(1920 기준 14.4px), Pretendard 400, opacity 0.65 + 1px dashed 상단 보더. 예: "재무 결정 1,840건 · 2026년 1분기", "고객사 평균 · 2026년 1분기".
 - chart pane-l yearlabel: Pretendard 600 18px letter-spacing 0.08em opacity 0.7. 예: "FY24 대비 FY25 · 지수화 (FY23 = 100)".
 - 형식: `출처 · 매체, 시점` 또는 `Source · Internal data, FY2026`.
 - 가짜 출처 금지. 사용자가 실제 출처를 안 줬으면 `출처 · 사용자 제공 데이터, 팀 분석`처럼 일반화한다.
@@ -218,7 +218,7 @@
 9. 수량은 "명사 + 수" 순서로 쓴다. 이 어순은 문장 안에서 적용한다. "11개 중 6개 마일스톤"이 아니라 "마일스톤 11개 중 6개", "2건의 리스크 식별"이 아니라 "리스크 2건 식별". 배지, 스펙 라벨, 가격·호수 표기의 숫자 선행(`10 슬라이드`, `VOL 26`)은 그대로 둔다. 앰퍼샌드(&)는 한국어 어구를 이을 때만 "와/과"로 바꾼다. 가운뎃점을 필드 구분자로 이미 쓰는 라벨에서는 가운뎃점을 쓰지 않고 반드시 "와/과"로 바꾼다. 영문 약어(M&A, Q&A, R&D, P&L), 브랜드·템플릿 이름의 lockup(`North & Partners`, `Pin & Paper`, `Stencil & Tablet`), 영문 라벨(`PORTRAIT / B&W`, `QA & DevOps`), 그리고 §2·§4가 조판 글리프로 지정한 &(워드마크의 세리프 앰퍼샌드, 인용 giant-mark)는 원표기를 유지한다. 외래어는 표기법을 따른다(컬렉티브, 내비게이션, 콘셉트). 이 조항은 한글로 적기로 한 낱말에만 적용하고, 영문 그대로 조판하는 디스플레이 카피는 대상이 아니다.
 
 이 템플릿에만 적용되는 예외
-- (규칙 1) 컬럼 `.meta`는 수치 한 줄을 강조하는 라벨이므로 명사구로 끝낸다. §4.3·§4.9의 예시는 `$4.1M 예상 유지 ARR, 현재 코호트 기준`으로 쓴다.
+- (규칙 1) 컬럼 `.meta`는 수치 한 줄을 강조하는 라벨이므로 명사구로 끝낸다. §4.3·§4.9의 예시는 `고객사 1곳당 연간 대기 1,728일`으로 쓴다.
 
 ### 4.8 숫자·단위·약어 포맷
 
@@ -237,7 +237,7 @@
 
 Before (사용자 자연어 브리프)
 
-> "발견, 이유, 실행 3컬럼 슬라이드 만들어줘. 발견은 첫 72시간의 행동 신호 3가지로 18개월 리텐션을 가장 잘 예측할 수 있다는 것. 이유는 4.1M 달러 ARR이 걸려 있다는 점. 실행은 환영 메일 재작성 등 4개 조치."
+> "발견, 이유, 실행 3컬럼 슬라이드 만들어줘. 발견은 재무 결정 1건에 걸리는 25일 가운데 18일이 승인 대기라는 것. 이유는 고객사 1곳당 연간 대기가 1,728일이라는 점. 실행은 결정 기준 문서화 등 4개 조치."
 
 After (consult 액션 타이틀 레이아웃 슬라이드)
 
@@ -245,43 +245,46 @@ After (consult 액션 타이틀 레이아웃 슬라이드)
 <section class="slide s-consult" data-label="09 Findings · Detail">
   <div class="frame">
     <div class="hd">
-      <h2 class="hd-title" data-hd="title">고객 잔존은 가입 후 <mark>첫 72시간</mark>에 갈림</h2>
-      <p class="hd-sub" data-hd="sub">온보딩 첫 72시간 행동 신호 분석(N = 14,200, 2026년 1분기)</p>
+      <h2 class="hd-title" data-hd="title">승인 대기가 재무 결정 시간의 <mark>72%</mark>를 차지함</h2>
+      <p class="hd-sub" data-hd="sub">도입 전 재무 결정 소요 시간 분석(1,840건, 2026년 1분기)</p>
       <div class="corner-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     </div>
     <div class="bd" data-hd="body">
-    <div class="col a">
-      <h3>발견 사항</h3>
-      <div class="col-body">
-        <p>첫 72시간의 <strong>행동 신호 3가지</strong>로 18개월 리텐션을 기능 사용 지표보다 정확히 예측함.</p>
-        <ul>
-          <li><strong>두 번째 메일 열람</strong>: 두 번째 안내 메일을 연 고객은 D90 리텐션이 11%p 높음.</li>
-          <li><strong>직접 쓴 환영 인사</strong>: 직접 쓴 환영 메시지와 사람 답장을 받은 계정은 템플릿 계정보다 2.4배 남음.</li>
-          <li><strong>답장 수신</strong>: 효과가 가장 큰 단일 조치는 24시간 안에 사람이 보낸 답장 1건임.</li>
-        </ul>
+      <div class="col a">
+        <h3>발견 사항</h3>
+        <div class="col-body">
+          <p>결정 1건에 평균 <strong>25일</strong>이 걸림. 이 가운데 18일은 승인을 기다리는 시간임.</p>
+          <ul>
+            <li><strong>승인 대기 18일</strong>: 위원회가 열릴 때까지 안건이 쌓임. 가장 긴 안건은 41일을 기다림.</li>
+            <li><strong>자료 취합 4일</strong>: 시스템 4개에서 숫자를 따로 내려받아 손으로 맞춤.</li>
+            <li><strong>검증 2일</strong>: 취합하면서 생긴 불일치를 재무팀이 다시 확인함.</li>
+            <li><strong>실행 1일</strong>: 승인이 난 뒤 이체와 기록은 하루 안에 끝남.</li>
+          </ul>
+        </div>
+        <div class="src">재무 결정 1,840건 · 2026년 1분기</div>
       </div>
-      <div class="src">N = 14,200 · 2026년 1분기</div>
-    </div>
-    <div class="col b">
-      <h3>중요한 이유</h3>
-      <div class="col-body">
-        <div class="meta">$4.1M 예상 유지 ARR, 현재 코호트 기준</div>
-        <p>고객이 메일을 열고 답장까지 하는 시기는 첫 3일뿐임. 이때의 접점 1건은 3주차 접점 약 4건과 효과가 같음.</p>
-        <p>이 시기를 놓친 고객은 환불을 요청하지 않음. 메일도 제품도 다시 열지 않은 채 조용히 떠남.</p>
+      <div class="col b">
+        <h3>중요한 이유</h3>
+        <div class="col-body">
+          <div class="meta">고객사 1곳당 연간 대기 1,728일</div>
+          <p>중견 고객사 1곳은 재무 결정을 해마다 평균 96건 내림. 건당 대기 18일을 곱하면 1,728일임.</p>
+          <p>기다리는 동안 환율과 금리가 바뀜. 전체 결정의 31%는 승인 직전에 자료를 다시 만듦.</p>
+          <p>96건 중 61건은 금액과 한도만 보면 되는 결정임. 이 61건부터 자동으로 처리하면 대기 시간이 가장 많이 줄어듦.</p>
+        </div>
+        <div class="src">고객사 평균 · 2026년 1분기</div>
       </div>
-      <div class="src">2026년 1분기 코호트 기반 모델링</div>
-    </div>
-    <div class="col c">
-      <h3>실행 방안</h3>
-      <div class="col-body">
-        <ul>
-          <li><strong>환영 메일 1~3통 재작성</strong>: 사람 말투로 다시 쓰고, 절반은 대조군으로 남김. 담당: 라이프사이클팀. 기한: 5월 17일.</li>
-          <li><strong>가입 계정마다 담당자 배정</strong>: 24시간 안에 직접 답장 1건을 보냄. 하루 상위 200개 계정까지임. 담당: 성공팀. 기한: 5월 24일.</li>
-          <li><strong>72시간 지표를 KPI로 지정</strong>: 주간 리뷰의 최상위 지표로 올림. 담당: 분석팀. 기한: 6월 1일.</li>
-        </ul>
+      <div class="col c">
+        <h3>실행 방안</h3>
+        <div class="col-body">
+          <ul>
+            <li><strong>결정 기준 문서화</strong>: 금액과 위험 한도를 규칙으로 적음. 담당: 재무기획팀. 기한: 5월 17일.</li>
+            <li><strong>데이터 연결</strong>: 시스템 4개의 잔액과 거래를 한 화면에 모음. 담당: 통합팀. 기한: 5월 24일.</li>
+            <li><strong>자동 승인 파일럿</strong>: 한도 안의 결정만 바로 처리하고 절반은 기존 방식으로 남겨 비교함. 담당: 리스크팀. 기한: 6월 1일.</li>
+            <li><strong>결정 시간 보고</strong>: 건당 소요 일수를 주간 리뷰의 첫 지표로 올림. 담당: 재무기획팀. 기한: 6월 30일.</li>
+          </ul>
+        </div>
+        <div class="src">파일럿 범위: 운전자금 이체 결정</div>
       </div>
-      <div class="src">파일럿 범위: 상위 10% 가입자</div>
-    </div>
     </div>
   </div>
 </section>
@@ -293,12 +296,12 @@ After (consult 액션 타이틀 레이아웃 슬라이드)
 - 액션 타이틀: 결론 한 문장, `<mark>` 1개, 종결 `~임`. 서브타이틀은 분석 대상과 표본, 시점을 적은 명사구.
 - 3 컬럼: a paper / b lemon / c paper. 가운데 컬럼만 옐로우 강조.
 - col h3: Pretendard 24px 700 uppercase letter-spacing 0.04em + 2px ink 하단 보더.
-- col-body: flex space-between으로 본문이 컬럼 전체 높이에 분포.
-- col p / li: 18px line-height 1.45/1.5. `<strong>`으로 핵심 명사 강조 (텍스트 굵기만, 색은 그대로).
+- col-body: 위에서부터 쌓고 문단 사이는 28px, 목록 항목 사이는 18px 띄운다.
+- col p / li: 24px line-height 1.5. `<strong>`으로 핵심 명사 강조 (텍스트 굵기만, 색은 그대로).
 - col meta (lemon 컬럼): 32px 700 line-height 1.1 한 줄. 주요 수치를 강조.
-- col src: Pretendard 400 14.4px(1600 기준 12px), opacity 0.65 + 1px dashed 상단 보더. 형식 `N = 14,200 · 2026년 1분기`, `2026년 1분기 코호트 기반 모델링`, `파일럿 범위: 상위 10% 가입자`.
-- 숫자 포맷: `72시간`, `19포인트`, `2.4배`, `$4.1M`, `D90`, `50/50`, `200개`. 단위 일관, 부호 명시 (`+19 pts`).
-- 영문 약어 `ARR`, `D90`, `FY24`는 대문자 그대로.
+- col src: Pretendard 400 14.4px(1600 기준 12px), opacity 0.65 + 1px dashed 상단 보더. 형식 `재무 결정 1,840건 · 2026년 1분기`, `고객사 평균 · 2026년 1분기`, `파일럿 범위: 운전자금 이체 결정`.
+- 숫자 포맷: `25일`, `36%p`, `1.6배`, `$41M`, `D90`, `72%`, `1,840건`. 단위 일관, 부호 명시 (`+36%p`).
+- 영문 약어 `KPI`, `D90`, `FY24`는 대문자 그대로.
 - 쪽 번호 요소 없음. 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
 - em dash 0개, italic 0개, `~한다`/`~함` 혼용 0회.
 

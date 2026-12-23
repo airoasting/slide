@@ -14,7 +14,8 @@
 8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
-11. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
+11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
+12. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
 
 ## 0.1 차트와 비주얼 고르기
 
@@ -133,7 +134,7 @@
    - 주홍 2px 사각 테두리 안에 안쪽 헤어라인을 한 번 더 두르고 `의결 요청`을 두 줄로 세운 도장이다. −4도 기울인다.
    - 표지(채움형), 의안 장의 각 의안 행 끝, 마무리 장에 찍는다. 의결이 필요 없는 장에는 찍지 않는다.
 - 키커 `.kick .no`: 장 번호를 로마 숫자(I, II, III)로, 장에 속하지 않는 장은 `§`로 쓴다.
-- 러닝 헤드 `.run`: 왼쪽 `회사명 · 문서명 · 이사회 보고`, 오른쪽 `AI ROASTING` lockup 하나. 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다. 표지 lockup 아래에도 쪽 번호를 두지 않는다.
+- 러닝 헤드 `.run`: 왼쪽 `회사명 · 문서명 · 이사회 보고`, 오른쪽 `{회사 이름}` lockup 하나. 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다. 표지 lockup 아래에도 쪽 번호를 두지 않는다.
 - 금지: 동심원 호, 모서리 아크, 그라디언트, 글로우, 그림자, 아이콘 3열 그리드, KPI 타일 나열.
 
 ### 2.5 인터랙션
@@ -230,7 +231,7 @@
 - 표지 `.c-ttl`: 덱 제목은 문장이 아니라 명사구다(예: "2027~2031 중장기 전략과 자본 배분", "구매 원가 절감 전략"). 두 줄, 두 번째 줄의 핵심 어구만 `<span class="acc">`.
 - 표지 `.c-sub`: 덱의 주장을 `~함` / `~임` 한 문장으로 쓴다. 숫자는 덱 본문과 같은 뜻으로 쓴다(가용 재원 전체를 성장 배분액처럼 쓰지 않는다).
 - `.c-kick`: 회의 차수와 안건 번호. `.meta` 3칸: 보고일, 보고 주체, 문서 등급.
-- 표지와 러닝 헤드에 `AI ROASTING` lockup을 둔다.
+- 표지와 러닝 헤드에 `{회사 이름}` lockup을 둔다.
 - 마무리 `.stmt`: 의결 이후 첫 행동을 담은 명제 두 줄, 핵심 어구 하나만 `.acc`. `.tl`은 정확히 5점이며 첫 점(`.pt.on`)이 이번 이사회다. `.goal` 띠는 덱의 목표 수치를 그대로 옮긴다. `.colo`에 담당, 문서 번호, 수치 기준을 쓴다.
 
 ## 5. 보존 / 교체 / 추가
@@ -336,7 +337,7 @@
 10. 새 hex 색, `vw`/`vh` 단위가 없고, 모든 글꼴이 Pretendard 스택인가.
 11. 의결 인장이 의결이 필요한 장에만 있는가.
 12. 마무리가 첫 행동 명제 + 일정 5점 + 담당·문서 번호로 닫히는가.
-13. 표지에 `AI ROASTING` lockup이 있는가.
+13. 표지에 사용자의 회사 이름이나 로고를 넣었는가(없으면 그 자리를 지웠는가).
 14. 1600×900과 1440×900 두 창에서 글자가 잘리거나 무대 밖으로 나가지 않는가.
 14a. 1600×900에서 주석과 출처(12px)를 뺀 글자가 13px보다 작지 않고, 보조 글자 대비가 4.5:1 이상인가.
 14b. 모든 SVG 위에 좌표식 주석이 있고, 라벨 충돌 규칙(§6.1)을 지켰는가.
@@ -368,7 +369,7 @@ PPTX 모드 추가 점검:
 
 ### 10.3 크롬과 시그니처 매핑
 
-- 러닝 헤드: 상단 0.27in, 좌우 0.6in 여백, 0.5pt `rule` 밑줄. 오른쪽에 `AI ROASTING`만 둔다. 쪽 번호는 넣지 않는다.
+- 러닝 헤드: 상단 0.27in, 좌우 0.6in 여백, 0.5pt `rule` 밑줄. 오른쪽에 `{회사 이름}`만 둔다. 쪽 번호는 넣지 않는다.
 - 호라이즌 눈금자: 오른쪽 아래 폭 4.8in. 1pt ink-2 기선, 연도 눈금 6개와 반기 눈금 5개, 주홍 4pt 구간 막대 또는 지름 0.1in 주홍 점, 연도 라벨 Pretendard 8pt.
 - 의결 인장: 0.6in 정사각 도형, 테두리 2pt cin, 안쪽 0.04in 들여 0.5pt 사각 하나 더, 회전 −4도, 텍스트 `의결\n요청` Pretendard Bold 9pt.
 - 다크 장: 배경 ink, 텍스트 on-dark, 주홍은 cin-dk.
@@ -706,6 +707,33 @@ PPTX 모드 추가 점검:
     .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
   }
 </style>
+<style id="sl-fit">
+  /* 축소 무대 (slide-library 공통). 칸이 1600px보다 좁으면 슬라이드를 1600×900으로 그린 뒤 통째로 줄인다.
+     글자 크기의 px 하한이 작은 화면에서 넘치지 않게 한다. 배율은 바로 아래 스크립트가 정하고, 인쇄에는 걸리지 않는다. */
+  @media screen {
+    html.sl-fit:not(.sl-scroll) .sl-frame { left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important; margin: -450px 0 0 -800px !important; width: 1600px !important; height: 900px !important; transform: scale(var(--sl-k, 1)) !important; transform-origin: 50% 50% !important; }
+    html.sl-fit-cell.sl-scroll body { overflow-x: clip !important; }
+    html.sl-fit-cell.sl-scroll .sl-frame { width: 1600px !important; margin: 0 calc(50% - 800px) !important; }
+    html.sl-fit-cell.sl-scroll .sl-cell { width: 1600px; height: 900px; aspect-ratio: auto; transform: scale(var(--sl-kc, 1)); transform-origin: 50% 0; margin-bottom: calc(900px * (var(--sl-kc, 1) - 1)); }
+  }
+</style>
+<script id="sl-fit-js">
+/* 축소 무대 배율 (slide-library 공통). 발표 모드는 창에, 스크롤 모드는 칸에 맞춘다. */
+(function () {
+  var root = document.documentElement;
+  function lim(min, v, max) { return Math.max(min, Math.min(v, max)); }
+  function fit() {
+    var w = root.clientWidth || innerWidth, h = innerHeight;
+    var k = Math.min(w / 1600, h / 900);
+    var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+    var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
+    root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
+    root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
+  }
+  fit();
+  addEventListener('resize', fit);
+})();
+</script>
 </head>
 <body>
 <div class="sl-frame">

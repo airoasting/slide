@@ -1948,6 +1948,33 @@
     flex: 1;
     min-height: 0;
   }
+  .brief {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 18px;
+    margin: 0 0 24px;
+  }
+  .brief label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--ink); }
+  .brief .wide, .brief .brief-format, .brief .brief-note { grid-column: 1 / -1; }
+  .brief-format { display: flex; flex-wrap: wrap; gap: 8px 20px; border: 0; margin: 0; padding: 0; }
+  .brief-format legend { padding: 0; margin: 0 0 6px; font-size: 13px; font-weight: 700; }
+  .brief-format label { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; cursor: pointer; }
+  .brief-format input { width: 18px; height: 18px; accent-color: var(--red); }
+  .brief input[type="text"], .brief textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink);
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    padding: 10px 12px;
+    resize: vertical;
+  }
+  .brief :is(input, textarea):focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
+  .brief-note { margin: 0; font-size: 14px; line-height: 1.65; color: var(--ink-2); }
   .prompt-pre {
     font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 12px;
@@ -1990,6 +2017,7 @@
   @media (max-width: 720px) {
     .prompt-head { padding: 40px 22px 20px; }
     .prompt-body { padding: 20px 22px 32px; }
+    .brief { grid-template-columns: 1fr; }
     .prompt-pre { padding: 18px 18px; font-size: 12px; }
   }
 

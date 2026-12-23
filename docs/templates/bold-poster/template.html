@@ -551,22 +551,6 @@
     }
     .close-links a:hover { color: var(--red); }
 
-    /* ---------- RESPONSIVE ---------- */
-    @media (max-width: 768px) {
-      .slide { padding: 32px 24px; }
-      .summary-columns { grid-template-columns: 1fr; gap: 20px; }
-      .summary-highlights { grid-template-columns: 1fr; }
-      .fin-grid { grid-template-columns: 1fr 1fr; }
-      .svc-grid { grid-template-columns: 1fr; gap: 20px; }
-      .rm-inner { grid-template-columns: 1fr; gap: 20px; }
-      .pillars-row { flex-direction: column; }
-      .pillar { border-right: none; border-bottom: 3px solid var(--dark); padding: 24px; }
-      .pillar:last-child { border-bottom: none; }
-      .global-inner { grid-template-columns: 1fr; gap: 20px; }
-      .stat-row { flex-direction: column; gap: 16px; }
-      .hero-tagline { position: relative; right: auto; bottom: auto; text-align: left; margin-top: 3cqh; max-width: 100%; }
-    }
-
     /* ---------- 공통 헤더 블록 (콘텐츠 장 3~9) ----------
        헤더 블록 높이와 콘텐츠 영역의 위아래 선을 모든 콘텐츠 장에서 같게 둔다.
        1600x900 기준: 헤드라인 top 54px, 서브타이틀 top 168px, 서브타이틀과 콘텐츠 간격 48px, 헤더 블록 189px, 콘텐츠 영역 243px~828px. */
@@ -656,6 +640,33 @@
     .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
   }
 </style>
+<style id="sl-fit">
+  /* 축소 무대 (slide-library 공통). 칸이 1600px보다 좁으면 슬라이드를 1600×900으로 그린 뒤 통째로 줄인다.
+     글자 크기의 px 하한이 작은 화면에서 넘치지 않게 한다. 배율은 바로 아래 스크립트가 정하고, 인쇄에는 걸리지 않는다. */
+  @media screen {
+    html.sl-fit:not(.sl-scroll) .sl-frame { left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important; margin: -450px 0 0 -800px !important; width: 1600px !important; height: 900px !important; transform: scale(var(--sl-k, 1)) !important; transform-origin: 50% 50% !important; }
+    html.sl-fit-cell.sl-scroll body { overflow-x: clip !important; }
+    html.sl-fit-cell.sl-scroll .sl-frame { width: 1600px !important; margin: 0 calc(50% - 800px) !important; }
+    html.sl-fit-cell.sl-scroll .sl-cell { width: 1600px; height: 900px; aspect-ratio: auto; transform: scale(var(--sl-kc, 1)); transform-origin: 50% 0; margin-bottom: calc(900px * (var(--sl-kc, 1) - 1)); }
+  }
+</style>
+<script id="sl-fit-js">
+/* 축소 무대 배율 (slide-library 공통). 발표 모드는 창에, 스크롤 모드는 칸에 맞춘다. */
+(function () {
+  var root = document.documentElement;
+  function lim(min, v, max) { return Math.max(min, Math.min(v, max)); }
+  function fit() {
+    var w = root.clientWidth || innerWidth, h = innerHeight;
+    var k = Math.min(w / 1600, h / 900);
+    var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+    var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
+    root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
+    root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
+  }
+  fit();
+  addEventListener('resize', fit);
+})();
+</script>
 </head>
 <body>
 <div class="sl-frame">

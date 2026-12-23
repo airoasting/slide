@@ -77,7 +77,7 @@
 그 밖의 장치는 다음과 같다.
 
 - 기준일 도장(`.asof b`): 잉크 1.5px 테두리 안의 mono 날짜. `DATA.asOf`에서 온다.
-- 키커에는 장 이름만 쓰고 장 번호 칩을 두지 않는다. 슬라이드 안에는 쪽 번호, 장 번호, 진행 점이나 진행 막대 같은 위치 표시를 두지 않는다. 쪽수는 조작 바에만 보인다. 꼬리말 오른쪽 `.lk`에는 스크립트가 잠금 문구(`AI ROASTING · 회사 프로그램명`)만 채운다.
+- 키커에는 장 이름만 쓰고 장 번호 칩을 두지 않는다. 슬라이드 안에는 쪽 번호, 장 번호, 진행 점이나 진행 막대 같은 위치 표시를 두지 않는다. 쪽수는 조작 바에만 보인다. 꼬리말 오른쪽 `.lk`에는 스크립트가 잠금 문구(`{회사 이름} · 회사 프로그램명`)만 채운다.
 - 근거 쪽도 손으로 쓰지 않는다. 근거가 되는 장에 `id="s-cp"`처럼 id를 달고, 요약과 결정 장에는 `<span class="ref" data-ref="s-cp"></span>쪽`을 쓴다. 스크립트가 그 장의 순번(06 형식)으로 바꾸므로 장 순서를 바꿔도 맞는다.
 - 계산 숫자 자리: 헤드라인, 본문, KPI의 숫자는 `<span data-c="spent"></span>`처럼 쓰고 스크립트의 `CALC`가 채운다. 주요 키는 `overallKo`, `overallStreak`("3개월째 주의 단계"), `overallTrendCap`, `wsN`, `wsR`, `wsA`, `wsG`, `wsNotR`, `progPlan`, `progAct`, `progGap`, `spi`, `msN`, `msLeft`, `msLate`, `msDone`, `slipMax`, `floatNow`, `floatB`, `delayW`, `buffer`, `compress`, `overdue`, `openTotal`, `hotCount`, `issueShown`, `issueHidden`, `budget`, `planTD`, `spent`, `spentPct`, `ev`, `cpi`, `eacCheck`, `eac`, `eacOver`, `ws1Over`, `incr`, `newBudget`, `decCount`다. 개수("6개 워크스트림", "마일스톤 12개", "나머지 7건")와 기간("3개월째")도 손으로 쓰지 않고 이 키로 쓴다. 없는 키를 쓰면 `??`가 보이므로 바로 드러난다.
 

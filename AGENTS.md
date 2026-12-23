@@ -166,6 +166,7 @@ Once you've cloned the template's folder into the user's workspace, follow these
 - **Numbers and stats**: placeholder values like `47%`, `2.4M`, `+142%`.
 - **Names, dates, attributions**: author names, citation lines, "May 2026" placeholders.
 - **Section labels and chrome text**: the `[Topic]`, `[Year]`, `[Studio]`, etc. tokens that templates use as authored placeholders.
+- **Brand marks**: the `AI ROASTING` and `Slide Library` marks are samples. Replace them with the user's company name or logo, or delete the element if they have none.
 - **Image placeholders**: replace `<div class="img-placeholder">Image Placeholder</div>` or `<img src="placeholder.jpg">` with the user's real image, **at the same dimensions**.
 
 ### Adding more slides (existing layout)

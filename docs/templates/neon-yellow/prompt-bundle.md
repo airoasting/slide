@@ -14,8 +14,9 @@
 8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
-11. 부록 A는 `deck-stage.js`를 불러온다. 이 파일은 부록 B에 있다. 결과 HTML 옆에 같은 이름으로 함께 저장한다. 파일 하나로 내야 하는 환경이면 해당 태그를 부록 B의 내용을 담은 인라인 `<script>`나 `<style>`로 바꾼다.
-12. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
+11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
+12. 부록 A는 `deck-stage.js`를 불러온다. 이 파일은 부록 B에 있다. 결과 HTML 옆에 같은 이름으로 함께 저장한다. 파일 하나로 내야 하는 환경이면 해당 태그를 부록 B의 내용을 담은 인라인 `<script>`나 `<style>`로 바꾼다.
+13. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
 
 ## 0.1 차트와 비주얼 고르기
 
@@ -168,11 +169,11 @@
 
 - 본 템플릿의 디스플레이 헤드라인은 에디토리얼 매거진처럼 짧고 단정적. Pretendard 700 + uppercase + 음수 letter-spacing.
 - cover .title (`.s-cover .title`): Pretendard 88px 700 line-height 0.95. 한국어 8~16자 또는 영문 12~20자 두 줄. 예: "실시간 / 금융 결정 / 보고서".
-- 콘텐츠 장 헤드라인(`.hd .hd-title[data-hd="title"]`, 목차·통계·기능·차트·CTA·컨설트·프로세스·매트릭스 모두): Pretendard 700 64px uppercase line-height 1.02. 결론 한 문장, 끝은 `~함` 또는 `~임`, 1줄, 한국어 15~28자, `<mark>` 1개. 좋은 예: "1분기 데이터 처리량이 <mark>8,560만 건</mark>으로 98.7% 늘어남", "환영 메시지 재작성이 <mark>평가 항목 4개</mark>에서 모두 앞섬". 나쁜 예: "핵심 기능", "숫자로 보는 현황"(명사구). 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 34자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
-- 콘텐츠 장 서브타이틀(`.hd-sub[data-hd="sub"]`): 콘텐츠 영역 바로 위(헤더 카드 아래쪽) 700 29px ink. 명사형이다. 문장이 아니고 `~함`·`~임`·`~다` 종결이 없다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다. 좋은 예: "지역별 도달 범위 지수(FY23 = 100, FY24 대비 FY25)", "온보딩 첫 72시간 행동 신호 분석(N = 14,200, 2026년 1분기)". 나쁜 예: "도달 범위가 늘어남"(문장). 서브타이틀이 없던 장에도 새로 만들고, 숫자나 근거 문장은 본문 카드(카피, 캡션, src)로 옮긴다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 `data-hd-nosub`를 단다.
+- 콘텐츠 장 헤드라인(`.hd .hd-title[data-hd="title"]`, 목차·통계·기능·차트·CTA·컨설트·프로세스·매트릭스 모두): Pretendard 700 64px uppercase line-height 1.02. 결론 한 문장, 끝은 `~함` 또는 `~임`, 1줄, 한국어 15~28자, `<mark>` 1개. 좋은 예: "1분기 데이터 처리량이 <mark>8,560만 건</mark>으로 98.7% 늘어남", "운전자금 이체가 <mark>파일럿 후보 3개</mark> 가운데 가장 앞섬". 나쁜 예: "핵심 기능", "숫자로 보는 현황"(명사구). 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 34자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
+- 콘텐츠 장 서브타이틀(`.hd-sub[data-hd="sub"]`): 콘텐츠 영역 바로 위(헤더 카드 아래쪽) 700 29px ink. 명사형이다. 문장이 아니고 `~함`·`~임`·`~다` 종결이 없다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다. 좋은 예: "지역별 대상 기업 가운데 이용 기업 비율(%, FY24 대비 FY25)", "도입 전 재무 결정 소요 시간 분석(1,840건, 2026년 1분기)". 나쁜 예: "도달 범위가 늘어남"(문장). 서브타이틀이 없던 장에도 새로 만들고, 숫자나 근거 문장은 본문 카드(카피, 캡션, src)로 옮긴다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 `data-hd-nosub`를 단다.
 - 아래 항목들은 예외 장(표지, 섹션 디바이더, 인용)과 본문 카드 안 제목의 규격이다. 콘텐츠 장의 큰 헤드라인은 위 헤더 규칙만 따른다.
 - section pane-title h2: Pretendard 132px 700 uppercase line-height 0.9. 거대 헤드라인 2~3줄. 예: "결정 시간을 / 분 단위로 / <mark>줄임.</mark>".
-- chart pane-l `.big`: 160px 700 옐로우. 차트의 핵심 배수나 수치 한 개(예: "2배").
+- chart pane-l `.big`: 160px 700 옐로우. 차트의 핵심 배수나 수치 한 개(예: "1.6배").
 - 종결: 평서문 `~함` / `~임`. 단어형 명사구는 명사구로 끝낸다.
 
 ### 4.2 라벨 / 키커
@@ -182,7 +183,7 @@
 - card num (toc, cta, process, consult): Pretendard 600 18~22px letter-spacing 0.08~0.12em. 형식 `01 / 소개`, `01 · 오늘`, `01 · 프레임`.
 - 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
 - consult head tag: Pretendard 600 18px letter-spacing 0.12em uppercase opacity 0.7 + 1px right border separator. 예: "핵심 발견 · 09".
-- src (consult bottom): 주석과 출처는 12px(1920 기준 14.4px), Pretendard 400, opacity 0.65 + 1px dashed top border. 예: "N = 14,200 · 2026년 1분기".
+- src (consult bottom): 주석과 출처는 12px(1920 기준 14.4px), Pretendard 400, opacity 0.65 + 1px dashed top border. 예: "재무 결정 1,840건 · 2026년 1분기".
 
 ### 4.3 컬럼/카드 본문
 
@@ -191,16 +192,16 @@
 - stats accent-l: plus(48px 700 ink) + lab(Pretendard 600 24px letter-spacing 0.08em uppercase) + 우하단 corner-mark.
 - stats stat-a/b/c: stat-num.sm(96px 700 letter-spacing -0.03em) + label(Pretendard 600 24px letter-spacing 0.08em).
 - consult col h3: 24px 700 uppercase letter-spacing 0.04em + 2px ink 하단 보더. 예: "발견 사항", "중요한 이유", "실행 방안".
-- consult col p: 18px line-height 1.45.
+- consult col p와 li: 24px line-height 1.5.
 - consult col ul li: 18px line-height 1.5. `<strong>`로 핵심 명사 강조.
-- consult col meta: 32px 700 line-height 1.1. 주요 수치 한 줄. 예: "$4.1M 예상 유지 ARR, 현재 코호트 기준". 라벨이므로 명사구로 끝낸다.
+- consult col meta: 32px 700 line-height 1.1. 주요 수치 한 줄. 예: "고객사 1곳당 연간 대기 1,728일". 라벨이므로 명사구로 끝낸다.
 - process2 node: n(Pretendard 600 18px letter-spacing 0.12em) + h3(26px 700 uppercase line-height 1) + p(18px line-height 1.4).
 - 카드 본문 안 강조어/숫자는 `<mark>` (옐로우 fill 인라인) 또는 `<strong>` (font-weight 700) 둘 중 하나만 쓴다. mark는 한 헤드라인에 1번.
 
 ### 4.4 출처
 
 - 데이터 슬라이드의 출처는 카드 안 src 또는 chrome label에 둔다.
-- consult col 하단 src (`.col .src`): 주석과 출처는 12px(1920 기준 14.4px), Pretendard 400, opacity 0.65 + 1px dashed 상단 보더. 예: "N = 14,200 · 2026년 1분기", "2026년 1분기 코호트 기반 모델링".
+- consult col 하단 src (`.col .src`): 주석과 출처는 12px(1920 기준 14.4px), Pretendard 400, opacity 0.65 + 1px dashed 상단 보더. 예: "재무 결정 1,840건 · 2026년 1분기", "고객사 평균 · 2026년 1분기".
 - chart pane-l yearlabel: Pretendard 600 18px letter-spacing 0.08em opacity 0.7. 예: "FY24 대비 FY25 · 지수화 (FY23 = 100)".
 - 형식: `출처 · 매체, 시점` 또는 `Source · Internal data, FY2026`.
 - 가짜 출처 금지. 사용자가 실제 출처를 안 줬으면 `출처 · 사용자 제공 데이터, 팀 분석`처럼 일반화한다.
@@ -257,7 +258,7 @@
 9. 수량은 "명사 + 수" 순서로 쓴다. 이 어순은 문장 안에서 적용한다. "11개 중 6개 마일스톤"이 아니라 "마일스톤 11개 중 6개", "2건의 리스크 식별"이 아니라 "리스크 2건 식별". 배지, 스펙 라벨, 가격·호수 표기의 숫자 선행(`10 슬라이드`, `VOL 26`)은 그대로 둔다. 앰퍼샌드(&)는 한국어 어구를 이을 때만 "와/과"로 바꾼다. 가운뎃점을 필드 구분자로 이미 쓰는 라벨에서는 가운뎃점을 쓰지 않고 반드시 "와/과"로 바꾼다. 영문 약어(M&A, Q&A, R&D, P&L), 브랜드·템플릿 이름의 lockup(`North & Partners`, `Pin & Paper`, `Stencil & Tablet`), 영문 라벨(`PORTRAIT / B&W`, `QA & DevOps`), 그리고 §2·§4가 조판 글리프로 지정한 &(워드마크의 세리프 앰퍼샌드, 인용 giant-mark)는 원표기를 유지한다. 외래어는 표기법을 따른다(컬렉티브, 내비게이션, 콘셉트). 이 조항은 한글로 적기로 한 낱말에만 적용하고, 영문 그대로 조판하는 디스플레이 카피는 대상이 아니다.
 
 이 템플릿에만 적용되는 예외
-- (규칙 1) 컬럼 `.meta`는 수치 한 줄을 강조하는 라벨이므로 명사구로 끝낸다. §4.3·§4.9의 예시는 `$4.1M 예상 유지 ARR, 현재 코호트 기준`으로 쓴다.
+- (규칙 1) 컬럼 `.meta`는 수치 한 줄을 강조하는 라벨이므로 명사구로 끝낸다. §4.3·§4.9의 예시는 `고객사 1곳당 연간 대기 1,728일`으로 쓴다.
 
 ### 4.8 숫자·단위·약어 포맷
 
@@ -276,7 +277,7 @@
 
 Before (사용자 자연어 브리프)
 
-> "발견, 이유, 실행 3컬럼 슬라이드 만들어줘. 발견은 첫 72시간의 행동 신호 3가지로 18개월 리텐션을 가장 잘 예측할 수 있다는 것. 이유는 4.1M 달러 ARR이 걸려 있다는 점. 실행은 환영 메일 재작성 등 4개 조치."
+> "발견, 이유, 실행 3컬럼 슬라이드 만들어줘. 발견은 재무 결정 1건에 걸리는 25일 가운데 18일이 승인 대기라는 것. 이유는 고객사 1곳당 연간 대기가 1,728일이라는 점. 실행은 결정 기준 문서화 등 4개 조치."
 
 After (consult 액션 타이틀 레이아웃 슬라이드)
 
@@ -284,43 +285,46 @@ After (consult 액션 타이틀 레이아웃 슬라이드)
 <section class="slide s-consult" data-label="09 Findings · Detail">
   <div class="frame">
     <div class="hd">
-      <h2 class="hd-title" data-hd="title">고객 잔존은 가입 후 <mark>첫 72시간</mark>에 갈림</h2>
-      <p class="hd-sub" data-hd="sub">온보딩 첫 72시간 행동 신호 분석(N = 14,200, 2026년 1분기)</p>
+      <h2 class="hd-title" data-hd="title">승인 대기가 재무 결정 시간의 <mark>72%</mark>를 차지함</h2>
+      <p class="hd-sub" data-hd="sub">도입 전 재무 결정 소요 시간 분석(1,840건, 2026년 1분기)</p>
       <div class="corner-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     </div>
     <div class="bd" data-hd="body">
-    <div class="col a">
-      <h3>발견 사항</h3>
-      <div class="col-body">
-        <p>첫 72시간의 <strong>행동 신호 3가지</strong>로 18개월 리텐션을 기능 사용 지표보다 정확히 예측함.</p>
-        <ul>
-          <li><strong>두 번째 메일 열람</strong>: 두 번째 안내 메일을 연 고객은 D90 리텐션이 11%p 높음.</li>
-          <li><strong>직접 쓴 환영 인사</strong>: 직접 쓴 환영 메시지와 사람 답장을 받은 계정은 템플릿 계정보다 2.4배 남음.</li>
-          <li><strong>답장 수신</strong>: 효과가 가장 큰 단일 조치는 24시간 안에 사람이 보낸 답장 1건임.</li>
-        </ul>
+      <div class="col a">
+        <h3>발견 사항</h3>
+        <div class="col-body">
+          <p>결정 1건에 평균 <strong>25일</strong>이 걸림. 이 가운데 18일은 승인을 기다리는 시간임.</p>
+          <ul>
+            <li><strong>승인 대기 18일</strong>: 위원회가 열릴 때까지 안건이 쌓임. 가장 긴 안건은 41일을 기다림.</li>
+            <li><strong>자료 취합 4일</strong>: 시스템 4개에서 숫자를 따로 내려받아 손으로 맞춤.</li>
+            <li><strong>검증 2일</strong>: 취합하면서 생긴 불일치를 재무팀이 다시 확인함.</li>
+            <li><strong>실행 1일</strong>: 승인이 난 뒤 이체와 기록은 하루 안에 끝남.</li>
+          </ul>
+        </div>
+        <div class="src">재무 결정 1,840건 · 2026년 1분기</div>
       </div>
-      <div class="src">N = 14,200 · 2026년 1분기</div>
-    </div>
-    <div class="col b">
-      <h3>중요한 이유</h3>
-      <div class="col-body">
-        <div class="meta">$4.1M 예상 유지 ARR, 현재 코호트 기준</div>
-        <p>고객이 메일을 열고 답장까지 하는 시기는 첫 3일뿐임. 이때의 접점 1건은 3주차 접점 약 4건과 효과가 같음.</p>
-        <p>이 시기를 놓친 고객은 환불을 요청하지 않음. 메일도 제품도 다시 열지 않은 채 조용히 떠남.</p>
+      <div class="col b">
+        <h3>중요한 이유</h3>
+        <div class="col-body">
+          <div class="meta">고객사 1곳당 연간 대기 1,728일</div>
+          <p>중견 고객사 1곳은 재무 결정을 해마다 평균 96건 내림. 건당 대기 18일을 곱하면 1,728일임.</p>
+          <p>기다리는 동안 환율과 금리가 바뀜. 전체 결정의 31%는 승인 직전에 자료를 다시 만듦.</p>
+          <p>96건 중 61건은 금액과 한도만 보면 되는 결정임. 이 61건부터 자동으로 처리하면 대기 시간이 가장 많이 줄어듦.</p>
+        </div>
+        <div class="src">고객사 평균 · 2026년 1분기</div>
       </div>
-      <div class="src">2026년 1분기 코호트 기반 모델링</div>
-    </div>
-    <div class="col c">
-      <h3>실행 방안</h3>
-      <div class="col-body">
-        <ul>
-          <li><strong>환영 메일 1~3통 재작성</strong>: 사람 말투로 다시 쓰고, 절반은 대조군으로 남김. 담당: 라이프사이클팀. 기한: 5월 17일.</li>
-          <li><strong>가입 계정마다 담당자 배정</strong>: 24시간 안에 직접 답장 1건을 보냄. 하루 상위 200개 계정까지임. 담당: 성공팀. 기한: 5월 24일.</li>
-          <li><strong>72시간 지표를 KPI로 지정</strong>: 주간 리뷰의 최상위 지표로 올림. 담당: 분석팀. 기한: 6월 1일.</li>
-        </ul>
+      <div class="col c">
+        <h3>실행 방안</h3>
+        <div class="col-body">
+          <ul>
+            <li><strong>결정 기준 문서화</strong>: 금액과 위험 한도를 규칙으로 적음. 담당: 재무기획팀. 기한: 5월 17일.</li>
+            <li><strong>데이터 연결</strong>: 시스템 4개의 잔액과 거래를 한 화면에 모음. 담당: 통합팀. 기한: 5월 24일.</li>
+            <li><strong>자동 승인 파일럿</strong>: 한도 안의 결정만 바로 처리하고 절반은 기존 방식으로 남겨 비교함. 담당: 리스크팀. 기한: 6월 1일.</li>
+            <li><strong>결정 시간 보고</strong>: 건당 소요 일수를 주간 리뷰의 첫 지표로 올림. 담당: 재무기획팀. 기한: 6월 30일.</li>
+          </ul>
+        </div>
+        <div class="src">파일럿 범위: 운전자금 이체 결정</div>
       </div>
-      <div class="src">파일럿 범위: 상위 10% 가입자</div>
-    </div>
     </div>
   </div>
 </section>
@@ -332,12 +336,12 @@ After (consult 액션 타이틀 레이아웃 슬라이드)
 - 액션 타이틀: 결론 한 문장, `<mark>` 1개, 종결 `~임`. 서브타이틀은 분석 대상과 표본, 시점을 적은 명사구.
 - 3 컬럼: a paper / b lemon / c paper. 가운데 컬럼만 옐로우 강조.
 - col h3: Pretendard 24px 700 uppercase letter-spacing 0.04em + 2px ink 하단 보더.
-- col-body: flex space-between으로 본문이 컬럼 전체 높이에 분포.
-- col p / li: 18px line-height 1.45/1.5. `<strong>`으로 핵심 명사 강조 (텍스트 굵기만, 색은 그대로).
+- col-body: 위에서부터 쌓고 문단 사이는 28px, 목록 항목 사이는 18px 띄운다.
+- col p / li: 24px line-height 1.5. `<strong>`으로 핵심 명사 강조 (텍스트 굵기만, 색은 그대로).
 - col meta (lemon 컬럼): 32px 700 line-height 1.1 한 줄. 주요 수치를 강조.
-- col src: Pretendard 400 14.4px(1600 기준 12px), opacity 0.65 + 1px dashed 상단 보더. 형식 `N = 14,200 · 2026년 1분기`, `2026년 1분기 코호트 기반 모델링`, `파일럿 범위: 상위 10% 가입자`.
-- 숫자 포맷: `72시간`, `19포인트`, `2.4배`, `$4.1M`, `D90`, `50/50`, `200개`. 단위 일관, 부호 명시 (`+19 pts`).
-- 영문 약어 `ARR`, `D90`, `FY24`는 대문자 그대로.
+- col src: Pretendard 400 14.4px(1600 기준 12px), opacity 0.65 + 1px dashed 상단 보더. 형식 `재무 결정 1,840건 · 2026년 1분기`, `고객사 평균 · 2026년 1분기`, `파일럿 범위: 운전자금 이체 결정`.
+- 숫자 포맷: `25일`, `36%p`, `1.6배`, `$41M`, `D90`, `72%`, `1,840건`. 단위 일관, 부호 명시 (`+36%p`).
+- 영문 약어 `KPI`, `D90`, `FY24`는 대문자 그대로.
 - 쪽 번호 요소 없음. 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
 - em dash 0개, italic 0개, `~한다`/`~함` 혼용 0회.
 
@@ -824,8 +828,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   .s-section .pane-num .n { font-size: 320px; font-weight: 700; line-height: .85; letter-spacing: -.05em; }
   .s-section .pane-num .lab { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 18px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; font-variant-numeric: tabular-nums; }
   .s-section .pane-title { grid-column: 5 / span 8; grid-row: 1 / span 8; background: var(--ink); color: var(--paper); padding: 36px 32px; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
-  .s-section .pane-title h2 { font-size: 132px; font-weight: 700; text-transform: uppercase; letter-spacing: -.02em; line-height: .9; }
-  .s-section .pane-title h2 mark { background: var(--accent); color: var(--ink); padding: 0 8px; }
+  .s-section .pane-title h2 { font-size: 132px; font-weight: 700; text-transform: uppercase; letter-spacing: -.02em; line-height: 1.12; }
+  .s-section .pane-title h2 mark { background: var(--accent); color: var(--ink); padding: 0 8px; line-height: 1; }
   .s-section .pane-title p { font-size: 24px; line-height: 1.45; max-width: 48ch; opacity: .85; }
 
   /* --- slide 7: QUOTE ---------------------------------------------- */
@@ -899,7 +903,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   .s-chart2 .pane-l .legend .li { display: flex; align-items: center; gap: 12px; font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; font-variant-numeric: tabular-nums; }
   .s-chart2 .pane-l .legend .li i { width: 24px; height: 4px; background: var(--ink); }
   .s-chart2 .pane-r { grid-column: 6 / span 7; grid-row: 1 / span 8; background: var(--paper); padding: 32px 28px 28px 80px; position: relative; display: flex; flex-direction: column; overflow: hidden; }
-  .s-chart2 .pane-r .yhead { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 18px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin-bottom: 8px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .s-chart2 .pane-r .yhead { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 18px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin: 0 0 24px -56px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .s-chart2 .plot { flex: 1; min-height: 0; position: relative; border-left: 0; border-bottom: 2px solid var(--ink); }
   .s-chart2 .plot .gline { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(10,10,10,.18); }
   .s-chart2 .plot .yticks { position: absolute; left: -56px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: space-between; font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -1071,15 +1075,17 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   .s-chart .bd .pane-r   { grid-column: 5 / span 8; grid-row: 1 / span 6; }
   /* FY24 and FY25 bars side by side, each height read from 0 */
   .s-chart .bd .bar { flex-direction: row; align-items: flex-end; gap: 6px; }
-  .s-chart .bd .bar .a, .s-chart .bd .bar .b { flex: 1; }
+  .s-chart .bd .bar .a, .s-chart .bd .bar .b { flex: 1; position: relative; }
+  .s-chart .bd .bar .v { position: absolute; left: 0; right: 0; bottom: calc(100% + 4px); text-align: center; font-size: 20px; line-height: 1; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
   .s-cta .bd .step.a     { grid-column: 1 / span 3; grid-row: 1 / span 6; }
   .s-cta .bd .step.b     { grid-column: 4 / span 3; grid-row: 1 / span 6; }
   .s-cta .bd .step.c     { grid-column: 7 / span 3; grid-row: 1 / span 6; }
   .s-cta .bd .qr         { grid-column: 10 / span 3; grid-row: 1 / span 6; }
   .s-cta .bd .step h3    { font-size: 40px; }
   .s-consult .bd .col    { grid-row: 1 / span 6; padding: 32px 36px; gap: 18px; }
-  .s-consult .bd .col-body { gap: 16px; }
-  .s-consult .bd .col ul { gap: 8px; }
+  .s-consult .bd .col-body { gap: 28px; justify-content: flex-start; }
+  .s-consult .bd .col p, .s-consult .bd .col ul li { font-size: 24px; line-height: 1.5; }
+  .s-consult .bd .col ul { gap: 18px; }
   .s-consult .bd .col ul li { margin-bottom: 0; }
   .s-chart2 .bd .pane-l  { grid-column: 1 / span 4; grid-row: 1 / span 6; }
   .s-chart2 .bd .pane-r  { grid-column: 5 / span 8; grid-row: 1 / span 6; }
@@ -1181,8 +1187,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         <div class="row card lemon">
           <div class="num">06 / 실행</div>
           <div>
-            <h3>다음 단계</h3>
-            <p>파일럿부터 전면 전환까지 3단계</p>
+            <h3>다음 단계와 근거</h3>
+            <p>3단계 전환, 대기 시간 분석, 후보 비교</p>
           </div>
         </div>
       </div>
@@ -1262,15 +1268,15 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     <div class="frame">
       <div class="hd">
         <h2 class="hd-title" data-hd="title">FY25 도달 범위가 <mark>6개 지역 모두</mark>에서 FY24보다 늘어남</h2>
-        <p class="hd-sub" data-hd="sub">지역별 도달 범위 지수(FY23 = 100, FY24 대비 FY25)</p>
+        <p class="hd-sub" data-hd="sub">지역별 대상 기업 가운데 이용 기업 비율(%, FY24 대비 FY25)</p>
         <div class="corner-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       </div>
       <div class="bd" data-hd="body">
         <div class="pane-l">
           <div class="label" style="opacity:.7; color:var(--paper)">섹션 03 / 시장</div>
-          <div class="big">2<span style="font-size:.5em">배</span></div>
-          <p>6개 지역 평균 도달 범위가 전년의 2배가 됐음. 핵심 시장에서는 소상공인 3곳 중 1곳이 DIGITS를 씀.</p>
-          <div class="yearlabel">FY24 대비 FY25 · 지수화 (FY23 = 100)</div>
+          <div class="big">1.6<span style="font-size:.5em">배</span></div>
+          <p>6개 지역 평균 이용률이 45.8%에서 74.7%로 올라 전년의 1.6배가 됐음. 가장 많이 오른 지역은 NA로 36%p 늘어남.</p>
+          <div class="yearlabel">6개 지역 단순 평균 · FY24 대비 FY25</div>
         </div>
         <div class="pane-r">
           <div class="legend">
@@ -1278,12 +1284,12 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
             <div class="li b"><i></i> FY25</div>
           </div>
           <div class="bars">
-            <div class="bar"><div class="a" style="height:42%"></div><div class="b" style="height:78%"></div></div>
-            <div class="bar"><div class="a" style="height:55%"></div><div class="b" style="height:88%"></div></div>
-            <div class="bar"><div class="a" style="height:36%"></div><div class="b" style="height:62%"></div></div>
-            <div class="bar"><div class="a" style="height:64%"></div><div class="b" style="height:94%"></div></div>
-            <div class="bar"><div class="a" style="height:48%"></div><div class="b" style="height:72%"></div></div>
-            <div class="bar"><div class="a" style="height:30%"></div><div class="b" style="height:54%"></div></div>
+            <div class="bar"><div class="a" style="height:42%"><span class="v">42</span></div><div class="b" style="height:78%"><span class="v">78</span></div></div>
+            <div class="bar"><div class="a" style="height:55%"><span class="v">55</span></div><div class="b" style="height:88%"><span class="v">88</span></div></div>
+            <div class="bar"><div class="a" style="height:36%"><span class="v">36</span></div><div class="b" style="height:62%"><span class="v">62</span></div></div>
+            <div class="bar"><div class="a" style="height:64%"><span class="v">64</span></div><div class="b" style="height:94%"><span class="v">94</span></div></div>
+            <div class="bar"><div class="a" style="height:48%"><span class="v">48</span></div><div class="b" style="height:72%"><span class="v">72</span></div></div>
+            <div class="bar"><div class="a" style="height:30%"><span class="v">30</span></div><div class="b" style="height:54%"><span class="v">54</span></div></div>
           </div>
           <div class="xaxis">
             <span>NA</span><span>EU</span><span>LATAM</span><span>APAC</span><span>MENA</span><span>SSA</span>
@@ -1298,7 +1304,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     <div class="frame">
       <div class="pane-num">
         <div class="lab">섹션 · 비전</div>
-        <div class="n">02</div>
+        <div class="n">04</div>
         <div class="corner-mark" style="top:auto; bottom:22px; right:22px;" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       </div>
       <div class="pane-title">
@@ -1381,70 +1387,70 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <section class="slide s-consult" data-label="09 Findings · Detail" data-om-validate="false">
     <div class="frame">
       <div class="hd">
-        <h2 class="hd-title" data-hd="title">고객 잔존은 가입 후 <mark>첫 72시간</mark>에 갈림</h2>
-        <p class="hd-sub" data-hd="sub">온보딩 첫 72시간 행동 신호 분석(N = 14,200, 2026년 1분기)</p>
+        <h2 class="hd-title" data-hd="title">승인 대기가 재무 결정 시간의 <mark>72%</mark>를 차지함</h2>
+        <p class="hd-sub" data-hd="sub">도입 전 재무 결정 소요 시간 분석(1,840건, 2026년 1분기)</p>
         <div class="corner-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       </div>
       <div class="bd" data-hd="body">
         <div class="col a">
           <h3>발견 사항</h3>
           <div class="col-body">
-            <p>첫 72시간의 <strong>행동 신호 3가지</strong>로 18개월 리텐션을 기능 사용 지표보다 정확히 예측함.</p>
+            <p>결정 1건에 평균 <strong>25일</strong>이 걸림. 이 가운데 18일은 승인을 기다리는 시간임.</p>
             <ul>
-              <li><strong>두 번째 메일 열람</strong>: 두 번째 안내 메일을 연 고객은 D90 리텐션이 11%p 높음.</li>
-              <li><strong>직접 쓴 환영 인사</strong>: 직접 쓴 환영 메시지와 사람 답장을 받은 계정은 템플릿 계정보다 2.4배 남음.</li>
-              <li><strong>답장 수신</strong>: 효과가 가장 큰 단일 조치는 24시간 안에 사람이 보낸 답장 1건임.</li>
-              <li><strong>당일 모바일 로그인</strong>: 가입 당일 모바일로 로그인한 고객은 2주차 재방문 확률이 2배임.</li>
+              <li><strong>승인 대기 18일</strong>: 위원회가 열릴 때까지 안건이 쌓임. 가장 긴 안건은 41일을 기다림.</li>
+              <li><strong>자료 취합 4일</strong>: 시스템 4개에서 숫자를 따로 내려받아 손으로 맞춤.</li>
+              <li><strong>검증 2일</strong>: 취합하면서 생긴 불일치를 재무팀이 다시 확인함.</li>
+              <li><strong>실행 1일</strong>: 승인이 난 뒤 이체와 기록은 하루 안에 끝남.</li>
             </ul>
           </div>
-          <div class="src">N = 14,200 · 2026년 1분기</div>
+          <div class="src">재무 결정 1,840건 · 2026년 1분기</div>
         </div>
         <div class="col b">
           <h3>중요한 이유</h3>
           <div class="col-body">
-            <div class="meta">$4.1M 예상 유지 ARR, 현재 코호트 기준</div>
-            <p>고객이 메일을 열고 답장까지 하는 시기는 첫 3일뿐임. 이때의 접점 1건은 3주차 접점 약 4건과 효과가 같음.</p>
-            <p>이 시기를 놓친 고객은 환불을 요청하지 않음. 메일도 제품도 다시 열지 않은 채 조용히 떠남.</p>
-            <p>독립 코호트 3개에서 같은 결과가 나왔음. 테스트한 모든 세그먼트에서도 그대로 반복됨.</p>
+            <div class="meta">고객사 1곳당 연간 대기 1,728일</div>
+            <p>중견 고객사 1곳은 재무 결정을 해마다 평균 96건 내림. 건당 대기 18일을 곱하면 1,728일임.</p>
+            <p>기다리는 동안 환율과 금리가 바뀜. 전체 결정의 31%는 승인 직전에 자료를 다시 만듦.</p>
+            <p>96건 중 61건은 금액과 한도만 보면 되는 결정임. 이 61건부터 자동으로 처리하면 대기 시간이 가장 많이 줄어듦.</p>
           </div>
-          <div class="src">2026년 1분기 코호트 기반 모델링</div>
+          <div class="src">고객사 평균 · 2026년 1분기</div>
         </div>
         <div class="col c">
           <h3>실행 방안</h3>
           <div class="col-body">
             <ul>
-              <li><strong>환영 메일 1~3통 재작성</strong>: 사람 말투로 다시 쓰고, 절반은 대조군으로 남김. 담당: 라이프사이클팀. 기한: 5월 17일.</li>
-              <li><strong>가입 계정마다 담당자 배정</strong>: 24시간 안에 직접 답장 1건을 보냄. 하루 상위 200개 계정까지임. 담당: 성공팀. 기한: 5월 24일.</li>
-              <li><strong>72시간 지표를 KPI로 지정</strong>: 주간 리뷰의 최상위 지표로 올림. 담당: 분석팀. 기한: 6월 1일.</li>
-              <li><strong>분기별 하위 10% 분석</strong>: 두 번째 메일을 열지 않은 코호트를 분석해 다음 조치를 찾음. 담당: 리서치팀. 기한: 6월 30일.</li>
+              <li><strong>결정 기준 문서화</strong>: 금액과 위험 한도를 규칙으로 적음. 담당: 재무기획팀. 기한: 5월 17일.</li>
+              <li><strong>데이터 연결</strong>: 시스템 4개의 잔액과 거래를 한 화면에 모음. 담당: 통합팀. 기한: 5월 24일.</li>
+              <li><strong>자동 승인 파일럿</strong>: 한도 안의 결정만 바로 처리하고 절반은 기존 방식으로 남겨 비교함. 담당: 리스크팀. 기한: 6월 1일.</li>
+              <li><strong>결정 시간 보고</strong>: 건당 소요 일수를 주간 리뷰의 첫 지표로 올림. 담당: 재무기획팀. 기한: 6월 30일.</li>
             </ul>
           </div>
-          <div class="src">파일럿 범위: 상위 10% 가입자</div>
+          <div class="src">파일럿 범위: 운전자금 이체 결정</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============== 10. CHART (retention curve) ================ -->
-  <section class="slide s-chart2" data-label="10 Retention Curve" data-om-validate="false">
+  <!-- ============== 10. CHART (backlog curve) ================ -->
+  <section class="slide s-chart2" data-label="10 Backlog Curve" data-om-validate="false">
     <div class="frame">
       <div class="hd">
-        <h2 class="hd-title" data-hd="title">사람 답장을 받은 코호트는 D90 활성 비율이 <mark>2.4배</mark> 높음</h2>
-        <p class="hd-sub" data-hd="sub">환영 방식별 일별 코호트 활성 비율(%, D0~D90)</p>
+        <h2 class="hd-title" data-hd="title">자동 승인 고객사는 90일 뒤 미결 안건이 <mark>58%</mark> 적음</h2>
+        <p class="hd-sub" data-hd="sub">승인 방식별 미결 안건 비율(%, 도입일 = 100, D0~D90)</p>
         <div class="corner-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       </div>
       <div class="bd" data-hd="body">
         <div class="pane-l">
-          <div class="label">섹션 · 근거</div>
-          <p>곡선은 3일차에 갈라짐. 직접 쓴 환영 메시지와 24시간 내 답장을 받은 코호트는 D90 활성 비율이 64%로, 템플릿 코호트(27%)의 2.4배임.</p>
+          <div class="label">근거 · 승인 방식 비교</div>
+          <p>첫 주부터 차이가 벌어짐. 90일 뒤 위원회 승인은 미결 안건이 도입일의 64%, 자동 승인은 27%만 남아 58% 적음.</p>
           <div class="legend">
-            <div class="li"><i style="background:var(--ink); height:2px"></i> 템플릿 환영 (대조군)</div>
-            <div class="li"><i style="background:var(--ink); height:5px"></i> 직접 작성 환영</div>
-            <div class="li"><i style="background:var(--ink); height:8px"></i> 직접 작성 + 사람 답장</div>
+            <div class="li"><i style="background:var(--ink); height:2px"></i> 위원회 승인 (대조군)</div>
+            <div class="li"><i style="background:var(--ink); height:5px"></i> 데이터만 연결</div>
+            <div class="li"><i style="background:var(--ink); height:8px"></i> 데이터 연결 + 자동 승인</div>
           </div>
         </div>
         <div class="pane-r">
-          <div class="yhead">일별 코호트 활성 비율 (%)</div>
+          <div class="yhead">미결 안건 비율 (%)</div>
           <div class="plot">
             <div class="yticks">
               <span>100</span><span>75</span><span>50</span><span>25</span><span>0</span>
@@ -1455,12 +1461,12 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
             <div class="gline" style="top:75%"></div>
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
               <polyline fill="none" stroke="#0a0a0a" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2,1.5"
-                points="0,4 16,26 32,42 48,54 64,62 80,68 100,73" />
+                points="0,0 16,10 32,16 48,22 64,28 80,32 100,36" />
               <polyline fill="none" stroke="#0a0a0a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"
-                points="0,4 16,18 32,28 48,38 64,46 80,52 100,56" />
+                points="0,0 16,18 32,28 48,38 64,46 80,52 100,56" />
               <polyline fill="none" stroke="#0a0a0a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
-                points="0,4 16,10 32,16 48,22 64,28 80,32 100,36" />
-              <circle cx="100" cy="36" r="2" fill="#E6FF3D" stroke="#0a0a0a" stroke-width="1"/>
+                points="0,0 16,26 32,42 48,54 64,62 80,68 100,73" />
+              <circle cx="100" cy="73" r="2" fill="#E6FF3D" stroke="#0a0a0a" stroke-width="1"/>
             </svg>
           </div>
           <div class="xticks">
@@ -1475,52 +1481,52 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <section class="slide s-process2" data-label="11 Process" data-om-validate="false">
     <div class="frame">
       <div class="hd">
-        <h2 class="hd-title" data-hd="title">발견 하나를 전 고객에게 적용하기까지 <mark>5단계, 8주</mark>가 걸림</h2>
-        <p class="hd-sub" data-hd="sub">파일럿에서 전체 고객 기본 경험까지의 단계별 프로세스(주 단위)</p>
+        <h2 class="hd-title" data-hd="title">첫 결정 선정부터 전환 준비까지 <mark>5단계, 8주</mark>가 걸림</h2>
+        <p class="hd-sub" data-hd="sub">파일럿과 확장 적용의 단계별 작업과 기간(주 단위)</p>
         <div class="corner-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       </div>
       <div class="bd" data-hd="body">
         <div class="node n1">
-          <div class="n">01 · 프레임</div>
-          <h3>가설 수립</h3>
-          <p>발견 사항을 한 스프린트 안에 검증할 수 있는 행동 가설 하나로 바꿈.</p>
+          <div class="n">01 · 선정</div>
+          <h3>결정 1개 선정</h3>
+          <p>매주 반복되고 한도로 판단할 수 있는 결정 하나를 고름.</p>
           <svg class="arr" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 16 H26 M20 9 L26 16 L20 23"/></svg>
         </div>
         <div class="node n2">
-          <div class="n">02 · 설계</div>
-          <h3>스케치</h3>
-          <p>가설 검증에 필요한 최소 변경안만 설계함.</p>
+          <div class="n">02 · 파일럿</div>
+          <h3>기존 방식과 비교</h3>
+          <p>안건 절반은 자동 승인, 절반은 위원회 승인으로 처리함.</p>
           <svg class="arr" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 16 H26 M20 9 L26 16 L20 23"/></svg>
         </div>
         <div class="node n3">
-          <div class="n">03 · 파일럿</div>
-          <h3>50/50 배포</h3>
-          <p>한 고객군의 절반을 대조군으로 두고 2사이클 동안 운영함.</p>
+          <div class="n">03 · 확장</div>
+          <h3>인접 업무 2개 추가</h3>
+          <p>같은 기준을 인접 업무 2개에 적용하고 4주 동안 운영함.</p>
           <svg class="arr" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 16 H26 M20 9 L26 16 L20 23"/></svg>
         </div>
         <div class="node n4">
           <div class="n">04 · 판독</div>
-          <h3>의사결정</h3>
-          <p>사전 등록한 지표만 봄. 중단, 확장, 연장 중 하나를 고름.</p>
+          <h3>전환 여부 결정</h3>
+          <p>건당 소요 일수와 오류율만 봄. 중단, 연장, 전환 중 하나를 고름.</p>
           <svg class="arr" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 16 H26 M20 9 L26 16 L20 23"/></svg>
         </div>
         <div class="node n5">
-          <div class="n">05 · 기본값</div>
-          <h3>전면 적용</h3>
-          <p>기본 화면으로 올리고 같은 릴리스에서 레거시 경로를 걷어냄.</p>
+          <div class="n">05 · 준비</div>
+          <h3>운영 지침 확정</h3>
+          <p>한도, 예외 처리, 담당자를 지침으로 정하고 팀에 공유함.</p>
           <svg class="arr" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 16 H26 M20 9 L26 16 L20 23"/></svg>
         </div>
         <div class="node out">
           <div class="n" style="opacity:.7">결과</div>
-          <h3>새로운 기본값</h3>
-          <p style="opacity:.85">8주 뒤 전 고객에게 적용하고 지표로 효과를 확인함.</p>
+          <h3>전면 전환 시작</h3>
+          <p style="opacity:.85">9주차부터 기존 시스템을 걷어내고 분기 안에 마침.</p>
         </div>
         <div class="timeline">
-          <span>1주차 · 프레임</span>
-          <span>2주차 · 설계</span>
-          <span>3~6주차 · 파일럿</span>
+          <span>1주차 · 선정</span>
+          <span>2주차 · 파일럿</span>
+          <span>3~6주차 · 확장</span>
           <span>7주차 · 판독</span>
-          <span>8주차 · 기본값</span>
+          <span>8주차 · 준비</span>
           <span style="border-right:0">합계 · 8주</span>
         </div>
       </div>
@@ -1531,36 +1537,36 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <section class="slide s-matrix2" data-label="12 Comparison" data-om-validate="false">
     <div class="frame">
       <div class="hd">
-        <h2 class="hd-title" data-hd="title">환영 메시지 재작성이 <mark>평가 항목 4개</mark>에서 모두 앞섬</h2>
-        <p class="hd-sub" data-hd="sub">파일럿 3개의 항목별 평가(이번 사이클, 2개 이상 앞선 과제만 추진)</p>
+        <h2 class="hd-title" data-hd="title">운전자금 이체가 <mark>파일럿 후보 3개</mark> 가운데 가장 앞섬</h2>
+        <p class="hd-sub" data-hd="sub">파일럿 후보 3개의 평가 항목 4개(결정 시간 단축은 모델 추정)</p>
         <div class="corner-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       </div>
       <div class="bd" data-hd="body">
         <div class="table">
           <div class="cell head-row">평가 항목</div>
-          <div class="cell head-row">환영 메시지 재작성</div>
-          <div class="cell head-row">조용한 업그레이드</div>
-          <div class="cell head-row">받은편지함 검색</div>
+          <div class="cell head-row">운전자금 이체</div>
+          <div class="cell head-row">환헤지 실행</div>
+          <div class="cell head-row">협력사 선지급</div>
 
           <div class="cell row-label">효과가 나기까지</div>
-          <div class="cell"><span class="pill yes">4주 이내</span></div>
+          <div class="cell"><span class="pill yes">2주 이내</span></div>
           <div class="cell"><span class="pill part">6~8주</span></div>
-          <div class="cell"><span class="pill yes">4주 이내</span></div>
+          <div class="cell"><span class="pill yes">2주 이내</span></div>
 
           <div class="cell row-label">구축 비용</div>
           <div class="cell"><span class="pill yes">낮음</span></div>
           <div class="cell"><span class="pill part">중간</span></div>
           <div class="cell"><span class="pill yes">낮음</span></div>
 
-          <div class="cell row-label">리텐션 상승 (모델)</div>
-          <div class="cell"><span class="pill yes">+19%p</span></div>
-          <div class="cell"><span class="pill part">+7%p</span></div>
-          <div class="cell"><span class="pill part">+5%p</span></div>
+          <div class="cell row-label">건당 결정 시간 단축</div>
+          <div class="cell"><span class="pill yes">18일</span></div>
+          <div class="cell"><span class="pill part">7일</span></div>
+          <div class="cell"><span class="pill part">5일</span></div>
 
-          <div class="cell row-label last">핵심 사용자 이탈 위험</div>
-          <div class="cell last"><span class="pill yes">없음</span></div>
+          <div class="cell row-label last">잘못 처리했을 때 손실</div>
+          <div class="cell last"><span class="pill yes">작음, 회수 가능</span></div>
           <div class="cell last"><span class="pill no">큼</span></div>
-          <div class="cell last"><span class="pill note">작음, 되돌릴 수 있음</span></div>
+          <div class="cell last"><span class="pill note">중간, 일부 회수</span></div>
         </div>
       </div>
     </div>

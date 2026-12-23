@@ -14,7 +14,8 @@
 8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
-11. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
+11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
+12. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
 
 ## 0.1 차트와 비주얼 고르기
 
@@ -116,7 +117,7 @@
 - 머리 `.hd`: 키커(높이 1.75cqw, 레이어 배지 `.lv` 포함), 헤드라인 `.h`(키커 아래 0.15cqw), 서브타이틀 `.sub` 순서다. 헤더 블록 높이는 `--hd-h: 11.1cqw`로 고정이고, `margin-top: -.5cqw`로 슬라이드 위 2.7cqw부터 시작한다. `.hd`는 flex 세로 배치이고 아래 패딩 1.8cqw를 둔다. 서브타이틀은 `margin-top: auto`로 패딩 바로 위에 붙는다. 헤드라인은 블록 맨 위에 두고 1줄로 쓴다. 2줄이 되면 서브타이틀이 밀려 간격이 깨지므로 뜻을 지키며 줄인다. 1600×900 기준 헤드라인 74px에서 126px, 서브타이틀 161px에서 192px, 헤드라인과 서브타이틀 사이 35px, 서브타이틀 아래에서 콘텐츠 시작선까지 48px이다.
 - 본문 `.body`(콘텐츠 영역): top `--body-top: 15cqw`(240px), bottom `--body-bot: 4.6cqw`(826px에서 끝남, 꼬리말 위), 좌우 4.5cqw로 고정된 상자다. 표지를 뺀 모든 콘텐츠 장이 같은 값을 쓴다. 내용이 넘치면 내용을 줄이거나 다시 배치하고 영역을 늘리지 않는다.
 - 정렬 표시: 헤드라인에 `data-hd="title"`, 서브타이틀에 `data-hd="sub"`, 본문 상자에 `data-hd="body"`를 붙이고, 표지 `.slide`에는 `data-hd-skip`을 붙인다.
-- 바닥 `.ft`: 왼쪽 출처 `.src`, 오른쪽 `AI ROASTING`. 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
+- 바닥 `.ft`: 왼쪽 출처 `.src`, 오른쪽 `{회사 이름}`. 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
 - 두 칸 비율: 차트 60~62cqw + 오른쪽 패널(레일, 지표, 설명) 나머지. 투명지가 있는 무대 오른쪽에는 색인 탭이 나오므로 칸 사이를 4.2cqw 이상 띄운다.
 
 ### 2.4 데코레이션과 시그니처
@@ -267,7 +268,7 @@
 
 ## 9. 출력 계약과 자기 검증
 
-출력은 기본으로 HTML 파일 하나다. 외부 글꼴 요청은 Pretendard CDN 하나만 허용한다. `<html lang="ko">`, `<meta charset="utf-8">`, `<title>{덱 이름} - AI ROASTING</title>`을 둔다.
+출력은 기본으로 HTML 파일 하나다. 외부 글꼴 요청은 Pretendard CDN 하나만 허용한다. `<html lang="ko">`, `<meta charset="utf-8">`, `<title>{덱 이름} - {회사 이름}</title>`을 둔다.
 
 체크리스트:
 
@@ -298,7 +299,7 @@
 - 투명지는 장마다 같은 위치의 그룹 도형으로 만든다. L0 그룹 위에 L1, L2 그룹을 올리고, 종이는 흰색 투명도 84% 사각형 + 청록 1pt 테두리, 오른쪽 가장자리에 "L1", "L2" 탭 도형을 단다. 발표 중 토글은 애니메이션 "나타내기(클릭 시)"로 대신하고, 기본 슬라이드에는 모든 층이 보이게 둔다.
 - 차트는 가능하면 네이티브 차트(막대, 간트는 누적 막대)로 만들고 색은 토큰만 쓴다. 지도와 생키는 도형으로 그린다.
 - 폰트는 숫자와 라벨까지 모두 Pretendard로 지정하고(헤드라인 ExtraBold, 숫자 Bold, 라벨 Medium, 본문 Regular), 없을 때를 대비해 맑은 고딕으로 대체됨을 사용자에게 알린다.
-- 출처와 AI ROASTING 바닥 줄을 모든 내용 슬라이드에 둔다. 쪽 번호는 넣지 않는다.
+- 출처와 `{회사 이름}` 바닥 줄을 모든 내용 슬라이드에 둔다. 쪽 번호는 넣지 않는다.
 
 ## 11. 우선순위
 
@@ -692,6 +693,33 @@ html:fullscreen .hint, html:-webkit-full-screen .hint{display:none!important}
     .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
   }
 </style>
+<style id="sl-fit">
+  /* 축소 무대 (slide-library 공통). 칸이 1600px보다 좁으면 슬라이드를 1600×900으로 그린 뒤 통째로 줄인다.
+     글자 크기의 px 하한이 작은 화면에서 넘치지 않게 한다. 배율은 바로 아래 스크립트가 정하고, 인쇄에는 걸리지 않는다. */
+  @media screen {
+    html.sl-fit:not(.sl-scroll) .sl-frame { left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important; margin: -450px 0 0 -800px !important; width: 1600px !important; height: 900px !important; transform: scale(var(--sl-k, 1)) !important; transform-origin: 50% 50% !important; }
+    html.sl-fit-cell.sl-scroll body { overflow-x: clip !important; }
+    html.sl-fit-cell.sl-scroll .sl-frame { width: 1600px !important; margin: 0 calc(50% - 800px) !important; }
+    html.sl-fit-cell.sl-scroll .sl-cell { width: 1600px; height: 900px; aspect-ratio: auto; transform: scale(var(--sl-kc, 1)); transform-origin: 50% 0; margin-bottom: calc(900px * (var(--sl-kc, 1) - 1)); }
+  }
+</style>
+<script id="sl-fit-js">
+/* 축소 무대 배율 (slide-library 공통). 발표 모드는 창에, 스크롤 모드는 칸에 맞춘다. */
+(function () {
+  var root = document.documentElement;
+  function lim(min, v, max) { return Math.max(min, Math.min(v, max)); }
+  function fit() {
+    var w = root.clientWidth || innerWidth, h = innerHeight;
+    var k = Math.min(w / 1600, h / 900);
+    var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+    var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
+    root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
+    root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
+  }
+  fit();
+  addEventListener('resize', fit);
+})();
+</script>
 
 </head>
 <body>

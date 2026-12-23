@@ -84,7 +84,7 @@
 - 종이 그레인 텍스처. 모든 `section.slide::before`가 fractal noise SVG를 `mix-blend-mode: multiply`로 깔아 종이의 거친 질감을 만든다. opacity는 0.35 (밝은 종이) 또는 0.25 (잉크 슬라이드). 절대 비활성화하지 않는다.
 - 안전핀 SVG (`#pin`, `#pin-open`). 닫힌 핀과 열린 핀 두 종류. 모든 카드·노드·통계 박스에 핀이 박혀 있다. 일반적으로 카드 위에 `top: -14~-16px; left: 28~32px; width: 96~110px; transform: rotate(-6~-12deg)`로 살짝 비스듬히 꽂는다. 표지·섹션 디바이더의 큰 핀은 width 240~640px에 회전 각도가 더 과감하다. 색은 `currentColor`라 부모 `color`를 따라간다 (밝은 슬라이드는 `--ink`, ink 슬라이드는 `--paper`). 핀이 없는 카드는 본 템플릿의 톤이 아니다.
 - 손글씨 톤 메모. 표지 `handwritten` 메모와 카드 하단 `scribble`은 Pretendard 600으로 쓰고, `.handwritten`은 살짝 회전한다. 큰 숫자(`s-process .node .n`), 통계 단위(`.big small`), 인용 `qmark`는 Pretendard 700이다. 본문 sans와 손글씨가 한 슬라이드 안에서 짝을 이뤄야 본 템플릿의 톤이다. 한 슬라이드에 손글씨 요소가 하나도 없으면 다시 검토한다.
-- 라벨/체크리스트. 상단 `.top` lockup (`PIN & PAPER` 또는 사용자 지정 lockup), `meta`, 하단 `footer`(덱 이름만, 예: `AI ROASTING`), 카드의 `num`("규칙 · 01"), 출처(`src`), 비교 표의 라벨이 모두 Pretendard 500 tabular-nums 대문자 + 0.12~0.22em 자간. 컨설팅 톤보다 "제본된 필드북" 분위기를 만든다.
+- 라벨/체크리스트. 상단 `.top` lockup (`PIN & PAPER` 또는 사용자 지정 lockup), `meta`, 하단 `footer`(덱 이름만, 예: `{덱 이름}`), 카드의 `num`("규칙 · 01"), 출처(`src`), 비교 표의 라벨이 모두 Pretendard 500 tabular-nums 대문자 + 0.12~0.22em 자간. 컨설팅 톤보다 "제본된 필드북" 분위기를 만든다.
 - 잉크 블루 + 적색 도장. 본문은 `--ink` 단일 톤, 데이터 강조는 `--ink-soft`/`--ink-line` 중 하나. 적색 `--red`는 `.stamp`(둘러싼 보더, rotate(-4deg) 도장 효과) 또는 비교 표의 `pill.no`처럼 부정적 신호에만 쓴다. 적색을 본문 글자색으로 쓰지 않는다.
 
 추가 데코 어휘: 점선 디바이더(`border-bottom: 1.5px dashed rgba(31,58,138,.45)`), 적색 스탬프 박스, 카드 우상단 끝의 작은 화살표 SVG(`#arr`), 인쇄 잉크처럼 약간 어긋난 dropshadow. 새 도형이나 새 텍스처를 도입하지 않는다.
@@ -94,7 +94,7 @@
 - 슬라이드 인터랙션은 `deck-stage.js` 외부 스크립트가 담당한다. 화살표 키, 스페이스, PgUp/PgDn, Home/End, 마우스 클릭으로 이동한다. `<deck-stage>` 커스텀 엘리먼트와 `data-screen-label`, `data-om-validate` 속성을 그대로 둔다.
 - `body { overflow: hidden; background: #1a1a1a; }`로 슬라이드 외 영역은 어두운 회색이다. 이 또한 정체성의 일부다.
 - 차트 애니메이션은 슬라이드 06의 `pn-line-reveal`(라인 리빌), `pn-fade-in` 두 가지가 정의돼 있다. 슬라이드 추가 시 동일한 패턴으로 stroke-dasharray 트릭을 재사용한다.
-- 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다. `.footer`에는 덱 이름(`AI ROASTING`) 한 줄만 둔다.
+- 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다. `.footer`에는 덱 이름(`{덱 이름}`) 한 줄만 둔다.
 
 ## 3. 슬라이드 레이아웃 카탈로그
 
@@ -159,7 +159,7 @@
 
 ### 4.5 페이지 번호 / 상단 lockup
 
-- 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다. `.footer`에는 덱 이름 한 줄(`AI ROASTING`)만 두고 번호를 붙이지 않는다.
+- 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다. `.footer`에는 덱 이름 한 줄(`{덱 이름}`)만 두고 번호를 붙이지 않는다.
 - `.top .lockup` 좌측은 동일 문구로 통일 (기본 `Pin & Paper` 또는 사용자가 지정한 프로젝트명). 슬라이드별로 다른 lockup을 두지 않는다. `.top .meta`는 슬라이드 간 다른 메타(예: `근거`, `North Field Office`)를 가질 수 있다. `Phase II` 같은 장 번호나 진행 단계 표시는 넣지 않는다.
 - 표지에는 `.top` lockup 대신 큰 super(`필드 가이드`)와 발표자·날짜만 둔다. super에 권호(Vol.)를 붙이지 않는다.
 
@@ -265,7 +265,7 @@ After (`s-notes` 카드 3종 레이아웃 슬라이드)
     </div>
   </div>
   </div>
-  <div class="footer"><span>AI ROASTING</span></div>
+  <div class="footer"><span>{덱 이름}</span></div>
 </section>
 ```
 
