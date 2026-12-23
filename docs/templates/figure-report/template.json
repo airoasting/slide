@@ -49,12 +49,5 @@
   "best_for": "연구소나 전략실이 내는 산업 동향 리포트, 시장 규모와 전망, 부문 구성 변화처럼 차트가 주인공인 임원 보고에 적합함.",
   "avoid_for": "차트 없이 메시지만 전하는 비전 발표, 감성 브랜드 피치, 캐주얼한 팀 공유에는 밀도가 높음.",
   "slide_count": 10,
-  "navigation": "click",
-  "inspiration": {
-    "source": "design-diversity",
-    "pack": "ppt-data-infographic-heavy",
-    "url": "https://github.com/epoko77-ai/design-diversity",
-    "license": "MIT",
-    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
-  }
+  "navigation": "click"
 }

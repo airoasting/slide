@@ -50,12 +50,5 @@
   "best_for": "시드에서 시리즈 A 사이의 스타트업이 문제, 해결, 트랙션, 단위경제, 시장, 경쟁, 팀, 투자 요청을 장별 챕터로 나눠 설명하는 피치에 적합함.",
   "avoid_for": "숫자가 큰 후기 라운드 로드쇼, 무게감이 필요한 이사회 보고, 색을 절제해야 하는 위기 대응 문서에는 밝기가 과함.",
   "slide_count": 10,
-  "navigation": "click",
-  "inspiration": {
-    "source": "design-diversity",
-    "pack": "ppt-startup-pitch-colorful",
-    "url": "https://github.com/epoko77-ai/design-diversity",
-    "license": "MIT",
-    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
-  }
+  "navigation": "click"
 }

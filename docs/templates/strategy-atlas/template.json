@@ -48,12 +48,5 @@
   "best_for": "사업 포트폴리오, 어디서 싸울지, 경쟁 지형, 역량 공백, 매출 경로, 로드맵을 하나의 지도 위에서 이어 설명해야 하는 경영진 전략 설명과 사내 전략 교육에 적합함. 사업 단위 3~6개를 데이터만 바꿔 그림.",
   "avoid_for": "지도 은유가 맞지 않는 단일 지표 보고, 표가 많은 재무 결산, 빠르게 넘기는 속보성 브리핑에는 맞지 않음. 사업 단위가 7개 이상이면 작은 단위를 묶어 6개 이하로 줄이고, 묶을 수 없으면 다른 템플릿을 고름.",
   "slide_count": 11,
-  "navigation": "click",
-  "inspiration": {
-    "source": "design-diversity",
-    "pack": "deck-zoom-atlas",
-    "url": "https://github.com/epoko77-ai/design-diversity",
-    "license": "MIT",
-    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
-  }
+  "navigation": "click"
 }

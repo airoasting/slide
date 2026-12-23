@@ -48,12 +48,5 @@
   "best_for": "인력 고령화, 지역 일자리, 사회 영향처럼 사람 수가 핵심인 주제를 경영진에게 그래픽 리포트로 보고할 때 적합함.",
   "avoid_for": "제품 출시나 마케팅 피치처럼 에너지와 색이 필요한 발표, 사람 수로 셀 수 없는 재무 지표 위주의 보고에는 맞지 않음.",
   "slide_count": 10,
-  "navigation": "click",
-  "inspiration": {
-    "source": "design-diversity",
-    "pack": "ppt-editorial-infographic-deck",
-    "url": "https://github.com/epoko77-ai/design-diversity",
-    "license": "MIT",
-    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
-  }
+  "navigation": "click"
 }

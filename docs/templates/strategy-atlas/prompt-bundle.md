@@ -96,7 +96,7 @@
 ### 2.3 레이아웃 그리드
 
 - 16:9 무대다. `.sl-frame`이 컨테이너이고 슬라이드 안의 크기는 모두 `cqw`, `cqh`로 쓴다. `vw`, `vh`는 쓰지 않는다. px는 테두리와 머리카락선에만 쓴다.
-- 층 구조: `.atlas.live`(화면용 지도, z 0) 위에 `.slide`(HUD, z 2)가 겹친다. 예전의 열쇠 지도(`.keymap`, ×1.6 구획 판독)는 글자가 작고 판단에 쓰이지 않아 뺐다. 다시 넣지 않는다. 각 `.slide` 안 첫 자식으로 `.atlas.snap`(인쇄용 정지 지도)이 스크립트에 의해 들어간다.
+- 층 구조: `.citymap.live`(화면용 지도, z 0) 위에 `.slide`(HUD, z 2)가 겹친다. 예전의 열쇠 지도(`.keymap`, ×1.6 구획 판독)는 글자가 작고 판단에 쓰이지 않아 뺐다. 다시 넣지 않는다. 각 `.slide` 안 첫 자식으로 `.citymap.snap`(인쇄용 정지 지도)이 스크립트에 의해 들어간다.
 - 지도 좌표계: 데이터는 평면 칸 단위(지반 판 17.2 × 17.2칸)로 적고, 스크립트가 아이소메트릭으로 투영해 월드 1600 × 900에 맞춘다. 투영은 `P(x, y, z) = [OX + (x − y) × S, OY + (x + y) × S ÷ 2 − z × S × 0.95]`(2:1 아이소메트릭, S는 판이 화면에 맞도록 자동 계산, z는 높이 칸)이다. 평면 x축은 화면 오른쪽 아래, y축은 왼쪽 아래로 뻗는다. 격자는 1칸 간격이고 열 A, B, C ...는 판의 오른쪽 위 변, 행 1, 2, 3 ...은 왼쪽 위 변 바깥에 적는다.
 - HUD 카드 자리: 내용 장(2~11번)의 근거 카드 `.card.pane`은 모두 같은 세로 범위 `top 4cqh; bottom 7.5cqh`(위 안쪽 여백 1.2cqw)에 놓고 왼쪽(`left 4cqw`) 또는 오른쪽(`right 4cqw`)에만 붙인다. 위 머리 카드와 아래 띠 카드로 나누지 않는다. 카드 안은 세로 flex로, 헤더 블록 `.chd`(태그, 헤드라인, 부제) 높이를 24cqh로 고정한 세로 flex로 두고 그 아래 콘텐츠 영역 `.cbd`가 카드 바닥까지 채운다. 헤드라인은 블록 위에 붙고, 부제는 `margin-top: auto`와 블록 padding-bottom 5.1cqh로 블록 아래에 붙어 콘텐츠 영역 바로 위에 놓인다. 1600 × 900에서 헤드라인 top 81px, 부제 top 193px(아래 끝 226px), 부제와 콘텐츠 사이 46px, 콘텐츠 영역 272px에서 801px이며 모든 내용 장에서 같다. 헤드라인은 81px에서 134px까지 한 줄이고 부제와 59px 떨어진다. 2줄이면 부제와 닿으므로 헤드라인은 카드 폭 안에서 한 줄에 들어가게 쓴다(카드를 넓히거나 문장을 줄인다). 콘텐츠가 넘치면 카드를 늘리지 않고 콘텐츠를 줄인다. 출처 `.src`는 콘텐츠 영역 맨 아래에 붙인다. 카드 너비는 장마다 다르다: 아젠다 42, 3번 59, 4번 59, 5번 63, 6번 57, 7번 57, 8번 57, 9번 63, 10번 54, 마무리 44.5(cqw). `data-free`는 카드 바깥 가장자리에서 2cqw 띄워 맞춘다(예: 왼쪽 카드가 4~60cqw면 `data-free` x0 = .62). 표지만 예외 장(`data-hd-skip`)이다.
 - 크롬: 모든 장 아래 왼쪽에 `.chrome`(록업 `.lk` 하나)이 `bottom 2.2cqh`에 있다. 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
@@ -141,7 +141,7 @@
 
 안전 영역(`paint`): 이름표, 격자 좌표, 연구소, 핀, 표석은 화면 상자가 `data-free` 안에 다 들어올 때만 보인다. 이름표는 포커스 구역부터 놓고, 이미 놓인 이름표와 겹치면 숨긴다. 세부 구획 꼬리표는 포커스 구역이고 배율 1.2 이상이고, 안전 영역 안이고, 이름표와 겹치지 않을 때만 켜진다. 꼬리표는 필지 뒤쪽 절반 건물이면 지붕 위, 앞쪽 절반이면 바닥 앞에 붙고 가는 지시선과 점으로 건물을 가리키며, 가로로는 구역 그림 폭 안에 묶이고 서로 겹치면 제 방향으로 밀려난다. 격자 좌표는 이름표나 꼬리표와 겹치면 숨는다. 그래서 화면 가장자리에서 잘린 글자나 경계선을 넘는 글자가 나오지 않는다.
 
-인쇄: 로드 시점에 장마다 정지 지도(`.atlas.snap`)를 SVG `transform` 속성으로 그려 둔다. 정지 지도는 화면용과 같은 `MAP`, 같은 `buildMap`, 같은 `cams`, 같은 `paint`로 만들므로 화면과 인쇄가 어긋날 수 없다. 정지 지도를 손으로 그린 SVG나 이미지로 바꾸지 않는다. `@media print`는 화면용 지도를 숨기고 정지 지도를 보인다. `beforeprint`나 복제를 쓰지 않으므로 Safari와 PDF 저장에서도 같은 결과가 나온다. 한 장이 한 페이지다.
+인쇄: 로드 시점에 장마다 정지 지도(`.citymap.snap`)를 SVG `transform` 속성으로 그려 둔다. 정지 지도는 화면용과 같은 `MAP`, 같은 `buildMap`, 같은 `cams`, 같은 `paint`로 만들므로 화면과 인쇄가 어긋날 수 없다. 정지 지도를 손으로 그린 SVG나 이미지로 바꾸지 않는다. `@media print`는 화면용 지도를 숨기고 정지 지도를 보인다. `beforeprint`나 복제를 쓰지 않으므로 Safari와 PDF 저장에서도 같은 결과가 나온다. 한 장이 한 페이지다.
 
 키보드: →, Space, PageDown 다음, ←, PageUp 이전, Home, End. 프레임 오른쪽 절반 클릭은 다음, 왼쪽 절반은 이전이다. `window.showSlide(i)`(0부터)를 노출한다. F 키와 조작 바은 무대 스니펫이 맡는다.
 
@@ -262,7 +262,7 @@ milestones: [ { n: 1, zone: 'bat', t: .3 }, { n: 2, zone: 'semi', t: .3 }, { n: 
 3. 차트는 인라인 SVG나 HTML/CSS로 직접 그린다. 차트 라이브러리와 외부 이미지는 쓰지 않는다. SVG 바로 위에 눈금 공식을 주석으로 적는다.
 4. 차트 색은 구역 색을 따르고, 결론 값에만 `--accent`를 쓴다.
 5. 앞뒤 장과 시각 형식, 카드 자리가 같지 않게 한다.
-6. 새 레이어가 필요하면 `buildMap`에 `.lyr lyr-이름` 그룹을 더하고 CSS에 `.atlas[data-layers~="이름"] .lyr-이름 { opacity: 1; }`을 더한다. 새 값 줄이면 `values`에 같은 이름의 키를 더하고 `paint`의 레이어 키 목록에 넣는다.
+6. 새 레이어가 필요하면 `buildMap`에 `.lyr lyr-이름` 그룹을 더하고 CSS에 `.citymap[data-layers~="이름"] .lyr-이름 { opacity: 1; }`을 더한다. 새 값 줄이면 `values`에 같은 이름의 키를 더하고 `paint`의 레이어 키 목록에 넣는다.
 
 ## 7. 작업 절차
 
@@ -429,12 +429,12 @@ PPTX 모드에서는 다음도 점검한다.
   .sl-frame { background: var(--sheet); font-size: clamp(9px, 1.05cqw, 22px); }
 
   /* ===== 지도 레이어. SVG 하나가 프레임 전체를 덮고, 월드 좌표 1600 x 900 = 화면 1600 x 900 단위 =====
-     지도는 스크립트의 MAP 데이터로 그린다. 화면용 .atlas.live 하나가 카메라를 움직이고,
-     장마다 .atlas.snap(인쇄용 정지 지도)이 로드 시점에 미리 만들어져 있다. */
-  .atlas { position: absolute; inset: 0; overflow: hidden; background: var(--sheet); }
-  .atlas svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .atlas.live { z-index: 0; }
-  .atlas.snap { display: none; z-index: -1; }
+     지도는 스크립트의 MAP 데이터로 그린다. 화면용 .citymap.live 하나가 카메라를 움직이고,
+     장마다 .citymap.snap(인쇄용 정지 지도)이 로드 시점에 미리 만들어져 있다. */
+  .citymap { position: absolute; inset: 0; overflow: hidden; background: var(--sheet); }
+  .citymap svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .citymap.live { z-index: 0; }
+  .citymap.snap { display: none; z-index: -1; }
   .live .world, .live .cs, .live .dt, .live .zone, .live .lbl, .live .lyr { transition: transform var(--cam) var(--ease), opacity .5s ease; }
   .live .lbl, .live .cs-hide { transition: transform var(--cam) var(--ease), opacity .35s ease; }
   .snap * { transition: none !important; }
@@ -469,7 +469,7 @@ PPTX 모드에서는 다음도 점검한다.
   .zone.t-grow .side { fill: var(--grow); stroke: var(--grow-ink); }
   .zone.t-new  .side { fill: #F4D3C8; stroke: var(--accent); }
   .zone.t-exit .side { fill: var(--exit); stroke: var(--exit-ink); }
-  .atlas[data-layers~="fut"] .zone.t-new .side { fill: var(--grow); stroke: var(--grow-ink); }
+  .citymap[data-layers~="fut"] .zone.t-new .side { fill: var(--grow); stroke: var(--grow-ink); }
   .zone .shape { stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: stroke .4s, stroke-width .4s, fill .5s; }
   .zone.t-core .shape { stroke: var(--core-ink); }
   .zone.t-grow .shape { fill: var(--grow); stroke: var(--grow-ink); }
@@ -478,8 +478,8 @@ PPTX 모드에서는 다음도 점검한다.
   .zone.t-core .shape { fill: var(--core); }
   .has-f .zone:not(.f) { opacity: .45; }
   .zone.f .shape { stroke: var(--accent); stroke-width: 2.6; }
-  .atlas[data-layers~="fut"] .zone.t-exit { opacity: .3; }
-  .atlas[data-layers~="fut"] .zone.t-new .shape { fill: var(--grow); stroke: var(--grow-ink); stroke-dasharray: none; }
+  .citymap[data-layers~="fut"] .zone.t-exit { opacity: .3; }
+  .citymap[data-layers~="fut"] .zone.t-new .shape { fill: var(--grow); stroke: var(--grow-ink); stroke-dasharray: none; }
 
   /* 세부 구획 꼬리표(의미론적 줌): 포커스 구역이고 배율 1.2 이상일 때만 켜짐. 글자는 월드 단위라 확대와 함께 커짐 */
   .dt { opacity: 0; }
@@ -504,7 +504,7 @@ PPTX 모드에서는 다음도 점검한다.
   .hub text { font: 600 16px var(--font); fill: var(--ink-2); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
 
   .lyr { opacity: 0; }
-  .atlas[data-layers~="tour"] .lyr-tour, .atlas[data-layers~="road"] .lyr-road { opacity: 1; }
+  .citymap[data-layers~="tour"] .lyr-tour, .citymap[data-layers~="road"] .lyr-road { opacity: 1; }
   .live .lyr { transition: opacity .6s ease .3s; }
   .tour-line { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 2 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
   .pin circle { fill: var(--accent); stroke: var(--card); stroke-width: 2.5; }
@@ -709,8 +709,8 @@ PPTX 모드에서는 다음도 점검한다.
   /* 인쇄: 장마다 미리 만든 정지 지도(.snap)를 보이고 움직이는 지도는 숨김. 복제나 beforeprint 없음 */
   @media print {
     html, body { background: var(--sheet); overflow: visible; }
-    .atlas.live { display: none !important; }
-    .atlas.snap { display: block !important; }
+    .citymap.live { display: none !important; }
+    .citymap.snap { display: block !important; }
     .slide { position: relative !important; opacity: 1 !important; visibility: visible !important; transform: none !important; width: 100%; height: 100cqh; break-after: page; overflow: hidden; container-type: size; }
     .slide .card { animation: none !important; }
   }
@@ -719,7 +719,7 @@ PPTX 모드에서는 다음도 점검한다.
 </style>
 <style id="sl-scroll-adapter">
   /* 스크롤 모드: 장마다 미리 그린 정지 지도(.snap)를 보인다. 움직이는 지도(.live)는 공통 규칙이 숨긴다. */
-  @media screen { html.sl-scroll .atlas.snap { display: block !important; } }
+  @media screen { html.sl-scroll .citymap.snap { display: block !important; } }
 </style>
 <style id="sl-169">
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
@@ -750,7 +750,7 @@ PPTX 모드에서는 다음도 점검한다.
 <div class="sl-frame" id="deck">
 
   <!-- ===== 화면용 지도 레이어. 내용은 스크립트의 MAP 데이터가 그림 ===== -->
-  <div class="atlas live" aria-hidden="true"></div>
+  <div class="citymap live" aria-hidden="true"></div>
 
   <!-- ===== 슬라이드 =====
        data-free  = "x0,y0,x1,y1": 카드가 덮지 않는 화면 영역(프레임 비율 0~1). 카메라는 이 영역 안에 구역을 맞춤
@@ -1623,12 +1623,12 @@ PPTX 모드에서는 다음도 점검한다.
   var deck = document.getElementById('deck');
   var slides = Array.prototype.slice.call(deck.querySelectorAll('.slide'));
   var cams = slides.map(camFor);
-  var live = buildMap(deck.querySelector('.atlas.live'));
+  var live = buildMap(deck.querySelector('.citymap.live'));
   /* 인쇄용 정지 지도: 장마다 로드 시점에 한 번 그림. 화면용과 같은 MAP, 같은 buildMap, 같은 cams, 같은 paint를 쓰므로
      화면과 인쇄가 따로 놀 수 없음. 지도를 손으로 그린 SVG로 바꾸지 않음 */
   slides.forEach(function (sl, i) {
     var host = document.createElement('div');
-    host.className = 'atlas snap';
+    host.className = 'citymap snap';
     host.setAttribute('aria-hidden', 'true');
     sl.insertBefore(host, sl.firstChild);
     paint(buildMap(host), sl, cams[i], false);

@@ -7,7 +7,7 @@
 - `docs/charts/index.json`: 50종 차트의 목록이다. 고를 때는 이 파일만 읽는다. `node scripts/build-chart-index.mjs`가 `charts.js`에서 만든다.
 - `docs/charts/charts.js`: 차트마다 실제 spec 예시가 들어 있다(`window.CHART_LIBRARY`). 숫자와 회사는 모두 가상이다.
 - `docs/charts/index.html`: 사이트의 차트 메뉴다. 카드마다 실제 차트, 쓰는 장면, 프롬프트 복사 버튼이 있다.
-- `docs/vendor/ztd-charts-html.js`: 차트를 그리는 번들이다. ztd-charts(Junhan2, MIT)를 React 없이 HTML에서 쓰게 해 주는 래퍼(이규동, MIT)다. 저작권 표기는 `docs/vendor/ztd-charts-html.LICENSE.txt`에 있고, 번들을 옮길 때 이 파일도 함께 옮긴다.
+- `docs/vendor/slide-charts.js`: 차트를 그리는 번들이다. ztd-charts(Junhan2, MIT)를 React 코드 없이 HTML에서 쓰게 한다. 실행기와 고유 색은 `scripts/chart-runtime/`의 `runtime.mjs`와 `theme.mjs`에 있고, 고치면 그 폴더에서 `npm run build`를 돌린다. 저작권 표기는 `docs/vendor/slide-charts.LICENSE.txt`에 있고, 번들을 옮길 때 이 파일도 함께 옮긴다.
 
 ## 2. 고르기
 
@@ -45,13 +45,13 @@
 단독 차트는 HTML 파일 하나로 만든다.
 
 ```html
-<script src="https://slide.airoasting.com/vendor/ztd-charts-html.js"></script>
-<div data-ztd-chart>{ ...spec... }</div>
+<script src="https://slide.airoasting.com/vendor/slide-charts.js"></script>
+<div data-slide-chart>{ ...spec... }</div>
 ```
 
-- 페이지가 열릴 때 `data-ztd-chart` 칸이 모두 그려진다. 나중에 넣은 칸은 `ZtdCharts.scan()`으로 그린다.
-- 코드로 그릴 때는 `ZtdCharts.render(요소, spec, { theme: "light", locale: "ko-KR" })`를 부른다. 같은 칸을 다시 그릴 때는 칸을 비우지 않고 다시 부른다. 라이브러리가 칸마다 그리기 상태를 기억한다.
-- 기본 테마는 흰 바탕(`light`)이다. 어두운 슬라이드에서는 `theme: "dark"`를 쓴다.
+- 페이지가 열릴 때 `data-slide-chart` 칸이 모두 그려진다. 나중에 넣은 칸은 `SlideCharts.scan()`으로 그린다.
+- 코드로 그릴 때는 `SlideCharts.render(요소, spec, { theme: "light", locale: "ko-KR" })`를 부른다. 같은 칸을 다시 그릴 때는 칸을 비우지 않고 다시 부른다. 라이브러리가 칸마다 그리기 상태를 기억한다.
+- 기본 테마는 종이색 바탕에 빨강 강조(`light`)다. 어두운 슬라이드에서는 `theme: "dark"`를 쓴다.
 
 ## 5. 덱 안에 넣기
 

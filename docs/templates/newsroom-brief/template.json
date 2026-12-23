@@ -51,12 +51,5 @@
   "best_for": "대표이사나 경영진이 전 직원에게 한 달 실적, 수주, 고객 사례, 인사 소식, 다음 달 일정을 사내 신문 1면처럼 전하는 월간 브리핑과 타운홀 자료에 적합함.",
   "avoid_for": "투자자 대상 IR, 감성 위주 브랜드 캠페인, 숫자가 거의 없는 비전 선포처럼 기사 밀도와 괘선 문법이 맞지 않는 발표에는 어울리지 않음.",
   "slide_count": 10,
-  "navigation": "click",
-  "inspiration": {
-    "source": "design-diversity",
-    "pack": "ppt-print-first-newspaper",
-    "url": "https://github.com/epoko77-ai/design-diversity",
-    "license": "MIT",
-    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
-  }
+  "navigation": "click"
 }

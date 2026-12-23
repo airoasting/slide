@@ -50,12 +50,5 @@
   "best_for": "지주사·대기업의 이사회 보고, 중장기 전략과 자본 배분 계획, 포트폴리오 재편, 의결 요청 안건처럼 결론과 숫자를 한 장씩 의결받는 고격식 문서에 맞음.",
   "avoid_for": "캐주얼한 팀 공유, 제품 런칭, 크리에이티브 피치처럼 가볍고 화려한 톤이 필요한 발표에는 무거움.",
   "slide_count": 10,
-  "navigation": "click",
-  "inspiration": {
-    "source": "design-diversity",
-    "pack": "ppt-strategy-navy-deck",
-    "url": "https://github.com/epoko77-ai/design-diversity",
-    "license": "MIT",
-    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
-  }
+  "navigation": "click"
 }

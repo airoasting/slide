@@ -66,7 +66,7 @@ https://github.com/airoasting/slide 저장소를 클론하고, AGENTS.md의 안�
 | 계층 (3종) | [트리맵](https://slide.airoasting.com/charts/#treemap), [트리](https://slide.airoasting.com/charts/#tree), [선버스트](https://slide.airoasting.com/charts/#sunburst) |
 | 지도 (4종) | [단계구분도](https://slide.airoasting.com/charts/#choropleth), [기호 지도](https://slide.airoasting.com/charts/#symbol-map), [타일 격자 지도](https://slide.airoasting.com/charts/#tile-map), [흐름 지도](https://slide.airoasting.com/charts/#flow-map) |
 
-차트는 MIT 라이선스의 [ztd-charts](https://github.com/Junhan2/ztd-charts)와 HTML 래퍼 [ztd-charts-html](https://github.com/stanlee7/ztd-charts-html)로 그립니다. 저작권 표기는 [`docs/vendor/ztd-charts-html.LICENSE.txt`](./docs/vendor/ztd-charts-html.LICENSE.txt)에 있고, 고르고 쓰는 규칙은 [`references/chart-rules.md`](./references/chart-rules.md)에 있습니다.
+차트는 MIT 라이선스의 [ztd-charts](https://github.com/Junhan2/ztd-charts)로 그립니다. 저작권 표기는 [라이선스 파일](./docs/vendor/slide-charts.LICENSE.txt)에 있고, 고르고 쓰는 규칙은 [`references/chart-rules.md`](./references/chart-rules.md)에 있습니다.
 
 ## 한국어 카피가 어색하게 나온다면
 
@@ -114,15 +114,15 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 
 > 사업 구역도 한 장을 확대와 이동으로 탐색하며 포트폴리오, 성장 영역, 로드맵을 제시하는 전략 지도입니다.
 
-### [시나리오 분석 (Scenario Analysis)](./docs/templates/scenario-lab/)
+### [시나리오 분석 (Scenario Analysis)](./docs/templates/scenario-fork/)
 
 <p>
-  <img src="./docs/assets/screenshots/scenario-lab-1.png" width="32.5%" alt="시나리오 분석 슬라이드 1" />
-  <img src="./docs/assets/screenshots/scenario-lab-5.png" width="32.5%" alt="시나리오 분석 슬라이드 2" />
-  <img src="./docs/assets/screenshots/scenario-lab-8.png" width="32.5%" alt="시나리오 분석 슬라이드 3" />
+  <img src="./docs/assets/screenshots/scenario-fork-1.png" width="32.5%" alt="시나리오 분석 슬라이드 1" />
+  <img src="./docs/assets/screenshots/scenario-fork-5.png" width="32.5%" alt="시나리오 분석 슬라이드 2" />
+  <img src="./docs/assets/screenshots/scenario-fork-8.png" width="32.5%" alt="시나리오 분석 슬라이드 3" />
 </p>
 
-> 모눈 실험지 위에서 가격, 인력, 투자 변수를 조정해 이익과 회수 시점을 재산출하는 시나리오 분석 덱입니다.
+> 선택마다 갈라지는 길 위에서 가격, 인력, 투자 변수를 이정표 버튼으로 바꿔 이익과 회수 시점을 재산출하는 시나리오 분석 덱입니다.
 
 ### [격식형 전략 검토 (Formal Strategy Review)](./docs/templates/navy-gold/)
 
@@ -256,35 +256,35 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 
 > 색은 데이터에만 사용하고 모든 도표에 FIG 번호, 단위, 출처를 명기하는 산업 리포트입니다.
 
-### [시장 분석 리포트 (Market Analysis Report)](./docs/templates/amber-scope/)
+### [시장 분석 리포트 (Market Analysis Report)](./docs/templates/strata-report/)
 
 <p>
-  <img src="./docs/assets/screenshots/amber-scope-1.png" width="32.5%" alt="시장 분석 리포트 슬라이드 1" />
-  <img src="./docs/assets/screenshots/amber-scope-5.png" width="32.5%" alt="시장 분석 리포트 슬라이드 2" />
-  <img src="./docs/assets/screenshots/amber-scope-8.png" width="32.5%" alt="시장 분석 리포트 슬라이드 3" />
+  <img src="./docs/assets/screenshots/strata-report-1.png" width="32.5%" alt="시장 분석 리포트 슬라이드 1" />
+  <img src="./docs/assets/screenshots/strata-report-5.png" width="32.5%" alt="시장 분석 리포트 슬라이드 2" />
+  <img src="./docs/assets/screenshots/strata-report-8.png" width="32.5%" alt="시장 분석 리포트 슬라이드 3" />
 </p>
 
-> 인디고 블랙 바탕에 앰버 단색과 계측선으로 핵심 구간을 부각하는 시장 리포트입니다.
+> 얼음빛 바탕에 두께가 값에 비례하는 청회색 층을 쌓고, 결론을 실은 층 하나만 주홍으로 칠한 시장 리포트입니다.
 
-### [AI 전환 기술 보고 (AI Transformation Tech Report)](./docs/templates/signal-dark/)
+### [AI 전환 기술 보고 (AI Transformation Tech Report)](./docs/templates/switch-grid/)
 
 <p>
-  <img src="./docs/assets/screenshots/signal-dark-1.png" width="32.5%" alt="AI 전환 기술 보고 슬라이드 1" />
-  <img src="./docs/assets/screenshots/signal-dark-4.png" width="32.5%" alt="AI 전환 기술 보고 슬라이드 2" />
-  <img src="./docs/assets/screenshots/signal-dark-8.png" width="32.5%" alt="AI 전환 기술 보고 슬라이드 3" />
+  <img src="./docs/assets/screenshots/switch-grid-1.png" width="32.5%" alt="AI 전환 기술 보고 슬라이드 1" />
+  <img src="./docs/assets/screenshots/switch-grid-4.png" width="32.5%" alt="AI 전환 기술 보고 슬라이드 2" />
+  <img src="./docs/assets/screenshots/switch-grid-8.png" width="32.5%" alt="AI 전환 기술 보고 슬라이드 3" />
 </p>
 
-> 차콜 바탕에 시안 결론과 신호 파형으로 기술 지표를 경영 언어로 전환하는 보고서입니다.
+> 돌빛 바탕의 점 격자에 켜진 접점과 직각 배선을 그려, 접점 개수로 기술 지표를 읽게 하는 보고서입니다.
 
-### [시스템 구축 제안서 (System Proposal)](./docs/templates/iso-platform/)
+### [시스템 구축 제안서 (System Proposal)](./docs/templates/metro-platform/)
 
 <p>
-  <img src="./docs/assets/screenshots/iso-platform-1.png" width="32.5%" alt="시스템 구축 제안서 슬라이드 1" />
-  <img src="./docs/assets/screenshots/iso-platform-5.png" width="32.5%" alt="시스템 구축 제안서 슬라이드 2" />
-  <img src="./docs/assets/screenshots/iso-platform-7.png" width="32.5%" alt="시스템 구축 제안서 슬라이드 3" />
+  <img src="./docs/assets/screenshots/metro-platform-1.png" width="32.5%" alt="시스템 구축 제안서 슬라이드 1" />
+  <img src="./docs/assets/screenshots/metro-platform-5.png" width="32.5%" alt="시스템 구축 제안서 슬라이드 2" />
+  <img src="./docs/assets/screenshots/metro-platform-7.png" width="32.5%" alt="시스템 구축 제안서 슬라이드 3" />
 </p>
 
-> 쿨그레이 바탕 위 30도 등각 블록으로 시스템 구조와 전환 효과를 설명하는 B2B 제안서입니다.
+> 따뜻한 흰 종이 위에 시스템은 역, 연동은 노선으로 그린 지하철 노선도로 구조와 전환 효과를 설명하는 B2B 제안서입니다.
 
 ### [ESG 임팩트 리포트 (ESG Impact Report)](./docs/templates/impact-blocks/)
 
@@ -394,15 +394,15 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 
 > 현행 도면 위에 계획 레이어를 한 장씩 겹쳐 변경 지점을 제시하는 공개 브리핑입니다.
 
-### [워크숍 결과 보고 (Workshop Readout)](./docs/templates/sketch-workshop/)
+### [워크숍 결과 보고 (Workshop Readout)](./docs/templates/ticket-workshop/)
 
 <p>
-  <img src="./docs/assets/screenshots/sketch-workshop-1.png" width="32.5%" alt="워크숍 결과 보고 슬라이드 1" />
-  <img src="./docs/assets/screenshots/sketch-workshop-4.png" width="32.5%" alt="워크숍 결과 보고 슬라이드 2" />
-  <img src="./docs/assets/screenshots/sketch-workshop-7.png" width="32.5%" alt="워크숍 결과 보고 슬라이드 3" />
+  <img src="./docs/assets/screenshots/ticket-workshop-1.png" width="32.5%" alt="워크숍 결과 보고 슬라이드 1" />
+  <img src="./docs/assets/screenshots/ticket-workshop-4.png" width="32.5%" alt="워크숍 결과 보고 슬라이드 2" />
+  <img src="./docs/assets/screenshots/ticket-workshop-7.png" width="32.5%" alt="워크숍 결과 보고 슬라이드 3" />
 </p>
 
-> 크림 지면과 점 격자 위에 펜 선과 해칭으로 워크숍의 근거와 결정을 기록하는 플레이북입니다.
+> 과제 하나를 구멍 뚫린 번호표 한 장으로 걸어, 워크숍에서 남긴 것과 멈춘 것을 개수로 보여 주는 결과 보고서입니다.
 
 ### [아이디어 워크숍 보드 (Idea Workshop Board)](./docs/templates/postit-board/)
 
@@ -428,15 +428,15 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 
 ## 7. 투자 유치와 IR 피치
 
-### [IR 로드쇼 (IR Roadshow)](./docs/templates/roadshow-yellow/)
+### [IR 로드쇼 (IR Roadshow)](./docs/templates/roadshow-tape/)
 
 <p>
-  <img src="./docs/assets/screenshots/roadshow-yellow-1.png" width="32.5%" alt="IR 로드쇼 슬라이드 1" />
-  <img src="./docs/assets/screenshots/roadshow-yellow-3.png" width="32.5%" alt="IR 로드쇼 슬라이드 2" />
-  <img src="./docs/assets/screenshots/roadshow-yellow-6.png" width="32.5%" alt="IR 로드쇼 슬라이드 3" />
+  <img src="./docs/assets/screenshots/roadshow-tape-1.png" width="32.5%" alt="IR 로드쇼 슬라이드 1" />
+  <img src="./docs/assets/screenshots/roadshow-tape-3.png" width="32.5%" alt="IR 로드쇼 슬라이드 2" />
+  <img src="./docs/assets/screenshots/roadshow-tape-6.png" width="32.5%" alt="IR 로드쇼 슬라이드 3" />
 </p>
 
-> 신호 황색 바탕에 흑색 패널과 숫자 드럼으로 투자 지표를 순차 제시하는 IR 로드쇼 덱입니다.
+> 설비 가동 기록 테이프의 눈금과 빈 구간으로 정지 시간, ARR, 회수 기간, 모집액을 읽게 하는 IR 로드쇼 덱입니다.
 
 ### [투자 유치 피치 (Investor Pitch)](./docs/templates/chapter-pitch/)
 
@@ -638,43 +638,23 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 
 ## 업데이트 내역
 
-### v2.4 (2026-12-06)
-템플릿을 50종으로 늘렸습니다. 새 템플릿 23종을 더하고 8종은 보관했습니다. 사이트 상단에 차트 메뉴를 열어 경영 보고에 쓰는 차트 50종을 모았고, 차트마다 프롬프트를 복사해 내 데이터로 다시 그릴 수 있게 했습니다. 50종 모두 헤드라인을 한 줄 44~48px로 맞추는 등 타이포와 간격 규칙을 통일했고, 세로 스크롤로 훑어보다가 전체화면 발표로 바로 넘어가는 보기를 넣었습니다.
-
-사이트 카드와 이 README의 갤러리를 비슷한 용도끼리 열한 묶음으로 다시 배치했습니다. 맨 앞은 전략 컨설팅 보고서입니다. README에는 차트 50종 목록을 갈래별로 실었습니다. 저장소 주소가 `github.com/airoasting/slide`로 바뀌어 안내 문구와 사이트 링크를 함께 고쳤습니다. 스킬 버전은 1.2.0입니다.
-
-### v2.3 (2026-11-29)
-사이트에서 받는 프롬프트를 단독으로 쓸 수 있게 바꿨습니다. 템플릿마다 규칙(`prompt.md`)에 원본 HTML과 형제 파일을 부록으로 붙인 `prompt-bundle.md`를 만들고, 사이트의 복사와 내려받기 버튼이 이 파일을 내주도록 했습니다. 이제 프롬프트 하나만 AI에게 줘도 디자인을 짐작해 다시 그리지 않고 원본을 복제합니다. 형식을 말하지 않으면 PPTX 대신 HTML로 만들도록 기본값을 되돌렸고, 맥킨지·베인·BCG·커니 템플릿은 회사 이름으로도 찾히게 했습니다.
-
-35종 모두 창 비율과 상관없이 16:9로 보이게 바꿨습니다. 창을 채우던 27종은 16:9 무대 안에 넣고 크기 단위를 창 기준(vw·vh)에서 무대 기준(cqw·cqh)으로 옮겼습니다. 16:9 창에서는 요소 위치가 이전과 같습니다. 모든 템플릿 우측 하단에 전체화면 버튼(F 키)을 넣었고, `deck-stage` 조작 바에서는 R 키 표시를 빼고 맨 오른쪽에 전체화면 버튼을 붙였습니다. PDF로 인쇄하면 16:9 쪽으로 나오고, 사이트 미리보기 이미지도 1920×1080으로 다시 찍었습니다. 프롬프트와 PPTX 규칙도 16:9(13.333×7.5인치)로 맞췄습니다.
-
-### v2.2 (2026-09-10)
-컨설팅 펌 갈래에 `kearney-purple`(커니 퍼플)을 추가했습니다. 좌측 퍼플 레일과 가는 대형 숫자, 브리지 차트·하비볼 평가표·리스크 히트맵 레이아웃으로 운영·조달 혁신 보고를 겨냥합니다. 총 35종을 유지하기 위해 `floral-pastel`(꽃그림 파스텔)은 뺐습니다.
-
-### v2.1 (2026-07-04)
-35개 템플릿의 예시 카피를 사람이 쓴 문장으로 다듬어 AI 특유의 번역투와 상투구를 걷어냈습니다. `slide-library` 스킬은 산출물의 §1~§10 골격을 명확히 정의하고 색·폰트 추출 방법까지 담아 완성도를 높였습니다.
-
-### v2.0 (2026-05-23)
-모바일 사용성과 디테일 마감을 마쳤고, 저장소를 외부 공개에 맞게 정리했습니다. 이 버전부터는 누구나 그대로 클론해 바로 쓸 수 있습니다.
-
-### v1.2 (2026-05-19)
-모바일 추천 영역을 가로 스크롤 카루셀로 바꿨고, 인덱스 페이지의 깨진 링크와 누락된 템플릿을 채웠습니다. 사용자가 둘러보는 동선이 한결 매끄러워졌습니다.
-
-### v1.1 (2026-05-16)
-warm-cream 템플릿의 브랜드를 AI ROASTING으로 통일했고, 한국어 카피를 실제 서울 화법으로 다시 썼습니다. tri-color-magazine에는 호스트 색과 슬라이드 색이 함께 바뀌는 트랜지션을 넣어 매거진 톤 템플릿의 완성도를 끌어올렸습니다.
-
-### v1.0 (2026-05-15)
-산출물 기본 형식을 HTML에서 PPTX로 바꿨고, 기존 슬라이드를 분석해 시스템 프롬프트를 역추출하는 `slide-library` 스킬을 추가했습니다. 인덱스 페이지는 레트로 카세트 톤으로 다시 디자인했고, 사이트 제목도 `AI ROASTING · Slide Library`로 정식화했습니다. 이 시점부터 라이브러리는 단순 갤러리를 넘어 생성 도구로 확장됐습니다.
-
-### v0.2 (2026-05-11)
-모든 템플릿에 `prompt.md`를 붙였고, 그 결과 각 템플릿이 그 자체로 재사용 가능한 자산이 됐습니다. 히어로 영역은 3-up coverflow 캐러셀로 재설계했고, README와 가이드 톤은 입니다체로 통일했습니다.
-
-### v0.1 (2026-05-09, 최초 공개)
-슬라이드 라이브러리를 처음 공개했습니다. 템플릿, 스크린샷, 런타임 셋업, OG 메타까지 한 묶음으로 정리해 외부에서 바로 접근할 수 있게 만들었습니다.
+- v2.4 (2026-12-06): 템플릿을 50종으로 늘리고 차트 50종 메뉴를 열었습니다.
+- v2.3 (2026-11-29): 프롬프트 하나로 원본 디자인을 복제할 수 있게 했고, 모든 템플릿을 16:9로 맞췄습니다.
+- v2.2 (2026-09-10): 컨설팅 보고용 템플릿 1종을 추가하고 1종을 뺐습니다.
+- v2.1 (2026-07-04): 예시 카피를 자연스러운 한국어로 다듬었습니다.
+- v2.0 (2026-05-23): 모바일 화면을 정리하고 저장소를 공개했습니다.
+- v1.2 (2026-05-19): 모바일 추천 영역과 깨진 링크를 고쳤습니다.
+- v1.1 (2026-05-16): 매거진 템플릿에 색 전환 효과를 넣었습니다.
+- v1.0 (2026-05-15): 기존 덱의 디자인을 추출하는 `slide-library` 스킬을 추가했습니다.
+- v0.2 (2026-05-11): 모든 템플릿에 `prompt.md`를 붙였습니다.
+- v0.1 (2026-05-09): 처음 공개했습니다.
 
 ---
 
-> [zarazhangrui/beautiful-html-templates](https://github.com/zarazhangrui/beautiful-html-templates)에서 영감을 얻었습니다.
+## 참고한 오픈소스
+
+- 템플릿: [zarazhangrui/beautiful-html-templates](https://github.com/zarazhangrui/beautiful-html-templates)에서 영감을 얻었습니다.
+- 차트: [Junhan2/ztd-charts](https://github.com/Junhan2/ztd-charts)(MIT 라이선스)를 사용했습니다.
 
 ## License
 

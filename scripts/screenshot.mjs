@@ -22,7 +22,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(__dirname, '..');
 const TEMPLATES_DIR = join(REPO_ROOT, 'docs', 'templates');
-const SHOTS_DIR = join(REPO_ROOT, 'docs', 'assets', 'screenshots');
+const SHOTS_DIR = process.env.SHOTS_DIR || join(REPO_ROOT, 'docs', 'assets', 'screenshots');
+
+// Optional: `node scripts/screenshot.mjs strategy-atlas-3 rough-grid` captures
+// only those shots (or every listed shot of a slug) and leaves other PNGs alone.
+const ONLY = process.argv.slice(2);
 
 const MANIFEST = [
   { slug: 'consulting-deck',    shots: [1, 2, 3] },
@@ -51,22 +55,22 @@ const MANIFEST = [
   { slug: 'soft-neumorph',      shots: [1, 3, 7] },
   { slug: 'horizon-board',      shots: [1, 5, 8] },
   { slug: 'quarter-trace',      shots: [1, 2, 6] },
-  { slug: 'roadshow-yellow',    shots: [1, 3, 6] },
+  { slug: 'roadshow-tape',    shots: [1, 3, 6] },
   { slug: 'risk-mono',          shots: [1, 3, 4] },
   { slug: 'bulletin-navy',      shots: [1, 6, 8] },
   { slug: 'strategy-atlas',     shots: [3, 5, 9] },
-  { slug: 'scenario-lab',       shots: [1, 5, 8] },
+  { slug: 'scenario-fork',       shots: [1, 5, 8] },
   { slug: 'sand-diagram',       shots: [1, 5, 8] },
   { slug: 'marker-brief',       shots: [1, 4, 5] },
-  { slug: 'amber-scope',        shots: [1, 5, 8] },
+  { slug: 'strata-report',        shots: [1, 5, 8] },
   { slug: 'board-preread',      shots: [1, 4, 8] },
   { slug: 'infra-ledger',       shots: [1, 4, 8] },
   { slug: 'overlay-brief',      shots: [1, 4, 8] },
-  { slug: 'iso-platform',       shots: [1, 5, 7] },
-  { slug: 'sketch-workshop',    shots: [1, 4, 7] },
+  { slug: 'metro-platform',       shots: [1, 5, 7] },
+  { slug: 'ticket-workshop',    shots: [1, 4, 7] },
   { slug: 'figure-report',      shots: [1, 4, 8] },
   { slug: 'isotype-review',     shots: [1, 4, 8] },
-  { slug: 'signal-dark',        shots: [1, 4, 8] },
+  { slug: 'switch-grid',        shots: [1, 4, 8] },
   { slug: 'impact-blocks',      shots: [1, 4, 8] },
   { slug: 'keynote-mono',       shots: [1, 4, 8] },
   { slug: 'vista-cinema',       shots: [1, 4, 8] },
@@ -82,7 +86,11 @@ const VIEWPORT = { width: 1920, height: 1080 };
 const DPR = 2;
 
 function flattenTasks(manifest) {
-  return manifest.flatMap(({ slug, shots }) => shots.map((n) => ({ slug, n })));
+  const all = manifest.flatMap(({ slug, shots }) => shots.map((n) => ({ slug, n })));
+  if (!ONLY.length) return all;
+  const unknown = ONLY.filter((o) => !all.some((t) => o === t.slug || o === `${t.slug}-${t.n}`));
+  if (unknown.length) throw new Error(`Not in MANIFEST: ${unknown.join(', ')}`);
+  return all.filter((t) => ONLY.includes(t.slug) || ONLY.includes(`${t.slug}-${t.n}`));
 }
 
 /**
@@ -179,7 +187,8 @@ async function processOne(page, task) {
     document.querySelector('.sl-fs')?.style.setProperty('display', 'none', 'important');
   });
   await hideControls();
-  await page.waitForTimeout(700);
+  // Long enough for count-up numbers and growing bars to reach final values.
+  await page.waitForTimeout(2500);
 
   const outPath = join(SHOTS_DIR, `${slug}-${n}.png`);
 
@@ -198,7 +207,7 @@ async function processOne(page, task) {
       await page.waitForTimeout(450);
     }
     await hideControls();
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(2500);
     const frame = page.locator('.sl-frame');
     if (await frame.count()) await frame.screenshot({ path: outPath, timeout: 30_000 });
     else await page.screenshot({ path: outPath });
@@ -210,15 +219,15 @@ async function processOne(page, task) {
 }
 
 async function main() {
-  // Clean previous outputs (PNG, SVG, .DS_Store).
-  for (const f of readdirSync(SHOTS_DIR)) {
+  mkdirSync(SHOTS_DIR, { recursive: true });
+  const tasks = flattenTasks(MANIFEST);
+  // Full run only: clean previous outputs (PNG, SVG, .DS_Store).
+  if (!ONLY.length) for (const f of readdirSync(SHOTS_DIR)) {
     if (f === '.DS_Store' || f.endsWith('.png') || f.endsWith('.svg')) {
       rmSync(join(SHOTS_DIR, f));
     }
   }
-  mkdirSync(SHOTS_DIR, { recursive: true });
 
-  const tasks = flattenTasks(MANIFEST);
   const total = tasks.length;
   console.log(`Rendering ${total} screenshots from ${MANIFEST.length} templates...`);
 

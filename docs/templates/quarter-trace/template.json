@@ -51,12 +51,5 @@
   "best_for": "분기 실적 리뷰, 매출과 이익 브리지, 부문 성과, KPI 목표 대비 점검, 다음 분기 우선과제처럼 숫자로 판단하는 경영진 보고에 적합함.",
   "avoid_for": "감성 브랜딩, 캠페인 피치, 숫자가 거의 없는 비전 선언 자료에는 건조하게 보일 수 있음.",
   "slide_count": 10,
-  "navigation": "click",
-  "inspiration": {
-    "source": "design-diversity",
-    "pack": "ppt-precision-fintech-deck",
-    "url": "https://github.com/epoko77-ai/design-diversity",
-    "license": "MIT",
-    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
-  }
+  "navigation": "click"
 }

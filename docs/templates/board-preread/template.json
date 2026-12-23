@@ -51,12 +51,5 @@
   "best_for": "이사회, 투자심의위원회처럼 참석자가 회의 전에 자료를 읽고 와서 승인, 동의, 논의를 정하는 자리에 적합함. 숫자가 장마다 맞물리는 재무 근거 문서에 맞음.",
   "avoid_for": "현장에서 말로 끌고 가는 발표, 브랜드 캠페인, 감성 스토리텔링 피치에는 밀도가 높고 건조함.",
   "slide_count": 10,
-  "navigation": "click",
-  "inspiration": {
-    "source": "design-diversity",
-    "pack": "ppt-consulting-precision-grid",
-    "url": "https://github.com/epoko77-ai/design-diversity",
-    "license": "MIT",
-    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
-  }
+  "navigation": "click"
 }

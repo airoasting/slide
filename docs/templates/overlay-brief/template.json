@@ -47,12 +47,5 @@
   "best_for": "현행 상태 위에 계획 변경을 겹쳐 보여야 하는 주민 설명회, 의회·지자체 보고, 가맹점 재편 설명회, 공사·이전·재배치 안내처럼 전후 비교와 영향, 완화책, 일정을 공개 자리에서 설명할 때 적합함.",
   "avoid_for": "투자 유치 피치, 브랜드 캠페인, 내부 실적 리뷰처럼 겹쳐 볼 현행 밑그림이 없는 발표에는 장치가 남음.",
   "slide_count": 10,
-  "navigation": "click",
-  "inspiration": {
-    "source": "design-diversity",
-    "pack": "deck-acetate-overlay",
-    "url": "https://github.com/epoko77-ai/design-diversity",
-    "license": "MIT",
-    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
-  }
+  "navigation": "click"
 }

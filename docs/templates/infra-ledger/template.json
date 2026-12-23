@@ -48,12 +48,5 @@
   "best_for": "인프라·부동산·실물자산 펀드의 LP 총회, 투자자 정기 보고, 자산별 운영 실적과 분배·NAV를 숫자로 검증해야 하는 보고에 적합함.",
   "avoid_for": "감성 브랜딩, 신제품 출시, 캐주얼한 팀 회의처럼 도면 문법과 높은 정보 밀도가 무겁게 느껴지는 자리에는 맞지 않음.",
   "slide_count": 10,
-  "navigation": "click",
-  "inspiration": {
-    "source": "design-diversity",
-    "pack": "ppt-monochrome-infrastructure-deck",
-    "url": "https://github.com/epoko77-ai/design-diversity",
-    "license": "MIT",
-    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
-  }
+  "navigation": "click"
 }

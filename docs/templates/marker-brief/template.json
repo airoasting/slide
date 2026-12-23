@@ -49,12 +49,5 @@
   "best_for": "전략팀이나 데이터팀이 CEO와 경영진에게 지표 변화의 원인과 대응안을 보고하고 결정을 요청하는 브리핑에 적합함.",
   "avoid_for": "브랜드 캠페인, 감성 피치, 사진 중심 발표처럼 색과 이미지가 주인공인 덱에는 맞지 않음.",
   "slide_count": 10,
-  "navigation": "click",
-  "inspiration": {
-    "source": "design-diversity",
-    "pack": "deck-scrolly-brief",
-    "url": "https://github.com/epoko77-ai/design-diversity",
-    "license": "MIT",
-    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
-  }
+  "navigation": "click"
 }

@@ -21,7 +21,7 @@
   /* 차트 페이지에만 필요한 것. 나머지는 메인과 같은 site.css를 쓴다. */
 
   /* 추천 차트 5종: 메인의 추천 템플릿 칸과 같은 틀에 실제 차트를 작게 그린다 */
-  .featured-item-frame.chart-mini { background: #fff; padding: 6px; }
+  .featured-item-frame.chart-mini { background: #FFFAEF; padding: 6px; }
   .featured-item-frame.chart-mini > div { width: 100%; height: 100%; }
 
   /* 차트 카탈로그 카드 */
@@ -39,7 +39,7 @@
   .chart-card .pill-intermediate { background: var(--yellow); color: var(--ink); }
   .chart-card .pill-advanced { background: var(--red); color: #fff; }
   /* 모든 차트의 세로 길이를 같게: 상자 높이를 고정하고, 결론 문장은 상자 아래쪽에 붙인다 */
-  .chart-card .chart-box { background: #fff; border-bottom: 2px solid var(--ink); height: 480px; padding: 8px; box-sizing: border-box; overflow: hidden; }
+  .chart-card .chart-box { background: #FFFAEF; border-bottom: 2px solid var(--ink); height: 480px; padding: 8px; box-sizing: border-box; overflow: hidden; }
   .chart-card .chart-box > div { height: 100%; }
   /* 칩이 여러 줄이 되어도 이름표 아래는 비워 둔다 */
   #groupFilter, #levelFilter { flex-wrap: nowrap; align-items: flex-start; }
@@ -214,7 +214,7 @@
   </div>
 </footer>
 
-<script src="../vendor/ztd-charts-html.js"></script>
+<script src="../vendor/slide-charts.js"></script>
 <script src="./charts.js"></script>
 <script>
 (function () {
@@ -245,7 +245,7 @@
     var spec = JSON.parse(JSON.stringify(c.spec)); delete spec.card;
     spec.options = Object.assign({}, spec.options, { animate: false });
     var box = el.querySelector('.chart-mini > div');
-    requestAnimationFrame(function () { try { window.ZtdCharts.render(box, spec, Object.assign({ height: box.clientHeight || 160 }, OPTS)); } catch (e) { console.error(c.id, e); } });
+    requestAnimationFrame(function () { try { window.SlideCharts.render(box, spec, Object.assign({ height: box.clientHeight || 160 }, OPTS)); } catch (e) { console.error(c.id, e); } });
     function go() { state.group = 'all'; state.level = 'all'; state.q = ''; document.getElementById('searchInput').value = ''; syncChips(); draw(); var t = document.getElementById(c.id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     el.addEventListener('click', go);
     el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
@@ -279,7 +279,7 @@
       '',
       '- 차트: ' + c.name + ' (ztd-charts type: ' + c.type + ')',
       '- 잘 맞는 경우: ' + c.useWhen,
-      '- 그리는 법: HTML 파일 하나로 만든다. <script src="https://slide.airoasting.com/vendor/ztd-charts-html.js"><\/script>를 넣고, <div data-ztd-chart>{차트 코드}</div> 안에 아래 차트 코드 형식 그대로 데이터만 바꿔 넣는다.',
+      '- 그리는 법: HTML 파일 하나로 만든다. <script src="https://slide.airoasting.com/vendor/slide-charts.js"><\/script>를 넣고, <div data-slide-chart>{차트 코드}</div> 안에 아래 차트 코드 형식 그대로 데이터만 바꿔 넣는다.',
       '- 규칙: card.title은 명사구, card.takeaway는 데이터에서 다시 계산되는 결론 한 문장(~함·~임)으로 쓴다. 결론을 담은 항목 하나만 options.highlight로 강조한다. 숫자 단위를 적는다.',
       '- 슬라이드에 넣을 때: 슬라이드 라이브러리 템플릿의 차트 자리에 같은 div를 넣고 템플릿 색을 따른다.',
       '',
@@ -319,7 +319,7 @@
     watchTake(box);
     var c = LIB[+box.dataset.i];
     var h = OPTS.height;
-    function draw() { try { window.ZtdCharts.render(box, c.spec, Object.assign({}, OPTS, { height: h })); } catch (e) { console.error(c.id, e); } }
+    function draw() { try { window.SlideCharts.render(box, c.spec, Object.assign({}, OPTS, { height: h })); } catch (e) { console.error(c.id, e); } }
     function slack() {
       var card = box.querySelector('.ztd-card'); if (!card) return 0; fitTake(box);
       var avail = box.clientHeight - 16;
@@ -332,7 +332,7 @@
       var rows = (c.spec.data || []).reduce(function (a, d) { a[d[c.spec.encoding && c.spec.encoding.label || 'label']] = 1; return a; }, {});
       var nRows = Math.max(1, Object.keys(rows).length), rh = 56;
       var base = c.spec;
-      var drawRh = function () { var sp = Object.assign({}, base, { options: Object.assign({}, base.options, { rowHeight: rh }) }); try { box.innerHTML = ''; window.ZtdCharts.render(box, sp, Object.assign({}, OPTS, { height: undefined })); } catch (e) { console.error(c.id, e); } };
+      var drawRh = function () { var sp = Object.assign({}, base, { options: Object.assign({}, base.options, { rowHeight: rh }) }); try { box.innerHTML = ''; window.SlideCharts.render(box, sp, Object.assign({}, OPTS, { height: undefined })); } catch (e) { console.error(c.id, e); } };
       drawRh();
       (function shrink(n) { requestAnimationFrame(function () { var sl = slack(); if (sl < 0 && rh > 32 && n < 6) { rh = Math.max(32, rh - Math.ceil(-sl / nRows) - 1); drawRh(); shrink(n + 1); } else box.classList.add('is-centered'); }); })(0);
       return;
@@ -425,7 +425,7 @@
     function drawAt(i) {
       if (drawnSet[i]) return; drawnSet[i] = 1; watchTake(cards[i].firstElementChild);
       var spec = JSON.parse(JSON.stringify(LIB[i].spec)); spec.options = Object.assign({}, spec.options, { animate: false });
-      try { window.ZtdCharts.render(cards[i].firstElementChild, spec, { theme: 'light', locale: 'ko-KR', height: 280 }); } catch (e) { console.error(LIB[i].id, e); }
+      try { window.SlideCharts.render(cards[i].firstElementChild, spec, { theme: 'light', locale: 'ko-KR', height: 280 }); } catch (e) { console.error(LIB[i].id, e); }
     }
     var prog = document.getElementById('heroProgress');
     function restartProg() { prog.classList.remove('is-running'); void prog.offsetHeight; prog.classList.add('is-running'); }

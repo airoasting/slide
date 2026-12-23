@@ -51,12 +51,5 @@
   "best_for": "전사 추진계획, 연간 사업계획, 대표이사 업무보고, 경영회의 안건처럼 배경, 진단, 목표, 과제, 책임, 예산, 일정, 결정 요청을 한 흐름으로 결재받는 보고서에 적합함.",
   "avoid_for": "브랜드 런칭, 크리에이티브 피치, 감성적인 비전 발표처럼 개조식 문서 톤이 딱딱하게 느껴지는 자리에는 맞지 않음.",
   "slide_count": 10,
-  "navigation": "click",
-  "inspiration": {
-    "source": "design-diversity",
-    "pack": "ppt-korea-policy-navy",
-    "url": "https://github.com/epoko77-ai/design-diversity",
-    "license": "MIT",
-    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
-  }
+  "navigation": "click"
 }

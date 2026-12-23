@@ -47,12 +47,5 @@
   "best_for": "CEO 타운홀, 전사 발표, 연말 성과 공유처럼 한 장에 한 메시지를 크게 말하고 숫자 몇 개로 방향을 선언하는 자리에 적합함.",
   "avoid_for": "숫자와 표가 빽빽한 이사회 보고서나 컨설팅식 분석 문서에는 정보 밀도가 낮아 맞지 않음.",
   "slide_count": 10,
-  "navigation": "click",
-  "inspiration": {
-    "source": "design-diversity",
-    "pack": "ppt-keynote-minimal-fullbleed",
-    "url": "https://github.com/epoko77-ai/design-diversity",
-    "license": "MIT",
-    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
-  }
+  "navigation": "click"
 }

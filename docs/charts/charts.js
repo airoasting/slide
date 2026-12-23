@@ -1,6 +1,6 @@
 /* 차트 갤러리 데이터. 50개 차트의 ztd-charts JSON spec과 쓰임 설명을 담는다.
    데이터는 모두 가상이며 실제 회사나 인물과 관계없다.
-   그리는 법: ZtdCharts.render(element, entry.spec). 번들은 ../vendor/ztd-charts-html.js 이다. */
+   그리는 법: SlideCharts.render(element, entry.spec). 번들은 ../vendor/slide-charts.js 이다. */
 window.CHART_LIBRARY = [
   {
     "id": "histogram",

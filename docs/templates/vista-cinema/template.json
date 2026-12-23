@@ -51,12 +51,5 @@
   "best_for": "창업자나 CEO가 경영진과 파트너 앞에서 지나온 길, 다가올 변화, 큰 베팅, 마일스톤, 요청을 한 편의 이야기로 발표하는 10년 비전 키노트에 적합함.",
   "avoid_for": "표와 숫자가 빽빽한 월간 실적 보고나 밝은 회의실에서 인쇄물로 돌려 읽는 검토 자료에는 무대 연출이 과함.",
   "slide_count": 10,
-  "navigation": "click",
-  "inspiration": {
-    "source": "design-diversity",
-    "pack": "ppt-cinematic-keynote-deck",
-    "url": "https://github.com/epoko77-ai/design-diversity",
-    "license": "MIT",
-    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
-  }
+  "navigation": "click"
 }

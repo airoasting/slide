@@ -62,7 +62,7 @@
 
 - 슬라이드 시스템: `<div class="slide" id="slide-N">` 형식, `position: fixed; top:0; left:0; width:100cqw; height:100cqh; display:none; opacity:0;`. `.active` 한 장만 표시 (`display: flex; opacity: 1;`).
 - 슬라이드 패딩: `padding: 24px 32px 44px 32px`.
-- 슬라이드 안에는 항상 `.win-window`(메인 윈도우 창) 하나가 들어간다. `max-width: 1200px; max-height: calc(100cqh - 68px);`. 표지·마무리는 `max-width: 720px` 또는 `680px`로 작게.
+- 슬라이드 안에는 항상 `.win-window`(메인 윈도우 창) 하나가 들어간다. `max-width: max(1200px, 75cqw); max-height: calc(100cqh - 68px);`. 표지·마무리는 `max-width: 720px` 또는 `680px`로 작게.
 - 윈도우 안 그리드 패턴: `.grid-2` (1fr 1fr), `.grid-3` (1fr 1fr 1fr), `.grid-4` (1fr × 4). `.flex`, `.flex-col`, `.flex-1` 유틸리티 클래스 풍부.
 - 모든 패널은 outset/inset 보더 패턴: 4 종류. (a) `.win-window` (외부 outset), (b) `.panel-raised` (내부 outset, btn-face), (c) `.panel-sunken` (내부 inset, white), (d) `.group-box` (라벨이 있는 outset 박스). 각 패턴이 윈도우즈 95 인터페이스의 깊이감을 만든다.
 
@@ -86,7 +86,7 @@
 </div>
 ```
 
-- 콘텐츠 장의 창(`.win-window`)은 모두 기본 크기(최대 1200px, 높이 `calc(100cqh - 68px)`)다. 창 폭이나 `max-width`를 장마다 바꾸지 않는다. 창 자리가 같아야 헤더와 콘텐츠 영역이 같은 자리에 온다.
+- 콘텐츠 장의 창(`.win-window`)은 모두 기본 크기(최대 `max(1200px, 75cqw)`, 1600 기준 1200px, 높이 `calc(100cqh - 68px)`)다. 창 폭이나 `max-width`를 장마다 바꾸지 않는다. 창 자리가 같아야 헤더와 콘텐츠 영역이 같은 자리에 온다.
 - `.hd-slide .win-body`는 `grid-template-rows: var(--hd-h) minmax(0, 1fr)`이고 좌우 여백 24px다. 변수는 `:root`에 있다.
 - 1600×900 기준 값. 창 안 헤더 블록 높이 168px(`--hd-h: 10.5cqw`). 헤드라인은 슬라이드 위에서 58px, 왼쪽에서 226px에 붙고, Pretendard 700 45px(2.8cqw), navy, 줄 간격 1.2, 한 줄이다. 서브타이틀은 헤더 블록 아래쪽, 콘텐츠 시작선(222px)에서 45px 위(아래 끝 177px, top 145px)에 붙고, Pretendard 700 24px(1.5cqw), 본문 잉크색(`--text-dark`, #222222), 자간 -0.015em이다. 헤더 블록 아래는 `hr.retro`와 같은 오목한 선이다. 헤더 블록 안쪽 여백은 위 0.25cqw, 아래 2.75cqw다. 한 줄 헤드라인의 아래 끝(112px)과 서브타이틀 위 끝(145px) 사이는 33px다.
 - 콘텐츠 영역(`.win-content`)은 슬라이드 위 222px에서 시작해 818px에서 끝난다(높이 596px). 안쪽 여백은 위 18px, 아래 16px다.

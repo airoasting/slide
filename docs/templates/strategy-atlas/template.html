@@ -39,12 +39,12 @@
   .sl-frame { background: var(--sheet); font-size: clamp(9px, 1.05cqw, 22px); }
 
   /* ===== 지도 레이어. SVG 하나가 프레임 전체를 덮고, 월드 좌표 1600 x 900 = 화면 1600 x 900 단위 =====
-     지도는 스크립트의 MAP 데이터로 그린다. 화면용 .atlas.live 하나가 카메라를 움직이고,
-     장마다 .atlas.snap(인쇄용 정지 지도)이 로드 시점에 미리 만들어져 있다. */
-  .atlas { position: absolute; inset: 0; overflow: hidden; background: var(--sheet); }
-  .atlas svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .atlas.live { z-index: 0; }
-  .atlas.snap { display: none; z-index: -1; }
+     지도는 스크립트의 MAP 데이터로 그린다. 화면용 .citymap.live 하나가 카메라를 움직이고,
+     장마다 .citymap.snap(인쇄용 정지 지도)이 로드 시점에 미리 만들어져 있다. */
+  .citymap { position: absolute; inset: 0; overflow: hidden; background: var(--sheet); }
+  .citymap svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .citymap.live { z-index: 0; }
+  .citymap.snap { display: none; z-index: -1; }
   .live .world, .live .cs, .live .dt, .live .zone, .live .lbl, .live .lyr { transition: transform var(--cam) var(--ease), opacity .5s ease; }
   .live .lbl, .live .cs-hide { transition: transform var(--cam) var(--ease), opacity .35s ease; }
   .snap * { transition: none !important; }
@@ -79,7 +79,7 @@
   .zone.t-grow .side { fill: var(--grow); stroke: var(--grow-ink); }
   .zone.t-new  .side { fill: #F4D3C8; stroke: var(--accent); }
   .zone.t-exit .side { fill: var(--exit); stroke: var(--exit-ink); }
-  .atlas[data-layers~="fut"] .zone.t-new .side { fill: var(--grow); stroke: var(--grow-ink); }
+  .citymap[data-layers~="fut"] .zone.t-new .side { fill: var(--grow); stroke: var(--grow-ink); }
   .zone .shape { stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: stroke .4s, stroke-width .4s, fill .5s; }
   .zone.t-core .shape { stroke: var(--core-ink); }
   .zone.t-grow .shape { fill: var(--grow); stroke: var(--grow-ink); }
@@ -88,8 +88,8 @@
   .zone.t-core .shape { fill: var(--core); }
   .has-f .zone:not(.f) { opacity: .45; }
   .zone.f .shape { stroke: var(--accent); stroke-width: 2.6; }
-  .atlas[data-layers~="fut"] .zone.t-exit { opacity: .3; }
-  .atlas[data-layers~="fut"] .zone.t-new .shape { fill: var(--grow); stroke: var(--grow-ink); stroke-dasharray: none; }
+  .citymap[data-layers~="fut"] .zone.t-exit { opacity: .3; }
+  .citymap[data-layers~="fut"] .zone.t-new .shape { fill: var(--grow); stroke: var(--grow-ink); stroke-dasharray: none; }
 
   /* 세부 구획 꼬리표(의미론적 줌): 포커스 구역이고 배율 1.2 이상일 때만 켜짐. 글자는 월드 단위라 확대와 함께 커짐 */
   .dt { opacity: 0; }
@@ -114,7 +114,7 @@
   .hub text { font: 600 16px var(--font); fill: var(--ink-2); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
 
   .lyr { opacity: 0; }
-  .atlas[data-layers~="tour"] .lyr-tour, .atlas[data-layers~="road"] .lyr-road { opacity: 1; }
+  .citymap[data-layers~="tour"] .lyr-tour, .citymap[data-layers~="road"] .lyr-road { opacity: 1; }
   .live .lyr { transition: opacity .6s ease .3s; }
   .tour-line { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 2 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
   .pin circle { fill: var(--accent); stroke: var(--card); stroke-width: 2.5; }
@@ -319,8 +319,8 @@
   /* 인쇄: 장마다 미리 만든 정지 지도(.snap)를 보이고 움직이는 지도는 숨김. 복제나 beforeprint 없음 */
   @media print {
     html, body { background: var(--sheet); overflow: visible; }
-    .atlas.live { display: none !important; }
-    .atlas.snap { display: block !important; }
+    .citymap.live { display: none !important; }
+    .citymap.snap { display: block !important; }
     .slide { position: relative !important; opacity: 1 !important; visibility: visible !important; transform: none !important; width: 100%; height: 100cqh; break-after: page; overflow: hidden; container-type: size; }
     .slide .card { animation: none !important; }
   }
@@ -329,7 +329,7 @@
 </style>
 <style id="sl-scroll-adapter">
   /* 스크롤 모드: 장마다 미리 그린 정지 지도(.snap)를 보인다. 움직이는 지도(.live)는 공통 규칙이 숨긴다. */
-  @media screen { html.sl-scroll .atlas.snap { display: block !important; } }
+  @media screen { html.sl-scroll .citymap.snap { display: block !important; } }
 </style>
 <style id="sl-169">
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
@@ -360,7 +360,7 @@
 <div class="sl-frame" id="deck">
 
   <!-- ===== 화면용 지도 레이어. 내용은 스크립트의 MAP 데이터가 그림 ===== -->
-  <div class="atlas live" aria-hidden="true"></div>
+  <div class="citymap live" aria-hidden="true"></div>
 
   <!-- ===== 슬라이드 =====
        data-free  = "x0,y0,x1,y1": 카드가 덮지 않는 화면 영역(프레임 비율 0~1). 카메라는 이 영역 안에 구역을 맞춤
@@ -1233,12 +1233,12 @@
   var deck = document.getElementById('deck');
   var slides = Array.prototype.slice.call(deck.querySelectorAll('.slide'));
   var cams = slides.map(camFor);
-  var live = buildMap(deck.querySelector('.atlas.live'));
+  var live = buildMap(deck.querySelector('.citymap.live'));
   /* 인쇄용 정지 지도: 장마다 로드 시점에 한 번 그림. 화면용과 같은 MAP, 같은 buildMap, 같은 cams, 같은 paint를 쓰므로
      화면과 인쇄가 따로 놀 수 없음. 지도를 손으로 그린 SVG로 바꾸지 않음 */
   slides.forEach(function (sl, i) {
     var host = document.createElement('div');
-    host.className = 'atlas snap';
+    host.className = 'citymap snap';
     host.setAttribute('aria-hidden', 'true');
     sl.insertBefore(host, sl.firstChild);
     paint(buildMap(host), sl, cams[i], false);

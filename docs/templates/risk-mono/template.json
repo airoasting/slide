@@ -48,12 +48,5 @@
   "best_for": "리스크 한도 소진율, 상위 리스크 지도, 스트레스 테스트, 손실 사건, 통제 점검, 개선 계획과 의결 요청처럼 경고 수준을 분명히 보여야 하는 위원회 보고에 적합함.",
   "avoid_for": "브랜드 캠페인, 신제품 소개, 감성적인 비전 발표처럼 색과 이미지로 분위기를 만들어야 하는 자리에는 너무 건조함.",
   "slide_count": 10,
-  "navigation": "click",
-  "inspiration": {
-    "source": "design-diversity",
-    "pack": "ppt-monochrome-risk",
-    "url": "https://github.com/epoko77-ai/design-diversity",
-    "license": "MIT",
-    "note": "디자인 문법만 참고했고 이름, 내용, 코드는 새로 만들었음"
-  }
+  "navigation": "click"
 }

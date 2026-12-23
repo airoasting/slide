@@ -1,0 +1,54 @@
+{
+  "slug": "metro-platform",
+  "name": "시스템 구축 제안서",
+  "aliases": [
+    "노선도 제안서",
+    "아키텍처 제안",
+    "B2B 제안서",
+    "플랫폼 소개"
+  ],
+  "tagline": "따뜻한 흰 종이 위에 시스템은 역, 연동은 노선으로 그린 지하철 노선도로 구조와 전환 효과를 설명하는 B2B 제안서입니다.",
+  "mood": [
+    "명료한",
+    "체계적",
+    "차분한",
+    "구조적",
+    "신뢰감 있는"
+  ],
+  "occasion": [
+    "B2B 플랫폼 제안",
+    "시스템 아키텍처 설명",
+    "IT 전환 계획 보고",
+    "CIO·COO 대상 발표",
+    "SaaS 고객 제안"
+  ],
+  "tone": [
+    "분석적",
+    "담백한",
+    "임원급",
+    "기술 중심"
+  ],
+  "formality": "high",
+  "density": "medium",
+  "palette": {
+    "bg": "#FAF8F3",
+    "accent": "#8A1C5B",
+    "ink": "#10302C",
+    "muted": "#53665F",
+    "olive": "#76804A",
+    "mustard": "#A77C1F",
+    "slate": "#5B788A",
+    "hair": "#C9CCBE",
+    "zone": "#F3E1EA",
+    "description": "따뜻한 흰 종이 바탕, 짙은 청록 검정 잉크, 결론에만 쓰는 자두색 노선 하나, 올리브(실선)와 겨자(점선)와 회청(이중선) 보조 노선"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "light",
+  "best_for": "SaaS, 클라우드, 물류 플랫폼의 아키텍처 제안, 레거시 통합과 전환 계획, IT 투자 효과 보고처럼 여러 시스템의 연결을 한눈에 보여야 하는 B2B 발표에 적합함.",
+  "avoid_for": "감성 브랜딩, 소비자 캠페인, 사람과 현장 사진이 중심인 발표에는 도식이 앞서 딱딱하게 보일 수 있음.",
+  "slide_count": 10,
+  "navigation": "click"
+}

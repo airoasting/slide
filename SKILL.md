@@ -61,12 +61,12 @@ compatibility: 추출 모드에 한해 PDF(네이티브 읽기 + 페이지 렌�
 
 ## 차트 모드
 
-차트 50종의 목록은 `docs/charts/index.json`(id, type, 이름, 갈래, 난이도, 쓰임, 쓸 때와 피할 때, 쓰는 장면)에 있고, 각 차트의 실제 spec 예시는 `docs/charts/charts.js`에 있다. 차트는 MIT 라이선스의 ztd-charts를 HTML에서 쓰게 해 주는 번들 `docs/vendor/ztd-charts-html.js`로 그린다. 상세 규칙은 `references/chart-rules.md`에 있고, 이 모드에 들어가면 먼저 읽는다.
+차트 50종의 목록은 `docs/charts/index.json`(id, type, 이름, 갈래, 난이도, 쓰임, 쓸 때와 피할 때, 쓰는 장면)에 있고, 각 차트의 실제 spec 예시는 `docs/charts/charts.js`에 있다. 차트는 MIT 라이선스의 ztd-charts를 HTML에서 쓰게 해 주는 번들 `docs/vendor/slide-charts.js`로 그린다. 상세 규칙은 `references/chart-rules.md`에 있고, 이 모드에 들어가면 먼저 읽는다.
 
 1. **결론 한 문장을 먼저 정한다.** 청중이 이 차트에서 볼 한 가지를 `~함`·`~임` 한 문장으로 쓴다. 정하지 못하면 사용자에게 묻는다.
 2. **`docs/charts/index.json`에서 후보 2~3종을 고른다.** 결론의 비교 종류(추이, 항목 비교, 구성비, 분해, 분포, 관계, 흐름, 지도, 목표 대비)와 데이터 모양(행 수, 시계열 여부, 계층 여부)을 `useWhen`·`avoidWhen`과 대조한다. 덱 안이라면 이웃 슬라이드와 다른 형태를 고른다.
 3. **spec을 쓴다.** 고른 차트의 예시 spec(`charts.js`에서 같은 id)을 복제하고 데이터와 `card`만 바꾼다. `card.title`은 명사구, `card.takeaway`는 1단계의 결론 문장이다. 결론을 담은 항목 하나만 `options.highlight`로 강조하고, 단위를 적는다. takeaway의 숫자는 데이터에서 다시 계산해 맞춘다.
-4. **그린다.** 단독 차트는 HTML 파일 하나에 번들 스크립트와 `<div data-ztd-chart>{spec}</div>`를 넣는다. 덱 안이라면 템플릿의 차트 자리에 같은 div를 넣고, 템플릿 색과 맞지 않으면 그 슬라이드만 템플릿의 SVG 문법으로 직접 그린다(`AGENTS.md` §5.1). 번들 경로는 저장소 안이면 `docs/vendor/ztd-charts-html.js`, 밖이면 `https://slide.airoasting.com/vendor/ztd-charts-html.js`다.
+4. **그린다.** 단독 차트는 HTML 파일 하나에 번들 스크립트와 `<div data-slide-chart>{spec}</div>`를 넣는다. 덱 안이라면 템플릿의 차트 자리에 같은 div를 넣고, 템플릿 색과 맞지 않으면 그 슬라이드만 템플릿의 SVG 문법으로 직접 그린다(`AGENTS.md` §5.1). 번들 경로는 저장소 안이면 `docs/vendor/slide-charts.js`, 밖이면 `https://slide.airoasting.com/vendor/slide-charts.js`다.
 5. **브라우저로 열어 확인하고 경로를 보고한다.** 콘솔 오류, 빈 차트, 잘린 라벨을 본다. 고른 차트와 고르지 않은 후보의 이유를 한 줄씩 적는다.
 
 ---

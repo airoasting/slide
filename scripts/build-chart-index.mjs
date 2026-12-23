@@ -34,8 +34,8 @@ const charts = lib.map((c, i) => {
 });
 
 writeFileSync(OUT, JSON.stringify({
-  library: 'ztd-charts (MIT) via ztd-charts-html (MIT)',
-  bundle: 'docs/vendor/ztd-charts-html.js',
+  library: 'ztd-charts (MIT)',
+  bundle: 'docs/vendor/slide-charts.js',
   examples: 'docs/charts/charts.js',
   count: charts.length,
   charts

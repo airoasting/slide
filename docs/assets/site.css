@@ -2283,7 +2283,7 @@
 .hero-mode-btn:hover { color: var(--paper); }
 .hero-mode-btn.is-on { background: rgba(241, 230, 203, 0.22); color: #fff; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset; }
 .hero-mode-btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
-.hero-card-chart { background: #fff; }
+.hero-card-chart { background: #FFFAEF; }
 /* 차트는 800x450 크기로 그린 뒤 카드 너비에 맞춰 줄인다 */
 .hero-card-chart .hero-chart-box { position: absolute; left: 0; top: 0; width: 800px; height: 450px; padding: 14px; box-sizing: border-box; overflow: hidden; transform-origin: 0 0; }
 /* 차트 라이브러리가 그리는 카드 테두리와 그림자를 없앤다 (사이트의 카드 틀이 이미 테두리 역할을 한다) */
