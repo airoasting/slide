@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -92,7 +92,7 @@
 |---|---|---|---|---|
 | 표지 제목 | `.deck-title` | 6.4cqw | 600 | 명사구, 가운데 정렬 |
 | 표지 부제 | `.deck-sub` | 1.6cqw | 400 | `~함`/`~임` 한 문장, 숫자 한 개는 `<b>`로 민트 |
-| 키커 | `.kicker` | 1cqw | 500 | `01 한 해 돌아보기` 형식, 자간 0.06em |
+| 키커 | `.kicker` | 1cqw | 500 | `01 2026년 실적` 형식, 자간 0.06em |
 | 헤드라인 | `.title` | 3.1cqw | 700 | 자간 -0.03em, 한 줄(약 27자 이내). 선언(05)과 마무리(10)도 같은 크기, 같은 자리 |
 | 서브타이틀 | `.sub` | 1.5cqw | 700 | 자간 -0.015em, 무대 글자색 `--fg`(밝은 장은 `--ink`, 어두운 장은 흰색 계열), 명사형 한 줄 |
 | 빅 넘버 | `.bign` | 19cqw | 200 | 단위 `small` 3.6cqw 500 |
@@ -152,10 +152,10 @@
 | 04 | 단일 라인 | 흰 | `#chart-share`, `.side` | 선 하나(목표 점선은 선택) | 몇 년에 걸친 실적 추세 하나 |
 | 05 | 선언 | 검정 | `.shift`, `.spot`, `#ladder`, `.step.goal` | 한 문장 + 목표 계단 2~4단(DATA.ladder) | 전략 전환 선포 |
 | 06 | 비중 막대 | 흰 | `#alloc`, `.seg.win`, `.item` | 100% 막대 하나 + 3열 범례 | 예산, 인력, 시간의 배분 |
-| 07 | 개념도 | 검정 | `#flow` | 같은 집단의 전후 예시 경로 비교, 이관 선분에 번호 배지(DATA.flow) | 일하는 방식의 전후 |
+| 07 | 개념도 | 검정 | `#flow` | 같은 집단의 전후 예시 경로 비교, 이관 선분에 번호 배지(DATA.flow) | 업무 방식의 전후 |
 | 08 | 인용 | 흰 | `.quote blockquote`, `#rank` | 큰 인용(왼쪽 38cqw) + 요청 순위 막대 2~4행(오른쪽 40cqw) | 직원, 고객의 목소리 |
 | 09 | 타임라인 | 흰 | `#timeline`, `.pt`, `.pt.end` | 헤어라인 위 점 4개 | 다음 해 일정과 판정 시점 |
-| 10 | 마무리 | 검정 | `.closing`, `.spot`, `.steps li` | 부탁 한 문장 + 다음 단계 4행(질의응답 행 포함) | 결론과 다음 행동 |
+| 10 | 마무리 | 검정 | `.closing`, `.spot`, `.steps li` | 요청 한 문장 + 다음 단계 4행(질의응답 행 포함) | 결론과 다음 행동 |
 
 선택 레이아웃(샘플 덱에는 없음)
 
@@ -163,7 +163,7 @@
 |---|---|---|---|---|
 | A | 고마운 팀 | 흰 | 헤더 + 헤어라인 행 3~5개(팀 이름 2cqw 600, 한 일 한 줄 1.5cqw, 그 일로 바뀐 숫자 하나는 오른쪽 끝). 액센트는 숫자가 가장 큰 행 하나 | 타운홀의 인정 순서. 성과 숫자를 낸 팀을 이름으로 부를 때 |
 
-- 고마운 팀 장은 실명 개인을 쓰지 않고 팀 이름으로 부른다. 헤드라인은 "올해 문의 처리 시간을 줄인 세 팀에 감사함"처럼 쓰고, 서브타이틀은 "팀별 2026년 개선 성과(시간, %)" 같은 명사형으로 단다. 숫자 근거는 행 오른쪽 끝에 둔다. 07이나 08 바로 뒤에 두면 근거와 사람이 이어진다. 비중 막대(06)와 형식이 다르므로 이웃해도 된다.
+- 고마운 팀 장은 실명 개인을 쓰지 않고 팀 이름으로 부른다. 헤드라인은 "3개 팀이 문의 처리 시간을 단축함"처럼 성과로 쓰고, 감사 인사를 넣을 때는 "수고해 주신 세 팀에 감사드립니다"처럼 높임말 한 문장으로 쓴다. 그리고, 서브타이틀은 "팀별 2026년 개선 성과(시간, %)" 같은 명사형으로 단다. 숫자 근거는 행 오른쪽 끝에 둔다. 07이나 08 바로 뒤에 두면 근거와 사람이 이어진다. 비중 막대(06)와 형식이 다르므로 이웃해도 된다.
 
 ### 3.1 선택 가이드
 
@@ -233,8 +233,8 @@
 
 ### 4.7 한국어 표기
 
-- 슬라이드 문구는 개조식 `~함`/`~임`이다. `~습니다/~입니다/~합니다`를 슬라이드에 쓰지 않는다. 라벨, 카드 제목, 축 이름은 명사구다.
-- 인용(`blockquote`)은 말한 그대로 두되, 실명을 쓰지 않고 부서와 조사 시점으로 밝힌다.
+- 슬라이드 문구는 개조식 `~함`/`~임`이다. `~습니다/~입니다/~합니다`를 슬라이드에 쓰지 않는다. 인용, 편지, 사과, 감사 인사는 예외로 높임말 `~습니다`를 쓴다("감사함"이 아니라 "감사합니다"). 라벨, 카드 제목, 축 이름은 명사구다.
+- 인용(`blockquote`)은 말한 사람의 높임말(`~습니다`)로 뜻을 바꾸지 않고 정리하되, 실명을 쓰지 않고 부서와 조사 시점으로 밝힌다.
 - em dash(U+2014)와 en dash(U+2013)를 쓰지 않는다. 쉼표, 쌍점, 괄호를 쓴다.
 - 짧은 영문 라벨("REVENUE 2026")은 쓸 수 있다.
 
@@ -291,7 +291,7 @@
 - 개념도 예시 경로의 이관 수를 평균과 동떨어지게 그리기. 노드 수 − 3이 평균의 반올림값이어야 한다.
 - 글자가 넘친다고 `.title` 크기를 줄이기. 문장을 줄인다.
 - 타임라인 점을 촘촘하게 넣어 라벨이 겹치게 두기.
-- 마무리를 "감사합니다"나 "Q&A"로 닫기. 부탁 한 문장과 다음 단계로 닫는다.
+- 마무리를 "감사합니다"나 "Q&A"로 닫기. 요청 한 문장과 다음 단계로 닫는다.
 - PPTX에서 검정 무대를 회색으로 두기. 배경은 `#000000`이다.
 
 ## 9. 출력 계약
@@ -316,9 +316,9 @@
 8. 주석과 출처는 12px(0.75cqw)이고, 그 밖의 보이는 글자가 모두 0.95cqw 이상이고 보조 글자 대비가 4.5:1 이상인가.
 9. 넘침, 잘림, 겹침이 없는가.
 10. `.spot`이 검정 무대에만, 3장 이하로 있는가.
-11. em dash와 en dash가 0개인가. 슬라이드에 `~습니다/~입니다`가 없는가.
+11. em dash와 en dash가 0개인가. 인용, 편지, 사과, 감사 인사를 뺀 슬라이드 문구에 `~습니다/~입니다`가 없는가.
 12. 표지 제목이 명사구이고 부제가 숫자를 담은 `~함`/`~임` 문장인가. 표지에 사용자의 회사 이름이나 로고를 넣었는가(없으면 그 자리를 지웠는가).
-13. 마무리가 부탁 한 문장과 다음 단계(날짜, 할 일, 담당)로 닫혔는가.
+13. 마무리가 요청 한 문장과 다음 단계(날짜, 할 일, 담당)로 닫혔는가.
 14. 새 색, 새 폰트, `vw`/`vh` 단위가 들어가지 않았는가. 모든 글자가 Pretendard인가.
 14-1. 슬라이드 안에 쪽 번호, 진행 점, 진행 막대, 위치 표시가 없는가. 쪽수는 조작 바에만 보인다. 아젠다 항목이 박스이고 쪽 번호가 없는가.
 
@@ -342,7 +342,7 @@ PPTX 모드에서는 다음도 본다.
 - 배경: 검정 무대 `#000000`, 흰 무대 `#FFFFFF`(슬라이드 배경 채우기).
 - 글자: 흰 무대 `#141416`/보조 `#62626A`, 검정 무대 `#F5F5F7`/보조 `#A1A1A8`.
 - 액센트: 흰 무대 `#008462`, 검정 무대 `#3EE3B4`.
-- 크기 환산: 1cqw = 13.333in ÷ 100 ≈ 9.6pt. 헤드라인 3.1cqw ≈ 30pt, 서브 1.5cqw ≈ 14pt, 빅 넘버 19cqw ≈ 180pt(Pretendard ExtraLight, 굵기 200), 출처 0.75cqw(12px) ≈ 9pt.
+- 크기 환산: 1cqw = 13.333in ÷ 100 ≈ 9.6pt. 표지 제목 6.4cqw ≈ 61pt, 표지 부제 1.6cqw ≈ 15pt, 헤드라인 3.1cqw ≈ 30pt, 서브 1.5cqw ≈ 14pt, 본문과 라벨 1.25~1.55cqw ≈ 12~15pt, 빅 넘버 19cqw ≈ 180pt(Pretendard ExtraLight, 굵기 200), 출처 0.75cqw(12px) ≈ 7pt.
 
 ### 10.3 데코레이션 매핑
 
@@ -676,7 +676,7 @@ PPTX 모드에서는 다음도 본다.
     <div class="spot" aria-hidden="true"><span class="lamp"></span><span class="beam"></span><span class="floor"></span></div>
     <div class="center">
       <h1 class="deck-title">결온 2026 타운홀</h1>
-      <p class="deck-sub">1년 만에 <b>74%</b> 늘어난 구독 매출을 2027년 전략의 축으로 정함</p>
+      <p class="deck-sub">1년 만에 <b>74%</b> 증가한 구독 매출을 2027년 전략의 중심으로 정함</p>
       <p class="meta">2026.12.18 · 본사 대강당 · 대표이사 한도윤</p>
     </div>
   </section>
@@ -687,17 +687,17 @@ PPTX 모드에서는 다음도 본다.
       <span class="cue"></span>
       <p class="kicker">AGENDA</p>
       <h2 class="title" data-hd="title">아젠다</h2>
-      <p class="sub" data-hd="sub">2027년 전략의 6개 절과 절별 핵심 숫자</p>
+      <p class="sub" data-hd="sub">2027년 전략 6개 항목과 항목별 핵심 수치</p>
     </header>
     <div class="bd" data-hd="body">
       <ol class="agenda">
         <!-- 번호(.no)와 각 장 키커 번호는 JS가 채움. 쪽 번호는 넣지 않음. data-sec = 그 절에 속한 슬라이드의 data-sec -->
-        <li data-sec="rev"><span class="no"></span><span class="word">한 해 돌아보기</span><span class="desc">매출 증가분 670억 원 중 98%가 구독</span></li>
-        <li data-sec="shift" class="on"><span class="no"></span><span class="word">하나의 전환</span><span class="desc">2028년 구독 비중 50% 목표</span></li>
-        <li data-sec="alloc"><span class="no"></span><span class="word">세 가지 우선순위</span><span class="desc">투자 620억 원의 배분</span></li>
-        <li data-sec="work"><span class="no"></span><span class="word">일하는 방식</span><span class="desc">고객 문의 담당자 1인 방식</span></li>
+        <li data-sec="rev"><span class="no"></span><span class="word">2026년 실적</span><span class="desc">매출 증가분 670억 원 중 98%가 구독</span></li>
+        <li data-sec="shift" class="on"><span class="no"></span><span class="word">사업 구조 전환</span><span class="desc">2028년 구독 비중 50% 목표</span></li>
+        <li data-sec="alloc"><span class="no"></span><span class="word">투자 우선순위</span><span class="desc">투자 620억 원의 배분</span></li>
+        <li data-sec="work"><span class="no"></span><span class="word">업무 방식 개선</span><span class="desc">고객 문의 담당자 1인 방식</span></li>
         <li data-sec="plan"><span class="no"></span><span class="word">2027년 일정</span><span class="desc">8월 중간 점검과 12월 판정</span></li>
-        <li data-sec="ask"><span class="no"></span><span class="word">부탁 하나</span><span class="desc">1월 2일부터 전 부서 시행</span></li>
+        <li data-sec="ask"><span class="no"></span><span class="word">시행 요청</span><span class="desc">1월 4일부터 전 부서 시행</span></li>
       </ol>
     </div>
     <footer class="foot"><p class="src">출처: 결온 재무실 2026년 연결 매출 잠정치</p><p class="event">결온 타운홀 2026</p></footer>
@@ -707,7 +707,7 @@ PPTX 모드에서는 다음도 본다.
   <section class="slide dark" id="s-rev" data-title="매출" data-sec="rev">
     <header class="hd">
       <span class="cue"></span>
-      <p class="kicker" data-sec-kicker>한 해 돌아보기</p>
+      <p class="kicker" data-sec-kicker>2026년 실적</p>
       <h2 class="title" data-hd="title">2026년 매출은 4,820억 원으로 16.1% 증가함</h2>
       <p class="sub" data-hd="sub">2026년 연결 매출과 구독, 구독 외 매출 구분(억 원, 잠정치)</p>
     </header>
@@ -730,14 +730,14 @@ PPTX 모드에서는 다음도 본다.
   <section class="slide light" id="s-share" data-title="구독 비중" data-sec="rev">
     <header class="hd">
       <span class="cue"></span>
-      <p class="kicker" data-sec-kicker>한 해 돌아보기</p>
+      <p class="kicker" data-sec-kicker>2026년 실적</p>
       <h2 class="title" data-hd="title">구독 매출 비중은 3년 만에 9%에서 32%로 상승함</h2>
       <p class="sub" data-hd="sub">연결 매출 중 구독 매출 비중 추이(%, 2023~2026년)</p>
     </header>
     <div class="bd" data-hd="body">
       <div class="chart-line" id="chart-share"></div>
       <div class="side"><p class="k">구독 매출, 2026년</p><p class="v">1,542<small>억 원</small></p><p class="d">2023년 320억 원의 4.8배</p></div>
-      <div class="side"><p class="k">구독 외 매출, 2026년</p><p class="v">3,278<small>억 원</small></p><p class="d">2023년 3,240억 원과 비슷함</p></div>
+      <div class="side"><p class="k">구독 외 매출, 2026년</p><p class="v">3,278<small>억 원</small></p><p class="d">2023년 3,240억 원 대비 +1.2%</p></div>
     </div>
     <footer class="foot"><p class="src">출처: 결온 재무실, 연결 매출 중 정기 구독 계약 매출 비중(%), 2026년은 잠정치</p><p class="event">결온 타운홀 2026</p></footer>
   </section>
@@ -747,8 +747,8 @@ PPTX 모드에서는 다음도 본다.
     <div class="spot" aria-hidden="true"><span class="lamp"></span><span class="beam"></span><span class="floor"></span></div>
     <header class="hd">
       <span class="cue"></span>
-      <p class="kicker" data-sec-kicker>하나의 전환</p>
-      <h2 class="title" data-hd="title">2028년 구독을 매출의 절반으로 키움</h2>
+      <p class="kicker" data-sec-kicker>사업 구조 전환</p>
+      <h2 class="title" data-hd="title">2028년 구독 비중을 50%로 확대함</h2>
       <p class="sub" data-hd="sub">연도별 구독 매출 비중 실적과 목표(%, 2026~2028년)</p>
     </header>
     <div class="bd" data-hd="body">
@@ -761,7 +761,7 @@ PPTX 모드에서는 다음도 본다.
   <section class="slide light" id="s-alloc" data-title="우선순위" data-sec="alloc">
     <header class="hd">
       <span class="cue"></span>
-      <p class="kicker" data-sec-kicker>세 가지 우선순위</p>
+      <p class="kicker" data-sec-kicker>투자 우선순위</p>
       <h2 class="title" data-hd="title">2027년 투자 620억 원 중 45%를 구독 플랫폼에 배정함</h2>
       <p class="sub" data-hd="sub">2027년 투자 계획의 우선순위별 배분(억 원, %)</p>
     </header>
@@ -772,31 +772,31 @@ PPTX 모드에서는 다음도 본다.
   </section>
 
   <!-- 07 SVG 개념도 (검정 무대) -->
-  <section class="slide dark" id="s-flow" data-title="일하는 방식" data-sec="work">
+  <section class="slide dark" id="s-flow" data-title="업무 방식 개선" data-sec="work">
     <header class="hd">
       <span class="cue"></span>
-      <p class="kicker" data-sec-kicker>일하는 방식</p>
-      <h2 class="title" data-hd="title">시범 3개 팀은 문의 이관을 3.8회에서 1.2회로 줄임</h2>
+      <p class="kicker" data-sec-kicker>업무 방식 개선</p>
+      <h2 class="title" data-hd="title">시범 3개 팀의 문의 이관은 3.8회에서 1.2회로 감소함</h2>
       <p class="sub" data-hd="sub">시범 3개 팀의 문의 처리 경로, 이관 횟수, 해결 시간(2026년 상반기 대비 하반기)</p>
     </header>
     <div class="bd" data-hd="body">
       <div class="flow" id="flow"></div>
     </div>
-    <footer class="foot"><p class="src">출처: 결온 고객경험실 문의 기록(상반기 7,140건, 하반기 6,830건). 시범 팀은 문의량 상위 3개 팀을 지정함(무작위 아님). <span data-flow-control></span></p><p class="event">결온 타운홀 2026</p></footer>
+    <footer class="foot"><p class="src">출처: 결온 고객경험실 문의 기록(상반기 7,140건, 하반기는 11월까지 6,830건). 시범 팀은 문의량 상위 3개 팀을 지정함(무작위 아님). <span data-flow-control></span></p><p class="event">결온 타운홀 2026</p></footer>
   </section>
 
   <!-- 08 인용 (흰 무대) -->
   <section class="slide light" id="s-voice" data-title="직원의 목소리" data-sec="work">
     <header class="hd">
       <span class="cue"></span>
-      <p class="kicker" data-sec-kicker>일하는 방식</p>
-      <h2 class="title" data-hd="title">직원이 가장 많이 요청한 것은 현장 결정 권한임</h2>
+      <p class="kicker" data-sec-kicker>업무 방식 개선</p>
+      <h2 class="title" data-hd="title">직원 요청 1위는 현장 결정 권한으로 응답자의 41%임</h2>
       <p class="sub" data-hd="sub">직원 요청 주제별 응답 인원(명, %, 2026년 10월 사내 설문)</p>
     </header>
     <div class="bd" data-hd="body">
       <div class="quote">
         <p class="mark" aria-hidden="true">“</p>
-        <blockquote>고객 앞에 선 사람이<br>그 자리에서 결정할 수<br>있게 해 주세요.</blockquote>
+        <blockquote>고객을 응대하는 직원이<br>현장에서 직접 결정할 수<br>있기를 바랍니다.</blockquote>
         <p class="who">물류센터 운영팀 응답, 2026년 10월 사내 설문(익명)</p>
       </div>
       <div class="rank" id="rank"></div>
@@ -819,20 +819,20 @@ PPTX 모드에서는 다음도 본다.
   </section>
 
   <!-- 10 마무리 (검정 무대, 스포트 큐) -->
-  <section class="slide dark closing" id="s-ask" data-title="부탁 하나" data-sec="ask">
+  <section class="slide dark closing" id="s-ask" data-title="시행 요청" data-sec="ask">
     <div class="spot" aria-hidden="true"><span class="lamp"></span><span class="beam"></span><span class="floor"></span></div>
     <header class="hd">
       <span class="cue"></span>
-      <p class="kicker" data-sec-kicker>부탁 하나</p>
-      <h2 class="title" data-hd="title">고객 문의는 맡은 사람이 <span class="acc">끝까지</span> 책임지기를 부탁함</h2>
+      <p class="kicker" data-sec-kicker>시행 요청</p>
+      <h2 class="title" data-hd="title">1월 4일부터 고객 문의를 <span class="acc">담당자 1명</span>이 전담함</h2>
       <p class="sub" data-hd="sub">2027년 1분기까지의 실행 단계와 담당(2026년 12월 18일 기준)</p>
     </header>
     <div class="bd" data-hd="body">
       <ol class="steps">
-        <li><span class="when">2026.12.18</span><span class="what">현장 질의응답 20분 진행, 남은 질문은 게시판 Q&amp;A로 접수함</span><span class="owner">대표이사, 12.24 마감</span></li>
-        <li><span class="when">2027.01.02</span><span class="what">담당자 1인 방식을 전 부서에 적용하고 이관 1.2회를 기준으로 삼음</span><span class="owner">고객경험실</span></li>
+        <li><span class="when">2026.12.18</span><span class="what">현장 질의응답을 20분간 진행하고 추가 질문은 사내 게시판으로 접수함</span><span class="owner">대표이사, 12.24 마감</span></li>
+        <li><span class="when">2027.01.04</span><span class="what">담당자 1인 방식을 전 부서에 시행하고 평균 이관 1.2회를 관리 기준으로 적용함</span><span class="owner">고객경험실</span></li>
         <li><span class="when">2027.01.15</span><span class="what">팀별 결정 권한 목록을 사내 게시판에 공개함</span><span class="owner">인사실</span></li>
-        <li><span class="when">2027.03.20</span><span class="what">1분기 타운홀에서 부서별 이관 횟수를 공유함</span><span class="owner">대표이사</span></li>
+        <li><span class="when">2027.03.19</span><span class="what">1분기 타운홀에서 부서별 이관 횟수(1~2월)를 공유함</span><span class="owner">대표이사</span></li>
       </ol>
     </div>
     <footer class="foot"><p class="src"></p><p class="event">결온 타운홀 2026</p></footer>
@@ -853,14 +853,14 @@ const DATA = {
   share: [ { y: '2023', v: 9 }, { y: '2024', v: 14 }, { y: '2025', v: 21 }, { y: '2026', v: 32 } ],
   shareTarget: null,  // 목표 점(예 { y: '2027 목표', v: 40 })은 선택. 목표 장(05)이 따로 있으면 null로 둬서 같은 근거를 두 번 보이지 않음
   ladder: [
-    { v: 32, l: '2026년 실적' },
+    { v: 32, l: '2026년 잠정치' },
     { v: 40, l: '2027년 연간 목표, 12월 판정' },
     { v: 50, l: '2028년 목표', goal: true }
   ],
   flow: {
     before: { label: '이전 방식, 시범 3개 팀 2026년 상반기 평균', nodes: ['고객', '상담', '주문팀', '물류', '정산팀', '상담', '해결'], handoff: '3.8회', hours: '52시간' },
     after:  { label: '담당자 1인 방식, 같은 3개 팀 2026년 하반기 평균', nodes: ['고객', '담당자 1명', '전문팀', '해결'], handoff: '1.2회', hours: '19시간' },
-    control: '비교 집단 시범 외 9개 팀은 같은 기간 3.7회에서 3.6회로 거의 줄지 않음'
+    control: '비교 집단 시범 외 9개 팀은 같은 기간 3.7회에서 3.6회로 0.1회 감소에 그침'
   },
   rank: {
     base: 1212, cap: '요청 상위 3개, 응답 1,212명 기준',
@@ -873,9 +873,9 @@ const DATA = {
   alloc: {
     total: 620, unit: '억 원', prev: 410,
     items: [
-      { nm: '구독 플랫폼', amt: 280, pct: 45, kpi: '구독 고객 62만 명에서 100만 명으로', win: true },
-      { nm: '직영 물류', amt: 210, pct: 34, kpi: '익일 배송 비중 38%에서 80%로' },
-      { nm: '사람과 조직', amt: 130, pct: 21, kpi: '핵심 직무 120명 채용' }
+      { nm: '구독 플랫폼', amt: 280, pct: 45, kpi: '구독 고객 62만 명에서 100만 명으로 확대', win: true },
+      { nm: '직영 물류', amt: 210, pct: 34, kpi: '익일 배송 비중 38%에서 80%로 확대' },
+      { nm: '인력과 조직', amt: 130, pct: 21, kpi: '핵심 직무 120명 채용' }
     ]
   },
   timeline: [
@@ -925,7 +925,7 @@ const DATA = {
     const box = document.getElementById('alloc'); if (!box) return;
     const a = DATA.alloc;
     const fmt = v => v.toLocaleString('ko-KR');
-    let html = `<div class="total"><span>2027년 투자 계획 합계${a.prev ? `, 2026년 ${fmt(a.prev)}억 원보다 ${fmt(a.total - a.prev)}억 원 늘림` : ''}</span><b>${fmt(a.total)}${a.unit === '억 원' ? '억 원' : a.unit}</b></div><div class="bar">`;
+    let html = `<div class="total"><span>2027년 투자 계획 합계${a.prev ? `, 2026년 ${fmt(a.prev)}억 원보다 ${fmt(a.total - a.prev)}억 원 증액` : ''}</span><b>${fmt(a.total)}${a.unit === '억 원' ? '억 원' : a.unit}</b></div><div class="bar">`;
     html += a.items.map(it => `<div class="seg${it.win ? ' win' : ''}" style="width:${it.pct}%">${it.pct}%</div>`).join('');
     html += '</div><div class="legend">';
     html += a.items.map(it => `<div class="item${it.win ? ' win' : ''}" style="width:${it.pct}%"><p class="nm">${it.nm}</p><p class="amt">${fmt(it.amt)}억 원</p><p class="kl">2027년 목표</p><p class="kpi">${it.kpi}</p></div>`).join('');
@@ -1144,7 +1144,7 @@ const DATA = {
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1272,7 +1272,8 @@ const DATA = {
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1295,6 +1296,20 @@ const DATA = {
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

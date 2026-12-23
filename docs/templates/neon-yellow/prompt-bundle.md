@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A의 `<deck-stage>`가 1920×1080 화면을 창 크기에 맞춰 줄이고 남는 곳은 검정으로 칠한다. 우측 하단 조작 바(이전, 쪽수, 다음, 전체화면)를 그대로 둔다. 화면에서는 모든 장이 세로로 쌓여 스크롤로 넘기고, 전체화면(F 키)에서 한 장씩 발표한다. 이 동작은 부록의 deck-stage.js가 맡는다. 새 슬라이드는 1920×1080 px 기준으로 그린다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -169,7 +169,7 @@
 
 - 본 템플릿의 디스플레이 헤드라인은 에디토리얼 매거진처럼 짧고 단정적. Pretendard 700 + uppercase + 음수 letter-spacing.
 - cover .title (`.s-cover .title`): Pretendard 88px 700 line-height 0.95. 한국어 8~16자 또는 영문 12~20자 두 줄. 예: "실시간 / 금융 결정 / 보고서".
-- 콘텐츠 장 헤드라인(`.hd .hd-title[data-hd="title"]`, 목차·통계·기능·차트·CTA·컨설트·프로세스·매트릭스 모두): Pretendard 700 64px uppercase line-height 1.02. 결론 한 문장, 끝은 `~함` 또는 `~임`, 1줄, 한국어 15~28자, `<mark>` 1개. 좋은 예: "1분기 데이터 처리량이 <mark>8,560만 건</mark>으로 98.7% 늘어남", "운전자금 이체가 <mark>파일럿 후보 3개</mark> 가운데 가장 앞섬". 나쁜 예: "핵심 기능", "숫자로 보는 현황"(명사구). 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 34자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
+- 콘텐츠 장 헤드라인(`.hd .hd-title[data-hd="title"]`, 목차·통계·기능·차트·CTA·컨설트·프로세스·매트릭스 모두): Pretendard 700 64px uppercase line-height 1.02. 결론 한 문장, 끝은 `~함` 또는 `~임`, 1줄, 한국어 15~28자, `<mark>` 1개. 좋은 예: "1분기 데이터 처리량이 <mark>8,560만 건</mark>으로 98.7% 증가함", "운전자금 이체가 <mark>파일럿 후보 3개</mark> 가운데 가장 적합함". 나쁜 예: "핵심 기능", "숫자로 보는 현황"(명사구). 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 34자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
 - 콘텐츠 장 서브타이틀(`.hd-sub[data-hd="sub"]`): 콘텐츠 영역 바로 위(헤더 카드 아래쪽) 700 29px ink. 명사형이다. 문장이 아니고 `~함`·`~임`·`~다` 종결이 없다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다. 좋은 예: "지역별 대상 기업 가운데 이용 기업 비율(%, FY24 대비 FY25)", "도입 전 재무 결정 소요 시간 분석(1,840건, 2026년 1분기)". 나쁜 예: "도달 범위가 늘어남"(문장). 서브타이틀이 없던 장에도 새로 만들고, 숫자나 근거 문장은 본문 카드(카피, 캡션, src)로 옮긴다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 `data-hd-nosub`를 단다.
 - 아래 항목들은 예외 장(표지, 섹션 디바이더, 인용)과 본문 카드 안 제목의 규격이다. 콘텐츠 장의 큰 헤드라인은 위 헤더 규칙만 따른다.
 - section pane-title h2: Pretendard 132px 700 uppercase line-height 0.9. 거대 헤드라인 2~3줄. 예: "결정 시간을 / 분 단위로 / <mark>줄임.</mark>".
@@ -241,7 +241,7 @@
 - 주술 구조 정합. 주어와 술어가 의미상으로 맞물리게 쓴다. 한 문장 안에서 주어가 바뀌면 문장을 둘로 나눈다. 주어와 술어 사이가 너무 멀면 끊는다.
   - 무생물 주어가 영어식으로 동사를 직접 받는 구조 ("이 데이터는 ~를 보여준다")는 가능한 한 사람 또는 행위 주어로 다시 쓴다 ("이 데이터를 보면 ~다").
 - 간결한 명사구·동사구 선호. "~의 ~의 ~의" 3단 이상의 소유격 연결 금지. 형용사 4개 이상 누적 금지. 같은 의미를 두 번 쓰는 중복 표현(예: "기존의 종전 방식") 금지.
-- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
+- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 직접 인용, 사과, 감사와 끝인사는 예외로 높임말 `~습니다`를 쓴다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
 
 #### 4.7.1 반복 결함 차단 규칙
 
@@ -296,9 +296,9 @@ After (consult 액션 타이틀 레이아웃 슬라이드)
           <p>결정 1건에 평균 <strong>25일</strong>이 걸림. 이 가운데 18일은 승인을 기다리는 시간임.</p>
           <ul>
             <li><strong>승인 대기 18일</strong>: 위원회가 열릴 때까지 안건이 쌓임. 가장 긴 안건은 41일을 기다림.</li>
-            <li><strong>자료 취합 4일</strong>: 시스템 4개에서 숫자를 따로 내려받아 손으로 맞춤.</li>
+            <li><strong>자료 취합 4일</strong>: 시스템 4개에서 숫자를 따로 내려받아 수작업으로 대조함.</li>
             <li><strong>검증 2일</strong>: 취합하면서 생긴 불일치를 재무팀이 다시 확인함.</li>
-            <li><strong>실행 1일</strong>: 승인이 난 뒤 이체와 기록은 하루 안에 끝남.</li>
+            <li><strong>실행 1일</strong>: 승인이 난 뒤 이체와 기록은 하루 안에 완료됨.</li>
           </ul>
         </div>
         <div class="src">재무 결정 1,840건 · 2026년 1분기</div>
@@ -308,8 +308,8 @@ After (consult 액션 타이틀 레이아웃 슬라이드)
         <div class="col-body">
           <div class="meta">고객사 1곳당 연간 대기 1,728일</div>
           <p>중견 고객사 1곳은 재무 결정을 해마다 평균 96건 내림. 건당 대기 18일을 곱하면 1,728일임.</p>
-          <p>기다리는 동안 환율과 금리가 바뀜. 전체 결정의 31%는 승인 직전에 자료를 다시 만듦.</p>
-          <p>96건 중 61건은 금액과 한도만 보면 되는 결정임. 이 61건부터 자동으로 처리하면 대기 시간이 가장 많이 줄어듦.</p>
+          <p>기다리는 동안 환율과 금리가 바뀜. 전체 결정의 31%는 승인 직전에 자료를 다시 작성함.</p>
+          <p>96건 중 61건은 금액과 한도만으로 판단할 수 있음. 이 61건부터 자동으로 처리하면 대기 시간이 가장 많이 줄어듦.</p>
         </div>
         <div class="src">고객사 평균 · 2026년 1분기</div>
       </div>
@@ -317,10 +317,10 @@ After (consult 액션 타이틀 레이아웃 슬라이드)
         <h3>실행 방안</h3>
         <div class="col-body">
           <ul>
-            <li><strong>결정 기준 문서화</strong>: 금액과 위험 한도를 규칙으로 적음. 담당: 재무기획팀. 기한: 5월 17일.</li>
-            <li><strong>데이터 연결</strong>: 시스템 4개의 잔액과 거래를 한 화면에 모음. 담당: 통합팀. 기한: 5월 24일.</li>
+            <li><strong>결정 기준 문서화</strong>: 금액과 위험 한도를 규칙으로 적음. 담당: 재무기획팀. 기한: 5월 15일.</li>
+            <li><strong>데이터 연결</strong>: 시스템 4개의 잔액과 거래를 한 화면에 모음. 담당: 통합팀. 기한: 5월 22일.</li>
             <li><strong>자동 승인 파일럿</strong>: 한도 안의 결정만 바로 처리하고 절반은 기존 방식으로 남겨 비교함. 담당: 리스크팀. 기한: 6월 1일.</li>
-            <li><strong>결정 시간 보고</strong>: 건당 소요 일수를 주간 리뷰의 첫 지표로 올림. 담당: 재무기획팀. 기한: 6월 30일.</li>
+            <li><strong>결정 시간 보고</strong>: 건당 소요 일수를 주간 리뷰의 첫 지표로 보고함. 담당: 재무기획팀. 기한: 6월 30일.</li>
           </ul>
         </div>
         <div class="src">파일럿 범위: 운전자금 이체 결정</div>
@@ -489,7 +489,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 15. 슬라이드 사이즈가 16:9 (`Inches(13.333) × Inches(7.5)`)인가.
 16. 모든 텍스트 run에 Latin과 East Asian typeface 둘 다 `Pretendard`로 지정됐는가.
 17. 12×8 그리드 분할이 PPTX 카드 좌표로 정확히 매핑됐는가.
-18. bar chart에서 accent 막대가 `RGB(230,255,61)` 풀 옐로우 + 1.5pt ink 보더이고 나머지는 `RGB(10,10,10)` ink인가.
+18. bar chart에서 accent 막대가 `RGB(230,255,61)` 풀 옐로우 + 2pt ink 보더이고 나머지는 `RGB(10,10,10)` ink인가.
 
 ## 10. PPTX 출력 모드
 
@@ -512,33 +512,34 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
 ### 10.3 데코레이션 매핑
 
+- 글자 크기: HTML은 1920px 폭이므로 1px은 0.5pt다. 헤드라인 32pt, 서브타이틀 14.5pt, 본문 9~14pt, 라벨 9~12pt, 출처 7pt로 옮긴다. 이 절의 pt 값은 환산을 마친 값이다.
 - 12×8 그리드: 슬라이드를 12 컬럼 × 8 행으로 나누고, 각 셀의 좌표를 `Inches`로 미리 계산. 카드는 정수 컬럼/행 좌표에 배치 (예: `left = col_w * 0`, `top = row_h * 1`, `width = col_w * 4`, `height = row_h * 7`).
-- corner-mark: 36×36pt 4분할 사각형. cell 1+4 fill ink (또는 currentColor), cell 2+3 transparent. PPTX에서는 4개 작은 사각형 도형으로 그룹.
-- blockmark: 56×56pt 또는 96×96pt 4분할 동일 패턴.
-- mark 인라인 highlight: 헤드라인 안에서 강조 단어를 별도 텍스트 박스로 분리, 옐로우 fill + 6pt 패딩 + ink 글자.
+- corner-mark: 18×18pt 4분할 사각형. cell 1+4 fill ink (또는 currentColor), cell 2+3 transparent. PPTX에서는 4개 작은 사각형 도형으로 그룹.
+- blockmark: 28×28pt 또는 48×48pt 4분할 동일 패턴.
+- mark 인라인 highlight: 헤드라인 안에서 강조 단어를 별도 텍스트 박스로 분리, 옐로우 fill + 3pt 패딩 + ink 글자.
 - photo placeholder: 다크 그라데이션 사각형 + 사선 패턴 fill. PPTX는 그라데이션을 두 단계로 표현 가능 (radial-gradient는 `MSO_THEME_COLOR`로 근사). 사선 stripe는 `MSO_PATTERN.DIAGONAL_BRICK` 또는 단순 라인 도형 반복.
-- bar chart: PPTX `XL_CHART_TYPE.COLUMN_CLUSTERED` 또는 `COLUMN_STACKED`. 시리즈 색 ink/accent 강제. accent 막대만 옐로우 + 1.5pt ink 보더.
+- bar chart: PPTX `XL_CHART_TYPE.COLUMN_CLUSTERED` 또는 `COLUMN_STACKED`. 시리즈 색 ink/accent 강제. accent 막대만 옐로우 + 1pt ink 보더.
 - line chart: PPTX `XL_CHART_TYPE.LINE`. 3개 시리즈 (대조군 dashed / 중간 / 강조 굵은). 마지막 점에 옐로우 dot 마커.
 - 쪽 번호: 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다. PPTX에도 쪽 번호 텍스트 박스를 만들지 않는다.
-- 출처: `.src` 위치에 텍스트 박스, Pretendard Regular 9pt(12px 상당) opacity 0.65 + 1pt dashed 상단 보더.
+- 출처: `.src` 위치에 텍스트 박스, Pretendard Regular 7.2pt opacity 0.65 + 0.8pt dashed 상단 보더.
 
 ### 10.4 레이아웃 매핑 (13개)
 
 | HTML 레이아웃 | PPTX 구현 |
 |---|---|
-| 표지 (cover) | 12×8 그리드. 좌측 3컬럼 portrait placeholder, 가운데 5컬럼 옐로우 fill + QR(5×5 픽셀 그리드 도형 그룹), 가운데 하단 3행에 큰 타이틀(Pretendard Bold 50pt 두 줄 ink) + blockmark, 우측 4컬럼 portrait + paper cap |
+| 표지 (cover) | 12×8 그리드. 좌측 3컬럼 portrait placeholder, 가운데 5컬럼 옐로우 fill + QR(5×5 픽셀 그리드 도형 그룹), 가운데 하단 3행에 큰 타이틀(Pretendard Bold 44pt 세 줄 ink) + blockmark, 우측 4컬럼 portrait + paper cap |
 | 아젠다 (toc) | 헤더 row(2행, 헤드라인 "아젠다") + 6 카드 (3×2 그리드, 각 카드 4컬럼 × 3행). 카드 색 paper/lemon/ink 변형. 각 카드 num + h3 + p |
-| 통계 (stats) | 좌측 2컬럼 풀 옐로우 fill + plus(28pt) + lab + corner-mark. 가운데 4컬럼 paper + h2 + p + label. 우측 6컬럼 4 stat (3 small + 1 big) |
+| 통계 (stats) | 좌측 2컬럼 풀 옐로우 fill + plus(24pt) + lab + corner-mark. 가운데 4컬럼 paper + h2 + p + label. 우측 6컬럼 4 stat (3 small + 1 big) |
 | 핵심 기능 (features) | 헤더 row(2행) + 3 feat 카드 (4컬럼 × 6행), 각 카드 photo placeholder + 옐로우 tag + h3 + p |
 | 시장 침투 차트 (chart) | 좌측 5컬럼 ink fill + h2 옐로우 mark + p. 우측 7컬럼 paper + legend + bar chart (6 막대) |
-| 섹션 디바이더 (section) | 좌측 4컬럼 옐로우 fill + lab + 큰 번호(180pt). 우측 8컬럼 ink fill + label + 큰 h2(80pt + mark 강조) |
+| 섹션 디바이더 (section) | 좌측 4컬럼 옐로우 fill + lab + 큰 번호(160pt). 우측 8컬럼 ink fill + label + 큰 h2(66pt + mark 강조) |
 | 인용 (quote) | 좌측 5컬럼 portrait + 캡션. 우상단 7컬럼 5행 paper + qmark + blockquote. 우중단 4컬럼 3행 옐로우 + role + who. 우하단 3컬럼 3행 ink + blockmark |
-| CTA / 다음 단계 (cta) | 상단 8컬럼 3행 옐로우 fill + lab + h2(70pt). 우상단 4컬럼 3행 ink + QR. 하단 3 step 카드 (4컬럼 × 5행, 색 paper/paper/ink) |
-| 컨설트 (consult) | 헤더 row(1행) ink fill + tag + h2(20pt 액션 타이틀). 본문 3 col (4컬럼 × 7행, paper/lemon/paper). 각 col h3 + col-body + src |
+| CTA / 다음 단계 (cta) | 상단 8컬럼 3행 옐로우 fill + lab + h2(32pt). 우상단 4컬럼 3행 ink + QR. 하단 3 step 카드 (4컬럼 × 5행, 색 paper/paper/ink) |
+| 컨설트 (consult) | 헤더 row(1행) ink fill + tag + h2(32pt 액션 타이틀). 본문 3 col (4컬럼 × 7행, paper/lemon/paper). 각 col h3 + col-body + src |
 | 라인 차트 (chart2) | 좌측 5컬럼 옐로우 fill + label + h2 + p + legend. 우측 7컬럼 paper + yhead + plot(3 polyline + dot) + xticks |
 | 프로세스 (process2) | 헤더 row(2행) paper + h2 + sub. 본문 5 노드 (2컬럼 × 5행, n2/n4 lemon, n1/n3/n5 paper) + 1 out 노드(2컬럼 ink). 노드 사이 우향 화살표. 하단 timeline (1행 + 6 spans) |
-| 비교 매트릭스 (matrix2) | 헤더 row(2행) paper + h2 + sub. 본문 4×4 표(grid-template-columns 1.5fr 1fr 1fr 1fr, 각 셀 1.5pt ink 보더). 헤더 row ink fill paper 글자. 셀에 pill (yes 옐로우 / part paper + 보더 / no ink / note 투명) |
-| 디자인 시스템 (system) | 헤더 row(1행) + 5 panel (palette / typo / grid / rules / dont). 각 panel 1.5pt ink 보더 + paper fill |
+| 비교 매트릭스 (matrix2) | 헤더 row(2행) paper + h2 + sub. 본문 4×4 표(grid-template-columns 1.5fr 1fr 1fr 1fr, 각 셀 1pt ink 보더). 헤더 row ink fill paper 글자. 셀에 pill (yes 옐로우 / part paper + 보더 / no ink / note 투명) |
+| 디자인 시스템 (system) | 헤더 row(1행) + 5 panel (palette / typo / grid / rules / dont). 각 panel 1pt ink 보더 + paper fill |
 
 ### 10.5 콘텐츠 규칙 재적용
 
@@ -1174,7 +1175,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
           <div class="num">04 / 비전</div>
           <div>
             <h3>향후 계획</h3>
-            <p>다음 4개 분기 로드맵</p>
+            <p>2030년 의사결정 자동화 목표</p>
           </div>
         </div>
         <div class="row card ink">
@@ -1199,7 +1200,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <section class="slide s-stats" data-label="03 Digits in Numbers" data-om-validate="false">
     <div class="frame">
       <div class="hd">
-        <h2 class="hd-title" data-hd="title">1분기 데이터 처리량이 <mark>8,560만 건</mark>으로 98.7% 늘어남</h2>
+        <h2 class="hd-title" data-hd="title">1분기 데이터 처리량이 <mark>8,560만 건</mark>으로 98.7% 증가함</h2>
         <p class="hd-sub" data-hd="sub">플랫폼 운영 지표(건, 명, 달러, 2026년 1분기 기준)</p>
         <div class="corner-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       </div>
@@ -1257,7 +1258,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         <div class="feat">
           <div class="pic"><div class="ph"></div><div class="tag">03</div></div>
           <h3>리스크 모델링</h3>
-          <p>수십억 건의 거래로 학습한 모델로 리스크를 밀리초 안에 평가함. 손실이 커지기 전에 거래를 막음.</p>
+          <p>수십억 건의 거래로 학습한 모델로 리스크를 밀리초 안에 평가함. 한도를 넘는 거래는 승인 전에 차단함.</p>
         </div>
       </div>
     </div>
@@ -1275,7 +1276,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         <div class="pane-l">
           <div class="label" style="opacity:.7; color:var(--paper)">섹션 03 / 시장</div>
           <div class="big">1.6<span style="font-size:.5em">배</span></div>
-          <p>6개 지역 평균 이용률이 45.8%에서 74.7%로 올라 전년의 1.6배가 됐음. 가장 많이 오른 지역은 NA로 36%p 늘어남.</p>
+          <p>6개 지역 평균 이용률이 45.8%에서 74.7%로 올라 전년의 1.6배로 증가함. 가장 많이 오른 지역은 NA로 36%p 늘어남.</p>
           <div class="yearlabel">6개 지역 단순 평균 · FY24 대비 FY25</div>
         </div>
         <div class="pane-r">
@@ -1310,7 +1311,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       <div class="pane-title">
         <div class="label" style="color:var(--paper); opacity:.7">향후 전망</div>
         <h2>결정 시간을<br />분 단위로<br /><mark>줄임.</mark></h2>
-        <p>2030년까지 고객사 재무 결정의 절반을 사람 승인 없이 실시간으로 처리하려 함.</p>
+        <p>2030년까지 고객사 재무 결정의 절반을 사람 승인 없이 실시간으로 처리하는 것을 목표로 함.</p>
       </div>
     </div>
   </section>
@@ -1324,7 +1325,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       </div>
       <div class="copy">
         <div class="qmark">"</div>
-        <blockquote>DIGITS를 도입하고 기존 시스템 4개와 분기 위원회를 없앴음. 한 달 걸리던 결정을 이제 몇 분 만에 끝냄.</blockquote>
+        <blockquote>DIGITS를 도입하고 기존 시스템 4개와 분기 위원회를 없앴습니다. 한 달 걸리던 결정을 이제 몇 분 안에 마칩니다.</blockquote>
       </div>
       <div class="attr">
         <div class="role">CFO · 중견 유통 기업</div>
@@ -1340,7 +1341,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <section class="slide s-cta" data-label="08 Next Steps" data-om-validate="false">
     <div class="frame">
       <div class="hd lemon">
-        <h2 class="hd-title" data-hd="title">파일럿부터 전면 전환까지 <mark>3단계</mark>, 한 분기 안에 끝냄</h2>
+        <h2 class="hd-title" data-hd="title">파일럿부터 전면 전환까지 <mark>3단계</mark>, 한 분기 안에 완료함</h2>
         <p class="hd-sub" data-hd="sub">실행 단계별 범위와 소요 기간(오늘, 다음 달, 이번 분기)</p>
         <div class="corner-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       </div>
@@ -1348,19 +1349,19 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         <div class="step a">
           <div class="num">01 · 오늘</div>
           <h3>워크플로 1개 파일럿</h3>
-          <p>팀이 매주 내리는 결정 하나를 고름. 플랫폼에 연결하고 기존 프로세스와 비교함.</p>
+          <p>팀이 매주 내리는 결정 1개를 선정함. 플랫폼에 연결하고 기존 프로세스와 비교함.</p>
           <div class="label">약 2주</div>
         </div>
         <div class="step b">
           <div class="num">02 · 다음 달</div>
           <h3>확장 적용</h3>
-          <p>파일럿을 인접 업무 2개로 넓힘. 통합팀이 금요일까지 운영 지침을 써서 공유함.</p>
+          <p>파일럿을 인접 업무 2개로 넓힘. 통합팀이 8주차까지 운영 지침을 작성해 공유함.</p>
           <div class="label">약 6주</div>
         </div>
         <div class="step c">
           <div class="num" style="opacity:.7">03 · 이번 분기</div>
           <h3>전면 전환</h3>
-          <p style="opacity:.85">해당 업무의 기존 시스템을 걷어내고, 아낀 예산을 다음 과제에 씀.</p>
+          <p style="opacity:.85">해당 업무의 기존 시스템을 폐지하고, 절감한 예산을 다음 과제에 배정함.</p>
           <div class="arrow" aria-hidden="true">
             <svg viewBox="0 0 64 64" fill="none" stroke="#E6FF3D" stroke-width="4"><path d="M8 32 H56 M40 16 L56 32 L40 48"/></svg>
           </div>
@@ -1398,9 +1399,9 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
             <p>결정 1건에 평균 <strong>25일</strong>이 걸림. 이 가운데 18일은 승인을 기다리는 시간임.</p>
             <ul>
               <li><strong>승인 대기 18일</strong>: 위원회가 열릴 때까지 안건이 쌓임. 가장 긴 안건은 41일을 기다림.</li>
-              <li><strong>자료 취합 4일</strong>: 시스템 4개에서 숫자를 따로 내려받아 손으로 맞춤.</li>
+              <li><strong>자료 취합 4일</strong>: 시스템 4개에서 숫자를 따로 내려받아 수작업으로 대조함.</li>
               <li><strong>검증 2일</strong>: 취합하면서 생긴 불일치를 재무팀이 다시 확인함.</li>
-              <li><strong>실행 1일</strong>: 승인이 난 뒤 이체와 기록은 하루 안에 끝남.</li>
+              <li><strong>실행 1일</strong>: 승인이 난 뒤 이체와 기록은 하루 안에 완료됨.</li>
             </ul>
           </div>
           <div class="src">재무 결정 1,840건 · 2026년 1분기</div>
@@ -1410,8 +1411,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
           <div class="col-body">
             <div class="meta">고객사 1곳당 연간 대기 1,728일</div>
             <p>중견 고객사 1곳은 재무 결정을 해마다 평균 96건 내림. 건당 대기 18일을 곱하면 1,728일임.</p>
-            <p>기다리는 동안 환율과 금리가 바뀜. 전체 결정의 31%는 승인 직전에 자료를 다시 만듦.</p>
-            <p>96건 중 61건은 금액과 한도만 보면 되는 결정임. 이 61건부터 자동으로 처리하면 대기 시간이 가장 많이 줄어듦.</p>
+            <p>기다리는 동안 환율과 금리가 바뀜. 전체 결정의 31%는 승인 직전에 자료를 다시 작성함.</p>
+            <p>96건 중 61건은 금액과 한도만으로 판단할 수 있음. 이 61건부터 자동으로 처리하면 대기 시간이 가장 많이 줄어듦.</p>
           </div>
           <div class="src">고객사 평균 · 2026년 1분기</div>
         </div>
@@ -1419,10 +1420,10 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
           <h3>실행 방안</h3>
           <div class="col-body">
             <ul>
-              <li><strong>결정 기준 문서화</strong>: 금액과 위험 한도를 규칙으로 적음. 담당: 재무기획팀. 기한: 5월 17일.</li>
-              <li><strong>데이터 연결</strong>: 시스템 4개의 잔액과 거래를 한 화면에 모음. 담당: 통합팀. 기한: 5월 24일.</li>
+              <li><strong>결정 기준 문서화</strong>: 금액과 위험 한도를 규칙으로 적음. 담당: 재무기획팀. 기한: 5월 15일.</li>
+              <li><strong>데이터 연결</strong>: 시스템 4개의 잔액과 거래를 한 화면에 모음. 담당: 통합팀. 기한: 5월 22일.</li>
               <li><strong>자동 승인 파일럿</strong>: 한도 안의 결정만 바로 처리하고 절반은 기존 방식으로 남겨 비교함. 담당: 리스크팀. 기한: 6월 1일.</li>
-              <li><strong>결정 시간 보고</strong>: 건당 소요 일수를 주간 리뷰의 첫 지표로 올림. 담당: 재무기획팀. 기한: 6월 30일.</li>
+              <li><strong>결정 시간 보고</strong>: 건당 소요 일수를 주간 리뷰의 첫 지표로 보고함. 담당: 재무기획팀. 기한: 6월 30일.</li>
             </ul>
           </div>
           <div class="src">파일럿 범위: 운전자금 이체 결정</div>
@@ -1442,7 +1443,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       <div class="bd" data-hd="body">
         <div class="pane-l">
           <div class="label">근거 · 승인 방식 비교</div>
-          <p>첫 주부터 차이가 벌어짐. 90일 뒤 위원회 승인은 미결 안건이 도입일의 64%, 자동 승인은 27%만 남아 58% 적음.</p>
+          <p>도입 첫 주부터 차이가 발생함. 90일 뒤 위원회 승인은 미결 안건이 도입일의 64%, 자동 승인은 27%만 남아 58% 적음.</p>
           <div class="legend">
             <div class="li"><i style="background:var(--ink); height:2px"></i> 위원회 승인 (대조군)</div>
             <div class="li"><i style="background:var(--ink); height:5px"></i> 데이터만 연결</div>
@@ -1489,7 +1490,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         <div class="node n1">
           <div class="n">01 · 선정</div>
           <h3>결정 1개 선정</h3>
-          <p>매주 반복되고 한도로 판단할 수 있는 결정 하나를 고름.</p>
+          <p>매주 반복되고 한도로 판단할 수 있는 결정 1개를 선정함.</p>
           <svg class="arr" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 16 H26 M20 9 L26 16 L20 23"/></svg>
         </div>
         <div class="node n2">
@@ -1505,9 +1506,9 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
           <svg class="arr" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 16 H26 M20 9 L26 16 L20 23"/></svg>
         </div>
         <div class="node n4">
-          <div class="n">04 · 판독</div>
+          <div class="n">04 · 평가</div>
           <h3>전환 여부 결정</h3>
-          <p>건당 소요 일수와 오류율만 봄. 중단, 연장, 전환 중 하나를 고름.</p>
+          <p>건당 소요 일수와 오류율로 판단함. 중단, 연장, 전환 중 하나를 결정함.</p>
           <svg class="arr" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 16 H26 M20 9 L26 16 L20 23"/></svg>
         </div>
         <div class="node n5">
@@ -1519,13 +1520,13 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         <div class="node out">
           <div class="n" style="opacity:.7">결과</div>
           <h3>전면 전환 시작</h3>
-          <p style="opacity:.85">9주차부터 기존 시스템을 걷어내고 분기 안에 마침.</p>
+          <p style="opacity:.85">9주차부터 기존 시스템을 폐지하고 분기 안에 완료함.</p>
         </div>
         <div class="timeline">
           <span>1주차 · 선정</span>
           <span>2주차 · 파일럿</span>
           <span>3~6주차 · 확장</span>
-          <span>7주차 · 판독</span>
+          <span>7주차 · 평가</span>
           <span>8주차 · 준비</span>
           <span style="border-right:0">합계 · 8주</span>
         </div>
@@ -1537,7 +1538,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <section class="slide s-matrix2" data-label="12 Comparison" data-om-validate="false">
     <div class="frame">
       <div class="hd">
-        <h2 class="hd-title" data-hd="title">운전자금 이체가 <mark>파일럿 후보 3개</mark> 가운데 가장 앞섬</h2>
+        <h2 class="hd-title" data-hd="title">운전자금 이체가 <mark>파일럿 후보 3개</mark> 가운데 가장 적합함</h2>
         <p class="hd-sub" data-hd="sub">파일럿 후보 3개의 평가 항목 4개(결정 시간 단축은 모델 추정)</p>
         <div class="corner-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       </div>

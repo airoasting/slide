@@ -3,25 +3,22 @@
   "name": "흑백 리서치 리포트",
   "tagline": "아이보리 지면에 먹 한 색으로 원장 머리, 근거 띠, 대괄호 각주를 갖춘 리서치 보고서 디자인입니다. 사용자 리서치 종합, 화이트페이퍼, 정책 보고에 적합합니다.",
   "mood": [
-    "restrained",
-    "literary",
-    "archival",
-    "ledger"
+    "절제된",
+    "중립적인",
+    "담백한"
   ],
   "occasion": [
-    "user research synthesis",
-    "white paper",
-    "longform report",
-    "academic deck",
-    "policy brief",
-    "advisory deliverable",
-    "bilingual EN/CN deck"
+    "사용자 조사 보고",
+    "백서",
+    "리서치 보고서",
+    "학술 발표",
+    "정책 보고",
+    "자문 보고서"
   ],
   "tone": [
-    "literary",
-    "considered",
-    "neutral",
-    "honest"
+    "차분한",
+    "중립적인",
+    "솔직한"
   ],
   "formality": "high",
   "density": "high",
@@ -38,8 +35,8 @@
     "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "light",
-  "best_for": "Anything that should feel like a hand-typeset ledger: user research synthesis, white papers, longform reports, academic and policy briefs, advisory deliverables, bilingual EN/CN reports. Equally good for tech, design, or brand decks that want their words to be the only thing on the page.",
-  "avoid_for": "Decks that need visual personality or color-led storytelling, the all-ink palette is intentionally austere.",
+  "best_for": "사용자 리서치 종합, 화이트페이퍼, 장문 보고서, 학술·정책 브리프, 자문 보고서처럼 글과 숫자 중심의 문서에 적합함.",
+  "avoid_for": "사진이나 색으로 분위기를 전달하는 발표에는 맞지 않음. 색은 먹 한 가지만 사용함.",
   "slide_count": 18,
   "navigation": "inline keyboard handler",
   "aliases": [

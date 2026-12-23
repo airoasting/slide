@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -189,7 +189,7 @@
 ### 4.5 한국어 표기
 
 - em dash(U+2014), en dash(U+2013)는 0개다. 범위는 `~`, 끊어 읽기는 쉼표와 괄호로 한다. 화살표 기호 대신 "주의에서 위험"처럼 말로 쓴다.
-- 슬라이드 본문은 `~함`/`~임`으로 끝내고 `~습니다`/`~입니다`를 쓰지 않는다.
+- 슬라이드 본문은 `~함`/`~임`으로 끝내고 `~습니다`/`~입니다`를 쓰지 않는다. 직접 인용, 편지, 사과, 감사만 예외로 `~습니다`로 쓴다.
 - 번역투, 과장어("혁신적", "획기적"), 이모지를 쓰지 않는다. 담당은 실명 대신 직책으로 쓴다.
 
 ## 5. 보존 / 교체 / 추가
@@ -283,7 +283,7 @@ PPTX 모드에서는 추가로 점검한다.
 
 - 색은 §2.1 hex를 `RGBColor`로 그대로 쓴다. 슬라이드 배경은 `--canvas`, 패널은 흰 사각형 + 0.75pt `--line` 테두리다.
 - 폰트는 본문, 헤드라인, 코드, 날짜 모두 `Pretendard` 하나로 하고(헤드라인 Bold, 코드와 라벨 SemiBold, 본문 Regular), Latin과 East Asian을 모두 지정한다(`<a:latin>`, `<a:ea>`). 쪽 번호는 넣지 않는다.
-- 크기: 헤드라인 28pt, 서브타이틀 Bold 16pt(본문 잉크색), 본문 10.5~11pt, 라벨 10pt 이상, 주석과 출처 9pt(화면 12px에 해당), 큰 수치 Light 28~32pt.
+- 크기: 헤드라인 27pt, 서브타이틀 Bold 14pt(본문 잉크색), 본문 10.5~11pt, 라벨 9pt 이상, 주석과 출처 7pt(화면 12px에 해당), 큰 수치 Light 28~32pt.
 
 ### 10.3 데코레이션 매핑
 
@@ -295,7 +295,7 @@ PPTX 모드에서는 추가로 점검한다.
 
 | HTML | PPTX 구현 |
 |---|---|
-| 표지 `.cover` | 왼쪽 제목(40pt) + 핵심 수치 3개 + 메타 5칸, 오른쪽 흰 패널에 큰 상태 도형과 워크스트림 목록 |
+| 표지 `.cover` | 왼쪽 제목(43pt) + 핵심 수치 3개 + 메타 5칸, 오른쪽 흰 패널에 큰 상태 도형과 워크스트림 목록 |
 | 요약 `.kpis` | 흰 사각형 5개 KPI + 3행 표 + 결정 목록 |
 | 매트릭스 `#tb-ws` | 네이티브 표 + 칸 안 형태 신호 도형 |
 | 덤벨 `#ch-ms` | 행마다 선 + 마름모 도형 2개, 세로 기준일 선 |
@@ -671,7 +671,7 @@ PPTX 모드에서는 추가로 점검한다.
       <div class="cv-keys">
         <div><p class="k">누적 진척률</p><p class="v"><span data-c="progAct"></span><small>%</small></p><p class="c">계획 <span data-c="progPlan"></span>%</p></div>
         <div><p class="k">완료 시 예상 비용</p><p class="v"><span data-c="eac"></span><small>억 원</small></p><p class="c">예산 <span data-c="budget"></span>억 원</p></div>
-        <div class="fb"><p class="k">ERP 가동일 앞 여유</p><p class="v pt"><span data-c="floatNow"></span><small>주</small></p><p class="c">원래 계획 <span data-c="buffer"></span>주</p></div>
+        <div class="fb"><p class="k">ERP 가동 전 여유</p><p class="v pt"><span data-c="floatNow"></span><small>주</small></p><p class="c">원래 계획 <span data-c="buffer"></span>주</p></div>
       </div>
       <dl class="cv-meta">
         <div><dt>회차</dt><dd>제9차 운영위원회</dd></div>
@@ -711,9 +711,9 @@ PPTX 모드에서는 추가로 점검한다.
     </div>
     <div class="sum2">
       <ul class="judg">
-        <li><span class="t">일정</span><span class="d">ERP 데이터 이관이 <span data-c="slipMax"></span>주 늦어질 전망이라 가동일까지 여유가 <span data-c="floatNow"></span>주임</span><span class="r"><span class="ref" data-ref="s-cp"></span>쪽</span></li>
+        <li><span class="t">일정</span><span class="d">ERP 데이터 이관이 <span data-c="slipMax"></span>주 지연될 전망이라 가동일까지 여유가 <span data-c="floatNow"></span>주임</span><span class="r"><span class="ref" data-ref="s-cp"></span>쪽</span></li>
         <li><span class="t">비용</span><span class="d">ERP 통합 초과 <span data-c="ws1Over"></span>억 원 때문에 완료 시 비용이 예산을 넘을 전망임</span><span class="r"><span class="ref" data-ref="s-budget"></span>쪽</span></li>
-        <li><span class="t">실행</span><span class="d">기한을 넘긴 이슈 <span data-c="overdue"></span>건은 모두 이관 데이터 품질과 검증 인력 문제임</span><span class="r"><span class="ref" data-ref="s-issue"></span>쪽</span></li>
+        <li><span class="t">실행</span><span class="d">기한을 초과한 이슈 <span data-c="overdue"></span>건은 모두 이관 데이터 품질과 검증 인력 문제임</span><span class="r"><span class="ref" data-ref="s-issue"></span>쪽</span></li>
       </ul>
       <div class="asks panel">
         <h3><span>운영위원회 결정 요청</span><span class="lab"><span class="ref" data-ref="s-dec"></span>쪽</span></h3>
@@ -750,7 +750,7 @@ PPTX 모드에서는 추가로 점검한다.
   <div class="sig"></div>
   <div class="head">
     <p class="kick">마일스톤 계획 대비 실적</p>
-    <h2 class="hl" data-hd="title">남은 마일스톤 <span data-c="msLeft"></span>개 중 <span data-c="msLate"></span>개가 계획보다 늦어질 전망임</h2>
+    <h2 class="hl" data-hd="title">남은 마일스톤 <span data-c="msLeft"></span>개 중 <span data-c="msLate"></span>개가 계획보다 지연될 전망임</h2>
     <p class="sub" data-hd="sub">마일스톤별 계획일, 실적일, 전망일과 지연 주 수(2026년 7월~2027년 4월)</p>
   </div>
   <div class="body" data-hd="body">
@@ -802,7 +802,7 @@ PPTX 모드에서는 추가로 점검한다.
   <div class="sig"></div>
   <div class="head">
     <p class="kick">이슈·리스크 로그</p>
-    <h2 class="hl" data-hd="title">기한을 넘긴 이슈 <span data-c="overdue"></span>건은 모두 ERP 데이터 이관 건임</h2>
+    <h2 class="hl" data-hd="title">기한을 초과한 이슈 <span data-c="overdue"></span>건은 모두 ERP 데이터 이관 건임</h2>
     <p class="sub" data-hd="sub">영향 중간 이상 이슈·리스크 목록과 기한 상태별 건수(2026년 11월 30일 기준)</p>
   </div>
   <div class="body" data-hd="body">
@@ -836,7 +836,7 @@ PPTX 모드에서는 추가로 점검한다.
         <div class="calc" id="bud-sum" style="margin-top:.6cqw"></div>
         <div class="ptitle" style="margin-top:1.2cqw"><span>WS1 초과 <span data-c="ws1Over"></span>억 원 내역</span><span class="unit">억 원</span></div>
         <div class="calc" id="ws1-break" style="margin-top:.4cqw"></div>
-        <p class="lab" style="margin-top:1cqw; line-height:1.45">내부 인력 투입(연 인원 41명 상당)은 현금 지출이 아니어서 이 표에서 뺌</p>
+        <p class="lab" style="margin-top:1cqw; line-height:1.45">내부 인력 투입(연 인원 41명 상당)은 현금 지출이 아니어서 이 표에서 제외함</p>
       </div>
     </div>
   </div>
@@ -848,7 +848,7 @@ PPTX 모드에서는 추가로 점검한다.
   <div class="sig"></div>
   <div class="head">
     <p class="kick">운영위원회 결정 요청</p>
-    <h2 class="hl" data-hd="title">운영위원회 결정 <span data-c="decCount"></span>건은 12월 15일까지 필요함</h2>
+    <h2 class="hl" data-hd="title">운영위원회 결정 <span data-c="decCount"></span>건은 12월 9일과 15일까지 필요함</h2>
     <p class="sub" data-hd="sub">결정 안건별 선택지, 비용, 근거와 기한(억 원)</p>
   </div>
   <div class="body" data-hd="body">
@@ -857,8 +857,8 @@ PPTX 모드에서는 추가로 점검한다.
         <div class="top"><span class="dchip" style="padding:0 .5cqw">D1</span><span class="rq ap">승인</span></div>
         <h3>ERP 가동일: 4월 5일 유지 또는 5월 3일로 4주 연기</h3>
         <table class="opt" id="tb-opt"></table>
-        <p class="mot">권고 근거: 여유 0주로는 리허설 결함이 곧 가동 지연으로 이어짐</p>
-        <p class="mot">B안 채택 시 M09, M10, M12 계획일을 4주씩 다시 기준선으로 잡음</p>
+        <p class="mot">권고 근거: 여유가 0주여서 리허설 결함 발생 시 가동이 지연됨</p>
+        <p class="mot">B안 채택 시 M09, M10, M12 계획일을 4주씩 늦춰 기준선을 재설정함</p>
         <div class="meta"><span>근거 <span class="ref" data-ref="s-cp"></span>쪽</span><span>기한 12.15</span></div>
       </div>
       <div class="dec">
@@ -866,7 +866,7 @@ PPTX 모드에서는 추가로 점검한다.
         <h3>프로그램 예산 <span data-c="incr"></span>억 원 증액</h3>
         <div class="calc" id="d2-calc"></div>
         <p class="mot">의안: 프로그램 예산을 <span data-c="newBudget"></span>억 원으로 조정함</p>
-        <p class="mot">PMO는 D1 B안(<span data-c="delayW"></span>주 연기)과 이 증액을 한 묶음으로 권고함</p>
+        <p class="mot">PMO는 D1 B안(<span data-c="delayW"></span>주 연기)과 이 증액을 함께 승인할 것을 권고함</p>
         <p class="mot">증액분은 예비비가 아니라 WS1 ERP 통합 예산에 배정하고 월별 집행을 따로 보고함</p>
         <div class="meta"><span>근거 <span class="ref" data-ref="s-budget"></span>쪽</span><span>기한 12.15</span></div>
       </div>
@@ -875,15 +875,15 @@ PPTX 모드에서는 추가로 점검한다.
         <h3>현업 검증 인력 5명 12월 9일 배치</h3>
         <p class="mot">영업 3명, 재무 2명을 데이터 검증에 8주간 전담 배치함</p>
         <div class="calc">
-          <div class="row"><span>배치 기간</span><span>12.09 ~ 02.03 (8주)</span></div>
+          <div class="row"><span>배치 기간</span><span>12.09 ~ 02.02 (8주)</span></div>
           <div class="row"><span>현금 비용</span><span>없음 (내부 인력)</span></div>
-          <div class="row"><span>현업 공백 보완</span><span>영업 대리 2명 지정</span></div>
+          <div class="row"><span>현업 공백 보완</span><span>영업 대체 인력 2명 지정</span></div>
         </div>
         <p class="mot">미배치가 기한 초과 이슈 I-11의 원인이며, 이관 일정 전망은 배치를 전제로 함</p>
         <div class="meta"><span>근거 <span class="ref" data-ref="s-issue"></span>쪽</span><span>기한 12.09</span></div>
       </div>
     </div>
-    <div class="late"><b>결정이 늦어질 때</b><span>12월 15일을 넘기면 구축사 인력 연장 계약 시한(12.18)을 놓쳐 B안의 4주 확보가 어려워짐</span></div></div>
+    <div class="late"><b>결정이 지연될 때</b><span>12월 15일을 넘기면 구축사 인력 연장 계약 시한(12.18)이 지나 B안의 4주 확보가 어려워짐</span></div></div>
   </div>
   <footer class="foot"><p class="src"><b>주:</b> 연기안 비용 7억 원은 구 시스템 유지 계약 연장 3억 원과 구축사 인력 연장 4억 원의 합. <b>출처:</b> PMO 회복안 검토, 재무팀 비용 검증(2026.12.02)</p><p class="lk"></p></footer>
 </section>
@@ -894,7 +894,7 @@ PPTX 모드에서는 추가로 점검한다.
   <div class="head">
     <p class="kick">결론과 다음 단계</p>
     <h2 class="hl" data-hd="title"><span data-c="delayW"></span>주 연기와 <span data-c="incr"></span>억 원 증액을 승인하면 가동 전 여유 <span data-c="floatB"></span>주를 확보함</h2>
-    <p class="sub" data-hd="sub">이번 달 결론과 12월 주차별 실행 항목, 주말 정합률 목표(%)</p>
+    <p class="sub" data-hd="sub">이번 달 결론과 12월 주차별 실행 항목, 주차별 정합률 목표(%)</p>
   </div>
   <div class="body" data-hd="body">
     <div class="close">
@@ -902,7 +902,7 @@ PPTX 모드에서는 추가로 점검한다.
         <h3>이번 달 결론</h3>
         <ol>
           <li><span class="code">01</span><span>최대 지연은 ERP 데이터 이관 <span data-c="slipMax"></span>주이며, 나머지 <span data-c="wsNotR"></span>개 워크스트림에는 위험 판정이 없음</span></li>
-          <li><span class="code">02</span><span>4월 5일을 지키면 여유가 <span data-c="floatNow"></span>주라 리허설 결함 하나에도 가동이 밀리므로, <span data-c="delayW"></span>주 연기가 더 안전함</span></li>
+          <li><span class="code">02</span><span>4월 5일 가동은 여유가 <span data-c="floatNow"></span>주여서 리허설 결함 1건에도 지연되므로, <span data-c="delayW"></span>주 연기를 권고함</span></li>
           <li><span class="code">03</span><span>연기 비용을 더한 증액 <span data-c="incr"></span>억 원은 재무팀 검증을 거친 금액임</span></li>
         </ol>
         <p class="next">다음 운영위원회: <b class="mono">2027.01.12</b> 제10차, 보고 항목은 품목 마스터 정합률 99.5% 도달 여부와 테스트 착수 준비도임</p>
@@ -993,7 +993,7 @@ PPTX 모드에서는 추가로 점검한다.
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1121,7 +1121,8 @@ PPTX 모드에서는 추가로 점검한다.
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1144,6 +1145,20 @@ PPTX 모드에서는 추가로 점검한다.
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });
@@ -1253,9 +1268,9 @@ const DATA = {
   // d = [일정, 예산, 범위, 인력, 리스크], tr = 9월, 10월 종합 판정 (11월은 d에서 계산)
   // 프로그램 전체 판정은 세 달 모두 tr과 d에서 같은 규칙으로 계산한다 (손으로 적지 않음)
   ws: [
-    { id: 'WS1', n: 'ERP 통합',        s: 'ERP',  owner: '정보전략실장', d: ['R','R','A','A','R'], tr: ['A','A'], note: '품목 마스터 정합률 91%, 이관 기준 99.5%에 못 미침' },
+    { id: 'WS1', n: 'ERP 통합',        s: 'ERP',  owner: '정보전략실장', d: ['R','R','A','A','R'], tr: ['A','A'], note: '품목 마스터 정합률 91%, 이관 기준 99.5%에 미달' },
     { id: 'WS2', n: '수요예측·S&OP',   s: 'S&OP', owner: 'SCM본부장',   d: ['A','G','G','A','A'], tr: ['G','A'], note: '시범 운영 2주 지연 전망, 수요기획 1명 공석' },
-    { id: 'WS3', n: '물류센터 자동화', s: '물류', owner: '물류혁신팀장', d: ['G','G','G','G','A'], tr: ['A','G'], note: '설비 반입 통관 일정만 감시 중' },
+    { id: 'WS3', n: '물류센터 자동화', s: '물류', owner: '물류혁신팀장', d: ['G','G','G','G','A'], tr: ['A','G'], note: '설비 반입 통관 일정 점검 중' },
     { id: 'WS4', n: '영업 채널 재편',  s: '채널', owner: '채널전략팀장', d: ['G','G','A','G','A'], tr: ['G','G'], note: '대리점 12곳 계약 전환 거부, 범위 조정 검토 중' },
     { id: 'WS5', n: '조직·인력 전환',  s: '조직', owner: '인사팀장',     d: ['G','G','G','G','G'], tr: ['G','G'], note: '신 조직 발표 후 이동 인원 배치 완료' },
     { id: 'WS6', n: '데이터 플랫폼',   s: '데이터', owner: '데이터팀장', d: ['G','A','G','G','G'], tr: ['G','G'], note: '클라우드 사용량 증가로 예산만 주의' }
@@ -1270,7 +1285,7 @@ const DATA = {
     { c: 'M04', ws: 'WS5', n: '신 조직 발표',         p: '2026-09-30', f: '2026-09-30', done: true },
     { c: 'M05', ws: 'WS6', n: '데이터 플랫폼 1단계',  p: '2026-10-30', f: '2026-10-30', done: true },
     { c: 'M06', ws: 'WS1', n: 'ERP 데이터 이관 완료', p: '2026-11-27', f: '2027-01-08' },
-    { c: 'M07', ws: 'WS2', n: 'S&OP 시범 운영 착수',  p: '2026-12-11', f: '2026-12-25' },
+    { c: 'M07', ws: 'WS2', n: 'S&OP 시범 운영 착수',  p: '2026-12-10', f: '2026-12-24' },
     { c: 'M08', ws: 'WS4', n: '대리점 계약 전환 50%', p: '2026-12-18', f: '2026-12-18' },
     { c: 'M09', ws: 'WS1', n: 'ERP 통합 테스트 완료', p: '2027-01-29', f: '2027-03-05' },
     { c: 'M10', ws: 'WS1', n: 'ERP 전환 리허설 완료', p: '2027-02-26', f: '2027-04-02' },
@@ -1337,14 +1352,14 @@ const DATA = {
   opt: {
     rows: ['가동일', '남은 여유', '추가 비용', '주요 위험'],
     // 남은 여유와 추가 비용 칸은 스크립트가 floatNow, delayW, optBcost로 채운다
-    A: ['2027.04.05', '', '없음', '리허설 결함이 곧 가동 지연'],
+    A: ['2027.04.05', '', '없음', '리허설 결함 시 가동 지연'],
     B: ['2027.05.03', '', '', '구 시스템 병행 4주 연장']
   },
   // 다음 4주 (gate: 다음 운영위원회 전에 끝나야 하는 관문)
   weeks: [
     { w: 'W1', tgt: 94.0, d: '12.07 ~ 12.11', items: [ { t: '현업 검증 인력 5명 배치', o: '경영지원본부장' }, { t: '구축사 이관 재계획안 확정', o: '정보전략실장' }, { t: '외부 테스터 6명 계약', o: 'PMO 실장' } ] },
     { w: 'W2', tgt: 96.0, d: '12.14 ~ 12.18', items: [ { t: '결정 D1·D2 의결 기한', o: '운영위원회, 12.15', gate: true }, { t: '대리점 계약 전환 50% (M08)', o: '채널전략팀장' }, { t: '구축사 인력 연장 계약', o: '정보전략실장, 12.18' } ] },
-    { w: 'W3', tgt: 98.0, d: '12.21 ~ 12.25', items: [ { t: '거래처 코드 중복 정리 완료', o: '재무팀장' }, { t: 'S&OP 시범 운영 착수 (M07)', o: 'SCM본부장' }, { t: '통관 서류 사전 제출', o: '물류혁신팀장' } ] },
+    { w: 'W3', tgt: 98.0, d: '12.21 ~ 12.24', items: [ { t: '거래처 코드 중복 정리 완료', o: '재무팀장' }, { t: 'S&OP 시범 운영 착수 (M07)', o: 'SCM본부장' }, { t: '통관 서류 사전 제출', o: '물류혁신팀장' } ] },
     { w: 'W4', tgt: 99.5, d: '12.28 ~ 12.31', items: [ { t: '품목 마스터 정합률 99.5% 도달', o: '정보전략실장', gate: true }, { t: '통합 테스트 시나리오 승인', o: 'PMO 실장' }, { t: '1월 운영위원회 보고 준비', o: 'PMO' } ] }
   ]
 };
@@ -1516,7 +1531,7 @@ document.getElementById('ask-list').innerHTML = DATA.decisions.map(d => `<li><sp
   });
   P.m.forEach((m, i) => { g += T(X(i), base + 26, m, { fs: 15, c: i === li ? C.ink : C.muted, a: 'middle', mono: true, w: i === li ? 700 : 400 }); });
   g += `<rect x="${X(li)}" y="${Y(100) - 4}" width="${X(n - 1) - X(li)}" height="${base - Y(100) + 4}" fill="${C.canvas}"/>`;
-  g += T(X(li) + 10, Y(100) + 14, '앞으로의 계획', { fs: 15, c: C.muted });
+  g += T(X(li) + 10, Y(100) + 14, '향후 계획', { fs: 15, c: C.muted });
   g += `<line x1="${X(li)}" y1="${Y(100) - 4}" x2="${X(li)}" y2="${base}" stroke="${C.ink}" stroke-width="1.2" stroke-dasharray="4 3"/>`;
   g += `<polyline points="${P.plan.map((v, i) => `${X(i)},${Y(v)}`).join(' ')}" fill="none" stroke="${C.faint}" stroke-width="3"/>`;
   g += `<polyline points="${P.act.map((v, i) => `${X(i)},${Y(v)}`).join(' ')}" fill="none" stroke="${C.ink}" stroke-width="3.5"/>`;
@@ -1576,7 +1591,7 @@ document.getElementById('ask-list').innerHTML = DATA.decisions.map(d => `<li><sp
   // 여유 기간 계산 띠 (1주 = cw, 축척 일정)
   const by = 370, bh = 36;
   g += `<line x1="0" y1="${by - 22}" x2="${W}" y2="${by - 22}" stroke="${C.line}"/>`;
-  g += T(0, by + 4, '가동일 앞 여유 기간 계산', { fs: 16, w: 700 });
+  g += T(0, by + 4, '가동 전 여유 기간 계산', { fs: 16, w: 700 });
   g += T(0, by + 28, '칸 하나 = 1주', { fs: 15, c: C.muted });
   const cells = (x, k, fill, stroke, lab, sub) => {
     let s = '';
@@ -1599,7 +1614,7 @@ document.getElementById('ask-list').innerHTML = DATA.decisions.map(d => `<li><sp
   g += T(x + 18, by + 62, '남은 여유', { fs: 16, c: C.point, w: 700 });
   g += T(x + 18, by + 92, `${floatNow}주`, { fs: 26, c: C.point, w: 800 });
   g += T(x + 270, by + 62, '리허설에서 결함이 나오면', { fs: 15, c: C.ink2 });
-  g += T(x + 270, by + 86, '가동일이 바로 밀림', { fs: 15, c: C.ink2 });
+  g += T(x + 270, by + 86, '가동일이 바로 지연됨', { fs: 15, c: C.ink2 });
   mount('ch-cp', W, H, g);
 })();
 
@@ -1677,7 +1692,7 @@ document.getElementById('ask-list').innerHTML = DATA.decisions.map(d => `<li><sp
 
 /* ---------- 10 다음 4주 ---------- */
 // 주말 정합률 목표 tgt: 현재 91%에서 99.5%까지 (마지막 주가 관문)
-document.getElementById('weeks').innerHTML = DATA.weeks.map((w, i) => `<div class="wk"><div class="wh"><b>${w.w}</b><span class="mono">${w.d}</span></div><ul>${w.items.map(it => `<li class="${it.gate ? 'gate' : ''}">${it.t}<em>${it.o}</em></li>`).join('')}</ul><div class="tgt${i === DATA.weeks.length - 1 ? ' key' : ''}"><span>주말 정합률 목표</span><b>${w.tgt.toFixed(1)}<small>%</small></b></div></div>`).join('');
+document.getElementById('weeks').innerHTML = DATA.weeks.map((w, i) => `<div class="wk"><div class="wh"><b>${w.w}</b><span class="mono">${w.d}</span></div><ul>${w.items.map(it => `<li class="${it.gate ? 'gate' : ''}">${it.t}<em>${it.o}</em></li>`).join('')}</ul><div class="tgt${i === DATA.weeks.length - 1 ? ' key' : ''}"><span>주 마감 정합률 목표</span><b>${w.tgt.toFixed(1)}<small>%</small></b></div></div>`).join('');
 
 /* ---------- 근거 쪽 (손으로 쓰지 않는다). 슬라이드 안에는 쪽 번호와 장 번호를 두지 않는다 ---------- */
 const slides = [...document.querySelectorAll('.slide')], total = slides.length;

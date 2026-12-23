@@ -88,19 +88,34 @@ const out = {
 writeFileSync(OUT_PATH, JSON.stringify(out, null, 2) + '\n', 'utf8');
 console.log(`Wrote ${OUT_PATH} with ${entries.length} templates.`);
 
-// 사이트 카드의 장수(slides)를 template.json의 slide_count에 맞춘다. 손으로 고치지 않는다.
+// 사이트 카드의 장수(slides)와 소개 글(tagline), README의 소개 글을 template.json에 맞춘다. 손으로 고치지 않는다.
 const PAGE_PATH = join(REPO_ROOT, 'docs', 'index.html');
 const page = readFileSync(PAGE_PATH, 'utf8');
 let synced = page;
-for (const { slug, slide_count } of entries) {
+for (const { slug, slide_count, tagline } of entries) {
   const card = new RegExp(`(\\{slug:"${slug}",[\\s\\S]*?\\bslides:)\\d+`);
   if (!card.test(synced)) {
     console.error(`${slug}: docs/index.html에 카드가 없다`);
     process.exit(1);
   }
   synced = synced.replace(card, `$1${slide_count}`);
+  const line = new RegExp(`(\\{slug:"${slug}",[\\s\\S]*?\\btagline:")[^"]*`);
+  synced = synced.replace(line, (_, head) => head + tagline.replace(/"/g, "'"));
 }
 if (synced !== page) {
   writeFileSync(PAGE_PATH, synced, 'utf8');
-  console.log('Synced slide counts in docs/index.html.');
+  console.log('Synced slide counts and taglines in docs/index.html.');
+}
+
+const README_PATH = join(REPO_ROOT, 'README.md');
+const readme = readFileSync(README_PATH, 'utf8');
+let intro = readme;
+for (const { slug, tagline } of entries) {
+  const quote = new RegExp(`(\\(\\./docs/templates/${slug}/\\)(?:(?!\\n#|\\n> )[\\s\\S])*\\n> )[^\\n]*`);
+  if (!quote.test(intro)) console.warn(`${slug}: README에 소개 글이 없다`);
+  intro = intro.replace(quote, (_, head) => head + tagline);
+}
+if (intro !== readme) {
+  writeFileSync(README_PATH, intro, 'utf8');
+  console.log('Synced taglines in README.md.');
 }

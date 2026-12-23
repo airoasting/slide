@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -186,7 +186,7 @@
 
 ### 3.1 스토리라인
 
-덱은 이사회가 묻는 순서로 흐른다. 왜 지금인가(상황과 문제), 가치는 어디에 있는가, 무엇부터 할 것인가, 어떻게 운영하고 통제할 것인가, 얼마를 투자하고 무엇을 결정할 것인가. 요약 장 하나만 읽어도 결론, 금액, 회수 시점, 결정 사항을 알 수 있어야 한다. 헤드라인만 이어 읽으면 덱 전체의 논리가 서야 한다(헤드라인 테스트).
+덱은 이사회가 묻는 순서로 흐른다. AI 대응의 필요성(상황과 문제), 기능별 가치와 현재 역량, 과제 우선순위와 실행 순서, 운영 조직과 위험 통제, 투자 효과와 이사회 결정 사항. 요약 장 하나만 읽어도 결론, 금액, 회수 시점, 결정 사항을 알 수 있어야 한다. 헤드라인만 이어 읽으면 덱 전체의 논리가 서야 한다(헤드라인 테스트).
 
 본 템플릿의 시연 내용은 가상의 산업용 부품 제조사 "세온산업"(매출 3조 2,000억 원, 임직원 5,900명)의 AI 대응 전략이다. 모든 수치는 예시 가정치다. 사용자 콘텐츠로 바꿀 때 이 회사명과 숫자를 남기지 않는다.
 
@@ -197,7 +197,7 @@
 | 1 | 표지 | `.slide.dark > .cover` | 보고 주제와 핵심 주장 | 브리핑 맥락(eyebrow), 덱 제목(명사구, 강조 span), 핵심 주장 문장(순효과 기준), 기밀 등급과 날짜, 가정치 표기 | 필수 | 그대로 |
 | 2 | 아젠다 | `.agenda-list > .agenda-item` | 의사결정 순서 안내 | 항목 5개 안팎. 번호, 질문형 제목, 한 줄 설명 | 필수 | 그대로 |
 | 3 | 요약(상황, 문제, 해법) | `.scr > .scr-row`, 해법 행 `.key` | 덱 전체 결론을 한 장에 | 행마다 태그, 결론 문장, 근거 1~2문장, 대표 숫자와 라벨 | 필수 | 그대로 |
-| 4 | 왜 지금인가 | `.split` + SVG 선 그래프 + `.stat-stack` | 실적 추세와 외부 압력 | 연도별 자사와 비교군 지표, 최신 격차, 외부 압력 통계 3개 | 선택 | 추세와 외부 압력이 있는 주제면 지표만 바꿈(가격은 판가와 원가, M&A는 시장 점유율) |
+| 4 | 대응 필요성 | `.split` + SVG 선 그래프 + `.stat-stack` | 실적 추세와 외부 압력 | 연도별 자사와 비교군 지표, 최신 격차, 외부 압력 통계 3개 | 선택 | 추세와 외부 압력이 있는 주제면 지표만 바꿈(가격은 판가와 원가, M&A는 시장 점유율) |
 | 5 | 이슈 트리 | `.tree`, `.tree-branch`, `.tree-hyp`, `.chip` | 핵심 질문을 MECE로 나누고 가설을 판정 | 핵심 질문 1개, 쟁점 3개, 가설 6개, 판정(검증, 조건부, 기각), 근거 수치 | 선택 | 핵심 질문을 가설로 나눌 수 있으면 어떤 주제든 씀 |
 | 6 | 가치 폭포 | SVG 폭포 차트 | 기능별 총효과와 합계 | 기능별 금액(큰 순서), 막대 아래 "관련 비용 N억 원"과 "효과율 N%" 두 줄, 합계, 상위 항목 묶음 강조, 주석에 순효과 | 선택 | 구성과 합계를 보이는 주제(원가 절감은 항목별 절감액, 가격은 제품군별 마진 효과) |
 | 7 | 성숙도 진단 | SVG 덤벨 차트 | 현재와 목표 사이 격차 | 영역 5개, 현재 점수, 목표 점수, 비교 기준 점수, 격차 | 선택 | 현재와 목표의 격차가 있는 역량이면 무엇이든(공급망, 디지털, 조직 역량) |
@@ -261,10 +261,10 @@
 ### 5.1 헤드라인 (`.action-title`)
 
 - 콘텐츠 장 헤드라인은 결론 한 문장이고 `~함` 또는 `~임`으로 끝난다. 동사에 `~함`을 붙이는 형태를 먼저 쓴다(하락함, 개선함, 차지함, 요청함). "~한 상태임" 같은 빈 명사 종결, `~음`, `~움`, `~남`, `~짐`, `~됨` 종결은 헤드라인에 쓰지 않는다. 이 종결 규칙은 헤드라인(그리고 표지 부제와 마무리 명제)의 범위이고, 본문, 카드, 표 문장의 종결은 §5.3을 따른다.
-- 숫자, 방향, 시점을 넣는다. 좋은 예: "이익률은 4년간 2.5%p 하락했고 경쟁사 AI 전환과 고객 요구가 압력을 더함". 나쁜 예: "수익성 현황", "AI 도입 필요성 분석".
-- 주어와 술어를 맞춘다. 숫자 명사(투자, 위험, 로드맵)를 행위 동사의 주어로 두지 않는다. 나쁜 예: "투자 1,350억 원은 2029년 2분기에 회수하고". 좋은 예: "투자 1,350억 원을 2029년 2분기에 회수하고 5년 NPV는 1,543억 원임", "18개월 로드맵의 첫 6개월에 플랫폼 구축과 웨이브 1 시범을 함께 진행함".
-- 과정만 말하는 헤드라인("가설 6개로 나눠 검증함")은 쓰지 않고 판정을 올린다("가치와 회수 가능성은 검증됐으나 데이터가 모자라 확산 전 기반 투자가 필요함").
-- 장의 데이터가 받치지 않는 인과("원가를 가격에 넘기지 못해")를 쓰지 않는다. 원인을 말하려면 그 근거 지표를 같은 장에 둔다. 장에 영역이 둘이면(추세와 외부 압력) 헤드라인이 둘을 함께 말한다.
+- 숫자, 방향, 시점을 넣는다. 좋은 예: "영업이익률은 4년간 2.5%p 하락해 선도 기업보다 2.8%p 낮은 수준임". 나쁜 예: "수익성 현황", "AI 도입 필요성 분석".
+- 주어와 술어를 맞춘다. 숫자 명사(투자, 위험, 로드맵)를 행위 동사의 주어로 두지 않는다. 나쁜 예: "투자 1,350억 원은 2029년 2분기에 회수하고". 좋은 예: "투자 1,350억 원을 2029년 2분기에 회수하고 5년 NPV는 1,543억 원임", "첫 6개월에 플랫폼 1단계 구축과 웨이브 1 시범을 병행함".
+- 과정만 말하는 헤드라인("가설 6개로 나눠 검증함")은 쓰지 않고 판정을 올린다("가치와 회수 가능성은 검증됐으나 확산 전 데이터 기반 투자가 필요함").
+- 장의 데이터가 받치지 않는 인과("원가를 가격에 넘기지 못해")를 쓰지 않는다. 원인을 말하려면 그 근거 지표를 같은 장에 둔다. 장에 영역이 둘이면(추세와 외부 압력) 헤드라인은 핵심 결론 하나만 말하고, 나머지는 서브타이틀에 대상과 단위로 밝힌다.
 - 헤드라인은 1600×900에서 한 줄이다(§2.3 폭 추정식으로 1,400px 이하). 넘치면 수식어를 덜어 줄인다. 주어와 술어가 맞물리는지 읽어 본다.
 - 과장어(혁신적, 획기적, 게임 체인저, 압도적)를 쓰지 않는다.
 - 아젠다 장만 헤드라인을 "아젠다"로 둔다. 항목은 하나씩 박스에 담고, 항목 앞에 선이나 틱을 두지 않는다.
@@ -278,7 +278,7 @@
 
 ### 5.3 본문, 카드, 표
 
-- 본문, 카드, 표의 문장은 명사형 종결로 끝낸다. `~함`, `~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ` 전체(있음, 없음, 막음, 넣음, 메움, 나눔, 거침, 돌아섬)를 허용한다. `~함`으로 바꾸면 어색해지는 동사에 억지로 `~함`을 붙이지 않는다. 헤드라인의 종결 제한(§5.1)은 본문에 적용하지 않는다. `~다`, `~습니다` 같은 문장형 종결과 섞지 않는다. 라벨, 축 이름, 범례, 표 머리, 출처는 명사구로 끝낸다.
+- 본문, 카드, 표의 문장은 명사형 종결로 끝낸다. `~함`, `~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ` 전체(있음, 없음, 막음, 넣음, 메움, 나눔, 거침, 돌아섬)를 허용한다. `~함`으로 바꾸면 어색해지는 동사에 억지로 `~함`을 붙이지 않는다. 헤드라인의 종결 제한(§5.1)은 본문에 적용하지 않는다. `~다`, `~습니다` 같은 문장형 종결과 섞지 않는다. 인용, 편지, 사과, 감사 인사는 예외로 높임말 `~습니다`를 쓴다("감사함"이 아니라 "감사합니다"). 라벨, 축 이름, 범례, 표 머리, 출처는 명사구로 끝낸다.
 - 카드 제목은 명사구나 짧은 문장, 근거는 1~2문장이다. 같은 서술어를 덱 안에서 4회 넘게 쓰지 않는다(헤드라인과 본문의 동사 서술어를 센다. 계사 `~임`과 주석, 출처는 세지 않는다).
 - 도구 명사(지표, 시스템, 데이터, 플랫폼)를 사람 동사의 주어로 세우지 않는다.
 - 수량은 "명사 + 수" 순서로 쓴다(과제 12개, 통제 12개).
@@ -288,12 +288,12 @@
 
 | 장 | 구성 요소 | 상한 | 시연 덱 최댓값 |
 |---|---|---|---|
-| 3 | 요약 행 결론(`.scr-title`, 한 줄) | 34자 | "AI 시범 과제 9개가 흩어져 있고 전사로 확산한 과제는 없음" |
+| 3 | 요약 행 결론(`.scr-title`, 한 줄) | 34자 | "AI 시범 과제 9개 가운데 전사로 확산한 과제는 없음" |
 | 3 | 요약 행 근거(`.scr-text`, 두 줄) | 144자 | 해법 행 근거 |
 | 5 | 가설 칸(`.tree-hyp-text`, 한 줄) | 37자 | "용이성이 높은 과제 5개만으로 총효과 연 490억 원을 낼 수 있음" |
 | 8 | 우선순위 목록 과제명(`.uc-row b`) | 12자 | "견적·제안서 자동 작성" |
 | 9 | 웨이브 과제명(`.wv-row`, 칸 폭 12.5cqi) | 12자 | 같은 과제명 |
-| 11 | 위험 표 통제 한 줄(`.ctl li`) | 27자 | "사내 전용 환경만 쓰고 외부 학습을 계약으로 막음" |
+| 11 | 위험 표 통제 한 줄(`.ctl li`) | 27자 | "사내 전용 환경만 사용하고 외부 학습을 금지함" |
 | 14 | 간트 막대 글자(`.g-bar`) | 막대 칸 수 × 약 4자, 최대 21자 | 3칸 막대 11자, 16칸 막대 21자 |
 | 14 | 점검 지표(`.g-kpi span`, 두 줄) | 52자 | 2027년 6월 점검 문구 |
 | 15 | 결정 카드 전체(머리, 제목, 요청 내용, 첫 조치, 시행 시점) | 150자 | 결정 01 카드 141자(innerText 기준, 공백 포함) |
@@ -386,7 +386,7 @@ PPTX 모드에서는 다음도 확인한다.
 - `python-pptx`를 기본으로 쓴다. 슬라이드 크기는 `Inches(13.333) × Inches(7.5)`이고 HTML 한 장이 PPTX 한 장이다.
 - 색은 §2.1 RGB를 그대로 쓴다. `RGBColor(0x05, 0x1C, 0x2C)`(navy), `RGBColor(0x22, 0x51, 0xFF)`(blue), `RGBColor(0x4D, 0xAC, 0xEA)`(blue-mid), `RGBColor(0x9B, 0xB3, 0xC8)`(blue-pale), `RGBColor(0xCD, 0xD6, 0xDF)`(line), `RGBColor(0x5D, 0x6F, 0x80)`(muted), `RGBColor(0xC0, 0x39, 0x2B)`(warn).
 - 글꼴은 Latin과 East Asian 모두 `Pretendard`로 지정한다(`<a:latin>`과 `<a:ea>`를 함께 적는다). 다른 폴백 글꼴을 직접 지정하지 않는다.
-- 크기는 1600px 폭 슬라이드를 13.333in(960pt)로 옮긴 비율, 1px = 0.6pt로 환산한다. 헤드라인 28pt Bold(46.4px), 서브타이틀 14.5pt Bold(navy, 24px), 카드와 항목 제목 13.5pt Bold(22.4px), 본문 10pt(16px), 라벨 9pt(15.2px), 주석과 출처 7.5pt muted(12px)로 옮긴다. 주석과 출처 외의 글자는 9pt 이상이다(HTML의 15px 하한). 헤드라인 위 강조 막대는 폭 1.0in, 높이 4pt, blue다.
+- 크기는 1600px 폭 슬라이드를 13.333in(960pt)로 옮긴 비율, 1px = 0.6pt로 환산한다. 표지 제목 48pt SemiBold(80px), 마무리 명제 29pt Bold(48px), 헤드라인 28pt Bold(46.4px), 서브타이틀 14.5pt Bold(navy, 24px), 카드와 항목 제목 13.5pt Bold(22.4px), 본문 10pt(16px), 라벨 9pt(15.2px), 주석과 출처 7.5pt muted(12px)로 옮긴다. 주석과 출처 외의 글자는 9pt 이상이다(HTML의 15px 하한). 헤드라인 위 강조 막대는 폭 1.0in, 높이 4pt, blue다.
 - 차트 매핑: 선 그래프는 `XL_CHART_TYPE.LINE_MARKERS`, 폭포는 투명 기준 계열을 둔 `COLUMN_STACKED`, 덤벨과 버블 매트릭스는 `XY_SCATTER`(버블은 `BUBBLE`), 복합 차트는 막대 차트 위에 선 계열을 겹치고, 토네이도는 기준안을 원점으로 한 `BAR_STACKED`, 간트는 도형 사각형으로 그린다. 값 라벨을 켜고 격자는 line 색으로 옅게 둔다.
 - 요약, 이슈 트리, 운영 모델, 위험 표, 결정 요청은 도형과 표(`shapes.add_table`)로 그린다. 쪽 번호 텍스트 박스를 만들지 않는다.
 - §5 카피 규칙과 §6 숫자 대조는 PPTX에도 그대로 적용한다. 파일명 기본값은 `consulting-deck-<주제 슬러그>.pptx`다. Pretendard가 없는 PC에서는 시스템 글꼴로 대체된다고 한 줄 알린다.
@@ -777,7 +777,7 @@ PPTX 모드에서는 다음도 확인한다.
       <div>
         <div class="cover-eyebrow">이사회 보고 · AI 대응 전략</div>
         <h1 class="cover-title">세온산업 AI 대응 전략<br/><span class="accent">3개년 전사 전환안</span></h1>
-        <p class="action-sub">3년간 1,350억 원을 투자해 2030년부터 운영비를 빼고도 연 880억 원의 이익을 개선하는 과제 12개와 실행 체계를 제안함</p>
+        <p class="action-sub">3년간 1,350억 원을 투자해 2030년부터 운영비 차감 후 연 880억 원의 이익을 개선하는 과제 12개와 실행 체계를 제안함</p>
       </div>
       <div class="cover-foot">
         <div>대외비 · 이사회 보고용<br/><span style="opacity:0.7">2026년 12월</span></div>
@@ -799,36 +799,36 @@ PPTX 모드에서는 다음도 확인한다.
         <div class="agenda-item">
           <div class="agenda-num">01</div>
           <div>
-            <div class="agenda-title">왜 지금 AI인가</div>
-            <div class="agenda-desc">이익률 하락과 AI 압력, 핵심 질문과 가설 판정</div>
+            <div class="agenda-title">AI 대응의 필요성</div>
+            <div class="agenda-desc">이익률 하락과 외부 압력, 핵심 질문과 가설 검증 결과</div>
           </div>
         </div>
         <div class="agenda-item">
           <div class="agenda-num">02</div>
           <div>
-            <div class="agenda-title">가치는 어디에 있는가</div>
+            <div class="agenda-title">기능별 가치와 현재 역량</div>
             <div class="agenda-desc">기능별 총효과 1,180억 원과 AI 성숙도 진단</div>
           </div>
         </div>
         <div class="agenda-item">
           <div class="agenda-num">03</div>
           <div>
-            <div class="agenda-title">무엇부터 할 것인가</div>
+            <div class="agenda-title">과제 우선순위와 실행 순서</div>
             <div class="agenda-desc">과제 12개의 우선순위와 3개 웨이브</div>
           </div>
         </div>
         <div class="agenda-item">
           <div class="agenda-num">04</div>
           <div>
-            <div class="agenda-title">어떻게 운영하고 통제할 것인가</div>
+            <div class="agenda-title">운영 조직과 위험 통제</div>
             <div class="agenda-desc">AI 전략실과 기능별 스쿼드, 위험 통제 12개</div>
           </div>
         </div>
         <div class="agenda-item">
           <div class="agenda-num">05</div>
           <div>
-            <div class="agenda-title">얼마를 투자하고 무엇을 결정할 것인가</div>
-            <div class="agenda-desc">투자 효과와 민감도, 18개월 로드맵, 이사회 결정 사항 3건</div>
+            <div class="agenda-title">투자 효과와 이사회 결정 사항</div>
+            <div class="agenda-desc">투자 회수와 민감도, 18개월 로드맵, 승인 요청 3건</div>
           </div>
         </div>
       </div>
@@ -849,8 +849,8 @@ PPTX 모드에서는 다음도 확인한다.
         <div class="scr-row">
           <div class="scr-tag">상황</div>
           <div>
-            <div class="scr-title">매출은 늘었지만 영업이익률은 4년 연속 하락함</div>
-            <p class="scr-text">2025년 매출은 3조 2,000억 원으로 늘었으나, 영업이익률은 2021년 8.6%에서 6.1%로 2.5%p 하락함.</p>
+            <div class="scr-title">매출은 증가했으나 영업이익률은 4년 연속 하락함</div>
+            <p class="scr-text">2025년 매출은 3조 2,000억 원으로 증가했으나, 영업이익률은 2021년 8.6%에서 6.1%로 2.5%p 하락함.</p>
           </div>
           <div>
             <div class="scr-num">6.1<small>%</small></div>
@@ -860,8 +860,8 @@ PPTX 모드에서는 다음도 확인한다.
         <div class="scr-row">
           <div class="scr-tag">문제</div>
           <div>
-            <div class="scr-title">AI 시범 과제 9개가 흩어져 있고 전사로 확산한 과제는 없음</div>
-            <p class="scr-text">시범 과제 9개는 기능마다 따로 운영돼 공통 데이터와 플랫폼을 쓰지 못함. 데이터 1.8점, 거버넌스 1.5점(5점 척도)이라 확산을 받치지 못함.</p>
+            <div class="scr-title">AI 시범 과제 9개 가운데 전사로 확산한 과제는 없음</div>
+            <p class="scr-text">시범 과제 9개는 기능별로 개별 운영되어 공통 데이터와 플랫폼을 활용하지 못함. 데이터(1.8점)와 거버넌스(1.5점) 성숙도가 낮아 전사 확산 기반이 부족함.</p>
           </div>
           <div>
             <div class="scr-num">1.8<small>점</small></div>
@@ -872,7 +872,7 @@ PPTX 모드에서는 다음도 확인한다.
           <div class="scr-tag">해법</div>
           <div>
             <div class="scr-title">과제 12개를 3개 웨이브로 실행하고 전담 조직 87명을 둠</div>
-            <p class="scr-text">총효과 연 1,180억 원에서 운영비 300억 원을 빼면 연 880억 원임. 영업이익률로 환산하면 2.75%p로, 2025년 기준 선도 기업과의 격차 2.8%p를 거의 해소함. 2029년 2분기에 투자를 회수하고 5년 NPV(순현재가치)는 1,543억 원임.</p>
+            <p class="scr-text">총효과 연 1,180억 원에서 운영비 300억 원을 차감하면 연 880억 원임. 영업이익률로 환산하면 2.75%p로, 2025년 기준 선도 기업과의 격차 2.8%p를 거의 해소함. 2029년 2분기에 투자를 회수하고 5년 NPV(순현재가치)는 1,543억 원임.</p>
           </div>
           <div>
             <div class="scr-num">880<small>억 원</small></div>
@@ -882,15 +882,15 @@ PPTX 모드에서는 다음도 확인한다.
       </div>
       </div>
     </div>
-    <div class="source">주: 순효과는 2030년 총효과 1,180억 원에서 연 운영비 300억 원을 뺀 세전 금액이고, 이익률 환산은 2025년 매출 3조 2,000억 원 기준(880 ÷ 32,000 = 2.75%)이며 선도 기업의 추가 개선은 반영하지 않음. 가상 기업 사례이며 모든 수치는 예시 가정치임. 출처: 세온산업 재무제표(2021~2025년), AI 성숙도 진단(2026년 10월), 팀 재무 모델</div>
+    <div class="source">주: 순효과는 2030년 총효과 1,180억 원에서 연 운영비 300억 원을 차감한 세전 금액이고, 이익률 환산은 2025년 매출 3조 2,000억 원 기준(880 ÷ 32,000 = 2.75%)이며 선도 기업의 추가 개선은 반영하지 않음. 가상 기업 사례이며 모든 수치는 예시 가정치임. 출처: 세온산업 재무제표(2021~2025년), AI 성숙도 진단(2026년 10월), 팀 재무 모델</div>
   </section>
 
-  <!-- Slide 4: 왜 지금인가 -->
+  <!-- Slide 4: AI 대응의 필요성 -->
   <section class="slide">
     <div class="body">
       <header class="hd">
       <div class="action-rule"></div>
-      <h2 class="action-title" data-hd="title">이익률은 4년간 2.5%p 하락했고 경쟁사 AI 전환과 고객 요구가 압력을 더함</h2>
+      <h2 class="action-title" data-hd="title">영업이익률은 4년간 2.5%p 하락해 선도 기업보다 2.8%p 낮은 수준임</h2>
       <p class="action-sub" data-hd="sub">영업이익률 추이(%, 2021~2025년)와 외부 압력 지표 3개</p>
       </header>
       <div class="bd" data-hd="body">
@@ -955,7 +955,7 @@ PPTX 모드에서는 다음도 확인한다.
           </div>
           <div class="stat">
             <div class="stat-value">31%</div>
-            <div class="stat-label">AI로 줄일 수 있는 사무·기술직 업무 시간 비중(사내 조사 1,240명)</div>
+            <div class="stat-label">AI로 절감할 수 있는 사무·기술직 업무 시간 비중(사내 조사 1,240명)</div>
           </div>
         </div>
       </div>
@@ -969,34 +969,34 @@ PPTX 모드에서는 다음도 확인한다.
     <div class="body">
       <header class="hd">
       <div class="action-rule"></div>
-      <h2 class="action-title" data-hd="title">가치와 회수 가능성은 검증됐으나 데이터가 모자라 확산 전 기반 투자가 필요함</h2>
+      <h2 class="action-title" data-hd="title">가치와 회수 가능성은 검증됐으나 확산 전 데이터 기반 투자가 필요함</h2>
       <p class="action-sub" data-hd="sub">핵심 질문, 쟁점, 가설별 검증 결과와 근거(2026년 11월 기준)</p>
       </header>
       <div class="bd" data-hd="body">
       <div class="tree">
         <div class="tree-root">
           <div class="tree-label">핵심 질문</div>
-          <div class="tree-root-q">세온산업은 AI로 2030년부터 운영비를 빼고도 연&nbsp;800억&nbsp;원 이상의 이익을 개선할 수 있는가?</div>
+          <div class="tree-root-q">세온산업은 AI로 2030년부터 운영비 차감 후 연&nbsp;800억&nbsp;원 이상의 이익을 개선할 수 있는가?</div>
         </div>
         <div class="tree-branches">
           <div class="tree-branch">
-            <div class="tree-q"><div class="tree-label">가치</div><div class="tree-q-text">투자할 만큼 이익 개선 여지가 큰가?</div></div>
+            <div class="tree-q"><div class="tree-label">가치</div><div class="tree-q-text">투자 대비 이익 개선 효과가 충분한가?</div></div>
             <div class="tree-hyps">
-              <div class="tree-hyp"><div class="tree-hyp-text">운영비를 뺀 이익 개선(순효과)이 연 800억 원을 넘음</div><div class="chip ok">검증</div><div class="tree-ev">연 880억 원</div></div>
+              <div class="tree-hyp"><div class="tree-hyp-text">운영비를 차감한 이익 개선(순효과)이 연 800억 원을 넘음</div><div class="chip ok">검증</div><div class="tree-ev">연 880억 원</div></div>
               <div class="tree-hyp"><div class="tree-hyp-text">용이성이 높은 과제 5개만으로 총효과 연 490억 원을 낼 수 있음</div><div class="chip ok">검증</div><div class="tree-ev">총효과의 42%</div></div>
             </div>
           </div>
           <div class="tree-branch">
             <div class="tree-q"><div class="tree-label">역량</div><div class="tree-q-text">확산 역량을 갖출 수 있는가?</div></div>
             <div class="tree-hyps">
-              <div class="tree-hyp"><div class="tree-hyp-text">지금의 데이터와 플랫폼으로 확산을 받칠 수 있음</div><div class="chip no">기각</div><div class="tree-ev">데이터 1.8점</div></div>
-              <div class="tree-hyp"><div class="tree-hyp-text">현업이 과제를 맡아 운영할 조직을 만들 수 있음</div><div class="chip cond">조건부</div><div class="tree-ev">전담 87명 필요</div></div>
+              <div class="tree-hyp"><div class="tree-hyp-text">현재 데이터와 플랫폼으로 전사 확산이 가능함</div><div class="chip no">기각</div><div class="tree-ev">데이터 1.8점</div></div>
+              <div class="tree-hyp"><div class="tree-hyp-text">현업이 과제를 운영할 전담 조직을 구성할 수 있음</div><div class="chip cond">조건부</div><div class="tree-ev">전담 87명 필요</div></div>
             </div>
           </div>
           <div class="tree-branch">
             <div class="tree-q"><div class="tree-label">경제성과 위험</div><div class="tree-q-text">투자를 회수하고 위험을 통제할 수 있는가?</div></div>
             <div class="tree-hyps">
-              <div class="tree-hyp"><div class="tree-hyp-text">3년 안에 누적 순현금흐름이 흑자로 돌아섬</div><div class="chip ok">검증</div><div class="tree-ev">2029년 2분기</div></div>
+              <div class="tree-hyp"><div class="tree-hyp-text">3년 안에 누적 순현금흐름이 흑자로 전환됨</div><div class="chip ok">검증</div><div class="tree-ev">2029년 2분기</div></div>
               <div class="tree-hyp"><div class="tree-hyp-text">정확성, 보안, 규제, 수용 위험을 통제할 수 있음</div><div class="chip cond">조건부</div><div class="tree-ev">통제 12개 필요</div></div>
             </div>
           </div>
@@ -1004,7 +1004,7 @@ PPTX 모드에서는 다음도 확인한다.
       </div>
       </div>
     </div>
-    <div class="source">주: 검증은 공통 기반 520억 원 투자를 넣은 기준안 재무 모델에서 성립하는 가설이고, 조건부는 재무 모델에 비용을 반영했으나 실행 조건(전담 87명 확보, 통제 12개 운영)을 충족해야 성립하는 가설임. 웨이브 1은 용이성 3.5점 이상 과제 5개(연 490억 원, 총효과의 42%). 출처: 기능별 워크숍(2026년 10~11월), AI 성숙도 진단(2026년 10월), 팀 재무 모델</div>
+    <div class="source">주: 검증은 공통 기반 520억 원 투자를 반영한 기준안 재무 모델에서 성립하는 가설이고, 조건부는 재무 모델에 비용을 반영했으나 실행 조건(전담 87명 확보, 통제 12개 운영)을 충족해야 성립하는 가설임. 웨이브 1은 용이성 3.5점 이상 과제 5개(연 490억 원, 총효과의 42%). 출처: 기능별 워크숍(2026년 10~11월), AI 성숙도 진단(2026년 10월), 팀 재무 모델</div>
   </section>
 
   <!-- Slide 6: 가치 폭포 차트 -->
@@ -1064,7 +1064,7 @@ PPTX 모드에서는 다음도 확인한다.
 </svg>
       </div>
     </div>
-    <div class="source">주: 총효과는 운영비 차감 전 세전 금액이며, 2030년부터 운영비 연 300억 원을 빼면 순효과는 연 880억 원임. 효과율은 2025년 관련 비용(기능별 인건비와 운영비, 구매는 간접 구매 지출, 생산·품질은 제조 간접비) 대비 총효과. 영업은 수주 증가분의 공헌이익 포함. 효율 효과는 채용 억제와 재배치로 실현. 예시 가정치임. 출처: 기능별 워크숍(2026년 10~11월), 사내 업무 시간 조사(2026년 9월, 1,240명), 팀 분석</div>
+    <div class="source">주: 총효과는 운영비 차감 전 세전 금액이며, 2030년부터 운영비 연 300억 원을 차감하면 순효과는 연 880억 원임. 효과율은 2025년 관련 비용(기능별 인건비와 운영비, 구매는 간접 구매 지출, 생산·품질은 제조 간접비) 대비 총효과. 영업은 수주 증가분의 공헌이익 포함. 효율 효과는 채용 억제와 재배치로 실현. 예시 가정치임. 출처: 기능별 워크숍(2026년 10~11월), 사내 업무 시간 조사(2026년 9월, 1,240명), 팀 분석</div>
   </section>
 
   <!-- Slide 7: 성숙도 진단 -->
@@ -1072,7 +1072,7 @@ PPTX 모드에서는 다음도 확인한다.
     <div class="body">
       <header class="hd">
       <div class="action-rule"></div>
-      <h2 class="action-title" data-hd="title">데이터와 거버넌스 성숙도가 목표보다 2점 이상 낮아 전사 확산의 걸림돌임</h2>
+      <h2 class="action-title" data-hd="title">데이터와 거버넌스 성숙도는 전사 확산 목표보다 2점 이상 부족함</h2>
       <p class="action-sub" data-hd="sub">AI 성숙도 5개 영역의 현재, 목표, 선도 기업 수준(5점 척도)</p>
       </header>
       <div class="bd" data-hd="body">
@@ -1149,7 +1149,7 @@ PPTX 모드에서는 다음도 확인한다.
 </svg>
       </div>
     </div>
-    <div class="source">주: 1점은 시범 단계, 5점은 전사 운영 단계. 목표는 2028년 말 웨이브 3 확산에 필요한 수준이라 현재 선도 기업 수준보다 높게 잡음. 선도 기업 수준은 비교를 위한 예시 가정치. 출처: AI 성숙도 진단(2026년 10월, 임원 인터뷰 32명과 시스템 점검), 팀 분석</div>
+    <div class="source">주: 1점은 시범 단계, 5점은 전사 운영 단계. 목표는 2028년 말 웨이브 3 확산에 필요한 수준이라 현재 선도 기업 수준보다 높게 설정함. 선도 기업 수준은 비교를 위한 예시 가정치. 출처: AI 성숙도 진단(2026년 10월, 임원 인터뷰 32명과 시스템 점검), 팀 분석</div>
   </section>
 
   <!-- Slide 8: 가치·용이성 버블 차트 -->
@@ -1242,14 +1242,14 @@ PPTX 모드에서는 다음도 확인한다.
     <div class="body">
       <header class="hd">
       <div class="action-rule"></div>
-      <h2 class="action-title" data-hd="title">과제 12개를 용이성에 따라 3개 웨이브로 나누고 5개에 먼저 착수함</h2>
+      <h2 class="action-title" data-hd="title">과제 12개를 3개 웨이브로 나누고 용이성이 높은 5개에 우선 착수함</h2>
       <p class="action-sub" data-hd="sub">웨이브별 과제, 연간 가치와 투자 배분(억 원), 착수 시점과 착수·확산 조건</p>
       </header>
       <div class="bd" data-hd="body">
       <div class="strategy-grid">
         <div class="strategy-card pick">
           <div class="card-header">웨이브 1 · 2027년 1월 착수 · 용이성 3.5점 이상</div>
-          <div class="card-title">데이터가 준비돼 바로 쓰는 과제</div>
+          <div class="card-title">데이터가 준비되어 즉시 착수하는 과제</div>
           <div class="card-rule"></div>
           <div class="wv-rows">
             <div class="wv-row"><span class="dot w1">1</span><span>견적·제안서 자동 작성</span><div class="wv-track"><div class="wv-fill" style="width:75%"></div></div><span class="wv-val">120</span></div>
@@ -1266,7 +1266,7 @@ PPTX 모드에서는 다음도 확인한다.
         </div>
         <div class="strategy-card wv2">
           <div class="card-header">웨이브 2 · 2027년 7월 착수 · 용이성 3.0~3.4점</div>
-          <div class="card-title">데이터 기반을 넓히는 과제</div>
+          <div class="card-title">데이터 기반을 확대하는 과제</div>
           <div class="card-rule"></div>
           <div class="wv-rows">
             <div class="wv-row"><span class="dot w2">8</span><span>비전 품질 검사</span><div class="wv-track"><div class="wv-fill" style="width:87.5%"></div></div><span class="wv-val">140</span></div>
@@ -1296,7 +1296,7 @@ PPTX 모드에서는 다음도 확인한다.
           </div>
         </div>
       </div>
-      <p class="bd-note">공통 기반(플랫폼, 데이터, 거버넌스) <b>520억 원</b>을 더하면 3년 투자 합계는 <b>1,350억 원</b>임</p>
+      <p class="bd-note">공통 기반(플랫폼, 데이터, 거버넌스) <b>520억 원</b>을 포함한 3년 투자 합계는 <b>1,350억 원</b>임</p>
       </div>
     </div>
     <div class="source">주: 연간 가치는 2030년 연환산 총효과(운영비 차감 전)이며 막대 길이는 과제별 연간 가치(최대 160억 원 기준). 착수와 확산 조건은 18개월 로드맵의 점검 시점과 같음. 모든 수치는 예시 가정치임. 출처: 과제 평가 워크숍(2026년 11월), 팀 재무 모델</div>
@@ -1307,7 +1307,7 @@ PPTX 모드에서는 다음도 확인한다.
     <div class="body">
       <header class="hd">
       <div class="action-rule"></div>
-      <h2 class="action-title" data-hd="title">AI 전략실이 표준과 플랫폼을 맡고 기능별 스쿼드 6개가 과제를 실행함</h2>
+      <h2 class="action-title" data-hd="title">AI 전략실이 표준과 플랫폼을 담당하고 기능별 스쿼드 6개가 과제를 실행함</h2>
       <p class="action-sub" data-hd="sub">AI 운영 모델의 조직 구성과 역할 분담, 전담 인원(명, 2027년 말 기준)</p>
       </header>
       <div class="bd" data-hd="body">
@@ -1337,7 +1337,7 @@ PPTX 모드에서는 다음도 확인한다.
         </div>
         <div class="om-side">
           <div class="om-block">
-            <div class="card-section-label">AI 전략실이 정하는 것</div>
+            <div class="card-section-label">AI 전략실의 결정 사항</div>
             <ul class="card-section-list">
               <li>공통 플랫폼과 모델 사용 표준</li>
               <li>데이터 접근 권한과 보안 기준</li>
@@ -1345,7 +1345,7 @@ PPTX 모드에서는 다음도 확인한다.
             </ul>
           </div>
           <div class="om-block">
-            <div class="card-section-label">기능별 스쿼드가 책임지는 것</div>
+            <div class="card-section-label">기능별 스쿼드의 책임 사항</div>
             <ul class="card-section-list">
               <li>과제 선정과 효과 달성(기능 임원 KPI 반영)</li>
               <li>업무 절차 재설계와 현장 적용</li>
@@ -1368,7 +1368,7 @@ PPTX 모드에서는 다음도 확인한다.
     <div class="body">
       <header class="hd">
       <div class="action-rule"></div>
-      <h2 class="action-title" data-hd="title">과제를 단계마다 승인 관문으로 거르고 4대 위험을 통제 12개로 관리함</h2>
+      <h2 class="action-title" data-hd="title">승인 관문 4단계와 통제 12개로 4대 위험을 관리함</h2>
       <p class="action-sub" data-hd="sub">위험 4개의 발생 가능성과 영향, 핵심 통제, 책임 조직, 관리 지표</p>
       </header>
       <div class="bd" data-hd="body">
@@ -1388,7 +1388,7 @@ PPTX 모드에서는 다음도 확인한다.
             <td class="rk"><b>정확성</b>잘못된 생성 결과와 오판</td>
             <td class="c"><span class="lv hi">높음</span></td>
             <td class="c"><span class="lv mid">중간</span></td>
-            <td><ul class="ctl"><li>고객에게 나가는 결과물은 담당자가 검토함</li><li>과제별 정확도 기준을 정하고 출시 전 시험함</li><li>답변마다 근거 문서를 연결해 보여 줌</li></ul></td>
+            <td><ul class="ctl"><li>고객에게 제공하는 결과물은 담당자가 검토함</li><li>과제별 정확도 기준을 정하고 출시 전 시험함</li><li>답변마다 근거 문서를 함께 제시함</li></ul></td>
             <td>AI 전략실 모델·운영팀</td>
             <td class="kpi">오류율 2% 이하</td>
           </tr>
@@ -1396,7 +1396,7 @@ PPTX 모드에서는 다음도 확인한다.
             <td class="rk"><b>정보보안</b>설계·고객 정보 유출</td>
             <td class="c"><span class="lv mid">중간</span></td>
             <td class="c"><span class="lv hi">높음</span></td>
-            <td><ul class="ctl"><li>사내 전용 환경만 쓰고 외부 학습을 계약으로 막음</li><li>데이터 등급별로 접근 권한을 나눔</li><li>입력과 출력 기록을 보관하고 분기마다 감사함</li></ul></td>
+            <td><ul class="ctl"><li>사내 전용 환경만 사용하고 외부 학습을 금지함</li><li>데이터 등급별로 접근 권한을 구분함</li><li>입력과 출력 기록을 보관하고 분기마다 감사함</li></ul></td>
             <td>정보보호실</td>
             <td class="kpi">유출 사고 0건</td>
           </tr>
@@ -1404,7 +1404,7 @@ PPTX 모드에서는 다음도 확인한다.
             <td class="rk"><b>규제·책임</b>개인정보, 저작권, 기술 보호</td>
             <td class="c"><span class="lv mid">중간</span></td>
             <td class="c"><span class="lv hi">높음</span></td>
-            <td><ul class="ctl"><li>시범 승인 전에 법무 검토를 거침</li><li>외부로 나가는 결과물마다 책임자를 지정함</li><li>규제 변화를 분기마다 점검해 정책에 반영함</li></ul></td>
+            <td><ul class="ctl"><li>시범 승인 전에 법무 검토를 완료함</li><li>외부에 배포하는 결과물마다 책임자를 지정함</li><li>규제 변화를 분기마다 점검해 정책에 반영함</li></ul></td>
             <td>법무팀</td>
             <td class="kpi">사전 검토율 100%</td>
           </tr>
@@ -1412,7 +1412,7 @@ PPTX 모드에서는 다음도 확인한다.
             <td class="rk"><b>조직 수용</b>현장 미사용과 고용 불안</td>
             <td class="c"><span class="lv hi">높음</span></td>
             <td class="c"><span class="lv hi">높음</span></td>
-            <td><ul class="ctl"><li>인력 재배치 원칙을 착수 전에 공개함</li><li>사무·기술직 2,800명에게 직무별 교육을 제공함</li><li>사용률을 기능 임원 KPI에 넣음</li></ul></td>
+            <td><ul class="ctl"><li>인력 재배치 원칙을 착수 전에 공개함</li><li>사무·기술직 2,800명에게 직무별 교육을 제공함</li><li>사용률을 기능 임원 KPI에 반영함</li></ul></td>
             <td>인사팀, 기능 임원</td>
             <td class="kpi">주간 사용률 70% 이상(2028년 말)</td>
           </tr>
@@ -1507,7 +1507,7 @@ PPTX 모드에서는 다음도 확인한다.
       </div>
       </div>
     </div>
-    <div class="source">주: 세전 기준. 효과 실현율(2027~2029년)은 웨이브 1이 40, 90, 100%, 웨이브 2가 0, 50, 90%, 웨이브 3이 0, 20, 60%. 운영비는 2029년 230억 원, 2030년부터 연 300억 원이며 전담 87명 인건비와 교육, 변화관리 비용을 넣고 구조조정 비용은 없음. NPV와 IRR은 2026년 말 기준 연말 할인. 예시 가정치임. 출처: 팀 재무 모델</div>
+    <div class="source">주: 세전 기준. 효과 실현율(2027~2029년)은 웨이브 1이 40, 90, 100%, 웨이브 2가 0, 50, 90%, 웨이브 3이 0, 20, 60%. 운영비는 2029년 230억 원, 2030년부터 연 300억 원이며 전담 87명 인건비와 교육, 변화관리 비용을 포함하고 구조조정 비용은 제외함. NPV와 IRR은 2026년 말 기준 연말 할인. 예시 가정치임. 출처: 팀 재무 모델</div>
   </section>
 
   <!-- Slide 13: 민감도 -->
@@ -1571,7 +1571,7 @@ PPTX 모드에서는 다음도 확인한다.
           </div>
           <div class="stat">
             <div class="stat-value">491<small>억 원</small></div>
-            <div class="stat-label">효과가 6개월 늦어질 때 줄어드는 NPV(투자 일정 유지)</div>
+            <div class="stat-label">효과가 6개월 지연될 때 감소하는 NPV(투자 일정 유지)</div>
           </div>
         </div>
       </div>
@@ -1585,7 +1585,7 @@ PPTX 모드에서는 다음도 확인한다.
     <div class="body">
       <header class="hd">
       <div class="action-rule"></div>
-      <h2 class="action-title" data-hd="title">18개월 로드맵의 첫 6개월에 플랫폼 구축과 웨이브 1 시범을 함께 진행함</h2>
+      <h2 class="action-title" data-hd="title">첫 6개월에 플랫폼 1단계 구축과 웨이브 1 시범을 병행함</h2>
       <p class="action-sub" data-hd="sub">과제별 일정과 이정표, 시점별 관리 지표(2027년 1월~2028년 6월)</p>
       </header>
       <div class="bd" data-hd="body">
@@ -1634,7 +1634,7 @@ PPTX 모드에서는 다음도 확인한다.
       </div>
       </div>
     </div>
-    <div class="source">주: 연환산 효과는 해당 월의 총효과를 12개월로 환산한 값으로, 월별 효과의 연도 합은 2027년 196억 원, 2028년 669억 원(투자와 효과 장의 연도별 효과)과 같음. 웨이브 2 시범 효과는 2027년 재무 모델에 넣지 않음. 이정표는 해당 월 말. 출처: 팀 실행 계획안(2026년 11월), 팀 재무 모델</div>
+    <div class="source">주: 연환산 효과는 해당 월의 총효과를 12개월로 환산한 값으로, 월별 효과의 연도 합은 2027년 196억 원, 2028년 669억 원(투자와 효과 장의 연도별 효과)과 같음. 웨이브 2 시범 효과는 2027년 재무 모델에 반영하지 않음. 이정표는 해당 월 말. 출처: 팀 실행 계획안(2026년 11월), 팀 재무 모델</div>
   </section>
 
   <!-- Slide 15: 이사회 결정 요청 -->
@@ -1667,7 +1667,7 @@ PPTX 모드에서는 다음도 확인한다.
           <div class="card-title">CAIO 선임과 AI 전략실 45명 신설</div>
           <div class="card-rule"></div>
           <div class="card-section-label">요청 내용</div>
-          <p class="card-text">AI 전략실은 CEO 직속 CAIO가 이끌며 스쿼드 6개의 표준과 플랫폼을 맡음</p>
+          <p class="card-text">AI 전략실은 CEO 직속 CAIO가 이끌며 스쿼드 6개의 표준과 플랫폼을 담당함</p>
           <div class="card-section-label">승인 후 첫 조치</div>
           <ul class="card-section-list">
             <li>CAIO 선임과 조직 발령(1월)</li>
@@ -1835,7 +1835,7 @@ PPTX 모드에서는 다음도 확인한다.
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1963,7 +1963,8 @@ PPTX 모드에서는 다음도 확인한다.
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1986,6 +1987,20 @@ PPTX 모드에서는 다음도 확인한다.
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

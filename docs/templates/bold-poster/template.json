@@ -3,23 +3,20 @@
   "name": "포스터형 피치",
   "tagline": "대형 활자에 적색 강조 하나를 더한 디자인입니다. 포스터형 고강도 발표에 적합합니다.",
   "mood": [
-    "bold",
-    "editorial",
-    "loud",
-    "confident"
+    "극적인",
+    "그래픽적인",
+    "선명한"
   ],
   "occasion": [
-    "brand manifesto",
-    "creative-led pitch",
-    "magazine / editorial",
-    "founder vision deck",
-    "art / culture"
+    "브랜드 선언",
+    "창업자 비전 발표",
+    "문화 기획 제안",
+    "크리에이티브 리뷰"
   ],
   "tone": [
-    "dramatic",
-    "graphic",
-    "sharp",
-    "intentional"
+    "단호한",
+    "선명한",
+    "간결한"
   ],
   "formality": "medium",
   "density": "low",
@@ -35,8 +32,8 @@
     "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "light",
-  "best_for": "Anything that should land like a magazine cover: brand manifestos, founder vision decks, editorial / cultural pitches, creative reviews. Excellent any time you want a few words to feel like a poster, including unexpected fits like a tech keynote or a finance manifesto that wants to be quotable.",
-  "avoid_for": "Decks that need to communicate dense information per slide, the layout is built around a few large statements, not paragraphs of detail.",
+  "best_for": "한 장에 짧은 문장 하나를 크게 보여주는 브랜드 선언과 비전 발표에 적합함.",
+  "avoid_for": "한 장에 많은 정보를 담는 보고서에는 맞지 않음. 큰 문장 몇 개를 중심으로 설계된 구성임.",
   "slide_count": 10,
   "navigation": "inline keyboard handler",
   "aliases": [

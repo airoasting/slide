@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A의 `<deck-stage>`가 1920×1080 화면을 창 크기에 맞춰 줄이고 남는 곳은 검정으로 칠한다. 우측 하단 조작 바(이전, 쪽수, 다음, 전체화면)를 그대로 둔다. 화면에서는 모든 장이 세로로 쌓여 스크롤로 넘기고, 전체화면(F 키)에서 한 장씩 발표한다. 이 동작은 부록의 deck-stage.js가 맡는다. 새 슬라이드는 1920×1080 px 기준으로 그린다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -89,7 +89,7 @@
 - 라벨 letter-spacing: `0.16em ~ 0.22em` (라벨은 본 템플릿에서 항상 자간을 넓게 준다).
 - 본문 line-height: `1.35 ~ 1.5`. 본문 `word-break: keep-all` 유지.
 - 손글씨 강조는 항상 `transform: rotate(-2deg ~ -5deg)`로 살짝 기울인다. 한 슬라이드에서 2번 이상 사용하지 않는다.
-- 디스플레이 헤드라인 텍스트 그림자 (시그니처): `text-shadow: 6px 6px 0 var(--red), 12px 12px 0 var(--red-deep)` 또는 `5px 5px 0 var(--red)`. 그림자 거리는 글자 크기에 비례해 조정 (대형 표지 200pt+에서는 10px/20px, 중간 100pt에서는 5px/10px). 그림자 색은 항상 `--red` 또는 `--red`+`--red-deep` 2단.
+- 디스플레이 헤드라인 텍스트 그림자 (시그니처): `text-shadow: 6px 6px 0 var(--red), 12px 12px 0 var(--red-deep)` 또는 `5px 5px 0 var(--red)`. 그림자 거리는 글자 크기에 비례해 조정 (대형 표지 200px 이상에서는 10px/20px, 중간 100px에서는 5px/10px). 그림자 색은 항상 `--red` 또는 `--red`+`--red-deep` 2단.
 - 자간을 넓히고 싶을 때 절대 글자 사이에 공백 문자(스페이스)를 끼워 넣지 않는다. 텍스트는 정상 표기로 두고 시각 자간은 `letter-spacing` CSS로만 조절한다.
 
 ### 2.3 레이아웃 그리드
@@ -151,13 +151,13 @@
 
 ### 3.1 레이아웃 선택 가이드
 
-- 보고 시작은 §1 (표지). 거대 단어 1~3음절을 빨강 그림자와 함께 띄운다. 손글씨 수식어 + 부제 패턴 (`2분기 / 단순화 성과`)을 살린다.
+- 보고 시작은 §1 (표지). 거대 단어 1~3음절을 빨강 그림자와 함께 띄운다. 손글씨 수식어 + 부제 패턴 (`2분기 / 단순화 과제`)을 살린다.
 - 아젠다는 §2 (toc). 헤드라인은 "아젠다", 서브타이틀은 안건 수와 기준(예: "안건 8개(2026년 2분기 리뷰)"). 항목 4~8개, 2열 4행. 항목마다 박스 하나다(cream 면, 4px ink 테두리, `6px 6px 0` ink 그림자). 박스 안은 90px 번호 + 1fr 제목. 제목은 Pretendard 800 36px blue, 번호는 54px orange + 빨강 그림자. 항목 앞에 선이나 틱을 두지 않고, 쪽 번호(PG)를 넣지 않는다.
 - 단일 메시지 슬로건은 §3 (manifesto). 한 명제, 두 줄, 강조어 1~2개를 `--orange` 빨강 그림자 또는 `.scriptline` 손글씨 톤으로 강조.
 - 핵심 가치/과제 3개는 §4 (pillars). 가운데 열은 항상 `.alt` blue 배경 + cream 글자. 4열 이상이면 §6 dense list로 옮긴다.
 - 거대 임팩트 숫자 1개는 §5 (stat). num은 480px Pretendard 800 orange + 다층 빨강 그림자. 한 덱당 1~2장.
 - 8개 워크스트림 또는 체크리스트는 §6 (dense list). 2열 4행 = 8개. 더 많으면 글자만 줄이고 행을 늘린다.
-- 고객/내부자 인용은 §7 (quote). 오렌지 배경, 큰 따옴표 마크, 아바타 원형(blue + 6px blue 보더 + 빨강 그림자), 우하단 회전 스탬프.
+- 고객/내부자 인용은 §7 (quote). 사람의 말이므로 `~습니다`로 쓴다. 오렌지 배경, 큰 따옴표 마크, 아바타 원형(blue + 6px blue 보더 + 빨강 그림자), 우하단 회전 스탬프.
 - 로드맵 4단계는 §8 (timeline). 14px ink 트랙 + 4개 60px 원형 노드 (orange/blue 교차, 6px ink 보더 + 6px red 그림자). 하단 KPI 카드 3개.
 - 현재 vs 목표 비교는 §9 (compare). 항상 좌측 cream(현재) + 우측 blue(목표). 좌우 바꾸지 않는다.
 - 마무리는 §10 (close). 손글씨 한 줄 ("출시 전 의견") + 거대 질문/감사 + CTA 박스 + 이메일 + END 스탬프.
@@ -169,20 +169,20 @@
 - 본 템플릿의 디스플레이 헤드라인은 정치 포스터 슬로건처럼 작동한다. 짧은 단어 1~6개로 외친다. Pretendard 800의 굵기와 빨간 그림자가 메시지의 무게를 만든다.
 - 표지 title (`.s-cover .title`): 한국어 4~6자 또는 영문 8자 이내. 두 줄로 끊는다. 예: `분기` / `리뷰`, `BOLD` / `MOVES`.
 - manifesto h1 (`.s-manifesto h1`): 두 줄~세 줄 슬로건. 핵심 단어 1~2개를 `<span class="y">` (오렌지+빨강 그림자) 또는 `<span class="scriptline">` (Pretendard 600 손글씨 톤) 로 강조.
-  - 좋은 예: "요금제는 <span class='y'>3개</span>로, / 설정은 <span class='scriptline'>30분</span>으로. / 덜어내는 분기임."
+  - 좋은 예: "요금제는 <span class='y'>3개</span>로, / 설정은 <span class='scriptline'>30분</span>으로 / 줄이는 분기임."
   - 나쁜 예: "우리 팀은 효율성과 차별성을 동시에 추구하는 전략적 실행을 통해 시장에서 의미 있는 성과를 거두고 있음." (너무 길고 외칠 수 없다)
-- 콘텐츠 장 헤드라인 (`.hd-title`): 결론 한 문장이고 `~함` 또는 `~임`으로 끝난다. 한 줄. 예: "8개 워크스트림의 비용 산정과 담당자 배정을 완료함", "온보딩 개편 뒤 추천 의향이 45%에서 63%로 늘어남". 외치는 슬로건은 예외 장(표지, 핵심 아이디어, 마무리)에 둔다. 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 30자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
+- 콘텐츠 장 헤드라인 (`.hd-title`): 결론 한 문장이고 `~함` 또는 `~임`으로 끝난다. 한 줄. 예: "8개 워크스트림의 비용 산정과 담당자 배정을 완료함", "온보딩 개편 뒤 추천 의향이 45%에서 63%로 상승함". 외치는 슬로건은 예외 장(표지, 핵심 아이디어, 마무리)에 둔다. 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 30자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
 - 콘텐츠 장 서브타이틀 (`.hd-sub`): 명사형이다. 문장으로 쓰지 않고 `~함`, `~임`, `~다`로 끝내지 않는다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다. 좋은 예: "온보딩 직후 추천 의향 응답 비율(%, 내부 설문, 2026년 1분기)", "워크스트림 8개와 항목별 범위(상세 브리프와 팀 리드 명단은 부록)". 나쁜 예: "제품의 현재 모습과 이 계획이 연말까지 도달하는 지점을 나란히 둠"(문장). 숫자 설명 문장은 콘텐츠 영역(`.desc p`, 카드 본문, `.source`)으로 옮긴다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 `data-hd-nosub`를 단다.
-- pillars h3 (`.s-pillars .col h3`): 명사구 또는 동사 종결, 2줄. 예: "핵심 경로<br/>하나로.", "고객 10팀<br/>매주 인터뷰.".
+- pillars h3 (`.s-pillars .col h3`): 명사구, 2줄. 예: "핵심 경로<br/>단일화", "고객 10팀<br/>매주 인터뷰".
 - timeline h4 (`.s-timeline .node h4`): 명사구 1단어 또는 2단어. 예: "킥오프", "베타 오픈", "출시", "확장".
-- close h1 (`.s-close .center h1`): 핵심 질문 또는 단어 1개. 예: "질문?", "다음은?", "이제 시작.".
-- 그림자 강도: 표지 200pt 디스플레이는 `text-shadow: 10px 10px 0 var(--red), 20px 20px 0 var(--red-deep)`. 100pt 헤더는 `5px 5px 0 var(--red)`. 글자 크기에 맞춰 그림자 거리를 줄인다.
+- close h1 (`.s-close .center h1`): 핵심 질문 또는 단어 1개. 예: "접수", "승인 요청".
+- 그림자 강도: 표지 240px 디스플레이는 `text-shadow: 10px 10px 0 var(--red), 20px 20px 0 var(--red-deep)`. 100px 헤더는 `5px 5px 0 var(--red)`. 글자 크기에 맞춰 그림자 거리를 줄인다.
 
 ### 4.2 키커 / 메타 라벨
 
 - 라벨(Pretendard 600, tabular-nums)은 항상 letter-spacing 0.16em~0.22em + uppercase. 본문 흐름과 분리되어 메타 정보를 전달한다.
-- topbar 메타 (`.s-manifesto .topbar`): 좌측 키커("핵심 아이디어"), 우측 컨텍스트("한 문장"). 모두 24px Pretendard 600 uppercase. 쪽 번호는 넣지 않는다. 콘텐츠 장에는 topbar를 두지 않는다. 그 자리는 공통 헤더 블록이 맡는다.
-- kicker (`.s-manifesto .kicker`): "★ ★ ★&nbsp;&nbsp;이번 분기 원칙&nbsp;&nbsp;★ ★ ★" 같은 별표 띠. 본 템플릿의 캠페인 모티프.
+- topbar 메타 (`.s-manifesto .topbar`): 좌측 키커("핵심 아이디어"), 우측 컨텍스트("2026년 2분기"). 모두 24px Pretendard 600 uppercase. 쪽 번호는 넣지 않는다. 콘텐츠 장에는 topbar를 두지 않는다. 그 자리는 공통 헤더 블록이 맡는다.
+- kicker (`.s-manifesto .kicker`): "★ ★ ★&nbsp;&nbsp;2분기 추진 원칙&nbsp;&nbsp;★ ★ ★" 같은 별표 띠. 본 템플릿의 캠페인 모티프.
 - footline (`.s-cover .footline`): "팀 작성 · 2026년 5월" 좌측 정렬 도트(10px orange) 분리.
 - ribbon (`.s-stat .ribbon`): 60px 높이 orange 띠. "★ 집중 ★ 학습 ★ 출시" 반복.
 
@@ -209,13 +209,13 @@
 ### 4.6 표지 / 마무리
 
 - 표지 title: 두 줄 + 굵은 그림자. 첫 줄/두 번째 줄 모두 Pretendard 800 240px orange + 다층 빨강 그림자.
-- 표지 row2: `.for` (Pretendard 600 96px cream `rotate(-5deg)`) + `.sub` (Pretendard 800 72px cream uppercase). "2분기 / 단순화 성과" 패턴.
+- 표지 row2: `.for` (Pretendard 600 96px cream `rotate(-5deg)`) + `.sub` (Pretendard 800 72px cream uppercase). "2분기 / 단순화 과제" 패턴.
 - 표지 footline: 작성자 + 시점 두 항목. 도트 10px orange로 분리.
 - 표지 meta-top: 좌측 pill ("Q2 · 2026"), 그 옆 컨텍스트("전략 리뷰 · 내부 자료"). pill은 3px cream 보더 + 8px 20px 패딩 + border-radius 999px.
 - 마무리 closing: pre (Pretendard 600 96px orange `rotate(-3deg)`, 예 "출시 전 의견") + h1 (Pretendard 800 230~260px orange + 다층 그림자) + row (CTA 박스 + URL).
 - 마무리 CTA: orange 배경 + 6px cream 보더 + 10px 빨강 그림자, Pretendard 800 48px blue uppercase. URL은 Pretendard 800 46px cream uppercase.
 - 마무리 stamp: 200px 원형 cream + 6px orange 보더 + 8px 빨강 그림자 + `rotate(-9deg)`. 안에 "END" 한 단어.
-- "감사합니다"는 본 템플릿의 마무리 디자인에 잘 어울린다. 다만 close h1을 단순 "감사합니다"로만 두면 메시지가 약하다. "질문?", "이제 시작.", "다음은?" 같은 핵심 질문/명제로 대체하거나, "감사합니다"는 stamp/footline에 작게 두고 h1에는 핵심 메시지를 넣는다.
+- "감사합니다"는 본 템플릿의 마무리 디자인에 잘 어울린다. 다만 close h1을 단순 "감사합니다"로만 두면 메시지가 약하다. "접수", "승인 요청" 같은 요청 사항으로 대체하거나, "감사합니다"는 stamp/footline에 작게 두고 h1에는 핵심 메시지를 넣는다.
 
 ### 4.7 한국어 표기 원칙 (슬라이드 본문·답변 공통)
 
@@ -236,7 +236,7 @@
 - 주술 구조 정합. 주어와 술어가 의미상으로 맞물리게 쓴다. 한 문장 안에서 주어가 바뀌면 문장을 둘로 나눈다. 주어와 술어 사이가 너무 멀면 끊는다.
   - 무생물 주어가 영어식으로 동사를 직접 받는 구조 ("이 데이터는 ~를 보여준다")는 가능한 한 사람 또는 행위 주어로 다시 쓴다 ("이 데이터를 보면 ~다").
 - 간결한 명사구·동사구 선호. "~의 ~의 ~의" 3단 이상의 소유격 연결 금지. 형용사 4개 이상 누적 금지. 같은 의미를 두 번 쓰는 중복 표현(예: "기존의 종전 방식") 금지.
-- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
+- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 직접 인용, 사과, 감사와 끝인사는 예외로 높임말 `~습니다`를 쓴다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
 
 #### 4.7.1 반복 결함 차단 규칙
 
@@ -276,15 +276,15 @@ After (빅 스탯 레이아웃 슬라이드)
 ```html
 <section class="s-stat grain hd-slide" data-screen-label="05 Stat">
   <div class="hd">
-    <h2 class="hd-title" data-hd="title">온보딩 개편 뒤 추천 의향이 45%에서 63%로 늘어남</h2>
+    <h2 class="hd-title" data-hd="title">온보딩 개편 뒤 추천 의향이 45%에서 63%로 상승함</h2>
     <div class="hd-sub" data-hd="sub">온보딩 직후 추천 의향 응답 비율(%, 내부 설문, 2026년 1분기)</div>
   </div>
   <div class="hd-body" data-hd="body">
   <div class="stat">
     <div class="num">63<sup>%</sup></div>
     <div class="desc">
-      <h3>의 고객이 온보딩 직후<br/><span class="accent">추천 의향</span>을 밝혔음.</h3>
-      <p>3월 온보딩 개편 뒤 18%p 올랐음. 출시 이후 분기 상승폭으로는 가장 큼.</p>
+      <h3>온보딩 직후 고객이<br/><span class="accent">추천 의향</span>을 밝힘.</h3>
+      <p>3월 온보딩 개편 뒤 18%p 상승함. 제품 출시 이후 분기 상승폭 중 가장 큼.</p>
       <div class="source">출처 · 내부 온보딩 설문, 2026년 1분기</div>
     </div>
   </div>
@@ -472,28 +472,29 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
 ### 10.3 데코레이션 매핑
 
+- 글자 크기: HTML은 1920px 폭이므로 1px은 0.5pt다. 헤드라인 38pt, 서브타이틀 15pt, 본문 12~15pt, 라벨 12pt, 출처 7pt로 옮긴다. 이 절의 pt 값은 환산을 마친 값이다.
 - 다층 빨강 그림자: PPTX의 `text_shadow`로 표현. 단일 그림자 (`shadow.distance = Pt(6)`, `shadow.color = RGB(232, 58, 42)`, `shadow.angle = 45`)로 단순화. 다층은 PPTX에서 깔끔하게 안 되므로 1단으로 통일.
-- 6px 액자 보더: 표지/마무리 슬라이드 위에 inset 사각형 도형(line color cream, line width 4.5pt, fill 없음). slide background 위에 박는다.
-- 60px 마퀴 띠 (`.s-stat .ribbon`): stat 슬라이드 하단에 가로 사각형 (height Inches(0.42), fill orange, top border 4.5pt ink). 안에 `★ 집중 ★ 학습 ★ 출시` 텍스트 박스 가로 정렬.
-- KPI 박스: 5pt ink 보더 + 5px 빨강 offset 그림자 (`shadow.distance = Pt(4)`, `shadow.color = RGB(232,58,42)`).
-- 회전된 stamp: 200×200pt 원형 도형 cream fill + 6pt orange 보더 + 빨강 그림자 + `rotation = -9`. 안에 "END" 한 단어.
+- 6px 액자 보더: 표지/마무리 슬라이드 위에 inset 사각형 도형(line color cream, line width 3pt, fill 없음). slide background 위에 박는다.
+- 60px 마퀴 띠 (`.s-stat .ribbon`): stat 슬라이드 하단에 가로 사각형 (높이 30pt, fill orange, top border 3pt ink). 안에 `★ 집중 ★ 학습 ★ 출시` 텍스트 박스 가로 정렬.
+- KPI 박스: 2.5pt ink 보더 + 빨강 offset 그림자 (`shadow.distance = Pt(2.5)`, `shadow.color = RGB(232,58,42)`).
+- 회전된 stamp: 100×100pt 원형 도형 cream fill + 3pt orange 보더 + 빨강 그림자 + `rotation = -9`. 안에 "END" 한 단어.
 - 쪽 번호: 슬라이드 안에 두지 않는다. 쪽수는 조작 바에만 보이고, PPTX에서는 PowerPoint 자체의 쪽 표시에 맡긴다.
-- 출처: 좌하단 텍스트 박스, 9pt Pretendard 400(12px 상당), cream 또는 ink 보조 톤.
+- 출처: 좌하단 텍스트 박스, 7.2pt Pretendard 400, cream 또는 ink 보조 톤.
 
 ### 10.4 레이아웃 매핑 (10개)
 
 | HTML 레이아웃 | PPTX 구현 |
 |---|---|
-| 표지 (s-cover) | 배경 fill blue, 6pt cream inset 보더 사각형. 좌상단 pill (3pt cream 보더 + uppercase Pretendard 600) + 컨텍스트. 중앙 거대 타이틀 (Pretendard 800 200pt orange + 빨강 그림자), 그 아래 row2 (Pretendard 600 96pt cream rotate(-5) + Pretendard 800 72pt cream uppercase). 하단 footline(작성자, 시점) 도트 분리 |
-| 아젠다 (s-toc) | 배경 paper. 공통 헤더 블록(헤드라인 "아젠다" 76pt blue + 빨강 그림자, 명사형 서브타이틀, 6pt ink 하단 보더, 높이 고정). 본문 2열 4행 박스, 박스마다 cream 면 + 4pt ink 테두리 + ink 오프셋 그림자, 안에 90pt 번호(orange) + 1fr 제목(blue uppercase). 쪽 번호 없음 |
-| manifesto (s-manifesto) | 배경 cream. 상단 90pt 가로 띠 fill blue (Pretendard 600 메타, 쪽 번호 없음). 본문 좌측 키커(orange uppercase) + h1 슬로건 (Pretendard 800 108pt blue, 강조어 `.y` orange + 빨강 그림자 또는 `.scriptline` Pretendard 600 red rotate(-2)). 마무리 14pt ink 가로 막대 |
-| 3대 중점 과제 (s-pillars) | 배경 paper. 공통 헤더 블록 + 6pt ink 하단 보더. 본문 3열 그리드 (가운데 fill blue 글자 cream). 각 열: 큰 번호(180pt orange + 빨강 그림자), 태그(Pretendard 600 uppercase + 3pt ink 상단 보더), h3(54pt Pretendard 800 uppercase blue 또는 orange), 본문(26pt Pretendard 500) |
-| 빅 스탯 (s-stat) | 배경 fill blue + 공통 헤더 블록 (orange 헤드라인, cream 서브타이틀, 6pt cream 하단 보더). 본문 좌측 거대 num(Pretendard 800 480pt orange + 다층 빨강 그림자), 우측 desc h3(64pt cream uppercase) + p + source. 하단 60pt 마퀴 띠 fill orange |
-| 전체 계획 (s-platform) | 배경 paper. 공통 헤더 블록 (결론 헤드라인 + 명사형 서브타이틀). 본문 2열 8행 그리드, 각 항목 90pt 번호(60pt orange + 빨강 그림자) + 1fr 본문 (h4 30pt blue uppercase + p 24pt Pretendard) |
-| 인용 (s-quote) | 배경 fill orange. 좌상단 거대 따옴표 (Pretendard 800 300pt blue + 빨강 그림자). 본문 인용 (Pretendard 800 78pt blue uppercase, 강조어 `.em` cream + 빨강 그림자). 하단 좌측 아바타(120pt 원형 blue + 6pt blue 보더 + 빨강 그림자) + who/role, 우하단 stamp (rotate(-3) blue fill + cream 보더 + 빨강 그림자) |
-| 로드맵 (s-timeline) | 배경 cream. 공통 헤더 블록 (결론 헤드라인 + 명사형 서브타이틀). 본문 14pt ink 가로 트랙 + 4개 60pt 원형 노드 (orange/blue 교차 + 6pt ink 보더 + 빨강 그림자) + 본문 카드. 하단 KPI 카드 3개 (5pt ink 보더, 가운데 fill blue) |
-| 비교 (s-compare) | 배경 paper. 공통 헤더 블록 + 6pt ink 하단 보더. 본문 2열 (좌측 fill cream + 6pt ink 우측 보더, 우측 fill blue cream 글자). 각 측 라벨(Pretendard 600 uppercase) + h3(78pt Pretendard 800 uppercase, 우측 orange + 빨강 그림자) + 불릿 (28pt + 다이아몬드 마커) |
-| 마무리 (s-close) | 배경 fill blue + 6pt cream inset 보더 사각형. pre (Pretendard 600 96pt orange rotate(-3)), h1 (Pretendard 800 230pt orange + 다층 빨강 그림자), row (CTA 박스 fill orange + 6pt cream 보더 + 빨강 그림자, 24pt 44pt 패딩, Pretendard 800 48pt blue / URL Pretendard 800 46pt cream). 우하단 stamp (rotate(-9) cream fill + 6pt orange 보더 + 8pt 빨강 그림자) |
+| 표지 (s-cover) | 배경 fill blue, 3pt cream inset 보더 사각형. 좌상단 pill (1.5pt cream 보더 + uppercase Pretendard 600) + 컨텍스트. 중앙 거대 타이틀 (Pretendard 800 120pt orange + 빨강 그림자), 그 아래 row2 (Pretendard 600 48pt cream rotate(-5) + Pretendard 800 36pt cream uppercase). 하단 footline(작성자, 시점) 도트 분리 |
+| 아젠다 (s-toc) | 배경 paper. 공통 헤더 블록(헤드라인 "아젠다" 38pt blue + 빨강 그림자, 명사형 서브타이틀, 3pt ink 하단 보더, 높이 고정). 본문 2열 4행 박스, 박스마다 cream 면 + 2pt ink 테두리 + ink 오프셋 그림자, 안에 45pt 번호(orange) + 1fr 제목(blue uppercase). 쪽 번호 없음 |
+| manifesto (s-manifesto) | 배경 cream. 상단 45pt 가로 띠 fill blue (Pretendard 600 메타, 쪽 번호 없음). 본문 좌측 키커(orange uppercase) + h1 슬로건 (Pretendard 800 54pt blue, 강조어 `.y` orange + 빨강 그림자 또는 `.scriptline` Pretendard 600 red rotate(-2)). 마무리 7pt ink 가로 막대 |
+| 3대 중점 과제 (s-pillars) | 배경 paper. 공통 헤더 블록 + 3pt ink 하단 보더. 본문 3열 그리드 (가운데 fill blue 글자 cream). 각 열: 큰 번호(90pt orange + 빨강 그림자), 태그(Pretendard 600 uppercase + 1.5pt ink 상단 보더), h3(27pt Pretendard 800 uppercase blue 또는 orange), 본문(13pt Pretendard 500) |
+| 빅 스탯 (s-stat) | 배경 fill blue + 공통 헤더 블록 (orange 헤드라인, cream 서브타이틀, 3pt cream 하단 보더). 본문 좌측 거대 num(Pretendard 800 240pt orange + 다층 빨강 그림자), 우측 desc h3(32pt cream uppercase) + p + source. 하단 30pt 마퀴 띠 fill orange |
+| 전체 계획 (s-platform) | 배경 paper. 공통 헤더 블록 (결론 헤드라인 + 명사형 서브타이틀). 본문 2열 8행 그리드, 각 항목 45pt 번호(30pt orange + 빨강 그림자) + 1fr 본문 (h4 15pt blue uppercase + p 12pt Pretendard) |
+| 인용 (s-quote) | 배경 fill orange. 좌상단 거대 따옴표 (Pretendard 800 150pt blue + 빨강 그림자). 본문 인용 (Pretendard 800 39pt blue uppercase, 강조어 `.em` cream + 빨강 그림자). 하단 좌측 아바타(60pt 원형 blue + 3pt blue 보더 + 빨강 그림자) + who/role, 우하단 stamp (rotate(-3) blue fill + cream 보더 + 빨강 그림자) |
+| 로드맵 (s-timeline) | 배경 cream. 공통 헤더 블록 (결론 헤드라인 + 명사형 서브타이틀). 본문 7pt ink 가로 트랙 + 4개 30pt 원형 노드 (orange/blue 교차 + 3pt ink 보더 + 빨강 그림자) + 본문 카드. 하단 KPI 카드 3개 (2.5pt ink 보더, 가운데 fill blue) |
+| 비교 (s-compare) | 배경 paper. 공통 헤더 블록 + 3pt ink 하단 보더. 본문 2열 (좌측 fill cream + 3pt ink 우측 보더, 우측 fill blue cream 글자). 각 측 라벨(Pretendard 600 uppercase) + h3(39pt Pretendard 800 uppercase, 우측 orange + 빨강 그림자) + 불릿 (14pt + 다이아몬드 마커) |
+| 마무리 (s-close) | 배경 fill blue + 3pt cream inset 보더 사각형. pre (Pretendard 600 48pt orange rotate(-3)), h1 (Pretendard 800 115pt orange + 다층 빨강 그림자), row (CTA 박스 fill orange + 3pt cream 보더 + 빨강 그림자, 12pt 22pt 패딩, Pretendard 800 24pt blue / URL Pretendard 800 23pt cream). 우하단 stamp (rotate(-9) cream fill + 3pt orange 보더 + 4pt 빨강 그림자) |
 
 ### 10.5 콘텐츠 규칙 재적용
 
@@ -1084,7 +1085,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     <div class="title">분기<br/>리뷰</div>
     <div class="row2">
       <div class="for">2분기</div>
-      <div class="sub">단순화 성과</div>
+      <div class="sub">단순화 과제</div>
     </div>
   </div>
 
@@ -1120,14 +1121,14 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 <section data-hd-skip class="s-manifesto grain" data-screen-label="03 Big Idea">
   <div class="topbar">
     <div>핵심 아이디어</div>
-    <div>한 문장</div>
+    <div>2026년 2분기</div>
   </div>
   <div class="body">
-    <div class="kicker">★ ★ ★&nbsp;&nbsp;이번 분기 원칙&nbsp;&nbsp;★ ★ ★</div>
+    <div class="kicker">★ ★ ★&nbsp;&nbsp;2분기 추진 원칙&nbsp;&nbsp;★ ★ ★</div>
     <h1>
       요금제는 <span class="y">3개</span>로,<br/>
-      설정은 <span class="scriptline">30분</span>으로.<br/>
-      덜어내는 분기임.
+      설정은 <span class="scriptline">30분</span>으로<br/>
+      줄이는 분기임.
     </h1>
     <div class="underline"></div>
   </div>
@@ -1144,20 +1145,20 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     <div class="col">
       <div class="num">01</div>
       <div class="tag">집중</div>
-      <h3>핵심 경로<br/>하나로.</h3>
-      <p>기존 경로 3개를 걷어내고, 활성화의 90%가 일어나는 경로 하나만 남김.</p>
+      <h3>핵심 경로<br/>단일화</h3>
+      <p>기존 경로 3개를 폐지하고, 활성화의 90%가 일어나는 경로 1개만 유지함.</p>
     </div>
     <div class="col alt">
       <div class="num">02</div>
       <div class="tag">학습</div>
-      <h3>고객 10팀<br/>매주 인터뷰.</h3>
+      <h3>고객 10팀<br/>매주 인터뷰</h3>
       <p>목표 고객 10팀을 매주 인터뷰하고, 금요일마다 1쪽 메모로 결과를 공유함.</p>
     </div>
     <div class="col">
       <div class="num">03</div>
       <div class="tag">출시</div>
-      <h3>배포 4건을<br/>한 번에.</h3>
-      <p>일정에 흩어진 소규모 배포 4건을 8월 통합 릴리스 하나로 묶음.</p>
+      <h3>배포 4건<br/>통합 출시</h3>
+      <p>일정에 흩어진 소규모 배포 4건을 8월 통합 릴리스 1건으로 통합함.</p>
     </div>
   </div>
   </div>
@@ -1166,15 +1167,15 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 <!-- ============ 05, BIG STAT ============ -->
 <section class="s-stat grain hd-slide" data-screen-label="05 Stat">
   <div class="hd">
-    <h2 class="hd-title" data-hd="title">온보딩 개편 뒤 추천 의향이 45%에서 63%로 늘어남</h2>
+    <h2 class="hd-title" data-hd="title">온보딩 개편 뒤 추천 의향이 45%에서 63%로 상승함</h2>
     <div class="hd-sub" data-hd="sub">온보딩 직후 추천 의향 응답 비율(%, 내부 설문, 2026년 1분기)</div>
   </div>
   <div class="hd-body" data-hd="body">
   <div class="stat">
     <div class="num">63<sup>%</sup></div>
     <div class="desc">
-      <h3>의 고객이 온보딩 직후<br/><span class="accent">추천 의향</span>을 밝혔음.</h3>
-      <p>3월 온보딩 개편 뒤 18%p 올랐음. 출시 이후 분기 상승폭으로는 가장 큼.</p>
+      <h3>온보딩 직후 고객이<br/><span class="accent">추천 의향</span>을 밝힘.</h3>
+      <p>3월 온보딩 개편 뒤 18%p 상승함. 제품 출시 이후 분기 상승폭 중 가장 큼.</p>
       <div class="source">출처 · 내부 온보딩 설문, 2026년 1분기</div>
     </div>
   </div>
@@ -1201,7 +1202,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       <div class="n">01</div>
       <div>
         <h4>온보딩 개편</h4>
-        <p>화면마다 핵심 행동을 1개로 줄이고, 기능은 필요한 시점에 단계적으로 보여 줌.</p>
+        <p>화면마다 핵심 행동을 1개로 줄이고, 기능은 필요한 시점에 단계적으로 제공함.</p>
       </div>
     </div>
     <div class="item">
@@ -1229,14 +1230,14 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       <div class="n">05</div>
       <div>
         <h4>신뢰와 보안</h4>
-        <p>유료 요금제 전체에 감사 로그, 권한 관리, SSO를 기본 제공함. SOC 2 Type II 인증은 연말까지 받음.</p>
+        <p>유료 요금제 전체에 감사 로그, 권한 관리, SSO를 기본 제공함. SOC 2 Type II 인증은 연말까지 취득함.</p>
       </div>
     </div>
     <div class="item">
       <div class="n">06</div>
       <div>
         <h4>성능 예산</h4>
-        <p>페이지 로딩 시간 중앙값을 40% 줄임. 상한을 넘는 릴리스는 배포 단계에서 자동으로 막음.</p>
+        <p>페이지 로딩 시간 중앙값을 40% 줄임. 상한을 넘는 릴리스는 배포 단계에서 자동으로 차단함.</p>
       </div>
     </div>
     <div class="item">
@@ -1250,7 +1251,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       <div class="n">08</div>
       <div>
         <h4>브랜드 리프레시</h4>
-        <p>마케팅 사이트를 새로 열고, 제품 소개 문구와 시각 체계를 모든 접점에서 통일함.</p>
+        <p>마케팅 사이트를 개편하고, 제품 소개 문구와 시각 체계를 모든 접점에서 통일함.</p>
       </div>
     </div>
   </div>
@@ -1262,12 +1263,12 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <div class="marks">"</div>
   <div class="quote">
     새 온보딩으로 설정이<br/>
-    3일에서 30분으로 줄었음.<br/>
-    <span class="em">그 주에 전사 배포를 마침.</span>
+    3일에서 30분으로 줄었습니다.<br/>
+    <span class="em">그 주에 전사 배포를 마쳤습니다.</span>
   </div>
   <div class="attribution">
     <div class="who">
-      <div class="avatar">M</div>
+      <div class="avatar">김</div>
       <div>
         <div class="name">김지은</div>
         <div class="role">운영 총괄, NORTH STAR LABS</div>
@@ -1280,7 +1281,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 <!-- ============ 08, TIMELINE ============ -->
 <section class="s-timeline grain hd-slide" data-screen-label="08 Roadmap">
   <div class="hd">
-    <h2 class="hd-title" data-hd="title">10월까지 4단계로 진행해 활성화율을 24% 높임</h2>
+    <h2 class="hd-title" data-hd="title">10월까지 4단계로 활성화율을 24% 높일 계획임</h2>
     <div class="hd-sub" data-hd="sub">2026년 로드맵 4단계와 목표 지표 3개(첫 가치 도달 시간, 활성화율, 추가 매출)</div>
   </div>
   <div class="hd-body" data-hd="body">
@@ -1296,32 +1297,32 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       <div class="dot"></div>
       <div class="when">6월</div>
       <h4>베타 오픈</h4>
-      <p>디자인 파트너 10팀이 새 핵심 경로를 먼저 씀.</p>
+      <p>디자인 파트너 10팀이 새 핵심 경로를 먼저 사용함.</p>
     </div>
     <div class="node">
       <div class="dot"></div>
       <div class="when">8월</div>
       <h4>출시</h4>
-      <p>통합 릴리스를 공개하고 마케팅 사이트와 영업 자료를 바꿈.</p>
+      <p>통합 릴리스를 공개하고 마케팅 사이트와 영업 자료를 교체함.</p>
     </div>
     <div class="node alt">
       <div class="dot"></div>
       <div class="when">10월</div>
       <h4>확장</h4>
-      <p>전체 고객에 변경을 적용하고 기존 경로 3개를 닫음.</p>
+      <p>전체 고객에 변경을 적용하고 기존 경로 3개를 종료함.</p>
     </div>
   </div>
   <div class="below">
     <div class="kpi">
       <div class="label">첫 가치 도달 시간</div>
-      <div class="v">30m</div>
+      <div class="v">30분</div>
     </div>
     <div class="kpi alt">
       <div class="label">활성화율</div>
       <div class="v">+24%</div>
     </div>
     <div class="kpi">
-      <div class="label">매출 상승</div>
+      <div class="label">추가 매출</div>
       <div class="v">$1.4M</div>
     </div>
   </div>
@@ -1338,22 +1339,22 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <div class="grid">
     <div class="side left">
       <div class="label">현재</div>
-      <h3>기능은 많지만 복잡함.</h3>
+      <h3>설정이 복잡함.</h3>
       <ul>
         <li>신규 팀의 첫 가치 도달 중간값이 3일임.</li>
         <li>기능이 겹치는 요금제가 7개임.</li>
         <li>모바일은 데스크톱 기능의 60%만 지원함.</li>
-        <li>베타 밖 고객의 추천 의향은 45%에 그침.</li>
+        <li>베타 미참여 고객의 추천 의향은 45%에 머무름.</li>
       </ul>
     </div>
     <div class="side right">
       <div class="label">연말 목표</div>
-      <h3>빠르고 단순함.</h3>
+      <h3>설정이 단순함.</h3>
       <ul>
-        <li>담당자 도움 없이 30분 안에 설정을 끝냄.</li>
+        <li>담당자 도움 없이 30분 안에 설정을 완료함.</li>
         <li>요금제 3개와 기능 비교표 한 장으로 정리함.</li>
         <li>모바일에서도 데스크톱 기능과 오프라인 초안을 지원함.</li>
-        <li>전체 고객 추천 의향을 63%로 올림.</li>
+        <li>전체 고객 추천 의향을 63%로 높임.</li>
       </ul>
     </div>
   </div>
@@ -1364,14 +1365,14 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 <section data-hd-skip class="s-close grain" data-screen-label="10 Close">
   <div class="frame"></div>
   <div class="top">
-    <div>· 덱 종료 ·</div>
+    <div>· 보고 종료 ·</div>
     <div>★ 감사합니다 ★</div>
   </div>
   <div class="center">
     <div class="pre">출시 전 의견</div>
-    <h1 style="font-size: 230px">질문?</h1>
+    <h1 style="font-size: 230px">접수</h1>
     <div class="row">
-      <div class="cta">6월 13일까지</div>
+      <div class="cta">6월 12일까지</div>
       <div class="url">product@company.example</div>
     </div>
   </div>

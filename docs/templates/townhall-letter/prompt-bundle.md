@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -53,7 +53,7 @@
 이 템플릿의 쓰임은 대표나 본부장이 전 직원 앞에서 여는 타운홀이다. 대강당 뒷줄과 생중계 화면에서도 읽혀야 하므로 글자는 크고, 장마다 말은 적다. 따뜻하게 말하되 근거가 먼저다. 덱 전체가 대표가 직원에게 보내는 편지 한 통처럼 읽히도록 "동료 여러분께"로 열고 "대표이사 드림"으로 닫는다. 네가 동시에 해내야 할 세 가지는 다음과 같다.
 
 1. 파일 하나를 돌려준다. 외부 파일 분리, 새 폰트 도입, 새 색 도입은 금지다.
-2. 모든 본문 슬라이드는 "키커(이야기 번호) + 헤드라인 + 명사구 서브타이틀 + 큰 시각 하나 + 추신 줄과 출처" 구조를 지킨다.
+2. 모든 본문 슬라이드는 "키커(안건 번호) + 헤드라인 + 명사구 서브타이틀 + 큰 시각 하나 + 추신 줄과 출처" 구조를 지킨다.
 3. 요청 범위만 정확히 고치고 나머지는 손대지 않는다.
 
 고르지 않을 때: 이사회나 경영위원회에 결정을 요청하는 자료 → 대신 `board-preread`. 대표가 외부 청중 앞에서 비전을 선언하는 키노트 → 대신 `keynote-mono`. 투자 유치 피치 → 대신 `chapter-pitch`.
@@ -72,13 +72,13 @@
 --neutral:   #BDAF9C  /* 기본 막대, 기본 사람 그림 (글자에 쓰지 않음) */
 --pale:      #E2D6C2  /* 게이지 트랙, 격자 */
 --line:      #D9CBB4  /* 헤어라인, 추신 줄 점선 */
---apricot / --sage / --sky / --butter          /* 색면 4종: 카드 머리, 부탁 카드, 우표 */
+--apricot / --sage / --sky / --butter          /* 색면 4종: 카드 머리, 요청 카드, 우표 */
 --apricot-d / --sage-d / --sky-d / --butter-d  /* 같은 색의 짙은 판: 사람 그림, 항공우편 띠, 증가 막대(--sage-d) */
 --accent:    #B5432A  /* 감 빛 포인트: 결론 값 한 곳 (5.3:1) */
 --accent-t:  #F4D8CB  /* 포인트 옅은 면 */
 ```
 
-- `--accent`는 슬라이드마다 헤드라인의 결론이 걸린 값 한 곳에만 쓴다(03 하반기 실적 막대와 큰 숫자, 04 콜드체인 선, 05 변화가 가장 큰 팀 카드, 06 인원에 비해 추천을 가장 많이 받은 팀의 사람 그림, 07 실적 막대, 08 지급률 호, 10 마지막 약속 날짜). 예외: 표지 제목의 한 낱말, 추신 줄의 "추신." 표지, 02 아젠다 장의 "어려운 소식" 항목 테두리, 09 부탁 카드의 한도·목표 표시선(요청 자체가 결론이라 세 카드에 같은 뜻으로 쓴다).
+- `--accent`는 슬라이드마다 헤드라인의 결론이 걸린 값 한 곳에만 쓴다(03 하반기 실적 막대와 큰 숫자, 04 콜드체인 선, 05 변화가 가장 큰 팀 카드, 06 인원에 비해 추천을 가장 많이 받은 팀의 사람 그림, 07 실적 막대, 08 지급률 호, 10 마지막 약속 날짜). 예외: 표지 제목의 한 낱말, 추신 줄의 "추신." 표지, 02 아젠다 장의 "어려운 소식" 항목 테두리, 09 요청 카드의 한도·목표 표시선(요청 자체가 결론이라 세 카드에 같은 뜻으로 쓴다).
 - 색면 4종은 정보가 아니라 분위기다. 색면 색으로 좋고 나쁨을 말하지 않는다. 빨강·초록 신호등, 그라데이션, 그림자는 쓰지 않는다.
 - 스크립트의 색 객체 `C`는 CSS 변수를 읽어 만든다. 색을 바꿀 때는 `:root`만 고친다.
 
@@ -111,7 +111,7 @@
 2. 추신 줄 (`.foot` > `.ps`). 모든 본문 장 바닥에 점선 위로 "추신." 한 줄을 둔다. 헤드라인이 근거를 말했다면 추신은 그 소식이 직원 개인에게 무엇을 뜻하는지, 언제 어디서 더 알 수 있는지를 말한다. 감정 표현이 아니라 행동 정보다(확인 경로, 날짜, 약속).
 3. 항공우편 띠 (`.slide::before`). 모든 장 맨 위에 살구색과 하늘색 사선 줄무늬 띠가 있다. 06 장의 추천서 카드 `.letter-card::after`도 같은 띠를 작게 쓴다.
 
-대표이사의 말 (`.voice` > `p` + `span`): 어려운 소식 장(07, 08)에만, 한 장에 한 줄 둔다. 왼쪽 3px `--ink-2` 세로선, Pretendard 500 1.55cqw 본문, 그 아래 "대표이사" 서명(15px 이상)이다. 숫자 보고 사이에서 편지의 목소리를 되살리는 자리라, 책임을 지는 말이나 미안함처럼 발표자 본인의 말을 쓴다. 추신(행동 정보)과 역할이 다르므로 둘을 섞지 않는다. 포인트 색은 쓰지 않는다. 07은 `.mfacts` 맨 아래, 08은 오른쪽 열 맨 위에 둔다.
+대표이사의 말 (`.voice` > `p` + `span`): 어려운 소식 장(07, 08)에만, 한 장에 한 줄 둔다. 왼쪽 3px `--ink-2` 세로선, Pretendard 500 1.55cqw 본문, 그 아래 "대표이사" 서명(15px 이상)이다. 숫자 보고 사이에서 편지의 목소리를 되살리는 자리라, 책임을 지는 말이나 사과처럼 발표자 본인의 말을 높임말(`~습니다`)로 쓴다. 예: "애쓰신 만큼 돌려드리지 못해 죄송합니다". "미안함"처럼 개조식으로 끊지 않는다. 추신(행동 정보)과 역할이 다르므로 둘을 섞지 않는다. 포인트 색은 쓰지 않는다. 07은 `.mfacts` 맨 아래, 08은 오른쪽 열 맨 위에 둔다.
 
 사람 그림 원칙: 사람은 사진이 아니라 `<symbol id="fig">`(머리 원 + 어깨) 하나로 그린다. `fig()` 도우미나 `<use href="#fig">`로 쓴다. 표지 대강당 그림은 사람 1명 = 직원 `DATA.perFig`명이고 사람 수는 `headcount ÷ perFig`로 계산한다(30~90명 지원). 06 장은 사람 그림 1개 = 추천 1건이다. 05 장 카드 머리의 세 사람은 장식이라 숫자를 뜻하지 않는다.
 
@@ -119,7 +119,7 @@
 
 - 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다. 우표 안에는 사람 그림 기호만 둔다.
 - 아젠다 장 번호: `#agenda li`의 번호 `01~06`은 스크립트가 항목 순서로 매긴다. 아젠다에는 쪽 번호를 넣지 않는다. `data-ref`는 키커 번호를 잇는 데만 쓴다.
-- 키커 번호: `.kicker[data-sec="s-now"]`는 그 id를 가리키는 아젠다 항목의 번호로 "이야기 01"을 앞에 붙인다. 07과 08처럼 한 이야기가 두 장이면 둘 다 같은 `data-sec`를 쓴다.
+- 키커 번호: `.kicker[data-sec="s-now"]`는 그 id를 가리키는 아젠다 항목의 번호로 "안건 01"을 앞에 붙인다. 07과 08처럼 한 이야기가 두 장이면 둘 다 같은 `data-sec`를 쓴다.
 - 근거 쪽: 본문 어디서든 `<span data-ref="s-bonus"></span>쪽`은 그 장의 순번이 된다.
 - 숫자: `<span data-calc="h2Rate">96.0</span>`처럼 쓰면 스크립트가 `DATA`에서 계산한 값 `K.h2Rate`로 덮어쓴다. 안쪽 글자는 스크립트가 없을 때의 예비값이다. 계산 키: 합계(headcount, recTotal, yearRev, pYear, pYearPlan), 차이(h2Gap, h2Diff, ccDiff, downSum, upSum), 비율(h2Rate, h2Growth, ccH1Share, ccH2Share, keyRate, pH2Rate, marginH2, marginPlan, achieve), 지급률(payout = achieve 소수점 버림), 브리지 결과(pH2 = 계획 + 증감 합), 최대 감소 요인(topDownL, topDownV), 다음 만남 날짜(nextDt = `DATA.steps`에서 key가 붙은 단계의 날짜). 10 장 다음 단계 설명의 `{payout}`도 같은 값으로 바뀐다.
 - 검증: `mix` 합계가 `half`와 다르거나, `bridge` 결과가 `profit.actual[1]`과 다르면 콘솔에 경고가 뜬다.
@@ -137,14 +137,14 @@
 |---|---|---|---|
 | 01 | 표지 | `.cover`, `.cv-to`, `h1.cv-title`, `.cv-sub`, `.cv-meta`, `#cv-hall` | "동료 여러분께" + 명사구 제목 + 대강당 사람 그림(1명 = 20명) + 일시·장소·발표·순서 |
 | 02 | 아젠다 | `ol.letter#agenda`, `li[data-ref]`, `li.hard`, `.panel`, `.split` | 헤드라인 "아젠다" + 항목마다 편지지 카드 박스(번호, 제목, 다루는 내용, 쪽 번호 없음), 어려운 소식 항목은 `--accent` 테두리 + 시간 비율 막대 + 질문 채널 |
-| 03 | 지금 우리 자리 | `.now-num`, `.fact`, `#ch-progress` (`DATA.half`) | 거대한 숫자 + 목표선 있는 가로 진척 막대 |
-| 04 | 달라진 것 | `#ch-mix` (`DATA.mix`), `#mix-deltas`, `.delta.key` | 두 시점 기울기 차트(비중) + 사업별 증감 숫자 |
-| 05 | 팀별로 바뀌는 일 | `#teams` (`DATA.teams`), `.tm`, `.tm.key`, `.tm-tag` | 조직별 편지 카드(인원, 바뀌는 것, 시작일) |
+| 03 | 하반기 매출 실적 | `.now-num`, `.fact`, `#ch-progress` (`DATA.half`) | 거대한 숫자 + 목표선 있는 가로 진척 막대 |
+| 04 | 사업 구성 변화 | `#ch-mix` (`DATA.mix`), `#mix-deltas`, `.delta.key` | 두 시점 기울기 차트(비중) + 사업별 증감 숫자 |
+| 05 | 팀별 업무 변화 | `#teams` (`DATA.teams`), `.tm`, `.tm.key`, `.tm-tag` | 조직별 편지 카드(인원, 바뀌는 것, 시작일) |
 | 06 | 고마운 동료 | `#ch-recs` (`DATA.teams[].recs`), `.letter-card`, `.qt` | 사람 그림 단위 차트(1개 = 1건) + 100명당 건수 + 추천서 한 줄 |
 | 07 | 어려운 소식 1 | `#ch-bridge` (`DATA.bridge`), `.mf`, `.voice` | 계획에서 실적까지 세로 워터폴 + 이익률·증감 합계 카드 + 대표이사의 말 |
 | 08 | 어려운 소식 2 | `#ch-gauge` (`DATA.profit`), `.voice`, `.formula`, `.keep` | 반원 게이지(지급률) + 대표이사의 말 + 산식 + 지키는 것 목록 |
-| 09 | 함께 부탁하는 것 | `#asks` (`DATA.asks`), `.ask`, `.why`, `.goal` | 색면 부탁 카드 3장 + 실적 대 한도·목표 막대 |
-| 10 | 다음 걸음 | `.recap`, `.rc`, `#steps` (`DATA.steps`), `.env` | 오늘의 결론 세 숫자 + 봉투 마커 일정 + "대표이사 드림" |
+| 09 | 상반기 요청 사항 | `#asks` (`DATA.asks`), `.ask`, `.why`, `.goal` | 색면 요청 카드 3장 + 실적 대 한도·목표 막대 |
+| 10 | 다음 일정 | `.recap`, `.rc`, `#steps` (`DATA.steps`), `.env` | 오늘의 결론 세 숫자 + 봉투 마커 일정 + "대표이사 드림" |
 
 ### 3.1 선택 가이드
 
@@ -154,7 +154,7 @@
 - 감사와 인정: 06 단위 차트. 조직 3~6개, 조직당 1~200건. 열은 25개, 간격 = min(24, 가용 높이 ÷ 전체 줄 수)로 계산한다. 인원 대비 비율로 결론을 낼 때만 key를 단다.
 - 이익이나 비용의 계획 대비 차이: 07 워터폴. 항목은 계획, 증감 3~7개, 실적. 축 상한 = 누적 최댓값 × 1.15를 10 단위로 올림.
 - 보상 지급률, 달성률처럼 100% 기준의 한 값: 08 게이지. 호의 각도 = 값 ÷ 100 × 180도. 100%를 넘는 값은 이 형태를 쓰지 않는다(03 막대로 바꾼다).
-- 직원에게 하는 요청: 09 카드 2~4개. 왜 이 부탁인지(어려운 소식과 어떻게 이어지는지)는 앞 장 08의 대표이사의 말이 다음 장으로 잇는다(예: "줄어든 몫을 되찾는 길을 다음 장에서 함께 부탁함"). 09 서브타이틀은 "부탁 세 가지와 항목별 상반기 한도, 목표(%, 건)"처럼 보여 주는 것만 적는다. 낮을수록 좋은 지표(오배송률, 사고 건수)는 `lower: true`로 실적 대 한도로 쓰고, 높을수록 좋은 지표는 실적 대 목표로 쓴다. 막대 길이 = 값 ÷ (max(실적, 목표) × 1.15) × 300.
+- 직원에게 하는 요청: 09 카드 2~4개. 왜 이 요청인지(어려운 소식과 어떻게 이어지는지)는 앞 장 08의 대표이사의 말이 다음 장으로 잇는다(예: "실적 회복에 필요한 세 가지를 다음 장에서 부탁드립니다"). 09 서브타이틀은 "요청 세 가지와 항목별 상반기 한도, 목표(%, 건)"처럼 보여 주는 것만 적는다. 낮을수록 좋은 지표(오배송률, 사고 건수)는 `lower: true`로 실적 대 한도로 쓰고, 높을수록 좋은 지표는 실적 대 목표로 쓴다. 막대 길이 = 값 ÷ (max(실적, 목표) × 1.15) × 300.
 - 마무리: 10 다음 단계 2~5개. 간격은 날짜 비례가 아니라 순서만 나타내며, 그 사실을 캡션에 적는다.
 
 ## 4. 콘텐츠 작성 규칙
@@ -167,15 +167,15 @@
 - 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 data-hd-nosub를 단다. 단위와 기준 시점은 지우기 전에 차트 제목이나 출처로 옮기고, 헤드라인 위치와 콘텐츠 시작선은 그대로 둔다.
 - 헤드라인에 없는 증거 숫자(증감, 요인, 비율)는 서브타이틀이 아니라 콘텐츠 영역에 둔다. 03은 `.fact`의 "+109억 원 상반기 대비", 04는 `.delta` 카드, 07은 워터폴 막대와 `.mf` 카드, 10은 일정 칸이 그 자리다. 헤드라인이 이미 말한 숫자는 다시 적지 않는다.
 - 어려운 소식은 돌려 말하지 않는다. 숫자를 먼저 말하고, 요인을 본문 차트와 카드에, 직원에게 미치는 결과를 다음 장에 둔다.
-- 아젠다 장의 헤드라인은 "아젠다"다. 이야기 목록은 카드 박스에 두고, 서브타이틀은 "오늘 이야기 여섯 가지와 다루는 내용"처럼 명사구로 쓴다.
+- 아젠다 장의 헤드라인은 "아젠다"다. 안건 목록은 카드 박스에 두고, 서브타이틀은 "안건 여섯 가지와 안건별 내용"처럼 명사구로 쓴다.
 - 주어와 서술어가 겹치지 않게 쓴다. "성과급은 기준 지급액의 70%를 지급함"이 아니라 "성과급은 기준 지급액의 70%임"이다. "인원 대비 최다는"처럼 줄인 말 대신 "인원에 비해 가장 많이 받은 곳은"으로 풀어 쓴다.
-- 마지막 장 헤드라인은 부탁과 다음 만남으로 닫는다(예: "세 가지 부탁의 진척은 4월 16일 타운홀에서 함께 확인함"). 성과급 지급일 같은 개별 날짜는 일정 칸에 둔다.
+- 마지막 장 헤드라인은 요청과 다음 만남으로 닫는다(예: "세 가지 요청의 진척은 4월 16일 타운홀에서 보고함"). 성과급 지급일 같은 개별 날짜는 일정 칸에 둔다.
 - 사물 주어에 사람 동사를 붙이지 않는다("연료비가 이익을 갉아먹었다" 금지). 은유 주어("열쇠는", "갈림길은"), 신조어, 과장어("혁신적", "역대급")를 쓰지 않는다.
 
 ### 4.2 추신 줄
 
-- "추신." 뒤 한 문장, 45자 안팎, `~함`/`~임`으로 끝낸다. 확인할 곳, 날짜, 약속처럼 직원이 바로 쓸 정보를 담는다. "모두 실음", "확인할 수 있음"처럼 `~음`으로 끝내지 않고 "모두 게시함", "급여 시스템에서 공개함"으로 쓴다.
-- 데이터가 보여 주지 않는 인과나 완료를 쓰지 않는다. 앞으로의 일은 "예정임", "예상함"으로 쓴다.
+- "추신." 뒤 한 문장, 45자 안팎, 편지의 한 줄이므로 높임말(`~습니다`)로 끝내고 마침표를 찍는다. 확인할 곳, 날짜, 약속처럼 직원이 바로 쓸 정보를 담는다. "공개함", "게시함"처럼 개조식으로 끊지 않고 "매달 둘째 주 사내 게시판에 공개합니다."처럼 쓴다.
+- 데이터가 보여 주지 않는 인과나 완료를 쓰지 않는다. 앞으로의 일은 "예정입니다", "예상합니다"로 쓴다.
 
 ### 4.3 차트
 
@@ -197,7 +197,7 @@
 ### 4.5 한국어 표기
 
 - em dash(U+2014), en dash(U+2013)는 0개다. 범위는 `~`, 끊어 읽기는 쉼표와 괄호로 한다.
-- 슬라이드 카피는 `~함`/`~임`이고 `~습니다`/`~입니다`를 쓰지 않는다. 라벨과 카드 제목은 명사구다.
+- 헤드라인, 표지 부제, 본문 설명은 `~함`/`~임`이고 라벨과 카드 제목은 명사구다. 예외는 사람의 말이다. 추신, 대표이사의 말(사과 포함), 추천서 인용, 감사와 끝인사는 높임말(`~습니다`)로 쓴다. 한 문장 안에서 두 종결을 섞지 않는다.
 - 시점 말은 행사일 기준으로 맞춘다. 1월 행사에서 지난해 실적은 "2026년", 다가올 반기는 "2027 상반기"처럼 연도를 붙인다.
 
 ## 5. 보존 / 교체 / 추가
@@ -211,7 +211,7 @@
 ### 5.2 교체 (사용자 콘텐츠로 채움)
 
 - 회사명, 행사명, 일시, 장소, 발표자 직함, `POSTDATE`.
-- `DATA` 블록의 모든 숫자, 라벨, 조직, 부탁, 다음 단계.
+- `DATA` 블록의 모든 숫자, 라벨, 조직, 요청, 다음 단계.
 - 헤드라인, 서브타이틀, 추신, 차트 제목, 출처, 추천서 인용.
 
 ### 5.3 추가 가능 (요청 시)
@@ -228,8 +228,8 @@
 
 ## 7. 작업 절차
 
-1. 브리프에서 행사일, 청중 수, 결산 기간, 어려운 소식, 부탁을 먼저 확정한다. 어려운 소식이 없으면 07~08을 "지킨 약속"과 "남은 과제"로 바꾼다.
-2. 이야기 순서(성과, 변화, 팀별, 감사, 어려운 소식, 부탁)를 정하고 장마다 보여 줄 한 가지와 시각 형태를 고른다(§3.1).
+1. 브리프에서 행사일, 청중 수, 결산 기간, 어려운 소식, 요청을 먼저 확정한다. 어려운 소식이 없으면 07~08을 "지킨 약속"과 "남은 과제"로 바꾼다.
+2. 이야기 순서(성과, 변화, 팀별, 감사, 어려운 소식, 요청)를 정하고 장마다 보여 줄 한 가지와 시각 형태를 고른다(§3.1).
 3. `DATA` 숫자를 채우고 합계와 브리지가 맞는지 콘솔 경고로 확인한다.
 4. 헤드라인, 서브타이틀, 추신, 차트 제목, 출처를 쓰고 파생 숫자를 `data-calc`로 바꾼다.
 5. 아젠다 장의 `data-ref`, 키커의 `data-sec`, 10 장의 근거 쪽을 맞춘다.
@@ -240,7 +240,7 @@
 - 어려운 소식을 서브타이틀이나 추신에 숨긴다. 헤드라인에서 숫자로 말한다.
 - 추신을 "함께 힘내요" 같은 감정 문장으로 쓴다. 추신은 행동 정보다.
 - 어려운 소식 장을 숫자 문장만으로 채워 편지의 목소리가 사라진다. 07, 08에 대표이사의 말(`.voice`) 한 줄을 둔다.
-- 부탁 장이 어려운 소식과 끊겨 보인다. 08 대표이사의 말에서 다음 장의 부탁으로 잇는다.
+- 요청 장이 어려운 소식과 끊겨 보인다. 08 대표이사의 말에서 다음 장의 요청으로 잇는다.
 - 서브타이틀을 `~함`/`~임` 문장으로 쓴다. 서브타이틀은 보여 주는 것, 단위, 시점의 명사구다.
 - 내용이 많다고 헤더 높이나 본문 시작선, 끝선을 장마다 바꾼다. 콘텐츠를 줄인다.
 - 포인트 색을 한 장의 여러 값에 나눠 쓴다.
@@ -257,7 +257,7 @@
 - PPTX 모드 응답: (1) `.pptx` 파일 또는 만드는 Python 스크립트(```python```) + (2) 한 줄 요약 + (3) 파일 경로.
 - 코드 안에 "여기 수정함" 같은 주석을 남기지 않는다.
 - 모호한 요청에는 한 번만 짧게 되묻고, 그다음은 합리적으로 추정해 진행한다.
-- 사용자에게 보내는 답변은 한국어 높임말(`~습니다`/`~입니다`)로 쓴다. 이것은 채팅 답변의 규칙이고, 슬라이드 카피는 `~함`/`~임`을 유지한다.
+- 사용자에게 보내는 답변은 한국어 높임말(`~습니다`/`~입니다`)로 쓴다. 이것은 채팅 답변의 규칙이고, 슬라이드의 종결은 §4.5를 따른다(설명은 `~함`/`~임`, 추신과 대표이사의 말, 인용은 `~습니다`).
 - 답변과 카피 모두 em dash를 쓰지 않는다.
 
 ### 9.1 출력 직전 자기 검증 체크리스트
@@ -271,9 +271,9 @@
 7. 장 사이 숫자(합계, 증감, 비율, 지급률)가 맞고 파생 숫자가 `data-calc`인가.
 8. 아젠다 항목이 번호와 제목을 담은 박스이고 쪽 번호가 없는가. 키커 번호, 10 장 근거 쪽이 실제 장과 맞는가. 슬라이드 안에 진행 점, 진행 막대, 위치 표시가 없는가.
 9. 1600×900에서 15px 미만 글자가 없고, 글자가 넘치거나 잘리지 않는가.
-10. em dash·en dash가 0개이고, `~습니다`/`~입니다`가 슬라이드에 없는가.
+10. em dash·en dash가 0개인가. `~습니다`가 추신, 대표이사의 말, 추천서 인용에만 있고, 이 세 자리에 `~함`/`~임`이 없는가.
 11. 새 색, 새 폰트, 사진이 들어오지 않았는가.
-12. 마지막 장이 결론 숫자와 다음 단계로 닫히고, 헤드라인이 부탁과 다음 만남을 말하는가.
+12. 마지막 장이 결론 숫자와 다음 단계로 닫히고, 헤드라인이 요청과 다음 만남을 말하는가.
 13. 어려운 소식 장마다 대표이사의 말이 한 줄 있는가.
 
 PPTX 모드에서는 추가로 점검한다.
@@ -316,8 +316,8 @@ PPTX 모드에서는 추가로 점검한다.
 | 단위 차트 `#ch-recs` | 사람 그림 도형 격자(25열), 결론 조직만 포인트 채움 |
 | 워터폴 `#ch-bridge` | 투명 기준 계열 누적 세로 막대, 실적 막대만 포인트 |
 | 게이지 `#ch-gauge` | 블록 호 도형 2개(트랙, 값) + 가운데 큰 숫자 |
-| 대표이사의 말 `.voice` | 왼쪽 3pt `--ink-2` 세로선 + Pretendard 16pt 본문 + "대표이사" 11pt |
-| 부탁 카드 `.ask` | 색면 둥근 사각형 3개 + 막대 직사각형 + 한도선 |
+| 대표이사의 말 `.voice` | 왼쪽 3pt `--ink-2` 세로선 + Pretendard 15pt 본문 + "대표이사" 11pt |
+| 요청 카드 `.ask` | 색면 둥근 사각형 3개 + 막대 직사각형 + 한도선 |
 | 다음 단계 `#steps` | 봉투 아이콘 도형 + 점선 + 날짜·설명 텍스트 |
 
 ### 10.5 산출물
@@ -492,7 +492,7 @@ PPTX 모드에서는 추가로 점검한다.
   .split .b { background: var(--butter); }
   .q-ch { font-size: 1.3cqw; font-weight: 700; margin-top: 0.4cqw; }
 
-  /* ---------- 03 지금 우리 자리 ---------- */
+  /* ---------- 03 하반기 매출 실적 ---------- */
   .now { display: flex; flex-direction: column; height: 100%; }
   .now-top { display: flex; align-items: flex-end; gap: 4cqw; }
   .fact b, .delta b, .tm-n, .mf b, .rc b { font-variant-numeric: tabular-nums; }
@@ -503,7 +503,7 @@ PPTX 모드에서는 추가로 점검한다.
   .fact > span { font-size: clamp(15px, 1.05cqw, 22px); color: var(--muted); }
   .now-chart { margin-top: auto; }
 
-  /* ---------- 04 달라진 것 ---------- */
+  /* ---------- 04 사업 구성 변화 ---------- */
   .chg { display: grid; grid-template-columns: 54cqw 1fr; gap: 3cqw; height: 100%; align-items: start; }
   .deltas { display: flex; flex-direction: column; gap: 1.1cqw; }
   .delta { border-left: 0.45cqw solid var(--neutral); padding: 0.4cqw 0 0.4cqw 1.2cqw; }
@@ -558,7 +558,7 @@ PPTX 모드에서는 추가로 점검한다.
   .bonus .voice { margin-bottom: 0.8cqw; }
   .bonus .panel { padding: 1cqw 1.5cqw; }
 
-  /* ---------- 09 부탁 ---------- */
+  /* ---------- 09 요청 ---------- */
   .asks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6cqw; height: 100%; }
   .ask { border-radius: 1.2cqw; padding: 1.6cqw 1.7cqw 1.3cqw; display: flex; flex-direction: column; }
   .ask:nth-child(1) { background: var(--apricot); }
@@ -571,7 +571,7 @@ PPTX 모드에서는 추가로 점검한다.
   .ask .why { font-size: 1.35cqw; color: var(--ink); margin-top: 1cqw; padding-top: 0.9cqw; border-top: 1.5px dashed rgba(42,34,28,.25); line-height: 1.45; }
   .ask .goal { font-family: var(--serif); font-size: 2.1cqw; font-weight: 700; margin: 0.4cqw 0 0.3cqw; }
 
-  /* ---------- 10 다음 걸음 ---------- */
+  /* ---------- 10 다음 일정 ---------- */
   .nx { display: flex; flex-direction: column; height: 100%; gap: 1.8cqw; }
   .recap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4cqw; }
   .rc { background: var(--card); border: 1.5px solid var(--line); border-radius: 1cqw; padding: 1.1cqw 1.4cqw; display: flex; align-items: baseline; gap: 1cqw; }
@@ -665,7 +665,7 @@ PPTX 모드에서는 추가로 점검한다.
       <div class="cv-lock">AI ROASTING <span>타운홀 레터</span></div>
       <div class="cv-to">동료 여러분께</div>
       <h1 class="cv-title">2026 하반기<br><em>타운홀</em> 레터</h1>
-      <p class="cv-sub">전 직원 <span data-calc="headcount">1,240</span>명과 하반기 결산, 어려운 소식, 2027 상반기 부탁을 나누는 자리임</p>
+      <p class="cv-sub">전 직원 <span data-calc="headcount">1,240</span>명과 하반기 결산, 어려운 소식, 2027 상반기 요청을 공유하는 자리임</p>
       <div class="cv-meta">
         <div><small>일시</small>2027년 1월 15일(금) 16:00</div>
         <div><small>장소</small>본사 대강당, 사내 생중계</div>
@@ -675,7 +675,7 @@ PPTX 모드에서는 추가로 점검한다.
     </div>
     <div class="cv-right">
       <svg id="cv-hall" class="svgc" role="img" aria-label="대강당에 모인 직원 그림"></svg>
-      <div class="cap note" style="align-self:stretch;text-align:center;margin-top:0.6cqw">그림의 사람 1명은 직원 <span data-calc="perFig">20</span>명, 모두 <span data-calc="figN">62</span>명임</div>
+      <div class="cap note" style="align-self:stretch;text-align:center;margin-top:0.6cqw">그림의 사람 1명은 직원 <span data-calc="perFig">20</span>명, 모두 <span data-calc="figN">62</span>명으로 표시함</div>
     </div>
   </div>
 </section>
@@ -686,44 +686,44 @@ PPTX 모드에서는 추가로 점검한다.
   <div class="head">
     <span class="kicker">오늘 타운홀</span>
     <h2 class="hl" data-hd="title">아젠다</h2>
-    <p class="sub" data-hd="sub">오늘 이야기 여섯 가지와 다루는 내용</p>
+    <p class="sub" data-hd="sub">안건 여섯 가지와 안건별 내용</p>
   </div>
   <div class="body" data-hd="body">
     <div class="ag">
       <ol class="letter" id="agenda">
-        <li data-ref="s-now"><span class="no"></span><span class="t">지금 우리 자리</span><span class="d">하반기 매출과 목표</span></li>
-        <li data-ref="s-change"><span class="no"></span><span class="t">달라진 것</span><span class="d">사업별 매출 비중</span></li>
-        <li data-ref="s-team"><span class="no"></span><span class="t">팀별로 바뀌는 일</span><span class="d">5개 조직의 상반기 변화</span></li>
+        <li data-ref="s-now"><span class="no"></span><span class="t">하반기 매출 실적</span><span class="d">반기별 실적과 목표 달성률</span></li>
+        <li data-ref="s-change"><span class="no"></span><span class="t">사업 구성 변화</span><span class="d">사업별 매출 비중</span></li>
+        <li data-ref="s-team"><span class="no"></span><span class="t">팀별 업무 변화</span><span class="d">5개 조직의 상반기 변화</span></li>
         <li data-ref="s-thanks"><span class="no"></span><span class="t">고마운 동료</span><span class="d">동료 추천 결과</span></li>
         <li data-ref="s-hard" data-ref-end="s-bonus" class="hard"><span class="no"></span><span class="t">어려운 소식</span><span class="d">영업이익과 성과급</span></li>
-        <li data-ref="s-ask"><span class="no"></span><span class="t">함께 부탁하는 것</span><span class="d">상반기 세 가지 요청</span></li>
+        <li data-ref="s-ask"><span class="no"></span><span class="t">상반기 요청 사항</span><span class="d">오배송, 경미 사고, 개선 제안</span></li>
       </ol>
       <div class="side">
         <div class="panel">
-          <div class="cap">오늘 쓰는 시간</div>
+          <div class="cap">진행 시간</div>
           <div class="big">45<small>분</small></div>
           <div class="split"><div class="a" style="flex:25">발표 25분</div><div class="b" style="flex:20">질의 20분</div></div>
           <div class="cap note">막대 길이는 시간 비율과 같음</div>
         </div>
         <div class="panel">
-          <div class="cap">질문 보내는 곳</div>
+          <div class="cap">질문 접수 채널</div>
           <div class="q-ch">사내 메신저 #타운홀-질문</div>
-          <div class="cap" style="margin-top:0.4cqw">익명으로도 보낼 수 있음. 발표 중에도 받음</div>
+          <div class="cap" style="margin-top:0.4cqw">발표 중에도 접수함. 익명 질문 가능</div>
         </div>
       </div>
     </div>
   </div>
   <div class="foot">
-    <div class="ps"><b>추신.</b>듣기 불편한 숫자도 오늘 그대로 공개함</div>
+    <div class="ps"><b>추신.</b>영업이익과 성과급처럼 어려운 소식의 숫자도 모두 공개합니다.</div>
     <div class="src">진행: 인사팀 사내소통 파트</div>
   </div>
 </section>
 
-<!-- 03 지금 우리 자리 -->
+<!-- 03 하반기 매출 실적 -->
 <section class="slide" id="s-now" data-stamp="butter">
   <div class="chrome"><b>여울로지스</b><span class="dot"></span><span>2026 하반기 타운홀</span></div>
   <div class="head">
-    <span class="kicker" data-sec="s-now">지금 우리 자리</span>
+    <span class="kicker" data-sec="s-now">하반기 매출 실적</span>
     <h2 class="hl" data-hd="title">하반기 매출은 <span data-calc="h2">1,421</span>억 원으로 목표의 <span data-calc="h2Rate">96.0</span>%임</h2>
     <p class="sub" data-hd="sub">반기별 매출 실적과 하반기 목표(억 원, 2026년)</p>
   </div>
@@ -738,45 +738,45 @@ PPTX 모드에서는 추가로 점검한다.
         </div>
       </div>
       <div class="now-chart">
-        <div class="ttl">하반기 매출은 목표선 바로 앞에서 멈춤 <span class="unit">(억 원)</span></div>
+        <div class="ttl">하반기 매출은 목표보다 <span data-calc="h2Gap">59</span>억 원 적음 <span class="unit">(억 원)</span></div>
         <svg id="ch-progress" class="svgc" role="img" aria-label="상반기, 하반기 매출과 하반기 목표 막대"></svg>
       </div>
     </div>
   </div>
   <div class="foot">
-    <div class="ps"><b>추신.</b>매출과 목표는 매달 둘째 주 사내 게시판에 공개함</div>
+    <div class="ps"><b>추신.</b>매출과 목표는 매달 둘째 주 사내 게시판에 공개합니다.</div>
     <div class="src">출처: 재무팀 2026년 가결산(2027년 1월 8일, 감사 전)</div>
   </div>
 </section>
 
-<!-- 04 달라진 것 -->
+<!-- 04 사업 구성 변화 -->
 <section class="slide" id="s-change" data-stamp="sky">
   <div class="chrome"><b>여울로지스</b><span class="dot"></span><span>2026 하반기 타운홀</span></div>
   <div class="head">
-    <span class="kicker" data-sec="s-change">달라진 것</span>
+    <span class="kicker" data-sec="s-change">사업 구성 변화</span>
     <h2 class="hl" data-hd="title">콜드체인 매출 비중은 <span data-calc="ccH1Share">18.0</span>%에서 <span data-calc="ccH2Share">24.0</span>%로 상승함</h2>
     <p class="sub" data-hd="sub">사업별 매출 비중과 매출 증감(%, 억 원, 2026년 상반기 대비 하반기)</p>
   </div>
   <div class="body" data-hd="body">
     <div class="chg">
       <div>
-        <div class="ttl">세 사업 가운데 비중이 크게 오른 것은 콜드체인뿐임 <span class="unit">(반기 매출 대비 %)</span></div>
+        <div class="ttl">비중 상승 폭은 콜드체인이 가장 큼 <span class="unit">(반기 매출 대비 %)</span></div>
         <svg id="ch-mix" class="svgc" role="img" aria-label="상반기와 하반기 사업별 매출 비중 기울기 차트"></svg>
       </div>
       <div class="deltas" id="mix-deltas"></div>
     </div>
   </div>
   <div class="foot">
-    <div class="ps"><b>추신.</b>3월 동탄 2센터 개소 뒤 콜드체인 물량은 더 늘 것으로 예상함</div>
+    <div class="ps"><b>추신.</b>3월 동탄 2센터 개소 뒤 콜드체인 물량은 더 늘어날 것으로 예상합니다.</div>
     <div class="src">출처: 재무팀 사업별 매출 가결산(2027년 1월 8일). 비중 = 사업 매출 ÷ 반기 매출</div>
   </div>
 </section>
 
-<!-- 05 팀별로 바뀌는 일 -->
+<!-- 05 팀별 업무 변화 -->
 <section class="slide" id="s-team" data-stamp="apricot">
   <div class="chrome"><b>여울로지스</b><span class="dot"></span><span>2026 하반기 타운홀</span></div>
   <div class="head">
-    <span class="kicker" data-sec="s-team">팀별로 바뀌는 일</span>
+    <span class="kicker" data-sec="s-team">팀별 업무 변화</span>
     <h2 class="hl" data-hd="title">2027 상반기 근무 방식이 가장 크게 바뀌는 곳은 콜드체인센터임</h2>
     <p class="sub" data-hd="sub">조직별 인원과 2027년 상반기 근무 방식 변화(명, 시행 시점)</p>
   </div>
@@ -784,7 +784,7 @@ PPTX 모드에서는 추가로 점검한다.
     <div class="teams" id="teams"></div>
   </div>
   <div class="foot">
-    <div class="ps"><b>추신.</b>팀별 세부 내용은 1월 20일 팀별 설명회에서 팀장이 직접 설명함</div>
+    <div class="ps"><b>추신.</b>팀별 세부 내용은 1월 20일 팀별 설명회에서 팀장이 직접 설명합니다.</div>
     <div class="src">출처: 인사팀 조직 현황(2026년 12월 31일 기준 전 직원 <span data-calc="headcount">1,240</span>명)</div>
   </div>
 </section>
@@ -804,14 +804,14 @@ PPTX 모드에서는 추가로 점검한다.
         <svg id="ch-recs" class="svgc" role="img" aria-label="조직별 동료 추천 건수 단위 그림"></svg>
       </div>
       <div class="letter-card">
-        <div class="cap">추천서에서 옮긴 한 줄</div>
-        <p class="qt">"12월 한파 때 동탄센터가 냉동차 31대를 한 대도 늦지 않게 출고함"</p>
+        <div class="cap">추천서 인용</div>
+        <p class="qt">"12월 한파 때 동탄센터가 냉동차 31대를 한 대도 늦지 않게 출고했습니다"</p>
         <div class="who">현장운영팀 동료의 추천서(요약)</div>
       </div>
     </div>
   </div>
   <div class="foot">
-    <div class="ps"><b>추신.</b>추천서 <span data-calc="recTotal">312</span>통 전문은 사내 게시판 감사 편지함에 모두 게시함</div>
+    <div class="ps"><b>추신.</b>추천서 <span data-calc="recTotal">312</span>통 전문은 사내 게시판 감사 편지함에 모두 게시했습니다.</div>
     <div class="src">출처: 인사팀 동료 추천 제도 집계(2026년 7~12월)</div>
   </div>
 </section>
@@ -834,12 +834,12 @@ PPTX 모드에서는 추가로 점검한다.
         <div class="mf"><b><span data-calc="marginH2">2.1</span>%<small>영업이익률</small></b><span>계획 <span data-calc="marginPlan">3.9</span>% (계획 매출 <span data-calc="target">1,480</span>억 원 기준)</span></div>
         <div class="mf"><b>−<span data-calc="downSum">34</span>억 원<small>감소 요인 합계</small></b><span>연료비, 콜드체인 초기 가동비, 단가 인하</span></div>
         <div class="mf"><b>+<span data-calc="upSum">7</span>억 원<small>증가 요인</small></b><span>택배와 풀필먼트 물량 증가. 택배는 물량이 늘었지만 단가 인하로 매출은 감소함</span></div>
-        <div class="voice"><p>계획도 연료비 계약도 경영진이 정했고, 이 차이는 경영진의 책임임</p><span>대표이사</span></div>
+        <div class="voice"><p>계획과 연료비 계약은 경영진이 결정했습니다. 실적 미달은 경영진의 책임입니다.</p><span>대표이사</span></div>
       </div>
     </div>
   </div>
   <div class="foot">
-    <div class="ps"><b>추신.</b>연료비 계약 방식 변경안은 2월 경영회의에서 확정할 예정임</div>
+    <div class="ps"><b>추신.</b>연료비 계약 방식 변경안은 2월 경영회의에서 확정할 예정입니다.</div>
     <div class="src">출처: 재무팀 손익 가결산(2027년 1월 8일, 감사 전)</div>
   </div>
 </section>
@@ -850,19 +850,19 @@ PPTX 모드에서는 추가로 점검한다.
   <div class="head">
     <span class="kicker" data-sec="s-hard">어려운 소식</span>
     <h2 class="hl" data-hd="title">2026년 성과급은 기준 지급액의 <span data-calc="payout">70</span>%임</h2>
-    <p class="sub" data-hd="sub">성과급 지급률과 산식, 이번 결정과 상관없는 보상 항목(%, 2026년)</p>
+    <p class="sub" data-hd="sub">성과급 지급률과 산식, 변동 없이 유지하는 항목(%, 2026년)</p>
   </div>
   <div class="body" data-hd="body">
     <div class="bonus">
       <svg id="ch-gauge" class="svgc" role="img" aria-label="성과급 지급률 반원 게이지"></svg>
       <div>
-        <div class="voice"><p>한 해 애쓴 만큼 돌려드리지 못해 미안함. 줄어든 몫을 되찾는 길을 다음 장에서 함께 부탁함</p><span>대표이사</span></div>
+        <div class="voice"><p>한 해 동안 애쓰신 만큼 돌려드리지 못해 죄송합니다. 실적 회복에 필요한 세 가지를 다음 장에서 부탁드립니다.</p><span>대표이사</span></div>
         <div class="panel formula">
           <div class="cap">지급률 산식 (성과급 규정 제4조)</div>
           <div class="eq"><span data-calc="pYear">82</span>억 원 ÷ <span data-calc="pYearPlan">117</span>억 원 = <span data-calc="achieve">70.1</span>%</div>
           <div>연간 영업이익 달성률에서 소수점 아래를 버려 <span data-calc="payout">70</span>%로 정함</div>
         </div>
-        <div class="keep-h">이번 결정과 상관없이 지키는 것</div>
+        <div class="keep-h">이번 결정과 관계없이 유지하는 항목</div>
         <ul class="keep">
           <li><b>3.0%</b><span>기본급 인상률, 2027년 3월 급여부터</span></li>
           <li><b><span data-calc="hire">60</span>명</b><span>동탄 2센터 신규 채용, 계획대로 진행</span></li>
@@ -872,34 +872,34 @@ PPTX 모드에서는 추가로 점검한다.
     </div>
   </div>
   <div class="foot">
-    <div class="ps"><b>추신.</b>개인별 지급액은 1월 22일부터 급여 시스템에서 공개함</div>
+    <div class="ps"><b>추신.</b>개인별 지급액은 1월 22일부터 급여 시스템에서 확인하실 수 있습니다.</div>
     <div class="src">출처: 인사팀 2026년 성과급 규정, 재무팀 가결산(상반기 실적 <span data-calc="pH1">52</span>억 원 포함)</div>
   </div>
 </section>
 
-<!-- 09 함께 부탁하는 것 -->
+<!-- 09 상반기 요청 사항 -->
 <section class="slide" id="s-ask" data-stamp="apricot">
   <div class="chrome"><b>여울로지스</b><span class="dot"></span><span>2026 하반기 타운홀</span></div>
   <div class="head">
-    <span class="kicker" data-sec="s-ask">함께 부탁하는 것</span>
-    <h2 class="hl" data-hd="title">2027 상반기에 모든 동료에게 세 가지를 부탁함</h2>
-    <p class="sub" data-hd="sub">부탁 세 가지와 항목별 상반기 한도, 목표(%, 건)</p>
+    <span class="kicker" data-sec="s-ask">상반기 요청 사항</span>
+    <h2 class="hl" data-hd="title">2027 상반기에 전 직원에게 세 가지를 요청함</h2>
+    <p class="sub" data-hd="sub">요청 세 가지와 항목별 상반기 한도, 목표(%, 건)</p>
   </div>
   <div class="body" data-hd="body">
     <div class="asks" id="asks"></div>
   </div>
   <div class="foot">
-    <div class="ps"><b>추신.</b>사고 보고는 처벌이 아니라 개선 자료로만 사용함</div>
+    <div class="ps"><b>추신.</b>사고 보고는 처벌이 아니라 개선 자료로만 사용합니다.</div>
     <div class="src">출처: 품질팀 오배송 집계, 안전팀 사고 대장, 혁신팀 제안 시스템(2026년 7~12월)</div>
   </div>
 </section>
 
-<!-- 10 다음 걸음 -->
+<!-- 10 다음 일정 -->
 <section class="slide" id="s-next" data-stamp="sage">
   <div class="chrome"><b>여울로지스</b><span class="dot"></span><span>2026 하반기 타운홀</span></div>
   <div class="head">
-    <span class="kicker">다음 걸음</span>
-    <h2 class="hl" data-hd="title">세 가지 부탁의 진척은 <span data-calc="nextDt">4월 16일</span> 타운홀에서 함께 확인함</h2>
+    <span class="kicker">다음 일정</span>
+    <h2 class="hl" data-hd="title">세 가지 요청의 진척은 <span data-calc="nextDt">4월 16일</span> 타운홀에서 보고함</h2>
     <p class="sub" data-hd="sub">하반기 핵심 숫자 세 개와 다음 일정(2027년 1~4월)</p>
   </div>
   <div class="body" data-hd="body">
@@ -917,7 +917,7 @@ PPTX 모드에서는 추가로 점검한다.
     </div>
   </div>
   <div class="foot">
-    <div class="ps"><b>추신.</b>질문은 사내 메신저 #타운홀-질문에서 익명으로도 접수함</div>
+    <div class="ps"><b>추신.</b>질문은 사내 메신저 #타운홀-질문에서 익명으로도 받습니다.</div>
     <div class="src">출처: 인사팀 사내소통 파트 일정(2027년 1월 15일 기준)</div>
   </div>
 </section>
@@ -1002,7 +1002,7 @@ PPTX 모드에서는 추가로 점검한다.
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1130,7 +1130,8 @@ PPTX 모드에서는 추가로 점검한다.
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1153,6 +1154,20 @@ PPTX 모드에서는 추가로 점검한다.
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });
@@ -1267,11 +1282,11 @@ const DATA = {
   ],
   // 05, 06 조직 (직원 인원, 하반기 동료 추천 건수). 인원 합계 = 전 직원 수(headcount). 조직 3~6개 지원, 추천은 조직당 1~200건
   teams: [
-    { k: '현장운영',     n: 620, recs: 118, field: 'apricot', change: '수도권 4개 허브 출고 마감을 21시에서 22시로 늦춤', start: '2월 1일부터' },
-    { k: '콜드체인센터', n: 210, recs: 96,  field: 'sky',     change: '60명 충원, 2교대에서 3교대로 전환', start: '3월 2일부터', key: true },
-    { k: '영업·고객',    n: 160, recs: 41,  field: 'butter',  change: '콜드체인 전담 영업을 8명에서 15명으로 늘림', start: '2월 1일부터' },
-    { k: 'IT·데이터',    n: 90,  recs: 33,  field: 'sage',    change: '배차 시스템 교체를 3월 말까지 마침', start: '3월 31일까지' },
-    { k: '경영지원',     n: 160, recs: 24,  field: 'apricot', change: '평가 면담을 연 1회에서 반기 1회로 늘림', start: '6월부터' }
+    { k: '현장운영',     n: 620, recs: 118, field: 'apricot', change: '수도권 4개 허브 출고 마감을 21시에서 22시로 변경함', start: '2월 1일부터' },
+    { k: '콜드체인센터', n: 210, recs: 96,  field: 'sky',     change: '60명을 충원하고 2교대에서 3교대로 전환함', start: '3월 2일부터', key: true },
+    { k: '영업·고객',    n: 160, recs: 41,  field: 'butter',  change: '콜드체인 전담 영업을 8명에서 15명으로 증원함', start: '2월 1일부터' },
+    { k: 'IT·데이터',    n: 90,  recs: 33,  field: 'sage',    change: '배차 시스템 교체를 3월 말까지 완료함', start: '3월 31일까지' },
+    { k: '경영지원',     n: 160, recs: 24,  field: 'apricot', change: '평가 면담을 연 1회에서 반기 1회로 확대함', start: '6월부터' }
   ],
   hire: 60,
   // 07 하반기 영업이익 브리지 (억 원). 첫 항목 = 계획, 마지막 = 실적, 중간 = 계획 대비 증감 (3~7개 지원)
@@ -1285,18 +1300,18 @@ const DATA = {
   ],
   // 08 연간 영업이익 (억 원) [상반기, 하반기]. plan[1]은 bridge 첫 값, actual[1]은 bridge 결과와 같아야 한다
   profit: { plan: [60, 57], actual: [52, 30] },
-  // 09 부탁 세 가지. lower = 낮을수록 좋은 지표(실적 대 한도로 표시)
+  // 09 요청 세 가지. lower = 낮을수록 좋은 지표(실적 대 한도로 표시)
   asks: [
-    { t: '오배송 줄이기', d: '출고 전 바코드 재확인을 모든 허브에서 지킴', unit: '%', dec: 2, now: 0.31, goal: 0.15, lower: true, nowL: '하반기 오배송률', goalL: '상반기 한도', why: '하반기 오배송 재처리에 쓴 현장 시간은 1,900시간임' },
-    { t: '작은 사고부터 보고', d: '아차 사고도 당일 보고하고 매주 팀에서 나눔', unit: '건', dec: 0, now: 23, goal: 12, lower: true, nowL: '하반기 경미 사고', goalL: '상반기 한도', why: '하반기 경미 사고 23건 중 15건이 상차 작업에서 발생함' },
-    { t: '개선 제안 한 건씩', d: '한 사람이 반기에 제안 한 건을 올림', unit: '건', dec: 0, now: 434, goal: 'headcount', lower: false, nowL: '하반기 제안', goalL: '상반기 목표', why: '하반기 제안 434건 중 61건을 현장에 적용함' }
+    { t: '오배송률 낮추기', d: '모든 허브에서 출고 전 바코드를 재확인함', unit: '%', dec: 2, now: 0.31, goal: 0.15, lower: true, nowL: '하반기 오배송률', goalL: '상반기 한도', why: '하반기 오배송 재처리에 현장 업무 1,900시간이 소요됨' },
+    { t: '경미 사고 줄이기', d: '아차 사고도 당일 보고하고 매주 팀에서 공유함', unit: '건', dec: 0, now: 23, goal: 12, lower: true, nowL: '하반기 경미 사고', goalL: '상반기 한도', why: '하반기 경미 사고 23건 중 15건이 상차 작업에서 발생함' },
+    { t: '개선 제안 1인 1건', d: '전 직원이 반기마다 개선안을 한 건 제안함', unit: '건', dec: 0, now: 434, goal: 'headcount', lower: false, nowL: '하반기 제안', goalL: '상반기 목표', why: '하반기 제안 434건 중 61건을 현장에 적용함' }
   ],
   // 10 다음 단계 (2~5개 지원). key = 마지막 약속
   steps: [
     { dt: '1월 20일', ev: '팀별 설명회', ds: '팀장이 팀별 변화와 성과급 산식을 설명함' },
-    { dt: '1월 22일', ev: '질의 답변 공개', ds: '오늘 답하지 못한 질문 전문을 게시함' },
-    { dt: '1월 29일', ev: '성과급 지급', ds: '기준 지급액의 {payout}%, 현금 지급임' },
-    { dt: '4월 16일', ev: '다음 타운홀', ds: '1분기 결과와 세 가지 부탁의 진척을 보고함', key: true }
+    { dt: '1월 22일', ev: '질의 답변 공개', ds: '당일 답하지 못한 질문의 답변을 게시함' },
+    { dt: '1월 29일', ev: '성과급 지급', ds: '기준 지급액의 {payout}%, 현금으로 지급함' },
+    { dt: '4월 16일', ev: '다음 타운홀', ds: '1분기 결과와 세 가지 요청의 진척을 보고함', key: true }
   ]
 };
 
@@ -1453,7 +1468,7 @@ function fig(p, x, y, w, color) {   // 사람 그림 하나. (x, y) = 왼쪽 위
       </div>
       <div class="tm-name">${t.k}</div>
       <div class="tm-n">${fmt(t.n)}<small>명</small></div>
-      <div class="tm-l">바뀌는 것</div>
+      <div class="tm-l">변경 사항</div>
       <div class="tm-t">${t.change}</div>
       <div class="tm-d">${t.start}</div>
     </div>`).join('');
@@ -1521,7 +1536,7 @@ function fig(p, x, y, w, color) {   // 사람 그림 하나. (x, y) = 왼쪽 위
   T(s, cx, cy + 56, '반원 전체 = 기준 지급액 100%', { fs: 17, a: 'middle', c: C.muted });
 })();
 
-/* ---------- 09 부탁 카드: 막대 길이 = 값 ÷ (max(실적, 목표) × 1.15) × 300 ---------- */
+/* ---------- 09 요청 카드: 막대 길이 = 값 ÷ (max(실적, 목표) × 1.15) × 300 ---------- */
 (function () {
   const wrap = document.getElementById('asks');
   wrap.innerHTML = DATA.asks.map((a, i) => `
@@ -1575,7 +1590,7 @@ agendaItems.forEach((li, k) => { li.querySelector('.no').textContent = pad(k + 1
 // 본문 키커: data-sec가 가리키는 순서 항목의 번호를 앞에 붙인다
 document.querySelectorAll('.kicker[data-sec]').forEach(el => {
   const k = agendaItems.findIndex(li => li.dataset.ref === el.dataset.sec);
-  if (k >= 0) el.insertAdjacentHTML('afterbegin', `<span class="kn">이야기 ${pad(k + 1)}</span>`);
+  if (k >= 0) el.insertAdjacentHTML('afterbegin', `<span class="kn">안건 ${pad(k + 1)}</span>`);
 });
 document.querySelectorAll('span[data-ref]').forEach(el => { const t = document.getElementById(el.dataset.ref); el.textContent = t ? pad(slides.indexOf(t) + 1) : '??'; });
 

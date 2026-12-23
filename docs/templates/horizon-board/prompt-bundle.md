@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -181,7 +181,7 @@
 - 모든 본문 장의 제목은 주어 + 수치 + 결론을 담은 한 명제다. "포트폴리오 현황" 같은 명사형 제목은 금지다.
 - 종결은 `~함` / `~임` (개조식). 공백 제외 38자 이내, 한 줄로 쓴다. 넘치면 뜻을 지키며 줄인다. 모든 콘텐츠 장에서 같은 위치, 같은 크기(2.8cqw, 굵기 700), 같은 줄 간격(1.22)이다.
 - 헤드라인은 한 줄을 원칙으로 한다(1600 기준 공백 제외 약 38자 이내, 템플릿 실측). 두 줄로 넘치면 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 이미 있는 기간, 단위, 수식어, 연결구를 덜어 줄인다. 글자 크기를 줄여 맞추지 않는다.
-- 좋은 예: "그룹 ROIC 7.5%는 자본비용 7.0%를 0.5%p 넘는 데 그침", "가용 재원 10.6조 원 중 6.2조 원(58%)을 성장에 배분함"
+- 좋은 예: "그룹 ROIC 7.5%는 자본비용 7.0%보다 0.5%p 높은 데 그침", "가용 재원 10.6조 원 중 6.2조 원(58%)을 성장에 배분함"
 - 나쁜 예: "자본 효율 분석", "계열사별 경제적 이익 현황"
 - 무생물 주어에 사람 동사를 붙이지 않는다("숫자가 말해 줌" 금지). 비유 주어("열쇠는", "갈림길은")와 신조어를 쓰지 않는다.
 
@@ -195,7 +195,7 @@
 
 ### 4.3 본문과 라벨
 
-- 본문 문장은 60자 이내, `~함` / `~임` 종결. `~습니다`, `~입니다`, `~합니다`는 슬라이드에 쓰지 않는다.
+- 본문 문장은 60자 이내, `~함` / `~임` 종결. `~습니다`, `~입니다`, `~합니다`는 슬라이드에 쓰지 않는다. 인용, 편지, 사과, 감사 인사는 예외로 높임말 `~습니다`를 쓴다("감사함"이 아니라 "감사합니다").
 - 라벨, 축 이름, 범례, 표 머리글, 모듈 머리(`.mod-h`), 키커는 명사구로 끝낸다.
 - 카드·의안 제목은 명사구 6~16자 (예: "서담리빙 지분 100% 매각 추진").
 - 강조는 주홍 색 하나로만 한다. 굵게와 색을 동시에 쓰지 않는다.
@@ -328,7 +328,7 @@
 1. 슬라이드 안에 쪽 번호가 없고(쪽수는 조작 바에만 보인다), 장 수가 9~12장인가.
 2. 모든 데이터 장에 `주:`와 `출처:`가 있고, 주석과 출처는 12px(0.75cqw), 굵기 400인가.
 3. 모든 결론 문장이 한 명제이고 `~함` / `~임`으로 끝나며 공백 제외 38자 이내인가.
-4. 화면 어디에도 `~습니다`, `~입니다`, `~합니다`가 없는가.
+4. 인용, 편지, 사과, 감사 인사를 뺀 화면 어디에도 `~습니다`, `~입니다`, `~합니다`가 없는가.
 5. 줄표(U+2014, U+2013)가 0개인가.
 6. 인접한 두 장이 같은 시각 형식을 쓰지 않는가.
 7. 한 장의 주홍 강조가 결론 값 하나(또는 한 의미 묶음)인가.
@@ -365,12 +365,12 @@ PPTX 모드 추가 점검:
 
 - 색: paper `F4F0E6`, paper-2 `EAE4D6`, ink `1C1A17`, ink-2 `3B3731`, muted `5F584E`, stone `A79E8E`, rule `D3CBBB`, cin `C23B22`, cin-soft `EBCFC4`, cin-dk `E2603F`, on-dark `EFE9DC`, dk-mute `9C9384`.
 - 폰트: 제목, 숫자, 본문 모두 Latin·East Asian을 `Pretendard`로 둔다. 제목 Bold, 큰 숫자 Light, 본문 Regular, 라벨 SemiBold로 위계를 만든다. `<a:latin>`과 `<a:ea>`를 함께 쓴다.
-- 크기 환산: 1cqw = 0.1333in. 결론 문장 22~24pt, 표지 제목 40~44pt, 본문 10.5~11pt, 라벨 8.5pt 이상, 주석과 출처 7pt(12px).
+- 크기 환산: 1cqw = 0.1333in = 9.6pt(1600px 화면의 1px = 0.6pt). 결론 문장 27pt(2.8cqw), 서브타이틀 14.5pt(1.5cqw), 표지 제목 41pt(4.3cqw), 표지 부제 11.5pt(1.2cqw), 본문 9.6~11pt, 라벨 9pt 이상, 주석과 출처 7pt(12px).
 
 ### 10.3 크롬과 시그니처 매핑
 
 - 러닝 헤드: 상단 0.27in, 좌우 0.6in 여백, 0.5pt `rule` 밑줄. 오른쪽에 `{회사 이름}`만 둔다. 쪽 번호는 넣지 않는다.
-- 호라이즌 눈금자: 오른쪽 아래 폭 4.8in. 1pt ink-2 기선, 연도 눈금 6개와 반기 눈금 5개, 주홍 4pt 구간 막대 또는 지름 0.1in 주홍 점, 연도 라벨 Pretendard 8pt.
+- 호라이즌 눈금자: 오른쪽 아래 폭 4.27in(32cqw). 1pt ink-2 기선, 연도 눈금 6개와 반기 눈금 5개, 주홍 4pt 구간 막대 또는 지름 0.1in 주홍 점, 연도 라벨 Pretendard 9pt.
 - 의결 인장: 0.6in 정사각 도형, 테두리 2pt cin, 안쪽 0.04in 들여 0.5pt 사각 하나 더, 회전 −4도, 텍스트 `의결\n요청` Pretendard Bold 9pt.
 - 다크 장: 배경 ink, 텍스트 on-dark, 주홍은 cin-dk.
 
@@ -378,15 +378,15 @@ PPTX 모드 추가 점검:
 
 | HTML | PPTX 구현 |
 |---|---|
-| 01 표지 | 상아 배경. 제목 2줄, 아래쪽 전폭 눈금자(연도 Pretendard Light 28pt), 오른쪽 채움형 인장, 하단 메타 3칸 |
-| 02 아젠다 | 3행 박스 배치. 행마다 paper-2 면 사각형(먹색 윗줄), 로마 숫자 48pt, 장 제목 Pretendard Bold 16pt, 결론 한 줄, 배정 시간. 의결 행은 주홍 테두리 |
+| 01 표지 | 상아 배경. 제목 2줄, 아래쪽 전폭 눈금자(연도 Pretendard Light 25pt), 오른쪽 채움형 인장, 하단 메타 3칸 |
+| 02 아젠다 | 3행 박스 배치. 행마다 paper-2 면 사각형(먹색 윗줄), 로마 숫자 42pt, 장 제목 Pretendard Bold 14pt, 결론 한 줄, 배정 시간. 의결 행은 주홍 테두리 |
 | 03 요약 | 왼쪽 네이티브 표(목표 열 paper-2 음영, 경제적 이익 목표만 cin), 오른쪽 결론 3행 |
-| 04 큰 숫자 | 숫자 160pt Pretendard Light cin, 오른쪽 해석, 아래 눈금 도형(기준선 점선, 갭 띠 cin-soft) |
+| 04 큰 숫자 | 숫자 144pt Pretendard Light cin, 오른쪽 해석, 아래 눈금 도형(기준선 점선, 갭 띠 cin-soft) |
 | 05 경제적 이익 | 사각형 도형으로 가변폭 막대(폭 ∝ 투하자본, 높이 ∝ 스프레드), 값 텍스트 직접 부착 |
 | 06 매트릭스 | 도형 2×2, 권장 사분면 paper-2, 원 면적 ∝ 투하자본, 오른쪽 역할 4행 |
 | 07 워터폴 | 네이티브 누적 막대(투명 받침 계열) 또는 사각형 도형 9개, 점선 커넥터 |
 | 08 구성 이동 | 다크 배경, 네이티브 꺾은선 2점 차트 또는 직선 도형, 오른쪽 비중 숫자 |
-| 09 의안 | 3행 표형 배치, 핵심 수치 Pretendard 24pt, 행 끝 인장 도형 |
+| 09 의안 | 3행 표형 배치, 핵심 수치 Pretendard 20pt, 행 끝 인장 도형 |
 | 10 마무리 | 다크 배경, 명제 32pt, 5점 타임라인, 목표 띠, 담당·문서 번호 |
 
 ### 10.5 산출물
@@ -742,9 +742,9 @@ PPTX 모드 추가 점검:
 <section class="slide cover active" data-n="1" data-hd-skip>
   <div class="mark"><div class="ko">서담홀딩스</div><div class="en">SEODAM HOLDINGS</div></div>
   <div class="lock">AI ROASTING</div>
-  <div class="c-kick">2026년 제12차 정기 이사회 · 보고 안건 제1호</div>
+  <div class="c-kick">2026년 제12차 정기 이사회 · 의결 안건 제1~3호</div>
   <h1 class="c-ttl">2027~2031<br><span class="acc">중장기 전략</span>과 자본 배분</h1>
-  <p class="c-sub">5개년 가용 재원 10.6조 원의 배분 계획과 의결 요청 의안 3건을 함께 올림.</p>
+  <p class="c-sub">5개년 가용 재원 10.6조 원의 배분 계획과 의안 3건의 의결을 요청함.</p>
   <div class="c-seal"><span class="seal fill">의결<br>요청</span></div>
   <div class="bigrule" data-from="1" data-to="5" data-label="계획 시계 2027~2031 · 가용 재원 10.6조 원"></div>
   <div class="meta">
@@ -767,7 +767,7 @@ PPTX 모드 추가 점검:
       <div class="ag-row">
         <div class="ag-no">I</div>
         <div class="ag-t"><span>진단</span>그룹 자본 효율 점검</div>
-        <div class="ag-d">그룹 ROIC는 자본비용을 0.5%p 넘는 데 그쳤고, 계열사 3곳이 가치를 깎고 있음.</div>
+        <div class="ag-d">그룹 ROIC는 자본비용보다 0.5%p 높은 데 그치며, 계열사 3곳은 자본비용에 미달함.</div>
         <div class="ag-m">8<small>분</small></div>
       </div>
       <div class="ag-row">
@@ -779,11 +779,11 @@ PPTX 모드 추가 점검:
       <div class="ag-row now">
         <div class="ag-no">III</div>
         <div class="ag-t"><span>의결 요청</span>의안 3건</div>
-        <div class="ag-d">자본 배분 계획, 서담리빙 매각 추진, 주주환원 정책 개정을 마지막 장에서 일괄 상정함.</div>
+        <div class="ag-d">자본 배분 계획, 서담리빙 매각 추진, 주주환원 정책 개정을 일괄 상정함.</div>
         <div class="ag-m">5<small>분</small></div>
       </div>
     </div>
-    <div class="ag-note"><b>판단 요청</b>이사회는 성장 투자 4.8조 원의 집중도와 리빙 매각 하한 1.2조 원을 중점 판단함.</div>
+    <div class="ag-note"><b>판단 요청</b>이사회에 성장 투자 4.8조 원의 집중도와 리빙 매각 하한 1.2조 원의 적정성 판단을 요청함.</div>
   </div>
   <div class="foot">
     <div class="src"><b>주:</b> 보고 25분, 질의 20분, 의결 10분으로 회의 시간 55분을 배정함.<br><b>출처:</b> 서담홀딩스 이사회 사무국, 2026년 제12차 정기 이사회 안건표</div>
@@ -796,7 +796,7 @@ PPTX 모드 추가 점검:
   <header class="run"><span><b>서담홀딩스</b> · 2027~2031 중장기 전략 · 이사회 보고</span><span>AI ROASTING</span></header>
   <div class="head">
     <div class="kick"><span class="no">§</span>요약</div>
-    <h2 class="ttl" data-hd="title">경제적 이익을 5년 뒤 700억 원에서 3,800억 원으로 키우는 계획임</h2>
+    <h2 class="ttl" data-hd="title">경제적 이익을 2031년까지 700억 원에서 3,800억 원으로 확대하는 계획임</h2>
     <p class="sub" data-hd="sub">그룹 핵심 지표 4개의 2026년 기준과 2031E 목표, 장별 결론</p>
   </div>
   <div class="body" data-hd="body">
@@ -814,9 +814,9 @@ PPTX 모드 추가 점검:
         </table>
       </div>
       <div class="concl">
-        <div class="cc"><div class="no">I</div><div><h3>그룹 ROIC 7.5%는 자본비용 7.0%를 겨우 넘음</h3><p>푸드·에너지·리빙 3개사가 경제적 이익 1,090억 원을 깎아 그룹 합계가 700억 원에 머묾.</p></div></div>
-        <div class="cc"><div class="no">II</div><div><h3>성장 역할은 소재와 헬스케어 2개사에 맡김</h3><p>가용 재원 10.6조 원 중 6.2조 원(58%)을 성장 투자와 M&amp;A에 배분하고, 리빙은 매각함.</p></div></div>
-        <div class="cc"><div class="no">III</div><div><h3>이사회에 의안 3건의 의결을 요청함</h3><p>자본 배분 계획 10.6조 원, 리빙 매각 하한 1.2조 원, 주주환원 1.5조 원을 함께 올림.</p></div></div>
+        <div class="cc"><div class="no">I</div><div><h3>그룹 ROIC 7.5%는 자본비용보다 0.5%p 높은 데 그침</h3><p>푸드·에너지·리빙 3개사의 경제적 손실 1,090억 원으로 그룹 합계는 700억 원에 그침.</p></div></div>
+        <div class="cc"><div class="no">II</div><div><h3>성장 투자는 소재와 헬스케어 2개사에 집중함</h3><p>가용 재원 10.6조 원 중 6.2조 원(58%)을 성장 투자와 M&amp;A에 배분하고, 리빙은 매각함.</p></div></div>
+        <div class="cc"><div class="no">III</div><div><h3>이사회에 의안 3건의 의결을 요청함</h3><p>자본 배분 계획 10.6조 원, 리빙 매각 하한 1.2조 원, 주주환원 1.5조 원을 일괄 상정함.</p></div></div>
       </div>
     </div>
   </div>
@@ -831,7 +831,7 @@ PPTX 모드 추가 점검:
   <header class="run"><span><b>서담홀딩스</b> · 2027~2031 중장기 전략 · 이사회 보고</span><span>AI ROASTING</span></header>
   <div class="head">
     <div class="kick"><span class="no">I</span>진단 · 그룹 자본 효율</div>
-    <h2 class="ttl" data-hd="title">그룹 ROIC 7.5%는 자본비용 7.0%를 0.5%p 넘는 데 그침</h2>
+    <h2 class="ttl" data-hd="title">그룹 ROIC 7.5%는 자본비용 7.0%보다 0.5%p 높은 데 그침</h2>
     <p class="sub" data-hd="sub">그룹 ROIC와 WACC의 차이(%p, 2023~2026년 실적과 2031E 목표)</p>
   </div>
   <div class="body" data-hd="body">
@@ -841,11 +841,11 @@ PPTX 모드 추가 점검:
         <div class="big-cap">2026년 그룹 ROIC와 WACC의 차이</div>
       </div>
       <div class="big-r">
-        <h3>차이는 3년 연속 줄어 2023년보다 0.9%p 좁아졌음</h3>
+        <h3>차이는 3년 연속 축소되어 2023년보다 0.9%p 감소함</h3>
         <ul>
-          <li>투하자본은 같은 기간 11.2조 원에서 14.0조 원으로 늘었음.</li>
-          <li>늘어난 2.8조 원 중 1.9조 원이 에너지 설비와 리빙 점포에 들어갔음.</li>
-          <li>2031E 목표 9.0%까지는 아직 1.5%p가 남아 있음.</li>
+          <li>투하자본은 같은 기간 11.2조 원에서 14.0조 원으로 증가함.</li>
+          <li>증가분 2.8조 원 중 1.9조 원을 에너지 설비와 리빙 점포에 투입함.</li>
+          <li>2031E 목표 9.0% 달성에는 1.5%p 추가 개선이 필요함.</li>
         </ul>
       </div>
     </div>
@@ -879,7 +879,7 @@ PPTX 모드 추가 점검:
   <header class="run"><span><b>서담홀딩스</b> · 2027~2031 중장기 전략 · 이사회 보고</span><span>AI ROASTING</span></header>
   <div class="head">
     <div class="kick"><span class="no">I</span>진단 · 계열사별 경제적 이익</div>
-    <h2 class="ttl" data-hd="title">푸드·에너지·리빙 3개사가 경제적 이익 1,090억 원을 깎음</h2>
+    <h2 class="ttl" data-hd="title">푸드·에너지·리빙 3개사의 경제적 손실은 1,090억 원임</h2>
     <p class="sub" data-hd="sub">계열사별 경제적 이익, 투하자본, ROIC(억 원, 조 원, %, 2026년)</p>
   </div>
   <div class="body" data-hd="body">
@@ -924,7 +924,7 @@ PPTX 모드 추가 점검:
         <div class="legend"><i style="background:var(--ink)"></i>가치 창출<br><i style="background:var(--cin)"></i>가치 훼손<br>막대 끝 숫자: 경제적 이익(억 원)<br>아래 두 줄: 투하자본, ROIC</div>
         <div class="k">그룹 합계 · 2026</div>
         <div class="n">+700<small>억 원</small></div>
-        <p>훼손 3개사의 -1,090억 원이 창출분 1,790억 원의 61%를 깎음.</p>
+        <p>훼손 3개사의 −1,090억 원은 창출분 1,790억 원의 61%에 해당함.</p>
         <p>훼손 3개사의 투하자본은 6.3조 원으로 그룹의 45%임.</p>
       </div>
     </div>
@@ -940,7 +940,7 @@ PPTX 모드 추가 점검:
   <header class="run"><span><b>서담홀딩스</b> · 2027~2031 중장기 전략 · 이사회 보고</span><span>AI ROASTING</span></header>
   <div class="head">
     <div class="kick"><span class="no">II</span>재편 · 계열사 역할</div>
-    <h2 class="ttl" data-hd="title">소재·헬스케어에 성장 역할을 맡기고 리빙은 매각함</h2>
+    <h2 class="ttl" data-hd="title">소재·헬스케어는 성장 투자, 리빙은 매각 대상으로 분류함</h2>
     <p class="sub" data-hd="sub">시장 성장률과 ROIC − WACC 기준 6개 계열사 역할 배정(%, %p, 원 면적 = 투하자본)</p>
   </div>
   <div class="body" data-hd="body">
@@ -986,9 +986,9 @@ PPTX 모드 추가 점검:
         </g>
       </svg>
       <div class="roles">
-        <div class="role"><div class="tag" style="color:var(--cin)"><i style="background:var(--cin)"></i>성장</div><div><h4>소재 · 헬스케어</h4><p>시장 성장률과 수익률이 함께 높음. 재원을 가장 먼저 배분함.</p></div></div>
+        <div class="role"><div class="tag" style="color:var(--cin)"><i style="background:var(--cin)"></i>성장</div><div><h4>소재 · 헬스케어</h4><p>시장 성장률과 수익률이 모두 높음. 재원을 우선 배분함.</p></div></div>
         <div class="role"><div class="tag"><i style="background:var(--ink)"></i>유지</div><div><h4>물류</h4><p>현금 창출 사업. 유지 투자 범위 안에서 운영함.</p></div></div>
-        <div class="role"><div class="tag" style="color:var(--muted)"><i style="background:var(--stone)"></i>개선</div><div><h4>푸드 · 에너지</h4><p>2028년까지 ROIC를 WACC 위로 올리고, 미달하면 역할을 재검토함.</p></div></div>
+        <div class="role"><div class="tag" style="color:var(--muted)"><i style="background:var(--stone)"></i>개선</div><div><h4>푸드 · 에너지</h4><p>2028년까지 ROIC를 WACC보다 높이고, 미달하면 역할을 재검토함.</p></div></div>
         <div class="role"><div class="tag" style="color:var(--muted)"><i style="border:1.5px dashed var(--muted)"></i>매각</div><div><h4>리빙</h4><p>시장 성장률 0.5%, ROIC 4.1%. 지분 100% 매각을 추진함.</p></div></div>
       </div>
     </div>
@@ -1061,7 +1061,7 @@ PPTX 모드 추가 점검:
       <div class="side">
         <div class="k">성장 몫</div>
         <div class="n" style="color:var(--cin)">58<small>%</small></div>
-        <p>성장 투자 4.8조 원은 소재 3.1조 원, 헬스케어 1.7조 원으로 나눔.</p>
+        <p>성장 투자 4.8조 원은 소재 3.1조 원, 헬스케어 1.7조 원으로 배분함.</p>
         <p>M&amp;A 1.4조 원은 헬스케어 인접 영역 2건으로 한정함.</p>
         <p>리빙 매각 1.2조 원은 하한가로, 투하자본 1.5조 원보다 0.3조 원 적음(점선).</p>
         <p>순차입금은 EBITDA의 2.5배 이하로 유지함.</p>
@@ -1079,7 +1079,7 @@ PPTX 모드 추가 점검:
   <header class="run"><span><b>서담홀딩스</b> · 2027~2031 중장기 전략 · 이사회 보고</span><span>AI ROASTING</span></header>
   <div class="head">
     <div class="kick"><span class="no">II</span>재편 · 매출 구성</div>
-    <h2 class="ttl" data-hd="title">2031년 매출 26.0조 원 중 성장 사업 비중이 55%로 오름</h2>
+    <h2 class="ttl" data-hd="title">성장 사업 매출 비중은 2031년까지 38%에서 55%로 상승함</h2>
     <p class="sub" data-hd="sub">계열사별 매출 변화와 성장 사업 매출 비중(조 원, %, 2026년과 2031E)</p>
   </div>
   <div class="body" data-hd="body">
@@ -1092,8 +1092,8 @@ PPTX 모드 추가 점검:
         <div class="to">55%</div>
         <div class="k" style="margin-top:1cqh">2031E · 14.2조 원</div>
         <p>성장 사업은 소재, 헬스케어, M&amp;A 편입 사업을 합한 값임.</p>
-        <p>그룹 매출은 18.4조 원에서 26.0조 원으로 연평균 7.2% 늘어남.</p>
-        <p>리빙 매각으로 빠지는 매출 1.8조 원은 M&amp;A 편입 매출 2.0조 원으로 메움.</p>
+        <p>그룹 매출은 18.4조 원에서 26.0조 원으로 연평균 7.2% 증가함.</p>
+        <p>리빙 매각에 따른 매출 감소 1.8조 원은 M&amp;A 편입 매출 2.0조 원으로 보완함.</p>
       </div>
     </div>
   </div>
@@ -1122,14 +1122,14 @@ PPTX 모드 추가 점검:
       </div>
       <div class="rs">
         <div class="no">제2호<small>의안</small></div>
-        <div><h3>서담리빙 지분 100% 매각 추진</h3><p>하한가는 투하자본보다 0.3조 원 낮으나, 보유 시 연 440억 원의 가치 훼손이 이어짐.</p><p class="rv"><b>결의문</b>「서담리빙 지분 100%를 1.2조 원 이상에 매각하는 절차 착수를 승인함」</p></div>
-        <div class="fig">1.2조 원<small>매각 하한 가격</small><small class="loss">투하자본 1.5조 원 대비 −0.3조 원</small></div>
+        <div><h3>서담리빙 지분 100% 매각 추진</h3><p>하한가는 투하자본보다 0.3조 원 낮으나, 보유 시 연 440억 원의 가치 훼손이 지속됨.</p><p class="rv"><b>결의문</b>「서담리빙 지분 100%를 1.2조 원 이상에 매각하는 절차 착수를 승인함」</p></div>
+        <div class="fig">1.2조 원<small>매각 하한 가격</small><small class="loss">투하자본 대비 −0.3조 원</small></div>
         <div class="how"><b>이사회 결의(과반)</b><span class="gm"><i>주총</i> 영업의 중요한 일부 양도에 해당하면 특별결의 상정, 법무 검토 중</span>근거 p.05, p.07</div>
         <div><span class="seal">의결<br>요청</span></div>
       </div>
       <div class="rs">
         <div class="no">제3호<small>의안</small></div>
-        <div><h3>주주환원 정책 개정</h3><p>배당성향을 30%에서 35%로 올리고, 5년간 자기주식 매입을 함께 진행함.</p><p class="rv"><b>결의문</b>「배당성향 35%, 5년 환원 총액 1.5조 원의 주주환원 정책을 승인함」</p></div>
+        <div><h3>주주환원 정책 개정</h3><p>배당성향을 30%에서 35%로 상향하고, 5년간 자기주식 매입을 함께 진행함.</p><p class="rv"><b>결의문</b>「배당성향 35%, 5년 환원 총액 1.5조 원의 주주환원 정책을 승인함」</p></div>
         <div class="fig">1.5조 원<small>5년 환원 총액</small></div>
         <div class="how"><b>이사회 결의(과반)</b><span class="gm"><i>주총</i> 연차 배당과 자기주식 취득 한도는 2027년 3월 정기 주총 결의</span>근거 p.07</div>
         <div><span class="seal">의결<br>요청</span></div>
@@ -1149,7 +1149,7 @@ PPTX 모드 추가 점검:
   <header class="run"><span><b>서담홀딩스</b> · 2027~2031 중장기 전략 · 이사회 보고</span><span>AI ROASTING</span></header>
   <div class="head"><div class="kick"><span class="no">§</span>결론과 다음 단계</div></div>
   <h2 class="stmt">의결되면 2027년 1월부터<br><span class="acc">새 배분 기준</span>으로 재원을 집행함</h2>
-  <p class="stmt-sub">경제적 이익 목표는 2031년 3,800억 원이며, 매년 12월 정기 이사회에서 진척을 보고함.</p>
+  <p class="stmt-sub">경제적 이익 목표는 2031년 3,800억 원이며, 매년 12월 정기 이사회에서 이행 실적을 보고함.</p>
   <div class="c-seal"><span class="seal">의결<br>요청</span></div>
   <div class="tl">
     <div class="line"></div>
@@ -1386,7 +1386,7 @@ PPTX 모드 추가 점검:
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1514,7 +1514,8 @@ PPTX 모드 추가 점검:
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1537,6 +1538,20 @@ PPTX 모드 추가 점검:
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

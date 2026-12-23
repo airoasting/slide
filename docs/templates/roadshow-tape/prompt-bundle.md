@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -163,7 +163,7 @@
 ### 4.1 헤드라인
 
 - 표지 제목 `h1.cover-h`는 명사구다(예: "시리즈 B 투자 제안"). 문장으로 쓰지 않는다. 표지의 주장은 `.cover-sub`에 `~임` 문장으로 둔다.
-- 본문 장 제목(`h2.hl`, `h2.cl-h`)은 한 명제이고 `~함` 또는 `~임`으로 끝난다. 예: "ARR은 6개 분기 만에 3.6배 늘어 64억 원이 됨", "시리즈 B 120억 원 중 남은 모집액은 40억 원임".
+- 본문 장 제목(`h2.hl`, `h2.cl-h`)은 한 명제이고 `~함` 또는 `~임`으로 끝난다. 예: "ARR은 6개 분기 만에 3.6배로 증가해 64억 원임", "시리즈 B 120억 원 중 남은 모집액은 40억 원임".
 - 헤드라인은 한 줄을 원칙으로 한다(1600 기준 공백 제외 약 37자 이내, 템플릿 실측). 두 줄로 넘치면 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 이미 있는 기간, 단위, 수식어, 연결구를 덜어 줄인다. 글자 크기를 줄여 맞추지 않는다.
 - 표지와 클로징을 뺀 모든 콘텐츠 장은 콘텐츠 영역 바로 위에 서브타이틀 `p.sub`를 둔다. 서브타이틀은 명사형이다. 문장이 아니고 `~함`, `~임`, `~다` 같은 종결이 없다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 한 줄로 적는다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 data-hd-nosub를 단다. 이때 서브타이틀에만 있던 단위나 기준 시점은 차트 제목이나 주석으로 옮기고, 헤드라인 위치와 콘텐츠 시작선은 그대로 둔다.
   - 좋은 예: "분기 말 ARR과 고객 지표(억 원, 2025년 1분기~2026년 3분기)", "시리즈 B 120억 원의 용도별 배정과 월 집행 계획(억 원, 30개월)".
@@ -178,7 +178,7 @@
 
 ### 4.2 본문, 라벨, 캡션
 
-- 본문과 설명 문장은 `~함`, `~임`으로 끝낸다. `~습니다`, `~입니다`, `~합니다`는 쓰지 않는다.
+- 본문과 설명 문장은 `~함`, `~임`으로 끝낸다. `~습니다`, `~입니다`, `~합니다`는 쓰지 않는다. 사람이 말하는 자리(편지, 직접 인용, 사과, 감사, 끝인사)만 `~습니다`로 쓴다.
 - 본문 한 문장은 60자 이내다.
 - 라벨, 카드 제목, 축 이름, 범례, 캡션, 표 머리글은 명사구다. 종결어미를 붙이지 않는다.
 - 무생물 주어에 사람 동사를 붙이지 않는다("지표가 증명함" 대신 "지표로 확인함"). 비유 주어("열쇠는", "갈림길은")와 신조어를 쓰지 않는다.
@@ -186,7 +186,7 @@
 ### 4.3 숫자
 
 - 4자리 이상은 천 단위 쉼표를 찍는다(7,400억 원). 소수는 한 자리까지다.
-- 같은 숫자는 덱 전체에서 같은 표기로 쓴다. 기본 덱의 맞물림은 다음과 같다. ARR 64억 원 ÷ 공장 212곳 = ARPA 3,020만 원, 3,020만 원 × 72% ÷ 12 = 월 이익 181만 원, CAC 2,600만 원 ÷ 181만 원 = 14.4개월, 연 이탈률 = 이탈 4곳 ÷ 1년 전 고객 96곳 = 4.2%(분모는 반드시 1년 전 고객 수로 적음), 5년 LTV = 3,020만 원 × 72% × (1 + 0.958 + 0.958² + 0.958³ + 0.958⁴) = 1억 3만 원(연 이탈 4.2% 반영, NRR 확장분 제외), 1억 3만 원 ÷ 2,600만 원 = 3.8배, 문제 장 정지 조각 14 + 3 = 17회, 손익분기 전 2027.01~2028.06 18개월 × 월 5억 원 = 90억 원, 손익분기 뒤 2028.07~2029.06 12개월 × 월 2.5억 원 = 30억 원, 합계 120억 원, 손익분기 시점 잔액 120 − 90 = 30억 원(베트남 확장과 운영 완충에 씀), 요약 장 왼쪽 큰 숫자는 로드맵 2028 Q2 목표 ARR 170억 원이고 그 아래 줄에 현재 64억 원과 투자 120억 원을 적음, 140시간 × 380만 원 = 5.3억 원, SAM 2,300 + 1,800 + 1,400 + 1,100 + 800 = 7,400억 원, 자금 48 + 36 + 24 + 12 = 120억 원, 모집 리드 60 + 기존 20 + 남은 40 = 120억 원, 라운드 전체 지분율 120 ÷ 800 = 15.0%, 남은 40억 지분율 40 ÷ 800 = 5.0%, 경영진 경력 (18 + 14 + 16 + 12) ÷ 4 = 15년, 인원 41 + 33 + 12 = 86명. LTV처럼 가정이 들어간 값은 측면 설명이나 출처에 가정(이탈률, 확장분 포함 여부)을 적는다. 하나를 바꾸면 연결된 장을 모두 고친다.
+- 같은 숫자는 덱 전체에서 같은 표기로 쓴다. 기본 덱의 맞물림은 다음과 같다. ARR 64억 원 ÷ 공장 212곳 = ARPA 3,020만 원, 3,020만 원 × 72% ÷ 12 = 월 이익 181만 원, CAC 2,600만 원 ÷ 181만 원 = 14.4개월, 연 이탈률 = 이탈 4곳 ÷ 1년 전 고객 96곳 = 4.2%(분모는 반드시 1년 전 고객 수로 적음), 5년 LTV = 3,020만 원 × 72% × (1 + 0.958 + 0.958² + 0.958³ + 0.958⁴) = 1억 3만 원(연 이탈 4.2% 반영, NRR 확장분 제외), 1억 3만 원 ÷ 2,600만 원 = 3.8배, 문제 장 정지 조각 14 + 3 = 17회, 손익분기 전 2027.01~2028.06 18개월 × 월 5억 원 = 90억 원, 손익분기 뒤 2028.07~2029.06 12개월 × 월 2.5억 원 = 30억 원, 합계 120억 원, 손익분기 시점 잔액 120 − 90 = 30억 원(베트남 확장과 운영 예비비로 사용), 요약 장 왼쪽 큰 숫자는 로드맵 2028 Q2 목표 ARR 170억 원이고 그 아래 줄에 현재 64억 원과 투자 120억 원을 적음, 140시간 × 380만 원 = 5.3억 원, SAM 2,300 + 1,800 + 1,400 + 1,100 + 800 = 7,400억 원, 자금 48 + 36 + 24 + 12 = 120억 원, 모집 리드 60 + 기존 20 + 남은 40 = 120억 원, 라운드 전체 지분율 120 ÷ 800 = 15.0%, 남은 40억 지분율 40 ÷ 800 = 5.0%, 경영진 경력 (18 + 14 + 16 + 12) ÷ 4 = 15년, 인원 41 + 33 + 12 = 86명. LTV처럼 가정이 들어간 값은 측면 설명이나 출처에 가정(이탈률, 확장분 포함 여부)을 적는다. 하나를 바꾸면 연결된 장을 모두 고친다.
 - 띠 길이는 `--n`(눈금 수)만 고치면 따라온다. 최댓값이 달라져 띠가 넘치거나 짧아지면 부모의 `--u`(눈금 간격)를 다시 정한다. 차트마다 바로 위에 축척 공식 주석이 있다.
   - 문제 빈 구간: 폭 = 정지 시간 × `--u`(0.46875cqw), 1눈금 = 1시간. 140을 바꾸면 `.hole`의 폭 계산식과 `--n`을 함께 고침
   - 트랙션 세운 띠: 높이 = 값(억 원) × `--u`(0.694444cqh), 눈금선은 `--v`에 값을 적음
@@ -290,7 +290,7 @@
 ### 9.1 자기 검증 체크리스트
 
 1. 표지 제목은 명사구이고 표지 부제가 `~임` 문장인가. 본문 장 제목이 `~함` 또는 `~임`으로 끝나고 공백 빼고 40자 이내인가. 모든 콘텐츠 장에 서브타이틀이 있는가.
-2. 본문에 `~습니다`, `~입니다`, `~합니다`가 없는가.
+2. 본문에 `~습니다`, `~입니다`, `~합니다`가 없는가(편지, 직접 인용, 사과, 감사, 끝인사는 예외).
 3. em dash와 en dash가 0개인가.
 4. 데이터 장마다 `출처:` 한 줄이 있고, 주석과 출처는 12px인가.
 5. §4.3 맞물림 숫자가 모든 장에서 같은가.
@@ -319,6 +319,7 @@ PPTX 모드에서는 다음을 더 본다.
 ### 10.1 도구와 크기
 
 - `python-pptx`를 쓴다. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(7.5)`로 16:9를 맞춘다.
+- 글자 크기(1cqw = 9.6pt): 장 제목 28pt, 서브타이틀 14pt, 본문 10~12pt, 표지 제목 31pt, 클로징 제목 47pt, 캡션 9pt, 출처 7pt.
 - HTML 한 장을 PPTX 한 장으로 옮기고 순서를 유지한다.
 
 ### 10.2 토큰 매핑
@@ -337,7 +338,7 @@ PPTX 모드에서는 다음을 더 본다.
 
 | HTML | PPTX |
 |---|---|
-| 표지 테이프 | 가지색 배경, 왼쪽 위 워드마크(120pt 이상), 오른쪽에 명사구 제목과 부제, 가운데 폭 전체 테이프, 아래 지표 3개와 기준 시점 |
+| 표지 테이프 | 가지색 배경, 왼쪽 위 워드마크(17.5cqw ≈ 168pt), 오른쪽에 명사구 제목과 부제, 가운데 폭 전체 테이프, 아래 지표 3개와 기준 시점 |
 | 요약과 아젠다 | 왼쪽 큰 숫자와 50눈금씩 네 줄, 오른쪽 종이면 위 5행 표, 마지막 행만 가지색 채움, 쪽 번호 없음 |
 | 문제 빈 구간 | 폭 전체 테이프, 가운데 빈 구간에 큰 숫자와 산호색 자, 아래 왼쪽 계산 3행, 오른쪽 분기별 조각 4행 |
 | 트랙션 세운 띠 | 분기마다 가로 눈금을 쌓은 세로 띠, 마지막 띠만 산호색. 편집용 차트가 필요하면 세로 막대 차트로 바꾸고 그 사실을 알림 |
@@ -766,7 +767,7 @@ PPTX 모드에서는 다음을 더 본다.
   <div class="cover-txt">
     <div class="cap">CHAGOK · 설비 예지보전 SaaS</div>
     <h1 class="cover-h">시리즈 B 투자 제안</h1>
-    <p class="cover-sub">차곡은 중소 공장의 설비 고장을 평균 9일 먼저 알리는 플랫폼임</p>
+    <p class="cover-sub">차곡은 중소 공장의 설비 고장을 평균 9일 전에 예측하는 플랫폼임</p>
   </div>
   <div class="tape cover-tape" role="img" aria-label="가동 기록 테이프 도식. 정지를 뜻하는 빈 구간이 오른쪽으로 갈수록 줄어듦"><i class="rec" style="height:100%" data-rec="11,-27,9,-21,12,-16,13,-12,14,-8,15,-5,17,-3,19,-1,37"></i></div>
   <div class="cover-key cap caprow"><span>가동 기록 테이프(도식) · 눈금 = 가동, 빈 구간 = 정지</span></div>
@@ -786,7 +787,7 @@ PPTX 모드에서는 다음을 더 본다.
   </div>
   <div class="body hdb">
     <header class="hd">
-      <h2 class="hl" data-hd="title">ARR 64억 원에서 2028년 2분기 손익분기로 가는 계획임</h2>
+      <h2 class="hl" data-hd="title">2028년 2분기에 ARR 170억 원과 손익분기를 달성할 계획임</h2>
       <p class="sub" data-hd="sub">시리즈 B 로드쇼 아젠다 5개의 핵심 숫자와 상태(2026년 9월 말 기준)</p>
     </header>
     <div class="cnt" data-hd="body">
@@ -794,7 +795,7 @@ PPTX 모드에서는 다음을 더 본다.
         <div class="sum-left">
           <div>
             <div class="cap">2028년 2분기 목표 ARR</div>
-            <div class="sum-big"><div class="n">170<small>억 원</small></div><p class="from">2026년 3분기 64억 원에서<br>투자 120억 원으로 키움</p></div>
+            <div class="sum-big"><div class="n">170<small>억 원</small></div><p class="from">2026년 3분기 64억 원에서<br>투자 120억 원으로 확대</p></div>
             <!-- 1눈금 = 1억 원, 한 줄 50눈금. 짙은 눈금 64개 = 현재 ARR, 산호색 106개 = 목표까지 늘릴 ARR -->
             <div class="roll" role="img" aria-label="눈금 170개 중 64개가 현재 ARR, 106개가 목표까지 늘릴 ARR">
               <div class="r"><div class="t"><i class="tk" style="--n:50"></i></div></div>
@@ -804,7 +805,7 @@ PPTX 모드에서는 다음을 더 본다.
             </div>
           </div>
           <div class="sum-note">
-            <p><em>제품.</em> 진동·전류 센서와 AI 모델로 설비 고장을 평균 9일 먼저 알림.</p>
+            <p><em>제품.</em> 진동·전류 센서와 AI 모델로 설비 고장을 평균 9일 전에 경보함.</p>
             <p><em>고객.</em> 직원 50~300명 규모의 금속·부품·식품 공장임.</p>
           </div>
         </div>
@@ -859,7 +860,7 @@ PPTX 모드에서는 다음을 더 본다.
             <div class="q"><span>4분기</span><i class="tk f"></i><i class="tk f"></i><i class="tk f"></i><i class="o"></i><b>4회</b></div>
           </div>
           <div class="key"><span><i class="tk f"></i>2주 전 진동 이상 기록 14회</span><span><i class="o"></i>사전 신호 없음 3회</span></div>
-          <p class="insight">표본 공장 1곳의 정지 17회 중 14회(82%)는 2주 전부터 진동 이상이 기록됐음.</p>
+          <p class="insight">표본 공장 1곳의 정지 17회 중 14회(82%)는 2주 전부터 진동 이상이 기록됨.</p>
         </div>
       </div>
     </div>
@@ -876,7 +877,7 @@ PPTX 모드에서는 다음을 더 본다.
   </div>
   <div class="body hdb">
     <header class="hd">
-      <h2 class="hl" data-hd="title">ARR은 6개 분기 만에 3.6배 늘어 64억 원이 됨</h2>
+      <h2 class="hl" data-hd="title">ARR은 6개 분기 만에 3.6배로 증가해 64억 원임</h2>
     </header>
     <div class="cnt" data-hd="body">
       <div class="tr-grid">
@@ -914,7 +915,7 @@ PPTX 모드에서는 다음을 더 본다.
   </div>
   <div class="body hdb">
     <header class="hd">
-      <h2 class="hl" data-hd="title">첫 공략 시장은 5개 업종, 연 7,400억 원 규모임</h2>
+      <h2 class="hl" data-hd="title">우선 공략 시장은 5개 업종, 연 7,400억 원 규모임</h2>
       <p class="sub" data-hd="sub">TAM, SAM, SOM 규모와 SAM 업종별 구성(억 원, 2026년 추정)</p>
     </header>
     <div class="cnt" data-hd="body">
@@ -929,7 +930,7 @@ PPTX 모드에서는 다음을 더 본다.
       <svg class="zoom" viewBox="0 0 210 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H74L210 10H0Z" fill="var(--seam)" opacity=".45"/></svg>
       <div class="sam">
         <div class="seg" style="--n:23"><div class="st"><i class="tk" style="--n:23;--w:27"></i></div><div class="x"><div class="nm">금속 가공</div><div class="vv">2,300<small>31%</small></div><p>프레스·절삭 설비 비중이 높음</p></div></div>
-        <div class="seg" style="--n:18"><div class="st"><i class="tk" style="--n:18;--w:27"></i></div><div class="x"><div class="nm">자동차 부품</div><div class="vv">1,800<small>24%</small></div><p>완성차 납기 페널티 조항이 있음</p></div></div>
+        <div class="seg" style="--n:18"><div class="st"><i class="tk" style="--n:18;--w:27"></i></div><div class="x"><div class="nm">자동차 부품</div><div class="vv">1,800<small>24%</small></div><p>완성차 납기 지연 위약 조항이 있음</p></div></div>
         <div class="seg" style="--n:14"><div class="st"><i class="tk" style="--n:14;--w:27"></i></div><div class="x"><div class="nm">플라스틱 사출</div><div class="vv">1,400<small>19%</small></div><p>금형 온도 이상이 주요 고장 유형임</p></div></div>
         <div class="seg" style="--n:11"><div class="st"><i class="tk" style="--n:11;--w:27"></i></div><div class="x"><div class="nm">식품 제조</div><div class="vv">1,100<small>15%</small></div><p>냉동·살균 설비가 24시간 가동됨</p></div></div>
         <div class="seg" style="--n:8"><div class="st"><i class="tk" style="--n:8;--w:27"></i></div><div class="x"><div class="nm">전자 부품</div><div class="vv">800<small>11%</small></div><p>SMT 라인의 소형 모터가 많음</p></div></div>
@@ -1069,8 +1070,8 @@ PPTX 모드에서는 다음을 더 본다.
         <div class="s" style="--n:24"><b>24억</b><i class="tk" style="--n:24"></i></div>
         <div class="s" style="--n:12"><b>12억</b><i class="tk" style="--n:12"></i></div>
       </div>
-      <div class="fund-scale cap caprow"><span>1눈금 = 1억 원</span><span>30개월 집행 · 손익분기 뒤 잔액 30억 원은 베트남 확장과 운영 완충에 씀</span><span>120억 원</span></div>
-      <!-- 집행 검산: 2027.01~2028.06 18개월 × 5억 = 90억, 손익분기 뒤 2028.07~2029.06 12개월 × 2.5억 = 30억, 합계 120억. 손익분기 시점 잔액 = 120 − 90 = 30억 (베트남 확장과 운영 완충에 씀) -->
+      <div class="fund-scale cap caprow"><span>1눈금 = 1억 원</span><span>30개월 집행 · 손익분기 뒤 잔액 30억 원은 베트남 확장과 운영 예비비로 사용</span><span>120억 원</span></div>
+      <!-- 집행 검산: 2027.01~2028.06 18개월 × 5억 = 90억, 손익분기 뒤 2028.07~2029.06 12개월 × 2.5억 = 30억, 합계 120억. 손익분기 시점 잔액 = 120 − 90 = 30억 (베트남 확장과 운영 예비비로 사용) -->
       <div class="slip fund-run">
         <div><span>손익분기 전 월 집행</span><b>5<small>억 원</small></b></div>
         <div><span>손익분기 뒤 월 집행</span><b>2.5<small>억 원</small></b></div>
@@ -1078,10 +1079,10 @@ PPTX 모드에서는 다음을 더 본다.
         <div><span>손익분기 시점 잔액</span><b>30<small>억 원</small></b></div>
       </div>
       <div class="fund-tbl">
-        <div><div class="nm">제품·AI 개발</div><div class="v">48<small>억 원</small><em>40%</em></div><p>예측 모델 v3, 센서 원가 절감, 데이터 엔지니어 14명 채용에 씀</p></div>
-        <div><div class="nm">국내 영업 확장</div><div class="v">36<small>억 원</small><em>30%</em></div><p>영남·충청 거점 2곳 개설, 설치 인력 두 배 확충에 씀</p></div>
-        <div><div class="nm">베트남 진출</div><div class="v">24<small>억 원</small><em>20%</em></div><p>현지 법인 설립과 협력 공장 파일럿 운영에 씀</p></div>
-        <div><div class="nm">운영자금</div><div class="v">12<small>억 원</small><em>10%</em></div><p>손익분기 전 6개월분 고정비 완충용임</p></div>
+        <div><div class="nm">제품·AI 개발</div><div class="v">48<small>억 원</small><em>40%</em></div><p>예측 모델 v3, 센서 원가 절감, 데이터 엔지니어 14명 채용에 사용함</p></div>
+        <div><div class="nm">국내 영업 확장</div><div class="v">36<small>억 원</small><em>30%</em></div><p>영남·충청 거점 2곳 개설, 설치 인력 2배 확충에 사용함</p></div>
+        <div><div class="nm">베트남 진출</div><div class="v">24<small>억 원</small><em>20%</em></div><p>현지 법인 설립과 협력 공장 파일럿 운영에 사용함</p></div>
+        <div><div class="nm">운영자금</div><div class="v">12<small>억 원</small><em>10%</em></div><p>손익분기 전 6개월분 고정비 예비 자금임</p></div>
       </div>
     </div>
   </div>
@@ -1173,12 +1174,12 @@ PPTX 모드에서는 다음을 더 본다.
   </div>
   <div class="tape cl-tape" aria-hidden="true"><i class="rec" style="height:100%" data-rec="320"></i></div>
   <div class="body">
-    <h2 class="cl-h">참여 의향서는<br>12월 19일까지 받음</h2>
-    <p class="sub cl-sub">투자 계약과 클로징은 2027년 1월 30일이며, 최소 참여 금액은 5억 원임</p>
+    <h2 class="cl-h">참여 의향서는<br>12월 18일까지 접수함</h2>
+    <p class="sub cl-sub">투자 계약과 클로징은 2027년 1월 29일이며, 최소 참여 금액은 5억 원임</p>
     <div class="cl-steps">
-      <div class="slip step"><div class="d">12.12<small>D-3</small></div><div class="t">실사 자료실 개방</div><p>재무, 계약, 코호트 원자료를 공개함. 권한은 IR 메일로 신청함.</p></div>
-      <div class="slip step hit"><div class="d">12.19<small>D-10</small></div><div class="t">참여 의향서 마감</div><p>참여 금액과 조건 의견을 받음.</p></div>
-      <div class="slip step"><div class="d">01.30<small>2027</small></div><div class="t">투자 계약과 클로징</div><p>납입 후 2월부터 베트남 법인 설립에 착수함.</p></div>
+      <div class="slip step"><div class="d">12.11<small>금요일</small></div><div class="t">실사 자료실 개방</div><p>재무, 계약, 코호트 원자료를 공개함. 권한은 IR 메일로 신청함.</p></div>
+      <div class="slip step hit"><div class="d">12.18<small>금요일</small></div><div class="t">참여 의향서 마감</div><p>참여 금액과 조건 의견을 접수함.</p></div>
+      <div class="slip step"><div class="d">01.29<small>2027</small></div><div class="t">투자 계약과 클로징</div><p>납입 후 2월부터 베트남 법인 설립에 착수함.</p></div>
     </div>
     <div class="contact">
       <div><div class="cap">IR 문의 · CFO 사무실</div><div class="who">ir@chagok.example · 02-0000-0000</div></div>
@@ -1333,7 +1334,7 @@ PPTX 모드에서는 다음을 더 본다.
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1461,7 +1462,8 @@ PPTX 모드에서는 다음을 더 본다.
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1484,6 +1486,20 @@ PPTX 모드에서는 다음을 더 본다.
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

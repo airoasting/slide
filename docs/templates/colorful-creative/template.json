@@ -3,22 +3,20 @@
   "name": "크리에이티브 리브랜딩",
   "tagline": "크림 바탕에 녹색, 분홍, 주황, 황색을 고루 배치한 밝고 경쾌한 디자인입니다.",
   "mood": [
-    "creative",
-    "confident",
-    "playful",
-    "design-led"
+    "다채로운",
+    "그래픽적인",
+    "현대적인"
   ],
   "occasion": [
-    "creative agency pitch",
-    "design studio deck",
-    "ad shop credentials",
-    "brand creative review",
-    "concept presentation"
+    "크리에이티브 제안",
+    "디자인 스튜디오 소개서",
+    "광고 대행사 제안",
+    "브랜드 리뷰"
   ],
   "tone": [
-    "graphic",
-    "expressive",
-    "modern"
+    "표현적인",
+    "현대적인",
+    "자신감 있는"
   ],
   "formality": "medium",
   "density": "medium-high",
@@ -37,8 +35,8 @@
     "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "light",
-  "best_for": "Anything that should feel design-led and confident: creative agency pitches, design studio decks, ad shop credentials, brand creative reviews, art-direction reviews. Also a great unexpected pick for a tech talk, research findings, or finance review when the speaker wants to lead with taste rather than convention.",
-  "avoid_for": "Contexts that demand institutional restraint and a quiet authority, the saturated multi-accent palette will read as expressive, not formal.",
+  "best_for": "크리에이티브 제안, 스튜디오 소개, 브랜드 리뷰처럼 표현력을 보여야 하는 발표에 적합함.",
+  "avoid_for": "격식과 절제가 필요한 기관 보고에는 여러 강조색이 지나치게 표현적임.",
   "slide_count": 8,
   "navigation": "deck-stage runtime (arrow keys, space, PgUp/PgDn, Home/End)",
   "aliases": [

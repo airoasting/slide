@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -169,7 +169,7 @@
 
 채용 시점은 10장 실행 계획과 같아야 한다. `hire.waves`는 차수별 비중과 첫해 근무 개월 수다(기본: 절반 1월 입사 12개월, 절반 4월 입사 9개월). `F.hire`는 첫해 매출과 인건비를 개월 수 비율만큼만 넣고 교육비는 전액 넣으며, 2년 차부터 늦게 들어온 차수의 램프업을 앞 연차와 이번 연차 사이에서 보간한다. 실행 계획의 공고 시점을 바꾸면 `waves`만 고친다. 전원 1월 입사로 계산하고 계획은 나눠 뽑는 식의 불일치를 만들지 않는다.
 
-채널별 점검선은 전사 한도로 환산해 함께 적는다. 전사 감소율 = Σ 채널 비중 × 채널 탄력성 × 인상률이다. 기본값에서 할인점 감소 8%(1.6 × 5%)는 전사 가중 6.0%로 한도 7% 안이며, 10장 STEP 1의 CHECK가 이 세 숫자를 `chan.*`, `lim`으로 보여 준다.
+채널별 점검선은 전사 한도로 환산해 함께 적는다. 전사 감소율 = Σ 채널 비중 × 채널 탄력성 × 인상률이다. 기본값에서 할인점 감소 8%(1.6 × 5%)는 전사 가중 6.0%로 한도 7% 이내이며, 10장 STEP 1의 CHECK가 이 세 숫자를 `chan.*`, `lim`으로 보여 준다.
 
 레버를 2개로 줄일 때:
 1. 없앨 라이브 장(예: 07)의 `<section>`을 지우고, `MODEL.levers`의 해당 키와 `F`의 해당 식, 그리기 IIFE를 지운다.
@@ -190,7 +190,7 @@
 | 장 | 유형 | 바탕 | 시각 형태 | 핵심 클래스 |
 |---|---|---|---|---|
 | 01 | 표지 | field | 화면 왼쪽 끝에서 오른쪽 이정표까지 가로지르는 갈림길. 자주색 길의 매듭 세 개에 레버 설정과 결과를 적고, 보수안은 점선, 공격안은 파선으로 갈라져 각자의 이정표에 닿는다 | `.cover-map`(viewBox 1600×900), `.trunk`, `.cover-plate`, `.cover-l`, `.cover-s` |
-| 02 | 요약 장부 | clear | 한 점에서 갈라진 세 길 위의 표 + 288에서 401까지 값의 높이대로 오르내리는 덧셈 길 + 아젠다 이정표 5개(항목 번호 01~05) | `.lanes`, `.sum-k`, `.sum-v`, `.agenda` |
+| 02 | 핵심 요약 | clear | 한 점에서 갈라진 세 길 위의 표 + 288에서 401까지 값의 높이대로 오르내리는 덧셈 길 + 아젠다 이정표 5개(항목 번호 01~05) | `.lanes`, `.sum-k`, `.sum-v`, `.agenda` |
 | 03 | 출발점 | field | 매출 줄기가 변동비, 고정비, 영업이익으로 갈라지는 강. 폭이 금액이다. 고정비는 다시 세 갈래로 나뉜다 | `#fig-flow`, `.big`, `.obs` |
 | 04 | 레버 순위 | clear | 기둥 양쪽에 판이 달린 이정표(변수별 ±1% 민감도). 왼쪽 열에 큰 숫자 2개와 NEXT | `#fig-post`, `.big`, `.next` |
 | 05 | 라이브 1 | field | 인상률, 탄력성 이정표 열 두 개를 지난 길이 영업이익 곡선으로 이어짐. 초점은 기둥 위 결과 이정표 | `[data-lab="price"]`, `[data-pick]`, `#fig-price`, `[data-post]` |
@@ -223,7 +223,7 @@
 - 헤드라인은 한 명제의 개조식이고 `~함` 또는 `~임`으로 끝난다. 공백을 빼고 38자 이내, 한 줄다. 예: "가격 5% 인상 시 영업이익은 125억 원 증가함".
 - 헤드라인은 한 줄을 원칙으로 한다(1600 기준 공백 제외 약 38자 이내, 템플릿 실측). 두 줄로 넘치면 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 이미 있는 기간, 단위, 수식어, 연결구를 덜어 줄인다. 글자 크기를 줄여 맞추지 않는다.
 - 전문 용어는 처음 나오는 장에서 풀어 쓴다. 예: 탄력성은 "가격 1% 인상 시 판매량 감소율".
-- 본문 문장도 같은 종결을 쓰고 60자 이내다. 라벨, 카드 제목, 축 제목은 명사구다. `~습니다`, `~입니다`, `~합니다`는 슬라이드 문안에 쓰지 않는다.
+- 본문 문장도 같은 종결을 쓰고 60자 이내다. 라벨, 카드 제목, 축 제목은 명사구다. `~습니다`, `~입니다`, `~합니다`는 슬라이드 문안에 쓰지 않는다. 예외는 사람의 말이다. 편지 본문, 직접 인용, 사과, 감사와 끝인사는 `~습니다`로 쓴다.
 - 그림 제목(`.fig-t`)은 차트가 보여 주는 결론 문장이다. "인상률별 영업이익" 같은 설명은 `.fig-id`에 둔다.
 - 사물 주어에 사람 동사를 붙이지 않는다("가격이 이익을 만들었다" 금지). 은유 주어("열쇠는", "갈림길은")와 신조어를 쓰지 않는다.
 - em dash(U+2014)와 en dash(U+2013)는 어디에도 쓰지 않는다. 쉼표, 쌍점, 괄호로 끊는다. 범위는 `~`, 음수는 `−`(U+2212).
@@ -231,6 +231,7 @@
 - 데이터가 보여 주지 않는 인과를 쓰지 않는다. 추천안은 한도에 딱 붙이지 않는다. 추천안의 계획값(판매량 −6.0%)은 한도(`volLimit` 7%)보다 낮게 두고, 재실행 조건은 실제 분기 감소율이 계획값을 넘을 때로 걸어 한도에 닿기 전에 다시 돌린다. 계획값보다 낮은 임계값은 첫날부터 발동하고, 한도와 같은 계획값은 여유가 0이므로 둘 다 실패다.
 - 표지에는 `{회사 이름}` 락업을 두고, 본문 장 푸터에도 같은 락업을 둔다.
 - 라이브 장의 판정 문장(`.verdict`)은 값에 따라 문장을 바꾸되 같은 종결을 지킨다. 경계값(손익분기, 회수 불가, 0명)마다 별도 문장을 준비한다.
+- 실행 단계의 CHECK 지표는 그 단계 날짜 전에 측정할 수 있는 값으로 쓴다. 예: 3월에 2차를 공고하면 1차 입사자(1월)의 2개월 정착률, 1~2월 수요를 보고 승인하면 승인일은 3월 중순.
 - 마무리는 "감사합니다", "Q&A"가 아니라 결정 명제 + 다음 단계 3개(날짜, 담당, 확인 지표) + 재실행 조건으로 닫는다.
 - 사용자에게 보내는 답변은 `~습니다` / `~입니다` 높임말로 쓴다. 이 규칙은 채팅 답변에만 해당하고 슬라이드 문안은 `~함` / `~임`을 유지한다.
 
@@ -396,11 +397,12 @@ PPTX 모드일 때는 추가로 점검한다.
 
 - 색은 §2.1 값을 그대로 쓴다. `RGBColor(0xEE,0xF2,0xEA)` 기본 바탕, `RGBColor(0xF8,0xFA,0xF5)` 밝은 바탕, `RGBColor(0x1B,0x2A,0x22)` 글자와 출발점, `RGBColor(0xA3,0x19,0x5B)` 고른 길, `RGBColor(0x5B,0x71,0x64)`와 `RGBColor(0x71,0x86,0x7A)` 나머지 길.
 - 글꼴은 제목, 본문, 라벨, 숫자 모두 `Pretendard` 하나다. Latin과 East Asian typeface를 함께 지정한다(`<a:latin>`, `<a:ea>`). 제목과 큰 숫자는 ExtraBold(800), 컨트롤 값과 라벨은 SemiBold(600), 본문과 캡션은 Regular~Medium(400~500)으로 위계를 나눈다.
+- 글자 크기는 1cqw를 9.6pt(1600px 화면의 1px을 0.6pt)로 환산한다. 표지 제목 46pt, 헤드라인 27pt, 서브타이틀 14pt, 본문 10~13pt, 라벨 9pt, 주석과 출처 7pt다.
 - 바탕은 단색이다. 무늬를 깔지 않는다.
 
 ### 10.3 데코레이션 매핑
 
-- 길: 자유형 곡선(`build_freeform`으로 곡선을 40개 안팎의 점으로 나눔)이나 구부러진 연결선. 고른 길은 6pt 자주색(표지와 결정 장 15pt), 나머지는 2~3pt 회녹색이고 끝은 둥글게 한다. 공격안은 `dash`, 보수안은 `sysDot`이다.
+- 길: 자유형 곡선(`build_freeform`으로 곡선을 40개 안팎의 점으로 나눔)이나 구부러진 연결선. 고른 길은 5pt 자주색(표지와 결정 장 12pt), 나머지는 2~3pt 회녹색이고 끝은 둥글게 한다. 공격안은 `dash`, 보수안은 `sysDot`이다.
 - 매듭과 출발점: 원 도형. 매듭은 바탕색 채움에 자주색 테두리, 출발점은 숲빛 채움이다.
 - 이정표 판: 오각형 화살표 도형(`MSO_SHAPE.PENTAGON`). 고른 판은 자주색 채움에 흰 글자, 나머지는 바탕색 채움에 1pt 회녹색 테두리다. 되돌아가는 판은 좌우로 뒤집는다.
 - 줄무늬와 점무늬: 패턴 채움 `narVert`, `pct10` 계열, 전경 `--way-1`.
@@ -410,7 +412,7 @@ PPTX 모드일 때는 추가로 점검한다.
 | HTML | PPTX 구현 |
 |---|---|
 | 01 표지 | 큰 제목 텍스트 + 화면을 가로지르는 자주색 자유형 곡선 + 파선, 점선 가지 + 이정표 판 3개 |
-| 02 요약 장부 | 테두리 없는 `add_table` 4행 6열 + 글줄 밑을 지나는 길 세 줄 + 덧셈 길과 판 |
+| 02 핵심 요약 | 테두리 없는 `add_table` 4행 6열 + 글줄 밑을 지나는 길 세 줄 + 덧셈 길과 판 |
 | 03 갈라지는 강 | 자유형 도형으로 띠를 그림. 폭은 금액에 비례하고 갈라질 때 합이 같음 |
 | 04 양방향 이정표 | 굵은 세로선 + 좌우 오각형 판, 판매단가 판만 자주색 |
 | 05·07·08 라이브 | 기본값으로 계산한 길과 차트를 정지 도형으로 그리고, 고른 이정표만 채운다. 노트에 "HTML에서 조작 가능" 한 줄을 적는다 |
@@ -781,7 +783,7 @@ PPTX 모드일 때는 추가로 점검한다.
 
 <!-- 02 요약. 세 레버의 길은 한 점에서 갈라져 글줄 밑을 지난다. 아래 덧셈 길은 288 에서 401 까지 값의 높이대로 오르내린다. -->
 <section class="slide clear" data-title="요약">
-  <div class="top"><b>요약 장부</b><span class="org">온결식품 · 2027 이익 시나리오 워크숍</span></div>
+  <div class="top"><b>핵심 요약</b><span class="org">온결식품 · 2027 이익 시나리오 워크숍</span></div>
 <div class="hd">
     <h2 class="hl" data-hd="title">균형안의 2027년 영업이익은 2026년보다 <span data-m="bal.opD">113</span>억 원 많음</h2>
     <p class="sub" data-hd="sub">레버별 균형안 설정과 2027년 영업이익 산식(억 원, 2026년 대비)</p>
@@ -820,18 +822,18 @@ PPTX 모드일 때는 추가로 점검한다.
 
 <!-- 03 손익 구조 -->
 <section class="slide" data-title="손익 구조">
-  <div class="top"><b>출발점</b><span class="org">온결식품 · 2027 이익 시나리오 워크숍</span></div>
+  <div class="top"><b>현재 손익 구조</b><span class="org">온결식품 · 2027 이익 시나리오 워크숍</span></div>
 <div class="hd">
-    <h2 class="hl" data-hd="title">2026년 영업이익률은 6.0%에 머무를 전망임</h2>
+    <h2 class="hl" data-hd="title">2026년 영업이익률은 6.0%로 추정함</h2>
     <p class="sub" data-hd="sub">2026년 손익 흐름과 고정비 구성(억 원, 10월 누계 기준 연간 추정)</p>
   </div>
   <div class="body" data-hd="body">
     <!-- 갈라지는 강. 데이터 = MODEL.base, MODEL.fixedParts. 폭 = 금액 × k (k = 320 ÷ 매출), 갈라질 때 폭의 합이 같다 -->
     <svg class="map" id="fig-flow" viewBox="0 0 1440 549.6"></svg>
-    <div class="at" style="--x:0;--y:0;--w:700"><div class="fig-id">SHEET 03 · 2026E 손익 흐름</div><div class="fig-t">매출 4,800억 원에서 영업이익 288억 원만 남음</div></div>
-    <div class="at" style="--x:1010;--y:372;--w:430"><div class="big">3,977<small>억 원</small></div><div class="lbl">손익분기 매출. 현재 매출과의 간격은 17.1%임.</div></div>
+    <div class="at" style="--x:0;--y:0;--w:700"><div class="fig-id">SHEET 03 · 2026E 손익 흐름</div><div class="fig-t">매출 4,800억 원 중 영업이익은 288억 원임</div></div>
+    <div class="at" style="--x:1010;--y:372;--w:430"><div class="big">3,977<small>억 원</small></div><div class="lbl">손익분기 매출. 현재 매출 대비 17.1% 낮음.</div></div>
     <p class="obs at" style="--x:0;--y:470;--w:460">개당 공헌이익은 1,400원이고 공헌이익률은 35%임.</p>
-    <p class="obs at" style="--x:500;--y:470;--w:480">고정비가 공헌이익의 83%를 차지해 이익 완충 폭이 좁음.</p>
+    <p class="obs at" style="--x:500;--y:470;--w:480">고정비가 공헌이익의 83%로, 매출 감소 시 이익 감소 폭이 큼.</p>
     <div class="cap at" style="--x:0;--y:528;--w:1440">FIG. 03 · 단위 억 원 · 길의 폭 = 금액 · 매출 대비 변동비 65%, 고정비 29% · 판매량 1억 2,000만 개, 평균 단가 4,000원 기준</div>
   </div>
   <div class="foot"><span class="src">출처: 온결식품 경영기획실, 2026년 연간 손익 추정 (10월 누계 기준)</span><span class="lock">AI ROASTING</span></div>
@@ -844,9 +846,9 @@ PPTX 모드일 때는 추가로 점검한다.
     <h2 class="hl" data-hd="title">단가 1%의 이익 효과는 고정비 1%의 3.5배임</h2>
   </div>
   <div class="body" data-hd="body">
-    <div class="at" style="--x:0;--y:0;--w:330"><div class="big pickc"><span data-m="sens.price">48.0</span><small>억 원</small></div><div class="lbl">판매단가 1% 변화의 영업이익 효과. 이 덱의 첫 실험 대상임.</div></div>
-    <div class="at" style="--x:0;--y:176;--w:330"><div class="big"><span data-m="sens.fixed">13.9</span><small>억 원</small></div><div class="lbl">고정비 1% 절감 효과. 인력 레버는 고정비를 늘려 판매량을 키우는 선택임.</div></div>
-    <div class="next at" style="--x:0;--y:424;--w:330"><b>NEXT · SHEET 05-A</b>단가를 올리면 판매량이 줄어듦. 두 효과를 함께 움직여 순효과를 확인함.</div>
+    <div class="at" style="--x:0;--y:0;--w:330"><div class="big pickc"><span data-m="sens.price">48.0</span><small>억 원</small></div><div class="lbl">판매단가 1% 변화의 영업이익 효과. 첫 번째 실험 대상임.</div></div>
+    <div class="at" style="--x:0;--y:176;--w:330"><div class="big"><span data-m="sens.fixed">13.9</span><small>억 원</small></div><div class="lbl">고정비 1% 절감 효과. 인력 레버는 고정비를 늘려 판매량을 확대하는 방안임.</div></div>
+    <div class="next at" style="--x:0;--y:424;--w:330"><b>NEXT · SHEET 05-A</b>단가를 인상하면 판매량이 감소함. 두 효과를 함께 계산해 순효과를 확인함.</div>
     <!-- 양방향 이정표. 데이터 = MODEL.base 에서 1% 효과를 계산. x = C ± d × S (C 935, S = 370 ÷ 눈금 상한), y = T + i × rh (T 96, rh 88) -->
     <svg class="map" id="fig-post" viewBox="0 0 1440 549.6"></svg>
     <div class="at" style="--x:430;--y:0;--w:1010"><div class="fig-id">SHEET 04 · 변수별 1% 민감도</div><div class="fig-t">판매단가의 효과가 가장 크고 고정비 절감의 효과가 가장 작음</div></div>
@@ -865,7 +867,7 @@ PPTX 모드일 때는 추가로 점검한다.
   <div class="body" data-hd="body" data-lab="price">
     <!-- 가격 곡선. 축은 MODEL.levers 의 범위 전체에서 계산한다. x = L + (R − L) × p ÷ pMax (L 660, R 1236), y = B − (B − T) × (v − yMin) ÷ (yMax − yMin) (T 146, B 440) -->
     <svg class="map" id="fig-price" viewBox="0 0 1440 549.6"></svg>
-    <div class="live-tip at" style="--x:0;--y:0;--w:130"><b>RECALC</b>값을 움직이면<br>즉시 다시 계산함</div>
+    <div class="live-tip at" style="--x:0;--y:0;--w:130"><b>RECALC</b>값을 변경하면<br>즉시 다시 계산함</div>
     <div class="pick" data-pick="p" style="--x:150;--y:0;--w:190;--h:400" role="group" aria-label="평균 판매단가 인상률">
       <div class="pick-name">평균 판매단가 인상률<em>&nbsp;</em></div>
       <div class="turn"><button type="button" data-step="-1" aria-label="인상률 0.5%p 내리기">−</button><output data-o="p">+5.0%</output><button type="button" data-step="1" aria-label="인상률 0.5%p 올리기">+</button></div>
@@ -875,7 +877,7 @@ PPTX 모드일 때는 추가로 점검한다.
       <div class="turn"><button type="button" data-step="-1" aria-label="탄력성 0.1 내리기">−</button><output data-o="e">1.2</output><button type="button" data-step="1" aria-label="탄력성 0.1 올리기">+</button></div>
     </div>
     <dl class="reads at" style="--x:0;--y:412;--w:560"><div><dt>판매량 변화</dt><dd data-o="vol">−6.0%</dd></div><div><dt>손익분기 탄력성</dt><dd data-o="be">2.50</dd></div></dl>
-    <p class="verdict at" style="--x:0;--y:480;--w:560" data-o="verdict" aria-live="polite">판매량이 6.0% 줄어도 탄력성 1.2가 손익분기 2.50 아래라 이익이 증가함</p>
+    <p class="verdict at" style="--x:0;--y:480;--w:560" data-o="verdict" aria-live="polite">판매량이 6.0% 감소해도 탄력성 1.2가 손익분기 2.50보다 낮아 이익이 증가함</p>
     <div class="at" style="--x:660;--y:0;--w:780"><div class="fig-id">SHEET 05-A · 인상률별 영업이익</div><div class="fig-t">탄력성이 손익분기 아래면 인상 폭과 이익이 함께 증가함</div></div>
     <div class="sign plate on at" data-post="price" style="--x:948;--y:64;--w:190;height:3.7cqw"><span class="k">영업이익 Δ</span><span class="v" data-o="tab">+125<small>억 원</small></span></div>
     <div class="cap at" style="--x:660;--y:510;--w:780">FIG. 05 · 단위 억 원 · 균형안 영업이익 <span data-m="base.op">288</span>억 원에서 <span data-m="bal.priceOp">413</span>억 원 · 굵은 자주색 길 = 현재 탄력성, 가는 회녹색 길 = 비교 탄력성<br>수요 성장, 채용 비용 반영 전</div>
@@ -891,18 +893,18 @@ PPTX 모드일 때는 추가로 점검한다.
     <p class="sub" data-hd="sub">채널별 가격탄력성 추정 범위와 손익분기 기준(가격 변경 12건, 2023~2026년)</p>
   </div>
   <div class="body" data-hd="body">
-    <div class="at" style="--x:0;--y:0;--w:640"><div class="fig-id">SHEET 06 · 채널별 탄력성 추정 범위</div><div class="fig-t">가장 민감한 할인점도 추정 상단이 2.1에 그침</div></div>
+    <div class="at" style="--x:0;--y:0;--w:640"><div class="fig-id">SHEET 06 · 채널별 탄력성 추정 범위</div><div class="fig-t">가장 민감한 할인점도 추정 상단은 2.1임</div></div>
     <div class="key" aria-label="FIG. 06 범례">
       <span><svg viewBox="0 0 40 16"><path d="M6 8H34" stroke="var(--way-2)" stroke-width="10" stroke-linecap="round"/></svg>굵은 선 = 가격 변경 12건의 추정 범위</span>
       <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="var(--clear)" stroke="var(--ink)" stroke-width="3.5"/></svg>고리 = 중앙값</span>
       <span><svg viewBox="0 0 16 16"><path d="M8 0L16 8L8 16L0 8Z" fill="var(--ink)"/></svg>마름모 = 매출 가중평균</span>
-      <span><svg viewBox="0 0 30 16"><g fill="var(--way-1)"><circle cx="4" cy="4" r="1.6"/><circle cx="12" cy="4" r="1.6"/><circle cx="20" cy="4" r="1.6"/><circle cx="28" cy="4" r="1.6"/><circle cx="8" cy="11" r="1.6"/><circle cx="16" cy="11" r="1.6"/><circle cx="24" cy="11" r="1.6"/></g></svg>점무늬 = 손익분기 너머</span>
+      <span><svg viewBox="0 0 30 16"><g fill="var(--way-1)"><circle cx="4" cy="4" r="1.6"/><circle cx="12" cy="4" r="1.6"/><circle cx="20" cy="4" r="1.6"/><circle cx="28" cy="4" r="1.6"/><circle cx="8" cy="11" r="1.6"/><circle cx="16" cy="11" r="1.6"/><circle cx="24" cy="11" r="1.6"/></g></svg>점무늬 = 손익분기 초과</span>
     </div>
     <!-- 범위 그래프. 데이터 = MODEL.evidence. x = L + (R − L) × v ÷ eMax (L 300, R 1420, eMax = 가격탄력성 레버 최댓값), y = T + i × rh (T 112, rh 54) -->
     <svg class="map" id="fig-range" viewBox="0 0 1440 549.6"></svg>
     <div class="at" style="--x:0;--y:462;--w:330"><div class="big pickc" data-m="ev.room">1.3</div><div class="lbl" style="margin-top:.2cqw">손익분기까지 남은 여유 폭 (2.5 − 1.2)</div></div>
-    <div class="at" style="--x:400;--y:462;--w:510"><div class="big" data-m="ev.gap">0.4</div><div class="lbl" style="margin-top:.2cqw">할인점 추정 상단과 손익분기 사이 간격. 할인점 인상 폭은 따로 정함.</div></div>
-    <div class="next at" style="--x:1000;--y:470;--w:440"><b>NEXT · SHEET 07-A</b>가격 인상으로 줄어드는 물량을 영업 인력 채용으로 보완할 수 있는지 시험함.</div>
+    <div class="at" style="--x:400;--y:462;--w:510"><div class="big" data-m="ev.gap">0.4</div><div class="lbl" style="margin-top:.2cqw">할인점 추정 상단과 손익분기 사이 간격. 할인점 인상 폭은 별도로 정함.</div></div>
+    <div class="next at" style="--x:1000;--y:470;--w:440"><b>NEXT · SHEET 07-A</b>가격 인상에 따른 물량 감소를 영업 인력 채용으로 보완할 수 있는지 검토함.</div>
   </div>
   <div class="foot"><span class="src">출처: 온결식품 영업기획팀, 채널별 가격 변경 사후 분석 12건 (2023~2026)</span><span class="lock">AI ROASTING</span></div>
 </section>
@@ -911,7 +913,7 @@ PPTX 모드일 때는 추가로 점검한다.
 <section class="slide" data-title="채용 실험">
   <div class="top"><b>인력 레버 실험</b><span class="org">온결식품 · 2027 이익 시나리오 워크숍</span></div>
 <div class="hd">
-    <h2 class="hl" data-hd="title">영업 인력 40명 채용은 3년 차에 <span data-m="bal.hireY3Abs">80</span>억 원을 더함</h2>
+    <h2 class="hl" data-hd="title">영업 인력 40명 채용의 3년 차 이익 기여는 <span data-m="bal.hireY3Abs">80</span>억 원임</h2>
     <p class="sub" data-hd="sub">채용 인원과 램프업별 연도별 영업이익 기여(억 원, 2027~2029년)</p>
   </div>
   <div class="body" data-hd="body" data-lab="hire">
@@ -941,7 +943,7 @@ PPTX 모드일 때는 추가로 점검한다.
 <section class="slide" data-title="착공 시점 실험">
   <div class="top"><b>투자 레버 실험 · A/B</b><span class="org">온결식품 · 2027 이익 시나리오 워크숍</span></div>
 <div class="hd">
-    <h2 class="hl" data-hd="title">2027년 착공은 2028년 착공 대비 누적 현금 27억 원 우위임</h2>
+    <h2 class="hl" data-hd="title">2027년 착공의 누적 현금은 2028년 착공보다 27억 원 많음</h2>
     <p class="sub" data-hd="sub">착공 시점별 신규 라인 누적 현금흐름(억 원, 2027~2034년, 수요 성장률 연 8% 기준)</p>
   </div>
   <div class="body" data-hd="body" data-lab="capex">
@@ -951,7 +953,7 @@ PPTX 모드일 때는 추가로 점검한다.
       <div class="pick-name">HMR 수요 성장률<em class="in">연</em></div>
       <div class="turn"><button type="button" data-step="-1" aria-label="성장률 1%p 내리기">−</button><output data-o="g">8%</output><button type="button" data-step="1" aria-label="성장률 1%p 올리기">+</button></div>
     </div>
-    <p class="verdict at" style="--x:0;--y:428;--w:310" data-o="c-verdict" aria-live="polite">성장률 8%에서 A가 27억 원 앞서고 회수는 A 2033년, B 2033년임</p>
+    <p class="verdict at" style="--x:0;--y:428;--w:310" data-o="c-verdict" aria-live="polite">성장률 8%에서 A의 누적 현금이 27억 원 많고 회수는 A 2033년, B 2033년임</p>
     <div class="at" style="--x:360;--y:0;--w:740"><div class="fig-id">SHEET 08-AB · 신규 라인 누적 현금흐름</div><div class="fig-t">A안은 가동 기간이 1년 길어 투자비 차이 50억 원을 상쇄함</div></div>
     <div class="live-tip at" style="--x:1130;--y:0;--w:310"><b>RECALC</b>두 안을 함께 다시 계산함</div>
     <div class="pick" data-ways="sel" style="--x:1130;--y:56;--w:310;--h:358" role="group" aria-label="강조할 안">
@@ -970,7 +972,7 @@ PPTX 모드일 때는 추가로 점검한다.
 <section class="slide clear" data-title="세 안 비교">
   <div class="top"><b>조합 비교</b><span class="org">온결식품 · 2027 이익 시나리오 워크숍</span></div>
 <div class="hd">
-    <h2 class="hl" data-hd="title">판매량 감소 한도 <span data-m="lim">7</span>% 안의 최선은 균형안임</h2>
+    <h2 class="hl" data-hd="title">판매량 감소 한도 <span data-m="lim">7</span>% 이내에서 이익이 가장 큰 안은 균형안임</h2>
     <p class="sub" data-hd="sub">세 안의 레버 설정과 2027~2034년 결과(억 원, %)</p>
   </div>
   <div class="body" data-hd="body">
@@ -998,10 +1000,10 @@ PPTX 모드일 때는 추가로 점검한다.
     <div class="sign plate plan-plate on at" style="--x:1210;--y:214;--w:230"><span class="k">2027 영업이익</span><span class="v"><span data-m="bal.op">401</span><small>억 원</small></span></div>
     <div class="sign plate plan-plate at" style="--x:1210;--y:321;--w:230"><span class="k">2027 영업이익</span><span class="v"><span data-m="agg.op">450</span><small>억 원</small></span></div>
     <div class="rules">
-      <div><b>판정 규칙</b>세 조건을 차례로 적용함. 균형안의 한도 여유는 <span data-m="bal.room">1.0</span>%p이고 공격안은 <span data-m="agg.volAbs">9.6</span>% 줄어 한도를 넘음</div>
-      <div><b>RULE 1 · 물량</b>판매량 감소가 한도 <span data-m="lim">7</span>%를 넘는 안은 제외함</div>
-      <div><b>RULE 2 · 이익</b>남은 안 중 2027 영업이익이 큰 안을 고름</div>
-      <div><b>RULE 3 · 현금</b>누적 현금이 같으면 착공이 이른 안을 고름</div>
+      <div><b>판정 규칙</b>세 조건을 차례로 적용함. 균형안의 한도 여유는 <span data-m="bal.room">1.0</span>%p이고 공격안은 <span data-m="agg.volAbs">9.6</span>% 감소해 한도를 초과함</div>
+      <div><b>RULE 1 · 물량</b>판매량 감소가 한도 <span data-m="lim">7</span>%를 초과하는 안은 제외함</div>
+      <div><b>RULE 2 · 이익</b>남은 안 중 2027 영업이익이 큰 안을 선정함</div>
+      <div><b>RULE 3 · 현금</b>누적 현금이 같으면 착공이 이른 안을 선정함</div>
     </div>
   </div>
   <div class="foot"><span class="src">출처: 온결식품 경영기획실 시나리오 모델 · 탄력성 1.2, 수요 성장률 8%, 표준 램프업 기준</span><span class="lock">AI ROASTING</span></div>
@@ -1018,10 +1020,10 @@ PPTX 모드일 때는 추가로 점검한다.
   <div class="top"><b>DECISION</b><span>결정 사항과 다음 단계</span><span class="org">온결식품 · 2027 이익 시나리오 워크숍</span></div>
   <h2 class="close-h">균형안을 2027년 사업계획의 기준안으로 확정함</h2>
   <p class="close-s">가격 <b>+5.0%</b>, 영업 인력 <b>40명</b>, 신규 라인 <b>2027년 착공</b>으로 영업이익 <b style="color:var(--pick)"><span data-m="bal.op">401</span>억 원</b>을 목표로 함</p>
-  <div class="step" style="left:5cqw"><div class="d">STEP 1 · 12.10</div><div class="w">채널별 인상 협상안 확정</div><div class="t">평균 5.0%를 지키되 할인점 인상 폭은 따로 정함</div><div class="k"><b>CHECK</b>할인점 판매량 감소 <span data-m="chan.vol">8</span>% 이내, 이때 전사 가중 감소 <span data-m="chan.wVol">6.0</span>%로 한도 <span data-m="lim">7</span>% 안</div><div class="o">OWNER · 영업본부</div></div>
-  <div class="step" style="left:35cqw"><div class="d">STEP 2 · 12.17</div><div class="w">영업 인력 1차 20명 공고</div><div class="t">2차 20명은 1차 정착률을 보고 3월에 공고해 4월에 입사함</div><div class="k"><b>CHECK</b>1차 입사자 6개월 정착률 85% 이상</div><div class="o">OWNER · 인사팀</div></div>
-  <div class="step" style="left:65cqw"><div class="d">STEP 3 · 2027.02.26</div><div class="w">신규 라인 착공 승인</div><div class="t">1~2월 수요 성장률이 연 4% 이상인지 확인하고 승인함</div><div class="k"><b>CHECK</b>1~2월 HMR 수요 성장률 연 4% 이상</div><div class="o">OWNER · 이사회, 생산본부</div></div>
-  <div class="sign left rerun"><b>RE-RUN</b><span>분기 판매량 감소율이 계획 <span data-m="bal.volAbs">6.0</span>%를 넘으면 한도 <span data-m="lim">7</span>%에 닿기 전에 가격 실험을 다시 돌림</span></div>
+  <div class="step" style="left:5cqw"><div class="d">STEP 1 · 12.10</div><div class="w">채널별 인상 협상안 확정</div><div class="t">평균 5.0%를 유지하되 할인점 인상 폭은 별도로 정함</div><div class="k"><b>CHECK</b>할인점 판매량 감소 <span data-m="chan.vol">8</span>% 이내, 전사 가중 감소 <span data-m="chan.wVol">6.0</span>%로 한도 <span data-m="lim">7</span>% 이내</div><div class="o">OWNER · 영업본부</div></div>
+  <div class="step" style="left:35cqw"><div class="d">STEP 2 · 12.17</div><div class="w">영업 인력 1차 20명 공고</div><div class="t">2차 20명은 1차 정착률 확인 후 3월에 공고해 4월에 입사함</div><div class="k"><b>CHECK</b>1차 입사자 2개월 정착률 85% 이상</div><div class="o">OWNER · 인사팀</div></div>
+  <div class="step" style="left:65cqw"><div class="d">STEP 3 · 2027.03.12</div><div class="w">신규 라인 착공 승인</div><div class="t">1~2월 수요 성장률이 연 4% 이상인지 확인하고 승인함</div><div class="k"><b>CHECK</b>1~2월 HMR 수요 성장률 연 4% 이상</div><div class="o">OWNER · 이사회, 생산본부</div></div>
+  <div class="sign left rerun"><b>RE-RUN</b><span>분기 판매량 감소율이 계획 <span data-m="bal.volAbs">6.0</span>%를 넘으면 한도 <span data-m="lim">7</span>% 도달 전에 가격 실험을 다시 실행함</span></div>
   <div class="foot"><span class="src">출처: 2026년 12월 3일 경영전략회의 결정 사항</span><span class="lock">AI ROASTING</span></div>
 </section>
 
@@ -1362,7 +1364,7 @@ var F = {
       q(root, 'be').textContent = be ? be.toFixed(2) : '해당 없음';
       var vd;
       if (!be) vd = '인상하지 않으면 기준 ' + n0(BASE_OP) + '억 원이 그대로 유지됨';
-      else if (e < be - 0.05) vd = '판매량이 ' + Math.abs(vol).toFixed(1) + '% 줄어도 탄력성 ' + e.toFixed(1) + '가 손익분기 ' + be.toFixed(2) + ' 아래라 이익이 증가함';
+      else if (e < be - 0.05) vd = '판매량이 ' + Math.abs(vol).toFixed(1) + '% 감소해도 탄력성 ' + e.toFixed(1) + '가 손익분기 ' + be.toFixed(2) + '보다 낮아 이익이 증가함';
       else if (e > be + 0.05) vd = '탄력성 ' + e.toFixed(1) + '가 손익분기 ' + be.toFixed(2) + '를 넘어 이익이 감소함';
       else vd = '탄력성이 손익분기와 같아 인상 효과가 거의 없음';
       q(root, 'verdict').textContent = vd;
@@ -1417,7 +1419,7 @@ var F = {
       q(root, 'h-y1').textContent = sg(a[0]) + '억 원';
       q(root, 'h-cum').textContent = sg(cum) + '억 원';
       var rn = LV.ramp.names[rk];
-      q(root, 'h-verdict').textContent = h === 0 ? '채용하지 않으면 기여도 비용도 생기지 않음' : h + '명 ' + rn + ' 램프업이면 ' + (be ? be + '년에 누적 흑자로 전환함' : '3년 안에 누적 흑자가 나지 않음');
+      q(root, 'h-verdict').textContent = h === 0 ? '채용하지 않으면 이익 기여와 비용이 모두 없음' : h + '명 ' + rn + ' 램프업이면 ' + (be ? be + '년에 누적 흑자로 전환함' : '3년 이내에 누적 흑자로 전환하지 못함');
 
       clear(s); weave(s, 'w-hire', 'bars');
       var colW = (R - L) / yrs.length, bw = 96;
@@ -1468,7 +1470,7 @@ var F = {
       q(root, 'a-end').innerHTML = sg(A.end) + WON; q(root, 'b-end').innerHTML = sg(Bv.end) + WON;
       var vd;
       if (!A.pb && !Bv.pb) vd = '성장률 ' + gv + '%에서는 두 안 모두 ' + Ln.to + '년까지 회수하지 못함';
-      else vd = '성장률 ' + gv + '%에서 A가 ' + n0(Math.abs(gap)) + '억 원 ' + (gap >= 0 ? '앞서고' : '뒤지고') + ' 회수는 A ' + (A.pb ? A.pb + '년' : Ln.to + '년 이후') + ', B ' + (Bv.pb ? Bv.pb + '년' : Ln.to + '년 이후') + '임';
+      else vd = '성장률 ' + gv + '%에서 A의 누적 현금이 ' + n0(Math.abs(gap)) + '억 원 ' + (gap >= 0 ? '많고' : '적고') + ' 회수는 A ' + (A.pb ? A.pb + '년' : Ln.to + '년 이후') + ', B ' + (Bv.pb ? Bv.pb + '년' : Ln.to + '년 이후') + '임';
       q(root, 'c-verdict').textContent = vd;
       q(root, 'c-tab').innerHTML = sg(gap) + WON;
 
@@ -1616,7 +1618,7 @@ var F = {
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1744,7 +1746,8 @@ var F = {
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1767,6 +1770,20 @@ var F = {
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

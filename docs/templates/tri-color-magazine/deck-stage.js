@@ -577,10 +577,8 @@
       }
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      // Contain scaling with breathing margin: fit entire slide and leave
-      // ~6% padding on all sides so the slide reads like a magazine page
-      // placed on a desk, never cropped, never flush against viewport edges.
-      const MARGIN = 0.94;
+      // Contain scaling: fit the entire slide in the viewport, never cropped.
+      const MARGIN = 1;
       const s = Math.min(vw / this.designWidth, vh / this.designHeight) * MARGIN;
       this._canvas.style.transform = `scale(${s})`;
     }

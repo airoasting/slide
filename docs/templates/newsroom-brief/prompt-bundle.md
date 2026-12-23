@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -114,9 +114,9 @@
 이 템플릿의 시그니처는 두 가지다.
 
 1. 단 눈금 괘선(`.ruler`). 폴리오 아래 3px 잉크 괘선, 2px 아래 1px 괘선, 그리고 12단 경계마다 내려오는 짧은 눈금이 한 줄로 선다. 지면이 몇 단으로 짜였는지를 매 장 보여 주는 장치이고, 본문 그리드의 기준선이다. 모든 장에 그대로 둔다.
-2. 오려 두기 상자(`.clip` + `.clip-tag`). 2px 점선 테두리와 가위 기호(`#scissor` 심볼), "오려 두기" 머리를 단 상자다. 직원이 그 면에서 가져가야 할 행동이나 숫자 한 줄만 담는다. 표지, 4면, 6면, 9면, 10면에 있다. 한 장에 하나만, 한 줄에서 두 줄 사이로 쓴다. 마무리 장에서는 크게 키워 할 일 목록을 담는다.
+2. 게시용 요약 상자(`.clip` + `.clip-tag`). 2px 점선 테두리와 가위 기호(`#scissor` 심볼), "게시용 요약" 머리를 단 상자다. 직원이 그 면에서 가져가야 할 행동이나 숫자 한 줄만 담는다. 표지, 4면, 6면, 9면, 10면에 있다. 한 장에 하나만, 한 줄에서 두 줄 사이로 쓴다. 마무리 장에서는 크게 키워 할 일 목록을 담는다.
 
-이 밖의 장식은 쓰지 않는다. 사진 자리 회색 상자, 아이콘, 이모지, 둥근 카드, 그림자, 그라데이션은 금지다. 1면 오늘의 숫자(`.today`), 그림 머리(`.fig`), 인용(`.pull`, `.quote-box`)은 신문 부속으로 허용한다.
+이 밖의 장식은 쓰지 않는다. 사진 자리 회색 상자, 아이콘, 이모지, 둥근 카드, 그림자, 그라데이션은 금지다. 1면 11월 핵심 지표(`.today`), 그림 머리(`.fig`), 인용(`.pull`, `.quote-box`)은 신문 부속으로 허용한다.
 
 ### 2.5 인터랙션
 
@@ -133,16 +133,16 @@
 
 | # | 면 | 시각 형식 | 핵심 클래스 | 용도 |
 |---|---|---|---|---|
-| 1 | 표지 1면 | 제호 + 3단 보도 기사 + 오늘의 숫자 | `.s-cover`, `.ear`, `.masthead`, `.cover-title`, `.cover-claim`, `.cols`, `.today .tn`, `.clip` | 호수와 발행일, 제목(명사구), 주장 한 줄, 대표이사 발언을 옮긴 3인칭 리드, 핵심 숫자 4개(기사 목록은 2면이 맡으므로 1면에 다시 두지 않음) |
+| 1 | 표지 1면 | 제호 + 3단 보도 기사 + 11월 핵심 지표 | `.s-cover`, `.ear`, `.masthead`, `.cover-title`, `.cover-claim`, `.cols`, `.today .tn`, `.clip` | 호수와 발행일, 제목(명사구), 주장 한 줄, 대표이사 발언을 옮긴 3인칭 리드, 핵심 숫자 4개(기사 목록은 2면이 맡으므로 1면에 다시 두지 않음) |
 | 2 | 아젠다 | 기사 박스 목록 | `.s-index`, `.toc > .toc-row(.top)`, `.quote-box` | 헤드라인 "아젠다", 기사마다 음영 칸 박스(번호 01~07, 섹션, 기사 제목, 핵심 숫자, 면 번호 없음), 첫 기사만 별색 테두리, 대표이사 한마디 |
 | 3 | 실적 | 세로 막대 | `.s-rev`, `#ch-rev`, `.side > .kv` | 월별 매출 추이, 이번 달 막대만 별색 |
 | 4 | 연간 목표 | 큰 숫자 + 진척 띠 + 전년 같은 달 비교 막대 | `.s-goal`, `.bignum`, `#ch-goal`, `#ch-gap` | 목표까지 남은 금액, 누적 진척률, 남은 달의 필요 증가율을 전년 같은 달과 비교 |
 | 5 | 수주 | 계약 카드 지면 + 넓이 네모 | `.s-deal`, `#deals > .dcard`, `.sq` | 신규 계약 한 건 = 단 하나, 금액 큰 순, 네모 넓이가 금액에 비례, 최대 건만 별색 |
-| 6 | 고객 이야기 | 기사 단 + 꺾은선 + 인용 | `.s-story`, `.story-text .cols.drop`, `#ch-temp`, `.pull` | 고객 사례 전후 변화, 도입 시점 구분선 |
+| 6 | 고객 사례 | 기사 단 + 꺾은선 + 인용 | `.s-story`, `.story-text .cols.drop`, `#ch-temp`, `.pull` | 고객 사례 전후 변화, 도입 시점 구분선 |
 | 7 | 현장 | 덤벨(전월 대비) | `.s-otd`, `#ch-otd` | 사업장별 지표 변화와 목표선, 미달 행만 별색 |
-| 8 | 사람 | 단위 막대(한 칸 = 1명) | `.s-people`, `#units > .urow > .cell` | 신규 입사 배치, 인사 동정 |
+| 8 | 인사 | 단위 막대(한 칸 = 1명) | `.s-people`, `#units > .urow > .cell` | 신규 입사 배치, 인사 동정 |
 | 9 | 다음 달 | 월 달력 + 일정 목록 | `.s-cal`, `#cal > .day`, `#sched > .srow` | 다음 달 일정, 시작일 한 칸만 별색 테두리 |
-| 10 | 대표이사 메시지 | 보도 단 + 큰 오려 두기 목록 | `.s-close`, `.letter`, `.sign`, `.todo .clip ol li` | 다음 달 목표, 할 일 3~5개, 다음 호 예고 |
+| 10 | 대표이사 메시지 | 보도 단 + 큰 게시용 요약 목록 | `.s-close`, `.letter`, `.sign`, `.todo .clip ol li` | 다음 달 목표, 할 일 3~5개, 다음 호 예고 |
 
 이웃한 두 장이 같은 시각 형식이나 같은 배치를 쓰지 않도록 위 순서를 짰다. 면을 빼거나 더할 때도 이웃 장의 형식이 겹치지 않게 순서를 다시 본다.
 
@@ -165,13 +165,13 @@
 - 주장(`.cover-claim`)은 숫자가 든 `~함`/`~임` 한 문장이다. 그 숫자만 별색이다.
 - 제호(`.masthead .name`)는 4~6자 한글 이름을 지원한다. 7자 이상이면 글자 크기를 6cqw로 낮춘다.
 - 표지 아래 `.foot .lock`에 `{회사 이름}` 로크업을 둔다. 본문 면의 출처 줄 오른쪽에도 같은 로크업이 있다.
-- 1면 본문(`.cols`)은 대표이사의 1인칭 편지가 아니라 3인칭 보도 리드다. "한도윤 대표이사는 ~라고 밝힘"처럼 발언을 옮겨 `~함`/`~임`을 지킨다. 10면도 같다. 1인칭 개조식 편지("직원 여러분, ~많았음")는 소리 내어 읽으면 어색하고, `~합니다` 체는 슬라이드 규칙에 어긋난다. 리드는 4~5단락, 300자 안팎이어야 세 단이 바닥까지 찬다.
+- 1면 본문(`.cols`)은 대표이사의 1인칭 편지가 아니라 3인칭 보도 리드다. "한도윤 대표이사는 ~라고 밝힘"처럼 발언을 옮겨 `~함`/`~임`을 지킨다. 10면도 같다. 1인칭 편지를 그대로 실을 때는 개조식으로 바꾸지 않고 전문을 `~습니다` 높임말로 쓴다. 리드는 4~5단락, 300자 안팎이어야 세 단이 바닥까지 찬다.
 - 1면 오른쪽 `.today`는 숫자 4개만 둔다. 기사 목록은 2면 아젠다에 한 번만 싣는다. 아젠다에는 면 번호를 넣지 않는다.
 - 교체 점검(빠뜨리기 쉬움): 제호 `다솜신문`(`.masthead .name`과 모든 면의 `.folio .mast`), 영문 제호 `THE DASOM MONTHLY`, 호수 `제47호`와 발행일, 배포 인원, 발행 부서, 인물 이름, 그리고 출처·인용·고객사에 붙은 "(가상)"을 모두 자기 회사 것으로 바꾼다. 실제 숫자를 쓰면 "(가상)"은 남기지 않는다.
 
 ### 4.2 헤드라인 (`h2.hl`)
 
-- 결론 하나만 담는 개조식 문장이고, `~함` 또는 `~임`으로 끝낸다. `~습니다/~입니다/~합니다`는 쓰지 않는다.
+- 결론 하나만 담는 개조식 문장이고, `~함` 또는 `~임`으로 끝낸다. `~습니다/~입니다/~합니다`는 쓰지 않는다. 예외는 §4.4의 직접 인용과 편지다.
 - 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 38자 이내, 템플릿 실측). 넘치면 데크나 차트에 이미 있는 기간, 단위, 수식어를 빼서 줄이고 글자 크기는 줄이지 않는다.
 - 무생물 주어에 사람 동사를 붙이지 않는다("가격이 만들었다" 금지). 비유 주어("열쇠는", "갈림길은")와 신조어를 쓰지 않는다.
 
@@ -184,8 +184,9 @@
 
 ### 4.4 본문 단, 사이드바, 인용
 
-- 본문 문장은 60자 이내, `~함`/`~임`으로 끝낸다. 투사용 본문 단락은 4줄 이내다(6면 기사 단 기준 한 단락 두 문장, 50자 안팎). 넘치면 문장을 사이드바 `.note`나 오려 두기로 옮긴다. 드롭캡(`.drop`)은 한글 첫 글자로 시작하는 단락에만 붙인다. 숫자로 시작하면 드롭캡이 숫자 한 자리만 떼어 내므로 문장 순서를 바꾼다.
+- 본문 문장은 60자 이내, `~함`/`~임`으로 끝낸다. 투사용 본문 단락은 4줄 이내다(6면 기사 단 기준 한 단락 두 문장, 50자 안팎). 넘치면 문장을 사이드바 `.note`나 게시용 요약으로 옮긴다. 드롭캡(`.drop`)은 한글 첫 글자로 시작하는 단락에만 붙인다. 숫자로 시작하면 드롭캡이 숫자 한 자리만 떼어 내므로 문장 순서를 바꾼다.
 - 사이드바 `.kv`는 라벨(명사구) + 숫자 + 단위다. `.note`는 한 문장이다.
+- 따옴표 안 직접 인용, 편지, 사과, 감사, 끝인사는 사람의 말이므로 `~습니다` 높임말로 쓴다.
 - 인용은 실명 대신 직함과 "(가상)" 또는 실제 동의를 받은 직함만 쓴다.
 
 ### 4.5 그림 머리와 출처
@@ -213,7 +214,7 @@
 
 - `:root` 토큰, 폰트 한 가지(Pretendard), `#sl-169` 무대 CSS, `.sl-fs` 조작 바 블록, 내비게이션 스크립트, `box()` 좌표 함수.
 - `.folio` → `.ruler` → `.kicker` → `.hl` → `.deck` → `.body` → `.foot` 순서와 간격.
-- 단 눈금 괘선과 오려 두기 상자의 모양(점선 두께, 가위 기호, 머리 위치).
+- 단 눈금 괘선과 게시용 요약 상자의 모양(점선 두께, 가위 기호, 머리 위치).
 
 ### 5.2 교체
 
@@ -255,7 +256,7 @@
 - 데크를 `~함`, `~임`으로 끝나는 문장으로 쓰기. 데크는 명사형이다.
 - 숫자를 `DATA`에서만 고치고 표지, 아젠다, 사이드바의 같은 숫자를 그대로 두기.
 - 숫자로 시작하는 단락에 드롭캡을 붙이기.
-- 오려 두기 상자를 한 장에 두 개 이상 넣거나, 행동이 아닌 요약문을 담기.
+- 게시용 요약 상자를 한 장에 두 개 이상 넣거나, 행동이 아닌 요약문을 담기.
 - 사이드바나 목록을 둥근 카드로 감싸기. 괘선 구획으로 나눈다.
 - 슬라이드 안에 쪽 번호(면 번호)를 두기. 쪽수는 조작 바에만 보인다.
 - 아젠다에 면 번호를 넣기, "그림 N"과 달력 요일을 손으로 적기, 슬라이드 안에 진행 점이나 진행 막대 같은 위치 표시를 두기.
@@ -265,7 +266,7 @@
 ## 9. 출력 계약
 
 - 기본 출력은 단일 HTML 파일 하나다. 16:9 무대와 `cqw`/`cqh` 단위를 유지한다.
-- 슬라이드 카피의 헤드라인, 데크, 본문은 `~함`/`~임` 종결이다.
+- 슬라이드 카피의 헤드라인과 본문은 `~함`/`~임` 종결이고 데크는 명사형이다. 직접 인용과 편지만 `~습니다`로 쓴다.
 - 사용자에게 보내는 답변(채팅 메시지)은 `~습니다`/`~입니다` 높임말로 쓴다. 이는 슬라이드 카피가 아니라 대화 답변에 대한 규칙이다.
 - 모든 본문 면은 서로 다른 시각 형식을 쓰고, 이웃한 장이 같은 형식과 배치를 쓰지 않는다.
 - em dash와 en dash는 어디에도 쓰지 않는다.
@@ -280,8 +281,8 @@
 6. 이웃한 두 장이 같은 시각 형식을 쓰지 않는가.
 7. 1600×900에서 15px 미만 글자, 넘치거나 잘린 글자, 겹친 라벨이 없는가.
 8. 슬라이드 안에 쪽 번호가 없는가. 면 참조, 그림 번호, 달력 요일이 스크립트로 매겨지는가.
-9. 오려 두기 상자가 한 장에 하나 이하이고, 행동이나 숫자 한 줄을 담는가.
-10. em dash, en dash, `~습니다` 종결이 슬라이드에 없는가.
+9. 게시용 요약 상자가 한 장에 하나 이하이고, 행동이나 숫자 한 줄을 담는가.
+10. em dash와 en dash가 없고, `~습니다` 종결이 직접 인용과 편지 밖에 없는가.
 11. 마무리가 다음 달 목표와 할 일로 닫히는가.
 
 ## 10. PPTX 출력 모드
@@ -289,11 +290,12 @@
 사용자가 PPTX를 명시할 때만 따른다.
 
 - `python-pptx`로 만든다. 슬라이드 크기는 16:9, `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(7.5)`다. HTML 한 장이 PPTX 한 장이다.
+- 글자 크기(1cqw = 9.6pt): 헤드라인 27pt, 데크 14pt, 본문 10~13pt, 제호 68pt, 표지 제목 52pt, 표지 주장 17pt, 캡션 9pt, 출처 7pt.
 - 색은 §2.1 RGB를 그대로 쓴다. 배경은 모든 장 `RGBColor(0xF1, 0xEE, 0xE6)`이다.
 - 모든 run의 Latin과 East Asian을 `Pretendard`로 지정한다(`<a:latin>`과 `<a:ea>`를 함께 적는다). 제호와 헤드라인 ExtraBold, 본문 Regular, 킥커 Bold.
-- 단 눈금 괘선: 3pt 잉크 선 + 0.75pt 잉크 선 + 12단 경계마다 높이 0.07in 세로 선 13개.
-- 오려 두기 상자: 사각형, 채움 없음, 선 1.5pt 잉크 점선(`dash_style = MSO_LINE.DASH`). 왼쪽 위에 바탕색 채움 텍스트 상자로 "오려 두기"를 얹는다. 가위는 원 두 개와 선 두 개로 그린다.
-- 차트는 네이티브 차트로 만든다. 세로 막대는 `COLUMN_CLUSTERED`, 결론 막대 한 점만 별색, 범례와 격자 끔. 꺾은선은 도입 전후를 두 계열로 나눈다. 덤벨은 도형(원 + 선)으로 그린다. 표는 `add_table`로 만들고 머리 위 3pt 잉크 선을 단다.
+- 단 눈금 괘선: 1.8pt 잉크 선 + 0.6pt 잉크 선 + 12단 경계마다 높이 0.07in 세로 선 13개.
+- 게시용 요약 상자: 사각형, 채움 없음, 선 1.2pt 잉크 점선(`dash_style = MSO_LINE.DASH`). 왼쪽 위에 바탕색 채움 텍스트 상자로 "게시용 요약"을 얹는다. 가위는 원 두 개와 선 두 개로 그린다.
+- 차트는 네이티브 차트로 만든다. 세로 막대는 `COLUMN_CLUSTERED`, 결론 막대 한 점만 별색, 범례와 격자 끔. 꺾은선은 도입 전후를 두 계열로 나눈다. 덤벨은 도형(원 + 선)으로 그린다. 표는 `add_table`로 만들고 머리 위 1.8pt 잉크 선을 단다.
 - 파일명 기본값은 `newsroom-brief-<주제>.pptx`다. Pretendard가 없는 PC에서는 기본 글꼴로 바뀐다는 점을 한 줄로 알린다.
 
 ## 11. 우선순위
@@ -303,7 +305,7 @@
 3. 디자인 시스템 보존(§2, §5.1).
 4. 사용자의 형식과 분량 요청.
 
-사용자가 "디자인을 바꿔 달라"고 명시한 부분만 위 규칙을 좁게 우회한다. 토큰, 폰트, 단 눈금 괘선, 오려 두기 상자, 내비게이션 스크립트는 어떤 경우에도 보존한다.
+사용자가 "디자인을 바꿔 달라"고 명시한 부분만 위 규칙을 좁게 우회한다. 토큰, 폰트, 단 눈금 괘선, 게시용 요약 상자, 내비게이션 스크립트는 어떤 경우에도 보존한다.
 
 ## 부록. 공통 화면 규칙 (slide-library 50종 공통)
 
@@ -403,7 +405,7 @@
   .cols p + p { margin-top: 0.8cqh; }
   .drop::first-letter { float: left; font: 800 3.6cqw/0.9 var(--serif); color: var(--ink); margin: 0.35cqh 0.5cqw 0 0; }
 
-  /* 시그니처 2: 오려 두기 상자 (점선 테두리 + 가위 표시) */
+  /* 시그니처 2: 게시용 요약 상자 (점선 테두리 + 가위 표시) */
   .clip { position: relative; border: 2px dashed var(--ink); padding: 2cqh 1.4cqw 1.5cqh; background: var(--paper); }
   .clip-tag { position: absolute; top: -1.05cqw; left: 1cqw; display: flex; align-items: center; gap: 0.4cqw; padding: 0 0.6cqw; background: var(--paper); font: 700 0.98cqw/2 var(--sans); color: var(--ink); letter-spacing: 0.04em; }
   .clip-tag svg { width: 1.6cqw; height: 1.6cqw; }
@@ -429,7 +431,7 @@
   .cover-main .cols p + p { margin-top: 1cqh; }
   .cover-side { display: flex; flex-direction: column; gap: 3.4cqh; }
   .cover-side .clip { margin-top: auto; }
-  /* 1면 오늘의 숫자: 큰 숫자 + 이름표 (기사 목록은 2면 지면 안내가 맡음) */
+  /* 1면 11월 핵심 지표: 큰 숫자 + 이름표 (기사 목록은 2면 지면 안내가 맡음) */
   .today .tn { display: flex; justify-content: space-between; align-items: baseline; gap: 1cqw; padding: 2.6cqh 0 2.3cqh; border-bottom: 1px solid var(--rule-2); }
   .today .tn > span { font: 500 1.05cqw/1.35 var(--sans); color: var(--ink-2); }
   .today .tn b { font: 800 2.5cqw/1 var(--serif); font-variant-numeric: tabular-nums; color: var(--ink); letter-spacing: -0.02em; white-space: nowrap; }
@@ -490,7 +492,7 @@
   .deal-wrap { display: grid; grid-template-rows: 1fr auto; min-height: 0; }
   .tag { display: inline-block; padding: 0.2cqh 0.5cqw; border: 1px solid var(--ink-3); font: 600 0.95cqw/1.3 var(--sans); color: var(--ink-2); white-space: nowrap; }
 
-  /* ===== 06 고객 이야기 ===== */
+  /* ===== 06 고객 사례 ===== */
   .s-story .body { grid-template-columns: 3.6fr 8.4fr; }
   .story-text .cols { font-size: 1.2cqw; } /* 투사 기준 1.1cqw 이상 */
   .story-text { display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid var(--rule); padding-right: 2.4cqw; min-height: 0; }
@@ -626,7 +628,7 @@
 </script>
 </head>
 <body>
-<!-- 가위 기호 (오려 두기 상자 전용) -->
+<!-- 가위 기호 (게시용 요약 상자 전용) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="scissor" viewBox="0 0 24 24">
     <circle cx="5.5" cy="6.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
@@ -654,23 +656,23 @@
       <div class="byline">발언 <b>대표이사 한도윤</b> · 취재·정리 경영기획실 · 데이터 재무팀, 운영본부</div>
       <!-- 1면 기사는 3인칭 보도 문장(리드)으로 쓴다. 대표이사의 말은 "~라고 밝힘"으로 옮긴다 -->
       <div class="cols">
-        <p class="drop">한도윤 대표이사는 11월 매출이 412억 원으로 전년 같은 달보다 12.6% 늘었다고 밝힘.</p>
-        <p>정시 배송률은 <span data-v="otdB">97.8</span>%로 목표 97.0%를 넘었음. 다만 김해센터는 96.4%로 5개 센터 가운데 유일하게 목표에 못 미침.</p>
-        <p>신규 수주는 4건, 연 계약액 186억 원임. 신규 입사자 24명 가운데 15명은 12월 성수기 근무조에 들어감.</p>
-        <p>한 대표는 12월에 420억 원을 더하면 연간 목표 4,600억 원을 채운다며 김해센터 정시율 회복을 첫 과제로 꼽음.</p>
-        <p>이번 호는 그 근거와 12월 일정을 면별로 실음.</p>
+        <p class="drop">한도윤 대표이사는 11월 매출이 412억 원으로 전년 동월보다 12.6% 증가했다고 밝힘.</p>
+        <p>정시 배송률은 <span data-v="otdB">97.8</span>%로 목표 97.0%를 초과함. 다만 김해센터는 96.4%로 5개 센터 가운데 유일하게 목표에 미달함.</p>
+        <p>신규 수주는 4건, 연 계약액 186억 원임. 신규 입사자 24명 가운데 15명은 12월 성수기 근무조에 배치됨.</p>
+        <p>한 대표는 12월 매출 420억 원이면 연간 목표 4,600억 원을 달성한다며 김해센터 정시율 회복을 우선 과제로 제시함.</p>
+        <p>이번 호는 그 근거와 12월 일정을 면별로 수록함.</p>
       </div>
     </div>
     <div class="cover-side">
       <div class="side today">
-        <h3>오늘의 숫자</h3>
+        <h3>11월 핵심 지표</h3>
         <div class="tn"><span>11월 매출</span><b class="spot num">412<small>억 원</small></b></div>
         <div class="tn"><span>정시 배송률</span><b class="num"><span data-v="otdB">97.8</span><small>%</small></b></div>
         <div class="tn"><span>신규 수주(연 계약액)</span><b class="num">186<small>억 원</small></b></div>
         <div class="tn" style="border-bottom:0"><span>신규 입사</span><b class="num">24<small>명</small></b></div>
       </div>
       <div class="clip">
-        <div class="clip-tag"><svg><use href="#scissor"/></svg>오려 두기</div>
+        <div class="clip-tag"><svg><use href="#scissor"/></svg>게시용 요약</div>
         <p>12월 목표: 매출 <span class="spot">420억 원</span>, 정시율 97.0% 유지</p>
       </div>
     </div>
@@ -685,22 +687,22 @@
   <header class="hd">
     <div class="kicker" data-sec="이번 호"></div>
     <h2 class="hl" data-hd="title">아젠다</h2>
-    <p class="deck" data-hd="sub">이번 호 기사 일곱 꼭지와 핵심 숫자(2026년 11월 30일 집계)</p>
+    <p class="deck" data-hd="sub">이번 호 기사 7건과 핵심 숫자(2026년 11월 30일 집계)</p>
   </header>
   <div class="body" data-hd="body">
     <div class="toc">
-      <div class="toc-row top"><span class="p">01</span><span class="sec">실적</span><span class="t">11월 매출은 5개월 연속 늘었음</span><span class="v spot num">412<small>억 원</small></span></div>
+      <div class="toc-row top"><span class="p">01</span><span class="sec">실적</span><span class="t">11월 매출(5개월 연속 증가)</span><span class="v spot num">412<small>억 원</small></span></div>
       <div class="toc-row"><span class="p">02</span><span class="sec">연간 목표</span><span class="t">연간 목표까지 남은 금액</span><span class="v num"><span data-v="remain">420</span><small>억 원</small></span></div>
       <div class="toc-row"><span class="p">03</span><span class="sec">수주</span><span class="t">11월 신규 수주 4건의 연 계약액</span><span class="v num">186<small>억 원</small></span></div>
-      <div class="toc-row"><span class="p">04</span><span class="sec">고객 이야기</span><span class="t">냉장 배송 온도 이탈률(관제 도입 6주 뒤)</span><span class="v num">0.6<small>%</small></span></div>
+      <div class="toc-row"><span class="p">04</span><span class="sec">고객 사례</span><span class="t">냉장 배송 온도 이탈률(관제 도입 6주 뒤)</span><span class="v num">0.6<small>%</small></span></div>
       <div class="toc-row"><span class="p">05</span><span class="sec">현장</span><span class="t">전사 정시 배송률(목표 97.0%)</span><span class="v spot num"><span data-v="otdB">97.8</span><small>%</small></span></div>
-      <div class="toc-row"><span class="p">06</span><span class="sec">사람</span><span class="t">11월 신규 입사자</span><span class="v num">24<small>명</small></span></div>
+      <div class="toc-row"><span class="p">06</span><span class="sec">인사</span><span class="t">11월 신규 입사자</span><span class="v num">24<small>명</small></span></div>
       <div class="toc-row"><span class="p">07</span><span class="sec">다음 달</span><span class="t">12월 주요 일정</span><span class="v num"><span data-v="calN">5</span><small>건</small></span></div>
     </div>
     <div class="quote-box">
       <div class="qm">“</div>
-      <blockquote>숫자가 좋은 달일수록 약한 곳을 먼저 봄. 이번 달 그곳은 정시율 96.4%인 김해센터임.</blockquote>
-      <cite>대표이사 한도윤 · 11월 경영회의 발언</cite>
+      <blockquote>실적이 좋은 달에도 목표에 미달한 곳을 먼저 점검하겠습니다. 이번 달은 정시율 96.4%인 김해센터입니다.</blockquote>
+      <cite>대표이사 한도윤 · 11월 결산 메시지</cite>
       <div style="margin-top:4cqh">
         <div class="kv"><span>집계 기준일</span><b class="num" style="font-size:1.25cqw">2026년 11월 30일</b></div>
         <div class="kv"><span>발행</span><b style="font-size:1.25cqw">경영기획실</b></div>
@@ -717,7 +719,7 @@
   <div class="ruler"></div>
   <header class="hd">
     <div class="kicker" data-sec="실적"></div>
-    <h2 class="hl" data-hd="title">11월 매출은 7월부터 5개월 연속 늘어 412억 원이 됨</h2>
+    <h2 class="hl" data-hd="title">11월 매출은 5개월 연속 증가해 412억 원임</h2>
     <p class="deck" data-hd="sub">월별 매출(억 원, 2026년 1~11월)</p>
   </header>
   <div class="body" data-hd="body">
@@ -726,14 +728,14 @@
       <div class="chart" id="ch-rev"><svg></svg></div>
     </div>
     <div class="side">
-      <h3>숫자로 본 11월</h3>
+      <h3>11월 매출 지표</h3>
       <div class="kv"><span>전년 동월 매출</span><b class="num">366<small>억 원</small></b></div>
       <div class="kv"><span>증가액</span><b class="num">+46<small>억 원</small></b></div>
       <div class="kv"><span>증가율</span><b class="num">12.6<small>%</small></b></div>
       <div class="kv"><span>1~11월 누적</span><b class="num">4,180<small>억 원</small></b></div>
       <div class="kv"><span>1~11월 월평균</span><b class="num">380<small>억 원</small></b></div>
-      <p class="note">11월은 월평균보다 <b>32억 원</b> 많았음.</p>
-      <p class="note">매출은 부가세 제외, 월 마감 확정치 기준임. 12월 실적은 1월 5일 결산호에 실음.</p>
+      <p class="note">11월은 월평균보다 <b>32억 원</b> 많음.</p>
+      <p class="note">매출은 부가세 제외 기준이며 11월은 30일 잠정 집계치임. 12월 실적은 1월 5일 결산호에 수록함.</p>
     </div>
   </div>
   <div class="foot"><span>출처: 다솜물류 재무팀 월 마감 자료(2026년 1~11월, 가상), 부가세 제외 매출 기준</span><span class="lock">AI ROASTING</span></div>
@@ -761,12 +763,12 @@
         </div>
       </div>
       <div class="clip">
-        <div class="clip-tag"><svg><use href="#scissor"/></svg>오려 두기</div>
+        <div class="clip-tag"><svg><use href="#scissor"/></svg>게시용 요약</div>
         <p>12월 필요 매출은 전년 12월보다 <span class="spot"><span data-v="decG">10.2</span>%</span> 많음</p>
       </div>
     </div>
     <div class="goal-right">
-      <div class="fig"><span class="no"></span><span>연간 목표 대비 누적 매출은 90.9%까지 왔음</span><span class="unit">단위: 억 원</span></div>
+      <div class="fig"><span class="no"></span><span>연간 목표 대비 누적 매출은 90.9%임</span><span class="unit">단위: 억 원</span></div>
       <div class="chart" id="ch-goal"><svg></svg></div>
       <div class="fig" style="margin-top:2cqh"><span class="no"></span><span>12월 필요 증가율 <span data-v="decG">10.2</span>%는 11월 실적 증가율 <span data-v="novG">12.6</span>%보다 낮음</span><span class="unit">단위: 억 원</span></div>
       <div class="chart" id="ch-gap"><svg></svg></div>
@@ -801,33 +803,33 @@
   <div class="foot"><span>출처: 다솜물류 영업본부 수주 대장(2026년 11월 체결분, 가상)</span><span class="lock">AI ROASTING</span></div>
 </section>
 
-<!-- ========== 06 고객 이야기: 기사 단 + 꺾은선 + 인용 ========== -->
+<!-- ========== 06 고객 사례: 기사 단 + 꺾은선 + 인용 ========== -->
 <section class="slide s-story" id="s-story">
   <div class="folio"><span class="mast">다솜신문</span><span>2026년 11월호 · 대표이사 월간 브리핑</span></div>
   <div class="ruler"></div>
   <header class="hd">
-    <div class="kicker" data-sec="고객 이야기"></div>
-    <h2 class="hl" data-hd="title">냉장 배송 온도 이탈률은 관제 도입 6주 뒤 2.4%에서 0.6%로 낮아짐</h2>
+    <div class="kicker" data-sec="고객 사례"></div>
+    <h2 class="hl" data-hd="title">냉장 배송 온도 이탈률은 관제 도입 6주 만에 2.4%에서 0.6%로 하락함</h2>
     <p class="deck" data-hd="sub">주간 냉장 배송 온도 이탈률(%, 관제 도입 전후 12주)</p>
   </header>
   <div class="body" data-hd="body">
     <div class="story-text">
       <div class="cols">
-        <p class="drop">새벽배송 고객사 아침담은 냉장 식품을 하루 2,600건가량 보냄. 관측 기간 주간 배송은 1만 8천 건 안팎으로 비슷했음.</p>
-        <p>관제 도입 전 6주 동안 온도 이탈률은 2.2~2.6% 사이였음.</p>
-        <p>도입 후에는 이탈 1건마다 차량 위치와 온도가 함께 기록되어, 원인을 같은 날 확인함.</p>
-        <p>관제 장치는 냉장수송팀 차량 42대 전체에 달려 있음. 12월부터 다른 냉장 고객사 3곳에도 같은 방식을 적용함.</p>
+        <p class="drop">새벽배송 고객사 아침담은 냉장 식품을 하루 약 2,600건 배송함. 관측 기간의 주간 배송은 약 1만 8천 건으로 일정함.</p>
+        <p>관제 도입 전 6주 동안 온도 이탈률은 2.2~2.6%임.</p>
+        <p>도입 후에는 이탈 1건마다 차량 위치와 온도가 함께 기록되어 당일에 원인을 확인함.</p>
+        <p>관제 장치는 냉장수송팀 차량 42대 전체에 설치됨. 12월부터 다른 냉장 고객사 3곳에도 같은 방식을 적용함.</p>
       </div>
       <div class="clip">
-        <div class="clip-tag"><svg><use href="#scissor"/></svg>오려 두기</div>
+        <div class="clip-tag"><svg><use href="#scissor"/></svg>게시용 요약</div>
         <p>12월 1일부터 냉장 출고 전 온도 기록 확인은 전 센터 필수임</p>
       </div>
     </div>
     <div class="story-right">
-      <div class="fig"><span class="no"></span><span>주간 이탈률은 도입 후 3주 차에 1% 아래로 내려감</span><span class="unit">단위: %, 배송 건수 대비</span></div>
+      <div class="fig"><span class="no"></span><span>주간 이탈률은 도입 후 3주 차에 1% 미만으로 하락함</span><span class="unit">단위: %, 배송 건수 대비</span></div>
       <div class="chart" id="ch-temp"><svg></svg></div>
       <div class="pull">
-        <blockquote>“이탈이 생기면 그날 바로 원인을 받아 보게 됨.”</blockquote>
+        <blockquote>“이탈이 발생하면 당일에 원인을 전달받고 있습니다.”</blockquote>
         <cite>아침담 물류팀장(가상)</cite>
       </div>
     </div>
@@ -841,21 +843,21 @@
   <div class="ruler"></div>
   <header class="hd">
     <div class="kicker" data-sec="현장"></div>
-    <h2 class="hl" data-hd="title">정시 배송률은 <span data-v="otdB">97.8</span>%로 목표를 넘었으나 김해만 목표에 못 미침</h2>
+    <h2 class="hl" data-hd="title">정시 배송률은 <span data-v="otdB">97.8</span>%로 목표를 초과했으나 김해센터는 미달함</h2>
     <p class="deck" data-hd="sub">센터별 정시 배송률(%, 2026년 10월 대비 11월)</p>
   </header>
   <div class="body" data-hd="body">
     <div class="figwrap">
-      <div class="fig"><span class="no"></span><span>10월 대비 11월 정시 배송률은 5개 센터 모두 올랐음</span><span class="unit">단위: %</span></div>
+      <div class="fig"><span class="no"></span><span>10월 대비 11월 정시 배송률은 5개 센터 모두 상승함</span><span class="unit">단위: %</span></div>
       <div class="chart" id="ch-otd"><svg></svg></div>
     </div>
     <div class="side">
-      <h3>김해센터 메모</h3>
+      <h3>김해센터 현황</h3>
       <div class="kv"><span>11월 정시율</span><b class="num spot">96.4<small>%</small></b></div>
       <div class="kv"><span>목표까지</span><b class="num">0.6<small>%p</small></b></div>
       <p class="note"><b>12월 8일</b> 2교대 근무로 전환함(<span data-ref="s-cal"></span>).</p>
       <p class="note"><b>신규 입사 9명</b>을 12월 근무조에 배치함(<span data-ref="s-people"></span>).</p>
-      <p class="note">전사 값은 센터별 출고 건수로 가중한 평균임. 11월 출고는 <span data-v="shipB">57.0</span>만 건임.</p>
+      <p class="note">전사 값은 센터별 출고 건수 가중 평균임. 11월 출고는 <span data-v="shipB">57.0</span>만 건임.</p>
     </div>
   </div>
   <div class="foot"><span>출처: 다솜물류 운영본부 센터별 배송 실적 집계(2026년 10~11월, 가상), 전사 값은 센터별 출고 건수 가중 평균</span><span class="lock">AI ROASTING</span></div>
@@ -866,13 +868,13 @@
   <div class="folio"><span class="mast">다솜신문</span><span>2026년 11월호 · 대표이사 월간 브리핑</span></div>
   <div class="ruler"></div>
   <header class="hd">
-    <div class="kicker" data-sec="사람"></div>
+    <div class="kicker" data-sec="인사"></div>
     <h2 class="hl" data-hd="title">11월 신규 입사자 24명 중 15명이 물류센터에 배치됨</h2>
     <p class="deck" data-hd="sub">11월 신규 입사자의 부서별 배치(명)</p>
   </header>
   <div class="body" data-hd="body">
     <div class="figwrap">
-      <div class="fig"><span class="no"></span><span>신규 입사자 8명 중 5명꼴(<span data-v="hireShare">62.5</span>%)로 센터에 감</span><span class="unit">한 칸 = 1명</span></div>
+      <div class="fig"><span class="no"></span><span>신규 입사자 <span data-v="hireShare">62.5</span>%가 물류센터에 배치됨</span><span class="unit">한 칸 = 1명</span></div>
       <div class="units" id="units"></div>
     </div>
     <div class="side">
@@ -904,7 +906,7 @@
   <div class="foot"><span>출처: 다솜물류 운영본부 12월 운영 계획, 인사팀 연간 일정(2026년 11월 확정, 가상)</span><span class="lock">AI ROASTING</span></div>
 </section>
 
-<!-- ========== 10 마무리: 대표이사 서한 + 오려 두기 ========== -->
+<!-- ========== 10 마무리: 대표이사 서한 + 게시용 요약 ========== -->
 <section class="slide s-close" id="s-close">
   <div class="folio"><span class="mast">다솜신문</span><span>2026년 11월호 · 대표이사 월간 브리핑</span></div>
   <div class="ruler"></div>
@@ -916,16 +918,16 @@
   <div class="body" data-hd="body">
     <div class="letter">
       <div class="cols">
-        <p class="drop">한도윤 대표이사는 11월 매출 412억 원과 정시율 <span data-v="otdB">97.8</span>%를 현장과 영업이 함께 낸 결과로 평가함.</p>
-        <p>12월 과제로는 김해센터 정시율 회복과 냉장 품질 유지를 꼽음. 김해에는 신규 입사자 9명이 들어가고, 8일부터 2교대로 운영함.</p>
-        <p>전년 대비 증가율 <span data-v="novG">12.6</span>%를 12월에도 이으면 매출은 <span data-v="decAtNovG">429</span>억 원이 됨. 12월에 420억 원을 채우면 2026년 매출은 목표 4,600억 원으로 마감함. 결과는 1월 5일 결산호에 실음.</p>
+        <p class="drop">한도윤 대표이사는 11월 매출 412억 원과 정시율 <span data-v="otdB">97.8</span>%를 현장과 영업의 공동 성과로 평가함.</p>
+        <p>12월 과제로는 김해센터 정시율 회복과 냉장 품질 유지를 제시함. 김해에는 신규 입사자 9명을 배치하고, 8일부터 2교대로 운영함.</p>
+        <p>전년 대비 증가율 <span data-v="novG">12.6</span>%를 12월에도 유지하면 매출은 <span data-v="decAtNovG">429</span>억 원임. 12월 매출이 420억 원이면 연간 목표 4,600억 원을 달성함. 결과는 1월 5일 결산호에 수록함.</p>
       </div>
       <div class="sign"><span class="who"><small>대표이사</small>한도윤</span><span class="next">다음 호: 2027년 1월 5일(화) 발행<br>2026년 연간 결산호</span></div>
     </div>
     <div class="todo">
       <div class="clip">
-        <div class="clip-tag"><svg><use href="#scissor"/></svg>오려 두기</div>
-        <h3>12월, 우리가 할 일</h3>
+        <div class="clip-tag"><svg><use href="#scissor"/></svg>게시용 요약</div>
+        <h3>12월 실행 과제</h3>
         <ol>
           <li class="key"><span class="i">1</span><span class="w">김해센터 2교대 전환 지원<small>운영본부, 김해센터</small></span><span class="when">12월 8일부터</span></li>
           <li><span class="i">2</span><span class="w">냉장 출고 전 온도 기록 100% 확인<small>전 센터 출고 담당</small></span><span class="when">12월 1일부터</span></li>
@@ -1256,7 +1258,7 @@ var DATA = {
     var MAXL = 6, shown = c.list.slice(0, MAXL), more = c.list.length - shown.length;   // 일정 상세는 6행까지
     s.innerHTML = '<div class="side" style="border-bottom:0;padding-bottom:0"><h3>' + c.month + '월 일정 상세</h3></div>' + shown.map(function (r) {
       return '<div class="srow' + (r.key ? ' key' : '') + '"><span class="dt">' + dt(r) + '</span><span class="what">' + r.w + '<small>' + r.o + '</small></span></div>';
-    }).join('') + (more > 0 ? '<p class="note">외 ' + more + '건은 달력 칸에만 표시함</p>' : '') + '<div class="clip" style="margin-top:2.6cqh"><div class="clip-tag"><svg><use href="#scissor"/></svg>오려 두기</div><p>22~31일 연차는 15일까지 센터장과 협의함</p></div>';
+    }).join('') + (more > 0 ? '<p class="note">외 ' + more + '건은 달력 칸에만 표시함</p>' : '') + '<div class="clip" style="margin-top:2.6cqh"><div class="clip-tag"><svg><use href="#scissor"/></svg>게시용 요약</div><p>22~31일 연차는 15일까지 센터장과 협의함</p></div>';
   }
 
   function drawAll() { sizeSquares(); drawRev(); drawGoal(); drawGap(); drawTemp(); drawOtd(); }
@@ -1368,7 +1370,7 @@ var DATA = {
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1496,7 +1498,8 @@ var DATA = {
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1519,6 +1522,20 @@ var DATA = {
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

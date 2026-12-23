@@ -3,27 +3,20 @@
   "name": "모눈 트렌드 리포트",
   "tagline": "모눈종이 바탕에 짙은 청색 서체를 쓴 디자인입니다. 리서치, 디자인 리포트에 적합합니다.",
   "mood": [
-    "editorial",
-    "design-research",
-    "studious",
-    "modernist",
-    "tech-print",
-    "monochrome"
+    "정돈된",
+    "간결한",
+    "인쇄물 같은"
   ],
   "occasion": [
-    "design trend or research report",
-    "studio annual or seasonal bulletin",
-    "creative agency capabilities deck",
-    "art or architecture publication",
-    "academic / curatorial publication",
-    "newsletter or zine pitch"
+    "디자인 리서치 보고서",
+    "트렌드 보고서",
+    "스튜디오 연간 보고",
+    "건축·예술 발표"
   ],
   "tone": [
-    "considered",
-    "literary",
-    "studious",
-    "quietly-modern",
-    "editorial"
+    "신중한",
+    "정돈된",
+    "담백한"
   ],
   "formality": "high",
   "density": "medium",
@@ -39,8 +32,8 @@
     "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "light",
-  "best_for": "Anything that should feel like a quietly serious design / research bulletin, art publication, or curated trend report. Strong for studio annuals, agency capabilities decks, design-research publications, architecture / art / academic decks, and any deck wanting one strict accent colour and a printed-ledger calmness rather than corporate polish.",
-  "avoid_for": "Decks that need warmth, multi-colour energy, or a casual / playful voice, the strict cobalt + cream + grid palette is intentionally austere.",
+  "best_for": "디자인 리서치, 트렌드 보고서, 스튜디오 연간 보고처럼 한 가지 강조색으로 정돈한 간행물형 발표에 적합함.",
+  "avoid_for": "따뜻한 색감이나 가벼운 분위기가 필요한 발표에는 맞지 않음.",
   "slide_count": 8,
   "navigation": "vanilla JS (arrow keys, space, Home/End, touch swipe)",
   "aliases": [

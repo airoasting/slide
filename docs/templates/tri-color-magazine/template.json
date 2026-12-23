@@ -3,23 +3,20 @@
   "name": "패션 매거진",
   "tagline": "분홍, 크림, 와인색 3색 배합의 패션 매거진형 디자인입니다.",
   "mood": [
-    "editorial",
-    "warm",
-    "intentional",
-    "moody"
+    "세련된",
+    "잡지풍의",
+    "따뜻한"
   ],
   "occasion": [
-    "editorial / magazine pitch",
-    "fashion brand deck",
-    "lifestyle media",
-    "literary / cultural",
-    "art direction review"
+    "패션 브랜드 발표",
+    "라이프스타일 미디어 제안",
+    "아트디렉션 리뷰",
+    "편집 기획안"
   ],
   "tone": [
-    "literary",
-    "warm",
-    "considered",
-    "stylish"
+    "세련된",
+    "따뜻한",
+    "신중한"
   ],
   "formality": "medium-high",
   "density": "medium",
@@ -34,8 +31,8 @@
     "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "mixed",
-  "best_for": "Anything that should feel like a fashion-magazine spread: editorial pitches, fashion brand decks, lifestyle media, art direction reviews. Equally good for any deck, including tech, research, or business, that wants tri-tone discipline and serif/sans contrast instead of the usual neutrals.",
-  "avoid_for": "Decks that need to read as soft or comforting, the burgundy/pink/cream tri-tone is intentionally high-contrast and styled.",
+  "best_for": "패션, 라이프스타일 브랜드와 편집 기획안처럼 세 가지 색으로 통일감을 주는 발표에 적합함.",
+  "avoid_for": "부드럽고 편안한 인상이 필요한 자료에는 색 대비가 강함.",
   "slide_count": 8,
   "navigation": "deck-stage runtime (arrow keys, space, PgUp/PgDn, Home/End)",
   "aliases": [

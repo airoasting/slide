@@ -79,7 +79,7 @@
   .cols p + p { margin-top: 0.8cqh; }
   .drop::first-letter { float: left; font: 800 3.6cqw/0.9 var(--serif); color: var(--ink); margin: 0.35cqh 0.5cqw 0 0; }
 
-  /* 시그니처 2: 오려 두기 상자 (점선 테두리 + 가위 표시) */
+  /* 시그니처 2: 게시용 요약 상자 (점선 테두리 + 가위 표시) */
   .clip { position: relative; border: 2px dashed var(--ink); padding: 2cqh 1.4cqw 1.5cqh; background: var(--paper); }
   .clip-tag { position: absolute; top: -1.05cqw; left: 1cqw; display: flex; align-items: center; gap: 0.4cqw; padding: 0 0.6cqw; background: var(--paper); font: 700 0.98cqw/2 var(--sans); color: var(--ink); letter-spacing: 0.04em; }
   .clip-tag svg { width: 1.6cqw; height: 1.6cqw; }
@@ -105,7 +105,7 @@
   .cover-main .cols p + p { margin-top: 1cqh; }
   .cover-side { display: flex; flex-direction: column; gap: 3.4cqh; }
   .cover-side .clip { margin-top: auto; }
-  /* 1면 오늘의 숫자: 큰 숫자 + 이름표 (기사 목록은 2면 지면 안내가 맡음) */
+  /* 1면 11월 핵심 지표: 큰 숫자 + 이름표 (기사 목록은 2면 지면 안내가 맡음) */
   .today .tn { display: flex; justify-content: space-between; align-items: baseline; gap: 1cqw; padding: 2.6cqh 0 2.3cqh; border-bottom: 1px solid var(--rule-2); }
   .today .tn > span { font: 500 1.05cqw/1.35 var(--sans); color: var(--ink-2); }
   .today .tn b { font: 800 2.5cqw/1 var(--serif); font-variant-numeric: tabular-nums; color: var(--ink); letter-spacing: -0.02em; white-space: nowrap; }
@@ -166,7 +166,7 @@
   .deal-wrap { display: grid; grid-template-rows: 1fr auto; min-height: 0; }
   .tag { display: inline-block; padding: 0.2cqh 0.5cqw; border: 1px solid var(--ink-3); font: 600 0.95cqw/1.3 var(--sans); color: var(--ink-2); white-space: nowrap; }
 
-  /* ===== 06 고객 이야기 ===== */
+  /* ===== 06 고객 사례 ===== */
   .s-story .body { grid-template-columns: 3.6fr 8.4fr; }
   .story-text .cols { font-size: 1.2cqw; } /* 투사 기준 1.1cqw 이상 */
   .story-text { display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid var(--rule); padding-right: 2.4cqw; min-height: 0; }
@@ -302,7 +302,7 @@
 </script>
 </head>
 <body>
-<!-- 가위 기호 (오려 두기 상자 전용) -->
+<!-- 가위 기호 (게시용 요약 상자 전용) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="scissor" viewBox="0 0 24 24">
     <circle cx="5.5" cy="6.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
@@ -330,23 +330,23 @@
       <div class="byline">발언 <b>대표이사 한도윤</b> · 취재·정리 경영기획실 · 데이터 재무팀, 운영본부</div>
       <!-- 1면 기사는 3인칭 보도 문장(리드)으로 쓴다. 대표이사의 말은 "~라고 밝힘"으로 옮긴다 -->
       <div class="cols">
-        <p class="drop">한도윤 대표이사는 11월 매출이 412억 원으로 전년 같은 달보다 12.6% 늘었다고 밝힘.</p>
-        <p>정시 배송률은 <span data-v="otdB">97.8</span>%로 목표 97.0%를 넘었음. 다만 김해센터는 96.4%로 5개 센터 가운데 유일하게 목표에 못 미침.</p>
-        <p>신규 수주는 4건, 연 계약액 186억 원임. 신규 입사자 24명 가운데 15명은 12월 성수기 근무조에 들어감.</p>
-        <p>한 대표는 12월에 420억 원을 더하면 연간 목표 4,600억 원을 채운다며 김해센터 정시율 회복을 첫 과제로 꼽음.</p>
-        <p>이번 호는 그 근거와 12월 일정을 면별로 실음.</p>
+        <p class="drop">한도윤 대표이사는 11월 매출이 412억 원으로 전년 동월보다 12.6% 증가했다고 밝힘.</p>
+        <p>정시 배송률은 <span data-v="otdB">97.8</span>%로 목표 97.0%를 초과함. 다만 김해센터는 96.4%로 5개 센터 가운데 유일하게 목표에 미달함.</p>
+        <p>신규 수주는 4건, 연 계약액 186억 원임. 신규 입사자 24명 가운데 15명은 12월 성수기 근무조에 배치됨.</p>
+        <p>한 대표는 12월 매출 420억 원이면 연간 목표 4,600억 원을 달성한다며 김해센터 정시율 회복을 우선 과제로 제시함.</p>
+        <p>이번 호는 그 근거와 12월 일정을 면별로 수록함.</p>
       </div>
     </div>
     <div class="cover-side">
       <div class="side today">
-        <h3>오늘의 숫자</h3>
+        <h3>11월 핵심 지표</h3>
         <div class="tn"><span>11월 매출</span><b class="spot num">412<small>억 원</small></b></div>
         <div class="tn"><span>정시 배송률</span><b class="num"><span data-v="otdB">97.8</span><small>%</small></b></div>
         <div class="tn"><span>신규 수주(연 계약액)</span><b class="num">186<small>억 원</small></b></div>
         <div class="tn" style="border-bottom:0"><span>신규 입사</span><b class="num">24<small>명</small></b></div>
       </div>
       <div class="clip">
-        <div class="clip-tag"><svg><use href="#scissor"/></svg>오려 두기</div>
+        <div class="clip-tag"><svg><use href="#scissor"/></svg>게시용 요약</div>
         <p>12월 목표: 매출 <span class="spot">420억 원</span>, 정시율 97.0% 유지</p>
       </div>
     </div>
@@ -361,22 +361,22 @@
   <header class="hd">
     <div class="kicker" data-sec="이번 호"></div>
     <h2 class="hl" data-hd="title">아젠다</h2>
-    <p class="deck" data-hd="sub">이번 호 기사 일곱 꼭지와 핵심 숫자(2026년 11월 30일 집계)</p>
+    <p class="deck" data-hd="sub">이번 호 기사 7건과 핵심 숫자(2026년 11월 30일 집계)</p>
   </header>
   <div class="body" data-hd="body">
     <div class="toc">
-      <div class="toc-row top"><span class="p">01</span><span class="sec">실적</span><span class="t">11월 매출은 5개월 연속 늘었음</span><span class="v spot num">412<small>억 원</small></span></div>
+      <div class="toc-row top"><span class="p">01</span><span class="sec">실적</span><span class="t">11월 매출(5개월 연속 증가)</span><span class="v spot num">412<small>억 원</small></span></div>
       <div class="toc-row"><span class="p">02</span><span class="sec">연간 목표</span><span class="t">연간 목표까지 남은 금액</span><span class="v num"><span data-v="remain">420</span><small>억 원</small></span></div>
       <div class="toc-row"><span class="p">03</span><span class="sec">수주</span><span class="t">11월 신규 수주 4건의 연 계약액</span><span class="v num">186<small>억 원</small></span></div>
-      <div class="toc-row"><span class="p">04</span><span class="sec">고객 이야기</span><span class="t">냉장 배송 온도 이탈률(관제 도입 6주 뒤)</span><span class="v num">0.6<small>%</small></span></div>
+      <div class="toc-row"><span class="p">04</span><span class="sec">고객 사례</span><span class="t">냉장 배송 온도 이탈률(관제 도입 6주 뒤)</span><span class="v num">0.6<small>%</small></span></div>
       <div class="toc-row"><span class="p">05</span><span class="sec">현장</span><span class="t">전사 정시 배송률(목표 97.0%)</span><span class="v spot num"><span data-v="otdB">97.8</span><small>%</small></span></div>
-      <div class="toc-row"><span class="p">06</span><span class="sec">사람</span><span class="t">11월 신규 입사자</span><span class="v num">24<small>명</small></span></div>
+      <div class="toc-row"><span class="p">06</span><span class="sec">인사</span><span class="t">11월 신규 입사자</span><span class="v num">24<small>명</small></span></div>
       <div class="toc-row"><span class="p">07</span><span class="sec">다음 달</span><span class="t">12월 주요 일정</span><span class="v num"><span data-v="calN">5</span><small>건</small></span></div>
     </div>
     <div class="quote-box">
       <div class="qm">“</div>
-      <blockquote>숫자가 좋은 달일수록 약한 곳을 먼저 봄. 이번 달 그곳은 정시율 96.4%인 김해센터임.</blockquote>
-      <cite>대표이사 한도윤 · 11월 경영회의 발언</cite>
+      <blockquote>실적이 좋은 달에도 목표에 미달한 곳을 먼저 점검하겠습니다. 이번 달은 정시율 96.4%인 김해센터입니다.</blockquote>
+      <cite>대표이사 한도윤 · 11월 결산 메시지</cite>
       <div style="margin-top:4cqh">
         <div class="kv"><span>집계 기준일</span><b class="num" style="font-size:1.25cqw">2026년 11월 30일</b></div>
         <div class="kv"><span>발행</span><b style="font-size:1.25cqw">경영기획실</b></div>
@@ -393,7 +393,7 @@
   <div class="ruler"></div>
   <header class="hd">
     <div class="kicker" data-sec="실적"></div>
-    <h2 class="hl" data-hd="title">11월 매출은 7월부터 5개월 연속 늘어 412억 원이 됨</h2>
+    <h2 class="hl" data-hd="title">11월 매출은 5개월 연속 증가해 412억 원임</h2>
     <p class="deck" data-hd="sub">월별 매출(억 원, 2026년 1~11월)</p>
   </header>
   <div class="body" data-hd="body">
@@ -402,14 +402,14 @@
       <div class="chart" id="ch-rev"><svg></svg></div>
     </div>
     <div class="side">
-      <h3>숫자로 본 11월</h3>
+      <h3>11월 매출 지표</h3>
       <div class="kv"><span>전년 동월 매출</span><b class="num">366<small>억 원</small></b></div>
       <div class="kv"><span>증가액</span><b class="num">+46<small>억 원</small></b></div>
       <div class="kv"><span>증가율</span><b class="num">12.6<small>%</small></b></div>
       <div class="kv"><span>1~11월 누적</span><b class="num">4,180<small>억 원</small></b></div>
       <div class="kv"><span>1~11월 월평균</span><b class="num">380<small>억 원</small></b></div>
-      <p class="note">11월은 월평균보다 <b>32억 원</b> 많았음.</p>
-      <p class="note">매출은 부가세 제외, 월 마감 확정치 기준임. 12월 실적은 1월 5일 결산호에 실음.</p>
+      <p class="note">11월은 월평균보다 <b>32억 원</b> 많음.</p>
+      <p class="note">매출은 부가세 제외 기준이며 11월은 30일 잠정 집계치임. 12월 실적은 1월 5일 결산호에 수록함.</p>
     </div>
   </div>
   <div class="foot"><span>출처: 다솜물류 재무팀 월 마감 자료(2026년 1~11월, 가상), 부가세 제외 매출 기준</span><span class="lock">AI ROASTING</span></div>
@@ -437,12 +437,12 @@
         </div>
       </div>
       <div class="clip">
-        <div class="clip-tag"><svg><use href="#scissor"/></svg>오려 두기</div>
+        <div class="clip-tag"><svg><use href="#scissor"/></svg>게시용 요약</div>
         <p>12월 필요 매출은 전년 12월보다 <span class="spot"><span data-v="decG">10.2</span>%</span> 많음</p>
       </div>
     </div>
     <div class="goal-right">
-      <div class="fig"><span class="no"></span><span>연간 목표 대비 누적 매출은 90.9%까지 왔음</span><span class="unit">단위: 억 원</span></div>
+      <div class="fig"><span class="no"></span><span>연간 목표 대비 누적 매출은 90.9%임</span><span class="unit">단위: 억 원</span></div>
       <div class="chart" id="ch-goal"><svg></svg></div>
       <div class="fig" style="margin-top:2cqh"><span class="no"></span><span>12월 필요 증가율 <span data-v="decG">10.2</span>%는 11월 실적 증가율 <span data-v="novG">12.6</span>%보다 낮음</span><span class="unit">단위: 억 원</span></div>
       <div class="chart" id="ch-gap"><svg></svg></div>
@@ -477,33 +477,33 @@
   <div class="foot"><span>출처: 다솜물류 영업본부 수주 대장(2026년 11월 체결분, 가상)</span><span class="lock">AI ROASTING</span></div>
 </section>
 
-<!-- ========== 06 고객 이야기: 기사 단 + 꺾은선 + 인용 ========== -->
+<!-- ========== 06 고객 사례: 기사 단 + 꺾은선 + 인용 ========== -->
 <section class="slide s-story" id="s-story">
   <div class="folio"><span class="mast">다솜신문</span><span>2026년 11월호 · 대표이사 월간 브리핑</span></div>
   <div class="ruler"></div>
   <header class="hd">
-    <div class="kicker" data-sec="고객 이야기"></div>
-    <h2 class="hl" data-hd="title">냉장 배송 온도 이탈률은 관제 도입 6주 뒤 2.4%에서 0.6%로 낮아짐</h2>
+    <div class="kicker" data-sec="고객 사례"></div>
+    <h2 class="hl" data-hd="title">냉장 배송 온도 이탈률은 관제 도입 6주 만에 2.4%에서 0.6%로 하락함</h2>
     <p class="deck" data-hd="sub">주간 냉장 배송 온도 이탈률(%, 관제 도입 전후 12주)</p>
   </header>
   <div class="body" data-hd="body">
     <div class="story-text">
       <div class="cols">
-        <p class="drop">새벽배송 고객사 아침담은 냉장 식품을 하루 2,600건가량 보냄. 관측 기간 주간 배송은 1만 8천 건 안팎으로 비슷했음.</p>
-        <p>관제 도입 전 6주 동안 온도 이탈률은 2.2~2.6% 사이였음.</p>
-        <p>도입 후에는 이탈 1건마다 차량 위치와 온도가 함께 기록되어, 원인을 같은 날 확인함.</p>
-        <p>관제 장치는 냉장수송팀 차량 42대 전체에 달려 있음. 12월부터 다른 냉장 고객사 3곳에도 같은 방식을 적용함.</p>
+        <p class="drop">새벽배송 고객사 아침담은 냉장 식품을 하루 약 2,600건 배송함. 관측 기간의 주간 배송은 약 1만 8천 건으로 일정함.</p>
+        <p>관제 도입 전 6주 동안 온도 이탈률은 2.2~2.6%임.</p>
+        <p>도입 후에는 이탈 1건마다 차량 위치와 온도가 함께 기록되어 당일에 원인을 확인함.</p>
+        <p>관제 장치는 냉장수송팀 차량 42대 전체에 설치됨. 12월부터 다른 냉장 고객사 3곳에도 같은 방식을 적용함.</p>
       </div>
       <div class="clip">
-        <div class="clip-tag"><svg><use href="#scissor"/></svg>오려 두기</div>
+        <div class="clip-tag"><svg><use href="#scissor"/></svg>게시용 요약</div>
         <p>12월 1일부터 냉장 출고 전 온도 기록 확인은 전 센터 필수임</p>
       </div>
     </div>
     <div class="story-right">
-      <div class="fig"><span class="no"></span><span>주간 이탈률은 도입 후 3주 차에 1% 아래로 내려감</span><span class="unit">단위: %, 배송 건수 대비</span></div>
+      <div class="fig"><span class="no"></span><span>주간 이탈률은 도입 후 3주 차에 1% 미만으로 하락함</span><span class="unit">단위: %, 배송 건수 대비</span></div>
       <div class="chart" id="ch-temp"><svg></svg></div>
       <div class="pull">
-        <blockquote>“이탈이 생기면 그날 바로 원인을 받아 보게 됨.”</blockquote>
+        <blockquote>“이탈이 발생하면 당일에 원인을 전달받고 있습니다.”</blockquote>
         <cite>아침담 물류팀장(가상)</cite>
       </div>
     </div>
@@ -517,21 +517,21 @@
   <div class="ruler"></div>
   <header class="hd">
     <div class="kicker" data-sec="현장"></div>
-    <h2 class="hl" data-hd="title">정시 배송률은 <span data-v="otdB">97.8</span>%로 목표를 넘었으나 김해만 목표에 못 미침</h2>
+    <h2 class="hl" data-hd="title">정시 배송률은 <span data-v="otdB">97.8</span>%로 목표를 초과했으나 김해센터는 미달함</h2>
     <p class="deck" data-hd="sub">센터별 정시 배송률(%, 2026년 10월 대비 11월)</p>
   </header>
   <div class="body" data-hd="body">
     <div class="figwrap">
-      <div class="fig"><span class="no"></span><span>10월 대비 11월 정시 배송률은 5개 센터 모두 올랐음</span><span class="unit">단위: %</span></div>
+      <div class="fig"><span class="no"></span><span>10월 대비 11월 정시 배송률은 5개 센터 모두 상승함</span><span class="unit">단위: %</span></div>
       <div class="chart" id="ch-otd"><svg></svg></div>
     </div>
     <div class="side">
-      <h3>김해센터 메모</h3>
+      <h3>김해센터 현황</h3>
       <div class="kv"><span>11월 정시율</span><b class="num spot">96.4<small>%</small></b></div>
       <div class="kv"><span>목표까지</span><b class="num">0.6<small>%p</small></b></div>
       <p class="note"><b>12월 8일</b> 2교대 근무로 전환함(<span data-ref="s-cal"></span>).</p>
       <p class="note"><b>신규 입사 9명</b>을 12월 근무조에 배치함(<span data-ref="s-people"></span>).</p>
-      <p class="note">전사 값은 센터별 출고 건수로 가중한 평균임. 11월 출고는 <span data-v="shipB">57.0</span>만 건임.</p>
+      <p class="note">전사 값은 센터별 출고 건수 가중 평균임. 11월 출고는 <span data-v="shipB">57.0</span>만 건임.</p>
     </div>
   </div>
   <div class="foot"><span>출처: 다솜물류 운영본부 센터별 배송 실적 집계(2026년 10~11월, 가상), 전사 값은 센터별 출고 건수 가중 평균</span><span class="lock">AI ROASTING</span></div>
@@ -542,13 +542,13 @@
   <div class="folio"><span class="mast">다솜신문</span><span>2026년 11월호 · 대표이사 월간 브리핑</span></div>
   <div class="ruler"></div>
   <header class="hd">
-    <div class="kicker" data-sec="사람"></div>
+    <div class="kicker" data-sec="인사"></div>
     <h2 class="hl" data-hd="title">11월 신규 입사자 24명 중 15명이 물류센터에 배치됨</h2>
     <p class="deck" data-hd="sub">11월 신규 입사자의 부서별 배치(명)</p>
   </header>
   <div class="body" data-hd="body">
     <div class="figwrap">
-      <div class="fig"><span class="no"></span><span>신규 입사자 8명 중 5명꼴(<span data-v="hireShare">62.5</span>%)로 센터에 감</span><span class="unit">한 칸 = 1명</span></div>
+      <div class="fig"><span class="no"></span><span>신규 입사자 <span data-v="hireShare">62.5</span>%가 물류센터에 배치됨</span><span class="unit">한 칸 = 1명</span></div>
       <div class="units" id="units"></div>
     </div>
     <div class="side">
@@ -580,7 +580,7 @@
   <div class="foot"><span>출처: 다솜물류 운영본부 12월 운영 계획, 인사팀 연간 일정(2026년 11월 확정, 가상)</span><span class="lock">AI ROASTING</span></div>
 </section>
 
-<!-- ========== 10 마무리: 대표이사 서한 + 오려 두기 ========== -->
+<!-- ========== 10 마무리: 대표이사 서한 + 게시용 요약 ========== -->
 <section class="slide s-close" id="s-close">
   <div class="folio"><span class="mast">다솜신문</span><span>2026년 11월호 · 대표이사 월간 브리핑</span></div>
   <div class="ruler"></div>
@@ -592,16 +592,16 @@
   <div class="body" data-hd="body">
     <div class="letter">
       <div class="cols">
-        <p class="drop">한도윤 대표이사는 11월 매출 412억 원과 정시율 <span data-v="otdB">97.8</span>%를 현장과 영업이 함께 낸 결과로 평가함.</p>
-        <p>12월 과제로는 김해센터 정시율 회복과 냉장 품질 유지를 꼽음. 김해에는 신규 입사자 9명이 들어가고, 8일부터 2교대로 운영함.</p>
-        <p>전년 대비 증가율 <span data-v="novG">12.6</span>%를 12월에도 이으면 매출은 <span data-v="decAtNovG">429</span>억 원이 됨. 12월에 420억 원을 채우면 2026년 매출은 목표 4,600억 원으로 마감함. 결과는 1월 5일 결산호에 실음.</p>
+        <p class="drop">한도윤 대표이사는 11월 매출 412억 원과 정시율 <span data-v="otdB">97.8</span>%를 현장과 영업의 공동 성과로 평가함.</p>
+        <p>12월 과제로는 김해센터 정시율 회복과 냉장 품질 유지를 제시함. 김해에는 신규 입사자 9명을 배치하고, 8일부터 2교대로 운영함.</p>
+        <p>전년 대비 증가율 <span data-v="novG">12.6</span>%를 12월에도 유지하면 매출은 <span data-v="decAtNovG">429</span>억 원임. 12월 매출이 420억 원이면 연간 목표 4,600억 원을 달성함. 결과는 1월 5일 결산호에 수록함.</p>
       </div>
       <div class="sign"><span class="who"><small>대표이사</small>한도윤</span><span class="next">다음 호: 2027년 1월 5일(화) 발행<br>2026년 연간 결산호</span></div>
     </div>
     <div class="todo">
       <div class="clip">
-        <div class="clip-tag"><svg><use href="#scissor"/></svg>오려 두기</div>
-        <h3>12월, 우리가 할 일</h3>
+        <div class="clip-tag"><svg><use href="#scissor"/></svg>게시용 요약</div>
+        <h3>12월 실행 과제</h3>
         <ol>
           <li class="key"><span class="i">1</span><span class="w">김해센터 2교대 전환 지원<small>운영본부, 김해센터</small></span><span class="when">12월 8일부터</span></li>
           <li><span class="i">2</span><span class="w">냉장 출고 전 온도 기록 100% 확인<small>전 센터 출고 담당</small></span><span class="when">12월 1일부터</span></li>
@@ -932,7 +932,7 @@ var DATA = {
     var MAXL = 6, shown = c.list.slice(0, MAXL), more = c.list.length - shown.length;   // 일정 상세는 6행까지
     s.innerHTML = '<div class="side" style="border-bottom:0;padding-bottom:0"><h3>' + c.month + '월 일정 상세</h3></div>' + shown.map(function (r) {
       return '<div class="srow' + (r.key ? ' key' : '') + '"><span class="dt">' + dt(r) + '</span><span class="what">' + r.w + '<small>' + r.o + '</small></span></div>';
-    }).join('') + (more > 0 ? '<p class="note">외 ' + more + '건은 달력 칸에만 표시함</p>' : '') + '<div class="clip" style="margin-top:2.6cqh"><div class="clip-tag"><svg><use href="#scissor"/></svg>오려 두기</div><p>22~31일 연차는 15일까지 센터장과 협의함</p></div>';
+    }).join('') + (more > 0 ? '<p class="note">외 ' + more + '건은 달력 칸에만 표시함</p>' : '') + '<div class="clip" style="margin-top:2.6cqh"><div class="clip-tag"><svg><use href="#scissor"/></svg>게시용 요약</div><p>22~31일 연차는 15일까지 센터장과 협의함</p></div>';
   }
 
   function drawAll() { sizeSquares(); drawRev(); drawGoal(); drawGap(); drawTemp(); drawOtd(); }
@@ -1044,7 +1044,7 @@ var DATA = {
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1172,7 +1172,8 @@ var DATA = {
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1195,6 +1196,20 @@ var DATA = {
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

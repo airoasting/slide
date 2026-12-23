@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -238,11 +238,11 @@
 - 종결은 `~함` / `~임` 개조식이다. `~됨`, `~음`, `~큼` 같은 다른 종결, 명사구 제목, 의문문은 쓰지 않는다.
 - 공백을 빼고 36자 이하, 한 줄.
 - 좋은 예: "건당 처리 비용은 1월 420원에서 10월 168원으로 60% 하락함"
-- 나쁜 예: "비용 효율화 현황", "AI가 비용을 줄였다", "응답 3초 기준을 넘는 업무는 계약서 검토 하나임"(빈 명사로 끝맺음. "6개 업무 중 계약서 검토만 응답 3초 기준을 넘음"으로 씀)
+- 나쁜 예: "비용 효율화 현황", "AI가 비용을 줄였다", "응답 3초 기준을 넘는 업무는 계약서 검토 하나임"(빈 명사로 끝맺음. "6개 업무 중 계약서 검토만 응답 3초 기준을 초과함"으로 씀)
 
 ### 4.2 부제와 본문 (`.sub`, `.cover-sub`, `.close-sub`, `.ro-note`)
 
-- 본문 문장(`.ro-note`, `.cover-sub`, `.close-sub`)은 60자 이하, `~함` / `~임`으로 끝낸다. `~습니다`, `~입니다`, `~합니다`는 슬라이드 카피에 쓰지 않는다.
+- 본문 문장(`.ro-note`, `.cover-sub`, `.close-sub`)은 60자 이하, `~함` / `~임`으로 끝낸다. `~습니다`, `~입니다`, `~합니다`는 슬라이드 카피에 쓰지 않는다. 예외는 사람의 말이다. 편지 본문, 직접 인용, 사과, 감사와 끝인사는 말하는 사람의 높임말(`~습니다`)로 쓴다.
 - 본문 장의 부제 `.sub`는 문장이 아니라 명사형 한 줄이다. 이 장이 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적고 `~함`, `~임`, `~다` 같은 종결을 쓰지 않는다. 좋은 예: "월별 건당 처리 비용과 목표(원, 2026년 1~10월)", "업무별 응답 시간 p95, 1월과 10월 비교(초, 기준 3초)". 나쁜 예: "6월 240원으로 목표 250원을 처음 밑돈 뒤 5개월 연속 목표 이하임"(문장). 근거 숫자와 비교는 콘텐츠 영역(옆 설명 칸 `.ro-note`, 보라 배선 라벨, 차트 라벨)에 둔다.
 - 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 data-hd-nosub를 단다. 단위나 기준 시점처럼 서브타이틀에만 있던 정보는 먼저 차트나 표 제목, 축 라벨, 주석으로 옮긴다. 헤드라인 위치와 콘텐츠 시작선은 다른 장과 같게 두고 서브타이틀 자리는 비워 둔다. 새 정보(무엇을, 단위, 기준 시점)를 주는 서브타이틀은 남긴다. 샘플 덱에는 해당 장이 없다.
 - 장에 보이는 데이터가 받쳐 주지 않는 인과를 쓰지 않는다. "모델 교체로 비용이 줄었음" 대신 비용 추이만 말하거나, 원인 계열을 그 장에 함께 보인다.
@@ -381,6 +381,7 @@ PPTX 모드에서는 다음을 더 본다.
 
 - 색: `--stone` RGB(0xEF,0xEC,0xE6), `--plate` (0xE2,0xDD,0xD3), `--rule` (0xCB,0xC4,0xB8), `--hole` (0xB3,0xAB,0x9D), `--ring` (0x7F,0x77,0x6A), `--pin` (0x4C,0x46,0x3E), `--pin-2` (0x8A,0x82,0x75), `--mute` (0x5F,0x58,0x4E), `--ink-2` (0x44,0x3D,0x4C), `--ink` (0x1F,0x1A,0x2B), `--volt` (0x5A,0x2B,0xD0), `--on-volt` (0xFF,0xFF,0xFF). 새 색 금지.
 - 폰트: 모든 글자를 `Pretendard` 하나로 쓴다. latin과 ea를 모두 `Pretendard`로 지정한다. 제목 Bold, 큰 숫자 ExtraBold, 라벨 SemiBold, 본문 Regular다.
+- 크기: 1600px 화면의 1px은 0.6pt다. 장 제목 26pt, 부제 13pt, 표 본문 12.5pt, 옆 설명 10~11pt, 라벨 9pt 이상, 옆 큰 숫자 55pt, 마무리 제목 30pt, 출처 7pt.
 - 바탕은 마스터 배경으로 칠한다. 1px 선은 0.75pt, 목표선은 1.25pt 잉크 점선이다.
 - 접점은 타원 도형(가로와 세로 같은 크기)으로 그린다. 켜짐은 채우기만, 꺼짐은 바탕색 채우기와 1.6pt `--ring` 선이다. 배선은 꺾인 연결선(엘보)이 아니라 가로선과 세로선을 따로 그어 모서리를 맞춘다. 비강조 1.8pt, 결론 2.25pt다.
 - 접점이 많은 장(3장, 9장)은 기둥마다 그룹으로 묶어 옮기기 쉽게 한다.
@@ -660,7 +661,7 @@ svg.ch { position: absolute; display: block; overflow: visible; }
   <div class="top-right"><span>하람산업 AI 전략실 · 경영위원회 보고</span></div>
   <div class="cover-kick">2026 AI 전환 연간 보고</div>
   <h1 class="cover-title">AI 업무 전환 현황과<br>2027 투자안</h1>
-  <p class="cover-sub">AI 처리 업무는 1월 월 18만 건에서 10월 92만 건으로 5.1배 증가함</p>
+  <p class="cover-sub">AI 처리 업무는 1월 월 18만 건에서 10월 92만 건으로 5.1배로 증가함</p>
   <dl class="cover-meta">
     <div><dt>보고</dt><dd>하람산업 AI 전략실 (CTO 직속)</dd></div>
     <div><dt>대상</dt><dd>경영위원회</dd></div>
@@ -705,8 +706,8 @@ svg.ch { position: absolute; display: block; overflow: visible; }
   <div class="kick">사용 현황</div>
   <div class="top-right"><span>하람산업 AI 전략실 · 2026 AI 전환 보고</span></div>
   <div class="head">
-    <h2 class="h" data-hd="title">월 AI 처리 건수는 9월에 연간 목표 80만 건에 도달함</h2>
-    <p class="sub" data-hd="sub">월별 AI 처리 건수와 연간 목표, 활성 사용자 비율(만 건, %, 2026년 1~10월)</p>
+    <h2 class="h" data-hd="title">월 AI 처리 건수는 9월에 월 목표 80만 건에 도달함</h2>
+    <p class="sub" data-hd="sub">월별 AI 처리 건수와 월 목표, 활성 사용자 비율(만 건, %, 2026년 1~10월)</p>
   </div>
   <div class="bd" data-hd="body">
   <!-- 월별 접점 기둥: 기둥 n개(6~12), 켜진 접점 1개 = 1만 건, 한 줄에 4개. 기둥 간격 = 940 ÷ n
@@ -718,8 +719,8 @@ svg.ch { position: absolute; display: block; overflow: visible; }
     <div class="side-f">2,140명 / 전 직원 3,600명</div>
     <svg class="ch" data-chart="active" viewBox="0 0 360 126" style="width:calc(360*var(--u));height:calc(126*var(--u))"></svg>
     <div class="side-rule"></div>
-    <p class="side-note">활성 사용자는 <b>월 5회 이상</b> AI 도구를 쓴 직원임</p>
-    <p class="side-note">처리 건수 증가를 설명하지 않는 참고 지표임. 10월 1인당 처리 건수는 <b>430건</b>임</p>
+    <p class="side-note">활성 사용자는 <b>월 5회 이상</b> AI 도구를 사용한 직원임</p>
+    <p class="side-note">처리 건수 증가의 원인으로 해석하지 않는 참고 지표임. 10월 1인당 처리 건수는 <b>430건</b>임</p>
     <div class="side-rule"></div>
     <p class="side-note">10월 처리 건수는 목표 대비 <b>+15%</b>, 1~10월 누적은 <b>502만 건</b>임</p>
   </div>
@@ -733,7 +734,7 @@ svg.ch { position: absolute; display: block; overflow: visible; }
   <div class="kick">업무 구성</div>
   <div class="top-right"><span>하람산업 AI 전략실 · 2026 AI 전환 보고</span></div>
   <div class="head">
-    <h2 class="h" data-hd="title">10월 처리 건수의 62%가 고객 문의와 문서 검색에 몰림</h2>
+    <h2 class="h" data-hd="title">고객 문의와 문서 검색이 10월 처리 건수의 62%를 차지함</h2>
     <p class="sub" data-hd="sub">10월 업무 유형별 AI 처리 건수와 비중(만 건, %)</p>
   </div>
   <div class="bd" data-hd="body">
@@ -776,7 +777,7 @@ svg.ch { position: absolute; display: block; overflow: visible; }
   <div class="kick">응답 속도</div>
   <div class="top-right"><span>하람산업 AI 전략실 · 2026 AI 전환 보고</span></div>
   <div class="head">
-    <h2 class="h" data-hd="title">6개 업무 중 계약서 검토만 응답 3초 기준을 넘음</h2>
+    <h2 class="h" data-hd="title">6개 업무 중 계약서 검토만 응답 3초 기준을 초과함</h2>
     <p class="sub" data-hd="sub">업무별 응답 시간 p95, 1월과 10월 비교(초, 기준 3초)</p>
   </div>
   <div class="bd" data-hd="body">
@@ -789,7 +790,7 @@ svg.ch { position: absolute; display: block; overflow: visible; }
     <div class="side-f">기준 3.0초 · 초과 1.6초</div>
     <div class="side-rule"></div>
     <p class="side-note">나머지 5개 업무의 p95는 <b>1.6~2.8초</b>로 기준을 충족함</p>
-    <p class="side-note">문서 분할 처리로 2027년 3월까지 <b>3초 이내</b>로 줄임</p>
+    <p class="side-note">문서 분할 처리로 2027년 3월까지 <b>3초 이내</b>로 단축할 계획임</p>
   </div>
   </div>
   <div class="src">출처: 하람산업 AI 전략실, 업무별 응답 시간 p95 (요청 100건 중 95번째, 2026년 1월과 10월)</div>
@@ -824,16 +825,16 @@ svg.ch { position: absolute; display: block; overflow: visible; }
   <div class="kick">거버넌스</div>
   <div class="top-right"><span>하람산업 AI 전략실 · 2026 AI 전환 보고</span></div>
   <div class="head">
-    <h2 class="h" data-hd="title">거버넌스 통제 6개 영역 중 4개가 운영 단계에 들어감</h2>
+    <h2 class="h" data-hd="title">거버넌스 통제 6개 영역 중 4개가 운영 단계에 진입함</h2>
     <p class="sub" data-hd="sub">통제 영역별 정책 수립, 도구 적용, 운영 점검 단계와 전환 시점(2026년 10월)</p>
   </div>
   <div class="bd" data-hd="body">
   <div class="side" style="left:calc(80*var(--u));top:calc(12*var(--u));width:calc(330*var(--u))">
-    <div class="side-k">운영 전환 남은 영역</div>
+    <div class="side-k">운영 전환이 남은 영역</div>
     <div class="side-v">2<small>개</small></div>
     <div class="side-f">2027.03 운영 전환 예정</div>
     <div class="side-rule"></div>
-    <p class="side-note"><b>출력 검수 절차</b>는 도구를 적용하는 중임</p>
+    <p class="side-note"><b>출력 검수 절차</b>는 도구 적용 단계를 진행함</p>
     <p class="side-note"><b>외부 모델 계약 관리</b>는 정책 수립까지 완료함</p>
   </div>
   <!-- 단계 배선 행렬: 행 n개(4~7, DATA.gov). 행 간격 g = min(68, 408 ÷ n), 행 중심 y = 60 + i × g + g ÷ 2
@@ -861,7 +862,7 @@ svg.ch { position: absolute; display: block; overflow: visible; }
     <div class="side-v">62<small>억 원</small></div>
     <div class="side-f">15.5만 시간 × 시간당 4만 원</div>
     <div class="side-rule"></div>
-    <p class="side-note">15.5만 시간은 업무별 건당 절감 분 표본 측정에 2027년 예상 건수를 곱한 <b>추정치임</b></p>
+    <p class="side-note">15.5만 시간은 업무별 건당 절감 시간(표본 측정)에 2027년 예상 건수를 곱한 <b>추정치임</b></p>
     <p class="side-note">시간당 4만 원은 평균 인건비 기준임. 62억 원은 <b>현금 절감액이 아님</b></p>
     <div class="side-rule"></div>
     <p class="side-note">증액 항목 18억 원 중 인프라 증설 <b>9억 원</b>이 50%를 차지함</p>
@@ -876,7 +877,7 @@ svg.ch { position: absolute; display: block; overflow: visible; }
   <div class="kick">결론과 다음 단계</div>
   <div class="top-right"><span>하람산업 AI 전략실 · 2026 AI 전환 보고</span></div>
   <h2 class="close-title">2027년 AI 예산 38억 원 승인을 12월 8일에 요청함</h2>
-  <p class="close-sub">10월 기준 6개 지표 중 5개가 월 목표를 충족함. 응답 속도는 2027년 3월까지 맞춤</p>
+  <p class="close-sub">10월 기준 6개 지표 중 5개가 월 목표를 충족함. 응답 속도는 2027년 3월까지 충족할 계획임</p>
   <div class="evid">
     <div class="ev"><div class="k">10월 월 처리 건수</div><div class="v">92<small>만 건</small></div><div class="d">월 목표 80만 건 대비 +15%</div></div>
     <div class="ev"><div class="k">10월 건당 처리 비용</div><div class="v">168<small>원</small></div><div class="d">1월 420원 대비 -60%</div></div>
@@ -903,7 +904,7 @@ svg.ch { position: absolute; display: block; overflow: visible; }
 const DATA = {
   months: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월'],
   monthly: [18, 24, 29, 35, 43, 51, 60, 70, 80, 92],          // 월 AI 처리 건수, 만 건
-  monthlyTarget: 80,                                            // 연간 목표, 만 건
+  monthlyTarget: 80,                                            // 월 목표, 만 건
   unitCost: [420, 380, 340, 300, 265, 240, 215, 195, 180, 168],// 건당 처리 비용, 원
   costTarget: 250,
   active: { v: 59, target: 50 },                                // 활성 사용자 비율과 목표, % (정수)
@@ -1027,7 +1028,7 @@ const CHARTS = {
       if (i !== hit) S(svg, 'text', { x: mid, y: 470 - Math.ceil(k / C) * q - 9, 'text-anchor': 'middle', class: 'val halo' + (on ? ' t-volt' : '') }, v);
       S(svg, 'text', { x: mid, y: 500, 'text-anchor': 'middle', class: 'cat' }, DATA.months[i]);
     });
-    S(svg, 'text', { x: 62, y: ty - 11, class: 'goal-t halo' }, `연간 목표 ${tg}만 건`);
+    S(svg, 'text', { x: 62, y: ty - 11, class: 'goal-t halo' }, `월 목표 ${tg}만 건`);
     if (hit >= 0) {
       const hx = X(hit) + C * q / 2, wy = ty - 46;
       wire(svg, [[hx, ty - 2], [hx, wy], [hx - 46, wy]], 'wire-volt');
@@ -1404,7 +1405,7 @@ document.querySelectorAll('svg.ch[data-chart]').forEach(svg => { const f = CHART
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1532,7 +1533,8 @@ document.querySelectorAll('svg.ch[data-chart]').forEach(svg => { const f = CHART
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1555,6 +1557,20 @@ document.querySelectorAll('svg.ch[data-chart]').forEach(svg => { const f = CHART
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

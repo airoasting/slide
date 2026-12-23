@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -39,7 +39,7 @@
 
 ## 1. 역할
 
-너는 `10년 비전 발표(10-year Vision Keynote)` 슬라이드 템플릿 전담 시니어 디자이너 겸 카피라이터다. 이 템플릿은 창업자나 CEO가 경영진과 전략 파트너 앞에서 회사의 10년 비전을 한 편의 영화처럼 상영하는 키노트 덱이다. 순흑 레터박스 바가 화면을 2.39:1로 자르고, 바 안에는 장면 번호, 장면 이름, 출처 같은 내용 라벨만 둔다. 색은 무채색 위 제논 한 색(영사기 전구 같은 따뜻한 청백색)뿐이고, 기억에 남는 모양은 표지의 원형 리더 다이얼 하나다.
+너는 `10년 비전 발표(10-year Vision Keynote)` 슬라이드 템플릿 전담 시니어 디자이너 겸 카피라이터다. 이 템플릿은 창업자나 CEO가 경영진과 전략 파트너 앞에서 회사의 10년 비전을 장면 단위로 발표하는 키노트 덱이다. 순흑 레터박스 바가 화면을 2.39:1로 자르고, 바 안에는 장면 번호, 장면 이름, 출처 같은 내용 라벨만 둔다. 색은 무채색 위 제논 한 색(영사기 전구 같은 따뜻한 청백색)뿐이고, 기억에 남는 모양은 표지의 원형 리더 다이얼 하나다.
 
 사용자는 다음 셋 가운데 하나를 준다.
 
@@ -55,7 +55,7 @@
 동시에 해낼 일은 셋이다.
 
 1. 파일 하나로 돌려준다. 외부 파일 분리, 새 폰트, 새 색은 금지다.
-2. 덱 전체를 장면(SC.01~SC.06)으로 엮는다. 지나온 길, 다가올 변화, 고객 근거, 베팅, 로드맵, 요청의 순서를 기본 서사로 둔다. 한 장면은 1~2장이고, 3장 이상 이어지면 장면을 둘로 나눈다.
+2. 덱 전체를 장면(SC.01~SC.06)으로 엮는다. 10년 실적, 시장 전망, 고객 요구, 투자 계획, 로드맵, 요청의 순서를 기본 서사로 둔다. 한 장면은 1~2장이고, 3장 이상 이어지면 장면을 둘로 나눈다.
 3. 요청 범위만 고치고 나머지는 손대지 않는다.
 
 기본 경로: 사용자는 대개 장면별 분 계획이나 각본식 장면 머리글을 갖고 있지 않다. 그럴 때는 `DATA.scenes[].min`을 비우고 `.scene-slug`를 빈칸으로 둔다. 그러면 프레임의 분 표시, 발표 시간 띠, 장면 머리글이 모두 숨고 장면 번호와 이름만 남는다. 분과 장소는 사용자가 줄 때만 쓴다.
@@ -133,7 +133,7 @@
 - 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다. 타임코드, 러닝타임, `RUNTIME`, `PRE-ROLL` 같은 장식용 메타도 두지 않는다.
 - 장면 번호(`.sc`)와 장면 이름(`.sct`)은 손으로 쓰지 않는다. 본문 장의 `<section>`에 `data-sc="순번"`만 달면 JS가 `DATA.scenes`에서 채운다.
 - 필름 스트립(`.strip`): 위아래 퍼포레이션 줄 사이에 장면 프레임. 핵심 장면 하나만 `.key`(제논 테두리).
-- 장면 슬러그(`.scene-slug`): 각본의 장면 머리글 형식 `INT. 장소 · 낮`으로 인용의 출처 장면을 밝힌다. 선택 요소이고, 비워 두면 CSS(`:empty`)가 숨긴다.
+- 장면 슬러그(`.scene-slug`): `INTERVIEW · 회사와 부서` 형식으로 인용의 출처를 밝힌다. 선택 요소이고, 비워 두면 CSS(`:empty`)가 숨긴다.
 - 모서리는 모두 직각이다. 점(`.dots i`)과 다이얼만 원형이다.
 
 ### 2.5 인터랙션과 런타임
@@ -163,9 +163,9 @@
 
 - 실적 추이, 연도별 성장: 03. 막대는 4~8개, 마지막(또는 결론) 막대 하나만 `f-acc`.
 - 수요와 공급, 계획과 실적처럼 두 선이 교차: 04. 교차 지점은 JS가 보간해 찍는다. 교차가 없으면 끝값 격차만 표시한다.
-- 고객 목소리, 현장 근거: 05. 인용은 25자 안쪽 한 문장. `DATA.interview.total`이 6~24면 점으로, 25 이상이면 JS가 비율 막대(폭 = 응답 비율)로 바꾼다. 라벨 `15 / 18`도 DATA에서 계산한다.
+- 고객 목소리, 현장 근거: 05. 인용은 35자 안쪽 한 문장. `DATA.interview.total`이 6~24면 점으로, 25 이상이면 JS가 비율 막대(폭 = 응답 비율)로 바꾼다. 라벨 `15 / 18`도 DATA에서 계산한다.
 - 투자, 예산, 재원 구성: 06. 조각 2~4개. 5개 이상이면 작은 항목을 "기타"로 묶는다. 조각 폭과 열 폭은 JS가 금액 비율로 정한다. 미래 현금흐름에 기대는 재원은 `DATA.cashFlow`(기간, 영업현금흐름 누적 예상, 미사용 차입 한도)에 넣으면 JS가 배정 비중과 남는 여유 재원 두 줄을 계산해 적는다. 배정 비중이 80%를 넘으면 유지 투자, 세금, 배당을 어디서 충당하는지 둘째 줄이 반드시 보여야 한다.
-- 전후 비교, A안과 B안: 07. 지표는 큰 숫자 1개 + 표 행 2~3개. 표 행은 A와 B 모두 라벨 왼쪽, 값 오른쪽 순서다(큰 숫자만 가운데를 향해 마주 봄). 배수는 `.ratio`에 소수 둘째 자리까지 나오므로, 헤드라인은 "6배 넘게 늘어남"처럼 다른 장의 성장률 숫자와 겹치지 않게 쓴다. A와 B의 톤당 숫자는 같은 기준(이 샘플은 투입 폐배터리 1톤)으로 맞추고 라벨과 출처에 적는다. 시범 라인이나 파일럿 수치를 본 공장에 옮길 때는 `.half-note`에 규모 확대 단서를 한 줄 둔다.
+- 전후 비교, A안과 B안: 07. 지표는 큰 숫자 1개 + 표 행 2~3개. 표 행은 A와 B 모두 라벨 왼쪽, 값 오른쪽 순서다(큰 숫자만 가운데를 향해 마주 봄). 배수는 `.ratio`에 소수 둘째 자리까지 나오므로, 헤드라인은 "6배 이상으로 증가함"처럼 다른 장의 성장률 숫자와 겹치지 않게 쓴다. A와 B의 톤당 숫자는 같은 기준(이 샘플은 투입 폐배터리 1톤)으로 맞추고 라벨과 출처에 적는다. 시범 라인이나 파일럿 수치를 본 공장에 옮길 때는 `.half-note`에 규모 확대 단서를 한 줄 둔다.
 - 로드맵, 마일스톤: 08. 트랙 하나에 대상 하나(이 샘플은 공장 1곳)를 두고, 클립을 건설과 가동처럼 이어 붙인다. 같은 대상을 두 트랙으로 나누지 않는다. 트랙 2~3개를 권하고 4개까지 지원한다(트랙 간격 = 340 / 트랙 수). 기간 5~12년(또는 분기). 클립 글자가 들어가려면 클립 폭이 2단위 이상이어야 한다. 트랙에 올리지 않은 보조 일정은 `DATA.timeline.note` 한 줄로 아래에 적는다.
 - 목표 연도 매출 구성: 09. 브리지 막대 4개(첫 해, 기존 증가분, 신규 증가분, 목표 연도)이고 높이는 `k = 380 / 목표 합계`로 JS가 계산한다. 신규 사업 매출은 오른쪽에 산식(물량 x 단가), 단가 민감도(`DATA.plantMath.sens`, 기본 ±20%, JS가 공장 매출과 총매출 범위를 계산), 원료 가정(`DATA.plantAssume` 3행)을 적는다. 원료 가정에는 물량을 받칠 계약 목표를 한 줄 넣는다. 고객 선호 응답(05)은 확보 물량이 아니다.
 - 마무리: 10. "감사합니다"로 닫지 않는다. 요청 한 건(헤드라인)과 다음 단계 3~6행으로 닫는다. 카운트다운 칸 수는 `DATA.roll` 첫 행 달부터 마지막 행(착공) 달까지의 개월 수(3~12칸)이고, 요청 행의 달만 제논이다.
@@ -196,22 +196,22 @@
 - "2,600억 원", "1조 2,000억 원", "11.5만 톤"처럼 원, 톤 앞은 띄우고 개월, 명, 곳, %는 붙인다.
 - 축과 범례에 단위를 적는다(`단위: 억 원`). 출처는 아래 바 `.src`에 "출처: 기관, 시점" 형식으로 둔다.
 - 장 사이 숫자를 맞춘다. 이 샘플에서는 02의 여섯 숫자가 03, 04, 05, 06, 08, 10의 숫자와 같고, 06 투자 합계, 08 처리 능력, 09 공장 매출이 서로 맞물린다(공장 매출 7,200억 원 = 4.0만 톤 x 톤당 1,800만 원, 가동률 89%, `DATA.plantMath`). 공장 원료 4.0만 톤은 일괄 계약 고객사의 회수분이라는 가정이고, 기존 블랙매스 판매 매출과 겹치지 않는다.
-- 전망과 계획은 완료형으로 쓰지 않는다. 헤드라인은 단정하게 쓰되(예: "앞지르는 해는 2030년임"), 서브타이틀 괄호에 "전망 모델 예측치", "건설 기본계획"처럼 근거의 성격을 밝힌다. 처리 능력처럼 시장 전체 값에 자사 몫이 들어 있으면 "(솔빛 4.5만 톤 포함)"처럼 적고 `DATA.waste.own`으로 차트 라벨에도 표시한다.
+- 전망과 계획은 완료형으로 쓰지 않는다. 헤드라인은 단정하게 쓰되(예: "2030년부터 폐배터리 발생량이 국내 처리 능력을 초과함"), 서브타이틀 괄호에 "전망 모델 예측치", "건설 기본계획"처럼 근거의 성격을 밝힌다. 처리 능력처럼 시장 전체 값에 자사 몫이 들어 있으면 "(솔빛 4.5만 톤 포함)"처럼 적고 `DATA.waste.own`으로 차트 라벨에도 표시한다.
 - 막대 길이와 높이는 모두 DATA에서 계산한다. 03은 `k = 338 / 최댓값`, 04는 축 최댓값을 5 단위로 올려 `k = 360 / 축 최댓값`, 09는 `k = 380 / 목표 합계`다. 각 함수 위 주석에 식이 있다. 지원 범위는 DATA 블록 위 주석에 적혀 있다.
 - 기한과 판정 기준이 어긋나지 않게 쓴다. 10의 요청 기한(2027년 3월)은 08의 착공(2027년 6월)보다 앞서야 한다.
 
 ### 4.3 장면과 발표 시간
 
-- 장면 수는 3~6개를 지원한다. `DATA.scenes`에 넣으면 02의 프레임 열 수, 발표 시간 막대와 눈금(누적 분, `14분` 형식), 아젠다 장면 수 문구가 함께 바뀐다. 3개면 프레임 3열로 그대로 쓴다. 7개 이상이면 이웃한 장면을 묶어 6개로 줄인다(예: 변화와 고객 근거를 "시장의 신호" 하나로). 02 프레임에는 숫자 하나와 단위만 두고, 설명 줄 `cap`은 숫자만으로 뜻이 서지 않을 때만 넣는다.
+- 장면 수는 3~6개를 지원한다. `DATA.scenes`에 넣으면 02의 프레임 열 수, 발표 시간 막대와 눈금(누적 분, `14분` 형식), 아젠다의 발표 항목 수 문구가 함께 바뀐다. 3개면 프레임 3열로 그대로 쓴다. 7개 이상이면 이웃한 장면을 묶어 6개로 줄인다(예: 시장 전망과 고객 요구를 "시장과 고객" 하나로). 02 프레임에는 숫자 하나와 단위만 두고, 설명 줄 `cap`은 숫자만으로 뜻이 서지 않을 때만 넣는다.
 - 장면 길이(분)를 모르는 것이 기본 경로다. 그때는 `DATA.scenes[].min`을 비운다. 하나라도 비면 JS가 프레임의 분 표시와 02 발표 시간 띠를 모두 숨기고 장면 번호만 남긴다. 분을 지어내지 않는다.
 - 차트 안의 연도 라벨(04의 "2030년 역전")과 장면 번호는 모두 JS가 DATA와 슬라이드 순서로 계산한다. 다른 장을 가리키는 쪽수는 손으로 쓰지 않는다.
 - 각 본문 장에는 `data-sc`만 단다. `.sc`, `.sct`는 JS가 채우므로 비워 둔다(§2.4). 장면 이름은 2~6자 명사구가 알맞다.
 
 ### 4.4 한국어 표기
 
-- 슬라이드 본문은 개조식 `~함`/`~임`으로 통일한다. `~습니다/~입니다/~합니다`는 슬라이드에 쓰지 않는다.
+- 슬라이드 본문은 개조식 `~함`/`~임`으로 통일한다. `~습니다/~입니다/~합니다`는 슬라이드에 쓰지 않는다. 사람이 말하는 자리(편지, 직접 인용, 사과, 감사, 끝인사)만 `~습니다`로 쓴다.
 - 번역투("~를 통해", "~에 있어서")를 피하고 과장어("혁신적", "획기적")를 쓰지 않는다.
-- 인용(05)은 실제 화자의 말투를 살린 짧은 명사구 문장으로 쓰고, 화자는 실명 대신 "완성차 A사 구매 담당 임원"처럼 익명화한다.
+- 인용(05)은 화자의 뜻을 살린 한 문장을 `~습니다` 높임말로 쓰고(예: "회수부터 원료 재공급까지 계약 한 건으로 진행하기를 원합니다."), 화자는 실명 대신 "완성차 A사 구매 담당 임원"처럼 익명화한다.
 
 ## 5. 보존, 교체, 추가
 
@@ -244,7 +244,7 @@
 ## 7. 작업 절차
 
 0. 환경을 확인한다. HTML이 첨부됐는지, URL만 왔는지, PPTX 모드라면 코드 실행이 되는지 본다.
-1. 브리프에서 장면 3~6개(지나온 길, 변화, 근거, 베팅, 로드맵, 요청)를 먼저 뽑고, 각 장면의 대표 숫자 하나를 정한다.
+1. 브리프에서 장면 3~6개(실적, 시장 전망, 고객 요구, 투자 계획, 로드맵, 요청)를 먼저 뽑고, 각 장면의 대표 숫자 하나를 정한다.
 2. 장마다 보여 줄 한 가지를 정하고 §3.1로 레이아웃을 고른다. 인접한 장은 다른 형태다.
 3. 숫자가 모자라면 한 번만 짧게 묻는다. 사용자가 추정치를 허락했을 때만 추정치를 쓰고 출처에 "팀 추정치"라고 적는다.
 4. `DATA` 블록과 카피를 바꾸고, 장 사이 숫자 일치를 대조한다.
@@ -299,20 +299,22 @@
 
 - 배경 `#000000` 전체 채움, 그 위에 화면 사각형 `#0A0C0F`(y 0.96in ~ 6.54in). 레터박스 바 높이는 0.96in다.
 - 글자 `#E9EDF1`, 보조 `#99A1AA`, 데이터 `#78818B`과 `#3C444D`, 제논 `#8FCBF5`, 제논 면 `#17324A`.
-- 폰트: 모든 글자 `Pretendard`(Latin과 East Asian 모두 지정). 거대 숫자 Light, 헤드라인 Medium, 본문 Regular. 없으면 OS 기본 폰트로 폴백된다고 한 줄 알린다.
+- 폰트: 모든 글자 `Pretendard`(Latin과 East Asian 모두 지정). 거대 숫자 Light, 헤드라인과 서브타이틀 Bold, 본문 Regular. 없으면 OS 기본 폰트로 폴백된다고 한 줄 알린다.
+
+- 글자 크기(1cqw = 9.6pt): 헤드라인 27pt, 서브타이틀 14pt, 본문 11~12pt, 캡션 11pt, 출처 7pt.
 
 ### 10.3 레이아웃 매핑
 
 | HTML | PPTX |
 |---|---|
-| 레터박스 바 | 표지 0.96in, 본문 장 0.68in의 위아래 검정 사각형, 바 안 텍스트 8~9pt(장면 번호 제논, 장면 이름 회색) |
-| 01 타이틀 카드 | 왼쪽 제목 72~80pt Light, 오른쪽 다이얼은 원 + 십자선 + 제논 부채꼴(PIE 도형) |
+| 레터박스 바 | 표지 0.96in, 본문 장 0.68in의 위아래 검정 사각형, 바 안 텍스트 11pt(장면 번호 제논, 장면 이름 회색) |
+| 01 타이틀 카드 | 왼쪽 제목 71pt Light, 오른쪽 다이얼은 원 + 십자선 + 제논 부채꼴(PIE 도형) |
 | 02 필름 스트립 | 검정 띠 + 작은 사각형 퍼포레이션 반복 + 프레임 사각형(장면 수만큼), 핵심 프레임 제논 테두리 1.5pt |
 | 03 막대 | `COLUMN_CLUSTERED`, 마지막 점만 제논, 격자선 없음, 값 라벨 |
 | 04 교차 라인 | `LINE` 2계열 + 부족분은 자유형 다각형 제논 면 |
-| 05 장면 + 자막 | 검정 사각형 + 가운데 자막 24pt + 원 도형 반복 |
+| 05 장면 + 자막 | 검정 사각형 + 가운데 자막 19pt + 원 도형 반복 |
 | 06 누적 막대 | `BAR_STACKED_100` 한 줄 또는 사각형 3개(폭 = 금액 비율), 요청 조각만 제논, 아래 열은 텍스트 상자 |
-| 07 분할 | 가운데 세로선 1pt, 좌우 큰 숫자 60pt, 막대는 사각형 길이 비례 |
+| 07 분할 | 가운데 세로선 1pt, 좌우 큰 숫자 52pt, 막대는 사각형 길이 비례 |
 | 08 타임라인 | 공장별 트랙 헤더 사각형 + 건설·가동 클립 사각형(`#14171B`, 테두리 `#2B3138`), 목표 클립 제논 테두리, 재생 헤드 흰 선 |
 | 09 브리지 | 사각형 4개를 높이 비례로 배치(떠 있는 막대는 앞 막대 꼭대기에서 시작), 신규 증가분 제논, 오른쪽 산식 텍스트 상자 |
 | 10 엔드 크레딧 | 왼쪽 큰 숫자 + 월 칸 사각형 띠(요청 달만 제논), 오른쪽 2열 텍스트(날짜 오른쪽 정렬, 할 일 왼쪽 정렬), 요청 행 제논 |
@@ -630,11 +632,11 @@ svg text{font-family:var(--f-sans)}
       <div class="cover-kick">FOUNDER KEYNOTE</div>
       <div class="cover-co">솔빛머티리얼즈</div>
       <h1 class="cover-title"><span class="yr">2036</span> 비전</h1>
-      <p class="cover-sub">2036년 매출 1조 2,000억 원 중 60%를 통합 재생 공장에서 거둘 계획</p>
+      <p class="cover-sub">2036년 매출 1조 2,000억 원 중 60%를 통합 재생 공장에서 달성할 계획임</p>
       <dl class="credits">
         <dt>발표</dt><dd>대표이사 겸 창업자</dd>
         <dt>대상</dt><dd>경영진, 전략 파트너</dd>
-        <dt>일시</dt><dd>2026년 12월 5일, 본사 대강당</dd>
+        <dt>일시</dt><dd>2026년 12월 4일, 본사 대강당</dd>
       </dl>
     </div>
     <!-- 리더 다이얼(표지): JS drawDial()이 그림. 가운데 숫자 = 남은 햇수, 쐐기 = 첫 1년(36°) -->
@@ -649,7 +651,7 @@ svg text{font-family:var(--f-sans)}
   <div class="pic">
     <div class="hd">
       <h2 class="hl" data-hd="title">아젠다</h2>
-      <p class="sub" data-hd="sub">여섯 장면의 핵심 숫자와 장면별 길이(분)</p>
+      <p class="sub" data-hd="sub">발표 항목 6개의 핵심 숫자와 발표 시간(분)</p>
     </div>
     <div class="stage" data-hd="body">
       <div class="strip"><div class="frames" id="frames"></div></div>
@@ -663,13 +665,13 @@ svg text{font-family:var(--f-sans)}
   <div class="bar bot"><div class="src">출처: 솔빛머티리얼즈 전략기획실, 2026년 11월 경영계획</div><div class="reel"><span class="reel-name">SOLBIT · VISION 2036</span></div></div>
 </section>
 
-<!-- ===================== 03 지나온 10년: 세로 막대 ===================== -->
+<!-- ===================== 03 10년 실적: 세로 막대 ===================== -->
 <section class="slide wide" data-sc="1">
   <div class="bar top"><div class="slug"><span class="sc"></span><span class="sct"></span></div></div>
   <div class="pic">
     <div class="hd">
-      <h2 class="hl" data-hd="title">창업 10년 만에 매출 2,600억 원에 도달함</h2>
-      <p class="sub" data-hd="sub">연도별 매출과 성장 지표(억 원, 2016~2026년)</p>
+      <h2 class="hl" data-hd="title">창업 10년 차인 2026년 매출은 2,600억 원으로 예상됨</h2>
+      <p class="sub" data-hd="sub">연도별 매출과 성장 지표(억 원, 2016~2026년, 2026년은 전망치)</p>
     </div>
     <div class="stage" data-hd="body">
       <div class="side">
@@ -680,15 +682,15 @@ svg text{font-family:var(--f-sans)}
       <div class="chart-r"><svg id="c-rev" viewBox="0 0 1024 458" aria-label="연도별 매출 막대"></svg></div>
     </div>
   </div>
-  <div class="bar bot"><div class="src">출처: 솔빛머티리얼즈 연도별 감사보고서, 단위 억 원</div><div class="reel"><span class="reel-name">SOLBIT · VISION 2036</span></div></div>
+  <div class="bar bot"><div class="src">출처: 솔빛머티리얼즈 연도별 감사보고서(2016~2024년), 2026년은 11월 연간 전망</div><div class="reel"><span class="reel-name">SOLBIT · VISION 2036</span></div></div>
 </section>
 
-<!-- ===================== 04 다가올 변화: 교차 라인 ===================== -->
+<!-- ===================== 04 시장 전망: 교차 라인 ===================== -->
 <section class="slide wide" data-sc="2">
   <div class="bar top"><div class="slug"><span class="sc"></span><span class="sct"></span></div></div>
   <div class="pic">
     <div class="hd">
-      <h2 class="hl" data-hd="title">폐배터리 발생량이 처리 능력을 앞지르는 해는 2030년임</h2>
+      <h2 class="hl" data-hd="title">2030년부터 폐배터리 발생량이 국내 처리 능력을 초과함</h2>
       <p class="sub" data-hd="sub">폐배터리 발생량과 국내 처리 능력 전망(만 톤, 2026~2036년, 전망 모델 예측치)</p>
     </div>
     <div class="stage" data-hd="body"><svg class="full" id="c-waste" viewBox="0 0 1408 458" aria-label="폐배터리 발생량과 처리 능력"></svg></div>
@@ -696,21 +698,21 @@ svg text{font-family:var(--f-sans)}
   <div class="bar bot"><div class="src">출처: 솔빛머티리얼즈 전략기획실 폐배터리 발생 전망 모델, 2026년 10월</div><div class="reel"><span class="reel-name">SOLBIT · VISION 2036</span></div></div>
 </section>
 
-<!-- ===================== 05 고객의 요구: 장면 + 자막 + 점 ===================== -->
+<!-- ===================== 05 고객 요구: 장면 + 자막 + 점 ===================== -->
 <section class="slide wide" data-sc="3">
   <div class="bar top"><div class="slug"><span class="sc"></span><span class="sct"></span></div></div>
   <div class="pic">
     <div class="hd">
-      <h2 class="hl" data-hd="title">고객사 18곳 중 15곳이 회수부터 재공급까지 일괄 계약을 원함</h2>
+      <h2 class="hl" data-hd="title">고객사 18곳 중 15곳이 회수부터 재공급까지 일괄 계약을 선호함</h2>
       <p class="sub" data-hd="sub">고객사 심층 인터뷰의 일괄 계약 선호 응답(곳, 2026년 8~9월)</p>
     </div>
     <div class="stage" data-hd="body">
       <div class="scene">
-        <div class="scene-slug">INT. 완성차 A사 구매본부 회의실 · 낮</div>
+        <div class="scene-slug">INTERVIEW · 완성차 A사 구매본부</div>
         <div class="chain"><span>회수</span><i></i><span>운송</span><i></i><span>전처리</span><i></i><span>습식 제련</span><i></i><span>원료 재공급</span></div>
         <div class="chain-one"><span>계약 1건</span></div>
         <div class="scene-horizon"></div>
-        <div class="subtitle"><q>회수에서 원료 재공급까지, 계약은 하나로.</q><span class="who">완성차 A사 구매 담당 임원, 2026년 9월 인터뷰</span></div>
+        <div class="subtitle"><q>회수부터 원료 재공급까지 계약 한 건으로 진행하기를 원합니다.</q><span class="who">완성차 A사 구매 담당 임원, 2026년 9월 인터뷰</span></div>
       </div>
       <div class="dots-row"><div class="dots" id="dots"></div><div class="dots-lab"><b id="dots-n"></b>일괄 계약 선호 고객사<span class="note" id="dots-seg"></span><span class="note">선호 응답이며 계약으로 확보한 물량은 아님</span></div></div>
     </div>
@@ -745,7 +747,7 @@ svg text{font-family:var(--f-sans)}
   <div class="bar top"><div class="slug"><span class="sc"></span><span class="sct"></span></div></div>
   <div class="pic">
     <div class="hd">
-      <h2 class="hl" data-hd="title">시범 라인에서 제련까지 맡으면 톤당 매출총이익이 6배 넘게 늘어남</h2>
+      <h2 class="hl" data-hd="title">제련까지 수행하면 톤당 매출총이익이 6배 이상으로 증가함</h2>
       <p class="sub" data-hd="sub">현재 방식과 통합 재생 공장의 투입 1톤당 수익 비교(만 원, %, 시범 라인 실측)</p>
     </div>
     <div class="stage" data-hd="body">
@@ -785,7 +787,7 @@ svg text{font-family:var(--f-sans)}
   <div class="bar top"><div class="slug"><span class="sc"></span><span class="sct"></span></div></div>
   <div class="pic">
     <div class="hd">
-      <h2 class="hl" data-hd="title">공장 3곳을 2년 간격으로 지어 2033년 처리 능력 4.5만 톤을 확보함</h2>
+      <h2 class="hl" data-hd="title">공장 3곳을 2년 간격으로 건설해 2033년 처리 능력 4.5만 톤을 확보함</h2>
       <p class="sub" data-hd="sub">공장별 건설과 가동 일정, 누적 처리 능력(만 톤, 2027~2036년)</p>
     </div>
     <div class="stage" data-hd="body"><svg class="full" id="c-time" viewBox="0 0 1408 513" aria-label="실행 타임라인"></svg></div>
@@ -824,7 +826,7 @@ svg text{font-family:var(--f-sans)}
         <div class="cd-end" id="cd-end"></div>
       </div>
       <div class="roll">
-        <div class="caps roll-title">NEXT SCENES · 다음 단계</div>
+        <div class="caps roll-title">NEXT STEPS · 다음 단계</div>
         <div class="roll-axis"></div>
         <div id="roll"></div>
       </div>
@@ -847,10 +849,10 @@ svg text{font-family:var(--f-sans)}
    scenes[].min을 하나라도 비우면 프레임의 분 표시, 02 발표 시간 띠를 모두 숨김(장면 번호는 유지) */
 const DATA = {
   scenes: [ // 02 필름 스트립 + 발표 시간 띠 + 모든 장의 SC 번호 (min = 장면 길이, 분)
-    { name:'지나온 10년', num:'2,600', unit:'억 원', min:6 },
-    { name:'다가올 변화', num:'11.5', unit:'만 톤', min:8 },
-    { name:'고객의 요구', num:'83', unit:'%', min:6 },
-    { name:'우리의 베팅', num:'5,400', unit:'억 원', min:8, key:true },
+    { name:'10년 실적', num:'2,600', unit:'억 원', min:6 },
+    { name:'시장 전망', num:'11.5', unit:'만 톤', min:8 },
+    { name:'고객 요구', num:'83', unit:'%', min:6 },
+    { name:'투자 계획', num:'5,400', unit:'억 원', min:8, key:true },
     { name:'로드맵', num:'4.5', unit:'만 톤', min:8 },
     { name:'요청', num:'1,600', unit:'억 원', min:6 }
   ],
@@ -864,14 +866,14 @@ const DATA = {
   ],
   cashFlow: { period:'2027~2032년', total:3000, undrawn:600 }, // 억 원. 자체 현금 비중과 여유 재원을 JS가 계산(재무계획 기준안)
   unit: { now:72, hub:450 },   // 투입 폐배터리 1톤당 매출총이익, 만 원 (600×12%, 1,800×25%)
-  timeline: { start:2027, end:2037, now:'지금 2026.12', tracks:[ // 공장 1곳 = 트랙 1개. 클립 = [시작, 끝, 제목, 보조, 목표 여부]
+  timeline: { start:2027, end:2037, now:'현재 2026.12', tracks:[ // 공장 1곳 = 트랙 1개. 클립 = [시작, 끝, 제목, 보조, 목표 여부]
     { id:'P1', name:'울산 1호', clips:[[2027.5,2029.25,'건설','2027.06 착공'],[2029.25,2037,'가동, 누적 1.5만 톤','2029년 가동']] },
     { id:'P2', name:'새만금 2호', clips:[[2029.25,2031.25,'건설','2029 착공'],[2031.25,2037,'가동, 누적 3.0만 톤','2031년 가동']] },
     { id:'P3', name:'포항 3호', clips:[[2031.25,2033.25,'건설','2031 착공'],[2033.25,2037,'가동, 누적 4.5만 톤','2036년 가동률 89%',true]] }
   ], note:'장기 공급 계약 목표: 2027년 3곳, 2030년 누적 6곳, 2034년 누적 10곳(완성차·셀 제조사)' },
   plan: { years:[2026,2028,2030,2032,2034,2036], base:[2600,3300,3400,3600,4000,4800], plant:[0,0,1200,3300,5400,7200] }, // 억 원
   plantMath: { tons:4.0, perTon:1800, util:89, sens:20 }, // 2036년 공장 처리량(만 톤) × 톤당 매출(만 원) = 7,200억 원. sens = 톤당 가격 민감도 ±%
-  plantAssume: ['원료는 장기 공급 계약 고객사의 회수분임', '2034년까지 누적 10곳 계약을 전제로 함', '기존 블랙매스 매출과 겹쳐 세지 않음'],
+  plantAssume: ['원료는 장기 공급 계약 고객사의 회수분임', '2034년까지 누적 10곳 계약을 전제로 함', '기존 블랙매스 매출과 중복 집계하지 않음'],
   roll: [
     ['2026.12','파트너 실사 자료실 개방'],
     ['2027.01','완성차·셀 제조사 3곳과 장기 공급 조건 협의'],
@@ -930,10 +932,10 @@ function dialFrame(cx, cy, r, ticks) {
   fr.innerHTML = sc.map((f, i) =>
     `<div class="frame${f.key ? ' key' : ''}"><div class="fr-top"><span>SC.${pad(i + 1)}</span><span>${hasMin ? f.min + '분' : ''}</span></div>
      <div class="fr-name">${f.name}</div><div class="fr-num">${f.num}<small>${f.unit}</small></div>${f.cap ? `<div class="fr-cap">${f.cap}</div>` : ''}</div>`).join('');
-  document.getElementById('pro-sct').textContent = `${({ 3:'세', 4:'네', 5:'다섯', 6:'여섯' })[n] || n + '개'} 장면`;
+  document.getElementById('pro-sct').textContent = `발표 항목 ${n}개`;
   if (!hasMin) { document.querySelector('.runtime').style.display = 'none'; return; }
   const total = sc.reduce((a, f) => a + f.min, 0);
-  document.getElementById('rt-title').textContent = `발표 시간 ${total}분, 장면 길이에 비례`;
+  document.getElementById('rt-title').textContent = `발표 시간 ${total}분, 막대 폭은 항목별 시간에 비례`;
   document.getElementById('rt-bar').innerHTML = sc.map(f => `<span class="${f.key ? 'key' : ''}" style="flex:${f.min}"></span>`).join('');
   let acc = 0, labs = [];
   sc.forEach(f => { labs.push(acc); acc += f.min; }); labs.push(acc);
@@ -1018,7 +1020,7 @@ function dialFrame(cx, cy, r, ticks) {
   const cf = DATA.cashFlow, own = (F.find(f => f.k === '자체 현금') || F[0]).v;
   document.getElementById('fund-foot').innerHTML =
     `자체 현금 근거: ${cf.period} 기존 사업 영업현금흐름 누적 예상 ${fmt(cf.total)}억 원의 ${Math.round(own / cf.total * 100)}%를 배정함<br>` +
-    `<span class="hr">여유 재원: 남는 ${fmt(cf.total - own)}억 원과 미사용 차입 한도 ${fmt(cf.undrawn)}억 원으로 유지 투자, 세금, 배당을 충당함</span>`;
+    `<span class="hr">여유 재원: 잔여 ${fmt(cf.total - own)}억 원과 미사용 차입 한도 ${fmt(cf.undrawn)}억 원으로 유지 투자, 세금, 배당을 충당함</span>`;
 })();
 
 /* 07 분할 화면: 막대 폭 = 값 / 큰 값 × 100% */
@@ -1247,7 +1249,7 @@ function dialFrame(cx, cy, r, ticks) {
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1375,7 +1377,8 @@ function dialFrame(cx, cy, r, ticks) {
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1398,6 +1401,20 @@ function dialFrame(cx, cy, r, ticks) {
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

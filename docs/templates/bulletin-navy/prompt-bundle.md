@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -159,7 +159,7 @@
 
 - `.hb-title`은 한 명제다. 종결은 `~함` 또는 `~임`이다. 명사구로 끝내지 않는다.
 - 공백 제외 30자 이내, 한 줄(44.8px에서 1472px 폭). 숫자와 방향을 담는다.
-- 좋은 예: "이익률 하락 3.3%p 중 2.5%p가 원재료와 인건비 몫임", "투자 186억 원 중 49%를 전동화 라인 전환에 배정함".
+- 좋은 예: "이익률 하락 3.3%p 중 2.5%p가 원재료와 인건비 요인임", "투자 186억 원 중 49%를 전동화 라인 전환에 배정함".
 - `.hb-kicker`는 로마숫자 장 번호와 단계 이름(예: `Ⅱ. 현황 진단`)이다.
 - 모든 내용 슬라이드는 콘텐츠 영역 바로 위에 서브타이틀 `<p class="hb-sub">` 한 줄을 둔다. 서브타이틀은 명사형이다. 문장이 아니고 `~함`, `~임`, `~다` 같은 종결이 없다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다.
 - 좋은 예: "4대 과제별 2027년 이익 반영액과 효과 시작 월(억 원)", "세부 과제 8개의 책임자, 완료 시점, 성과지표, 예산(억 원)". 나쁜 예: "2027 반영액은 전동화 31억 원, 구매 28억 원, 품질 20억 원, 물류 6억 원임"(문장). 근거 숫자와 비교는 서브타이틀이 아니라 콘텐츠 영역의 개조식, 표, 차트 라벨로 옮긴다.
@@ -168,7 +168,7 @@
 ### 4.2 개조식 본문
 
 - 위계는 □(소제목, 명사구) → ○(본문) → -(세부) → ※(유의·조건) 순서다. 한 단계를 건너뛰지 않는다.
-- ○, - 줄은 명사형으로 끝내거나 `~함`/`~임`으로 끝낸다. `~습니다`, `~입니다`, `~합니다`, `~한다`는 쓰지 않는다.
+- ○, - 줄은 명사형으로 끝내거나 `~함`/`~임`으로 끝낸다. `~습니다`, `~입니다`, `~합니다`, `~한다`는 쓰지 않는다. 예외는 사람의 말이다. 편지 본문, 직접 인용, 사과, 감사와 끝인사는 `~습니다`로 쓴다.
 - 한 줄은 공백 포함 60자 이내다. 괄호 키워드 `(원재료)`, `(제품)`은 `.kw`로 네이비 처리한다.
 - 결론 수치 하나만 `.hot`으로 주홍 처리한다.
 
@@ -258,7 +258,7 @@
 
 1. 모든 헤드라인이 한 명제이고 `~함`/`~임`으로 끝나며 공백 제외 30자 이내인가.
 2. 개조식 위계(□ ○ - ※)가 지켜졌고 본문 줄이 60자 이내인가.
-3. `~습니다`, `~입니다`, `~합니다`가 슬라이드에 0개인가.
+3. `~습니다`, `~입니다`, `~합니다`가 슬라이드에 0개인가(편지, 직접 인용, 사과, 감사는 제외).
 4. em dash, en dash가 0개인가.
 5. 슬라이드 안에 쪽 번호, 진행 레일, 단계 눈금자가 없는가(쪽수는 조작 바에만 보인다). 표지와 요지의 아젠다가 항목마다 박스이고 결정 요청만 주홍 테두리인가.
 5-1. 모든 내용 슬라이드에 `.hb-sub` 서브타이틀이 있고, 표지 제목이 명사구인가.
@@ -299,7 +299,7 @@ PPTX 모드에서는 다음을 더 본다.
 - 헤더 바: 0~0.94in 네이비 사각형. 왼쪽 장 이름 9pt(로마숫자 포함)와 헤드라인 27pt Bold 흰색. 단계 눈금자나 진행 표시는 넣지 않는다.
 - 서브타이틀: 헤더 아래 1.09in 위치에 14pt Bold 본문색 텍스트 상자 한 줄(명사형). 콘텐츠는 1.76in에서 시작한다.
 - 바닥글: 7.0in 0.5pt 선, 왼쪽 문서명과 `대외비` 외곽선 칩. 쪽 번호는 넣지 않는다.
-- 아젠다: 표지 오른쪽과 요지 오른쪽에 항목마다 `#EEF2F8` 채움 사각형 하나, 그 안에 로마숫자와 장 이름. 결정 요청은 흰 채움에 주홍 1.5pt 테두리. 주석과 출처는 9pt(화면 12px에 해당).
+- 아젠다: 표지 오른쪽과 요지 오른쪽에 항목마다 `#EEF2F8` 채움 사각형 하나, 그 안에 로마숫자와 장 이름. 결정 요청은 흰 채움에 주홍 1.5pt 테두리. 본문은 □ 12pt, ○ 10pt, - 9pt, 표 12pt다. 주석과 출처는 7pt(화면 12px에 해당).
 
 ### 10.4 레이아웃 매핑
 
@@ -686,7 +686,7 @@ PPTX 모드에서는 다음을 더 본다.
     <p class="cv-eyebrow">대표이사 보고 · 2026년 12월 경영회의 안건 제3호</p>
     <h1 class="cv-title">2027 전사 추진계획<br>수익성 회복과 전동화 전환</h1>
     <div class="cv-bar"></div>
-    <p class="cv-sub">4대 과제에 186억 원을 투자해 영업이익률을 약 5.0%로 끌어올림</p>
+    <p class="cv-sub">4대 과제에 186억 원을 투자해 영업이익률을 3.1%에서 약 5.0%로 개선함</p>
   </div>
   <aside class="cv-stage">
     <h4>아젠다</h4>
@@ -715,12 +715,12 @@ PPTX 모드에서는 다음을 더 본다.
 
 <!-- 02 보고 요지 -->
 <section class="slide" data-kicker="보고 요지">
-  <header class="hb"><div class="hb-txt"><p class="hb-kicker">보고 요지</p><h2 class="hb-title" data-hd="title">2027년 영업이익률을 약 5.0%로 끌어올리는 계획임</h2></div></header>
+  <header class="hb"><div class="hb-txt"><p class="hb-kicker">보고 요지</p><h2 class="hb-title" data-hd="title">2027년 영업이익률을 약 5.0%로 개선하는 계획임</h2></div></header>
   <p class="hb-sub" data-hd="sub">2027년 목표 핵심 수치와 아젠다(억 원, %)</p>
   <div class="bd" data-hd="body">
     <div class="sum">
       <div>
-        <div class="sum-box">매출은 4년간 22% 늘었으나 영업이익률은 2026년 3.1%까지 낮아짐</div>
+        <div class="sum-box">매출은 4년간 22% 증가했으나 영업이익률은 2026년 3.1%까지 하락함</div>
         <dl class="kf">
           <div><dt>2027 영업이익률</dt><dd class="hot"><small class="approx">약</small>5.0<small>%</small></dd><p>228 ÷ 4,600 = 4.96%, 3.1% 대비 +1.9%p</p></div>
           <div><dt>2027 영업이익</dt><dd>228<small>억 원</small></dd><p>2026E 130억 원에 4대 과제 85억 원 반영</p></div>
@@ -736,7 +736,7 @@ PPTX 모드에서는 다음을 더 본다.
       <div class="map">
         <h4>아젠다<small>단계 · 내용</small></h4>
         <ol>
-          <li><span class="n">Ⅰ</span><span class="st">배경</span><span class="t">매출과 이익률의 엇갈림</span></li>
+          <li><span class="n">Ⅰ</span><span class="st">배경</span><span class="t">매출 증가와 이익률 하락</span></li>
           <li><span class="n">Ⅱ</span><span class="st">진단</span><span class="t">이익률 하락 요인 분해</span></li>
           <li><span class="n">Ⅲ</span><span class="st">목표</span><span class="t">2027년 KPI 5개</span></li>
           <li><span class="n">Ⅳ</span><span class="st">과제</span><span class="t">효과 시작 월과 2027 반영액</span></li>
@@ -814,7 +814,7 @@ PPTX 모드에서는 다음을 더 본다.
 
 <!-- 04 현황 진단: 폭포 차트 -->
 <section class="slide" data-hd-nosub>
-  <header class="hb"><div class="hb-txt"><p class="hb-kicker">Ⅱ. 현황 진단</p><h2 class="hb-title" data-hd="title">이익률 하락 3.3%p 중 2.5%p가 원재료와 인건비 몫임</h2></div></header>
+  <header class="hb"><div class="hb-txt"><p class="hb-kicker">Ⅱ. 현황 진단</p><h2 class="hb-title" data-hd="title">이익률 하락 3.3%p 중 2.5%p가 원재료와 인건비 요인임</h2></div></header>
   <div class="bd" data-hd="body">
     <div class="split">
       <div class="chart">
@@ -877,7 +877,7 @@ PPTX 모드에서는 다음을 더 본다.
 
 <!-- 05 목표와 KPI: 기준 대비 목표 막대 -->
 <section class="slide">
-  <header class="hb"><div class="hb-txt"><p class="hb-kicker">Ⅲ. 목표와 KPI</p><h2 class="hb-title" data-hd="title">KPI 5개 중 불량률은 1,800ppm에서 900ppm으로 절반을 줄임</h2></div></header>
+  <header class="hb"><div class="hb-txt"><p class="hb-kicker">Ⅲ. 목표와 KPI</p><h2 class="hb-title" data-hd="title">KPI 5개 중 불량률은 1,800ppm에서 900ppm으로 50% 감축함</h2></div></header>
   <p class="hb-sub" data-hd="sub">2027년 KPI 5개의 2026E 기준과 목표</p>
   <div class="bd" data-hd="body">
     <!-- 막대 공식: width(%) = 값 ÷ 지표별 상한 × 100. 상한은 매출 5,000, 이익률 7.0, 전동화 비중 40, 불량률 2,000, 재고일수 70.
@@ -928,7 +928,7 @@ PPTX 모드에서는 다음을 더 본다.
 
 <!-- 06 4대 핵심 과제: 체계도 -->
 <section class="slide">
-  <header class="hb"><div class="hb-txt"><p class="hb-kicker">Ⅳ. 4대 핵심 과제</p><h2 class="hb-title" data-hd="title">이익 개선 98억 원 중 85억 원이 4대 과제 몫임</h2></div></header>
+  <header class="hb"><div class="hb-txt"><p class="hb-kicker">Ⅳ. 4대 핵심 과제</p><h2 class="hb-title" data-hd="title">이익 개선 98억 원 중 85억 원이 4대 과제 효과임</h2></div></header>
   <p class="hb-sub" data-hd="sub">4대 과제별 2027년 이익 반영액과 효과 시작 월(억 원)</p>
   <div class="bd" data-hd="body">
     <div class="tree">
@@ -1026,7 +1026,7 @@ PPTX 모드에서는 다음을 더 본다.
         <div class="qrow"><span class="q">4분기</span><div><div class="bar" style="width:52%"></div></div><span class="n">32</span></div>
         <div class="half"><span>상반기 집행</span><b>110억 원 (59%)</b></div>
         <div class="gae qnote">
-          <p class="ci">설비 발주가 몰린 2분기에 62억 원으로 가장 많이 집행함</p>
+          <p class="ci">설비 발주가 집중된 2분기 집행액이 62억 원으로 가장 많음</p>
           <p class="ci">하반기 76억 원은 2분기 점검 결과로 집행 여부를 확정함</p>
         </div>
       </div>
@@ -1079,7 +1079,7 @@ PPTX 모드에서는 다음을 더 본다.
           <li><span class="no">2</span><div><h3>4대 과제 투자 186억 원 승인</h3><p>상반기 110억 원을 우선 집행하고 분기 점검 결과로 하반기 집행을 조정함</p></div></li>
           <li><span class="no">3</span><div><h3>전사 추진단(PMO) 신설</h3><p>단장은 COO, 사무국은 경영기획실이 맡고 매월 실적을 보고함</p></div></li>
         </ol>
-        <div class="concl"><div class="big"><small class="approx">약</small>5.0<small>%</small></div><div><span>결론</span>2027 영업이익률 목표(4.96%)<br>186억 원 투자, 약 1.5년에 회수함</div></div>
+        <div class="concl"><div class="big"><small class="approx">약</small>5.0<small>%</small></div><div><span>결론</span>2027 영업이익률 목표(4.96%)<br>투자 186억 원을 약 1.5년에 회수함</div></div>
       </div>
       <div>
         <div class="ctitle">추진 체계<small>보고선</small></div>
@@ -1218,7 +1218,7 @@ PPTX 모드에서는 다음을 더 본다.
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1346,7 +1346,8 @@ PPTX 모드에서는 다음을 더 본다.
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1369,6 +1370,20 @@ PPTX 모드에서는 다음을 더 본다.
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

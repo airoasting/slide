@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -272,7 +272,7 @@
 - 주술 구조 정합. 주어와 술어가 의미상으로 맞물리게 쓴다. 한 문장 안에서 주어가 바뀌면 문장을 둘로 나눈다. 주어와 술어 사이가 너무 멀면 끊는다.
   - 무생물 주어가 영어식으로 동사를 직접 받는 구조 ("이 데이터는 ~를 보여준다")는 가능한 한 사람 또는 행위 주어로 다시 쓴다 ("이 데이터를 보면 ~다").
 - 간결한 명사구·동사구 선호. "~의 ~의 ~의" 3단 이상의 소유격 연결 금지. 형용사 4개 이상 누적 금지. 같은 의미를 두 번 쓰는 중복 표현(예: "기존의 종전 방식") 금지.
-- 종결 일관성. 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 콘텐츠 장 헤드라인은 `~함` / `~임` 결론 문장이고, 서브타이틀과 라벨은 명사구로 끝낸다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
+- 종결 일관성. 본문은 `~함` / `~임` 종결로 통일한다. 직접 인용, 사과, 감사와 끝인사는 예외로 높임말 `~습니다`를 쓴다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 콘텐츠 장 헤드라인은 `~함` / `~임` 결론 문장이고, 서브타이틀과 라벨은 명사구로 끝낸다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
 
 #### 4.7.1 반복 결함 차단 규칙
 
@@ -494,7 +494,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
 15. 슬라이드 사이즈가 16:9 (`Inches(13.333) × Inches(7.5)`)인가.
 16. 모든 텍스트 run에 Latin과 East Asian typeface 둘 다 `Pretendard`로 지정됐는가.
-17. 모든 도형의 라인이 검정 + 굵기 4px (PPTX 환산 약 3pt)이고, 그림자가 검정 + 8pt 8pt 오프셋 + blur 0인가.
+17. 모든 도형의 라인이 검정 + 굵기 4px (PPTX 환산 약 3pt)이고, 그림자가 검정 + 5pt 5pt 오프셋(8px) + blur 0인가.
 18. 다크 슬라이드의 배경 fill이 `#000000`이고 본문 글자색이 `#FFFFFF`(흰색) 또는 `#FFDC8B`(크림)인가.
 
 ## 10. PPTX 출력 모드
@@ -517,9 +517,10 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
 ### 10.3 데코레이션 매핑
 
+- 글자 크기: HTML은 1600px 폭 기준이므로 1px은 0.6pt, 1cqw는 9.6pt다. 표지 58pt, 마무리 48pt, 헤드라인 35pt, 큰 숫자 38pt, 인용 31pt, 서브타이틀 14pt, 본문 9~11pt, 출처 7pt로 옮긴다.
 - 슬라이드 배경 fill = 슬라이드별 한 색(--cream / --blue / --offwhite / --green / --pink / --yellow / --black).
 - 카드: `shapes.add_shape(MSO_SHAPE.RECTANGLE, ...)`로 만들고 fill = 흰색 또는 5색, line color = `--black`, line width = `Pt(3)` (4px 환산 근사).
-- 그림자: PPTX는 `shadow`를 직접 검정 단색으로 두기 어렵다. 각 카드 뒤에 같은 크기의 검정 사각형을 8pt 오프셋으로 두는 방식으로 흉내낸다.
+- 그림자: PPTX는 `shadow`를 직접 검정 단색으로 두기 어렵다. 각 카드 뒤에 같은 크기의 검정 사각형을 5pt 오프셋(8px)으로 두는 방식으로 흉내낸다.
 - 코너 브래킷: 4개의 작은 ㄱ자 사각형 (텍스트박스 또는 line으로 흉내).
 - 도트 그리드: PPTX 패턴 fill 또는 작은 원 그리드로 흉내.
 - 회전: `shape.rotation = -8` / `+8` / `-2` / `+2` 그대로 적용.
@@ -530,16 +531,16 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
 | HTML 레이아웃 | PPTX 구현 |
 |---|---|
-| 표지 (`.slide-1`) | 크림 배경 + 흰 hero-frame (검정 4pt 보더 + 검정 그림자 사각형) + 핑크/그린 회전 데코 + 옐로 탭 + 좌상 도트 패턴 |
+| 표지 (`.slide-1`) | 크림 배경 + 흰 hero-frame (검정 3pt 보더 + 검정 그림자 사각형) + 핑크/그린 회전 데코 + 옐로 탭 + 좌상 도트 패턴 |
 | 좌우 인트로 (`.slide-2`) | 블루 배경. 좌 라벨 + 디스플레이 + 본문 + 통계 알약. 우 흰 카드 3개(보더 + 그림자) |
 | 3 카드 (`.slide-3`) | 오프화이트 배경. 상단 핑크 라벨. 흰 카드 3개. 각 카드 좌상 색 아이콘 박스(핑크/블루/그린) + 우상 옐로 데코 |
 | 차트 (`.slide-4`) | 그린 배경 + 흰 chart-frame. 차트 = `XL_CHART_TYPE.COLUMN_CLUSTERED`, 시리즈 색 핑크/블루/그린. 우측 크림 데이터 박스 3개 |
 | 인용 (`.slide-5`) | 핑크 배경 + 흰 quote-frame + 4 코너 브래킷 + 옐로 따옴표 + 우하 사선 무늬 |
 | 좌비주얼 + 우텍스트 (`.slide-6`) | 옐로 배경. 좌 검정 패널 + 핑크 비주얼 박스 + 옐로 visual-label. 우 오프화이트 본문 + 옐로 번호 리스트 + 옐로 버튼 |
-| 타임라인 (`.slide-7`) | 오프화이트 배경. 4컬럼: 블루/핑크/그린/옐로 fill, 각 카드 보더 4pt + 그림자. 셀 사이 검정 4pt 가로 막대 |
+| 타임라인 (`.slide-7`) | 오프화이트 배경. 4컬럼: 블루/핑크/그린/옐로 fill, 각 카드 보더 3pt + 그림자. 셀 사이 검정 3pt 가로 막대 |
 | 통계 4셀 (`.slide-8`) | 블루 배경. 4셀 흰 카드, 각각 `rotation = -2/+2`. 카드 안 큰 숫자 + 라벨 + 우상 색 점 |
 | 팀 6셀 (`.slide-9`) | 크림 배경. 3×2 흰 카드. 각 카드: 색 아바타(핑크/블루/그린/옐로 순환) + 이름 + 역할 + 소개 |
-| 마무리 (`.slide-10`) | 검정 배경 + 검정 close-frame + 흰 보더 4pt + 옐로 그림자 사각형 12pt 어긋남 + 좌상 도트 + 우상 핑크 별 + 옐로 CTA 버튼 |
+| 마무리 (`.slide-10`) | 검정 배경 + 검정 close-frame + 흰 보더 3pt + 옐로 그림자 사각형 7pt(12px) 어긋남 + 좌상 도트 + 우상 핑크 별 + 옐로 CTA 버튼 |
 
 ### 10.5 콘텐츠 규칙 재적용
 
@@ -1833,7 +1834,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         </div>
         <div class="intro-card">
           <h3>출시 후 8주 동행</h3>
-          <p>가이드 문서와 피그마 라이브러리를 넘긴 뒤 출시 후 8주간 지표를 함께 점검함.</p>
+          <p>가이드 문서와 피그마 라이브러리를 인계하고 출시 후 8주간 지표를 함께 점검함.</p>
         </div>
       </div>
       </div>
@@ -1852,13 +1853,13 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
           <div class="card-deco"></div>
           <div class="feature-icon icon-pink">A</div>
           <h3>브랜드 재정의</h3>
-          <p>로고와 색 체계를 바꿔 '팀 메모'라는 쓰임새가 첫눈에 보이게 함.</p>
+          <p>로고와 색 체계를 바꿔 '팀 메모'라는 쓰임새가 바로 드러나게 함.</p>
         </div>
         <div class="feature-card">
           <div class="card-deco"></div>
           <div class="feature-icon icon-blue">B</div>
           <h3>온보딩 재설계</h3>
-          <p>가입 단계를 7개에서 4개로 줄이고 첫 3분 안에 팀원 초대를 끝내게 함.</p>
+          <p>가입 단계를 7개에서 4개로 줄이고 3분 안에 팀원 초대를 유도함.</p>
         </div>
         <div class="feature-card">
           <div class="card-deco"></div>
@@ -1874,7 +1875,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     <section class="slide slide-4">
       <div class="hd">
         <div class="nb-label nb-label-blue">유사 사례</div>
-        <h2 class="hd-title" data-hd="title">유사 사례 핏로그는 리브랜딩 후 5개 분기 만에 매출이 142% 늘었음</h2>
+        <h2 class="hd-title" data-hd="title">유사 사례 핏로그는 리브랜딩 후 5개 분기 만에 매출이 142% 증가함</h2>
         <p class="hd-sub" data-hd="sub">분기별 매출 지수와 활성 사용자 지수(Q5=100), 4주 리텐션(%)</p>
       </div>
       <div class="bd" data-hd="body">
@@ -1957,7 +1958,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         <div class="corner-bracket tr"></div>
         <div class="corner-bracket bl"></div>
         <div class="corner-bracket br"></div>
-        <p class="quote-text">이탈 고객 30명 중 21명이 "가입하고 나서 무엇부터 해야 할지 몰랐다"고 답함.</p>
+        <p class="quote-text">이탈 고객 30명 중 21명이 "가입하고 나서 무엇부터 해야 할지 몰랐다"고 답변함.</p>
         <p class="quote-author">모아노트 이탈 고객 인터뷰(2026년 11월, 30명)</p>
       </div>
       <div class="deco-stripes"></div>
@@ -2085,7 +2086,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
           <div class="step-connector"></div>
           <div class="step-num">02</div>
           <div class="step-title">시안 확정</div>
-          <div class="step-desc">2월 6일 경영진 보고에서 시안 1개를 확정함.</div>
+          <div class="step-desc">2월 5일 경영진 보고에서 시안 1개를 확정함.</div>
         </div>
         <div class="timeline-step">
           <div class="step-connector"></div>
@@ -2096,7 +2097,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         <div class="timeline-step">
           <div class="step-num">04</div>
           <div class="step-title">중간 점검</div>
-          <div class="step-desc">7월 첫 주 이탈률이 33% 아래인지 확인함.</div>
+          <div class="step-desc">7월에 첫 주 이탈률이 33% 미만인지 확인함.</div>
         </div>
       </div>
       </div>
@@ -2258,7 +2259,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       <div class="deco-dots-bottom"></div>
       <div class="close-frame">
         <div class="deco-star"></div>
-        <h2 class="close-title">착수 결정은<br>12월 20일까지</h2>
+        <h2 class="close-title">착수 결정은<br>12월 18일까지</h2>
         <p class="close-subtitle">승인하면 1월 6일에 착수해 4월 1일에 출시함. 문의: 박민준 전략가</p>
         <a class="close-btn" href="#">착수 승인 요청</a>
       </div>
@@ -2402,7 +2403,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -2530,7 +2531,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -2553,6 +2555,20 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

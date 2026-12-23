@@ -480,7 +480,7 @@
   <div class="main">
     <div class="kicker"><b>01</b><span>RISK APPETITE</span><span class="ko">리스크 한도 소진율</span><span class="tag l4"><span class="pip"><i></i><i></i><i></i></span>초과</span></div>
     <header class="hd">
-      <h2 class="hl" data-hd="title">공급망 소진율은 전분기 98%에서 11%p 올라 109%임</h2>
+      <h2 class="hl" data-hd="title">공급망 소진율은 전분기 98%에서 11%p 상승해 109%임</h2>
       <div class="hl-rule"></div>
       <p class="sub" data-hd="sub">리스크 유형 6개의 한도 대비 소진율(%, 억 원, 9월 말 대비)</p>
     </header>
@@ -504,7 +504,7 @@
         </div>
         <div class="note">
           <span class="lab">JUDGEMENT</span>
-          <h4>초과 1건, 경보 구간 2건이 모두 제조 원가와 공장 가동에 몰려 있음</h4>
+          <h4>초과 1건, 경보 구간 2건이 모두 제조 원가와 공장 가동에 집중됨</h4>
           <p>공급망 초과는 니켈 전구체 단일 공급사의 납기 지연 때문임. 원자재와 운영·안전은 한도까지 여유가 18억 원, 22억 원에 그침.</p>
           <div class="kv"><span>전사 합계</span><b>1,020 / 1,200억</b></div>
           <div class="kv"><span>전사 소진율 (전분기)</span><b>85% (81%)</b></div>
@@ -759,7 +759,7 @@
   <div class="main">
     <div class="kicker"><b>04</b><span>REMEDIATION</span><span class="ko">개선 과제와 일정</span><span class="tag l2"><span class="pip"><i></i><i></i><i></i></span>주의</span></div>
     <header class="hd">
-      <h2 class="hl" data-hd="title">미흡 통제 7개는 2027년 6월까지 모두 보완을 마칠 계획임</h2>
+      <h2 class="hl" data-hd="title">미흡 통제 7개는 2027년 6월까지 모두 보완을 완료할 계획임</h2>
       <div class="hl-rule"></div>
       <p class="sub" data-hd="sub">개선 과제 5개의 일정, 주관, 예산(억 원, 2026년 12월~2027년 6월)</p>
     </header>
@@ -816,7 +816,7 @@
         </div>
         <div class="dec-row">
           <div class="no">의안<b>02</b></div>
-          <div><h4>니켈 헤지 비율 하한을 40%에서 60%로 상향</h4><p>현재 32%를 2027년 3월 40%, 6월 60%로 단계적으로 올림</p></div>
+          <div><h4>니켈 헤지 비율 하한을 40%에서 60%로 상향</h4><p>현재 32%를 2027년 3월 40%, 6월 60%로 단계적으로 상향함</p></div>
           <div class="eff"><b>94%에서 81%로</b>60% 도달 시 원자재 소진율</div>
           <div class="vote"><span><i></i>승인</span><span><i></i>보류</span></div>
         </div>
@@ -842,7 +842,7 @@
   <div class="main">
     <div class="kicker"><b>05</b><span>CONCLUSION</span><span class="ko">결론과 다음 단계</span><span class="tag l4"><span class="pip"><i></i><i></i><i></i></span>공급망 109%</span></div>
     <header class="hd">
-      <h2 class="hl" data-hd="title">다음 위원회까지 공급망 소진율을 90% 아래로 낮추는 것을 목표로 함</h2>
+      <h2 class="hl" data-hd="title">다음 위원회까지 공급망 소진율을 90% 미만으로 낮추는 것을 목표로 함</h2>
       <div class="hl-rule"></div>
       <p class="sub" data-hd="sub">공급망 소진율의 현재와 2027년 3월 목표, 감축 경로와 일정(억 원, %)</p>
     </header>
@@ -857,7 +857,7 @@
         <div class="bridge"><span>공급망 위험자본</span><b>163억</b><span>− 2차 공급사 계약 21억</span><span>− 안전재고 확충 10억</span><span>=</span><b>132억 (한도 150억의 88%)</b></div>
         <div class="steps">
           <div><span class="d">12.10</span><h5>의결 결과 전사 공지</h5>승인 예산을 5개 과제 주관 본부에 배정함.</div>
-          <div><span class="d">12.31</span><h5>2차 니켈 공급사 계약</h5>위험자본 21억 원을 줄임. 재고 6주분은 3월에 확보함.</div>
+          <div><span class="d">12.31</span><h5>2차 니켈 공급사 계약</h5>위험자본 21억 원을 감축함. 재고 6주분은 3월에 확보함.</div>
           <div><span class="d">2027.03.18</span><h5>1분기 위원회 재점검</h5>공급망 소진율과 미흡 통제 해소 실적을 보고함.</div>
         </div>
       </div>
@@ -977,7 +977,7 @@
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1105,7 +1105,8 @@
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1128,6 +1129,20 @@
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

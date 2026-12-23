@@ -3,24 +3,20 @@
   "name": "데모데이 피치",
   "tagline": "두꺼운 윤곽선과 그림자에 분홍, 녹색, 잉크색을 써서 역동적인 인상을 주는 디자인입니다.",
   "mood": [
-    "raw",
-    "punchy",
-    "energetic",
-    "confident"
+    "직설적인",
+    "그래픽적인",
+    "활기찬"
   ],
   "occasion": [
-    "startup pitch",
-    "accelerator demo day",
-    "founder pitch",
-    "indie product launch",
-    "brand deck",
-    "creator portfolio"
+    "스타트업 피치",
+    "액셀러레이터 데모데이",
+    "제품 출시",
+    "브랜드 소개서"
   ],
   "tone": [
-    "direct",
-    "modern",
-    "no-nonsense",
-    "graphic"
+    "직설적인",
+    "현대적인",
+    "간결한"
   ],
   "formality": "medium-low",
   "density": "high",
@@ -37,8 +33,8 @@
     "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "light",
-  "best_for": "Anything that should feel direct and graphic-confident: founder pitches, accelerator demos, brand decks, indie launches, creator portfolios. Strong for stat slides, comparison tables, and process flows. Equally good for tech, research, or finance when the speaker wants the deck to feel scrappy-confident rather than buttoned-up.",
-  "avoid_for": "Contexts that need to feel soft, warm, or intentionally quiet, the brutalist borders and offset shadows commit to a graphic voice.",
+  "best_for": "스타트업 피치와 데모데이처럼 숫자, 비교표, 절차를 직설적으로 보여주는 발표에 적합함.",
+  "avoid_for": "부드럽고 조용한 분위기가 필요한 자료에는 굵은 테두리와 그림자의 인상이 강함.",
   "slide_count": 10,
   "navigation": "inline keyboard handler",
   "aliases": [

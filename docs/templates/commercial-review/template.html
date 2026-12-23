@@ -337,7 +337,7 @@
   <div class="tape"></div>
   <div class="hd">
     <p class="chn" hidden>수주 리듬</p>
-    <h2 class="hl" data-hd="title">분기 수주의 <span data-k="lastPct"></span>%가 마지막 <span data-k="lastN"></span>주에 몰림</h2>
+    <h2 class="hl" data-hd="title">분기 수주의 <span data-k="lastPct"></span>%가 마지막 <span data-k="lastN"></span>주에 집중됨</h2>
     <p class="sub" data-hd="sub">주별 누적 수주와 목표 진도선(억 원, <span data-k="periodRange"></span>, <span data-k="weekN"></span>주)</p>
   </div>
   <div class="bd" data-hd="body">
@@ -507,7 +507,7 @@
     <p class="nextline"><b>다음 리뷰</b><span><span class="mono" data-k="nextDate"></span> <span data-k="qNext"></span> 커머셜 리뷰에서 결정 요청 <span data-k="askDec"></span>건의 이행 결과와 <span data-k="qNext"></span> 실적을 보고함</span></p>
     </div>
   </div>
-  <footer class="ft"><p class="src"><b>주:</b>커밋 단계 = <span data-k="commitNames"></span> <span data-k="commitN"></span>건 전부를 체결로 본 값(담당자 커밋 아님). 가중 전망 = 누계 + 단계 금액 × 분기 초 <span data-k="qNext"></span> 내 체결률(<span data-k="wRates"></span>), <span data-k="exName"></span> 제외(가중 시 <span data-k="exW"></span>억 원). <span class="nw"><b>출처:</b>영업기획팀 <span data-k="qNext"></span> 전망(<span data-k="snapDate"></span> 기준)</span></p><p class="lk">AI ROASTING</p></footer>
+  <footer class="ft"><p class="src"><b>주:</b>커밋 단계 = <span data-k="commitNames"></span> <span data-k="commitN"></span>건 전부 체결을 가정한 값(담당자 커밋 아님). 가중 전망 = 누계 + 단계 금액 × 분기 초 <span data-k="qNext"></span> 내 체결률(<span data-k="wRates"></span>), <span data-k="exName"></span> 제외(가중 시 <span data-k="exW"></span>억 원). <span class="nw"><b>출처:</b>영업기획팀 <span data-k="qNext"></span> 전망(<span data-k="snapDate"></span> 기준)</span></p><p class="lk">AI ROASTING</p></footer>
 </section>
 
 </div>
@@ -590,7 +590,7 @@
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -718,7 +718,8 @@
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -741,6 +742,20 @@
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });
@@ -859,9 +874,9 @@ const DATA = {
   targetDoc: '2026-09',                 // 세그먼트 목표 배분표 확정 월
   segDef: '고객 연 매출 기준(대기업 5,000억 원 이상, 중견 500억~5,000억 원, 중소 500억 원 미만)',
   // 주말이 아닌 공휴일. 결정 기한, 배치일, 체결 예상일이 주말이나 이 날짜에 떨어지면 콘솔 경고
-  // 2027년 1분기: 신정 1월 1일, 설 연휴 2월 5일(금)~7일(일), 일요일과 겹친 설 연휴의 대체공휴일 2월 8일(월), 삼일절 3월 1일.
-  // 가정: 2027년 설날은 2월 6일(토)이고, 토요일과 겹친 설 연휴는 대체공휴일을 두지 않는다. 주말은 따로 검사하므로 평일만 적는다
-  holidays: ['2027-01-01', '2027-02-05', '2027-02-08', '2027-03-01'],
+  // 2027년 1분기: 신정 1월 1일, 설 연휴 2월 6일(토)~8일(월), 일요일과 겹친 설날의 대체공휴일 2월 9일(화), 삼일절 3월 1일.
+  // 2027년 설날은 2월 7일(일)이고, 토요일과 겹친 설 연휴는 대체공휴일을 두지 않는다. 주말은 따로 검사하므로 평일만 적는다
+  holidays: ['2027-01-01', '2027-02-08', '2027-02-09', '2027-03-01'],
   target: 140.0,               // 이번 분기 수주 목표(억 원)
   // 주별 수주(억 원). 합계가 분기 수주다
   weeks: [4.1, 5.3, 6.0, 7.2, 5.8, 6.4, 7.5, 6.9, 8.2, 9.0, 18.6, 20.4, 23.2],
@@ -933,12 +948,12 @@ const DATA = {
   // tm = 체결 시점을 검사할 DATA 키(a2, a3). 그 키의 enter(대상 거래가 stage 단계에 들어가는 날) + 남은 단계 소요일(cycle.cur)이 nextQ.cutoff를 넘으면 콘솔 경고
   asks: [
     { t: '승인', h: '{smbCust} 갱신 전담 3명 배치', d: '해지 금액의 {smbPct}%가 {smbCust}에서 발생함. {a1DeployW}부터 사내 전환 인력을 배치해 갱신 90일 전부터 접촉함',
-      big: '+{a1Eff}억 원', tag: '분기당 ARR, {a1From}부터', bl: '분기당 {smbName} 해지가 {a1Cut}% 준다고 가정함. {qNext} 수주 전망에는 넣지 않음', cost: '{a1Cost}억 원(분기당 대체 인력 인건비)', effArr: 'a1EffV', ref: ['s-arr'], due: '{a1Due}' },
+      big: '+{a1Eff}억 원', tag: '분기당 ARR, {a1From}부터', bl: '분기당 {smbName} 해지가 {a1Cut}% 감소한다고 가정함. {qNext} 수주 전망에는 넣지 않음', cost: '{a1Cost}억 원(분기당 대체 인력 인건비)', effArr: 'a1EffV', ref: ['s-arr'], due: '{a1Due}' },
     { t: '승인', h: '{keyCh} 수수료 {qNext} 한정 2%p 인상', d: '수수료율을 {partFee}%에서 {partFeeNew}%로 올림. 업사이드에 넣지 않은 {keyCh} 거래 {a2Amt}억 원 중 {a2Conv}%가 {a2EnterW}까지 {a2Stage}에 들어가면 {a2CloseW} 체결을 예상함',
-      big: '+{a2Eff}억 원', tag: '{qNext} 커밋 단계 추가', bl: '최대 전망도 같이 늘어남. 가중 기준 +{a2EffW}억 원({a2PPair} 체결률 차이)', cost: '{a2Cost}억 원({qNow} 실적 기준 추정)', effBk: 'a2EffV', tm: 'a2', ref: ['s-pipe', 's-chan'], due: '{a2Due}' },
+      big: '+{a2Eff}억 원', tag: '{qNext} 커밋 단계 추가', bl: '최대 전망도 함께 증가함. 가중 기준 +{a2EffW}억 원({a2PPair} 체결률 차이)', cost: '{a2Cost}억 원({qNow} 실적 기준 추정)', effBk: 'a2EffV', tm: 'a2', ref: ['s-pipe', 's-chan'], due: '{a2Due}' },
     { t: '참석', h: '업사이드 상위 3건 경영진 미팅', d: '상위 3건 고객사 미팅에 CEO 동행을 요청함. {a3EnterW}까지 {a3Stage}에 들어가면 {a3CloseW} 체결을 예상함(마감 {a3Slack}일 전)',
       big: '+{a3Eff}억 원', tag: '{qNext} 커밋 단계로 재분류', bl: '업사이드에서 옮겨 최대 전망은 그대로임. 가중 기준 +{a3EffW}억 원({a3Conv}% {a3Stage} 진입 가정)', cost: '없음(CEO 일정 3회)', effBk: 'a3EffV', inUp: true, tm: 'a3', ref: ['s-pipe', 's-deal'], due: '{a3Enter}' },
-    { t: '공유', h: '{a4RecheckW}에 {a4Topic} 여부 재판단', d: '영업 주기가 {cycCur}일이라 체결 마감까지 남은 {daysLeft}일 안에 새 기회가 체결까지 가기 어려움. 새로 만드는 기회는 {qAfter} 파이프라인 목표로 넘김',
+    { t: '공유', h: '{a4RecheckW}에 {a4Topic} 여부 재판단', d: '영업 주기가 {cycCur}일이라 체결 마감까지 남은 {daysLeft}일 안에 새 기회는 기한 안에 체결하기 어려움. 신규 기회는 {qAfter} 파이프라인 목표로 이월함',
       pre: '{gapPre}', big: '{bestRemainGap}억 원', bl: '{a4Bl}', ref: ['s-pipe', 's-cycle'], due: '-' }
   ],
   // A1: 분기당 비용(억 원), 중소 해지 감소 가정(%), 효과가 나는 분기(이번 분기 뒤 lag번째 분기), 배치일, 결정 기한. 기대 효과 = 이번 분기 중소 해지 × cut(분기당 ARR)
@@ -1259,9 +1274,9 @@ K.a4Bl = bkA.length ? `최대 전망 기준 격차임. ${K.bkIdsWa} 반영 시 �
 const decN = decs.length, bkN = bkA.length || decN, bestIdsJ = joinWa(bestA.map(askNo)), eqT = v => Math.abs(v - q.target) < 0.05;
 // 문형은 "{요청}을 반영한 최대 전망도(이) {분기} 목표보다 N억 원 부족함(많음)"으로 방향마다 같게 둔다. 건수는 수주 효과가 있는 요청 수(bkDecN)다
 K.fcHlC = eqT(best)
-  ? [`최대 전망이 ${K.qNext} 목표와 같아, 달성을 굳힐 결정 요청 ${bkN}건을 상정함`, `최대 전망이 ${K.qNext} 목표와 같아, 달성을 굳힐 요청 ${bkN}건을 상정함`]
+  ? [`최대 전망이 ${K.qNext} 목표와 같아, 달성을 확정할 결정 요청 ${bkN}건을 상정함`, `최대 전망이 ${K.qNext} 목표와 같아, 달성을 확정할 요청 ${bkN}건을 상정함`]
   : best > q.target
-  ? [`최대 전망이 ${K.qNext} 목표보다 ${K.bestGap}억 원 많아, 달성을 굳힐 결정 요청 ${bkN}건을 상정함`, `최대 전망이 ${K.qNext} 목표보다 ${K.bestGap}억 원 많아, 달성을 굳힐 요청 ${bkN}건을 상정함`, `최대 전망이 ${K.qNext} 목표보다 많아, 달성을 굳힐 요청 ${bkN}건을 상정함`]
+  ? [`최대 전망이 ${K.qNext} 목표보다 ${K.bestGap}억 원 많아, 달성을 확정할 결정 요청 ${bkN}건을 상정함`, `최대 전망이 ${K.qNext} 목표보다 ${K.bestGap}억 원 많아, 달성을 확정할 요청 ${bkN}건을 상정함`, `최대 전망이 ${K.qNext} 목표보다 많아, 달성을 확정할 요청 ${bkN}건을 상정함`]
   : !bestA.length
   ? [`결정 요청을 반영해도 최대 전망이 ${K.qNext} 목표보다 ${K.bestGap}억 원 부족함`, `최대 전망이 ${K.qNext} 목표보다 ${K.bestGap}억 원 부족함`]
   : eqT(bestAfter)
@@ -1275,7 +1290,7 @@ const topSegCnt = {}; dl.slice(0, D.top).forEach(d => { topSegCnt[d.seg] = (topS
 const [topSeg, topSegN] = Object.entries(topSegCnt).sort((a, b) => b[1] - a[1])[0];
 const dealAsks = D.asks.filter(a => [].concat(a.ref).includes('s-deal')).map(askNo).join(', ');
 // 숫자 뒤 조사는 읽는 소리로 고른다(eul: "54.3%(15.2억 원)를"). 관리하는 대상(이 3건)을 밝혀 인과를 분명히 쓴다
-K.topImpl = `상위 ${D.top}건 중 ${topSegN}건이 ${topSeg} 거래임. 최대 거래 한 건이 분기 수주의 ${f(dl[0].v / bk * 100)}%를 차지해 실적을 좌우함.` + (dealAsks ? ` ${K.qNext} 업사이드도 상위 3건이 ${eul(`${K.upTop3Pct}%(${K.upTop3}억 원)`)} 차지하므로 이 3건을 ${dealAsks} 경영진 미팅으로 관리함` : '');
+K.topImpl = `상위 ${D.top}건 중 ${topSegN}건이 ${topSeg} 거래임. 최대 거래 한 건이 분기 수주의 ${f(dl[0].v / bk * 100)}%를 차지해 실적 변동 위험이 큼.` + (dealAsks ? ` ${K.qNext} 업사이드도 상위 3건이 ${eul(`${K.upTop3Pct}%(${K.upTop3}억 원)`)} 차지하므로 이 3건을 ${dealAsks} 경영진 미팅으로 관리함` : '');
 // 05장 주: 업사이드가 있는 단계의 구성(업사이드, 그 상위 3건, 업사이드 밖 A2 대상 거래)
 K.upNote = upStage ? `${q.upside.from} 단계 ${f(upStage.amt)}에는 업사이드 ${q.upside.c}건 ${f(q.upside.amt)}(상위 3건 ${K.upTop3})` + (D.a2 ? `${hasJong(K.upTop3) ? '과' : '와'} 업사이드 밖 ${K.keyCh} 거래 ${K.upPartner}${hasJong(K.upPartner) ? '이' : '가'} 있음.` : `${hasJong(K.upTop3) ? '이' : '가'} 있음.`) : '';
 // 입력 검산: A2 대상(업사이드 밖 제안 단계 거래)과 업사이드의 합은 제안 단계 금액 이내여야 한다
@@ -1509,11 +1524,11 @@ function placeLabels(items, maxW, rows, pad = 12, off = 8, obst = []) {
   // 대사 표
   let h = `<div class="ctitle"><span>세그먼트 차이의 합계</span><span class="u">실적 − 목표</span></div>`;
   segs.forEach(g => { h += `<div class="row"><span>${g.n}</span><span>${sg(g.a - g.t)}</span></div>`; });
-  // 방향을 데이터로 고른다: 미달 분기는 순 미달과 "일부를 상쇄함", 초과 분기는 순 초과와 "모두 메움"
+  // 방향을 데이터로 고른다: 미달 분기는 순 미달과 "일부를 상쇄함", 초과 분기는 순 초과와 "모두 상쇄함"
   // 모든 세그먼트가 목표에 못 미치면 미달 합계와 분기 순 미달이 같은 값이므로 합계 행을 빼고 순 미달 행에 이중선을 긋는다
   const allUnder = under.length === segs.length;
   if (under.length && !allUnder) h += `<div class="row sub"><span>${K.underNames} 합계</span><span class="dbl">${MINUS}${K.underSum}</span></div>`;
-  if (under.length && over.length) h += `<p class="note">${over.map(s => s.n).join(', ')} 초과 +${K.overSum}억 원이 ${bk < D.target ? '부족분 일부를 상쇄함' : '부족분을 모두 메움'}</p>`;
+  if (under.length && over.length) h += `<p class="note">${over.map(s => s.n).join(', ')} 초과 +${K.overSum}억 원이 ${bk < D.target ? '부족분 일부를 상쇄함' : '부족분을 모두 상쇄함'}</p>`;
   // 순차이가 0.05억 원 미만이면 "분기 순 초과 0.0" 대신 "목표와 같음"
   const netEq = Math.abs(bk - D.target) < 0.05;
   h += `<div class="row tot"><span>분기 순 ${netEq ? '차이' : bk < D.target ? '미달' : '초과'}</span><span${under.length && !allUnder ? '' : ' class="dbl"'}>${netEq ? '목표와 같음' : K.bkGap}</span></div>`;

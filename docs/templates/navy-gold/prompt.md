@@ -121,10 +121,10 @@
 | 7 | 월별 사건 축 | `.slide--timeline` | 남색 | 12개월 축 `.tl2-axis`의 번호 표지 + 사건 카드 5개 `.tl2-cards`(효과 줄 `.eff`, 카드 아래 큰 금액 `.amt`, 금액은 모두 이익 영향으로 통일하고 금액 아래 라벨의 기간 `2027년`, `첫 분기`, `올해`, `연간`, `2029년`을 굵게 써서 서로 다른 기간임을 드러냄). KPI 띠를 두지 않고 카드가 영역 아래까지 찬다. 결과 집계는 사건이 아니므로 카드로 넣지 않는다 |
 | 8 | 인용 | `.slide--quote` | 남색 | 금색 왼쪽 괘선의 진단 결론 문장 + 근거 수치 4개 `.evid` + 꼬리말 `.chap-foot`(근거 수치의 출처, 문서 번호). 인용 출처는 문서명으로 적고 발표 부서 자기 인용은 피한다 |
 | 9 | 장 구분 | `.slide--chapter` | 남색 | 3번과 같음. 목차의 `.on`만 옮긴다 |
-| 10 | 세로 막대와 목표 구성 | `.slide--chart` | 남색 | 실적 막대 + 전망 막대 + 목표 누적 막대(기존 품목, 금색 CW-305, 점선 제형 추가 3건), 막대 사이 전년 대비 성장률, 곁 패널(필요 성장률, 신규 몫, 신제품 검증) |
+| 10 | 세로 막대와 목표 구성 | `.slide--chart` | 남색 | 실적 막대 + 전망 막대 + 목표 누적 막대(기존 품목, 금색 CW-305, 점선 제형 추가 3건), 막대 사이 전년 대비 성장률, 곁 패널(필요 성장률, 신규 품목 필요 매출, 신제품 검증) |
 | 11 | 버블 매트릭스 | `.slide--matrix` | 밝음 | 성장률과 이익률 두 축, 원 크기는 매출, 기준선 2개와 제네릭 정리 기준선, 오른쪽 방향별 설명(예외는 각주) |
 | 12 | 덤벨 비교 | `.slide--compare` `.db` | 남색 | 비중 지표 5개의 현재와 목표를 공통 눈금(0~80%, 눈금 `.db-axis` `.db-tick`) 위 점 두 개와 선으로 잇고 변화폭을 적음. 품목 수 행 `.db-row.cnt`는 점선 아래 별도 눈금 |
-| 13 | 관문 도식 | `.slide--diagram` `.gates` | 밝음 | 갈매기 모양 관문 4개(기준, 결정, 기간, 현재 품목, 탈락 시, 칸 높이를 관문끼리 맞춤) + 예산 집행 막대 `.budget`. 헤드라인은 관문마다 나눠 집행하는 구조를 말하고 강조 `<em>`은 `관문`에 둔다 |
+| 13 | 관문 도식 | `.slide--diagram` `.gates` | 밝음 | 갈매기 모양 관문 4개(기준, 결정, 기간, 현재 품목, 탈락 시, 칸 높이를 관문끼리 맞춤) + 예산 집행 막대 `.budget`. 헤드라인은 관문 통과 결과에 따라 분할 집행하는 구조를 말하고 강조 `<em>`은 `관문`에 둔다 |
 | 14 | 장 구분 | `.slide--chapter` | 남색 | 3번과 같음 |
 | 15 | 도넛과 표 | `.slide--pie` `.tbl-sm` `.effs` | 남색 | 도넛(가운데 합계) + 항목 표(하위 행과 조건부 집행 표시, 합계) + 범주 비중 한 줄 + 효과 수치 2칸 `.effs`(캡션은 짧은 이유, 산식은 각주) |
 | 16 | 선 차트와 계산 근거 | `.slide--chart` `.tbl-xs` | 밝음 | 시나리오 3개의 선(제안안 금색, 비교안 남색, 위험 동시 발생 하방 점선), 내부 한도 가로선과 초과 음영 + 오른쪽 계산표(연도별 투자 집행, 시나리오별 EBITDA와 순차입금, 일시 집행안의 집행액과 순차입금 행). 선 라벨은 페이퍼 색 테두리(`paint-order="stroke"`)로 선 위에서도 읽히게 하고, 일시 집행 점이 제안안과 겹치는 해에는 작은 회색 점을 따로 찍는다. 같은 해에 라벨이 몰리면 선 위아래로 엇갈려 놓고, 표로 읽을 수 있는 덜 중요한 라벨은 뺀다. 본문에는 배율이 2.5배에 닿을 때 미룰 집행(그 해에 실제로 나가는 항목)을 짧게 적고, 각주 ①에 30%의 구성(세금, 배당, 유지 투자, 이자 뒤 상환 여력), 각주 ②에 민감도(상환 여력 25%면 하방 최고 2.5배, 당뇨 3제 180억 원을 미루면 2.4배)를 적는다. 15번 큰 수치 띠와 겹치지 않게 KPI 띠를 쓰지 않는다 |
@@ -192,7 +192,8 @@ d = "M242.79 40.02 A200 200 0 0 1 403.43 355.29 L344.59 313.78 A128 128 0 0 0 24
 ### 4.1 헤드라인
 
 - 콘텐츠 장 헤드라인은 결론 한 문장이다. "수익성 현황" 같은 명사구는 쓰지 않는다.
-- 종결은 `~함` 또는 `~임` 둘뿐이다. `~됨`, `~늘어남`, `~내려감`, `~였음`으로 끝내지 않는다. 문장 끝을 "~함" 동사(배정함, 회복함, 관리함, 성장함)나 "~임" 서술(8.4%임, 1.9배임, 첫 이정표임)로 고친다.
+- 종결은 `~함` 또는 `~임` 둘뿐이다. `~됨`, `~늘어남`, `~내려감`, `~였음`으로 끝내지 않는다. 문장 끝을 "~함" 동사(배정함, 회복함, 관리함, 성장함)나 "~임" 서술(8.4%임, 1.9배임, 2028년 2분기임)로 고친다.
+- 예외는 사람의 말이다. 편지 본문, 직접 인용, 사과, 감사와 끝인사는 `~습니다`로 쓴다.
 - 좋은 예: "영업이익률이 3년간 2.8%p 하락해 8.4%임", "투자 1,800억 원 중 65%를 R&D에 배정함", "개량신약 이익률은 제네릭의 1.9배임".
 - 나쁜 예: "수익성 현황"(명사구), "이익률이 8.4%로 내려감"(종결 위반), "세 지표를 보여 주는 장임"(자기 설명).
 - 강조는 `<em>` 하나다. 결론의 핵심 숫자나 단어를 감싼다.
@@ -305,9 +306,9 @@ d = "M242.79 40.02 A200 200 0 0 1 403.43 355.29 L344.59 313.78 A128 128 0 0 0 24
               <svg viewBox="0 0 880 470" style="width: 55cqw; height: 29.375cqw" role="img" aria-label="개량신약 매출 추이와 2029년 목표 구성"><line x1="70" x2="870" y1="420" y2="420" stroke="#9aa5b8" stroke-width="1"/><text x="58" y="425" text-anchor="end" font-size="15" fill="#9aa5b8">0</text><line x1="70" x2="870" y1="330" y2="330" stroke="#34446a" stroke-width="1"/><text x="58" y="335" text-anchor="end" font-size="15" fill="#9aa5b8">1,000</text><line x1="70" x2="870" y1="240" y2="240" stroke="#34446a" stroke-width="1"/><text x="58" y="245" text-anchor="end" font-size="15" fill="#9aa5b8">2,000</text><line x1="70" x2="870" y1="150" y2="150" stroke="#34446a" stroke-width="1"/><text x="58" y="155" text-anchor="end" font-size="15" fill="#9aa5b8">3,000</text><line x1="70" x2="870" y1="60" y2="60" stroke="#34446a" stroke-width="1"/><text x="58" y="65" text-anchor="end" font-size="15" fill="#9aa5b8">4,000</text><rect x="80" y="379.5" width="80" height="40.5" fill="#6577a0"/><text x="120" y="369.5" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">450</text><text x="120" y="448" text-anchor="middle" font-size="16" font-weight="600" fill="#e2dcd0">2022</text><rect x="198" y="358.8" width="80" height="61.2" fill="#6577a0"/><text x="238" y="348.8" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">680</text><text x="238" y="448" text-anchor="middle" font-size="16" font-weight="600" fill="#e2dcd0">2023</text><text x="179" y="315" text-anchor="middle" font-size="15" font-weight="700" fill="#9aa5b8">+51%</text><rect x="316" y="330.0" width="80" height="90.0" fill="#6577a0"/><text x="356" y="320.0" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">1,000</text><text x="356" y="448" text-anchor="middle" font-size="16" font-weight="600" fill="#e2dcd0">2024</text><text x="297" y="286" text-anchor="middle" font-size="15" font-weight="700" fill="#9aa5b8">+47%</text><rect x="434" y="303.9" width="80" height="116.1" fill="#6577a0"/><text x="474" y="293.9" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">1,290</text><text x="474" y="448" text-anchor="middle" font-size="16" font-weight="600" fill="#e2dcd0">2025</text><text x="415" y="260" text-anchor="middle" font-size="15" font-weight="700" fill="#9aa5b8">+29%</text><rect x="552" y="285.9" width="80" height="134.1" fill="#9aa5b8"/><text x="592" y="275.9" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">1,490</text><text x="592" y="448" text-anchor="middle" font-size="16" font-weight="600" fill="#e2dcd0">2026E</text><text x="533" y="242" text-anchor="middle" font-size="15" font-weight="700" fill="#9aa5b8">+16%</text><line x1="676" x2="676" y1="60" y2="420" stroke="#9aa5b8" stroke-width="1" stroke-dasharray="4 4"/><rect x="726" y="213" width="80" height="207" fill="#6577a0"/><rect x="726" y="141" width="80" height="72" fill="#c8a870"/><rect x="727" y="97" width="78" height="44" fill="none" stroke="#e2dcd0" stroke-width="2" stroke-dasharray="6 4"/><text x="766" y="322" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">2,300</text><text x="766" y="183" text-anchor="middle" font-size="17" font-weight="800" fill="#1a2030">800</text><text x="766" y="125" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">500</text><text x="766" y="84" text-anchor="middle" font-size="17" font-weight="800" fill="#c8a870">3,600</text><text x="766" y="448" text-anchor="middle" font-size="16" font-weight="800" fill="#c8a870">2029 목표</text></svg>
             </div>
             <div class="side">
-              <div class="side-item"><span class="kicker">2026~2029 연평균 필요 성장률</span><div class="side-val"><em>+34%</em></div><p class="side-txt">성장률은 연 51%에서 16%로 둔화함. 기존 품목이 연 16%를 이어 가도 2,300억&nbsp;원에 그침</p></div>
-              <div class="side-item"><span class="kicker">신규 품목이 채울 몫</span><div class="side-val">1,300<small>억&nbsp;원</small></div><p class="side-txt">CW-305 800억&nbsp;원(2028년 2분기 출시, 기존 품목과 성분 안 겹침)<span class="fr">①</span>과 기존 개량신약의 제형 추가와 적응증 확대 3건 500억&nbsp;원(2027~2028년 출시)<span class="fr">②</span></p></div>
-              <div class="side-item"><span class="kicker">신제품 검증</span><div class="side-val">62<small>억&nbsp;원</small></div><p class="side-txt">CW-201 출시 첫 분기 매출. 사업계획 45억&nbsp;원을 38% 넘음</p></div>
+              <div class="side-item"><span class="kicker">2026~2029 연평균 필요 성장률</span><div class="side-val"><em>+34%</em></div><p class="side-txt">성장률은 연 51%에서 16%로 둔화함. 기존 품목이 연 16% 성장을 유지해도 2,300억&nbsp;원에 그침</p></div>
+              <div class="side-item"><span class="kicker">신규 품목 필요 매출</span><div class="side-val">1,300<small>억&nbsp;원</small></div><p class="side-txt">CW-305 800억&nbsp;원(2028년 2분기 출시, 기존 품목과 성분 중복 없음)<span class="fr">①</span>과 기존 개량신약의 제형 추가와 적응증 확대 3건 500억&nbsp;원(2027~2028년 출시)<span class="fr">②</span></p></div>
+              <div class="side-item"><span class="kicker">신제품 검증</span><div class="side-val">62<small>억&nbsp;원</small></div><p class="side-txt">CW-201 출시 첫 분기 매출. 사업계획 45억&nbsp;원을 38% 초과함</p></div>
             </div>
           </div>
         </div>
@@ -328,7 +329,7 @@ d = "M242.79 40.02 A200 200 0 0 1 403.43 355.29 L344.59 313.78 A128 128 0 0 0 24
 - 2026년 전망 막대는 `--c-n4`로 실적보다 한 단계 밝게 칠해 금색과 겹치지 않게 한다.
 - 2029년 막대는 누적 막대다. 기존 품목 2,300(`--c-n3`), CW-305 800(금색), 제형 추가 3건 500(크림 점선 테두리)을 쌓아 3,600을 만든다. 금색 계열은 CW-305 하나다.
 - 범례 견본 네 개가 차트의 실제 막대와 하나씩 짝을 이룬다. 차트에 없는 선이나 추세를 범례에 넣지 않는다.
-- 곁 패널 세 항목이 차트에 없는 근거(필요 성장률과 둔화, 신규 품목이 채울 몫, 신제품 검증)를 더한다. 큰 수치는 `+34%`처럼 숫자와 단위를 함께 키우고, 뜻은 kicker에 작게 적는다.
+- 곁 패널 세 항목이 차트에 없는 근거(필요 성장률과 둔화, 신규 품목 필요 매출, 신제품 검증)를 더한다. 큰 수치는 `+34%`처럼 숫자와 단위를 함께 키우고, 뜻은 kicker에 작게 적는다.
 - 목표를 채울 품목은 이름과 출시 시점을 적는다. 시장 규모와 점유율 가정(①), 집행 방식(②)은 각주로 보내고, 본문과 꼬리말의 번호가 짝을 이룬다. 출처와 문서 번호가 꼬리말에 있다.
 - "억 원"은 생성 단계에서 nbsp로 묶여 숫자와 갈라지지 않는다.
 

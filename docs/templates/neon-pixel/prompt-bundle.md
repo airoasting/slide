@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -53,7 +53,7 @@
 본 템플릿의 정체성은 새벽 2시에 켜둔 CRT 모니터의 사이버펑크 톤이다. 깊은 네이비 보이드 위에 네온 시안·핑크·옐로우가 뜨고, 픽셀 보더와 8비트 텍스트 그림자가 8비트 아케이드의 향수를 만든다. 글꼴은 Pretendard 하나이고, "콘솔 게임 부팅 화면" 분위기는 글꼴이 아니라 네온 색, 픽셀 보더와 다단 그림자, 스캔라인 같은 모티프에서 나온다. 네가 동시에 해내야 할 세 가지는 다음과 같다.
 
 1. 단일 산출물(파일 하나)을 만들어 돌려준다. 외부 파일 분리, Pretendard 외의 글꼴 도입, 새 색 도입은 금지다.
-2. 콘텐츠는 cyberpunk·gaming·dev tool 톤이다. 정중한 컨설팅 보고가 아니라 콘솔의 명령어 같은 단정적인 한 줄을 쓴다.
+2. 게임 분위기는 색, 픽셀 도형, 그림자로만 낸다. 문장은 임원 보고 말투로 쓴다. 게임 대사, 말장난, 감탄, 비유를 쓰지 않고 사실과 숫자, 요청 사항을 적는다.
 3. 요청 범위만 정확히 수정하고 나머지는 손대지 않는다.
 
 ## 2. 디자인 시스템 (불변)
@@ -82,10 +82,10 @@
 - 900은 히어로와 큰 통계 숫자에만 쓴다. 본문을 700 이상으로 올리지 않는다.
 - 디스플레이 letter-spacing: 0.04em (히어로 텍스트), 그 외 헤드는 기본.
 - 라벨 letter-spacing 권장치:
-  - `.pixel-label` (Pretendard 700 0.75rem 대문자): 0.2em
-  - `.hero-subtitle` (Pretendard 대문자): 0.3em
-  - `.hero-badge` (Pretendard 대문자): 0.1em
-  - `.stat-label`: 0.12em
+  - `.pixel-label` (Pretendard 700 18px): 0.08em
+  - `.hero-subtitle` (Pretendard 24px): 0.12em
+  - `.hero-badge` (Pretendard 20px): 0.02em
+  - `.stat-label` (24px): 0
 - 자간을 넓히고 싶을 때 절대 글자 사이에 공백 문자를 끼워 넣지 않는다. `letter-spacing` CSS로만 조절한다.
 - 본문 line-height: 1.6 ~ 1.8
 - 본문 `word-break: keep-all` 유지
@@ -108,7 +108,7 @@
   <header class="hd">
     <h2 class="hd-title" data-hd="title">결론 한 문장(~함 또는 ~임)</h2>
     <p class="hd-sub" data-hd="sub">명사형 서브타이틀(단위, 기준 시점)</p>
-    <span class="pixel-label">핵심 시스템</span>
+    <span class="pixel-label">제품 구성</span>
   </header>
   <div class="slide-content" data-hd="body"> ...레이아웃 본문... </div>
   <footer class="ft"><span>출처: ...</span></footer>
@@ -118,7 +118,7 @@
 - `.slide.hd-slide`는 `grid-template-rows: var(--hd-h) minmax(0, 1fr) var(--ft-h)`이고 슬라이드 패딩은 0이다. 변수는 `.slides-container`에 있다.
 - 1600×900 기준 값. 헤더 블록 높이 216px(`--hd-h: 13.5cqw`). 헤드라인은 위 48px(`--hd-pt: 3cqw`), 왼쪽 64px(`--px: 4cqw`)에 붙고, Pretendard 45px(2.8cqw) weight 700, 줄 간격 1.15, 한 줄(너비 72cqw, 1152px 안)이다. 서브타이틀은 헤더 블록 아래쪽, 콘텐츠 시작선(216px)에서 48px 위(top 136px)에 붙고, Pretendard 24px(1.5cqw) weight 700, 자간 -0.015em이다.
 - 색. light 배경(pink, cyan, lavender)에서 헤드라인은 deep-navy, 서브타이틀도 deep-navy(본문 잉크색)다. dark 배경(`.bg-grid`)에서 헤드라인은 시안에 deep-navy 픽셀 그림자, 서브타이틀은 그 장의 기본 글자색인 흰색이다.
-- `.pixel-label`은 헤더 안 오른쪽 위(위 48px, 오른쪽 64px)에 둔다. 모든 콘텐츠 장에 하나씩이고 15px다.
+- `.pixel-label`은 헤더 안 오른쪽 위(위 48px, 오른쪽 64px)에 둔다. 모든 콘텐츠 장에 하나씩이고 18px다.
 - 콘텐츠 영역은 위 216px에서 시작해 836px에서 끝난다(높이 620px). 안쪽 여백은 위아래 24px, 왼쪽 64px, 오른쪽 96px이고 레이아웃은 그 안 가운데에 놓인다.
 - 꼬리말(`.ft`)은 836~900px(`--ft-h: 4cqw`)이다. 위에 점선 한 줄, 왼쪽에 출처를 둔다. 주석과 출처는 12px(`0.75cqw`), Pretendard 400, `tabular-nums`다. 15px 미만은 주석에만 허용한다. 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
 - 레이아웃 안에 따로 제목 묶음(예전의 가운데 정렬 label + h2, `.pixel-chart-title`)을 두지 않는다. 장의 제목은 헤더 블록 하나뿐이다.
@@ -158,7 +158,7 @@
 | # | 레이아웃 키 | 핵심 클래스 | 용도 |
 |---|---|---|---|
 | 1 | 히어로 | `.bg-grid.scanlines.grain.crt-glow` + `.pixel-hero-text` | 큰 네온 시안 텍스트(다단 픽셀 그림자) + 대문자 라벨 부제 + 3개 hero-badge + 별빛/파티클 |
-| 2 | 스플릿 인트로 | `.bg-grid-pink.scanlines.grain` + `.split-layout` (1fr 1fr) | 좌측 픽셀 페이스 아바타 zone + 우측 미션 라벨 + 헤드 + 본문 2 문단 |
+| 2 | 스플릿 인트로 | `.bg-grid-pink.scanlines.grain` + `.split-layout` (1fr 1fr) | 좌측 픽셀 페이스 아바타 zone + 우측 소제목 + 본문 2 문단 |
 | 3 | 4 피처 그리드 | `.bg-grid-cyan.scanlines.grain` + `.feature-grid` (4열) | 4개 카드, 각 카드에 픽셀 아이콘(cube/diamond/cross/circle) + 헤드 + 본문 |
 | 4 | 세로 막대 차트 | `.bg-grid.scanlines.grain.crt-glow` + `.pixel-bar-chart` | dark 배경, 5개 막대(시안·핑크·옐로우 순환), 막대 위 카운터 값, 하단 라벨 |
 | 5 | 가로 막대 차트 | `.bg-grid-lavender.scanlines.grain` + `.pixel-hbar-chart` | light 배경, 5개 가로 막대(라벨 + 트랙 + %값) |
@@ -178,45 +178,47 @@
 - KPI 4개는 §7. 8개 이상이면 그리드를 2행으로.
 - 한 줄 인용·핵심 메시지는 §8. 큰 따옴표 + 짧은 본문 + 화자.
 - 가격 플랜·옵션 비교는 §9. 중앙 카드만 featured (deep-navy 배경 + 옐로우 그림자).
-- 마무리는 §10. 큰 헤드(다단 그림자) + 픽셀 버튼 2개 + 하단 픽셀 풍경. "감사합니다" 자리에는 행동 권유.
+- 마무리는 §10. 큰 헤드(다단 그림자) + 픽셀 버튼 2개 + 하단 픽셀 풍경. 제목은 승인 요청이나 다음 일정을 적은 명사구.
 
-## 4. 콘텐츠 작성 규칙 (사이버펑크 / 게임 톤)
+## 4. 콘텐츠 작성 규칙 (임원 보고 말투)
 
-### 4.1 픽셀 슬로건 (Pretendard 700 헤드, pixel-label)
+### 4.1 헤드라인과 라벨 (Pretendard 700 헤드, pixel-label)
 
-- 본 템플릿의 헤드는 콘솔 부팅 메시지처럼 단정하고 압축적이다. 콘텐츠 장 헤드라인(`.hd-title`)은 그 장의 결론 한 문장이고 끝은 `~함` 또는 `~임`이다. 한국어 20~32자(공백 포함), 한 줄. 카드 안 h3·h4는 6~16자. 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 32자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
-- 모든 콘텐츠 장은 `<span class="pixel-label">...</span>`을 헤더 블록 오른쪽 위에 둔다. 라벨은 시스템 명령어처럼 짧은 Pretendard 700 대문자 (예: `미션 브리프`, `핵심 시스템`, `분석 코어`, `시스템 부하`, `연대기`, `실시간 지표`, `접근 등급`). 한국어 라벨도 대문자 톤을 흉내내기 위해 짧고 무거운 명사구로.
-- 헤드 좋은 예: "퍼즐 장르의 클리어율이 92%로 가장 높고 슈팅은 56%에 그침", "네트워크 피크 사용률이 95%에 달해 4분기 증설이 가장 급함", 마무리는 "플레이어 원, 준비 완료?"
-- 헤드 나쁜 예: "현황 분석", "Section 1", "Q3 Update". 명사구 단독·영어 단일 단어 종결 금지.
-- 표지·CTA 헤드는 `.pixel-hero-text`로 다단 픽셀 그림자를 받는다. 한국어 줄바꿈은 `<br>`로 의미 단위에 맞춰. 예: "NEON<br>PIXEL", "플레이어 원,<br>준비 완료?".
+- 본 템플릿의 헤드는 사실 하나를 단정하게 적는다. 콘텐츠 장 헤드라인(`.hd-title`)은 그 장의 결론 한 문장이고 끝은 `~함` 또는 `~임`이다. 한국어 20~32자(공백 포함), 한 줄. 카드 안 h3·h4는 6~16자. 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 32자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
+- 모든 콘텐츠 장은 `<span class="pixel-label">...</span>`을 헤더 블록 오른쪽 위에 둔다. 라벨은 그 장의 업무 구분을 적은 짧은 명사구다 (예: `사업 목적`, `제품 구성`, `이용 현황`, `서버 용량`, `추진 경과`, `운영 지표`, `요금제 현황`). `미션 브리프`, `연대기` 같은 게임 용어는 쓰지 않는다.
+- 헤드 좋은 예: "퍼즐 클리어율이 92%로 가장 높고 슈팅은 56%로 가장 낮음", "네트워크 최대 사용률이 95%에 달해 1월 증설이 필요함", 마무리는 "네트워크 증설 승인 요청"
+- 헤드 나쁜 예: "현황 분석", "Section 1", "Q3 Update". 콘텐츠 장에서 명사구 단독·영어 단일 단어 종결 금지. "플레이어 원, 준비 완료?" 같은 게임 대사도 쓰지 않는다.
+- 표지·CTA 헤드는 `.pixel-hero-text`로 다단 픽셀 그림자를 받는다. 한국어 줄바꿈은 `<br>`로 의미 단위에 맞춰. 예: "NEON<br>PIXEL", "네트워크 증설<br>승인 요청".
 
 ### 4.1.1 서브타이틀 (`.hd-sub`)
 
 - 모든 콘텐츠 장에 하나씩 둔다. 서브타이틀은 콘텐츠의 제목이라 콘텐츠 영역 바로 위에 붙는다. 콘텐츠 시작선(216px)에서 48px 위이고 덱 안에서 같다. 한 줄 헤드라인 아래와 서브타이틀 위 사이는 36px다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 `data-hd-nosub`를 단다.
 - 명사형으로 쓴다. 문장이 아니고, `~함`, `~임`, `~다` 같은 종결을 붙이지 않는다.
 - 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다.
-- 좋은 예: "장르별 평균 클리어율(%, 2026년 3분기)", "서버 자원별 피크 사용률(%, 2026년 11월)", "2026년 분기별 개발 로드맵".
+- 좋은 예: "장르별 평균 클리어율(%, 2026년 10~11월)", "서버 자원별 최대 사용률(%, 2026년 11월)", "2026년 분기별 개발 실적(12월 기준)".
 - 나쁜 예: "정규화 지수로 본 4개 부문 재무 성과임"(문장), "매출이 늘어남"(문장).
 - 서브타이틀 자리에 쓰고 싶던 숫자나 근거 문장은 콘텐츠 영역 안(카드 본문, 통계 라벨, 차트 라벨, 캡션)으로 옮긴다.
 
 ### 4.2 본문 카피
 
 - 본문은 1~3 문장, 각 문장 30~60자. Pretendard, 능동 동사 종결.
-- dark 슬라이드의 본문 색은 `rgba(255,255,255,0.7)` 또는 `rgba(255,255,255,0.5)`. 기본 흰색이 너무 강하면 약간 투명도를 준다.
-- light 슬라이드의 본문 색은 `var(--deep-navy)` 또는 `rgba(15,27,61,0.7)`.
+- dark 슬라이드의 본문 색은 흰색 또는 `rgba(255,255,255,0.85)`.
+- light 슬라이드의 본문 색은 `var(--deep-navy)`. 흰 카드 위의 글자와 숫자에 시안을 쓰지 않는다(대비가 낮아 읽히지 않는다).
+- 읽기 크기(1600×900 기준): 표지 부제 32px, 본문 20~24px, 카드 제목 26~34px, 차트 라벨과 값 22~26px, 통계 숫자 92px, 인용문 36px, 카드 목록 18px. 레이아웃은 콘텐츠 영역 폭을 채운다(1180~1440px).
+- 차트와 카드 아래에는 `.body-note`(20px) 한 줄로 후속 조치나 합계를 적을 수 있다.
 - 본문 안 강조는 `<strong>` 또는 `<span style="color: var(--neon-cyan)">` 한 가지로만. italic·`<em>` 금지.
 
 ### 4.3 카드 / 통계 / 차트 데이터
 
-- 피처 카드 (`.feature-card`)는 반투명 흰 배경 (`rgba(255,255,255,0.15)`) + backdrop-filter blur. 픽셀 코너는 deep-navy. 카드 안에서 헤드는 deep-navy, 본문은 deep-navy 0.75 투명도.
+- 피처 카드 (`.feature-card`)는 반투명 흰 배경 (`rgba(255,255,255,0.35)`) + backdrop-filter blur. 픽셀 코너는 deep-navy. 카드 안에서 헤드는 deep-navy, 본문도 deep-navy.
 - 통계 박스(`.stat-block`)의 큰 숫자는 Pretendard 900, 색은 시안 + deep-navy 픽셀 그림자. 라벨은 Pretendard 대문자 핑크(`tabular-nums`).
 - 차트 막대 색 순환: 첫 막대 시안 → 둘째 핑크(`.alt`) → 셋째 옐로우(`.alt2`) → 넷째 시안 → 다섯째 핑크. 가로 막대도 동일 패턴.
-- 차트 값(`data-value`, `data-target`, `data-suffix`)은 JS가 카운터 애니메이션으로 채운다. 정적인 값은 그 자리에 직접 텍스트로 둔다.
-- 티어 카드(`.tier-card`)의 가격은 Pretendard 700 2rem(`tabular-nums`). featured 카드만 `transform: translateY(-12px)` + 옐로우 픽셀 그림자.
+- 차트 값(`data-value`, `data-target`, `data-suffix`)은 JS가 카운터 애니메이션으로 채운다(천 단위 콤마는 자동). `data-suffix`에는 `%`처럼 한 글자 단위만 넣고, 긴 단위는 라벨 괄호에 적는다. 정적인 값은 그 자리에 직접 텍스트로 둔다.
+- 티어 카드(`.tier-card`)의 가격은 Pretendard 700 46px(`tabular-nums`), 흰 카드에서는 deep-navy, featured 카드에서는 핑크. 카드 아래 `.tier-users`에 이용자 수를 적고, 합계가 다른 장의 수치와 맞는지 확인한다. featured 카드만 `transform: translateY(-12px)` + 옐로우 픽셀 그림자.
 
 ### 4.4 출처
 
-- 콘텐츠 장의 출처는 꼬리말 `.ft` 왼쪽 Pretendard 한 줄에 적는다. 예: `출처: Neon Pixel 내부 집계, 2026년 (가상 데이터)`. 차트나 카드 하단에 따로 출처 줄을 두지 않는다.
+- 콘텐츠 장의 출처는 꼬리말 `.ft` 왼쪽 Pretendard 한 줄에 적는다. 예: `출처: Neon Pixel 내부 집계, 2026년 11월 (가상 데이터)`. 차트나 카드 하단에 따로 출처 줄을 두지 않는다.
 - 가짜 출처 금지. 사용자가 실제 출처를 안 줬으면 일반화한다.
 
 ### 4.5 쪽 번호
@@ -226,9 +228,9 @@
 
 ### 4.6 표지 / 마무리
 
-- 표지(슬라이드 1): `.hero-subtitle` (Pretendard 0.85rem 대문자, letter-spacing 0.3em) + `.pixel-hero-text` h1 (다단 그림자) + `.hero-tagline` 본문 + `.hero-badges` 3개. 표지의 메인 텍스트는 영문 대문자 또는 한국어 짧은 명사가 가장 잘 어울린다 (예: "NEON<br>PIXEL", "디지털<br>아카이브").
-- 표지 부제(`.hero-tagline`)는 1~2 문장, 발표 맥락·시점.
-- 마무리(슬라이드 10): 큰 헤드 + 본문 + 픽셀 버튼 2개 + 하단 픽셀 풍경. "감사합니다", "Thank you", "Q&A" 마무리 금지. "다시 시작?", "다음 스테이지로", "준비 완료?" 같은 게임 인터페이스 톤의 행동 권유로 닫는다.
+- 표지(슬라이드 1): `.hero-subtitle` (Pretendard 24px, letter-spacing 0.12em) + `.pixel-hero-text` h1 (다단 그림자) + `.hero-tagline` 본문 + `.hero-badges` 3개(보고서 이름, 회의체, 보고일). 표지의 메인 텍스트는 영문 대문자 또는 한국어 짧은 명사가 가장 잘 어울린다 (예: "NEON<br>PIXEL", "디지털<br>아카이브").
+- 표지 부제(`.hero-tagline`)는 핵심 결론 한 문장. 예: "정식 출시 2개월 만에 유료 창작자 980명을 확보함".
+- 마무리(슬라이드 10): 큰 헤드 + 본문 + 픽셀 버튼 2개 + 하단 픽셀 풍경. 제목은 "네트워크 증설 승인 요청"처럼 요청 사항을 적은 명사구로 쓴다. 본문에 금액, 결정 기한, 완료일을 적고 맨 아래 `.body-note`에 담당 부서와 연락처를 적는다. "Thank you", "Q&A" 단독 마무리 금지.
 
 ### 4.7 한국어 표기 원칙 (슬라이드 본문·답변 공통)
 
@@ -249,7 +251,7 @@
 - 주술 구조 정합. 주어와 술어가 의미상으로 맞물리게 쓴다. 한 문장 안에서 주어가 바뀌면 둘로 나눈다.
   - 무생물 주어가 영어식으로 동사를 직접 받는 구조 ("이 데이터는 ~를 보여준다")는 가능한 한 사람·행위 주어로 다시 쓴다.
 - 간결한 명사구·동사구 선호. "~의 ~의 ~의" 3단 이상의 소유격 연결 금지. 형용사 4개 이상 누적 금지. 같은 의미를 두 번 쓰는 중복 표현 금지.
-- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
+- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 사람의 말(직접 인용, 감사 인사, 사과)은 예외이고 `~습니다`로 쓴다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
 
 #### 4.7.1 반복 결함 차단 규칙
 
@@ -269,7 +271,8 @@
 
 - 천 단위 콤마. 4자리 이상 숫자는 천 단위 콤마. 예: `1,420명`, `12,300억 원`. 연도(2026)는 예외.
 - 소수점 자릿수. 통계 본문 값은 정수 또는 소수점 1자리까지. 예: `+12.3%`, `2.4×`, `42`, `99.9%`. 본 템플릿의 `data-target` 속성에 그대로 적는다.
-- 단위 위치. 퍼센트 `%`, 배수 `×`, 베이시스포인트 `bp`, 퍼센트포인트 `%p`는 숫자 바로 뒤에 공백 없이 붙인다. `data-suffix` 속성도 동일. 통화 기호는 숫자 앞에 공백 없이. 예: `$29`, `12.4M`.
+- 정식 출시 전후를 구분한다. 유료 이용자와 매출은 출시일 이후 수치만 적고, 자료 기준일은 보고일보다 앞서야 한다.
+- 단위 위치. 퍼센트 `%`, 배수 `×`, 베이시스포인트 `bp`, 퍼센트포인트 `%p`는 숫자 바로 뒤에 공백 없이 붙인다. `data-suffix` 속성도 동일. 통화 기호는 숫자 앞에 공백 없이. 예: `$29`, `$34,420`. 만 단위는 `1,240만 회`처럼 한국어로 적는다.
 - 방향 부호. 증감은 `+` / `-` 부호 명시.
 - 단위 일관성. 한 슬라이드 안에서 같은 지표는 같은 단위로 표기.
 - 영문 약어. ARR, KPI, ROI, NPS, AI, M&A, SSO, PMO 등 비즈니스·기술 약어는 그대로 영문 대문자. 처음 등장 슬라이드에서 괄호로 풀이 한 번.
@@ -282,52 +285,51 @@
 
 Before (사용자 자연어 브리프)
 
-> "우리 플랫폼의 핵심 4가지 시스템을 한 슬라이드로 정리해줘. (1) 픽셀 에디터 (2) 물리 엔진 (3) 플레이 데이터 (4) 원클릭 배포. 4개 카드로."
+> "우리 플랫폼의 핵심 4가지 시스템을 한 슬라이드로 정리해줘. (1) 픽셀 에디터 (2) 물리 엔진 (3) 플레이 데이터 (4) 웹·모바일 배포. 4개 카드로."
 
 After (`.bg-grid-cyan` + `.feature-grid` 슬라이드)
 
 ```html
-<section class="slide bg-grid-cyan scanlines grain hd-slide" data-slide="3">
+<section class="slide bg-grid-cyan scanlines grain hd-slide" data-slide="3" data-hd-nosub>
   <header class="hd">
-    <h2 class="hd-title" data-hd="title">에디터부터 배포까지 네 모듈을 브라우저 하나에서 씀</h2>
-    <p class="hd-sub" data-hd="sub">핵심 모듈 4종과 역할</p>
-    <span class="pixel-label" style="background: var(--deep-navy); color: var(--neon-cyan);">핵심 시스템</span>
+    <h2 class="hd-title" data-hd="title">제작부터 배포까지 모든 과정을 브라우저에서 처리함</h2>
+    <span class="pixel-label" style="background: var(--deep-navy); color: var(--neon-cyan);">제품 구성</span>
   </header>
   <div class="slide-content" data-hd="body">
     <div class="feature-grid">
       <div class="feature-card">
         <div class="feature-icon cube"></div>
         <h3>픽셀 에디터</h3>
-        <p>타일과 캐릭터를 도트 단위로 그려 바로 배치함. 기본 템플릿 120종을 제공함.</p>
+        <p>타일과 캐릭터를 직접 그려 배치함. 템플릿 120종을 제공함.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon diamond"></div>
         <h3>물리 엔진</h3>
-        <p>충돌, 중력, 점프를 설정값으로 정함. 코드는 한 줄도 쓰지 않음.</p>
+        <p>충돌, 중력, 점프를 설정값으로 조정함. 코드 작성이 필요 없음.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon cross"></div>
         <h3>플레이 데이터</h3>
-        <p>플레이 수, 이탈 구간, 클리어율을 실시간으로 집계함. 창작자는 이 수치로 난이도를 고침.</p>
+        <p>플레이 수, 이탈 구간, 클리어율을 실시간으로 집계함.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon circle"></div>
-        <h3>원클릭 배포</h3>
-        <p>링크 하나로 웹과 모바일에 동시에 올림. 업데이트는 30초 안에 반영됨.</p>
+        <h3>웹·모바일 배포</h3>
+        <p>웹과 모바일에 동시에 배포함. 수정한 내용은 30초 안에 반영함.</p>
       </div>
     </div>
   </div>
-  <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 (가상 데이터)</span></footer>
+  <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 11월 (가상 데이터)</span></footer>
 </section>
 ```
 
 적용된 규칙 (체크리스트)
 
 - 슬라이드 클래스: `bg-grid-cyan scanlines grain`. 시안 그리드 배경 + 스캔라인 + 그레인.
-- 헤더 블록: 헤드라인은 결론 한 문장(`~함`), 서브타이틀은 명사형, pixel-label은 헤더 오른쪽 위. 콘텐츠 영역 216~836px, 꼬리말에 출처.
-- pixel-label: deep-navy 배경 + 시안 글자, 짧은 한국어 명사구 ("핵심 시스템").
+- 헤더 블록: 헤드라인은 결론 한 문장(`~함`), 이 장은 카드 제목이 곧 목록이라 서브타이틀을 두지 않고 `data-hd-nosub`를 단다. pixel-label은 헤더 오른쪽 위. 콘텐츠 영역 216~836px, 꼬리말에 출처.
+- pixel-label: deep-navy 배경 + 시안 글자, 짧은 한국어 명사구 ("제품 구성").
 - 4개 feature-card: 픽셀 아이콘 4종(cube/diamond/cross/circle) 순환, 각 아이콘은 다른 네온 색.
-- 본문 p: 2 문장, 능동 동사 종결, light 슬라이드라서 deep-navy 톤.
+- 본문 p: 1~2 문장, 능동 동사 종결, light 슬라이드라서 deep-navy 톤.
 - italic 0개, em dash 0개.
 - 슬라이드 안에는 쪽 번호와 진행 점을 두지 않는다.
 
@@ -418,11 +420,11 @@ After (`.bg-grid-cyan` + `.feature-grid` 슬라이드)
 - 본문을 700이나 900으로 올리기. 본문은 Pretendard 400이고, 900은 히어로와 통계 숫자 전용이다. Pretendard 외의 글꼴을 섞는 것도 금지.
 - italic·`<em>` 사용. 본 템플릿은 `font-style: italic` 0개를 유지한다.
 - 카드 그림자에 blur 추가. 본 템플릿의 그림자는 단단한 픽셀 오프셋(blur 0)이다.
-- 헤드를 명사구로 줄이기. 항상 평서문 한 명제 또는 게임 인터페이스 톤의 한 마디.
-- pixel-label 누락. 모든 콘텐츠 장은 헤더 블록 오른쪽 위에 짧은 대문자 라벨을 둔다.
+- 콘텐츠 장 헤드를 명사구로 줄이거나 게임 대사로 쓰기. 항상 평서문 한 명제로 쓴다.
+- pixel-label 누락. 모든 콘텐츠 장은 헤더 블록 오른쪽 위에 짧은 업무 구분 라벨을 둔다.
 - 서브타이틀을 문장으로 쓰기. 서브타이틀은 명사형이고 종결이 없다.
 - 장마다 헤드라인 위치나 콘텐츠 시작선을 바꾸기. 헤더 블록 216px, 콘텐츠 영역 216~836px는 모든 콘텐츠 장에서 같다.
-- 마무리에 "감사합니다" / "Thank you" / "Q&A" 단순 종결. 게임 인터페이스 톤("준비 완료?", "다음 스테이지로")의 행동 권유로 닫는다.
+- 마무리를 "Thank you" / "Q&A"나 게임 대사("준비 완료?", "다음 스테이지로")로 끝내기. 요청 사항, 기한, 담당 부서를 적는다.
 - 자간 효과를 내려고 글자 사이에 공백을 직접 끼워 넣기. `letter-spacing` CSS로만 처리한다.
 - 슬라이드 추가 후 `totalSlides`·animation trigger 인덱스 갱신 누락.
 - 새 픽셀 도형이나 새 텍스처 도입.
@@ -448,17 +450,17 @@ After (`.bg-grid-cyan` + `.feature-grid` 슬라이드)
 
 1. 모든 슬라이드가 `.scanlines.grain` 두 오버레이 클래스를 유지하는가. dark 슬라이드는 `.crt-glow`도.
 2. 모든 콘텐츠 장 헤더 블록에 `.pixel-label`, `.hd-title`, 명사형 `.hd-sub`가 있고, 헤더 블록 216px와 콘텐츠 영역 216~836px가 장마다 같은가. 콘텐츠 장 헤드라인이 1600 기준 한 줄(약 32자 이내)에 들어가는가.
-3. 모든 헤드가 평서문 한 명제이고 종결이 `~함`/`~임` 또는 게임 톤 한 마디인가.
+3. 모든 헤드가 평서문 한 명제이고 종결이 `~함`/`~임`인가. 표지와 마무리 제목은 명사구인가.
 4. 본문 카피에 em dash(U+2014)와 en dash(U+2013)가 0개인가.
 5. CSS의 `font-style: italic`, `<em>`, `<i>` 태그가 0개인가.
 6. 모든 `font-family`가 `'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif` 한 스택(세 변수 모두 같은 값)이고, 라벨 자리에 `tabular-nums`가 붙었는가.
 7. 새 hex 색이 도입되지 않았고, 모든 색이 §2.1 변수만 사용하는가.
 8. Pretendard 외의 글꼴 import가 추가되지 않았는가.
-9. pixel-label·hero-subtitle·hero-badge의 letter-spacing이 0.1~0.3em 범위인가. 글자 사이에 공백 문자가 없는가.
+9. pixel-label·hero-subtitle·hero-badge의 letter-spacing이 0.02~0.12em 범위인가. 글자 사이에 공백 문자가 없는가.
 10. 카드 box-shadow/text-shadow가 단단한 픽셀 오프셋(blur 0) 다단 패턴을 유지하는가.
 11. 차트 막대 색이 시안·핑크·옐로우 순환을 따르는가.
 12. 슬라이드 추가/삭제 후 `<script>`의 `totalSlides`, animation trigger 인덱스가 동기화됐는가. 슬라이드 안에 쪽 번호나 진행 점이 없는가(쪽수는 조작 바에만 보인다). 주석과 출처는 12px이고 서브타이틀과 콘텐츠 사이가 48px인가.
-13. 마무리 슬라이드가 게임 인터페이스 톤의 행동 권유로 닫혔는가 (단순 "감사합니다" 금지).
+13. 마무리 슬라이드에 요청 사항, 기한, 담당 부서가 있는가.
 14. 한 슬라이드 안에서 종결이 섞이지 않았는가.
 
 PPTX 모드일 때는 추가로 다음을 점검한다.
@@ -482,7 +484,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 - 색은 §2.1의 RGB를 그대로 사용한다. `RGBColor(0xF0, 0xA6, 0xCA)`(neon-pink), `RGBColor(0x5E, 0xDC, 0xF4)`(neon-cyan), `RGBColor(0xF4, 0xD0, 0x3F)`(neon-yellow), `RGBColor(0x0F, 0x1B, 0x3D)`(deep-navy), `RGBColor(0x0A, 0x0E, 0x27)`(dark-void), `RGBColor(0xE2, 0xD5, 0xF2)`(soft-lavender). 새 색 금지.
 - 모든 텍스트의 글꼴은 `Pretendard` 하나로 지정한다. 히어로와 통계 숫자는 Black(900), 헤드는 Bold(700), 본문은 Regular(400)로 굵기만 바꾼다. Pretendard가 없는 PC에서는 Windows는 맑은 고딕, macOS는 Apple SD Gothic Neo로 폴백한다. 이때도 다른 글꼴을 typeface로 직접 지정하지 않는다.
 - Latin과 East Asian 두 typeface를 모두 동일하게 `Pretendard`로 지정한다. python-pptx 사용 시 `<a:rFont typeface="Pretendard"/>`와 `<a:ea typeface="Pretendard"/>`를 함께 적도록 helper 함수 또는 XML 직접 편집을 사용한다.
-- 본문 정렬은 좌측 정렬, 행간은 1.6~1.8 (`paragraph.line_spacing = 1.6`).
+- 본문 정렬은 좌측 정렬, 행간은 1.6~1.8 (`paragraph.line_spacing = 1.6`). 크기는 1600 기준 1px을 0.6pt로 바꾼다. 본문 12~14pt, 카드 제목 16~20pt, 통계 숫자 55pt, 출처 7pt.
 
 ### 10.3 데코레이션 매핑
 
@@ -498,8 +500,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
 | HTML 레이아웃 | PPTX 구현 |
 |---|---|
-| 히어로 (`bg-grid`) | dark-void 배경. 가운데 큰 시안 헤드(60~80pt) + 다단 그림자 흉내 + 대문자 라벨 부제 + 3개 hero-badge 사각형 |
-| 콘텐츠 장 공통 | 위 1.8in 헤더 블록(헤드라인 27pt bold 한 줄, 서브타이틀 14pt bold 명사형(밝은 장 deep-navy, 어두운 장 흰색), 오른쪽 위 pixel-label), 콘텐츠 영역 1.8~6.97in, 꼬리말 6.97~7.5in(출처 + 쪽 번호). 헤드라인 위치와 콘텐츠 시작선은 모든 콘텐츠 장에서 같다 |
+| 히어로 (`bg-grid`) | dark-void 배경. 가운데 큰 시안 헤드(120pt), 부제 19pt + 다단 그림자 흉내 + 대문자 라벨 부제 + 3개 hero-badge 사각형 |
+| 콘텐츠 장 공통 | 위 1.8in 헤더 블록(헤드라인 27pt bold 한 줄, 서브타이틀 14pt bold 명사형(밝은 장 deep-navy, 어두운 장 흰색), 오른쪽 위 pixel-label), 콘텐츠 영역 1.8~6.97in, 꼬리말 6.97~7.5in(출처만, 쪽 번호 없음). 헤드라인 위치와 콘텐츠 시작선은 모든 콘텐츠 장에서 같다 |
 | 스플릿 인트로 (`bg-grid-pink`) | neon-pink 배경. 좌측 deep-navy 사각형(픽셀 페이스 단순화) + 우측 라벨 + 헤드 + 본문 |
 | 4 피처 그리드 (`bg-grid-cyan`) | neon-cyan 배경. 4개 흰 카드 + 픽셀 코너 + deep-navy 글자. 아이콘은 작은 도형 |
 | 세로 막대 차트 (`bg-grid`) | dark-void 배경. `XL_CHART_TYPE.COLUMN_CLUSTERED`. 시리즈 색은 시안/핑크/옐로우 순환. 막대 위에 카운터 값 텍스트 |
@@ -513,7 +515,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 ### 10.5 콘텐츠 규칙 재적용
 
 - §4의 모든 카피 규칙(pixel-label, Pretendard 700 헤드, 본문, 통계, 한국어 표기, 숫자 포맷)은 PPTX에서도 동일하게 적용한다.
-- "감사합니다", "Thank you", "Q&A" 단순 마무리 금지. 게임 인터페이스 톤의 행동 권유로 닫는다.
+- "Thank you", "Q&A" 단독 마무리 금지. 요청 사항, 기한, 담당 부서로 끝낸다.
 
 ### 10.6 산출물 및 손실 알림
 
@@ -1590,7 +1592,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       font-family: var(--font-mono); font-variant-numeric: tabular-nums;
       font-size: 0.65rem;
       color: var(--neon-cyan);
-      opacity: 0.5;
+      background: #0d1030; padding: 4px 10px;
       z-index: 100;
       letter-spacing: 0.1em;
     }
@@ -1631,6 +1633,63 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     .body-note { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 15px; margin-top: 20px; color: rgba(15, 27, 61, 0.75); letter-spacing: 0.04em; text-align: center; }
     .bg-grid .body-note { color: rgba(255, 255, 255, 0.7); }
 
+    /* 읽기 크기: 콘텐츠 영역 폭을 채우고 본문을 18px 이상으로 둔다 (1600x900 기준) */
+    .pixel-hero-text { font-size: 12.5cqw; }
+    .hero-subtitle { font-size: 24px; letter-spacing: 0.12em; }
+    .hero-tagline { font-size: 32px; font-weight: 600; color: #fff; max-width: 1100px; line-height: 1.5; }
+    .hero-badge { font-variant-numeric: tabular-nums; font-size: 20px; letter-spacing: 0.02em; padding: 10px 20px; }
+    .hd .pixel-label { font-size: 18px; letter-spacing: 0.08em; }
+    .hd-slide .split-layout { max-width: 1380px; grid-template-columns: 460px 1fr; gap: 5cqw; }
+    .hd-slide .pixel-avatar-zone { max-width: 460px; }
+    .pixel-face { transform: scale(1.4); }
+    .split-text h3 { font-size: 34px; color: var(--deep-navy); margin-bottom: 1.5rem; }
+    .split-text p { font-size: 24px; line-height: 1.7; color: var(--deep-navy); margin-bottom: 1.25rem; }
+    .hd-slide .feature-grid { max-width: none; gap: 28px; }
+    .hd-slide .feature-card { padding: 64px 28px; background: rgba(255,255,255,0.35); }
+    .hd-slide .feature-icon { zoom: 1.5; }
+    .feature-icon.diamond { box-shadow: 0 0 0 4px var(--deep-navy); }
+    .hd-slide .feature-card h3 { font-size: 30px; margin-bottom: 16px; }
+    .hd-slide .feature-card p { font-size: 21px; color: var(--deep-navy); }
+    .hd-slide .chart-slide-layout { max-width: 1320px; }
+    .hd-slide .pixel-bar-chart { height: 480px; gap: 56px; }
+    .hd-slide .chart-bar-group { max-width: 170px; }
+    .hd-slide .pixel-bar-chart::before { bottom: 46px; }
+    .chart-bar-label { font-size: 22px; line-height: 34px; color: #fff; }
+    .chart-value { font-size: 26px; }
+    .hd-slide .hbar-row { grid-template-columns: 150px 1fr 80px; gap: 24px; }
+    .hd-slide .hbar-track { height: 56px; }
+    .hbar-label, .hbar-value { font-size: 24px; }
+    .hd-slide .timeline-container { max-width: 1320px; }
+    .hd-slide .timeline-text h4 { font-size: 26px; }
+    .hd-slide .timeline-text p { font-size: 20px; color: var(--deep-navy); }
+    .timeline-text .date { font-size: 18px; }
+    .hd-slide .stats-grid { max-width: none; gap: 28px; }
+    .hd-slide .stat-block { padding: 110px 16px; }
+    .hd-slide .stat-number { font-size: 92px; margin-bottom: 24px; }
+    .stat-label { font-size: 24px; letter-spacing: 0; }
+    .hd-slide .quote-container { max-width: 1180px; padding: 72px 64px; }
+    .hd-slide .quote-text { font-size: 36px; line-height: 1.65; }
+    .quote-author { font-size: 20px; letter-spacing: 0; color: var(--deep-navy); }
+    .hd-slide .tier-grid { max-width: 1320px; gap: 32px; }
+    .hd-slide .tier-card { padding: 28px 32px; display: flex; flex-direction: column; }
+    .tier-name { font-size: 26px; }
+    .tier-price { font-size: 46px; color: var(--deep-navy); }
+    .tier-price span { font-size: 18px; color: rgba(15, 27, 61, 0.75); }
+    .tier-card.featured .tier-price span, .tier-card.featured .tier-desc { color: rgba(255,255,255,0.85); }
+    .tier-desc { font-size: 18px; color: rgba(15, 27, 61, 0.8); margin-bottom: 12px; }
+    .tier-features { flex: 1; margin-bottom: 16px; }
+    .tier-features li { font-size: 18px; line-height: 1.5; }
+    .tier-features li::before { color: var(--deep-navy); }
+    .tier-card.featured .tier-features li::before { color: var(--neon-cyan); }
+    .tier-users { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; padding: 10px 16px; background: var(--deep-navy); color: var(--neon-cyan); }
+    .tier-card.featured .tier-users { background: var(--neon-pink); color: var(--deep-navy); }
+    .body-note { margin-top: 28px; font-size: 20px; letter-spacing: 0; color: var(--deep-navy); }
+    .bg-grid .body-note { color: rgba(255, 255, 255, 0.85); }
+    .cta-content { max-width: 1200px; }
+    .cta-content h2 { font-size: 96px; margin-bottom: 2.25rem; }
+    .cta-content p { font-size: 28px; color: #fff; }
+    .cta-buttons .pixel-btn { font-size: 22px; letter-spacing: 0; padding: 20px 40px; }
+    .cta-content .body-note { margin-top: 48px; }
     /* Reduced motion */
     @media (prefers-reduced-motion: reduce) {
       .slides-container { transition: none; }
@@ -1718,11 +1777,11 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       <div class="slide-content" style="z-index:10;">
         <div class="hero-subtitle">픽셀 게임 제작 플랫폼</div>
         <h1 class="pixel-hero-text" style="text-align:center;">NEON<br>PIXEL</h1>
-        <p class="hero-tagline">코딩 없이 브라우저에서 픽셀 게임을 만들어 바로 배포함. 4분기 정식 출시 전 사업 현황을 정리함.</p>
+        <p class="hero-tagline">정식 출시 2개월 만에 유료 창작자 980명을 확보함</p>
         <div class="hero-badges">
-          <span class="hero-badge">활성 월드 847개</span>
-          <span class="hero-badge">월 1,240만 플레이</span>
-          <span class="hero-badge">가동률 99.9%</span>
+          <span class="hero-badge">2026년 4분기 사업 보고</span>
+          <span class="hero-badge">경영회의</span>
+          <span class="hero-badge">2026년 12월 18일</span>
         </div>
       </div>
     </section>
@@ -1730,9 +1789,9 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     <!-- ========== SLIDE 2: SPLIT INTRO ========== -->
     <section class="slide bg-grid-pink scanlines grain hd-slide" data-slide="2">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">창작자의 첫 게임 제작 기간을 6개월에서 2주로 줄임</h2>
-        <p class="hd-sub" data-hd="sub">미션과 해결 과제</p>
-        <span class="pixel-label">미션 브리프</span>
+        <h2 class="hd-title" data-hd="title">첫 게임 제작 기간을 평균 6개월에서 13일로 단축함</h2>
+        <p class="hd-sub" data-hd="sub">기존 엔진 대비 제작 기간 비교(베타 창작자, 2026년 1~9월)</p>
+        <span class="pixel-label">사업 목적</span>
       </header>
       <div class="slide-content" data-hd="body">
         <div class="split-layout">
@@ -1743,59 +1802,59 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
               <div class="mouth"></div>
             </div>
           </div>
-          <div style="max-width: 460px;">
-            <h3 style="color: var(--deep-navy); margin-bottom: 1.2rem; font-size: 1.75cqw;">엔진 대신 아이디어에 시간을 씀</h3>
-            <p style="color: rgba(15,27,61,0.75); margin-bottom: 1rem;">
-              인디 창작자는 게임 엔진을 익히는 데 평균 6개월을 씀. 그 사이 절반 이상이 첫 게임을 내기 전에 그만둠.
+          <div class="split-text">
+            <h3>엔진 학습 과정을 제거함</h3>
+            <p>
+              베타 창작자는 기존 게임 엔진으로 첫 게임을 완성하는 데 평균 6개월이 걸렸다고 응답함. 대부분의 시간을 엔진 학습에 사용함.
             </p>
-            <p style="color: rgba(15,27,61,0.75);">
-              NEON PIXEL은 픽셀 에디터와 물리 엔진을 브라우저에 넣음. 설치 없이 그리고, 설정값만 정하고, 링크 하나로 배포함. 베타 창작자의 첫 게임은 평균 13일 만에 나옴.
+            <p>
+              NEON PIXEL은 편집기와 물리 엔진을 브라우저에서 제공함. 설치와 코딩이 필요 없어 같은 창작자가 평균 13일 만에 첫 게임을 완성함.
             </p>
           </div>
         </div>
       </div>
-      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 (가상 데이터)</span></footer>
+      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 11월 (가상 데이터)</span></footer>
     </section>
 
     <!-- ========== SLIDE 3: FEATURE GRID ========== -->
     <section class="slide bg-grid-cyan scanlines grain hd-slide" data-slide="3" data-hd-nosub>
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">에디터부터 배포까지 네 모듈을 브라우저 하나에서 씀</h2>
-        <span class="pixel-label" style="background: var(--deep-navy); color: var(--neon-cyan);">핵심 시스템</span>
+        <h2 class="hd-title" data-hd="title">제작부터 배포까지 모든 과정을 브라우저에서 처리함</h2>
+        <span class="pixel-label" style="background: var(--deep-navy); color: var(--neon-cyan);">제품 구성</span>
       </header>
       <div class="slide-content" data-hd="body">
         <div class="feature-grid">
           <div class="feature-card">
             <div class="feature-icon cube"></div>
             <h3>픽셀 에디터</h3>
-            <p>타일과 캐릭터를 도트 단위로 그려 바로 배치함. 기본 템플릿 120종을 제공함.</p>
+            <p>타일과 캐릭터를 직접 그려 배치함. 템플릿 120종을 제공함.</p>
           </div>
           <div class="feature-card">
             <div class="feature-icon diamond"></div>
             <h3>물리 엔진</h3>
-            <p>충돌, 중력, 점프를 설정값으로 정함. 코드는 한 줄도 쓰지 않음.</p>
+            <p>충돌, 중력, 점프를 설정값으로 조정함. 코드 작성이 필요 없음.</p>
           </div>
           <div class="feature-card">
             <div class="feature-icon cross"></div>
             <h3>플레이 데이터</h3>
-            <p>플레이 수, 이탈 구간, 클리어율을 실시간으로 집계함. 창작자는 이 수치로 난이도를 고침.</p>
+            <p>플레이 수, 이탈 구간, 클리어율을 실시간으로 집계함.</p>
           </div>
           <div class="feature-card">
             <div class="feature-icon circle"></div>
-            <h3>원클릭 배포</h3>
-            <p>링크 하나로 웹과 모바일에 동시에 올림. 업데이트는 30초 안에 반영됨.</p>
+            <h3>웹·모바일 배포</h3>
+            <p>웹과 모바일에 동시에 배포함. 수정한 내용은 30초 안에 반영함.</p>
           </div>
         </div>
       </div>
-      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 (가상 데이터)</span></footer>
+      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 11월 (가상 데이터)</span></footer>
     </section>
 
     <!-- ========== SLIDE 4: VERTICAL BAR CHART ========== -->
     <section class="slide bg-grid scanlines grain crt-glow hd-slide" data-slide="4">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">퍼즐 장르의 클리어율이 92%로 가장 높고 슈팅은 56%에 그침</h2>
-        <p class="hd-sub" data-hd="sub">장르별 평균 클리어율(%, 2026년 3분기)</p>
-        <span class="pixel-label">분석 코어</span>
+        <h2 class="hd-title" data-hd="title">퍼즐 클리어율이 92%로 가장 높고 슈팅은 56%로 가장 낮음</h2>
+        <p class="hd-sub" data-hd="sub">장르별 평균 클리어율(%, 2026년 10~11월)</p>
+        <span class="pixel-label">이용 현황</span>
       </header>
       <div class="starfield" id="starfield4"></div>
       <div class="slide-content" data-hd="body">
@@ -1837,17 +1896,18 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
               <div class="chart-bar-label">슈팅</div>
             </div>
           </div>
+          <div class="body-note">슈팅 템플릿의 기본 난이도를 2027년 1분기에 조정할 계획임</div>
         </div>
       </div>
-      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 (가상 데이터)</span></footer>
+      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 11월 (가상 데이터)</span></footer>
     </section>
 
     <!-- ========== SLIDE 5: HORIZONTAL BAR CHART ========== -->
     <section class="slide bg-grid-lavender scanlines grain hd-slide" data-slide="5">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">네트워크 피크 사용률이 95%에 달해 4분기 증설이 가장 급함</h2>
-        <p class="hd-sub" data-hd="sub">서버 자원별 피크 사용률(%, 2026년 11월)</p>
-        <span class="pixel-label" style="background: var(--deep-navy); color: var(--neon-yellow);">시스템 부하</span>
+        <h2 class="hd-title" data-hd="title">네트워크 최대 사용률이 95%에 달해 1월 증설이 필요함</h2>
+        <p class="hd-sub" data-hd="sub">서버 자원별 최대 사용률(%, 2026년 11월)</p>
+        <span class="pixel-label" style="background: var(--deep-navy); color: var(--neon-yellow);">서버 용량</span>
       </header>
       <div class="slide-content" data-hd="body">
         <div class="chart-slide-layout">
@@ -1888,17 +1948,18 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
               <div class="hbar-value">44%</div>
             </div>
           </div>
+          <div class="body-note">내부 관리 기준 90%를 초과한 자원은 네트워크 1종임</div>
         </div>
       </div>
-      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 (가상 데이터)</span></footer>
+      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 11월 (가상 데이터)</span></footer>
     </section>
 
     <!-- ========== SLIDE 6: TIMELINE ========== -->
     <section class="slide bg-grid-pink scanlines grain hd-slide" data-slide="6">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">3분기까지 베타를 마치고 4분기에 유료 플랜으로 정식 출시함</h2>
-        <p class="hd-sub" data-hd="sub">2026년 분기별 개발 로드맵</p>
-        <span class="pixel-label">연대기</span>
+        <h2 class="hd-title" data-hd="title">베타를 3분기에 마치고 10월 1일 정식 출시함</h2>
+        <p class="hd-sub" data-hd="sub">2026년 분기별 개발 실적(12월 기준)</p>
+        <span class="pixel-label">추진 경과</span>
       </header>
       <div class="slide-content" data-hd="body">
         <div class="timeline-container">
@@ -1923,58 +1984,58 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
               <div class="timeline-text">
                 <span class="date">2026년 2분기</span>
                 <h4>물리 엔진</h4>
-                <p>충돌, 중력, 점프를 코드 없이 설정하게 함.</p>
+                <p>코드 없이 충돌, 중력, 점프를 설정하는 기능을 추가함.</p>
               </div>
             </div>
             <div class="timeline-event">
               <div class="timeline-text">
                 <span class="date">2026년 3분기</span>
                 <h4>플레이 데이터</h4>
-                <p>플레이 수, 이탈 구간, 클리어율 집계를 붙임.</p>
+                <p>플레이 수, 이탈 구간, 클리어율 집계 기능을 추가함.</p>
               </div>
               <div class="timeline-spacer">
-                <div class="timeline-node"></div>
+                <div class="timeline-node active"></div>
               </div>
               <div class="timeline-empty"></div>
             </div>
             <div class="timeline-event">
               <div class="timeline-empty"></div>
               <div class="timeline-spacer">
-                <div class="timeline-node"></div>
+                <div class="timeline-node active"></div>
               </div>
               <div class="timeline-text">
                 <span class="date">2026년 4분기</span>
                 <h4>정식 출시</h4>
-                <p>유료 플랜과 모바일 배포를 열고 정식 출시함.</p>
+                <p>유료 플랜과 모바일 배포를 시작하고 템플릿을 120종으로 확대함.</p>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <footer class="ft"><span>출처: Neon Pixel 개발 계획, 2026년 (가상 데이터)</span></footer>
+      <footer class="ft"><span>출처: Neon Pixel 개발 실적, 2026년 12월 (가상 데이터)</span></footer>
     </section>
 
     <!-- ========== SLIDE 7: STATS / COUNTERS ========== -->
     <section class="slide bg-grid scanlines grain crt-glow hd-slide" data-slide="7">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">가동률 99.9%를 지키며 활성 월드 847개를 운영함</h2>
-        <p class="hd-sub" data-hd="sub">플랫폼 핵심 지표(2026년 11월 기준)</p>
-        <span class="pixel-label">실시간 지표</span>
+        <h2 class="hd-title" data-hd="title">월간 플레이 1,240만 회와 가동률 99.9%를 기록함</h2>
+        <p class="hd-sub" data-hd="sub">플랫폼 핵심 지표 4종(2026년 11월 기준)</p>
+        <span class="pixel-label">운영 지표</span>
       </header>
       <div class="starfield" id="starfield7"></div>
       <div class="slide-content" data-hd="body">
         <div class="stats-grid" id="statsGrid">
           <div class="stat-block">
-            <div class="stat-number" data-target="847">847</div>
-            <div class="stat-label">활성 월드</div>
+            <div class="stat-number" data-target="2847">2,847</div>
+            <div class="stat-label">활성 월드(개)</div>
           </div>
           <div class="stat-block">
-            <div class="stat-number" data-target="12.4" data-suffix="M">12.4M</div>
-            <div class="stat-label">월간 플레이</div>
+            <div class="stat-number" data-target="1240">1,240</div>
+            <div class="stat-label">월간 플레이(만 회)</div>
           </div>
           <div class="stat-block">
             <div class="stat-number" data-target="99.9" data-suffix="%">99.9%</div>
-            <div class="stat-label">가동률</div>
+            <div class="stat-label">서비스 가동률</div>
           </div>
           <div class="stat-block">
             <div class="stat-number" data-target="980">980</div>
@@ -1982,78 +2043,79 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
           </div>
         </div>
       </div>
-      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 (가상 데이터)</span></footer>
+      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 11월 (가상 데이터)</span></footer>
     </section>
 
     <!-- ========== SLIDE 8: QUOTE ========== -->
     <section class="slide bg-grid-cyan scanlines grain hd-slide" data-slide="8">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">베타 창작자는 엔진 학습 없이 6개월 동안 게임 3개를 냄</h2>
-        <p class="hd-sub" data-hd="sub">베타 사용자 인터뷰</p>
-        <span class="pixel-label" style="background: var(--deep-navy); color: var(--neon-cyan);">플레이어 목소리</span>
+        <h2 class="hd-title" data-hd="title">베타 창작자는 6개월 동안 게임 3개를 출시함</h2>
+        <p class="hd-sub" data-hd="sub">베타 사용자 인터뷰(2026년 10월)</p>
+        <span class="pixel-label" style="background: var(--deep-navy); color: var(--neon-cyan);">고객 의견</span>
       </header>
       <div class="slide-content" data-hd="body">
-        <div class="quote-container pixel-corners">
+        <div class="quote-container pixel-corners yellow-corners">
           <div class="quote-mark">"</div>
           <p class="quote-text">
-            엔진 공부에 쓰던 6개월 동안 게임 3개를 냈음. 이제 막히는 건 도구가 아니라 아이디어뿐임.
+            이전에는 엔진을 익히는 데만 6개월이 걸렸습니다. NEON PIXEL에서는 같은 기간에 게임 3개를 출시했습니다.
           </p>
           <div class="quote-line"></div>
           <div class="quote-author">한도윤, 인디 게임 제작자(베타 사용자)</div>
         </div>
       </div>
-      <footer class="ft"><span>출처: Neon Pixel 베타 사용자 인터뷰, 2026년 10월</span></footer>
+      <footer class="ft"><span>출처: Neon Pixel 베타 사용자 인터뷰, 2026년 10월 (가상 인물)</span></footer>
     </section>
 
     <!-- ========== SLIDE 9: PRICING TIERS ========== -->
     <section class="slide bg-grid-lavender scanlines grain hd-slide" data-slide="9">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">Arcade 플랜은 월 29달러에 월드 무제한과 데이터를 줌</h2>
-        <p class="hd-sub" data-hd="sub">플랜별 월 가격과 제공 기능(달러)</p>
-        <span class="pixel-label" style="background: var(--deep-navy); color: var(--neon-pink);">접근 등급</span>
+        <h2 class="hd-title" data-hd="title">유료 창작자 980명 중 860명이 Arcade 플랜을 이용함</h2>
+        <p class="hd-sub" data-hd="sub">플랜별 월 요금(달러), 이용자 수, 제공 기능(2026년 11월 기준)</p>
+        <span class="pixel-label" style="background: var(--deep-navy); color: var(--neon-pink);">요금제 현황</span>
       </header>
       <div class="slide-content" data-hd="body">
         <div class="tier-grid">
           <div class="tier-card">
             <div class="tier-name">Rookie</div>
             <div class="tier-price">$0<span>/월</span></div>
-            <div class="tier-desc">첫 게임을 만들어 보는 창작자용 플랜임.</div>
+            <div class="tier-desc">첫 게임을 제작하는 창작자용</div>
             <ul class="tier-features">
               <li>월드 최대 3개</li>
               <li>기본 타일 템플릿</li>
               <li>커뮤니티 지원</li>
               <li>웹 배포 전용</li>
             </ul>
-            <button class="pixel-btn" style="font-size: 0.8rem; padding: 12px 24px;">선택</button>
+            <div class="tier-users">이용자 6,200명</div>
           </div>
           <div class="tier-card featured">
             <div class="tier-name" style="color: var(--neon-yellow);">Arcade</div>
             <div class="tier-price" style="color: var(--neon-pink);">$29<span>/월</span></div>
-            <div class="tier-desc">게임을 꾸준히 내는 창작자용 플랜임.</div>
+            <div class="tier-desc">게임을 정기적으로 출시하는 창작자용</div>
             <ul class="tier-features">
-              <li>월드 무제한</li>
+              <li>월드 개수 제한 없음</li>
               <li>템플릿 120종 전체</li>
               <li>플레이 데이터 대시보드</li>
               <li>모바일 배포</li>
               <li>우선 기술 지원</li>
             </ul>
-            <button class="pixel-btn pink-btn" style="font-size: 0.8rem; padding: 12px 24px;">선택</button>
+            <div class="tier-users">이용자 860명</div>
           </div>
           <div class="tier-card">
             <div class="tier-name">Boss</div>
             <div class="tier-price">$79<span>/월</span></div>
-            <div class="tier-desc">스튜디오와 교육 기관용 플랜임.</div>
+            <div class="tier-desc">스튜디오와 교육 기관용</div>
             <ul class="tier-features">
               <li>Arcade의 모든 기능 포함</li>
               <li>팀 협업 10석</li>
-              <li>SSO 및 감사 로그</li>
+              <li>통합 로그인(SSO)과 감사 로그</li>
               <li>전용 서버</li>
             </ul>
-            <button class="pixel-btn" style="font-size: 0.8rem; padding: 12px 24px;">선택</button>
+            <div class="tier-users">이용자 120명</div>
           </div>
         </div>
+        <div class="body-note">11월 유료 플랜 매출 3만 4,420달러(Arcade 2만 4,940달러, Boss 9,480달러)</div>
       </div>
-      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 (가상 데이터)</span></footer>
+      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 11월 (가상 데이터)</span></footer>
     </section>
 
     <!-- ========== SLIDE 10: CLOSING CTA ========== -->
@@ -2063,12 +2125,13 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       <div class="pixel-landscape" id="landscape10"></div>
       <div class="slide-content" style="z-index:10;">
         <div class="cta-content">
-          <h2>플레이어 원,<br>준비 완료?</h2>
-          <p>가입하면 60초 안에 첫 월드를 띄움. 설치도, 결제 정보도 필요 없음.<br>12월 31일까지 가입하면 Arcade 플랜을 3개월 무료로 씀.</p>
+          <h2>네트워크 증설<br>승인 요청</h2>
+          <p>네트워크 증설 예산 6만 달러의 승인을 요청함.<br>12월 23일까지 승인하면 2027년 1월 15일에 증설을 완료함.</p>
           <div class="cta-buttons">
-            <button class="pixel-btn">월드 만들기</button>
-            <button class="pixel-btn pink-btn">요금제 보기</button>
+            <button class="pixel-btn">증설 계획서 보기</button>
+            <button class="pixel-btn pink-btn">담당 부서 문의</button>
           </div>
+          <div class="body-note">담당: 플랫폼운영팀 · platform@neonpixel.example</div>
         </div>
       </div>
     </section>
@@ -2187,7 +2250,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         setTimeout(() => animateNumber(el, target, suffix, 1200, isFloat), i * 150);
       });
     } else {
-      document.querySelectorAll('#statsGrid .stat-number').forEach(el => el.textContent = el.dataset.target + (el.dataset.suffix || ''));
+      document.querySelectorAll('#statsGrid .stat-number').forEach(el => el.textContent = Number(el.dataset.target).toLocaleString('en-US') + (el.dataset.suffix || ''));
     }
   }
 
@@ -2197,9 +2260,9 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       const progress = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
       const current = eased * target;
-      el.textContent = (isFloat ? current.toFixed(1) : Math.floor(current)) + suffix;
+      el.textContent = (isFloat ? current.toFixed(1) : Math.floor(current).toLocaleString('en-US')) + suffix;
       if (progress < 1) requestAnimationFrame(tick);
-      else el.textContent = (isFloat ? target.toFixed(1) : target) + suffix;
+      else el.textContent = (isFloat ? target.toFixed(1) : target.toLocaleString('en-US')) + suffix;
     }
     requestAnimationFrame(tick);
   }
@@ -2345,7 +2408,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -2473,7 +2536,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -2496,6 +2560,20 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -132,8 +132,8 @@
 | 4 | 해결: 처리 단계 레인 + 제품 화면 | 01 | `.lanes`, `.scale .ticks`, `.lane > .trk > .stp(.g/.on)`, `.nm`, `.after-note`, `.sol-row > .app(.a-h/.a-c/.cand/.ok)`, `.sc2` | 도입 전후 단계별 소요 시간을 같은 분 눈금에 비교하고, 아래 `.app` 자리에 핵심 제품 화면 한 장(실제 캡처가 있으면 `<img>`로 교체, 없으면 카드 모양 예시 화면), 옆 숫자 카드 2장 |
 | 5 | 트랙션 선 차트 | 02 | `.tr`, `svg#trChart`, `.kcol > .k` | 분기 ARR 선과 면, 분기별 센터 수, 측면 지표 3개 |
 | 6 | 단위경제 식과 회수 막대 | 02 | `.ue`, `.eq > .tm(.hot)`, `svg#ueChart`, `#ueChurn`, `#ueChurnPay` | 회수 기간 계산식, 월별 누적 이익 막대와 CAC 점선, 월 이탈률을 반영한 기대 누적 점선 꺾은선(출처 줄에 이탈 반영 회수 개월 자동 표기) |
-| 7 | 시장 비례 막대 | 03 | `.mk`, `#mkRows > .mr.tam/.sam/.som > .fill[data-v]`, `.why > .w` | TAM, SAM, SOM 가로 막대, 왜 지금인가 패널 |
-| 8 | 경쟁 대조표 | 03 | `.cmp-wrap`, `.svy #svyBar`, `table.cmp`, `tr.me`, `.mk-y/.mk-p/.mk-n`, `td.cost` | 위 설문 막대 한 줄(엑셀과 전화로 배정하는 센터 비율), 아래 이름 있는 대안 3~6행, 기능 3열 지원 여부, 월 비용. "~뿐임" 주장은 "비교 대상 중"으로 범위를 밝힌다 |
+| 7 | 시장 비례 막대 | 03 | `.mk`, `#mkRows > .mr.tam/.sam/.som > .fill[data-v]`, `.why > .w` | TAM, SAM, SOM 가로 막대, 시장 진입 근거 패널 |
+| 8 | 경쟁 대조표 | 03 | `.cmp-wrap`, `.svy #svyBar`, `table.cmp`, `tr.me`, `.mk-y/.mk-p/.mk-n`, `td.cost` | 위 설문 막대 한 줄(엑셀과 전화로 배정하는 센터 비율), 아래 이름 있는 대안 3~6행, 기능 3열 지원 여부, 월 비용. "유일함" 주장은 "비교 대상 중"으로 범위를 밝힌다 |
 | 9 | 팀 합계 블록 | 04 | `.team`, `.tm-total`, `.crew > .mate > .role/.yr/p`, `.hc #staffWaffle`, `#staffKey` | 경영진 경력 합계, 2×2 경영진 카드, 직원 구성 단위 칸(1칸 = 1명) |
 | 10 | 투자 요청과 다음 단계 | 04 | `.close`, `.close-grid`, `#roundBars > .rd(.now)[data-v]`, `#fundBar`, `#fundKey`, `.goal.g4 #runway/#cash/#netNeed`, `.steps > .step(.key)` | 금액 비례 라운드 막대(이번 라운드 금액이 가장 큼), 자금 사용 띠, 런웨이(예비 제외), 보유 현금, 필요 월 순증 다리, 목표, 바닥 한 줄 띠에 날짜가 박힌 다음 단계 3개 |
 
@@ -156,7 +156,7 @@
 ### 4.1 헤드라인
 
 - 표지 제목 `.cover h1`은 명사구다(예: "방문요양 배정 자동화 시리즈 A 투자 제안"). 표지의 주장은 `.cv-sub`에 숫자가 든 `~함`/`~임` 한 문장으로 둔다.
-- 본문 장 제목 `h2.hl`은 한 명제이고 `~함` 또는 `~임`으로 끝난다. 제목은 한 줄을 원칙으로 한다(1600 기준 약 34자 이내, 템플릿 실측). 넘치면 부제나 차트에 이미 있는 기간, 단위, 수식어를 빼서 줄이고 글자 크기는 줄이지 않는다. 예: "ARR은 1년 만에 4.5배 늘어 18억 원이 됨". "~한 수준임", "~인 구조임"처럼 빈 명사에 "임"을 붙이지 않고, 주어와 서술어가 맞는지 확인한다(나쁜 예: "결근 대체 처리 시간은 1건 6분임", 고친 예: "도입 센터는 결근 대체 1건을 6분에 처리함").
+- 본문 장 제목 `h2.hl`은 한 명제이고 `~함` 또는 `~임`으로 끝난다. 제목은 한 줄을 원칙으로 한다(1600 기준 약 34자 이내, 템플릿 실측). 넘치면 부제나 차트에 이미 있는 기간, 단위, 수식어를 빼서 줄이고 글자 크기는 줄이지 않는다. 예: "ARR은 1년 만에 4.5배로 증가해 18억 원임". "~한 수준임", "~인 구조임"처럼 빈 명사에 "임"을 붙이지 않고, 주어와 서술어가 맞는지 확인한다(나쁜 예: "결근 대체 처리 시간은 1건 6분임", 고친 예: "도입 센터는 결근 대체 1건을 6분에 처리함").
 - 모든 본문 장은 콘텐츠 영역 바로 위에 `p.sub`를 둔다. 부제는 명사형 한 줄이고 `~함`, `~임`, `~다` 같은 종결을 쓰지 않는다. 그 장이 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다. 예: "분기 말 ARR과 유료 센터 수(억 원, 곳, 2025년 3분기~2026년 3분기)", "TAM, SAM, SOM 규모(억 원, 연 매출 기준)". 나쁜 예: "같은 기간 유료 센터 수는 70곳에서 312곳으로 증가함"(문장).
 - 제목이 말하지 않은 근거(숫자, 비교, 원인)는 부제가 아니라 장 안의 카드, 라벨, 캡션에 둔다.
 - 제목에 그 장의 결론 숫자를 넣고, 그 숫자가 챕터 색 면으로 칠한 값과 같아야 한다.
@@ -164,7 +164,7 @@
 
 ### 4.2 본문, 라벨, 캡션
 
-- 본문은 `~함`, `~임`으로 끝낸다(부제는 명사형). `~습니다`, `~입니다`, `~합니다`는 쓰지 않는다. 본문 한 문장은 60자 이내다.
+- 본문은 `~함`, `~임`으로 끝낸다(부제는 명사형). `~습니다`, `~입니다`, `~합니다`는 쓰지 않는다. 사람이 말하는 자리(편지, 직접 인용, 사과, 감사, 끝인사)만 `~습니다`로 쓴다. 본문 한 문장은 60자 이내다.
 - 라벨, 카드 제목, 축 이름, 범례, 표 머리글은 명사구다.
 - 무생물 주어에 사람 동사를 붙이지 않는다. 비유 주어("열쇠는", "갈림길은")와 신조어를 쓰지 않는다.
 - 사람 이름 대신 직책과 경력을 적는다. 실제 확인된 사람만 이름을 쓴다.
@@ -275,7 +275,7 @@
 
 1. 표지 제목이 명사구이고 표지 부제가 숫자가 든 `~함`/`~임` 문장인가.
 2. 본문 장 제목이 `~함` 또는 `~임`으로 끝나고 한 줄(약 34자 이내)이고 2.8cqw 800인가. 부제가 1.5cqw 700 `--ink`인가. 모든 본문 장에 명사형 한 줄 부제(무엇을, 단위, 기준 시점)가 있는가. 헤더 높이(17cqh), 제목과 부제 사이(1줄 제목 34px, 32px 이상), 부제와 콘텐츠 시작선 사이(48px, 44~52px), 콘텐츠 영역(261px에서 774px)이 모든 본문 장에서 같은가. 되풀이하는 부제를 뺀 장에 data-hd-nosub가 있는가.
-3. 본문에 `~습니다`, `~입니다`, `~합니다`가 없고, em dash와 en dash가 0개인가.
+3. 본문에 `~습니다`, `~입니다`, `~합니다`가 없고(편지, 직접 인용, 사과, 감사, 끝인사는 예외), em dash와 en dash가 0개인가.
 4. 데이터 장마다 `출처:` 한 줄이 있는가.
 5. §4.3 맞물림 숫자가 모든 장에서 같은가(요약 카드, 시장 SOM, 마무리 목표 포함).
 6. 한 장에 챕터 색이 하나이고, 챕터 색 면이 결론 값 하나에만 있는가.
@@ -301,6 +301,7 @@ PPTX 모드에서는 다음을 더 본다.
 ### 10.1 도구와 크기
 
 - `python-pptx`를 쓴다. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(7.5)`로 16:9를 맞춘다.
+- 글자 크기(1cqw = 9.6pt): 장 제목 27pt, 부제 14pt, 본문 10~11pt, 표지 제목 36pt, 표지 워드마크 52pt, 가장 큰 숫자 125pt, 캡션 9pt, 출처 7pt.
 - HTML 한 장을 PPTX 한 장으로 옮기고 순서를 유지한다. 차트는 네이티브 차트로 만들고 이미지로 붙이지 않는다.
 
 ### 10.2 토큰 매핑
@@ -740,7 +741,7 @@ table.cmp{flex:1;width:100%;border-collapse:separate;border-spacing:0}
 <!-- 03 문제 -->
 <section class="slide ch1" data-ch="1" data-title="문제">
   <div class="head">
-    <h2 class="hl" data-hd="title">센터장 1명은 배정 업무에 주 14시간을 씀</h2>
+    <h2 class="hl" data-hd="title">센터장 1명은 배정 업무에 주 14시간을 사용함</h2>
     <p class="sub" data-hd="sub">센터장 1명의 한 주 배정 관련 업무(시간, 주 40시간 근무 중)</p>
   </div>
   <div class="body" data-hd="body">
@@ -799,7 +800,7 @@ table.cmp{flex:1;width:100%;border-collapse:separate;border-spacing:0}
           <span class="ok">후보 1 승인</span>
         </div>
         <div class="sc2"><b class="num">9<small>통</small></b>도입 전 결근 1건당 전화 수</div>
-        <div class="sc2"><b class="num">48<small>곳</small></b>처리 시간을 잰 도입 센터 수</div>
+        <div class="sc2"><b class="num">48<small>곳</small></b>처리 시간을 측정한 도입 센터</div>
       </div>
     </div>
   </div>
@@ -809,7 +810,7 @@ table.cmp{flex:1;width:100%;border-collapse:separate;border-spacing:0}
 <!-- 05 트랙션 -->
 <section class="slide ch2" data-ch="2" data-title="트랙션">
   <div class="head">
-    <h2 class="hl" data-hd="title">ARR은 1년 만에 4.5배 늘어 18억 원이 됨</h2>
+    <h2 class="hl" data-hd="title">ARR은 1년 만에 4.5배로 증가해 18억 원임</h2>
     <p class="sub" data-hd="sub">분기 말 ARR과 유료 센터 수(억 원, 곳, 2025년 3분기~2026년 3분기)</p>
   </div>
   <div class="body" data-hd="body">
@@ -863,7 +864,7 @@ table.cmp{flex:1;width:100%;border-collapse:separate;border-spacing:0}
         <div class="mr som"><div class="lab"><span class="pill t">SOM</span>2028년 목표 1,200곳<em>SAM의 23%</em></div><div class="bar"><div class="fill" data-v="69"></div><span class="v">69<small>억 원</small></span></div></div>
       </div>
       <div class="why">
-        <h3><i></i>왜 지금인가</h3>
+        <h3><i></i>시장 진입 근거</h3>
         <div class="w"><span>20명 이상 센터 비중</span><b>33<small>%</small></b><em>2023년 22%에서 상승, 배정 경우의 수 증가</em></div>
         <div class="w"><span>결근 대체 요청</span><b>28<small>건/월</small></b><em>센터 1곳 기준, 주 5시간 ÷ 47분의 월 환산</em></div>
       </div>
@@ -875,13 +876,13 @@ table.cmp{flex:1;width:100%;border-collapse:separate;border-spacing:0}
 <!-- 08 경쟁 -->
 <section class="slide ch3" data-ch="3" data-title="경쟁">
   <div class="head">
-    <h2 class="hl" data-hd="title">비교 대상 중 배정과 결근 대체를 모두 자동화한 곳은 고루뿐임</h2>
+    <h2 class="hl" data-hd="title">비교 대상 중 배정과 결근 대체를 모두 자동화한 제품은 고루가 유일함</h2>
     <p class="sub" data-hd="sub">대안별 기능 지원 여부와 센터 월 비용(2026년 8월 기준)</p>
   </div>
   <div class="body" data-hd="body">
     <div class="cmp-wrap">
     <!-- 설문 막대: 폭 = hit ÷ base × 100%. 스크립트가 DATA.survey로 맞춤 -->
-    <div class="svy" id="svy"><span>청구 소프트웨어를 쓰는 응답 센터 <span id="svyBase"></span>곳 중 배정을 엑셀과 전화로 하는 곳</span><div class="trk"><i id="svyBar"></i></div><b id="svyPct"></b></div>
+    <div class="svy" id="svy"><span>청구 소프트웨어를 사용하는 응답 센터 <span id="svyBase"></span>곳 중 배정을 엑셀과 전화로 처리하는 곳</span><div class="trk"><i id="svyBar"></i></div><b id="svyPct"></b></div>
     <table class="cmp">
       <thead><tr><th style="width:30%">대안 (가상 제품명)</th><th>자동 배정</th><th>결근 대체 추천</th><th>장기요양 청구 연동</th><th>센터 월 비용</th></tr></thead>
       <tbody>
@@ -921,7 +922,7 @@ table.cmp{flex:1;width:100%;border-collapse:separate;border-spacing:0}
       </div>
     </div>
   </div>
-  <p class="src">출처: 고루랩스 인사 기록(가상 데이터), 2026년 11월 기준. 직원 수는 경영진 4명을 뺀 인원</p>
+  <p class="src">출처: 고루랩스 인사 기록(가상 데이터), 2026년 11월 기준. 직원 수는 경영진 4명을 제외한 인원</p>
 </section>
 
 <!-- 10 마무리 -->
@@ -983,7 +984,7 @@ const DATA = {
   // 월 매출총이익(만 원), CAC(만 원), 표시 개월 수
   // churn = 월 이탈률(%). 점선 꺾은선 = 누적 기대 이익 Σ gp × (1 − churn)^(m − 1)
   payback: { gp: 38.4, cac: 268, months: 12, churn: 1.1 },
-  // 경쟁 장 설문: 청구 소프트웨어 사용 응답 센터(base) 중 배정을 엑셀과 전화로 하는 곳(hit)
+  // 경쟁 장 설문: 청구 소프트웨어 사용 응답 센터(base) 중 배정을 엑셀과 전화로 처리하는 곳(hit)
   survey: { base: 98, hit: 79 },
   market: { scaleMax: 922 },
   funds: [36, 15, 9],
@@ -1247,7 +1248,7 @@ const DATA = {
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1375,7 +1376,8 @@ const DATA = {
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1398,6 +1400,20 @@ const DATA = {
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

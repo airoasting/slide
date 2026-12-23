@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -65,7 +65,7 @@
 | 변수 | 값 | 쓰는 곳 |
 |---|---|---|
 | `--sand` | `#EFE6D6` | 기본 캔버스, 노드 내부 마스킹 채움 |
-| `--ivory` | `#F8F2E6` | 리듬용 밝은 장(`.slide.ivory`): 요약, 동인 비교, 직급, 퀵윈 |
+| `--ivory` | `#F8F2E6` | 리듬용 밝은 장(`.slide.ivory`): 요약, 동인 비교, 직급, 단기 과제 |
 | `--ink` | `#3A3024` | 본문 글자, 2px 윤곽선, 다크 장 배경(`.slide.ink`) |
 | `--muted` | `#554A3A` | 보조 글, 축 라벨, 점선 연결, 출처 (샌드 위 7:1 이상) |
 | `--rule` | `#BFB094` | 하단 룰, 격자, 행 구분선, 패널 세로 룰 (선은 2px로 그음) |
@@ -144,7 +144,7 @@
 | 08 | 리드타임 브리지 | 폭포 차트(JS). 속도 개선은 실선, 범위 조정은 점선 막대, 위에 묶음 괄호와 합계 + TO-BE 결재선 패널과 막대 범례 | `#bridge`, `.seg`, `.seg-scope`, `.seg-acc`, `.brk`, `.drop`, `.p-row`, `.lg.box` |
 | 09 | 이해관계자 | 허브와 4개 집단 블록(우려 비율 막대, 우려, 대응, JS) | `#people`, `.t-big`, `.trk`, `.trk-acc`, `.conn.acc` |
 | 10 | 로드맵 | 다크 간트(단계 알약, 마일스톤 마름모, 목표 꺾은선) | `.slide.ink`, `.pill`, `.mk-dark`, `.kline`, `.pin-acc` |
-| 11 | 퀵윈 | 2×2 효과·부담 버블(사분면 라벨 한글) + 90일 표 | `.bub`, `.b-acc`, `.ring-acc`, `.qw-row` |
+| 11 | 단기 과제 | 2×2 효과·부담 버블(사분면 라벨 한글) + 90일 표 | `.bub`, `.b-acc`, `.ring-acc`, `.qw-row` |
 | 12 | 마무리 | 결론 문장 + 다음 단계 3행 + 성과 기준 4칸 | `.closing`, `.cl-ttl`, `.nx-row`, `.kpi`, `.kpi-c.is-acc` |
 
 ### 3.1 선택 가이드
@@ -172,13 +172,13 @@
 - 서브타이틀은 명사형이다. 문장이 아니고 `~함`, `~임`, `~다` 같은 종결이 없다. 이 장이 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 1줄에 적는다. 좋은 예: "결재 6단계별 평균 대기일(일, 2026년 1~9월 품의 3,940건)", "본부별 조직 몰입도 점수 변화(점, 2023년과 2026년)". 나쁜 예: "관리 직책은 212개에서 158개로 54개 감소함"(문장).
 - 서브타이틀 문장에 담던 숫자와 근거는 버리지 않고 콘텐츠 영역 안(패널 본문, 다이어그램 아래 주석 줄, 라벨)으로 옮긴다. 헤드라인과 겹치면 지운다.
 - 본문 문장은 `~함`, `~임`으로 끝낸다. 한 문장 60자 이내다. 라벨, 축 이름, 카드 제목은 명사구다.
-- 슬라이드 카피에 `~습니다`, `~입니다`, `~합니다`를 쓰지 않는다. (사용자에게 보내는 답변은 반대로 `~습니다`, `~입니다`로 쓴다. §9 참고.)
+- 슬라이드 카피에 `~습니다`, `~입니다`, `~합니다`를 쓰지 않는다. 직접 인용, 편지, 사과, 감사 인사는 예외로 `~습니다` 높임말을 쓴다. (사용자에게 보내는 답변은 반대로 `~습니다`, `~입니다`로 쓴다. §9 참고.)
 - em dash(U+2014), en dash(U+2013)를 쓰지 않는다. 쉼표, 쌍점, 괄호로 끊는다.
 - 사물 주어에 사람 동사("구조가 막았다"), 은유 주어("열쇠는", "갈림길은"), 신조어를 쓰지 않는다. "혁신적", "획기적", "시너지", 느낌표, 이모지도 쓰지 않는다.
 - 차트 제목이 곧 결론이다. 축과 범례에 단위를 쓰고, 막대는 0에서 시작하며, 잘린 축은 "축은 45점부터"처럼 밝힌다.
 - 모든 수치 장에 `출처:` 한 줄을 바닥글 왼쪽 `.src`에 단다. 필요하면 `주:`를 앞에 둔다.
 - 슬라이드의 데이터가 보여 주지 않는 인과를 쓰지 않는다. 예: 몰입도와 이직률은 결재 속도와의 인과가 확인되기 전까지 목표가 아닌 관찰 지표로 둔다.
-- 숫자는 덱 전체에서 맞물려야 한다. 샘플 기준값: 인원 1,480명(생산 760, 영업 340, R&D 210, 경영지원 170), 몰입도 63점 → 54점(인원 가중 평균), 퇴사 192명(13.0%) 중 생산 118명, 결재 대기 1.2+2.1+3.4+8.2+2.6+1.5 = 19.0일, 본부장 승인 8.2일 = 43%, 관리 직책 212개 → 158개(54명 전환, 본부장 6 + 팀장 152), 구성원 1,268명, 리드타임 목표 19 → 14(1분기) → 12(5월) → 10(9월) → 8일(12월). 브리지: 19.0 − 4.9(본부장 8.2 → 3.3) − 2.0(협의 3.4 → 1.4) = 처리 속도 개선 6.9일, 이어서 − 2.6(재무 검토를 결재 후 사후 점검으로 이동, 2.6일은 결재 뒤에 남음) − 1.5(대표 결재 대상 6%를 별도 트랙으로 분리, 대상 건 기준 약 25일) = 범위 조정 4.1일, 결과 8.0일. 권한 위임은 팀장 위임 4개(품의의 45%)와 본부장 위임 1개(신제품 출시 일정)이고 조직 신설과 폐지는 유지다. TO-BE 8.0일 = 결재선 3단계 6.6일(기안 1.2 + 팀장 2.1 + 본부장 3.3) + 유관부서 협의 1.4일(결재 단계가 아니므로 "3단계"에 세지 않지만, 본부장 승인 전에 끝나야 해 기간에 더해짐을 08 패널에 적음). 퀵윈 중 팀장 전결 한도 상향은 위임전결 규정 부분 개정(2월)이고 전면 위임 규정은 4월 시행이므로 "규정 개정 없이"라고 쓰지 않는다. 숫자는 단어 단위 앞에서 띄운다("5천만 원", "54억 원"), 개월, 명, 일, %는 붙인다. 본부장 3.3일 = 위임 사안 45%는 0일, 나머지 55% × 6.0일.
+- 숫자는 덱 전체에서 맞물려야 한다. 샘플 기준값: 인원 1,480명(생산 760, 영업 340, R&D 210, 경영지원 170), 몰입도 63점 → 54점(인원 가중 평균), 퇴사 192명(13.0%) 중 생산 118명, 결재 대기 1.2+2.1+3.4+8.2+2.6+1.5 = 19.0일, 본부장 승인 8.2일 = 43%, 관리 직책 212개 → 158개(54명 전환, 본부장 6 + 팀장 152), 구성원 1,268명, 리드타임 목표 19 → 14(1분기) → 12(5월) → 10(9월) → 8일(12월). 브리지: 19.0 − 4.9(본부장 8.2 → 3.3) − 2.0(협의 3.4 → 1.4) = 처리 속도 개선 6.9일, 이어서 − 2.6(재무 검토를 결재 후 사후 점검으로 이동, 2.6일은 결재 뒤에 남음) − 1.5(대표 결재 대상 6%를 별도 트랙으로 분리, 대상 건 기준 약 25일) = 범위 조정 4.1일, 결과 8.0일. 권한 위임은 팀장 위임 4개(품의의 45%)와 본부장 위임 1개(신제품 출시 일정)이고 조직 신설과 폐지는 유지다. TO-BE 8.0일 = 결재선 3단계 6.6일(기안 1.2 + 팀장 2.1 + 본부장 3.3) + 유관부서 협의 1.4일(결재 단계가 아니므로 "3단계"에 세지 않지만, 본부장 승인 전에 끝나야 해 기간에 더해짐을 08 패널에 적음). 단기 과제 중 팀장 전결 한도 상향은 위임전결 규정 부분 개정(2월)이고 전면 위임 규정은 4월 시행이므로 "규정 개정 없이"라고 쓰지 않는다. 숫자는 단어 단위 앞에서 띄운다("5천만 원", "54억 원"), 개월, 명, 일, %는 붙인다. 본부장 3.3일 = 위임 사안 45%는 0일, 나머지 55% × 6.0일.
 - 바닥글 오른쪽 `.doc`에는 문서 라벨만 둔다. 쪽 번호는 넣지 않는다. 쪽수는 조작 바에만 보인다.
 - 표지에는 `{회사 이름}` 락업(`.lockup`)을 반드시 둔다. 마무리는 결론 문장 + 다음 단계 3개로 닫는다. "감사합니다", "Q&A"로 닫지 않는다.
 
@@ -259,7 +259,7 @@
 2. `.slide` 중 `.active`가 처음 한 장뿐이고 `window.showSlide`가 있는가.
 3. 슬라이드 안에 쪽 번호가 없고(쪽수는 조작 바에만), 쪽 참조를 스크립트에 맡겼는가. 1600×900에서 주석과 출처는 12px(굵기 400)로 같고, 그 밖에 15px(0.95cqw) 미만 글자가 없는가. 보조 글이 4.5:1 이상인가.
 4. 모든 제목이 `~함`, `~임`으로 끝나고 공백 빼고 28자 이내인가. 콘텐츠 장 제목이 모두 한 줄(공백 제외 약 28자 이내)인가.
-5. em dash, en dash가 0개인가. `~습니다`, `~입니다`가 슬라이드에 없는가.
+5. em dash, en dash가 0개인가. `~습니다`, `~입니다`가 슬라이드에 없는가(직접 인용, 편지, 사과, 감사 인사 제외).
 6. 본문 장마다 시각 형식이 다르고, 이웃 장이 같은 배치를 쓰지 않는가.
 7. 테라코타가 장마다 결론 한 곳에만 있는가.
 8. 교차 핀이 크롬과 결론 지점에 있는가.
@@ -288,12 +288,12 @@ PPTX 모드 추가 점검:
 
 - 색: sand `RGBColor(0xEF,0xE6,0xD6)`, ivory `(0xF8,0xF2,0xE6)`, ink `(0x3A,0x30,0x24)`, muted `(0x5E,0x53,0x42)`, rule `(0xBF,0xB0,0x94)`, terra `(0xB9,0x62,0x3A)`. 옅은 채움은 terra에 투명도 84~92%를 준다.
 - 폰트: 모든 글자를 `Pretendard` 하나로 쓴다(제목 Medium, 큰 숫자 Regular, 라벨 Medium). `<a:latin>`과 `<a:ea>`를 모두 Pretendard로 지정한다. 미설치 환경에서는 OS 기본 폰트로 폴백된다고 사용자에게 알린다.
-- 크기 환산: 1cqw ≈ 0.1333in. 제목 2.3cqw ≈ 22pt, 표지 4.5cqw ≈ 43pt, 패널 숫자 6.4cqw ≈ 61pt.
+- 크기 환산: 1cqw ≈ 0.1333in = 9.6pt. 표지 제목 43pt, 제목 27pt, 서브타이틀 14pt, 본문 10pt, 패널 숫자 61pt.
 
 ### 10.3 데코레이션 매핑
 
 - 교차 핀: 0.75pt 가로·세로 선 + 회전 정사각형(마름모) 윤곽 + 테라코타 마름모. 모든 장 오른쪽 위(중심 12.2in, 0.6in)에 둔다.
-- 바닥글: y 6.95in에 0.75pt `rule` 선, 왼쪽 출처 8pt, 오른쪽 문서 라벨 8pt. 쪽 번호는 넣지 않는다.
+- 바닥글: y 6.95in에 0.75pt `rule` 선, 왼쪽 출처 7pt, 오른쪽 문서 라벨 9pt. 쪽 번호는 넣지 않는다.
 - 선 굵기: 기본 1.5pt, 강조 2pt, 슬로프 강조 계열 3pt. 1pt 아래 헤어라인은 쓰지 않는다.
 
 ### 10.4 레이아웃 매핑
@@ -475,7 +475,7 @@ svg text{font-family:var(--f-sans);fill:var(--ink)}
 .p-num{font-weight:400;font-size:6.4cqw;line-height:.95;letter-spacing:-.04em}
 .p-num small{font-size:1.6cqw;font-weight:400;letter-spacing:0;margin-left:.3cqw}
 .p-head{margin:0;font-weight:500;font-size:1.25cqw;line-height:1.45}
-.p-body{margin:0;font-size:1.02cqw;line-height:1.6;font-weight:450;color:var(--muted)}
+.p-body{margin:0;word-break:keep-all;font-size:1.02cqw;line-height:1.6;font-weight:450;color:var(--muted)}
 .p-row{display:flex;justify-content:space-between;gap:1cqw;border-top:1px solid var(--rule);padding-top:1cqh;font-size:1cqw}
 .p-row span{color:var(--muted);font-weight:500} .p-row b{font-weight:500;font-family:var(--f-mono); font-variant-numeric: tabular-nums;}
 .legend{display:flex;flex-direction:column;gap:.8cqh;margin-top:auto;font-size:.95cqw;font-weight:500;color:var(--muted)}
@@ -657,7 +657,7 @@ svg text{font-family:var(--f-sans);fill:var(--ink)}
 <section class="slide ivory" data-id="summary">
 <div class="kicker" data-k="EXECUTIVE SUMMARY"></div><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><line x1="0" y1="12" x2="24" y2="12"/><line x1="12" y1="0" x2="12" y2="24"/><polygon class="pin-o" points="12,5 19,12 12,19 5,12"/><polygon class="pin-i" points="12,9.2 14.8,12 12,14.8 9.2,12"/></svg><header class="hd"><h2 class="ttl" data-hd="title">진단으로 확인한 핵심 병목은 본부장 승인 단계임</h2><p class="sub" data-hd="sub">진단 결과 4개 영역별 핵심 지표(조직 진단 TF, 2026년 9~11월)</p></header><footer class="foot"><span class="src">출처: 청람식품 조직 진단 TF (2026.09~11), 전 직원 설문 n=1,212</span><span class="doc">청람식품 조직 진단 2026</span></footer>
 <!-- 쪽 참조(p.NN)는 data-ref에 적은 장의 data-id로 스크립트가 계산함 -->
-<div class="body spine" data-hd="body"><div class="sp-line"></div><div class="sp-row"><div class="sp-mk"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon class="mk" points="10,3 17,10 10,17 3,10"/></svg></div><div class="sp-lab"><span>01</span>증상</div><div class="sp-num">54<small>점</small></div><div class="sp-txt">몰입도는 3년간 9점 하락했고 이직률은 13.0%임</div><div class="sp-pg" data-ref="symptoms,survey"></div></div><div class="sp-row"><div class="sp-mk"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon class="mk" points="10,3 17,10 10,17 3,10"/></svg></div><div class="sp-lab"><span>02</span>핵심 병목</div><div class="sp-num">19<small>일</small></div><div class="sp-txt">결재 6단계 중 본부장 승인 대기에 8.2일(43%)이 걸림</div><div class="sp-pg" data-ref="flow"></div></div><div class="sp-row is-acc"><div class="sp-mk"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon class="mk" points="10,3 17,10 10,17 3,10"/></svg></div><div class="sp-lab"><span>03</span>처방</div><div class="sp-num">8<small>일</small></div><div class="sp-txt">처리 속도 개선 6.9일과 범위 조정 4.1일을 더해 8일로 줄임</div><div class="sp-pg" data-ref="roles,bridge"></div></div><div class="sp-row"><div class="sp-mk"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon class="mk" points="10,3 17,10 10,17 3,10"/></svg></div><div class="sp-lab"><span>04</span>실행</div><div class="sp-num">12<small>개월</small></div><div class="sp-txt">보직 전환 54명 면담부터 시작해 4단계로 실행함</div><div class="sp-pg" data-ref="people,quickwin"></div></div></div>
+<div class="body spine" data-hd="body"><div class="sp-line"></div><div class="sp-row"><div class="sp-mk"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon class="mk" points="10,3 17,10 10,17 3,10"/></svg></div><div class="sp-lab"><span>01</span>증상</div><div class="sp-num">54<small>점</small></div><div class="sp-txt">몰입도는 3년간 9점 하락했고 이직률은 13.0%임</div><div class="sp-pg" data-ref="symptoms,survey"></div></div><div class="sp-row"><div class="sp-mk"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon class="mk" points="10,3 17,10 10,17 3,10"/></svg></div><div class="sp-lab"><span>02</span>핵심 병목</div><div class="sp-num">19<small>일</small></div><div class="sp-txt">결재 6단계 중 본부장 승인 대기에 8.2일(43%)이 걸림</div><div class="sp-pg" data-ref="flow"></div></div><div class="sp-row is-acc"><div class="sp-mk"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon class="mk" points="10,3 17,10 10,17 3,10"/></svg></div><div class="sp-lab"><span>03</span>처방</div><div class="sp-num">8<small>일</small></div><div class="sp-txt">처리 속도 개선 6.9일과 범위 조정 4.1일을 합쳐 8일로 단축함</div><div class="sp-pg" data-ref="roles,bridge"></div></div><div class="sp-row"><div class="sp-mk"><svg viewBox="0 0 20 20" aria-hidden="true"><polygon class="mk" points="10,3 17,10 10,17 3,10"/></svg></div><div class="sp-lab"><span>04</span>실행</div><div class="sp-num">12<small>개월</small></div><div class="sp-txt">보직 전환 54명 면담부터 시작해 4단계로 실행함</div><div class="sp-pg" data-ref="people,quickwin"></div></div></div>
 </section>
 <section class="slide" data-id="symptoms">
 <div class="kicker" data-k="SYMPTOMS"></div><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><line x1="0" y1="12" x2="24" y2="12"/><line x1="12" y1="0" x2="12" y2="24"/><polygon class="pin-o" points="12,5 19,12 12,19 5,12"/><polygon class="pin-i" points="12,9.2 14.8,12 12,14.8 9.2,12"/></svg><header class="hd"><h2 class="ttl" data-hd="title">3년간 몰입도 하락 폭이 가장 큰 곳은 생산본부(−14점)임</h2><p class="sub" data-hd="sub">본부별 조직 몰입도 점수 변화(점, 2023년과 2026년)</p></header><footer class="foot"><span class="src">주: 본부별 점수의 인원 가중 평균이 전사 점수임 &nbsp;출처: 청람식품 연례 조직문화 설문 (2023~2026)</span><span class="doc">청람식품 조직 진단 2026</span></footer>
@@ -683,7 +683,7 @@ svg text{font-family:var(--f-sans);fill:var(--ink)}
 <line class="grid" x1="300" y1="44" x2="300" y2="500"/><text class="t-mono" x="300" y="30" text-anchor="middle">30</text><line class="grid" x1="476" y1="44" x2="476" y2="500"/><text class="t-mono" x="476" y="30" text-anchor="middle">40</text><line class="grid" x1="652" y1="44" x2="652" y2="500"/><text class="t-mono" x="652" y="30" text-anchor="middle">50</text><line class="grid" x1="828" y1="44" x2="828" y2="500"/><text class="t-mono" x="828" y="30" text-anchor="middle">60</text><line class="grid" x1="1004" y1="44" x2="1004" y2="500"/><text class="t-mono" x="1004" y="30" text-anchor="middle">70</text><line class="grid" x1="1180" y1="44" x2="1180" y2="500"/><text class="t-mono" x="1180" y="30" text-anchor="middle">80</text><line class="row" x1="0" y1="103" x2="1424" y2="103"/><text class="t-acc-b" x="0" y="80">의사결정 속도</text><line class="bar-acc" x1="440.8" y1="74" x2="880.8" y2="74"/><circle class="ring" cx="880.8" cy="74" r="8"/><circle class="dot-acc" cx="440.8" cy="74" r="7"/><text class="t-num" x="424.8" y="79" text-anchor="end">38</text><text class="t-mono" x="896.8" y="79">63</text><text class="t-gap-acc" x="1410" y="81" text-anchor="end">−25</text><line class="row" x1="0" y1="161" x2="1424" y2="161"/><text class="t-lab" x="0" y="138">업무 자율</text><line class="bar" x1="599.2" y1="132" x2="845.6" y2="132"/><circle class="ring" cx="845.6" cy="132" r="8"/><circle class="dot-ink" cx="599.2" cy="132" r="7"/><text class="t-num" x="583.2" y="137" text-anchor="end">47</text><text class="t-mono" x="861.6" y="137">61</text><text class="t-gap" x="1410" y="139" text-anchor="end">−14</text><line class="row" x1="0" y1="219" x2="1424" y2="219"/><text class="t-lab" x="0" y="196">정보 공유</text><line class="bar" x1="634.4" y1="190" x2="863.2" y2="190"/><circle class="ring" cx="863.2" cy="190" r="8"/><circle class="dot-ink" cx="634.4" cy="190" r="7"/><text class="t-num" x="618.4" y="195" text-anchor="end">49</text><text class="t-mono" x="879.2" y="195">62</text><text class="t-gap" x="1410" y="197" text-anchor="end">−13</text><line class="row" x1="0" y1="277" x2="1424" y2="277"/><text class="t-lab" x="0" y="254">성장 기회</text><line class="bar" x1="687.2" y1="248" x2="845.6" y2="248"/><circle class="ring" cx="845.6" cy="248" r="8"/><circle class="dot-ink" cx="687.2" cy="248" r="7"/><text class="t-num" x="671.2" y="253" text-anchor="end">52</text><text class="t-mono" x="861.6" y="253">61</text><text class="t-gap" x="1410" y="255" text-anchor="end">−9</text><line class="row" x1="0" y1="335" x2="1424" y2="335"/><text class="t-lab" x="0" y="312">리더 신뢰</text><line class="bar" x1="757.6" y1="306" x2="898.4" y2="306"/><circle class="ring" cx="898.4" cy="306" r="8"/><circle class="dot-ink" cx="757.6" cy="306" r="7"/><text class="t-num" x="741.6" y="311" text-anchor="end">56</text><text class="t-mono" x="914.4" y="311">64</text><text class="t-gap" x="1410" y="313" text-anchor="end">−8</text><line class="row" x1="0" y1="393" x2="1424" y2="393"/><text class="t-lab" x="0" y="370">보상 공정성</text><line class="bar" x1="740" y1="364" x2="828" y2="364"/><circle class="ring" cx="828" cy="364" r="8"/><circle class="dot-ink" cx="740" cy="364" r="7"/><text class="t-num" x="724" y="369" text-anchor="end">55</text><text class="t-mono" x="844" y="369">60</text><text class="t-gap" x="1410" y="371" text-anchor="end">−5</text><line class="row" x1="0" y1="451" x2="1424" y2="451"/><text class="t-lab" x="0" y="428">동료 협력</text><line class="bar" x1="968.8" y1="422" x2="933.6" y2="422"/><circle class="ring" cx="933.6" cy="422" r="8"/><circle class="dot-ink" cx="968.8" cy="422" r="7"/><text class="t-num" x="984.8" y="427">68</text><text class="t-mono" x="917.6" y="427" text-anchor="end">66</text><text class="t-gap" x="1410" y="429" text-anchor="end">+2</text><line class="row" x1="0" y1="509" x2="1424" y2="509"/><text class="t-lab" x="0" y="486">직무 의미</text><line class="bar" x1="1021.6" y1="480" x2="1004" y2="480"/><circle class="ring" cx="1004" cy="480" r="8"/><circle class="dot-ink" cx="1021.6" cy="480" r="7"/><text class="t-num" x="1037.6" y="485">71</text><text class="t-mono" x="988" y="485" text-anchor="end">70</text><text class="t-gap" x="1410" y="487" text-anchor="end">+1</text></svg></div>
 </section>
 <section class="slide" data-id="flow">
-<div class="kicker" data-k="DECISION FLOW"></div><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><line x1="0" y1="12" x2="24" y2="12"/><line x1="12" y1="0" x2="12" y2="24"/><polygon class="pin-o" points="12,5 19,12 12,19 5,12"/><polygon class="pin-i" points="12,9.2 14.8,12 12,14.8 9.2,12"/></svg><header class="hd"><h2 class="ttl" data-hd="title">본부장 승인 대기는 두 번째로 긴 협의 대기의 2.4배임</h2><p class="sub" data-hd="sub">결재 6단계별 평균 대기일(일, 2026년 1~9월 품의 3,940건)</p></header><footer class="foot"><span class="src">주: 단계별 대기일은 전 품의 평균, 대표 결재는 품의의 6%만 거침 &nbsp;출처: 전자결재 로그 분석 (2026.01~09, 품의 3,940건)</span><span class="doc">청람식품 조직 진단 2026</span></footer>
+<div class="kicker" data-k="DECISION FLOW"></div><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><line x1="0" y1="12" x2="24" y2="12"/><line x1="12" y1="0" x2="12" y2="24"/><polygon class="pin-o" points="12,5 19,12 12,19 5,12"/><polygon class="pin-i" points="12,9.2 14.8,12 12,14.8 9.2,12"/></svg><header class="hd"><h2 class="ttl" data-hd="title">본부장 승인 대기는 두 번째로 긴 협의 대기의 2.4배임</h2><p class="sub" data-hd="sub">결재 6단계별 평균 대기일(일, 2026년 1~9월 품의 3,940건)</p></header><footer class="foot"><span class="src">주: 단계별 대기일은 전 품의 평균, 대표 결재는 품의의 6%에만 해당 &nbsp;출처: 전자결재 로그 분석 (2026.01~09, 품의 3,940건)</span><span class="doc">청람식품 조직 진단 2026</span></footer>
 <div class="body" data-hd="body">
 <!-- 흐름: 노드 x = 17 + i × 240 (폭 190). 비례 띠 x0 = 40, 폭 = 일수 × 1344 / 19.0, 눈금 5일 = 353.7 -->
 <svg viewBox="0 0 1424 520" preserveAspectRatio="xMidYMid meet" aria-label="결재 단계별 대기일">
@@ -703,7 +703,7 @@ svg text{font-family:var(--f-sans);fill:var(--ink)}
 </svg></div>
 <aside class="panel"><div class="p-lab">APPROVAL LINE</div><div class="p-num">3<small>단계</small></div>
 <p class="p-head">매니저, 팀장, 본부장으로 결재선을 고정함</p>
-<p class="p-body">부장과 차장은 팀장으로, 과장과 대리는 책임으로 통합함. 직책을 내려놓는 54명은 책임 직급으로 전환하고 보상은 2년간 유지함.</p>
+<p class="p-body">부장과 차장은 팀장으로, 과장과 대리는 책임으로 통합함. 보직이 없어지는 54명은 책임 직급으로 전환하고 보상은 2년간 유지함.</p>
 <div class="p-row"><span>관리 직책</span><b>212 → 158개</b></div><div class="p-row"><span>결재 단계</span><b>6 → 3단계</b></div></aside></div>
 </section>
 <section class="slide" data-id="rights">
@@ -722,7 +722,7 @@ svg text{font-family:var(--f-sans);fill:var(--ink)}
 <g id="bridge-g"></g></svg></div>
 <aside class="panel"><div class="p-lab">TO-BE · 결재선 3단계</div><div class="p-num">3.3<small>일</small></div>
 <p class="p-head">본부장 승인 대기를 8.2일에서 3.3일로 단축함</p>
-<p class="p-body">위임 사안(품의의 45%)은 본부장 단계를 거치지 않고, 나머지 55%의 목표는 6.0일임. 협의는 결재 단계에서 빠지지만 승인 전에 끝내야 해 리드타임에 1.4일이 남음.</p>
+<p class="p-body">위임 사안(품의의 45%)은 본부장 단계를 거치지 않고, 나머지 55%의 목표는 6.0일임. 협의는 결재 단계에서 제외되지만 승인 전에 완료해야 하므로 1.4일이 남음.</p>
 <div class="p-row"><span>결재선 3단계 (기안, 팀장, 본부장)</span><b>6.6일</b></div><div class="p-row"><span>유관부서 협의 (승인 전 완료)</span><b>1.4일</b></div><div class="p-row"><span>결재 후 재무 사후 점검</span><b>2.6일</b></div><div class="p-row"><span>대표 결재 대상 6%</span><b>별도 트랙</b></div>
 <div class="legend"><span><i class="lg box"></i>처리 속도 개선</span><span><i class="lg box dash"></i>범위 조정 (결재선 밖)</span></div></aside></div>
 </section>
@@ -740,11 +740,11 @@ svg text{font-family:var(--f-sans);fill:var(--ink)}
 <svg viewBox="0 0 1424 500" preserveAspectRatio="xMidYMid meet" aria-label="12개월 변화 로드맵"><text class="t-mono" x="202" y="30" text-anchor="middle">1월</text><line class="grid" x1="150" y1="44" x2="150" y2="480"/><text class="t-mono" x="306" y="30" text-anchor="middle">2월</text><line class="grid" x1="254" y1="44" x2="254" y2="480"/><text class="t-mono" x="410" y="30" text-anchor="middle">3월</text><line class="grid" x1="358" y1="44" x2="358" y2="480"/><text class="t-mono" x="514" y="30" text-anchor="middle">4월</text><line class="grid" x1="462" y1="44" x2="462" y2="480"/><text class="t-mono" x="618" y="30" text-anchor="middle">5월</text><line class="grid" x1="566" y1="44" x2="566" y2="480"/><text class="t-mono" x="722" y="30" text-anchor="middle">6월</text><line class="grid" x1="670" y1="44" x2="670" y2="480"/><text class="t-mono" x="826" y="30" text-anchor="middle">7월</text><line class="grid" x1="774" y1="44" x2="774" y2="480"/><text class="t-mono" x="930" y="30" text-anchor="middle">8월</text><line class="grid" x1="878" y1="44" x2="878" y2="480"/><text class="t-mono" x="1034" y="30" text-anchor="middle">9월</text><line class="grid" x1="982" y1="44" x2="982" y2="480"/><text class="t-mono" x="1138" y="30" text-anchor="middle">10월</text><line class="grid" x1="1086" y1="44" x2="1086" y2="480"/><text class="t-mono" x="1242" y="30" text-anchor="middle">11월</text><line class="grid" x1="1190" y1="44" x2="1190" y2="480"/><text class="t-mono" x="1346" y="30" text-anchor="middle">12월</text><line class="grid" x1="1294" y1="44" x2="1294" y2="480"/><line class="grid" x1="1398" y1="44" x2="1398" y2="480"/><text class="t-lab" x="0" y="100">단계</text><rect class="pill" x="156" y="72" width="196" height="46" rx="23"/><text class="t-node" x="254" y="101" text-anchor="middle">설계와 공유</text><rect class="pill" x="364" y="72" width="300" height="46" rx="23"/><text class="t-node" x="514" y="101" text-anchor="middle">시범 운영 (생산, 영업)</text><rect class="pill" x="676" y="72" width="404" height="46" rx="23"/><text class="t-node" x="878" y="101" text-anchor="middle">전사 확대</text><rect class="pill" x="1092" y="72" width="300" height="46" rx="23"/><text class="t-node" x="1242" y="101" text-anchor="middle">정착과 평가</text><text class="t-lab" x="0" y="214">마일스톤</text><line class="ax" x1="150" y1="210" x2="1398" y2="210"/><polygon class="mk-dark" points="358,201 367,210 358,219 349,210"/><text class="t-lab" x="358" y="188" text-anchor="middle">직급 체계 확정</text><polygon class="mk-dark" points="462,201 471,210 462,219 453,210"/><text class="t-lab" x="462" y="246" text-anchor="middle">위임 규정 시행</text><polygon class="mk-dark" points="670,201 679,210 670,219 661,210"/><text class="t-lab" x="670" y="188" text-anchor="middle">시범 평가</text><polygon class="mk-dark" points="1086,201 1095,210 1086,219 1077,210"/><text class="t-lab" x="1086" y="246" text-anchor="middle">전사 적용</text><polygon class="mk-dark" points="1398,201 1407,210 1398,219 1389,210"/><text class="t-lab" x="1398" y="188" text-anchor="end">최종 점검</text><text class="t-lab" x="0" y="350">리드타임</text><text class="t-mono" x="0" y="374">(일)</text><polyline class="kline" points="150,337 462,372 670,386 1086,400 1398,414"/><circle class="kdot" cx="150" cy="337" r="6"/><text class="t-num" x="164" y="325">19일</text><circle class="kdot" cx="462" cy="372" r="6"/><text class="t-num" x="476" y="360">14일</text><circle class="kdot" cx="670" cy="386" r="6"/><text class="t-num" x="684" y="374">12일</text><circle class="kdot" cx="1086" cy="400" r="6"/><text class="t-num" x="1100" y="388">10일</text><line class="cross-acc" x1="1398" y1="380" x2="1398" y2="448"/><polygon class="pin-acc" points="1398,402 1410,414 1398,426 1386,414"/><text class="t-acc-b" x="1388" y="456" text-anchor="end">목표 8일 (범위 조정 4.1일 포함)</text></svg></div>
 </section>
 <section class="slide ivory" data-id="quickwin">
-<div class="kicker" data-k="QUICK WINS"></div><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><line x1="0" y1="12" x2="24" y2="12"/><line x1="12" y1="0" x2="12" y2="24"/><polygon class="pin-o" points="12,5 19,12 12,19 5,12"/><polygon class="pin-i" points="12,9.2 14.8,12 12,14.8 9.2,12"/></svg><header class="hd"><h2 class="ttl" data-hd="title">90일 퀵윈 4개로 리드타임을 19일에서 14일로 줄임</h2><p class="sub" data-hd="sub">과제별 실행 부담과 기대 효과(점, 10점 척도)와 90일 계획(2027년 1분기)</p></header><footer class="foot"><span class="src">주: 원 크기 = 연간 결재 건수 영향 규모, 평가는 TF와 본부장 6명의 합의 점수 &nbsp;출처: 조직개발 TF 과제 평가 워크숍 (2026.11)</span><span class="doc">청람식품 조직 진단 2026</span></footer>
+<div class="kicker" data-k="QUICK WINS"></div><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><line x1="0" y1="12" x2="24" y2="12"/><line x1="12" y1="0" x2="12" y2="24"/><polygon class="pin-o" points="12,5 19,12 12,19 5,12"/><polygon class="pin-i" points="12,9.2 14.8,12 12,14.8 9.2,12"/></svg><header class="hd"><h2 class="ttl" data-hd="title">90일 단기 과제 4개로 리드타임을 19일에서 14일로 단축함</h2><p class="sub" data-hd="sub">과제별 실행 부담과 기대 효과(점, 10점 척도)와 90일 계획(2027년 1분기)</p></header><footer class="foot"><span class="src">주: 원 크기 = 연간 결재 건수 영향 규모, 평가는 TF와 본부장 6명의 합의 점수 &nbsp;출처: 조직개발 TF 과제 평가 워크숍 (2026.11)</span><span class="doc">청람식품 조직 진단 2026</span></footer>
 <div class="body split" data-hd="body"><div class="viz">
 <!-- 2×2: x = 70 + 실행 부담(0~10) × 74, y = 460 − 기대 효과(0~10) × 42, 축은 5점에서 교차(x 440, y 250), 눈금 2점 간격(.tick, .t-tick). 반지름은 연간 영향 결재 건수의 제곱근에 비례 -->
 <svg viewBox="0 0 860 520" preserveAspectRatio="xMidYMid meet" aria-label="과제 효과와 부담 매트릭스"><line class="ax" x1="70" y1="250" x2="810" y2="250"/><line class="ax" x1="440" y1="460" x2="440" y2="40"/>
-<text class="t-mono" x="70" y="34">퀵윈</text><text class="t-mono" x="810" y="34" text-anchor="end">대형 과제</text>
+<text class="t-mono" x="70" y="34">단기 과제</text><text class="t-mono" x="810" y="34" text-anchor="end">대형 과제</text>
 <text class="t-mono" x="70" y="484">보완 과제</text><text class="t-mono" x="810" y="484" text-anchor="end">재검토</text>
 <line class="tick" x1="70" y1="244" x2="70" y2="256"/>
 <text class="t-tick" x="76" y="278" text-anchor="start">0</text>
@@ -772,13 +772,13 @@ svg text{font-family:var(--f-sans);fill:var(--ink)}
 <text class="t-mono" x="452" y="64">↑ 기대 효과 (점)</text><circle class="b-acc" cx="144" cy="90.4" r="22"/><circle class="ring-acc" cx="144" cy="90.4" r="30"/><text class="t-acc-b" x="182" y="96.4">결재 단계 임시 지침</text><circle class="bub" cx="232.8" cy="140.8" r="17"/><text class="t-lab" x="259.8" y="146.8">팀장 전결 한도 상향</text><circle class="bub" cx="129.2" cy="182.8" r="15"/><text class="t-lab" x="154.2" y="188.8">협의 부서 2곳 이하 제한</text><circle class="bub" cx="218" cy="220.6" r="13"/><text class="t-lab" x="241" y="226.6">주간 보고 회의 축소</text><circle class="bub" cx="662" cy="90.4" r="24"/><text class="t-lab" x="696" y="96.4">직급 체계 개편</text><circle class="bub" cx="632.4" cy="191.2" r="18"/><text class="t-lab" x="660.4" y="197.2">평가 제도 개편</text><circle class="bub" cx="528.8" cy="359.2" r="12"/><text class="t-lab" x="550.8" y="365.2">사내 메신저 교체</text></svg></div>
 <aside class="panel"><div class="p-lab">90일 계획 · 2027 Q1</div>
 <div class="qw-head"><span>과제</span><span>주관</span><span>완료</span></div><div class="qw-row"><span class="qw-n">결재 단계 임시 지침</span><span class="qw-o">경영기획팀</span><span class="qw-d">1월 2주</span></div><div class="qw-row"><span class="qw-n">팀장 전결 한도 상향</span><span class="qw-o">재무팀</span><span class="qw-d">2월 1주</span></div><div class="qw-row"><span class="qw-n">협의 부서 2곳 이하 제한</span><span class="qw-o">경영기획팀</span><span class="qw-d">2월 3주</span></div><div class="qw-row"><span class="qw-n">주간 보고 회의 축소</span><span class="qw-o">각 본부</span><span class="qw-d">3월 4주</span></div>
-<p class="p-body">전결 한도 상향은 위임전결 규정을 부분 개정해 2월에 먼저 시행함. 나머지 3개는 지침과 회의 운영만 바꿔 시행함. 14일은 TF 추정 목표임. 퀵윈 4개는 실행 부담 2.2점 이하, 기대 효과 5.7점 이상임.</p></aside></div>
+<p class="p-body">전결 한도 상향은 위임전결 규정을 부분 개정해 2월에 먼저 시행함. 나머지 3개는 지침과 회의 운영만 변경해 시행함. 14일은 TF 추정 목표임. 단기 과제 4개는 실행 부담 2.2점 이하, 기대 효과 5.7점 이상임.</p></aside></div>
 </section>
 <section class="slide ink closing" data-id="close" data-hd-skip>
 <div class="lockup">AI ROASTING</div><div class="kicker" data-k="NEXT STEPS"></div><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><line x1="0" y1="12" x2="24" y2="12"/><line x1="12" y1="0" x2="12" y2="24"/><polygon class="pin-o" points="12,5 19,12 12,19 5,12"/><polygon class="pin-i" points="12,9.2 14.8,12 12,14.8 9.2,12"/></svg>
 <div class="cl-l"><h2 class="cl-ttl">결재 리드타임을 12개월 안에<br>19일에서 8일로 단축함</h2>
-<p class="cl-sub">처리 속도 개선 6.9일과 범위 조정 4.1일을 합쳐 11일을 줄임</p></div>
-<div class="cl-r"><div class="p-lab">결정이 필요한 다음 단계</div><div class="nx-row"><span class="nx-d">12월 3주</span><span class="nx-t">경영위원회에 직급과 권한 재설계안 승인을 요청함</span></div><div class="nx-row"><span class="nx-d">2027년 1월 2주</span><span class="nx-t">조직개발 TF 8명을 상설 조직으로 전환함</span></div><div class="nx-row"><span class="nx-d">2027년 1월 말</span><span class="nx-t">보직 전환 54명 면담을 마치고 임시 지침을 시행함</span></div></div>
+<p class="cl-sub">처리 속도 개선 6.9일과 범위 조정 4.1일을 합쳐 총 11일을 단축함</p></div>
+<div class="cl-r"><div class="p-lab">결정이 필요한 다음 단계</div><div class="nx-row"><span class="nx-d">12월 3주</span><span class="nx-t">경영위원회에 직급과 권한 재설계안 승인을 요청함</span></div><div class="nx-row"><span class="nx-d">2027년 1월 2주</span><span class="nx-t">TF 8명을 상설 조직으로 전환하고 임시 지침을 시행함</span></div><div class="nx-row"><span class="nx-d">2027년 1월 말</span><span class="nx-t">보직 전환 대상 54명의 1:1 면담을 완료함</span></div></div>
 <div class="kpi-hd"><i class="pin-mini"></i>12개월 성과 기준</div>
 <div class="kpi">
 <div class="kpi-c is-acc"><div class="kpi-l">결재 리드타임</div><div class="kpi-v">19.0 → 8.0<small>일</small></div><div class="kpi-t">목표, 범위 조정 4.1일 포함, 12월 결재 로그로 확인함</div></div>
@@ -1076,7 +1076,7 @@ var DATA = {
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1204,7 +1204,8 @@ var DATA = {
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1227,6 +1228,20 @@ var DATA = {
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

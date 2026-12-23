@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -196,7 +196,7 @@
 ### 4.5 한국어 표기
 
 - em dash(U+2014), en dash(U+2013)는 0개다. 범위는 `~`, 끊어 읽기는 쉼표와 괄호로 한다.
-- 슬라이드 본문은 `~함`/`~임`으로 끝내고 `~습니다`/`~입니다`를 쓰지 않는다. 한 장 안에서 종결을 섞지 않는다.
+- 슬라이드 본문은 `~함`/`~임`으로 끝내고 `~습니다`/`~입니다`를 쓰지 않는다. 한 장 안에서 종결을 섞지 않는다. 예외는 사람의 말이다. 편지 본문, 직접 인용, 사과, 감사와 끝인사는 말하는 사람의 높임말(`~습니다`)로 쓴다.
 - 번역투, 과장어("혁신적", "획기적"), 이모지를 쓰지 않는다.
 
 ## 5. 보존 / 교체 / 추가
@@ -268,7 +268,7 @@
 7. 장 사이 숫자(합계, 증감, 비율, 반복 수치)가 맞는가.
 8. 각 장의 `data-d`, 여백의 관련 결정 칩, 표지와 결정 요청 장의 근거 쪽이 서로 맞는가.
 9. 1600×900에서 주석과 출처(12px)를 뺀 15px 미만 글자가 없고, 글자가 넘치거나 잘리지 않는가.
-10. em dash·en dash가 0개이고, `~습니다`/`~입니다`가 슬라이드에 없는가.
+10. em dash·en dash가 0개이고, `~습니다`/`~입니다`가 슬라이드에 없는가(직접 인용과 인사말 제외).
 11. 새 색이 없고, 모든 글꼴이 Pretendard 스택인가. 슬라이드 안에 쪽 번호가 없는가(쪽수는 조작 바에만 보인다).
 12. 마지막 장이 결정 요청과 다음 단계로 닫혔는가.
 
@@ -291,7 +291,7 @@ PPTX 모드에서는 추가로 점검한다.
 ### 10.2 토큰 매핑
 
 - 색은 §2.1 hex를 `RGBColor`로 그대로 쓴다. 폰트는 본문, 헤드라인, 번호, 눈금 모두 `Pretendard` 하나로 하고, Latin과 East Asian을 모두 지정한다(`<a:latin>`, `<a:ea>`).
-- 크기: 헤드라인 29pt 볼드, 서브타이틀 16pt 볼드(잉크색), 본문 10.5~11pt, 라벨 10pt 이상, 주석과 출처 7pt(12px), 큰 수치 Light 30~36pt.
+- 크기: 1cqw는 9.6pt, 1600px 화면의 1px은 0.6pt다. 표지 제목 45pt, 헤드라인 27pt 볼드, 서브타이틀 14pt 볼드(잉크색), 본문 10.5~11pt, 라벨 9pt 이상, 주석과 출처 7pt(12px), 큰 수치 Light 25~28pt.
 
 ### 10.3 데코레이션 매핑
 
@@ -303,7 +303,7 @@ PPTX 모드에서는 추가로 점검한다.
 
 | HTML | PPTX 구현 |
 |---|---|
-| 표지 `.cover` | 왼쪽 제목 상자(44pt), 오른쪽 결정 색인 표(칩 + 문장 + 요청), 하단 메타 5칸 |
+| 표지 `.cover` | 왼쪽 제목 상자(45pt), 오른쪽 결정 색인 표(칩 + 문장 + 요청), 하단 메타 5칸 |
 | 요약 `.scr` | 3행 표, 오른쪽 Light 큰 수치, 하단 `--surface` 띠 |
 | 누적 막대 `#ch-mix` | 네이티브 누적 세로 막대, 마지막 EV 점만 포인트, 비중 행은 표 |
 | 브리지 `#ch-bridge` | 표(항목, 값) + 투명 기준 계열 누적 가로 막대 |
@@ -653,15 +653,15 @@ PPTX 모드에서는 추가로 점검한다.
   <div class="body" data-hd="body">
     <aside class="margin">
       <div class="m-q"><span class="m-lab">이 장의 질문</span><p>이번 이사회가 정할 일</p></div>
-      <div class="m-key"><span class="m-lab">핵심 수치</span><b>3<small>건</small></b><span class="cap">의결 안건 (승인 1, 동의 1, 논의 1)</span></div>
+      <div class="m-key"><span class="m-lab">핵심 수치</span><b>3<small>건</small></b><span class="cap">결정 안건 (승인 1, 동의 1, 논의 1)</span></div>
       <div class="m-q"><span class="m-lab">2026E 영업이익</span><p>412억 원, 전년 대비 12.0% 감소</p></div>
       <div class="m-d"><span class="m-lab">관련 결정</span><div class="chips"><span class="dchip"><i>D1</i></span><span class="dchip"><i>D2</i></span><span class="dchip"><i>D3</i></span></div></div>
     </aside>
     <div class="exhibit">
       <div class="scr">
-        <div class="scr-row"><span class="tag">상황</span><div><h3>EV 감속기 매출 비중이 37%까지 높아짐</h3><p>EV 감속기 매출은 2022년 520억 원에서 2026년 2,410억 원으로 4.6배가 됨</p></div><div class="num"><b>37<small>%</small></b><span>2026E 매출 비중</span></div><div class="ref">근거 <span data-ref="s-mix"></span>쪽</div></div>
-        <div class="scr-row"><span class="tag">과제</span><div><h3>EV 라인 가동률이 정비 한계 95%를 넘음</h3><p>2027년 확정 발주 54만 대가 현 생산능력 48만 대보다 6만 대 많음</p></div><div class="num"><b>97<small>%</small></b><span>2026년 10월 가동률</span></div><div class="ref">근거 <span data-ref="s-util"></span>쪽</div></div>
-        <div class="scr-row"><span class="tag">제안</span><div><h3>아산 2공장 증설로 생산능력을 30만 대 늘림</h3><p>세 대안 중 유일하게 2028년 월 수요를 충족하고 2027년 10월 양산을 시작함</p></div><div class="num"><b>820<small>억 원</small></b><span>총 투자액, 2027~2028</span></div><div class="ref">근거 <span data-ref="s-opt"></span>, <span data-ref="s-gantt"></span>쪽</div></div>
+        <div class="scr-row"><span class="tag">상황</span><div><h3>EV 감속기 매출 비중이 37%까지 상승함</h3><p>EV 감속기 매출은 2022년 520억 원에서 2026년 2,410억 원으로 4.6배 규모로 증가함</p></div><div class="num"><b>37<small>%</small></b><span>2026E 매출 비중</span></div><div class="ref">근거 <span data-ref="s-mix"></span>쪽</div></div>
+        <div class="scr-row"><span class="tag">과제</span><div><h3>EV 라인 가동률이 정비 한계 95%를 초과함</h3><p>2027년 확정 발주 54만 대가 현 생산능력 48만 대보다 6만 대 많음</p></div><div class="num"><b>97<small>%</small></b><span>2026년 10월 가동률</span></div><div class="ref">근거 <span data-ref="s-util"></span>쪽</div></div>
+        <div class="scr-row"><span class="tag">제안</span><div><h3>아산 2공장 증설로 생산능력을 30만 대 확대함</h3><p>세 대안 중 유일하게 2028년 월 수요를 연중 충족하며, 양산은 2027년 10월에 시작함</p></div><div class="num"><b>820<small>억 원</small></b><span>총 투자액, 2027~2028</span></div><div class="ref">근거 <span data-ref="s-opt"></span>, <span data-ref="s-gantt"></span>쪽</div></div>
       </div>
       <div class="ask">
         <span class="lab">결정 요청</span>
@@ -681,7 +681,7 @@ PPTX 모드에서는 추가로 점검한다.
   <div class="chrome"><div class="doc"><b>미르정밀</b> · 제4차 정기이사회 사전 배포 · <span class="code">BD-2026-04</span></div><div class="stk">대외비</div></div>
   <div class="head">
     <p class="kicker"><b>01 현황</b> · 사업 구성</p>
-    <h2 class="hl" data-hd="title">EV 감속기 매출이 4년 만에 4.6배로 늘어남</h2>
+    <h2 class="hl" data-hd="title">EV 감속기 매출이 4년 만에 4.6배로 증가함</h2>
   </div>
   <div class="body" data-hd="body">
     <aside class="margin">
@@ -691,7 +691,7 @@ PPTX 모드에서는 추가로 점검한다.
       <div class="m-d"><span class="m-lab">관련 결정</span><div class="chips"><span class="dchip"><i>D1</i>증설</span><span class="dchip"><i>D2</i>품목 정리</span></div></div>
     </aside>
     <div class="exhibit">
-      <div class="ex-head"><p class="ex-title"><span class="ex-no">EXHIBIT</span>EV 감속기 비중이 11%에서 37%로 높아짐<span class="unit">사업별 매출, 억 원, 2022~2026E</span></p></div>
+      <div class="ex-head"><p class="ex-title"><span class="ex-no">EXHIBIT</span>EV 감속기 비중이 11%에서 37%로 상승함<span class="unit">사업별 매출, 억 원, 2022~2026E</span></p></div>
       <!-- 누적 막대: y = 440 − v × 400 / maxT (maxT = 최대 합계를 1,000 단위로 올림, 예시 7,000), 막대 3~6개, 데이터는 DATA.mix -->
       <svg class="chart" id="ch-mix" aria-label="사업별 매출 누적 막대"></svg>
     </div>
@@ -731,24 +731,24 @@ PPTX 모드에서는 추가로 점검한다.
   <div class="chrome"><div class="doc"><b>미르정밀</b> · 제4차 정기이사회 사전 배포 · <span class="code">BD-2026-04</span></div><div class="stk">대외비</div></div>
   <div class="head">
     <p class="kicker"><b>02 진단</b> · 생산능력</p>
-    <h2 class="hl" data-hd="title">EV 감속기 라인 가동률이 9월부터 95%를 넘음</h2>
+    <h2 class="hl" data-hd="title">EV 감속기 라인 가동률이 9월부터 95%를 초과함</h2>
     <p class="sub" data-hd="sub">아산 1공장 EV 라인 월별 가동률과 연간 필요 물량(%, 만 대, 2026~2029년)</p>
   </div>
   <div class="body" data-hd="body">
     <aside class="margin">
-      <div class="m-q"><span class="m-lab">이 장의 질문</span><p>현 라인이 감당할 수 있는 물량의 한계</p></div>
+      <div class="m-q"><span class="m-lab">이 장의 질문</span><p>현 라인 생산능력의 한계와 도달 시점</p></div>
       <div class="m-key"><span class="m-lab">핵심 수치</span><b>97<small>%</small></b><span class="cap">2026년 10월 아산 1공장 EV 라인 가동률</span></div>
       <div class="m-d"><span class="m-lab">관련 결정</span><div class="chips"><span class="dchip"><i>D1</i>증설</span></div></div>
     </aside>
     <div class="exhibit">
       <div class="split" style="grid-template-columns: 700fr 440fr;">
         <div>
-          <div class="ex-head"><p class="ex-title"><span class="ex-no">EXHIBIT</span>9월과 10월 가동률이 정비 한계를 넘음<span class="unit">월별, %</span></p></div>
+          <div class="ex-head"><p class="ex-title"><span class="ex-no">EXHIBIT</span>9월과 10월 가동률이 정비 한계를 초과함<span class="unit">월별, %</span></p></div>
           <!-- 선 차트: y = 450 − (v − 60) × 10.25 (60~100%), 데이터는 DATA.util -->
           <svg class="chart" id="ch-util" aria-label="월별 가동률"></svg>
         </div>
         <div>
-          <div class="ex-head"><p class="ex-title">2027년부터 필요 물량이 능력을 넘음<span class="unit">만 대</span></p></div>
+          <div class="ex-head"><p class="ex-title">2027년부터 필요 물량이 생산능력을 초과함<span class="unit">만 대</span></p></div>
           <!-- 막대: y = 450 − v × 400 / maxD (maxD = 최댓값 × 1.15를 10 단위로 올림, 예시 90), 막대 3~6개, 데이터는 DATA.demand -->
           <svg class="chart" id="ch-demand" aria-label="연간 필요 물량과 생산능력"></svg>
         </div>
@@ -764,7 +764,7 @@ PPTX 모드에서는 추가로 점검한다.
 <section class="slide" id="s-opt" data-d="1">
   <div class="chrome"><div class="doc"><b>미르정밀</b> · 제4차 정기이사회 사전 배포 · <span class="code">BD-2026-04</span></div><div class="stk">대외비</div></div>
   <div class="head">
-    <p class="kicker"><b>03 대안</b> · 증설 방식</p>
+    <p class="kicker"><b>03 증설</b> · 방식 비교</p>
     <h2 class="hl" data-hd="title">세 대안 중 B안만 2028년 월 수요를 모두 충족함</h2>
     <p class="sub" data-hd="sub">증설 대안 3개의 투자, 생산능력, 수요 충족 비교(2026년 11월 검토 기준)</p>
   </div>
@@ -800,7 +800,7 @@ PPTX 모드에서는 추가로 점검한다.
 <section class="slide" id="s-gantt" data-d="1,2" data-hd-nosub>
   <div class="chrome"><div class="doc"><b>미르정밀</b> · 제4차 정기이사회 사전 배포 · <span class="code">BD-2026-04</span></div><div class="stk">대외비</div></div>
   <div class="head">
-    <p class="kicker"><b>04 실행</b> · 일정</p>
+    <p class="kicker"><b>03 증설</b> · 실행 일정</p>
     <h2 class="hl" data-hd="title">증설 라인은 2027년 10월 양산을 시작함</h2>
   </div>
   <div class="body" data-hd="body">
@@ -817,7 +817,7 @@ PPTX 모드에서는 추가로 점검한다.
     </div>
   </div>
   <div class="foot">
-    <p class="notes"><b>주:</b>G는 이사회 보고 게이트. 양산 전 부족분 6만 대는 외주 위탁으로 메움. 설비 리드타임은 공급사 견적(7개월) 기준.<br><b>출처:</b>미르정밀 생산본부, 아산 2공장 증설 실행 계획안 (2026년 11월)</p>
+    <p class="notes"><b>주:</b>G는 이사회 보고 게이트. 양산 전 부족분 6만 대는 외주 위탁으로 충당함. 설비 리드타임은 공급사 견적(7개월) 기준.<br><b>출처:</b>미르정밀 생산본부, 아산 2공장 증설 실행 계획안 (2026년 11월)</p>
   </div>
 </section>
 
@@ -825,13 +825,13 @@ PPTX 모드에서는 추가로 점검한다.
 <section class="slide" id="s-items" data-d="2">
   <div class="chrome"><div class="doc"><b>미르정밀</b> · 제4차 정기이사회 사전 배포 · <span class="code">BD-2026-04</span></div><div class="stk">대외비</div></div>
   <div class="head">
-    <p class="kicker"><b>03 대안</b> · 품목 정리</p>
+    <p class="kicker"><b>04 품목</b> · 적자 품목 정리</p>
     <h2 class="hl" data-hd="title">내연 부품 12개 품목 중 3개 품목이 적자임</h2>
     <p class="sub" data-hd="sub">내연 변속기 부품 12개 품목의 매출과 영업이익률(억 원, %, 2026년 전망)</p>
   </div>
   <div class="body" data-hd="body">
     <aside class="margin">
-      <div class="m-q"><span class="m-lab">이 장의 질문</span><p>생산을 끝낼 내연 품목의 범위</p></div>
+      <div class="m-q"><span class="m-lab">이 장의 질문</span><p>생산을 종료할 내연 품목의 범위</p></div>
       <div class="m-key"><span class="m-lab">핵심 수치</span><b>300<small>억 원</small></b><span class="cap">생산 종료 대상 3개 품목의 2026E 매출</span></div>
       <div class="m-d"><span class="m-lab">관련 결정</span><div class="chips"><span class="dchip"><i>D2</i>품목 정리</span></div></div>
     </aside>
@@ -850,7 +850,7 @@ PPTX 모드에서는 추가로 점검한다.
             <tbody id="tb-loss"></tbody>
             <tfoot id="tf-loss"></tfoot>
           </table>
-          <p class="side-p">세 품목을 정리하면 내연 변속기 부품의 영업이익률은 <b><span data-calc="iceAvg"></span>%에서 <span data-calc="iceAfter"></span>%로</b> 오를 전망임.</p>
+          <p class="side-p">세 품목을 정리하면 내연 변속기 부품의 영업이익률은 <b><span data-calc="iceAvg"></span>%에서 <span data-calc="iceAfter"></span>%로</b> 상승할 전망임.</p>
         </div>
       </div>
     </div>
@@ -864,7 +864,7 @@ PPTX 모드에서는 추가로 점검한다.
 <section class="slide" id="s-fin" data-d="3,1" data-hd-nosub>
   <div class="chrome"><div class="doc"><b>미르정밀</b> · 제4차 정기이사회 사전 배포 · <span class="code">BD-2026-04</span></div><div class="stk">대외비</div></div>
   <div class="head">
-    <p class="kicker"><b>04 실행</b> · 재무 전망</p>
+    <p class="kicker"><b>05 재무</b> · 배당과 차입</p>
     <h2 class="hl" data-hd="title">배당을 유지해도 순차입금 배율은 최고 2.0배임</h2>
   </div>
   <div class="body" data-hd="body">
@@ -874,7 +874,7 @@ PPTX 모드에서는 추가로 점검한다.
       <div class="m-d"><span class="m-lab">관련 결정</span><div class="chips"><span class="dchip"><i>D3</i>배당</span><span class="dchip"><i>D1</i>증설</span></div></div>
     </aside>
     <div class="exhibit">
-      <div class="ex-head"><p class="ex-title"><span class="ex-no">EXHIBIT</span>2027E 순차입금 배율이 정점이고 이후 낮아짐<span class="unit">2025~2029E, 억 원, 배율은 배</span></p>
+      <div class="ex-head"><p class="ex-title"><span class="ex-no">EXHIBIT</span>2027E 순차입금 배율이 정점이고 이후 하락함<span class="unit">2025~2029E, 억 원, 배율은 배</span></p>
         <div class="legend"><span style="--sw: var(--surface); --swb: var(--line)">전망</span></div></div>
       <!-- 재무 표: 행과 열은 스크립트가 DATA.fin에서 만든다. 매출 합계, 영업이익률, 잉여현금흐름, 순차입금, 배율, 비고의 비율은 계산값 -->
       <table class="fin" id="tb-fin"></table>
@@ -899,8 +899,8 @@ PPTX 모드에서는 추가로 점검한다.
         <thead><tr><th>구분</th><th>결정 사항</th><th>요청</th><th>효과</th><th>근거</th><th>담당</th></tr></thead>
         <tbody>
           <tr><td class="id"><i>D1</i></td><td><h4>아산 2공장 EV 감속기 라인 증설 투자 820억 원</h4><p class="mot">의안: 아산 2공장 증설에 820억 원(2027~2028년 집행)을 투자하는 안을 승인함</p></td><td><span class="rq ap">승인</span></td><td>생산능력 연 78만 대, 2029년 영업이익 +195억 원</td><td class="mono"><span data-ref="s-util"></span>, <span data-ref="s-opt"></span>, <span data-ref="s-gantt"></span>쪽</td><td>생산본부장</td></tr>
-          <tr><td class="id"><i>D2</i></td><td><h4>내연 변속기 적자 3개 품목 2027년 말 생산 종료</h4><p class="mot">의안: 리버스 아이들러, 오일펌프 기어, CVT 풀리 생산을 2027년 말 끝내는 데 동의함</p></td><td><span class="rq ag">동의</span></td><td>영업손실 11.5억 원 해소, 내연 부문 이익률 <span data-calc="iceAfter"></span>% 전망</td><td class="mono"><span data-ref="s-bridge"></span>, <span data-ref="s-items"></span>쪽</td><td>사업기획실장</td></tr>
-          <tr><td class="id"><i>D3</i></td><td><h4>2027년 주당 배당금 600원 유지</h4><p class="mot">의안: 주당 600원 유지안에 의견을 모으고 다음 회의에서 의결함</p></td><td><span class="rq di">논의</span></td><td>배당총액 120억 원, 순차입금 배율 최고 2.0배</td><td class="mono"><span data-ref="s-fin"></span>쪽</td><td>재무책임자</td></tr>
+          <tr><td class="id"><i>D2</i></td><td><h4>내연 변속기 적자 3개 품목 2027년 말 생산 종료</h4><p class="mot">의안: 리버스 아이들러, 오일펌프 기어, CVT 풀리 생산을 2027년 말 종료하는 데 동의함</p></td><td><span class="rq ag">동의</span></td><td>영업손실 11.5억 원 해소, 내연 부문 이익률 <span data-calc="iceAfter"></span>% 전망</td><td class="mono"><span data-ref="s-bridge"></span>, <span data-ref="s-items"></span>쪽</td><td>사업기획실장</td></tr>
+          <tr><td class="id"><i>D3</i></td><td><h4>2027년 주당 배당금 600원 유지</h4><p class="mot">의안: 주당 600원 유지안에 대한 의견을 수렴하고 다음 회의에서 의결함</p></td><td><span class="rq di">논의</span></td><td>배당총액 120억 원, 순차입금 배율 최고 2.0배</td><td class="mono"><span data-ref="s-fin"></span>쪽</td><td>재무책임자</td></tr>
         </tbody>
       </table>
       <div class="steps">
@@ -913,7 +913,7 @@ PPTX 모드에서는 추가로 점검한다.
           <li><b>2027.10</b><span>증설 라인 양산 개시 (G3)</span></li>
         </ol>
       </div>
-      <div class="preq"><span class="lab">사전 질의</span><p>안건별 질의는 12월 8일 (화) 18시까지 이사회 사무국에 서면으로 접수함. 답변은 회의 당일 배포 자료에 함께 실음.</p></div>
+      <div class="preq"><span class="lab">사전 질의</span><p>안건별 질의는 12월 8일 (화) 18시까지 이사회 사무국에 서면으로 접수함. 답변은 회의 당일 배포 자료에 수록함.</p></div>
     </div>
   </div>
   <div class="foot">
@@ -1001,7 +1001,7 @@ PPTX 모드에서는 추가로 점검한다.
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1129,7 +1129,8 @@ PPTX 모드에서는 추가로 점검한다.
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1152,6 +1153,20 @@ PPTX 모드에서는 추가로 점검한다.
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

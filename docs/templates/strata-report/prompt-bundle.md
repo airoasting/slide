@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -154,12 +154,12 @@
 |---|---|---|
 | 01 표지 | 구분별 매출 단면, 2019~2030 | 의약·바이오 매출 |
 | 02 요약 | 주상도의 층 하나가 분석 항목 하나 (높이는 같고 값이 아님) | 결론 행 (수요 구성) |
-| 03 시장 규모 | 2019년 규모 위에 해마다 더해진 규모 | 2026년까지 더해진 6.8조 원 |
+| 03 시장 규모 | 2019년 규모 위에 쌓은 연도별 증가분 | 2019~2026년 누적 증가분 6.8조 원 |
 | 04 시장 구조 | 2023년과 2026년 기둥의 회사별 점유율 | 합산 점유율 상승분 4.2%p |
 | 05 수요 구성 | 구분별 비중 | 의약·바이오 비중 |
 | 06 의약·바이오 성장 | 의약·바이오 매출, 구분별 배수 | 의약·바이오 |
 | 07 공급 입지 | 2022년까지 용량 위에 신규 용량 | 충청권 신규 128만 톤 |
-| 08 성장 흐름 | 2022년 바닥 성장률과 그 위의 몫 | 바닥 이후 회복분 |
+| 08 성장 흐름 | 2022년 저점 성장률과 저점 초과분 | 저점 이후 회복분 |
 | 09 설비 가동 | 두 해 중 낮은 가동률 위에 변화분 | 초저온 변화분 22%p |
 | 10 2030 전망 | 관측 규모, 보수까지, 보수~낙관 범위 | 전망 범위 층과 기준 점선 |
 | 11 전망 민감도 | 값이 클수록 짙은 층, 변동 폭 코어 | 식품 변동 폭 |
@@ -219,12 +219,12 @@
 - 한 장에 한 주장이다. 숫자, 방향, 시점을 넣는다.
 - 종결은 `~함` / `~임` 개조식이다. 명사구 제목, 의문문, 감탄문은 쓰지 않는다.
 - 공백을 빼고 38자 이하. 장 제목은 한 줄에 들어가게 쓴다.
-- 좋은 예: "의약·바이오 비중은 2026년 22.1%로 2019년의 약 2배가 됨"
+- 좋은 예: "의약·바이오 비중은 2026년 22.1%로 2019년의 약 2배로 상승함"
 - 나쁜 예: "수요 구성 현황", "의약·바이오가 시장을 이끌었다", "성수기 처리 여력이 부족한 상태임"(빈 명사에 임을 붙인 끝맺음)
 
 ### 4.2 서브타이틀과 본문 (`.sub`, `.log-note`, `.note`, `.cover-sub`, `.bed-a`)
 
-- 본문 문장은 한 문장 60자 이하, `~함` / `~임`으로 끝낸다. `~습니다`, `~입니다`, `~합니다`는 슬라이드 카피에 쓰지 않는다.
+- 본문 문장은 한 문장 60자 이하, `~함` / `~임`으로 끝낸다. `~습니다`, `~입니다`, `~합니다`는 슬라이드 카피에 쓰지 않는다. 예외는 사람의 말이다. 편지 본문, 직접 인용, 사과, 감사와 끝인사는 말하는 사람의 높임말(`~습니다`)로 쓴다.
 - 서브타이틀(`.sub`)은 명사형이다. 문장이 아니고 `~함`, `~임`, `~다` 같은 종결이 없다. 이 장이 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 1줄에 적는다. 좋은 예: "국내 콜드체인 시장 규모 추이(조 원, 2019~2026년)", "온도대별 창고 가동률(%, 2023년과 2026년)". 나쁜 예: "연평균 10.4% 성장, 연 증가 폭은 2022년 0.7조 원에서 2026년 1.2조 원으로 커짐"(문장).
 - 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 data-hd-nosub를 단다. 단위나 기준 시점처럼 서브타이틀에만 있던 정보는 먼저 차트나 표 제목, 축 라벨, 주석으로 옮긴다. 헤드라인 위치와 콘텐츠 시작선은 다른 장과 같게 두고 서브타이틀 자리는 비워 둔다. 새 정보(무엇을, 단위, 기준 시점)를 주는 서브타이틀은 남긴다. 샘플 덱에는 해당 장이 없다.
 - 서브타이틀 문장에 담던 숫자와 근거는 버리지 않고 `.body` 안(기록 표 `.lr` 행, `.log-note`, `.note`, 차트 라벨)으로 옮긴다. 제목과 겹치면 지운다.
@@ -256,7 +256,7 @@
 
 ### 4.6 표지와 마무리
 
-- 표지: 키커(영문 대문자 Pretendard), 두 줄 명사구 제목, 근거 한 문장 부제(예: "시장 규모는 2019년 6.8조 원에서 2026년 13.6조 원으로 2배가 됨"), 화면 아래 절반의 층 단면, 시추 눈금 자 위의 값 3개(현재 값만 72px), 기반암 띠의 작성 조직과 보고 대상. 제목은 지층이 얕은 왼쪽 위에 두고 층과 겹치지 않게 한다. 부제는 한 문장이다. "보고용 판독본", "잠정치임" 같은 안내는 부제에 넣지 않고 하단 `.src` 줄에 적는다.
+- 표지: 키커(영문 대문자 Pretendard), 두 줄 명사구 제목, 근거 한 문장 부제(예: "시장 규모는 2019년 6.8조 원에서 2026년 13.6조 원으로 2배로 증가함"), 화면 아래 절반의 층 단면, 시추 눈금 자 위의 값 3개(현재 값만 72px), 기반암 띠의 작성 조직과 보고 대상. 제목은 지층이 얕은 왼쪽 위에 두고 층과 겹치지 않게 한다. 부제는 한 문장이다. "보고용 판독본", "잠정치임" 같은 안내는 부제에 넣지 않고 하단 `.src` 줄에 적는다.
 - 마무리: 두 줄 결론 제목, 근거 한 문장, 근거 수치 3개(`.ev`, 하나만 `.on`. 작은 코어의 채움 높이 `--p`는 그 % 값), 실행 단계 층(번호·날짜·행동·담당), 문의처와 다음 보고 일정.
 - 실행 단계 층은 3~5개를 담는다. `.beds` 안에 `.bed`를 넣으면 층 높이가 276 / 행 수로 나뉘고 뒤의 물결 층도 같은 수로 그려진다. 첫 단계만 주홍 층이다. `.bed-a`는 한 줄로 쓴다. 6단계 이상은 두 장으로 나눈다.
 - 마무리의 입지·투자 대상은 수요 근거(가동률, 수요 증가)가 장에 보일 때만 단정한다. 공급 증가만 보이면 "검토 후보"로 적는다(예시 덱: 충청권은 신규 공급의 50%이지만 권역 수요 자료가 없어 "검토 후보"로 둠). 패널 밖 사업자를 섞어 세지 않는다("그 외 사업자").
@@ -372,6 +372,7 @@ PPTX 모드에서는 다음을 더 본다.
 
 - 색: `--ice` RGB(0xED,0xF4,0xF6), `--abyss` (0x0B,0x34,0x45), `--ink-2` (0x35,0x53,0x5F), `--ink-3` (0x4A,0x66,0x72), `--bed-1` (0xD0,0xE0,0xE6), `--bed-2` (0xA9,0xC4,0xCF), `--bed-3` (0x7F,0xA4,0xB3), `--bed-4` (0x3F,0x6B,0x7E), `--bed-5` (0x1B,0x4A,0x5E), `--vein` (0xC2,0x3C,0x1C), `--rule` (0xB9,0xCE,0xD6). 새 색 금지.
 - 폰트: 모든 글자를 `Pretendard` 하나로 쓴다. `<a:latin>`과 `<a:ea>`를 모두 `Pretendard`로 지정한다. 굵기는 표지와 마무리 제목 ExtraBold, 큰 숫자와 장 제목 Bold, 라벨 SemiBold, 본문 Regular다.
+- 크기: 1600px 화면의 1px은 0.6pt다. 장 제목 26pt, 서브타이틀 13pt, 요약 행 문장 15pt, 본문 10~11pt, 라벨 9pt, 큰 숫자 58pt, 마무리 제목 37pt, 출처 7pt.
 - 1px 선은 0.75pt, 층 윗선은 1.25pt `--abyss`다. 물결 층은 `build_freeform`으로 만든 자유형 도형이고, HTML의 `ripple()`과 같은 식으로 한 해를 8등분해 점을 찍는다. 층 무늬는 생략하고 층 이름을 층 안에 적는다.
 - 시추 기둥은 장마다 왼쪽 0.24in에 폭 0.12in 사각형을 장 수만큼 쌓아 그린다.
 
@@ -386,7 +387,7 @@ PPTX 모드에서는 다음을 더 본다.
 | 수요 구성 | `AREA_STACKED_100` 또는 자유형 층, 의약·바이오만 주홍, 오른쪽 직접 라벨 |
 | 의약·바이오 성장 | 전폭 자유형 주홍 층, 큰 배수 Pretendard ExtraBold 90pt, 아래 왼쪽 4행 표, 오른쪽 `COLUMN_STACKED` 배수 기둥 |
 | 공급 입지 | `COLUMN_STACKED` 권역 6개, 충청권 신규분만 주홍 |
-| 성장 흐름 | 물결 자유형 선 + 원 도형 사건 연표, 아래 `COLUMN_STACKED` (바닥까지, 바닥 위). 회복분만 주홍 |
+| 성장 흐름 | 물결 자유형 선 + 원 도형 사건 연표, 아래 `COLUMN_STACKED` (저점까지, 저점 초과분). 회복분만 주홍 |
 | 설비 가동 | 흰 사각형(100%) 안에 층 사각형, 90% 점선 검토선, 줄어든 몫은 점선 사각형 |
 | 2030 전망 | 관측 층, 보수까지 층, 범위 층(주홍 투명도 74%) 자유형 도형 + 기준 점선 |
 | 전망 민감도 | 3×3 표, 칸 채우기를 bed-1~bed-5로, 기준 칸에 3pt 테두리. 오른쪽 변동 폭 사각형 2개 |
@@ -642,7 +643,7 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
   <div class="top-right"><span class="run">다온 전략연구센터 · 2026년 11월 · 대외비</span></div>
   <div class="kick" style="left:calc(80 * var(--u));top:calc(116 * var(--u));">COLD CHAIN LOGISTICS · ANNUAL MARKET READING 2026</div>
   <h1 class="cover-title" style="left:calc(80 * var(--u));top:calc(150 * var(--u));width:calc(1000 * var(--u));">콜드체인 물류<br>시장 리포트 2026</h1>
-  <p class="cover-sub" style="left:calc(80 * var(--u));top:calc(362 * var(--u));width:calc(800 * var(--u));">시장 규모는 2019년 6.8조 원에서 2026년 13.6조 원으로 2배가 됨.</p>
+  <p class="cover-sub" style="left:calc(80 * var(--u));top:calc(362 * var(--u));width:calc(800 * var(--u));">시장 규모는 2019년 6.8조 원에서 2026년 13.6조 원으로 2배로 증가함.</p>
   <!-- chart "cover" (viewBox 1600x500, 1 unit = 1 design px at 1600 wide), drawn at load by CHARTS.cover from DATA in the script. scale: x = 80 + (연도 − 2019) / 11 × 1440, y = 420 − 값(조 원) × 19. 층 두께 = 구분별 매출. 2019~2026 관측, 빗금은 2027~2030 전망(MODEL.seg) -->
     <svg class="ch" data-chart="cover" viewBox="0 0 1600 500" style="left:calc(0 * var(--u));top:calc(400 * var(--u));width:calc(1600 * var(--u));height:calc(500 * var(--u));" aria-hidden="true"></svg>
   <div class="src on-rock" style="left:calc(80 * var(--u));top:calc(866 * var(--u));">작성: 다온 전략연구센터 시장분석팀 · 보고 대상: 그룹 경영위원회 · 2026년 수치는 1~10월 실적 기반 잠정치</div>
@@ -654,13 +655,13 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
   <div class="head"><h2 class="h" data-hd="title">시장 순증 6.8조 원 중 32%를 의약·바이오가 차지함</h2><p class="sub" data-hd="sub">분석 항목 7개의 핵심 수치(2026년 10월 잠정)</p></div>
   <div class="body" data-hd="body">
     <div class="column" style="left:calc(80 * var(--u));top:calc(0 * var(--u));width:calc(1440 * var(--u));">
-      <div class="col-row"><span class="col-i d" style="background:var(--bed-1);height:100%;display:grid;place-items:center;">01</span><span class="col-k">시장 규모</span><span class="col-t">2026년 13.6조 원으로 2019년의 2배가 됨</span><span class="col-v">13.6<small>조 원</small></span><span class="col-p"><span class="pref" data-ref="size"></span></span></div>
-      <div class="col-row"><span class="col-i d" style="background:var(--bed-2);height:100%;display:grid;place-items:center;">02</span><span class="col-k">시장 구조</span><span class="col-t">상위 5개사 합산 점유율은 3년 새 4.2%p 상승함</span><span class="col-v">45.8<small>%</small></span><span class="col-p"><span class="pref" data-ref="players"></span></span></div>
-      <div class="col-row on"><span class="col-i" style="background:var(--vein);height:100%;display:grid;place-items:center;">03</span><span class="col-k">수요 구성</span><span class="col-t">의약·바이오 비중은 22.1%로 2019년의 약 2배가 됨</span><span class="col-v">22.1<small>%</small></span><span class="col-p"><span class="pref" data-ref="mix"></span></span></div>
-      <div class="col-row"><span class="col-i d" style="background:var(--bed-3);height:100%;display:grid;place-items:center;">04</span><span class="col-k">공급 입지</span><span class="col-t">2023년 이후 늘어난 창고 용량의 절반이 충청권에 들어섬</span><span class="col-v">50<small>%</small></span><span class="col-p"><span class="pref" data-ref="supply"></span></span></div>
-      <div class="col-row"><span class="col-i" style="background:var(--bed-4);height:100%;display:grid;place-items:center;">05</span><span class="col-k">성장 흐름</span><span class="col-t">성장률은 2022년 7.9%를 바닥으로 9.7%까지 회복함</span><span class="col-v">9.7<small>%</small></span><span class="col-p"><span class="pref" data-ref="growth"></span></span></div>
-      <div class="col-row"><span class="col-i" style="background:var(--bed-5);height:100%;display:grid;place-items:center;">06</span><span class="col-k">설비 가동</span><span class="col-t">초저온만 가동률 94%로 검토선 90%를 넘음</span><span class="col-v">94<small>%</small></span><span class="col-p"><span class="pref" data-ref="util"></span></span></div>
-      <div class="col-row"><span class="col-i" style="background:var(--abyss);height:100%;display:grid;place-items:center;">07</span><span class="col-k">2030 전망</span><span class="col-t">기준 19.0조 원, 범위 17.5~20.7조 원으로 전망함</span><span class="col-v">19.0<small>조 원</small></span><span class="col-p"><span class="pref" data-ref="forecast"></span></span></div>
+      <div class="col-row"><span class="col-i d" style="background:var(--bed-1);height:100%;display:grid;place-items:center;">01</span><span class="col-k">시장 규모</span><span class="col-t">2026년 13.6조 원으로 2019년의 2배로 증가함</span><span class="col-v">13.6<small>조 원</small></span><span class="col-p"><span class="pref" data-ref="size"></span></span></div>
+      <div class="col-row"><span class="col-i d" style="background:var(--bed-2);height:100%;display:grid;place-items:center;">02</span><span class="col-k">시장 구조</span><span class="col-t">상위 5개사 합산 점유율은 3년간 4.2%p 상승함</span><span class="col-v">45.8<small>%</small></span><span class="col-p"><span class="pref" data-ref="players"></span></span></div>
+      <div class="col-row on"><span class="col-i" style="background:var(--vein);height:100%;display:grid;place-items:center;">03</span><span class="col-k">수요 구성</span><span class="col-t">의약·바이오 비중은 22.1%로 2019년의 약 2배로 상승함</span><span class="col-v">22.1<small>%</small></span><span class="col-p"><span class="pref" data-ref="mix"></span></span></div>
+      <div class="col-row"><span class="col-i d" style="background:var(--bed-3);height:100%;display:grid;place-items:center;">04</span><span class="col-k">공급 입지</span><span class="col-t">2023년 이후 증가한 창고 용량의 절반이 충청권에 위치함</span><span class="col-v">50<small>%</small></span><span class="col-p"><span class="pref" data-ref="supply"></span></span></div>
+      <div class="col-row"><span class="col-i" style="background:var(--bed-4);height:100%;display:grid;place-items:center;">05</span><span class="col-k">성장 흐름</span><span class="col-t">성장률은 2022년 7.9%를 저점으로 9.7%까지 회복함</span><span class="col-v">9.7<small>%</small></span><span class="col-p"><span class="pref" data-ref="growth"></span></span></div>
+      <div class="col-row"><span class="col-i" style="background:var(--bed-5);height:100%;display:grid;place-items:center;">06</span><span class="col-k">설비 가동</span><span class="col-t">초저온만 가동률 94%로 검토선 90%를 초과함</span><span class="col-v">94<small>%</small></span><span class="col-p"><span class="pref" data-ref="util"></span></span></div>
+      <div class="col-row"><span class="col-i" style="background:var(--abyss);height:100%;display:grid;place-items:center;">07</span><span class="col-k">2030 전망</span><span class="col-t">기준 19.0조 원, 범위 17.5~20.7조 원으로 전망됨</span><span class="col-v">19.0<small>조 원</small></span><span class="col-p"><span class="pref" data-ref="forecast"></span></span></div>
     </div>
   </div>
   <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 콜드체인 패널 412개사, 2026년 10월 잠정</div><div class="lock-foot">AI ROASTING</div>
@@ -669,7 +670,7 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
   <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">시장 규모</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
-  <div class="head"><h2 class="h" data-hd="title">2026년 시장 규모는 13.6조 원으로 2019년의 2배가 됨</h2><p class="sub" data-hd="sub">국내 콜드체인 시장 규모 추이(조 원, 2019~2026년)</p></div>
+  <div class="head"><h2 class="h" data-hd="title">2026년 시장 규모는 13.6조 원으로 2019년의 2배로 증가함</h2><p class="sub" data-hd="sub">국내 콜드체인 시장 규모 추이(조 원, 2019~2026년)</p></div>
   <div class="body" data-hd="body">
     <div class="log" style="left:calc(80 * var(--u));top:calc(26 * var(--u));width:calc(420 * var(--u));">
       <div class="log-k">2019~2026 시장 규모 배수</div>
@@ -686,7 +687,7 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
   <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">시장 구조</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
-  <div class="head"><h2 class="h" data-hd="title">상위 5개사 합산 점유율은 3년 새 4.2%p 상승함</h2><p class="sub" data-hd="sub">상위 5개사 시장 점유율(%, 2023년과 2026년)</p></div>
+  <div class="head"><h2 class="h" data-hd="title">상위 5개사 합산 점유율은 3년간 4.2%p 상승함</h2><p class="sub" data-hd="sub">상위 5개사 시장 점유율(%, 2023년과 2026년)</p></div>
   <div class="body" data-hd="body">
     <!-- chart "share" (viewBox 1040x570, 1 unit = 1 design px at 1600 wide), drawn at load by CHARTS.share from DATA in the script. scale: y = 530 − 누적 점유율(%) × 10. 왼쪽 기둥 2023년, 오른쪽 기둥 2026년, 층 두께 = 회사별 점유율, 1위가 맨 위 -->
     <svg class="ch" data-chart="share" viewBox="0 0 1040 570" style="left:calc(80 * var(--u));top:calc(0 * var(--u));width:calc(1040 * var(--u));height:calc(570 * var(--u));" aria-hidden="true"></svg>
@@ -703,7 +704,7 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
   <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">수요 구성</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
-  <div class="head"><h2 class="h" data-hd="title">의약·바이오 비중은 2026년 22.1%로 2019년의 약 2배가 됨</h2><p class="sub" data-hd="sub">수요 산업별 매출 비중(%, 2019~2026년)</p></div>
+  <div class="head"><h2 class="h" data-hd="title">의약·바이오 비중은 2026년 22.1%로 2019년의 약 2배로 상승함</h2><p class="sub" data-hd="sub">수요 산업별 매출 비중(%, 2019~2026년)</p></div>
   <div class="body" data-hd="body">
     <div class="log" style="left:calc(80 * var(--u));top:calc(34 * var(--u));width:calc(370 * var(--u));">
       <div class="log-k">의약·바이오 비중 · 2026 잠정</div>
@@ -720,7 +721,7 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
   <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">의약·바이오 성장</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
-  <div class="head"><h2 class="h" data-hd="title">의약·바이오 매출은 7년 새 3.8배로 증가함</h2><p class="sub" data-hd="sub">의약·바이오 매출과 구분별 7년 증가 배수(조 원, 2019~2026년)</p></div>
+  <div class="head"><h2 class="h" data-hd="title">의약·바이오 매출은 7년간 3.8배로 증가함</h2><p class="sub" data-hd="sub">의약·바이오 매출과 구분별 7년 증가 배수(조 원, 2019~2026년)</p></div>
   <div class="body" data-hd="body">
     <!-- chart "seam" (viewBox 1600x290, 1 unit = 1 design px at 1600 wide), drawn at load by CHARTS.seam from DATA in the script. scale: x = 80 + (연도 − 2019) / 7 × 1440, y = 262 − 매출(조 원) × 78. 층 두께 = 의약·바이오 매출 -->
     <svg class="ch" data-chart="seam" viewBox="0 0 1600 290" style="left:calc(0 * var(--u));top:calc(0 * var(--u));width:calc(1600 * var(--u));height:calc(290 * var(--u));" aria-hidden="true"></svg>
@@ -737,12 +738,12 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
   <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">공급 입지</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
-  <div class="head"><h2 class="h" data-hd="title">2023년 이후 늘어난 창고 용량의 절반이 충청권에 들어섬</h2><p class="sub" data-hd="sub">권역별 냉동·냉장 창고 용량과 신규 용량(만 톤, 2023~2026년)</p></div>
+  <div class="head"><h2 class="h" data-hd="title">2023년 이후 증가한 창고 용량의 절반이 충청권에 위치함</h2><p class="sub" data-hd="sub">권역별 냉동·냉장 창고 용량과 신규 용량(만 톤, 2023~2026년)</p></div>
   <div class="body" data-hd="body">
     <div class="log" style="left:calc(80 * var(--u));top:calc(26 * var(--u));width:calc(420 * var(--u));">
       <div class="log-k">2023~2026 신규 용량 중 충청권</div>
       <div class="log-v">50<small>%</small></div>
-      <div class="log-note">늘어난 256만 톤 중 128만 톤이 충청권에 들어섬. 수도권 신규 48만 톤의 2.7배임.</div>
+      <div class="log-note">증가한 256만 톤 중 128만 톤이 충청권에 위치함. 수도권 신규 48만 톤의 2.7배임.</div>
       <dl class="log-rows"><div class="lr"><dt>전국 냉동·냉장 용량</dt><dd>1,120만 톤</dd></div><div class="lr on"><dt>충청권 용량</dt><dd>264만 톤</dd></div><div class="lr"><dt>수도권 신규 용량</dt><dd>48만 톤</dd></div></dl>
       <div class="keys"><span><i class="k-vein"></i>충청권 신규</span><span><i class="k-new"></i>2023년 이후 신규</span><span><i class="k-old"></i>2022년까지 용량</span></div>
     </div>
@@ -755,7 +756,7 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
   <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">성장 흐름</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
-  <div class="head"><h2 class="h" data-hd="title">성장률은 2022년 7.9%를 바닥으로 9.7%까지 회복함</h2><p class="sub" data-hd="sub">연도별 시장 성장률과 주요 사건(%, 2020~2026년)</p></div>
+  <div class="head"><h2 class="h" data-hd="title">성장률은 2022년 7.9%를 저점으로 9.7%까지 회복함</h2><p class="sub" data-hd="sub">연도별 시장 성장률과 주요 사건(%, 2020~2026년)</p></div>
   <div class="body" data-hd="body">
     <!-- chart "growth" (viewBox 1440x580, 1 unit = 1 design px at 1600 wide), drawn at load by CHARTS.growth from DATA in the script. scale: x = 100 + (시점 − 2020) / 7 × 1300, 기둥 중심 = 그해 한가운데(연도 + 0.5), y = 534 − 성장률(%) × 17. 사건 지표면 y = 190 -->
     <svg class="ch" data-chart="growth" viewBox="0 0 1440 580" style="left:calc(80 * var(--u));top:calc(0 * var(--u));width:calc(1440 * var(--u));height:calc(580 * var(--u));" aria-hidden="true"></svg>
@@ -766,14 +767,14 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
   <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">설비 가동</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
-  <div class="head"><h2 class="h" data-hd="title">초저온만 가동률 94%로 검토선 90%를 넘음</h2><p class="sub" data-hd="sub">온도대별 창고 가동률(%, 2023년과 2026년)</p></div>
+  <div class="head"><h2 class="h" data-hd="title">초저온만 가동률 94%로 검토선 90%를 초과함</h2><p class="sub" data-hd="sub">온도대별 창고 가동률(%, 2023년과 2026년)</p></div>
   <div class="body" data-hd="body">
     <!-- chart "util" (viewBox 1080x560, 1 unit = 1 design px at 1600 wide), drawn at load by CHARTS.util from DATA in the script. scale: 기둥 x = 140 + i × 250, 너비 124, y = 480 − 가동률(%) × 4. 밑층 = 두 해 중 낮은 값, 위층 = 변화분, 점선 상자 = 줄어든 몫 -->
     <svg class="ch" data-chart="util" viewBox="0 0 1080 560" style="left:calc(80 * var(--u));top:calc(10 * var(--u));width:calc(1080 * var(--u));height:calc(560 * var(--u));" aria-hidden="true"></svg>
     <div class="log" style="left:calc(1230 * var(--u));top:calc(54 * var(--u));width:calc(290 * var(--u));">
       <div class="log-k">가동률 변화 · 2023~2026</div>
       <dl class="log-rows"><div class="lr on"><dt>초저온</dt><dd>+22%p</dd></div><div class="lr"><dt>정온</dt><dd>+17%p</dd></div><div class="lr"><dt>냉장</dt><dd>+3%p</dd></div><div class="lr"><dt>냉동</dt><dd>-9%p</dd></div></dl>
-      <div class="log-note">가동률이 90%를 넘으면 성수기 물량을 더 받기 어려움.</div>
+      <div class="log-note">가동률이 90%를 넘으면 성수기 추가 물량을 수용하기 어려움.</div>
     </div>
   </div>
   <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 창고 운영사 표본 64곳 월평균 가동률, 2026년 1~9월</div><div class="lock-foot">AI ROASTING</div>
@@ -782,7 +783,7 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
   <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">2030 전망</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
-  <div class="head"><h2 class="h" data-hd="title">2030년 시장은 기준 19.0조 원, 범위 17.5~20.7조 원으로 전망함</h2><p class="sub" data-hd="sub">2030년 시장 규모 전망과 시나리오 범위(조 원, 2019~2030년)</p></div>
+  <div class="head"><h2 class="h" data-hd="title">2030년 시장은 기준 19.0조 원, 범위 17.5~20.7조 원으로 전망됨</h2><p class="sub" data-hd="sub">2030년 시장 규모 전망과 시나리오 범위(조 원, 2019~2030년)</p></div>
   <div class="body" data-hd="body">
     <div class="log" style="left:calc(80 * var(--u));top:calc(34 * var(--u));width:calc(330 * var(--u));">
       <div class="log-k">2030년 시장 규모 · 기준</div>
@@ -798,13 +799,13 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
   <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">전망 민감도</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
-  <div class="head"><h2 class="h" data-hd="title">2030년 전망은 식품 성장률 가정에 따라 가장 크게 움직임</h2><p class="sub" data-hd="sub">성장률 가정별 2030년 시장 규모(조 원, 식품과 의약·바이오)</p></div>
+  <div class="head"><h2 class="h" data-hd="title">2030년 전망은 식품 성장률 가정에 따라 가장 크게 변동함</h2><p class="sub" data-hd="sub">성장률 가정별 2030년 시장 규모(조 원, 식품과 의약·바이오)</p></div>
   <div class="body" data-hd="body">
     <!-- chart "grid" (viewBox 860x540, 1 unit = 1 design px at 1600 wide), drawn at load by CHARTS.grid from DATA in the script. scale: 칸(행 i, 열 j) 원점 = (220 + j × 206, 70 + i × 140), 칸 206 × 140. 값 = MODEL.grid[i][j] = 3.0 × (1 + 의약)^4 + 9.3 × (1 + 식품)^4 + 1.3 × 1.08^4, 색 = 최소~최대를 5등분한 층 1~5 -->
     <svg class="ch" data-chart="grid" viewBox="0 0 860 540" style="left:calc(80 * var(--u));top:calc(10 * var(--u));width:calc(860 * var(--u));height:calc(540 * var(--u));" aria-hidden="true"></svg>
     <!-- chart "swing" (viewBox 480x380, 1 unit = 1 design px at 1600 wide), drawn at load by CHARTS.swing from DATA in the script. scale: y = 350 − (값(조 원) − 17) × 75, 기둥 x = 80 + i × 180, 너비 110 (변동 폭이 큰 변수부터). 두께 = 변동 폭, 점선 = 기준 19.0 -->
     <svg class="ch" data-chart="swing" viewBox="0 0 480 380" style="left:calc(1040 * var(--u));top:calc(10 * var(--u));width:calc(480 * var(--u));height:calc(380 * var(--u));" aria-hidden="true"></svg>
-    <p class="note" style="left:calc(1040 * var(--u));top:calc(438 * var(--u));width:calc(480 * var(--u));">의약·바이오는 연 성장률 편차(14~40%)가 커서 가정 폭을 ±4%p로 넓게 잡음. 그래도 매출 기반이 3.0조 원으로 작아 변동 폭은 1.4조 원으로 식품의 1.8조 원보다 작음.</p>
+    <p class="note" style="left:calc(1040 * var(--u));top:calc(438 * var(--u));width:calc(480 * var(--u));">의약·바이오는 연 성장률 편차(14~40%)가 커서 가정 폭을 ±4%p로 넓게 설정함. 다만 매출 기반이 3.0조 원으로 작아 변동 폭은 1.4조 원으로 식품의 1.8조 원보다 작음.</p>
   </div>
   <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 수요 모형 v3, 구분별 2026년 매출(의약·바이오 3.0, 식품 9.3, 기타 1.3조 원) 기준, 기타는 연 8% 고정, 2026년 11월</div><div class="lock-foot">AI ROASTING</div>
 </section>
@@ -813,7 +814,7 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   <div class="kick" style="left:calc(80 * var(--u));top:calc(130 * var(--u));">결론과 다음 단계</div>
   <h2 class="close-title" style="left:calc(80 * var(--u));top:calc(164 * var(--u));width:calc(900 * var(--u));">2027년 투자 우선순위는<br>초저온 창고 확보임</h2>
-  <p class="cover-sub" style="left:calc(80 * var(--u));top:calc(336 * var(--u));width:calc(860 * var(--u));">초저온만 가동률 94%로 검토선 90%를 넘음. 거점 입지는 권역별 수요를 확인한 뒤 정함.</p>
+  <p class="cover-sub" style="left:calc(80 * var(--u));top:calc(336 * var(--u));width:calc(860 * var(--u));">초저온만 가동률 94%로 검토선 90%를 초과함. 거점 입지는 권역별 수요를 확인한 뒤 정함.</p>
   <div class="evid" style="left:calc(1020 * var(--u));top:calc(136 * var(--u));width:calc(500 * var(--u));">
     <div class="ev"><span class="ev-c"><i style="--p:22.1"></i></span><span class="ev-v">22.1<small>%</small></span><span class="ev-k">의약·바이오 비중 (<span class="pref" data-ref="mix"></span>)</span></div>
     <div class="ev on"><span class="ev-c"><i style="--p:94"></i></span><span class="ev-v">94<small>%</small></span><span class="ev-k">초저온 창고 가동률 (<span class="pref" data-ref="util"></span>)</span></div>
@@ -825,7 +826,7 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
   <div class="beds" style="left:0;top:calc(544 * var(--u));width:calc(1600 * var(--u));height:calc(276 * var(--u));">
     <div class="bed"><span class="bed-n">01</span><span class="bed-d">2026.12</span><span class="bed-a">초저온 용량 확보안을 경영위원회에 상정함</span><span class="bed-o">담당: 인프라투자팀</span></div>
     <div class="bed"><span class="bed-n">02</span><span class="bed-d">2027.01</span><span class="bed-a">권역별 초저온 수요와 거점 후보지를 비교함</span><span class="bed-o">담당: 물류사업부</span></div>
-    <div class="bed"><span class="bed-n">03</span><span class="bed-d">2027.02</span><span class="bed-a">1분기 시장 분석을 공유하고 전망 범위를 갱신함</span><span class="bed-o">담당: 전략연구센터 시장분석팀</span></div>
+    <div class="bed"><span class="bed-n">03</span><span class="bed-d">2027.02</span><span class="bed-a">2026년 연간 실적을 반영해 전망 범위를 갱신함</span><span class="bed-o">담당: 전략연구센터 시장분석팀</span></div>
   </div>
   <div class="src on-rock" style="left:calc(80 * var(--u));top:calc(862 * var(--u));">문의: 다온 전략연구센터 시장분석팀 · 다음 보고 2027년 2월</div>
 </section>
@@ -981,7 +982,7 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
     size: function () {
       var D = DATA, n = D.years.length - 1, Y = function (v) { return 510 - v * 27; }, s = ruler(50, Y, [0, 4, 8, 12, 16], '', 940) + txt('ax', 38, Y(16) - 18, '조 원', 'end');
       var b0 = D.market[0];
-      s += rect('b4', 70, 0, 26, 16) + txt('lg', 104, 14, '2019년 규모') + rect('b2', 226, 0, 26, 16) + txt('lg', 260, 14, '해마다 더해진 규모') + rect('bv', 428, 0, 26, 16) + txt('lg', 462, 14, '2026년까지 더해진 규모');
+      s += rect('b4', 70, 0, 26, 16) + txt('lg', 104, 14, '2019년 규모') + rect('b2', 226, 0, 26, 16) + txt('lg', 260, 14, '연도별 증가분') + rect('bv', 428, 0, 26, 16) + txt('lg', 462, 14, '2019~2026년 누적 증가분');
       D.years.forEach(function (yr, i) {
         var x = 70 + i * 112, w = 80, v = D.market[i];
         s += core(i === n ? 'b5' : 'b4', x, w, Y(b0), Y(0), 'tx-grain');
@@ -1075,8 +1076,8 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
         s += core('b4', x, 96, Y(low), Y(0), 'tx-grain') + (g > low ? core(rec ? 'bv' : 'b2', x, 96, Y(g), Y(low)) : '');
         s += txt('val' + (rec ? ' vein-t' : '') + (i === n || i === li ? ' big' : '') + ' halo', x + 48, Y(g) - 11, f1(g) + '%', 'middle') + txt('ax', x + 48, 562, yr + (i === n ? 'P' : ''), 'middle');
       });
-      s += hline('level', X(2020 + li + 0.5) + 48, X(2027), Y(low)) + txt('val vein-t halo', X(2026.5), Y(G[n]) - 44, '바닥 대비 +' + f1(G[n] - low) + '%p', 'middle');
-      s += rect('b4', 712, 232, 26, 16) + txt('lg', 746, 246, '2022년 바닥(' + f1(low) + '%)까지') + rect('b2', 946, 232, 26, 16) + txt('lg', 980, 246, '바닥 이전 초과분') + rect('bv', 1136, 232, 26, 16) + txt('lg', 1170, 246, '바닥 이후 회복분');
+      s += hline('level', X(2020 + li + 0.5) + 48, X(2027), Y(low)) + txt('val vein-t halo', X(2026.5), Y(G[n]) - 44, '저점 대비 +' + f1(G[n] - low) + '%p', 'middle');
+      s += rect('b4', 712, 232, 26, 16) + txt('lg', 746, 246, '2022년 저점(' + f1(low) + '%)까지') + rect('b2', 946, 232, 26, 16) + txt('lg', 980, 246, '저점 이전 초과분') + rect('bv', 1136, 232, 26, 16) + txt('lg', 1170, 246, '저점 이후 회복분');
       return s + hline('axis', 62, 1400, 534);
     },
     // 가동률 코어: 기둥 x = 140 + i × 250, 너비 124, y = 480 − 가동률(%) × 4. 밑층 = 두 해 중 낮은 값, 위층 = 변화분
@@ -1274,7 +1275,7 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1402,7 +1403,8 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1425,6 +1427,20 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

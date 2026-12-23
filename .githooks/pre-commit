@@ -3,7 +3,7 @@
 #
 # - 템플릿 원본(prompt.md, template.html, deck-stage.js, styles.css)이나
 #   묶음 스크립트를 커밋하면 템플릿마다 prompt-bundle.md를 다시 만들어 함께 커밋한다.
-# - template.json이나 색인 스크립트를 커밋하면 docs/index.json과 사이트 카드의 장수를 다시 맞춘다.
+# - template.json이나 색인 스크립트를 커밋하면 docs/index.json과 사이트 카드의 장수와 소개 글, README의 소개 글을 다시 맞춘다.
 #
 # 연결: git config core.hooksPath .githooks (저장소마다 한 번)
 # 건너뛰기: git commit --no-verify
@@ -30,11 +30,13 @@ if [ -n "$need_bundle" ]; then
 fi
 
 if [ -n "$need_index" ]; then
-  # 카드 장수도 함께 맞춘다. 커밋하지 않은 다른 수정이 있으면 index.html은 담지 않는다.
+  # 카드와 README도 함께 맞춘다. 커밋하지 않은 다른 수정이 있으면 그 파일은 담지 않는다.
   git diff --quiet -- docs/index.html && page_clean=1 || page_clean=
+  git diff --quiet -- README.md && readme_clean=1 || readme_clean=
   node scripts/build-index.mjs || { echo "pre-commit: index.json 생성 실패" >&2; exit 1; }
   git add docs/index.json
   [ -n "$page_clean" ] && git add docs/index.html
+  [ -n "$readme_clean" ] && git add README.md
 fi
 
 exit 0

@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -158,7 +158,7 @@
 | 6 | 장 구분 | `.slide--sec` | 3번과 같음. 그림 목록과 목차의 `.on`만 바꾼다 |
 | 7 | 표 안 막대 | `.tbl.tbl-lg` `.inbar` `.stackv` `.metrics.m3` | 유형 5행(건수, 비중 막대, 대표 사례, 판단 기준), 합계 행, 아래 지표 3칸 `.metrics.m3`(칸마다 15px 라벨, 큰 수치, 17px 해석 한 문장). `.stackv`로 표와 지표 띠를 세로로 묶어 지표 띠를 영역 아래 끝에 붙인다 |
 | 8 | 교정 견본 | `.spec` `.sheet` `.marks` `.order` `.metrics` | 초안 문단(청록 취소선 `<s>`, 삭제 사유 위첨자 `<sup>①</sup>`, 지킨 숫자 `<mark>`)과 편집본 문단을 나란히, 편집본 설명 한 문장, 편집 순서 `.order`(단계별 분과 한 일), 사유 범례 3칸(17px), 아래 지표 띠 4칸(글자 수, 감소율, 문장 수, 취소선 수). 설명에서 복원했다고 한 구절은 초안에서 반드시 취소선 안에 있어야 한다 |
-| 9 | 덤벨 | `.chart` svg `.tbl-lg` `.panel` | 집단별 두 값(삭제, 추가 시간)을 공통 분 눈금 위 점 두 개와 선으로, 오른쪽 끝에 비율. 오른쪽 집단 표(보고서, 작업 시간, 비율, 평가, 합계 행의 칸을 모두 채움)와 읽는 법 상자(해석 두 문장) |
+| 9 | 덤벨 | `.chart` svg `.tbl-lg` `.panel` | 집단별 두 값(삭제, 추가 시간)을 공통 분 눈금 위 점 두 개와 선으로, 오른쪽 끝에 비율. 오른쪽 집단 표(보고서, 작업 시간, 비율, 평가, 합계 행의 칸을 모두 채움)와 해석 상자(해석 두 문장) |
 | 10 | 막대와 선 | `.chart` svg `.side.side-one` `.tbl` | 월별 막대(보고서 수, 규칙 도입 전후 명도 구분)와 선(삭제 비율), 규칙 도입 시점 청록 점선. 차트를 61cqw로 넓히고, 오른쪽 열 위에 숫자 하나(도입 전후 가중 평균)와 해석 한 문장, 그 아래 기간별 작은 표(보고서, 월평균, 삭제 비율, 합계 행)를 붙인다 |
 | 11 | 세로 막대와 구간 표 | `.chart` svg `.tbl.tbl-lg` | 구간별 평균 점수 막대(최고 구간만 황색, 값 라벨은 막대 안 남색 글자), 범주 아래 건수, 초안 평균(청록 점선)과 최종본 평균(황색 점선) 기준선은 막대 뒤로 지나가고 범례에 둘 다 적는다. 오른쪽 구간 표(구간, 보고서, 평균, 초안 대비, 합계 행)와 해석 한 문장 |
 | 12 | 장 구분 | `.slide--sec` | 3번과 같음 |
@@ -166,7 +166,7 @@
 | 14 | 인용 | `.slide--quote` `.q-mark` `.dist` `.dist-axis` | 큰 청록 인용 부호, 원칙 문장(한 단어 `<em>`), 출처(문서명과 개정판), 장당 주장 수 분포 100% 막대 2줄(행 이름 아래 평균, 1개 칸만 황색, 나머지는 라벨 남색 한 계열, 눈금 0~100%). 숫자 칸은 두지 않는다 |
 | 15 | 기울기 차트 | `.chart` svg `.tbl.tbl-lg` | 지표 6개를 초안 = 100 지수로, 왼쪽 한 점에서 오른쪽 끝값으로 선. 늘린 지표 황색, 줄인 지표 청록. 오른쪽 원값 표(초안, 편집본, 차이, 지수)와 해석 한 문장. 측정 방식은 각주에 적는다 |
 | 16 | 절차 | `.tbar` `.tscale` `.steps` `.roll` | 90분 시간 막대(구간 폭 = 분), 눈금 라벨, 4단계 카드(점검 항목 4개, 담당, 산출물, 통과 기준, 17px), 아래 분기별 적용 일정(지금 시간 대비 증감을 각주로) |
-| 17 | 마무리 | `.slide--end` `.recap` `.recap-row` `.next` | `h1` 닫는 문장, 리드, 다시 잴 숫자 하나 `.recap`(kicker "2027년에 다시 잴 숫자", 큰 수치, 언제 어떻게 다시 재고 못 미치면 무엇을 할지 한 문장), 오른쪽 카드 3개(의견 받는 곳과 마감, 다음 에세이, 공개 자료), 꼬리말 |
+| 17 | 마무리 | `.slide--end` `.recap` `.recap-row` `.next` | `h1` 닫는 문장, 리드, 재집계 지표 하나 `.recap`(kicker "2027년 재집계 지표", 큰 수치, 언제 어떻게 다시 재고 못 미치면 무엇을 할지 한 문장), 오른쪽 카드 3개(의견 받는 곳과 마감, 다음 에세이, 공개 자료), 꼬리말 |
 
 ### 3.1 레이아웃 선택 가이드
 
@@ -176,7 +176,7 @@
 - 집단별 두 값의 차이는 9번 덤벨, 시간 추세와 개입 시점은 10번 막대와 선, 구간별 평균은 11번 세로 막대다.
 - 규칙이나 원칙 여러 개의 효과는 13번 카드, 실행 단계와 시간 배분은 16번 절차다.
 - 같은 시각 장치를 두 장 연속 쓰지 않는다. 왼쪽 차트와 오른쪽 숫자 3단(곁 수치 열)의 판형은 덱에서 한 번(4번)만 쓴다. 다른 차트 장의 오른쪽은 표(9, 11, 15번)나 숫자 하나와 기간별 작은 표(10번)로 바꾼다. 오른쪽 표 판형은 세 장 넘게 잇지 않는다.
-- 덱은 자기 원칙을 지킨다. 요약 장 헤드라인은 수치 하나가 아니라 덱의 결론이고, 그 수치는 왼쪽 발견 행에만 둔다. 인용 장은 인용, 출처, 근거 도식 하나만 둔다. 마무리는 앞 장의 숫자를 다시 나열하지 않고, 다음에 다시 잴 숫자 하나를 다짐과 함께 적는다.
+- 덱은 자기 원칙을 지킨다. 요약 장 헤드라인은 수치 하나가 아니라 덱의 결론이고, 그 수치는 왼쪽 발견 행에만 둔다. 인용 장은 인용, 출처, 근거 도식 하나만 둔다. 마무리는 앞 장의 숫자를 다시 나열하지 않고, 다음에 재집계 지표 하나를 다짐과 함께 적는다.
 - 인과를 단정하지 않는다. 전후 비교가 기존 추세와 겹치면 헤드라인은 사실 기술("A와 B임")로 쓰고, 단서를 각주 ①에 적는다.
 - 장 구분은 장마다 한 장이다. 그림 목록, 목차의 `.on`, 머리줄의 장 기호만 바꾼다.
 - 인용 장은 덱 자신의 원칙 문장을 세울 때 쓴다. 출처 자리에 사람 이름을 지어내지 말고 문서명과 판을 적는다. 외부 화자의 말은 실제 출처를 확인한 것만 쓴다.
@@ -198,11 +198,11 @@
 | 9 | 덤벨 | x = 170 + 분 × 14, 행 y = 80 + 순번 × 120. 두 값이 같으면 점 하나와 "삭제 26 · 추가 26" 라벨. 비율 = 삭제 ÷ 추가 |
 | 10 | 막대와 선 | x = 70 + (월 - 1) × 84, 막대 폭 44, 막대 높이 = 건수 × 6(기준선 y 400), 선 y = 400 - 비율(%) × 7. 모든 달에서 비율 × 7 > 건수 × 6이라 선이 막대 위에 놓인다. 가중 평균 = Σ(건수 × 비율) ÷ 412 = 41.6%. 오른쪽 표의 월평균 = 보고서 수 ÷ 개월 수(97 ÷ 3 = 32.3, 315 ÷ 8 = 39.4, 412 ÷ 11 = 37.5). 도입 전후는 양쪽 모두 보고서 수 가중 평균(1~3월 3,435 ÷ 97 = 35.4%, 4~11월 43.5%, 차이 8.1%p) |
 | 11 | 세로 막대 | y = 390 - 점수 × 33, x = 120 + 구간 순번 × 120, 막대 폭 76. 기준선을 막대보다 먼저 그리고 값 라벨은 막대 위 끝 + 30에 둔다. 초안 평균 라벨은 두 줄로 나눠 오른쪽 끝(x 850) 정렬로 마지막 막대(오른쪽 끝 x 758) 밖에 둔다. 최종본 평균 = Σ(건수 × 구간 평균) ÷ 412 = 7.79. 표의 초안 대비 = 구간 평균 - 6.1 |
-| 13 | 짝 막대 | 폭(cqw) = 값 ÷ 눈금 최댓값 × 6(주장과 강조색 2.0개, 여백 35%, 되살림 10%). 위 띠 검산: (97 × 7.3 + 315 × 8.0) ÷ 412 = 7.8점 |
+| 13 | 짝 막대 | 폭(cqw) = 값 ÷ 눈금 최댓값 × 6(주장과 강조색 2.0개, 여백 35%, 복원 비율 10%). 위 띠 검산: (97 × 7.3 + 315 × 8.0) ÷ 412 = 7.8점 |
 | 14 | 분포 막대 | 칸 폭(%) = 장 비중, 눈금 라벨 left(%) = 값. 초안 평균 1 × 0.12 + 2 × 0.24 + 3 × 0.30 + 4.7 × 0.34 = 3.1, 최종본 1 × 0.82 + 2 × 0.14 + 3 × 0.04 = 1.2 |
 | 15 | 기울기 | y = 410 - 지수 × 2.1, 왼쪽 x 150, 오른쪽 x 520. 오른쪽 라벨은 위에서부터 24px 이상 띄우고 짧은 지시선으로 점과 잇는다 |
 | 16 | 시간 막대 | 구간 폭(cqw) = 분 ÷ 90 × 85, 눈금 라벨 left(%) = 누적 분 ÷ 90 × 100. 20 + 35 + 20 + 15 = 90 |
-| 17 | 다시 잴 숫자 | 완독률 68% = 그림 09 편집본 값. 2027년 3분기 재집계 값을 같은 시범 열람 방식으로 비교한다 |
+| 17 | 재집계 지표 | 완독률 68% = 그림 09 편집본 값. 2027년 3분기 재집계 값을 같은 시범 열람 방식으로 비교한다 |
 
 새 데이터를 넣을 때는 최댓값이 축 위쪽 80~90%에 오도록 배율을 다시 정하고, 주석의 공식도 함께 고친다. 막대, 점, 칸의 합계는 표와 본문의 합계와 같아야 한다. 견본은 빌드 스크립트로 좌표를 계산했다. 손으로 고칠 때도 계산기로 값을 구해 소수 첫째 자리까지 적는다.
 
@@ -225,7 +225,7 @@
 - `.hd-sub`는 그림의 제목이다. 명사형 한 줄로, 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다. 종결어미를 붙이지 않는다.
 - 좋은 예: "편집 단계별 평균 단어 수와 앞 단계 대비 감소분(단어, 보고서 412건 평균)", "월별 편집 보고서 수와 초안 대비 단어 삭제 비율(건, %, 2026년 1~11월)".
 - 나쁜 예: "단어 수가 줄어듦"(문장), "개요"(대상 없음).
-- 서브타이틀은 한 줄이다(24px, 1,360px 안). 해석 문장은 곁 수치, 지표 띠, 읽는 법 상자로 옮긴다.
+- 서브타이틀은 한 줄이다(24px, 1,360px 안). 해석 문장은 곁 수치, 지표 띠, 해석 상자로 옮긴다.
 
 ### 4.3 본문 컴포넌트
 
@@ -257,7 +257,7 @@
 - 표지: 위 머리줄(연구실 이름과 에세이 번호, 발행 연월과 판), 왼쪽 kicker(연구 성격, 표본, 기간), `.display` 제목 두 줄(한 단어만 `<em>`), 리드 두 문장. 오른쪽 초록 상자 `.abs`(큰 수치 3개와 각각의 정의 한 줄). 아래 문헌 정보 4칸(저자, 표본, 기간, 의견 마감).
 - 장 구분: 위 머리줄(장 기호와 장 이름, 에세이 제목), 큰 장 기호 `.sec-no`(`<span>§</span>1`), `h1` 제목 두 줄(한 구절 `<em>`, `~함`/`~임`), 리드, 이 장의 그림 목록 `.figs`(그림 번호, 제목, 핵심 수치), 오른쪽 목차 `.toc`(지금 장 `.on`), 꼬리말(집계 기준과 표본 표지).
 - 인용: 머리줄, 큰 청록 인용 부호 `.q-mark`, 원칙 문장 `.q-text`(58px, `~함`/`~임`), 출처 `.q-attr`(문서명, 개정판, 적용 범위), 근거 도식 하나(분포 막대, 원칙에 맞는 칸만 황색), 꼬리말. 숫자 칸을 덧붙이지 않는다.
-- 마무리: 머리줄, kicker, `h1` 닫는 문장(덱의 결론에서 나온 명제), 리드, 다시 잴 숫자 하나 `.recap`(본문에 나온 값, 다시 잴 시점과 기준 미달 때의 조치), 오른쪽 카드 3개(의견 받는 곳과 마감일, 다음 발행, 공개 자료), 꼬리말(집계 기준). 연락처는 사용자가 준 것만 쓰고, 없으면 `example` 도메인 자리표시로 둔다.
+- 마무리: 머리줄, kicker, `h1` 닫는 문장(덱의 결론에서 나온 명제), 리드, 재집계 지표 하나 `.recap`(본문에 나온 값, 재집계 시점과 기준 미달 때의 조치), 오른쪽 카드 3개(의견 받는 곳과 마감일, 다음 발행, 공개 자료), 꼬리말(집계 기준). 연락처는 사용자가 준 것만 쓰고, 없으면 `example` 도메인 자리표시로 둔다.
 
 ### 4.7 한국어 표기 원칙 (슬라이드 본문·답변 공통)
 
@@ -278,7 +278,7 @@
 - 주술 구조 정합. 주어와 술어가 의미상으로 맞물리게 쓴다. 한 문장 안에서 주어가 바뀌면 문장을 둘로 나눈다. 주어와 술어 사이가 너무 멀면 끊는다.
   - 무생물 주어가 영어식으로 동사를 직접 받는 구조 ("이 데이터는 ~를 보여준다")는 가능한 한 사람 또는 행위 주어로 다시 쓴다 ("이 데이터를 보면 ~다").
 - 간결한 명사구·동사구 선호. "~의 ~의 ~의" 3단 이상의 소유격 연결 금지. 형용사 4개 이상 누적 금지. 같은 의미를 두 번 쓰는 중복 표현(예: "기존의 종전 방식") 금지.
-- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
+- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1). 예외는 사람의 말이다. 편지 본문, 직접 인용, 사과, 감사와 끝인사는 말하는 사람의 높임말(`~습니다`)로 쓴다.
 
 #### 4.7.1 반복 결함 차단 규칙
 
@@ -303,7 +303,7 @@
 ### 4.8 숫자, 단위, 약어
 
 - 4자리 이상은 천 단위 쉼표를 찍는다(`18,540건`, `4,800단어`). 연도는 예외다.
-- 숫자와 단위는 한 줄에 둔다. 단위를 띄어 쓰는 자리는 `&nbsp;`로 묶는다. 견본은 생성 단계에서 `2026년&nbsp;1~11월`, `1월&nbsp;31일`, `2,016&nbsp;단어`처럼 연도와 뒤 숫자, 월과 일, 숫자와 띄어 쓴 단위(단어, 자, 점, 분, 건, 개, 명) 사이 공백을 모두 nbsp로 바꾼다. 줄 끝에서 "2027년"과 "1월"이 갈라지면 실패다.
+- 숫자와 단위는 한 줄에 둔다. 단위를 띄어 쓰는 자리는 `&nbsp;`로 묶는다. 견본은 생성 단계에서 `2026년&nbsp;1~11월`, `1월&nbsp;29일`, `2,016&nbsp;단어`처럼 연도와 뒤 숫자, 월과 일, 숫자와 띄어 쓴 단위(단어, 자, 점, 분, 건, 개, 명) 사이 공백을 모두 nbsp로 바꾼다. 줄 끝에서 "2027년"과 "1월"이 갈라지면 실패다.
 - `%`, `%p`, `배`, `건`, `명`, `단어`는 숫자에 붙여 쓴다. 증감에는 `+`, `-` 부호를 붙인다(`-672`, `+0.7점`). 부호는 하이픈(`-`)이고 줄표를 쓰지 않는다.
 - 본문과 수치는 정수나 소수 첫째 자리까지 쓴다(`73.0%`, `1.4배`, `7.8점`). 배수가 결론의 핵심이면 둘째 자리까지 쓸 수 있다(`1.66배`). 한 덱에서 같은 값은 같은 자릿수로 쓴다.
 - 같은 지표는 덱 전체에서 같은 단위와 같은 값으로 쓴다. 견본에서는 412건, 12명, 18,540건, 13,534건(73%), 4,800단어, 2,784단어(58%), 2,016단어(42%, 표지와 요약과 그림 01 헤드라인은 덜어낸 분량 42%로 통일), 54분과 90분(보고서당 36분 증가), 35.4%와 43.5%(차이 8.1%p), 7.3점과 8.0점, 38%, 24%, 1.4배, 41%와 68%(1.66배), 6.1점과 7.8점, 18.2%와 28.5%, 3.1개와 1.2개, 315건, 90분이 여러 장에 나온다. 덱을 닫기 전에 전수 대조한다(§4.7.1-4).
@@ -361,7 +361,7 @@
 | `서하린` | 표지 문헌 정보 |
 | `n=412`, `2026.1~11` | 모든 장의 표본 표지 |
 | `412건`, `12명`, `18,540건`, `13,534건` | 표지, 요약, 본문, 마무리 |
-| `2026년 12월 · 제1판`, `2027년 1월 31일` | 표지, 마무리 |
+| `2026년 12월 · 제1판`, `2027년 1월 29일` | 표지, 마무리 |
 | `notes@goyo-edit.example` | 마무리 |
 | `R-0284` | 8장 출처 |
 | `§1 문제`, `§2 관찰`, `§3 원칙` | 러닝 헤드 진행 표시, 장 구분 목차 |
@@ -984,14 +984,14 @@ PPTX 모드에서는 다음을 더 본다.
             <span class="kicker">초록 · 세 가지 숫자</span>
             <div class="abs-row"><b>73<small>%</small></b><span>수정 18,540건 가운데 문장을 지운 수정의 비중</span></div>
             <div class="abs-row"><b>42<small>%</small></b><span>편집에서 덜어낸 초안 단어의 비중. 평균 4,800단어에서 2,784단어로 감소함</span></div>
-            <div class="abs-row"><b>1.66<small>배</small></b><span>편집본 완독률(41%에서 68%). 짧아진 글을 끝까지 읽은 독자가 증가함</span></div>
+            <div class="abs-row"><b>1.66<small>배</small></b><span>편집본 완독률(41%에서 68%). 편집본을 끝까지 읽은 독자의 비중이 상승함</span></div>
           </div>
         </div>
         <dl class="cv-meta">
           <div><dt>저자</dt><dd>고요편집실 편집장 서하린</dd></div>
           <div><dt>표본</dt><dd>보고서 412건 · 편집자 12명</dd></div>
           <div><dt>기간</dt><dd>2026년&nbsp;1월~11월</dd></div>
-          <div><dt>의견 마감</dt><dd>2027년&nbsp;1월&nbsp;31일</dd></div>
+          <div><dt>의견 마감</dt><dd>2027년&nbsp;1월&nbsp;29일</dd></div>
         </dl>
       </section>
 
@@ -1013,13 +1013,13 @@ PPTX 모드에서는 다음을 더 본다.
             <div class="finds">
               <div class="find"><b>42<small>%</small></b><div><h4><span class="kicker">§1</span>초안 단어의 42%를 삭제함</h4><p>평균 4,800단어 초안이 최종본에서 2,784단어로 감소함. 가장 많이 줄어든 단계는 2차 검토(-672단어)임.</p></div></div>
               <div class="find key"><b>73<small>%</small></b><div><h4><span class="kicker">§1</span>수정 18,540건 중 13,534건이 삭제임</h4><p>편집자 12명 모두 삭제 비중이 60% 이상이며, 가장 낮은 편집자도 61%임.</p></div></div>
-              <div class="find"><b>38<small>%</small></b><div><h4><span class="kicker">§2</span>지운 문장의 38%는 반복 문단임</h4><p>완충어와 수식어가 24%로 2위임. 숫자가 든 문장은 지운 경우가 드문 편임<span class="fr">①</span>.</p></div></div>
+              <div class="find"><b>38<small>%</small></b><div><h4><span class="kicker">§2</span>지운 문장의 38%는 반복 문단임</h4><p>완충어와 수식어가 24%로 2위임. 숫자가 든 문장의 삭제 비율은 4.2%임<span class="fr">①</span>.</p></div></div>
               <div class="find"><b>1.66<small>배</small></b><div><h4><span class="kicker">§3</span>편집본 완독률은 초안의 1.66배임</h4><p>완독률 41%에서 68%로, 독자 평가는 6.1점에서 7.8점으로 상승함(10점 척도).</p></div></div>
             </div>
             <div class="panel-deep concl">
               <div>
                 <span class="kicker">결론</span>
-                <p class="h3" style="margin-top: 0.8cqh">삭제 기준을 규칙 4개와 4단계 점검으로 고정해, 편집 결과를 같은 지표로 다시 잴 수 있게 함.</p>
+                <p class="h3" style="margin-top: 0.8cqh">삭제 기준을 규칙 4개와 4단계 점검으로 고정해, 편집 결과를 같은 지표로 다시 측정할 수 있게 함.</p>
               </div>
               <div>
                 <span class="kicker" style="margin-bottom: 1cqh">수정 18,540건의 구성</span>
@@ -1051,16 +1051,16 @@ PPTX 모드에서는 다음을 더 본다.
         </div>
         <div class="sec-main">
           <div class="sec-no"><span>§</span>1</div>
-          <h1 class="h1">초안이 길어지는 이유를<br /><em>편집 기록</em>으로 확인함</h1>
-          <p class="lead">보고서 412건의 초안과 최종본을 단계별로 비교함. 줄어든 분량과 수정의 종류부터 집계함.</p>
+          <h1 class="h1">초안과 최종본의 차이를<br /><em>편집 기록</em>으로 확인함</h1>
+          <p class="lead">보고서 412건의 초안과 최종본을 단계별로 비교함. 감소한 분량과 수정 유형을 먼저 집계함.</p>
           <div class="figs">
               <div><b>그림 01</b><span>편집 단계별 평균 단어 수</span><em>4,800에서 2,784</em></div>
               <div><b>그림 02</b><span>수정 유형별 건수와 편집자별 삭제 비중</span><em>삭제 73%</em></div>
           </div>
         </div>
         <div class="toc">
-            <div class="toc-item on"><div class="toc-h"><b>§1</b>문제</div><p>초안은 얼마나 길고, 편집에서 무엇이 줄어드는가</p></div>
-            <div class="toc-item"><div class="toc-h"><b>§2</b>관찰</div><p>무엇을 지웠고, 누가 얼마나 시간을 들였으며, 독자는 어떻게 읽었는가</p></div>
+            <div class="toc-item on"><div class="toc-h"><b>§1</b>문제</div><p>초안의 길이와 편집 단계별 감소 분량</p></div>
+            <div class="toc-item"><div class="toc-h"><b>§2</b>관찰</div><p>삭제 유형, 편집자 경력별 작업 시간, 독자 평가</p></div>
             <div class="toc-item"><div class="toc-h"><b>§3</b>원칙</div><p>덜어내는 기준을 규칙 4개와 4단계 점검으로 고정함</p></div>
         </div>
         <div class="sec-foot" style="margin-top: 3cqh">
@@ -1092,7 +1092,7 @@ PPTX 모드에서는 다음을 더 본다.
             <div class="side">
               <div class="side-item"><span class="kicker">줄어든 분량 · 초안 대비</span><div class="side-val"><em>-2,016</em><small>단어</small></div><p class="side-txt">초안 4,800단어의 42%. 보고서 한 건에서 A4 약 4쪽 분량임<span class="fr">①</span></p></div>
               <div class="side-item"><span class="kicker">가장 많이 줄인 단계</span><div class="side-val"><span class="muted" style="font-size: 0.6em">2차 검토</span> <em>-672</em><small>단어</small></div><p class="side-txt">전체 감소분의 33%. 반복 문단을 묶어 지우는 단계임</p></div>
-              <div class="side-item"><span class="kicker">동료 검토 이후</span><div class="side-val"><em>-336</em><small>단어</small></div><p class="side-txt">감소분의 17%. 마지막 단계에서도 덜어낼 것이 남은 상태임</p></div>
+              <div class="side-item"><span class="kicker">동료 검토 이후</span><div class="side-val"><em>-336</em><small>단어</small></div><p class="side-txt">감소분의 17%. 최종 단계에서도 삭제가 계속 발생함</p></div>
             </div>
           </div>
         </div>
@@ -1126,7 +1126,7 @@ PPTX 모드에서는 다음을 더 본다.
                 <thead><tr><th>수정 유형</th><th class="r">건수</th><th class="r">비중</th><th class="r">보고서당</th><th>판단 기준</th></tr></thead>
                 <tbody>
                   <tr class="hi"><td style="font-weight: 800">삭제</td><td class="r" style="font-weight: 800">13,534</td><td class="r" style="font-weight: 800">73.0%</td><td class="r">32.8건</td><td class="m">문장이나 문단을 삭제함</td></tr>
-                  <tr><td>추가</td><td class="r">2,966</td><td class="r">16.0%</td><td class="r">7.2건</td><td class="m">근거, 숫자, 연결 문장을 더함</td></tr>
+                  <tr><td>추가</td><td class="r">2,966</td><td class="r">16.0%</td><td class="r">7.2건</td><td class="m">근거, 숫자, 연결 문장을 추가함</td></tr>
                   <tr><td>이동</td><td class="r">2,040</td><td class="r">11.0%</td><td class="r">5.0건</td><td class="m">순서를 바꾸거나 부록으로 이동함</td></tr>
                   <tr class="tot"><td>합계</td><td class="r">18,540</td><td class="r">100%</td><td class="r">45.0건</td><td></td></tr>
                 </tbody>
@@ -1155,7 +1155,7 @@ PPTX 모드에서는 다음을 더 본다.
         </div>
         <div class="sec-main">
           <div class="sec-no"><span>§</span>2</div>
-          <h1 class="h1">지운 문장의 첫째 유형은<br /><em>되풀이</em>였음을 확인함</h1>
+          <h1 class="h1">삭제 유형 1위는<br /><em>반복 문단</em>임을 확인함</h1>
           <p class="lead">삭제 13,534건을 유형별로 나누고, 실제 문단 하나를 교정 기호로 제시함. 편집자 경력과 월별 추세, 독자 평가도 함께 분석함.</p>
           <div class="figs">
               <div><b>그림 03</b><span>삭제 유형별 건수와 대표 사례</span><em>반복 38%</em></div>
@@ -1166,8 +1166,8 @@ PPTX 모드에서는 다음을 더 본다.
           </div>
         </div>
         <div class="toc">
-            <div class="toc-item"><div class="toc-h"><b>§1</b>문제</div><p>초안은 얼마나 길고, 편집에서 무엇이 줄어드는가</p></div>
-            <div class="toc-item on"><div class="toc-h"><b>§2</b>관찰</div><p>무엇을 지웠고, 누가 얼마나 시간을 들였으며, 독자는 어떻게 읽었는가</p></div>
+            <div class="toc-item"><div class="toc-h"><b>§1</b>문제</div><p>초안의 길이와 편집 단계별 감소 분량</p></div>
+            <div class="toc-item on"><div class="toc-h"><b>§2</b>관찰</div><p>삭제 유형, 편집자 경력별 작업 시간, 독자 평가</p></div>
             <div class="toc-item"><div class="toc-h"><b>§3</b>원칙</div><p>덜어내는 기준을 규칙 4개와 4단계 점검으로 고정함</p></div>
         </div>
         <div class="sec-foot" style="margin-top: 3cqh">
@@ -1194,7 +1194,7 @@ PPTX 모드에서는 다음을 더 본다.
           <table class="tbl tbl-lg">
             <thead><tr><th style="width: 13cqw">삭제 유형</th><th class="r" style="width: 7cqw">건수</th><th style="width: 19cqw">비중</th><th>대표 사례</th><th style="width: 22cqw">판단 기준</th></tr></thead>
             <tbody>
-              <tr class="hi"><td style="font-weight: 800">반복 문단</td><td class="r">5,143</td><td><div class="inbar"><i class="hi" style="width: 13.68cqw"></i><b>38%</b></div></td><td class="m">앞 장의 주장을 다른 말로 되풀이한 문단</td><td>같은 주장이 두 번 나오면 뒤쪽을 삭제함</td></tr><tr><td style="font-weight: 600">완충어와 수식어</td><td class="r">3,248</td><td><div class="inbar"><i class="" style="width: 8.64cqw"></i><b>24%</b></div></td><td class="m">다양한 관점에서, 매우 중요한, 종합적으로</td><td>빼도 뜻이 같으면 삭제함</td></tr><tr><td style="font-weight: 600">중복 도표</td><td class="r">1,895</td><td><div class="inbar"><i class="" style="width: 5.04cqw"></i><b>14%</b></div></td><td class="m">본문 숫자를 그대로 다시 그린 표와 그래프</td><td>본문과 도표 중 하나만 유지함</td></tr><tr><td style="font-weight: 600">배경 설명</td><td class="r">1,759</td><td><div class="inbar"><i class="" style="width: 4.68cqw"></i><b>13%</b></div></td><td class="m">독자가 이미 아는 회사 연혁과 용어 풀이</td><td>첫 독자가 묻지 않을 내용은 삭제하고, 필요한 것만 부록으로 이동함(이동으로 집계)</td></tr><tr><td style="font-weight: 600">기타</td><td class="r">1,489</td><td><div class="inbar"><i class="" style="width: 3.96cqw"></i><b>11%</b></div></td><td class="m">오탈자 수정 중 문장 삭제, 중복 인사말</td><td>개별 판단</td></tr>
+              <tr class="hi"><td style="font-weight: 800">반복 문단</td><td class="r">5,143</td><td><div class="inbar"><i class="hi" style="width: 13.68cqw"></i><b>38%</b></div></td><td class="m">앞 장의 주장을 다른 말로 반복한 문단</td><td>같은 주장이 두 번 나오면 뒤쪽을 삭제함</td></tr><tr><td style="font-weight: 600">완충어와 수식어</td><td class="r">3,248</td><td><div class="inbar"><i class="" style="width: 8.64cqw"></i><b>24%</b></div></td><td class="m">다양한 관점에서, 매우 중요한, 종합적으로</td><td>없어도 뜻이 같으면 삭제함</td></tr><tr><td style="font-weight: 600">중복 도표</td><td class="r">1,895</td><td><div class="inbar"><i class="" style="width: 5.04cqw"></i><b>14%</b></div></td><td class="m">본문 숫자를 그대로 다시 그린 표와 그래프</td><td>본문과 도표 중 하나만 유지함</td></tr><tr><td style="font-weight: 600">배경 설명</td><td class="r">1,759</td><td><div class="inbar"><i class="" style="width: 4.68cqw"></i><b>13%</b></div></td><td class="m">독자가 이미 아는 회사 연혁과 용어 풀이</td><td>첫 독자가 묻지 않을 내용은 삭제하고, 필요한 것만 부록으로 이동함(이동으로 집계)</td></tr><tr><td style="font-weight: 600">기타</td><td class="r">1,489</td><td><div class="inbar"><i class="" style="width: 3.96cqw"></i><b>11%</b></div></td><td class="m">오탈자 수정 중 문장 삭제, 중복 인사말</td><td>개별 판단</td></tr>
               <tr class="tot"><td>합계</td><td class="r">13,534</td><td>100%</td><td class="m" style="font-weight: 600">보고서당 32.8건, 수정 18,540건의 73.0%</td><td></td></tr>
             </tbody>
           </table>
@@ -1239,18 +1239,18 @@ PPTX 모드에서는 다음을 더 본다.
             </div>
             <div class="sheet after">
               <div class="sheet-h"><span class="kicker">편집본 · 2문장</span><span class="label muted">공백 제외 44자</span></div>
-              <p class="sheet-txt" style="font-size: 1.75cqw; line-height: 1.65">2분기 고객 이탈률은 <mark>4.8%</mark>로 1분기 <mark>3.9%</mark>보다 <mark>0.9%p</mark> 높은 수치임. 상반기 내내 오름세임.</p>
-              <p class="side-txt">주어(고객 이탈률)를 문장 맨 앞으로 옮기고, 취소선으로 지운 &lsquo;상승하는 추세&rsquo;는 짧은 둘째 문장으로 복원함. 평가는 숫자로 대신함.</p>
+              <p class="sheet-txt" style="font-size: 1.75cqw; line-height: 1.65">2분기 고객 이탈률은 <mark>4.8%</mark>로 1분기 <mark>3.9%</mark>보다 <mark>0.9%p</mark> 높은 수치임. 상반기 내내 상승세임.</p>
+              <p class="side-txt">주어(고객 이탈률)를 문장 맨 앞으로 옮기고, 취소선으로 지운 &lsquo;상승하는 추세&rsquo;는 짧은 둘째 문장으로 복원함. 평가 표현은 숫자로 대체함.</p>
               <ol class="order">
-                <li><b>1분</b>지킬 숫자 3개에 밑줄을 긋고 주어를 찾음</li>
-                <li><b>1분</b>반복과 연결어, 수식어에 사유 번호를 달아 지움</li>
+                <li><b>1분</b>지킬 숫자 3개에 밑줄을 긋고 주어를 확인함</li>
+                <li><b>1분</b>반복과 연결어, 수식어에 사유 번호를 달아 삭제함</li>
                 <li><b>1분</b>주어를 문장 맨 앞으로 옮기고 숫자를 대조함</li>
-                <li><b>1분</b>뜻이 흐려진 오름세를 짧은 문장으로 복원함</li>
+                <li><b>1분</b>뜻이 불분명해진 상승 추세를 짧은 문장으로 복원함</li>
               </ol>
               <div class="marks">
-                <div><b>남긴 숫자</b>3개 중 3개</div>
-                <div><b>되살린 내용</b>상반기 오름세 1건</div>
-                <div><b>걸린 시간</b>4분</div>
+                <div><b>유지한 숫자</b>3개 중 3개</div>
+                <div><b>복원한 내용</b>상반기 상승세 1건</div>
+                <div><b>소요 시간</b>4분</div>
               </div>
             </div>
           </div>
@@ -1300,15 +1300,15 @@ PPTX 모드에서는 다음을 더 본다.
                 </tbody>
               </table>
               <div class="panel" style="border-left: 3px solid var(--c-fg)">
-                <span class="kicker">읽는 법</span>
+                <span class="kicker">해석</span>
                 <p class="body" style="margin-top: 0.6cqh">경력이 길수록 추가 시간은 30분에서 25분으로 감소하고 삭제 시간은 21분에서 35분으로 증가함. 삭제에 시간을 더 쓴 집단의 독자 평가가 1.1점 높은 결과임<span class="fr">①</span>.</p>
-                <p class="body" style="margin-top: 0.8cqh">전체 작업 시간 54분은 그림 10의 90분 점검과 비교하는 출발점임<span class="fr">②</span>.</p>
+                <p class="body" style="margin-top: 0.8cqh">전체 작업 시간 54분은 그림 10의 90분 점검과 비교하는 기준값임<span class="fr">②</span>.</p>
               </div>
             </div>
           </div>
         </div>
         <div class="slide-foot">
-          <span class="fn"><i>① 경력과 난이도가 겹칠 수 있어 인과로 보지 않는 수치임(난이도 상위 20% 제외 시 1.0점 차)</i><i>② 삭제와 추가 시간의 합, 전체는 가중 평균</i><i>출처: 작업 시간 로그, 독자 설문, 2026.11</i></span>
+          <span class="fn"><i>① 경력과 난이도의 영향을 분리하지 않아 인과로 단정하지 않는 수치임(난이도 상위 20% 제외 시 1.0점 차)</i><i>② 삭제와 추가 시간의 합, 전체는 가중 평균</i><i>출처: 작업 시간 로그, 독자 설문, 2026.11</i></span>
           <span class="nmark">표본 <b>n=412</b> · 2026.1~11</span>
         </div>
       </section>
@@ -1335,7 +1335,7 @@ PPTX 모드에서는 다음을 더 본다.
               <svg viewBox="0 0 976 450" style="width: 61cqw; height: 28.125cqw" role="img" aria-label="월별 보고서 수와 단어 삭제 비율"><line x1="40" x2="966" y1="400" y2="400" stroke="#cfc58a" stroke-width="1"/><line x1="280.0" x2="280.0" y1="40" y2="400" stroke="#86c2ba" stroke-width="1.5" stroke-dasharray="5 4"/><text x="288.0" y="36" font-size="15" font-weight="800" fill="#86c2ba">4월 규칙 4개 도입</text><rect x="48" y="220" width="44" height="180" fill="#4a58a0"/><text x="70" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">30</text><text x="70" y="424" text-anchor="middle" font-size="15" font-weight="800" fill="#E8D85C">1월</text><rect x="132" y="208" width="44" height="192" fill="#4a58a0"/><text x="154" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">32</text><text x="154" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#E8D85C">2월</text><rect x="216" y="190" width="44" height="210" fill="#4a58a0"/><text x="238" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">35</text><text x="238" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#E8D85C">3월</text><rect x="300" y="184" width="44" height="216" fill="#6f7cc0"/><text x="322" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">36</text><text x="322" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#E8D85C">4월</text><rect x="384" y="172" width="44" height="228" fill="#6f7cc0"/><text x="406" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">38</text><text x="406" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#E8D85C">5월</text><rect x="468" y="178" width="44" height="222" fill="#6f7cc0"/><text x="490" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">37</text><text x="490" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#E8D85C">6월</text><rect x="552" y="166" width="44" height="234" fill="#6f7cc0"/><text x="574" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">39</text><text x="574" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#E8D85C">7월</text><rect x="636" y="160" width="44" height="240" fill="#6f7cc0"/><text x="658" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">40</text><text x="658" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#E8D85C">8월</text><rect x="720" y="154" width="44" height="246" fill="#6f7cc0"/><text x="742" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">41</text><text x="742" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#E8D85C">9월</text><rect x="804" y="148" width="44" height="252" fill="#6f7cc0"/><text x="826" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">42</text><text x="826" y="424" text-anchor="middle" font-size="15" font-weight="600" fill="#E8D85C">10월</text><rect x="888" y="148" width="44" height="252" fill="#6f7cc0"/><text x="910" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">42</text><text x="910" y="424" text-anchor="middle" font-size="15" font-weight="800" fill="#E8D85C">11월</text><polyline points="70,162 154,155 238,141 322,134 406,120 490,113 574,99 658,92 742,78 826,71 910,64" fill="none" stroke="#E8D85C" stroke-width="3"/><circle cx="70" cy="162" r="7" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="70" y="148" text-anchor="middle" font-size="18" font-weight="800" fill="#E8D85C">34%</text><circle cx="154" cy="155" r="5" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="154" y="141" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">35%</text><circle cx="238" cy="141" r="5" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="238" y="127" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">37%</text><circle cx="322" cy="134" r="5" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="322" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">38%</text><circle cx="406" cy="120" r="5" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="406" y="106" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">40%</text><circle cx="490" cy="113" r="5" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="490" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">41%</text><circle cx="574" cy="99" r="5" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="574" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">43%</text><circle cx="658" cy="92" r="5" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="658" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">44%</text><circle cx="742" cy="78" r="5" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="742" y="64" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">46%</text><circle cx="826" cy="71" r="5" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="826" y="57" text-anchor="middle" font-size="15" font-weight="700" fill="#E8D85C">47%</text><circle cx="910" cy="64" r="7" fill="#E8D85C" stroke="#2a3870" stroke-width="2"/><text x="910" y="50" text-anchor="middle" font-size="18" font-weight="800" fill="#E8D85C">48%</text></svg>
             </div>
             <div class="side side-one">
-              <div class="side-item key"><span class="kicker">규칙 도입 전후 · 가중 평균</span><div class="side-val">35.4%<small>에서</small>43.5%</div><p class="side-txt">차이 8.1%p는 1월부터 이어진 상승 추세와 겹쳐 규칙만의 효과로 나눠 보기 어려운 수치임<span class="fr">①</span></p></div>
+              <div class="side-item key"><span class="kicker">규칙 도입 전후 · 가중 평균</span><div class="side-val">35.4%<small>에서</small>43.5%</div><p class="side-txt">차이 8.1%p는 1월부터 이어진 상승 추세와 겹쳐 규칙만의 효과로 단정하기 어려운 결과임<span class="fr">①</span></p></div>
               <!-- 월평균 보고서 수 = 보고서 수 ÷ 개월 수. 97 ÷ 3 = 32.3건, 315 ÷ 8 = 39.4건, 412 ÷ 11 = 37.5건 -->
               <table class="tbl">
                 <thead><tr><th>기간</th><th class="r">보고서</th><th class="r">월평균</th><th class="r">삭제 비율</th></tr></thead>
@@ -1386,12 +1386,12 @@ PPTX 모드에서는 다음을 더 본다.
                   <tr class="tot"><td>전체</td><td class="r">412건</td><td class="r">7.8점</td><td class="r">+1.7점</td></tr>
                 </tbody>
               </table>
-              <p class="body" style="border-top: 2px solid var(--c-fg); padding-top: 1.2cqh">35%를 넘는 구간은 30~35% 구간보다 0.4점 낮아, 여백이 너무 넓으면 평가가 하락한 것으로 보임<span class="fr">①</span>.</p>
+              <p class="body" style="border-top: 2px solid var(--c-fg); padding-top: 1.2cqh">35%를 넘는 구간은 30~35% 구간보다 0.4점 낮아, 여백 확대가 항상 평가 상승으로 이어지지는 않는 결과임<span class="fr">①</span>.</p>
             </div>
           </div>
         </div>
         <div class="slide-foot">
-          <span class="fn"><i>① 30~35% 구간 8.2점과 35~40% 구간 7.8점의 차이. 원인은 따로 검증하지 않은 수치임</i><i>초안 대비 = 구간 평균 - 초안 6.1점</i><i>출처: 독자 설문(보고서당 23명), 쪽 여백 자동 측정, 2026.11</i></span>
+          <span class="fn"><i>① 30~35% 구간 8.2점과 35~40% 구간 7.8점의 차이. 원인은 별도 검증이 필요함</i><i>초안 대비 = 구간 평균 - 초안 6.1점</i><i>출처: 독자 설문(보고서당 23명), 쪽 여백 자동 측정, 2026.11</i></span>
           <span class="nmark">표본 <b>n=412</b> · 2026.1~11</span>
         </div>
       </section>
@@ -1413,8 +1413,8 @@ PPTX 모드에서는 다음을 더 본다.
           </div>
         </div>
         <div class="toc">
-            <div class="toc-item"><div class="toc-h"><b>§1</b>문제</div><p>초안은 얼마나 길고, 편집에서 무엇이 줄어드는가</p></div>
-            <div class="toc-item"><div class="toc-h"><b>§2</b>관찰</div><p>무엇을 지웠고, 누가 얼마나 시간을 들였으며, 독자는 어떻게 읽었는가</p></div>
+            <div class="toc-item"><div class="toc-h"><b>§1</b>문제</div><p>초안의 길이와 편집 단계별 감소 분량</p></div>
+            <div class="toc-item"><div class="toc-h"><b>§2</b>관찰</div><p>삭제 유형, 편집자 경력별 작업 시간, 독자 평가</p></div>
             <div class="toc-item on"><div class="toc-h"><b>§3</b>원칙</div><p>덜어내는 기준을 규칙 4개와 4단계 점검으로 고정함</p></div>
         </div>
         <div class="sec-foot" style="margin-top: 3cqh">
@@ -1436,7 +1436,7 @@ PPTX 모드에서는 다음을 더 본다.
         </header>
         <div class="slide-body" data-hd="body">
           <!-- 위 띠: 최종본 독자 평가 도입 전후(7.3점, 8.0점). (97 × 7.3 + 315 × 8.0) ÷ 412 = 7.8점(그림 07 최종본 평균과 같음).
-               규칙 카드 2×2. 카드 안 막대 폭(cqw) = 값 ÷ 눈금 최댓값 × 6 (주장, 강조색 2.0개, 여백 35%, 되살림 10%).
+               규칙 카드 2×2. 카드 안 막대 폭(cqw) = 값 ÷ 눈금 최댓값 × 6 (주장, 강조색 2.0개, 여백 35%, 복원 비율 10%).
                도입 전 = 1~3월 최종본 97건 평균, 도입 후 = 4~11월 최종본 315건 평균. 97 + 315 = 412 -->
           <div class="rule-wrap">
             <div class="rule-sum">
@@ -1461,8 +1461,8 @@ PPTX 모드에서는 다음을 더 본다.
             <div class="rule-c">
               <div style="display: flex; flex-direction: column">
                 <span class="kicker">규칙 2</span>
-                <h4>도판당 강조색은 하나임</h4>
-                <p>둘째 강조색은 회색 계열로 내리고, 범례 대신 직접 라벨을 부착함</p>
+                <h4>도판당 강조색은 하나만 사용함</h4>
+                <p>둘째 강조색은 회색 계열로 바꾸고, 범례 대신 직접 라벨을 부착함</p>
                 <span class="hits" style="margin-top: auto">보고서당 직접 라벨로 바꾼 범례 <b>2.1개</b></span>
               </div>
               <div class="pair">
@@ -1488,11 +1488,11 @@ PPTX 모드에서는 다음을 더 본다.
               <div style="display: flex; flex-direction: column">
                 <span class="kicker">규칙 4</span>
                 <h4>마지막 삭제는 동료가 확인함</h4>
-                <p>더 뺄 수 없다고 느끼는 한 단계 전에 멈추고, 뜻이 흐려진 곳은 복원함</p>
+                <p>동료가 삭제 결과를 검토하고, 뜻이 불분명해진 곳은 복원함</p>
                 <span class="hits" style="margin-top: auto">동료 확인에 쓰는 시간 <b>15분</b></span>
               </div>
               <div class="pair">
-                <span class="pair-cap">삭제 후 되살린 비율<small>눈금 최대 10.0%</small></span>
+                <span class="pair-cap">삭제 후 복원한 비율<small>눈금 최대 10.0%</small></span>
                 <div class="pair-row"><span>도입 전</span><div><i style="width: 5.76cqw"></i><b>9.6%</b></div></div>
                 <div class="pair-row post"><span>도입 후</span><div><i style="width: 1.86cqw"></i><b>3.1%</b></div></div>
               </div>
@@ -1515,7 +1515,7 @@ PPTX 모드에서는 다음을 더 본다.
         <div class="q-main">
           <div class="q-mark">&ldquo;</div>
           <div>
-            <p class="q-text">한 장에는 주장 하나만 배치함.<br />나머지는 지우지 말고 <em>부록</em>으로 이동함.</p>
+            <p class="q-text">한 장에는 주장 하나만 배치함.<br />나머지는 삭제하지 않고 <em>부록</em>으로 이동함.</p>
             <p class="q-attr"><b>고요편집실 편집 원칙 1번</b>2026년&nbsp;4월 개정판, 보고서 315건에 적용함</p>
             <!-- 장당 주장 수 분포 100% 막대. 구간 폭(%) = 해당 장 수 비중. 눈금 라벨 left(%) = 값.
                  초안 평균 1 × 0.12 + 2 × 0.24 + 3 × 0.30 + 4.7 × 0.34 = 3.1개, 최종본 1 × 0.82 + 2 × 0.14 + 3 × 0.04 = 1.2개 -->
@@ -1524,7 +1524,7 @@ PPTX 모드에서는 다음을 더 본다.
               <div class="dist-row"><span>초안<small>평균 3.1개</small></span><div class="dist-bar"><div style="width: 12%; background: #E8D85C">1개 12%</div><div style="width: 24%; background: #a3acd9">2개 24%</div><div style="width: 30%; background: #8d97cf">3개 30%</div><div style="width: 34%; background: #7884c4">4개 이상 34%</div></div></div>
               <div class="dist-row"><span>최종본<small>평균 1.2개</small></span><div class="dist-bar"><div style="width: 82%; background: #E8D85C">1개 82%</div><div style="width: 14%; background: #a3acd9">2개 14%</div><div style="width: 4%; background: #8d97cf"></div></div></div>
               <div class="dist-axis"><span style="left: 0%">0%</span><span style="left: 25%">25%</span><span style="left: 50%">50%</span><span style="left: 75%">75%</span><span style="left: 100%">100%</span></div>
-              <p class="dist-cap">최종본의 3개 4%, 4개 이상 0%. 황색은 주장이 하나인 장만 칠함</p>
+              <p class="dist-cap">최종본의 3개 4%, 4개 이상 0%. 황색은 주장이 하나인 장의 비중임</p>
             </div>
           </div>
         </div>
@@ -1558,7 +1558,7 @@ PPTX 모드에서는 다음을 더 본다.
                 <thead><tr><th>지표</th><th class="r">초안</th><th class="r">편집본</th><th class="r">차이</th><th class="r">지수</th></tr></thead>
                 <tbody><tr class="hi"><td style="font-weight: 800">완독률</td><td class="r">41%</td><td class="r" style="font-weight: 800">68%</td><td class="r">+27%p</td><td class="r" style="color: var(--c-fg); font-weight: 700">166</td></tr><tr><td style="font-weight: 600">여백 비율</td><td class="r">18.2%</td><td class="r" style="font-weight: 800">28.5%</td><td class="r">+10.3%p</td><td class="r" style="color: var(--c-fg); font-weight: 700">157</td></tr><tr><td style="font-weight: 600">독자 평가</td><td class="r">6.1점</td><td class="r" style="font-weight: 800">7.8점</td><td class="r">+1.7점</td><td class="r" style="color: var(--c-fg); font-weight: 700">128</td></tr><tr><td style="font-weight: 600">단어 수</td><td class="r">4,800</td><td class="r" style="font-weight: 800">2,784</td><td class="r">-2,016</td><td class="r" style="color: var(--c-teal); font-weight: 700">58</td></tr><tr><td style="font-weight: 600">도판당 강조색</td><td class="r">2.4개</td><td class="r" style="font-weight: 800">1.1개</td><td class="r">-1.3개</td><td class="r" style="color: var(--c-teal); font-weight: 700">46</td></tr><tr><td style="font-weight: 600">장당 주장 수</td><td class="r">3.1개</td><td class="r" style="font-weight: 800">1.2개</td><td class="r">-1.9개</td><td class="r" style="color: var(--c-teal); font-weight: 700">39</td></tr></tbody>
               </table>
-              <p class="body" style="border-top: 2px solid var(--c-fg); padding-top: 1.2cqh">줄인 지표 3개는 모두 초안의 60% 아래로, 늘린 지표 3개는 모두 125 위로 움직임. 독자가 끝까지 읽은 비율이 가장 크게 상승함<span class="fr">①</span>.</p>
+              <p class="body" style="border-top: 2px solid var(--c-fg); padding-top: 1.2cqh">줄인 지표 3개는 모두 60 미만으로 하락하고, 늘린 지표 3개는 모두 125 이상으로 상승함. 지수 상승 폭은 완독률이 가장 큰 수준임<span class="fr">①</span>.</p>
             </div>
           </div>
         </div>
@@ -1582,7 +1582,7 @@ PPTX 모드에서는 다음을 더 본다.
         <div class="slide-body" data-hd="body">
           <!-- 시간 막대. 구간 폭(cqw) = 분 ÷ 90 × 85 (85cqw = 콘텐츠 폭 1,360px). 20 + 35 + 20 + 15 = 90분.
                2단계 35분은 그림 05의 10년 이상 편집자 삭제 시간과 같음. 지금 작업 시간 53.8분(그림 05 전체), 90 - 53.8 = 36.2분 증가 -->
-          <div class="tbar"><div style="width: 18.89cqw; background: #a3acd9"><span>1 구조 점검</span><span>20분</span></div><div style="width: 33.06cqw; background: #6fb3ad"><span>2 반복 삭제</span><span>35분</span></div><div style="width: 18.89cqw; background: #a3acd9"><span>3 여백 배정</span><span>20분</span></div><div style="width: 14.17cqw; background: #E8D85C"><span>4 멈춤 점검</span><span>15분</span></div></div>
+          <div class="tbar"><div style="width: 18.89cqw; background: #a3acd9"><span>1 구조 점검</span><span>20분</span></div><div style="width: 33.06cqw; background: #6fb3ad"><span>2 반복 삭제</span><span>35분</span></div><div style="width: 18.89cqw; background: #a3acd9"><span>3 여백 배정</span><span>20분</span></div><div style="width: 14.17cqw; background: #E8D85C"><span>4 최종 점검</span><span>15분</span></div></div>
           <div class="tscale"><span style="left: 0.00%">0분</span><span style="left: 22.22%">20분</span><span style="left: 61.11%">55분</span><span style="left: 83.33%">75분</span><span style="left: 100.00%">90분</span></div>
           <div class="steps">
             <div class="step">
@@ -1592,7 +1592,7 @@ PPTX 모드에서는 다음을 더 본다.
             </div>
             <div class="step">
               <h4><b>2</b>반복 삭제 <span class="label muted" style="margin-left: 0.4em">35분</span></h4>
-              <ul><li>같은 주장을 되풀이한 문단을 삭제함</li><li>완충어와 수식어를 제거함</li><li>본문과 겹치는 도표를 하나로 통합함</li><li>삭제 사유 태그를 기록함</li></ul>
+              <ul><li>같은 주장을 반복한 문단을 삭제함</li><li>완충어와 수식어를 제거함</li><li>본문과 겹치는 도표를 하나로 통합함</li><li>삭제 사유 태그를 기록함</li></ul>
               <p class="out"><b>담당</b> 편집자 본인<br /><b>산출물</b> 삭제 표시본<br /><b>통과 기준</b> 초안 대비 40% 이상 감소</p>
             </div>
             <div class="step">
@@ -1601,9 +1601,9 @@ PPTX 모드에서는 다음을 더 본다.
               <p class="out"><b>담당</b> 편집자와 디자이너<br /><b>산출물</b> 조판 시안<br /><b>통과 기준</b> 여백 비율 30~35%</p>
             </div>
             <div class="step">
-              <h4><b>4</b>멈춤 점검 <span class="label muted" style="margin-left: 0.4em">15분</span></h4>
-              <ul><li>동료가 마지막 삭제를 재검토함</li><li>뜻이 흐려진 곳을 복원함</li><li>숫자 문장이 남았는지 대조함</li><li>복원한 문장 수를 시스템에 입력함</li></ul>
-              <p class="out"><b>담당</b> 동료 편집자<br /><b>산출물</b> 최종본<br /><b>통과 기준</b> 되살림 5% 이하</p>
+              <h4><b>4</b>최종 점검 <span class="label muted" style="margin-left: 0.4em">15분</span></h4>
+              <ul><li>동료가 마지막 삭제를 재검토함</li><li>뜻이 불분명해진 곳을 복원함</li><li>숫자 문장이 남았는지 대조함</li><li>복원한 문장 수를 시스템에 입력함</li></ul>
+              <p class="out"><b>담당</b> 동료 편집자<br /><b>산출물</b> 최종본<br /><b>통과 기준</b> 복원 비율 5% 이하</p>
             </div>
           </div>
           <div class="roll">
@@ -1620,7 +1620,7 @@ PPTX 모드에서는 다음을 더 본다.
         </div>
       </section>
 
-      <!-- 17 · 마무리. 닫는 문장과 2027년에 다시 잴 숫자 하나, 오른쪽에 의견 받는 곳, 다음 에세이, 공개 자료 -->
+      <!-- 17 · 마무리. 닫는 문장과 2027년 재집계 지표 하나, 오른쪽에 의견 받는 곳, 다음 에세이, 공개 자료 -->
       <section class="slide dark slide--end" data-slide="17" data-hd-skip>
         <div class="cv-top">
           <span class="label">고요편집실 연구 노트 · 에세이 01</span>
@@ -1629,15 +1629,15 @@ PPTX 모드에서는 다음을 더 본다.
         <div class="end-main">
           <div>
             <span class="kicker" style="margin-bottom: 2.4cqh">마무리 노트</span>
-            <h1 class="h1"><em>편집</em>한 티가 사라질 때까지<br />편집함</h1>
-            <p class="lead">덜어내는 일은 감각보다 기록에서 배우는 일임. 2027년에도 같은 방식으로 기록을 모아 아래 숫자를 다시 집계함.</p>
+            <h1 class="h1">2027년에도 <em>같은 지표</em>로<br />편집 효과를 점검함</h1>
+            <p class="lead">삭제 기준은 감각이 아니라 편집 기록으로 정함. 2027년에도 같은 방식으로 기록을 수집해 아래 지표를 다시 집계함.</p>
             <div class="recap">
-              <span class="kicker">2027년에 다시 잴 숫자</span>
-              <div class="recap-row"><b>68<small>%</small></b><p>편집본 완독률. 2027년&nbsp;3분기에 같은 시범 열람 방식으로 다시 집계하고, 68%에 못 미치면 규칙 4개를 다시 검토함</p></div>
+              <span class="kicker">2027년 재집계 지표</span>
+              <div class="recap-row"><b>68<small>%</small></b><p>편집본 완독률. 2027년&nbsp;3분기에 같은 시범 열람 방식으로 다시 집계하고, 68% 미만이면 규칙 4개를 다시 검토함</p></div>
             </div>
           </div>
           <div class="next">
-            <div class="on"><span class="kicker">의견과 반론</span><h4>notes@goyo-edit.example</h4><p><b>2027년&nbsp;1월&nbsp;31일</b>까지 접수함. 반론은 다음 판의 각주로 게재함.</p></div>
+            <div class="on"><span class="kicker">의견과 반론</span><h4>notes@goyo-edit.example</h4><p><b>2027년&nbsp;1월&nbsp;29일</b>까지 접수함. 반론은 다음 판의 각주로 게재함.</p></div>
             <div><span class="kicker">다음 에세이</span><h4>에세이 02 · 도판을 덜어내는 법</h4><p><b>2027년&nbsp;3월</b> 발행 예정. 도판 1,236개의 삭제 기록을 분석함.</p></div>
             <div><span class="kicker">공개 자료</span><h4>부록 A · 편집 기록 요약표</h4><p>보고서 412건의 단계별 단어 수와 수정 유형 집계를 함께 공개함.</p></div>
           </div>
@@ -1818,7 +1818,7 @@ PPTX 모드에서는 다음을 더 본다.
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1946,7 +1946,8 @@ PPTX 모드에서는 다음을 더 본다.
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1969,6 +1970,20 @@ PPTX 모드에서는 다음을 더 본다.
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

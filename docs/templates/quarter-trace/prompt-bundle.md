@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -141,7 +141,7 @@
 | 7 | 기울기 차트 | `svg.chart` 두 축 + 선, `.ledger` | 두 시점 사이 채널별 고객 지표 변화 |
 | 8 | 위험 격자 | `.risk > .cell.sv1~sv4 > .chip(.hot) + .lv`, `.issues` | 영향 × 가능성 3×3, 칸마다 심각도 색과 단계 이름, 칩에 분기 영업이익 영향(매출 영향은 부문 이익률을 곱해 이익으로 바꿈), 대응과 담당. 한 칸에 칩 여러 개를 쌓을 수 있고 칩은 칸 폭을 채움. 칩이 없는 행은 `grid-template-rows`에서 0.55fr로 줄임 |
 | 9 | 13주 실행표 | `.plan > .weeks + .prow > .lane > .task/.ms`, `.today` | 다음 분기 과제, 과제당 작업 2줄 + 마일스톤 1줄, 효과 |
-| 10 | 결론과 다음 단계 | `.close-title`, `.steps`, `.ask`, `.close-arc > svg.bigarc` | 다음 분기 목표, 담당·기한, 오늘 결정할 일 |
+| 10 | 결론과 다음 단계 | `.close-title`, `.steps`, `.ask`, `.close-arc > svg.bigarc` | 다음 분기 목표, 담당·기한, 결정 요청 사항 |
 
 ### 3.1 선택 가이드
 
@@ -178,7 +178,7 @@
   - 나쁜 예: "R1 원재료 단가 상승의 분기 이익 영향은 -14억 원으로 이슈 4건 중 최대임"(문장).
   - 근거 숫자, 비교, 원인 문장은 서브타이틀이 아니라 콘텐츠 영역의 `.call-text`, 표, 차트 라벨, 각주로 옮긴다.
 - `.call-text`, `.issues .r`, `.close-sub`, `.cover-sub` 같은 문장 슬롯은 `~함` / `~임`으로 끝낸다. 한 문장 60자 이하.
-- `~습니다`, `~입니다`, `~합니다`는 슬라이드 안에 쓰지 않는다.
+- `~습니다`, `~입니다`, `~합니다`는 슬라이드 안에 쓰지 않는다. 직접 인용, 편지, 사과, 감사만 예외로 `~습니다`로 쓴다.
 - 은유 주어("열쇠는", "갈림길은"), 신조어, 과장어를 쓰지 않는다.
 - 장 안의 데이터가 보여주지 않는 인과("~의 효과로", "~ 덕분에")를 쓰지 않는다. 대조군이 없으면 "시점이 겹침"처럼 사실만 쓰고 검증 계획을 붙인다. "초과분의 절반 이상" 같은 비중 주장은 그 비중을 계산할 표를 같은 장에 둔다.
 
@@ -286,7 +286,7 @@
 9. CSS에 `vw`, `vh`, `vmin`, `vmax`가 없는가.
 10. em dash, en dash, 기울임체가 0개인가.
 11. 표지에 사용자의 회사 이름이나 로고를 넣었는가(없으면 그 자리를 지웠는가).
-12. 마무리에 다음 분기 목표, 담당과 기한이 있는 다음 단계, 오늘 결정할 일이 있는가.
+12. 마무리에 다음 분기 목표, 담당과 기한이 있는 다음 단계, 결정 요청 사항이 있는가.
 13. 모든 콘텐츠 장의 서브타이틀이 종결 없는 명사형이고(되풀이라 뺀 장은 `data-hd-nosub`가 있고), 헤드라인 top(86px), 서브타이틀 top(201px)과 콘텐츠까지 간격(46px), 헤드라인과 서브타이틀 사이(1줄 69px, 2줄 24px 이상), `.stage` 시작선(274px)과 끝선(814px)이 1600×900에서 모든 콘텐츠 장에서 같은가.
 14. 위험 격자의 영향이 모두 분기 영업이익 단위인가(매출 영향을 그대로 두지 않음).
 15. 인쇄 시 배경색 유지(print-color-adjust: exact) 규칙을 지움 없이 둠
@@ -304,7 +304,7 @@
 
 - 색: `--ink` `RGBColor(0x0E,0x1A,0x2E)`, `--accent` `RGBColor(0x4A,0x47,0xD9)`, `--accent-soft` `RGBColor(0x8D,0x8B,0xE8)`, `--s1` `RGBColor(0xF5,0xF7,0xFA)`, `--s2` `RGBColor(0xEB,0xEF,0xF5)`, `--s3` `RGBColor(0xDD,0xE3,0xEC)`, `--neutral` `RGBColor(0xBC,0xC6,0xD3)`, `--neutral-2` `RGBColor(0x8E,0x9A,0xAD)`, `--muted` `RGBColor(0x56,0x62,0x7A)`, `--line` `RGBColor(0xE2,0xE7,0xEE)`.
 - 폰트: 모든 run에 latin과 ea를 `Pretendard`로 지정한다. 라벨도 같다. 다른 글꼴을 쓰지 않는다.
-- 크기: 헤드라인 26pt SemiBold, 초대형 숫자 200pt Light 안팎, 본문 11~12pt, 라벨 8pt, 주석과 출처 7pt(12px).
+- 크기: 헤드라인 27pt SemiBold, 서브타이틀 14pt, 초대형 숫자 200pt Light 안팎, 본문 11~12pt, 라벨 9pt, 주석과 출처 7pt(화면 12px).
 - 여백: 좌우 0.61in(4.6cqw), 헤드라인 y 0.72in, 서브타이틀 y 1.68in, 본문 y 2.28in ~ 6.78in, 출처 y 7.1in.
 
 ### 10.3 레이아웃 매핑
@@ -662,7 +662,7 @@
   <div class="cover-date">2026.10.14 · 경영진 내부 보고</div>
   <div class="cover-eyebrow kicker">Q3 2026<span class="sep">/</span>Quarterly Business Review</div>
   <h1 class="cover-title">2026년 3분기<br>사업 리뷰</h1>
-  <p class="cover-sub">매출은 목표를 34억 원 넘었으나 영업이익률은 목표보다 1.0%p 낮음.</p>
+  <p class="cover-sub">매출은 목표를 34억 원 초과했으나 영업이익률은 목표에 1.0%p 미달함.</p>
   <div class="cover-facts">
     <div><span class="label">3분기 매출</span><b>1,284<small>억 원</small></b></div>
     <div><span class="label">영업이익률</span><b>7.5<small>% (목표 8.5%)</small></b></div>
@@ -769,7 +769,7 @@
       <div class="side">
         <span class="label">Q3 2026 목표 대비</span>
         <div class="call-num" style="margin-top:0.8cqw">+34<small>억 원</small></div>
-        <p class="call-text">분기 목표 1,250억 원 대비 102.7% 달성함. 초과 폭은 8개 분기 중 최대이고, 34억 원 중 30억 원이 간편식과 해외에서 나옴.</p>
+        <p class="call-text">분기 목표 1,250억 원 대비 102.7%를 달성함. 초과 폭은 8개 분기 중 최대이고, 34억 원 중 30억 원이 간편식과 해외에서 나옴.</p>
         <table class="seg-table" style="margin-top:1.4cqw">
           <thead><tr><th>부문</th><th>목표</th><th>실적</th><th>차이</th></tr></thead>
           <tbody>
@@ -780,7 +780,7 @@
             <tr class="tot"><td>전사</td><td>1,250</td><td>1,284</td><td>+34</td></tr>
           </tbody>
         </table>
-        <p class="call-text" style="margin-top:1.2cqw">1~3분기 누적 매출 3,725억 원으로 누적 목표 3,645억 원도 넘음.</p>
+        <p class="call-text" style="margin-top:1.2cqw">1~3분기 누적 매출 3,725억 원으로 누적 목표 3,645억 원도 초과함.</p>
       </div>
     </div>
   </div>
@@ -919,7 +919,7 @@
 <section class="slide" data-title="고객 지표">
   <div class="chrome"><div class="kicker">05<span class="sep">/</span>Customers</div><div class="meta"><span>AI ROASTING · 해람식품 Q3 2026 QBR</span></div></div>
   <header class="hd">
-    <h2 class="title" data-hd="title">자사몰 재구매율은 한 분기 만에 6%p 올라 41%를 기록함</h2>
+    <h2 class="title" data-hd="title">자사몰 재구매율은 한 분기 만에 6%p 상승해 41%를 기록함</h2>
     <p class="sub" data-hd="sub">채널별 90일 재구매율 변화와 고객 지표(%, 2026년 2분기와 3분기)</p>
   </header>
   <div class="stage" data-hd="body">
@@ -969,7 +969,7 @@
       </div>
     </div>
   </div>
-  <div class="foot"><span><b>주:</b> 90일 재구매율 = 분기 첫 구매 고객 중 90일 안에 다시 산 고객 비율. <b>출처:</b> 해람식품 CRM팀 채널 패널(가상), 2026.10</span></div>
+  <div class="foot"><span><b>주:</b> 90일 재구매율 = 분기 구매 고객 중 직전 90일 안에 구매 이력이 있는 고객 비율. <b>출처:</b> 해람식품 CRM팀 채널 패널(가상), 2026.10</span></div>
 </section>
 
 <!-- 08 주요 이슈 -->
@@ -1003,8 +1003,8 @@
       </div>
       <ul class="issues">
         <li class="hot"><i>R1</i><div><div class="t">원재료 단가 상승</div><div class="r">밀가루와 원당 매입가가 전년 대비 9% 상승함. 분기 이익 영향 -14억 원임.</div><div class="o">대응: 장기계약 재협상, 구매본부</div></div></li>
-        <li><i>R2</i><div><div class="t">편의점 판촉 경쟁</div><div class="r">경쟁사 1+1 행사가 늘어 판촉비가 5억 원 증가함.</div><div class="o">대응: 행사 품목 축소, 영업본부</div></div></li>
-        <li><i>R3</i><div><div class="t">2공장 증설 지연</div><div class="r">설비 반입이 6주 늦어 간편식 공급 42억 원이 부족함. 이익 영향 -4억 원임.</div><div class="o">대응: 시운전 일정 압축, 생산본부</div></div></li>
+        <li><i>R2</i><div><div class="t">편의점 판촉 경쟁</div><div class="r">경쟁사 1+1 행사 확대로 판촉비가 5억 원 증가함.</div><div class="o">대응: 행사 품목 축소, 영업본부</div></div></li>
+        <li><i>R3</i><div><div class="t">2공장 증설 지연</div><div class="r">설비 반입이 6주 지연되어 간편식 공급 42억 원이 부족함. 이익 영향 -4억 원임.</div><div class="o">대응: 시운전 일정 압축, 생산본부</div></div></li>
         <li><i>R4</i><div><div class="t">원·달러 환율</div><div class="r">수입 원료 비중이 31%라 환율 10원 상승마다 이익 -1.2억 원임.</div><div class="o">대응: 선물환 50% 헤지, 재무팀</div></div></li>
       </ul>
     </div>
@@ -1032,7 +1032,7 @@
       <!-- 간트 스케일: 13주 = 100%. 막대 left = (시작 주 − 1) ÷ 13 × 100%, width = 기간(주) ÷ 13 × 100%.
            마일스톤 left = (해당 주 − 1) ÷ 13 × 100%. 줄 위치 top: 1줄 1.2cqw, 2줄 4.3cqw, 마일스톤 7.2cqw (막대 높이 2.4cqw, 글자 1cqw). -->
       <div class="prow hl">
-        <div class="pl"><div class="n">P1 · 구매본부</div><div class="t">원가 회복</div><div class="o">원재료 계약과 판가 조정</div></div>
+        <div class="pl"><div class="n">P1 · 구매본부</div><div class="t">원가 개선</div><div class="o">원재료 계약과 판가 조정</div></div>
         <div class="lane">
           <div class="task hl" style="left:7.7%;width:38.5%;top:1.2cqw">장기계약 재협상 (밀가루·원당) W2~W6</div>
           <div class="task soft" style="left:15.4%;width:23.1%;top:4.3cqw">거래처 판가 협의 W3~W5</div>
@@ -1073,7 +1073,7 @@
     <li><span class="n">02</span><span class="t">2공장 시운전 일정 4주로 압축<small>12월 W10 양산 개시, 공급 부족 42억 원 중 20억 원 만회</small></span><span class="w">생산본부 · 10.28</span></li>
     <li><span class="n">03</span><span class="t">자사몰 정기배송 정식 출시<small>상품 12종, 비교 집단을 두고 재구매율 45% 검증</small></span><span class="w">온라인사업부 · 11.04</span></li>
   </ol>
-  <div class="ask"><span class="label">오늘 결정할 일</span><p>소스·양념 판가 4% 인상안 승인 여부. 승인 시 11월 W7부터 적용함.</p></div>
+  <div class="ask"><span class="label">결정 요청 사항</span><p>소스·양념 판가 4% 인상안 승인 여부. 승인 시 11월 W7부터 적용함.</p></div>
   <div class="close-arc"><svg class="bigarc" data-f="0.747" aria-label="연간 매출 목표 진척 74.7%"></svg></div>
   <div class="foot"><span><b>주:</b> 4분기 매출 1,340 = 3분기 1,284 + 성수기 60 - 2공장 공급 부족 42 + P2 만회 20 + P3 정기배송 18. <b>출처:</b> 해람식품 재무기획팀, 경영기획팀(가상), 2026.10. 다음 리뷰 2027.01.13</span></div>
 </section>
@@ -1245,7 +1245,7 @@
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1373,7 +1373,8 @@
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1396,6 +1397,20 @@
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

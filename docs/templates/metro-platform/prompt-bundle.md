@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -276,7 +276,7 @@ badge(g, x, y, 글자)   노선 번호 원
 
 - 기본 출력은 HTML 파일 하나다. 응답은 (1) 전체 HTML 코드 블록, (2) 한 줄 요약이다.
 - PPTX 모드는 (1) `.pptx` 파일이나 생성 스크립트, (2) 한 줄 요약, (3) 파일 경로다.
-- 슬라이드 카피는 `~함`/`~임`으로 쓴다. 사용자에게 보내는 답변은 `~습니다`/`~입니다` 높임말로 쓴다(답변 문체 규칙이며 슬라이드 카피 규칙이 아니다).
+- 슬라이드 카피는 `~함`/`~임`으로 쓴다. 직접 인용, 편지, 사과, 감사 인사는 예외로 `~습니다` 높임말을 쓴다. 사용자에게 보내는 답변은 `~습니다`/`~입니다` 높임말로 쓴다(답변 문체 규칙이며 슬라이드 카피 규칙이 아니다).
 - 모든 장은 서로 다른 시각 형식을 쓴다. 줄표는 어디에도 쓰지 않는다.
 
 ### 9.1 자기 검증 체크리스트
@@ -305,6 +305,7 @@ badge(g, x, y, 글자)   노선 번호 원
 - 역은 흰 채움에 굵은 테두리를 준 타원, 환승역은 모서리를 끝까지 둥글린 사각형, 종료 예정 역은 타원 위에 45도 직선을 하나 더한다. 역명판은 모서리가 둥근 사각형에 1.1pt 테두리를 준다.
 - 요금대 구역은 모서리를 깎은 팔각 자유형 4개를 바깥에서 안쪽 순서로 쌓는다.
 - 모든 텍스트 런에 라틴과 동아시아 글꼴을 함께 지정한다(라틴과 동아시아 모두 `Pretendard`. 헤드라인 Bold, 라벨 SemiBold, 본문 Regular).
+- 글자 크기는 1cqw = 9.6pt로 환산한다. 표지 제목 45pt, 헤드라인 26pt, 서브타이틀 13pt, 본문 11pt, 라벨 9pt, 출처 7pt이다.
 - 쪽 번호와 진행 표시는 넣지 않는다.
 - §4 카피 규칙은 PPTX에서도 같다.
 - 파일명 기본값은 `metro-platform-<주제>.pptx`다. Pretendard가 없으면 맑은 고딕 등으로 폴백된다고 한 줄 알린다.
@@ -557,7 +558,7 @@ badge(g, x, y, 글자)   노선 번호 원
     <div class="lockup"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M0 12H48" stroke="#10302C" stroke-width="6"/><circle cx="24" cy="12" r="9" fill="#FFFFFF" stroke="#8A1C5B" stroke-width="5"/></svg>AI ROASTING</div>
     <div class="cover-k">PROPOSAL · CL-2026-1208 · 큐브라인 제안</div>
     <h1>통합 운영<br>플랫폼 전환 제안</h1>
-    <p class="sub" data-hd="sub">9개 시스템과 27개 연동을 4개 층 플랫폼 하나로 묶는 12개월 전환안임</p>
+    <p class="sub" data-hd="sub">9개 시스템과 27개 연동을 4개 층 플랫폼 하나로 통합하는 12개월 전환안을 제안함</p>
     <dl class="meta">
       <div><dt>수신</dt><dd>하늬식품 CIO·COO</dd></div>
       <div><dt>일자</dt><dd>2026.12.08</dd></div>
@@ -572,10 +573,10 @@ badge(g, x, y, 글자)   노선 번호 원
     <h2 data-hd="title">4개 층 플랫폼 전환의 3년 현금 순효과는 13.3억 원으로 추정됨</h2>
   </div>
   <ol class="stops" data-hd="body">
-    <li><span class="no">1</span><div class="plate"><span class="ln">진단</span><span class="lt">시스템 9개를 잇는 연동 27개 탓에 수기 작업이 인력 한계를 넘음</span><span class="lk">2,140시간<small>월 수기 작업 (2026E)</small></span><span class="lp" data-ref="asis,load"></span></div></li>
+    <li><span class="no">1</span><div class="plate"><span class="ln">진단</span><span class="lt">시스템 9개를 잇는 연동 27개로 인해 수기 작업이 인력 한계를 초과함</span><span class="lk">2,140시간<small>월 수기 작업 (2026E)</small></span><span class="lp" data-ref="asis,load"></span></div></li>
     <li><span class="no">2</span><div class="plate"><span class="ln">목표 구조</span><span class="lt">4개 층 플랫폼에 기능을 모으고 레거시 6개는 종료함</span><span class="lk">27 → 8<small>연동 수, 허브 바깥 연결 기준</small></span><span class="lp" data-ref="stack,dispo"></span></div></li>
-    <li><span class="no">3</span><div class="plate"><span class="ln">전환 계획</span><span class="lt">2027년 1월부터 3단계로 연동 27개를 모두 옮김</span><span class="lk">12개월<small>2027년 1~12월</small></span><span class="lp" data-ref="plan"></span></div></li>
-    <li class="key"><span class="no">4</span><div class="plate"><span class="ln">효과와 보안</span><span class="lt">투자와 병행 운영비 24.3억 원을 회수하고, 고객 데이터는 볼트 한 곳에 모음</span><span class="lk">13.3억 원<small>3년 현금 순효과, 시간 환산 포함 33.7억 원</small></span><span class="lp" data-ref="roi,sec"></span></div></li>
+    <li><span class="no">3</span><div class="plate"><span class="ln">전환 계획</span><span class="lt">2027년 1월부터 3단계로 연동 27개를 모두 이전함</span><span class="lk">12개월<small>2027년 1~12월</small></span><span class="lp" data-ref="plan"></span></div></li>
+    <li class="key"><span class="no">4</span><div class="plate"><span class="ln">효과와 보안</span><span class="lt">투자와 병행 운영비 24.3억 원을 회수하고, 고객 데이터는 볼트 한 곳에 저장함</span><span class="lk">13.3억 원<small>3년 현금 순효과, 시간 환산 포함 33.7억 원</small></span><span class="lp" data-ref="roi,sec"></span></div></li>
   </ol>
   <div class="foot"><div class="source"><b>출처:</b> 큐브라인 운영 진단 (하늬식품 2026년 10~11월), 제안팀 분석</div><div class="doc">CUBELINE × 하늬식품 · 통합 운영 플랫폼 제안</div></div>
 </section>
@@ -599,7 +600,7 @@ badge(g, x, y, 글자)   노선 번호 원
         <li class="key"><span><svg class="key-manual" viewBox="0 0 48 13" aria-hidden="true"></svg>엑셀 수기 업로드</span><span>11</span></li>
       </ul>
       <ul class="rows"><li><span><svg class="key-hub" viewBox="0 0 48 13" aria-hidden="true"></svg>그중 정산 시트로 가는 연동</span><span>5</span></li></ul>
-      <p class="pn">수기 연동 11개 중 5개는 엑셀 정산 시트(I) 한 곳에 모임</p>
+      <p class="pn">수기 연동 11개 중 5개는 엑셀 정산 시트(I) 한 곳에 집중됨</p>
     </div>
   </div>
   <div class="foot"><div class="source"><b>출처:</b> 큐브라인 인터페이스 실사 (하늬식품 IT팀 협조, 2026년 11월). 역 안 숫자는 시스템별 연동 수</div><div class="doc">CUBELINE × 하늬식품 · 통합 운영 플랫폼 제안</div></div>
@@ -609,7 +610,7 @@ badge(g, x, y, 글자)   노선 번호 원
 <section class="slide" data-id="load">
   <div class="top"><span class="no">1</span><div class="kicker" data-k="진단 / MANUAL WORKLOAD"></div></div>
   <div class="head">
-    <h2 data-hd="title">수기 연동 작업은 2026년 월 2,140시간으로 인력 한계를 넘음</h2>
+    <h2 data-hd="title">수기 연동 작업은 2026년 월 2,140시간으로 인력 한계를 초과함</h2>
     <p class="sub" data-hd="sub">연도별 월 수기 연동 작업 시간과 인력 한계(시간, 2022~2026년E)</p>
   </div>
   <div class="stage" data-hd="body">
@@ -618,7 +619,7 @@ badge(g, x, y, 글자)   노선 번호 원
     <div class="sign">
       <div class="st"><span class="no">1</span>한계 초과분 (2026E, 월)</div>
       <div class="big hit">+240<small>시간</small></div>
-      <p class="pn">한계는 담당 12명의 월 가용 1,900시간임. 수기 작업은 2022년 980시간에서 2.2배로 늘어남</p>
+      <p class="pn">한계는 담당 12명의 월 가용 1,900시간임. 수기 작업은 2022년 980시간에서 2.2배로 증가함</p>
       <ul class="rows">
         <li><span>엑셀 업로드</span><span>1,180시간</span></li>
         <li><span>시스템 간 대사 확인</span><span>620시간</span></li>
@@ -635,14 +636,14 @@ badge(g, x, y, 글자)   노선 번호 원
 <section class="slide" data-id="stack">
   <div class="top"><span class="no">2</span><div class="kicker" data-k="목표 구조 / TARGET NETWORK"></div></div>
   <div class="head">
-    <h2 data-hd="title">4개 층 플랫폼으로 모으면 외부 연동은 27개에서 8개로 줄어듦</h2>
+    <h2 data-hd="title">4개 층 플랫폼으로 통합하면 연동은 27개에서 8개로 감소함</h2>
     <p class="sub" data-hd="sub">4개 층 플랫폼의 층별 기능 배치와 연동 수(개, 목표 구조)</p>
   </div>
   <div class="stage" data-hd="body">
     <!-- 목표 노선도: 층 i(아래가 L1)의 y = 470 − i × 100. 굵은 가로 노선이 왼쪽 공용 환승역(세로 캡슐)을 지나고, 허브 노선 끝의 표준 API 역에서 외부 연동이 갈라진다. 갈래 수 = DATA.stack.outer의 합 -->
     <svg id="map-stack" viewBox="0 0 1440 540" style="left:0; width:90cqw; height:60cqh" aria-label="4개 층 노선과 표준 API 연동 8개 노선도"></svg>
   </div>
-  <div class="foot"><div class="source"><b>주:</b> 연동 8개는 허브 바깥 연결(외부 5개, 유지 시스템 3개) 기준이며 허브 안 모듈 간 호출은 세지 않음. 역 간격은 개념 표시. <b>출처:</b> 큐브라인 아키텍처 문서 v3.1</div><div class="doc">CUBELINE × 하늬식품 · 통합 운영 플랫폼 제안</div></div>
+  <div class="foot"><div class="source"><b>주:</b> 연동 8개는 허브 바깥 연결(외부 5개, 유지 시스템 3개) 기준이며 허브 안 모듈 간 호출은 제외함. 역 간격은 개념 표시. <b>출처:</b> 큐브라인 아키텍처 문서 v3.1</div><div class="doc">CUBELINE × 하늬식품 · 통합 운영 플랫폼 제안</div></div>
 </section>
 
 <!-- ===================== 06 시스템 처분 ===================== -->
@@ -1105,7 +1106,7 @@ var DATA = {
     html += '<li><span>' + D.net + ' (시간 환산 포함)</span><span>' + won(net) + '</span></li>';
     $('roi-rows').innerHTML = html;
     $('roi-big').textContent = cashNet.toFixed(1);
-    $('roi-cash').textContent = '시간 환산 ' + won(r1(nonCash)) + '은 재배치되는 시간의 값이라 현금으로 들어오지 않음';
+    $('roi-cash').textContent = '시간 환산 ' + won(r1(nonCash)) + '은 재배치 시간의 환산액이므로 현금 효과에서 제외함';
   })();
 
   /* ----- 09 요금대 구역 ----- */
@@ -1253,7 +1254,7 @@ var DATA = {
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1381,7 +1382,8 @@ var DATA = {
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1404,6 +1406,20 @@ var DATA = {
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

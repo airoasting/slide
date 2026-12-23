@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -53,7 +53,7 @@
 본 템플릿의 정체성은 1980년대 일본 카세트 패키지의 카탈로그 톤이다. 따뜻한 크림 종이 위에 다섯 가지 원색 페탈, 사선 무지개 리본, 검정 잉크의 아주 굵은 디스플레이 활자, JIS 스타일 스펙 체크박스, 별 모양 봉인 도장이 모여 "TDK·Sony·Sakura Color 제품 카탈로그" 분위기를 만든다. 글꼴은 Pretendard 하나이고, 카탈로그 톤은 글꼴이 아니라 6원색 페탈과 리본, 종이 반점, 봉인 도장, 스펙 체크박스 같은 모티프와 900 굵기의 큰 활자에서 나온다. 네가 동시에 해내야 할 세 가지는 다음과 같다.
 
 1. 단일 산출물(파일 하나)을 만들어 돌려준다. 외부 파일 분리, Pretendard 외의 글꼴 도입, 새 색 도입은 금지다.
-2. 콘텐츠는 product-catalogue·indie-hardware·music-label 톤이다. 정중한 컨설팅 보고가 아니라 손으로 정리한 카탈로그 No. N의 페이지처럼 쓴다.
+2. 콘텐츠는 제품 사업을 임원에게 보고하는 말투로 쓴다. 복고풍은 색, 리본, 도장 같은 화면 요소에만 두고, 문장에는 구어, 비유, 감성 문구, 의인화를 쓰지 않는다. 덱 전체를 한 가지 이야기(출시 결과, 출하량, 고객 의견, 일정, 승인 요청)로 잇고 대상, 수치, 비교 기준을 적는다.
 3. 요청 범위만 정확히 수정하고 나머지는 손대지 않는다.
 
 ## 2. 디자인 시스템 (불변)
@@ -80,17 +80,17 @@
 - 글꼴은 Pretendard 하나다. 모든 요소의 `font-family`는 `'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif` 한 스택이다. 디스플레이, 본문, 라벨, `.jp` 한자 장식이 모두 같은 스택이다.
 - CDN은 jsdelivr의 Pretendard Variable 링크 하나만 둔다. 다른 글꼴 import를 추가하지 않고, 다른 글꼴을 섞지 않는다.
 - 유틸리티 클래스와 굵기. `.disp` 900(line-height 0.84), `.disp-700` 700, `.micro` 700 대문자, `.body-tx` 400(line-height 1.5), `.mono` 400 + `tabular-nums`, `.jp` 500.
-- 위계는 굵기와 크기로 만든다. 디스플레이는 Pretendard 900이다. 표지 hero 숫자 clamp(120px~280px), 락업 clamp(56px~130px), 매니페스토 `.stmt` clamp(70px~168px), 콜로폰 `.ttl` clamp(80px~180px), 통계 `.vbig` clamp(110px~240px), 콘텐츠 장 헤드라인 2.8cqw(1600 기준 45px). 카드 제품명 `.nm`도 900 clamp(28px~48px)이다. 캘린더 제목 행과 kicker·라벨은 700, 서브타이틀은 700(1.5cqw, 1600 기준 24px, ink), 본문은 400(15~17px)이다. 표지 체크 라벨, 스탬프 라벨, 키커, 콜로폰 태그도 15px 아래로 내리지 않는다.
+- 위계는 굵기와 크기로 만든다. 디스플레이는 Pretendard 900이다. 표지 hero 숫자 clamp(120px~280px), 락업 clamp(56px~130px), 매니페스토 `.stmt` 7.4cqw(1600 기준 118px), 인용 본문 4.6~4.8cqw, 콜로폰 `.ttl` clamp(80px~180px), 통계 `.vbig` clamp(110px~240px), 콘텐츠 장 헤드라인 2.8cqw(1600 기준 45px). 카드 제품명 `.nm`도 900 clamp(28px~48px)이다. 캘린더 제목 행과 kicker·라벨은 700, 서브타이틀은 700(1.5cqw, 1600 기준 24px, ink), 본문은 400(15~17px)이다. 표지 체크 라벨, 스탬프 라벨, 키커, 콜로폰 태그도 15px 아래로 내리지 않는다.
 - 숫자가 들어가는 라벨(카드 spec, EQ 눈금, 날짜 태그, 인용 출처, 칩, nav-hint)은 Pretendard 600(칩은 500)에 `font-variant-numeric: tabular-nums`를 붙여 숫자 폭을 맞춘다.
 - 900은 헤드, 트랙 라벨, 카탈로그 번호, EQ 큰 숫자에만 쓴다. 본문은 400으로 둔다. 레트로 느낌은 글꼴이 아니라 색, 보더, 모티프로 만든다.
 - 디스플레이 letter-spacing: -0.012em ~ -0.025em (큰 헤드는 더 좁게). hero 숫자는 -0.025em.
 - 라벨 letter-spacing 권장치:
   - `.micro` (대문자 본문 라벨): 0.16em
   - `.caption` 일반 캡션: 0.04~0.08em
-  - `.kicker`, `.qkicker` 등 가장 작은 톤: 0.32em (대문자 전제)
+  - `.kicker`, `.qkicker`: 한국어는 0.04~0.08em, 18~20px
 - 자간을 넓히고 싶을 때 절대 글자 사이에 공백 문자를 끼워 넣지 않는다. `letter-spacing` CSS로만 조절한다.
 - 본문 line-height: 1.4 ~ 1.5
-- 디스플레이 line-height: 0.84 ~ 0.92 (좁고 빽빽하게)
+- 디스플레이 line-height: 영문·숫자 한 줄은 0.84 ~ 0.92, 한국어 여러 줄은 1.05 ~ 1.2 (받침이 겹치지 않게)
 - 본문 `word-break: keep-all` 유지
 
 ### 2.3 레이아웃 그리드
@@ -136,8 +136,8 @@
 - 사선 무지개 리본 (`.ribbons`/`.ribbon` 또는 `.s-stripe .rib`). 색이 다른 리본 5장이 `transform: rotate(-22deg)` 또는 `rotate(22deg)`로 사선으로 흘러간다. 표지·콜로폰의 가장자리, 4번 스트라이프 슬라이드의 가운데 띠로 사용. 카세트 라벨 모티프.
 - 블롭 (`.s-manifesto .blob`/`.s-quote .qpetals`). 페탈과 다르게 vmin 단위로 정의된 perfect circle을 슬라이드 가장자리에 6개 흩뿌린다. 강한 한 마디 슬라이드(매니페스토·인용)의 시그니처.
 - 검정 봉인 도장 (`.rosette`/`.seal`). 12-point 별 모양 clip-path로 그린 잉크 색 봉인 도장 + 안에 흰 글자 (`26`, `VOL 26` 등). 표지 footer + 콜로폰에 등장. 카탈로그 봉인의 시그니처.
-- 빨강 스탬프 (`.stamp`/`.red-stamp`). `--red` 배경 + paper 글자, 약간 회전 (`rotate(-3deg)`). "AS SEEN ON", "COMPLETE" 같은 짧은 영어 또는 카탈로그 번호. 도장 톤.
-- JIS 스펙 체크박스 (`.s-cover .spec` / `.s-cover .cfooter .nr`). ink 보더 사각형 안에 `×` 표시. checked / unchecked로 스펙 시트의 옵션 토글 흉내 (예: COLOR ✓, LO-FI ✓, STEREO ☐, LP ☐ / N.R.: ON ✓ OFF ☐). 80년대 일본 카세트 패키지의 사양 표시 톤.
+- 빨강 스탬프 (`.stamp`/`.red-stamp`). `--red` 배경 + paper 글자, 약간 회전 (`rotate(-3deg)`). 보고일, "COMPLETE" 같은 짧은 라벨. 도장 톤.
+- JIS 스펙 체크박스 (`.s-cover .spec` / `.s-cover .cfooter .nr`). ink 보더 사각형 안에 `×` 표시. checked / unchecked로 스펙 시트의 옵션 토글 흉내 (예: 출시 제품 PEDAL ✓, DECK ✓, TAPE ✓, CHAIR ✓ / 배포 범위: 사내 ✓ 외부 ☐). 80년대 일본 카세트 패키지의 사양 표시 톤.
 
 추가 데코 어휘: 카드 상단의 컬러 스트립(`.card .topstrip`), EQ 레벨 미터(`.s-data .bcol > .seg.on`), 캘린더의 색 칩(`.chip.c-red`/`c-pink`/`c-orange`/`c-blue`/`c-green`), 카드 안 spec row의 `k`(키) + 값. 새 도형이나 새 텍스처를 도입하지 않는다.
 
@@ -155,34 +155,34 @@
 
 | # | 레이아웃 키 | 핵심 클래스 | 용도 |
 |---|---|---|---|
-| 1 | 표지 | `.s-cover` | 페탈 클러스터 + 브랜드 락업 + 거대 hero 숫자(`T-26`) + 핑크 락업 바 + 사선 리본 5장 + JIS 스펙 체크리스트 + footer(N.R. 토글, seal, 빨강 스탬프) |
+| 1 | 표지 | `.s-cover` | 페탈 클러스터 + 브랜드 락업 + 거대 hero 숫자(`T-26`) + 핑크 락업 바 + 사선 리본 5장 + JIS 스펙 체크리스트 + footer(배포 범위 토글, seal, 보고일 스탬프) |
 | 2 | 매니페스토 | `.s-manifesto` | 6개 색 블롭 흩뿌림 + 가운데 거대 디스플레이 한 줄 (`<em>` 한 단어 적색) + 상단 kicker 한 줄 |
 | 3 | 카탈로그 그리드 | `.s-catalogue > .grid` (4 카드) | 4개 제품 카드. 각 카드 상단에 컬러 스트립, 카드 안에 SC-NN 코드 + 제품명 + 설명 + extras + spec 5행 (k:v) |
 | 4 | 스트라이프 인용 | `.s-stripe` | 가운데 사선 리본 띠 + 짧은 인용 한 줄 (`<em>` 강조) + 화자 |
-| 5 | 데이터 / EQ 미터 | `.s-data` | 좌측 큰 통계 2개 + 우측 8년치 EQ 레벨 미터(연도별 6단 색 막대) + 하단 연도 라벨 |
+| 5 | 데이터 / EQ 미터 | `.s-data` | 좌측 큰 통계 2개 + 우측 8년치 EQ 레벨 미터(연도별 6단 색 막대) + 하단 연도와 값 라벨 + 한 칸의 뜻(`.eq-key`) |
 | 6 | 페탈 인용 | `.s-quote` | 페탈 5개 + 가운데 큰 따옴표 한 줄 + 화자/메타 태그 |
-| 7 | 출시 일정 / 캘린더 | `.s-cal > .ledger` | 표 형식 캘린더. 헤더 행(날짜·제목·에디션·트랙·N.R.) + 5~7개 데이터 행. 트랙 컬럼에 컬러 칩 |
-| 8 | 콜로폰 / 마무리 | `.s-colophon` | 사선 리본 5장 + 페탈 클러스터 + seal + 빨강 스탬프 + 다음 호 알림 + 3 컬럼 footer (스튜디오·디자인·내년 약속) |
+| 7 | 출시 일정 / 캘린더 | `.s-cal > .ledger` | 표 형식 캘린더. 헤더 행(날짜·제품과 행사·수량과 조건·구분·완료) + 5~7개 데이터 행. 구분 컬럼에 컬러 칩 |
+| 8 | 콜로폰 / 마무리 | `.s-colophon` | 사선 리본 5장 + 페탈 클러스터 + seal + 빨강 스탬프 + 감사 인사 + 3 컬럼 footer (보고 부서·승인 요청·다음 일정) |
 
 ### 3.1 레이아웃 선택 가이드
 
 - 카탈로그 No. N의 표지처럼 큰 코드 번호 + 봉인 도장이 필요하면 §1 표지. hero 숫자(`T-26`, `R-09` 등)는 영문 대문자 + 숫자 2자리.
 - 강한 한 마디(미션, 매니페스토)는 §2 매니페스토. `<em>` 한 단어를 적색으로 강조.
 - 4개 제품 또는 4개 옵션을 한 페이지에 늘어놓으면 §3 카탈로그 그리드. 각 카드의 상단 스트립 색은 4종 다르게 (red·pink·orange·blue 권장).
-- 짧은 인용·고객 보낸 편지는 §4 또는 §6. §4는 사선 리본 톤, §6은 페탈 톤.
+- 짧은 인용·고객 의견은 §4 또는 §6. §4는 사선 리본 톤, §6은 페탈 톤.
 - 시계열 데이터 (5~10년)는 §5 EQ 미터. 막대마다 색을 다르게, 마지막(피크) 막대만 빨강.
 - 출시 일정·이벤트 캘린더 (5~10건)는 §7 ledger. 트랙 컬럼의 칩 색은 카테고리별로 매핑.
-- 마무리는 §8 콜로폰. seal + 다음 호 알림 + 3컬럼 footer. "감사합니다" 단순 종결 금지.
+- 마무리는 §8 콜로폰. seal + 감사 인사(높임말) + 3컬럼 footer. 승인 요청과 다음 일정을 함께 적는다.
 
 ## 4. 콘텐츠 작성 규칙 (카탈로그 톤)
 
 ### 4.1 카세트 트랙 라벨 (Pretendard 900 헤드 / `<em>` 적색 / micro 라벨)
 
 - 본 템플릿의 헤드는 카탈로그 페이지처럼 무겁고 단정하다. 콘텐츠 장 헤드라인(`.hd-title`)은 그 장의 결론 한 문장이고 끝은 `~함` 또는 `~임`이다. 한국어 20~34자(공백 포함), 한 줄. "2026 카탈로그", "출시 일정" 같은 명사구 헤드는 쓰지 않는다. 그런 말은 서브타이틀로 내린다. 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 34자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
-- `<em>` 태그는 본 템플릿에서 `font-style: normal; color: var(--red)`로 빨강 강조 색만 입힌다. 한 헤드 안에 한 단어 또는 한 절에만 사용. 예: "<em>제8권</em>에서 다시 만남.", "먼저 <em>물건</em>을 만듦.", "<em>가젯</em>이라기보다는…", "2026 <em>카탈로그</em>". 절대 italic으로 만들지 않는다.
-- 헤드 좋은 예: 콘텐츠 장은 "2026년 출하량은 2만 6천 개로 <em>역대 최대</em>가 될 것으로 봄", "신제품 4종을 3~8월에 차례로 내고 10월 3일 공방을 엶". 매니페스토는 "책상 위에 테이프 레코더를 두는 사람에게 작은 <em>아날로그</em> 제품을 보냄.", 인용 본문은 "먼저 <em>물건</em>을 만듦. 스펙 시트는 그다음임."
+- `<em>` 태그는 본 템플릿에서 `font-style: normal; color: var(--red)`로 빨강 강조 색만 입힌다. 한 헤드 안에 한 단어 또는 한 절에만 사용. 예: "<em>18%</em> 증가할 전망임", "먼저 <em>시제품</em>을 만들어 검증합니다."(직접 인용), "2026 <em>카탈로그</em>". 절대 italic으로 만들지 않는다.
+- 헤드 좋은 예: 콘텐츠 장은 "2026년 출하량은 2만 6천 개로 <em>역대 최대</em>가 될 전망임", "2026년 출시와 행사 7건을 모두 계획한 날짜에 진행함". 매니페스토는 "신제품 4종 출시로 2026년 출하량이 <em>18%</em> 증가할 전망임", 인용 본문은 사람의 말이므로 높임말로 "먼저 <em>시제품</em>을 만들어 검증합니다. 양산 사양은 그다음에 확정합니다."
 - 헤드 나쁜 예: "Section 1", "Q3 Report" (영문 단독 헤드 금지, 단 카세트 코드 SC-01·T-26 등은 허용).
-- `.micro` / `.caption` 라벨은 짧은 명사구 또는 영문 대문자 (예: `MISSION BRIEF`, `시스템 부하`, `출시 일정`, `봄 & 여름 · 2026`). 한국어와 영문이 섞일 수 있다.
+- `.micro` / `.caption` 라벨은 짧은 명사구 또는 영문 대문자 (예: `MISSION BRIEF`, `시스템 부하`, `출시 일정`, `2026년 상반기`). 한국어와 영문이 섞일 수 있다.
 - 길이: 매니페스토 한 줄은 한국어 30~60자. 페탈 인용 한 줄은 30~50자.
 
 ### 4.1.1 서브타이틀 (`.hd-sub`)
@@ -190,25 +190,25 @@
 - 모든 콘텐츠 장에 하나씩 둔다. 서브타이틀은 콘텐츠의 제목이라 콘텐츠 영역 바로 위에 붙는다. 콘텐츠 시작선(216px)에서 49px 위이고 덱 안에서 같다. 한 줄 헤드라인 아래와 서브타이틀 위 사이는 35px다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 `data-hd-nosub`를 단다.
 - 명사형으로 쓴다. 문장이 아니고, `~함`, `~임`, `~다` 같은 종결을 붙이지 않는다.
 - 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다.
-- 좋은 예: "2026년 봄·여름 출시 제품 4종의 사양, 가격(엔), 출시일", "연도별 출하 수량(개, 2019~2026년, 2026년은 3분기 기준 추정)", "2026년 출시와 행사 일정(날짜는 일.월 표기)".
+- 좋은 예: "2026년 출시 제품 4종의 사양, 가격(엔), 판매 결과(10월 말 기준)", "연도별 출하 수량(만 개, 2019~2026년, 2026년은 3분기 실적 기준 추정)", "2026년 제품 출시와 행사 일정(월.일, 11월 20일 기준)".
 - 나쁜 예: "2026년 출하 수량은 역대 최대를 기록함"(문장), "매출이 늘어남"(문장).
 - 서브타이틀 자리에 쓰고 싶던 숫자나 근거 문장은 콘텐츠 영역 안(카드 본문, 통계 라벨, 차트 라벨, 캡션)으로 옮긴다.
 
 ### 4.2 카드 본문 / 제품 설명
 
 - 카탈로그 카드의 제품명(`.nm`)은 영문 코드 (`SC-01`) + 영문/한국어 제품명 (`BLOOM PEDAL`). 줄바꿈 `<br/>`로 코드와 이름을 분리.
-- 제품 설명(`.desc`)은 1~2 문장, 각 문장 40~80자. 제품의 톤·소리·재료·제조 방식 등 카탈로그적 디테일을 담는다. Pretendard 400, 능동 동사 종결.
-- extras는 짧은 한 문단으로 부가 메시지 (제작 방식, 한정 수량, 동봉물 등).
+- 제품 설명(`.desc`)은 1~2 문장, 각 문장 40~80자. 제품의 용도, 사양, 판매 조건을 사실로 적는다. 카드 아래 줄(`.extras`)에는 판매 결과를 수치로 쓴다. Pretendard 400, 능동 동사 종결.
+- extras는 한 줄 판매 결과다. 예: "한정 320대 중 288대를 판매함(90%)."
 - spec rows (`.row > .k + value`)는 5행이 표준. 키는 `포맷`, `채널`, `케이스`, `에디션`, `마감`, `가격`, `출시일` 등 카탈로그 필드 중에서. 모두 짧고 정렬된 한 줄.
 - 본문 안 강조는 `<strong>` 한 가지 또는 `<em>` 적색 한 가지. 두 가지 동시 사용 금지.
 
 ### 4.3 통계 / EQ 미터 / 캘린더
 
-- 통계(`.stat .vbig`)는 Pretendard 900 큰 숫자 + small 단위. 예: `26<sub>K</sub>`, `61<span>%</span>`. 단위는 vbig의 1/3 정도 크기.
+- 통계(`.stat .vbig`)는 Pretendard 900 큰 숫자 + small 단위. 예: `2.6<sub>만 개</sub>`, `61<span>%</span>`. 단위는 vbig의 1/3 정도 크기.
 - 통계 라벨(`.lab-tag`)은 caption 톤 짧은 명사구.
 - 통계 설명(`.desc`)은 1 문장 40~70자.
-- EQ 미터: 8개 연도 컬럼, 각 컬럼은 6 segments. on segment는 컬러 fill, off segment는 ink 보더만. 컬럼 색은 `data-c="b/g/y/o/p/r"`로 지정 (blue/green/yellow/orange/pink/red). 마지막 연도(피크)만 모든 segment on, 빨강.
-- 캘린더 ledger 행: 날짜(DD.MM 또는 DD.MM.YY), 제목 + `<em>` 코드, 에디션, 트랙 칩, N.R. 토글. 7행 이내가 표준.
+- EQ 미터: 8개 연도 컬럼, 각 컬럼은 6 segments. 칸 수는 값에 비례하고, 연도 아래에 실제 값을, 오른쪽 위에 한 칸의 값을 적는다. on segment는 컬러 fill, off segment는 ink 보더만. 컬럼 색은 `data-c="b/g/y/o/p/r"`로 지정 (blue/green/yellow/orange/pink/red). 마지막 연도(피크)만 모든 segment on, 빨강.
+- 캘린더 ledger 행: 날짜(MM.DD), 제목 + `<em>` 코드, 수량과 조건, 구분 칩, 완료 표시(채운 사각형). 출시일과 접수일은 평일로 적는다. 7행 이내가 표준.
 
 ### 4.4 출처
 
@@ -222,9 +222,9 @@
 
 ### 4.6 표지 / 매니페스토 / 콜로폰
 
-- 표지: 좌상 페탈 클러스터 + 우측 브랜드 락업(영문 1줄 + 한국어 카탈로그 번호 1줄) + 좌하 hero 숫자(영문 코드) + 핑크 락업 바(대문자 영문 또는 한국어) + 우측 JIS 스펙 체크리스트(4개 옵션) + 우측 사선 리본 5장 + footer(N.R. 토글, 12-point seal, 빨강 stamp).
-- 매니페스토: 가운데 큰 한 줄 + `<em>` 한 단어 적색 + 상단 kicker (`스튜디오에서 보내는 짧은 편지, 2026년 1월` 같은 시점·맥락).
-- 콜로폰: 우하단 사선 리본 5장 + 좌상 페탈 + 가운데 seal + 빨강 stamp(`COMPLETE`) + 헤드 (`<em>제8권</em>에서 다시 만남.`) + 3컬럼 footer (스튜디오 정보 / 디자인 메모 / 내년 약속). "감사합니다" 단독 마무리 금지.
+- 표지: 좌상 페탈 클러스터 + 우측 브랜드 락업(영문 1줄 + 한국어 보고 제목 1줄, 24px) + 좌하 hero 숫자(영문 코드) + 핑크 락업 바(대문자 영문 또는 한국어) + 우측 JIS 스펙 체크리스트(4개 옵션) + 우측 사선 리본 5장 + footer(배포 범위 토글, 12-point seal, 보고일 stamp).
+- 매니페스토: 가운데 큰 한 줄 + `<em>` 한 단어 적색 + 상단 kicker (`2026년 제품 사업 요약, 2026년 11월 20일` 같은 주제와 시점).
+- 콜로폰: 우하단 사선 리본 5장 + 좌상 페탈 + 가운데 seal + 빨강 stamp(`COMPLETE`) + 헤드 (`경청해 주셔서 <em>감사합니다</em>`) + 3컬럼 footer (보고 부서 / 승인 요청 / 다음 일정). 승인 요청이나 다음 일정 없이 "감사합니다"만 두지 않는다.
 
 ### 4.7 한국어 표기 원칙 (슬라이드 본문·답변 공통)
 
@@ -244,7 +244,7 @@
   - 영어 형용사 자리바꿈 금지.
 - 주술 구조 정합. 주어와 술어가 의미상으로 맞물리게 쓴다. 무생물 주어가 영어식으로 동사를 직접 받는 구조 ("이 데이터는 ~를 보여준다")는 가능한 한 사람·행위 주어로 다시 쓴다.
 - 간결한 명사구·동사구 선호. "~의 ~의 ~의" 3단 이상의 소유격 연결 금지. 형용사 4개 이상 누적 금지. 같은 의미를 두 번 쓰는 중복 표현 금지.
-- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 단, 카탈로그 캡션 / 스펙 row는 명사구 종결을 허용한다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
+- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 단, 카탈로그 캡션 / 스펙 row는 명사구 종결을 허용한다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1). 편지, 직접 인용, 사과, 감사와 끝인사는 사람의 말이므로 높임말(`~습니다`)로 쓴다.
 
 #### 4.7.1 반복 결함 차단 규칙
 
@@ -261,7 +261,7 @@
 9. 수량은 "명사 + 수" 순서로 쓴다. 이 어순은 문장 안에서 적용한다. "11개 중 6개 마일스톤"이 아니라 "마일스톤 11개 중 6개", "2건의 리스크 식별"이 아니라 "리스크 2건 식별". 배지, 스펙 라벨, 가격·호수 표기의 숫자 선행(`10 슬라이드`, `VOL 26`)은 그대로 둔다. 앰퍼샌드(&)는 한국어 어구를 이을 때만 "와/과"로 바꾼다. 가운뎃점을 필드 구분자로 이미 쓰는 라벨에서는 가운뎃점을 쓰지 않고 반드시 "와/과"로 바꾼다. 영문 약어(M&A, Q&A, R&D, P&L), 브랜드·템플릿 이름의 lockup(`North & Partners`, `Pin & Paper`, `Stencil & Tablet`), 영문 라벨(`PORTRAIT / B&W`, `QA & DevOps`), 그리고 §2·§4가 조판 글리프로 지정한 &(워드마크의 세리프 앰퍼샌드, 인용 giant-mark)는 원표기를 유지한다. 외래어는 표기법을 따른다(컬렉티브, 내비게이션, 콘셉트). 이 조항은 한글로 적기로 한 낱말에만 적용하고, 영문 그대로 조판하는 디스플레이 카피는 대상이 아니다.
 
 이 템플릿에만 적용되는 예외
-- (규칙 4) hero 코드(`T-26`), `.seal`(`26`), 콜로폰 `.seal-stack`(`VOL 26`), 콜로폰 헤드의 호수(`제8권`)는 한 덱에서 같은 호를 가리키므로 표기 형식을 하나로 통일한다.
+- (규칙 4) hero 코드(`T-26`), `.seal`(`26`), 콜로폰 `.seal-stack`(`VOL 26`)은 한 덱에서 같은 호를 가리키므로 표기 형식을 하나로 통일한다.
 
 ### 4.8 숫자·단위·약어 포맷
 
@@ -272,7 +272,7 @@
 - 단위 일관성. 한 슬라이드 안에서 같은 지표는 같은 단위로 표기.
 - 영문 약어. N.R. (Noise Reduction), LP, EP, ARR, KPI, ROI 등 비즈니스·하드웨어 약어는 그대로 영문 대문자. 처음 등장 슬라이드에서 괄호로 풀이 한 번.
 - 고유명사·브랜드. 사용자 표기를 그대로 따른다. 카세트 코드(SC-01, T-26)는 영문 대문자 + 하이픈 + 숫자 2자리.
-- 시점 표기. `2026년 3월 14일` 또는 `14.03` (캘린더의 짧은 형식) 중 한 슬라이드 안에서 통일. 분기는 `2026 Q1` 또는 `2026년 1분기`.
+- 시점 표기. `2026년 3월 13일` 또는 `03.13` (캘린더의 짧은 형식, 월.일) 중 한 슬라이드 안에서 통일. 분기는 `2026 Q1` 또는 `2026년 1분기`.
 - 일본어 장식. `.jp` 클래스의 한자/히라가나 한 두 글자는 footer·스탬프 옆 장식으로 허용. 본문에는 쓰지 않는다.
 
 ### 4.9 워크드 예제 (Before / After)
@@ -281,15 +281,15 @@
 
 Before (사용자 자연어 브리프)
 
-> "우리 스튜디오에서 2026년 봄·여름 출시할 4개 제품을 한 슬라이드 카탈로그로 만들어줘. (1) Bloom Pedal: 70년대 카세트 데크 음색의 페달, ¥38,000, 3월 14일 출시 (2) Chroma Deck: 1981년 복각 카세트 데크, ¥184,000, 5월 2일 (3) Super Tape: C-60 카세트 7개 박스세트, ¥7,200, 6월 14일 (4) Mix Chair: 카세트 루프 직조 의자, ¥420,000, 8월 22일."
+> "우리 스튜디오에서 2026년 출시한 4개 제품을 판매 결과와 함께 한 슬라이드로 만들어줘. (1) Bloom Pedal: 70년대 카세트 데크 음색의 페달, ¥38,000, 3월 13일 출시 (2) Chroma Deck: 1981년 복각 카세트 데크, ¥184,000, 5월 7일 (3) Super Tape: C-60 카세트 7개 박스세트, ¥7,200, 6월 15일 (4) Mix Chair: 카세트 루프 직조 의자, ¥420,000, 8월 21일."
 
 After (`s-catalogue` 슬라이드, 부분 발췌)
 
 ```html
 <section class="slide s-catalogue hd-slide">
   <header class="hd">
-    <h2 class="hd-title" data-hd="title">신제품 4종을 7,200엔부터 42만 엔까지 네 가격대로 냄</h2>
-    <p class="hd-sub" data-hd="sub">2026년 봄·여름 출시 제품 4종의 사양, 가격(엔), 출시일</p>
+    <h2 class="hd-title" data-hd="title">신제품 4종으로 가격대를 7,200엔에서 42만 엔까지 넓힘</h2>
+    <p class="hd-sub" data-hd="sub">2026년 출시 제품 4종의 사양, 가격(엔), 판매 결과(10월 말 기준)</p>
   </header>
   <div class="frame slide-content" data-hd="body">
     <div class="grid">
@@ -297,23 +297,23 @@ After (`s-catalogue` 슬라이드, 부분 발췌)
         <div class="topstrip"></div>
         <div class="body">
           <div class="nm">SC-01<br/>BLOOM&nbsp;PEDAL</div>
-          <div class="desc">70년대 후반 가정용 카세트 데크의 음색을 되살린 테이프 새추레이션 페달임. 노브 3개와 스위치 1개로 클린 신호에 테이프 특유의 따뜻한 왜곡을 더함.</div>
+          <div class="desc">1970년대 카세트 데크의 음색을 재현한 이펙트 페달임. 노브 3개와 스위치 1개로 음색을 조절함.</div>
           <div class="extras">
-            <div>마쓰모토 공방에서 한 배치씩 수작업으로 배선하고, 바닥 판에 작은 크림색 로제트를 새김.</div>
+            <div>1~3차 생산분 1,800대를 모두 판매함.</div>
           </div>
           <div class="specs">
             <div class="row"><span class="k caption">포맷</span><span class="caption">9V 페달</span></div>
             <div class="row"><span class="k caption">채널</span><span class="caption">Mono · TRS</span></div>
             <div class="row"><span class="k caption">케이스</span><span class="caption">파우더코트 스틸</span></div>
             <div class="row"><span class="k caption">가격</span><span class="caption">¥38,000</span></div>
-            <div class="row"><span class="k caption">출시일</span><span class="caption">2026년 3월 14일</span></div>
+            <div class="row"><span class="k caption">출시일</span><span class="caption">2026년 3월 13일</span></div>
           </div>
         </div>
       </div>
       <!-- card c-pink, c-orange, c-blue 동일 패턴 -->
     </div>
   </div>
-  <div class="ft">출처: Tape Garden 카탈로그 No. 7 (가상 데이터)</div>
+  <div class="ft">출처: Tape Garden 제품 판매 집계, 2026년 10월 (가상 데이터)</div>
 </section>
 ```
 
@@ -323,7 +323,7 @@ After (`s-catalogue` 슬라이드, 부분 발췌)
 - 헤더 블록: 헤드라인은 결론 한 문장(`~함`), 서브타이틀은 명사형(무엇, 단위, 시점). 헤더 216px, 콘텐츠 영역 216~836px, 꼬리말 오른쪽에 출처. 쪽 번호 요소는 없음.
 - 4 카드 색: `c-red`, `c-pink`, `c-orange`, `c-blue` 순환. 카드 상단 스트립이 자동으로 색 적용.
 - 제품명: 영문 코드 `SC-01` + `<br/>` + 영문 대문자 제품명 `BLOOM PEDAL`. 코드 뒤 `&nbsp;`로 공백 보호.
-- 설명(.desc): 2 문장, 능동 동사 종결, 카탈로그 톤(소리·재료·제조 방식 디테일).
+- 설명(.desc): 2 문장, 능동 동사 종결, 보고 말투(용도·사양·판매 조건).
 - spec 5행: 포맷 / 채널 / 케이스 / 가격 / 출시일.
 - 가격: `¥38,000` (통화 기호 + 천 단위 콤마, 단위 공백 없음).
 - 쪽 번호: 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
@@ -474,6 +474,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 - 색은 §2.1의 RGB를 그대로 사용한다. `RGBColor(0xF1, 0xE6, 0xCB)`(--paper), `RGBColor(0x3A, 0x25, 0x16)`(--ink), `RGBColor(0xE5, 0x39, 0x2A)`(--red), `RGBColor(0xE5, 0x44, 0x89)`(--pink), `RGBColor(0xF0, 0x91, 0x31)`(--orange), `RGBColor(0xF0, 0xBC, 0x2A)`(--yellow), `RGBColor(0x3D, 0x9F, 0x47)`(--green), `RGBColor(0x3F, 0x8B, 0xC4)`(--blue). 새 색 금지.
 - 모든 텍스트의 글꼴은 `Pretendard` 하나로 지정한다. 디스플레이는 Black(900), 라벨은 Bold(700), 본문은 Regular(400)로 굵기만 바꾼다. Pretendard가 없는 PC에서는 Windows는 맑은 고딕, macOS는 Apple SD Gothic Neo로 폴백한다. 이때도 다른 글꼴을 typeface로 직접 지정하지 않는다.
 - Latin과 East Asian 두 typeface를 모두 동일하게 `Pretendard`로 지정한다. python-pptx 사용 시 `<a:rFont typeface="Pretendard"/>`와 `<a:ea typeface="Pretendard"/>`를 함께 적도록 helper 함수 또는 XML 직접 편집을 사용한다.
+- 글자 크기(1600px 화면의 1px = 0.6pt): 표지 코드 119pt, 매니페스토 71pt, 인용 44~46pt, 헤드라인 27pt, 서브타이틀 14pt, 본문 11pt, 라벨 10pt, 출처 7pt.
 - 본문 정렬은 좌측 정렬, 행간은 1.4~1.5 (`paragraph.line_spacing = 1.4`).
 
 ### 10.3 데코레이션 매핑
@@ -493,7 +494,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 | HTML 레이아웃 | PPTX 구현 |
 |---|---|
 | 콘텐츠 장 공통 | 위 1.8in 헤더 블록(헤드라인 27pt 한 줄, 서브타이틀 14pt bold ink 명사형, 아래 ink 선), 콘텐츠 영역 1.8~6.97in, 꼬리말 6.97~7.5in(오른쪽 정렬 출처, 쪽 번호 없음). 헤드라인 위치와 콘텐츠 시작선은 모든 콘텐츠 장에서 같다 |
-| 표지 (`s-cover`) | paper 배경. 좌상 페탈 5개 + 우측 브랜드 락업(2줄) + 좌하 거대 hero 숫자(180pt+) + 핑크 락업 바(흰 글자) + 우측 사선 리본 5장 + 우측 JIS 체크리스트 4개 + footer(N.R. 토글, 12-point seal, 빨강 stamp) |
+| 표지 (`s-cover`) | paper 배경. 좌상 페탈 5개 + 우측 브랜드 락업(2줄) + 좌하 거대 hero 숫자(119pt) + 핑크 락업 바(59pt, 크림 글자) + 우측 사선 리본 5장 + 우측 JIS 체크리스트 4개 + footer(배포 범위 토글, 12-point seal, 빨강 stamp) |
 | 매니페스토 (`s-manifesto`) | paper 배경. 6 블롭 + 가운데 거대 디스플레이 한 줄 (`<em>` 단어만 빨강) + 상단 kicker |
 | 카탈로그 그리드 (`s-catalogue`) | paper 배경. 4 카드 사각형. 각 카드 상단 컬러 스트립(red/pink/orange/blue), 안에 코드 + 이름 + 본문 + 5 spec row |
 | 스트라이프 인용 (`s-stripe`) | paper 배경. 가운데 사선 리본 5장 + 한 줄 인용 + 화자 |
@@ -506,7 +507,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
 - §4의 모든 카피 규칙(헤드, `<em>` 적색, 카드 spec, micro 라벨, 한국어 표기, 숫자 포맷)은 PPTX에서도 동일하게 적용한다.
 - 쪽 번호 텍스트 박스를 만들지 않는다. 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
-- "감사합니다" 단순 마무리 금지. seal + 다음 호 알림 + 3컬럼 footer.
+- 마무리 장은 감사 인사와 함께 승인 요청, 다음 일정을 3컬럼 footer에 적는다.
 
 ### 10.6 산출물 및 손실 알림
 
@@ -1630,6 +1631,30 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     .slide *, .slide *::before, .slide *::after { animation: none !important; transition: none !important; }
     .stage > .slide:last-of-type, .stage > .sl-cell:last-of-type > .slide { break-after: auto; page-break-after: auto; }
   }
+  /* 읽기 크기와 줄 간격: 한글 받침이 겹치지 않게 큰 글자의 줄 간격을 넓힌다 */
+  .s-manifesto .stmt { line-height: 1.14; font-size: 7.4cqw; }
+  .s-manifesto .kicker { font-size: 20px; letter-spacing: 0.08em; }
+  .s-stripe .qbody, .s-quote .qbody { line-height: 1.2; }
+  .s-stripe .qbody { max-width: 86%; font-size: 4.6cqw; }
+  .s-quote .qbody { font-size: 4.8cqw; max-width: 80%; }
+  .s-colophon .ttl { line-height: 1.05; }
+  .hd-slide.s-catalogue .card .desc { font-size: 19px; line-height: 1.6; }
+  .hd-slide.s-catalogue .card .desc + .extras { font-size: 18px; font-weight: 700; line-height: 1.5; }
+  .hd-slide.s-catalogue .card .specs { font-size: 16px; gap: 6px; }
+  .s-stripe .qkicker, .s-stripe .qattr, .s-quote .qkicker, .s-quote .qattr-row .who-tag, .s-quote .qattr-row .meta-tag { font-size: 18px; letter-spacing: 0.04em; }
+  .s-data .stat .lab-tag { font-size: 20px; letter-spacing: 0; }
+  .s-data .stat .desc { font-size: 18px; }
+  .s-data .eq .ticks .ticklab { font-size: 18px; letter-spacing: 0; line-height: 1.4; }
+  .s-data .eq .eq-key { font-size: 15px; text-align: right; }
+  .hd-slide.s-data .eq { grid-template-rows: auto minmax(0, 1fr) auto; }
+  .s-cal .row.headrow > div { font-size: 16px; letter-spacing: 0.02em; }
+  .s-cal .date-tag, .s-cal .ven { font-size: 19px; }
+  .s-cal .chip { font-size: 15px; font-weight: 700; }
+  .s-cal .chip.c-orange { color: var(--ink); }
+  .s-cover .brand .b2 { font-size: 24px; margin-top: 12px; }
+  .s-cover .spec .box.checked::after { inset: -4px 0 4px; font-size: 1em; }
+  .s-cover .cfooter .nr { font-size: 18px; letter-spacing: 0; }
+  .s-colophon .ktag, .s-colophon .col-footer .ftag, .s-colophon .col-footer .ftxt { font-size: 18px; letter-spacing: 0; }
 </style>
 <style id="sl-169">
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
@@ -1703,7 +1728,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       <!-- brand lockup -->
       <div class="brand">
         <div class="b1">tape<br/>garden</div>
-        <div class="b2">카탈로그 NO. 7</div>
+        <div class="b2">2026년 제품 성과 보고</div>
       </div>
 
       <!-- diagonal ribbons sweeping right and down -->
@@ -1721,23 +1746,23 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
       <!-- spec checklist column -->
       <div class="specs" aria-hidden="false">
-        <div class="spec caption"><span class="box checked"></span><span>COLOR</span></div>
-        <div class="spec caption"><span class="box checked"></span><span>LO-FI</span></div>
-        <div class="spec caption"><span class="box"></span><span>STEREO</span></div>
-        <div class="spec caption"><span class="box"></span><span>LP</span></div>
+        <div class="spec caption"><span class="box checked"></span><span>PEDAL</span></div>
+        <div class="spec caption"><span class="box checked"></span><span>DECK</span></div>
+        <div class="spec caption"><span class="box checked"></span><span>TAPE</span></div>
+        <div class="spec caption"><span class="box checked"></span><span>CHAIR</span></div>
       </div>
 
       <!-- footer -->
       <div class="cfooter">
         <div class="nr caption">
-          <span class="caption">N.R. :</span>
-          <span class="opt"><span class="b fill"></span><span class="caption">ON</span></span>
-          <span class="opt"><span class="b"></span><span class="caption">OFF</span></span>
+          <span class="caption">배포 범위</span>
+          <span class="opt"><span class="b fill"></span><span class="caption">사내</span></span>
+          <span class="opt"><span class="b"></span><span class="caption">외부</span></span>
         </div>
         <div class="seal caption">26</div>
         <div class="stamp caption">
-          <div class="lab2 caption">AS SEEN ON</div>
-          <div>TG</div>
+          <div class="lab2 caption">보고일</div>
+          <div>2026. 11. 20</div>
         </div>
       </div>
 
@@ -1745,7 +1770,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
     <!-- 2. MANIFESTO ─────────────────────────────────────────── -->
     <section class="slide s-manifesto" data-hd-skip>
-      <div class="kicker caption">스튜디오에서 보내는 짧은 편지, 2026년 1월</div>
+      <div class="kicker caption">2026년 제품 사업 요약, 2026년 11월 20일</div>
       <div class="blob b-red"   aria-hidden="true"></div>
       <div class="blob b-orange" aria-hidden="true"></div>
       <div class="blob b-yellow" aria-hidden="true"></div>
@@ -1753,15 +1778,15 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       <div class="blob b-blue"   aria-hidden="true"></div>
       <div class="blob b-pink"   aria-hidden="true"></div>
       <div class="stmt-wrap">
-        <h1 class="stmt">책상 위에 테이프 레코더를 두는 사람에게 작은 <em>아날로그</em> 제품을 보냄.</h1>
+        <h1 class="stmt">신제품 4종 출시로<br/>2026년 출하량이<br/><em>18%</em> 증가할 전망임</h1>
       </div>
     </section>
 
     <!-- 3. CATALOGUE GRID ────────────────────────────────────── -->
     <section class="slide s-catalogue hd-slide">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">신제품 4종을 7,200엔부터 42만 엔까지 네 가격대로 냄</h2>
-        <p class="hd-sub" data-hd="sub">2026년 봄·여름 출시 제품 4종의 사양, 가격(엔), 출시일</p>
+        <h2 class="hd-title" data-hd="title">신제품 4종으로 가격대를 7,200엔에서 42만 엔까지 넓힘</h2>
+        <p class="hd-sub" data-hd="sub">2026년 출시 제품 4종의 사양, 가격(엔), 판매 결과(10월 말 기준)</p>
       </header>
       <div class="frame slide-content" data-hd="body">
         <div class="grid">
@@ -1769,16 +1794,16 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
             <div class="topstrip"></div>
             <div class="body">
               <div class="nm">SC-01<br/>BLOOM&nbsp;PEDAL</div>
-              <div class="desc">70년대 후반 가정용 카세트 데크의 음색을 되살린 테이프 새추레이션 페달임. 노브 3개와 스위치 1개로 클린 신호에 테이프 특유의 따뜻한 왜곡을 더함.</div>
+              <div class="desc">1970년대 카세트 데크의 음색을 재현한 이펙트 페달임. 노브 3개와 스위치 1개로 음색을 조절함.</div>
               <div class="extras">
-                <div>마쓰모토 공방에서 한 배치씩 수작업으로 배선하고, 바닥 판에 작은 크림색 로제트를 새김.</div>
+                <div>1~3차 생산분 1,800대를 모두 판매함.</div>
               </div>
               <div class="specs">
                 <div class="row"><span class="k caption">포맷</span><span class="caption">9V 페달</span></div>
                 <div class="row"><span class="k caption">채널</span><span class="caption">Mono · TRS</span></div>
                 <div class="row"><span class="k caption">케이스</span><span class="caption">파우더코트 스틸</span></div>
                 <div class="row"><span class="k caption">가격</span><span class="caption">¥38,000</span></div>
-                <div class="row"><span class="k caption">출시일</span><span class="caption">2026년 3월 14일</span></div>
+                <div class="row"><span class="k caption">출시일</span><span class="caption">2026년 3월 13일</span></div>
               </div>
             </div>
           </div>
@@ -1786,16 +1811,16 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
             <div class="topstrip"></div>
             <div class="body">
               <div class="nm">SC-02<br/>CHROMA&nbsp;DECK</div>
-              <div class="desc">1981년 설계를 복각한 스튜디오 카세트 데크임. 쿼츠 락 트랜스포트, 페릭·크롬 테이프 전환 바이어스, 대형 VU 미터 1개를 갖추고 20년 수리 보증을 붙임.</div>
+              <div class="desc">1981년 모델을 복각한 스튜디오용 카세트 데크임. 페릭과 크롬 테이프를 모두 지원하고 20년간 수리를 보증함.</div>
               <div class="extras">
-                <div>각 유닛에는 넘버링 플레이트, 수작업 슬리브, 천천히 길들이는 방법을 적은 편지가 함께 들어감.</div>
+                <div>한정 320대 중 288대를 판매함(90%).</div>
               </div>
               <div class="specs">
                 <div class="row"><span class="k caption">포맷</span><span class="caption">하드웨어 데크</span></div>
                 <div class="row"><span class="k caption">에디션</span><span class="caption">한정 · 320대</span></div>
-                <div class="row"><span class="k caption">마감</span><span class="caption">크림 &amp; 브러시드 스틸</span></div>
+                <div class="row"><span class="k caption">마감</span><span class="caption">크림 · 브러시드 스틸</span></div>
                 <div class="row"><span class="k caption">가격</span><span class="caption">¥184,000</span></div>
-                <div class="row"><span class="k caption">출시일</span><span class="caption">2026년 5월 2일</span></div>
+                <div class="row"><span class="k caption">출시일</span><span class="caption">2026년 5월 7일</span></div>
               </div>
             </div>
           </div>
@@ -1803,16 +1828,16 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
             <div class="topstrip"></div>
             <div class="body">
               <div class="nm">SC-03<br/>SUPER&nbsp;TAPE</div>
-              <div class="desc">C-60 카세트 7개를 묶은 박스 세트임. 테이프마다 색상, 계절, 면을 적고 크림색 종이 인서트를 손으로 그림. 봉인 스티커에는 포장일을 찍음.</div>
+              <div class="desc">C-60 카세트 7개를 묶은 박스 세트임. 테이프마다 색상과 녹음 면을 표시하고 포장일을 기재함.</div>
               <div class="extras">
-                <div>리필 팩은 연 4회 보냄. 구독자에게는 배송마다 스튜디오의 짧은 메모를 함께 넣음.</div>
+                <div>분기 리필과 함께 출하량의 75%를 차지함.</div>
               </div>
               <div class="specs">
                 <div class="row"><span class="k caption">포맷</span><span class="caption">7 × C-60 세트</span></div>
-                <div class="row"><span class="k caption">에디션</span><span class="caption">오픈 · 월간 리필</span></div>
+                <div class="row"><span class="k caption">에디션</span><span class="caption">상시 · 분기 리필</span></div>
                 <div class="row"><span class="k caption">패키징</span><span class="caption">활판 인쇄 슬리브</span></div>
                 <div class="row"><span class="k caption">가격</span><span class="caption">¥7,200 / 박스</span></div>
-                <div class="row"><span class="k caption">출시일</span><span class="caption">2026년 6월 14일</span></div>
+                <div class="row"><span class="k caption">출시일</span><span class="caption">2026년 6월 15일</span></div>
               </div>
             </div>
           </div>
@@ -1820,22 +1845,22 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
             <div class="topstrip"></div>
             <div class="body">
               <div class="nm">SC-04<br/>MIX&nbsp;CHAIR</div>
-              <div class="desc">마쓰모토 공방에서 스튜디오 자투리 테이프로 카세트 루프 패브릭을 짜 만든 리스닝 체어임. 주문을 받은 뒤 한 점씩 만들며, 제작에 6주가 걸림.</div>
+              <div class="desc">공방의 남은 테이프를 직조해 시트로 쓴 리스닝 체어임. 주문 제작 방식이며 제작 기간은 6주임.</div>
               <div class="extras">
-                <div>체어 하단에는 제작자의 서명과 공방을 떠난 날짜를 새김.</div>
+                <div>10월까지 주문 14건을 접수함.</div>
               </div>
               <div class="specs">
-                <div class="row"><span class="k caption">포맷</span><span class="caption">가구 · 1점</span></div>
-                <div class="row"><span class="k caption">프레임</span><span class="caption">솔리드 애시</span></div>
+                <div class="row"><span class="k caption">포맷</span><span class="caption">가구 · 주문 제작</span></div>
+                <div class="row"><span class="k caption">프레임</span><span class="caption">애시 원목</span></div>
                 <div class="row"><span class="k caption">시트</span><span class="caption">재활용 테이프 직조</span></div>
                 <div class="row"><span class="k caption">가격</span><span class="caption">¥420,000</span></div>
-                <div class="row"><span class="k caption">출시일</span><span class="caption">2026년 8월 22일</span></div>
+                <div class="row"><span class="k caption">출시일</span><span class="caption">2026년 8월 21일</span></div>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div class="ft">출처: Tape Garden 카탈로그 No. 7 (가상 데이터)</div>
+      <div class="ft">출처: Tape Garden 제품 판매 집계, 2026년 10월 (가상 데이터)</div>
     </section>
 
     <!-- 4. STRIPE SPREAD ─────────────────────────────────────── -->
@@ -1848,40 +1873,41 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         <div class="rib r5"></div>
       </div>
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">스튜디오는 제품을 먼저 만들고 스펙 시트는 나중에 정함</h2>
-        <p class="hd-sub" data-hd="sub">창립자의 작업 원칙(작업대 메모, 2024년)</p>
+        <h2 class="hd-title" data-hd="title">시제품을 먼저 검증한 뒤 양산 사양을 확정함</h2>
+        <p class="hd-sub" data-hd="sub">제품 개발 원칙(2024년 제정, 2026년 신제품 4종에 적용)</p>
       </header>
       <div class="slide-content" data-hd="body">
       <div class="quote-wrap">
-        <div class="qkicker caption">작업대 위에 붙어 있는 메모</div>
-        <p class="qbody">먼저 <em>물건</em>을 만듦. 스펙 시트는 그다음임.</p>
-        <div class="qattr caption">· Ren Kobayashi · 창립자 · 2024</div>
+        <div class="qkicker caption">창립자 발언</div>
+        <p class="qbody">먼저 <em>시제품</em>을 만들어 검증합니다. 양산 사양은 그다음에 확정합니다.</p>
+        <div class="qattr caption">Ren Kobayashi · 창립자 · 2024년</div>
       </div>
       </div>
-      <div class="ft">출처: Tape Garden 스튜디오 기록 (가상 인물)</div>
+      <div class="ft">출처: Tape Garden 제품 개발 지침, 2024년 (가상 인물)</div>
     </section>
 
     <!-- 5. DATA / EQUALIZER ──────────────────────────────────── -->
     <section class="slide s-data hd-slide">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">2026년 출하량은 2만 6천 개로 <em>역대 최대</em>가 될 것으로 봄</h2>
-        <p class="hd-sub" data-hd="sub">연도별 출하 수량(개, 2019~2026년, 2026년은 3분기 기준 추정)</p>
+        <h2 class="hd-title" data-hd="title">2026년 출하량은 2만 6천 개로 <em>역대 최대</em>가 될 전망임</h2>
+        <p class="hd-sub" data-hd="sub">연도별 출하 수량(만 개, 2019~2026년, 2026년은 3분기 실적 기준 추정)</p>
       </header>
       <div class="frame slide-content" data-hd="body">
         <div class="body">
           <div class="col-a">
             <div class="stat">
-              <div class="vbig">26<sub>K</sub></div>
-              <div class="lab-tag caption">2026년 출하 수량</div>
-              <div class="desc">물량의 4분의 3은 Super Tape 박스와 월간 리필임. Bloom Pedal은 3차 생산분까지 완판됨.</div>
+              <div class="vbig">2.6<sub>만 개</sub></div>
+              <div class="lab-tag caption">2026년 예상 출하 수량</div>
+              <div class="desc">2025년 2.2만 개보다 18% 증가할 전망임. Super Tape와 분기 리필이 전체의 75%를 차지함.</div>
             </div>
             <div class="stat">
               <div class="vbig" style="color: var(--blue); font-size: clamp(70px, min(7cqw, 11cqh), 150px);">61<span style="font-size: clamp(28px, min(3cqw, 5cqh), 60px); color: var(--ink); margin-left: 6px;">%</span></div>
-              <div class="lab-tag caption">재구매 고객</div>
-              <div class="desc">올해 주문 5건 가운데 3건은 기존 고객이 냄.</div>
+              <div class="lab-tag caption">재구매 주문 비중</div>
+              <div class="desc">2026년 1~3분기 주문의 61%가 기존 고객의 재구매임.</div>
             </div>
           </div>
           <div class="eq">
+            <div class="eq-key caption">한 칸은 약 0.43만 개(반올림), 연도 아래 숫자는 만 개</div>
             <div class="bars">
               <!-- Each column is a year. With column-reverse on .bcol, the
                    first .seg in source sits at the BOTTOM, so .on segments
@@ -1919,14 +1945,14 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
               </div>
             </div>
             <div class="ticks">
-              <div class="ticklab caption">2019</div>
-              <div class="ticklab caption">2020</div>
-              <div class="ticklab caption">2021</div>
-              <div class="ticklab caption">2022</div>
-              <div class="ticklab caption">2023</div>
-              <div class="ticklab caption">2024</div>
-              <div class="ticklab caption">2025</div>
-              <div class="ticklab caption">2026</div>
+              <div class="ticklab caption">2019<br/><strong>0.9</strong></div>
+              <div class="ticklab caption">2020<br/><strong>1.3</strong></div>
+              <div class="ticklab caption">2021<br/><strong>1.4</strong></div>
+              <div class="ticklab caption">2022<br/><strong>1.7</strong></div>
+              <div class="ticklab caption">2023<br/><strong>1.9</strong></div>
+              <div class="ticklab caption">2024<br/><strong>2.1</strong></div>
+              <div class="ticklab caption">2025<br/><strong>2.2</strong></div>
+              <div class="ticklab caption">2026<br/><strong>2.6</strong></div>
             </div>
           </div>
         </div>
@@ -1937,8 +1963,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     <!-- 6. QUOTE + PETALS ────────────────────────────────────── -->
     <section class="slide s-quote hd-slide">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">Bloom Pedal 소유자는 제품을 장비보다 책상의 일부로 여김</h2>
-        <p class="hd-sub" data-hd="sub">Bloom Pedal 소유자의 독자 편지(2025년 4월)</p>
+        <h2 class="hd-title" data-hd="title">구매 고객은 Bloom Pedal의 음색과 간단한 조작을 장점으로 꼽음</h2>
+        <p class="hd-sub" data-hd="sub">Bloom Pedal 구매 고객 의견(2026년 4월 접수)</p>
       </header>
       <div class="qpetals" aria-hidden="true">
         <div class="petal p1"></div>
@@ -1949,84 +1975,84 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       </div>
       <div class="slide-content" data-hd="body">
       <div class="qframe">
-        <div class="qkicker caption">독자가 보낸 편지</div>
-        <p class="qbody">"<em>장비</em>라기보다 제 책상에 눌러앉기로 한 작은 기계 같음."</p>
+        <div class="qkicker caption">고객 의견</div>
+        <p class="qbody">"<em>음색</em>이 자연스럽고 조작이 간단해서 녹음할 때마다 사용하고 있습니다."</p>
         <div class="qattr-row">
           <div class="who-tag caption">Mei Tanaka</div>
-          <div class="meta-tag caption">독자 편지 · Bloom Pedal 소유자 · 2025년 4월</div>
+          <div class="meta-tag caption">Bloom Pedal 구매 고객 · 2026년 4월</div>
         </div>
       </div>
       </div>
-      <div class="ft">출처: Tape Garden 독자 편지함 (가상 인물)</div>
+      <div class="ft">출처: Tape Garden 고객 의견 접수함, 2026년 4월 (가상 인물)</div>
     </section>
 
     <!-- 7. RELEASE SCHEDULE ──────────────────────────────────── -->
     <section class="slide s-cal hd-slide">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">신제품 4종을 3~8월에 차례로 내고 10월 3일 공방을 엶</h2>
-        <p class="hd-sub" data-hd="sub">2026년 출시와 행사 일정(날짜는 일.월 표기)</p>
+        <h2 class="hd-title" data-hd="title">2026년 출시와 행사 7건을 모두 계획한 날짜에 진행함</h2>
+        <p class="hd-sub" data-hd="sub">2026년 제품 출시와 행사 일정(월.일, 11월 20일 기준)</p>
       </header>
       <div class="frame slide-content" data-hd="body">
         <div class="ledger">
           <div class="row headrow">
             <div class="caption">날짜</div>
-            <div class="caption">제목</div>
-            <div class="caption">에디션</div>
-            <div class="caption">트랙</div>
-            <div class="caption">N.R.</div>
+            <div class="caption">제품과 행사</div>
+            <div class="caption">수량과 조건</div>
+            <div class="caption">구분</div>
+            <div class="caption">완료</div>
           </div>
           <div class="row">
-            <div class="date-tag caption">14.03</div>
-            <div class="ttl-row"><em>SC-01</em> Bloom Pedal · 첫 번째 생산</div>
-            <div class="ven">오픈 에디션 · 600대</div>
+            <div class="date-tag caption">03.13</div>
+            <div class="ttl-row"><em>SC-01</em> Bloom Pedal · 1차 생산</div>
+            <div class="ven">상시 판매 · 600대</div>
             <div><span class="chip c-red caption">PEDAL</span></div>
-            <div class="nr-cell"><span class="b fill"></span><span class="b"></span></div>
+            <div class="nr-cell"><span class="b fill"></span></div>
           </div>
           <div class="row">
-            <div class="date-tag caption">02.05</div>
-            <div class="ttl-row"><em>SC-02</em> Chroma Deck · 넘버링 생산</div>
+            <div class="date-tag caption">05.07</div>
+            <div class="ttl-row"><em>SC-02</em> Chroma Deck · 한정 생산</div>
             <div class="ven">한정 · 320대</div>
             <div><span class="chip c-pink caption">DECK</span></div>
-            <div class="nr-cell"><span class="b fill"></span><span class="b"></span></div>
+            <div class="nr-cell"><span class="b fill"></span></div>
           </div>
           <div class="row">
-            <div class="date-tag caption">14.06</div>
-            <div class="ttl-row"><em>SC-03</em> Super Tape 박스세트</div>
-            <div class="ven">오픈 · 월간 리필</div>
+            <div class="date-tag caption">06.15</div>
+            <div class="ttl-row"><em>SC-03</em> Super Tape 박스 세트</div>
+            <div class="ven">상시 판매 · 분기 리필</div>
             <div><span class="chip c-orange caption">TAPE</span></div>
-            <div class="nr-cell"><span class="b"></span><span class="b fill"></span></div>
+            <div class="nr-cell"><span class="b fill"></span></div>
           </div>
           <div class="row">
-            <div class="date-tag caption">12.07</div>
-            <div class="ttl-row"><em>SC-03b</em> 여름 사이드 · 카세트 4개</div>
+            <div class="date-tag caption">07.13</div>
+            <div class="ttl-row"><em>SC-03b</em> 여름 리필 · 카세트 4개</div>
             <div class="ven">리필 키트</div>
             <div><span class="chip c-orange caption">TAPE</span></div>
-            <div class="nr-cell"><span class="b"></span><span class="b fill"></span></div>
+            <div class="nr-cell"><span class="b fill"></span></div>
           </div>
           <div class="row">
-            <div class="date-tag caption">22.08</div>
-            <div class="ttl-row"><em>SC-04</em> Mix Chair · 공방 생산</div>
-            <div class="ven">단품</div>
+            <div class="date-tag caption">08.21</div>
+            <div class="ttl-row"><em>SC-04</em> Mix Chair · 주문 제작</div>
+            <div class="ven">제작 기간 6주</div>
             <div><span class="chip c-blue caption">CHAIR</span></div>
-            <div class="nr-cell"><span class="b fill"></span><span class="b"></span></div>
+            <div class="nr-cell"><span class="b fill"></span></div>
           </div>
           <div class="row">
-            <div class="date-tag caption">03.10</div>
-            <div class="ttl-row">오픈 스튜디오 &amp; 리스닝 나이트</div>
+            <div class="date-tag caption">10.02</div>
+            <div class="ttl-row">공방 공개 및 청음 행사</div>
             <div class="ven">마쓰모토 공방</div>
             <div><span class="chip c-green caption">EVENT</span></div>
-            <div class="nr-cell"><span class="b"></span><span class="b fill"></span></div>
+            <div class="nr-cell"><span class="b fill"></span></div>
           </div>
           <div class="row">
-            <div class="date-tag caption">14.11</div>
-            <div class="ttl-row">카탈로그 No. 8 · 사전 공개</div>
+            <div class="date-tag caption">11.13</div>
+            <div class="ttl-row">카탈로그 No. 8 사전 공개</div>
             <div class="ven">구독자 전용</div>
             <div><span class="chip c-pink caption">PREVIEW</span></div>
-            <div class="nr-cell"><span class="b fill"></span><span class="b"></span></div>
+            <div class="nr-cell"><span class="b fill"></span></div>
           </div>
         </div>
       </div>
-      <div class="ft">출처: Tape Garden 2026 출시 계획 (가상 데이터)</div>
+      <div class="ft">출처: Tape Garden 2026년 출시 일정표 (가상 데이터)</div>
     </section>
 
     <!-- 8. COLOPHON / CLOSING ───────────────────────────────── -->
@@ -2052,22 +2078,22 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       </div>
 
       <div class="titlewrap">
-        <div class="ktag caption">판권 · 카탈로그 No. 7</div>
-        <h2 class="ttl"><em>제8권</em>에서 다시 만남.</h2>
+        <div class="ktag caption">2026년 제품 성과 보고 · Tape Garden</div>
+        <h2 class="ttl">경청해 주셔서<br/><em>감사합니다</em></h2>
       </div>
 
       <div class="col-footer">
         <div>
-          <div class="ftag caption">스튜디오</div>
-          <div class="ftxt">Tape Garden · 마쓰모토<br/>2018년 설립</div>
+          <div class="ftag caption">보고 부서</div>
+          <div class="ftxt">Tape Garden 제품팀<br/>product@tapegarden.example</div>
         </div>
         <div>
-          <div class="ftag caption">디자인</div>
-          <div class="ftxt">테이프 아카이브 옆 작은 방에서<br/>6개월에 걸쳐 만듦</div>
+          <div class="ftag caption">승인 요청</div>
+          <div class="ftxt">Bloom Pedal 4차 생산 600대<br/>12월 4일까지 승인 요청</div>
         </div>
         <div>
-          <div class="ftag caption">내년까지</div>
-          <div class="ftxt">카탈로그 No. 8은 2027년 1월 출시함. 메일링 리스트 신청은 12월 1일에 엶.</div>
+          <div class="ftag caption">다음 일정</div>
+          <div class="ftxt">카탈로그 No. 8 사전 신청 12월 1일<br/>카탈로그 No. 8 발행 2027년 1월 15일</div>
         </div>
       </div>
 
@@ -2187,7 +2213,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -2315,7 +2341,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -2338,6 +2365,20 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

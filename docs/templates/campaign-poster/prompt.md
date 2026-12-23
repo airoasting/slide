@@ -49,7 +49,7 @@
 - 라벨 letter-spacing: `0.16em ~ 0.22em` (라벨은 본 템플릿에서 항상 자간을 넓게 준다).
 - 본문 line-height: `1.35 ~ 1.5`. 본문 `word-break: keep-all` 유지.
 - 손글씨 강조는 항상 `transform: rotate(-2deg ~ -5deg)`로 살짝 기울인다. 한 슬라이드에서 2번 이상 사용하지 않는다.
-- 디스플레이 헤드라인 텍스트 그림자 (시그니처): `text-shadow: 6px 6px 0 var(--red), 12px 12px 0 var(--red-deep)` 또는 `5px 5px 0 var(--red)`. 그림자 거리는 글자 크기에 비례해 조정 (대형 표지 200pt+에서는 10px/20px, 중간 100pt에서는 5px/10px). 그림자 색은 항상 `--red` 또는 `--red`+`--red-deep` 2단.
+- 디스플레이 헤드라인 텍스트 그림자 (시그니처): `text-shadow: 6px 6px 0 var(--red), 12px 12px 0 var(--red-deep)` 또는 `5px 5px 0 var(--red)`. 그림자 거리는 글자 크기에 비례해 조정 (대형 표지 200px 이상에서는 10px/20px, 중간 100px에서는 5px/10px). 그림자 색은 항상 `--red` 또는 `--red`+`--red-deep` 2단.
 - 자간을 넓히고 싶을 때 절대 글자 사이에 공백 문자(스페이스)를 끼워 넣지 않는다. 텍스트는 정상 표기로 두고 시각 자간은 `letter-spacing` CSS로만 조절한다.
 
 ### 2.3 레이아웃 그리드
@@ -111,13 +111,13 @@
 
 ### 3.1 레이아웃 선택 가이드
 
-- 보고 시작은 §1 (표지). 거대 단어 1~3음절을 빨강 그림자와 함께 띄운다. 손글씨 수식어 + 부제 패턴 (`2분기 / 단순화 성과`)을 살린다.
+- 보고 시작은 §1 (표지). 거대 단어 1~3음절을 빨강 그림자와 함께 띄운다. 손글씨 수식어 + 부제 패턴 (`2분기 / 단순화 과제`)을 살린다.
 - 아젠다는 §2 (toc). 헤드라인은 "아젠다", 서브타이틀은 안건 수와 기준(예: "안건 8개(2026년 2분기 리뷰)"). 항목 4~8개, 2열 4행. 항목마다 박스 하나다(cream 면, 4px ink 테두리, `6px 6px 0` ink 그림자). 박스 안은 90px 번호 + 1fr 제목. 제목은 Pretendard 800 36px blue, 번호는 54px orange + 빨강 그림자. 항목 앞에 선이나 틱을 두지 않고, 쪽 번호(PG)를 넣지 않는다.
 - 단일 메시지 슬로건은 §3 (manifesto). 한 명제, 두 줄, 강조어 1~2개를 `--orange` 빨강 그림자 또는 `.scriptline` 손글씨 톤으로 강조.
 - 핵심 가치/과제 3개는 §4 (pillars). 가운데 열은 항상 `.alt` blue 배경 + cream 글자. 4열 이상이면 §6 dense list로 옮긴다.
 - 거대 임팩트 숫자 1개는 §5 (stat). num은 480px Pretendard 800 orange + 다층 빨강 그림자. 한 덱당 1~2장.
 - 8개 워크스트림 또는 체크리스트는 §6 (dense list). 2열 4행 = 8개. 더 많으면 글자만 줄이고 행을 늘린다.
-- 고객/내부자 인용은 §7 (quote). 오렌지 배경, 큰 따옴표 마크, 아바타 원형(blue + 6px blue 보더 + 빨강 그림자), 우하단 회전 스탬프.
+- 고객/내부자 인용은 §7 (quote). 사람의 말이므로 `~습니다`로 쓴다. 오렌지 배경, 큰 따옴표 마크, 아바타 원형(blue + 6px blue 보더 + 빨강 그림자), 우하단 회전 스탬프.
 - 로드맵 4단계는 §8 (timeline). 14px ink 트랙 + 4개 60px 원형 노드 (orange/blue 교차, 6px ink 보더 + 6px red 그림자). 하단 KPI 카드 3개.
 - 현재 vs 목표 비교는 §9 (compare). 항상 좌측 cream(현재) + 우측 blue(목표). 좌우 바꾸지 않는다.
 - 마무리는 §10 (close). 손글씨 한 줄 ("출시 전 의견") + 거대 질문/감사 + CTA 박스 + 이메일 + END 스탬프.
@@ -129,20 +129,20 @@
 - 본 템플릿의 디스플레이 헤드라인은 정치 포스터 슬로건처럼 작동한다. 짧은 단어 1~6개로 외친다. Pretendard 800의 굵기와 빨간 그림자가 메시지의 무게를 만든다.
 - 표지 title (`.s-cover .title`): 한국어 4~6자 또는 영문 8자 이내. 두 줄로 끊는다. 예: `분기` / `리뷰`, `BOLD` / `MOVES`.
 - manifesto h1 (`.s-manifesto h1`): 두 줄~세 줄 슬로건. 핵심 단어 1~2개를 `<span class="y">` (오렌지+빨강 그림자) 또는 `<span class="scriptline">` (Pretendard 600 손글씨 톤) 로 강조.
-  - 좋은 예: "요금제는 <span class='y'>3개</span>로, / 설정은 <span class='scriptline'>30분</span>으로. / 덜어내는 분기임."
+  - 좋은 예: "요금제는 <span class='y'>3개</span>로, / 설정은 <span class='scriptline'>30분</span>으로 / 줄이는 분기임."
   - 나쁜 예: "우리 팀은 효율성과 차별성을 동시에 추구하는 전략적 실행을 통해 시장에서 의미 있는 성과를 거두고 있음." (너무 길고 외칠 수 없다)
-- 콘텐츠 장 헤드라인 (`.hd-title`): 결론 한 문장이고 `~함` 또는 `~임`으로 끝난다. 한 줄. 예: "8개 워크스트림의 비용 산정과 담당자 배정을 완료함", "온보딩 개편 뒤 추천 의향이 45%에서 63%로 늘어남". 외치는 슬로건은 예외 장(표지, 핵심 아이디어, 마무리)에 둔다. 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 30자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
+- 콘텐츠 장 헤드라인 (`.hd-title`): 결론 한 문장이고 `~함` 또는 `~임`으로 끝난다. 한 줄. 예: "8개 워크스트림의 비용 산정과 담당자 배정을 완료함", "온보딩 개편 뒤 추천 의향이 45%에서 63%로 상승함". 외치는 슬로건은 예외 장(표지, 핵심 아이디어, 마무리)에 둔다. 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 30자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
 - 콘텐츠 장 서브타이틀 (`.hd-sub`): 명사형이다. 문장으로 쓰지 않고 `~함`, `~임`, `~다`로 끝내지 않는다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다. 좋은 예: "온보딩 직후 추천 의향 응답 비율(%, 내부 설문, 2026년 1분기)", "워크스트림 8개와 항목별 범위(상세 브리프와 팀 리드 명단은 부록)". 나쁜 예: "제품의 현재 모습과 이 계획이 연말까지 도달하는 지점을 나란히 둠"(문장). 숫자 설명 문장은 콘텐츠 영역(`.desc p`, 카드 본문, `.source`)으로 옮긴다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 `data-hd-nosub`를 단다.
-- pillars h3 (`.s-pillars .col h3`): 명사구 또는 동사 종결, 2줄. 예: "핵심 경로<br/>하나로.", "고객 10팀<br/>매주 인터뷰.".
+- pillars h3 (`.s-pillars .col h3`): 명사구, 2줄. 예: "핵심 경로<br/>단일화", "고객 10팀<br/>매주 인터뷰".
 - timeline h4 (`.s-timeline .node h4`): 명사구 1단어 또는 2단어. 예: "킥오프", "베타 오픈", "출시", "확장".
-- close h1 (`.s-close .center h1`): 핵심 질문 또는 단어 1개. 예: "질문?", "다음은?", "이제 시작.".
-- 그림자 강도: 표지 200pt 디스플레이는 `text-shadow: 10px 10px 0 var(--red), 20px 20px 0 var(--red-deep)`. 100pt 헤더는 `5px 5px 0 var(--red)`. 글자 크기에 맞춰 그림자 거리를 줄인다.
+- close h1 (`.s-close .center h1`): 핵심 질문 또는 단어 1개. 예: "접수", "승인 요청".
+- 그림자 강도: 표지 240px 디스플레이는 `text-shadow: 10px 10px 0 var(--red), 20px 20px 0 var(--red-deep)`. 100px 헤더는 `5px 5px 0 var(--red)`. 글자 크기에 맞춰 그림자 거리를 줄인다.
 
 ### 4.2 키커 / 메타 라벨
 
 - 라벨(Pretendard 600, tabular-nums)은 항상 letter-spacing 0.16em~0.22em + uppercase. 본문 흐름과 분리되어 메타 정보를 전달한다.
-- topbar 메타 (`.s-manifesto .topbar`): 좌측 키커("핵심 아이디어"), 우측 컨텍스트("한 문장"). 모두 24px Pretendard 600 uppercase. 쪽 번호는 넣지 않는다. 콘텐츠 장에는 topbar를 두지 않는다. 그 자리는 공통 헤더 블록이 맡는다.
-- kicker (`.s-manifesto .kicker`): "★ ★ ★&nbsp;&nbsp;이번 분기 원칙&nbsp;&nbsp;★ ★ ★" 같은 별표 띠. 본 템플릿의 캠페인 모티프.
+- topbar 메타 (`.s-manifesto .topbar`): 좌측 키커("핵심 아이디어"), 우측 컨텍스트("2026년 2분기"). 모두 24px Pretendard 600 uppercase. 쪽 번호는 넣지 않는다. 콘텐츠 장에는 topbar를 두지 않는다. 그 자리는 공통 헤더 블록이 맡는다.
+- kicker (`.s-manifesto .kicker`): "★ ★ ★&nbsp;&nbsp;2분기 추진 원칙&nbsp;&nbsp;★ ★ ★" 같은 별표 띠. 본 템플릿의 캠페인 모티프.
 - footline (`.s-cover .footline`): "팀 작성 · 2026년 5월" 좌측 정렬 도트(10px orange) 분리.
 - ribbon (`.s-stat .ribbon`): 60px 높이 orange 띠. "★ 집중 ★ 학습 ★ 출시" 반복.
 
@@ -169,13 +169,13 @@
 ### 4.6 표지 / 마무리
 
 - 표지 title: 두 줄 + 굵은 그림자. 첫 줄/두 번째 줄 모두 Pretendard 800 240px orange + 다층 빨강 그림자.
-- 표지 row2: `.for` (Pretendard 600 96px cream `rotate(-5deg)`) + `.sub` (Pretendard 800 72px cream uppercase). "2분기 / 단순화 성과" 패턴.
+- 표지 row2: `.for` (Pretendard 600 96px cream `rotate(-5deg)`) + `.sub` (Pretendard 800 72px cream uppercase). "2분기 / 단순화 과제" 패턴.
 - 표지 footline: 작성자 + 시점 두 항목. 도트 10px orange로 분리.
 - 표지 meta-top: 좌측 pill ("Q2 · 2026"), 그 옆 컨텍스트("전략 리뷰 · 내부 자료"). pill은 3px cream 보더 + 8px 20px 패딩 + border-radius 999px.
 - 마무리 closing: pre (Pretendard 600 96px orange `rotate(-3deg)`, 예 "출시 전 의견") + h1 (Pretendard 800 230~260px orange + 다층 그림자) + row (CTA 박스 + URL).
 - 마무리 CTA: orange 배경 + 6px cream 보더 + 10px 빨강 그림자, Pretendard 800 48px blue uppercase. URL은 Pretendard 800 46px cream uppercase.
 - 마무리 stamp: 200px 원형 cream + 6px orange 보더 + 8px 빨강 그림자 + `rotate(-9deg)`. 안에 "END" 한 단어.
-- "감사합니다"는 본 템플릿의 마무리 디자인에 잘 어울린다. 다만 close h1을 단순 "감사합니다"로만 두면 메시지가 약하다. "질문?", "이제 시작.", "다음은?" 같은 핵심 질문/명제로 대체하거나, "감사합니다"는 stamp/footline에 작게 두고 h1에는 핵심 메시지를 넣는다.
+- "감사합니다"는 본 템플릿의 마무리 디자인에 잘 어울린다. 다만 close h1을 단순 "감사합니다"로만 두면 메시지가 약하다. "접수", "승인 요청" 같은 요청 사항으로 대체하거나, "감사합니다"는 stamp/footline에 작게 두고 h1에는 핵심 메시지를 넣는다.
 
 ### 4.7 한국어 표기 원칙 (슬라이드 본문·답변 공통)
 
@@ -196,7 +196,7 @@
 - 주술 구조 정합. 주어와 술어가 의미상으로 맞물리게 쓴다. 한 문장 안에서 주어가 바뀌면 문장을 둘로 나눈다. 주어와 술어 사이가 너무 멀면 끊는다.
   - 무생물 주어가 영어식으로 동사를 직접 받는 구조 ("이 데이터는 ~를 보여준다")는 가능한 한 사람 또는 행위 주어로 다시 쓴다 ("이 데이터를 보면 ~다").
 - 간결한 명사구·동사구 선호. "~의 ~의 ~의" 3단 이상의 소유격 연결 금지. 형용사 4개 이상 누적 금지. 같은 의미를 두 번 쓰는 중복 표현(예: "기존의 종전 방식") 금지.
-- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
+- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 직접 인용, 사과, 감사와 끝인사는 예외로 높임말 `~습니다`를 쓴다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
 
 #### 4.7.1 반복 결함 차단 규칙
 
@@ -236,15 +236,15 @@ After (빅 스탯 레이아웃 슬라이드)
 ```html
 <section class="s-stat grain hd-slide" data-screen-label="05 Stat">
   <div class="hd">
-    <h2 class="hd-title" data-hd="title">온보딩 개편 뒤 추천 의향이 45%에서 63%로 늘어남</h2>
+    <h2 class="hd-title" data-hd="title">온보딩 개편 뒤 추천 의향이 45%에서 63%로 상승함</h2>
     <div class="hd-sub" data-hd="sub">온보딩 직후 추천 의향 응답 비율(%, 내부 설문, 2026년 1분기)</div>
   </div>
   <div class="hd-body" data-hd="body">
   <div class="stat">
     <div class="num">63<sup>%</sup></div>
     <div class="desc">
-      <h3>의 고객이 온보딩 직후<br/><span class="accent">추천 의향</span>을 밝혔음.</h3>
-      <p>3월 온보딩 개편 뒤 18%p 올랐음. 출시 이후 분기 상승폭으로는 가장 큼.</p>
+      <h3>온보딩 직후 고객이<br/><span class="accent">추천 의향</span>을 밝힘.</h3>
+      <p>3월 온보딩 개편 뒤 18%p 상승함. 제품 출시 이후 분기 상승폭 중 가장 큼.</p>
       <div class="source">출처 · 내부 온보딩 설문, 2026년 1분기</div>
     </div>
   </div>
@@ -432,28 +432,29 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
 ### 10.3 데코레이션 매핑
 
+- 글자 크기: HTML은 1920px 폭이므로 1px은 0.5pt다. 헤드라인 38pt, 서브타이틀 15pt, 본문 12~15pt, 라벨 12pt, 출처 7pt로 옮긴다. 이 절의 pt 값은 환산을 마친 값이다.
 - 다층 빨강 그림자: PPTX의 `text_shadow`로 표현. 단일 그림자 (`shadow.distance = Pt(6)`, `shadow.color = RGB(232, 58, 42)`, `shadow.angle = 45`)로 단순화. 다층은 PPTX에서 깔끔하게 안 되므로 1단으로 통일.
-- 6px 액자 보더: 표지/마무리 슬라이드 위에 inset 사각형 도형(line color cream, line width 4.5pt, fill 없음). slide background 위에 박는다.
-- 60px 마퀴 띠 (`.s-stat .ribbon`): stat 슬라이드 하단에 가로 사각형 (height Inches(0.42), fill orange, top border 4.5pt ink). 안에 `★ 집중 ★ 학습 ★ 출시` 텍스트 박스 가로 정렬.
-- KPI 박스: 5pt ink 보더 + 5px 빨강 offset 그림자 (`shadow.distance = Pt(4)`, `shadow.color = RGB(232,58,42)`).
-- 회전된 stamp: 200×200pt 원형 도형 cream fill + 6pt orange 보더 + 빨강 그림자 + `rotation = -9`. 안에 "END" 한 단어.
+- 6px 액자 보더: 표지/마무리 슬라이드 위에 inset 사각형 도형(line color cream, line width 3pt, fill 없음). slide background 위에 박는다.
+- 60px 마퀴 띠 (`.s-stat .ribbon`): stat 슬라이드 하단에 가로 사각형 (높이 30pt, fill orange, top border 3pt ink). 안에 `★ 집중 ★ 학습 ★ 출시` 텍스트 박스 가로 정렬.
+- KPI 박스: 2.5pt ink 보더 + 빨강 offset 그림자 (`shadow.distance = Pt(2.5)`, `shadow.color = RGB(232,58,42)`).
+- 회전된 stamp: 100×100pt 원형 도형 cream fill + 3pt orange 보더 + 빨강 그림자 + `rotation = -9`. 안에 "END" 한 단어.
 - 쪽 번호: 슬라이드 안에 두지 않는다. 쪽수는 조작 바에만 보이고, PPTX에서는 PowerPoint 자체의 쪽 표시에 맡긴다.
-- 출처: 좌하단 텍스트 박스, 9pt Pretendard 400(12px 상당), cream 또는 ink 보조 톤.
+- 출처: 좌하단 텍스트 박스, 7.2pt Pretendard 400, cream 또는 ink 보조 톤.
 
 ### 10.4 레이아웃 매핑 (10개)
 
 | HTML 레이아웃 | PPTX 구현 |
 |---|---|
-| 표지 (s-cover) | 배경 fill blue, 6pt cream inset 보더 사각형. 좌상단 pill (3pt cream 보더 + uppercase Pretendard 600) + 컨텍스트. 중앙 거대 타이틀 (Pretendard 800 200pt orange + 빨강 그림자), 그 아래 row2 (Pretendard 600 96pt cream rotate(-5) + Pretendard 800 72pt cream uppercase). 하단 footline(작성자, 시점) 도트 분리 |
-| 아젠다 (s-toc) | 배경 paper. 공통 헤더 블록(헤드라인 "아젠다" 76pt blue + 빨강 그림자, 명사형 서브타이틀, 6pt ink 하단 보더, 높이 고정). 본문 2열 4행 박스, 박스마다 cream 면 + 4pt ink 테두리 + ink 오프셋 그림자, 안에 90pt 번호(orange) + 1fr 제목(blue uppercase). 쪽 번호 없음 |
-| manifesto (s-manifesto) | 배경 cream. 상단 90pt 가로 띠 fill blue (Pretendard 600 메타, 쪽 번호 없음). 본문 좌측 키커(orange uppercase) + h1 슬로건 (Pretendard 800 108pt blue, 강조어 `.y` orange + 빨강 그림자 또는 `.scriptline` Pretendard 600 red rotate(-2)). 마무리 14pt ink 가로 막대 |
-| 3대 중점 과제 (s-pillars) | 배경 paper. 공통 헤더 블록 + 6pt ink 하단 보더. 본문 3열 그리드 (가운데 fill blue 글자 cream). 각 열: 큰 번호(180pt orange + 빨강 그림자), 태그(Pretendard 600 uppercase + 3pt ink 상단 보더), h3(54pt Pretendard 800 uppercase blue 또는 orange), 본문(26pt Pretendard 500) |
-| 빅 스탯 (s-stat) | 배경 fill blue + 공통 헤더 블록 (orange 헤드라인, cream 서브타이틀, 6pt cream 하단 보더). 본문 좌측 거대 num(Pretendard 800 480pt orange + 다층 빨강 그림자), 우측 desc h3(64pt cream uppercase) + p + source. 하단 60pt 마퀴 띠 fill orange |
-| 전체 계획 (s-platform) | 배경 paper. 공통 헤더 블록 (결론 헤드라인 + 명사형 서브타이틀). 본문 2열 8행 그리드, 각 항목 90pt 번호(60pt orange + 빨강 그림자) + 1fr 본문 (h4 30pt blue uppercase + p 24pt Pretendard) |
-| 인용 (s-quote) | 배경 fill orange. 좌상단 거대 따옴표 (Pretendard 800 300pt blue + 빨강 그림자). 본문 인용 (Pretendard 800 78pt blue uppercase, 강조어 `.em` cream + 빨강 그림자). 하단 좌측 아바타(120pt 원형 blue + 6pt blue 보더 + 빨강 그림자) + who/role, 우하단 stamp (rotate(-3) blue fill + cream 보더 + 빨강 그림자) |
-| 로드맵 (s-timeline) | 배경 cream. 공통 헤더 블록 (결론 헤드라인 + 명사형 서브타이틀). 본문 14pt ink 가로 트랙 + 4개 60pt 원형 노드 (orange/blue 교차 + 6pt ink 보더 + 빨강 그림자) + 본문 카드. 하단 KPI 카드 3개 (5pt ink 보더, 가운데 fill blue) |
-| 비교 (s-compare) | 배경 paper. 공통 헤더 블록 + 6pt ink 하단 보더. 본문 2열 (좌측 fill cream + 6pt ink 우측 보더, 우측 fill blue cream 글자). 각 측 라벨(Pretendard 600 uppercase) + h3(78pt Pretendard 800 uppercase, 우측 orange + 빨강 그림자) + 불릿 (28pt + 다이아몬드 마커) |
-| 마무리 (s-close) | 배경 fill blue + 6pt cream inset 보더 사각형. pre (Pretendard 600 96pt orange rotate(-3)), h1 (Pretendard 800 230pt orange + 다층 빨강 그림자), row (CTA 박스 fill orange + 6pt cream 보더 + 빨강 그림자, 24pt 44pt 패딩, Pretendard 800 48pt blue / URL Pretendard 800 46pt cream). 우하단 stamp (rotate(-9) cream fill + 6pt orange 보더 + 8pt 빨강 그림자) |
+| 표지 (s-cover) | 배경 fill blue, 3pt cream inset 보더 사각형. 좌상단 pill (1.5pt cream 보더 + uppercase Pretendard 600) + 컨텍스트. 중앙 거대 타이틀 (Pretendard 800 120pt orange + 빨강 그림자), 그 아래 row2 (Pretendard 600 48pt cream rotate(-5) + Pretendard 800 36pt cream uppercase). 하단 footline(작성자, 시점) 도트 분리 |
+| 아젠다 (s-toc) | 배경 paper. 공통 헤더 블록(헤드라인 "아젠다" 38pt blue + 빨강 그림자, 명사형 서브타이틀, 3pt ink 하단 보더, 높이 고정). 본문 2열 4행 박스, 박스마다 cream 면 + 2pt ink 테두리 + ink 오프셋 그림자, 안에 45pt 번호(orange) + 1fr 제목(blue uppercase). 쪽 번호 없음 |
+| manifesto (s-manifesto) | 배경 cream. 상단 45pt 가로 띠 fill blue (Pretendard 600 메타, 쪽 번호 없음). 본문 좌측 키커(orange uppercase) + h1 슬로건 (Pretendard 800 54pt blue, 강조어 `.y` orange + 빨강 그림자 또는 `.scriptline` Pretendard 600 red rotate(-2)). 마무리 7pt ink 가로 막대 |
+| 3대 중점 과제 (s-pillars) | 배경 paper. 공통 헤더 블록 + 3pt ink 하단 보더. 본문 3열 그리드 (가운데 fill blue 글자 cream). 각 열: 큰 번호(90pt orange + 빨강 그림자), 태그(Pretendard 600 uppercase + 1.5pt ink 상단 보더), h3(27pt Pretendard 800 uppercase blue 또는 orange), 본문(13pt Pretendard 500) |
+| 빅 스탯 (s-stat) | 배경 fill blue + 공통 헤더 블록 (orange 헤드라인, cream 서브타이틀, 3pt cream 하단 보더). 본문 좌측 거대 num(Pretendard 800 240pt orange + 다층 빨강 그림자), 우측 desc h3(32pt cream uppercase) + p + source. 하단 30pt 마퀴 띠 fill orange |
+| 전체 계획 (s-platform) | 배경 paper. 공통 헤더 블록 (결론 헤드라인 + 명사형 서브타이틀). 본문 2열 8행 그리드, 각 항목 45pt 번호(30pt orange + 빨강 그림자) + 1fr 본문 (h4 15pt blue uppercase + p 12pt Pretendard) |
+| 인용 (s-quote) | 배경 fill orange. 좌상단 거대 따옴표 (Pretendard 800 150pt blue + 빨강 그림자). 본문 인용 (Pretendard 800 39pt blue uppercase, 강조어 `.em` cream + 빨강 그림자). 하단 좌측 아바타(60pt 원형 blue + 3pt blue 보더 + 빨강 그림자) + who/role, 우하단 stamp (rotate(-3) blue fill + cream 보더 + 빨강 그림자) |
+| 로드맵 (s-timeline) | 배경 cream. 공통 헤더 블록 (결론 헤드라인 + 명사형 서브타이틀). 본문 7pt ink 가로 트랙 + 4개 30pt 원형 노드 (orange/blue 교차 + 3pt ink 보더 + 빨강 그림자) + 본문 카드. 하단 KPI 카드 3개 (2.5pt ink 보더, 가운데 fill blue) |
+| 비교 (s-compare) | 배경 paper. 공통 헤더 블록 + 3pt ink 하단 보더. 본문 2열 (좌측 fill cream + 3pt ink 우측 보더, 우측 fill blue cream 글자). 각 측 라벨(Pretendard 600 uppercase) + h3(39pt Pretendard 800 uppercase, 우측 orange + 빨강 그림자) + 불릿 (14pt + 다이아몬드 마커) |
+| 마무리 (s-close) | 배경 fill blue + 3pt cream inset 보더 사각형. pre (Pretendard 600 48pt orange rotate(-3)), h1 (Pretendard 800 115pt orange + 다층 빨강 그림자), row (CTA 박스 fill orange + 3pt cream 보더 + 빨강 그림자, 12pt 22pt 패딩, Pretendard 800 24pt blue / URL Pretendard 800 23pt cream). 우하단 stamp (rotate(-9) cream fill + 3pt orange 보더 + 4pt 빨강 그림자) |
 
 ### 10.5 콘텐츠 규칙 재적용
 

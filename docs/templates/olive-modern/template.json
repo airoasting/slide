@@ -3,24 +3,20 @@
   "name": "제품 출시 리뷰",
   "tagline": "올리브 녹색 바탕에 크림 밝은 장과 주황 강조를 쓴 제품 리뷰 디자인입니다. 재단 매트 격자와 자 눈금 머리가 특징이며, 제품 출시 점검, 공방과 디자인 브랜드 보고에 적합합니다.",
   "mood": [
-    "warm-modern",
-    "considered",
-    "tactile",
-    "mid-century"
+    "따뜻한",
+    "정돈된",
+    "공예적인"
   ],
   "occasion": [
-    "design studio credentials",
-    "architecture / interior brand",
-    "ceramics or craft brand",
-    "furniture pitch",
-    "advisory deliverable",
-    "bilingual EN/CN deck"
+    "디자인 스튜디오 소개서",
+    "건축·인테리어 브랜드 제안",
+    "공예·가구 브랜드 보고",
+    "자문 보고서"
   ],
   "tone": [
-    "warm",
-    "design-led",
-    "intentional",
-    "considered"
+    "따뜻한",
+    "신중한",
+    "디자인 중심의"
   ],
   "formality": "medium",
   "density": "high",
@@ -38,8 +34,8 @@
     "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "mixed",
-  "best_for": "Anything that should feel mid-century, tactile, and intentional: design studio credentials, architecture / interior brands, ceramics / craft / furniture, advisory decks. Also a warm, distinctive choice for tech, research, or business decks that want a considered analog feel instead of digital-cool.",
-  "avoid_for": "Contexts that need fast tech energy or institutional restraint, the muted sage and burnt-orange palette is intentionally warm and slow.",
+  "best_for": "디자인 스튜디오, 건축·인테리어, 공예·가구 브랜드의 제안과 성과 보고에 적합함.",
+  "avoid_for": "빠른 기술 이미지나 엄격한 기관 격식이 필요한 자료에는 맞지 않음.",
   "slide_count": 17,
   "navigation": "inline keyboard handler",
   "aliases": [

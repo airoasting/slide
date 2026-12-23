@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -160,10 +160,10 @@
 | 7 | 월별 사건 축 | `.slide--timeline` | 남색 | 12개월 축 `.tl2-axis`의 번호 표지 + 사건 카드 5개 `.tl2-cards`(효과 줄 `.eff`, 카드 아래 큰 금액 `.amt`, 금액은 모두 이익 영향으로 통일하고 금액 아래 라벨의 기간 `2027년`, `첫 분기`, `올해`, `연간`, `2029년`을 굵게 써서 서로 다른 기간임을 드러냄). KPI 띠를 두지 않고 카드가 영역 아래까지 찬다. 결과 집계는 사건이 아니므로 카드로 넣지 않는다 |
 | 8 | 인용 | `.slide--quote` | 남색 | 금색 왼쪽 괘선의 진단 결론 문장 + 근거 수치 4개 `.evid` + 꼬리말 `.chap-foot`(근거 수치의 출처, 문서 번호). 인용 출처는 문서명으로 적고 발표 부서 자기 인용은 피한다 |
 | 9 | 장 구분 | `.slide--chapter` | 남색 | 3번과 같음. 목차의 `.on`만 옮긴다 |
-| 10 | 세로 막대와 목표 구성 | `.slide--chart` | 남색 | 실적 막대 + 전망 막대 + 목표 누적 막대(기존 품목, 금색 CW-305, 점선 제형 추가 3건), 막대 사이 전년 대비 성장률, 곁 패널(필요 성장률, 신규 몫, 신제품 검증) |
+| 10 | 세로 막대와 목표 구성 | `.slide--chart` | 남색 | 실적 막대 + 전망 막대 + 목표 누적 막대(기존 품목, 금색 CW-305, 점선 제형 추가 3건), 막대 사이 전년 대비 성장률, 곁 패널(필요 성장률, 신규 품목 필요 매출, 신제품 검증) |
 | 11 | 버블 매트릭스 | `.slide--matrix` | 밝음 | 성장률과 이익률 두 축, 원 크기는 매출, 기준선 2개와 제네릭 정리 기준선, 오른쪽 방향별 설명(예외는 각주) |
 | 12 | 덤벨 비교 | `.slide--compare` `.db` | 남색 | 비중 지표 5개의 현재와 목표를 공통 눈금(0~80%, 눈금 `.db-axis` `.db-tick`) 위 점 두 개와 선으로 잇고 변화폭을 적음. 품목 수 행 `.db-row.cnt`는 점선 아래 별도 눈금 |
-| 13 | 관문 도식 | `.slide--diagram` `.gates` | 밝음 | 갈매기 모양 관문 4개(기준, 결정, 기간, 현재 품목, 탈락 시, 칸 높이를 관문끼리 맞춤) + 예산 집행 막대 `.budget`. 헤드라인은 관문마다 나눠 집행하는 구조를 말하고 강조 `<em>`은 `관문`에 둔다 |
+| 13 | 관문 도식 | `.slide--diagram` `.gates` | 밝음 | 갈매기 모양 관문 4개(기준, 결정, 기간, 현재 품목, 탈락 시, 칸 높이를 관문끼리 맞춤) + 예산 집행 막대 `.budget`. 헤드라인은 관문 통과 결과에 따라 분할 집행하는 구조를 말하고 강조 `<em>`은 `관문`에 둔다 |
 | 14 | 장 구분 | `.slide--chapter` | 남색 | 3번과 같음 |
 | 15 | 도넛과 표 | `.slide--pie` `.tbl-sm` `.effs` | 남색 | 도넛(가운데 합계) + 항목 표(하위 행과 조건부 집행 표시, 합계) + 범주 비중 한 줄 + 효과 수치 2칸 `.effs`(캡션은 짧은 이유, 산식은 각주) |
 | 16 | 선 차트와 계산 근거 | `.slide--chart` `.tbl-xs` | 밝음 | 시나리오 3개의 선(제안안 금색, 비교안 남색, 위험 동시 발생 하방 점선), 내부 한도 가로선과 초과 음영 + 오른쪽 계산표(연도별 투자 집행, 시나리오별 EBITDA와 순차입금, 일시 집행안의 집행액과 순차입금 행). 선 라벨은 페이퍼 색 테두리(`paint-order="stroke"`)로 선 위에서도 읽히게 하고, 일시 집행 점이 제안안과 겹치는 해에는 작은 회색 점을 따로 찍는다. 같은 해에 라벨이 몰리면 선 위아래로 엇갈려 놓고, 표로 읽을 수 있는 덜 중요한 라벨은 뺀다. 본문에는 배율이 2.5배에 닿을 때 미룰 집행(그 해에 실제로 나가는 항목)을 짧게 적고, 각주 ①에 30%의 구성(세금, 배당, 유지 투자, 이자 뒤 상환 여력), 각주 ②에 민감도(상환 여력 25%면 하방 최고 2.5배, 당뇨 3제 180억 원을 미루면 2.4배)를 적는다. 15번 큰 수치 띠와 겹치지 않게 KPI 띠를 쓰지 않는다 |
@@ -231,7 +231,8 @@ d = "M242.79 40.02 A200 200 0 0 1 403.43 355.29 L344.59 313.78 A128 128 0 0 0 24
 ### 4.1 헤드라인
 
 - 콘텐츠 장 헤드라인은 결론 한 문장이다. "수익성 현황" 같은 명사구는 쓰지 않는다.
-- 종결은 `~함` 또는 `~임` 둘뿐이다. `~됨`, `~늘어남`, `~내려감`, `~였음`으로 끝내지 않는다. 문장 끝을 "~함" 동사(배정함, 회복함, 관리함, 성장함)나 "~임" 서술(8.4%임, 1.9배임, 첫 이정표임)로 고친다.
+- 종결은 `~함` 또는 `~임` 둘뿐이다. `~됨`, `~늘어남`, `~내려감`, `~였음`으로 끝내지 않는다. 문장 끝을 "~함" 동사(배정함, 회복함, 관리함, 성장함)나 "~임" 서술(8.4%임, 1.9배임, 2028년 2분기임)로 고친다.
+- 예외는 사람의 말이다. 편지 본문, 직접 인용, 사과, 감사와 끝인사는 `~습니다`로 쓴다.
 - 좋은 예: "영업이익률이 3년간 2.8%p 하락해 8.4%임", "투자 1,800억 원 중 65%를 R&D에 배정함", "개량신약 이익률은 제네릭의 1.9배임".
 - 나쁜 예: "수익성 현황"(명사구), "이익률이 8.4%로 내려감"(종결 위반), "세 지표를 보여 주는 장임"(자기 설명).
 - 강조는 `<em>` 하나다. 결론의 핵심 숫자나 단어를 감싼다.
@@ -344,9 +345,9 @@ d = "M242.79 40.02 A200 200 0 0 1 403.43 355.29 L344.59 313.78 A128 128 0 0 0 24
               <svg viewBox="0 0 880 470" style="width: 55cqw; height: 29.375cqw" role="img" aria-label="개량신약 매출 추이와 2029년 목표 구성"><line x1="70" x2="870" y1="420" y2="420" stroke="#9aa5b8" stroke-width="1"/><text x="58" y="425" text-anchor="end" font-size="15" fill="#9aa5b8">0</text><line x1="70" x2="870" y1="330" y2="330" stroke="#34446a" stroke-width="1"/><text x="58" y="335" text-anchor="end" font-size="15" fill="#9aa5b8">1,000</text><line x1="70" x2="870" y1="240" y2="240" stroke="#34446a" stroke-width="1"/><text x="58" y="245" text-anchor="end" font-size="15" fill="#9aa5b8">2,000</text><line x1="70" x2="870" y1="150" y2="150" stroke="#34446a" stroke-width="1"/><text x="58" y="155" text-anchor="end" font-size="15" fill="#9aa5b8">3,000</text><line x1="70" x2="870" y1="60" y2="60" stroke="#34446a" stroke-width="1"/><text x="58" y="65" text-anchor="end" font-size="15" fill="#9aa5b8">4,000</text><rect x="80" y="379.5" width="80" height="40.5" fill="#6577a0"/><text x="120" y="369.5" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">450</text><text x="120" y="448" text-anchor="middle" font-size="16" font-weight="600" fill="#e2dcd0">2022</text><rect x="198" y="358.8" width="80" height="61.2" fill="#6577a0"/><text x="238" y="348.8" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">680</text><text x="238" y="448" text-anchor="middle" font-size="16" font-weight="600" fill="#e2dcd0">2023</text><text x="179" y="315" text-anchor="middle" font-size="15" font-weight="700" fill="#9aa5b8">+51%</text><rect x="316" y="330.0" width="80" height="90.0" fill="#6577a0"/><text x="356" y="320.0" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">1,000</text><text x="356" y="448" text-anchor="middle" font-size="16" font-weight="600" fill="#e2dcd0">2024</text><text x="297" y="286" text-anchor="middle" font-size="15" font-weight="700" fill="#9aa5b8">+47%</text><rect x="434" y="303.9" width="80" height="116.1" fill="#6577a0"/><text x="474" y="293.9" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">1,290</text><text x="474" y="448" text-anchor="middle" font-size="16" font-weight="600" fill="#e2dcd0">2025</text><text x="415" y="260" text-anchor="middle" font-size="15" font-weight="700" fill="#9aa5b8">+29%</text><rect x="552" y="285.9" width="80" height="134.1" fill="#9aa5b8"/><text x="592" y="275.9" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">1,490</text><text x="592" y="448" text-anchor="middle" font-size="16" font-weight="600" fill="#e2dcd0">2026E</text><text x="533" y="242" text-anchor="middle" font-size="15" font-weight="700" fill="#9aa5b8">+16%</text><line x1="676" x2="676" y1="60" y2="420" stroke="#9aa5b8" stroke-width="1" stroke-dasharray="4 4"/><rect x="726" y="213" width="80" height="207" fill="#6577a0"/><rect x="726" y="141" width="80" height="72" fill="#c8a870"/><rect x="727" y="97" width="78" height="44" fill="none" stroke="#e2dcd0" stroke-width="2" stroke-dasharray="6 4"/><text x="766" y="322" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">2,300</text><text x="766" y="183" text-anchor="middle" font-size="17" font-weight="800" fill="#1a2030">800</text><text x="766" y="125" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">500</text><text x="766" y="84" text-anchor="middle" font-size="17" font-weight="800" fill="#c8a870">3,600</text><text x="766" y="448" text-anchor="middle" font-size="16" font-weight="800" fill="#c8a870">2029 목표</text></svg>
             </div>
             <div class="side">
-              <div class="side-item"><span class="kicker">2026~2029 연평균 필요 성장률</span><div class="side-val"><em>+34%</em></div><p class="side-txt">성장률은 연 51%에서 16%로 둔화함. 기존 품목이 연 16%를 이어 가도 2,300억&nbsp;원에 그침</p></div>
-              <div class="side-item"><span class="kicker">신규 품목이 채울 몫</span><div class="side-val">1,300<small>억&nbsp;원</small></div><p class="side-txt">CW-305 800억&nbsp;원(2028년 2분기 출시, 기존 품목과 성분 안 겹침)<span class="fr">①</span>과 기존 개량신약의 제형 추가와 적응증 확대 3건 500억&nbsp;원(2027~2028년 출시)<span class="fr">②</span></p></div>
-              <div class="side-item"><span class="kicker">신제품 검증</span><div class="side-val">62<small>억&nbsp;원</small></div><p class="side-txt">CW-201 출시 첫 분기 매출. 사업계획 45억&nbsp;원을 38% 넘음</p></div>
+              <div class="side-item"><span class="kicker">2026~2029 연평균 필요 성장률</span><div class="side-val"><em>+34%</em></div><p class="side-txt">성장률은 연 51%에서 16%로 둔화함. 기존 품목이 연 16% 성장을 유지해도 2,300억&nbsp;원에 그침</p></div>
+              <div class="side-item"><span class="kicker">신규 품목 필요 매출</span><div class="side-val">1,300<small>억&nbsp;원</small></div><p class="side-txt">CW-305 800억&nbsp;원(2028년 2분기 출시, 기존 품목과 성분 중복 없음)<span class="fr">①</span>과 기존 개량신약의 제형 추가와 적응증 확대 3건 500억&nbsp;원(2027~2028년 출시)<span class="fr">②</span></p></div>
+              <div class="side-item"><span class="kicker">신제품 검증</span><div class="side-val">62<small>억&nbsp;원</small></div><p class="side-txt">CW-201 출시 첫 분기 매출. 사업계획 45억&nbsp;원을 38% 초과함</p></div>
             </div>
           </div>
         </div>
@@ -367,7 +368,7 @@ d = "M242.79 40.02 A200 200 0 0 1 403.43 355.29 L344.59 313.78 A128 128 0 0 0 24
 - 2026년 전망 막대는 `--c-n4`로 실적보다 한 단계 밝게 칠해 금색과 겹치지 않게 한다.
 - 2029년 막대는 누적 막대다. 기존 품목 2,300(`--c-n3`), CW-305 800(금색), 제형 추가 3건 500(크림 점선 테두리)을 쌓아 3,600을 만든다. 금색 계열은 CW-305 하나다.
 - 범례 견본 네 개가 차트의 실제 막대와 하나씩 짝을 이룬다. 차트에 없는 선이나 추세를 범례에 넣지 않는다.
-- 곁 패널 세 항목이 차트에 없는 근거(필요 성장률과 둔화, 신규 품목이 채울 몫, 신제품 검증)를 더한다. 큰 수치는 `+34%`처럼 숫자와 단위를 함께 키우고, 뜻은 kicker에 작게 적는다.
+- 곁 패널 세 항목이 차트에 없는 근거(필요 성장률과 둔화, 신규 품목 필요 매출, 신제품 검증)를 더한다. 큰 수치는 `+34%`처럼 숫자와 단위를 함께 키우고, 뜻은 kicker에 작게 적는다.
 - 목표를 채울 품목은 이름과 출시 시점을 적는다. 시장 규모와 점유율 가정(①), 집행 방식(②)은 각주로 보내고, 본문과 꼬리말의 번호가 짝을 이룬다. 출처와 문서 번호가 꼬리말에 있다.
 - "억 원"은 생성 단계에서 nbsp로 묶여 숫자와 갈라지지 않는다.
 
@@ -1099,7 +1100,7 @@ PPTX 모드에서는 다음을 더 본다.
           <div class="cover-title">
             <span class="kicker" data-anim="fade-in" data-delay="2">2027~2029 중기 전략 · 투자 승인 요청</span>
             <h1 class="display" data-anim="fade-up" data-delay="2">만성질환 중심<br /><em>포트폴리오 전환</em></h1>
-            <p class="lead" data-anim="fade-up" data-delay="3">제네릭 약가 인하로 3년째 떨어진 이익률을 개량신약 투자로 되돌림. 1,800억&nbsp;원을 3년에 나눠 집행하는 안의 승인을 요청함.</p>
+            <p class="lead" data-anim="fade-up" data-delay="3">제네릭 약가 인하로 3년 연속 하락한 영업이익률을 개량신약 투자로 회복함. 1,800억&nbsp;원을 3년간 분할 집행하는 안의 승인을 요청함.</p>
           </div>
           <div class="ask" data-anim="fade-up" data-delay="4">
             <span class="kicker">결정 요청 요지</span>
@@ -1125,14 +1126,14 @@ PPTX 모드에서는 다음을 더 본다.
         </div>
         <header class="hd">
           <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">3년 분할 투자로 2029년 이익률 <em>12%</em>를 회복함</h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">영업이익률 8.4%에서 12%로 가는 경로와 근거, 요청(2023~2029년)</p>
+          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">연도별 영업이익률 경로와 근거, 요청 사항(%, 2023~2029년)</p>
         </header>
         <div class="slide-body" data-hd="body">
           <div class="two sum" data-anim="fade-up" data-delay="2">
             <div class="panel-deep sum-concl">
               <div>
                 <span class="kicker">결론</span>
-                <p class="h3">만성질환 <em>개량신약</em>에 1,800억&nbsp;원을 3년에 나눠 투자하고, 저마진 제네릭 42개 품목을 2028년까지 정리함.</p>
+                <p class="h3">만성질환 <em>개량신약</em>에 1,800억&nbsp;원을 3년간 분할 투자하고, 저마진 제네릭 42개 품목을 2028년까지 정리함.</p>
               </div>
               <!-- 이익률 경로 막대. 폭(cqw) = 이익률(%) × 1.3. 2027, 2028년 계획값은 18장 손익 계획(영업이익 265억 원 ÷ 매출 6,330억 원 = 4.2%, 505억 원 ÷ 6,880억 원 = 7.3%). 무대응 2029년 403억 원 ÷ 6,244억 원 = 6.5% -->
               <div class="mpath">
@@ -1141,7 +1142,7 @@ PPTX 모드에서는 다음을 더 본다.
                 <div><span>2027 계획<span class="fr">②</span></span><i style="width: 5.46cqw"></i><b>4.2%</b></div>
                 <div><span>2028 계획</span><i style="width: 9.49cqw"></i><b>7.3%</b></div>
                 <div class="hi"><span>2029 목표</span><i style="width: 15.6cqw"></i><b>12.0%</b></div>
-                <p style="font-size: var(--sz-small); color: var(--c-fg-2); line-height: 1.5">2027년 하락은 R&amp;D 비용 180억&nbsp;원 때문이며 2028년부터 무대응 경로를 앞섬. 전환 계획을 하지 않으면 2029년 6.5%에 머묾.</p>
+                <p style="font-size: var(--sz-small); color: var(--c-fg-2); line-height: 1.5">2027년 하락은 R&amp;D 비용 180억&nbsp;원과 약가 인하 144억&nbsp;원의 영향임. 2028년부터 무대응 경로를 상회함. 무대응 시 2029년 6.5%임.</p>
               </div>
               <div class="sum-kpi">
                 <div><b>1,800<em>억</em></b><span>투자 총액</span></div>
@@ -1150,9 +1151,9 @@ PPTX 모드에서는 다음을 더 본다.
               </div>
             </div>
             <div class="scqa">
-              <div class="scqa-row"><b>I 현황 진단</b><div><h4>매출의 58%가 약가 인하 대상인 제네릭임</h4><p>영업이익률은 2023년 11.2%에서 2026년 8.4%로 하락함<span class="fr">①</span>. 2027년 약가 재평가로 이익 144억&nbsp;원이 더 줄어 대응이 없으면 2027년 6.2%가 됨.</p></div></div>
-              <div class="scqa-row"><b>II 전환 방안</b><div><h4>개량신약 이익률은 제네릭의 1.9배임</h4><p>개량신약 매출을 2029년 3,600억&nbsp;원(비중 45%)으로 키움. 신규 품목 예산은 관문을 하나 통과할 때마다 나눠 집행함.</p></div></div>
-              <div class="scqa-row"><b>III 투자와 재무</b><div><h4>3년 분할 집행으로 내부 차입 기준 안에 머묾</h4><p>투자의 65%는 R&amp;D에 배정함. 투자 첫해 이익률은 4.2%로 낮아지나 차입 배율은 최고 2.2배로 내부 기준 2.5배 아래임.</p></div></div>
+              <div class="scqa-row"><b>I 현황 진단</b><div><h4>매출의 58%가 약가 인하 대상인 제네릭임</h4><p>영업이익률은 2023년 11.2%에서 2026년 8.4%로 하락함<span class="fr">①</span>. 2027년 약가 재평가로 이익 144억&nbsp;원이 추가 감소해 무대응 시 이익률은 6.2%임.</p></div></div>
+              <div class="scqa-row"><b>II 전환 방안</b><div><h4>개량신약 이익률은 제네릭의 1.9배임</h4><p>개량신약 매출을 2029년 3,600억&nbsp;원(비중 45%)으로 확대함. 신규 품목 예산은 관문 통과 결과에 따라 분할 집행함.</p></div></div>
+              <div class="scqa-row"><b>III 투자와 재무</b><div><h4>3년 분할 집행 시 차입 배율은 내부 기준 이내임</h4><p>투자의 65%는 R&amp;D에 배정함. 투자 첫해 이익률은 4.2%로 하락하나 차입 배율은 최고 2.2배로 내부 기준 2.5배 아래임.</p></div></div>
               <div class="scqa-row req"><b>요청 사항</b><div><h4>투자 총액 1,800억&nbsp;원과 2027년 1차 집행 700억&nbsp;원 승인</h4><p>품목 손익의 분기별 이사회 보고 체계를 함께 승인 요청함.</p></div></div>
             </div>
           </div>
@@ -1173,7 +1174,7 @@ PPTX 모드에서는 다음을 더 본다.
           <div class="chap-no num" data-anim="fade-in" data-delay="1">01</div>
           <div class="dbl" style="width: 12cqw; margin-bottom: 3cqh" data-anim="reveal-right" data-delay="2"></div>
           <h1 class="h1" data-anim="fade-up" data-delay="2">제네릭 <em>약가 인하</em>로<br />이익률이 3년째 하락함</h1>
-          <p class="lead" data-anim="fade-up" data-delay="3">2023년 11.2%였던 영업이익률이 2026년 8.4%로 낮아진 원인을 매출 구성과 제품군 손익으로 짚음.</p>
+          <p class="lead" data-anim="fade-up" data-delay="3">2023년 11.2%였던 영업이익률이 2026년 8.4%로 하락한 원인을 매출 구성과 제품군 손익으로 분석함.</p>
         </div>
         <div class="toc" data-anim="fade-up" data-delay="3">
             <div class="toc-item on"><div class="toc-h"><b>I</b>현황 진단</div><p>매출 구성, 이익률 변동 요인, 제품군 수익성, 2026년 경과</p></div>
@@ -1206,7 +1207,7 @@ PPTX 모드에서는 다음을 더 본다.
             <div class="side">
               <div class="side-item"><span class="kicker">제네릭 매출 · 2026E</span><div class="side-val">3,600<small>억&nbsp;원</small></div><p class="side-txt">전액이 2027년 상반기 약가 재평가 대상임<span class="fr">①</span></p></div>
               <div class="side-item"><span class="kicker">재평가 영향 · 2027</span><div class="side-val"><em>-144</em><small>억&nbsp;원</small></div><p class="side-txt">3,600억&nbsp;원 × 평균 인하율 4%. 2026년 영업이익 520억&nbsp;원의 28%임</p></div>
-              <div class="side-item"><span class="kicker">개량신약 비중</span><div class="side-val">8%에서 <em>24%</em></div><p class="side-txt">4년간 16%p 늘었으나 제네릭 의존을 덜기에는 아직 작음</p></div>
+              <div class="side-item"><span class="kicker">개량신약 비중</span><div class="side-val">8%에서 <em>24%</em></div><p class="side-txt">4년간 16%p 증가했으나 제네릭 비중 58%의 절반에 못 미침</p></div>
             </div>
           </div>
         </div>
@@ -1248,7 +1249,7 @@ PPTX 모드에서는 다음을 더 본다.
                   <tr class="tot"><td>합계</td><td></td><td class="r">-2.8</td></tr>
                 </tbody>
               </table>
-              <p class="side-txt" style="margin-top: 2cqh">약가 인하가 하락폭의 57%임. 개량신약 믹스가 유일한 개선 요인이라 전환 방안의 출발점으로 삼음</p>
+              <p class="side-txt" style="margin-top: 2cqh">약가 인하가 하락폭의 57%임. 개량신약 믹스가 유일한 개선 요인이므로 전환 방안의 근거로 삼음</p>
             </div>
           </div>
         </div>
@@ -1299,8 +1300,8 @@ PPTX 모드에서는 다음을 더 본다.
         <div class="slide-body" data-hd="body">
           <!-- 가로 타임라인. 표지 위치 left = (월 - 1 + (일 - 1) ÷ 월 일수) ÷ 12 × 100%. 번호는 아래 사건 카드와 짝. 흰 표지는 이익 감소, 금색은 이익 증가 -->
           <div style="display: flex; flex-direction: column; height: 100%" data-anim="fade-up" data-delay="2">
-            <div class="tl2-axis"><div class="tl2-months"><span>1월</span><span>2월</span><span>3월</span><span>4월</span><span>5월</span><span>6월</span><span>7월</span><span>8월</span><span>9월</span><span>10월</span><span>11월</span><span>12월</span></div><i class="neg" style="left: 12.20%">1</i><i class="pos" style="left: 25.00%">2</i><i class="neg" style="left: 46.94%">3</i><i class="neg" style="left: 59.41%">4</i><i class="pos" style="left: 74.72%">5</i></div>
-            <div class="tl2-cards"><div class="tl2-card neg"><div class="d"><b>1</b>02.14</div><h4>약가 재평가 일정 고시</h4><p class="eff">이익 감소 · 평균 약가 -4%&nbsp;전망</p><p>제네릭 3,600억&nbsp;원 전체가 대상. 2027년 상반기 적용</p><div class="amt"><b>-144</b>억&nbsp;원<span><b>2027년</b> 이익 영향</span></div></div><div class="tl2-card pos"><div class="d"><b>2</b>04.01</div><h4>개량신약 CW-201 출시</h4><p class="eff">이익 증가 · 첫 분기 매출 62억&nbsp;원</p><p>사업계획 45억&nbsp;원을 38% 넘음</p><div class="amt"><b>+22</b>억&nbsp;원<span><b>첫 분기</b> 이익 기여</span></div></div><div class="tl2-card neg"><div class="d"><b>3</b>06.20</div><h4>경쟁사 고혈압 제네릭 가격 인하</h4><p class="eff">이익 감소 · 점유율 -1.2%p</p><p>제네릭 매출 40억&nbsp;원 감소. 올해 감소분 80억&nbsp;원의 절반</p><div class="amt"><b>-12</b>억&nbsp;원<span><b>올해</b> 이익 영향</span></div></div><div class="tl2-card neg"><div class="d"><b>4</b>08.05</div><h4>원료의약품 수입 단가 11% 상승</h4><p class="eff">이익 감소 · 원가율 +0.9%p(연간)</p><p>올해는 8월 이후 5개월분 23억&nbsp;원만 반영. 나머지는 2027년부터</p><div class="amt"><b>-56</b>억&nbsp;원<span><b>연간</b> 이익 영향</span></div></div><div class="tl2-card pos"><div class="d"><b>5</b>09.30</div><h4>베트남 공동 판매 계약</h4><p class="eff">이익 증가 · 2028년 출시 예정</p><p>동남아 3개국 진출의 첫 계약. 2029년 매출 목표 320억&nbsp;원</p><div class="amt"><b>+64</b>억&nbsp;원<span><b>2029년</b> 이익 목표</span></div></div></div>
+            <div class="tl2-axis"><div class="tl2-months"><span>1월</span><span>2월</span><span>3월</span><span>4월</span><span>5월</span><span>6월</span><span>7월</span><span>8월</span><span>9월</span><span>10월</span><span>11월</span><span>12월</span></div><i class="neg" style="left: 11.90%">1</i><i class="pos" style="left: 25.00%">2</i><i class="neg" style="left: 46.67%">3</i><i class="neg" style="left: 59.41%">4</i><i class="pos" style="left: 74.72%">5</i></div>
+            <div class="tl2-cards"><div class="tl2-card neg"><div class="d"><b>1</b>02.13</div><h4>약가 재평가 일정 고시</h4><p class="eff">이익 감소 · 평균 약가 -4%&nbsp;전망</p><p>제네릭 3,600억&nbsp;원 전체가 대상. 2027년 상반기 적용</p><div class="amt"><b>-144</b>억&nbsp;원<span><b>2027년</b> 이익 영향</span></div></div><div class="tl2-card pos"><div class="d"><b>2</b>04.01</div><h4>개량신약 CW-201 출시</h4><p class="eff">이익 증가 · 첫 분기 매출 62억&nbsp;원</p><p>사업계획 45억&nbsp;원 대비 38% 초과</p><div class="amt"><b>+22</b>억&nbsp;원<span><b>첫 분기</b> 이익 기여</span></div></div><div class="tl2-card neg"><div class="d"><b>3</b>06.19</div><h4>경쟁사 고혈압 제네릭 가격 인하</h4><p class="eff">이익 감소 · 점유율 -1.2%p</p><p>제네릭 매출 40억&nbsp;원 감소. 올해 감소분 80억&nbsp;원의 절반</p><div class="amt"><b>-12</b>억&nbsp;원<span><b>올해</b> 이익 영향</span></div></div><div class="tl2-card neg"><div class="d"><b>4</b>08.05</div><h4>원료의약품 수입 단가 11% 상승</h4><p class="eff">이익 감소 · 원가율 +0.9%p(연간)</p><p>올해는 8월 이후 5개월분 23억&nbsp;원만 반영. 나머지는 2027년부터</p><div class="amt"><b>-56</b>억&nbsp;원<span><b>연간</b> 이익 영향</span></div></div><div class="tl2-card pos"><div class="d"><b>5</b>09.30</div><h4>베트남 공동 판매 계약</h4><p class="eff">이익 증가 · 2028년 출시 예정</p><p>동남아 3개국 진출의 첫 계약. 2029년 매출 목표 320억&nbsp;원</p><div class="amt"><b>+64</b>억&nbsp;원<span><b>2029년</b> 이익 목표</span></div></div></div>
           </div>
         </div>
         <div class="slide-foot">
@@ -1317,14 +1318,14 @@ PPTX 모드에서는 다음을 더 본다.
         </div>
         <div class="dbl" data-anim="reveal-right" data-delay="0"></div>
         <div class="quote-wrap">
-          <p class="quote-text" data-anim="fade-up" data-delay="2">약가 인하는 해마다 옴. 제네릭에 기대는 구조로는 이익률을 <em>2023년 수준</em>으로 되돌릴 수 없음.</p>
+          <p class="quote-text" data-anim="fade-up" data-delay="2">약가 인하는 매년 반복됨. 제네릭 중심 구조로는 이익률을 <em>2023년 수준</em>으로 회복할 수 없음.</p>
           <div class="quote-attr" data-anim="fade-up" data-delay="3"><b>제1장 현황 진단의 결론</b></div>
         </div>
         <div class="evid" data-anim="fade-up" data-delay="4">
           <div><b><em>58</em>%</b><span>제네릭 매출 비중, 2026년 전망</span></div>
           <div><b><em>-2.8</em>%p</b><span>영업이익률 하락폭, 2023~2026년</span></div>
           <div><b><em>-144</em>억&nbsp;원</b><span>2027년 약가 재평가 영향</span></div>
-          <div><b><em>6.2</em>%</b><span>2027년 이익률, 대응이 없을 때 추정</span></div>
+          <div><b><em>6.2</em>%</b><span>2027년 이익률, 무대응 시 추정</span></div>
         </div>
         <div class="chap-foot" data-anim="fade-in" data-delay="4">
           <span class="fn"><i>출처: 재무팀 손익 집계, 제품군별 매출, 약가 재평가 일정 고시, 2026.11</i></span>
@@ -1342,7 +1343,7 @@ PPTX 모드에서는 다음을 더 본다.
           <div class="chap-no num" data-anim="fade-in" data-delay="1">02</div>
           <div class="dbl" style="width: 12cqw; margin-bottom: 3cqh" data-anim="reveal-right" data-delay="2"></div>
           <h1 class="h1" data-anim="fade-up" data-delay="2">이익의 중심을<br /><em>개량신약</em>으로 전환함</h1>
-          <p class="lead" data-anim="fade-up" data-delay="3">성장하는 개량신약에 자원을 모으고 저마진 제네릭을 정리해 매출 구조를 바꾸는 방안을 제시함.</p>
+          <p class="lead" data-anim="fade-up" data-delay="3">성장하는 개량신약에 자원을 집중하고 저마진 제네릭을 정리해 매출 구조를 전환하는 방안을 제시함.</p>
         </div>
         <div class="toc" data-anim="fade-up" data-delay="3">
             <div class="toc-item"><div class="toc-h"><b>I</b>현황 진단</div><p>매출 구성, 이익률 변동 요인, 제품군 수익성, 2026년 경과</p></div>
@@ -1373,9 +1374,9 @@ PPTX 모드에서는 다음을 더 본다.
               <svg viewBox="0 0 880 470" style="width: 55cqw; height: 29.375cqw" role="img" aria-label="개량신약 매출 추이와 2029년 목표 구성"><line x1="70" x2="870" y1="420" y2="420" stroke="#9aa5b8" stroke-width="1"/><text x="58" y="425" text-anchor="end" font-size="15" fill="#9aa5b8">0</text><line x1="70" x2="870" y1="330" y2="330" stroke="#34446a" stroke-width="1"/><text x="58" y="335" text-anchor="end" font-size="15" fill="#9aa5b8">1,000</text><line x1="70" x2="870" y1="240" y2="240" stroke="#34446a" stroke-width="1"/><text x="58" y="245" text-anchor="end" font-size="15" fill="#9aa5b8">2,000</text><line x1="70" x2="870" y1="150" y2="150" stroke="#34446a" stroke-width="1"/><text x="58" y="155" text-anchor="end" font-size="15" fill="#9aa5b8">3,000</text><line x1="70" x2="870" y1="60" y2="60" stroke="#34446a" stroke-width="1"/><text x="58" y="65" text-anchor="end" font-size="15" fill="#9aa5b8">4,000</text><rect x="80" y="379.5" width="80" height="40.5" fill="#6577a0"/><text x="120" y="369.5" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">450</text><text x="120" y="448" text-anchor="middle" font-size="16" font-weight="600" fill="#e2dcd0">2022</text><rect x="198" y="358.8" width="80" height="61.2" fill="#6577a0"/><text x="238" y="348.8" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">680</text><text x="238" y="448" text-anchor="middle" font-size="16" font-weight="600" fill="#e2dcd0">2023</text><text x="179" y="315" text-anchor="middle" font-size="15" font-weight="700" fill="#9aa5b8">+51%</text><rect x="316" y="330.0" width="80" height="90.0" fill="#6577a0"/><text x="356" y="320.0" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">1,000</text><text x="356" y="448" text-anchor="middle" font-size="16" font-weight="600" fill="#e2dcd0">2024</text><text x="297" y="286" text-anchor="middle" font-size="15" font-weight="700" fill="#9aa5b8">+47%</text><rect x="434" y="303.9" width="80" height="116.1" fill="#6577a0"/><text x="474" y="293.9" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">1,290</text><text x="474" y="448" text-anchor="middle" font-size="16" font-weight="600" fill="#e2dcd0">2025</text><text x="415" y="260" text-anchor="middle" font-size="15" font-weight="700" fill="#9aa5b8">+29%</text><rect x="552" y="285.9" width="80" height="134.1" fill="#9aa5b8"/><text x="592" y="275.9" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">1,490</text><text x="592" y="448" text-anchor="middle" font-size="16" font-weight="600" fill="#e2dcd0">2026E</text><text x="533" y="242" text-anchor="middle" font-size="15" font-weight="700" fill="#9aa5b8">+16%</text><line x1="676" x2="676" y1="60" y2="420" stroke="#9aa5b8" stroke-width="1" stroke-dasharray="4 4"/><rect x="726" y="213" width="80" height="207" fill="#6577a0"/><rect x="726" y="141" width="80" height="72" fill="#c8a870"/><rect x="727" y="97" width="78" height="44" fill="none" stroke="#e2dcd0" stroke-width="2" stroke-dasharray="6 4"/><text x="766" y="322" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">2,300</text><text x="766" y="183" text-anchor="middle" font-size="17" font-weight="800" fill="#1a2030">800</text><text x="766" y="125" text-anchor="middle" font-size="17" font-weight="800" fill="#e2dcd0">500</text><text x="766" y="84" text-anchor="middle" font-size="17" font-weight="800" fill="#c8a870">3,600</text><text x="766" y="448" text-anchor="middle" font-size="16" font-weight="800" fill="#c8a870">2029 목표</text></svg>
             </div>
             <div class="side">
-              <div class="side-item"><span class="kicker">2026~2029 연평균 필요 성장률</span><div class="side-val"><em>+34%</em></div><p class="side-txt">성장률은 연 51%에서 16%로 둔화함. 기존 품목이 연 16%를 이어 가도 2,300억&nbsp;원에 그침</p></div>
-              <div class="side-item"><span class="kicker">신규 품목이 채울 몫</span><div class="side-val">1,300<small>억&nbsp;원</small></div><p class="side-txt">CW-305 800억&nbsp;원(2028년 2분기 출시, 기존 품목과 성분 안 겹침)<span class="fr">①</span>과 기존 개량신약의 제형 추가와 적응증 확대 3건 500억&nbsp;원(2027~2028년 출시)<span class="fr">②</span></p></div>
-              <div class="side-item"><span class="kicker">신제품 검증</span><div class="side-val">62<small>억&nbsp;원</small></div><p class="side-txt">CW-201 출시 첫 분기 매출. 사업계획 45억&nbsp;원을 38% 넘음</p></div>
+              <div class="side-item"><span class="kicker">2026~2029 연평균 필요 성장률</span><div class="side-val"><em>+34%</em></div><p class="side-txt">성장률은 연 51%에서 16%로 둔화함. 기존 품목이 연 16% 성장을 유지해도 2,300억&nbsp;원에 그침</p></div>
+              <div class="side-item"><span class="kicker">신규 품목 필요 매출</span><div class="side-val">1,300<small>억&nbsp;원</small></div><p class="side-txt">CW-305 800억&nbsp;원(2028년 2분기 출시, 기존 품목과 성분 중복 없음)<span class="fr">①</span>과 기존 개량신약의 제형 추가와 적응증 확대 3건 500억&nbsp;원(2027~2028년 출시)<span class="fr">②</span></p></div>
+              <div class="side-item"><span class="kicker">신제품 검증</span><div class="side-val">62<small>억&nbsp;원</small></div><p class="side-txt">CW-201 출시 첫 분기 매출. 사업계획 45억&nbsp;원을 38% 초과함</p></div>
             </div>
           </div>
         </div>
@@ -1400,10 +1401,10 @@ PPTX 모드에서는 다음을 더 본다.
           <div class="two" style="grid-template-columns: 55cqw 1fr" data-anim="fade-up" data-delay="2">
             <div class="chart"><svg viewBox="0 0 880 490" style="width: 55cqw; height: 30.625cqw" role="img" aria-label="제품군 성장률과 이익률 매트릭스"><rect x="470" y="40" width="380" height="232" fill="#e6e0d4"/><line x1="90" x2="90" y1="40" y2="440" stroke="#cac4b4" stroke-width="1"/><text x="90" y="464" text-anchor="middle" font-size="15" fill="#545c6a">-15%</text><line x1="185" x2="185" y1="40" y2="440" stroke="#cac4b4" stroke-width="1"/><text x="185" y="464" text-anchor="middle" font-size="15" fill="#545c6a">-10%</text><line x1="280" x2="280" y1="40" y2="440" stroke="#cac4b4" stroke-width="1"/><text x="280" y="464" text-anchor="middle" font-size="15" fill="#545c6a">-5%</text><line x1="375" x2="375" y1="40" y2="440" stroke="#cac4b4" stroke-width="1"/><text x="375" y="464" text-anchor="middle" font-size="15" fill="#545c6a">0%</text><line x1="470" x2="470" y1="40" y2="440" stroke="#cac4b4" stroke-width="1"/><text x="470" y="464" text-anchor="middle" font-size="15" fill="#545c6a">+5%</text><line x1="565" x2="565" y1="40" y2="440" stroke="#cac4b4" stroke-width="1"/><text x="565" y="464" text-anchor="middle" font-size="15" fill="#545c6a">+10%</text><line x1="660" x2="660" y1="40" y2="440" stroke="#cac4b4" stroke-width="1"/><text x="660" y="464" text-anchor="middle" font-size="15" fill="#545c6a">+15%</text><line x1="755" x2="755" y1="40" y2="440" stroke="#cac4b4" stroke-width="1"/><text x="755" y="464" text-anchor="middle" font-size="15" fill="#545c6a">+20%</text><line x1="850" x2="850" y1="40" y2="440" stroke="#cac4b4" stroke-width="1"/><text x="850" y="464" text-anchor="middle" font-size="15" fill="#545c6a">+25%</text><line x1="90" x2="850" y1="440" y2="440" stroke="#cac4b4" stroke-width="1"/><text x="80" y="445" text-anchor="end" font-size="15" fill="#545c6a">0%</text><line x1="90" x2="850" y1="340" y2="340" stroke="#cac4b4" stroke-width="1"/><text x="80" y="345" text-anchor="end" font-size="15" fill="#545c6a">5%</text><line x1="90" x2="850" y1="240" y2="240" stroke="#cac4b4" stroke-width="1"/><text x="80" y="245" text-anchor="end" font-size="15" fill="#545c6a">10%</text><line x1="90" x2="850" y1="140" y2="140" stroke="#cac4b4" stroke-width="1"/><text x="80" y="145" text-anchor="end" font-size="15" fill="#545c6a">15%</text><line x1="90" x2="850" y1="40" y2="40" stroke="#cac4b4" stroke-width="1"/><text x="80" y="45" text-anchor="end" font-size="15" fill="#545c6a">20%</text><line x1="470" x2="470" y1="40" y2="440" stroke="#1a2030" stroke-width="1.5"/><text x="478" y="65" font-size="15" font-weight="700" fill="#1a2030">성장 기준 +5%</text><line x1="90" x2="470" y1="380" y2="380" stroke="#7d5f26" stroke-width="1.5" stroke-dasharray="3 3"/><text x="462" y="372" text-anchor="end" font-size="15" font-weight="700" fill="#7d5f26">제네릭 정리 기준 3%</text><line x1="90" x2="850" y1="272" y2="272" stroke="#1a2030" stroke-width="1.5" stroke-dasharray="6 4"/><text x="846" y="264" text-anchor="end" font-size="15" font-weight="700" fill="#1a2030">전사 평균 8.4%</text><text x="842" y="64" text-anchor="end" font-size="17" font-weight="800" fill="#7d5f26">육성</text><text x="100" y="64" font-size="17" font-weight="800" fill="#545c6a">수익 방어</text><text x="842" y="298" text-anchor="end" font-size="17" font-weight="800" fill="#545c6a">선별 투자</text><text x="100" y="298" font-size="17" font-weight="800" fill="#545c6a">효율화와 정리</text><circle cx="766.4" cy="120.0" r="17.8" fill="#c8a870" fill-opacity="0.95" stroke="#f0ece3" stroke-width="2"/><text x="740.6" y="125.0" text-anchor="end" font-size="16" font-weight="700" fill="#1a2030">당뇨 개량신약 820</text><circle cx="561.2" cy="156.0" r="16.0" fill="#c8a870" fill-opacity="0.95" stroke="#f0ece3" stroke-width="2"/><text x="561.2" y="192.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1a2030">고혈압 개량신약 670</text><circle cx="394.0" cy="230.0" r="28.1" fill="#1c2644" fill-opacity="0.85" stroke="#f0ece3" stroke-width="2"/><text x="430.1" y="235.0" text-anchor="start" font-size="16" font-weight="700" fill="#1a2030">만성질환 제네릭 2,050</text><circle cx="310.4" cy="320.0" r="20.9" fill="#1c2644" fill-opacity="0.85" stroke="#f0ece3" stroke-width="2"/><text x="281.5" y="325.0" text-anchor="end" font-size="16" font-weight="700" fill="#1a2030">일반 제네릭 1,140</text><circle cx="131.8" cy="416.0" r="12.6" fill="#1c2644" fill-opacity="0.85" stroke="#f0ece3" stroke-width="2"/><text x="152.4" y="412.0" text-anchor="start" font-size="16" font-weight="700" fill="#1a2030">저마진 42개 품목 410</text><circle cx="428.2" cy="430.0" r="20.7" fill="#1c2644" fill-opacity="0.85" stroke="#f0ece3" stroke-width="2"/><text x="399.5" y="435.0" text-anchor="end" font-size="16" font-weight="700" fill="#1a2030">기타 1,110</text><text x="470" y="486" text-anchor="middle" font-size="15" font-weight="600" fill="#545c6a">매출 성장률(전년 대비)</text></svg></div>
             <div class="side">
-              <div class="side-item"><span class="kicker">육성 · 1,490억&nbsp;원</span><p class="side-txt" style="color: var(--c-fg-light)">당뇨와 고혈압 개량신약. R&amp;D 1,170억&nbsp;원의 70%(820억&nbsp;원)를 배정하고 신규 품목은 출시 3년 안에 이익률 12%를 넘김</p></div>
+              <div class="side-item"><span class="kicker">육성 · 1,490억&nbsp;원</span><p class="side-txt" style="color: var(--c-fg-light)">당뇨와 고혈압 개량신약. R&amp;D 1,170억&nbsp;원의 70%(820억&nbsp;원)를 배정하고 신규 품목은 출시 3년 이내 이익률 12% 이상을 목표로 함</p></div>
               <div class="side-item"><span class="kicker">수익 방어 · 2,050억&nbsp;원</span><p class="side-txt" style="color: var(--c-fg-light)">만성질환 제네릭. 처방 기반을 유지하며 개량신약 영업에 활용함</p></div>
-              <div class="side-item"><span class="kicker">효율화 · 2,250억&nbsp;원</span><p class="side-txt" style="color: var(--c-fg-light)">일반 제네릭과 기타. 기타는 이익률이 0.5%지만 제네릭이 아니어서, 정리하지 않고 수탁 단가 재협상과 자동화로 원가를 낮춤<span class="fr">①</span></p></div>
-              <div class="side-item"><span class="kicker">정리 · 410억&nbsp;원</span><p class="side-txt" style="color: var(--c-fg-light)">이익률 3% 미만 제네릭 42개 품목. 2028년까지 판매를 중단해 186개를 144개로 줄임</p></div>
+              <div class="side-item"><span class="kicker">효율화 · 2,250억&nbsp;원</span><p class="side-txt" style="color: var(--c-fg-light)">일반 제네릭과 기타. 이익률 0.5%인 기타는 제네릭이 아니므로 정리 대상에서 제외하고 수탁 단가 재협상과 자동화로 원가를 절감함<span class="fr">①</span></p></div>
+              <div class="side-item"><span class="kicker">정리 · 410억&nbsp;원</span><p class="side-txt" style="color: var(--c-fg-light)">이익률 3% 미만 제네릭 42개 품목. 2028년까지 판매를 중단해 186개를 144개로 축소함</p></div>
             </div>
           </div>
         </div>
@@ -1449,15 +1450,15 @@ PPTX 모드에서는 다음을 더 본다.
           <span class="chrome-doc">기밀 · 이사회 보고 · 2026.12</span>
         </div>
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1"><em>관문</em>을 하나 통과할 때마다 예산을 나눠 집행함</h2>
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1"><em>관문</em> 4단계의 통과 결과에 따라 예산을 분할 집행함</h2>
           <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">관문별 통과 기준, 결정 주체, 기간과 예산 집행 비율</p>
         </header>
         <div class="slide-body" data-hd="body">
           <div data-anim="fade-up" data-delay="2">
-            <div class="gates"><div class="gate"><div class="gate-hd"><b>G1</b><span>후보 발굴</span></div><dl><dt>통과 기준</dt><dd>처방 시장 500억&nbsp;원 이상, 특허 회피 경로 확보</dd><dt>결정과 기간</dt><dd>경영위원회, 3개월</dd><dt>현재 품목</dt><dd>후보 3개 검토 중</dd><dt>탈락 시</dt><dd>후보에서 제외, 추가 비용 없음</dd></dl></div><div class="gate"><div class="gate-hd"><b>G2</b><span>타당성 검토</span></div><dl><dt>통과 기준</dt><dd>5년 누적 이익이 개발비의 2배 이상</dd><dt>결정과 기간</dt><dd>경영위원회, 6개월</dd><dt>현재 품목</dt><dd>당뇨 3제 복합제(후속 품목)</dd><dt>탈락 시</dt><dd>손실을 품목 예산 10% 안으로 한정</dd></dl></div><div class="gate"><div class="gate-hd"><b>G3</b><span>임상과 허가</span></div><dl><dt>통과 기준</dt><dd>허가 성공 확률 70% 이상, 단계마다 이사회 보고</dd><dt>결정과 기간</dt><dd>이사회, 24~36개월</dd><dt>현재 품목</dt><dd>CW-305, 초기 파이프라인 2개</dd><dt>탈락 시</dt><dd>기술 이전이나 공동 개발로 전환</dd></dl></div><div class="gate last"><div class="gate-hd"><b>G4</b><span>출시와 점검</span></div><dl><dt>통과 기준</dt><dd>출시 3년 안에 이익률 12%</dd><dt>결정과 기간</dt><dd>이사회 분기 보고, 36개월</dd><dt>현재 품목</dt><dd>CW-201(당뇨 개량신약군 16.0%), 제형 추가 3건 출시 준비</dd><dt>탈락 시</dt><dd>2년 연속 미달이면 정리 후보</dd></dl></div></div>
+            <div class="gates"><div class="gate"><div class="gate-hd"><b>G1</b><span>후보 발굴</span></div><dl><dt>통과 기준</dt><dd>처방 시장 500억&nbsp;원 이상, 특허 회피 경로 확보</dd><dt>결정과 기간</dt><dd>경영위원회, 3개월</dd><dt>현재 품목</dt><dd>후보 3개 검토 중</dd><dt>탈락 시</dt><dd>후보에서 제외, 추가 비용 없음</dd></dl></div><div class="gate"><div class="gate-hd"><b>G2</b><span>타당성 검토</span></div><dl><dt>통과 기준</dt><dd>5년 누적 이익이 개발비의 2배 이상</dd><dt>결정과 기간</dt><dd>경영위원회, 6개월</dd><dt>현재 품목</dt><dd>당뇨 3제 복합제(후속 품목)</dd><dt>탈락 시</dt><dd>손실을 품목 예산 10% 안으로 한정</dd></dl></div><div class="gate"><div class="gate-hd"><b>G3</b><span>임상과 허가</span></div><dl><dt>통과 기준</dt><dd>허가 성공 확률 70% 이상, 단계마다 이사회 보고</dd><dt>결정과 기간</dt><dd>이사회, 24~36개월</dd><dt>현재 품목</dt><dd>CW-305, 초기 파이프라인 2개</dd><dt>탈락 시</dt><dd>기술 이전이나 공동 개발로 전환</dd></dl></div><div class="gate last"><div class="gate-hd"><b>G4</b><span>출시와 점검</span></div><dl><dt>통과 기준</dt><dd>출시 3년 이내 이익률 12%</dd><dt>결정과 기간</dt><dd>이사회 분기 보고, 36개월</dd><dt>현재 품목</dt><dd>CW-201(당뇨 개량신약군 16.0%), 제형 추가 3건 출시 준비</dd><dt>탈락 시</dt><dd>2년 연속 미달이면 정리 후보</dd></dl></div></div>
             <!-- 예산 집행 막대. 칸 폭 = 관문별 집행 비율(10, 15, 45, 30%). 누적 10, 25, 70, 100% -->
             <div class="budget">
-              <div class="legend" style="color: var(--c-fg-light)">관문을 통과할 때마다 풀리는 품목 예산(%, 누적)</div>
+              <div class="legend" style="color: var(--c-fg-light)">관문 통과 시 집행하는 품목 예산(%, 누적)</div>
               <div class="budget-bar">
                 <span style="background: var(--c-n4); color: var(--c-fg-light)">10%</span>
                 <span style="background: var(--c-n3); color: var(--c-fg)">15% · 누적 25%</span>
@@ -1483,7 +1484,7 @@ PPTX 모드에서는 다음을 더 본다.
         <div class="chap-main">
           <div class="chap-no num" data-anim="fade-in" data-delay="1">03</div>
           <div class="dbl" style="width: 12cqw; margin-bottom: 3cqh" data-anim="reveal-right" data-delay="2"></div>
-          <h1 class="h1" data-anim="fade-up" data-delay="2">1,800억&nbsp;원을<br /><em>3년</em>에 나눠 집행함</h1>
+          <h1 class="h1" data-anim="fade-up" data-delay="2">1,800억&nbsp;원을<br /><em>3년</em>간 분할 집행함</h1>
           <p class="lead" data-anim="fade-up" data-delay="3">투자 배분과 재무 안정성, 실행 일정, 2029년 재무 목표, 핵심 위험과 대응을 보고함.</p>
         </div>
         <div class="toc" data-anim="fade-up" data-delay="3">
@@ -1565,7 +1566,7 @@ PPTX 모드에서는 다음을 더 본다.
                   <tr><td class="sub">순차입금</td><td class="r">1,498</td><td class="r">1,794</td><td class="r">2,006</td><td class="r">1,930</td><td class="r">1,515</td></tr>
                 </tbody>
               </table>
-              <p class="side-txt" style="margin-top: 2.4cqh; font-size: var(--sz-body); color: var(--c-fg-light)">R&amp;D를 먼저 집행하고 설비와 해외 투자는 2028년 이후 비중을 높임. 위험 5건이 한꺼번에 일어나도 2027년 <b>2.4배</b>로 기준 2.5배 아래에 머묾. 상환 여력이 줄어 배율이 2.5배에 닿으면 당뇨 3제 3상 착수를 미룸<span class="fr">②</span>.</p>
+              <p class="side-txt" style="margin-top: 2.4cqh; font-size: var(--sz-body); color: var(--c-fg-light)">R&amp;D를 먼저 집행하고 설비와 해외 투자는 2028년 이후 비중을 높임. 위험 5건이 동시에 발생해도 2027년 배율은 <b>2.4배</b>로 기준 2.5배 이내임. 상환 여력이 줄어 배율이 2.5배에 도달하면 당뇨 3제 3상 착수를 연기함<span class="fr">②</span>.</p>
             </div>
           </div>
         </div>
@@ -1582,7 +1583,7 @@ PPTX 모드에서는 다음을 더 본다.
           <span class="chrome-doc">기밀 · 이사회 보고 · 2026.12</span>
         </div>
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">2028년 <em>CW-305</em> 출시가 전환의 첫 이정표임</h2>
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1"><em>CW-305</em>의 출시 목표 시점은 2028년 2분기임</h2>
           <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">실행 과제 7개의 분기별 일정과 마일스톤(2027~2029년)</p>
         </header>
         <div class="slide-body" data-hd="body">
@@ -1626,7 +1627,7 @@ PPTX 모드에서는 다음을 더 본다.
               <div class="kicker" style="margin-bottom: 0.6cqh">영업이익 증가 440억&nbsp;원의 구성(2026년 대비 2029년, 억&nbsp;원)<span class="fr">②</span></div>
               <div class="br-row"><span>개량신약 매출 증가</span><div class="br-pos"><i style="width: 22.80cqw"></i><b>+760</b><small>증분 매출 2,110억&nbsp;원 × 공헌이익률 36%</small></div></div><div class="br-row"><span>저마진 품목 정리</span><div class="br-pos"><i style="width: 1.53cqw"></i><b>+51</b><small>품목 정리와 유지비 절감</small></div></div><div class="br-row"><span>자동화 원가 절감</span><div class="br-pos"><i style="width: 1.80cqw"></i><b>+60</b><small>오송 자동화</small></div></div><div class="br-row"><span>동남아 판매</span><div class="br-pos"><i style="width: 1.92cqw"></i><b>+64</b><small>매출 320억&nbsp;원</small></div></div><div class="br-row"><span>약가 인하</span><div class="br-neg"><b>-205</b><i style="width: 6.15cqw"></i></div><div class="br-pos"><small>재평가 -144, 연 1% -61</small></div></div><div class="br-row"><span>원료 단가 연간 반영</span><div class="br-neg"><b>-33</b><i style="width: 0.99cqw"></i></div><div class="br-pos"><small>8월 인상분 연간 반영</small></div></div><div class="br-row"><span>R&amp;D 비용 증가</span><div class="br-neg"><b>-180</b><i style="width: 5.40cqw"></i></div><div class="br-pos"><small>초기 파이프라인 2개</small></div></div><div class="br-row"><span>상각비 증가</span><div class="br-neg"><b>-77</b><i style="width: 2.31cqw"></i></div><div class="br-pos"><small>설비와 CW-305 상각</small></div></div><div class="br-row tot"><span>합계</span><div class="br-pos"><b>+440억&nbsp;원</b><small>2026년 520억&nbsp;원에서 2029년 960억&nbsp;원</small></div></div>
             </div>
-            <p class="side-txt br-na">무대응이면 2029년 영업이익은 403억&nbsp;원(6.5%)에 그침. 기존 개량신약 성장만으로는 약가와 원가 부담을 메우지 못함. 인력 재배치와 제형 추가 3건은 투자 없이도 할 수 있어 투자분 회수에서는 뺌.</p>
+            <p class="side-txt br-na">무대응 시 2029년 영업이익은 403억&nbsp;원(6.5%)에 그침. 기존 개량신약 성장만으로는 약가와 원가 부담을 상쇄하지 못함. 인력 재배치와 제형 추가 3건은 별도 투자 없이 가능하므로 투자분 회수에서 제외함.</p>
           </div>
         </div>
         <div class="slide-foot">
@@ -1651,13 +1652,13 @@ PPTX 모드에서는 다음을 더 본다.
           <div data-anim="fade-up" data-delay="2">
             <table class="tbl tbl-lg">
               <thead><tr><th style="width: 21%">위험</th><th style="width: 8%">가능성</th><th style="width: 14%">이익 영향</th><th>대응</th><th style="width: 20%">조기 경보 기준</th><th style="width: 9%">담당</th></tr></thead>
-              <tbody><tr><td style="font-weight: 700">R1 CW-305 허가 1년 지연</td><td><span class="dots"><b>●</b><b>●</b><s>●</s></span></td><td><div class="inbar"><i style="width: 9.50cqw; background: var(--c-bg)"></i><span>-190</span></div></td><td>후기 임상 예산 우선 집행, 허가 전담팀 운영</td><td>허가 보완 요구 2회 이상</td><td>개발본부</td></tr><tr><td style="font-weight: 700">R2 약가 추가 인하 2%</td><td><span class="dots"><b>●</b><b>●</b><s>●</s></span></td><td><div class="inbar"><i style="width: 3.05cqw; background: var(--c-bg)"></i><span>-61</span></div></td><td>저마진 품목 정리를 1년 앞당김</td><td>재평가 예고 고시</td><td>전략기획실</td></tr><tr><td style="font-weight: 700">R3 원료 단가 10% 추가 상승</td><td><span class="dots"><b>●</b><b>●</b><s>●</s></span></td><td><div class="inbar"><i style="width: 2.60cqw; background: var(--c-bg)"></i><span>-52</span></div></td><td>물량 80%는 2028년까지 고정 단가. 2029년 갱신은 공급처 2곳 경쟁 입찰로 인상 폭을 낮춤</td><td>수입 단가 2분기 연속 +5%</td><td>구매팀</td></tr><tr><td style="font-weight: 700">R4 동남아 판매 부진</td><td><span class="dots"><b>●</b><s>●</s><s>●</s></span></td><td><div class="inbar"><i style="width: 1.60cqw; background: var(--c-bg)"></i><span>-32</span></div></td><td>파트너 공동 판매로 고정비 최소화</td><td>출시 2분기 매출 목표 50% 미만</td><td>해외사업팀</td></tr><tr><td style="font-weight: 700">R5 제형 추가 3건 출시 1년 지연</td><td><span class="dots"><b>●</b><b>●</b><s>●</s></span></td><td><div class="inbar"><i style="width: 4.50cqw; background: var(--c-bg)"></i><span>-90</span></div></td><td>생동성 시험 기관 2곳에 나눠 맡김</td><td>시험 일정 1분기 이상 지연</td><td>개발본부</td></tr><tr class="tot"><td>5건 동시 발생</td><td></td><td>-425</td><td colspan="3">2029년 영업이익 535억&nbsp;원, 매출 6,979억&nbsp;원의 7.7%. 무대응 6.5%보다 높음</td></tr></tbody>
+              <tbody><tr><td style="font-weight: 700">R1 CW-305 허가 1년 지연</td><td><span class="dots"><b>●</b><b>●</b><s>●</s></span></td><td><div class="inbar"><i style="width: 9.50cqw; background: var(--c-bg)"></i><span>-190</span></div></td><td>후기 임상 예산 우선 집행, 허가 전담팀 운영</td><td>허가 보완 요구 2회 이상</td><td>개발본부</td></tr><tr><td style="font-weight: 700">R2 약가 추가 인하 2%</td><td><span class="dots"><b>●</b><b>●</b><s>●</s></span></td><td><div class="inbar"><i style="width: 3.05cqw; background: var(--c-bg)"></i><span>-61</span></div></td><td>저마진 품목 정리를 1년 앞당겨 시행</td><td>재평가 예고 고시</td><td>전략기획실</td></tr><tr><td style="font-weight: 700">R3 원료 단가 10% 추가 상승</td><td><span class="dots"><b>●</b><b>●</b><s>●</s></span></td><td><div class="inbar"><i style="width: 2.60cqw; background: var(--c-bg)"></i><span>-52</span></div></td><td>물량 80%는 2028년까지 고정 단가. 2029년 갱신은 공급처 2곳 경쟁 입찰로 인상 폭을 축소함</td><td>수입 단가 2분기 연속 +5%</td><td>구매팀</td></tr><tr><td style="font-weight: 700">R4 동남아 판매 부진</td><td><span class="dots"><b>●</b><s>●</s><s>●</s></span></td><td><div class="inbar"><i style="width: 1.60cqw; background: var(--c-bg)"></i><span>-32</span></div></td><td>파트너 공동 판매로 고정비 최소화</td><td>출시 2분기 매출 목표 50% 미만</td><td>해외사업팀</td></tr><tr><td style="font-weight: 700">R5 제형 추가 3건 출시 1년 지연</td><td><span class="dots"><b>●</b><b>●</b><s>●</s></span></td><td><div class="inbar"><i style="width: 4.50cqw; background: var(--c-bg)"></i><span>-90</span></div></td><td>생동성 시험을 기관 2곳에 분산 의뢰</td><td>시험 일정 1분기 이상 지연</td><td>개발본부</td></tr><tr class="tot"><td>5건 동시 발생</td><td></td><td>-425</td><td colspan="3">2029년 영업이익 535억&nbsp;원, 매출 6,979억&nbsp;원의 7.7%. 무대응 6.5%보다 높음</td></tr></tbody>
             </table>
             <div class="panel rk-note">
-              <span class="kicker">읽는 법</span>
+              <span class="kicker">표기 기준</span>
               <p>가능성 <b>●●●</b> 50% 이상, <b>●●</b> 20~50%, <b>●</b> 20% 미만. 영향은 2029년 한 해 영업이익 기준<span class="fr">①</span>.</p>
               <span class="kicker">보고 체계</span>
-              <p>경보 기준을 넘으면 경영위원회가 2주 안에 대응안을 정하고, 다음 분기 이사회에 품목 손익과 함께 보고함.</p>
+              <p>경보 기준을 넘으면 경영위원회가 2주 이내에 대응안을 확정하고, 다음 분기 이사회에 품목 손익과 함께 보고함.</p>
             </div>
           </div>
         </div>
@@ -1682,7 +1683,7 @@ PPTX 모드에서는 다음을 더 본다.
             <div><span class="d-no">결의 2 · 결의 1 중 1차 집행</span><div class="d-amt">700억&nbsp;원</div><p>2027년 집행분. R&amp;D 520억&nbsp;원, 설비 120억&nbsp;원, 해외 60억&nbsp;원</p></div>
             <div><span class="d-no">결의 3 · 관리 체계</span><div class="d-amt">분기 보고</div><p>품목 손익과 관문 결과의 분기별 이사회 보고</p></div>
           </div>
-          <p class="end-cmp" data-anim="fade-up" data-delay="3">전환 계획을 하지 않으면 2029년 영업이익률은 6.5%에 머묾. 실행하면 <em>12.0%</em>로 회복함.</p>
+          <p class="end-cmp" data-anim="fade-up" data-delay="3">무대응 시 2029년 영업이익률은 6.5%에 그침. 전환 계획을 실행하면 <em>12.0%</em>로 회복함.</p>
           <div class="next" data-anim="fade-up" data-delay="3">
             <span>승인 후 일정</span>
             <div><b>2027&nbsp;Q1</b>1차 집행 개시, 저마진 품목 정리 착수</div>
@@ -1928,7 +1929,7 @@ PPTX 모드에서는 다음을 더 본다.
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -2056,7 +2057,8 @@ PPTX 모드에서는 다음을 더 본다.
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -2079,6 +2081,20 @@ PPTX 모드에서는 다음을 더 본다.
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

@@ -32,8 +32,8 @@
         --c-bg-orange: #e85d26;
 
         --c-fg: #f0ece5; /* primary text on dark slides                 */
-        --c-fg-2: #888880; /* secondary / muted text on dark              */
-        --c-fg-3: #505048; /* tertiary / hint text on dark                */
+        --c-fg-2: #a5a59b; /* secondary / muted text on dark              */
+        --c-fg-3: #8a8a80; /* tertiary / hint text on dark                */
 
         /* Text colours for orange slides, ink on fire */
         --c-fg-light: #111111; /* primary text on orange                */
@@ -42,7 +42,7 @@
           17,
           17,
           17,
-          0.55
+          0.9
         ); /* hint text on orange               */
 
         --c-accent: #e85d26; /* orange = accent everywhere on dark slides   */
@@ -344,10 +344,10 @@
       }
       .orange .lead,
       .orange .body {
-        color: rgba(17, 17, 17, 0.75);
+        color: rgba(17, 17, 17, 0.9);
       }
       .orange .label {
-        color: rgba(17, 17, 17, 0.55);
+        color: rgba(17, 17, 17, 0.9);
       }
       /* On orange, .accent still means "the contrast pop", use sparingly */
       .orange .accent {
@@ -443,7 +443,7 @@
         letter-spacing: 0.2em;
         text-transform: uppercase;
         /* On orange: dark ink; on dark: orange accent */
-        color: rgba(17, 17, 17, 0.55);
+        color: rgba(17, 17, 17, 0.9);
         margin-bottom: var(--gap-md);
       }
       /* On dark chapter slides the number gets orange accent */
@@ -717,7 +717,7 @@
         color: var(--c-accent);
       }
       .orange .kicker {
-        color: rgba(17, 17, 17, 0.55);
+        color: rgba(17, 17, 17, 0.9);
       }
 
       /* Bordered tag */
@@ -742,7 +742,7 @@
         font-family: var(--f-mono);
         font-size: var(--sz-caption);
         letter-spacing: 0.04em;
-        opacity: 0.5;
+        opacity: 0.8;
         margin-top: 0.8cqh;
       }
 
@@ -754,7 +754,7 @@
         font-size: 1.1cqw;
         font-weight: 500;
         letter-spacing: 0.1em;
-        color: rgba(17, 17, 17, 0.45); /* dark ink on orange */
+        color: rgba(17, 17, 17, 0.9); /* dark ink on orange */
       }
       /* On dark slides the label uses muted fg */
       .dark .broadside-num {
@@ -767,7 +767,7 @@
         font-size: var(--sz-label);
         letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: rgba(17, 17, 17, 0.4);
+        color: rgba(17, 17, 17, 0.9);
       }
       .dark .corner-label {
         color: var(--c-fg-3);
@@ -829,10 +829,10 @@
         color: #111111;
       }
       .orange .stat-label {
-        color: rgba(17, 17, 17, 0.65);
+        color: rgba(17, 17, 17, 0.9);
       }
       .orange .stat-note {
-        color: rgba(17, 17, 17, 0.4);
+        color: rgba(17, 17, 17, 0.9);
       }
       .orange .stat-card {
         border-top-color: rgba(17, 17, 17, 0.22);
@@ -844,20 +844,20 @@
         background: var(--c-accent);
       }
       .compare-panel.panel-orange .compare-label {
-        color: rgba(17, 17, 17, 0.55);
+        color: rgba(17, 17, 17, 0.9);
         border-color: rgba(17, 17, 17, 0.22);
       }
       .compare-panel.panel-orange .h3 {
         color: #111111;
       }
       .compare-panel.panel-orange .lead {
-        color: rgba(17, 17, 17, 0.7);
+        color: rgba(17, 17, 17, 0.9);
       }
       .compare-panel.panel-orange .bullet-list li {
         color: #111111;
       }
       .compare-panel.panel-orange .bullet-list li::before {
-        color: rgba(17, 17, 17, 0.45);
+        color: rgba(17, 17, 17, 0.9);
       }
 
       /* ── CHART ─────────────────────────────────────────────────────────── */
@@ -990,7 +990,7 @@
         text-transform: uppercase;
       }
       .orange .bar-x-label {
-        color: rgba(17, 17, 17, 0.45);
+        color: rgba(17, 17, 17, 0.9);
       }
       .bar-val {
         font-variant-numeric: tabular-nums;
@@ -1003,7 +1003,7 @@
         color: var(--c-accent);
       }
       .orange .bar-val {
-        color: rgba(17, 17, 17, 0.55);
+        color: rgba(17, 17, 17, 0.9);
       }
       .orange .bar-val.hi {
         color: #111111;
@@ -1028,7 +1028,7 @@
         margin-top: var(--gap-sm);
       }
       .orange .chart-source {
-        color: rgba(17, 17, 17, 0.4);
+        color: rgba(17, 17, 17, 0.9);
       }
 
       /* ── DIAGRAM ────────────────────────────────────────────────────────── */
@@ -1080,7 +1080,7 @@
         font-weight: 400;
       }
       .orange .flow-desc {
-        color: rgba(17, 17, 17, 0.6);
+        color: rgba(17, 17, 17, 0.9);
       }
       .flow-arrow {
         display: flex;
@@ -1267,7 +1267,7 @@
       .pyr-desc {
         font-family: var(--f-body);
         font-size: var(--sz-body);
-        color: var(--c-fg-2);
+        color: var(--c-fg);
         text-align: right;
         max-width: 55%;
         line-height: 1.4;
@@ -1544,7 +1544,7 @@
             data-delay="2"
             style="opacity: 0.65; max-width: 55%"
           >
-            현장 점검 앱 필드노트의 한 해를 숫자와 결정으로 정리한 연간 리뷰임.
+            현장 점검 앱 필드노트의 2026년 실적과 2027년 계획을 정리한 연간 리뷰임.
           </p>
         </div>
 
@@ -1566,7 +1566,7 @@
         </div>
 
         <h2 class="h1" data-anim="fade-up" data-delay="1">
-          2026년 매출은 78억 원으로 2.1배 늘었음
+          2026년 매출은 78억 원으로 전년의 2.1배임
         </h2>
 
         <p
@@ -1575,7 +1575,7 @@
           data-delay="2"
           style="max-width: 50%; margin-top: var(--gap-md); opacity: 0.65"
         >
-          매출, 고객, 제품 지표로 본 한 해(2026년 1~12월, 가결산)
+          매출, 고객, 제품 지표(2026년 1~12월, 가결산)
         </p>
       </section>
       <section class="slide slide--statement dark" data-hd-skip>
@@ -1584,7 +1584,7 @@
         </header>
 
         <div class="statement-body">
-          <p class="kicker" data-anim="fade-in" data-delay="0">핵심 명제</p>
+          <p class="kicker" data-anim="fade-in" data-delay="0">핵심 결과</p>
           <div
             class="rule"
             data-anim="reveal-right"
@@ -1598,7 +1598,7 @@
             data-delay="2"
             style="max-width: 75%"
           >
-            늘어난 매출 41억 원 중 29억 원이 기존 고객에서 나왔음.
+            매출 증가분 41억 원 중 29억 원은 기존 고객에서 발생함.
           </h2>
         </div>
 
@@ -1612,12 +1612,12 @@
           <span class="label muted">기존 고객 확대</span>
         </header>
         <div class="hd">
-          <h2 class="hd-title" data-hd="title">좌석을 늘린 고객 112곳 중 87곳이 사진 보고 기능을 매주 씀</h2>
+          <h2 class="hd-title" data-hd="title">좌석을 늘린 고객 112곳 중 87곳이 사진 보고를 매주 사용함</h2>
           <p class="hd-sub" data-hd="sub">좌석 확대 고객의 기능 사용 분석과 고객 사례집 표지 시안(2026년)</p>
         </div>
         <div class="slide-body" data-hd="body">
           <div class="split-text">
-            <p class="kicker" data-anim="fade-in" data-delay="0">맥락</p>
+            <p class="kicker" data-anim="fade-in" data-delay="0">분석 결과</p>
             <div
               class="rule"
               data-anim="reveal-right"
@@ -1630,13 +1630,13 @@
               data-delay="3"
               style="max-width: 90%"
             >
-              현장 관리자가 사진 보고를 쓰기 시작하면 평균 7주 안에 좌석을 늘렸음.
+              사진 보고를 도입한 고객은 평균 7주 안에 좌석을 추가함.
             </p>
             <!-- Dark Magazine list: max 3 items, forward-slash bullet -->
             <ul class="bullet-list" data-anim="fade-up" data-delay="4">
-              <li>사진 보고를 매주 쓰는 고객의 좌석 확대율은 41%임</li>
-              <li>쓰지 않는 고객의 좌석 확대율은 9%에 그침</li>
-              <li>2027년부터 신규 고객 첫 화면에 사진 보고를 둠</li>
+              <li>사진 보고를 매주 사용하는 고객의 좌석 확대율은 41%임</li>
+              <li>사용하지 않는 고객의 좌석 확대율은 9%임</li>
+              <li>2027년부터 신규 고객 첫 화면에 사진 보고를 배치함</li>
             </ul>
           </div>
 
@@ -1711,8 +1711,8 @@
           <span class="corner-label">숫자로 보기</span>
         </header>
         <div class="hd">
-          <h2 class="hd-title" data-hd="title">시리즈 B 투자 뒤 대기업 도입 건수는 3배로 늘었음</h2>
-          <p class="hd-sub" data-hd="sub">핵심 지표 3개: 투자 유치, 대기업 도입, 앱스토어 순위(2026년 기준)</p>
+          <h2 class="hd-title" data-hd="title">시리즈 B 투자 이후 대기업 고객은 3배로 증가함</h2>
+          <p class="hd-sub" data-hd="sub">핵심 지표 3개: 투자 유치, 대기업 고객, 앱스토어 순위(2026년)</p>
         </div>
         <div class="slide-body" data-hd="body">
           <div class="stats-grid" data-anim="fade-up" data-delay="1">
@@ -1730,7 +1730,7 @@
                 3×
               </div>
               <div class="stat-label body">
-                대기업 도입 건수가 3분기 14곳에서 4분기 42곳으로 늘었음
+                대기업 고객이 3분기 14곳에서 4분기 42곳으로 증가함
               </div>
               <div class="stat-note">영업팀 계약 집계</div>
             </div>
@@ -1739,15 +1739,15 @@
                 #1
               </div>
               <div class="stat-label body">
-                필드노트가 9월 2일 앱스토어 비즈니스 부문 1위에 올랐음
+                9월 2일 앱스토어 비즈니스 부문 1위를 기록함
               </div>
               <div class="stat-note">앱스토어 비즈니스 부문 차트</div>
             </div>
           </div>
         </div>
         <footer class="slide-foot">
-          <span class="broadside-num" style="opacity: 0.4">필드노트 연간 리뷰</span>
-          <span class="broadside-num" style="opacity: 0.4">AI ROASTING</span>
+          <span class="broadside-num" style="color: #111">필드노트 연간 리뷰</span>
+          <span class="broadside-num" style="color: #111">AI ROASTING</span>
         </footer>
       </section>
       <section class="slide slide--fadelist orange" data-hd-skip>
@@ -1773,8 +1773,8 @@
             border-top: 1px solid rgba(17, 17, 17, 0.15);
           "
         >
-          <span class="broadside-num" style="opacity: 0.4"
-            >출시 주기 2주를 지키는 방법</span
+          <span class="broadside-num" style="color: #111"
+            >2주 출시 주기 유지 방안</span
           >
         </div>
       </section>
@@ -1783,7 +1783,7 @@
           <span class="label muted">운영 원칙</span>
         </header>
         <div class="hd">
-          <h2 class="hd-title" data-hd="title">출시 주기 2주를 지키는 제품팀 운영 원칙은 네 가지임</h2>
+          <h2 class="hd-title" data-hd="title">2주 출시 주기를 유지하는 제품팀 운영 원칙은 네 가지임</h2>
           <p class="hd-sub" data-hd="sub">제품팀 운영 원칙 4개(2027년 적용)</p>
         </div>
         <div class="slide-body" data-hd="body">
@@ -1792,15 +1792,15 @@
             <div class="list-big" data-anim="fade-up" data-delay="1">04</div>
           </div>
           <ul class="bullet-list" data-anim="fade-up" data-delay="2">
-            <li>완성도 80%에서 먼저 출시하고 2주 안에 고침</li>
+            <li>완성도 80%에서 출시하고 2주 안에 보완함</li>
             <li>
-              분기마다 핵심 지표를 하나만 정함 · 1분기는 주간 활성 현장 수
+              분기별 핵심 지표는 하나로 한정함(1분기: 주간 활성 현장 수)
             </li>
             <li>
-              고객 요청은 해결책이 아니라 겪는 문제로 받아 적음
+              고객 요청은 해결책이 아니라 문제 단위로 기록함
             </li>
             <li>
-              결정은 48시간 안에 내림 · 넘기면 담당 임원이 정함
+              의사결정은 48시간 안에 완료하고, 초과하면 담당 임원이 결정함
             </li>
           </ul>
         </div>
@@ -1819,7 +1819,7 @@
 
         </p>
         <div class="quote-text" data-anim="fade-up" data-delay="1">
-          "현장 사진만 찍으면 보고서가 끝나 있어요. 퇴근이 한 시간 빨라졌습니다."
+          "현장 사진만 찍으면 보고서가 완성됩니다. 퇴근 시간이 한 시간 빨라졌습니다."
         </div>
         <div class="quote-attr" data-anim="fade-up" data-delay="2">
           <span class="label accent">건설사 현장 관리자</span>
@@ -1831,7 +1831,7 @@
           <span class="label muted">이전 · 이후</span>
         </header>
         <div class="hd">
-          <h2 class="hd-title" data-hd="title">출시 주기를 6개월에서 2주로 줄임</h2>
+          <h2 class="hd-title" data-hd="title">출시 주기를 6개월에서 2주로 단축함</h2>
           <p class="hd-sub" data-hd="sub">개발 방식 비교: 이전과 이후(출시 주기, 테스트 시점, 성공 지표)</p>
         </div>
         <div class="slide-body" data-hd="body">
@@ -1843,7 +1843,7 @@
               6개월 단위 출시
             </h3>
             <p class="lead muted" data-anim="fade-up" data-delay="2">
-              기획에 석 달을 쓰고 한 번에 출시함. 출시 때마다 고객 요구가 이미 바뀌어 있었음.
+              기획에 3개월을 쓰고 일괄 출시함. 출시 시점에 고객 요구가 이미 달라진 경우가 많았음.
             </p>
             <ul
               class="bullet-list"
@@ -1851,9 +1851,9 @@
               data-delay="3"
               style="--sz-lead: 1.2cqw"
             >
-              <li>분기 로드맵을 순서대로 따름</li>
-              <li>사용자 테스트는 출시 직전에 한 번 함</li>
-              <li>성공 지표는 출시한 기능의 개수임</li>
+              <li>분기 로드맵 순서대로 개발함</li>
+              <li>사용자 테스트는 출시 직전 1회 진행함</li>
+              <li>성공 지표는 출시한 기능 수임</li>
             </ul>
           </div>
           <div class="compare-panel panel-orange">
@@ -1872,9 +1872,9 @@
               class="lead"
               data-anim="fade-up"
               data-delay="2"
-              style="color: rgba(17, 17, 17, 0.65)"
+              style="color: rgba(17, 17, 17, 0.9)"
             >
-              작은 단위로 먼저 내보내고 고객 행동을 본 뒤 다시 고침.
+              작은 단위로 출시하고 고객 사용 기록을 확인해 보완함.
             </p>
             <ul
               class="bullet-list"
@@ -1950,8 +1950,8 @@
           <span class="corner-label">프로세스</span>
         </header>
         <div class="hd">
-          <h2 class="hd-title" data-hd="title">모든 기능은 발견부터 배포까지 4단계를 2주 안에 거침</h2>
-          <p class="hd-sub" data-hd="sub">제품 개발 프로세스 4단계와 단계별 산출물</p>
+          <h2 class="hd-title" data-hd="title">모든 기능은 발견부터 배포까지 4단계를 2주 안에 완료함</h2>
+          <p class="hd-sub" data-hd="sub">제품 개발 프로세스 4단계와 단계별 작업</p>
         </div>
         <div class="slide-body" data-hd="body">
           <div class="flow" data-anim="fade-up" data-delay="1">
@@ -1959,7 +1959,7 @@
               <div class="flow-num">01</div>
               <div class="flow-title">발견</div>
               <div class="flow-desc">
-                고객 인터뷰와 사용 기록을 읽고 가정과 사실을 나눔.
+                고객 인터뷰와 사용 기록을 검토해 가정과 사실을 구분함.
               </div>
             </div>
             <div class="flow-arrow">→</div>
@@ -1967,7 +1967,7 @@
               <div class="flow-num">02</div>
               <div class="flow-title">정의</div>
               <div class="flow-desc">
-                풀 만한 문제 하나로 좁힘. 기능 요청을 검증할 수 있는 가설로 바꿔 적음.
+                해결할 문제를 하나로 한정함. 기능 요청은 검증할 수 있는 가설로 정리함.
               </div>
             </div>
             <div class="flow-arrow">→</div>
@@ -1975,7 +1975,7 @@
               <div class="flow-num">03</div>
               <div class="flow-title">설계</div>
               <div class="flow-desc">
-                가설을 확인할 가장 단순한 화면을 만듦. 다듬기는 다음 주기로 넘김.
+                가설 검증에 필요한 최소 화면을 제작함. 세부 개선은 다음 주기에 진행함.
               </div>
             </div>
             <div class="flow-arrow">→</div>
@@ -1983,14 +1983,14 @@
               <div class="flow-num">04</div>
               <div class="flow-title">배포</div>
               <div class="flow-desc">
-                고객 10%에게 먼저 내보냄. 의견보다 행동을 재고, 결과를 들고 1단계로 돌아감.
+                고객 10%에게 먼저 배포함. 사용 행동을 측정하고 결과를 1단계에 반영함.
               </div>
             </div>
           </div>
         </div>
         <footer class="slide-foot" style="border-color: rgba(17, 17, 17, 0.15)">
-          <span class="broadside-num" style="opacity: 0.4">필드노트 연간 리뷰</span>
-          <span class="broadside-num" style="opacity: 0.4">AI ROASTING</span>
+          <span class="broadside-num" style="color: #111">필드노트 연간 리뷰</span>
+          <span class="broadside-num" style="color: #111">AI ROASTING</span>
         </footer>
       </section>
       <section class="slide slide--pie dark hd-slide">
@@ -2056,14 +2056,14 @@
           <span class="label muted">우선순위 체계</span>
         </header>
         <div class="hd">
-          <h2 class="hd-title" data-hd="title">2027년 의사결정은 미션부터 운영까지 다섯 단계 순서로 따짐</h2>
+          <h2 class="hd-title" data-hd="title">2027년 의사결정은 다섯 단계 우선순위에 따라 진행함</h2>
           <p class="hd-sub" data-hd="sub">우선순위 체계 5단계(위가 상위 기준)</p>
         </div>
         <div class="slide-body" data-hd="body">
           <div class="pyramid" data-anim="fade-up" data-delay="1">
             <div class="pyr-level">
               <span class="pyr-name">미션</span>
-              <span class="pyr-desc">현장 보고 시간을 절반으로 줄임</span>
+              <span class="pyr-desc">현장 보고 시간 50% 단축</span>
             </div>
             <div class="pyr-level">
               <span class="pyr-name">전략</span>
@@ -2071,7 +2071,7 @@
             </div>
             <div class="pyr-level">
               <span class="pyr-name">제품</span>
-              <span class="pyr-desc">사진 한 장으로 끝나는 보고</span>
+              <span class="pyr-desc">사진 기반 보고 자동화</span>
             </div>
             <div class="pyr-level">
               <span class="pyr-name">성장</span>
@@ -2090,10 +2090,10 @@
       </section>
       <section class="slide slide--vtimeline dark hd-slide">
         <header class="slide-chrome">
-          <span class="label muted">우리의 이야기</span>
+          <span class="label muted">회사 연혁</span>
         </header>
         <div class="hd">
-          <h2 class="hd-title" data-hd="title">창업 후 4년 동안 거친 핵심 전환점은 세 번임</h2>
+          <h2 class="hd-title" data-hd="title">창업 이후 4년간 핵심 전환점은 세 번임</h2>
           <p class="hd-sub" data-hd="sub">연도별 주요 사건 4개(창업부터 현재까지)</p>
         </div>
         <div class="slide-body" data-hd="body">
@@ -2104,7 +2104,7 @@
           <div class="vt-content">
             <div class="vt-title">창업</div>
             <div class="vt-body">
-              현장 보고서 문제를 슬라이드 한 장으로 정리함. 투자사 19곳에서 거절당하고 1곳에서 시드 투자를 받음.
+              현장 보고서 작성 시간 단축을 사업 목표로 정함. 투자사 20곳에 제안해 1곳에서 시드 투자를 유치함.
             </div>
           </div>
           <!-- Event 2 -->
@@ -2113,7 +2113,7 @@
           <div class="vt-content">
             <div class="vt-title">첫 번째 제품</div>
             <div class="vt-body">
-              현장 관리자 120명에게 처음 배포함. 첫 주 뒤 38%가 매일 다시 접속함.
+              현장 관리자 120명에게 처음 배포함. 첫 주 이후 38%가 매일 접속함.
             </div>
           </div>
           <!-- Event 3 -->
@@ -2122,7 +2122,7 @@
           <div class="vt-content">
             <div class="vt-title">방향 전환</div>
             <div class="vt-body">
-              기능 14개를 덜어냄. 리텐션을 끌어올린 기능은 사진 보고 하나였음.
+              기능 14개를 종료함. 유지율 상승에 기여한 사진 보고에 개발을 집중함.
             </div>
           </div>
           <!-- Event 4 -->
@@ -2131,7 +2131,7 @@
           <div class="vt-content">
             <div class="vt-title">현재</div>
             <div class="vt-body">
-              현장 사용자 4.2만 명, ARR 110억 원을 기록함. 다음 과제는 대기업 전사 도입임.
+              현장 사용자 4.2만 명, ARR 110억 원을 기록함. 다음 과제는 대기업 전사 도입 확대임.
             </div>
           </div>
         </div>
@@ -2145,7 +2145,7 @@
           <span class="label muted">순환 구조</span>
         </header>
         <div class="hd">
-          <h2 class="hd-title" data-hd="title">출시한 기능은 2주마다 측정, 결정, 학습을 한 바퀴 거침</h2>
+          <h2 class="hd-title" data-hd="title">출시한 기능은 2주마다 측정, 결정, 학습 과정을 거침</h2>
           <p class="hd-sub" data-hd="sub">제품 개선 순환 4단계(시계 방향)</p>
         </div>
         <div class="slide-body" data-hd="body">
@@ -2153,9 +2153,9 @@
             <!-- Row 1 -->
             <div class="cycle-step">
               <div class="cycle-num">01</div>
-              <div class="cycle-title">빌드</div>
+              <div class="cycle-title">구현</div>
               <div class="cycle-desc">
-                아이디어가 틀렸는지 확인할 가장 작은 버전을 먼저 만듦.
+                가설을 검증할 수 있는 최소 버전을 먼저 개발함.
               </div>
             </div>
             <div class="cycle-arrow">→</div>
@@ -2163,7 +2163,7 @@
               <div class="cycle-num">02</div>
               <div class="cycle-title">측정</div>
               <div class="cycle-desc">
-                고객의 말보다 행동을 봄. 사용 기록과 인터뷰를 함께 읽음.
+                고객 의견보다 실제 행동을 우선함. 사용 기록과 인터뷰를 함께 분석함.
               </div>
             </div>
             <!-- Row 2: arrows -->
@@ -2175,7 +2175,7 @@
               <div class="cycle-num">04</div>
               <div class="cycle-title">학습</div>
               <div class="cycle-desc">
-                가설을 고침. 효과 없는 기능은 버리고 효과 있는 기능에 인력을 더 붙임.
+                가설을 수정함. 효과가 없는 기능은 종료하고 효과가 있는 기능에 인력을 추가함.
               </div>
             </div>
             <div class="cycle-arrow">←</div>
@@ -2183,7 +2183,7 @@
               <div class="cycle-num">03</div>
               <div class="cycle-title">결정</div>
               <div class="cycle-desc">
-                전체 고객에게 내보낼지, 1단계로 돌아갈지 48시간 안에 정함.
+                전체 고객 배포 또는 1단계 재검토를 48시간 안에 결정함.
               </div>
             </div>
           </div>
@@ -2216,8 +2216,8 @@
           data-anim="fade-up"
           data-delay="2"
         >
-          <p class="lead" style="color: rgba(17, 17, 17, 0.65); max-width: 45%">
-            2027년 ARR 목표, 원 단위. 문의: 필드노트 전략팀 · 1월 8일 전사 킥오프에서 분기별 계획 공유
+          <p class="lead" style="color: rgba(17, 17, 17, 0.9); max-width: 45%">
+            2027년 ARR 목표(원, 2026년 110억). 1월 8일 전사 킥오프에서 분기별 계획을 공유함. 문의: 필드노트 전략팀
           </p>
         </div>
         <div
@@ -2230,8 +2230,8 @@
             border-top: 1px solid rgba(17, 17, 17, 0.15);
           "
         >
-          <span class="broadside-num" style="opacity: 0.4">AI ROASTING</span>
-          <span class="broadside-num" style="opacity: 0.4">2026</span>
+          <span class="broadside-num" style="color: #111">AI ROASTING</span>
+          <span class="broadside-num" style="color: #111">2026</span>
         </div>
       </section>
     </div>
@@ -2420,7 +2420,7 @@
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -2548,7 +2548,8 @@
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -2571,6 +2572,20 @@
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

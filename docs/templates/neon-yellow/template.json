@@ -3,24 +3,20 @@
   "name": "스타트업 실적 발표",
   "tagline": "흰 지면에 형광 황색 강조 하나를 더한 강렬하고 현대적인 디자인입니다.",
   "mood": [
-    "confident",
-    "punchy",
-    "editorial",
-    "modern"
+    "대담한",
+    "간결한",
+    "그래픽적인"
   ],
   "occasion": [
-    "product launch",
-    "design review",
-    "founder pitch",
-    "brand deck",
-    "consulting findings",
-    "conference talk"
+    "디자인 제안",
+    "브랜드 발표",
+    "창업자 강연",
+    "콘퍼런스 기조연설"
   ],
   "tone": [
-    "bold",
-    "minimal",
-    "design-led",
-    "graphic"
+    "자신감 있는",
+    "간결한",
+    "선명한"
   ],
   "formality": "medium",
   "density": "high",
@@ -37,8 +33,8 @@
     "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "light",
-  "best_for": "Anything that should feel confident and editorial-graphic: design-led pitches, brand work, founder talks, conference keynotes. Excellent for stat-heavy slides, comparisons, and process flows. Just as strong for tech, research, or finance when the speaker wants to read as design-led rather than corporate.",
-  "avoid_for": "Contexts that need to feel quiet, traditional, or warm, the neon-yellow accent and uppercase display commit to a confident editorial voice.",
+  "best_for": "콘퍼런스 기조연설, 브랜드 발표처럼 큰 숫자와 비교를 선명하게 보여주는 자리에 적합함.",
+  "avoid_for": "조용하고 전통적인 분위기가 필요한 자료에는 형광 노랑의 인상이 강함.",
   "slide_count": 12,
   "navigation": "deck-stage runtime (arrow keys, space, PgUp/PgDn, Home/End)",
   "aliases": [

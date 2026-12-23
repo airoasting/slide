@@ -3,26 +3,20 @@
   "name": "브랜드 전략 제안",
   "tagline": "짙은 숲 녹색과 크림색 장을 번갈아 쓰고 빨강 하나로 결론을 짚는 디자인입니다. 나이테 진행 표시와 빨간 줄기 괘선이 장의 흐름을 이끌어 브랜드 전환, 자문 보고에 적합합니다.",
   "mood": [
-    "organic",
-    "considered",
-    "warm",
-    "literary",
-    "natural"
+    "자연스러운",
+    "차분한",
+    "성숙한"
   ],
   "occasion": [
-    "sustainability brand",
-    "wellness brand",
-    "outdoor / nature product",
-    "winery or restaurant",
-    "literary or arts deck",
-    "advisory deliverable",
-    "bilingual EN/CN deck"
+    "지속가능성 보고",
+    "웰니스 브랜드 제안",
+    "아웃도어 브랜드 전략",
+    "자문 보고서"
   ],
   "tone": [
-    "classical",
-    "warm",
-    "considered",
-    "patient"
+    "차분한",
+    "따뜻한",
+    "근거 중심의"
   ],
   "formality": "medium-high",
   "density": "medium",
@@ -39,8 +33,8 @@
     "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "mixed",
-  "best_for": "Anything that should feel organic, considered, and grown-up: sustainability and wellness brands, outdoor / nature products, wineries and restaurants, literary or arts decks, advisory deliverables, bilingual EN/CN reports. Also a calm, distinctive choice for tech, research, or business decks that want patience over urgency.",
-  "avoid_for": "Decks that need neon energy or rapid-fire pop; the forest-green canvas, cream pages and single red accent commit to a patient, evidence-led voice.",
+  "best_for": "지속가능성, 웰니스, 아웃도어 브랜드의 전략 제안과 근거를 차례로 설명하는 자문 보고서에 적합함.",
+  "avoid_for": "네온 색이나 빠른 전개가 필요한 발표에는 맞지 않음.",
   "slide_count": 17,
   "navigation": "inline keyboard handler",
   "aliases": [

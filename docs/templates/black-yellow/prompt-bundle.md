@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -363,7 +363,7 @@
               </tbody>
             </table>
             <div class="side">
-              <div class="side-item"><span class="kicker">이번 건 전담</span><div class="side-val">12<small>명</small></div><p class="side-txt">12주 동안 이 일만 맡음. 디렉터 2명 겸임</p></div>
+              <div class="side-item"><span class="kicker">이번 건 전담</span><div class="side-val">12<small>명</small></div><p class="side-txt">12주 동안 이 과제만 전담함. 디렉터 2명 겸임</p></div>
               <div class="side-item"><span class="kicker">동시 진행 상한</span><div class="side-val">3<small>건</small></div><p class="side-txt">디렉터 1명이 함께 맡는 프로젝트 수. 박서윤 디렉터는 이번 건 포함 3건</p></div>
               <div class="side-item"><span class="kicker">온담식품 리뉴얼 참여</span><div class="side-val">6<small>명</small></div><p class="side-txt">14명 중 6명이 같은 일을 먼저 수행함. 전략 2명, 아이덴티티 3명, 디렉터 1명</p></div>
             </div>
@@ -1158,7 +1158,7 @@ PPTX 모드에서는 다음을 더 본다.
           <div class="cover-title">
             <span class="kicker" data-anim="fade-in" data-delay="1">한결제과 브랜드 리뉴얼 · 12주 제안</span>
             <h1 class="display" data-anim="fade-up" data-delay="2">흩어진 11개를<br /><em>하나의 한결</em>로</h1>
-            <p class="lead" data-anim="fade-up" data-delay="3">제품군 11개가 로고 4종, 주색 9개, 서체 5종을 섞어 써서 매대에서 한 회사로 보이지 않음. 12주 안에 하나의 체계로 묶는 안을 제안함.</p>
+            <p class="lead" data-anim="fade-up" data-delay="3">제품군 11개가 로고 4종, 주색 9개, 서체 5종을 함께 써서 매대에서 한 회사로 보이지 않음. 12주 안에 하나의 체계로 묶는 안을 제안함.</p>
           </div>
           <div class="ask" data-anim="fade-up" data-delay="4">
             <span class="kicker">제안 요지</span>
@@ -1228,7 +1228,7 @@ PPTX 모드에서는 다음을 더 본다.
         <div class="chap-main">
           <div class="chap-no num" data-anim="fade-in" data-delay="1">01</div>
           <h1 class="h1" data-anim="fade-up" data-delay="2">제품군 11개가 한 회사<br />제품으로 <em>읽히지 않는</em> 상태임</h1>
-          <p class="lead" data-anim="fade-up" data-delay="3">매대, 설문, 매출, 인터뷰 네 갈래로 한결제과 브랜드가 지금 어디서 새는지 짚음.</p>
+          <p class="lead" data-anim="fade-up" data-delay="3">매대, 설문, 매출, 인터뷰 네 갈래로 한결제과 브랜드 인지가 약한 지점을 확인함.</p>
         </div>
         <div class="toc" data-anim="fade-up" data-delay="3"><div class="toc-item on"><b>01</b><h4>진단</h4><p>로고와 색 사용, 보조 인지도, 매출 흐름, 소비자 인터뷰</p></div><div class="toc-item"><b>02</b><h4>제안</h4><p>서비스 범위와 비용, 리뉴얼 전후 체계</p></div><div class="toc-item"><b>03</b><h4>근거</h4><p>투입 팀, 온담식품 사례, 재계약</p></div><div class="toc-item"><b>04</b><h4>실행</h4><p>12주 일정, 지급 조건, 목표 지표</p></div></div>
         <!-- 비교 막대 2줄. 폭(cqw) = 보조 인지도(%) × 0.5. 33, 45는 5장 전체 행과 같은 값 -->
@@ -1338,7 +1338,7 @@ PPTX 모드에서는 다음을 더 본다.
         </div>
         <div class="quote-wrap">
           <div class="quote-mark" data-anim="fade-in" data-delay="1">“</div>
-          <p class="quote-text" data-anim="fade-up" data-delay="2">봉지를 뒤집어 보기 전에는 <em>한결 과자인 줄</em> 몰랐어요. 다른 회사 제품인 줄 알았어요.</p>
+          <p class="quote-text" data-anim="fade-up" data-delay="2">봉지를 뒤집어 보기 전에는 <em>한결 과자인 줄</em> 몰랐습니다. 다른 회사 제품인 줄 알았습니다.</p>
           <div class="quote-attr" data-anim="fade-up" data-delay="3"><b>응답자 C-07</b><span>20대, 쌀과자 소담 구매자 · 진단 인터뷰 2026년 11월</span></div>
           <!-- 응답 분포 막대. 칸 폭 = 인원 ÷ 48. 31 + 9 + 8 = 48명 -->
           <div class="qdist" data-anim="fade-up" data-delay="4">
@@ -1398,7 +1398,7 @@ PPTX 모드에서는 다음을 더 본다.
             <div class="budget">
               <div class="budget-hd"><span>제안 금액 구성(만&nbsp;원, 부가세 별도)</span><b>합계 2억&nbsp;4,000만&nbsp;원</b></div>
               <div class="budget-bar" style="grid-template-columns: 110fr 60fr 70fr"><span style="background: var(--c-fg); color: var(--c-bg)">S1 아이덴티티 1억&nbsp;1,000만&nbsp;원 · 46%</span><span style="background: var(--c-y2); color: var(--c-bg)">S2 캠페인 6,000만&nbsp;원 · 25%</span><span style="box-shadow: inset 0 0 0 2px var(--c-fg); color: var(--c-fg)">S3 자사몰 7,000만&nbsp;원 · 29%</span></div>
-              <p class="budget-note"><b>S1만 선택하면</b> 1억&nbsp;1,000만&nbsp;원, 10주. 적용 목표는 회사 인지 응답률 58%와 신제품 패키지 제작 2주이고, 캠페인과 자사몰이 맡는 보조 인지도 목표는 빠짐</p>
+              <p class="budget-note"><b>S1만 선택하면</b> 1억&nbsp;1,000만&nbsp;원, 10주. 적용 목표는 회사 인지 응답률 58%와 신제품 패키지 제작 2주이고, 캠페인과 자사몰에 해당하는 보조 인지도 목표는 제외함</p>
             </div>
           </div>
         </div>
@@ -1439,7 +1439,7 @@ PPTX 모드에서는 다음을 더 본다.
         <div class="chap-main">
           <div class="chap-no num" data-anim="fade-in" data-delay="1">03</div>
           <h1 class="h1" data-anim="fade-up" data-delay="2">식품 9곳을 포함한<br />리뉴얼 고객 <em>23곳</em>이 근거임</h1>
-          <p class="lead" data-anim="fade-up" data-delay="3">2014년부터 13년 동안 식품과 유통 브랜드를 주로 다뤘음. 2024~2026년 리뉴얼 고객 23곳 중 19곳이 다음 일을 다시 맡김.</p>
+          <p class="lead" data-anim="fade-up" data-delay="3">2014년부터 13년 동안 식품과 유통 브랜드를 주로 담당함. 2024~2026년 리뉴얼 고객 23곳 중 19곳이 다시 계약함.</p>
         </div>
         <div class="toc" data-anim="fade-up" data-delay="3"><div class="toc-item"><b>01</b><h4>진단</h4><p>로고와 색 사용, 보조 인지도, 매출 흐름, 소비자 인터뷰</p></div><div class="toc-item"><b>02</b><h4>제안</h4><p>서비스 범위와 비용, 리뉴얼 전후 체계</p></div><div class="toc-item on"><b>03</b><h4>근거</h4><p>투입 팀, 온담식품 사례, 재계약</p></div><div class="toc-item"><b>04</b><h4>실행</h4><p>12주 일정, 지급 조건, 목표 지표</p></div></div>
         <!-- 연간 납품 막대. 높이(cqh) = 건수 × 0.17. 아래 조각 식품과 유통 5, 8, 11, 14, 20, 위 조각 그 밖의 산업 9, 13, 17, 21, 27. 합계 14, 21, 28, 35, 47 = 145건. 47 ÷ 14 = 3.4배 -->
@@ -1470,7 +1470,7 @@ PPTX 모드에서는 다음을 더 본다.
               <tbody><tr><td style="font-weight: 800">총괄 · 김도현 기획 이사</td><td class="r">1명</td><td class="r">18년</td><td><span class="svc">S1</span><span class="svc">S2</span><span class="svc">S3</span></td><td class="r m">1~12주 · 30%</td><td><div class="wk"><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i></div></td></tr><tr><td style="font-weight: 800">디자인 디렉터 · 박서윤</td><td class="r">1명</td><td class="r">15년</td><td><span class="svc">S1</span><span class="svc">S2</span></td><td class="r m">1~12주 · 60%</td><td><div class="wk"><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i></div></td></tr><tr><td style="font-weight: 800">브랜드 전략</td><td class="r">2명</td><td class="r">9년</td><td><span class="svc">S1</span></td><td class="r m">1~4주 · 전담</td><td><div class="wk"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></td></tr><tr><td style="font-weight: 800">아이덴티티 디자인</td><td class="r">3명</td><td class="r">7년</td><td><span class="svc">S1</span></td><td class="r m">4~8주 · 전담</td><td><div class="wk"><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div></td></tr><tr><td style="font-weight: 800">패키지 디자인</td><td class="r">2명</td><td class="r">6년</td><td><span class="svc">S1</span></td><td class="r m">6~10주 · 전담</td><td><div class="wk"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></td></tr><tr><td style="font-weight: 800">캠페인 디렉션</td><td class="r">2명</td><td class="r">8년</td><td><span class="svc">S2</span></td><td class="r m">7~12주 · 전담</td><td><div class="wk"><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></td></tr><tr><td style="font-weight: 800">디지털 디자인과 개발</td><td class="r">3명</td><td class="r">6년</td><td><span class="svc">S3</span></td><td class="r m">5~12주 · 전담</td><td><div class="wk"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></td></tr><tr class="tot"><td>합계</td><td class="r">14명</td><td class="r">평균 8.4년</td><td></td><td class="r">전담 12명</td><td></td></tr></tbody>
             </table>
             <div class="side">
-              <div class="side-item"><span class="kicker">이번 건 전담</span><div class="side-val">12<small>명</small></div><p class="side-txt">12주 동안 이 일만 맡음. 디렉터 2명 겸임</p></div>
+              <div class="side-item"><span class="kicker">이번 건 전담</span><div class="side-val">12<small>명</small></div><p class="side-txt">12주 동안 이 과제만 전담함. 디렉터 2명 겸임</p></div>
               <div class="side-item"><span class="kicker">동시 진행 상한</span><div class="side-val">3<small>건</small></div><p class="side-txt">디렉터 1명이 함께 맡는 프로젝트 수. 박서윤 디렉터의 다른 2건은 2월, 3월에 끝남</p></div>
               <div class="side-item"><span class="kicker">온담식품 리뉴얼 참여</span><div class="side-val">6<small>명</small></div><p class="side-txt">14명 중 6명이 같은 일을 먼저 수행함. 전략 2명, 아이덴티티 3명, 디렉터 1명</p></div>
             </div>
@@ -1550,7 +1550,7 @@ PPTX 모드에서는 다음을 더 본다.
         <div class="chap-main">
           <div class="chap-no num" data-anim="fade-in" data-delay="1">04</div>
           <h1 class="h1" data-anim="fade-up" data-delay="2">착수부터 납품까지<br /><em>12주</em>로 설계함</h1>
-          <p class="lead" data-anim="fade-up" data-delay="3">확정 회의 3번을 관문으로 두고, 비용도 그 관문에 맞춰 4번 나눠 받음.</p>
+          <p class="lead" data-anim="fade-up" data-delay="3">확정 회의 3번을 관문으로 두고, 비용도 같은 시점에 맞춰 4번으로 나눠 청구함.</p>
         </div>
         <div class="toc" data-anim="fade-up" data-delay="3"><div class="toc-item"><b>01</b><h4>진단</h4><p>로고와 색 사용, 보조 인지도, 매출 흐름, 소비자 인터뷰</p></div><div class="toc-item"><b>02</b><h4>제안</h4><p>서비스 범위와 비용, 리뉴얼 전후 체계</p></div><div class="toc-item"><b>03</b><h4>근거</h4><p>투입 팀, 온담식품 사례, 재계약</p></div><div class="toc-item on"><b>04</b><h4>실행</h4><p>12주 일정, 지급 조건, 목표 지표</p></div></div>
         <!-- 12주 띠. 칸 하나 = 1주. 채운 칸은 착수 주(W1)와 확정 회의 주(W4, W8, W12). 16장 간트와 같은 날짜 -->
@@ -1585,7 +1585,7 @@ PPTX 모드에서는 다음을 더 본다.
           </div>
         </div>
         <div class="slide-foot">
-          <span class="fn"><i>W8 전 패키지 틀과 자사몰 화면은 시안 단계로 병행하고 확정 뒤 보정</i><i>출처: 스튜디오 오프셋 작업 계획, 2026.12. 확정 회의가 1주 늦어지면 뒤 일정도 1주씩 밀림</i></span>
+          <span class="fn"><i>W8 전 패키지 틀과 자사몰 화면은 시안 단계로 병행하고 확정 뒤 보정</i><i>출처: 스튜디오 오프셋 작업 계획, 2026.12. 확정 회의가 1주 늦어지면 뒤 일정도 1주씩 연기함</i></span>
           <span class="sig">스튜디오 오프셋 × <b>한결제과</b></span>
         </div>
       </section>
@@ -1617,7 +1617,7 @@ PPTX 모드에서는 다음을 더 본다.
                 <thead><tr><th>단계</th><th>시점</th><th class="r">비율</th><th class="r">금액(만&nbsp;원)</th><th>지급 조건</th></tr></thead>
                 <tbody><tr><td style="font-weight: 800">착수</td><td>1월 6일</td><td class="r">30%</td><td class="r" style="font-weight: 800">7,200</td><td class="m">계약 체결</td></tr><tr><td style="font-weight: 800">전략 확정</td><td>2월 2일</td><td class="r">20%</td><td class="r" style="font-weight: 800">4,800</td><td class="m">W4 확정 회의 통과</td></tr><tr><td style="font-weight: 800">아이덴티티 확정</td><td>3월 2일</td><td class="r">30%</td><td class="r" style="font-weight: 800">7,200</td><td class="m">W8 확정 회의 통과</td></tr><tr><td style="font-weight: 800">최종 납품</td><td>3월 30일</td><td class="r">20%</td><td class="r" style="font-weight: 800">4,800</td><td class="m">검수 완료</td></tr><tr class="tot"><td>합계</td><td></td><td class="r">100%</td><td class="r">24,000</td><td></td></tr><tr><td class="m">부가세 포함</td><td></td><td></td><td class="r m">26,400</td><td class="m">부가세 10%는 지급마다 따로 청구</td></tr></tbody>
               </table>
-              <p class="side-txt" style="margin-top: auto">확정 회의를 못 통과하면 다음 지급은 통과 시점으로 미룸</p>
+              <p class="side-txt" style="margin-top: auto">확정 회의를 통과하지 못하면 다음 지급은 통과 시점까지 연기함</p>
             </div>
           </div>
         </div>
@@ -1891,7 +1891,7 @@ PPTX 모드에서는 다음을 더 본다.
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -2019,7 +2019,8 @@ PPTX 모드에서는 다음을 더 본다.
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -2042,6 +2043,20 @@ PPTX 모드에서는 다음을 더 본다.
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

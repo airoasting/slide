@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -160,7 +160,7 @@
 ### 4.1 헤드라인과 서브타이틀
 
 - 표지 제목(`.cv-title`)은 명사구다. 예: "2026 임팩트 리포트". 주장은 표지 서브타이틀(`.cv-sub`) 한 문장으로 쓰고 숫자를 넣는다.
-- 본문 헤드라인(`.ttl`)은 주장 하나, 공백 제외 39자 이하, `~함` 또는 `~임`으로 끝난다. 예: "핵심 지표 5개 중 4개가 목표를 달성함(배출량은 잠정치)". 주어와 서술어를 맞추고, "~한 상태임", "~인 구조임"처럼 빈 명사에 임을 붙이지 않는다. 동사로 끝낼 수 있으면 동사로 끝낸다(예: "잠정 배출량은 40,300t으로 연간 목표를 700t 밑돎"). 헤드라인은 최대 2줄이다. 2번 헤드라인의 개수는 `<span data-kpi="n|met|miss">`로 두면 스크립트가 채운다.
+- 본문 헤드라인(`.ttl`)은 주장 하나, 공백 제외 39자 이하, `~함` 또는 `~임`으로 끝난다. 예: "핵심 지표 5개 중 4개가 목표를 달성함(배출량은 잠정치)". 주어와 서술어를 맞추고, "~한 상태임", "~인 구조임"처럼 빈 명사에 임을 붙이지 않는다. 동사로 끝낼 수 있으면 동사로 끝낸다(예: "잠정 배출량은 40,300t으로 연간 목표보다 700t 적음"). 헤드라인은 최대 2줄이다. 2번 헤드라인의 개수는 `<span data-kpi="n|met|miss">`로 두면 스크립트가 채운다.
 - 헤드라인은 한 줄을 원칙으로 한다(1600 기준 공백 제외 약 39자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 서브타이틀이나 차트에 이미 있는 기간, 단위, 수식어와 "~을 통해", "~에 따라" 같은 연결구를 빼서 뜻과 핵심 숫자를 지키며 줄인다. 문장을 바꾸면 아젠다, 요약 장에 같은 내용이 있는지 보고 함께 맞춘다. 표지와 마무리 장(data-hd-skip)은 예외다.
 - 서브타이틀(`.sub`)은 콘텐츠 영역 바로 위 한 줄, 60자 이하의 명사형이다. 문장이 아니고 `~함`, `~임`, `~다` 같은 종결을 쓰지 않는다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다. 예: "연도별 Scope 1·2 배출량과 목표(tCO2e, 2022~2030년)", "사업장별 휴업 재해 건수와 LTIR(20만 근로시간당, 2026년)". 나쁜 예: "2030년 목표까지 남은 감축량은 10,100t임"(문장).
 - 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 data-hd-nosub를 단다. 단위나 기준 시점처럼 서브타이틀에만 있던 정보는 먼저 차트나 표 제목, 축 라벨, 주석으로 옮긴다. 헤드라인 위치와 콘텐츠 시작선은 다른 장과 같게 두고 서브타이틀 자리는 비워 둔다. 새 정보(무엇을, 단위, 기준 시점)를 주는 서브타이틀은 남긴다. 샘플 덱에는 해당 장이 없다.
@@ -241,7 +241,7 @@
 - 워터폴 세로축을 잘라 놓고 표시를 빠뜨리기. `.brk` 물결과 단위 줄 안내를 함께 둔다.
 - 미달 지표를 라임으로 칠하기. 미달은 `--alert`, 달성은 `--iris` 태그다.
 - 다크 장을 4장 넘게 두기. 인쇄본이 검은 장으로 채워진다.
-- 0.95cqw보다 작은 글자, 줄표, `~습니다` 종결.
+- 0.95cqw보다 작은 글자, 줄표, `~습니다` 종결(직접 인용, 편지, 사과, 감사 인사는 예외로 `~습니다`를 쓴다).
 
 ## 9. 출력 계약
 
@@ -262,7 +262,7 @@
 6. 모든 데이터 장에 "출처:" 줄이 있는가.
 7. 이웃한 장이 같은 시각 형식이 아닌가.
 8. 주석과 출처는 12px(0.75cqw, 굵기 400)로 같고, 그 밖에 15px(0.95cqw) 미만 글자, 겹친 라벨, 잘린 글자가 없는가.
-9. 줄표 0개, `~습니다` 종결 0개인가.
+9. 줄표 0개, `~습니다` 종결 0개인가(직접 인용, 편지, 사과, 감사 인사 제외).
 10. 마무리가 목표 표 + 다음 단계 3개(시점, 담당)로 닫히는가.
 11. 푸터 브랜드가 모든 장에서 같은 문구인가.
 12. 검증 전 숫자에 "잠정" 표시가 있는가.
@@ -275,7 +275,7 @@
 - 색은 §2.1 hex 그대로 쓴다. 모든 런에 latin과 ea 폰트를 함께 지정한다. 모든 런의 latin과 ea를 Pretendard로 둔다(숫자 ExtraBold, 라벨 Bold, 본문 Regular). 숫자와 단위는 다른 런으로 나눈다.
 - 블록은 직사각형 도형으로, 모서리 컷은 블록 오른쪽 위에 배경색 직각삼각형(`MSO_SHAPE.RIGHT_TRIANGLE`, 회전 180도, 0.2in)을 얹어 만든다. 결론 블록은 이 삼각형을 라임으로 칠한다.
 - 차트는 네이티브 차트를 쓴다: 추이는 묶은 세로 막대(목표 계열은 패턴 채우기), 워터폴은 투명 기준 계열 + 누적 막대, 덤벨은 가로 막대 위 사각 마커 도형, 미터는 100% 누적 가로 막대 + 100% 눈금 도형. 단위 그리드와 퍼널, 트리맵은 도형으로 그린다.
-- 범례, 격자, 값축은 숨기고 값 라벨을 직접 단다. 출처는 좌하단 9pt, 브랜드는 우하단이다. 쪽 번호는 넣지 않는다.
+- 범례, 격자, 값축은 숨기고 값 라벨을 직접 단다. 글자 크기는 1cqw = 9.6pt로 환산한다. 표지 제목 48pt, 헤드라인 26pt, 서브타이틀 13pt, 본문 10pt, 라벨 9pt이다. 출처는 좌하단 7pt, 브랜드는 우하단 9pt다. 쪽 번호는 넣지 않는다.
 - 다크 장은 배경 `#17332C`, 글자 흰색이다.
 
 ## 11. 우선순위
@@ -750,13 +750,13 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 <section class="slide dark" data-name="trend" data-sec="CLIMATE">
   <header class="hd">
     <div class="kicker"><i class="chip w"></i><span><span class="sno"></span> CLIMATE · 5-YEAR TREND</span></div>
-    <h2 class="ttl" data-hd="title">잠정 배출량은 40,300t으로 연간 목표를 700t 밑돎</h2>
+    <h2 class="ttl" data-hd="title">잠정 배출량은 40,300t으로 연간 목표보다 700t 적음</h2>
     <p class="sub" data-hd="sub">연도별 Scope 1·2 배출량과 목표(tCO2e, 2022~2030년)</p>
   </header>
   <div class="body" data-hd="body">
     <div class="trend">
       <div class="cols">
-        <div class="unit">SCOPE 1·2 배출량, tCO2e (빗금 = 목표). Scope 3(가치사슬 배출)는 이번 집계에 넣지 않음</div>
+        <div class="unit">SCOPE 1·2 배출량, tCO2e (빗금 = 목표). Scope 3(가치사슬 배출)는 이번 집계에서 제외함</div>
         <div class="plot" id="trPlot"></div>
         <div class="xl" id="trXl"></div>
       </div>
@@ -774,7 +774,7 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 <section class="slide" data-name="bridge" data-sec="CLIMATE">
   <header class="hd">
     <div class="kicker"><i class="chip"></i><span><span class="sno"></span> CLIMATE · REDUCTION BRIDGE</span></div>
-    <h2 class="ttl" data-hd="title">총감축 3,900t의 54%가 재생에너지 PPA 전환에서 나옴</h2>
+    <h2 class="ttl" data-hd="title">총감축 3,900t의 54%를 재생에너지 PPA 전환으로 달성함</h2>
     <p class="sub" data-hd="sub">2025년 대비 2026년 배출량 변동의 요인별 기여(tCO2e)</p>
   </header>
   <div class="body" data-hd="body">
@@ -803,7 +803,7 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 <section class="slide" data-name="sites" data-sec="CLIMATE">
   <header class="hd">
     <div class="kicker"><i class="chip"></i><span><span class="sno"></span> CLIMATE · RENEWABLES BY SITE</span></div>
-    <h2 class="ttl" data-hd="title">전사 재생에너지 비율은 38%로 1년 새 12%p 높아짐</h2>
+    <h2 class="ttl" data-hd="title">전사 재생에너지 비율은 38%로 전년 대비 12%p 상승함</h2>
     <p class="sub" data-hd="sub">사업장별 재생에너지 비율과 전사 기여(%, %p, 2025년 대비 2026년)</p>
   </header>
   <div class="body" data-hd="body">
@@ -820,7 +820,7 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 <section class="slide" data-name="reach" data-sec="COMMUNITY">
   <header class="hd">
     <div class="kicker"><i class="chip p"></i><span><span class="sno"></span> COMMUNITY · ONE SQUARE = <span id="ugUnitK"></span> PEOPLE</span></div>
-    <h2 class="ttl" data-hd="title">사회공헌 수혜자는 24,600명으로 2026년 목표 24,000명을 넘음</h2>
+    <h2 class="ttl" data-hd="title">사회공헌 수혜자는 24,600명으로 2026년 목표 24,000명을 초과함</h2>
     <p class="sub" data-hd="sub">사업별 사회공헌 수혜자와 2027년 목표 대비 진척(명, 2026년)</p>
   </header>
   <div class="body" data-hd="body">
@@ -843,7 +843,7 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 <section class="slide" data-name="funnel" data-sec="COMMUNITY">
   <header class="hd">
     <div class="kicker"><i class="chip a"></i><span><span class="sno"></span> COMMUNITY · GREEN JOB FUNNEL</span></div>
-    <h2 class="ttl" data-hd="title">청년 그린잡 취업자 1,240명 중 81.5%가 6개월 넘게 근속함</h2>
+    <h2 class="ttl" data-hd="title">청년 그린잡 취업자 1,240명 중 81.5%가 6개월 이상 근속함</h2>
     <p class="sub" data-hd="sub">청년 그린잡 단계별 인원과 전 단계 대비 전환율(명, %, 2026년)</p>
   </header>
   <div class="body" data-hd="body">
@@ -852,14 +852,14 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
       <div class="conv" id="funConv"></div>
     </div>
   </div>
-  <footer class="ft"><span class="src">출처: 해솔재단 청년 그린잡 사업단(가상), 취업 = 수료 후 6개월 내 고용보험 가입, 2026.12.31 기준</span><span class="brand"><span class="mk"><i></i><i></i><i></i></span>HAESOL IMPACT REPORT 2026</span></footer>
+  <footer class="ft"><span class="src">출처: 해솔재단 청년 그린잡 사업단(가상), 취업 = 2026년 6월 말까지 고용보험 가입, 근속은 2026.12.31 확인</span><span class="brand"><span class="mk"><i></i><i></i><i></i></span>HAESOL IMPACT REPORT 2026</span></footer>
 </section>
 
 <!-- 08 사회공헌 예산 트리맵 -->
 <section class="slide" data-name="budget" data-sec="FINANCE">
   <header class="hd">
     <div class="kicker"><i class="chip p"></i><span><span class="sno"></span> FINANCE · WHERE THE MONEY WENT</span></div>
-    <h2 class="ttl" data-hd="title">사회공헌 사업비 비율은 81.6%로 목표 80%를 넘음</h2>
+    <h2 class="ttl" data-hd="title">사회공헌 사업비 비율은 81.6%로 목표 80%를 초과함</h2>
     <p class="sub" data-hd="sub">사회공헌 집행액의 항목별 구성과 수혜자 1인당 사업비(억 원, 만 원, 2026년)</p>
   </header>
   <div class="body" data-hd="body">
@@ -871,7 +871,7 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
       <div class="pc">
         <div class="lab">PER PERSON <span class="k">· 수혜자 1인당 사업비, 만 원</span></div>
         <div class="rows" id="pcRows"></div>
-        <div class="blk irt cut"><div class="lab"><span class="k">세 사업 평균 (점선)</span></div><div class="mid">42.4<span class="u">만 원</span></div><p class="note">지원 방식이 달라 사업 간 효율 비교에는 쓰지 않음 (막대 끝 = <span id="pcMax"></span>만 원)</p></div>
+        <div class="blk irt cut"><div class="lab"><span class="k">세 사업 평균 (점선)</span></div><div class="mid">42.4<span class="u">만 원</span></div><p class="note">지원 방식이 달라 사업 간 효율 비교에는 사용하지 않음 (막대 끝 = <span id="pcMax"></span>만 원)</p></div>
       </div>
     </div>
   </div>
@@ -917,7 +917,7 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
       <div class="steps">
         <div class="st cut"><div class="when"><small>STEP 01</small>2027.03</div><div class="what"><b>울산 2공장 재생에너지 PPA 2차 계약 체결</b><span>담당: ESG전략실 · 재생에너지 45% 목표의 근거 물량</span></div></div>
         <div class="st cut"><div class="when"><small>STEP 02</small>2027.04</div><div class="what"><b>안전 개선 TF 가동, LTIR 분기 보고 시작</b><span>담당: 안전환경본부 · 1분기 실적부터 이사회 보고</span></div></div>
-        <div class="st cut"><div class="when"><small>STEP 03</small>2027.06</div><div class="what"><b>청년 그린잡 2기 참여자 5,000명 모집</b><span>담당: 해솔재단 · 수혜자 증가분 5,400명 중 500명을 맡고, 4,900명은 STEM·바우처가 맡음</span></div></div>
+        <div class="st cut"><div class="when"><small>STEP 03</small>2027.06</div><div class="what"><b>청년 그린잡 2기 참여자 5,000명 모집</b><span>담당: 해솔재단 · 수혜자 증가분 5,400명 중 500명 담당, 4,900명은 STEM·바우처에서 확보</span></div></div>
       </div>
     </div>
   </div>
@@ -1326,7 +1326,7 @@ function fmt(n, d){ return n.toLocaleString('ko-KR',{minimumFractionDigits:d||0,
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1454,7 +1454,8 @@ function fmt(n, d){ return n.toLocaleString('ko-KR',{minimumFractionDigits:d||0,
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1477,6 +1478,20 @@ function fmt(n, d){ return n.toLocaleString('ko-KR',{minimumFractionDigits:d||0,
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

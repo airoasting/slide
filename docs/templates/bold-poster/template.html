@@ -127,7 +127,7 @@
       font-size: clamp(32px, 7cqw, 90px);
       line-height: 1.15;
       text-shadow: 2px 2px 0 rgba(28,20,16,0.25), 4px 4px 0 rgba(28,20,16,0.2), 6px 6px 0 rgba(28,20,16,0.15);
-      max-width: 900px; font-weight: 800;
+      max-width: 1300px; font-weight: 800;
     }
     .red-cite {
       font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
@@ -523,7 +523,7 @@
     /* ---------- SLIDE 10: CLOSING (ULTRA LOW) ---------- */
     .slide-close {
       background: var(--bg); justify-content: center;
-      align-items: center; text-align: center; position: relative;
+      align-items: center; text-align: center;
     }
     .close-big {
       font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
@@ -608,6 +608,31 @@
     .hero-tagline .tag-label, .summary-hl .hl-label, .fin-cell .fc-label, .stat-item .si-label,
     .svc-eyebrow, .rm-eyebrow, .rm-phase .rm-period, .pillars-eyebrow, .global-card .gc-label, .close-links { letter-spacing: 1px; }
 
+    /* 3, 4, 5, 7번 장은 콘텐츠 영역(243~828px)을 채우도록 본문 글자와 간격을 키운다. 1cqw = 16px(1600x900). */
+    .hd-slide .summary-inner { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .hd-slide .summary-columns { margin-bottom: 0; }
+    .hd-slide .summary-col { font-size: 1.375cqw; line-height: 1.7; }
+    .hd-slide .summary-hl { padding: 1.9cqw 1.75cqw; }
+    .hd-slide .summary-hl .hl-num { font-size: 4cqw; margin-bottom: 0.9cqw; }
+    .hd-slide .summary-hl .hl-label { font-size: 1.125cqw; margin-bottom: 0.5cqw; }
+    .hd-slide .summary-hl .hl-body { font-size: 1.125cqw; }
+    .hd-slide .fin-grid { flex: 1; grid-auto-rows: 1fr; }
+    .hd-slide .fin-cell { padding: 2.1cqw 1.5cqw 1.5cqw; }
+    .hd-slide .fin-cell .fc-num { font-size: 4cqw; margin-bottom: 0.9cqw; }
+    .hd-slide .fin-cell .fc-label { font-size: 1.125cqw; margin-bottom: 0.7cqw; }
+    .hd-slide .fin-cell .fc-body { font-size: 1.125cqw; }
+    .slide-stat .hd-body { justify-content: space-between; }
+    .hd-slide .stat-big { font-size: 20cqw; margin-top: 1.6cqw; }
+    .hd-slide .stat-row { gap: 6cqw; margin-top: 0; }
+    .hd-slide .stat-item .si-num { font-size: 4.25cqw; }
+    .hd-slide .stat-item .si-label { font-size: 1.125cqw; margin-top: 0.6cqw; }
+    .hd-slide .stat-context { font-size: 1.25cqw; margin-top: 0; max-width: none; }
+    .hd-slide .rm-phase .rm-step { font-size: 2.5cqw; margin-bottom: 0.7cqw; }
+    .hd-slide .rm-phase .rm-period { font-size: 1.125cqw; margin-bottom: 0.9cqw; }
+    .hd-slide .rm-phase .rm-title { font-size: 2.4cqw; margin-bottom: 1.2cqw; }
+    .hd-slide .rm-phase .rm-body { font-size: 1.25cqw; line-height: 1.6; margin-bottom: 1.6cqw; opacity: 0.8; }
+    .hd-slide .rm-phase .rm-bullets li { font-size: 1.25cqw; line-height: 1.5; margin-bottom: 1.1cqw; padding-left: 1cqw; opacity: 0.7; }
+
     /* 인쇄. 모든 장을 한 쪽씩 세로로 늘어놓고, 전환 효과 없이 찍는다. */
     @media print {
       html, body { height: auto; overflow: visible; }
@@ -677,7 +702,7 @@
 
     <!-- SLIDE 1: HERO (ULTRA LOW) -->
     <div data-hd-skip class="slide slide-hero active" data-index="0">
-      <div class="hero-meta">3분기 전략 개요 · 2026 회계연도</div>
+      <div class="hero-meta">2026 회계연도 성과와 2027년 계획</div>
       <div class="hero-title-group">
         <div class="hero-title">Bold</div>
         <div class="hero-title red">Poster</div>
@@ -685,20 +710,20 @@
       </div>
       <div class="hero-tagline">
         <div class="tag-label">연례 보고서</div>
-        <div class="tag-body">2019년 창업 이후 핀테크·물류·SaaS 기업 48곳의 운영 소프트웨어를 만들고 있음.</div>
+        <div class="tag-body">2019년 창업 이후 핀테크·물류·SaaS 기업 48곳에 운영 소프트웨어를 제공함.</div>
       </div>
     </div>
 
     <!-- SLIDE 2: RED STATEMENT (ULTRA LOW) -->
     <div data-hd-skip class="slide slide-red" data-index="1">
-      <div class="red-quote">"기능 수가 아니라 남는 고객 비율로 평가받음."</div>
-      <div class="red-cite">창업 때 정한 원칙. 올해 총 유지율은 94%임.</div>
+      <div class="red-quote">"기능 수보다 고객 유지율로<br>평가받겠습니다."</div>
+      <div class="red-cite">2019년 창업 당시 정한 원칙. 2026 회계연도 총 유지율은 94%임.</div>
     </div>
 
     <!-- SLIDE 3: EXECUTIVE SUMMARY (MEDIUM) -->
     <div class="slide slide-summary hd-slide" data-index="2">
       <div class="hd">
-        <div class="hd-title" data-hd="title">ARR이 24개월 만에 4.6배 늘어 1,240만 달러에 이름</div>
+        <div class="hd-title" data-hd="title">ARR이 24개월 만에 4.6배인 1,240만 달러로 증가함</div>
         <div class="hd-sub" data-hd="sub">회사 개요와 핵심 지표 3개(ARR 증가 배수, 총 유지율, 인력, 2026 회계연도)</div>
       </div>
       <div class="hd-body" data-hd="body">
@@ -707,10 +732,10 @@
           <div class="summary-col">
             <strong>Bold Poster Group</strong>은 엔터프라이즈 고객의 복잡한 운영 업무를 소프트웨어로 옮기는 회사임. 2019년에 창업했고, 지금은 <strong>12개국</strong>의 핀테크·물류·SaaS 고객 <strong>48곳</strong>에 서비스를 제공함.
             <br><br>
-            전략, 디자인, 개발을 한 팀이 맡아 여러 업체를 쓸 때 생기는 인수인계 지연과 지식 유실을 없앰.
+            전략, 디자인, 개발을 한 팀이 맡아 여러 업체를 쓸 때 생기는 인수인계 지연과 지식 유실을 줄임.
           </div>
           <div class="summary-col">
-            올해 <strong>주요 제품 14건</strong>을 출시하고 SOC 2 Type II 인증을 받음. p99 API 응답 시간을 40% 줄였고, 중견기업용 셀프서브 요금제를 새로 냄.
+            올해 <strong>주요 제품 14건</strong>을 출시하고 SOC 2 Type II 인증을 갱신함. p99 API 응답 시간을 40% 줄였고, 중견기업용 셀프서브 요금제를 출시함.
             <br><br>
             런던과 싱가포르 허브로 EMEA·APAC 매출을 키워, 흑자를 유지하면서 2027년 말 ARR <strong>$18M</strong>에 이르는 것을 목표로 함.
           </div>
@@ -719,7 +744,7 @@
           <div class="summary-hl">
             <div class="hl-num">4.6x</div>
             <div class="hl-label">2년간 ARR 증가</div>
-            <div class="hl-body">2024년 말 $2.7M에서 $12.4M으로 늘었고, 같은 기간 흑자로 돌아섬.</div>
+            <div class="hl-body">2024년 말 $2.7M에서 $12.4M으로 늘었고, 같은 기간 흑자로 전환함.</div>
           </div>
           <div class="summary-hl">
             <div class="hl-num">94%</div>
@@ -753,7 +778,7 @@
         <div class="fin-cell">
           <div class="fc-num">18%</div>
           <div class="fc-label">순이익률</div>
-          <div class="fc-body">매출 총이익의 35%를 R&D에 다시 투자하면서도 6분기 연속 흑자를 냄.</div>
+          <div class="fc-body">매출 총이익의 35%를 R&D에 다시 투자하면서도 6분기 연속 흑자를 기록함.</div>
           <div class="fc-micro">EBITDA는 FY25 Q1부터 흑자임.</div>
         </div>
         <div class="fin-cell">
@@ -776,7 +801,7 @@
         </div>
         <div class="fin-cell">
           <div class="fc-num">$18M</div>
-          <div class="fc-label">FY27 매출 목표</div>
+          <div class="fc-label">FY27 ARR 목표</div>
           <div class="fc-body">가중 파이프라인과 현재 수주 속도로 추정한 2027년 말 ARR임. 올해보다 45% 많음.</div>
           <div class="fc-micro">가중 파이프라인은 $31M임.</div>
         </div>
@@ -787,7 +812,7 @@
     <!-- SLIDE 5: BIG STAT (LOW) -->
     <div class="slide slide-stat hd-slide" data-index="4">
       <div class="hd">
-        <div class="hd-title" data-hd="title">고객 만족도가 96%로 4분기 연속 95%를 넘음</div>
+        <div class="hd-title" data-hd="title">고객 만족도가 96%로 4분기 연속 95%를 초과함</div>
         <div class="hd-sub" data-hd="sub">고객 만족도와 운영 지표(%, 고객 수, 국가 수, 분기별 측정)</div>
       </div>
       <div class="hd-body" data-hd="body">
@@ -815,7 +840,7 @@
     <!-- SLIDE 6: SERVICES (HIGH) -->
     <div class="slide slide-services hd-slide" data-index="5">
       <div class="hd">
-        <div class="hd-title" data-hd="title">4개 서비스를 한 팀이 맡아 인수인계 지연을 없앰</div>
+        <div class="hd-title" data-hd="title">4개 서비스를 한 팀이 맡아 인수인계 지연을 줄임</div>
         <div class="hd-sub" data-hd="sub">서비스 라인 4개와 세부 역량</div>
       </div>
       <div class="hd-body" data-hd="body">
@@ -845,7 +870,7 @@
         <div class="svc-card">
           <div class="svc-num">03</div>
           <div class="svc-title">빌드</div>
-          <div class="svc-body">트래픽이 10배 늘어도 버티는 아키텍처와 API, 인프라를 구축함.</div>
+          <div class="svc-body">트래픽이 10배 늘어도 감당하는 아키텍처와 API, 인프라를 구축함.</div>
           <ul class="svc-bullets">
             <li>클라우드 네이티브 아키텍처 설계</li>
             <li>API 개발과 개발자 문서</li>
@@ -894,7 +919,7 @@
           <div class="rm-step">02</div>
           <div class="rm-period">FY25~FY26 · 현재</div>
           <div class="rm-title">확장</div>
-          <div class="rm-body">런던과 싱가포르에 허브를 열고 현지 규제 대응 체계를 갖춤. 파트너 채널을 열고 직접 영업 인력을 늘림.</div>
+          <div class="rm-body">런던과 싱가포르에 허브를 열고 현지 규제 대응 체계를 갖춤. 파트너 채널을 구축하고 직접 영업 인력을 늘림.</div>
           <ul class="rm-bullets">
             <li>2026년 1분기 런던 허브 개설</li>
             <li>2026년 2분기 싱가포르 허브 개설</li>
@@ -907,7 +932,7 @@
           <div class="rm-step">03</div>
           <div class="rm-period">FY27~FY28</div>
           <div class="rm-title">플랫폼화</div>
-          <div class="rm-body">인증받은 외부 개발사와 시스템 통합업체에 핵심 API를 엶. 수익을 나누는 앱 마켓플레이스를 도입함.</div>
+          <div class="rm-body">인증받은 외부 개발사와 시스템 통합업체에 핵심 API를 공개함. 수익을 나누는 앱 마켓플레이스를 도입함.</div>
           <ul class="rm-bullets">
             <li>개발자 포털 및 샌드박스 환경</li>
             <li>수익 공유 앱 마켓플레이스</li>
@@ -935,7 +960,7 @@
     <!-- SLIDE 8: PILLARS (VERY HIGH) -->
     <div class="slide slide-pillars hd-slide" data-index="7" data-hd-nosub>
       <div class="hd">
-        <div class="hd-title" data-hd="title">운영 원칙 3개를 실행 관행 18개로 매주 점검함</div>
+        <div class="hd-title" data-hd="title">운영 원칙 3개를 실행 관행 18개로 구체화함</div>
       </div>
       <div class="hd-body" data-hd="body">
       <div class="pillars-row">
@@ -955,10 +980,10 @@
         <div class="pillar">
           <div class="p-num">02</div>
           <div class="p-title">속도</div>
-          <div class="p-lead">근무 시간을 늘리지 않고 작은 단위 배포와 자동화로 속도를 냄.</div>
+          <div class="p-lead">근무 시간을 늘리지 않고 작은 단위 배포와 자동화로 개발 기간을 단축함.</div>
           <ul class="p-bullets">
             <li>공개 회고가 포함된 2주 단위 스프린트</li>
-            <li>매일 프로덕션을 배포하는 CI/CD</li>
+            <li>매일 프로덕션에 배포하는 CI/CD</li>
             <li>피처 플래그로 단계적 배포</li>
             <li>스프린트마다 고객 피드백 반영</li>
             <li>전체 이해관계자 대상 격주 공개 데모</li>
@@ -968,7 +993,7 @@
         <div class="pillar">
           <div class="p-num">03</div>
           <div class="p-title">신뢰</div>
-          <div class="p-lead">고객과 직원에게 지표와 장애 이력을 숨기지 않고 공개함.</div>
+          <div class="p-lead">고객과 직원에게 지표와 장애 이력을 공개함.</div>
           <ul class="p-bullets">
             <li>실시간 가동률 대시보드 외부 공개</li>
             <li>전체 고객 대상 분기별 비즈니스 리뷰</li>
@@ -1020,7 +1045,7 @@
         <div class="global-card">
           <div class="gc-label">분산형</div>
           <div class="gc-title">원격 네트워크</div>
-          <div class="gc-body">엔지니어링과 디자인 인력이 8개국에 흩어져 있음. 문서로 협업하고 분기마다 한자리에 모임.</div>
+          <div class="gc-body">엔지니어링과 디자인 인력이 8개국에서 근무함. 문서로 협업하고 분기마다 대면 회의를 진행함.</div>
           <div class="gc-stats">
             <div class="gc-stat"><strong>15</strong> 원격 인력</div>
             <div class="gc-stat"><strong>8</strong> 타임존</div>
@@ -1034,7 +1059,7 @@
     <div data-hd-skip class="slide slide-close" data-index="9">
       <div class="close-big">감사합니다</div>
       <div class="close-sub">
-        2027년 1분기 파트너 계약 협의는 아래 메일로 받음.<br>
+        2027년 1분기 파트너 계약은 아래 메일로 문의해 주시기 바랍니다.<br>
         hello@boldpostergroup.example · San Francisco · Worldwide
       </div>
       <div class="close-links">
@@ -1166,7 +1191,7 @@
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1294,7 +1319,8 @@
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1317,6 +1343,20 @@
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

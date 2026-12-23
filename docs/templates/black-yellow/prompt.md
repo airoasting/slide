@@ -324,7 +324,7 @@
               </tbody>
             </table>
             <div class="side">
-              <div class="side-item"><span class="kicker">이번 건 전담</span><div class="side-val">12<small>명</small></div><p class="side-txt">12주 동안 이 일만 맡음. 디렉터 2명 겸임</p></div>
+              <div class="side-item"><span class="kicker">이번 건 전담</span><div class="side-val">12<small>명</small></div><p class="side-txt">12주 동안 이 과제만 전담함. 디렉터 2명 겸임</p></div>
               <div class="side-item"><span class="kicker">동시 진행 상한</span><div class="side-val">3<small>건</small></div><p class="side-txt">디렉터 1명이 함께 맡는 프로젝트 수. 박서윤 디렉터는 이번 건 포함 3건</p></div>
               <div class="side-item"><span class="kicker">온담식품 리뉴얼 참여</span><div class="side-val">6<small>명</small></div><p class="side-txt">14명 중 6명이 같은 일을 먼저 수행함. 전략 2명, 아이덴티티 3명, 디렉터 1명</p></div>
             </div>

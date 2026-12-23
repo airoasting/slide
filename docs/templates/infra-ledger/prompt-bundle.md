@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -141,7 +141,7 @@
 - 차트 수치는 `<script>` 맨 위 `DATA` 블록 하나에서만 고친다. 렌더 함수마다 좌표 공식이 주석으로 붙어 있다(예: `y(%) = 100 − v ÷ max × 100`).
 - 축의 최대·최소, 눈금, 행 간격은 손으로 적지 않는다. 분배 축 최대는 최댓값 + 0.5를 올림, 폭포 축 최대는 가장 큰 합계 막대, 점도표 하한은 최솟값 − 1을 5 단위로 내림, 브리지 축은 누계 최저·최고에서 한 눈금씩 띄운 값, 토네이도 반폭은 최대 영향을 0.1 단위로 올리고 0.05를 더한 값이다. 행 간격은 `100 ÷ n`, 간트 행 높이는 `46cqh ÷ 행 수`다.
 - 펀드 가동률 목표는 자산별 목표의 투자금 가중 평균으로 맞춘다(예시: Σ(inv × target) ÷ 7,200 = 97.5%). EBITDA는 펀드 지분 해당분 기준이며, 원장 주기에 지분율 반영을 밝힌다.
-- 마무리의 목표 구성 식에는 증감 항목마다 산식 근거를 주기로 단다(예시: 물류 회복분 = 늘어날 임대료 연 9.4억 원 × 6/12 ÷ 납입 7,200억 원 = 0.07%p).
+- 마무리의 목표 구성 식에는 증감 항목마다 산식 근거를 주기로 단다(예시: 물류 회복분 = 임대료 증가분 연 9.4억 원 × 6/12 ÷ 납입 7,200억 원 = 0.07%p).
 - 다음 해 목표의 증감 항목은 조치 기한만큼만 반영한다. 6월에 회복하는 항목은 7~12월 6개월분만, 1월에 끝나는 조치는 1년치를 넣는다. 합계를 반올림해 목표로 둘 때는 주기에 그 사실을 적는다(예시: 합계 6.14%를 반올림해 목표 6.1%).
 - 민감도 기준값은 다음 해 목표(이미 정한 조치를 반영한 값)다. 헤드라인은 조치 반영 후 영향을 쓰고, 조치하지 않을 때의 영향은 측면 판에 비교값으로 둔다. 토네이도 행은 영향이 큰 순서로 적는다.
 
@@ -191,7 +191,7 @@
 - 키커 `.kicker`: 영문 대문자 섹션 이름(`<b>`) + 한글 내용 라벨. 명사구다.
 - 헤드라인 `.hl`: 주장 하나, 36자 이하(공백 제외), `~함`/`~임`으로 끝난다. 숫자를 넣는다.
 - 헤드라인은 한 줄을 원칙으로 한다(1600 기준 공백 제외 약 36자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 서브타이틀이나 차트에 이미 있는 기간, 단위, 수식어와 "~을 통해", "~에 따라" 같은 연결구를 빼서 뜻과 핵심 숫자를 지키며 줄인다. 문장을 바꾸면 아젠다, 요약 장에 같은 내용이 있는지 보고 함께 맞춘다. 표지와 마무리 장(data-hd-skip)은 예외다.
-  - 좋은 예: "6개 자산 중 당진 물류센터만 가동률 목표에 못 미침", "고정금리로 전환하면 금리 100bp 상승 영향이 −0.15%p로 줄어듦"
+  - 좋은 예: "6개 자산 중 당진 물류센터만 가동률 목표에 미달함", "고정금리로 전환하면 금리 100bp 상승 영향이 −0.15%p로 축소됨"
   - 큰 숫자 접미사 금지: "6.1%임"처럼 히어로 숫자에 "임"을 붙이지 않는다. 헤드라인은 문장 한 줄로 쓰고, 히어로 숫자(`.cl-fig`)는 그 아래 따로 둔다.
   - 나쁜 예: "자산별 가동률 현황"(명사구), "운영이 성과를 이끌었음"(도구 명사에 사람 동사), "가동률 목표 미달 자산은 당진 물류센터 1곳임"(빈 명사로 끝맺음. 동사로 끝낼 수 있으면 동사로 끝냄)
 - 서브타이틀 `.sub`: 명사형이다. 문장이 아니고 `~함`, `~임`, `~다` 같은 종결이 없다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 1줄에 적는다. 좋은 예: "연간 분배수익률 이력과 2027년 목표(%, 납입 투자금 대비, 2022~2027년)", "자산별 가동률과 목표, 전년 대비 변화(%, %p, 2025년과 2026년)". 나쁜 예: "원리금 330억 원 대비 상환 여력(DSCR)은 2.35배로 약정 하한 1.20배를 넘음"(문장).
@@ -308,7 +308,7 @@
 - 서브타이틀을 문장으로 쓰거나 해설("~한 상황임"), 메타 문장("아래 표 참고")을 쓰기.
 - 측면 판 숫자와 차트 숫자가 어긋나기(예: 가중 평균 97.1%와 원장 합계).
 - 1cqw보다 작은 라벨, `--g2` 색의 텍스트.
-- 줄표(em dash, en dash) 사용, `~습니다`/`~입니다`/`~합니다` 종결을 슬라이드에 쓰기.
+- 줄표(em dash, en dash) 사용, `~습니다`/`~입니다`/`~합니다` 종결을 슬라이드에 쓰기(직접 인용, 편지, 사과, 감사는 예외로 `~습니다`).
 - 마무리를 "감사합니다"로 닫기.
 
 ## 9. 출력 계약
@@ -355,7 +355,7 @@ PPTX 모드에서는 다음을 더 본다.
 
 - 배경 `RGBColor(0xF4,0xF3,0xEE)`, 잉크 `0x15,0x15,0x15`, 보조 텍스트 `0x5C,0x5C,0x58`, 보조 선 `0xA9,0xA8,0xA2`, 격자 `0xDA,0xD8,0xD0`, 면 `0xE7,0xE5,0xDC`, 강조 `0x0E,0x6B,0x4C`, 강조 면 `0xD7,0xE8,0xDF`.
 - 폰트: 모든 글자를 `Pretendard` 하나로 쓴다. 각 run의 `<a:latin>`과 `<a:ea>`를 모두 Pretendard로 지정한다. 헤드라인 Bold, 라벨 SemiBold, 본문 Regular다.
-- 크기 환산: 1cqw = 13.333in ÷ 100 = 0.133in ≈ 9.6pt. 헤드라인 22pt, 서브타이틀 11.5pt, 본문 10pt, 라벨 9pt 이상.
+- 크기 환산: 1cqw = 13.333in ÷ 100 = 0.133in ≈ 9.6pt. 표지 제목 44pt, 헤드라인 26pt, 서브타이틀 13.5pt, 본문 10pt, 라벨 9pt 이상.
 
 ### 10.3 데코레이션 매핑
 
@@ -795,7 +795,7 @@ PPTX 모드에서는 다음을 더 본다.
       <div class="lockup">AI ROASTING</div>
       <div class="cv-kicker">한빛인프라자산운용 · 2026 LP 연례 총회</div>
       <h1 class="cv-title">코어인프라 2호<br>2026 운용 보고</h1>
-      <p class="cv-sub">6개 자산 EBITDA 880억 원, 분배수익률 <span class="acc">6.0%</span>로 연초 목표를 넘음</p>
+      <p class="cv-sub">6개 자산 EBITDA 880억 원, 분배수익률 <span class="acc">6.0%</span>로 연초 목표를 초과함</p>
       <div class="cv-meta">
         <div><div class="lab">펀드 약정</div><div class="v">8,000억 원</div></div>
         <div><div class="lab">납입 투자금</div><div class="v">7,200억 원</div></div>
@@ -824,7 +824,7 @@ PPTX 모드에서는 다음을 더 본다.
   <div class="sheet">
     <div class="hd">
       <div class="kicker"><b>SUMMARY</b><span>핵심 지표 점검</span></div>
-      <h2 class="hl" data-hd="title">올해 핵심 지표 4개 중 3개가 연초 목표를 넘음</h2>
+      <h2 class="hl" data-hd="title">올해 핵심 지표 4개 중 3개가 연초 목표를 초과함</h2>
       <p class="sub" data-hd="sub">핵심 지표 4개의 실적과 목표, 아젠다(2026년 11월 30일 기준)</p>
       <div class="hd-rule"></div>
     </div>
@@ -835,7 +835,7 @@ PPTX 모드에서는 다음을 더 본다.
           <div class="idx-head"><span class="lab">아젠다 · Agenda</span><span class="lab">항목과 핵심 수치</span></div>
           <div class="idx-list" id="sheet-index"></div>
           <div class="fund" id="fund"></div>
-          <div class="cb-key"><span class="cb"><span>A2</span><span data-ref="s-ops"></span></span><div class="note"><b>상세 기호 읽는 법</b><br>위 칸은 자산 ID, 아래 칸은 상세 시트 번호임</div></div>
+          <div class="cb-key"><span class="cb"><span>A2</span><span data-ref="s-ops"></span></span><div class="note"><b>상세 기호 표기 기준</b><br>위 칸은 자산 ID, 아래 칸은 상세 시트 번호임</div></div>
         </div>
       </div>
     </div>
@@ -868,7 +868,7 @@ PPTX 모드에서는 다음을 더 본다.
   <div class="sheet">
     <div class="hd">
       <div class="kicker"><b>DISTRIBUTION</b><span>분배수익률 이력</span></div>
-      <h2 class="hl" data-hd="title">분배수익률은 4년 동안 1.9%p 올라 6.0%가 됨</h2>
+      <h2 class="hl" data-hd="title">분배수익률은 4년 동안 1.9%p 상승해 6.0%를 기록함</h2>
       <p class="sub" data-hd="sub">연간 분배수익률 이력과 2027년 목표(%, 납입 투자금 대비, 2022~2027년)</p>
       <div class="hd-rule"></div>
     </div>
@@ -884,7 +884,7 @@ PPTX 모드에서는 다음을 더 본다.
         <div class="kv"><span class="k">연초 목표</span><span class="v">5.8%</span></div>
         <div class="kv"><span class="k">2022년 대비</span><span class="v">+1.9%p</span></div>
         <div class="kv" style="border-bottom:1px solid var(--g3)"><span class="k">2027년 목표</span><span class="v">6.1%</span></div>
-        <div class="notes"><div class="lab">Notes · 주기</div><ol><li>분배수익률은 2022년 이후 4년 연속 올랐음</li><li>2027년 목표 6.1%는 신규 투자 800억 원을 뺀 값임</li></ol></div>
+        <div class="notes"><div class="lab">Notes · 주기</div><ol><li>분배수익률은 2022년 이후 4년 연속 상승함</li><li>2027년 목표 6.1%는 신규 투자 800억 원을 제외한 값임</li></ol></div>
       </div>
     </div>
     <div class="tb">
@@ -898,7 +898,7 @@ PPTX 모드에서는 다음을 더 본다.
   <div class="sheet">
     <div class="hd">
       <div class="kicker"><b>CASH FLOW</b><span>EBITDA에서 분배까지</span></div>
-      <h2 class="hl" data-hd="title">EBITDA 880억 원 중 432억 원이 LP 분배금이 됨</h2>
+      <h2 class="hl" data-hd="title">EBITDA 880억 원 중 432억 원을 LP에 분배함</h2>
       <p class="sub" data-hd="sub">EBITDA에서 LP 분배까지 현금 흐름과 부채 상환 여력(억 원, 2026년 연환산)</p>
       <div class="hd-rule"></div>
     </div>
@@ -912,7 +912,7 @@ PPTX 모드에서는 다음을 더 본다.
         <div class="kv"><span class="k">원리금(이자 + 원금)</span><span class="v">330억 원</span></div>
         <div class="kv"><span class="k">약정 하한</span><span class="v">1.20배</span></div>
         <div class="kv" style="border-bottom:1px solid var(--g3)"><span class="k">분배 전환율</span><span class="v acc">49.1%</span></div>
-        <div class="notes"><div class="lab">Notes · 주기</div><ol><li>유보 적립 15억 원은 대수선 충당금임</li><li>분배금 432억 원은 2026년 12월 20일 지급 예정임</li></ol></div>
+        <div class="notes"><div class="lab">Notes · 주기</div><ol><li>유보 적립 15억 원은 대수선 충당금임</li><li>분배금 432억 원은 2026년 12월 21일 지급 예정임</li></ol></div>
       </div>
     </div>
     <div class="tb">
@@ -926,7 +926,7 @@ PPTX 모드에서는 다음을 더 본다.
   <div class="sheet">
     <div class="hd">
       <div class="kicker"><b>OPERATIONS</b><span>자산별 가동률과 목표</span></div>
-      <h2 class="hl" data-hd="title">6개 자산 중 당진 물류센터만 가동률 목표에 못 미침</h2>
+      <h2 class="hl" data-hd="title">6개 자산 중 당진 물류센터만 가동률 목표에 미달함</h2>
       <p class="sub" data-hd="sub">자산별 가동률과 목표, 전년 대비 변화(%, %p, 2025년과 2026년)</p>
       <div class="hd-rule"></div>
     </div>
@@ -941,7 +941,7 @@ PPTX 모드에서는 다음을 더 본다.
         <div class="kv"><span class="k">물류센터 임대율</span><span class="v acc">88.6%</span></div>
         <div class="kv"><span class="k">물류센터 목표</span><span class="v">95.0%</span></div>
         <div class="kv" style="border-bottom:1px solid var(--g3)"><span class="k">목표 달성 시 가중 평균</span><span class="v">97.9%</span></div>
-        <div class="notes"><div class="lab">Notes · 주기</div><ol><li>물류센터는 2026년 7월 임차인 1곳의 계약이 끝나 공실이 생김</li><li>후속 임차인 2곳과 협의하고 있음</li></ol></div>
+        <div class="notes"><div class="lab">Notes · 주기</div><ol><li>물류센터는 2026년 7월 임차인 1곳의 계약이 종료되어 공실이 발생함</li><li>후속 임차인 2곳과 협의 중임</li></ol></div>
       </div>
     </div>
     <div class="tb">
@@ -955,7 +955,7 @@ PPTX 모드에서는 다음을 더 본다.
   <div class="sheet">
     <div class="hd">
       <div class="kicker"><b>NAV BRIDGE</b><span>순자산가치 변동</span></div>
-      <h2 class="hl" data-hd="title">NAV 수익률은 7.4%로 목표 7.0%를 넘음</h2>
+      <h2 class="hl" data-hd="title">NAV 수익률은 7.4%로 목표 7.0%를 초과함</h2>
       <p class="sub" data-hd="sub">기초 NAV에서 기말 NAV까지 변동 요인(억 원, 2026년)</p>
       <div class="hd-rule"></div>
     </div>
@@ -975,7 +975,7 @@ PPTX 모드에서는 다음을 더 본다.
   <div class="sheet">
     <div class="hd">
       <div class="kicker"><b>RISK</b><span>2027년 분배수익률 민감도</span></div>
-      <h2 class="hl" data-hd="title">고정금리로 전환하면 금리 100bp 상승 영향이 −0.15%p로 줄어듦</h2>
+      <h2 class="hl" data-hd="title">고정금리로 전환하면 금리 100bp 상승 영향이 −0.15%p로 축소됨</h2>
       <p class="sub" data-hd="sub">변수별 2027년 분배수익률 민감도(%p, 기준 6.1%)</p>
       <div class="hd-rule"></div>
     </div>
@@ -985,12 +985,12 @@ PPTX 모드에서는 다음을 더 본다.
       <div class="side" style="width:25cqw">
         <div class="lab-k">조치하지 않을 때</div>
         <div class="big">−0.29<small>%p</small></div>
-        <div class="note" style="margin:1cqh 0 2cqh">변동금리 2,100억 원을 그대로 둘 때의 영향</div>
+        <div class="note" style="margin:1cqh 0 2cqh">변동금리 2,100억 원을 그대로 유지할 때의 영향</div>
         <div class="kv"><span class="k">전환 전 변동금리 차입</span><span class="v">2,100억 원</span></div>
         <div class="kv"><span class="k">전환 후 변동금리 차입</span><span class="v">1,100억 원</span></div>
         <div class="kv"><span class="k">전환 후 영향(차트 반영)</span><span class="v acc">−0.15%p</span></div>
         <div class="kv" style="border-bottom:1px solid var(--g3)"><span class="k">전환 예정</span><span class="v">2027년 1월</span></div>
-        <div class="notes"><div class="lab">Notes · 주기</div><ol><li>변수는 하나씩 따로 움직인다고 가정함</li><li>전환 후 금리와 통행량이 함께 악화하면 영향이 −0.36%p로 커짐</li></ol></div>
+        <div class="notes"><div class="lab">Notes · 주기</div><ol><li>변수는 한 번에 하나씩만 변한다고 가정함</li><li>전환 후 금리와 통행량이 함께 악화하면 영향이 −0.36%p로 커짐</li></ol></div>
       </div>
     </div>
     <div class="tb">
@@ -1028,7 +1028,7 @@ PPTX 모드에서는 다음을 더 본다.
       <div class="cl">
         <div style="display:flex;flex-direction:column">
           <div class="kicker"><b>CONCLUSION</b><span>2027년 운용 목표</span></div>
-          <h2 class="cl-hl">2027년 분배수익률 목표를 6.1%로 정함</h2>
+          <h2 class="cl-hl">2027년 분배수익률 목표를 6.1%로 설정함</h2>
           <div class="cl-fig acc" aria-hidden="true">6.1<small>%</small></div>
           <p class="cl-sub">1월 고정금리 전환과 6월 물류센터 임대율 95% 회복을 전제로 함</p>
           <div class="lab-k" style="margin-top:auto">2027년 목표 구성 (분배수익률, 단위 %p)</div>
@@ -1043,7 +1043,7 @@ PPTX 모드에서는 다음을 더 본다.
             <i>=</i>
             <div class="key"><span class="k">2027 합계</span><span class="v">6.14%</span></div>
           </div>
-          <div class="note" style="margin-top:1.4cqh">물류 회복분: 늘어날 임대료 9.4억 원 × 6/12 ÷ 납입 7,200억 원<br>(9.4억 원 = 연 임대료 130억 원 × 6.4%p ÷ 88.6%, 7~12월분만 반영)<br>물가 연동분: 연동 대상 수입 430억 원 × 물가 가정 2.0% ÷ 7,200억 원<br>금리 전환분: 1,000억 원 × 고정·변동 금리 차 0.36%p ÷ 7,200억 원<br>합계 6.14%를 반올림해 목표를 6.1%로 둠. 다른 비용 변화는 없다고 가정함</div>
+          <div class="note" style="margin-top:1.4cqh">물류 회복분: 임대료 증가분 9.4억 원 × 6/12 ÷ 납입 7,200억 원<br>(9.4억 원 = 연 임대료 130억 원 × 6.4%p ÷ 88.6%, 7~12월분만 반영)<br>물가 연동분: 연동 대상 수입 430억 원 × 물가 가정 2.0% ÷ 7,200억 원<br>금리 전환분: 1,000억 원 × 고정·변동 금리 차 0.36%p ÷ 7,200억 원<br>합계 6.14%를 반올림해 목표를 6.1%로 설정함. 다른 비용 변화는 없다고 가정함</div>
           <div class="cl-res">
             <div><div class="lab">2026 분배수익률</div><div class="v">6.0<small>%</small></div></div>
             <div><div class="lab">2026 DSCR</div><div class="v">2.35<small>배</small></div></div>
@@ -1530,7 +1530,7 @@ slides.forEach((s, i) => {
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1658,7 +1658,8 @@ slides.forEach((s, i) => {
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1681,6 +1682,20 @@ slides.forEach((s, i) => {
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

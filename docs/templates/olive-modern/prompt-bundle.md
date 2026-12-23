@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -152,7 +152,7 @@
 
 ## 3. 슬라이드 레이아웃 카탈로그
 
-견본 덱은 17장이다. 이야기는 가상의 공방 도구 회사 결공방이 커팅 매트 결매트를 낸 지 90일 뒤, 7월 경영회의에 판매처 확대(120곳에서 300곳)와 2호 생산 라인 투자 3억&nbsp;원, 2027년 마케팅 2.0억&nbsp;원을 함께 요청하는 보고다. 순서는 표지, 요약(결론 먼저), 장 I 판매 성과, 장 II 제품과 품질, 장 III 확대안, 마무리다. 장마다 다른 시각 장치를 쓴다. 사용자 내용을 어느 레이아웃에 놓을지 먼저 정하고, 필요하면 같은 레이아웃을 복제하거나 §6 규칙으로 새로 만든다.
+견본 덱은 17장이다. 이야기는 가상의 공방 도구 회사 결공방이 커팅 매트 결매트를 낸 지 90일 뒤, 8월 경영회의에 판매처 확대(120곳에서 300곳)와 2호 생산 라인 투자 3억&nbsp;원, 2027년 마케팅 2.0억&nbsp;원을 함께 요청하는 보고다. 순서는 표지, 요약(결론 먼저), 장 I 판매 성과, 장 II 제품과 품질, 장 III 확대안, 마무리다. 장마다 다른 시각 장치를 쓴다. 사용자 내용을 어느 레이아웃에 놓을지 먼저 정하고, 필요하면 같은 레이아웃을 복제하거나 §6 규칙으로 새로 만든다.
 
 | # | 레이아웃 | 핵심 클래스 | 테마 | 시각 장치와 용도 |
 |---|---|---|---|---|
@@ -170,7 +170,7 @@
 | 12 | 장 구분 | `.slide--chapter` | 녹색 | 3번과 같음 |
 | 13 | 조건 게이지 | `.slide--gauge` `.gauges` | 크림 | 선결 조건 4행(생산 능력은 확대 단계별로 정의). 행마다 조건 이름과 정의, 불릿 게이지(충족 구간 띠, 기준 세로선, 실적 막대, 눈금 세 개), 큰 실적 값, 판정 태그 `.tag` + 아래 녹색 주의 띠 `.gnote`(마지막 단계의 수요와 능력 차이, 그 대응) |
 | 14 | 수요 막대와 능력 계단선 | `.slide--chart` `.steps` | 녹색 | 월별 예상 수요 막대 8개(확대 시점 `+60` 크림 알약을 막대 아래쪽 안에), 생산 능력 계단선(2월과 3월 막대 사이 x 770에서 4,500장으로 오름), 3월 칸의 잔업 3,100장 점선(3월 막대를 가로질러 부족 80장이 보임, 범례에 점선 항목), 해 구분 점선, 막대 아래 판매처 수 + 오른쪽 세로 단계 목록 4단계(9월 1차, 11월 점검과 발주 판단(9장 미만이면 2차 축소, 11장 이상이면 발주, 두 기준을 함께 적음), 12월 2차(1차 점검 통과 시), 3월 3차와 2호 라인 가동) |
-| 15 | 워터폴, 대안 비교표, 가정표 | `.slide--waterfall` `.alt` `.assume` | 크림 | 왼쪽 위 매출에서 영업이익까지 8단계(소계 녹색, 차감 모래색, 결과 주황), 단계 사이 점선, 매출 대비 비율 줄 / 왼쪽 아래 투자 대안 비교표 4행 4열(조건부 발주 제안, 잔업, 3차 연기, 2분기로 판단 미룸. 제안안 열 크림 보조 면, 머리에 "미달 시 잔업안과 같음")과 표 아래 위아래 24px을 띄운 선택 이유 한 줄(미룸안 대비 피하는 손실과 조건의 역할, 차이가 작으면 작다고 씀). 연기안 손실의 가정과 잔업 수당 제외는 각주로 내림 + 오른쪽 가정 목록 7행(판매 수량, 판매가, 장당 공헌이익, 신규 점포 13장일 때의 회수, 발주 기준 11장(허용 회수 4년 이내, 10장이면 5.7년), 성장 없음일 때의 회수, 마지막 행 이익률 큰 값) |
+| 15 | 워터폴, 대안 비교표, 가정표 | `.slide--waterfall` `.alt` `.assume` | 크림 | 왼쪽 위 매출에서 영업이익까지 8단계(소계 녹색, 차감 모래색, 결과 주황), 단계 사이 점선, 매출 대비 비율 줄 / 왼쪽 아래 투자 대안 비교표 4행 4열(조건부 발주 제안, 잔업, 3차 연기, 2분기로 판단 연기. 제안안 열 크림 보조 면, 머리에 "미달 시 잔업안과 같음")과 표 아래 위아래 24px을 띄운 선택 이유 한 줄(미룸안 대비 피하는 손실과 조건의 역할, 차이가 작으면 작다고 씀). 연기안 손실의 가정과 잔업 수당 제외는 각주로 내림 + 오른쪽 가정 목록 7행(판매 수량, 판매가, 장당 공헌이익, 신규 점포 13장일 때의 회수, 발주 기준 11장(허용 회수 4년 이내, 10장이면 5.7년), 성장 없음일 때의 회수, 마지막 행 이익률 큰 값) |
 | 16 | 위험 매트릭스와 등록부 | `.slide--risk` `.risk` | 녹색 | 3×3 매트릭스(가능성 × 영향, 위험 높은 칸일수록 나무색이 진함, 번호 원) + 위험 표 5행(번호, 위험, 조기 신호, 대응, 가장 큰 위험 행 강조), 표 아래 수치 띠 3칸(판정일, 대안의 손실, 대안의 한계). 표 마지막 행은 아래 선을 지워 수치 띠와 붙어 보이지 않게 함 |
 | 17 | 마무리 | `.slide--end` | 녹색 | 자 눈금, `h1` 결론 두 줄, 결정 카드 3장 `.decide`(번호, 큰 값, 설명 2줄, 근거 1줄, 카드 높이 약 250px)와 같은 줄 오른쪽 크림 정보 카드(담당자 한 줄, 첨부 3건 한 행, 조건부 결정의 미달 시 처리와 판정 주체 한 행. 위아래 끝을 결정 카드와 맞춤). 머리말은 y 약 173, 크림 정보 카드(담당, 첨부 3개), 아래 다음 일정 6단계 `.next`(조건이 붙는 단계는 "발주 판단"처럼 판단 시점을 적음) |
 
@@ -178,7 +178,7 @@
 
 - 결론과 요청은 2장 요약에 먼저 둔다. 결론 한 문장, 목표 대비 진행 막대, 핵심 수치 4개, 근거 표 4행(장 셋과 요청 사항)이 한 장에 들어가야 한다.
 - 시간에 따라 쌓이는 실적과 계획은 4번(누적 선과 기간별 막대), 대상 여럿을 지표 여럿으로 비교하면 5번 표, 이유와 구성처럼 비중 두 묶음은 6번 가로 막대와 도넛을 쓴다.
-- 고객의 말은 7번이다. 인용은 실제 응답만 쓰고, 화자는 직군과 조사 이름으로 적는다. 사람 이름을 지어내지 않는다.
+- 고객 의견은 7번이다. 인용은 실제 응답만 쓰고, 화자는 직군과 조사 이름으로 적는다. 사람 이름을 지어내지 않는다.
 - 제품의 구조와 사양은 9번 단면 도식이다. 사진이 없으면 사진 자리표시 상자를 두지 말고 단면, 분해도, 치수 도식으로 그린다.
 - 시험 결과처럼 대상 4~6개의 한 지표는 10번, 기존 제품과 자사 제품의 여러 지표는 11번이다.
 - 통과 기준이 있는 점검은 13번 게이지, 수요와 공급 능력의 시점 비교는 14번, 손익의 단계 분해는 15번 워터폴, 위험은 16번이다.
@@ -208,7 +208,7 @@
 | 13 | 게이지 | 막대 폭(%) = (실적 - 최솟값) ÷ (최댓값 - 최솟값) × 100. 기준선 left도 같은 식 |
 | 14 | 수요 막대 | y = 400 - 장 × 0.07(5,000 = y 50), 중심 x = 120 + 월 순번 × 100. 수요 = 120곳 × 13장(90일 점포당 월 평균) + 신규 판매처 × 9장(보수 가정, 기존의 70%. 첫 4주 실적은 1,050장 ÷ 84곳 ÷ 27일 × 30일 = 13.9장). 값 라벨이 능력선과 8px 안이면 막대 안에 쓴다 |
 | 15 | 워터폴 | viewBox 912 × 276. y = 216 - 억 원 × 7.6(25억 = y 26), 중심 x = 110 + 순번 × 104, 단계 이름 y 240, 매출 대비 비율 y 268(두 줄 간격 28). 검산 24.5 - 12.7 = 11.8, 11.8 - 3.7 - 2.0 - 1.2 - 0.5 = 4.4. 감가상각 0.5 = 3억 원 ÷ 5년 × 10개월(3월 가동) ÷ 12 |
-| 15 | 대안 비교 | 장당 공헌이익 = 66,200 × (1 - 52% - 15%) - 물류 3,236원(1.2억 원 ÷ 37,080장) = 18,610원. 라인 없이 잔업(월 100장)으로 버티면 부족 (3,180 - 3,100) × 10개월 = 800장, 0.15억 원. 잔업 수당은 빠져 있어 잔업안이 실제보다 싸게 보인다고 표 아래에 밝힌다. 3차 연기는 60곳 × 9장 × 10개월 = 5,400장, 1.00억 원(3월 이후 공급 3,000장, 잔업 불필요), 2028년 손실은 2028년에 3차를 진행한다고 본 값. 2분기로 판단을 미루면 7월 발주, 10월 가동, 부족 80장 × 7개월 = 560장, 0.10억 원. 2028년 성장 가정(300곳 × 13장 = 3,900장)에서 연 부족 9,600장, 1.79억 원. 회수(3월 가동부터) = 10 + (3 - 0.15) ÷ 1.79 × 12 = 29개월. 신규 11장이면 월 3,540장, 연 손실 (3,540 - 3,100) × 12 × 18,610원 = 0.98억 원, 회수 10 + 2.85 ÷ 0.98 × 12 = 45개월(3.7년). 10장이면 5.7년이라 발주 조건을 11장으로 둔다. 성장이 없으면 3 ÷ (80 × 12 × 18,610원) = 약 17년 |
+| 15 | 대안 비교 | 장당 공헌이익 = 66,200 × (1 - 52% - 15%) - 물류 3,236원(1.2억 원 ÷ 37,080장) = 18,610원. 라인 없이 잔업(월 100장)으로 운영하면 부족 (3,180 - 3,100) × 10개월 = 800장, 0.15억 원. 잔업 수당은 빠져 있어 잔업안이 실제보다 싸게 보인다고 표 아래에 밝힌다. 3차 연기는 60곳 × 9장 × 10개월 = 5,400장, 1.00억 원(3월 이후 공급 3,000장, 잔업 불필요), 2028년 손실은 2028년에 3차를 진행한다고 본 값. 2분기로 판단을 연기하면 7월 발주, 10월 가동, 부족 80장 × 7개월 = 560장, 0.10억 원. 2028년 성장 가정(300곳 × 13장 = 3,900장)에서 연 부족 9,600장, 1.79억 원. 회수(3월 가동부터) = 10 + (3 - 0.15) ÷ 1.79 × 12 = 29개월. 신규 11장이면 월 3,540장, 연 손실 (3,540 - 3,100) × 12 × 18,610원 = 0.98억 원, 회수 10 + 2.85 ÷ 0.98 × 12 = 45개월(3.7년). 10장이면 5.7년이라 발주 조건을 11장으로 둔다. 성장이 없으면 3 ÷ (80 × 12 × 18,610원) = 약 17년 |
 | 16 | 매트릭스 | viewBox 496 × 479(화면 31cqw). 칸 136 × 130, x = 78 + 가능성 단계 × 136, y = 34 + (2 - 영향 단계) × 130. 축 이름 "영향"은 돌리지 않고 세로축 위에 가로로 둔다 |
 
 SVG의 viewBox 폭은 반드시 화면 폭(px)과 같게 둔다. 다르면 글자가 축소되어 15px 아래로 내려간다. 새 데이터를 넣을 때는 최댓값이 축 위쪽 80~90%에 오도록 배율을 다시 정하고, 주석의 공식도 함께 고친다. 막대, 점, 조각의 합계는 표와 본문의 합계와 같아야 한다.
@@ -231,7 +231,7 @@ d = "M150,10 A140,140 0 0 1 268.2,225 L220.9,195 A84,84 0 0 0 150,66 Z"
 
 ## 4. 콘텐츠 작성 규칙
 
-톤은 따뜻하지만 단정한 보고서 문체다. 재료와 시험값, 고객의 말을 근거로 세우고, 강조는 한 단어나 한 숫자를 주황으로 띄우는 것으로 끝낸다.
+톤은 따뜻하지만 단정한 보고서 문체다. 재료와 시험값, 고객 의견을 근거로 세우고, 강조는 한 단어나 한 숫자를 주황으로 띄우는 것으로 끝낸다.
 
 ### 4.1 헤드라인
 
@@ -239,8 +239,8 @@ d = "M150,10 A140,140 0 0 1 268.2,225 L220.9,195 A84,84 0 0 0 150,66 Z"
 - 종결은 `~함` 또는 `~임` 둘뿐이다. `~음`, `~움`, `~남`, `~짐`, `~됨`, `~림`, `~춤`으로 끝내지 않는다. "늘림"은 "늘려 진행함", "막음"은 "해결함", "갖춤"은 "충족함"처럼 고친다.
 - 좋은 예: "출시 90일 누적 판매 4,700장으로 계획의 2.4배임", "판매처 확대는 9월부터 60곳씩 3차례로 나눠 진행함", "가장 큰 위험은 2호 라인 지연이며 잔업으로 3차를 예정대로 진행함".
 - 나쁜 예: "판매 성과"(명사구), "판매처를 300곳으로 확대됨"(종결 위반), "결매트 소개"(자기 설명).
-- 투자 근거는 "투자했을 때"와 "투자하지 않고 버틸 때(잔업, 외주, 연기)"의 차이, 곧 증분으로 계산한다. 증분만으로 회수가 길면 숨기지 않고, 성장 가정을 따로 밝혀 가정이 있을 때와 없을 때의 회수를 함께 적는다.
-- 결론은 근거가 받쳐 주는 만큼만 쓴다. 조건 일부만 충족했으면 "모두 충족함"이라 쓰지 않고, 충족한 범위와 전제를 함께 적는다(예: "판매처는 300곳으로 늘리고 2호 라인은 조건부로 발주함"). 표의 대안 비교가 가리키는 결론과 다른 장의 대응이 어긋나지 않게 한다(잔업이 연기보다 싸면 지연 대응은 잔업으로 적음).
+- 투자 근거는 "투자했을 때"와 "투자하지 않고 운영할 때(잔업, 외주, 연기)"의 차이, 곧 증분으로 계산한다. 증분만으로 회수가 길면 숨기지 않고, 성장 가정을 따로 밝혀 가정이 있을 때와 없을 때의 회수를 함께 적는다.
+- 결론은 근거가 받쳐 주는 만큼만 쓴다. 조건 일부만 충족했으면 "모두 충족함"이라 쓰지 않고, 충족한 범위와 전제를 함께 적는다(예: "판매처 300곳 확대와 2호 라인 조건부 발주를 제안함"). 표의 대안 비교가 가리키는 결론과 다른 장의 대응이 어긋나지 않게 한다(잔업이 연기보다 싸면 지연 대응은 잔업으로 적음).
 - 강조는 `<em>` 하나다. 결론의 핵심 숫자나 단어를 감싼다.
 - 실측 폭: 견본 헤드라인 11개는 공백 뺀 18~29자이고, 폭은 780~1,206px이다. 글자당 약 40~43px이다. 쓸 수 있는 폭은 1,408px이므로 공백 뺀 30자(약 1,280px)를 상한으로 잡는다. 넘으면 서브타이틀에 이미 있는 기간, 단위, 수식어를 덜어 낸다. 글자 크기를 줄여 맞추지 않는다.
 - 장 구분 제목과 마무리 제목도 같은 종결 규칙을 따른다. 표지 제목 `.display`만 제품 이름과 시점 같은 명사구(예: "결매트 출시 90일")로 쓴다.
@@ -323,7 +323,7 @@ d = "M150,10 A140,140 0 0 1 268.2,225 L220.9,195 A84,84 0 0 0 150,66 Z"
 
 - 문장으로 읽히는 자리(헤드라인, 장 구분과 마무리 제목, 리드, 곁 패널 설명, 요약 근거 문장, 주의 띠, 단계 설명, 결정 카드 설명)는 `~함` 또는 `~임`으로만 끝낸다. `~음`, `~남`, `~묾`, `~봄`, `~림`, `~됨`, `~김`, `~짐`으로 끝내지 않는다. "늘어남"은 "증가함", "머묾"은 "이내임", "넘음"은 "충족함"이나 "많은 수준임", "봄"은 "정함", "늘림"은 "확대함", "미룸"은 "연기함"으로 고친다.
 - 명사형으로 끝내도 되는 자리는 라벨, 표 머리와 셀, 표 첫 열의 측정 조건, 축 이름, 범례, 수치 띠의 설명 두 줄, 각주와 출처, 목차 설명이다. 이 자리는 "~의 휨", "~에서 제외", "~ 집계"처럼 명사구로 쓰고 서술형 명사(`~음`)로 끝내지 않는다.
-- 인터뷰 응답을 옮긴 자리는 따옴표 안 인용만 입말을 살리고, 정리한 응답은 "~다고 함"으로 끝낸다.
+- 인터뷰 응답은 두 가지로 나눠 쓴다. 따옴표 안 직접 인용은 화자의 말이므로 `~습니다` 높임말로 쓰고, 정리한 응답은 "~다고 응답함"으로 끝낸다. 편지, 사과, 감사, 끝인사도 `~습니다`로 쓴다.
 
 ### 4.8 숫자, 단위, 약어
 
@@ -331,7 +331,7 @@ d = "M150,10 A140,140 0 0 1 268.2,225 L220.9,195 A84,84 0 0 0 150,66 Z"
 - 숫자와 단위가 띄어 쓰이는 자리는 nbsp로 묶는다. `억 원`은 `억&nbsp;원`으로 쓴다. 견본은 생성 단계에서 태그 밖 글자의 `억 원` 사이 공백을 모두 `&nbsp;`로 바꾼다. 줄 끝에서 "3억"과 "원"이 갈라지면 실패다. `장`, `곳`, `개월`, `원`, `mm`, `kg`, `%`, `%p`, `배`, `점`은 숫자에 붙여 쓰므로 갈라지지 않는다.
 - 본문과 수치 값은 정수나 소수 첫째 자리까지 쓴다(`2.4배`, `1.2%`). 평점 평균만 둘째 자리(`4.81점`, 표지와 띠에서는 `4.8점`)를 쓴다.
 - 증감에는 `+`, `-` 부호를 붙인다(`+60곳`, `-12.7`). 워터폴의 차감 단계는 부호로 표시한다.
-- 같은 지표는 덱 전체에서 같은 단위와 같은 값으로 쓴다. 견본에서 여러 장에 다시 나오는 값은 다음과 같다. 누적 판매 4,700장(계획 2,000장, 2.4배), 연간 목표 8,000장, 판매처 120곳에서 300곳(+180곳, 60곳씩 3차례), 재구매 비중 31%(4,700장 중 1,460장), 구매 인증 리뷰 평점 4.8점(전 채널 830건), 설문 응답 612명(구매 고객 3,240명의 19%), 수명 30개월(경쟁 평균 14.25개월, 2.1배), 반품률 1.2%, 원가율 52%(매출총이익률 48.2%), 수수료 차감 후 이익률 33%, 2호 라인 투자 3억&nbsp;원(조건부, 신규 점포 월 11장 이상이면 12월 발주, 2027년 3월 가동, 가동률 71%, 장당 공헌이익 18,610원, 2028년 성장 가정 월 3,900장에서 회수 29개월, 신규 11장이면 3.7년, 성장이 없으면 약 17년, 잔업으로 버틸 때 2027년 손실 0.15억&nbsp;원, 3차 연기 시 1.00억&nbsp;원, 2분기로 미루면 0.10억&nbsp;원), 마케팅 2.0억&nbsp;원(근거: 시연회 편집숍 12곳 월 17.5장 대 나머지 10.8장, 1.6배, 작업대 공간이 있는 매장을 골랐으므로 매장 규모 차이가 섞여 있음), 생산 능력 월 3,000장에서 4,500장, 시운전 판정일 2027년 2월 15일, 2027년 매출 24.5억&nbsp;원, 영업이익 4.4억&nbsp;원(18.0%), 결정일 8월 12일, 문서 번호 GM-2607. 덱을 닫기 전에 표지, 요약, 본문, 마무리를 전수 대조한다(§4.7.1-4).
+- 같은 지표는 덱 전체에서 같은 단위와 같은 값으로 쓴다. 견본에서 여러 장에 다시 나오는 값은 다음과 같다. 누적 판매 4,700장(계획 2,000장, 2.4배), 연간 목표 8,000장, 판매처 120곳에서 300곳(+180곳, 60곳씩 3차례), 재구매 비중 31%(4,700장 중 1,460장), 구매 인증 리뷰 평점 4.8점(전 채널 830건), 설문 응답 612명(구매 고객 3,240명의 19%), 수명 30개월(경쟁 평균 14.25개월, 2.1배), 반품률 1.2%, 원가율 52%(매출총이익률 48.2%), 수수료 차감 후 이익률 33%, 2호 라인 투자 3억&nbsp;원(조건부, 신규 점포 월 11장 이상이면 12월 발주, 2027년 3월 가동, 가동률 71%, 장당 공헌이익 18,610원, 2028년 성장 가정 월 3,900장에서 회수 29개월, 신규 11장이면 3.7년, 성장이 없으면 약 17년, 잔업으로 운영할 때 2027년 손실 0.15억&nbsp;원, 3차 연기 시 1.00억&nbsp;원, 2분기로 미루면 0.10억&nbsp;원), 마케팅 2.0억&nbsp;원(근거: 시연회 편집숍 12곳 월 17.5장 대 나머지 10.8장, 1.6배, 작업대 공간이 있는 매장을 골랐으므로 매장 규모 차이가 섞여 있음), 생산 능력 월 3,000장에서 4,500장, 시운전 판정일 2027년 2월 15일, 2027년 매출 24.5억&nbsp;원, 영업이익 4.4억&nbsp;원(18.0%), 결정일 8월 12일, 문서 번호 GM-2607. 덱을 닫기 전에 표지, 요약, 본문, 마무리를 전수 대조한다(§4.7.1-4).
 - 합계는 검산한다. 표의 합계 행, 주간 막대의 합(4,700장), 도넛 조각의 합(100%), 평점 건수의 합(830건), 워터폴 끝값이 각 항목과 맞아야 한다.
 - 약어(SKU, B2B)는 그대로 쓰고, 처음 나오는 장에서 괄호로 한 번 푼다.
 - 시점 표기는 한 덱에서 한 형식이다. 견본은 연도 `2026년`, 문서 날짜 `2026.07`, 기간 `2026.04.01~06.29`, 주차 `5주차`, 월 `9월`, 날짜 `8월 12일`을 쓴다.
@@ -374,9 +374,9 @@ d = "M150,10 A140,140 0 0 1 268.2,225 L220.9,195 A84,84 0 0 0 150,66 Z"
               <line x1="70" x2="860" y1="420" y2="420" stroke="#f0e8d2" stroke-width="1.5"/>
             </svg></div>
             <div class="side">
-              <div class="side-item"><span class="kicker">경쟁 4종 평균 대비</span><div class="side-val"><em>2.1</em><small>배</small></div><p class="side-txt">30 ÷ 14.25개월. 가장 오래가는 가죽 매트와도 8개월 차이임</p></div>
-              <div class="side-item"><span class="kicker">PVC 매트 대비</span><div class="side-val">5.0<small>배</small></div><p class="side-txt">고객 다수가 쓰던 PVC 매트는 6개월마다 교체함</p></div>
-              <div class="side-item"><span class="kicker">수명 판정 기준</span><div class="side-val">0.5<small>mm</small></div><p class="side-txt">홈 깊이가 0.5mm를 넘어 재단선이 틀어지는 시점을 수명의 끝으로 정함</p></div>
+              <div class="side-item"><span class="kicker">경쟁 4종 평균 대비</span><div class="side-val"><em>2.1</em><small>배</small></div><p class="side-txt">30 ÷ 14.25개월. 수명이 가장 긴 가죽 매트와 8개월 차이임</p></div>
+              <div class="side-item"><span class="kicker">PVC 매트 대비</span><div class="side-val">5.0<small>배</small></div><p class="side-txt">고객 다수가 사용하던 PVC 매트의 교체 주기는 6개월임</p></div>
+              <div class="side-item"><span class="kicker">수명 판정 기준</span><div class="side-val">0.5<small>mm</small></div><p class="side-txt">홈 깊이가 0.5mm를 넘어 재단선이 어긋나는 시점을 수명 종료로 판정함</p></div>
             </div>
           </div>
         </div>
@@ -425,7 +425,7 @@ d = "M150,10 A140,140 0 0 1 268.2,225 L220.9,195 A84,84 0 0 0 150,66 Z"
 | `2026.07` | 보고 날짜 | 문서 머리, 표지 |
 | `결공방 · 결매트 90일 리뷰 · 2026.07` | 문서 머리 오른쪽 | 모든 콘텐츠 장 |
 | `I 판매 성과`, `II 제품과 품질`, `III 확대안` | 측정 막대와 목차의 장 이름 | 모든 콘텐츠 장, 장 구분, 요약 |
-| `7월 경영회의` | 회의명 | 표지 |
+| `8월 경영회의` | 회의명 | 표지 |
 | `대외비` | 보안 등급 | 표지 도장 |
 | `한지민` | 담당자 | 마무리 정보 카드 |
 | `8월 12일` | 결정과 착수 일정 | 표지 정보 카드, 마무리 |
@@ -501,7 +501,7 @@ d = "M150,10 A140,140 0 0 1 268.2,225 L220.9,195 A84,84 0 0 0 150,66 Z"
 - PPTX 모드: `.pptx` 파일 또는 만드는 Python 스크립트(```python```), 한 줄 요약, 파일 경로.
 - 코드 블록 안에 "여기 고침" 같은 작업 주석을 남기지 않는다. 차트 공식 주석은 남긴다.
 - 모호한 요청은 한 번만 짧게 되묻고, 그다음은 합리적으로 추정해 진행한다.
-- 사용자에게 보내는 답변은 `~습니다`, `~입니다` 높임말로 쓴다. 슬라이드 카피는 `~함`, `~임`을 지킨다.
+- 사용자에게 보내는 답변은 `~습니다`, `~입니다` 높임말로 쓴다. 슬라이드 카피는 `~함`, `~임`을 지키고, 직접 인용만 `~습니다`로 쓴다.
 - 답변과 카피 모두 §4.7을 따른다.
 
 ### 9.1 출력 직전 점검표
@@ -1127,7 +1127,7 @@ PPTX 모드에서는 다음을 더 본다.
       <section class="slide dark slide--cover" data-hd-skip>
         <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
         <div class="cover-top">
-          <span class="label muted">결공방 제품전략팀 · 7월 경영회의 보고 안건</span>
+          <span class="label muted">결공방 제품전략팀 · 8월 경영회의 보고 안건</span>
           <span class="stamp">대외비</span>
         </div>
         <div class="ruler"></div>
@@ -1135,7 +1135,7 @@ PPTX 모드에서는 다음을 더 본다.
           <div class="cover-title">
             <span class="kicker">공방과 디자인 스튜디오용 커팅 매트 · 출시 90일 리뷰</span>
             <h1 class="display">결매트<br /><em>출시 90일</em></h1>
-            <p class="lead">출시 90일의 판매, 품질, 수익성을 점검하고 판매처를 120곳에서 300곳으로 늘리는 안을 제안함. 2호 생산 라인 투자와 2027년 마케팅 예산을 함께 요청함.</p>
+            <p class="lead">출시 90일의 판매, 품질, 수익성을 점검하고 판매처를 120곳에서 300곳으로 확대하는 안을 제안함. 2호 생산 라인 투자와 2027년 마케팅 예산을 함께 요청함.</p>
           </div>
           <div class="info-card">
             <span class="kicker">검토 안건 · 8월 12일 경영회의</span>
@@ -1161,7 +1161,7 @@ PPTX 모드에서는 다음을 더 본다.
           <span class="chrome-doc">결공방 · 결매트 90일 리뷰 · 2026.07</span>
         </div>
         <header class="hd">
-          <h2 class="h2" data-hd="title">판매처는 9월부터 300곳으로 늘리고 2호 라인은 <em>조건부</em>로 발주함</h2>
+          <h2 class="h2" data-hd="title">판매처 300곳 확대와 2호 라인 <em>조건부</em> 발주를 제안함</h2>
           <p class="hd-sub" data-hd="sub">90일 판매, 품질, 수익성 근거와 8월 경영회의 요청 사항 3건</p>
         </header>
         <div class="slide-body" data-hd="body">
@@ -1169,7 +1169,7 @@ PPTX 모드에서는 다음을 더 본다.
             <div class="sum-concl">
               <div>
                 <span class="kicker">결론</span>
-                <p class="h3">판매처 <em>300곳</em>은 잔업으로 월&nbsp;3,100장까지 감당함. 2호 라인이 늦어도 부족은 <span style="white-space:nowrap">월&nbsp;80장(2027년</span> 0.15억&nbsp;원)이며 감수함.</p>
+                <p class="h3">판매처 <em>300곳</em>의 월 수요는 잔업으로 3,100장까지 충당함. 2호 라인이 지연될 때 부족분은 <span style="white-space:nowrap">월&nbsp;80장(2027년</span> 0.15억&nbsp;원)임.</p>
               </div>
               <!-- 진행 막대. 폭(%) = 장 ÷ 8,000 × 100 (연간 목표 8,000장 = 100%) -->
               <div class="prg">
@@ -1187,7 +1187,7 @@ PPTX 모드에서는 다음을 더 본다.
             <div class="rows">
               <div class="row"><b>I 판매 성과</b><div><h4>90일 판매 4,700장, 연간 목표의 59%임</h4><p>계획 2,000장의 2.4배이며 주간 판매는 12주 연속 전주 대비 증가함. 재구매 비중은 31%이고 판매처 유형별 차이는 4%p 이내임.</p></div></div>
               <div class="row"><b>II 제품과 품질</b><div><h4>수명 30개월, 연간 사용 비용은 PVC의 76%임</h4><p>자가 복원 표면과 고무 밑판의 두 겹 구조가 근거임. 리뷰 평점 4.8점, 반품률 1.2%로 품질 기준을 충족함.</p></div></div>
-              <div class="row"><b>III 확대안</b><div><h4>9월부터 60곳씩 3차례 늘려 2027년 3월 300곳임</h4><p>2027년 영업이익 4.4억&nbsp;원(이익률 18.0%)을 예상함. 2호 라인은 11월 점검에서 신규 점포 월 판매가 11장 이상일 때 발주함.</p></div></div>
+              <div class="row"><b>III 확대안</b><div><h4>9월부터 60곳씩 3차례 확대해 2027년 3월 300곳을 운영함</h4><p>2027년 영업이익 4.4억&nbsp;원(이익률 18.0%)을 예상함. 2호 라인은 11월 점검에서 신규 점포 월 판매가 11장 이상일 때 발주함.</p></div></div>
               <div class="row req"><b>요청 사항</b><div><h4>판매처 확대, 2호 라인 3억&nbsp;원(조건부), 마케팅 2.0억&nbsp;원 승인</h4><p>8월 12일에 3건을 승인하면 9월 1일 1차 판매처 60곳 계약을 시작함.</p></div></div>
             </div>
           </div>
@@ -1207,8 +1207,8 @@ PPTX 모드에서는 다음을 더 본다.
         <div class="ruler"></div>
         <div class="chap-main">
           <div class="chap-no">I<span>판매 성과</span></div>
-          <h1 class="h1">판매가 어디서, 누구에게서<br /><em>나왔는지</em> 확인함</h1>
-          <p class="lead">계획을 넘은 판매가 반복될 수 있는지를 판매처와 고객 구성에서 판단하는 장임.</p>
+          <h1 class="h1">판매처와 고객별로<br /><em>판매 구성</em>을 확인함</h1>
+          <p class="lead">계획을 초과한 판매가 지속될 수 있는지 판매처와 고객 구성으로 검토함.</p>
         </div>
         <div class="toc">
             <div class="toc-item on"><div class="toc-h"><b>I</b>판매 성과</div><p>주간 판매 추이, 판매처 유형별 성과, 구매 고객과 이유, 리뷰와 평점</p></div>
@@ -1271,8 +1271,8 @@ PPTX 모드에서는 다음을 더 본다.
             <tbody><tr><td>화방·문구 전문점<small>미술 재료와 문구 매장</small></td><td class="r">72곳</td><td><div class="inbar"><i style="width: 10.3cqw"></i><span>2,070장</span></div></td><td class="r">44%</td><td><div class="inbar"><i class="" style="width: 2.9cqw"></i><span>9.6장</span></div></td><td class="r">29%</td><td class="r">+60곳</td></tr><tr class="hi"><td>공방 편집숍<small>공방 운영 편집 매장</small></td><td class="r">36곳</td><td><div class="inbar"><i class="hi" style="width: 7cqw"></i><span>1,410장</span></div></td><td class="r">30%</td><td><div class="inbar"><i class="hi" style="width: 3.9cqw"></i><span>13.1장</span></div></td><td class="r">33%</td><td class="r">+100곳</td></tr><tr><td>온라인 입점몰<small>입점몰 1개를 판매처 1곳으로 집계</small></td><td class="r">12곳</td><td><div class="inbar"><i style="width: 6.1cqw"></i><span>1,220장</span></div></td><td class="r">26%</td><td><div class="inbar"><i class="ol" style="width: 10.2cqw"></i><span>33.9장</span></div></td><td class="r">32%</td><td class="r">+20곳</td></tr><tr class="tot"><td>합계</td><td class="r">120곳</td><td>4,700장</td><td class="r">100%</td><td>13.1장</td><td class="r">31%</td><td class="r">+180곳</td></tr></tbody>
           </table>
           <div class="mix">
-            <div class="mix-hd"><span class="kicker">판매처 구성 변화</span><span class="muted">추가 180곳 중 100곳(56%)을 점포당 판매가 가장 높은 공방 편집숍에 배정함</span></div>
-            <div class="mixrow"><b>지금<small>120곳</small></b><div class="mixbar"><span style="flex: 72; background: var(--c-g3); color: var(--c-fg-light)">화방 72곳 · 60%</span><span style="flex: 36; background: var(--c-accent); color: var(--c-fg-light)">편집숍 36곳 · 30%</span><span style="flex: 12; background: var(--c-g1); color: var(--c-fg)">온라인 12곳 · 10%</span></div></div><div class="mixrow"><b>확대 후<small>300곳</small></b><div class="mixbar"><span style="flex: 132; background: var(--c-g3); color: var(--c-fg-light)">화방 132곳 · 44%</span><span style="flex: 136; background: var(--c-accent); color: var(--c-fg-light)">편집숍 136곳 · 45%</span><span style="flex: 32; background: var(--c-g1); color: var(--c-fg)">온라인 32곳 · 11%</span></div></div>
+            <div class="mix-hd"><span class="kicker">판매처 구성 변화</span><span class="muted">추가 180곳 중 100곳(56%)을 오프라인 점포당 판매가 가장 많은 공방 편집숍에 배정함</span></div>
+            <div class="mixrow"><b>현재<small>120곳</small></b><div class="mixbar"><span style="flex: 72; background: var(--c-g3); color: var(--c-fg-light)">화방 72곳 · 60%</span><span style="flex: 36; background: var(--c-accent); color: var(--c-fg-light)">편집숍 36곳 · 30%</span><span style="flex: 12; background: var(--c-g1); color: var(--c-fg)">온라인 12곳 · 10%</span></div></div><div class="mixrow"><b>확대 후<small>300곳</small></b><div class="mixbar"><span style="flex: 132; background: var(--c-g3); color: var(--c-fg-light)">화방 132곳 · 44%</span><span style="flex: 136; background: var(--c-accent); color: var(--c-fg-light)">편집숍 136곳 · 45%</span><span style="flex: 32; background: var(--c-g1); color: var(--c-fg)">온라인 32곳 · 11%</span></div></div>
           </div>
         </div>
         <div class="slide-foot">
@@ -1299,7 +1299,7 @@ PPTX 모드에서는 다음을 더 본다.
               <p class="h4">1순위 구매 이유</p>
               <svg viewBox="0 0 736 330" style="width: 46cqw; height: 20.625cqw" role="img" aria-label="1순위 구매 이유"><text x="0" y="38" font-size="17" font-weight="700" fill="#1e2820">칼자국이 남지 않는 표면</text><rect x="250" y="18" width="395.6" height="30" fill="#d9823f"/><text x="655.6" y="40" font-size="20" font-weight="800" fill="#9a4b16">46%</text><text x="0" y="100" font-size="17" font-weight="500" fill="#1e2820">미끄러지지 않는 밑면</text><rect x="250" y="80" width="240.8" height="30" fill="#5b7558"/><text x="500.8" y="102" font-size="17" font-weight="800" fill="#1e2820">28%</text><text x="0" y="162" font-size="17" font-weight="500" fill="#1e2820">눈이 덜 피로한 연한 격자선</text><rect x="250" y="142" width="129" height="30" fill="#5b7558"/><text x="389" y="164" font-size="17" font-weight="800" fill="#1e2820">15%</text><text x="0" y="224" font-size="17" font-weight="500" fill="#1e2820">디자인과 색상</text><rect x="250" y="204" width="60.2" height="30" fill="#5b7558"/><text x="320.2" y="226" font-size="17" font-weight="800" fill="#1e2820">7%</text><text x="0" y="286" font-size="17" font-weight="500" fill="#1e2820">기타</text><rect x="250" y="266" width="34.4" height="30" fill="#5b7558"/><text x="294.4" y="288" font-size="17" font-weight="800" fill="#1e2820">4%</text><line x1="250" x2="250" y1="10" y2="324" stroke="#1e2820" stroke-width="1.5"/></svg>
               <div class="kstrip" style="margin-top: auto; grid-template-columns: repeat(2, 1fr)">
-                <div><b>74<small>%</small></b><span>두 겹 구조를 꼽은 응답<br />표면 46% + 밑면 28%</span></div>
+                <div><b>74<small>%</small></b><span>두 겹 구조 관련 응답<br />표면 46% + 밑면 28%</span></div>
                 <div><b><em>91</em><small>%</small></b><span>지인 추천 의향<br />612명 중 557명</span></div>
               </div>
             </div>
@@ -1327,7 +1327,7 @@ PPTX 모드에서는 다음을 더 본다.
       <!-- 7 · 인용(dark). 고객 인용과 근거 띠, 오른쪽 리뷰 평점 분포. 막대 폭 = 건수 ÷ 714 × 100% -->
       <section class="slide dark slide--quote" data-hd-skip>
         <div class="slide-chrome">
-          <span class="chrome-sec"><b>I</b>판매 성과 · 고객의 말</span>
+          <span class="chrome-sec"><b>I</b>판매 성과 · 고객 의견</span>
           <div class="prog"><span class="on">I 판매 성과</span><span>II 제품과 품질</span><span>III 확대안</span></div>
           <span class="chrome-doc">결공방 · 결매트 90일 리뷰 · 2026.07</span>
         </div>
@@ -1335,11 +1335,11 @@ PPTX 모드에서는 다음을 더 본다.
           <div class="qv-left">
             <div>
               <div class="quote-mark">“</div>
-              <p class="quote-text">석 달을 매일 썼는데<br /><em>칼자국이 하나도</em> 안 보여요.<br />작업대에서 밀리지도 않고요.</p>
+              <p class="quote-text">두 달 넘게 매일 썼는데<br /><em>칼자국이 보이지</em> 않습니다.<br />작업대에서 밀리지도 않습니다.</p>
               <div class="quote-attr"><b>가죽 공방 운영 고객</b><span>구매 고객 심층 인터뷰 12명 중 · 2026년 6월</span></div>
               <div class="more-q">
-                <p><b>디자인 스튜디오</b>격자선이 연해서 종일 봐도 눈이 덜 피곤함</p>
-                <p><b>건축 모형 작업자</b>무거워서 테이프로 고정할 필요가 없다고 함</p>
+                <p><b>디자인 스튜디오</b>격자선이 연해 장시간 작업에도 눈의 피로가 적다고 응답함</p>
+                <p><b>건축 모형 작업자</b>매트가 무거워 테이프로 고정할 필요가 없다고 응답함</p>
                 <p><b>인터뷰 12명 공통</b>교체 주기를 묻자 9명이 2년 이상을 예상함</p>
               </div>
             </div>
@@ -1352,7 +1352,7 @@ PPTX 모드에서는 다음을 더 본다.
           <div class="panel rate">
             <div class="rate-top"><b>4.8</b><span>구매 인증 리뷰 평균 평점<br />5점 만점, 전 채널 830건</span></div>
             <div class="rate-row hi"><span>5점</span><div><i style="width: 100%"></i></div><em><b>714건</b>86%</em></div><div class="rate-row"><span>4점</span><div><i style="width: 11.6%"></i></div><em><b>83건</b>10%</em></div><div class="rate-row"><span>3점</span><div><i style="width: 3.5%"></i></div><em><b>25건</b>3%</em></div><div class="rate-row"><span>2점</span><div><i style="width: 1.1%"></i></div><em><b>8건</b>1%</em></div><div class="rate-row"><span>1점</span><div><i style="width: 0%"></i></div><em><b>0건</b>0%</em></div>
-            <p class="side-txt" style="margin-top: 1.6cqh">2점 이하 8건은 모두 배송 중 모서리 눌림이며 제품 성능 불만은 0건임</p>
+            <p class="side-txt" style="margin-top: 1.6cqh">2점 이하 8건은 모두 배송 중 모서리 눌림이며 그중 성능 불만은 0건임</p>
           </div>
         </div>
         <div class="slide-foot">
@@ -1370,8 +1370,8 @@ PPTX 모드에서는 다음을 더 본다.
         <div class="ruler"></div>
         <div class="chap-main">
           <div class="chap-no">II<span>제품과 품질</span></div>
-          <h1 class="h1">수명과 비용의 차이가<br /><em>어디서</em> 오는지 확인함</h1>
-          <p class="lead">고객이 꼽은 구매 이유가 구조와 시험값으로 뒷받침되는지 따지는 장임.</p>
+          <h1 class="h1">수명과 비용 차이의<br /><em>원인</em>을 확인함</h1>
+          <p class="lead">고객이 응답한 구매 이유를 제품 구조와 시험값으로 검증함.</p>
         </div>
         <div class="toc">
             <div class="toc-item"><div class="toc-h"><b>I</b>판매 성과</div></div>
@@ -1391,7 +1391,7 @@ PPTX 모드에서는 다음을 더 본다.
           <span class="chrome-doc">결공방 · 결매트 90일 리뷰 · 2026.07</span>
         </div>
         <header class="hd">
-          <h2 class="h2" data-hd="title">결매트는 두 겹 구조로 미끄럼과 마모를 함께 해결함</h2>
+          <h2 class="h2" data-hd="title">결매트는 두 겹 구조로 미끄럼과 마모를 함께 완화함</h2>
           <p class="hd-sub" data-hd="sub">결매트 단면 구조와 주요 사양(A2 기준, 두께 mm)</p>
         </header>
         <div class="slide-body" data-hd="body">
@@ -1401,7 +1401,7 @@ PPTX 모드에서는 다음을 더 본다.
             <dl class="spec">
               <dt>크기와 가격</dt><dd>A3 42,000원 · <b>A2 68,000원</b> · A1 98,000원</dd>
               <dt>두께</dt><dd><b>6mm</b> = 표면층 2mm + 고무 밑판 4mm</dd>
-              <dt>무게</dt><dd>A2 <b>2.4kg</b>, 밀리지 않을 만큼의 무게</dd>
+              <dt>무게</dt><dd>A2 <b>2.4kg</b>, 별도 고정 없이 사용 가능</dd>
               <dt>자가 복원</dt><dd>같은 자리 <em>3,000회</em> 재단까지 홈 깊이 0.1mm 유지</dd>
               <dt>미끄럼 저항</dt><dd>정지 마찰 계수 <b>0.82</b>(PVC 매트 0.35)</dd>
               <dt>밑판 소재</dt><dd>재활용 고무 <b>70%</b>, 나머지 천연 고무</dd>
@@ -1431,9 +1431,9 @@ PPTX 모드에서는 다음을 더 본다.
           <div class="two" style="grid-template-columns: 55cqw 1fr">
             <div class="chart"><svg viewBox="0 0 880 480" style="width: 55cqw; height: 30cqw" role="img" aria-label="소재별 사용 수명"><line x1="70" x2="860" y1="420" y2="420" stroke="#3f4e40" stroke-width="1"/><text x="58" y="425" text-anchor="end" font-size="15" fill="#aeb09a">0</text><line x1="70" x2="860" y1="348" y2="348" stroke="#3f4e40" stroke-width="1"/><text x="58" y="353" text-anchor="end" font-size="15" fill="#aeb09a">6</text><line x1="70" x2="860" y1="276" y2="276" stroke="#3f4e40" stroke-width="1"/><text x="58" y="281" text-anchor="end" font-size="15" fill="#aeb09a">12</text><line x1="70" x2="860" y1="204" y2="204" stroke="#3f4e40" stroke-width="1"/><text x="58" y="209" text-anchor="end" font-size="15" fill="#aeb09a">18</text><line x1="70" x2="860" y1="132" y2="132" stroke="#3f4e40" stroke-width="1"/><text x="58" y="137" text-anchor="end" font-size="15" fill="#aeb09a">24</text><line x1="70" x2="860" y1="60" y2="60" stroke="#3f4e40" stroke-width="1"/><text x="58" y="65" text-anchor="end" font-size="15" fill="#aeb09a">30</text><text x="58" y="34" text-anchor="end" font-size="15" font-weight="700" fill="#aeb09a">개월</text><rect x="105" y="60" width="110" height="360" fill="#d9823f"/><text x="160" y="48" text-anchor="middle" font-size="26" font-weight="800" fill="#d9823f">30</text><text x="160" y="448" text-anchor="middle" font-size="17" font-weight="800" fill="#d9823f">결매트</text><text x="160" y="470" text-anchor="middle" font-size="15" fill="#aeb09a">자가 복원 복합층</text><rect x="265" y="156" width="110" height="264" fill="#5b7558"/><text x="320" y="144" text-anchor="middle" font-size="20" font-weight="800" fill="#f0e8d2">22</text><text x="320" y="448" text-anchor="middle" font-size="17" font-weight="600" fill="#f0e8d2">가죽</text><text x="320" y="470" text-anchor="middle" font-size="15" fill="#aeb09a">식물성 무두질</text><rect x="425" y="204" width="110" height="216" fill="#5b7558"/><text x="480" y="192" text-anchor="middle" font-size="20" font-weight="800" fill="#f0e8d2">18</text><text x="480" y="448" text-anchor="middle" font-size="17" font-weight="600" fill="#f0e8d2">유리</text><text x="480" y="470" text-anchor="middle" font-size="15" fill="#aeb09a">강화 유리판</text><rect x="585" y="288" width="110" height="132" fill="#5b7558"/><text x="640" y="276" text-anchor="middle" font-size="20" font-weight="800" fill="#f0e8d2">11</text><text x="640" y="448" text-anchor="middle" font-size="17" font-weight="600" fill="#f0e8d2">고무</text><text x="640" y="470" text-anchor="middle" font-size="15" fill="#aeb09a">단일층 고무</text><rect x="745" y="348" width="110" height="72" fill="#5b7558"/><text x="800" y="336" text-anchor="middle" font-size="20" font-weight="800" fill="#f0e8d2">6</text><text x="800" y="448" text-anchor="middle" font-size="17" font-weight="600" fill="#f0e8d2">PVC 매트</text><text x="800" y="470" text-anchor="middle" font-size="15" fill="#aeb09a">문구점 일반형</text><line x1="70" x2="860" y1="249.0" y2="249.0" stroke="#f0e8d2" stroke-width="2" stroke-dasharray="7 5"/><rect x="642" y="209" width="216" height="28" fill="#232e26"/><text x="856" y="229" text-anchor="end" font-size="15" font-weight="700" fill="#f0e8d2">경쟁 4종 평균 14.25개월</text><line x1="70" x2="860" y1="420" y2="420" stroke="#f0e8d2" stroke-width="1.5"/></svg></div>
             <div class="side">
-              <div class="side-item"><span class="kicker">경쟁 4종 평균 대비</span><div class="side-val"><em>2.1</em><small>배</small></div><p class="side-txt">30 ÷ 14.25개월. 가장 오래가는 가죽 매트와도 8개월 차이임</p></div>
-              <div class="side-item"><span class="kicker">PVC 매트 대비</span><div class="side-val">5.0<small>배</small></div><p class="side-txt">고객 다수가 쓰던 PVC 매트는 6개월마다 교체함</p></div>
-              <div class="side-item"><span class="kicker">수명 판정 기준</span><div class="side-val">0.5<small>mm</small></div><p class="side-txt">홈 깊이가 0.5mm를 넘어 재단선이 틀어지는 시점을 수명의 끝으로 정함</p></div>
+              <div class="side-item"><span class="kicker">경쟁 4종 평균 대비</span><div class="side-val"><em>2.1</em><small>배</small></div><p class="side-txt">30 ÷ 14.25개월. 수명이 가장 긴 가죽 매트와 8개월 차이임</p></div>
+              <div class="side-item"><span class="kicker">PVC 매트 대비</span><div class="side-val">5.0<small>배</small></div><p class="side-txt">고객 다수가 사용하던 PVC 매트의 교체 주기는 6개월임</p></div>
+              <div class="side-item"><span class="kicker">수명 판정 기준</span><div class="side-val">0.5<small>mm</small></div><p class="side-txt">홈 깊이가 0.5mm를 넘어 재단선이 어긋나는 시점을 수명 종료로 판정함</p></div>
             </div>
           </div>
         </div>
@@ -1459,7 +1459,7 @@ PPTX 모드에서는 다음을 더 본다.
           <div class="two" style="grid-template-columns: 1fr 30cqw">
             <table class="tbl cmp">
               <thead><tr><th>항목</th><th class="c">기존 PVC 매트</th><th class="c gm">결매트</th><th class="r">차이</th></tr></thead>
-              <tbody><tr><td>A2 가격<small>화방 전문점 판매가</small></td><td class="c pvc">18,000원</td><td class="c gm">68,000원</td><td class="d">3.8배</td></tr><tr><td>교체 주기<small>하루 2시간 재단 기준 수명</small></td><td class="c pvc">6개월</td><td class="c gm">30개월</td><td class="d">5.0배</td></tr><tr><td>연간 환산 비용<span class="fr">①</span><small>1장을 1년 쓰는 데 드는 돈</small></td><td class="c pvc">36,000원</td><td class="c gm">27,200원</td><td class="d">-24%</td></tr><tr><td>홈 깊이<small>같은 자리 3,000회 재단 후 24시간</small></td><td class="c pvc">1.4mm</td><td class="c gm">0.1mm</td><td class="d">-1.3mm</td></tr><tr><td>정지 마찰 계수<small>작업대 위 미끄럼 저항, 높을수록 미끄럼에 강함</small></td><td class="c pvc">0.35</td><td class="c gm">0.82</td><td class="d">2.3배</td></tr><tr><td>열 변형<small>50도에서 2시간 둔 뒤의 휨</small></td><td class="c pvc">3mm</td><td class="c gm">0mm</td><td class="d">-3mm</td></tr></tbody>
+              <tbody><tr><td>A2 가격<small>화방 전문점 판매가</small></td><td class="c pvc">18,000원</td><td class="c gm">68,000원</td><td class="d">3.8배</td></tr><tr><td>교체 주기<small>하루 2시간 재단 기준 수명</small></td><td class="c pvc">6개월</td><td class="c gm">30개월</td><td class="d">5.0배</td></tr><tr><td>연간 환산 비용<span class="fr">①</span><small>1장을 1년 사용하는 비용</small></td><td class="c pvc">36,000원</td><td class="c gm">27,200원</td><td class="d">-24%</td></tr><tr><td>홈 깊이<small>같은 자리 3,000회 재단 후 24시간</small></td><td class="c pvc">1.4mm</td><td class="c gm">0.1mm</td><td class="d">-1.3mm</td></tr><tr><td>정지 마찰 계수<small>작업대 위 미끄럼 저항, 높을수록 미끄럼에 강함</small></td><td class="c pvc">0.35</td><td class="c gm">0.82</td><td class="d">2.3배</td></tr><tr><td>열 변형<small>50도에서 2시간 둔 뒤의 휨</small></td><td class="c pvc">3mm</td><td class="c gm">0mm</td><td class="d">-3mm</td></tr></tbody>
             </table>
             <div class="chart panel">
               <span class="kicker">연간 환산 비용(A2 1장)</span>
@@ -1484,7 +1484,7 @@ PPTX 모드에서는 다음을 더 본다.
         <div class="chap-main">
           <div class="chap-no">III<span>확대안</span></div>
           <h1 class="h1">300곳 확대의 조건과<br />일정, <em>손익</em>을 확인함</h1>
-          <p class="lead">8월 12일 승인 요청 3건의 근거를 모은 장임.</p>
+          <p class="lead">8월 12일 승인을 요청하는 안건 3건의 근거를 정리함.</p>
         </div>
         <div class="toc">
             <div class="toc-item"><div class="toc-h"><b>I</b>판매 성과</div></div>
@@ -1504,14 +1504,14 @@ PPTX 모드에서는 다음을 더 본다.
           <span class="chrome-doc">결공방 · 결매트 90일 리뷰 · 2026.07</span>
         </div>
         <header class="hd">
-          <h2 class="h2" data-hd="title">선결 조건 4개의 실적이 <em>모두</em> 기준을 통과함</h2>
+          <h2 class="h2" data-hd="title">선결 조건 4개의 실적이 <em>모두</em> 기준을 충족함</h2>
           <p class="hd-sub" data-hd="sub">확대 선결 조건 4개의 기준과 실적(2026년 7월 점검)</p>
         </header>
         <div class="slide-body" data-hd="body">
           <!-- 불릿 게이지. 막대 폭(%) = (실적 - 최솟값) ÷ (최댓값 - 최솟값) × 100, 검은 세로선 = 기준, 옅은 띠 = 충족 구간
                생산 능력 0~4,000장, 이익률 0~50%, 반품률 0~4%, 재구매 편차 0~10%p -->
-          <div class="gauges"><div class="gauge"><h4>확대 1~2단계 생산 능력<small>240곳 월 수요 2,640장을 지금 설비로 감당</small></h4><div><div class="g-track"><span class="g-ok" style="left: 66%; right: 0"></span><span class="g-act hi" style="width: 75%"></span><span class="g-tgt" style="left: 66%"></span></div><div class="g-scale"><span style="left: 0">0장</span><span class="t" style="left: 66%">기준 2,640장 이상</span><span style="left: 100%">4,000장</span></div></div><div class="g-val">월 3,000장<small>실적</small></div><div><span class="tag hi">충족</span></div></div><div class="gauge"><h4>수수료 차감 후 이익률<small>매출총이익률 48.2%에서 판매처 수수료 15% 차감</small></h4><div><div class="g-track"><span class="g-ok" style="left: 50%; right: 0"></span><span class="g-act hi" style="width: 66%"></span><span class="g-tgt" style="left: 50%"></span></div><div class="g-scale"><span style="left: 0">0%</span><span class="t" style="left: 50%">기준 25% 이상</span><span style="left: 100%">50%</span></div></div><div class="g-val">33%<small>실적</small></div><div><span class="tag hi">충족</span></div></div><div class="gauge"><h4>반품률<small>판매 4,700장 중 반품 56장</small></h4><div><div class="g-track"><span class="g-ok" style="left: 0; width: 50%"></span><span class="g-act hi" style="width: 30%"></span><span class="g-tgt" style="left: 50%"></span></div><div class="g-scale"><span style="left: 0">0%</span><span class="t" style="left: 50%">기준 2% 이하</span><span style="left: 100%">4%</span></div></div><div class="g-val">1.2%<small>실적</small></div><div><span class="tag hi">충족</span></div></div><div class="gauge"><h4>판매처 유형별 재구매 편차<small>최고 33%와 최저 29%의 차이</small></h4><div><div class="g-track"><span class="g-ok" style="left: 0; width: 50%"></span><span class="g-act hi" style="width: 40%"></span><span class="g-tgt" style="left: 50%"></span></div><div class="g-scale"><span style="left: 0">0%p</span><span class="t" style="left: 50%">기준 5%p 이내</span><span style="left: 100%">10%p</span></div></div><div class="g-val">4%p<small>실적</small></div><div><span class="tag hi">충족</span></div></div></div>
-          <div class="gnote"><b>3,180<small style="font-size: var(--sz-body); margin-left: 0.2em">장</small></b><p>2027년 3월 300곳의 월 수요는 지금 능력 3,000장보다 180장 많은 수준임. <span>2호 라인이 3월에 가동하면 월 4,500장(가동률 71%)이고, 늦어지면 잔업으로 3,100장이 되어 수요 대비 80장 부족, 2027년 최대 0.15억&nbsp;원임.</span></p></div>
+          <div class="gauges"><div class="gauge"><h4>확대 1~2단계 생산 능력<small>240곳 월 수요 2,640장을 현재 설비로 충당</small></h4><div><div class="g-track"><span class="g-ok" style="left: 66%; right: 0"></span><span class="g-act hi" style="width: 75%"></span><span class="g-tgt" style="left: 66%"></span></div><div class="g-scale"><span style="left: 0">0장</span><span class="t" style="left: 66%">기준 2,640장 이상</span><span style="left: 100%">4,000장</span></div></div><div class="g-val">월 3,000장<small>실적</small></div><div><span class="tag hi">충족</span></div></div><div class="gauge"><h4>수수료 차감 후 이익률<small>매출총이익률 48.2%에서 판매처 수수료 15% 차감</small></h4><div><div class="g-track"><span class="g-ok" style="left: 50%; right: 0"></span><span class="g-act hi" style="width: 66%"></span><span class="g-tgt" style="left: 50%"></span></div><div class="g-scale"><span style="left: 0">0%</span><span class="t" style="left: 50%">기준 25% 이상</span><span style="left: 100%">50%</span></div></div><div class="g-val">33%<small>실적</small></div><div><span class="tag hi">충족</span></div></div><div class="gauge"><h4>반품률<small>판매 4,700장 중 반품 56장</small></h4><div><div class="g-track"><span class="g-ok" style="left: 0; width: 50%"></span><span class="g-act hi" style="width: 30%"></span><span class="g-tgt" style="left: 50%"></span></div><div class="g-scale"><span style="left: 0">0%</span><span class="t" style="left: 50%">기준 2% 이하</span><span style="left: 100%">4%</span></div></div><div class="g-val">1.2%<small>실적</small></div><div><span class="tag hi">충족</span></div></div><div class="gauge"><h4>판매처 유형별 재구매 편차<small>최고 33%와 최저 29%의 차이</small></h4><div><div class="g-track"><span class="g-ok" style="left: 0; width: 50%"></span><span class="g-act hi" style="width: 40%"></span><span class="g-tgt" style="left: 50%"></span></div><div class="g-scale"><span style="left: 0">0%p</span><span class="t" style="left: 50%">기준 5%p 이내</span><span style="left: 100%">10%p</span></div></div><div class="g-val">4%p<small>실적</small></div><div><span class="tag hi">충족</span></div></div></div>
+          <div class="gnote"><b>3,180<small style="font-size: var(--sz-body); margin-left: 0.2em">장</small></b><p>2027년 3월 300곳의 월 수요는 현재 생산 능력 3,000장을 180장 초과함. <span>2호 라인이 3월에 가동하면 월 4,500장(가동률 71%)이고, 지연되면 잔업으로 3,100장을 생산해 월 80장이 부족함(2027년 손실 최대 0.15억&nbsp;원).</span></p></div>
         </div>
         <div class="slide-foot">
           <span class="fn"><i>점검: 제품전략팀과 생산팀 공동 점검(2026.07.08)</i><i>출처: 생산팀 설비 가동 기록, 재무팀 제품 손익(2026.04~06), 판매처 반품 집계</i></span>
@@ -1542,12 +1542,12 @@ PPTX 모드에서는 다음을 더 본다.
               <div class="step"><b>9월</b><div><h4>1차 60곳<span>180곳</span></h4><p>편집숍 40곳, 화방 20곳. 11월 말에 판매 점검</p></div></div>
               <div class="step hi"><b>11월</b><div><h4>점검과 발주 판단<span>2호 라인</span></h4><p>9장 미만 2차 30곳 축소, 9~11장 2차 진행과 발주 보류, 11장 이상 12월 발주</p></div></div>
               <div class="step"><b>12월</b><div><h4>2차 60곳<span>240곳</span></h4><p>점검 통과 시. 편집숍 30, 화방 20, 온라인 10곳</p></div></div>
-              <div class="step"><b>3월</b><div><h4>3차 60곳, 2호 라인 가동<span>300곳</span></h4><p>가동이 늦으면 잔업 100장으로 예정대로 진행함</p></div></div>
+              <div class="step"><b>3월</b><div><h4>3차 60곳, 2호 라인 가동<span>300곳</span></h4><p>가동이 지연되면 잔업 100장으로 예정대로 진행함</p></div></div>
             </div>
           </div>
         </div>
         <div class="slide-foot">
-          <span class="fn"><i>기존 13장 = 4,700 ÷ 120곳 ÷ 3개월</i><i>신규 9장 = 기존의 70%(보수), 첫 4주 실적 13.9장</i><i>11월 값(개점 2~3개월 차)을 안정 수준의 대리 지표로 씀</i><i>출처: 제품전략팀, 생산팀(2026.07)</i></span>
+          <span class="fn"><i>기존 13장 = 4,700 ÷ 120곳 ÷ 3개월</i><i>신규 9장 = 기존의 70%(보수), 첫 4주 실적 13.9장</i><i>11월 값(개점 2~3개월 차)을 안정 수준의 대리 지표로 사용함</i><i>출처: 제품전략팀, 생산팀(2026.07)</i></span>
           <span class="tagdoc">결공방 제품전략팀 · 문서<b>GM-2607</b></span>
         </div>
       </section>
@@ -1568,7 +1568,7 @@ PPTX 모드에서는 다음을 더 본다.
                매출 24.5 - 원가 12.7 = 총이익 11.8, 11.8 - 수수료 3.7 - 마케팅 2.0 - 물류 1.2 - 감가상각 0.5 = 영업이익 4.4
                감가상각 0.5 = 3억 원 ÷ 5년 × 10개월(2027년 3월 가동) ÷ 12
                대안 비교: 장당 공헌이익 18,610원 = 66,200 × 33% - 물류 3,236원(1.2억 원 ÷ 37,080장)
-               잔업으로 버팀: 3,180 - 3,100 = 월 80장 부족 × 10개월 = 800장 × 18,610원 = 0.15억 원
+               잔업 운영: 3,180 - 3,100 = 월 80장 부족 × 10개월 = 800장 × 18,610원 = 0.15억 원
                3차 연기: 60곳 × 9장 × 10개월 = 5,400장 × 18,610원 = 1.00억 원
                2028년 성장 가정(신규 180곳도 13장, 월 3,900장): (3,900 - 3,100) × 12 = 9,600장 × 18,610원 = 1.79억 원
                회수(3월 가동부터): 10 + (3 - 0.15) ÷ 1.79 × 12 = 29개월, 성장 없으면 3 ÷ (80 × 12 × 18,610원) = 약 17년
@@ -1578,10 +1578,10 @@ PPTX 모드에서는 다음을 더 본다.
             <div class="chart" style="display: flex; flex-direction: column">
               <svg viewBox="0 0 912 276" style="width: 57cqw; height: 17.25cqw" role="img" aria-label="2027년 손익 워터폴"><line x1="60" x2="890" y1="216" y2="216" stroke="#cdc3a8" stroke-width="1"/><text x="50" y="221" text-anchor="end" font-size="15" fill="#5a6152">0</text><line x1="60" x2="890" y1="178" y2="178" stroke="#cdc3a8" stroke-width="1"/><text x="50" y="183" text-anchor="end" font-size="15" fill="#5a6152">5</text><line x1="60" x2="890" y1="140" y2="140" stroke="#cdc3a8" stroke-width="1"/><text x="50" y="145" text-anchor="end" font-size="15" fill="#5a6152">10</text><line x1="60" x2="890" y1="102" y2="102" stroke="#cdc3a8" stroke-width="1"/><text x="50" y="107" text-anchor="end" font-size="15" fill="#5a6152">15</text><line x1="60" x2="890" y1="64" y2="64" stroke="#cdc3a8" stroke-width="1"/><text x="50" y="69" text-anchor="end" font-size="15" fill="#5a6152">20</text><line x1="60" x2="890" y1="26" y2="26" stroke="#cdc3a8" stroke-width="1"/><text x="50" y="31" text-anchor="end" font-size="15" fill="#5a6152">25</text><text x="50" y="6" text-anchor="end" font-size="15" font-weight="700" fill="#5a6152">억 원</text><rect x="76" y="29.8" width="68" height="186.2" fill="#3b4d3e"/><text x="110" y="21.8" text-anchor="middle" font-size="16" font-weight="800" fill="#1e2820">24.5</text><line x1="144" x2="180" y1="29.8" y2="29.8" stroke="#5a6152" stroke-width="1" stroke-dasharray="3 3"/><text x="110" y="240" text-anchor="middle" font-size="16" font-weight="800" fill="#1e2820">매출</text><text x="110" y="268" text-anchor="middle" font-size="15" font-weight="600" fill="#5a6152">100.0%</text><rect x="180" y="29.8" width="68" height="96.5" fill="#b3aa92"/><text x="214" y="21.8" text-anchor="middle" font-size="16" font-weight="800" fill="#1e2820">-12.7</text><line x1="248" x2="284" y1="126.3" y2="126.3" stroke="#5a6152" stroke-width="1" stroke-dasharray="3 3"/><text x="214" y="240" text-anchor="middle" font-size="16" font-weight="600" fill="#1e2820">매출원가</text><text x="214" y="268" text-anchor="middle" font-size="15" font-weight="600" fill="#5a6152">51.8%</text><rect x="284" y="126.3" width="68" height="89.7" fill="#5b7558"/><text x="318" y="118.3" text-anchor="middle" font-size="16" font-weight="800" fill="#1e2820">11.8</text><line x1="352" x2="388" y1="126.3" y2="126.3" stroke="#5a6152" stroke-width="1" stroke-dasharray="3 3"/><text x="318" y="240" text-anchor="middle" font-size="16" font-weight="800" fill="#1e2820">매출총이익</text><text x="318" y="268" text-anchor="middle" font-size="15" font-weight="600" fill="#5a6152">48.2%</text><rect x="388" y="126.3" width="68" height="28.1" fill="#b3aa92"/><text x="422" y="118.3" text-anchor="middle" font-size="16" font-weight="800" fill="#1e2820">-3.7</text><line x1="456" x2="492" y1="154.4" y2="154.4" stroke="#5a6152" stroke-width="1" stroke-dasharray="3 3"/><text x="422" y="240" text-anchor="middle" font-size="16" font-weight="600" fill="#1e2820">수수료</text><text x="422" y="268" text-anchor="middle" font-size="15" font-weight="600" fill="#5a6152">15.1%</text><rect x="492" y="154.4" width="68" height="15.2" fill="#b3aa92"/><text x="526" y="146.4" text-anchor="middle" font-size="16" font-weight="800" fill="#1e2820">-2.0</text><line x1="560" x2="596" y1="169.6" y2="169.6" stroke="#5a6152" stroke-width="1" stroke-dasharray="3 3"/><text x="526" y="240" text-anchor="middle" font-size="16" font-weight="600" fill="#1e2820">마케팅</text><text x="526" y="268" text-anchor="middle" font-size="15" font-weight="600" fill="#5a6152">8.2%</text><rect x="596" y="169.6" width="68" height="9.1" fill="#b3aa92"/><text x="630" y="161.6" text-anchor="middle" font-size="16" font-weight="800" fill="#1e2820">-1.2</text><line x1="664" x2="700" y1="178.8" y2="178.8" stroke="#5a6152" stroke-width="1" stroke-dasharray="3 3"/><text x="630" y="240" text-anchor="middle" font-size="16" font-weight="600" fill="#1e2820">물류</text><text x="630" y="268" text-anchor="middle" font-size="15" font-weight="600" fill="#5a6152">4.9%</text><rect x="700" y="178.8" width="68" height="3.8" fill="#b3aa92"/><text x="734" y="170.8" text-anchor="middle" font-size="16" font-weight="800" fill="#1e2820">-0.5</text><line x1="768" x2="804" y1="182.6" y2="182.6" stroke="#5a6152" stroke-width="1" stroke-dasharray="3 3"/><text x="734" y="240" text-anchor="middle" font-size="16" font-weight="600" fill="#1e2820">감가상각</text><text x="734" y="268" text-anchor="middle" font-size="15" font-weight="600" fill="#5a6152">2.0%</text><rect x="804" y="182.6" width="68" height="33.4" fill="#d9823f"/><text x="838" y="174.6" text-anchor="middle" font-size="20" font-weight="800" fill="#9a4b16">4.4</text><text x="838" y="240" text-anchor="middle" font-size="16" font-weight="800" fill="#9a4b16">영업이익</text><text x="838" y="268" text-anchor="middle" font-size="15" font-weight="800" fill="#9a4b16">18.0%</text><text x="50" y="268" text-anchor="end" font-size="15" font-weight="700" fill="#5a6152">매출 대비</text><line x1="60" x2="890" y1="216" y2="216" stroke="#1e2820" stroke-width="1.5"/></svg>
               <table class="tbl cmp alt" style="margin-top: auto">
-                <thead><tr><th>2호 라인 대안</th><th class="c gm">조건부 발주(제안)<br /><small>미달 시 잔업안과 같음</small></th><th class="c">잔업으로 버팀</th><th class="c">3차 연기</th><th class="c">2분기로 판단 미룸</th></tr></thead>
+                <thead><tr><th>2호 라인 대안</th><th class="c gm">조건부 발주(제안)<br /><small>미달 시 잔업안과 같음</small></th><th class="c">잔업 운영</th><th class="c">3차 연기</th><th class="c">2분기로 판단 연기</th></tr></thead>
                 <tbody><tr><td>투자</td><td class="c gm">3억&nbsp;원(12월)</td><td class="c">0</td><td class="c">0</td><td class="c">3억&nbsp;원(7월)</td></tr><tr><td>3월 이후 월 공급</td><td class="c gm">4,500장</td><td class="c">3,100장</td><td class="c">3,000장</td><td class="c">3,100장</td></tr><tr><td>2027년 손실</td><td class="c gm">0</td><td class="c">0.15억&nbsp;원</td><td class="c">1.00억&nbsp;원</td><td class="c">0.10억&nbsp;원</td></tr><tr><td>2028년부터 연 손실<span class="fr">③</span></td><td class="c gm">0</td><td class="c">1.79억&nbsp;원</td><td class="c">1.79억&nbsp;원</td><td class="c">0</td></tr></tbody>
               </table>
-              <p class="alt-note">조건부 12월 발주는 미룸안의 2027년 손실 0.10억&nbsp;원을 피하고, 11장 조건으로 성장 미달 위험을 막음. 두 안의 차이는 작음.</p>
+              <p class="alt-note">조건부 12월 발주는 2분기 판단안의 2027년 손실 0.10억&nbsp;원을 방지하고, 11장 조건으로 성장 미달 위험을 제한함. 두 안의 차이는 작음.</p>
             </div>
             <div class="assume">
               <div><span>2027년 판매 수량<span class="fr">①</span></span><b>37,080장</b></div>
@@ -1618,12 +1618,12 @@ PPTX 모드에서는 다음을 더 본다.
             <div style="display: flex; flex-direction: column">
               <table class="tbl risk">
                 <thead><tr><th></th><th>위험</th><th>조기 신호</th><th>대응</th></tr></thead>
-                <tbody><tr><td><span class="rk">R1</span></td><td>신규 판매처 판매 부진</td><td>1차 60곳 점포당 월 판매 9장 미만</td><td>11월 점검에서 미달이면 2차 확대를 30곳으로 줄임</td></tr><tr class="hi"><td><span class="rk hi">R2</span></td><td>2호 라인 가동 지연</td><td>2월 시운전 미완료</td><td>잔업 100장으로 3차 60곳을 예정대로 진행</td></tr><tr><td><span class="rk">R3</span></td><td>천연 고무 원가 상승</td><td>고무 단가 10% 상승 시 총이익률 2.1%p 하락</td><td>2026년 10월 6개월 고정가 계약(2027년 3월까지), 4월분은 2월에 재계약</td></tr><tr><td><span class="rk">R4</span></td><td>모방 제품 출시</td><td>편집숍 진열대의 유사 제품 등장</td><td>표면 복원 소재 특허 출원(2026.05) 공지</td></tr><tr><td><span class="rk">R5</span></td><td>판매처 재고 부담</td><td>판매처 재고 회전 60일 초과</td><td>위탁이 아닌 매입 조건 유지, 소량 재주문 허용</td></tr></tbody>
+                <tbody><tr><td><span class="rk">R1</span></td><td>신규 판매처 판매 부진</td><td>1차 60곳 점포당 월 판매 9장 미만</td><td>11월 점검에서 미달이면 2차 확대를 30곳으로 축소함</td></tr><tr class="hi"><td><span class="rk hi">R2</span></td><td>2호 라인 가동 지연</td><td>2월 시운전 미완료</td><td>잔업 100장으로 3차 60곳을 예정대로 진행</td></tr><tr><td><span class="rk">R3</span></td><td>천연 고무 원가 상승</td><td>고무 단가 10% 상승 시 총이익률 2.1%p 하락</td><td>2026년 10월 6개월 고정가 계약(2027년 3월까지), 4월분은 2월에 재계약</td></tr><tr><td><span class="rk">R4</span></td><td>모방 제품 출시</td><td>편집숍 진열대의 유사 제품 등장</td><td>표면 복원 소재 특허 출원(2026.05) 공지</td></tr><tr><td><span class="rk">R5</span></td><td>판매처 재고 부담</td><td>판매처 재고 회전 60일 초과</td><td>위탁이 아닌 매입 조건 유지, 소량 재주문 허용</td></tr></tbody>
               </table>
               <div class="kstrip" style="grid-template-columns: repeat(3, 1fr); margin-top: auto">
                 <div><b>2월 <em>15</em>일</b><span>2호 라인 시운전 판정일<br />미달이면 잔업 체제로 전환</span></div>
-                <div><b>0.15<small>억&nbsp;원</small></b><span>가동이 연말까지 늦을 때<br />2027년 최대 손실</span></div>
-                <div><b>100<small>장</small></b><span>잔업 월 최대치<br />부족분 180장 중 80장이 남음</span></div>
+                <div><b>0.15<small>억&nbsp;원</small></b><span>가동이 연말까지 지연될 때<br />2027년 최대 손실</span></div>
+                <div><b>100<small>장</small></b><span>잔업 월 최대치<br />부족분 180장 중 80장은 충당 불가</span></div>
               </div>
             </div>
           </div>
@@ -1647,7 +1647,7 @@ PPTX 모드에서는 다음을 더 본다.
             <h2 class="h1">판매처 확대, 2호 라인, 마케팅 예산<br /><em>3건</em>의 승인을 요청함</h2>
             <div class="decide">
               <div><span class="d-no">결정 1</span><div class="d-amt">+180<small>곳</small></div><p>3차례 60곳씩 300곳으로 확대함. 잔업 시 월 80장 부족</p><p class="why">근거: 선결 조건 4개 통과</p></div>
-              <div><span class="d-no">결정 2</span><div class="d-amt">3<small>억&nbsp;원</small></div><p>2호 생산 라인 조건부 승인. 신규 점포 월 11장 이상이면 12월 발주</p><p class="why">근거: 회수 29개월, 11장이면 3.7년</p></div>
+              <div><span class="d-no">결정 2</span><div class="d-amt">3<small>억&nbsp;원</small></div><p>2호 생산 라인 조건부 승인을 요청함. 신규 점포 월 11장 이상이면 12월 발주</p><p class="why">근거: 회수 29개월, 11장이면 3.7년</p></div>
               <div><span class="d-no">결정 3</span><div class="d-amt">2.0<small>억&nbsp;원</small></div><p>2027년 판매처 진열대와 시연회 마케팅 예산</p><p class="why">근거: 시연회 매장 판매 1.6배</p></div>
             </div>
           </div>
@@ -1844,7 +1844,7 @@ PPTX 모드에서는 다음을 더 본다.
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1972,7 +1972,8 @@ PPTX 모드에서는 다음을 더 본다.
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1995,6 +1996,20 @@ PPTX 모드에서는 다음을 더 본다.
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

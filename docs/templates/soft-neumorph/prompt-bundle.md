@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -46,7 +46,7 @@
 - HTML (기본값): 본 템플릿과 동일한 단일 HTML 파일.
 - PPTX: 사용자가 ".pptx", "파워포인트", "PPT", "deck"으로 명시할 때 §10 규칙에 따라 `.pptx`를 만든다. 형식 미명시 시 HTML로 답하고, 같은 내용을 PPTX로도 받고 싶은지 한 줄로 묻는다.
 
-세 가지 원칙. (1) 단일 산출물 한 파일로 돌려준다. 외부 파일 분리·새 폰트·새 색 도입 금지. (2) 콘텐츠는 디자인 시스템·프로덕트 디자인 톤. 양각/음각 그림자가 만드는 촉각적 인터페이스 무드를 보존한다. (3) 요청 범위만 수정하고 나머지는 손대지 않는다.
+세 가지 원칙. (1) 단일 산출물 한 파일로 돌려준다. 외부 파일 분리·새 폰트·새 색 도입 금지. (2) 콘텐츠는 디자인 리뷰를 임원에게 보고하는 말투로 쓴다. 비유와 감성 문구를 쓰지 않고, 덱 전체를 한 주제(무엇을 바꿨고, 결과가 어떻고, 무엇을 승인받는지)로 잇는다. 양각/음각 그림자가 만드는 촉각적 인터페이스 무드를 보존한다. (3) 요청 범위만 수정하고 나머지는 손대지 않는다.
 
 ## 2. 디자인 시스템 (불변)
 
@@ -58,7 +58,7 @@
 --bg-deep:   #DDE3EB   /* 약간 깊은 캔버스 */
 --fg:        #2D3748   /* 본문 잉크 */
 --fg-soft:   #4A5568   /* 약화 텍스트 */
---fg-mute:   #718096   /* 메타, 라벨 */
+--fg-mute:   #596780   /* 메타, 라벨 */
 --hi:        #FFFFFF   /* 하이라이트(양각 빛) */
 --sh:        #A3B1C6   /* 그림자(양각 어둠) */
 --sh-soft:   #C5D2E3   /* 음각 그림자 */
@@ -66,16 +66,16 @@
 --indigo:        #5B6FED      /* 1차 액센트 */
 --indigo-deep:   #4453C4
 --coral:         #F4A261      /* 2차 액센트 */
---coral-deep:    #E07A3C
+--coral-deep:    #A8480F
 --mint:          #43AA8B      /* 3차 액센트 */
---mint-deep:     #2F8068
+--mint-deep:     #256B56
 --lavender:      #9D7FE0      /* 4차 액센트 */
---lavender-deep: #7A5BC4
+--lavender-deep: #6E4FB8
 --sky:           #5BC0EB      /* 5차 액센트 */
 --sky-deep:      #3996BE
 ```
 
-위 변수만 사용한다. 5 액센트(indigo/coral/mint/lavender/sky)는 그라데이션 fill 안에서만 쓴다. 본 템플릿의 핵심은 캔버스 자체와 그림자가 만드는 깊이감이다. 새 hex(빨강·노랑) 도입 금지.
+위 변수만 사용한다. 5 액센트(indigo/coral/mint/lavender/sky)는 그라데이션 fill 안에서만 쓴다. 글자에는 옅은 액센트를 쓰지 않는다. 숫자, 강조 단어, `.gradient` 글자는 `-deep` 색(캔버스 대비 4.5대 1 이상)만 쓰고, 흰 글자가 놓이는 원과 버튼의 바탕도 `-deep` 색이다. 본 템플릿의 핵심은 캔버스 자체와 그림자가 만드는 깊이감이다. 새 hex(빨강·노랑) 도입 금지.
 
 추가로 뉴모피즘 그림자 토큰이 정의돼 있다.
 
@@ -100,6 +100,7 @@
   - 디스플레이: 표지 h1 Pretendard 800 `clamp(3.4rem, 8.5cqw, 7.5rem)`. 레이아웃 안의 h2와 카드 제목(h3, h4)은 700, 인용문은 600. 콘텐츠 장 헤드라인 `.hd-title`은 700 45px(2.8cqw)이고 `.em` 강조 단어만 800. 다이얼과 KPI의 큰 숫자는 800.
   - 본문: Pretendard 400 `clamp(0.95rem, 1.3cqw, 1.15rem)`. 서브타이틀 `.hd-sub`는 700 24px(1.5cqw), `--fg`, 자간 -0.015em.
   - 라벨(`--font-mono` 역할의 chip, meta, KPI 라벨, num, tag): Pretendard 500~600, 대문자, `font-variant-numeric: tabular-nums`. 1600×900에서 15px 아래로 내려가지 않는다.
+  - 읽기 크기(1600 기준): 콘텐츠 장 본문 20~23px, 카드 라벨 22px, 통계 큰 숫자 76px, chip 18px, 보조 라벨 16~18px. 카드와 단계는 콘텐츠 영역의 3분의 2 이상을 채운다(통계 카드 최소 높이 440px, 3 표면 카드 420px).
   - 주석과 출처(`.ft`): Pretendard 400, 12px(`0.75cqw`), `--fg-mute`. 15px 미만은 주석에만 허용한다.
 - 다른 글꼴(Inter, Manrope, DM Sans, Poppins, Noto Sans 등)을 섞지 않고 새 글꼴 import를 추가하지 않는다.
 - 디스플레이 letter-spacing: -0.02em (살짝 좁게). 디스플레이 line-height: 1.05~1.2. 본문 line-height: 1.5~1.6.
@@ -135,7 +136,7 @@
 - 1600×900 기준 값. 헤더 블록 높이 216px(`--hd-h: 13.5cqw`). 헤드라인은 위 48px(`--hd-pt: 3cqw`), 왼쪽 72px(`--px: 4.5cqw`)에 붙고, Pretendard 700 45px(2.8cqw), 줄 간격 1.15, 1줄, 너비는 80%까지다.
 - 서브타이틀은 헤더 블록 아래쪽, 콘텐츠 시작선(216px)에서 48px 위(top 136px, 헤더 아래 안쪽 여백 `3cqw`)에 붙는다. 한 줄 헤드라인 아래와 서브타이틀 위 사이는 36px다. Pretendard 24px(1.5cqw) weight 700, 본문 잉크색 `--fg`, 자간 -0.015em이다.
 - 헤더 블록은 flex column, `justify-content: space-between`이다. 헤드라인은 1줄로 쓴다. 헤더 높이 216px 안에 2줄 헤드라인과 24px 서브타이틀이 함께 들어가지 않으므로, 2줄이 되면 뜻을 지키며 문장을 줄인다. 서브타이틀 위치와 콘텐츠 시작선은 헤드라인 줄 수와 상관없이 움직이지 않는다.
-- 짧은 라벨 chip(`.neu-chip.hd-chip`, 예: "핵심 철학")은 쓸 때만 헤더 오른쪽 위(위 48px, 오른쪽 104px)에 둔다.
+- 짧은 라벨 chip(`.neu-chip.hd-chip`, 예: "핵심 결과")은 쓸 때만 헤더 오른쪽 위(위 48px, 오른쪽 104px)에 둔다.
 - 콘텐츠 영역은 위 216px에서 시작해 836px에서 끝난다(높이 620px). 안쪽 여백은 위아래 24px, 왼쪽 72px, 오른쪽 104px다. 예전 `.inner`가 이 영역을 맡고 max-width를 풀어 영역 폭을 다 쓴다.
 - 꼬리말(`.ft`)은 836~900px(`--ft-h: 4cqw`)이다. 주석과 출처는 12px(`0.75cqw`), Pretendard 400으로 오른쪽 정렬해 두고, 오른쪽 끝은 조작 바 자리를 비워 둔다(`padding-right: calc(var(--pr) + 6cqw)`, 200px). 왼쪽 아래는 nav-hint 자리라 비워 둔다. 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
 - 레이아웃 안에 따로 제목 묶음(예전의 `.header` 안 h2, `.lead`, `.period`, `.left` 안 h2, `.text-side` 안 h2)을 두지 않는다. 장의 제목은 헤더 블록 하나뿐이다.
@@ -155,7 +156,7 @@
 - 5 액센트 그라데이션: indigo→lavender, coral→#F2C57C, mint→sky, sky→indigo, lavender→coral. 카드 안 그라데이션 fill로만 쓴다(아이콘 코어, 차트 fill, KPI 강조).
 - 차트: 가로 진행 막대(`.row .fill`) 또는 세로 막대(`.dash .bar`). 모두 그라데이션 fill + 둥근 모서리.
 - 다이얼: `.dial-outer` + `.dial-mid` + `.dial-core` 3겹 동심원. 외곽 양각, 중간 음각, 코어 양각으로 깊이감.
-- KPI 카드: `.stat`에 양각 그림자 + 하단 .delta(▲/▼)는 indigo(상승) 또는 coral(하락) 색.
+- KPI 카드: `.stat`에 양각 그림자 + 하단 .delta(▲/▼)는 화살표 방향이 아니라 좋고 나쁨으로 색을 정한다. 개선은 `--mint-deep`, 악화는 `.down`(`--coral-deep`).
 - 대시보드(slide-9): 윈도우형 traffic light(빨/주/초) + URL 바 + KPI row + 막대 차트 + 토글 스위치. 모두 양각/음각 조합.
 - 토글 스위치: `.toggle` 음각 트랙 + 양각 노브.
 
@@ -184,17 +185,17 @@
 | 7 | 통계 4개 | `.slide-7 > .hd + .grid > .stat × 4` | 양각 카드 4개, ▲▼ 델타 |
 | 8 | 시스템 다이어그램 | `.slide-8 > .hd + .diagram > row(node × 4) + branches × 3` | 4 노드 흐름 + 3 가지 |
 | 9 | 분할 + 대시보드 | `.slide-9 > .text-side + .dash` | 좌측 카피 + 우측 윈도우형 대시보드 |
-| 10 | 마무리 | `.slide-10 > .deco(orb × 4) + .closing` | 큰 인사 + CTA 버튼 + 컨택트 chip |
+| 10 | 마무리 | `.slide-10 > .deco(orb × 4) + .closing` | 승인 요청 + CTA 버튼 + 컨택트 chip |
 
 ### 3.1 레이아웃 선택 가이드
 
 - 표지는 항상 §1. 4 orb 위치(좌상-크게/우중앙-음각/좌하-작게/우하-큰음각)는 보존, 텍스트만 교체.
-- 철학/매니페스토 분할은 §2. 다이얼 코어 숫자(`98`)는 사용자가 강조하고 싶은 한 자리 또는 두 자리 숫자. label은 영문 0.18em 대문자.
+- 철학/매니페스토 분할은 §2. 다이얼 코어 숫자(`98`)는 사용자가 강조하고 싶은 한 자리 또는 두 자리 숫자. label은 한국어 지표 이름과 단위(예: 과제 성공률(%)).
 - 3개 원칙/카테고리는 §3. 각 pillar의 그라데이션 코어 색은 indigo/coral/mint 순서. 더 많은 항목은 §6 타임라인이나 §7 통계로.
-- 5개 채널/세그먼트 가로 비교는 §4. 5 액센트 그라데이션 순환(indigo/coral/mint/sky/lavender). width %는 데이터에 비례.
+- 5개 과제/항목 가로 비교는 §4. 5 액센트 그라데이션 순환(indigo/coral/mint/sky/lavender). width %는 데이터에 비례.
 - 큰 인용/철학 한 문장은 §5. quote-card 양각 + .hl 강조 한 단어.
 - 5단계 단순 타임라인은 §6. step-node는 양각 원 + 코어 그라데이션.
-- 4개 KPI 카드는 §7. 그라데이션 4 색 순환. delta는 indigo(▲)·coral(▼).
+- 4개 KPI 카드는 §7. 그라데이션 4 색 순환. delta는 개선 `--mint-deep`, 악화 `--coral-deep`.
 - 시스템/파이프라인은 §8. 좌→우 4 node + 하단 3 branch.
 - 제품 미리보기/대시보드 데모는 §9. 윈도우 chrome + KPI 3개 + 막대 7개 + 토글.
 - 마무리는 항상 §10. CTA 버튼(주 indigo, 보조 ghost)이 시그니처. closing.h2의 `.gradient` 강조 인디고→라벤더.
@@ -204,26 +205,26 @@
 ### 4.1 디지털 인터페이스 헤드라인 (Pretendard 700)
 
 - 본 템플릿 헤드라인은 디자인 시스템·프로덕트 톤이다. 콘텐츠 장 헤드라인(`.hd-title`)은 그 장의 결론 한 문장이고 끝은 `~함` 또는 `~임`이다. 한국어 20~34자, 1줄. 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 34자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
-- 콘텐츠 장 좋은 예: "양각 버튼을 쓴 시안에서 과제 성공률이 98%에 이름", "1분기 메시지 열람률은 웹 푸시가 87%로 소셜 광고의 2배임", "월간 활성 사용자가 6개월 만에 142% 늘어 240만 명을 기록함".
+- 콘텐츠 장 좋은 예: "개편 시안의 지출 등록 성공률이 98%로 상승함", "과제 5개의 성공률이 모두 기존 화면보다 상승함", "시범 적용 2주 동안 핵심 지표 4종이 모두 개선됨".
 - 나쁜 예: "지난 6개월의 결과", "세 가지 표면 언어"(명사구 제목), "현황"(너무 평이). 이런 말은 서브타이틀로 내린다.
-- 표지와 마무리는 짧은 디스플레이 문구를 쓴다(예: "촉각으로 읽는 디지털 인터페이스", "함께 만들어 갈 다음 단계"). 의문문과 감탄문은 마무리에서만.
-- 표지·마무리의 `.gradient` span은 indigo→lavender 그라데이션 텍스트 효과. 강조하고 싶은 핵심 단어 한 두 개에만.
+- 표지와 마무리의 제목은 명사구로 쓴다(예: "가계부 앱 모아 디자인 시스템 개편", "전체 사용자 적용 승인 요청"). 의문문과 감탄문은 쓰지 않는다.
+- 표지·마무리의 `.gradient` span은 `--indigo-deep`→`--lavender-deep`→`--coral-deep` 그라데이션 텍스트 효과. 강조하고 싶은 핵심 단어 한 두 개에만.
 
 ### 4.1.1 서브타이틀 (`.hd-sub`)
 
 - 모든 콘텐츠 장에 하나씩 둔다. 서브타이틀은 콘텐츠의 제목이라 콘텐츠 영역 바로 위에 붙는다. 콘텐츠 시작선(216px)에서 48px 위이고 덱 안에서 같다. 한 줄 헤드라인 아래와 서브타이틀 위 사이는 36px다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 `data-hd-nosub`를 단다.
 - 명사형으로 쓴다. 문장이 아니고, `~함`, `~임`, `~다` 같은 종결을 붙이지 않는다.
 - 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다.
-- 좋은 예: "채널별 메시지 열람률(%, 2026년 1분기)", "핵심 지표 4종과 6개월 전 대비 변화(2025년 11월~2026년 4월)", "제품 출시 5단계와 단계별 기간(주차)".
+- 좋은 예: "과제별 성공률(%, 개편 시안 기준, 2026년 4월)", "시범 적용 사용자 10%의 지표와 적용 전 대비 변화(2026년 5월 11~22일)", "개편안 적용 5단계와 기간(주차, 2026년 3월 30일 시작)".
 - 나쁜 예: "탐색부터 확장까지 단계마다 기준을 정함"(문장), "매출이 늘어남"(문장).
 - 서브타이틀 자리에 쓰고 싶던 숫자나 근거 문장은 콘텐츠 영역 안(카드 본문, 통계 라벨, 차트 라벨, 캡션)으로 옮긴다.
 
 ### 4.2 부제·서브 카피 (표지 `.sub`, `.left p`, `.text-side p`)
 
-- 디스플레이가 톤이라면, 부제는 사실/맥락. 콘텐츠 장의 `.lead` 문장 자리는 없앴다. 그 안의 숫자와 근거는 카드 본문이나 캡션으로 옮긴다.
+- 디스플레이가 톤이라면, 부제는 사실과 수치. 콘텐츠 장의 `.lead` 문장 자리는 없앴다. 그 안의 숫자와 근거는 카드 본문이나 캡션으로 옮긴다.
 - 한 문장~세 문장. 30~60자 단위. `~함`/`~임` 종결.
-- top-chip: Pretendard 600 0.18em 대문자 짧은 라벨(예: "PRODUCT DESIGN · 2026", "핵심 철학").
-- meta-row meta: 영문 대문자 짧은 라벨 2개(예: PRODUCT DESIGN, MAY 2026).
+- top-chip: Pretendard 600 짧은 라벨(예: "UX 디자인 리뷰", "핵심 결과").
+- meta-row meta: 짧은 라벨 2개, 부서와 보고일(예: 제품 디자인팀, 2026년 5월 26일).
 - "~을 통해", "~에 있어서" 같은 영어 직역체 금지.
 
 ### 4.3 컬럼/카드 본문
@@ -252,8 +253,8 @@
 - 표지 h1: Pretendard 800, 큰 두 줄. 두 번째 줄에 `.gradient` 강조 단어("디지털 인터페이스" 같은 핵심 명사구).
 - 표지 sub: 한 줄 부제 30~60자, fg-soft.
 - 표지 meta-row: 영문 대문자 라벨 2개, Pretendard 500 0.08em, tabular-nums.
-- 마무리 closing top-chip: "다음 단계로", "함께" 같은 짧은 라벨.
-- 마무리 h2: `.gradient` 강조 + 큰 인사. "함께 만들어 갈 다음 단계", "경청해 주셔서 감사합니다" 등.
+- 마무리 closing top-chip: "승인 요청", "다음 일정" 같은 짧은 라벨.
+- 마무리 h2: `.gradient` 강조 + 요청 사항 명사구("전체 사용자 적용 승인 요청"). 인사로 끝낼 때는 "경청해 주셔서 감사합니다"처럼 높임말로 쓴다. 바로 아래 `.lead`에 결정일, 의견 제출 기한, 담당 부서를 적는다.
 - 마무리 cta-row: 두 버튼. 주 버튼(`.cta` indigo fill 흰 글자 양각 그림자) + 보조 버튼(`.cta.ghost` bg fill + 양각 보더 그림자).
 - 마무리 contact: neu-chip 3개로 이메일/웹/SNS.
 
@@ -267,7 +268,7 @@
   - 영어 형용사 자리바꿈 금지. "전략적인 의사결정"으로 자연스럽게.
 - 주술 구조 정합. 무생물 주어 영어식 동사 직접 받기 금지("이 데이터는 ~를 보여준다" → "이 데이터를 보면 ~다").
 - 간결한 명사구·동사구. 3단 이상 소유격·형용사 4개 이상 누적·중복 표현 금지.
-- 종결 일관성. 본문은 `~함`/`~임`으로 통일. 한 슬라이드 안 혼용 금지. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
+- 종결 일관성. 본문은 `~함`/`~임`으로 통일. 한 슬라이드 안 혼용 금지. 이 규칙은 본문 문장에만 적용한다. 사람의 말(직접 인용, 감사 인사, 사과)은 예외이고 `~습니다`로 쓴다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
 
 #### 4.7.1 반복 결함 차단 규칙
 
@@ -288,7 +289,7 @@
 - 천 단위 콤마. 4자리 이상 천 단위 콤마. 연도(2026)·슬라이드 번호·버전은 예외.
 - 소수점. 카드/차트 값은 정수 또는 소수점 1자리. 예: `2.4M`, `8.6분`, `19.4%`, `3.1%`.
 - 단위 위치. `%`, `x`, `bp`, `%p`, `pt`는 숫자 바로 뒤 공백 없이. 통화 기호는 숫자 앞 공백 없이.
-- 방향 부호. 증감은 `+`/`-` 명시. delta `▲`/`▼` 기호와 함께. 예: `▲ +142%`, `▼ −1.8pt`.
+- 방향 부호. 증감은 `+`/`-` 명시. delta `▲`/`▼` 기호와 함께. 예: `▲ +12.6%p`, `▼ -1.8%p`.
 - 단위 일관성. 한 슬라이드/한 표 안 같은 지표는 같은 단위.
 - 영문 약어. KPI·ROI·CVR·SDK·API·ML·A/B 등 영문 대문자 유지. 대문자 라벨(Pretendard 500~600)에 자연스럽게.
 - 고유명사·브랜드. 사용자 표기 그대로.
@@ -298,45 +299,45 @@
 
 Before (사용자 자연어 브리프)
 
-> "지난 6개월 핵심 KPI 4개. 활성 사용자 2.4M(+142%, 6개월 전 99만 명), 평균 세션 8.6분(+38%, 업계 평균 3.7분), 전환율 19.4%(+6.2pt), 이탈률 3.1%(-1.8pt)."
+> "새 디자인을 사용자 10%한테 2주 적용해 봤고 지표 4개 다 좋아졌어. 등록 완료율 78.8%에서 91.4%, 등록 시간 24초에서 18초, 재방문율 59.1%에서 64.2%, 수정률 4.9%에서 3.1%."
 
 After (`.slide-7` 통계 그리드 레이아웃)
 
 ```html
 <div class="slide slide-7 hd-slide" data-slide="7">
   <header class="hd">
-    <h2 class="hd-title" data-hd="title">월간 활성 사용자가 6개월 만에 142% 늘어 240만 명을 기록함</h2>
-    <p class="hd-sub" data-hd="sub">핵심 지표 4종과 6개월 전 대비 변화(2025년 11월~2026년 4월)</p>
+    <h2 class="hd-title" data-hd="title">시범 적용 2주 동안 핵심 지표 4종이 모두 개선됨</h2>
+    <p class="hd-sub" data-hd="sub">시범 적용 사용자 10%의 지표와 적용 전 대비 변화(2026년 5월 11~22일)</p>
   </header>
   <div class="inner slide-content" data-hd="body">
     <div class="grid">
       <div class="stat c1">
-        <div class="label">활성 사용자</div>
-        <div class="num">2.4M</div>
-        <div class="desc">6개월 전 99만 명에서 두 배 넘게 늘었음.</div>
-        <div class="delta"><span class="arrow">▲</span> +142%</div>
+        <div class="label">지출 등록 완료율</div>
+        <div class="num">91.4%</div>
+        <div class="desc">등록 화면을 연 사용자 중 저장까지 마친 비율. 적용 전 78.8%.</div>
+        <div class="delta"><span class="arrow">▲</span> +12.6%p</div>
       </div>
       <div class="stat c2">
-        <div class="label">평균 세션</div>
-        <div class="num">8.6분</div>
-        <div class="desc">한 번 접속하면 평균 8.6분 머묾. 업계 평균 3.7분의 2.3배임.</div>
-        <div class="delta"><span class="arrow">▲</span> +38%</div>
+        <div class="label">평균 등록 시간</div>
+        <div class="num">18초</div>
+        <div class="desc">지출 1건을 입력하고 저장하는 데 걸린 시간. 적용 전 24초.</div>
+        <div class="delta"><span class="arrow">▼</span> -25%</div>
       </div>
       <div class="stat c3">
-        <div class="label">전환율</div>
-        <div class="num">19.4%</div>
-        <div class="desc">방문자 중 유료로 결제한 비율이 분기 최고치를 기록함.</div>
-        <div class="delta"><span class="arrow">▲</span> +6.2pt</div>
+        <div class="label">주간 재방문율</div>
+        <div class="num">64.2%</div>
+        <div class="desc">전주에 앱을 쓴 사용자 중 다시 방문한 비율. 적용 전 59.1%.</div>
+        <div class="delta"><span class="arrow">▲</span> +5.1%p</div>
       </div>
       <div class="stat c4">
-        <div class="label">이탈률</div>
+        <div class="label">입력 수정률</div>
         <div class="num">3.1%</div>
-        <div class="desc">유료 사용자 중 한 달 안에 해지한 비율이 1.8%p 줄었음.</div>
-        <div class="delta down"><span class="arrow">▼</span> −1.8pt</div>
+        <div class="desc">저장한 뒤 1시간 안에 내역을 수정한 비율. 적용 전 4.9%.</div>
+        <div class="delta"><span class="arrow">▼</span> -1.8%p</div>
       </div>
     </div>
   </div>
-  <footer class="ft">출처: 제품 분석 대시보드, 2025년 11월~2026년 4월 (가상 데이터)</footer>
+  <footer class="ft">출처: 모아 제품 지표 집계, 2026년 5월 22일 (가상 데이터)</footer>
 </div>
 ```
 
@@ -344,8 +345,8 @@ After (`.slide-7` 통계 그리드 레이아웃)
 
 - 헤더 블록: 헤드라인은 결론 한 문장(`~함`), 서브타이틀은 명사형이고 기간을 담는다(기간 표기는 `~`). 헤더 216px, 콘텐츠 영역 216~836px, 꼬리말에 출처.
 - 4 stat 카드: 양각 그림자 + label + num 큰 숫자 + desc + delta(▲/▼).
-- delta 색: 양호 ▲ indigo, 악화 ▼ coral.
-- 숫자 포맷: `2.4M`, `8.6분`, `19.4%`, `3.1%`. 단위 위치 일관, 부호 명시.
+- delta 색: 개선 `--mint-deep`, 악화 `.down`(`--coral-deep`).
+- 숫자 포맷: `91.4%`, `18초`, `64.2%`, `3.1%`. 단위 위치 일관, 부호 명시.
 - desc는 한 문장~두 문장, `~함`/`~임` 종결.
 - em dash 0개, italic 0개, `~한다`/`~함` 혼용 0회.
 
@@ -431,7 +432,7 @@ After (`.slide-7` 통계 그리드 레이아웃)
 - 한 슬라이드 안 종결 섞기.
 - 서브타이틀을 문장으로 쓰거나 헤드라인 바로 밑에 붙이기. 서브타이틀은 명사형이고 콘텐츠 영역 바로 위(top 141px)에 붙는다.
 - 콘텐츠 장 안에 `.header` 제목 묶음을 다시 넣거나, 장마다 헤드라인 위치나 콘텐츠 시작선을 바꾸기. 헤더 216px, 콘텐츠 영역 216~836px는 모든 콘텐츠 장에서 같다.
-- delta ▲/▼ 색 혼동. 양호=indigo(▲), 악화=coral(▼).
+- delta 색 혼동. 개선=`--mint-deep`, 악화=`--coral-deep`. 시간이나 오류율처럼 줄어야 좋은 지표는 ▼여도 개선 색이다.
 - PPTX 4:3 비율. 본 템플릿은 16:9.
 - PPTX East Asian typeface 누락. Latin과 East Asian 둘 다 지정.
 
@@ -456,7 +457,7 @@ After (`.slide-7` 통계 그리드 레이아웃)
 7. 본문에 em dash·en dash·italic이 0개인가.
 8. `--font-display`, `--font-body`, `--font-mono`가 모두 Pretendard 스택이고 다른 글꼴이 섞이지 않았는가.
 9. 새 hex 색·새 폰트 import가 추가되지 않았는가.
-10. KPI delta 색이 양호=indigo(▲)·악화=coral(▼)으로 동기화됐는가.
+10. KPI delta 색이 개선=mint-deep·악화=coral-deep으로 동기화됐는가.
 11. 라벨이 Pretendard 500~600, 0.08em~0.18em 대문자 영문, tabular-nums인가.
 12. cta 버튼이 indigo fill + 보조 ghost 두 종류로 유지되는가.
 13. 한 슬라이드 안 종결이 섞이지 않았는가.
@@ -485,7 +486,7 @@ PPTX 모드 추가 점검.
 - 글꼴은 모든 텍스트에 `Pretendard` 하나만 지정한다. 디스플레이(HTML의 800, 700), 서브타이틀(700), 라벨(600)은 Bold, 라벨(500)과 본문(400)은 Regular로 둔다. 다른 글꼴을 섞지 않는다.
 - Pretendard 미설치 시 맑은 고딕(macOS는 Apple SD Gothic Neo)으로 폴백된다. 폴백 글꼴을 typeface로 따로 지정하지 않는다.
 - Latin과 East Asian 두 typeface를 모두 `Pretendard`로 지정한다.
-- 본문 정렬 좌측, 행간 1.5~1.6.
+- 본문 정렬 좌측, 행간 1.5~1.6. 본문 12~14pt, 라벨 10~13pt, 출처 7pt(1600 기준 1px은 0.6pt).
 
 ### 10.3 데코레이션 매핑
 
@@ -498,20 +499,20 @@ PPTX 모드 추가 점검.
 - orb → `Oval` 도형 + 양각/음각 그림자.
 - 차트 fill → `XL_CHART_TYPE.BAR_CLUSTERED` 또는 도형 직접 그리기. 그라데이션 fill 적용.
 - 토글 스위치 → 음각 트랙(rounded rect) + 양각 노브(원).
-- KPI delta(▲/▼) → 텍스트 + 색(indigo 또는 coral).
+- KPI delta(▲/▼) → 텍스트 + 색(mint-deep 또는 coral-deep).
 
 ### 10.4 레이아웃 매핑 (10개)
 
 | HTML 레이아웃 | PPTX 구현 |
 |---|---|
-| 콘텐츠 장 공통 | 위 1.8in 헤더 블록(헤드라인 26pt 1줄은 위에, 서브타이틀 14pt Bold 명사형(본문 잉크색)은 헤더 아래쪽 콘텐츠 바로 위), 콘텐츠 영역 1.8~6.97in, 꼬리말 6.97~7.5in(오른쪽 정렬 출처만, 쪽 번호 없음). 헤드라인과 서브타이틀 위치, 콘텐츠 시작선은 모든 콘텐츠 장에서 같다 |
-| 표지 (slide-1) | bg 배경. 4 orb(원형 양각/음각 그림자 도형). title-stack: top-chip + h1(40~64pt Pretendard Bold + .gradient 강조 단어 indigo→lavender) + sub + meta-row 2개 |
-| 매니페스토 (slide-2) | 좌측 카피(neu-chip + h2 36~52pt + p 14~18pt + pill-row 3 chip). 우측 다이얼 3겹 동심원(외 양각, 중 음각, 코어 양각 + 숫자) + 3 badge |
+| 콘텐츠 장 공통 | 위 1.8in 헤더 블록(헤드라인 27pt 1줄은 위에, 서브타이틀 14pt Bold 명사형(본문 잉크색)은 헤더 아래쪽 콘텐츠 바로 위), 콘텐츠 영역 1.8~6.97in, 꼬리말 6.97~7.5in(오른쪽 정렬 출처만, 쪽 번호 없음). 헤드라인과 서브타이틀 위치, 콘텐츠 시작선은 모든 콘텐츠 장에서 같다 |
+| 표지 (slide-1) | bg 배경. 4 orb(원형 양각/음각 그림자 도형). title-stack: top-chip + h1(60~72pt Pretendard ExtraBold + .gradient 강조 단어 indigo-deep→lavender-deep→coral-deep) + sub + meta-row 2개 |
+| 매니페스토 (slide-2) | 좌측 카피(p 14pt + pill-row 3 chip). 우측 다이얼 3겹 동심원(외 양각, 중 음각, 코어 양각 + 숫자) + 3 badge |
 | 3 표면 (slide-3) | 헤더 블록(헤드라인 + 서브타이틀 + chip). 3 pillar(num + icon-well 양각 + icon-core 그라데이션 + h3 + p + 3 tag) |
 | 차트 (slide-4) | 헤더 블록. 콘텐츠 위 오른쪽 legend. panel 음각 박스 안 5 row(label + 가로 막대 그라데이션 fill + value) |
-| 인용 (slide-5) | 3 orb. quote-card 큰 양각 카드 + quote-mark + blockquote 28~40pt + .hl 강조 indigo + attribution(avatar 양각 원 + who + where) |
+| 인용 (slide-5) | 3 orb. quote-card 큰 양각 카드 + quote-mark + blockquote 약 28pt + .hl 강조 indigo + attribution(avatar 양각 원 + who + where) |
 | 5단계 타임라인 (slide-6) | 헤더 블록. 가로 트랙 + 5 step(node 양각 원 + node-core 번호 + label + desc + meta) |
-| 통계 4개 (slide-7) | 헤더 블록(기간은 서브타이틀). 4셀 grid stat(label + num 64~96pt + desc + delta ▲ indigo / ▼ coral) |
+| 통계 4개 (slide-7) | 헤더 블록(기간은 서브타이틀). 4셀 grid stat(label + num 46pt + desc + delta 개선 mint-deep / 악화 coral-deep) |
 | 시스템 다이어그램 (slide-8) | 헤더 블록. 좌→우 4 node 양각 박스 + connector 가는 라인. 하단 3 branch(b-num + h4 + p) |
 | 분할 대시보드 (slide-9) | 좌 text-side(top-chip + h2 + p + 4 feat). 우 dash 양각 박스(traffic light + URL + 3 KPI 그라데이션 텍스트 + 7막대 + 토글) |
 | 마무리 (slide-10) | 4 orb. closing(top-chip + h2 + .gradient 강조 + lead + cta-row 2버튼 + contact 3 chip) |
@@ -520,7 +521,7 @@ PPTX 모드 추가 점검.
 
 - §4의 모든 카피 규칙은 PPTX에서도 동일.
 - 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
-- 마무리 "함께 만들어 갈 다음 단계"는 본 템플릿 표준. "Thank you", "Q&A"로 바꾸지 않는다.
+- 마무리는 승인 요청과 다음 일정을 적는 것이 본 템플릿 표준. "Thank you", "Q&A"로 바꾸지 않는다.
 
 ### 10.6 산출물
 
@@ -570,7 +571,7 @@ PPTX 모드 추가 점검.
     --bg-deep: #DDE3EB;
     --fg: #2D3748;
     --fg-soft: #4A5568;
-    --fg-mute: #718096;
+    --fg-mute: #596780;
     --hi: #FFFFFF;
     --sh: #A3B1C6;
     --sh-soft: #C5D2E3;
@@ -578,11 +579,11 @@ PPTX 모드 추가 점검.
     --indigo: #5B6FED;
     --indigo-deep: #4453C4;
     --coral: #F4A261;
-    --coral-deep: #E07A3C;
+    --coral-deep: #A8480F;
     --mint: #43AA8B;
-    --mint-deep: #2F8068;
+    --mint-deep: #256B56;
     --lavender: #9D7FE0;
-    --lavender-deep: #7A5BC4;
+    --lavender-deep: #6E4FB8;
     --sky: #5BC0EB;
     --sky-deep: #3996BE;
 
@@ -774,7 +775,7 @@ PPTX 모드 추가 점검.
     color: var(--fg);
   }
   .slide-1 h1 .gradient {
-    background: linear-gradient(135deg, var(--indigo) 0%, var(--lavender) 60%, var(--coral) 100%);
+    background: linear-gradient(135deg, var(--indigo-deep) 0%, var(--lavender-deep) 60%, var(--coral-deep) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -834,7 +835,7 @@ PPTX 모드 추가 점검.
     letter-spacing: -0.025em;
   }
   .slide-2 .left h2 .em {
-    background: linear-gradient(120deg, var(--indigo), var(--sky));
+    background: linear-gradient(120deg, var(--indigo-deep), var(--lavender-deep));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -1232,7 +1233,7 @@ PPTX 모드 추가 점검.
     color: var(--fg);
   }
   .slide-5 blockquote .hl {
-    background: linear-gradient(120deg, var(--indigo) 0%, var(--coral) 100%);
+    background: linear-gradient(120deg, var(--indigo-deep) 0%, var(--coral-deep) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -1317,7 +1318,7 @@ PPTX 모드 추가 점검.
   .slide-6 .track-fill {
     position: absolute;
     inset: 3px;
-    width: calc(60% - 6px);
+    width: calc(70% - 6px);
     border-radius: 9999px;
     background: linear-gradient(90deg, var(--indigo), var(--lavender), var(--coral));
     box-shadow: inset 0 -2px 4px rgba(0,0,0,0.12), inset 0 2px 4px rgba(255,255,255,0.25);
@@ -1469,10 +1470,10 @@ PPTX 모드 추가 점검.
     line-height: 1;
     letter-spacing: -0.03em;
   }
-  .slide-7 .stat.c1 .num { background: linear-gradient(135deg, var(--indigo), var(--lavender)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .slide-7 .stat.c2 .num { background: linear-gradient(135deg, var(--coral-deep), var(--coral)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .slide-7 .stat.c3 .num { background: linear-gradient(135deg, var(--mint), var(--sky)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .slide-7 .stat.c4 .num { background: linear-gradient(135deg, var(--lavender-deep), var(--coral)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .slide-7 .stat.c1 .num { background: linear-gradient(135deg, var(--indigo-deep), var(--lavender-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .slide-7 .stat.c2 .num { background: linear-gradient(135deg, var(--coral-deep), var(--coral-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .slide-7 .stat.c3 .num { background: linear-gradient(135deg, var(--mint-deep), var(--mint-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .slide-7 .stat.c4 .num { background: linear-gradient(135deg, var(--lavender-deep), var(--coral-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
   .slide-7 .stat .desc {
     font-size: 0.85rem;
@@ -1494,7 +1495,7 @@ PPTX 모드 추가 점검.
     margin-top: auto;
     align-self: flex-start;
   }
-  .slide-7 .stat .delta.down { color: var(--coral-deep); }
+  .slide-7 .stat .delta.down { color: var(--coral-deep); } /* 지표가 나빠졌을 때만 쓴다 */
   .slide-7 .stat .delta .arrow { font-size: 0.85rem; line-height: 1; }
 
   .slide-7 .stat {
@@ -1809,9 +1810,9 @@ PPTX 모드 추가 점검.
     color: var(--fg);
     margin-top: 0.25rem;
   }
-  .slide-9 .dash .kpi .val .grad-i { background: linear-gradient(135deg, var(--indigo), var(--lavender)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .slide-9 .dash .kpi .val .grad-c { background: linear-gradient(135deg, var(--coral-deep), var(--coral)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .slide-9 .dash .kpi .val .grad-m { background: linear-gradient(135deg, var(--mint), var(--sky)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .slide-9 .dash .kpi .val .grad-i { background: linear-gradient(135deg, var(--indigo-deep), var(--lavender-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .slide-9 .dash .kpi .val .grad-c { background: linear-gradient(135deg, var(--coral-deep), var(--coral-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .slide-9 .dash .kpi .val .grad-m { background: linear-gradient(135deg, var(--mint-deep), var(--mint-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
   .slide-9 .dash .chart {
     background: var(--bg);
@@ -1932,7 +1933,7 @@ PPTX 모드 추가 점검.
     color: var(--fg);
   }
   .slide-10 h2 .gradient {
-    background: linear-gradient(135deg, var(--coral), var(--lavender) 60%, var(--indigo));
+    background: linear-gradient(135deg, var(--coral-deep), var(--lavender-deep) 60%, var(--indigo-deep));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -2009,7 +2010,7 @@ PPTX 모드 추가 점검.
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
   .hd-slide .hd-title .em {
-    background: linear-gradient(120deg, var(--indigo), var(--sky));
+    background: linear-gradient(120deg, var(--indigo-deep), var(--lavender-deep));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -2066,6 +2067,53 @@ PPTX 모드 추가 점검.
   .slide-8 .node-meta, .slide-8 .b-num, .slide-8 .branch p,
   .slide-9 .check, .slide-9 .feat span, .slide-9 .url, .slide-9 .kpi .lab, .slide-9 .toggle-label,
   .nav-hint { font-size: 15px !important; }
+  /* 읽기 크기: 콘텐츠 영역(620px)을 채우고 본문을 18px 이상으로 둔다 */
+  .slide-1 .sub { font-size: 26px; max-width: 900px; }
+  .slide-1 .top-chip, .slide-1 .meta, .slide-10 .top-chip, .slide-10 .cta, .slide-10 .contact .neu-chip, .neu-chip, .slide-2 .dial-badge { font-size: 18px !important; letter-spacing: 0; text-transform: none; }
+  .slide-10 .lead { font-size: 24px; max-width: 860px; }
+  .slide-2 .left p { font-size: 23px; line-height: 1.65; }
+  .slide-2 .dial-core .lbl { font-size: 16px !important; letter-spacing: 0; }
+  .slide-3 .pillar { min-height: 420px; }
+  .slide-3 .pillar h3 { font-size: 28px; }
+  .slide-3 .pillar p { font-size: 20px !important; line-height: 1.6; }
+  .slide-3 .pillar .tags { margin-top: auto; }
+  .slide-3 .tag, .slide-3 .pillar .num { font-size: 16px !important; letter-spacing: 0; }
+  .slide-4 .panel { gap: 1.9rem; }
+  .slide-4 .row { grid-template-columns: 210px 1fr 90px; }
+  .slide-4 .row .label { font-size: 20px !important; }
+  .slide-4 .row .label small { font-size: 16px !important; letter-spacing: 0; }
+  .slide-4 .row .value { font-size: 24px; }
+  .slide-5 .attribution .who { font-size: 20px !important; }
+  .slide-5 .attribution .where { font-size: 17px !important; letter-spacing: 0; }
+  .slide-6 .step .node { width: 88px; height: 88px; }
+  .slide-6 .step .node-core { width: 56px; height: 56px; font-size: 20px; }
+  .slide-6 .timeline > .track { top: 53px; }
+  .slide-6 .step .label { font-size: 26px; }
+  .slide-6 .step .desc { font-size: 20px !important; max-width: 230px; line-height: 1.6; }
+  .slide-6 .step .meta { font-size: 18px !important; letter-spacing: 0; }
+  .slide-6 .step.s1 .node-core, .slide-2 .dial-core, .slide-10 .cta:not(.ghost) { background: linear-gradient(135deg, var(--indigo-deep), var(--lavender-deep)); }
+  .slide-6 .step.s2 .node-core { background: linear-gradient(135deg, var(--lavender-deep), var(--coral-deep)); }
+  .slide-6 .step.s3 .node-core { background: linear-gradient(135deg, var(--coral-deep), var(--coral-deep)); }
+  .slide-6 .step.s4 .node-core { background: linear-gradient(135deg, var(--mint-deep), var(--mint-deep)); color: #fff; box-shadow: none; }
+  .slide-7 .stat { min-height: 440px; padding: 2.5rem 2rem 2.25rem; gap: 1.4rem; }
+  .slide-7 .stat .label { font-size: 22px !important; letter-spacing: 0; color: var(--fg); }
+  .slide-7 .stat .num { font-size: 76px; }
+  .slide-7 .stat .desc { font-size: 20px !important; line-height: 1.6; }
+  .slide-7 .stat .delta, .slide-7 .stat .delta .arrow { font-size: 19px !important; }
+  .slide-7 .stat .delta { padding: 0.5rem 1.1rem; }
+  .slide-8 .diagram { padding: 2.25rem 2.5rem; gap: 1.5rem; }
+  .slide-8 .node { min-width: 220px; }
+  .slide-8 .node .node-label { font-size: 21px; }
+  .slide-8 .node .node-meta { font-size: 16px !important; letter-spacing: 0; text-transform: none; }
+  .slide-8 .node.accent { background: linear-gradient(135deg, var(--indigo-deep), var(--lavender-deep)); }
+  .slide-8 .node.accent .node-meta { opacity: 1; }
+  .slide-8 .branches { max-width: 1180px; }
+  .slide-8 .branch h4 { font-size: 22px; }
+  .slide-8 .branch p { font-size: 19px !important; line-height: 1.6; }
+  .slide-9 .text-side p { font-size: 22px; line-height: 1.6; }
+  .slide-9 .feat span { font-size: 20px !important; }
+  .slide-9 .url, .slide-9 .kpi .lab, .slide-9 .toggle-label { font-size: 16px !important; letter-spacing: 0; text-transform: none; }
+  .slide-9 .chart-cap { font-size: 16px; color: var(--fg-soft); margin-bottom: -0.4rem; }
   /* 인쇄. 모든 장을 한 쪽씩 세로로 늘어놓고, 막대와 지표 카드는 애니메이션이 끝난 상태로 찍는다. */
   @media print {
     html, body { height: auto; overflow: visible; }
@@ -2144,16 +2192,16 @@ PPTX 모드 추가 점검.
     <div class="title-stack">
       <div class="top-chip">
         <span class="accent-dot"></span>
-        Soft Neumorph · 2026 Edition
+        UX 디자인 리뷰
       </div>
       <h1>
-        촉각으로 읽는 <br>
-        <span class="gradient">디지털 인터페이스</span>
+        가계부 앱 모아<br>
+        <span class="gradient">디자인 시스템 개편</span>
       </h1>
-      <div class="sub">빛과 그림자로 누를 곳과 읽을 곳을 나눔. 가계부 앱 모아의 디자인 시스템을 이 원칙으로 개편함.</div>
+      <div class="sub">버튼을 그림자로 구분한 시안에서 지출 등록 성공률이 98%로 상승함</div>
       <div class="meta-row">
-        <div class="meta">PRODUCT DESIGN</div>
-        <div class="meta">MAY 2026</div>
+        <div class="meta">제품 디자인팀</div>
+        <div class="meta">2026년 5월 26일</div>
       </div>
     </div>
   </div>
@@ -2161,18 +2209,18 @@ PPTX 모드 추가 점검.
   <!-- SLIDE 2: Manifesto Split -->
   <div class="slide slide-2 hd-slide" data-slide="2">
     <header class="hd">
-      <h2 class="hd-title" data-hd="title">양각 버튼을 쓴 시안에서 과제 성공률이 <span class="em">98%</span>에 이름</h2>
-      <p class="hd-sub" data-hd="sub">표면 상태 3종과 사용성 테스트 결과(참가자 50명, 2026년 4월)</p>
-      <div class="neu-chip hd-chip"><span class="dot"></span>핵심 철학</div>
+      <h2 class="hd-title" data-hd="title">개편 시안의 지출 등록 성공률이 <span class="em">98%</span>로 상승함</h2>
+      <p class="hd-sub" data-hd="sub">지출 등록 과제 성공률(%, 참가자 50명, 2026년 4월)</p>
+      <div class="neu-chip hd-chip"><span class="dot"></span>핵심 결과</div>
     </header>
     <div class="inner slide-content" data-hd="body">
       <div class="left">
-        <p>화면은 평면이어도 버튼까지 평면일 필요는 없음. 빛의 방향과 그림자 깊이로 누를 곳과 읽을 곳을 구분함.</p>
-        <p>단색 화면은 그대로 두고 깊이만 더했음. 참가자 50명 중 49명이 첫 화면에서 결제 버튼을 바로 찾았음.</p>
+        <p>기존 화면은 버튼과 정보 영역의 모양이 비슷해 참가자 50명 중 38명만 지출을 등록함.</p>
+        <p>개편 시안은 그림자 깊이로 두 영역을 구분함. 같은 과제에서 50명 중 49명이 등록을 마침.</p>
         <div class="pill-row">
-          <div class="neu-chip">DEPTH</div>
-          <div class="neu-chip">SOFTNESS</div>
-          <div class="neu-chip">RHYTHM</div>
+          <div class="neu-chip">기존 76%</div>
+          <div class="neu-chip">개편 98%</div>
+          <div class="neu-chip">차이 +22%p</div>
         </div>
       </div>
       <div class="dial-wrap">
@@ -2180,23 +2228,23 @@ PPTX 모드 추가 점검.
           <div class="dial-mid">
             <div class="dial-core">
               <div class="num">98</div>
-              <div class="lbl">TASK SUCCESS</div>
+              <div class="lbl">과제 성공률(%)</div>
             </div>
           </div>
         </div>
-        <div class="dial-badge b1"><span class="bdot" style="background: var(--indigo);"></span>RAISED</div>
-        <div class="dial-badge b2"><span class="bdot" style="background: var(--coral);"></span>PRESSED</div>
-        <div class="dial-badge b3"><span class="bdot" style="background: var(--mint);"></span>FLAT</div>
+        <div class="dial-badge b1"><span class="bdot" style="background: var(--indigo);"></span>양각</div>
+        <div class="dial-badge b2"><span class="bdot" style="background: var(--coral);"></span>음각</div>
+        <div class="dial-badge b3"><span class="bdot" style="background: var(--mint);"></span>평면</div>
       </div>
     </div>
-    <footer class="ft">출처: Soft Neumorph 디자인 시스템 문서, 2026년 (가상 데이터)</footer>
+    <footer class="ft">출처: 모아 사용성 테스트 결과, 2026년 4월 (가상 데이터)</footer>
   </div>
 
   <!-- SLIDE 3: Three Pillars -->
   <div class="slide slide-3 hd-slide" data-slide="3">
     <header class="hd">
-      <h2 class="hd-title" data-hd="title">모든 컴포넌트를 양각, 음각, 평면 세 표면으로 나눠 위계를 표현함</h2>
-      <p class="hd-sub" data-hd="sub">표면 상태 3종의 쓰임과 대표 컴포넌트</p>
+      <h2 class="hd-title" data-hd="title">모든 화면 요소를 양각, 음각, 평면 세 표면으로 구분함</h2>
+      <p class="hd-sub" data-hd="sub">표면 3종의 적용 기준과 대표 컴포넌트(2026년 개편안)</p>
       <div class="neu-chip hd-chip"><span class="dot"></span>설계 원칙</div>
     </header>
     <div class="inner slide-content" data-hd="body">
@@ -2205,88 +2253,88 @@ PPTX 모드 추가 점검.
           <div class="num">01</div>
           <div class="icon-well"><div class="icon-core">↑</div></div>
           <h3>양각 표면</h3>
-          <p>버튼·카드·주요 컨테이너처럼 사용자가 직접 조작하는 요소는 위로 솟아오름. 그림자는 오른쪽 아래로 떨어짐.</p>
+          <p>버튼과 선택 카드처럼 사용자가 직접 누르는 요소에 적용함. 바깥쪽 그림자로 표시함.</p>
           <div class="tags">
-            <span class="tag">BUTTON</span>
-            <span class="tag">CARD</span>
-            <span class="tag">CTA</span>
+            <span class="tag">버튼</span>
+            <span class="tag">선택 카드</span>
+            <span class="tag">메뉴</span>
           </div>
         </div>
         <div class="pillar p2">
           <div class="num">02</div>
           <div class="icon-well"><div class="icon-core">↓</div></div>
           <h3>음각 표면</h3>
-          <p>입력 필드·진행 트랙·중첩 영역처럼 정보를 담는 요소는 표면 아래로 들어감. 그림자는 안쪽을 향함.</p>
+          <p>입력창과 진행 막대처럼 값을 담는 요소에 적용함. 안쪽 그림자로 표시함.</p>
           <div class="tags">
-            <span class="tag">INPUT</span>
-            <span class="tag">TRACK</span>
-            <span class="tag">WELL</span>
+            <span class="tag">입력창</span>
+            <span class="tag">진행 막대</span>
+            <span class="tag">검색창</span>
           </div>
         </div>
         <div class="pillar p3">
           <div class="num">03</div>
           <div class="icon-well"><div class="icon-core">≡</div></div>
           <h3>평면 표면</h3>
-          <p>본문 텍스트·보조 정보·캔버스는 평면으로 둠. 화면 면적의 60% 이상을 평면으로 남겨야 양각과 음각이 눈에 띔.</p>
+          <p>본문과 보조 정보, 배경에 적용함. 화면 면적의 60% 이상을 평면으로 유지함.</p>
           <div class="tags">
-            <span class="tag">TEXT</span>
-            <span class="tag">CANVAS</span>
-            <span class="tag">BASE</span>
+            <span class="tag">본문</span>
+            <span class="tag">보조 정보</span>
+            <span class="tag">배경</span>
           </div>
         </div>
       </div>
     </div>
-    <footer class="ft">출처: Soft Neumorph 디자인 시스템 문서, 2026년 (가상 데이터)</footer>
+    <footer class="ft">출처: 모아 디자인 시스템 지침, 2026년 (가상 데이터)</footer>
   </div>
 
   <!-- SLIDE 4: Data Bars -->
   <div class="slide slide-4 hd-slide" data-slide="4">
     <header class="hd">
-      <h2 class="hd-title" data-hd="title">1분기 메시지 열람률은 웹 푸시가 87%로 소셜 광고의 2배임</h2>
-      <p class="hd-sub" data-hd="sub">채널별 메시지 열람률(%, 2026년 1분기)</p>
+      <h2 class="hd-title" data-hd="title">과제 5개의 성공률이 모두 기존 화면보다 상승함</h2>
+      <p class="hd-sub" data-hd="sub">과제별 성공률(%, 개편 시안 기준, 2026년 4월)</p>
     </header>
     <div class="inner slide-content" data-hd="body">
         <div class="legend">
-          <div class="neu-chip"><span class="dot" style="background: var(--indigo);"></span>열람률</div>
-          <div class="neu-chip"><span class="dot" style="background: var(--coral);"></span>캠페인 312건</div>
-          <div class="neu-chip"><span class="dot" style="background: var(--mint);"></span>2026년 1분기</div>
+          <div class="neu-chip"><span class="dot" style="background: var(--indigo);"></span>막대: 개편 시안</div>
+          <div class="neu-chip"><span class="dot" style="background: var(--coral);"></span>참가자 50명</div>
+          <div class="neu-chip"><span class="dot" style="background: var(--mint);"></span>평균 70%에서 87%</div>
         </div>
       <div class="panel">
         <div class="row">
-          <div class="label">웹 푸시<small>WEB · PUSH</small></div>
-          <div class="track"><div class="fill indigo" style="--w: 87%;"></div></div>
-          <div class="value">87%</div>
+          <div class="label">지출 등록<small>기존 76%, +22%p</small></div>
+          <div class="track"><div class="fill indigo" style="--w: 98%;"></div></div>
+          <div class="value">98%</div>
         </div>
         <div class="row">
-          <div class="label">인앱 메시지<small>APP · INBOX</small></div>
-          <div class="track"><div class="fill coral" style="--w: 74%;"></div></div>
+          <div class="label">예산 설정<small>기존 72%, +22%p</small></div>
+          <div class="track"><div class="fill coral" style="--w: 94%;"></div></div>
+          <div class="value">94%</div>
+        </div>
+        <div class="row">
+          <div class="label">영수증 첨부<small>기존 70%, +18%p</small></div>
+          <div class="track"><div class="fill mint" style="--w: 88%;"></div></div>
+          <div class="value">88%</div>
+        </div>
+        <div class="row">
+          <div class="label">분류 변경<small>기존 64%, +18%p</small></div>
+          <div class="track"><div class="fill sky" style="--w: 82%;"></div></div>
+          <div class="value">82%</div>
+        </div>
+        <div class="row">
+          <div class="label">월간 보고서 확인<small>기존 66%, +8%p</small></div>
+          <div class="track"><div class="fill lavender" style="--w: 74%;"></div></div>
           <div class="value">74%</div>
-        </div>
-        <div class="row">
-          <div class="label">이메일 캠페인<small>EMAIL · DRIP</small></div>
-          <div class="track"><div class="fill mint" style="--w: 62%;"></div></div>
-          <div class="value">62%</div>
-        </div>
-        <div class="row">
-          <div class="label">SMS·카톡<small>MOBILE · DM</small></div>
-          <div class="track"><div class="fill sky" style="--w: 51%;"></div></div>
-          <div class="value">51%</div>
-        </div>
-        <div class="row">
-          <div class="label">소셜 광고<small>SOCIAL · PAID</small></div>
-          <div class="track"><div class="fill lavender" style="--w: 43%;"></div></div>
-          <div class="value">43%</div>
         </div>
       </div>
     </div>
-    <footer class="ft">출처: 2026년 1분기 채널 캠페인 집계, N=124,500, 95% 신뢰구간 (가상 데이터)</footer>
+    <footer class="ft">출처: 모아 사용성 테스트 결과, 2026년 4월 (가상 데이터)</footer>
   </div>
 
   <!-- SLIDE 5: Pull Quote -->
   <div class="slide slide-5 hd-slide" data-slide="5">
     <header class="hd">
-      <h2 class="hd-title" data-hd="title">디자인팀은 손이 먼저 찾는 자리에 시각 단서를 더함</h2>
-      <p class="hd-sub" data-hd="sub">제품 디자인 리드가 말한 인터페이스 원칙(2026년)</p>
+      <h2 class="hd-title" data-hd="title">사용자가 누를 수 있는 요소에만 바깥쪽 그림자를 적용함</h2>
+      <p class="hd-sub" data-hd="sub">제품 디자인 책임자가 설명한 적용 원칙(2026년 4월 인터뷰)</p>
     </header>
     <div class="deco">
       <div class="orb orb-x"></div>
@@ -2297,168 +2345,168 @@ PPTX 모드 추가 점검.
     <div class="quote-card">
       <div class="quote-mark">&ldquo;</div>
       <blockquote>
-        사용자는 버튼을 눈보다 <span class="hl">손으로 먼저 찾음</span>. 우리는 그 자리에 그림자 하나를 더할 뿐임.
+        사용자는 설명을 읽기 전에 <span class="hl">모양으로 버튼을 구분합니다</span>. 그래서 누를 수 있는 요소에만 바깥쪽 그림자를 적용했습니다.
       </blockquote>
       <div class="attribution">
         <div class="avatar">JG</div>
         <div>
           <div class="who">정기훈</div>
-          <div class="where">PRODUCT DESIGN LEAD · 2026</div>
+          <div class="where">제품 디자인 책임자 · 2026년 4월</div>
         </div>
       </div>
     </div>
     </div>
-    <footer class="ft">출처: 사내 디자인 원칙 인터뷰, 2026년 (가상 인물)</footer>
+    <footer class="ft">출처: 사내 디자인 원칙 인터뷰, 2026년 4월 (가상 인물)</footer>
   </div>
 
   <!-- SLIDE 6: Process Timeline -->
   <div class="slide slide-6 hd-slide" data-slide="6">
     <header class="hd">
-      <h2 class="hd-title" data-hd="title">9주 안에 4단계를 거쳐 출시하고 10주차부터 확장 단계로 넘어감</h2>
-      <p class="hd-sub" data-hd="sub">제품 출시 5단계와 단계별 기간(주차)</p>
+      <h2 class="hd-title" data-hd="title">9주간 검증을 마치고 10주차에 전체 사용자로 확대할 계획임</h2>
+      <p class="hd-sub" data-hd="sub">개편안 적용 5단계와 기간(주차, 2026년 3월 30일 시작)</p>
     </header>
     <div class="inner slide-content" data-hd="body">
       <div class="timeline">
         <div class="track"><div class="track-fill"></div></div>
         <div class="step s1">
           <div class="node"><div class="node-core">01</div></div>
-          <div class="label">탐색</div>
-          <div class="desc">사용자 인터뷰 20건으로 문제를 찾음</div>
-          <div class="meta">WK 1~2</div>
+          <div class="label">조사</div>
+          <div class="desc">사용자 20명을 인터뷰해 불편 사항을 정리함</div>
+          <div class="meta">1~2주차</div>
         </div>
         <div class="step s2">
           <div class="node"><div class="node-core">02</div></div>
           <div class="label">정의</div>
-          <div class="desc">풀어야 할 문제와 성공 기준을 한 문장으로 정리함</div>
-          <div class="meta">WK 3</div>
+          <div class="desc">개선 과제 5개와 성공 기준을 확정함</div>
+          <div class="meta">3주차</div>
         </div>
         <div class="step s3">
           <div class="node"><div class="node-core">03</div></div>
-          <div class="label">프로토타입</div>
-          <div class="desc">가장 위험한 가설을 가장 빠르게 검증함</div>
-          <div class="meta">WK 4~6</div>
+          <div class="label">시안 검증</div>
+          <div class="desc">참가자 50명으로 사용성 테스트를 진행함</div>
+          <div class="meta">4~6주차</div>
         </div>
         <div class="step s4">
           <div class="node"><div class="node-core">04</div></div>
-          <div class="label">출시</div>
-          <div class="desc">사용자 10%에게 먼저 출시해 반응을 봄</div>
-          <div class="meta">WK 7~9</div>
+          <div class="label">시범 적용</div>
+          <div class="desc">사용자 10%에게 적용하고 지표를 확인함</div>
+          <div class="meta">7~9주차(진행 중)</div>
         </div>
         <div class="step s5">
           <div class="node"><div class="node-core">05</div></div>
-          <div class="label">확장</div>
-          <div class="desc">주간 지표로 성장 실험을 반복함</div>
-          <div class="meta">WK 10+</div>
+          <div class="label">전체 적용</div>
+          <div class="desc">승인 후 전체 사용자에게 적용함</div>
+          <div class="meta">10주차부터</div>
         </div>
       </div>
     </div>
-    <footer class="ft">출처: 제품 개발 프로세스 가이드, 2026년 (가상 데이터)</footer>
+    <footer class="ft">출처: 모아 디자인 시스템 적용 계획, 2026년 5월 (가상 데이터)</footer>
   </div>
 
   <!-- SLIDE 7: Stats Grid -->
   <div class="slide slide-7 hd-slide" data-slide="7">
     <header class="hd">
-      <h2 class="hd-title" data-hd="title">월간 활성 사용자가 6개월 만에 142% 늘어 240만 명을 기록함</h2>
-      <p class="hd-sub" data-hd="sub">핵심 지표 4종과 6개월 전 대비 변화(2025년 11월~2026년 4월)</p>
+      <h2 class="hd-title" data-hd="title">시범 적용 2주 동안 핵심 지표 4종이 모두 개선됨</h2>
+      <p class="hd-sub" data-hd="sub">시범 적용 사용자 10%의 지표와 적용 전 대비 변화(2026년 5월 11~22일)</p>
     </header>
     <div class="inner slide-content" data-hd="body">
       <div class="grid">
         <div class="stat c1">
-          <div class="label">활성 사용자</div>
-          <div class="num">2.4M</div>
-          <div class="desc">6개월 전 99만 명에서 두 배 넘게 늘었음.</div>
-          <div class="delta"><span class="arrow">▲</span> +142%</div>
+          <div class="label">지출 등록 완료율</div>
+          <div class="num">91.4%</div>
+          <div class="desc">등록 화면을 연 사용자 중 저장까지 마친 비율. 적용 전 78.8%.</div>
+          <div class="delta"><span class="arrow">▲</span> +12.6%p</div>
         </div>
         <div class="stat c2">
-          <div class="label">평균 세션</div>
-          <div class="num">8.6분</div>
-          <div class="desc">한 번 접속하면 평균 8.6분 머묾. 업계 평균 3.7분의 2.3배임.</div>
-          <div class="delta"><span class="arrow">▲</span> +38%</div>
+          <div class="label">평균 등록 시간</div>
+          <div class="num">18초</div>
+          <div class="desc">지출 1건을 입력하고 저장하는 데 걸린 시간. 적용 전 24초.</div>
+          <div class="delta"><span class="arrow">▼</span> -25%</div>
         </div>
         <div class="stat c3">
-          <div class="label">전환율</div>
-          <div class="num">19.4%</div>
-          <div class="desc">방문자 중 유료로 결제한 비율이 분기 최고치를 기록함.</div>
-          <div class="delta"><span class="arrow">▲</span> +6.2pt</div>
+          <div class="label">주간 재방문율</div>
+          <div class="num">64.2%</div>
+          <div class="desc">전주에 앱을 쓴 사용자 중 다시 방문한 비율. 적용 전 59.1%.</div>
+          <div class="delta"><span class="arrow">▲</span> +5.1%p</div>
         </div>
         <div class="stat c4">
-          <div class="label">이탈률</div>
+          <div class="label">입력 수정률</div>
           <div class="num">3.1%</div>
-          <div class="desc">유료 사용자 중 한 달 안에 해지한 비율이 1.8%p 줄었음.</div>
-          <div class="delta down"><span class="arrow">▼</span> −1.8pt</div>
+          <div class="desc">저장한 뒤 1시간 안에 내역을 수정한 비율. 적용 전 4.9%.</div>
+          <div class="delta"><span class="arrow">▼</span> -1.8%p</div>
         </div>
       </div>
     </div>
-    <footer class="ft">출처: 제품 분석 대시보드, 2025년 11월~2026년 4월 (가상 데이터)</footer>
+    <footer class="ft">출처: 모아 제품 지표 집계, 2026년 5월 22일 (가상 데이터)</footer>
   </div>
 
   <!-- SLIDE 8: System Diagram -->
   <div class="slide slide-8 hd-slide" data-slide="8">
     <header class="hd">
-      <h2 class="hd-title" data-hd="title">행동 데이터를 4단계로 처리해 추천을 200ms 안에 결정함</h2>
-      <p class="hd-sub" data-hd="sub">데이터 파이프라인 4단계와 의사결정 엔진 활용처 3개</p>
+      <h2 class="hd-title" data-hd="title">디자인 변경을 4단계로 자동 배포해 하루 안에 반영함</h2>
+      <p class="hd-sub" data-hd="sub">디자인 시스템 배포 4단계와 관리 항목 3종</p>
     </header>
     <div class="inner slide-content" data-hd="body">
       <div class="diagram">
         <div class="row">
           <div class="node">
-            <div class="node-label">이벤트 수집</div>
-            <div class="node-meta">SDK · WEBHOOK</div>
+            <div class="node-label">디자인 기준값 등록</div>
+            <div class="node-meta">색상, 간격, 그림자</div>
           </div>
           <div class="conn"></div>
           <div class="node">
-            <div class="node-label">스트림 처리</div>
-            <div class="node-meta">KAFKA · FLINK</div>
+            <div class="node-label">코드 변환</div>
+            <div class="node-meta">iOS, Android</div>
           </div>
           <div class="conn"></div>
           <div class="node accent">
-            <div class="node-label">의사결정 엔진</div>
-            <div class="node-meta">REAL-TIME · ML</div>
+            <div class="node-label">공통 컴포넌트</div>
+            <div class="node-meta">24종 한곳에서 관리</div>
           </div>
           <div class="conn"></div>
           <div class="node">
-            <div class="node-label">전달 레이어</div>
-            <div class="node-meta">API · PUSH</div>
+            <div class="node-label">앱 배포</div>
+            <div class="node-meta">매일 1회 반영</div>
           </div>
         </div>
         <div class="conn-vert"></div>
         <div class="branches">
           <div class="branch b1">
             <div class="b-num">A</div>
-            <h4>실시간 개인화</h4>
-            <p>사용자 맥락에 맞는 콘텐츠와 추천을 200ms 안에 정함.</p>
+            <h4>색상과 그림자</h4>
+            <p>색상 8종과 그림자 3단계만 사용해 화면별 차이를 없앰.</p>
           </div>
           <div class="branch b2">
             <div class="b-num">B</div>
-            <h4>배치 인사이트</h4>
-            <p>전날 행동 데이터로 다음 날 캠페인과 카탈로그 우선순위를 바꿈.</p>
+            <h4>컴포넌트 24종</h4>
+            <p>버튼, 카드, 입력창을 공통 컴포넌트로 교체함.</p>
           </div>
           <div class="branch b3">
             <div class="b-num">C</div>
-            <h4>피드백 루프</h4>
-            <p>추천 결과를 다시 모델 학습에 넣어 정밀도를 매일 1.6%씩 높임.</p>
+            <h4>접근성 점검</h4>
+            <p>글자 명도 대비 4.5대 1 이상을 배포 전에 점검함.</p>
           </div>
         </div>
       </div>
     </div>
-    <footer class="ft">출처: 데이터 플랫폼 설계 문서, 2026년 (가상 데이터)</footer>
+    <footer class="ft">출처: 모아 디자인 시스템 지침, 2026년 (가상 데이터)</footer>
   </div>
 
   <!-- SLIDE 9: Split Dashboard -->
   <div class="slide slide-9 hd-slide" data-slide="9">
     <header class="hd">
-      <h2 class="hd-title" data-hd="title">대시보드 한 화면에서 매일 아침 지표와 실험을 5분 안에 점검함</h2>
-      <p class="hd-sub" data-hd="sub">운영 대시보드 미리보기와 주요 기능 4종</p>
-      <div class="neu-chip hd-chip"><span class="dot"></span>제품 미리보기</div>
+      <h2 class="hd-title" data-hd="title">시범 적용 지표를 대시보드 한 화면에서 매일 점검함</h2>
+      <p class="hd-sub" data-hd="sub">운영 대시보드 화면과 점검 기능 4종(2026년 5월 22일 기준)</p>
+      <div class="neu-chip hd-chip"><span class="dot"></span>운영 점검</div>
     </header>
     <div class="inner slide-content" data-hd="body">
       <div class="text-side">
-        <p>주요 지표, 채널 성과, 실험 상태를 한 화면에 모음. 운영팀은 매일 아침 5분 안에 점검을 끝냄.</p>
+        <p>제품 디자인팀이 시범 적용 지표를 매일 오전 10시에 확인함.</p>
         <div class="feats">
-          <div class="feat"><div class="check">✓</div><span>주요 지표 세 가지를 실시간으로 갱신함</span></div>
-          <div class="feat"><div class="check">✓</div><span>채널별 성과를 일주일 단위 추이로 보여줌</span></div>
-          <div class="feat"><div class="check">✓</div><span>실험 상태를 토글 하나로 즉시 전환함</span></div>
-          <div class="feat"><div class="check">✓</div><span>발생한 이상 신호를 알림으로 자동 전달함</span></div>
+          <div class="feat"><div class="check">✓</div><span>핵심 지표 3종을 1시간마다 갱신함</span></div>
+          <div class="feat"><div class="check">✓</div><span>일별 지출 등록 건수를 7일 단위로 표시함</span></div>
+          <div class="feat"><div class="check">✓</div><span>문제가 생기면 기존 화면으로 즉시 전환함</span></div>
+          <div class="feat"><div class="check">✓</div><span>지표가 기준을 벗어나면 담당자에게 알림</span></div>
         </div>
       </div>
       <div class="dash">
@@ -2468,22 +2516,23 @@ PPTX 모드 추가 점검.
             <div class="ld"></div>
             <div class="ld"></div>
           </div>
-          <div class="url">app.example.com / overview</div>
+          <div class="url">시범 적용 현황</div>
         </div>
         <div class="kpi-row">
           <div class="kpi">
-            <div class="lab">REVENUE</div>
-            <div class="val"><span class="grad-i">$1.84M</span></div>
+            <div class="lab">등록 완료율</div>
+            <div class="val"><span class="grad-i">91.4%</span></div>
           </div>
           <div class="kpi">
-            <div class="lab">USERS</div>
-            <div class="val"><span class="grad-c">2.4M</span></div>
+            <div class="lab">등록 시간</div>
+            <div class="val"><span class="grad-c">18초</span></div>
           </div>
           <div class="kpi">
-            <div class="lab">CVR</div>
-            <div class="val"><span class="grad-m">19.4%</span></div>
+            <div class="lab">입력 수정률</div>
+            <div class="val"><span class="grad-m">3.1%</span></div>
           </div>
         </div>
+        <div class="chart-cap">일별 지출 등록 건수(최근 7일, 최대값 대비)</div>
         <div class="chart">
           <div class="bar" style="height: 38%;"></div>
           <div class="bar" style="height: 56%;"></div>
@@ -2494,12 +2543,12 @@ PPTX 모드 추가 점검.
           <div class="bar" style="height: 92%;"></div>
         </div>
         <div class="toggle-row">
-          <div class="toggle-label">실험 모드 · A/B 테스트 활성</div>
+          <div class="toggle-label">시범 적용(사용자 10%) 사용 중</div>
           <div class="toggle"></div>
         </div>
       </div>
     </div>
-    <footer class="ft">출처: 운영 대시보드 시안, 2026년 (가상 데이터)</footer>
+    <footer class="ft">출처: 모아 운영 대시보드, 2026년 5월 22일 (가상 데이터)</footer>
   </div>
 
   <!-- SLIDE 10: Closing -->
@@ -2513,21 +2562,21 @@ PPTX 모드 추가 점검.
     <div class="closing">
       <div class="top-chip">
         <span class="accent-dot"></span>
-        마무리하며
+        승인 요청
       </div>
       <h2>
-        <span class="gradient">함께 만들어 갈</span><br>
-        다음 단계
+        <span class="gradient">전체 사용자 적용</span><br>
+        승인 요청
       </h2>
-      <div class="lead">6월 2일 디자인 리뷰에서 전체 화면 적용 범위를 확정함. 의견은 5월 30일까지 받음.</div>
+      <div class="lead">6월 2일 디자인 리뷰에서 전체 사용자 적용 여부를 결정함.<br>각 부서는 5월 29일까지 제품 디자인팀에 의견을 제출함.</div>
       <div class="cta-row">
-        <button class="cta">대화 시작하기</button>
-        <button class="cta ghost">덱 다운로드</button>
+        <button class="cta">의견 제출</button>
+        <button class="cta ghost">보고서 내려받기</button>
       </div>
       <div class="contact">
         <div class="neu-chip">design@moa.example</div>
-        <div class="neu-chip">studio.com / soft-neumorph</div>
-        <div class="neu-chip">@soft_neumorph</div>
+        <div class="neu-chip">moa.example/design</div>
+        <div class="neu-chip">제품 디자인팀</div>
       </div>
     </div>
   </div>
@@ -2697,7 +2746,7 @@ PPTX 모드 추가 점검.
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -2825,7 +2874,8 @@ PPTX 모드 추가 점검.
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -2848,6 +2898,20 @@ PPTX 모드 추가 점검.
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

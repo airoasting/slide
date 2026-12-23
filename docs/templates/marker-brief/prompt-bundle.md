@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -175,7 +175,7 @@
 - 표지의 덱 제목(`.cover h1`)은 명사구다(예: "3분기 해지율 상승 원인 분석"). 표지의 결론은 부제(`.cover .sub`)에 `~함`/`~임` 문장으로 쓴다.
 - 헤드라인은 한 줄을 원칙으로 한다(1600 기준 공백 제외 약 37자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 서브타이틀이나 차트에 이미 있는 기간, 단위, 수식어와 "~을 통해", "~에 따라" 같은 연결구를 빼서 뜻과 핵심 숫자를 지키며 줄인다. 문장을 바꾸면 아젠다, 요약 장에 같은 내용이 있는지 보고 함께 맞춘다. 표지와 마무리 장(data-hd-skip)은 예외다.
 - 제목은 한 장에 한 주장이고, 개조식 `~함` 또는 `~임`으로 끝낸다. 공백 제외 37자 이내다. 예: "월 해지율은 6월 1.2%에서 9월 1.9%로 상승함".
-- 본문 문장은 `~함`/`~임`으로 끝내고 60자 이내로 쓴다. 한 장 안에서 종결을 섞지 않는다. 슬라이드 카피에 `~습니다`, `~입니다`, `~합니다`를 쓰지 않는다.
+- 본문 문장은 `~함`/`~임`으로 끝내고 60자 이내로 쓴다. 한 장 안에서 종결을 섞지 않는다. 슬라이드 카피에 `~습니다`, `~입니다`, `~합니다`를 쓰지 않는다. 예외는 사람의 말이다. 편지 본문, 직접 인용, 사과, 감사와 끝인사는 `~습니다`로 쓴다.
 - 서브타이틀(`.lede`)은 명사형이다. 문장이 아니고 `~함`, `~임`, `~다` 같은 종결이 없다. 이 장이 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 1줄에 적는다. 좋은 예: "월별 해지율 추이(%, 2026년 1~9월)", "가입 월별 코호트의 경과 월별 해지율(%, 2026년 1~7월 가입)". 나쁜 예: "B안 확대 시 월 해지율은 1.9%에서 1.7%, 12개월 순효과는 11.5억 원임"(문장).
 - 서브타이틀 문장에 담던 숫자와 근거는 버리지 않고 무대 안(차트 주석, 라벨, 요약 줄)으로 옮긴다. 제목과 겹치면 지운다. 마무리 장의 `.why`는 예외 장이므로 근거 한 문장을 그대로 쓴다.
 - 결정 요청 장에서 시한은 가장 이른 하나만 강조한다(첫 칸 굵은 윗선, `.d` 흰 글자). 나머지 결정은 `.d.later`(회색)로 "후속 결정"이라 적어 무게를 낮춘다.
@@ -187,7 +187,7 @@
 - 숫자는 장끼리 맞물린다. 예시 덱의 관계: 6월 1.2% + 0.50 + 0.10 + 0.04 + 0.06 = 9월 1.9%, 0.50 ÷ 0.70 = 71%, 2,010 + 1,550 = 3,560건 ÷ 9,290건 = 38%, 412,000 × 0.20% ≈ 820계정, 824 × 78계정월 × 3.1만 원 = 19.9억 원(확대 후 12개월 매출 보전), 비용 0.7억 원 × 12 = 8.4억 원, 순효과 19.9 − 8.4 = 11.5억 원.
 - 시범 판정 값과 전사 추정 값을 섞지 않는다. 시범은 시범 대상(홈쇼핑 유입 1만 계정, 대조군 5,000계정)에서 바로 잴 수 있는 지표(청구 후 4주 해지율 11.0% 대비 6.6% 이하)로 판정하고, 전사 해지율(1.9% → 1.7%)은 "확대 후 추정"으로 따로 적는다. 02, 08, 09, 10장이 같은 값을 쓴다.
 - 코호트와 채널은 같은 고객을 두 방향으로 자른 값이다. 06장 채널 해지율의 신규 비중 가중 평균(예시 5.7%)은 05장 4~6월 행의 1~3개월차 합(5.5~5.9%, 평균 5.7%)과 맞춘다.
-- 마무리 장의 제목은 가장 이른 결정 시한(예시 10월 24일)에 맞춘다. 결정 시한, 시범 시작(11월 1주), 간트의 막대, 판정 회의(2월 넷째 주, 2027.02.25)가 한 줄로 이어져야 한다. 판정은 측정 창이 끝난 뒤에만 둔다. 예시 덱은 안내 전화가 12월 말(주 인덱스 8)에 끝나고, 첫 청구는 전화 2주 뒤라 1월 셋째 주(10)에 끝나며, 청구 후 4주 관찰은 2월 셋째 주(14)에 끝나므로 판정은 2월 넷째 주(15)다. 간트의 판정 표식(`ganttHit`)은 마지막 막대 끝보다 뒤에 둔다.
+- 마무리 장의 제목은 가장 이른 결정 시한(예시 10월 23일)에 맞춘다. 결정 시한, 시범 시작(11월 1주), 간트의 막대, 판정 회의(2월 넷째 주, 2027.02.25)가 한 줄로 이어져야 한다. 판정은 측정 창이 끝난 뒤에만 둔다. 예시 덱은 안내 전화가 12월 말(주 인덱스 8)에 끝나고, 첫 청구는 전화 2주 뒤라 1월 셋째 주(10)에 끝나며, 청구 후 4주 관찰은 2월 셋째 주(14)에 끝나므로 판정은 2월 넷째 주(15)다. 간트의 판정 표식(`ganttHit`)은 마지막 막대 끝보다 뒤에 둔다.
 - 매출 효과는 총액만 쓰지 않는다. 할인이나 요금 차액, 운영 비용을 뺀 순효과를 함께 적는다.
 - 차트에 없는 인과는 쓰지 않는다. 근거 계열이 없으면 "~시점임", "~에 발생함"처럼 사실만 적는다.
 - 출처는 모든 데이터 장 바닥에 둔다. 가상 데이터면 내부 출처 이름을 쓰고, 추정이면 "추정"을 밝힌다.
@@ -241,7 +241,7 @@
 ## 7. 작업 절차
 
 1. 환경을 점검한다. HTML이 첨부됐는지, URL만 있는지, PPTX가 요청됐는지 확인한다.
-2. 브리핑의 질문을 셋 이하로 정리하고(Q1 무엇이, Q2 어디서·왜, Q3 무엇을), 장마다 답할 질문을 배정한다.
+2. 브리핑의 질문을 셋 이하로 정리하고(Q1 상승 폭, Q2 상승 원인, Q3 대응 방안), 장마다 답할 질문을 배정한다.
 3. 장마다 결론 문장과 결론 값을 먼저 쓰고, 그 값을 보여 줄 시각을 §3.1로 고른다.
 4. 데이터가 부족하면 한 번 짧게 묻는다. 사용자가 추정을 허락하면 출처에 "추정"을 적는다.
 5. `DATA`를 고치고 제목·본문 숫자를 맞춘 뒤, 마커 짝의 두 값이 같은지 확인한다.
@@ -288,6 +288,7 @@
 ## 10. PPTX 출력 모드
 
 - `python-pptx`로 만들고 크기는 16:9, `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(7.5)`다.
+- 글자 크기는 1px을 0.6pt로 환산한다(1cqw = 9.6pt). 표지 제목 43pt, 장 제목 27pt, 서브타이틀 14pt, 본문 10~11pt, 라벨과 눈금 9pt, 출처 7pt다.
 - 색은 §2.1의 RGB만 쓴다. 바탕 `#FFFFFF`, 글자 `#141414`, 마무리 장 바탕 `#141414`.
 - 폰트는 Latin과 East Asian 모두 `Pretendard`로 지정하고, 눈금과 시트 머리도 Pretendard로 둔다(헤드라인 ExtraBold, 라벨 SemiBold, 본문 Regular).
 - 차트는 네이티브 차트로 만들고 시리즈 색을 잉크 계조로 강제한다. 결론 막대만 `#141414`, 나머지는 `#D9D9D9`.
@@ -557,7 +558,7 @@
   <div class="sheet"><span><b>ONDAM HOMECARE</b> · STRATEGY DATA BRIEF No.07</span><span>2026.10.14<span class="cls">대외비</span></span></div>
   <p class="kick">경영진 데이터 브리핑 · 3분기 구독 해지율</p>
   <h1>3분기 <span class="mk">해지율</span> 상승 원인 분석</h1>
-  <p class="sub">6월 1.2%에서 9월 1.9%로 오른 해지율 상승분의 71%는 가입 3개월 이내 고객에게서 나옴.</p>
+  <p class="sub">월 해지율은 6월 1.2%에서 9월 1.9%로 상승함. 상승분의 71%는 가입 3개월 이내 고객임.</p>
   <div class="memo">
     <div class="row"><span>TO</span><span>대표이사, 경영위원회</span></div>
     <div class="row"><span>FROM</span><span>전략데이터팀</span></div>
@@ -573,9 +574,9 @@
   </svg>
   <div class="toc">
     <p class="toc-k">AGENDA</p>
-    <div><span>Q1</span><b>무엇이 얼마나 올랐나</b><em>월 해지율 추이</em></div>
-    <div><span>Q2</span><b>상승은 어디서 생겼나</b><em>사유, 코호트, 채널, 해지 시점</em></div>
-    <div><span>Q3</span><b>무엇을 할 것인가</b><em>대응안, 실행 일정, 결정 요청</em></div>
+    <div><span>Q1</span><b>해지율 상승 폭은 얼마인가</b><em>월 해지율 추이</em></div>
+    <div><span>Q2</span><b>상승 원인은 무엇인가</b><em>사유, 코호트, 채널, 해지 시점</em></div>
+    <div><span>Q3</span><b>대응 방안은 무엇인가</b><em>대응안, 실행 일정, 결정 요청</em></div>
   </div>
   <div class="rule-b"></div>
   <span class="lock">AI ROASTING</span>
@@ -585,15 +586,15 @@
 <section class="slide" data-title="한 장 요약">
   <div class="sheet"><span><b>BRIEF No.07</b> · 3분기 해지율</span><span>한 장 요약<span class="cls">대외비</span></span></div>
   <div class="hd">
-    <p class="q">결론 먼저</p>
+    <p class="q">핵심 결론</p>
     <h2 data-hd="title">첫 정상 청구 전 안내로 월 해지율을 1.9%에서 <span class="mk">1.7%</span>로 낮추는 B안을 제안함</h2>
     <p class="lede" data-hd="sub">핵심 질문 3개의 답과 근거 수치(2026년 1~9월)</p>
   </div>
   <div class="stage" data-hd="body">
     <div class="ledger">
-      <div class="ln"><span class="no">Q1</span><span class="qq">무엇이 얼마나 올랐나</span><span class="aa">월 해지율은 6월 1.2%에서 9월 1.9%로 0.7%p 상승함. 9월 해지 계정은 7,830개임.</span><span class="nn"><strong>1.9%</strong><small>9월 월 해지율</small></span></div>
-      <div class="ln"><span class="no">Q2</span><span class="qq">상승은 어디서 생겼나</span><span class="aa">상승분 0.7%p 중 0.50%p가 가입 3개월 이내 고객에게서 발생함. 채널별로는 홈쇼핑 유입 고객의 해지율이 가장 높음.</span><span class="nn"><strong>71%</strong><small>상승분 중 가입 3개월 이내</small></span></div>
-      <div class="ln"><span class="no">Q3</span><span class="qq">무엇을 할 것인가</span><span class="aa">B안을 홈쇼핑 유입 1만 계정에 11월부터 시범 적용하고, 2월 넷째 주에 확대 여부를 판정함.</span><span class="nn"><strong>1.7%</strong><small>전 채널 확대 후 월 해지율 추정, 연 순효과 11.5억 원</small></span></div>
+      <div class="ln"><span class="no">Q1</span><span class="qq">해지율 상승 폭은 얼마인가</span><span class="aa">월 해지율은 6월 1.2%에서 9월 1.9%로 0.7%p 상승함. 9월 해지 계정은 7,830개임.</span><span class="nn"><strong>1.9%</strong><small>9월 월 해지율</small></span></div>
+      <div class="ln"><span class="no">Q2</span><span class="qq">상승 원인은 무엇인가</span><span class="aa">상승분 0.7%p 중 0.50%p가 가입 3개월 이내 고객에게서 발생함. 채널별로는 홈쇼핑 유입 고객의 해지율이 가장 높음.</span><span class="nn"><strong>71%</strong><small>상승분 중 가입 3개월 이내</small></span></div>
+      <div class="ln"><span class="no">Q3</span><span class="qq">대응 방안은 무엇인가</span><span class="aa">B안을 홈쇼핑 유입 1만 계정에 11월부터 시범 적용하고, 2월 넷째 주에 확대 여부를 판정함.</span><span class="nn"><strong>1.7%</strong><small>전 채널 확대 후 월 해지율 추정, 연 순효과 11.5억 원</small></span></div>
     </div>
     <p class="ledger-note">순효과는 확대 후 12개월 매출 보전 19.9억 원에서 안내 전화와 요금 차액 8.4억 원을 뺀 값임. 계정당 월 3.1만 원 기준.</p>
   </div>
@@ -602,7 +603,7 @@
 
 <!-- 03 · 선 차트 -->
 <section class="slide" data-title="해지율 추이">
-  <div class="sheet"><span><b>BRIEF No.07</b> · 3분기 해지율</span><span>Q1 무엇이 올랐나<span class="cls">대외비</span></span></div>
+  <div class="sheet"><span><b>BRIEF No.07</b> · 3분기 해지율</span><span>Q1 상승 폭<span class="cls">대외비</span></span></div>
   <div class="hd">
     <p class="q">01 · 추이</p>
     <h2 data-hd="title">월 해지율은 6월 1.2%에서 9월 <span class="mk">1.9%</span>로 상승함</h2>
@@ -624,7 +625,7 @@
 
 <!-- 04 · 워터폴 -->
 <section class="slide" data-title="상승분 분해" data-hd-nosub>
-  <div class="sheet"><span><b>BRIEF No.07</b> · 3분기 해지율</span><span>Q2 어디서 생겼나<span class="cls">대외비</span></span></div>
+  <div class="sheet"><span><b>BRIEF No.07</b> · 3분기 해지율</span><span>Q2 상승 원인<span class="cls">대외비</span></span></div>
   <div class="hd">
     <p class="q">02 · 분해</p>
     <h2 data-hd="title">상승분 0.7%p 중 <span class="mk">0.50%p</span>가 가입 3개월 이내 고객에게서 발생함</h2>
@@ -639,7 +640,7 @@
 
 <!-- 05 · 코호트 히트맵 -->
 <section class="slide" data-title="가입 코호트">
-  <div class="sheet"><span><b>BRIEF No.07</b> · 3분기 해지율</span><span>Q2 어디서 생겼나<span class="cls">대외비</span></span></div>
+  <div class="sheet"><span><b>BRIEF No.07</b> · 3분기 해지율</span><span>Q2 상승 원인<span class="cls">대외비</span></span></div>
   <div class="hd">
     <p class="q">03 · 가입 코호트</p>
     <h2 data-hd="title">4~6월 가입 고객의 3개월차 해지율은 1~3월 가입의 <span class="mk">2배 이상</span>임</h2>
@@ -656,7 +657,7 @@
 
 <!-- 06 · 채널 순위 막대 -->
 <section class="slide" data-title="유입 채널">
-  <div class="sheet"><span><b>BRIEF No.07</b> · 3분기 해지율</span><span>Q2 어디서 생겼나<span class="cls">대외비</span></span></div>
+  <div class="sheet"><span><b>BRIEF No.07</b> · 3분기 해지율</span><span>Q2 상승 원인<span class="cls">대외비</span></span></div>
   <div class="hd">
     <p class="q">04 · 유입 채널</p>
     <h2 data-hd="title">홈쇼핑 유입 고객의 3개월 해지율은 <span class="mk">9.8%</span>로 타 채널의 2배 이상임</h2>
@@ -671,7 +672,7 @@
 
 <!-- 07 · 주차별 히스토그램 -->
 <section class="slide" data-title="해지 시점" data-hd-nosub>
-  <div class="sheet"><span><b>BRIEF No.07</b> · 3분기 해지율</span><span>Q2 왜 생겼나<span class="cls">대외비</span></span></div>
+  <div class="sheet"><span><b>BRIEF No.07</b> · 3분기 해지율</span><span>Q2 상승 원인<span class="cls">대외비</span></span></div>
   <div class="hd">
     <p class="q">05 · 해지 시점</p>
     <h2 data-hd="title">4~6월 가입 고객 해지의 <span class="mk">38%</span>가 첫 정상 청구 직후 2주에 발생함</h2>
@@ -681,15 +682,15 @@
     <!-- 히스토그램 (DATA.weeks): 막대 간격 = 1370 ÷ 주 수, x = 70 + i × 간격, y = 450 − 건수 ÷ 2200 × 390 -->
     <svg class="ch" id="chHist" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid meet"></svg>
   </div>
-  <div class="foot"><span class="src"><b>출처</b>온담홈케어 해지 신청 로그, 4~6월 가입 후 해지 계정 9,290건의 가입 후 주차 분포 (건)</span></div>
+  <div class="foot"><span class="src"><b>출처</b>온담홈케어 해지 신청 로그, 4~6월 가입 후 해지 계정 9,290건의 가입 후 주차 분포 (건), 9월 말 관측분까지</span></div>
 </section>
 
 <!-- 08 · 대응안 비교 표 -->
 <section class="slide" data-title="대응안 비교">
-  <div class="sheet"><span><b>BRIEF No.07</b> · 3분기 해지율</span><span>Q3 무엇을 할 것인가<span class="cls">대외비</span></span></div>
+  <div class="sheet"><span><b>BRIEF No.07</b> · 3분기 해지율</span><span>Q3 대응 방안<span class="cls">대외비</span></span></div>
   <div class="hd">
     <p class="q">06 · 대응안</p>
-    <h2 data-hd="title">월 0.7억 원으로 해지율을 0.20%p 낮추는 <span class="mk">B안</span>의 비용 대비 효과가 가장 큼</h2>
+    <h2 data-hd="title">월 0.7억 원으로 해지율을 0.20%p 낮추는 <span class="mk">B안</span>의 효과가 가장 큼</h2>
     <p class="lede" data-hd="sub">대응안 3개의 해지율 효과, 월 비용, 신규 가입 영향 비교(%p, 억 원)</p>
   </div>
   <div class="stage" data-hd="body">
@@ -702,14 +703,14 @@
         <tr><td class="nm">C안</td><td class="ds"><b>12개월 약정 할인 전환</b><span>약정 가입 시 월 3,000원 상시 할인</span></td><td><span class="eff"><i style="width:8.25cqw"></i>0.15</span></td><td>2.6억 원</td><td>8% 감소</td><td>26개월</td></tr>
       </tbody>
     </table>
-    <p class="opt-note">B안을 전 채널로 확대하면 월 해지율이 1.9%에서 1.7%로 내려가 매달 약 820계정을 더 유지할 것으로 추정함.</p>
+    <p class="opt-note">B안을 전 채널로 확대하면 월 해지율이 1.9%에서 1.7%로 하락해 월 약 820계정을 추가로 유지할 것으로 추정함.</p>
   </div>
-  <div class="foot"><span class="src"><b>출처</b>전략데이터팀 추정, 10월 고객 설문(1,200명)과 2025년 안내 전화 시범 결과 적용. 월 비용은 안내 전화와 할인 차액 합계 (억 원)</span></div>
+  <div class="foot"><span class="src"><b>출처</b>전략데이터팀 추정, 9월 고객 설문(1,200명)과 2025년 안내 전화 시범 결과 적용. 월 비용은 안내 전화와 할인 차액 합계 (억 원)</span></div>
 </section>
 
 <!-- 09 · 실행 간트 -->
 <section class="slide" data-title="실행 일정">
-  <div class="sheet"><span><b>BRIEF No.07</b> · 3분기 해지율</span><span>Q3 무엇을 할 것인가<span class="cls">대외비</span></span></div>
+  <div class="sheet"><span><b>BRIEF No.07</b> · 3분기 해지율</span><span>Q3 대응 방안<span class="cls">대외비</span></span></div>
   <div class="hd">
     <p class="q">07 · 실행 일정</p>
     <h2 data-hd="title">11월 시범 운영 결과를 <span class="mk">2월 넷째 주</span>에 판정함</h2>
@@ -725,10 +726,10 @@
 <!-- 10 · 마무리 -->
 <section class="slide ink close" data-title="결정 요청" data-hd-skip>
   <div class="sheet"><span><b>BRIEF No.07</b> · 3분기 해지율</span><span>결정 요청<span class="cls">대외비</span></span></div>
-  <h2>10월 24일까지 <span class="mk">B안 시범 적용</span> 승인을 요청함</h2>
-  <p class="why">10월 24일에 승인하면 11월 1주에 시범을 시작하고 2월 넷째 주에 판정함.</p>
+  <h2>10월 23일까지 <span class="mk">B안 시범 적용</span> 승인을 요청함</h2>
+  <p class="why">10월 23일에 승인하면 11월 1주에 시범을 시작하고 2월 넷째 주에 판정함.</p>
   <div class="asks">
-    <div class="a"><span class="n">DECISION 01</span><h3>B안 시범 예산 승인</h3><p>시범 기간 총 0.6억 원(안내 전화 0.2억 원, 요금 차액 0.4억 원). 홈쇼핑 유입 1만 계정 대상.</p><p class="d">결정 시한 10.24</p></div>
+    <div class="a"><span class="n">DECISION 01</span><h3>B안 시범 예산 승인</h3><p>시범 기간 총 0.6억 원(안내 전화 0.2억 원, 요금 차액 0.4억 원). 홈쇼핑 유입 1만 계정 대상.</p><p class="d">결정 시한 10.23</p></div>
     <div class="a"><span class="n">DECISION 02</span><h3>홈쇼핑 판매 고지 변경 위임</h3><p>11월 중 고지 조건을 협의하고 12월 편성부터 4개월차 요금과 안내 전화를 방송에서 고지함.</p><p class="d later">후속 결정 · 시범 승인 후 11월 중</p></div>
     <div class="a"><span class="n">DECISION 03</span><h3>판정 회의 일정 확정</h3><p>2월 넷째 주 경영위원회에서 시범 결과로 전 채널 확대를 판정함. 확대 시 연 순효과는 11.5억 원으로 추정함.</p><p class="d">회의 예정 2027.02.25</p></div>
   </div>
@@ -1061,7 +1062,7 @@
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1189,7 +1190,8 @@
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1212,6 +1214,20 @@
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

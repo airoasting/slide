@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A의 `<deck-stage>`가 1920×1080 화면을 창 크기에 맞춰 줄이고 남는 곳은 검정으로 칠한다. 우측 하단 조작 바(이전, 쪽수, 다음, 전체화면)를 그대로 둔다. 화면에서는 모든 장이 세로로 쌓여 스크롤로 넘기고, 전체화면(F 키)에서 한 장씩 발표한다. 이 동작은 부록의 deck-stage.js가 맡는다. 새 슬라이드는 1920×1080 px 기준으로 그린다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -56,7 +56,7 @@
 네가 동시에 해내야 할 세 가지는 다음과 같다.
 
 1. 단일 산출물(파일 하나)을 만들어 돌려준다. 외부 파일 분리(`deck-stage.js` 제외), 새 폰트 도입, 새 색 도입은 금지다.
-2. 콘텐츠는 매거진 에디토리얼 톤(짧은 굵은 헤드라인 + 한 구절 가는 굵기 강조 + 넓은 자간 라벨)을 따른다. 컨설팅 액션 타이틀로 두 줄을 채우지 않는다.
+2. 콘텐츠는 매거진 편집 형식(짧은 굵은 헤드라인 + 한 구절 가는 굵기 강조 + 넓은 자간 라벨)을 따르고, 말투는 임원 보고 수준으로 쓴다. 비유, 감성 문구, 의인화를 쓰지 않고 대상, 수치, 비교 기준을 적는다. 컨설팅 액션 타이틀로 두 줄을 채우지 않는다.
 3. 요청 범위만 정확히 수정하고 나머지는 손대지 않는다.
 
 ## 2. 디자인 시스템 (불변)
@@ -127,8 +127,8 @@
 ```html
 <section class="s-grid hd-slide" data-screen-label="03 Principles">
   <header class="hd">
-    <h2 class="hd-title" data-hd="title">작업 원칙 8개 중 <em>마지막 하나는 독자와 정함</em></h2>
-    <div class="hd-sub" data-hd="sub">스튜디오 작업 원칙 8개(Vol. 04 봄여름호 기준)</div>
+    <h2 class="hd-title" data-hd="title">편집 원칙 8개를 <em>모든 기사에 적용함</em></h2>
+    <div class="hd-sub" data-hd="sub">패션 기사 편집 원칙 8개(Vol. 04 봄여름호 기준)</div>
     <div class="hd-tag">§ 원칙</div>
   </header>
   <div class="hd-body" data-hd="body"> ... </div>
@@ -187,7 +187,7 @@
 본 템플릿의 헤드라인은 컨설팅 액션 타이틀이 아니라 매거진 에디토리얼 헤드라인이다. 다음 다섯 가지가 본 템플릿의 어법이다.
 
 - 굵은 본체 + 가는 한 구절: 헤드라인 대부분은 Pretendard 700, 그 안에 한 구절만 `<em>` 또는 `<span class="serif">`로 400 굵기와 색을 바꿔 강조.
-  - 예: "작업 원칙 8개 중 <em>마지막 하나는 독자와 정함</em>", "2022년 3명이던 팀이 <em>올해 11명으로 늘어남</em>", "재방문율은 <em>3일차</em>에 꺾임"
+  - 예: "편집 원칙 8개를 <em>모든 기사에 적용함</em>", "A사 매장이 4년 만에 <em>3곳에서 11곳으로 늘어남</em>", "재방문율은 <em>3일차</em>부터 하락함"
 - 거대한 디스플레이 숫자: 200~540px 큰 숫자 + 작은 단위 (`72%` 540px + `%` 220px). 한 슬라이드의 시선을 잡는다.
 - 굵기 대비 워드마크: 표지처럼 두 단어(800) 사이에 가는 ampersand(400,`<span class="amp">&amp;</span>`) 또는 마침표를 두는 매거진 워드마크.
 - 매거진 콜로폰: 마무리 슬라이드에서 "Fin", "Vol. 04", "다음 호" 같은 매거진 식 클로징.
@@ -196,10 +196,10 @@
 콘텐츠 장 헤드라인과 서브타이틀 (§2.3.1의 공통 헤더):
 
 - 헤드라인은 결론 한 문장이고 끝은 `~함` 또는 `~임`이다. 한 줄, 마침표는 찍지 않는다. 한 구절만 `<em>` 가는 굵기로 강조한다.
-  - 예: "응답자 72%가 6개월 안에 <em>살롱을 찾음</em>", "1인 작업이 24주 만에 <em>주 18시간으로 두 배가 됨</em>".
+  - 예: "응답자 72%가 6개월 안에 <em>의류 매장을 방문함</em>", "상담 시간이 24주 만에 <em>주 17.6시간으로 증가함</em>".
 - 서브타이틀은 명사형이다. 문장이 아니고 `~함`, `~임`, `~다` 같은 종결이 없다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 `data-hd-nosub`를 단다.
-  - 좋은 예: "최근 6개월 살롱 방문 비율과 독자 유형별 방문율(%, 응답자 842명)", "네 가지 모드별 1인 평균 작업 시간(주당 시간, 1주차부터 24주차까지)".
-  - 나쁜 예: "스튜디오 시간이 꾸준히 늘었음"(문장).
+  - 좋은 예: "최근 6개월 의류 매장 방문율, 전체와 연령대별(%, 응답자 842명, 2026년 1월)", "A사 매장 1곳당 평균 업무 시간 4종(주당 시간, 도입 1주차~24주차)".
+  - 나쁜 예: "상담 시간이 꾸준히 늘었음"(문장).
 - 설명 문장, 표본, 한계는 서브타이틀에 넣지 않고 콘텐츠 영역의 주석, 리드, 출처 줄로 옮긴다.
 - 표지, 매니페스토, 인용, 마무리 장은 예외다. 원래 디자인을 유지하고 section에 `data-hd-skip`을 붙인다.
 
@@ -213,7 +213,9 @@
 - 인용 헤드라인 (60~84px): 한국어 12~24자.
 - 56px lede / blockquote: 한국어 30~80자.
 
-종결: 콘텐츠 장 헤드라인은 `~함` / `~임`, 서브타이틀은 명사형. 표지, 매니페스토, 인용, 마무리의 디스플레이는 명사구와 인용도 허용. 본문은 `~함` / `~임`으로 통일.
+견본 덱의 주제는 의류 매장 조사다(독자 842명 설문, 가상 편집숍 A사의 매장 기록). 사용자 내용으로 전부 바꾼다.
+
+종결: 콘텐츠 장 헤드라인은 `~함` / `~임`, 서브타이틀은 명사형. 표지, 매니페스토, 인용, 마무리의 디스플레이는 명사구와 인용도 허용. 본문은 `~함` / `~임`으로 통일. 예외는 사람의 말이다. 편집부 인사말(매니페스토 우측), 직접 인용, 독자 후기, 감사와 끝인사는 높임말 `~습니다`로 쓴다.
 
 ### 4.2 리드 / lede / blockquote
 
@@ -223,10 +225,10 @@
 
 ### 4.3 컬럼/카드 본문
 
-- 카드 제목 (`.card h4`, `.stop h5`, `.endorsements .txt strong`): 명사구 4~12자. 예: "천천히 바라보기", "열린 주방", "조용한 확장".
+- 카드 제목 (`.card h4`, `.stop h5`, `.endorsements .txt strong`): 명사구 4~12자. 예: "착용 사진", "소재 표기", "매장 6곳으로 확대".
 - 카드 본문 (`.card p`, `.stop p`, `.endorsements .txt`): 24~26px Pretendard 400~500. 한 문장 또는 두 문장. 한국어 30~80자. 종결 `~함` / `~임`.
 - 매니페스토 본문 (`.s-manifesto .right p`): 28px Pretendard 400. 한국어 30~80자.
-- 빅스탯 분해 행(`.breakdown .row`): 24px 라벨(600) + 막대 + 24px 값(600, tabular-nums). 라벨은 대문자 영문/한글 (`프리랜서`).
+- 빅스탯 분해 행(`.breakdown .row`): 24px 라벨(600) + 막대 + 24px 값(600, tabular-nums). 라벨은 대문자 영문/한글 (`20대`).
 - 차트 범례 (`.legend .item`): 24px Pretendard. 한국어 8~24자.
 - 강조: 카드 본문 안의 한 단어는 `<strong>` (600 굵게) 또는 `<em>` (400 가는 굵기 전환) 중 하나만 사용. 그린·핑크 같은 임의의 색 강조는 도입하지 않는다.
 
@@ -234,8 +236,8 @@
 
 - 모든 데이터·차트·통계 슬라이드는 출처 한 줄을 둔다.
 - 자리 매핑:
-  - `.s-stat`: 좌하단 본문(`p` 24px) 끝에 출처 명시. "n=842 조사, 모집단 기준 가중치를 적용함." 형식.
-  - `.s-chart`: 좌측 컬럼 하단 주석 줄(`.note-src`, Pretendard 400 15.3px, 화면 기준 12px). "출처: 내부 로그 · 자가 보고 · n = 24주" 형식.
+  - `.s-stat`: 좌하단 본문(`p` 24px) 끝에 출처 명시. "출처: 독자 설문(842명), 2026년 1월" 형식.
+  - `.s-chart`: 좌측 컬럼 하단 주석 줄(`.note-src`, Pretendard 400 15.3px, 화면 기준 12px). "출처: A사 매장 10곳 업무 기록 · 2025년 9월~2026년 2월" 형식.
   - `.s-grid` 내 카드 본문에 데이터가 들어가면 카드 안에 짧게 명시.
 - 형식: `출처: <원자료> · <시점>` 또는 `n = <표본수>, <시점>`. 매거진 톤에 맞춰 점(`·`)을 구분자로 쓴다.
 - 가짜 출처 금지. 사용자가 실제 출처를 안 줬으면 `출처: 사용자 제공 데이터 · 팀 분석`처럼 일반화한다.
@@ -244,17 +246,17 @@
 
 - 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다. 풋터, 페이지 라벨, 읽는 시간 표기도 넣지 않는다.
 - 슬라이드를 추가/삭제하면 `data-screen-label`을 일괄 갱신한다.
-- 섹션 라벨(`§ 원칙`)에는 번호를 붙이지 않는다. 마무리의 호수 표기(`No. 04`)는 쪽수가 아니라 잡지 호수이므로 그대로 둔다.
+- 섹션 라벨(`§ 원칙`)에는 번호를 붙이지 않는다. 마무리의 호수 표기(`Vol. 04`)는 쪽수가 아니라 잡지 호수이므로 그대로 둔다.
 
 ### 4.6 표지 / 마무리
 
 - 표지(`.s-cover`):
-  - `.meta` (Pretendard 600 24px): 우상 3분할 (호수 / 시즌 / 발행 시점). 예: "Vol. 04 · 에디토리얼 브리프 / 봄 / 여름 에디션 / FW · 2026".
+  - `.meta` (Pretendard 600 24px): 우상 3분할 (호수 / 시즌 / 발행 시점). 예: "Vol. 04 · 의류 매장 조사 / 봄여름호 / 2026년 3월".
   - `.pill-cluster`: 12개 알약. 카테고리 키워드. 핑크/크림/버건디 색상 교차.
-  - `.wordmark` (300px Pretendard 800): 본 덱의 제목. 두 단어 + 가는 ampersand(400). 예: "스튜디오 & 살롱".
+  - `.wordmark` (300px Pretendard 800): 본 덱의 제목. 두 단어 + 가는 ampersand(400). 예: "패션 & 리테일".
 - 마무리(`.s-closer`):
-  - 우상 `.kicker` 라벨(600) + 작은 부제 (Pretendard 400 48px, 한 줄, 핑크 색). 오른쪽에 "이슈 종료 / No. 04" 라벨.
-  - 거대한 `.big` 디스플레이(320px): "Fin", "Vol. 다음 호", "안녕히" 같은 한 단어 매거진 클로징. 마지막 글자 또는 마침표는 `<em>` 가는 굵기 전환.
+  - 우상 `.kicker` 라벨(600) + 작은 부제 (Pretendard 400 48px, 한 줄, 핑크 색). 오른쪽에 "2026년 3월 발행 / Vol. 04" 라벨.
+  - 거대한 `.big` 디스플레이(320px): "Fin", "Vol. 05" 같은 한 단어 매거진 클로징. 마지막 글자 또는 마침표는 `<em>` 가는 굵기 전환.
   - 우상 코너 `.corner-pills`: 알약 3개 (이슈 번호 / 시즌 / 판권 등).
   - 하단 `.grid` 4컬럼 콜로폰 (편집 / 서체 / 인쇄 / 연락처). 각 컬럼: 라벨 헤더 + 24px 본문 3줄. 서체 컬럼은 `Pretendard Variable` / `제목 800, 본문 400` / `라벨 600`으로 적는다.
   - "감사합니다" / "Thank you" / "Q&A" 단독 사용 금지. 매거진은 콜로폰(판권)으로 닫지 작별 인사로 닫지 않는다.
@@ -278,7 +280,7 @@
 - 주술 구조 정합. 주어와 술어가 의미상으로 맞물리게 쓴다. 한 문장 안에서 주어가 바뀌면 문장을 둘로 나눈다. 주어와 술어 사이가 너무 멀면 끊는다.
   - 무생물 주어가 영어식으로 동사를 직접 받는 구조 ("이 데이터는 ~를 보여준다")는 가능한 한 사람 또는 행위 주어로 다시 쓴다 ("이 데이터를 보면 ~다").
 - 간결한 명사구·동사구 선호. "~의 ~의 ~의" 3단 이상의 소유격 연결 금지. 형용사 4개 이상 누적 금지. 같은 의미를 두 번 쓰는 중복 표현(예: "기존의 종전 방식") 금지.
-- 종결 일관성. 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 헤드라인과 라벨은 명사구 종결을 허용한다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
+- 종결 일관성. 본문은 `~함` / `~임` 종결로 통일한다. 인사말, 직접 인용, 사과, 감사는 예외로 `~습니다`를 쓴다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 헤드라인과 라벨은 명사구 종결을 허용한다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
 
 #### 4.7.1 반복 결함 차단 규칙
 
@@ -311,43 +313,43 @@
 
 Before (사용자 자연어 브리프)
 
-> "다섯 가지 원칙 슬라이드. 천천히 바라본다, 열린 주방, 빌려온 빛, 조용한 기본값, 더 적게 더 정교하게. 각각 한두 줄 설명."
+> "패션 기사 편집 원칙 다섯 가지 슬라이드. 착용 사진, 소재 표기, 가격 표기, 협찬 구분, 표본 공개. 각각 한두 줄 설명."
 
 After (5셀 가치 그리드 변형, `.s-grid` 5×1)
 
 ```html
 <section class="s-grid hd-slide" data-screen-label="03 Principles">
   <header class="hd">
-    <h2 class="hd-title" data-hd="title">작업 원칙 5개를 <em>매주 회의에서 다시 읽음</em></h2>
-    <div class="hd-sub" data-hd="sub">스튜디오 작업 원칙 5개(Vol. 04 봄여름호 기준)</div>
+    <h2 class="hd-title" data-hd="title">편집 원칙 5개를 <em>모든 기사에 적용함</em></h2>
+    <div class="hd-sub" data-hd="sub">패션 기사 편집 원칙 5개(Vol. 04 봄여름호 기준)</div>
     <div class="hd-tag">§ 원칙</div>
   </header>
   <div class="hd-body" data-hd="body">
   <div class="grid" style="grid-template-columns: repeat(5, 1fr); grid-template-rows: 1fr;">
     <div class="card c1">
       <div class="num">/ 01</div>
-      <h4>천천히 바라봄</h4>
-      <p>충분히 들여다본 뒤에 손을 움직임. 첫인상은 처음 한 번이면 충분함.</p>
+      <h4>착용 사진</h4>
+      <p>보정하지 않은 착용 사진에 모델의 키와 착용 사이즈를 함께 적음.</p>
     </div>
     <div class="card c2">
       <div class="num">/ 02</div>
-      <h4>스튜디오를 열어둠</h4>
-      <p>완성품만 내보이지 않음. 다듬다 만 스케치와 메모도 함께 펼침.</p>
+      <h4>소재 표기</h4>
+      <p>제품마다 혼용률과 원산지를 적음. 확인하지 못한 항목은 미확인으로 표시함.</p>
     </div>
     <div class="card c3">
       <div class="num">/ 03</div>
-      <h4>바깥의 아이디어를 빌림</h4>
-      <p>혼자 만든 작업은 없음. 빌려온 자리에는 빌려준 이의 이름을 적어둠.</p>
+      <h4>가격 표기</h4>
+      <p>정가와 할인가를 함께 적고 가격을 조사한 날짜를 밝힘.</p>
     </div>
     <div class="card c4">
       <div class="num">/ 04</div>
-      <h4>정적의 힘을 믿음</h4>
-      <p>필요할 때만 소리를 키움. 평소에는 한 발 물러서서 들음.</p>
+      <h4>협찬 구분</h4>
+      <p>협찬 제품과 광고 지면은 제목 옆에 표시함.</p>
     </div>
     <div class="card c5">
       <div class="num">/ 05</div>
-      <h4>적게, 더 정교하게</h4>
-      <p>오래 매만진 세 개가 급하게 만든 서른 개보다 멀리 감. 양이 아니라 밀도를 택함.</p>
+      <h4>표본 공개</h4>
+      <p>설문 기사에는 응답자 수와 조사 기간을 반드시 적음.</p>
     </div>
   </div>
   </div>
@@ -357,14 +359,14 @@ After (5셀 가치 그리드 변형, `.s-grid` 5×1)
 적용된 규칙 (체크리스트 형태)
 
 - 레이아웃 매핑: 원칙 5개 → §3-3 (`.s-grid`) 그리드를 4 → 5 컬럼으로 확장. 핑크 배경 유지.
-- 헤더: §2.3.1 공통 헤더. 헤드라인은 72px 결론 한 문장 + 한 구절 `<em>` Pretendard 400 강조 (`<em>매주 회의에서 다시 읽음</em>`). 종결은 `~함`.
-- 서브타이틀: 명사형 "스튜디오 작업 원칙 5개(Vol. 04 봄여름호 기준)". 무엇을, 언제 기준으로 보여 주는지 적고 종결어미가 없다.
+- 헤더: §2.3.1 공통 헤더. 헤드라인은 72px 결론 한 문장 + 한 구절 `<em>` Pretendard 400 강조 (`<em>모든 기사에 적용함</em>`). 종결은 `~함`.
+- 서브타이틀: 명사형 "패션 기사 편집 원칙 5개(Vol. 04 봄여름호 기준)". 무엇을, 언제 기준으로 보여 주는지 적고 종결어미가 없다.
 - 콘텐츠 영역: 344px부터 1008px까지. 서브타이틀은 그 58px 위에 있다. 카드 그리드가 이 영역 높이를 채운다.
 - 라벨: 헤더 우상 `.hd-tag` `§ 원칙` 24px Pretendard 600, letter-spacing 0.15em, 대문자, 색은 버건디.
 - 카드 색 패턴: c1·c3·c5는 버건디 + 크림 글자, c2·c4는 크림 + 버건디 글자. 5개 카드에서 자동으로 격자 무늬가 만들어진다.
 - 카드 번호: `/ 01` Pretendard 600 22px tabular-nums. 슬래시 + 두 자리.
-- 카드 제목: 명사구 5~10자 (`천천히 바라보기`, `열린 주방`).
-- 카드 본문: 24px 한 두 문장. `~함` 종결.
+- 카드 제목: 명사구 4~10자 (`착용 사진`, `소재 표기`).
+- 카드 본문: 22px 한두 문장. `~함` 종결.
 - 쪽 번호: 슬라이드 안에 두지 않는다. 쪽수는 조작 바에만 보인다.
 - em dash 0개, italic 0개 (em은 가는 굵기 전환), 종결 통일 `~함`.
 - 숫자 포맷 사용 없음 (이 슬라이드는 숫자 슬라이드가 아님).
@@ -469,7 +471,7 @@ After (5셀 가치 그리드 변형, `.s-grid` 5×1)
 - 풀블리드 색 블록 슬라이드(`.s-stat`, `.s-closer`)에서 본문 글자 색을 검정(`#000`)으로 두기. 다크 슬라이드 위 본문은 항상 크림(`--cream`) 또는 핑크(`--pink`).
 - em dash(U+2014) 사용. 끊어 읽기는 콜론·쉼표·줄바꿈·문장 분리로 대체한다.
 - 영어 직역체 한국어 ("~에 있어서", "~을 통해", "이 데이터는 ~를 보여준다", "~할 수 있다는 점에서"). 자연스러운 능동 동사·주어로 다시 쓴다.
-- 한 슬라이드 본문 안에서 종결을 섞기 (`~한다`와 `~함` 혼용). 본문은 `~함`/`~임`으로 통일한다.
+- 한 슬라이드 본문 안에서 종결을 섞기 (`~한다`와 `~함` 혼용). 본문은 `~함`/`~임`으로 통일하고, 인사말과 직접 인용만 `~습니다`로 쓴다.
 - PPTX 출력에서 슬라이드 비율을 4:3이나 16:10으로 두기. 본 템플릿은 16:9 (1920×1080) 기준이며 PPTX도 동일 비율을 유지한다.
 - PPTX의 `run.font.name`만 지정하고 East Asian typeface를 누락하기. Latin과 East Asian 둘 다 본 템플릿 폰트로 지정해야 한국어가 라틴 폰트로 깨지지 않는다.
 
@@ -530,9 +532,10 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 ### 10.3 데코레이션 매핑
 
 - 슬라이드 배경 fill = 슬라이드별 한 색(`--pink` / `--cream` / `--burgundy`). 매니페스토·인용 같은 2분할은 좌우를 별도 사각형으로 채운다.
-- 라운디드 카드: `shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, ...)`로 만들고 fill = 버건디 또는 크림, line = 없음. corner radius는 PPTX의 도형 옵션으로 28px 환산.
+- 라운디드 카드: `shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, ...)`로 만들고 fill = 버건디 또는 크림, line = 없음. corner radius는 PPTX의 도형 옵션으로 14pt(28px) 환산.
 - 알약 (`.pill`): 텍스트 박스 + `MSO_SHAPE.PILL` 또는 `ROUNDED_RECTANGLE` (높은 radius). 색은 본 템플릿 세 색 조합.
-- 큰 디스플레이 숫자: 폰트 크기 200 ~ 400pt (PPTX의 최대 한도 안에서). Pretendard Bold.
+- 글자 크기: HTML은 1920px 폭이므로 1px은 0.5pt다. 헤드라인 36pt, 서브타이틀 15pt, 본문 11~14pt, 라벨 12pt, 출처 7.5pt로 옮긴다.
+- 큰 디스플레이 숫자: 폰트 크기 160 ~ 240pt. Pretendard Bold.
 - 쪽 번호: 슬라이드 안에 두지 않는다. 쪽수는 조작 바에만 보이고, PPTX에서는 PowerPoint 자체의 쪽 표시에 맡긴다.
 - 차트: `XL_CHART_TYPE.XY_SCATTER_LINES_NO_MARKERS` (line) + `BAR_CLUSTERED` (bar) + `XY_SCATTER` (dot). 시리즈 색은 본 템플릿 세 색만.
 
@@ -540,14 +543,14 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
 | HTML 레이아웃 | PPTX 구현 |
 |---|---|
-| 표지 (`.s-cover`) | 핑크 배경. 우상 메타 라벨(SemiBold) + 좌측 알약 군집(12개, 색 교차) + 하단 거대 워드마크(180~220pt Pretendard ExtraBold) + 가운데 가는 ampersand |
-| 매니페스토 (`.s-manifesto`) | 좌 크림 / 우 버건디 2분할. 좌: 240pt 챕터 번호(보통 굵기) + 56pt lede + 메타. 우: 라벨 헤더 + 28pt 본문 + signoff |
-| 가치 그리드 (`.s-grid`) | 핑크 배경 + 공통 헤더(72pt 헤드라인 + 30pt 굵은 버건디 서브타이틀, 높이 280px 상당) + 4×2 라운디드 카드. 카드 색 c1·c3·c5·c7 = 버건디 + 크림 글자, c2·c4·c6·c8 = 크림 + 버건디 글자 |
-| 빅스탯 (`.s-stat`) | 버건디 배경 + 공통 헤더(우상 라벨과 5색 스왓치) + 거대 핑크 숫자(400~480pt) + 우하 분해 막대 + 좌하 주석 |
-| 타임라인 (`.s-timeline`) | 크림 배경. 공통 헤더 + 5컬럼 정거장. 각 정거장: 56pt 연도(보통 굵기) + 28pt 제목 + 24pt 본문. 하단 버건디 알약 리본 |
-| 차트 (`.s-chart`) | 공통 헤더 아래 좌 버건디 / 우 크림 라운디드 카드 2분할. 좌: 24pt lede + 4시리즈 범례. 우: SVG → PPTX 차트(area + bar + line + dotted) |
-| 인용 + 추천 (`.s-quote`) | 좌 라임(=크림) / 우 버건디 2분할. 좌: 200pt 따옴표 + 인용문 + 작가. 우: 핑크 56pt 번호(보통 굵기) + 추천 3건 |
-| 마무리 (`.s-closer`) | 버건디 배경 + 우상 라이트 라벨 + 거대 핑크 "Fin"(320pt Pretendard Bold, 마침표는 보통 굵기) + 우상 알약 3개 + 하단 4컬럼 콜로폰 |
+| 표지 (`.s-cover`) | 핑크 배경. 우상 메타 라벨(SemiBold) + 좌측 알약 군집(12개, 색 교차) + 하단 거대 워드마크(150pt Pretendard ExtraBold) + 가운데 가는 ampersand |
+| 매니페스토 (`.s-manifesto`) | 좌 크림 / 우 버건디 2분할. 좌: 120pt 챕터 번호(보통 굵기) + 28pt lede + 메타. 우: 라벨 헤더 + 14pt 본문 + signoff |
+| 가치 그리드 (`.s-grid`) | 핑크 배경 + 공통 헤더(36pt 헤드라인 + 15pt 굵은 버건디 서브타이틀, 높이 140pt(280px)) + 4×2 라운디드 카드. 카드 색 c1·c3·c5·c7 = 버건디 + 크림 글자, c2·c4·c6·c8 = 크림 + 버건디 글자 |
+| 빅스탯 (`.s-stat`) | 버건디 배경 + 공통 헤더(우상 라벨과 5색 스왓치) + 거대 핑크 숫자(240pt) + 우하 분해 막대 + 좌하 주석 |
+| 타임라인 (`.s-timeline`) | 크림 배경. 공통 헤더 + 5컬럼 정거장. 각 정거장: 28pt 연도(보통 굵기) + 14pt 제목 + 12pt 본문. 하단 버건디 알약 리본 |
+| 차트 (`.s-chart`) | 공통 헤더 아래 좌 버건디 / 우 크림 라운디드 카드 2분할. 좌: 12pt lede + 4시리즈 범례. 우: SVG → PPTX 차트(area + bar + line + dotted) |
+| 인용 + 추천 (`.s-quote`) | 좌 라임(=크림) / 우 버건디 2분할. 좌: 100pt 따옴표 + 32pt 인용문 + 작가. 우: 핑크 28pt 번호(보통 굵기) + 추천 3건 |
+| 마무리 (`.s-closer`) | 버건디 배경 + 우상 라이트 라벨 + 거대 핑크 "Fin"(160pt Pretendard Bold, 마침표는 보통 굵기) + 우상 알약 3개 + 하단 4컬럼 콜로폰 |
 
 ### 10.5 콘텐츠 규칙 재적용
 
@@ -1033,30 +1036,30 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <!-- ============ SLIDE 1: COVER ============ -->
   <section class="s-cover" data-hd-skip data-screen-label="01 Cover">
     <div class="meta">
-      <span>Vol. 04 · 에디토리얼 브리프</span>
-      <span>봄 / 여름 에디션</span>
-      <span>SS · 2026</span>
+      <span>Vol. 04 · 의류 매장 조사</span>
+      <span>봄여름호</span>
+      <span>2026년 3월</span>
     </div>
 
     <div class="pill-cluster">
-      <span class="pill" style="background:var(--burgundy); color:var(--pink)">집중</span>
-      <span class="pill" style="background:var(--butter); color:var(--burgundy)">테크 장비</span>
-      <span class="pill" style="background:var(--burgundy); color:var(--butter)">창의성</span>
-      <span class="pill" style="background:var(--butter); color:var(--burgundy)">커피</span>
-      <span class="pill" style="background:var(--burgundy); color:var(--pink)">커뮤니티</span>
-      <span class="pill" style="background:var(--butter); color:var(--burgundy)">코워킹</span>
-      <span class="pill" style="background:var(--burgundy); color:var(--butter)">생산성</span>
-      <span class="pill" style="background:var(--butter); color:var(--burgundy)">영감</span>
-      <span class="pill" style="background:var(--burgundy); color:var(--pink)">유연함</span>
-      <span class="pill" style="background:var(--butter); color:var(--burgundy)">워크숍</span>
-      <span class="pill" style="background:var(--burgundy); color:var(--butter)">협업</span>
-      <span class="pill" style="background:var(--butter); color:var(--burgundy)">스튜디오</span>
+      <span class="pill" style="background:var(--burgundy); color:var(--pink)">오프라인 매장</span>
+      <span class="pill" style="background:var(--butter); color:var(--burgundy)">편집숍</span>
+      <span class="pill" style="background:var(--burgundy); color:var(--butter)">사이즈 상담</span>
+      <span class="pill" style="background:var(--butter); color:var(--burgundy)">반품</span>
+      <span class="pill" style="background:var(--burgundy); color:var(--pink)">소재</span>
+      <span class="pill" style="background:var(--butter); color:var(--burgundy)">수선</span>
+      <span class="pill" style="background:var(--burgundy); color:var(--butter)">재고</span>
+      <span class="pill" style="background:var(--butter); color:var(--burgundy)">원산지</span>
+      <span class="pill" style="background:var(--burgundy); color:var(--pink)">룩북</span>
+      <span class="pill" style="background:var(--butter); color:var(--burgundy)">도매</span>
+      <span class="pill" style="background:var(--burgundy); color:var(--butter)">신상품 진열</span>
+      <span class="pill" style="background:var(--butter); color:var(--burgundy)">멤버십</span>
     </div>
 
     <div class="wordmark">
-      <span>스튜디오</span>
+      <span>패션</span>
       <span class="amp" style="color:var(--butter); margin: 0 24px 24px;">&amp;</span>
-      <span>살롱</span>
+      <span>리테일</span>
     </div>
   </section>
 
@@ -1064,22 +1067,22 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <section class="s-manifesto" data-hd-skip data-screen-label="02 Manifesto">
     <div class="left">
       <div>
-        <div class="label" style="margin-bottom:32px; color: var(--burgundy);">제1장 · 매니페스토</div>
+        <div class="label" style="margin-bottom:32px; color: var(--burgundy);">제1장 · 발간 취지</div>
         <div class="chapter">01<sup></sup></div>
       </div>
       <div class="lede">
-        이번 호의 주제는 깊이임. 다섯 해 동안 한 호씩 천천히 엮어 왔음.
+        이번 호는 의류 매장의 방문율과 상담 효과를 다룸.
       </div>
     </div>
     <div class="right">
       <div>
         <h3>여는 글</h3>
-        <p>이번 호는 결과물보다 그것을 만든 시간을 다룸. 손이 멈춘 자리와 망설인 자리에 밑줄을 쳤음.</p>
-        <p>같은 책상에 앉은 사람들이 하루를 어떻게 쪼개는지, 어디에서 막히고 어디에서 풀리는지를 차분히 따라갔음.</p>
-        <p>읽는 동안 자기 작업실의 하루를 한 번 돌아보게 된다면, 이번 호는 할 일을 다 한 셈임.</p>
+        <p>이번 호는 고객이 의류 매장을 찾는 이유를 조사했습니다. 독자 842명이 설문에 답했습니다.</p>
+        <p>편집숍 A사의 매장 10곳에서 24주 동안 남긴 업무 기록도 함께 분석했습니다.</p>
+        <p>매장 운영과 상품 기획을 맡은 분들께 참고가 되기를 바랍니다.</p>
       </div>
       <div>
-        <div class="signature">그럼 이만 줄임.</div>
+        <div class="signature">감사합니다.</div>
         <div style="font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:0.18em; text-transform:uppercase; margin-top: 12px; color: var(--butter); font-weight: 600; font-variant-numeric: tabular-nums;">편집부</div>
       </div>
     </div>
@@ -1088,51 +1091,51 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <!-- ============ SLIDE 3: VALUES GRID ============ -->
   <section class="s-grid hd-slide" data-screen-label="03 Principles">
     <header class="hd">
-      <h2 class="hd-title" data-hd="title">작업 원칙 8개 중 <em>마지막 하나는 독자와 정함</em></h2>
-      <div class="hd-sub" data-hd="sub">스튜디오 작업 원칙 8개(Vol. 04 봄여름호 기준)</div>
+      <h2 class="hd-title" data-hd="title">편집 원칙 8개를 <em>모든 기사에 적용함</em></h2>
+      <div class="hd-sub" data-hd="sub">패션 기사 편집 원칙 8개(Vol. 04 봄여름호 기준)</div>
       <div class="hd-tag">§ 원칙</div>
     </header>
     <div class="hd-body" data-hd="body">
     <div class="grid">
       <div class="card c1">
         <div class="num">/ 01</div>
-        <h4>천천히 바라봄</h4>
-        <p>충분히 들여다본 뒤에 손을 움직임. 첫인상은 처음 한 번이면 충분함.</p>
+        <h4>착용 사진</h4>
+        <p>보정하지 않은 착용 사진에 모델의 키와 착용 사이즈를 함께 적음.</p>
       </div>
       <div class="card c2">
         <div class="num">/ 02</div>
-        <h4>스튜디오를 열어둠</h4>
-        <p>완성품만 내보이지 않음. 다듬다 만 스케치와 메모도 함께 펼침.</p>
+        <h4>소재 표기</h4>
+        <p>제품마다 혼용률과 원산지를 적음. 확인하지 못한 항목은 미확인으로 표시함.</p>
       </div>
       <div class="card c3">
         <div class="num">/ 03</div>
-        <h4>바깥의 아이디어를 빌림</h4>
-        <p>혼자 만든 작업은 없음. 빌려온 자리에는 빌려준 이의 이름을 적어둠.</p>
+        <h4>가격 표기</h4>
+        <p>정가와 할인가를 함께 적고 가격을 조사한 날짜를 밝힘.</p>
       </div>
       <div class="card c4">
         <div class="num">/ 04</div>
-        <h4>정적의 힘을 믿음</h4>
-        <p>필요할 때만 소리를 키움. 평소에는 한 발 물러서서 들음.</p>
+        <h4>협찬 구분</h4>
+        <p>협찬 제품과 광고 지면은 제목 옆에 표시함.</p>
       </div>
       <div class="card c5">
         <div class="num">/ 05</div>
-        <h4>적게, 더 정교하게</h4>
-        <p>오래 매만진 세 개가 급하게 만든 서른 개보다 멀리 감. 양이 아니라 밀도를 택함.</p>
+        <h4>표본 공개</h4>
+        <p>설문 기사에는 응답자 수와 조사 기간을 반드시 적음.</p>
       </div>
       <div class="card c6">
         <div class="num">/ 06</div>
-        <h4>여백을 넉넉히 남김</h4>
-        <p>여백은 비어 있지 않음. 우리가 다 말하지 않을 때, 독자가 들어와 앉음.</p>
+        <h4>사이즈 다양성</h4>
+        <p>화보마다 서로 다른 사이즈의 모델을 4명 이상 기용함.</p>
       </div>
       <div class="card c7">
         <div class="num">/ 07</div>
-        <h4>사람의 흔적을 남김</h4>
-        <p>매끈하게 다듬되 손때는 지우지 않음. 손때가 없는 작업은 우리가 만든 것이 아님.</p>
+        <h4>수선 정보</h4>
+        <p>구매 정보와 함께 수선 방법과 예상 비용을 안내함.</p>
       </div>
       <div class="card c8">
         <div class="num">/ 08</div>
-        <h4>여덟 번째 자리는 비워둠</h4>
-        <p>아직 적지 못한 원칙이 하나 남았음. 다음 호에서 독자와 함께 적음.</p>
+        <h4>정정 보도</h4>
+        <p>확인된 오류는 3영업일 안에 웹에서 고치고 다음 호에 알림.</p>
       </div>
     </div>
     </div>
@@ -1141,8 +1144,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <!-- ============ SLIDE 4: BIG STAT ============ -->
   <section class="s-stat hd-slide" data-screen-label="04 Headline figure">
     <header class="hd">
-      <h2 class="hd-title" data-hd="title">응답자 72%가 6개월 안에 <em>살롱을 찾음</em></h2>
-      <div class="hd-sub" data-hd="sub">최근 6개월 살롱 방문 비율과 독자 유형별 방문율(%, 응답자 842명)</div>
+      <h2 class="hd-title" data-hd="title">응답자 72%가 6개월 안에 <em>의류 매장을 방문함</em></h2>
+      <div class="hd-sub" data-hd="sub">최근 6개월 의류 매장 방문율, 전체와 연령대별(%, 응답자 842명, 2026년 1월)</div>
       <div class="hd-tag">§ 핵심 수치
       <div class="swatches">
         <i style="background:var(--pink)"></i>
@@ -1160,28 +1163,28 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     </div>
     <div class="note">
       <div class="kicker" style="color:var(--butter);">측정 방법</div>
-      <p style="font-size:24px; line-height:1.45; margin-top:18px; opacity:0.9;">독자 설문 응답자 842명 가운데 최근 6개월 안에 살롱에 한 번 이상 온 사람의 비율임. 응답자는 프리랜서가 520명으로 가장 많음.</p>
+      <p style="font-size:24px; line-height:1.45; margin-top:18px; opacity:0.9;">독자 842명 중 최근 6개월 안에 의류 매장을 한 번 이상 방문한 606명의 비율임. 응답자는 20대 511명, 30대 208명, 40대 81명, 50대 이상 42명임. 출처: 독자 설문, 2026년 1월.</p>
     </div>
 
     <div class="breakdown">
-      <div class="kicker" style="margin-bottom:12px;">독자 유형별 방문율</div>
+      <div class="kicker" style="margin-bottom:12px;">연령대별 방문율(%)</div>
       <div class="row">
-        <span class="lbl">프리랜서</span>
+        <span class="lbl">20대</span>
         <span class="bar"><i style="width:82%; background:var(--lime)"></i></span>
         <span class="val">82.4</span>
       </div>
       <div class="row">
-        <span class="lbl">스튜디오</span>
+        <span class="lbl">30대</span>
         <span class="bar"><i style="width:64%; background:var(--butter)"></i></span>
         <span class="val">63.9</span>
       </div>
       <div class="row">
-        <span class="lbl">회사원</span>
+        <span class="lbl">40대</span>
         <span class="bar"><i style="width:48%; background:var(--terracotta)"></i></span>
         <span class="val">48.1</span>
       </div>
       <div class="row">
-        <span class="lbl">학생</span>
+        <span class="lbl">50대 이상</span>
         <span class="bar"><i style="width:31%; background:var(--sky)"></i></span>
         <span class="val">31.0</span>
       </div>
@@ -1192,9 +1195,9 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <!-- ============ SLIDE 5: TIMELINE ============ -->
   <section class="s-timeline hd-slide" data-screen-label="05 Trajectory">
     <header class="hd">
-      <h2 class="hd-title" data-hd="title">2022년 3명이던 팀이 <em>올해 11명으로 늘어남</em></h2>
-      <div class="hd-sub" data-hd="sub">연도별 주요 사건과 인원(2022년부터 2026년까지)</div>
-      <div class="hd-tag">§ 궤적</div>
+      <h2 class="hd-title" data-hd="title">A사 매장이 4년 만에 <em>3곳에서 11곳으로 늘어남</em></h2>
+      <div class="hd-sub" data-hd="sub">편집숍 A사의 연도별 매장 수와 주요 조치(곳, 2022년~2026년 2월)</div>
+      <div class="hd-tag">§ 사례</div>
     </header>
 
     <div class="hd-body" data-hd="body">
@@ -1205,40 +1208,40 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         <div class="stop">
           <span class="dot"></span>
           <div class="yr">'22</div>
-          <h5>첫 작업실을 열었음</h5>
-          <p>방 두 칸짜리 작업실에 셋이 모였음. 종이와 펜, 낡은 책상 하나가 전부였던 해임.</p>
+          <h5>매장 3곳 개점</h5>
+          <p>서울에 매장 3곳을 열고 국내 브랜드 40개를 입점시킴.</p>
         </div>
         <div class="stop">
           <span class="dot"></span>
           <div class="yr">'23</div>
-          <h5>조용히 팀을 늘렸음</h5>
-          <p>여섯이 됨. 회의보다 점심이 길어진 해였음.</p>
+          <h5>매장 6곳으로 확대</h5>
+          <p>전 매장에 수선 접수대를 설치하고 전담 직원을 배치함.</p>
         </div>
         <div class="stop">
           <span class="dot"></span>
           <div class="yr">'24</div>
-          <h5>하우스 스타일을 정리함</h5>
-          <p>서체와 색, 말투를 한 권으로 묶었음. 그날부터 회의가 짧아졌음.</p>
+          <h5>매장 8곳 표준화</h5>
+          <p>진열 기준과 사이즈 표기를 매장 8곳에서 통일함.</p>
         </div>
         <div class="stop">
           <span class="dot"></span>
           <div class="yr">'25</div>
-          <h5>살롱을 시작함</h5>
-          <p>한 달에 한 번 손님을 들였음. 살롱이 어느새 작업의 한 축이 됨.</p>
+          <h5>매장 10곳, 상담 도입</h5>
+          <p>9월부터 예약제 사이즈 상담을 매장 10곳에서 운영함.</p>
         </div>
         <div class="stop">
           <span class="dot"></span>
           <div class="yr">'26</div>
-          <h5>지금 여기까지 왔음</h5>
-          <p>지금은 열한 명이 한 사무실을 씀. 다음 자리에서는 한 박자 더 천천히, 더 깊이 가려 함.</p>
+          <h5>매장 11곳 운영</h5>
+          <p>2월에 부산점을 개점함. 상담은 하반기에 전 매장으로 확대할 계획임.</p>
         </div>
       </div>
     </div>
 
     <div class="ribbon">
       <span>다음 호 예고</span>
-      <strong>작업은 조용히 이어짐.</strong>
-      <span>Vol. 05 / 가을</span>
+      <strong>의류 반품 원인과 재고 비용</strong>
+      <span>Vol. 05 / 가을겨울호</span>
     </div>
     </div>
   </section>
@@ -1246,24 +1249,24 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <!-- ============ SLIDE 6: CHART ============ -->
   <section class="s-chart hd-slide" data-screen-label="06 Composition">
     <header class="hd">
-      <h2 class="hd-title" data-hd="title">1인 작업이 24주 만에 <em>주 18시간으로 두 배가 됨</em></h2>
-      <div class="hd-sub" data-hd="sub">네 가지 모드별 1인 평균 작업 시간(주당 시간, 1주차부터 24주차까지)</div>
-      <div class="hd-tag">§ 구성</div>
+      <h2 class="hd-title" data-hd="title">상담 시간이 24주 만에 <em>주 17.6시간으로 증가함</em></h2>
+      <div class="hd-sub" data-hd="sub">A사 매장 1곳당 평균 업무 시간 4종(주당 시간, 도입 1주차~24주차)</div>
+      <div class="hd-tag">§ 업무 시간</div>
     </header>
     <div class="hd-body" data-hd="body">
     <div class="l">
-      <p class="lede" style="margin-top:0;">한 주를 네 가지 모드로 나눠 24주 동안 기록했음. 같은 기간 관리 업무는 주 3시간에서 1.5시간으로 줄었음.</p>
+      <p class="lede" style="margin-top:0;">사이즈 상담은 주 8.8시간에서 17.6시간으로 2배로 증가함. 재고 서류 업무는 주 3시간에서 1.5시간으로 감소함.</p>
       <div class="legend">
-        <div class="item"><i style="background:var(--pink); border:1px solid var(--burgundy);"></i> 스튜디오 시간 · 딥 워크 <span class="cat">면적</span></div>
-        <div class="item"><i style="background:var(--butter); border:2px solid var(--burgundy); border-radius:999px;"></i> 살롱 · 대화 <span class="cat">선</span></div>
-        <div class="item"><i style="background:var(--burgundy);"></i> 독서 · 산책 <span class="cat">막대</span></div>
-        <div class="item"><i style="background:transparent; border-top: 3px dotted var(--butter); border-radius:0; height: 0;"></i> 서신 · 관리 업무 <span class="cat">점선</span></div>
+        <div class="item"><i style="background:var(--pink); border:1px solid var(--burgundy);"></i> 사이즈 상담 <span class="cat">면적</span></div>
+        <div class="item"><i style="background:var(--butter); border:2px solid var(--burgundy); border-radius:999px;"></i> 수선 접수 <span class="cat">선</span></div>
+        <div class="item"><i style="background:var(--burgundy); border:1px solid var(--butter);"></i> 신상품 진열 <span class="cat">막대</span></div>
+        <div class="item"><i style="background:transparent; border-top: 3px dotted var(--butter); border-radius:0; height: 0;"></i> 재고 서류 <span class="cat">점선</span></div>
       </div>
-      <div class="mono note-src" style="margin-top: 40px; font-size:15.3px; font-weight:400; letter-spacing:0.04em; opacity:0.6;">출처: 내부 로그 · 자가 보고 · 24주 누적</div>
+      <div class="mono note-src" style="margin-top: 40px; font-size:15.3px; font-weight:400; letter-spacing:0.04em; opacity:0.6;">출처: A사 매장 10곳 업무 기록 · 2025년 9월~2026년 2월</div>
     </div>
     <div class="r">
       <div class="head">
-        <span class="ttl">모드별 주간 시간</span>
+        <span class="ttl">업무별 주간 시간</span>
         <span class="unit">시간 / 주</span>
       </div>
       <svg class="chart" viewBox="0 0 720 380" preserveAspectRatio="none">
@@ -1318,7 +1321,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
               fill="none" stroke="#7A1F35" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" stroke-opacity="0.6"/>
       </svg>
       <div class="xax">
-        <span>W·01</span><span>W·05</span><span>W·09</span><span>W·13</span><span>W·17</span><span>W·24</span>
+        <span>W·01</span><span>W·06</span><span>W·10</span><span>W·15</span><span>W·19</span><span>W·24</span>
       </div>
     </div>
     </div>
@@ -1328,43 +1331,43 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <section class="s-quote" data-hd-skip data-screen-label="07 In their words">
     <div class="l">
       <div class="top">
-        <div class="mono" style="font-size:24px; letter-spacing:0.18em; text-transform:uppercase; color: var(--burgundy);">§ 그들의 말</div>
+        <div class="mono" style="font-size:24px; letter-spacing:0.18em; text-transform:uppercase; color: var(--burgundy);">§ 현장 의견</div>
         <div class="mark">&ldquo;</div>
       </div>
       <blockquote>
-        이 잡지를 덮으면 <b>손이 자꾸 멈춤.</b> 우리에게 모자랐던 것은 시간이 아니라 머무는 자세였음.
+        사이즈 상담을 받은 고객은 <b>반품이 적었습니다.</b> 올해는 상담 인력을 늘리고 예약 시간도 확대하겠습니다.
       </blockquote>
       <div class="attribution">
         <div class="avatar"></div>
         <div class="who">
           정재희
-          <small>객원 편집장 · 격월간 〈깊이〉</small>
+          <small>매장 운영 총괄 · 편집숍 A사</small>
         </div>
       </div>
     </div>
     <div class="r">
-      <div class="label" style="color: var(--butter);">짧은 독자 후기</div>
-      <h3>이번 호를 읽고 독자가 보내 준 말을 모았음.</h3>
+      <div class="label" style="color: var(--butter);">방문객 인터뷰 · 2026년 1월</div>
+      <h3>매장을 다시 찾은 이유 3가지</h3>
       <div class="endorsements">
         <div class="row">
           <span class="num">i.</span>
           <div class="txt">
-            <strong>리듬에 관하여</strong>
-            아침마다 한 꼭지씩 펼치고 책상에 앉음. 하루의 첫 호흡이 가벼워졌음.
+            <strong>사이즈 상담</strong>
+            온라인에서 두 번 교환한 바지를 매장에서는 상담 한 번으로 골랐습니다.
           </div>
         </div>
         <div class="row">
           <span class="num">ii.</span>
           <div class="txt">
-            <strong>동행에 관하여</strong>
-            혼자 일하는 시간이 길었음. 같은 자리에 멈춰 선 사람이 있다는 것만으로 위로가 컸음.
+            <strong>수선 서비스</strong>
+            구매한 매장에서 바지 길이를 바로 수선할 수 있어 다시 방문했습니다.
           </div>
         </div>
         <div class="row">
           <span class="num">iii.</span>
           <div class="txt">
-            <strong>돌아옴에 관하여</strong>
-            한 호씩 모아두고 계절마다 다시 펼침. 그때마다 새로 눈에 들어오는 문장이 있음.
+            <strong>소재 확인</strong>
+            겨울 외투는 소재와 무게를 직접 확인한 뒤에 구매를 결정합니다.
           </div>
         </div>
       </div>
@@ -1375,12 +1378,12 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <section class="s-closer" data-hd-skip data-screen-label="08 Colophon">
     <div class="top">
       <div>
-        <div class="kicker">§ 판권과 색인</div>
-        <div class="serif" style="font-size:48px; color:var(--pink); margin-top:12px;">다음 호까지임.</div>
+        <div class="kicker">§ 판권</div>
+        <div class="serif" style="font-size:48px; color:var(--pink); margin-top:12px;">다음 호는 2026년 9월에 발행함</div>
       </div>
       <div class="mono" style="font-size:24px; letter-spacing:0.15em; text-transform:uppercase; opacity:0.7; text-align:right; line-height:1.4;">
-        이슈 종료<br/>
-        <span style="opacity:0.5;">No. 04</span>
+        2026년 3월 발행<br/>
+        <span style="opacity:0.5;">Vol. 04</span>
       </div>
     </div>
 
@@ -1415,8 +1418,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       </div>
       <div class="col">
         <h6>연락처</h6>
-        <p>desk@studio-salon.kr</p>
-        <p>서울 마포구 연남동 22-3</p>
+        <p>desk@fashion-retail.example</p>
+        <p>서울 마포구</p>
         <p>Vol. 04 · 2026 봄여름호</p>
       </div>
     </div>
@@ -2013,10 +2016,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       }
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      // Contain scaling with breathing margin: fit entire slide and leave
-      // ~6% padding on all sides so the slide reads like a magazine page
-      // placed on a desk, never cropped, never flush against viewport edges.
-      const MARGIN = 0.94;
+      // Contain scaling: fit the entire slide in the viewport, never cropped.
+      const MARGIN = 1;
       const s = Math.min(vw / this.designWidth, vh / this.designHeight) * MARGIN;
       this._canvas.style.transform = `scale(${s})`;
     }

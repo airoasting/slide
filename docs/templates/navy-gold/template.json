@@ -3,25 +3,20 @@
   "name": "격식형 전략 검토",
   "tagline": "남색 바탕에 금색 이중 괘선, 문서 머리, 각주 꼬리말을 갖춘 격식형 보고서 디자인입니다. 이사회, 투자심의, 정책 보고에 적합합니다.",
   "mood": [
-    "institutional",
-    "trustworthy",
-    "considered",
-    "weighty"
+    "묵직한",
+    "격식 있는",
+    "신뢰감 있는"
   ],
   "occasion": [
-    "investor deck",
-    "consulting deliverable",
-    "board presentation",
-    "legal / policy brief",
-    "academic deck",
-    "advisory pitch",
-    "bilingual EN/CN deck"
+    "투자자 발표",
+    "이사회 보고",
+    "컨설팅 보고서",
+    "법률·정책 보고"
   ],
   "tone": [
-    "sober",
-    "polished",
-    "established",
-    "literary"
+    "격식 있는",
+    "신중한",
+    "권위 있는"
   ],
   "formality": "high",
   "density": "high",
@@ -38,8 +33,8 @@
     "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "mixed",
-  "best_for": "Anything that should feel weighty, considered, and credibly institutional: investor decks, board presentations, consulting deliverables, legal / policy briefs, advisory pitches. Also a strong choice for tech, research, or brand work that wants to read as quietly authoritative rather than loud.",
-  "avoid_for": "Contexts that should feel hot, fast, or intentionally playful, the navy + gold restraint commits to a sober voice.",
+  "best_for": "투자자 발표, 이사회 보고, 컨설팅 보고서처럼 신뢰와 격식이 필요한 자리에 적합함.",
+  "avoid_for": "가볍고 빠른 분위기의 발표에는 남색과 금색 배색이 무거움.",
   "slide_count": 20,
   "navigation": "inline keyboard handler",
   "aliases": [

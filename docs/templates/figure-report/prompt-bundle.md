@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -175,14 +175,14 @@
 - 부제(`.sub`)는 문장이 아니라 명사형 한 줄이다. 이 장이 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적고 `~함`, `~임`, `~다` 같은 종결과 마침표를 쓰지 않는다. 좋은 예: "나이와 진료 항목별 반려견 1마리당 연간 진료비(만 원, 2025년)", "부문별 증가분과 연평균 성장률(조 원, %, 2025~2030E 기본 시나리오)". 나쁜 예: "증가분 86만 원 중 종양·만성이 39만 원으로 가장 큼."(문장). 근거 숫자와 비교는 콘텐츠 영역(그림 주석 `.note`, 측면 패널, 차트 라벨)에 둔다.
 - 예외: 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 data-hd-nosub를 단다. 서브타이틀에만 있던 단위나 기준 시점은 그림 제목이나 주석으로 옮기고, 헤드라인 위치와 콘텐츠 시작선은 다른 장과 같게 둔다(서브타이틀 자리는 비운다).
 - 표지 제목은 명사구("반려동물 헬스케어 산업 리포트 2026")이고, 표지 부제가 숫자가 든 주장 한 문장을 맡는다. 표지에는 `{회사 이름}` 로크업(`.lock`)을 둔다.
-- 라벨, 그림 제목, 축은 명사구다. `~습니다/~입니다/~합니다`는 슬라이드에 쓰지 않는다.
+- 라벨, 그림 제목, 축은 명사구다. `~습니다/~입니다/~합니다`는 슬라이드에 쓰지 않는다. 예외는 사람의 말이다. 편지 본문, 직접 인용, 사과, 감사와 끝인사는 말하는 사람의 높임말(`~습니다`)로 쓴다.
 - 무생물 주어에 사람 동사를 붙이지 않는다("가격이 만들었다" 금지). "열쇠는", "갈림길은" 같은 은유 주어와 신조어를 쓰지 않는다.
 - 줄표(em dash, en dash)는 쓰지 않는다. 쉼표, 쌍점, 괄호를 쓴다. 기간은 물결표(2021~25)로 쓴다.
 - 단위 표기: "3.6조 원", "54억 원"처럼 원 앞은 띄우고, %·개월·명·곳·마리는 붙인다. 모든 축과 그림 제목에 단위를 적는다.
 - 숫자는 덱 안에서 맞물려야 한다. 범주 합 = 전체, 증가분 합 = 전체 증가분, 비중 합 = 100, 같은 수치는 모든 장에서 같은 값이다. 연평균은 실제로 계산한다.
 - 슬라이드에 보이지 않는 인과는 쓰지 않는다. 총액과 순액, 매출과 이익 영향은 이름을 붙여 구분한다.
 - 전망 값은 전망으로 쓴다("~할 전망임", "예측"). 2026E 이후 값에 "내려감", "넘어섬" 같은 완료형을 쓰지 않는다.
-- 전망 장의 제목 끝을 모두 "전망임"으로 맞추지 않는다. 소리 내어 읽으면 단조롭다. "기본 시나리오에서 ~ 절반 아래임", "기본 시나리오상 ~ 2위임", "~ 몫은 24~38%임"처럼 전망의 근거를 앞에 두고 끝을 바꾼다.
+- 전망 장의 제목 끝을 모두 "전망임"으로 맞추지 않는다. 소리 내어 읽으면 단조롭다. "기본 시나리오에서 ~ 절반 미만임", "기본 시나리오상 ~ 2위임", "~ 비중은 24~38%임"처럼 전망의 근거를 앞에 두고 끝을 바꾼다.
 - 비교 제목은 순위를 숨기지 않는다. 두 항목만 비교할 때 더 큰 항목이 있으면 순위로 적는다("진료·검진 다음 2위").
 - 사용자에게 보내는 채팅 답변은 `~습니다`/`~입니다` 체로 쓴다. 이 규칙은 답변용이고 슬라이드 문구에는 적용하지 않는다.
 
@@ -266,7 +266,7 @@
 - [ ] 합계, 증가분, 비중, 연평균, 반복 수치가 모든 장에서 맞는다.
 - [ ] 1600x900에서 주석과 출처를 뺀 15px 미만 글자, 겹침, 잘림이 없다.
 - [ ] 슬라이드 안에 쪽 번호가 없다. 쪽수는 조작 바에만 보인다.
-- [ ] `~습니다/~입니다`, 줄표가 슬라이드에 없다.
+- [ ] `~습니다/~입니다`(직접 인용과 인사말 제외), 줄표가 슬라이드에 없다.
 - [ ] 콘솔 오류가 없고 키보드, 클릭, `showSlide`가 동작한다.
 - [ ] 모든 콘텐츠 장 헤드라인이 1600×900에서 한 줄인가(표지와 data-hd-skip 장 제외). 줄이려고 글자 크기를 낮추지 않았는가.
 
@@ -284,13 +284,13 @@ python-pptx로 만들고 슬라이드 크기는 `Inches(13.333) × Inches(7.5)`(
 
 ### 10.3 데코레이션 매핑
 
-- 눈금 띠: 폭 0.04in 정도의 세로 사각형을 피치 간격으로 반복한다(5번째 86%, 10번째 100% 높이). 10번째마다 7.5pt Pretendard 라벨.
+- 눈금 띠: 폭 0.04in 정도의 세로 사각형을 피치 간격으로 반복한다(5번째 86%, 10번째 100% 높이). 10번째마다 9pt Pretendard 라벨.
 - 전망 막대: 패턴 채움(`dotGrid` 계열) + 코발트 테두리.
 - 콜아웃: 0.06in 원 + 0.5pt 연결선, 글자는 선 위.
 
 ### 10.4 레이아웃 매핑
 
-10장을 §3 표 순서대로 만든다. 차트는 네이티브 차트(막대, 선, 영역)로 만들고 값을 편집할 수 있게 둔다. 히트맵은 표 셀 채움, 슬로프와 범위 점 그림은 선과 원 도형으로 그린다. 제목 22pt Bold, 부제 12pt, 그림 제목 11pt SemiBold, 라벨 8~9pt, 최소 7.5pt.
+10장을 §3 표 순서대로 만든다. 차트는 네이티브 차트(막대, 선, 영역)로 만들고 값을 편집할 수 있게 둔다. 히트맵은 표 셀 채움, 슬로프와 범위 점 그림은 선과 원 도형으로 그린다. 1600px 화면의 1px은 0.6pt다. 표지 제목 44pt Bold, 제목 27pt Bold, 부제 14pt Bold, 그림 제목 12pt SemiBold, 본문 10~11pt, 라벨 9pt, 주석과 출처 7pt.
 
 ### 10.5 콘텐츠 규칙
 
@@ -650,7 +650,7 @@ python-pptx로 만들고 슬라이드 크기는 `Inches(13.333) × Inches(7.5)`(
 <!-- ===================== 02 핵심 결과 요약 ===================== -->
 <section class="slide" id="s-summary" data-ch="핵심 결과">
   <header class="hdr"><div class="trk"><span class="ch">KEY FINDINGS</span></div><div class="chips"><span><b>기간</b><em>2021~2030E</em></span><span><b>범위</b><em>국내</em></span><span><b>단위</b><em>조 원</em></span></div></header>
-  <div class="ttl"><h2 data-hd="title">2030년까지 늘어날 2.8조 원 중 보험과 디지털 몫은 24~38%임</h2><p class="sub" data-hd="sub">보험·디지털의 증가분 기여와 핵심 결과 6가지(조 원, %, 2025~2030E)</p></div>
+  <div class="ttl"><h2 data-hd="title">2030년까지 증가할 2.8조 원 중 보험과 디지털 비중은 24~38%임</h2><p class="sub" data-hd="sub">보험·디지털의 증가분 기여와 핵심 결과 6가지(조 원, %, 2025~2030E)</p></div>
   <div class="body g84" data-hd="body" style="grid-template-columns:4fr 8fr;gap:2cqw">
     <div class="lead">
       <div>
@@ -669,11 +669,11 @@ python-pptx로 만들고 슬라이드 크기는 `Inches(13.333) × Inches(7.5)`(
       <thead><tr><th>No.</th><th>핵심 결과</th><th style="text-align:right">수치</th><th style="text-align:right">근거</th></tr></thead>
       <tbody>
         <tr><td class="no"></td><td>시장은 2030년까지 연평균 12.2% 성장할 전망임</td><td class="val">6.4<small>조 원</small></td><td class="fg" data-cite="f-market"></td></tr>
-        <tr><td class="no"></td><td>진료·검진 비중은 2030년 절반 아래로 내려갈 전망임</td><td class="val">48.1<small>%</small></td><td class="fg" data-cite="f-slope"></td></tr>
+        <tr><td class="no"></td><td>진료·검진 비중은 2030년 절반 미만으로 하락할 전망임</td><td class="val">48.1<small>%</small></td><td class="fg" data-cite="f-slope"></td></tr>
         <tr><td class="no"></td><td>보험 증가분은 진료·검진 다음으로 클 전망임</td><td class="val hl">0.71<small>조 원</small></td><td class="fg" data-cite="f-bridge"></td></tr>
         <tr><td class="no"></td><td>11세 이상 반려견 진료비는 3~6세의 3.1배임</td><td class="val">127<small>만 원</small></td><td class="fg" data-cite="f-heat"></td></tr>
-        <tr><td class="no"></td><td>반려동물 보험 가입률은 10.4%에 그침</td><td class="val">85<small>만 마리</small></td><td class="fg" data-cite="f-insured"></td></tr>
-        <tr><td class="no"></td><td>치과 스케일링 비용은 지역 간 최대 2.4배 차이남</td><td class="val">36<small>만 원</small></td><td class="fg" data-cite="f-range"></td></tr>
+        <tr><td class="no"></td><td>반려동물 보험 가입률은 10.4%임</td><td class="val">85<small>만 마리</small></td><td class="fg" data-cite="f-insured"></td></tr>
+        <tr><td class="no"></td><td>치과 스케일링 비용은 최고 시도가 최저 시도의 2.4배임</td><td class="val">36<small>만 원</small></td><td class="fg" data-cite="f-range"></td></tr>
       </tbody>
     </table>
   </div>
@@ -689,7 +689,7 @@ python-pptx로 만들고 슬라이드 크기는 `Inches(13.333) × Inches(7.5)`(
       <div class="figh"><div><div class="fno" data-fig="f-market"></div><div class="ftl">반려동물 헬스케어 시장 규모, 2021~2030E<span class="u">(조 원)</span></div></div>
         <div class="lgd"><span><i style="background:var(--o2)"></i>실적</span><span><i style="background:var(--c1)"></i>2025 기준</span><span><i style="background:#fff;border:1.5px dotted var(--o4)"></i>전망</span></div></div>
       <div class="chart" id="fig01"></div>
-      <div class="note"><b>주:</b> 진료·검진, 처방식·영양제, 펫보험 원수보험료, 디지털 헬스 매출의 합(총액 기준). 보험금으로 낸 진료비는 진료·검진에도 잡혀 일부 겹침. 2026E 이후 기본 시나리오.</div>
+      <div class="note"><b>주:</b> 진료·검진, 처방식·영양제, 펫보험 원수보험료, 디지털 헬스 매출의 합(총액 기준). 보험금으로 낸 진료비는 진료·검진에도 포함되어 일부 중복됨. 2026E 이후 기본 시나리오.</div>
     </div>
   </div>
   <footer class="ftr"><span class="src"><b>출처:</b> 새솔산업연구원 반려동물 헬스케어 패널, 부문별 매출 집계(2026년 10월 확정)</span><span class="meta"><span>CIR-PH-2026-12</span></span></footer>
@@ -698,7 +698,7 @@ python-pptx로 만들고 슬라이드 크기는 `Inches(13.333) × Inches(7.5)`(
 <!-- ===================== 04 구성 변화 (슬로프 + 증감 막대) ===================== -->
 <section class="slide" id="s-shift" data-ch="02 구조 변화">
   <header class="hdr"><div class="trk"><span class="ch">02 구조 변화</span></div><div class="chips"><span><b>기간</b><em>2021 · 2025 · 2030E</em></span><span><b>범위</b><em>국내</em></span><span><b>단위</b><em>%</em></span></div></header>
-  <div class="ttl"><h2 data-hd="title">기본 시나리오에서 진료·검진 비중은 2030년 48.1%로 절반 아래임</h2><p class="sub" data-hd="sub">부문별 매출 비중과 비중 변화(%, %p, 2021년, 2025년, 2030E)</p></div>
+  <div class="ttl"><h2 data-hd="title">기본 시나리오에서 진료·검진 비중은 2030년 48.1%로 절반 미만임</h2><p class="sub" data-hd="sub">부문별 매출 비중과 비중 변화(%, %p, 2021년, 2025년, 2030E)</p></div>
   <div class="body g75" data-hd="body" style="grid-template-columns:7.8fr 4.2fr;gap:2.4cqw">
     <div class="open">
       <div class="figh"><div><div class="fno" data-fig="f-slope"></div><div class="ftl">부문별 매출 비중, 2021 · 2025 · 2030E<span class="u">(%, 합계 100)</span></div></div></div>
@@ -710,7 +710,7 @@ python-pptx로 만들고 슬라이드 크기는 `Inches(13.333) × Inches(7.5)`(
            M = 가장 큰 |d|를 5 단위로 올림(샘플 20). 행 수는 DATA.cats(4개)에서 정해짐. JS buildDelta()가 그림. -->
       <div class="dv" id="dv"></div>
       <div class="dv-axis"><span></span><span id="dvMin"></span><span id="dvMax"></span><span></span></div>
-      <p class="note" style="margin-top:auto"><b>주:</b> 네 부문 변화의 합은 0. 진료 비중 감소분 16.7%p 중 10.1%p가 보험으로 옮겨감.</p>
+      <p class="note" style="margin-top:auto"><b>주:</b> 네 부문 변화의 합은 0. 진료 비중은 16.7%p 하락하고 보험 비중은 10.1%p 상승할 전망임.</p>
     </div>
   </div>
   <footer class="ftr"><span class="src"><b>출처:</b> 새솔산업연구원 반려동물 헬스케어 패널, 부문별 매출 비중(2030E는 기본 시나리오)</span><span class="meta"><span>CIR-PH-2026-12</span></span></footer>
@@ -732,7 +732,7 @@ python-pptx로 만들고 슬라이드 크기는 `Inches(13.333) × Inches(7.5)`(
         <div class="hl"><div class="s"><i style="background:var(--c3)"></i>펫보험</div><div class="x">19.1<small>%</small></div></div>
         <div><div class="s"><i style="background:var(--c4)"></i>디지털 헬스</div><div class="x">22.1<small>%</small></div></div>
       </div>
-      <div class="note"><b>주:</b> 펫보험은 원수보험료 총액 기준. 보험금으로 지급된 진료비는 진료·검진 증가분에도 일부 들어 있어 두 부문 합에는 중복이 있음.</div>
+      <div class="note"><b>주:</b> 펫보험은 원수보험료 총액 기준. 보험금으로 지급된 진료비는 진료·검진 증가분에도 일부 포함되어 두 부문 합에는 중복이 있음.</div>
     </div>
   </div>
   <footer class="ftr"><span class="src"><b>출처:</b> 새솔산업연구원 전망 모델(기본 시나리오), 펫보험은 원수보험료 기준</span><span class="meta"><span>CIR-PH-2026-12</span></span></footer>
@@ -757,7 +757,7 @@ python-pptx로 만들고 슬라이드 크기는 `Inches(13.333) × Inches(7.5)`(
 <!-- ===================== 07 임팩트 + 눈금 띠 (어두운 장) ===================== -->
 <section class="slide dark" id="s-insured" data-ch="04 보험">
   <header class="hdr"><div class="trk"><span class="ch">04 보험</span></div><div class="chips"><span><b>기간</b><em>2025 · 2030E</em></span><span><b>대상</b><em>반려견·반려묘</em></span><span><b>단위</b><em>만 마리</em></span></div></header>
-  <div class="ttl"><h2 data-hd="title">반려동물 10마리 중 9마리는 아직 보험이 없음</h2><p class="sub" data-hd="sub">반려동물 보험 가입과 미가입 규모(만 마리, %, 2025년, 2030E)</p></div>
+  <div class="ttl"><h2 data-hd="title">반려동물 10마리 중 9마리는 보험에 가입하지 않음</h2><p class="sub" data-hd="sub">반려동물 보험 가입과 미가입 규모(만 마리, %, 2025년, 2030E)</p></div>
   <div class="body imp" data-hd="body">
     <div style="display:flex;flex-direction:column;justify-content:center">
       <div class="k"><span data-fig="f-insured"></span> · <span class="kr">보험 미가입 비율, 2025</span></div>
@@ -780,7 +780,7 @@ python-pptx로 만들고 슬라이드 크기는 `Inches(13.333) × Inches(7.5)`(
 <!-- ===================== 08 범위 점 그림 ===================== -->
 <section class="slide" id="s-range" data-ch="05 가격" data-hd-nosub>
   <header class="hdr"><div class="trk"><span class="ch">05 가격</span></div><div class="chips"><span><b>기간</b><em>2025 하반기</em></span><span><b>범위</b><em>17개 시도</em></span><span><b>단위</b><em>중앙값 대비 배율</em></span></div></header>
-  <div class="ttl"><h2 data-hd="title">치과 스케일링 비용은 지역에 따라 최대 2.4배 차이남</h2></div>
+  <div class="ttl"><h2 data-hd="title">치과 스케일링 비용은 최고 시도가 최저 시도의 2.4배임</h2></div>
   <div class="body g93" data-hd="body" style="gap:2cqw">
     <div class="open">
       <div class="figh"><div><div class="fno" data-fig="f-range"></div><div class="ftl">진료 항목별 17개 시도 평균 가격 범위, 2025 하반기<span class="u">(중앙값 = 1.0, 양끝 만 원)</span></div></div>
@@ -790,7 +790,7 @@ python-pptx로 만들고 슬라이드 크기는 `Inches(13.333) × Inches(7.5)`(
     <div class="side">
       <div class="k"><span class="kr">치과 스케일링, 최고 ÷ 최저</span></div>
       <div class="n">2.4<small>배</small></div>
-      <p>여섯 항목 중 지역 편차가 가장 큼. 나머지 다섯 항목의 차이는 1.7~2.3배에 그침.</p>
+      <p>여섯 항목 중 지역 편차가 가장 큼. 나머지 다섯 항목의 차이는 1.7~2.3배임.</p>
       <div class="rng"><div><span>최저 시도</span><b>15만 원</b></div><div><span>중앙값</span><b>24만 원</b></div><div><span>최고 시도</span><b>36만 원</b></div></div>
     </div>
   </div>
@@ -828,7 +828,7 @@ python-pptx로 만들고 슬라이드 크기는 `Inches(13.333) × Inches(7.5)`(
     <div class="rec">
       <div class="r" data-rec="r-ins"><span class="no"></span><div><h3>보험 연계 진료 상품</h3><div class="ev">근거 <span data-ref="f-bridge"></span> · <span data-ref="f-insured"></span>, 보험 증가분 0.71조 원</div></div><p class="act">보험사 2곳과 진료비 청구 연동 파일럿 범위를 확정하고, 가입 85만 마리 중 연동 대상 규모를 산정함.</p><span class="when">2027 1Q</span></div>
       <div class="r" data-rec="r-senior"><span class="no"></span><div><h3>노령견 만성 관리 패키지</h3><div class="ev">근거 <span data-ref="f-heat"></span>, 11세 이상 진료비 3~6세의 3.1배</div></div><p class="act">11세 이상 반려견의 종양·만성, 관절 진료비 69만 원을 묶은 연간 관리 패키지 가격안을 마련함.</p><span class="when">2027 2Q</span></div>
-      <div class="r" data-rec="r-price"><span class="no"></span><div><h3>지역 가격 기준표 갱신</h3><div class="ev">근거 <span data-ref="f-range"></span></div></div><p class="act">17개 시도 스케일링·혈액검사 가격 범위를 반기마다 갱신해 가격 정책의 기준선으로 씀.</p><span class="when">2027 3Q</span></div>
+      <div class="r" data-rec="r-price"><span class="no"></span><div><h3>지역 가격 기준표 갱신</h3><div class="ev">근거 <span data-ref="f-range"></span></div></div><p class="act">17개 시도 스케일링·혈액검사 가격 범위를 반기마다 갱신해 가격 정책의 기준으로 사용함.</p><span class="when">2027 3Q</span></div>
     </div>
     <!-- 자료와 방법 상자: 제언을 읽기 전에 확인할 범위와 제외 이유 -->
     <div class="meth">
@@ -876,10 +876,10 @@ const DATA = {
   scen: { names: ['보수', '기본', '확장'], baseIdx: 1, rate: [16.0, 23.3, 30.0], digitalUse: [12, 18, 25], digital: [-0.30, 0, 0.30] },
   // 10 자료와 방법 상자 4개. ex: true = 제외한 선택지(테두리 진하게). p 안의 <span data-recref>는 제언 번호로 채워짐
   method: [
-    { h: '시장 정의', p: '네 부문 매출 총액임. 보험금(손해율 75% 가정)은 진료비와 겹침.' },
+    { h: '시장 정의', p: '네 부문 매출 총액임. 보험금(손해율 75% 가정)은 진료비와 중복됨.' },
     { h: '자료', p: '헬스케어 패널 2021~25, 제휴 병원 312곳 청구, 병원 1,040곳 가격 조사.' },
     { h: '전망', p: '2026E 이후는 기본 시나리오임. 가정은 2026년 10월 전문가 패널 합의.' },
-    { h: '진료·검진 단독 투자 제외', p: '증가분 1.10조 원으로 가장 크나 연평균 9.2%로 시장 12.2%보다 느림. 제언 <span data-recref="r-ins"></span>의 보험 연계로 다룸.', ex: true }
+    { h: '진료·검진 단독 투자 제외', p: '증가분 1.10조 원으로 가장 크지만 연평균 성장률은 9.2%로 시장 12.2%보다 낮음. 제언 <span data-recref="r-ins"></span>의 보험 연계 상품에 반영함.', ex: true }
   ]
 };
 /* 계산 값: 표지 눈금 수는 2025 비중에서 만든다 */
@@ -1029,7 +1029,7 @@ const draws = {
     s += `<path d="M${cx(pi + 1)} ${yb + 14}V${yb}H${cx(fi + 1)}V${yb + 14}" fill="none" stroke="var(--ink)" stroke-width="1.2"/>`;
     s += `<circle cx="${cx(fi + 1)}" cy="${yb}" r="4" fill="var(--ink)"/>`;
     s += T(cx(pi + 1) - 10, yb - 12, `증가분 ${rank}위 보험 ${f2(d.inc[fi])} > 처방식 ${f2(d.inc[pi])}`, { 'font-size': 17, 'font-weight': 700 });
-    s += T(cx(pi + 1) - 10, yb - 34, '매출이 처방식의 57%인 부문이 더 늘 전망임', { 'font-size': 15, fill: 'var(--muted)' });
+    s += T(cx(pi + 1) - 10, yb - 34, '2025년 매출은 처방식의 57%, 증가분은 더 클 전망임', { 'font-size': 15, fill: 'var(--muted)' });
     return s;
   },
   /* 범위 점: x = l + pw × (r − a0) ÷ (a1 − a0), r = 가격 ÷ 중앙값, [a0, a1] = DATA.range.axis. 행 4~8, 행 높이 = 높이 ÷ n */
@@ -1136,7 +1136,7 @@ function buildCmp() {
   set('cmpInc', (inc[o.ins] + inc[o.dig]).toFixed(2) + '조 원');
   set('cmpNet', net.toFixed(1) + '%');
   set('leadGross', gross.toFixed(1) + '<small>%</small>');
-  set('leadNote', `증가분 ${tot.toFixed(1)}조 원 중 보험 ${inc[o.ins].toFixed(2)}조 원과 디지털 ${inc[o.dig].toFixed(2)}조 원의 몫임. 보험금 ${dup.toFixed(2)}조 원(손해율 ${Math.round(o.lossRatio * 100)}%)은 진료비에도 잡힘.`);
+  set('leadNote', `증가분 ${tot.toFixed(1)}조 원 중 보험 ${inc[o.ins].toFixed(2)}조 원과 디지털 ${inc[o.dig].toFixed(2)}조 원의 비중임. 보험금 ${dup.toFixed(2)}조 원(손해율 ${Math.round(o.lossRatio * 100)}%)은 진료비에도 포함됨.`);
 }
 
 /* 09장 가정 표: 시장 합계 = fan 끝값, 연평균 = (끝 ÷ 시작)^(1/햇수) − 1 */
@@ -1304,7 +1304,7 @@ let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTime
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1432,7 +1432,8 @@ let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTime
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1455,6 +1456,20 @@ let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTime
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

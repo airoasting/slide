@@ -34,7 +34,7 @@
 - 디스플레이: Pretendard 600, 자간 -0.03em. 콘텐츠 장 헤드라인(`.hd .h`)은 Pretendard 700, 5.4cqh(48.6px). 서브타이틀(`.hd .sub`)은 Pretendard 700, 1.5cqw(24px), `--ink`(코발트, 불투명도 100%), 자간 -0.015em. 큰 숫자도 같은 값에 `font-variant-numeric: tabular-nums`를 준다.
 - 본문: Pretendard 400, line-height 1.5.
 - 라벨과 메타: `.micro`(600 uppercase, letter-spacing 0.16em) 또는 `.mono`(400, tabular-nums). 모든 메타는 둘 중 하나.
-- 강조 구: h1, `.stmt`, `.qbody` 안에서 한 구를 `<span class="roman">`로 감싸 굵기 500으로 낮춰 600 본체와 대비를 준다(예: "트렌드란 <span class='roman'>서로 다른 업계가 같은 분기에 같은 문제를 풀기 시작했다는 신호임</span>"). 한 헤드라인에 한 번.
+- 강조 구: h1, `.stmt`, `.qbody` 안에서 한 구를 `<span class="roman">`로 감싸 굵기 500으로 낮춰 600 본체와 대비를 준다(예: "트렌드는 <span class='roman'>같은 분기에 업종 2개 이상에서 확인된 공통 변화임</span>"). 한 헤드라인에 한 번.
 - 라벨 letter-spacing 0.16em~0.22em, uppercase. 자간 효과로 글자 사이 공백 끼우지 않는다.
 - 본문 `word-break: keep-all` 유지.
 
@@ -89,8 +89,8 @@
 | 4 | 챕터 디바이더 | `.s-chapter.hairlines` | 좌 nm-tag + ttl(600) + lede. 우 픽셀 글리치 거대 컬럼 |
 | 5 | 데이터 / 픽셀스택 차트 | `.s-data.hairlines` | 공통 헤더 블록. 콘텐츠 영역 좌 vbig 큰 숫자 + 라벨 + desc. 우 8 column pixel-stack 차트 + 분기 tick |
 | 6 | 인용 | `.s-quote.hairlines` | 좌 qkicker + qbody(600) + qattr. 우 픽셀 글리치 |
-| 7 | 트렌드 장부 | `.s-table.hairlines` | 공통 헤더 블록. 콘텐츠 영역에 ledger 8행, headrow + No/트렌드/해석/분위기/전년비. delta-tag↑↓ |
-| 8 | 콜로폰 / 마무리 | `.s-colophon.hairlines` | 좌 픽셀 글리치 + QR. 우 ktag + ttl(600). 하단 4컬럼 col-footer(편집/디자인/구독/가을까지) |
+| 7 | 트렌드 장부 | `.s-table.hairlines` | 공통 헤더 블록. 콘텐츠 영역에 ledger 6행(인덱스 장의 트렌드 수와 같게), headrow + No/트렌드/해석/독자 반응/전년비. delta-tag↑↓ |
+| 8 | 콜로폰 / 마무리 | `.s-colophon.hairlines` | 좌 픽셀 글리치 + QR. 우 ktag + ttl(600). 하단 4컬럼 col-footer(편집/디자인/구독/다음 호) |
 
 ### 3.1 레이아웃 선택 가이드
 
@@ -100,7 +100,7 @@
 - 섹션 분기는 §4. 우측 픽셀 글리치 컬럼이 시각 호흡.
 - 시계열 / 분기별 데이터는 §5. 8 column pixel-stack이 표준. 12 column이면 ticks를 분기 → 월로 바꾸거나 columns를 12로 늘림(템플릿 변경).
 - 인용·편집자 노트는 §6. 인용문은 Pretendard 600 50~110px, 한 구만 roman(500).
-- 트렌드·항목 8~10개의 상세 비교는 §7. delta-tag로 ↑/↓/· 표기.
+- 트렌드·항목 6~10개의 상세 비교는 §7. 인덱스 장과 장부 장의 트렌드 수와 이름은 같게 한다. delta-tag로 ↑/↓/· 표기.
 - 마무리·콜로폰은 §8. "감사합니다"·"Thank you"·"Q&A" 금지.
 
 ## 4. 콘텐츠 작성 규칙
@@ -110,11 +110,11 @@
 본 템플릿의 헤드라인은 디자인 리서치 회보의 편집자가 차분히 쓴 어투다. 큰 Pretendard 디스플레이가 이미 충분한 무게를 만들기 때문에 카피는 절제된다.
 
 - `h1.title` / `.stmt` / `.ttl` / `.qbody`는 평서문 한 문장. 명사구로 끝내지 않는다.
-- 콘텐츠 장의 헤드라인(`.hd h2.h`)은 결론 한 문장이고 `~함` 또는 `~임`으로 끝난다. 1줄, 28자 안팎. 예: "뉴스레터 오픈율은 2026년 1분기 82%로 최고치임", "트렌드 8개 중 6개의 언급 지수가 전년보다 오름".
+- 콘텐츠 장의 헤드라인(`.hd h2.h`)은 결론 한 문장이고 `~함` 또는 `~임`으로 끝난다. 1줄, 28자 안팎. 예: "뉴스레터 오픈율은 2026년 1분기 82%로 최고치임", "트렌드 6개 중 5개의 언급 지수가 전년보다 상승함".
 - 헤드라인은 한 줄을 원칙으로 한다(1600 기준 공백 제외 약 29자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 서브타이틀이나 차트에 이미 있는 기간, 단위, 수식어와 "~을 통해", "~에 따라" 같은 연결구를 빼서 뜻과 핵심 숫자를 지키며 줄인다. 문장을 바꾸면 아젠다, 요약 장에 같은 내용이 있는지 보고 함께 맞춘다. 표지와 마무리 장(data-hd-skip)은 예외다.
-- 콘텐츠 장의 서브타이틀(`.hd .sub`)은 명사형이다. 문장으로 쓰지 않고 `~함`, `~임`, `~다`로 끝내지 않는다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다. 좋은 예: "분기별 뉴스레터 오픈율(%, 한 칸 10%, 2024년 2분기~2026년 1분기)", "트렌드별 해석, 분위기, 언급 지수 전년 대비 변화(점, 2026년 봄 기준)". 나쁜 예: "독자 반응을 분기별로 살핌"(문장). 숫자나 근거를 설명하는 문장은 콘텐츠 영역의 `.desc`나 캡션으로 옮긴다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 data-hd-nosub를 단다. 이때 헤드라인 위치와 콘텐츠 시작선은 그대로 두고 서브타이틀 자리는 비운다. 예시 덱의 인덱스 장(3장)은 서브타이틀이 헤드라인("브랜드 240곳에서 고른 트렌드 6개")을 되풀이하므로 서브타이틀이 없다.
+- 콘텐츠 장의 서브타이틀(`.hd .sub`)은 명사형이다. 문장으로 쓰지 않고 `~함`, `~임`, `~다`로 끝내지 않는다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다. 좋은 예: "분기별 뉴스레터 오픈율(%, 한 칸 10%, 2024년 2분기~2026년 1분기)", "트렌드별 해석, 독자 반응, 언급 지수 전년 대비 변화(점, 2026년 봄 기준)". 나쁜 예: "독자 반응을 분기별로 살핌"(문장). 숫자나 근거를 설명하는 문장은 콘텐츠 영역의 `.desc`나 캡션으로 옮긴다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 data-hd-nosub를 단다. 이때 헤드라인 위치와 콘텐츠 시작선은 그대로 두고 서브타이틀 자리는 비운다. 예시 덱의 인덱스 장(3장)은 서브타이틀이 헤드라인("브랜드 240곳에서 고른 트렌드 6개")을 되풀이하므로 서브타이틀이 없다.
 - 한 단어를 `<span class="roman">`로 감싸 정자체로 띄운다. 한 헤드라인에 한 번.
-- 좋은 예: "트렌드란 <span class='roman'>서로 다른 업계가 같은 분기에 같은 문제를 풀기 시작했다는 신호임</span>", "기본 알림을 끈 앱 17곳의 1년 유지율은 평균보다 9%p 높음", "가을호에서 다시 만남".
+- 좋은 예: "트렌드는 <span class='roman'>같은 분기에 업종 2개 이상에서 확인된 공통 변화임</span>", "기본 알림을 끈 앱 17개의 1년 유지율은 평균보다 9%p 높음", "여름호에서 뵙겠습니다"(끝인사).
 - 나쁜 예: "디자인 트렌드 분석", "AI 시대의 변화"(결론 없음), "소프트웨어는 하나의 방임"(근거 없는 은유), "독자는 조용한 편임"(막연한 평가).
 - 길이는 한~두 줄. 한국어 18~80자. 두 문장이면 마침표 + 한 칸 띄움으로 분리.
 - 자랑 어휘(혁신, 최고, 차별화, 패러다임) 금지. 관찰·기록·인용 어휘를 쓴다.
@@ -127,14 +127,14 @@
 
 ### 4.3 카드·통계·ledger 본문
 
-- `.s-index .row h3`: trend 제목, 한국어 6~14자 명사구. "느린 소프트웨어", "가정용 인터페이스", "수작업 인쇄의 귀환" 톤.
+- `.s-index .row h3`: trend 제목, 한국어 6~14자 명사구. "느린 소프트웨어", "가정용 인터페이스", "수작업 인쇄의 재확산" 톤.
 - `.s-index .row p`: 한 줄, 30~80자. 동사 종결.
-- `.s-data .vbig`: 큰 숫자 한 줄. 단위는 텍스트로 함께 (예: `82%`, `11k`). Pretendard 600 110~240px, tabular-nums.
+- `.s-data .vbig`: 큰 숫자 한 줄. 단위는 텍스트로 함께 (예: `82%`, `1.1만`). Pretendard 600 110~240px, tabular-nums.
 - `.s-data .lab2`: uppercase 라벨. 한 줄, "[지표] · [시점]".
 - `.s-data .desc`: 한~두 줄, 60~120자. 숫자가 의미하는 바.
 - `.s-table .nm`: 트렌드명 한국어 6~12자.
 - `.s-table .desc`: 한 줄, 30~60자. 트렌드 한 마디 정의.
-- `.s-table .mood-tag`: 분위기 한국어 4~8자. "고요 · 환영", "촉각적 · 세심" 톤. 가운뎃점 사용.
+- `.s-table .mood-tag`: 독자 반응 한국어 4~8자. "차분 · 긍정", "정교 · 긍정" 톤. 가운뎃점 사용.
 - `.s-table .delta-tag.up/down/flat`: 전년비 변화. up은 `↑`, down은 `↓`, flat은 `·`. 숫자는 "14점" 또는 "보합".
 
 ### 4.4 chrome / 출처
@@ -154,11 +154,11 @@
 
 - 표지 `.title`: 한국어 4~12자 + `<br/>` 줄바꿈. "인덱스 / 2026" 톤. Pretendard 600 100~200px.
 - 표지 `.subkicker .l`: uppercase, "[조직명] [회보 종류] · 제N호".
-- 표지 `.subkicker .ed`: Pretendard 600 28~50px, 한 줄 호명. "현장 리포트.".
+- 표지 `.subkicker .ed`: Pretendard 600 28~50px, 한 줄 명사구. "디자인 트렌드 조사".
 - 표지 `.vstack` v-row: 세로 회전 메타 한 줄. 발행 시기만 적는다("2026년 봄"). 호수, 버전, 가짜 주소는 넣지 않는다.
 - 표지 `.cfooter` 2 col: 편집(편집자 이름) / 배포(구독자·웹·발송 주기).
 - 마무리 `.ktag`: uppercase, "판권 · [회보명]".
-- 마무리 `.ttl`: Pretendard 600 한 줄 인사. "가을호에서<br/>다시 만남".
+- 마무리 `.ttl`: Pretendard 600 한 줄 인사. "여름호에서<br/>뵙겠습니다". 끝인사는 높임말로 쓴다.
 - 마무리 `.col-footer` 4컬럼: 편집·디자인·구독·다음 호. 각 1.5px 상단선 + ftag uppercase + ftxt 본문.
 - "감사합니다"·"Thank you"·"Q&A" 금지.
 
@@ -181,7 +181,7 @@
 - 주술 구조 정합. 주어와 술어가 의미상으로 맞물리게 쓴다. 한 문장 안에서 주어가 바뀌면 문장을 둘로 나눈다.
   - 무생물 주어가 영어식으로 동사를 직접 받는 구조 ("이 데이터는 ~를 보여준다")는 사람 또는 행위 주어로 다시 쓴다 ("이 데이터를 보면 ~다").
 - 간결한 명사구·동사구 선호. "~의 ~의 ~의" 3단 이상의 소유격 연결 금지. 형용사 4개 이상 누적 금지. 같은 의미를 두 번 쓰는 중복 표현 금지.
-- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
+- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1). 예외는 사람의 말이다. 편지 본문, 직접 인용, 사과, 감사와 끝인사는 말하는 사람의 높임말(`~습니다`)로 쓴다.
 
 #### 4.7.1 반복 결함 차단 규칙
 
@@ -215,7 +215,7 @@
 
 Before (사용자 자연어 브리프)
 
-> "분기별 뉴스레터 오픈율을 한 장에 정리해 줘. 2024 Q2부터 2026 Q1까지 8개 분기, 39%에서 82%로 꾸준히 상승. 한 칸은 10%. 활성 구독자 11k."
+> "분기별 뉴스레터 오픈율을 한 장에 정리해 줘. 2024 Q2부터 2026 Q1까지 8개 분기, 39%에서 82%로 꾸준히 상승. 한 칸은 10%. 유료 구독자 1.1만 명."
 
 After (Data 레이아웃, .s-data)
 
@@ -230,13 +230,13 @@ After (Data 레이아웃, .s-data)
       <div class="col-a">
         <div class="stat">
           <div class="vbig">82%</div>
-          <div class="lab2 caption">오픈율 · 2026 Q1</div>
-          <div class="desc">2024년 2분기 39%의 2.1배임. 장문 챕터를 일요일 오전에 보내기 시작한 뒤 분기마다 6%p 이상 오름.</div>
+          <div class="lab2 caption">오픈율 · 2026년 1분기</div>
+          <div class="desc">2024년 2분기 39%의 2.1배임. 이후 7개 분기 연속으로 전 분기보다 5%p 이상 상승함.</div>
         </div>
         <div class="stat">
-          <div class="vbig v2">11k</div>
-          <div class="lab2 caption">활성 구독자</div>
-          <div class="desc">2024년 2분기 3,200명에서 3.4배로 늚. 광고와 추천 보상 없이 유료 구독만 받음.</div>
+          <div class="vbig v2">1.1만</div>
+          <div class="lab2 caption">유료 구독자(명)</div>
+          <div class="desc">2024년 2분기 3,200명에서 3.4배로 증가함. 광고와 추천 보상 없이 유료 구독만 운영함.</div>
         </div>
       </div>
       <div class="chart">
@@ -265,7 +265,7 @@ After (Data 레이아웃, .s-data)
 - 헤드라인: 결론 한 명제, `~임` 종결, 공통 헤더 블록 맨 위.
 - `.sub`: 명사형 서브타이틀, "[무엇] ([단위], [시점 범위])". 문장 종결 없음.
 - 헤더 블록 높이 162px, 서브타이틀 top 173px(콘텐츠 시작선 48px 위), 콘텐츠 영역 252~799px로 다른 콘텐츠 장과 같다.
-- `.vbig` 숫자 두 개: 핵심 KPI + 활성 구독자. 단위 텍스트 함께(82%, 11k).
+- `.vbig` 숫자 두 개: 핵심 KPI + 유료 구독자. 단위 텍스트 함께(82%, 1.1만).
 - `.lab2` / `.desc`: 라벨과 설명 분리.
 - 차트는 8 column pixel-stack, `.cell.on`이 baseline부터 쌓임. ticks 8개.
 - `.hairlines` 클래스로 상·하 1.5px 라인.
@@ -295,7 +295,7 @@ After (Data 레이아웃, .s-data)
 - 챕터의 nm-tag, ttl, lede
 - 데이터 vbig / lab2 / desc 두 묶음, chart 8 stack의 `.on` 셀 개수, ticks 8 라벨
 - 인용 qkicker, qbody + roman, qattr who-tag + role-meta
-- 트렌드 ledger 8 행의 num/nm/desc/mood-tag/delta-tag
+- 트렌드 ledger 6 행의 num/nm/desc/mood-tag/delta-tag
 - 콜로폰 ktag, ttl, col-footer 4 col(편집/디자인/구독/다음 호)
 
 ### 5.3 추가 가능 (요청 시)
@@ -303,7 +303,7 @@ After (Data 레이아웃, .s-data)
 - 동일 레이아웃 복제(모든 NN/TT 일괄 갱신)
 - §3 trend grid 6 → 8 (3×3 또는 2×4)
 - §5 pixel-stack 8 column → 12 column. `.bars`의 `grid-template-columns: repeat(12, 1fr)`로 변경
-- §7 ledger 8 행 → 10~12 행. flex-grow 자동 분배
+- §7 ledger 6 행 → 8~10 행. flex-grow 자동 분배
 - §8 col-footer 4 → 5 컬럼
 
 ## 6. 새 레이아웃을 디자인할 때
@@ -372,7 +372,7 @@ After (Data 레이아웃, .s-data)
 - PPTX 모드: (1) `.pptx` 파일 또는 Python 스크립트(```python```) + (2) 한 줄 요약 + (3) 파일 경로.
 - 코드 블록 안에 "여기 수정함" 같은 주석 금지.
 - 모호한 요청은 한 번만 짧게 되묻고 두 번째부터 합리적 추정.
-- 답변은 한국어 높임말. 슬라이드 카피도 `~함` / `~임`.
+- 답변은 한국어 높임말. 슬라이드 카피는 `~함` / `~임`, 인용문과 끝인사만 `~습니다`.
 - 답변·카피 모두 §4.7 한국어 표기 원칙 준수.
 - 답변 톤은 간결·단정. 변호조·이모지·과장 금지.
 
@@ -381,7 +381,7 @@ After (Data 레이아웃, .s-data)
 응답 전 다음을 점검.
 
 1. 슬라이드 안에 쪽 번호가 없는가(쪽수는 조작 바에만 보인다).
-2. 모든 헤드라인이 평서문 한 명제이고 종결이 `~함` / `~임`인가.
+2. 모든 헤드라인이 평서문 한 명제이고 종결이 `~함` / `~임`인가(인용문과 끝인사는 `~습니다`).
 3. 본문 한국어에 em dash·en dash가 0개인가.
 4. `font-style: normal`이 임의로 적용된 곳이 0개인가(`<span class="roman">` 안만 normal).
 5. 모든 `font-family` 스택이 Pretendard로 시작하고 시스템 폴백이 있는가.
@@ -416,13 +416,14 @@ PPTX 모드 추가.
 - 디스플레이와 헤딩은 `Pretendard` SemiBold, `<span class="roman">` 부분만 Medium으로 둔다. italic은 쓰지 않는다.
 - 본문 `Pretendard` Regular, 라벨 `Pretendard` Regular. 미설치는 OS 폴백.
 - Latin과 East Asian 둘 다 `Pretendard`. helper나 XML 편집으로 `<a:rFont>` + `<a:ea>` 함께.
+- 크기: 1600px 화면의 1px은 0.6pt다. 헤드라인 29pt, 서브타이틀 14pt, 챕터 제목 54pt, 마무리 제목 76pt, 큰 숫자 81pt와 54pt, 인덱스 항목 제목 19pt, 본문과 라벨 9pt 이상.
 - 본문 좌측 정렬, 행간 1.4~1.5 (`paragraph.line_spacing = 1.5`).
 
 ### 10.3 데코레이션 매핑
 
 - 슬라이드 fill = `RGBColor(0xF0, 0xEB, 0xDE)` (페이퍼).
 - 모눈 그리드: PPTX 부분 재현(§10.6). 슬라이드 마스터 background에 패턴 이미지를 깔거나 작은 라인 도형들을 깐다.
-- `.hairlines` 상·하단 1.5px 가로선: PPTX의 라인 도형 1.5pt c-ink, 좌우 인셋은 `clamp(36~80px)`을 0.5in으로 흉내.
+- `.hairlines` 상·하단 1.5px 가로선: PPTX의 라인 도형 1pt c-ink, 좌우 인셋은 `clamp(36~80px)`을 0.5in으로 흉내.
 - `.pixel-glitch`: 8개 사각형(no border, fill = c-ink, 1.5pt offset에 paper로 마스킹)으로 흉내. 또는 SVG를 PNG로 export해 이미지로 삽입.
 - `.qr-block`: 8×8 작은 사각형(0.06in cell)으로 정직하게 그리거나, 미리 만든 QR 패턴 이미지 삽입.
 - 쪽 번호는 넣지 않는다.
@@ -431,19 +432,19 @@ PPTX 모드 추가.
 
 | HTML 레이아웃 | PPTX 구현 |
 |---|---|
-| 표지 (`.s-cover`) | 좌상 title(Pretendard SemiBold 80~140pt) + subkicker(uppercase 라벨 + Pretendard SemiBold). 우상 픽셀 글리치 도형 컬럼 + QR. 우 vstack 3 v-row(세로 회전 텍스트박스). 좌하 cfooter 2 col |
-| 매니페스토 (`.s-manifesto`) | 중앙 stmt(Pretendard SemiBold 56~120pt) + roman 강조구는 Medium. 1pt 가로선 + attr |
-| 인덱스 (`.s-index`) | 공통 헤더 블록(헤드라인 + 명사형 서브타이틀 + 1.5pt 가로선, 높이 고정). 하단 6 row grid 2×3. 각 row 1px 보더 위(opacity 18%) + num-tag + h3 + p |
+| 표지 (`.s-cover`) | 좌상 title(Pretendard SemiBold 97pt) + subkicker(uppercase 라벨 + Pretendard SemiBold). 우상 픽셀 글리치 도형 컬럼 + QR. 우 vstack 3 v-row(세로 회전 텍스트박스). 좌하 cfooter 2 col |
+| 매니페스토 (`.s-manifesto`) | 중앙 stmt(Pretendard SemiBold 59pt) + roman 강조구는 Medium. 1pt 가로선 + attr |
+| 인덱스 (`.s-index`) | 공통 헤더 블록(헤드라인 + 1pt 가로선, 높이 고정, 서브타이틀은 두지 않는다). 하단 6 row grid 2×3. 각 row 1px 보더 위(opacity 18%) + num-tag + h3 + p |
 | 챕터 (`.s-chapter`) | 좌 nm-tag + ttl(600) + lede. 우 픽셀 글리치 컬럼 |
 | 데이터 (`.s-data`) | 공통 헤더 블록(헤드라인 + 명사형 서브타이틀). 좌 col-a 두 stat. 우 8 column pixel-stack(매 stack은 작은 사각형 stack), `XL_CHART_TYPE.COLUMN_CLUSTERED`로 대체 가능 |
-| 인용 (`.s-quote`) | 좌 qframe(qkicker + qbody SemiBold 50~110pt + qattr 1pt 상단선). 우 픽셀 글리치 |
-| 트렌드 ledger (`.s-table`) | 공통 헤더 블록(헤드라인 + 명사형 서브타이틀). ledger 8 행, headrow uppercase + 5 column. delta-tag ↑↓· 글자 그대로 |
-| 콜로폰 (`.s-colophon`) | 좌 픽셀 글리치 + QR. 우 ktag + ttl(600). 하단 4 col col-footer(상단 1.5pt 라인 각각) |
+| 인용 (`.s-quote`) | 좌 qframe(qkicker + qbody SemiBold 49pt + qattr 1pt 상단선). 우 픽셀 글리치 |
+| 트렌드 ledger (`.s-table`) | 공통 헤더 블록(헤드라인 + 명사형 서브타이틀). ledger 6 행, headrow uppercase + 5 column. delta-tag ↑↓· 글자 그대로 |
+| 콜로폰 (`.s-colophon`) | 좌 픽셀 글리치 + QR. 우 ktag + ttl(600). 하단 4 col col-footer(상단 1pt 라인 각각) |
 
 ### 10.5 콘텐츠 규칙 재적용
 
 - §4의 모든 카피 규칙(블루프린트 라벨 톤, lede, ledger, 페이지 번호)은 PPTX에서도 동일.
-- 페이지 번호 모든 슬라이드 표시.
+- 쪽 번호는 넣지 않는다.
 - "감사합니다"·"Thank you"·"Q&A" 마무리 금지.
 
 ### 10.6 산출물

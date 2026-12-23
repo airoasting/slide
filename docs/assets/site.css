@@ -827,6 +827,10 @@
     border-color: var(--ink);
   }
 
+  .filter-group-use { padding: 0 0 14px; }
+  .card:focus-visible, .featured-item:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+  .chip:focus-visible, .btn:focus-visible, .modal-close:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
   .results-count-wrap {
     max-width: 1480px;
     margin: 32px auto 0;
@@ -982,7 +986,7 @@
     box-shadow: 6px 6px 0 0 var(--ink);
   }
   .featured-item-frame {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     background: var(--paper-dk);
     border-bottom: 2px solid var(--ink);
@@ -1289,7 +1293,7 @@
 
   .card-frame {
     position: relative;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     background: var(--paper-dk);
     overflow: hidden;
     border-radius: 0;

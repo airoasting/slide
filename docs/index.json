@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T13:44:51.508Z",
+  "generated_at": "2026-12-23T14:34:23.604Z",
   "template_count": 50,
   "templates": [
     {
@@ -11,31 +11,26 @@
       ],
       "tagline": "흑색 바탕에 황색 글자를 쓴 고대비 디자인입니다. 재단선과 스펙 머리로 디자인 스튜디오의 제안서 인상을 만듭니다.",
       "mood": [
-        "electric",
-        "bold",
-        "graphic",
-        "design-led",
-        "high-contrast"
+        "강렬한",
+        "그래픽적인",
+        "현대적인"
       ],
       "occasion": [
-        "design studio credentials",
-        "creative agency pitch",
-        "brand renewal proposal",
-        "client proposal",
-        "art-direction review",
-        "fashion / sneaker brand"
+        "스튜디오 소개서",
+        "크리에이티브 제안",
+        "브랜드 쇼케이스",
+        "아트디렉션 리뷰"
       ],
       "tone": [
-        "graphic",
-        "loud",
-        "modern",
-        "intentional"
+        "대담한",
+        "명료한",
+        "현대적인"
       ],
       "formality": "medium",
       "density": "high",
       "scheme": "dark",
-      "best_for": "Anything that should feel electric and design-led: studio credentials, creative agency pitches, brand showcases, art-direction reviews, fashion / sneaker brand work. Also a striking unexpected choice for tech, research, or business decks where the speaker wants the deck to *be* a brand statement.",
-      "avoid_for": "Contexts that should feel quiet or institutional, the black-and-electric-yellow palette is the loudest in the library.",
+      "best_for": "스튜디오 소개서, 크리에이티브 제안, 브랜드 쇼케이스처럼 강한 인상을 남겨야 하는 발표에 적합함.",
+      "avoid_for": "조용하고 격식 있는 기관 보고에는 색 대비가 지나치게 강함.",
       "slide_count": 18
     },
     {
@@ -83,29 +78,26 @@
       ],
       "tagline": "대형 활자에 적색 강조 하나를 더한 디자인입니다. 포스터형 고강도 발표에 적합합니다.",
       "mood": [
-        "bold",
-        "editorial",
-        "loud",
-        "confident"
+        "극적인",
+        "그래픽적인",
+        "선명한"
       ],
       "occasion": [
-        "brand manifesto",
-        "creative-led pitch",
-        "magazine / editorial",
-        "founder vision deck",
-        "art / culture"
+        "브랜드 선언",
+        "창업자 비전 발표",
+        "문화 기획 제안",
+        "크리에이티브 리뷰"
       ],
       "tone": [
-        "dramatic",
-        "graphic",
-        "sharp",
-        "intentional"
+        "단호한",
+        "선명한",
+        "간결한"
       ],
       "formality": "medium",
       "density": "low",
       "scheme": "light",
-      "best_for": "Anything that should land like a magazine cover: brand manifestos, founder vision decks, editorial / cultural pitches, creative reviews. Excellent any time you want a few words to feel like a poster, including unexpected fits like a tech keynote or a finance manifesto that wants to be quotable.",
-      "avoid_for": "Decks that need to communicate dense information per slide, the layout is built around a few large statements, not paragraphs of detail.",
+      "best_for": "한 장에 짧은 문장 하나를 크게 보여주는 브랜드 선언과 비전 발표에 적합함.",
+      "avoid_for": "한 장에 많은 정보를 담는 보고서에는 맞지 않음. 큰 문장 몇 개를 중심으로 설계된 구성임.",
       "slide_count": 10
     },
     {
@@ -154,31 +146,28 @@
       ],
       "tagline": "아이보리 지면에 먹 한 색으로 원장 머리, 근거 띠, 대괄호 각주를 갖춘 리서치 보고서 디자인입니다. 사용자 리서치 종합, 화이트페이퍼, 정책 보고에 적합합니다.",
       "mood": [
-        "restrained",
-        "literary",
-        "archival",
-        "ledger"
+        "절제된",
+        "중립적인",
+        "담백한"
       ],
       "occasion": [
-        "user research synthesis",
-        "white paper",
-        "longform report",
-        "academic deck",
-        "policy brief",
-        "advisory deliverable",
-        "bilingual EN/CN deck"
+        "사용자 조사 보고",
+        "백서",
+        "리서치 보고서",
+        "학술 발표",
+        "정책 보고",
+        "자문 보고서"
       ],
       "tone": [
-        "literary",
-        "considered",
-        "neutral",
-        "honest"
+        "차분한",
+        "중립적인",
+        "솔직한"
       ],
       "formality": "high",
       "density": "high",
       "scheme": "light",
-      "best_for": "Anything that should feel like a hand-typeset ledger: user research synthesis, white papers, longform reports, academic and policy briefs, advisory deliverables, bilingual EN/CN reports. Equally good for tech, design, or brand decks that want their words to be the only thing on the page.",
-      "avoid_for": "Decks that need visual personality or color-led storytelling, the all-ink palette is intentionally austere.",
+      "best_for": "사용자 리서치 종합, 화이트페이퍼, 장문 보고서, 학술·정책 브리프, 자문 보고서처럼 글과 숫자 중심의 문서에 적합함.",
+      "avoid_for": "사진이나 색으로 분위기를 전달하는 발표에는 맞지 않음. 색은 먹 한 가지만 사용함.",
       "slide_count": 18
     },
     {
@@ -189,30 +178,27 @@
       ],
       "tagline": "따뜻한 본 페이퍼와 먹색 단계, 장 다이얼과 각주 꼬리말로 차분하면서도 근거가 촘촘한 경영 보고 디자인입니다.",
       "mood": [
-        "quiet",
-        "considered",
-        "elegant",
-        "warm-minimal"
+        "차분한",
+        "고전적인",
+        "절제된"
       ],
       "occasion": [
-        "investment thesis",
-        "white paper",
-        "advisory deliverable",
-        "research report",
-        "book / longform pitch",
-        "gallery / cultural"
+        "투자 논거 보고",
+        "백서",
+        "자문 보고서",
+        "리서치 보고서",
+        "전시 기획서"
       ],
       "tone": [
-        "classical",
-        "literary",
-        "restrained",
-        "confident-quiet"
+        "차분한",
+        "절제된",
+        "신뢰감 있는"
       ],
       "formality": "high",
       "density": "high",
       "scheme": "light",
-      "best_for": "Anything that should feel quiet, considered, and grown-up: investment theses, white papers, advisory work, longform research, gallery / cultural decks. Also a strong choice for editorial features, founder reflections, or any deck where restraint is the message, including across tech and finance.",
-      "avoid_for": "Decks that need visual heat, multiple accents, or a sense of urgency, the warm-neutral palette is intentionally low-energy.",
+      "best_for": "투자 논거, 백서, 자문 보고서처럼 차분하게 읽히는 문서형 발표에 적합함.",
+      "avoid_for": "강한 색이나 긴박한 분위기가 필요한 발표에는 맞지 않음.",
       "slide_count": 18
     },
     {
@@ -223,30 +209,26 @@
       ],
       "tagline": "크림 바탕에 청색, 주황, 적색을 배치한 디자인입니다. 캠페인, 커뮤니티 발표에 적합합니다.",
       "mood": [
-        "activist",
-        "loud",
-        "graphic",
-        "honest"
+        "강렬한",
+        "직설적인",
+        "표현적인"
       ],
       "occasion": [
-        "cultural commentary",
-        "manifesto",
-        "community / civic deck",
-        "design talk",
-        "campaign pitch",
-        "founder vision"
+        "캠페인 제안",
+        "공공·커뮤니티 발표",
+        "디자인 강연",
+        "미션 선언"
       ],
       "tone": [
-        "punchy",
-        "direct",
-        "expressive",
-        "warm-bold"
+        "직설적인",
+        "힘 있는",
+        "표현적인"
       ],
       "formality": "medium-low",
       "density": "medium-high",
       "scheme": "light",
-      "best_for": "Anything that should feel honest, loud, and graphic: cultural commentary, manifestos, civic and community decks, design talks, campaign pitches. Excellent for founder-vision moments, mission statements, or any deck, including across industries, that wants protest-poster energy instead of corporate polish.",
-      "avoid_for": "Contexts where institutional restraint is the actual goal, the saturated political-poster palette commits hard to expressive energy.",
+      "best_for": "캠페인 제안, 공공 메시지, 미션 선언처럼 주장을 크게 전달하는 발표에 적합함.",
+      "avoid_for": "절제와 격식이 우선인 기관 보고에는 색과 글자의 표현이 강함.",
       "slide_count": 10
     },
     {
@@ -294,29 +276,26 @@
       ],
       "tagline": "파스텔 색면에 굵은 흑색 윤곽선을 둘러 산뜻하고 대담한 인상을 주는 디자인입니다.",
       "mood": [
-        "bold",
-        "playful",
-        "graphic",
-        "fresh"
+        "경쾌한",
+        "그래픽적인",
+        "현대적인"
       ],
       "occasion": [
-        "creative agency pitch",
-        "indie SaaS launch",
-        "designer portfolio",
-        "brand redesign",
-        "modern startup deck"
+        "SaaS 출시 발표",
+        "에이전시 소개서",
+        "크리에이티브 리뷰",
+        "브랜드 개편안"
       ],
       "tone": [
-        "confident",
-        "graphic",
-        "pop",
-        "design-led"
+        "자신감 있는",
+        "명료한",
+        "경쾌한"
       ],
       "formality": "medium-low",
       "density": "high",
       "scheme": "light",
-      "best_for": "Anything that should feel pop-graphic and design-led: indie SaaS launches, agency credentials, creative reviews, brand redesigns. Also a strong unexpected pick for tech, finance, or research when the speaker wants to land as confident and contemporary rather than buttoned-up.",
-      "avoid_for": "Contexts that require quiet institutional restraint or traditional weight (regulated disclosures, formal legal briefs).",
+      "best_for": "제품 출시, 에이전시 소개, 브랜드 개편안처럼 디자인 감각을 보여야 하는 발표에 적합함.",
+      "avoid_for": "규제 공시나 법률 문서처럼 전통적인 격식이 필요한 자료에는 맞지 않음.",
       "slide_count": 10
     },
     {
@@ -327,28 +306,26 @@
       ],
       "tagline": "크림 바탕에 녹색, 분홍, 주황, 황색을 고루 배치한 밝고 경쾌한 디자인입니다.",
       "mood": [
-        "creative",
-        "confident",
-        "playful",
-        "design-led"
+        "다채로운",
+        "그래픽적인",
+        "현대적인"
       ],
       "occasion": [
-        "creative agency pitch",
-        "design studio deck",
-        "ad shop credentials",
-        "brand creative review",
-        "concept presentation"
+        "크리에이티브 제안",
+        "디자인 스튜디오 소개서",
+        "광고 대행사 제안",
+        "브랜드 리뷰"
       ],
       "tone": [
-        "graphic",
-        "expressive",
-        "modern"
+        "표현적인",
+        "현대적인",
+        "자신감 있는"
       ],
       "formality": "medium",
       "density": "medium-high",
       "scheme": "light",
-      "best_for": "Anything that should feel design-led and confident: creative agency pitches, design studio decks, ad shop credentials, brand creative reviews, art-direction reviews. Also a great unexpected pick for a tech talk, research findings, or finance review when the speaker wants to lead with taste rather than convention.",
-      "avoid_for": "Contexts that demand institutional restraint and a quiet authority, the saturated multi-accent palette will read as expressive, not formal.",
+      "best_for": "크리에이티브 제안, 스튜디오 소개, 브랜드 리뷰처럼 표현력을 보여야 하는 발표에 적합함.",
+      "avoid_for": "격식과 절제가 필요한 기관 보고에는 여러 강조색이 지나치게 표현적임.",
       "slide_count": 8
     },
     {
@@ -442,23 +419,21 @@
       ],
       "tagline": "어두운 바탕에 오렌지 강조색 하나로 매거진 표지 같은 인상을 주는 덱입니다.",
       "mood": [
-        "editorial",
-        "dramatic",
-        "loud",
-        "magazine"
+        "짙은",
+        "잡지풍의",
+        "선명한"
       ],
       "occasion": [
-        "brand manifesto",
-        "founder vision deck",
-        "magazine / cultural pitch",
-        "design talk",
-        "campaign launch"
+        "연간 리뷰",
+        "브랜드 선언",
+        "창업자 비전 발표",
+        "문화 기획 제안",
+        "캠페인 발표"
       ],
       "tone": [
-        "graphic",
-        "punchy",
-        "literary",
-        "considered"
+        "차분한",
+        "선명한",
+        "신중한"
       ],
       "formality": "medium-high",
       "density": "medium",
@@ -512,32 +487,26 @@
       ],
       "tagline": "짙은 숲 녹색과 크림색 장을 번갈아 쓰고 빨강 하나로 결론을 짚는 디자인입니다. 나이테 진행 표시와 빨간 줄기 괘선이 장의 흐름을 이끌어 브랜드 전환, 자문 보고에 적합합니다.",
       "mood": [
-        "organic",
-        "considered",
-        "warm",
-        "literary",
-        "natural"
+        "자연스러운",
+        "차분한",
+        "성숙한"
       ],
       "occasion": [
-        "sustainability brand",
-        "wellness brand",
-        "outdoor / nature product",
-        "winery or restaurant",
-        "literary or arts deck",
-        "advisory deliverable",
-        "bilingual EN/CN deck"
+        "지속가능성 보고",
+        "웰니스 브랜드 제안",
+        "아웃도어 브랜드 전략",
+        "자문 보고서"
       ],
       "tone": [
-        "classical",
-        "warm",
-        "considered",
-        "patient"
+        "차분한",
+        "따뜻한",
+        "근거 중심의"
       ],
       "formality": "medium-high",
       "density": "medium",
       "scheme": "mixed",
-      "best_for": "Anything that should feel organic, considered, and grown-up: sustainability and wellness brands, outdoor / nature products, wineries and restaurants, literary or arts decks, advisory deliverables, bilingual EN/CN reports. Also a calm, distinctive choice for tech, research, or business decks that want patience over urgency.",
-      "avoid_for": "Decks that need neon energy or rapid-fire pop; the forest-green canvas, cream pages and single red accent commit to a patient, evidence-led voice.",
+      "best_for": "지속가능성, 웰니스, 아웃도어 브랜드의 전략 제안과 근거를 차례로 설명하는 자문 보고서에 적합함.",
+      "avoid_for": "네온 색이나 빠른 전개가 필요한 발표에는 맞지 않음.",
       "slide_count": 17
     },
     {
@@ -548,33 +517,26 @@
       ],
       "tagline": "모눈종이 바탕에 짙은 청색 서체를 쓴 디자인입니다. 리서치, 디자인 리포트에 적합합니다.",
       "mood": [
-        "editorial",
-        "design-research",
-        "studious",
-        "modernist",
-        "tech-print",
-        "monochrome"
+        "정돈된",
+        "간결한",
+        "인쇄물 같은"
       ],
       "occasion": [
-        "design trend or research report",
-        "studio annual or seasonal bulletin",
-        "creative agency capabilities deck",
-        "art or architecture publication",
-        "academic / curatorial publication",
-        "newsletter or zine pitch"
+        "디자인 리서치 보고서",
+        "트렌드 보고서",
+        "스튜디오 연간 보고",
+        "건축·예술 발표"
       ],
       "tone": [
-        "considered",
-        "literary",
-        "studious",
-        "quietly-modern",
-        "editorial"
+        "신중한",
+        "정돈된",
+        "담백한"
       ],
       "formality": "high",
       "density": "medium",
       "scheme": "light",
-      "best_for": "Anything that should feel like a quietly serious design / research bulletin, art publication, or curated trend report. Strong for studio annuals, agency capabilities decks, design-research publications, architecture / art / academic decks, and any deck wanting one strict accent colour and a printed-ledger calmness rather than corporate polish.",
-      "avoid_for": "Decks that need warmth, multi-colour energy, or a casual / playful voice, the strict cobalt + cream + grid palette is intentionally austere.",
+      "best_for": "디자인 리서치, 트렌드 보고서, 스튜디오 연간 보고처럼 한 가지 강조색으로 정돈한 간행물형 발표에 적합함.",
+      "avoid_for": "따뜻한 색감이나 가벼운 분위기가 필요한 발표에는 맞지 않음.",
       "slide_count": 8
     },
     {
@@ -587,7 +549,7 @@
         "중장기 전략",
         "의안"
       ],
-      "tagline": "상아색 지면에 먹색 세리프 결론을 배치하고, 주홍 인장으로 의결 요청을 표시하는 이사회 문서입니다.",
+      "tagline": "상아색 지면에 먹색 고딕 결론 문장을 배치하고, 주홍 인장으로 의결 요청을 표시하는 이사회 문서입니다.",
       "mood": [
         "격식 있는",
         "절제된",
@@ -845,31 +807,26 @@
       ],
       "tagline": "남색 바탕에 금색 이중 괘선, 문서 머리, 각주 꼬리말을 갖춘 격식형 보고서 디자인입니다. 이사회, 투자심의, 정책 보고에 적합합니다.",
       "mood": [
-        "institutional",
-        "trustworthy",
-        "considered",
-        "weighty"
+        "묵직한",
+        "격식 있는",
+        "신뢰감 있는"
       ],
       "occasion": [
-        "investor deck",
-        "consulting deliverable",
-        "board presentation",
-        "legal / policy brief",
-        "academic deck",
-        "advisory pitch",
-        "bilingual EN/CN deck"
+        "투자자 발표",
+        "이사회 보고",
+        "컨설팅 보고서",
+        "법률·정책 보고"
       ],
       "tone": [
-        "sober",
-        "polished",
-        "established",
-        "literary"
+        "격식 있는",
+        "신중한",
+        "권위 있는"
       ],
       "formality": "high",
       "density": "high",
       "scheme": "mixed",
-      "best_for": "Anything that should feel weighty, considered, and credibly institutional: investor decks, board presentations, consulting deliverables, legal / policy briefs, advisory pitches. Also a strong choice for tech, research, or brand work that wants to read as quietly authoritative rather than loud.",
-      "avoid_for": "Contexts that should feel hot, fast, or intentionally playful, the navy + gold restraint commits to a sober voice.",
+      "best_for": "투자자 발표, 이사회 보고, 컨설팅 보고서처럼 신뢰와 격식이 필요한 자리에 적합함.",
+      "avoid_for": "가볍고 빠른 분위기의 발표에는 남색과 금색 배색이 무거움.",
       "slide_count": 20
     },
     {
@@ -880,32 +837,26 @@
       ],
       "tagline": "짙은 남색 바탕에 따뜻한 황색 글씨를 쓴 디자인입니다. 논문, 리서치 보고서에 적합합니다.",
       "mood": [
-        "scholarly",
-        "literary",
-        "considered",
-        "quiet",
-        "intellectual"
+        "학술적인",
+        "차분한",
+        "지적인"
       ],
       "occasion": [
-        "research findings",
-        "white paper or longform report",
-        "academic or university deck",
-        "advisory deliverable",
-        "literary or editorial pitch",
-        "founder reflection / vision deck",
-        "bilingual EN/CN deck"
+        "리서치 결과 보고",
+        "백서",
+        "학술 발표",
+        "자문 보고서"
       ],
       "tone": [
-        "literary",
-        "considered",
-        "patient",
-        "intelligent"
+        "신중한",
+        "차분한",
+        "지적인"
       ],
       "formality": "high",
       "density": "medium",
       "scheme": "dark",
-      "best_for": "Anything that should feel scholarly, literary, and quietly intelligent: research synthesis, white papers, academic and policy briefs, advisory deliverables, longform editorial pieces, founder reflections. Equally strong for any deck, including tech, business, or creator work, that wants a calm, considered atmosphere instead of energetic visuals.",
-      "avoid_for": "Contexts that need visual heat or pop. The single navy canvas with warm-yellow type and footnoted figures is intentionally low-tempo and document-like.",
+      "best_for": "리서치 종합, 백서, 학술·정책 보고처럼 각주와 도판으로 근거를 제시하는 문서형 발표에 적합함.",
+      "avoid_for": "시각적 자극이 필요한 발표에는 맞지 않음. 남색 단일 바탕의 문서형 구성임.",
       "slide_count": 17
     },
     {
@@ -916,30 +867,26 @@
       ],
       "tagline": "어두운 우주 배경에 네온 픽셀 아트를 쓴 디자인입니다. 게임형 발표에 적합합니다.",
       "mood": [
-        "retro-tech",
-        "playful",
-        "cyberpunk",
-        "energetic"
+        "미래적인",
+        "네온",
+        "게임풍의"
       ],
       "occasion": [
-        "gaming pitch",
-        "hackathon demo",
-        "web3 / crypto deck",
-        "indie product launch",
-        "developer tools",
-        "synthwave brand"
+        "게임 발표",
+        "개발자 도구 소개",
+        "해커톤 시연",
+        "기술 강연"
       ],
       "tone": [
-        "geeky",
-        "neon",
-        "rebellious",
-        "sci-fi"
+        "개성 있는",
+        "기술적인",
+        "역동적인"
       ],
       "formality": "low",
       "density": "medium",
       "scheme": "dark",
-      "best_for": "Anything that should feel like a CRT screen at 2am: cyberpunk, gaming, web3, indie dev tools, hackathon demos. Just as good for a tech talk that wants to lean into nostalgic-digital craft, a synthwave brand deck, or a creative review that wants to feel like a console.",
-      "avoid_for": "Contexts where the dark neon palette would actively work against the message, quiet institutional finance disclosures, healthcare patient-facing materials, traditional luxury.",
+      "best_for": "게임, 개발자 도구, 해커톤 시연처럼 디지털 화면의 분위기를 살리는 발표에 적합함.",
+      "avoid_for": "금융 공시, 환자 대상 의료 자료, 전통 고급 브랜드 자료에는 맞지 않음.",
       "slide_count": 10
     },
     {
@@ -950,30 +897,26 @@
       ],
       "tagline": "흰 지면에 형광 황색 강조 하나를 더한 강렬하고 현대적인 디자인입니다.",
       "mood": [
-        "confident",
-        "punchy",
-        "editorial",
-        "modern"
+        "대담한",
+        "간결한",
+        "그래픽적인"
       ],
       "occasion": [
-        "product launch",
-        "design review",
-        "founder pitch",
-        "brand deck",
-        "consulting findings",
-        "conference talk"
+        "디자인 제안",
+        "브랜드 발표",
+        "창업자 강연",
+        "콘퍼런스 기조연설"
       ],
       "tone": [
-        "bold",
-        "minimal",
-        "design-led",
-        "graphic"
+        "자신감 있는",
+        "간결한",
+        "선명한"
       ],
       "formality": "medium",
       "density": "high",
       "scheme": "light",
-      "best_for": "Anything that should feel confident and editorial-graphic: design-led pitches, brand work, founder talks, conference keynotes. Excellent for stat-heavy slides, comparisons, and process flows. Just as strong for tech, research, or finance when the speaker wants to read as design-led rather than corporate.",
-      "avoid_for": "Contexts that need to feel quiet, traditional, or warm, the neon-yellow accent and uppercase display commit to a confident editorial voice.",
+      "best_for": "콘퍼런스 기조연설, 브랜드 발표처럼 큰 숫자와 비교를 선명하게 보여주는 자리에 적합함.",
+      "avoid_for": "조용하고 전통적인 분위기가 필요한 자료에는 형광 노랑의 인상이 강함.",
       "slide_count": 12
     },
     {
@@ -986,7 +929,7 @@
         "사내 브리핑",
         "뉴스레터"
       ],
-      "tagline": "신문 용지에 제호와 단 괘선, 세리프 헤드라인으로 월간 소식을 1면처럼 편집한 사내 브리핑입니다.",
+      "tagline": "신문 용지에 제호와 단 괘선, 굵은 고딕 헤드라인으로 월간 소식을 1면처럼 편집한 사내 브리핑입니다.",
       "mood": [
         "신문 지면",
         "단정한",
@@ -1022,30 +965,26 @@
       ],
       "tagline": "올리브 녹색 바탕에 크림 밝은 장과 주황 강조를 쓴 제품 리뷰 디자인입니다. 재단 매트 격자와 자 눈금 머리가 특징이며, 제품 출시 점검, 공방과 디자인 브랜드 보고에 적합합니다.",
       "mood": [
-        "warm-modern",
-        "considered",
-        "tactile",
-        "mid-century"
+        "따뜻한",
+        "정돈된",
+        "공예적인"
       ],
       "occasion": [
-        "design studio credentials",
-        "architecture / interior brand",
-        "ceramics or craft brand",
-        "furniture pitch",
-        "advisory deliverable",
-        "bilingual EN/CN deck"
+        "디자인 스튜디오 소개서",
+        "건축·인테리어 브랜드 제안",
+        "공예·가구 브랜드 보고",
+        "자문 보고서"
       ],
       "tone": [
-        "warm",
-        "design-led",
-        "intentional",
-        "considered"
+        "따뜻한",
+        "신중한",
+        "디자인 중심의"
       ],
       "formality": "medium",
       "density": "high",
       "scheme": "mixed",
-      "best_for": "Anything that should feel mid-century, tactile, and intentional: design studio credentials, architecture / interior brands, ceramics / craft / furniture, advisory decks. Also a warm, distinctive choice for tech, research, or business decks that want a considered analog feel instead of digital-cool.",
-      "avoid_for": "Contexts that need fast tech energy or institutional restraint, the muted sage and burnt-orange palette is intentionally warm and slow.",
+      "best_for": "디자인 스튜디오, 건축·인테리어, 공예·가구 브랜드의 제안과 성과 보고에 적합함.",
+      "avoid_for": "빠른 기술 이미지나 엄격한 기관 격식이 필요한 자료에는 맞지 않음.",
       "slide_count": 17
     },
     {
@@ -1091,32 +1030,28 @@
       "aliases": [
         "Pin & Paper"
       ],
-      "tagline": "황색 메모지에 핀 도안과 손글씨를 더한 수공예풍 디자인입니다.",
+      "tagline": "황색 메모지에 안전핀 도안과 굵은 고딕 글자를 더한 수공예풍 디자인입니다.",
       "mood": [
-        "crafted",
-        "handmade",
-        "warm",
-        "thoughtful",
-        "literary"
+        "손으로 만든 듯한",
+        "따뜻한",
+        "차분한"
       ],
       "occasion": [
-        "research findings with personality",
-        "qualitative report",
-        "founder reflection",
-        "creator essay deck",
-        "workshop debrief"
+        "정성 조사 결과",
+        "브랜드 이야기",
+        "워크숍 결과 정리",
+        "창업자 회고"
       ],
       "tone": [
-        "literary",
-        "intimate",
-        "warm",
-        "grounded"
+        "따뜻한",
+        "간결한",
+        "명료한"
       ],
       "formality": "medium",
       "density": "medium",
       "scheme": "light",
-      "best_for": "Anything that should feel hand-crafted, warm, and literary: qualitative research findings, founder reflections, longform brand stories, workshop debriefs. The signature safety-pin illustrations and paper-grain texture make it especially good for any deck, including tech or business, that wants personality and warmth over polish.",
-      "avoid_for": "Decks that need to feel digital-native polished or rigorously data-driven, handwritten Caveat is intentionally informal.",
+      "best_for": "정성 조사 결과, 브랜드 이야기, 워크숍 결과처럼 사람의 목소리를 담는 발표에 적합함.",
+      "avoid_for": "엄밀한 데이터 보고나 매끈한 디지털 이미지가 필요한 자료에는 맞지 않음.",
       "slide_count": 11
     },
     {
@@ -1163,32 +1098,28 @@
       "aliases": [
         "Scatterbrain"
       ],
-      "tagline": "파스텔 포스트잇과 손글씨가 특징인 디자인입니다. 브레인스토밍, 워크숍에 적합합니다.",
+      "tagline": "파스텔 포스트잇과 압정, 굵은 고딕 글자가 특징인 디자인입니다. 브레인스토밍, 워크숍에 적합합니다.",
       "mood": [
-        "playful",
-        "creative",
-        "warm",
-        "messy-on-purpose",
-        "workshop"
+        "친근한",
+        "손으로 쓴 듯한",
+        "활기찬"
       ],
       "occasion": [
-        "brainstorm / workshop",
-        "creative agency credentials",
-        "design-thinking session",
-        "ideation pitch",
-        "art-direction review"
+        "브레인스토밍",
+        "워크숍",
+        "디자인 씽킹 세션",
+        "아이디어 제안"
       ],
       "tone": [
-        "informal",
-        "warm",
-        "expressive",
-        "human"
+        "친근한",
+        "간결한",
+        "명료한"
       ],
       "formality": "low",
       "density": "high",
       "scheme": "light",
-      "best_for": "Anything that should feel like a designer's whiteboard: brainstorms, workshops, creative-agency credentials, design-thinking sessions, ideation pitches, art-direction reviews. Equally fun for any deck, including tech, research, or business, that wants to read as in-progress thinking rather than polished conclusions.",
-      "avoid_for": "Contexts that demand precision and institutional weight, the post-it sticky-note aesthetic intentionally reads as warm and unfinished.",
+      "best_for": "워크숍, 브레인스토밍, 아이디어 제안처럼 논의 과정을 함께 보여주는 자리에 적합함.",
+      "avoid_for": "정밀함과 격식이 필요한 보고에는 메모지 형식이 가볍게 읽힘.",
       "slide_count": 10
     },
     {
@@ -1237,33 +1168,26 @@
       ],
       "tagline": "크림 지면에 무지개 리본을 두른 복고풍 카세트 포장 디자인입니다.",
       "mood": [
-        "retro",
-        "playful",
-        "kawaii-tech",
-        "warm",
-        "tactile",
-        "product-catalogue"
+        "복고풍의",
+        "다채로운",
+        "경쾌한"
       ],
       "occasion": [
-        "product launch or catalogue",
-        "indie hardware or analog studio brand",
-        "music label or release schedule",
-        "creative studio annual report",
-        "magazine or zine pitch",
-        "vintage-flavored brand campaign"
+        "하드웨어 브랜드 발표",
+        "음반 발매 계획",
+        "제품 출시",
+        "스튜디오 연간 보고"
       ],
       "tone": [
-        "playful",
-        "confident",
-        "warm",
-        "tactile",
-        "80s-Japanese-tech"
+        "경쾌한",
+        "자신감 있는",
+        "따뜻한"
       ],
       "formality": "low",
       "density": "medium",
       "scheme": "light",
-      "best_for": "Anything that should feel like a vintage Japanese cassette package or a TDK / Sony / Sakura Color product catalogue: indie hardware brand decks, music-label release schedules, analog studio retrospectives, zine and magazine pitches, kawaii-tech product launches, creative-studio annual reports. Equally good for any deck wanting bold colour, condensed display type, and a tactile printed-product personality.",
-      "avoid_for": "Decks that need restrained, corporate, or quiet typography, the bold condensed lockups, ribbon stripes, and primary-colour palette are intentionally loud and product-page-y.",
+      "best_for": "하드웨어, 음악, 소비재 브랜드의 제품 출시와 카탈로그형 발표에 적합함.",
+      "avoid_for": "절제된 기업 보고에는 굵은 글자와 원색 띠의 표현이 강함.",
       "slide_count": 8
     },
     {
@@ -1348,30 +1272,26 @@
       ],
       "tagline": "두꺼운 윤곽선과 그림자에 분홍, 녹색, 잉크색을 써서 역동적인 인상을 주는 디자인입니다.",
       "mood": [
-        "raw",
-        "punchy",
-        "energetic",
-        "confident"
+        "직설적인",
+        "그래픽적인",
+        "활기찬"
       ],
       "occasion": [
-        "startup pitch",
-        "accelerator demo day",
-        "founder pitch",
-        "indie product launch",
-        "brand deck",
-        "creator portfolio"
+        "스타트업 피치",
+        "액셀러레이터 데모데이",
+        "제품 출시",
+        "브랜드 소개서"
       ],
       "tone": [
-        "direct",
-        "modern",
-        "no-nonsense",
-        "graphic"
+        "직설적인",
+        "현대적인",
+        "간결한"
       ],
       "formality": "medium-low",
       "density": "high",
       "scheme": "light",
-      "best_for": "Anything that should feel direct and graphic-confident: founder pitches, accelerator demos, brand decks, indie launches, creator portfolios. Strong for stat slides, comparison tables, and process flows. Equally good for tech, research, or finance when the speaker wants the deck to feel scrappy-confident rather than buttoned-up.",
-      "avoid_for": "Contexts that need to feel soft, warm, or intentionally quiet, the brutalist borders and offset shadows commit to a graphic voice.",
+      "best_for": "스타트업 피치와 데모데이처럼 숫자, 비교표, 절차를 직설적으로 보여주는 발표에 적합함.",
+      "avoid_for": "부드럽고 조용한 분위기가 필요한 자료에는 굵은 테두리와 그림자의 인상이 강함.",
       "slide_count": 10
     },
     {
@@ -1458,30 +1378,26 @@
       ],
       "tagline": "따뜻한 지면에 파스텔 강조색을 더한 디자인입니다. 우아하고 정적인 인상입니다.",
       "mood": [
-        "literary",
-        "elegant",
-        "quiet",
-        "warm-classical"
+        "우아한",
+        "차분한",
+        "따뜻한"
       ],
       "occasion": [
-        "editorial feature",
-        "longform brand story",
-        "gallery or museum",
-        "literary pitch",
-        "advisory deliverable",
-        "wedding / lifestyle media"
+        "브랜드 이야기",
+        "전시·미술관 발표",
+        "자문 보고서",
+        "편집 기획안"
       ],
       "tone": [
-        "literary",
-        "considered",
-        "warm",
-        "magazine"
+        "차분한",
+        "신중한",
+        "따뜻한"
       ],
       "formality": "high",
       "density": "low",
       "scheme": "light",
-      "best_for": "Anything that should feel literary, elegant, and unhurried: editorial features, longform brand stories, gallery / museum decks, advisory deliverables, wedding / lifestyle media, founder essays. Equally good for tech, research, or business decks that want a Sunday-supplement warmth instead of corporate polish.",
-      "avoid_for": "Decks that need visual heat or punch, the warm-paper palette and Cormorant serif are intentionally quiet.",
+      "best_for": "브랜드 이야기, 전시 기획, 자문 보고서처럼 여유 있게 읽히는 발표에 적합함.",
+      "avoid_for": "강한 시각적 인상이 필요한 발표에는 맞지 않음. 따뜻한 종이색과 가는 글자를 사용한 조용한 구성임.",
       "slide_count": 12,
       "shots": [
         4,
@@ -1644,7 +1560,7 @@
         "오프사이트",
         "퍼실리테이션"
       ],
-      "tagline": "과제 하나를 구멍 뚫린 번호표 한 장으로 걸어, 워크숍에서 남긴 것과 멈춘 것을 개수로 보여 주는 결과 보고서입니다.",
+      "tagline": "과제 하나를 번호표 한 장으로 표시해, 워크숍에서 확정한 과제와 중단한 과제를 개수로 보여 주는 결과 보고서입니다.",
       "mood": [
         "정돈된",
         "차분한",
@@ -1706,8 +1622,8 @@
       "formality": "medium",
       "density": "low",
       "scheme": "light",
-      "best_for": "대표나 본부장이 전 직원 앞에서 반기 결산, 조직 변화, 성과급처럼 사람에게 닿는 소식을 숫자와 함께 솔직하게 전하는 자리에 적합함.",
-      "avoid_for": "이사회 결정 요청, 투자 유치 피치, 숫자가 촘촘한 재무 보고, 외부 고객 대상 제품 발표에는 말랑하고 밀도가 낮음.",
+      "best_for": "대표나 본부장이 전 직원에게 반기 결산, 조직 변화, 성과급처럼 직원에게 영향이 큰 소식을 숫자와 함께 솔직하게 전하는 자리에 적합함.",
+      "avoid_for": "이사회 결정 요청, 투자 유치 피치, 숫자가 촘촘한 재무 보고, 외부 고객 대상 제품 발표에는 격식과 정보 밀도가 낮아 맞지 않음.",
       "slide_count": 10
     },
     {
@@ -1718,29 +1634,26 @@
       ],
       "tagline": "분홍, 크림, 와인색 3색 배합의 패션 매거진형 디자인입니다.",
       "mood": [
-        "editorial",
-        "warm",
-        "intentional",
-        "moody"
+        "세련된",
+        "잡지풍의",
+        "따뜻한"
       ],
       "occasion": [
-        "editorial / magazine pitch",
-        "fashion brand deck",
-        "lifestyle media",
-        "literary / cultural",
-        "art direction review"
+        "패션 브랜드 발표",
+        "라이프스타일 미디어 제안",
+        "아트디렉션 리뷰",
+        "편집 기획안"
       ],
       "tone": [
-        "literary",
-        "warm",
-        "considered",
-        "stylish"
+        "세련된",
+        "따뜻한",
+        "신중한"
       ],
       "formality": "medium-high",
       "density": "medium",
       "scheme": "mixed",
-      "best_for": "Anything that should feel like a fashion-magazine spread: editorial pitches, fashion brand decks, lifestyle media, art direction reviews. Equally good for any deck, including tech, research, or business, that wants tri-tone discipline and serif/sans contrast instead of the usual neutrals.",
-      "avoid_for": "Decks that need to read as soft or comforting, the burgundy/pink/cream tri-tone is intentionally high-contrast and styled.",
+      "best_for": "패션, 라이프스타일 브랜드와 편집 기획안처럼 세 가지 색으로 통일감을 주는 발표에 적합함.",
+      "avoid_for": "부드럽고 편안한 인상이 필요한 자료에는 색 대비가 강함.",
       "slide_count": 8
     },
     {
@@ -1752,7 +1665,7 @@
         "창업자 키노트",
         "장기 비전"
       ],
-      "tagline": "흑색 레터박스 무대에 차가운 청백색 하나로 10년 비전을 장면 단위로 상영하는 키노트입니다.",
+      "tagline": "흑색 레터박스 무대에 차가운 청백색 하나로 10년 비전을 장면 단위로 구성한 키노트입니다.",
       "mood": [
         "시네마틱",
         "장엄한",
@@ -1776,7 +1689,7 @@
       "formality": "high",
       "density": "medium",
       "scheme": "dark",
-      "best_for": "창업자나 CEO가 경영진과 파트너 앞에서 지나온 길, 다가올 변화, 큰 베팅, 마일스톤, 요청을 한 편의 이야기로 발표하는 10년 비전 키노트에 적합함.",
+      "best_for": "창업자나 CEO가 경영진과 파트너 앞에서 지난 10년 실적, 시장 전망, 대규모 투자 계획, 로드맵, 요청 사항을 차례로 발표하는 10년 비전 키노트에 적합함.",
       "avoid_for": "표와 숫자가 빽빽한 월간 실적 보고나 밝은 회의실에서 인쇄물로 돌려 읽는 검토 자료에는 무대 연출이 과함.",
       "slide_count": 10
     },
@@ -1788,29 +1701,26 @@
       ],
       "tagline": "회색 창과 픽셀 서체까지 1990년대 윈도우 화면을 재현한 복고풍 디자인입니다.",
       "mood": [
-        "nostalgic",
-        "retro",
-        "geeky",
-        "playful"
+        "복고풍의",
+        "재치 있는",
+        "친근한"
       ],
       "occasion": [
-        "retro gaming pitch",
-        "Y2K brand",
-        "creator portfolio (90s aesthetic)",
-        "tech-history talk",
-        "shitpost-but-make-it-fancy deck"
+        "복고 게임 발표",
+        "기술 역사 강연",
+        "창작자 포트폴리오",
+        "사내 행사"
       ],
       "tone": [
-        "winking",
-        "nostalgic",
-        "geeky",
-        "fun"
+        "재치 있는",
+        "친근한",
+        "복고풍의"
       ],
       "formality": "low",
       "density": "medium",
       "scheme": "light",
-      "best_for": "Anything that should feel knowingly nostalgic: retro gaming, Y2K-aesthetic brands, creator portfolios with a 90s vibe, tech-history talks, deliberately tongue-in-cheek decks. A great choice anywhere a playful retro reference is the entire point.",
-      "avoid_for": "Decks that need to read as modern, elegant, or institutionally credible, the Win95 chrome will always read as a costume.",
+      "best_for": "복고 화면을 의도적으로 활용하는 게임, 기술 역사 강연, 사내 행사 발표에 적합함.",
+      "avoid_for": "현대적이거나 격식 있는 인상이 필요한 기관 보고에는 맞지 않음.",
       "slide_count": 10
     }
   ]

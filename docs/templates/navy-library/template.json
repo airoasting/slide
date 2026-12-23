@@ -3,26 +3,20 @@
   "name": "리서치 에세이",
   "tagline": "짙은 남색 바탕에 따뜻한 황색 글씨를 쓴 디자인입니다. 논문, 리서치 보고서에 적합합니다.",
   "mood": [
-    "scholarly",
-    "literary",
-    "considered",
-    "quiet",
-    "intellectual"
+    "학술적인",
+    "차분한",
+    "지적인"
   ],
   "occasion": [
-    "research findings",
-    "white paper or longform report",
-    "academic or university deck",
-    "advisory deliverable",
-    "literary or editorial pitch",
-    "founder reflection / vision deck",
-    "bilingual EN/CN deck"
+    "리서치 결과 보고",
+    "백서",
+    "학술 발표",
+    "자문 보고서"
   ],
   "tone": [
-    "literary",
-    "considered",
-    "patient",
-    "intelligent"
+    "신중한",
+    "차분한",
+    "지적인"
   ],
   "formality": "high",
   "density": "medium",
@@ -38,8 +32,8 @@
     "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "dark",
-  "best_for": "Anything that should feel scholarly, literary, and quietly intelligent: research synthesis, white papers, academic and policy briefs, advisory deliverables, longform editorial pieces, founder reflections. Equally strong for any deck, including tech, business, or creator work, that wants a calm, considered atmosphere instead of energetic visuals.",
-  "avoid_for": "Contexts that need visual heat or pop. The single navy canvas with warm-yellow type and footnoted figures is intentionally low-tempo and document-like.",
+  "best_for": "리서치 종합, 백서, 학술·정책 보고처럼 각주와 도판으로 근거를 제시하는 문서형 발표에 적합함.",
+  "avoid_for": "시각적 자극이 필요한 발표에는 맞지 않음. 남색 단일 바탕의 문서형 구성임.",
   "slide_count": 17,
   "navigation": "inline keyboard handler",
   "aliases": [

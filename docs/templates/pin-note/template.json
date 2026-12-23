@@ -1,26 +1,22 @@
 {
   "slug": "pin-note",
   "name": "메모 보드 발표",
-  "tagline": "황색 메모지에 핀 도안과 손글씨를 더한 수공예풍 디자인입니다.",
+  "tagline": "황색 메모지에 안전핀 도안과 굵은 고딕 글자를 더한 수공예풍 디자인입니다.",
   "mood": [
-    "crafted",
-    "handmade",
-    "warm",
-    "thoughtful",
-    "literary"
+    "손으로 만든 듯한",
+    "따뜻한",
+    "차분한"
   ],
   "occasion": [
-    "research findings with personality",
-    "qualitative report",
-    "founder reflection",
-    "creator essay deck",
-    "workshop debrief"
+    "정성 조사 결과",
+    "브랜드 이야기",
+    "워크숍 결과 정리",
+    "창업자 회고"
   ],
   "tone": [
-    "literary",
-    "intimate",
-    "warm",
-    "grounded"
+    "따뜻한",
+    "간결한",
+    "명료한"
   ],
   "formality": "medium",
   "density": "medium",
@@ -36,8 +32,8 @@
     "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "light",
-  "best_for": "Anything that should feel hand-crafted, warm, and literary: qualitative research findings, founder reflections, longform brand stories, workshop debriefs. The signature safety-pin illustrations and paper-grain texture make it especially good for any deck, including tech or business, that wants personality and warmth over polish.",
-  "avoid_for": "Decks that need to feel digital-native polished or rigorously data-driven, handwritten Caveat is intentionally informal.",
+  "best_for": "정성 조사 결과, 브랜드 이야기, 워크숍 결과처럼 사람의 목소리를 담는 발표에 적합함.",
+  "avoid_for": "엄밀한 데이터 보고나 매끈한 디지털 이미지가 필요한 자료에는 맞지 않음.",
   "slide_count": 11,
   "navigation": "deck-stage runtime (arrow keys, space, PgUp/PgDn, Home/End)",
   "aliases": [

@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -151,7 +151,7 @@
 | # | 레이아웃 | 핵심 클래스 | 지도 속성 | 시각 형식 |
 |---|---|---|---|---|
 | 1 | 표지 | `.card.cover > .co, h1, .sub, .legend, .meta` | view all | 전체 아이소메트릭 구역도 + 제목 카드 + 구역 범례 |
-| 2 | 아젠다(탐방 경로) | `.card.agenda > .stops` | view all, `tour` | 번호 핀과 도로 위 점선 경로, 다섯 정거장 목록. 태그는 `AGENDA · 오늘 들를 다섯 지점`, 헤드라인은 "아젠다", 부제는 명사구("1조 2,000억 원 목표를 점검할 다섯 지점과 대상 구역"). 정거장마다 박스 하나(종이색 `--sheet` 면에 1px 차콜 테두리, 그림자 없음)에 번호 원, 제목과 한 줄 설명, 대상 구역을 넣는다. 항목 사이 괘선이나 틱은 두지 않는다 |
+| 2 | 아젠다(검토 순서) | `.card.agenda > .stops` | view all, `tour` | 번호 핀과 도로 위 점선 경로, 검토 항목 5개 목록. 태그는 `AGENDA · 검토 순서와 대상 구역`, 헤드라인은 "아젠다", 부제는 명사구("2030년 매출 1조 2,000억 원 목표의 검토 항목 5개"). 항목마다 박스 하나(종이색 `--sheet` 면에 1px 차콜 테두리, 그림자 없음)에 번호 원, 제목과 한 줄 설명, 대상 구역을 넣는다. 항목 사이 괘선이나 틱은 두지 않는다 |
 | 3 | 구역 현황 | `.card.pane.s3 > .s3-bar > .share`, `.alloc.zl` | view all, focus core, `rev` | 왼쪽 카드 하나에 100% 가로 구성 막대와 구역별 매출, 비중, 유형 표. 8% 미만 조각은 막대 안을 비우고 `.tick` + `.call`(위 `.up`, 아래 `.dn`) 꼬리표로 밖에 적음. tick의 `left` = 조각 가운데 누적 비율 |
 | 4 | 성장 구역 선정 | `.card.s4 svg.chart`, `.mkt` | view all, focus bat semi, `pick` | 버블 매트릭스 + "시장 전체 증가분(조 원)" 막대. 지도 이름표는 사분면 판정만 보여 차트와 겹치지 않음 |
 | 5 | 경쟁 지형 | `.card.s5 > .score .row` | view all, `nolabel` | 구역별 점수표(순위, 점유율 막대, 상대 점유율, 역량) |
@@ -194,10 +194,11 @@
 - 표지 제목은 명사구다(예: "2030 전략 지도"). 회사명은 그 위 `.co`에 두고, 표지의 주장은 부제 `.sub`에 `~함`, `~임` 문장으로 쓴다.
 - 내용 장마다 헤드라인(`h2.hd`)과 부제(`.sub`)를 둔다. 부제는 콘텐츠의 제목이므로 콘텐츠 영역 바로 위에 놓는다. 부제는 문장이 아니라 명사구다. `~함`, `~임`, `~다`로 끝내지 않고, 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다. 예: "구역별 자사 매출 증감 분해(억 원, 2026년 대비 2030년)", "구역별 4년 투자, 매출 증가, 2030년 이익률(억 원, %)". 나쁜 예: "매출 8,000억 원에서 1조 2,000억 원까지 순증 4,000억 원이 필요함"(문장). 숫자와 근거 문장은 부제에 두지 않고 콘텐츠 영역의 주석, 캡션, 요약 줄로 옮긴다. 부제는 한 줄(줄바꿈 없음)이다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 data-hd-nosub를 단다. 이때 단위와 기준 시점은 차트나 표 제목으로 옮기고, 헤드라인 위치와 콘텐츠 시작선은 다른 장과 같게 둔다.
 - 구역 이름(`MAP.zones[].name`)은 띄어쓰기 포함 8자 이하다(예: "친환경 포장재"). 길면 전체 조망 장에서 이름표가 겹쳐 숨는다. 값 줄(`values`)은 한글 12자 안팎이다.
+- 장 태그는 `PART 01 · 사업 구역 현황`처럼 아젠다 번호와 주제를 적는다. 여행이나 탐방 비유는 쓰지 않는다.
 - 결정 문장은 장에 있는 숫자로 쓴다. 예: "투자를 줄임" 대신 "포장재 투자는 1,000억 원으로 제한함".
 - 헤드라인은 한 문장 한 주장이고 `~함` 또는 `~임`으로 끝난다(개조식). 카드 폭 안에서 한 줄(대개 공백 제외 22자 안팎)이다.
 - 헤드라인은 한 줄을 원칙으로 한다(1600 기준 공백 제외 카드 폭 54~59cqw 약 23~25자, 63cqw 약 27자, 템플릿 실측). 두 줄로 넘치면 카드를 넓히거나, 뜻과 핵심 숫자를 지키며 기간, 단위, 수식어, 연결구를 덜어 줄인다. 글자 크기를 줄여 맞추지 않는다.
-- 본문 문장은 `~함`, `~임`으로 끝내고 60자 이내다. 라벨, 카드 제목, 축 이름은 명사구다. 슬라이드 카피에 `~습니다`, `~입니다`, `~합니다`를 쓰지 않는다.
+- 본문 문장은 `~함`, `~임`으로 끝내고 60자 이내다. 라벨, 카드 제목, 축 이름은 명사구다. 슬라이드 카피에 `~습니다`, `~입니다`, `~합니다`를 쓰지 않는다. 예외는 사람의 말이다. 편지 본문, 직접 인용, 사과, 감사와 끝인사는 `~습니다`로 쓴다.
 - 무생물 주어에 사람 동사를 붙이지 않는다. 은유 주어와 신조어를 쓰지 않는다.
 - 장에 보이는 데이터가 받쳐 주지 않는 인과 표현을 쓰지 않는다. 이유를 말하려면 근거 계열(예: 4번의 시장 증가분)을 같은 장에 둔다.
 - em dash와 en dash를 쓰지 않는다. 쉼표, 쌍점, 괄호로 끊는다. 범위는 "2027~2030"처럼 물결표를 쓴다. 화살표 기호 대신 "36%에서 54%로"처럼 말로 쓴다.
@@ -337,6 +338,7 @@ PPTX 모드에서는 다음도 점검한다.
 
 - 색: 종이 `RGBColor(0xF2,0xF1,0xEC)`, 카드 `(0xFC,0xFB,0xF8)`, 잉크 `(0x1F,0x25,0x23)`, 보조 잉크 `(0x4A,0x52,0x4E)`, 약한 글자 `(0x61,0x66,0x5F)`, 성숙 `(0xC6,0xD3,0xBC)`, 성장 `(0xED,0xD2,0x9B)`, 정리 `(0xD6,0xD4,0xCD)`, 버밀리언 `(0xD9,0x47,0x2B)`, 작은 버밀리언 글자 `(0xA8,0x32,0x1A)`, 연한 버밀리언 `(0xF2,0xB4,0xA4)`.
 - 폰트: 본문, 제목, 코드, 판독 모두 `Pretendard` 하나다(제목 Bold, 코드 SemiBold, 본문 Regular). Latin과 East Asian을 함께 지정한다(`<a:latin>`, `<a:ea>`).
+- 글자 크기는 1cqw를 9.6pt로 환산한다. 헤드라인 27pt, 부제 14pt, 본문 11pt, 태그 9pt, 출처 7pt다.
 
 ### 10.3 지도 처리
 
@@ -348,8 +350,8 @@ PPTX 모드에서는 다음도 점검한다.
 
 | HTML | PPTX |
 |---|---|
-| 표지 | 지도 배경 + 왼쪽 카드(회사명 18pt, 제목 54pt, 부제, 범례 4칸, 메타 3칸) |
-| 아젠다(탐방 경로) | 왼쪽 카드에 번호 박스 5개(박스마다 테두리 사각형) + 지도 위 번호 원과 점선 연결 |
+| 표지 | 지도 배경 + 왼쪽 카드(회사명 15pt, 제목 60pt, 부제, 범례 4칸, 메타 3칸) |
+| 아젠다(검토 순서) | 왼쪽 카드에 번호 박스 5개(박스마다 테두리 사각형) + 지도 위 번호 원과 점선 연결 |
 | 구역 현황 | 왼쪽 카드에 헤드라인, 100% 누적 가로 막대(`BAR_STACKED_100`, 코팅 시리즈만 버밀리언 외곽선), 구역 표 |
 | 성장 구역 선정 | `BUBBLE` 차트, 성장 구역 두 점만 버밀리언 + 시장 증가분 막대 4개 |
 | 경쟁 지형 | 표 5행 6열, 점유율 칸에 가로 막대 도형 2개 |
@@ -792,7 +794,7 @@ PPTX 모드에서는 다음도 점검한다.
       <div class="lock"><span>AI ROASTING</span><em>STRATEGY ATLAS</em></div>
       <p class="co">도담머티리얼즈</p>
       <h1>2030 전략 지도</h1>
-      <p class="sub">다섯 사업 구역을 재배치해 2030년 매출 1조 2,000억 원을 목표로 함</p>
+      <p class="sub">5개 사업 구역을 재편해 2030년 매출 1조 2,000억 원을 달성하는 전략임</p>
       <div class="legend">
         <span><i class="sw-core"></i>성숙 구역</span>
         <span><i class="sw-grow"></i>성장 구역</span>
@@ -800,7 +802,7 @@ PPTX 모드에서는 다음도 점검한다.
         <span><i class="sw-exit"></i>정리 검토</span>
       </div>
       <div class="meta">
-        <div>자리<b>임원 전략 워크숍</b></div>
+        <div>회의<b>임원 전략 워크숍</b></div>
         <div>일자<b>2026.12.18</b></div>
         <div>작성<b>전략기획실</b></div>
       </div>
@@ -812,9 +814,9 @@ PPTX 모드에서는 다음도 점검한다.
   <section class="slide" data-free=".49,.05,.98,.92" data-view="all" data-focus="" data-layers="tour">
     <div class="card pane agenda">
       <header class="chd">
-        <div class="tag"><i class="acc"></i>AGENDA · 오늘 들를 다섯 지점</div>
+        <div class="tag"><i class="acc"></i>AGENDA · 검토 순서와 대상 구역</div>
         <h2 class="hd" data-hd="title">아젠다</h2>
-        <p class="sub" data-hd="sub">1조 2,000억 원 목표를 점검할 다섯 지점과 대상 구역</p>
+        <p class="sub" data-hd="sub">2030년 매출 1조 2,000억 원 목표의 검토 항목 5개</p>
       </header>
       <div class="cbd" data-hd="body">
         <ol class="stops">
@@ -822,7 +824,7 @@ PPTX 모드에서는 다음도 점검한다.
           <li><span class="n">02</span><span><b>성장 구역 선정</b><small>시장 성장률, 시장 증가분, 경쟁 지형</small></span><span class="z">전 구역</span></li>
           <li><span class="n">03</span><span><b>성장 구역 심층</b><small>2차전지 시장, 반도체 역량 공백</small></span><span class="z">Z-02 · 03</span></li>
           <li><span class="n">04</span><span><b>매출 경로와 투자</b><small>순증 4,000억 원과 투자 1조 원</small></span><span class="z">전 구역</span></li>
-          <li><span class="n">05</span><span><b>실행 로드맵</b><small>2027~2030 3단계 표석</small></span><span class="z">전 구역</span></li>
+          <li><span class="n">05</span><span><b>실행 로드맵</b><small>2027~2030년 3단계 과제와 지표</small></span><span class="z">전 구역</span></li>
         </ol>
       </div>
     </div>
@@ -833,8 +835,8 @@ PPTX 모드에서는 다음도 점검한다.
   <section class="slide" data-free=".65,.05,.98,.92" data-view="all" data-focus="core" data-layers="rev" data-hd-nosub>
     <div class="card pane s3">
       <header class="chd">
-        <div class="tag"><i class="all"></i>STOP 01 · 전체 조망</div>
-        <h2 class="hd" data-hd="title">매출의 52.5%가 성숙 구역 산업용 코팅에 몰려 있음</h2>
+        <div class="tag"><i class="all"></i>PART 01 · 사업 구역 현황</div>
+        <h2 class="hd" data-hd="title">매출의 52.5%가 성숙 구역 산업용 코팅에 집중됨</h2>
       </header>
       <div class="cbd" data-hd="body">
         <div class="ctitle" style="margin-top:0">2026년 구역별 매출 구성<small>합계 8,000억 원 = 100%</small></div>
@@ -867,7 +869,7 @@ PPTX 모드에서는 다음도 점검한다.
   <section class="slide" data-free=".65,.05,.98,.92" data-view="all" data-focus="bat semi" data-layers="pick">
     <div class="card pane s4">
       <header class="chd">
-        <div class="tag"><i class="grow"></i>STOP 02 · 성장 구역 선정</div>
+        <div class="tag"><i class="grow"></i>PART 02 · 성장 구역 선정</div>
         <h2 class="hd" data-hd="title">성장 투자는 2차전지와 반도체 두 구역에 집중함</h2>
         <p class="sub" data-hd="sub">구역별 시장 성장률, 자사 역량, 시장 증가분(2026~2030년)</p>
       </header>
@@ -924,8 +926,8 @@ PPTX 모드에서는 다음도 점검한다.
   <section class="slide" data-free=".69,.06,.98,.92" data-view="all" data-focus="bat semi" data-layers="nolabel">
     <div class="card pane s5">
       <header class="chd">
-        <div class="tag"><i class="all"></i>STOP 02 · 포트폴리오 경쟁 지형</div>
-        <h2 class="hd" data-hd="title">성장 구역 두 곳 모두 선두와의 점유율 격차가 4배를 넘음</h2>
+        <div class="tag"><i class="all"></i>PART 02 · 포트폴리오 경쟁 지형</div>
+        <h2 class="hd" data-hd="title">성장 구역 두 곳 모두 선두와의 점유율 격차가 4배 이상임</h2>
         <p class="sub" data-hd="sub">구역별 순위, 점유율, 상대 점유율, 역량 점수(2026년)</p>
       </header>
       <div class="cbd" data-hd="body">
@@ -957,8 +959,8 @@ PPTX 모드에서는 다음도 점검한다.
   <section class="slide" data-free=".63,.05,.98,.92" data-view="bat" data-focus="bat" data-layers="">
     <div class="card pane s6">
       <header class="chd">
-        <div class="tag"><i class="grow"></i>STOP 03 · Z-02 2차전지 확대</div>
-        <h2 class="hd" data-hd="title">2차전지 소재 시장은 2030년까지 연 18%씩 커짐</h2>
+        <div class="tag"><i class="grow"></i>PART 03 · Z-02 2차전지 확대</div>
+        <h2 class="hd" data-hd="title">2차전지 소재 시장은 2030년까지 연 18% 성장함</h2>
         <p class="sub" data-hd="sub">국내 2차전지 소재 시장 규모와 자사 점유율(조 원, 2024~2030년)</p>
       </header>
       <div class="cbd" data-hd="body">
@@ -988,7 +990,7 @@ PPTX 모드에서는 다음도 점검한다.
           <div class="on">2030 목표 (매출 4,500억 원)<b>5.4%</b></div>
           <div>매출 증가 +2,700억 원<b style="font-size:1.2cqw;margin-top:.4cqh">시장 +1,700 · 점유율 +1,000</b></div>
         </div>
-        <p class="src">출처: 전략기획실 시장 모델(2026.10), 2027년 이후는 전망치</p>
+        <p class="src">출처: 전략기획실 시장 모델(2026.10), 2026년은 추정치, 2027년 이후는 전망치</p>
       </div>
     </div>
     <div class="chrome"><span class="lk"><b>AI ROASTING</b> · 도담머티리얼즈 2030 전략 지도</span></div>
@@ -998,7 +1000,7 @@ PPTX 모드에서는 다음도 점검한다.
   <section class="slide" data-free=".63,.05,.98,.92" data-view="semi" data-focus="semi" data-layers="" data-hd-nosub>
     <div class="card pane s7">
       <header class="chd">
-        <div class="tag"><i class="grow"></i>STOP 03 · Z-03 반도체 확대</div>
+        <div class="tag"><i class="grow"></i>PART 03 · Z-03 반도체 확대</div>
         <h2 class="hd" data-hd="title">반도체 구역의 가장 큰 역량 공백은 고객 인증임</h2>
       </header>
       <div class="cbd" data-hd="body">
@@ -1046,8 +1048,8 @@ PPTX 모드에서는 다음도 점검한다.
   <section class="slide" data-free=".63,.05,.98,.92" data-view="all" data-focus="bat semi" data-layers="dlt" data-hd-nosub>
     <div class="card pane s8">
       <header class="chd">
-        <div class="tag"><i class="acc"></i>STOP 04 · 매출 경로</div>
-        <h2 class="hd" data-hd="title">순증 4,000억 원 중 3,600억 원이 성장 구역 몫임</h2>
+        <div class="tag"><i class="acc"></i>PART 04 · 매출 경로</div>
+        <h2 class="hd" data-hd="title">순증 4,000억 원의 90%가 성장 구역 증가분임</h2>
       </header>
       <div class="cbd" data-hd="body">
         <div class="ctitle">자사 매출 증감, 2026년 대비 2030년<small>단위 억 원, 세로축 0부터</small></div>
@@ -1095,7 +1097,7 @@ PPTX 모드에서는 다음도 점검한다.
           </g>
         </svg>
         <div class="wlegend"><span><i style="background:#EDD29B"></i>시장 성장분 3,000억 원</span><span><i style="background:#D9472B"></i>점유율 상승분 1,600억 원</span><span><i style="background:#D6D4CD"></i>매각 -600억 원</span></div>
-        <p class="wnote">포장재 자사 매출 +700억 원은 시장 증가분 0.7조 원과 다른 값이며, 점유율 5%에서 7.5%로 오르는 것을 전제로 함</p>
+        <p class="wnote">포장재 자사 매출 +700억 원은 시장 증가분 0.7조 원과 다른 값이며, 점유율 5%에서 7.5%로 상승하는 것을 전제로 함</p>
         <p class="src">출처: 전략기획실 중기 사업계획 초안(2026.12), 시장 성장분은 2026 점유율 유지 기준</p>
       </div>
     </div>
@@ -1106,7 +1108,7 @@ PPTX 모드에서는 다음도 점검한다.
   <section class="slide" data-free=".69,.05,.98,.92" data-view="all" data-focus="bat semi" data-layers="inv">
     <div class="card pane s9">
       <header class="chd">
-        <div class="tag"><i class="grow"></i>STOP 04 · 투자 배분</div>
+        <div class="tag"><i class="grow"></i>PART 04 · 투자 배분</div>
         <h2 class="hd" data-hd="title">4년 투자 1조 원의 75%를 두 성장 구역에 배정함</h2>
         <p class="sub" data-hd="sub">구역별 4년 투자, 매출 증가, 2030년 이익률(억 원, %)</p>
       </header>
@@ -1140,23 +1142,23 @@ PPTX 모드에서는 다음도 점검한다.
   <section class="slide" data-free=".60,.05,.98,.92" data-view="all" data-focus="" data-layers="road">
     <div class="card pane s10">
       <header class="chd">
-        <div class="tag"><i class="acc"></i>STOP 05 · 실행 도로</div>
-        <h2 class="hd" data-hd="title">정비, 확장, 전환 3단계로 2030년에 마무리함</h2>
+        <div class="tag"><i class="acc"></i>PART 05 · 실행 로드맵</div>
+        <h2 class="hd" data-hd="title">3단계 실행 과제를 2030년까지 완료함</h2>
         <p class="sub" data-hd="sub">실행 3단계별 과제와 도달 지표(2027~2030년)</p>
       </header>
       <div class="cbd" data-hd="body">
         <div class="route">
           <div class="phase"><span class="ph"><b>1단계</b>정비 · 2027</span>
-            <h3>정리할 구역을 먼저 정리함</h3>
+            <h3>정리 구역 매각과 증설에 착수함</h3>
             <ul><li><i>1</i>실란트 매각 자문 착수 (상반기)</li><li><i>2</i>오창 증설 착공 (하반기)</li><li><i>3</i>반도체 인증 전담조직 가동</li></ul>
           </div>
           <div class="phase"><span class="ph"><b>2단계</b>확장 · 2028~2029</span>
-            <h3>성장 구역의 생산 능력을 늘림</h3>
+            <h3>성장 구역의 생산 능력을 확대함</h3>
             <ul><li><i>4</i>오창 2라인 가동, 실란트 매각 완료 (2028)</li><li><i>5</i>평택 정제 설비 가동, 인증 3건 통과 (2029)</li><li><i>6</i>포장재 합작법인 설립 (2029)</li></ul>
           </div>
           <div class="phase last"><span class="ph"><b>3단계</b>전환 · 2030</span>
             <h3>매출 구조 전환을 확인함</h3>
-            <ul><li>매출 <b>1조 2,000억 원</b></li><li>성장 구역 매출 <b>6,500억 원 (54%, 2026년 36%)</b></li><li>코팅 비중 52.5%에서 37.5%로 낮아짐</li></ul>
+            <ul><li>매출 <b>1조 2,000억 원</b></li><li>성장 구역 매출 <b>6,500억 원 (54%, 2026년 36%)</b></li><li>코팅 비중 52.5%에서 37.5%로 하락</li></ul>
           </div>
         </div>
         <p class="src">출처: 전략기획실 2030 실행 계획안(2026.12), 일정은 이사회 승인 전 기준</p>
@@ -1170,7 +1172,7 @@ PPTX 모드에서는 다음도 점검한다.
     <div class="card pane closing">
       <header class="chd">
         <div class="tag"><i class="all"></i>2030 구역도 · 다음 결정</div>
-        <h2 class="hd" data-hd="title">1분기 안에 세 가지 결정을 확정해야 함</h2>
+        <h2 class="hd" data-hd="title">1분기까지 결정 3건의 확정이 필요함</h2>
         <p class="sub" data-hd="sub">1분기 결정 3건과 성장 구역 매출 비중 변화</p>
       </header>
       <div class="cbd" data-hd="body">
@@ -1180,7 +1182,7 @@ PPTX 모드에서는 다음도 점검한다.
           <li><span>02</span><div><b>오창 증설 1차 투자 2,100억 원 승인</b><small>2027년 2월 이사회 · 2차전지사업부</small></div></li>
           <li><span>03</span><div><b>반도체 고객 인증 전담조직 20명 구성</b><small>2027년 3월 · 반도체사업팀</small></div></li>
         </ol>
-        <p class="wnote">세 결정을 3월까지 마쳐야 2030년 성장 구역 매출 6,500억 원을 달성할 수 있음.</p>
+        <p class="wnote">결정 3건을 3월까지 완료해야 2030년 성장 구역 매출 6,500억 원을 달성할 수 있음.</p>
       </div>
     </div>
     <div class="chrome"><span class="lk"><b>AI ROASTING</b> · 도담머티리얼즈 2030 전략 지도</span></div>
@@ -1245,7 +1247,7 @@ PPTX 모드에서는 다음도 점검한다.
         values: { st: '정리 검토', rev: '매출 600억 원', pick: '정리 검토', inv: '투자 없음', fut: '2028 매각 완료', dlt: '매각 -600억 원' },
         details: [
           { c: 'P-51', t: ['시화 공장'], u: 0, v: 0 },
-          { c: 'P-52', t: ['매각 자문 착수'], u: 1, v: 1 } ] }
+          { c: 'P-52', t: ['매각 검토 중'], u: 1, v: 1 } ] }
     ],
     tour: ['core', 'bat', 'semi', 'exit', 'new'],
     milestones: [ { n: 1, zone: 'exit', t: .8 }, { n: 2, zone: 'bat', t: .3 }, { n: 3, zone: 'semi', t: .3 },
@@ -1769,7 +1771,7 @@ PPTX 모드에서는 다음도 점검한다.
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1897,7 +1899,8 @@ PPTX 모드에서는 다음도 점검한다.
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1920,6 +1923,20 @@ PPTX 모드에서는 다음도 점검한다.
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

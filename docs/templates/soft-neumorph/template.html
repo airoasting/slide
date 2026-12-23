@@ -18,7 +18,7 @@
     --bg-deep: #DDE3EB;
     --fg: #2D3748;
     --fg-soft: #4A5568;
-    --fg-mute: #718096;
+    --fg-mute: #596780;
     --hi: #FFFFFF;
     --sh: #A3B1C6;
     --sh-soft: #C5D2E3;
@@ -26,11 +26,11 @@
     --indigo: #5B6FED;
     --indigo-deep: #4453C4;
     --coral: #F4A261;
-    --coral-deep: #E07A3C;
+    --coral-deep: #A8480F;
     --mint: #43AA8B;
-    --mint-deep: #2F8068;
+    --mint-deep: #256B56;
     --lavender: #9D7FE0;
-    --lavender-deep: #7A5BC4;
+    --lavender-deep: #6E4FB8;
     --sky: #5BC0EB;
     --sky-deep: #3996BE;
 
@@ -222,7 +222,7 @@
     color: var(--fg);
   }
   .slide-1 h1 .gradient {
-    background: linear-gradient(135deg, var(--indigo) 0%, var(--lavender) 60%, var(--coral) 100%);
+    background: linear-gradient(135deg, var(--indigo-deep) 0%, var(--lavender-deep) 60%, var(--coral-deep) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -282,7 +282,7 @@
     letter-spacing: -0.025em;
   }
   .slide-2 .left h2 .em {
-    background: linear-gradient(120deg, var(--indigo), var(--sky));
+    background: linear-gradient(120deg, var(--indigo-deep), var(--lavender-deep));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -680,7 +680,7 @@
     color: var(--fg);
   }
   .slide-5 blockquote .hl {
-    background: linear-gradient(120deg, var(--indigo) 0%, var(--coral) 100%);
+    background: linear-gradient(120deg, var(--indigo-deep) 0%, var(--coral-deep) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -765,7 +765,7 @@
   .slide-6 .track-fill {
     position: absolute;
     inset: 3px;
-    width: calc(60% - 6px);
+    width: calc(70% - 6px);
     border-radius: 9999px;
     background: linear-gradient(90deg, var(--indigo), var(--lavender), var(--coral));
     box-shadow: inset 0 -2px 4px rgba(0,0,0,0.12), inset 0 2px 4px rgba(255,255,255,0.25);
@@ -917,10 +917,10 @@
     line-height: 1;
     letter-spacing: -0.03em;
   }
-  .slide-7 .stat.c1 .num { background: linear-gradient(135deg, var(--indigo), var(--lavender)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .slide-7 .stat.c2 .num { background: linear-gradient(135deg, var(--coral-deep), var(--coral)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .slide-7 .stat.c3 .num { background: linear-gradient(135deg, var(--mint), var(--sky)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .slide-7 .stat.c4 .num { background: linear-gradient(135deg, var(--lavender-deep), var(--coral)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .slide-7 .stat.c1 .num { background: linear-gradient(135deg, var(--indigo-deep), var(--lavender-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .slide-7 .stat.c2 .num { background: linear-gradient(135deg, var(--coral-deep), var(--coral-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .slide-7 .stat.c3 .num { background: linear-gradient(135deg, var(--mint-deep), var(--mint-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .slide-7 .stat.c4 .num { background: linear-gradient(135deg, var(--lavender-deep), var(--coral-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
   .slide-7 .stat .desc {
     font-size: 0.85rem;
@@ -942,7 +942,7 @@
     margin-top: auto;
     align-self: flex-start;
   }
-  .slide-7 .stat .delta.down { color: var(--coral-deep); }
+  .slide-7 .stat .delta.down { color: var(--coral-deep); } /* 지표가 나빠졌을 때만 쓴다 */
   .slide-7 .stat .delta .arrow { font-size: 0.85rem; line-height: 1; }
 
   .slide-7 .stat {
@@ -1257,9 +1257,9 @@
     color: var(--fg);
     margin-top: 0.25rem;
   }
-  .slide-9 .dash .kpi .val .grad-i { background: linear-gradient(135deg, var(--indigo), var(--lavender)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .slide-9 .dash .kpi .val .grad-c { background: linear-gradient(135deg, var(--coral-deep), var(--coral)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .slide-9 .dash .kpi .val .grad-m { background: linear-gradient(135deg, var(--mint), var(--sky)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .slide-9 .dash .kpi .val .grad-i { background: linear-gradient(135deg, var(--indigo-deep), var(--lavender-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .slide-9 .dash .kpi .val .grad-c { background: linear-gradient(135deg, var(--coral-deep), var(--coral-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .slide-9 .dash .kpi .val .grad-m { background: linear-gradient(135deg, var(--mint-deep), var(--mint-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
   .slide-9 .dash .chart {
     background: var(--bg);
@@ -1380,7 +1380,7 @@
     color: var(--fg);
   }
   .slide-10 h2 .gradient {
-    background: linear-gradient(135deg, var(--coral), var(--lavender) 60%, var(--indigo));
+    background: linear-gradient(135deg, var(--coral-deep), var(--lavender-deep) 60%, var(--indigo-deep));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -1457,7 +1457,7 @@
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
   .hd-slide .hd-title .em {
-    background: linear-gradient(120deg, var(--indigo), var(--sky));
+    background: linear-gradient(120deg, var(--indigo-deep), var(--lavender-deep));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -1514,6 +1514,53 @@
   .slide-8 .node-meta, .slide-8 .b-num, .slide-8 .branch p,
   .slide-9 .check, .slide-9 .feat span, .slide-9 .url, .slide-9 .kpi .lab, .slide-9 .toggle-label,
   .nav-hint { font-size: 15px !important; }
+  /* 읽기 크기: 콘텐츠 영역(620px)을 채우고 본문을 18px 이상으로 둔다 */
+  .slide-1 .sub { font-size: 26px; max-width: 900px; }
+  .slide-1 .top-chip, .slide-1 .meta, .slide-10 .top-chip, .slide-10 .cta, .slide-10 .contact .neu-chip, .neu-chip, .slide-2 .dial-badge { font-size: 18px !important; letter-spacing: 0; text-transform: none; }
+  .slide-10 .lead { font-size: 24px; max-width: 860px; }
+  .slide-2 .left p { font-size: 23px; line-height: 1.65; }
+  .slide-2 .dial-core .lbl { font-size: 16px !important; letter-spacing: 0; }
+  .slide-3 .pillar { min-height: 420px; }
+  .slide-3 .pillar h3 { font-size: 28px; }
+  .slide-3 .pillar p { font-size: 20px !important; line-height: 1.6; }
+  .slide-3 .pillar .tags { margin-top: auto; }
+  .slide-3 .tag, .slide-3 .pillar .num { font-size: 16px !important; letter-spacing: 0; }
+  .slide-4 .panel { gap: 1.9rem; }
+  .slide-4 .row { grid-template-columns: 210px 1fr 90px; }
+  .slide-4 .row .label { font-size: 20px !important; }
+  .slide-4 .row .label small { font-size: 16px !important; letter-spacing: 0; }
+  .slide-4 .row .value { font-size: 24px; }
+  .slide-5 .attribution .who { font-size: 20px !important; }
+  .slide-5 .attribution .where { font-size: 17px !important; letter-spacing: 0; }
+  .slide-6 .step .node { width: 88px; height: 88px; }
+  .slide-6 .step .node-core { width: 56px; height: 56px; font-size: 20px; }
+  .slide-6 .timeline > .track { top: 53px; }
+  .slide-6 .step .label { font-size: 26px; }
+  .slide-6 .step .desc { font-size: 20px !important; max-width: 230px; line-height: 1.6; }
+  .slide-6 .step .meta { font-size: 18px !important; letter-spacing: 0; }
+  .slide-6 .step.s1 .node-core, .slide-2 .dial-core, .slide-10 .cta:not(.ghost) { background: linear-gradient(135deg, var(--indigo-deep), var(--lavender-deep)); }
+  .slide-6 .step.s2 .node-core { background: linear-gradient(135deg, var(--lavender-deep), var(--coral-deep)); }
+  .slide-6 .step.s3 .node-core { background: linear-gradient(135deg, var(--coral-deep), var(--coral-deep)); }
+  .slide-6 .step.s4 .node-core { background: linear-gradient(135deg, var(--mint-deep), var(--mint-deep)); color: #fff; box-shadow: none; }
+  .slide-7 .stat { min-height: 440px; padding: 2.5rem 2rem 2.25rem; gap: 1.4rem; }
+  .slide-7 .stat .label { font-size: 22px !important; letter-spacing: 0; color: var(--fg); }
+  .slide-7 .stat .num { font-size: 76px; }
+  .slide-7 .stat .desc { font-size: 20px !important; line-height: 1.6; }
+  .slide-7 .stat .delta, .slide-7 .stat .delta .arrow { font-size: 19px !important; }
+  .slide-7 .stat .delta { padding: 0.5rem 1.1rem; }
+  .slide-8 .diagram { padding: 2.25rem 2.5rem; gap: 1.5rem; }
+  .slide-8 .node { min-width: 220px; }
+  .slide-8 .node .node-label { font-size: 21px; }
+  .slide-8 .node .node-meta { font-size: 16px !important; letter-spacing: 0; text-transform: none; }
+  .slide-8 .node.accent { background: linear-gradient(135deg, var(--indigo-deep), var(--lavender-deep)); }
+  .slide-8 .node.accent .node-meta { opacity: 1; }
+  .slide-8 .branches { max-width: 1180px; }
+  .slide-8 .branch h4 { font-size: 22px; }
+  .slide-8 .branch p { font-size: 19px !important; line-height: 1.6; }
+  .slide-9 .text-side p { font-size: 22px; line-height: 1.6; }
+  .slide-9 .feat span { font-size: 20px !important; }
+  .slide-9 .url, .slide-9 .kpi .lab, .slide-9 .toggle-label { font-size: 16px !important; letter-spacing: 0; text-transform: none; }
+  .slide-9 .chart-cap { font-size: 16px; color: var(--fg-soft); margin-bottom: -0.4rem; }
   /* 인쇄. 모든 장을 한 쪽씩 세로로 늘어놓고, 막대와 지표 카드는 애니메이션이 끝난 상태로 찍는다. */
   @media print {
     html, body { height: auto; overflow: visible; }
@@ -1592,16 +1639,16 @@
     <div class="title-stack">
       <div class="top-chip">
         <span class="accent-dot"></span>
-        Soft Neumorph · 2026 Edition
+        UX 디자인 리뷰
       </div>
       <h1>
-        촉각으로 읽는 <br>
-        <span class="gradient">디지털 인터페이스</span>
+        가계부 앱 모아<br>
+        <span class="gradient">디자인 시스템 개편</span>
       </h1>
-      <div class="sub">빛과 그림자로 누를 곳과 읽을 곳을 나눔. 가계부 앱 모아의 디자인 시스템을 이 원칙으로 개편함.</div>
+      <div class="sub">버튼을 그림자로 구분한 시안에서 지출 등록 성공률이 98%로 상승함</div>
       <div class="meta-row">
-        <div class="meta">PRODUCT DESIGN</div>
-        <div class="meta">MAY 2026</div>
+        <div class="meta">제품 디자인팀</div>
+        <div class="meta">2026년 5월 26일</div>
       </div>
     </div>
   </div>
@@ -1609,18 +1656,18 @@
   <!-- SLIDE 2: Manifesto Split -->
   <div class="slide slide-2 hd-slide" data-slide="2">
     <header class="hd">
-      <h2 class="hd-title" data-hd="title">양각 버튼을 쓴 시안에서 과제 성공률이 <span class="em">98%</span>에 이름</h2>
-      <p class="hd-sub" data-hd="sub">표면 상태 3종과 사용성 테스트 결과(참가자 50명, 2026년 4월)</p>
-      <div class="neu-chip hd-chip"><span class="dot"></span>핵심 철학</div>
+      <h2 class="hd-title" data-hd="title">개편 시안의 지출 등록 성공률이 <span class="em">98%</span>로 상승함</h2>
+      <p class="hd-sub" data-hd="sub">지출 등록 과제 성공률(%, 참가자 50명, 2026년 4월)</p>
+      <div class="neu-chip hd-chip"><span class="dot"></span>핵심 결과</div>
     </header>
     <div class="inner slide-content" data-hd="body">
       <div class="left">
-        <p>화면은 평면이어도 버튼까지 평면일 필요는 없음. 빛의 방향과 그림자 깊이로 누를 곳과 읽을 곳을 구분함.</p>
-        <p>단색 화면은 그대로 두고 깊이만 더했음. 참가자 50명 중 49명이 첫 화면에서 결제 버튼을 바로 찾았음.</p>
+        <p>기존 화면은 버튼과 정보 영역의 모양이 비슷해 참가자 50명 중 38명만 지출을 등록함.</p>
+        <p>개편 시안은 그림자 깊이로 두 영역을 구분함. 같은 과제에서 50명 중 49명이 등록을 마침.</p>
         <div class="pill-row">
-          <div class="neu-chip">DEPTH</div>
-          <div class="neu-chip">SOFTNESS</div>
-          <div class="neu-chip">RHYTHM</div>
+          <div class="neu-chip">기존 76%</div>
+          <div class="neu-chip">개편 98%</div>
+          <div class="neu-chip">차이 +22%p</div>
         </div>
       </div>
       <div class="dial-wrap">
@@ -1628,23 +1675,23 @@
           <div class="dial-mid">
             <div class="dial-core">
               <div class="num">98</div>
-              <div class="lbl">TASK SUCCESS</div>
+              <div class="lbl">과제 성공률(%)</div>
             </div>
           </div>
         </div>
-        <div class="dial-badge b1"><span class="bdot" style="background: var(--indigo);"></span>RAISED</div>
-        <div class="dial-badge b2"><span class="bdot" style="background: var(--coral);"></span>PRESSED</div>
-        <div class="dial-badge b3"><span class="bdot" style="background: var(--mint);"></span>FLAT</div>
+        <div class="dial-badge b1"><span class="bdot" style="background: var(--indigo);"></span>양각</div>
+        <div class="dial-badge b2"><span class="bdot" style="background: var(--coral);"></span>음각</div>
+        <div class="dial-badge b3"><span class="bdot" style="background: var(--mint);"></span>평면</div>
       </div>
     </div>
-    <footer class="ft">출처: Soft Neumorph 디자인 시스템 문서, 2026년 (가상 데이터)</footer>
+    <footer class="ft">출처: 모아 사용성 테스트 결과, 2026년 4월 (가상 데이터)</footer>
   </div>
 
   <!-- SLIDE 3: Three Pillars -->
   <div class="slide slide-3 hd-slide" data-slide="3">
     <header class="hd">
-      <h2 class="hd-title" data-hd="title">모든 컴포넌트를 양각, 음각, 평면 세 표면으로 나눠 위계를 표현함</h2>
-      <p class="hd-sub" data-hd="sub">표면 상태 3종의 쓰임과 대표 컴포넌트</p>
+      <h2 class="hd-title" data-hd="title">모든 화면 요소를 양각, 음각, 평면 세 표면으로 구분함</h2>
+      <p class="hd-sub" data-hd="sub">표면 3종의 적용 기준과 대표 컴포넌트(2026년 개편안)</p>
       <div class="neu-chip hd-chip"><span class="dot"></span>설계 원칙</div>
     </header>
     <div class="inner slide-content" data-hd="body">
@@ -1653,88 +1700,88 @@
           <div class="num">01</div>
           <div class="icon-well"><div class="icon-core">↑</div></div>
           <h3>양각 표면</h3>
-          <p>버튼·카드·주요 컨테이너처럼 사용자가 직접 조작하는 요소는 위로 솟아오름. 그림자는 오른쪽 아래로 떨어짐.</p>
+          <p>버튼과 선택 카드처럼 사용자가 직접 누르는 요소에 적용함. 바깥쪽 그림자로 표시함.</p>
           <div class="tags">
-            <span class="tag">BUTTON</span>
-            <span class="tag">CARD</span>
-            <span class="tag">CTA</span>
+            <span class="tag">버튼</span>
+            <span class="tag">선택 카드</span>
+            <span class="tag">메뉴</span>
           </div>
         </div>
         <div class="pillar p2">
           <div class="num">02</div>
           <div class="icon-well"><div class="icon-core">↓</div></div>
           <h3>음각 표면</h3>
-          <p>입력 필드·진행 트랙·중첩 영역처럼 정보를 담는 요소는 표면 아래로 들어감. 그림자는 안쪽을 향함.</p>
+          <p>입력창과 진행 막대처럼 값을 담는 요소에 적용함. 안쪽 그림자로 표시함.</p>
           <div class="tags">
-            <span class="tag">INPUT</span>
-            <span class="tag">TRACK</span>
-            <span class="tag">WELL</span>
+            <span class="tag">입력창</span>
+            <span class="tag">진행 막대</span>
+            <span class="tag">검색창</span>
           </div>
         </div>
         <div class="pillar p3">
           <div class="num">03</div>
           <div class="icon-well"><div class="icon-core">≡</div></div>
           <h3>평면 표면</h3>
-          <p>본문 텍스트·보조 정보·캔버스는 평면으로 둠. 화면 면적의 60% 이상을 평면으로 남겨야 양각과 음각이 눈에 띔.</p>
+          <p>본문과 보조 정보, 배경에 적용함. 화면 면적의 60% 이상을 평면으로 유지함.</p>
           <div class="tags">
-            <span class="tag">TEXT</span>
-            <span class="tag">CANVAS</span>
-            <span class="tag">BASE</span>
+            <span class="tag">본문</span>
+            <span class="tag">보조 정보</span>
+            <span class="tag">배경</span>
           </div>
         </div>
       </div>
     </div>
-    <footer class="ft">출처: Soft Neumorph 디자인 시스템 문서, 2026년 (가상 데이터)</footer>
+    <footer class="ft">출처: 모아 디자인 시스템 지침, 2026년 (가상 데이터)</footer>
   </div>
 
   <!-- SLIDE 4: Data Bars -->
   <div class="slide slide-4 hd-slide" data-slide="4">
     <header class="hd">
-      <h2 class="hd-title" data-hd="title">1분기 메시지 열람률은 웹 푸시가 87%로 소셜 광고의 2배임</h2>
-      <p class="hd-sub" data-hd="sub">채널별 메시지 열람률(%, 2026년 1분기)</p>
+      <h2 class="hd-title" data-hd="title">과제 5개의 성공률이 모두 기존 화면보다 상승함</h2>
+      <p class="hd-sub" data-hd="sub">과제별 성공률(%, 개편 시안 기준, 2026년 4월)</p>
     </header>
     <div class="inner slide-content" data-hd="body">
         <div class="legend">
-          <div class="neu-chip"><span class="dot" style="background: var(--indigo);"></span>열람률</div>
-          <div class="neu-chip"><span class="dot" style="background: var(--coral);"></span>캠페인 312건</div>
-          <div class="neu-chip"><span class="dot" style="background: var(--mint);"></span>2026년 1분기</div>
+          <div class="neu-chip"><span class="dot" style="background: var(--indigo);"></span>막대: 개편 시안</div>
+          <div class="neu-chip"><span class="dot" style="background: var(--coral);"></span>참가자 50명</div>
+          <div class="neu-chip"><span class="dot" style="background: var(--mint);"></span>평균 70%에서 87%</div>
         </div>
       <div class="panel">
         <div class="row">
-          <div class="label">웹 푸시<small>WEB · PUSH</small></div>
-          <div class="track"><div class="fill indigo" style="--w: 87%;"></div></div>
-          <div class="value">87%</div>
+          <div class="label">지출 등록<small>기존 76%, +22%p</small></div>
+          <div class="track"><div class="fill indigo" style="--w: 98%;"></div></div>
+          <div class="value">98%</div>
         </div>
         <div class="row">
-          <div class="label">인앱 메시지<small>APP · INBOX</small></div>
-          <div class="track"><div class="fill coral" style="--w: 74%;"></div></div>
+          <div class="label">예산 설정<small>기존 72%, +22%p</small></div>
+          <div class="track"><div class="fill coral" style="--w: 94%;"></div></div>
+          <div class="value">94%</div>
+        </div>
+        <div class="row">
+          <div class="label">영수증 첨부<small>기존 70%, +18%p</small></div>
+          <div class="track"><div class="fill mint" style="--w: 88%;"></div></div>
+          <div class="value">88%</div>
+        </div>
+        <div class="row">
+          <div class="label">분류 변경<small>기존 64%, +18%p</small></div>
+          <div class="track"><div class="fill sky" style="--w: 82%;"></div></div>
+          <div class="value">82%</div>
+        </div>
+        <div class="row">
+          <div class="label">월간 보고서 확인<small>기존 66%, +8%p</small></div>
+          <div class="track"><div class="fill lavender" style="--w: 74%;"></div></div>
           <div class="value">74%</div>
-        </div>
-        <div class="row">
-          <div class="label">이메일 캠페인<small>EMAIL · DRIP</small></div>
-          <div class="track"><div class="fill mint" style="--w: 62%;"></div></div>
-          <div class="value">62%</div>
-        </div>
-        <div class="row">
-          <div class="label">SMS·카톡<small>MOBILE · DM</small></div>
-          <div class="track"><div class="fill sky" style="--w: 51%;"></div></div>
-          <div class="value">51%</div>
-        </div>
-        <div class="row">
-          <div class="label">소셜 광고<small>SOCIAL · PAID</small></div>
-          <div class="track"><div class="fill lavender" style="--w: 43%;"></div></div>
-          <div class="value">43%</div>
         </div>
       </div>
     </div>
-    <footer class="ft">출처: 2026년 1분기 채널 캠페인 집계, N=124,500, 95% 신뢰구간 (가상 데이터)</footer>
+    <footer class="ft">출처: 모아 사용성 테스트 결과, 2026년 4월 (가상 데이터)</footer>
   </div>
 
   <!-- SLIDE 5: Pull Quote -->
   <div class="slide slide-5 hd-slide" data-slide="5">
     <header class="hd">
-      <h2 class="hd-title" data-hd="title">디자인팀은 손이 먼저 찾는 자리에 시각 단서를 더함</h2>
-      <p class="hd-sub" data-hd="sub">제품 디자인 리드가 말한 인터페이스 원칙(2026년)</p>
+      <h2 class="hd-title" data-hd="title">사용자가 누를 수 있는 요소에만 바깥쪽 그림자를 적용함</h2>
+      <p class="hd-sub" data-hd="sub">제품 디자인 책임자가 설명한 적용 원칙(2026년 4월 인터뷰)</p>
     </header>
     <div class="deco">
       <div class="orb orb-x"></div>
@@ -1745,168 +1792,168 @@
     <div class="quote-card">
       <div class="quote-mark">&ldquo;</div>
       <blockquote>
-        사용자는 버튼을 눈보다 <span class="hl">손으로 먼저 찾음</span>. 우리는 그 자리에 그림자 하나를 더할 뿐임.
+        사용자는 설명을 읽기 전에 <span class="hl">모양으로 버튼을 구분합니다</span>. 그래서 누를 수 있는 요소에만 바깥쪽 그림자를 적용했습니다.
       </blockquote>
       <div class="attribution">
         <div class="avatar">JG</div>
         <div>
           <div class="who">정기훈</div>
-          <div class="where">PRODUCT DESIGN LEAD · 2026</div>
+          <div class="where">제품 디자인 책임자 · 2026년 4월</div>
         </div>
       </div>
     </div>
     </div>
-    <footer class="ft">출처: 사내 디자인 원칙 인터뷰, 2026년 (가상 인물)</footer>
+    <footer class="ft">출처: 사내 디자인 원칙 인터뷰, 2026년 4월 (가상 인물)</footer>
   </div>
 
   <!-- SLIDE 6: Process Timeline -->
   <div class="slide slide-6 hd-slide" data-slide="6">
     <header class="hd">
-      <h2 class="hd-title" data-hd="title">9주 안에 4단계를 거쳐 출시하고 10주차부터 확장 단계로 넘어감</h2>
-      <p class="hd-sub" data-hd="sub">제품 출시 5단계와 단계별 기간(주차)</p>
+      <h2 class="hd-title" data-hd="title">9주간 검증을 마치고 10주차에 전체 사용자로 확대할 계획임</h2>
+      <p class="hd-sub" data-hd="sub">개편안 적용 5단계와 기간(주차, 2026년 3월 30일 시작)</p>
     </header>
     <div class="inner slide-content" data-hd="body">
       <div class="timeline">
         <div class="track"><div class="track-fill"></div></div>
         <div class="step s1">
           <div class="node"><div class="node-core">01</div></div>
-          <div class="label">탐색</div>
-          <div class="desc">사용자 인터뷰 20건으로 문제를 찾음</div>
-          <div class="meta">WK 1~2</div>
+          <div class="label">조사</div>
+          <div class="desc">사용자 20명을 인터뷰해 불편 사항을 정리함</div>
+          <div class="meta">1~2주차</div>
         </div>
         <div class="step s2">
           <div class="node"><div class="node-core">02</div></div>
           <div class="label">정의</div>
-          <div class="desc">풀어야 할 문제와 성공 기준을 한 문장으로 정리함</div>
-          <div class="meta">WK 3</div>
+          <div class="desc">개선 과제 5개와 성공 기준을 확정함</div>
+          <div class="meta">3주차</div>
         </div>
         <div class="step s3">
           <div class="node"><div class="node-core">03</div></div>
-          <div class="label">프로토타입</div>
-          <div class="desc">가장 위험한 가설을 가장 빠르게 검증함</div>
-          <div class="meta">WK 4~6</div>
+          <div class="label">시안 검증</div>
+          <div class="desc">참가자 50명으로 사용성 테스트를 진행함</div>
+          <div class="meta">4~6주차</div>
         </div>
         <div class="step s4">
           <div class="node"><div class="node-core">04</div></div>
-          <div class="label">출시</div>
-          <div class="desc">사용자 10%에게 먼저 출시해 반응을 봄</div>
-          <div class="meta">WK 7~9</div>
+          <div class="label">시범 적용</div>
+          <div class="desc">사용자 10%에게 적용하고 지표를 확인함</div>
+          <div class="meta">7~9주차(진행 중)</div>
         </div>
         <div class="step s5">
           <div class="node"><div class="node-core">05</div></div>
-          <div class="label">확장</div>
-          <div class="desc">주간 지표로 성장 실험을 반복함</div>
-          <div class="meta">WK 10+</div>
+          <div class="label">전체 적용</div>
+          <div class="desc">승인 후 전체 사용자에게 적용함</div>
+          <div class="meta">10주차부터</div>
         </div>
       </div>
     </div>
-    <footer class="ft">출처: 제품 개발 프로세스 가이드, 2026년 (가상 데이터)</footer>
+    <footer class="ft">출처: 모아 디자인 시스템 적용 계획, 2026년 5월 (가상 데이터)</footer>
   </div>
 
   <!-- SLIDE 7: Stats Grid -->
   <div class="slide slide-7 hd-slide" data-slide="7">
     <header class="hd">
-      <h2 class="hd-title" data-hd="title">월간 활성 사용자가 6개월 만에 142% 늘어 240만 명을 기록함</h2>
-      <p class="hd-sub" data-hd="sub">핵심 지표 4종과 6개월 전 대비 변화(2025년 11월~2026년 4월)</p>
+      <h2 class="hd-title" data-hd="title">시범 적용 2주 동안 핵심 지표 4종이 모두 개선됨</h2>
+      <p class="hd-sub" data-hd="sub">시범 적용 사용자 10%의 지표와 적용 전 대비 변화(2026년 5월 11~22일)</p>
     </header>
     <div class="inner slide-content" data-hd="body">
       <div class="grid">
         <div class="stat c1">
-          <div class="label">활성 사용자</div>
-          <div class="num">2.4M</div>
-          <div class="desc">6개월 전 99만 명에서 두 배 넘게 늘었음.</div>
-          <div class="delta"><span class="arrow">▲</span> +142%</div>
+          <div class="label">지출 등록 완료율</div>
+          <div class="num">91.4%</div>
+          <div class="desc">등록 화면을 연 사용자 중 저장까지 마친 비율. 적용 전 78.8%.</div>
+          <div class="delta"><span class="arrow">▲</span> +12.6%p</div>
         </div>
         <div class="stat c2">
-          <div class="label">평균 세션</div>
-          <div class="num">8.6분</div>
-          <div class="desc">한 번 접속하면 평균 8.6분 머묾. 업계 평균 3.7분의 2.3배임.</div>
-          <div class="delta"><span class="arrow">▲</span> +38%</div>
+          <div class="label">평균 등록 시간</div>
+          <div class="num">18초</div>
+          <div class="desc">지출 1건을 입력하고 저장하는 데 걸린 시간. 적용 전 24초.</div>
+          <div class="delta"><span class="arrow">▼</span> -25%</div>
         </div>
         <div class="stat c3">
-          <div class="label">전환율</div>
-          <div class="num">19.4%</div>
-          <div class="desc">방문자 중 유료로 결제한 비율이 분기 최고치를 기록함.</div>
-          <div class="delta"><span class="arrow">▲</span> +6.2pt</div>
+          <div class="label">주간 재방문율</div>
+          <div class="num">64.2%</div>
+          <div class="desc">전주에 앱을 쓴 사용자 중 다시 방문한 비율. 적용 전 59.1%.</div>
+          <div class="delta"><span class="arrow">▲</span> +5.1%p</div>
         </div>
         <div class="stat c4">
-          <div class="label">이탈률</div>
+          <div class="label">입력 수정률</div>
           <div class="num">3.1%</div>
-          <div class="desc">유료 사용자 중 한 달 안에 해지한 비율이 1.8%p 줄었음.</div>
-          <div class="delta down"><span class="arrow">▼</span> −1.8pt</div>
+          <div class="desc">저장한 뒤 1시간 안에 내역을 수정한 비율. 적용 전 4.9%.</div>
+          <div class="delta"><span class="arrow">▼</span> -1.8%p</div>
         </div>
       </div>
     </div>
-    <footer class="ft">출처: 제품 분석 대시보드, 2025년 11월~2026년 4월 (가상 데이터)</footer>
+    <footer class="ft">출처: 모아 제품 지표 집계, 2026년 5월 22일 (가상 데이터)</footer>
   </div>
 
   <!-- SLIDE 8: System Diagram -->
   <div class="slide slide-8 hd-slide" data-slide="8">
     <header class="hd">
-      <h2 class="hd-title" data-hd="title">행동 데이터를 4단계로 처리해 추천을 200ms 안에 결정함</h2>
-      <p class="hd-sub" data-hd="sub">데이터 파이프라인 4단계와 의사결정 엔진 활용처 3개</p>
+      <h2 class="hd-title" data-hd="title">디자인 변경을 4단계로 자동 배포해 하루 안에 반영함</h2>
+      <p class="hd-sub" data-hd="sub">디자인 시스템 배포 4단계와 관리 항목 3종</p>
     </header>
     <div class="inner slide-content" data-hd="body">
       <div class="diagram">
         <div class="row">
           <div class="node">
-            <div class="node-label">이벤트 수집</div>
-            <div class="node-meta">SDK · WEBHOOK</div>
+            <div class="node-label">디자인 기준값 등록</div>
+            <div class="node-meta">색상, 간격, 그림자</div>
           </div>
           <div class="conn"></div>
           <div class="node">
-            <div class="node-label">스트림 처리</div>
-            <div class="node-meta">KAFKA · FLINK</div>
+            <div class="node-label">코드 변환</div>
+            <div class="node-meta">iOS, Android</div>
           </div>
           <div class="conn"></div>
           <div class="node accent">
-            <div class="node-label">의사결정 엔진</div>
-            <div class="node-meta">REAL-TIME · ML</div>
+            <div class="node-label">공통 컴포넌트</div>
+            <div class="node-meta">24종 한곳에서 관리</div>
           </div>
           <div class="conn"></div>
           <div class="node">
-            <div class="node-label">전달 레이어</div>
-            <div class="node-meta">API · PUSH</div>
+            <div class="node-label">앱 배포</div>
+            <div class="node-meta">매일 1회 반영</div>
           </div>
         </div>
         <div class="conn-vert"></div>
         <div class="branches">
           <div class="branch b1">
             <div class="b-num">A</div>
-            <h4>실시간 개인화</h4>
-            <p>사용자 맥락에 맞는 콘텐츠와 추천을 200ms 안에 정함.</p>
+            <h4>색상과 그림자</h4>
+            <p>색상 8종과 그림자 3단계만 사용해 화면별 차이를 없앰.</p>
           </div>
           <div class="branch b2">
             <div class="b-num">B</div>
-            <h4>배치 인사이트</h4>
-            <p>전날 행동 데이터로 다음 날 캠페인과 카탈로그 우선순위를 바꿈.</p>
+            <h4>컴포넌트 24종</h4>
+            <p>버튼, 카드, 입력창을 공통 컴포넌트로 교체함.</p>
           </div>
           <div class="branch b3">
             <div class="b-num">C</div>
-            <h4>피드백 루프</h4>
-            <p>추천 결과를 다시 모델 학습에 넣어 정밀도를 매일 1.6%씩 높임.</p>
+            <h4>접근성 점검</h4>
+            <p>글자 명도 대비 4.5대 1 이상을 배포 전에 점검함.</p>
           </div>
         </div>
       </div>
     </div>
-    <footer class="ft">출처: 데이터 플랫폼 설계 문서, 2026년 (가상 데이터)</footer>
+    <footer class="ft">출처: 모아 디자인 시스템 지침, 2026년 (가상 데이터)</footer>
   </div>
 
   <!-- SLIDE 9: Split Dashboard -->
   <div class="slide slide-9 hd-slide" data-slide="9">
     <header class="hd">
-      <h2 class="hd-title" data-hd="title">대시보드 한 화면에서 매일 아침 지표와 실험을 5분 안에 점검함</h2>
-      <p class="hd-sub" data-hd="sub">운영 대시보드 미리보기와 주요 기능 4종</p>
-      <div class="neu-chip hd-chip"><span class="dot"></span>제품 미리보기</div>
+      <h2 class="hd-title" data-hd="title">시범 적용 지표를 대시보드 한 화면에서 매일 점검함</h2>
+      <p class="hd-sub" data-hd="sub">운영 대시보드 화면과 점검 기능 4종(2026년 5월 22일 기준)</p>
+      <div class="neu-chip hd-chip"><span class="dot"></span>운영 점검</div>
     </header>
     <div class="inner slide-content" data-hd="body">
       <div class="text-side">
-        <p>주요 지표, 채널 성과, 실험 상태를 한 화면에 모음. 운영팀은 매일 아침 5분 안에 점검을 끝냄.</p>
+        <p>제품 디자인팀이 시범 적용 지표를 매일 오전 10시에 확인함.</p>
         <div class="feats">
-          <div class="feat"><div class="check">✓</div><span>주요 지표 세 가지를 실시간으로 갱신함</span></div>
-          <div class="feat"><div class="check">✓</div><span>채널별 성과를 일주일 단위 추이로 보여줌</span></div>
-          <div class="feat"><div class="check">✓</div><span>실험 상태를 토글 하나로 즉시 전환함</span></div>
-          <div class="feat"><div class="check">✓</div><span>발생한 이상 신호를 알림으로 자동 전달함</span></div>
+          <div class="feat"><div class="check">✓</div><span>핵심 지표 3종을 1시간마다 갱신함</span></div>
+          <div class="feat"><div class="check">✓</div><span>일별 지출 등록 건수를 7일 단위로 표시함</span></div>
+          <div class="feat"><div class="check">✓</div><span>문제가 생기면 기존 화면으로 즉시 전환함</span></div>
+          <div class="feat"><div class="check">✓</div><span>지표가 기준을 벗어나면 담당자에게 알림</span></div>
         </div>
       </div>
       <div class="dash">
@@ -1916,22 +1963,23 @@
             <div class="ld"></div>
             <div class="ld"></div>
           </div>
-          <div class="url">app.example.com / overview</div>
+          <div class="url">시범 적용 현황</div>
         </div>
         <div class="kpi-row">
           <div class="kpi">
-            <div class="lab">REVENUE</div>
-            <div class="val"><span class="grad-i">$1.84M</span></div>
+            <div class="lab">등록 완료율</div>
+            <div class="val"><span class="grad-i">91.4%</span></div>
           </div>
           <div class="kpi">
-            <div class="lab">USERS</div>
-            <div class="val"><span class="grad-c">2.4M</span></div>
+            <div class="lab">등록 시간</div>
+            <div class="val"><span class="grad-c">18초</span></div>
           </div>
           <div class="kpi">
-            <div class="lab">CVR</div>
-            <div class="val"><span class="grad-m">19.4%</span></div>
+            <div class="lab">입력 수정률</div>
+            <div class="val"><span class="grad-m">3.1%</span></div>
           </div>
         </div>
+        <div class="chart-cap">일별 지출 등록 건수(최근 7일, 최대값 대비)</div>
         <div class="chart">
           <div class="bar" style="height: 38%;"></div>
           <div class="bar" style="height: 56%;"></div>
@@ -1942,12 +1990,12 @@
           <div class="bar" style="height: 92%;"></div>
         </div>
         <div class="toggle-row">
-          <div class="toggle-label">실험 모드 · A/B 테스트 활성</div>
+          <div class="toggle-label">시범 적용(사용자 10%) 사용 중</div>
           <div class="toggle"></div>
         </div>
       </div>
     </div>
-    <footer class="ft">출처: 운영 대시보드 시안, 2026년 (가상 데이터)</footer>
+    <footer class="ft">출처: 모아 운영 대시보드, 2026년 5월 22일 (가상 데이터)</footer>
   </div>
 
   <!-- SLIDE 10: Closing -->
@@ -1961,21 +2009,21 @@
     <div class="closing">
       <div class="top-chip">
         <span class="accent-dot"></span>
-        마무리하며
+        승인 요청
       </div>
       <h2>
-        <span class="gradient">함께 만들어 갈</span><br>
-        다음 단계
+        <span class="gradient">전체 사용자 적용</span><br>
+        승인 요청
       </h2>
-      <div class="lead">6월 2일 디자인 리뷰에서 전체 화면 적용 범위를 확정함. 의견은 5월 30일까지 받음.</div>
+      <div class="lead">6월 2일 디자인 리뷰에서 전체 사용자 적용 여부를 결정함.<br>각 부서는 5월 29일까지 제품 디자인팀에 의견을 제출함.</div>
       <div class="cta-row">
-        <button class="cta">대화 시작하기</button>
-        <button class="cta ghost">덱 다운로드</button>
+        <button class="cta">의견 제출</button>
+        <button class="cta ghost">보고서 내려받기</button>
       </div>
       <div class="contact">
         <div class="neu-chip">design@moa.example</div>
-        <div class="neu-chip">studio.com / soft-neumorph</div>
-        <div class="neu-chip">@soft_neumorph</div>
+        <div class="neu-chip">moa.example/design</div>
+        <div class="neu-chip">제품 디자인팀</div>
       </div>
     </div>
   </div>
@@ -2145,7 +2193,7 @@
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -2273,7 +2321,8 @@
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -2296,6 +2345,20 @@
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

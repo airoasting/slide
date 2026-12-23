@@ -11,10 +11,10 @@
 - HTML (기본값): 본 템플릿과 동일한 단일 HTML 파일. 모든 스타일이 인라인 `<style>` 안에, 모든 인터랙션이 인라인 `<script>` 안에 들어 있다. Chart.js CDN을 차트에 사용한다.
 - PPTX: 사용자가 ".pptx", "파워포인트", "PPT 파일"을 명시할 때만 §10 규칙에 따라 `.pptx`를 만든다.
 
-본 템플릿의 정체성은 1995년 윈도우즈 95 데스크탑의 농담 톤이다. 회색 3D 버튼, 네이비 타이틀바, 픽셀 단위 inset/outset 보더, CRT 스캔라인 오버레이, 진행 막대, 트리뷰, 마퀴 텍스트가 모여 "Y2K 직전 운영체제의 윈도우 창"을 만든다. 글꼴은 Pretendard 하나이고, 윈도우즈 95 톤은 글꼴이 아니라 시스템 팔레트, outset/inset 보더, 타이틀바와 다이얼로그 같은 모티프에서 나온다. 네가 동시에 해내야 할 세 가지는 다음과 같다.
+본 템플릿의 정체성은 1995년 윈도우즈 95 데스크탑의 화면이다. 화면은 복고풍이고 내용과 말투는 임원 보고 수준이다. 회색 3D 버튼, 네이비 타이틀바, 픽셀 단위 inset/outset 보더, CRT 스캔라인 오버레이, 진행 막대, 트리뷰, 마퀴 텍스트가 모여 "Y2K 직전 운영체제의 윈도우 창"을 만든다. 글꼴은 Pretendard 하나이고, 윈도우즈 95 톤은 글꼴이 아니라 시스템 팔레트, outset/inset 보더, 타이틀바와 다이얼로그 같은 모티프에서 나온다. 네가 동시에 해내야 할 세 가지는 다음과 같다.
 
 1. 단일 산출물(파일 하나)을 만들어 돌려준다. 외부 파일 분리, Pretendard 외의 글꼴 도입, 새 색 도입은 금지다 (Chart.js CDN은 그대로 유지).
-2. 콘텐츠는 winking·nostalgic·tech-history 톤이다. 정중한 컨설팅 보고가 아니라 IT 부서가 1995년에 작성한 분기 보고서처럼 쓰되, 실제 데이터는 진지하게 다룬다.
+2. 콘텐츠는 임원에게 보고하는 말투로 쓴다. 복고 느낌은 창, 버튼, 파일명 같은 화면 요소에만 두고, 문장에는 농담, 구어, 느낌표, 비유를 쓰지 않는다. 대상, 수치, 비교 기준을 적고 덱 전체를 한 가지 이야기로 잇는다.
 3. 요청 범위만 정확히 수정하고 나머지는 손대지 않는다.
 
 ## 2. 디자인 시스템 (불변)
@@ -45,11 +45,11 @@
 
 ### 2.2 타이포그래피
 
-- 글꼴은 Pretendard 하나다. 모든 요소의 `font-family`는 `'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif` 한 스택이다. Chart.js의 축 눈금과 범례 글꼴도 `'Pretendard Variable', Pretendard, system-ui, sans-serif`로 맞춘다(눈금, 범례, 축 제목 모두 15px). 선 그래프와 막대 그래프는 점과 막대 위에 값을 적고(`w95ValueLabels`), 세로축 제목에 단위를 쓴다. 선 그래프 애니메이션은 기본 등장 효과만 쓰고 점을 하나씩 늦게 그리는 효과는 쓰지 않는다(뒤 점이 그려지지 않는 문제가 있었다).
+- 글꼴은 Pretendard 하나다. 모든 요소의 `font-family`는 `'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif` 한 스택이다. Chart.js의 축 눈금과 범례 글꼴도 `'Pretendard Variable', Pretendard, system-ui, sans-serif`로 맞춘다(눈금과 축 제목 17px, 범례 16px, 값 라벨 18px). 선 그래프와 막대 그래프는 점과 막대 위에 값을 적고(`w95ValueLabels`), 세로축 제목에 단위를 쓴다. 선 그래프 애니메이션은 기본 등장 효과만 쓰고 점을 하나씩 늦게 그리는 효과는 쓰지 않는다(뒤 점이 그려지지 않는 문제가 있었다).
 - CDN은 jsdelivr의 Pretendard Variable 링크 하나만 둔다(Chart.js CDN은 별개로 유지). 다른 글꼴 import를 추가하지 않고, 다른 글꼴을 섞지 않는다.
-- 유틸리티 클래스. `.pixel-font`는 Pretendard 800으로 표지·마무리의 큰 헤드에 쓴다(표지 24px, 마무리 20px, line-height 1.8). `.terminal-font`는 Pretendard 600 22px에 `font-variant-numeric: tabular-nums`를 붙인 DOS 터미널 자리다. `.nav-hint`도 600 16px + `tabular-nums`다.
-- 위계는 굵기와 크기로 만든다. 콘텐츠 장 헤드라인 bold(700) 2.8cqw, 서브타이틀 bold(700) 1.5cqw, 타이틀바 bold 15px, `.text-xl` 32px bold, 그룹 박스 제목 bold 15px, 본문 400(body 16px, 마퀴 15px).
-- 텍스트 사이즈 클래스: `.text-xl` (32px bold), `.text-lg` (22px), `.text-md` (18px), `.text-sm`과 `.text-xs`는 15px 하한 규칙으로 둘 다 15px다. 본문은 15~16px가 표준이다. 주석과 출처만 12px다.
+- 유틸리티 클래스. `.pixel-font`는 Pretendard 800으로 표지·마무리의 큰 헤드에 쓴다(표지와 마무리 84px, line-height 1.2, 바로 아래 `.splash-lead` 30px 600). `.terminal-font`는 Pretendard 600 22px에 `font-variant-numeric: tabular-nums`를 붙인 DOS 터미널 자리다. `.nav-hint`도 600 16px + `tabular-nums`다.
+- 위계는 굵기와 크기로 만든다. 콘텐츠 장 헤드라인 bold(700) 2.8cqw, 서브타이틀 bold(700) 1.5cqw, 타이틀바 bold 16px, `.text-xl` 32px bold, 그룹 박스 제목 bold 16px, 본문 400(18~21px, 마퀴 20px).
+- 텍스트 사이즈 클래스: `.text-xl` (32px bold), `.text-lg` (22px), `.text-md` (21px), `.text-sm`과 `.text-xs`는 둘 다 18px다. 표 18px, `.retro-list` 19px, 경영 요약 목록(`.summary-list`) 22px, 트리뷰 16px다. 본문은 18~22px가 표준이다. 주석과 출처만 12px다.
 - 레트로 느낌은 글꼴이 아니라 시스템 팔레트, outset/inset 보더, 타이틀바, 스캔라인으로 만든다. 픽셀 글꼴이나 고정폭 글꼴을 들이지 않는다. letter-spacing은 기본값(0.5px 정도)을 쓴다.
 - 자간을 넓히고 싶을 때 절대 글자 사이에 공백 문자를 끼워 넣지 않는다. `letter-spacing` CSS로만 조절한다.
 - 본문 line-height: 1.6 ~ 1.8 (`line-height: 1.7`이 본 템플릿의 기본).
@@ -62,7 +62,7 @@
 
 - 슬라이드 시스템: `<div class="slide" id="slide-N">` 형식, `position: fixed; top:0; left:0; width:100cqw; height:100cqh; display:none; opacity:0;`. `.active` 한 장만 표시 (`display: flex; opacity: 1;`).
 - 슬라이드 패딩: `padding: 24px 32px 44px 32px`.
-- 슬라이드 안에는 항상 `.win-window`(메인 윈도우 창) 하나가 들어간다. `max-width: max(1200px, 75cqw); max-height: calc(100cqh - 68px);`. 표지·마무리는 `max-width: 720px` 또는 `680px`로 작게.
+- 슬라이드 안에는 항상 `.win-window`(메인 윈도우 창) 하나가 들어간다. `max-width: max(1200px, 75cqw); max-height: calc(100cqh - 68px);`. 표지·마무리(`.slide.splash`)도 같은 1200px 창을 쓰고, 안쪽 여백은 36px 72px이다. 창을 좁혀 가운데 띄우지 않는다.
 - 윈도우 안 그리드 패턴: `.grid-2` (1fr 1fr), `.grid-3` (1fr 1fr 1fr), `.grid-4` (1fr × 4). `.flex`, `.flex-col`, `.flex-1` 유틸리티 클래스 풍부.
 - 모든 패널은 outset/inset 보더 패턴: 4 종류. (a) `.win-window` (외부 outset), (b) `.panel-raised` (내부 outset, btn-face), (c) `.panel-sunken` (내부 inset, white), (d) `.group-box` (라벨이 있는 outset 박스). 각 패턴이 윈도우즈 95 인터페이스의 깊이감을 만든다.
 
@@ -111,7 +111,7 @@
 - 레트로 리스트 (`.retro-list li::before`). `>` 글자 (네이비 굵게) 불릿. DOS 프롬프트 톤.
 - 트리뷰 (`.tree-item`). `+`/`-` 토글 + 폴더 이모지(📁) + 파일 이모지(📄) + 들여쓰기. 윈도우 탐색기 그대로.
 
-추가 데코 어휘: 마퀴 텍스트(`.marquee-container` 가로 흐름 14s 무한), 모래시계 이모지(`⌛`), 자느라 졸리는 이모지(`💤`), retro-table (#f0f0f0 짝수 행 줄무늬), 점선 separator, 정사각형 사이드 navigation, 스크롤바 색 커스터마이즈, BLOCK 글자 `■` (◾) 색상 매핑. 새 도형이나 새 텍스처를 도입하지 않는다.
+추가 데코 어휘: 마퀴 텍스트(`.marquee-container` 가로 흐름 14s 무한), 모래시계 이모지(`⌛`), 플로피 디스크 이모지(`💾`), retro-table (#f0f0f0 짝수 행 줄무늬), 점선 separator, 정사각형 사이드 navigation, 스크롤바 색 커스터마이즈, BLOCK 글자 `■` (◾) 색상 매핑. 새 도형이나 새 텍스처를 도입하지 않는다.
 
 ### 2.5 인터랙션 / 런타임
 
@@ -126,21 +126,21 @@
 
 | # | 레이아웃 키 | 핵심 클래스 | 용도 |
 |---|---|---|---|
-| 1 | 표지 / 스플래시 | `.slide #slide-0` + `PRESENTATION.EXE` 작은 윈도우 (max-width 720px) | 모래시계 + `.pixel-font` 헤드 + 마퀴 환영 메시지 + 진행 막대 100% + 3 버튼 (확인/취소/도움말) + 상태 한 줄(`전 시스템 정상 가동 중임`) |
-| 2 | 아젠다 | `AGENDA.TXT` 큰 윈도우 + grid-2 group-box 2개 | 헤드라인은 "아젠다". 주요 항목 / 보조 항목 `ol.agenda-boxes`(항목마다 볼록한 버튼 박스, 안에 오목한 번호 칸 01~10) + 하단 panel-raised 상태 + panel-sunken 메타 |
+| 1 | 표지 / 스플래시 | `.slide #slide-0` + `PRESENTATION.EXE` 1200px 윈도우 (`.splash`) | 모래시계 + `.pixel-font` 덱 제목 + `.splash-lead` 결론 한 문장 + 마퀴(보고 이름, 작성 부서, 날짜) + 진행 막대 100% + 3 버튼 (확인/취소/도움말) + 자료 기준일 한 줄 |
+| 2 | 아젠다 | `AGENDA.TXT` 큰 윈도우 + grid-2 group-box 2개 | 헤드라인은 "아젠다". 주요 항목 / 보조 항목 `ol.agenda-boxes`(항목마다 볼록한 버튼 박스, 안에 오목한 번호 칸 01~08) + 하단 panel-raised 상태 + panel-sunken 메타 |
 | 3 | 경영 요약 | `README.DOC` 큰 윈도우 + 헤더 블록 + 요약 문단 + grid-2 group-box 2개 | 핵심 목표 / 주요 성과 본문 + 하단 4 panel-sunken 메타 (작성자/일자/분류/검토) |
 | 4 | 막대 차트 | `DATAVIEW.CSV` 큰 윈도우 + grid-2 (panel-raised 차트 + flex 칼럼) | 좌측 Chart.js 막대 차트 + 우측 group-box 하이라이트 ul + retro-table |
 | 5 | 2열 피처 | `FEATURES.INI` 큰 윈도우 + grid-2 | 좌측 핵심 모듈 (체크박스 + 진행 막대 4개) + 우측 모듈 상세 (panel-sunken 4개) + 하단 카운트 |
-| 6 | 도넛 차트 | `GRAPHS.BMP` 큰 윈도우 + grid-2 (도넛 + 범례) | 좌측 Chart.js 도넛 차트 + 우측 세그먼트 분석 + 핵심 인사이트 + TAM 메타 |
-| 7 | KPI 대시보드 | `METRICS.LOG` 큰 윈도우 + grid-4 + grid-2 | 상단 grid-4 group-box (매출/고객/유지율/NPS) + 하단 panel-raised 라인 차트 + group-box 운영 KPI |
-| 8 | 조직도 / 트리뷰 | `EXPLORER.EXE` 큰 윈도우 + grid-2 | 좌측 panel-sunken 트리뷰 (폴더·파일 이모지 + +/-) + 우측 group-box 인원 표 + 성장 계획 |
+| 6 | 도넛 차트 | `GRAPHS.BMP` 큰 윈도우 + grid-2 (도넛 + 범례) | 좌측 Chart.js 도넛 차트 + 우측 세그먼트 분석 + 세그먼트별 시사점 + 시장 규모와 점유율 |
+| 7 | KPI 대시보드 | `METRICS.LOG` 큰 윈도우 + grid-4 + grid-2 | 상단 grid-4 group-box (매출/고객/유지율/NPS) + 하단 panel-raised 라인 차트 + group-box 운영 지표 |
+| 8 | 조직도 / 트리뷰 | `EXPLORER.EXE` 큰 윈도우 + grid-2 | 좌측 panel-sunken 트리뷰 (폴더·파일 이모지 + +/-) + 우측 group-box 인원 표 + 채용 계획 |
 | 9 | 타임라인 / 로드맵 | `TIMELINE.PRJ` 큰 윈도우 + flex 4 win-window (Q1~Q4) | 4개 작은 윈도우 (Q1·Q2 inactive 타이틀바, Q3 active, Q4 inactive) + 진행 막대 + grid-3 리스크/예산/검토 |
-| 10 | 마무리 / 셧다운 | `SHUTDOWN.EXE` 작은 윈도우 (max-width 680px) | 졸음 이모지 + `.pixel-font` 헤드 + 본문 + 마퀴 + grid-3 연락처 (separator 포함) + 3 버튼 |
+| 10 | 마무리 / 셧다운 | `SHUTDOWN.EXE` 1200px 윈도우 (`.splash`) | 플로피 디스크 이모지 + `.pixel-font` 헤드 + 본문 + 마퀴 + grid-3 연락처 (separator 포함) + 3 버튼 |
 
 ### 3.1 레이아웃 선택 가이드
 
-- 발표 시작은 §1. 모래시계 + `.pixel-font` 헤드 + 진행 막대로 "프로그램 부팅 중" 톤.
-- 아젠다는 §2. 큰 제목은 "아젠다"다. 좌우 group-box 2개에 `ol.agenda-boxes`로 항목을 나열한다. 항목마다 볼록한 윈도우 버튼 박스 하나에 오목한 번호 칸(`.agenda-num`, 01부터)과 제목을 넣고, 글자는 17px다. 앞에 `>` 기호나 선을 두지 않고 쪽 번호도 넣지 않는다. 5개씩이 표준.
+- 발표 시작은 §1. 모래시계 + `.pixel-font` 헤드 + 진행 막대로 프로그램 시작 화면을 재현한다. 제목은 명사구, 결론은 바로 아래 한 문장으로 쓴다.
+- 아젠다는 §2. 큰 제목은 "아젠다"다. 좌우 group-box 2개에 `ol.agenda-boxes`로 항목을 나열한다. 항목마다 볼록한 윈도우 버튼 박스 하나에 오목한 번호 칸(`.agenda-num`, 01부터)과 제목을 넣고, 글자는 22px다. 앞에 `>` 기호나 선을 두지 않고 쪽 번호도 넣지 않는다. 4~5개씩이 표준이다. 항목은 모두 본문 장에 있어야 하고 순서도 같아야 한다.
 - 경영 요약·읽기 자료는 §3. 큰 본문 한 단락 + 좌우 그룹 박스 (목표/성과). 하단 메타 4행.
 - 시계열 데이터는 §4 막대 차트. Chart.js의 bar type. 색은 navy + green/cyan accent.
 - 기능 진행도는 §5. 좌측에 진행 막대 4개 + 체크박스, 우측에 panel-sunken 상세.
@@ -148,15 +148,15 @@
 - 핵심 KPI 4개는 §7. grid-4 group-box. 추세 라인 차트는 하단.
 - 조직 구조·파일 트리는 §8. 트리뷰의 폴더 이모지 + +/- 토글이 핵심.
 - 분기별 로드맵 (4 분기)은 §9. 4개 작은 윈도우 가로 배치. 현재 분기만 active 타이틀바.
-- 마무리는 §10. 졸음 이모지 + `.pixel-font` 헤드 + 마퀴 + 연락처. "시청해 주셔서 감사합니다"는 winking 톤이라 본 템플릿에서는 허용.
+- 마무리는 §10. 플로피 디스크 이모지 + `.pixel-font` 헤드 + 마퀴 + 연락처. "경청해 주셔서 감사합니다"처럼 끝인사는 높임말로 쓰고, 바로 아래에 질문 접수 기한과 담당을 적는다.
 
 ## 4. 콘텐츠 작성 규칙 (윈도우 다이얼로그 톤)
 
 ### 4.1 윈도우 다이얼로그 라벨 (`.pixel-font` 헤드 / 영문 파일명 / DOS 명령)
 
-- 콘텐츠 장의 헤드라인(`.hd-title`)은 그 장의 결론 한 문장이고 끝은 `~함` 또는 `~임`이다. 한국어 20~32자(공백 포함), 한 줄(45px로 창 폭 1152px 안). 명사구 헤드라인은 쓰지 않는다. 예: "4분기 매출 210만 달러, 1분기보다 75% 늘며 4분기 연속 성장함", "전체 180명 가운데 엔지니어링이 84명으로 47%를 차지함". 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 32자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
+- 콘텐츠 장의 헤드라인(`.hd-title`)은 그 장의 결론 한 문장이고 끝은 `~함` 또는 `~임`이다. 한국어 20~32자(공백 포함), 한 줄(45px로 창 폭 1152px 안). 명사구 헤드라인은 쓰지 않는다. 예: "4분기 매출은 210만 달러로 1분기보다 75% 증가함", "엔지니어링 인력이 28명으로 전체의 47%를 차지함". 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 32자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
 - 예전의 명사구 제목("분기별 매출 비교", "조직 구조" 같은 다이얼로그 제목)은 서브타이틀이나 창 타이틀바 파일명으로 옮긴다.
-- 표지·마무리의 메인 헤드는 `.pixel-font`(Pretendard 800, 표지 24px, 마무리 20px). 한국어 6~12자가 적당 (작은 다이얼로그 창 안에 들어가도록 짧게).
+- 표지·마무리의 메인 헤드는 `.pixel-font`(Pretendard 800, 84px). 한국어 8~14자의 명사구로 한 줄에 쓴다. 예: "2026년 4분기 경영 보고".
 - 윈도우 타이틀바 텍스트는 영문 파일명 형식. 슬라이드 주제에 맞춰 갱신 (예: 표지 = `PRESENTATION.EXE`, 목차 = `AGENDA.TXT`, 차트 = `DATAVIEW.CSV` 또는 `CHART.BMP`, 조직도 = `EXPLORER.EXE`, 마무리 = `SHUTDOWN.EXE`). 영문 대문자 + 점 + 3자 확장자.
 - 좌측 win-icon은 한 글자(파일명 첫 글자) + 흰 배경 + 검정 보더. 예: `P`, `A`, `R`, `D`, `F`, `G`, `M`, `E`, `T`, `?`.
 
@@ -165,7 +165,7 @@
 - 모든 콘텐츠 장에 하나씩 둔다. 서브타이틀은 콘텐츠의 제목이라 콘텐츠 영역 바로 위에 붙는다. 콘텐츠 시작선(222px)에서 45px 위이고 덱 안에서 같다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 data-hd-nosub를 단다.
 - 명사형으로 쓴다. 문장이 아니고, `~함`, `~임`, `~다` 같은 종결을 붙이지 않는다.
 - 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다.
-- 좋은 예: "분기별 매출과 전분기 대비 성장률(백만 달러, 2026년)", "부서별 조직 구조와 인원(명, 오픈 포지션 포함)", "회의 안건 목록(예상 소요 45분, 2027년 1월 15일 기준)".
+- 좋은 예: "분기별 매출과 전분기 대비 증가율(백만 달러, %, 2026년)", "부서별 조직 구조, 현재 인원, 채용 예정 인원(명, 2027년 1월 기준)", "경영회의 안건 8개(예상 소요 45분, 2027년 1월 15일)".
 - 나쁜 예: "현재 플랫폼 기능과 구현 현황을 상세히 분석함"(문장), "매출이 늘어남"(문장).
 - 서브타이틀 자리에 쓰고 싶던 숫자나 근거 문장은 콘텐츠 영역 안(카드 본문, 통계 라벨, 차트 라벨, 캡션)으로 옮긴다.
 
@@ -189,7 +189,7 @@
 
 ### 4.4 출처 / 메타
 
-- 출처와 메타 정보는 창 맨 아래 상태 표시줄(`.ft`)의 칸(`.ft-cell`)에 나눠 적는다. 예: `출처: 내부 리포팅 시스템 (가상 데이터)` | `업데이트: 2027년 1월` | `통화: USD (백만)`. 콘텐츠 영역 안에 메타 행을 따로 두지 않는다.
+- 출처와 메타 정보는 창 맨 아래 상태 표시줄(`.ft`)의 칸(`.ft-cell`)에 나눠 적는다. 예: `출처: 내부 리포팅 시스템 (가상 데이터)` | `통화: 미국 달러` | `DATAVIEW.CSV`. 콘텐츠 영역 안에 메타 행을 따로 두지 않는다.
 - 가짜 출처 금지. 사용자가 출처를 안 줬으면 일반화 (예: `사내 데이터 기준`).
 
 ### 4.5 쪽 번호
@@ -199,9 +199,9 @@
 
 ### 4.6 표지 / 마무리
 
-- 표지 (slide-0): `PRESENTATION.EXE` 작은 윈도우 (max-width 720px). 모래시계(`⌛`) + `.pixel-font` 헤드(한국어 6~12자) + panel-sunken 마퀴 + "콘텐츠 로딩 중..." + 100% 진행 막대 + 3 버튼 (확인/취소/도움말) + 상태 한 줄(`전 시스템 정상 가동 중임`). 버전이나 빌드 번호 줄은 두지 않는다.
-- 마무리 (slide-9): `SHUTDOWN.EXE` 작은 윈도우 (max-width 680px). 졸음 이모지(`💤`) + `.pixel-font` 헤드 ("시청해 주셔서 감사합니다" 등) + 본문 2 줄 + 마퀴 (연락처) + grid-3 연락처 (이메일·전화·웹사이트, separator로 분리) + 3 버튼 (다시 시작/연락하기/세션 종료) + 카피라이트.
-- 본 템플릿은 winking·nostalgic 톤이라 "감사합니다" 마무리도 자연스럽다. 단, 졸음 이모지 + `.pixel-font` 헤드 + 마퀴 + 연락처 + 3 버튼 구조를 모두 지킨다. 단순 "감사합니다" 한 줄로만 끝내지 않는다.
+- 표지 (slide-0): `PRESENTATION.EXE` 1200px 윈도우. 모래시계(`⌛`) + `.pixel-font` 덱 제목 84px + `.splash-lead` 결론 한 문장 30px(`2026년 매출은 670만 달러로 연간 계획을 6% 초과함`) + panel-sunken 마퀴 + "보고 자료 불러오기 완료" + 100% 진행 막대 + 3 버튼 (확인/취소/도움말) + 자료 기준일과 분류 한 줄. 버전이나 빌드 번호 줄은 두지 않는다.
+- 마무리 (slide-9): `SHUTDOWN.EXE` 1200px 윈도우. 플로피 디스크 이모지(`💾`) + `.pixel-font` 헤드 ("경청해 주셔서 감사합니다") + 본문 2 줄(질의응답 안내, 질문 접수 기한과 담당) + 마퀴 (다음 점검 일정) + grid-3 연락처 (이메일·전화·웹사이트, separator로 분리) + 3 버튼 (처음으로/질문 접수/보고 종료) + 카피라이트.
+- 끝인사는 높임말 "감사합니다"로 쓴다. 플로피 디스크 이모지 + `.pixel-font` 헤드 + 마퀴 + 연락처 + 3 버튼 구조를 모두 지킨다. 단순 "감사합니다" 한 줄로만 끝내지 않는다.
 
 ### 4.7 한국어 표기 원칙 (슬라이드 본문·답변 공통)
 
@@ -221,7 +221,7 @@
   - 영어 형용사 자리바꿈 금지.
 - 주술 구조 정합. 주어와 술어가 의미상으로 맞물리게 쓴다. 무생물 주어가 영어식으로 동사를 직접 받는 구조 ("이 데이터는 ~를 보여준다")는 가능한 한 사람·행위 주어로 다시 쓴다.
 - 간결한 명사구·동사구 선호. "~의 ~의 ~의" 3단 이상의 소유격 연결 금지. 형용사 4개 이상 누적 금지. 같은 의미를 두 번 쓰는 중복 표현 금지.
-- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
+- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1). 편지, 직접 인용, 사과, 감사와 끝인사는 사람의 말이므로 높임말(`~습니다`)로 쓴다.
 
 #### 4.7.1 반복 결함 차단 규칙
 
@@ -248,8 +248,8 @@
 - 방향 부호. 증감은 `+` / `-` 부호 명시. ▲/▼ 화살표와 함께 `&#9650; +10.5%`, `&#9660; -12%`.
 - 단위 일관성. 한 슬라이드 안에서 같은 지표는 같은 단위로 표기.
 - 영문 약어. ARR, KPI, ROI, NPS, AI, M&A, SSO, MFA, PMO 등 비즈니스·기술 약어는 그대로 영문 대문자. 처음 등장 슬라이드에서 괄호로 풀이 한 번 (예: `NPS(순추천지수) 점수`).
-- 고유명사·브랜드. 사용자 표기를 그대로 따른다. 영문 코드명(`v2.0`, `Q3 2026`)은 그대로.
-- 시점 표기. `2026 Q1` 또는 `2026년 1분기` 중 하나로 통일. 본 템플릿의 윈도우즈 95 톤에서는 `2027/01/15`처럼 슬래시 표기도 자연스럽다 (시스템 톤).
+- 고유명사·브랜드. 사용자 표기를 그대로 따른다. 영문 코드명(`v2.0`)은 그대로.
+- 시점 표기. `2026 Q1` 또는 `2026년 1분기` 중 하나로 통일. 날짜는 `2027년 1월 15일`처럼 한글로 쓴다.
 
 ### 4.9 워크드 예제 (Before / After)
 
@@ -257,7 +257,7 @@
 
 Before (사용자 자연어 브리프)
 
-> "이번 분기 핵심 KPI 4개를 한 슬라이드 대시보드로 정리해줘. 매출 $2.1M (+18.3%), 고객 1,482명 (+124명 신규), 유지율 94.2% (+2.1%), NPS 72 (+5, 업계 평균 45). 추세 라인 차트도 한 칸 넣어줘."
+> "이번 분기 핵심 KPI 4개를 한 슬라이드 대시보드로 정리해줘. 매출 $2.1M (+10.5%), 고객 1,482명 (+124명 신규), 유지율 94.2% (+2.1%p), NPS 72 (+5, 업계 평균 45). 추세 라인 차트도 한 칸 넣어줘."
 
 After (`METRICS.LOG` 슬라이드, 부분 발췌)
 
@@ -270,8 +270,8 @@ After (`METRICS.LOG` 슬라이드, 부분 발췌)
     </div>
     <div class="win-body">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">매출, 고객, 유지율, NPS 4개 지표가 모두 전 분기보다 좋아짐</h2>
-        <p class="hd-sub" data-hd="sub">핵심 성과 지표와 운영 KPI(전분기 대비)</p>
+        <h2 class="hd-title" data-hd="title">매출, 고객, 유지율, NPS가 모두 전 분기보다 개선됨</h2>
+        <p class="hd-sub" data-hd="sub">핵심 성과 지표와 운영 지표(2026년 4분기, 전분기 대비)</p>
       </header>
       <div class="win-content" data-hd="body">
 
@@ -283,28 +283,28 @@ After (`METRICS.LOG` 슬라이드, 부분 발췌)
           <p class="text-xs text-gray mt-1">전분기 대비</p>
         </div>
         <div class="group-box text-center">
-          <span class="group-box-title">고객</span>
+          <span class="group-box-title">고객 수</span>
           <p class="text-xl" style="font-size: 30px; margin: 10px 0; color: var(--blue-navy);">1,482</p>
           <p class="text-sm text-green" style="font-weight: bold;">&#9650; +124</p>
-          <p class="text-xs text-gray mt-1">이번 분기 신규</p>
+          <p class="text-xs text-gray mt-1">4분기 신규 고객</p>
         </div>
         <div class="group-box text-center">
           <span class="group-box-title">유지율</span>
           <p class="text-xl" style="font-size: 30px; margin: 10px 0; color: var(--blue-navy);">94.2%</p>
           <p class="text-sm text-green" style="font-weight: bold;">&#9650; +2.1%p</p>
-          <p class="text-xs text-gray mt-1">연간 기준</p>
+          <p class="text-xs text-gray mt-1">전분기 대비</p>
         </div>
         <div class="group-box text-center">
-          <span class="group-box-title">NPS 점수</span>
+          <span class="group-box-title">NPS(순추천지수)</span>
           <p class="text-xl" style="font-size: 30px; margin: 10px 0; color: var(--blue-navy);">72</p>
           <p class="text-sm text-green" style="font-weight: bold;">&#9650; +5</p>
-          <p class="text-xs text-gray mt-1">업계 평균: 45</p>
+          <p class="text-xs text-gray mt-1">업계 평균 45</p>
         </div>
       </div>
 
       <div class="grid-2 gap-5 flex-1 mt-4" style="min-height: 0;">
         <div class="panel-raised" style="min-height: 0;">
-          <p class="text-sm" style="font-weight: bold; margin-bottom: 10px;">월간 활성 사용자 추이</p>
+          <p class="text-sm" style="font-weight: bold; margin-bottom: 10px;">월간 활성 사용자(천 명, 2026년 7~12월)</p>
           <div class="chart-container-sm"><canvas id="lineChart"></canvas></div>
         </div>
         <!-- 우측 패널 ... -->
@@ -451,7 +451,7 @@ After (`METRICS.LOG` 슬라이드, 부분 발췌)
 10. KPI 카드의 변화량이 ▲/▼ 화살표 + 부호 + 색(green/red)으로 동기화됐는가.
 11. Chart.js 차트의 시리즈 색이 시스템 팔레트(navy/green/cyan/yellow)인가.
 12. 슬라이드 추가/삭제 후 Chart.js 초기화가 동기화됐는가. 진행 점 같은 위치 표시가 없는가. 슬라이드 안에 쪽 번호 요소가 없는가(쪽수는 조작 바에만 보인다).
-13. 마무리 슬라이드가 졸음 이모지 + `.pixel-font` 헤드 + 마퀴 + 연락처 + 3 버튼 구조를 유지하는가.
+13. 마무리 슬라이드가 플로피 디스크 이모지 + `.pixel-font` 헤드 + 마퀴 + 연락처 + 3 버튼 구조를 유지하는가.
 14. 한 슬라이드 안에서 종결이 섞이지 않았는가.
 14-1. 모든 콘텐츠 장에 `.hd-title`과 명사형 `.hd-sub`가 있고, 창 크기, 헤더 블록 168px, 콘텐츠 영역 222~818px가 장마다 같은가. 헤드라인이 45px bold 한 줄이고 서브타이틀이 24px bold 잉크색(#222222)인가. 서브타이틀과 콘텐츠 사이 45px, 헤드라인과 서브타이틀 사이 32px 이상인가. 주석과 출처는 12px인가. 아젠다 항목은 번호가 든 박스인가. 콘텐츠 장 헤드라인이 1600 기준 한 줄(약 32자 이내)에 들어가는가.
 
@@ -476,6 +476,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 - 색은 §2.1의 RGB를 그대로 사용한다. `RGBColor(0xC0, 0xC0, 0xC0)`(--bg-gray), `RGBColor(0xD4, 0xD0, 0xC8)`(--bg-light), `RGBColor(0x80, 0x80, 0x80)`(--bg-dark), `RGBColor(0x00, 0x00, 0x80)`(--blue-navy), `RGBColor(0x00, 0x80, 0x00)`(--green-retro), `RGBColor(0x80, 0x00, 0x00)`(--red-retro), `RGBColor(0x80, 0x80, 0x00)`(--yellow-retro), `RGBColor(0x00, 0x80, 0x80)`(--cyan-retro), `RGBColor(0xFF, 0xFF, 0xFF)`(white). 새 색 금지.
 - 모든 텍스트의 글꼴은 `Pretendard` 하나로 지정한다. 표지·마무리 헤드는 ExtraBold(800), 헤드라인과 타이틀바는 Bold(700), 터미널 자리는 SemiBold(600), 본문은 Regular(400)로 굵기만 바꾼다. Pretendard가 없는 PC에서는 Windows는 맑은 고딕, macOS는 Apple SD Gothic Neo로 폴백한다. 이때도 다른 글꼴을 typeface로 직접 지정하지 않는다.
 - Latin과 East Asian 두 typeface를 모두 동일하게 `Pretendard`로 지정한다. python-pptx 사용 시 `<a:rFont typeface="Pretendard"/>`와 `<a:ea typeface="Pretendard"/>`를 함께 적도록 helper 함수 또는 XML 직접 편집을 사용한다.
+- 글자 크기(1920px 화면의 1px = 0.5pt, 1600px 화면의 1px = 0.6pt 기준): 표지·마무리 제목 50pt, 표지 부제 18pt, 헤드라인 27pt, 서브타이틀 14pt, 본문 11~13pt, 표와 라벨 10~11pt, 출처 7pt.
 - 본문 정렬은 좌측 정렬, 행간은 1.6~1.8 (`paragraph.line_spacing = 1.6`).
 
 ### 10.3 데코레이션 매핑
@@ -494,23 +495,23 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
 | HTML 레이아웃 | PPTX 구현 |
 |---|---|
-| 표지 (`PRESENTATION.EXE`) | bg-dark 슬라이드 배경. 가운데 작은 윈도우(8in × 5in) + 네이비 타이틀바 + 모래시계 텍스트 + `.pixel-font` 헤드 + 진행 막대 100% + 3 버튼 |
+| 표지 (`PRESENTATION.EXE`) | bg-dark 슬라이드 배경. 가운데 윈도우(10in × 6.9in) + 네이비 타이틀바 + 모래시계 텍스트 + 덱 제목 50pt ExtraBold + 결론 한 문장 18pt + 진행 막대 100% + 3 버튼 |
 | 콘텐츠 장 공통 | 큰 윈도우 안 위쪽 헤더 블록(헤드라인 27pt bold navy 한 줄, 서브타이틀 14pt bold 잉크색 명사형, 아래 오목한 선), 창 맨 아래 상태 표시줄(출처 칸). 헤드라인 위치와 콘텐츠 시작선은 모든 콘텐츠 장에서 같다 |
-| 아젠다 (`AGENDA.TXT`) | bg-dark 배경. 큰 윈도우 + 좌우 group-box 2개 + 번호가 든 볼록 박스 5개씩. 하단 panel-raised + panel-sunken |
+| 아젠다 (`AGENDA.TXT`) | bg-dark 배경. 큰 윈도우 + 좌우 group-box 2개 + 번호가 든 볼록 박스 4개씩. 하단 panel-raised + panel-sunken |
 | 경영 요약 (`README.DOC`) | 큰 윈도우 + 헤더 블록 + 본문 + 좌우 group-box 2개 + 하단 4 panel-sunken |
 | 막대 차트 (`DATAVIEW.CSV`) | 큰 윈도우 + 좌측 `XL_CHART_TYPE.BAR_CLUSTERED` (시리즈 색 navy/green/cyan/yellow) + 우측 group-box ul + retro-table |
 | 2열 피처 (`FEATURES.INI`) | 큰 윈도우 + 좌측 group-box (체크박스 + 진행 막대 4개) + 우측 group-box (panel-sunken 4개) |
 | 도넛 차트 (`GRAPHS.BMP`) | 큰 윈도우 + `XL_CHART_TYPE.DOUGHNUT` (4 세그먼트 navy/green/cyan/yellow) + 우측 세그먼트 분석 + 인사이트 |
-| KPI 대시보드 (`METRICS.LOG`) | 큰 윈도우 + 상단 grid-4 group-box + 하단 좌측 `XL_CHART_TYPE.LINE` 차트 + 우측 group-box 운영 KPI |
+| KPI 대시보드 (`METRICS.LOG`) | 큰 윈도우 + 상단 grid-4 group-box + 하단 좌측 `XL_CHART_TYPE.LINE` 차트 + 우측 group-box 운영 지표 |
 | 트리뷰 (`EXPLORER.EXE`) | 큰 윈도우 + 좌측 panel-sunken 트리뷰 (텍스트 박스, 이모지 그대로) + 우측 group-box 인원 표 |
-| 타임라인 (`TIMELINE.PRJ`) | 큰 윈도우 + 가로 4개 작은 윈도우 (Q1·Q2·Q3·Q4). Q3만 active 타이틀바 (네이비 그라데이션), 나머지는 inactive (회색) |
-| 마무리 (`SHUTDOWN.EXE`) | bg-dark 배경. 가운데 작은 윈도우 + 졸음 이모지 + `.pixel-font` 헤드 + 본문 + 마퀴(정적) + grid-3 연락처 + 3 버튼 |
+| 타임라인 (`TIMELINE.PRJ`) | 큰 윈도우 + 가로 4개 작은 윈도우 (Q1·Q2·Q3·Q4). 현재 분기만 active 타이틀바 (네이비 그라데이션), 나머지는 inactive (회색) |
+| 마무리 (`SHUTDOWN.EXE`) | bg-dark 배경. 가운데 윈도우(10in × 6.9in) + 플로피 디스크 이모지 + `.pixel-font` 헤드 + 본문 + 마퀴(정적) + grid-3 연락처 + 3 버튼 |
 
 ### 10.5 콘텐츠 규칙 재적용
 
 - §4의 모든 카피 규칙(헤드, 본문, KPI, 차트 색, retro-list, 한국어 표기, 숫자 포맷)은 PPTX에서도 동일하게 적용한다.
 - 쪽 번호 텍스트 박스를 만들지 않는다. 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
-- 마무리 슬라이드는 졸음 이모지 + `.pixel-font` 헤드 + 마퀴 + 연락처 + 3 버튼 구조를 유지.
+- 마무리 슬라이드는 플로피 디스크 이모지 + `.pixel-font` 헤드 + 마퀴 + 연락처 + 3 버튼 구조를 유지.
 
 ### 10.6 산출물 및 손실 알림
 

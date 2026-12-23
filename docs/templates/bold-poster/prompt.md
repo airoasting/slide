@@ -33,7 +33,7 @@
 ### 2.2 타이포그래피
 
 - 글꼴은 Pretendard 하나다. 모든 `font-family`는 `'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif` 스택 하나로 둔다. 위계는 굵기와 크기로만 나눈다.
-- 디스플레이(hero-title, red-quote, stat-big, close-big, 카드 큰 숫자, 카드 제목): Pretendard 800. hero-title `clamp(72px, 16cqw, 220px)`(빨간 둘째 줄 `clamp(84px, 18cqw, 260px)`), stat-big `clamp(120px, 26cqw, 320px)`, 재무 셀 숫자 `clamp(28px, 3.5cqw, 48px)`, 콘텐츠 장 헤드라인 `.hd-title` 3.6cqw.
+- 디스플레이(hero-title, red-quote, stat-big, close-big, 카드 큰 숫자, 카드 제목): Pretendard 800. hero-title `clamp(72px, 16cqw, 220px)`(빨간 둘째 줄 `clamp(84px, 18cqw, 260px)`), stat-big `20cqw`, 재무 셀 숫자 `4cqw`(64px), 콘텐츠 장 헤드라인 `.hd-title` 3.6cqw.
 - 본문(tag-body, 카드 본문, 불릿): Pretendard 400. `clamp(13px, 1.2cqw, 16px)` 안팎, 불릿과 보조 본문은 15px. 1600×900에서 15px 아래로 내려가지 않는다(템플릿 끝의 15px 하한 규칙이 덮어쓴다).
 - 라벨과 메타(tag-label, fc-label, 아이브로): Pretendard 600, 15px, 자간 1px. 15px 미만은 주석과 출처에만 허용한다.
 - 콘텐츠 장 서브타이틀 `.hd-sub`: Pretendard 700, 1.5cqw(1600×900 기준 24px), 자간 -0.015em, 색 `--dark`(로드맵 다크 장은 흰색).
@@ -72,7 +72,7 @@
 - 회전된 타이틀: hero/closing의 디스플레이 헤드라인은 `transform: rotate(-4deg)` 또는 `rotate(-5deg)`로 살짝 기울인다. 빨간 단어는 `--red`, 검은 단어는 `--dark`. `red-quote`의 다층 텍스트 그림자: `text-shadow: 2px 2px 0 rgba(28,20,16,0.25), 4px 4px 0 rgba(28,20,16,0.2), 6px 6px 0 rgba(28,20,16,0.15)`. 그림자 거리·투명도 변경 금지.
 - 빨간 외칠 슬라이드: `slide-red`는 background `--red`, 본문 색 `--bg`. 큰 인용 한 줄 + 작은 출처. 덱 한 개당 1~2장만 둔다.
 - 그리드 카드 보더: 외곽 3px + 내부 1.5px. 셀 안 큰 숫자(Pretendard 800, `--red`) + 작은 영문 라벨(Pretendard 600, `--dark`, letter-spacing 2px) + 본문 한 줄 + micro 부가 정보. 이 4단 구조 유지.
-- 회전된 stat-big: `clamp(120px, 26cqw, 320px)` Pretendard 800 `--red` `transform: rotate(-6deg)`. 한 슬라이드에 1개만.
+- 회전된 stat-big: `20cqw`(320px) Pretendard 800 `--red` `transform: rotate(-6deg)`. 한 슬라이드에 1개만.
 - 불릿 마커: `bullet-list li::before { content: '\2014'; color: var(--red) }`은 본 템플릿의 시각적 마크업 패턴이다. 화면상의 보더/마커로만 쓰이며 본문 카피에는 em dash(U+2014)를 절대 사용하지 않는다. CSS의 `\2014`는 디자인 토큰이고, 본문 텍스트 노드의 em dash는 §4.7 규칙에 따라 금지다. 이 둘을 혼동하지 않는다.
 - 로드맵 노드: `rm-track::before` 가로 라인 + 14px 원형 노드. 진행 단계에 따라 `.rm-done`(빨간 fill), `.rm-current`(흰 fill + 빨간 보더 + 빨간 0.22 투명도 글로우), 미정 단계(`--dark` fill + 회색 보더). 활성 단계는 항상 1개만.
 
@@ -81,7 +81,7 @@
 - 클릭 좌/우 영역으로 슬라이드 이동, 화살표/스페이스/PageUp/PageDown 키 지원, 터치 스와이프 50px 이상 인식.
 - `body { overflow: hidden }`, `.slide { position: absolute; inset: 0 }` 절대 위치 스택. `.slide.active`만 opacity 1, transform `translateY(0) scale(1)`. 비활성은 `translateY(30px) scale(0.98)` + opacity 0.
 - 트랜지션: `opacity 0.55s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1)`. 변경 금지.
-- 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다. 본문의 카드 라벨(예: "FY27 매출 목표")은 슬라이드를 더하거나 뺄 때 수동으로 다시 매긴다.
+- 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다. 본문의 카드 라벨(예: "FY27 ARR 목표")은 슬라이드를 더하거나 뺄 때 수동으로 다시 매긴다.
 - `<script>` IIFE 블록은 그대로 유지한다. `data-index` 속성 기준으로 동작하므로 슬라이드 추가 시 index를 0부터 정확히 매긴다.
 - 슬라이드 안에 진행 막대나 진행 점을 두지 않는다. 현재 위치는 조작 바 쪽수로만 보인다.
 
@@ -124,7 +124,7 @@
   - 좋은 예: `Bold` / `Poster` / `Group`, 또는 `데이터` / `폭발` / `현장`
   - 나쁜 예: `2026년 3분기 전략 검토 보고서` (너무 길고 외칠 수 없는 문장)
 - closing 빅 디스플레이 (`.close-big`): 단어 1개. 회전 각도는 `-5deg`. 예: `다음`, `Bold`, `2027`.
-- 빨간 외침 (`.red-quote`): 짧은 따옴표 인용 한 문장. 30~50자. `~함` 종결.
+- 빨간 외침 (`.red-quote`): 짧은 따옴표 인용 한 문장. 20~40자. 사람의 말이므로 높임말 `~습니다`로 쓴다. 예: "기능 수보다 고객 유지율로 평가받겠습니다."
 - 회전 각도와 색 분배는 §2.4 규칙을 따른다. 한 슬라이드 안에 회전된 거대 텍스트는 1~2개까지만.
 
 ### 4.2 서브 카피 / 태그라인 (eyebrow + body)
@@ -160,10 +160,10 @@
 
 - 표지 hero-title: 회전된 3단 디스플레이. 1줄(검정) → 2줄(빨강 -4deg, 한 단계 큰 폰트) → 3줄(검정 +2deg). 단어 길이 균형을 맞춘다.
   - 예: `Bold` / `Poster` / `Group`, `우리는` / `다르게` / `만든다`, `2027` / `Vision` / `Deck`.
-- hero-meta (좌상단 `5cqh, 7cqw`): 발표 맥락 한 줄. 예: "3분기 전략 개요 · 2026 회계연도".
+- hero-meta (좌상단 `5cqh, 7cqw`): 발표 맥락 한 줄. 예: "2026 회계연도 성과와 2027년 계획".
 - hero-tagline (우하단): `.tag-label` 영문/한글 라벨 + `.tag-body` 한국어 한 문장. 라벨은 빨강, body는 검정.
 - 마무리 close-big: 빨간색 회전 디스플레이 단어 1개. "감사합니다"는 본 템플릿의 디자인 패턴에 자연스럽지만, §4.6 메시지 우선 원칙에 따라 핵심 메시지 한 단어로 대체할 수 있다 (예: `Next`, `다음`, `2027`, `결정`).
-- close-sub: 한 문장 또는 두 문장 (한국어 60자 이내). 부드러운 마침표 톤. 이메일/도시/도메인을 한 줄로 둘 수 있다.
+- close-sub: 한 문장 또는 두 문장 (한국어 60자 이내). 담당자에게 하는 말이므로 `~습니다`나 `~바랍니다`로 끝낸다. 이메일/도시/도메인을 한 줄로 둘 수 있다.
 - close-links 3개: 영문 또는 한글, letter-spacing 2px, uppercase. `border-bottom: 2px solid var(--red)`로 시각 강조. 링크 수 변경 가능 (2~4개 권장).
 
 ### 4.7 한국어 표기 원칙 (슬라이드 본문·답변 공통)
@@ -185,7 +185,7 @@
 - 주술 구조 정합. 주어와 술어가 의미상으로 맞물리게 쓴다. 한 문장 안에서 주어가 바뀌면 문장을 둘로 나눈다. 주어와 술어 사이가 너무 멀면 끊는다.
   - 무생물 주어가 영어식으로 동사를 직접 받는 구조 ("이 데이터는 ~를 보여준다")는 가능한 한 사람 또는 행위 주어로 다시 쓴다 ("이 데이터를 보면 ~다").
 - 간결한 명사구·동사구 선호. "~의 ~의 ~의" 3단 이상의 소유격 연결 금지. 형용사 4개 이상 누적 금지. 같은 의미를 두 번 쓰는 중복 표현(예: "기존의 종전 방식") 금지.
-- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
+- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 직접 인용, 사과, 감사와 끝인사는 예외로 높임말 `~습니다`를 쓴다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
 
 #### 4.7.1 반복 결함 차단 규칙
 
@@ -218,7 +218,7 @@
 
 Before (사용자 자연어 브리프)
 
-> "우리 회사 작년 재무 핵심 지표 6개를 한 슬라이드로 정리해줘. ARR 12.4M 달러(2년 전 2.7M에서 상승), 순이익률 18%, 고객 48곳, LTV/CAC 4.2배, 보유 현금 8.2M 달러, FY27 매출 목표 18M 달러."
+> "우리 회사 작년 재무 핵심 지표 6개를 한 슬라이드로 정리해줘. ARR 12.4M 달러(2년 전 2.7M에서 상승), 순이익률 18%, 고객 48곳, LTV/CAC 4.2배, 보유 현금 8.2M 달러, FY27 ARR 목표 18M 달러."
 
 After (재무 그리드 레이아웃 슬라이드)
 
@@ -239,7 +239,7 @@ After (재무 그리드 레이아웃 슬라이드)
     <div class="fin-cell">
       <div class="fc-num">18%</div>
       <div class="fc-label">순이익률</div>
-      <div class="fc-body">매출 총이익의 35%를 R&D에 다시 투자하면서도 6분기 연속 흑자를 냄.</div>
+      <div class="fc-body">매출 총이익의 35%를 R&D에 다시 투자하면서도 6분기 연속 흑자를 기록함.</div>
       <div class="fc-micro">EBITDA는 FY25 Q1부터 흑자임.</div>
     </div>
     <div class="fin-cell">
@@ -262,7 +262,7 @@ After (재무 그리드 레이아웃 슬라이드)
     </div>
     <div class="fin-cell">
       <div class="fc-num">$18M</div>
-      <div class="fc-label">FY27 매출 목표</div>
+      <div class="fc-label">FY27 ARR 목표</div>
       <div class="fc-body">가중 파이프라인과 현재 수주 속도로 추정한 2027년 말 ARR임. 올해보다 45% 많음.</div>
       <div class="fc-micro">출처: 사내 재무팀 분석, 2026년 4월</div>
     </div>
@@ -396,7 +396,7 @@ After (재무 그리드 레이아웃 슬라이드)
 
 1. 모든 본문 슬라이드에 `data-index`가 0부터 정확히 매겨져 있는가.
 2. 모든 데이터·차트·그리드 슬라이드에 `출처:` 또는 fc-micro 형식 출처 한 줄이 있는가.
-3. 모든 디스플레이 헤드라인이 짧은 외침(단어 1~3개 또는 30~50자 한 문장)이고 종결이 `~함` / `~임`인가. 콘텐츠 장 서브타이틀은 명사형이고, 헤드라인 top 54px, 서브타이틀 top 162px(Pretendard 700 1.5cqw `--dark`, 콘텐츠 시작선 48px 위, 한 줄 헤드라인과 43px 간격), 헤더 블록 189px, 콘텐츠 영역 243~828px가 모든 콘텐츠 장에서 같은가. 콘텐츠 장 헤드라인이 1600 기준 한 줄(약 32자 이내)에 들어가는가.
+3. 모든 디스플레이 헤드라인이 짧은 외침(단어 1~3개 또는 20~40자 한 문장)인가. 종결은 `~함` / `~임`이고 직접 인용과 감사만 `~습니다`인가. 콘텐츠 장 서브타이틀은 명사형이고, 헤드라인 top 54px, 서브타이틀 top 162px(Pretendard 700 1.5cqw `--dark`, 콘텐츠 시작선 48px 위, 한 줄 헤드라인과 43px 간격), 헤더 블록 189px, 콘텐츠 영역 243~828px가 모든 콘텐츠 장에서 같은가. 콘텐츠 장 헤드라인이 1600 기준 한 줄(약 32자 이내)에 들어가는가.
 4. 본문 카피에 em dash(U+2014)와 en dash(U+2013)가 0개인가. (CSS의 `\2014` 디자인 토큰은 별도)
 5. italic·기울임체(`<em>`, `<i>`, `font-style: italic`)가 0개인가.
 6. 모든 `font-family`가 `Pretendard Variable`/`Pretendard` 스택 하나이고, 디스플레이 800, 본문 400, 라벨 600 위계를 따르는가. 슬라이드 안에 쪽 번호, 진행 막대, 진행 점이 없는가. 주석과 출처는 12px인가.
@@ -437,27 +437,28 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
 ### 10.3 데코레이션 매핑
 
+- 글자 크기: HTML은 1600px 폭 기준이므로 1px은 0.6pt, 1cqw는 9.6pt다. 헤드라인 35pt, 서브타이틀 14pt, 본문 9~13pt, 라벨 9~11pt, 출처 7pt로 옮긴다.
 - hero-title 회전: 텍스트 박스에 `rotation = -4` (또는 -5, +2) 도 단위. Pretendard가 없는 환경에서는 맑은 고딕으로 폴백되며 회전은 그대로 살아남는다.
 - 빨간 외침 슬라이드: 슬라이드 배경 fill `--red`, 본문 흰색, 다층 그림자는 PPTX의 텍스트 그림자(`text_shadow`)로 단순화 (한 단계만 적용).
 - 그리드 카드 보더: 셀마다 `shape.line.color.rgb = --dark`, `shape.line.width = Pt(1.5)`. 외곽 그룹에 `Pt(3)` 보더 추가.
-- 회전된 stat-big / close-big: 텍스트 박스 `rotation = -5` 또는 `-6`. 폰트 사이즈는 슬라이드 폭의 30~40% 수준 (예: 200~280pt).
+- 회전된 stat-big / close-big: 텍스트 박스 `rotation = -5` 또는 `-6`. 폰트 사이즈는 슬라이드 폭의 30~40% 수준 (stat-big 192pt, close-big 156pt).
 - 슬라이드 안에는 쪽 번호와 진행 표시를 두지 않는다. 쪽수는 조작 바에만 보이고, PPTX에서는 PowerPoint 자체의 쪽 표시에 맡긴다.
-- 출처: 좌하단 텍스트 박스, 8~9pt, `--dark` opacity 0.5.
+- 출처: 좌하단 텍스트 박스, 7pt, `--dark` opacity 0.5.
 
 ### 10.4 레이아웃 매핑 (10개)
 
 | HTML 레이아웃 | PPTX 구현 |
 |---|---|
-| 표지 (hero) | 흰 배경. 좌상단 hero-meta 라벨, 중앙에 회전된 3단 디스플레이 (1줄 검정 -180pt, 2줄 빨강 -240pt -4deg, 3줄 검정 -200pt +2deg), 우하단 tag-label/tag-body 박스 |
-| 빨간 외침 | 배경 fill `--red`, 큰 인용 한 줄 (Pretendard 800 70~90pt, 흰색), 그 아래 작은 출처 (Pretendard 14pt, opacity 0.85) |
+| 표지 (hero) | 흰 배경. 좌상단 hero-meta 라벨, 중앙에 회전된 3단 디스플레이 (1줄 검정 132pt, 2줄 빨강 156pt -4deg, 3줄 검정 120pt +2deg), 우하단 tag-label/tag-body 박스 |
+| 빨간 외침 | 배경 fill `--red`, 큰 인용 한 줄 (Pretendard 800 54pt, 흰색), 그 아래 작은 출처 (Pretendard 10pt, opacity 0.85) |
 | 경영진 요약 | 공통 헤더 블록(헤드라인 Pretendard 800 + `--dark` 굵은 명사형 서브타이틀, 높이 고정) + 본문 2열 + 하단 3셀 KPI 그리드 (외곽 2pt 보더, 내부 1pt 보더) |
-| 재무 그리드 | 3×2 또는 2×3 셀 표. 각 셀: 큰 숫자(Pretendard 800 40pt, --red) → 영문 라벨(Pretendard 600 9pt uppercase) → 본문(Pretendard 400 11pt) → micro(Pretendard 600 9pt opacity 0.5) |
-| 빅 스탯 | 회전된 거대 숫자(Pretendard 800 240pt -6deg, --red), 그 아래 stat 3개를 가로로 배치, 컨텍스트 한 줄 |
-| 서비스 카드 | 2×2 카드. 각 카드 보더 1.5pt --dark. nth-child 2번/3번 fill `--light`. 카드 안 우상단 큰 번호(Pretendard 800 36pt --red), 좌상단 영문 라벨, 제목, 본문, 불릿 4개 |
+| 재무 그리드 | 3×2 또는 2×3 셀 표. 각 셀: 큰 숫자(Pretendard 800 38pt, --red) → 라벨(Pretendard 600 11pt uppercase) → 본문(Pretendard 400 11pt) → micro(Pretendard 400 7pt opacity 0.55) |
+| 빅 스탯 | 회전된 거대 숫자(Pretendard 800 192pt -6deg, --red), 그 아래 stat 3개를 가로로 배치, 컨텍스트 한 줄 |
+| 서비스 카드 | 2×2 카드. 각 카드 보더 1.5pt --dark. nth-child 2번/3번 fill `--light`. 카드 안 우상단 큰 번호(Pretendard 800 26pt --red), 좌상단 영문 라벨, 제목, 본문, 불릿 4개 |
 | 로드맵 (다크) | 배경 fill `--dark`, 글자 흰색. 가로 라인 + 4개 14px 원형 노드. 활성 노드 fill 흰색 + 빨간 보더 + 빨간 글로우 (PPTX는 글로우 효과를 단순한 빨간 외곽선 2pt로 대체) |
 | 핵심 가치 (pillars) | 풀 폭 3열. 짝수 기둥 fill `--light`, 홀수 기둥 fill `--bg`. 기둥 사이 3pt --dark vertical line |
 | 글로벌 네트워크 | 공통 헤더 블록 + 2×2 카드. 각 카드 보더 2pt --dark, fill `--bg`. 도시명은 Pretendard 800 24pt --dark, 라벨은 Pretendard 600 uppercase --red |
-| 마무리 (close) | 흰 배경. 회전된 빨간 거대 단어 1개(Pretendard 800 200pt -5deg --red), 그 아래 부제(Pretendard 400 16pt), 그 아래 링크 3개(Pretendard 600 11pt uppercase, 빨간 하단 보더) |
+| 마무리 (close) | 흰 배경. 회전된 빨간 거대 단어 1개(Pretendard 800 156pt -5deg --red), 그 아래 부제(Pretendard 400 11pt), 그 아래 링크 3개(Pretendard 600 9pt uppercase, 빨간 하단 보더) |
 
 ### 10.5 콘텐츠 규칙 재적용
 

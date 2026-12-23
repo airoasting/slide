@@ -81,7 +81,7 @@
   </div>
   <div class="mobile-drawer-section">
     <span class="mobile-filter-label">컬러</span>
-    <div class="filter-group mobile-filter-chips" data-filter="scheme">
+    <div class="filter-group mobile-filter-chips" data-filter="scheme" role="group" aria-label="컬러로 고르기">
       <button class="chip is-active" data-value="all">전체</button>
       <button class="chip" data-value="light">밝은</button>
       <button class="chip" data-value="dark">어두운</button>
@@ -89,12 +89,20 @@
     </div>
   </div>
   <div class="mobile-drawer-section">
-    <span class="mobile-filter-label">격식</span>
-    <div class="filter-group mobile-filter-chips" data-filter="formality">
-      <button class="chip is-active" data-value="all">전체</button>
-      <button class="chip" data-value="low">캐주얼</button>
-      <button class="chip" data-value="medium">중간</button>
-      <button class="chip" data-value="high">정중</button>
+    <span class="mobile-filter-label">용도</span>
+    <div class="filter-group mobile-filter-chips" data-filter="group" role="group" aria-label="용도로 고르기">
+      <button class="chip is-active" data-value="all" aria-pressed="true">전체</button>
+      <button class="chip" data-value="strategy" aria-pressed="false">전략 보고</button>
+      <button class="chip" data-value="board" aria-pressed="false">이사회</button>
+      <button class="chip" data-value="result" aria-pressed="false">실적</button>
+      <button class="chip" data-value="data" aria-pressed="false">데이터 리포트</button>
+      <button class="chip" data-value="research" aria-pressed="false">리서치</button>
+      <button class="chip" data-value="people" aria-pressed="false">사내 소통</button>
+      <button class="chip" data-value="ir" aria-pressed="false">투자 유치</button>
+      <button class="chip" data-value="keynote" aria-pressed="false">키노트</button>
+      <button class="chip" data-value="brand" aria-pressed="false">브랜드 제안</button>
+      <button class="chip" data-value="magazine" aria-pressed="false">매거진</button>
+      <button class="chip" data-value="retro" aria-pressed="false">레트로</button>
     </div>
   </div>
 </aside>
@@ -185,20 +193,28 @@
         </svg>
         <input id="searchInput" type="text" placeholder="이름, 분위기, 용도로 검색…" autocomplete="off" />
       </label>
-      <div class="filter-group" data-filter="scheme">
+      <div class="filter-group" data-filter="scheme" role="group" aria-label="컬러로 고르기">
         <span class="filter-label">컬러</span>
         <button class="chip is-active" data-value="all">전체</button>
         <button class="chip" data-value="light">밝은</button>
         <button class="chip" data-value="dark">어두운</button>
         <button class="chip" data-value="mixed">혼합</button>
       </div>
-      <div class="filter-group" data-filter="formality">
-        <span class="filter-label">격식</span>
-        <button class="chip is-active" data-value="all">전체</button>
-        <button class="chip" data-value="low">캐주얼</button>
-        <button class="chip" data-value="medium">중간</button>
-        <button class="chip" data-value="high">정중</button>
-      </div>
+    </div>
+    <div class="filter-group filter-group-use" data-filter="group" role="group" aria-label="용도로 고르기">
+      <span class="filter-label">용도</span>
+      <button class="chip is-active" data-value="all" aria-pressed="true">전체</button>
+      <button class="chip" data-value="strategy" aria-pressed="false">전략 보고</button>
+      <button class="chip" data-value="board" aria-pressed="false">이사회</button>
+      <button class="chip" data-value="result" aria-pressed="false">실적</button>
+      <button class="chip" data-value="data" aria-pressed="false">데이터 리포트</button>
+      <button class="chip" data-value="research" aria-pressed="false">리서치</button>
+      <button class="chip" data-value="people" aria-pressed="false">사내 소통</button>
+      <button class="chip" data-value="ir" aria-pressed="false">투자 유치</button>
+      <button class="chip" data-value="keynote" aria-pressed="false">키노트</button>
+      <button class="chip" data-value="brand" aria-pressed="false">브랜드 제안</button>
+      <button class="chip" data-value="magazine" aria-pressed="false">매거진</button>
+      <button class="chip" data-value="retro" aria-pressed="false">레트로</button>
     </div>
   </div>
 </section>
@@ -264,9 +280,9 @@
       <div class="guide-step">
         <div class="guide-step-num">01</div>
         <div>
-          <h3>분위기로 좁히기</h3>
-          <p>상단 검색창에 "이사회", "매거진", "워크숍"처럼 떠오르는 단어를 입력하거나, <strong>컬러</strong>·<strong>격식</strong> 필터로 후보를 좁힙니다.</p>
-          <p class="note">예: 정중한 IR 발표라면 격식 "정중", 컬러 "어두운"을 선택하면 무게감 있는 후보만 남습니다.</p>
+          <h3>용도로 좁히기</h3>
+          <p>상단 검색창에 "이사회", "매거진", "워크숍"처럼 떠오르는 단어를 입력하거나, <strong>용도</strong>·<strong>컬러</strong> 필터로 후보를 좁힙니다.</p>
+          <p class="note">예: 투자 설명회라면 용도 "투자 유치"를 고르면 5종만 남습니다.</p>
         </div>
       </div>
 
@@ -282,8 +298,8 @@
       <div class="guide-step">
         <div class="guide-step-num">03</div>
         <div>
-          <h3>카드 클릭해 전체 스크린샷 보기</h3>
-          <p>카드를 누르면 상세 모달이 열리고, 해당 템플릿의 모든 스크린샷·분위기·적합한 용도가 정리되어 있습니다. 결정에 필요한 정보를 한 화면에 모았습니다.</p>
+          <h3>카드를 눌러 자세히 보기</h3>
+          <p>카드를 누르면 상세 모달이 열리고, 대표 슬라이드 3장과 분위기, 적합한 용도를 볼 수 있습니다. 나머지 장은 <strong>템플릿 열기</strong>를 누르면 모두 볼 수 있습니다.</p>
         </div>
       </div>
 
@@ -368,7 +384,7 @@
     // 비슷한 용도끼리 묶은 순서다. 전략 컨설팅 보고서가 맨 앞이다.
     // 전략과 경영 보고
     {slug:"consulting-deck", name:"전략 컨설팅 보고서", nameEn:"Strategy Consulting Report",
-      tagline:"딥 네이비 바탕, 충분한 여백, 액션 타이틀로 결론을 먼저 제시하는 전략 컨설팅 덱입니다.",
+      tagline:"흰 바탕에 딥 네이비 강조 장을 두고 액션 타이틀로 결론을 먼저 말하고, 폭포, 가치·용이성 버블, 간트, 민감도 차트로 근거를 쌓는 전략 컨설팅 덱입니다.",
       scheme:"mixed", formality:"high", density:"high", slides:16,
       mood:["전략적","권위 있는","구조적","데이터 중심","컨설팅"],
       occasion:["전략 보고서","경영진 발표","M&A 자문","컨설팅 산출물","이사회 발표"],
@@ -386,7 +402,7 @@
       occasion:["사업계획 시나리오 워크숍","경영전략회의","가격 정책 검토","투자 시점 의사결정","인력 계획 검토"],
       shots:[1, 5, 8], hasPrompt:true},
     {slug:"navy-gold", name:"격식형 전략 검토", nameEn:"Formal Strategy Review",
-      tagline:"남색 바탕에 금색 강조를 더한 격식형 디자인입니다. 이사회, IR, 정책 보고에 적합합니다.",
+      tagline:"남색 바탕에 금색 이중 괘선, 문서 머리, 각주 꼬리말을 갖춘 격식형 보고서 디자인입니다. 이사회, 투자심의, 정책 보고에 적합합니다.",
       scheme:"mixed", formality:"high", density:"high", slides:20,
       mood:["기관적인","신뢰감","사려 깊은","무게감 있는"],
       occasion:["IR 덱","컨설팅 산출물","이사회 발표","법무·정책 브리프"],
@@ -405,7 +421,7 @@
       shots:[1, 6, 8], hasPrompt:true},
     // 이사회와 리스크
     {slug:"horizon-board", name:"이사회 의결 문서", nameEn:"Board Resolution Paper",
-      tagline:"상아색 지면에 먹색 고딕 결론을 배치하고, 주홍 인장으로 의결 요청을 표시하는 이사회 문서입니다.",
+      tagline:"상아색 지면에 먹색 고딕 결론 문장을 배치하고, 주홍 인장으로 의결 요청을 표시하는 이사회 문서입니다.",
       scheme:"mixed", formality:"high", density:"high", slides:10,
       mood:["격식 있는","절제된","권위 있는","문서적","단단한"],
       occasion:["이사회 보고","중장기 전략 보고","자본 배분 계획","지주사 포트폴리오 재편","의결 요청 안건"],
@@ -436,7 +452,7 @@
       occasion:["분기 영업 실적 리뷰","CEO 파이프라인 점검","GTM 전략 회의","영업 포캐스트 콜","연간 영업 계획 중간 점검"],
       shots:[1, 3, 7], hasPrompt:true},
     {slug:"calm-classic", name:"연간 사업 검토", nameEn:"Annual Business Review",
-      tagline:"따뜻한 중립색과 클래식 서체로 정제되고 차분한 인상을 주는 디자인입니다.",
+      tagline:"따뜻한 본 페이퍼와 먹색 단계, 장 다이얼과 각주 꼬리말로 차분하면서도 근거가 촘촘한 경영 보고 디자인입니다.",
       scheme:"light", formality:"high", density:"low", slides:18,
       mood:["조용한","사려 깊은","우아한","웜 미니멀"],
       occasion:["투자 논제","화이트 페이퍼","어드바이저리 산출물","리서치 리포트"],
@@ -498,7 +514,7 @@
       shots:[1,3,5]},
     // 문서형 리서치와 에세이
     {slug:"bw-typo", name:"흑백 리서치 리포트", nameEn:"Monochrome Research Report",
-      tagline:"아이보리 지면에 흑색 활자만 사용해 색 없이 타이포그래피로 전달하는 덱입니다.",
+      tagline:"아이보리 지면에 먹 한 색으로 원장 머리, 근거 띠, 대괄호 각주를 갖춘 리서치 보고서 디자인입니다. 사용자 리서치 종합, 화이트페이퍼, 정책 보고에 적합합니다.",
       scheme:"light", formality:"high", density:"high", slides:18,
       mood:["절제된","문학적인","아카이브풍","장부 같은"],
       occasion:["사용자 리서치 합의문","화이트 페이퍼","롱폼 리포트","학술 덱"],
@@ -529,7 +545,7 @@
       occasion:["CEO 전 직원 타운홀","반기 결산 올핸즈","성과급과 보상 설명회","조직 개편 공지 미팅","본부장 사내 설명회"],
       shots:[1, 6, 9], hasPrompt:true},
     {slug:"newsroom-brief", name:"사내 뉴스레터", nameEn:"Company Newsletter",
-      tagline:"신문 용지에 제호와 단 괘선, 세리프 헤드라인으로 월간 소식을 1면처럼 편집한 사내 브리핑입니다.",
+      tagline:"신문 용지에 제호와 단 괘선, 굵은 고딕 헤드라인으로 월간 소식을 1면처럼 편집한 사내 브리핑입니다.",
       scheme:"light", formality:"medium", density:"high", slides:10,
       mood:["신문 지면","단정한","밀도 있는","신뢰감 있는","사내 소통"],
       occasion:["대표이사 월간 레터","전 직원 월간 브리핑","타운홀 미팅","분기 실적 사내 공유","사내 뉴스레터"],
@@ -541,19 +557,19 @@
       occasion:["주민 설명회","지자체·의회 보고","가맹점주 설명회","이해관계자 브리핑","정책 변경 안내"],
       shots:[1, 4, 8], hasPrompt:true},
     {slug:"ticket-workshop", name:"워크숍 결과 보고", nameEn:"Workshop Readout",
-      tagline:"과제 하나를 구멍 뚫린 번호표 한 장으로 걸어, 워크숍에서 남긴 것과 멈춘 것을 개수로 보여 주는 결과 보고서입니다.",
+      tagline:"과제 하나를 번호표 한 장으로 표시해, 워크숍에서 확정한 과제와 중단한 과제를 개수로 보여 주는 결과 보고서입니다.",
       scheme:"light", formality:"medium", density:"medium", slides:10,
       mood:["정돈된","차분한","기록적인","참여적","또렷한"],
       occasion:["임원 오프사이트 결과 공유","리더십 워크숍 플레이북","전략 워크숍 사전 자료","퍼실리테이션 결과 보고","조직 진단 워크숍"],
       shots:[1, 4, 7], hasPrompt:true},
     {slug:"postit-board", name:"아이디어 워크숍 보드", nameEn:"Idea Workshop Board",
-      tagline:"파스텔 포스트잇과 손글씨가 특징인 디자인입니다. 브레인스토밍, 워크숍에 적합합니다.",
+      tagline:"파스텔 포스트잇과 압정, 굵은 고딕 글자가 특징인 디자인입니다. 브레인스토밍, 워크숍에 적합합니다.",
       scheme:"light", formality:"low", density:"high", slides:10,
       mood:["유쾌한","크리에이티브","따뜻한","의도된 흐트러짐","워크숍"],
       occasion:["브레인스토밍 / 워크숍","에이전시 크레덴셜","디자인 씽킹 세션","아이데이션 피치"],
       shots:[1,4,8]},
     {slug:"pin-note", name:"메모 보드 발표", nameEn:"Pinned Note Deck",
-      tagline:"황색 메모지에 핀 도안과 손글씨를 더한 수공예풍 디자인입니다.",
+      tagline:"황색 메모지에 안전핀 도안과 굵은 고딕 글자를 더한 수공예풍 디자인입니다.",
       scheme:"light", formality:"medium", density:"medium", slides:11,
       mood:["수공예적인","핸드메이드","따뜻한","사색적인","문학적인"],
       occasion:["개성 있는 리서치 결과","정성 리포트","창업자 회고","크리에이터 에세이 덱"],
@@ -597,20 +613,20 @@
       occasion:["CEO 타운홀","전사 발표","연말 성과 공유","전략 전환 선포","신년 키노트"],
       shots:[1, 4, 8], hasPrompt:true},
     {slug:"vista-cinema", name:"10년 비전 발표", nameEn:"10-year Vision Keynote",
-      tagline:"흑색 레터박스 무대에 차가운 청백색 하나로 10년 비전을 장면 단위로 상영하는 키노트입니다.",
+      tagline:"흑색 레터박스 무대에 차가운 청백색 하나로 10년 비전을 장면 단위로 구성한 키노트입니다.",
       scheme:"dark", formality:"high", density:"medium", slides:10,
       mood:["시네마틱","장엄한","절제된","서사적","확신 있는"],
       occasion:["창업자 비전 발표","중장기 전략 선포","전략 파트너 설명회","임직원 타운홀","투자 유치 키노트"],
       shots:[1, 4, 8], hasPrompt:true},
     // 브랜드와 크리에이티브 제안
     {slug:"forest-green", name:"브랜드 전략 제안", nameEn:"Brand Strategy Proposal",
-      tagline:"짙은 녹색 바탕에 크림색 글자를 쓴 디자인입니다. 자연, 웰니스 브랜드에 적합합니다.",
+      tagline:"짙은 숲 녹색과 크림색 장을 번갈아 쓰고 빨강 하나로 결론을 짚는 디자인입니다. 나이테 진행 표시와 빨간 줄기 괘선이 장의 흐름을 이끌어 브랜드 전환, 자문 보고에 적합합니다.",
       scheme:"mixed", formality:"medium-high", density:"medium", slides:17,
       mood:["유기적인","사려 깊은","따뜻한","문학적인","자연적인"],
       occasion:["지속가능성 브랜드","웰니스 브랜드","아웃도어 / 자연 제품","와이너리·레스토랑"],
       shots:[1,4,8]},
     {slug:"black-yellow", name:"브랜드 리뉴얼 제안", nameEn:"Rebrand Proposal",
-      tagline:"흑색 바탕에 황색 글자를 쓴 고대비 디자인입니다. 디자인 스튜디오의 강렬한 인상입니다.",
+      tagline:"흑색 바탕에 황색 글자를 쓴 고대비 디자인입니다. 재단선과 스펙 머리로 디자인 스튜디오의 제안서 인상을 만듭니다.",
       scheme:"dark", formality:"medium", density:"medium", slides:18,
       mood:["일렉트릭","대담한","그래픽","디자인 주도","고대비"],
       occasion:["디자인 스튜디오 크레덴셜","에이전시 피치","브랜드 쇼케이스","패션·스니커 브랜드"],
@@ -634,7 +650,7 @@
       occasion:["문화 비평","매니페스토","커뮤니티 / 시민 덱","캠페인 피치"],
       shots:[1,4,8]},
     {slug:"olive-modern", name:"제품 출시 리뷰", nameEn:"Product Launch Review",
-      tagline:"올리브색 바탕에 크림과 주황 강조색을 쓴 디자인입니다. 건축, 인테리어, 공예 브랜드에 적합합니다.",
+      tagline:"올리브 녹색 바탕에 크림 밝은 장과 주황 강조를 쓴 제품 리뷰 디자인입니다. 재단 매트 격자와 자 눈금 머리가 특징이며, 제품 출시 점검, 공방과 디자인 브랜드 보고에 적합합니다.",
       scheme:"mixed", formality:"medium", density:"medium", slides:17,
       mood:["웜 모던","사려 깊은","촉각적인","미드센추리"],
       occasion:["디자인 스튜디오 크레덴셜","건축·인테리어 브랜드","세라믹·공예 브랜드"],
@@ -679,6 +695,23 @@
       shots:[1,4,8]}
   ];
 
+  // 용도 묶음. TEMPLATES의 순서가 곧 묶음 순서라서, 각 묶음의 첫 템플릿만 적는다. words는 검색에만 쓰는 비슷한 말이다.
+  const GROUPS = [
+    {key:'strategy', first:'consulting-deck', words:'전략과 경영 보고 기획안 품의 보고서'},
+    {key:'board', first:'horizon-board', words:'이사회와 리스크 투자안 투자 승인 품의 결재 의결 안건'},
+    {key:'result', first:'quarter-trace', words:'실적과 운영 숫자 매출 결산 월간 주간 보고'},
+    {key:'data', first:'figure-report', words:'데이터 리서치 리포트 통계 시장 조사 분석'},
+    {key:'research', first:'bw-typo', words:'문서형 리서치와 에세이 논문 교육 강의'},
+    {key:'people', first:'sand-diagram', words:'조직과 사내 소통, 워크숍 인사 채용 교육 전사'},
+    {key:'ir', first:'roadshow-tape', words:'투자 유치와 IR 피치 투자자 사업계획서 스타트업'},
+    {key:'keynote', first:'keynote-mono', words:'키노트와 비전 연설 신년사 컨퍼런스'},
+    {key:'brand', first:'forest-green', words:'브랜드와 크리에이티브 제안서 마케팅 캠페인 광고 영업 제안'},
+    {key:'magazine', first:'dark-magazine', words:'매거진 잡지 화보'},
+    {key:'retro', first:'neon-pixel', words:'레트로와 놀이 복고 게임'},
+  ];
+  let groupAt = GROUPS[0];
+  TEMPLATES.forEach(t => { groupAt = GROUPS.find(g => g.first === t.slug) || groupAt; t.group = groupAt; });
+
   // Normalize formality buckets
   const formalityBucket = (f) => {
     if (!f) return 'medium';
@@ -707,7 +740,7 @@
   const visibleCountEl2 = document.getElementById('visibleCount2');
 
   totalSlidesEl.textContent = TEMPLATES.reduce((s, t) => s + (t.slides || 0), 0);
-  fetch('./index.json').then(r => r.json()).then(j => { const n = (j.templates || j).reduce((s, t) => s + (t.slide_count || 0), 0); if (n) totalSlidesEl.textContent = n; }).catch(() => {});
+  fetch('./index.json').then(r => r.json()).then(j => { const n = (j.templates || j).reduce((s, t) => s + (t.slide_count || 0), 0); if (n) totalSlidesEl.textContent = n; (j.templates || []).forEach(t => { const i = TEMPLATES.findIndex(x => x.slug === t.slug); if (cards[i]) cards[i].dataset.search += ' ' + (t.aliases || []).join(' ').toLowerCase(); }); }).catch(() => {});
 
   // -------- FEATURED SECTION (5 templates) --------
   (function renderFeatured() {
@@ -1028,8 +1061,11 @@
     const card = document.createElement('article');
     card.className = 'card';
     card.dataset.scheme = t.scheme;
-    card.dataset.formality = formalityBucket(t.formality);
-    const haystack = [t.name, t.nameEn, t.tagline, ...(t.mood || []), ...(t.occasion || [])].join(' ').toLowerCase();
+    card.dataset.group = t.group.key;
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `${t.name} 자세히 보기`);
+    const haystack = [t.name, t.nameEn, t.tagline, ...(t.mood || []), ...(t.occasion || []), t.group.words].join(' ').toLowerCase();
     card.dataset.search = haystack;
 
     const total = String(TEMPLATES.length).padStart(2, '0');
@@ -1082,6 +1118,11 @@
     splitTextToChars(card.querySelector('.card-name'));
 
     card.addEventListener('click', () => openModal(t, i));
+    card.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      openModal(t, i);
+    });
     grid.appendChild(card);
     return card;
   });
@@ -1103,15 +1144,18 @@
   cards.forEach(c => io.observe(c));
 
   // -------- FILTERS --------
-  const state = { scheme: 'all', formality: 'all', q: '' };
+  const state = { scheme: 'all', group: 'all', q: '' };
+  // 띄어 쓴 낱말은 모두 들어맞아야 한다. 어느 템플릿에나 해당하는 말(PPT, 템플릿)은 빼고 찾는다.
+  const queryWords = (q) => q.split(/\s+/).filter(w => w && !/^(ppt|pptx|파워포인트|슬라이드|템플릿|발표자료)$/.test(w));
 
   function applyFilter() {
     let visible = 0;
+    const words = queryWords(state.q);
     cards.forEach(card => {
       const matchScheme = state.scheme === 'all' || card.dataset.scheme === state.scheme;
-      const matchFormality = state.formality === 'all' || card.dataset.formality === state.formality;
-      const matchSearch = !state.q || card.dataset.search.includes(state.q);
-      const show = matchScheme && matchFormality && matchSearch;
+      const matchGroup = state.group === 'all' || card.dataset.group === state.group;
+      const matchSearch = words.every(w => card.dataset.search.includes(w));
+      const show = matchScheme && matchGroup && matchSearch;
       card.classList.toggle('hidden', !show);
       if (show) visible++;
     });
@@ -1128,6 +1172,7 @@
         document.querySelectorAll(`.filter-group[data-filter="${key}"]`).forEach(g => {
           g.querySelectorAll('.chip').forEach(c => {
             c.classList.toggle('is-active', c.dataset.value === value);
+            c.setAttribute('aria-pressed', String(c.dataset.value === value));
           });
         });
         state[key] = value;
@@ -1147,6 +1192,34 @@
       searchInputs.forEach(other => { if (other !== e.target) other.value = value; });
       applyFilter();
     });
+  });
+
+  // -------- 창의 초점 --------
+  // 창을 열면 닫기 버튼으로 초점을 옮기고, Tab이 창 안에서만 돌게 하고, 닫으면 창을 연 자리로 되돌린다.
+  const focusStack = [];
+  function holdFocus(dialog) {
+    if (!focusStack.some(f => f.dialog === dialog)) focusStack.push({ dialog, back: document.activeElement });
+    // 창이 나타나는 전환이 끝나기 전에는 초점을 받지 못할 수 있어 두 번 시도한다.
+    const close = dialog.querySelector('.modal-close');
+    const focus = () => { if (!dialog.contains(document.activeElement)) close.focus({ preventScroll: true }); };
+    focus();
+    setTimeout(focus, 80);
+  }
+  function releaseFocus(dialog) {
+    const i = focusStack.findIndex(f => f.dialog === dialog);
+    if (i < 0) return;
+    const [{ back }] = focusStack.splice(i, 1);
+    if (back && back.isConnected) back.focus({ preventScroll: true });
+  }
+  document.addEventListener('keydown', (e) => {
+    const top = focusStack[focusStack.length - 1];
+    if (e.key !== 'Tab' || !top) return;
+    const all = [...top.dialog.querySelectorAll('a[href], button, input, [tabindex="0"]')].filter(el => el.offsetParent);
+    const first = all[0], last = all[all.length - 1], now = document.activeElement;
+    if (!top.dialog.contains(now) || (e.shiftKey ? now === first : now === last)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    }
   });
 
   // -------- MODAL --------
@@ -1205,6 +1278,7 @@
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     modal.scrollTop = 0;
+    holdFocus(modal);
     modalCard.querySelector('.modal-close').addEventListener('click', closeModal);
     for (const promptBtn of modalCard.querySelectorAll('[data-prompt-slug]')) {
       promptBtn.addEventListener('click', (e) => {
@@ -1215,6 +1289,7 @@
   }
 
   function closeModal() {
+    releaseFocus(modal);
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     if (!promptModal.classList.contains('is-open') && !guideModal.classList.contains('is-open')) {
@@ -1255,6 +1330,7 @@
     promptModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     promptModal.scrollTop = 0;
+    holdFocus(promptModal);
     promptCard.querySelector('.prompt-body').scrollTop = 0;
     currentPromptText = '';
 
@@ -1276,6 +1352,7 @@
   }
 
   function closePrompt() {
+    releaseFocus(promptModal);
     promptModal.classList.remove('is-open');
     promptModal.setAttribute('aria-hidden', 'true');
     if (!modal.classList.contains('is-open') && !guideModal.classList.contains('is-open')) {
@@ -1337,8 +1414,10 @@
     guideModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     guideModal.scrollTop = 0;
+    holdFocus(guideModal);
   }
   function closeGuide() {
+    releaseFocus(guideModal);
     guideModal.classList.remove('is-open');
     guideModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';

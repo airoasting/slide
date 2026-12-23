@@ -3,24 +3,20 @@
   "name": "픽셀 게임 발표",
   "tagline": "어두운 우주 배경에 네온 픽셀 아트를 쓴 디자인입니다. 게임형 발표에 적합합니다.",
   "mood": [
-    "retro-tech",
-    "playful",
-    "cyberpunk",
-    "energetic"
+    "미래적인",
+    "네온",
+    "게임풍의"
   ],
   "occasion": [
-    "gaming pitch",
-    "hackathon demo",
-    "web3 / crypto deck",
-    "indie product launch",
-    "developer tools",
-    "synthwave brand"
+    "게임 발표",
+    "개발자 도구 소개",
+    "해커톤 시연",
+    "기술 강연"
   ],
   "tone": [
-    "geeky",
-    "neon",
-    "rebellious",
-    "sci-fi"
+    "개성 있는",
+    "기술적인",
+    "역동적인"
   ],
   "formality": "low",
   "density": "medium",
@@ -38,8 +34,8 @@
     "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
   "scheme": "dark",
-  "best_for": "Anything that should feel like a CRT screen at 2am: cyberpunk, gaming, web3, indie dev tools, hackathon demos. Just as good for a tech talk that wants to lean into nostalgic-digital craft, a synthwave brand deck, or a creative review that wants to feel like a console.",
-  "avoid_for": "Contexts where the dark neon palette would actively work against the message, quiet institutional finance disclosures, healthcare patient-facing materials, traditional luxury.",
+  "best_for": "게임, 개발자 도구, 해커톤 시연처럼 디지털 화면의 분위기를 살리는 발표에 적합함.",
+  "avoid_for": "금융 공시, 환자 대상 의료 자료, 전통 고급 브랜드 자료에는 맞지 않음.",
   "slide_count": 10,
   "navigation": "inline keyboard handler with on-page nav dots and slide counter",
   "aliases": [

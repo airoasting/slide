@@ -7,7 +7,7 @@
 - HTML (기본값): 본 템플릿과 동일한 단일 HTML 파일.
 - PPTX: 사용자가 ".pptx", "파워포인트", "PPT", "deck"으로 명시할 때 §10 규칙에 따라 `.pptx`를 만든다. 형식 미명시 시 HTML로 답하고, 같은 내용을 PPTX로도 받고 싶은지 한 줄로 묻는다.
 
-세 가지 원칙. (1) 단일 산출물 한 파일로 돌려준다. 외부 파일 분리·새 폰트·새 색 도입 금지. (2) 콘텐츠는 디자인 시스템·프로덕트 디자인 톤. 양각/음각 그림자가 만드는 촉각적 인터페이스 무드를 보존한다. (3) 요청 범위만 수정하고 나머지는 손대지 않는다.
+세 가지 원칙. (1) 단일 산출물 한 파일로 돌려준다. 외부 파일 분리·새 폰트·새 색 도입 금지. (2) 콘텐츠는 디자인 리뷰를 임원에게 보고하는 말투로 쓴다. 비유와 감성 문구를 쓰지 않고, 덱 전체를 한 주제(무엇을 바꿨고, 결과가 어떻고, 무엇을 승인받는지)로 잇는다. 양각/음각 그림자가 만드는 촉각적 인터페이스 무드를 보존한다. (3) 요청 범위만 수정하고 나머지는 손대지 않는다.
 
 ## 2. 디자인 시스템 (불변)
 
@@ -19,7 +19,7 @@
 --bg-deep:   #DDE3EB   /* 약간 깊은 캔버스 */
 --fg:        #2D3748   /* 본문 잉크 */
 --fg-soft:   #4A5568   /* 약화 텍스트 */
---fg-mute:   #718096   /* 메타, 라벨 */
+--fg-mute:   #596780   /* 메타, 라벨 */
 --hi:        #FFFFFF   /* 하이라이트(양각 빛) */
 --sh:        #A3B1C6   /* 그림자(양각 어둠) */
 --sh-soft:   #C5D2E3   /* 음각 그림자 */
@@ -27,16 +27,16 @@
 --indigo:        #5B6FED      /* 1차 액센트 */
 --indigo-deep:   #4453C4
 --coral:         #F4A261      /* 2차 액센트 */
---coral-deep:    #E07A3C
+--coral-deep:    #A8480F
 --mint:          #43AA8B      /* 3차 액센트 */
---mint-deep:     #2F8068
+--mint-deep:     #256B56
 --lavender:      #9D7FE0      /* 4차 액센트 */
---lavender-deep: #7A5BC4
+--lavender-deep: #6E4FB8
 --sky:           #5BC0EB      /* 5차 액센트 */
 --sky-deep:      #3996BE
 ```
 
-위 변수만 사용한다. 5 액센트(indigo/coral/mint/lavender/sky)는 그라데이션 fill 안에서만 쓴다. 본 템플릿의 핵심은 캔버스 자체와 그림자가 만드는 깊이감이다. 새 hex(빨강·노랑) 도입 금지.
+위 변수만 사용한다. 5 액센트(indigo/coral/mint/lavender/sky)는 그라데이션 fill 안에서만 쓴다. 글자에는 옅은 액센트를 쓰지 않는다. 숫자, 강조 단어, `.gradient` 글자는 `-deep` 색(캔버스 대비 4.5대 1 이상)만 쓰고, 흰 글자가 놓이는 원과 버튼의 바탕도 `-deep` 색이다. 본 템플릿의 핵심은 캔버스 자체와 그림자가 만드는 깊이감이다. 새 hex(빨강·노랑) 도입 금지.
 
 추가로 뉴모피즘 그림자 토큰이 정의돼 있다.
 
@@ -61,6 +61,7 @@
   - 디스플레이: 표지 h1 Pretendard 800 `clamp(3.4rem, 8.5cqw, 7.5rem)`. 레이아웃 안의 h2와 카드 제목(h3, h4)은 700, 인용문은 600. 콘텐츠 장 헤드라인 `.hd-title`은 700 45px(2.8cqw)이고 `.em` 강조 단어만 800. 다이얼과 KPI의 큰 숫자는 800.
   - 본문: Pretendard 400 `clamp(0.95rem, 1.3cqw, 1.15rem)`. 서브타이틀 `.hd-sub`는 700 24px(1.5cqw), `--fg`, 자간 -0.015em.
   - 라벨(`--font-mono` 역할의 chip, meta, KPI 라벨, num, tag): Pretendard 500~600, 대문자, `font-variant-numeric: tabular-nums`. 1600×900에서 15px 아래로 내려가지 않는다.
+  - 읽기 크기(1600 기준): 콘텐츠 장 본문 20~23px, 카드 라벨 22px, 통계 큰 숫자 76px, chip 18px, 보조 라벨 16~18px. 카드와 단계는 콘텐츠 영역의 3분의 2 이상을 채운다(통계 카드 최소 높이 440px, 3 표면 카드 420px).
   - 주석과 출처(`.ft`): Pretendard 400, 12px(`0.75cqw`), `--fg-mute`. 15px 미만은 주석에만 허용한다.
 - 다른 글꼴(Inter, Manrope, DM Sans, Poppins, Noto Sans 등)을 섞지 않고 새 글꼴 import를 추가하지 않는다.
 - 디스플레이 letter-spacing: -0.02em (살짝 좁게). 디스플레이 line-height: 1.05~1.2. 본문 line-height: 1.5~1.6.
@@ -96,7 +97,7 @@
 - 1600×900 기준 값. 헤더 블록 높이 216px(`--hd-h: 13.5cqw`). 헤드라인은 위 48px(`--hd-pt: 3cqw`), 왼쪽 72px(`--px: 4.5cqw`)에 붙고, Pretendard 700 45px(2.8cqw), 줄 간격 1.15, 1줄, 너비는 80%까지다.
 - 서브타이틀은 헤더 블록 아래쪽, 콘텐츠 시작선(216px)에서 48px 위(top 136px, 헤더 아래 안쪽 여백 `3cqw`)에 붙는다. 한 줄 헤드라인 아래와 서브타이틀 위 사이는 36px다. Pretendard 24px(1.5cqw) weight 700, 본문 잉크색 `--fg`, 자간 -0.015em이다.
 - 헤더 블록은 flex column, `justify-content: space-between`이다. 헤드라인은 1줄로 쓴다. 헤더 높이 216px 안에 2줄 헤드라인과 24px 서브타이틀이 함께 들어가지 않으므로, 2줄이 되면 뜻을 지키며 문장을 줄인다. 서브타이틀 위치와 콘텐츠 시작선은 헤드라인 줄 수와 상관없이 움직이지 않는다.
-- 짧은 라벨 chip(`.neu-chip.hd-chip`, 예: "핵심 철학")은 쓸 때만 헤더 오른쪽 위(위 48px, 오른쪽 104px)에 둔다.
+- 짧은 라벨 chip(`.neu-chip.hd-chip`, 예: "핵심 결과")은 쓸 때만 헤더 오른쪽 위(위 48px, 오른쪽 104px)에 둔다.
 - 콘텐츠 영역은 위 216px에서 시작해 836px에서 끝난다(높이 620px). 안쪽 여백은 위아래 24px, 왼쪽 72px, 오른쪽 104px다. 예전 `.inner`가 이 영역을 맡고 max-width를 풀어 영역 폭을 다 쓴다.
 - 꼬리말(`.ft`)은 836~900px(`--ft-h: 4cqw`)이다. 주석과 출처는 12px(`0.75cqw`), Pretendard 400으로 오른쪽 정렬해 두고, 오른쪽 끝은 조작 바 자리를 비워 둔다(`padding-right: calc(var(--pr) + 6cqw)`, 200px). 왼쪽 아래는 nav-hint 자리라 비워 둔다. 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
 - 레이아웃 안에 따로 제목 묶음(예전의 `.header` 안 h2, `.lead`, `.period`, `.left` 안 h2, `.text-side` 안 h2)을 두지 않는다. 장의 제목은 헤더 블록 하나뿐이다.
@@ -116,7 +117,7 @@
 - 5 액센트 그라데이션: indigo→lavender, coral→#F2C57C, mint→sky, sky→indigo, lavender→coral. 카드 안 그라데이션 fill로만 쓴다(아이콘 코어, 차트 fill, KPI 강조).
 - 차트: 가로 진행 막대(`.row .fill`) 또는 세로 막대(`.dash .bar`). 모두 그라데이션 fill + 둥근 모서리.
 - 다이얼: `.dial-outer` + `.dial-mid` + `.dial-core` 3겹 동심원. 외곽 양각, 중간 음각, 코어 양각으로 깊이감.
-- KPI 카드: `.stat`에 양각 그림자 + 하단 .delta(▲/▼)는 indigo(상승) 또는 coral(하락) 색.
+- KPI 카드: `.stat`에 양각 그림자 + 하단 .delta(▲/▼)는 화살표 방향이 아니라 좋고 나쁨으로 색을 정한다. 개선은 `--mint-deep`, 악화는 `.down`(`--coral-deep`).
 - 대시보드(slide-9): 윈도우형 traffic light(빨/주/초) + URL 바 + KPI row + 막대 차트 + 토글 스위치. 모두 양각/음각 조합.
 - 토글 스위치: `.toggle` 음각 트랙 + 양각 노브.
 
@@ -145,17 +146,17 @@
 | 7 | 통계 4개 | `.slide-7 > .hd + .grid > .stat × 4` | 양각 카드 4개, ▲▼ 델타 |
 | 8 | 시스템 다이어그램 | `.slide-8 > .hd + .diagram > row(node × 4) + branches × 3` | 4 노드 흐름 + 3 가지 |
 | 9 | 분할 + 대시보드 | `.slide-9 > .text-side + .dash` | 좌측 카피 + 우측 윈도우형 대시보드 |
-| 10 | 마무리 | `.slide-10 > .deco(orb × 4) + .closing` | 큰 인사 + CTA 버튼 + 컨택트 chip |
+| 10 | 마무리 | `.slide-10 > .deco(orb × 4) + .closing` | 승인 요청 + CTA 버튼 + 컨택트 chip |
 
 ### 3.1 레이아웃 선택 가이드
 
 - 표지는 항상 §1. 4 orb 위치(좌상-크게/우중앙-음각/좌하-작게/우하-큰음각)는 보존, 텍스트만 교체.
-- 철학/매니페스토 분할은 §2. 다이얼 코어 숫자(`98`)는 사용자가 강조하고 싶은 한 자리 또는 두 자리 숫자. label은 영문 0.18em 대문자.
+- 철학/매니페스토 분할은 §2. 다이얼 코어 숫자(`98`)는 사용자가 강조하고 싶은 한 자리 또는 두 자리 숫자. label은 한국어 지표 이름과 단위(예: 과제 성공률(%)).
 - 3개 원칙/카테고리는 §3. 각 pillar의 그라데이션 코어 색은 indigo/coral/mint 순서. 더 많은 항목은 §6 타임라인이나 §7 통계로.
-- 5개 채널/세그먼트 가로 비교는 §4. 5 액센트 그라데이션 순환(indigo/coral/mint/sky/lavender). width %는 데이터에 비례.
+- 5개 과제/항목 가로 비교는 §4. 5 액센트 그라데이션 순환(indigo/coral/mint/sky/lavender). width %는 데이터에 비례.
 - 큰 인용/철학 한 문장은 §5. quote-card 양각 + .hl 강조 한 단어.
 - 5단계 단순 타임라인은 §6. step-node는 양각 원 + 코어 그라데이션.
-- 4개 KPI 카드는 §7. 그라데이션 4 색 순환. delta는 indigo(▲)·coral(▼).
+- 4개 KPI 카드는 §7. 그라데이션 4 색 순환. delta는 개선 `--mint-deep`, 악화 `--coral-deep`.
 - 시스템/파이프라인은 §8. 좌→우 4 node + 하단 3 branch.
 - 제품 미리보기/대시보드 데모는 §9. 윈도우 chrome + KPI 3개 + 막대 7개 + 토글.
 - 마무리는 항상 §10. CTA 버튼(주 indigo, 보조 ghost)이 시그니처. closing.h2의 `.gradient` 강조 인디고→라벤더.
@@ -165,26 +166,26 @@
 ### 4.1 디지털 인터페이스 헤드라인 (Pretendard 700)
 
 - 본 템플릿 헤드라인은 디자인 시스템·프로덕트 톤이다. 콘텐츠 장 헤드라인(`.hd-title`)은 그 장의 결론 한 문장이고 끝은 `~함` 또는 `~임`이다. 한국어 20~34자, 1줄. 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 34자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
-- 콘텐츠 장 좋은 예: "양각 버튼을 쓴 시안에서 과제 성공률이 98%에 이름", "1분기 메시지 열람률은 웹 푸시가 87%로 소셜 광고의 2배임", "월간 활성 사용자가 6개월 만에 142% 늘어 240만 명을 기록함".
+- 콘텐츠 장 좋은 예: "개편 시안의 지출 등록 성공률이 98%로 상승함", "과제 5개의 성공률이 모두 기존 화면보다 상승함", "시범 적용 2주 동안 핵심 지표 4종이 모두 개선됨".
 - 나쁜 예: "지난 6개월의 결과", "세 가지 표면 언어"(명사구 제목), "현황"(너무 평이). 이런 말은 서브타이틀로 내린다.
-- 표지와 마무리는 짧은 디스플레이 문구를 쓴다(예: "촉각으로 읽는 디지털 인터페이스", "함께 만들어 갈 다음 단계"). 의문문과 감탄문은 마무리에서만.
-- 표지·마무리의 `.gradient` span은 indigo→lavender 그라데이션 텍스트 효과. 강조하고 싶은 핵심 단어 한 두 개에만.
+- 표지와 마무리의 제목은 명사구로 쓴다(예: "가계부 앱 모아 디자인 시스템 개편", "전체 사용자 적용 승인 요청"). 의문문과 감탄문은 쓰지 않는다.
+- 표지·마무리의 `.gradient` span은 `--indigo-deep`→`--lavender-deep`→`--coral-deep` 그라데이션 텍스트 효과. 강조하고 싶은 핵심 단어 한 두 개에만.
 
 ### 4.1.1 서브타이틀 (`.hd-sub`)
 
 - 모든 콘텐츠 장에 하나씩 둔다. 서브타이틀은 콘텐츠의 제목이라 콘텐츠 영역 바로 위에 붙는다. 콘텐츠 시작선(216px)에서 48px 위이고 덱 안에서 같다. 한 줄 헤드라인 아래와 서브타이틀 위 사이는 36px다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 `data-hd-nosub`를 단다.
 - 명사형으로 쓴다. 문장이 아니고, `~함`, `~임`, `~다` 같은 종결을 붙이지 않는다.
 - 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다.
-- 좋은 예: "채널별 메시지 열람률(%, 2026년 1분기)", "핵심 지표 4종과 6개월 전 대비 변화(2025년 11월~2026년 4월)", "제품 출시 5단계와 단계별 기간(주차)".
+- 좋은 예: "과제별 성공률(%, 개편 시안 기준, 2026년 4월)", "시범 적용 사용자 10%의 지표와 적용 전 대비 변화(2026년 5월 11~22일)", "개편안 적용 5단계와 기간(주차, 2026년 3월 30일 시작)".
 - 나쁜 예: "탐색부터 확장까지 단계마다 기준을 정함"(문장), "매출이 늘어남"(문장).
 - 서브타이틀 자리에 쓰고 싶던 숫자나 근거 문장은 콘텐츠 영역 안(카드 본문, 통계 라벨, 차트 라벨, 캡션)으로 옮긴다.
 
 ### 4.2 부제·서브 카피 (표지 `.sub`, `.left p`, `.text-side p`)
 
-- 디스플레이가 톤이라면, 부제는 사실/맥락. 콘텐츠 장의 `.lead` 문장 자리는 없앴다. 그 안의 숫자와 근거는 카드 본문이나 캡션으로 옮긴다.
+- 디스플레이가 톤이라면, 부제는 사실과 수치. 콘텐츠 장의 `.lead` 문장 자리는 없앴다. 그 안의 숫자와 근거는 카드 본문이나 캡션으로 옮긴다.
 - 한 문장~세 문장. 30~60자 단위. `~함`/`~임` 종결.
-- top-chip: Pretendard 600 0.18em 대문자 짧은 라벨(예: "PRODUCT DESIGN · 2026", "핵심 철학").
-- meta-row meta: 영문 대문자 짧은 라벨 2개(예: PRODUCT DESIGN, MAY 2026).
+- top-chip: Pretendard 600 짧은 라벨(예: "UX 디자인 리뷰", "핵심 결과").
+- meta-row meta: 짧은 라벨 2개, 부서와 보고일(예: 제품 디자인팀, 2026년 5월 26일).
 - "~을 통해", "~에 있어서" 같은 영어 직역체 금지.
 
 ### 4.3 컬럼/카드 본문
@@ -213,8 +214,8 @@
 - 표지 h1: Pretendard 800, 큰 두 줄. 두 번째 줄에 `.gradient` 강조 단어("디지털 인터페이스" 같은 핵심 명사구).
 - 표지 sub: 한 줄 부제 30~60자, fg-soft.
 - 표지 meta-row: 영문 대문자 라벨 2개, Pretendard 500 0.08em, tabular-nums.
-- 마무리 closing top-chip: "다음 단계로", "함께" 같은 짧은 라벨.
-- 마무리 h2: `.gradient` 강조 + 큰 인사. "함께 만들어 갈 다음 단계", "경청해 주셔서 감사합니다" 등.
+- 마무리 closing top-chip: "승인 요청", "다음 일정" 같은 짧은 라벨.
+- 마무리 h2: `.gradient` 강조 + 요청 사항 명사구("전체 사용자 적용 승인 요청"). 인사로 끝낼 때는 "경청해 주셔서 감사합니다"처럼 높임말로 쓴다. 바로 아래 `.lead`에 결정일, 의견 제출 기한, 담당 부서를 적는다.
 - 마무리 cta-row: 두 버튼. 주 버튼(`.cta` indigo fill 흰 글자 양각 그림자) + 보조 버튼(`.cta.ghost` bg fill + 양각 보더 그림자).
 - 마무리 contact: neu-chip 3개로 이메일/웹/SNS.
 
@@ -228,7 +229,7 @@
   - 영어 형용사 자리바꿈 금지. "전략적인 의사결정"으로 자연스럽게.
 - 주술 구조 정합. 무생물 주어 영어식 동사 직접 받기 금지("이 데이터는 ~를 보여준다" → "이 데이터를 보면 ~다").
 - 간결한 명사구·동사구. 3단 이상 소유격·형용사 4개 이상 누적·중복 표현 금지.
-- 종결 일관성. 본문은 `~함`/`~임`으로 통일. 한 슬라이드 안 혼용 금지. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
+- 종결 일관성. 본문은 `~함`/`~임`으로 통일. 한 슬라이드 안 혼용 금지. 이 규칙은 본문 문장에만 적용한다. 사람의 말(직접 인용, 감사 인사, 사과)은 예외이고 `~습니다`로 쓴다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
 
 #### 4.7.1 반복 결함 차단 규칙
 
@@ -249,7 +250,7 @@
 - 천 단위 콤마. 4자리 이상 천 단위 콤마. 연도(2026)·슬라이드 번호·버전은 예외.
 - 소수점. 카드/차트 값은 정수 또는 소수점 1자리. 예: `2.4M`, `8.6분`, `19.4%`, `3.1%`.
 - 단위 위치. `%`, `x`, `bp`, `%p`, `pt`는 숫자 바로 뒤 공백 없이. 통화 기호는 숫자 앞 공백 없이.
-- 방향 부호. 증감은 `+`/`-` 명시. delta `▲`/`▼` 기호와 함께. 예: `▲ +142%`, `▼ −1.8pt`.
+- 방향 부호. 증감은 `+`/`-` 명시. delta `▲`/`▼` 기호와 함께. 예: `▲ +12.6%p`, `▼ -1.8%p`.
 - 단위 일관성. 한 슬라이드/한 표 안 같은 지표는 같은 단위.
 - 영문 약어. KPI·ROI·CVR·SDK·API·ML·A/B 등 영문 대문자 유지. 대문자 라벨(Pretendard 500~600)에 자연스럽게.
 - 고유명사·브랜드. 사용자 표기 그대로.
@@ -259,45 +260,45 @@
 
 Before (사용자 자연어 브리프)
 
-> "지난 6개월 핵심 KPI 4개. 활성 사용자 2.4M(+142%, 6개월 전 99만 명), 평균 세션 8.6분(+38%, 업계 평균 3.7분), 전환율 19.4%(+6.2pt), 이탈률 3.1%(-1.8pt)."
+> "새 디자인을 사용자 10%한테 2주 적용해 봤고 지표 4개 다 좋아졌어. 등록 완료율 78.8%에서 91.4%, 등록 시간 24초에서 18초, 재방문율 59.1%에서 64.2%, 수정률 4.9%에서 3.1%."
 
 After (`.slide-7` 통계 그리드 레이아웃)
 
 ```html
 <div class="slide slide-7 hd-slide" data-slide="7">
   <header class="hd">
-    <h2 class="hd-title" data-hd="title">월간 활성 사용자가 6개월 만에 142% 늘어 240만 명을 기록함</h2>
-    <p class="hd-sub" data-hd="sub">핵심 지표 4종과 6개월 전 대비 변화(2025년 11월~2026년 4월)</p>
+    <h2 class="hd-title" data-hd="title">시범 적용 2주 동안 핵심 지표 4종이 모두 개선됨</h2>
+    <p class="hd-sub" data-hd="sub">시범 적용 사용자 10%의 지표와 적용 전 대비 변화(2026년 5월 11~22일)</p>
   </header>
   <div class="inner slide-content" data-hd="body">
     <div class="grid">
       <div class="stat c1">
-        <div class="label">활성 사용자</div>
-        <div class="num">2.4M</div>
-        <div class="desc">6개월 전 99만 명에서 두 배 넘게 늘었음.</div>
-        <div class="delta"><span class="arrow">▲</span> +142%</div>
+        <div class="label">지출 등록 완료율</div>
+        <div class="num">91.4%</div>
+        <div class="desc">등록 화면을 연 사용자 중 저장까지 마친 비율. 적용 전 78.8%.</div>
+        <div class="delta"><span class="arrow">▲</span> +12.6%p</div>
       </div>
       <div class="stat c2">
-        <div class="label">평균 세션</div>
-        <div class="num">8.6분</div>
-        <div class="desc">한 번 접속하면 평균 8.6분 머묾. 업계 평균 3.7분의 2.3배임.</div>
-        <div class="delta"><span class="arrow">▲</span> +38%</div>
+        <div class="label">평균 등록 시간</div>
+        <div class="num">18초</div>
+        <div class="desc">지출 1건을 입력하고 저장하는 데 걸린 시간. 적용 전 24초.</div>
+        <div class="delta"><span class="arrow">▼</span> -25%</div>
       </div>
       <div class="stat c3">
-        <div class="label">전환율</div>
-        <div class="num">19.4%</div>
-        <div class="desc">방문자 중 유료로 결제한 비율이 분기 최고치를 기록함.</div>
-        <div class="delta"><span class="arrow">▲</span> +6.2pt</div>
+        <div class="label">주간 재방문율</div>
+        <div class="num">64.2%</div>
+        <div class="desc">전주에 앱을 쓴 사용자 중 다시 방문한 비율. 적용 전 59.1%.</div>
+        <div class="delta"><span class="arrow">▲</span> +5.1%p</div>
       </div>
       <div class="stat c4">
-        <div class="label">이탈률</div>
+        <div class="label">입력 수정률</div>
         <div class="num">3.1%</div>
-        <div class="desc">유료 사용자 중 한 달 안에 해지한 비율이 1.8%p 줄었음.</div>
-        <div class="delta down"><span class="arrow">▼</span> −1.8pt</div>
+        <div class="desc">저장한 뒤 1시간 안에 내역을 수정한 비율. 적용 전 4.9%.</div>
+        <div class="delta"><span class="arrow">▼</span> -1.8%p</div>
       </div>
     </div>
   </div>
-  <footer class="ft">출처: 제품 분석 대시보드, 2025년 11월~2026년 4월 (가상 데이터)</footer>
+  <footer class="ft">출처: 모아 제품 지표 집계, 2026년 5월 22일 (가상 데이터)</footer>
 </div>
 ```
 
@@ -305,8 +306,8 @@ After (`.slide-7` 통계 그리드 레이아웃)
 
 - 헤더 블록: 헤드라인은 결론 한 문장(`~함`), 서브타이틀은 명사형이고 기간을 담는다(기간 표기는 `~`). 헤더 216px, 콘텐츠 영역 216~836px, 꼬리말에 출처.
 - 4 stat 카드: 양각 그림자 + label + num 큰 숫자 + desc + delta(▲/▼).
-- delta 색: 양호 ▲ indigo, 악화 ▼ coral.
-- 숫자 포맷: `2.4M`, `8.6분`, `19.4%`, `3.1%`. 단위 위치 일관, 부호 명시.
+- delta 색: 개선 `--mint-deep`, 악화 `.down`(`--coral-deep`).
+- 숫자 포맷: `91.4%`, `18초`, `64.2%`, `3.1%`. 단위 위치 일관, 부호 명시.
 - desc는 한 문장~두 문장, `~함`/`~임` 종결.
 - em dash 0개, italic 0개, `~한다`/`~함` 혼용 0회.
 
@@ -392,7 +393,7 @@ After (`.slide-7` 통계 그리드 레이아웃)
 - 한 슬라이드 안 종결 섞기.
 - 서브타이틀을 문장으로 쓰거나 헤드라인 바로 밑에 붙이기. 서브타이틀은 명사형이고 콘텐츠 영역 바로 위(top 141px)에 붙는다.
 - 콘텐츠 장 안에 `.header` 제목 묶음을 다시 넣거나, 장마다 헤드라인 위치나 콘텐츠 시작선을 바꾸기. 헤더 216px, 콘텐츠 영역 216~836px는 모든 콘텐츠 장에서 같다.
-- delta ▲/▼ 색 혼동. 양호=indigo(▲), 악화=coral(▼).
+- delta 색 혼동. 개선=`--mint-deep`, 악화=`--coral-deep`. 시간이나 오류율처럼 줄어야 좋은 지표는 ▼여도 개선 색이다.
 - PPTX 4:3 비율. 본 템플릿은 16:9.
 - PPTX East Asian typeface 누락. Latin과 East Asian 둘 다 지정.
 
@@ -417,7 +418,7 @@ After (`.slide-7` 통계 그리드 레이아웃)
 7. 본문에 em dash·en dash·italic이 0개인가.
 8. `--font-display`, `--font-body`, `--font-mono`가 모두 Pretendard 스택이고 다른 글꼴이 섞이지 않았는가.
 9. 새 hex 색·새 폰트 import가 추가되지 않았는가.
-10. KPI delta 색이 양호=indigo(▲)·악화=coral(▼)으로 동기화됐는가.
+10. KPI delta 색이 개선=mint-deep·악화=coral-deep으로 동기화됐는가.
 11. 라벨이 Pretendard 500~600, 0.08em~0.18em 대문자 영문, tabular-nums인가.
 12. cta 버튼이 indigo fill + 보조 ghost 두 종류로 유지되는가.
 13. 한 슬라이드 안 종결이 섞이지 않았는가.
@@ -446,7 +447,7 @@ PPTX 모드 추가 점검.
 - 글꼴은 모든 텍스트에 `Pretendard` 하나만 지정한다. 디스플레이(HTML의 800, 700), 서브타이틀(700), 라벨(600)은 Bold, 라벨(500)과 본문(400)은 Regular로 둔다. 다른 글꼴을 섞지 않는다.
 - Pretendard 미설치 시 맑은 고딕(macOS는 Apple SD Gothic Neo)으로 폴백된다. 폴백 글꼴을 typeface로 따로 지정하지 않는다.
 - Latin과 East Asian 두 typeface를 모두 `Pretendard`로 지정한다.
-- 본문 정렬 좌측, 행간 1.5~1.6.
+- 본문 정렬 좌측, 행간 1.5~1.6. 본문 12~14pt, 라벨 10~13pt, 출처 7pt(1600 기준 1px은 0.6pt).
 
 ### 10.3 데코레이션 매핑
 
@@ -459,20 +460,20 @@ PPTX 모드 추가 점검.
 - orb → `Oval` 도형 + 양각/음각 그림자.
 - 차트 fill → `XL_CHART_TYPE.BAR_CLUSTERED` 또는 도형 직접 그리기. 그라데이션 fill 적용.
 - 토글 스위치 → 음각 트랙(rounded rect) + 양각 노브(원).
-- KPI delta(▲/▼) → 텍스트 + 색(indigo 또는 coral).
+- KPI delta(▲/▼) → 텍스트 + 색(mint-deep 또는 coral-deep).
 
 ### 10.4 레이아웃 매핑 (10개)
 
 | HTML 레이아웃 | PPTX 구현 |
 |---|---|
-| 콘텐츠 장 공통 | 위 1.8in 헤더 블록(헤드라인 26pt 1줄은 위에, 서브타이틀 14pt Bold 명사형(본문 잉크색)은 헤더 아래쪽 콘텐츠 바로 위), 콘텐츠 영역 1.8~6.97in, 꼬리말 6.97~7.5in(오른쪽 정렬 출처만, 쪽 번호 없음). 헤드라인과 서브타이틀 위치, 콘텐츠 시작선은 모든 콘텐츠 장에서 같다 |
-| 표지 (slide-1) | bg 배경. 4 orb(원형 양각/음각 그림자 도형). title-stack: top-chip + h1(40~64pt Pretendard Bold + .gradient 강조 단어 indigo→lavender) + sub + meta-row 2개 |
-| 매니페스토 (slide-2) | 좌측 카피(neu-chip + h2 36~52pt + p 14~18pt + pill-row 3 chip). 우측 다이얼 3겹 동심원(외 양각, 중 음각, 코어 양각 + 숫자) + 3 badge |
+| 콘텐츠 장 공통 | 위 1.8in 헤더 블록(헤드라인 27pt 1줄은 위에, 서브타이틀 14pt Bold 명사형(본문 잉크색)은 헤더 아래쪽 콘텐츠 바로 위), 콘텐츠 영역 1.8~6.97in, 꼬리말 6.97~7.5in(오른쪽 정렬 출처만, 쪽 번호 없음). 헤드라인과 서브타이틀 위치, 콘텐츠 시작선은 모든 콘텐츠 장에서 같다 |
+| 표지 (slide-1) | bg 배경. 4 orb(원형 양각/음각 그림자 도형). title-stack: top-chip + h1(60~72pt Pretendard ExtraBold + .gradient 강조 단어 indigo-deep→lavender-deep→coral-deep) + sub + meta-row 2개 |
+| 매니페스토 (slide-2) | 좌측 카피(p 14pt + pill-row 3 chip). 우측 다이얼 3겹 동심원(외 양각, 중 음각, 코어 양각 + 숫자) + 3 badge |
 | 3 표면 (slide-3) | 헤더 블록(헤드라인 + 서브타이틀 + chip). 3 pillar(num + icon-well 양각 + icon-core 그라데이션 + h3 + p + 3 tag) |
 | 차트 (slide-4) | 헤더 블록. 콘텐츠 위 오른쪽 legend. panel 음각 박스 안 5 row(label + 가로 막대 그라데이션 fill + value) |
-| 인용 (slide-5) | 3 orb. quote-card 큰 양각 카드 + quote-mark + blockquote 28~40pt + .hl 강조 indigo + attribution(avatar 양각 원 + who + where) |
+| 인용 (slide-5) | 3 orb. quote-card 큰 양각 카드 + quote-mark + blockquote 약 28pt + .hl 강조 indigo + attribution(avatar 양각 원 + who + where) |
 | 5단계 타임라인 (slide-6) | 헤더 블록. 가로 트랙 + 5 step(node 양각 원 + node-core 번호 + label + desc + meta) |
-| 통계 4개 (slide-7) | 헤더 블록(기간은 서브타이틀). 4셀 grid stat(label + num 64~96pt + desc + delta ▲ indigo / ▼ coral) |
+| 통계 4개 (slide-7) | 헤더 블록(기간은 서브타이틀). 4셀 grid stat(label + num 46pt + desc + delta 개선 mint-deep / 악화 coral-deep) |
 | 시스템 다이어그램 (slide-8) | 헤더 블록. 좌→우 4 node 양각 박스 + connector 가는 라인. 하단 3 branch(b-num + h4 + p) |
 | 분할 대시보드 (slide-9) | 좌 text-side(top-chip + h2 + p + 4 feat). 우 dash 양각 박스(traffic light + URL + 3 KPI 그라데이션 텍스트 + 7막대 + 토글) |
 | 마무리 (slide-10) | 4 orb. closing(top-chip + h2 + .gradient 강조 + lead + cta-row 2버튼 + contact 3 chip) |
@@ -481,7 +482,7 @@ PPTX 모드 추가 점검.
 
 - §4의 모든 카피 규칙은 PPTX에서도 동일.
 - 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
-- 마무리 "함께 만들어 갈 다음 단계"는 본 템플릿 표준. "Thank you", "Q&A"로 바꾸지 않는다.
+- 마무리는 승인 요청과 다음 일정을 적는 것이 본 템플릿 표준. "Thank you", "Q&A"로 바꾸지 않는다.
 
 ### 10.6 산출물
 

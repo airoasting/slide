@@ -129,7 +129,7 @@
 
 - 본 템플릿의 디스플레이 헤드라인은 에디토리얼 매거진처럼 짧고 단정적. Pretendard 700 + uppercase + 음수 letter-spacing.
 - cover .title (`.s-cover .title`): Pretendard 88px 700 line-height 0.95. 한국어 8~16자 또는 영문 12~20자 두 줄. 예: "실시간 / 금융 결정 / 보고서".
-- 콘텐츠 장 헤드라인(`.hd .hd-title[data-hd="title"]`, 목차·통계·기능·차트·CTA·컨설트·프로세스·매트릭스 모두): Pretendard 700 64px uppercase line-height 1.02. 결론 한 문장, 끝은 `~함` 또는 `~임`, 1줄, 한국어 15~28자, `<mark>` 1개. 좋은 예: "1분기 데이터 처리량이 <mark>8,560만 건</mark>으로 98.7% 늘어남", "운전자금 이체가 <mark>파일럿 후보 3개</mark> 가운데 가장 앞섬". 나쁜 예: "핵심 기능", "숫자로 보는 현황"(명사구). 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 34자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
+- 콘텐츠 장 헤드라인(`.hd .hd-title[data-hd="title"]`, 목차·통계·기능·차트·CTA·컨설트·프로세스·매트릭스 모두): Pretendard 700 64px uppercase line-height 1.02. 결론 한 문장, 끝은 `~함` 또는 `~임`, 1줄, 한국어 15~28자, `<mark>` 1개. 좋은 예: "1분기 데이터 처리량이 <mark>8,560만 건</mark>으로 98.7% 증가함", "운전자금 이체가 <mark>파일럿 후보 3개</mark> 가운데 가장 적합함". 나쁜 예: "핵심 기능", "숫자로 보는 현황"(명사구). 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 34자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
 - 콘텐츠 장 서브타이틀(`.hd-sub[data-hd="sub"]`): 콘텐츠 영역 바로 위(헤더 카드 아래쪽) 700 29px ink. 명사형이다. 문장이 아니고 `~함`·`~임`·`~다` 종결이 없다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다. 좋은 예: "지역별 대상 기업 가운데 이용 기업 비율(%, FY24 대비 FY25)", "도입 전 재무 결정 소요 시간 분석(1,840건, 2026년 1분기)". 나쁜 예: "도달 범위가 늘어남"(문장). 서브타이틀이 없던 장에도 새로 만들고, 숫자나 근거 문장은 본문 카드(카피, 캡션, src)로 옮긴다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 `data-hd-nosub`를 단다.
 - 아래 항목들은 예외 장(표지, 섹션 디바이더, 인용)과 본문 카드 안 제목의 규격이다. 콘텐츠 장의 큰 헤드라인은 위 헤더 규칙만 따른다.
 - section pane-title h2: Pretendard 132px 700 uppercase line-height 0.9. 거대 헤드라인 2~3줄. 예: "결정 시간을 / 분 단위로 / <mark>줄임.</mark>".
@@ -201,7 +201,7 @@
 - 주술 구조 정합. 주어와 술어가 의미상으로 맞물리게 쓴다. 한 문장 안에서 주어가 바뀌면 문장을 둘로 나눈다. 주어와 술어 사이가 너무 멀면 끊는다.
   - 무생물 주어가 영어식으로 동사를 직접 받는 구조 ("이 데이터는 ~를 보여준다")는 가능한 한 사람 또는 행위 주어로 다시 쓴다 ("이 데이터를 보면 ~다").
 - 간결한 명사구·동사구 선호. "~의 ~의 ~의" 3단 이상의 소유격 연결 금지. 형용사 4개 이상 누적 금지. 같은 의미를 두 번 쓰는 중복 표현(예: "기존의 종전 방식") 금지.
-- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
+- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 직접 인용, 사과, 감사와 끝인사는 예외로 높임말 `~습니다`를 쓴다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
 
 #### 4.7.1 반복 결함 차단 규칙
 
@@ -256,9 +256,9 @@ After (consult 액션 타이틀 레이아웃 슬라이드)
           <p>결정 1건에 평균 <strong>25일</strong>이 걸림. 이 가운데 18일은 승인을 기다리는 시간임.</p>
           <ul>
             <li><strong>승인 대기 18일</strong>: 위원회가 열릴 때까지 안건이 쌓임. 가장 긴 안건은 41일을 기다림.</li>
-            <li><strong>자료 취합 4일</strong>: 시스템 4개에서 숫자를 따로 내려받아 손으로 맞춤.</li>
+            <li><strong>자료 취합 4일</strong>: 시스템 4개에서 숫자를 따로 내려받아 수작업으로 대조함.</li>
             <li><strong>검증 2일</strong>: 취합하면서 생긴 불일치를 재무팀이 다시 확인함.</li>
-            <li><strong>실행 1일</strong>: 승인이 난 뒤 이체와 기록은 하루 안에 끝남.</li>
+            <li><strong>실행 1일</strong>: 승인이 난 뒤 이체와 기록은 하루 안에 완료됨.</li>
           </ul>
         </div>
         <div class="src">재무 결정 1,840건 · 2026년 1분기</div>
@@ -268,8 +268,8 @@ After (consult 액션 타이틀 레이아웃 슬라이드)
         <div class="col-body">
           <div class="meta">고객사 1곳당 연간 대기 1,728일</div>
           <p>중견 고객사 1곳은 재무 결정을 해마다 평균 96건 내림. 건당 대기 18일을 곱하면 1,728일임.</p>
-          <p>기다리는 동안 환율과 금리가 바뀜. 전체 결정의 31%는 승인 직전에 자료를 다시 만듦.</p>
-          <p>96건 중 61건은 금액과 한도만 보면 되는 결정임. 이 61건부터 자동으로 처리하면 대기 시간이 가장 많이 줄어듦.</p>
+          <p>기다리는 동안 환율과 금리가 바뀜. 전체 결정의 31%는 승인 직전에 자료를 다시 작성함.</p>
+          <p>96건 중 61건은 금액과 한도만으로 판단할 수 있음. 이 61건부터 자동으로 처리하면 대기 시간이 가장 많이 줄어듦.</p>
         </div>
         <div class="src">고객사 평균 · 2026년 1분기</div>
       </div>
@@ -277,10 +277,10 @@ After (consult 액션 타이틀 레이아웃 슬라이드)
         <h3>실행 방안</h3>
         <div class="col-body">
           <ul>
-            <li><strong>결정 기준 문서화</strong>: 금액과 위험 한도를 규칙으로 적음. 담당: 재무기획팀. 기한: 5월 17일.</li>
-            <li><strong>데이터 연결</strong>: 시스템 4개의 잔액과 거래를 한 화면에 모음. 담당: 통합팀. 기한: 5월 24일.</li>
+            <li><strong>결정 기준 문서화</strong>: 금액과 위험 한도를 규칙으로 적음. 담당: 재무기획팀. 기한: 5월 15일.</li>
+            <li><strong>데이터 연결</strong>: 시스템 4개의 잔액과 거래를 한 화면에 모음. 담당: 통합팀. 기한: 5월 22일.</li>
             <li><strong>자동 승인 파일럿</strong>: 한도 안의 결정만 바로 처리하고 절반은 기존 방식으로 남겨 비교함. 담당: 리스크팀. 기한: 6월 1일.</li>
-            <li><strong>결정 시간 보고</strong>: 건당 소요 일수를 주간 리뷰의 첫 지표로 올림. 담당: 재무기획팀. 기한: 6월 30일.</li>
+            <li><strong>결정 시간 보고</strong>: 건당 소요 일수를 주간 리뷰의 첫 지표로 보고함. 담당: 재무기획팀. 기한: 6월 30일.</li>
           </ul>
         </div>
         <div class="src">파일럿 범위: 운전자금 이체 결정</div>
@@ -449,7 +449,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 15. 슬라이드 사이즈가 16:9 (`Inches(13.333) × Inches(7.5)`)인가.
 16. 모든 텍스트 run에 Latin과 East Asian typeface 둘 다 `Pretendard`로 지정됐는가.
 17. 12×8 그리드 분할이 PPTX 카드 좌표로 정확히 매핑됐는가.
-18. bar chart에서 accent 막대가 `RGB(230,255,61)` 풀 옐로우 + 1.5pt ink 보더이고 나머지는 `RGB(10,10,10)` ink인가.
+18. bar chart에서 accent 막대가 `RGB(230,255,61)` 풀 옐로우 + 2pt ink 보더이고 나머지는 `RGB(10,10,10)` ink인가.
 
 ## 10. PPTX 출력 모드
 
@@ -472,33 +472,34 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
 ### 10.3 데코레이션 매핑
 
+- 글자 크기: HTML은 1920px 폭이므로 1px은 0.5pt다. 헤드라인 32pt, 서브타이틀 14.5pt, 본문 9~14pt, 라벨 9~12pt, 출처 7pt로 옮긴다. 이 절의 pt 값은 환산을 마친 값이다.
 - 12×8 그리드: 슬라이드를 12 컬럼 × 8 행으로 나누고, 각 셀의 좌표를 `Inches`로 미리 계산. 카드는 정수 컬럼/행 좌표에 배치 (예: `left = col_w * 0`, `top = row_h * 1`, `width = col_w * 4`, `height = row_h * 7`).
-- corner-mark: 36×36pt 4분할 사각형. cell 1+4 fill ink (또는 currentColor), cell 2+3 transparent. PPTX에서는 4개 작은 사각형 도형으로 그룹.
-- blockmark: 56×56pt 또는 96×96pt 4분할 동일 패턴.
-- mark 인라인 highlight: 헤드라인 안에서 강조 단어를 별도 텍스트 박스로 분리, 옐로우 fill + 6pt 패딩 + ink 글자.
+- corner-mark: 18×18pt 4분할 사각형. cell 1+4 fill ink (또는 currentColor), cell 2+3 transparent. PPTX에서는 4개 작은 사각형 도형으로 그룹.
+- blockmark: 28×28pt 또는 48×48pt 4분할 동일 패턴.
+- mark 인라인 highlight: 헤드라인 안에서 강조 단어를 별도 텍스트 박스로 분리, 옐로우 fill + 3pt 패딩 + ink 글자.
 - photo placeholder: 다크 그라데이션 사각형 + 사선 패턴 fill. PPTX는 그라데이션을 두 단계로 표현 가능 (radial-gradient는 `MSO_THEME_COLOR`로 근사). 사선 stripe는 `MSO_PATTERN.DIAGONAL_BRICK` 또는 단순 라인 도형 반복.
-- bar chart: PPTX `XL_CHART_TYPE.COLUMN_CLUSTERED` 또는 `COLUMN_STACKED`. 시리즈 색 ink/accent 강제. accent 막대만 옐로우 + 1.5pt ink 보더.
+- bar chart: PPTX `XL_CHART_TYPE.COLUMN_CLUSTERED` 또는 `COLUMN_STACKED`. 시리즈 색 ink/accent 강제. accent 막대만 옐로우 + 1pt ink 보더.
 - line chart: PPTX `XL_CHART_TYPE.LINE`. 3개 시리즈 (대조군 dashed / 중간 / 강조 굵은). 마지막 점에 옐로우 dot 마커.
 - 쪽 번호: 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다. PPTX에도 쪽 번호 텍스트 박스를 만들지 않는다.
-- 출처: `.src` 위치에 텍스트 박스, Pretendard Regular 9pt(12px 상당) opacity 0.65 + 1pt dashed 상단 보더.
+- 출처: `.src` 위치에 텍스트 박스, Pretendard Regular 7.2pt opacity 0.65 + 0.8pt dashed 상단 보더.
 
 ### 10.4 레이아웃 매핑 (13개)
 
 | HTML 레이아웃 | PPTX 구현 |
 |---|---|
-| 표지 (cover) | 12×8 그리드. 좌측 3컬럼 portrait placeholder, 가운데 5컬럼 옐로우 fill + QR(5×5 픽셀 그리드 도형 그룹), 가운데 하단 3행에 큰 타이틀(Pretendard Bold 50pt 두 줄 ink) + blockmark, 우측 4컬럼 portrait + paper cap |
+| 표지 (cover) | 12×8 그리드. 좌측 3컬럼 portrait placeholder, 가운데 5컬럼 옐로우 fill + QR(5×5 픽셀 그리드 도형 그룹), 가운데 하단 3행에 큰 타이틀(Pretendard Bold 44pt 세 줄 ink) + blockmark, 우측 4컬럼 portrait + paper cap |
 | 아젠다 (toc) | 헤더 row(2행, 헤드라인 "아젠다") + 6 카드 (3×2 그리드, 각 카드 4컬럼 × 3행). 카드 색 paper/lemon/ink 변형. 각 카드 num + h3 + p |
-| 통계 (stats) | 좌측 2컬럼 풀 옐로우 fill + plus(28pt) + lab + corner-mark. 가운데 4컬럼 paper + h2 + p + label. 우측 6컬럼 4 stat (3 small + 1 big) |
+| 통계 (stats) | 좌측 2컬럼 풀 옐로우 fill + plus(24pt) + lab + corner-mark. 가운데 4컬럼 paper + h2 + p + label. 우측 6컬럼 4 stat (3 small + 1 big) |
 | 핵심 기능 (features) | 헤더 row(2행) + 3 feat 카드 (4컬럼 × 6행), 각 카드 photo placeholder + 옐로우 tag + h3 + p |
 | 시장 침투 차트 (chart) | 좌측 5컬럼 ink fill + h2 옐로우 mark + p. 우측 7컬럼 paper + legend + bar chart (6 막대) |
-| 섹션 디바이더 (section) | 좌측 4컬럼 옐로우 fill + lab + 큰 번호(180pt). 우측 8컬럼 ink fill + label + 큰 h2(80pt + mark 강조) |
+| 섹션 디바이더 (section) | 좌측 4컬럼 옐로우 fill + lab + 큰 번호(160pt). 우측 8컬럼 ink fill + label + 큰 h2(66pt + mark 강조) |
 | 인용 (quote) | 좌측 5컬럼 portrait + 캡션. 우상단 7컬럼 5행 paper + qmark + blockquote. 우중단 4컬럼 3행 옐로우 + role + who. 우하단 3컬럼 3행 ink + blockmark |
-| CTA / 다음 단계 (cta) | 상단 8컬럼 3행 옐로우 fill + lab + h2(70pt). 우상단 4컬럼 3행 ink + QR. 하단 3 step 카드 (4컬럼 × 5행, 색 paper/paper/ink) |
-| 컨설트 (consult) | 헤더 row(1행) ink fill + tag + h2(20pt 액션 타이틀). 본문 3 col (4컬럼 × 7행, paper/lemon/paper). 각 col h3 + col-body + src |
+| CTA / 다음 단계 (cta) | 상단 8컬럼 3행 옐로우 fill + lab + h2(32pt). 우상단 4컬럼 3행 ink + QR. 하단 3 step 카드 (4컬럼 × 5행, 색 paper/paper/ink) |
+| 컨설트 (consult) | 헤더 row(1행) ink fill + tag + h2(32pt 액션 타이틀). 본문 3 col (4컬럼 × 7행, paper/lemon/paper). 각 col h3 + col-body + src |
 | 라인 차트 (chart2) | 좌측 5컬럼 옐로우 fill + label + h2 + p + legend. 우측 7컬럼 paper + yhead + plot(3 polyline + dot) + xticks |
 | 프로세스 (process2) | 헤더 row(2행) paper + h2 + sub. 본문 5 노드 (2컬럼 × 5행, n2/n4 lemon, n1/n3/n5 paper) + 1 out 노드(2컬럼 ink). 노드 사이 우향 화살표. 하단 timeline (1행 + 6 spans) |
-| 비교 매트릭스 (matrix2) | 헤더 row(2행) paper + h2 + sub. 본문 4×4 표(grid-template-columns 1.5fr 1fr 1fr 1fr, 각 셀 1.5pt ink 보더). 헤더 row ink fill paper 글자. 셀에 pill (yes 옐로우 / part paper + 보더 / no ink / note 투명) |
-| 디자인 시스템 (system) | 헤더 row(1행) + 5 panel (palette / typo / grid / rules / dont). 각 panel 1.5pt ink 보더 + paper fill |
+| 비교 매트릭스 (matrix2) | 헤더 row(2행) paper + h2 + sub. 본문 4×4 표(grid-template-columns 1.5fr 1fr 1fr 1fr, 각 셀 1pt ink 보더). 헤더 row ink fill paper 글자. 셀에 pill (yes 옐로우 / part paper + 보더 / no ink / note 투명) |
+| 디자인 시스템 (system) | 헤더 row(1행) + 5 panel (palette / typo / grid / rules / dont). 각 panel 1pt ink 보더 + paper fill |
 
 ### 10.5 콘텐츠 규칙 재적용
 

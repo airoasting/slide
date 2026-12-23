@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -53,7 +53,7 @@
 본 템플릿의 정체성은 코르크보드와 데스크 종이 위에 압정과 마스킹 테이프로 붙인 파스텔 포스트잇의 워크숍 톤이다. 노란색·블루·핑크·그린·오렌지·퍼플 6종 포스트잇이 회전 각도(`rotate(-3deg)`~`rotate(2deg)`)로 무심하게 흩어져 있고, Pretendard 한 글꼴을 굵기로 나눈 디스플레이(800), 메모(600), 본문(400)이 "디자이너의 화이트보드" 느낌을 만든다. 네가 동시에 해내야 할 세 가지는 다음과 같다.
 
 1. 단일 산출물(파일 하나)을 만들어 돌려준다. 외부 파일 분리, 새 폰트 도입, 새 색 도입은 금지다.
-2. 콘텐츠는 in-progress 워크숍 톤이다. 정제된 결론보다 메모, 아이디어, 즉흥적 한 마디를 먼저 적는다.
+2. 디자인은 워크숍 보드지만 문장은 보고 말투다. 메모 한 장에도 결론, 수치, 비교 기준을 적는다.
 3. 요청 범위만 정확히 수정하고 나머지는 손대지 않는다.
 
 ## 2. 디자인 시스템 (불변)
@@ -92,7 +92,7 @@
   - 본문(p, ul li, `.stat-label`): Pretendard 400. p는 `clamp(1rem, 1.5cqw, 1.25rem)`.
   - 통계 값(`.stat-value`): Pretendard 800, 1.8rem. 서브타이틀 `.hd-sub`는 Pretendard 700, 1.5cqw(24px), ink, 자간 -0.015em.
 - 800은 헤드와 크게 강조할 숫자에만 쓴다. 본문에 800을 쓰지 않는다.
-- 600 메모 줄은 한 슬라이드 안에서 1~3개 정도. 너무 많으면 본 템플릿의 in-progress 톤을 잃는다.
+- 600 메모 줄은 한 슬라이드 안에서 1~3개 정도. 너무 많으면 핵심 메모가 묻힌다.
 - 디스플레이 letter-spacing: 0.02em
 - 라벨 letter-spacing 권장치 (`.label`): 0.15em (대문자 전제)
 - 자간을 넓히고 싶을 때 절대 글자 사이에 공백 문자를 끼워 넣지 않는다. `letter-spacing` CSS로만 조절한다.
@@ -171,7 +171,7 @@
 | 7 | 도식 + 텍스트 | `.slide.bg-cork` + `.imgtext-layout` | 좌측 흰 프레임(테이프) 안 도식 SVG(`.plan-inner`, 예시는 매장 평면도와 대기 인원 막대) + 우측 핑크 메인 카드 + 노랑 미니 노트 |
 | 8 | 도넛 + 통계 | `.slide.bg-paper` + `.diagram-layout` | 좌측 SVG 도넛 차트(테이프) + 우측 노랑 카드 통계 행들 + 600 메모 |
 | 9 | vs 비교 | `.slide.bg-warm` + `.compare-layout` | 블루 vs 노랑 카드 + 가운데 ink 원의 "vs" 토큰. 각 카드는 ul 리스트 |
-| 10 | 마무리 | `.slide.bg-cork.slide-title` + `.closing-cluster` | 큰 노랑 메인 + 액센트 포스트잇 4장 (블루 인사, 핑크 권유, 그린 OK, 오렌지 :)) |
+| 10 | 마무리 | `.slide.bg-cork.slide-title` + `.closing-cluster` | 큰 노랑 메인 + 액센트 포스트잇 4장 (블루 의견 접수, 핑크 다음 일정, 그린과 오렌지 적용 매장 수) |
 
 ### 3.1 레이아웃 선택 가이드
 
@@ -185,22 +185,22 @@
 - 두 옵션 비교는 §9 vs. 옵션이 3개면 카드 3장으로 늘리되 가운데 vs 토큰은 제거.
 - 마무리는 §10. 큰 메인 포스트잇 + 액센트 포스트잇 3~4장. "감사합니다" 자리에는 미션·다음 약속을 쓴다.
 
-## 4. 콘텐츠 작성 규칙 (워크숍 톤)
+## 4. 콘텐츠 작성 규칙 (워크숍 보드 디자인, 보고 말투)
 
 ### 4.1 메모 라벨 (Pretendard 600 메모, `.handwritten`, `.label`)
 
-- 본 템플릿은 정제된 결론보다 책상 위에 흩뿌린 메모처럼 읽힌다. 800 헤드는 큰 결정타 한 줄, 600 메모는 헤드를 보조하거나 카드 사이를 잇는 사적인 한 마디다.
-- `.handwritten` 메모는 한 줄 또는 두 줄. 카드 한 장에 한 개. "157장이 같은 말!", "위치만 바꿨음!", "출근과 점심이 각각 25%임." 같은 톤.
-- `.label`은 카드 상단에 두는 작은 라벨(예: `01 / 발견`, `배치 변경`). 대문자 + 0.15em 자간. 본문이 시작되는 신호다.
-- 800 헤드 좋은 예: "문제를 찾아냄", "답을 설계함", "입구 옆 픽업대", "끝까지 함께해 주셔서 감사합니다".
-- 나쁜 예: "현황 분석", "Section 1", "Q3 Report", "Update". 명사구 단독, 영어 단일 단어 종결 금지.
+- 800 헤드는 카드의 핵심 한 줄, 600 메모는 헤드를 보조하는 수치나 조건 한 줄이다.
+- `.handwritten` 메모는 한 줄 또는 두 줄. 카드 한 장에 한 개. 좋은 예: "동일 의견 157장", "4개 조치 종합 결과", "출근 25%, 점심 25%로 합계 50%임." 나쁜 예: "157장이 같은 말!", "위치만 바꿨음!"(구어, 느낌표, 다른 조치를 빠뜨린 결론).
+- `.label`은 카드 상단에 두는 작은 라벨(예: `01 / 진단`, `배치 변경`). 대문자 + 0.15em 자간. 본문이 시작되는 신호다.
+- 800 헤드 좋은 예: "대기 원인 분석", "해결안 설계", "입구 옆 픽업대", "끝까지 함께해 주셔서 감사합니다".
+- 나쁜 예: "현황 분석", "Section 1", "Q3 Report", "Update". 무엇에 관한 내용인지 알 수 없는 말과 영어 단일 단어는 쓰지 않는다. 카드 제목은 대상을 밝힌 명사구로 쓴다.
 - 길이: 800 헤드는 한국어 6~18자. 두 줄로 끊을 때는 `<br/>`로 의미 단위에 맞춰 끊는다.
-- 종결: 헤드는 `~함` / `~임` / 또는 짧은 평서문 명령형(`~함` 권장). 의문문/감탄문은 클로징 슬라이드에 한해 한 번만 허용.
+- 종결: 헤드라인은 `~함` / `~임`, 카드 제목은 명사구다. 의문문과 감탄문은 쓰지 않는다. 마무리 인사는 높임말로 쓴다.
 
 ### 4.1.1 헤드라인 (`.hd-title`)
 
 - 콘텐츠 장마다 헤더 블록에 하나. 그 장의 결론 한 문장이고 끝은 `~함` 또는 `~임`이다. 한 줄, 한국어 20~38자. 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 38자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
-- 좋은 예: "시범 매장의 사전 주문 비중이 4주 만에 24%에서 71%로 늘어남", "6주 발견과 6주 설계로 12주 안에 개편안을 확정함".
+- 좋은 예: "시범 매장의 사전 주문 비중이 4주 만에 24%에서 71%로 상승함", "진단 6주와 설계 6주를 거쳐 개편안을 확정함".
 - 카드 안 800 헤드(h3)는 헤드라인과 겹치지 않게 카드 하나의 요지만 적는다.
 
 ### 4.1.2 서브타이틀 (`.hd-sub`)
@@ -208,7 +208,7 @@
 - 모든 콘텐츠 장에 하나씩 둔다. 서브타이틀은 콘텐츠의 제목이라 콘텐츠 영역 바로 위에 붙는다. 콘텐츠 시작선(216px)에서 48px 위이고 덱 안에서 같다. 한 줄 헤드라인 아래와 서브타이틀 위 사이는 36px다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 `data-hd-nosub`를 단다.
 - 명사형으로 쓴다. 문장이 아니고, `~함`, `~임`, `~다` 같은 종결을 붙이지 않는다.
 - 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다.
-- 좋은 예: "시범 매장 3곳의 주차별 사전 주문 비중(%, 2026년 5월)", "시간대별 사전 주문 비중과 핵심 통계(건, %, 5점 척도)", "개편 전후 피크 시간 매장 운영 비교".
+- 좋은 예: "시범 매장 3곳의 주차별 사전 주문 비중(%, 2026년 5월)", "시간대별 사전 주문 비중과 핵심 통계(건, %, 5점 척도, 2026년 5월)", "개편 전후 피크 시간 매장 운영 비교".
 - 나쁜 예: "사전 주문 비중이 3배 가까이 올랐음"(문장), "매출이 늘어남"(문장).
 - 서브타이틀 자리에 쓰고 싶던 숫자나 근거 문장은 콘텐츠 영역 안(카드 본문, 통계 라벨, 차트 라벨, 캡션)으로 옮긴다.
 
@@ -232,15 +232,15 @@
 ### 4.5 페이지 번호 / 슬라이드 라벨
 
 - 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
-- 슬라이드 라벨(예: `01 / 발견`, `배치 변경`)은 카드 상단의 `.label`로 처리한다. 카드 한 장에 한 개.
+- 슬라이드 라벨(예: `01 / 진단`, `배치 변경`)은 카드 상단의 `.label`로 처리한다. 카드 한 장에 한 개.
 
 ### 4.6 표지 / 마무리
 
 - 표지(`.slide-title`): 노랑 메인 포스트잇 큰 회전(`rotate(-2deg)`) + 액센트 포스트잇 3장(우상 블루 회전 12°, 좌하 핑크 회전 -8°, 좌상 그린 회전 -15°). 메인 헤드 1개, 부제 1줄(슬라이드 아래 `.subtitle-text`).
 - 표지 메인 헤드: 프로젝트/덱 이름. Pretendard 800. 한국어 4~14자.
 - 표지 부제: Pretendard 400 본문, 1~2 문장. 발표 맥락·시점 한 줄.
-- 마무리(`.closing-cluster`): 큰 노랑 메인 + 액센트 포스트잇 4장(블루 "다음 메모도 보드에!", 핑크 "6월 5일 확대 회의", 그린 "OK", 오렌지 ":)"). "감사합니다" 자리에는 다음 약속, 다음 만남, 행동 권유 한 줄을 둔다.
-- 닫는 카피는 사용자에 따라 다양하지만 본 템플릿에서는 "감사합니다" 한 줄도 따뜻한 워크숍 톤이라면 허용한다. 단, 그 위에 사적인 한 마디(메모처럼)와 다음 단계가 함께 있어야 한다.
+- 마무리(`.closing-cluster`): 큰 노랑 메인 + 액센트 포스트잇 4장(블루 "의견은 보드에 등록", 핑크 "6월 5일 확대 회의", 그린 "확대 12곳", 오렌지 "전체 32곳"). 인사와 함께 다음 일정과 의견 접수 방법을 적는다.
+- 닫는 카피는 사용자에 따라 다양하지만 본 템플릿에서는 "감사합니다" 한 줄도 허용한다. 단, 참여자의 기여를 적은 높임말 한 줄과 다음 일정이 함께 있어야 한다.
 
 ### 4.7 한국어 표기 원칙 (슬라이드 본문·답변 공통)
 
@@ -258,6 +258,7 @@
   - 영어식 병렬 연결("A, B, and C") 직역 금지. 한국어는 "A·B·C", "A와 B, C"로 자연스럽게 끊어 쓴다.
   - `~화(化)`·`~성(性)` 명사 남용 금지. 가능하면 동사·형용사 표현으로 푼다.
   - 영어 형용사 자리바꿈 금지.
+- 말투와 예외. 포스트잇 디자인이어도 내용은 임원 보고 수준으로 쓴다. 대상, 수치, 비교 기준을 적고 구어, 느낌표, 이모티콘, 말장난, 비유, 감성 문구를 쓰지 않는다. 직접 인용, 편지, 사과, 감사와 끝인사는 말한 사람의 높임말(`~습니다`)로 쓴다(예: "점심마다 줄이 매장 밖까지 섭니다.", "감사합니다").
 - 주술 구조 정합. 주어와 술어가 의미상으로 맞물리게 쓴다. 한 문장 안에서 주어가 바뀌면 둘로 나눈다.
   - 무생물 주어가 영어식으로 동사를 직접 받는 구조("이 데이터는 ~를 보여준다")는 가능한 한 사람·행위 주어로 다시 쓴다.
 - 간결한 명사구·동사구 선호. "~의 ~의 ~의" 3단 이상의 소유격 연결 금지. 형용사 4개 이상 누적 금지. 같은 의미를 두 번 쓰는 중복 표현 금지.
@@ -289,7 +290,7 @@
 - 단위 일관성. 한 슬라이드 안에서 같은 지표는 같은 단위로 표기.
 - 영문 약어. ARR, KPI, ROI, NPS, AI, M&A, PMO 등 비즈니스 약어는 그대로 영문 대문자. 처음 등장 슬라이드에서 괄호로 풀이 한 번.
 - 고유명사·브랜드. 사용자 표기를 그대로 따른다.
-- 시점 표기. `2026 Q1` 또는 `2026년 1분기` 중 하나로 통일. 본 템플릿의 캐주얼 톤에서는 `이번 분기`, `지난 봄` 같은 풀어 쓴 시점도 자연스럽다.
+- 시점 표기. `2026 Q1` 또는 `2026년 1분기` 중 하나로 통일. `지난 봄`처럼 모호한 시점은 쓰지 않고 연도와 월을 적는다.
 
 ### 4.9 워크드 예제 (Before / After)
 
@@ -297,22 +298,22 @@
 
 Before (사용자 자연어 브리프)
 
-> "사전 주문 개편 프로젝트의 두 단계를 한 슬라이드로 정리해줘. 1단계는 6주 발견(매장 12곳 관찰, 고객 40명·점장 12명 인터뷰, 경쟁사 앱 비교), 2단계는 6주 설계(워크숍, 주문 화면 시제품, 매장 3곳 시범 운영, 보고). 카드 두 장으로 보여주고 싶어."
+> "사전 주문 개편 프로젝트의 두 단계를 한 슬라이드로 정리해줘. 1단계는 6주 진단(매장 12곳 관찰, 고객 40명·점장 12명 인터뷰, 경쟁사 앱 비교), 2단계는 6주 설계(워크숍, 주문 화면 시제품, 매장 3곳 시범 운영, 보고). 카드 두 장으로 보여주고 싶어."
 
 After (`bg-warm` + `two-col-layout` 슬라이드)
 
 ```html
 <section class="slide bg-warm hd-slide">
   <header class="hd">
-    <h2 class="hd-title" data-hd="title">6주 발견과 6주 설계로 12주 안에 개편안을 확정함</h2>
+    <h2 class="hd-title" data-hd="title">진단 6주와 설계 6주를 거쳐 개편안을 확정함</h2>
     <p class="hd-sub" data-hd="sub">프로젝트 2단계 구성과 단계별 활동(2026년 3~5월)</p>
   </header>
   <div class="slide-content" data-hd="body">
     <div class="two-col-layout">
       <div class="post-it post-it-blue col-postit pin-blue" style="transform: rotate(-2deg);">
-        <span class="label">01 / 발견</span>
-        <h3 style="margin-top: 1rem;">문제를 찾아냄</h3>
-        <p>피크 시간 매장 12곳을 관찰하고 고객 40명을 인터뷰해 대기가 생기는 원인을 찾음.</p>
+        <span class="label">01 / 진단</span>
+        <h3 style="margin-top: 1rem;">대기 원인 분석</h3>
+        <p>피크 시간 매장 12곳을 관찰하고 고객 40명을 인터뷰해 대기 발생 원인을 분석함.</p>
         <ul style="margin-top: 1rem;">
           <li>피크 시간 매장 관찰</li>
           <li>고객 인터뷰 40명</li>
@@ -321,9 +322,9 @@ After (`bg-warm` + `two-col-layout` 슬라이드)
         </ul>
       </div>
       <div class="post-it post-it-yellow col-postit pin-gold" style="transform: rotate(1deg); margin-top: 3rem;">
-        <span class="label">02 / 솔루션</span>
-        <h3 style="margin-top: 1rem;">답을 설계함</h3>
-        <p>원인마다 해결안을 만들고 매장 3곳에서 4주간 시험해 개편안을 확정함.</p>
+        <span class="label">02 / 설계</span>
+        <h3 style="margin-top: 1rem;">해결안 설계</h3>
+        <p>원인별 해결안을 설계하고 매장 3곳에서 4주간 시험해 개편안을 확정함.</p>
         <ul style="margin-top: 1rem;">
           <li>해결안 워크숍</li>
           <li>주문 화면 시제품</li>
@@ -347,8 +348,8 @@ After (`bg-warm` + `two-col-layout` 슬라이드)
 - 헤더 블록: 헤드라인은 결론 한 문장(`~함`), 서브타이틀은 명사형. 콘텐츠 영역 216~836px, 꼬리말에 출처만 둔다. 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
 - 텍스처: `bg-warm` (방사형 그라데이션 + 베이지). 한 슬라이드에 한 텍스처.
 - 두 카드: 블루(`pin-blue`, `rotate(-2deg)`) + 노랑(`pin-gold`, `rotate(1deg)`, `margin-top: 3rem`로 어긋난 배치). 회전 방향 다름.
-- 라벨: `01 / 발견`, `02 / 솔루션`. 대문자 라벨 톤, 0.15em 자간.
-- 800 헤드: 평서문 한 명제, `~함` 종결, 한국어 8자.
+- 라벨: `01 / 진단`, `02 / 설계`. 대문자 라벨 톤, 0.15em 자간.
+- 800 헤드: 대상을 밝힌 명사구, 한국어 6~8자.
 - 본문 p: 2 문장, 능동 동사 종결.
 - ul 체크리스트: 4개 항목, 명사구 6~10자.
 - 두들 SVG 1개: 우하단, opacity 0.15.
@@ -376,7 +377,7 @@ After (`bg-warm` + `two-col-layout` 슬라이드)
 
 - 모든 헤드라인, 서브타이틀, 꼬리말 출처, 본문, 라벨, 숫자
 - 표지 메인 헤드, 부제, 액센트 포스트잇 메모
-- 카드 라벨(`01 / 발견` 등), h3, p, ul 항목
+- 카드 라벨(`01 / 진단` 등), h3, p, ul 항목
 - 차트 데이터 포인트(SVG rect height/y 좌표, text 라벨), 범례 텍스트
 - 통계 행의 라벨·값
 - 마무리 액센트 포스트잇 메시지
@@ -504,6 +505,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 - Latin과 East Asian 두 typeface를 모두 동일하게 `Pretendard`로 지정한다. python-pptx 사용 시 `<a:rFont typeface="Pretendard"/>` 와 `<a:ea typeface="Pretendard"/>` 를 함께 적도록 helper 함수 또는 XML 직접 편집을 사용한다.
 - 본문 정렬은 좌측 정렬, 행간은 1.6~1.7 (`paragraph.line_spacing = 1.6`).
 
+- 글자 크기는 1600px 화면의 px 값 × 0.6을 pt로 쓴다. 표지 제목 43pt, 헤드라인 27pt, 서브타이틀 14pt, 카드 제목 17pt, 메모 15pt, 본문 12pt다. 주석과 출처는 9pt로 쓴다.
+
 ### 10.3 데코레이션 매핑
 
 - 포스트잇은 PPTX 자동 도형 사각형으로 만든다. fill = 해당 색, 미세 rotation -3°~2°, 그림자 = `presetShadowVal="outerShdwOffsetBR"`. 그라데이션은 deep 톤까지 단계로.
@@ -519,7 +522,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 | 표지 | paper 배경. 가운데 큰 노랑 사각형(rotation -2°) + 우상/좌하/좌상에 작은 액센트 사각형 3개. 각 사각형 위 작은 빨간 동그라미(압정) |
 | 콘텐츠 장 공통 | 위 1.8in 헤더 블록(헤드라인 26pt 한 줄, 서브타이틀 14pt 굵은 ink 명사형), 콘텐츠 영역 1.8~6.97in, 꼬리말 6.97~7.5in(출처만, 쪽 번호 없음). 헤드라인 위치와 콘텐츠 시작선은 모든 콘텐츠 장에서 같다 |
 | 한 줄 선언 | paper 배경. 가운데 큰 노랑 사각형(rotation 1°). 우측 작은 핑크 사이드 노트 |
-| 2열 카드 | warm 배경. 좌측 블루 + 우측 노랑 사각형. 각 카드 안에 라벨(텍스트 박스 12pt) + 헤드(28pt) + 본문 + 4개 ul |
+| 2열 카드 | warm 배경. 좌측 블루 + 우측 노랑 사각형. 각 카드 안에 라벨(10pt) + 헤드(17pt) + 본문(12pt) + 4개 ul |
 | 차트 | cork 배경. 좌측 흰 차트 컨테이너(테이프) + 우측 그린 사각형 범례. 차트는 `XL_CHART_TYPE.COLUMN_CLUSTERED`, 시리즈 색은 6색 포스트잇 |
 | 3개 피처 | paper 배경. 노랑·블루·핑크 사각형 3개. 각각 둥근 ink 원 + 글자(A/B/C) |
 | 타임라인 | warm 배경. 3행 지그재그. 좌측 노랑 노드 + 점선 화살표(자유 도형) + 우측 흰 사각형 본문 |
@@ -531,7 +534,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 ### 10.5 콘텐츠 규칙 재적용
 
 - §4의 모든 카피 규칙(800 헤드, 라벨, 본문, ul, 600 메모, 한국어 표기, 숫자 포맷)은 PPTX에서도 동일하게 적용한다.
-- "감사합니다", "Thank you", "Q&A" 단독 마무리 슬라이드 금지. 액센트 포스트잇 3~4장으로 사적인 메시지를 더한다.
+- "감사합니다", "Thank you", "Q&A" 단독 마무리 슬라이드 금지. 액센트 포스트잇 3~4장에 다음 일정과 의견 접수 방법을 적는다.
 
 ### 10.6 산출물 및 손실 알림
 
@@ -1547,10 +1550,10 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
                         <p class="handwritten" style="margin-top: 0.5rem; color: var(--ink-light);">모음커피 매장 운영 워크숍</p>
                     </div>
                     <div class="post-it post-it-blue title-accent-1 pin-blue">메모 412장</div>
-                    <div class="post-it post-it-pink title-accent-2 pin">과제 5개</div>
-                    <div class="post-it post-it-green title-accent-3">!</div>
+                    <div class="post-it post-it-pink title-accent-2 pin">과제 3개</div>
+                    <div class="post-it post-it-green title-accent-3">12주</div>
                 </div>
-                <p class="subtitle-text">매장 직원 메모 412장을 모아 사전 주문 개편 과제 5개로 추렸음.</p>
+                <p class="subtitle-text">매장 직원 메모 412장을 분석해 사전 주문 개편 과제 3개를 도출함.</p>
             </div>
             <svg class="doodle" style="top: 10%; left: 5%; width: 100px; height: 100px;" viewBox="0 0 100 100">
                 <circle cx="50" cy="50" r="40" stroke="#2d2a26" stroke-width="3" fill="none" opacity="0.15"/>
@@ -1569,13 +1572,13 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
             <div class="slide-content" data-hd="body">
                 <div class="statement-layout">
                     <div class="post-it post-it-yellow statement-postit pin tape">
-                        <h2>"점심 피크에 주문 줄이 문밖까지 섬."</h2>
-                        <p style="margin-top: 1.5rem;">강남역점 바리스타의 메모 한 장에서 이번 개편이 시작됐음. 같은 내용의 메모가 32개 매장에서 157장 나왔음.</p>
+                        <h2>"점심마다 줄이 매장 밖까지 섭니다."</h2>
+                        <p style="margin-top: 1.5rem;">같은 내용의 메모가 32개 매장에서 157장 접수됨. 전체 메모의 38%로 가장 많은 주제임.</p>
                         <p class="handwritten" style="margin-top: 1rem; text-align: right;">· 강남역점 바리스타 메모</p>
                     </div>
                 </div>
                 <div class="post-it post-it-blue side-note pin-blue">
-                    <p class="handwritten">157장이 같은 말!</p>
+                    <p class="handwritten">동일 의견 157장</p>
                 </div>
             </div>
             <svg class="doodle" style="top: 20%; left: 8%; width: 80px; height: 80px;" viewBox="0 0 80 80">
@@ -1587,15 +1590,15 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         <!-- SLIDE 3: Two Column -->
         <section class="slide bg-warm hd-slide">
             <header class="hd">
-                <h2 class="hd-title" data-hd="title">6주 발견과 6주 설계로 12주 안에 개편안을 확정함</h2>
+                <h2 class="hd-title" data-hd="title">진단 6주와 설계 6주를 거쳐 개편안을 확정함</h2>
                 <p class="hd-sub" data-hd="sub">프로젝트 2단계 구성과 단계별 활동(2026년 3~5월)</p>
             </header>
             <div class="slide-content" data-hd="body">
                 <div class="two-col-layout">
                     <div class="post-it post-it-blue col-postit pin-blue" style="transform: rotate(-2deg);">
-                        <span class="label">01 / 발견</span>
-                        <h3 style="margin-top: 1rem;">문제를 찾아냄</h3>
-                        <p>피크 시간 매장 12곳을 관찰하고 고객 40명을 인터뷰해 대기가 생기는 원인을 찾음.</p>
+                        <span class="label">01 / 진단</span>
+                        <h3 style="margin-top: 1rem;">대기 원인 분석</h3>
+                        <p>피크 시간 매장 12곳을 관찰하고 고객 40명을 인터뷰해 대기 발생 원인을 분석함.</p>
                         <ul style="margin-top: 1rem;">
                             <li>피크 시간 매장 관찰</li>
                             <li>고객 인터뷰 40명</li>
@@ -1604,9 +1607,9 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
                         </ul>
                     </div>
                     <div class="post-it post-it-yellow col-postit pin-gold" style="transform: rotate(1deg); margin-top: 3rem;">
-                        <span class="label">02 / 솔루션</span>
-                        <h3 style="margin-top: 1rem;">답을 설계함</h3>
-                        <p>원인마다 해결안을 만들고 매장 3곳에서 4주간 시험해 개편안을 확정함.</p>
+                        <span class="label">02 / 설계</span>
+                        <h3 style="margin-top: 1rem;">해결안 설계</h3>
+                        <p>원인별 해결안을 설계하고 매장 3곳에서 4주간 시험해 개편안을 확정함.</p>
                         <ul style="margin-top: 1rem;">
                             <li>해결안 워크숍</li>
                             <li>주문 화면 시제품</li>
@@ -1627,7 +1630,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         <!-- SLIDE 4: Chart/Data -->
         <section class="slide bg-cork hd-slide">
             <header class="hd">
-                <h2 class="hd-title" data-hd="title">시범 매장의 사전 주문 비중이 4주 만에 24%에서 71%로 늘어남</h2>
+                <h2 class="hd-title" data-hd="title">시범 매장의 사전 주문 비중이 4주 만에 24%에서 71%로 상승함</h2>
                 <p class="hd-sub" data-hd="sub">시범 매장 3곳의 주차별 사전 주문 비중(%, 2026년 5월)</p>
             </header>
             <div class="slide-content" data-hd="body">
@@ -1642,9 +1645,9 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
                             <line x1="50" y1="50" x2="380" y2="50" stroke="#c9b8a0" stroke-width="1" stroke-dasharray="4"/>
 
                             <!-- Bars -->
-                            <rect class="bar-group" x="70" y="120" width="50" height="80" fill="#ffe066" stroke="#2d2a26" stroke-width="2" rx="4"/>
-                            <rect class="bar-group" x="140" y="90" width="50" height="110" fill="#a5d8ff" stroke="#2d2a26" stroke-width="2" rx="4"/>
-                            <rect class="bar-group" x="210" y="60" width="50" height="140" fill="#ffc9c9" stroke="#2d2a26" stroke-width="2" rx="4"/>
+                            <rect class="bar-group" x="70" y="142.5" width="50" height="57.5" fill="#ffe066" stroke="#2d2a26" stroke-width="2" rx="4"/>
+                            <rect class="bar-group" x="140" y="109.0" width="50" height="91.0" fill="#a5d8ff" stroke="#2d2a26" stroke-width="2" rx="4"/>
+                            <rect class="bar-group" x="210" y="75.5" width="50" height="124.5" fill="#ffc9c9" stroke="#2d2a26" stroke-width="2" rx="4"/>
                             <rect class="bar-group" x="280" y="30" width="50" height="170" fill="#b2f2bb" stroke="#2d2a26" stroke-width="2" rx="4"/>
 
                             <!-- Labels -->
@@ -1654,9 +1657,9 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
                             <text x="305" y="225" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" fill="#5c5750">4주</text>
 
                             <!-- Value labels on bars -->
-                            <text x="95" y="110" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="18" fill="#2d2a26">24</text>
-                            <text x="165" y="80" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="18" fill="#2d2a26">38</text>
-                            <text x="235" y="50" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="18" fill="#2d2a26">52</text>
+                            <text x="95" y="132.5" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="18" fill="#2d2a26">24</text>
+                            <text x="165" y="99.0" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="18" fill="#2d2a26">38</text>
+                            <text x="235" y="65.5" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="18" fill="#2d2a26">52</text>
                             <text x="305" y="20" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="18" fill="#2d2a26">71</text>
 
                             <!-- Axis: bottom only, aligned with bars' baseline -->
@@ -1681,7 +1684,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
                             <div class="legend-swatch" style="background: var(--green);"></div>
                             <span>4주: 전담 인력</span>
                         </div>
-                        <p class="handwritten" style="margin-top: 1.5rem; border-top: 2px solid var(--ink); padding-top: 1rem;">조치를 하나 더할 때마다 14~19%p씩 올랐음.</p>
+                        <p class="handwritten" style="margin-top: 1.5rem; border-top: 2px solid var(--ink); padding-top: 1rem;">조치를 추가할 때마다 비중이 14~19%p 상승함.</p>
                     </div>
                 </div>
             </div>
@@ -1699,17 +1702,17 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
                     <div class="post-it post-it-yellow feature-postit pin">
                         <div class="feature-icon">A</div>
                         <h3>주문 화면</h3>
-                        <p>메뉴 선택부터 결제까지 7단계를 3단계로 줄임. 앱 개발팀이 맡음.</p>
+                        <p>메뉴 선택부터 결제까지 7단계를 3단계로 단축함. 담당은 앱 개발팀임.</p>
                     </div>
                     <div class="post-it post-it-blue feature-postit pin-blue">
                         <div class="feature-icon">B</div>
                         <h3>픽업 동선</h3>
-                        <p>입구 옆에 사전 주문 전용 픽업대를 둠. 현장 주문 줄과 섞이지 않게 매장기획팀이 배치함.</p>
+                        <p>입구 옆에 전용 픽업대를 설치해 현장 주문 줄과 분리함. 담당은 매장기획팀임.</p>
                     </div>
                     <div class="post-it post-it-pink feature-postit pin">
                         <div class="feature-icon">C</div>
                         <h3>직원 역할</h3>
-                        <p>피크 시간에는 바리스타 1명이 사전 주문만 맡음. 점장이 매일 배치를 조정함.</p>
+                        <p>피크 시간에는 바리스타 1명이 사전 주문을 전담함. 배치는 점장이 매일 조정함.</p>
                     </div>
                 </div>
             </div>
@@ -1757,7 +1760,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
                             </svg>
                         </div>
                         <div class="post-it post-it-white timeline-content" style="border: 2px solid var(--ink);">
-                            <p>6~7월에 피크 주문이 많은 12곳으로 넓힘. 매장 유형별 픽업대 위치와 인력 기준을 정함.</p>
+                            <p>6~7월에 피크 주문이 많은 12곳으로 확대함. 매장 유형별 픽업대 위치와 인력 기준을 확정함.</p>
                         </div>
                     </div>
                     <div class="timeline-row">
@@ -1772,7 +1775,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
                             </svg>
                         </div>
                         <div class="post-it post-it-white timeline-content" style="border: 2px solid var(--ink);">
-                            <p>8월에 남은 17곳까지 적용함. 매월 대기 시간과 재주문율을 점검함.</p>
+                            <p>8월에 나머지 17곳에 적용함. 매월 대기 시간과 재주문율을 점검함.</p>
                         </div>
                     </div>
                 </div>
@@ -1783,14 +1786,14 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         <!-- SLIDE 7: Image + Text -->
         <section class="slide bg-cork hd-slide">
             <header class="hd">
-                <h2 class="hd-title" data-hd="title">픽업대를 입구 옆으로 옮기자 피크 대기 인원이 절반 아래로 줄어듦</h2>
-                <p class="hd-sub" data-hd="sub">강남역점 픽업대 배치(2026년 5월 시범 운영)</p>
+                <h2 class="hd-title" data-hd="title">강남역점 피크 대기 인원은 시범 운영 후 14명에서 6명으로 감소함</h2>
+                <p class="hd-sub" data-hd="sub">강남역점 픽업대 배치와 입구 대기 인원(명, 2026년 5월)</p>
             </header>
             <div class="slide-content" data-hd="body">
                 <div class="imgtext-layout">
                     <div class="photo-frame pin tape">
                         <div class="plan-inner">
-                            <svg viewBox="0 0 400 300" role="img" aria-label="강남역점 매장 평면. 픽업대를 계산대 옆에서 입구 옆으로 옮겼고, 피크 입구 대기 인원은 평균 14명에서 6명으로 줄었음">
+                            <svg viewBox="0 0 400 300" role="img" aria-label="강남역점 매장 평면. 픽업대를 계산대 옆에서 입구 옆으로 이전함. 시범 운영 후 피크 입구 대기 인원은 평균 14명에서 6명으로 감소함">
                                 <defs><marker id="pb-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2d2a26"/></marker></defs>
                                 <path d="M110 184 H380 V14 H20 V184 H40" fill="none" stroke="#2d2a26" stroke-width="3" stroke-linejoin="round"/>
                                 <line x1="75" y1="196" x2="75" y2="172" stroke="#2d2a26" stroke-width="2.5" marker-end="url(#pb-arrow)"/>
@@ -1816,11 +1819,11 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
                         <div class="post-it post-it-pink main-text-postit pin">
                             <span class="label">배치 변경</span>
                             <h3 style="margin-top: 1rem;">입구 옆 픽업대</h3>
-                            <p>사전 주문 고객은 줄을 서지 않고 바로 음료를 가져감. 현장 주문 줄은 계산대 앞에만 생김.</p>
-                            <p style="margin-top: 1rem;">피크 시간 입구 대기 인원은 평균 14명에서 6명으로 줄었음.</p>
+                            <p>사전 주문 고객은 줄을 서지 않고 음료를 수령함. 현장 주문 줄은 계산대 앞으로 분리됨.</p>
+                            <p style="margin-top: 1rem;">피크 시간 입구 대기 인원은 평균 14명에서 6명으로 57% 감소함.</p>
                         </div>
                         <div class="post-it post-it-yellow mini-note pin-gold">
-                            <p class="handwritten">위치만 바꿨음!</p>
+                            <p class="handwritten">4개 조치 종합 결과</p>
                         </div>
                     </div>
                 </div>
@@ -1834,8 +1837,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         <!-- SLIDE 8: Data Diagram -->
         <section class="slide bg-paper hd-slide">
             <header class="hd">
-                <h2 class="hd-title" data-hd="title">시범 4주간 사전 주문 12.8K건 중 절반이 출근·점심 시간에 몰림</h2>
-                <p class="hd-sub" data-hd="sub">시간대별 사전 주문 비중과 핵심 통계(건, %, 5점 척도)</p>
+                <h2 class="hd-title" data-hd="title">시범 4주간 사전 주문 1만 2,800건 중 50%가 출근·점심 시간에 집중됨</h2>
+                <p class="hd-sub" data-hd="sub">시간대별 사전 주문 비중과 핵심 통계(건, %, 5점 척도, 2026년 5월)</p>
             </header>
             <div class="slide-content" data-hd="body">
                 <div class="diagram-layout">
@@ -1851,7 +1854,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
                             <!-- Center hole for donut effect -->
                             <circle cx="100" cy="100" r="25" fill="#fff" stroke="#2d2a26" stroke-width="2"/>
-                            <text x="100" y="105" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" fill="#2d2a26">12.8K</text>
+                            <text x="100" y="105" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="15" fill="#2d2a26">1.28만</text>
 
                             <!-- Legend -->
                             <rect x="200" y="40" width="15" height="15" fill="#ffe066" stroke="#2d2a26" stroke-width="1"/>
@@ -1874,7 +1877,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
                         <h3>핵심 통계</h3>
                         <div class="stat-row">
                             <span class="stat-label">사전 주문</span>
-                            <span class="stat-value">12.8K건</span>
+                            <span class="stat-value">12,800건</span>
                         </div>
                         <div class="stat-row">
                             <span class="stat-label">제시간 픽업</span>
@@ -1888,7 +1891,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
                             <span class="stat-label">만족도(5점)</span>
                             <span class="stat-value">4.8</span>
                         </div>
-                        <p class="handwritten" style="margin-top: 1.5rem;">출근과 점심이 각각 25%임.</p>
+                        <p class="handwritten" style="margin-top: 1.5rem;">출근 25%, 점심 25%로 합계 50%임.</p>
                     </div>
                 </div>
             </div>
@@ -1901,18 +1904,18 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         <!-- SLIDE 9: Comparison -->
         <section class="slide bg-warm hd-slide" data-hd-nosub>
             <header class="hd">
-                <h2 class="hd-title" data-hd="title">주문 줄을 둘로 나눠 피크 시간 매장 운영 방식을 바꿈</h2>
+                <h2 class="hd-title" data-hd="title">사전 주문과 현장 주문을 분리해 피크 시간 운영 방식을 변경함</h2>
             </header>
             <div class="slide-content" data-hd="body">
                 <div class="compare-layout">
                     <div class="post-it post-it-blue compare-postit left pin-blue">
                         <h3>이전</h3>
                         <ul class="compare-list">
-                            <li>현장·앱 주문이 한 줄</li>
+                            <li>현장·앱 주문 통합 대기</li>
                             <li>픽업 위치 안내 없음</li>
                             <li>피크 시간 역할 미정</li>
-                            <li>혼잡해진 뒤 대응</li>
-                            <li>매장마다 다른 방식</li>
+                            <li>혼잡 발생 후 대응</li>
+                            <li>매장별로 다른 기준</li>
                         </ul>
                     </div>
                     <div class="compare-vs">vs</div>
@@ -1922,7 +1925,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
                             <li>사전 주문 전용 픽업대</li>
                             <li>앱 알림으로 픽업 안내</li>
                             <li>전담 바리스타 1명</li>
-                            <li>혼잡 예보로 미리 배치</li>
+                            <li>혼잡 예측에 따른 사전 배치</li>
                             <li>32개 매장 공통 기준</li>
                         </ul>
                     </div>
@@ -1940,22 +1943,22 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
                 <div class="closing-cluster">
                     <div class="post-it post-it-yellow closing-main pin">
                         <h2>끝까지 함께해 주셔서 감사합니다</h2>
-                        <p class="handwritten" style="margin-top: 1rem;">이번 개편도 바리스타 메모 한 장에서 시작했음.</p>
+                        <p class="handwritten" style="margin-top: 1rem;">매장 직원 여러분의 메모 412장이 개편안의 근거가 되었습니다.</p>
                     </div>
                     <div class="post-it post-it-blue closing-accent-1 pin-blue">
-                        <p class="handwritten">다음 메모도 보드에!</p>
+                        <p class="handwritten">의견은 보드에 등록</p>
                     </div>
                     <div class="post-it post-it-pink closing-accent-2 pin">
                         <p class="handwritten">6월 5일 확대 회의</p>
                     </div>
                     <div class="post-it post-it-green closing-accent-3 pin-green">
-                        <p class="handwritten">OK</p>
+                        <p class="handwritten">확대 12곳</p>
                     </div>
                     <div class="post-it post-it-orange closing-accent-4 pin-gold">
-                        <p class="handwritten">:)</p>
+                        <p class="handwritten">전체 32곳</p>
                     </div>
                 </div>
-                <p style="margin-top: 3rem; font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: var(--ink-light); font-size: 1.1rem;">의견 접수: 6월 5일 확대 회의 전까지, 매장 운영 프로젝트 보드</p>
+                <p style="margin-top: 3rem; font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: var(--ink-light); font-size: 1.1rem;">의견 접수: 6월 4일(목)까지, 매장 운영 프로젝트 보드</p>
             </div>
             <svg class="doodle" style="top: 8%; right: 8%; width: 80px; height: 80px;" viewBox="0 0 80 80">
                 <polygon points="40,10 70,70 10,70" stroke="#2d2a26" stroke-width="3" fill="none" opacity="0.15"/>
@@ -2119,7 +2122,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -2247,7 +2250,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -2270,6 +2274,20 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

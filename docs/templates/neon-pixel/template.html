@@ -1046,7 +1046,7 @@
       font-family: var(--font-mono); font-variant-numeric: tabular-nums;
       font-size: 0.65rem;
       color: var(--neon-cyan);
-      opacity: 0.5;
+      background: #0d1030; padding: 4px 10px;
       z-index: 100;
       letter-spacing: 0.1em;
     }
@@ -1087,6 +1087,63 @@
     .body-note { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 15px; margin-top: 20px; color: rgba(15, 27, 61, 0.75); letter-spacing: 0.04em; text-align: center; }
     .bg-grid .body-note { color: rgba(255, 255, 255, 0.7); }
 
+    /* 읽기 크기: 콘텐츠 영역 폭을 채우고 본문을 18px 이상으로 둔다 (1600x900 기준) */
+    .pixel-hero-text { font-size: 12.5cqw; }
+    .hero-subtitle { font-size: 24px; letter-spacing: 0.12em; }
+    .hero-tagline { font-size: 32px; font-weight: 600; color: #fff; max-width: 1100px; line-height: 1.5; }
+    .hero-badge { font-variant-numeric: tabular-nums; font-size: 20px; letter-spacing: 0.02em; padding: 10px 20px; }
+    .hd .pixel-label { font-size: 18px; letter-spacing: 0.08em; }
+    .hd-slide .split-layout { max-width: 1380px; grid-template-columns: 460px 1fr; gap: 5cqw; }
+    .hd-slide .pixel-avatar-zone { max-width: 460px; }
+    .pixel-face { transform: scale(1.4); }
+    .split-text h3 { font-size: 34px; color: var(--deep-navy); margin-bottom: 1.5rem; }
+    .split-text p { font-size: 24px; line-height: 1.7; color: var(--deep-navy); margin-bottom: 1.25rem; }
+    .hd-slide .feature-grid { max-width: none; gap: 28px; }
+    .hd-slide .feature-card { padding: 64px 28px; background: rgba(255,255,255,0.35); }
+    .hd-slide .feature-icon { zoom: 1.5; }
+    .feature-icon.diamond { box-shadow: 0 0 0 4px var(--deep-navy); }
+    .hd-slide .feature-card h3 { font-size: 30px; margin-bottom: 16px; }
+    .hd-slide .feature-card p { font-size: 21px; color: var(--deep-navy); }
+    .hd-slide .chart-slide-layout { max-width: 1320px; }
+    .hd-slide .pixel-bar-chart { height: 480px; gap: 56px; }
+    .hd-slide .chart-bar-group { max-width: 170px; }
+    .hd-slide .pixel-bar-chart::before { bottom: 46px; }
+    .chart-bar-label { font-size: 22px; line-height: 34px; color: #fff; }
+    .chart-value { font-size: 26px; }
+    .hd-slide .hbar-row { grid-template-columns: 150px 1fr 80px; gap: 24px; }
+    .hd-slide .hbar-track { height: 56px; }
+    .hbar-label, .hbar-value { font-size: 24px; }
+    .hd-slide .timeline-container { max-width: 1320px; }
+    .hd-slide .timeline-text h4 { font-size: 26px; }
+    .hd-slide .timeline-text p { font-size: 20px; color: var(--deep-navy); }
+    .timeline-text .date { font-size: 18px; }
+    .hd-slide .stats-grid { max-width: none; gap: 28px; }
+    .hd-slide .stat-block { padding: 110px 16px; }
+    .hd-slide .stat-number { font-size: 92px; margin-bottom: 24px; }
+    .stat-label { font-size: 24px; letter-spacing: 0; }
+    .hd-slide .quote-container { max-width: 1180px; padding: 72px 64px; }
+    .hd-slide .quote-text { font-size: 36px; line-height: 1.65; }
+    .quote-author { font-size: 20px; letter-spacing: 0; color: var(--deep-navy); }
+    .hd-slide .tier-grid { max-width: 1320px; gap: 32px; }
+    .hd-slide .tier-card { padding: 28px 32px; display: flex; flex-direction: column; }
+    .tier-name { font-size: 26px; }
+    .tier-price { font-size: 46px; color: var(--deep-navy); }
+    .tier-price span { font-size: 18px; color: rgba(15, 27, 61, 0.75); }
+    .tier-card.featured .tier-price span, .tier-card.featured .tier-desc { color: rgba(255,255,255,0.85); }
+    .tier-desc { font-size: 18px; color: rgba(15, 27, 61, 0.8); margin-bottom: 12px; }
+    .tier-features { flex: 1; margin-bottom: 16px; }
+    .tier-features li { font-size: 18px; line-height: 1.5; }
+    .tier-features li::before { color: var(--deep-navy); }
+    .tier-card.featured .tier-features li::before { color: var(--neon-cyan); }
+    .tier-users { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; padding: 10px 16px; background: var(--deep-navy); color: var(--neon-cyan); }
+    .tier-card.featured .tier-users { background: var(--neon-pink); color: var(--deep-navy); }
+    .body-note { margin-top: 28px; font-size: 20px; letter-spacing: 0; color: var(--deep-navy); }
+    .bg-grid .body-note { color: rgba(255, 255, 255, 0.85); }
+    .cta-content { max-width: 1200px; }
+    .cta-content h2 { font-size: 96px; margin-bottom: 2.25rem; }
+    .cta-content p { font-size: 28px; color: #fff; }
+    .cta-buttons .pixel-btn { font-size: 22px; letter-spacing: 0; padding: 20px 40px; }
+    .cta-content .body-note { margin-top: 48px; }
     /* Reduced motion */
     @media (prefers-reduced-motion: reduce) {
       .slides-container { transition: none; }
@@ -1174,11 +1231,11 @@
       <div class="slide-content" style="z-index:10;">
         <div class="hero-subtitle">픽셀 게임 제작 플랫폼</div>
         <h1 class="pixel-hero-text" style="text-align:center;">NEON<br>PIXEL</h1>
-        <p class="hero-tagline">코딩 없이 브라우저에서 픽셀 게임을 만들어 바로 배포함. 4분기 정식 출시 전 사업 현황을 정리함.</p>
+        <p class="hero-tagline">정식 출시 2개월 만에 유료 창작자 980명을 확보함</p>
         <div class="hero-badges">
-          <span class="hero-badge">활성 월드 847개</span>
-          <span class="hero-badge">월 1,240만 플레이</span>
-          <span class="hero-badge">가동률 99.9%</span>
+          <span class="hero-badge">2026년 4분기 사업 보고</span>
+          <span class="hero-badge">경영회의</span>
+          <span class="hero-badge">2026년 12월 18일</span>
         </div>
       </div>
     </section>
@@ -1186,9 +1243,9 @@
     <!-- ========== SLIDE 2: SPLIT INTRO ========== -->
     <section class="slide bg-grid-pink scanlines grain hd-slide" data-slide="2">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">창작자의 첫 게임 제작 기간을 6개월에서 2주로 줄임</h2>
-        <p class="hd-sub" data-hd="sub">미션과 해결 과제</p>
-        <span class="pixel-label">미션 브리프</span>
+        <h2 class="hd-title" data-hd="title">첫 게임 제작 기간을 평균 6개월에서 13일로 단축함</h2>
+        <p class="hd-sub" data-hd="sub">기존 엔진 대비 제작 기간 비교(베타 창작자, 2026년 1~9월)</p>
+        <span class="pixel-label">사업 목적</span>
       </header>
       <div class="slide-content" data-hd="body">
         <div class="split-layout">
@@ -1199,59 +1256,59 @@
               <div class="mouth"></div>
             </div>
           </div>
-          <div style="max-width: 460px;">
-            <h3 style="color: var(--deep-navy); margin-bottom: 1.2rem; font-size: 1.75cqw;">엔진 대신 아이디어에 시간을 씀</h3>
-            <p style="color: rgba(15,27,61,0.75); margin-bottom: 1rem;">
-              인디 창작자는 게임 엔진을 익히는 데 평균 6개월을 씀. 그 사이 절반 이상이 첫 게임을 내기 전에 그만둠.
+          <div class="split-text">
+            <h3>엔진 학습 과정을 제거함</h3>
+            <p>
+              베타 창작자는 기존 게임 엔진으로 첫 게임을 완성하는 데 평균 6개월이 걸렸다고 응답함. 대부분의 시간을 엔진 학습에 사용함.
             </p>
-            <p style="color: rgba(15,27,61,0.75);">
-              NEON PIXEL은 픽셀 에디터와 물리 엔진을 브라우저에 넣음. 설치 없이 그리고, 설정값만 정하고, 링크 하나로 배포함. 베타 창작자의 첫 게임은 평균 13일 만에 나옴.
+            <p>
+              NEON PIXEL은 편집기와 물리 엔진을 브라우저에서 제공함. 설치와 코딩이 필요 없어 같은 창작자가 평균 13일 만에 첫 게임을 완성함.
             </p>
           </div>
         </div>
       </div>
-      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 (가상 데이터)</span></footer>
+      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 11월 (가상 데이터)</span></footer>
     </section>
 
     <!-- ========== SLIDE 3: FEATURE GRID ========== -->
     <section class="slide bg-grid-cyan scanlines grain hd-slide" data-slide="3" data-hd-nosub>
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">에디터부터 배포까지 네 모듈을 브라우저 하나에서 씀</h2>
-        <span class="pixel-label" style="background: var(--deep-navy); color: var(--neon-cyan);">핵심 시스템</span>
+        <h2 class="hd-title" data-hd="title">제작부터 배포까지 모든 과정을 브라우저에서 처리함</h2>
+        <span class="pixel-label" style="background: var(--deep-navy); color: var(--neon-cyan);">제품 구성</span>
       </header>
       <div class="slide-content" data-hd="body">
         <div class="feature-grid">
           <div class="feature-card">
             <div class="feature-icon cube"></div>
             <h3>픽셀 에디터</h3>
-            <p>타일과 캐릭터를 도트 단위로 그려 바로 배치함. 기본 템플릿 120종을 제공함.</p>
+            <p>타일과 캐릭터를 직접 그려 배치함. 템플릿 120종을 제공함.</p>
           </div>
           <div class="feature-card">
             <div class="feature-icon diamond"></div>
             <h3>물리 엔진</h3>
-            <p>충돌, 중력, 점프를 설정값으로 정함. 코드는 한 줄도 쓰지 않음.</p>
+            <p>충돌, 중력, 점프를 설정값으로 조정함. 코드 작성이 필요 없음.</p>
           </div>
           <div class="feature-card">
             <div class="feature-icon cross"></div>
             <h3>플레이 데이터</h3>
-            <p>플레이 수, 이탈 구간, 클리어율을 실시간으로 집계함. 창작자는 이 수치로 난이도를 고침.</p>
+            <p>플레이 수, 이탈 구간, 클리어율을 실시간으로 집계함.</p>
           </div>
           <div class="feature-card">
             <div class="feature-icon circle"></div>
-            <h3>원클릭 배포</h3>
-            <p>링크 하나로 웹과 모바일에 동시에 올림. 업데이트는 30초 안에 반영됨.</p>
+            <h3>웹·모바일 배포</h3>
+            <p>웹과 모바일에 동시에 배포함. 수정한 내용은 30초 안에 반영함.</p>
           </div>
         </div>
       </div>
-      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 (가상 데이터)</span></footer>
+      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 11월 (가상 데이터)</span></footer>
     </section>
 
     <!-- ========== SLIDE 4: VERTICAL BAR CHART ========== -->
     <section class="slide bg-grid scanlines grain crt-glow hd-slide" data-slide="4">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">퍼즐 장르의 클리어율이 92%로 가장 높고 슈팅은 56%에 그침</h2>
-        <p class="hd-sub" data-hd="sub">장르별 평균 클리어율(%, 2026년 3분기)</p>
-        <span class="pixel-label">분석 코어</span>
+        <h2 class="hd-title" data-hd="title">퍼즐 클리어율이 92%로 가장 높고 슈팅은 56%로 가장 낮음</h2>
+        <p class="hd-sub" data-hd="sub">장르별 평균 클리어율(%, 2026년 10~11월)</p>
+        <span class="pixel-label">이용 현황</span>
       </header>
       <div class="starfield" id="starfield4"></div>
       <div class="slide-content" data-hd="body">
@@ -1293,17 +1350,18 @@
               <div class="chart-bar-label">슈팅</div>
             </div>
           </div>
+          <div class="body-note">슈팅 템플릿의 기본 난이도를 2027년 1분기에 조정할 계획임</div>
         </div>
       </div>
-      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 (가상 데이터)</span></footer>
+      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 11월 (가상 데이터)</span></footer>
     </section>
 
     <!-- ========== SLIDE 5: HORIZONTAL BAR CHART ========== -->
     <section class="slide bg-grid-lavender scanlines grain hd-slide" data-slide="5">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">네트워크 피크 사용률이 95%에 달해 4분기 증설이 가장 급함</h2>
-        <p class="hd-sub" data-hd="sub">서버 자원별 피크 사용률(%, 2026년 11월)</p>
-        <span class="pixel-label" style="background: var(--deep-navy); color: var(--neon-yellow);">시스템 부하</span>
+        <h2 class="hd-title" data-hd="title">네트워크 최대 사용률이 95%에 달해 1월 증설이 필요함</h2>
+        <p class="hd-sub" data-hd="sub">서버 자원별 최대 사용률(%, 2026년 11월)</p>
+        <span class="pixel-label" style="background: var(--deep-navy); color: var(--neon-yellow);">서버 용량</span>
       </header>
       <div class="slide-content" data-hd="body">
         <div class="chart-slide-layout">
@@ -1344,17 +1402,18 @@
               <div class="hbar-value">44%</div>
             </div>
           </div>
+          <div class="body-note">내부 관리 기준 90%를 초과한 자원은 네트워크 1종임</div>
         </div>
       </div>
-      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 (가상 데이터)</span></footer>
+      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 11월 (가상 데이터)</span></footer>
     </section>
 
     <!-- ========== SLIDE 6: TIMELINE ========== -->
     <section class="slide bg-grid-pink scanlines grain hd-slide" data-slide="6">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">3분기까지 베타를 마치고 4분기에 유료 플랜으로 정식 출시함</h2>
-        <p class="hd-sub" data-hd="sub">2026년 분기별 개발 로드맵</p>
-        <span class="pixel-label">연대기</span>
+        <h2 class="hd-title" data-hd="title">베타를 3분기에 마치고 10월 1일 정식 출시함</h2>
+        <p class="hd-sub" data-hd="sub">2026년 분기별 개발 실적(12월 기준)</p>
+        <span class="pixel-label">추진 경과</span>
       </header>
       <div class="slide-content" data-hd="body">
         <div class="timeline-container">
@@ -1379,58 +1438,58 @@
               <div class="timeline-text">
                 <span class="date">2026년 2분기</span>
                 <h4>물리 엔진</h4>
-                <p>충돌, 중력, 점프를 코드 없이 설정하게 함.</p>
+                <p>코드 없이 충돌, 중력, 점프를 설정하는 기능을 추가함.</p>
               </div>
             </div>
             <div class="timeline-event">
               <div class="timeline-text">
                 <span class="date">2026년 3분기</span>
                 <h4>플레이 데이터</h4>
-                <p>플레이 수, 이탈 구간, 클리어율 집계를 붙임.</p>
+                <p>플레이 수, 이탈 구간, 클리어율 집계 기능을 추가함.</p>
               </div>
               <div class="timeline-spacer">
-                <div class="timeline-node"></div>
+                <div class="timeline-node active"></div>
               </div>
               <div class="timeline-empty"></div>
             </div>
             <div class="timeline-event">
               <div class="timeline-empty"></div>
               <div class="timeline-spacer">
-                <div class="timeline-node"></div>
+                <div class="timeline-node active"></div>
               </div>
               <div class="timeline-text">
                 <span class="date">2026년 4분기</span>
                 <h4>정식 출시</h4>
-                <p>유료 플랜과 모바일 배포를 열고 정식 출시함.</p>
+                <p>유료 플랜과 모바일 배포를 시작하고 템플릿을 120종으로 확대함.</p>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <footer class="ft"><span>출처: Neon Pixel 개발 계획, 2026년 (가상 데이터)</span></footer>
+      <footer class="ft"><span>출처: Neon Pixel 개발 실적, 2026년 12월 (가상 데이터)</span></footer>
     </section>
 
     <!-- ========== SLIDE 7: STATS / COUNTERS ========== -->
     <section class="slide bg-grid scanlines grain crt-glow hd-slide" data-slide="7">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">가동률 99.9%를 지키며 활성 월드 847개를 운영함</h2>
-        <p class="hd-sub" data-hd="sub">플랫폼 핵심 지표(2026년 11월 기준)</p>
-        <span class="pixel-label">실시간 지표</span>
+        <h2 class="hd-title" data-hd="title">월간 플레이 1,240만 회와 가동률 99.9%를 기록함</h2>
+        <p class="hd-sub" data-hd="sub">플랫폼 핵심 지표 4종(2026년 11월 기준)</p>
+        <span class="pixel-label">운영 지표</span>
       </header>
       <div class="starfield" id="starfield7"></div>
       <div class="slide-content" data-hd="body">
         <div class="stats-grid" id="statsGrid">
           <div class="stat-block">
-            <div class="stat-number" data-target="847">847</div>
-            <div class="stat-label">활성 월드</div>
+            <div class="stat-number" data-target="2847">2,847</div>
+            <div class="stat-label">활성 월드(개)</div>
           </div>
           <div class="stat-block">
-            <div class="stat-number" data-target="12.4" data-suffix="M">12.4M</div>
-            <div class="stat-label">월간 플레이</div>
+            <div class="stat-number" data-target="1240">1,240</div>
+            <div class="stat-label">월간 플레이(만 회)</div>
           </div>
           <div class="stat-block">
             <div class="stat-number" data-target="99.9" data-suffix="%">99.9%</div>
-            <div class="stat-label">가동률</div>
+            <div class="stat-label">서비스 가동률</div>
           </div>
           <div class="stat-block">
             <div class="stat-number" data-target="980">980</div>
@@ -1438,78 +1497,79 @@
           </div>
         </div>
       </div>
-      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 (가상 데이터)</span></footer>
+      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 11월 (가상 데이터)</span></footer>
     </section>
 
     <!-- ========== SLIDE 8: QUOTE ========== -->
     <section class="slide bg-grid-cyan scanlines grain hd-slide" data-slide="8">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">베타 창작자는 엔진 학습 없이 6개월 동안 게임 3개를 냄</h2>
-        <p class="hd-sub" data-hd="sub">베타 사용자 인터뷰</p>
-        <span class="pixel-label" style="background: var(--deep-navy); color: var(--neon-cyan);">플레이어 목소리</span>
+        <h2 class="hd-title" data-hd="title">베타 창작자는 6개월 동안 게임 3개를 출시함</h2>
+        <p class="hd-sub" data-hd="sub">베타 사용자 인터뷰(2026년 10월)</p>
+        <span class="pixel-label" style="background: var(--deep-navy); color: var(--neon-cyan);">고객 의견</span>
       </header>
       <div class="slide-content" data-hd="body">
-        <div class="quote-container pixel-corners">
+        <div class="quote-container pixel-corners yellow-corners">
           <div class="quote-mark">"</div>
           <p class="quote-text">
-            엔진 공부에 쓰던 6개월 동안 게임 3개를 냈음. 이제 막히는 건 도구가 아니라 아이디어뿐임.
+            이전에는 엔진을 익히는 데만 6개월이 걸렸습니다. NEON PIXEL에서는 같은 기간에 게임 3개를 출시했습니다.
           </p>
           <div class="quote-line"></div>
           <div class="quote-author">한도윤, 인디 게임 제작자(베타 사용자)</div>
         </div>
       </div>
-      <footer class="ft"><span>출처: Neon Pixel 베타 사용자 인터뷰, 2026년 10월</span></footer>
+      <footer class="ft"><span>출처: Neon Pixel 베타 사용자 인터뷰, 2026년 10월 (가상 인물)</span></footer>
     </section>
 
     <!-- ========== SLIDE 9: PRICING TIERS ========== -->
     <section class="slide bg-grid-lavender scanlines grain hd-slide" data-slide="9">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">Arcade 플랜은 월 29달러에 월드 무제한과 데이터를 줌</h2>
-        <p class="hd-sub" data-hd="sub">플랜별 월 가격과 제공 기능(달러)</p>
-        <span class="pixel-label" style="background: var(--deep-navy); color: var(--neon-pink);">접근 등급</span>
+        <h2 class="hd-title" data-hd="title">유료 창작자 980명 중 860명이 Arcade 플랜을 이용함</h2>
+        <p class="hd-sub" data-hd="sub">플랜별 월 요금(달러), 이용자 수, 제공 기능(2026년 11월 기준)</p>
+        <span class="pixel-label" style="background: var(--deep-navy); color: var(--neon-pink);">요금제 현황</span>
       </header>
       <div class="slide-content" data-hd="body">
         <div class="tier-grid">
           <div class="tier-card">
             <div class="tier-name">Rookie</div>
             <div class="tier-price">$0<span>/월</span></div>
-            <div class="tier-desc">첫 게임을 만들어 보는 창작자용 플랜임.</div>
+            <div class="tier-desc">첫 게임을 제작하는 창작자용</div>
             <ul class="tier-features">
               <li>월드 최대 3개</li>
               <li>기본 타일 템플릿</li>
               <li>커뮤니티 지원</li>
               <li>웹 배포 전용</li>
             </ul>
-            <button class="pixel-btn" style="font-size: 0.8rem; padding: 12px 24px;">선택</button>
+            <div class="tier-users">이용자 6,200명</div>
           </div>
           <div class="tier-card featured">
             <div class="tier-name" style="color: var(--neon-yellow);">Arcade</div>
             <div class="tier-price" style="color: var(--neon-pink);">$29<span>/월</span></div>
-            <div class="tier-desc">게임을 꾸준히 내는 창작자용 플랜임.</div>
+            <div class="tier-desc">게임을 정기적으로 출시하는 창작자용</div>
             <ul class="tier-features">
-              <li>월드 무제한</li>
+              <li>월드 개수 제한 없음</li>
               <li>템플릿 120종 전체</li>
               <li>플레이 데이터 대시보드</li>
               <li>모바일 배포</li>
               <li>우선 기술 지원</li>
             </ul>
-            <button class="pixel-btn pink-btn" style="font-size: 0.8rem; padding: 12px 24px;">선택</button>
+            <div class="tier-users">이용자 860명</div>
           </div>
           <div class="tier-card">
             <div class="tier-name">Boss</div>
             <div class="tier-price">$79<span>/월</span></div>
-            <div class="tier-desc">스튜디오와 교육 기관용 플랜임.</div>
+            <div class="tier-desc">스튜디오와 교육 기관용</div>
             <ul class="tier-features">
               <li>Arcade의 모든 기능 포함</li>
               <li>팀 협업 10석</li>
-              <li>SSO 및 감사 로그</li>
+              <li>통합 로그인(SSO)과 감사 로그</li>
               <li>전용 서버</li>
             </ul>
-            <button class="pixel-btn" style="font-size: 0.8rem; padding: 12px 24px;">선택</button>
+            <div class="tier-users">이용자 120명</div>
           </div>
         </div>
+        <div class="body-note">11월 유료 플랜 매출 3만 4,420달러(Arcade 2만 4,940달러, Boss 9,480달러)</div>
       </div>
-      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 (가상 데이터)</span></footer>
+      <footer class="ft"><span>출처: Neon Pixel 내부 집계, 2026년 11월 (가상 데이터)</span></footer>
     </section>
 
     <!-- ========== SLIDE 10: CLOSING CTA ========== -->
@@ -1519,12 +1579,13 @@
       <div class="pixel-landscape" id="landscape10"></div>
       <div class="slide-content" style="z-index:10;">
         <div class="cta-content">
-          <h2>플레이어 원,<br>준비 완료?</h2>
-          <p>가입하면 60초 안에 첫 월드를 띄움. 설치도, 결제 정보도 필요 없음.<br>12월 31일까지 가입하면 Arcade 플랜을 3개월 무료로 씀.</p>
+          <h2>네트워크 증설<br>승인 요청</h2>
+          <p>네트워크 증설 예산 6만 달러의 승인을 요청함.<br>12월 23일까지 승인하면 2027년 1월 15일에 증설을 완료함.</p>
           <div class="cta-buttons">
-            <button class="pixel-btn">월드 만들기</button>
-            <button class="pixel-btn pink-btn">요금제 보기</button>
+            <button class="pixel-btn">증설 계획서 보기</button>
+            <button class="pixel-btn pink-btn">담당 부서 문의</button>
           </div>
+          <div class="body-note">담당: 플랫폼운영팀 · platform@neonpixel.example</div>
         </div>
       </div>
     </section>
@@ -1643,7 +1704,7 @@
         setTimeout(() => animateNumber(el, target, suffix, 1200, isFloat), i * 150);
       });
     } else {
-      document.querySelectorAll('#statsGrid .stat-number').forEach(el => el.textContent = el.dataset.target + (el.dataset.suffix || ''));
+      document.querySelectorAll('#statsGrid .stat-number').forEach(el => el.textContent = Number(el.dataset.target).toLocaleString('en-US') + (el.dataset.suffix || ''));
     }
   }
 
@@ -1653,9 +1714,9 @@
       const progress = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
       const current = eased * target;
-      el.textContent = (isFloat ? current.toFixed(1) : Math.floor(current)) + suffix;
+      el.textContent = (isFloat ? current.toFixed(1) : Math.floor(current).toLocaleString('en-US')) + suffix;
       if (progress < 1) requestAnimationFrame(tick);
-      else el.textContent = (isFloat ? target.toFixed(1) : target) + suffix;
+      else el.textContent = (isFloat ? target.toFixed(1) : target.toLocaleString('en-US')) + suffix;
     }
     requestAnimationFrame(tick);
   }
@@ -1801,7 +1862,7 @@
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1929,7 +1990,8 @@
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1952,6 +2014,20 @@
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -169,7 +169,7 @@
 ### 4.1 헤드라인 `.hl`
 
 - 한 주장, 공백 빼고 37자 이하, `~함` 또는 `~임`으로 끝낸다. 숫자와 대상이 들어간 평서문이다.
-- 좋은 예: "퇴직 인원 600명의 43%가 북부공장 한 곳에 몰림". 나쁜 예: "공장별 현황"(결론 없음), "인력 구조 변화에 대한 대응이 중요함"(숫자와 대상 없음).
+- 좋은 예: "퇴직 인원 600명의 43%가 북부공장 한 곳에 집중됨". 나쁜 예: "공장별 현황"(결론 없음), "인력 구조 변화에 대한 대응이 중요함"(숫자와 대상 없음).
 - 주어와 서술어를 맞추고, "~한 상태임", "~인 구조임", "~한 수준임"처럼 빈 명사로 끝내지 않는다(예: "회사 전체 공백이 실제로 줄어드는 몫은 180명분뿐임"이 아니라 "회사 전체 공백을 실제로 줄이는 몫은 180명분뿐임"). 측면 설명, 캡션, 주석에도 같은 기준을 쓴다.
 - 표지 제목 `.cv-title`은 명사구다("생산 인력 전환 보고서"). 주장은 표지 부제 `.cv-sub`에 숫자 한 개를 넣은 `~함`/`~임` 문장으로 쓴다.
 - 헤드라인은 한 줄을 원칙으로 한다(1600 기준 공백 제외 약 37자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 서브타이틀이나 차트에 이미 있는 기간, 단위, 수식어와 "~을 통해", "~에 따라" 같은 연결구를 빼서 뜻과 핵심 숫자를 지키며 줄인다. 문장을 바꾸면 아젠다, 요약 장에 같은 내용이 있는지 보고 함께 맞춘다. 표지와 마무리 장(data-hd-skip)은 예외다.
@@ -192,7 +192,7 @@
 
 ### 4.4 본문, 라벨, 출처
 
-- 본문 문장은 `~함`/`~임`, 60자 이하. 라벨, 축 이름, 범례, 표 머리는 명사구다.
+- 본문 문장은 `~함`/`~임`, 60자 이하. 직접 인용(8번 인용 장), 편지, 사과, 감사 인사만 `~습니다` 높임말로 쓰고 `~해요`체는 쓰지 않는다. 라벨, 축 이름, 범례, 표 머리는 명사구다.
 - 사람 동사(만들다, 이끌다, 찾다) 앞에 지표나 시스템을 주어로 세우지 않는다. 은유 주어("열쇠는", "갈림길은")와 새로 지은 말을 쓰지 않는다.
 - 슬라이드가 보여 주지 않는 인과를 쓰지 않는다. 대체 인원은 "명분", 실제 사람은 "명"으로 구분한다.
 - 데이터 장은 `.ft .src`에 "주:"(정의, 기준 시점)와 "출처:"를 한 줄로 단다. 출처는 사용자 자료나 "팀 분석"으로 일반화하고 지어내지 않는다.
@@ -252,7 +252,7 @@
 - `vw`, `vh`를 씀. 16:9 무대 안에서는 `cqw`만 쓴다.
 - 잉크 장을 세 장 이상 두고 인쇄 팔레트를 추가하지 않음.
 - 출처 줄을 지어낸 기관명으로 채움.
-- 줄표, 이탤릭, `~습니다`체 카피.
+- 줄표, 이탤릭, `~습니다`체 카피(직접 인용, 편지, 사과, 감사 인사 제외).
 
 ## 9. 출력 계약
 
@@ -273,7 +273,7 @@
 8. 합계, 기간, 날짜, 금액이 전 슬라이드에서 같은가(§4.3 대조표).
 9. 데이터 장마다 "출처:" 줄이 있는가.
 10. 주석과 출처는 12px(굵기 400)로 같고, 그 밖에 1600x900에서 15px 미만 글자, 겹친 라벨, 잘린 글자가 없는가.
-11. 줄표, 이탤릭, `~습니다`체가 카피에 없는가.
+11. 줄표, 이탤릭, `~습니다`체가 카피에 없는가(직접 인용, 편지, 사과, 감사 인사 제외).
 12. 맺음이 결정 하나 + 다음 단계 3개(담당, 날짜) + 문의처로 닫히는가.
 
 PPTX 모드 추가 항목:
@@ -293,7 +293,7 @@ PPTX 모드 추가 항목:
 
 - 색은 §2.1 hex 그대로: 지면 `EEEDE7`, 잉크 `151E26`, 데이터 `26313B`, 보조 `525C66`, 2단계 `8C949B`, 룰 `BFC3C2`, 주홍 `B4371C`.
 - 모든 글자는 Pretendard다(표지 제목 ExtraBold, 헤드라인 Bold, 숫자 SemiBold, 본문 Regular). `a:latin`과 `a:ea`를 모두 Pretendard로 지정한다.
-- 헤드라인 26pt, 서브타이틀 14pt, 본문 11~12pt, 라벨과 출처 10pt 이상.
+- 글자 크기는 1cqw = 9.6pt로 환산한다. 표지 제목 47pt, 헤드라인 27pt, 인용문 22pt, 서브타이틀 14pt, 본문 11pt, 라벨 10pt, 출처 7pt.
 
 ### 10.3 사람 기호
 
@@ -397,6 +397,7 @@ body{font-family:var(--sans);color:var(--ink);overflow:hidden;word-break:keep-al
 .ft{flex:none;height:3.4cqw;overflow:hidden;display:flex;justify-content:space-between;align-items:flex-end;gap:2cqw;border-top:1px solid var(--rule);padding-top:.6cqw;margin-top:.8cqw;font-size:var(--t-note);color:var(--muted)}
 .ink .ft{border-top-color:var(--ink-rule);color:var(--ink-2)}
 .src{font-family:var(--serif); font-variant-numeric: tabular-nums;font-size:.75cqw;font-weight:400;color:var(--muted)}
+.ink .src{color:var(--ink-2)}
 .red{color:var(--red)}
 .cap{font-size:var(--t-label);font-weight:600;color:var(--muted);letter-spacing:.02em}
 .ink .cap{color:var(--ink-2)}
@@ -547,7 +548,7 @@ body{font-family:var(--sans);color:var(--ink);overflow:hidden;word-break:keep-al
 .tl svg{flex:1;min-height:0;width:100%}
 
 /* ============ 10 맺음: 결정 체크리스트 + 투자 단계 띠 ============ */
-.close{display:flex;flex-direction:column;height:100%;gap:1.6cqw}
+.close{display:flex;flex-direction:column;height:100%;gap:.9cqw}
 .dt{width:100%;border-collapse:collapse;font-size:var(--t-body)}
 .dt th{font-size:var(--t-label);font-weight:600;color:var(--muted);text-align:left;padding:.5cqw .8cqw .5cqw 0;border-bottom:1.5px solid var(--ink)}
 .dt td{padding:1cqw .8cqw 1cqw 0;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.45}
@@ -566,7 +567,7 @@ body{font-family:var(--sans);color:var(--ink);overflow:hidden;word-break:keep-al
 .inv-lb div{font-size:var(--t-body);color:var(--muted);line-height:1.45}
 .inv-lb b{display:block;font-family:var(--serif); font-variant-numeric: tabular-nums;font-weight:600;font-size:1.5cqw;color:var(--ink)}
 .inv-lb .red b{color:var(--red)}
-.contact{margin-top:auto;font-size:var(--t-label);color:var(--muted);line-height:1.7;border-top:1px solid var(--rule);padding-top:.7cqw}
+.contact{margin-top:auto;font-size:var(--t-label);color:var(--muted);line-height:1.7;border-top:1px solid var(--rule);padding-top:.45cqw}
 
 /* SVG 글자 */
 svg text{font-family:var(--sans)}
@@ -652,7 +653,7 @@ svg .sv{font-family:var(--serif); font-variant-numeric: tabular-nums;font-weight
     </div>
     <div class="cv-r">
       <div class="iso" id="iso-cover" style="--bpr:4"></div>
-      <div class="lg"><span><svg class="fg" viewBox="0 0 10 22"><use href="#pf"/></svg>2031년에도 남는 정규직 1,560명</span><span><svg class="fg o pi" viewBox="0 0 10 22"><use href="#pf"/></svg>촉탁 재고용 240명 (공백 계산 밖)</span><span><svg class="fg o" viewBox="0 0 10 22"><use href="#pf"/></svg>2027~2031년 퇴직 600명</span><span>기호 1개 = 20명</span></div>
+      <div class="lg"><span><svg class="fg" viewBox="0 0 10 22"><use href="#pf"/></svg>2031년 말 재직 정규직 1,560명</span><span><svg class="fg o pi" viewBox="0 0 10 22"><use href="#pf"/></svg>촉탁 재고용 240명 (공백 계산 제외)</span><span><svg class="fg o" viewBox="0 0 10 22"><use href="#pf"/></svg>2027~2031년 퇴직 600명</span><span>기호 1개 = 20명</span></div>
     </div>
   </div>
   <footer class="ft"><span class="src">대외비 · 경영진 회람용</span></footer>
@@ -662,8 +663,8 @@ svg .sv{font-family:var(--serif); font-variant-numeric: tabular-nums;font-weight
 <section class="slide" data-kind="summary">
   <header class="rh"><span>누리미래연구소 · 그래픽 리포트 제7호</span><div class="r"><span>생산 인력 전환 보고서</span></div></header>
   <div class="hdb">
-  <div class="kicker">요약 · 한 장으로 보는 결론</div>
-  <h2 class="hl" data-hd="title">채용만으로는 2031년까지 생산 인력 300명이 모자람</h2>
+  <div class="kicker">요약 · 핵심 결론</div>
+  <h2 class="hl" data-hd="title">채용만으로는 2031년까지 생산 인력 300명이 부족함</h2>
   <p class="sub" data-hd="sub">2027~2031년 퇴직, 채용, 공백 인원과 아젠다(명, 기호 1개 = 20명)</p>
   </div>
   <div class="bd" data-hd="body">
@@ -671,7 +672,7 @@ svg .sv{font-family:var(--serif); font-variant-numeric: tabular-nums;font-weight
       <div>
         <div class="eq-row"><span class="k">2027~2031년 퇴직</span><span class="v">600<small>명</small></span><div class="iso" id="iso-eq1"></div></div>
         <div class="eq-row"><span class="k">같은 기간 채용</span><span class="v">−300<small>명</small></span><div class="iso" id="iso-eq2"></div></div>
-        <div class="eq-row"><span class="k">메워야 할 공백</span><span class="v red">300<small>명</small></span><div class="iso" id="iso-eq3"></div></div>
+        <div class="eq-row"><span class="k">추가 확보 인원</span><span class="v red">300<small>명</small></span><div class="iso" id="iso-eq3"></div></div>
       </div>
       <div class="toc">
         <div class="cap">아젠다</div>
@@ -679,7 +680,7 @@ svg .sv{font-family:var(--serif); font-variant-numeric: tabular-nums;font-weight
         <div class="toc-i" data-toc="1"><span class="n"></span><span class="t">퇴직 규모와 연령 구조<span class="d">600명, 55세 이상 35%</span></span></div>
         <div class="toc-i" data-toc="2"><span class="n"></span><span class="t">공장별 퇴직과 채용 격차<span class="d">북부공장 260명, 연 부족 최대 74명</span></span></div>
         <div class="toc-i" data-toc="3"><span class="n"></span><span class="t">공백 300명 대응 방안<span class="d">자동화로 180명분 순감, 직무 전환 120명은 이동</span></span></div>
-        <div class="toc-i" data-toc="4"><span class="n"></span><span class="t">실행 일정과 결정 사항<span class="d">자동화 투자 110억 원 중 86억 원 먼저</span></span></div>
+        <div class="toc-i" data-toc="4"><span class="n"></span><span class="t">실행 일정과 결정 사항<span class="d">자동화 투자 110억 원 중 86억 원 우선 승인</span></span></div>
       </div>
     </div>
   </div>
@@ -691,7 +692,7 @@ svg .sv{font-family:var(--serif); font-variant-numeric: tabular-nums;font-weight
   <header class="rh"><span>누리미래연구소 · 그래픽 리포트 제7호</span><div class="r"><span>퇴직 규모</span></div></header>
   <div class="hdb">
   <div class="kicker">그래픽 <span data-fig></span> · 다음 5년의 정년 퇴직</div>
-  <h2 class="hl" data-hd="title">다음 5년 정년 퇴직은 지난 5년의 2.1배로 늘어남</h2>
+  <h2 class="hl" data-hd="title">다음 5년 정년 퇴직은 지난 5년의 2.1배로 증가함</h2>
   <p class="sub" data-hd="sub">기간별 정년 퇴직 인원과 숙련자 비중(명, 2021~2025년, 2027~2031년)</p>
   </div>
   <div class="bd" data-hd="body">
@@ -699,7 +700,7 @@ svg .sv{font-family:var(--serif); font-variant-numeric: tabular-nums;font-weight
       <div>
         <!-- 배수 = DATA.retire ÷ DATA.past5yRetire, 소수 첫째 자리 -->
         <div class="big"><span id="ratio"></span><small>배</small></div>
-        <p class="big-cap">정년 퇴직은 2021~2025년 280명에서 2027~2031년 600명으로 늘어남. 600명은 생산직 2,400명의 25%임.</p>
+        <p class="big-cap">정년 퇴직은 2021~2025년 280명에서 2027~2031년 600명으로 증가함. 600명은 생산직 2,400명의 25%임.</p>
       </div>
       <div class="strip">
         <!-- 막대 길이 = 인원 ÷ 두 기간 중 큰 값 × 100%. DATA.past5yRetire, DATA.retire, DATA.skilled에서 그림 -->
@@ -716,7 +717,7 @@ svg .sv{font-family:var(--serif); font-variant-numeric: tabular-nums;font-weight
   <header class="rh"><span>누리미래연구소 · 그래픽 리포트 제7호</span><div class="r"><span>연령 구조</span></div></header>
   <div class="hdb">
   <div class="kicker">그래픽 <span data-fig></span> · 생산직 연령 분포</div>
-  <h2 class="hl" data-hd="title">생산직의 35%가 55세 이상이며 20대는 9%뿐임</h2>
+  <h2 class="hl" data-hd="title">생산직의 35%가 55세 이상이며 20대는 9%에 그침</h2>
     </div>
   <div class="bd" data-hd="body">
     <div class="age">
@@ -727,7 +728,7 @@ svg .sv{font-family:var(--serif); font-variant-numeric: tabular-nums;font-weight
           <div><div class="v">49.2세</div><div class="k">생산직 평균 연령</div></div>
           <div><div class="v">216명</div><div class="k">20대 인원</div></div>
         </div>
-        <p class="p">55~59세 600명은 2031년까지 모두 정년 60세에 도달함. 60세 이상 240명은 촉탁 재고용이라 공백 계산에서 뺌. 2031년에 남는 정규직은 1,560명임.</p>
+        <p class="p">55~59세 600명은 2031년까지 모두 정년 60세에 도달함. 60세 이상 240명은 촉탁 재고용이므로 공백 계산에서 제외함. 2031년에 남는 정규직은 1,560명임.</p>
       </div>
     </div>
   </div>
@@ -739,7 +740,7 @@ svg .sv{font-family:var(--serif); font-variant-numeric: tabular-nums;font-weight
   <header class="rh"><span>누리미래연구소 · 그래픽 리포트 제7호</span><div class="r"><span>공장별 퇴직</span></div></header>
   <div class="hdb">
   <div class="kicker">그래픽 <span data-fig></span> · 공장별 퇴직 예정 인원</div>
-  <h2 class="hl" data-hd="title">퇴직 인원 600명의 43%가 북부공장 한 곳에 몰림</h2>
+  <h2 class="hl" data-hd="title">퇴직 인원 600명의 43%가 북부공장 한 곳에 집중됨</h2>
   <p class="sub" data-hd="sub">공장별 생산직 인원과 2031년까지 퇴직 예정 인원(명, 기호 1개 = 20명)</p>
   </div>
   <div class="bd" data-hd="body">
@@ -755,7 +756,7 @@ svg .sv{font-family:var(--serif); font-variant-numeric: tabular-nums;font-weight
   <header class="rh"><span>누리미래연구소 · 그래픽 리포트 제7호</span><div class="r"><span>채용 격차</span></div></header>
   <div class="hdb">
   <div class="kicker">그래픽 <span data-fig></span> · 연간 퇴직과 채용</div>
-  <h2 class="hl" data-hd="title">2029년부터 연간 퇴직 인원이 채용의 2배를 넘음</h2>
+  <h2 class="hl" data-hd="title">2029년부터 연간 퇴직 인원이 채용의 2배를 초과함</h2>
     </div>
   <div class="bd" data-hd="body">
     <div class="trend">
@@ -774,10 +775,10 @@ svg .sv{font-family:var(--serif); font-variant-numeric: tabular-nums;font-weight
 
 <!-- ===== 07 생키 ===== -->
 <section class="slide" data-kind="sankey" data-ch="3">
-  <header class="rh"><span>누리미래연구소 · 그래픽 리포트 제7호</span><div class="r"><span>메우는 방법</span></div></header>
+  <header class="rh"><span>누리미래연구소 · 그래픽 리포트 제7호</span><div class="r"><span>공백 대응 방안</span></div></header>
   <div class="hdb">
   <div class="kicker">그래픽 <span data-fig></span> · 퇴직 600명을 대체하는 구성</div>
-  <h2 class="hl" data-hd="title">채용 뒤 남는 공백 300명 중 180명분을 자동화로 메움</h2>
+  <h2 class="hl" data-hd="title">채용 뒤 남는 공백 300명 중 180명분을 자동화로 충당함</h2>
   <p class="sub" data-hd="sub">퇴직 600명을 대체하는 채용, 자동화, 직무 전환 구성(명)</p>
   </div>
   <div class="bd" data-hd="body">
@@ -785,8 +786,8 @@ svg .sv{font-family:var(--serif); font-variant-numeric: tabular-nums;font-weight
       <svg id="sankey" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid meet"></svg>
       <div class="rem">
         <div class="rem-i"><div class="t">채용 300명</div><p class="p">최근 5년 평균인 연 60명을 유지한다고 가정함. 연 50명이면 250명임.</p></div>
-        <div class="rem-i"><div class="t">자동화 180명분, 순감</div><p class="p">용접 120명분, 외관 검사 60명분을 설비로 대체함. 회사 전체 공백을 실제로 줄이는 몫은 이 180명분뿐임.</p></div>
-        <div class="rem-i"><div class="t">직무 전환 120명, 이동</div><p class="p">물류·지원 인력 30명씩 4기를 생산으로 옮김. 생산 공백은 메워지지만 물류·지원에 120명 충원이 필요함.</p></div>
+        <div class="rem-i"><div class="t">자동화 180명분, 순감</div><p class="p">용접 120명분, 외관 검사 60명분을 설비로 대체함. 회사 전체 공백을 실제로 줄이는 인원은 180명분임.</p></div>
+        <div class="rem-i"><div class="t">직무 전환 120명, 이동</div><p class="p">물류·지원 인력 30명씩 4기를 생산으로 전환 배치함. 생산 공백은 해소되지만 물류·지원에 120명 충원이 필요함.</p></div>
       </div>
     </div>
   </div>
@@ -805,7 +806,7 @@ svg .sv{font-family:var(--serif); font-variant-numeric: tabular-nums;font-weight
     <div class="qt">
       <div>
         <div class="qmark">“</div>
-        <p class="qtext">조건표는 문서로 남아도, 소리로 불량을 가려내는 감은 옆에서 3년은 봐야 몸에 붙어요.</p>
+        <p class="qtext">조건표는 문서로 남지만, 소리로 불량을 가려내는 감각은 옆에서 3년은 배워야 익힐 수 있습니다.</p>
         <p class="qwho"><b>북부공장 용접반 반장(58세)</b> · 2026년 10월 현장 인터뷰</p>
       </div>
       <div class="qr">
@@ -846,7 +847,7 @@ svg .sv{font-family:var(--serif); font-variant-numeric: tabular-nums;font-weight
 <section class="slide" data-kind="closing" data-ch="4">
   <header class="rh"><span>누리미래연구소 · 그래픽 리포트 제7호</span><div class="r"><span>결정 사항</span></div></header>
   <div class="hdb">
-  <div class="kicker">맺음 · 이번 회의에서 정할 일</div>
+  <div class="kicker">결론 · 이번 회의 승인 안건</div>
   <h2 class="hl" data-hd="title">용접 자동화 1단계 투자 86억 원을 12월에 승인해야 함</h2>
   <p class="sub" data-hd="sub">결정 사항 3건의 규모, 담당, 기한과 자동화 투자 단계(억 원)</p>
   </div>
@@ -856,7 +857,7 @@ svg .sv{font-family:var(--serif); font-variant-numeric: tabular-nums;font-weight
         <thead><tr><th></th><th></th><th>결정 사항</th><th>규모</th><th>담당</th><th>기한</th></tr></thead>
         <tbody>
           <tr class="now"><td class="ck"><i></i></td><td class="n">01</td><td><b>용접 로봇 셀 1단계 투자 승인<span class="tag">이번 회의</span></b><small>2027년 6월 착공, 18개월 공사</small></td><td class="m">86억 원, 자동화 120명분</td><td>경영회의</td><td>2026년 12월 18일</td></tr>
-          <tr><td class="ck"><i></i></td><td class="n">02</td><td><b>숙련 전수 짝 제도 반장 지정</b><small>전수 기간 평균 3.4년, 용접 4.1년</small></td><td class="m">반장 31명, 후임 62명</td><td>생산본부</td><td>2027년 2월 말</td></tr>
+          <tr><td class="ck"><i></i></td><td class="n">02</td><td><b>숙련 전수 멘토링 담당 반장 지정</b><small>전수 기간 평균 3.4년, 용접 4.1년</small></td><td class="m">반장 31명, 후임 62명</td><td>생산본부</td><td>2027년 2월 말</td></tr>
           <tr><td class="ck"><i></i></td><td class="n">03</td><td><b>가동 전 부족 <span data-v="preGap"></span>명 보완안 확정</b><small>2027~2028년분, 직무 전환 1기 30명은 2027년 7월 선발</small></td><td class="m">외주·연장근무 <span data-v="bridge"></span>명분, 전환 1기 <span data-v="cohort"></span>명</td><td>생산본부, 인사팀</td><td>2027년 3월 말</td></tr>
         </tbody>
       </table>
@@ -908,13 +909,13 @@ const DATA = {
   survey: { yes:31, no:11 },
   // 연표: t는 연 단위 소수(월 ÷ 12 반영). 사건 3~5개(라벨이 축 위아래 번갈아 놓이므로 5개 상한), side 'up'/'down'을 번갈아 두고 같은 쪽 사건은 1년 이상 띄움
   span: [2026.5, 2032.0],
-  now:  { t:2026.96, k:'지금, 2026년 12월', d:'경영회의 투자 결정' },
+  now:  { t:2026.96, k:'현재, 2026년 12월', d:'경영회의 투자 결정' },
   events: [
-    { t:2027.17, side:'up',   date:'2027.03', k:'숙련 전수 짝 제도 시작', d:'반장 31명마다 후임 2명' },
+    { t:2027.17, side:'up',   date:'2027.03', k:'숙련 전수 멘토링 시작', d:'반장 31명마다 후임 2명' },
     { t:2027.46, side:'down', date:'2027.06', k:'용접 로봇 셀 착공',     d:'투자 86억 원, 공사 18개월' },
     { t:2028.96, side:'up',   date:'2028.12', k:'용접 로봇 셀 가동',     d:'자동화 120명분 확보' },
     { t:2029.46, side:'down', date:'2029.06', k:'검사 비전 자동화 완료', d:'자동화 60명분 추가' },
-    { t:2030.71, side:'up',   date:'2030.09', k:'직무 전환 4기 수료',    d:'숙련 도달은 2033년 무렵, 2031년 넘김' }
+    { t:2030.71, side:'up',   date:'2030.09', k:'직무 전환 4기 수료',    d:'숙련 도달은 2033년경, 2031년 이후' }
   ],
   eras: [ { k:'가동 전 보완: 외주·연장근무', a:2027.0, b:2028.96, c:'#8C949B' }, { k:'자동화 가동', a:2028.96, b:2030.71, c:'#26313B' }, { k:'전환 마무리', a:2030.71, b:2032.0, c:'#BFC3C2' } ],
   // 자동화 투자 단계 (억 원). 2~4단계 지원, now = 이번 회의 승인 대상
@@ -961,7 +962,7 @@ iso('iso-q', [[DATA.survey.yes, 'p'], [DATA.survey.no, 'o pi']], 1);
   document.getElementById('cmp').innerHTML =
     `<div class="row"><span class="k"><b>${D.past5yRetire}명</b>2021~2025년 퇴직</span><div><div class="tr"><span class="seg" style="width:${w(D.past5yRetire)}"></span></div></div></div>` +
     `<div class="row"><span class="k"><b>${D.retire}명</b>2027~2031년 퇴직</span><div><div class="tr"><span class="seg sk" style="width:${w(sk)}"></span><span class="seg ot" style="width:${w(ot)}"></span></div>` +
-    `<div class="slb"><div style="width:${w(sk)}"><b>${sk}명 (${pct}%)</b>근속 10년 이상 숙련</div><div style="width:${w(ot)}"><b>${ot}명</b>그 밖</div></div></div></div>`;
+    `<div class="slb"><div style="width:${w(sk)}"><b>${sk}명 (${pct}%)</b>근속 10년 이상 숙련</div><div style="width:${w(ot)}"><b>${ot}명</b>기타</div></div></div></div>`;
 })();
 
 /* ================= 연령 막대 ================= */
@@ -1043,12 +1044,12 @@ iso('iso-q', [[DATA.survey.yes, 'p'], [DATA.survey.no, 'o pi']], 1);
   document.getElementById('sens-base').textContent = cum;
   document.getElementById('sens-base-k').textContent = `기준: 채용 연 ${H[P]}명 유지(2021~2025년 평균 ${avg}명)`;
   document.getElementById('sens-low').textContent = low;
-  document.getElementById('sens-low-k').textContent = `채용이 2025년 실적 연 ${DATA.hireLow}명에 머물면 ${low - cum}명이 더 모자람(${yrs}년 합계)`;
+  document.getElementById('sens-low-k').textContent = `채용이 2025년 실적 연 ${DATA.hireLow}명에 머물면 ${low - cum}명이 추가로 부족함(${yrs}년 합계)`;
   // 연간 부족 추이와 누적 부족(연표 주석): 추계 구간 (퇴직 − 채용)
-  document.getElementById('gap-trend').textContent = `연간 부족 인원은 ${DATA.years[P]}년 ${R[P] - H[P]}명에서 ${DATA.years[n - 1]}년 ${R[n - 1] - H[n - 1]}명으로 늘어남`;
+  document.getElementById('gap-trend').textContent = `연간 부족 인원은 ${DATA.years[P]}년 ${R[P] - H[P]}명에서 ${DATA.years[n - 1]}년 ${R[n - 1] - H[n - 1]}명으로 증가함`;
   const cumTo = yr => { let c = 0; for (let i = P; i < n && DATA.years[i] <= yr; i++) c += R[i] - H[i]; return c; };
   const ay = DATA.autoStart;
-  document.getElementById('tl-note').textContent = `누적 부족은 ${ay - 1}년 말 ${cumTo(ay - 1)}명에서 ${ay}년 말 ${cumTo(ay)}명으로 늘어남. 그 전에 용접 로봇 셀(120명분)이 가동돼야 함`;
+  document.getElementById('tl-note').textContent = `누적 부족은 ${ay - 1}년 말 ${cumTo(ay - 1)}명에서 ${ay}년 말 ${cumTo(ay)}명으로 증가함. 그 전에 용접 로봇 셀(120명분)이 가동돼야 함`;
 })();
 
 /* ================= 생키 ================= */
@@ -1245,7 +1246,7 @@ document.querySelector('.sl-frame').addEventListener('click', e => {
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1373,7 +1374,8 @@ document.querySelector('.sl-frame').addEventListener('click', e => {
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1396,6 +1398,20 @@ document.querySelector('.sl-frame').addEventListener('click', e => {
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

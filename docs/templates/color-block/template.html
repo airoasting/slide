@@ -1256,7 +1256,7 @@
         </div>
         <div class="intro-card">
           <h3>출시 후 8주 동행</h3>
-          <p>가이드 문서와 피그마 라이브러리를 넘긴 뒤 출시 후 8주간 지표를 함께 점검함.</p>
+          <p>가이드 문서와 피그마 라이브러리를 인계하고 출시 후 8주간 지표를 함께 점검함.</p>
         </div>
       </div>
       </div>
@@ -1275,13 +1275,13 @@
           <div class="card-deco"></div>
           <div class="feature-icon icon-pink">A</div>
           <h3>브랜드 재정의</h3>
-          <p>로고와 색 체계를 바꿔 '팀 메모'라는 쓰임새가 첫눈에 보이게 함.</p>
+          <p>로고와 색 체계를 바꿔 '팀 메모'라는 쓰임새가 바로 드러나게 함.</p>
         </div>
         <div class="feature-card">
           <div class="card-deco"></div>
           <div class="feature-icon icon-blue">B</div>
           <h3>온보딩 재설계</h3>
-          <p>가입 단계를 7개에서 4개로 줄이고 첫 3분 안에 팀원 초대를 끝내게 함.</p>
+          <p>가입 단계를 7개에서 4개로 줄이고 3분 안에 팀원 초대를 유도함.</p>
         </div>
         <div class="feature-card">
           <div class="card-deco"></div>
@@ -1297,7 +1297,7 @@
     <section class="slide slide-4">
       <div class="hd">
         <div class="nb-label nb-label-blue">유사 사례</div>
-        <h2 class="hd-title" data-hd="title">유사 사례 핏로그는 리브랜딩 후 5개 분기 만에 매출이 142% 늘었음</h2>
+        <h2 class="hd-title" data-hd="title">유사 사례 핏로그는 리브랜딩 후 5개 분기 만에 매출이 142% 증가함</h2>
         <p class="hd-sub" data-hd="sub">분기별 매출 지수와 활성 사용자 지수(Q5=100), 4주 리텐션(%)</p>
       </div>
       <div class="bd" data-hd="body">
@@ -1380,7 +1380,7 @@
         <div class="corner-bracket tr"></div>
         <div class="corner-bracket bl"></div>
         <div class="corner-bracket br"></div>
-        <p class="quote-text">이탈 고객 30명 중 21명이 "가입하고 나서 무엇부터 해야 할지 몰랐다"고 답함.</p>
+        <p class="quote-text">이탈 고객 30명 중 21명이 "가입하고 나서 무엇부터 해야 할지 몰랐다"고 답변함.</p>
         <p class="quote-author">모아노트 이탈 고객 인터뷰(2026년 11월, 30명)</p>
       </div>
       <div class="deco-stripes"></div>
@@ -1508,7 +1508,7 @@
           <div class="step-connector"></div>
           <div class="step-num">02</div>
           <div class="step-title">시안 확정</div>
-          <div class="step-desc">2월 6일 경영진 보고에서 시안 1개를 확정함.</div>
+          <div class="step-desc">2월 5일 경영진 보고에서 시안 1개를 확정함.</div>
         </div>
         <div class="timeline-step">
           <div class="step-connector"></div>
@@ -1519,7 +1519,7 @@
         <div class="timeline-step">
           <div class="step-num">04</div>
           <div class="step-title">중간 점검</div>
-          <div class="step-desc">7월 첫 주 이탈률이 33% 아래인지 확인함.</div>
+          <div class="step-desc">7월에 첫 주 이탈률이 33% 미만인지 확인함.</div>
         </div>
       </div>
       </div>
@@ -1681,7 +1681,7 @@
       <div class="deco-dots-bottom"></div>
       <div class="close-frame">
         <div class="deco-star"></div>
-        <h2 class="close-title">착수 결정은<br>12월 20일까지</h2>
+        <h2 class="close-title">착수 결정은<br>12월 18일까지</h2>
         <p class="close-subtitle">승인하면 1월 6일에 착수해 4월 1일에 출시함. 문의: 박민준 전략가</p>
         <a class="close-btn" href="#">착수 승인 요청</a>
       </div>
@@ -1825,7 +1825,7 @@
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1953,7 +1953,8 @@
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1976,6 +1977,20 @@
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

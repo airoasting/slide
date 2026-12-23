@@ -11,7 +11,7 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
@@ -94,7 +94,7 @@
 | 문서 라벨 | `.foot .doc` | 0.95cqw. 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다 |
 
 - 글꼴은 Pretendard 하나다(CDN). 변수는 `--sans` 하나이고 값은 `'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif`이다. 위계는 굵기(표지 900, 제목 800, 라벨 600, 본문 500)와 크기로 낸다. 새 폰트를 추가하지 않는다.
-- 주석(`.t.nt`)은 짧은 관찰 한 마디("지금 여기", "이틀 뒤 남긴 것")에만 쓴다. 주석은 장 안에 이미 찍힌 숫자만 되풀이하고, 새 숫자나 새 사실(예: "10명 중 3명꼴" 같은 비율 풀이)은 `.t.b`로 쓴다. 주석은 02의 세션 모드를 빼고 한 장에 두 개까지 둔다.
+- 주석(`.t.nt`)은 짧은 관찰 한 마디("현재", "선정 결과")에만 쓴다. 주석은 장 안에 이미 찍힌 숫자만 되풀이하고, 새 숫자나 새 사실(예: "10명 중 약 3명" 같은 비율 풀이)은 `.t.b`로 쓴다. 주석은 02의 세션 모드를 빼고 한 장에 두 개까지 둔다.
 - 주석 문자열은 모두 `DATA.notes`, `DATA.cover`(fromNote, toNote), `DATA.agenda[].mode`에 모여 있다. 주제를 바꾸면 이 셋만 고친다. 한 주석은 10어절 이내다.
 - 1600×900에서 15px보다 작은 글자를 두지 않는다(SVG 글자 포함). 유일한 예외는 주석과 출처(`.foot .src`, 12px)다. SVG 본문 라벨은 viewBox 단위 17px 이상이다. viewBox 1440 폭이 무대 90cqw에 꼭 맞아 1 단위가 1600×900에서 1px이다.
 - SVG 글자 크기, 채움, 선 굵기는 `el()`과 `T()`가 인라인 style로 넣는다. 클래스 CSS가 속성을 덮어쓰기 때문이다. 손으로 SVG를 쓸 때도 `style="font-size:…"`로 쓴다.
@@ -118,7 +118,7 @@
 - 가로대: `rail(g, x1, x2, y)`. 2.5px 선 양 끝에 짧은 받침이 있다.
 - 결정표 SVG: `decTag(g, x, y, '결정 01', 글자 크기)`. HTML: `<span class="dnum" data-dec="stop"></span>`. 남보라 바탕에 흰 글자다. 역할은 강조가 아니라 "이 워크숍에서 정한 것"의 표시다. 근거 장의 번호를 따라가면 08 결정 기록지의 행으로 이어진다.
 - 결정표를 쓰는 곳: 표지 범례(결정 01), 02 세션 S4 산출물(결정 01~05), 04 회의 목표(결정 03), 06 상위 3개 과제(결정 01), 07 중단 행(결정 02), 08 번호 칸 전부, 10 결정 띠 5칸.
-- 큰 번호표 HTML: 상자에 `data-tgbox`(청록은 `data-tgbox="keep"`)를 붙이면 스크립트가 상자 크기에 맞춘 번호표 배경을 깐다. 05 문제 정의와 10 다음 걸음 3장에 쓴다.
+- 큰 번호표 HTML: 상자에 `data-tgbox`(청록은 `data-tgbox="keep"`)를 붙이면 스크립트가 상자 크기에 맞춘 번호표 배경을 깐다. 05 문제 정의와 10 후속 조치 3장에 쓴다.
 - 메모지, 압정, 핀, 테이프, 그림자, 손글씨, 원 번호 배지, 아이콘은 쓰지 않는다.
 
 ### 2.5 인터랙션 / 런타임
@@ -137,8 +137,8 @@
 
 | # | 용도 | 시각 형식 | 핵심 클래스와 데이터 |
 |---|---|---|---|
-| 01 | 표지 | `DATA.cover.mode` 'narrow': 걸이판 8열 × 5줄에 과제 31장을 번호 순서로 걸고, `front`의 3장만 두 칸 × 두 칸 크기로 채워 앞으로 냄. 이관 3장은 옅은 보라, 중단 9장은 점선. 아래 범례와 한 줄은 `buckets[].kind`별 개수로 계산. 'single': 줄이는 이야기가 아닌 덱용(예: 신규 사업 출범 워크숍 "결정 5건", 조직 개편 합의 "새 원칙 4개")으로 큰 번호표 한 장에 숫자 하나만 둠. 예: `cover: { mode: 'single', to: 5, dec: 'priority', toLabel: '오프사이트 결정', toNote: '이틀 동안 정한 것', line: '담당 임원과 확인 시점을 모두 정함' }` | `.cover`, `.lockup`, `.cover-meta`, `.cover-ttl`, `.cover-sub`, `#cover-art` |
-| 02 | 아젠다 | 키커 "이틀 일정 AGENDA", 헤드라인 "아젠다". 번호표 1장 = 1시간, 10장을 날짜별 가로대 두 개에 걸고 시각을 적음. 아래에 세션별 이름, 시작 시각, 모드, 방법, 산출물(쪽 번호 없음) | `#agenda-svg`, `DATA.agenda`, `DATA.days` |
+| 01 | 표지 | `DATA.cover.mode` 'narrow': 걸이판 8열 × 5줄에 과제 31장을 번호 순서로 걸고, `front`의 3장만 두 칸 × 두 칸 크기로 채워 앞으로 냄. 이관 3장은 옅은 보라, 중단 9장은 점선. 아래 범례와 한 줄은 `buckets[].kind`별 개수로 계산. 'single': 줄이는 이야기가 아닌 덱용(예: 신규 사업 출범 워크숍 "결정 5건", 조직 개편 합의 "새 원칙 4개")으로 큰 번호표 한 장에 숫자 하나만 둠. 예: `cover: { mode: 'single', to: 5, dec: 'priority', toLabel: '오프사이트 결정', toNote: '2일간 확정한 결정', line: '담당 임원과 확인 시점을 모두 정함' }` | `.cover`, `.lockup`, `.cover-meta`, `.cover-ttl`, `.cover-sub`, `#cover-art` |
+| 02 | 아젠다 | 키커 "2일 일정 AGENDA", 헤드라인 "아젠다". 번호표 1장 = 1시간, 10장을 날짜별 가로대 두 개에 걸고 시각을 적음. 아래에 세션별 이름, 시작 시각, 모드, 방법, 산출물(쪽 번호 없음) | `#agenda-svg`, `DATA.agenda`, `DATA.days` |
 | 03 | 사전 진단 1 | 응답자 번호표(1장 = 1명) 186장과 24장 + 왼쪽 큰 비율 + 0~100% 눈금 위 두 점의 차이 | `#clarity-svg`, `DATA.clarity` |
 | 04 | 사전 진단 2 | 비중 번호표 100장(1장 = 1%)을 62, 21, 17장씩 세 묶음으로 두 줄에 걸고 위에 비율, 아래에 월 시간 + 결정 목표 | `.meet`, `#meeting-svg`, `.target`, `DATA.meeting` |
 | 05 | 연습 1 | 고리 하나에 묶인 번호표 묶음 7개(1장 = 문장 1개, 크기는 모두 같음) + 큰 번호표에 적은 문제 정의 | `#cluster-svg`, `DATA.clusters`, `.pdef`, `.q`, `.steps` |
@@ -146,7 +146,7 @@
 | 07 | 연습 3 | 왼쪽 걸이판 31장이 오른쪽 가로대 다섯 개로 옮겨 걸림. 같은 과제는 같은 번호. 중단 행만 흰 판과 굵은 테두리 | `#sort-svg`, `DATA.buckets`, `DATA.route` |
 | 08 | 결정 기록 | 결정마다 뜯는 선이 있는 가로 표 한 장(결정표, 결정, 담당, 확인 지표). 오른쪽 조각이 확인 시점(청록) | `.ledger`, `.lg-row.slip`, `.when`, `DATA.decisions` |
 | 09 | 후속 일정 | 스윔레인(준비 흰 막대, 실행 옅은 보라 막대). 점검일마다 날짜를 적은 번호표를 막대에 걺. 첫 점검 세 장만 청록 | `#road-svg`, `DATA.lanes`, `DATA.months`, `DATA.now` |
-| 10 | 마무리 | 가장 가까운 다음 걸음을 말하는 결론 + 재측정 지표 + 가로대에 걸린 큰 번호표 3장(첫 장만 청록) + 결정 띠 5칸 | `.close-ttl`, `.close-kpi`, `.next`, `.dstrip` |
+| 10 | 마무리 | 가장 가까운 후속 조치를 말하는 결론 + 재측정 지표 + 가로대에 걸린 큰 번호표 3장(첫 장만 청록) + 결정 띠 5칸 | `.close-ttl`, `.close-kpi`, `.next`, `.dstrip` |
 
 ### 3.1 선택 가이드
 
@@ -161,23 +161,23 @@
 
 ## 4. 콘텐츠 작성 규칙
 
-- 표지 제목(`.cover-ttl`)은 문장이 아니라 명사구다(예: "2027 경영 우선순위 임원 오프사이트"). 표지의 주장은 표지 부제에 숫자를 담은 `~함` 문장으로 쓴다(예: "전사 과제 31개를 3대 과제로 재편하고 결정 5건을 기록함", 한 줄 30자 안팎). 표지 메타는 명사구만 쓴다.
+- 표지 제목(`.cover-ttl`)은 문장이 아니라 명사구다(예: "2027 경영 우선순위 임원 오프사이트"). 표지의 주장은 표지 부제에 숫자를 담은 `~함` 문장으로 쓴다(예: "전사 과제 31개를 3대 과제로 재편하고 결정 5건을 확정함", 한 줄 30자 안팎). 표지 메타는 명사구만 쓴다.
 - 모든 본문 장은 부제(`.sub`)를 헤더 블록 맨 아래, 콘텐츠 영역 바로 위에 둔다. 부제는 문장이 아니라 명사형 한 줄이다. 이 장이 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적고 `~함`, `~임`, `~다` 같은 종결을 쓰지 않는다. 좋은 예: "과제별 점 투표 득표 수(표, 임원 24명 × 3표)", "임원회의 시간의 용도별 비중(%, 월 시간, 2026년 7~11월 20회)". 나쁜 예: "1위 '계획 통합' 20표와 2위 '불량 데이터' 15표의 차이는 5표임"(문장). 근거 숫자와 비교는 콘텐츠 영역(차트 라벨, 표 아래 요약 줄, 주석, 패널 메모)에 둔다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 data-hd-nosub를 단다(단위와 기준 시점은 먼저 차트 라벨이나 출처로 옮기고, 제목 위치와 콘텐츠 시작선은 그대로 둔다).
 - 제목(`.ttl`)은 한 장에 한 명제다. 주어, 수치, 결론을 담고 `~함` 또는 `~임`으로 끝낸다. 공백 빼고 40자 이내, 한 줄을 권장한다.
 - 본문 문장은 `~함`, `~임`으로 끝낸다. 한 문장 60자 이내다. 부제, 라벨, 축 이름, 카드 제목은 명사구다.
-- 슬라이드 카피에 `~습니다`, `~입니다`, `~합니다`를 쓰지 않는다. (사용자에게 보내는 답변은 반대로 `~습니다`, `~입니다`로 쓴다. §9 참고.)
+- 슬라이드 카피에 `~습니다`, `~입니다`, `~합니다`를 쓰지 않는다. 사람이 말하는 자리(편지, 직접 인용, 사과, 감사, 끝인사)만 `~습니다`로 쓴다. (사용자에게 보내는 답변은 반대로 `~습니다`, `~입니다`로 쓴다. §9 참고.)
 - em dash(U+2014), en dash(U+2013)를 쓰지 않는다. 쉼표, 쌍점, 괄호로 끊는다.
 - 사물 주어에 사람 동사("계획이 움직였다"), 은유 주어("열쇠는", "갈림길은"), 신조어를 쓰지 않는다. "혁신적", "획기적", "시너지", 느낌표, 이모지도 쓰지 않는다.
-- 주석은 관찰 한 마디다(예: "이틀 뒤 남긴 것", "지금 여기"). 주장이나 지시를 주석으로 쓰지 않는다.
+- 주석은 관찰 한 마디다(예: "선정 결과", "현재"). 주장이나 지시를 주석으로 쓰지 않는다.
 - 차트 제목이 곧 결론이다. 번호표나 구멍 하나가 무엇을 뜻하는지("번호표 1장 = 1시간", "구멍 1개 = 1표") 그림 안에 적는다.
 - 모든 수치 장에 `출처:` 한 줄을 바닥글 `.src`에 단다(가상 내부 출처, 기간, 표본). 필요하면 `주:`를 앞에 둔다.
-- 마무리 제목은 표지와 08이 이미 말한 결론을 되풀이하지 않고, 기록지의 확인 시점 가운데 가장 가까운 다음 걸음을 말한다(샘플: "다음 걸음은 12월 31일 종료 보고로 시작함"). 부제는 다음 걸음 3개가 1차 점검 전에 어떻게 이어지는지 한 줄로 쓰고, 아직 하지 않은 일은 "~할 예정임"으로 쓴다. 기록지에 없는 새 결정을 마무리에서 만들지 않는다. 설문 지표(팀장 명확도)는 결정의 성과를 증명하지 않으므로 목표치를 걸지 않고 "재측정"하는 관찰 항목(샘플 결정 05 "팀장 우선순위 명확도 6월 재측정")으로 적고, 바닥글 `주:`에 참고 지표임을 밝힌다.
+- 마무리 제목은 표지와 08이 이미 말한 결론을 되풀이하지 않고, 기록지의 확인 시점 가운데 가장 가까운 후속 조치를 말한다(샘플: "후속 조치는 12월 31일 종료 보고부터 시작함"). 부제는 후속 조치 3개가 1차 점검 전에 어떻게 이어지는지 한 줄로 쓰고, 아직 하지 않은 일은 "~할 예정임"으로 쓴다. 기록지에 없는 새 결정을 마무리에서 만들지 않는다. 설문 지표(팀장 명확도)는 결정의 성과를 증명하지 않으므로 목표치를 걸지 않고 "재측정"하는 관찰 항목(샘플 결정 05 "팀장 우선순위 명확도 6월 재측정")으로 적고, 바닥글 `주:`에 참고 지표임을 밝힌다.
 - 슬라이드의 데이터가 보여 주지 않는 인과를 쓰지 않는다. 회의 시간 구성과 팀장 명확도의 관계처럼 확인되지 않은 연결은 목표 지표와 판단 기준으로만 적는다.
-- 판단 시점과 지표가 맞물려야 한다. 6월에 판단하는 목표는 6월 이전에 잴 수 있는 지표여야 한다. 확인 시점은 08 기록지, 09 일정, 10 다음 걸음에서 같아야 한다.
+- 판단 시점과 지표가 맞물려야 한다. 6월에 판단하는 목표는 6월 이전에 잴 수 있는 지표여야 한다. 확인 시점은 08 기록지, 09 일정, 10 후속 조치에서 같아야 한다.
 - 줄이지 않은 것을 줄였다고 쓰지 않는다. 샘플은 31개를 3개로 "줄인" 것이 아니라 31개 전부를 편입 19, 이관 3, 중단 9로 나눈 것이다. 표지에서 채운 3장도 편입 19개에 든다(범례의 편입 3과 편입 16).
 - 숫자는 덱 전체에서 맞물려야 한다. 샘플 원장: 진행 과제 31개 = 3대 과제 편입 19개(계획 통합 8, 불량 데이터 6, 핵심 고객 5) + 중단 9개 + 부서 이관 3개. 점 투표 72표 = 임원 24명 × 3표, 상위 3개 20 + 15 + 11 = 46표(64%), 나머지 11개 26표. 문제 문장 96개 = 24명 × 4장 = 39 + 18 + 14 + 9 + 7 + 5 + 4. 회의 월 16시간 = 보고 9.9 + 결정 논의 3.4 + 기타 2.7(62%, 21%, 17%), 기록 20회 80시간. 팀장 명확도 54 / 186 = 29%, 임원 17 / 24 = 71%, 격차 42%p. 세션 10시간 = 2 + 3 + 3 + 2. 중단 과제 예산 23억 원(중단 과제 9개의 2027 예산 요청액 합계, 07과 08 바닥글 `주:`에 출처를 단다). 점검 3월 4일, 4월 15일, 5월 27일(3월 4일부터 6주 간격).
 - 단위 표기: "23억 원", "3.2조 원"처럼 원 앞은 띄우고, 개, 명, 표, 일, %는 붙인다.
-- 표지에는 `{회사 이름}` 락업(`.lockup`)을 둔다. 마무리는 결론 문장 + 판단 지표 + 다음 걸음 3개로 닫는다. "감사합니다", "Q&A"로 닫지 않는다.
+- 표지에는 `{회사 이름}` 락업(`.lockup`)을 둔다. 마무리는 결론 문장 + 판단 지표 + 후속 조치 3개로 닫는다. "감사합니다", "Q&A"로 닫지 않는다.
 
 ## 5. 보존 / 교체 / 추가
 
@@ -258,13 +258,13 @@
 3. 슬라이드 안에 쪽 번호와 진행 표시(진행 점, 진행 막대, 위치 표시)가 없는가. 아젠다 항목이 번호(S1~S4)를 달고 있고 쪽 번호가 없는가.
 4. 1600×900에서 주석과 출처(12px)를 뺀 15px 미만 글자가 없는가. 주석과 출처는 12px인가. 보조 글이 4.5:1 이상인가.
 5. 모든 제목이 `~함`, `~임`으로 끝나고 한 줄(약 36자 이내)인가. 넘치면 부제나 차트에 이미 있는 기간, 단위, 수식어를 빼서 줄이고 글자 크기는 줄이지 않았는가. 표지 제목은 명사구인가.
-6. em dash, en dash가 0개인가. `~습니다`, `~입니다`가 슬라이드에 없는가.
+6. em dash, en dash가 0개인가. `~습니다`, `~입니다`가 슬라이드에 없는가(편지, 직접 인용, 사과, 감사, 끝인사는 예외).
 7. 본문 장마다 시각 형식이 다르고 이웃 장이 같은 배치를 쓰지 않는가.
 8. 청록이 장마다 결론 한 곳에만 있는가. 중단 번호표가 속 빈 점선인가. 번호표와 구멍의 개수가 데이터와 같은가.
 9. 결정표 번호가 08 결정 기록지와 10 결정 띠의 번호와 같은가.
 10. 수치 장마다 `출처:`가 있는가. 덱 전체 숫자와 날짜가 맞물리는가.
 11. 새 hex 색이나 새 폰트를 들이지 않았는가.
-12. 표지에 사용자의 회사 이름이나 로고를 넣었는가(없으면 그 자리를 지웠는가). 마무리가 결론 + 판단 지표 + 다음 걸음 3개인가.
+12. 표지에 사용자의 회사 이름이나 로고를 넣었는가(없으면 그 자리를 지웠는가). 마무리가 결론 + 판단 지표 + 후속 조치 3개인가.
 13. 글자가 무대 밖으로 나가거나 잘리지 않는가. SVG 라벨이 선이나 다른 라벨과 겹치지 않는가.
 14. 부제가 대상, 단위, 기준 시점을 적은 명사형 한 줄이고 문장 종결이 없는가. 제목 위치(67px, 2.8cqw 800), 제목과 부제 사이(1줄 33px, 32px 이상), 부제 위치(151px, 1.5cqw 700 `--ink`, 콘텐츠 시작선과 48px, 44~52px), 콘텐츠 영역(26cqh~89.5cqh, 234~806px)이 모든 본문 장에서 같은가.
 15. 인쇄 시 배경색 유지(print-color-adjust: exact) 규칙을 지우지 않았는가.
@@ -286,7 +286,7 @@ PPTX 모드 추가 점검:
 
 - 색: board `RGBColor(0xE9,0xE9,0xF4)`, card `(0xFC,0xFC,0xFF)`, tint `(0xCD,0xCB,0xE4)`, line `(0xB4,0xB1,0xD0)`, ink `(0x23,0x1F,0x45)`, muted `(0x57,0x53,0x76)`, keep `(0x00,0x6D,0x61)`.
 - 글꼴: 모든 글자 `Pretendard`(제목 ExtraBold, 본문 Medium, 라벨과 주석 SemiBold). `<a:latin>`과 `<a:ea>`를 함께 지정한다. 미설치 환경에서는 OS 기본 폰트로 폴백된다고 사용자에게 알린다.
-- 크기 환산: 1cqw ≈ 0.1333in. 제목 2.8cqw ≈ 27pt, 표지 4.6cqw ≈ 44pt, 부제 1.5cqw ≈ 14.5pt 굵게.
+- 크기 환산: 1cqw ≈ 0.1333in. 제목 2.8cqw ≈ 27pt, 표지 4.6cqw ≈ 44pt, 부제 1.5cqw ≈ 14.5pt 굵게, 본문 10~12pt, 출처 7pt.
 
 ### 10.3 데코레이션 매핑
 
@@ -294,7 +294,7 @@ PPTX 모드 추가 점검:
 - 모양 구분: 남긴 과제는 keep 채움, 이관은 tint 채움, 중단은 채움 없이 1pt muted 파선(`MSO_LINE.DASH`), 나머지는 card 채움이다.
 - 가로대: 2pt ink 직선과 양 끝 0.08in 세로선. 구멍과 가로대 사이는 1pt ink 직선으로 잇는다.
 - 결정표: 왼쪽 두 모서리를 자른 가로 자유형(ink 채움) + 왼쪽 board 색 작은 원 + Pretendard Bold 10pt card 글자. 그림자 효과는 끈다.
-- 바닥글: 왼쪽 출처 9pt(12px 상당), 오른쪽 문서 라벨 8pt. 쪽 번호는 넣지 않는다.
+- 바닥글: 왼쪽 출처 7pt(화면 12px), 오른쪽 문서 라벨 9pt. 쪽 번호는 넣지 않는다.
 
 ### 10.4 레이아웃 매핑
 
@@ -549,7 +549,7 @@ PPTX 모드 추가 점검:
   <div class="cover-l">
     <div class="cover-kick">WORKSHOP PLAYBOOK · 2026.12</div>
     <h1 class="cover-ttl">2027 경영 우선순위<br>임원 오프사이트</h1>
-    <p class="cover-sub">전사 과제 31개를 3대 과제로 재편하고 결정 5건을 기록함</p>
+    <p class="cover-sub">전사 과제 31개를 3대 과제로 재편하고 결정 5건을 확정함</p>
   </div>
   <dl class="cover-meta">
     <div><dt>FOR</dt><dd>라온정밀 임원 24명</dd></div>
@@ -563,7 +563,7 @@ PPTX 모드 추가 점검:
 
 <!-- 02 아젠다 -->
 <section class="slide" data-id="agenda">
-  <div class="kicker"><b class="sec"></b><span>이틀 일정</span>AGENDA</div>
+  <div class="kicker"><b class="sec"></b><span>2일 일정</span>AGENDA</div>
   <div class="hd">
     <h2 class="ttl" data-hd="title">아젠다</h2>
     <p class="sub" data-hd="sub">세션별 시간 배분과 산출물(시간, 2026년 12월 10~11일)</p>
@@ -577,7 +577,7 @@ PPTX 모드 추가 점검:
 <section class="slide" data-id="clarity">
   <div class="kicker"><b class="sec"></b><span>사전 진단</span>PRE-READ SURVEY</div>
   <div class="hd">
-    <h2 class="ttl" data-hd="title">팀장 186명 중 우선순위가 명확하다는 응답은 29%에 그침</h2>
+    <h2 class="ttl" data-hd="title">팀장 186명 중 우선순위가 명확하다는 응답은 29%임</h2>
     <p class="sub" data-hd="sub">직급별 '우선순위가 명확하다' 응답 비율(%, 팀장 186명, 임원 24명)</p>
   </div>
   <!-- 응답자 번호표: 1장 = 응답자 u명(u = ⌈인원 ÷ 192⌉, 192명까지 1명), 열마다 6장, 열 간격 = 1080 ÷ 최다 열 수(최대 34.8) -->
@@ -589,14 +589,14 @@ PPTX 모드 추가 점검:
 <section class="slide" data-id="meeting">
   <div class="kicker"><b class="sec"></b><span>사전 진단</span>MEETING LOG</div>
   <div class="hd">
-    <h2 class="ttl" data-hd="title">임원회의 시간의 62%가 보고 청취에 쓰임</h2>
+    <h2 class="ttl" data-hd="title">임원회의 시간의 62%가 보고 청취에 사용됨</h2>
     <p class="sub" data-hd="sub">임원회의 시간의 용도별 비중(%, 월 시간, 2026년 7~11월 20회)</p>
   </div>
   <div class="body" data-hd="body">
     <div class="meet">
       <!-- 비중 번호표: 1장 = 회의 시간의 1%, 묶음마다 두 줄, 묶음 사이 간격 44 -->
       <svg id="meeting-svg" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMid meet"></svg>
-      <div class="meet-b"><div class="target"><span class="dnum" data-dec="meeting"></span><span>3월부터 결정 논의 비중 50% 이상으로 운영</span></div><span>합계: 주 1회 4시간 × 월 4회 = 월 16시간 = 100%</span></div>
+      <div class="meet-b"><div class="target"><span class="dnum" data-dec="meeting"></span><span>2027년 3월 말까지 결정 논의 비중 50% 이상 달성</span></div><span>합계: 주 1회 4시간 × 월 4회 = 월 16시간 = 100%</span></div>
     </div>
   </div>
   <div class="foot"><span class="src"><b>출처:</b> 경영기획실 임원회의 기록 분석(2026.7~11, 20회, 80시간). 시간은 월평균</span><span class="doc">라온정밀 · 2027 OFFSITE</span></div>
@@ -606,7 +606,7 @@ PPTX 모드 추가 점검:
 <section class="slide" data-id="problem">
   <div class="kicker"><b class="sec"></b><span>연습 1 · 문제 문장 쓰기</span>PROBLEM FRAMING</div>
   <div class="hd">
-    <h2 class="ttl" data-hd="title">문제 문장 96개 중 39개가 '계획 불일치' 군집에 모임</h2>
+    <h2 class="ttl" data-hd="title">문제 문장 96개 중 39개가 '계획 불일치' 군집에 집중됨</h2>
     <p class="sub" data-hd="sub">군집별 문제 문장 수와 합의한 문제 정의(개, 연습 1)</p>
   </div>
   <div class="body" data-hd="body">
@@ -618,8 +618,8 @@ PPTX 모드 추가 점검:
         <div class="q" data-tgbox>수주, 생산, 구매 계획을 부서마다 다른 기준 수량으로 작성함</div>
         <ul class="steps">
           <li><b>96</b><span>문제 문장<small>임원 24명 × 1인 4장</small></span></li>
-          <li><b>7</b><span>군집<small>같은 원인을 말하는 문장의 묶음</small></span></li>
-          <li><b>1</b><span>문제 정의<small>가장 큰 군집을 한 문장으로 다시 쓴 정의</small></span></li>
+          <li><b>7</b><span>군집<small>원인이 같은 문장의 묶음</small></span></li>
+          <li><b>1</b><span>문제 정의<small>가장 큰 군집을 한 문장으로 정리한 결과</small></span></li>
         </ul>
         <p class="pnote">'계획 불일치' 39개는 두 번째 군집 '데이터 단절' 18개의 2.2배</p>
       </div>
@@ -632,7 +632,7 @@ PPTX 모드 추가 점검:
 <section class="slide" data-id="vote">
   <div class="kicker"><b class="sec"></b><span>연습 2 · 점 투표</span>DOT VOTING</div>
   <div class="hd">
-    <h2 class="ttl" data-hd="title">점 투표 72표 중 64%가 상위 3개 과제에 모임</h2>
+    <h2 class="ttl" data-hd="title">점 투표 72표 중 64%가 상위 3개 과제에 집중됨</h2>
     <p class="sub" data-hd="sub">과제별 점 투표 득표 수(표, 임원 24명 × 3표)</p>
   </div>
   <!-- 투표 번호표: 구멍 1개 = 1표, 두 줄로 아래에서부터 뚫음. 번호표 간격 = 1440 ÷ 과제 수, 구멍 간격 = min(24, 240 ÷ ⌈최다 득표 ÷ 2⌉) -->
@@ -684,8 +684,8 @@ PPTX 모드 추가 점검:
 <section class="slide" data-id="close" data-hd-skip>
   <div class="kicker"><b class="sec"></b><span>마무리</span>NEXT STEPS</div>
   <div class="close-l">
-    <h2 class="close-ttl">다음 걸음은 12월 31일<br><em>종료 보고</em>로 시작함</h2>
-    <p class="close-sub">중단 9건 종료 보고와 실행 계획서 3건 제출을 3월 4일 1차 점검 전에 마칠 예정임</p>
+    <h2 class="close-ttl">후속 조치는 12월 31일<br><em>종료 보고</em>부터 시작함</h2>
+    <p class="close-sub">중단 9건 종료 보고와 실행 계획서 3건 제출을 3월 4일 1차 점검 전에 완료할 예정임</p>
     <div class="close-kpi">
       <span class="from">29%</span>
       <svg viewBox="0 0 100 36" aria-hidden="true"><path class="cord" style="stroke-width:2.4" d="M2 18 H96 M82 6 L96 18 L82 30"/></svg>
@@ -694,7 +694,7 @@ PPTX 모드 추가 점검:
     </div>
   </div>
   <div class="next">
-    <h3>다음 걸음 3가지</h3>
+    <h3>후속 조치 3건</h3>
     <div class="next-rail"></div>
     <ul>
       <li class="first" data-tgbox="keep"><span class="d">12월 31일</span><span class="a">중단 과제 9건 종료 보고</span><small>경영기획실장<br><span data-dec="stop"></span></small></li>
@@ -704,7 +704,7 @@ PPTX 모드 추가 점검:
   </div>
   <!-- 결정 띠: DATA.decisions의 short로 칸을 만듦 -->
   <div class="dstrip" id="dstrip"><h3>결정 기록 <span data-count="decisions"></span>건</h3></div>
-  <div class="foot"><span class="src"><b>주:</b> 명확도는 설문으로 잰 참고 지표이며 결정의 성과를 증명하지 않음. <b>AI ROASTING</b> · 라온정밀 경영기획실 퍼실리테이션팀</span><span class="doc">라온정밀 · 2027 OFFSITE</span></div>
+  <div class="foot"><span class="src"><b>주:</b> 명확도는 설문으로 측정한 참고 지표이며 결정의 성과 지표가 아님. <b>AI ROASTING</b> · 라온정밀 경영기획실 퍼실리테이션팀</span><span class="doc">라온정밀 · 2027 OFFSITE</span></div>
 </section>
 
 </div>
@@ -727,23 +727,23 @@ const DATA = {
   /* 표지: mode 'narrow' = 과제 전부를 걸고 front 자리의 번호표만 두 칸 크기로 채움. front는 [행, 열](0부터, 열은 0~6)이고 과제 번호는 걸린 순서로 계산함.
      mode 'single' = 줄이지 않는 덱용으로 to 하나만 큰 번호표에 둠.
      line을 비우면 buckets의 kind별 개수로 "31개 전부를 편입 19, 이관 3, 중단 9로 분류함"을 만듦 */
-  cover: { mode: 'narrow', to: 3, dec: 'priority', toLabel: '3대 우선 과제', front: [[0, 3], [2, 0], [2, 5]], fromNote: '오프사이트 전에 진행 중이던 전사 과제', toNote: '이틀 뒤 남긴 것', line: '' },
+  cover: { mode: 'narrow', to: 3, dec: 'priority', toLabel: '3대 우선 과제', front: [[0, 3], [2, 0], [2, 5]], fromNote: '오프사이트 전에 진행 중이던 전사 과제', toNote: '선정 결과', line: '' },
   /* 결정 기록 요약 줄의 기준 시점: 이 날짜까지 확인할 결정 수를 셈 */
   ledgerCut: { due: '2027-03-31', label: '3월 말' },
-  notes: { span: '문제 정의와 투표에', night: '1박', gap: '차이', clusterKey: '번호표 1장 = 문장 1개', now: '지금 여기' },
+  notes: { span: '문제 정의와 투표에', night: '1박', gap: '차이', clusterKey: '번호표 1장 = 문장 1개', now: '현재' },
   /* 결정 기록: 순서가 곧 결정 번호. due는 확인 시점 정렬용(YYYY-MM-DD) */
   decisions: [
     { id: 'priority', what: '3대 우선 과제 확정', sub: '계획 통합, 불량 데이터 공유, 핵심 고객 2곳 집중', short: '3대 우선 과제 확정', who: '경영기획실장', kpi: '과제별 실행 계획서 3건 제출', when: '1월 15일', due: '2027-01-15' },
     { id: 'stop', what: '진행 과제 9개 중단, 3개 부서 이관', sub: '중단 과제 2027 예산안 23억 원 재검토', short: '과제 9개 중단, 3개 이관', who: '경영기획실장', kpi: '종료 보고 9건 접수', when: '12월 31일', due: '2026-12-31' },
     { id: 'meeting', what: '임원회의 결정 논의 비중 50% 이상', short: '회의 결정 논의 50% 이상', who: '대표이사', kpi: '회의 기록 시간 비중 (현재 21%)', when: '3월 말', due: '2027-03-31' },
     { id: 'preread', what: '보고 자료는 회의 2일 전 배포', short: '보고 자료 2일 전 배포', who: '각 본부장', kpi: '사전 배포 준수율 90% 이상', when: '3월 말', due: '2027-03-31' },
-    { id: 'clarity', what: '팀장 우선순위 명확도 6월 재측정', sub: '성과 목표가 아닌 참고 지표로 관찰', short: '팀장 명확도 6월 재측정', who: '인사본부장', kpi: '재조사 결과 공유 (현재 29%)', when: '6월 중순', due: '2027-06-17' },
+    { id: 'clarity', what: '팀장 우선순위 명확도 6월 재측정', sub: '성과 목표가 아닌 참고 지표로 관찰', short: '팀장 명확도 6월 재측정', who: '인사본부장', kpi: '재측정 결과 공유 (현재 29%)', when: '6월 중순', due: '2027-06-17' },
   ],
   agenda: [
-    { id: 'S1', day: 0, start: '13:00', name: '진단 공유', h: 2, mode: '듣기', method: '사전 설문과 회의 기록 읽기', out: '3건', outTxt: ['사전 진단 결과', '명확도, 회의 시간, 과제 수'], refs: ['clarity', 'meeting'] },
-    { id: 'S2', day: 0, start: '15:00', name: '문제 정의', h: 3, mode: '그리기', method: '문제 문장 쓰기와 군집 묶기', out: '96장', outTxt: ['문제 문장', '군집 7개, 문제 정의 1개'], refs: ['problem'] },
-    { id: 'S3', day: 1, start: '09:00', name: '우선순위 투표', h: 3, mode: '고르기', method: '점 투표와 진행 과제 분류', out: '72표', outTxt: ['점 투표', '후보 14개 중 3개 선정'], refs: ['vote', 'sort'] },
-    { id: 'S4', day: 1, start: '13:00', name: '결정과 담당', h: 2, mode: '정하기', method: '결정 기록지 작성과 서명', out: '5건', outTxt: ['결정 기록', '담당 임원과 확인 시점'], refs: ['decisions', 'roadmap'], acc: true },
+    { id: 'S1', day: 0, start: '13:00', name: '진단 공유', h: 2, mode: '검토', method: '사전 설문과 회의 기록 읽기', out: '3건', outTxt: ['사전 진단 결과', '명확도, 회의 시간, 과제 수'], refs: ['clarity', 'meeting'] },
+    { id: 'S2', day: 0, start: '15:00', name: '문제 정의', h: 3, mode: '분석', method: '문제 문장 쓰기와 군집 묶기', out: '96장', outTxt: ['문제 문장', '군집 7개, 문제 정의 1개'], refs: ['problem'] },
+    { id: 'S3', day: 1, start: '09:00', name: '우선순위 투표', h: 3, mode: '선정', method: '점 투표와 진행 과제 분류', out: '72표', outTxt: ['점 투표', '후보 14개 중 3개 선정'], refs: ['vote', 'sort'] },
+    { id: 'S4', day: 1, start: '13:00', name: '결정과 담당', h: 2, mode: '의결', method: '결정 기록지 작성과 서명', out: '5건', outTxt: ['결정 기록', '담당 임원과 확인 시점'], refs: ['decisions', 'roadmap'], acc: true },
   ],
   days: ['DAY 1 · 12월 10일 (목)', 'DAY 2 · 12월 11일 (금)'],
   clarity: { lead: { n: 186, yes: 54 }, exec: { n: 24, yes: 17 } },
@@ -780,7 +780,7 @@ const DATA = {
     { k: '불량 데이터 공유', o: '품질본부장', prep: [[0, 14], [1, 15]], run: [[1, 15], [6, 30]], marks: [[3, 4], [4, 15], [5, 27]] },
     { k: '핵심 고객 집중', o: '영업본부장', prep: [[0, 14], [1, 15]], run: [[1, 15], [6, 30]], marks: [[3, 4], [4, 15], [5, 27]] },
     { k: '회의 방식', o: '대표이사, 각 본부장', prep: [[0, 14], [1, 6]], run: [[1, 6], [6, 30]], marks: [[3, 31]], markTxt: ['결정 비중 확인'] },
-    { k: '중단, 재조사', o: '경영기획실장, 인사본부장', prep: null, run: null, marks: [[0, 31], [6, 17]], markTxt: ['종료 보고', '팀장 재조사'] },
+    { k: '중단, 재측정', o: '경영기획실장, 인사본부장', prep: null, run: null, marks: [[0, 31], [6, 17]], markTxt: ['종료 보고', '팀장 재측정'] },
   ],
   now: [0, 14],
 };
@@ -957,12 +957,12 @@ const BOARD = (() => {
   const a = block(L, '팀장', 0, 'keep');
   /* 명확하다고 답한 열 아래 괄호와 비율 풀이 */
   el('path', { class: 'cord keep', d: `M${X0} 240 V248 H${a.R} V240` }, s);
-  T(s, X0, 280, 'b k', `명확함 ${L.yes}명, 10명 중 ${Math.round(L.yes / L.n * 10)}명꼴`, { 'font-size': 23 });
+  T(s, X0, 280, 'b k', `명확함 ${L.yes}명, 10명 중 약 ${Math.round(L.yes / L.n * 10)}명`, { 'font-size': 23 });
   T(s, X0 + cols(L) * P - 8, 278, 'm', `번호표 1장 = ${u}명, 채운 표 = 명확하다는 응답`, { 'font-size': 18, 'text-anchor': 'end' });
   el('path', { class: 'cord soft', d: 'M0 312 H1440' }, s);
   block(E, '임원', 340, 'solid');
   const ex = X0 + cols(E) * P + 24;
-  T(s, ex, 362, 'b', `명확함 ${E.yes}명, 10명 중 ${Math.round(E.yes / E.n * 10)}명꼴`, { 'font-size': 23 });
+  T(s, ex, 362, 'b', `명확함 ${E.yes}명, 10명 중 약 ${Math.round(E.yes / E.n * 10)}명`, { 'font-size': 23 });
   /* 두 비율의 차이: 0~100% 눈금 위 두 점 */
   const S0 = 900, SW = 500, sy = 484, sx = v => S0 + v * SW / 100;
   T(s, (sx(pct(L)) + sx(pct(E))) / 2, sy - 44, 'xb', `${DATA.notes.gap} ${pct(E) - pct(L)}%p`, { 'font-size': 34, 'letter-spacing': -1, ...mid });
@@ -1124,7 +1124,7 @@ const BOARD = (() => {
     T(s, X0 + i * MW + 8, 18, 'lb', i === 0 ? `${lab} 2026` : (i === 1 ? `${lab} 2027` : lab));
     el('path', { class: 'cord soft', d: `M${X0 + i * MW} 4 V${END}` }, s);
   });
-  /* 지금 여기 */
+  /* 현재 */
   const nx = X(DATA.now);
   el('path', { class: 'cord', style: 'stroke-width:2.5px', d: `M${nx} 34 V${END}` }, s);
   T(s, nx + 9, 50, 'b', DATA.notes.now, { 'font-size': 18 });
@@ -1288,7 +1288,7 @@ const BOARD = (() => {
   var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
   var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
   var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
   if (canScroll) root.classList.add('sl-pending');
 
   /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
@@ -1416,7 +1416,8 @@ const BOARD = (() => {
     list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
     W.scrollTo(0, 0);
     presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
     W.dispatchEvent(new Event('resize'));
     sync();
   }
@@ -1439,6 +1440,20 @@ const BOARD = (() => {
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });

@@ -3,23 +3,21 @@
   "name": "매거진형 연간 리뷰",
   "tagline": "어두운 바탕에 오렌지 강조색 하나로 매거진 표지 같은 인상을 주는 덱입니다.",
   "mood": [
-    "editorial",
-    "dramatic",
-    "loud",
-    "magazine"
+    "짙은",
+    "잡지풍의",
+    "선명한"
   ],
   "occasion": [
-    "brand manifesto",
-    "founder vision deck",
-    "magazine / cultural pitch",
-    "design talk",
-    "campaign launch"
+    "연간 리뷰",
+    "브랜드 선언",
+    "창업자 비전 발표",
+    "문화 기획 제안",
+    "캠페인 발표"
   ],
   "tone": [
-    "graphic",
-    "punchy",
-    "literary",
-    "considered"
+    "차분한",
+    "선명한",
+    "신중한"
   ],
   "formality": "medium-high",
   "density": "medium",
@@ -29,7 +27,7 @@
     "fg": "#f0ece5",
     "accent": "#e85d26",
     "border": "#282826",
-    "muted": "#888880",
+    "muted": "#a5a59b",
     "description": "near-black magazine canvas with warm cream text and a single fire-orange headline accent; high typographic contrast, no decorative color"
   },
   "typography": {

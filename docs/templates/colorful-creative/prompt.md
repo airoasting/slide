@@ -125,12 +125,12 @@
 
 콘텐츠 장(s3~s7)의 헤드라인(`h1.hd-title`)은 결론 한 문장이고 끝은 `~함` 또는 `~임`이다. 1줄, 한국어 14~30자. Pretendard 800 디스플레이의 굵은 매스는 그대로 살린다.
 
-- 좋은 예: "리브랜딩 1년 만에 참여율이 42% 오르고 제작량은 2.7배가 됨", "보조 인지도가 7개 분기 만에 34%에서 91%로 오름", "B안(크리에이터 확대)은 부담 대비 인지도 효과가 가장 큼".
+- 좋은 예: "리브랜딩 1년 만에 참여율이 전년보다 42% 상승함", "보조 인지도가 7개 분기 만에 34%에서 91%로 상승함", "B안은 인지도 1포인트당 비용이 10만 달러로 가장 낮음".
 - 나쁜 예: "네 개의 숫자, 하나의 이야기임" (결론이 없는 슬로건), "4단계 프로세스" (명사구).
 
 서브타이틀(`p.hd-sub`)은 콘텐츠 영역 바로 위의 명사구다. 콘텐츠의 제목 역할을 한다. 문장이 아니고 `~함`, `~임`, `~다` 종결이 없다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다. 한국어 15~45자. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 `data-hd-nosub`를 단다.
 
-- 좋은 예: "루프 보조 브랜드 인지도(%, 2024년 1분기~2025년 3분기)", "2026년 캠페인 안 3개 비교(A 자체 채널, B 크리에이터 확대, C TV·옥외 광고)", "캠페인 제작 4단계와 단계별 소요 기간".
+- 좋은 예: "루프 보조 브랜드 인지도(%, 2024년 1분기~2025년 3분기)", "2026년 캠페인 안 3개 비교(A 자체 채널, B 크리에이터 확대, C TV·옥외 광고, 예상치)", "캠페인 제작 4단계와 단계별 소요 기간".
 - 나쁜 예: "매출이 늘어남" (문장). 이런 사실과 숫자는 콘텐츠 영역의 desc, note, 차트 라벨로 옮긴다.
 
 예외 장의 디스플레이는 포스터 어법을 유지한다.
@@ -138,14 +138,14 @@
 - 표지 title (`.s1 .title`): 두 줄. 첫 줄 ink, 둘째 줄 orange. 한국어 4~8자 또는 영문 8~12자.
   - 좋은 예: "루프" / "리브랜딩", "Bold Design" / "Studio".
   - 나쁜 예: "2026년 3분기 디자인 스튜디오 운영 보고서" (디스플레이가 외칠 수 없는 길이).
-- s2 h (챕터 인트로): "스위치를<br/>켤 차례임." 같은 평서문. 두 줄 안에 끝낸다.
-- s8 h (마무리): "감사<br/>함." 또는 "다음.", "Next.". 1~2줄 단어.
+- s2 h (챕터 인트로): "보조 인지도<br/>34%에 그침." 같은 평서문. 두 줄 안에 끝낸다.
+- s8 h (마무리): "감사<br/>합니다." 또는 "승인<br/>요청.". 1~2줄 단어.
 - 디스플레이와 헤드라인은 평서문. 의문문과 감탄문 금지.
 
 ### 4.2 키커 / 태그라인
 
 - topbar 메타 (`.topbar > div + .pill`): 좌측 키커, 우측 pill. 모두 24px Pretendard 600 uppercase letter-spacing 0.08em. pill은 2px ink 보더 + border-radius 999px.
-  - 좋은 예: 좌측 "섹션 01" + 우측 pill "챕터 오프너".
+  - 좋은 예: 좌측 "추진 배경" + 우측 pill "2024년".
 - tagline (`.s1 .tagline`): "EDITION 2026" 패턴. 24px Pretendard 600 uppercase letter-spacing 0.16em + 좌측 60×3px ink 가로 막대.
 - kicker (`.s2 .kicker`): ink 배경 cream 글자, 24px Pretendard 600 letter-spacing 0.14em uppercase, 8px 16px 패딩. inline-block.
 - corner (`.s3 .cell .corner`): 셀 우상단 작은 라벨(Pretendard 600, tabular-nums). "/01", "/02" 형식.
@@ -174,20 +174,20 @@
 ### 4.5 페이지 번호
 
 - 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
-- `.slide-meta`에는 좌측 컨텍스트 메타 하나만 둔다 ("프레젠테이션 템플릿", "챕터 오프너", "지표 개요" 등). 모든 슬라이드에서 일관된 톤으로 둔다.
-- 표지(s1)와 마무리(s8)도 `.slide-meta`를 가진다. 표지는 "프레젠테이션 템플릿", 마무리는 "클로징 카드".
+- `.slide-meta`에는 좌측 컨텍스트 메타 하나만 둔다 ("스튜디오 결산 보고", "지표 개요", "운영 체계" 등). 모든 슬라이드에서 일관된 톤으로 둔다.
+- 표지(s1)와 마무리(s8)도 `.slide-meta`를 가진다. 표지와 마무리는 "스튜디오 결산 보고"처럼 보고서 이름을 쓴다.
 - 슬라이드를 추가/삭제하면 `data-screen-label`을 다시 매긴다.
 
 ### 4.6 표지 / 마무리
 
 - 표지 title: 두 줄 디스플레이 (`.row` block). 첫 줄 ink, 둘째 줄 `style="color:var(--orange)"`. 영문 단어로 짧게 끊을 때 가장 강하다. 한국어로 두 줄을 쓸 때는 음절 균형(첫 줄 4자 + 둘째 줄 4자)을 맞춘다.
 - 표지 tagline: "EDITION 2026" 톤. 좌상단에 60px 가로 ink 막대 + Pretendard 600 uppercase 라벨.
-- 표지 footnote: 좌하단 24px Pretendard 400 한국어 한 문장. 본 템플릿이 어떤 자리인지 한 줄로 설명.
+- 표지 footnote: 좌하단 24px Pretendard 400 한국어 한 문장. 보고 대상과 목적을 한 줄로 설명.
 - 표지 poster (우측): 760px × 풀높이 그린 박스 안에 380px 핑크 스위치 + 다층 그림자. 핑크 스위치는 본 템플릿의 시그니처 그래픽이라 그대로 유지. 사용자가 다른 그래픽을 원하면 핑크 스위치를 다른 4px ink 보더 도형(원형 옐로우 + 보조 핑크 등)으로 교체.
-- 마무리 h: 좌측 디스플레이 220px Pretendard 800 cream. "감사<br/>함." 또는 "다음.", "이제 시작.", "Bold." 등.
-- 마무리 strap: 32px Pretendard 400 한국어 1~2 문장. "마지막 슬라이드용 마무리 문구임" 톤.
+- 마무리 h: 좌측 디스플레이 220px Pretendard 800 cream. "감사<br/>합니다." 또는 "승인<br/>요청." 등.
+- 마무리 strap: 32px Pretendard 400 한국어 1~2 문장. 결정할 일과 날짜를 적는다. 예: "2025년 12월 19일 경영 회의에서 결정함."
 - 마무리 stamp: 우하단 340px 회전 핑크 사각형 + 4px cream 보더 + 280px 원형 cream 보더. 안에 num(Pretendard 800 64px) + lbl(Pretendard 600 24px uppercase). num은 짧은 수량("8종") 또는 메시지("END", "FIN"). 쪽 번호는 넣지 않는다, lbl은 컨텍스트("템플릿 세트", "프로젝트명").
-- "감사합니다" 자체는 본 템플릿의 마무리 디자인에 잘 어울리지만, h를 핵심 메시지로 대체하면 강도가 더 살아난다. ("다음.", "이제 시작.", "Bold.")
+- "감사합니다" 자체는 본 템플릿의 마무리 디자인에 잘 어울리지만, h를 핵심 메시지로 대체할 수 있다. ("승인 요청.", "B안 권고.")
 
 ### 4.7 한국어 표기 원칙 (슬라이드 본문·답변 공통)
 
@@ -208,7 +208,7 @@
 - 주술 구조 정합. 주어와 술어가 의미상으로 맞물리게 쓴다. 한 문장 안에서 주어가 바뀌면 문장을 둘로 나눈다. 주어와 술어 사이가 너무 멀면 끊는다.
   - 무생물 주어가 영어식으로 동사를 직접 받는 구조 ("이 데이터는 ~를 보여준다")는 가능한 한 사람 또는 행위 주어로 다시 쓴다 ("이 데이터를 보면 ~다").
 - 간결한 명사구·동사구 선호. "~의 ~의 ~의" 3단 이상의 소유격 연결 금지. 형용사 4개 이상 누적 금지. 같은 의미를 두 번 쓰는 중복 표현(예: "기존의 종전 방식") 금지.
-- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
+- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 직접 인용, 사과, 감사와 끝인사는 예외로 높임말 `~습니다`를 쓴다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
 
 #### 4.7.1 반복 결함 차단 규칙
 
@@ -256,7 +256,7 @@ After (통계 그리드 2×2 레이아웃 슬라이드)
   </div>
 
   <div class="hd">
-    <h1 class="hd-title display" data-hd="title">리브랜딩 1년 만에 참여율이 42% 오르고 제작량은 2.7배가 됨</h1>
+    <h1 class="hd-title display" data-hd="title">리브랜딩 1년 만에 참여율이 전년보다 42% 상승함</h1>
     <p class="hd-sub" data-hd="sub">핵심 지표 4개(참여율, 월 제작량, 협업 크리에이터, 기여 매출, FY2025 기준)</p>
   </div>
 
@@ -267,7 +267,7 @@ After (통계 그리드 2×2 레이아웃 슬라이드)
       <div class="num-wrap"><div class="num">42%</div></div>
       <div>
         <div class="lbl">참여율 상승폭</div>
-        <div class="desc">주간 활성 이용자 가운데 공유나 저장을 한 비율이 전년보다 42% 올랐음.</div>
+        <div class="desc">주간 활성 이용자 가운데 공유나 저장을 한 비율이 전년보다 42% 상승함.</div>
       </div>
     </div>
     <div class="cell c2">
@@ -275,7 +275,7 @@ After (통계 그리드 2×2 레이아웃 슬라이드)
       <div class="num-wrap"><div class="num">2.7×</div></div>
       <div>
         <div class="lbl">월 제작량 배수</div>
-        <div class="desc">제작 템플릿과 가이드를 만든 뒤 월 콘텐츠 제작량이 2.7배로 늘었음.</div>
+        <div class="desc">제작 템플릿과 가이드를 만든 뒤 월 콘텐츠 제작량이 2.7배로 증가함.</div>
       </div>
     </div>
     <div class="cell c3">
@@ -283,7 +283,7 @@ After (통계 그리드 2×2 레이아웃 슬라이드)
       <div class="num-wrap"><div class="num">118</div></div>
       <div>
         <div class="lbl">협업 크리에이터</div>
-        <div class="desc">20대 음악 크리에이터 118명과 연간 계약을 맺었음.</div>
+        <div class="desc">20대 음악 크리에이터 118명과 연간 계약을 체결함.</div>
       </div>
     </div>
     <div class="cell c4">
@@ -305,7 +305,7 @@ After (통계 그리드 2×2 레이아웃 슬라이드)
 
 적용된 규칙 (체크리스트 형태)
 
-- 헤드라인 `h1.hd-title`: "리브랜딩 1년 만에 참여율이 42% 오르고 제작량은 2.7배가 됨". 결론 한 문장, `~함` 종결, 1줄 (Pretendard 800 72px line-height 1.02). 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 32자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
+- 헤드라인 `h1.hd-title`: "리브랜딩 1년 만에 참여율이 전년보다 42% 상승함". 결론 한 문장, `~함` 종결, 1줄 (Pretendard 800 72px line-height 1.02). 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 32자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
 - 서브타이틀 `p.hd-sub`: "핵심 지표 4개(참여율, 월 제작량, 협업 크리에이터, 기여 매출, FY2025 기준)". 명사구, 단위와 기준 시점.
 - 헤더 블록 230px 고정(서브타이틀은 그리드 바로 위), 그리드는 `.bd` 안 `inset:0`(§2.3.1).
 - 각 셀 4단 구조: corner(Pretendard 600 "/01") → num(Pretendard 800 96px) → lbl(Pretendard 600 uppercase) → desc(Pretendard 400 24px).
@@ -480,26 +480,27 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
 ### 10.3 데코레이션 매핑
 
-- 4px ink 보더: 모든 셀/카드에 `shape.line.color.rgb = RGB(0x0F,0x0F,0x0F)`, `shape.line.width = Pt(3)` (px to pt 변환).
-- 24px 오프셋 그림자: 카드 뒤에 별도 fill 사각형(orange 또는 ink) 24px 우하 오프셋, z-index 뒤. PPTX는 sub-shape 그림자 효과로도 가능 (`shadow.distance = Pt(18)`, `shadow.color = RGB(232,90,31)`, `shadow.angle = 45`, `shadow.blur = Pt(0)`).
+- 글자 크기: HTML은 1920px 폭이므로 1px은 0.5pt다. 헤드라인 36pt, 서브타이틀 14.5pt, 본문 12~14pt, 라벨 12pt, 출처 7pt로 옮긴다. 이 절의 pt 값은 환산을 마친 값이다.
+- 4px ink 보더: 모든 셀/카드에 `shape.line.color.rgb = RGB(0x0F,0x0F,0x0F)`, `shape.line.width = Pt(2)` (1px = 0.5pt).
+- 24px 오프셋 그림자: 카드 뒤에 별도 fill 사각형(orange 또는 ink) 24px 우하 오프셋, z-index 뒤. PPTX는 sub-shape 그림자 효과로도 가능 (`shadow.distance = Pt(12)`, `shadow.color = RGB(232,90,31)`, `shadow.angle = 45`, `shadow.blur = Pt(0)`).
 - 다채색 셀 교차: PPTX shape fill을 c1 green / c2 pink / c3 cream / c4 orange 순서로 정확히 매핑.
-- 회전된 badge: 머스타드 사각형 도형 + 4pt ink 보더 + Pretendard Bold 28pt + `rotation = -4`.
-- 회전된 stamp: 340×340pt 사각형 핑크 + 4pt cream 보더 + 280×280 원형 cream 보더 + `rotation = -6`.
+- 회전된 badge: 머스타드 사각형 도형 + 2pt ink 보더 + Pretendard Bold 14pt + `rotation = -4`.
+- 회전된 stamp: 170×170pt 사각형 핑크 + 2pt cream 보더 + 140×140pt 원형 cream 보더 + `rotation = -6`.
 - 쪽 번호: 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다. `slide-meta`는 좌하단 컨텍스트 텍스트 박스 하나로 옮긴다.
-- 출처: 좌하단 텍스트 박스 또는 셀 desc 안에, Pretendard Bold 14pt uppercase ink-2 letter-spacing 0.06em.
+- 출처: 좌하단 텍스트 박스 또는 셀 desc 안에, Pretendard Regular 7.2pt, ink-2.
 
 ### 10.4 레이아웃 매핑 (8개)
 
 | HTML 레이아웃 | PPTX 구현 |
 |---|---|
-| 표지 (s1) | 배경 cream. 좌측 큰 디스플레이 두 줄 (Pretendard Bold 160pt, 1줄 ink 2줄 orange). 우측 760×풀높이 그린 사각형 + 4pt ink 보더 안에 380×380 핑크 사각형 + 4pt ink 보더 + 24pt orange 오프셋 그림자. 좌상단 tagline (60×3pt ink 가로 막대 + 24pt Pretendard Bold uppercase) |
-| 챕터 인트로 (s2) | 배경 cream. 좌측 키커 (ink fill cream 글자 inline-block) + h1 (Pretendard Bold 140pt). 우측 28pt body-col 3단락. 좌하단 marker (560×120 핑크 fill + 4pt ink + 24pt orange 오프셋). 우측 340×340 그린 fill + 4pt ink 안에 180×180 옐로우 원형 + 4pt ink |
-| 통계 그리드 (s3) | 배경 cream. 상단 topbar + 헤더 블록 (헤드라인 Pretendard Bold 72pt + 서브타이틀 Pretendard Bold 29pt ink). 본문 2×2 그리드 (셀 색 c1 green / c2 pink / c3 cream / c4 orange, 각 셀 4pt ink 보더, 28pt 32pt 패딩). 셀 안 4단: corner / num / lbl / desc |
-| 다이어그램 (s4) | 배경 cream. 헤더 블록. 콘텐츠 영역 좌측 설명 문단 + legend, 우측 920×630 그린 사각형 + 4pt ink 안에 4단 블록 스택 (b1 pink / b2 yellow / b3 orange / b4 cream, 각 블록 4pt ink 보더 + 18pt ink 그림자) |
-| 막대 차트 (s5) | 배경 cream. 헤더 블록 + 콘텐츠 영역 우상단 legend2. Y축 0~100 (Pretendard Bold 24pt). 7개 막대 차트 (color는 green/pink/orange 순환, 3pt ink 보더). 좌하단 note 출처 (Pretendard Bold 24pt ink-2) |
-| 프로세스 (s6) | 배경 cream. 헤더 블록 (헤드라인 72pt + 서브타이틀). 3pt dashed ink 헤더 라인. 4셀 그리드 (s-1 cream / s-2 pink / s-3 yellow / s-4 green, 각 셀 4pt ink + 28pt 패딩). 셀 사이 24pt 우향 삼각형 (ink fill, ink 4pt 보더) |
-| 표 (s7) | 배경 cream. 헤더 블록 + 표 우상단 회전 badge (yellow + 4pt ink + rotate -4). 표: 헤더 row fill ink 글자 cream, 라벨 컬럼 fill cream, 데이터 컬럼 pink/green/orange. 모든 셀 3pt ink 보더 |
-| 마무리 (s8) | 배경 fill green. 좌측 큰 디스플레이 (Pretendard Bold 220pt cream). strap (32pt Pretendard Regular cream). 우하단 stamp (340×340 핑크 + 4pt cream + 280 원형 cream 안에 num/lbl, rotate -6) |
+| 표지 (s1) | 배경 cream. 좌측 큰 디스플레이 두 줄 (Pretendard Bold 80pt, 1줄 ink 2줄 orange). 우측 폭 380pt, 풀높이 그린 사각형 + 2pt ink 보더 안에 190×190pt 핑크 사각형 + 2pt ink 보더 + 12pt orange 오프셋 그림자. 좌상단 tagline (30×1.5pt ink 가로 막대 + 12pt Pretendard Bold uppercase) |
+| 챕터 인트로 (s2) | 배경 cream. 좌측 키커 (ink fill cream 글자 inline-block) + h1 (Pretendard Bold 70pt). 우측 14pt body-col 3단락. 좌하단 marker (280×60pt 핑크 fill + 2pt ink + 12pt orange 오프셋). 우측 170×170pt 그린 fill + 2pt ink 안에 90×90pt 옐로우 원형 + 2pt ink |
+| 통계 그리드 (s3) | 배경 cream. 상단 topbar + 헤더 블록 (헤드라인 Pretendard Bold 36pt + 서브타이틀 Pretendard Bold 14.5pt ink). 본문 2×2 그리드 (셀 색 c1 green / c2 pink / c3 cream / c4 orange, 각 셀 2pt ink 보더, 14pt 16pt 패딩). 셀 안 4단: corner / num / lbl / desc |
+| 다이어그램 (s4) | 배경 cream. 헤더 블록. 콘텐츠 영역 좌측 설명 문단 + legend, 우측 460×315pt 그린 사각형 + 2pt ink 안에 4단 블록 스택 (b1 pink / b2 yellow / b3 orange / b4 cream, 각 블록 2pt ink 보더 + 9pt ink 그림자) |
+| 막대 차트 (s5) | 배경 cream. 헤더 블록 + 콘텐츠 영역 우상단 legend2. Y축 0~100 (Pretendard Bold 12pt). 7개 막대 차트 (color는 green/pink/orange 순환, 1.5pt ink 보더). 좌하단 note 출처 (Pretendard Regular 7.2pt ink-2) |
+| 프로세스 (s6) | 배경 cream. 헤더 블록 (헤드라인 36pt + 서브타이틀). 1.5pt dashed ink 헤더 라인. 4셀 그리드 (s-1 cream / s-2 pink / s-3 yellow / s-4 green, 각 셀 2pt ink + 14pt 패딩). 셀 사이 12pt 우향 삼각형 (ink fill, ink 2pt 보더) |
+| 표 (s7) | 배경 cream. 헤더 블록 + 표 우상단 회전 badge (yellow + 2pt ink + rotate -4). 표: 헤더 row fill ink 글자 cream, 라벨 컬럼 fill cream, 데이터 컬럼 pink/green/orange. 모든 셀 1.5pt ink 보더 |
+| 마무리 (s8) | 배경 fill green. 좌측 큰 디스플레이 (Pretendard Bold 110pt cream). strap (16pt Pretendard Regular cream). 우하단 stamp (170×170pt 핑크 + 2pt cream + 140×140pt 원형 cream 안에 num/lbl, rotate -6) |
 
 ### 10.5 콘텐츠 규칙 재적용
 
