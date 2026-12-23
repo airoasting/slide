@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T14:34:23.604Z",
+  "generated_at": "2026-12-23T14:35:44.767Z",
   "template_count": 50,
   "templates": [
     {
@@ -1699,7 +1699,7 @@
       "aliases": [
         "Retro Windows"
       ],
-      "tagline": "회색 창과 픽셀 서체까지 1990년대 윈도우 화면을 재현한 복고풍 디자인입니다.",
+      "tagline": "회색 창과 제목 표시줄로 1990년대 윈도우 화면을 재현한 복고풍 디자인입니다.",
       "mood": [
         "복고풍의",
         "재치 있는",
