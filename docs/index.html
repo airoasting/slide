@@ -291,8 +291,8 @@
         <div class="guide-step-num">04</div>
         <div>
           <h3>프롬프트 복사해 AI에게 맡기기</h3>
-          <p>파워포인트가 필요하면 <strong>PPT로 만들기</strong>, HTML이면 <strong>프롬프트 보기</strong>를 누릅니다. 복사해서 Claude, ChatGPT, Codex 대화창에 붙여 넣고, 주제와 청중, 넣을 숫자를 이어서 말하면 됩니다.</p>
-          <p class="note">파워포인트는 파일을 만들 수 있는 AI에서 쓰세요. 그림자나 질감 같은 장식은 HTML과 다르게 보일 수 있습니다.</p>
+          <p><strong>프롬프트 보기</strong>를 누르고 복사해서 Claude, ChatGPT, Codex 대화창에 붙여 넣고, 주제와 청중, 넣을 숫자를 이어서 말하면 됩니다.</p>
+          <p class="note">파워포인트 파일이 필요하면 "파워포인트로 만들어줘"라고 덧붙이세요.</p>
         </div>
       </div>
 
@@ -1183,11 +1183,7 @@
             템플릿 열기
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
           </a>
-          <button class="btn btn-ghost" data-prompt-slug="${t.slug}" data-prompt-name="${t.name}" data-prompt-format="pptx">
-            PPT로 만들기
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H4zM12 16v4M8 20h8"/></svg>
-          </button>
-          <button class="btn btn-ghost" data-prompt-slug="${t.slug}" data-prompt-name="${t.name}" data-prompt-format="html">
+          <button class="btn btn-ghost" data-prompt-slug="${t.slug}" data-prompt-name="${t.name}">
             프롬프트 보기
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
           </button>
@@ -1213,7 +1209,7 @@
     for (const promptBtn of modalCard.querySelectorAll('[data-prompt-slug]')) {
       promptBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        openPrompt(promptBtn.dataset.promptSlug, promptBtn.dataset.promptName, promptBtn.dataset.promptFormat);
+        openPrompt(promptBtn.dataset.promptSlug, promptBtn.dataset.promptName);
       });
     }
   }
@@ -1247,24 +1243,10 @@
   let currentPromptText = '';
   let currentSlug = '';
   let toastTimer = null;
-  let currentFormat = 'html';
-  const PPTX_REQUEST = [
-    '# 요청: 파워포인트(.pptx) 파일로 만든다', '',
-    '- 결과물은 16:9 파워포인트 파일이다. 디자인은 아래 규칙과 부록 A를 따르고, 본문의 PPTX 규칙을 적용한다.',
-    '- 글자, 표, 차트는 파워포인트에서 고칠 수 있는 개체로 넣는다. 슬라이드를 통째로 그림으로 넣지 않는다.',
-    '- 파일을 만들 수 없는 환경이면 먼저 알린다.',
-    '- 주제, 청중, 얻을 결정, 숫자를 받지 못했으면 만들기 전에 한 번에 묻는다. 숫자를 지어내지 않는다.', '',
-    '---', '', ''
-  ].join('\n');
 
-  function composePrompt() {
-    return currentFormat === 'pptx' ? PPTX_REQUEST + currentPromptText : currentPromptText;
-  }
-
-  async function openPrompt(slug, name, format = 'html') {
+  async function openPrompt(slug, name) {
     currentSlug = slug;
-    currentFormat = format;
-    promptTitle.textContent = format === 'pptx' ? `${name} PPT` : name;
+    promptTitle.textContent = name;
     promptEyebrow.textContent = `프롬프트 · ${slug.toUpperCase()}`;
     promptPre.innerHTML = '<span class="prompt-loading">불러오는 중입니다.</span>';
     promptDownload.setAttribute('href', `./templates/${slug}/prompt-bundle.md`);
@@ -1286,7 +1268,7 @@
       }
       if (slug !== currentSlug) return;
       currentPromptText = text;
-      promptPre.textContent = composePrompt();
+      promptPre.textContent = currentPromptText;
     } catch (err) {
       if (slug !== currentSlug) return;
       promptPre.innerHTML = `<span class="prompt-loading">프롬프트를 불러오지 못했습니다. 로컬 서버에서 열어 주세요. (${err.message})</span>`;
@@ -1319,15 +1301,15 @@
     if (!currentPromptText) return;
     e.preventDefault();
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([composePrompt()], { type: 'text/markdown' }));
-    a.download = `${currentSlug}-${currentFormat === 'pptx' ? 'ppt-' : ''}prompt.md`;
+    a.href = URL.createObjectURL(new Blob([currentPromptText], { type: 'text/markdown' }));
+    a.download = `${currentSlug}-prompt.md`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
   promptCopy.addEventListener('click', async () => {
     if (!currentPromptText) return;
     try {
-      await navigator.clipboard.writeText(composePrompt());
+      await navigator.clipboard.writeText(currentPromptText);
       showToast('프롬프트가 복사되었습니다.');
     } catch (err) {
       const range = document.createRange();
