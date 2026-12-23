@@ -228,7 +228,7 @@
     <div class="prompt-head">
       <div class="prompt-eyebrow" id="promptEyebrow">시스템 프롬프트 · SYSTEM PROMPT</div>
       <h2 class="prompt-title" id="promptTitle">시스템 프롬프트</h2>
-      <p class="prompt-lede">아래 칸을 채우고 복사해 Claude, ChatGPT, Codex 대화창에 붙여 넣거나 .md 파일로 첨부하세요. 디자인 규칙과 원본 템플릿이 함께 들어 있어 다른 파일이나 URL은 필요 없습니다.</p>
+      <p class="prompt-lede">복사해서 Claude, ChatGPT, Codex 대화창에 붙여 넣거나 .md 파일로 첨부한 다음, 만들 내용을 이어서 말씀하세요. 디자인 규칙과 원본 템플릿이 함께 들어 있어 다른 파일이나 URL은 필요 없습니다.</p>
       <div class="prompt-actions">
         <button class="btn btn-primary" id="promptCopy">
           프롬프트 복사
@@ -241,19 +241,6 @@
       </div>
     </div>
     <div class="prompt-body">
-      <form class="brief" id="briefForm" autocomplete="off">
-        <fieldset class="brief-format">
-          <legend>결과 형식</legend>
-          <label><input type="radio" name="format" value="pptx" /> 파워포인트(.pptx)</label>
-          <label><input type="radio" name="format" value="html" checked /> HTML</label>
-        </fieldset>
-        <label>주제<input type="text" name="topic" placeholder="예: 2027년 물류 자동화 투자안" /></label>
-        <label>청중<input type="text" name="audience" placeholder="예: 이사회, 투자심의위원회" /></label>
-        <label>얻을 결정<input type="text" name="decision" placeholder="예: 1단계 예산 승인" /></label>
-        <label>회사 이름<input type="text" name="company" placeholder="비우면 회사 이름 자리를 지웁니다" /></label>
-        <label class="wide">넣을 숫자와 출처<textarea name="facts" rows="3" placeholder="예: 물류비 매출 대비 8.4%(2026년 결산), 투자 회수 기간 2.6년(사내 추정)"></textarea></label>
-        <p class="brief-note" id="briefNote"></p>
-      </form>
       <pre class="prompt-pre" id="promptPre"><span class="prompt-loading">불러오는 중입니다.</span></pre>
     </div>
   </div>
@@ -303,9 +290,9 @@
       <div class="guide-step">
         <div class="guide-step-num">04</div>
         <div>
-          <h3>내용을 적고 프롬프트 복사하기</h3>
-          <p>파워포인트가 필요하면 <strong>PPT로 만들기</strong>, HTML이면 <strong>프롬프트 보기</strong>를 누릅니다. 주제, 청중, 얻을 결정, 숫자를 칸에 적고 복사해 Claude, ChatGPT, Codex 대화창에 붙여 넣습니다.</p>
-          <p class="note">적은 내용은 브라우저 안에서만 쓰이고 저장되거나 전송되지 않습니다.</p>
+          <h3>프롬프트 복사해 AI에게 맡기기</h3>
+          <p>파워포인트가 필요하면 <strong>PPT로 만들기</strong>, HTML이면 <strong>프롬프트 보기</strong>를 누릅니다. 복사해서 Claude, ChatGPT, Codex 대화창에 붙여 넣고, 주제와 청중, 넣을 숫자를 이어서 말하면 됩니다.</p>
+          <p class="note">파워포인트는 파일을 만들 수 있는 AI에서 쓰세요. 그림자나 질감 같은 장식은 HTML과 다르게 보일 수 있습니다.</p>
         </div>
       </div>
 
@@ -1259,46 +1246,25 @@
   const promptCache = {};
   let currentPromptText = '';
   let currentSlug = '';
-  const briefForm = document.getElementById('briefForm');
-  const briefNote = document.getElementById('briefNote');
-  const BRIEF_NOTES = {
-    pptx: '파일을 만들 수 있는 AI(Claude, ChatGPT 등)에서 쓰세요. 글자, 표, 차트를 파워포인트에서 고칠 수 있게 만들라고 요청합니다. 그림자나 질감 같은 장식은 HTML과 다르게 보일 수 있습니다.',
-    html: 'PDF가 필요하면 완성한 HTML을 크롬에서 열고 인쇄(⌘P 또는 Ctrl+P) 창에서 "PDF로 저장"을 고르세요. 색이 빠지면 "배경 그래픽"을 켜면 됩니다.'
-  };
-
-  // 입력한 내용을 프롬프트 맨 앞에 붙인다. 입력은 브라우저 안에서만 쓰고 어디에도 보내지 않는다.
-  function composePrompt() {
-    if (!currentPromptText) return '';
-    const v = Object.fromEntries(new FormData(briefForm));
-    const val = (k) => (v[k] || '').trim() || '(비어 있음)';
-    const format = v.format === 'pptx'
-      ? '파워포인트(.pptx) 파일, 16:9. 글자, 표, 차트는 파워포인트에서 고칠 수 있는 개체로 넣고, 슬라이드를 통째로 그림으로 넣지 않는다. 본문의 PPTX 규칙을 따른다. 파일을 만들 수 없는 환경이면 먼저 알린다.'
-      : 'HTML 파일 하나.';
-    return [
-      '# 이번에 만들 덱', '',
-      '아래 내용으로 덱을 만든다. 디자인은 이어지는 규칙과 부록 A를 따른다.', '',
-      `- 결과 형식: ${format}`,
-      `- 주제: ${val('topic')}`,
-      `- 청중: ${val('audience')}`,
-      `- 얻을 결정: ${val('decision')}`,
-      `- 회사 이름: ${(v.company || '').trim() || '없음. 회사 이름과 로고 자리를 지운다.'}`,
-      `- 넣을 숫자와 출처: ${val('facts')}`, '',
-      '주제, 청중, 얻을 결정, 숫자 가운데 비어 있는 항목은 만들기 전에 한 번에 묻는다. 숫자를 지어내지 않는다. 부록 A에 있는 예시 회사명, 인명, 숫자, 출처는 결과물에 남기지 않는다.', '',
-      '---', '', currentPromptText
-    ].join('\n');
-  }
-  function renderPrompt() {
-    briefNote.textContent = BRIEF_NOTES[briefForm.elements.format.value];
-    if (currentPromptText) promptPre.textContent = composePrompt();
-  }
-  briefForm.addEventListener('input', renderPrompt);
-  briefForm.addEventListener('submit', (e) => e.preventDefault());
   let toastTimer = null;
+  let currentFormat = 'html';
+  const PPTX_REQUEST = [
+    '# 요청: 파워포인트(.pptx) 파일로 만든다', '',
+    '- 결과물은 16:9 파워포인트 파일이다. 디자인은 아래 규칙과 부록 A를 따르고, 본문의 PPTX 규칙을 적용한다.',
+    '- 글자, 표, 차트는 파워포인트에서 고칠 수 있는 개체로 넣는다. 슬라이드를 통째로 그림으로 넣지 않는다.',
+    '- 파일을 만들 수 없는 환경이면 먼저 알린다.',
+    '- 주제, 청중, 얻을 결정, 숫자를 받지 못했으면 만들기 전에 한 번에 묻는다. 숫자를 지어내지 않는다.', '',
+    '---', '', ''
+  ].join('\n');
+
+  function composePrompt() {
+    return currentFormat === 'pptx' ? PPTX_REQUEST + currentPromptText : currentPromptText;
+  }
 
   async function openPrompt(slug, name, format = 'html') {
     currentSlug = slug;
-    briefForm.elements.format.value = format;
-    promptTitle.textContent = name;
+    currentFormat = format;
+    promptTitle.textContent = format === 'pptx' ? `${name} PPT` : name;
     promptEyebrow.textContent = `프롬프트 · ${slug.toUpperCase()}`;
     promptPre.innerHTML = '<span class="prompt-loading">불러오는 중입니다.</span>';
     promptDownload.setAttribute('href', `./templates/${slug}/prompt-bundle.md`);
@@ -1309,7 +1275,6 @@
     promptModal.scrollTop = 0;
     promptCard.querySelector('.prompt-body').scrollTop = 0;
     currentPromptText = '';
-    renderPrompt();
 
     try {
       let text = promptCache[slug];
@@ -1321,7 +1286,7 @@
       }
       if (slug !== currentSlug) return;
       currentPromptText = text;
-      renderPrompt();
+      promptPre.textContent = composePrompt();
     } catch (err) {
       if (slug !== currentSlug) return;
       promptPre.innerHTML = `<span class="prompt-loading">프롬프트를 불러오지 못했습니다. 로컬 서버에서 열어 주세요. (${err.message})</span>`;
@@ -1355,7 +1320,7 @@
     e.preventDefault();
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([composePrompt()], { type: 'text/markdown' }));
-    a.download = `${currentSlug}-prompt.md`;
+    a.download = `${currentSlug}-${currentFormat === 'pptx' ? 'ppt-' : ''}prompt.md`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });

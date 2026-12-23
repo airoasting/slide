@@ -1069,7 +1069,6 @@
     .hero-stage { padding: 48px 32px; min-height: clamp(560px, 85vh, 720px); border-radius: 12px; }
     .hero-mast { margin-bottom: 24px; }
     .hero-lede { margin-bottom: 36px; white-space: normal; max-width: 92vw; }
-    .hero-carousel { height: clamp(190px, 28vw, 280px); }
     .hero-card { width: 50%; }
     .hero-card.is-prev { transform: translate(calc(-50% - 65%), -50%) scale(0.78); }
     .hero-card.is-next { transform: translate(calc(-50% + 65%), -50%) scale(0.78); }
@@ -1084,13 +1083,10 @@
     .hero-lede { margin-bottom: 28px; font-size: 13px; white-space: normal; max-width: 90vw; }
     .hero-carousel-wrap { gap: 8px; }
     .hero-nav-btn { width: 36px; height: 36px; }
-    /* 모바일에서는 무대 높이를 카드 높이(64% 폭의 16:9)에 맞춰, 토글과 카드 사이가 벌어지지 않게 한다. */
-    .hero-carousel { height: auto; }
-    .hero-carousel::before { content: ''; display: block; padding-top: calc(64% * 0.5625 + 24px); }
     .hero-card { width: 64%; }
     .hero-card.is-prev { transform: translate(calc(-50% - 60%), -50%) scale(0.72); }
     .hero-card.is-next { transform: translate(calc(-50% + 60%), -50%) scale(0.72); }
-    .hero-carousel-meta { margin-top: 16px; min-width: 220px; }
+    .hero-carousel-meta { min-width: 220px; }
     .hero-carousel-meta .num { font-size: 16px; }
     .topbar-inner { padding: 12px 16px; }
     .controls-inner { padding: 0 16px; }
@@ -1948,33 +1944,6 @@
     flex: 1;
     min-height: 0;
   }
-  .brief {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px 18px;
-    margin: 0 0 24px;
-  }
-  .brief label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--ink); }
-  .brief .wide, .brief .brief-format, .brief .brief-note { grid-column: 1 / -1; }
-  .brief-format { display: flex; flex-wrap: wrap; gap: 8px 20px; border: 0; margin: 0; padding: 0; }
-  .brief-format legend { padding: 0; margin: 0 0 6px; font-size: 13px; font-weight: 700; }
-  .brief-format label { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; cursor: pointer; }
-  .brief-format input { width: 18px; height: 18px; accent-color: var(--red); }
-  .brief input[type="text"], .brief textarea {
-    width: 100%;
-    box-sizing: border-box;
-    font: inherit;
-    font-size: 16px;
-    font-weight: 400;
-    color: var(--ink);
-    background: var(--paper);
-    border: 2px solid var(--ink);
-    border-radius: 0;
-    padding: 10px 12px;
-    resize: vertical;
-  }
-  .brief :is(input, textarea):focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
-  .brief-note { margin: 0; font-size: 14px; line-height: 1.65; color: var(--ink-2); }
   .prompt-pre {
     font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 12px;
@@ -2017,7 +1986,6 @@
   @media (max-width: 720px) {
     .prompt-head { padding: 40px 22px 20px; }
     .prompt-body { padding: 20px 22px 32px; }
-    .brief { grid-template-columns: 1fr; }
     .prompt-pre { padding: 18px 18px; font-size: 12px; }
   }
 
@@ -2307,6 +2275,15 @@
 
 /* 첫 화면 캐러셀의 슬라이드와 차트 전환. 둥근 알약 안에서 고른 쪽만 밝게 뜬다. */
 .hero-mode { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 4px; margin: 0 auto clamp(32px, 5vh, 48px); background: var(--ink); border-radius: 999px; box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35); position: relative; z-index: 3; }
+/* 좁은 화면에서는 숫자, 토글, 카드, 진행 막대 사이를 모두 같은 간격으로 둔다. 캐러셀 높이는 카드 높이(폭의 16:9)와 같다. */
+@media (max-width: 1080px) {
+  .hero-stage { --hero-gap: 28px; --hero-card-w: 50%; }
+  .hero-stats, .hero-mode { margin-bottom: var(--hero-gap); }
+  .hero-carousel { height: auto; }
+  .hero-carousel::before { content: ''; display: block; padding-top: calc(var(--hero-card-w) * 0.5625); }
+  .hero-carousel-meta { margin-top: var(--hero-gap); }
+}
+@media (max-width: 640px) { .hero-stage { --hero-gap: 24px; --hero-card-w: 64%; } }
 .hero-mode-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; min-width: 96px; padding: 8px 20px; border-radius: 999px; background: transparent; color: rgba(241, 230, 203, 0.62); font: 800 15px/1 'Pretendard Variable', sans-serif; letter-spacing: -0.01em; cursor: pointer; transition: background 160ms ease, color 160ms ease; }
 .hero-mode-btn:hover { color: var(--paper); }
 .hero-mode-btn.is-on { background: rgba(241, 230, 203, 0.22); color: #fff; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset; }
