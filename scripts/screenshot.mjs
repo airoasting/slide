@@ -15,6 +15,7 @@
  */
 
 import { chromium } from 'playwright';
+import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -277,6 +278,10 @@ async function main() {
     console.error(`\n${errors.length} errors:`);
     for (const e of errors) console.error(`  ${e.task.slug}-${e.task.n}: ${e.message}`);
     process.exit(1);
+  }
+  // 사이트 목록에 쓰는 작은 그림도 함께 새로 만든다
+  if (!process.env.SHOTS_DIR) {
+    execFileSync(process.execPath, [join(__dirname, 'build-thumbs.mjs'), ...ONLY], { stdio: 'inherit' });
   }
 }
 

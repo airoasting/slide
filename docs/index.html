@@ -27,19 +27,22 @@
     document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="./assets/site.css" />
+<link rel="stylesheet" href="./assets/site.css?v=4" />
 </head>
-<body>
+<body data-world="slide" id="top">
 
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="#" id="brandLink">
-      <img class="brand-mark" src="./assets/logo.png" alt="AI ROASTING 로고" />
-      <span class="brand-name">AI ROASTING<span class="divider">/</span><span class="secondary">SLIDE · CHART LIBRARY</span></span>
+    <a class="brand" href="#top">
+      <img class="brand-mark" src="./assets/favicon-256.png" alt="" width="40" height="40" />
+      <span class="brand-name">AI ROASTING</span>
     </a>
+    <nav class="worlds" aria-label="라이브러리 고르기">
+      <a class="to-slide" href="#catalog" aria-current="page"><i aria-hidden="true"></i>슬라이드 <span>50</span></a>
+      <a class="to-chart" href="./charts/"><i aria-hidden="true"></i>차트 <span>50</span></a>
+    </nav>
     <div class="topbar-meta">
-      <span><span id="visibleCount">50</span> / 50</span>
-      <a href="#" id="guideLink">사용 가이드 ↗</a>
+      <a href="#guide" id="guideLink"><span class="guide-long">사용&nbsp;</span>가이드</a>
       <a class="gh-link" href="https://github.com/airoasting/slide" target="_blank" rel="noopener" aria-label="GitHub 저장소 열기" title="GitHub 저장소">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -47,190 +50,78 @@
   </div>
 </header>
 
-<button class="hamburger-toggle" id="hamburgerToggle" type="button" aria-label="메뉴 열기" aria-expanded="false">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-    <path d="M4 7h16M4 12h16M4 17h16"/>
-  </svg>
-</button>
+<section class="duo" id="duo" data-home="slide">
+  <h1 class="sr">AI ROASTING 슬라이드 · 차트 라이브러리</h1>
+  <div class="world world-chart">
+    <canvas class="dots" aria-hidden="true"></canvas>
+    <div class="world-copy">
+      <h2 class="world-name">차트<sup>50</sup></h2>
+      <p class="world-say">프롬프트를 복사하고 내 데이터를 붙이면 같은 모양으로 그립니다.</p>
+      <a class="world-go" href="./charts/">차트 고르기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+  <div class="world world-slide">
+    <div class="sheets"><div class="sheets-in"></div></div>
+    <div class="world-copy">
+      <h2 class="world-name">슬라이드<sup>50</sup></h2>
+      <p class="world-say">이사회 보고부터 매거진까지, 고른 디자인 그대로 AI가 만듭니다.</p>
+      <a class="world-go" href="#catalog">템플릿 고르기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+  <div class="world-seam" aria-hidden="true"></div>
+  <div class="world-tip" aria-hidden="true"></div>
+</section>
 
-<div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
-<aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-  <div class="mobile-drawer-header">
-    <span class="mobile-drawer-title">MENU</span>
-    <button class="mobile-drawer-close" id="mobileDrawerClose" type="button" aria-label="메뉴 닫기">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-        <path d="M6 6l12 12M18 6L6 18"/>
-      </svg>
-    </button>
-  </div>
-  <div class="mobile-drawer-section">
-    <a href="#" class="mobile-drawer-link" id="mobileGuideLink">
-      사용 가이드 <span class="arrow">↗</span>
-    </a>
-    <a href="https://github.com/airoasting/slide" target="_blank" rel="noopener" class="mobile-drawer-link">
-      GitHub <span class="arrow">↗</span>
-    </a>
-  </div>
-  <div class="mobile-drawer-section">
-    <label class="mobile-drawer-search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-        <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
-      </svg>
-      <input id="searchInputMobile" type="text" placeholder="이름, 분위기, 용도로 검색…" autocomplete="off" />
+<section class="section">
+  <h2 class="section-title">추천 템플릿 <em>5종</em></h2>
+  <div class="pick" id="featuredGrid"></div>
+</section>
+
+<section class="controls" id="catalog">
+  <div class="controls-head">
+    <h2 class="section-title">슬라이드 <em id="visibleCount" aria-live="polite">50</em>종</h2>
+    <label class="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="text" placeholder="이름, 분위기, 용도로 검색" aria-label="템플릿 검색" autocomplete="off" />
     </label>
   </div>
-  <div class="mobile-drawer-section">
-    <span class="mobile-filter-label">컬러</span>
-    <div class="filter-group mobile-filter-chips" data-filter="scheme" role="group" aria-label="컬러로 고르기">
-      <button class="chip is-active" data-value="all">전체</button>
-      <button class="chip" data-value="light">밝은</button>
-      <button class="chip" data-value="dark">어두운</button>
-      <button class="chip" data-value="mixed">혼합</button>
+  <div class="filter-group filter-group-use" data-filter="group" role="group" aria-label="용도로 고르기">
+    <span class="filter-label">용도</span>
+    <div class="chip-row">
+        <button class="chip is-active" type="button" data-value="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-value="strategy" aria-pressed="false">전략 보고</button>
+        <button class="chip" type="button" data-value="board" aria-pressed="false">이사회</button>
+        <button class="chip" type="button" data-value="result" aria-pressed="false">실적</button>
+        <button class="chip" type="button" data-value="data" aria-pressed="false">데이터 리포트</button>
+        <button class="chip" type="button" data-value="research" aria-pressed="false">리서치</button>
+        <button class="chip" type="button" data-value="people" aria-pressed="false">사내 소통</button>
+        <button class="chip" type="button" data-value="ir" aria-pressed="false">투자 유치</button>
+        <button class="chip" type="button" data-value="keynote" aria-pressed="false">키노트</button>
+        <button class="chip" type="button" data-value="brand" aria-pressed="false">브랜드 제안</button>
+        <button class="chip" type="button" data-value="magazine" aria-pressed="false">매거진</button>
+        <button class="chip" type="button" data-value="retro" aria-pressed="false">레트로</button>
     </div>
   </div>
-  <div class="mobile-drawer-section">
-    <span class="mobile-filter-label">용도</span>
-    <div class="filter-group mobile-filter-chips" data-filter="group" role="group" aria-label="용도로 고르기">
-      <button class="chip is-active" data-value="all" aria-pressed="true">전체</button>
-      <button class="chip" data-value="strategy" aria-pressed="false">전략 보고</button>
-      <button class="chip" data-value="board" aria-pressed="false">이사회</button>
-      <button class="chip" data-value="result" aria-pressed="false">실적</button>
-      <button class="chip" data-value="data" aria-pressed="false">데이터 리포트</button>
-      <button class="chip" data-value="research" aria-pressed="false">리서치</button>
-      <button class="chip" data-value="people" aria-pressed="false">사내 소통</button>
-      <button class="chip" data-value="ir" aria-pressed="false">투자 유치</button>
-      <button class="chip" data-value="keynote" aria-pressed="false">키노트</button>
-      <button class="chip" data-value="brand" aria-pressed="false">브랜드 제안</button>
-      <button class="chip" data-value="magazine" aria-pressed="false">매거진</button>
-      <button class="chip" data-value="retro" aria-pressed="false">레트로</button>
-    </div>
-  </div>
-</aside>
-
-<section class="hero" id="top">
-  <div class="hero-stage" id="heroStage">
-    <div class="hero-petals petals" aria-hidden="true">
-      <span class="petal p1"></span>
-      <span class="petal p2"></span>
-      <span class="petal p3"></span>
-      <span class="petal p4"></span>
-      <span class="petal p5"></span>
-    </div>
-    <div class="hero-ribbons ribbons" aria-hidden="true">
-      <span class="ribbon r1"></span>
-      <span class="ribbon r2"></span>
-      <span class="ribbon r3"></span>
-      <span class="ribbon r4"></span>
-      <span class="ribbon r5"></span>
-    </div>
-    <h1 class="hero-title">AI ROASTING<br/><span class="accent">SLIDE · CHART <span style="white-space:nowrap">LIBRARY</span></span></h1>
-    <p class="hero-lede">
-      컨설팅 보고와 이사회 의안부터 PMO 현황, 타운홀, 매거진까지 슬라이드 템플릿 <em>50종</em>과 차트 <em>50종</em>을 한 카탈로그에 담았습니다.
-    </p>
-    <div class="hero-stats">
-      <div class="hero-stat">
-        <div class="num">50</div>
-        <div class="label">슬라이드 템플릿</div>
-      </div>
-      <div class="hero-stat">
-        <div class="num"><span id="totalSlides">0</span></div>
-        <div class="label">슬라이드 장수</div>
-      </div>
-      <div class="hero-stat-sep" aria-hidden="true"></div>
-      <div class="hero-stat">
-        <div class="num">50</div>
-        <div class="label">차트</div>
-      </div>
-      <div class="hero-stat">
-        <div class="num">6</div>
-        <div class="label">차트 카테고리</div>
-      </div>
-    </div>
-    <div class="hero-mode" role="tablist" aria-label="보여 줄 라이브러리">
-      <button class="hero-mode-btn is-on" type="button" role="tab" aria-selected="true" data-mode="slide">슬라이드</button>
-      <button class="hero-mode-btn" type="button" role="tab" aria-selected="false" data-mode="chart">차트</button>
-    </div>
-    <div class="hero-carousel-wrap">
-      <button class="hero-nav-btn" id="heroPrev" type="button" aria-label="이전 템플릿">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>
-      </button>
-      <div class="hero-carousel" id="heroCarousel"></div>
-      <button class="hero-nav-btn" id="heroNext" type="button" aria-label="다음 템플릿">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
-      </button>
-    </div>
-    <div class="hero-carousel-meta">
-      <div class="hero-progress" id="heroProgress" aria-hidden="true"><div class="hero-progress-bar"></div></div>
-      <div class="hero-counter-line">
-        <span class="num" id="heroCounterNum">01 / 05</span>
-        <span class="dotsep">·</span>
-        <span class="name" id="heroCounterName"></span>
-      </div>
-    </div>
-    <div class="hero-corner-right">
-      <span class="spec-box"><span class="box on"></span>COLOR</span>
-      <span class="spec-box"><span class="box on"></span>LO-FI</span>
-      <span class="spec-box"><span class="box"></span>STEREO</span>
-      <span class="spec-box"><span class="box on"></span>LP</span>
+  <div class="filter-group" data-filter="scheme" role="group" aria-label="컬러로 고르기">
+    <span class="filter-label">컬러</span>
+    <div class="chip-row">
+      <button class="chip is-active" type="button" data-value="all" aria-pressed="true">전체</button>
+      <button class="chip" type="button" data-value="light" aria-pressed="false">밝은</button>
+      <button class="chip" type="button" data-value="dark" aria-pressed="false">어두운</button>
+      <button class="chip" type="button" data-value="mixed" aria-pressed="false">혼합</button>
     </div>
   </div>
 </section>
 
-<section class="featured-section" id="featuredSection">
-  <div class="featured-block">
-    <div class="featured-eyebrow">추천</div>
-    <h2 class="featured-title">추천 템플릿 <em>5종</em></h2>
-    <div class="featured-grid" id="featuredGrid"></div>
-  </div>
-</section>
+<main class="catalog" id="catalogMain"><div class="grid" id="grid"></div></main>
 
-<section class="controls">
-  <div class="controls-inner">
-    <div class="controls-row">
-      <label class="search">
-        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
-        </svg>
-        <input id="searchInput" type="text" placeholder="이름, 분위기, 용도로 검색…" autocomplete="off" />
-      </label>
-      <div class="filter-group" data-filter="scheme" role="group" aria-label="컬러로 고르기">
-        <span class="filter-label">컬러</span>
-        <button class="chip is-active" data-value="all">전체</button>
-        <button class="chip" data-value="light">밝은</button>
-        <button class="chip" data-value="dark">어두운</button>
-        <button class="chip" data-value="mixed">혼합</button>
-      </div>
-    </div>
-    <div class="filter-group filter-group-use" data-filter="group" role="group" aria-label="용도로 고르기">
-      <span class="filter-label">용도</span>
-      <button class="chip is-active" data-value="all" aria-pressed="true">전체</button>
-      <button class="chip" data-value="strategy" aria-pressed="false">전략 보고</button>
-      <button class="chip" data-value="board" aria-pressed="false">이사회</button>
-      <button class="chip" data-value="result" aria-pressed="false">실적</button>
-      <button class="chip" data-value="data" aria-pressed="false">데이터 리포트</button>
-      <button class="chip" data-value="research" aria-pressed="false">리서치</button>
-      <button class="chip" data-value="people" aria-pressed="false">사내 소통</button>
-      <button class="chip" data-value="ir" aria-pressed="false">투자 유치</button>
-      <button class="chip" data-value="keynote" aria-pressed="false">키노트</button>
-      <button class="chip" data-value="brand" aria-pressed="false">브랜드 제안</button>
-      <button class="chip" data-value="magazine" aria-pressed="false">매거진</button>
-      <button class="chip" data-value="retro" aria-pressed="false">레트로</button>
-    </div>
+<section class="to-charts" id="toCharts">
+  <div class="to-charts-head">
+    <h2 class="section-title">차트 50종도 있습니다</h2>
+    <a class="world-go" href="./charts/">차트 모두 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
   </div>
+  <div class="kinds" id="kinds"></div>
 </section>
-<div class="results-count-wrap" id="catalog">
-  <div class="catalog-header">
-    <div class="catalog-header-inner">
-      <nav class="catalog-tabs" aria-label="라이브러리 고르기">
-        <a class="catalog-tab" href="./#catalog" aria-current="page">슬라이드 <em>라이브러리</em></a>
-        <a class="catalog-tab" href="./charts/#catalog">차트 <em>라이브러리</em></a>
-      </nav>
-      <span class="catalog-header-mono">Total <strong id="visibleCount2">50</strong> Templates</span>
-    </div>
-  </div>
-</div>
-
-<main class="grid" id="grid"></main>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="modal-card" id="modalCard"></div>
@@ -242,9 +133,9 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
     <div class="prompt-head">
-      <div class="prompt-eyebrow" id="promptEyebrow">시스템 프롬프트 · SYSTEM PROMPT</div>
+      <div class="modal-eyebrow" id="promptEyebrow">프롬프트</div>
       <h2 class="prompt-title" id="promptTitle">시스템 프롬프트</h2>
-      <p class="prompt-lede">복사해서 Claude, ChatGPT, Codex 대화창에 붙여 넣거나 .md 파일로 첨부한 다음, 만들 내용을 이어서 말씀하세요. 디자인 규칙과 원본 템플릿이 함께 들어 있어 다른 파일이나 URL은 필요 없습니다.</p>
+      <p class="prompt-lede">복사해서 Claude, ChatGPT, Codex 대화창에 붙여 넣거나 .md 파일로 첨부한 다음, 만들 내용을 이어서 말씀하세요. 디자인 규칙과 원본 템플릿이 함께 들어 있어 다른 파일이나 URL은 필요 없습니다. 파워포인트 파일이 필요하면 "파워포인트로 만들어줘"라고 덧붙이세요.</p>
       <div class="prompt-actions">
         <button class="btn btn-primary" id="promptCopy">
           프롬프트 복사
@@ -270,8 +161,7 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
     <div class="guide-head">
-      <div class="guide-eyebrow">사용 가이드 · USER GUIDE</div>
-      <h2 class="guide-title">처음 <em>오셨나요?</em></h2>
+            <h2 class="guide-title">처음 <em>오셨나요?</em></h2>
       <p class="guide-lede">
         50개 HTML 슬라이드 템플릿을 둘러보고, 마음에 드는 디자인을 골라 내 발표 자료에 바로 활용할 수 있습니다. 5단계만 따라 하면 됩니다.
       </p>
@@ -281,7 +171,7 @@
         <div class="guide-step-num">01</div>
         <div>
           <h3>용도로 좁히기</h3>
-          <p>상단 검색창에 "이사회", "매거진", "워크숍"처럼 떠오르는 단어를 입력하거나, <strong>용도</strong>·<strong>컬러</strong> 필터로 후보를 좁힙니다.</p>
+          <p>검색창에 "이사회", "매거진", "워크숍"처럼 떠오르는 단어를 입력하거나, <strong>용도</strong>·<strong>컬러</strong> 필터로 후보를 좁힙니다.</p>
           <p class="note">예: 투자 설명회라면 용도 "투자 유치"를 고르면 5종만 남습니다.</p>
         </div>
       </div>
@@ -289,9 +179,9 @@
       <div class="guide-step">
         <div class="guide-step-num">02</div>
         <div>
-          <h3>카드에 마우스 올려 미리보기</h3>
-          <p>카드 위에 마우스를 올리면 슬라이드 3장이 자동으로 순환합니다. 표지뿐 아니라 본문 레이아웃까지 한눈에 확인할 수 있습니다.</p>
-          <p class="note">카드 하단에 슬라이드 수, 격식, 분위기 키워드가 함께 표시됩니다.</p>
+          <h3>카드 위에서 미리보기</h3>
+          <p>카드 위에서 마우스를 좌우로 움직이면 슬라이드 3장이 차례로 넘어갑니다. 표지뿐 아니라 본문 배치까지 확인할 수 있습니다.</p>
+          <p class="note">카드 아래에 슬라이드 장수와 격식이 함께 표시됩니다.</p>
         </div>
       </div>
 
@@ -347,36 +237,21 @@
 </div>
 
 <footer class="site-footer">
-  <div class="footer-petals petals" aria-hidden="true">
-    <span class="petal p1"></span>
-    <span class="petal p2"></span>
-    <span class="petal p3"></span>
-    <span class="petal p4"></span>
-    <span class="petal p5"></span>
-  </div>
-  <div class="footer-inner">
-    <div class="footer-brand-block">
-      <span class="footer-brand"><em>SLIDE · CHART LIBRARY</em></span>
-      <p class="footer-desc">경영 보고에 바로 쓰는 슬라이드 템플릿 50종과 차트 50종입니다.</p>
-      <p class="footer-desc footer-credit">슬라이드 라이브러리는 <a href="https://github.com/zarazhangrui/beautiful-html-templates" target="_blank" rel="noopener">beautiful-html-templates</a>(zarazhangrui)에서 영감을 받았습니다. 차트는 오픈소스 <a href="https://github.com/Junhan2/ztd-charts" target="_blank" rel="noopener">ztd-charts</a>(Junhan2, MIT 라이선스)를 활용했습니다. 회사명과 숫자는 모두 가상입니다.</p>
-    </div>
-  </div>
+  <p class="footer-brand">SLIDE · CHART LIBRARY</p>
+  <p class="footer-desc footer-credit">슬라이드 라이브러리는 <a href="https://github.com/zarazhangrui/beautiful-html-templates" target="_blank" rel="noopener">beautiful-html-templates</a>(zarazhangrui)에서 영감을 받았습니다. 차트는 오픈소스 <a href="https://github.com/Junhan2/ztd-charts" target="_blank" rel="noopener">ztd-charts</a>(Junhan2, MIT 라이선스)를 활용했습니다. 회사명과 숫자는 모두 가상입니다.</p>
   <div class="footer-bottom">
     <span>© 2026 AI ROASTING. All rights reserved.</span>
-    <div class="footer-bottom-right">
-      <span class="author">강정구 · Jayden Kang</span>
-      <div class="footer-social">
+    <div class="footer-bottom-right"><span>강정구 · Jayden Kang</span><div class="footer-social">
         <a href="https://www.linkedin.com/in/jayden-kang/" target="_blank" rel="noopener" aria-label="LinkedIn">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         </a>
         <a href="https://www.facebook.com/jayden.kang" target="_blank" rel="noopener" aria-label="Facebook">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
         </a>
-      </div>
-    </div>
+      </div></div>
   </div>
 </footer>
-
+<script src="./assets/duo.js?v=4"></script>
 <script>
   // -------- DATA (한국어) --------
   // name = 한국어 메인 / nameEn = 영문 슬러그 표기
@@ -697,17 +572,17 @@
 
   // 용도 묶음. TEMPLATES의 순서가 곧 묶음 순서라서, 각 묶음의 첫 템플릿만 적는다. words는 검색에만 쓰는 비슷한 말이다.
   const GROUPS = [
-    {key:'strategy', first:'consulting-deck', words:'전략과 경영 보고 기획안 품의 보고서'},
-    {key:'board', first:'horizon-board', words:'이사회와 리스크 투자안 투자 승인 품의 결재 의결 안건'},
-    {key:'result', first:'quarter-trace', words:'실적과 운영 숫자 매출 결산 월간 주간 보고'},
-    {key:'data', first:'figure-report', words:'데이터 리서치 리포트 통계 시장 조사 분석'},
-    {key:'research', first:'bw-typo', words:'문서형 리서치와 에세이 논문 교육 강의'},
-    {key:'people', first:'sand-diagram', words:'조직과 사내 소통, 워크숍 인사 채용 교육 전사'},
-    {key:'ir', first:'roadshow-tape', words:'투자 유치와 IR 피치 투자자 사업계획서 스타트업'},
-    {key:'keynote', first:'keynote-mono', words:'키노트와 비전 연설 신년사 컨퍼런스'},
-    {key:'brand', first:'forest-green', words:'브랜드와 크리에이티브 제안서 마케팅 캠페인 광고 영업 제안'},
-    {key:'magazine', first:'dark-magazine', words:'매거진 잡지 화보'},
-    {key:'retro', first:'neon-pixel', words:'레트로와 놀이 복고 게임'},
+    {key:'strategy', title:'전략과 경영 보고', first:'consulting-deck', words:'전략과 경영 보고 기획안 품의 보고서'},
+    {key:'board', title:'이사회와 리스크', first:'horizon-board', words:'이사회와 리스크 투자안 투자 승인 품의 결재 의결 안건'},
+    {key:'result', title:'실적과 운영 숫자', first:'quarter-trace', words:'실적과 운영 숫자 매출 결산 월간 주간 보고'},
+    {key:'data', title:'데이터 리서치 리포트', first:'figure-report', words:'데이터 리서치 리포트 통계 시장 조사 분석'},
+    {key:'research', title:'문서형 리서치와 에세이', first:'bw-typo', words:'문서형 리서치와 에세이 논문 교육 강의'},
+    {key:'people', title:'조직과 사내 소통, 워크숍', first:'sand-diagram', words:'조직과 사내 소통, 워크숍 인사 채용 교육 전사'},
+    {key:'ir', title:'투자 유치와 IR 피치', first:'roadshow-tape', words:'투자 유치와 IR 피치 투자자 사업계획서 스타트업'},
+    {key:'keynote', title:'키노트와 비전', first:'keynote-mono', words:'키노트와 비전 연설 신년사 컨퍼런스'},
+    {key:'brand', title:'브랜드와 크리에이티브 제안', first:'forest-green', words:'브랜드와 크리에이티브 제안서 마케팅 캠페인 광고 영업 제안'},
+    {key:'magazine', title:'매거진', first:'dark-magazine', words:'매거진 잡지 화보'},
+    {key:'retro', title:'레트로와 놀이', first:'neon-pixel', words:'레트로와 놀이 복고 게임'},
   ];
   let groupAt = GROUPS[0];
   TEMPLATES.forEach(t => { groupAt = GROUPS.find(g => g.first === t.slug) || groupAt; t.group = groupAt; });
@@ -728,336 +603,76 @@
     high: '정중',
   };
 
-  const schemeLabelKo = {
-    light: '밝은',
-    dark: '어두운',
-    mixed: '혼합',
-  };
-
   const grid = document.getElementById('grid');
-  const totalSlidesEl = document.getElementById('totalSlides');
   const visibleCountEl = document.getElementById('visibleCount');
-  const visibleCountEl2 = document.getElementById('visibleCount2');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const thumb = (t, s) => `./assets/thumbs/${t.slug}-${s}.webp`;
 
-  totalSlidesEl.textContent = TEMPLATES.reduce((s, t) => s + (t.slides || 0), 0);
-  fetch('./index.json').then(r => r.json()).then(j => { const n = (j.templates || j).reduce((s, t) => s + (t.slide_count || 0), 0); if (n) totalSlidesEl.textContent = n; (j.templates || []).forEach(t => { const i = TEMPLATES.findIndex(x => x.slug === t.slug); if (cards[i]) cards[i].dataset.search += ' ' + (t.aliases || []).join(' ').toLowerCase(); }); }).catch(() => {});
+  // 별명도 검색에 넣는다
+  fetch('./index.json').then(r => r.json()).then(j => (j.templates || []).forEach(t => {
+    const i = TEMPLATES.findIndex(x => x.slug === t.slug);
+    if (cards[i]) cards[i].dataset.search += ' ' + (t.aliases || []).join(' ').toLowerCase();
+  })).catch(() => {});
 
-  // -------- FEATURED SECTION (5 templates) --------
+  // -------- 첫 화면: 점 50개는 charts/index.json의 차트 --------
+  fetch('./charts/index.json').then(r => r.json()).then(j => j.charts).catch(() => []).then(charts => {
+    startDuo({
+      sheets: TEMPLATES.map(t => ({ src: thumb(t, t.shots[0]), name: t.name })),
+      dots: charts,
+      onSheet: i => openModal(TEMPLATES[i], i),
+      onDot: i => { location.href = './charts/#' + charts[i].id; },
+    });
+  });
+
+  // -------- 추천 5종: 가리킨 칸이 넓어진다 --------
   (function renderFeatured() {
-    const featuredGrid = document.getElementById('featuredGrid');
-    if (!featuredGrid) return;
-    const FEATURED_SLUGS = ['consulting-deck', 'horizon-board', 'quarter-trace', 'keynote-mono', 'vista-cinema'];
-    const featured = FEATURED_SLUGS
-      .map(s => ({ template: TEMPLATES.find(t => t.slug === s), idx: TEMPLATES.findIndex(t => t.slug === s) }))
-      .filter(x => x.template);
-    featuredGrid.innerHTML = featured.map(({ template: t, idx }, i) => {
-      const ext = t.ext || 'png';
-      const shot = (t.shots && t.shots[0]) || 1;
-      const code = `SC-${String(idx + 1).padStart(2, '0')}`;
-      return `<div class="featured-item" data-idx="${idx}" role="button" tabindex="0" aria-label="${t.name} 자세히 보기">
-        <div class="featured-item-frame">
-          <img loading="lazy" src="./assets/screenshots/${t.slug}-${shot}.${ext}" alt="${t.name}" />
-        </div>
-        <div class="featured-item-body">
-          <p class="featured-item-code">${code}</p>
-          <p class="featured-item-name">${t.name}</p>
-        </div>
-      </div>`;
-    }).join('');
-    featuredGrid.addEventListener('click', (e) => {
-      const item = e.target.closest('.featured-item');
-      if (!item) return;
-      const idx = parseInt(item.dataset.idx, 10);
-      if (!isNaN(idx) && typeof openModal === 'function') openModal(TEMPLATES[idx], idx);
-    });
-    featuredGrid.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      const item = e.target.closest('.featured-item');
-      if (!item) return;
-      e.preventDefault();
-      const idx = parseInt(item.dataset.idx, 10);
-      if (!isNaN(idx) && typeof openModal === 'function') openModal(TEMPLATES[idx], idx);
+    const root = document.getElementById('featuredGrid');
+    ['consulting-deck', 'horizon-board', 'quarter-trace', 'keynote-mono', 'vista-cinema'].forEach((slug, n) => {
+      const idx = TEMPLATES.findIndex(t => t.slug === slug), t = TEMPLATES[idx];
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pick-item' + (n ? '' : ' is-on');
+      b.innerHTML = `<img loading="lazy" src="./assets/screenshots/${slug}-${t.shots[0]}.png" alt="" /><span class="pick-label">${t.name}</span>`;
+      const on = () => root.querySelectorAll('.pick-item').forEach(x => x.classList.toggle('is-on', x === b));
+      b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') on(); });
+      b.addEventListener('focus', on);
+      b.addEventListener('click', () => openModal(t, idx));
+      root.appendChild(b);
     });
   })();
 
-  // -------- HERO CAROUSEL (3-up coverflow, 3s autoplay) --------
-  const heroStage = (function setupHeroCarousel() {
-    const root = document.getElementById('heroCarousel');
-    const counterNum = document.getElementById('heroCounterNum');
-    const counterName = document.getElementById('heroCounterName');
-    const prevBtn = document.getElementById('heroPrev');
-    const nextBtn = document.getElementById('heroNext');
-    if (!root || !counterNum || !counterName) return null;
-
-    // 슬라이드와 차트 두 모드를 같은 캐러셀로 보여 준다. 차트 모드는 처음 누를 때 차트 번들을 불러온다.
-    let mode = 'slide';
-    let items = TEMPLATES;
-    let total = items.length;
-    let totalStr = String(total).padStart(2, '0');
-    const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
-    let cards = [];
-    const build = () => {
-      if (mode === 'slide') {
-        root.innerHTML = TEMPLATES.map((t, i) => {
-          const ext = t.ext || 'png';
-          const shots = (t.shots && t.shots.length) ? t.shots : [1];
-          const shot = shots[Math.floor(Math.random() * shots.length)];
-          return `<div class="hero-card" data-idx="${i}" role="button" tabindex="-1" aria-label="${t.name} 템플릿 자세히 보기">
-            <img loading="${i < 6 ? 'eager' : 'lazy'}" src="./assets/screenshots/${t.slug}-${shot}.${ext}" alt="${t.name}" />
-            <div class="hero-card-badge" aria-hidden="true">${arrow}</div>
-            <div class="hero-card-overlay"><button class="hero-card-open" type="button" data-idx="${i}" tabindex="-1">이 템플릿 보기 ${arrow}</button></div>
-          </div>`;
-        }).join('');
-      } else {
-        root.innerHTML = items.map((c, i) => `<div class="hero-card hero-card-chart" data-idx="${i}" role="button" tabindex="-1" aria-label="${c.name} 차트 보기">
-            <div class="hero-chart-box"></div>
-            <div class="hero-card-badge" aria-hidden="true">${arrow}</div>
-          </div>`).join('');
+  // -------- 카드 --------
+  const schemeWords = { light: '밝은 흰 라이트', dark: '어두운 검은 다크', mixed: '혼합' };
+  const heads = {};
+  const catalogMain = document.getElementById('catalogMain');
+  // 그림에서 가장 짙은 색을 골라 카드 뒤 바탕을 옅게 물들인다
+  const glowOf = (img) => {
+    if (img.dataset.glow) return img.dataset.glow;
+    let out = '#fff';
+    try {
+      const c = document.createElement('canvas'); c.width = 16; c.height = 9;
+      const x = c.getContext('2d'); x.drawImage(img, 0, 0, 16, 9);
+      const d = x.getImageData(0, 0, 16, 9).data; let best = 24;
+      for (let i = 0; i < d.length; i += 4) {
+        const s = Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]);
+        if (Math.max(d[i], d[i + 1], d[i + 2]) < 110) continue; // 검정에 가까운 색은 바탕을 탁하게 한다
+        if (s > best) { best = s; // 색상만 남기고 맑게 편다
+          const lo = Math.min(d[i], d[i + 1], d[i + 2]), pure = [0, 1, 2].map(k => Math.round((d[i + k] - lo) / s * 255));
+          out = `color-mix(in srgb, rgb(${pure}) 20%, #fff)`;
+        }
       }
-      cards = root.querySelectorAll('.hero-card');
-    };
-
-    // 차트 아래 결론 문장은 한 줄로 둔다. 자리가 모자라면 글자를 줄이고(최소 12px), 그래도 넘치면 어절 단위로만 줄을 바꾼다.
-    function fitTake(box) {
-      box.querySelectorAll('.ztd-card > footer > span').forEach(function (s) {
-        if (!/font-weight:\s*800/.test(s.getAttribute('style') || '')) return;
-        var w = s.parentElement.clientWidth; if (!w) return;
-        s.style.fontSize = ''; s.style.whiteSpace = 'nowrap'; s.style.wordBreak = 'keep-all'; s.style.maxWidth = '100%';
-        var r = document.createRange(); r.selectNodeContents(s);
-        var need = r.getBoundingClientRect().width / (box.getBoundingClientRect().width / box.offsetWidth || 1);
-        if (need > w) {
-          var fs = parseFloat(getComputedStyle(s).fontSize);
-          var nf = Math.max(12, Math.floor(fs * w / need * 10) / 10 - 0.2);
-          s.style.fontSize = nf + 'px';
-          if (nf === 12 && r.getBoundingClientRect().width / (box.getBoundingClientRect().width / box.offsetWidth || 1) > w) s.style.whiteSpace = 'normal';
-        }
-      });
-    }
-    function watchTake(box) { if (box.__take) return; box.__take = 1; if (window.MutationObserver) new MutationObserver(function () { fitTake(box); }).observe(box, { childList: true, subtree: true }); }
-    const drawn = new Set();
-    const drawChart = (i) => {
-      if (mode !== 'chart' || drawn.has(i) || !window.SlideCharts) return;
-      const box = cards[i] && cards[i].querySelector('.hero-chart-box');
-      if (!box) return;
-      drawn.add(i);
-      watchTake(box);
-      const spec = JSON.parse(JSON.stringify(items[i].spec));
-      spec.options = Object.assign({}, spec.options, { animate: false });
-      try { window.SlideCharts.render(box, spec, { theme: 'light', locale: 'ko-KR', height: 280 }); } catch (err) { console.error(items[i].id, err); }
-    };
-    build();
-    const fitCharts = () => {
-      root.querySelectorAll('.hero-card-chart').forEach(card => {
-        const box = card.querySelector('.hero-chart-box');
-        if (box && card.clientWidth) box.style.transform = `scale(${card.clientWidth / 800})`;
-      });
-    };
-    window.addEventListener('resize', () => { if (mode === 'chart') fitCharts(); });
-
-    const FEATURED_SLUGS = [
-      'consulting-deck', 'horizon-board', 'quarter-trace', 'board-preread',
-      'keynote-mono', 'vista-cinema', 'switch-grid', 'isotype-review',
-      'tri-color-magazine', 'dark-magazine', 'chapter-pitch', 'campaign-poster', 'bold-poster'
-    ];
-    const featuredIndices = FEATURED_SLUGS
-      .map(s => TEMPLATES.findIndex(t => t.slug === s))
-      .filter(i => i >= 0);
-    const startPool = featuredIndices.length ? featuredIndices : TEMPLATES.map((_, i) => i);
-    let activeIdx = startPool[Math.floor(Math.random() * startPool.length)];
-
-    const progressEl = document.getElementById('heroProgress');
-    const progressBar = progressEl?.querySelector('.hero-progress-bar');
-    const restartProgress = () => {
-      if (!progressEl || !progressBar) return;
-      progressEl.classList.remove('is-running');
-      void progressBar.offsetHeight; // reflow
-      progressEl.classList.add('is-running');
-    };
-
-    const apply = (opts) => {
-      const t = items[activeIdx];
-      const prevIdx = (activeIdx - 1 + total) % total;
-      const nextIdx = (activeIdx + 1) % total;
-      cards.forEach((card, i) => {
-        card.classList.remove('is-active', 'is-prev', 'is-next', 'is-hidden');
-        if (i === activeIdx) {
-          card.classList.add('is-active');
-          card.setAttribute('tabindex', '0');
-          card.setAttribute('aria-label', mode === 'slide' ? `${items[i].name} 템플릿 자세히 보기` : `${items[i].name} 차트 보기`);
-        } else {
-          if (i === prevIdx) card.classList.add('is-prev');
-          else if (i === nextIdx) card.classList.add('is-next');
-          else card.classList.add('is-hidden');
-          card.setAttribute('tabindex', '-1');
-        }
-      });
-      counterNum.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${totalStr}`;
-      const nameKo = t.name || '';
-      const nameEn = (mode === 'slide' ? (t.nameEn || '') : (t.type || '')).toUpperCase();
-      if (mode === 'chart') { [activeIdx, prevIdx, nextIdx].forEach(drawChart); fitCharts(); }
-      counterName.innerHTML = nameEn
-        ? `${nameKo}<span class="dotsep">·</span><span class="name-en">${nameEn}</span>`
-        : nameKo;
-    };
-    const go = (delta) => {
-      activeIdx = (activeIdx + delta + total) % total;
-      apply();
-      restartProgress();
-    };
-
-    apply();
-
-    // ----- autoplay (3s dwell → next) + progress bar -----
-    const AUTOPLAY_MS = 3000;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let autoplayTimer = null;
-    let isHovering = false;
-    let isHidden = false;
-    const startAutoplay = () => {
-      if (reduceMotion || autoplayTimer) return;
-      progressEl?.classList.add('is-running');
-      autoplayTimer = setInterval(() => {
-        if (isHovering || isHidden) return;
-        activeIdx = (activeIdx + 1) % total;
-        apply();
-        restartProgress();
-      }, AUTOPLAY_MS);
-    };
-    const stopAutoplay = () => {
-      if (autoplayTimer) { clearInterval(autoplayTimer); autoplayTimer = null; }
-    };
-    const restartAutoplay = () => { stopAutoplay(); startAutoplay(); };
-
-    const stage = document.getElementById('heroStage');
-    stage?.addEventListener('mouseenter', () => {
-      isHovering = true;
-      progressEl?.classList.add('is-paused');
-    });
-    stage?.addEventListener('mouseleave', () => {
-      isHovering = false;
-      progressEl?.classList.remove('is-paused');
-    });
-    document.addEventListener('visibilitychange', () => {
-      isHidden = document.hidden;
-    });
-
-    prevBtn?.addEventListener('click', () => { go(-1); restartAutoplay(); });
-    nextBtn?.addEventListener('click', () => { go(1); restartAutoplay(); });
-
-    // active card click anywhere → open modal (badge / overlay button / card itself)
-    root.addEventListener('click', (e) => {
-      const card = e.target.closest('.hero-card.is-active');
-      if (!card) return;
-      const idx = parseInt(card.dataset.idx, 10);
-      if (mode === 'chart') { location.href = './charts/#' + items[idx].id; return; }
-      if (!isNaN(idx) && typeof openModal === 'function') openModal(TEMPLATES[idx], idx);
-    });
-    // keyboard activation on focused active card
-    root.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      const card = e.target.closest('.hero-card.is-active');
-      if (!card) return;
-      e.preventDefault();
-      const idx = parseInt(card.dataset.idx, 10);
-      if (mode === 'chart') { location.href = './charts/#' + items[idx].id; return; }
-      if (!isNaN(idx) && typeof openModal === 'function') openModal(TEMPLATES[idx], idx);
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (window.scrollY > 200) return;
-      if (e.target && /input|textarea/i.test(e.target.tagName)) return;
-      if (e.key === 'ArrowLeft') { go(-1); restartAutoplay(); }
-      else if (e.key === 'ArrowRight') { go(1); restartAutoplay(); }
-    });
-
-    // touch swipe on carousel area (mobile)
-    let touchStartX = null;
-    let touchStartY = null;
-    const swipeRoot = stage;
-    swipeRoot?.addEventListener('touchstart', (e) => {
-      const t = e.changedTouches[0];
-      touchStartX = t.clientX;
-      touchStartY = t.clientY;
-    }, { passive: true });
-    swipeRoot?.addEventListener('touchend', (e) => {
-      if (touchStartX == null) return;
-      const t = e.changedTouches[0];
-      const dx = t.clientX - touchStartX;
-      const dy = t.clientY - touchStartY;
-      touchStartX = touchStartY = null;
-      if (Math.abs(dx) < 40 || Math.abs(dy) > Math.abs(dx)) return; // ignore vertical / tiny
-      if (dx < 0) { go(1); restartAutoplay(); }
-      else { go(-1); restartAutoplay(); }
-    }, { passive: true });
-
-    // ----- 슬라이드와 차트 모드 전환 -----
-    const loadScript = (src) => new Promise((res, rej) => { const el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = rej; document.head.appendChild(el); });
-    let chartsReady = null;
-    const modeBtns = document.querySelectorAll('.hero-mode-btn');
-    const setMode = async (m) => {
-      if (m === mode) return;
-      if (m === 'chart') {
-        chartsReady = chartsReady || Promise.all([loadScript('./vendor/slide-charts.js'), loadScript('./charts/charts.js')]);
-        try { await chartsReady; } catch (err) { console.error(err); return; }
-      }
-      mode = m;
-      items = m === 'slide' ? TEMPLATES : (window.CHART_LIBRARY || []);
-      total = items.length;
-      totalStr = String(total).padStart(2, '0');
-      drawn.clear();
-      modeBtns.forEach(b => { const on = b.dataset.mode === m; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', String(on)); });
-      build();
-      activeIdx = 0;
-      apply();
-      restartProgress();
-      restartAutoplay();
-    };
-    // 차트를 누르면 첫 화면과 아래 카탈로그가 모두 차트 라이브러리인 차트 페이지로 간다.
-    modeBtns.forEach(b => b.addEventListener('click', () => { if (b.dataset.mode === 'chart') location.href = './charts/'; else setMode('slide'); }));
-
-    startAutoplay();
-    return { go, getIndex: () => activeIdx };
-  })();
-
-  // -------- WAVE TEXT (split chars for hover wave) --------
-  function splitTextToChars(el, opts) {
-    if (!el || el.dataset.split === '1') return;
-    el.dataset.split = '1';
-    if (!opts || opts.waveClass !== false) el.classList.add('wave-text');
-    let counter = 0;
-    const walk = (node) => {
-      const children = Array.from(node.childNodes);
-      children.forEach(child => {
-        if (child.nodeType === Node.TEXT_NODE) {
-          const text = child.textContent;
-          if (!text) return;
-          const frag = document.createDocumentFragment();
-          for (const ch of text) {
-            if (ch === ' ' || ch === ' ' || ch === '\n') {
-              frag.appendChild(document.createTextNode(ch));
-            } else {
-              const span = document.createElement('span');
-              span.className = 'char';
-              span.style.setProperty('--i', counter++);
-              span.textContent = ch;
-              frag.appendChild(span);
-            }
-          }
-          child.replaceWith(frag);
-        } else if (child.nodeType === Node.ELEMENT_NODE && child.tagName !== 'BR') {
-          walk(child);
-        }
-      });
-    };
-    walk(el);
-  }
-
-  splitTextToChars(document.querySelector('.hero-title'));
-  document.querySelectorAll('.stat-num').forEach(el => splitTextToChars(el));
-  splitTextToChars(document.querySelector('.brand-name'), { waveClass: false });
-
-  // -------- RENDER CARDS --------
+    } catch (e) {}
+    return (img.dataset.glow = out);
+  };
   const cards = TEMPLATES.map((t, i) => {
+    if (!heads[t.group.key]) {
+      const h = document.createElement('h3');
+      h.className = 'grid-head';
+      h.dataset.n = Object.keys(heads).length % 5;
+      h.innerHTML = `${t.group.title} <span>${TEMPLATES.filter(x => x.group === t.group).length}</span>`;
+      heads[t.group.key] = h;
+      grid.appendChild(h);
+    }
     const card = document.createElement('article');
     card.className = 'card';
     card.dataset.scheme = t.scheme;
@@ -1065,58 +680,30 @@
     card.tabIndex = 0;
     card.setAttribute('role', 'button');
     card.setAttribute('aria-label', `${t.name} 자세히 보기`);
-    const haystack = [t.name, t.nameEn, t.tagline, ...(t.mood || []), ...(t.occasion || []), t.group.words].join(' ').toLowerCase();
-    card.dataset.search = haystack;
-
-    const total = String(TEMPLATES.length).padStart(2, '0');
-    const num = String(i + 1).padStart(2, '0');
-    const ext = t.ext || 'png';
-    const imgs = t.shots.map((s, idx) => {
-      return `<img class="${idx === 0 ? 'is-active' : ''}" loading="lazy" src="./assets/screenshots/${t.slug}-${s}.${ext}" alt="${t.name} 슬라이드 ${s}" />`;
-    }).join('');
-    const pager = t.shots.map((_, idx) => `<span class="${idx === 0 ? 'is-active' : ''}"></span>`).join('');
-    const moodChips = (t.mood || []).slice(0, 3).map(m => `<span class="card-chip">${m}</span>`).join('');
-
+    card.dataset.search = [t.name, t.nameEn, t.tagline, ...(t.mood || []), ...(t.occasion || []), t.group.words, schemeWords[t.scheme]].join(' ').toLowerCase();
     card.innerHTML = `
-      <div class="card-frame">
-        ${imgs}
-        <div class="card-scheme" data-scheme="${t.scheme}">${schemeLabelKo[t.scheme] || t.scheme}</div>
-        <div class="card-pager">${pager}</div>
-      </div>
-      <div class="card-body">
-        <div class="card-meta-line">
-          <span class="num">SC-${num}</span>
-          <span>${t.slides}장 · ${formalityLabelKo[formalityBucket(t.formality)]}</span>
-        </div>
-        <h3 class="card-name">${t.name}</h3>
-        <p class="card-name-en">${t.nameEn}</p>
-        <p class="card-tagline">${t.tagline}</p>
-        <div class="card-chips">${moodChips}</div>
-      </div>
-    `;
-
-    const imgEls = card.querySelectorAll('.card-frame img');
-    const dotEls = card.querySelectorAll('.card-pager span');
-    let cycleTimer = null;
-    let activeIdx = 0;
-    card.addEventListener('mouseenter', () => {
-      cycleTimer = setInterval(() => {
-        imgEls[activeIdx].classList.remove('is-active');
-        dotEls[activeIdx].classList.remove('is-active');
-        activeIdx = (activeIdx + 1) % imgEls.length;
-        imgEls[activeIdx].classList.add('is-active');
-        dotEls[activeIdx].classList.add('is-active');
-      }, 1100);
+      <div class="card-frame">${t.shots.map((s, n) => `<img class="${n ? '' : 'is-active'}" loading="lazy" src="${thumb(t, s)}" alt="${t.name} 슬라이드 ${s}" />`).join('')}</div>
+      <div class="card-pager" aria-hidden="true">${t.shots.map((_, n) => `<span class="${n ? '' : 'is-active'}"></span>`).join('')}</div>
+      <h4 class="card-name">${t.name}</h4>
+      <p class="card-meta">${t.slides}장 · 격식 ${formalityLabelKo[formalityBucket(t.formality)]}</p>
+      <p class="card-tagline">${t.tagline}</p>`;
+    const frame = card.querySelector('.card-frame');
+    const imgs = [...card.querySelectorAll('img')], bars = [...card.querySelectorAll('.card-pager span')];
+    const show = n => { imgs.forEach((x, k) => x.classList.toggle('is-active', k === n)); bars.forEach((x, k) => x.classList.toggle('is-active', k === n)); };
+    // 마우스의 가로 위치가 곧 보여 줄 장이다
+    card.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = card.getBoundingClientRect(), f = frame.offsetHeight;
+      const x = (e.clientX - r.left) / r.width, y = Math.min(1, (e.clientY - r.top) / f);
+      show(Math.max(0, Math.min(imgs.length - 1, Math.floor(x * imgs.length))));
+      if (calm) return;
+      frame.style.setProperty('--ry', ((x - .5) * 14).toFixed(1) + 'deg');
+      frame.style.setProperty('--rx', ((.5 - y) * 10).toFixed(1) + 'deg');
+      frame.style.setProperty('--mx', (x * 100).toFixed(0) + '%');
+      frame.style.setProperty('--my', (y * 100).toFixed(0) + '%');
     });
-    card.addEventListener('mouseleave', () => {
-      if (cycleTimer) clearInterval(cycleTimer);
-      imgEls.forEach((img, idx) => img.classList.toggle('is-active', idx === 0));
-      dotEls.forEach((d, idx) => d.classList.toggle('is-active', idx === 0));
-      activeIdx = 0;
-    });
-
-    splitTextToChars(card.querySelector('.card-name'));
-
+    card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') catalogMain.style.setProperty('--glow', glowOf(imgs[0])); });
+    card.addEventListener('pointerleave', () => { show(0); frame.style.removeProperty('--ry'); frame.style.removeProperty('--rx'); });
     card.addEventListener('click', () => openModal(t, i));
     card.addEventListener('keydown', (e) => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -1126,22 +713,12 @@
     grid.appendChild(card);
     return card;
   });
+  catalogMain.addEventListener('pointerleave', () => catalogMain.style.removeProperty('--glow'));
 
-  const empty = document.createElement('div');
-  empty.className = 'empty';
-  empty.innerHTML = '<span class="serif">결과가 없습니다.</span>다른 검색어나 필터를 시도해 보세요.';
-  empty.style.display = 'none';
+  const empty = document.createElement('p');
+  empty.className = 'empty hidden';
+  empty.textContent = '맞는 템플릿이 없습니다. 다른 검색어나 필터를 골라 보세요.';
   grid.appendChild(empty);
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('is-in');
-        io.unobserve(e.target);
-      }
-    });
-  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
-  cards.forEach(c => io.observe(c));
 
   // -------- FILTERS --------
   const state = { scheme: 'all', group: 'all', q: '' };
@@ -1160,8 +737,18 @@
       if (show) visible++;
     });
     visibleCountEl.textContent = visible;
-    visibleCountEl2.textContent = visible;
-    empty.style.display = visible === 0 ? 'block' : 'none';
+    Object.entries(heads).forEach(([key, head]) => head.classList.toggle('hidden', !cards.some(c => c.dataset.group === key && !c.classList.contains('hidden'))));
+    empty.classList.toggle('hidden', visible > 0);
+  }
+  // 칩을 누르면 남는 카드가 제자리로 미끄러진다
+  function filterWithMotion() {
+    // 목록 중간에서 눌렀으면 첫 줄이 보이는 곳으로 올린다
+    const lift = catalogMain.getBoundingClientRect().top;
+    if (lift < 0) scrollBy({ top: lift - 90, behavior: 'instant' });
+    if (calm || !document.startViewTransition) return applyFilter();
+    const near = cards.filter(c => { const r = c.getBoundingClientRect(); return r.bottom > -400 && r.top < innerHeight + 400 && r.width; });
+    near.forEach(c => { c.style.viewTransitionName = 'card-' + cards.indexOf(c); });
+    document.startViewTransition(applyFilter).finished.finally(() => near.forEach(c => { c.style.viewTransitionName = ''; }));
   }
 
   document.querySelectorAll('.filter-group').forEach(group => {
@@ -1176,22 +763,14 @@
           });
         });
         state[key] = value;
-        applyFilter();
+        filterWithMotion();
       });
     });
   });
 
-  const searchInputs = [
-    document.getElementById('searchInput'),
-    document.getElementById('searchInputMobile'),
-  ].filter(Boolean);
-  searchInputs.forEach(input => {
-    input.addEventListener('input', (e) => {
-      const value = e.target.value;
-      state.q = value.trim().toLowerCase();
-      searchInputs.forEach(other => { if (other !== e.target) other.value = value; });
-      applyFilter();
-    });
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    state.q = e.target.value.trim().toLowerCase();
+    applyFilter();
   });
 
   // -------- 창의 초점 --------
@@ -1227,13 +806,11 @@
   const modalCard = document.getElementById('modalCard');
 
   function openModal(t, idx) {
-    const num = String(idx + 1).padStart(2, '0');
-    const total = String(TEMPLATES.length).padStart(2, '0');
     const ext = t.ext || 'png';
     const shotsHtml = t.shots.map(s => `
       <div class="modal-shot">
         <img loading="lazy" src="./assets/screenshots/${t.slug}-${s}.${ext}" alt="${t.name} 슬라이드 ${s}" />
-        <div class="modal-shot-caption"><span>슬라이드 ${String(s).padStart(2, '0')}</span><span>${t.slug}-${s}.${ext}</span></div>
+        <div class="modal-shot-caption">슬라이드 ${s}</div>
       </div>
     `).join('');
 
@@ -1243,8 +820,7 @@
       </button>
       <div class="modal-head">
         <div class="modal-eyebrow">
-          <span class="num">№ ${num} / ${total}</span>
-          <span>${schemeLabelKo[t.scheme] || t.scheme}</span>
+          <span>${t.group.title}</span>
           <span>${t.slides}장</span>
           <span>격식 · ${formalityLabelKo[formalityBucket(t.formality)]}</span>
         </div>
@@ -1322,7 +898,7 @@
   async function openPrompt(slug, name) {
     currentSlug = slug;
     promptTitle.textContent = name;
-    promptEyebrow.textContent = `프롬프트 · ${slug.toUpperCase()}`;
+    promptEyebrow.textContent = `프롬프트`;
     promptPre.innerHTML = '<span class="prompt-loading">불러오는 중입니다.</span>';
     promptDownload.setAttribute('href', `./templates/${slug}/prompt-bundle.md`);
     promptDownload.setAttribute('download', `${slug}-prompt.md`);
@@ -1429,52 +1005,26 @@
   });
   if (location.hash === '#guide') openGuide();
 
-  // -------- MOBILE DRAWER --------
-  const hamburgerToggle = document.getElementById('hamburgerToggle');
-  const mobileDrawer = document.getElementById('mobileDrawer');
-  const mobileDrawerBackdrop = document.getElementById('mobileDrawerBackdrop');
-  const mobileDrawerClose = document.getElementById('mobileDrawerClose');
-  const mobileGuideLink = document.getElementById('mobileGuideLink');
+  // -------- 차트 안내: 가까이 오면 차트 묶음을 불러와 카테고리마다 하나씩 그린다 --------
+  (function chartKinds() {
+    const KINDS = [['distribution-trend', '분포·추이', 'ridgeline'], ['kpi', 'KPI', 'bullet'], ['comparison-proportion', '비교·비율', 'waterfall'], ['relationship-flow', '관계·흐름', 'sankey'], ['hierarchy', '계층', 'treemap'], ['map', '지도', 'tile-map']];
+    const root = document.getElementById('kinds');
+    root.innerHTML = KINDS.map(([key, name]) => `<a class="kind" href="./charts/?group=${key}#catalog"><div class="kind-box"><div></div></div><div class="kind-name"><span>${name}</span><span class="kind-n"></span></div></a>`).join('');
+    const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    new IntersectionObserver(async (es, io) => {
+      if (!es.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      try { await load('./vendor/slide-charts.js'); await load('./charts/charts.js'); } catch (e) { return; }
+      root.querySelectorAll('.kind').forEach((el, i) => {
+        const [key, , id] = KINDS[i], of = window.CHART_LIBRARY.filter(c => c.group === key), c = of.find(x => x.id === id) || of[0];
+        el.querySelector('.kind-n').textContent = of.length;
+        const spec = JSON.parse(JSON.stringify(c.spec)); delete spec.card;
+        const box = el.querySelector('.kind-box > div');
+        try { window.SlideCharts.render(box, spec, { theme: 'light', locale: 'ko-KR', height: box.clientHeight }); } catch (e) { console.error(c.id, e); }
+      });
+    }, { rootMargin: '800px 0px' }).observe(root);
+  })();
 
-  function openDrawer() {
-    mobileDrawer.classList.add('is-open');
-    mobileDrawerBackdrop.classList.add('is-open');
-    hamburgerToggle.classList.add('is-open');
-    hamburgerToggle.setAttribute('aria-expanded', 'true');
-    mobileDrawer.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeDrawer() {
-    mobileDrawer.classList.remove('is-open');
-    mobileDrawerBackdrop.classList.remove('is-open');
-    hamburgerToggle.classList.remove('is-open');
-    hamburgerToggle.setAttribute('aria-expanded', 'false');
-    mobileDrawer.setAttribute('aria-hidden', 'true');
-    if (!guideModal.classList.contains('is-open')) document.body.style.overflow = '';
-  }
-  hamburgerToggle.addEventListener('click', () => {
-    if (mobileDrawer.classList.contains('is-open')) closeDrawer();
-    else openDrawer();
-  });
-  mobileDrawerClose.addEventListener('click', closeDrawer);
-  mobileDrawerBackdrop.addEventListener('click', closeDrawer);
-  mobileGuideLink.addEventListener('click', (e) => {
-    e.preventDefault();
-    closeDrawer();
-    openGuide();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && mobileDrawer.classList.contains('is-open')) closeDrawer();
-  });
-
-  // 다크 모드 전환은 내렸다(상단 오른쪽은 GitHub 링크).
-
-  // -------- BRAND TO TOP --------
-  const brandLink = document.getElementById('brandLink');
-  brandLink.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
   guideClose.addEventListener('click', closeGuide);
   guideModal.addEventListener('click', (e) => {
     if (e.target === guideModal) closeGuide();
@@ -1484,6 +1034,9 @@
   });
 
   applyFilter();
+  // 차트 페이지에서 종이를 누르면 #t=이름으로 온다
+  const wantT = (location.hash.match(/^#t=([\w-]+)$/) || [])[1];
+  if (wantT) { const i = TEMPLATES.findIndex(t => t.slug === wantT); if (i >= 0) openModal(TEMPLATES[i], i); }
 </script>
 
 </body>

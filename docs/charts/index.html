@@ -10,79 +10,74 @@
 <meta property="og:type" content="website" />
 <meta property="og:title" content="AI ROASTING · SLIDE · CHART LIBRARY · 차트 50종" />
 <meta property="og:description" content="경영 보고에 바로 쓰는 차트 50종. 마음에 드는 차트에서 프롬프트를 복사하면 내 데이터로 같은 모양을 그려 줍니다." />
-<meta property="og:image" content="../assets/og-image.png" />
+<meta property="og:image" content="https://slide.airoasting.com/assets/og-image.png" />
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
 <script>
   try { localStorage.removeItem('theme'); } catch (e) {}
   document.documentElement.setAttribute('data-theme', 'light');
 </script>
-<link rel="stylesheet" href="../assets/site.css" />
+<link rel="stylesheet" href="../assets/site.css?v=4" />
 <style>
   /* 차트 페이지에만 필요한 것. 나머지는 메인과 같은 site.css를 쓴다. */
-
-  /* 추천 차트 5종: 메인의 추천 템플릿 칸과 같은 틀에 실제 차트를 작게 그린다 */
-  .featured-item-frame.chart-mini { background: #FFFAEF; padding: 6px; }
-  .featured-item-frame.chart-mini > div { width: 100%; height: 100%; }
-
-  /* 차트 카탈로그 카드 */
-  .grid.chart-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
-  .card.chart-card { cursor: default; }
-  /* 카드 맨 위에 차트 이름을 둔다 */
-  .chart-card .chart-head { padding: 18px 22px 14px; border-bottom: 2px solid var(--ink); }
-  .chart-card .chart-head .card-name { margin: 6px 0 2px; }
-  .chart-card .chart-head .card-name-en { margin: 0; }
-  /* 카테고리와 난이도를 각각 알약 버튼 모양으로 */
-  .chart-card .chart-head .card-meta-line { align-items: center; }
+  .catalog { background: var(--grid-lines), var(--chart-paper); background-size: 32px 32px; margin-top: 48px; border-top: 2px solid var(--ink); padding-top: 48px; }
+  .picks { grid-template-columns: repeat(6, 1fr); margin-top: 28px; }
+  .picks .kind { grid-column: span 2; cursor: pointer; }
+  .picks .kind:nth-child(-n+2) { grid-column: span 3; }
+  .picks .kind:nth-child(-n+2) .kind-box { height: 300px; }
+  .grid.chart-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 24px; }
+  .chart-card { display: flex; flex-direction: column; cursor: default; background: #fff; border: 2px solid var(--chart); border-radius: 24px; overflow: hidden; perspective: none; transition: box-shadow .35s var(--ease), transform .35s var(--ease); scroll-margin-top: calc(var(--bar) + 16px); }
+  .chart-card:hover { transform: translateY(-4px); box-shadow: 0 26px 36px -22px rgba(31, 27, 28, .5); }
+  .chart-card:target, .chart-card.is-hit { box-shadow: 0 0 0 6px var(--ink); }
+  .chart-card .chart-head { padding: 20px 24px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .chart-card .card-name { margin: 0; font-size: 24px; }
   .chart-card .pills { display: inline-flex; gap: 6px; }
-  .chart-card .pill { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; }
-  .chart-card .pill-basic { background: var(--green); color: #fff; }
-  .chart-card .pill-intermediate { background: var(--yellow); color: var(--ink); }
-  .chart-card .pill-advanced { background: var(--red); color: #fff; }
+  .chart-card .pill { display: inline-flex; align-items: center; height: 30px; padding: 0 13px; border-radius: 999px; background: var(--chart-tint); color: var(--chart); font-size: 14px; font-weight: 700; }
+  .chart-card .pill-basic { background: #FFF0C9; color: #6B4700; }
+  .chart-card .pill-intermediate { background: #FBD9C9; color: #7A1F12; }
+  .chart-card .pill-advanced { background: var(--ink); color: #fff; }
   /* 모든 차트의 세로 길이를 같게: 상자 높이를 고정하고, 결론 문장은 상자 아래쪽에 붙인다 */
-  .chart-card .chart-box { background: #FFFAEF; border-bottom: 2px solid var(--ink); height: 480px; padding: 8px; box-sizing: border-box; overflow: hidden; }
+  .chart-card .chart-box { height: 480px; padding: 8px; border-block: 1px solid rgba(31, 27, 28, .14); overflow: hidden; }
   .chart-card .chart-box > div { height: 100%; }
-  /* 칩이 여러 줄이 되어도 이름표 아래는 비워 둔다 */
-  #groupFilter, #levelFilter { flex-wrap: nowrap; align-items: flex-start; }
-  #groupFilter > .filter-label, #levelFilter > .filter-label { flex: 0 0 auto; line-height: 1; padding-top: 12px; }
-  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; min-width: 0; }
   .chart-card .chart-box .ztd-card { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
   .chart-card .chart-box .ztd-card > header + div { flex: 0 0 auto; }
   .chart-card .chart-box.is-centered .ztd-card > header + div { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
   .chart-card .chart-box .ztd-card > header + div + * { margin-top: auto; }
-  .chart-card .chart-box .placeholder { height: 100%; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; }
-  .chart-card .fit { display: grid; grid-template-columns: 22px 1fr; gap: 8px; margin: 0; font-size: 16px; line-height: 1.6; }
-  .chart-card .fit .mk { width: 20px; height: 20px; border: 2px solid var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; margin-top: 2px; }
-  .chart-card .fit.good .mk { background: var(--green); color: #fff; }
-  .chart-card .fit.bad .mk { background: var(--red); color: #fff; }
-  .chart-card .scene { margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); }
-  .chart-card .card-tagline { font-size: 19px; line-height: 1.5; font-weight: 700; color: var(--ink); }
-  .chart-card .fits { display: grid; gap: 4px; margin-top: 4px; }
-  .chart-card .actions { display: flex; gap: 8px; padding: 0 22px 22px; margin-top: auto; }
-  .chart-card .btn { border: 2px solid var(--ink); background: var(--ink); color: var(--paper); font: 700 14px 'Pretendard Variable', sans-serif; padding: 9px 14px; cursor: pointer; border-radius: 0; }
-  .chart-card .btn.ghost { background: var(--paper); color: var(--ink); }
-  .chart-card .btn:hover { background: var(--yellow); color: var(--ink); }
-  .chart-card .btn.done { background: var(--green); color: #fff; }
-  .chart-card .btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
-  .empty { grid-column: 1 / -1; text-align: center; padding: 60px 0; color: var(--muted); }
-
-  .chart-howto { max-width: 1480px; margin: 0 auto; padding: 0 32px; }
-  .chart-howto ol { margin: 18px 0 0; padding: 18px 22px 18px 40px; border: 2px solid var(--ink); background: var(--paper); box-shadow: 4px 4px 0 0 var(--ink); font-size: 15px; line-height: 1.8; }
-  .chart-credit { max-width: 1480px; margin: 0 auto; padding: 8px 32px 64px; font-size: 13px; line-height: 1.7; color: var(--muted); }
-  .chart-credit a { border-bottom: 1px solid currentColor; }
-  @media (max-width: 640px) { .chart-howto, .chart-credit { padding-left: 16px; padding-right: 16px; } }
+  .chart-card .chart-box .placeholder { height: 100%; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+  .chart-card .card-body { padding: 20px 24px; display: grid; gap: 10px; }
+  .chart-card .card-tagline { display: block; margin: 0; font-size: 19px; line-height: 1.5; font-weight: 700; }
+  .chart-card .scene { font-size: 16px; line-height: 1.6; color: var(--muted); }
+  .chart-card .fits { display: grid; gap: 6px; }
+  .chart-card .fit { display: grid; grid-template-columns: 24px 1fr; gap: 8px; font-size: 16px; line-height: 1.6; }
+  .chart-card .fit .mk { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; margin-top: 2px; color: #fff; }
+  .chart-card .fit.good .mk { background: #047A53; }
+  .chart-card .fit.bad .mk { background: var(--chart); }
+  .chart-card .actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 24px 24px; margin-top: auto; }
+  .chart-card .btn { height: 46px; border-radius: 999px; border-color: var(--chart); background: var(--chart); color: #fff; }
+  .chart-card .btn.ghost { background: #fff; color: var(--chart); }
+  .chart-card .btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chart-card .btn.done { background: #047A53; border-color: #047A53; color: #fff; }
+  .chart-howto { margin-top: 28px; padding: 18px 24px; border-radius: 20px; background: var(--chart-tint); }
+  .chart-howto ol { margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.75; }
+  @media (max-width: 820px) {
+    .picks .kind, .picks .kind:nth-child(-n+2) { grid-column: 1 / -1; }
+    .picks .kind:nth-child(-n+2) .kind-box { height: 230px; }
+  }
 </style>
 </head>
-<body>
+<body data-world="chart" id="top">
 
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="../">
-      <img class="brand-mark" src="../assets/logo.png" alt="AI ROASTING 로고" />
-      <span class="brand-name">AI ROASTING<span class="divider">/</span><span class="secondary">SLIDE · CHART LIBRARY</span></span>
+      <img class="brand-mark" src="../assets/favicon-256.png" alt="" width="40" height="40" />
+      <span class="brand-name">AI ROASTING</span>
     </a>
+    <nav class="worlds" aria-label="라이브러리 고르기">
+      <a class="to-slide" href="../#catalog"><i aria-hidden="true"></i>슬라이드 <span>50</span></a>
+      <a class="to-chart" href="#catalog" aria-current="page"><i aria-hidden="true"></i>차트 <span>50</span></a>
+    </nav>
     <div class="topbar-meta">
-      <span><span id="topCount">50</span> / 50</span>
-      <a href="../#guide">사용 가이드 ↗</a>
+      <a href="../#guide"><span class="guide-long">사용&nbsp;</span>가이드</a>
       <a class="gh-link" href="https://github.com/airoasting/slide" target="_blank" rel="noopener" aria-label="GitHub 저장소 열기" title="GitHub 저장소">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -90,132 +85,74 @@
   </div>
 </header>
 
-<section class="hero" id="top">
-  <div class="hero-stage">
-    <div class="hero-petals petals" aria-hidden="true">
-      <span class="petal p1"></span><span class="petal p2"></span><span class="petal p3"></span><span class="petal p4"></span><span class="petal p5"></span>
-    </div>
-    <div class="hero-ribbons ribbons" aria-hidden="true">
-      <span class="ribbon r1"></span><span class="ribbon r2"></span><span class="ribbon r3"></span><span class="ribbon r4"></span><span class="ribbon r5"></span>
-    </div>
-    <h1 class="hero-title">AI ROASTING<br/><span class="accent">SLIDE · CHART LIBRARY</span></h1>
-    <p class="hero-lede">
-      컨설팅 보고와 이사회 의안부터 PMO 현황, 타운홀, 매거진까지 슬라이드 템플릿 <em>50종</em>과 차트 <em>50종</em>을 한 카탈로그에 담았습니다.
-    </p>
-    <div class="hero-stats">
-      <div class="hero-stat"><div class="num">50</div><div class="label">슬라이드 템플릿</div></div>
-      <div class="hero-stat"><div class="num" id="statSlides">529</div><div class="label">슬라이드 장수</div></div>
-      <div class="hero-stat-sep" aria-hidden="true"></div>
-      <div class="hero-stat"><div class="num" id="statCharts">50</div><div class="label">차트</div></div>
-      <div class="hero-stat"><div class="num" id="statGroups">6</div><div class="label">차트 카테고리</div></div>
-    </div>
-    <div class="hero-mode" role="tablist" aria-label="보여 줄 라이브러리">
-      <button class="hero-mode-btn" type="button" role="tab" aria-selected="false" data-mode="slide">슬라이드</button>
-      <button class="hero-mode-btn is-on" type="button" role="tab" aria-selected="true" data-mode="chart">차트</button>
-    </div>
-    <div class="hero-carousel-wrap">
-      <button class="hero-nav-btn" id="heroPrev" type="button" aria-label="이전 차트">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>
-      </button>
-      <div class="hero-carousel" id="heroCarousel"></div>
-      <button class="hero-nav-btn" id="heroNext" type="button" aria-label="다음 차트">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
-      </button>
-    </div>
-    <div class="hero-carousel-meta">
-      <div class="hero-progress" id="heroProgress" aria-hidden="true"><div class="hero-progress-bar"></div></div>
-      <div class="hero-counter-line">
-        <span class="num" id="heroCounterNum">01 / 50</span>
-        <span class="dotsep">·</span>
-        <span class="name" id="heroCounterName"></span>
-      </div>
-    </div>
-    <div class="hero-corner-right">
-      <span class="spec-box"><span class="box on"></span>COLOR</span>
-      <span class="spec-box"><span class="box on"></span>LO-FI</span>
-      <span class="spec-box"><span class="box"></span>STEREO</span>
-      <span class="spec-box"><span class="box on"></span>LP</span>
+<section class="duo" id="duo" data-home="chart">
+  <h1 class="sr">AI ROASTING 슬라이드 · 차트 라이브러리</h1>
+  <div class="world world-chart">
+    <canvas class="dots" aria-hidden="true"></canvas>
+    <div class="world-copy">
+      <h2 class="world-name">차트<sup>50</sup></h2>
+      <p class="world-say">프롬프트를 복사하고 내 데이터를 붙이면 같은 모양으로 그립니다.</p>
+      <a class="world-go" href="#catalog">차트 고르기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
-</section>
-
-<section class="featured-section">
-  <div class="featured-block">
-    <div class="featured-eyebrow">추천</div>
-    <h2 class="featured-title">추천 차트 <em>5종</em></h2>
-    <div class="featured-grid" id="featuredGrid"></div>
+  <div class="world world-slide">
+    <div class="sheets"><div class="sheets-in"></div></div>
+    <div class="world-copy">
+      <h2 class="world-name">슬라이드<sup>50</sup></h2>
+      <p class="world-say">이사회 보고부터 매거진까지, 고른 디자인 그대로 AI가 만듭니다.</p>
+      <a class="world-go" href="../">템플릿 고르기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
   </div>
+  <div class="world-seam" aria-hidden="true"></div>
+  <div class="world-tip" aria-hidden="true"></div>
 </section>
 
-<div class="chart-howto">
+<section class="section">
+  <h2 class="section-title">추천 차트 <em>5종</em></h2>
+  <div class="kinds picks" id="featuredGrid"></div>
+</section>
+
+<section class="controls" id="catalog">
+  <div class="controls-head">
+    <h2 class="section-title">차트 <em id="visibleCount" aria-live="polite">50</em>종</h2>
+    <label class="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="text" placeholder="차트 이름이나 용도로 검색" aria-label="차트 검색" autocomplete="off" />
+    </label>
+  </div>
+  <div class="filter-group" id="groupFilter" role="group" aria-label="카테고리로 고르기"><span class="filter-label">카테고리</span></div>
+  <div class="filter-group" id="levelFilter" role="group" aria-label="난이도로 고르기"><span class="filter-label">난이도</span></div>
+  <div class="chart-howto">
   <ol>
     <li>차트를 골라 <b>프롬프트 복사</b>를 누릅니다.</li>
     <li>AI 채팅에 붙여 넣고 맨 끝 <b>내 데이터:</b> 뒤에 엑셀 표를 붙이면 같은 모양으로 다시 그려 줍니다.</li>
     <li>슬라이드에 넣을 때는 템플릿 이름도 함께 말합니다. 예: “전략 컨설팅 보고서 5번 슬라이드에 이 차트로”. <b>차트 코드 복사</b>는 차트 설정(JSON)만 복사하는 버튼으로, 개발자에게 넘길 때 씁니다.</li>
   </ol>
-</div>
-
-<section class="controls">
-  <div class="controls-inner">
-    <div class="controls-row">
-      <label class="search">
-        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="searchInput" type="text" placeholder="차트명이나 용도로 검색…" autocomplete="off" />
-      </label>
-      <div class="filter-group" id="groupFilter"><span class="filter-label">카테고리</span></div>
-      <div class="filter-group" id="levelFilter"><span class="filter-label">난이도</span></div>
-    </div>
   </div>
 </section>
-<div class="results-count-wrap" id="catalog">
-  <div class="catalog-header">
-    <div class="catalog-header-inner">
-      <nav class="catalog-tabs" aria-label="라이브러리 고르기">
-        <a class="catalog-tab" href="../#catalog">슬라이드 <em>라이브러리</em></a>
-        <a class="catalog-tab" href="./#catalog" aria-current="page">차트 <em>라이브러리</em></a>
-      </nav>
-      <span class="catalog-header-mono">Total <strong id="visibleCount">50</strong> Charts</span>
-    </div>
-  </div>
-</div>
 
-<main class="grid chart-grid" id="grid" aria-live="polite"></main>
-
-
+<main class="catalog"><div class="grid chart-grid" id="grid" aria-live="polite"></div></main>
 
 <footer class="site-footer">
-  <div class="footer-petals petals" aria-hidden="true">
-    <span class="petal p1"></span>
-    <span class="petal p2"></span>
-    <span class="petal p3"></span>
-    <span class="petal p4"></span>
-    <span class="petal p5"></span>
-  </div>
-  <div class="footer-inner">
-    <div class="footer-brand-block">
-      <span class="footer-brand"><em>SLIDE · CHART LIBRARY</em></span>
-      <p class="footer-desc">경영 보고에 바로 쓰는 슬라이드 템플릿 50종과 차트 50종입니다.</p>
-      <p class="footer-desc footer-credit">슬라이드 라이브러리는 <a href="https://github.com/zarazhangrui/beautiful-html-templates" target="_blank" rel="noopener">beautiful-html-templates</a>(zarazhangrui)에서 영감을 받았습니다. 차트는 오픈소스 <a href="https://github.com/Junhan2/ztd-charts" target="_blank" rel="noopener">ztd-charts</a>(Junhan2, MIT 라이선스)를 활용했습니다. 회사명과 숫자는 모두 가상입니다.</p>
-    </div>
-  </div>
+  <p class="footer-brand">SLIDE · CHART LIBRARY</p>
+  <p class="footer-desc footer-credit">슬라이드 라이브러리는 <a href="https://github.com/zarazhangrui/beautiful-html-templates" target="_blank" rel="noopener">beautiful-html-templates</a>(zarazhangrui)에서 영감을 받았습니다. 차트는 오픈소스 <a href="https://github.com/Junhan2/ztd-charts" target="_blank" rel="noopener">ztd-charts</a>(Junhan2, MIT 라이선스)를 활용했습니다. 회사명과 숫자는 모두 가상입니다.</p>
   <div class="footer-bottom">
     <span>© 2026 AI ROASTING. All rights reserved.</span>
-    <div class="footer-bottom-right">
-      <span class="author">강정구 · Jayden Kang</span>
-      <div class="footer-social">
+    <div class="footer-bottom-right"><span>강정구 · Jayden Kang</span><div class="footer-social">
         <a href="https://www.linkedin.com/in/jayden-kang/" target="_blank" rel="noopener" aria-label="LinkedIn">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         </a>
         <a href="https://www.facebook.com/jayden.kang" target="_blank" rel="noopener" aria-label="Facebook">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
         </a>
-      </div>
-    </div>
+      </div></div>
   </div>
 </footer>
 
+
 <script src="../vendor/slide-charts.js"></script>
 <script src="./charts.js"></script>
+<script src="../assets/duo.js?v=4"></script>
 <script>
 (function () {
   var LIB = window.CHART_LIBRARY || [];
@@ -227,26 +164,33 @@
   var state = { group: 'all', level: 'all', q: '' };
   var OPTS = { theme: 'light', locale: 'ko-KR', height: 280 };
 
-  document.getElementById('statCharts').textContent = LIB.length;
-  document.getElementById('statGroups').textContent = new Set(LIB.map(function (c) { return c.group; })).size;
+  var asked = new URLSearchParams(location.search).get('group');
+  if (asked && GROUP_KO[asked]) state.group = asked;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); }
+
+  // 거르기를 모두 풀고 그 차트 카드로 간다
+  function openChart(i) {
+    state.group = 'all'; state.level = 'all'; state.q = ''; document.getElementById('searchInput').value = ''; syncChips(); draw();
+    var t = document.getElementById(LIB[i].id); if (!t) return;
+    t.classList.add('is-hit'); setTimeout(function () { t.classList.remove('is-hit'); }, 2400);
+    t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }
 
   /* 추천 차트 5종: 카드 머리 없이 차트만 작게 그린다 */
   var fg = document.getElementById('featuredGrid');
   FEATURED.map(function (id) { return LIB.findIndex(function (c) { return c.id === id; }); }).filter(function (i) { return i >= 0; }).forEach(function (i) {
     var c = LIB[i];
     var el = document.createElement('div');
-    el.className = 'featured-item'; el.setAttribute('role', 'button'); el.tabIndex = 0;
+    el.className = 'kind'; el.setAttribute('role', 'button'); el.tabIndex = 0;
     el.setAttribute('aria-label', c.name + ' 카드로 이동');
-    el.innerHTML = '<div class="featured-item-frame chart-mini"><div></div></div>' +
-      '<div class="featured-item-body"><p class="featured-item-code">CH-' + String(i + 1).padStart(2, '0') + '</p><p class="featured-item-name">' + esc(c.name) + '</p></div>';
+    el.innerHTML = '<div class="kind-box"><div></div></div><div class="kind-name">' + esc(c.name) + '</div>';
     fg.appendChild(el);
     var spec = JSON.parse(JSON.stringify(c.spec)); delete spec.card;
     spec.options = Object.assign({}, spec.options, { animate: false });
-    var box = el.querySelector('.chart-mini > div');
+    var box = el.querySelector('.kind-box > div');
     requestAnimationFrame(function () { try { window.SlideCharts.render(box, spec, Object.assign({ height: box.clientHeight || 160 }, OPTS)); } catch (e) { console.error(c.id, e); } });
-    function go() { state.group = 'all'; state.level = 'all'; state.q = ''; document.getElementById('searchInput').value = ''; syncChips(); draw(); var t = document.getElementById(c.id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    function go() { openChart(i); }
     el.addEventListener('click', go);
     el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
@@ -259,13 +203,13 @@
       if (!n) return;
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'chip'; b.dataset.kind = kind; b.dataset.value = g[0];
-      b.textContent = g[1] + (kind === 'group' && g[0] !== 'all' ? ' ' + n : '');
+      b.innerHTML = g[1] + (kind === 'group' && g[0] !== 'all' ? '<b>' + n + '</b>' : '');
       b.addEventListener('click', function () { state[kind] = g[0]; syncChips(); draw(); });
       wrap.appendChild(b);
     });
   }
   function syncChips() {
-    document.querySelectorAll('.controls .chip').forEach(function (b) { b.classList.toggle('is-active', state[b.dataset.kind] === b.dataset.value); });
+    document.querySelectorAll('.controls .chip').forEach(function (b) { var on = state[b.dataset.kind] === b.dataset.value; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
   }
   addChips(document.getElementById('groupFilter'), GROUPS, 'group');
   addChips(document.getElementById('levelFilter'), LEVELS, 'level');
@@ -357,7 +301,7 @@
       if (p.scrollWidth > w) p.style.whiteSpace = 'normal';
     }
   }
-  window.addEventListener('resize', function () { document.querySelectorAll('.chart-box, .hero-chart-box').forEach(fitTake); document.querySelectorAll('.chart-card .card-tagline').forEach(fitLine); });
+  window.addEventListener('resize', function () { document.querySelectorAll('.chart-box').forEach(fitTake); document.querySelectorAll('.chart-card .card-tagline').forEach(fitLine); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { document.querySelectorAll('.chart-card .card-tagline').forEach(fitLine); });
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); render(e.target); } });
@@ -374,7 +318,6 @@
       return true;
     });
     document.getElementById('visibleCount').textContent = list.length;
-    var tc = document.getElementById('topCount'); if (tc) tc.textContent = list.length;
     grid.innerHTML = list.length ? '' : '<p class="empty">조건에 맞는 차트가 없습니다.</p>';
     list.forEach(function (p) {
       var c = p[0], i = p[1];
@@ -382,9 +325,7 @@
       el.className = 'card chart-card is-in'; el.id = c.id;
       el.innerHTML =
         '<div class="chart-head">' +
-          '<div class="card-meta-line"><span class="num">CH-' + String(i + 1).padStart(2, '0') + '</span><span class="pills"><span class="pill">' + esc(GROUP_KO[c.group]) + '</span><span class="pill pill-' + c.level + '">' + esc(LEVEL_KO[c.level]) + '</span></span></div>' +
-          '<h3 class="card-name">' + esc(c.name) + '</h3>' +
-          '<p class="card-name-en">' + esc(c.type) + '</p>' +
+          '<h3 class="card-name">' + esc(c.name) + '</h3><span class="pills"><span class="pill">' + esc(GROUP_KO[c.group]) + '</span><span class="pill pill-' + c.level + '">' + esc(LEVEL_KO[c.level]) + '</span></span>' +
         '</div>' +
         '<div class="chart-box" data-i="' + i + '"><div class="placeholder">차트를 불러오는 중</div></div>' +
         '<div class="card-body">' +
@@ -407,53 +348,16 @@
   }
   draw();
 
-  /* 첫 화면: 슬라이드와 차트 전환, 차트 캐러셀 (메인 페이지와 같은 틀) */
-  fetch('../index.json').then(function (r) { return r.json(); }).then(function (j) {
-    var n = (j.templates || []).reduce(function (a, t) { return a + (t.slide_count || t.slides || 0); }, 0);
-    if (n) document.getElementById('statSlides').textContent = n;
-  }).catch(function () {});
-  document.querySelectorAll('.hero-mode-btn').forEach(function (b) {
-    b.addEventListener('click', function () { if (b.dataset.mode === 'slide') location.href = '../'; });
+  /* 첫 화면: 메인과 같은 두 세계. 종이는 메인의 템플릿 창으로, 점은 아래 카드로 간다. */
+  var COVER = { 'soft-classic': 4, 'strategy-atlas': 3 }; // 1번 장 그림이 없는 템플릿
+  fetch('../index.json').then(function (r) { return r.json(); }).then(function (j) { return j.templates; }).catch(function () { return []; }).then(function (ts) {
+    startDuo({
+      sheets: ts.map(function (t) { return { src: '../assets/thumbs/' + t.slug + '-' + (COVER[t.slug] || 1) + '.webp', name: t.name }; }),
+      dots: LIB,
+      onSheet: function (i) { location.href = '../#t=' + ts[i].slug; },
+      onDot: openChart
+    });
   });
-  (function heroCarousel() {
-    var root = document.getElementById('heroCarousel'); if (!root || !LIB.length) return;
-    var total = LIB.length, idx = 0, drawnSet = {};
-    var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
-    root.innerHTML = LIB.map(function (c, i) { return '<div class="hero-card hero-card-chart" data-idx="' + i + '" role="button" tabindex="-1" aria-label="' + esc(c.name) + ' 카드로 이동"><div class="hero-chart-box"></div><div class="hero-card-badge" aria-hidden="true">' + arrow + '</div></div>'; }).join('');
-    var cards = root.querySelectorAll('.hero-card');
-    function fit() { cards.forEach(function (card) { var box = card.firstElementChild; if (card.clientWidth) box.style.transform = 'scale(' + (card.clientWidth / 800) + ')'; }); }
-    function drawAt(i) {
-      if (drawnSet[i]) return; drawnSet[i] = 1; watchTake(cards[i].firstElementChild);
-      var spec = JSON.parse(JSON.stringify(LIB[i].spec)); spec.options = Object.assign({}, spec.options, { animate: false });
-      try { window.SlideCharts.render(cards[i].firstElementChild, spec, { theme: 'light', locale: 'ko-KR', height: 280 }); } catch (e) { console.error(LIB[i].id, e); }
-    }
-    var prog = document.getElementById('heroProgress');
-    function restartProg() { prog.classList.remove('is-running'); void prog.offsetHeight; prog.classList.add('is-running'); }
-    function apply() {
-      var p = (idx - 1 + total) % total, n = (idx + 1) % total;
-      cards.forEach(function (card, i) {
-        card.classList.remove('is-active', 'is-prev', 'is-next', 'is-hidden');
-        card.classList.add(i === idx ? 'is-active' : i === p ? 'is-prev' : i === n ? 'is-next' : 'is-hidden');
-        card.tabIndex = i === idx ? 0 : -1;
-      });
-      [idx, p, n].forEach(drawAt); fit();
-      document.getElementById('heroCounterNum').textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
-      document.getElementById('heroCounterName').innerHTML = esc(LIB[idx].name) + '<span class="dotsep">·</span><span class="name-en">' + esc(LIB[idx].type.toUpperCase()) + '</span>';
-    }
-    function go(d) { idx = (idx + d + total) % total; apply(); restartProg(); }
-    var hover = false, timer = null;
-    function auto() { clearInterval(timer); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; prog.classList.add('is-running'); timer = setInterval(function () { if (!hover && !document.hidden) go(1); }, 3000); }
-    var stage = root.closest('.hero-stage');
-    stage.addEventListener('mouseenter', function () { hover = true; prog.classList.add('is-paused'); });
-    stage.addEventListener('mouseleave', function () { hover = false; prog.classList.remove('is-paused'); });
-    document.getElementById('heroPrev').addEventListener('click', function () { go(-1); auto(); });
-    document.getElementById('heroNext').addEventListener('click', function () { go(1); auto(); });
-    function open() { var c = LIB[idx]; state.group = 'all'; state.level = 'all'; state.q = ''; document.getElementById('searchInput').value = ''; syncChips(); draw(); var t = document.getElementById(c.id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    root.addEventListener('click', function (e) { if (e.target.closest('.hero-card.is-active')) open(); });
-    root.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.hero-card.is-active')) { e.preventDefault(); open(); } });
-    window.addEventListener('resize', fit);
-    apply(); auto();
-  })();
   /* 추천 차트가 그려진 뒤 높이가 바뀌므로 잠시 뒤 한 번 더 맞춘다 */
   if (location.hash) { var jump = function () { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }; jump(); setTimeout(jump, 400); }
 })();
