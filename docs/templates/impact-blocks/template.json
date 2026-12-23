@@ -32,13 +32,13 @@
   "density": "high",
   "palette": {
     "bg": "#FFFFFF",
-    "accent": "#E9A11B",
-    "ink": "#22262E",
-    "petrol": "#1F6F8B",
-    "petrol_light": "#6FA4B8",
-    "tint": "#EEEFF1",
+    "accent": "#C5DD3A",
+    "ink": "#17332C",
+    "iris": "#5560B5",
+    "iris_light": "#A0A8DC",
+    "tint": "#EDF1EE",
     "alert": "#B83A26",
-    "description": "흰 바탕 위 차콜 잉크 블록과 페트롤 블루 대비 블록, 결론 값 한 곳에만 앰버, 목표 미달에만 적갈색"
+    "description": "흰 바탕 위 솔잎색 잉크 블록과 아이리스 블루 대비 블록, 결론 값 한 곳에만 라임, 목표 미달에만 적갈색"
   },
   "typography": {
     "family": "Pretendard Variable",

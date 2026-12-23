@@ -7,7 +7,7 @@
     "창업자 키노트",
     "장기 비전"
   ],
-  "tagline": "흑색 레터박스 무대에 웜 골드 단색으로 10년 비전을 장면 단위로 상영하는 키노트입니다.",
+  "tagline": "흑색 레터박스 무대에 차가운 청백색 하나로 10년 비전을 장면 단위로 상영하는 키노트입니다.",
   "mood": [
     "시네마틱",
     "장엄한",
@@ -32,16 +32,16 @@
   "density": "medium",
   "palette": {
     "bg": "#000000",
-    "picture": "#0B0C0C",
-    "film": "#151616",
-    "ink": "#EEECE6",
-    "muted": "#A3A19A",
-    "data": "#7C8080",
-    "accent": "#E3B867",
-    "accent_soft": "#3A2F18",
-    "print_paper": "#F8F6F1",
-    "print_accent": "#7A560F",
-    "description": "순흑 레터박스 바와 한 톤 밝은 2.39:1 화면 위에 웜 실버 글자, 회색 데이터, 결론 값 하나에만 쓰는 텅스텐. 인쇄할 때는 종이 바탕과 짙은 텅스텐로 바뀜"
+    "picture": "#0A0C0F",
+    "film": "#14171B",
+    "ink": "#E9EDF1",
+    "muted": "#99A1AA",
+    "data": "#78818B",
+    "accent": "#8FCBF5",
+    "accent_soft": "#17324A",
+    "print_paper": "#F5F8FA",
+    "print_accent": "#17598A",
+    "description": "순흑 레터박스 바와 한 톤 밝은 2.39:1 화면 위에 쿨 실버 글자, 회색 데이터, 결론 값 하나에만 쓰는 제논. 인쇄할 때는 종이 바탕과 짙은 제논으로 바뀜"
   },
   "typography": {
     "family": "Pretendard Variable",

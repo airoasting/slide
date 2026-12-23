@@ -8,23 +8,23 @@
 <style>
 /* =========================================================
    비스타 시네마 (vista-cinema) · AI ROASTING Slide Library
-   순흑 레터박스(2.39:1) 무대 + 텅스텐 한 색 + 리더 다이얼
+   순흑 레터박스(2.39:1) 무대 + 제논 한 색 + 리더 다이얼
    기준 창 1600x900: 1cqw = 16px, 1cqh = 9px
    표지만 12.8cqh 바(2.39:1), 본문 장(.slide.wide)은 9cqh 바로 무대를 넓힘
    ========================================================= */
 :root{
   --bar:#000000;        /* 레터박스 바 */
-  --pic:#0B0C0C;        /* 화면 영역(2.39:1) */
-  --film:#151616;       /* 프레임·클립·트랙 면 */
-  --ink:#EEECE6;        /* 1차 텍스트 */
-  --ink-2:#CBC9C2;      /* 서브타이틀 */
-  --muted:#A3A19A;      /* 2차 텍스트, 캡션, 출처 */
-  --line:#2E3030;       /* 헤어라인 */
-  --data:#7C8080;       /* 중립 데이터 (밝은 회의실 노트북에서도 보이게 올림) */
-  --data-2:#3F4343;     /* 중립 데이터(약) */
-  --accent:#E3B867;     /* 텅스텐(영사기 전구) 금색 한 점, 바탕 대비 10.6:1 */
-  --accent-soft:#3A2F18;/* 텅스텐 면(부족분, 공장 매출 영역) */
-  --hole:#2A2C2C;       /* 필름 퍼포레이션 */
+  --pic:#0A0C0F;        /* 화면 영역(2.39:1) */
+  --film:#14171B;       /* 프레임·클립·트랙 면 */
+  --ink:#E9EDF1;        /* 1차 텍스트 */
+  --ink-2:#C4CAD1;      /* 서브타이틀 */
+  --muted:#99A1AA;      /* 2차 텍스트, 캡션, 출처 */
+  --line:#2B3138;       /* 헤어라인 */
+  --data:#78818B;       /* 중립 데이터 (밝은 회의실 노트북에서도 보이게 올림) */
+  --data-2:#3C444D;     /* 중립 데이터(약) */
+  --accent:#8FCBF5;     /* 제논(영사기 램프) 청백색 한 점, 바탕 대비 11.2:1 */
+  --accent-soft:#17324A;/* 제논 면(부족분, 공장 매출 영역) */
+  --hole:#272C32;       /* 필름 퍼포레이션 */
   --f-sans:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --f-num:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --f-mono:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
@@ -135,7 +135,7 @@ svg text{font-family:var(--f-sans)}
 .subtitle .who{display:block;margin-top:1.4cqh;font-size:1.15cqw;color:var(--muted)}
 .dots-row{position:absolute;left:0;right:0;top:37cqh;display:flex;align-items:center;gap:3cqw}
 .dots{display:flex;gap:.9cqw;flex:0 1 auto}
-/* 응답 수가 24를 넘으면 점 대신 비율 막대: 금색 폭 = yes / total × 100% */
+/* 응답 수가 24를 넘으면 점 대신 비율 막대: 청백색 폭 = yes / total × 100% */
 .ratio-bar{flex:0 0 54cqw;height:3cqh;display:flex;gap:3px}
 .ratio-bar span{display:block;height:100%}
 .ratio-bar .on{background:var(--accent)} .ratio-bar .off{background:var(--data-2);border:1px solid var(--data)}
@@ -209,9 +209,9 @@ svg text{font-family:var(--f-sans)}
 /* ---------- 인쇄: 밝은 종이 팔레트 ---------- */
 @media print{
   :root{
-    --bar:#E4E1D9; --pic:#F8F6F1; --film:#FFFFFF; --ink:#151616; --ink-2:#2F3030;
-    --muted:#55534E; --line:#C9C5BB; --data:#8A8781; --data-2:#DAD6CD;
-    --accent:#7A560F; --accent-soft:#F1E5C8; --hole:#F8F6F1;
+    --bar:#DCE2E8; --pic:#F5F8FA; --film:#FFFFFF; --ink:#14171B; --ink-2:#2C3138;
+    --muted:#4C545D; --line:#BEC7CF; --data:#7F8892; --data-2:#D0D7DE;
+    --accent:#17598A; --accent-soft:#D3E7F6; --hole:#F5F8FA;
   }
   html,body{overflow:visible;background:var(--pic)}
   .slide{position:relative!important;opacity:1!important;visibility:visible!important;transform:none!important;width:100%;height:100cqh;break-after:page;transition:none}
@@ -439,7 +439,7 @@ svg text{font-family:var(--f-sans)}
       <p class="sub" data-hd="sub">착공까지 남은 기간과 다음 단계 일정(2026년 12월~2027년 6월)</p>
     </div>
     <div class="stage" data-hd="body">
-      <!-- 카운트다운 띠: 칸 수 = 첫 단계 달부터 착공 달까지의 개월 수(DATA.roll 첫 행과 마지막 행에서 계산), 텅스텐 칸 = 요청 기한 달 -->
+      <!-- 카운트다운 띠: 칸 수 = 첫 단계 달부터 착공 달까지의 개월 수(DATA.roll 첫 행과 마지막 행에서 계산), 제논 칸 = 요청 기한 달 -->
       <div class="count-box">
         <div class="caps">COUNTDOWN · 착공까지</div>
         <div class="cd-num"><b id="cd-left"></b><small>개월</small></div>
@@ -733,7 +733,7 @@ function dialFrame(cx, cy, r, ticks) {
   document.getElementById('c-plan').innerHTML = s;
 })();
 
-/* 10 카운트다운 띠 + 엔드 크레딧: 칸 수 = 첫 행 달부터 마지막 행(착공) 달까지 개월 수, 텅스텐 칸 = 요청(key) 행의 달 */
+/* 10 카운트다운 띠 + 엔드 크레딧: 칸 수 = 첫 행 달부터 마지막 행(착공) 달까지 개월 수, 제논 칸 = 요청(key) 행의 달 */
 (function () {
   const R = DATA.roll, ym = t => { const [y, m] = t.split('.').map(Number); return y * 12 + (m - 1); };
   const t0 = ym(R[0][0]), t1 = ym(R[R.length - 1][0]), n = t1 - t0, keyRow = R.find(r => r[2]);
@@ -744,7 +744,7 @@ function dialFrame(cx, cy, r, ticks) {
   strip.style.gridTemplateColumns = cols; lab.style.gridTemplateColumns = cols;
   strip.innerHTML = Array.from({ length: n }, (_, i) => `<i class="${t0 + i === keyM ? 'key' : ''}"></i>`).join('');
   lab.innerHTML = Array.from({ length: n }, (_, i) => `<span class="${t0 + i === keyM ? 'key' : ''}">${(t0 + i) % 12 + 1}월</span>`).join('');
-  document.getElementById('cd-end').textContent = `한 칸 = 1개월, 금색 칸 = 투자 확정 기한, 띠 끝 = ${R[R.length - 1][0]} 착공, 자금 확정이 착공의 선행 조건`;
+  document.getElementById('cd-end').textContent = `한 칸 = 1개월, 청백색 칸 = 투자 확정 기한, 띠 끝 = ${R[R.length - 1][0]} 착공, 자금 확정이 착공의 선행 조건`;
   document.getElementById('roll').innerHTML = R.map(r => `<div class="roll-row${r[2] ? ' key' : ''}"><span class="d">${r[0]}</span><span class="w">${r[1]}</span></div>`).join('');
 })();
 
