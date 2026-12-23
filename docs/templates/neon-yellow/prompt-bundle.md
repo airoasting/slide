@@ -2,7 +2,7 @@
 
 ## 0. 이 문서를 받았을 때 먼저 할 일
 
-이 문서 하나에 `스타트업 실적 발표(Startup Results Deck)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다. 예외는 §0.1에 적은 차트 50종 페이지 하나다.
+이 문서 하나에 `스타트업 실적 발표(Startup Results Deck)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다.
 
 1. 덱은 부록 A의 HTML을 복제해서 만든다. 바꾸는 것은 텍스트, 숫자, 차트 값, 슬라이드 수다. `<style>`의 CSS, 클래스 이름, 장식 요소, 스크립트는 그대로 둔다.
 2. 본문 규칙만 보고 CSS를 새로 쓰지 않는다. 본문에는 클래스 이름만 있고, 그 모양을 그리는 CSS는 부록 A에만 있다.
@@ -10,13 +10,16 @@
 4. 이미 만든 다른 덱을 이 디자인으로 바꿔 달라는 요청이면, 그 덱의 HTML 구조를 재사용하지 않는다. 제목, 숫자, 출처 같은 내용만 뽑아 부록 A의 레이아웃에 다시 채운다.
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
-7. 슬라이드는 16:9다. 부록 A의 `<deck-stage>`가 1920×1080 화면을 창 크기에 맞춰 줄이고 남는 곳은 검정으로 칠한다. 우측 하단 조작 바(이전, 쪽수, 다음, 전체화면)를 그대로 둔다. 화면에서는 모든 장이 세로로 쌓여 스크롤로 넘기고, 전체화면(F 키)에서 한 장씩 발표한다. 이 동작은 부록의 deck-stage.js가 맡는다. 새 슬라이드는 1920×1080 px 기준으로 그린다.
+7. 슬라이드는 16:9다. 부록 A의 `<deck-stage>`가 1920×1080 화면을 창 크기에 맞춰 줄이고 남는 곳은 검정으로 칠한다. 우측 하단 조작 바(이전, 쪽수, 다음, 전체화면)를 그대로 둔다. 화면에서는 모든 장이 세로로 쌓여 스크롤로 넘기고, 전체화면(F 키)에서 한 장씩 발표한다. 이 동작은 부록 A 안에 든 deck-stage 스크립트가 맡는다. 새 슬라이드는 1920×1080 px 기준으로 그린다.
 8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
-12. 부록 A는 `deck-stage.js`를 불러온다. 이 파일은 부록 B에 있다. 결과 HTML 옆에 같은 이름으로 함께 저장한다. 파일 하나로 내야 하는 환경이면 해당 태그를 부록 B의 내용을 담은 인라인 `<script>`나 `<style>`로 바꾼다.
-13. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
+12. 본문에 나오는 `deck-stage.js`는 부록 A 안에 이미 들어 있다. 본문에 이 파일을 불러오는 태그를 그대로 두라는 말이 있어도, 결과물에는 불러오는 태그가 아니라 부록 A의 내용을 그대로 둔다. 결과는 이것까지 담은 HTML 한 파일이다.
+13. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가상 데이터임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.
+14. 결과를 한 번에 낼 분량이 걱정되면 쓰지 않는 슬라이드의 HTML은 뺀다. `<style>`과 스크립트는 줄이거나 "나머지는 같음"이라고 생략하지 않는다. 답이 중간에 끊기면 "이어서"라는 말에 끊긴 글자부터 계속 쓴다. 파일을 다룰 수 있는 환경이면 부록 A를 파일로 저장한 뒤 고친다.
+15. 스크립트를 새로 더할 때는 전체를 `(() => { ... })()` 안에 넣는다. 바깥에 `const top`, `name`, `status`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.
+16. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
 
 ## 0.1 차트와 비주얼 고르기
 
@@ -32,7 +35,7 @@
    - 숫자 하나가 결론일 때: 큰 숫자 카드
    - 항목별 상태나 등급: 표, 하비볼, 히트맵
 3. 슬라이드마다 서로 다른 차트나 비주얼을 써서 넘길 때마다 구분되게 한다. 시사점이 여러 개여도 같은 막대 차트를 반복하지 않는다. 이웃한 두 슬라이드는 같은 차트 형태나 같은 레이아웃을 쓰지 않는다. 예외는 배치 틀이다. 왼쪽 차트와 오른쪽 지표 카드처럼 같은 분할 틀이라도 그 안의 차트 종류가 다르면 이웃에 둘 수 있다. 템플릿 본문이 이웃 장의 예외를 따로 정해 두었으면 본문을 따른다. 같은 차트 형태가 꼭 필요하면 정렬, 강조할 막대, 주석 위치를 바꿔 결론이 다르게 보이게 한다.
-4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리는 쓰지 않는다. 예외는 슬라이드 라이브러리의 차트 50종(https://slide.airoasting.com/charts/) 하나뿐이다. 본문에 "외부 차트 라이브러리를 쓰지 않는다"는 규칙이 있어도 이 페이지는 예외이고, 그 카드가 템플릿과 어울릴 때만 쓴다.
+4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리와 외부 스크립트는 쓰지 않는다. 본문에 차트 50종이나 `slide-charts.js`를 불러오는 규칙이 있어도 따르지 않는다. 사용자가 차트 프롬프트를 함께 붙였으면 그 안의 완성 HTML을 옮겨 오고, 색은 이 템플릿의 색으로 바꾼다.
 5. 액센트 색은 결론을 보여 주는 값 하나나 한 묶음에만 준다. 나머지는 템플릿의 중립색으로 둔다.
 6. 차트 위 제목에는 결론을 쓴다. 다만 장의 헤드라인이 결론을 말하는 템플릿에서는 헤드라인이 그 역할을 하며, 차트 안에 결론 제목을 따로 두지 않는다. 축이나 범례에는 단위를, 슬라이드 아래에는 출처를 적는다.
 
@@ -583,7 +586,821 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 <title>스타트업 실적 발표 - AI ROASTING</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-<script src="deck-stage.js"></script>
+<script>
+/**
+ * <deck-stage>, reusable web component for HTML decks.
+ *
+ * Handles:
+ *  (a) speaker notes, reads <script type="application/json" id="speaker-notes">
+ *      and posts {slideIndexChanged: N} to the parent window on nav.
+ *  (b) keyboard navigation, ←/→, PgUp/PgDn, Space, Home/End, number keys.
+ *  (c) Reset button returns to slide 0; F or the fullscreen button toggles fullscreen.
+ *  (d) bottom-right overlay (prev, count, next, fullscreen), fades out on idle.
+ *  (e) auto-scaling, inner canvas is a fixed design size (default 1920×1080)
+ *      scaled with `transform: scale()` to fit the viewport, letterboxed.
+ *      Set the `noscale` attribute to render at authored size (1:1), the
+ *      PPTX exporter sets this so its DOM capture sees unscaled geometry.
+ *  (f) print, `@media print` lays every slide out as its own page at the
+ *      design size, so the browser's Print → Save as PDF produces a clean
+ *      one-page-per-slide PDF with no extra setup.
+ *
+ * Slides are HIDDEN, not unmounted. Non-active slides stay in the DOM with
+ * `visibility: hidden` + `opacity: 0`, so their state (videos, iframes,
+ * form inputs, React trees) is preserved across navigation.
+ *
+ * Lifecycle event, the component dispatches a `slidechange` CustomEvent on
+ * itself whenever the active slide changes (including the initial mount).
+ * The event bubbles and composes out of shadow DOM, so you can listen on
+ * the <deck-stage> element or on document:
+ *
+ *   document.querySelector('deck-stage').addEventListener('slidechange', (e) => {
+ *     e.detail.index         // new 0-based index
+ *     e.detail.previousIndex // previous index, or -1 on init
+ *     e.detail.total         // total slide count
+ *     e.detail.slide         // the new active slide element
+ *     e.detail.previousSlide // the prior slide element, or null on init
+ *     e.detail.reason        // 'init' | 'keyboard' | 'click' | 'tap' | 'api'
+ *   });
+ *
+ * Persistence: none at the deck level. The host app keeps the current slide
+ * in its own URL (?slide=) and re-delivers it via location.hash on load, so a
+ * bare load with no hash always starts at slide 1.
+ *
+ * Usage:
+ *   <deck-stage width="1920" height="1080">
+ *     <section data-label="Title">...</section>
+ *     <section data-label="Agenda">...</section>
+ *   </deck-stage>
+ *
+ * Slides are the direct element children of <deck-stage>. Each slide is
+ * automatically tagged with:
+ *   - data-screen-label="NN Label"   (1-indexed, for comment flow)
+ *   - data-om-validate="no_overflowing_text,no_overlapping_text,slide_sized_text"
+ */
+
+(() => {
+  const DESIGN_W_DEFAULT = 1920;
+  const DESIGN_H_DEFAULT = 1080;
+  const OVERLAY_HIDE_MS = 1800;
+  const VALIDATE_ATTR = 'no_overflowing_text,no_overlapping_text,slide_sized_text';
+
+  const pad2 = (n) => String(n).padStart(2, '0');
+
+  const stylesheet = `
+    :host([data-fullscreen]) { background: #000 !important; }
+    :host {
+      position: fixed;
+      inset: 0;
+      display: block;
+      background: #000;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas {
+      position: relative;
+      transform-origin: center center;
+      flex-shrink: 0;
+      background: #fff;
+      will-change: transform;
+    }
+
+    /* Slides live in light DOM (via <slot>) so authored CSS still applies.
+       We absolutely position each slotted child to stack them. */
+    ::slotted(*) {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      box-sizing: border-box !important;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+    }
+    ::slotted([data-deck-active]) {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    /* Tap zones for mobile, back/forward thirds like Stories.
+       Transparent, no visible UI, don't block the overlay. */
+    .tapzones {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      z-index: 2147482000;
+      pointer-events: none;
+    }
+    .tapzone {
+      flex: 1;
+      pointer-events: auto;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Only activate tap zones on coarse pointers (touch devices). */
+    @media (hover: hover) and (pointer: fine) {
+      .tapzones { display: none; }
+    }
+
+    .overlay {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      transform: translateY(6px) scale(0.96);
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px;
+      background: rgba(20, 20, 20, 0.5);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+      color: #fff;
+      border-radius: 13px;
+      font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1);
+      z-index: 2147483000;
+      user-select: none;
+    }
+    .overlay[data-visible] {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+
+    .btn {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: 0;
+      margin: 0;
+      padding: 0;
+      font: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      color: rgba(255,255,255,0.82);
+      transition: background 140ms ease, color 140ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
+    .btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+    .btn:focus { outline: none; }
+    .btn:focus-visible { outline: 2px solid rgba(255,255,255,0.7); outline-offset: 1px; }
+    .btn::-moz-focus-inner { border: 0; }
+    .btn svg { width: 14px; height: 14px; display: block; }
+    .btn.fs .fs-off, .overlay[data-fullscreen] .btn.fs .fs-on { display: none; }
+    .overlay[data-fullscreen] .btn.fs .fs-off { display: block; }
+
+    .count {
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+      padding: 0 4px;
+      min-width: 50px;
+      text-align: center;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .count .sep { margin: 0 4px; }
+
+    .divider {
+      width: 1px;
+      height: 16px;
+      background: rgba(255,255,255,0.2);
+      margin: 0 3px;
+    }
+
+    /* ── 스크롤 모드 (slide-library 공통) ─────────────────────────────────
+       화면에서는 모든 장을 세로로 쌓는다. 장마다 디자인 크기(1920x1080)를 그대로 두고
+       scale만 줄이며, 줄어든 만큼 아래 여백을 음수로 당겨 장 사이 간격(--sl-gap)을 맞춘다.
+       --sl-w, --sl-s, --sl-pad, --sl-gap은 스크립트(_fitScroll)가 정한다. */
+    @media screen {
+      :host([data-scroll]) { position: relative; inset: auto; display: block; background: transparent !important; overflow: visible; color: inherit; }
+      :host([data-scroll]) .stage { position: relative; inset: auto; display: block; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px); }
+      :host([data-scroll]) .canvas { transform: none !important; width: var(--sl-w) !important; height: auto !important; margin: 0 auto; background: none; will-change: auto; display: flex; flex-direction: column; align-items: flex-start; gap: var(--sl-gap); }
+      :host([data-scroll]) ::slotted(*) {
+        position: relative !important; inset: auto !important; flex: none !important;
+        width: var(--deck-design-w) !important; height: var(--deck-design-h) !important;
+        margin: 0 0 calc(var(--deck-design-h) * (var(--sl-s) - 1)) 0 !important;
+        transform: scale(var(--sl-s)) !important; transform-origin: 0 0 !important;
+        opacity: 1 !important; visibility: visible !important; pointer-events: auto;
+        box-shadow: 0 0 0 calc(1px / var(--sl-s)) rgba(255, 255, 255, 0.07), 0 calc(10px / var(--sl-s)) calc(32px / var(--sl-s)) rgba(0, 0, 0, 0.45);
+      }
+      :host([data-scroll]) .tapzones { display: none; }
+    }
+    .svh { position: fixed; top: 0; left: 0; width: 0; height: 100vh; height: 100svh; visibility: hidden; pointer-events: none; }
+
+    /* ── Print: one page per slide, no chrome ────────────────────────────
+       The screen layout stacks every slide at inset:0 inside a scaled
+       canvas; for print we want them in document flow at the authored
+       design size so the browser paginates one slide per sheet. The
+       @page size is set from the width/height attributes via the inline
+       <style id="deck-stage-print-page"> that connectedCallback injects
+       into <head> (the @page at-rule has no effect inside shadow DOM). */
+    @media print {
+      :host {
+        position: static;
+        inset: auto;
+        background: none;
+        overflow: visible;
+        color: inherit;
+      }
+      .stage { position: static; display: block; }
+      .canvas {
+        transform: none !important;
+        width: auto !important;
+        height: auto !important;
+        background: none;
+        will-change: auto;
+      }
+      ::slotted(*) {
+        position: relative !important;
+        inset: auto !important;
+        width: var(--deck-design-w) !important;
+        height: var(--deck-design-h) !important;
+        box-sizing: border-box !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto;
+        break-after: page;
+        page-break-after: always;
+        break-inside: avoid;
+        overflow: hidden;
+      }
+      ::slotted(*:last-child) {
+        break-after: auto;
+        page-break-after: auto;
+      }
+      .overlay, .tapzones { display: none !important; }
+    }
+  `;
+
+  class DeckStage extends HTMLElement {
+    static get observedAttributes() { return ['width', 'height', 'noscale']; }
+
+    constructor() {
+      super();
+      this._root = this.attachShadow({ mode: 'open' });
+      this._index = 0;
+      this._slides = [];
+      this._notes = [];
+      this._hideTimer = null;
+      this._mouseIdleTimer = null;
+
+      this._onKey = this._onKey.bind(this);
+      this._onResize = this._onResize.bind(this);
+      this._onSlotChange = this._onSlotChange.bind(this);
+      this._onMouseMove = this._onMouseMove.bind(this);
+      this._onTapBack = this._onTapBack.bind(this);
+      this._onTapForward = this._onTapForward.bind(this);
+      this._scroll = false;
+      this._fake = false;
+      this._seen = [];
+      this._aim = -1;
+      this._aimAt = 0;
+      this._ticking = 0;
+      this._onScroll = this._onScroll.bind(this);
+      this._onIO = this._onIO.bind(this);
+    }
+
+    get designWidth() {
+      return parseInt(this.getAttribute('width'), 10) || DESIGN_W_DEFAULT;
+    }
+    get designHeight() {
+      return parseInt(this.getAttribute('height'), 10) || DESIGN_H_DEFAULT;
+    }
+
+    connectedCallback() {
+      this._render();
+      this._loadNotes();
+      this._syncPrintPageRule();
+      window.addEventListener('keydown', this._onKey);
+      window.addEventListener('resize', this._onResize);
+      window.addEventListener('mousemove', this._onMouseMove, { passive: true });
+      window.addEventListener('scroll', this._onScroll, { passive: true });
+      this._syncScrollPageRule();
+      this._canvasBg = getComputedStyle(this._canvas).backgroundColor;
+      if (this._scrollAllowed() && !this._isFs()) {
+        this._setScroll(true);
+        const toStart = () => { if (this._scroll) this._scrollToSlide(this._index, false); };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', toStart, { once: true });
+        else requestAnimationFrame(toStart);
+      }
+      // Initial collection + layout happens via slotchange, which fires on mount.
+    }
+
+    disconnectedCallback() {
+      window.removeEventListener('keydown', this._onKey);
+      window.removeEventListener('resize', this._onResize);
+      window.removeEventListener('mousemove', this._onMouseMove);
+      if (this._hideTimer) clearTimeout(this._hideTimer);
+      if (this._mouseIdleTimer) clearTimeout(this._mouseIdleTimer);
+    }
+
+    attributeChangedCallback() {
+      if (this._canvas) {
+        this._canvas.style.width = this.designWidth + 'px';
+        this._canvas.style.height = this.designHeight + 'px';
+        this._canvas.style.setProperty('--deck-design-w', this.designWidth + 'px');
+        this._canvas.style.setProperty('--deck-design-h', this.designHeight + 'px');
+        this._fit();
+        this._syncPrintPageRule();
+      }
+    }
+
+    _render() {
+      const style = document.createElement('style');
+      style.textContent = stylesheet;
+
+      const stage = document.createElement('div');
+      stage.className = 'stage';
+
+      const canvas = document.createElement('div');
+      canvas.className = 'canvas';
+      canvas.style.width = this.designWidth + 'px';
+      canvas.style.height = this.designHeight + 'px';
+      canvas.style.setProperty('--deck-design-w', this.designWidth + 'px');
+      canvas.style.setProperty('--deck-design-h', this.designHeight + 'px');
+
+      const slot = document.createElement('slot');
+      slot.addEventListener('slotchange', this._onSlotChange);
+      canvas.appendChild(slot);
+      stage.appendChild(canvas);
+
+      // Tap zones (mobile): left third = back, right third = forward.
+      const tapzones = document.createElement('div');
+      tapzones.className = 'tapzones export-hidden';
+      tapzones.setAttribute('aria-hidden', 'true');
+      tapzones.setAttribute('data-noncommentable', '');
+      const tzBack = document.createElement('div');
+      tzBack.className = 'tapzone tapzone--back';
+      const tzMid = document.createElement('div');
+      tzMid.className = 'tapzone tapzone--mid';
+      tzMid.style.pointerEvents = 'none';
+      const tzFwd = document.createElement('div');
+      tzFwd.className = 'tapzone tapzone--fwd';
+      tzBack.addEventListener('click', this._onTapBack);
+      tzFwd.addEventListener('click', this._onTapForward);
+      tapzones.append(tzBack, tzMid, tzFwd);
+
+      // Overlay: compact, solid black, with clickable controls.
+      const overlay = document.createElement('div');
+      overlay.className = 'overlay export-hidden';
+      overlay.setAttribute('role', 'toolbar');
+      overlay.setAttribute('aria-label', 'Deck controls');
+      overlay.setAttribute('data-noncommentable', '');
+      overlay.innerHTML = `
+        <button class="btn prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+        </button>
+        <span class="count" aria-live="polite"><span class="current">1</span><span class="sep">/</span><span class="total">1</span></span>
+        <button class="btn next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+        </button>
+        <span class="divider"></span>
+        <button class="btn fs" type="button" aria-label="전체화면" title="전체화면 (F)">
+          <svg class="fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+          <svg class="fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+        </button>
+      `;
+
+      overlay.querySelector('.prev').addEventListener('click', () => { if (this._scroll) this._scrollStep(-1); else this._go(this._index - 1, 'click'); });
+      overlay.querySelector('.next').addEventListener('click', () => { if (this._scroll) this._scrollStep(1); else this._go(this._index + 1, 'click'); });
+      overlay.querySelector('.fs').addEventListener('click', (e) => { e.currentTarget.blur(); this._toggleFullscreen(); });
+      const syncFs = () => { const on = !!(document.fullscreenElement || document.webkitFullscreenElement); overlay.toggleAttribute('data-fullscreen', on); this.toggleAttribute('data-fullscreen', on); if (on) this._leaveScroll(); else if (!this._fake) this._enterScroll(); };
+      document.addEventListener('fullscreenchange', syncFs);
+      document.addEventListener('webkitfullscreenchange', syncFs);
+
+      const svh = document.createElement('div');
+      svh.className = 'svh';
+      this._root.append(style, stage, tapzones, overlay, svh);
+      this._svh = svh;
+      this._canvas = canvas;
+      this._slot = slot;
+      this._overlay = overlay;
+      this._countEl = overlay.querySelector('.current');
+      this._totalEl = overlay.querySelector('.total');
+    }
+
+    /** @page must live in the document stylesheet, it's a no-op inside
+     *  shadow DOM. Inject/update a single <head> style tag so the print
+     *  sheet matches the design size and Save-as-PDF yields one slide per
+     *  page with no margins. */
+    _syncPrintPageRule() {
+      const id = 'deck-stage-print-page';
+      let tag = document.getElementById(id);
+      if (!tag) {
+        tag = document.createElement('style');
+        tag.id = id;
+        document.head.appendChild(tag);
+      }
+      tag.textContent =
+        '@page { size: ' + this.designWidth + 'px ' + this.designHeight + 'px; margin: 0; } ' +
+        '@media print { html, body { margin: 0 !important; padding: 0 !important; background: none !important; overflow: visible !important; height: auto !important; } ' +
+        '* { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }';
+    }
+
+    _onSlotChange() {
+      this._collectSlides();
+      this._restoreIndex();
+      this._applyIndex({ showOverlay: false, broadcast: true, reason: 'init' });
+      this._observe();
+      this._fit();
+    }
+
+    _collectSlides() {
+      const assigned = this._slot.assignedElements({ flatten: true });
+      this._slides = assigned.filter((el) => {
+        // Skip template/style/script nodes even if someone slots them.
+        const tag = el.tagName;
+        return tag !== 'TEMPLATE' && tag !== 'SCRIPT' && tag !== 'STYLE';
+      });
+
+      this._slides.forEach((slide, i) => {
+        const n = i + 1;
+        // Determine a label for comment flow: prefer explicit data-label,
+        // then an existing data-screen-label, then first heading, else "Slide".
+        let label = slide.getAttribute('data-label');
+        if (!label) {
+          const existing = slide.getAttribute('data-screen-label');
+          if (existing) {
+            // Strip any leading number the author may have included.
+            label = existing.replace(/^\s*\d+\s*/, '').trim() || existing;
+          }
+        }
+        if (!label) {
+          const h = slide.querySelector('h1, h2, h3, [data-title]');
+          if (h) label = (h.textContent || '').trim().slice(0, 40);
+        }
+        if (!label) label = 'Slide';
+        slide.setAttribute('data-screen-label', `${pad2(n)} ${label}`);
+
+        // Validation attribute for comment flow / auto-checks.
+        if (!slide.hasAttribute('data-om-validate')) {
+          slide.setAttribute('data-om-validate', VALIDATE_ATTR);
+        }
+
+        slide.setAttribute('data-deck-slide', String(i));
+      });
+
+      if (this._totalEl) this._totalEl.textContent = String(this._slides.length || 1);
+      if (this._index >= this._slides.length) this._index = Math.max(0, this._slides.length - 1);
+    }
+
+    _loadNotes() {
+      const tag = document.getElementById('speaker-notes');
+      if (!tag) { this._notes = []; return; }
+      try {
+        const parsed = JSON.parse(tag.textContent || '[]');
+        if (Array.isArray(parsed)) this._notes = parsed;
+      } catch (e) {
+        console.warn('[deck-stage] Failed to parse #speaker-notes JSON:', e);
+        this._notes = [];
+      }
+    }
+
+    _restoreIndex() {
+      // The host's ?slide= param is delivered as a #<int> hash (1-indexed) on
+      // the iframe src. No hash → slide 1; the deck itself keeps no position
+      // state across loads.
+      const h = (location.hash || '').match(/^#(\d+)$/);
+      if (h) {
+        const n = parseInt(h[1], 10) - 1;
+        if (n >= 0 && n < this._slides.length) this._index = n;
+      }
+    }
+
+    _applyIndex({ showOverlay = true, broadcast = true, reason = 'init' } = {}) {
+      if (!this._slides.length) return;
+      const prev = this._prevIndex == null ? -1 : this._prevIndex;
+      const curr = this._index;
+      // Keep the iframe's own hash in sync so an in-iframe location.reload()
+      // (reload banner path in viewer-handle.ts) lands on the current slide,
+      // not the stale deep-link hash from initial load.
+      try { history.replaceState(null, '', '#' + (curr + 1)); } catch (e) {}
+      this._slides.forEach((s, i) => {
+        if (i === curr || (this._scroll && this._seen[i])) s.setAttribute('data-deck-active', '');
+        else s.removeAttribute('data-deck-active');
+      });
+      if (this._countEl) this._countEl.textContent = String(curr + 1);
+      if (this._overlay) { this._overlay.querySelector('.prev').disabled = curr <= 0; this._overlay.querySelector('.next').disabled = curr >= this._slides.length - 1; }
+
+      if (broadcast) {
+        // (1) Legacy: host-window postMessage for speaker-notes renderers.
+        try { window.postMessage({ slideIndexChanged: curr }, '*'); } catch (e) {}
+
+        // (2) In-page CustomEvent on the <deck-stage> element itself.
+        //     Bubbles and composes out of shadow DOM so slide code can listen:
+        //       document.querySelector('deck-stage').addEventListener('slidechange', e => {
+        //         e.detail.index, e.detail.previousIndex, e.detail.total, e.detail.slide, e.detail.reason
+        //       });
+        const detail = {
+          index: curr,
+          previousIndex: prev,
+          total: this._slides.length,
+          slide: this._slides[curr] || null,
+          previousSlide: prev >= 0 ? (this._slides[prev] || null) : null,
+          reason: reason, // 'init' | 'keyboard' | 'click' | 'tap' | 'api'
+        };
+        this.dispatchEvent(new CustomEvent('slidechange', {
+          detail,
+          bubbles: true,
+          composed: true,
+        }));
+      }
+
+      this._prevIndex = curr;
+      if (showOverlay) this._flashOverlay();
+    }
+
+    _flashOverlay() {
+      if (!this._overlay) return;
+      this._overlay.setAttribute('data-visible', '');
+      if (this._hideTimer) clearTimeout(this._hideTimer);
+      this._hideTimer = setTimeout(() => {
+        this._overlay.removeAttribute('data-visible');
+      }, OVERLAY_HIDE_MS);
+    }
+
+    _fit() {
+      if (this._scroll) { this._fitScroll(); return; }
+      if (!this._canvas) return;
+      // PPTX export sets noscale so the DOM capture sees authored-size
+      // geometry, the scaled canvas is in shadow DOM, so the exporter's
+      // resetTransformSelector can't reach .canvas.style.transform directly.
+      if (this.hasAttribute('noscale')) {
+        this._canvas.style.transform = 'none';
+        return;
+      }
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const s = Math.min(vw / this.designWidth, vh / this.designHeight);
+      this._canvas.style.transform = `scale(${s})`;
+    }
+
+    _onResize() { this._fit(); }
+
+    _onMouseMove() {
+      // Keep overlay visible while mouse moves; hide after idle.
+      this._flashOverlay();
+    }
+
+    _onTapBack(e) {
+      e.preventDefault();
+      this._go(this._index - 1, 'tap');
+    }
+
+    _onTapForward(e) {
+      e.preventDefault();
+      this._go(this._index + 1, 'tap');
+    }
+
+    _toggleFullscreen() {
+      const r = document.documentElement;
+      if (!(r.requestFullscreen || r.webkitRequestFullscreen)) {
+        if (this._scroll) { this._fake = true; this._leaveScroll(); }
+        else if (this._fake) { this._fake = false; this._enterScroll(); }
+        this._overlay.toggleAttribute('data-fullscreen', this._fake);
+        return;
+      }
+      const d = document;
+      if (d.fullscreenElement || d.webkitFullscreenElement) {
+        (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+      } else {
+        const el = d.documentElement;
+        (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+      }
+    }
+
+    _onKey(e) {
+      // Ignore when the user is typing.
+      const t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      const key = e.key;
+      let handled = true;
+
+      if (this._scroll) {
+        if (key === 'ArrowRight' || key === 'ArrowDown' || key === 'PageDown') this._scrollStep(1);
+        else if (key === 'ArrowLeft' || key === 'ArrowUp' || key === 'PageUp') this._scrollStep(-1);
+        else if (key === 'f' || key === 'F') this._toggleFullscreen();
+        else if (/^[0-9]$/.test(key)) { const n = key === '0' ? 9 : parseInt(key, 10) - 1; if (n < this._slides.length) this._scrollToSlide(n, true); }
+        else return;
+        e.preventDefault();
+        this._flashOverlay();
+        return;
+      }
+      if (key === 'Escape' && this._fake) { this._toggleFullscreen(); return; }
+
+      if (key === 'ArrowRight' || key === 'PageDown' || key === ' ' || key === 'Spacebar') {
+        this._go(this._index + 1, 'keyboard');
+      } else if (key === 'ArrowLeft' || key === 'PageUp') {
+        this._go(this._index - 1, 'keyboard');
+      } else if (key === 'Home') {
+        this._go(0, 'keyboard');
+      } else if (key === 'End') {
+        this._go(this._slides.length - 1, 'keyboard');
+      } else if (key === 'f' || key === 'F') {
+        this._toggleFullscreen();
+      } else if (/^[0-9]$/.test(key)) {
+        // 1..9 jump to that slide; 0 jumps to 10.
+        const n = key === '0' ? 9 : parseInt(key, 10) - 1;
+        if (n < this._slides.length) this._go(n, 'keyboard');
+      } else {
+        handled = false;
+      }
+
+      if (handled) {
+        e.preventDefault();
+        this._flashOverlay();
+      }
+    }
+
+    _go(i, reason = 'api') {
+      if (!this._slides.length) return;
+      const clamped = Math.max(0, Math.min(this._slides.length - 1, i));
+      if (clamped === this._index) {
+        this._flashOverlay();
+        return;
+      }
+      this._index = clamped;
+      this._applyIndex({ showOverlay: true, broadcast: true, reason });
+    }
+
+    // 스크롤 모드 (slide-library 공통) -------------------------------------
+
+    _isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+
+    /** ?mode=slide, data-mode="slide", noscale, 자동화 브라우저(navigator.webdriver)에서는 발표 모드로 시작한다. ?mode=scroll은 강제로 켠다. */
+    _scrollAllowed() {
+      const q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+      if (!window.IntersectionObserver || q === 'slide' || this.getAttribute('data-mode') === 'slide' || this.hasAttribute('noscale')) return false;
+      return q === 'scroll' || !navigator.webdriver;
+    }
+
+    /** html, body의 스크롤과 바깥 배경은 문서 스타일이라 <head>에 한 번 넣는다. */
+    _syncScrollPageRule() {
+      if (document.getElementById('deck-stage-scroll-page')) return;
+      const tag = document.createElement('style');
+      tag.id = 'deck-stage-scroll-page';
+      tag.textContent = '@media screen { html.sl-scroll { overflow-x: hidden !important; overflow-y: auto !important; height: auto !important; } ' +
+        'html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; } ' +
+        'html.sl-scroll body { overflow: visible !important; height: auto !important; margin: 0 !important; } ' +
+        'html.sl-scroll body::before, html.sl-scroll body::after { display: none !important; } }';
+      document.head.appendChild(tag);
+    }
+
+    _setScroll(on) {
+      const root = document.documentElement;
+      if (on) {
+        this._scroll = true;
+        this.setAttribute('data-scroll', '');
+        root.classList.add('sl-scroll');
+        this._fitScroll();
+        this._observe();
+      } else {
+        this._scroll = false;
+        this.removeAttribute('data-scroll');
+        root.classList.remove('sl-scroll');
+        if (this._io) this._io.disconnect();
+        this._slides.forEach((sl) => { if (sl.hasAttribute('data-sl-bg')) { sl.style.backgroundColor = ''; sl.removeAttribute('data-sl-bg'); } });
+        window.scrollTo(0, 0);
+        this._fit();
+      }
+    }
+
+    _enterScroll() {
+      if (this._scroll || !this._scrollAllowed()) return;
+      const i = this._index;
+      this._setScroll(true);
+      this._applyIndex({ showOverlay: false, broadcast: false });
+      requestAnimationFrame(() => this._scrollToSlide(i, false));
+    }
+
+    _leaveScroll() {
+      if (!this._scroll) return;
+      const i = this._scrollCur();
+      this._setScroll(false);
+      this._index = i;
+      this._applyIndex({ showOverlay: true, broadcast: true, reason: 'api' });
+    }
+
+    _fitScroll() {
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      const vh = (this._svh && this._svh.offsetHeight) || window.innerHeight;
+      const k = (lo, v, hi) => Math.max(lo, Math.min(hi, v));
+      const side = k(12, window.innerWidth * 0.04, 56), pad = k(16, window.innerWidth * 0.04, 56), gap = k(16, window.innerWidth * 0.03, 44);
+      const w = Math.max(120, Math.min(vw - 2 * side, 1600, (vh - 2 * pad) * 16 / 9));
+      this._padPx = pad;
+      this.style.setProperty('--sl-w', w + 'px');
+      this.style.setProperty('--sl-s', String(w / this.designWidth));
+      this.style.setProperty('--sl-pad', pad + 'px');
+      this.style.setProperty('--sl-gap', gap + 'px');
+    }
+
+    _observe() {
+      if (!this._scroll || !window.IntersectionObserver) return;
+      if (!this._io) this._io = new IntersectionObserver(this._onIO, { threshold: [0, 0.2, 0.5] });
+      this._io.disconnect();
+      /* 배경이 투명한 장은 발표 모드의 캔버스 색(보통 흰색)을 깔아 준다. 스크롤 모드에서는 캔버스가 투명하기 때문이다. */
+      const bg = this._canvasBg || '#fff';
+      this._slides.forEach((sl) => {
+        this._io.observe(sl);
+        if (sl.hasAttribute('data-sl-bg') || sl.style.backgroundColor) return;
+        const cs = getComputedStyle(sl);
+        if ((cs.backgroundColor === 'rgba(0, 0, 0, 0)' || cs.backgroundColor === 'transparent') && cs.backgroundImage === 'none') { sl.style.backgroundColor = bg; sl.setAttribute('data-sl-bg', ''); }
+      });
+    }
+
+    /** 장이 처음 화면에 들어오면 data-deck-active를 붙이고 slidechange(reason: 'scroll')를 보낸다. 한 번 붙인 표시는 지우지 않는다. */
+    _onIO(entries) {
+      entries.forEach((en) => {
+        if (!en.isIntersecting || en.intersectionRatio < 0.2) return;
+        const i = this._slides.indexOf(en.target);
+        if (i < 0 || this._seen[i]) return;
+        this._seen[i] = true;
+        en.target.setAttribute('data-deck-active', '');
+        this.dispatchEvent(new CustomEvent('slidechange', { detail: { index: i, previousIndex: -1, total: this._slides.length, slide: en.target, previousSlide: null, reason: 'scroll' }, bubbles: true, composed: true }));
+      });
+    }
+
+    _scrollCur() {
+      const n = this._slides.length;
+      if (!n) return 0;
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) return n - 1;
+      const h = this._slides[0].getBoundingClientRect().height;
+      const line = Math.min(window.innerHeight * 0.3, h * 0.5);
+      let c = 0;
+      for (let i = 0; i < n; i++) { if (this._slides[i].getBoundingClientRect().top <= line) c = i; else break; }
+      return c;
+    }
+
+    _scrollToSlide(i, smooth) {
+      const sl = this._slides[Math.max(0, Math.min(this._slides.length - 1, i))];
+      if (!sl) return;
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const top = sl.getBoundingClientRect().top + window.scrollY - (this._padPx || 0);
+      window.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+    }
+
+    _scrollStep(dir) {
+      const base = this._aim >= 0 && Date.now() - this._aimAt < 700 ? this._aim : this._scrollCur();
+      this._aim = Math.max(0, Math.min(this._slides.length - 1, base + dir));
+      this._aimAt = Date.now();
+      this._scrollToSlide(this._aim, true);
+    }
+
+    _onScroll() {
+      if (!this._scroll || this._ticking) return;
+      this._ticking = requestAnimationFrame(() => {
+        this._ticking = 0;
+        const c = this._scrollCur();
+        if (c !== this._index) {
+          this._index = c;
+          this._prevIndex = c;
+          if (this._countEl) this._countEl.textContent = String(c + 1);
+          if (this._overlay) { this._overlay.querySelector('.prev').disabled = c <= 0; this._overlay.querySelector('.next').disabled = c >= this._slides.length - 1; }
+          try { history.replaceState(null, '', '#' + (c + 1)); } catch (e) {}
+        }
+        this._flashOverlay();
+      });
+    }
+
+    // Public API ------------------------------------------------------------
+
+    /** Current slide index (0-based). */
+    get index() { return this._index; }
+    /** Total slide count. */
+    get length() { return this._slides.length; }
+    /** Programmatically navigate. */
+    goTo(i) { if (this._scroll) this._scrollToSlide(i, true); else this._go(i, 'api'); }
+    next() { this._go(this._index + 1, 'api'); }
+    prev() { this._go(this._index - 1, 'api'); }
+    reset() { this._go(0, 'api'); }
+  }
+
+  if (!customElements.get('deck-stage')) {
+    customElements.define('deck-stage', DeckStage);
+  }
+})();
+</script>
 <style>
   :root {
     --bg: #ECECE8;
@@ -1579,826 +2396,4 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
 </body>
 </html>
-`````
-
-## 부록 B. 형제 파일
-
-부록 A가 같은 폴더에서 불러오는 파일이다. 내용을 고치지 않는다.
-
-### `deck-stage.js`
-
-`````js
-/**
- * <deck-stage>, reusable web component for HTML decks.
- *
- * Handles:
- *  (a) speaker notes, reads <script type="application/json" id="speaker-notes">
- *      and posts {slideIndexChanged: N} to the parent window on nav.
- *  (b) keyboard navigation, ←/→, PgUp/PgDn, Space, Home/End, number keys.
- *  (c) Reset button returns to slide 0; F or the fullscreen button toggles fullscreen.
- *  (d) bottom-right overlay (prev, count, next, fullscreen), fades out on idle.
- *  (e) auto-scaling, inner canvas is a fixed design size (default 1920×1080)
- *      scaled with `transform: scale()` to fit the viewport, letterboxed.
- *      Set the `noscale` attribute to render at authored size (1:1), the
- *      PPTX exporter sets this so its DOM capture sees unscaled geometry.
- *  (f) print, `@media print` lays every slide out as its own page at the
- *      design size, so the browser's Print → Save as PDF produces a clean
- *      one-page-per-slide PDF with no extra setup.
- *
- * Slides are HIDDEN, not unmounted. Non-active slides stay in the DOM with
- * `visibility: hidden` + `opacity: 0`, so their state (videos, iframes,
- * form inputs, React trees) is preserved across navigation.
- *
- * Lifecycle event, the component dispatches a `slidechange` CustomEvent on
- * itself whenever the active slide changes (including the initial mount).
- * The event bubbles and composes out of shadow DOM, so you can listen on
- * the <deck-stage> element or on document:
- *
- *   document.querySelector('deck-stage').addEventListener('slidechange', (e) => {
- *     e.detail.index         // new 0-based index
- *     e.detail.previousIndex // previous index, or -1 on init
- *     e.detail.total         // total slide count
- *     e.detail.slide         // the new active slide element
- *     e.detail.previousSlide // the prior slide element, or null on init
- *     e.detail.reason        // 'init' | 'keyboard' | 'click' | 'tap' | 'api'
- *   });
- *
- * Persistence: none at the deck level. The host app keeps the current slide
- * in its own URL (?slide=) and re-delivers it via location.hash on load, so a
- * bare load with no hash always starts at slide 1.
- *
- * Usage:
- *   <deck-stage width="1920" height="1080">
- *     <section data-label="Title">...</section>
- *     <section data-label="Agenda">...</section>
- *   </deck-stage>
- *
- * Slides are the direct element children of <deck-stage>. Each slide is
- * automatically tagged with:
- *   - data-screen-label="NN Label"   (1-indexed, for comment flow)
- *   - data-om-validate="no_overflowing_text,no_overlapping_text,slide_sized_text"
- */
-
-(() => {
-  const DESIGN_W_DEFAULT = 1920;
-  const DESIGN_H_DEFAULT = 1080;
-  const OVERLAY_HIDE_MS = 1800;
-  const VALIDATE_ATTR = 'no_overflowing_text,no_overlapping_text,slide_sized_text';
-
-  const pad2 = (n) => String(n).padStart(2, '0');
-
-  const stylesheet = `
-    :host([data-fullscreen]) { background: #000 !important; }
-    :host {
-      position: fixed;
-      inset: 0;
-      display: block;
-      background: #000;
-      color: #fff;
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-      overflow: hidden;
-    }
-
-    .stage {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .canvas {
-      position: relative;
-      transform-origin: center center;
-      flex-shrink: 0;
-      background: #fff;
-      will-change: transform;
-    }
-
-    /* Slides live in light DOM (via <slot>) so authored CSS still applies.
-       We absolutely position each slotted child to stack them. */
-    ::slotted(*) {
-      position: absolute !important;
-      inset: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
-      box-sizing: border-box !important;
-      overflow: hidden;
-      opacity: 0;
-      pointer-events: none;
-      visibility: hidden;
-    }
-    ::slotted([data-deck-active]) {
-      opacity: 1;
-      pointer-events: auto;
-      visibility: visible;
-    }
-
-    /* Tap zones for mobile, back/forward thirds like Stories.
-       Transparent, no visible UI, don't block the overlay. */
-    .tapzones {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      z-index: 2147482000;
-      pointer-events: none;
-    }
-    .tapzone {
-      flex: 1;
-      pointer-events: auto;
-      -webkit-tap-highlight-color: transparent;
-    }
-    /* Only activate tap zones on coarse pointers (touch devices). */
-    @media (hover: hover) and (pointer: fine) {
-      .tapzones { display: none; }
-    }
-
-    .overlay {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      transform: translateY(6px) scale(0.96);
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      padding: 4px;
-      background: rgba(20, 20, 20, 0.5);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
-      color: #fff;
-      border-radius: 13px;
-      font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1);
-      z-index: 2147483000;
-      user-select: none;
-    }
-    .overlay[data-visible] {
-      opacity: 1;
-      pointer-events: auto;
-      transform: none;
-    }
-
-    .btn {
-      appearance: none;
-      -webkit-appearance: none;
-      background: transparent;
-      border: 0;
-      margin: 0;
-      padding: 0;
-      font: inherit;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      color: rgba(255,255,255,0.82);
-      transition: background 140ms ease, color 140ms ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
-    .btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
-    .btn:focus { outline: none; }
-    .btn:focus-visible { outline: 2px solid rgba(255,255,255,0.7); outline-offset: 1px; }
-    .btn::-moz-focus-inner { border: 0; }
-    .btn svg { width: 14px; height: 14px; display: block; }
-    .btn.fs .fs-off, .overlay[data-fullscreen] .btn.fs .fs-on { display: none; }
-    .overlay[data-fullscreen] .btn.fs .fs-off { display: block; }
-
-    .count {
-      font-variant-numeric: tabular-nums;
-      color: #fff;
-      padding: 0 4px;
-      min-width: 50px;
-      text-align: center;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-    }
-    .count .sep { margin: 0 4px; }
-
-    .divider {
-      width: 1px;
-      height: 16px;
-      background: rgba(255,255,255,0.2);
-      margin: 0 3px;
-    }
-
-    /* ── 스크롤 모드 (slide-library 공통) ─────────────────────────────────
-       화면에서는 모든 장을 세로로 쌓는다. 장마다 디자인 크기(1920x1080)를 그대로 두고
-       scale만 줄이며, 줄어든 만큼 아래 여백을 음수로 당겨 장 사이 간격(--sl-gap)을 맞춘다.
-       --sl-w, --sl-s, --sl-pad, --sl-gap은 스크립트(_fitScroll)가 정한다. */
-    @media screen {
-      :host([data-scroll]) { position: relative; inset: auto; display: block; background: transparent !important; overflow: visible; color: inherit; }
-      :host([data-scroll]) .stage { position: relative; inset: auto; display: block; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px); }
-      :host([data-scroll]) .canvas { transform: none !important; width: var(--sl-w) !important; height: auto !important; margin: 0 auto; background: none; will-change: auto; display: flex; flex-direction: column; align-items: flex-start; gap: var(--sl-gap); }
-      :host([data-scroll]) ::slotted(*) {
-        position: relative !important; inset: auto !important; flex: none !important;
-        width: var(--deck-design-w) !important; height: var(--deck-design-h) !important;
-        margin: 0 0 calc(var(--deck-design-h) * (var(--sl-s) - 1)) 0 !important;
-        transform: scale(var(--sl-s)) !important; transform-origin: 0 0 !important;
-        opacity: 1 !important; visibility: visible !important; pointer-events: auto;
-        box-shadow: 0 0 0 calc(1px / var(--sl-s)) rgba(255, 255, 255, 0.07), 0 calc(10px / var(--sl-s)) calc(32px / var(--sl-s)) rgba(0, 0, 0, 0.45);
-      }
-      :host([data-scroll]) .tapzones { display: none; }
-    }
-    .svh { position: fixed; top: 0; left: 0; width: 0; height: 100vh; height: 100svh; visibility: hidden; pointer-events: none; }
-
-    /* ── Print: one page per slide, no chrome ────────────────────────────
-       The screen layout stacks every slide at inset:0 inside a scaled
-       canvas; for print we want them in document flow at the authored
-       design size so the browser paginates one slide per sheet. The
-       @page size is set from the width/height attributes via the inline
-       <style id="deck-stage-print-page"> that connectedCallback injects
-       into <head> (the @page at-rule has no effect inside shadow DOM). */
-    @media print {
-      :host {
-        position: static;
-        inset: auto;
-        background: none;
-        overflow: visible;
-        color: inherit;
-      }
-      .stage { position: static; display: block; }
-      .canvas {
-        transform: none !important;
-        width: auto !important;
-        height: auto !important;
-        background: none;
-        will-change: auto;
-      }
-      ::slotted(*) {
-        position: relative !important;
-        inset: auto !important;
-        width: var(--deck-design-w) !important;
-        height: var(--deck-design-h) !important;
-        box-sizing: border-box !important;
-        opacity: 1 !important;
-        visibility: visible !important;
-        pointer-events: auto;
-        break-after: page;
-        page-break-after: always;
-        break-inside: avoid;
-        overflow: hidden;
-      }
-      ::slotted(*:last-child) {
-        break-after: auto;
-        page-break-after: auto;
-      }
-      .overlay, .tapzones { display: none !important; }
-    }
-  `;
-
-  class DeckStage extends HTMLElement {
-    static get observedAttributes() { return ['width', 'height', 'noscale']; }
-
-    constructor() {
-      super();
-      this._root = this.attachShadow({ mode: 'open' });
-      this._index = 0;
-      this._slides = [];
-      this._notes = [];
-      this._hideTimer = null;
-      this._mouseIdleTimer = null;
-
-      this._onKey = this._onKey.bind(this);
-      this._onResize = this._onResize.bind(this);
-      this._onSlotChange = this._onSlotChange.bind(this);
-      this._onMouseMove = this._onMouseMove.bind(this);
-      this._onTapBack = this._onTapBack.bind(this);
-      this._onTapForward = this._onTapForward.bind(this);
-      this._scroll = false;
-      this._fake = false;
-      this._seen = [];
-      this._aim = -1;
-      this._aimAt = 0;
-      this._ticking = 0;
-      this._onScroll = this._onScroll.bind(this);
-      this._onIO = this._onIO.bind(this);
-    }
-
-    get designWidth() {
-      return parseInt(this.getAttribute('width'), 10) || DESIGN_W_DEFAULT;
-    }
-    get designHeight() {
-      return parseInt(this.getAttribute('height'), 10) || DESIGN_H_DEFAULT;
-    }
-
-    connectedCallback() {
-      this._render();
-      this._loadNotes();
-      this._syncPrintPageRule();
-      window.addEventListener('keydown', this._onKey);
-      window.addEventListener('resize', this._onResize);
-      window.addEventListener('mousemove', this._onMouseMove, { passive: true });
-      window.addEventListener('scroll', this._onScroll, { passive: true });
-      this._syncScrollPageRule();
-      this._canvasBg = getComputedStyle(this._canvas).backgroundColor;
-      if (this._scrollAllowed() && !this._isFs()) {
-        this._setScroll(true);
-        const toStart = () => { if (this._scroll) this._scrollToSlide(this._index, false); };
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', toStart, { once: true });
-        else requestAnimationFrame(toStart);
-      }
-      // Initial collection + layout happens via slotchange, which fires on mount.
-    }
-
-    disconnectedCallback() {
-      window.removeEventListener('keydown', this._onKey);
-      window.removeEventListener('resize', this._onResize);
-      window.removeEventListener('mousemove', this._onMouseMove);
-      if (this._hideTimer) clearTimeout(this._hideTimer);
-      if (this._mouseIdleTimer) clearTimeout(this._mouseIdleTimer);
-    }
-
-    attributeChangedCallback() {
-      if (this._canvas) {
-        this._canvas.style.width = this.designWidth + 'px';
-        this._canvas.style.height = this.designHeight + 'px';
-        this._canvas.style.setProperty('--deck-design-w', this.designWidth + 'px');
-        this._canvas.style.setProperty('--deck-design-h', this.designHeight + 'px');
-        this._fit();
-        this._syncPrintPageRule();
-      }
-    }
-
-    _render() {
-      const style = document.createElement('style');
-      style.textContent = stylesheet;
-
-      const stage = document.createElement('div');
-      stage.className = 'stage';
-
-      const canvas = document.createElement('div');
-      canvas.className = 'canvas';
-      canvas.style.width = this.designWidth + 'px';
-      canvas.style.height = this.designHeight + 'px';
-      canvas.style.setProperty('--deck-design-w', this.designWidth + 'px');
-      canvas.style.setProperty('--deck-design-h', this.designHeight + 'px');
-
-      const slot = document.createElement('slot');
-      slot.addEventListener('slotchange', this._onSlotChange);
-      canvas.appendChild(slot);
-      stage.appendChild(canvas);
-
-      // Tap zones (mobile): left third = back, right third = forward.
-      const tapzones = document.createElement('div');
-      tapzones.className = 'tapzones export-hidden';
-      tapzones.setAttribute('aria-hidden', 'true');
-      tapzones.setAttribute('data-noncommentable', '');
-      const tzBack = document.createElement('div');
-      tzBack.className = 'tapzone tapzone--back';
-      const tzMid = document.createElement('div');
-      tzMid.className = 'tapzone tapzone--mid';
-      tzMid.style.pointerEvents = 'none';
-      const tzFwd = document.createElement('div');
-      tzFwd.className = 'tapzone tapzone--fwd';
-      tzBack.addEventListener('click', this._onTapBack);
-      tzFwd.addEventListener('click', this._onTapForward);
-      tapzones.append(tzBack, tzMid, tzFwd);
-
-      // Overlay: compact, solid black, with clickable controls.
-      const overlay = document.createElement('div');
-      overlay.className = 'overlay export-hidden';
-      overlay.setAttribute('role', 'toolbar');
-      overlay.setAttribute('aria-label', 'Deck controls');
-      overlay.setAttribute('data-noncommentable', '');
-      overlay.innerHTML = `
-        <button class="btn prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
-        </button>
-        <span class="count" aria-live="polite"><span class="current">1</span><span class="sep">/</span><span class="total">1</span></span>
-        <button class="btn next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
-        </button>
-        <span class="divider"></span>
-        <button class="btn fs" type="button" aria-label="전체화면" title="전체화면 (F)">
-          <svg class="fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
-          <svg class="fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
-        </button>
-      `;
-
-      overlay.querySelector('.prev').addEventListener('click', () => { if (this._scroll) this._scrollStep(-1); else this._go(this._index - 1, 'click'); });
-      overlay.querySelector('.next').addEventListener('click', () => { if (this._scroll) this._scrollStep(1); else this._go(this._index + 1, 'click'); });
-      overlay.querySelector('.fs').addEventListener('click', (e) => { e.currentTarget.blur(); this._toggleFullscreen(); });
-      const syncFs = () => { const on = !!(document.fullscreenElement || document.webkitFullscreenElement); overlay.toggleAttribute('data-fullscreen', on); this.toggleAttribute('data-fullscreen', on); if (on) this._leaveScroll(); else if (!this._fake) this._enterScroll(); };
-      document.addEventListener('fullscreenchange', syncFs);
-      document.addEventListener('webkitfullscreenchange', syncFs);
-
-      const svh = document.createElement('div');
-      svh.className = 'svh';
-      this._root.append(style, stage, tapzones, overlay, svh);
-      this._svh = svh;
-      this._canvas = canvas;
-      this._slot = slot;
-      this._overlay = overlay;
-      this._countEl = overlay.querySelector('.current');
-      this._totalEl = overlay.querySelector('.total');
-    }
-
-    /** @page must live in the document stylesheet, it's a no-op inside
-     *  shadow DOM. Inject/update a single <head> style tag so the print
-     *  sheet matches the design size and Save-as-PDF yields one slide per
-     *  page with no margins. */
-    _syncPrintPageRule() {
-      const id = 'deck-stage-print-page';
-      let tag = document.getElementById(id);
-      if (!tag) {
-        tag = document.createElement('style');
-        tag.id = id;
-        document.head.appendChild(tag);
-      }
-      tag.textContent =
-        '@page { size: ' + this.designWidth + 'px ' + this.designHeight + 'px; margin: 0; } ' +
-        '@media print { html, body { margin: 0 !important; padding: 0 !important; background: none !important; overflow: visible !important; height: auto !important; } ' +
-        '* { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }';
-    }
-
-    _onSlotChange() {
-      this._collectSlides();
-      this._restoreIndex();
-      this._applyIndex({ showOverlay: false, broadcast: true, reason: 'init' });
-      this._observe();
-      this._fit();
-    }
-
-    _collectSlides() {
-      const assigned = this._slot.assignedElements({ flatten: true });
-      this._slides = assigned.filter((el) => {
-        // Skip template/style/script nodes even if someone slots them.
-        const tag = el.tagName;
-        return tag !== 'TEMPLATE' && tag !== 'SCRIPT' && tag !== 'STYLE';
-      });
-
-      this._slides.forEach((slide, i) => {
-        const n = i + 1;
-        // Determine a label for comment flow: prefer explicit data-label,
-        // then an existing data-screen-label, then first heading, else "Slide".
-        let label = slide.getAttribute('data-label');
-        if (!label) {
-          const existing = slide.getAttribute('data-screen-label');
-          if (existing) {
-            // Strip any leading number the author may have included.
-            label = existing.replace(/^\s*\d+\s*/, '').trim() || existing;
-          }
-        }
-        if (!label) {
-          const h = slide.querySelector('h1, h2, h3, [data-title]');
-          if (h) label = (h.textContent || '').trim().slice(0, 40);
-        }
-        if (!label) label = 'Slide';
-        slide.setAttribute('data-screen-label', `${pad2(n)} ${label}`);
-
-        // Validation attribute for comment flow / auto-checks.
-        if (!slide.hasAttribute('data-om-validate')) {
-          slide.setAttribute('data-om-validate', VALIDATE_ATTR);
-        }
-
-        slide.setAttribute('data-deck-slide', String(i));
-      });
-
-      if (this._totalEl) this._totalEl.textContent = String(this._slides.length || 1);
-      if (this._index >= this._slides.length) this._index = Math.max(0, this._slides.length - 1);
-    }
-
-    _loadNotes() {
-      const tag = document.getElementById('speaker-notes');
-      if (!tag) { this._notes = []; return; }
-      try {
-        const parsed = JSON.parse(tag.textContent || '[]');
-        if (Array.isArray(parsed)) this._notes = parsed;
-      } catch (e) {
-        console.warn('[deck-stage] Failed to parse #speaker-notes JSON:', e);
-        this._notes = [];
-      }
-    }
-
-    _restoreIndex() {
-      // The host's ?slide= param is delivered as a #<int> hash (1-indexed) on
-      // the iframe src. No hash → slide 1; the deck itself keeps no position
-      // state across loads.
-      const h = (location.hash || '').match(/^#(\d+)$/);
-      if (h) {
-        const n = parseInt(h[1], 10) - 1;
-        if (n >= 0 && n < this._slides.length) this._index = n;
-      }
-    }
-
-    _applyIndex({ showOverlay = true, broadcast = true, reason = 'init' } = {}) {
-      if (!this._slides.length) return;
-      const prev = this._prevIndex == null ? -1 : this._prevIndex;
-      const curr = this._index;
-      // Keep the iframe's own hash in sync so an in-iframe location.reload()
-      // (reload banner path in viewer-handle.ts) lands on the current slide,
-      // not the stale deep-link hash from initial load.
-      try { history.replaceState(null, '', '#' + (curr + 1)); } catch (e) {}
-      this._slides.forEach((s, i) => {
-        if (i === curr || (this._scroll && this._seen[i])) s.setAttribute('data-deck-active', '');
-        else s.removeAttribute('data-deck-active');
-      });
-      if (this._countEl) this._countEl.textContent = String(curr + 1);
-      if (this._overlay) { this._overlay.querySelector('.prev').disabled = curr <= 0; this._overlay.querySelector('.next').disabled = curr >= this._slides.length - 1; }
-
-      if (broadcast) {
-        // (1) Legacy: host-window postMessage for speaker-notes renderers.
-        try { window.postMessage({ slideIndexChanged: curr }, '*'); } catch (e) {}
-
-        // (2) In-page CustomEvent on the <deck-stage> element itself.
-        //     Bubbles and composes out of shadow DOM so slide code can listen:
-        //       document.querySelector('deck-stage').addEventListener('slidechange', e => {
-        //         e.detail.index, e.detail.previousIndex, e.detail.total, e.detail.slide, e.detail.reason
-        //       });
-        const detail = {
-          index: curr,
-          previousIndex: prev,
-          total: this._slides.length,
-          slide: this._slides[curr] || null,
-          previousSlide: prev >= 0 ? (this._slides[prev] || null) : null,
-          reason: reason, // 'init' | 'keyboard' | 'click' | 'tap' | 'api'
-        };
-        this.dispatchEvent(new CustomEvent('slidechange', {
-          detail,
-          bubbles: true,
-          composed: true,
-        }));
-      }
-
-      this._prevIndex = curr;
-      if (showOverlay) this._flashOverlay();
-    }
-
-    _flashOverlay() {
-      if (!this._overlay) return;
-      this._overlay.setAttribute('data-visible', '');
-      if (this._hideTimer) clearTimeout(this._hideTimer);
-      this._hideTimer = setTimeout(() => {
-        this._overlay.removeAttribute('data-visible');
-      }, OVERLAY_HIDE_MS);
-    }
-
-    _fit() {
-      if (this._scroll) { this._fitScroll(); return; }
-      if (!this._canvas) return;
-      // PPTX export sets noscale so the DOM capture sees authored-size
-      // geometry, the scaled canvas is in shadow DOM, so the exporter's
-      // resetTransformSelector can't reach .canvas.style.transform directly.
-      if (this.hasAttribute('noscale')) {
-        this._canvas.style.transform = 'none';
-        return;
-      }
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const s = Math.min(vw / this.designWidth, vh / this.designHeight);
-      this._canvas.style.transform = `scale(${s})`;
-    }
-
-    _onResize() { this._fit(); }
-
-    _onMouseMove() {
-      // Keep overlay visible while mouse moves; hide after idle.
-      this._flashOverlay();
-    }
-
-    _onTapBack(e) {
-      e.preventDefault();
-      this._go(this._index - 1, 'tap');
-    }
-
-    _onTapForward(e) {
-      e.preventDefault();
-      this._go(this._index + 1, 'tap');
-    }
-
-    _toggleFullscreen() {
-      const r = document.documentElement;
-      if (!(r.requestFullscreen || r.webkitRequestFullscreen)) {
-        if (this._scroll) { this._fake = true; this._leaveScroll(); }
-        else if (this._fake) { this._fake = false; this._enterScroll(); }
-        this._overlay.toggleAttribute('data-fullscreen', this._fake);
-        return;
-      }
-      const d = document;
-      if (d.fullscreenElement || d.webkitFullscreenElement) {
-        (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-      } else {
-        const el = d.documentElement;
-        (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-      }
-    }
-
-    _onKey(e) {
-      // Ignore when the user is typing.
-      const t = e.target;
-      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-
-      const key = e.key;
-      let handled = true;
-
-      if (this._scroll) {
-        if (key === 'ArrowRight' || key === 'ArrowDown' || key === 'PageDown') this._scrollStep(1);
-        else if (key === 'ArrowLeft' || key === 'ArrowUp' || key === 'PageUp') this._scrollStep(-1);
-        else if (key === 'f' || key === 'F') this._toggleFullscreen();
-        else if (/^[0-9]$/.test(key)) { const n = key === '0' ? 9 : parseInt(key, 10) - 1; if (n < this._slides.length) this._scrollToSlide(n, true); }
-        else return;
-        e.preventDefault();
-        this._flashOverlay();
-        return;
-      }
-      if (key === 'Escape' && this._fake) { this._toggleFullscreen(); return; }
-
-      if (key === 'ArrowRight' || key === 'PageDown' || key === ' ' || key === 'Spacebar') {
-        this._go(this._index + 1, 'keyboard');
-      } else if (key === 'ArrowLeft' || key === 'PageUp') {
-        this._go(this._index - 1, 'keyboard');
-      } else if (key === 'Home') {
-        this._go(0, 'keyboard');
-      } else if (key === 'End') {
-        this._go(this._slides.length - 1, 'keyboard');
-      } else if (key === 'f' || key === 'F') {
-        this._toggleFullscreen();
-      } else if (/^[0-9]$/.test(key)) {
-        // 1..9 jump to that slide; 0 jumps to 10.
-        const n = key === '0' ? 9 : parseInt(key, 10) - 1;
-        if (n < this._slides.length) this._go(n, 'keyboard');
-      } else {
-        handled = false;
-      }
-
-      if (handled) {
-        e.preventDefault();
-        this._flashOverlay();
-      }
-    }
-
-    _go(i, reason = 'api') {
-      if (!this._slides.length) return;
-      const clamped = Math.max(0, Math.min(this._slides.length - 1, i));
-      if (clamped === this._index) {
-        this._flashOverlay();
-        return;
-      }
-      this._index = clamped;
-      this._applyIndex({ showOverlay: true, broadcast: true, reason });
-    }
-
-    // 스크롤 모드 (slide-library 공통) -------------------------------------
-
-    _isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
-
-    /** ?mode=slide, data-mode="slide", noscale, 자동화 브라우저(navigator.webdriver)에서는 발표 모드로 시작한다. ?mode=scroll은 강제로 켠다. */
-    _scrollAllowed() {
-      const q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
-      if (!window.IntersectionObserver || q === 'slide' || this.getAttribute('data-mode') === 'slide' || this.hasAttribute('noscale')) return false;
-      return q === 'scroll' || !navigator.webdriver;
-    }
-
-    /** html, body의 스크롤과 바깥 배경은 문서 스타일이라 <head>에 한 번 넣는다. */
-    _syncScrollPageRule() {
-      if (document.getElementById('deck-stage-scroll-page')) return;
-      const tag = document.createElement('style');
-      tag.id = 'deck-stage-scroll-page';
-      tag.textContent = '@media screen { html.sl-scroll { overflow-x: hidden !important; overflow-y: auto !important; height: auto !important; } ' +
-        'html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; } ' +
-        'html.sl-scroll body { overflow: visible !important; height: auto !important; margin: 0 !important; } ' +
-        'html.sl-scroll body::before, html.sl-scroll body::after { display: none !important; } }';
-      document.head.appendChild(tag);
-    }
-
-    _setScroll(on) {
-      const root = document.documentElement;
-      if (on) {
-        this._scroll = true;
-        this.setAttribute('data-scroll', '');
-        root.classList.add('sl-scroll');
-        this._fitScroll();
-        this._observe();
-      } else {
-        this._scroll = false;
-        this.removeAttribute('data-scroll');
-        root.classList.remove('sl-scroll');
-        if (this._io) this._io.disconnect();
-        this._slides.forEach((sl) => { if (sl.hasAttribute('data-sl-bg')) { sl.style.backgroundColor = ''; sl.removeAttribute('data-sl-bg'); } });
-        window.scrollTo(0, 0);
-        this._fit();
-      }
-    }
-
-    _enterScroll() {
-      if (this._scroll || !this._scrollAllowed()) return;
-      const i = this._index;
-      this._setScroll(true);
-      this._applyIndex({ showOverlay: false, broadcast: false });
-      requestAnimationFrame(() => this._scrollToSlide(i, false));
-    }
-
-    _leaveScroll() {
-      if (!this._scroll) return;
-      const i = this._scrollCur();
-      this._setScroll(false);
-      this._index = i;
-      this._applyIndex({ showOverlay: true, broadcast: true, reason: 'api' });
-    }
-
-    _fitScroll() {
-      const vw = document.documentElement.clientWidth || window.innerWidth;
-      const vh = (this._svh && this._svh.offsetHeight) || window.innerHeight;
-      const k = (lo, v, hi) => Math.max(lo, Math.min(hi, v));
-      const side = k(12, window.innerWidth * 0.04, 56), pad = k(16, window.innerWidth * 0.04, 56), gap = k(16, window.innerWidth * 0.03, 44);
-      const w = Math.max(120, Math.min(vw - 2 * side, 1600, (vh - 2 * pad) * 16 / 9));
-      this._padPx = pad;
-      this.style.setProperty('--sl-w', w + 'px');
-      this.style.setProperty('--sl-s', String(w / this.designWidth));
-      this.style.setProperty('--sl-pad', pad + 'px');
-      this.style.setProperty('--sl-gap', gap + 'px');
-    }
-
-    _observe() {
-      if (!this._scroll || !window.IntersectionObserver) return;
-      if (!this._io) this._io = new IntersectionObserver(this._onIO, { threshold: [0, 0.2, 0.5] });
-      this._io.disconnect();
-      /* 배경이 투명한 장은 발표 모드의 캔버스 색(보통 흰색)을 깔아 준다. 스크롤 모드에서는 캔버스가 투명하기 때문이다. */
-      const bg = this._canvasBg || '#fff';
-      this._slides.forEach((sl) => {
-        this._io.observe(sl);
-        if (sl.hasAttribute('data-sl-bg') || sl.style.backgroundColor) return;
-        const cs = getComputedStyle(sl);
-        if ((cs.backgroundColor === 'rgba(0, 0, 0, 0)' || cs.backgroundColor === 'transparent') && cs.backgroundImage === 'none') { sl.style.backgroundColor = bg; sl.setAttribute('data-sl-bg', ''); }
-      });
-    }
-
-    /** 장이 처음 화면에 들어오면 data-deck-active를 붙이고 slidechange(reason: 'scroll')를 보낸다. 한 번 붙인 표시는 지우지 않는다. */
-    _onIO(entries) {
-      entries.forEach((en) => {
-        if (!en.isIntersecting || en.intersectionRatio < 0.2) return;
-        const i = this._slides.indexOf(en.target);
-        if (i < 0 || this._seen[i]) return;
-        this._seen[i] = true;
-        en.target.setAttribute('data-deck-active', '');
-        this.dispatchEvent(new CustomEvent('slidechange', { detail: { index: i, previousIndex: -1, total: this._slides.length, slide: en.target, previousSlide: null, reason: 'scroll' }, bubbles: true, composed: true }));
-      });
-    }
-
-    _scrollCur() {
-      const n = this._slides.length;
-      if (!n) return 0;
-      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) return n - 1;
-      const h = this._slides[0].getBoundingClientRect().height;
-      const line = Math.min(window.innerHeight * 0.3, h * 0.5);
-      let c = 0;
-      for (let i = 0; i < n; i++) { if (this._slides[i].getBoundingClientRect().top <= line) c = i; else break; }
-      return c;
-    }
-
-    _scrollToSlide(i, smooth) {
-      const sl = this._slides[Math.max(0, Math.min(this._slides.length - 1, i))];
-      if (!sl) return;
-      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const top = sl.getBoundingClientRect().top + window.scrollY - (this._padPx || 0);
-      window.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
-    }
-
-    _scrollStep(dir) {
-      const base = this._aim >= 0 && Date.now() - this._aimAt < 700 ? this._aim : this._scrollCur();
-      this._aim = Math.max(0, Math.min(this._slides.length - 1, base + dir));
-      this._aimAt = Date.now();
-      this._scrollToSlide(this._aim, true);
-    }
-
-    _onScroll() {
-      if (!this._scroll || this._ticking) return;
-      this._ticking = requestAnimationFrame(() => {
-        this._ticking = 0;
-        const c = this._scrollCur();
-        if (c !== this._index) {
-          this._index = c;
-          this._prevIndex = c;
-          if (this._countEl) this._countEl.textContent = String(c + 1);
-          if (this._overlay) { this._overlay.querySelector('.prev').disabled = c <= 0; this._overlay.querySelector('.next').disabled = c >= this._slides.length - 1; }
-          try { history.replaceState(null, '', '#' + (c + 1)); } catch (e) {}
-        }
-        this._flashOverlay();
-      });
-    }
-
-    // Public API ------------------------------------------------------------
-
-    /** Current slide index (0-based). */
-    get index() { return this._index; }
-    /** Total slide count. */
-    get length() { return this._slides.length; }
-    /** Programmatically navigate. */
-    goTo(i) { if (this._scroll) this._scrollToSlide(i, true); else this._go(i, 'api'); }
-    next() { this._go(this._index + 1, 'api'); }
-    prev() { this._go(this._index - 1, 'api'); }
-    reset() { this._go(0, 'api'); }
-  }
-
-  if (!customElements.get('deck-stage')) {
-    customElements.define('deck-stage', DeckStage);
-  }
-})();
 `````

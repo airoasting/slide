@@ -140,7 +140,7 @@ compatibility: 추출 모드에 한해 PDF(네이티브 읽기 + 페이지 렌�
 
 **차트 모드**
 - `references/chart-rules.md`: 차트 고르기, spec 쓰기, 덱에 넣는 법, 라이선스 표기.
-- `docs/charts/index.json`: 50종 차트 목록. `docs/charts/charts.js`: 차트별 spec 예시. `docs/charts/index.html`: 사이트의 차트 메뉴.
+- `docs/charts/index.json`: 50종 차트 목록. `docs/charts/charts.js`: 차트별 spec 예시. `docs/charts/index.html`: 사이트의 차트 메뉴. `docs/charts/prompts/<id>.md`: 사이트에서 복사해 가는 단독 프롬프트로, 스킬은 읽지 않는다(`scripts/build-chart-prompts.mjs`가 만든다).
 
 **추출 모드**
 - `references/prompt-template.md`: §1~§10 골격과 섹션별 채움 지침 (작업 전 필독).

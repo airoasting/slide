@@ -125,7 +125,7 @@
   <div class="chart-howto">
   <ol>
     <li>차트를 골라 <b>프롬프트 복사</b>를 누릅니다.</li>
-    <li>AI 채팅에 붙여 넣고 맨 끝 <b>내 데이터:</b> 뒤에 엑셀 표를 붙이면 같은 모양으로 다시 그려 줍니다.</li>
+    <li>AI 채팅에 붙여 넣고 맨 끝 <b>내 데이터</b> 아래에 엑셀 표를 붙이면 같은 모양으로 다시 그려 줍니다. 프롬프트 하나에 필요한 것이 모두 들어 있습니다.</li>
     <li>슬라이드에 넣을 때는 템플릿 이름도 함께 말합니다. 예: “전략 컨설팅 보고서 5번 슬라이드에 이 차트로”. <b>차트 코드 복사</b>는 차트 설정(JSON)만 복사하는 버튼으로, 개발자에게 넘길 때 씁니다.</li>
   </ol>
   </div>
@@ -216,22 +216,23 @@
   syncChips();
   document.getElementById('searchInput').addEventListener('input', function (e) { state.q = e.target.value.trim(); draw(); });
 
-  /* 프롬프트 */
-  function promptFor(c) {
-    return [
-      '아래 차트와 같은 모양으로 내 데이터를 그려 줘.',
-      '',
-      '- 차트: ' + c.name + ' (ztd-charts type: ' + c.type + ')',
-      '- 잘 맞는 경우: ' + c.useWhen,
-      '- 그리는 법: HTML 파일 하나로 만든다. <script src="https://slide.airoasting.com/vendor/slide-charts.js"><\/script>를 넣고, <div data-slide-chart>{차트 코드}</div> 안에 아래 차트 코드 형식 그대로 데이터만 바꿔 넣는다.',
-      '- 규칙: card.title은 명사구, card.takeaway는 데이터에서 다시 계산되는 결론 한 문장(~함·~임)으로 쓴다. 결론을 담은 항목 하나만 options.highlight로 강조한다. 숫자 단위를 적는다.',
-      '- 슬라이드에 넣을 때: 슬라이드 라이브러리 템플릿의 차트 자리에 같은 div를 넣고 템플릿 색을 따른다.',
-      '',
-      '차트 코드(JSON) 예시:',
-      JSON.stringify(c.spec, null, 2),
-      '',
-      '내 데이터:'
-    ].join('\n');
+  /* 프롬프트: 차트마다 완성 HTML까지 담은 글이 prompts/에 있다(scripts/build-chart-prompts.mjs).
+     누른 뒤에 받아 오면 사파리가 복사를 막으므로, 카드가 화면에 들어올 때 미리 받아 둔다. */
+  var PROMPTS = {};
+  function loadPrompt(c) {
+    return PROMPTS[c.id] || (PROMPTS[c.id] = fetch('./prompts/' + c.id + '.md', { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (t) { PROMPTS[c.id].text = t; return t; }).catch(function (e) { delete PROMPTS[c.id]; throw e; }));
+  }
+  function copyPrompt(c, btn) {
+    var ready = PROMPTS[c.id] && PROMPTS[c.id].text, label = '프롬프트 복사';
+    if (ready) return copy(ready, btn, label);
+    btn.textContent = '불러오는 중';
+    loadPrompt(c).then(function (t) { copy(t, btn, label); }, function () {
+      btn.textContent = '다시 눌러 주세요';
+      setTimeout(function () { btn.textContent = label; }, 1600);
+    });
   }
   function copy(text, btn, label) {
     function done() { btn.classList.add('done'); btn.textContent = '복사됨'; setTimeout(function () { btn.classList.remove('done'); btn.textContent = label; }, 1600); }
@@ -262,6 +263,7 @@
   function render(box) {
     watchTake(box);
     var c = LIB[+box.dataset.i];
+    loadPrompt(c).catch(function () {});
     var h = OPTS.height;
     function draw() { try { window.SlideCharts.render(box, c.spec, Object.assign({}, OPTS, { height: h })); } catch (e) { console.error(c.id, e); } }
     function slack() {
@@ -338,7 +340,7 @@
         '</div>' +
         '<div class="actions"><button class="btn" type="button" data-act="prompt">프롬프트 복사</button>' +
         '<button class="btn ghost" type="button" data-act="spec" title="차트를 그리는 설정(JSON)만 복사합니다. 개발자에게 넘길 때 씁니다.">차트 코드 복사</button></div>';
-      el.querySelector('[data-act="prompt"]').addEventListener('click', function (e) { copy(promptFor(c), e.currentTarget, '프롬프트 복사'); });
+      el.querySelector('[data-act="prompt"]').addEventListener('click', function (e) { copyPrompt(c, e.currentTarget); });
       el.querySelector('[data-act="spec"]').addEventListener('click', function (e) { copy(JSON.stringify(c.spec, null, 2), e.currentTarget, '차트 코드 복사'); });
       grid.appendChild(el);
       fitLine(el.querySelector('.card-tagline'));

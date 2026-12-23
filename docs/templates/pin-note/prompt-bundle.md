@@ -2,7 +2,7 @@
 
 ## 0. 이 문서를 받았을 때 먼저 할 일
 
-이 문서 하나에 `메모 보드 발표(Pinned Note Deck)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다. 예외는 §0.1에 적은 차트 50종 페이지 하나다.
+이 문서 하나에 `메모 보드 발표(Pinned Note Deck)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다.
 
 1. 덱은 부록 A의 HTML을 복제해서 만든다. 바꾸는 것은 텍스트, 숫자, 차트 값, 슬라이드 수다. `<style>`의 CSS, 클래스 이름, 장식 요소, 스크립트는 그대로 둔다.
 2. 본문 규칙만 보고 CSS를 새로 쓰지 않는다. 본문에는 클래스 이름만 있고, 그 모양을 그리는 CSS는 부록 A에만 있다.
@@ -10,13 +10,16 @@
 4. 이미 만든 다른 덱을 이 디자인으로 바꿔 달라는 요청이면, 그 덱의 HTML 구조를 재사용하지 않는다. 제목, 숫자, 출처 같은 내용만 뽑아 부록 A의 레이아웃에 다시 채운다.
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
-7. 슬라이드는 16:9다. 부록 A의 `<deck-stage>`가 1920×1080 화면을 창 크기에 맞춰 줄이고 남는 곳은 검정으로 칠한다. 우측 하단 조작 바(이전, 쪽수, 다음, 전체화면)를 그대로 둔다. 화면에서는 모든 장이 세로로 쌓여 스크롤로 넘기고, 전체화면(F 키)에서 한 장씩 발표한다. 이 동작은 부록의 deck-stage.js가 맡는다. 새 슬라이드는 1920×1080 px 기준으로 그린다.
+7. 슬라이드는 16:9다. 부록 A의 `<deck-stage>`가 1920×1080 화면을 창 크기에 맞춰 줄이고 남는 곳은 검정으로 칠한다. 우측 하단 조작 바(이전, 쪽수, 다음, 전체화면)를 그대로 둔다. 화면에서는 모든 장이 세로로 쌓여 스크롤로 넘기고, 전체화면(F 키)에서 한 장씩 발표한다. 이 동작은 부록 A 안에 든 deck-stage 스크립트가 맡는다. 새 슬라이드는 1920×1080 px 기준으로 그린다.
 8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
-12. 부록 A는 `deck-stage.js`와 `styles.css`를 불러온다. 이 파일은 부록 B에 있다. 결과 HTML 옆에 같은 이름으로 함께 저장한다. 파일 하나로 내야 하는 환경이면 해당 태그를 부록 B의 내용을 담은 인라인 `<script>`나 `<style>`로 바꾼다.
-13. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
+12. 본문에 나오는 `deck-stage.js`와 `styles.css`는 부록 A 안에 이미 들어 있다. 본문에 이 파일을 불러오는 태그를 그대로 두라는 말이 있어도, 결과물에는 불러오는 태그가 아니라 부록 A의 내용을 그대로 둔다. 결과는 이것까지 담은 HTML 한 파일이다.
+13. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가상 데이터임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.
+14. 결과를 한 번에 낼 분량이 걱정되면 쓰지 않는 슬라이드의 HTML은 뺀다. `<style>`과 스크립트는 줄이거나 "나머지는 같음"이라고 생략하지 않는다. 답이 중간에 끊기면 "이어서"라는 말에 끊긴 글자부터 계속 쓴다. 파일을 다룰 수 있는 환경이면 부록 A를 파일로 저장한 뒤 고친다.
+15. 스크립트를 새로 더할 때는 전체를 `(() => { ... })()` 안에 넣는다. 바깥에 `const top`, `name`, `status`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.
+16. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
 
 ## 0.1 차트와 비주얼 고르기
 
@@ -32,7 +35,7 @@
    - 숫자 하나가 결론일 때: 큰 숫자 카드
    - 항목별 상태나 등급: 표, 하비볼, 히트맵
 3. 슬라이드마다 서로 다른 차트나 비주얼을 써서 넘길 때마다 구분되게 한다. 시사점이 여러 개여도 같은 막대 차트를 반복하지 않는다. 이웃한 두 슬라이드는 같은 차트 형태나 같은 레이아웃을 쓰지 않는다. 예외는 배치 틀이다. 왼쪽 차트와 오른쪽 지표 카드처럼 같은 분할 틀이라도 그 안의 차트 종류가 다르면 이웃에 둘 수 있다. 템플릿 본문이 이웃 장의 예외를 따로 정해 두었으면 본문을 따른다. 같은 차트 형태가 꼭 필요하면 정렬, 강조할 막대, 주석 위치를 바꿔 결론이 다르게 보이게 한다.
-4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리는 쓰지 않는다. 예외는 슬라이드 라이브러리의 차트 50종(https://slide.airoasting.com/charts/) 하나뿐이다. 본문에 "외부 차트 라이브러리를 쓰지 않는다"는 규칙이 있어도 이 페이지는 예외이고, 그 카드가 템플릿과 어울릴 때만 쓴다.
+4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리와 외부 스크립트는 쓰지 않는다. 본문에 차트 50종이나 `slide-charts.js`를 불러오는 규칙이 있어도 따르지 않는다. 사용자가 차트 프롬프트를 함께 붙였으면 그 안의 완성 HTML을 옮겨 오고, 색은 이 템플릿의 색으로 바꾼다.
 5. 액센트 색은 결론을 보여 주는 값 하나나 한 묶음에만 준다. 나머지는 템플릿의 중립색으로 둔다.
 6. 차트 위 제목에는 결론을 쓴다. 다만 장의 헤드라인이 결론을 말하는 템플릿에서는 헤드라인이 그 역할을 하며, 차트 안에 결론 제목을 따로 두지 않는다. 축이나 범례에는 단위를, 슬라이드 아래에는 출처를 적는다.
 
@@ -538,501 +541,719 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 <title>메모 보드 발표 - AI ROASTING</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-<link rel="stylesheet" href="styles.css" />
-<script src="deck-stage.js"></script>
+<style>
+:root {
+  --paper:    #EFE56A;
+  --paper-2:  #F5ECA0;
+  --paper-3:  #E8D85A;
+  --cream:    #F8F1D6;
+  --kraft:    #C9A66B;
+  --ink:      #1F3A8A;
+  --ink-soft: #2D4FB8;
+  --ink-line: #3457C4;
+  --black:    #0E1430;
+  --red:      #C2342B;
+  --olive:    #6B7A2E;
+  --orange:   #D8702A;
+}
 
-<!-- reusable safety pin svg, used via <use href="#pin"> -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <!-- closed safety pin: coil on right, shaft sweeping left, clasp cap on the left holding the point -->
-    <symbol id="pin" viewBox="0 0 360 110">
-      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-        <!-- coiled spring (one continuous loop) -->
-        <path d="M312 38 C 296 32, 290 50, 304 58 C 320 66, 340 60, 342 44 C 344 28, 322 18, 300 24"/>
-        <!-- top shaft running from coil to clasp -->
-        <path d="M300 24 C 240 14, 140 14, 70 30"/>
-        <!-- bottom shaft (the part holding the point) curving back under -->
-        <path d="M312 56 C 250 78, 150 82, 80 70"/>
-        <!-- clasp cap (oval) covering where the two shafts meet on the left -->
-        <ellipse cx="58" cy="50" rx="24" ry="14"/>
-      </g>
-    </symbol>
+html, body { margin:0; padding:0; background:#1a1a1a; }
+body { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: var(--ink); word-break: keep-all; }
+deck-stage { background: #1a1a1a; }
 
-    <!-- open safety pin: clasp lifted, sharp point exposed pointing left -->
-    <symbol id="pin-open" viewBox="0 0 360 130">
-      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-        <!-- coiled spring -->
-        <path d="M312 48 C 296 42, 290 60, 304 68 C 320 76, 340 70, 342 54 C 344 38, 322 28, 300 34"/>
-        <!-- top shaft -->
-        <path d="M300 34 C 240 24, 140 24, 70 40"/>
-        <!-- bottom shaft (the pointed one), now extending past where the clasp would be, into a sharp point -->
-        <path d="M312 66 C 250 90, 150 96, 80 86 L 24 78 L 38 70 M24 78 L 38 88"/>
-        <!-- clasp, lifted above where the point used to sit -->
-        <ellipse cx="82" cy="32" rx="22" ry="12" transform="rotate(-18 82 32)"/>
-      </g>
-    </symbol>
+section.slide {
+  background:
+    radial-gradient(120% 90% at 20% 10%, rgba(255,255,255,.18), transparent 60%),
+    radial-gradient(140% 100% at 80% 95%, rgba(0,0,0,.05), transparent 55%),
+    var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+  position: relative;
+}
+section.slide.cream { background:
+    radial-gradient(120% 90% at 20% 10%, rgba(255,255,255,.5), transparent 60%),
+    var(--cream); }
+section.slide.deep  { background:
+    radial-gradient(120% 90% at 30% 10%, rgba(255,255,255,.18), transparent 60%),
+    var(--paper-3); }
+section.slide.ink {
+  background:
+    radial-gradient(120% 90% at 20% 10%, rgba(255,255,255,.06), transparent 60%),
+    var(--ink);
+  color: var(--paper);
+}
 
-    <!-- arrow for process flow -->
-    <symbol id="arr" viewBox="0 0 32 32">
-      <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M6 16 H26 M19 9 L26 16 L19 23"/>
-      </g>
-    </symbol>
+/* paper grain */
+section.slide::before {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  opacity: .35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.45  0 0 0 0 0.2  0 0 0 .25 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+section.slide.ink::before { opacity: .25; mix-blend-mode: screen; }
 
-    <!-- small inline mark for the top-chrome lockup -->
-    <symbol id="mark" viewBox="0 0 32 16">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="26" cy="8" r="5"/>
-        <path d="M21 8 H 6 M6 5 L 3 8 L 6 11"/>
-      </g>
-    </symbol>
-  </defs>
-</svg>
+/* chrome */
+.top {
+  position: absolute; top: 44px; left: 64px; right: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-weight: 500; font-size: 18px;
+  letter-spacing: .12em; text-transform: uppercase; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.top .lockup { display: flex; align-items: center; gap: 14px; }
+.top .lockup svg { width: 32px; height: 16px; }
+.top .meta { display: flex; gap: 36px; opacity: .7; }
+section.slide.ink .top { color: var(--paper); }
 
-<script type="application/json" id="speaker-notes">[]</script>
-<style id="sl-print">
-  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
-  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+.footer {
+  position: absolute; left: 64px; right: 64px; bottom: 36px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-weight: 500; font-size: 18px;
+  letter-spacing: .14em; text-transform: uppercase;
+  opacity: .65; font-variant-numeric: tabular-nums;
+}
+section.slide.ink .footer { color: var(--paper); opacity: .75; }
+
+.scribble {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: var(--ink);
+  line-height: 1.05; font-weight: 600;
+}
+
+.stamp {
+  display: inline-block;
+  border: 3px solid var(--red);
+  color: var(--red);
+  padding: 6px 16px;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  transform: rotate(-4deg); font-variant-numeric: tabular-nums;
+}
+
+/* ============ 01 COVER ============ */
+.s-cover { padding: 0; }
+.s-cover .stage {
+  position: absolute; inset: 0;
+  padding: 110px 64px 80px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 24px;
+  z-index: 2;
+}
+.s-cover .super {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 18px; letter-spacing: .22em; text-transform: uppercase;
+  opacity: .85; font-variant-numeric: tabular-nums;
+}
+.s-cover h1 {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 196px;
+  line-height: .88;
+  letter-spacing: -.04em;
+  color: var(--ink);
+  margin: 0;
+  align-self: center;
+  max-width: 14ch;
+}
+.s-cover h1 em {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  color: var(--ink);
+  font-size: 1.05em;
+  letter-spacing: -.005em;
+}
+.s-cover .pin-1 {
+  position: absolute; top: 130px; right: 80px;
+  width: 420px; transform: rotate(-8deg);
+  color: var(--ink); z-index: 1;
+}
+.s-cover .pin-2 {
+  position: absolute; bottom: 200px; right: 140px;
+  width: 360px; transform: rotate(14deg);
+  color: var(--ink); z-index: 1;
+}
+.s-cover .handwritten {
+  position: absolute;
+  right: 80px; bottom: 360px;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 38px;
+  line-height: 1.1;
+  color: var(--ink);
+  transform: rotate(-3deg);
+  transform-origin: right bottom;
+  text-align: right;
+  z-index: 3; font-weight: 600;
+}
+.s-cover .handwritten .underline {
+  border-bottom: 2px solid var(--ink);
+}
+.s-cover .row {
+  display: flex; align-items: end; justify-content: space-between;
+  gap: 32px;
+}
+.s-cover .row .who {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
+  font-size: 18px; letter-spacing: .18em; text-transform: uppercase; font-variant-numeric: tabular-nums;
+}
+.s-cover .row .who small {
+  display: block; font-size: 18px; opacity: .7; margin-top: 6px; letter-spacing: .14em;
+}
+.s-cover .row .date {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
+  font-size: 18px; letter-spacing: .18em; text-transform: uppercase;
+  text-align: right; font-variant-numeric: tabular-nums;
+}
+
+/* ============ 02 AGENDA ============ */
+.s-agenda h2 {
+  position: absolute; left: 64px; top: 110px;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 96px; line-height: .92; letter-spacing: -.03em;
+  margin: 0; color: var(--ink);
+}
+.s-agenda h2 em {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-style: normal; font-weight: 700;
+}
+.s-agenda .list {
+  position: absolute; left: 64px; right: 64px; top: 340px; bottom: 100px;
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 40px 48px;
+}
+/* 아젠다 항목: 항목마다 핀으로 꽂은 메모지 박스 하나 */
+.s-agenda .row {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  background: var(--cream);
+  border: 1.5px solid var(--ink); border-radius: 4px;
+  box-shadow: 5px 6px 0 0 var(--ink);
+  padding: 40px 36px 30px;
+}
+.s-agenda .row:nth-child(2) { background: var(--paper-2); }
+.s-agenda .row:nth-child(3) { background: #FBE6A4; transform: rotate(.6deg); }
+.s-agenda .row .num {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 28px; letter-spacing: .04em; font-variant-numeric: tabular-nums;
+}
+.s-agenda .row .lab {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 600;
+  font-size: 44px; letter-spacing: -.02em; line-height: 1.1;
+}
+.s-agenda .row .pin {
+  position: absolute; top: -16px; left: 28px;
+  width: 110px; height: 32px; color: var(--ink);
+  transform: rotate(-10deg);
+}
+.s-agenda .row .meta {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
+  font-size: 20px; letter-spacing: .06em;
+  opacity: .75; font-variant-numeric: tabular-nums;
+}
+
+/* ============ 03 NOTECARDS ============ */
+.s-notes .head { position: absolute; left: 64px; right: 64px; top: 110px; }
+.s-notes h2 {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 84px; line-height: .92; letter-spacing: -.03em; margin: 0;
+}
+.s-notes h2 em { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-style: normal; font-weight: 600; }
+.s-notes .sub {
+  margin-top: 14px;
+  font-size: 22px; line-height: 1.45; max-width: 60ch; opacity: .85;
+}
+.s-notes .grid {
+  position: absolute; left: 64px; right: 64px; top: 430px; bottom: 100px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+}
+.s-notes .card {
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 36px 28px 28px;
+  display: flex; flex-direction: column;
+  position: relative;
+  box-shadow: 5px 6px 0 0 var(--ink);
+}
+.s-notes .card.alt  { background: var(--paper-2); }
+.s-notes .card.alt2 { background: #FBE6A4; transform: rotate(.6deg); }
+.s-notes .card .pin {
+  position: absolute; top: -16px; left: 28px;
+  width: 110px; height: 32px;
+  color: var(--ink);
+  transform: rotate(-10deg);
+}
+.s-notes .card .num {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
+  font-size: 18px; letter-spacing: .2em; text-transform: uppercase;
+  opacity: .65; margin-top: 8px; font-variant-numeric: tabular-nums;
+}
+.s-notes .card h3 {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 38px; line-height: 1.02; letter-spacing: -.02em;
+  margin: 14px 0 16px;
+}
+.s-notes .card p { font-size: 20px; line-height: 1.45; margin: 0; }
+.s-notes .card .scribble {
+  margin-top: auto; padding-top: 18px;
+  font-size: 32px; line-height: 1.05;
+  transform: rotate(-1.5deg);
+  transform-origin: left;
+}
+.s-notes .card .scribble .underline { border-bottom: 2px solid var(--ink); }
+
+/* ============ 04 SECTION DIVIDER (ink) ============ */
+.s-sec { padding: 0; }
+.s-sec .marker {
+  position: absolute; left: 64px; top: 110px;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
+  font-size: 18px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--paper); opacity: .8; font-variant-numeric: tabular-nums;
+}
+.s-sec .label {
+  position: absolute; right: 64px; top: 110px;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
+  font-size: 18px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--paper); opacity: .8; text-align: right; font-variant-numeric: tabular-nums;
+}
+.s-sec h2 {
+  position: absolute;
+  left: 64px; right: 480px; bottom: 180px;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 168px; line-height: .88; letter-spacing: -.04em;
+  color: var(--paper); margin: 0;
+}
+.s-sec h2 em {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-style: normal; color: var(--paper); font-weight: 600;
+}
+.s-sec .pin-big {
+  position: absolute; right: 64px; top: 280px;
+  width: 640px; color: var(--paper);
+  transform: rotate(-14deg); opacity: .85;
+}
+.s-sec .scribble {
+  position: absolute; left: 64px; bottom: 90px;
+  font-size: 36px; color: var(--paper); opacity: .9;
+  transform: rotate(-2deg);
+}
+
+/* ============ 05 NOTICE (text-dense) ============ */
+.s-notice .head {
+  position: absolute; left: 64px; right: 64px; top: 110px;
+  display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: start;
+}
+.s-notice .head .pre {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
+  font-size: 18px; letter-spacing: .2em; text-transform: uppercase;
+  border-right: 2px solid var(--ink);
+  padding-right: 28px; padding-top: 14px;
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.s-notice .head h2 {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 50px; line-height: 1.05; letter-spacing: -.02em; margin: 0;
+}
+.s-notice .head h2 em { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-style: normal; font-weight: 600; }
+.s-notice .grid {
+  position: absolute; left: 64px; right: 64px; top: 320px; bottom: 90px;
+  display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 28px;
+}
+.s-notice .col {
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 28px 28px 24px;
+  display: flex; flex-direction: column; gap: 14px;
+  box-shadow: 4px 5px 0 0 var(--ink);
+}
+.s-notice .col.b { background: var(--paper-2); }
+.s-notice .col h3 {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 28px; letter-spacing: -.01em;
+  border-bottom: 1.5px solid var(--ink); padding-bottom: 12px; margin: 0;
+}
+.s-notice .col .meta {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 600;
+  font-size: 38px; line-height: 1.05;
+}
+.s-notice .col p { font-size: 19px; line-height: 1.5; margin: 0; }
+.s-notice .col ul { margin: 0; padding-left: 20px; font-size: 19px; line-height: 1.45; }
+.s-notice .col ul li { margin-bottom: 8px; }
+.s-notice .col .src {
+  margin-top: auto;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
+  font-weight: 400; font-size: 14.4px; letter-spacing: .04em; /* 주석과 출처는 12px(1600 기준) */
+  border-top: 1px dashed rgba(31,58,138,.45); padding-top: 10px; opacity: .7; font-variant-numeric: tabular-nums;
+}
+
+/* ============ 06 CHART ============ */
+.s-chart { padding: 0; }
+.s-chart .left {
+  position: absolute; left: 64px; top: 200px; bottom: 110px; width: 600px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+.s-chart .left h2 {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 110px; line-height: .9; letter-spacing: -.035em; margin: 0;
+  color: var(--paper);
+}
+.s-chart .left h2 em { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-style: normal; color: var(--paper); font-weight: 600; }
+.s-chart .left p { font-size: 21px; line-height: 1.5; color: var(--paper); opacity: .85; max-width: 36ch; }
+.s-chart .left .legend { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+.s-chart .left .legend .li {
+  display: flex; align-items: center; gap: 14px;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
+  font-size: 18px; letter-spacing: .12em; text-transform: uppercase; color: var(--paper); font-variant-numeric: tabular-nums;
+}
+.s-chart .left .legend .li i { width: 32px; height: 4px; }
+.s-chart .right {
+  position: absolute; right: 64px; top: 180px; bottom: 110px; left: 720px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 28px 32px 24px 76px;
+  display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: 6px 7px 0 0 rgba(239,229,106,.25);
+}
+.s-chart .right .yhead {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
+  font-size: 18px; letter-spacing: .16em; text-transform: uppercase;
+  margin-bottom: 8px; opacity: .7; font-variant-numeric: tabular-nums;
+}
+.s-chart .plot { flex: 1; min-height: 0; position: relative;
+  border-left: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+.s-chart .plot .gline { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(31,58,138,.25); }
+.s-chart .plot .yticks {
+  position: absolute; left: -48px; top: 0; bottom: 0;
+  display: flex; flex-direction: column; justify-content: space-between;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500; font-size: 18px; font-variant-numeric: tabular-nums;
+}
+.s-chart .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.s-chart .right .xticks {
+  display: flex; justify-content: space-between; padding-top: 8px;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500; font-size: 18px; letter-spacing: .1em; font-variant-numeric: tabular-nums;
+}
+.s-chart .pin-deco {
+  position: absolute; top: 110px; right: 60px;
+  width: 240px; color: var(--paper);
+  transform: rotate(20deg); opacity: .35;
+}
+
+/* ============ 07 PROCESS (5 pinned cards) ============ */
+.s-process .head {
+  position: absolute; left: 64px; right: 64px; top: 110px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 40px;
+}
+.s-process .head h2 {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 88px; line-height: .9; letter-spacing: -.035em; margin: 0;
+}
+.s-process .head h2 em { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-style: normal; font-weight: 600; }
+.s-process .head .sub {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 19px; line-height: 1.5; max-width: 36ch; opacity: .85; margin-top: 12px;
+}
+.s-process .flow {
+  position: absolute; left: 64px; right: 64px; top: 460px; bottom: 200px;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px;
+}
+.s-process .node {
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 32px 22px 22px;
+  display: flex; flex-direction: column; gap: 8px; position: relative;
+  box-shadow: 4px 5px 0 0 var(--ink);
+}
+.s-process .node.alt  { background: var(--paper-2); }
+.s-process .node.alt2 { background: #FBE6A4; }
+.s-process .node .pin {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%) rotate(-6deg);
+  width: 96px; height: 28px; color: var(--ink);
+}
+.s-process .node .n {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 70px; line-height: .9; color: var(--ink);
+}
+.s-process .node h3 {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 28px; line-height: 1.05; letter-spacing: -.015em; margin: 0;
+}
+.s-process .node p { font-size: 18px; line-height: 1.4; margin: 0; }
+.s-process .node .arr {
+  position: absolute; right: -25px; top: 50%; transform: translateY(-50%);
+  width: 28px; height: 28px; z-index: 2; color: var(--ink);
+}
+.s-process .node:last-child .arr { display: none; }
+.s-process .timeline {
+  position: absolute; left: 64px; right: 64px; bottom: 110px; height: 48px;
+  background: transparent;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  padding: 0 24px; display: flex; align-items: center; justify-content: space-between;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
+  font-size: 18px; letter-spacing: .12em; text-transform: uppercase; font-variant-numeric: tabular-nums;
+}
+
+/* ============ 08 LEDGER (comparison) ============ */
+.s-matrix .head {
+  position: absolute; left: 64px; right: 64px; top: 110px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 40px;
+}
+.s-matrix .head h2 {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 88px; line-height: .9; letter-spacing: -.035em; margin: 0;
+}
+.s-matrix .head h2 em { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-style: normal; font-weight: 600; }
+.s-matrix .head .sub {
+  font-size: 19px; line-height: 1.5; max-width: 36ch; opacity: .85; margin-top: 12px;
+}
+.s-matrix .table {
+  position: absolute; left: 64px; right: 64px; top: 460px; bottom: 110px;
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  grid-auto-rows: 1fr; overflow: hidden;
+  box-shadow: 5px 6px 0 0 var(--ink);
+}
+.s-matrix .cell {
+  padding: 18px 22px; display: flex; align-items: center;
+  font-size: 21px; line-height: 1.35;
+  border-bottom: 1.5px solid rgba(31,58,138,.5);
+  border-right: 1.5px solid rgba(31,58,138,.5);
+}
+.s-matrix .cell:nth-child(4n) { border-right: 0; }
+.s-matrix .cell.last { border-bottom: 0; }
+.s-matrix .cell.head-row {
+  background: var(--ink); color: var(--paper);
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 22px; letter-spacing: -.005em;
+  border-right-color: rgba(239,229,106,.3);
+}
+.s-matrix .cell.row-label {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 24px; letter-spacing: -.01em;
+}
+.s-matrix .pill {
+  display: inline-block;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 600;
+  font-size: 28px; line-height: 1;
+  padding: 4px 14px; border-radius: 999px;
+  border: 1.5px solid var(--ink);
+}
+.s-matrix .pill.yes  { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.s-matrix .pill.part { background: var(--paper-2); color: var(--ink); }
+.s-matrix .pill.no   {
+  background: transparent; color: var(--red); border-color: var(--red);
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500; font-size: 18px;
+  letter-spacing: .14em; text-transform: uppercase; font-variant-numeric: tabular-nums;
+}
+.s-matrix .pill.note { background: transparent; }
+
+/* ============ 09 STATS ============ */
+.s-stats .head {
+  position: absolute; left: 64px; right: 64px; top: 110px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 40px;
+}
+.s-stats .head h2 {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 92px; line-height: .9; letter-spacing: -.035em; margin: 0;
+}
+.s-stats .head h2 em { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-style: normal; font-weight: 600; }
+.s-stats .head .sub {
+  font-size: 19px; line-height: 1.5; max-width: 36ch; opacity: .85; margin-top: 12px;
+}
+.s-stats .grid {
+  position: absolute; left: 64px; right: 64px; top: 460px; bottom: 110px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+}
+.s-stats .stat {
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 32px 30px;
+  display: flex; flex-direction: column; gap: 14px;
+  position: relative;
+  box-shadow: 5px 6px 0 0 var(--ink);
+}
+.s-stats .stat.alt  { background: var(--paper-2); }
+.s-stats .stat.alt2 { background: #FBE6A4; }
+.s-stats .stat .pin {
+  position: absolute; top: -14px; left: 32px;
+  width: 110px; height: 32px;
+  color: var(--ink);
+  transform: rotate(-8deg);
+}
+.s-stats .stat .big {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 168px; line-height: .85; letter-spacing: -.04em;
+  margin-top: 16px;
+}
+.s-stats .stat .big small {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 60px; vertical-align: top; margin-left: 6px;
+}
+.s-stats .stat h3 {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 26px; letter-spacing: -.015em;
+  margin: auto 0 0; line-height: 1.05;
+}
+.s-stats .stat p { font-size: 19px; line-height: 1.45; margin: 0; }
+
+/* ============ 10 QUOTE ============ */
+.s-quote { padding: 0; }
+.s-quote .panel {
+  position: absolute; left: 80px; right: 80px; top: 140px; bottom: 130px;
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 60px 80px;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 60px;
+  align-items: center;
+  box-shadow: 8px 9px 0 0 var(--ink);
+}
+.s-quote .panel .qmark {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 360px; line-height: .8; color: var(--ink);
+  margin-top: -100px;
+}
+.s-quote .panel blockquote {
+  margin: 0;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
+  font-size: 50px; line-height: 1.1;
+  color: var(--ink);
+  letter-spacing: -.02em;
+}
+.s-quote .panel blockquote em {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700; font-style: normal;
+  font-size: 1.05em;
+}
+.s-quote .panel .who {
+  margin-top: 32px;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
+  font-size: 18px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.s-quote .panel .who small {
+  display: block; font-weight: 500; font-size: 18px; opacity: .7; margin-top: 6px;
+}
+.s-quote .panel .pin {
+  position: absolute; top: -22px; left: 90px;
+  width: 160px; color: var(--ink);
+  transform: rotate(-12deg);
+}
+
+/* ============ 11 CTA ============ */
+.s-cta { padding: 0; }
+.s-cta .stage {
+  position: absolute; inset: 0;
+  padding: 110px 64px 90px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+}
+.s-cta .pane {
+  border-radius: 4px;
+  padding: 40px;
+  display: flex; flex-direction: column; gap: 20px;
+  position: relative;
+}
+.s-cta .pane.l {
+  background: var(--ink); color: var(--paper);
+  justify-content: space-between;
+}
+.s-cta .pane.r {
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  box-shadow: 5px 6px 0 0 var(--ink);
+}
+.s-cta .pane.l .super {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
+  font-size: 18px; letter-spacing: .22em; text-transform: uppercase;
+  opacity: .8; font-variant-numeric: tabular-nums;
+}
+.s-cta .pane.l h2 {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 130px; line-height: .88; letter-spacing: -.035em; margin: 0;
+}
+.s-cta .pane.l h2 em {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-style: normal; font-weight: 600;
+}
+.s-cta .pane.l p { font-size: 21px; line-height: 1.5; opacity: .9; max-width: 30ch; }
+.s-cta .pane.l .pin {
+  position: absolute; bottom: 40px; right: 40px;
+  width: 220px; color: var(--paper); opacity: .9;
+  transform: rotate(-12deg);
+}
+.s-cta .pane.r h3 {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 32px; letter-spacing: -.015em; margin: 0;
+}
+.s-cta .pane.r .step {
+  display: grid; grid-template-columns: 70px 1fr; gap: 14px; align-items: start;
+  padding: 12px 0;
+  border-top: 1.5px dashed rgba(31,58,138,.45);
+}
+.s-cta .pane.r .step:first-of-type { border-top: 0; }
+.s-cta .pane.r .step .n {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 60px; line-height: .9; color: var(--ink);
+}
+.s-cta .pane.r .step h4 {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 22px; letter-spacing: -.005em; margin: 0 0 4px;
+}
+.s-cta .pane.r .step p { font-size: 18px; line-height: 1.4; margin: 0; }
+
+
+
+/* ============ 콘텐츠 장 공통 헤더 (SPEC4) ============
+   헤더 블록: 위 110px, 높이 178px 고정. 헤드라인은 위에, 서브타이틀은 아래에 붙는다.
+   서브타이틀은 콘텐츠 시작선보다 58px 위에서 끝난다(1600x900 기준 48px). 콘텐츠 영역: 346px부터 980px까지(높이 634px). */
+section.slide.hd-slide { --hd-top: 110px; --hd-h: 178px; --bd-top: 346px; --bd-bottom: 100px; --hd-x: 64px; }
+.hd-slide .hd {
+  position: absolute; left: var(--hd-x); right: var(--hd-x); top: var(--hd-top); height: var(--hd-h);
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 12px;
+}
+.hd-slide .hd-title {
+  position: static;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 72px; line-height: 1.02; letter-spacing: -.03em; margin: 0; max-width: 1560px;
+  color: var(--ink);
+}
+.hd-slide .hd-title em { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-style: normal; font-weight: 700; font-size: 1.08em; }
+.hd-slide .hd-sub {
+  margin-top: 0;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
+  font-size: 29px; line-height: 1.35; letter-spacing: -.015em; color: var(--ink);
+}
+.hd-slide .hd-body { position: absolute; left: var(--hd-x); right: var(--hd-x); top: var(--bd-top); bottom: var(--bd-bottom); }
+section.slide.ink.hd-slide .hd-title, section.slide.ink.hd-slide .hd-sub { color: var(--paper); }
+.hd-slide .hd-note {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 400;
+  font-size: 14.4px; line-height: 1.4; opacity: .7; /* 주석과 출처는 12px(1600 기준) */
+}
+/* 슬라이드별 콘텐츠 배치: 콘텐츠 영역 안에서만 움직인다 */
+.s-agenda.hd-slide .list { position: absolute; inset: 22px 6px 6px 0; }
+.s-notes.hd-slide .grid { position: absolute; inset: 22px 0 0; }
+.s-notice.hd-slide .grid { position: absolute; inset: 0; }
+.s-chart.hd-slide .left { left: 0; top: 0; bottom: 0; width: 560px; }
+.s-chart.hd-slide .right { left: 640px; right: 0; top: 0; bottom: 0; }
+.s-chart.hd-slide .pin-deco { top: 96px; right: 64px; width: 200px; }
+.s-process.hd-slide .flow { position: absolute; left: 0; right: 0; top: 24px; bottom: 88px; }
+.s-process.hd-slide .timeline { left: 0; right: 0; bottom: 0; }
+.s-matrix.hd-slide .table { left: 0; right: 0; top: 0; bottom: 56px; }
+.s-stats.hd-slide .grid { left: 0; right: 0; top: 24px; bottom: 56px; }
 </style>
-</head>
-<body>
-
-<deck-stage>
-
-  <!-- ============ 01 COVER ============ -->
-  <section class="slide s-cover" data-hd-skip data-screen-label="01 Cover" data-om-validate="false">
-    <svg class="pin-1" viewBox="0 0 360 110"><use href="#pin"/></svg>
-    <svg class="pin-2" viewBox="0 0 360 130"><use href="#pin-open"/></svg>
-    <div class="stage">
-      <div class="super">업무 개선 제안</div>
-      <h1>정기 보고<br/>업무<br/><em>간소화</em></h1>
-      <div class="row">
-        <div class="who">발표자: <span class="underline-thin">이서윤</span>
-          <small>업무혁신팀장 · 2026년 5월</small>
-        </div>
-      </div>
-    </div>
-    <div class="handwritten">
-      <span class="underline">대상:</span> 경영지원본부, 영업본부, 데이터팀<br/>
-      요청: 5월 15일까지 시범 운영 2개 승인
-    </div>
-  </section>
-
-  <!-- ============ 02 AGENDA ============ -->
-  <section class="slide s-agenda hd-slide" data-screen-label="02 Agenda" data-om-validate="false">
-    <div class="top">
-      <span class="lockup"><svg><use href="#mark"/></svg> Pin &amp; Paper</span>
-      <span class="meta"><span>AI ROASTING</span></span>
-    </div>
-    <header class="hd">
-      <h2 class="hd-title" data-hd="title">아젠다</h2>
-      <div class="hd-sub" data-hd="sub">발표 주제 4개와 주제별 소요 시간(분, 총 36분)</div>
-    </header>
-    <div class="hd-body" data-hd="body">
-    <div class="list">
-      <div class="row">
-        <span class="num">01</span>
-        <span class="lab">작성 원칙과 현황 진단</span>
-        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
-        <span class="meta">발견 사항 · 12분</span>
-      </div>
-      <div class="row">
-        <span class="num">02</span>
-        <span class="lab">시범 운영 절차</span>
-        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
-        <span class="meta">방법론 · 7분</span>
-      </div>
-      <div class="row">
-        <span class="num">03</span>
-        <span class="lab">개선안 3개 비교</span>
-        <svg class="pin" viewBox="0 0 360 130"><use href="#pin-open"/></svg>
-        <span class="meta">근거 · 9분</span>
-      </div>
-      <div class="row">
-        <span class="num">04</span>
-        <span class="lab">승인 요청 사항</span>
-        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
-        <span class="meta">의사결정 · 8분</span>
-      </div>
-    </div>
-    </div>
-    <div class="footer"><span>AI ROASTING</span></div>
-  </section>
-
-  <!-- ============ 03 NOTECARDS ============ -->
-  <section class="slide s-notes hd-slide" data-screen-label="03 Principles" data-om-validate="false">
-    <div class="top">
-      <span class="lockup"><svg><use href="#mark"/></svg> 작성 원칙</span>
-      <span class="meta"><span>AI ROASTING</span></span>
-    </div>
-    <header class="hd">
-      <h2 class="hd-title" data-hd="title">정기 보고서는 <em>한 쪽 분량으로 통일함</em></h2>
-      <div class="hd-sub" data-hd="sub">정기 보고서 작성 원칙 3개(전 본부 공통)</div>
-    </header>
-    <div class="hd-body" data-hd="body">
-    <div class="grid">
-      <div class="card">
-        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
-        <span class="num">원칙 · 01</span>
-        <h3>분량은<br/>한 쪽임.</h3>
-        <p>결론, 핵심 수치, 요청 사항만 한 쪽에 적음. 세부 자료는 첨부로 분리함.</p>
-        <div class="scribble">작성 시간은 <span class="underline">3시간</span> 이내로 제한함.</div>
-      </div>
-      <div class="card alt">
-        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
-        <span class="num">원칙 · 02</span>
-        <h3>수치는 시스템<br/>값을 인용함.</h3>
-        <p>매출, 비용, 인원은 사내 시스템 값을 자동으로 불러옴. 수기 입력과 재검산을 생략함.</p>
-        <div class="scribble">수기 입력은 허용하지 않음.</div>
-      </div>
-      <div class="card alt2">
-        <svg class="pin" viewBox="0 0 360 130"><use href="#pin-open"/></svg>
-        <span class="num">원칙 · 03</span>
-        <h3>보고 주기는<br/>월 1회임.</h3>
-        <p>주간 보고는 지표 화면으로 대체하고 월간 보고만 작성함. 예외는 본부장이 승인함.</p>
-        <div class="scribble">팀당 월 1건을 원칙으로 함.</div>
-      </div>
-    </div>
-    </div>
-    <div class="footer"><span>AI ROASTING</span></div>
-  </section>
-
-  <!-- ============ 04 SECTION DIVIDER ============ -->
-  <section class="slide s-sec ink" data-hd-skip data-screen-label="04 Section · Direction" data-om-validate="false">
-    <div class="marker">현황 진단</div>
-    <div class="label">작성 시간<br/>분석</div>
-    <svg class="pin-big" viewBox="0 0 360 110"><use href="#pin"/></svg>
-    <h2>작성 시간의<br/>62%는<br/><em>편집·검산임.</em></h2>
-    <div class="scribble">정기 보고서 1,420건 분석 결과</div>
-    <div class="footer"><span>AI ROASTING</span></div>
-  </section>
-
-  <!-- ============ 05 NOTICE ============ -->
-  <section class="slide s-notice hd-slide" data-screen-label="05 Findings · Detail" data-om-validate="false">
-    <div class="top">
-      <span class="lockup"><svg><use href="#mark"/></svg> 발견 사항 · 상세</span>
-      <span class="meta"><span>AI ROASTING</span></span>
-    </div>
-    <header class="hd">
-      <h2 class="hd-title" data-hd="title">작성 시간이 긴 원인은 분석이 아니라 <em>편집과 검산임</em></h2>
-      <div class="hd-sub" data-hd="sub">작성 시간 분석의 발견, 영향, 실행안(보고서 1,420건, 2025년 4분기)</div>
-    </header>
-    <div class="hd-body" data-hd="body">
-    <div class="grid">
-      <div class="col">
-        <h3>발견</h3>
-        <p>보고서 1건 작성에 평균 6.0시간이 걸리고, 이 중 <strong>3.7시간</strong>을 편집과 검산에 사용함.</p>
-        <ul>
-          <li><strong>팀별 양식</strong>을 쓰는 보고서는 통일 양식보다 1.9시간이 더 걸림.</li>
-          <li><strong>수치를 수기로 입력</strong>하면 자동 입력보다 1.4시간이 더 걸림.</li>
-          <li>효과가 가장 큰 단일 조치는 <strong>보고 양식 통일</strong>임.</li>
-        </ul>
-        <div class="src">정기 보고서 1,420건 · 2025년 4분기</div>
-      </div>
-      <div class="col b">
-        <h3>영향</h3>
-        <div class="meta">전사 적용 시 연간 약 18,700시간을 절감함.</div>
-        <p>보고서 1건당 작성 시간은 6.0시간에서 2.7시간으로 3.3시간 감소함. 이를 연간 작성 건수 5,680건에 적용한 값임.</p>
-        <p>절감 시간은 직원 약 9명의 연간 근무 시간에 해당함(1인당 연 2,080시간 기준).</p>
-        <div class="src">2026년 1분기 사전 시험 결과 기반 추정</div>
-      </div>
-      <div class="col">
-        <h3>실행안</h3>
-        <ul>
-          <li><strong>정기 보고서 양식을 한 쪽으로 통일함.</strong> 대상 팀의 절반은 대조군으로 두고 비교함. 담당: 업무혁신팀. 기한: 5월 22일.</li>
-          <li><strong>매출, 비용, 인원 수치를 시스템에서 자동으로 입력함.</strong> 담당: 데이터팀. 기한: 5월 29일.</li>
-          <li><strong>건당 작성 시간을 월간 운영 지표에 포함함.</strong> 담당: 경영지원본부. 기한: 6월 1일.</li>
-        </ul>
-        <div class="src">시범 범위: 본부 2곳, 팀 12개</div>
-      </div>
-    </div>
-    </div>
-    <div class="footer"><span>AI ROASTING</span></div>
-  </section>
-
-  <!-- ============ 06 CHART ============ -->
-  <section class="slide s-chart ink hd-slide" data-screen-label="06 Retention Curve" data-om-validate="false">
-    <style>
-      /* chart axis overrides (template-scoped) */
-      .s-chart .plot { border-left: 0 !important; border-bottom: 1.5px solid var(--ink) !important; }
-      .s-chart .right .xticks { padding-top: 10px; }
-      /* 노란 종이 위 축 글자는 잉크색으로 쓴다(장 전체 글자색이 노랑이라 보이지 않던 문제) */
-      .s-chart .right { color: var(--ink); }
-      .s-chart .plot .endv { position: absolute; right: 0; transform: translateY(-130%); font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif; font-weight: 700; font-size: 18px; color: var(--ink); font-variant-numeric: tabular-nums; }
-      /* line entrance animation: stroke-dashoffset reveal */
-      @keyframes pn-line-reveal { from { stroke-dashoffset: var(--pn-len, 220); } to { stroke-dashoffset: 0; } }
-      .s-chart .plot svg polyline.pn-line {
-        stroke-dasharray: var(--pn-len, 220);
-        stroke-dashoffset: var(--pn-len, 220);
-        animation: pn-line-reveal 820ms cubic-bezier(0.4,0,0.2,1) both;
-      }
-      .s-chart .plot svg polyline.pn-line.pn-dashed {
-        stroke-dasharray: 2 1.5;
-        stroke-dashoffset: 0;
-        animation: pn-fade-in 820ms cubic-bezier(0.4,0,0.2,1) both;
-      }
-      @keyframes pn-fade-in { from { opacity: 0; } to { opacity: 1; } }
-      .s-chart .plot svg polyline.pn-l1 { animation-delay: 0ms; }
-      .s-chart .plot svg polyline.pn-l2 { animation-delay: 120ms; }
-      .s-chart .plot svg polyline.pn-l3 { animation-delay: 240ms; }
-    </style>
-    <div class="top">
-      <span class="lockup"><svg><use href="#mark"/></svg> 사전 시험 결과</span>
-      <span class="meta"><span>근거</span></span>
-    </div>
-    <svg class="pin-deco" viewBox="0 0 360 130"><use href="#pin-open"/></svg>
-    <header class="hd">
-      <h2 class="hd-title" data-hd="title">두 조치를 함께 적용하면 작성 시간은 <em>55%</em> 감소함</h2>
-      <div class="hd-sub" data-hd="sub">보고서 1건당 작성 시간 지수(시작 전 = 100, 2026년 1분기 12주)</div>
-    </header>
-    <div class="hd-body" data-hd="body">
-    <div class="left">
-      <p>양식 통일과 자동 입력을 함께 적용한 팀의 작성 시간은 6.0시간에서 12주 차 2.7시간으로 감소함. 기존 방식 팀은 5.8시간임.</p>
-      <div class="legend">
-        <div class="li"><i style="height:2px;background:transparent;background-image:repeating-linear-gradient(to right, rgba(239,229,106,.7) 0 5px, transparent 5px 9px);"></i> 기존 방식(대조군)</div>
-        <div class="li"><i style="height:4px;background:#F5ECA0;"></i> 양식 통일</div>
-        <div class="li"><i style="height:7px;background:#EFE56A;"></i> 양식 통일 + 자동 입력</div>
-      </div>
-    </div>
-    <div class="right">
-      <div class="yhead">작성 시간 지수(시작 전 = 100)</div>
-      <div class="plot">
-        <div class="yticks">
-          <span>100</span><span>75</span><span>50</span><span>25</span><span>0</span>
-        </div>
-        <div class="gline" style="top:0%"></div>
-        <div class="gline" style="top:25%"></div>
-        <div class="gline" style="top:50%"></div>
-        <div class="gline" style="top:75%"></div>
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <polyline class="pn-line pn-dashed pn-l1" fill="none" stroke="#1F3A8A" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"
-            points="0,0 16,1 32,2 48,2 64,3 80,4 100,4" />
-          <polyline class="pn-line pn-l2" fill="none" stroke="#2D4FB8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="--pn-len:220"
-            points="0,0 16,10 32,18 48,24 64,28 80,31 100,32" />
-          <polyline class="pn-line pn-l3" fill="none" stroke="#1F3A8A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="--pn-len:220"
-            points="0,0 16,18 32,32 48,42 64,49 80,53 100,55" />
-        </svg>
-        <span class="endv" style="top:55%; transform: translateY(-190%);">12주 차 45</span>
-        <span class="endv" style="top:32%">68</span>
-        <span class="endv" style="top:4%; transform: translateY(30%);">96</span>
-      </div>
-      <div class="xticks">
-        <span>0주</span><span>2주</span><span>4주</span><span>6주</span><span>8주</span><span>10주</span><span>12주</span>
-      </div>
-    </div>
-    </div>
-    <div class="footer"><span>AI ROASTING</span></div>
-  </section>
-
-  <!-- ============ 07 PROCESS ============ -->
-  <section class="slide s-process hd-slide" data-screen-label="07 Process" data-om-validate="false">
-    <div class="top">
-      <span class="lockup"><svg><use href="#mark"/></svg> 시범 운영 절차</span>
-      <span class="meta"><span>AI ROASTING</span></span>
-    </div>
-    <header class="hd">
-      <h2 class="hd-title" data-hd="title"><em>전사 적용 여부</em>는 8주간 5단계로 검증함</h2>
-      <div class="hd-sub" data-hd="sub">시범 운영 단계와 주차별 일정(2026년 5월 18일~7월 10일)</div>
-    </header>
-    <div class="hd-body" data-hd="body">
-    <div class="flow">
-      <div class="node">
-        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
-        <div class="n">1</div>
-        <h3>가설 설정</h3>
-        <p>본부 단위에서도 작성 시간이 감소하는지 검증할 가설을 정함.</p>
-        <svg class="arr" viewBox="0 0 32 32"><use href="#arr"/></svg>
-      </div>
-      <div class="node alt">
-        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
-        <div class="n">2</div>
-        <h3>설계</h3>
-        <p>대상 팀 12개와 대조군, 측정 지표를 확정함.</p>
-        <svg class="arr" viewBox="0 0 32 32"><use href="#arr"/></svg>
-      </div>
-      <div class="node alt2">
-        <svg class="pin" viewBox="0 0 360 130"><use href="#pin-open"/></svg>
-        <div class="n">3</div>
-        <h3>시범 운영</h3>
-        <p>대상 팀의 절반은 기존 방식을 유지하고, 4주간 작성 시간을 비교함.</p>
-        <svg class="arr" viewBox="0 0 32 32"><use href="#arr"/></svg>
-      </div>
-      <div class="node alt">
-        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
-        <div class="n">4</div>
-        <h3>결과 판정</h3>
-        <p>사전에 정한 지표로 중단, 확대, 연장 중 하나를 결정함.</p>
-        <svg class="arr" viewBox="0 0 32 32"><use href="#arr"/></svg>
-      </div>
-      <div class="node">
-        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
-        <div class="n">5</div>
-        <h3>전사 적용</h3>
-        <p>새 양식을 전사 표준으로 지정하고 기존 양식을 폐지함.</p>
-      </div>
-    </div>
-    <div class="timeline">
-      <span>1주차 · 가설 설정</span>
-      <span>2주차 · 설계</span>
-      <span>3~6주차 · 시범 운영</span>
-      <span>7주차 · 결과 판정</span>
-      <span>8주차 · 전사 적용</span>
-    </div>
-    </div>
-    <div class="footer"><span>AI ROASTING</span></div>
-  </section>
-
-  <!-- ============ 08 LEDGER ============ -->
-  <section class="slide s-matrix hd-slide" data-screen-label="08 Comparison" data-om-validate="false">
-    <div class="top">
-      <span class="lockup"><svg><use href="#mark"/></svg> 개선안 3개 비교</span>
-      <span class="meta"><span>AI ROASTING</span></span>
-    </div>
-    <header class="hd">
-      <h2 class="hd-title" data-hd="title">개선안 3개 중 효과가 가장 큰 것은 <em>보고 양식 통일</em>임</h2>
-      <div class="hd-sub" data-hd="sub">개선안별 평가 항목 4개(감축률은 연간 작성 시간 기준 추정)</div>
-    </header>
-    <div class="hd-body" data-hd="body">
-    <div class="table">
-      <div class="cell head-row">평가 항목</div>
-      <div class="cell head-row">보고 양식 통일</div>
-      <div class="cell head-row">수치 자동 입력</div>
-      <div class="cell head-row">보고 주기 전환</div>
-
-      <div class="cell row-label">효과가 나타나는 시점</div>
-      <div class="cell"><span class="pill yes">4주 이내</span></div>
-      <div class="cell"><span class="pill part">6~8주</span></div>
-      <div class="cell"><span class="pill yes">4주 이내</span></div>
-
-      <div class="cell row-label">구축 비용</div>
-      <div class="cell"><span class="pill yes">낮음</span></div>
-      <div class="cell"><span class="pill part">중간</span></div>
-      <div class="cell"><span class="pill yes">낮음</span></div>
-
-      <div class="cell row-label">작성 시간 감축률(추정)</div>
-      <div class="cell"><span class="pill yes">-32%</span></div>
-      <div class="cell"><span class="pill part">-23%</span></div>
-      <div class="cell"><span class="pill part">-15%</span></div>
-
-      <div class="cell row-label last">시스템 변경 범위</div>
-      <div class="cell last"><span class="pill yes">없음</span></div>
-      <div class="cell last"><span class="pill no">큼</span></div>
-      <div class="cell last"><span class="pill part">작음</span></div>
-    </div>
-    <div class="hd-note">시범 운영 제안: 감축률이 높은 보고 양식 통일과 수치 자동 입력 2개.</div>
-    </div>
-    <div class="footer"><span>AI ROASTING</span></div>
-  </section>
-
-  <!-- ============ 09 STATS ============ -->
-  <section class="slide s-stats hd-slide" data-screen-label="09 In Numbers" data-om-validate="false">
-    <div class="top">
-      <span class="lockup"><svg><use href="#mark"/></svg> 주요 수치</span>
-      <span class="meta"><span>근거</span></span>
-    </div>
-    <header class="hd">
-      <h2 class="hd-title" data-hd="title">승인 근거는 보고서 작성 시간 <em>55%</em> 감축임</h2>
-      <div class="hd-sub" data-hd="sub">승인 판단용 핵심 지표 3개(2026년 1분기 시험 결과와 연간 추정)</div>
-    </header>
-    <div class="hd-body" data-hd="body">
-    <div class="grid">
-      <div class="stat">
-        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
-        <div class="big">-55<small>%</small></div>
-        <h3>작성 시간<br/>감축률</h3>
-        <p>양식 통일과 자동 입력을 함께 적용한 팀의 12주 차 결과임. 6.0시간에서 2.7시간으로 감소함.</p>
-      </div>
-      <div class="stat alt">
-        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
-        <div class="big">1.87<small>만</small></div>
-        <h3>연간 절감<br/>시간</h3>
-        <p>건당 3.3시간 절감을 연간 5,680건에 적용한 추정치임.</p>
-      </div>
-      <div class="stat alt2">
-        <svg class="pin" viewBox="0 0 360 130"><use href="#pin-open"/></svg>
-        <div class="big">62<small>%</small></div>
-        <h3>편집·검산<br/>비중</h3>
-        <p>2025년 4분기 기준 건당 작성 시간 6.0시간 중 3.7시간임.</p>
-      </div>
-    </div>
-    <div class="hd-note">시범 운영의 감축률이 30% 미만이면 전사 적용을 보류함.</div>
-    </div>
-    <div class="footer"><span>AI ROASTING</span></div>
-  </section>
-
-  <!-- ============ 10 QUOTE ============ -->
-  <section class="slide s-quote" data-hd-skip data-screen-label="10 Voice" data-om-validate="false">
-    <div class="top">
-      <span class="lockup"><svg><use href="#mark"/></svg> 참여자 의견</span>
-      <span class="meta"><span>근거</span></span>
-    </div>
-    <div class="panel">
-      <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
-      <div class="qmark">"</div>
-      <div>
-        <blockquote>보고서 형식을 맞추는 시간이 줄었습니다. 그 시간을 <em>고객사 방문에</em> 쓰고 있습니다.</blockquote>
-        <div class="who">정민재
-          <small>영업본부 파트장 · 1분기 사전 시험 참여</small>
-        </div>
-      </div>
-    </div>
-    <div class="footer"><span>AI ROASTING</span></div>
-  </section>
-
-  <!-- ============ 11 CTA ============ -->
-  <section class="slide s-cta" data-hd-skip data-screen-label="11 Next" data-om-validate="false">
-    <div class="top">
-      <span class="lockup"><svg><use href="#mark"/></svg> 다음 단계</span>
-      <span class="meta"><span>AI ROASTING</span></span>
-    </div>
-    <div class="stage">
-      <div class="pane l">
-        <div class="super">승인 요청</div>
-        <h2><em>5월 15일</em><br/>승인 요청<br/>3건</h2>
-        <p>승인 후 8주간 개선안 2개를 시범 운영함.</p>
-        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
-      </div>
-      <div class="pane r">
-        <h3>승인 요청 내용</h3>
-        <div class="step">
-          <div class="n">1</div>
-          <div>
-            <h4>시범 운영 대상 확정</h4>
-            <p>5월 15일까지 개선안 3개 중 2개를 승인함. 같은 회의에서 담당자와 일정을 지정함.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="n">2</div>
-          <div>
-            <h4>판정 기준 사전 확정</h4>
-            <p>시범 운영 전에 지표, 대조군, 중단 기준을 확정함. 데이터팀이 작성하고 두 본부가 승인함.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="n">3</div>
-          <div>
-            <h4>주간 점검 회의 운영</h4>
-            <p>매주 금요일에 개선안별 현황을 한 쪽으로 보고함. 결과를 판정하는 7월 3일까지 운영함.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="footer"><span>AI ROASTING</span></div>
-  </section>
-
-</deck-stage>
-
-</body>
-</html>
-`````
-
-## 부록 B. 형제 파일
-
-부록 A가 같은 폴더에서 불러오는 파일이다. 내용을 고치지 않는다.
-
-### `deck-stage.js`
-
-`````js
+<script>
 /**
  * <deck-stage>, reusable web component for HTML decks.
  *
@@ -1846,719 +2067,489 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     customElements.define('deck-stage', DeckStage);
   }
 })();
-`````
+</script>
 
-### `styles.css`
+<!-- reusable safety pin svg, used via <use href="#pin"> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- closed safety pin: coil on right, shaft sweeping left, clasp cap on the left holding the point -->
+    <symbol id="pin" viewBox="0 0 360 110">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- coiled spring (one continuous loop) -->
+        <path d="M312 38 C 296 32, 290 50, 304 58 C 320 66, 340 60, 342 44 C 344 28, 322 18, 300 24"/>
+        <!-- top shaft running from coil to clasp -->
+        <path d="M300 24 C 240 14, 140 14, 70 30"/>
+        <!-- bottom shaft (the part holding the point) curving back under -->
+        <path d="M312 56 C 250 78, 150 82, 80 70"/>
+        <!-- clasp cap (oval) covering where the two shafts meet on the left -->
+        <ellipse cx="58" cy="50" rx="24" ry="14"/>
+      </g>
+    </symbol>
 
-`````css
-:root {
-  --paper:    #EFE56A;
-  --paper-2:  #F5ECA0;
-  --paper-3:  #E8D85A;
-  --cream:    #F8F1D6;
-  --kraft:    #C9A66B;
-  --ink:      #1F3A8A;
-  --ink-soft: #2D4FB8;
-  --ink-line: #3457C4;
-  --black:    #0E1430;
-  --red:      #C2342B;
-  --olive:    #6B7A2E;
-  --orange:   #D8702A;
-}
+    <!-- open safety pin: clasp lifted, sharp point exposed pointing left -->
+    <symbol id="pin-open" viewBox="0 0 360 130">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- coiled spring -->
+        <path d="M312 48 C 296 42, 290 60, 304 68 C 320 76, 340 70, 342 54 C 344 38, 322 28, 300 34"/>
+        <!-- top shaft -->
+        <path d="M300 34 C 240 24, 140 24, 70 40"/>
+        <!-- bottom shaft (the pointed one), now extending past where the clasp would be, into a sharp point -->
+        <path d="M312 66 C 250 90, 150 96, 80 86 L 24 78 L 38 70 M24 78 L 38 88"/>
+        <!-- clasp, lifted above where the point used to sit -->
+        <ellipse cx="82" cy="32" rx="22" ry="12" transform="rotate(-18 82 32)"/>
+      </g>
+    </symbol>
 
-html, body { margin:0; padding:0; background:#1a1a1a; }
-body { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: var(--ink); word-break: keep-all; }
-deck-stage { background: #1a1a1a; }
+    <!-- arrow for process flow -->
+    <symbol id="arr" viewBox="0 0 32 32">
+      <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 16 H26 M19 9 L26 16 L19 23"/>
+      </g>
+    </symbol>
 
-section.slide {
-  background:
-    radial-gradient(120% 90% at 20% 10%, rgba(255,255,255,.18), transparent 60%),
-    radial-gradient(140% 100% at 80% 95%, rgba(0,0,0,.05), transparent 55%),
-    var(--paper);
-  color: var(--ink);
-  overflow: hidden;
-  position: relative;
-}
-section.slide.cream { background:
-    radial-gradient(120% 90% at 20% 10%, rgba(255,255,255,.5), transparent 60%),
-    var(--cream); }
-section.slide.deep  { background:
-    radial-gradient(120% 90% at 30% 10%, rgba(255,255,255,.18), transparent 60%),
-    var(--paper-3); }
-section.slide.ink {
-  background:
-    radial-gradient(120% 90% at 20% 10%, rgba(255,255,255,.06), transparent 60%),
-    var(--ink);
-  color: var(--paper);
-}
+    <!-- small inline mark for the top-chrome lockup -->
+    <symbol id="mark" viewBox="0 0 32 16">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="26" cy="8" r="5"/>
+        <path d="M21 8 H 6 M6 5 L 3 8 L 6 11"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
 
-/* paper grain */
-section.slide::before {
-  content: "";
-  position: absolute; inset: 0;
-  pointer-events: none;
-  opacity: .35;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.45  0 0 0 0 0.2  0 0 0 .25 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-}
-section.slide.ink::before { opacity: .25; mix-blend-mode: screen; }
+<script type="application/json" id="speaker-notes">[]</script>
+<style id="sl-print">
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+</style>
+</head>
+<body>
 
-/* chrome */
-.top {
-  position: absolute; top: 44px; left: 64px; right: 64px;
-  display: flex; align-items: center; justify-content: space-between;
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  font-weight: 500; font-size: 18px;
-  letter-spacing: .12em; text-transform: uppercase; line-height: 1; font-variant-numeric: tabular-nums;
-}
-.top .lockup { display: flex; align-items: center; gap: 14px; }
-.top .lockup svg { width: 32px; height: 16px; }
-.top .meta { display: flex; gap: 36px; opacity: .7; }
-section.slide.ink .top { color: var(--paper); }
+<deck-stage>
 
-.footer {
-  position: absolute; left: 64px; right: 64px; bottom: 36px;
-  display: flex; justify-content: space-between; align-items: center;
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  font-weight: 500; font-size: 18px;
-  letter-spacing: .14em; text-transform: uppercase;
-  opacity: .65; font-variant-numeric: tabular-nums;
-}
-section.slide.ink .footer { color: var(--paper); opacity: .75; }
+  <!-- ============ 01 COVER ============ -->
+  <section class="slide s-cover" data-hd-skip data-screen-label="01 Cover" data-om-validate="false">
+    <svg class="pin-1" viewBox="0 0 360 110"><use href="#pin"/></svg>
+    <svg class="pin-2" viewBox="0 0 360 130"><use href="#pin-open"/></svg>
+    <div class="stage">
+      <div class="super">업무 개선 제안</div>
+      <h1>정기 보고<br/>업무<br/><em>간소화</em></h1>
+      <div class="row">
+        <div class="who">발표자: <span class="underline-thin">이서윤</span>
+          <small>업무혁신팀장 · 2026년 5월</small>
+        </div>
+      </div>
+    </div>
+    <div class="handwritten">
+      <span class="underline">대상:</span> 경영지원본부, 영업본부, 데이터팀<br/>
+      요청: 5월 15일까지 시범 운영 2개 승인
+    </div>
+  </section>
 
-.scribble {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  color: var(--ink);
-  line-height: 1.05; font-weight: 600;
-}
+  <!-- ============ 02 AGENDA ============ -->
+  <section class="slide s-agenda hd-slide" data-screen-label="02 Agenda" data-om-validate="false">
+    <div class="top">
+      <span class="lockup"><svg><use href="#mark"/></svg> Pin &amp; Paper</span>
+      <span class="meta"><span>AI ROASTING</span></span>
+    </div>
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title">아젠다</h2>
+      <div class="hd-sub" data-hd="sub">발표 주제 4개와 주제별 소요 시간(분, 총 36분)</div>
+    </header>
+    <div class="hd-body" data-hd="body">
+    <div class="list">
+      <div class="row">
+        <span class="num">01</span>
+        <span class="lab">작성 원칙과 현황 진단</span>
+        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
+        <span class="meta">발견 사항 · 12분</span>
+      </div>
+      <div class="row">
+        <span class="num">02</span>
+        <span class="lab">시범 운영 절차</span>
+        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
+        <span class="meta">방법론 · 7분</span>
+      </div>
+      <div class="row">
+        <span class="num">03</span>
+        <span class="lab">개선안 3개 비교</span>
+        <svg class="pin" viewBox="0 0 360 130"><use href="#pin-open"/></svg>
+        <span class="meta">근거 · 9분</span>
+      </div>
+      <div class="row">
+        <span class="num">04</span>
+        <span class="lab">승인 요청 사항</span>
+        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
+        <span class="meta">의사결정 · 8분</span>
+      </div>
+    </div>
+    </div>
+    <div class="footer"><span>AI ROASTING</span></div>
+  </section>
 
-.stamp {
-  display: inline-block;
-  border: 3px solid var(--red);
-  color: var(--red);
-  padding: 6px 16px;
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  font-weight: 500;
-  font-size: 18px;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  transform: rotate(-4deg); font-variant-numeric: tabular-nums;
-}
+  <!-- ============ 03 NOTECARDS ============ -->
+  <section class="slide s-notes hd-slide" data-screen-label="03 Principles" data-om-validate="false">
+    <div class="top">
+      <span class="lockup"><svg><use href="#mark"/></svg> 작성 원칙</span>
+      <span class="meta"><span>AI ROASTING</span></span>
+    </div>
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title">정기 보고서는 <em>한 쪽 분량으로 통일함</em></h2>
+      <div class="hd-sub" data-hd="sub">정기 보고서 작성 원칙 3개(전 본부 공통)</div>
+    </header>
+    <div class="hd-body" data-hd="body">
+    <div class="grid">
+      <div class="card">
+        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
+        <span class="num">원칙 · 01</span>
+        <h3>분량은<br/>한 쪽임.</h3>
+        <p>결론, 핵심 수치, 요청 사항만 한 쪽에 적음. 세부 자료는 첨부로 분리함.</p>
+        <div class="scribble">작성 시간은 <span class="underline">3시간</span> 이내로 제한함.</div>
+      </div>
+      <div class="card alt">
+        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
+        <span class="num">원칙 · 02</span>
+        <h3>수치는 시스템<br/>값을 인용함.</h3>
+        <p>매출, 비용, 인원은 사내 시스템 값을 자동으로 불러옴. 수기 입력과 재검산을 생략함.</p>
+        <div class="scribble">수기 입력은 허용하지 않음.</div>
+      </div>
+      <div class="card alt2">
+        <svg class="pin" viewBox="0 0 360 130"><use href="#pin-open"/></svg>
+        <span class="num">원칙 · 03</span>
+        <h3>보고 주기는<br/>월 1회임.</h3>
+        <p>주간 보고는 지표 화면으로 대체하고 월간 보고만 작성함. 예외는 본부장이 승인함.</p>
+        <div class="scribble">팀당 월 1건을 원칙으로 함.</div>
+      </div>
+    </div>
+    </div>
+    <div class="footer"><span>AI ROASTING</span></div>
+  </section>
 
-/* ============ 01 COVER ============ */
-.s-cover { padding: 0; }
-.s-cover .stage {
-  position: absolute; inset: 0;
-  padding: 110px 64px 80px;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: 24px;
-  z-index: 2;
-}
-.s-cover .super {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  font-weight: 500;
-  font-size: 18px; letter-spacing: .22em; text-transform: uppercase;
-  opacity: .85; font-variant-numeric: tabular-nums;
-}
-.s-cover h1 {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 196px;
-  line-height: .88;
-  letter-spacing: -.04em;
-  color: var(--ink);
-  margin: 0;
-  align-self: center;
-  max-width: 14ch;
-}
-.s-cover h1 em {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  font-weight: 700;
-  font-style: normal;
-  color: var(--ink);
-  font-size: 1.05em;
-  letter-spacing: -.005em;
-}
-.s-cover .pin-1 {
-  position: absolute; top: 130px; right: 80px;
-  width: 420px; transform: rotate(-8deg);
-  color: var(--ink); z-index: 1;
-}
-.s-cover .pin-2 {
-  position: absolute; bottom: 200px; right: 140px;
-  width: 360px; transform: rotate(14deg);
-  color: var(--ink); z-index: 1;
-}
-.s-cover .handwritten {
-  position: absolute;
-  right: 80px; bottom: 360px;
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  font-size: 38px;
-  line-height: 1.1;
-  color: var(--ink);
-  transform: rotate(-3deg);
-  transform-origin: right bottom;
-  text-align: right;
-  z-index: 3; font-weight: 600;
-}
-.s-cover .handwritten .underline {
-  border-bottom: 2px solid var(--ink);
-}
-.s-cover .row {
-  display: flex; align-items: end; justify-content: space-between;
-  gap: 32px;
-}
-.s-cover .row .who {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 18px; letter-spacing: .18em; text-transform: uppercase; font-variant-numeric: tabular-nums;
-}
-.s-cover .row .who small {
-  display: block; font-size: 18px; opacity: .7; margin-top: 6px; letter-spacing: .14em;
-}
-.s-cover .row .date {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 18px; letter-spacing: .18em; text-transform: uppercase;
-  text-align: right; font-variant-numeric: tabular-nums;
-}
+  <!-- ============ 04 SECTION DIVIDER ============ -->
+  <section class="slide s-sec ink" data-hd-skip data-screen-label="04 Section · Direction" data-om-validate="false">
+    <div class="marker">현황 진단</div>
+    <div class="label">작성 시간<br/>분석</div>
+    <svg class="pin-big" viewBox="0 0 360 110"><use href="#pin"/></svg>
+    <h2>작성 시간의<br/>62%는<br/><em>편집·검산임.</em></h2>
+    <div class="scribble">정기 보고서 1,420건 분석 결과</div>
+    <div class="footer"><span>AI ROASTING</span></div>
+  </section>
 
-/* ============ 02 AGENDA ============ */
-.s-agenda h2 {
-  position: absolute; left: 64px; top: 110px;
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 96px; line-height: .92; letter-spacing: -.03em;
-  margin: 0; color: var(--ink);
-}
-.s-agenda h2 em {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-style: normal; font-weight: 700;
-}
-.s-agenda .list {
-  position: absolute; left: 64px; right: 64px; top: 340px; bottom: 100px;
-  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 40px 48px;
-}
-/* 아젠다 항목: 항목마다 핀으로 꽂은 메모지 박스 하나 */
-.s-agenda .row {
-  position: relative;
-  display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
-  background: var(--cream);
-  border: 1.5px solid var(--ink); border-radius: 4px;
-  box-shadow: 5px 6px 0 0 var(--ink);
-  padding: 40px 36px 30px;
-}
-.s-agenda .row:nth-child(2) { background: var(--paper-2); }
-.s-agenda .row:nth-child(3) { background: #FBE6A4; transform: rotate(.6deg); }
-.s-agenda .row .num {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 28px; letter-spacing: .04em; font-variant-numeric: tabular-nums;
-}
-.s-agenda .row .lab {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 600;
-  font-size: 44px; letter-spacing: -.02em; line-height: 1.1;
-}
-.s-agenda .row .pin {
-  position: absolute; top: -16px; left: 28px;
-  width: 110px; height: 32px; color: var(--ink);
-  transform: rotate(-10deg);
-}
-.s-agenda .row .meta {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 20px; letter-spacing: .06em;
-  opacity: .75; font-variant-numeric: tabular-nums;
-}
+  <!-- ============ 05 NOTICE ============ -->
+  <section class="slide s-notice hd-slide" data-screen-label="05 Findings · Detail" data-om-validate="false">
+    <div class="top">
+      <span class="lockup"><svg><use href="#mark"/></svg> 발견 사항 · 상세</span>
+      <span class="meta"><span>AI ROASTING</span></span>
+    </div>
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title">작성 시간이 긴 원인은 분석이 아니라 <em>편집과 검산임</em></h2>
+      <div class="hd-sub" data-hd="sub">작성 시간 분석의 발견, 영향, 실행안(보고서 1,420건, 2025년 4분기)</div>
+    </header>
+    <div class="hd-body" data-hd="body">
+    <div class="grid">
+      <div class="col">
+        <h3>발견</h3>
+        <p>보고서 1건 작성에 평균 6.0시간이 걸리고, 이 중 <strong>3.7시간</strong>을 편집과 검산에 사용함.</p>
+        <ul>
+          <li><strong>팀별 양식</strong>을 쓰는 보고서는 통일 양식보다 1.9시간이 더 걸림.</li>
+          <li><strong>수치를 수기로 입력</strong>하면 자동 입력보다 1.4시간이 더 걸림.</li>
+          <li>효과가 가장 큰 단일 조치는 <strong>보고 양식 통일</strong>임.</li>
+        </ul>
+        <div class="src">정기 보고서 1,420건 · 2025년 4분기</div>
+      </div>
+      <div class="col b">
+        <h3>영향</h3>
+        <div class="meta">전사 적용 시 연간 약 18,700시간을 절감함.</div>
+        <p>보고서 1건당 작성 시간은 6.0시간에서 2.7시간으로 3.3시간 감소함. 이를 연간 작성 건수 5,680건에 적용한 값임.</p>
+        <p>절감 시간은 직원 약 9명의 연간 근무 시간에 해당함(1인당 연 2,080시간 기준).</p>
+        <div class="src">2026년 1분기 사전 시험 결과 기반 추정</div>
+      </div>
+      <div class="col">
+        <h3>실행안</h3>
+        <ul>
+          <li><strong>정기 보고서 양식을 한 쪽으로 통일함.</strong> 대상 팀의 절반은 대조군으로 두고 비교함. 담당: 업무혁신팀. 기한: 5월 22일.</li>
+          <li><strong>매출, 비용, 인원 수치를 시스템에서 자동으로 입력함.</strong> 담당: 데이터팀. 기한: 5월 29일.</li>
+          <li><strong>건당 작성 시간을 월간 운영 지표에 포함함.</strong> 담당: 경영지원본부. 기한: 6월 1일.</li>
+        </ul>
+        <div class="src">시범 범위: 본부 2곳, 팀 12개</div>
+      </div>
+    </div>
+    </div>
+    <div class="footer"><span>AI ROASTING</span></div>
+  </section>
 
-/* ============ 03 NOTECARDS ============ */
-.s-notes .head { position: absolute; left: 64px; right: 64px; top: 110px; }
-.s-notes h2 {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 84px; line-height: .92; letter-spacing: -.03em; margin: 0;
-}
-.s-notes h2 em { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-style: normal; font-weight: 600; }
-.s-notes .sub {
-  margin-top: 14px;
-  font-size: 22px; line-height: 1.45; max-width: 60ch; opacity: .85;
-}
-.s-notes .grid {
-  position: absolute; left: 64px; right: 64px; top: 430px; bottom: 100px;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
-}
-.s-notes .card {
-  background: var(--cream);
-  border: 1.5px solid var(--ink);
-  border-radius: 4px;
-  padding: 36px 28px 28px;
-  display: flex; flex-direction: column;
-  position: relative;
-  box-shadow: 5px 6px 0 0 var(--ink);
-}
-.s-notes .card.alt  { background: var(--paper-2); }
-.s-notes .card.alt2 { background: #FBE6A4; transform: rotate(.6deg); }
-.s-notes .card .pin {
-  position: absolute; top: -16px; left: 28px;
-  width: 110px; height: 32px;
-  color: var(--ink);
-  transform: rotate(-10deg);
-}
-.s-notes .card .num {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 18px; letter-spacing: .2em; text-transform: uppercase;
-  opacity: .65; margin-top: 8px; font-variant-numeric: tabular-nums;
-}
-.s-notes .card h3 {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 38px; line-height: 1.02; letter-spacing: -.02em;
-  margin: 14px 0 16px;
-}
-.s-notes .card p { font-size: 20px; line-height: 1.45; margin: 0; }
-.s-notes .card .scribble {
-  margin-top: auto; padding-top: 18px;
-  font-size: 32px; line-height: 1.05;
-  transform: rotate(-1.5deg);
-  transform-origin: left;
-}
-.s-notes .card .scribble .underline { border-bottom: 2px solid var(--ink); }
+  <!-- ============ 06 CHART ============ -->
+  <section class="slide s-chart ink hd-slide" data-screen-label="06 Retention Curve" data-om-validate="false">
+    <style>
+      /* chart axis overrides (template-scoped) */
+      .s-chart .plot { border-left: 0 !important; border-bottom: 1.5px solid var(--ink) !important; }
+      .s-chart .right .xticks { padding-top: 10px; }
+      /* 노란 종이 위 축 글자는 잉크색으로 쓴다(장 전체 글자색이 노랑이라 보이지 않던 문제) */
+      .s-chart .right { color: var(--ink); }
+      .s-chart .plot .endv { position: absolute; right: 0; transform: translateY(-130%); font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif; font-weight: 700; font-size: 18px; color: var(--ink); font-variant-numeric: tabular-nums; }
+      /* line entrance animation: stroke-dashoffset reveal */
+      @keyframes pn-line-reveal { from { stroke-dashoffset: var(--pn-len, 220); } to { stroke-dashoffset: 0; } }
+      .s-chart .plot svg polyline.pn-line {
+        stroke-dasharray: var(--pn-len, 220);
+        stroke-dashoffset: var(--pn-len, 220);
+        animation: pn-line-reveal 820ms cubic-bezier(0.4,0,0.2,1) both;
+      }
+      .s-chart .plot svg polyline.pn-line.pn-dashed {
+        stroke-dasharray: 2 1.5;
+        stroke-dashoffset: 0;
+        animation: pn-fade-in 820ms cubic-bezier(0.4,0,0.2,1) both;
+      }
+      @keyframes pn-fade-in { from { opacity: 0; } to { opacity: 1; } }
+      .s-chart .plot svg polyline.pn-l1 { animation-delay: 0ms; }
+      .s-chart .plot svg polyline.pn-l2 { animation-delay: 120ms; }
+      .s-chart .plot svg polyline.pn-l3 { animation-delay: 240ms; }
+    </style>
+    <div class="top">
+      <span class="lockup"><svg><use href="#mark"/></svg> 사전 시험 결과</span>
+      <span class="meta"><span>근거</span></span>
+    </div>
+    <svg class="pin-deco" viewBox="0 0 360 130"><use href="#pin-open"/></svg>
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title">두 조치를 함께 적용하면 작성 시간은 <em>55%</em> 감소함</h2>
+      <div class="hd-sub" data-hd="sub">보고서 1건당 작성 시간 지수(시작 전 = 100, 2026년 1분기 12주)</div>
+    </header>
+    <div class="hd-body" data-hd="body">
+    <div class="left">
+      <p>양식 통일과 자동 입력을 함께 적용한 팀의 작성 시간은 6.0시간에서 12주 차 2.7시간으로 감소함. 기존 방식 팀은 5.8시간임.</p>
+      <div class="legend">
+        <div class="li"><i style="height:2px;background:transparent;background-image:repeating-linear-gradient(to right, rgba(239,229,106,.7) 0 5px, transparent 5px 9px);"></i> 기존 방식(대조군)</div>
+        <div class="li"><i style="height:4px;background:#F5ECA0;"></i> 양식 통일</div>
+        <div class="li"><i style="height:7px;background:#EFE56A;"></i> 양식 통일 + 자동 입력</div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="yhead">작성 시간 지수(시작 전 = 100)</div>
+      <div class="plot">
+        <div class="yticks">
+          <span>100</span><span>75</span><span>50</span><span>25</span><span>0</span>
+        </div>
+        <div class="gline" style="top:0%"></div>
+        <div class="gline" style="top:25%"></div>
+        <div class="gline" style="top:50%"></div>
+        <div class="gline" style="top:75%"></div>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polyline class="pn-line pn-dashed pn-l1" fill="none" stroke="#1F3A8A" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"
+            points="0,0 16,1 32,2 48,2 64,3 80,4 100,4" />
+          <polyline class="pn-line pn-l2" fill="none" stroke="#2D4FB8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="--pn-len:220"
+            points="0,0 16,10 32,18 48,24 64,28 80,31 100,32" />
+          <polyline class="pn-line pn-l3" fill="none" stroke="#1F3A8A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="--pn-len:220"
+            points="0,0 16,18 32,32 48,42 64,49 80,53 100,55" />
+        </svg>
+        <span class="endv" style="top:55%; transform: translateY(-190%);">12주 차 45</span>
+        <span class="endv" style="top:32%">68</span>
+        <span class="endv" style="top:4%; transform: translateY(30%);">96</span>
+      </div>
+      <div class="xticks">
+        <span>0주</span><span>2주</span><span>4주</span><span>6주</span><span>8주</span><span>10주</span><span>12주</span>
+      </div>
+    </div>
+    </div>
+    <div class="footer"><span>AI ROASTING</span></div>
+  </section>
 
-/* ============ 04 SECTION DIVIDER (ink) ============ */
-.s-sec { padding: 0; }
-.s-sec .marker {
-  position: absolute; left: 64px; top: 110px;
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 18px; letter-spacing: .22em; text-transform: uppercase;
-  color: var(--paper); opacity: .8; font-variant-numeric: tabular-nums;
-}
-.s-sec .label {
-  position: absolute; right: 64px; top: 110px;
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 18px; letter-spacing: .22em; text-transform: uppercase;
-  color: var(--paper); opacity: .8; text-align: right; font-variant-numeric: tabular-nums;
-}
-.s-sec h2 {
-  position: absolute;
-  left: 64px; right: 480px; bottom: 180px;
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 168px; line-height: .88; letter-spacing: -.04em;
-  color: var(--paper); margin: 0;
-}
-.s-sec h2 em {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-style: normal; color: var(--paper); font-weight: 600;
-}
-.s-sec .pin-big {
-  position: absolute; right: 64px; top: 280px;
-  width: 640px; color: var(--paper);
-  transform: rotate(-14deg); opacity: .85;
-}
-.s-sec .scribble {
-  position: absolute; left: 64px; bottom: 90px;
-  font-size: 36px; color: var(--paper); opacity: .9;
-  transform: rotate(-2deg);
-}
+  <!-- ============ 07 PROCESS ============ -->
+  <section class="slide s-process hd-slide" data-screen-label="07 Process" data-om-validate="false">
+    <div class="top">
+      <span class="lockup"><svg><use href="#mark"/></svg> 시범 운영 절차</span>
+      <span class="meta"><span>AI ROASTING</span></span>
+    </div>
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title"><em>전사 적용 여부</em>는 8주간 5단계로 검증함</h2>
+      <div class="hd-sub" data-hd="sub">시범 운영 단계와 주차별 일정(2026년 5월 18일~7월 10일)</div>
+    </header>
+    <div class="hd-body" data-hd="body">
+    <div class="flow">
+      <div class="node">
+        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
+        <div class="n">1</div>
+        <h3>가설 설정</h3>
+        <p>본부 단위에서도 작성 시간이 감소하는지 검증할 가설을 정함.</p>
+        <svg class="arr" viewBox="0 0 32 32"><use href="#arr"/></svg>
+      </div>
+      <div class="node alt">
+        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
+        <div class="n">2</div>
+        <h3>설계</h3>
+        <p>대상 팀 12개와 대조군, 측정 지표를 확정함.</p>
+        <svg class="arr" viewBox="0 0 32 32"><use href="#arr"/></svg>
+      </div>
+      <div class="node alt2">
+        <svg class="pin" viewBox="0 0 360 130"><use href="#pin-open"/></svg>
+        <div class="n">3</div>
+        <h3>시범 운영</h3>
+        <p>대상 팀의 절반은 기존 방식을 유지하고, 4주간 작성 시간을 비교함.</p>
+        <svg class="arr" viewBox="0 0 32 32"><use href="#arr"/></svg>
+      </div>
+      <div class="node alt">
+        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
+        <div class="n">4</div>
+        <h3>결과 판정</h3>
+        <p>사전에 정한 지표로 중단, 확대, 연장 중 하나를 결정함.</p>
+        <svg class="arr" viewBox="0 0 32 32"><use href="#arr"/></svg>
+      </div>
+      <div class="node">
+        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
+        <div class="n">5</div>
+        <h3>전사 적용</h3>
+        <p>새 양식을 전사 표준으로 지정하고 기존 양식을 폐지함.</p>
+      </div>
+    </div>
+    <div class="timeline">
+      <span>1주차 · 가설 설정</span>
+      <span>2주차 · 설계</span>
+      <span>3~6주차 · 시범 운영</span>
+      <span>7주차 · 결과 판정</span>
+      <span>8주차 · 전사 적용</span>
+    </div>
+    </div>
+    <div class="footer"><span>AI ROASTING</span></div>
+  </section>
 
-/* ============ 05 NOTICE (text-dense) ============ */
-.s-notice .head {
-  position: absolute; left: 64px; right: 64px; top: 110px;
-  display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: start;
-}
-.s-notice .head .pre {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 18px; letter-spacing: .2em; text-transform: uppercase;
-  border-right: 2px solid var(--ink);
-  padding-right: 28px; padding-top: 14px;
-  white-space: nowrap; font-variant-numeric: tabular-nums;
-}
-.s-notice .head h2 {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 50px; line-height: 1.05; letter-spacing: -.02em; margin: 0;
-}
-.s-notice .head h2 em { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-style: normal; font-weight: 600; }
-.s-notice .grid {
-  position: absolute; left: 64px; right: 64px; top: 320px; bottom: 90px;
-  display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 28px;
-}
-.s-notice .col {
-  background: var(--cream);
-  border: 1.5px solid var(--ink);
-  border-radius: 4px;
-  padding: 28px 28px 24px;
-  display: flex; flex-direction: column; gap: 14px;
-  box-shadow: 4px 5px 0 0 var(--ink);
-}
-.s-notice .col.b { background: var(--paper-2); }
-.s-notice .col h3 {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 28px; letter-spacing: -.01em;
-  border-bottom: 1.5px solid var(--ink); padding-bottom: 12px; margin: 0;
-}
-.s-notice .col .meta {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 600;
-  font-size: 38px; line-height: 1.05;
-}
-.s-notice .col p { font-size: 19px; line-height: 1.5; margin: 0; }
-.s-notice .col ul { margin: 0; padding-left: 20px; font-size: 19px; line-height: 1.45; }
-.s-notice .col ul li { margin-bottom: 8px; }
-.s-notice .col .src {
-  margin-top: auto;
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-weight: 400; font-size: 14.4px; letter-spacing: .04em; /* 주석과 출처는 12px(1600 기준) */
-  border-top: 1px dashed rgba(31,58,138,.45); padding-top: 10px; opacity: .7; font-variant-numeric: tabular-nums;
-}
+  <!-- ============ 08 LEDGER ============ -->
+  <section class="slide s-matrix hd-slide" data-screen-label="08 Comparison" data-om-validate="false">
+    <div class="top">
+      <span class="lockup"><svg><use href="#mark"/></svg> 개선안 3개 비교</span>
+      <span class="meta"><span>AI ROASTING</span></span>
+    </div>
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title">개선안 3개 중 효과가 가장 큰 것은 <em>보고 양식 통일</em>임</h2>
+      <div class="hd-sub" data-hd="sub">개선안별 평가 항목 4개(감축률은 연간 작성 시간 기준 추정)</div>
+    </header>
+    <div class="hd-body" data-hd="body">
+    <div class="table">
+      <div class="cell head-row">평가 항목</div>
+      <div class="cell head-row">보고 양식 통일</div>
+      <div class="cell head-row">수치 자동 입력</div>
+      <div class="cell head-row">보고 주기 전환</div>
 
-/* ============ 06 CHART ============ */
-.s-chart { padding: 0; }
-.s-chart .left {
-  position: absolute; left: 64px; top: 200px; bottom: 110px; width: 600px;
-  display: flex; flex-direction: column; gap: 24px;
-}
-.s-chart .left h2 {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 110px; line-height: .9; letter-spacing: -.035em; margin: 0;
-  color: var(--paper);
-}
-.s-chart .left h2 em { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-style: normal; color: var(--paper); font-weight: 600; }
-.s-chart .left p { font-size: 21px; line-height: 1.5; color: var(--paper); opacity: .85; max-width: 36ch; }
-.s-chart .left .legend { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
-.s-chart .left .legend .li {
-  display: flex; align-items: center; gap: 14px;
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 18px; letter-spacing: .12em; text-transform: uppercase; color: var(--paper); font-variant-numeric: tabular-nums;
-}
-.s-chart .left .legend .li i { width: 32px; height: 4px; }
-.s-chart .right {
-  position: absolute; right: 64px; top: 180px; bottom: 110px; left: 720px;
-  background: var(--paper);
-  border: 1.5px solid var(--ink);
-  border-radius: 4px;
-  padding: 28px 32px 24px 76px;
-  display: flex; flex-direction: column; overflow: hidden;
-  box-shadow: 6px 7px 0 0 rgba(239,229,106,.25);
-}
-.s-chart .right .yhead {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 18px; letter-spacing: .16em; text-transform: uppercase;
-  margin-bottom: 8px; opacity: .7; font-variant-numeric: tabular-nums;
-}
-.s-chart .plot { flex: 1; min-height: 0; position: relative;
-  border-left: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
-.s-chart .plot .gline { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(31,58,138,.25); }
-.s-chart .plot .yticks {
-  position: absolute; left: -48px; top: 0; bottom: 0;
-  display: flex; flex-direction: column; justify-content: space-between;
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500; font-size: 18px; font-variant-numeric: tabular-nums;
-}
-.s-chart .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
-.s-chart .right .xticks {
-  display: flex; justify-content: space-between; padding-top: 8px;
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500; font-size: 18px; letter-spacing: .1em; font-variant-numeric: tabular-nums;
-}
-.s-chart .pin-deco {
-  position: absolute; top: 110px; right: 60px;
-  width: 240px; color: var(--paper);
-  transform: rotate(20deg); opacity: .35;
-}
+      <div class="cell row-label">효과가 나타나는 시점</div>
+      <div class="cell"><span class="pill yes">4주 이내</span></div>
+      <div class="cell"><span class="pill part">6~8주</span></div>
+      <div class="cell"><span class="pill yes">4주 이내</span></div>
 
-/* ============ 07 PROCESS (5 pinned cards) ============ */
-.s-process .head {
-  position: absolute; left: 64px; right: 64px; top: 110px;
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 40px;
-}
-.s-process .head h2 {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 88px; line-height: .9; letter-spacing: -.035em; margin: 0;
-}
-.s-process .head h2 em { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-style: normal; font-weight: 600; }
-.s-process .head .sub {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  font-size: 19px; line-height: 1.5; max-width: 36ch; opacity: .85; margin-top: 12px;
-}
-.s-process .flow {
-  position: absolute; left: 64px; right: 64px; top: 460px; bottom: 200px;
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px;
-}
-.s-process .node {
-  background: var(--cream);
-  border: 1.5px solid var(--ink);
-  border-radius: 4px;
-  padding: 32px 22px 22px;
-  display: flex; flex-direction: column; gap: 8px; position: relative;
-  box-shadow: 4px 5px 0 0 var(--ink);
-}
-.s-process .node.alt  { background: var(--paper-2); }
-.s-process .node.alt2 { background: #FBE6A4; }
-.s-process .node .pin {
-  position: absolute; top: -14px; left: 50%; transform: translateX(-50%) rotate(-6deg);
-  width: 96px; height: 28px; color: var(--ink);
-}
-.s-process .node .n {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 70px; line-height: .9; color: var(--ink);
-}
-.s-process .node h3 {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 28px; line-height: 1.05; letter-spacing: -.015em; margin: 0;
-}
-.s-process .node p { font-size: 18px; line-height: 1.4; margin: 0; }
-.s-process .node .arr {
-  position: absolute; right: -25px; top: 50%; transform: translateY(-50%);
-  width: 28px; height: 28px; z-index: 2; color: var(--ink);
-}
-.s-process .node:last-child .arr { display: none; }
-.s-process .timeline {
-  position: absolute; left: 64px; right: 64px; bottom: 110px; height: 48px;
-  background: transparent;
-  border-top: 1.5px solid var(--ink);
-  border-bottom: 1.5px solid var(--ink);
-  padding: 0 24px; display: flex; align-items: center; justify-content: space-between;
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 18px; letter-spacing: .12em; text-transform: uppercase; font-variant-numeric: tabular-nums;
-}
+      <div class="cell row-label">구축 비용</div>
+      <div class="cell"><span class="pill yes">낮음</span></div>
+      <div class="cell"><span class="pill part">중간</span></div>
+      <div class="cell"><span class="pill yes">낮음</span></div>
 
-/* ============ 08 LEDGER (comparison) ============ */
-.s-matrix .head {
-  position: absolute; left: 64px; right: 64px; top: 110px;
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 40px;
-}
-.s-matrix .head h2 {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 88px; line-height: .9; letter-spacing: -.035em; margin: 0;
-}
-.s-matrix .head h2 em { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-style: normal; font-weight: 600; }
-.s-matrix .head .sub {
-  font-size: 19px; line-height: 1.5; max-width: 36ch; opacity: .85; margin-top: 12px;
-}
-.s-matrix .table {
-  position: absolute; left: 64px; right: 64px; top: 460px; bottom: 110px;
-  background: var(--cream);
-  border: 1.5px solid var(--ink);
-  border-radius: 4px;
-  display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  grid-auto-rows: 1fr; overflow: hidden;
-  box-shadow: 5px 6px 0 0 var(--ink);
-}
-.s-matrix .cell {
-  padding: 18px 22px; display: flex; align-items: center;
-  font-size: 21px; line-height: 1.35;
-  border-bottom: 1.5px solid rgba(31,58,138,.5);
-  border-right: 1.5px solid rgba(31,58,138,.5);
-}
-.s-matrix .cell:nth-child(4n) { border-right: 0; }
-.s-matrix .cell.last { border-bottom: 0; }
-.s-matrix .cell.head-row {
-  background: var(--ink); color: var(--paper);
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 22px; letter-spacing: -.005em;
-  border-right-color: rgba(239,229,106,.3);
-}
-.s-matrix .cell.row-label {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 24px; letter-spacing: -.01em;
-}
-.s-matrix .pill {
-  display: inline-block;
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 600;
-  font-size: 28px; line-height: 1;
-  padding: 4px 14px; border-radius: 999px;
-  border: 1.5px solid var(--ink);
-}
-.s-matrix .pill.yes  { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.s-matrix .pill.part { background: var(--paper-2); color: var(--ink); }
-.s-matrix .pill.no   {
-  background: transparent; color: var(--red); border-color: var(--red);
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500; font-size: 18px;
-  letter-spacing: .14em; text-transform: uppercase; font-variant-numeric: tabular-nums;
-}
-.s-matrix .pill.note { background: transparent; }
+      <div class="cell row-label">작성 시간 감축률(추정)</div>
+      <div class="cell"><span class="pill yes">-32%</span></div>
+      <div class="cell"><span class="pill part">-23%</span></div>
+      <div class="cell"><span class="pill part">-15%</span></div>
 
-/* ============ 09 STATS ============ */
-.s-stats .head {
-  position: absolute; left: 64px; right: 64px; top: 110px;
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 40px;
-}
-.s-stats .head h2 {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 92px; line-height: .9; letter-spacing: -.035em; margin: 0;
-}
-.s-stats .head h2 em { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-style: normal; font-weight: 600; }
-.s-stats .head .sub {
-  font-size: 19px; line-height: 1.5; max-width: 36ch; opacity: .85; margin-top: 12px;
-}
-.s-stats .grid {
-  position: absolute; left: 64px; right: 64px; top: 460px; bottom: 110px;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
-}
-.s-stats .stat {
-  background: var(--cream);
-  border: 1.5px solid var(--ink);
-  border-radius: 4px;
-  padding: 32px 30px;
-  display: flex; flex-direction: column; gap: 14px;
-  position: relative;
-  box-shadow: 5px 6px 0 0 var(--ink);
-}
-.s-stats .stat.alt  { background: var(--paper-2); }
-.s-stats .stat.alt2 { background: #FBE6A4; }
-.s-stats .stat .pin {
-  position: absolute; top: -14px; left: 32px;
-  width: 110px; height: 32px;
-  color: var(--ink);
-  transform: rotate(-8deg);
-}
-.s-stats .stat .big {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 168px; line-height: .85; letter-spacing: -.04em;
-  margin-top: 16px;
-}
-.s-stats .stat .big small {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 60px; vertical-align: top; margin-left: 6px;
-}
-.s-stats .stat h3 {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 26px; letter-spacing: -.015em;
-  margin: auto 0 0; line-height: 1.05;
-}
-.s-stats .stat p { font-size: 19px; line-height: 1.45; margin: 0; }
+      <div class="cell row-label last">시스템 변경 범위</div>
+      <div class="cell last"><span class="pill yes">없음</span></div>
+      <div class="cell last"><span class="pill no">큼</span></div>
+      <div class="cell last"><span class="pill part">작음</span></div>
+    </div>
+    <div class="hd-note">시범 운영 제안: 감축률이 높은 보고 양식 통일과 수치 자동 입력 2개.</div>
+    </div>
+    <div class="footer"><span>AI ROASTING</span></div>
+  </section>
 
-/* ============ 10 QUOTE ============ */
-.s-quote { padding: 0; }
-.s-quote .panel {
-  position: absolute; left: 80px; right: 80px; top: 140px; bottom: 130px;
-  background: var(--cream);
-  border: 1.5px solid var(--ink);
-  border-radius: 4px;
-  padding: 60px 80px;
-  display: grid;
-  grid-template-columns: 1fr 1.6fr;
-  gap: 60px;
-  align-items: center;
-  box-shadow: 8px 9px 0 0 var(--ink);
-}
-.s-quote .panel .qmark {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 360px; line-height: .8; color: var(--ink);
-  margin-top: -100px;
-}
-.s-quote .panel blockquote {
-  margin: 0;
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 50px; line-height: 1.1;
-  color: var(--ink);
-  letter-spacing: -.02em;
-}
-.s-quote .panel blockquote em {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700; font-style: normal;
-  font-size: 1.05em;
-}
-.s-quote .panel .who {
-  margin-top: 32px;
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 18px; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--ink); font-variant-numeric: tabular-nums;
-}
-.s-quote .panel .who small {
-  display: block; font-weight: 500; font-size: 18px; opacity: .7; margin-top: 6px;
-}
-.s-quote .panel .pin {
-  position: absolute; top: -22px; left: 90px;
-  width: 160px; color: var(--ink);
-  transform: rotate(-12deg);
-}
+  <!-- ============ 09 STATS ============ -->
+  <section class="slide s-stats hd-slide" data-screen-label="09 In Numbers" data-om-validate="false">
+    <div class="top">
+      <span class="lockup"><svg><use href="#mark"/></svg> 주요 수치</span>
+      <span class="meta"><span>근거</span></span>
+    </div>
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title">승인 근거는 보고서 작성 시간 <em>55%</em> 감축임</h2>
+      <div class="hd-sub" data-hd="sub">승인 판단용 핵심 지표 3개(2026년 1분기 시험 결과와 연간 추정)</div>
+    </header>
+    <div class="hd-body" data-hd="body">
+    <div class="grid">
+      <div class="stat">
+        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
+        <div class="big">-55<small>%</small></div>
+        <h3>작성 시간<br/>감축률</h3>
+        <p>양식 통일과 자동 입력을 함께 적용한 팀의 12주 차 결과임. 6.0시간에서 2.7시간으로 감소함.</p>
+      </div>
+      <div class="stat alt">
+        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
+        <div class="big">1.87<small>만</small></div>
+        <h3>연간 절감<br/>시간</h3>
+        <p>건당 3.3시간 절감을 연간 5,680건에 적용한 추정치임.</p>
+      </div>
+      <div class="stat alt2">
+        <svg class="pin" viewBox="0 0 360 130"><use href="#pin-open"/></svg>
+        <div class="big">62<small>%</small></div>
+        <h3>편집·검산<br/>비중</h3>
+        <p>2025년 4분기 기준 건당 작성 시간 6.0시간 중 3.7시간임.</p>
+      </div>
+    </div>
+    <div class="hd-note">시범 운영의 감축률이 30% 미만이면 전사 적용을 보류함.</div>
+    </div>
+    <div class="footer"><span>AI ROASTING</span></div>
+  </section>
 
-/* ============ 11 CTA ============ */
-.s-cta { padding: 0; }
-.s-cta .stage {
-  position: absolute; inset: 0;
-  padding: 110px 64px 90px;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
-}
-.s-cta .pane {
-  border-radius: 4px;
-  padding: 40px;
-  display: flex; flex-direction: column; gap: 20px;
-  position: relative;
-}
-.s-cta .pane.l {
-  background: var(--ink); color: var(--paper);
-  justify-content: space-between;
-}
-.s-cta .pane.r {
-  background: var(--cream);
-  border: 1.5px solid var(--ink);
-  box-shadow: 5px 6px 0 0 var(--ink);
-}
-.s-cta .pane.l .super {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 500;
-  font-size: 18px; letter-spacing: .22em; text-transform: uppercase;
-  opacity: .8; font-variant-numeric: tabular-nums;
-}
-.s-cta .pane.l h2 {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 130px; line-height: .88; letter-spacing: -.035em; margin: 0;
-}
-.s-cta .pane.l h2 em {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-style: normal; font-weight: 600;
-}
-.s-cta .pane.l p { font-size: 21px; line-height: 1.5; opacity: .9; max-width: 30ch; }
-.s-cta .pane.l .pin {
-  position: absolute; bottom: 40px; right: 40px;
-  width: 220px; color: var(--paper); opacity: .9;
-  transform: rotate(-12deg);
-}
-.s-cta .pane.r h3 {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 32px; letter-spacing: -.015em; margin: 0;
-}
-.s-cta .pane.r .step {
-  display: grid; grid-template-columns: 70px 1fr; gap: 14px; align-items: start;
-  padding: 12px 0;
-  border-top: 1.5px dashed rgba(31,58,138,.45);
-}
-.s-cta .pane.r .step:first-of-type { border-top: 0; }
-.s-cta .pane.r .step .n {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 60px; line-height: .9; color: var(--ink);
-}
-.s-cta .pane.r .step h4 {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 22px; letter-spacing: -.005em; margin: 0 0 4px;
-}
-.s-cta .pane.r .step p { font-size: 18px; line-height: 1.4; margin: 0; }
+  <!-- ============ 10 QUOTE ============ -->
+  <section class="slide s-quote" data-hd-skip data-screen-label="10 Voice" data-om-validate="false">
+    <div class="top">
+      <span class="lockup"><svg><use href="#mark"/></svg> 참여자 의견</span>
+      <span class="meta"><span>근거</span></span>
+    </div>
+    <div class="panel">
+      <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
+      <div class="qmark">"</div>
+      <div>
+        <blockquote>보고서 형식을 맞추는 시간이 줄었습니다. 그 시간을 <em>고객사 방문에</em> 쓰고 있습니다.</blockquote>
+        <div class="who">정민재
+          <small>영업본부 파트장 · 1분기 사전 시험 참여</small>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>AI ROASTING</span></div>
+  </section>
 
+  <!-- ============ 11 CTA ============ -->
+  <section class="slide s-cta" data-hd-skip data-screen-label="11 Next" data-om-validate="false">
+    <div class="top">
+      <span class="lockup"><svg><use href="#mark"/></svg> 다음 단계</span>
+      <span class="meta"><span>AI ROASTING</span></span>
+    </div>
+    <div class="stage">
+      <div class="pane l">
+        <div class="super">승인 요청</div>
+        <h2><em>5월 15일</em><br/>승인 요청<br/>3건</h2>
+        <p>승인 후 8주간 개선안 2개를 시범 운영함.</p>
+        <svg class="pin" viewBox="0 0 360 110"><use href="#pin"/></svg>
+      </div>
+      <div class="pane r">
+        <h3>승인 요청 내용</h3>
+        <div class="step">
+          <div class="n">1</div>
+          <div>
+            <h4>시범 운영 대상 확정</h4>
+            <p>5월 15일까지 개선안 3개 중 2개를 승인함. 같은 회의에서 담당자와 일정을 지정함.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">2</div>
+          <div>
+            <h4>판정 기준 사전 확정</h4>
+            <p>시범 운영 전에 지표, 대조군, 중단 기준을 확정함. 데이터팀이 작성하고 두 본부가 승인함.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">3</div>
+          <div>
+            <h4>주간 점검 회의 운영</h4>
+            <p>매주 금요일에 개선안별 현황을 한 쪽으로 보고함. 결과를 판정하는 7월 3일까지 운영함.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>AI ROASTING</span></div>
+  </section>
 
+</deck-stage>
 
-/* ============ 콘텐츠 장 공통 헤더 (SPEC4) ============
-   헤더 블록: 위 110px, 높이 178px 고정. 헤드라인은 위에, 서브타이틀은 아래에 붙는다.
-   서브타이틀은 콘텐츠 시작선보다 58px 위에서 끝난다(1600x900 기준 48px). 콘텐츠 영역: 346px부터 980px까지(높이 634px). */
-section.slide.hd-slide { --hd-top: 110px; --hd-h: 178px; --bd-top: 346px; --bd-bottom: 100px; --hd-x: 64px; }
-.hd-slide .hd {
-  position: absolute; left: var(--hd-x); right: var(--hd-x); top: var(--hd-top); height: var(--hd-h);
-  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 12px;
-}
-.hd-slide .hd-title {
-  position: static;
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 72px; line-height: 1.02; letter-spacing: -.03em; margin: 0; max-width: 1560px;
-  color: var(--ink);
-}
-.hd-slide .hd-title em { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-style: normal; font-weight: 700; font-size: 1.08em; }
-.hd-slide .hd-sub {
-  margin-top: 0;
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 700;
-  font-size: 29px; line-height: 1.35; letter-spacing: -.015em; color: var(--ink);
-}
-.hd-slide .hd-body { position: absolute; left: var(--hd-x); right: var(--hd-x); top: var(--bd-top); bottom: var(--bd-bottom); }
-section.slide.ink.hd-slide .hd-title, section.slide.ink.hd-slide .hd-sub { color: var(--paper); }
-.hd-slide .hd-note {
-  position: absolute; left: 0; right: 0; bottom: 0;
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 400;
-  font-size: 14.4px; line-height: 1.4; opacity: .7; /* 주석과 출처는 12px(1600 기준) */
-}
-/* 슬라이드별 콘텐츠 배치: 콘텐츠 영역 안에서만 움직인다 */
-.s-agenda.hd-slide .list { position: absolute; inset: 22px 6px 6px 0; }
-.s-notes.hd-slide .grid { position: absolute; inset: 22px 0 0; }
-.s-notice.hd-slide .grid { position: absolute; inset: 0; }
-.s-chart.hd-slide .left { left: 0; top: 0; bottom: 0; width: 560px; }
-.s-chart.hd-slide .right { left: 640px; right: 0; top: 0; bottom: 0; }
-.s-chart.hd-slide .pin-deco { top: 96px; right: 64px; width: 200px; }
-.s-process.hd-slide .flow { position: absolute; left: 0; right: 0; top: 24px; bottom: 88px; }
-.s-process.hd-slide .timeline { left: 0; right: 0; bottom: 0; }
-.s-matrix.hd-slide .table { left: 0; right: 0; top: 0; bottom: 56px; }
-.s-stats.hd-slide .grid { left: 0; right: 0; top: 24px; bottom: 56px; }
+</body>
+</html>
 `````

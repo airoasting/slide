@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>레트로 윈도우 리뷰 - AI ROASTING</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
 <style>
 
@@ -525,7 +524,6 @@
   .splash .btn-retro { padding: 10px 36px; }
 
   /* 인쇄: 모든 장을 한 쪽씩, 전환과 흐르는 글자 없이 찍는다 */
-  html.w95-print canvas { width: 100% !important; height: 100% !important; }
   html.w95-print.w95-print.w95-print :is(.sl-frame, .sl-cell) { transform: none !important; }
   html.w95-print .slide { display: flex !important; width: 1600px; height: 900px; }
   @media print {
@@ -771,7 +769,7 @@
 
       <div class="grid-2 gap-5 flex-1" style="min-height: 0;">
         <div class="panel-raised" style="min-height: 0;">
-          <div class="chart-container"><canvas id="barChart"></canvas></div>
+          <div class="chart-container" id="barChart"></div>
         </div>
         <div class="flex flex-col gap-4" style="min-height: 0;">
           <div class="group-box">
@@ -883,7 +881,7 @@
 
       <div class="grid-2 gap-5 flex-1" style="min-height: 0;">
         <div class="panel-raised flex items-center justify-center" style="min-height: 0;">
-          <div class="chart-container"><canvas id="pieChart"></canvas></div>
+          <div class="chart-container" id="pieChart"></div>
         </div>
         <div class="flex flex-col gap-4" style="min-height: 0;">
           <div class="group-box">
@@ -964,7 +962,7 @@
       <div class="grid-2 gap-5 flex-1 mt-4" style="min-height: 0;">
         <div class="panel-raised" style="min-height: 0;">
           <p class="text-sm" style="font-weight: bold; margin-bottom: 10px;">월간 활성 사용자(천 명, 2026년 7~12월)</p>
-          <div class="chart-container-sm"><canvas id="lineChart"></canvas></div>
+          <div class="chart-container-sm" id="lineChart"></div>
         </div>
         <div class="flex flex-col gap-4" style="min-height: 0;">
           <div class="group-box flex-1" style="display: flex; flex-direction: column;">
@@ -1214,9 +1212,6 @@ function showSlide(index) {
   slides.forEach((s, i) => {
     s.classList.toggle('active', i === index);
   });
-  if (index === 3) renderBarChart();
-  if (index === 5) renderPieChart();
-  if (index === 6) renderLineChart();
 }
 
 function nextSlide() {
@@ -1251,157 +1246,55 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-let barChartInstance = null;
-let w95Printed = false;
-/* 막대와 점 위에 값을 적는다 */
-const w95ValueLabels = {
-  id: 'w95ValueLabels',
-  afterDatasetsDraw(chart) {
-    const c = chart.ctx; c.save();
-    c.font = "700 18px 'Pretendard Variable', Pretendard, system-ui, sans-serif";
-    c.fillStyle = '#000080'; c.textAlign = 'center'; c.textBaseline = 'bottom';
-    chart.data.datasets.forEach((ds, di) => chart.getDatasetMeta(di).data.forEach((el, i) => {
-      c.fillText(String(ds.data[i]), el.x, el.y - 8);
-    }));
-    c.restore();
-  }
-};
-let pieChartInstance = null;
-let lineChartInstance = null;
-
-function renderBarChart() {
-  const ctx = document.getElementById('barChart');
-  if (!ctx || barChartInstance) return;
-  barChartInstance = new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: ['1분기', '2분기', '3분기', '4분기'],
-      datasets: [{
-        label: '매출(백만 달러)',
-        data: [1.2, 1.5, 1.9, 2.1],
-        backgroundColor: ['#000080', '#0000a0', '#1084d0', '#000080'],
-        borderColor: '#000000',
-        borderWidth: 1
-      }]
-    },
-    plugins: [w95ValueLabels],
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: w95Printed ? false : {
-        duration: 800,
-        easing: 'easeInOutQuart',
-        delay: (context) => context.type === 'data' && context.mode === 'default' ? context.dataIndex * 100 : 0
-      },
-      plugins: { legend: { display: false } },
-      scales: {
-        x: {
-          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 17 }, color: '#222' },
-          grid: { display: false, drawBorder: true },
-          border: { color: '#000000', width: 1 }
-        },
-        y: {
-          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 17 }, color: '#222' },
-          title: { display: true, text: '매출(백만 달러)', font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 17 }, color: '#222' },
-          grid: { color: '#c0c0c0', lineWidth: 1, drawBorder: false },
-          border: { display: false },
-          beginAtZero: true, max: 2.5
-        }
-      }
-    }
-  });
+/* 차트는 바깥 도구 없이 인라인 SVG로 그린다. 값을 바꾸려면 맨 아래 drawBars, drawDonut, drawLine의 데이터만 고친다. */
+const w95Text = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.size || 17}" font-weight="${o.bold ? 700 : 400}" fill="${o.fill || '#222222'}" text-anchor="${o.at || 'middle'}"${o.turn ? ` transform="rotate(-90 ${x} ${y})"` : ''}>${s}</text>`;
+function w95Svg(id, w, h, label, body) {
+  document.getElementById(id).innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" role="img" aria-label="${label}" style="display:block;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif">${body}</svg>`;
 }
-
-function renderPieChart() {
-  const ctx = document.getElementById('pieChart');
-  if (!ctx || pieChartInstance) return;
-  pieChartInstance = new Chart(ctx, {
-    type: 'doughnut',
-    data: {
-      labels: ['엔터프라이즈', '미드마켓', '중소기업', '공공기관'],
-      datasets: [{
-        data: [42, 28, 18, 12],
-        backgroundColor: ['#000080', '#008000', '#008080', '#808000'],
-        borderColor: '#d4d0c8',
-        borderWidth: 2
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: w95Printed ? false : {
-        duration: 900,
-        easing: 'easeInOutQuart',
-        animateRotate: true,
-        animateScale: false
-      },
-      plugins: {
-        legend: { position: 'bottom', labels: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 16 }, color: '#222', padding: 10 } }
-      }
-    }
-  });
+/* 세로축 눈금과 가로 눈금선. y값을 화면 좌표로 바꾸는 함수를 함께 돌려준다. */
+function w95Axis({ w, h, min, max, step, unit, digits = 0 }) {
+  const box = { l: 72, r: w - 16, t: 12, b: h - 34 };
+  const y = v => box.b - (v - min) / (max - min) * (box.b - box.t);
+  let s = w95Text(16, (box.t + box.b) / 2, unit, { turn: true });
+  for (let v = min; v <= max + 1e-9; v += step) s += `<line x1="${box.l}" x2="${box.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v === min ? '#000000' : '#b4b0a8'}"/>` + w95Text(box.l - 8, y(v) + 6, v.toFixed(digits), { at: 'end' });
+  return { box, y, s };
 }
-
-function renderLineChart() {
-  const ctx = document.getElementById('lineChart');
-  if (!ctx || lineChartInstance) return;
-  lineChartInstance = new Chart(ctx, {
-    type: 'line',
-    data: {
-      labels: ['7월', '8월', '9월', '10월', '11월', '12월'],
-      datasets: [{
-        label: '활성 사용자(천 명)',
-        data: [42, 48, 55, 62, 71, 78],
-        borderColor: '#000080',
-        backgroundColor: 'rgba(0,0,128,0.1)',
-        fill: true,
-        tension: 0.3,
-        pointBackgroundColor: '#000080',
-        pointBorderColor: '#ffffff',
-        pointBorderWidth: 2,
-        pointRadius: 5
-      }]
-    },
-    plugins: [w95ValueLabels],
-    options: {
-      layout: { padding: { top: 8, right: 16 } },
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: w95Printed ? false : { duration: 900, easing: 'easeInOutQuart' },
-      plugins: { legend: { display: false } },
-      scales: {
-        x: {
-          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 17 }, color: '#222' },
-          grid: { display: false, drawBorder: true },
-          border: { color: '#000000', width: 1 }
-        },
-        y: {
-          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 17 }, color: '#222', stepSize: 10 },
-          title: { display: true, text: '활성 사용자(천 명)', font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 17 }, color: '#222' },
-          grid: { color: '#d4d0c8', drawBorder: false },
-          border: { display: false },
-          min: 30, max: 90
-        }
-      }
-    }
-  });
+function drawBars(id, { w, h, labels, values, colors, ...axis }) {
+  const { box, y, s } = w95Axis({ w, h, ...axis });
+  const slot = (box.r - box.l) / values.length, bw = slot * .72;
+  w95Svg(id, w, h, axis.unit, s + values.map((v, i) => {
+    const x = box.l + slot * i + (slot - bw) / 2;
+    return `<rect x="${x}" y="${y(v)}" width="${bw}" height="${box.b - y(v)}" fill="${colors[i]}" stroke="#000000"><title>${labels[i]} ${v}</title></rect>` + w95Text(x + bw / 2, y(v) - 8, v, { size: 18, bold: true, fill: '#000080' }) + w95Text(x + bw / 2, h - 10, labels[i]);
+  }).join(''));
 }
+function drawLine(id, { w, h, labels, values, ...axis }) {
+  const { box, y, s } = w95Axis({ w, h, ...axis });
+  const x = i => box.l + 16 + (box.r - box.l - 32) * i / (values.length - 1);
+  const path = values.map((v, i) => `${i ? 'L' : 'M'}${x(i)} ${y(v)}`).join('');
+  w95Svg(id, w, h, axis.unit, s + `<path d="${path}L${x(values.length - 1)} ${box.b}L${x(0)} ${box.b}Z" fill="#000080" opacity=".1"/><path d="${path}" fill="none" stroke="#000080" stroke-width="3"/>` + values.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="5.5" fill="#000080" stroke="#ffffff" stroke-width="2"><title>${labels[i]} ${v}</title></circle>` + w95Text(x(i), y(v) - 12, v, { size: 18, bold: true, fill: '#000080' }) + w95Text(x(i), h - 10, labels[i])).join(''));
+}
+function drawDonut(id, { w, h, labels, values, colors }) {
+  const cx = w / 2, cy = (h - 40) / 2, R = Math.min(w, h - 44) / 2 - 2, r = R / 2, sum = values.reduce((a, v) => a + v, 0);
+  const at = (rad, a) => `${cx + rad * Math.sin(a)} ${cy - rad * Math.cos(a)}`;
+  let a0 = 0, s = '';
+  values.forEach((v, i) => {
+    const a1 = a0 + v / sum * Math.PI * 2, big = a1 - a0 > Math.PI ? 1 : 0;
+    s += `<path d="M${at(R, a0)}A${R} ${R} 0 ${big} 1 ${at(R, a1)}L${at(r, a1)}A${r} ${r} 0 ${big} 0 ${at(r, a0)}Z" fill="${colors[i]}" stroke="#d4d0c8" stroke-width="2"><title>${labels[i]} ${v}%</title></path>`;
+    a0 = a1;
+  });
+  const wide = labels.map(l => 24 + l.length * 15 + 16);
+  let x = (w - wide.reduce((a, v) => a + v, 0) + 16) / 2;
+  labels.forEach((l, i) => { s += `<rect x="${x}" y="${h - 24}" width="16" height="14" fill="${colors[i]}"/>` + w95Text(x + 24, h - 11, l, { size: 16, at: 'start' }); x += wide[i]; });
+  w95Svg(id, w, h, '구성비', s);
+}
+drawBars('barChart', { w: 524, h: 526, unit: '매출(백만 달러)', min: 0, max: 2.5, step: .5, digits: 1,
+  labels: ['1분기', '2분기', '3분기', '4분기'], values: [1.2, 1.5, 1.9, 2.1], colors: ['#000080', '#0000a0', '#1084d0', '#000080'] });
+drawDonut('pieChart', { w: 524, h: 526,
+  labels: ['엔터프라이즈', '미드마켓', '중소기업', '공공기관'], values: [42, 28, 18, 12], colors: ['#000080', '#008000', '#008080', '#808000'] });
+drawLine('lineChart', { w: 524, h: 315, unit: '활성 사용자(천 명)', min: 30, max: 90, step: 10,
+  labels: ['7월', '8월', '9월', '10월', '11월', '12월'], values: [42, 48, 55, 62, 71, 78] });
 
 showSlide(0);
-/* 인쇄할 때는 모든 장의 차트를 애니메이션 없이 미리 그린다 */
-function renderAllForPrint() {
-  if (w95Printed) return;
-  w95Printed = true;
-  Chart.defaults.animation = false;
-  [barChartInstance, pieChartInstance, lineChartInstance].forEach(c => { if (c) c.destroy(); });
-  barChartInstance = pieChartInstance = lineChartInstance = null;
-  /* 숨은 장은 크기가 0이라 차트가 빈 칸으로 찍힌다. 그리는 동안 모든 장에 1600×900 크기를 준다. */
-  document.documentElement.classList.add('w95-print');
-  renderBarChart(); renderPieChart(); renderLineChart();
-}
-window.addEventListener('afterprint', () => { document.documentElement.classList.remove('w95-print'); w95Printed = false; });
-window.addEventListener('beforeprint', renderAllForPrint);
-if (window.matchMedia) window.matchMedia('print').addEventListener('change', e => { if (e.matches) renderAllForPrint(); });
 </script>
 </div>
 <!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->

@@ -67,5 +67,5 @@
 
 ## 7. 갱신 기준
 
-- 차트를 더하거나 빼면 `docs/charts/charts.js`를 고치고 `node scripts/build-chart-index.mjs`를 돌린다. 사이트의 메뉴 숫자는 목록 길이에서 자동으로 계산된다.
+- 차트를 더하거나 빼면 `docs/charts/charts.js`를 고치고 `node scripts/build-chart-index.mjs`와 `node scripts/build-chart-prompts.mjs`를 돌린다. 사이트의 메뉴 숫자는 목록 길이에서 자동으로 계산된다.
 - 번들을 새 판으로 바꿀 때는 `docs/vendor/`의 두 파일을 함께 바꾸고, 차트 메뉴에서 50종이 모두 그려지는지 본다.

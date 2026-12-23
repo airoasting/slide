@@ -97,7 +97,7 @@ This applies to **every artifact you produce**: preview files, intermediate iter
 
 ### Skill vs. site prompt (keep them separate)
 
-This manual is for agents using the repo as a skill. Read `template.html` (the design) and, if useful, `prompt.md` (the rules) straight from `docs/templates/<slug>/`. Do not read `prompt-bundle.md`: it is a generated copy for site visitors who download only the prompt, with `template.html` and sibling files pasted in as appendices. It repeats files you already have and costs context. The `.githooks/pre-commit` hook regenerates the bundles (and `docs/index.json` when a `template.json` changes) on every commit that touches those sources. Connect it once per clone with `git config core.hooksPath .githooks`; without it, run `node scripts/build-prompts.mjs` yourself.
+This manual is for agents using the repo as a skill. Read `template.html` (the design) and, if useful, `prompt.md` (the rules) straight from `docs/templates/<slug>/`. Do not read `prompt-bundle.md`: it is a generated copy for site visitors who download only the prompt, with `template.html` pasted in as an appendix and sibling files inlined into it. It repeats files you already have and costs context. The `.githooks/pre-commit` hook regenerates the bundles (and `docs/index.json` when a `template.json` changes) on every commit that touches those sources. Connect it once per clone with `git config core.hooksPath .githooks`; without it, run `node scripts/build-prompts.mjs` yourself.
 
 ---
 

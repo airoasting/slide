@@ -2,7 +2,7 @@
 
 ## 0. 이 문서를 받았을 때 먼저 할 일
 
-이 문서 하나에 `크리에이티브 리브랜딩(Creative Rebrand)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다. 예외는 §0.1에 적은 차트 50종 페이지 하나다.
+이 문서 하나에 `크리에이티브 리브랜딩(Creative Rebrand)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다.
 
 1. 덱은 부록 A의 HTML을 복제해서 만든다. 바꾸는 것은 텍스트, 숫자, 차트 값, 슬라이드 수다. `<style>`의 CSS, 클래스 이름, 장식 요소, 스크립트는 그대로 둔다.
 2. 본문 규칙만 보고 CSS를 새로 쓰지 않는다. 본문에는 클래스 이름만 있고, 그 모양을 그리는 CSS는 부록 A에만 있다.
@@ -10,13 +10,16 @@
 4. 이미 만든 다른 덱을 이 디자인으로 바꿔 달라는 요청이면, 그 덱의 HTML 구조를 재사용하지 않는다. 제목, 숫자, 출처 같은 내용만 뽑아 부록 A의 레이아웃에 다시 채운다.
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
-7. 슬라이드는 16:9다. 부록 A의 `<deck-stage>`가 1920×1080 화면을 창 크기에 맞춰 줄이고 남는 곳은 검정으로 칠한다. 우측 하단 조작 바(이전, 쪽수, 다음, 전체화면)를 그대로 둔다. 화면에서는 모든 장이 세로로 쌓여 스크롤로 넘기고, 전체화면(F 키)에서 한 장씩 발표한다. 이 동작은 부록의 deck-stage.js가 맡는다. 새 슬라이드는 1920×1080 px 기준으로 그린다.
+7. 슬라이드는 16:9다. 부록 A의 `<deck-stage>`가 1920×1080 화면을 창 크기에 맞춰 줄이고 남는 곳은 검정으로 칠한다. 우측 하단 조작 바(이전, 쪽수, 다음, 전체화면)를 그대로 둔다. 화면에서는 모든 장이 세로로 쌓여 스크롤로 넘기고, 전체화면(F 키)에서 한 장씩 발표한다. 이 동작은 부록 A 안에 든 deck-stage 스크립트가 맡는다. 새 슬라이드는 1920×1080 px 기준으로 그린다.
 8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
 11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
-12. 부록 A는 `deck-stage.js`를 불러온다. 이 파일은 부록 B에 있다. 결과 HTML 옆에 같은 이름으로 함께 저장한다. 파일 하나로 내야 하는 환경이면 해당 태그를 부록 B의 내용을 담은 인라인 `<script>`나 `<style>`로 바꾼다.
-13. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
+12. 본문에 나오는 `deck-stage.js`는 부록 A 안에 이미 들어 있다. 본문에 이 파일을 불러오는 태그를 그대로 두라는 말이 있어도, 결과물에는 불러오는 태그가 아니라 부록 A의 내용을 그대로 둔다. 결과는 이것까지 담은 HTML 한 파일이다.
+13. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가상 데이터임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.
+14. 결과를 한 번에 낼 분량이 걱정되면 쓰지 않는 슬라이드의 HTML은 뺀다. `<style>`과 스크립트는 줄이거나 "나머지는 같음"이라고 생략하지 않는다. 답이 중간에 끊기면 "이어서"라는 말에 끊긴 글자부터 계속 쓴다. 파일을 다룰 수 있는 환경이면 부록 A를 파일로 저장한 뒤 고친다.
+15. 스크립트를 새로 더할 때는 전체를 `(() => { ... })()` 안에 넣는다. 바깥에 `const top`, `name`, `status`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.
+16. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
 
 ## 0.1 차트와 비주얼 고르기
 
@@ -32,7 +35,7 @@
    - 숫자 하나가 결론일 때: 큰 숫자 카드
    - 항목별 상태나 등급: 표, 하비볼, 히트맵
 3. 슬라이드마다 서로 다른 차트나 비주얼을 써서 넘길 때마다 구분되게 한다. 시사점이 여러 개여도 같은 막대 차트를 반복하지 않는다. 이웃한 두 슬라이드는 같은 차트 형태나 같은 레이아웃을 쓰지 않는다. 예외는 배치 틀이다. 왼쪽 차트와 오른쪽 지표 카드처럼 같은 분할 틀이라도 그 안의 차트 종류가 다르면 이웃에 둘 수 있다. 템플릿 본문이 이웃 장의 예외를 따로 정해 두었으면 본문을 따른다. 같은 차트 형태가 꼭 필요하면 정렬, 강조할 막대, 주석 위치를 바꿔 결론이 다르게 보이게 한다.
-4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리는 쓰지 않는다. 예외는 슬라이드 라이브러리의 차트 50종(https://slide.airoasting.com/charts/) 하나뿐이다. 본문에 "외부 차트 라이브러리를 쓰지 않는다"는 규칙이 있어도 이 페이지는 예외이고, 그 카드가 템플릿과 어울릴 때만 쓴다.
+4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리와 외부 스크립트는 쓰지 않는다. 본문에 차트 50종이나 `slide-charts.js`를 불러오는 규칙이 있어도 따르지 않는다. 사용자가 차트 프롬프트를 함께 붙였으면 그 안의 완성 HTML을 옮겨 오고, 색은 이 템플릿의 색으로 바꾼다.
 5. 액센트 색은 결론을 보여 주는 값 하나나 한 묶음에만 준다. 나머지는 템플릿의 중립색으로 둔다.
 6. 차트 위 제목에는 결론을 쓴다. 다만 장의 헤드라인이 결론을 말하는 템플릿에서는 헤드라인이 그 역할을 하며, 차트 안에 결론 제목을 따로 두지 않는다. 축이나 범례에는 단위를, 슬라이드 아래에는 출처를 적는다.
 
@@ -583,678 +586,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 <title>크리에이티브 리브랜딩 - AI ROASTING</title>
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-<script src="deck-stage.js"></script>
-<style>
-  :root{
-    --cream:#EFE9D9;
-    --cream-2:#E4DCC4;
-    --green:#1F8A4C;
-    --green-dark:#136636;
-    --pink:#F06CA8;
-    --pink-dark:#D14E8B;
-    --orange:#E85A1F;
-    --yellow:#F5C518;
-    --ink:#0F0F0F;
-    --ink-2:#2A2A2A;
-    --rule:#0F0F0F;
-    /* 콘텐츠 장 헤더 블록과 콘텐츠 영역 (1920x1080 기준) */
-    --hd-top:120px;
-    --hd-h:230px;
-    --hd-gap:18px;
-    --hd-sub-gap:58px;
-    --bd-bottom:110px;
-  }
-  html, body { margin:0; padding:0; background:#000; }
-  body { font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color:var(--ink); word-break:keep-all; }
-
-  deck-stage > section{
-    width:1920px; height:1080px;
-    background:var(--cream);
-    color:var(--ink);
-    position:relative;
-    overflow:hidden;
-    box-sizing:border-box;
-  }
-
-  /* shared */
-  .display { font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; letter-spacing:-.01em; line-height:.92; text-transform:uppercase; font-weight: 800; }
-  .mono { font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .body { font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
-
-  .slide-meta{
-    position:absolute; left:64px; right:64px; bottom:40px;
-    display:flex; justify-content:space-between; align-items:center;
-    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.06em; text-transform:uppercase;
-    color:var(--ink); font-weight: 600; font-variant-numeric: tabular-nums;
-  }
-
-  .topbar{
-    position:absolute; left:64px; right:64px; top:48px;
-    display:flex; justify-content:space-between; align-items:center;
-    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.08em; text-transform:uppercase; font-weight: 600; font-variant-numeric: tabular-nums;
-  }
-  .topbar .pill{
-    border:2px solid var(--ink); padding:6px 14px; border-radius:999px;
-  }
-
-  /* content slides: fixed header block + body area */
-  .hd{
-    position:absolute; left:96px; right:96px; top:var(--hd-top); height:var(--hd-h);
-    display:flex; flex-direction:column; justify-content:flex-start; gap:var(--hd-gap);
-    padding-bottom:var(--hd-sub-gap); box-sizing:border-box;
-  }
-  .hd .hd-title{ margin:0; font-size:72px; line-height:1.02; color:var(--ink); }
-  .hd .hd-sub{
-    margin:auto 0 0; font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    font-size:29px; font-weight:700; line-height:1.3; letter-spacing:-0.015em; color:var(--ink);
-  }
-  .bd{
-    position:absolute; left:96px; right:96px;
-    top:calc(var(--hd-top) + var(--hd-h)); bottom:var(--bd-bottom);
-  }
-
-  /* --- SLIDE 1: TITLE / POSTER --- */
-  .s1 .title{
-    position:absolute; left:96px; top:50%; transform:translateY(-50%);
-    font-size:160px; color:var(--ink); width:900px;
-  }
-  .s1 .title .row{ display:block; }
-  .s1 .poster{
-    position:absolute; right:96px; top:140px; bottom:140px;
-    width:760px;
-    background:var(--green);
-    border:4px solid var(--ink);
-    display:flex; align-items:center; justify-content:center;
-  }
-  .s1 .poster .switch{
-    position:relative; width:380px; height:380px;
-    background:var(--pink); border:4px solid var(--ink);
-    box-shadow: 24px 24px 0 var(--orange), 24px 24px 0 4px var(--ink);
-  }
-  .s1 .poster .switch .lever{
-    position:absolute; top:64px; left:64px; width:240px; height:170px;
-    background:#FBD0E3; border:4px solid var(--ink);
-    transform: skewY(-8deg);
-  }
-  .s1 .poster .switch .lever:after{
-    content:""; position:absolute; left:0; right:0; bottom:-30px; height:30px;
-    background:var(--pink-dark); border:4px solid var(--ink); border-top:0;
-  }
-  .s1 .poster .switch .label-on{
-    position:absolute; top:78px; right:60px; font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:32px; color:var(--ink); font-weight: 800;
-  }
-  .s1 .poster .switch .label-off{
-    position:absolute; bottom:48px; left:0; right:0; text-align:center;
-    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:32px; color:var(--ink); font-weight: 800;
-  }
-  .s1 .tagline{
-    position:absolute; left:96px; top:160px;
-    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.16em; text-transform:uppercase;
-    color:var(--ink); font-weight: 600; font-variant-numeric: tabular-nums;
-  }
-  .s1 .tagline span{ display:inline-block; width:60px; height:3px; background:var(--ink); vertical-align:middle; margin-right:18px; transform:translateY(-3px);}
-  .s1 .footnote{
-    position:absolute; left:96px; bottom:140px;
-    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; color:var(--ink-2); max-width:640px; line-height:1.4;
-  }
-
-  /* --- SLIDE 2: SECTION INTRO / TWO COL --- */
-  .s2 .kicker{
-    position:absolute; left:96px; top:200px;
-    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.14em; text-transform:uppercase;
-    background:var(--ink); color:var(--cream); padding:8px 16px; display:inline-block; white-space:nowrap; font-weight: 600; font-variant-numeric: tabular-nums;
-  }
-  .s2 .h{
-    position:absolute; left:96px; top:300px; right:1000px;
-    font-size:140px; line-height:.92; color:var(--ink);
-  }
-  .s2 .body-col{
-    position:absolute; left:1020px; top:300px; right:480px;
-    font-size:28px; line-height:1.4; color:var(--ink-2);
-  }
-  .s2 .body-col p + p { margin-top:24px; }
-  .s2 .body-col p:first-child{ margin-top:0; }
-  .s2 .marker{
-    position:absolute; left:96px; bottom:160px;
-    width:560px; height:120px; background:var(--pink); border:4px solid var(--ink);
-    display:flex; align-items:center; justify-content:center;
-    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:46px; font-weight: 800;
-  }
-  .s2 .marker:after{
-    content:""; position:absolute; right:-24px; bottom:-24px; width:100%; height:100%;
-    background:var(--orange); border:4px solid var(--ink); z-index:-1;
-  }
-  .s2 .ix{
-    position:absolute; right:96px; top:300px;
-    width:340px; height:340px; background:var(--green); border:4px solid var(--ink);
-  }
-  .s2 .ix .circ{
-    position:absolute; left:50%; top:50%; width:180px; height:180px;
-    background:var(--yellow); border:4px solid var(--ink); border-radius:50%;
-    transform:translate(-50%,-50%);
-  }
-
-  /* --- SLIDE 3: STAT GRID 2x2 --- */
-  .s3 .grid{
-    position:absolute; inset:0;
-    display:grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
-    gap:28px;
-  }
-  .s3 .cell{
-    border:4px solid var(--ink); padding:28px 32px; position:relative; overflow:hidden;
-    display:flex; flex-direction:column; justify-content:space-between;
-  }
-  .s3 .cell .num-wrap{ padding-top:8px; }
-  .s3 .cell .num{ font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:96px; line-height:.9; font-weight: 800; }
-  .s3 .cell .lbl{ font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.12em; text-transform:uppercase; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .s3 .cell .desc{ font-size:24px; line-height:1.3; max-width:520px; color:var(--ink-2); margin-top:6px;}
-  .s3 .c1{ background:var(--green); color:var(--cream); }
-  .s3 .c1 .desc{ color:var(--cream); }
-  .s3 .c2{ background:var(--pink); }
-  .s3 .c3{ background:var(--cream); }
-  .s3 .c4{ background:var(--orange); color:var(--cream);}
-  .s3 .c4 .desc{ color:var(--cream); }
-  .s3 .cell .corner{ position:absolute; top:24px; right:28px; font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.1em; font-weight: 600; font-variant-numeric: tabular-nums; }
-
-  /* --- SLIDE 4: ISOMETRIC DIAGRAM --- */
-  .s4 .desc{
-    position:absolute; left:0; top:0; width:700px; margin:0;
-    font-size:28px; line-height:1.45; color:var(--ink-2);
-  }
-  .s4 .legend{
-    position:absolute; left:0; bottom:0; display:flex; flex-direction:column; gap:18px;
-  }
-  .s4 .legend .row{ display:flex; align-items:center; gap:16px; font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.06em; text-transform:uppercase; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .s4 .legend .sw{ width:28px; height:28px; border:3px solid var(--ink); }
-  .s4 .iso{
-    position:absolute; right:0; top:0; bottom:0; width:920px; box-sizing:border-box;
-    background:var(--green); border:4px solid var(--ink);
-    display:flex; align-items:center; justify-content:center;
-  }
-  .s4 .stack{ position:relative; width:560px; height:560px; transform:scale(.9); }
-  .s4 .blk{
-    position:absolute; width:300px; height:120px; border:4px solid var(--ink);
-    box-shadow: 18px 18px 0 var(--ink);
-  }
-  .s4 .b1{ background:var(--pink); top:60px; left:130px; }
-  .s4 .b2{ background:var(--yellow); top:200px; left:60px; width:380px; }
-  .s4 .b3{ background:var(--orange); top:340px; left:160px; }
-  .s4 .b4{ background:var(--cream); top:460px; left:80px; width:340px; }
-  .s4 .blk .tag{ position:absolute; left:14px; top:10px; font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.1em; text-transform:uppercase; font-weight: 600; font-variant-numeric: tabular-nums;}
-
-  /* --- SLIDE 5: BAR CHART --- */
-  .s5 .axis-y{
-    position:absolute; left:0; top:64px; width:64px; height:440px;
-    display:flex; flex-direction:column-reverse; justify-content:space-between;
-    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; font-weight: 600; font-variant-numeric: tabular-nums;
-  }
-  .s5 .axis-y span{ transform:translate(-12px, 6px); text-align:right; width:60px; }
-  .s5 .chart{
-    position:absolute; left:64px; right:0; top:64px; height:440px;
-    display:flex; align-items:flex-end; justify-content:space-around; gap:36px;
-    padding:0 40px 0 40px; box-sizing:border-box;
-  }
-  .s5 .chart::after{
-    content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--ink);
-  }
-  @keyframes s5-bar-grow {
-    from { height:0; }
-  }
-  .s5 .bar{
-    flex:1; border:3px solid var(--ink); position:relative; max-width:160px;
-    transform-origin:bottom;
-    animation: s5-bar-grow 800ms cubic-bezier(0.4,0,0.2,1) both;
-  }
-  .s5 .chart .bar:nth-child(1){ animation-delay:0ms; }
-  .s5 .chart .bar:nth-child(2){ animation-delay:80ms; }
-  .s5 .chart .bar:nth-child(3){ animation-delay:160ms; }
-  .s5 .chart .bar:nth-child(4){ animation-delay:240ms; }
-  .s5 .chart .bar:nth-child(5){ animation-delay:320ms; }
-  .s5 .chart .bar:nth-child(6){ animation-delay:400ms; }
-  .s5 .chart .bar:nth-child(7){ animation-delay:480ms; }
-  .s5 .bar .v{
-    position:absolute; left:0; right:0; top:-44px; text-align:center;
-    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:30px; font-weight: 800;
-  }
-  .s5 .bar .x{
-    position:absolute; left:0; right:0; bottom:-50px; text-align:center;
-    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.1em; text-transform:uppercase; font-weight: 600; font-variant-numeric: tabular-nums;
-  }
-  .s5 .legend2{
-    position:absolute; right:0; top:0; display:flex; flex-direction:row; gap:28px;
-    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.08em; text-transform:uppercase; font-weight: 600; font-variant-numeric: tabular-nums;
-  }
-  .s5 .legend2 .row{ display:flex; align-items:center; gap:10px; }
-  .s5 .legend2 .sw{ width:22px; height:22px; border:3px solid var(--ink); }
-  .s5 .note{
-    position:absolute; left:64px; right:0; bottom:0;
-    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:14.4px; letter-spacing:.04em; color:var(--ink-2); opacity:.75; font-weight:400; font-variant-numeric: tabular-nums; /* 주석과 출처는 12px(1600 기준) */
-  }
-
-  /* --- SLIDE 6: PROCESS / FLOW --- */
-  .s6 .flow{
-    position:absolute; left:0; right:0; top:48px; bottom:0;
-    display:grid; grid-template-columns: repeat(4, 1fr); gap:28px;
-  }
-  .s6 .step{
-    border:4px solid var(--ink); padding:28px; position:relative; box-sizing:border-box;
-    display:flex; flex-direction:column;
-  }
-  .s6 .step .n{ font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:140px; line-height:.85; font-weight: 800; }
-  .s6 .step .t{ font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:34px; margin-top:auto; line-height:1; text-transform:uppercase; font-weight: 800; }
-  .s6 .step .d{ font-size:24px; line-height:1.4; margin-top:14px; color:var(--ink-2); }
-  .s6 .step .arrow{
-    position:absolute; right:-22px; top:50%; transform:translateY(-50%);
-    width:0; height:0; border-top:18px solid transparent; border-bottom:18px solid transparent;
-    border-left:24px solid var(--ink); z-index:2;
-  }
-  .s6 .step:last-child .arrow{ display:none; }
-  .s6 .s-1{ background:var(--cream); }
-  .s6 .s-2{ background:var(--pink); }
-  .s6 .s-3{ background:var(--yellow); }
-  .s6 .s-4{ background:var(--green); color:var(--cream); }
-  .s6 .s-4 .d{ color:var(--cream); }
-  .s6 .header-line{
-    position:absolute; left:0; right:0; top:0; height:0;
-    border-top:3px dashed var(--ink);
-  }
-
-  /* --- SLIDE 7: COMPARISON TABLE --- */
-  .s7 .table{
-    position:absolute; inset:0;
-    border:4px solid var(--ink);
-    display:grid; grid-template-rows: 110px repeat(4, 1fr);
-    background:var(--cream-2);
-  }
-  .s7 .table .row{
-    display:grid; grid-template-columns: 1.4fr 1fr 1fr 1fr;
-    border-bottom:3px solid var(--ink);
-  }
-  .s7 .table .row:last-child{ border-bottom:0; }
-  .s7 .table .row > div{
-    padding:18px 26px; border-right:3px solid var(--ink); display:flex; align-items:center;
-    font-size:24px;
-  }
-  .s7 .table .row > div:last-child{ border-right:0; }
-  .s7 .table .head{ background:var(--ink); color:var(--cream); }
-  .s7 .table .head > div{
-    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:28px; text-transform:uppercase;
-    border-right:3px solid var(--cream); font-weight: 800;
-  }
-  .s7 .table .row .label{ font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:28px; text-transform:uppercase; background:var(--cream); font-weight: 800;}
-  .s7 .table .row .col-pink{ background:var(--pink); }
-  .s7 .table .row .col-green{ background:var(--green); color:var(--cream); }
-  .s7 .table .row .col-orange{ background:var(--orange); color:var(--cream); }
-  .s7 .badge{
-    position:absolute; right:420px; top:-34px; z-index:2;
-    background:var(--yellow); border:4px solid var(--ink);
-    padding:14px 22px; font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:28px; text-transform:uppercase;
-    transform:rotate(-4deg); font-weight: 800;
-  }
-
-  /* --- SLIDE 8: CLOSING / BIG MARK --- */
-  .s8{ background:var(--green) !important; color:var(--cream); }
-  .s8 .topbar, .s8 .slide-meta{ color:var(--cream); }
-  .s8 .topbar .pill{ border-color:var(--cream); }
-  .s8 .h{
-    position:absolute; left:96px; top:200px; right:700px;
-    font-size:220px; color:var(--cream);
-  }
-  .s8 .strap{
-    position:absolute; left:96px; top:740px; right:600px;
-    font-size:32px; line-height:1.4;
-  }
-  .s8 .stamp{
-    position:absolute; right:120px; bottom:160px;
-    width:340px; height:340px; background:var(--pink);
-    border:4px solid var(--cream);
-    display:flex; align-items:center; justify-content:center;
-    transform:rotate(-6deg);
-  }
-  .s8 .stamp .inner{
-    width:280px; height:280px; border:4px solid var(--cream); border-radius:50%;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center; padding:20px; box-sizing:border-box;
-  }
-  .s8 .stamp .num{ font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:64px; line-height:.9; margin-bottom:10px; font-weight: 800; }
-  .s8 .stamp .lbl{ font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.12em; text-transform:uppercase; margin-top:6px; font-weight: 600; font-variant-numeric: tabular-nums;}
-
-</style>
-<style id="sl-print">
-  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
-  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
-</style>
-</head>
-<body>
-
-<deck-stage>
-
-  <!-- ============ 1: TITLE / POSTER ============ -->
-  <section class="s1" data-screen-label="01 Title" data-hd-skip>
-    <div class="tagline">
-      <span></span>EDITION&nbsp;2026
-    </div>
-
-    <div class="title display">
-      <span class="row">루프</span>
-      <span class="row" style="color:var(--orange)">리브랜딩</span>
-    </div>
-
-    <div class="footnote">
-      음악 앱 루프의 리브랜딩 1년 성과를 보고하고 2026년 캠페인 안을 결정하는 자료임.
-    </div>
-
-    <div class="poster" aria-hidden="true">
-      <div class="switch">
-        <div class="lever"></div>
-        <div class="label-on">
-</div>
-        <div class="label-off">
-</div>
-      </div>
-    </div>
-
-    <div class="slide-meta">
-      <div>스튜디오 결산 보고</div>
-    </div>
-  </section>
-
-  <!-- ============ 2: SECTION INTRO / TWO COL ============ -->
-  <section class="s2" data-screen-label="02 Intro" data-hd-skip>
-    <div class="topbar">
-      <div>추진&nbsp;배경</div>
-      <div class="pill">2024년</div>
-    </div>
-
-    <div class="kicker mono">리브랜딩 배경</div>
-    <h1 class="h display">보조 인지도<br/>34%에 그침.</h1>
-
-    <div class="body-col body">
-      <p>2024년 1분기 조사에서 20대 이용자 다수가 앱을 쓰면서도 브랜드 이름을 답하지 못함.</p>
-      <p>1년 동안 로고와 색, 브랜드 문구를 바꾸고 크리에이터 118명과 콘텐츠를 제작함.</p>
-      <p>1년 성과를 보고하고 2026년 캠페인 안 3개 중 1개를 결정하고자 함.</p>
-    </div>
-
-    <div class="marker display">1년 성과 보고</div>
-    <div class="ix" aria-hidden="true"><div class="circ"></div></div>
-
-    <div class="slide-meta">
-      <div>스튜디오&nbsp;결산&nbsp;보고</div>
-    </div>
-  </section>
-
-  <!-- ============ 3: STAT GRID 2x2 ============ -->
-  <section class="s3" data-screen-label="03 Stats">
-    <div class="topbar">
-      <div>숫자로&nbsp;보기</div>
-      <div class="pill">FY&nbsp;2025</div>
-    </div>
-
-    <div class="hd">
-      <h1 class="hd-title display" data-hd="title">리브랜딩 1년 만에 참여율이 전년보다 42% 상승함</h1>
-      <p class="hd-sub" data-hd="sub">핵심 지표 4개(참여율, 월 제작량, 협업 크리에이터, 기여 매출, FY2025 기준)</p>
-    </div>
-
-    <div class="bd" data-hd="body">
-    <div class="grid">
-      <div class="cell c1">
-        <div class="corner mono">/01</div>
-        <div class="num-wrap"><div class="num">42%</div></div>
-        <div>
-          <div class="lbl">참여율 상승폭</div>
-          <div class="desc">주간 활성 이용자 가운데 공유나 저장을 한 비율이 전년보다 42% 상승함.</div>
-        </div>
-      </div>
-      <div class="cell c2">
-        <div class="corner mono">/02</div>
-        <div class="num-wrap"><div class="num">2.7×</div></div>
-        <div>
-          <div class="lbl">월 제작량 배수</div>
-          <div class="desc">제작 템플릿과 가이드를 만든 뒤 월 콘텐츠 제작량이 2.7배로 증가함.</div>
-        </div>
-      </div>
-      <div class="cell c3">
-        <div class="corner mono">/03</div>
-        <div class="num-wrap"><div class="num">118</div></div>
-        <div>
-          <div class="lbl">협업 크리에이터</div>
-          <div class="desc">20대 음악 크리에이터 118명과 연간 계약을 체결함.</div>
-        </div>
-      </div>
-      <div class="cell c4">
-        <div class="corner mono">/04</div>
-        <div class="num-wrap"><div class="num">$9.4M</div></div>
-        <div>
-          <div class="lbl">캠페인 기여 매출</div>
-          <div class="desc">캠페인으로 들어온 구독자가 1년간 낸 구독료를 합산함.</div>
-        </div>
-      </div>
-    </div>
-    </div>
-
-    <div class="slide-meta">
-      <div>지표&nbsp;개요</div>
-    </div>
-  </section>
-
-  <!-- ============ 4: ISOMETRIC DIAGRAM ============ -->
-  <section class="s4" data-screen-label="04 Diagram">
-    <div class="topbar">
-      <div>시스템&nbsp;다이어그램</div>
-      <div class="pill">개략도&nbsp;/&nbsp;A</div>
-    </div>
-
-    <div class="hd">
-      <h1 class="hd-title display" data-hd="title">브랜드 운영을 4개 층으로 나눠 캠페인 1건을 2주 안에 출시함</h1>
-      <p class="hd-sub" data-hd="sub">브랜드 운영 체계 4개 층(2025년 기준)</p>
-    </div>
-
-    <div class="bd" data-hd="body">
-    <p class="desc body">
-      맨 아래 브랜드 원칙이 위 세 층의 기준이 됨. 층마다 담당 팀과 기준 문서를 하나씩 둠.
-    </p>
-
-    <div class="legend">
-      <div class="row"><span class="sw" style="background:var(--pink)"></span> 01 · 채널 배포</div>
-      <div class="row"><span class="sw" style="background:var(--yellow)"></span> 02 · 콘텐츠 제작</div>
-      <div class="row"><span class="sw" style="background:var(--orange)"></span> 03 · 크리에이터 운영</div>
-      <div class="row"><span class="sw" style="background:var(--cream-2)"></span> 04 · 브랜드 원칙</div>
-    </div>
-
-    <div class="iso" aria-hidden="true">
-      <div class="stack">
-        <div class="blk b1"><span class="tag">레이어 / 01</span></div>
-        <div class="blk b2"><span class="tag">레이어 / 02</span></div>
-        <div class="blk b3"><span class="tag">레이어 / 03</span></div>
-        <div class="blk b4"><span class="tag">레이어 / 04</span></div>
-      </div>
-    </div>
-    </div>
-
-    <div class="slide-meta">
-      <div>운영&nbsp;체계</div>
-    </div>
-  </section>
-
-  <!-- ============ 5: BAR CHART ============ -->
-  <section class="s5" data-screen-label="05 Chart">
-    <div class="topbar">
-      <div>분기별&nbsp;리포트</div>
-      <div class="pill">차트&nbsp;/&nbsp;바</div>
-    </div>
-
-    <div class="hd">
-      <h1 class="hd-title display" data-hd="title">보조 인지도가 7개 분기 만에 34%에서 91%로 상승함</h1>
-      <p class="hd-sub" data-hd="sub">루프 보조 브랜드 인지도(%, 2024년 1분기~2025년 3분기)</p>
-    </div>
-
-    <div class="bd" data-hd="body">
-    <div class="legend2">
-      <div class="row"><span class="sw" style="background:var(--green)"></span> 자체 채널 집중 분기</div>
-      <div class="row"><span class="sw" style="background:var(--pink)"></span> 크리에이터 캠페인 분기</div>
-      <div class="row"><span class="sw" style="background:var(--orange)"></span> 유료 광고 분기</div>
-    </div>
-
-    <div class="axis-y">
-      <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
-    </div>
-
-    <div class="chart">
-      <div class="bar" style="height:34%; background:var(--green);"><span class="v">34</span><span class="x">Q1 ’24</span></div>
-      <div class="bar" style="height:48%; background:var(--pink);"><span class="v">48</span><span class="x">Q2 ’24</span></div>
-      <div class="bar" style="height:61%; background:var(--orange);"><span class="v">61</span><span class="x">Q3 ’24</span></div>
-      <div class="bar" style="height:55%; background:var(--green);"><span class="v">55</span><span class="x">Q4 ’24</span></div>
-      <div class="bar" style="height:72%; background:var(--pink);"><span class="v">72</span><span class="x">Q1 ’25</span></div>
-      <div class="bar" style="height:84%; background:var(--orange);"><span class="v">84</span><span class="x">Q2 ’25</span></div>
-      <div class="bar" style="height:91%; background:var(--green);"><span class="v">91</span><span class="x">Q3 ’25</span></div>
-    </div>
-
-    <div class="note mono">FIG. 01 · 출처: 분기별 인지도 조사(응답자 1,000명), 가상 데이터</div>
-    </div>
-
-    <div class="slide-meta">
-      <div>그림&nbsp;01</div>
-    </div>
-  </section>
-
-  <!-- ============ 6: PROCESS / FLOW ============ -->
-  <section class="s6" data-screen-label="06 Process" data-hd-nosub>
-    <div class="topbar">
-      <div>작동&nbsp;방식</div>
-      <div class="pill">4단계</div>
-    </div>
-
-    <div class="hd">
-      <h1 class="hd-title display" data-hd="title">캠페인 1건을 발견부터 실행까지 4단계, 14일 안에 완료함</h1>
-    </div>
-
-    <div class="bd" data-hd="body">
-    <div class="header-line"></div>
-
-    <div class="flow">
-      <div class="step s-1">
-        <div class="n">01</div>
-        <div class="t">발견</div>
-        <div class="d">크리에이터 반응 데이터에서 소재 후보 5개를 선정함. 소요 기간은 2일임.</div>
-        <div class="arrow"></div>
-      </div>
-      <div class="step s-2">
-        <div class="n">02</div>
-        <div class="t">정의</div>
-        <div class="d">후보 1개의 메시지와 성공 지표를 정하고 브랜드 원칙에 맞는지 검토함. 소요 기간은 1일임.</div>
-        <div class="arrow"></div>
-      </div>
-      <div class="step s-3">
-        <div class="n">03</div>
-        <div class="t">개발</div>
-        <div class="d">크리에이터 3~5명이 제작 템플릿으로 영상과 이미지를 제작함. 소요 기간은 7일임.</div>
-        <div class="arrow"></div>
-      </div>
-      <div class="step s-4">
-        <div class="n">04</div>
-        <div class="t">실행</div>
-        <div class="d">채널 3곳에 배포하고 4일 동안 참여율을 매일 확인함.</div>
-      </div>
-    </div>
-    </div>
-
-    <div class="slide-meta">
-      <div>방법론&nbsp;흐름</div>
-    </div>
-  </section>
-
-  <!-- ============ 7: COMPARISON TABLE ============ -->
-  <section class="s7" data-screen-label="07 Compare">
-    <div class="topbar">
-      <div>캠페인&nbsp;안&nbsp;비교</div>
-      <div class="pill">비교</div>
-    </div>
-
-    <div class="hd">
-      <h1 class="hd-title display" data-hd="title">B안은 인지도 1포인트당 비용이 10만 달러로 가장 낮음</h1>
-      <p class="hd-sub" data-hd="sub">2026년 캠페인 안 3개 비교(A 자체 채널, B 크리에이터 확대, C TV·옥외 광고, 예상치)</p>
-    </div>
-
-    <div class="bd" data-hd="body">
-    <div class="badge">B안&nbsp;권고</div>
-
-    <div class="table">
-      <div class="row head">
-        <div>비교 항목</div>
-        <div>A안</div>
-        <div>B안</div>
-        <div>C안</div>
-      </div>
-      <div class="row">
-        <div class="label">성과 확인 시점</div>
-        <div class="col-pink">착수 후 3개월</div>
-        <div class="col-green">착수 후 2개월</div>
-        <div class="col-orange">착수 후 1개월</div>
-      </div>
-      <div class="row">
-        <div class="label">예산</div>
-        <div class="col-pink">$0.4M</div>
-        <div class="col-green">$0.5M</div>
-        <div class="col-orange">$1.2M</div>
-      </div>
-      <div class="row">
-        <div class="label">인지도 상승폭</div>
-        <div class="col-pink">+3%p</div>
-        <div class="col-green">+5%p</div>
-        <div class="col-orange">+6%p</div>
-      </div>
-      <div class="row">
-        <div class="label">인지도 1포인트당 비용</div>
-        <div class="col-pink">$0.13M</div>
-        <div class="col-green">$0.10M</div>
-        <div class="col-orange">$0.20M</div>
-      </div>
-    </div>
-    </div>
-
-    <div class="slide-meta">
-      <div>옵션&nbsp;매트릭스</div>
-    </div>
-  </section>
-
-  <!-- ============ 8: CLOSING / BIG MARK ============ -->
-  <section class="s8" data-screen-label="08 Closing" data-hd-skip>
-    <div class="topbar">
-      <div>보고&nbsp;종료</div>
-      <div class="pill">2025년 12월</div>
-    </div>
-
-    <h1 class="h display">감사<br/>합니다.</h1>
-
-    <p class="strap body">
-      2025년 12월 19일 경영 회의에서 결정함. B안 승인 시 2026년 1월 5일에 착수함.
-    </p>
-
-    <div class="stamp" aria-hidden="true">
-      <div class="inner">
-        <div class="num">118명</div>
-        <div class="lbl">협업 크리에이터</div>
-      </div>
-    </div>
-
-    <div class="slide-meta">
-      <div>스튜디오&nbsp;결산&nbsp;보고</div>
-    </div>
-  </section>
-
-</deck-stage>
-
-</body>
-</html>
-`````
-
-## 부록 B. 형제 파일
-
-부록 A가 같은 폴더에서 불러오는 파일이다. 내용을 고치지 않는다.
-
-### `deck-stage.js`
-
-`````js
+<script>
 /**
  * <deck-stage>, reusable web component for HTML decks.
  *
@@ -2068,4 +1400,667 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     customElements.define('deck-stage', DeckStage);
   }
 })();
+</script>
+<style>
+  :root{
+    --cream:#EFE9D9;
+    --cream-2:#E4DCC4;
+    --green:#1F8A4C;
+    --green-dark:#136636;
+    --pink:#F06CA8;
+    --pink-dark:#D14E8B;
+    --orange:#E85A1F;
+    --yellow:#F5C518;
+    --ink:#0F0F0F;
+    --ink-2:#2A2A2A;
+    --rule:#0F0F0F;
+    /* 콘텐츠 장 헤더 블록과 콘텐츠 영역 (1920x1080 기준) */
+    --hd-top:120px;
+    --hd-h:230px;
+    --hd-gap:18px;
+    --hd-sub-gap:58px;
+    --bd-bottom:110px;
+  }
+  html, body { margin:0; padding:0; background:#000; }
+  body { font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color:var(--ink); word-break:keep-all; }
+
+  deck-stage > section{
+    width:1920px; height:1080px;
+    background:var(--cream);
+    color:var(--ink);
+    position:relative;
+    overflow:hidden;
+    box-sizing:border-box;
+  }
+
+  /* shared */
+  .display { font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; letter-spacing:-.01em; line-height:.92; text-transform:uppercase; font-weight: 800; }
+  .mono { font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .body { font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+
+  .slide-meta{
+    position:absolute; left:64px; right:64px; bottom:40px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--ink); font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+
+  .topbar{
+    position:absolute; left:64px; right:64px; top:48px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.08em; text-transform:uppercase; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .topbar .pill{
+    border:2px solid var(--ink); padding:6px 14px; border-radius:999px;
+  }
+
+  /* content slides: fixed header block + body area */
+  .hd{
+    position:absolute; left:96px; right:96px; top:var(--hd-top); height:var(--hd-h);
+    display:flex; flex-direction:column; justify-content:flex-start; gap:var(--hd-gap);
+    padding-bottom:var(--hd-sub-gap); box-sizing:border-box;
+  }
+  .hd .hd-title{ margin:0; font-size:72px; line-height:1.02; color:var(--ink); }
+  .hd .hd-sub{
+    margin:auto 0 0; font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size:29px; font-weight:700; line-height:1.3; letter-spacing:-0.015em; color:var(--ink);
+  }
+  .bd{
+    position:absolute; left:96px; right:96px;
+    top:calc(var(--hd-top) + var(--hd-h)); bottom:var(--bd-bottom);
+  }
+
+  /* --- SLIDE 1: TITLE / POSTER --- */
+  .s1 .title{
+    position:absolute; left:96px; top:50%; transform:translateY(-50%);
+    font-size:160px; color:var(--ink); width:900px;
+  }
+  .s1 .title .row{ display:block; }
+  .s1 .poster{
+    position:absolute; right:96px; top:140px; bottom:140px;
+    width:760px;
+    background:var(--green);
+    border:4px solid var(--ink);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .s1 .poster .switch{
+    position:relative; width:380px; height:380px;
+    background:var(--pink); border:4px solid var(--ink);
+    box-shadow: 24px 24px 0 var(--orange), 24px 24px 0 4px var(--ink);
+  }
+  .s1 .poster .switch .lever{
+    position:absolute; top:64px; left:64px; width:240px; height:170px;
+    background:#FBD0E3; border:4px solid var(--ink);
+    transform: skewY(-8deg);
+  }
+  .s1 .poster .switch .lever:after{
+    content:""; position:absolute; left:0; right:0; bottom:-30px; height:30px;
+    background:var(--pink-dark); border:4px solid var(--ink); border-top:0;
+  }
+  .s1 .poster .switch .label-on{
+    position:absolute; top:78px; right:60px; font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:32px; color:var(--ink); font-weight: 800;
+  }
+  .s1 .poster .switch .label-off{
+    position:absolute; bottom:48px; left:0; right:0; text-align:center;
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:32px; color:var(--ink); font-weight: 800;
+  }
+  .s1 .tagline{
+    position:absolute; left:96px; top:160px;
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--ink); font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .s1 .tagline span{ display:inline-block; width:60px; height:3px; background:var(--ink); vertical-align:middle; margin-right:18px; transform:translateY(-3px);}
+  .s1 .footnote{
+    position:absolute; left:96px; bottom:140px;
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; color:var(--ink-2); max-width:640px; line-height:1.4;
+  }
+
+  /* --- SLIDE 2: SECTION INTRO / TWO COL --- */
+  .s2 .kicker{
+    position:absolute; left:96px; top:200px;
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.14em; text-transform:uppercase;
+    background:var(--ink); color:var(--cream); padding:8px 16px; display:inline-block; white-space:nowrap; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .s2 .h{
+    position:absolute; left:96px; top:300px; right:1000px;
+    font-size:140px; line-height:.92; color:var(--ink);
+  }
+  .s2 .body-col{
+    position:absolute; left:1020px; top:300px; right:480px;
+    font-size:28px; line-height:1.4; color:var(--ink-2);
+  }
+  .s2 .body-col p + p { margin-top:24px; }
+  .s2 .body-col p:first-child{ margin-top:0; }
+  .s2 .marker{
+    position:absolute; left:96px; bottom:160px;
+    width:560px; height:120px; background:var(--pink); border:4px solid var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:46px; font-weight: 800;
+  }
+  .s2 .marker:after{
+    content:""; position:absolute; right:-24px; bottom:-24px; width:100%; height:100%;
+    background:var(--orange); border:4px solid var(--ink); z-index:-1;
+  }
+  .s2 .ix{
+    position:absolute; right:96px; top:300px;
+    width:340px; height:340px; background:var(--green); border:4px solid var(--ink);
+  }
+  .s2 .ix .circ{
+    position:absolute; left:50%; top:50%; width:180px; height:180px;
+    background:var(--yellow); border:4px solid var(--ink); border-radius:50%;
+    transform:translate(-50%,-50%);
+  }
+
+  /* --- SLIDE 3: STAT GRID 2x2 --- */
+  .s3 .grid{
+    position:absolute; inset:0;
+    display:grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap:28px;
+  }
+  .s3 .cell{
+    border:4px solid var(--ink); padding:28px 32px; position:relative; overflow:hidden;
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .s3 .cell .num-wrap{ padding-top:8px; }
+  .s3 .cell .num{ font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:96px; line-height:.9; font-weight: 800; }
+  .s3 .cell .lbl{ font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.12em; text-transform:uppercase; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .s3 .cell .desc{ font-size:24px; line-height:1.3; max-width:520px; color:var(--ink-2); margin-top:6px;}
+  .s3 .c1{ background:var(--green); color:var(--cream); }
+  .s3 .c1 .desc{ color:var(--cream); }
+  .s3 .c2{ background:var(--pink); }
+  .s3 .c3{ background:var(--cream); }
+  .s3 .c4{ background:var(--orange); color:var(--cream);}
+  .s3 .c4 .desc{ color:var(--cream); }
+  .s3 .cell .corner{ position:absolute; top:24px; right:28px; font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.1em; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* --- SLIDE 4: ISOMETRIC DIAGRAM --- */
+  .s4 .desc{
+    position:absolute; left:0; top:0; width:700px; margin:0;
+    font-size:28px; line-height:1.45; color:var(--ink-2);
+  }
+  .s4 .legend{
+    position:absolute; left:0; bottom:0; display:flex; flex-direction:column; gap:18px;
+  }
+  .s4 .legend .row{ display:flex; align-items:center; gap:16px; font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.06em; text-transform:uppercase; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .s4 .legend .sw{ width:28px; height:28px; border:3px solid var(--ink); }
+  .s4 .iso{
+    position:absolute; right:0; top:0; bottom:0; width:920px; box-sizing:border-box;
+    background:var(--green); border:4px solid var(--ink);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .s4 .stack{ position:relative; width:560px; height:560px; transform:scale(.9); }
+  .s4 .blk{
+    position:absolute; width:300px; height:120px; border:4px solid var(--ink);
+    box-shadow: 18px 18px 0 var(--ink);
+  }
+  .s4 .b1{ background:var(--pink); top:60px; left:130px; }
+  .s4 .b2{ background:var(--yellow); top:200px; left:60px; width:380px; }
+  .s4 .b3{ background:var(--orange); top:340px; left:160px; }
+  .s4 .b4{ background:var(--cream); top:460px; left:80px; width:340px; }
+  .s4 .blk .tag{ position:absolute; left:14px; top:10px; font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.1em; text-transform:uppercase; font-weight: 600; font-variant-numeric: tabular-nums;}
+
+  /* --- SLIDE 5: BAR CHART --- */
+  .s5 .axis-y{
+    position:absolute; left:0; top:64px; width:64px; height:440px;
+    display:flex; flex-direction:column-reverse; justify-content:space-between;
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .s5 .axis-y span{ transform:translate(-12px, 6px); text-align:right; width:60px; }
+  .s5 .chart{
+    position:absolute; left:64px; right:0; top:64px; height:440px;
+    display:flex; align-items:flex-end; justify-content:space-around; gap:36px;
+    padding:0 40px 0 40px; box-sizing:border-box;
+  }
+  .s5 .chart::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--ink);
+  }
+  @keyframes s5-bar-grow {
+    from { height:0; }
+  }
+  .s5 .bar{
+    flex:1; border:3px solid var(--ink); position:relative; max-width:160px;
+    transform-origin:bottom;
+    animation: s5-bar-grow 800ms cubic-bezier(0.4,0,0.2,1) both;
+  }
+  .s5 .chart .bar:nth-child(1){ animation-delay:0ms; }
+  .s5 .chart .bar:nth-child(2){ animation-delay:80ms; }
+  .s5 .chart .bar:nth-child(3){ animation-delay:160ms; }
+  .s5 .chart .bar:nth-child(4){ animation-delay:240ms; }
+  .s5 .chart .bar:nth-child(5){ animation-delay:320ms; }
+  .s5 .chart .bar:nth-child(6){ animation-delay:400ms; }
+  .s5 .chart .bar:nth-child(7){ animation-delay:480ms; }
+  .s5 .bar .v{
+    position:absolute; left:0; right:0; top:-44px; text-align:center;
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:30px; font-weight: 800;
+  }
+  .s5 .bar .x{
+    position:absolute; left:0; right:0; bottom:-50px; text-align:center;
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.1em; text-transform:uppercase; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .s5 .legend2{
+    position:absolute; right:0; top:0; display:flex; flex-direction:row; gap:28px;
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.08em; text-transform:uppercase; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .s5 .legend2 .row{ display:flex; align-items:center; gap:10px; }
+  .s5 .legend2 .sw{ width:22px; height:22px; border:3px solid var(--ink); }
+  .s5 .note{
+    position:absolute; left:64px; right:0; bottom:0;
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:14.4px; letter-spacing:.04em; color:var(--ink-2); opacity:.75; font-weight:400; font-variant-numeric: tabular-nums; /* 주석과 출처는 12px(1600 기준) */
+  }
+
+  /* --- SLIDE 6: PROCESS / FLOW --- */
+  .s6 .flow{
+    position:absolute; left:0; right:0; top:48px; bottom:0;
+    display:grid; grid-template-columns: repeat(4, 1fr); gap:28px;
+  }
+  .s6 .step{
+    border:4px solid var(--ink); padding:28px; position:relative; box-sizing:border-box;
+    display:flex; flex-direction:column;
+  }
+  .s6 .step .n{ font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:140px; line-height:.85; font-weight: 800; }
+  .s6 .step .t{ font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:34px; margin-top:auto; line-height:1; text-transform:uppercase; font-weight: 800; }
+  .s6 .step .d{ font-size:24px; line-height:1.4; margin-top:14px; color:var(--ink-2); }
+  .s6 .step .arrow{
+    position:absolute; right:-22px; top:50%; transform:translateY(-50%);
+    width:0; height:0; border-top:18px solid transparent; border-bottom:18px solid transparent;
+    border-left:24px solid var(--ink); z-index:2;
+  }
+  .s6 .step:last-child .arrow{ display:none; }
+  .s6 .s-1{ background:var(--cream); }
+  .s6 .s-2{ background:var(--pink); }
+  .s6 .s-3{ background:var(--yellow); }
+  .s6 .s-4{ background:var(--green); color:var(--cream); }
+  .s6 .s-4 .d{ color:var(--cream); }
+  .s6 .header-line{
+    position:absolute; left:0; right:0; top:0; height:0;
+    border-top:3px dashed var(--ink);
+  }
+
+  /* --- SLIDE 7: COMPARISON TABLE --- */
+  .s7 .table{
+    position:absolute; inset:0;
+    border:4px solid var(--ink);
+    display:grid; grid-template-rows: 110px repeat(4, 1fr);
+    background:var(--cream-2);
+  }
+  .s7 .table .row{
+    display:grid; grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    border-bottom:3px solid var(--ink);
+  }
+  .s7 .table .row:last-child{ border-bottom:0; }
+  .s7 .table .row > div{
+    padding:18px 26px; border-right:3px solid var(--ink); display:flex; align-items:center;
+    font-size:24px;
+  }
+  .s7 .table .row > div:last-child{ border-right:0; }
+  .s7 .table .head{ background:var(--ink); color:var(--cream); }
+  .s7 .table .head > div{
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:28px; text-transform:uppercase;
+    border-right:3px solid var(--cream); font-weight: 800;
+  }
+  .s7 .table .row .label{ font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:28px; text-transform:uppercase; background:var(--cream); font-weight: 800;}
+  .s7 .table .row .col-pink{ background:var(--pink); }
+  .s7 .table .row .col-green{ background:var(--green); color:var(--cream); }
+  .s7 .table .row .col-orange{ background:var(--orange); color:var(--cream); }
+  .s7 .badge{
+    position:absolute; right:420px; top:-34px; z-index:2;
+    background:var(--yellow); border:4px solid var(--ink);
+    padding:14px 22px; font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:28px; text-transform:uppercase;
+    transform:rotate(-4deg); font-weight: 800;
+  }
+
+  /* --- SLIDE 8: CLOSING / BIG MARK --- */
+  .s8{ background:var(--green) !important; color:var(--cream); }
+  .s8 .topbar, .s8 .slide-meta{ color:var(--cream); }
+  .s8 .topbar .pill{ border-color:var(--cream); }
+  .s8 .h{
+    position:absolute; left:96px; top:200px; right:700px;
+    font-size:220px; color:var(--cream);
+  }
+  .s8 .strap{
+    position:absolute; left:96px; top:740px; right:600px;
+    font-size:32px; line-height:1.4;
+  }
+  .s8 .stamp{
+    position:absolute; right:120px; bottom:160px;
+    width:340px; height:340px; background:var(--pink);
+    border:4px solid var(--cream);
+    display:flex; align-items:center; justify-content:center;
+    transform:rotate(-6deg);
+  }
+  .s8 .stamp .inner{
+    width:280px; height:280px; border:4px solid var(--cream); border-radius:50%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:20px; box-sizing:border-box;
+  }
+  .s8 .stamp .num{ font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:64px; line-height:.9; margin-bottom:10px; font-weight: 800; }
+  .s8 .stamp .lbl{ font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size:24px; letter-spacing:.12em; text-transform:uppercase; margin-top:6px; font-weight: 600; font-variant-numeric: tabular-nums;}
+
+</style>
+<style id="sl-print">
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+</style>
+</head>
+<body>
+
+<deck-stage>
+
+  <!-- ============ 1: TITLE / POSTER ============ -->
+  <section class="s1" data-screen-label="01 Title" data-hd-skip>
+    <div class="tagline">
+      <span></span>EDITION&nbsp;2026
+    </div>
+
+    <div class="title display">
+      <span class="row">루프</span>
+      <span class="row" style="color:var(--orange)">리브랜딩</span>
+    </div>
+
+    <div class="footnote">
+      음악 앱 루프의 리브랜딩 1년 성과를 보고하고 2026년 캠페인 안을 결정하는 자료임.
+    </div>
+
+    <div class="poster" aria-hidden="true">
+      <div class="switch">
+        <div class="lever"></div>
+        <div class="label-on">
+</div>
+        <div class="label-off">
+</div>
+      </div>
+    </div>
+
+    <div class="slide-meta">
+      <div>스튜디오 결산 보고</div>
+    </div>
+  </section>
+
+  <!-- ============ 2: SECTION INTRO / TWO COL ============ -->
+  <section class="s2" data-screen-label="02 Intro" data-hd-skip>
+    <div class="topbar">
+      <div>추진&nbsp;배경</div>
+      <div class="pill">2024년</div>
+    </div>
+
+    <div class="kicker mono">리브랜딩 배경</div>
+    <h1 class="h display">보조 인지도<br/>34%에 그침.</h1>
+
+    <div class="body-col body">
+      <p>2024년 1분기 조사에서 20대 이용자 다수가 앱을 쓰면서도 브랜드 이름을 답하지 못함.</p>
+      <p>1년 동안 로고와 색, 브랜드 문구를 바꾸고 크리에이터 118명과 콘텐츠를 제작함.</p>
+      <p>1년 성과를 보고하고 2026년 캠페인 안 3개 중 1개를 결정하고자 함.</p>
+    </div>
+
+    <div class="marker display">1년 성과 보고</div>
+    <div class="ix" aria-hidden="true"><div class="circ"></div></div>
+
+    <div class="slide-meta">
+      <div>스튜디오&nbsp;결산&nbsp;보고</div>
+    </div>
+  </section>
+
+  <!-- ============ 3: STAT GRID 2x2 ============ -->
+  <section class="s3" data-screen-label="03 Stats">
+    <div class="topbar">
+      <div>숫자로&nbsp;보기</div>
+      <div class="pill">FY&nbsp;2025</div>
+    </div>
+
+    <div class="hd">
+      <h1 class="hd-title display" data-hd="title">리브랜딩 1년 만에 참여율이 전년보다 42% 상승함</h1>
+      <p class="hd-sub" data-hd="sub">핵심 지표 4개(참여율, 월 제작량, 협업 크리에이터, 기여 매출, FY2025 기준)</p>
+    </div>
+
+    <div class="bd" data-hd="body">
+    <div class="grid">
+      <div class="cell c1">
+        <div class="corner mono">/01</div>
+        <div class="num-wrap"><div class="num">42%</div></div>
+        <div>
+          <div class="lbl">참여율 상승폭</div>
+          <div class="desc">주간 활성 이용자 가운데 공유나 저장을 한 비율이 전년보다 42% 상승함.</div>
+        </div>
+      </div>
+      <div class="cell c2">
+        <div class="corner mono">/02</div>
+        <div class="num-wrap"><div class="num">2.7×</div></div>
+        <div>
+          <div class="lbl">월 제작량 배수</div>
+          <div class="desc">제작 템플릿과 가이드를 만든 뒤 월 콘텐츠 제작량이 2.7배로 증가함.</div>
+        </div>
+      </div>
+      <div class="cell c3">
+        <div class="corner mono">/03</div>
+        <div class="num-wrap"><div class="num">118</div></div>
+        <div>
+          <div class="lbl">협업 크리에이터</div>
+          <div class="desc">20대 음악 크리에이터 118명과 연간 계약을 체결함.</div>
+        </div>
+      </div>
+      <div class="cell c4">
+        <div class="corner mono">/04</div>
+        <div class="num-wrap"><div class="num">$9.4M</div></div>
+        <div>
+          <div class="lbl">캠페인 기여 매출</div>
+          <div class="desc">캠페인으로 들어온 구독자가 1년간 낸 구독료를 합산함.</div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="slide-meta">
+      <div>지표&nbsp;개요</div>
+    </div>
+  </section>
+
+  <!-- ============ 4: ISOMETRIC DIAGRAM ============ -->
+  <section class="s4" data-screen-label="04 Diagram">
+    <div class="topbar">
+      <div>시스템&nbsp;다이어그램</div>
+      <div class="pill">개략도&nbsp;/&nbsp;A</div>
+    </div>
+
+    <div class="hd">
+      <h1 class="hd-title display" data-hd="title">브랜드 운영을 4개 층으로 나눠 캠페인 1건을 2주 안에 출시함</h1>
+      <p class="hd-sub" data-hd="sub">브랜드 운영 체계 4개 층(2025년 기준)</p>
+    </div>
+
+    <div class="bd" data-hd="body">
+    <p class="desc body">
+      맨 아래 브랜드 원칙이 위 세 층의 기준이 됨. 층마다 담당 팀과 기준 문서를 하나씩 둠.
+    </p>
+
+    <div class="legend">
+      <div class="row"><span class="sw" style="background:var(--pink)"></span> 01 · 채널 배포</div>
+      <div class="row"><span class="sw" style="background:var(--yellow)"></span> 02 · 콘텐츠 제작</div>
+      <div class="row"><span class="sw" style="background:var(--orange)"></span> 03 · 크리에이터 운영</div>
+      <div class="row"><span class="sw" style="background:var(--cream-2)"></span> 04 · 브랜드 원칙</div>
+    </div>
+
+    <div class="iso" aria-hidden="true">
+      <div class="stack">
+        <div class="blk b1"><span class="tag">레이어 / 01</span></div>
+        <div class="blk b2"><span class="tag">레이어 / 02</span></div>
+        <div class="blk b3"><span class="tag">레이어 / 03</span></div>
+        <div class="blk b4"><span class="tag">레이어 / 04</span></div>
+      </div>
+    </div>
+    </div>
+
+    <div class="slide-meta">
+      <div>운영&nbsp;체계</div>
+    </div>
+  </section>
+
+  <!-- ============ 5: BAR CHART ============ -->
+  <section class="s5" data-screen-label="05 Chart">
+    <div class="topbar">
+      <div>분기별&nbsp;리포트</div>
+      <div class="pill">차트&nbsp;/&nbsp;바</div>
+    </div>
+
+    <div class="hd">
+      <h1 class="hd-title display" data-hd="title">보조 인지도가 7개 분기 만에 34%에서 91%로 상승함</h1>
+      <p class="hd-sub" data-hd="sub">루프 보조 브랜드 인지도(%, 2024년 1분기~2025년 3분기)</p>
+    </div>
+
+    <div class="bd" data-hd="body">
+    <div class="legend2">
+      <div class="row"><span class="sw" style="background:var(--green)"></span> 자체 채널 집중 분기</div>
+      <div class="row"><span class="sw" style="background:var(--pink)"></span> 크리에이터 캠페인 분기</div>
+      <div class="row"><span class="sw" style="background:var(--orange)"></span> 유료 광고 분기</div>
+    </div>
+
+    <div class="axis-y">
+      <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
+    </div>
+
+    <div class="chart">
+      <div class="bar" style="height:34%; background:var(--green);"><span class="v">34</span><span class="x">Q1 ’24</span></div>
+      <div class="bar" style="height:48%; background:var(--pink);"><span class="v">48</span><span class="x">Q2 ’24</span></div>
+      <div class="bar" style="height:61%; background:var(--orange);"><span class="v">61</span><span class="x">Q3 ’24</span></div>
+      <div class="bar" style="height:55%; background:var(--green);"><span class="v">55</span><span class="x">Q4 ’24</span></div>
+      <div class="bar" style="height:72%; background:var(--pink);"><span class="v">72</span><span class="x">Q1 ’25</span></div>
+      <div class="bar" style="height:84%; background:var(--orange);"><span class="v">84</span><span class="x">Q2 ’25</span></div>
+      <div class="bar" style="height:91%; background:var(--green);"><span class="v">91</span><span class="x">Q3 ’25</span></div>
+    </div>
+
+    <div class="note mono">FIG. 01 · 출처: 분기별 인지도 조사(응답자 1,000명), 가상 데이터</div>
+    </div>
+
+    <div class="slide-meta">
+      <div>그림&nbsp;01</div>
+    </div>
+  </section>
+
+  <!-- ============ 6: PROCESS / FLOW ============ -->
+  <section class="s6" data-screen-label="06 Process" data-hd-nosub>
+    <div class="topbar">
+      <div>작동&nbsp;방식</div>
+      <div class="pill">4단계</div>
+    </div>
+
+    <div class="hd">
+      <h1 class="hd-title display" data-hd="title">캠페인 1건을 발견부터 실행까지 4단계, 14일 안에 완료함</h1>
+    </div>
+
+    <div class="bd" data-hd="body">
+    <div class="header-line"></div>
+
+    <div class="flow">
+      <div class="step s-1">
+        <div class="n">01</div>
+        <div class="t">발견</div>
+        <div class="d">크리에이터 반응 데이터에서 소재 후보 5개를 선정함. 소요 기간은 2일임.</div>
+        <div class="arrow"></div>
+      </div>
+      <div class="step s-2">
+        <div class="n">02</div>
+        <div class="t">정의</div>
+        <div class="d">후보 1개의 메시지와 성공 지표를 정하고 브랜드 원칙에 맞는지 검토함. 소요 기간은 1일임.</div>
+        <div class="arrow"></div>
+      </div>
+      <div class="step s-3">
+        <div class="n">03</div>
+        <div class="t">개발</div>
+        <div class="d">크리에이터 3~5명이 제작 템플릿으로 영상과 이미지를 제작함. 소요 기간은 7일임.</div>
+        <div class="arrow"></div>
+      </div>
+      <div class="step s-4">
+        <div class="n">04</div>
+        <div class="t">실행</div>
+        <div class="d">채널 3곳에 배포하고 4일 동안 참여율을 매일 확인함.</div>
+      </div>
+    </div>
+    </div>
+
+    <div class="slide-meta">
+      <div>방법론&nbsp;흐름</div>
+    </div>
+  </section>
+
+  <!-- ============ 7: COMPARISON TABLE ============ -->
+  <section class="s7" data-screen-label="07 Compare">
+    <div class="topbar">
+      <div>캠페인&nbsp;안&nbsp;비교</div>
+      <div class="pill">비교</div>
+    </div>
+
+    <div class="hd">
+      <h1 class="hd-title display" data-hd="title">B안은 인지도 1포인트당 비용이 10만 달러로 가장 낮음</h1>
+      <p class="hd-sub" data-hd="sub">2026년 캠페인 안 3개 비교(A 자체 채널, B 크리에이터 확대, C TV·옥외 광고, 예상치)</p>
+    </div>
+
+    <div class="bd" data-hd="body">
+    <div class="badge">B안&nbsp;권고</div>
+
+    <div class="table">
+      <div class="row head">
+        <div>비교 항목</div>
+        <div>A안</div>
+        <div>B안</div>
+        <div>C안</div>
+      </div>
+      <div class="row">
+        <div class="label">성과 확인 시점</div>
+        <div class="col-pink">착수 후 3개월</div>
+        <div class="col-green">착수 후 2개월</div>
+        <div class="col-orange">착수 후 1개월</div>
+      </div>
+      <div class="row">
+        <div class="label">예산</div>
+        <div class="col-pink">$0.4M</div>
+        <div class="col-green">$0.5M</div>
+        <div class="col-orange">$1.2M</div>
+      </div>
+      <div class="row">
+        <div class="label">인지도 상승폭</div>
+        <div class="col-pink">+3%p</div>
+        <div class="col-green">+5%p</div>
+        <div class="col-orange">+6%p</div>
+      </div>
+      <div class="row">
+        <div class="label">인지도 1포인트당 비용</div>
+        <div class="col-pink">$0.13M</div>
+        <div class="col-green">$0.10M</div>
+        <div class="col-orange">$0.20M</div>
+      </div>
+    </div>
+    </div>
+
+    <div class="slide-meta">
+      <div>옵션&nbsp;매트릭스</div>
+    </div>
+  </section>
+
+  <!-- ============ 8: CLOSING / BIG MARK ============ -->
+  <section class="s8" data-screen-label="08 Closing" data-hd-skip>
+    <div class="topbar">
+      <div>보고&nbsp;종료</div>
+      <div class="pill">2025년 12월</div>
+    </div>
+
+    <h1 class="h display">감사<br/>합니다.</h1>
+
+    <p class="strap body">
+      2025년 12월 19일 경영 회의에서 결정함. B안 승인 시 2026년 1월 5일에 착수함.
+    </p>
+
+    <div class="stamp" aria-hidden="true">
+      <div class="inner">
+        <div class="num">118명</div>
+        <div class="lbl">협업 크리에이터</div>
+      </div>
+    </div>
+
+    <div class="slide-meta">
+      <div>스튜디오&nbsp;결산&nbsp;보고</div>
+    </div>
+  </section>
+
+</deck-stage>
+
+</body>
+</html>
 `````
