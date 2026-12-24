@@ -8,7 +8,7 @@
 
 🔗 **갤러리 바로 보기**: <https://slide.airoasting.com/>
 
-슬라이드 라이브러리는 컨설팅 회사 수준의 발표 자료를 디자이너 없이 AI로 만들 수 있게 돕는 슬라이드 디자인 모음입니다. 액션 타이틀로 결론부터 말하는 컨설팅 덱부터 이사회·IR, 분기 실적 리뷰, 개조식 추진계획, 리서치 브리핑, 매거진과 브랜드 무드까지 50가지 디자인을 갖췄습니다. 원하는 스타일을 고르고 담을 내용을 알려 주시면, AI가 그 디자인 그대로 새 슬라이드를 완성합니다.
+슬라이드 라이브러리는 컨설팅 회사 수준의 발표 자료를 디자이너 없이 AI로 만들 수 있게 돕는 슬라이드 디자인 모음입니다. 액션 타이틀로 결론부터 말하는 컨설팅 덱부터 이사회·IR, 분기 실적 리뷰, 개조식 추진계획, 리서치 브리핑, 브랜드 제안과 제품 카탈로그까지 50가지 디자인을 갖췄습니다. 원하는 스타일을 고르고 담을 내용을 알려 주시면, AI가 그 디자인 그대로 새 슬라이드를 완성합니다.
 
 ## 이럴 때 쓰면 좋습니다
 
@@ -89,8 +89,8 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 7. **투자 유치와 IR 피치** (5종)
 8. **키노트와 비전** (2종)
 9. **브랜드와 크리에이티브 제안** (7종)
-10. **매거진** (2종)
-11. **레트로와 놀이** (3종)
+10. **결산과 유통** (3종)
+11. **제품과 게임** (2종)
 
 ---
 
@@ -134,7 +134,7 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
   <img src="./docs/assets/screenshots/navy-gold-18.png" width="32.5%" alt="격식형 전략 검토 슬라이드 18" />
 </p>
 
-> 남색 바탕에 금색 이중 괘선, 문서 머리, 각주 꼬리말을 갖춘 격식형 보고서 디자인입니다. 이사회, 투자심의, 정책 보고에 적합합니다.
+> 검푸른 남색 바탕에 건물 정면의 기둥과 처마, 계단으로 값과 단계를 보여 주는 격식형 보고서 디자인입니다. 이사회, 투자심의, 정책 보고에 어울립니다.
 
 ### [경영진 데이터 브리핑 (Executive Data Briefing)](./docs/templates/marker-brief/)
 
@@ -308,15 +308,15 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 
 > 신문지 회색 지면에 인물 기호로 인원을 집계하는 싱크탱크형 그래픽 리포트입니다.
 
-### [모눈 트렌드 리포트 (Grid Trend Report)](./docs/templates/grid-blue/)
+### [트렌드 리포트 (Trend Report)](./docs/templates/seed-catalog/)
 
 <p>
-  <img src="./docs/assets/screenshots/grid-blue-1.png" width="32.5%" alt="모눈 트렌드 리포트 슬라이드 1" />
-  <img src="./docs/assets/screenshots/grid-blue-3.png" width="32.5%" alt="모눈 트렌드 리포트 슬라이드 3" />
-  <img src="./docs/assets/screenshots/grid-blue-5.png" width="32.5%" alt="모눈 트렌드 리포트 슬라이드 5" />
+  <img src="./docs/assets/screenshots/seed-catalog-1.png" width="32.5%" alt="트렌드 리포트 슬라이드 1" />
+  <img src="./docs/assets/screenshots/seed-catalog-4.png" width="32.5%" alt="트렌드 리포트 슬라이드 4" />
+  <img src="./docs/assets/screenshots/seed-catalog-6.png" width="32.5%" alt="트렌드 리포트 슬라이드 6" />
 </p>
 
-> 모눈종이 바탕에 짙은 청색 서체를 쓴 디자인입니다. 리서치, 디자인 리포트에 적합합니다.
+> 트렌드 하나를 식물 한 포기로 그려 성장 단계와 근거 수를 비교하고, 어디에 투자할지 제안하는 보고서입니다.
 
 ---
 
@@ -330,7 +330,7 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
   <img src="./docs/assets/screenshots/bw-typo-12.png" width="32.5%" alt="흑백 리서치 리포트 슬라이드 12" />
 </p>
 
-> 아이보리 지면에 먹 한 색으로 원장 머리, 근거 띠, 대괄호 각주를 갖춘 리서치 보고서 디자인입니다. 사용자 리서치 종합, 화이트페이퍼, 정책 보고에 적합합니다.
+> 흰 면과 먹 면이 수직 경계에서 만나고 경계를 건너는 큰 글자가 흑백으로 뒤집히는 리서치 보고서 디자인입니다.
 
 ### [리서치 에세이 (Research Essay)](./docs/templates/navy-library/)
 
@@ -340,17 +340,17 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
   <img src="./docs/assets/screenshots/navy-library-8.png" width="32.5%" alt="리서치 에세이 슬라이드 8" />
 </p>
 
-> 짙은 남색 바탕에 따뜻한 황색 글씨를 쓴 디자인입니다. 논문, 리서치 보고서에 적합합니다.
+> 짙은 잉크 청색 바탕에 서가의 책등 높이와 두께로 값을 보여 주는 에세이형 보고서 디자인입니다. 연구 결과, 백서, 자문 보고서에 어울립니다.
 
-### [고객 리서치 보고 (Customer Research Report)](./docs/templates/soft-classic/)
+### [고객 리서치 보고 (Customer Research Report)](./docs/templates/dialogue-log/)
 
 <p>
-  <img src="./docs/assets/screenshots/soft-classic-4.png" width="32.5%" alt="고객 리서치 보고 슬라이드 4" />
-  <img src="./docs/assets/screenshots/soft-classic-6.png" width="32.5%" alt="고객 리서치 보고 슬라이드 6" />
-  <img src="./docs/assets/screenshots/soft-classic-10.png" width="32.5%" alt="고객 리서치 보고 슬라이드 10" />
+  <img src="./docs/assets/screenshots/dialogue-log-1.png" width="32.5%" alt="고객 리서치 보고 슬라이드 1" />
+  <img src="./docs/assets/screenshots/dialogue-log-5.png" width="32.5%" alt="고객 리서치 보고 슬라이드 5" />
+  <img src="./docs/assets/screenshots/dialogue-log-7.png" width="32.5%" alt="고객 리서치 보고 슬라이드 7" />
 </p>
 
-> 따뜻한 지면에 파스텔 강조색을 더한 디자인입니다. 우아하고 정적인 인상입니다.
+> 인터뷰에서 주고받은 말을 길이가 있는 띠로 쌓아, 고객 조사에서 찾은 원인과 실행 과제를 보여 주는 보고서입니다.
 
 ---
 
@@ -406,25 +406,25 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 
 > 과제 하나를 번호표 한 장으로 표시해, 워크숍에서 확정한 과제와 중단한 과제를 개수로 보여 주는 결과 보고서입니다.
 
-### [아이디어 워크숍 보드 (Idea Workshop Board)](./docs/templates/postit-board/)
+### [아이디어 워크숍 보드 (Idea Workshop Board)](./docs/templates/tray-line/)
 
 <p>
-  <img src="./docs/assets/screenshots/postit-board-1.png" width="32.5%" alt="아이디어 워크숍 보드 슬라이드 1" />
-  <img src="./docs/assets/screenshots/postit-board-4.png" width="32.5%" alt="아이디어 워크숍 보드 슬라이드 4" />
-  <img src="./docs/assets/screenshots/postit-board-8.png" width="32.5%" alt="아이디어 워크숍 보드 슬라이드 8" />
+  <img src="./docs/assets/screenshots/tray-line-1.png" width="32.5%" alt="아이디어 워크숍 보드 슬라이드 1" />
+  <img src="./docs/assets/screenshots/tray-line-4.png" width="32.5%" alt="아이디어 워크숍 보드 슬라이드 4" />
+  <img src="./docs/assets/screenshots/tray-line-7.png" width="32.5%" alt="아이디어 워크숍 보드 슬라이드 7" />
 </p>
 
-> 파스텔 포스트잇과 압정, 굵은 고딕 글자가 특징인 디자인입니다. 브레인스토밍, 워크숍에 적합합니다.
+> 의견 하나를 컵 하나로 놓고, 많은 의견에서 시범 운영할 것을 고른 과정과 결과를 개수와 음료 높이로 보여 주는 워크숍 자료입니다.
 
-### [메모 보드 발표 (Pinned Note Deck)](./docs/templates/pin-note/)
+### [업무 개선 보고 (Process Improvement Report)](./docs/templates/binder-note/)
 
 <p>
-  <img src="./docs/assets/screenshots/pin-note-1.png" width="32.5%" alt="메모 보드 발표 슬라이드 1" />
-  <img src="./docs/assets/screenshots/pin-note-3.png" width="32.5%" alt="메모 보드 발표 슬라이드 3" />
-  <img src="./docs/assets/screenshots/pin-note-11.png" width="32.5%" alt="메모 보드 발표 슬라이드 11" />
+  <img src="./docs/assets/screenshots/binder-note-1.png" width="32.5%" alt="업무 개선 보고 슬라이드 1" />
+  <img src="./docs/assets/screenshots/binder-note-3.png" width="32.5%" alt="업무 개선 보고 슬라이드 3" />
+  <img src="./docs/assets/screenshots/binder-note-6.png" width="32.5%" alt="업무 개선 보고 슬라이드 6" />
 </p>
 
-> 황색 메모지에 안전핀 도안과 굵은 고딕 글자를 더한 수공예풍 디자인입니다.
+> 업무 시간과 서류 양을 바인더의 책등 폭과 속지 두께로 비교해, 절차 개선 결과와 확대안을 경영진에 보고하는 템플릿입니다.
 
 ---
 
@@ -450,35 +450,35 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 
 > 흰 바탕에 네 가지 챕터 색과 색인 탭으로 초기 투자 피치를 장별로 구분하는 덱입니다.
 
-### [스타트업 실적 발표 (Startup Results Deck)](./docs/templates/neon-yellow/)
+### [스타트업 실적 발표 (Startup Results Deck)](./docs/templates/abacus-report/)
 
 <p>
-  <img src="./docs/assets/screenshots/neon-yellow-1.png" width="32.5%" alt="스타트업 실적 발표 슬라이드 1" />
-  <img src="./docs/assets/screenshots/neon-yellow-3.png" width="32.5%" alt="스타트업 실적 발표 슬라이드 3" />
-  <img src="./docs/assets/screenshots/neon-yellow-8.png" width="32.5%" alt="스타트업 실적 발표 슬라이드 8" />
+  <img src="./docs/assets/screenshots/abacus-report-1.png" width="32.5%" alt="스타트업 실적 발표 슬라이드 1" />
+  <img src="./docs/assets/screenshots/abacus-report-5.png" width="32.5%" alt="스타트업 실적 발표 슬라이드 5" />
+  <img src="./docs/assets/screenshots/abacus-report-10.png" width="32.5%" alt="스타트업 실적 발표 슬라이드 10" />
 </p>
 
-> 흰 지면에 형광 황색 강조 하나를 더한 강렬하고 현대적인 디자인입니다.
+> 주판의 알 하나하나로 매출과 목표를 정확히 읽게 하는, 스타트업 분기 실적과 다음 분기 계획 보고서입니다.
 
-### [데모데이 피치 (Demo Day Pitch)](./docs/templates/rough-grid/)
+### [데모데이 피치 (Demo Day Pitch)](./docs/templates/climb-wall/)
 
 <p>
-  <img src="./docs/assets/screenshots/rough-grid-1.png" width="32.5%" alt="데모데이 피치 슬라이드 1" />
-  <img src="./docs/assets/screenshots/rough-grid-4.png" width="32.5%" alt="데모데이 피치 슬라이드 4" />
-  <img src="./docs/assets/screenshots/rough-grid-8.png" width="32.5%" alt="데모데이 피치 슬라이드 8" />
+  <img src="./docs/assets/screenshots/climb-wall-1.png" width="32.5%" alt="데모데이 피치 슬라이드 1" />
+  <img src="./docs/assets/screenshots/climb-wall-6.png" width="32.5%" alt="데모데이 피치 슬라이드 6" />
+  <img src="./docs/assets/screenshots/climb-wall-7.png" width="32.5%" alt="데모데이 피치 슬라이드 7" />
 </p>
 
-> 두꺼운 윤곽선과 그림자에 분홍, 녹색, 잉크색을 써서 역동적인 인상을 주는 디자인입니다.
+> 암벽 홀드의 높이로 성장과 경쟁력을, 벽면 넓이로 시장을, 로프 길이로 자금 계획을 보여 주는 창업팀 발표 자료입니다.
 
-### [포스터형 피치 (Poster Pitch)](./docs/templates/bold-poster/)
+### [포스터형 피치 (Poster-style Pitch)](./docs/templates/type-block/)
 
 <p>
-  <img src="./docs/assets/screenshots/bold-poster-1.png" width="32.5%" alt="포스터형 피치 슬라이드 1" />
-  <img src="./docs/assets/screenshots/bold-poster-4.png" width="32.5%" alt="포스터형 피치 슬라이드 4" />
-  <img src="./docs/assets/screenshots/bold-poster-8.png" width="32.5%" alt="포스터형 피치 슬라이드 8" />
+  <img src="./docs/assets/screenshots/type-block-1.png" width="32.5%" alt="포스터형 피치 슬라이드 1" />
+  <img src="./docs/assets/screenshots/type-block-4.png" width="32.5%" alt="포스터형 피치 슬라이드 4" />
+  <img src="./docs/assets/screenshots/type-block-6.png" width="32.5%" alt="포스터형 피치 슬라이드 6" />
 </p>
 
-> 대형 활자에 적색 강조 하나를 더한 디자인입니다. 포스터형 고강도 발표에 적합합니다.
+> 입체 활자로 문장 하나와 숫자 하나를 화면 가득 보여 주는, 비전과 사업 제안 발표용 덱입니다.
 
 ---
 
@@ -516,7 +516,7 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
   <img src="./docs/assets/screenshots/forest-green-8.png" width="32.5%" alt="브랜드 전략 제안 슬라이드 8" />
 </p>
 
-> 짙은 숲 녹색과 크림색 장을 번갈아 쓰고 빨강 하나로 결론을 짚는 디자인입니다. 나이테 진행 표시와 빨간 줄기 괘선이 장의 흐름을 이끌어 브랜드 전환, 자문 보고에 적합합니다.
+> 위에서 내려다본 전나무 숲과 등고선 위에 노란 우듬지 하나로 결론을 짚어 주는 디자인입니다.
 
 ### [브랜드 리뉴얼 제안 (Rebrand Proposal)](./docs/templates/black-yellow/)
 
@@ -526,37 +526,37 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
   <img src="./docs/assets/screenshots/black-yellow-8.png" width="32.5%" alt="브랜드 리뉴얼 제안 슬라이드 8" />
 </p>
 
-> 흑색 바탕에 황색 글자를 쓴 고대비 디자인입니다. 재단선과 스펙 머리로 디자인 스튜디오의 제안서 인상을 만듭니다.
+> 먹색과 종이빛 장에 꿀빛 노랑 하나로 강조하고, 비중과 개수를 육각형 벌집 칸으로 세어 읽는 제안서입니다.
 
-### [컬러 블록 제안서 (Color Block Proposal)](./docs/templates/color-block/)
-
-<p>
-  <img src="./docs/assets/screenshots/color-block-1.png" width="32.5%" alt="컬러 블록 제안서 슬라이드 1" />
-  <img src="./docs/assets/screenshots/color-block-4.png" width="32.5%" alt="컬러 블록 제안서 슬라이드 4" />
-  <img src="./docs/assets/screenshots/color-block-8.png" width="32.5%" alt="컬러 블록 제안서 슬라이드 8" />
-</p>
-
-> 파스텔 색면에 굵은 흑색 윤곽선을 둘러 산뜻하고 대담한 인상을 주는 디자인입니다.
-
-### [크리에이티브 리브랜딩 (Creative Rebrand)](./docs/templates/colorful-creative/)
+### [사업 제안서 (Business Proposal)](./docs/templates/jogakbo/)
 
 <p>
-  <img src="./docs/assets/screenshots/colorful-creative-1.png" width="32.5%" alt="크리에이티브 리브랜딩 슬라이드 1" />
-  <img src="./docs/assets/screenshots/colorful-creative-4.png" width="32.5%" alt="크리에이티브 리브랜딩 슬라이드 4" />
-  <img src="./docs/assets/screenshots/colorful-creative-6.png" width="32.5%" alt="크리에이티브 리브랜딩 슬라이드 6" />
+  <img src="./docs/assets/screenshots/jogakbo-1.png" width="32.5%" alt="사업 제안서 슬라이드 1" />
+  <img src="./docs/assets/screenshots/jogakbo-3.png" width="32.5%" alt="사업 제안서 슬라이드 3" />
+  <img src="./docs/assets/screenshots/jogakbo-7.png" width="32.5%" alt="사업 제안서 슬라이드 7" />
 </p>
 
-> 크림 바탕에 녹색, 분홍, 주황, 황색을 고루 배치한 밝고 경쾌한 디자인입니다.
+> 문제의 비중, 과업 범위, 비용을 조각보의 조각 넓이로 정확히 그려 고객사와 경영진의 결정을 돕는 사업 제안서입니다.
 
-### [캠페인 포스터 (Campaign Poster)](./docs/templates/campaign-poster/)
+### [크리에이티브 전략 제안 (Creative Strategy Proposal)](./docs/templates/paper-mobile/)
 
 <p>
-  <img src="./docs/assets/screenshots/campaign-poster-1.png" width="32.5%" alt="캠페인 포스터 슬라이드 1" />
-  <img src="./docs/assets/screenshots/campaign-poster-4.png" width="32.5%" alt="캠페인 포스터 슬라이드 4" />
-  <img src="./docs/assets/screenshots/campaign-poster-8.png" width="32.5%" alt="캠페인 포스터 슬라이드 8" />
+  <img src="./docs/assets/screenshots/paper-mobile-1.png" width="32.5%" alt="크리에이티브 전략 제안 슬라이드 1" />
+  <img src="./docs/assets/screenshots/paper-mobile-7.png" width="32.5%" alt="크리에이티브 전략 제안 슬라이드 7" />
+  <img src="./docs/assets/screenshots/paper-mobile-5.png" width="32.5%" alt="크리에이티브 전략 제안 슬라이드 5" />
 </p>
 
-> 크림 바탕에 청색, 주황, 적색을 배치한 디자인입니다. 캠페인, 커뮤니티 발표에 적합합니다.
+> 종이 조각의 넓이로 금액을, 막대의 받침점으로 비중을 보여 주는 브랜드와 콘텐츠 전략 제안서입니다.
+
+### [캠페인 결과 발표 (Campaign Results Deck)](./docs/templates/street-banner/)
+
+<p>
+  <img src="./docs/assets/screenshots/street-banner-1.png" width="32.5%" alt="캠페인 결과 발표 슬라이드 1" />
+  <img src="./docs/assets/screenshots/street-banner-6.png" width="32.5%" alt="캠페인 결과 발표 슬라이드 6" />
+  <img src="./docs/assets/screenshots/street-banner-5.png" width="32.5%" alt="캠페인 결과 발표 슬라이드 5" />
+</p>
+
+> 가로등 사이에 매단 천의 폭으로 채널별 도달, 예산, 전환율을 비교하고 다음 캠페인 예산을 승인받는 결과 보고서입니다.
 
 ### [제품 출시 리뷰 (Product Launch Review)](./docs/templates/olive-modern/)
 
@@ -566,7 +566,7 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
   <img src="./docs/assets/screenshots/olive-modern-8.png" width="32.5%" alt="제품 출시 리뷰 슬라이드 8" />
 </p>
 
-> 올리브 녹색 바탕에 크림 밝은 장과 주황 강조를 쓴 제품 리뷰 디자인입니다. 재단 매트 격자와 자 눈금 머리가 특징이며, 제품 출시 점검, 공방과 디자인 브랜드 보고에 적합합니다.
+> 밝은 올리브 바탕에 자두색 하나로 강조하고, 펼친 포장 상자의 면과 칸으로 값을 읽는 제품 출시 리뷰입니다.
 
 ### [UX 디자인 리뷰 (UX Design Review)](./docs/templates/soft-neumorph/)
 
@@ -580,66 +580,67 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 
 ---
 
-## 10. 매거진
+## 10. 결산과 유통
 
-### [매거진형 연간 리뷰 (Magazine Annual Review)](./docs/templates/dark-magazine/)
-
-<p>
-  <img src="./docs/assets/screenshots/dark-magazine-1.png" width="32.5%" alt="매거진형 연간 리뷰 슬라이드 1" />
-  <img src="./docs/assets/screenshots/dark-magazine-4.png" width="32.5%" alt="매거진형 연간 리뷰 슬라이드 4" />
-  <img src="./docs/assets/screenshots/dark-magazine-13.png" width="32.5%" alt="매거진형 연간 리뷰 슬라이드 13" />
-</p>
-
-> 어두운 바탕에 오렌지 강조색 하나로 매거진 표지 같은 인상을 주는 덱입니다.
-
-### [패션 매거진 (Fashion Magazine)](./docs/templates/tri-color-magazine/)
+### [월별 연간 리뷰 (Month-by-Month Annual Review)](./docs/templates/moon-almanac/)
 
 <p>
-  <img src="./docs/assets/screenshots/tri-color-magazine-1.png" width="32.5%" alt="패션 매거진 슬라이드 1" />
-  <img src="./docs/assets/screenshots/tri-color-magazine-3.png" width="32.5%" alt="패션 매거진 슬라이드 3" />
-  <img src="./docs/assets/screenshots/tri-color-magazine-4.png" width="32.5%" alt="패션 매거진 슬라이드 4" />
+  <img src="./docs/assets/screenshots/moon-almanac-1.png" width="32.5%" alt="월별 연간 리뷰 슬라이드 1" />
+  <img src="./docs/assets/screenshots/moon-almanac-3.png" width="32.5%" alt="월별 연간 리뷰 슬라이드 3" />
+  <img src="./docs/assets/screenshots/moon-almanac-5.png" width="32.5%" alt="월별 연간 리뷰 슬라이드 5" />
 </p>
 
-> 분홍, 크림, 와인색 3색 배합의 패션 매거진형 디자인입니다.
+> 달의 밝은 면적으로 달성률을 표시해, 열두 달의 실적과 원인을 돌아보고 다음 해 계획을 정하는 연간 리뷰입니다.
+
+### [영수증형 경영 리뷰 (Receipt-style Business Review)](./docs/templates/receipt-review/)
+
+<p>
+  <img src="./docs/assets/screenshots/receipt-review-1.png" width="32.5%" alt="영수증형 경영 리뷰 슬라이드 1" />
+  <img src="./docs/assets/screenshots/receipt-review-3.png" width="32.5%" alt="영수증형 경영 리뷰 슬라이드 3" />
+  <img src="./docs/assets/screenshots/receipt-review-5.png" width="32.5%" alt="영수증형 경영 리뷰 슬라이드 5" />
+</p>
+
+> 매출, 비용, 이익을 항목별 영수증으로 정리해 금액의 크기를 종이 길이로 보여 주는 경영 보고서입니다.
+
+### [패션 리테일 리포트 (Fashion Retail Report)](./docs/templates/fabric-swatch/)
+
+<p>
+  <img src="./docs/assets/screenshots/fabric-swatch-1.png" width="32.5%" alt="패션 리테일 리포트 슬라이드 1" />
+  <img src="./docs/assets/screenshots/fabric-swatch-4.png" width="32.5%" alt="패션 리테일 리포트 슬라이드 4" />
+  <img src="./docs/assets/screenshots/fabric-swatch-6.png" width="32.5%" alt="패션 리테일 리포트 슬라이드 6" />
+</p>
+
+> 품목군마다 정해진 원단 무늬와 견본의 크기로 시즌 판매, 매장, 재고를 보여 주고 다음 시즌 발주를 제안하는 보고서입니다.
 
 ---
 
-## 11. 레트로와 놀이
+## 11. 제품과 게임
 
-### [픽셀 게임 발표 (Pixel Game Deck)](./docs/templates/neon-pixel/)
-
-<p>
-  <img src="./docs/assets/screenshots/neon-pixel-1.png" width="32.5%" alt="픽셀 게임 발표 슬라이드 1" />
-  <img src="./docs/assets/screenshots/neon-pixel-5.png" width="32.5%" alt="픽셀 게임 발표 슬라이드 5" />
-  <img src="./docs/assets/screenshots/neon-pixel-6.png" width="32.5%" alt="픽셀 게임 발표 슬라이드 6" />
-</p>
-
-> 어두운 우주 배경에 네온 픽셀 아트를 쓴 디자인입니다. 게임형 발표에 적합합니다.
-
-### [레트로 제품 카탈로그 (Retro Product Catalog)](./docs/templates/retro-cassette/)
+### [게임 서비스 발표 (Game Service Deck)](./docs/templates/board-game/)
 
 <p>
-  <img src="./docs/assets/screenshots/retro-cassette-1.png" width="32.5%" alt="레트로 제품 카탈로그 슬라이드 1" />
-  <img src="./docs/assets/screenshots/retro-cassette-3.png" width="32.5%" alt="레트로 제품 카탈로그 슬라이드 3" />
-  <img src="./docs/assets/screenshots/retro-cassette-4.png" width="32.5%" alt="레트로 제품 카탈로그 슬라이드 4" />
+  <img src="./docs/assets/screenshots/board-game-1.png" width="32.5%" alt="게임 서비스 발표 슬라이드 1" />
+  <img src="./docs/assets/screenshots/board-game-3.png" width="32.5%" alt="게임 서비스 발표 슬라이드 3" />
+  <img src="./docs/assets/screenshots/board-game-8.png" width="32.5%" alt="게임 서비스 발표 슬라이드 8" />
 </p>
 
-> 크림 지면에 무지개 리본을 두른 복고풍 카세트 포장 디자인입니다.
+> 칸이 이어진 말판 위에서 이용자 잔존은 말의 수로, 일정은 칸 이동으로 읽게 하는 게임과 콘텐츠 서비스 성과 보고서입니다.
 
-### [레트로 윈도우 리뷰 (Retro Windows Review)](./docs/templates/windows-95/)
+### [제품 카탈로그 (Product Catalog)](./docs/templates/vending-catalog/)
 
 <p>
-  <img src="./docs/assets/screenshots/windows-95-1.png" width="32.5%" alt="레트로 윈도우 리뷰 슬라이드 1" />
-  <img src="./docs/assets/screenshots/windows-95-4.png" width="32.5%" alt="레트로 윈도우 리뷰 슬라이드 4" />
-  <img src="./docs/assets/screenshots/windows-95-8.png" width="32.5%" alt="레트로 윈도우 리뷰 슬라이드 8" />
+  <img src="./docs/assets/screenshots/vending-catalog-1.png" width="32.5%" alt="제품 카탈로그 슬라이드 1" />
+  <img src="./docs/assets/screenshots/vending-catalog-6.png" width="32.5%" alt="제품 카탈로그 슬라이드 6" />
+  <img src="./docs/assets/screenshots/vending-catalog-3.png" width="32.5%" alt="제품 카탈로그 슬라이드 3" />
 </p>
 
-> 회색 창과 제목 표시줄로 1990년대 윈도우 화면을 재현한 복고풍 디자인입니다.
+> 자판기 진열창의 칸 위치, 선반 높이, 남은 상품 개수로 신제품 라인업과 가격, 판매 반응을 보여 주는 제품 카탈로그입니다.
 
 ---
 
 ## 업데이트 내역
 
+- v2.7 (2026-12-27): 템플릿 15종을 새 디자인으로 바꾸고 7종의 표지와 화면 구성을 고쳤습니다. 바뀐 템플릿은 다른 주제로도 덱이 완성되는지 시험했습니다. PDF로 저장할 때 조작 단추가 찍히던 문제도 고쳤습니다.
 - v2.6 (2026-12-27): 50종의 문장을 전문적인 보고 말투로 다듬고 숫자와 날짜의 모순을 고쳤습니다. 용도별로 고르는 메뉴를 넣고 발표 키를 고쳤습니다. 첫 화면은 슬라이드와 차트가 한눈에 갈리도록 새로 꾸몄습니다. 프롬프트는 100개 모두 그것만 붙여 넣어도 작동하도록 고쳤습니다.
 - v2.5 (2026-12-27): 템플릿 6종을 새로 디자인하고 3종의 배색을 바꿨습니다. 차트는 색과 디자인을 새로 입혔고, 깨진 스크린샷과 공유용 대표 이미지도 고쳤습니다. 작은 화면과 PDF에서 잘리던 문제를 고쳤습니다.
 - v2.4 (2026-12-06): 템플릿을 50종으로 늘리고 차트 50종 메뉴를 열었습니다.

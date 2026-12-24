@@ -4,496 +4,450 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>흑백 리서치 리포트 - AI ROASTING</title>
-
-    <!--
-      흑백 리서치 리포트(bw-typo). 아이보리 지면에 먹색 활자만 쓴다. 색은 먹과 회색 단계뿐이다.
-      글꼴은 Pretendard 하나다. 위계는 굵기와 크기로 만든다. 큰 제목과 큰 숫자는 가는 굵기, 헤드라인은 굵게.
-      시그니처: 원장 머리(문서 번호, 장 진행 네모 세 칸, 이중 괘선), 근거 띠(참가자 24칸), 대괄호 각주, 가는 숫자.
-    -->
-    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-
+    <!-- 흑백 리서치 리포트(bw-typo). 흰 면과 먹 면이 수직 경계에서 만나고, 경계를 건너는 글자는 색이 뒤집힌다.
+         글꼴은 Pretendard 하나, 색은 흰 면과 먹, 회색 두 단계다. 강조는 흑백 반전 하나로 한다. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
     <style>
-      /* ZONE A · 토큰
-         흑백 리서치 리포트(bw-typo). 아이보리 지면에 먹색 활자만 쓴다. 색은 먹과 회색 단계뿐이다.
-         크기는 모두 cqw, cqh 단위다. 1600x900에서 1cqw = 16px, 1cqh = 9px이다. */
+      /* 1. 토큰. 차가운 흰 면과 먹 면, 회색 두 단계. 강조는 색이 아니라 흑백 반전이다.
+         크기는 모두 cqw, cqh다. 1600x900에서 1cqw = 16px, 1cqh = 9px이다. */
       :root {
-        --c-bg: #fafadf;          /* 아이보리 지면 */
-        --c-bg-alt: #f2f2d2;      /* 보조 면(표 머리, 카드) */
-        --c-bg-deep: #e9e8c6;     /* 깊은 보조 면(강조 행, 막대 바탕) */
-        --c-fg: #1a1a16;          /* 먹. 본문, 굵은 괘선, 강조 막대 */
-        --c-fg-2: #5e5e54;        /* 흑연. 보조 글자(대비 6.4:1) */
-        --c-fg-3: #8a8a80;        /* 연필. 장식 선, 점선(글자에 쓰지 않음) */
-        --c-rule: #cfcdb4;        /* 가는 구분선 */
-        /* 차트 회색 단계: k2가 가장 진하고 k5가 가장 옅다 */
-        --c-k2: #4a4a42;
-        --c-k3: #7c7b70;
-        --c-k4: #b5b39e;
-        --c-k5: #dedcc0;
-        /* 먹 바탕 장(인용) */
-        --c-ink-bg: #1a1a16;
-        --c-ink-fg: #f2f0d8;      /* 먹 바탕 위 본문 */
-        --c-ink-fg-2: #b9b7a2;    /* 먹 바탕 위 보조 글자(대비 8.6:1) */
-        --c-ink-rule: #4a4a42;    /* 먹 바탕 위 구분선 */
+        --paper: #F7F8F9;         /* 흰 면 */
+        --ink: #0E1013;           /* 먹 면 */
+        --g1: #555B63;            /* 짙은 회색. 흰 면 위 보조 글자(6.4:1), 먹 면 위 가는 선 */
+        --g2: #878E96;            /* 옅은 회색. 비교 막대, 흰 면 위 가는 선(3.1:1), 먹 면 위 보조 글자(5.7:1) */
+        --face: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
 
-        --f-display: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-        --f-heading: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-        --f-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-        --f-mono: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-
-        /* 글자 크기(1600x900 기준 px) */
-        --sz-display: 7.5cqw;     /* 120px 표지 제목, 굵기 200 */
-        --sz-h1: 4cqw;            /* 64px 장 구분, 마무리 제목, 굵기 300 */
-        --sz-h2: 3cqw;            /* 48px 콘텐츠 장 헤드라인, 굵기 700 */
-        --sz-num: 3.5cqw;         /* 56px 가는 숫자, 굵기 200 */
+        --sz-cover: 9.6cqw;       /* 154px 표지 제목 */
+        --sz-end: 5.6cqw;         /* 90px 마무리 제목 */
+        --sz-quote: 5cqw;         /* 80px 인용 */
+        --sz-h1: 4cqw;            /* 64px 장 구분 제목 */
+        --sz-h2: 3cqw;            /* 48px 콘텐츠 장 헤드라인 */
+        --sz-num: 3.5cqw;         /* 56px 큰 숫자 */
         --sz-h3: 1.5cqw;          /* 24px 서브타이틀, 카드 제목 */
         --sz-lead: 1.375cqw;      /* 22px 리드 */
         --sz-body: 1.125cqw;      /* 18px 본문 */
         --sz-small: 1.0625cqw;    /* 17px 표 본문, 카드 설명 */
-        --sz-label: 0.9375cqw;    /* 15px 라벨, 축, 머리글 */
+        --sz-label: 0.9375cqw;    /* 15px 라벨, 축, 머리 띠 */
         --sz-note: 0.75cqw;       /* 12px 각주와 출처(유일한 15px 미만) */
-
         --pad-x: 6.5cqw;
         --pad-y: 5.5cqh;
-        --gap-lg: 4cqh;
-        --gap-md: 2.5cqh;
-        --gap-sm: 1.2cqh;
-
-        --ease-slide: cubic-bezier(0.77, 0, 0.175, 1);
-        --dur-slide: 0.85s;
-        --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
-        --dur-enter: 0.65s;
       }
 
-      /* ZONE B · 엔진(바꾸지 않음) */
+      /* 2. 면. 글자와 선은 아래 네 역할 변수만 쓴다. 면의 클래스가 바뀌면 안의 글자와 막대가 함께 뒤집힌다. */
+      .slide, .on-paper { --on: var(--ink); --un: var(--paper); --sub: var(--g1); --hair: var(--g2); --idle: var(--g2); color: var(--on); }
+      .slide.on-ink, .on-ink { --on: var(--paper); --un: var(--ink); --sub: var(--g2); --hair: var(--g1); --idle: var(--g2); color: var(--on); }
+
+      /* 3. 장. 모든 장을 같은 자리에 겹쳐 두고 .active 하나만 보인다. 전환 연출은 없다. */
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-      html, body { width: 100%; height: 100%; overflow: hidden; background: var(--c-bg); word-break: keep-all; -webkit-font-smoothing: antialiased; }
-      #deck { display: flex; height: 100cqh; transition: transform var(--dur-slide) var(--ease-slide); will-change: transform; }
-      .slide { flex: 0 0 100cqw; width: 100cqw; height: 100cqh; position: relative; padding: var(--pad-y) var(--pad-x); display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); overflow: hidden; background: var(--c-bg); color: var(--c-fg); font-family: var(--f-body); font-variant-numeric: tabular-nums; }
+      html, body { background: var(--paper); word-break: keep-all; -webkit-font-smoothing: antialiased; }
+      body { overflow: hidden; }
+      .slide { position: absolute; inset: 0; visibility: hidden; overflow: hidden; padding: 9.8cqh var(--pad-x) var(--pad-y); display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); background: var(--un); font-family: var(--face); font-variant-numeric: tabular-nums; }
+      .slide.active { visibility: visible; }
       .slide-body { min-height: 0; }
-      .slide.ink { background: var(--c-ink-bg); color: var(--c-ink-fg); }
 
-      [data-anim] { opacity: 0; }
-      .slide.is-active [data-anim] { animation-duration: var(--dur-enter); animation-timing-function: var(--ease-enter); animation-fill-mode: forwards; }
-      .slide.is-active [data-anim="fade-up"] { animation-name: kFadeUp; }
-      .slide.is-active [data-anim="fade-in"] { animation-name: kFadeIn; }
-      .slide.is-active [data-anim="reveal-right"] { animation-name: kRevealRight; }
-      .slide.is-active [data-anim="reveal-left"] { animation-name: kRevealLeft; }
-      .slide.is-active [data-anim="scale-in"] { animation-name: kScaleIn; }
-      [data-delay="0"] { animation-delay: 0s; }
-      [data-delay="1"] { animation-delay: 0.08s; }
-      [data-delay="2"] { animation-delay: 0.18s; }
-      [data-delay="3"] { animation-delay: 0.3s; }
-      [data-delay="4"] { animation-delay: 0.44s; }
-      [data-delay="5"] { animation-delay: 0.6s; }
-      @keyframes kFadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
-      @keyframes kFadeIn { from { opacity: 0; } to { opacity: 1; } }
-      @keyframes kRevealRight { from { clip-path: inset(0 100% 0 0); opacity: 1; } to { clip-path: inset(0 0% 0 0); opacity: 1; } }
-      @keyframes kRevealLeft { from { clip-path: inset(0 0 0 100%); opacity: 1; } to { clip-path: inset(0 0 0 0%); opacity: 1; } }
-      @keyframes kScaleIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
-      /* 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다. */
+      /* 4. 수직 경계(.split). --cut에서 화면을 흰 면과 먹 면으로 가른다. 기본은 오른쪽이 먹, .rev는 왼쪽이 먹이다.
+         경계를 건너는 글자는 .cut이다. 글자 한 벌에 경계에서 색이 바뀌는 그라디언트를 입히므로 복제 글자가 없다.
+         .cut의 왼쪽 끝이 --pad-x가 아니면 --x에 그 위치를 적는다. */
+      .split { --cut: calc(100cqw - var(--pad-x) - var(--side)); --lb: var(--un); --rb: var(--on); --rsub: var(--g2); --lsub: var(--sub); background: linear-gradient(90deg, var(--lb) 0 var(--cut), var(--rb) 0); }
+      .split.rev { --lb: var(--ink); --rb: var(--paper); --lsub: var(--g2); --rsub: var(--g1); }
+      .split .cut { --edge: calc(var(--cut) - var(--x, var(--pad-x))); color: transparent; background: linear-gradient(90deg, var(--rb) 0 var(--edge), var(--lb) 0); -webkit-background-clip: text; background-clip: text; }
+      .split .cut.soft { background-image: linear-gradient(90deg, var(--lsub) 0 var(--edge), var(--rsub) 0); }
 
-      /* ZONE C · 글자. 큰 제목과 큰 숫자는 가는 굵기(200~300), 헤드라인과 서브타이틀은 굵게(700) */
-      .display { font-size: var(--sz-display); font-weight: 200; line-height: 1.02; letter-spacing: -0.035em; }
-      .h1 { font-size: var(--sz-h1); font-weight: 300; line-height: 1.2; letter-spacing: -0.03em; }
-      .h2 { font-size: var(--sz-h2); font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; }
+      /* PDF 보기 프로그램 가운데 글자 그라디언트를 못 그리는 것이 있어, 인쇄할 때만 스크립트가 만든 반쪽 글자 두 벌(.half)로 바꾼다. */
+      .half { display: none; }
+
+      /* 5. 잘린 숫자(.crop). 화면 경계 밖으로 나가 잘리는 큰 숫자다. 글자는 data-n에 적어 읽기 순서에서 빼고, 경계에 걸치면 .cut처럼 뒤집힌다. */
+      .crop { position: absolute; pointer-events: none; font-size: 30cqw; line-height: 1; font-weight: 800; letter-spacing: -0.06em; white-space: nowrap; }
+      .crop::before { content: attr(data-n); }
+      .split .crop.cut { background: none; }
+      .crop.cut::before { color: var(--rb); clip-path: inset(-1em calc(100% - var(--edge)) -1em -1em); display: inline-block; }
+      .crop.cut::after { content: attr(data-n); position: absolute; left: 0; top: 0; color: var(--lb); clip-path: inset(-1em -1em -1em var(--edge)); }
+
+      /* 6. 글자 */
+      .h1 { font-size: var(--sz-h1); font-weight: 800; line-height: 1.18; letter-spacing: -0.04em; }
+      .h2 { font-size: var(--sz-h2); font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; }
       .h3 { font-size: var(--sz-h3); font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; }
-      .lead { font-size: var(--sz-lead); font-weight: 400; line-height: 1.6; }
-      .body { font-size: var(--sz-body); font-weight: 400; line-height: 1.65; }
-      .label { font-size: var(--sz-label); font-weight: 600; letter-spacing: 0.02em; }
-      .muted { color: var(--c-fg-2); }
-      .ink .muted { color: var(--c-ink-fg-2); }
-      .num { font-variant-numeric: tabular-nums; }
-      .thin { font-weight: 200; letter-spacing: -0.03em; }
-      .h2 u, .h1 u, .display u { text-decoration: none; box-shadow: inset 0 -0.12em 0 var(--c-fg); }
+      .lead { font-size: var(--sz-lead); font-weight: 500; line-height: 1.55; }
+      .muted { color: var(--sub); }
 
-      /* ZONE D · 원장 시그니처
-         1) 원장 머리: 문서 번호, 장 진행 표시(네모 세 칸), 라운드와 날짜. 아래에 굵은 선 3px과 가는 선 1px의 이중 괘선
-         2) 근거 띠(.ev): 참가자 24명을 네모 24칸으로 그리고, 해당 참가자 수만큼 먹으로 채운다
-         3) 대괄호 각주: 본문의 [1], [2]가 꼬리말의 각주와 짝을 이룬다
-         4) 가는 숫자: 큰 수치는 굵기 200으로 쓰고 단위는 굵은 작은 글자로 붙인다 */
-      .slide-chrome { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 2cqw; padding-bottom: 0.9cqh; border-bottom: 3px solid var(--c-fg); position: relative; }
-      .slide-chrome::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 1px; background: var(--c-fg); }
-      .ink .slide-chrome { border-color: var(--c-ink-fg); }
-      .ink .slide-chrome::after { background: var(--c-ink-fg); }
-      .rh-doc { font-size: var(--sz-label); font-weight: 600; letter-spacing: 0.01em; }
-      .rh-doc b { font-weight: 800; margin-right: 0.7em; }
-      .rh-meta { justify-self: end; font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); }
-      .ink .rh-meta { color: var(--c-ink-fg-2); }
-      .prog { display: flex; gap: 1.8cqw; }
-      .prog span { display: inline-flex; align-items: center; gap: 0.55em; font-size: var(--sz-label); font-weight: 500; color: var(--c-fg-2); }
-      .prog span::before { content: ""; width: 0.72em; height: 0.72em; border: 1.5px solid currentColor; }
-      .prog span.on { color: var(--c-fg); font-weight: 800; }
-      .prog span.on::before { background: currentColor; }
-      .ink .prog span { color: var(--c-ink-fg-2); }
-      .ink .prog span.on { color: var(--c-ink-fg); }
+      /* 7. 머리 띠. 화면 위쪽 끝까지 닿는 띠에 문서 번호, 장 이름 세 칸, 회차와 날짜를 둔다. 지금 장의 칸만 먹 면으로 뒤집힌다. */
+      .band { position: absolute; left: 0; right: 0; top: 0; height: 5cqh; display: grid; grid-template-columns: 1fr repeat(3, 10.5cqw) 1fr; align-items: stretch; background: var(--paper); border-bottom: 2px solid var(--ink); font-size: var(--sz-label); font-weight: 600; white-space: nowrap; }
+      .band > * { display: flex; align-items: center; }
+      .band .part { justify-content: center; color: var(--sub); border-left: 1px solid var(--hair); }
+      .band .part + .date { border-left: 1px solid var(--hair); }
+      .band .part.on { background: var(--ink); color: var(--paper); font-weight: 800; border-color: var(--ink); }
+      .doc { padding-left: var(--pad-x); font-weight: 600; }
+      .doc b { font-weight: 800; margin-right: 0.7em; }
+      .date { justify-content: flex-end; padding-right: var(--pad-x); font-weight: 600; color: var(--sub); }
 
-      .slide-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 3cqw; padding-top: 0.9cqh; margin-top: 1.6cqh; border-top: 1px solid var(--c-fg); }
-      .ink .slide-foot { border-color: var(--c-ink-fg-2); }
-      .fn { font-size: var(--sz-note); font-weight: 400; line-height: 1.5; color: var(--c-fg-2); }
-      .ink .fn { color: var(--c-ink-fg-2); }
-      .fn i { font-style: normal; margin-right: 1.6em; }
-      .docno { font-size: var(--sz-label); font-weight: 600; white-space: nowrap; color: var(--c-fg-2); margin-right: 6cqw; }
-      .docno b { font-weight: 800; color: var(--c-fg); }
-      .ink .docno { color: var(--c-ink-fg-2); }
-      .ink .docno b { color: var(--c-ink-fg); }
-      .fr { font-weight: 700; margin-left: 0.15em; letter-spacing: 0; }
-      .bignum .fr, .chap-fig .fr, .q-evid .fr { font-size: var(--sz-label); font-weight: 700; vertical-align: 0.9em; }
+      /* 8. 꼬리말과 각주 번호 */
+      .foot { display: flex; justify-content: space-between; align-items: baseline; gap: 3cqw; padding-top: 1.8cqh; }
+      .fn { font-size: var(--sz-note); line-height: 1.5; color: var(--sub); }
+      .fn i { font-style: normal; margin-right: 1.1em; }
+      .docno { font-size: var(--sz-label); font-weight: 600; white-space: nowrap; color: var(--sub); margin-right: 6cqw; }
+      .docno b { font-weight: 800; color: var(--on); }
+      .ref { display: inline-block; min-width: 1.35em; padding: 0 0.3em; margin-left: 0.3em; background: var(--on); color: var(--un); font-size: var(--sz-label); font-weight: 800; line-height: 1.35; letter-spacing: 0; text-align: center; vertical-align: 0.1em; }
+      .bignum .ref { vertical-align: 1.5em; }
+      .fn .ref { font-size: inherit; margin: 0 0.35em 0 0; vertical-align: baseline; }
+      .split .fn.cut .ref.on-paper { background: var(--on); color: var(--un); -webkit-background-clip: border-box; background-clip: border-box; }
+      .split .fn.cut .ref:not(.on-paper) { color: var(--lb); background: var(--rb); -webkit-background-clip: border-box; background-clip: border-box; }
 
-      .ev { display: inline-block; vertical-align: middle; height: 0.625cqw; width: calc(var(--t, 24) * 0.75cqw - 0.125cqw); background: linear-gradient(90deg, var(--c-fg) 0 calc(var(--n) * 0.75cqw), var(--c-k4) 0); -webkit-mask: repeating-linear-gradient(90deg, #000 0 0.625cqw, transparent 0.625cqw 0.75cqw); mask: repeating-linear-gradient(90deg, #000 0 0.625cqw, transparent 0.625cqw 0.75cqw); }
-      .ink .ev { background: linear-gradient(90deg, var(--c-ink-fg) 0 calc(var(--n) * 0.75cqw), var(--c-k2) 0); }
+      /* 9. 근거 띠. 참가자 한 명이 한 칸이다. --t는 전체 칸, --n은 채운 칸 */
+      .ev { --cell: 0.75cqw; display: inline-block; vertical-align: middle; height: 1cqw; width: calc(var(--t, 24) * var(--cell)); background: repeating-linear-gradient(90deg, transparent 0 calc(var(--cell) * 0.8), var(--un) 0 var(--cell)), linear-gradient(90deg, var(--on) 0 calc(var(--n) * var(--cell)), var(--idle) 0); }
       .ev-row { display: inline-flex; align-items: center; gap: 0.7cqw; font-size: var(--sz-label); font-weight: 700; white-space: nowrap; }
-      .dbl { height: 9px; border-top: 3px solid var(--c-fg); border-bottom: 1px solid var(--c-fg); }
-      .ink .dbl { border-color: var(--c-ink-fg); }
       .tagsrc { display: inline-block; font-size: var(--sz-label); font-weight: 700; border: 1px solid currentColor; padding: 0 0.55em; line-height: 1.5; white-space: nowrap; }
-      .tagsrc.f { background: var(--c-fg); color: var(--c-bg); border-color: var(--c-fg); }
 
-      /* ZONE G · 헤더 고정(콘텐츠 장 공통)
-         1600x900 기준: 헤드라인 48px, 서브타이틀 24px, 서브타이틀과 콘텐츠 간격 약 47px. 시작선은 모든 콘텐츠 장이 같다. */
-      .slide.has-hd { --hd-h: 19.6cqh; grid-template-rows: auto var(--hd-h) minmax(0, 1fr) auto; padding-top: 4cqh; }
-      .has-hd > .slide-chrome { margin-bottom: 2.6cqh; }
-      .hd { display: flex; flex-direction: column; justify-content: flex-start; min-height: 0; padding-bottom: 2.9cqw; }
+      /* 10. 헤더 고정(콘텐츠 장 공통). 1600x900 기준 헤드라인 88px, 콘텐츠 시작선 265px은 모든 콘텐츠 장이 같다. */
+      .slide.has-hd { --hd-h: 19.6cqh; grid-template-rows: var(--hd-h) minmax(0, 1fr) auto; }
+      .hd { display: flex; flex-direction: column; min-height: 0; padding-bottom: 2.9cqw; }
       .hd .h2 { white-space: nowrap; overflow: hidden; }
-      .hd-sub { margin-top: auto; font-size: var(--sz-h3); font-weight: 700; letter-spacing: -0.015em; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--c-fg); }
-      .has-hd > .slide-body { min-height: 0; }
+      .hd-sub { margin-top: auto; font-size: var(--sz-h3); font-weight: 700; letter-spacing: -0.015em; line-height: 1.4; white-space: nowrap; }
 
-      /* ZONE E · 공통 부품 */
-      .kicker { display: block; font-size: var(--sz-label); font-weight: 800; letter-spacing: 0.04em; }
+      /* 11. 공통 부품 */
+      .kicker { display: block; font-size: var(--sz-label); font-weight: 800; }
       .two { display: grid; gap: 3cqw; height: 100%; min-height: 0; }
       .two > * { min-width: 0; }
-      .nt { display: inline-flex; align-items: center; justify-content: center; min-width: 1.45em; height: 1.45em; padding: 0 0.2em; border: 1.5px solid currentColor; font-size: max(0.85em, 0.9375cqw); font-weight: 800; line-height: 1; vertical-align: 0.1em; margin-right: 0.35em; letter-spacing: 0; }
-      .nt.f { background: var(--c-fg); color: var(--c-bg); border-color: var(--c-fg); }
-      .side { display: flex; flex-direction: column; border-left: 1px solid var(--c-fg); padding-left: 2cqw; }
-      .side-item { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 1cqh 0 1.2cqh; border-bottom: 1px solid var(--c-rule); }
+      .split:not(.rev) .two { grid-template-columns: minmax(0, 1fr) var(--side); }
+      .nt { display: inline-flex; align-items: center; justify-content: center; min-width: 1.45em; height: 1.45em; padding: 0 0.2em; border: 1.5px solid currentColor; font-size: var(--sz-label); font-weight: 800; line-height: 1; vertical-align: 0.1em; margin-right: 0.35em; letter-spacing: 0; }
+      .side { display: flex; flex-direction: column; padding-left: 2cqw; }
+      .side-item { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 1cqh 0 1.2cqh; border-bottom: 1px solid var(--hair); }
       .side-item:last-child { border-bottom: 0; }
-      .side-item .kicker { margin-bottom: 0.4cqh; color: var(--c-fg-2); }
-      .bignum { font-size: var(--sz-num); font-weight: 200; line-height: 1.05; letter-spacing: -0.035em; }
+      .side-item .kicker { margin-bottom: 0.4cqh; color: var(--sub); }
+      .bignum { font-size: var(--sz-num); font-weight: 800; line-height: 1.05; letter-spacing: -0.045em; white-space: nowrap; }
       .bignum small { font-size: var(--sz-body); font-weight: 700; letter-spacing: 0; margin-left: 0.25em; }
-      .side-txt { font-size: var(--sz-small); line-height: 1.55; margin-top: 0.5cqh; color: var(--c-fg-2); }
+      .side-txt { font-size: var(--sz-small); line-height: 1.55; margin-top: 0.5cqh; color: var(--sub); }
       .legend { display: flex; gap: 2cqw; font-size: var(--sz-label); font-weight: 600; margin-bottom: 1.2cqh; }
       .legend span { display: inline-flex; align-items: center; gap: 0.6em; }
-      .legend i { display: inline-block; width: 28px; height: 0; border-top: 3px solid var(--c-fg); }
+      .legend i { display: inline-block; width: 28px; height: 0; border-top: 3px solid var(--on); }
       .legend i.sq { width: 14px; height: 14px; border: 0; }
       .chart svg { display: block; overflow: visible; }
-      .chart text { font-family: var(--f-body); font-variant-numeric: tabular-nums; }
+      .chart text { font-family: var(--face); font-variant-numeric: tabular-nums; }
 
       .tbl { width: 100%; border-collapse: collapse; font-size: var(--sz-small); }
-      .tbl th { font-size: var(--sz-label); font-weight: 800; text-align: left; padding: 0.8cqh 0.7cqw; border-bottom: 2px solid var(--c-fg); white-space: nowrap; vertical-align: bottom; }
-      .tbl td { padding: 0.9cqh 0.7cqw; border-bottom: 1px solid var(--c-rule); vertical-align: middle; line-height: 1.4; }
+      .tbl th { font-size: var(--sz-label); font-weight: 800; text-align: left; padding: 0.8cqh 0.7cqw; border-bottom: 2px solid var(--on); white-space: nowrap; vertical-align: bottom; }
+      .tbl td { padding: 0.9cqh 0.7cqw; border-bottom: 1px solid var(--hair); vertical-align: middle; line-height: 1.4; }
       .tbl .r { text-align: right; }
       .tbl .c { text-align: center; }
-      .tbl tr.tot td { font-weight: 800; border-top: 2px solid var(--c-fg); border-bottom: 0; }
-      .tbl tr.hi td { background: var(--c-bg-alt); font-weight: 700; }
+      .tbl tr.tot td { font-weight: 800; border-top: 2px solid var(--on); border-bottom: 0; }
+      .tbl tr.hi td { background: var(--un); font-weight: 700; border-bottom-color: var(--un); }
 
-      /* ZONE F · 장 레이아웃 */
-      /* 표지 */
-      .slide--cover { display: flex; flex-direction: column; padding: 6cqh var(--pad-x) 5.5cqh; }
-      .top-row { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 0.9cqh; }
-      .cover-main { flex: 1; display: grid; grid-template-columns: 1fr 36cqw; gap: 5cqw; align-items: center; padding: 3cqh 0 2cqh; }
-      .cover-title .kicker { margin-bottom: 3cqh; }
-      .cover-title .lead { margin-top: 3.4cqh; max-width: 40cqw; color: var(--c-fg-2); }
-      .gist { border-top: 3px solid var(--c-fg); }
-      .gist > .kicker { padding: 1.2cqh 0 0.4cqh; }
-      .gist-row { display: grid; grid-template-columns: 3.2cqw 1fr; gap: 1cqw; padding: 1.7cqh 0 1.8cqh; border-bottom: 1px solid var(--c-rule); }
-      .gist-row:last-child { border-bottom: 1px solid var(--c-fg); }
-      .gist-row > b { font-size: 2.2cqw; font-weight: 200; line-height: 1; }
-      .gist-row h4 { font-size: var(--sz-body); font-weight: 700; line-height: 1.4; margin-bottom: 0.6cqh; }
-      .gist-row p { font-size: var(--sz-small); color: var(--c-fg-2); line-height: 1.5; }
-      .gist-row .ev-row { margin-top: 0.8cqh; color: var(--c-fg-2); }
-      .cover-meta { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--c-fg); }
-      .cover-meta div { padding: 1.4cqh 1.4cqw 0 0; }
-      .cover-meta div + div { padding-left: 1.4cqw; border-left: 1px solid var(--c-rule); }
-      .cover-meta dt { font-size: var(--sz-label); color: var(--c-fg-2); font-weight: 600; margin-bottom: 0.4cqh; }
-      .cover-meta dd { font-size: var(--sz-body); font-weight: 700; }
-
-      /* 요약 */
-      .sum { grid-template-columns: 36cqw 1fr; }
-      .panel-ink { background: var(--c-ink-bg); color: var(--c-ink-fg); padding: 2.4cqh 2cqw 2cqh; display: flex; flex-direction: column; }
-      .panel-ink .kicker { color: var(--c-ink-fg-2); }
-      .panel-ink .h3 { font-size: 1.625cqw; line-height: 1.5; font-weight: 600; margin: 1cqh 0 2cqh; }
-      .panel-ink .h3 b { font-weight: 800; box-shadow: inset 0 -0.1em 0 var(--c-ink-fg-2); }
-      .src4 { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--c-ink-rule); border-bottom: 1px solid var(--c-ink-rule); margin-bottom: 2.6cqh; }
-      .src4 div { padding: 1cqh 0.6cqw 1.1cqh 0; font-size: var(--sz-label); color: var(--c-ink-fg-2); font-weight: 600; }
-      .src4 div + div { padding-left: 0.8cqw; border-left: 1px solid var(--c-ink-rule); }
-      .src4 b { display: block; font-size: var(--sz-h3); font-weight: 300; color: var(--c-ink-fg); letter-spacing: -0.02em; }
+            /* 요약 */
+      .sum { grid-template-columns: 34cqw 1fr; gap: 5.5cqw; }
+      .verdict { display: flex; flex-direction: column; }
+      .verdict .kicker { color: var(--sub); }
+      .verdict .h3 { font-size: 1.625cqw; line-height: 1.5; font-weight: 600; margin: 1cqh 0 2cqh; }
+      .verdict .h3 b { font-weight: 800; background: var(--on); color: var(--un); padding: 0 0.25em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+      .src4 { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); margin-bottom: 2.6cqh; }
+      .src4 div { padding: 1cqh 0.6cqw 1.1cqh 0; font-size: var(--sz-label); color: var(--sub); font-weight: 600; }
+      .src4 div + div { padding-left: 0.8cqw; border-left: 1px solid var(--hair); }
+      .src4 b { display: block; font-size: var(--sz-h3); font-weight: 800; color: var(--on); letter-spacing: -0.02em; }
       .kpi-tbl { width: 100%; border-collapse: collapse; margin-top: auto; }
-      .kpi-tbl th { font-size: var(--sz-label); font-weight: 700; color: var(--c-ink-fg-2); text-align: left; padding: 0 0 0.8cqh; border-bottom: 1px solid var(--c-ink-fg-2); }
+      .kpi-tbl th { font-size: var(--sz-label); font-weight: 700; color: var(--sub); text-align: left; padding: 0 0 0.8cqh; border-bottom: 1px solid var(--sub); }
       .kpi-tbl th.r, .kpi-tbl td.r { text-align: right; }
-      .kpi-tbl td { padding: 1.05cqh 0; border-bottom: 1px solid var(--c-ink-rule); font-size: var(--sz-small); }
-      .kpi-tbl td.now { font-size: 1.75cqw; font-weight: 200; color: var(--c-ink-fg-2); }
-      .kpi-tbl td.goal { font-size: 1.75cqw; font-weight: 600; }
+      .kpi-tbl td { padding: 1.05cqh 0; border-bottom: 1px solid var(--hair); font-size: var(--sz-small); }
+      .kpi-tbl td.now { font-size: 1.75cqw; font-weight: 500; color: var(--sub); }
+      .kpi-tbl td.goal { font-size: 1.75cqw; font-weight: 800; }
       .ledger { display: flex; flex-direction: column; height: 100%; }
-      .ledger-row { flex: 1; display: grid; grid-template-columns: 8cqw 1fr; gap: 1.6cqw; padding: 1.3cqh 0; border-bottom: 1px solid var(--c-rule); align-content: center; align-items: start; }
-      .ledger-row:first-child { border-top: 3px solid var(--c-fg); }
-      .ledger-row:last-child { border-bottom: 3px solid var(--c-fg); }
+      .ledger-row { flex: 1; display: grid; grid-template-columns: 8cqw 1fr; gap: 1.6cqw; padding: 1.3cqh 0; border-bottom: 1px solid var(--hair); align-content: center; align-items: start; }
+      .ledger-row:first-child { border-top: 3px solid var(--on); }
+      .ledger-row:last-child { border-bottom: 3px solid var(--on); }
       .ledger-row > b { font-size: var(--sz-label); font-weight: 800; padding-top: 0.3cqh; }
-      .ledger-row > b span { display: block; font-size: var(--sz-num); font-weight: 200; line-height: 1; margin-top: 0.4cqh; letter-spacing: -0.04em; }
+      .ledger-row > b span { display: block; font-size: var(--sz-num); font-weight: 800; line-height: 1; margin-top: 0.4cqh; letter-spacing: -0.04em; }
       .ledger-row h4 { font-size: var(--sz-body); font-weight: 700; margin-bottom: 0.4cqh; line-height: 1.45; }
-      .ledger-row p { font-size: var(--sz-small); line-height: 1.55; color: var(--c-fg-2); }
-      .ledger-row .ev-row { margin-top: 0.7cqh; color: var(--c-fg-2); }
-
-      /* 장 구분 */
-      .slide--chapter { display: grid; grid-template-columns: 1fr 36cqw; grid-template-rows: auto 1fr auto; column-gap: 5cqw; padding: 6cqh var(--pad-x) 5.5cqh; }
-      .chap-top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 0.9cqh; border-bottom: 1px solid var(--c-fg); }
-      .chap-main { display: flex; flex-direction: column; justify-content: center; }
-      .chap-no { font-size: 12cqw; font-weight: 100; line-height: 0.85; letter-spacing: -0.04em; margin-bottom: 3.4cqh; }
-      .chap-main .h1 { margin: 3.2cqh 0 2.6cqh; }
-      .chap-main .lead { color: var(--c-fg-2); max-width: 44cqw; }
-      .chap-fig { display: flex; gap: 3cqw; margin-top: 4cqh; padding-top: 1.6cqh; border-top: 1px solid var(--c-rule); }
-      .chap-fig div { display: flex; flex-direction: column; }
-      .chap-fig b { font-size: 2.75cqw; font-weight: 200; line-height: 1.1; letter-spacing: -0.03em; }
-      .chap-fig b small { font-size: var(--sz-body); font-weight: 700; margin-left: 0.2em; letter-spacing: 0; }
-      .chap-fig span { font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); margin-top: 0.3cqh; }
-      .toc { align-self: center; border-top: 3px solid var(--c-fg); }
-      .toc-item { padding: 2cqh 0 2.2cqh; border-bottom: 1px solid var(--c-rule); color: var(--c-fg-2); }
-      .toc-item:last-child { border-bottom: 1px solid var(--c-fg); }
-      .toc-h { display: flex; gap: 1cqw; align-items: baseline; font-size: var(--sz-h3); font-weight: 700; margin-bottom: 0.8cqh; }
-      .toc-h b { font-weight: 300; min-width: 2.8cqw; }
-      .toc-item p { font-size: var(--sz-small); line-height: 1.6; padding-left: 3.8cqw; }
-      .toc-item.on { color: var(--c-fg); }
-      .toc-item.on .toc-h b { font-weight: 800; }
-      .chap-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; padding-top: 0.9cqh; border-top: 1px solid var(--c-fg); }
-
-      /* 인용(먹 바탕) */
-      .slide--quote { display: flex; flex-direction: column; padding: 4cqh var(--pad-x) 5.5cqh; }
-      .q-main { flex: 1; display: grid; grid-template-columns: 1fr 24cqw; gap: 4cqw; align-items: center; padding: 3cqh 0 2.4cqh; }
-      .q-mark { font-size: 9cqw; font-weight: 100; line-height: 0.6; height: 4.2cqw; color: var(--c-ink-fg-2); }
-      .quote-text { font-size: 4cqw; font-weight: 300; line-height: 1.42; letter-spacing: -0.03em; margin-bottom: 3cqh; }
-      .quote-text b { font-weight: 700; }
-      .quote-attr { display: flex; gap: 1.6cqw; align-items: center; font-size: var(--sz-label); font-weight: 600; color: var(--c-ink-fg-2); }
-      .quote-attr b { color: var(--c-ink-fg); font-weight: 800; }
-      .q-evid { border-top: 3px solid var(--c-ink-fg); }
-      .q-evid div { padding: 1.8cqh 0 1.9cqh; border-bottom: 1px solid var(--c-ink-rule); }
-      .q-evid b { display: block; font-size: var(--sz-num); font-weight: 200; line-height: 1.05; letter-spacing: -0.035em; }
-      .q-evid b small { font-size: var(--sz-body); font-weight: 700; margin-left: 0.2em; letter-spacing: 0; }
-      .q-evid span { display: block; font-size: var(--sz-small); line-height: 1.5; color: var(--c-ink-fg-2); margin-top: 0.4cqh; }
-      .q-more { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--c-ink-fg-2); }
-      .q-more div { padding: 1.8cqh 2cqw 0 0; }
-      .q-more div + div { padding-left: 2cqw; border-left: 1px solid var(--c-ink-rule); }
-      .q-more p { font-size: var(--sz-body); line-height: 1.55; font-weight: 500; }
-      .q-more span { display: block; font-size: var(--sz-label); color: var(--c-ink-fg-2); font-weight: 600; margin-top: 0.8cqh; }
+      .ledger-row p { font-size: var(--sz-small); line-height: 1.55; color: var(--sub); }
+      .ledger-row .ev-row { margin-top: 0.7cqh; color: var(--sub); }
 
       /* 방법(흐름과 주차 눈금) */
-      .flow5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 2.2cqw; }
-      .f-step { border-top: 3px solid var(--c-fg); padding-top: 1.4cqh; position: relative; }
-      .f-step + .f-step::before { content: ""; position: absolute; left: -1.75cqw; top: 3.4cqh; width: 1.1cqw; height: 1.1cqw; border-top: 2px solid var(--c-fg-3); border-right: 2px solid var(--c-fg-3); transform: rotate(45deg); }
+      .flow5 { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0 2.2cqw; }
+      .f-step { border-top: 3px solid var(--on); padding-top: 1.4cqh; position: relative; }
+      .f-step + .f-step::before { content: ""; position: absolute; left: -1.75cqw; top: 3.4cqh; width: 1.1cqw; height: 1.1cqw; border-top: 2px solid var(--hair); border-right: 2px solid var(--hair); transform: rotate(45deg); }
       .f-step .lab { font-size: var(--sz-label); font-weight: 800; }
-      .f-step .lab span { font-weight: 500; color: var(--c-fg-2); margin-right: 0.5em; }
+      .f-step .lab span { font-weight: 500; color: var(--sub); margin-right: 0.5em; }
       .f-step .bignum { margin: 0.8cqh 0 0.6cqh; }
-      .f-step p { font-size: var(--sz-small); line-height: 1.55; color: var(--c-fg-2); }
-      .wk { display: grid; grid-template-columns: 11cqw repeat(5, 1fr); margin-top: 3.4cqh; border-top: 1px solid var(--c-fg); }
-      .wk-h { font-size: var(--sz-label); font-weight: 700; padding: 0.8cqh 0 0.8cqh 0.6cqw; border-left: 1px solid var(--c-rule); }
-      .wk-h small { display: block; font-size: var(--sz-label); font-weight: 500; color: var(--c-fg-2); }
+      .f-step p { font-size: var(--sz-small); line-height: 1.55; color: var(--sub); }
+      .wk { display: grid; grid-template-columns: 11cqw repeat(var(--ju, 5), 1fr); margin-top: 3.4cqh; border-top: 1px solid var(--on); }
+      .wk-h { font-size: var(--sz-label); font-weight: 700; padding: 0.8cqh 0 0.8cqh 0.6cqw; border-left: 1px solid var(--hair); }
+      .wk-h small { display: block; font-size: var(--sz-label); font-weight: 500; color: var(--sub); }
       .wk-h:first-child { border-left: 0; padding-left: 0; }
-      .wk-l { font-size: var(--sz-small); font-weight: 700; padding: 1.25cqh 0; border-top: 1px solid var(--c-rule); }
-      .wk-c { border-top: 1px solid var(--c-rule); border-left: 1px solid var(--c-rule); position: relative; }
-      .wk-c i { position: absolute; top: 30%; bottom: 30%; left: 0; right: 0; background: var(--c-fg); }
-      .wk-c i.soft { background: var(--c-k4); }
+      .wk-l { font-size: var(--sz-small); font-weight: 700; padding: 1.25cqh 0; border-top: 1px solid var(--hair); }
+      .wk-c { border-top: 1px solid var(--hair); border-left: 1px solid var(--hair); position: relative; }
+      .wk-c i { position: absolute; top: 30%; bottom: 30%; left: 0; right: 0; background: var(--on); }
+      .wk-c i.soft { background: var(--idle); }
 
       /* 참가자 격자 */
       .pgrid { display: grid; grid-template-columns: 13cqw 1fr; row-gap: 1.2cqh; }
-      .pg-h { display: flex; flex-direction: column; justify-content: center; border-top: 2px solid var(--c-fg); padding-top: 0.6cqh; }
+      .pg-h { display: flex; flex-direction: column; justify-content: center; border-top: 2px solid var(--on); padding-top: 0.6cqh; }
       .pg-h b { font-size: var(--sz-body); font-weight: 800; }
-      .pg-h span { font-size: var(--sz-label); color: var(--c-fg-2); font-weight: 600; }
+      .pg-h span { font-size: var(--sz-label); color: var(--sub); font-weight: 600; }
       .pg-h .bignum { font-size: 2.25cqw; }
-      .pg-cells { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.5cqw; border-top: 2px solid var(--c-fg); padding-top: 0.6cqh; }
+      .pg-cells { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.5cqw; border-top: 2px solid var(--on); padding-top: 0.6cqh; }
       .pc { padding: 0.9cqh 0.6cqw 1cqh; display: flex; flex-direction: column; gap: 0.2cqh; min-height: 9.6cqh; }
       .pc b { font-size: var(--sz-small); font-weight: 800; }
       .pc span { font-size: var(--sz-label); font-weight: 500; line-height: 1.35; white-space: nowrap; }
-      .pc.s1 { background: var(--c-fg); color: var(--c-bg); }
-      .pc.s2 { background: var(--c-fg-2); color: var(--c-bg); }
-      .pc.s3 { border: 2px solid var(--c-fg); }
-      .pc.s4 { border: 2px dashed var(--c-fg-3); }
+      .pc.s1 { background: var(--on); color: var(--un); }
+      .pc.s2 { background: var(--sub); color: var(--un); }
+      .pc.s3 { border: 2px solid var(--on); }
+      .pc.s4 { border: 2px dashed var(--hair); }
       .mini { display: grid; grid-template-columns: 6.2cqw 1fr 2.6cqw; align-items: center; gap: 0.6cqw; font-size: var(--sz-label); font-weight: 600; padding: 0.45cqh 0; }
-      .mini i { display: block; height: 1.6cqh; background: var(--c-fg); }
+      .mini i { display: block; height: 1.6cqh; background: var(--on); }
       .mini b { text-align: right; font-weight: 800; }
-      .mini-h { font-size: var(--sz-label); font-weight: 800; padding-bottom: 0.6cqh; margin-bottom: 0.6cqh; border-bottom: 1px solid var(--c-fg); }
+      .mini-h { font-size: var(--sz-label); font-weight: 800; padding-bottom: 0.6cqh; margin-bottom: 0.6cqh; border-bottom: 1px solid var(--on); }
 
       /* 설정 퍼널 */
       .fun { display: flex; flex-direction: column; }
       .fun-h, .fun-r { display: grid; grid-template-columns: 15cqw 1fr 5cqw; align-items: center; gap: 1cqw; }
-      .fun-h { font-size: var(--sz-label); font-weight: 800; padding-bottom: 0.7cqh; border-bottom: 2px solid var(--c-fg); }
+      .fun-h { font-size: var(--sz-label); font-weight: 800; padding-bottom: 0.7cqh; border-bottom: 2px solid var(--on); }
       .fun-h span:last-child, .fun-r .d { text-align: right; }
-      .fun-r { padding: 0.55cqh 0; border-bottom: 1px solid var(--c-rule); font-size: var(--sz-small); }
+      .fun-r { padding: 0.95cqh 0; border-bottom: 1px solid var(--hair); font-size: var(--sz-small); }
       .fun-r .n { font-weight: 600; white-space: nowrap; }
-      .fun-r .n span { display: inline-block; width: 1.6cqw; color: var(--c-fg-2); font-weight: 500; }
+      .fun-r .n span { display: inline-block; width: 1.6cqw; color: var(--sub); font-weight: 500; }
       .fun-bar { display: flex; align-items: center; gap: 0.8cqw; height: 2.9cqh; }
-      .fun-bar i { display: block; height: 100%; background: var(--c-k4); }
+      .fun-bar i { display: block; height: 100%; background: var(--idle); }
       .fun-bar b { font-weight: 800; white-space: nowrap; }
-      .fun-bar b small { font-size: var(--sz-label); font-weight: 500; color: var(--c-fg-2); margin-left: 0.4em; }
-      .fun-r .d { font-weight: 700; color: var(--c-fg-2); }
-      .fun-r.hi { background: var(--c-bg-alt); }
+      .fun-bar b small { font-size: var(--sz-label); font-weight: 500; color: var(--sub); margin-left: 0.4em; }
+      .fun-r .d { font-weight: 700; color: var(--sub); }
+      .fun-r.hi { background: var(--un); color: var(--on); margin: 0 -0.8cqw; padding-left: 0.8cqw; padding-right: 0.8cqw; border-color: var(--un); }
       .fun-r.hi .n { font-weight: 800; }
-      .fun-r.hi .fun-bar i { background: var(--c-fg); }
-      .fun-r.hi .d { color: var(--c-fg); font-weight: 800; }
-      .fun-r.done .fun-bar i { background: repeating-linear-gradient(135deg, var(--c-fg) 0 2px, transparent 2px 7px); border: 1.5px solid var(--c-fg); }
+      .fun-r.hi .fun-bar i { background: var(--on); }
+      .fun-r.hi .d { color: var(--on); font-weight: 800; }
+      .fun-r.done .fun-bar i { background: repeating-linear-gradient(135deg, var(--on) 0 2px, transparent 2px 7px); border: 1.5px solid var(--on); }
+      /* 단계가 7개 이하면 행 높이를 키워 영역을 채운다 */
+      .fun:not(:has(> :nth-child(9))) .fun-r { flex: 1; max-height: 10.5cqh; }
+      .fun:not(:has(> :nth-child(9))) .fun-bar { height: 4cqh; }
 
       /* 관찰 빈도표 */
       .mx td { padding-top: 1.75cqh; padding-bottom: 1.75cqh; }
+      .mx:not(:has(tbody tr:nth-child(6))) td { padding-top: 2.4cqh; padding-bottom: 2.4cqh; }
       .mx td.o { font-weight: 700; font-size: var(--sz-body); }
-      .mx td.o small { display: block; font-size: var(--sz-label); font-weight: 500; color: var(--c-fg-2); margin-top: 0.2cqh; }
+      .mx td.o small { display: block; font-size: var(--sz-label); font-weight: 500; color: var(--sub); margin-top: 0.2cqh; }
       .mx .cell { display: flex; align-items: center; gap: 0.5cqw; font-size: var(--sz-small); font-weight: 700; white-space: nowrap; }
       .mx .tot { display: flex; align-items: center; gap: 0.8cqw; }
-      .mx .tot b { font-size: 2.25cqw; font-weight: 200; min-width: 2.6cqw; letter-spacing: -0.03em; line-height: 1; }
+      .mx .tot b { font-size: 2.25cqw; font-weight: 800; min-width: 2.6cqw; letter-spacing: -0.03em; line-height: 1; }
       .mx tr.hi td.o { font-weight: 800; }
       .mx .rec { font-size: var(--sz-small); font-weight: 700; white-space: nowrap; }
 
       /* 핵심 행동과 리텐션 */
       .strip { display: flex; height: 6.4cqh; }
       .strip div { display: flex; align-items: center; padding: 0 1cqw; font-size: var(--sz-small); font-weight: 700; white-space: nowrap; }
-      .strip .a { background: var(--c-fg); color: var(--c-bg); }
-      .strip .b { background: var(--c-k5); }
-      .strip-lab { position: relative; height: 3cqh; border-left: 2px solid var(--c-fg); }
-      .strip-lab span { position: absolute; top: 0.4cqh; font-size: var(--sz-label); font-weight: 800; white-space: nowrap; padding-left: 0.4cqw; border-left: 2px solid var(--c-fg); }
+      .strip .a { background: var(--on); color: var(--un); }
+      .strip .b { background: var(--idle); }
+      .strip-lab { position: relative; height: 3cqh; border-left: 2px solid var(--on); }
+      .strip-lab span { position: absolute; top: 0.4cqh; font-size: var(--sz-label); font-weight: 800; white-space: nowrap; padding-left: 0.4cqw; border-left: 2px solid var(--on); }
       .strip-lab span:first-child { border-left: 0; padding-left: 0.4cqw; }
-      .strip-lab span:last-child { border-left: 0; border-right: 2px solid var(--c-fg); padding: 0 0.4cqw 0 0; }
-      .strip-scale { display: flex; justify-content: space-between; font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); margin-top: 0.5cqh; }
+      .strip-lab span:last-child { border-left: 0; border-right: 2px solid var(--on); padding: 0 0.4cqw 0 0; }
+      .strip-scale { display: flex; justify-content: space-between; font-size: var(--sz-label); font-weight: 600; color: var(--sub); margin-top: 0.5cqh; }
       .hb { display: grid; grid-template-columns: 9cqw 1fr; align-items: center; gap: 1cqw; padding: 0.8cqh 0; }
       .hb > span { font-size: var(--sz-small); font-weight: 700; line-height: 1.35; }
-      .hb > span small { display: block; font-size: var(--sz-label); font-weight: 500; color: var(--c-fg-2); }
+      .hb > span small { display: block; font-size: var(--sz-label); font-weight: 500; color: var(--sub); }
       .hb-bar { display: flex; align-items: center; gap: 0.8cqw; height: 4.4cqh; }
       .hb-bar i { display: block; height: 100%; }
-      .hb-bar b { font-size: 2.25cqw; font-weight: 200; letter-spacing: -0.03em; }
-      .blk-h { font-size: var(--sz-label); font-weight: 800; padding-bottom: 0.7cqh; margin-bottom: 1cqh; border-bottom: 2px solid var(--c-fg); display: flex; justify-content: space-between; }
-      .blk-h span { font-weight: 600; color: var(--c-fg-2); }
-      .act { display: grid; grid-template-columns: 1fr 13cqw 3.4cqw; align-items: center; gap: 0.8cqw; padding: 1.1cqh 0; border-bottom: 1px solid var(--c-rule); font-size: var(--sz-small); font-weight: 600; }
-      .act i { display: block; height: 1.8cqh; background: var(--c-k4); }
+      .hb-bar b { font-size: 2.25cqw; font-weight: 800; letter-spacing: -0.03em; }
+      .blk-h { font-size: var(--sz-label); font-weight: 800; padding-bottom: 0.7cqh; margin-bottom: 1cqh; border-bottom: 2px solid var(--on); display: flex; justify-content: space-between; }
+      .blk-h span { font-weight: 600; color: var(--sub); }
+      .act { display: grid; grid-template-columns: 1fr 13cqw 3.4cqw; align-items: center; gap: 0.8cqw; padding: 1.1cqh 0; border-bottom: 1px solid var(--hair); font-size: var(--sz-small); font-weight: 600; }
+      .act i { display: block; height: 1.8cqh; background: var(--idle); }
       .act b { text-align: right; font-weight: 800; }
-      .act.all { border-top: 2px solid var(--c-fg); border-bottom: 2px solid var(--c-fg); font-weight: 800; }
-      .act.all i { background: var(--c-fg); }
+      .act.all { border-top: 2px solid var(--on); border-bottom: 2px solid var(--on); font-weight: 800; }
+      .act.all i { background: var(--on); }
 
       /* 원인 나무 */
       .tree { display: grid; grid-template-columns: 12cqw 2.4cqw 17cqw 2.4cqw 1fr; grid-template-rows: 1fr 1fr; row-gap: 2cqh; height: 100%; }
-      .t-root { grid-row: 1 / 3; align-self: center; background: var(--c-ink-bg); color: var(--c-ink-fg); padding: 2cqh 1.2cqw; }
-      .t-root span { display: block; font-size: var(--sz-label); font-weight: 700; color: var(--c-ink-fg-2); }
-      .t-root b { display: block; font-size: var(--sz-num); font-weight: 200; line-height: 1.1; letter-spacing: -0.03em; }
-      .t-root p { font-size: var(--sz-label); line-height: 1.5; color: var(--c-ink-fg-2); margin-top: 0.6cqh; }
+      .t-root { grid-row: 1 / 3; align-self: center; background: var(--un); color: var(--on); padding: 2cqh 1.2cqw; }
+      .t-root span { display: block; font-size: var(--sz-label); font-weight: 700; color: var(--sub); }
+      .t-root b { display: block; font-size: var(--sz-num); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
+      .t-root p { font-size: var(--sz-label); line-height: 1.5; color: var(--sub); margin-top: 0.6cqh; }
       .t-br { grid-row: 1 / 3; position: relative; }
-      .t-br::before { content: ""; position: absolute; left: 50%; top: 25%; bottom: 25%; border-left: 2px solid var(--c-fg); }
-      .t-br::after { content: ""; position: absolute; left: 0; right: 0; top: 25%; height: 50%; border-top: 2px solid var(--c-fg); border-bottom: 2px solid var(--c-fg); clip-path: inset(0 0 0 50%); }
-      .t-br i { position: absolute; left: 0; width: 50%; top: calc(50% - 1px); border-top: 2px solid var(--c-fg); }
-      .t-cause { align-self: center; border: 2px solid var(--c-fg); padding: 1.6cqh 1.2cqw; }
-      .t-cause .kicker { color: var(--c-fg-2); }
+      .t-br::before { content: ""; position: absolute; left: 50%; top: 25%; bottom: 25%; border-left: 2px solid var(--on); }
+      .t-br::after { content: ""; position: absolute; left: 0; right: 0; top: 25%; height: 50%; border-top: 2px solid var(--on); border-bottom: 2px solid var(--on); clip-path: inset(0 0 0 50%); }
+      .t-br i { position: absolute; left: 0; width: 50%; top: calc(50% - 1px); border-top: 2px solid var(--on); }
+      .t-cause { align-self: center; border: 2px solid var(--on); padding: 1.6cqh 1.2cqw; }
+      .t-cause .kicker { color: var(--sub); }
       .t-cause h4 { font-size: var(--sz-h3); font-weight: 800; margin: 0.3cqh 0 0.6cqh; }
-      .t-cause p { font-size: var(--sz-label); line-height: 1.5; color: var(--c-fg-2); }
+      .t-cause p { font-size: var(--sz-label); line-height: 1.5; color: var(--sub); }
       .t-br2 { position: relative; }
-      .t-br2::before { content: ""; position: absolute; left: 50%; top: 16.7%; bottom: 16.7%; border-left: 1.5px solid var(--c-fg-3); }
-      .t-br2 i { position: absolute; border-top: 1.5px solid var(--c-fg-3); }
+      .t-br2::before { content: ""; position: absolute; left: 50%; top: 16.7%; bottom: 16.7%; border-left: 1.5px solid var(--hair); }
+      .t-br2 i { position: absolute; border-top: 1.5px solid var(--hair); }
       .t-leaves { display: flex; flex-direction: column; }
-      .t-leaf { flex: 1; display: grid; grid-template-columns: 7.4cqw 1fr 4.6cqw; padding-left: 1cqw; gap: 0.8cqw; align-items: center; border-bottom: 1px solid var(--c-rule); }
-      .t-leaf:first-child { border-top: 1px solid var(--c-rule); }
-      .t-leaf b { font-size: 1.75cqw; font-weight: 300; letter-spacing: -0.03em; line-height: 1.1; white-space: nowrap; }
+      .t-leaf { flex: 1; display: grid; grid-template-columns: 7.4cqw 1fr 4.6cqw; padding-left: 1cqw; gap: 0.8cqw; align-items: center; border-bottom: 1px solid var(--hair); }
+      .t-leaf:first-child { border-top: 1px solid var(--hair); }
+      .t-leaf b { font-size: 1.75cqw; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; white-space: nowrap; }
       .t-leaf p { font-size: var(--sz-label); line-height: 1.45; }
       .t-leaf .tagsrc { justify-self: start; font-size: var(--sz-label); }
-      .tk { display: grid; grid-template-columns: 7.6cqw 1fr 3.4cqw; align-items: center; gap: 0.6cqw; padding: 0.75cqh 0; border-bottom: 1px solid var(--c-rule); font-size: var(--sz-label); font-weight: 600; }
-      .tk i { display: block; height: 2cqh; background: var(--c-k4); }
-      .tk i.c1 { background: var(--c-fg); }
-      .tk i.c2 { background: repeating-linear-gradient(135deg, var(--c-fg) 0 2px, transparent 2px 6px); border: 1.5px solid var(--c-fg); }
+      .tk { display: grid; grid-template-columns: 7.6cqw 1fr 3.4cqw; align-items: center; gap: 0.6cqw; padding: 0.75cqh 0; border-bottom: 1px solid var(--hair); font-size: var(--sz-label); font-weight: 600; }
+      .tk i { display: block; height: 2cqh; background: var(--idle); }
+      .tk i.c1 { background: var(--on); }
+      .tk i.c2 { background: repeating-linear-gradient(135deg, var(--on) 0 2px, transparent 2px 6px); border: 1.5px solid var(--on); }
       .tk b { text-align: right; font-weight: 800; }
-      .tk-q { margin-top: 1.6cqh; border-left: 3px solid var(--c-fg); padding-left: 1cqw; }
+      .tk-q { margin-top: 1.6cqh; border-left: 3px solid var(--on); padding-left: 1cqw; }
       .tk-q p { font-size: var(--sz-small); line-height: 1.5; font-weight: 500; }
-      .tk-q span { display: block; font-size: var(--sz-label); color: var(--c-fg-2); font-weight: 600; margin-top: 0.4cqh; }
+      .tk-q span { display: block; font-size: var(--sz-label); color: var(--sub); font-weight: 600; margin-top: 0.4cqh; }
 
       /* 현재와 제안 비교(단계 띠) */
-      .cmp { display: grid; grid-template-columns: 12.5cqw repeat(9, 1fr); gap: 0.9cqh 0.4cqw; }
-      .cmp-l { display: flex; flex-direction: column; justify-content: center; border-top: 2px solid var(--c-fg); padding-top: 0.5cqh; }
+      .cmp { display: grid; grid-template-columns: 12.5cqw repeat(var(--dan, 9), 1fr); gap: 0.9cqh 0.4cqw; }
+      .cmp-l { display: flex; flex-direction: column; justify-content: center; border-top: 2px solid var(--on); padding-top: 0.5cqh; }
       .cmp-l b { font-size: var(--sz-body); font-weight: 800; }
-      .cmp-l span { font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); }
-      .st { border: 1.5px solid var(--c-fg-3); padding: 0.8cqh 0.55cqw; display: flex; flex-direction: column; min-height: 14.6cqh; }
+      .cmp-l span { font-size: var(--sz-label); font-weight: 600; color: var(--sub); }
+      .st { border: 1.5px solid var(--hair); padding: 0.8cqh 0.55cqw; display: flex; flex-direction: column; min-height: 14.6cqh; }
       .st b { font-size: var(--sz-label); font-weight: 800; }
       .st span { font-size: var(--sz-label); font-weight: 600; line-height: 1.3; margin-top: 0.2cqh; flex: 1; }
-      .st em { font-style: normal; font-size: var(--sz-label); font-weight: 700; color: var(--c-fg-2); }
-      .st.x { background: var(--c-fg); color: var(--c-bg); border-color: var(--c-fg); }
-      .st.x em { color: var(--c-bg); }
-      .st.p { background: var(--c-fg); color: var(--c-bg); border-color: var(--c-fg); }
-      .st.p em { color: var(--c-k5); }
-      .st.later { border: 2px dashed var(--c-fg-3); background: transparent; justify-content: center; }
-      .st.later span { flex: 0; color: var(--c-fg-2); }
+      .st em { font-style: normal; font-size: var(--sz-label); font-weight: 700; color: var(--sub); }
+      .st.x { background: var(--on); color: var(--un); border-color: var(--on); }
+      .st.x em { color: var(--un); }
+      .st.p { background: var(--on); color: var(--un); border-color: var(--on); }
+      .st.p em { color: var(--g2); }
+      .st.later { border: 2px dashed var(--hair); background: transparent; justify-content: center; }
+      .st.later span { flex: 0; color: var(--sub); }
       .tbar { display: grid; grid-template-columns: 12.5cqw 1fr; gap: 0.6cqh 0.4cqw; align-items: center; margin-top: 2.6cqh; }
       .tbar > span { font-size: var(--sz-small); font-weight: 700; }
       .tbar-t { display: flex; align-items: center; gap: 0.8cqw; height: 4cqh; }
       .tbar-t i { display: block; height: 100%; }
       .tbar-t b { font-size: var(--sz-body); font-weight: 800; white-space: nowrap; }
-      .kstrip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--c-fg); margin-top: 2.6cqh; }
+      .kstrip { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-top: 1px solid var(--on); margin-top: 2.6cqh; }
       .kstrip div { padding: 1.2cqh 1.4cqw 0 0; }
-      .kstrip div + div { padding-left: 1.4cqw; border-left: 1px solid var(--c-rule); }
-      .kstrip span { display: block; font-size: var(--sz-label); font-weight: 700; color: var(--c-fg-2); }
-      .kstrip b { font-size: 2cqw; font-weight: 200; letter-spacing: -0.03em; }
-      .kstrip b em { font-style: normal; font-weight: 700; }
-      .kstrip p .fr { display: inline; font-size: inherit; color: inherit; }
-      .kstrip p { font-size: var(--sz-label); line-height: 1.45; color: var(--c-fg-2); margin-top: 0.4cqh; }
+      .kstrip div + div { padding-left: 1.4cqw; border-left: 1px solid var(--hair); }
+      .kstrip span { display: block; font-size: var(--sz-label); font-weight: 700; color: var(--sub); }
+      .kstrip b { font-size: 2cqw; font-weight: 400; letter-spacing: -0.03em; }
+      .kstrip b em { font-style: normal; font-weight: 800; }
+      .kstrip p { font-size: var(--sz-label); line-height: 1.45; color: var(--sub); margin-top: 0.4cqh; }
 
       /* 우선순위 */
       .pri td { padding-top: 1.1cqh; padding-bottom: 1.1cqh; }
-      .pri .no { font-size: 1.75cqw; font-weight: 200; }
+      .pri .no { font-size: 1.75cqw; font-weight: 800; }
       .pri td.t b { display: block; font-weight: 800; font-size: var(--sz-body); }
-      .pri td.t small { font-size: var(--sz-label); color: var(--c-fg-2); font-weight: 500; }
+      .pri td.t small { font-size: var(--sz-label); color: var(--sub); font-weight: 500; }
       .dots { letter-spacing: 0.12em; font-size: var(--sz-small); white-space: nowrap; }
-      .dots s { text-decoration: none; color: var(--c-k4); }
+      .dots s { text-decoration: none; color: var(--idle); }
 
       /* 기대 효과 산식 */
-      .calc { border-top: 3px solid var(--c-fg); }
-      .calc-r { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 1cqw; padding: 1.1cqh 0; border-bottom: 1px solid var(--c-rule); font-size: var(--sz-small); }
+      .calc { border-top: 3px solid var(--on); }
+      .calc-r { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 1cqw; padding: 1.1cqh 0; border-bottom: 1px solid var(--hair); font-size: var(--sz-small); }
       .calc-r b { font-size: var(--sz-body); font-weight: 800; white-space: nowrap; }
-      .calc-r small { display: block; font-size: var(--sz-label); color: var(--c-fg-2); font-weight: 500; }
-      .calc-r.eq { border-bottom: 3px solid var(--c-fg); background: var(--c-bg-alt); padding-left: 0.8cqw; padding-right: 0.8cqw; }
-      .calc-r.eq b { font-size: 2.25cqw; font-weight: 300; }
-      .sens { display: grid; grid-template-columns: 13cqw 1fr 3.6cqw 4cqw; align-items: center; gap: 0.8cqw; padding: 1.3cqh 0; border-bottom: 1px solid var(--c-rule); }
+      .calc-r small { display: block; font-size: var(--sz-label); color: var(--sub); font-weight: 500; }
+      .calc-r.eq { border-bottom: 0; background: var(--un); padding: 1.6cqh 1cqw; }
+      .calc-r.eq b { font-size: 2.25cqw; font-weight: 800; }
+      .sens { display: grid; grid-template-columns: 13cqw 1fr 3.6cqw 4cqw; align-items: center; gap: 0.8cqw; padding: 1.3cqh 0; border-bottom: 1px solid var(--hair); }
       .sens span { font-size: var(--sz-small); font-weight: 700; }
-      .sens span small { font-size: var(--sz-label); font-weight: 500; color: var(--c-fg-2); margin-left: 0.5em; }
-      .sens i { display: block; height: 2.6cqh; background: var(--c-k4); }
+      .sens span small { font-size: var(--sz-label); font-weight: 500; color: var(--sub); margin-left: 0.5em; }
+      .sens i { display: block; height: 2.6cqh; background: var(--idle); }
       .sens b { text-align: right; font-size: var(--sz-body); font-weight: 800; }
-      .sens em { font-style: normal; text-align: right; font-size: var(--sz-label); font-weight: 700; color: var(--c-fg-2); }
-      .sens.hi i { background: repeating-linear-gradient(135deg, var(--c-fg) 0 2px, var(--c-bg) 2px 6px); border: 2px solid var(--c-fg); }
-      .sens.hi em { color: var(--c-fg); }
+      .sens em { font-style: normal; text-align: right; font-size: var(--sz-label); font-weight: 700; color: var(--sub); }
+      .sens.hi i { background: repeating-linear-gradient(135deg, var(--on) 0 2px, var(--un) 2px 6px); border: 2px solid var(--on); }
+      .sens.hi em { color: var(--on); }
 
       /* 일정 */
-      .gantt { display: grid; grid-template-columns: 16cqw repeat(12, 1fr); }
-      .g-m { font-size: var(--sz-label); font-weight: 800; padding: 0 0 0.3cqh 0.4cqw; border-left: 1px solid var(--c-fg-3); }
-      .g-w { font-size: var(--sz-label); font-weight: 800; color: var(--c-fg); line-height: 1.3; padding: 0.2cqh 0 0.8cqh 0.4cqw; border-left: 1px solid var(--c-rule); border-bottom: 2px solid var(--c-fg); }
-      .g-lab { font-size: var(--sz-small); font-weight: 700; padding-right: 1cqw; display: flex; flex-direction: column; justify-content: center; height: 7cqh; border-bottom: 1px solid var(--c-rule); line-height: 1.3; }
-      .g-lab small { font-size: var(--sz-label); font-weight: 500; color: var(--c-fg-2); }
-      .g-cell { height: 7cqh; border-left: 1px solid var(--c-rule); border-bottom: 1px solid var(--c-rule); position: relative; }
+      .gantt { display: grid; grid-template-columns: 16cqw repeat(var(--ju, 12), 1fr); }
+      .g-m { font-size: var(--sz-label); font-weight: 800; padding: 0 0 0.3cqh 0.4cqw; border-left: 1px solid var(--hair); }
+      .g-w { font-size: var(--sz-label); font-weight: 800; color: var(--on); line-height: 1.3; padding: 0.2cqh 0 0.8cqh 0.4cqw; border-left: 1px solid var(--hair); border-bottom: 2px solid var(--on); }
+      .g-lab { font-size: var(--sz-small); font-weight: 700; padding-right: 1cqw; display: flex; flex-direction: column; justify-content: center; height: 7cqh; border-bottom: 1px solid var(--hair); line-height: 1.3; }
+      .g-lab small { font-size: var(--sz-label); font-weight: 500; color: var(--sub); }
+      .g-cell { height: 7cqh; border-left: 1px solid var(--hair); border-bottom: 1px solid var(--hair); position: relative; }
       .g-bar { position: absolute; top: 2cqh; height: 3cqh; z-index: 1; display: flex; align-items: center; padding-left: 0.5cqw; font-size: var(--sz-label); font-weight: 700; white-space: nowrap; }
-      .g-bar.dev { background: var(--c-fg); color: var(--c-bg); }
-      .g-bar.exp { background: repeating-linear-gradient(135deg, var(--c-fg) 0 2px, var(--c-bg) 2px 7px); border: 1.5px solid var(--c-fg); }
-      .g-bar.exp span { background: var(--c-bg); padding: 0 0.3em; }
-      .g-w small { display: block; font-size: var(--sz-label); font-weight: 500; color: var(--c-fg-2); }
-      .g-bar.rel { background: var(--c-bg); border: 2px solid var(--c-fg); }
-      .g-ms { position: absolute; top: 3cqh; width: 16px; height: 16px; margin: -8px 0 0 -8px; transform: rotate(45deg); background: var(--c-fg); border: 2px solid var(--c-bg); z-index: 2; }
+      .g-bar.dev { background: var(--on); color: var(--un); }
+      .g-bar.exp { background: repeating-linear-gradient(135deg, var(--on) 0 2px, var(--un) 2px 7px); border: 1.5px solid var(--on); }
+      .g-bar.exp span { background: var(--un); padding: 0 0.3em; }
+      .g-w small { display: block; font-size: var(--sz-label); font-weight: 500; color: var(--sub); }
+      .g-bar.rel { background: var(--un); border: 2px solid var(--on); }
+      .g-ms { position: absolute; top: 3cqh; width: 5px; height: 4.4cqh; margin: -1.4cqh 0 0; background: var(--on); z-index: 2; }
       .g-mt { position: absolute; top: 1.9cqh; font-size: var(--sz-label); font-weight: 800; white-space: nowrap; z-index: 2; }
       .gates { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6cqw; margin-top: 2.4cqh; }
-      .gates div { border-top: 3px solid var(--c-fg); padding-top: 1cqh; }
+      .gates div { border-top: 3px solid var(--on); padding-top: 1cqh; }
       .gates b { display: block; font-size: var(--sz-label); font-weight: 800; }
       .gates p { font-size: var(--sz-small); line-height: 1.5; margin-top: 0.3cqh; }
       .gates p em { font-style: normal; font-weight: 800; }
 
-      /* 마무리 */
-      .slide--end { display: flex; flex-direction: column; padding: 6cqh var(--pad-x) 5.5cqh; }
-      .end-main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-      .end-main .h1 { margin: 1.6cqh 0 3.4cqh; }
-      .decide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6cqw; }
-      .decide > div { border-top: 3px solid var(--c-fg); border-bottom: 1px solid var(--c-fg); padding: 2cqh 0 2.4cqh; }
-      .decide .d-no { font-size: var(--sz-label); font-weight: 800; }
-      .decide .d-amt { font-size: 2.5cqw; font-weight: 300; letter-spacing: -0.03em; margin: 0.8cqh 0 0.6cqh; line-height: 1.15; }
-      .decide p { font-size: var(--sz-small); color: var(--c-fg-2); line-height: 1.55; }
-      .next { display: grid; grid-template-columns: auto repeat(4, 1fr); gap: 0 2cqw; margin-top: 3.4cqh; padding-top: 1.4cqh; border-top: 1px solid var(--c-fg); align-items: baseline; }
-      .next > span { font-size: var(--sz-label); font-weight: 800; }
-      .next > div { font-size: var(--sz-body); line-height: 1.5; font-weight: 600; }
-      .next > div b { display: block; font-size: var(--sz-label); color: var(--c-fg-2); font-weight: 700; }
-      .recap { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 3.4cqh; }
-      .recap div { padding: 0 1.4cqw 0 0; }
-      .recap div + div { padding-left: 1.4cqw; border-left: 1px solid var(--c-rule); }
-      .recap b { display: block; font-size: 2.5cqw; font-weight: 200; letter-spacing: -0.03em; line-height: 1.15; }
-      .recap span { font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); }
-      .end-meta { display: flex; justify-content: space-between; align-items: baseline; padding-top: 0.9cqh; border-top: 1px solid var(--c-fg); }
+      /* 표지. 왼쪽 먹 면과 오른쪽 흰 면이 40cqw에서 만나고, 제목 세 줄이 그 경계를 건넌다. */
+      .cover { --cut: 40cqw; display: block; padding: 0; }
+      .cover .crop { left: 66cqw; top: -9.4cqw; color: var(--ink); }
+      .cv { position: absolute; left: var(--pad-x); }
+      .cv.r { left: calc(var(--cut) + 3cqw); }
+      .cv-top { top: 5cqh; font-size: var(--sz-label); }
+      .cv-top.doc { padding: 0; }
+      .cv-top.date { padding: 0; }
+      .cv-kick { top: 12.4cqh; }
+      .cv-title { top: 16cqh; font-size: var(--sz-cover); font-weight: 800; line-height: 1.04; letter-spacing: -0.055em; white-space: nowrap; padding-right: 0.1em; }
+      .cv-lead { top: 72cqh; width: 30.5cqw; }
+      .cv-lead.lead { font-size: 1.25cqw; }
+      .gist { top: 71.6cqh; right: var(--pad-x); }
+      .gist > .kicker { margin-bottom: 1.2cqh; }
+      .gist-cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.4cqw; }
+      .gist-cols .ev { --cell: 0.44cqw; }
+      .gist-cols .ev-row { margin-top: 0.6cqh; }
+      .gist-cols > div { display: grid; grid-template-columns: auto 1fr; gap: 0 0.7cqw; align-content: start; }
+      .gist-cols > div > b { font-size: 2cqw; font-weight: 800; line-height: 1; }
+      .gist-cols h4 { font-size: var(--sz-small); font-weight: 700; line-height: 1.4; margin-bottom: 0.3cqh; }
+      .gist-cols p { font-size: var(--sz-label); color: var(--sub); line-height: 1.45; }
+      .cv-meta { bottom: 4cqh; display: flex; gap: 2.4cqw; }
+      .cv-meta dt { font-size: var(--sz-label); color: var(--sub); font-weight: 600; }
+      .cv-meta dd { font-size: var(--sz-body); font-weight: 700; white-space: nowrap; }
 
-      /* 인쇄와 PDF 저장: 장을 세로로 풀고 한 장을 한 쪽에 찍는다. 진입 연출은 끈 상태로 보인다. */
+      /* 장 구분. 위쪽이 잘린 장 번호가 64cqw 경계를 건넌다. 2장은 장 전체가 뒤집힌다(.on-ink). */
+      .chapter { --cut: 64cqw; display: block; padding: 0; }
+      .chapter .crop { --x: 48cqw; left: var(--x); top: -10cqw; font-size: 37cqw; }
+      .chap-top { position: absolute; left: var(--pad-x); top: 5cqh; font-size: var(--sz-label); }
+      .chap-top > * { display: block; padding: 0; line-height: 1.6; }
+      .chap-main { position: absolute; left: var(--pad-x); top: 43cqh; width: 53cqw; }
+      .chap-main .lead { color: var(--sub); max-width: 46cqw; margin-top: 2cqh; }
+      .chap-fig { display: flex; gap: 3cqw; margin-top: 4cqh; }
+      .chap-fig b { display: block; font-size: var(--sz-num); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; }
+      .chap-fig b small { font-size: var(--sz-body); font-weight: 700; margin-left: 0.2em; letter-spacing: 0; }
+      .chap-fig span { font-size: var(--sz-label); font-weight: 600; color: var(--sub); }
+      .toc { position: absolute; left: var(--cut); right: 0; top: 47cqh; }
+      .toc-item { padding: 1.7cqh var(--pad-x) 1.8cqh 3cqw; color: var(--sub); }
+      .toc-item.on-paper, .toc-item.on-ink { color: var(--on); background: var(--un); }
+      .toc-h { display: flex; gap: 1cqw; align-items: baseline; font-size: var(--sz-h3); font-weight: 700; margin-bottom: 0.4cqh; }
+      .toc-h b { font-weight: 800; min-width: 1.8cqw; }
+      .toc-item p { font-size: var(--sz-small); line-height: 1.5; padding-left: 2.8cqw; }
+      .chap-foot { position: absolute; left: var(--pad-x); right: var(--pad-x); bottom: var(--pad-y); display: flex; justify-content: space-between; align-items: baseline; }
+
+      /* 인용. 두 줄 인용이 60cqw 경계를 건너고, 아래 왼쪽 먹 면에는 다른 발언, 오른쪽 흰 면에는 근거 수치를 둔다. */
+      .quote { --cut: 60cqw; grid-template-rows: auto minmax(0, 1fr) auto; padding-top: 12cqh; }
+      .q-say { font-size: var(--sz-quote); font-weight: 800; line-height: 1.28; letter-spacing: -0.045em; white-space: nowrap; }
+      .q-who { display: flex; gap: 1.4cqw; align-items: center; margin-top: 2.4cqh; font-size: var(--sz-label); font-weight: 600; color: var(--sub); white-space: nowrap; }
+      .q-who b { color: var(--on); font-weight: 800; }
+      .q-low { display: grid; grid-template-columns: calc(var(--cut) - var(--pad-x) - 4cqw) 1fr; gap: 7cqw; padding-top: 4.6cqh; align-items: start; }
+      .q-more > div { padding: 2.2cqh 0; border-top: 1px solid var(--hair); }
+      .q-more p { font-size: var(--sz-body); line-height: 1.5; font-weight: 600; }
+      .q-more span { display: block; font-size: var(--sz-label); color: var(--sub); font-weight: 600; margin-top: 0.4cqh; }
+      .q-evid > div { display: grid; grid-template-columns: 7.6cqw 1fr; gap: 1cqw; align-items: center; padding: 2.05cqh 0; border-top: 1px solid var(--hair); }
+      .q-evid b { font-size: var(--sz-num); font-weight: 800; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
+      .q-evid b small { font-size: var(--sz-body); font-weight: 700; margin-left: 0.1em; letter-spacing: 0; }
+      .q-evid span { font-size: var(--sz-small); line-height: 1.5; color: var(--sub); }
+
+      /* 마무리. 표지와 같은 구도로 닫는다. 제목 두 줄이 36cqw 경계를 건넌다. */
+      .end { --cut: 36cqw; display: block; padding: 0; }
+      .end .crop { left: 67.5cqw; top: -11.4cqw; color: var(--ink); }
+      .end-title { top: 21cqh; font-size: var(--sz-end); font-weight: 800; line-height: 1.16; letter-spacing: -0.05em; white-space: nowrap; }
+      .end .cv-kick { top: 16.4cqh; }
+      .recap { top: 51cqh; width: 27cqw; display: grid; grid-template-columns: 10.4cqw 1fr; gap: 3.4cqh 1.4cqw; }
+      .recap b { display: block; font-size: 2.4cqw; font-weight: 800; letter-spacing: -0.045em; line-height: 1.15; white-space: nowrap; }
+      .recap span { display: block; font-size: var(--sz-label); font-weight: 600; line-height: 1.4; color: var(--sub); }
+      .decide { top: 51cqh; right: var(--pad-x); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1.6cqw; }
+      .decide > div { border-top: 4px solid var(--on); padding-top: 1.4cqh; }
+      .d-no { font-size: var(--sz-label); font-weight: 800; }
+      .d-amt { font-size: 1.75cqw; font-weight: 800; letter-spacing: -0.035em; margin: 0.4cqh 0 0.6cqh; line-height: 1.25; white-space: nowrap; }
+      .decide p { font-size: var(--sz-small); color: var(--sub); line-height: 1.5; }
+      .next { top: 76.5cqh; right: var(--pad-x); display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0.8cqh 1.4cqw; }
+      .next > span { grid-column: 1 / -1; font-size: var(--sz-label); font-weight: 800; }
+      .next > div { font-size: var(--sz-small); line-height: 1.5; font-weight: 700; white-space: nowrap; }
+      .next > div b { display: block; font-size: var(--sz-label); color: var(--sub); font-weight: 700; }
+      .end-mail { bottom: 5.5cqh; font-size: var(--sz-label); font-weight: 600; color: var(--sub); }
+      .end-doc { bottom: 5.5cqh; }
+
+      /* 인쇄와 PDF 저장: 한 장을 한 쪽에 찍는다. */
       @media print {
         html, body { height: auto; overflow: visible; }
-        #deck { display: block; height: auto; transform: none !important; transition: none; }
-        .slide { break-after: page; page-break-after: always; }
+        .slide { position: relative; inset: auto; width: 1600px; height: 900px; visibility: visible; break-after: page; }
+        .slide:last-child { break-after: auto; }
+        .split .cut:not(.crop) { background: none; position: relative; }
+        .split .cv.cut { position: absolute; }
+        .whole { visibility: hidden; }
+        .half { display: block; position: absolute; inset: 0; }
+        .half.l { color: var(--rb); clip-path: inset(-1em calc(100% - var(--edge)) -1em -1em); }
+        .half.r { color: var(--lb); clip-path: inset(-1em -1em -1em var(--edge)); }
+        .soft .half.l { color: var(--lsub); }
+        .soft .half.r { color: var(--rsub); }
         .docno { margin-right: 0; }
-        [data-anim] { opacity: 1 !important; animation: none !important; clip-path: none !important; transform: none !important; }
+        .sl-nav { display: none !important; }
       }
     </style>
   <style id="sl-169">
@@ -550,60 +504,45 @@
 </head>
   <body>
 <div class="sl-frame">
-
-    <div id="deck">
-
-      <!-- 1 · 표지. 원장 머리, 가는 굵기 제목, 요지 3줄(근거 띠 포함), 조사 정보 4칸 -->
-      <section class="slide slide--cover" data-hd-skip>
-        <div class="top-row" data-anim="fade-in" data-delay="0">
-          <span class="rh-doc"><b>UR-2611</b>플로노트 온보딩 리서치 · 라운드 3</span>
-          <span class="rh-meta">2026.11 · 내부용</span>
-        </div>
-        <div class="dbl" data-anim="reveal-right" data-delay="1"></div>
-        <div class="cover-main">
-          <div class="cover-title">
-            <span class="kicker" data-anim="fade-in" data-delay="1">사용자 리서치 종합 보고서</span>
-            <h1 class="display" data-anim="fade-up" data-delay="2">신규 사용자<br />14일 이탈의<br />원인과 개선안</h1>
-            <p class="lead" data-anim="fade-up" data-delay="3">인터뷰 24건과 검증 자료 740건으로 14일 이탈률 68%의 원인 2개를 확인하고, 개선안 5개와 착수 순서를 제안함.</p>
-          </div>
-          <div class="gist" data-anim="fade-up" data-delay="3">
-            <span class="kicker">이 보고서의 요지</span>
-            <div class="gist-row"><b>1</b><div><h4>참가자 24명 중 17명이 다음 할 일을 모른다고 답함</h4><p>첫 가치에 도달하기 전에 이탈함</p><span class="ev-row"><i class="ev" style="--n: 17"></i>17/24</span></div></div>
-            <div class="gist-row"><b>2</b><div><h4>설정 6단계에서 진입자의 41%가 이탈함</h4><p>첫 문서는 9단계, 팀원 초대는 8단계에 배치됨</p></div></div>
-            <div class="gist-row"><b>3</b><div><h4>설정을 3단계로 줄여 90일 리텐션 29~34%를 목표로 함</h4><p>12월 10일 제품 리뷰에 개선안 1번 착수 결정을 요청함</p></div></div>
+      <!-- 1 · 표지. 수직 경계, 경계를 건너는 제목, 화면 위와 오른쪽에서 잘린 숫자, 요지 3칸, 조사 정보 4칸 -->
+      <section class="slide cover split rev active" data-hd-skip>
+        <div class="crop" data-n="68" aria-hidden="true"></div>
+        <span class="cv cv-top doc on-ink"><b>UR-2611</b>플로노트 온보딩 리서치 · 라운드 3</span>
+        <span class="cv r cv-top date">2026.11 · 내부용</span>
+        <span class="cv cv-kick kicker on-ink">사용자 리서치 종합 보고서</span>
+        <h1 class="cv cv-title cut">신규 사용자<br />14일 이탈의<br />원인과 개선안</h1>
+        <p class="cv cv-lead lead on-ink">인터뷰 24건과 검증 자료 740건으로 14일 이탈률 68%의 원인 2개를 확인하고, 개선안 5개와 착수 순서를 제안함.</p>
+        <div class="cv r gist">
+          <span class="kicker">이 보고서의 요지</span>
+          <div class="gist-cols">
+            <div><b>1</b><div><h4>참가자 24명 중 17명이 다음 할 일을 모른다고 답함</h4><p>첫 가치에 도달하기 전에 이탈함</p><span class="ev-row"><i class="ev" style="--n: 17"></i>17/24</span></div></div>
+            <div><b>2</b><div><h4>설정 6단계에서 진입자의 41%가 이탈함</h4><p>첫 문서는 9단계, 팀원 초대는 8단계에 배치됨</p></div></div>
+            <div><b>3</b><div><h4>설정을 3단계로 줄여 90일 리텐션 29~34%를 목표로 함</h4><p>12월 10일 제품 리뷰에 개선안 1번 착수 결정을 요청함</p></div></div>
           </div>
         </div>
-        <dl class="cover-meta" data-anim="fade-in" data-delay="4">
-          <div><dt>조사 기간</dt><dd>2026.10.05~11.06 · 5주</dd></div>
-          <div><dt>참가자</dt><dd>24명 · 유형 4개</dd></div>
-          <div><dt>자료</dt><dd>인터뷰 24건 · 검증 자료 740건</dd></div>
-          <div><dt>작성</dt><dd>플로노트 리서치팀</dd></div>
-        </dl>
+        <dl class="cv cv-meta on-ink"><div><dt>조사 기간</dt><dd>2026.10.05~11.06 · 5주</dd></div><div><dt>참가자</dt><dd>24명 · 유형 4개</dd></div></dl>
+        <dl class="cv r cv-meta"><div><dt>자료</dt><dd>인터뷰 24건 · 검증 자료 740건</dd></div><div><dt>작성</dt><dd>플로노트 리서치팀</dd></div></dl>
       </section>
 
-      <section class="slide slide--summary has-hd">
-        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
-          <span class="rh-doc"><b>UR-2611</b>요약 · 결론과 요청</span>
-          <div class="prog"><span>I 맥락과 방법</span><span>II 발견</span><span>III 제안</span></div>
-          <span class="rh-meta">라운드 3 · 2026.11 · 내부용</span>
-        </div>
+      <section class="slide split rev has-hd" style="--cut: 43cqw">
+        <div class="band"><span class="doc"><span><b>UR-2611</b>요약 · 결론과 요청</span></span><span class="part">I 맥락과 방법</span><span class="part">II 발견</span><span class="part">III 제안</span><span class="date">라운드 3 · 2026.11 · 내부용</span></div>
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">설정 3단계 축소로 90일 리텐션 29~34%를 목표로 함</h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">핵심 발견 2개, 개선안 5개, 기대 효과와 요청(2026년 11월)</p>
+          <h2 class="h2 cut" data-hd="title">설정 3단계 축소로 90일 리텐션 29~34%를 목표로 함</h2>
+          <p class="hd-sub cut" data-hd="sub">핵심 발견 2개, 개선안 5개, 기대 효과와 요청(2026년 11월)</p>
         </header>
         <div class="slide-body" data-hd="body">
-          <div class="two sum" data-anim="fade-up" data-delay="2">
-            <div class="panel-ink">
+          <div class="two sum">
+            <div class="verdict on-ink">
               <span class="kicker">결론</span>
               <p class="h3">사용자는 <b>첫 화면에서 다음 할 일을 찾지 못해</b> 이탈함. 설정 9단계를 역할별 3단계로 줄이는 개선안 1번부터 착수를 요청함.</p>
               <div class="src4"><div><b>24건</b>인터뷰</div><div><b>240건</b>세션 레코딩</div><div><b>500건</b>지원 티켓</div><div><b>13,900명</b>제품 로그</div></div>
               <table class="kpi-tbl">
                 <thead><tr><th>지표</th><th class="r">현재</th><th class="r">목표</th></tr></thead>
                 <tbody>
-                  <tr><td>설정 완료율<span class="fr">[1]</span></td><td class="r now">30%</td><td class="r goal">70%</td></tr>
+                  <tr><td>설정 완료율<sup class="ref">1</sup></td><td class="r now">30%</td><td class="r goal">70%</td></tr>
                   <tr><td>첫 가치 도달 시간</td><td class="r now">6.4분</td><td class="r goal">1.5분</td></tr>
                   <tr><td>48시간 핵심 행동 완료</td><td class="r now">18%</td><td class="r goal">48%</td></tr>
-                  <tr><td>90일 리텐션<span class="fr">[2]</span></td><td class="r now">22%</td><td class="r goal">29~34%<span class="fr">[3]</span></td></tr>
+                  <tr><td>90일 리텐션<sup class="ref">2</sup></td><td class="r now">22%</td><td class="r goal">29~34%<sup class="ref">3</sup></td></tr>
                 </tbody>
               </table>
             </div>
@@ -615,84 +554,69 @@
             </div>
           </div>
         </div>
-        <div class="slide-foot">
-          <span class="fn"><i>[1] 1에서 2, 4에서 5, 9에서 완료 통과율 곱 약 80%에서 보수적으로 약 10%p 하향 조정함</i><i>[2] 가입 후 84~90일에 문서를 연 사용자 비율</i><i>[3] 산식과 가정은 16장</i><i>출처: 제품 로그, 인터뷰 24건, 2026.11</i></span>
+        <div class="foot">
+          <span class="fn cut soft"><i><sup class="ref">1</sup>1에서 2, 4에서 5, 9에서 완료 통과율 곱 약 80%에서 보수적으로 약 10%p 하향 조정함</i><i><sup class="ref">2</sup>가입 후 84~90일에 문서를 연 사용자 비율</i><i><sup class="ref on-paper">3</sup>산식과 가정은 16장</i><i>출처: 제품 로그, 인터뷰 24건, 2026.11</i></span>
           <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
         </div>
       </section>
 
-      <!-- 3 · 장 구분 I. 가는 장 번호, 이중 괘선, 장 핵심 수치 3개, 목차와 현재 장 표시 -->
-      <section class="slide slide--chapter" data-hd-skip>
-        <div class="chap-top" data-anim="fade-in" data-delay="0">
-          <span class="rh-doc"><b>UR-2611</b>제1장 · 맥락과 방법</span>
-          <span class="rh-meta">라운드 3 · 2026.11 · 내부용</span>
-        </div>
+      <!-- 3 · 장 구분 I. 위가 잘린 장 번호, 장 핵심 수치 3개, 먹 면 목차에서 지금 장만 다시 뒤집음 -->
+      <section class="slide chapter split" data-hd-skip>
+        <div class="crop cut" data-n="01" aria-hidden="true"></div>
+        <div class="chap-top"><span class="doc"><b>UR-2611</b>제1장 · 맥락과 방법</span><span class="date">라운드 3 · 2026.11 · 내부용</span></div>
         <div class="chap-main">
-          <div class="chap-no num" data-anim="fade-in" data-delay="1">01</div>
-          <div class="dbl" style="width: 12cqw" data-anim="reveal-right" data-delay="2"></div>
-          <h1 class="h1" data-anim="fade-up" data-delay="2">이탈 원인을 로그 대신<br />사용자에게 직접 확인함</h1>
-          <p class="lead" data-anim="fade-up" data-delay="3">로그로는 이탈 위치만 파악됨. 이탈 이유는 참가자 24명 인터뷰로 확인하고, 세션 레코딩과 지원 티켓으로 교차 검증함.</p>
-          <div class="chap-fig" data-anim="fade-up" data-delay="4"><div><b>68<small>%</small></b><span>코호트 3의 14일 이탈률</span></div><div><b>24<small>명</small></b><span>인터뷰 참가자</span></div><div><b>740<small>건</small></b><span>교차 검증 자료</span></div></div>
+          <h1 class="h1">이탈 원인을 로그 대신<br />사용자에게 직접 확인함</h1>
+          <p class="lead">로그로는 이탈 위치만 파악됨. 이탈 이유는 참가자 24명 인터뷰로 확인하고, 세션 레코딩과 지원 티켓으로 교차 검증함.</p>
+          <div class="chap-fig"><div><b>68<small>%</small></b><span>코호트 3의 14일 이탈률</span></div><div><b>24<small>명</small></b><span>인터뷰 참가자</span></div><div><b>740<small>건</small></b><span>교차 검증 자료</span></div></div>
         </div>
-        <div class="toc" data-anim="fade-up" data-delay="3">
-          <div class="toc-item on"><div class="toc-h"><b>I</b>맥락과 방법</div><p>이탈률 추이, 조사 설계, 참가자 구성</p></div>
+        <div class="toc on-ink">
+          <div class="toc-item on-paper"><div class="toc-h"><b>I</b>맥락과 방법</div><p>이탈률 추이, 조사 설계, 참가자 구성</p></div>
           <div class="toc-item"><div class="toc-h"><b>II</b>발견</div><p>설정 퍼널, 참가자 발언, 관찰 빈도, 핵심 행동, 원인 구조</p></div>
           <div class="toc-item"><div class="toc-h"><b>III</b>제안</div><p>설정 경로 비교, 개선안 우선순위, 기대 효과, 출시 일정</p></div>
         </div>
-        <div class="chap-foot" data-anim="fade-in" data-delay="4">
-          <span class="fn">본 문서는 내부 검토용이며 참가자 개인 정보는 ID로만 표기함</span>
-          <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
-        </div>
+        <div class="chap-foot"><span class="fn">본 문서는 내부 검토용이며 참가자 개인 정보는 ID로만 표기함</span><span class="docno on-ink">플로노트 리서치팀 · 문서 <b>UR-2611</b></span></div>
       </section>
 
-      <section class="slide slide--chart has-hd">
-        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
-          <span class="rh-doc"><b>UR-2611</b><b style="margin-right:0.5em">I</b>맥락 · 이탈률 추이</span>
-          <div class="prog"><span class="on">I 맥락과 방법</span><span>II 발견</span><span>III 제안</span></div>
-          <span class="rh-meta">라운드 3 · 2026.11 · 내부용</span>
-        </div>
+      <section class="slide split has-hd" style="--side: 30.25cqw">
+        <div class="band"><span class="doc"><span><b>UR-2611</b><b>I</b>맥락 · 이탈률 추이</span></span><span class="part on">I 맥락과 방법</span><span class="part">II 발견</span><span class="part">III 제안</span><span class="date">라운드 3 · 2026.11 · 내부용</span></div>
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">14일 이탈률은 두 분기 만에 19%p 상승한 68%임</h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">가입 분기별 잔존 곡선(가입자 대비 %, 가입 후 0~90일)</p>
+          <h2 class="h2 cut" data-hd="title">14일 이탈률은 두 분기 만에 19%p 상승한 68%임</h2>
+          <p class="hd-sub cut" data-hd="sub">가입 분기별 잔존 곡선(가입자 대비 %, 가입 후 0~90일)</p>
         </header>
         <div class="slide-body" data-hd="body">
           <!-- 선 차트. 눈금: x = 70 + 일 × 7.6 (0일 = 70, 90일 = 754), y = 420 - 잔존율(%) × 3.8 (100% = 40, 0% = 420). 14일 이탈률 = 100 - 14일 잔존율 -->
-          <div class="two" style="grid-template-columns: 53.75cqw 1fr" data-anim="fade-up" data-delay="2">
+          <div class="two">
             <div class="chart">
-              <div class="legend"><span><i style="border-top: 2px dotted #8a8a80"></i>코호트 1 · 2025년 4분기(4,200명)</span><span><i style="border-top: 3px dashed #5e5e54"></i>코호트 2 · 2026년 1분기(4,600명)</span><span><i style="border-top-width: 4px"></i>코호트 3 · 2026년 2분기(5,100명)</span></div>
-              <svg viewBox="0 0 860 460" style="width: 53.75cqw; height: 28.75cqw" role="img" aria-label="가입 분기별 잔존 곡선"><rect x="123.2" y="40" width="53.2" height="380" fill="#dedcc0" opacity="0.7"/><rect x="175.4" y="40" width="2" height="380" fill="#1a1a16"/><text x="184.4" y="56" font-size="15" font-weight="800" fill="#1a1a16">14일</text><line x1="70" x2="754" y1="420" y2="420" stroke="#1a1a16" stroke-width="1"/><text x="60" y="425" text-anchor="end" font-size="15" fill="#5e5e54">0%</text><line x1="70" x2="754" y1="325" y2="325" stroke="#cfcdb4" stroke-width="1"/><text x="60" y="330" text-anchor="end" font-size="15" fill="#5e5e54">25%</text><line x1="70" x2="754" y1="230" y2="230" stroke="#cfcdb4" stroke-width="1"/><text x="60" y="235" text-anchor="end" font-size="15" fill="#5e5e54">50%</text><line x1="70" x2="754" y1="135" y2="135" stroke="#cfcdb4" stroke-width="1"/><text x="60" y="140" text-anchor="end" font-size="15" fill="#5e5e54">75%</text><line x1="70" x2="754" y1="40" y2="40" stroke="#cfcdb4" stroke-width="1"/><text x="60" y="45" text-anchor="end" font-size="15" fill="#5e5e54">100%</text><text x="70" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#5e5e54">0일</text><text x="123.2" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#5e5e54">7일</text><text x="176.4" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#5e5e54">14일</text><text x="298" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#5e5e54">30일</text><text x="526" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#5e5e54">60일</text><text x="754" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#5e5e54">90일</text><polyline points="70,40 123.2,180.6 176.4,226.2 298,260.4 526,287 754,302.2" fill="none" stroke="#8a8a80" stroke-width="2" stroke-dasharray="2 5" stroke-linejoin="round"/><circle cx="123.2" cy="180.6" r="4" fill="#fafadf" stroke="#8a8a80" stroke-width="2"/><circle cx="176.4" cy="226.2" r="4" fill="#fafadf" stroke="#8a8a80" stroke-width="2"/><circle cx="298" cy="260.4" r="4" fill="#fafadf" stroke="#8a8a80" stroke-width="2"/><circle cx="526" cy="287" r="4" fill="#fafadf" stroke="#8a8a80" stroke-width="2"/><circle cx="754" cy="302.2" r="4" fill="#fafadf" stroke="#8a8a80" stroke-width="2"/><polyline points="70,40 123.2,199.6 176.4,245.2 298,279.4 526,306 754,321.2" fill="none" stroke="#5e5e54" stroke-width="2.5" stroke-dasharray="9 5" stroke-linejoin="round"/><circle cx="123.2" cy="199.6" r="4" fill="#fafadf" stroke="#5e5e54" stroke-width="2"/><circle cx="176.4" cy="245.2" r="4" fill="#fafadf" stroke="#5e5e54" stroke-width="2"/><circle cx="298" cy="279.4" r="4" fill="#fafadf" stroke="#5e5e54" stroke-width="2"/><circle cx="526" cy="306" r="4" fill="#fafadf" stroke="#5e5e54" stroke-width="2"/><circle cx="754" cy="321.2" r="4" fill="#fafadf" stroke="#5e5e54" stroke-width="2"/><polyline points="70,40 123.2,249 176.4,298.4 298,313.6 526,328.8 754,336.4" fill="none" stroke="#1a1a16" stroke-width="4" stroke-linejoin="round"/><circle cx="123.2" cy="249" r="5" fill="#1a1a16" stroke="#1a1a16" stroke-width="2"/><circle cx="176.4" cy="298.4" r="5" fill="#1a1a16" stroke="#1a1a16" stroke-width="2"/><circle cx="298" cy="313.6" r="5" fill="#1a1a16" stroke="#1a1a16" stroke-width="2"/><circle cx="526" cy="328.8" r="5" fill="#1a1a16" stroke="#1a1a16" stroke-width="2"/><circle cx="754" cy="336.4" r="5" fill="#1a1a16" stroke="#1a1a16" stroke-width="2"/><rect x="184.4" y="197.2" width="40" height="20" fill="#fafadf"/><text x="188.4" y="212.2" font-size="16" font-weight="600" fill="#5e5e54">51%</text><rect x="184.4" y="244.2" width="40" height="20" fill="#fafadf"/><text x="188.4" y="259.2" font-size="16" font-weight="600" fill="#5e5e54">46%</text><rect x="184.4" y="301.4" width="40" height="20" fill="#fafadf"/><text x="188.4" y="316.4" font-size="16" font-weight="800" fill="#1a1a16">32%</text><text x="766" y="307.2" font-size="16" font-weight="600" fill="#5e5e54">31% · 코호트 1</text><text x="766" y="328.2" font-size="16" font-weight="600" fill="#5e5e54">26% · 코호트 2</text><text x="766" y="349.4" font-size="16" font-weight="800" fill="#1a1a16">22% · 코호트 3</text></svg>
+              <div class="legend"><span><i style="border-top: 2px dotted #878E96"></i>코호트 1 · 2025년 4분기(4,200명)</span><span><i style="border-top: 3px dashed #555B63"></i>코호트 2 · 2026년 1분기(4,600명)</span><span><i style="border-top-width: 4px"></i>코호트 3 · 2026년 2분기(5,100명)</span></div>
+              <svg viewBox="0 0 860 460" style="width: 53.75cqw; height: 28.75cqw" role="img" aria-label="가입 분기별 잔존 곡선"><defs><linearGradient id="flip-on" gradientUnits="userSpaceOnUse" x1="70" x2="176.4" y1="0" y2="0"><stop offset="1" stop-color="#F7F8F9"/><stop offset="1" stop-color="#0E1013"/></linearGradient><linearGradient id="flip-sub" gradientUnits="userSpaceOnUse" x1="70" x2="176.4" y1="0" y2="0"><stop offset="1" stop-color="#F7F8F9"/><stop offset="1" stop-color="#555B63"/></linearGradient><linearGradient id="flip-un" gradientUnits="userSpaceOnUse" x1="70" x2="176.4" y1="0" y2="0"><stop offset="1" stop-color="#0E1013"/><stop offset="1" stop-color="#F7F8F9"/></linearGradient></defs><rect x="70" y="40" width="106.4" height="380" fill="#0E1013"/><text x="184.4" y="56" font-size="15" font-weight="800" fill="#0E1013">14일</text><line x1="70" x2="754" y1="420" y2="420" stroke="#0E1013" stroke-width="1"/><text x="60" y="425" text-anchor="end" font-size="15" fill="#555B63">0%</text><line x1="70" x2="754" y1="325" y2="325" stroke="#878E96" stroke-width="1"/><text x="60" y="330" text-anchor="end" font-size="15" fill="#555B63">25%</text><line x1="70" x2="754" y1="230" y2="230" stroke="#878E96" stroke-width="1"/><text x="60" y="235" text-anchor="end" font-size="15" fill="#555B63">50%</text><line x1="70" x2="754" y1="135" y2="135" stroke="#878E96" stroke-width="1"/><text x="60" y="140" text-anchor="end" font-size="15" fill="#555B63">75%</text><line x1="70" x2="754" y1="40" y2="40" stroke="#878E96" stroke-width="1"/><text x="60" y="45" text-anchor="end" font-size="15" fill="#555B63">100%</text><text x="70" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#555B63">0일</text><text x="123.2" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#555B63">7일</text><text x="176.4" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#555B63">14일</text><text x="298" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#555B63">30일</text><text x="526" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#555B63">60일</text><text x="754" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#555B63">90일</text><polyline points="70,40 123.2,180.6 176.4,226.2 298,260.4 526,287 754,302.2" fill="none" stroke="#878E96" stroke-width="2" stroke-dasharray="2 5" stroke-linejoin="round"/><circle cx="123.2" cy="180.6" r="4" fill="url(#flip-un)" stroke="#878E96" stroke-width="2"/><circle cx="176.4" cy="226.2" r="4" fill="url(#flip-un)" stroke="#878E96" stroke-width="2"/><circle cx="298" cy="260.4" r="4" fill="url(#flip-un)" stroke="#878E96" stroke-width="2"/><circle cx="526" cy="287" r="4" fill="url(#flip-un)" stroke="#878E96" stroke-width="2"/><circle cx="754" cy="302.2" r="4" fill="url(#flip-un)" stroke="#878E96" stroke-width="2"/><polyline points="70,40 123.2,199.6 176.4,245.2 298,279.4 526,306 754,321.2" fill="none" stroke="url(#flip-sub)" stroke-width="2.5" stroke-dasharray="9 5" stroke-linejoin="round"/><circle cx="123.2" cy="199.6" r="4" fill="url(#flip-un)" stroke="url(#flip-sub)" stroke-width="2"/><circle cx="176.4" cy="245.2" r="4" fill="url(#flip-un)" stroke="url(#flip-sub)" stroke-width="2"/><circle cx="298" cy="279.4" r="4" fill="url(#flip-un)" stroke="url(#flip-sub)" stroke-width="2"/><circle cx="526" cy="306" r="4" fill="url(#flip-un)" stroke="url(#flip-sub)" stroke-width="2"/><circle cx="754" cy="321.2" r="4" fill="url(#flip-un)" stroke="url(#flip-sub)" stroke-width="2"/><polyline points="70,40 123.2,249 176.4,298.4 298,313.6 526,328.8 754,336.4" fill="none" stroke="url(#flip-on)" stroke-width="4" stroke-linejoin="round"/><circle cx="123.2" cy="249" r="5" fill="url(#flip-on)" stroke="url(#flip-on)" stroke-width="2"/><circle cx="176.4" cy="298.4" r="5" fill="url(#flip-on)" stroke="url(#flip-on)" stroke-width="2"/><circle cx="298" cy="313.6" r="5" fill="url(#flip-on)" stroke="url(#flip-on)" stroke-width="2"/><circle cx="526" cy="328.8" r="5" fill="url(#flip-on)" stroke="url(#flip-on)" stroke-width="2"/><circle cx="754" cy="336.4" r="5" fill="url(#flip-on)" stroke="url(#flip-on)" stroke-width="2"/><rect x="184.4" y="197.2" width="40" height="20" fill="#F7F8F9"/><text x="188.4" y="212.2" font-size="16" font-weight="600" fill="#555B63">51%</text><rect x="184.4" y="244.2" width="40" height="20" fill="#F7F8F9"/><text x="188.4" y="259.2" font-size="16" font-weight="600" fill="#555B63">46%</text><rect x="184.4" y="301.4" width="40" height="20" fill="#F7F8F9"/><text x="188.4" y="316.4" font-size="16" font-weight="800" fill="#0E1013">32%</text><text x="766" y="307.2" font-size="16" font-weight="600" fill="#555B63">31% · 코호트 1</text><text x="766" y="328.2" font-size="16" font-weight="600" fill="#555B63">26% · 코호트 2</text><text x="766" y="349.4" font-size="16" font-weight="800" fill="#0E1013">22% · 코호트 3</text></svg>
             </div>
-            <div class="side">
+            <div class="side on-ink">
               <div class="side-item"><span class="kicker">14일 이탈률 · 코호트 3</span><div class="bignum">68<small>%</small></div><p class="side-txt">가입자 5,100명 중 3,468명이 14일 안에 이탈함. 코호트 1은 49%, 코호트 2는 54%임</p></div>
-              <div class="side-item"><span class="kicker">90일 리텐션<span class="fr">[1]</span></span><div class="bignum">22<small>%</small></div><p class="side-txt">두 분기 연속 하락(31%, 26%, 22%). 이탈의 대부분이 첫 14일에 집중됨</p></div>
-              <div class="side-item"><span class="kicker">로그의 한계</span><p class="side-txt" style="color: var(--c-fg); font-size: var(--sz-body); font-weight: 600">로그로는 이탈 위치만 알 수 있고 이유는 알 수 없음. 이유는 인터뷰로 확인함</p></div>
+              <div class="side-item"><span class="kicker">90일 리텐션<sup class="ref">1</sup></span><div class="bignum">22<small>%</small></div><p class="side-txt">두 분기 연속 하락(31%, 26%, 22%). 이탈의 대부분이 첫 14일에 집중됨</p></div>
+              <div class="side-item"><span class="kicker">로그의 한계</span><p class="side-txt" style="color: var(--on); font-size: var(--sz-body); font-weight: 600">로그로는 이탈 위치만 알 수 있고 이유는 알 수 없음. 이유는 인터뷰로 확인함</p></div>
             </div>
           </div>
         </div>
-        <div class="slide-foot">
-          <span class="fn"><i>[1] 90일 리텐션: 가입 후 84~90일에 문서를 연 사용자 비율</i><i>출처: 제품 로그 코호트 분석, 가입자 13,900명(2025년 10월~2026년 6월 가입), 2026.11</i></span>
-          <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
+        <div class="foot">
+          <span class="fn cut soft"><i><sup class="ref">1</sup>90일 리텐션: 가입 후 84~90일에 문서를 연 사용자 비율</i><i>출처: 제품 로그 코호트 분석, 가입자 13,900명(2025년 10월~2026년 6월 가입), 2026.11</i></span>
+          <span class="docno on-ink">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
         </div>
       </section>
 
-      <section class="slide slide--diagram has-hd">
-        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
-          <span class="rh-doc"><b>UR-2611</b><b style="margin-right:0.5em">I</b>방법 · 조사 설계</span>
-          <div class="prog"><span class="on">I 맥락과 방법</span><span>II 발견</span><span>III 제안</span></div>
-          <span class="rh-meta">라운드 3 · 2026.11 · 내부용</span>
-        </div>
+      <section class="slide has-hd">
+        <div class="band"><span class="doc"><span><b>UR-2611</b><b>I</b>방법 · 조사 설계</span></span><span class="part on">I 맥락과 방법</span><span class="part">II 발견</span><span class="part">III 제안</span><span class="date">라운드 3 · 2026.11 · 내부용</span></div>
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">참가자 24명 인터뷰를 자료 740건으로 교차 검증함</h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">조사 단계별 자료 규모와 주차 일정(2026년 10월 5일~11월 6일)</p>
+          <h2 class="h2 cut" data-hd="title">참가자 24명 인터뷰를 자료 740건으로 교차 검증함</h2>
+          <p class="hd-sub cut" data-hd="sub">조사 단계별 자료 규모와 주차 일정(2026년 10월 5일~11월 6일)</p>
         </header>
         <div class="slide-body" data-hd="body">
-          <div data-anim="fade-up" data-delay="2">
+          <div>
             <div class="flow5">
               <div class="f-step"><div class="lab"><span>01</span>모집</div><div class="bignum">24<small>명</small></div><p>지원자 312명을 스크리닝해 사용 단계 4개에 걸쳐 선발함(선발률 7.7%)</p></div>
               <div class="f-step"><div class="lab"><span>02</span>인터뷰</div><div class="bignum">24<small>건</small></div><p>60분 진행자 동반 세션. 핵심 과업을 수행하며 생각을 말하도록 요청함(녹화 1,440분)</p></div>
               <div class="f-step"><div class="lab"><span>03</span>코딩</div><div class="bignum">340<small>건</small></div><p>관찰 항목 340건을 코드 86개로 분류함. 진술한 선호보다 실제 행동을 우선함</p></div>
               <div class="f-step"><div class="lab"><span>04</span>종합</div><div class="bignum">2<small>개</small></div><p>테마 12개와 행동 패턴 5개를 거쳐 인사이트 2개로 정리함</p></div>
-              <div class="f-step"><div class="lab"><span>05</span>검증</div><div class="bignum">740<small>건</small><span class="fr">[1]</span></div><p>세션 레코딩 240건과 지원 티켓 500건으로 인사이트를 교차 검증함</p></div>
+              <div class="f-step"><div class="lab"><span>05</span>검증</div><div class="bignum">740<small>건</small><sup class="ref">1</sup></div><p>세션 레코딩 240건과 지원 티켓 500건으로 인사이트를 교차 검증함</p></div>
             </div>
             <div class="wk">
               <div class="wk-h">단계</div><div class="wk-h">1주차<small>10.05~10.09</small></div><div class="wk-h">2주차<small>10.12~10.16</small></div><div class="wk-h">3주차<small>10.19~10.23</small></div><div class="wk-h">4주차<small>10.26~10.30</small></div><div class="wk-h">5주차<small>11.02~11.06</small></div>
@@ -704,151 +628,128 @@
             </div>
           </div>
         </div>
-        <div class="slide-foot">
-          <span class="fn"><i>[1] 교차 검증 자료 740건 = 세션 레코딩 240건 + 지원 티켓 500건</i><i>출처: 리서치팀 조사 계획서와 진행 기록, 2026.11</i></span>
+        <div class="foot">
+          <span class="fn cut soft"><i><sup class="ref">1</sup>교차 검증 자료 740건 = 세션 레코딩 240건 + 지원 티켓 500건</i><i>출처: 리서치팀 조사 계획서와 진행 기록, 2026.11</i></span>
           <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
         </div>
       </section>
 
-      <section class="slide slide--units has-hd">
-        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
-          <span class="rh-doc"><b>UR-2611</b><b style="margin-right:0.5em">I</b>방법 · 참가자 구성</span>
-          <div class="prog"><span class="on">I 맥락과 방법</span><span>II 발견</span><span>III 제안</span></div>
-          <span class="rh-meta">라운드 3 · 2026.11 · 내부용</span>
-        </div>
+      <section class="slide split has-hd" style="--side: 21cqw">
+        <div class="band"><span class="doc"><span><b>UR-2611</b><b>I</b>방법 · 참가자 구성</span></span><span class="part on">I 맥락과 방법</span><span class="part">II 발견</span><span class="part">III 제안</span><span class="date">라운드 3 · 2026.11 · 내부용</span></div>
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">참가자 24명 중 10명이 이탈 사용자와 잠재 고객임</h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">참가자 유형별 구성과 개인 속성(명, 역할, 팀 규모, 사용 기간)</p>
+          <h2 class="h2 cut" data-hd="title">참가자 24명 중 10명이 이탈 사용자와 잠재 고객임</h2>
+          <p class="hd-sub cut" data-hd="sub">참가자 유형별 구성과 개인 속성(명, 역할, 팀 규모, 사용 기간)</p>
         </header>
         <div class="slide-body" data-hd="body">
-          <div class="two" style="grid-template-columns: 1fr 21cqw" data-anim="fade-up" data-delay="2">
+          <div class="two">
             <div class="pgrid">
               <div class="pg-h"><b>파워 유저</b><div class="bignum">8<small>명</small></div><span>33% · P01~P08</span></div><div class="pg-cells"><div class="pc s1"><b>P01</b><span>기획</span><span>팀 18명</span><span>14개월</span></div><div class="pc s1"><b>P02</b><span>개발</span><span>팀 34명</span><span>9개월</span></div><div class="pc s1"><b>P03</b><span>디자인</span><span>팀 9명</span><span>11개월</span></div><div class="pc s1"><b>P04</b><span>기획</span><span>팀 12명</span><span>7개월</span></div><div class="pc s1"><b>P05</b><span>개발</span><span>팀 45명</span><span>18개월</span></div><div class="pc s1"><b>P06</b><span>마케팅</span><span>팀 6명</span><span>6개월</span></div><div class="pc s1"><b>P07</b><span>디자인</span><span>팀 22명</span><span>8개월</span></div><div class="pc s1"><b>P08</b><span>운영</span><span>팀 15명</span><span>12개월</span></div></div>
               <div class="pg-h"><b>일반 사용자</b><div class="bignum">6<small>명</small></div><span>25% · P09~P14</span></div><div class="pg-cells"><div class="pc s2"><b>P09</b><span>기획</span><span>팀 4명</span><span>3개월</span></div><div class="pc s2"><b>P10</b><span>디자인</span><span>팀 11명</span><span>4개월</span></div><div class="pc s2"><b>P11</b><span>개발</span><span>팀 26명</span><span>2개월</span></div><div class="pc s2"><b>P12</b><span>마케팅</span><span>팀 7명</span><span>5개월</span></div><div class="pc s2"><b>P13</b><span>기획</span><span>팀 3명</span><span>3개월</span></div><div class="pc s2"><b>P14</b><span>디자인</span><span>팀 14명</span><span>2개월</span></div></div>
               <div class="pg-h"><b>이탈 사용자</b><div class="bignum">6<small>명</small></div><span>25% · P15~P20</span></div><div class="pg-cells"><div class="pc s3"><b>P15</b><span>기획</span><span>팀 5명</span><span>이탈 9일</span></div><div class="pc s3"><b>P16</b><span>디자인</span><span>팀 2명</span><span>이탈 3일</span></div><div class="pc s3"><b>P17</b><span>개발</span><span>팀 8명</span><span>이탈 12일</span></div><div class="pc s3"><b>P18</b><span>마케팅</span><span>팀 30명</span><span>이탈 5일</span></div><div class="pc s3"><b>P19</b><span>운영</span><span>팀 4명</span><span>이탈 2일</span></div><div class="pc s3"><b>P20</b><span>기획</span><span>팀 10명</span><span>이탈 6일</span></div></div>
               <div class="pg-h"><b>잠재 고객</b><div class="bignum">4<small>명</small></div><span>17% · P21~P24</span></div><div class="pg-cells"><div class="pc s4"><b>P21</b><span>기획</span><span>팀 3명</span><span>체험 중</span></div><div class="pc s4"><b>P22</b><span>디자인</span><span>팀 5명</span><span>체험 중</span></div><div class="pc s4"><b>P23</b><span>개발</span><span>팀 16명</span><span>경쟁 제품</span></div><div class="pc s4"><b>P24</b><span>마케팅</span><span>팀 52명</span><span>경쟁 제품</span></div></div>
             </div>
-            <div class="side" style="justify-content: space-between">
+            <div class="side on-ink" style="justify-content: space-between">
               <div><div class="mini-h">역할 분포(명)</div><div class="mini"><span>기획</span><i style="width: 8.4cqw"></i><b>7</b></div><div class="mini"><span>디자인</span><i style="width: 7.2cqw"></i><b>6</b></div><div class="mini"><span>개발</span><i style="width: 6cqw"></i><b>5</b></div><div class="mini"><span>마케팅</span><i style="width: 4.8cqw"></i><b>4</b></div><div class="mini"><span>운영</span><i style="width: 2.4cqw"></i><b>2</b></div></div>
               <div><div class="mini-h">팀 규모(명)</div><div class="mini"><span>1~5명</span><i style="width: 5.3cqw"></i><b>7</b></div><div class="mini"><span>6~20명</span><i style="width: 8.4cqw"></i><b>11</b></div><div class="mini"><span>21명 이상</span><i style="width: 4.6cqw"></i><b>6</b></div></div>
               <div><div class="mini-h">선발</div><div class="bignum">7.7<small>%</small></div><p class="side-txt">지원자 312명 중 24명. 이탈 사용자는 가입 14일 안에 이탈한 사람만 선발함</p></div>
             </div>
           </div>
         </div>
-        <div class="slide-foot">
-          <span class="fn"><i>범례: 먹 바탕 파워 유저, 흑연 바탕 일반 사용자, 실선 테두리 이탈 사용자, 점선 테두리 잠재 고객. 셋째 줄은 사용 기간 또는 상태</i><i>출처: 모집 스크리너 응답 312건, 2026.10</i></span>
-          <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
+        <div class="foot">
+          <span class="fn cut soft"><i>범례: 먹 바탕 파워 유저, 흑연 바탕 일반 사용자, 실선 테두리 이탈 사용자, 점선 테두리 잠재 고객. 셋째 줄은 사용 기간 또는 상태</i><i>출처: 모집 스크리너 응답 312건, 2026.10</i></span>
+          <span class="docno on-ink">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
         </div>
       </section>
 
       <!-- 7 · 장 구분 II -->
-      <section class="slide slide--chapter" data-hd-skip>
-        <div class="chap-top" data-anim="fade-in" data-delay="0">
-          <span class="rh-doc"><b>UR-2611</b>제2장 · 발견</span>
-          <span class="rh-meta">라운드 3 · 2026.11 · 내부용</span>
-        </div>
+      <section class="slide chapter split on-ink" data-hd-skip>
+        <div class="crop cut" data-n="02" aria-hidden="true"></div>
+        <div class="chap-top"><span class="doc"><b>UR-2611</b>제2장 · 발견</span><span class="date">라운드 3 · 2026.11 · 내부용</span></div>
         <div class="chap-main">
-          <div class="chap-no num" data-anim="fade-in" data-delay="1">02</div>
-          <div class="dbl" style="width: 12cqw" data-anim="reveal-right" data-delay="2"></div>
-          <h1 class="h1" data-anim="fade-up" data-delay="2">다음 할 일을 찾지 못한 것이<br />이탈의 주된 원인임</h1>
-          <p class="lead" data-anim="fade-up" data-delay="3">설정 퍼널, 참가자 발언, 관찰 빈도, 핵심 행동, 지원 티켓에서 같은 원인 2개를 확인함. 늦은 활성화와 늦은 초대 노출임.</p>
-          <div class="chap-fig" data-anim="fade-up" data-delay="4"><div><b>41<small>%</small></b><span>6단계 진입자 이탈</span></div><div><b>3.2<small>분</small></b><span>설정 중 이탈까지 평균</span></div><div><b>4<small>배</small></b><span>핵심 행동 완료자 리텐션</span></div></div>
+          <h1 class="h1">다음 할 일을 찾지 못한 것이<br />이탈의 주된 원인임</h1>
+          <p class="lead">설정 퍼널, 참가자 발언, 관찰 빈도, 핵심 행동, 지원 티켓에서 같은 원인 2개를 확인함. 늦은 활성화와 늦은 초대 노출임.</p>
+          <div class="chap-fig"><div><b>41<small>%</small></b><span>6단계 진입자 이탈</span></div><div><b>3.2<small>분</small></b><span>설정 중 이탈까지 평균</span></div><div><b>4<small>배</small></b><span>핵심 행동 완료자 리텐션</span></div></div>
         </div>
-        <div class="toc" data-anim="fade-up" data-delay="3">
+        <div class="toc on-paper">
           <div class="toc-item"><div class="toc-h"><b>I</b>맥락과 방법</div><p>이탈률 추이, 조사 설계, 참가자 구성</p></div>
-          <div class="toc-item on"><div class="toc-h"><b>II</b>발견</div><p>설정 퍼널, 참가자 발언, 관찰 빈도, 핵심 행동, 원인 구조</p></div>
+          <div class="toc-item on-ink"><div class="toc-h"><b>II</b>발견</div><p>설정 퍼널, 참가자 발언, 관찰 빈도, 핵심 행동, 원인 구조</p></div>
           <div class="toc-item"><div class="toc-h"><b>III</b>제안</div><p>설정 경로 비교, 개선안 우선순위, 기대 효과, 출시 일정</p></div>
         </div>
-        <div class="chap-foot" data-anim="fade-in" data-delay="4">
-          <span class="fn">발견마다 근거 띠로 해당 참가자 수를 24칸 중 몇 칸인지 표시함</span>
-          <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
-        </div>
+        <div class="chap-foot"><span class="fn">발견마다 근거 띠로 해당 참가자 수를 24칸 중 몇 칸인지 표시함</span><span class="docno on-paper">플로노트 리서치팀 · 문서 <b>UR-2611</b></span></div>
       </section>
 
-      <section class="slide slide--funnel has-hd">
-        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
-          <span class="rh-doc"><b>UR-2611</b><b style="margin-right:0.5em">II</b>발견 · 설정 퍼널</span>
-          <div class="prog"><span>I 맥락과 방법</span><span class="on">II 발견</span><span>III 제안</span></div>
-          <span class="rh-meta">라운드 3 · 2026.11 · 내부용</span>
-        </div>
+      <section class="slide split has-hd" style="--side: 22cqw">
+        <div class="band"><span class="doc"><span><b>UR-2611</b><b>II</b>발견 · 설정 퍼널</span></span><span class="part">I 맥락과 방법</span><span class="part on">II 발견</span><span class="part">III 제안</span><span class="date">라운드 3 · 2026.11 · 내부용</span></div>
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">설정 6단계에서 진입자의 41%가 이탈함</h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">설정 단계별 진입 사용자(코호트 3 가입자 5,100명 대비 %, 2026년 2분기)</p>
+          <h2 class="h2 cut" data-hd="title">설정 6단계에서 진입자의 41%가 이탈함</h2>
+          <p class="hd-sub cut" data-hd="sub">설정 단계별 진입 사용자(코호트 3 가입자 5,100명 대비 %, 2026년 2분기)</p>
         </header>
         <div class="slide-body" data-hd="body">
           <!-- 가로 퍼널. 막대 폭(cqw) = 진입 비율(%) × 0.28 (100% = 28cqw). 사람 수 = 5,100 × 비율. 6단계 이탈 = (66 - 39) ÷ 66 = 40.9% -->
-          <div class="two" style="grid-template-columns: 1fr 22cqw" data-anim="fade-up" data-delay="2">
+          <div class="two">
             <div class="fun">
-              <div class="fun-h"><span>설정 단계</span><span>진입 비율과 사람 수<span class="fr">[1]</span></span><span>감소폭</span></div>
+              <div class="fun-h"><span>설정 단계</span><span>진입 비율과 사람 수<sup class="ref">1</sup></span><span>감소폭</span></div>
               <div class="fun-r"><span class="n"><span>1</span>계정 만들기</span><div class="fun-bar"><i style="width: 28cqw"></i><b>100%<small>5,100명</small></b></div><span class="d">-6%p</span></div>
               <div class="fun-r"><span class="n"><span>2</span>프로필 입력</span><div class="fun-bar"><i style="width: 26.3cqw"></i><b>94%<small>4,794명</small></b></div><span class="d">-6%p</span></div>
               <div class="fun-r"><span class="n"><span>3</span>작업공간 이름</span><div class="fun-bar"><i style="width: 24.6cqw"></i><b>88%<small>4,488명</small></b></div><span class="d">-7%p</span></div>
               <div class="fun-r"><span class="n"><span>4</span>템플릿 고르기</span><div class="fun-bar"><i style="width: 22.7cqw"></i><b>81%<small>4,131명</small></b></div><span class="d">-7%p</span></div>
               <div class="fun-r"><span class="n"><span>5</span>외부 도구 연동</span><div class="fun-bar"><i style="width: 20.7cqw"></i><b>74%<small>3,774명</small></b></div><span class="d">-8%p</span></div>
-              <div class="fun-r hi"><span class="n"><span>6</span>권한과 공유 설정</span><div class="fun-bar"><i style="width: 18.5cqw"></i><b>66%<small>3,366명</small></b></div><span class="d">-27%p</span></div>
+              <div class="fun-r hi on-ink"><span class="n"><span>6</span>권한과 공유 설정</span><div class="fun-bar"><i style="width: 18.5cqw"></i><b>66%<small>3,366명</small></b></div><span class="d">-27%p</span></div>
               <div class="fun-r"><span class="n"><span>7</span>알림 설정</span><div class="fun-bar"><i style="width: 10.9cqw"></i><b>39%<small>1,989명</small></b></div><span class="d">-4%p</span></div>
               <div class="fun-r"><span class="n"><span>8</span>팀원 초대</span><div class="fun-bar"><i style="width: 9.8cqw"></i><b>35%<small>1,785명</small></b></div><span class="d">-3%p</span></div>
               <div class="fun-r"><span class="n"><span>9</span>첫 문서 만들기</span><div class="fun-bar"><i style="width: 9cqw"></i><b>32%<small>1,632명</small></b></div><span class="d">-2%p</span></div>
               <div class="fun-r done"><span class="n"><span></span>설정 완료</span><div class="fun-bar"><i style="width: 8.4cqw"></i><b>30%<small>1,530명</small></b></div><span class="d"></span></div>
             </div>
-            <div class="side">
+            <div class="side on-ink">
               <div class="side-item"><span class="kicker">6단계 이탈</span><div class="bignum">1,377<small>명</small></div><p class="side-txt">진입 3,366명 중 41%. 권한 용어를 이해하고 공유 범위를 정해야 다음 단계로 진행됨</p></div>
               <div class="side-item"><span class="kicker">전체 이탈 중 비중</span><div class="bignum">39<small>%</small></div><p class="side-txt">설정 이탈 3,570명 중 6단계 이탈자의 비율</p></div>
               <div class="side-item"><span class="kicker">첫 가치의 위치</span><div class="bignum">9<small>단계</small></div><p class="side-txt">첫 문서는 마지막 단계로 가입자의 32%만 도달함. 초대는 8단계로 35%만 도달함</p></div>
             </div>
           </div>
         </div>
-        <div class="slide-foot">
-          <span class="fn"><i>[1] 단계 진입은 해당 화면이 한 번 이상 열린 경우</i><i>출처: 제품 로그 설정 이벤트, 코호트 3(2026년 4~6월 가입), 2026.11</i></span>
+        <div class="foot">
+          <span class="fn cut soft"><i><sup class="ref">1</sup>단계 진입은 해당 화면이 한 번 이상 열린 경우</i><i>출처: 제품 로그 설정 이벤트, 코호트 3(2026년 4~6월 가입), 2026.11</i></span>
+          <span class="docno on-ink">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
+        </div>
+      </section>
+
+      <!-- 9 · 인용. 경계를 건너는 두 줄 인용, 왼쪽 짧은 발언 3개, 오른쪽 근거 수치 3개 -->
+      <section class="slide quote split rev" data-hd-skip>
+        <div class="band"><span class="doc"><span><b>UR-2611</b><b>II</b>발견 · 참가자 발언</span></span><span class="part">I 맥락과 방법</span><span class="part on">II 발견</span><span class="part">III 제안</span><span class="date">라운드 3 · 2026.11 · 내부용</span></div>
+        <div>
+          <p class="q-say cut">“앱을 열었다가 여러 번 닫았습니다.<br />무엇을 해야 하는지 알 수 없었습니다.”</p>
+          <div class="q-who on-ink"><b>P16</b><span>이탈 사용자 · 디자이너 · 가입 3일 만에 이탈</span><span class="ev-row"><i class="ev" style="--n: 6; --t: 6"></i>이탈 사용자 6명 전원이 같은 어려움을 언급함</span></div>
+        </div>
+        <div class="q-low">
+          <div class="q-more on-ink">
+              <div><p>“권한 설정에서 중단했습니다. 공개 범위를 아직 정할 수 없었습니다.”</p><span>P03 · 파워 유저 · 디자이너</span></div>
+              <div><p>“팀원을 초대하고 싶었지만 메뉴를 찾는 데 오래 걸렸습니다.”</p><span>P11 · 일반 사용자 · 개발자</span></div>
+              <div><p>“빈 화면보다 완성된 예시를 먼저 보고 싶었습니다.”</p><span>P21 · 잠재 고객 · 기획자</span></div>
+          </div>
+          <div class="q-evid">
+              <div><b>19<small>/24</small></b><span>기능 투어를 끝까지 보지 않고 닫은 참가자. 5장 투어 방식으로는 해결이 어려움</span></div>
+              <div><b>13<small>/24</small></b><span>팀원 초대 메뉴를 스스로 찾지 못한 참가자. 진행자의 안내를 받은 뒤 확인함</span></div>
+              <div><b>11<small>/24</small></b><span>빈 문서보다 완성된 예시 문서를 먼저 보고 싶다고 한 참가자</span></div>
+          </div>
+        </div>
+        <div class="foot">
+          <span class="fn cut soft"><i>인용은 녹취의 뜻을 유지해 높임말로 정리함. 참가자 속성은 모집 스크리너 기준</i><i>출처: 인터뷰 24건 전사본, 2026.10</i></span>
           <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
         </div>
       </section>
 
-      <!-- 9 · 인용(먹 바탕). 큰 인용과 근거 띠, 오른쪽 근거 수치 2개, 아래 짧은 인용 3개 -->
-      <section class="slide ink slide--quote" data-hd-skip>
-        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
-          <span class="rh-doc"><b>UR-2611</b><b style="margin-right:0.5em">II</b>발견 · 참가자 발언</span>
-          <div class="prog"><span>I 맥락과 방법</span><span class="on">II 발견</span><span>III 제안</span></div>
-          <span class="rh-meta">라운드 3 · 2026.11 · 내부용</span>
-        </div>
-        <div class="q-main">
-          <div data-anim="fade-up" data-delay="1">
-            <p class="quote-text">“앱을 열었다가 여러 번 닫았습니다. <span style="white-space: nowrap">무엇을 해야 하는지</span> <b style="white-space: nowrap">알 수 없었습니다.</b>”</p>
-            <div class="quote-attr"><b>P16</b><span>이탈 사용자 · 디자이너 · 가입 3일 만에 이탈</span><span class="ev-row" style="color: var(--c-ink-fg)"><i class="ev" style="--n: 6; --t: 6"></i>이탈 사용자 6명 전원이 같은 어려움을 언급함</span></div>
-          </div>
-          <div class="q-evid" data-anim="fade-up" data-delay="2">
-            <div><b>19<small>/24</small></b><span>기능 투어를 끝까지 보지 않고 닫은 참가자. 5장 투어 방식으로는 해결이 어려움</span></div>
-            <div><b>13<small>/24</small></b><span>팀원 초대 메뉴를 스스로 찾지 못한 참가자. 진행자의 안내를 받은 뒤 확인함</span></div>
-            <div><b>11<small>/24</small></b><span>빈 문서보다 완성된 예시 문서를 먼저 보고 싶다고 한 참가자</span></div>
-          </div>
-        </div>
-        <div class="q-more" data-anim="fade-in" data-delay="3">
-          <div><p>“권한 설정에서 중단했습니다. 공개 범위를 아직 정할 수 없었습니다.”</p><span>P03 · 파워 유저 · 디자이너</span></div>
-          <div><p>“팀원을 초대하고 싶었지만 메뉴를 찾는 데 오래 걸렸습니다.”</p><span>P11 · 일반 사용자 · 개발자</span></div>
-          <div><p>“빈 화면보다 완성된 예시를 먼저 보고 싶었습니다.”</p><span>P21 · 잠재 고객 · 기획자</span></div>
-        </div>
-        <div class="slide-foot">
-          <span class="fn"><i>인용은 녹취의 뜻을 유지해 높임말로 정리함. 참가자 속성은 모집 스크리너 기준</i><i>출처: 인터뷰 24건 전사본, 2026.10</i></span>
-          <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
-        </div>
-      </section>
-
-      <section class="slide slide--matrix has-hd">
-        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
-          <span class="rh-doc"><b>UR-2611</b><b style="margin-right:0.5em">II</b>발견 · 관찰 빈도</span>
-          <div class="prog"><span>I 맥락과 방법</span><span class="on">II 발견</span><span>III 제안</span></div>
-          <span class="rh-meta">라운드 3 · 2026.11 · 내부용</span>
-        </div>
+      <section class="slide has-hd">
+        <div class="band"><span class="doc"><span><b>UR-2611</b><b>II</b>발견 · 관찰 빈도</span></span><span class="part">I 맥락과 방법</span><span class="part on">II 발견</span><span class="part">III 제안</span><span class="date">라운드 3 · 2026.11 · 내부용</span></div>
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">이탈 사용자와 잠재 고객 10명 전원이 첫 화면 항목에 해당함</h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">관찰 항목별 해당 참가자 수(명, 참가자 유형별, 인터뷰 24건)</p>
+          <h2 class="h2 cut" data-hd="title">이탈 사용자와 잠재 고객 10명 전원이 첫 화면 항목에 해당함</h2>
+          <p class="hd-sub cut" data-hd="sub">관찰 항목별 해당 참가자 수(명, 참가자 유형별, 인터뷰 24건)</p>
         </header>
         <div class="slide-body" data-hd="body">
           <!-- 근거 띠. 칸 수 = 유형 인원, 먹 칸 = 해당 참가자 수. 합계 = 네 유형의 합 -->
-          <table class="tbl mx" data-anim="fade-up" data-delay="2">
-            <thead><tr><th>관찰 항목<span class="fr">[1]</span></th><th>파워 유저(8)</th><th>일반 사용자(6)</th><th>이탈 사용자(6)</th><th>잠재 고객(4)</th><th>합계(24)</th><th class="c">개선안</th></tr></thead>
+          <table class="tbl mx">
+            <thead><tr><th>관찰 항목<sup class="ref">1</sup></th><th>파워 유저(8)</th><th>일반 사용자(6)</th><th>이탈 사용자(6)</th><th>잠재 고객(4)</th><th>합계(24)</th><th class="c">개선안</th></tr></thead>
             <tbody>
-              <tr class="hi"><td class="o">첫 화면에서 다음 할 일을 찾지 못함<small>앱을 열고 무엇을 눌러야 할지 묻거나 앱을 종료함</small></td><td><span class="cell"><i class="ev" style="--n: 3; --t: 8"></i>3</span></td><td><span class="cell"><i class="ev" style="--n: 4; --t: 6"></i>4</span></td><td><span class="cell"><i class="ev" style="--n: 6; --t: 6"></i>6</span></td><td><span class="cell"><i class="ev" style="--n: 4; --t: 4"></i>4</span></td><td><span class="tot"><b>17</b><i class="ev" style="--n: 17"></i></span></td><td class="c rec"><span class="nt">1</span><span class="nt">2</span></td></tr>
+              <tr class="hi on-ink"><td class="o">첫 화면에서 다음 할 일을 찾지 못함<small>앱을 열고 무엇을 눌러야 할지 묻거나 앱을 종료함</small></td><td><span class="cell"><i class="ev" style="--n: 3; --t: 8"></i>3</span></td><td><span class="cell"><i class="ev" style="--n: 4; --t: 6"></i>4</span></td><td><span class="cell"><i class="ev" style="--n: 6; --t: 6"></i>6</span></td><td><span class="cell"><i class="ev" style="--n: 4; --t: 4"></i>4</span></td><td><span class="tot"><b>17</b><i class="ev" style="--n: 17"></i></span></td><td class="c rec"><span class="nt">1</span><span class="nt">2</span></td></tr>
               <tr><td class="o">기능 투어를 끝까지 보지 않고 닫음<small>5장 투어 중 2장 안에 건너뜀</small></td><td><span class="cell"><i class="ev" style="--n: 6; --t: 8"></i>6</span></td><td><span class="cell"><i class="ev" style="--n: 5; --t: 6"></i>5</span></td><td><span class="cell"><i class="ev" style="--n: 5; --t: 6"></i>5</span></td><td><span class="cell"><i class="ev" style="--n: 3; --t: 4"></i>3</span></td><td><span class="tot"><b>19</b><i class="ev" style="--n: 19"></i></span></td><td class="c rec"><span class="nt">4</span></td></tr>
               <tr><td class="o">6단계 권한 설정에서 멈추거나 건너뜀<small>권한 용어를 이해하지 못하거나 나중에 하겠다고 함</small></td><td><span class="cell"><i class="ev" style="--n: 4; --t: 8"></i>4</span></td><td><span class="cell"><i class="ev" style="--n: 3; --t: 6"></i>3</span></td><td><span class="cell"><i class="ev" style="--n: 5; --t: 6"></i>5</span></td><td><span class="cell"><i class="ev" style="--n: 2; --t: 4"></i>2</span></td><td><span class="tot"><b>14</b><i class="ev" style="--n: 14"></i></span></td><td class="c rec"><span class="nt">1</span></td></tr>
               <tr><td class="o">팀원 초대 기능을 스스로 찾지 못함<small>진행자가 안내하기 전까지 초대 메뉴를 찾지 못함</small></td><td><span class="cell"><i class="ev" style="--n: 2; --t: 8"></i>2</span></td><td><span class="cell"><i class="ev" style="--n: 4; --t: 6"></i>4</span></td><td><span class="cell"><i class="ev" style="--n: 5; --t: 6"></i>5</span></td><td><span class="cell"><i class="ev" style="--n: 2; --t: 4"></i>2</span></td><td><span class="tot"><b>13</b><i class="ev" style="--n: 13"></i></span></td><td class="c rec"><span class="nt">3</span></td></tr>
@@ -857,25 +758,21 @@
             </tbody>
           </table>
         </div>
-        <div class="slide-foot">
-          <span class="fn"><i>[1] 진행자가 묻기 전에 스스로 말하거나 행동으로 보인 경우만 셈</i><i>출처: 관찰 항목 340건 코딩 결과, 코드 86개 중 상위 6개, 2026.10</i></span>
+        <div class="foot">
+          <span class="fn cut soft"><i><sup class="ref">1</sup>진행자가 묻기 전에 스스로 말하거나 행동으로 보인 경우만 셈</i><i>출처: 관찰 항목 340건 코딩 결과, 코드 86개 중 상위 6개, 2026.10</i></span>
           <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
         </div>
       </section>
 
-      <section class="slide slide--retention has-hd">
-        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
-          <span class="rh-doc"><b>UR-2611</b><b style="margin-right:0.5em">II</b>발견 · 핵심 행동</span>
-          <div class="prog"><span>I 맥락과 방법</span><span class="on">II 발견</span><span>III 제안</span></div>
-          <span class="rh-meta">라운드 3 · 2026.11 · 내부용</span>
-        </div>
+      <section class="slide split has-hd" style="--side: 30cqw">
+        <div class="band"><span class="doc"><span><b>UR-2611</b><b>II</b>발견 · 핵심 행동</span></span><span class="part">I 맥락과 방법</span><span class="part on">II 발견</span><span class="part">III 제안</span><span class="date">라운드 3 · 2026.11 · 내부용</span></div>
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">핵심 행동을 마친 사용자의 90일 리텐션은 미완료자의 4배임</h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">가입 후 48시간 안 핵심 행동 완료 여부별 90일 리텐션(코호트 3, %)</p>
+          <h2 class="h2 cut" data-hd="title">핵심 행동을 마친 사용자의 90일 리텐션은 미완료자의 4배임</h2>
+          <p class="hd-sub cut" data-hd="sub">가입 후 48시간 안 핵심 행동 완료 여부별 90일 리텐션(코호트 3, %)</p>
         </header>
         <div class="slide-body" data-hd="body">
           <!-- 비례 띠: 폭(%) = 사람 수 ÷ 5,100. 가로 막대 폭(cqw) = 비율(%) × 0.3(리텐션, 완료율, 초대 막대 모두 같은 배율). 잔존자 = 918 × 56% + 4,182 × 14% = 514 + 585 = 1,099명(21.5%) -->
-          <div class="two" style="grid-template-columns: 1fr 30cqw" data-anim="fade-up" data-delay="2">
+          <div class="two">
             <div style="display: flex; flex-direction: column; justify-content: space-between">
               <div>
                 <div class="blk-h">가입자 5,100명의 48시간<span>핵심 행동 3가지 완료 여부</span></div>
@@ -884,8 +781,8 @@
               </div>
               <div>
                 <div class="blk-h">90일 리텐션<span>완료 여부별</span></div>
-                <div class="hb"><span>완료<small>918명</small></span><div class="hb-bar"><i style="width: 16.8cqw; background: var(--c-fg)"></i><b>56%</b></div></div>
-                <div class="hb"><span>미완료<small>4,182명</small></span><div class="hb-bar"><i style="width: 4.2cqw; background: var(--c-k4)"></i><b>14%</b></div></div>
+                <div class="hb"><span>완료<small>918명</small></span><div class="hb-bar"><i style="width: 16.8cqw; background: var(--on)"></i><b>56%</b></div></div>
+                <div class="hb"><span>미완료<small>4,182명</small></span><div class="hb-bar"><i style="width: 4.2cqw; background: var(--idle)"></i><b>14%</b></div></div>
               </div>
               <div>
                 <div class="blk-h">90일 잔존자 1,099명의 구성<span>리텐션 22%</span></div>
@@ -893,50 +790,46 @@
                 <p class="side-txt">가입자의 18%인 완료자가 90일 잔존자의 47%를 차지함</p>
               </div>
             </div>
-            <div class="side" style="justify-content: space-between">
+            <div class="side on-ink" style="justify-content: space-between">
               <div>
-                <div class="blk-h"><span style="color:inherit;font-weight:800">핵심 행동<span class="fr">[1]</span></span><span>48시간 완료율</span></div>
+                <div class="blk-h"><span style="color:inherit;font-weight:800">핵심 행동<sup class="ref">1</sup></span><span>48시간 완료율</span></div>
                 <div class="act"><span>첫 문서 만들기</span><i style="width: 9cqw"></i><b>30%</b></div><div class="act"><span>팀원 1명 이상 초대</span><i style="width: 7.2cqw"></i><b>24%</b></div><div class="act"><span>문서 공유 링크 보내기</span><i style="width: 6.3cqw"></i><b>21%</b></div>
                 <div class="act all"><span>세 가지 모두</span><i style="width: 5.4cqw"></i><b>18%</b></div>
               </div>
               <div>
                 <div class="blk-h">초대 여부별 90일 리텐션<span>2.2배</span></div>
-                <div class="hb"><span>초대함<small>가입자의 24%</small></span><div class="hb-bar" style="height: 3.6cqh"><i style="width: 11.4cqw; background: var(--c-fg)"></i><b>38%</b></div></div>
-                <div class="hb"><span>초대 안 함<small>가입자의 76%</small></span><div class="hb-bar" style="height: 3.6cqh"><i style="width: 5.1cqw; background: var(--c-k4)"></i><b>17%</b></div></div>
+                <div class="hb"><span>초대함<small>가입자의 24%</small></span><div class="hb-bar" style="height: 3.6cqh"><i style="width: 11.4cqw; background: var(--on)"></i><b>38%</b></div></div>
+                <div class="hb"><span>초대 안 함<small>가입자의 76%</small></span><div class="hb-bar" style="height: 3.6cqh"><i style="width: 5.1cqw; background: var(--idle)"></i><b>17%</b></div></div>
                 <p class="side-txt">0.24 × 38 + 0.76 × 17 = 22%로 전체 리텐션과 일치함</p>
               </div>
               <div>
                 <div class="blk-h">해석의 한계<span>상관</span></div>
-                <p class="side-txt" style="color: var(--c-fg)">완료와 리텐션은 상관관계가 있으나, 완료 증가가 리텐션을 높이는지는 확인되지 않음. 1월 25일 실험으로 확인하고 16장 목표에 하한 29%로 반영함</p>
+                <p class="side-txt" style="color: var(--on)">완료와 리텐션은 상관관계가 있으나, 완료 증가가 리텐션을 높이는지는 확인되지 않음. 1월 25일 실험으로 확인하고 16장 목표에 하한 29%로 반영함</p>
               </div>
             </div>
           </div>
         </div>
-        <div class="slide-foot">
-          <span class="fn"><i>[1] 핵심 행동 3가지는 리텐션과 상관이 가장 높은 행동을 로그에서 골라 정함</i><i>출처: 제품 로그 코호트 3 행동 분석, 2026.11</i></span>
-          <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
+        <div class="foot">
+          <span class="fn cut soft"><i><sup class="ref">1</sup>핵심 행동 3가지는 리텐션과 상관이 가장 높은 행동을 로그에서 골라 정함</i><i>출처: 제품 로그 코호트 3 행동 분석, 2026.11</i></span>
+          <span class="docno on-ink">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
         </div>
       </section>
 
-      <section class="slide slide--tree has-hd">
-        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
-          <span class="rh-doc"><b>UR-2611</b><b style="margin-right:0.5em">II</b>발견 · 원인 구조</span>
-          <div class="prog"><span>I 맥락과 방법</span><span class="on">II 발견</span><span>III 제안</span></div>
-          <span class="rh-meta">라운드 3 · 2026.11 · 내부용</span>
-        </div>
+      <section class="slide split has-hd" style="--side: 25cqw">
+        <div class="band"><span class="doc"><span><b>UR-2611</b><b>II</b>발견 · 원인 구조</span></span><span class="part">I 맥락과 방법</span><span class="part on">II 발견</span><span class="part">III 제안</span><span class="date">라운드 3 · 2026.11 · 내부용</span></div>
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">이탈의 두 원인은 늦은 활성화와 늦은 초대 노출임</h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">이탈 원인 구조와 근거(인터뷰, 세션 레코딩, 로그, 지원 티켓 500건)</p>
+          <h2 class="h2 cut" data-hd="title">이탈의 두 원인은 늦은 활성화와 늦은 초대 노출임</h2>
+          <p class="hd-sub cut" data-hd="sub">이탈 원인 구조와 근거(인터뷰, 세션 레코딩, 로그, 지원 티켓 500건)</p>
         </header>
         <div class="slide-body" data-hd="body">
-          <div class="two" style="grid-template-columns: 1fr 25cqw" data-anim="fade-up" data-delay="2">
+          <div class="two">
             <div class="tree">
-              <div class="t-root"><span>결과</span><b>68%</b><p>코호트 3의 14일 이탈률. 가입자 5,100명 중 3,468명</p></div>
+              <div class="t-root on-ink"><span>결과</span><b>68%</b><p>코호트 3의 14일 이탈률. 가입자 5,100명 중 3,468명</p></div>
               <div class="t-br"><i></i></div>
               <div class="t-cause" style="grid-column: 3; grid-row: 1"><span class="kicker">원인 1</span><h4>늦은 활성화</h4><p>첫 가치(첫 문서)가 설정 9단계 끝에 있어 도달 전에 이탈함</p></div>
               <div class="t-br2" style="grid-column: 4; grid-row: 1"><i style="left: 0; width: 50%; top: 50%"></i><i style="left: 50%; width: 50%; top: 16.7%"></i><i style="left: 50%; width: 50%; top: 50%"></i><i style="left: 50%; width: 50%; top: 83.3%"></i></div>
               <div class="t-leaves" style="grid-column: 5; grid-row: 1">
-                <div class="t-leaf"><b>6.4분</b><p>첫 문서 저장까지 중앙값<span class="fr">[1]</span></p><span class="tagsrc">레코딩</span></div>
+                <div class="t-leaf"><b>6.4분</b><p>첫 문서 저장까지 중앙값<sup class="ref">1</sup></p><span class="tagsrc">레코딩</span></div>
                 <div class="t-leaf"><b>3.2분</b><p>설정 중 이탈자의 이탈까지 평균 시간</p><span class="tagsrc">레코딩</span></div>
                 <div class="t-leaf"><b>19/24</b><p>기능 투어를 끝까지 보지 않고 닫은 참가자</p><span class="tagsrc">인터뷰</span></div>
               </div>
@@ -948,61 +841,50 @@
                 <div class="t-leaf"><b>2.2배</b><p>초대한 사용자의 90일 리텐션 배율</p><span class="tagsrc">로그</span></div>
               </div>
             </div>
-            <div class="side">
+            <div class="side on-ink">
               <div class="blk-h">지원 티켓 500건 분류<span>건</span></div>
               <div class="tk"><span>권한 설정 문의</span><i class="c1" style="width: 10.4cqw"></i><b>155</b></div><div class="tk"><span>외부 도구 연동 오류</span><i class="" style="width: 7.4cqw"></i><b>110</b></div><div class="tk"><span>시작 방법 문의</span><i class="c1" style="width: 6.4cqw"></i><b>95</b></div><div class="tk"><span>초대 방법 문의</span><i class="c2" style="width: 4.7cqw"></i><b>70</b></div><div class="tk"><span>결제와 요금제</span><i class="" style="width: 2.7cqw"></i><b>40</b></div><div class="tk"><span>기타</span><i class="" style="width: 2cqw"></i><b>30</b></div>
-              <div class="legend" style="margin: 1.4cqh 0 0; flex-wrap: wrap; gap: 0.6cqh 1.4cqw"><span><i class="sq" style="background: var(--c-fg)"></i>원인 1</span><span><i class="sq" style="border: 1.5px solid var(--c-fg); background: repeating-linear-gradient(135deg, var(--c-fg) 0 2px, transparent 2px 5px)"></i>원인 2</span><span><i class="sq" style="background: var(--c-k4)"></i>기타</span></div>
-              <p class="side-txt" style="margin-top: 1cqh; color: var(--c-fg); font-weight: 600">500건 중 320건(64%)이 두 원인에 해당함</p>
+              <div class="legend" style="margin: 1.4cqh 0 0; flex-wrap: wrap; gap: 0.6cqh 1.4cqw"><span><i class="sq" style="background: var(--on)"></i>원인 1</span><span><i class="sq" style="border: 1.5px solid var(--on); background: repeating-linear-gradient(135deg, var(--on) 0 2px, transparent 2px 5px)"></i>원인 2</span><span><i class="sq" style="background: var(--idle)"></i>기타</span></div>
+              <p class="side-txt" style="margin-top: 1cqh; color: var(--on); font-weight: 600">500건 중 320건(64%)이 두 원인에 해당함</p>
               <!-- 비례 띠: 폭(%) = 건수 ÷ 500 -->
-              <div class="strip" style="height: 3.4cqh; margin-top: 1cqh"><div class="a" style="width: 50%"></div><div style="width: 14.000000000000002%; border: 1.5px solid var(--c-fg); background: repeating-linear-gradient(135deg, var(--c-fg) 0 2px, transparent 2px 6px)"></div><div class="b" style="width: 36%"></div></div>
+              <div class="strip" style="height: 3.4cqh; margin-top: 1cqh"><div class="a" style="width: 50%"></div><div style="width: 14%; border: 1.5px solid var(--on); background: repeating-linear-gradient(135deg, var(--on) 0 2px, transparent 2px 6px)"></div><div class="b" style="width: 36%"></div></div>
               <div class="strip-lab"><span style="left: 0">원인 1 · 250</span><span style="left: 50%">원인 2 · 70</span><span style="right: 0">기타 · 180</span></div>
               <div class="tk-q"><p>“권한 범위를 판단하기 어려워 설정을 완료하지 못했습니다.”</p><span>권한 설정 문의 · 9월</span></div>
             </div>
           </div>
         </div>
-        <div class="slide-foot">
-          <span class="fn"><i>[1] 레코딩 = 세션 레코딩 240건, 로그 = 코호트 3 제품 로그</i><i>출처: 인터뷰 24건, 지원 티켓 2026년 7~9월 접수분, 2026.11</i></span>
-          <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
+        <div class="foot">
+          <span class="fn cut soft"><i><sup class="ref">1</sup>레코딩 = 세션 레코딩 240건, 로그 = 코호트 3 제품 로그</i><i>출처: 인터뷰 24건, 지원 티켓 2026년 7~9월 접수분, 2026.11</i></span>
+          <span class="docno on-ink">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
         </div>
       </section>
 
       <!-- 13 · 장 구분 III -->
-      <section class="slide slide--chapter" data-hd-skip>
-        <div class="chap-top" data-anim="fade-in" data-delay="0">
-          <span class="rh-doc"><b>UR-2611</b>제3장 · 제안</span>
-          <span class="rh-meta">라운드 3 · 2026.11 · 내부용</span>
-        </div>
+      <section class="slide chapter split" data-hd-skip>
+        <div class="crop cut" data-n="03" aria-hidden="true"></div>
+        <div class="chap-top"><span class="doc"><b>UR-2611</b>제3장 · 제안</span><span class="date">라운드 3 · 2026.11 · 내부용</span></div>
         <div class="chap-main">
-          <div class="chap-no num" data-anim="fade-in" data-delay="1">03</div>
-          <div class="dbl" style="width: 12cqw" data-anim="reveal-right" data-delay="2"></div>
-          <h1 class="h1" data-anim="fade-up" data-delay="2">첫 문서 작성을 앞당기고<br />초대를 직후에 배치해야 함</h1>
-          <p class="lead" data-anim="fade-up" data-delay="3">설정 9단계를 역할별 3단계로 줄이고, 개선안 5개의 우선순위를 영향과 공수로 정해 2단계로 출시함. 2차 출시는 1차 실험 판정 뒤에 진행함.</p>
-          <div class="chap-fig" data-anim="fade-up" data-delay="4"><div><b>3<small>단계</small></b><span>제안 설정 경로</span></div><div><b>1.5<small>분</small></b><span>첫 가치 도달 목표</span></div><div><b>34<small>%</small></b><span>90일 리텐션 목표(상한)</span></div></div>
+          <h1 class="h1">첫 문서 작성을 앞당기고<br />초대를 직후에 배치해야 함</h1>
+          <p class="lead">설정 9단계를 역할별 3단계로 줄이고, 개선안 5개의 우선순위를 영향과 공수로 정해 2단계로 출시함. 2차 출시는 1차 실험 판정 뒤에 진행함.</p>
+          <div class="chap-fig"><div><b>3<small>단계</small></b><span>제안 설정 경로</span></div><div><b>1.5<small>분</small></b><span>첫 가치 도달 목표</span></div><div><b>34<small>%</small></b><span>90일 리텐션 목표(상한)</span></div></div>
         </div>
-        <div class="toc" data-anim="fade-up" data-delay="3">
+        <div class="toc on-ink">
           <div class="toc-item"><div class="toc-h"><b>I</b>맥락과 방법</div><p>이탈률 추이, 조사 설계, 참가자 구성</p></div>
           <div class="toc-item"><div class="toc-h"><b>II</b>발견</div><p>설정 퍼널, 참가자 발언, 관찰 빈도, 핵심 행동, 원인 구조</p></div>
-          <div class="toc-item on"><div class="toc-h"><b>III</b>제안</div><p>설정 경로 비교, 개선안 우선순위, 기대 효과, 출시 일정</p></div>
+          <div class="toc-item on-paper"><div class="toc-h"><b>III</b>제안</div><p>설정 경로 비교, 개선안 우선순위, 기대 효과, 출시 일정</p></div>
         </div>
-        <div class="chap-foot" data-anim="fade-in" data-delay="4">
-          <span class="fn">제안 수치는 목표이며 1차 실험 결과로 2027년 2월 22일에 다시 판정함</span>
-          <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
-        </div>
+        <div class="chap-foot"><span class="fn">제안 수치는 목표이며 1차 실험 결과로 2027년 2월 22일에 다시 판정함</span><span class="docno on-ink">플로노트 리서치팀 · 문서 <b>UR-2611</b></span></div>
       </section>
 
-      <section class="slide slide--compare has-hd">
-        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
-          <span class="rh-doc"><b>UR-2611</b><b style="margin-right:0.5em">III</b>제안 · 설정 경로</span>
-          <div class="prog"><span>I 맥락과 방법</span><span>II 발견</span><span class="on">III 제안</span></div>
-          <span class="rh-meta">라운드 3 · 2026.11 · 내부용</span>
-        </div>
+      <section class="slide has-hd">
+        <div class="band"><span class="doc"><span><b>UR-2611</b><b>III</b>제안 · 설정 경로</span></span><span class="part">I 맥락과 방법</span><span class="part">II 발견</span><span class="part on">III 제안</span><span class="date">라운드 3 · 2026.11 · 내부용</span></div>
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">9단계 설정을 역할별 3단계 경로로 줄여야 함</h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">현재 설정과 제안 경로 비교(단계, 단계별 소요 시간, 첫 가치 도달 시간)</p>
+          <h2 class="h2 cut" data-hd="title">9단계 설정을 역할별 3단계 경로로 줄여야 함</h2>
+          <p class="hd-sub cut" data-hd="sub">현재 설정과 제안 경로 비교(단계, 단계별 소요 시간, 첫 가치 도달 시간)</p>
         </header>
         <div class="slide-body" data-hd="body">
           <!-- 소요 시간 막대 폭 = 시간(분) ÷ 6.4 × 100%. 현재 합계 0.3 + 0.6 + 0.4 + 0.7 + 1.1 + 1.4 + 0.5 + 0.6 + 0.8 = 6.4분, 제안 0.3 + 0.5 + 0.7 = 1.5분 -->
-          <div data-anim="fade-up" data-delay="2">
+          <div>
             <div class="cmp">
               <div class="cmp-l"><b>현재 9단계</b><span>순서 고정, 모든 사용자 같은 경로</span></div>
               <div class="st"><b>1</b><span>계정 만들기</span><em>0.3분</em></div><div class="st"><b>2</b><span>프로필 입력</span><em>0.6분</em></div><div class="st"><b>3</b><span>작업공간 이름</span><em>0.4분</em></div><div class="st"><b>4</b><span>템플릿 고르기</span><em>0.7분</em></div><div class="st"><b>5</b><span>외부 도구 연동</span><em>1.1분</em></div><div class="st x"><b>6</b><span>권한과 공유 설정</span><em>1.4분<br>41% 이탈</em></div><div class="st"><b>7</b><span>알림 설정</span><em>0.5분</em></div><div class="st"><b>8</b><span>팀원 초대</span><em>0.6분</em></div><div class="st"><b>9</b><span>첫 문서 만들기</span><em>0.8분</em></div>
@@ -1013,41 +895,37 @@
               <div class="st p"><b>3</b><span>첫 문서 저장</span><em>0.7분</em></div>
             </div>
             <div class="tbar">
-              <span>첫 가치 도달 · 현재<span class="fr">[1]</span></span><div class="tbar-t"><i style="width: 100%; background: var(--c-k4)"></i><b>6.4분</b></div>
-              <span>첫 가치 도달 · 제안</span><div class="tbar-t"><i style="width: 23.4%; background: var(--c-fg)"></i><b>1.5분(90초)</b></div>
+              <span>첫 가치 도달 · 현재<sup class="ref">1</sup></span><div class="tbar-t"><i style="width: 100%; background: var(--idle)"></i><b>6.4분</b></div>
+              <span>첫 가치 도달 · 제안</span><div class="tbar-t"><i style="width: 23.4%; background: var(--on)"></i><b>1.5분(90초)</b></div>
             </div>
             <div class="kstrip">
-              <div><span>단계 수</span><b>9에서 <em>3</em></b><p>나머지 6단계는 자동 처리하거나 이후로 연기함<span class="fr">[2]</span></p></div>
+              <div><span>단계 수</span><b>9에서 <em>3</em></b><p>나머지 6단계는 자동 처리하거나 이후로 연기함<sup class="ref">2</sup></p></div>
               <div><span>사용자 선택 항목</span><b>23개에서 <em>4개</em></b><p>역할 4종 중 하나를 선택하면 경로가 결정됨</p></div>
               <div><span>첫 가치 도달</span><b>6.4분에서 <em>1.5분</em></b><p>프로토타입 테스트 5명의 중앙값 1.4분</p></div>
               <div><span>초대 노출 위치</span><b>8단계에서 <em>첫 문서 직후</em></b><p>첫 문서를 저장한 사용자 전원에게 노출함</p></div>
             </div>
           </div>
         </div>
-        <div class="slide-foot">
-          <span class="fn"><i>[1] 소요 시간은 레코딩 240건 중앙값</i><i>[2] 남는 3구간 통과율 곱 94% × 91% × 94% = 약 80%, 완료율 목표 70%의 근거</i><i>출처: 화면 분석, 테스트 5명, 2026.11</i></span>
+        <div class="foot">
+          <span class="fn cut soft"><i><sup class="ref">1</sup>소요 시간은 레코딩 240건 중앙값</i><i><sup class="ref">2</sup>남는 3구간 통과율 곱 94% × 91% × 94% = 약 80%, 완료율 목표 70%의 근거</i><i>출처: 화면 분석, 테스트 5명, 2026.11</i></span>
           <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
         </div>
       </section>
 
-      <section class="slide slide--priority has-hd">
-        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
-          <span class="rh-doc"><b>UR-2611</b><b style="margin-right:0.5em">III</b>제안 · 우선순위</span>
-          <div class="prog"><span>I 맥락과 방법</span><span>II 발견</span><span class="on">III 제안</span></div>
-          <span class="rh-meta">라운드 3 · 2026.11 · 내부용</span>
-        </div>
+      <section class="slide has-hd">
+        <div class="band"><span class="doc"><span><b>UR-2611</b><b>III</b>제안 · 우선순위</span></span><span class="part">I 맥락과 방법</span><span class="part">II 발견</span><span class="part on">III 제안</span><span class="date">라운드 3 · 2026.11 · 내부용</span></div>
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">개선안 5개 중 설정 단계 축소를 가장 먼저 진행함</h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">개선안별 기대 영향과 개발 공수(영향 1~5점, 공수 주, 근거 참가자 수)</p>
+          <h2 class="h2 cut" data-hd="title">개선안 5개 중 설정 단계 축소를 가장 먼저 진행함</h2>
+          <p class="hd-sub cut" data-hd="sub">개선안별 기대 영향과 개발 공수(영향 1~5점, 공수 주, 근거 참가자 수)</p>
         </header>
         <div class="slide-body" data-hd="body">
           <!-- 산점도. 눈금: x = 70 + 공수(주) × 65 (0주 = 70, 8주 = 590), y = 420 - 영향 점수 × 76 (0점 = 420, 5점 = 40). 점선은 공수 3주, 영향 3점 -->
-          <div class="two" style="grid-template-columns: 38.75cqw 1fr" data-anim="fade-up" data-delay="2">
-            <div class="chart"><svg viewBox="0 0 620 470" style="width: 38.75cqw; height: 29.375cqw" role="img" aria-label="개선안별 영향과 공수"><rect x="70" y="40" width="195" height="152" fill="#dedcc0" opacity="0.7"/><line x1="70" x2="590" y1="420" y2="420" stroke="#1a1a16" stroke-width="1.5"/><text x="58" y="425" text-anchor="end" font-size="15" fill="#5e5e54">0</text><line x1="70" x2="590" y1="344" y2="344" stroke="#cfcdb4" stroke-width="1"/><text x="58" y="349" text-anchor="end" font-size="15" fill="#5e5e54">1</text><line x1="70" x2="590" y1="268" y2="268" stroke="#cfcdb4" stroke-width="1"/><text x="58" y="273" text-anchor="end" font-size="15" fill="#5e5e54">2</text><line x1="70" x2="590" y1="192" y2="192" stroke="#cfcdb4" stroke-width="1"/><text x="58" y="197" text-anchor="end" font-size="15" fill="#5e5e54">3</text><line x1="70" x2="590" y1="116" y2="116" stroke="#cfcdb4" stroke-width="1"/><text x="58" y="121" text-anchor="end" font-size="15" fill="#5e5e54">4</text><line x1="70" x2="590" y1="40" y2="40" stroke="#cfcdb4" stroke-width="1"/><text x="58" y="45" text-anchor="end" font-size="15" fill="#5e5e54">5</text><text x="70" y="446" text-anchor="middle" font-size="15" fill="#5e5e54">0주</text><text x="200" y="446" text-anchor="middle" font-size="15" fill="#5e5e54">2주</text><text x="330" y="446" text-anchor="middle" font-size="15" fill="#5e5e54">4주</text><text x="460" y="446" text-anchor="middle" font-size="15" fill="#5e5e54">6주</text><text x="590" y="446" text-anchor="middle" font-size="15" fill="#5e5e54">8주</text><line x1="70" x2="70" y1="40" y2="420" stroke="#1a1a16" stroke-width="1.5"/><line x1="265" x2="265" y1="40" y2="420" stroke="#8a8a80" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="70" x2="590" y1="192" y2="192" stroke="#8a8a80" stroke-width="1.5" stroke-dasharray="5 4"/><text x="80" y="62" font-size="15" font-weight="800" fill="#1a1a16">빠른 개선</text><text x="80" y="404" font-size="15" fill="#5e5e54">점선 기준: 공수 3주, 영향 3점</text><text x="580" y="62" text-anchor="end" font-size="15" font-weight="800" fill="#1a1a16">핵심 과제</text><text x="580" y="404" text-anchor="end" font-size="15" font-weight="600" fill="#5e5e54">재검토</text><text x="330" y="468" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a16">개발 공수(주)</text><text x="16" y="230" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a16" transform="rotate(-90 16 230)">기대 영향(1~5점)</text><circle cx="460" cy="70.4" r="19" fill="#1a1a16" stroke="#1a1a16" stroke-width="2"/><text x="460" y="76.4" text-anchor="middle" font-size="17" font-weight="800" fill="#fafadf">1</text><rect x="330" y="124" width="260" height="44" fill="#fafadf"/><text x="460" y="142" text-anchor="middle" font-size="15" font-weight="800" fill="#1a1a16">설정 3단계 재설계</text><text x="460" y="161" text-anchor="middle" font-size="15" fill="#5e5e54">4.6점 · 6주, 다른 개선안의 바탕</text><circle cx="200" cy="131.2" r="19" fill="#fafadf" stroke="#1a1a16" stroke-width="2"/><text x="200" y="137.2" text-anchor="middle" font-size="17" font-weight="800" fill="#1a1a16">2</text><circle cx="135" cy="123.6" r="19" fill="#fafadf" stroke="#1a1a16" stroke-width="2"/><text x="135" y="129.6" text-anchor="middle" font-size="17" font-weight="800" fill="#1a1a16">3</text><circle cx="232.5" cy="176.8" r="19" fill="#fafadf" stroke="#1a1a16" stroke-width="2"/><text x="232.5" y="182.8" text-anchor="middle" font-size="17" font-weight="800" fill="#1a1a16">4</text><circle cx="135" cy="260.4" r="19" fill="#fafadf" stroke="#1a1a16" stroke-width="2"/><text x="135" y="266.4" text-anchor="middle" font-size="17" font-weight="800" fill="#1a1a16">5</text></svg></div>
+          <div class="two" style="grid-template-columns: 38.75cqw 1fr">
+            <div class="chart"><svg viewBox="0 0 620 470" style="width: 38.75cqw; height: 29.375cqw" role="img" aria-label="개선안별 영향과 공수"><line x1="70" x2="590" y1="420" y2="420" stroke="#0E1013" stroke-width="1.5"/><text x="58" y="425" text-anchor="end" font-size="15" fill="#555B63">0</text><line x1="70" x2="590" y1="344" y2="344" stroke="#878E96" stroke-width="1"/><text x="58" y="349" text-anchor="end" font-size="15" fill="#555B63">1</text><line x1="70" x2="590" y1="268" y2="268" stroke="#878E96" stroke-width="1"/><text x="58" y="273" text-anchor="end" font-size="15" fill="#555B63">2</text><line x1="70" x2="590" y1="192" y2="192" stroke="#878E96" stroke-width="1"/><text x="58" y="197" text-anchor="end" font-size="15" fill="#555B63">3</text><line x1="70" x2="590" y1="116" y2="116" stroke="#878E96" stroke-width="1"/><text x="58" y="121" text-anchor="end" font-size="15" fill="#555B63">4</text><line x1="70" x2="590" y1="40" y2="40" stroke="#878E96" stroke-width="1"/><text x="58" y="45" text-anchor="end" font-size="15" fill="#555B63">5</text><text x="70" y="446" text-anchor="middle" font-size="15" fill="#555B63">0주</text><text x="200" y="446" text-anchor="middle" font-size="15" fill="#555B63">2주</text><text x="330" y="446" text-anchor="middle" font-size="15" fill="#555B63">4주</text><text x="460" y="446" text-anchor="middle" font-size="15" fill="#555B63">6주</text><text x="590" y="446" text-anchor="middle" font-size="15" fill="#555B63">8주</text><line x1="70" x2="70" y1="40" y2="420" stroke="#0E1013" stroke-width="1.5"/><line x1="265" x2="265" y1="40" y2="420" stroke="#878E96" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="70" x2="590" y1="192" y2="192" stroke="#878E96" stroke-width="1.5" stroke-dasharray="5 4"/><text x="80" y="62" font-size="15" font-weight="800" fill="#0E1013">빠른 개선</text><text x="80" y="404" font-size="15" fill="#555B63">점선 기준: 공수 3주, 영향 3점</text><text x="580" y="62" text-anchor="end" font-size="15" font-weight="800" fill="#0E1013">핵심 과제</text><text x="580" y="404" text-anchor="end" font-size="15" font-weight="600" fill="#555B63">재검토</text><text x="330" y="468" text-anchor="middle" font-size="15" font-weight="700" fill="#0E1013">개발 공수(주)</text><text x="16" y="230" text-anchor="middle" font-size="15" font-weight="700" fill="#0E1013" transform="rotate(-90 16 230)">기대 영향(1~5점)</text><circle cx="460" cy="70.4" r="19" fill="#0E1013" stroke="#0E1013" stroke-width="2"/><text x="460" y="76.4" text-anchor="middle" font-size="17" font-weight="800" fill="#F7F8F9">1</text><rect x="330" y="124" width="260" height="44" fill="#F7F8F9"/><text x="460" y="142" text-anchor="middle" font-size="15" font-weight="800" fill="#0E1013">설정 3단계 재설계</text><text x="460" y="161" text-anchor="middle" font-size="15" fill="#555B63">4.6점 · 6주, 다른 개선안의 바탕</text><circle cx="200" cy="131.2" r="19" fill="#F7F8F9" stroke="#0E1013" stroke-width="2"/><text x="200" y="137.2" text-anchor="middle" font-size="17" font-weight="800" fill="#0E1013">2</text><circle cx="135" cy="123.6" r="19" fill="#F7F8F9" stroke="#0E1013" stroke-width="2"/><text x="135" y="129.6" text-anchor="middle" font-size="17" font-weight="800" fill="#0E1013">3</text><circle cx="232.5" cy="176.8" r="19" fill="#F7F8F9" stroke="#0E1013" stroke-width="2"/><text x="232.5" y="182.8" text-anchor="middle" font-size="17" font-weight="800" fill="#0E1013">4</text><circle cx="135" cy="260.4" r="19" fill="#F7F8F9" stroke="#0E1013" stroke-width="2"/><text x="135" y="266.4" text-anchor="middle" font-size="17" font-weight="800" fill="#0E1013">5</text></svg></div>
             <table class="tbl pri">
-              <thead><tr><th>순위<span class="fr">[4]</span></th><th>개선안</th><th class="r">근거<span class="fr">[1]</span></th><th class="r">영향<span class="fr">[2]</span></th><th class="r">공수</th><th>선행 조건<span class="fr">[3]</span></th></tr></thead>
+              <thead><tr><th>순위<sup class="ref">4</sup></th><th>개선안</th><th class="r">근거<sup class="ref">1</sup></th><th class="r">영향<sup class="ref">2</sup></th><th class="r">공수</th><th>선행 조건<sup class="ref">3</sup></th></tr></thead>
               <tbody>
-                <tr class="hi"><td class="no">1</td><td class="t"><b>설정 3단계 재설계</b><small>역할 선택, 예시 문서, 첫 문서 저장</small></td><td class="r">14/24</td><td class="r">4.6</td><td class="r">6주</td><td>없음</td></tr>
+                <tr class="hi on-ink"><td class="no">1</td><td class="t"><b>설정 3단계 재설계</b><small>역할 선택, 예시 문서, 첫 문서 저장</small></td><td class="r">14/24</td><td class="r">4.6</td><td class="r">6주</td><td>없음</td></tr>
                 <tr><td class="no">2</td><td class="t"><b>역할별 시작 안내</b><small>첫날 "여기서 시작" 카드 1장</small></td><td class="r">17/24</td><td class="r">3.8</td><td class="r">2주</td><td>1번 화면</td></tr>
                 <tr><td class="no">3</td><td class="t"><b>첫 문서 직후 초대</b><small>저장 직후 팀원 초대 한 화면</small></td><td class="r">13/24</td><td class="r">3.9</td><td class="r">1주</td><td>1번 화면</td></tr>
                 <tr><td class="no">4</td><td class="t"><b>예시 문서 먼저 보기</b><small>투어 대신 완성 예시 3종</small></td><td class="r">11/24</td><td class="r">3.2</td><td class="r">2.5주</td><td>없음</td></tr>
@@ -1056,38 +934,34 @@
             </table>
           </div>
         </div>
-        <div class="slide-foot">
-          <span class="fn"><i>[1] 겨냥한 10장 관찰 항목의 참가자 수</i><i>[2] 두 팀의 1~5점 평균</i><i>[3] 2, 3번은 1번 화면을 기반으로 함</i><i>[4] 선행 과제 1번 우선, 나머지는 근거 참가자 수 순</i><i>출처: 워크숍, 2026.11.18</i></span>
+        <div class="foot">
+          <span class="fn cut soft"><i><sup class="ref">1</sup>겨냥한 10장 관찰 항목의 참가자 수</i><i><sup class="ref">2</sup>두 팀의 1~5점 평균</i><i><sup class="ref">3</sup>2, 3번은 1번 화면을 기반으로 함</i><i><sup class="ref">4</sup>선행 과제 1번 우선, 나머지는 근거 참가자 수 순</i><i>출처: 워크숍, 2026.11.18</i></span>
           <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
         </div>
       </section>
 
-      <section class="slide slide--impact has-hd">
-        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
-          <span class="rh-doc"><b>UR-2611</b><b style="margin-right:0.5em">III</b>제안 · 기대 효과</span>
-          <div class="prog"><span>I 맥락과 방법</span><span>II 발견</span><span class="on">III 제안</span></div>
-          <span class="rh-meta">라운드 3 · 2026.11 · 내부용</span>
-        </div>
+      <section class="slide split has-hd" style="--side: 44cqw">
+        <div class="band"><span class="doc"><span><b>UR-2611</b><b>III</b>제안 · 기대 효과</span></span><span class="part">I 맥락과 방법</span><span class="part">II 발견</span><span class="part on">III 제안</span><span class="date">라운드 3 · 2026.11 · 내부용</span></div>
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">90일 리텐션 목표는 29~34%이며 34%는 상한 가정임</h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">가입 분기별 90일 리텐션 실적과 목표(%), 목표 산식과 가정별 민감도</p>
+          <h2 class="h2 cut" data-hd="title">90일 리텐션 목표는 29~34%이며 34%는 상한 가정임</h2>
+          <p class="hd-sub cut" data-hd="sub">가입 분기별 90일 리텐션 실적과 목표(%), 목표 산식과 가정별 민감도</p>
         </header>
         <div class="slide-body" data-hd="body">
           <!-- 막대. 눈금: y = 420 - 리텐션(%) × 9 (0% = 420, 40% = 60). 목표 = 완료율 × 56% + (1 - 완료율) × 14%. 하한 = 0.18 × 56 + 0.30 × 40 + 0.52 × 14 = 29.4%(y 155) -->
-          <div class="two" style="grid-template-columns: 40cqw 1fr" data-anim="fade-up" data-delay="2">
+          <div class="two">
             <div class="chart">
-              <div class="legend"><span><i class="sq" style="background: var(--c-k4)"></i>실적</span><span><i class="sq" style="background: var(--c-fg)"></i>최근 분기</span><span><i class="sq" style="border: 2px solid var(--c-fg); background: repeating-linear-gradient(135deg, var(--c-fg) 0 2px, transparent 2px 5px)"></i>목표</span></div>
-              <svg viewBox="0 0 640 470" style="width: 40cqw; height: 29.375cqw" role="img" aria-label="가입 분기별 90일 리텐션과 목표"><defs><pattern id="h16" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fafadf"/><rect width="2.4" height="7" fill="#1a1a16"/></pattern></defs><line x1="70" x2="630" y1="420" y2="420" stroke="#1a1a16" stroke-width="1.5"/><text x="58" y="425" text-anchor="end" font-size="15" fill="#5e5e54">0%</text><line x1="70" x2="630" y1="330" y2="330" stroke="#cfcdb4" stroke-width="1"/><text x="58" y="335" text-anchor="end" font-size="15" fill="#5e5e54">10%</text><line x1="70" x2="630" y1="240" y2="240" stroke="#cfcdb4" stroke-width="1"/><text x="58" y="245" text-anchor="end" font-size="15" fill="#5e5e54">20%</text><line x1="70" x2="630" y1="150" y2="150" stroke="#cfcdb4" stroke-width="1"/><text x="58" y="155" text-anchor="end" font-size="15" fill="#5e5e54">30%</text><line x1="70" x2="630" y1="60" y2="60" stroke="#cfcdb4" stroke-width="1"/><text x="58" y="65" text-anchor="end" font-size="15" fill="#5e5e54">40%</text><rect x="90" y="141" width="96" height="279" fill="#b5b39e"/><text x="138" y="129" text-anchor="middle" font-size="24" font-weight="600" fill="#1a1a16">31%</text><text x="138" y="446" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a16">코호트 1</text><text x="138" y="465" text-anchor="middle" font-size="15" fill="#5e5e54">2025년 4분기</text><rect x="240" y="186" width="96" height="234" fill="#b5b39e"/><text x="288" y="174" text-anchor="middle" font-size="24" font-weight="600" fill="#1a1a16">26%</text><text x="288" y="446" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a16">코호트 2</text><text x="288" y="465" text-anchor="middle" font-size="15" fill="#5e5e54">2026년 1분기</text><rect x="390" y="222" width="96" height="198" fill="#1a1a16"/><text x="438" y="210" text-anchor="middle" font-size="24" font-weight="800" fill="#1a1a16">22%</text><text x="438" y="446" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a16">코호트 3</text><text x="438" y="465" text-anchor="middle" font-size="15" fill="#5e5e54">2026년 2분기</text><rect x="540" y="114" width="96" height="306" fill="url(#h16)" stroke="#1a1a16" stroke-width="2"/><text x="588" y="102" text-anchor="middle" font-size="24" font-weight="800" fill="#1a1a16">34%</text><text x="588" y="446" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a16">목표</text><text x="588" y="465" text-anchor="middle" font-size="15" fill="#5e5e54">2027년 2분기</text><line x1="396" x2="540" y1="222" y2="222" stroke="#1a1a16" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="514" x2="514" y1="222" y2="116" stroke="#1a1a16" stroke-width="1.5"/><path d="M 509 124 L 514 115 L 519 124" fill="none" stroke="#1a1a16" stroke-width="1.5"/><text x="506" y="174" text-anchor="end" font-size="17" font-weight="800" fill="#1a1a16">+12%p</text><line x1="540" x2="636" y1="155.8" y2="155.8" stroke="#1a1a16" stroke-width="3"/><rect x="551" y="163.8" width="74" height="24" fill="#fafadf"/><text x="588" y="181.8" text-anchor="middle" font-size="15" font-weight="800" fill="#1a1a16">하한 29%</text></svg>
+              <div class="legend"><span><i class="sq" style="background: var(--idle)"></i>실적</span><span><i class="sq" style="background: var(--on)"></i>최근 분기</span><span><i class="sq" style="border: 2px solid var(--on); background: repeating-linear-gradient(135deg, var(--on) 0 2px, transparent 2px 5px)"></i>목표</span></div>
+              <svg viewBox="0 0 640 470" style="width: 40cqw; height: 29.375cqw" role="img" aria-label="가입 분기별 90일 리텐션과 목표"><defs><pattern id="h16" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#F7F8F9"/><rect width="2.4" height="7" fill="#0E1013"/></pattern></defs><line x1="70" x2="630" y1="420" y2="420" stroke="#0E1013" stroke-width="1.5"/><text x="58" y="425" text-anchor="end" font-size="15" fill="#555B63">0%</text><line x1="70" x2="630" y1="330" y2="330" stroke="#878E96" stroke-width="1"/><text x="58" y="335" text-anchor="end" font-size="15" fill="#555B63">10%</text><line x1="70" x2="630" y1="240" y2="240" stroke="#878E96" stroke-width="1"/><text x="58" y="245" text-anchor="end" font-size="15" fill="#555B63">20%</text><line x1="70" x2="630" y1="150" y2="150" stroke="#878E96" stroke-width="1"/><text x="58" y="155" text-anchor="end" font-size="15" fill="#555B63">30%</text><line x1="70" x2="630" y1="60" y2="60" stroke="#878E96" stroke-width="1"/><text x="58" y="65" text-anchor="end" font-size="15" fill="#555B63">40%</text><rect x="90" y="141" width="96" height="279" fill="#878E96"/><text x="138" y="129" text-anchor="middle" font-size="24" font-weight="600" fill="#0E1013">31%</text><text x="138" y="446" text-anchor="middle" font-size="15" font-weight="700" fill="#0E1013">코호트 1</text><text x="138" y="465" text-anchor="middle" font-size="15" fill="#555B63">2025년 4분기</text><rect x="240" y="186" width="96" height="234" fill="#878E96"/><text x="288" y="174" text-anchor="middle" font-size="24" font-weight="600" fill="#0E1013">26%</text><text x="288" y="446" text-anchor="middle" font-size="15" font-weight="700" fill="#0E1013">코호트 2</text><text x="288" y="465" text-anchor="middle" font-size="15" fill="#555B63">2026년 1분기</text><rect x="390" y="222" width="96" height="198" fill="#0E1013"/><text x="438" y="210" text-anchor="middle" font-size="24" font-weight="800" fill="#0E1013">22%</text><text x="438" y="446" text-anchor="middle" font-size="15" font-weight="700" fill="#0E1013">코호트 3</text><text x="438" y="465" text-anchor="middle" font-size="15" fill="#555B63">2026년 2분기</text><rect x="540" y="114" width="96" height="306" fill="url(#h16)" stroke="#0E1013" stroke-width="2"/><text x="588" y="102" text-anchor="middle" font-size="24" font-weight="800" fill="#0E1013">34%</text><text x="588" y="446" text-anchor="middle" font-size="15" font-weight="700" fill="#0E1013">목표</text><text x="588" y="465" text-anchor="middle" font-size="15" fill="#555B63">2027년 2분기</text><line x1="396" x2="540" y1="222" y2="222" stroke="#0E1013" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="514" x2="514" y1="222" y2="116" stroke="#0E1013" stroke-width="1.5"/><path d="M 509 124 L 514 115 L 519 124" fill="none" stroke="#0E1013" stroke-width="1.5"/><text x="506" y="174" text-anchor="end" font-size="17" font-weight="800" fill="#0E1013">+12%p</text><line x1="540" x2="636" y1="155.8" y2="155.8" stroke="#0E1013" stroke-width="3"/><rect x="551" y="163.8" width="74" height="24" fill="#F7F8F9"/><text x="588" y="181.8" text-anchor="middle" font-size="15" font-weight="800" fill="#0E1013">하한 29%</text></svg>
             </div>
-            <div style="display: flex; flex-direction: column; justify-content: flex-start; gap: 5cqh">
+            <div class="side on-ink" style="justify-content: space-between">
               <div class="calc">
                 <div class="calc-r"><span>48시간 핵심 행동 완료율<small>개선안 1~3이 직접 올림</small></span><b>18%에서 48%</b></div>
-                <div class="calc-r"><span>완료자와 미완료자의 90일 리텐션<small>새 완료자도 현재 완료자와 같다고 가정(상한)</small></span><b>56%, 14%<span class="fr">[1]</span></b></div>
+                <div class="calc-r"><span>완료자와 미완료자의 90일 리텐션<small>새 완료자도 현재 완료자와 같다고 가정(상한)</small></span><b>56%, 14%<sup class="ref">1</sup></b></div>
                 <div class="calc-r"><span>산식<small>0.48 × 56 + 0.52 × 14</small></span><b>26.9 + 7.3 = 34.2%</b></div>
-                <div class="calc-r eq"><span><b style="font-size: var(--sz-body); font-weight: 800">목표 리텐션</b><small>2027년 2분기 가입자. 상한 가정, 하한 29%</small></span><b>34%</b></div>
+                <div class="calc-r eq on-paper"><span><b style="font-size: var(--sz-body); font-weight: 800">목표 리텐션</b><small>2027년 2분기 가입자. 상한 가정, 하한 29%</small></span><b>34%</b></div>
               </div>
               <div>
-                <div class="blk-h">새 완료자의 리텐션 가정별 목표(완료율 48%)<span>민감도<span class="fr">[2]</span></span></div>
+                <div class="blk-h">새 완료자의 리텐션 가정별 목표(완료율 48%)<span>민감도<sup class="ref">2</sup></span></div>
                 <!-- 민감도 막대 폭(cqw) = 리텐션(%) × 0.55. 목표 = (18 × 56 + 30 × 새 완료자 리텐션 + 52 × 14) ÷ 100 -->
                 <div class="sens"><span>완료율 18%<small>기준</small></span><i style="width: 11.9cqw"></i><b>22%</b><em>실적 22%</em></div>
                 <div class="sens"><span>새 완료자 40%<small>하한</small></span><i style="width: 16.1cqw"></i><b>29%</b><em>+7%p</em></div>
@@ -1097,25 +971,21 @@
             </div>
           </div>
         </div>
-        <div class="slide-foot">
-          <span class="fn"><i>[1] 현재 산식 0.18 × 56 + 0.82 × 14 = 21.6%, 실적 22%</i><i>[2] 새 완료자 = 새로 완료하게 될 30%p, 하한도 코호트 2의 26%보다 높음</i><i>출처: 제품 로그, 리서치팀 추정, 2026.11</i></span>
-          <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
+        <div class="foot">
+          <span class="fn cut soft"><i><sup class="ref">1</sup>현재 산식 0.18 × 56 + 0.82 × 14 = 21.6%, 실적 22%</i><i><sup class="ref">2</sup>새 완료자 = 새로 완료하게 될 30%p, 하한도 코호트 2의 26%보다 높음</i><i>출처: 제품 로그, 리서치팀 추정, 2026.11</i></span>
+          <span class="docno on-ink">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
         </div>
       </section>
 
-      <section class="slide slide--gantt has-hd">
-        <div class="slide-chrome" data-anim="fade-in" data-delay="0">
-          <span class="rh-doc"><b>UR-2611</b><b style="margin-right:0.5em">III</b>제안 · 출시 일정</span>
-          <div class="prog"><span>I 맥락과 방법</span><span>II 발견</span><span class="on">III 제안</span></div>
-          <span class="rh-meta">라운드 3 · 2026.11 · 내부용</span>
-        </div>
+      <section class="slide has-hd">
+        <div class="band"><span class="doc"><span><b>UR-2611</b><b>III</b>제안 · 출시 일정</span></span><span class="part">I 맥락과 방법</span><span class="part">II 발견</span><span class="part on">III 제안</span><span class="date">라운드 3 · 2026.11 · 내부용</span></div>
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">12월 14일에 착수하고 2월 22일 판정 뒤 2차 출시함</h2>
-          <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">개선안별 개발, 실험, 출시 일정(주 단위, 2026년 12월~2027년 3월)</p>
+          <h2 class="h2 cut" data-hd="title">12월 14일에 착수하고 2월 22일 판정 뒤 2차 출시함</h2>
+          <p class="hd-sub cut" data-hd="sub">개선안별 개발, 실험, 출시 일정(주 단위, 2026년 12월~2027년 3월)</p>
         </header>
         <div class="slide-body" data-hd="body">
           <!-- 간트. 칸 하나 = 1주(12칸). 막대 left(%) = (시작 주 - 1) ÷ 12 × 100, width(%) = 기간(주) ÷ 12 × 100. 마일스톤 left(%) = (주 - 1 + 요일 ÷ 7) ÷ 12 × 100. 실험 1.25~2.21 = 4주, 4번 개발 2.5주 = 20.8% -->
-          <div data-anim="fade-up" data-delay="2">
+          <div>
             <div class="gantt">
               <div class="g-m" style="border-left: 0"></div><div class="g-m" style="grid-column: span 3">2026년 12월</div><div class="g-m" style="grid-column: span 4">2027년 1월</div><div class="g-m" style="grid-column: span 4">2027년 2월</div><div class="g-m">3월</div>
               <div class="g-w" style="border-left: 0; padding-left: 0">개선안</div><div class="g-w">1주<small>12.14</small></div><div class="g-w">2주<small>12.21</small></div><div class="g-w">3주<small>12.28</small></div><div class="g-w">4주<small>1.04</small></div><div class="g-w">5주<small>1.11</small></div><div class="g-w">6주<small>1.18</small></div><div class="g-w">7주<small>1.25</small></div><div class="g-w">8주<small>2.01</small></div><div class="g-w">9주<small>2.08</small></div><div class="g-w">10주<small>2.15</small></div><div class="g-w">11주<small>2.22</small></div><div class="g-w">12주<small>3.01</small></div>
@@ -1124,173 +994,76 @@
               <div class="g-lab"><span><span class="nt">3</span>첫 문서 직후 초대</span><small>1번의 저장 화면 뒤</small></div><div class="g-cell" style="grid-column: span 12"><div class="g-bar dev" style="left: 41.7%; width: 8.3%">1주</div><div class="g-bar exp" style="left: 50%; width: 33.3%"><span>1차 실험</span></div><div class="g-bar rel" style="left: 83.3%; width: 16.7%">전체 적용</div></div>
               <div class="g-lab"><span><span class="nt">4</span>예시 문서 먼저 보기</span><small>예시 3종 제작 포함</small></div><div class="g-cell" style="grid-column: span 12"><div class="g-bar dev" style="left: 50%; width: 20.8%">개발 2.5주</div><div class="g-bar rel" style="left: 83.3%; width: 16.7%">2차 출시</div></div>
               <div class="g-lab"><span><span class="nt">5</span>단계 맞춤 7일 메일</span><small>메일 4통</small></div><div class="g-cell" style="grid-column: span 12"><div class="g-bar dev" style="left: 58.3%; width: 8.3%">1주</div><div class="g-bar rel" style="left: 83.3%; width: 16.7%">2차 출시</div></div>
-              <div class="g-lab"><span>착수와 판정<span class="fr">[1]</span></span><small>마일스톤</small></div><div class="g-cell" style="grid-column: span 12"><div class="g-ms" style="left: calc(0% + 10px)"></div><div class="g-mt" style="left: calc(0% + 24px)">12.14 개발 착수</div><div class="g-ms" style="left: calc(50% + 10px)"></div><div class="g-mt" style="left: calc(50% + 24px)">1.25 1차 실험 시작</div><div class="g-ms" style="left: calc(83.3% + 10px)"></div><div class="g-mt" style="left: calc(83.3% + 24px)">2.22 판정, 2차 출시</div></div>
+              <div class="g-lab"><span>착수와 판정<sup class="ref">1</sup></span><small>마일스톤</small></div><div class="g-cell" style="grid-column: span 12"><div class="g-ms" style="left: calc(0% + 10px)"></div><div class="g-mt" style="left: calc(0% + 24px)">12.14 개발 착수</div><div class="g-ms" style="left: calc(50% + 10px)"></div><div class="g-mt" style="left: calc(50% + 24px)">1.25 1차 실험 시작</div><div class="g-ms" style="left: calc(83.3% + 10px)"></div><div class="g-mt" style="left: calc(83.3% + 24px)">2.22 판정, 2차 출시</div></div>
             </div>
             <div class="gates">
               <div><b>판정 · 2027년 2월 22일</b><p>48시간 핵심 행동 완료율 <em>30% 이상</em>이면 1~3 전체 적용과 4, 5 출시. 미만이면 1번부터 재설계함</p></div>
-              <div><b>최종 판정 · 2027년 3분기 말(9월 30일)</b><p>2분기 가입자 90일 리텐션을 목표 <em>29~34%</em>와 비교함<span class="fr">[2]</span></p></div>
+              <div><b>최종 판정 · 2027년 3분기 말(9월 30일)</b><p>2분기 가입자 90일 리텐션을 목표 <em>29~34%</em>와 비교함<sup class="ref">2</sup></p></div>
             </div>
           </div>
         </div>
-        <div class="slide-foot">
-          <span class="fn"><i>[1] 먹 막대 개발, 빗금 막대 실험(4, 5는 실험 중 출시하지 않음), 테두리 막대 전체 적용과 2차 출시</i><i>[2] 6월 30일 가입자의 90일째가 9월 28일임</i><i>출처: 제품팀 개발 계획 초안, 2026.11.25</i></span>
+        <div class="foot">
+          <span class="fn cut soft"><i><sup class="ref">1</sup>먹 막대 개발, 빗금 막대 실험(4, 5는 실험 중 출시하지 않음), 테두리 막대 전체 적용과 2차 출시</i><i><sup class="ref">2</sup>6월 30일 가입자의 90일째가 9월 28일임</i><i>출처: 제품팀 개발 계획 초안, 2026.11.25</i></span>
           <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
         </div>
       </section>
 
       <!-- 18 · 마무리. 결정 사항 3개와 다음 일정 -->
-      <section class="slide slide--end" data-hd-skip>
-        <div class="top-row" data-anim="fade-in" data-delay="0">
-          <span class="rh-doc"><b>UR-2611</b>결정 요청 · 12월 10일 제품 리뷰</span>
-          <span class="rh-meta">라운드 3 · 2026.11 · 내부용</span>
+      <section class="slide end split rev" data-hd-skip>
+        <div class="crop" data-n="34" aria-hidden="true"></div>
+        <span class="cv cv-top doc on-ink"><b>UR-2611</b>결정 요청 · 12월 10일 제품 리뷰</span>
+        <span class="cv r cv-top date">라운드 3 · 2026.11 · 내부용</span>
+        <span class="cv cv-kick kicker on-ink">결정 요청</span>
+        <h1 class="cv end-title cut">12월 10일 제품 리뷰에서<br />개선안 1번 착수 결정을 요청함</h1>
+        <div class="cv recap on-ink">
+          <div><b>68%</b><span>코호트 3의 14일 이탈률</span></div>
+          <div><b>41%</b><span>설정 6단계 진입자 이탈</span></div>
+          <div><b>35%</b><span>팀원 초대 단계에 도달한 가입자</span></div>
+          <div><b>22%에서 34%</b><span>90일 리텐션 목표(하한 29%)</span></div>
         </div>
-        <div class="dbl" data-anim="reveal-right" data-delay="1"></div>
-        <div class="end-main">
-          <span class="kicker" data-anim="fade-in" data-delay="1">결정 요청</span>
-          <h1 class="h1" data-anim="fade-up" data-delay="2">12월 10일 제품 리뷰에서 개선안 1번 착수 결정을 요청함</h1>
-          <div class="decide" data-anim="fade-up" data-delay="3">
-            <div><span class="d-no">결정 1</span><div class="d-amt">개선안 1번 착수</div><p>설정 3단계 재설계. 디자이너 1명, 개발자 3명, 개발 6주</p></div>
-            <div><span class="d-no">결정 2</span><div class="d-amt">실험 트래픽 50%</div><p>1월 25일부터 4주 동안 신규 가입의 절반에 개선안 1~3 적용</p></div>
-            <div><span class="d-no">결정 3</span><div class="d-amt">2주 단위 지표 보고</div><p>설정 완료율, 첫 가치 도달 시간, 48시간 핵심 행동 완료율</p></div>
-          </div>
-          <div class="recap" data-anim="fade-in" data-delay="4">
-            <div><b>68%</b><span>코호트 3의 14일 이탈률</span></div>
-            <div><b>41%</b><span>설정 6단계 진입자 이탈</span></div>
-            <div><b>35%</b><span>팀원 초대 단계에 도달한 가입자</span></div>
-            <div><b>22%에서 34%</b><span>90일 리텐션 목표(하한 29%)</span></div>
-          </div>
-          <div class="next" data-anim="fade-in" data-delay="4">
-            <span>다음 일정</span>
-            <div><b>12월 4일</b>전체 보고서 공유</div>
-            <div><b>12월 10일</b>제품 리뷰에서 결정</div>
-            <div><b>12월 14일</b>개선안 1번 개발 착수</div>
-            <div><b>2월 22일</b>1차 실험 판정, 2차 출시</div>
-          </div>
+        <div class="cv r decide">
+          <div><span class="d-no">결정 1</span><div class="d-amt">개선안 1번 착수</div><p>설정 3단계 재설계. 디자이너 1명, 개발자 3명, 개발 6주</p></div>
+          <div><span class="d-no">결정 2</span><div class="d-amt">실험 트래픽 50%</div><p>1월 25일부터 4주 동안 신규 가입의 절반에 개선안 1~3 적용</p></div>
+          <div><span class="d-no">결정 3</span><div class="d-amt">2주 단위 지표 보고</div><p>설정 완료율, 첫 가치 도달 시간, 48시간 핵심 행동 완료율</p></div>
         </div>
-        <div class="end-meta" data-anim="fade-in" data-delay="4">
-          <span class="label muted">문의 research@flownote.example · 사내 메신저 #research</span>
-          <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
+        <div class="cv r next">
+          <span>다음 일정</span>
+          <div><b>12월 4일</b>전체 보고서 공유</div>
+          <div><b>12월 10일</b>제품 리뷰에서 결정</div>
+          <div><b>12월 14일</b>개선안 1번 개발 착수</div>
+          <div><b>2월 22일</b>1차 실험 판정, 2차 출시</div>
         </div>
+        <span class="cv end-mail on-ink">문의 research@flownote.example · 사내 메신저 #research</span>
+        <span class="cv r end-doc docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
       </section>
+</div>
+<script>
+/* 장 넘김: 화살표, 스페이스, PageUp과 PageDown, Home과 End, 무대 좌우 누르기 */
+(function pager() {
+  const stage = document.querySelector('.sl-frame'), pages = Array.from(stage.querySelectorAll('.slide'));
+  const last = pages.length - 1, typing = 'input, textarea, select, [contenteditable="true"]';
+  let at = 0;
+  window.showSlide = n => { at = Math.min(last, Math.max(0, n)); pages.forEach((p, k) => p.classList.toggle('active', k === at)); };
+  const jump = { ArrowRight: () => at + 1, ArrowDown: () => at + 1, PageDown: () => at + 1, ' ': () => at + 1, ArrowLeft: () => at - 1, ArrowUp: () => at - 1, PageUp: () => at - 1, Home: () => 0, End: () => last };
+  document.addEventListener('keydown', ev => {
+    if (!jump[ev.key] || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest?.(typing)) return;
+    if (ev.key === ' ' && ev.target.closest?.('button, a')) return;
+    ev.preventDefault(); window.showSlide(jump[ev.key]());
+  });
+  stage.addEventListener('click', ev => {
+    if (ev.target.closest('.sl-fs, a, button, [role="button"], ' + typing)) return;
+    const box = stage.getBoundingClientRect(); window.showSlide(at + (ev.clientX > box.left + box.width / 2 ? 1 : -1));
+  });
+})();
 
-    </div>
-    <!-- /#deck -->
-
-    <script>
-      (function () {
-        /* ── DOM references ─────────────────────────────────────────────── */
-        const deck = document.getElementById("deck");
-        const slides = Array.from(deck.querySelectorAll(".slide"));
-        const total = slides.length;
-        let current = 0;
-        let isAnimating = false;
-
-        /* ── Size the deck to fit all slides in a single horizontal row ── */
-        deck.style.width = "calc(" + total + " * 100cqw)";
-
-        /* ── goTo: the central navigation function ───────────────────────  */
-        /* 공통 스크롤 모드와 전체화면 전환이 부르는 장 이동(0부터) */
-        window.showSlide = function (i) { isAnimating = false; goTo(i); };
-        function goTo(index) {
-          /* Guard: no double-firing while a transition is running */
-          if (isAnimating) return;
-          if (index < 0 || index >= total) return;
-          if (
-            index === current &&
-            slides[current].classList.contains("is-active")
-          )
-            return;
-
-          isAnimating = true;
-
-          /* Remove active state from the outgoing slide */
-          slides[current].classList.remove("is-active");
-
-          current = index;
-          var slide = slides[current];
-
-          /*
-           * Animation reset: force the browser to forget the current animation
-           * state by setting animation:none, triggering a reflow, then clearing.
-           * This makes re-visiting a slide replay the entrance animation.
-           */
-          slide.querySelectorAll("[data-anim]").forEach(function (el) {
-            el.style.animation = "none";
-            void el.offsetHeight; /* force reflow, critical for reset to work */
-            el.style.animation = "";
-          });
-
-          /* Activate the incoming slide and scroll the deck */
-          slide.classList.add("is-active");
-          deck.style.transform = "translateX(calc(-" + current + " * 100cqw))";
-
-          /* Unlock after the slide transition completes */
-          setTimeout(function () {
-            isAnimating = false;
-          }, 950);
-        }
-
-        /* ── Keyboard navigation ─────────────────────────────────────────  */
-        document.addEventListener("keydown", function (e) {
-          if (
-            e.key === "ArrowRight" ||
-            e.key === " " ||
-            e.key === "ArrowDown"
-          ) {
-            e.preventDefault();
-            goTo(current + 1);
-          }
-          if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-            e.preventDefault();
-            goTo(current - 1);
-          }
-          if (e.key === "Home") goTo(0);
-          if (e.key === "End") goTo(total - 1);
-        });
-
-        /* ── Touch swipe ─────────────────────────────────────────────────  */
-        var touchStartX = 0;
-        document.addEventListener(
-          "touchstart",
-          function (e) {
-            touchStartX = e.touches[0].clientX;
-          },
-          { passive: true },
-        );
-        document.addEventListener(
-          "touchend",
-          function (e) {
-            var dx = e.changedTouches[0].clientX - touchStartX;
-            /* Require at least 40px swipe to trigger navigation */
-            if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
-          },
-          { passive: true },
-        );
-
-        /* ── Mouse wheel ─────────────────────────────────────────────────  */
-        var wheelLocked = false;
-        document.addEventListener(
-          "wheel",
-          function (e) {
-            if (wheelLocked) return;
-            /* Use whichever axis has greater delta */
-            var primary =
-              Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-            goTo(current + (primary > 0 ? 1 : -1));
-            /* Lock for 1 second to prevent runaway scroll */
-            wheelLocked = true;
-            setTimeout(function () {
-              wheelLocked = false;
-            }, 1000);
-          },
-          { passive: true },
-        );
-
-        /* ── Initialize on slide 1 ───────────────────────────────────────  */
-        goTo(0);
-      })();
-    </script>
-  </div>
+/* 인쇄용 반쪽 글자: 경계를 건너는 글자를 왼쪽 색과 오른쪽 색 두 벌로 만들어 둔다. 화면에서는 숨기고 인쇄에서만 쓴다. */
+document.querySelectorAll('.split .cut:not(.crop)').forEach(line => {
+  const whole = document.createElement('span'); whole.className = 'whole'; whole.append(...line.childNodes); line.append(whole);
+  for (const side of ['l', 'r']) {
+    const half = document.createElement('span'); half.className = 'half ' + side; half.ariaHidden = 'true'; half.innerHTML = whole.innerHTML; line.append(half);
+  }
+});
+</script>
 <!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
 <div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
   <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">

@@ -1,11 +1,11 @@
 {
   "slug": "olive-modern",
   "name": "제품 출시 리뷰",
-  "tagline": "올리브 녹색 바탕에 크림 밝은 장과 주황 강조를 쓴 제품 리뷰 디자인입니다. 재단 매트 격자와 자 눈금 머리가 특징이며, 제품 출시 점검, 공방과 디자인 브랜드 보고에 적합합니다.",
+  "tagline": "밝은 올리브 바탕에 자두색 하나로 강조하고, 펼친 포장 상자의 면과 칸으로 값을 읽는 제품 출시 리뷰입니다.",
   "mood": [
-    "따뜻한",
+    "싱그러운",
     "정돈된",
-    "공예적인"
+    "손에 잡히는"
   ],
   "occasion": [
     "디자인 스튜디오 소개서",
@@ -21,24 +21,26 @@
   "formality": "medium",
   "density": "high",
   "palette": {
-    "bg": "#232e26",
-    "bg_alt": "#2e3d30",
-    "fg": "#f0e8d2",
-    "accent": "#c07030",
-    "bg_light": "#ede6d0",
-    "wood": "#7a4e24",
-    "description": "muted sage green canvas with warm bone paper and a saturated burnt-orange accent; an underlying wood tone for tactile detail"
+    "bg": "#929C46",
+    "bg_alt": "#C9D09A",
+    "fg": "#262A12",
+    "accent": "#7A1E48",
+    "bg_light": "#F1F2E3",
+    "description": "밝은 올리브 바탕과 옅은 올리브 흰색 바탕을 번갈아 쓰고, 짙은 자두색 하나로 강조함. 글자와 선은 짙은 올리브 잉크임."
   },
   "typography": {
     "family": "Pretendard Variable",
     "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
-  "scheme": "mixed",
+  "scheme": "light",
   "best_for": "디자인 스튜디오, 건축·인테리어, 공예·가구 브랜드의 제안과 성과 보고에 적합함.",
   "avoid_for": "빠른 기술 이미지나 엄격한 기관 격식이 필요한 자료에는 맞지 않음.",
   "slide_count": 17,
   "navigation": "inline keyboard handler",
   "aliases": [
-    "Mat"
+    "포장 상자 템플릿",
+    "전개도 보고서",
+    "제품 출시 점검",
+    "올리브 리뷰"
   ]
 }

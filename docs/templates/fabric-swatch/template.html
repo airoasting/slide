@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>패션 리테일 리포트 - AI ROASTING</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+  :root { --linen: #ECE7DD; --label: #FBF9F4; --pattern-paper: #F5F1E7; --selvage: #BFB6A6; --ink: #22242A; --graphite: #5A554D; --indigo: #2B4166; --taupe: #7A6250; --azalea: #B0125B; --gothic: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+  body { font-family: var(--gothic); color: var(--ink); background-color: var(--linen); background-image: repeating-linear-gradient(0deg, rgba(122, 98, 80, .055) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(122, 98, 80, .045) 0 1px, transparent 1px 4px); word-break: keep-all; font-variant-numeric: tabular-nums; }
+  .slide { position: absolute; inset: 0; container-type: size; overflow: hidden; opacity: 0; visibility: hidden; }
+  .slide.active { opacity: 1; visibility: visible; }
+  .loom { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .spine { position: absolute; left: 0; top: 0; width: 2.75cqw; height: 100cqh; }
+  .tabline { position: absolute; left: 5.5cqw; top: 3.3cqh; font-size: .95cqw; line-height: 1.2; font-weight: 500; color: var(--graphite); }
+  .tabline b { margin-right: .7cqw; font-weight: 700; color: var(--ink); }
+  .claim { position: absolute; left: 5.5cqw; right: 5.5cqw; top: 6.9cqh; font-size: 2.875cqw; line-height: 1.15; font-weight: 800; letter-spacing: -.025em; white-space: nowrap; }
+  .scope { position: absolute; left: 5.5cqw; right: 5.5cqw; top: 15.8cqh; font-size: 1.5cqw; line-height: 1.25; font-weight: 700; letter-spacing: -.015em; white-space: nowrap; }
+  .table-top { position: absolute; left: 5.5cqw; width: 89cqw; top: 24.45cqh; height: 66.45cqh; }
+  .table-top > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .selvage-note { position: absolute; left: 5.5cqw; width: 74cqw; bottom: 3.2cqh; font-size: .77cqw; line-height: 1.4; color: var(--graphite); }
+  .slide svg text { font-family: var(--gothic); font-weight: 600; fill: var(--ink); letter-spacing: -.01em; }
+  .slide svg .w5 { font-weight: 500; }
+  .slide svg .w8 { font-weight: 800; letter-spacing: -.025em; }
+  .slide svg .dim { fill: var(--graphite); font-weight: 500; }
+  .slide svg .hot { fill: var(--azalea); }
+  .slide svg .end { text-anchor: end; }
+  .slide svg .mid { text-anchor: middle; }
+
+  .cover-cloth, .close-cloth { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cover-ttl { position: absolute; left: 14cqw; top: 40.4cqh; font-size: 5.1cqw; line-height: 1.17; font-weight: 900; letter-spacing: -.04em; white-space: nowrap; color: var(--ink); }
+  .cover-ttl span { display: block; background-image: repeating-linear-gradient(118deg, #22242A 0 .13cqw, #41444E .13cqw .17cqw); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cover-house { position: absolute; left: 14.2cqw; top: 31.8cqh; font-size: 1.35cqw; font-weight: 700; }
+  .cover-claim { position: absolute; left: 14.2cqw; top: 65.2cqh; font-size: 1.5cqw; font-weight: 700; letter-spacing: -.015em; white-space: nowrap; }
+  .cover-date { position: absolute; left: 14.2cqw; top: 69.9cqh; font-size: 1.05cqw; font-weight: 500; color: var(--graphite); }
+
+  .findings { position: absolute; left: 48.5cqw; right: 0; top: 0; bottom: 0; display: grid; grid-template-rows: repeat(4, 1fr); list-style: none; }
+  .findings li { display: grid; grid-template-columns: 13.6cqw 1fr; column-gap: 1.6cqw; align-items: center; border-top: 1.5px dashed var(--graphite); }
+  .findings li:last-child { border-bottom: 1.5px dashed var(--graphite); }
+  .findings .measure { color: var(--ink); font-size: 3.1cqw; line-height: 1; font-weight: 800; letter-spacing: -.035em; white-space: nowrap; }
+  .findings .measure small { margin-left: .15cqw; font-size: 1.4cqw; font-weight: 700; letter-spacing: -.01em; }
+  .findings h3 { margin-bottom: .45cqw; font-size: 1.3cqw; line-height: 1.3; font-weight: 700; }
+  .findings p { font-size: 1.1cqw; line-height: 1.5; font-weight: 500; color: var(--graphite); text-wrap: balance; }
+  .findings .ask .measure, .findings .ask h3 { color: var(--azalea); }
+
+  .order-sheet { width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; font-size: 1.2cqw; }
+  .order-sheet th { padding: 0 .6cqw; text-align: right; font-weight: 600; }
+  .order-sheet td { padding: 0 .6cqw; text-align: right; font-weight: 600; white-space: nowrap; }
+  .order-sheet thead th { height: 7cqh; font-size: 1cqw; line-height: 1.35; vertical-align: bottom; padding-bottom: 1cqh; color: var(--graphite); border-bottom: 2px solid var(--ink); }
+  .order-sheet tbody tr { border-bottom: 1.5px dashed var(--selvage); }
+  .order-sheet .goods, .order-sheet .cloth { text-align: left; }
+  .order-sheet .goods { padding-left: 0; font-size: 1.35cqw; font-weight: 700; }
+  .order-sheet .goods small { display: block; margin-top: .2cqh; font-size: .95cqw; font-weight: 500; color: var(--graphite); }
+  .order-sheet .cloth svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .order-sheet .was { color: var(--graphite); font-weight: 500; }
+  .order-sheet thead .goods { font-size: 1cqw; font-weight: 600; }
+  .order-sheet tfoot th, .order-sheet tfoot td { height: 10cqh; font-size: 1.45cqw; font-weight: 800; border-top: 2px solid var(--ink); }
+  .order-sheet .seal { color: var(--azalea); }
+  .order-sheet .seal span { display: inline-block; padding: .55cqh .6cqw; border: 3px dashed var(--azalea); }
+
+  .hazards { position: absolute; left: 58.5cqw; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; }
+  .hazards h3 { font-size: 1.35cqw; line-height: 1.3; font-weight: 700; padding-bottom: 1.4cqh; border-bottom: 2px solid var(--ink); }
+  .hazards dl { flex: 1; display: grid; grid-template-rows: repeat(3, 1fr); }
+  .hazards dl > div { display: grid; align-content: center; grid-template-columns: 4.6cqw 1fr; row-gap: .9cqh; font-size: 1.1cqw; line-height: 1.45; border-bottom: 1.5px dashed var(--selvage); }
+  .hazards dt { grid-column: 1 / 3; font-size: 1.3cqw; font-weight: 700; }
+  .hazards dd { font-weight: 500; }
+  .hazards .cue { font-weight: 700; color: var(--graphite); }
+
+  .close-ttl { position: absolute; left: 7.4cqw; top: 22.4cqh; width: 36cqw; font-size: 3.5cqw; line-height: 1.22; font-weight: 900; letter-spacing: -.035em; }
+  .close-ttl em { font-style: normal; color: var(--azalea); }
+  .bill { position: absolute; left: 7.4cqw; top: 51cqh; width: 34cqw; border-collapse: collapse; font-size: 1.25cqw; }
+  .bill th { padding: 1.15cqh 0; text-align: left; font-weight: 500; }
+  .bill td { padding: 1.15cqh 0; text-align: right; font-weight: 700; }
+  .bill tr + tr { border-top: 1.5px dashed var(--selvage); }
+  .steps-ttl { position: absolute; left: 55.5cqw; top: 9.5cqh; font-size: 1.6cqw; font-weight: 800; letter-spacing: -.02em; }
+  .steps { position: absolute; left: 55.5cqw; width: 39cqw; top: 16cqh; height: 70cqh; display: grid; grid-template-rows: repeat(5, 1fr); list-style: none; }
+  .steps li { display: grid; grid-template-columns: 11.4cqw 1fr; align-content: center; column-gap: 1.4cqw; padding-left: 4.6cqw; }
+  .steps time { grid-row: 1 / 3; align-self: center; font-size: 1.9cqw; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; }
+  .steps time small { margin-left: .3cqw; font-size: 1.1cqw; font-weight: 600; letter-spacing: 0; }
+  .steps b { font-size: 1.3cqw; line-height: 1.4; font-weight: 700; }
+  .steps span { font-size: 1.05cqw; line-height: 1.4; font-weight: 500; color: var(--graphite); }
+  .steps li:first-child time { color: var(--azalea); }
+  .close-note { left: 55.5cqw; width: 30cqw; }
+
+  @media print { .sl-nav { display: none !important; } .cover-ttl span { background-image: none; color: var(--ink); } .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1; visibility: visible; break-after: page; break-inside: avoid; background-color: var(--linen); } .slide:last-of-type { break-after: auto; } }
+</style>
+<style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
+  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
+<style id="sl-fit">
+  /* 축소 무대 (slide-library 공통). 칸이 1600px보다 좁으면 슬라이드를 1600×900으로 그린 뒤 통째로 줄인다.
+     글자 크기의 px 하한이 작은 화면에서 넘치지 않게 한다. 배율은 바로 아래 스크립트가 정하고, 인쇄에는 걸리지 않는다. */
+  @media screen {
+    html.sl-fit:not(.sl-scroll) .sl-frame { left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important; margin: -450px 0 0 -800px !important; width: 1600px !important; height: 900px !important; transform: scale(var(--sl-k, 1)) !important; transform-origin: 50% 50% !important; }
+    html.sl-fit-cell.sl-scroll body { overflow-x: clip !important; }
+    html.sl-fit-cell.sl-scroll .sl-frame { width: 1600px !important; margin: 0 calc(50% - 800px) !important; }
+    html.sl-fit-cell.sl-scroll .sl-cell { width: 1600px; height: 900px; aspect-ratio: auto; transform: scale(var(--sl-kc, 1)); transform-origin: 50% 0; margin-bottom: calc(900px * (var(--sl-kc, 1) - 1)); }
+  }
+</style>
+<script id="sl-fit-js">
+/* 축소 무대 배율 (slide-library 공통). 발표 모드는 창에, 스크롤 모드는 칸에 맞춘다. */
+(function () {
+  var root = document.documentElement;
+  function lim(min, v, max) { return Math.max(min, Math.min(v, max)); }
+  function fit() {
+    var w = root.clientWidth || innerWidth, h = innerHeight;
+    var k = Math.min(w / 1600, h / 900);
+    var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+    var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
+    root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
+    root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
+  }
+  fit();
+  addEventListener('resize', fit);
+})();
+</script>
+</head>
+<body>
+<div class="sl-frame">
+<svg class="loom" id="loom" aria-hidden="true"><defs></defs></svg>
+
+<section class="slide cover active" data-id="cover" data-hd-skip>
+  <svg class="cover-cloth" id="cover-cloth" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="헤링본, 글렌체크, 데님, 골덴, 깅엄, 캔버스 원단 견본 여섯 장과 흰 라벨"></svg>
+  <p class="cover-house">결마루 어패럴</p>
+  <h1 class="cover-ttl"><span>2026 가을·겨울 판매 결산과</span><span>2027 발주안</span></h1>
+  <p class="cover-claim">매출 401.8억 원을 결산하고 다음 시즌 발주 예산 169.7억 원을 제안함</p>
+  <p class="cover-date">경영회의 보고, 2027년 2월 18일(목), 상품기획본부</p>
+</section>
+
+<section class="slide" data-id="summary" data-weave="all">
+  <p class="tabline"><b>핵심 요약</b>2026 가을·겨울 시즌 결산</p>
+  <h2 class="claim" data-hd="title">시즌 매출은 401.8억 원으로 계획의 95.7%를 달성함</h2>
+  <p class="scope" data-hd="sub">품목군별 매출(억 원)과 시즌 주요 지표, 2026년 8월 1일~2027년 1월 31일</p>
+  <div class="table-top" data-hd="body">
+    <svg id="fan-svg" viewBox="0 0 1424 598" role="img" aria-label="품목군 다섯 개의 매출을 견본 길이로 그린 그림"></svg>
+    <ul class="findings">
+      <li><p class="measure">95.7<small>%</small></p><div><h3>매출 계획 달성률</h3><p>계획 420.0억&nbsp;원보다 18.2억&nbsp;원 적고, 전년 378.0억&nbsp;원보다 6.3% 많음</p></div></li>
+      <li><p class="measure">76.2<small>%</small></p><div><h3>시즌 소진율</h3><p>입고 500.0천&nbsp;장 중 381.2천&nbsp;장을 판매해 목표 80%에 미달함</p></div></li>
+      <li><p class="measure">102<small>일</small></p><div><h3>시즌 말 재고 일수</h3><p>남은 118.8천&nbsp;장의 원가는 47.2억&nbsp;원이고 이 중 40%가 코트임</p></div></li>
+      <li class="ask"><p class="measure">169.7<small>억&nbsp;원</small></p><div><h3>2027년 발주 예산 요청</h3><p>초도 발주 비중을 80.6%에서 67.2%로 낮추는 안임</p></div></li>
+    </ul>
+  </div>
+  <p class="selvage-note">주: 초도는 시즌 전에 확정하는 첫 발주, 리오더는 시즌 중 추가 발주임. 출처: 결마루 어패럴 판매·재고 원장(2027년 2월 10일 마감)</p>
+</section>
+
+<section class="slide" data-id="mix" data-weave="denim">
+  <p class="tabline"><b>매출 구성</b>2026 가을·겨울 시즌 결산</p>
+  <h2 class="claim" data-hd="title">데님이 매출 증가액 23.8억 원 중 21.1억 원을 차지함</h2>
+  <p class="scope" data-hd="sub">품목군별 매출과 전년 대비 증감(억 원, 매장과 온라인 합계, 시즌 6개월 누적)</p>
+  <div class="table-top" data-hd="body"><svg id="mix-svg" viewBox="0 0 1424 598" role="img" aria-label="2025년과 2026년 품목군별 매출을 견본 폭으로 비교한 그림"></svg></div>
+  <p class="selvage-note">주: 견본의 폭이 매출이고 높이에는 뜻이 없음. 출처: 결마루 어패럴 판매 원장(각 연도 8월 1일~다음 해 1월 31일)</p>
+</section>
+
+<section class="slide" data-id="sellthrough" data-weave="denim">
+  <p class="tabline"><b>소진율</b>2026 가을·겨울 시즌 결산</p>
+  <h2 class="claim" data-hd="title">소진율 목표 80%를 넘은 품목군은 데님 하나임</h2>
+  <p class="scope" data-hd="sub">품목군별 입고량(천 장, 폭)과 소진율(%, 높이), 2027년 1월 31일 기준</p>
+  <div class="table-top" data-hd="body"><svg id="sold-svg" viewBox="0 0 1424 598" role="img" aria-label="입고량을 폭, 소진율을 높이로 그린 견본 다섯 장"></svg></div>
+  <p class="selvage-note">주: 소진율 = 시즌 판매량 ÷ 시즌 입고량. 출처: 결마루 어패럴 입고·판매 원장(2026년 8월 1일~2027년 1월 31일)</p>
+</section>
+
+<section class="slide" data-id="stock" data-weave="herringbone">
+  <p class="tabline"><b>재고 일수</b>2026 가을·겨울 시즌 결산</p>
+  <h2 class="claim" data-hd="title">코트의 재고 일수는 210일로 기준 90일의 2.3배임</h2>
+  <p class="scope" data-hd="sub">품목군별 재고 일수(일)와 잔량(천 장), 잔량 원가(억 원), 2027년 1월 31일 기준</p>
+  <div class="table-top" data-hd="body"><svg id="stock-svg" viewBox="0 0 1424 598" role="img" aria-label="품목군별 재고 일수를 견본 길이로 그리고 90일 재단선과 비교한 그림"></svg></div>
+  <p class="selvage-note">주: 재고 일수 = 1월 말 잔량 ÷ 1월 하루 평균 판매량(31일). 기준 90일은 사내 재고 관리 규정임. 출처: 결마루 어패럴 재고 원장</p>
+</section>
+
+<section class="slide" data-id="stores" data-weave="all">
+  <p class="tabline"><b>매장별 실적</b>2026 가을·겨울 시즌 결산</p>
+  <h2 class="claim" data-hd="title">하위 3개 점의 매출 비중은 29%로 면적 비중 40%보다 낮음</h2>
+  <p class="scope" data-hd="sub">매장 8곳의 면적(㎡, 폭)과 ㎡당 매출(만 원, 길이), 시즌 6개월 누적</p>
+  <div class="table-top" data-hd="body"><svg id="store-svg" viewBox="0 0 1424 598" role="img" aria-label="매장 면적을 폭, 제곱미터당 매출을 길이로 그린 견본 여덟 장"></svg></div>
+  <p class="selvage-note">주: 무늬는 그 매장의 매출 1위 품목군임. 온라인몰 매출 120.0억 원은 면적이 없어 제외함. 출처: 결마루 어패럴 매장 원장</p>
+</section>
+
+<section class="slide" data-id="cause" data-weave="denim">
+  <p class="tabline"><b>원인</b>초도 발주와 소진율</p>
+  <h2 class="claim" data-hd="title">초도 비중이 60%로 가장 낮은 데님의 소진율이 88%로 가장 높음</h2>
+  <p class="scope" data-hd="sub">품목군별 초도 발주 비중(%, 가로)과 소진율(%, 세로), 견본 넓이는 입고량</p>
+  <div class="table-top" data-hd="body"><svg id="cause-svg" viewBox="0 0 1424 598" role="img" aria-label="초도 발주 비중과 소진율의 관계를 견본 다섯 장의 위치로 그린 그림"></svg></div>
+  <p class="selvage-note">주: 초도 비중 = 시즌 전 확정 발주량 ÷ 시즌 총입고량. 출처: 결마루 어패럴 발주·판매 원장(2026 가을·겨울 시즌)</p>
+</section>
+
+<section class="slide" data-id="plan" data-weave="all">
+  <p class="tabline"><b>2027 발주안</b>품목군별 계획</p>
+  <h2 class="claim" data-hd="title">시즌 말 잔량을 118.8천 장에서 85.2천 장으로 줄일 계획임</h2>
+  <p class="scope" data-hd="sub">품목군별 발주량, 초도 비중, 목표 소진율, 예상 매출과 잔량, 2027 가을·겨울 시즌</p>
+  <div class="table-top" data-hd="body"><table class="order-sheet" id="order-sheet"></table></div>
+  <p class="selvage-note">주: 예상 매출은 2026 시즌 품목군별 평균 판매 단가를 그대로 적용함. 출처: 결마루 어패럴 상품기획본부 발주 계획안(2027년 2월)</p>
+</section>
+
+<section class="slide" data-id="gate" data-weave="all">
+  <p class="tabline"><b>입고 일정과 위험</b>2027 가을·겨울 시즌</p>
+  <h2 class="claim" data-hd="title">초도 입고량을 403.0천 장에서 322.5천 장으로 20% 줄일 계획임</h2>
+  <p class="scope" data-hd="sub">월말 누적 입고량(천 장), 2026년 실적과 2027년 계획, 8월~다음 해 1월</p>
+  <div class="table-top" data-hd="body">
+    <svg id="gate-svg" viewBox="0 0 1424 598" role="img" aria-label="월말 누적 입고량을 2026년 실적과 2027년 계획으로 비교한 선 그림"></svg>
+    <div class="hazards">
+      <h3>리오더 157.5천 장의 위험과 대응</h3>
+      <dl>
+        <div><dt>납기 지연</dt><dd class="cue">판단</dd><dd>리오더 확정부터 매장 입고까지 45일 초과</dd><dd class="cue">대응</dd><dd>6월 25일까지 원단을 미리 예약함</dd></div>
+        <div><dt>소량 발주에 따른 단가 상승</dt><dd class="cue">판단</dd><dd>리오더 원가 54.3억 원에 4% 상승 가정</dd><dd class="cue">대응</dd><dd>추가 비용 2.2억 원을 예산에 반영함</dd></div>
+        <div><dt>데님 수요 감소</dt><dd class="cue">판단</dd><dd>9월 30일 데님 소진율 35% 미만</dd><dd class="cue">대응</dd><dd>데님 리오더 54.0천 장을 절반으로 줄임</dd></div>
+      </dl>
+    </div>
+  </div>
+  <p class="selvage-note">주: 초도는 10월 말까지, 리오더는 11월부터 입고함. 소진율은 누적 입고량 기준임. 출처: 결마루 어패럴 입고 원장, 2027년 발주 계획안</p>
+</section>
+
+<section class="slide close" data-id="close" data-hd-skip>
+  <svg class="close-cloth" id="close-cloth" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="데님 견본 위의 흰 라벨과 세로 눈금자"></svg>
+  <h2 class="close-ttl">2027년 발주 예산<br><em>169.7억 원</em>의<br>승인을 요청함</h2>
+  <table class="bill" id="bill"></table>
+  <h3 class="steps-ttl">승인 후 일정</h3>
+  <ol class="steps" id="steps"></ol>
+  <p class="selvage-note close-note">출처: 결마루 어패럴 상품기획본부 발주 계획안(2027년 2월)</p>
+</section>
+</div>
+<script>
+/* 숫자는 모두 여기에서 고친다. 매출, 소진율, 잔량, 재고 일수, 합계는 아래 값으로 계산한다.
+   goods: 천 장(stocked 입고, sold 판매, first 초도, lastMonth 1월 판매), 천 원(price 평균 판매 단가, cost 원가), 억 원(before 전년 매출)
+   next: 2027년 발주량(천 장), 초도 비중(%), 목표 소진율(%) */
+const DATA = {
+  /* 그림과 표 안에 찍히는 기간 이름 */
+  words: { now: '2026년', next: '2027년', term: '시즌', last: '2025' },
+  goods: [
+    { id: 'coat', name: '코트', weave: 'herringbone', cloth: '헤링본', stocked: 60, sold: 39.0, price: 280, cost: 90, before: 118.4, first: 57, lastMonth: 3.1, next: { order: 45, first: 70, target: 80 } },
+    { id: 'jacket', name: '재킷', weave: 'glen', cloth: '글렌체크', stocked: 80, sold: 60.0, price: 160, cost: 55, before: 90.2, first: 68, lastMonth: 6.2, next: { order: 80, first: 70, target: 80 } },
+    { id: 'denim', name: '데님', weave: 'denim', cloth: '능직', stocked: 110, sold: 96.8, price: 90, cost: 30, before: 66.0, first: 66, lastMonth: 12.4, next: { order: 135, first: 60, target: 88 } },
+    { id: 'pants', name: '팬츠', weave: 'corduroy', cloth: '골덴', stocked: 120, sold: 84.0, price: 70, cost: 25, before: 56.6, first: 108, lastMonth: 6.2, next: { order: 95, first: 70, target: 80 } },
+    { id: 'shirt', name: '셔츠', weave: 'gingham', cloth: '깅엄', stocked: 130, sold: 101.4, price: 50, cost: 15, before: 46.8, first: 104, lastMonth: 8.06, next: { order: 125, first: 70, target: 80 } }
+  ],
+  lead: { mix: 'denim', sellthrough: 'denim', stock: 'coat', cause: 'denim' },
+  sellGoal: 80, stockLimit: 90, monthDays: 31, reorderRise: 0.04,
+  stores: [
+    { name: '성수점', area: 420, yield: 1250, top: 'denim' }, { name: '강남점', area: 380, yield: 1150, top: 'jacket' },
+    { name: '판교점', area: 360, yield: 1050, top: 'jacket' }, { name: '서면점', area: 400, yield: 900, top: 'denim' },
+    { name: '동성로점', area: 340, yield: 850, top: 'denim' }, { name: '둔산점', area: 360, yield: 700, top: 'shirt' },
+    { name: '일산점', area: 500, yield: 650, top: 'coat' }, { name: '상무점', area: 420, yield: 600, top: 'coat' }
+  ],
+  weakStores: 3,
+  inbound: { months: ['8월', '9월', '10월', '11월', '12월', '1월'], was: [180, 310, 403, 455, 488, 500], plan: [130, 225, 322.5, 410, 460, 480], cut: 2 },
+  steps: [
+    { date: '3월 5일', day: '금', task: '발주 예산과 초도 비중 확정', owner: '경영회의' },
+    { date: '3월 19일', day: '금', task: '코트와 팬츠 초도 발주량 축소', owner: '상품기획본부' },
+    { date: '4월 16일', day: '금', task: '하위 3개 점 면적 조정안 제출', owner: '영업본부' },
+    { date: '6월 25일', day: '금', task: '리오더용 원단 예약 완료', owner: '소싱팀' },
+    { date: '9월 30일', day: '목', task: '1차 리오더 수량 확정', owner: '상품기획본부' }
+  ]
+};
+
+const sum = (list, pick) => list.reduce((t, v) => t + pick(v), 0);
+const f1 = v => (Math.round(v * 10 + 1e-6) / 10).toFixed(1);
+const signed = v => (v < 0 ? '-' : '+') + f1(Math.abs(v));
+DATA.goods.forEach(g => {
+  g.sales = g.sold * g.price / 100; g.left = g.stocked - g.sold; g.leftCost = g.left * g.cost / 100;
+  g.rate = g.sold / g.stocked * 100; g.days = g.left / (g.lastMonth / DATA.monthDays); g.firstRate = g.first / g.stocked * 100;
+  const n = g.next; n.sales = n.order * n.target / 100 * g.price / 100; n.left = n.order * (100 - n.target) / 100; n.leftCost = n.left * g.cost / 100; n.buy = n.order * g.cost / 100; n.firstQty = n.order * n.first / 100; n.reorderCost = (n.order - n.firstQty) * g.cost / 100;
+});
+const byId = id => DATA.goods.find(g => g.id === id);
+
+/* SVG 도우미 */
+const NS = 'http://www.w3.org/2000/svg';
+function sew(parent, tag, attrs, words) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (words !== undefined) n.textContent = words; parent.appendChild(n); return n; }
+const say = (g, x, y, words, size, cls = '') => sew(g, 'text', { x, y, 'font-size': size, class: cls }, words);
+const INK = '#22242A', GRAPHITE = '#5A554D', LABEL = '#FBF9F4', PAPER = '#F5F1E7', SELVAGE = '#BFB6A6', AZALEA = '#B0125B';
+
+/* 직조: 날실 W올과 씨실 H올의 교차를 계산해 실 한 올씩 그린다. over(x, y)가 참이면 날실이 위로 온다. */
+function weave(id, W, H, over, warp, weft, u, gap) {
+  const inks = {}, thread = (c, x, y, w, h) => { inks[c] = (inks[c] || '') + `M${+x.toFixed(2)} ${+y.toFixed(2)}h${+w.toFixed(2)}v${+h.toFixed(2)}h${-w.toFixed(2)}z`; };
+  const s = u * .1;
+  const runs = (n, on, put) => { for (let i = 0; i < n; i++) { if (!on(i) || on((i - 1 + n) % n)) continue; let len = 1; while (len < n && on((i + len) % n)) len++; put(i, len); if (i + len > n) put(i - n, len); } };
+  for (let x = 0; x < W; x++) runs(H, y => over(x, y), (y, len) => thread(warp(x), x * u + s, y * u + s / 2, u - 2 * s, len * u - s));
+  for (let y = 0; y < H; y++) runs(W, x => !over(x, y), (x, len) => thread(weft(y), x * u + s / 2, y * u + s, len * u - s, u - 2 * s));
+  const p = sew(document.querySelector('#loom defs'), 'pattern', { id, width: W * u, height: H * u, patternUnits: 'userSpaceOnUse' });
+  sew(p, 'rect', { width: W * u, height: H * u, fill: gap });
+  for (const c in inks) sew(p, 'path', { d: inks[c], fill: c });
+}
+const mod = (a, n) => ((a % n) + n) % n;
+weave('herringbone', 24, 24, (x, y) => mod((x < 12 ? x : 23 - x) + y, 4) < 2, () => '#4B3F36', () => '#BBAA92', 2.4, '#3A302A');
+weave('glen', 48, 48, (x, y) => mod(x - y, 4) < 2, x => (x < 24 ? x % 8 < 4 : x % 4 < 2) ? '#33353D' : '#DCD3C4', y => (y < 24 ? y % 8 < 4 : y % 4 < 2) ? '#33353D' : '#DCD3C4', 2, '#6C675F');
+weave('denim', 16, 16, (x, y) => mod(x + y, 4) !== 0, x => ['#2B4166', '#30486F', '#273B5D', '#354E78'][(x * 7 + (x >> 2)) % 4], () => '#B4C0D3', 2, '#1D2D49');
+weave('gingham', 16, 16, (x, y) => (x + y) % 2 === 0, x => x < 8 ? '#4C678F' : '#F6F2E9', y => y < 8 ? '#4C678F' : '#F6F2E9', 2.4, '#B9BFC6');
+weave('canvas', 8, 8, (x, y) => (x + y) % 2 === 0, x => x % 3 ? '#DDD2BE' : '#D3C6AF', y => y % 4 ? '#E4DAC8' : '#D8CCB7', 3, '#B3A58D');
+(function corduroy() {
+  const p = sew(document.querySelector('#loom defs'), 'pattern', { id: 'corduroy', width: 13, height: 12, patternUnits: 'userSpaceOnUse' });
+  [['#4E3D30', 0, 13], ['#6A5341', 1.4, 10.4], ['#80664F', 2.4, 8.2], ['#957A60', 3.6, 5.4], ['#A88D71', 4.8, 2.6]].forEach(([fill, x, width]) => sew(p, 'rect', { x, width, height: 12, fill }));
+  [[2, 1], [6.2, 2.5], [3.4, 4], [7.6, 5.5], [2.6, 7], [5.6, 8.5], [8, 10], [3.8, 11]].forEach(([x, y]) => sew(p, 'path', { d: `M${x} ${y}l2.6 -.9`, stroke: '#5E4938', 'stroke-width': .6 }));
+})();
+['herringbone', 'glen', 'denim', 'gingham', 'canvas', 'corduroy'].forEach(k => sew(document.querySelector('#loom defs'), 'pattern', { id: k + '-wide', href: '#' + k, patternTransform: k === 'glen' ? 'scale(2.6)' : 'scale(3.1)' }));
+
+/* 핑킹 가위로 자른 가장자리. 톱니의 산과 골 한가운데가 값이다. */
+function pinked(x, y, w, h, tooth = 9, bite = 3) {
+  const nx = Math.max(2, Math.round(w / tooth)), ny = Math.max(2, Math.round(h / tooth)), pts = [];
+  const run = (n, at) => { for (let i = 0; i < n; i++) { pts.push(at(i / n, -bite), at((i + .5) / n, bite)); } };
+  run(nx, (t, b) => [x + w * t, y + b]); run(ny, (t, b) => [x + w - b, y + h * t]); run(nx, (t, b) => [x + w - w * t, y + h - b]); run(ny, (t, b) => [x + b, y + h - h * t]);
+  return 'M' + pts.map(p => p.map(v => +v.toFixed(1)).join(' ')).join('L') + 'Z';
+}
+const swatch = (g, x, y, w, h, cloth, tooth, bite) => sew(g, 'path', { d: pinked(x, y, w, h, tooth, bite), fill: `url(#${cloth})` });
+/* 재단하고 남은 자리: 옷본 종이와 점선 */
+const offcut = (g, x, y, w, h) => sew(g, 'rect', { x, y, width: w, height: h, fill: PAPER, stroke: GRAPHITE, 'stroke-width': 1.3, 'stroke-dasharray': '6 5' });
+/* 흰 라벨: 견본 위의 글자는 반드시 이 위에 쓴다 */
+function tagOn(g, x, y, w, h) { sew(g, 'rect', { x, y, width: w, height: h, fill: LABEL }); sew(g, 'rect', { x: x + 4, y: y + 4, width: w - 8, height: h - 8, fill: 'none', stroke: SELVAGE, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }); }
+/* 결론 표시: 견본 바깥을 두르는 진달래색 박음질 */
+const stitch = (g, x, y, w, h, off = 9) => sew(g, 'rect', { x: x - off, y: y - off, width: w + 2 * off, height: h + 2 * off, fill: 'none', stroke: AZALEA, 'stroke-width': 3.2, 'stroke-dasharray': '11 6' });
+const line = (g, x1, y1, x2, y2, o = {}) => sew(g, 'line', Object.assign({ x1, y1, x2, y2, stroke: INK, 'stroke-width': 1.4 }, o));
+/* 재단선: 목표와 기준에만 쓴다. 끝에 가위를 둔다. */
+function cutLine(g, x1, y1, x2, y2) {
+  line(g, x1, y1, x2, y2, { stroke: LABEL, 'stroke-width': 6 }); line(g, x1, y1, x2, y2, { 'stroke-width': 2.4, 'stroke-dasharray': '10 5' });
+  const s = sew(g, 'g', { transform: `translate(${x1} ${y1}) rotate(${Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI}) translate(-28 0)`, fill: 'none', stroke: INK, 'stroke-width': 2.2, 'stroke-linecap': 'round' });
+  sew(s, 'circle', { cx: 0, cy: -7, r: 5 }); sew(s, 'circle', { cx: 0, cy: 7, r: 5 }); sew(s, 'path', { d: 'M4.4 -4.6L25 6M4.4 4.6L25 -6' });
+}
+/* 재단 눈금자. dir 'x'는 가로, 'y'는 아래에서 위로 */
+function ruler(g, x, y, len, from, to, major, minor, dir = 'x', unit = '') {
+  const flat = dir === 'x', thick = 30;
+  sew(g, 'rect', { x: flat ? x : x - thick, y: flat ? y : y - len, width: flat ? len : thick, height: flat ? thick : len, fill: PAPER, stroke: INK, 'stroke-width': 1.2 });
+  const n = Math.round((to - from) / minor);
+  for (let i = 0; i <= n; i++) {
+    const v = from + i * minor, at = len * i / n, big = Math.abs(v / major - Math.round(v / major)) < 1e-6, t = big ? 11 : 6;
+    if (flat) line(g, x + at, y, x + at, y + t, { 'stroke-width': big ? 1.6 : 1 }); else line(g, x, y - at, x - t, y - at, { 'stroke-width': big ? 1.6 : 1 });
+    if (big) flat ? say(g, x + at, y + 48, v + (i === n ? unit : ''), 16, 'mid dim') : say(g, x - thick - 8, y - at + 6, v + (i === n ? unit : ''), 16, 'end dim');
+  }
+}
+const at = id => document.getElementById(id);
+
+/* 왼쪽 가장자리 견본: 그 장의 결론 품목군 무늬. all은 매출 비중대로 다섯 무늬 */
+document.querySelectorAll('.slide[data-weave]').forEach(s => {
+  const g = sew(s, 'svg', { class: 'spine', viewBox: '0 0 44 900', preserveAspectRatio: 'none', 'aria-hidden': 'true' }), k = s.dataset.weave;
+  if (k !== 'all') { swatch(g, -20, -20, 56, 940, k, 12, 4); return; }
+  let y = 0; DATA.goods.forEach(v => { const h = 900 * v.sales / sum(DATA.goods, q => q.sales); swatch(g, -20, y, 56, h - 2, v.weave, 12, 4); y += h; });
+});
+
+/* 01 표지 */
+(function cover() {
+  const g = at('cover-cloth');
+  [['canvas', 1080, 430, 640, 620, 9], ['corduroy', 480, 520, 700, 520, -5], ['glen', 440, -170, 720, 640, 5], ['herringbone', -130, 470, 700, 600, 11], ['denim', -110, -150, 660, 640, -9], ['gingham', 1090, -150, 680, 680, -12]].forEach(([k, x, y, w, h, r]) => {
+    const b = sew(g, 'g', { transform: `rotate(${r} ${x + w / 2} ${y + h / 2})` });
+    sew(b, 'path', { d: pinked(x + 12, y + 18, w, h, 26, 8), fill: INK, opacity: .38 }); swatch(b, x, y, w, h, k + '-wide', 26, 8);
+  });
+  sew(g, 'rect', { x: 188, y: 252, width: 1090, height: 440, fill: INK, opacity: .3 }); sew(g, 'rect', { x: 180, y: 242, width: 1090, height: 440, fill: LABEL });
+  sew(g, 'rect', { x: 194, y: 256, width: 1062, height: 412, fill: 'none', stroke: AZALEA, 'stroke-width': 4, 'stroke-dasharray': '16 8', 'stroke-linecap': 'round' });
+  const thread = 'M1256 640C1330 650 1350 560 1290 545C1225 530 1240 640 1330 625C1410 612 1415 700 1470 712';
+  sew(g, 'path', { d: thread, fill: 'none', stroke: INK, 'stroke-width': 5, opacity: .25, transform: 'translate(4 7)' }); sew(g, 'path', { d: thread, fill: 'none', stroke: AZALEA, 'stroke-width': 4, 'stroke-linecap': 'round' });
+  const n = sew(g, 'g', { transform: 'translate(1462 708) rotate(28)' });
+  sew(n, 'path', { d: 'M0 4Q10 -2 24 -1L140 5L24 13Q10 14 0 9Z', fill: INK, opacity: .3, transform: 'translate(3 8)' });
+  sew(n, 'path', { d: 'M0 0Q8 -7 24 -6L142 1L24 8Q8 9 0 2Z', fill: '#E9E8E6', stroke: INK, 'stroke-width': 1.4 }); sew(n, 'path', { d: 'M7 0.8L22 0.8', stroke: INK, 'stroke-width': 3.4, 'stroke-linecap': 'round' });
+})();
+
+/* 02 부채꼴 견본: 고리에서 끝까지의 길이가 매출 */
+(function fan() {
+  const g = at('fan-svg'), cx = 44, cy = 299, k = 670 / Math.max(...DATA.goods.map(v => v.sales)), spread = 100 / DATA.goods.length, order = [], tall = [...DATA.goods].sort((a, b) => b.sales - a.sales);
+  tall.forEach((v, i) => i % 2 ? order.unshift(v) : order.push(v)); // 긴 견본을 가운데, 짧은 견본을 바깥에
+  tall.forEach(v => {
+    const i = order.indexOf(v) - (DATA.goods.length - 1) / 2;
+    const b = sew(g, 'g', { transform: `rotate(${i * spread} ${cx} ${cy})` }), len = v.sales * k;
+    swatch(b, cx - 24, cy - 41, len + 24, 82, v.weave, 9, 3);
+    tagOn(b, cx + len - 160, cy - 29, 148, 58); say(b, cx + len - 86, cy - 6, `${v.name} ${v.cloth}`, 16, 'mid'); say(b, cx + len - 86, cy + 19, `${f1(v.sales)}억 원`, 21, 'mid w8');
+  });
+  sew(g, 'circle', { cx, cy, r: 19, fill: SELVAGE, stroke: INK, 'stroke-width': 2 }); sew(g, 'circle', { cx, cy, r: 8, fill: INK });
+  say(g, 0, 578, '견본의 길이 = 고리에서 잰 매출', 16, 'dim'); say(g, 0, 598, '무늬 = 품목군(모든 장 공통)', 16, 'dim');
+})();
+
+/* 03 매출 구성: 폭 = 매출. 배율 = (1424 - 라벨 폭 - 틈) ÷ 두 해 가운데 큰 합계 */
+(function mix() {
+  const g = at('mix-svg'), left = 142, gap = 16, now = sum(DATA.goods, v => v.sales), was = sum(DATA.goods, v => v.before), k = (1424 - left - gap * (DATA.goods.length - 1)) / Math.max(now, was);
+  const row = (y, h, pick, big) => { let x = left; return DATA.goods.map(v => { const w = pick(v) * k; swatch(g, x, y, w, h, v.weave); for (let t = 0; t * 10 <= pick(v); t++) line(g, x + t * 10 * k, y + h + 14, x + t * 10 * k, y + h + (t % 5 ? 20 : 25), { 'stroke-width': t % 5 ? 1 : 1.8 }); line(g, x, y + h + 14, x + w, y + h + 14, { 'stroke-width': 1.2 }); const o = { x, w }; x += w + gap; return o; }); };
+  const a = row(14, 296, v => v.sales), b = row(452, 104, v => v.before);
+  say(g, 0, 44, `${parseInt(DATA.words.now)} ${DATA.words.term}`, 20); say(g, 0, 78, f1(now), 34, 'w8'); say(g, 0, 102, '억 원', 17, 'dim');
+  say(g, 0, 478, `${DATA.words.last} ${DATA.words.term}`, 20); say(g, 0, 512, f1(was), 34, 'w8'); say(g, 0, 536, '억 원', 17, 'dim');
+  say(g, 0, 376, '전년 대비', 18); say(g, 0, 400, signed(now - was) + '억 원', 18);
+  DATA.goods.forEach((v, i) => {
+    const p = a[i], q = b[i], c = p.x + p.w / 2, d = q.x + q.w / 2, lead = v.id === DATA.lead.mix, hot = lead ? ' hot' : '';
+    tagOn(g, c - 70, 100, 140, 124); say(g, c, 130, v.name, 20, 'mid'); say(g, c, 168, f1(v.sales), 33, 'mid w8'); say(g, c, 200, `비중 ${f1(v.sales / now * 100)}%`, 16, 'mid dim');
+    say(g, c, 376, signed(v.sales - v.before) + '억 원', 24, 'mid w8' + hot); say(g, c, 401, signed((v.sales / v.before - 1) * 100) + '%', 17, 'mid' + (hot || ' dim'));
+    line(g, c, 412, d, 442, { stroke: GRAPHITE, 'stroke-width': 1.2, 'stroke-dasharray': '4 4' });
+    tagOn(g, d - 42, 486, 84, 36); say(g, d, 511, f1(v.before), 19, 'mid');
+    if (lead) stitch(g, p.x, 14, p.w, 296, 8);
+  });
+  say(g, left, 596, '눈금 1칸 = 10억 원', 16, 'dim');
+})();
+
+/* 04 소진율: 폭 = 입고량, 높이 = 소진율, 넓이 = 판매량 */
+(function sellthrough() {
+  const g = at('sold-svg'), x0 = 78, base = 520, H = 500, gap = 30, room = 1080, total = sum(DATA.goods, v => v.stocked), k = (room - gap * (DATA.goods.length - 1)) / total;
+  ruler(g, x0, base, H, 0, 100, 20, 5, 'y', '%');
+  let x = x0 + 34;
+  DATA.goods.forEach(v => {
+    const w = v.stocked * k, h = H * v.rate / 100, c = x + w / 2, lead = v.id === DATA.lead.sellthrough;
+    offcut(g, x, base - H, w, H); swatch(g, x, base - h, w, h, v.weave);
+    tagOn(g, c - 53, base - 214, 106, 94); say(g, c, base - 184, v.name, 20, 'mid'); say(g, c, base - 144, Math.round(v.rate) + '%', 34, 'mid w8' + (lead ? ' hot' : ''));
+    say(g, c, base - H + 28, `잔량 ${f1(v.left)}`, 17, 'mid'); say(g, c, base + 32, `입고 ${f1(v.stocked)}`, 18, 'mid');
+    if (lead) stitch(g, x, base - H, w, H, 10); x += w + gap;
+  });
+  const y = base - H * DATA.sellGoal / 100, end = x - gap + 20, sold = sum(DATA.goods, v => v.sold), rx = 1228;
+  cutLine(g, x0 + 26, y, end, y); say(g, end + 8, y + 7, `목표 ${DATA.sellGoal}%`, 19, 'w8');
+  say(g, rx, 224, '전체 소진율', 19); say(g, rx, 276, f1(sold / total * 100) + '%', 48, 'w8');
+  say(g, rx, 330, '목표까지 부족한 판매량', 17, 'dim'); say(g, rx, 362, f1(total * DATA.sellGoal / 100 - sold) + '천 장', 26, 'w8');
+  say(g, rx, 412, DATA.words.term + ' 말 잔량', 17, 'dim'); say(g, rx, 444, f1(total - sold) + '천 장', 26, 'w8');
+  say(g, x0 + 34, 590, '수량 단위: 천 장. 무늬가 있는 부분 = 판매량, 점선 부분 = 잔량', 16, 'dim');
+})();
+
+/* 05 재고 일수: 길이 = 일수 */
+(function stock() {
+  const g = at('stock-svg'), x0 = 120, k = 920 / 220, list = [...DATA.goods].sort((a, b) => b.days - a.days), cols = [1226, 1424], step = 460 / list.length, top = 74;
+  ruler(g, x0, 0, 220 * k, 0, 220, 30, 10, 'x'); say(g, x0 + 220 * k + 12, 21, '일', 16, 'dim');
+  say(g, cols[0], 22, '잔량(천 장)', 17, 'end'); say(g, cols[1], 22, '잔량 원가(억 원)', 17, 'end');
+  list.forEach((v, i) => {
+    const y = top + i * step, w = v.days * k, lead = v.id === DATA.lead.stock, hot = lead ? ' hot' : '';
+    say(g, 0, y + 28, v.name, 22, 'w8'); say(g, 0, y + 51, v.cloth, 16, 'dim'); swatch(g, x0, y, w, 62, v.weave);
+    const tx = w > 132 ? x0 + 12 : x0 + w + 16; tagOn(g, tx, y + 9, 108, 44); say(g, tx + 54, y + 41, Math.round(v.days) + '일', 29, 'mid w8' + hot);
+    say(g, cols[0], y + 41, f1(v.left), 25, 'end'); say(g, cols[1], y + 41, f1(v.leftCost), 25, 'end' + (lead ? ' w8 hot' : ''));
+    line(g, 1090, y + 76, 1424, y + 76, { stroke: SELVAGE, 'stroke-dasharray': '4 4' }); if (lead) stitch(g, x0, y, w, 62, 8);
+  });
+  const cx = x0 + DATA.stockLimit * k, left = sum(DATA.goods, v => v.left), y = top + list.length * step + 20;
+  cutLine(g, cx, y - 14, cx, top - 12);
+  const days = left / (sum(DATA.goods, v => v.lastMonth) / DATA.monthDays);
+  say(g, cx + 20, y + 14, `기준 ${DATA.stockLimit}일`, 19, 'w8');
+  say(g, 760, y + 28, `전체 평균 ${Math.round(days)}일`, 21); say(g, 1090, y + 28, '합계', 21); say(g, cols[0], y + 28, f1(left), 25, 'end w8'); say(g, cols[1], y + 28, f1(sum(DATA.goods, v => v.leftCost)), 25, 'end w8');
+})();
+
+/* 06 매장: 폭 = 면적, 길이 = ㎡당 매출, 넓이 = 매출 */
+(function stores() {
+  const g = at('store-svg'), list = DATA.stores, gap = 16, x0 = 86, top = 32, area = sum(list, s => s.area), k = (1424 - x0 - 24 - gap * (list.length - 1)) / area, ky = 460 / 1300, cash = s => s.area * s.yield / 1e4, total = sum(list, cash), avg = total / area * 1e4, y = top + avg * ky;
+  sew(g, 'rect', { x: x0, y: 4, width: 1424 - x0, height: 14, fill: INK });
+  for (let v = 0; v <= 1200; v += 300) { line(g, x0 - 12, top + v * ky, x0, top + v * ky); say(g, x0 - 20, top + v * ky + 6, v.toLocaleString(), 16, 'end dim'); }
+  line(g, x0, top, x0, top + 1300 * ky);
+  let x = x0 + 24, from = 0; const weak = list.length - DATA.weakStores;
+  list.forEach((s, i) => {
+    const w = s.area * k, h = s.yield * ky, c = x + w / 2; if (i === weak) from = x;
+    [.2, .8].forEach(p => sew(g, 'rect', { x: x + w * p - 7, y: 0, width: 14, height: 42, fill: SELVAGE, stroke: INK, 'stroke-width': 1.4 }));
+    swatch(g, x, top, w, h, byId(s.top).weave); [.2, .8].forEach(p => sew(g, 'rect', { x: x + w * p - 7, y: 0, width: 14, height: 42, fill: SELVAGE, stroke: INK, 'stroke-width': 1.4 }));
+    tagOn(g, c - 52, top + 56, 104, 88); say(g, c, top + 84, s.name, 18, 'mid'); say(g, c, top + 118, s.yield.toLocaleString(), 28, 'mid w8');
+    const foot = top + h + 30, near = foot > y && foot < y + 26; say(g, c, near ? y + 27 : foot, `${f1(cash(s))}억, ${s.area}㎡`, 16, 'mid'); x += w + gap;
+  });
+  const end = x - gap, low = list.slice(weak); const edge = top + Math.max(...low.map(s => s.yield)) * ky + 48;
+  sew(g, 'path', { d: `M${from - 8} ${top - 6}V${edge}H${end + 8}V${top - 6}`, fill: 'none', stroke: AZALEA, 'stroke-width': 3.2, 'stroke-dasharray': '11 6' });
+  line(g, x0, y, end, y, { stroke: LABEL, 'stroke-width': 5 }); line(g, x0, y, end, y, { 'stroke-width': 2, 'stroke-dasharray': '10 5' }); say(g, end + 8, y + 26, `${list.length}개 점 평균 ${Math.round(avg)}만 원`, 18, 'end w8');
+  const pct = v => Math.round(v * 100) + '%', bx = from - 10;
+  say(g, bx, 432, `하위 ${DATA.weakStores}개 점의 비중`, 20, 'w8');
+  [['면적', sum(low, s => s.area) / area, ''], ['매출', sum(low, cash) / total, ' hot']].forEach(([n, v, hot], i) => { const yy = 452 + i * 54; say(g, bx, yy + 27, n, 18); offcut(g, bx + 50, yy, 370, 38); sew(g, 'path', { d: pinked(bx + 50, yy, 370 * v, 38), fill: GRAPHITE }); say(g, end + 4, yy + 29, pct(v), 28, 'end w8' + hot); });
+  say(g, x0 + 24, 540, '견본의 넓이 = 매출. 라벨 = ㎡당 매출(만 원), 아래 = 매출(원)과 면적', 16, 'dim'); say(g, x0 + 24, 564, `매장 매출 합계 ${f1(total)}억 원, 면적 합계 ${area.toLocaleString()}㎡`, 16, 'dim');
+})();
+
+/* 07 초도 비중과 소진율: 위치 = 두 비율, 넓이 = 입고량 */
+(function cause() {
+  const g = at('cause-svg'), x0 = 92, base = 528, W = 1010, H = 520, X = v => x0 + (v - 50) / 50 * W, Y = v => base - (v - 60) / 35 * H;
+  sew(g, 'rect', { x: x0, y: base - H, width: W, height: H, fill: PAPER });
+  for (let v = 55; v <= 100; v += 5) line(g, X(v), base, X(v), base - H, { stroke: SELVAGE, 'stroke-width': .8 });
+  for (let v = 65; v <= 95; v += 5) line(g, x0, Y(v), x0 + W, Y(v), { stroke: SELVAGE, 'stroke-width': .8 });
+  ruler(g, x0, base, W, 50, 100, 10, 2, 'x', '%'); ruler(g, x0, base, H, 60, 95, 5, 1, 'y', '%');
+  say(g, x0 + W - 10, base - 12, '초도 발주 비중', 17, 'end'); say(g, x0 + 12, base - H + 24, '소진율', 17);
+  cutLine(g, x0 + 34, Y(DATA.sellGoal), x0 + W, Y(DATA.sellGoal)); say(g, x0 + W - 10, Y(DATA.sellGoal) - 12, `소진율 목표 ${DATA.sellGoal}%`, 17, 'end');
+  DATA.goods.forEach(v => {
+    const s = Math.sqrt(v.stocked) * 8.4, cx = X(v.firstRate), cy = Y(v.rate), lead = v.id === DATA.lead.cause; swatch(g, cx - s / 2, cy - s / 2, s, s, v.weave);
+    const bx = cx + s / 2 + 8, right = bx + 96 < x0 + W && !DATA.goods.some(o => { const r = Math.sqrt(o.stocked) * 4.2; return o !== v && X(o.firstRate) + r > bx && X(o.firstRate) - r < bx + 96 && Y(o.rate) + r > cy - 38 && Y(o.rate) - r < cy + 8; }), lx = right ? cx + s / 2 + (lead ? 24 : 14) : cx - s / 2 - 14, a = right ? '' : 'end ', ly = right && !lead ? cy - 16 : cy; say(g, lx, ly - 4, v.name, 21, a + 'w8' + (lead ? ' hot' : '')); say(g, lx, ly + 21, `${Math.round(v.firstRate)}%, ${Math.round(v.rate)}%`, 17, a); if (lead) stitch(g, cx - s / 2, cy - s / 2, s, s, 9);
+  });
+  const rx = 1150, first = sum(DATA.goods, v => v.first), all = sum(DATA.goods, v => v.stocked);
+  say(g, rx, 24, '전체 초도 비중', 19); say(g, rx, 78, f1(first / all * 100) + '%', 48, 'w8'); say(g, rx, 108, `입고 ${f1(all)}천 장 중`, 17, 'dim'); say(g, rx, 132, `초도 ${f1(first)}천 장`, 17, 'dim');
+  line(g, rx, 168, 1424, 168, { stroke: GRAPHITE, 'stroke-dasharray': '5 5' });
+  say(g, rx, 204, '리오더로 남긴 수량', 19); [...DATA.goods].sort((a, b) => a.firstRate - b.firstRate).forEach((v, i) => { const y = 226 + i * 38; swatch(g, rx, y, 26, 26, v.weave, 7, 2); say(g, rx + 40, y + 20, v.name, 18); say(g, 1424, y + 20, f1(v.stocked - v.first) + '천 장', 18, 'end'); });
+  line(g, rx, 440, 1424, 440, { stroke: GRAPHITE, 'stroke-dasharray': '5 5' });
+  say(g, rx, 476, '해석의 한계', 19); [`한 ${DATA.words.term}, ${DATA.goods.length}개 품목군의 결과로`, '인과를 단정하기 어려움.', '유행과 기온의 영향은', '분리하지 않음.'].forEach((t, i) => say(g, rx, 504 + i * 25, t, 17, 'dim'));
+})();
+
+/* 08 발주안 표 */
+(function orderSheet() {
+  const G = DATA.goods, N = p => sum(G, v => v.next[p]), old = sum(G, v => v.stocked), T = DATA.words, k = 276.75 / Math.max(...G.map(v => Math.max(v.stocked, v.next.order))), head = ['품목군', `발주량(천 장, 견본 길이)<br>위 ${T.now}, 아래 ${T.next}`, `${T.now}<br>(천 장)`, `${T.next}<br>(천 장)`, '증감률', `초도 비중<br>${T.now}, ${T.next}`, '목표<br>소진율', '예상 매출<br>(억 원)', '예상 잔량<br>(천 장)'], wide = [10, 23, 8, 8, 8, 14.5, 8.5, 9, 11];
+  const pct = (a, b) => (a === b ? '0.0%' : signed((a / b - 1) * 100) + '%');
+  at('order-sheet').innerHTML = `<colgroup>${wide.map(w => `<col style="width:${w}%">`).join('')}</colgroup><thead><tr>${head.map((h, i) => `<th scope="col"${i === 0 ? ' class="goods"' : i === 1 ? ' class="cloth"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${G.map(v => `<tr><th scope="row" class="goods">${v.name}<small>${v.cloth}</small></th><td class="cloth"><svg viewBox="0 0 300 58" data-strip="${v.id}" aria-hidden="true"></svg></td><td class="was">${f1(v.stocked)}</td><td>${f1(v.next.order)}</td><td>${pct(v.next.order, v.stocked)}</td><td><span class="was">${Math.round(v.firstRate)}%,</span> ${v.next.first}%</td><td>${v.next.target}%</td><td>${f1(v.next.sales)}</td><td>${f1(v.next.left)}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row" class="goods">합계</th><td></td><td class="was">${f1(old)}</td><td>${f1(N('order'))}</td><td>${pct(N('order'), old)}</td><td><span class="was">${f1(sum(G, v => v.first) / old * 100)}%,</span> ${f1(N('firstQty') / N('order') * 100)}%</td><td>${f1((1 - N('left') / N('order')) * 100)}%</td><td>${f1(N('sales'))}</td><td class="seal"><span>${f1(N('left'))}</span></td></tr></tfoot>`;
+  document.querySelectorAll('[data-strip]').forEach(s => { const v = byId(s.dataset.strip); offcut(s, 1, 4, v.stocked * k, 13); swatch(s, 1, 24, v.next.order * k, 30, v.weave, 7, 2); });
+})();
+
+/* 09 누적 입고: 선 = 바느질 땀 */
+(function gate() {
+  const g = at('gate-svg'), d = DATA.inbound, x0 = 66, base = 536, W = 790, H = 506, X = i => x0 + 88 + i * (W - 168) / (d.months.length - 1), Y = v => base - v / 500 * H, c = d.cut;
+  sew(g, 'rect', { x: X(c), y: base - H - 6, width: x0 + W - X(c), height: H + 6, fill: PAPER });
+  for (let v = 0; v <= 500; v += 100) { line(g, x0, Y(v), x0 + W, Y(v), { stroke: v ? SELVAGE : INK, 'stroke-width': v ? 1 : 1.6 }); say(g, x0 - 12, Y(v) + 6, v, 16, 'end dim'); }
+  d.months.forEach((m, i) => { line(g, X(i), base, X(i), base + 8); say(g, X(i), base + 28, m, 18, 'mid'); });
+  const thread = (vals, color, dash, w) => sew(g, 'polyline', { points: vals.map((v, i) => X(i) + ',' + Y(v)).join(' '), fill: 'none', stroke: color, 'stroke-width': w, 'stroke-dasharray': dash, 'stroke-linejoin': 'round' });
+  cutLine(g, X(c), base - H - 6, X(c), base);
+  thread(d.was, GRAPHITE, '4 5', 3); thread(d.plan, INK, '14 5', 5);
+  d.was.forEach((v, i) => { sew(g, 'rect', { x: X(i) - 5, y: Y(v) - 5, width: 10, height: 10, fill: LABEL, stroke: GRAPHITE, 'stroke-width': 2 }); say(g, X(i) - 10, Y(v) - 14, f1(v), 17, 'end dim'); });
+  d.plan.forEach((v, i) => { const hot = i === c; sew(g, 'path', { d: pinked(X(i) - 10, Y(v) - 10, 20, 20, 7, 2), fill: hot ? AZALEA : INK }); say(g, X(i) + 16, Y(v) + 30, f1(v), hot ? 26 : 19, 'w8' + (hot ? ' hot' : '')); });
+  say(g, X(c) - 16, base - 14, '초도 입고', 18, 'end'); say(g, X(c) + 16, base - 14, `리오더 입고 ${f1(d.plan[d.plan.length - 1] - d.plan[c])}천 장`, 18);
+  line(g, x0, 588, x0 + 44, 588, { stroke: GRAPHITE, 'stroke-width': 3, 'stroke-dasharray': '4 5' }); say(g, x0 + 54, 594, DATA.words.now + ' 실적', 17); line(g, x0 + 190, 588, x0 + 234, 588, { 'stroke-width': 5, 'stroke-dasharray': '14 5' }); say(g, x0 + 244, 594, DATA.words.next + ' 계획', 17);
+})();
+
+/* 10 마무리 */
+(function finish() {
+  const g = at('close-cloth'), n = p => sum(DATA.goods, v => v.next[p]), extra = n('reorderCost') * DATA.reorderRise, T = DATA.words;
+  sew(g, 'path', { d: pinked(-40, -40, 850, 980, 26, 8), fill: INK, opacity: .25, transform: 'translate(8 10)' }); swatch(g, -40, -40, 850, 980, 'denim-wide', 26, 8);
+  sew(g, 'rect', { x: 80, y: 148, width: 660, height: 620, fill: INK, opacity: .35 }); sew(g, 'rect', { x: 72, y: 138, width: 660, height: 620, fill: LABEL });
+  sew(g, 'rect', { x: 86, y: 152, width: 632, height: 592, fill: 'none', stroke: AZALEA, 'stroke-width': 4, 'stroke-dasharray': '16 8', 'stroke-linecap': 'round' });
+  const top = 144, H = 630, x = 888; sew(g, 'rect', { x, y: top, width: 46, height: H, fill: PAPER, stroke: INK, 'stroke-width': 1.6 });
+  for (let i = 0; i <= 50; i++) line(g, x, top + H * i / 50, x + (i % 10 === 5 ? 46 : i % 5 ? 10 : 18), top + H * i / 50, { 'stroke-width': i % 10 === 5 ? 3 : 1.2, stroke: i === 5 ? AZALEA : INK });
+  at('bill').innerHTML = [[`${T.next} 발주 원가(${f1(n('order'))}천 장)`, n('buy')], [`리오더 단가 ${+(DATA.reorderRise * 100).toFixed(1)}% 상승분`, extra], [T.now + ' 발주 원가', sum(DATA.goods, v => v.stocked * v.cost / 100)], [`${T.term} 말 잔량 원가, ${T.now} 실적`, sum(DATA.goods, v => v.leftCost)], [`${T.term} 말 잔량 원가, ${T.next} 예상`, n('leftCost')]].map(([t, v]) => `<tr><th scope="row">${t}</th><td>${f1(v)}억 원</td></tr>`).join('');
+  at('steps').innerHTML = DATA.steps.map(s => `<li><time>${s.date}<small>(${s.day})</small></time><b>${s.task}</b><span>${s.owner}</span></li>`).join('');
+})();
+
+/* 장 넘김: 화살표, 스페이스, PageUp과 PageDown, Home과 End, 무대 좌우 누르기 */
+(function pager() {
+  const stage = document.querySelector('.sl-frame'), pages = Array.from(stage.querySelectorAll('.slide'));
+  const last = pages.length - 1, typing = 'input, textarea, select, [contenteditable="true"]';
+  let at = 0;
+  window.showSlide = n => { at = Math.min(last, Math.max(0, n)); pages.forEach((p, k) => p.classList.toggle('active', k === at)); };
+  const jump = { ArrowRight: () => at + 1, ArrowDown: () => at + 1, PageDown: () => at + 1, ' ': () => at + 1, ArrowLeft: () => at - 1, ArrowUp: () => at - 1, PageUp: () => at - 1, Home: () => 0, End: () => last };
+  document.addEventListener('keydown', ev => {
+    if (!jump[ev.key] || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest?.(typing)) return;
+    if (ev.key === ' ' && ev.target.closest?.('button, a')) return;
+    ev.preventDefault(); window.showSlide(jump[ev.key]());
+  });
+  stage.addEventListener('click', ev => {
+    if (ev.target.closest('.sl-fs, a, button, [role="button"], ' + typing)) return;
+    const box = stage.getBoundingClientRect(); window.showSlide(at + (ev.clientX > box.left + box.width / 2 ? 1 : -1));
+  });
+})();
+</script>
+<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
+  <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <span class="sl-nav-count" aria-live="polite"><span class="sl-nav-cur">1</span> / <span class="sl-nav-total">1</span></span>
+  <button class="sl-nav-btn sl-nav-next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+  <span class="sl-nav-div" aria-hidden="true"></span>
+  <button class="sl-nav-btn sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
+  @media screen {
+    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+    html.sl-black body::before, html.sl-black body::after { display: none !important; }
+  }
+  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+  .sl-nav-btn:focus { outline: none; }
+  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
+     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
+  @media screen {
+    html.sl-pending .sl-frame { visibility: hidden; }
+    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+  }
+  @media print { .sl-cell { display: contents !important; } .sl-nav { display: none !important; } }
+</style>
+<script>
+(function () {
+  var d = document, root = d.documentElement, W = window;
+  var bar = d.querySelector('.sl-nav');
+  var frame = d.querySelector('.sl-frame');
+  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+
+  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
+  if (frame) {
+    var cs = getComputedStyle(d.body);
+    var bg = cs.backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+      frame.style.backgroundImage = cs.backgroundImage;
+      frame.style.backgroundSize = cs.backgroundSize;
+      frame.style.backgroundRepeat = cs.backgroundRepeat;
+      frame.style.backgroundPosition = cs.backgroundPosition;
+    }
+    root.classList.add('sl-black');
+  }
+
+  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
+  var C = W.SL_SCROLL || {};
+  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
+  if (canScroll) root.classList.add('sl-pending');
+
+  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
+  function slides() {
+    var scope = frame || d;
+    var all = scope.querySelectorAll(C.slides || '.slide');
+    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+  }
+  function shown(el) {
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+  }
+  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+
+  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
+  function presIndex() {
+    var l = slides(), i;
+    if (C.current) return clamp(C.current(), l.length);
+    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+    return 0;
+  }
+  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+  function presGo(i) {
+    if (C.go) return C.go(i);
+    if (typeof W.showSlide === 'function') return W.showSlide(i);
+    var n = slides().length, k;
+    for (k = 0; k < n; k++) key('ArrowLeft', 37);
+    for (k = 0; k < i; k++) key('ArrowRight', 39);
+  }
+
+  /* ===== 스크롤 모드 ===== */
+  function mark(s, on) {
+    if (act) s.classList.toggle(act, on);
+    s.classList.toggle('sl-seen', on);
+  }
+  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
+  function reveal(k) {
+    if (seen[k]) return;
+    seen[k] = true;
+    var s = list[k];
+    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+    if (fn) {
+      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
+      var els = [];
+      list.forEach(function (el, j) {
+        els.push(el);
+        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+      });
+      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+      var y = W.scrollY, url = location.href;
+      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
+      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+      els.forEach(function (el, j) {
+        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+      });
+      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+      if (W.scrollY !== y) W.scrollTo(0, y);
+    }
+    mark(s, true);
+  }
+  function onIO(entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+    });
+  }
+  function scrollCur() {
+    var n = cells.length;
+    if (!n) return 0;
+    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+    var h = cells[0].getBoundingClientRect().height;
+    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+    return c;
+  }
+  function toCell(i, smooth) {
+    var c = cells[clamp(i, cells.length)];
+    if (!c) return;
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function enterScroll(i) {
+    if (scrollOn || !canScroll) return;
+    list = slides();
+    if (!list.length) return;
+    scrollOn = true;
+    if (seen.length !== list.length) seen = list.map(function () { return false; });
+    i = clamp(i, list.length);
+    seen[i] = true;
+    cells = list.map(function (s) {
+      var c = d.createElement('div');
+      c.className = 'sl-cell';
+      if (cellBg) c.style.cssText = cellBg;
+      s.parentNode.insertBefore(c, s);
+      c.appendChild(s);
+      return c;
+    });
+    root.classList.add('sl-scroll');
+    list.forEach(function (s, k) { mark(s, seen[k]); });
+    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+    cells.forEach(function (c) { io.observe(c); });
+    toCell(i, false);
+    cur = i;
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function leaveScroll() {
+    if (!scrollOn) return;
+    var i = scrollCur();
+    io.disconnect();
+    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+    cells = [];
+    scrollOn = false;
+    root.classList.remove('sl-scroll');
+    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+    W.scrollTo(0, 0);
+    presGo(i);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function scrollStep(dir) {
+    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+    aim = clamp(base + dir, cells.length);
+    aimAt = Date.now();
+    toCell(aim, true);
+  }
+  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+
+  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
+  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+  guard('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key;
+    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+    e.stopImmediatePropagation();
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+  });
+  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
+  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+  });
+  guard('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+    var go = t.closest('[data-go]');
+    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+  });
+
+  function sync() {
+    var l = scrollOn ? list : slides(), c = 0;
+    if (scrollOn) c = cur;
+    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+    curEl.textContent = l.length ? c + 1 : 0;
+    totalEl.textContent = l.length;
+    prevBtn.disabled = c <= 0;
+    nextBtn.disabled = c >= l.length - 1;
+  }
+  function step(dir) {
+    if (scrollOn) { scrollStep(dir); return; }
+    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+    setTimeout(sync, 60); setTimeout(sync, 400);
+  }
+  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
+  function toggleFs() {
+    if (!hasFsApi) {
+      if (!canScroll) return;
+      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+      root.classList.toggle('sl-fake', fake);
+      return;
+    }
+    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+  function onFs() {
+    if (isFs()) leaveScroll();
+    else if (!fake) enterScroll(presIndex());
+  }
+  d.addEventListener('fullscreenchange', onFs);
+  d.addEventListener('webkitfullscreenchange', onFs);
+  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+
+  var timer = null;
+  function show() {
+    sync();
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  d.addEventListener('mousemove', show, { passive: true });
+  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+  d.addEventListener('keydown', function (e) {
+    setTimeout(sync, 60); setTimeout(sync, 400);
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'Escape' && fake) toggleFs();
+  });
+  var ticking = 0;
+  W.addEventListener('scroll', function () {
+    if (!scrollOn || ticking) return;
+    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+  }, { passive: true });
+  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
+  var pending = 0;
+  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+  d.addEventListener('transitionend', later, true);
+  W.addEventListener('load', sync);
+
+  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
+  function start() {
+    list = slides();
+    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+    if (canScroll && !isFs()) {
+      var fc = getComputedStyle(frame);
+      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+      enterScroll(h ? h - 1 : presIndex());
+    }
+    root.classList.remove('sl-pending');
+    sync();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+</body>
+</html>

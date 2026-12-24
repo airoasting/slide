@@ -1,7 +1,7 @@
 {
   "slug": "navy-library",
   "name": "리서치 에세이",
-  "tagline": "짙은 남색 바탕에 따뜻한 황색 글씨를 쓴 디자인입니다. 논문, 리서치 보고서에 적합합니다.",
+  "tagline": "짙은 잉크 청색 바탕에 서가의 책등 높이와 두께로 값을 보여 주는 에세이형 보고서 디자인입니다. 연구 결과, 백서, 자문 보고서에 어울립니다.",
   "mood": [
     "학술적인",
     "차분한",
@@ -21,22 +21,25 @@
   "formality": "high",
   "density": "medium",
   "palette": {
-    "bg": "#2a3870",
-    "bg_alt": "#343f80",
-    "fg": "#E8D85C",
-    "accent": "#3a7878",
-    "description": "deep periwinkle navy canvas on every slide; warm yellow for headlines, card titles and one key number per slide, pale ochre for body text; dusty teal reserved for scholarly devices (margin rule, footnote and figure numbers, quote mark, underline on emphasis); lavender navy steps for secondary chart series"
+    "bg": "#102A54",
+    "bg_alt": "#1A3868",
+    "fg": "#E9EEF5",
+    "accent": "#FF9E6D",
+    "bg_light": "#E9EEF5",
+    "description": "짙은 잉크 청색 바탕과 옅은 하늘 회색 밝은 장, 귤빛 살구 강조 하나. 차트 보조 계열은 책등 청회색 세 단계"
   },
   "typography": {
     "family": "Pretendard Variable",
     "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
   },
-  "scheme": "dark",
+  "scheme": "mixed",
   "best_for": "리서치 종합, 백서, 학술·정책 보고처럼 각주와 도판으로 근거를 제시하는 문서형 발표에 적합함.",
-  "avoid_for": "시각적 자극이 필요한 발표에는 맞지 않음. 남색 단일 바탕의 문서형 구성임.",
+  "avoid_for": "시각적 자극이 필요한 발표에는 맞지 않음. 각주와 표가 많은 문서형 구성임.",
   "slide_count": 17,
   "navigation": "inline keyboard handler",
   "aliases": [
-    "Vellum"
+    "책등 에세이",
+    "서가 보고서",
+    "연구 에세이"
   ]
 }

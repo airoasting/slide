@@ -6,1569 +6,225 @@
 <title>UX 디자인 리뷰 - AI ROASTING</title>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
 <style>
-  *, *::before, *::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
+  /* 1. 토큰. 청회색 바탕 하나에 빛(흰색)과 그늘(청회색)로 양각과 음각을 만든다. */
   :root {
-    --bg: #E8ECF1;
-    --bg-soft: #EEF1F5;
-    --bg-deep: #DDE3EB;
-    --fg: #2D3748;
-    --fg-soft: #4A5568;
-    --fg-mute: #596780;
-    --hi: #FFFFFF;
-    --sh: #A3B1C6;
-    --sh-soft: #C5D2E3;
-
-    --indigo: #5B6FED;
-    --indigo-deep: #4453C4;
-    --coral: #F4A261;
-    --coral-deep: #A8480F;
-    --mint: #43AA8B;
-    --mint-deep: #256B56;
-    --lavender: #9D7FE0;
-    --lavender-deep: #6E4FB8;
+    --bg: #E8ECF1; --bg-soft: #EEF1F5; --bg-deep: #DDE3EB;
+    --fg: #2D3748; --fg-soft: #4A5568; --fg-mute: #596780;
+    --indigo: #5B6FED; --indigo-deep: #4453C4;
+    --coral: #F4A261; --coral-deep: #A8480F; --sand: #F2C57C;
+    --mint: #43AA8B; --mint-deep: #256B56;
+    --lavender: #9D7FE0; --lavender-deep: #6E4FB8;
     --sky: #5BC0EB;
-    --sky-deep: #3996BE;
-
-    --neu-out-xl: 18px 18px 36px #A3B1C6, -18px -18px 36px #FFFFFF;
-    --neu-out-lg: 12px 12px 24px #A3B1C6, -12px -12px 24px #FFFFFF;
-    --neu-out-md: 8px 8px 16px #A3B1C6, -8px -8px 16px #FFFFFF;
-    --neu-out-sm: 5px 5px 10px #A3B1C6, -5px -5px 10px #FFFFFF;
-    --neu-out-xs: 3px 3px 6px #B5C2D6, -3px -3px 6px #FFFFFF;
-    --neu-in-lg: inset 8px 8px 16px #C5D2E3, inset -8px -8px 16px #FFFFFF;
-    --neu-in-md: inset 5px 5px 10px #C5D2E3, inset -5px -5px 10px #FFFFFF;
-    --neu-in-sm: inset 3px 3px 6px #C5D2E3, inset -3px -3px 6px #FFFFFF;
-    --neu-flat: 4px 4px 8px rgba(163,177,198,0.4), -4px -4px 8px rgba(255,255,255,0.7);
-
-    --font-display: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    --font-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    --font-mono: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --light: #FFFFFF; --shade: #A3B1C6; --shade-xs: #B5C2D6; --shade-in: #C5D2E3;
+    /* 양각 다섯 단계. 숫자가 클수록 높이 솟는다. */
+    --up-1: 3px 3px 6px var(--shade-xs), -3px -3px 6px var(--light);
+    --up-2: 5px 5px 10px var(--shade), -5px -5px 10px var(--light);
+    --up-3: 8px 8px 16px var(--shade), -8px -8px 16px var(--light);
+    --up-4: 12px 12px 24px var(--shade), -12px -12px 24px var(--light);
+    --up-5: 18px 18px 36px var(--shade), -18px -18px 36px var(--light);
+    /* 음각 세 단계. 숫자가 클수록 깊이 들어간다. */
+    --in-1: inset 3px 3px 6px var(--shade-in), inset -3px -3px 6px var(--light);
+    --in-2: inset 5px 5px 10px var(--shade-in), inset -5px -5px 10px var(--light);
+    --in-3: inset 8px 8px 16px var(--shade-in), inset -8px -8px 16px var(--light);
+    --face: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+    --pill: 9999px;
+    /* 헤더와 콘텐츠 영역. 1600x900 기준 헤더 0~216px, 콘텐츠 216~836px, 꼬리말 836~900px */
+    --hd-h: 13.5cqw; --ft-h: 4cqw; --hd-pt: 3cqw; --px: 4.5cqw; --pr: 6.5cqw;
   }
 
-  html, body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: var(--bg);
-    font-family: var(--font-body);
-    color: var(--fg);
-    word-break: keep-all;
-  }
+  /* 2. 무대와 장 */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--fg); font-family: var(--face); word-break: keep-all; }
+  body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 15% 20%, rgba(91, 111, 237, 0.05) 0%, transparent 45%), radial-gradient(ellipse at 85% 80%, rgba(244, 162, 97, 0.04) 0%, transparent 40%); }
+  .pages { position: relative; z-index: 1; height: 100%; }
+  .slide { position: absolute; inset: 0; overflow: hidden; transition: opacity 600ms ease; }
+  .slide:not(.active) { opacity: 0; pointer-events: none; }
+  .hint { position: fixed; left: 2.25rem; bottom: 1.75rem; z-index: 100; font-size: 15px; font-weight: 500; letter-spacing: 0.12em; color: var(--fg-mute); }
 
-  /* Subtle ambient glow behind everything */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background:
-      radial-gradient(ellipse at 15% 20%, rgba(91, 111, 237, 0.05) 0%, transparent 45%),
-      radial-gradient(ellipse at 85% 80%, rgba(244, 162, 97, 0.04) 0%, transparent 40%);
-  }
+  /* 3. 표면. 그림자는 여기 모인 목록에서만 정한다. 새 부품은 맞는 높이의 줄에 이름을 더한다. */
+  .chip, .fact, .tick { background: var(--bg); box-shadow: var(--up-1); }
+  .opener, .badge, .stage, .care, .btn.quiet { background: var(--bg); box-shadow: var(--up-2); }
+  .ball, .stop > .knob, .stat { background: var(--bg); box-shadow: var(--up-3); }
+  .face, .meter { background: var(--bg); box-shadow: var(--up-4); }
+  .rim, .say, .dash { background: var(--bg); box-shadow: var(--up-5); }
+  .word, .lane, .initials, .delta, .link, .drop, .led, .screen-name, .kpi, .switch-row { background: var(--bg); box-shadow: var(--in-1); }
+  .ball.sunk, .well, .rail, .tray, .days { background: var(--bg); box-shadow: var(--in-2); }
+  .groove { background: var(--bg); box-shadow: var(--in-3); }
+  .chip, .opener, .badge, .word, .lane, .fill, .delta, .rail, .rail > i, .link, .link::after, .drop, .drop::after, .screen-name, .btn, .switch { border-radius: var(--pill); }
+  .ball, .pip, .rim, .groove, .core, .well, .sign, .mark, .initials, .knob, .knob > b, .tick, .led { border-radius: 50%; }
+  .rim, .groove, .core, .well, .sign, .mark, .initials, .knob, .knob > b, .letter, .tick { display: flex; align-items: center; justify-content: center; }
 
-  .presentation {
-    width: 100%;
-    height: 100%;
-    position: relative;
-    z-index: 1;
-  }
+  /* 4. 채움. 원과 막대의 색은 --a에서 --b로 흐른다. 글자는 -deep 색만 쓴다. */
+  .to-lav { --a: var(--indigo); --b: var(--lavender); }
+  .to-sand { --a: var(--coral); --b: var(--sand); }
+  .to-sky { --a: var(--mint); --b: var(--sky); }
+  .to-indigo { --a: var(--sky); --b: var(--indigo); }
+  .to-coral { --a: var(--lavender); --b: var(--coral); }
+  .deep-lav { --a: var(--indigo-deep); --b: var(--lavender-deep); }
+  .deep-mix { --a: var(--lavender-deep); --b: var(--coral-deep); }
+  .deep-coral { --a: var(--coral-deep); --b: var(--coral-deep); }
+  .deep-mint { --a: var(--mint-deep); --b: var(--mint-deep); }
+  .sign, .mark, .letter, .core, .knob > b, .stage.main, .btn { background: linear-gradient(135deg, var(--a), var(--b)); color: #fff; }
+  .ink { --turn: 135deg; background: linear-gradient(var(--turn), var(--a), var(--b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ink.flat { --turn: 120deg; font-weight: 800; }
 
-  .slide {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    padding: 3.5rem 4.5rem;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    overflow: hidden;
-  }
+  /* 5. 헤더, 콘텐츠 영역, 꼬리말(콘텐츠 장 공통). 표지와 마무리는 data-hd-skip */
+  .slide.hd-slide { display: grid; grid-template: var(--hd-h) minmax(0, 1fr) var(--ft-h) / 100%; }
+  .hd { grid-row: 1; position: relative; z-index: 2; display: flex; flex-flow: column; min-height: 0; overflow: hidden; padding: var(--hd-pt) var(--pr) 3cqw var(--px); }
+  .hd-title { max-width: 80%; font-size: 2.8cqw; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+  .hd-sub { margin-top: auto; font-size: 1.5cqw; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; }
+  .hd > .chip { position: absolute; top: var(--hd-pt); right: var(--pr); }
+  .area { grid-row: 2; position: relative; z-index: 1; min-height: 0; display: flex; flex-flow: column; justify-content: center; padding: 1.5cqw var(--pr) 1.5cqw var(--px); }
+  .ft { grid-row: 3; position: relative; z-index: 1; display: flex; align-items: center; justify-content: flex-end; padding: 0 calc(var(--pr) + 6cqw) 0 var(--px); font-size: 0.75cqw; color: var(--fg-mute); }
 
-  .slide.active {
-    opacity: 1;
-    pointer-events: all;
-  }
+  /* 6. 두루 쓰는 부품 */
+  .chip, .opener, .badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.1rem; font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--fg-soft); }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+  .pip { width: 6px; height: 6px; background: var(--dot, var(--indigo)); }
+  .balls { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .ball { position: absolute; width: var(--d); height: var(--d); }
 
-  /* Reusable neumorph atoms */
-  .neu-card {
-    background: var(--bg);
-    border-radius: 28px;
-    box-shadow: var(--neu-out-md);
-  }
-  .neu-card-lg {
-    background: var(--bg);
-    border-radius: 36px;
-    box-shadow: var(--neu-out-lg);
-  }
-  .neu-pressed {
-    background: var(--bg);
-    border-radius: 9999px;
-    box-shadow: var(--neu-in-md);
-  }
-  .neu-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: var(--bg);
-    border-radius: 9999px;
-    padding: 0.5rem 1.1rem;
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--fg-soft);
-    box-shadow: var(--neu-out-xs);
-  }
-  .neu-chip .dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--indigo);
-  }
+  /* 7. 표지와 마무리. 가운데 한 줄로 세운 글 묶음 */
+  .cover.slide, .ask.slide { display: grid; place-content: center; padding: 3.5rem 4.5rem; }
+  .mid { position: relative; z-index: 2; display: flex; flex-flow: column; align-items: center; gap: 1.75rem; text-align: center; }
+  .opener { gap: 0.65rem; padding: 0.7rem 1.5rem; font-weight: 600; }
+  .opener > i { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, var(--indigo), var(--lavender)); box-shadow: 0 0 12px rgba(91, 111, 237, 0.5); }
+  .mid h1 { font-size: clamp(3.4rem, 8.5cqw, 7.5rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.035em; }
+  .mid h1 > span { background: linear-gradient(135deg, var(--indigo-deep) 0%, var(--lavender-deep) 60%, var(--coral-deep) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .under { max-width: 900px; font-size: 26px; line-height: 1.6; color: var(--fg-mute); }
+  .facts { display: flex; gap: 1rem; margin-top: 1.5rem; }
+  .fact { border-radius: 14px; padding: 0.65rem 1.1rem; font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: 0.08em; color: var(--fg-soft); }
+  .ask .mid { max-width: 760px; }
+  .ask .opener > i { background: linear-gradient(135deg, var(--coral), var(--lavender)); box-shadow: 0 0 12px rgba(244, 162, 97, 0.5); }
+  .mid h2 { font-size: clamp(2.6rem, 6.5cqw, 5.4rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.035em; }
+  .mid h2 > span { background: linear-gradient(135deg, var(--coral-deep), var(--lavender-deep) 60%, var(--indigo-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .plea { max-width: 860px; font-size: 24px; line-height: 1.7; color: var(--fg-soft); }
+  .btns { display: flex; gap: 1rem; margin-top: 0.5rem; }
+  .btn { border: 0; padding: 0.95rem 2rem; font: 700 18px var(--face); cursor: pointer; box-shadow: 0 10px 24px rgba(91, 111, 237, 0.35), inset 0 -3px 6px rgba(0, 0, 0, 0.15), inset 0 3px 6px rgba(255, 255, 255, 0.2); }
+  .btn.quiet { background: var(--bg); color: var(--fg); box-shadow: var(--up-2); }
+  .mid .chips { justify-content: center; gap: 0.85rem; margin-top: 2rem; }
 
-  /* Decorative floating orbs (used on multiple slides) */
-  .orb {
-    position: absolute;
-    border-radius: 50%;
-    background: var(--bg);
-    box-shadow: var(--neu-out-md);
-    pointer-events: none;
-  }
-  .orb-pressed {
-    box-shadow: var(--neu-in-md);
-  }
+  /* 8. 다이얼. 솟은 테, 파인 홈, 솟은 코어 세 겹 */
+  .gauge .area { display: grid; grid-template-columns: 1.05fr 1fr; gap: 4rem; align-items: center; padding-right: 9cqw; }
+  .words { display: flex; flex-flow: column; gap: 1.5rem; }
+  .words > p { max-width: 92%; font-size: 23px; line-height: 1.65; color: var(--fg-soft); }
+  .words > .chips { margin-top: 0.5rem; }
+  .dial { position: relative; display: grid; place-items: center; height: 460px; }
+  .rim { width: 380px; height: 380px; }
+  .groove { width: 290px; height: 290px; }
+  .core { width: 175px; height: 175px; flex-flow: column; box-shadow: var(--up-3), inset 0 -8px 20px rgba(0, 0, 0, 0.15), inset 0 8px 20px rgba(255, 255, 255, 0.2); }
+  .core > b { font-size: 3.2rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+  .core > span { margin-top: 0.5rem; font-size: 16px; font-weight: 500; opacity: 0.85; }
+  .badge { position: absolute; padding: 0.6rem 1.1rem; font-weight: 600; }
+  .badge > .pip { width: 8px; height: 8px; }
 
-  /* Keyboard hint */
-  .nav-hint {
-    position: fixed;
-    bottom: 1.75rem;
-    left: 2.25rem;
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 0.65rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--fg-mute);
-    z-index: 100;
-  }
+  /* 9. 세 표면 카드 */
+  .faces .area > div { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2rem; }
+  .face { position: relative; display: flex; flex-flow: column; gap: 1.25rem; min-height: 420px; padding: 2.5rem 2rem; border-radius: 32px; }
+  .order { position: absolute; top: 1.6rem; right: 1.8rem; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--fg-mute); }
+  .well { width: 76px; height: 76px; }
+  .sign { width: 50px; height: 50px; font-size: 1.25rem; font-weight: 700; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18), inset 0 -3px 6px rgba(0, 0, 0, 0.15), inset 0 3px 6px rgba(255, 255, 255, 0.25); }
+  .face h3 { font-size: 28px; font-weight: 700; line-height: 1.2; }
+  .face p { font-size: 20px; line-height: 1.6; color: var(--fg-soft); }
+  .word-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: auto; padding-top: 0.5rem; }
+  .word { padding: 0.35rem 0.85rem; font-size: 16px; font-weight: 500; letter-spacing: 0.08em; color: var(--fg-soft); }
 
-  /* ============================================
-     SLIDE 1, Title
-     ============================================ */
-  .slide-1 {
-    justify-content: center;
-    align-items: center;
-  }
+  /* 10. 가로 막대. 막대 폭은 --w(%) */
+  .bars .area { gap: 2.5rem; }
+  .bars .chips { justify-content: flex-end; gap: 0.75rem; }
+  .meter { display: grid; gap: 1.9rem; padding: 2.75rem 2.5rem; border-radius: 36px; }
+  .meter > div { display: grid; grid-template-columns: 210px 1fr 90px; align-items: center; gap: 1.25rem; }
+  .task { font-size: 20px; font-weight: 600; }
+  .task small { display: block; margin-top: 0.2rem; font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--fg-mute); }
+  .lane { position: relative; height: 26px; overflow: hidden; }
+  .fill { position: absolute; inset: 4px; width: calc(var(--w) - 8px); background: linear-gradient(90deg, var(--a), var(--b)); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15), inset 0 -2px 4px rgba(0, 0, 0, 0.12), inset 0 2px 4px rgba(255, 255, 255, 0.25); }
+  .rate { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  .bars.active .fill { animation: pour 900ms ease-in-out calc(var(--i) * 120ms + 100ms) backwards; }
+  @keyframes pour { from { width: 0; } }
 
-  .slide-1 .deco {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-  }
-  .slide-1 .deco .orb-a { width: 240px; height: 240px; top: -60px; left: -60px; }
-  .slide-1 .deco .orb-b { width: 160px; height: 160px; top: 18%; right: 8%; box-shadow: var(--neu-in-md); }
-  .slide-1 .deco .orb-c { width: 120px; height: 120px; bottom: 14%; left: 12%; }
-  .slide-1 .deco .orb-d { width: 320px; height: 320px; bottom: -120px; right: -80px; box-shadow: var(--neu-in-md); }
+  /* 11. 인용 카드 */
+  .quote .area { align-items: center; }
+  .say { position: relative; z-index: 2; max-width: 920px; display: flex; flex-flow: column; align-items: flex-start; gap: 1.75rem; padding: 3rem 4rem; border-radius: 40px; }
+  .mark { width: 64px; height: 64px; padding-top: 0.5rem; font-size: 2.2rem; font-weight: 800; line-height: 1; box-shadow: 0 6px 14px rgba(91, 111, 237, 0.35), inset 0 -3px 6px rgba(0, 0, 0, 0.15), inset 0 3px 6px rgba(255, 255, 255, 0.25); }
+  .say blockquote { font-size: clamp(1.7rem, 3.4cqw, 2.85rem); font-weight: 600; line-height: 1.35; letter-spacing: -0.02em; }
+  .say .ink { --a: var(--indigo-deep); --b: var(--coral-deep); }
+  .speaker { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; }
+  .initials { width: 44px; height: 44px; font-size: 0.95rem; font-weight: 700; color: var(--indigo); }
+  .speaker b { display: block; font-size: 20px; font-weight: 600; }
+  .speaker span { display: block; font-size: 17px; font-variant-numeric: tabular-nums; color: var(--fg-mute); }
 
-  .slide-1 .title-stack {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.75rem;
-    text-align: center;
-  }
+  /* 12. 단계. 파인 레일 위에 솟은 손잡이. 단계 수 --n과 끝난 단계 수 --done은 스크립트가 센다. */
+  .stops { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.25rem; padding-top: 1rem; }
+  .rail { --end: calc((100% + 1.25rem) / var(--n, 5) / 2 - 30.5px); position: absolute; top: 53px; left: var(--end); right: var(--end); height: 14px; }
+  .rail > i { position: absolute; inset: 3px; width: max(0px, calc((100% - 41px) * (var(--done, 4) - 1) / (var(--n, 5) - 1) - 35px)); background: linear-gradient(90deg, var(--indigo), var(--lavender), var(--coral)); box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.12), inset 0 2px 4px rgba(255, 255, 255, 0.25); }
+  .stop { position: relative; z-index: 1; display: flex; flex-flow: column; align-items: center; gap: 1rem; text-align: center; }
+  .knob { width: 88px; height: 88px; }
+  .knob > b { width: 56px; height: 56px; font-size: 20px; font-weight: 700; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18), inset 0 -2px 4px rgba(0, 0, 0, 0.15), inset 0 2px 4px rgba(255, 255, 255, 0.25); }
+  .knob > b.deep-mint { box-shadow: none; }
+  .knob > b.yet { background: var(--bg); color: var(--fg-mute); box-shadow: var(--in-2); }
+  .stop h3 { font-size: 26px; font-weight: 700; }
+  .stop p { max-width: 230px; font-size: 20px; line-height: 1.6; color: var(--fg-soft); }
+  .stop time { margin-top: 0.25rem; font-size: 18px; font-variant-numeric: tabular-nums; color: var(--fg-mute); }
 
-  .slide-1 .top-chip {
-    background: var(--bg);
-    box-shadow: var(--neu-out-sm);
-    border-radius: 9999px;
-    padding: 0.7rem 1.5rem;
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--fg-soft);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-  }
-  .slide-1 .top-chip .accent-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--indigo), var(--lavender));
-    box-shadow: 0 0 12px rgba(91, 111, 237, 0.5);
-  }
+  /* 13. 지표 카드. 장이 열리면 왼쪽부터 차례로 떠오르고 숫자가 0에서 올라간다. */
+  .quad { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .stat { position: relative; overflow: hidden; display: flex; flex-flow: column; gap: 1.4rem; min-height: 440px; padding: 2.5rem 2rem 2.25rem; border-radius: 28px; opacity: 0; transform: translateY(24px); transition: opacity 600ms ease, transform 600ms ease; }
+  .stats.active .stat { opacity: 1; transform: none; transition-delay: calc(var(--i) * 120ms + 100ms); }
+  .stat::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; border-radius: 28px 28px 0 0; background: linear-gradient(90deg, var(--a), var(--b)); }
+  .stat h3 { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .count { font-size: 76px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+  .stat p { font-size: 20px; line-height: 1.6; color: var(--fg-soft); }
+  .delta { display: inline-flex; align-items: center; align-self: flex-start; gap: 0.35rem; margin-top: auto; padding: 0.5rem 1.1rem; font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--mint-deep); }
+  .delta.worse { color: var(--coral-deep); } /* 지표가 나빠졌을 때만 쓴다 */
+  .delta > i { font-style: normal; line-height: 1; }
 
-  .slide-1 h1 {
-    font-family: var(--font-display);
-    font-size: clamp(3.4rem, 8.5cqw, 7.5rem);
-    font-weight: 800;
-    line-height: 0.95;
-    letter-spacing: -0.035em;
-    color: var(--fg);
-  }
-  .slide-1 h1 .gradient {
-    background: linear-gradient(135deg, var(--indigo-deep) 0%, var(--lavender-deep) 60%, var(--coral-deep) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
+  /* 14. 배포 흐름. 파인 쟁반 위에 단계 네 개와 관리 항목 세 개 */
+  .tray { display: flex; flex-flow: column; align-items: center; gap: 1.5rem; padding: 2.25rem 2.5rem; border-radius: 36px; }
+  .line { display: flex; align-items: center; gap: 1.25rem; }
+  .stage { display: flex; flex-flow: column; gap: 0.3rem; min-width: 220px; padding: 1rem 1.5rem; border-radius: 18px; }
+  .stage b { font-size: 21px; font-weight: 700; }
+  .stage span { font-size: 16px; font-variant-numeric: tabular-nums; color: var(--fg-mute); }
+  .stage.main { background: linear-gradient(135deg, var(--a), var(--b)); box-shadow: 0 8px 20px rgba(91, 111, 237, 0.3), inset 0 -3px 6px rgba(0, 0, 0, 0.15), inset 0 3px 6px rgba(255, 255, 255, 0.2); }
+  .stage.main span { color: #fff; }
+  .link { position: relative; flex: none; width: 50px; height: 6px; }
+  .link::after { content: ''; position: absolute; inset: 1px; width: 70%; background: linear-gradient(90deg, var(--indigo), var(--lavender)); box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.1), inset 0 1px 2px rgba(255, 255, 255, 0.2); }
+  .drop { position: relative; width: 6px; height: 38px; }
+  .drop::after { content: ''; position: absolute; inset: 1px; height: 70%; background: linear-gradient(180deg, var(--lavender), var(--coral)); }
+  .cares { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.5rem; width: 100%; max-width: 1180px; }
+  .care { display: flex; flex-flow: column; align-items: flex-start; gap: 0.55rem; padding: 1.25rem 1.4rem; border-radius: 22px; }
+  .letter { width: 32px; height: 32px; border-radius: 10px; font-size: 15px; font-weight: 700; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18), inset 0 -2px 4px rgba(0, 0, 0, 0.15), inset 0 2px 4px rgba(255, 255, 255, 0.25); }
+  .care h3 { font-size: 22px; font-weight: 700; }
+  .care p { font-size: 19px; line-height: 1.6; color: var(--fg-soft); }
 
-  .slide-1 .sub {
-    font-family: var(--font-body);
-    font-size: clamp(0.95rem, 1.3cqw, 1.15rem);
-    font-weight: 400;
-    color: var(--fg-mute);
-    max-width: 540px;
-    line-height: 1.6;
-  }
+  /* 15. 대시보드 */
+  .board .area { display: grid; grid-template-columns: 1fr 1.05fr; gap: 4rem; align-items: center; }
+  .board .words > p { font-size: 22px; line-height: 1.6; }
+  .checks { display: grid; gap: 0.85rem; margin-top: 0.5rem; list-style: none; }
+  .checks li { display: flex; align-items: center; gap: 0.85rem; font-size: 20px; font-weight: 500; }
+  .tick { flex: none; width: 28px; height: 28px; font-size: 15px; font-style: normal; font-weight: 800; color: var(--indigo); }
+  .dash { position: relative; display: flex; flex-flow: column; gap: 1.25rem; padding: 1.75rem; border-radius: 36px; }
+  .bezel { display: flex; align-items: center; gap: 0.45rem; }
+  .led { width: 11px; height: 11px; }
+  .screen-name { margin-left: auto; padding: 0.4rem 1rem; font-size: 16px; font-variant-numeric: tabular-nums; letter-spacing: 0.05em; color: var(--fg-mute); }
+  .kpis { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .kpi { padding: 0.85rem 1rem; border-radius: 18px; }
+  .kpi h4 { font-size: 16px; font-weight: 400; font-variant-numeric: tabular-nums; letter-spacing: 0.1em; color: var(--fg-mute); }
+  .kpi p { margin-top: 0.25rem; font-size: 1.25rem; font-weight: 700; }
+  .note { margin-bottom: -0.4rem; font-size: 16px; color: var(--fg-soft); }
+  .days { display: flex; align-items: flex-end; gap: 0.5rem; height: 180px; padding: 1.25rem 1.4rem; border-radius: 22px; }
+  .days > i { flex: 1; height: var(--h); min-height: 20px; border-radius: 8px 8px 4px 4px; background: linear-gradient(180deg, var(--a), var(--b)); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15), inset 0 -2px 4px rgba(0, 0, 0, 0.12), inset 0 2px 4px rgba(255, 255, 255, 0.2); }
+  .switch-row { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1.1rem; border-radius: 18px; font-size: 16px; font-weight: 600; }
+  .switch { position: relative; width: 52px; height: 28px; background: linear-gradient(135deg, var(--indigo), var(--lavender)); box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.2); }
+  .switch::after { content: ''; position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); }
 
-  .slide-1 .meta-row {
-    display: flex;
-    gap: 1rem;
-    margin-top: 1.5rem;
-  }
-  .slide-1 .meta-row .meta {
-    background: var(--bg);
-    box-shadow: var(--neu-out-xs);
-    border-radius: 14px;
-    padding: 0.65rem 1.1rem;
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    color: var(--fg-soft);
-  }
-
-  /* ============================================
-     SLIDE 2, Manifesto Split
-     ============================================ */
-  .slide-2 { justify-content: center; }
-
-  .slide-2 .inner {
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    gap: 4rem;
-    align-items: center;
-    max-width: 1240px;
-    width: 100%;
-    margin: 0 auto;
-  }
-
-  .slide-2 .left {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-  .slide-2 .left h2 {
-    font-family: var(--font-display);
-    font-size: clamp(2.1rem, 4.2cqw, 3.6rem);
-    font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: -0.025em;
-  }
-  .slide-2 .left h2 .em {
-    background: linear-gradient(120deg, var(--indigo-deep), var(--lavender-deep));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    font-weight: 800;
-  }
-  .slide-2 .left p {
-    font-size: clamp(0.95rem, 1.15cqw, 1.1rem);
-    line-height: 1.7;
-    color: var(--fg-soft);
-    max-width: 92%;
-  }
-  .slide-2 .left .pill-row {
-    display: flex;
-    gap: 0.65rem;
-    flex-wrap: wrap;
-    margin-top: 0.5rem;
-  }
-
-  .slide-2 .dial-wrap {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 460px;
-  }
-
-  .slide-2 .dial-outer {
-    width: 380px;
-    height: 380px;
-    border-radius: 50%;
-    background: var(--bg);
-    box-shadow: var(--neu-out-xl);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-  .slide-2 .dial-mid {
-    width: 290px;
-    height: 290px;
-    border-radius: 50%;
-    background: var(--bg);
-    box-shadow: var(--neu-in-lg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-  .slide-2 .dial-core {
-    width: 175px;
-    height: 175px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--indigo) 0%, var(--lavender) 100%);
-    box-shadow: var(--neu-out-md), inset 0 -8px 20px rgba(0,0,0,0.15), inset 0 8px 20px rgba(255,255,255,0.2);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-  }
-  .slide-2 .dial-core .num {
-    font-family: var(--font-display);
-    font-size: 3.2rem;
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.03em;
-  }
-  .slide-2 .dial-core .lbl {
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 0.65rem;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    margin-top: 0.5rem;
-    opacity: 0.85;
-  }
-
-  .slide-2 .dial-tick {
-    position: absolute;
-    width: 6px;
-    height: 18px;
-    background: var(--sh);
-    border-radius: 3px;
-    top: 12px;
-    left: 50%;
-    transform-origin: 50% 178px;
-    opacity: 0.5;
-  }
-  .slide-2 .dial-tick.major { background: var(--indigo); opacity: 1; height: 24px; width: 8px; }
-
-  .slide-2 .dial-badge {
-    position: absolute;
-    background: var(--bg);
-    box-shadow: var(--neu-out-sm);
-    border-radius: 9999px;
-    padding: 0.6rem 1.1rem;
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 0.68rem;
-    font-weight: 600;
-    color: var(--fg-soft);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .slide-2 .dial-badge.b1 { top: 4%; right: -4%; }
-  .slide-2 .dial-badge.b2 { bottom: 8%; left: -8%; }
-  .slide-2 .dial-badge.b3 { top: 44%; right: -16%; }
-  .hd-slide.slide-2 .dial-badge.b3 { right: -6%; }
-  .hd-slide.slide-2 .slide-content { padding-right: 9cqw; }
-  .slide-2 .dial-badge .bdot { width: 8px; height: 8px; border-radius: 50%; }
-
-  /* ============================================
-     SLIDE 3, Three Pillars
-     ============================================ */
-  .slide-3 { justify-content: center; }
-  .slide-3 .inner {
-    max-width: 1240px;
-    width: 100%;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
-  }
-  .slide-3 .header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 0.85rem;
-  }
-  .slide-3 .header h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.9rem, 3.6cqw, 3rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-  .slide-3 .header .lead {
-    color: var(--fg-mute);
-    font-size: 0.95rem;
-    max-width: 600px;
-    line-height: 1.6;
-  }
-
-  .slide-3 .pillars {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-  }
-  .slide-3 .pillar {
-    background: var(--bg);
-    border-radius: 32px;
-    box-shadow: var(--neu-out-lg);
-    padding: 2.5rem 2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    position: relative;
-  }
-  .slide-3 .pillar .icon-well {
-    width: 76px;
-    height: 76px;
-    border-radius: 50%;
-    background: var(--bg);
-    box-shadow: var(--neu-in-md);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .slide-3 .pillar .icon-core {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 700;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.18), inset 0 -3px 6px rgba(0,0,0,0.15), inset 0 3px 6px rgba(255,255,255,0.25);
-  }
-  .slide-3 .pillar.p1 .icon-core { background: linear-gradient(135deg, var(--indigo), var(--lavender)); }
-  .slide-3 .pillar.p2 .icon-core { background: linear-gradient(135deg, var(--coral), #F2C57C); }
-  .slide-3 .pillar.p3 .icon-core { background: linear-gradient(135deg, var(--mint), var(--sky)); }
-
-  .slide-3 .pillar .num {
-    position: absolute;
-    top: 1.6rem;
-    right: 1.8rem;
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 0.7rem;
-    font-weight: 600;
-    color: var(--fg-mute);
-    letter-spacing: 0.15em;
-  }
-
-  .slide-3 .pillar h3 {
-    font-family: var(--font-display);
-    font-size: 1.45rem;
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--fg);
-  }
-  .slide-3 .pillar p {
-    font-size: 0.92rem;
-    line-height: 1.65;
-    color: var(--fg-soft);
-  }
-  .slide-3 .pillar .tags {
-    display: flex;
-    gap: 0.45rem;
-    flex-wrap: wrap;
-    margin-top: auto;
-    padding-top: 0.5rem;
-  }
-  .slide-3 .pillar .tag {
-    background: var(--bg);
-    box-shadow: var(--neu-in-sm);
-    border-radius: 9999px;
-    padding: 0.35rem 0.85rem;
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 0.62rem;
-    font-weight: 500;
-    color: var(--fg-soft);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  /* ============================================
-     SLIDE 4, Data Bars (Equalizer)
-     ============================================ */
-  .slide-4 { justify-content: center; }
-  .slide-4 .inner {
-    max-width: 1100px;
-    width: 100%;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 2.5rem;
-  }
-  .slide-4 .header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 2rem;
-  }
-  .slide-4 .header h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.9rem, 3.5cqw, 2.9rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-  .slide-4 .header .legend {
-    display: flex;
-    gap: 0.6rem;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    max-width: 360px;
-  }
-
-  .slide-4 .panel {
-    background: var(--bg);
-    border-radius: 36px;
-    box-shadow: var(--neu-out-lg);
-    padding: 2.75rem 2.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.4rem;
-  }
-  .slide-4 .row {
-    display: grid;
-    grid-template-columns: 150px 1fr 90px;
-    align-items: center;
-    gap: 1.25rem;
-  }
-  .slide-4 .row .label {
-    font-family: var(--font-body);
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--fg);
-  }
-  .slide-4 .row .label small {
-    display: block;
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 0.65rem;
-    font-weight: 500;
-    color: var(--fg-mute);
-    letter-spacing: 0.1em;
-    margin-top: 0.2rem;
-  }
-  .slide-4 .row .track {
-    height: 26px;
-    background: var(--bg);
-    border-radius: 9999px;
-    box-shadow: var(--neu-in-sm);
-    position: relative;
-    overflow: hidden;
-  }
-  .slide-4 .row .fill {
-    position: absolute;
-    inset: 4px;
-    width: calc(var(--w) - 8px);
-    border-radius: 9999px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.15), inset 0 -2px 4px rgba(0,0,0,0.12), inset 0 2px 4px rgba(255,255,255,0.25);
-  }
-  .slide-4 .row .fill.indigo { background: linear-gradient(90deg, var(--indigo), var(--lavender)); }
-  .slide-4 .row .fill.coral { background: linear-gradient(90deg, var(--coral), #F2C57C); }
-  .slide-4 .row .fill.mint { background: linear-gradient(90deg, var(--mint), var(--sky)); }
-  .slide-4 .row .fill.sky { background: linear-gradient(90deg, var(--sky), var(--indigo)); }
-  .slide-4 .row .fill.lavender { background: linear-gradient(90deg, var(--lavender), var(--coral)); }
-
-  .slide-4 .row .value {
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: var(--fg);
-    text-align: right;
-  }
-
-  .slide-4.active .row .fill {
-    animation: barGrow 900ms cubic-bezier(0.4, 0, 0.2, 1) both;
-  }
-  @keyframes barGrow {
-    from { width: 0; }
-    to { width: calc(var(--w) - 8px); }
-  }
-  .slide-4.active .row:nth-child(1) .fill { animation-delay: 0.1s; }
-  .slide-4.active .row:nth-child(2) .fill { animation-delay: 0.22s; }
-  .slide-4.active .row:nth-child(3) .fill { animation-delay: 0.34s; }
-  .slide-4.active .row:nth-child(4) .fill { animation-delay: 0.46s; }
-  .slide-4.active .row:nth-child(5) .fill { animation-delay: 0.58s; }
-
-  .slide-4 .footnote {
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 0.7rem;
-    color: var(--fg-mute);
-    letter-spacing: 0.1em;
-    text-align: right;
-  }
-
-  /* ============================================
-     SLIDE 5, Pull Quote
-     ============================================ */
-  .slide-5 {
-    justify-content: center;
-    align-items: center;
-  }
-  .slide-5 .deco {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-  }
-  .slide-5 .deco .orb-x { width: 200px; height: 200px; top: 8%; left: 8%; box-shadow: var(--neu-in-md); }
-  .slide-5 .deco .orb-y { width: 280px; height: 280px; bottom: -80px; right: -60px; }
-  .slide-5 .deco .orb-z { width: 90px; height: 90px; top: 25%; right: 18%; box-shadow: var(--neu-out-md); }
-
-  .slide-5 .quote-card {
-    position: relative;
-    z-index: 2;
-    max-width: 920px;
-    background: var(--bg);
-    border-radius: 40px;
-    box-shadow: var(--neu-out-xl);
-    padding: 4rem 4.5rem;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.75rem;
-  }
-  .slide-5 .quote-mark {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--indigo), var(--lavender));
-    box-shadow: 0 6px 14px rgba(91,111,237,0.35), inset 0 -3px 6px rgba(0,0,0,0.15), inset 0 3px 6px rgba(255,255,255,0.25);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-family: var(--font-display);
-    font-size: 2.2rem;
-    font-weight: 800;
-    line-height: 1;
-    padding-top: 0.5rem;
-  }
-  .slide-5 blockquote {
-    font-family: var(--font-display);
-    font-size: clamp(1.7rem, 3.4cqw, 2.85rem);
-    font-weight: 600;
-    line-height: 1.35;
-    letter-spacing: -0.02em;
-    color: var(--fg);
-  }
-  .slide-5 blockquote .hl {
-    background: linear-gradient(120deg, var(--indigo-deep) 0%, var(--coral-deep) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    font-weight: 800;
-  }
-  .slide-5 .attribution {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-  .slide-5 .attribution .avatar {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--bg);
-    box-shadow: var(--neu-in-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--indigo);
-  }
-  .slide-5 .attribution .who {
-    font-family: var(--font-body);
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--fg);
-  }
-  .slide-5 .attribution .where {
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 0.7rem;
-    color: var(--fg-mute);
-    letter-spacing: 0.1em;
-  }
-
-  /* ============================================
-     SLIDE 6, Process Timeline
-     ============================================ */
-  .slide-6 { justify-content: center; }
-  .slide-6 .inner {
-    max-width: 1180px;
-    width: 100%;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
-  }
-  .slide-6 .header { text-align: center; }
-  .slide-6 .header h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.9rem, 3.5cqw, 2.9rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-  .slide-6 .header .lead {
-    color: var(--fg-mute);
-    font-size: 0.92rem;
-    margin-top: 0.6rem;
-  }
-
-  .slide-6 .timeline {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 1.25rem;
-    position: relative;
-    padding-top: 1rem;
-  }
-  .slide-6 .track {
-    position: absolute;
-    top: 56px;
-    left: 8%;
-    right: 8%;
-    height: 14px;
-    background: var(--bg);
-    border-radius: 9999px;
-    box-shadow: var(--neu-in-md);
-    z-index: 0;
-  }
-  .slide-6 .track-fill {
-    position: absolute;
-    inset: 3px;
-    width: calc(70% - 6px);
-    border-radius: 9999px;
-    background: linear-gradient(90deg, var(--indigo), var(--lavender), var(--coral));
-    box-shadow: inset 0 -2px 4px rgba(0,0,0,0.12), inset 0 2px 4px rgba(255,255,255,0.25);
-  }
-
-  .slide-6 .step {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    position: relative;
-    z-index: 1;
-  }
-  .slide-6 .step .node {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background: var(--bg);
-    box-shadow: var(--neu-out-md);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .slide-6 .step .node-core {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    font-weight: 700;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.18), inset 0 -2px 4px rgba(0,0,0,0.15), inset 0 2px 4px rgba(255,255,255,0.25);
-  }
-  .slide-6 .step.s1 .node-core { background: linear-gradient(135deg, var(--indigo), var(--lavender)); }
-  .slide-6 .step.s2 .node-core { background: linear-gradient(135deg, var(--lavender), var(--coral)); }
-  .slide-6 .step.s3 .node-core { background: linear-gradient(135deg, var(--coral), #F2C57C); }
-  .slide-6 .step.s4 .node-core,
-  .slide-6 .step.s5 .node-core {
-    background: var(--bg);
-    box-shadow: var(--neu-in-md);
-    color: var(--fg-mute);
-  }
-
-  .slide-6 .step .label {
-    font-family: var(--font-display);
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--fg);
-    text-align: center;
-  }
-  .slide-6 .step .desc {
-    font-size: 0.82rem;
-    line-height: 1.55;
-    color: var(--fg-soft);
-    text-align: center;
-    max-width: 180px;
-  }
-  .slide-6 .step .meta {
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 0.62rem;
-    color: var(--fg-mute);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-top: 0.25rem;
-  }
-
-  /* ============================================
-     SLIDE 7, Stats Grid
-     ============================================ */
-  .slide-7 { justify-content: center; }
-  .slide-7 .inner {
-    max-width: 1180px;
-    width: 100%;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 2.5rem;
-  }
-  .slide-7 .header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 2rem;
-  }
-  .slide-7 .header h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.9rem, 3.5cqw, 2.9rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-  .slide-7 .header .period {
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 0.72rem;
-    color: var(--fg-mute);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    background: var(--bg);
-    box-shadow: var(--neu-in-sm);
-    border-radius: 9999px;
-    padding: 0.6rem 1.2rem;
-  }
-
-  .slide-7 .grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
-  }
-  .slide-7 .stat {
-    background: var(--bg);
-    border-radius: 28px;
-    box-shadow: var(--neu-out-md);
-    padding: 1.75rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-    position: relative;
-    overflow: hidden;
-  }
-  .slide-7 .stat::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 4px;
-    border-radius: 28px 28px 0 0;
-  }
-  .slide-7 .stat.c1::before { background: linear-gradient(90deg, var(--indigo), var(--lavender)); }
-  .slide-7 .stat.c2::before { background: linear-gradient(90deg, var(--coral), #F2C57C); }
-  .slide-7 .stat.c3::before { background: linear-gradient(90deg, var(--mint), var(--sky)); }
-  .slide-7 .stat.c4::before { background: linear-gradient(90deg, var(--lavender), var(--coral)); }
-
-  .slide-7 .stat .label {
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--fg-mute);
-  }
-  .slide-7 .stat .num {
-    font-family: var(--font-display);
-    font-size: clamp(2.2rem, 3.6cqw, 3.3rem);
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.03em;
-  }
-  .slide-7 .stat.c1 .num { background: linear-gradient(135deg, var(--indigo-deep), var(--lavender-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .slide-7 .stat.c2 .num { background: linear-gradient(135deg, var(--coral-deep), var(--coral-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .slide-7 .stat.c3 .num { background: linear-gradient(135deg, var(--mint-deep), var(--mint-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .slide-7 .stat.c4 .num { background: linear-gradient(135deg, var(--lavender-deep), var(--coral-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-
-  .slide-7 .stat .desc {
-    font-size: 0.85rem;
-    line-height: 1.55;
-    color: var(--fg-soft);
-  }
-  .slide-7 .stat .delta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    background: var(--bg);
-    box-shadow: var(--neu-in-sm);
-    border-radius: 9999px;
-    padding: 0.3rem 0.75rem;
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 0.7rem;
-    font-weight: 600;
-    color: var(--mint-deep);
-    margin-top: auto;
-    align-self: flex-start;
-  }
-  .slide-7 .stat .delta.down { color: var(--coral-deep); } /* 지표가 나빠졌을 때만 쓴다 */
-  .slide-7 .stat .delta .arrow { font-size: 0.85rem; line-height: 1; }
-
-  .slide-7 .stat {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  .slide-7.active .stat { opacity: 1; transform: translateY(0); }
-  .slide-7.active .stat:nth-child(1) { transition-delay: 0.1s; }
-  .slide-7.active .stat:nth-child(2) { transition-delay: 0.22s; }
-  .slide-7.active .stat:nth-child(3) { transition-delay: 0.34s; }
-  .slide-7.active .stat:nth-child(4) { transition-delay: 0.46s; }
-
-  /* ============================================
-     SLIDE 8, System Diagram
-     ============================================ */
-  .slide-8 { justify-content: center; }
-  .slide-8 .inner {
-    max-width: 1180px;
-    width: 100%;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
-  }
-  .slide-8 .header { text-align: center; }
-  .slide-8 .header h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.9rem, 3.5cqw, 2.9rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-  .slide-8 .header .lead {
-    color: var(--fg-mute);
-    font-size: 0.92rem;
-    margin-top: 0.6rem;
-  }
-
-  .slide-8 .diagram {
-    background: var(--bg);
-    border-radius: 36px;
-    box-shadow: var(--neu-in-md);
-    padding: 3rem 2.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    align-items: center;
-  }
-
-  .slide-8 .row {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-  }
-  .slide-8 .node {
-    background: var(--bg);
-    border-radius: 18px;
-    box-shadow: var(--neu-out-sm);
-    padding: 1rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-    min-width: 160px;
-  }
-  .slide-8 .node .node-label {
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--fg);
-  }
-  .slide-8 .node .node-meta {
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 0.62rem;
-    color: var(--fg-mute);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .slide-8 .node.accent {
-    background: linear-gradient(135deg, var(--indigo), var(--lavender));
-    box-shadow: 0 8px 20px rgba(91,111,237,0.3), inset 0 -3px 6px rgba(0,0,0,0.15), inset 0 3px 6px rgba(255,255,255,0.2);
-  }
-  .slide-8 .node.accent .node-label,
-  .slide-8 .node.accent .node-meta { color: #fff; }
-  .slide-8 .node.accent .node-meta { opacity: 0.85; }
-
-  .slide-8 .conn {
-    width: 50px;
-    height: 6px;
-    background: var(--bg);
-    border-radius: 9999px;
-    box-shadow: var(--neu-in-sm);
-    position: relative;
-    flex-shrink: 0;
-  }
-  .slide-8 .conn::after {
-    content: '';
-    position: absolute;
-    inset: 1px 1px 1px 1px;
-    width: 70%;
-    border-radius: 9999px;
-    background: linear-gradient(90deg, var(--indigo), var(--lavender));
-    box-shadow: inset 0 -1px 2px rgba(0,0,0,0.1), inset 0 1px 2px rgba(255,255,255,0.2);
-  }
-  .slide-8 .conn-vert {
-    width: 6px;
-    height: 38px;
-    background: var(--bg);
-    border-radius: 9999px;
-    box-shadow: var(--neu-in-sm);
-    position: relative;
-  }
-  .slide-8 .conn-vert::after {
-    content: '';
-    position: absolute;
-    inset: 1px;
-    height: 70%;
-    border-radius: 9999px;
-    background: linear-gradient(180deg, var(--lavender), var(--coral));
-  }
-
-  .slide-8 .branches {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    width: 100%;
-    max-width: 800px;
-  }
-  .slide-8 .branch {
-    background: var(--bg);
-    border-radius: 22px;
-    box-shadow: var(--neu-out-sm);
-    padding: 1.25rem 1.4rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    align-items: flex-start;
-  }
-  .slide-8 .branch .b-num {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 0.75rem;
-    font-weight: 700;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.18), inset 0 -2px 4px rgba(0,0,0,0.15), inset 0 2px 4px rgba(255,255,255,0.25);
-  }
-  .slide-8 .branch.b1 .b-num { background: linear-gradient(135deg, var(--indigo), var(--lavender)); }
-  .slide-8 .branch.b2 .b-num { background: linear-gradient(135deg, var(--coral), #F2C57C); }
-  .slide-8 .branch.b3 .b-num { background: linear-gradient(135deg, var(--mint), var(--sky)); }
-
-  .slide-8 .branch h4 {
-    font-family: var(--font-display);
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--fg);
-  }
-  .slide-8 .branch p {
-    font-size: 0.82rem;
-    line-height: 1.55;
-    color: var(--fg-soft);
-  }
-
-  /* ============================================
-     SLIDE 9, Split with Dashboard Visual
-     ============================================ */
-  .slide-9 { justify-content: center; }
-  .slide-9 .inner {
-    max-width: 1280px;
-    width: 100%;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1.05fr;
-    gap: 4rem;
-    align-items: center;
-  }
-
-  .slide-9 .text-side {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-  .slide-9 .text-side .top-chip {
-    background: var(--bg);
-    box-shadow: var(--neu-out-xs);
-    border-radius: 9999px;
-    padding: 0.5rem 1.1rem;
-    align-self: flex-start;
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--indigo);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .slide-9 .text-side .top-chip .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--indigo);
-    box-shadow: 0 0 8px var(--indigo);
-  }
-  .slide-9 .text-side h2 {
-    font-family: var(--font-display);
-    font-size: clamp(2.1rem, 4cqw, 3.4rem);
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-  }
-  .slide-9 .text-side p {
-    font-size: 1rem;
-    line-height: 1.7;
-    color: var(--fg-soft);
-    max-width: 92%;
-  }
-  .slide-9 .feats {
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-    margin-top: 0.5rem;
-  }
-  .slide-9 .feat {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-  }
-  .slide-9 .feat .check {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--bg);
-    box-shadow: var(--neu-out-xs);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--indigo);
-    font-size: 0.85rem;
-    font-weight: 800;
-    flex-shrink: 0;
-  }
-  .slide-9 .feat span {
-    font-size: 0.92rem;
-    color: var(--fg);
-    font-weight: 500;
-  }
-
-  .slide-9 .dash {
-    background: var(--bg);
-    border-radius: 36px;
-    box-shadow: var(--neu-out-xl);
-    padding: 1.75rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    position: relative;
-  }
-  .slide-9 .dash .dash-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .slide-9 .dash .traffic {
-    display: flex;
-    gap: 0.45rem;
-  }
-  .slide-9 .dash .traffic .ld {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: var(--bg);
-    box-shadow: var(--neu-in-sm);
-  }
-  .slide-9 .dash .url {
-    background: var(--bg);
-    box-shadow: var(--neu-in-sm);
-    border-radius: 9999px;
-    padding: 0.4rem 1rem;
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 0.7rem;
-    color: var(--fg-mute);
-    letter-spacing: 0.05em;
-  }
-
-  .slide-9 .dash .kpi-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
-  }
-  .slide-9 .dash .kpi {
-    background: var(--bg);
-    border-radius: 18px;
-    box-shadow: var(--neu-in-sm);
-    padding: 0.85rem 1rem;
-  }
-  .slide-9 .dash .kpi .lab {
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 0.6rem;
-    color: var(--fg-mute);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .slide-9 .dash .kpi .val {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--fg);
-    margin-top: 0.25rem;
-  }
-  .slide-9 .dash .kpi .val .grad-i { background: linear-gradient(135deg, var(--indigo-deep), var(--lavender-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .slide-9 .dash .kpi .val .grad-c { background: linear-gradient(135deg, var(--coral-deep), var(--coral-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .slide-9 .dash .kpi .val .grad-m { background: linear-gradient(135deg, var(--mint-deep), var(--mint-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-
-  .slide-9 .dash .chart {
-    background: var(--bg);
-    border-radius: 22px;
-    box-shadow: var(--neu-in-md);
-    padding: 1.25rem 1.4rem;
-    height: 180px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 0.5rem;
-  }
-  .slide-9 .dash .bar {
-    flex: 1;
-    background: linear-gradient(180deg, var(--indigo), var(--lavender));
-    border-radius: 8px 8px 4px 4px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.15), inset 0 -2px 4px rgba(0,0,0,0.12), inset 0 2px 4px rgba(255,255,255,0.2);
-    min-height: 20px;
-  }
-  .slide-9 .dash .bar:nth-child(2) { background: linear-gradient(180deg, var(--lavender), var(--coral)); }
-  .slide-9 .dash .bar:nth-child(3) { background: linear-gradient(180deg, var(--coral), #F2C57C); }
-  .slide-9 .dash .bar:nth-child(4) { background: linear-gradient(180deg, var(--mint), var(--sky)); }
-  .slide-9 .dash .bar:nth-child(5) { background: linear-gradient(180deg, var(--sky), var(--indigo)); }
-  .slide-9 .dash .bar:nth-child(6) { background: linear-gradient(180deg, var(--indigo), var(--mint)); }
-  .slide-9 .dash .bar:nth-child(7) { background: linear-gradient(180deg, var(--lavender), var(--indigo)); }
-
-  .slide-9 .dash .toggle-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--bg);
-    box-shadow: var(--neu-in-sm);
-    border-radius: 18px;
-    padding: 0.85rem 1.1rem;
-  }
-  .slide-9 .dash .toggle-row .toggle-label {
-    font-family: var(--font-body);
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--fg);
-  }
-  .slide-9 .dash .toggle-row .toggle {
-    width: 52px;
-    height: 28px;
-    border-radius: 9999px;
-    background: linear-gradient(135deg, var(--indigo), var(--lavender));
-    position: relative;
-    box-shadow: inset 2px 2px 4px rgba(0,0,0,0.2);
-  }
-  .slide-9 .dash .toggle-row .toggle::after {
-    content: '';
-    position: absolute;
-    top: 3px;
-    right: 3px;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-  }
-
-  /* ============================================
-     SLIDE 10, Closing
-     ============================================ */
-  .slide-10 {
-    justify-content: center;
-    align-items: center;
-  }
-  .slide-10 .deco {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-  }
-  .slide-10 .deco .orb-1 { width: 300px; height: 300px; top: -100px; right: -80px; }
-  .slide-10 .deco .orb-2 { width: 180px; height: 180px; bottom: 12%; left: 8%; box-shadow: var(--neu-in-md); }
-  .slide-10 .deco .orb-3 { width: 90px; height: 90px; top: 20%; left: 15%; }
-  .slide-10 .deco .orb-4 { width: 130px; height: 130px; bottom: -30px; right: 22%; box-shadow: var(--neu-in-md); }
-
-  .slide-10 .closing {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.75rem;
-    text-align: center;
-    max-width: 760px;
-  }
-  .slide-10 .top-chip {
-    background: var(--bg);
-    box-shadow: var(--neu-out-sm);
-    border-radius: 9999px;
-    padding: 0.7rem 1.5rem;
-    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--fg-soft);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-  }
-  .slide-10 .top-chip .accent-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--coral), var(--lavender));
-    box-shadow: 0 0 12px rgba(244, 162, 97, 0.5);
-  }
-  .slide-10 h2 {
-    font-family: var(--font-display);
-    font-size: clamp(2.6rem, 6.5cqw, 5.4rem);
-    font-weight: 800;
-    line-height: 0.98;
-    letter-spacing: -0.035em;
-    color: var(--fg);
-  }
-  .slide-10 h2 .gradient {
-    background: linear-gradient(135deg, var(--coral-deep), var(--lavender-deep) 60%, var(--indigo-deep));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .slide-10 .lead {
-    color: var(--fg-soft);
-    font-size: 1.05rem;
-    line-height: 1.7;
-    max-width: 540px;
-  }
-  .slide-10 .cta-row {
-    display: flex;
-    gap: 1rem;
-    margin-top: 0.5rem;
-  }
-  .slide-10 .cta {
-    background: linear-gradient(135deg, var(--indigo), var(--lavender));
-    box-shadow: 0 10px 24px rgba(91,111,237,0.35), inset 0 -3px 6px rgba(0,0,0,0.15), inset 0 3px 6px rgba(255,255,255,0.2);
-    border-radius: 9999px;
-    padding: 0.95rem 2rem;
-    color: #fff;
-    font-family: var(--font-display);
-    font-size: 0.88rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    border: none;
-    cursor: pointer;
-  }
-  .slide-10 .cta.ghost {
-    background: var(--bg);
-    box-shadow: var(--neu-out-sm);
-    color: var(--fg);
-  }
-
-  .slide-10 .contact {
-    margin-top: 2rem;
-    display: flex;
-    gap: 0.85rem;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  /* ============================================
-     헤더 블록과 콘텐츠 영역 (콘텐츠 장 공통)
-     1600×900 기준. 헤더 블록 0~216px(헤드라인 top 48px, left 72px, 45px 700,
-     줄 간격 1.15, 1줄, 서브타이틀 24px 700 top 136px, 콘텐츠 시작선 48px 위),
-     콘텐츠 영역 216~836px, 꼬리말 836~900px(출처, 오른쪽 끝은 조작 바 자리).
-     표지(1)와 마무리(10)는 data-hd-skip으로 원래 디자인을 둔다.
-     ============================================ */
-  .presentation { --hd-h: 13.5cqw; --ft-h: 4cqw; --hd-pt: 3cqw; --px: 4.5cqw; --pr: 6.5cqw; }
-  .slide.hd-slide {
-    display: grid;
-    grid-template-rows: var(--hd-h) minmax(0, 1fr) var(--ft-h);
-    grid-template-columns: 100%;
-    padding: 0;
-    justify-content: stretch;
-    align-items: stretch;
-  }
-  .hd-slide .hd {
-    grid-row: 1;
-    position: relative; z-index: 2;
-    padding: var(--hd-pt) var(--pr) 3cqw var(--px);
-    display: flex; flex-direction: column; justify-content: space-between;
-    min-height: 0; overflow: hidden;
-  }
-  .hd-slide .hd-title {
-    font-family: var(--font-display);
-    font-size: 2.8cqw;
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    color: var(--fg);
-    max-width: 80%;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .hd-slide .hd-title .em {
-    background: linear-gradient(120deg, var(--indigo-deep), var(--lavender-deep));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    font-weight: 800;
-  }
-  .hd-slide .hd-sub {
-    margin-top: 0.75cqw;
-    font-size: 1.5cqw;
-    font-weight: 700;
-    line-height: 1.35;
-    letter-spacing: -0.015em;
-    color: var(--fg);
-  }
-  .hd-slide .hd .hd-chip {
-    position: absolute;
-    top: var(--hd-pt); right: var(--pr);
-  }
-  .hd-slide .slide-content {
-    grid-row: 2;
-    position: relative; z-index: 1;
-    min-height: 0;
-    max-width: none;
-    width: auto;
-    margin: 0;
-    padding: 1.5cqw var(--pr) 1.5cqw var(--px);
-  }
-  .hd-slide .ft {
-    grid-row: 3;
-    position: relative; z-index: 1;
-    display: flex; align-items: center; justify-content: flex-end;
-    padding: 0 calc(var(--pr) + 6cqw) 0 var(--px); /* 오른쪽 끝은 조작 바 자리 */
-    font-family: var(--font-body);
-    font-size: 0.75cqw; font-weight: 400; /* 주석과 출처는 12px(1600 기준) */
-    color: var(--fg-mute);
-  }
-  /* 장별 콘텐츠 영역 배치 */
-  .hd-slide.slide-3 .slide-content,
-  .hd-slide.slide-4 .slide-content,
-  .hd-slide.slide-6 .slide-content,
-  .hd-slide.slide-7 .slide-content,
-  .hd-slide.slide-8 .slide-content { justify-content: center; }
-  .hd-slide.slide-4 .legend { display: flex; gap: 0.75rem; justify-content: flex-end; }
-  .hd-slide.slide-5 .slide-content { display: flex; align-items: center; justify-content: center; }
-  .hd-slide.slide-5 .quote-card { padding: 3rem 4rem; }
-  .hd-slide.slide-5 .deco .orb-x { top: 42%; left: 3%; }
-  /* 1600×900에서 15px 아래로 내려가지 않게 한다 */
-  .neu-chip, .slide-1 .top-chip, .slide-1 .meta, .slide-10 .top-chip, .slide-10 .cta, .slide-10 .contact .neu-chip,
-  .slide-2 .dial-core .lbl, .slide-2 .dial-badge,
-  .slide-3 .pillar .num, .slide-3 .pillar p, .slide-3 .tag,
-  .slide-4 .row .label, .slide-4 .row .label small,
-  .slide-5 .attribution .who, .slide-5 .attribution .where,
-  .slide-6 .step .desc, .slide-6 .step .meta,
-  .slide-7 .stat .label, .slide-7 .stat .desc, .slide-7 .stat .delta, .slide-7 .stat .delta .arrow,
-  .slide-8 .node-meta, .slide-8 .b-num, .slide-8 .branch p,
-  .slide-9 .check, .slide-9 .feat span, .slide-9 .url, .slide-9 .kpi .lab, .slide-9 .toggle-label,
-  .nav-hint { font-size: 15px !important; }
-  /* 읽기 크기: 콘텐츠 영역(620px)을 채우고 본문을 18px 이상으로 둔다 */
-  .slide-1 .sub { font-size: 26px; max-width: 900px; }
-  .slide-1 .top-chip, .slide-1 .meta, .slide-10 .top-chip, .slide-10 .cta, .slide-10 .contact .neu-chip, .neu-chip, .slide-2 .dial-badge { font-size: 18px !important; letter-spacing: 0; text-transform: none; }
-  .slide-10 .lead { font-size: 24px; max-width: 860px; }
-  .slide-2 .left p { font-size: 23px; line-height: 1.65; }
-  .slide-2 .dial-core .lbl { font-size: 16px !important; letter-spacing: 0; }
-  .slide-3 .pillar { min-height: 420px; }
-  .slide-3 .pillar h3 { font-size: 28px; }
-  .slide-3 .pillar p { font-size: 20px !important; line-height: 1.6; }
-  .slide-3 .pillar .tags { margin-top: auto; }
-  .slide-3 .tag, .slide-3 .pillar .num { font-size: 16px !important; letter-spacing: 0; }
-  .slide-4 .panel { gap: 1.9rem; }
-  .slide-4 .row { grid-template-columns: 210px 1fr 90px; }
-  .slide-4 .row .label { font-size: 20px !important; }
-  .slide-4 .row .label small { font-size: 16px !important; letter-spacing: 0; }
-  .slide-4 .row .value { font-size: 24px; }
-  .slide-5 .attribution .who { font-size: 20px !important; }
-  .slide-5 .attribution .where { font-size: 17px !important; letter-spacing: 0; }
-  .slide-6 .step .node { width: 88px; height: 88px; }
-  .slide-6 .step .node-core { width: 56px; height: 56px; font-size: 20px; }
-  .slide-6 .timeline > .track { top: 53px; }
-  .slide-6 .step .label { font-size: 26px; }
-  .slide-6 .step .desc { font-size: 20px !important; max-width: 230px; line-height: 1.6; }
-  .slide-6 .step .meta { font-size: 18px !important; letter-spacing: 0; }
-  .slide-6 .step.s1 .node-core, .slide-2 .dial-core, .slide-10 .cta:not(.ghost) { background: linear-gradient(135deg, var(--indigo-deep), var(--lavender-deep)); }
-  .slide-6 .step.s2 .node-core { background: linear-gradient(135deg, var(--lavender-deep), var(--coral-deep)); }
-  .slide-6 .step.s3 .node-core { background: linear-gradient(135deg, var(--coral-deep), var(--coral-deep)); }
-  .slide-6 .step.s4 .node-core { background: linear-gradient(135deg, var(--mint-deep), var(--mint-deep)); color: #fff; box-shadow: none; }
-  .slide-7 .stat { min-height: 440px; padding: 2.5rem 2rem 2.25rem; gap: 1.4rem; }
-  .slide-7 .stat .label { font-size: 22px !important; letter-spacing: 0; color: var(--fg); }
-  .slide-7 .stat .num { font-size: 76px; }
-  .slide-7 .stat .desc { font-size: 20px !important; line-height: 1.6; }
-  .slide-7 .stat .delta, .slide-7 .stat .delta .arrow { font-size: 19px !important; }
-  .slide-7 .stat .delta { padding: 0.5rem 1.1rem; }
-  .slide-8 .diagram { padding: 2.25rem 2.5rem; gap: 1.5rem; }
-  .slide-8 .node { min-width: 220px; }
-  .slide-8 .node .node-label { font-size: 21px; }
-  .slide-8 .node .node-meta { font-size: 16px !important; letter-spacing: 0; text-transform: none; }
-  .slide-8 .node.accent { background: linear-gradient(135deg, var(--indigo-deep), var(--lavender-deep)); }
-  .slide-8 .node.accent .node-meta { opacity: 1; }
-  .slide-8 .branches { max-width: 1180px; }
-  .slide-8 .branch h4 { font-size: 22px; }
-  .slide-8 .branch p { font-size: 19px !important; line-height: 1.6; }
-  .slide-9 .text-side p { font-size: 22px; line-height: 1.6; }
-  .slide-9 .feat span { font-size: 20px !important; }
-  .slide-9 .url, .slide-9 .kpi .lab, .slide-9 .toggle-label { font-size: 16px !important; letter-spacing: 0; text-transform: none; }
-  .slide-9 .chart-cap { font-size: 16px; color: var(--fg-soft); margin-bottom: -0.4rem; }
-  /* 인쇄. 모든 장을 한 쪽씩 세로로 늘어놓고, 막대와 지표 카드는 애니메이션이 끝난 상태로 찍는다. */
+  /* 16. 인쇄. 모든 장을 한 쪽씩 늘어놓고, 막대와 지표 카드는 움직임이 끝난 상태로 찍는다. */
   @media print {
     html, body { height: auto; overflow: visible; }
-    body::before, .nav-hint { display: none !important; }
-    .presentation { height: auto; }
-    .slide { position: relative !important; inset: auto; height: 100cqh; opacity: 1 !important; pointer-events: auto; transition: none !important; break-after: page; page-break-after: always; }
-    .slide-4 .row .fill { animation: none !important; }
-    .slide-7 .stat { opacity: 1 !important; transform: none !important; transition: none !important; }
+    body::before, .hint, .sl-nav { display: none !important; }
+    .pages { height: auto; }
+    .slide, .slide:not(.active) { position: relative; inset: auto; height: 100cqh; opacity: 1; transition: none; break-after: page; }
+    .slide .fill { animation: none; }
+    .slide .stat { opacity: 1; transform: none; transition: none; }
   }
 </style>
 <style id="sl-169">
@@ -1626,491 +282,455 @@
 <body>
 <div class="sl-frame">
 
-<div class="presentation">
+<div class="pages">
 
-  <!-- SLIDE 1: Title -->
-  <div class="slide slide-1 active" data-slide="1" data-hd-skip>
-    <div class="deco">
-      <div class="orb orb-a"></div>
-      <div class="orb orb-b"></div>
-      <div class="orb orb-c"></div>
-      <div class="orb orb-d"></div>
+  <!-- 1 · 표지 -->
+  <section class="slide cover active" data-hd-skip>
+    <div class="balls" aria-hidden="true">
+      <span class="ball" style="--d: 240px; top: -60px; left: -60px"></span>
+      <span class="ball sunk" style="--d: 160px; top: 18%; right: 8%"></span>
+      <span class="ball" style="--d: 120px; bottom: 14%; left: 12%"></span>
+      <span class="ball sunk" style="--d: 320px; bottom: -120px; right: -80px"></span>
     </div>
-    <div class="title-stack">
-      <div class="top-chip">
-        <span class="accent-dot"></span>
+    <div class="mid">
+      <div class="opener">
+        <i></i>
         UX 디자인 리뷰
       </div>
       <h1>
         가계부 앱 모아<br>
-        <span class="gradient">디자인 시스템 개편</span>
+        <span>디자인 시스템 개편</span>
       </h1>
-      <div class="sub">버튼을 그림자로 구분한 시안에서 지출 등록 성공률이 98%로 상승함</div>
-      <div class="meta-row">
-        <div class="meta">제품 디자인팀</div>
-        <div class="meta">2026년 5월 26일</div>
+      <p class="under">버튼을 그림자로 구분한 시안에서 지출 등록 성공률이 98%로 상승함</p>
+      <div class="facts">
+        <div class="fact">제품 디자인팀</div>
+        <div class="fact">2026년 5월 26일</div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- SLIDE 2: Manifesto Split -->
-  <div class="slide slide-2 hd-slide" data-slide="2">
+  <!-- 2 · 핵심 결과. 왼쪽 글, 오른쪽 세 겹 다이얼 -->
+  <section class="slide gauge hd-slide">
     <header class="hd">
-      <h2 class="hd-title" data-hd="title">개편 시안의 지출 등록 성공률이 <span class="em">98%</span>로 상승함</h2>
+      <h2 class="hd-title" data-hd="title">개편 시안의 지출 등록 성공률이 <span class="ink flat deep-lav">98%</span>로 상승함</h2>
       <p class="hd-sub" data-hd="sub">지출 등록 과제 성공률(%, 참가자 50명, 2026년 4월)</p>
-      <div class="neu-chip hd-chip"><span class="dot"></span>핵심 결과</div>
+      <div class="chip"><span class="pip"></span>핵심 결과</div>
     </header>
-    <div class="inner slide-content" data-hd="body">
-      <div class="left">
+    <div class="area" data-hd="body">
+      <div class="words">
         <p>기존 화면은 버튼과 정보 영역의 모양이 비슷해 참가자 50명 중 38명만 지출을 등록함.</p>
         <p>개편 시안은 그림자 깊이로 두 영역을 구분함. 같은 과제에서 50명 중 49명이 등록을 마침.</p>
-        <div class="pill-row">
-          <div class="neu-chip">기존 76%</div>
-          <div class="neu-chip">개편 98%</div>
-          <div class="neu-chip">차이 +22%p</div>
+        <div class="chips">
+          <div class="chip">기존 76%</div>
+          <div class="chip">개편 98%</div>
+          <div class="chip">차이 +22%p</div>
         </div>
       </div>
-      <div class="dial-wrap">
-        <div class="dial-outer">
-          <div class="dial-mid">
-            <div class="dial-core">
-              <div class="num">98</div>
-              <div class="lbl">과제 성공률(%)</div>
+      <div class="dial">
+        <div class="rim">
+          <div class="groove">
+            <div class="core deep-lav">
+              <b>98</b>
+              <span>과제 성공률(%)</span>
             </div>
           </div>
         </div>
-        <div class="dial-badge b1"><span class="bdot" style="background: var(--indigo);"></span>양각</div>
-        <div class="dial-badge b2"><span class="bdot" style="background: var(--coral);"></span>음각</div>
-        <div class="dial-badge b3"><span class="bdot" style="background: var(--mint);"></span>평면</div>
+        <div class="badge" style="top: 4%; right: -4%"><span class="pip" style="--dot: var(--indigo)"></span>양각</div>
+        <div class="badge" style="bottom: 8%; left: -8%"><span class="pip" style="--dot: var(--coral)"></span>음각</div>
+        <div class="badge" style="top: 44%; right: -6%"><span class="pip" style="--dot: var(--mint)"></span>평면</div>
       </div>
     </div>
     <footer class="ft">출처: 모아 사용성 테스트 결과, 2026년 4월 (가상 데이터)</footer>
-  </div>
+  </section>
 
-  <!-- SLIDE 3: Three Pillars -->
-  <div class="slide slide-3 hd-slide" data-slide="3">
+  <!-- 3 · 세 표면 카드 -->
+  <section class="slide faces hd-slide">
     <header class="hd">
       <h2 class="hd-title" data-hd="title">모든 화면 요소를 양각, 음각, 평면 세 표면으로 구분함</h2>
       <p class="hd-sub" data-hd="sub">표면 3종의 적용 기준과 대표 컴포넌트(2026년 개편안)</p>
-      <div class="neu-chip hd-chip"><span class="dot"></span>설계 원칙</div>
+      <div class="chip"><span class="pip"></span>설계 원칙</div>
     </header>
-    <div class="inner slide-content" data-hd="body">
-      <div class="pillars">
-        <div class="pillar p1">
-          <div class="num">01</div>
-          <div class="icon-well"><div class="icon-core">↑</div></div>
+    <div class="area" data-hd="body">
+      <div>
+        <div class="face to-lav">
+          <span class="order">01</span>
+          <div class="well"><div class="sign">↑</div></div>
           <h3>양각 표면</h3>
           <p>버튼과 선택 카드처럼 사용자가 직접 누르는 요소에 적용함. 바깥쪽 그림자로 표시함.</p>
-          <div class="tags">
-            <span class="tag">버튼</span>
-            <span class="tag">선택 카드</span>
-            <span class="tag">메뉴</span>
+          <div class="word-row">
+            <span class="word">버튼</span>
+            <span class="word">선택 카드</span>
+            <span class="word">메뉴</span>
           </div>
         </div>
-        <div class="pillar p2">
-          <div class="num">02</div>
-          <div class="icon-well"><div class="icon-core">↓</div></div>
+        <div class="face to-sand">
+          <span class="order">02</span>
+          <div class="well"><div class="sign">↓</div></div>
           <h3>음각 표면</h3>
           <p>입력창과 진행 막대처럼 값을 담는 요소에 적용함. 안쪽 그림자로 표시함.</p>
-          <div class="tags">
-            <span class="tag">입력창</span>
-            <span class="tag">진행 막대</span>
-            <span class="tag">검색창</span>
+          <div class="word-row">
+            <span class="word">입력창</span>
+            <span class="word">진행 막대</span>
+            <span class="word">검색창</span>
           </div>
         </div>
-        <div class="pillar p3">
-          <div class="num">03</div>
-          <div class="icon-well"><div class="icon-core">≡</div></div>
+        <div class="face to-sky">
+          <span class="order">03</span>
+          <div class="well"><div class="sign">≡</div></div>
           <h3>평면 표면</h3>
           <p>본문과 보조 정보, 배경에 적용함. 화면 면적의 60% 이상을 평면으로 유지함.</p>
-          <div class="tags">
-            <span class="tag">본문</span>
-            <span class="tag">보조 정보</span>
-            <span class="tag">배경</span>
+          <div class="word-row">
+            <span class="word">본문</span>
+            <span class="word">보조 정보</span>
+            <span class="word">배경</span>
           </div>
         </div>
       </div>
     </div>
     <footer class="ft">출처: 모아 디자인 시스템 지침, 2026년 (가상 데이터)</footer>
-  </div>
+  </section>
 
-  <!-- SLIDE 4: Data Bars -->
-  <div class="slide slide-4 hd-slide" data-slide="4">
+  <!-- 4 · 과제별 가로 막대 -->
+  <section class="slide bars hd-slide">
     <header class="hd">
       <h2 class="hd-title" data-hd="title">과제 5개의 성공률이 모두 기존 화면보다 상승함</h2>
       <p class="hd-sub" data-hd="sub">과제별 성공률(%, 개편 시안 기준, 2026년 4월)</p>
     </header>
-    <div class="inner slide-content" data-hd="body">
-        <div class="legend">
-          <div class="neu-chip"><span class="dot" style="background: var(--indigo);"></span>막대: 개편 시안</div>
-          <div class="neu-chip"><span class="dot" style="background: var(--coral);"></span>참가자 50명</div>
-          <div class="neu-chip"><span class="dot" style="background: var(--mint);"></span>평균 70%에서 87%</div>
+    <div class="area" data-hd="body">
+        <div class="chips">
+          <div class="chip"><span class="pip" style="--dot: var(--indigo)"></span>막대: 개편 시안</div>
+          <div class="chip"><span class="pip" style="--dot: var(--coral)"></span>참가자 50명</div>
+          <div class="chip"><span class="pip" style="--dot: var(--mint)"></span>평균 70%에서 87%</div>
         </div>
-      <div class="panel">
-        <div class="row">
-          <div class="label">지출 등록<small>기존 76%, +22%p</small></div>
-          <div class="track"><div class="fill indigo" style="--w: 98%;"></div></div>
-          <div class="value">98%</div>
+      <div class="meter">
+        <div>
+          <div class="task">지출 등록<small>기존 76%, +22%p</small></div>
+          <div class="lane"><div class="fill to-lav" style="--w: 98%; --i: 0"></div></div>
+          <div class="rate">98%</div>
         </div>
-        <div class="row">
-          <div class="label">예산 설정<small>기존 72%, +22%p</small></div>
-          <div class="track"><div class="fill coral" style="--w: 94%;"></div></div>
-          <div class="value">94%</div>
+        <div>
+          <div class="task">예산 설정<small>기존 72%, +22%p</small></div>
+          <div class="lane"><div class="fill to-sand" style="--w: 94%; --i: 1"></div></div>
+          <div class="rate">94%</div>
         </div>
-        <div class="row">
-          <div class="label">영수증 첨부<small>기존 70%, +18%p</small></div>
-          <div class="track"><div class="fill mint" style="--w: 88%;"></div></div>
-          <div class="value">88%</div>
+        <div>
+          <div class="task">영수증 첨부<small>기존 70%, +18%p</small></div>
+          <div class="lane"><div class="fill to-sky" style="--w: 88%; --i: 2"></div></div>
+          <div class="rate">88%</div>
         </div>
-        <div class="row">
-          <div class="label">분류 변경<small>기존 64%, +18%p</small></div>
-          <div class="track"><div class="fill sky" style="--w: 82%;"></div></div>
-          <div class="value">82%</div>
+        <div>
+          <div class="task">분류 변경<small>기존 64%, +18%p</small></div>
+          <div class="lane"><div class="fill to-indigo" style="--w: 82%; --i: 3"></div></div>
+          <div class="rate">82%</div>
         </div>
-        <div class="row">
-          <div class="label">월간 보고서 확인<small>기존 66%, +8%p</small></div>
-          <div class="track"><div class="fill lavender" style="--w: 74%;"></div></div>
-          <div class="value">74%</div>
+        <div>
+          <div class="task">월간 보고서 확인<small>기존 66%, +8%p</small></div>
+          <div class="lane"><div class="fill to-coral" style="--w: 74%; --i: 4"></div></div>
+          <div class="rate">74%</div>
         </div>
       </div>
     </div>
     <footer class="ft">출처: 모아 사용성 테스트 결과, 2026년 4월 (가상 데이터)</footer>
-  </div>
+  </section>
 
-  <!-- SLIDE 5: Pull Quote -->
-  <div class="slide slide-5 hd-slide" data-slide="5">
+  <!-- 5 · 인용 카드 -->
+  <section class="slide quote hd-slide">
     <header class="hd">
       <h2 class="hd-title" data-hd="title">사용자가 누를 수 있는 요소에만 바깥쪽 그림자를 적용함</h2>
       <p class="hd-sub" data-hd="sub">제품 디자인 책임자가 설명한 적용 원칙(2026년 4월 인터뷰)</p>
     </header>
-    <div class="deco">
-      <div class="orb orb-x"></div>
-      <div class="orb orb-y"></div>
-      <div class="orb orb-z"></div>
+    <div class="balls" aria-hidden="true">
+      <span class="ball sunk" style="--d: 200px; top: 42%; left: 3%"></span>
+      <span class="ball" style="--d: 280px; bottom: -80px; right: -60px"></span>
+      <span class="ball" style="--d: 90px; top: 25%; right: 18%"></span>
     </div>
-    <div class="slide-content" data-hd="body">
-    <div class="quote-card">
-      <div class="quote-mark">&ldquo;</div>
+    <div class="area" data-hd="body">
+    <div class="say">
+      <div class="mark to-lav">&ldquo;</div>
       <blockquote>
-        사용자는 설명을 읽기 전에 <span class="hl">모양으로 버튼을 구분합니다</span>. 그래서 누를 수 있는 요소에만 바깥쪽 그림자를 적용했습니다.
+        사용자는 설명을 읽기 전에 <span class="ink flat">모양으로 버튼을 구분합니다</span>. 그래서 누를 수 있는 요소에만 바깥쪽 그림자를 적용했습니다.
       </blockquote>
-      <div class="attribution">
-        <div class="avatar">JG</div>
+      <div class="speaker">
+        <div class="initials">JG</div>
         <div>
-          <div class="who">정기훈</div>
-          <div class="where">제품 디자인 책임자 · 2026년 4월</div>
+          <b>정기훈</b>
+          <span>제품 디자인 책임자 · 2026년 4월</span>
         </div>
       </div>
     </div>
     </div>
     <footer class="ft">출처: 사내 디자인 원칙 인터뷰, 2026년 4월 (가상 인물)</footer>
-  </div>
+  </section>
 
-  <!-- SLIDE 6: Process Timeline -->
-  <div class="slide slide-6 hd-slide" data-slide="6">
+  <!-- 6 · 적용 5단계 -->
+  <section class="slide route hd-slide">
     <header class="hd">
       <h2 class="hd-title" data-hd="title">9주간 검증을 마치고 10주차에 전체 사용자로 확대할 계획임</h2>
       <p class="hd-sub" data-hd="sub">개편안 적용 5단계와 기간(주차, 2026년 3월 30일 시작)</p>
     </header>
-    <div class="inner slide-content" data-hd="body">
-      <div class="timeline">
-        <div class="track"><div class="track-fill"></div></div>
-        <div class="step s1">
-          <div class="node"><div class="node-core">01</div></div>
-          <div class="label">조사</div>
-          <div class="desc">사용자 20명을 인터뷰해 불편 사항을 정리함</div>
-          <div class="meta">1~2주차</div>
+    <div class="area" data-hd="body">
+      <div class="stops">
+        <div class="rail"><i></i></div>
+        <div class="stop">
+          <div class="knob"><b class="deep-lav">01</b></div>
+          <h3>조사</h3>
+          <p>사용자 20명을 인터뷰해 불편 사항을 정리함</p>
+          <time>1~2주차</time>
         </div>
-        <div class="step s2">
-          <div class="node"><div class="node-core">02</div></div>
-          <div class="label">정의</div>
-          <div class="desc">개선 과제 5개와 성공 기준을 확정함</div>
-          <div class="meta">3주차</div>
+        <div class="stop">
+          <div class="knob"><b class="deep-mix">02</b></div>
+          <h3>정의</h3>
+          <p>개선 과제 5개와 성공 기준을 확정함</p>
+          <time>3주차</time>
         </div>
-        <div class="step s3">
-          <div class="node"><div class="node-core">03</div></div>
-          <div class="label">시안 검증</div>
-          <div class="desc">참가자 50명으로 사용성 테스트를 진행함</div>
-          <div class="meta">4~6주차</div>
+        <div class="stop">
+          <div class="knob"><b class="deep-coral">03</b></div>
+          <h3>시안 검증</h3>
+          <p>참가자 50명으로 사용성 테스트를 진행함</p>
+          <time>4~6주차</time>
         </div>
-        <div class="step s4">
-          <div class="node"><div class="node-core">04</div></div>
-          <div class="label">시범 적용</div>
-          <div class="desc">사용자 10%에게 적용하고 지표를 확인함</div>
-          <div class="meta">7~9주차(진행 중)</div>
+        <div class="stop">
+          <div class="knob"><b class="deep-mint">04</b></div>
+          <h3>시범 적용</h3>
+          <p>사용자 10%에게 적용하고 지표를 확인함</p>
+          <time>7~9주차(진행 중)</time>
         </div>
-        <div class="step s5">
-          <div class="node"><div class="node-core">05</div></div>
-          <div class="label">전체 적용</div>
-          <div class="desc">승인 후 전체 사용자에게 적용함</div>
-          <div class="meta">10주차부터</div>
+        <div class="stop">
+          <div class="knob"><b class="yet">05</b></div>
+          <h3>전체 적용</h3>
+          <p>승인 후 전체 사용자에게 적용함</p>
+          <time>10주차부터</time>
         </div>
       </div>
     </div>
     <footer class="ft">출처: 모아 디자인 시스템 적용 계획, 2026년 5월 (가상 데이터)</footer>
-  </div>
+  </section>
 
-  <!-- SLIDE 7: Stats Grid -->
-  <div class="slide slide-7 hd-slide" data-slide="7">
+  <!-- 7 · 지표 카드 4개 -->
+  <section class="slide stats hd-slide">
     <header class="hd">
       <h2 class="hd-title" data-hd="title">시범 적용 2주 동안 핵심 지표 4종이 모두 개선됨</h2>
       <p class="hd-sub" data-hd="sub">시범 적용 사용자 10%의 지표와 적용 전 대비 변화(2026년 5월 11~22일)</p>
     </header>
-    <div class="inner slide-content" data-hd="body">
-      <div class="grid">
-        <div class="stat c1">
-          <div class="label">지출 등록 완료율</div>
-          <div class="num">91.4%</div>
-          <div class="desc">등록 화면을 연 사용자 중 저장까지 마친 비율. 적용 전 78.8%.</div>
-          <div class="delta"><span class="arrow">▲</span> +12.6%p</div>
+    <div class="area" data-hd="body">
+      <div class="quad">
+        <div class="stat to-lav" style="--i: 0">
+          <h3>지출 등록 완료율</h3>
+          <div class="count ink deep-lav">91.4%</div>
+          <p>등록 화면을 연 사용자 중 저장까지 마친 비율. 적용 전 78.8%.</p>
+          <div class="delta"><i>▲</i> +12.6%p</div>
         </div>
-        <div class="stat c2">
-          <div class="label">평균 등록 시간</div>
-          <div class="num">18초</div>
-          <div class="desc">지출 1건을 입력하고 저장하는 데 걸린 시간. 적용 전 24초.</div>
-          <div class="delta"><span class="arrow">▼</span> -25%</div>
+        <div class="stat to-sand" style="--i: 1">
+          <h3>평균 등록 시간</h3>
+          <div class="count ink deep-coral">18초</div>
+          <p>지출 1건을 입력하고 저장하는 데 걸린 시간. 적용 전 24초.</p>
+          <div class="delta"><i>▼</i> -25%</div>
         </div>
-        <div class="stat c3">
-          <div class="label">주간 재방문율</div>
-          <div class="num">64.2%</div>
-          <div class="desc">전주에 앱을 쓴 사용자 중 다시 방문한 비율. 적용 전 59.1%.</div>
-          <div class="delta"><span class="arrow">▲</span> +5.1%p</div>
+        <div class="stat to-sky" style="--i: 2">
+          <h3>주간 재방문율</h3>
+          <div class="count ink deep-mint">64.2%</div>
+          <p>전주에 앱을 쓴 사용자 중 다시 방문한 비율. 적용 전 59.1%.</p>
+          <div class="delta"><i>▲</i> +5.1%p</div>
         </div>
-        <div class="stat c4">
-          <div class="label">입력 수정률</div>
-          <div class="num">3.1%</div>
-          <div class="desc">저장한 뒤 1시간 안에 내역을 수정한 비율. 적용 전 4.9%.</div>
-          <div class="delta"><span class="arrow">▼</span> -1.8%p</div>
+        <div class="stat to-coral" style="--i: 3">
+          <h3>입력 수정률</h3>
+          <div class="count ink deep-mix">3.1%</div>
+          <p>저장한 뒤 1시간 안에 내역을 수정한 비율. 적용 전 4.9%.</p>
+          <div class="delta"><i>▼</i> -1.8%p</div>
         </div>
       </div>
     </div>
     <footer class="ft">출처: 모아 제품 지표 집계, 2026년 5월 22일 (가상 데이터)</footer>
-  </div>
+  </section>
 
-  <!-- SLIDE 8: System Diagram -->
-  <div class="slide slide-8 hd-slide" data-slide="8">
+  <!-- 8 · 배포 흐름 -->
+  <section class="slide pipe hd-slide">
     <header class="hd">
       <h2 class="hd-title" data-hd="title">디자인 변경을 4단계로 자동 배포해 하루 안에 반영함</h2>
       <p class="hd-sub" data-hd="sub">디자인 시스템 배포 4단계와 관리 항목 3종</p>
     </header>
-    <div class="inner slide-content" data-hd="body">
-      <div class="diagram">
-        <div class="row">
-          <div class="node">
-            <div class="node-label">디자인 기준값 등록</div>
-            <div class="node-meta">색상, 간격, 그림자</div>
+    <div class="area" data-hd="body">
+      <div class="tray">
+        <div class="line">
+          <div class="stage">
+            <b>디자인 기준값 등록</b>
+            <span>색상, 간격, 그림자</span>
           </div>
-          <div class="conn"></div>
-          <div class="node">
-            <div class="node-label">코드 변환</div>
-            <div class="node-meta">iOS, Android</div>
+          <i class="link"></i>
+          <div class="stage">
+            <b>코드 변환</b>
+            <span>iOS, Android</span>
           </div>
-          <div class="conn"></div>
-          <div class="node accent">
-            <div class="node-label">공통 컴포넌트</div>
-            <div class="node-meta">24종 한곳에서 관리</div>
+          <i class="link"></i>
+          <div class="stage main deep-lav">
+            <b>공통 컴포넌트</b>
+            <span>24종 한곳에서 관리</span>
           </div>
-          <div class="conn"></div>
-          <div class="node">
-            <div class="node-label">앱 배포</div>
-            <div class="node-meta">매일 1회 반영</div>
+          <i class="link"></i>
+          <div class="stage">
+            <b>앱 배포</b>
+            <span>매일 1회 반영</span>
           </div>
         </div>
-        <div class="conn-vert"></div>
-        <div class="branches">
-          <div class="branch b1">
-            <div class="b-num">A</div>
-            <h4>색상과 그림자</h4>
+        <i class="drop"></i>
+        <div class="cares">
+          <div class="care">
+            <b class="letter to-lav">A</b>
+            <h3>색상과 그림자</h3>
             <p>색상 8종과 그림자 3단계만 사용해 화면별 차이를 없앰.</p>
           </div>
-          <div class="branch b2">
-            <div class="b-num">B</div>
-            <h4>컴포넌트 24종</h4>
+          <div class="care">
+            <b class="letter to-sand">B</b>
+            <h3>컴포넌트 24종</h3>
             <p>버튼, 카드, 입력창을 공통 컴포넌트로 교체함.</p>
           </div>
-          <div class="branch b3">
-            <div class="b-num">C</div>
-            <h4>접근성 점검</h4>
+          <div class="care">
+            <b class="letter to-sky">C</b>
+            <h3>접근성 점검</h3>
             <p>글자 명도 대비 4.5대 1 이상을 배포 전에 점검함.</p>
           </div>
         </div>
       </div>
     </div>
     <footer class="ft">출처: 모아 디자인 시스템 지침, 2026년 (가상 데이터)</footer>
-  </div>
+  </section>
 
-  <!-- SLIDE 9: Split Dashboard -->
-  <div class="slide slide-9 hd-slide" data-slide="9">
+  <!-- 9 · 운영 대시보드 -->
+  <section class="slide board hd-slide">
     <header class="hd">
       <h2 class="hd-title" data-hd="title">시범 적용 지표를 대시보드 한 화면에서 매일 점검함</h2>
       <p class="hd-sub" data-hd="sub">운영 대시보드 화면과 점검 기능 4종(2026년 5월 22일 기준)</p>
-      <div class="neu-chip hd-chip"><span class="dot"></span>운영 점검</div>
+      <div class="chip"><span class="pip"></span>운영 점검</div>
     </header>
-    <div class="inner slide-content" data-hd="body">
-      <div class="text-side">
+    <div class="area" data-hd="body">
+      <div class="words">
         <p>제품 디자인팀이 시범 적용 지표를 매일 오전 10시에 확인함.</p>
-        <div class="feats">
-          <div class="feat"><div class="check">✓</div><span>핵심 지표 3종을 1시간마다 갱신함</span></div>
-          <div class="feat"><div class="check">✓</div><span>일별 지출 등록 건수를 7일 단위로 표시함</span></div>
-          <div class="feat"><div class="check">✓</div><span>문제가 생기면 기존 화면으로 즉시 전환함</span></div>
-          <div class="feat"><div class="check">✓</div><span>지표가 기준을 벗어나면 담당자에게 알림</span></div>
-        </div>
+        <ul class="checks">
+          <li><i class="tick">✓</i>핵심 지표 3종을 1시간마다 갱신함</li>
+          <li><i class="tick">✓</i>일별 지출 등록 건수를 7일 단위로 표시함</li>
+          <li><i class="tick">✓</i>문제가 생기면 기존 화면으로 즉시 전환함</li>
+          <li><i class="tick">✓</i>지표가 기준을 벗어나면 담당자에게 알림</li>
+        </ul>
       </div>
       <div class="dash">
-        <div class="dash-top">
-          <div class="traffic">
-            <div class="ld"></div>
-            <div class="ld"></div>
-            <div class="ld"></div>
-          </div>
-          <div class="url">시범 적용 현황</div>
+        <div class="bezel">
+          <i class="led"></i><i class="led"></i><i class="led"></i>
+          <span class="screen-name">시범 적용 현황</span>
         </div>
-        <div class="kpi-row">
+        <div class="kpis">
           <div class="kpi">
-            <div class="lab">등록 완료율</div>
-            <div class="val"><span class="grad-i">91.4%</span></div>
+            <h4>등록 완료율</h4>
+            <p><span class="ink deep-lav">91.4%</span></p>
           </div>
           <div class="kpi">
-            <div class="lab">등록 시간</div>
-            <div class="val"><span class="grad-c">18초</span></div>
+            <h4>등록 시간</h4>
+            <p><span class="ink deep-coral">18초</span></p>
           </div>
           <div class="kpi">
-            <div class="lab">입력 수정률</div>
-            <div class="val"><span class="grad-m">3.1%</span></div>
+            <h4>입력 수정률</h4>
+            <p><span class="ink deep-mint">3.1%</span></p>
           </div>
         </div>
-        <div class="chart-cap">일별 지출 등록 건수(최근 7일, 최대값 대비)</div>
-        <div class="chart">
-          <div class="bar" style="height: 38%;"></div>
-          <div class="bar" style="height: 56%;"></div>
-          <div class="bar" style="height: 72%;"></div>
-          <div class="bar" style="height: 48%;"></div>
-          <div class="bar" style="height: 84%;"></div>
-          <div class="bar" style="height: 65%;"></div>
-          <div class="bar" style="height: 92%;"></div>
+        <div class="note">일별 지출 등록 건수(최근 7일, 최대값 대비)</div>
+        <div class="days">
+          <i class="to-lav" style="--h: 38%"></i>
+          <i class="to-coral" style="--h: 56%"></i>
+          <i class="to-sand" style="--h: 72%"></i>
+          <i class="to-sky" style="--h: 48%"></i>
+          <i class="to-indigo" style="--h: 84%"></i>
+          <i style="--a: var(--indigo); --b: var(--mint); --h: 65%"></i>
+          <i style="--a: var(--lavender); --b: var(--indigo); --h: 92%"></i>
         </div>
-        <div class="toggle-row">
-          <div class="toggle-label">시범 적용(사용자 10%) 사용 중</div>
-          <div class="toggle"></div>
+        <div class="switch-row">
+          <span>시범 적용(사용자 10%) 사용 중</span>
+          <i class="switch"></i>
         </div>
       </div>
     </div>
     <footer class="ft">출처: 모아 운영 대시보드, 2026년 5월 22일 (가상 데이터)</footer>
-  </div>
+  </section>
 
-  <!-- SLIDE 10: Closing -->
-  <div class="slide slide-10" data-slide="10" data-hd-skip>
-    <div class="deco">
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
-      <div class="orb orb-3"></div>
-      <div class="orb orb-4"></div>
+  <!-- 10 · 마무리. 승인 요청 -->
+  <section class="slide ask" data-hd-skip>
+    <div class="balls" aria-hidden="true">
+      <span class="ball" style="--d: 300px; top: -100px; right: -80px"></span>
+      <span class="ball sunk" style="--d: 180px; bottom: 12%; left: 8%"></span>
+      <span class="ball" style="--d: 90px; top: 20%; left: 15%"></span>
+      <span class="ball sunk" style="--d: 130px; bottom: -30px; right: 22%"></span>
     </div>
-    <div class="closing">
-      <div class="top-chip">
-        <span class="accent-dot"></span>
+    <div class="mid">
+      <div class="opener">
+        <i></i>
         승인 요청
       </div>
       <h2>
-        <span class="gradient">전체 사용자 적용</span><br>
+        <span>전체 사용자 적용</span><br>
         승인 요청
       </h2>
-      <div class="lead">6월 2일 디자인 리뷰에서 전체 사용자 적용 여부를 결정함.<br>각 부서는 5월 29일까지 제품 디자인팀에 의견을 제출함.</div>
-      <div class="cta-row">
-        <button class="cta">의견 제출</button>
-        <button class="cta ghost">보고서 내려받기</button>
+      <p class="plea">6월 2일 디자인 리뷰에서 전체 사용자 적용 여부를 결정함.<br>각 부서는 5월 29일까지 제품 디자인팀에 의견을 제출함.</p>
+      <div class="btns">
+        <button class="btn deep-lav">의견 제출</button>
+        <button class="btn quiet">보고서 내려받기</button>
       </div>
-      <div class="contact">
-        <div class="neu-chip">design@moa.example</div>
-        <div class="neu-chip">moa.example/design</div>
-        <div class="neu-chip">제품 디자인팀</div>
+      <div class="chips">
+        <div class="chip">design@moa.example</div>
+        <div class="chip">moa.example/design</div>
+        <div class="chip">제품 디자인팀</div>
       </div>
     </div>
-  </div>
+  </section>
 
 </div>
 
-<div class="nav-hint">방향키로 탐색</div>
+<div class="hint">방향키로 탐색</div>
 
 <script>
-  const slides = document.querySelectorAll('.slide');
-  let currentSlide = 1;
-  const totalSlides = slides.length;
-
-  function animateStatNumbers() {
-    document.querySelectorAll('.slide-7 .stat .num').forEach((el, idx) => {
-      const target = el.dataset.target || el.textContent.trim();
-      el.dataset.target = target;
-      const numMatch = target.match(/-?\d+(?:\.\d+)?/);
-      if (!numMatch) return;
-      const num = parseFloat(numMatch[0]);
-      const prefix = target.slice(0, numMatch.index);
-      const suffix = target.slice(numMatch.index + numMatch[0].length);
-      const decimalPart = (numMatch[0].split('.')[1] || '').length;
-      const duration = 1100;
-      const startDelay = 250 + idx * 130;
-      const startTime = performance.now() + startDelay;
-      el.textContent = prefix + (0).toFixed(decimalPart) + suffix;
-      function tick(now) {
-        if (now < startTime) { requestAnimationFrame(tick); return; }
-        const t = Math.min(1, (now - startTime) / duration);
-        const eased = 1 - Math.pow(1 - t, 3);
-        const value = num * eased;
-        el.textContent = prefix + value.toFixed(decimalPart) + suffix;
-        if (t < 1) requestAnimationFrame(tick);
-        else el.textContent = target;
-      }
-      requestAnimationFrame(tick);
-    });
-  }
-
-  /* 공통 스크롤 모드와 전체화면 전환이 부르는 장 이동(0부터) */
-  window.showSlide = function (i) { goToSlide(i + 1); };
-  function goToSlide(n) {
-    if (n < 1) n = totalSlides;
-    if (n > totalSlides) return;
-    currentSlide = n;
-
-    slides.forEach(s => s.classList.remove('active'));
-
-    const activeSlide = document.querySelector(`.slide[data-slide="${currentSlide}"]`);
-
-    if (activeSlide) activeSlide.classList.add('active');
-
-    if (currentSlide === 7) animateStatNumbers();
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
-      e.preventDefault();
-      goToSlide(currentSlide + 1);
-    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-      e.preventDefault();
-      goToSlide(currentSlide - 1);
-    } else if (e.key === 'Home') {
-      e.preventDefault();
-      goToSlide(1);
-    } else if (e.key === 'End') {
-      e.preventDefault();
-      goToSlide(totalSlides);
-    }
+/* 장 넘김: 화살표, 스페이스, PageUp과 PageDown, Home과 End, 무대 좌우 누르기 */
+(function pager() {
+  const stage = document.querySelector('.sl-frame'), pages = Array.from(stage.querySelectorAll('.slide'));
+  const last = pages.length - 1, typing = 'input, textarea, select, [contenteditable="true"]';
+  let at = 0;
+  window.showSlide = n => { at = Math.min(last, Math.max(0, n)); pages.forEach((p, k) => p.classList.toggle('active', k === at)); };
+  const jump = { ArrowRight: () => at + 1, ArrowDown: () => at + 1, PageDown: () => at + 1, ' ': () => at + 1, ArrowLeft: () => at - 1, ArrowUp: () => at - 1, PageUp: () => at - 1, Home: () => 0, End: () => last };
+  document.addEventListener('keydown', ev => {
+    if (!jump[ev.key] || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest?.(typing)) return;
+    if (ev.key === ' ' && ev.target.closest?.('button, a')) return;
+    ev.preventDefault(); window.showSlide(jump[ev.key]());
   });
+  stage.addEventListener('click', ev => {
+    if (ev.target.closest('.sl-fs, a, button, [role="button"], ' + typing)) return;
+    const box = stage.getBoundingClientRect(); window.showSlide(at + (ev.clientX > box.left + box.width / 2 ? 1 : -1));
+  });
+})();
 
-  let touchStartX = 0;
-  let touchEndX = 0;
+/* 레일의 끝과 채운 길이. .yet이 아닌 단계까지 채운다. */
+document.querySelectorAll('.stops').forEach(s => {
+  const all = s.querySelectorAll('.stop').length;
+  s.style.setProperty('--n', all); s.style.setProperty('--done', all - s.querySelectorAll('.yet').length);
+});
 
-  document.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].screenX;
-  }, { passive: true });
-
-  document.addEventListener('touchend', (e) => {
-    touchEndX = e.changedTouches[0].screenX;
-    const diff = touchStartX - touchEndX;
-    if (Math.abs(diff) > 50) {
-      if (diff > 0) goToSlide(currentSlide + 1);
-      else goToSlide(currentSlide - 1);
-    }
-  }, { passive: true });
+/* 지표 장이 열릴 때마다 숫자를 0에서 원래 값까지 올린다. 원래 글자는 data-goal에 남긴다. */
+(function rollNumbers() {
+  const page = document.querySelector('.stats'), counts = page ? [...page.querySelectorAll('.count')] : [];
+  const open = window.showSlide; let run = 0;
+  counts.forEach(c => { c.dataset.goal = c.textContent.trim(); });
+  window.showSlide = n => {
+    open(n); const mine = ++run, began = performance.now();
+    counts.forEach(c => { c.textContent = c.dataset.goal; });
+    if (!page || !page.classList.contains('active')) return;
+    const draw = now => {
+      if (mine !== run) return;
+      let left = false;
+      counts.forEach((c, i) => {
+        const part = Math.min(1, Math.max(0, (now - began - 250 - i * 130) / 1100)), goal = c.dataset.goal;
+        left = left || part < 1;
+        c.textContent = part === 1 ? goal : goal.replace(/\d[\d,]*(\.\d+)?/, v => { const places = (v.split('.')[1] || '').length; return (v.replace(/,/g, '') * (1 - (1 - part) ** 3)).toLocaleString('ko-KR', { minimumFractionDigits: places, maximumFractionDigits: places, useGrouping: v.includes(',') }); });
+      });
+      if (left) requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  };
+})();
 </script>
 
 </div>

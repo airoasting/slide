@@ -99,7 +99,7 @@
     <div class="sheets"><div class="sheets-in"></div></div>
     <div class="world-copy">
       <h2 class="world-name">슬라이드<sup>50</sup></h2>
-      <p class="world-say">이사회 보고부터 매거진까지, 고른 디자인 그대로 AI가 만듭니다.</p>
+      <p class="world-say">이사회 보고부터 제품 카탈로그까지, 고른 디자인 그대로 AI가 만듭니다.</p>
       <a class="world-go" href="../">템플릿 고르기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
@@ -351,7 +351,7 @@
   draw();
 
   /* 첫 화면: 메인과 같은 두 세계. 종이는 메인의 템플릿 창으로, 점은 아래 카드로 간다. */
-  var COVER = { 'soft-classic': 4, 'strategy-atlas': 3 }; // 1번 장 그림이 없는 템플릿
+  var COVER = { 'strategy-atlas': 3 }; // 1번 장 그림이 없는 템플릿
   fetch('../index.json').then(function (r) { return r.json(); }).then(function (j) { return j.templates; }).catch(function () { return []; }).then(function (ts) {
     startDuo({
       sheets: ts.map(function (t) { return { src: '../assets/thumbs/' + t.slug + '-' + (COVER[t.slug] || 1) + '.webp', name: t.name }; }),

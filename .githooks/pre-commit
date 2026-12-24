@@ -1,7 +1,7 @@
 #!/bin/sh
 # 커밋 직전에 사이트용 생성 파일을 원본과 맞춘다.
 #
-# - 템플릿 원본(prompt.md, template.html, deck-stage.js, styles.css)이나
+# - 템플릿 원본(prompt.md, template.html)이나
 #   묶음 스크립트를 커밋하면 템플릿마다 prompt-bundle.md를 다시 만들어 함께 커밋한다.
 # - 차트 예시나 차트 실행기를 커밋하면 차트별 단독 프롬프트(docs/charts/prompts)를 다시 만든다.
 # - template.json이나 색인 스크립트를 커밋하면 docs/index.json과 사이트 카드의 장수와 소개 글, README의 소개 글을 다시 맞춘다.
@@ -12,7 +12,7 @@
 staged=$(git diff --cached --name-only --diff-filter=ACMR)
 [ -z "$staged" ] && exit 0
 
-need_bundle=$(printf '%s\n' "$staged" | grep -E '^docs/templates/[^/]+/(prompt\.md|template\.html|deck-stage\.js|styles\.css)$|^scripts/build-prompts\.mjs$')
+need_bundle=$(printf '%s\n' "$staged" | grep -E '^docs/templates/[^/]+/(prompt\.md|template\.html)$|^scripts/build-prompts\.mjs$')
 need_index=$(printf '%s\n' "$staged" | grep -E '^docs/templates/[^/]+/template\.json$|^scripts/build-index\.mjs$')
 need_chart=$(printf '%s\n' "$staged" | grep -E '^docs/charts/charts\.js$|^docs/vendor/slide-charts\.js$|^scripts/build-chart-prompts\.mjs$')
 

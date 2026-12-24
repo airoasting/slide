@@ -1,471 +1,245 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>제품 출시 리뷰 - AI ROASTING</title>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제품 출시 리뷰 - AI ROASTING</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+/* 제품 출시 리뷰(olive-modern). 밝은 올리브 장과 옅은 올리브 흰색 장을 번갈아 쓰고, 강조는 짙은 자두색 하나다.
+   그림은 포장 상자를 펼친 전개도다. 실선은 자르는 선, 점선은 접는 선, 사다리꼴은 풀칠 날개다.
+   값은 면의 넓이나 네모 칸 수로 읽는다. 크기는 모두 cqw이고 1600x900 무대에서 1cqw = 16px이다. */
+:root {
+  --olive: #929C46;      /* 밝은 올리브 바탕 */
+  --olive-face: #C9D09A; /* 올리브 위에 펼친 면 */
+  --olive-deep: #5E6728; /* 옅은 장의 기본 칸 */
+  --leaf-ink: #262A12;   /* 짙은 올리브 잉크. 글자와 자르는 선 */
+  --board: #F1F2E3;      /* 옅은 올리브 흰색 바탕, 자두색 위 글자 */
+  --board-dim: #E2E5CB;  /* 옅은 장의 둘째 면, 빈 칸 */
+  --board-line: #B4BA8E; /* 옅은 장의 접는 선 */
+  --plum: #7A1E48;       /* 짙은 자두색. 강조 하나 */
+  --moss: #585E3A;       /* 옅은 장의 보조 글자 */
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+*, ::before, ::after { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--leaf-ink); overflow: hidden; font-family: var(--font); word-break: keep-all; -webkit-font-smoothing: antialiased; }
+.slide { position: absolute; inset: 0; overflow: hidden; opacity: 0; visibility: hidden; color: var(--leaf-ink); font-size: 1.125cqw; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.slide.active { opacity: 1; visibility: visible; }
+.crate { background: var(--olive); --quiet: var(--leaf-ink); --crease: #5C6427; --base: var(--board); --blank: #A9B263; }
+.sheet, .leaf { background: var(--board); --quiet: var(--moss); --crease: var(--board-line); --base: var(--olive-deep); --blank: var(--board-dim); }
+.slide em { font-style: normal; color: var(--plum); }
+.slide small { font-size: 1.125cqw; font-weight: 600; letter-spacing: 0; margin-left: 0.15em; }
+.mute { color: var(--quiet); }
+.cap { display: block; font-size: 0.9375cqw; font-weight: 700; line-height: 1.45; color: var(--quiet); }
+.txt { font-size: 1.0625cqw; line-height: 1.5; color: var(--quiet); }
+.num { text-align: right; }
 
-    <!--
-      제품 출시 리뷰(olive-modern). 올리브 녹색 바탕, 크림 밝은 장, 주황 강조. 따뜻하고 손에 잡히는 미드센추리 무드.
-      글꼴은 Pretendard 하나다. 위계는 굵기와 크기로 만든다.
-      시그니처: 재단 매트 격자 바탕, 자 눈금 머리와 주황 측정 막대(섹션 진행), 구멍 뚫린 꼬리표(문서 번호), 크림 정보 카드, 표지의 재단선 모서리 표시.
-    -->
-    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+/* 머리: 왼쪽 위치, 오른쪽 위 가장자리에 매달린 날개 세 개 */
+.at { position: absolute; left: 5cqw; top: 2.375cqw; font-size: 0.9375cqw; font-weight: 700; line-height: 1.5cqw; white-space: nowrap; }
+.at b { display: inline-block; min-width: 1.5cqw; margin-right: 0.625cqw; color: var(--plum); font-weight: 900; }
+.crate .at b { color: var(--leaf-ink); }
+.at span { font-weight: 500; margin-left: 1.375cqw; color: var(--quiet); }
+.wings { position: absolute; right: 5cqw; top: 0; display: flex; gap: 0.25cqw; font-size: 0.9375cqw; font-weight: 700; }
+.wings span { width: 10.5cqw; height: 2.875cqw; padding-top: 0.375cqw; display: grid; place-items: center; clip-path: polygon(0 0, 100% 0, calc(100% - 1cqw) 100%, 1cqw 100%); background: var(--blank); }
+.wings .open { background: var(--plum); color: var(--board); }
+.lead-line { position: absolute; left: 5cqw; right: 5cqw; top: 6cqw; font-size: 3cqw; line-height: 3.375cqw; font-weight: 700; letter-spacing: -0.035em; white-space: nowrap; }
+.under { position: absolute; left: 5cqw; right: 5cqw; top: 12.0625cqw; font-size: 1.5cqw; line-height: 2.125cqw; font-weight: 500; letter-spacing: -0.015em; white-space: nowrap; }
+.field { position: absolute; left: 5cqw; right: 5cqw; top: 17cqw; height: 33.5cqw; }
+.base { position: absolute; left: 5cqw; right: 15cqw; bottom: 2.125cqw; display: flex; justify-content: space-between; align-items: baseline; gap: 2.25cqw; font-size: 0.75cqw; line-height: 1.5; color: var(--quiet); }
+.base i { font-style: normal; margin-right: 1.5em; }
+.base .doc { font-size: 0.9375cqw; font-weight: 600; white-space: nowrap; }
+.base .doc b { margin-left: 0.5cqw; font-weight: 800; }
 
-    <style>
-      /* ZONE A · 토큰
-         올리브 녹색 바탕, 크림 밝은 장, 주황 강조. 글꼴은 Pretendard 하나다.
-         크기는 모두 cqw, cqh 단위다. 1600x900에서 1cqw = 16px, 1cqh = 9px이다. */
-      :root {
-        --c-bg: #232e26;          /* 올리브 녹색 바탕 */
-        --c-bg-alt: #2e3d30;      /* 녹색 보조 면(카드, 패널) */
-        --c-bg-deep: #1b241e;     /* 녹색 깊은 면(결론 상자) */
-        --c-bg-light: #ede6d0;    /* 크림 밝은 장 */
-        --c-bg-light-alt: #e2d9c0;/* 크림 보조 면 */
-        --c-fg: #f0e8d2;          /* 녹색 위 본문 */
-        --c-fg-2: #aeb09a;        /* 녹색 위 보조 글자(바탕 대비 6.0:1, 보조 면 대비 5.1:1) */
-        --c-fg-3: #56634f;        /* 녹색 위 장식 선(글자에 쓰지 않음) */
-        --c-fg-light: #1e2820;    /* 크림 위 본문 */
-        --c-fg-light-2: #5a6152;  /* 크림 위 보조 글자(대비 5.2:1) */
-        --c-fg-light-3: #b3aa92;  /* 크림 위 장식 선(글자에 쓰지 않음) */
-        --c-accent: #d9823f;      /* 주황. 녹색 바탕 위 강조 글자(대비 4.8:1), 차트 강조 막대 */
-        --c-accent-hi: #e8995a;   /* 밝은 주황. 녹색 보조 면 위 강조 글자(대비 5.0:1) */
-        --c-accent-ink: #9a4b16;  /* 주황 잉크. 크림 위 강조 글자(대비 5.0:1) */
-        --c-border: #3f4e40;      /* 녹색 위 구분선 */
-        --c-border-light: #cdc3a8;/* 크림 위 구분선 */
-        --c-wood: #7a4e24;        /* 나무색. 어두운 장 오른쪽 아래의 은은한 빛 */
-        --c-sand: #d8c9a2;        /* 모래색. 도식의 표면층, 차트 보조 막대 */
-        /* 차트 녹색 명도 단계: g1이 가장 진하고 g4가 가장 밝다 */
-        --c-g1: #3b4d3e;
-        --c-g2: #5b7558;
-        --c-g3: #8aa07f;
-        --c-g4: #b9c4a6;
+/* 칸과 전개도 그림 */
+.tiles { display: block; line-height: 0; }
+.tiles svg, .net { display: block; overflow: visible; }
+.t-base { fill: var(--base); }
+.crate .net .t-base { stroke: var(--leaf-ink); stroke-width: 1; }
+.t-plum { fill: var(--plum); }
+.t-blank { fill: var(--blank); }
+.t-dash { fill: none; stroke: var(--leaf-ink); stroke-width: 1.4; stroke-dasharray: 4 3; }
+.cut { fill: none; stroke: var(--leaf-ink); stroke-width: 2; }
+.crease { fill: none; stroke: var(--leaf-ink); stroke-width: 1.6; stroke-dasharray: 9 7; }
+.slide svg text { font-family: var(--font); font-variant-numeric: tabular-nums; fill: var(--leaf-ink); font-size: 15px; font-weight: 500; }
+.slide svg .heavy { font-weight: 800; font-size: 17px; }
+.slide svg .faint { fill: var(--quiet); }
+.slide svg .hot { fill: var(--plum); font-weight: 800; }
+.slide svg .on-plum { fill: var(--board); font-weight: 800; }
+.guide { display: flex; flex-wrap: wrap; gap: 0.375cqw 1.625cqw; font-size: 0.9375cqw; font-weight: 600; }
+.guide span { display: inline-flex; align-items: center; gap: 0.5cqw; }
+.guide i { width: 1.125cqw; height: 1.125cqw; background: var(--base); }
+.guide i.hot { background: var(--plum); }
+.guide i.line { height: 0.25cqw; width: 1.75cqw; background: var(--leaf-ink); }
+.guide i.dash { height: 0; width: 1.75cqw; background: none; border-top: 0.125cqw dashed var(--leaf-ink); }
 
-        --f-display: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-        --f-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+/* 곁면: 세로로 이어 붙인 상자 옆면 세 칸. 왼쪽에 풀칠 날개가 있다 */
+.pair { display: grid; gap: 4cqw; height: 100%; }
+.sides { position: relative; border: 0.125cqw solid var(--leaf-ink); display: flex; flex-direction: column; background: var(--board); --quiet: var(--moss); }
+.sides::before { content: ""; position: absolute; right: 100%; top: 0; bottom: 0; width: 1.5cqw; margin-right: 0.125cqw; background: var(--blank); clip-path: polygon(100% 0, 100% 100%, 0 calc(100% - 1.375cqw), 0 1.375cqw); }
+.sides > div { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 1.625cqw; }
+.sides > div + div { border-top: 0.125cqw dashed var(--leaf-ink); }
+.sides strong { font-size: 2.5cqw; font-weight: 700; line-height: 1.2; letter-spacing: -0.035em; }
 
-        /* 글자 크기(1600x900 기준 px) */
-        --sz-display: 7cqw;     /* 112px 표지 제목 */
-        --sz-h1: 3.75cqw;       /* 60px 장 구분, 마무리 제목 */
-        --sz-h2: 3cqw;          /* 48px 콘텐츠 장 헤드라인 */
-        --sz-kpi: 3.5cqw;       /* 56px 큰 수치 */
-        --sz-h3: 1.5cqw;        /* 24px 카드 제목, 서브타이틀 */
-        --sz-lead: 1.375cqw;    /* 22px 리드 */
-        --sz-body: 1.125cqw;    /* 18px 본문 */
-        --sz-small: 1.0625cqw;  /* 17px 표 본문, 카드 설명 */
-        --sz-label: 0.9375cqw;  /* 15px 라벨, 축, 문서 머리 */
-        --sz-note: 0.75cqw;     /* 12px 각주와 출처(유일한 15px 미만) */
+/* 표 */
+.lay { width: 100%; border-collapse: collapse; font-size: 1.0625cqw; }
+.lay th { font-size: 0.9375cqw; font-weight: 700; text-align: left; line-height: 1.35; padding: 0 0.75cqw 0.625cqw 0; border-bottom: 0.125cqw solid var(--leaf-ink); white-space: nowrap; }
+.lay td { height: var(--row, 3.75cqw); padding: 0 0.75cqw 0 0; line-height: 1.4; border-bottom: 0.0938cqw dashed var(--crease); }
+.lay td span.sub { display: block; font-size: 0.9375cqw; color: var(--quiet); font-weight: 400; }
+.lay td:first-child { font-weight: 700; }
+.lay .num { text-align: right; padding-right: 1.625cqw; }
+.lay .mid { text-align: center; }
+.lay .hot td { font-weight: 700; }
+.lay .total td { border-bottom: 0; border-top: 0.125cqw solid var(--leaf-ink); font-weight: 800; }
+.lay .ours { background: var(--board-dim); font-weight: 800; }
+.meas { display: flex; align-items: center; gap: 0.625cqw; white-space: nowrap; }
 
-        --pad-x: 6cqw;          /* 96px */
-        --pad-y: 5cqh;
-      }
+/* 표지: 왼쪽 3분의 1에 제목, 오른쪽 3분의 2에 펼친 상자 */
+.front .net { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.front-name { position: absolute; left: 5cqw; top: 3cqw; bottom: 3cqw; width: 29.625cqw; display: flex; flex-direction: column; justify-content: space-between; }
+.front-name h1 { font-size: 6.5cqw; font-weight: 800; line-height: 1.1; letter-spacing: -0.05em; margin: 0.875cqw 0 1.875cqw; white-space: nowrap; }
+.front-name .txt { font-size: 1.25cqw; line-height: 1.6; width: 27.5cqw; }
+.panel { position: absolute; display: flex; flex-direction: column; justify-content: center; }
+.panel strong { font-size: 3.375cqw; font-weight: 700; line-height: 1.1; letter-spacing: -0.04em; white-space: nowrap; }
+.panel .cap { font-weight: 500; margin-top: 0.375cqw; }
+.wants { color: var(--board); padding: 0 2.5cqw; justify-content: space-evenly; --quiet: var(--board); }
+.wants h3 { font-size: 2.125cqw; font-weight: 700; letter-spacing: -0.03em; line-height: 1.3; }
+.wants .want { display: grid; grid-template-columns: 12.5cqw 1fr; align-items: center; border-top: 0.0938cqw dashed #C48BA5; padding-top: 1cqw; }
+.wants .want .cap { margin: 0; }
 
-      /* ZONE B · 엔진(바꾸지 않음) */
-      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-      html, body { width: 100%; height: 100%; overflow: hidden; background: var(--c-bg); -webkit-font-smoothing: antialiased; word-break: keep-all; }
-      #deck { display: flex; height: 100cqh; will-change: transform; }
-      .slide { flex: 0 0 100cqw; width: 100cqw; height: 100cqh; position: relative; padding: var(--pad-y) var(--pad-x); display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; font-family: var(--f-body); font-variant-numeric: tabular-nums; }
-      .slide-body { min-height: 0; }
-      .slide.dark { background: var(--c-bg); color: var(--c-fg); }
-      .slide.light { background: var(--c-bg-light); color: var(--c-fg-light); }
-      /* 이 템플릿은 정적이다. 장 넘김과 진입 연출이 없다. */
+/* 장 구분: 병풍처럼 접힌 세 면 가운데 지금 장만 펼친다 */
+.part { position: absolute; left: 5cqw; top: 0; bottom: 0; width: 40cqw; display: flex; flex-direction: column; justify-content: center; }
+.part > b { font-size: 9.375cqw; line-height: 1; font-weight: 800; letter-spacing: -0.02em; }
+.part > b span { font-size: 1.5cqw; font-weight: 700; letter-spacing: 0; margin-left: 1.25cqw; }
+.part h1 { font-size: 3.75cqw; font-weight: 700; line-height: 1.25; letter-spacing: -0.04em; margin: 1.625cqw 0 1.375cqw; }
+.part .txt { font-size: 1.375cqw; }
+.screen { position: absolute; left: 50cqw; right: 5cqw; top: 7.5cqw; height: 41.25cqw; display: flex; }
+.screen > div { position: relative; flex: 0 0 9.375cqw; padding: 3.75cqw 0 0 0; text-align: center; background: var(--olive-face); }
+.screen > div:not(.open) { clip-path: polygon(0 0, 100% 2.125cqw, 100% calc(100% - 2.125cqw), 0 100%); }
+.screen > div:not(.open):nth-child(2n), .screen > .open ~ div:last-child { clip-path: polygon(0 2.125cqw, 100% 0, 100% 100%, 0 calc(100% - 2.125cqw)); background: #B3BB76; }
+.screen .open { flex: 1; background: var(--plum); color: var(--board); text-align: left; padding: 3.75cqw 3cqw 0; }
+.screen b { font-size: 2.75cqw; font-weight: 800; line-height: 1.2; }
+.screen h4 { font-size: 1.3125cqw; font-weight: 700; }
+.screen .open b { font-size: 5.25cqw; }
+.screen .open h4 { font-size: 2.125cqw; margin: 0.625cqw 0 1.125cqw; }
+.screen .open p { font-size: 1.25cqw; line-height: 1.6; }
 
-      /* ZONE C · 글자 */
-      .display { font-size: var(--sz-display); font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; }
-      .h1 { font-size: var(--sz-h1); font-weight: 800; line-height: 1.16; letter-spacing: -0.025em; }
-      .h2 { font-size: var(--sz-h2); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; }
-      .h3 { font-size: var(--sz-h3); font-weight: 700; line-height: 1.32; letter-spacing: -0.01em; }
-      .lead { font-size: var(--sz-lead); font-weight: 500; line-height: 1.55; }
-      .body { font-size: var(--sz-body); font-weight: 400; line-height: 1.6; }
-      .label { font-size: var(--sz-label); font-weight: 600; letter-spacing: 0.03em; }
-      .display em, .h1 em, .h2 em, .h3 em, .lead em { font-style: normal; color: var(--c-accent); }
-      .light .h1 em, .light .h2 em, .light .h3 em, .light .lead em { color: var(--c-accent-ink); }
-      .dark .muted { color: var(--c-fg-2); }
-      .light .muted { color: var(--c-fg-light-2); }
-      .kicker { font-size: var(--sz-label); font-weight: 700; letter-spacing: 0.06em; }
-      .dark .kicker { color: var(--c-accent); }
-      .light .kicker { color: var(--c-accent-ink); }
+/* 요약 */
+.case { background: var(--olive); padding: 1.625cqw 2cqw; display: grid; grid-template-rows: auto 1fr auto; gap: 1.125cqw; --quiet: var(--leaf-ink); --base: var(--leaf-ink); --blank: #A9B263; }
+.case h3 { font-size: 1.5625cqw; font-weight: 700; line-height: 1.45; letter-spacing: -0.025em; margin-top: 0.25cqw; }
+.case .goal { display: grid; align-content: space-evenly; border-top: 0.125cqw dashed var(--leaf-ink); border-bottom: 0.125cqw dashed var(--leaf-ink); }
+.case .goal > div { display: grid; grid-template-columns: 5.75cqw 1fr auto; align-items: center; font-size: 1cqw; font-weight: 600; }
+.case .goal b { font-size: 1.125cqw; }
+.quart { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75cqw 1.5cqw; }
+.quart strong { font-size: 2.375cqw; line-height: 1.1; font-weight: 700; letter-spacing: -0.035em; display: block; }
+.points { display: grid; grid-auto-rows: 1fr; }
+.points > div { display: grid; grid-template-columns: 7.75cqw 1fr; align-items: center; border-top: 0.125cqw dashed var(--board-line); }
+.points > div:first-child { border-top: 0; }
+.points > div > b { font-size: 0.9375cqw; font-weight: 800; }
+.points h4 { font-size: 1.25cqw; font-weight: 700; line-height: 1.4; margin-bottom: 0.25cqw; }
+.points .ask { border-top: 0; background: var(--plum); color: var(--board); --quiet: var(--board); padding: 0 1.5cqw; margin-left: -1.5cqw; }
 
-      /* ZONE D · 시그니처
-         1) 재단 매트 격자: 모든 장 바탕에 40px 잔 격자와 200px 굵은 격자를 깐다.
-         2) 자 눈금 머리: 문서 머리 아래 선이 자 눈금이다. 지금 장의 섹션은 자 위의 주황 측정 막대로 표시한다.
-         3) 꼬리표: 꼬리말 오른쪽의 구멍 뚫린 제품 꼬리표에 문서 번호를 단다.
-         4) 크림 정보 카드: 표지와 마무리의 크림색 상자. 녹색 위에 재질 대비를 만든다. */
-      .slide::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-      .slide.dark::before {
-        background:
-          radial-gradient(ellipse 60% 70% at 92% 100%, rgba(122, 78, 36, 0.30) 0%, rgba(80, 50, 20, 0.12) 45%, transparent 72%),
-          linear-gradient(rgba(240, 232, 210, 0.045) 1px, transparent 1px) 0 0 / 200px 200px,
-          linear-gradient(90deg, rgba(240, 232, 210, 0.045) 1px, transparent 1px) 0 0 / 200px 200px,
-          linear-gradient(rgba(240, 232, 210, 0.022) 1px, transparent 1px) 0 0 / 40px 40px,
-          linear-gradient(90deg, rgba(240, 232, 210, 0.022) 1px, transparent 1px) 0 0 / 40px 40px;
-      }
-      .slide.light::before {
-        background:
-          linear-gradient(rgba(30, 40, 32, 0.06) 1px, transparent 1px) 0 0 / 200px 200px,
-          linear-gradient(90deg, rgba(30, 40, 32, 0.06) 1px, transparent 1px) 0 0 / 200px 200px,
-          linear-gradient(rgba(30, 40, 32, 0.03) 1px, transparent 1px) 0 0 / 40px 40px,
-          linear-gradient(90deg, rgba(30, 40, 32, 0.03) 1px, transparent 1px) 0 0 / 40px 40px;
-      }
-      .slide > * { position: relative; z-index: 1; }
+/* 판매처 구성: 폭이 곧 비중인 상자 옆면 띠 */
+.sleeve { background: var(--board); border: 0.125cqw solid var(--leaf-ink); padding: 1.25cqw 1.625cqw 0.5cqw; --quiet: var(--moss); --crease: var(--board-line); --base: var(--olive-deep); --blank: var(--board-dim); }
+.band { display: grid; grid-template-columns: 6.25cqw 1fr; align-items: center; margin-top: 0.875cqw; }
+.band > b { font-size: 1.125cqw; }
+.band > b span { display: block; font-size: 0.9375cqw; font-weight: 500; }
+.band .walls { display: flex; height: 3.375cqw; font-size: 0.9375cqw; font-weight: 700; border: 0.125cqw solid var(--leaf-ink); }
+.band .walls span { display: flex; align-items: center; padding-left: 0.6875cqw; white-space: nowrap; background: var(--olive-face); }
+.band .walls span + span { border-left: 0.125cqw dashed var(--leaf-ink); }
+.band .walls .hot { background: var(--plum); color: var(--board); border-left-color: var(--board); }
+.band .walls .hot + span { background: var(--board); }
 
-      /* 자 눈금 머리: 왼쪽 장 이름, 가운데 섹션 측정 막대, 오른쪽 문서 표기. 아래 선이 자 눈금(8px마다 짧은 눈금, 40px마다 긴 눈금) */
-      .slide-chrome { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 2cqw; padding-bottom: 1.6cqh; }
-      .slide-chrome::after, .ruler::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; border-bottom: 1px solid var(--c-fg-3);
-        background:
-          repeating-linear-gradient(90deg, var(--c-fg-3) 0 1px, transparent 1px 8px) left bottom / 100% 5px no-repeat,
-          repeating-linear-gradient(90deg, var(--c-fg-3) 0 1px, transparent 1px 40px) left bottom / 100% 10px no-repeat; }
-      .light .slide-chrome::after, .light .ruler::after { border-color: var(--c-fg-light-3);
-        background:
-          repeating-linear-gradient(90deg, var(--c-fg-light-3) 0 1px, transparent 1px 8px) left bottom / 100% 5px no-repeat,
-          repeating-linear-gradient(90deg, var(--c-fg-light-3) 0 1px, transparent 1px 40px) left bottom / 100% 10px no-repeat; }
-      .ruler { position: relative; height: 10px; }
-      .chrome-sec { font-size: var(--sz-label); font-weight: 700; letter-spacing: 0.02em; padding-bottom: 0.4cqh; }
-      .chrome-sec b { font-weight: 800; margin-right: 0.6em; }
-      .dark .chrome-sec b { color: var(--c-accent); }
-      .light .chrome-sec b { color: var(--c-accent-ink); }
-      .chrome-doc { justify-self: end; font-size: var(--sz-label); font-weight: 600; letter-spacing: 0.03em; padding-bottom: 0.4cqh; }
-      .dark .chrome-doc { color: var(--c-fg-2); }
-      .light .chrome-doc { color: var(--c-fg-light-2); }
-      .prog { display: flex; gap: 0.4cqw; margin-bottom: -1.6cqh; }
-      .prog span { position: relative; z-index: 2; min-width: 8.6cqw; padding: 0 0.6cqw 2.2cqh; font-size: var(--sz-label); font-weight: 600; }
-      .dark .prog span { color: var(--c-fg-2); }
-      .light .prog span { color: var(--c-fg-light-2); }
-      .prog span.on { box-shadow: inset 0 -5px 0 var(--c-accent); }
-      .dark .prog span.on { color: var(--c-accent); }
-      .light .prog span.on { color: var(--c-accent-ink); }
+/* 구매 고객 */
+.why { display: grid; grid-template-columns: 14.75cqw auto 1fr; gap: 0 1cqw; align-items: center; row-gap: 1.25cqw; margin-top: 1cqw; }
+.why b { font-size: 1.25cqw; }
+.facts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-top: 0.125cqw solid var(--leaf-ink); padding-top: 0.875cqw; }
+.facts > div + div { border-left: 0.125cqw dashed var(--crease); padding-left: 1.5cqw; }
+.facts strong { display: block; font-size: 2.5cqw; font-weight: 700; line-height: 1.15; letter-spacing: -0.035em; }
+.facts .cap { font-weight: 500; }
+h5 { font-size: 1.25cqw; font-weight: 700; }
 
-      /* 꼬리말: 왼쪽 각주와 출처(12px), 오른쪽 꼬리표 */
-      .slide-foot { display: flex; justify-content: space-between; align-items: center; gap: 3cqw; padding-top: 1cqh; margin-top: 1.6cqh; border-top: 1px solid var(--c-border); }
-      .light .slide-foot { border-color: var(--c-border-light); }
-      .fn { font-size: var(--sz-note); font-weight: 400; line-height: 1.5; }
-      .dark .fn { color: var(--c-fg-2); }
-      .light .fn { color: var(--c-fg-light-2); }
-      .fn i { font-style: normal; margin-right: 1.6em; }
-      .tagdoc { position: relative; display: inline-flex; align-items: center; white-space: nowrap; font-size: var(--sz-label); font-weight: 600; letter-spacing: 0.02em; padding: 0.3em 0.9em 0.3em 2em; border: 1.5px solid currentColor; border-radius: 3px 999px 999px 3px; margin-right: 6.5cqw; }
-      .tagdoc::before { content: ""; position: absolute; left: 0.7em; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; border: 1.5px solid currentColor; }
-      .dark .tagdoc { color: var(--c-fg-2); }
-      .light .tagdoc { color: var(--c-fg-light-2); }
-      .tagdoc b { font-weight: 800; margin-left: 0.4em; }
-      .dark .tagdoc b { color: var(--c-accent); }
-      .light .tagdoc b { color: var(--c-accent-ink); }
-      .fr { font-weight: 700; margin-left: 0.15em; }
-      .dark .fr { color: var(--c-accent); }
-      .light .fr { color: var(--c-accent-ink); }
+/* 고객 의견 */
+.quote { position: absolute; left: 5cqw; top: 6.75cqw; width: 50cqw; }
+.quote blockquote { font-size: 3.5cqw; font-weight: 700; line-height: 1.3; letter-spacing: -0.04em; }
+.quote .by { font-size: 1.0625cqw; margin: 1.25cqw 0 1.625cqw; }
+.quote .by b { margin-right: 0.875cqw; }
+.quote .others p { display: grid; grid-template-columns: 10.625cqw 1fr; font-size: 1.0625cqw; padding: 0.625cqw 0; border-top: 0.0938cqw dashed var(--crease); }
+.stars { position: absolute; left: 60cqw; right: 5cqw; top: 7.25cqw; height: 43.25cqw; background: var(--board); border: 0.125cqw solid var(--leaf-ink); padding: 1.75cqw 2cqw 1.5cqw; display: flex; flex-direction: column; justify-content: space-between; --quiet: var(--moss); --base: var(--olive-deep); --blank: var(--board-dim); }
+.stars::after { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 2.125cqw; margin-bottom: 0.125cqw; background: var(--olive-face); clip-path: polygon(1.875cqw 0, calc(100% - 1.875cqw) 0, 100% 100%, 0 100%); }
+.stars .avg { display: flex; align-items: center; gap: 1.375cqw; }
+.stars .avg strong { font-size: 5.25cqw; line-height: 1; font-weight: 800; letter-spacing: -0.04em; color: var(--plum); }
+.stars .grade { display: grid; grid-template-columns: 3cqw 1fr auto; align-items: center; border-top: 0.125cqw dashed var(--board-line); padding-top: 1.25cqw; font-weight: 700; }
+.stars .grade span:last-child { font-size: 1.0625cqw; font-weight: 500; }
 
-      /* ZONE G · 헤더 고정(콘텐츠 장 공통)
-         1600x900 기준: 헤드라인 48px, 서브타이틀 24px, 헤드라인과 서브타이틀 간격 41px, 서브타이틀과 콘텐츠 간격 47px. */
-      .slide--quote { padding-top: 4cqh; padding-bottom: 3.6cqh; }
-      .slide.has-hd { --hd-h: 19.6cqh; grid-template-rows: auto var(--hd-h) minmax(0, 1fr) auto; padding-top: 4cqh; padding-bottom: 3.6cqh; }
-      .has-hd > .slide-chrome { margin-bottom: 2.4cqh; }
-      .hd { display: flex; flex-direction: column; justify-content: flex-start; min-height: 0; padding-bottom: 2.95cqw; }
-      .hd .h2 { white-space: nowrap; overflow: hidden; }
-      .hd-sub { margin-top: auto; font-size: var(--sz-h3); font-weight: 700; letter-spacing: -0.015em; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .dark .hd-sub { color: var(--c-fg); }
-      .light .hd-sub { color: var(--c-fg-light); }
-      .has-hd > .slide-body { min-height: 0; }
+/* 사양 */
+.specs { display: grid; grid-template-columns: 8cqw 1fr; align-content: stretch; font-size: 1.125cqw; border-top: 0.125cqw solid var(--leaf-ink); }
+.specs dt, .specs dd { display: flex; align-items: center; border-bottom: 0.0938cqw dashed var(--board-line); }
+.specs dt { font-size: 0.9375cqw; font-weight: 700; color: var(--quiet); }
+.specs dd > div { line-height: 1.45; }
 
-      /* ZONE E · 공통 컴포넌트 */
-      .two { display: grid; gap: 3cqw; height: 100%; min-height: 0; }
-      .panel { padding: 2.4cqh 1.8cqw; }
-      .dark .panel { background: var(--c-bg-alt); }
-      .light .panel { background: var(--c-bg-light-alt); }
-      .dark .panel .kicker { color: var(--c-accent-hi); }
-      .light .panel .kicker { color: var(--c-fg-light); }
-      .side { display: flex; flex-direction: column; border-left: 1px solid var(--c-border); padding-left: 2.2cqw; }
-      .light .side { border-color: var(--c-border-light); }
-      .side-item { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 1.2cqh 0 1.4cqh; border-bottom: 1px solid var(--c-border); }
-      .light .side-item { border-color: var(--c-border-light); }
-      .side-item:last-child { border-bottom: 0; }
-      .side-item .kicker { display: block; margin-bottom: 0.6cqh; }
-      .side-val { font-size: 2.5cqw; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
-      .side-val em { font-style: normal; }
-      .dark .side-val em { color: var(--c-accent); }
-      .light .side-val em { color: var(--c-accent-ink); }
-      .side-val small { font-size: var(--sz-body); font-weight: 600; margin-left: 0.25em; letter-spacing: 0; }
-      .side-txt { font-size: var(--sz-small); line-height: 1.55; margin-top: 0.6cqh; }
-      .dark .side-txt { color: var(--c-fg-2); }
-      .light .side-txt { color: var(--c-fg-light-2); }
-      .legend { display: flex; flex-wrap: wrap; gap: 0.6cqh 2cqw; font-size: var(--sz-label); font-weight: 600; margin-bottom: 1.2cqh; }
-      .legend span { display: inline-flex; align-items: center; gap: 0.5em; }
-      .legend i { width: 14px; height: 14px; display: inline-block; }
-      .legend i.ln { height: 3px; width: 22px; }
-      .legend i.ln.dot { position: relative; }
-      .legend i.ln.dot::after { content: ''; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: inherit; transform: translate(-50%, -50%); }
-      .legend i.dash { height: 0; width: 22px; border-top: 3px dashed currentColor; background: none !important; }
-      .chart svg { display: block; overflow: visible; }
-      .chart text { font-family: var(--f-body); font-variant-numeric: tabular-nums; }
-      .h4 { font-size: var(--sz-body); font-weight: 700; margin-bottom: 1.2cqh; }
+/* 선결 조건 */
+.gates { display: grid; grid-auto-rows: 1fr; height: 26.75cqw; border-top: 0.125cqw solid var(--leaf-ink); }
+.gates > div { display: grid; grid-template-columns: 24.375cqw 45cqw 1fr 4.75cqw; gap: 1.5cqw; align-items: center; border-bottom: 0.0938cqw dashed var(--board-line); }
+.gates h4 { font-size: 1.1875cqw; font-weight: 700; line-height: 1.4; }
+.gates h4 span { display: block; font-size: 0.9375cqw; font-weight: 400; color: var(--quiet); }
+.gates strong { font-size: 2cqw; font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; text-align: right; white-space: nowrap; }
+.gates strong span { display: block; font-size: 0.9375cqw; font-weight: 500; letter-spacing: 0; }
+.pass { height: 2.5cqw; display: grid; place-items: center; background: var(--olive-face); font-size: 0.9375cqw; font-weight: 800; clip-path: polygon(0 0, 100% 0.5625cqw, 100% calc(100% - 0.5625cqw), 0 100%); }
+.gap-note { margin-top: 1.125cqw; height: 5.5cqw; background: var(--plum); color: var(--board); display: grid; grid-template-columns: 12.5cqw 1fr; align-items: center; padding: 0 2cqw; }
+.gap-note strong { font-size: 3cqw; font-weight: 700; letter-spacing: -0.04em; }
 
-      /* 표 */
-      .tbl { width: 100%; border-collapse: collapse; font-size: var(--sz-small); }
-      .tbl th { font-size: var(--sz-label); font-weight: 700; text-align: left; padding: 1cqh 0.8cqw; border-bottom: 2px solid currentColor; white-space: nowrap; }
-      .tbl td { padding: 1.5cqh 0.8cqw; border-bottom: 1px solid var(--c-border); vertical-align: middle; line-height: 1.4; }
-      .light .tbl td { border-color: var(--c-border-light); }
-      .tbl .r { text-align: right; }
-      .tbl tr.hi td { font-weight: 700; }
-      .dark .tbl tr.hi td { background: var(--c-bg-alt); }
-      .light .tbl tr.hi td { background: var(--c-bg-light-alt); }
-      .tbl tr.tot td { font-weight: 800; border-top: 2px solid currentColor; border-bottom: 0; }
-      .tbl td small { display: block; font-size: var(--sz-label); font-weight: 500; margin-top: 0.2cqh; }
-      .dark .tbl td small { color: var(--c-fg-2); }
-      .light .tbl td small { color: var(--c-fg-light-2); }
-      .inbar { display: flex; align-items: center; gap: 0.7cqw; }
-      .inbar i { display: block; height: 14px; background: var(--c-g3); flex: none; }
-      .inbar i.hi { background: var(--c-accent); }
-      .inbar i.ol { background: transparent !important; border: 2px dashed var(--c-g3); }
-      .light .inbar i { background: var(--c-g2); }
-      .light .inbar i.hi { background: var(--c-accent); }
-      .tag { display: inline-block; font-size: var(--sz-label); font-weight: 700; padding: 0.15em 0.7em; border: 1.5px solid currentColor; line-height: 1.35; white-space: nowrap; text-align: center; border-radius: 999px; }
-      .dark .tag.hi { color: var(--c-accent); }
-      .light .tag.hi { color: var(--c-accent-ink); }
-      .dark .tag.lo { color: var(--c-fg-2); }
-      .light .tag.lo { color: var(--c-fg-light-2); }
+/* 단계 */
+.phase { display: grid; grid-auto-rows: 1fr; background: var(--board); border: 0.125cqw solid var(--leaf-ink); --quiet: var(--moss); }
+.phase > div { display: grid; grid-template-columns: 5.125cqw 1fr; align-content: center; padding: 0 1.375cqw; }
+.phase > div + div { border-top: 0.125cqw dashed var(--leaf-ink); }
+.phase b { font-size: 1.625cqw; letter-spacing: -0.03em; }
+.phase h4 { font-size: 1.125cqw; font-weight: 700; line-height: 2.375cqw; }
+.phase h4 span { font-weight: 500; margin-left: 0.625cqw; color: var(--quiet); }
+.phase .key { background: var(--plum); color: var(--board); --quiet: var(--board); }
 
-      /* 크림 정보 카드(시그니처) */
-      .info-card { background: var(--c-bg-light); color: var(--c-fg-light); padding: 3cqh 2cqw 2.4cqh; position: relative; }
-      .info-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--c-accent); }
-      .info-card .kicker { color: var(--c-accent-ink); display: block; margin-bottom: 1cqh; }
-      .info-card h3 { font-size: var(--sz-h3); font-weight: 800; line-height: 1.3; margin-bottom: 1.4cqh; }
-      .ic-row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 1cqw; padding: 1.5cqh 0; border-top: 1px solid var(--c-border-light); }
-      .ic-row b { font-size: 2.2cqw; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; }
-      .ic-row b em { font-style: normal; color: var(--c-accent-ink); }
-      .ic-row b small { font-size: var(--sz-body); font-weight: 700; margin-left: 0.15em; letter-spacing: 0; }
-      .ic-row span { font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-light-2); text-align: right; line-height: 1.4; }
+/* 가정 */
+.terms { display: flex; flex-direction: column; border: 0.125cqw solid var(--leaf-ink); }
+.terms > div { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 0.75cqw; padding: 0 1.25cqw; font-size: 1cqw; line-height: 1.4; border-bottom: 0.125cqw dashed var(--board-line); }
+.terms b { font-size: 1.3125cqw; font-weight: 700; white-space: nowrap; }
+.terms .last { border-bottom: 0; background: var(--plum); color: var(--board); flex: 1.3; }
+.terms .last b { font-size: 2.375cqw; }
 
-      /* ZONE F · 장 레이아웃 */
-      /* 표지: 재단선 모서리 표시, 자 눈금, 큰 제목, 크림 정보 카드, 핵심 수치 띠 */
-      .slide--cover { display: flex; flex-direction: column; padding: 6cqh var(--pad-x) 6cqh; }
-      .slide > .crop { position: absolute; width: 28px; height: 28px; border-color: var(--c-accent); border-style: solid; border-width: 0; z-index: 2; }
-      .crop.tl { left: 3cqw; top: 4cqh; border-left-width: 2px; border-top-width: 2px; }
-      .crop.tr { right: 3cqw; top: 4cqh; border-right-width: 2px; border-top-width: 2px; }
-      .crop.bl { left: 3cqw; bottom: 4cqh; border-left-width: 2px; border-bottom-width: 2px; }
-      .crop.br { right: 3cqw; bottom: 4cqh; border-right-width: 2px; border-bottom-width: 2px; }
-      .cover-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1.6cqh; }
-      .stamp { font-size: var(--sz-label); font-weight: 800; letter-spacing: 0.1em; color: var(--c-accent); border: 1.5px solid var(--c-accent); padding: 0.4em 1em; border-radius: 999px; }
-      .cover-main { flex: 1; display: grid; grid-template-columns: 1fr 30cqw; gap: 5cqw; align-items: center; padding: 3cqh 0 2cqh; }
-      .cover-title .kicker { display: block; margin-bottom: 2.6cqh; }
-      .cover-title .display em { font-style: normal; color: var(--c-accent); }
-      .cover-title .lead { margin-top: 3.4cqh; max-width: 46cqw; color: var(--c-fg-2); }
-      .kstrip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--c-border); }
-      .kstrip div { padding: 1.8cqh 1.6cqw 0 0; }
-      .kstrip div + div { padding-left: 1.6cqw; border-left: 1px solid var(--c-border); }
-      .kstrip b { display: block; font-size: 2.8cqw; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; }
-      .kstrip b em { font-style: normal; color: var(--c-accent); }
-      .kstrip b small { font-size: var(--sz-lead); font-weight: 700; margin-left: 0.12em; letter-spacing: 0; }
-      .kstrip span { display: block; font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); margin-top: 0.6cqh; line-height: 1.45; }
-      .light .kstrip { border-color: var(--c-border-light); }
-      .light .kstrip div + div { border-color: var(--c-border-light); }
-      .light .kstrip span { color: var(--c-fg-light-2); }
-      .light .kstrip b em { color: var(--c-accent-ink); }
+/* 위험 */
+.tagr { display: inline-grid; place-items: center; width: 2.625cqw; height: 1.875cqw; font-size: 0.9375cqw; font-weight: 800; background: var(--leaf-ink); color: var(--board); clip-path: polygon(0 0, calc(100% - 0.5625cqw) 0, 100% 50%, calc(100% - 0.5625cqw) 100%, 0 100%); }
+.tagr.hot { background: var(--plum); }
 
-      /* 장 구분: 큰 장 번호, 자 눈금, 목차, 이 장의 숫자 띠 */
-      .slide--chapter { display: grid; grid-template-columns: 1fr 36cqw; grid-template-rows: auto auto 1fr auto; column-gap: 5cqw; padding: 5cqh var(--pad-x) 4cqh; }
-      .chap-top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; padding-bottom: 1.4cqh; }
-      .slide--chapter > .ruler { grid-column: 1 / -1; margin-bottom: 1cqh; }
-      .chap-main { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 2cqh; }
-      .chap-no { font-size: 10cqw; font-weight: 800; line-height: 0.9; color: var(--c-accent); letter-spacing: -0.04em; margin-bottom: 3cqh; }
-      .chap-no span { font-size: var(--sz-h3); font-weight: 700; color: var(--c-fg-2); letter-spacing: 0; margin-left: 1.2cqw; }
-      .chap-main .h1 { margin-bottom: 2.6cqh; }
-      .chap-main .lead { color: var(--c-fg-2); max-width: 46cqw; }
-      .toc { align-self: end; margin-bottom: 2cqh; border-top: 5px solid var(--c-accent); }
-      .toc-item { padding: 2cqh 0 2.2cqh; border-bottom: 1px solid var(--c-border); color: var(--c-fg-2); }
-      .toc-item .toc-h { display: flex; gap: 1cqw; align-items: baseline; font-size: var(--sz-h3); font-weight: 700; margin-bottom: 0.8cqh; }
-      .toc-item .toc-h b { font-weight: 800; min-width: 2.6cqw; }
-      .toc-item p { font-size: var(--sz-small); line-height: 1.6; padding-left: 3.6cqw; }
-      .toc-item.on { color: var(--c-fg); }
-      .toc-item.on .toc-h b { color: var(--c-accent); }
-      .slide--chapter .kstrip { grid-column: 1 / -1; margin-top: 2cqh; }
-      .chap-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; padding-top: 1.4cqh; margin-top: 2.4cqh; border-top: 1px solid var(--c-border); }
+/* 마무리: 결정 세 면과 담당 면이 한 줄로 이어진 상자 띠 */
+.finish { position: absolute; left: 5cqw; right: 5cqw; top: 6.5cqw; }
+.finish h2 { font-size: 3.625cqw; font-weight: 700; line-height: 1.22; letter-spacing: -0.045em; margin: 0.375cqw 0 3cqw; }
+.strip { position: relative; display: grid; grid-template-columns: repeat(var(--n, 3), 1fr) 1.12fr; height: 18.625cqw; border: 0.125cqw solid var(--leaf-ink); background: var(--board); --quiet: var(--moss); }
+.strip:has(> :nth-child(3):last-child) { --n: 2; }
+.strip > div { padding: 1.625cqw 1.75cqw; display: flex; flex-direction: column; }
+.strip > div + div { border-left: 0.125cqw dashed var(--leaf-ink); }
+.strip .cap:first-child { color: var(--plum); font-weight: 800; }
+.strip strong { font-size: 3.25cqw; font-weight: 700; line-height: 1.25; letter-spacing: -0.04em; }
+.strip p { font-size: 1.0625cqw; line-height: 1.5; }
+.strip .why-line { margin-top: auto; font-size: 1cqw; font-weight: 700; }
+.strip .who { background: var(--olive-face); }
+.strip h3 { font-size: 1.3125cqw; font-weight: 700; margin-bottom: 0.625cqw; }
+.strip .who p { font-size: 1cqw; margin-top: 0.5cqw; }
+.strip .who p b { display: block; font-size: 0.9375cqw; }
+.strip::before, .strip::after { content: ""; position: absolute; left: 0; width: 22.5%; height: 1.875cqw; background: var(--olive-face); }
+.strip::before { bottom: 100%; margin-bottom: 0.125cqw; clip-path: polygon(1.5cqw 0, calc(100% - 1.5cqw) 0, 100% 100%, 0 100%); }
+.strip::after { top: 100%; margin-top: 0.125cqw; clip-path: polygon(0 0, 100% 0, calc(100% - 1.5cqw) 100%, 1.5cqw 100%); }
+.when { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: 3.875cqw; border-top: 0.125cqw dashed var(--leaf-ink); }
+.when > div { padding: 1.125cqw 0.875cqw 0 0; position: relative; font-size: 1.0625cqw; line-height: 1.4; }
+.when > div::before { content: ""; position: absolute; left: 0; top: -0.5625cqw; width: 1cqw; height: 1cqw; background: var(--board); border: 0.125cqw solid var(--leaf-ink); }
+.when .key::before { background: var(--plum); }
+.when b { display: block; font-size: 1.125cqw; }
 
-      /* 요약 */
-      .sum { grid-template-columns: 36cqw 1fr; }
-      .sum-concl { background: var(--c-bg); color: var(--c-fg); padding: 3cqh 2.2cqw 2.6cqh; display: flex; flex-direction: column; justify-content: space-between; border-top: 6px solid var(--c-accent); }
-      .sum-concl .kicker { color: var(--c-accent); }
-      .sum-concl .h3 { font-size: 1.75cqw; line-height: 1.45; margin: 1.2cqh 0 2cqh; }
-      .sum-concl .h3 em { color: var(--c-accent); font-style: normal; }
-      .k4 { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--c-border); }
-      .k4 div { padding: 1.6cqh 0 1.4cqh; }
-      .k4 div:nth-child(even) { padding-left: 1.4cqw; border-left: 1px solid var(--c-border); }
-      .k4 div:nth-child(n+3) { border-top: 1px solid var(--c-border); }
-      .k4 b { display: block; font-size: 2.4cqw; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
-      .k4 b em { font-style: normal; color: var(--c-accent); }
-      .k4 b small { font-size: var(--sz-body); font-weight: 700; margin-left: 0.15em; letter-spacing: 0; }
-      .k4 span { display: block; font-size: var(--sz-label); color: var(--c-fg-2); margin-top: 0.4cqh; font-weight: 600; }
-      .prg { display: flex; flex-direction: column; gap: 1.1cqh; margin-bottom: 2.4cqh; }
-      .prg div { display: grid; grid-template-columns: 6.6cqw 1fr 6.4cqw; align-items: center; gap: 0.8cqw; font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); }
-      .prg i { display: block; height: 2.2cqh; background: var(--c-g2); }
-      .prg b { font-size: var(--sz-small); color: var(--c-fg); font-weight: 800; text-align: right; }
-      .prg .hi i { background: var(--c-accent); }
-      .prg .hi b, .prg .hi span { color: var(--c-accent); }
-      .rows { display: flex; flex-direction: column; height: 100%; }
-      .row { flex: 1; display: grid; grid-template-columns: 10cqw 1fr; gap: 1.6cqw; padding: 1.4cqh 0; border-bottom: 1px solid var(--c-border-light); align-content: center; align-items: baseline; }
-      .row:first-child { border-top: 2px solid var(--c-fg-light); }
-      .row > b { font-size: var(--sz-label); font-weight: 800; color: var(--c-accent-ink); letter-spacing: 0.02em; }
-      .row h4 { font-size: var(--sz-body); font-weight: 700; margin-bottom: 0.4cqh; }
-      .row p { font-size: var(--sz-small); line-height: 1.55; color: var(--c-fg-light-2); }
-      .row.req { border-bottom: 2px solid var(--c-fg-light); }
-      .row.req h4 { color: var(--c-accent-ink); }
-
-      /* 인용 + 평점 분포 */
-      .qv { grid-template-columns: 1fr 34cqw; gap: 4cqw; }
-      .qv-left { display: flex; flex-direction: column; justify-content: space-between; }
-      .quote-mark { font-size: 7cqw; font-weight: 800; line-height: 0.7; color: var(--c-accent); height: 4.2cqw; }
-      .quote-text { font-size: 3.1cqw; font-weight: 700; line-height: 1.38; letter-spacing: -0.02em; margin: 1cqh 0 2.4cqh; }
-      .quote-text em { font-style: normal; color: var(--c-accent); }
-      .quote-attr { display: flex; gap: 1cqw; align-items: center; font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); }
-      .quote-attr b { color: var(--c-accent); font-weight: 700; }
-      .more-q { margin-top: 3.4cqh; border-top: 1px solid var(--c-border); }
-      .more-q p { display: grid; grid-template-columns: 11cqw 1fr; gap: 1.2cqw; padding: 1.2cqh 0; border-bottom: 1px solid var(--c-border); font-size: var(--sz-small); line-height: 1.45; }
-      .more-q p b { font-size: var(--sz-label); font-weight: 700; color: var(--c-accent); }
-      .rate { display: flex; flex-direction: column; }
-      .rate .rate-row { flex: 1; }
-      .rate-top { display: flex; align-items: baseline; gap: 1cqw; padding-bottom: 1.6cqh; border-bottom: 1px solid var(--c-border); }
-      .rate-top b { font-size: 4.4cqw; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--c-accent-hi); }
-      .rate-top span { font-size: var(--sz-small); color: var(--c-fg-2); line-height: 1.45; }
-      .rate-row { display: grid; grid-template-columns: 3.4cqw 1fr 8.4cqw; align-items: center; gap: 1cqw; padding: 1.25cqh 0; border-bottom: 1px solid var(--c-border); font-size: var(--sz-small); }
-      .rate-row:last-child { border-bottom: 0; }
-      .rate-row > span { font-weight: 700; }
-      .rate-row i { display: block; height: 18px; background: var(--c-g3); }
-      .rate-row.hi i { background: var(--c-accent); }
-      .rate-row em { font-style: normal; text-align: right; color: var(--c-fg-2); font-weight: 600; white-space: nowrap; }
-      .rate-row em b { color: var(--c-fg); font-weight: 800; margin-right: 0.4em; }
-
-      /* 단면 도식 + 사양표 */
-      .spec { display: grid; grid-template-columns: auto 1fr; border-top: 2px solid var(--c-fg-light); }
-      .spec dt, .spec dd { padding: 1.45cqh 0; border-bottom: 1px solid var(--c-border-light); font-size: var(--sz-small); line-height: 1.45; }
-      .spec dt { font-weight: 700; padding-right: 1.6cqw; white-space: nowrap; color: var(--c-fg-light-2); font-size: var(--sz-label); }
-      .spec dd b { font-weight: 800; }
-      .spec dd em { font-style: normal; color: var(--c-accent-ink); font-weight: 800; }
-
-      /* 비교표 */
-      .cmp th.c, .cmp td.c { text-align: center; }
-      .cmp td.pvc { color: var(--c-fg-light-2); }
-      .cmp td.gm { font-weight: 800; background: var(--c-bg-light-alt); font-size: var(--sz-body); }
-      .cmp th.gm { background: var(--c-bg-light-alt); }
-      .cmp td { padding-top: 1.2cqh; padding-bottom: 1.2cqh; }
-      .cmp td.d { font-weight: 800; color: var(--c-accent-ink); text-align: right; white-space: nowrap; }
-
-      /* 조건 게이지(불릿 차트) */
-      .gauges { display: flex; flex-direction: column; border-top: 2px solid var(--c-fg-light); }
-      .gauge { display: grid; grid-template-columns: 24cqw 1fr 10cqw 7cqw; gap: 2cqw; align-items: center; padding: 1.7cqh 0; border-bottom: 1px solid var(--c-border-light); }
-      .gauge h4 { font-size: var(--sz-body); font-weight: 700; line-height: 1.35; }
-      .gauge h4 small { display: block; font-size: var(--sz-label); font-weight: 500; color: var(--c-fg-light-2); margin-top: 0.3cqh; }
-      .g-track { position: relative; height: 4.4cqh; background: var(--c-bg-light-alt); }
-      .g-ok { position: absolute; top: 0; bottom: 0; background: #d4cbb0; }
-      .g-act { position: absolute; left: 0; top: 1.3cqh; height: 1.8cqh; background: var(--c-g1); }
-      .g-act.hi { background: var(--c-accent); }
-      .g-tgt { position: absolute; top: -0.6cqh; bottom: -0.6cqh; width: 3px; margin-left: -1.5px; background: var(--c-fg-light); }
-      .g-scale { position: relative; height: 2.6cqh; margin-top: 0.4cqh; font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-light-2); }
-      .g-scale span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
-      .g-scale span:first-child { transform: none; }
-      .g-scale span:last-child { transform: translateX(-100%); }
-      .g-scale span.t { color: var(--c-fg-light); font-weight: 800; }
-      .g-val { font-size: 2.2cqw; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; text-align: right; white-space: nowrap; }
-      .g-val small { display: block; font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-light-2); letter-spacing: 0; margin-top: 0.3cqh; }
-      .gnote { margin-top: 2.2cqh; display: grid; grid-template-columns: auto 1fr; gap: 2cqw; align-items: center; background: var(--c-bg); color: var(--c-fg); padding: 2cqh 2cqw; border-left: 6px solid var(--c-accent); }
-      .gnote b { font-size: 2.6cqw; font-weight: 800; color: var(--c-accent); letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
-      .gnote p { font-size: var(--sz-small); line-height: 1.55; }
-      .gnote p span { color: var(--c-fg-2); }
-
-      /* 단계 목록(세로 일정) */
-      .steps { display: flex; flex-direction: column; border-left: 1px solid var(--c-border); padding-left: 2.2cqw; }
-      .step { flex: 1; display: grid; grid-template-columns: 4.6cqw 1fr; gap: 1cqw; align-content: center; padding: 1.2cqh 0; border-bottom: 1px solid var(--c-border); position: relative; }
-      .step:last-child { border-bottom: 0; }
-      .step::before { content: ""; position: absolute; left: calc(-2.2cqw - 7px); top: 50%; width: 13px; height: 13px; margin-top: -7px; border-radius: 50%; background: var(--c-bg); border: 2px solid var(--c-fg-2); }
-      .step.hi::before { background: var(--c-accent); border-color: var(--c-accent); }
-      .step > b { font-size: 2cqw; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
-      .step.hi > b { color: var(--c-accent); }
-      .step h4 { font-size: var(--sz-body); font-weight: 700; }
-      .step h4 span { font-size: var(--sz-label); color: var(--c-fg-2); font-weight: 600; margin-left: 0.5em; }
-      .step p { font-size: var(--sz-small); line-height: 1.5; color: var(--c-fg-2); margin-top: 0.3cqh; }
-
-      /* 가정 목록 */
-      .assume { display: flex; flex-direction: column; border-top: 2px solid var(--c-fg-light); }
-      .assume div { flex: 1; display: grid; grid-template-columns: 1fr auto; align-items: baseline; align-content: center; gap: 1cqw; border-bottom: 1px solid var(--c-border-light); padding: 1.1cqh 0; }
-      .assume span { font-size: var(--sz-small); color: var(--c-fg-light-2); line-height: 1.45; }
-      .assume b { font-size: var(--sz-lead); font-weight: 800; white-space: nowrap; }
-      .assume b em { font-style: normal; color: var(--c-accent-ink); }
-      .assume div.tot { border-bottom: 2px solid var(--c-fg-light); }
-      .assume div.tot b { font-size: 2.4cqw; color: var(--c-accent-ink); }
-
-      /* 위험 표 */
-      .risk td:first-child { width: 3.6cqw; }
-      .risk th:nth-child(2) { width: 11cqw; }
-      .risk th:nth-child(3) { width: 12cqw; }
-      .risk tbody tr { height: 8.5cqh; }
-      .risk tbody tr:last-child td { border-bottom: none; }
-      .rk { display: inline-flex; width: 38px; height: 38px; border-radius: 50%; align-items: center; justify-content: center; font-size: var(--sz-label); font-weight: 800; background: var(--c-fg); color: var(--c-bg); }
-      .rk.hi { background: var(--c-accent); color: var(--c-fg-light); }
-
-      /* 마무리: 결정 요청 카드, 크림 정보 카드, 다음 일정 */
-      .slide--end { display: flex; flex-direction: column; padding: 5cqh var(--pad-x) 4cqh; }
-      .slide--end .end-main .h1 { font-size: 4.2cqw; }
-      .slide--end .decide .d-amt { font-size: 3cqw; }
-      .end-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1.4cqh; }
-      .slide--end > .ruler { margin-bottom: 1cqh; }
-      .end-main { flex: 1; display: grid; grid-template-columns: 1fr 28cqw; column-gap: 4cqw; align-content: center; align-items: stretch; }
-      .end-main > div:first-child { display: contents; }
-      .end-main .kicker, .end-main .h1 { grid-column: 1 / -1; }
-      .end-main .decide { grid-column: 1; }
-      .end-main .info-card { grid-column: 2; grid-row: 3; }
-      .slide--end .info-card { padding: 2cqh 1.6cqw 1.4cqh; }
-      .slide--end .end-main { padding-top: 1cqh; }
-      .slide--end .info-card h3 { white-space: nowrap; margin-bottom: 1.2cqh; }
-      .ic-note { font-size: var(--sz-label); line-height: 1.45; padding: 0.9cqh 0; border-top: 1px solid var(--c-border-light); color: var(--c-fg-light); }
-      .ic-note b { display: block; font-weight: 800; }
-      .end-main .h1 { margin: 1.4cqh 0 3.6cqh; }
-      .decide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4cqw; }
-      .decide > div { background: var(--c-bg-alt); border-top: 5px solid var(--c-accent); padding: 2.4cqh 1.6cqw 2.4cqh; display: flex; flex-direction: column; }
-      .decide p.cond { margin-top: 1cqh; color: var(--c-fg); }
-      .decide p.why { margin-top: auto !important; }
-      .decide > div > p:nth-last-child(2) { margin-bottom: 1.6cqh; }
-      .decide .d-no { font-size: var(--sz-label); font-weight: 800; color: var(--c-accent-hi); letter-spacing: 0.04em; }
-      .decide .d-amt { font-size: 2.6cqw; font-weight: 800; letter-spacing: -0.02em; margin: 1cqh 0 0.8cqh; line-height: 1.1; white-space: nowrap; }
-      .decide .d-amt small { font-size: var(--sz-body); font-weight: 700; margin-left: 0.15em; letter-spacing: 0; }
-      .decide p { font-size: var(--sz-small); color: var(--c-fg-2); line-height: 1.55; }
-      .decide p.why { margin-top: 1.6cqh; padding-top: 1.2cqh; border-top: 1px solid var(--c-border); color: var(--c-fg); font-weight: 700; font-size: var(--sz-label); }
-      .next { display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 3.2cqh; border-top: 2px solid var(--c-fg-3); }
-      .next div { position: relative; padding: 2cqh 1.2cqw 0 0; }
-      .next div::before { content: ""; position: absolute; left: 0; top: -8px; width: 14px; height: 14px; border-radius: 50%; background: var(--c-bg); border: 2px solid var(--c-fg-2); }
-      .next div.hi::before { background: var(--c-accent); border-color: var(--c-accent); }
-      .next b { display: block; font-size: var(--sz-label); font-weight: 800; color: var(--c-fg-2); }
-      .next div.hi b { color: var(--c-accent); }
-      .next span { display: block; font-size: var(--sz-body); font-weight: 600; line-height: 1.45; margin-top: 0.4cqh; }
-      .end-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 1.4cqh; margin-top: 2.4cqh; border-top: 1px solid var(--c-border); }
-
-      .slide svg text, .slide table { font-variant-numeric: tabular-nums; }
-
-      /* 인쇄와 PDF 저장: 장을 세로로 풀고 한 장을 한 쪽에 찍는다. */
-      @media print {
-        html, body { height: auto; overflow: visible; }
-        #deck { display: block; height: auto; width: auto !important; transform: none !important; transition: none; }
-        .slide { break-after: page; page-break-after: always; }
-        .tagdoc { margin-right: 0; }
-      }
-
-      .mix { margin-top: 3.2cqh; }
-      .mix-hd { display: flex; gap: 1.6cqw; align-items: baseline; margin-bottom: 1.4cqh; font-size: var(--sz-small); }
-      .mixrow { display: grid; grid-template-columns: 9cqw 1fr; gap: 1.4cqw; align-items: center; margin-top: 1cqh; }
-      .mixrow b { font-size: var(--sz-body); font-weight: 800; }
-      .mixrow b small { font-size: var(--sz-label); font-weight: 600; color: var(--c-fg-2); margin-left: 0.6em; }
-      .mixbar { display: flex; height: 6cqh; gap: 2px; }
-      .mixbar span { display: flex; align-items: center; padding-left: 0.8cqw; font-size: var(--sz-label); font-weight: 700; white-space: nowrap; overflow: hidden; }
-
-      .donut-wrap { display: grid; grid-template-columns: 18.75cqw 1fr; gap: 2.4cqw; align-items: center; }
-      .dlist { display: flex; flex-direction: column; }
-      .dl-row { display: grid; grid-template-columns: 16px 1fr auto; gap: 0.8cqw; align-items: center; padding: 1cqh 0; border-bottom: 1px solid var(--c-border-light); font-size: var(--sz-small); font-weight: 600; }
-      .dl-row i { width: 16px; height: 16px; display: block; }
-      .dl-row b { font-size: var(--sz-body); font-weight: 800; }
-      .dlist p { font-size: var(--sz-label); line-height: 1.5; color: var(--c-fg-light-2); margin-top: 1.4cqh; }
-
-      .alt th, .alt td { padding: 0.6cqh 0.6cqw; }
-      .alt td:first-child { font-weight: 600; }
-      .alt td.c { white-space: nowrap; }
-      .alt-note { font-size: var(--sz-label); color: var(--c-fg-light); font-weight: 600; margin-top: 24px; margin-bottom: 9px; }
-      .alt th small { font-size: var(--sz-label); font-weight: 500; }
+/* 인쇄: 한 장을 한 쪽에 찍는다 */
+@media print {
+  html, body { height: auto; overflow: visible; }
+  .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1; visibility: visible; break-after: page; }
+  .sl-nav { display: none !important; }
+}
 </style>
-  <style id="sl-169">
+<style id="sl-169">
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
      슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
   html, body { height: 100%; }
@@ -517,651 +291,510 @@
 })();
 </script>
 </head>
-  <body>
+<body>
 <div class="sl-frame">
-    <div id="deck">
-      <!-- 1 · 표지(dark). 재단선 모서리 표시, 자 눈금, 큰 제목, 크림 정보 카드(검토 안건), 핵심 수치 띠 -->
-      <section class="slide dark slide--cover" data-hd-skip>
-        <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
-        <div class="cover-top">
-          <span class="label muted">결공방 제품전략팀 · 8월 경영회의 보고 안건</span>
-          <span class="stamp">대외비</span>
-        </div>
-        <div class="ruler"></div>
-        <div class="cover-main">
-          <div class="cover-title">
-            <span class="kicker">공방과 디자인 스튜디오용 커팅 매트 · 출시 90일 리뷰</span>
-            <h1 class="display">결매트<br /><em>출시 90일</em></h1>
-            <p class="lead">출시 90일의 판매, 품질, 수익성을 점검하고 판매처를 120곳에서 300곳으로 확대하는 안을 제안함. 2호 생산 라인 투자와 2027년 마케팅 예산을 함께 요청함.</p>
-          </div>
-          <div class="info-card">
-            <span class="kicker">검토 안건 · 8월 12일 경영회의</span>
-            <h3>승인 요청 3건</h3>
-            <div class="ic-row"><b><em>+180</em><small>곳</small></b><span>판매처 확대<br />120곳에서 300곳</span></div>
-            <div class="ic-row"><b><em>3</em><small>억&nbsp;원</small></b><span>2호 생산 라인, 조건부<br />11월 점검 후 발주</span></div>
-            <div class="ic-row"><b><em>2.0</em><small>억&nbsp;원</small></b><span>2027년 마케팅<br />진열대와 시연회</span></div>
-          </div>
-        </div>
-        <div class="kstrip">
-          <div><b>4,700<small>장</small></b><span>90일 판매 수량<br />판매처 120곳 합계</span></div>
-          <div><b><em>59</em><small>%</small></b><span>연간 목표 8,000장 대비<br />90일 달성률</span></div>
-          <div><b>31<small>%</small></b><span>재구매 비중<br />4,700장 중 1,460장</span></div>
-          <div><b>4.8<small>점</small></b><span>구매 인증 리뷰 평점<br />830건, 5점 만점</span></div>
-        </div>
-      </section>
-
-      <!-- 2 · 요약(light). 왼쪽 결론 상자와 핵심 수치 4칸, 오른쪽 섹션별 근거 3줄과 요청 사항 -->
-      <section class="slide light slide--summary has-hd">
-        <div class="slide-chrome">
-          <span class="chrome-sec"><b>요약</b>결론과 요청 사항</span>
-          <div class="prog"><span>I 판매 성과</span><span>II 제품과 품질</span><span>III 확대안</span></div>
-          <span class="chrome-doc">결공방 · 결매트 90일 리뷰 · 2026.07</span>
-        </div>
-        <header class="hd">
-          <h2 class="h2" data-hd="title">판매처 300곳 확대와 2호 라인 <em>조건부</em> 발주를 제안함</h2>
-          <p class="hd-sub" data-hd="sub">90일 판매, 품질, 수익성 근거와 8월 경영회의 요청 사항 3건</p>
-        </header>
-        <div class="slide-body" data-hd="body">
-          <div class="two sum">
-            <div class="sum-concl">
-              <div>
-                <span class="kicker">결론</span>
-                <p class="h3">판매처 <em>300곳</em>의 월 수요는 잔업으로 3,100장까지 충당함. 2호 라인이 지연될 때 부족분은 <span style="white-space:nowrap">월&nbsp;80장(2027년</span> 0.15억&nbsp;원)임.</p>
-              </div>
-              <!-- 진행 막대. 폭(%) = 장 ÷ 8,000 × 100 (연간 목표 8,000장 = 100%) -->
-              <div class="prg">
-                <div><span>90일 계획</span><i style="width: 25%"></i><b>2,000장</b></div>
-                <div class="hi"><span>90일 실적</span><i style="width: 58.75%"></i><b>4,700장</b></div>
-                <div><span>연간 목표</span><i style="width: 100%"></i><b>8,000장</b></div>
-              </div>
-              <div class="k4">
-                <div><b>2.4<em>배</em></b><span>90일 판매, 계획 대비</span></div>
-                <div><b>30<small>개월</small></b><span>사용 수명, 경쟁 평균 2.1배</span></div>
-                <div><b>33<em>%</em></b><span>수수료 차감 후 이익률</span></div>
-                <div><b>4.4<small>억&nbsp;원</small></b><span>2027년 영업이익 전망</span></div>
-              </div>
-            </div>
-            <div class="rows">
-              <div class="row"><b>I 판매 성과</b><div><h4>90일 판매 4,700장, 연간 목표의 59%임</h4><p>계획 2,000장의 2.4배이며 주간 판매는 12주 연속 전주 대비 증가함. 재구매 비중은 31%이고 판매처 유형별 차이는 4%p 이내임.</p></div></div>
-              <div class="row"><b>II 제품과 품질</b><div><h4>수명 30개월, 연간 사용 비용은 PVC의 76%임</h4><p>자가 복원 표면과 고무 밑판의 두 겹 구조가 근거임. 리뷰 평점 4.8점, 반품률 1.2%로 품질 기준을 충족함.</p></div></div>
-              <div class="row"><b>III 확대안</b><div><h4>9월부터 60곳씩 3차례 확대해 2027년 3월 300곳을 운영함</h4><p>2027년 영업이익 4.4억&nbsp;원(이익률 18.0%)을 예상함. 2호 라인은 11월 점검에서 신규 점포 월 판매가 11장 이상일 때 발주함.</p></div></div>
-              <div class="row req"><b>요청 사항</b><div><h4>판매처 확대, 2호 라인 3억&nbsp;원(조건부), 마케팅 2.0억&nbsp;원 승인</h4><p>8월 12일에 3건을 승인하면 9월 1일 1차 판매처 60곳 계약을 시작함.</p></div></div>
-            </div>
-          </div>
-        </div>
-        <div class="slide-foot">
-          <span class="fn"><i>출처: 제품전략팀 판매 집계(2026.04.01~06.29), 외부 시험 기관 내구성 시험(2026.03), 재무팀 2027년 손익 전망(2026.07)</i></span>
-          <span class="tagdoc">결공방 제품전략팀 · 문서<b>GM-2607</b></span>
-        </div>
-      </section>
-
-      <!-- 3 · 장 구분 I(dark). 큰 장 번호, 자 눈금, 목차와 현재 장 -->
-      <section class="slide dark slide--chapter" data-hd-skip>
-        <div class="chap-top">
-          <span class="label muted">I · 판매 성과</span>
-          <span class="label muted">결공방 · 결매트 90일 리뷰 · 2026.07</span>
-        </div>
-        <div class="ruler"></div>
-        <div class="chap-main">
-          <div class="chap-no">I<span>판매 성과</span></div>
-          <h1 class="h1">판매처와 고객별로<br /><em>판매 구성</em>을 확인함</h1>
-          <p class="lead">계획을 초과한 판매가 지속될 수 있는지 판매처와 고객 구성으로 검토함.</p>
-        </div>
-        <div class="toc">
-            <div class="toc-item on"><div class="toc-h"><b>I</b>판매 성과</div><p>주간 판매 추이, 판매처 유형별 성과, 구매 고객과 이유, 리뷰와 평점</p></div>
-            <div class="toc-item"><div class="toc-h"><b>II</b>제품과 품질</div></div>
-            <div class="toc-item"><div class="toc-h"><b>III</b>확대안</div></div>
-        </div>
-        <div class="chap-foot">
-          <span class="fn">근거는 각 콘텐츠 장의 각주와 출처 참조</span>
-          <span class="tagdoc">결공방 제품전략팀 · 문서<b>GM-2607</b></span>
-        </div>
-      </section>
-
-      <section class="slide light slide--chart has-hd">
-        <div class="slide-chrome">
-          <span class="chrome-sec"><b>I</b>판매 성과 · 주간 추이</span>
-          <div class="prog"><span class="on">I 판매 성과</span><span>II 제품과 품질</span><span>III 확대안</span></div>
-          <span class="chrome-doc">결공방 · 결매트 90일 리뷰 · 2026.07</span>
-        </div>
-        <header class="hd">
-          <h2 class="h2" data-hd="title">출시 90일 누적 판매 4,700장으로 계획의 <em>2.4배</em>임</h2>
-          <p class="hd-sub" data-hd="sub">주간 판매와 누적 판매, 연간 목표 기준 계획 대비(장, 2026년 4월 1일~6월 29일)</p>
-        </header>
-        <div class="slide-body" data-hd="body">
-          <!-- 위: 누적 판매 선. 눈금 y = 290 - 누적(장) × 0.04 (0장 = y 290, 6,000장 = y 50), x = 80 + 주차 × 58
-               계획선은 연간 목표 8,000장 ÷ 52주 × 주차(13주차 2,000장)
-               아래: 주간 막대. 높이 = 장 × 0.2, 바닥 y 452, 막대 중심 x = 51 + 주차 × 58, 최근 4주(10~13주차)는 주황 -->
-          <div class="two" style="grid-template-columns: 55cqw 1fr">
-            <div class="chart">
-              <div class="legend"><span><i class="ln dot" style="background: var(--c-accent)"></i>누적 판매 실적</span><span style="color: var(--c-g1)"><i class="dash"></i>누적 계획(연간 8,000장 기준)</span><span><i style="background: var(--c-g2)"></i>주간 판매</span><span><i style="background: var(--c-accent)"></i>최근 4주</span></div>
-              <svg viewBox="0 0 880 480" style="width: 55cqw; height: 30cqw" role="img" aria-label="주간 판매와 누적 판매 추이"><line x1="72" x2="850" y1="290" y2="290" stroke="#cdc3a8" stroke-width="1"/><text x="62" y="295" text-anchor="end" font-size="15" fill="#5a6152">0</text><line x1="72" x2="850" y1="250" y2="250" stroke="#cdc3a8" stroke-width="1"/><text x="62" y="255" text-anchor="end" font-size="15" fill="#5a6152">1,000</text><line x1="72" x2="850" y1="210" y2="210" stroke="#cdc3a8" stroke-width="1"/><text x="62" y="215" text-anchor="end" font-size="15" fill="#5a6152">2,000</text><line x1="72" x2="850" y1="170" y2="170" stroke="#cdc3a8" stroke-width="1"/><text x="62" y="175" text-anchor="end" font-size="15" fill="#5a6152">3,000</text><line x1="72" x2="850" y1="130" y2="130" stroke="#cdc3a8" stroke-width="1"/><text x="62" y="135" text-anchor="end" font-size="15" fill="#5a6152">4,000</text><line x1="72" x2="850" y1="90" y2="90" stroke="#cdc3a8" stroke-width="1"/><text x="62" y="95" text-anchor="end" font-size="15" fill="#5a6152">5,000</text><line x1="72" x2="850" y1="50" y2="50" stroke="#cdc3a8" stroke-width="1"/><text x="62" y="55" text-anchor="end" font-size="15" fill="#5a6152">6,000</text><line x1="80" y1="290" x2="834" y2="210" stroke="#3b4d3e" stroke-width="2.5" stroke-dasharray="8 6"/><text x="834" y="236" text-anchor="end" font-size="15" font-weight="700" fill="#1e2820">계획 2,000</text><polygon points="80,290 80,290 138,281.6 196,271.6 254,260 312,248 370,234.8 428,220.8 486,206.4 544,191.2 602,175.2 660,158.4 718,140.8 776,122 834,102 834,290" fill="#d9823f" fill-opacity="0.16"/><polyline points="80,290 138,281.6 196,271.6 254,260 312,248 370,234.8 428,220.8 486,206.4 544,191.2 602,175.2 660,158.4 718,140.8 776,122 834,102" fill="none" stroke="#d9823f" stroke-width="3.5" stroke-linejoin="round"/><circle cx="138" cy="281.6" r="4.5" fill="#d9823f"/><circle cx="196" cy="271.6" r="4.5" fill="#d9823f"/><circle cx="254" cy="260" r="4.5" fill="#d9823f"/><circle cx="312" cy="248" r="4.5" fill="#d9823f"/><circle cx="370" cy="234.8" r="4.5" fill="#d9823f"/><circle cx="428" cy="220.8" r="4.5" fill="#d9823f"/><circle cx="486" cy="206.4" r="4.5" fill="#d9823f"/><circle cx="544" cy="191.2" r="4.5" fill="#d9823f"/><circle cx="602" cy="175.2" r="4.5" fill="#d9823f"/><circle cx="660" cy="158.4" r="4.5" fill="#d9823f"/><circle cx="718" cy="140.8" r="4.5" fill="#d9823f"/><circle cx="776" cy="122" r="4.5" fill="#d9823f"/><circle cx="834" cy="102" r="4.5" fill="#d9823f"/><text x="834" y="88" text-anchor="middle" font-size="20" font-weight="800" fill="#9a4b16">4,700</text><line x1="370" x2="370" y1="217.8" y2="228.8" stroke="#9a4b16" stroke-width="1.5"/><circle cx="370" cy="204.8" r="13" fill="#232e26"/><text x="370" y="209.8" text-anchor="middle" font-size="15" font-weight="800" fill="#f0e8d2">①</text><line x1="602" x2="602" y1="158.2" y2="169.2" stroke="#9a4b16" stroke-width="1.5"/><circle cx="602" cy="145.2" r="13" fill="#232e26"/><text x="602" y="150.2" text-anchor="middle" font-size="15" font-weight="800" fill="#f0e8d2">②</text><line x1="72" x2="850" y1="290" y2="290" stroke="#1e2820" stroke-width="1.5"/><text x="72" y="330" font-size="15" font-weight="700" fill="#5a6152">주간 판매(장)</text><rect x="92" y="410" width="34" height="42" fill="#5b7558"/><text x="109" y="403" text-anchor="middle" font-size="15" font-weight="600" fill="#1e2820">210</text><text x="109" y="474" text-anchor="middle" font-size="15" fill="#5a6152">1주</text><rect x="150" y="402" width="34" height="50" fill="#5b7558"/><text x="167" y="395" text-anchor="middle" font-size="15" font-weight="600" fill="#1e2820">250</text><text x="167" y="474" text-anchor="middle" font-size="15" fill="#5a6152">2주</text><rect x="208" y="394" width="34" height="58" fill="#5b7558"/><text x="225" y="387" text-anchor="middle" font-size="15" font-weight="600" fill="#1e2820">290</text><text x="225" y="474" text-anchor="middle" font-size="15" fill="#5a6152">3주</text><rect x="266" y="392" width="34" height="60" fill="#5b7558"/><text x="283" y="385" text-anchor="middle" font-size="15" font-weight="600" fill="#1e2820">300</text><text x="283" y="474" text-anchor="middle" font-size="15" fill="#5a6152">4주</text><rect x="324" y="386" width="34" height="66" fill="#5b7558"/><text x="341" y="379" text-anchor="middle" font-size="15" font-weight="600" fill="#1e2820">330</text><text x="341" y="474" text-anchor="middle" font-size="15" fill="#5a6152">5주</text><rect x="382" y="382" width="34" height="70" fill="#5b7558"/><text x="399" y="375" text-anchor="middle" font-size="15" font-weight="600" fill="#1e2820">350</text><text x="399" y="474" text-anchor="middle" font-size="15" fill="#5a6152">6주</text><rect x="440" y="380" width="34" height="72" fill="#5b7558"/><text x="457" y="373" text-anchor="middle" font-size="15" font-weight="600" fill="#1e2820">360</text><text x="457" y="474" text-anchor="middle" font-size="15" fill="#5a6152">7주</text><rect x="498" y="376" width="34" height="76" fill="#5b7558"/><text x="515" y="369" text-anchor="middle" font-size="15" font-weight="600" fill="#1e2820">380</text><text x="515" y="474" text-anchor="middle" font-size="15" fill="#5a6152">8주</text><rect x="556" y="372" width="34" height="80" fill="#5b7558"/><text x="573" y="365" text-anchor="middle" font-size="15" font-weight="600" fill="#1e2820">400</text><text x="573" y="474" text-anchor="middle" font-size="15" fill="#5a6152">9주</text><rect x="614" y="368" width="34" height="84" fill="#d9823f"/><text x="631" y="361" text-anchor="middle" font-size="15" font-weight="800" fill="#9a4b16">420</text><text x="631" y="474" text-anchor="middle" font-size="15" fill="#5a6152">10주</text><rect x="672" y="364" width="34" height="88" fill="#d9823f"/><text x="689" y="357" text-anchor="middle" font-size="15" font-weight="800" fill="#9a4b16">440</text><text x="689" y="474" text-anchor="middle" font-size="15" fill="#5a6152">11주</text><rect x="730" y="358" width="34" height="94" fill="#d9823f"/><text x="747" y="351" text-anchor="middle" font-size="15" font-weight="800" fill="#9a4b16">470</text><text x="747" y="474" text-anchor="middle" font-size="15" fill="#5a6152">12주</text><rect x="788" y="352" width="34" height="100" fill="#d9823f"/><text x="805" y="345" text-anchor="middle" font-size="15" font-weight="800" fill="#9a4b16">500</text><text x="805" y="474" text-anchor="middle" font-size="15" fill="#5a6152">13주</text><line x1="72" x2="850" y1="452" y2="452" stroke="#1e2820" stroke-width="1.5"/></svg>
-            </div>
-            <div class="side">
-              <div class="side-item"><span class="kicker">계획 대비</span><div class="side-val"><em>2.4</em><small>배</small></div><p class="side-txt">누적 4,700장 ÷ 90일 계획 2,000장. 13주 만에 연간 목표 8,000장의 59%를 달성함</p></div>
-              <div class="side-item"><span class="kicker">최근 4주 판매</span><div class="side-val">1,830<small>장</small></div><p class="side-txt">첫 4주 1,050장의 1.7배임. 주간 판매는 12주 연속 전주 대비 증가함</p></div>
-              <div class="side-item"><span class="kicker">연간 목표 잔량</span><div class="side-val">3,300<small>장</small></div><p class="side-txt">최근 4주 속도(주당 458장)라면 약 7주 분량임</p></div>
-            </div>
-          </div>
-        </div>
-        <div class="slide-foot">
-          <span class="fn"><i>① 5주차 편집숍 36곳 입점 완료</i><i>② 9주차 구매 인증 리뷰 500건</i><i>1주차는 4월 1일~6일(6일), 합계 90일</i><i>출처: 제품전략팀 주간 판매 집계(2026.04.01~06.29)</i></span>
-          <span class="tagdoc">결공방 제품전략팀 · 문서<b>GM-2607</b></span>
-        </div>
-      </section>
-
-      <section class="slide dark slide--table has-hd">
-        <div class="slide-chrome">
-          <span class="chrome-sec"><b>I</b>판매 성과 · 판매처 유형</span>
-          <div class="prog"><span class="on">I 판매 성과</span><span>II 제품과 품질</span><span>III 확대안</span></div>
-          <span class="chrome-doc">결공방 · 결매트 90일 리뷰 · 2026.07</span>
-        </div>
-        <header class="hd">
-          <h2 class="h2" data-hd="title">공방 편집숍의 점포당 판매가 화방의 <em>1.4배</em>임</h2>
-          <p class="hd-sub" data-hd="sub">판매처 유형별 판매 수량, 점포당 월 판매, 재구매 비중과 확대 배분(90일 합계)</p>
-        </header>
-        <div class="slide-body" data-hd="body">
-          <!-- 표 안 막대. 판매 수량 폭(cqw) = 장 ÷ 200, 점포당 월 판매 폭(cqw) = 장 × 0.3 (점포당 월 판매 = 판매 수량 ÷ 판매처 수 ÷ 3개월)
-               아래 구성 막대는 판매처 수 비례(flex 값 = 판매처 수) -->
-          <table class="tbl">
-            <thead><tr><th>판매처 유형</th><th class="r">판매처 수</th><th>90일 판매 수량</th><th class="r">비중</th><th>점포당 월 판매<span class="fr">①</span></th><th class="r">재구매 비중</th><th class="r">확대 추가</th></tr></thead>
-            <tbody><tr><td>화방·문구 전문점<small>미술 재료와 문구 매장</small></td><td class="r">72곳</td><td><div class="inbar"><i style="width: 10.3cqw"></i><span>2,070장</span></div></td><td class="r">44%</td><td><div class="inbar"><i class="" style="width: 2.9cqw"></i><span>9.6장</span></div></td><td class="r">29%</td><td class="r">+60곳</td></tr><tr class="hi"><td>공방 편집숍<small>공방 운영 편집 매장</small></td><td class="r">36곳</td><td><div class="inbar"><i class="hi" style="width: 7cqw"></i><span>1,410장</span></div></td><td class="r">30%</td><td><div class="inbar"><i class="hi" style="width: 3.9cqw"></i><span>13.1장</span></div></td><td class="r">33%</td><td class="r">+100곳</td></tr><tr><td>온라인 입점몰<small>입점몰 1개를 판매처 1곳으로 집계</small></td><td class="r">12곳</td><td><div class="inbar"><i style="width: 6.1cqw"></i><span>1,220장</span></div></td><td class="r">26%</td><td><div class="inbar"><i class="ol" style="width: 10.2cqw"></i><span>33.9장</span></div></td><td class="r">32%</td><td class="r">+20곳</td></tr><tr class="tot"><td>합계</td><td class="r">120곳</td><td>4,700장</td><td class="r">100%</td><td>13.1장</td><td class="r">31%</td><td class="r">+180곳</td></tr></tbody>
-          </table>
-          <div class="mix">
-            <div class="mix-hd"><span class="kicker">판매처 구성 변화</span><span class="muted">추가 180곳 중 100곳(56%)을 오프라인 점포당 판매가 가장 많은 공방 편집숍에 배정함</span></div>
-            <div class="mixrow"><b>현재<small>120곳</small></b><div class="mixbar"><span style="flex: 72; background: var(--c-g3); color: var(--c-fg-light)">화방 72곳 · 60%</span><span style="flex: 36; background: var(--c-accent); color: var(--c-fg-light)">편집숍 36곳 · 30%</span><span style="flex: 12; background: var(--c-g1); color: var(--c-fg)">온라인 12곳 · 10%</span></div></div><div class="mixrow"><b>확대 후<small>300곳</small></b><div class="mixbar"><span style="flex: 132; background: var(--c-g3); color: var(--c-fg-light)">화방 132곳 · 44%</span><span style="flex: 136; background: var(--c-accent); color: var(--c-fg-light)">편집숍 136곳 · 45%</span><span style="flex: 32; background: var(--c-g1); color: var(--c-fg)">온라인 32곳 · 11%</span></div></div>
-          </div>
-        </div>
-        <div class="slide-foot">
-          <span class="fn"><i>① 판매 수량 ÷ 판매처 수 ÷ 3개월, 온라인몰은 비교 제외</i><i>시연회 편집숍 12곳(작업대 공간이 있는 매장) 월 17.5장, 나머지 24곳 10.8장</i><i>출처: 판매처별 집계(2026.04~06)</i></span>
-          <span class="tagdoc">결공방 제품전략팀 · 문서<b>GM-2607</b></span>
-        </div>
-      </section>
-
-      <section class="slide light slide--chart has-hd">
-        <div class="slide-chrome">
-          <span class="chrome-sec"><b>I</b>판매 성과 · 구매 고객</span>
-          <div class="prog"><span class="on">I 판매 성과</span><span>II 제품과 품질</span><span>III 확대안</span></div>
-          <span class="chrome-doc">결공방 · 결매트 90일 리뷰 · 2026.07</span>
-        </div>
-        <header class="hd">
-          <h2 class="h2" data-hd="title">구매 이유의 <em>46%</em>가 칼자국이 남지 않는 표면임</h2>
-          <p class="hd-sub" data-hd="sub">1순위 구매 이유와 구매 고객 직군 구성(구매 고객 설문 612명, %)</p>
-        </header>
-        <div class="slide-body" data-hd="body">
-          <!-- 왼쪽 가로 막대. 폭 = 비중(%) × 8.6, 시작 x 250, 행 간격 62
-               오른쪽 도넛. 중심 (150, 150), 바깥 반지름 140, 안 반지름 84, 각도 = 비중(%) × 3.6도, 12시 방향에서 시계 방향 -->
-          <div class="two" style="grid-template-columns: 46cqw 1fr">
-            <div class="chart" style="display: flex; flex-direction: column">
-              <p class="h4">1순위 구매 이유</p>
-              <svg viewBox="0 0 736 330" style="width: 46cqw; height: 20.625cqw" role="img" aria-label="1순위 구매 이유"><text x="0" y="38" font-size="17" font-weight="700" fill="#1e2820">칼자국이 남지 않는 표면</text><rect x="250" y="18" width="395.6" height="30" fill="#d9823f"/><text x="655.6" y="40" font-size="20" font-weight="800" fill="#9a4b16">46%</text><text x="0" y="100" font-size="17" font-weight="500" fill="#1e2820">미끄러지지 않는 밑면</text><rect x="250" y="80" width="240.8" height="30" fill="#5b7558"/><text x="500.8" y="102" font-size="17" font-weight="800" fill="#1e2820">28%</text><text x="0" y="162" font-size="17" font-weight="500" fill="#1e2820">눈이 덜 피로한 연한 격자선</text><rect x="250" y="142" width="129" height="30" fill="#5b7558"/><text x="389" y="164" font-size="17" font-weight="800" fill="#1e2820">15%</text><text x="0" y="224" font-size="17" font-weight="500" fill="#1e2820">디자인과 색상</text><rect x="250" y="204" width="60.2" height="30" fill="#5b7558"/><text x="320.2" y="226" font-size="17" font-weight="800" fill="#1e2820">7%</text><text x="0" y="286" font-size="17" font-weight="500" fill="#1e2820">기타</text><rect x="250" y="266" width="34.4" height="30" fill="#5b7558"/><text x="294.4" y="288" font-size="17" font-weight="800" fill="#1e2820">4%</text><line x1="250" x2="250" y1="10" y2="324" stroke="#1e2820" stroke-width="1.5"/></svg>
-              <div class="kstrip" style="margin-top: auto; grid-template-columns: repeat(2, 1fr)">
-                <div><b>74<small>%</small></b><span>두 겹 구조 관련 응답<br />표면 46% + 밑면 28%</span></div>
-                <div><b><em>91</em><small>%</small></b><span>지인 추천 의향<br />612명 중 557명</span></div>
-              </div>
-            </div>
-            <div class="chart" style="border-left: 1px solid var(--c-border-light); padding-left: 2.4cqw; display: flex; flex-direction: column">
-              <p class="h4">구매 고객 직군</p>
-              <div class="donut-wrap">
-                <svg viewBox="0 0 300 300" style="width: 18.75cqw; height: 18.75cqw" role="img" aria-label="구매 고객 직군 구성"><path d="M150,10 A140,140 0 0 1 268.2,225 L220.9,195 A84,84 0 0 0 150,66 Z" fill="#d9823f" stroke="#ede6d0" stroke-width="3"/><text x="248.1" y="102" text-anchor="middle" font-size="17" font-weight="800" fill="#1e2820">34%</text><path d="M268.2,225 A140,140 0 0 1 60.8,257.9 L96.5,214.7 A84,84 0 0 0 220.9,195 Z" fill="#3b4d3e" stroke="#ede6d0" stroke-width="3"/><text x="167.5" y="266.6" text-anchor="middle" font-size="17" font-weight="800" fill="#f0e8d2">27%</text><path d="M60.8,257.9 A140,140 0 0 1 16.9,106.7 L70.1,124 A84,84 0 0 0 96.5,214.7 Z" fill="#5b7558" stroke="#ede6d0" stroke-width="3"/><text x="42.4" y="187.2" text-anchor="middle" font-size="17" font-weight="800" fill="#f0e8d2">19%</text><path d="M16.9,106.7 A140,140 0 0 1 150,10 L150,66 A84,84 0 0 0 70.1,124 Z" fill="#b9c4a6" stroke="#ede6d0" stroke-width="3"/><text x="84.2" y="65.4" text-anchor="middle" font-size="17" font-weight="800" fill="#1e2820">20%</text><text x="150" y="146" text-anchor="middle" font-size="30" font-weight="800" fill="#1e2820">612명</text><text x="150" y="172" text-anchor="middle" font-size="15" fill="#5a6152">설문 응답</text></svg>
-                <div class="dlist"><div class="dl-row"><i style="background: #d9823f"></i><span>가죽 공방</span><b>34%</b></div><div class="dl-row"><i style="background: #3b4d3e"></i><span>디자인 스튜디오</span><b>27%</b></div><div class="dl-row"><i style="background: #5b7558"></i><span>건축·모형</span><b>19%</b></div><div class="dl-row"><i style="background: #b9c4a6"></i><span>취미 개인</span><b>20%</b></div>
-                  <p>가죽 공방과 디자인 스튜디오가 61%임. 응답자의 58%가 하루 2시간 넘게 재단함</p>
-                </div>
-              </div>
-              <div class="kstrip" style="margin-top: auto; grid-template-columns: repeat(2, 1fr)">
-                <div><b>19<small>%</small></b><span>설문 응답률<br />612명 ÷ 3,240명</span></div>
-                <div><b>2.3<small>시간</small></b><span>하루 재단 시간<br />응답 평균</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="slide-foot">
-          <span class="fn"><i>출처: 제품전략팀 구매 고객 설문(2026.06.08~06.21, 응답 612명, 1순위 단일 응답)</i><i>74% = 표면 46% + 밑면 28%</i><i>구매 고객 3,240명 = 4,700장 - 재구매 1,460장(첫 구매 1명 1장)</i></span>
-          <span class="tagdoc">결공방 제품전략팀 · 문서<b>GM-2607</b></span>
-        </div>
-      </section>
-
-      <!-- 7 · 인용(dark). 고객 인용과 근거 띠, 오른쪽 리뷰 평점 분포. 막대 폭 = 건수 ÷ 714 × 100% -->
-      <section class="slide dark slide--quote" data-hd-skip>
-        <div class="slide-chrome">
-          <span class="chrome-sec"><b>I</b>판매 성과 · 고객 의견</span>
-          <div class="prog"><span class="on">I 판매 성과</span><span>II 제품과 품질</span><span>III 확대안</span></div>
-          <span class="chrome-doc">결공방 · 결매트 90일 리뷰 · 2026.07</span>
-        </div>
-        <div class="slide-body two qv" style="height: auto; margin-top: 4cqh">
-          <div class="qv-left">
-            <div>
-              <div class="quote-mark">“</div>
-              <p class="quote-text">두 달 넘게 매일 썼는데<br /><em>칼자국이 보이지</em> 않습니다.<br />작업대에서 밀리지도 않습니다.</p>
-              <div class="quote-attr"><b>가죽 공방 운영 고객</b><span>구매 고객 심층 인터뷰 12명 중 · 2026년 6월</span></div>
-              <div class="more-q">
-                <p><b>디자인 스튜디오</b>격자선이 연해 장시간 작업에도 눈의 피로가 적다고 응답함</p>
-                <p><b>건축 모형 작업자</b>매트가 무거워 테이프로 고정할 필요가 없다고 응답함</p>
-                <p><b>인터뷰 12명 공통</b>교체 주기를 묻자 9명이 2년 이상을 예상함</p>
-              </div>
-            </div>
-            <div class="kstrip">
-              <div><b>86<small>%</small></b><span>5점 리뷰 비중<br />830건 중 714건</span></div>
-              <div><b><em>1.2</em><small>%</small></b><span>반품률<br />목표 2% 이하</span></div>
-              <div><b>9<small>건</small></b><span>칼자국 관련 불만 리뷰<br />830건 중</span></div>
-            </div>
-          </div>
-          <div class="panel rate">
-            <div class="rate-top"><b>4.8</b><span>구매 인증 리뷰 평균 평점<br />5점 만점, 전 채널 830건</span></div>
-            <div class="rate-row hi"><span>5점</span><div><i style="width: 100%"></i></div><em><b>714건</b>86%</em></div><div class="rate-row"><span>4점</span><div><i style="width: 11.6%"></i></div><em><b>83건</b>10%</em></div><div class="rate-row"><span>3점</span><div><i style="width: 3.5%"></i></div><em><b>25건</b>3%</em></div><div class="rate-row"><span>2점</span><div><i style="width: 1.1%"></i></div><em><b>8건</b>1%</em></div><div class="rate-row"><span>1점</span><div><i style="width: 0%"></i></div><em><b>0건</b>0%</em></div>
-            <p class="side-txt" style="margin-top: 1.6cqh">2점 이하 8건은 모두 배송 중 모서리 눌림이며 그중 성능 불만은 0건임</p>
-          </div>
-        </div>
-        <div class="slide-foot">
-          <span class="fn"><i>평균 = (5 × 714 + 4 × 83 + 3 × 25 + 2 × 8) ÷ 830 = 4.81점</i><i>출처: 구매 인증 리뷰 집계(온라인몰 12곳과 매장 구매 QR 등록, 2026.06.29 기준), 구매 고객 심층 인터뷰(2026.06)</i></span>
-          <span class="tagdoc">결공방 제품전략팀 · 문서<b>GM-2607</b></span>
-        </div>
-      </section>
-
-      <!-- 8 · 장 구분 II(dark) -->
-      <section class="slide dark slide--chapter" data-hd-skip>
-        <div class="chap-top">
-          <span class="label muted">II · 제품과 품질</span>
-          <span class="label muted">결공방 · 결매트 90일 리뷰 · 2026.07</span>
-        </div>
-        <div class="ruler"></div>
-        <div class="chap-main">
-          <div class="chap-no">II<span>제품과 품질</span></div>
-          <h1 class="h1">수명과 비용 차이의<br /><em>원인</em>을 확인함</h1>
-          <p class="lead">고객이 응답한 구매 이유를 제품 구조와 시험값으로 검증함.</p>
-        </div>
-        <div class="toc">
-            <div class="toc-item"><div class="toc-h"><b>I</b>판매 성과</div></div>
-            <div class="toc-item on"><div class="toc-h"><b>II</b>제품과 품질</div><p>두 겹 단면 구조와 사양, 소재별 수명 시험, PVC 매트와 비용 비교</p></div>
-            <div class="toc-item"><div class="toc-h"><b>III</b>확대안</div></div>
-        </div>
-        <div class="chap-foot">
-          <span class="fn">근거는 각 콘텐츠 장의 각주와 출처 참조</span>
-          <span class="tagdoc">결공방 제품전략팀 · 문서<b>GM-2607</b></span>
-        </div>
-      </section>
-
-      <section class="slide light slide--diagram has-hd">
-        <div class="slide-chrome">
-          <span class="chrome-sec"><b>II</b>제품과 품질 · 단면 구조</span>
-          <div class="prog"><span>I 판매 성과</span><span class="on">II 제품과 품질</span><span>III 확대안</span></div>
-          <span class="chrome-doc">결공방 · 결매트 90일 리뷰 · 2026.07</span>
-        </div>
-        <header class="hd">
-          <h2 class="h2" data-hd="title">결매트는 두 겹 구조로 미끄럼과 마모를 함께 완화함</h2>
-          <p class="hd-sub" data-hd="sub">결매트 단면 구조와 주요 사양(A2 기준, 두께 mm)</p>
-        </header>
-        <div class="slide-body" data-hd="body">
-          <!-- 단면 도식. 세로 배율 1mm = 36px(표면층 2mm = 72px, 밑판 4mm = 144px), 표면층 위 y 150, 경계 y 222, 바닥 y 366 -->
-          <div class="two" style="grid-template-columns: 53cqw 1fr">
-            <div class="chart"><svg viewBox="0 0 848 500" style="width: 53cqw; height: 31.25cqw" role="img" aria-label="결매트 단면 구조"><rect x="20" y="376" width="620" height="16" fill="#b3aa92"/><text x="20" y="418" font-size="15" fill="#5a6152">작업대</text><rect x="40" y="222" width="580" height="144" fill="#3b4d3e"/><path d="M45,366 A7,7 0 0 0 59,366 Z" fill="#3b4d3e"/><path d="M69,366 A7,7 0 0 0 83,366 Z" fill="#3b4d3e"/><path d="M93,366 A7,7 0 0 0 107,366 Z" fill="#3b4d3e"/><path d="M117,366 A7,7 0 0 0 131,366 Z" fill="#3b4d3e"/><path d="M141,366 A7,7 0 0 0 155,366 Z" fill="#3b4d3e"/><path d="M165,366 A7,7 0 0 0 179,366 Z" fill="#3b4d3e"/><path d="M189,366 A7,7 0 0 0 203,366 Z" fill="#3b4d3e"/><path d="M213,366 A7,7 0 0 0 227,366 Z" fill="#3b4d3e"/><path d="M237,366 A7,7 0 0 0 251,366 Z" fill="#3b4d3e"/><path d="M261,366 A7,7 0 0 0 275,366 Z" fill="#3b4d3e"/><path d="M285,366 A7,7 0 0 0 299,366 Z" fill="#3b4d3e"/><path d="M309,366 A7,7 0 0 0 323,366 Z" fill="#3b4d3e"/><path d="M333,366 A7,7 0 0 0 347,366 Z" fill="#3b4d3e"/><path d="M357,366 A7,7 0 0 0 371,366 Z" fill="#3b4d3e"/><path d="M381,366 A7,7 0 0 0 395,366 Z" fill="#3b4d3e"/><path d="M405,366 A7,7 0 0 0 419,366 Z" fill="#3b4d3e"/><path d="M429,366 A7,7 0 0 0 443,366 Z" fill="#3b4d3e"/><path d="M453,366 A7,7 0 0 0 467,366 Z" fill="#3b4d3e"/><path d="M477,366 A7,7 0 0 0 491,366 Z" fill="#3b4d3e"/><path d="M501,366 A7,7 0 0 0 515,366 Z" fill="#3b4d3e"/><path d="M525,366 A7,7 0 0 0 539,366 Z" fill="#3b4d3e"/><path d="M549,366 A7,7 0 0 0 563,366 Z" fill="#3b4d3e"/><path d="M573,366 A7,7 0 0 0 587,366 Z" fill="#3b4d3e"/><path d="M597,366 A7,7 0 0 0 611,366 Z" fill="#3b4d3e"/><line x1="40" x2="620" y1="258" y2="258" stroke="#5b7558" stroke-width="1" stroke-dasharray="3 7"/><line x1="40" x2="620" y1="294" y2="294" stroke="#5b7558" stroke-width="1" stroke-dasharray="3 7"/><line x1="40" x2="620" y1="330" y2="330" stroke="#5b7558" stroke-width="1" stroke-dasharray="3 7"/><rect x="40" y="150" width="580" height="72" fill="#d8c9a2"/><line x1="40" x2="620" y1="168" y2="168" stroke="#c4b48a" stroke-width="1"/><line x1="40" x2="620" y1="186" y2="186" stroke="#c4b48a" stroke-width="1"/><line x1="40" x2="620" y1="204" y2="204" stroke="#c4b48a" stroke-width="1"/><path d="M186,150 L200,190 L214,150 Z" fill="#ede6d0"/><line x1="420" x2="420" y1="150" y2="190" stroke="#a8966a" stroke-width="1.5"/><path d="M190,72 L210,72 L203,136 L200,144 L197,136 Z" fill="#5a6152"/><text x="222" y="98" font-size="15" font-weight="700" fill="#1e2820">재단 직후</text><text x="222" y="118" font-size="15" fill="#5a6152">홈 깊이 1.1mm</text><text x="438" y="98" font-size="15" font-weight="700" fill="#9a4b16">24시간 뒤</text><text x="438" y="118" font-size="15" fill="#5a6152">홈 깊이 0.1mm</text><line x1="420" x2="420" y1="104" y2="144" stroke="#9a4b16" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="648" x2="648" y1="150" y2="222" stroke="#1e2820" stroke-width="1.5"/><line x1="641" x2="655" y1="150" y2="150" stroke="#1e2820" stroke-width="1.5"/><line x1="641" x2="655" y1="222" y2="222" stroke="#1e2820" stroke-width="1.5"/><text x="662" y="193.0" font-size="17" font-weight="800" fill="#1e2820">2mm</text><line x1="648" x2="648" y1="222" y2="366" stroke="#1e2820" stroke-width="1.5"/><line x1="641" x2="655" y1="222" y2="222" stroke="#1e2820" stroke-width="1.5"/><line x1="641" x2="655" y1="366" y2="366" stroke="#1e2820" stroke-width="1.5"/><text x="662" y="301.0" font-size="17" font-weight="800" fill="#1e2820">4mm</text><line x1="740" x2="740" y1="150" y2="366" stroke="#9a4b16" stroke-width="1.5"/><line x1="733" x2="747" y1="150" y2="150" stroke="#9a4b16" stroke-width="1.5"/><line x1="733" x2="747" y1="366" y2="366" stroke="#9a4b16" stroke-width="1.5"/><text x="754" y="265.0" font-size="20" font-weight="800" fill="#9a4b16">6mm</text><circle cx="560" cy="186" r="15" fill="#232e26"/><text x="560" y="192" text-anchor="middle" font-size="16" font-weight="800" fill="#f0e8d2">①</text><circle cx="560" cy="294" r="15" fill="#ede6d0"/><text x="560" y="300" text-anchor="middle" font-size="16" font-weight="800" fill="#1e2820">②</text><circle cx="560" cy="370" r="15" fill="#d9823f"/><text x="560" y="376" text-anchor="middle" font-size="16" font-weight="800" fill="#1e2820">③</text><text x="40" y="458" font-size="17" font-weight="700" fill="#1e2820">① 자가 복원 표면층</text><text x="40" y="482" font-size="15" fill="#5a6152">천연 고무 복합, 홈 자가 복원</text><text x="310" y="458" font-size="17" font-weight="700" fill="#1e2820">② 재활용 고무 밑판</text><text x="310" y="482" font-size="15" fill="#5a6152">재활용 고무 70%, 무게로 고정</text><text x="580" y="458" font-size="17" font-weight="700" fill="#1e2820">③ 밑면 돌기</text><text x="580" y="482" font-size="15" fill="#5a6152">지름 14mm, 접착 없이 밀착</text></svg></div>
-            <dl class="spec">
-              <dt>크기와 가격</dt><dd>A3 42,000원 · <b>A2 68,000원</b> · A1 98,000원</dd>
-              <dt>두께</dt><dd><b>6mm</b> = 표면층 2mm + 고무 밑판 4mm</dd>
-              <dt>무게</dt><dd>A2 <b>2.4kg</b>, 별도 고정 없이 사용 가능</dd>
-              <dt>자가 복원</dt><dd>같은 자리 <em>3,000회</em> 재단까지 홈 깊이 0.1mm 유지</dd>
-              <dt>미끄럼 저항</dt><dd>정지 마찰 계수 <b>0.82</b>(PVC 매트 0.35)</dd>
-              <dt>밑판 소재</dt><dd>재활용 고무 <b>70%</b>, 나머지 천연 고무</dd>
-              <dt>색상</dt><dd>포레스트, 샌드, 차콜 3종</dd>
-            </dl>
-          </div>
-        </div>
-        <div class="slide-foot">
-          <span class="fn"><i>출처: 결공방 제품 사양서 v1.2(2026.03), 외부 시험 기관 표면 복원 시험(2026.03, 같은 자리 반복 재단 후 24시간 측정)</i></span>
-          <span class="tagdoc">결공방 제품전략팀 · 문서<b>GM-2607</b></span>
-        </div>
-      </section>
-
-      <section class="slide dark slide--chart has-hd">
-        <div class="slide-chrome">
-          <span class="chrome-sec"><b>II</b>제품과 품질 · 내구성 시험</span>
-          <div class="prog"><span>I 판매 성과</span><span class="on">II 제품과 품질</span><span>III 확대안</span></div>
-          <span class="chrome-doc">결공방 · 결매트 90일 리뷰 · 2026.07</span>
-        </div>
-        <header class="hd">
-          <h2 class="h2" data-hd="title">결매트 수명은 30개월로 경쟁 4종 평균의 <em>2.1배</em>임</h2>
-          <p class="hd-sub" data-hd="sub">소재별 사용 수명(개월, 하루 2시간 재단 기준 외부 시험)</p>
-        </header>
-        <div class="slide-body" data-hd="body">
-          <!-- 세로 막대. 눈금 y = 420 - 수명(개월) × 12 (0 = y 420, 30 = y 60), 막대 중심 x = 160 + 순번 × 160, 폭 110
-               점선은 경쟁 4종 평균 (22 + 18 + 11 + 6) ÷ 4 = 14.25개월 -->
-          <div class="two" style="grid-template-columns: 55cqw 1fr">
-            <div class="chart"><svg viewBox="0 0 880 480" style="width: 55cqw; height: 30cqw" role="img" aria-label="소재별 사용 수명"><line x1="70" x2="860" y1="420" y2="420" stroke="#3f4e40" stroke-width="1"/><text x="58" y="425" text-anchor="end" font-size="15" fill="#aeb09a">0</text><line x1="70" x2="860" y1="348" y2="348" stroke="#3f4e40" stroke-width="1"/><text x="58" y="353" text-anchor="end" font-size="15" fill="#aeb09a">6</text><line x1="70" x2="860" y1="276" y2="276" stroke="#3f4e40" stroke-width="1"/><text x="58" y="281" text-anchor="end" font-size="15" fill="#aeb09a">12</text><line x1="70" x2="860" y1="204" y2="204" stroke="#3f4e40" stroke-width="1"/><text x="58" y="209" text-anchor="end" font-size="15" fill="#aeb09a">18</text><line x1="70" x2="860" y1="132" y2="132" stroke="#3f4e40" stroke-width="1"/><text x="58" y="137" text-anchor="end" font-size="15" fill="#aeb09a">24</text><line x1="70" x2="860" y1="60" y2="60" stroke="#3f4e40" stroke-width="1"/><text x="58" y="65" text-anchor="end" font-size="15" fill="#aeb09a">30</text><text x="58" y="34" text-anchor="end" font-size="15" font-weight="700" fill="#aeb09a">개월</text><rect x="105" y="60" width="110" height="360" fill="#d9823f"/><text x="160" y="48" text-anchor="middle" font-size="26" font-weight="800" fill="#d9823f">30</text><text x="160" y="448" text-anchor="middle" font-size="17" font-weight="800" fill="#d9823f">결매트</text><text x="160" y="470" text-anchor="middle" font-size="15" fill="#aeb09a">자가 복원 복합층</text><rect x="265" y="156" width="110" height="264" fill="#5b7558"/><text x="320" y="144" text-anchor="middle" font-size="20" font-weight="800" fill="#f0e8d2">22</text><text x="320" y="448" text-anchor="middle" font-size="17" font-weight="600" fill="#f0e8d2">가죽</text><text x="320" y="470" text-anchor="middle" font-size="15" fill="#aeb09a">식물성 무두질</text><rect x="425" y="204" width="110" height="216" fill="#5b7558"/><text x="480" y="192" text-anchor="middle" font-size="20" font-weight="800" fill="#f0e8d2">18</text><text x="480" y="448" text-anchor="middle" font-size="17" font-weight="600" fill="#f0e8d2">유리</text><text x="480" y="470" text-anchor="middle" font-size="15" fill="#aeb09a">강화 유리판</text><rect x="585" y="288" width="110" height="132" fill="#5b7558"/><text x="640" y="276" text-anchor="middle" font-size="20" font-weight="800" fill="#f0e8d2">11</text><text x="640" y="448" text-anchor="middle" font-size="17" font-weight="600" fill="#f0e8d2">고무</text><text x="640" y="470" text-anchor="middle" font-size="15" fill="#aeb09a">단일층 고무</text><rect x="745" y="348" width="110" height="72" fill="#5b7558"/><text x="800" y="336" text-anchor="middle" font-size="20" font-weight="800" fill="#f0e8d2">6</text><text x="800" y="448" text-anchor="middle" font-size="17" font-weight="600" fill="#f0e8d2">PVC 매트</text><text x="800" y="470" text-anchor="middle" font-size="15" fill="#aeb09a">문구점 일반형</text><line x1="70" x2="860" y1="249.0" y2="249.0" stroke="#f0e8d2" stroke-width="2" stroke-dasharray="7 5"/><rect x="642" y="209" width="216" height="28" fill="#232e26"/><text x="856" y="229" text-anchor="end" font-size="15" font-weight="700" fill="#f0e8d2">경쟁 4종 평균 14.25개월</text><line x1="70" x2="860" y1="420" y2="420" stroke="#f0e8d2" stroke-width="1.5"/></svg></div>
-            <div class="side">
-              <div class="side-item"><span class="kicker">경쟁 4종 평균 대비</span><div class="side-val"><em>2.1</em><small>배</small></div><p class="side-txt">30 ÷ 14.25개월. 수명이 가장 긴 가죽 매트와 8개월 차이임</p></div>
-              <div class="side-item"><span class="kicker">PVC 매트 대비</span><div class="side-val">5.0<small>배</small></div><p class="side-txt">고객 다수가 사용하던 PVC 매트의 교체 주기는 6개월임</p></div>
-              <div class="side-item"><span class="kicker">수명 판정 기준</span><div class="side-val">0.5<small>mm</small></div><p class="side-txt">홈 깊이가 0.5mm를 넘어 재단선이 어긋나는 시점을 수명 종료로 판정함</p></div>
-            </div>
-          </div>
-        </div>
-        <div class="slide-foot">
-          <span class="fn"><i>출처: 외부 시험 기관 내구성 시험(2026.03), 하루 2시간 재단, 같은 날 재료 5종 동시 시험, 각 소재 3장 평균</i></span>
-          <span class="tagdoc">결공방 제품전략팀 · 문서<b>GM-2607</b></span>
-        </div>
-      </section>
-
-      <section class="slide light slide--compare has-hd">
-        <div class="slide-chrome">
-          <span class="chrome-sec"><b>II</b>제품과 품질 · PVC 매트 비교</span>
-          <div class="prog"><span>I 판매 성과</span><span class="on">II 제품과 품질</span><span>III 확대안</span></div>
-          <span class="chrome-doc">결공방 · 결매트 90일 리뷰 · 2026.07</span>
-        </div>
-        <header class="hd">
-          <h2 class="h2" data-hd="title">결매트 연간 사용 비용은 PVC 매트의 <em>76%</em> 수준임</h2>
-          <p class="hd-sub" data-hd="sub">기존 PVC 매트와 결매트의 가격, 수명, 성능 비교(A2 기준)</p>
-        </header>
-        <div class="slide-body" data-hd="body">
-          <!-- 오른쪽 연간 비용 막대. viewBox 422 × 394 = 화면 px. 눈금 y = 350 - 원 × 0.0072 (0원 = y 350, 40,000원 = y 62), 막대 중심 x 150, 315, 폭 110
-               연간 환산 비용 = 가격 × 12 ÷ 교체 주기(개월): PVC 18,000 × 12 ÷ 6 = 36,000원, 결매트 68,000 × 12 ÷ 30 = 27,200원 -->
-          <div class="two" style="grid-template-columns: 1fr 30cqw">
-            <table class="tbl cmp">
-              <thead><tr><th>항목</th><th class="c">기존 PVC 매트</th><th class="c gm">결매트</th><th class="r">차이</th></tr></thead>
-              <tbody><tr><td>A2 가격<small>화방 전문점 판매가</small></td><td class="c pvc">18,000원</td><td class="c gm">68,000원</td><td class="d">3.8배</td></tr><tr><td>교체 주기<small>하루 2시간 재단 기준 수명</small></td><td class="c pvc">6개월</td><td class="c gm">30개월</td><td class="d">5.0배</td></tr><tr><td>연간 환산 비용<span class="fr">①</span><small>1장을 1년 사용하는 비용</small></td><td class="c pvc">36,000원</td><td class="c gm">27,200원</td><td class="d">-24%</td></tr><tr><td>홈 깊이<small>같은 자리 3,000회 재단 후 24시간</small></td><td class="c pvc">1.4mm</td><td class="c gm">0.1mm</td><td class="d">-1.3mm</td></tr><tr><td>정지 마찰 계수<small>작업대 위 미끄럼 저항, 높을수록 미끄럼에 강함</small></td><td class="c pvc">0.35</td><td class="c gm">0.82</td><td class="d">2.3배</td></tr><tr><td>열 변형<small>50도에서 2시간 둔 뒤의 휨</small></td><td class="c pvc">3mm</td><td class="c gm">0mm</td><td class="d">-3mm</td></tr></tbody>
-            </table>
-            <div class="chart panel">
-              <span class="kicker">연간 환산 비용(A2 1장)</span>
-              <svg viewBox="0 0 422 394" style="width: 26.375cqw; height: 24.625cqw; margin: 0.4cqh 0 0.6cqh" role="img" aria-label="연간 환산 비용 비교"><line x1="60" x2="410" y1="350" y2="350" stroke="#cdc3a8" stroke-width="1"/><text x="52" y="355" text-anchor="end" font-size="15" fill="#5a6152">0</text><line x1="60" x2="410" y1="278" y2="278" stroke="#cdc3a8" stroke-width="1"/><text x="52" y="283" text-anchor="end" font-size="15" fill="#5a6152">1만</text><line x1="60" x2="410" y1="206" y2="206" stroke="#cdc3a8" stroke-width="1"/><text x="52" y="211" text-anchor="end" font-size="15" fill="#5a6152">2만</text><line x1="60" x2="410" y1="134" y2="134" stroke="#cdc3a8" stroke-width="1"/><text x="52" y="139" text-anchor="end" font-size="15" fill="#5a6152">3만</text><line x1="60" x2="410" y1="62" y2="62" stroke="#cdc3a8" stroke-width="1"/><text x="52" y="67" text-anchor="end" font-size="15" fill="#5a6152">4만</text><rect x="95" y="90.8" width="110" height="259.2" fill="#5b7558"/><text x="150" y="78.8" text-anchor="middle" font-size="22" font-weight="800" fill="#1e2820">36,000원</text><text x="150" y="376" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2820">PVC 매트</text><rect x="260" y="154.2" width="110" height="195.8" fill="#d9823f"/><text x="315" y="142.2" text-anchor="middle" font-size="22" font-weight="800" fill="#9a4b16">27,200원</text><text x="315" y="376" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2820">결매트</text><line x1="60" x2="410" y1="350" y2="350" stroke="#1e2820" stroke-width="1.5"/><path d="M205,90.8 L232,90.8 L232,120.2" fill="none" stroke="#9a4b16" stroke-width="1.5" stroke-dasharray="4 3"/><text x="238" y="108.5" font-size="17" font-weight="800" fill="#9a4b16">-24%</text></svg>
-              <p class="side-txt" style="color: var(--c-fg-light-2)">PVC 18,000원 × 연 2회 = 36,000원<br />결매트 68,000원 × 12 ÷ 30개월 = 27,200원</p>
-            </div>
-          </div>
-        </div>
-        <div class="slide-foot">
-          <span class="fn"><i>① 가격 × 12 ÷ 교체 주기(개월)</i><i>출처: PVC 매트 가격은 화방 전문점 10곳 평균 판매가(2026.06), 성능 수치는 외부 시험 기관 시험(2026.03)</i></span>
-          <span class="tagdoc">결공방 제품전략팀 · 문서<b>GM-2607</b></span>
-        </div>
-      </section>
-
-      <!-- 12 · 장 구분 III(dark) -->
-      <section class="slide dark slide--chapter" data-hd-skip>
-        <div class="chap-top">
-          <span class="label muted">III · 확대안</span>
-          <span class="label muted">결공방 · 결매트 90일 리뷰 · 2026.07</span>
-        </div>
-        <div class="ruler"></div>
-        <div class="chap-main">
-          <div class="chap-no">III<span>확대안</span></div>
-          <h1 class="h1">300곳 확대의 조건과<br />일정, <em>손익</em>을 확인함</h1>
-          <p class="lead">8월 12일 승인을 요청하는 안건 3건의 근거를 정리함.</p>
-        </div>
-        <div class="toc">
-            <div class="toc-item"><div class="toc-h"><b>I</b>판매 성과</div></div>
-            <div class="toc-item"><div class="toc-h"><b>II</b>제품과 품질</div></div>
-            <div class="toc-item on"><div class="toc-h"><b>III</b>확대안</div><p>선결 조건, 단계별 확대 일정, 2027년 손익 전망, 위험과 대응</p></div>
-        </div>
-        <div class="chap-foot">
-          <span class="fn">근거는 각 콘텐츠 장의 각주와 출처 참조</span>
-          <span class="tagdoc">결공방 제품전략팀 · 문서<b>GM-2607</b></span>
-        </div>
-      </section>
-
-      <section class="slide light slide--gauge has-hd">
-        <div class="slide-chrome">
-          <span class="chrome-sec"><b>III</b>확대안 · 선결 조건</span>
-          <div class="prog"><span>I 판매 성과</span><span>II 제품과 품질</span><span class="on">III 확대안</span></div>
-          <span class="chrome-doc">결공방 · 결매트 90일 리뷰 · 2026.07</span>
-        </div>
-        <header class="hd">
-          <h2 class="h2" data-hd="title">선결 조건 4개의 실적이 <em>모두</em> 기준을 충족함</h2>
-          <p class="hd-sub" data-hd="sub">확대 선결 조건 4개의 기준과 실적(2026년 7월 점검)</p>
-        </header>
-        <div class="slide-body" data-hd="body">
-          <!-- 불릿 게이지. 막대 폭(%) = (실적 - 최솟값) ÷ (최댓값 - 최솟값) × 100, 검은 세로선 = 기준, 옅은 띠 = 충족 구간
-               생산 능력 0~4,000장, 이익률 0~50%, 반품률 0~4%, 재구매 편차 0~10%p -->
-          <div class="gauges"><div class="gauge"><h4>확대 1~2단계 생산 능력<small>240곳 월 수요 2,640장을 현재 설비로 충당</small></h4><div><div class="g-track"><span class="g-ok" style="left: 66%; right: 0"></span><span class="g-act hi" style="width: 75%"></span><span class="g-tgt" style="left: 66%"></span></div><div class="g-scale"><span style="left: 0">0장</span><span class="t" style="left: 66%">기준 2,640장 이상</span><span style="left: 100%">4,000장</span></div></div><div class="g-val">월 3,000장<small>실적</small></div><div><span class="tag hi">충족</span></div></div><div class="gauge"><h4>수수료 차감 후 이익률<small>매출총이익률 48.2%에서 판매처 수수료 15% 차감</small></h4><div><div class="g-track"><span class="g-ok" style="left: 50%; right: 0"></span><span class="g-act hi" style="width: 66%"></span><span class="g-tgt" style="left: 50%"></span></div><div class="g-scale"><span style="left: 0">0%</span><span class="t" style="left: 50%">기준 25% 이상</span><span style="left: 100%">50%</span></div></div><div class="g-val">33%<small>실적</small></div><div><span class="tag hi">충족</span></div></div><div class="gauge"><h4>반품률<small>판매 4,700장 중 반품 56장</small></h4><div><div class="g-track"><span class="g-ok" style="left: 0; width: 50%"></span><span class="g-act hi" style="width: 30%"></span><span class="g-tgt" style="left: 50%"></span></div><div class="g-scale"><span style="left: 0">0%</span><span class="t" style="left: 50%">기준 2% 이하</span><span style="left: 100%">4%</span></div></div><div class="g-val">1.2%<small>실적</small></div><div><span class="tag hi">충족</span></div></div><div class="gauge"><h4>판매처 유형별 재구매 편차<small>최고 33%와 최저 29%의 차이</small></h4><div><div class="g-track"><span class="g-ok" style="left: 0; width: 50%"></span><span class="g-act hi" style="width: 40%"></span><span class="g-tgt" style="left: 50%"></span></div><div class="g-scale"><span style="left: 0">0%p</span><span class="t" style="left: 50%">기준 5%p 이내</span><span style="left: 100%">10%p</span></div></div><div class="g-val">4%p<small>실적</small></div><div><span class="tag hi">충족</span></div></div></div>
-          <div class="gnote"><b>3,180<small style="font-size: var(--sz-body); margin-left: 0.2em">장</small></b><p>2027년 3월 300곳의 월 수요는 현재 생산 능력 3,000장을 180장 초과함. <span>2호 라인이 3월에 가동하면 월 4,500장(가동률 71%)이고, 지연되면 잔업으로 3,100장을 생산해 월 80장이 부족함(2027년 손실 최대 0.15억&nbsp;원).</span></p></div>
-        </div>
-        <div class="slide-foot">
-          <span class="fn"><i>점검: 제품전략팀과 생산팀 공동 점검(2026.07.08)</i><i>출처: 생산팀 설비 가동 기록, 재무팀 제품 손익(2026.04~06), 판매처 반품 집계</i></span>
-          <span class="tagdoc">결공방 제품전략팀 · 문서<b>GM-2607</b></span>
-        </div>
-      </section>
-
-      <section class="slide dark slide--chart has-hd">
-        <div class="slide-chrome">
-          <span class="chrome-sec"><b>III</b>확대안 · 단계별 일정</span>
-          <div class="prog"><span>I 판매 성과</span><span>II 제품과 품질</span><span class="on">III 확대안</span></div>
-          <span class="chrome-doc">결공방 · 결매트 90일 리뷰 · 2026.07</span>
-        </div>
-        <header class="hd">
-          <h2 class="h2" data-hd="title">판매처 확대는 9월부터 60곳씩 3차례로 나눠 진행함</h2>
-          <p class="hd-sub" data-hd="sub">월별 판매처 수, 예상 수요와 생산 능력(장, 2026년 8월~2027년 3월)</p>
-        </header>
-        <div class="slide-body" data-hd="body">
-          <!-- 세로 막대 = 예상 월 수요. 눈금 y = 400 - 장 × 0.07 (0 = y 400, 5,000 = y 50), 막대 중심 x = 120 + 월 순번 × 100
-               예상 수요 = 기존 120곳 × 13장 + 신규 판매처 × 9장(보수 가정, 기존의 70%). +60 알약은 막대 아래쪽 안(y 364~388)에 둠
-               흰 계단선 = 월 생산 능력(2027년 2월까지 3,000장, 3월 2호 라인 가동 후 4,500장, 계단 x 770) -->
-          <div class="two" style="grid-template-columns: 56cqw 1fr">
-            <div class="chart">
-              <div class="legend"><span><i style="background: var(--c-g2)"></i>예상 월 수요</span><span><i style="background: var(--c-accent)"></i>300곳 완성 시점</span><span><i class="dash" style="color: var(--c-fg)"></i>잔업 시 월 3,100장</span><span><i class="ln" style="background: var(--c-fg)"></i>월 생산 능력</span></div>
-              <svg viewBox="0 0 896 480" style="width: 56cqw; height: 30cqw" role="img" aria-label="월별 예상 수요와 생산 능력"><line x1="70" x2="880" y1="400" y2="400" stroke="#3f4e40" stroke-width="1"/><text x="60" y="405" text-anchor="end" font-size="15" fill="#aeb09a">0</text><line x1="70" x2="880" y1="330" y2="330" stroke="#3f4e40" stroke-width="1"/><text x="60" y="335" text-anchor="end" font-size="15" fill="#aeb09a">1,000</text><line x1="70" x2="880" y1="260" y2="260" stroke="#3f4e40" stroke-width="1"/><text x="60" y="265" text-anchor="end" font-size="15" fill="#aeb09a">2,000</text><line x1="70" x2="880" y1="190" y2="190" stroke="#3f4e40" stroke-width="1"/><text x="60" y="195" text-anchor="end" font-size="15" fill="#aeb09a">3,000</text><line x1="70" x2="880" y1="120" y2="120" stroke="#3f4e40" stroke-width="1"/><text x="60" y="125" text-anchor="end" font-size="15" fill="#aeb09a">4,000</text><line x1="70" x2="880" y1="50" y2="50" stroke="#3f4e40" stroke-width="1"/><text x="60" y="55" text-anchor="end" font-size="15" fill="#aeb09a">5,000</text><rect x="90" y="290.8" width="60" height="109.2" fill="#5b7558"/><text x="120" y="280.8" text-anchor="middle" font-size="16" font-weight="800" fill="#f0e8d2">1,560</text><text x="120" y="426" text-anchor="middle" font-size="16" font-weight="700" fill="#f0e8d2">8월</text><text x="120" y="450" text-anchor="middle" font-size="15" fill="#aeb09a">120곳</text><rect x="190" y="253" width="60" height="147" fill="#5b7558"/><text x="220" y="243" text-anchor="middle" font-size="16" font-weight="800" fill="#f0e8d2">2,100</text><text x="220" y="426" text-anchor="middle" font-size="16" font-weight="700" fill="#f0e8d2">9월</text><text x="220" y="450" text-anchor="middle" font-size="15" fill="#aeb09a">180곳</text><rect x="290" y="253" width="60" height="147" fill="#5b7558"/><text x="320" y="243" text-anchor="middle" font-size="16" font-weight="800" fill="#f0e8d2">2,100</text><text x="320" y="426" text-anchor="middle" font-size="16" font-weight="700" fill="#f0e8d2">10월</text><text x="320" y="450" text-anchor="middle" font-size="15" fill="#aeb09a">180곳</text><rect x="390" y="253" width="60" height="147" fill="#5b7558"/><text x="420" y="243" text-anchor="middle" font-size="16" font-weight="800" fill="#f0e8d2">2,100</text><text x="420" y="426" text-anchor="middle" font-size="16" font-weight="700" fill="#f0e8d2">11월</text><text x="420" y="450" text-anchor="middle" font-size="15" fill="#aeb09a">180곳</text><rect x="490" y="215.2" width="60" height="184.8" fill="#5b7558"/><text x="520" y="239.2" text-anchor="middle" font-size="16" font-weight="800" fill="#f0e8d2">2,640</text><text x="520" y="426" text-anchor="middle" font-size="16" font-weight="700" fill="#f0e8d2">12월</text><text x="520" y="450" text-anchor="middle" font-size="15" fill="#aeb09a">240곳</text><rect x="590" y="215.2" width="60" height="184.8" fill="#5b7558"/><text x="620" y="239.2" text-anchor="middle" font-size="16" font-weight="800" fill="#f0e8d2">2,640</text><text x="620" y="426" text-anchor="middle" font-size="16" font-weight="700" fill="#f0e8d2">1월</text><text x="620" y="450" text-anchor="middle" font-size="15" fill="#aeb09a">240곳</text><rect x="690" y="215.2" width="60" height="184.8" fill="#5b7558"/><text x="720" y="239.2" text-anchor="middle" font-size="16" font-weight="800" fill="#f0e8d2">2,640</text><text x="720" y="426" text-anchor="middle" font-size="16" font-weight="700" fill="#f0e8d2">2월</text><text x="720" y="450" text-anchor="middle" font-size="15" fill="#aeb09a">240곳</text><rect x="790" y="177.4" width="60" height="222.6" fill="#d9823f"/><text x="820" y="167.4" text-anchor="middle" font-size="16" font-weight="800" fill="#d9823f">3,180</text><text x="820" y="426" text-anchor="middle" font-size="16" font-weight="700" fill="#f0e8d2">3월</text><text x="820" y="450" text-anchor="middle" font-size="15" fill="#aeb09a">300곳</text><path d="M70,190 L770,190 L770,85 L880,85" fill="none" stroke="#f0e8d2" stroke-width="3"/><line x1="770" x2="880" y1="183" y2="183" stroke="#f0e8d2" stroke-width="2.5" stroke-dasharray="6 5"/><text x="80" y="180" font-size="15" font-weight="700" fill="#f0e8d2">생산 능력 월 3,000장</text><text x="876" y="75" text-anchor="end" font-size="15" font-weight="700" fill="#f0e8d2">2호 라인 가동 후 4,500장</text><line x1="570" x2="570" y1="85" y2="460" stroke="#aeb09a" stroke-width="1" stroke-dasharray="3 4"/><text x="74" y="476" font-size="15" font-weight="700" fill="#aeb09a">2026년</text><text x="578" y="476" font-size="15" font-weight="700" fill="#aeb09a">2027년</text><rect x="194" y="364" width="52" height="24" rx="12" fill="#f0e8d2"/><text x="220" y="382" text-anchor="middle" font-size="15" font-weight="800" fill="#1e2820">+60</text><rect x="494" y="364" width="52" height="24" rx="12" fill="#f0e8d2"/><text x="520" y="382" text-anchor="middle" font-size="15" font-weight="800" fill="#1e2820">+60</text><rect x="794" y="364" width="52" height="24" rx="12" fill="#f0e8d2"/><text x="820" y="382" text-anchor="middle" font-size="15" font-weight="800" fill="#1e2820">+60</text><line x1="70" x2="880" y1="400" y2="400" stroke="#f0e8d2" stroke-width="1.5"/></svg>
-            </div>
-            <div class="steps">
-              <div class="step"><b>9월</b><div><h4>1차 60곳<span>180곳</span></h4><p>편집숍 40곳, 화방 20곳. 11월 말에 판매 점검</p></div></div>
-              <div class="step hi"><b>11월</b><div><h4>점검과 발주 판단<span>2호 라인</span></h4><p>9장 미만 2차 30곳 축소, 9~11장 2차 진행과 발주 보류, 11장 이상 12월 발주</p></div></div>
-              <div class="step"><b>12월</b><div><h4>2차 60곳<span>240곳</span></h4><p>점검 통과 시. 편집숍 30, 화방 20, 온라인 10곳</p></div></div>
-              <div class="step"><b>3월</b><div><h4>3차 60곳, 2호 라인 가동<span>300곳</span></h4><p>가동이 지연되면 잔업 100장으로 예정대로 진행함</p></div></div>
-            </div>
-          </div>
-        </div>
-        <div class="slide-foot">
-          <span class="fn"><i>기존 13장 = 4,700 ÷ 120곳 ÷ 3개월</i><i>신규 9장 = 기존의 70%(보수), 첫 4주 실적 13.9장</i><i>11월 값(개점 2~3개월 차)을 안정 수준의 대리 지표로 사용함</i><i>출처: 제품전략팀, 생산팀(2026.07)</i></span>
-          <span class="tagdoc">결공방 제품전략팀 · 문서<b>GM-2607</b></span>
-        </div>
-      </section>
-
-      <section class="slide light slide--waterfall has-hd">
-        <div class="slide-chrome">
-          <span class="chrome-sec"><b>III</b>확대안 · 2027년 손익</span>
-          <div class="prog"><span>I 판매 성과</span><span>II 제품과 품질</span><span class="on">III 확대안</span></div>
-          <span class="chrome-doc">결공방 · 결매트 90일 리뷰 · 2026.07</span>
-        </div>
-        <header class="hd">
-          <h2 class="h2" data-hd="title">2027년 영업이익 4.4억&nbsp;원, 이익률 <em>18.0%</em>를 예상함</h2>
-          <p class="hd-sub" data-hd="sub">2027년 손익 전망과 2호 라인 대안 비교(억&nbsp;원, 판매처 300곳 확대 기준)</p>
-        </header>
-        <div class="slide-body" data-hd="body">
-          <!-- 워터폴. viewBox 912 × 276 = 화면 px. 눈금 y = 216 - 억 원 × 7.6 (0 = y 216, 25억 = y 26), 막대 중심 x = 110 + 순번 × 104, 폭 68
-               단계 이름 y 240, 매출 대비 비율 y 268
-               매출 24.5 - 원가 12.7 = 총이익 11.8, 11.8 - 수수료 3.7 - 마케팅 2.0 - 물류 1.2 - 감가상각 0.5 = 영업이익 4.4
-               감가상각 0.5 = 3억 원 ÷ 5년 × 10개월(2027년 3월 가동) ÷ 12
-               대안 비교: 장당 공헌이익 18,610원 = 66,200 × 33% - 물류 3,236원(1.2억 원 ÷ 37,080장)
-               잔업 운영: 3,180 - 3,100 = 월 80장 부족 × 10개월 = 800장 × 18,610원 = 0.15억 원
-               3차 연기: 60곳 × 9장 × 10개월 = 5,400장 × 18,610원 = 1.00억 원
-               2028년 성장 가정(신규 180곳도 13장, 월 3,900장): (3,900 - 3,100) × 12 = 9,600장 × 18,610원 = 1.79억 원
-               회수(3월 가동부터): 10 + (3 - 0.15) ÷ 1.79 × 12 = 29개월, 성장 없으면 3 ÷ (80 × 12 × 18,610원) = 약 17년
-               신규 11장: 월 3,540장, (3,540 - 3,100) × 12 × 18,610원 = 0.98억 원, 10 + 2.85 ÷ 0.98 × 12 = 45개월(3.7년). 10장이면 5.7년이라 조건을 11장으로 둠
-               2분기 판단: 7월 발주, 10월 가동, 3~9월 부족 80장 × 7개월 = 560장 × 18,610원 = 0.10억 원 -->
-          <div class="two" style="grid-template-columns: 57cqw 1fr">
-            <div class="chart" style="display: flex; flex-direction: column">
-              <svg viewBox="0 0 912 276" style="width: 57cqw; height: 17.25cqw" role="img" aria-label="2027년 손익 워터폴"><line x1="60" x2="890" y1="216" y2="216" stroke="#cdc3a8" stroke-width="1"/><text x="50" y="221" text-anchor="end" font-size="15" fill="#5a6152">0</text><line x1="60" x2="890" y1="178" y2="178" stroke="#cdc3a8" stroke-width="1"/><text x="50" y="183" text-anchor="end" font-size="15" fill="#5a6152">5</text><line x1="60" x2="890" y1="140" y2="140" stroke="#cdc3a8" stroke-width="1"/><text x="50" y="145" text-anchor="end" font-size="15" fill="#5a6152">10</text><line x1="60" x2="890" y1="102" y2="102" stroke="#cdc3a8" stroke-width="1"/><text x="50" y="107" text-anchor="end" font-size="15" fill="#5a6152">15</text><line x1="60" x2="890" y1="64" y2="64" stroke="#cdc3a8" stroke-width="1"/><text x="50" y="69" text-anchor="end" font-size="15" fill="#5a6152">20</text><line x1="60" x2="890" y1="26" y2="26" stroke="#cdc3a8" stroke-width="1"/><text x="50" y="31" text-anchor="end" font-size="15" fill="#5a6152">25</text><text x="50" y="6" text-anchor="end" font-size="15" font-weight="700" fill="#5a6152">억 원</text><rect x="76" y="29.8" width="68" height="186.2" fill="#3b4d3e"/><text x="110" y="21.8" text-anchor="middle" font-size="16" font-weight="800" fill="#1e2820">24.5</text><line x1="144" x2="180" y1="29.8" y2="29.8" stroke="#5a6152" stroke-width="1" stroke-dasharray="3 3"/><text x="110" y="240" text-anchor="middle" font-size="16" font-weight="800" fill="#1e2820">매출</text><text x="110" y="268" text-anchor="middle" font-size="15" font-weight="600" fill="#5a6152">100.0%</text><rect x="180" y="29.8" width="68" height="96.5" fill="#b3aa92"/><text x="214" y="21.8" text-anchor="middle" font-size="16" font-weight="800" fill="#1e2820">-12.7</text><line x1="248" x2="284" y1="126.3" y2="126.3" stroke="#5a6152" stroke-width="1" stroke-dasharray="3 3"/><text x="214" y="240" text-anchor="middle" font-size="16" font-weight="600" fill="#1e2820">매출원가</text><text x="214" y="268" text-anchor="middle" font-size="15" font-weight="600" fill="#5a6152">51.8%</text><rect x="284" y="126.3" width="68" height="89.7" fill="#5b7558"/><text x="318" y="118.3" text-anchor="middle" font-size="16" font-weight="800" fill="#1e2820">11.8</text><line x1="352" x2="388" y1="126.3" y2="126.3" stroke="#5a6152" stroke-width="1" stroke-dasharray="3 3"/><text x="318" y="240" text-anchor="middle" font-size="16" font-weight="800" fill="#1e2820">매출총이익</text><text x="318" y="268" text-anchor="middle" font-size="15" font-weight="600" fill="#5a6152">48.2%</text><rect x="388" y="126.3" width="68" height="28.1" fill="#b3aa92"/><text x="422" y="118.3" text-anchor="middle" font-size="16" font-weight="800" fill="#1e2820">-3.7</text><line x1="456" x2="492" y1="154.4" y2="154.4" stroke="#5a6152" stroke-width="1" stroke-dasharray="3 3"/><text x="422" y="240" text-anchor="middle" font-size="16" font-weight="600" fill="#1e2820">수수료</text><text x="422" y="268" text-anchor="middle" font-size="15" font-weight="600" fill="#5a6152">15.1%</text><rect x="492" y="154.4" width="68" height="15.2" fill="#b3aa92"/><text x="526" y="146.4" text-anchor="middle" font-size="16" font-weight="800" fill="#1e2820">-2.0</text><line x1="560" x2="596" y1="169.6" y2="169.6" stroke="#5a6152" stroke-width="1" stroke-dasharray="3 3"/><text x="526" y="240" text-anchor="middle" font-size="16" font-weight="600" fill="#1e2820">마케팅</text><text x="526" y="268" text-anchor="middle" font-size="15" font-weight="600" fill="#5a6152">8.2%</text><rect x="596" y="169.6" width="68" height="9.1" fill="#b3aa92"/><text x="630" y="161.6" text-anchor="middle" font-size="16" font-weight="800" fill="#1e2820">-1.2</text><line x1="664" x2="700" y1="178.8" y2="178.8" stroke="#5a6152" stroke-width="1" stroke-dasharray="3 3"/><text x="630" y="240" text-anchor="middle" font-size="16" font-weight="600" fill="#1e2820">물류</text><text x="630" y="268" text-anchor="middle" font-size="15" font-weight="600" fill="#5a6152">4.9%</text><rect x="700" y="178.8" width="68" height="3.8" fill="#b3aa92"/><text x="734" y="170.8" text-anchor="middle" font-size="16" font-weight="800" fill="#1e2820">-0.5</text><line x1="768" x2="804" y1="182.6" y2="182.6" stroke="#5a6152" stroke-width="1" stroke-dasharray="3 3"/><text x="734" y="240" text-anchor="middle" font-size="16" font-weight="600" fill="#1e2820">감가상각</text><text x="734" y="268" text-anchor="middle" font-size="15" font-weight="600" fill="#5a6152">2.0%</text><rect x="804" y="182.6" width="68" height="33.4" fill="#d9823f"/><text x="838" y="174.6" text-anchor="middle" font-size="20" font-weight="800" fill="#9a4b16">4.4</text><text x="838" y="240" text-anchor="middle" font-size="16" font-weight="800" fill="#9a4b16">영업이익</text><text x="838" y="268" text-anchor="middle" font-size="15" font-weight="800" fill="#9a4b16">18.0%</text><text x="50" y="268" text-anchor="end" font-size="15" font-weight="700" fill="#5a6152">매출 대비</text><line x1="60" x2="890" y1="216" y2="216" stroke="#1e2820" stroke-width="1.5"/></svg>
-              <table class="tbl cmp alt" style="margin-top: auto">
-                <thead><tr><th>2호 라인 대안</th><th class="c gm">조건부 발주(제안)<br /><small>미달 시 잔업안과 같음</small></th><th class="c">잔업 운영</th><th class="c">3차 연기</th><th class="c">2분기로 판단 연기</th></tr></thead>
-                <tbody><tr><td>투자</td><td class="c gm">3억&nbsp;원(12월)</td><td class="c">0</td><td class="c">0</td><td class="c">3억&nbsp;원(7월)</td></tr><tr><td>3월 이후 월 공급</td><td class="c gm">4,500장</td><td class="c">3,100장</td><td class="c">3,000장</td><td class="c">3,100장</td></tr><tr><td>2027년 손실</td><td class="c gm">0</td><td class="c">0.15억&nbsp;원</td><td class="c">1.00억&nbsp;원</td><td class="c">0.10억&nbsp;원</td></tr><tr><td>2028년부터 연 손실<span class="fr">③</span></td><td class="c gm">0</td><td class="c">1.79억&nbsp;원</td><td class="c">1.79억&nbsp;원</td><td class="c">0</td></tr></tbody>
-              </table>
-              <p class="alt-note">조건부 12월 발주는 2분기 판단안의 2027년 손실 0.10억&nbsp;원을 방지하고, 11장 조건으로 성장 미달 위험을 제한함. 두 안의 차이는 작음.</p>
-            </div>
-            <div class="assume">
-              <div><span>2027년 판매 수량<span class="fr">①</span></span><b>37,080장</b></div>
-              <div><span>평균 판매가(원가율 52%, 수수료율 15%)</span><b>66,200원</b></div>
-              <div><span>장당 공헌이익<span class="fr">②</span></span><b>18,610원</b></div>
-              <div><span>회수, 신규 13장<span class="fr">③</span>(월 3,900장)</span><b><em>29개월</em></b></div>
-              <div><span>발주 기준 신규 11장<span class="fr">④</span>(회수 4년 이내)</span><b>3.7년</b></div>
-              <div><span>회수, 성장 없음(월 3,180장)</span><b>약 17년</b></div>
-              <div class="tot"><span>영업이익률<br />4.4 ÷ 24.5</span><b>18.0%</b></div>
-            </div>
-          </div>
-        </div>
-        <div class="slide-foot">
-          <span class="fn"><i>① 2,640장 × 2 + 3,180장 × 10</i><i>② 66,200원 × 33% - 물류 3,236원</i><i>③ 300곳 × 13장</i><i>④ 10장이면 5.7년</i><i>연기안은 2028년 3차 진행 가정, 잔업 수당 제외</i><i>출처: 재무팀(2026.07)</i></span>
-          <span class="tagdoc">결공방 제품전략팀 · 문서<b>GM-2607</b></span>
-        </div>
-      </section>
-
-      <section class="slide dark slide--risk has-hd">
-        <div class="slide-chrome">
-          <span class="chrome-sec"><b>III</b>확대안 · 위험과 대응</span>
-          <div class="prog"><span>I 판매 성과</span><span>II 제품과 품질</span><span class="on">III 확대안</span></div>
-          <span class="chrome-doc">결공방 · 결매트 90일 리뷰 · 2026.07</span>
-        </div>
-        <header class="hd">
-          <h2 class="h2" data-hd="title">가장 큰 위험은 <em>2호 라인 지연</em>이며 잔업으로 3차를 예정대로 진행함</h2>
-          <p class="hd-sub" data-hd="sub">위험 5개의 가능성과 영향, 조기 신호와 대응</p>
-        </header>
-        <div class="slide-body" data-hd="body">
-          <!-- 3x3 위험 매트릭스. viewBox 496 × 479 = 화면 px. 칸 136 × 130, x = 78 + 가능성 단계 × 136, y = 34 + (2 - 영향 단계) × 130
-               칸 색은 가능성 + 영향 점수(4 = 진한 나무색, 3 = 중간), 한 칸에 셋이면 가로 42px 간격 -->
-          <div class="two" style="grid-template-columns: 31cqw 1fr">
-            <div class="chart"><svg viewBox="0 0 496 479" style="width: 31cqw; height: 29.9375cqw" role="img" aria-label="위험 매트릭스"><rect x="78" y="294" width="132" height="126" fill="#2e3d30"/><rect x="78" y="164" width="132" height="126" fill="#2e3d30"/><rect x="78" y="34" width="132" height="126" fill="#2e3d30"/><rect x="214" y="294" width="132" height="126" fill="#2e3d30"/><rect x="214" y="164" width="132" height="126" fill="#2e3d30"/><rect x="214" y="34" width="132" height="126" fill="#3a3a28"/><rect x="350" y="294" width="132" height="126" fill="#2e3d30"/><rect x="350" y="164" width="132" height="126" fill="#3a3a28"/><rect x="350" y="34" width="132" height="126" fill="#5b3a20"/><text x="144.0" y="444" text-anchor="middle" font-size="15" font-weight="600" fill="#f0e8d2">낮음</text><text x="66" y="363.0" text-anchor="end" font-size="15" font-weight="600" fill="#f0e8d2">낮음</text><text x="280.0" y="444" text-anchor="middle" font-size="15" font-weight="600" fill="#f0e8d2">중간</text><text x="66" y="233.0" text-anchor="end" font-size="15" font-weight="600" fill="#f0e8d2">중간</text><text x="416.0" y="444" text-anchor="middle" font-size="15" font-weight="600" fill="#f0e8d2">높음</text><text x="66" y="103.0" text-anchor="end" font-size="15" font-weight="600" fill="#f0e8d2">높음</text><text x="282.0" y="468" text-anchor="middle" font-size="16" font-weight="800" fill="#f0e8d2">가능성</text><text x="66" y="22" text-anchor="end" font-size="16" font-weight="800" fill="#f0e8d2">영향</text><circle cx="238" cy="227" r="19" fill="#f0e8d2"/><text x="238" y="232" text-anchor="middle" font-size="15" font-weight="800" fill="#1e2820">R1</text><circle cx="280" cy="97" r="19" fill="#d9823f"/><text x="280" y="102" text-anchor="middle" font-size="15" font-weight="800" fill="#1e2820">R2</text><circle cx="280" cy="227" r="19" fill="#f0e8d2"/><text x="280" y="232" text-anchor="middle" font-size="15" font-weight="800" fill="#1e2820">R3</text><circle cx="322" cy="227" r="19" fill="#f0e8d2"/><text x="322" y="232" text-anchor="middle" font-size="15" font-weight="800" fill="#1e2820">R4</text><circle cx="144" cy="227" r="19" fill="#f0e8d2"/><text x="144" y="232" text-anchor="middle" font-size="15" font-weight="800" fill="#1e2820">R5</text></svg></div>
-            <div style="display: flex; flex-direction: column">
-              <table class="tbl risk">
-                <thead><tr><th></th><th>위험</th><th>조기 신호</th><th>대응</th></tr></thead>
-                <tbody><tr><td><span class="rk">R1</span></td><td>신규 판매처 판매 부진</td><td>1차 60곳 점포당 월 판매 9장 미만</td><td>11월 점검에서 미달이면 2차 확대를 30곳으로 축소함</td></tr><tr class="hi"><td><span class="rk hi">R2</span></td><td>2호 라인 가동 지연</td><td>2월 시운전 미완료</td><td>잔업 100장으로 3차 60곳을 예정대로 진행</td></tr><tr><td><span class="rk">R3</span></td><td>천연 고무 원가 상승</td><td>고무 단가 10% 상승 시 총이익률 2.1%p 하락</td><td>2026년 10월 6개월 고정가 계약(2027년 3월까지), 4월분은 2월에 재계약</td></tr><tr><td><span class="rk">R4</span></td><td>모방 제품 출시</td><td>편집숍 진열대의 유사 제품 등장</td><td>표면 복원 소재 특허 출원(2026.05) 공지</td></tr><tr><td><span class="rk">R5</span></td><td>판매처 재고 부담</td><td>판매처 재고 회전 60일 초과</td><td>위탁이 아닌 매입 조건 유지, 소량 재주문 허용</td></tr></tbody>
-              </table>
-              <div class="kstrip" style="grid-template-columns: repeat(3, 1fr); margin-top: auto">
-                <div><b>2월 <em>15</em>일</b><span>2호 라인 시운전 판정일<br />미달이면 잔업 체제로 전환</span></div>
-                <div><b>0.15<small>억&nbsp;원</small></b><span>가동이 연말까지 지연될 때<br />2027년 최대 손실</span></div>
-                <div><b>100<small>장</small></b><span>잔업 월 최대치<br />부족분 180장 중 80장은 충당 불가</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="slide-foot">
-          <span class="fn"><i>R3: 원가율 52% × 고무 비중 40% × 10% = 2.1%p</i><i>0.15억 원 = 80장 × 10개월 × 장당 공헌이익 18,610원</i><i>출처: 위험 점검 회의(2026.07.10)</i></span>
-          <span class="tagdoc">결공방 제품전략팀 · 문서<b>GM-2607</b></span>
-        </div>
-      </section>
-
-      <!-- 17 · 마무리(dark). 결정 요청 카드 3장, 크림 정보 카드(담당과 첨부), 다음 일정 5단계 -->
-      <section class="slide dark slide--end" data-hd-skip>
-        <div class="end-top">
-          <span class="label muted">결정 요청 · 8월 12일 경영회의</span>
-          <span class="label muted">결공방 · 결매트 90일 리뷰 · 2026.07</span>
-        </div>
-        <div class="ruler"></div>
-        <div class="end-main">
-          <div>
-            <span class="kicker">의사결정 요청</span>
-            <h2 class="h1">판매처 확대, 2호 라인, 마케팅 예산<br /><em>3건</em>의 승인을 요청함</h2>
-            <div class="decide">
-              <div><span class="d-no">결정 1</span><div class="d-amt">+180<small>곳</small></div><p>3차례 60곳씩 300곳으로 확대함. 잔업 시 월 80장 부족</p><p class="why">근거: 선결 조건 4개 통과</p></div>
-              <div><span class="d-no">결정 2</span><div class="d-amt">3<small>억&nbsp;원</small></div><p>2호 생산 라인 조건부 승인을 요청함. 신규 점포 월 11장 이상이면 12월 발주</p><p class="why">근거: 회수 29개월, 11장이면 3.7년</p></div>
-              <div><span class="d-no">결정 3</span><div class="d-amt">2.0<small>억&nbsp;원</small></div><p>2027년 판매처 진열대와 시연회 마케팅 예산</p><p class="why">근거: 시연회 매장 판매 1.6배</p></div>
-            </div>
-          </div>
-          <div class="info-card">
-            <span class="kicker">담당과 첨부</span>
-            <h3>결공방 제품전략팀 한지민 팀장</h3>
-            <p class="ic-note"><b>첨부 3건</b>판매처 계약 초안, 2호 라인 설비 견적, 2027년 손익 전망</p>
-            <p class="ic-note"><b>결정 2 미달 시</b>발주 보류, 잔업 운영, 2분기 재판단. 판정은 제품전략팀과 재무팀이 하고 12월 경영회의에 보고</p>
-          </div>
-        </div>
-        <div class="next">
-          <div class="hi"><b>2026년 8월 12일</b><span>경영회의 승인</span></div>
-          <div><b>9월</b><span>1차 판매처 60곳</span></div>
-          <div><b>11월 말</b><span>점검, 2호 라인 발주 판단</span></div>
-          <div><b>12월</b><span>2차 60곳(점검 통과 시)</span></div>
-          <div><b>2027년 2월 15일</b><span>2호 라인 시운전 판정</span></div>
-          <div class="hi"><b>2027년 3월</b><span>3차 60곳, 라인 가동(발주 시)</span></div>
-        </div>
-        <div class="end-foot">
-          <span class="fn">본 문서는 경영회의 심의용이며 외부 공유를 금함</span>
-          <span class="tagdoc">결공방 제품전략팀 · 문서<b>GM-2607</b></span>
-        </div>
-      </section>
-
+<!-- 1 · 표지. 왼쪽 제목, 오른쪽 3분의 2에 펼친 상자. 자두색 바닥 면은 승인 요청 3건, 옆면 네 개는 90일 수치 -->
+<section class="slide crate front active" data-id="cover" data-hd-skip>
+<svg class="net" viewBox="0 0 1600 900" aria-hidden="true">
+    <g fill="#B3BB76" stroke="#262A12" stroke-width="2" stroke-linejoin="round">
+      <path d="M630,242L652,168H806L820,242Z"/><path d="M630,662L652,736H806L820,662Z"/><path d="M1520,242L1498,168H1344L1330,242Z"/><path d="M1520,662L1498,736H1344L1330,662Z"/>
+      <path d="M820,52L854,18H1296L1330,52Z"/><path d="M820,852L854,882H1296L1330,852Z"/><path d="M630,242L596,276V628L630,662Z"/><path d="M1520,242L1554,276V628L1520,662Z"/>
+    </g>
+    <path d="M820,52H1330V242H1520V662H1330V852H820V662H630V242H820Z" fill="#C9D09A" stroke="#262A12" stroke-width="2.5"/>
+    <rect x="820" y="242" width="510" height="420" fill="#7A1E48"/>
+    <path class="crease" d="M820,242H1330M820,662H1330M820,242V662M1330,242V662M630,242H820M1330,242H1520M630,662H820M1330,662H1520M820,52H1330M820,852H1330M630,242V662M1520,242V662"/>
+  </svg>
+  <div class="front-name">
+    <span class="cap">결공방 제품전략팀 · 8월 경영회의 보고 안건<br>대외비</span>
+    <div>
+      <span class="cap">공방과 디자인 스튜디오용 커팅 매트 · 출시 90일 리뷰</span>
+      <h1>결매트<br>출시 90일</h1>
+      <p class="txt">출시 90일의 판매, 품질, 수익성을 점검하고 판매처를 120곳에서 300곳으로 확대하는 안을 제안함. 2호 생산 라인 투자와 2027년 마케팅 예산을 함께 요청함.</p>
     </div>
-    <!-- /#deck -->
-
-    <script>
-      /* 넘김 엔진(skeleton.html에서 그대로 옮김) */
-      (function () {
-        const deck = document.getElementById("deck");
-        const slides = Array.from(deck.querySelectorAll(".slide"));
-        const total = slides.length;
-        let current = 0;
-
-        /* Size the deck to fit all slides side by side */
-        deck.style.width = "calc(" + total + " * 100cqw)";
-
-
-        /* Move to a specific slide by index */
-        /* 공통 스크롤 모드와 전체화면 전환이 부르는 장 이동(0부터) */
-        window.showSlide = function (i) { goTo(i); };
-        function goTo(index) {
-          if (index < 0 || index >= total) return;
-          if (
-            index === current &&
-            slides[current].classList.contains("is-active")
-          )
-            return;
-
-          slides[current].classList.remove("is-active");
-          current = index;
-          const slide = slides[current];
-
-          slide.classList.add("is-active");
-          deck.style.transform = "translateX(calc(-" + current + " * 100cqw))";
-
-        }
-
-        /* Keyboard navigation: arrows, space, Home, End */
-        document.addEventListener("keydown", function (e) {
-          if (
-            e.key === "ArrowRight" ||
-            e.key === " " ||
-            e.key === "ArrowDown"
-          ) {
-            e.preventDefault();
-            goTo(current + 1);
-          }
-          if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-            e.preventDefault();
-            goTo(current - 1);
-          }
-          if (e.key === "Home") goTo(0);
-          if (e.key === "End") goTo(total - 1);
-        });
-
-        /* Touch swipe, passive listeners to avoid blocking scroll */
-        var touchStartX = 0;
-        document.addEventListener(
-          "touchstart",
-          function (e) {
-            touchStartX = e.touches[0].clientX;
-          },
-          { passive: true },
-        );
-        document.addEventListener(
-          "touchend",
-          function (e) {
-            var dx = e.changedTouches[0].clientX - touchStartX;
-            if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
-          },
-          { passive: true },
-        );
-
-        /* Mouse wheel, locked for 1000ms to prevent accidental multi-skip */
-        var wheelLocked = false;
-        document.addEventListener(
-          "wheel",
-          function (e) {
-            if (wheelLocked) return;
-            var primary =
-              Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-            goTo(current + (primary > 0 ? 1 : -1));
-            wheelLocked = true;
-            setTimeout(function () {
-              wheelLocked = false;
-            }, 1000);
-          },
-          { passive: true },
-        );
-
-        /* Initialize, go to first slide */
-        goTo(0);
-      })();
-    </script>
+    <span></span>
   </div>
+  <div class="panel" style="left: 51.25cqw; top: 3.25cqw; width: 31.875cqw; height: 11.875cqw; text-align: center"><strong>4,700<small>장</small></strong><span class="cap">90일 판매 수량<br>판매처 120곳 합계</span></div>
+  <div class="panel" style="left: 83.125cqw; top: 15.125cqw; width: 11.875cqw; height: 26.25cqw; text-align: center"><strong>59<small>%</small></strong><span class="cap">연간 목표<br>8,000장 대비<br>90일 달성률</span></div>
+  <div class="panel" style="left: 51.25cqw; top: 41.375cqw; width: 31.875cqw; height: 11.875cqw; text-align: center"><strong>31<small>%</small></strong><span class="cap">재구매 비중<br>4,700장 중 1,460장</span></div>
+  <div class="panel" style="left: 39.375cqw; top: 15.125cqw; width: 11.875cqw; height: 26.25cqw; text-align: center"><strong>4.8<small>점</small></strong><span class="cap">구매 인증<br>리뷰 평점<br>830건, 5점 만점</span></div>
+  <div class="panel wants" style="left: 51.25cqw; top: 15.125cqw; width: 31.875cqw; height: 26.25cqw">
+    <div><span class="cap" style="margin: 0">검토 안건 · 8월 12일 경영회의</span><h3>승인 요청 3건</h3></div>
+    <div class="want"><strong>+180<small>곳</small></strong><span class="cap">판매처 확대<br>120곳에서 300곳</span></div>
+    <div class="want"><strong>3<small>억&nbsp;원</small></strong><span class="cap">2호 생산 라인, 조건부<br>11월 점검 후 발주</span></div>
+    <div class="want"><strong>2.0<small>억&nbsp;원</small></strong><span class="cap">2027년 마케팅<br>진열대와 시연회</span></div>
+  </div>
+</section>
+<!-- 2 · 요약. 왼쪽 올리브 면(결론, 목표 칸, 수치 4개), 오른쪽 근거 3줄과 요청. 칸 하나 = 500장: 2,000 = 4칸, 4,700 = 9.4칸, 8,000 = 16칸 -->
+<section class="slide sheet" data-id="summary">
+<div class="at"><b>요약</b>결론과 요청 사항<span>결공방 · 결매트 90일 리뷰 · 2026.07</span></div>
+  <div class="wings"><span>I 판매 성과</span><span>II 제품과 품질</span><span>III 확대안</span></div>
+  <h2 class="lead-line" data-hd="title">판매처 300곳 확대와 2호 라인 <em>조건부</em> 발주를 제안함</h2>
+  <p class="under" data-hd="sub">90일 판매, 품질, 수익성 근거와 8월 경영회의 요청 사항 3건</p>
+  <div class="field" data-hd="body">
+<div class="pair" style="grid-template-columns: 36.875cqw 1fr">
+      <div class="case">
+        <div><span class="cap">결론</span><h3>판매처 <em>300곳</em>의 월 수요는 잔업으로 3,100장까지 충당함. 2호 라인이 지연될 때 부족분은 월 80장(2027년 0.15억&nbsp;원)임.</h3></div>
+        <div class="goal">
+          <span class="cap">연간 목표 대비 판매(칸 하나 = 500장)</span>
+          <div><span>90일 계획</span><span class="tiles" data-v="2000" data-unit="500" data-w="21" data-h="24" data-of="16"></span><b>2,000장</b></div>
+          <div><span>90일 실적</span><span class="tiles" data-v="4700" data-unit="500" data-w="21" data-h="24" data-tone="plum" data-of="16"></span><b>4,700장</b></div>
+          <div><span>연간 목표</span><span class="tiles" data-v="8000" data-unit="500" data-w="21" data-h="24" data-of="16"></span><b>8,000장</b></div>
+        </div>
+        <div class="quart"><div><strong>2.4<small>배</small></strong><span class="cap">90일 판매, 계획 대비</span></div><div><strong>30<small>개월</small></strong><span class="cap">사용 수명, 경쟁 평균 2.1배</span></div><div><strong>33<small>%</small></strong><span class="cap">수수료 차감 후 이익률</span></div><div><strong>4.4<small>억&nbsp;원</small></strong><span class="cap">2027년 영업이익 전망</span></div></div>
+      </div>
+      <div class="points">
+        <div><b>I 판매 성과</b><div><h4>90일 판매 4,700장, 연간 목표의 59%임</h4><p class="txt">계획 2,000장의 2.4배이며 주간 판매는 12주 연속 전주 대비 증가함. 재구매 비중은 31%이고 판매처 유형별 차이는 4%p 이내임.</p></div></div>
+        <div><b>II 제품과 품질</b><div><h4>수명 30개월, 연간 사용 비용은 PVC의 76%임</h4><p class="txt">자가 복원 표면과 고무 밑판의 두 겹 구조가 근거임. 리뷰 평점 4.8점, 반품률 1.2%로 품질 기준을 충족함.</p></div></div>
+        <div><b>III 확대안</b><div><h4>9월부터 60곳씩 3차례 확대해 2027년 3월 300곳을 운영함</h4><p class="txt">2027년 영업이익 4.4억&nbsp;원(이익률 18.0%)을 예상함. 2호 라인은 11월 점검에서 신규 점포 월 판매가 11장 이상일 때 발주함.</p></div></div>
+        <div class="ask"><b>요청 사항</b><div><h4>판매처 확대, 2호 라인 3억&nbsp;원(조건부), 마케팅 2.0억&nbsp;원 승인</h4><p class="txt">8월 12일에 3건을 승인하면 9월 1일 1차 판매처 60곳 계약을 시작함.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="base"><span><i>출처: 제품전략팀 판매 집계(2026.04.01~06.29), 외부 시험 기관 내구성 시험(2026.03), 재무팀 2027년 손익 전망(2026.07)</i></span><span class="doc">결공방 제품전략팀 · 문서<b>GM-2607</b></span></div>
+</section>
+<!-- 3 · 장 구분 I. 병풍처럼 접힌 세 면 가운데 지금 장만 자두색으로 펼침 -->
+<section class="slide crate" data-id="part-1" data-hd-skip>
+<div class="at">I · 판매 성과<span>결공방 · 결매트 90일 리뷰 · 2026.07</span></div>
+  <div class="part"><b>I<span>판매 성과</span></b><h1>판매처와 고객별로<br><em>판매 구성</em>을 확인함</h1><p class="txt">계획을 초과한 판매가 지속될 수 있는지 판매처와 고객 구성으로 검토함.</p></div>
+  <div class="screen"><div class="open"><b>I</b><h4>판매 성과</h4><p>주간 판매 추이, 판매처 유형별 성과, 구매 고객과 이유, 리뷰와 평점</p></div><div><b>II</b><h4>제품과 품질</h4></div><div><b>III</b><h4>확대안</h4></div></div>
+  <div class="base"><span>근거는 각 콘텐츠 장의 각주와 출처 참조</span><span class="doc">결공방 제품전략팀 · 문서<b>GM-2607</b></span></div>
+</section>
+<!-- 4 · 누적 판매 선과 주간 판매 칸(DATA.weeks). 칸 하나 = 50장. 계획선 = 8,000 ÷ 52 × 주차. 합계 4,700장, 최근 4주 420 + 440 + 470 + 500 = 1,830장 -->
+<section class="slide leaf" data-id="weekly">
+<div class="at"><b>I</b>판매 성과 · 주간 추이<span>결공방 · 결매트 90일 리뷰 · 2026.07</span></div>
+  <div class="wings"><span class="open">I 판매 성과</span><span>II 제품과 품질</span><span>III 확대안</span></div>
+  <h2 class="lead-line" data-hd="title">출시 90일 누적 판매 4,700장으로 계획의 <em>2.4배</em>임</h2>
+  <p class="under" data-hd="sub">주간 판매와 누적 판매, 연간 목표 기준 계획 대비(장, 2026년 4월 1일~6월 29일)</p>
+  <div class="field" data-hd="body">
+<div class="pair" style="grid-template-columns: 56.25cqw 1fr">
+      <div>
+        <div class="guide"><span><i class="line"></i>누적 판매 실적</span><span><i class="dash"></i>누적 계획(연간 8,000장 기준)</span><span><i></i>주간 판매</span><span><i class="hot"></i>최근 4주</span></div>
+        <div style="height: 0.875cqw"></div>
+        <div data-net="weekly"></div>
+      </div>
+      <aside class="sides">
+<div><span class="cap">계획 대비</span><strong><em>2.4</em><small>배</small></strong><p class="txt">누적 4,700장 ÷ 90일 계획 2,000장. 13주 만에 연간 목표 8,000장의 59%를 달성함</p></div>
+<div><span class="cap">최근 4주 판매</span><strong>1,830<small>장</small></strong><p class="txt">첫 4주 1,050장의 1.7배임. 주간 판매는 12주 연속 전주 대비 증가함</p></div>
+<div><span class="cap">연간 목표 잔량</span><strong>3,300<small>장</small></strong><p class="txt">최근 4주 속도(주당 458장)라면 약 7주 분량임</p></div>
+</aside>
+    </div>
+  </div>
+  <div class="base"><span><i>① 5주차 편집숍 36곳 입점 완료</i><i>② 9주차 구매 인증 리뷰 500건</i><i>1주차는 4월 1일~6일(6일), 합계 90일</i><i>출처: 제품전략팀 주간 판매 집계(2026.04.01~06.29)</i></span><span class="doc">결공방 제품전략팀 · 문서<b>GM-2607</b></span></div>
+</section>
+<!-- 5 · 판매처 표와 구성 띠. 판매 수량은 칸 하나 = 200장, 점포당 월 판매는 칸 하나 = 2장(온라인은 비교 제외라 점선 칸). 점포당 월 판매 = 판매 수량 ÷ 판매처 수 ÷ 3개월. 띠는 면의 폭(flex) = 판매처 수 -->
+<section class="slide crate" data-id="channel">
+<div class="at"><b>I</b>판매 성과 · 판매처 유형<span>결공방 · 결매트 90일 리뷰 · 2026.07</span></div>
+  <div class="wings"><span class="open">I 판매 성과</span><span>II 제품과 품질</span><span>III 확대안</span></div>
+  <h2 class="lead-line" data-hd="title">공방 편집숍의 점포당 판매가 화방의 <em>1.4배</em>임</h2>
+  <p class="under" data-hd="sub">판매처 유형별 판매 수량, 점포당 월 판매, 재구매 비중과 확대 배분(90일 합계)</p>
+  <div class="field" data-hd="body">
+<div class="sleeve" style="height: 20.125cqw">
+      <table class="lay" style="--row: 4.0625cqw">
+        <thead><tr><th>판매처 유형</th><th class="num">판매처 수</th><th>90일 판매 수량</th><th class="num">비중</th><th>점포당 월 판매①</th><th class="num">재구매 비중</th><th class="num">확대 추가</th></tr></thead>
+        <tbody>
+<tr><td>화방·문구 전문점<span class="sub">미술 재료와 문구 매장</span></td><td class="num">72곳</td><td><div class="meas"><span class="tiles" data-v="2070" data-unit="200" data-w="16" data-h="20"></span>2,070장</div></td><td class="num">44%</td><td><div class="meas"><span class="tiles" data-v="9.6" data-unit="2" data-w="14" data-h="20"></span>9.6장</div></td><td class="num">29%</td><td class="num">+60곳</td></tr>
+<tr class="hot"><td>공방 편집숍<span class="sub">공방 운영 편집 매장</span></td><td class="num">36곳</td><td><div class="meas"><span class="tiles" data-v="1410" data-unit="200" data-w="16" data-h="20" data-tone="plum"></span>1,410장</div></td><td class="num">30%</td><td><div class="meas"><span class="tiles" data-v="13.1" data-unit="2" data-w="14" data-h="20" data-tone="plum"></span>13.1장</div></td><td class="num">33%</td><td class="num">+100곳</td></tr>
+<tr><td>온라인 입점몰<span class="sub">입점몰 1개를 판매처 1곳으로 집계</span></td><td class="num">12곳</td><td><div class="meas"><span class="tiles" data-v="1220" data-unit="200" data-w="16" data-h="20"></span>1,220장</div></td><td class="num">26%</td><td><div class="meas"><span class="tiles" data-v="33.9" data-unit="2" data-w="14" data-h="20" data-tone="dash"></span>33.9장</div></td><td class="num">32%</td><td class="num">+20곳</td></tr>
+<tr class="total"><td>합계</td><td class="num">120곳</td><td>4,700장</td><td class="num">100%</td><td>13.1장</td><td class="num">31%</td><td class="num">+180곳</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top: 1.375cqw"><b>판매처 구성 변화</b><span style="margin-left: 1.25cqw; font-size: 1.0625cqw">추가 180곳 중 100곳(56%)을 오프라인 점포당 판매가 가장 많은 공방 편집숍에 배정함</span></div>
+    <div class="band"><b>현재<span>120곳</span></b><div class="walls"><span style="flex: 72">화방 72곳 · 60%</span><span class="hot" style="flex: 36">편집숍 36곳 · 30%</span><span style="flex: 12">온라인 12곳 · 10%</span></div></div>
+    <div class="band"><b>확대 후<span>300곳</span></b><div class="walls"><span style="flex: 132">화방 132곳 · 44%</span><span class="hot" style="flex: 136">편집숍 136곳 · 45%</span><span style="flex: 32">온라인 32곳 · 11%</span></div></div>
+  </div>
+  <div class="base"><span><i>① 판매 수량 ÷ 판매처 수 ÷ 3개월, 온라인몰은 비교 제외</i><i>시연회 편집숍 12곳(작업대 공간이 있는 매장) 월 17.5장, 나머지 24곳 10.8장</i><i>출처: 판매처별 집계(2026.04~06)</i></span><span class="doc">결공방 제품전략팀 · 문서<b>GM-2607</b></span></div>
+</section>
+<!-- 6 · 왼쪽 구매 이유(칸 하나 = 2%), 오른쪽 직군을 상자 한 면의 넓이로 나눔(DATA.buyers) -->
+<section class="slide sheet" data-id="buyers">
+<div class="at"><b>I</b>판매 성과 · 구매 고객<span>결공방 · 결매트 90일 리뷰 · 2026.07</span></div>
+  <div class="wings"><span class="open">I 판매 성과</span><span>II 제품과 품질</span><span>III 확대안</span></div>
+  <h2 class="lead-line" data-hd="title">구매 이유의 <em>46%</em>가 칼자국이 남지 않는 표면임</h2>
+  <p class="under" data-hd="sub">1순위 구매 이유와 구매 고객 직군 구성(구매 고객 설문 612명, %)</p>
+  <div class="field" data-hd="body">
+<div class="pair" style="grid-template-columns: 50cqw 1fr">
+      <div style="display: flex; flex-direction: column; justify-content: space-between">
+        <div><h5>1순위 구매 이유<span class="cap" style="display: inline; margin-left: 0.875cqw">칸 하나 = 2%</span></h5>
+        <div class="why"><span style="font-weight: 700">칼자국이 남지 않는 표면</span><span class="tiles" data-v="46" data-unit="2" data-w="20" data-h="38" data-tone="plum"></span><b style="color: var(--plum)">46%</b><span>미끄러지지 않는 밑면</span><span class="tiles" data-v="28" data-unit="2" data-w="20" data-h="38"></span><b>28%</b><span>눈이 덜 피로한 연한 격자선</span><span class="tiles" data-v="15" data-unit="2" data-w="20" data-h="38"></span><b>15%</b><span>디자인과 색상</span><span class="tiles" data-v="7" data-unit="2" data-w="20" data-h="38"></span><b>7%</b><span>기타</span><span class="tiles" data-v="4" data-unit="2" data-w="20" data-h="38"></span><b>4%</b></div></div>
+        <div class="facts"><div><strong>74<small>%</small></strong><span class="cap">두 겹 구조 관련 응답<br>표면 46% + 밑면 28%</span></div><div><strong>91<small>%</small></strong><span class="cap">지인 추천 의향<br>612명 중 557명</span></div></div>
+      </div>
+      <div style="display: flex; flex-direction: column; justify-content: space-between">
+        <div><h5>구매 고객 직군<span class="cap" style="display: inline; margin-left: 0.875cqw">설문 응답 612명, 면의 넓이 = 비중</span></h5>
+        <div style="height: 0.375cqw"></div>
+        <div data-net="buyers"></div>
+        <p class="txt">가죽 공방과 디자인 스튜디오가 61%임. 응답자의 58%가 하루 2시간 넘게 재단함</p></div>
+        <div class="facts"><div><strong>19<small>%</small></strong><span class="cap">설문 응답률<br>612명 ÷ 3,240명</span></div><div><strong>2.3<small>시간</small></strong><span class="cap">하루 재단 시간<br>응답 평균</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="base"><span><i>출처: 제품전략팀 구매 고객 설문(2026.06.08~06.21, 응답 612명, 1순위 단일 응답)</i><i>74% = 표면 46% + 밑면 28%</i><i>구매 고객 3,240명 = 4,700장 - 재구매 1,460장(첫 구매 1명 1장)</i></span><span class="doc">결공방 제품전략팀 · 문서<b>GM-2607</b></span></div>
+</section>
+<!-- 7 · 고객 의견. 오른쪽 평점 분포는 칸 하나 = 40건, 18칸. 평균 (5 × 714 + 4 × 83 + 3 × 25 + 2 × 8) ÷ 830 = 4.81점 -->
+<section class="slide crate" data-id="voice" data-hd-skip>
+<div class="at"><b>I</b>판매 성과 · 고객 의견<span>결공방 · 결매트 90일 리뷰 · 2026.07</span></div>
+  <div class="wings"><span class="open">I 판매 성과</span><span>II 제품과 품질</span><span>III 확대안</span></div>
+  <div class="quote">
+    <blockquote>“두 달 넘게 매일 썼는데<br><em>칼자국이 보이지</em> 않습니다.<br>작업대에서 밀리지도 않습니다.”</blockquote>
+    <p class="by"><b>가죽 공방 운영 고객</b>구매 고객 심층 인터뷰 12명 중 · 2026년 6월</p>
+    <div class="others"><p><b>디자인 스튜디오</b>격자선이 연해 장시간 작업에도 눈의 피로가 적다고 응답함</p><p><b>건축 모형 작업자</b>매트가 무거워 테이프로 고정할 필요가 없다고 응답함</p><p><b>인터뷰 12명 공통</b>교체 주기를 묻자 9명이 2년 이상을 예상함</p></div>
+  </div>
+  <div class="facts" style="position: absolute; left: 5cqw; width: 50cqw; top: 42.25cqw"><div><strong>86<small>%</small></strong><span class="cap">5점 리뷰 비중<br>830건 중 714건</span></div><div><strong>1.2<small>%</small></strong><span class="cap">반품률<br>목표 2% 이하</span></div><div><strong>9<small>건</small></strong><span class="cap">칼자국 관련 불만 리뷰<br>830건 중</span></div></div>
+  <div class="stars">
+    <div class="avg"><strong>4.8</strong><span class="cap">구매 인증 리뷰 평균 평점<br>5점 만점, 전 채널 830건<br>칸 하나 = 40건</span></div>
+    <div class="grade"><span>5점</span><span class="tiles" data-v="714" data-unit="40" data-w="18" data-h="34" data-tone="plum" data-of="18"></span><span><b>714건</b> 86%</span></div><div class="grade"><span>4점</span><span class="tiles" data-v="83" data-unit="40" data-w="18" data-h="34" data-of="18"></span><span><b>83건</b> 10%</span></div><div class="grade"><span>3점</span><span class="tiles" data-v="25" data-unit="40" data-w="18" data-h="34" data-of="18"></span><span><b>25건</b> 3%</span></div><div class="grade"><span>2점</span><span class="tiles" data-v="8" data-unit="40" data-w="18" data-h="34" data-of="18"></span><span><b>8건</b> 1%</span></div><div class="grade"><span>1점</span><span class="tiles" data-v="0" data-unit="40" data-w="18" data-h="34" data-of="18"></span><span><b>0건</b> 0%</span></div>
+    <p class="txt">2점 이하 8건은 모두 배송 중 모서리 눌림이며 그중 성능 불만은 0건임</p>
+  </div>
+  <div class="base"><span><i>평균 = (5 × 714 + 4 × 83 + 3 × 25 + 2 × 8) ÷ 830 = 4.81점</i><i>출처: 구매 인증 리뷰 집계(온라인몰 12곳과 매장 구매 QR 등록, 2026.06.29 기준), 구매 고객 심층 인터뷰(2026.06)</i></span><span class="doc">결공방 제품전략팀 · 문서<b>GM-2607</b></span></div>
+</section>
+<!-- 8 · 장 구분 II. 병풍처럼 접힌 세 면 가운데 지금 장만 자두색으로 펼침 -->
+<section class="slide crate" data-id="part-2" data-hd-skip>
+<div class="at">II · 제품과 품질<span>결공방 · 결매트 90일 리뷰 · 2026.07</span></div>
+  <div class="part"><b>II<span>제품과 품질</span></b><h1>수명과 비용 차이의<br><em>원인</em>을 확인함</h1><p class="txt">고객이 응답한 구매 이유를 제품 구조와 시험값으로 검증함.</p></div>
+  <div class="screen"><div><b>I</b><h4>판매 성과</h4></div><div class="open"><b>II</b><h4>제품과 품질</h4><p>두 겹 단면 구조와 사양, 소재별 수명 시험, PVC 매트와 비용 비교</p></div><div><b>III</b><h4>확대안</h4></div></div>
+  <div class="base"><span>근거는 각 콘텐츠 장의 각주와 출처 참조</span><span class="doc">결공방 제품전략팀 · 문서<b>GM-2607</b></span></div>
+</section>
+<!-- 9 · 단면. 1mm = 36px: 표면층 2mm = 72, 밑판 4mm = 144. 오른쪽 날개의 높이가 두께와 같음 -->
+<section class="slide leaf" data-id="layers">
+<div class="at"><b>II</b>제품과 품질 · 단면 구조<span>결공방 · 결매트 90일 리뷰 · 2026.07</span></div>
+  <div class="wings"><span>I 판매 성과</span><span class="open">II 제품과 품질</span><span>III 확대안</span></div>
+  <h2 class="lead-line" data-hd="title">결매트는 두 겹 구조로 미끄럼과 마모를 함께 완화함</h2>
+  <p class="under" data-hd="sub">결매트 단면 구조와 주요 사양(A2 기준, 두께 mm)</p>
+  <div class="field" data-hd="body">
+<div class="pair" style="grid-template-columns: 53.75cqw 1fr">
+      <div><svg class="net" viewBox="0 0 860 500" style="width: 53.75cqw" role="img" aria-label="결매트 단면 구조">
+          <rect x="0" y="382" width="640" height="16" fill="#B4BA8E"/><text x="0" y="424" class="faint">작업대</text>
+          <rect x="20" y="222" width="600" height="144" fill="#5E6728"/><g fill="#5E6728"><path d="M44,366a12,12 0 0 0 24,0Z"/><path d="M92,366a12,12 0 0 0 24,0Z"/><path d="M140,366a12,12 0 0 0 24,0Z"/><path d="M188,366a12,12 0 0 0 24,0Z"/><path d="M236,366a12,12 0 0 0 24,0Z"/><path d="M284,366a12,12 0 0 0 24,0Z"/><path d="M332,366a12,12 0 0 0 24,0Z"/><path d="M380,366a12,12 0 0 0 24,0Z"/><path d="M428,366a12,12 0 0 0 24,0Z"/><path d="M476,366a12,12 0 0 0 24,0Z"/><path d="M524,366a12,12 0 0 0 24,0Z"/><path d="M572,366a12,12 0 0 0 24,0Z"/></g>
+          <path d="M20,150H186L200,190L214,150H620V222H20Z" fill="#C9D09A"/><path class="crease" d="M20,222H620"/>
+          <path d="M20,150H186L200,190L214,150H620V366H20Z" class="cut"/>
+          <path d="M188,66H212L204,134L200,144L196,134Z" fill="#262A12"/><text x="224" y="92" class="heavy" style="font-size: 16px">재단 직후</text><text x="224" y="114" class="faint">홈 깊이 1.1mm</text>
+          <path d="M420,150V154" stroke="#7A1E48" stroke-width="5"/><path d="M420,78V142" stroke="#7A1E48" stroke-width="2"/><text x="434" y="92" class="hot" style="font-size: 16px">24시간 뒤</text><text x="434" y="114" class="faint">홈 깊이 0.1mm</text>
+          <path d="M628,150L700,162V210L628,222Z" fill="#C9D09A"/><text x="664" y="192" text-anchor="middle" class="heavy">2mm</text>
+          <path d="M628,226L700,238V354L628,366Z" fill="#E2E5CB"/><text x="664" y="302" text-anchor="middle" class="heavy">4mm</text>
+          <path d="M716,150L804,172V344L716,366Z" fill="#7A1E48"/><text x="760" y="266" text-anchor="middle" class="on-plum" style="font-size: 24px">6mm</text>
+          <text x="560" y="194" class="heavy" style="font-size: 22px">①</text><text x="560" y="302" class="heavy" style="font-size: 22px; fill: #F1F2E3">②</text><text x="560" y="358" class="heavy" style="font-size: 22px; fill: #F1F2E3">③</text>
+          <text x="20" y="466" class="heavy">① 자가 복원 표면층</text><text x="20" y="490" class="faint">천연 고무 복합, 홈 자가 복원</text><text x="300" y="466" class="heavy">② 재활용 고무 밑판</text><text x="300" y="490" class="faint">재활용 고무 70%, 무게로 고정</text><text x="580" y="466" class="heavy">③ 밑면 돌기</text><text x="580" y="490" class="faint">지름 14mm, 접착 없이 밀착</text>
+        </svg></div>
+      <dl class="specs"><dt>크기와 가격</dt><dd><div>A3 42,000원 · <b>A2 68,000원</b> · A1 98,000원</div></dd><dt>두께</dt><dd><div><b>6mm</b> = 표면층 2mm + 고무 밑판 4mm</div></dd><dt>무게</dt><dd><div>A2 <b>2.4kg</b>, 별도 고정 없이 사용 가능</div></dd><dt>자가 복원</dt><dd><div>같은 자리 <em><b>3,000회</b></em> 재단까지 홈 깊이 0.1mm 유지</div></dd><dt>미끄럼 저항</dt><dd><div>정지 마찰 계수 <b>0.82</b>(PVC 매트 0.35)</div></dd><dt>밑판 소재</dt><dd><div>재활용 고무 <b>70%</b>, 나머지 천연 고무</div></dd><dt>색상</dt><dd><div>포레스트, 샌드, 차콜 3종</div></dd></dl>
+    </div>
+  </div>
+  <div class="base"><span><i>출처: 결공방 제품 사양서 v1.2(2026.03), 외부 시험 기관 표면 복원 시험(2026.03, 같은 자리 반복 재단 후 24시간 측정)</i></span><span class="doc">결공방 제품전략팀 · 문서<b>GM-2607</b></span></div>
+</section>
+<!-- 10 · 소재별 수명 칸(DATA.life). 칸 하나 = 1개월. 점선은 경쟁 4종 평균 (22 + 18 + 11 + 6) ÷ 4 = 14.25개월 -->
+<section class="slide crate" data-id="life">
+<div class="at"><b>II</b>제품과 품질 · 내구성 시험<span>결공방 · 결매트 90일 리뷰 · 2026.07</span></div>
+  <div class="wings"><span>I 판매 성과</span><span class="open">II 제품과 품질</span><span>III 확대안</span></div>
+  <h2 class="lead-line" data-hd="title">결매트 수명은 30개월로 경쟁 4종 평균의 <em>2.1배</em>임</h2>
+  <p class="under" data-hd="sub">소재별 사용 수명(개월, 하루 2시간 재단 기준 외부 시험)</p>
+  <div class="field" data-hd="body">
+<div class="pair" style="grid-template-columns: 56.25cqw 1fr">
+      <div>
+        <div class="guide"><span><i class="hot"></i>결매트</span><span><i></i>경쟁 4종</span><span data-cell="life">칸 하나 = 1개월</span></div>
+        <div data-net="life" style="margin-top: 1cqw"></div>
+      </div>
+      <aside class="sides">
+<div><span class="cap">경쟁 4종 평균 대비</span><strong><em>2.1</em><small>배</small></strong><p class="txt">30 ÷ 14.25개월. 수명이 가장 긴 가죽 매트와 8개월 차이임</p></div>
+<div><span class="cap">PVC 매트 대비</span><strong>5.0<small>배</small></strong><p class="txt">고객 다수가 사용하던 PVC 매트의 교체 주기는 6개월임</p></div>
+<div><span class="cap">수명 판정 기준</span><strong>0.5<small>mm</small></strong><p class="txt">홈 깊이가 0.5mm를 넘어 재단선이 어긋나는 시점을 수명 종료로 판정함</p></div>
+</aside>
+    </div>
+  </div>
+  <div class="base"><span><i>출처: 외부 시험 기관 내구성 시험(2026.03), 하루 2시간 재단, 같은 날 재료 5종 동시 시험, 각 소재 3장 평균</i></span><span class="doc">결공방 제품전략팀 · 문서<b>GM-2607</b></span></div>
+</section>
+<!-- 11 · 비교표와 연간 비용 칸. 칸 하나 = 1,000원, 한 줄 6칸. PVC 18,000 × 12 ÷ 6 = 36,000원 = 36칸, 결매트 68,000 × 12 ÷ 30 = 27,200원 = 27.2칸 -->
+<section class="slide sheet" data-id="cost">
+<div class="at"><b>II</b>제품과 품질 · PVC 매트 비교<span>결공방 · 결매트 90일 리뷰 · 2026.07</span></div>
+  <div class="wings"><span>I 판매 성과</span><span class="open">II 제품과 품질</span><span>III 확대안</span></div>
+  <h2 class="lead-line" data-hd="title">결매트 연간 사용 비용은 PVC 매트의 <em>76%</em> 수준임</h2>
+  <p class="under" data-hd="sub">기존 PVC 매트와 결매트의 가격, 수명, 성능 비교(A2 기준)</p>
+  <div class="field" data-hd="body">
+<div class="pair" style="grid-template-columns: 1fr 32.5cqw">
+      <table class="lay" style="--row: 5.1875cqw">
+        <thead><tr><th>항목</th><th class="mid">기존 PVC 매트</th><th class="mid ours">결매트</th><th class="num">차이</th></tr></thead>
+        <tbody><tr><td>A2 가격<span class="sub">화방 전문점 판매가</span></td><td class="mid mute">18,000원</td><td class="mid ours">68,000원</td><td class="num"><b>3.8배</b></td></tr><tr><td>교체 주기<span class="sub">하루 2시간 재단 기준 수명</span></td><td class="mid mute">6개월</td><td class="mid ours">30개월</td><td class="num"><b>5.0배</b></td></tr><tr><td>연간 환산 비용①<span class="sub">1장을 1년 사용하는 비용</span></td><td class="mid mute">36,000원</td><td class="mid ours">27,200원</td><td class="num"><b>-24%</b></td></tr><tr><td>홈 깊이<span class="sub">같은 자리 3,000회 재단 후 24시간</span></td><td class="mid mute">1.4mm</td><td class="mid ours">0.1mm</td><td class="num"><b>-1.3mm</b></td></tr><tr><td>정지 마찰 계수<span class="sub">작업대 위 미끄럼 저항, 높을수록 미끄럼에 강함</span></td><td class="mid mute">0.35</td><td class="mid ours">0.82</td><td class="num"><b>2.3배</b></td></tr><tr><td>열 변형<span class="sub">50도에서 2시간 둔 뒤의 휨</span></td><td class="mid mute">3mm</td><td class="mid ours">0mm</td><td class="num"><b>-3mm</b></td></tr></tbody>
+      </table>
+      <div class="sides" style="padding: 1.375cqw 1.875cqw; justify-content: space-between">
+        <span class="cap">연간 환산 비용(A2 1장, 칸 하나 = 1,000원)</span>
+        <article style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5cqw">
+          <div><b style="font-size: 1.125cqw">PVC 매트</b><strong style="display: block; font-size: 2.125cqw; margin-bottom: 0.875cqw">36,000원</strong><span class="tiles" data-v="36000" data-unit="1000" data-w="34" data-h="40" data-cols="6"></span></div>
+          <div><b style="font-size: 1.125cqw">결매트</b><strong style="display: block; font-size: 2.125cqw; margin-bottom: 0.875cqw"><em>27,200원</em></strong><span class="tiles" data-v="27200" data-unit="1000" data-w="34" data-h="40" data-tone="plum" data-cols="6" data-of="36"></span><p style="font-weight: 800; color: var(--plum); font-size: 1.25cqw; margin-top: 0.5cqw">-24%</p></div>
+        </article>
+        <p class="txt">PVC 18,000원 × 연 2회 = 36,000원<br>결매트 68,000원 × 12 ÷ 30개월 = 27,200원</p>
+      </div>
+    </div>
+  </div>
+  <div class="base"><span><i>① 가격 × 12 ÷ 교체 주기(개월)</i><i>출처: PVC 매트 가격은 화방 전문점 10곳 평균 판매가(2026.06), 성능 수치는 외부 시험 기관 시험(2026.03)</i></span><span class="doc">결공방 제품전략팀 · 문서<b>GM-2607</b></span></div>
+</section>
+<!-- 12 · 장 구분 III. 병풍처럼 접힌 세 면 가운데 지금 장만 자두색으로 펼침 -->
+<section class="slide crate" data-id="part-3" data-hd-skip>
+<div class="at">III · 확대안<span>결공방 · 결매트 90일 리뷰 · 2026.07</span></div>
+  <div class="part"><b>III<span>확대안</span></b><h1>300곳 확대의 조건과<br>일정, <em>손익</em>을 확인함</h1><p class="txt">8월 12일 승인을 요청하는 안건 3건의 근거를 정리함.</p></div>
+  <div class="screen"><div><b>I</b><h4>판매 성과</h4></div><div><b>II</b><h4>제품과 품질</h4></div><div class="open"><b>III</b><h4>확대안</h4><p>선결 조건, 단계별 확대 일정, 2027년 손익 전망, 위험과 대응</p></div></div>
+  <div class="base"><span>근거는 각 콘텐츠 장의 각주와 출처 참조</span><span class="doc">결공방 제품전략팀 · 문서<b>GM-2607</b></span></div>
+</section>
+<!-- 13 · 선결 조건. 조건마다 20칸. 칸 하나 = 200장, 2.5%, 0.2%, 0.5%p. 자두색 세로선 = 기준(2,640 ÷ 200 = 13.2칸, 25 ÷ 2.5 = 10칸, 2 ÷ 0.2 = 10칸, 5 ÷ 0.5 = 10칸) -->
+<section class="slide leaf" data-id="gates">
+<div class="at"><b>III</b>확대안 · 선결 조건<span>결공방 · 결매트 90일 리뷰 · 2026.07</span></div>
+  <div class="wings"><span>I 판매 성과</span><span>II 제품과 품질</span><span class="open">III 확대안</span></div>
+  <h2 class="lead-line" data-hd="title">선결 조건 4개의 실적이 <em>모두</em> 기준을 충족함</h2>
+  <p class="under" data-hd="sub">확대 선결 조건 4개의 기준과 실적(2026년 7월 점검)</p>
+  <div class="field" data-hd="body">
+<div class="gates">
+<div><h4>확대 1~2단계 생산 능력<span>240곳 월 수요 2,640장을 현재 설비로 충당</span></h4><div style="position: relative; padding-top: 0.25cqw"><span class="tiles" data-v="3000" data-unit="200" data-w="36" data-h="34" data-of="20" data-mark="2640"></span><i style="position: absolute; left: calc(var(--at) - 0.125cqw); top: -0.25cqw; width: 0.25cqw; height: 3.125cqw; background: var(--plum)"></i><span class="cap" style="display: grid; grid-template-columns: 1fr 1fr; margin-top: 0.5cqw; position: relative"><span>0장</span><span class="num">4,000장</span><b style="position: absolute; left: var(--at); transform: translateX(-50%); color: var(--plum)">기준 2,640장 이상</b></span></div><strong>월 3,000장<span>실적</span></strong><span class="pass">충족</span></div>
+<div><h4>수수료 차감 후 이익률<span>매출총이익률 48.2%에서 판매처 수수료 15% 차감</span></h4><div style="position: relative; padding-top: 0.25cqw"><span class="tiles" data-v="33" data-unit="2.5" data-w="36" data-h="34" data-of="20" data-mark="25"></span><i style="position: absolute; left: calc(var(--at) - 0.125cqw); top: -0.25cqw; width: 0.25cqw; height: 3.125cqw; background: var(--plum)"></i><span class="cap" style="display: grid; grid-template-columns: 1fr 1fr; margin-top: 0.5cqw; position: relative"><span>0%</span><span class="num">50%</span><b style="position: absolute; left: var(--at); transform: translateX(-50%); color: var(--plum)">기준 25% 이상</b></span></div><strong>33%<span>실적</span></strong><span class="pass">충족</span></div>
+<div><h4>반품률<span>판매 4,700장 중 반품 56장</span></h4><div style="position: relative; padding-top: 0.25cqw"><span class="tiles" data-v="1.2" data-unit="0.2" data-w="36" data-h="34" data-of="20" data-mark="2"></span><i style="position: absolute; left: calc(var(--at) - 0.125cqw); top: -0.25cqw; width: 0.25cqw; height: 3.125cqw; background: var(--plum)"></i><span class="cap" style="display: grid; grid-template-columns: 1fr 1fr; margin-top: 0.5cqw; position: relative"><span>0%</span><span class="num">4%</span><b style="position: absolute; left: var(--at); transform: translateX(-50%); color: var(--plum)">기준 2% 이하</b></span></div><strong>1.2%<span>실적</span></strong><span class="pass">충족</span></div>
+<div><h4>판매처 유형별 재구매 편차<span>최고 33%와 최저 29%의 차이</span></h4><div style="position: relative; padding-top: 0.25cqw"><span class="tiles" data-v="4" data-unit="0.5" data-w="36" data-h="34" data-of="20" data-mark="5"></span><i style="position: absolute; left: calc(var(--at) - 0.125cqw); top: -0.25cqw; width: 0.25cqw; height: 3.125cqw; background: var(--plum)"></i><span class="cap" style="display: grid; grid-template-columns: 1fr 1fr; margin-top: 0.5cqw; position: relative"><span>0%p</span><span class="num">10%p</span><b style="position: absolute; left: var(--at); transform: translateX(-50%); color: var(--plum)">기준 5%p 이내</b></span></div><strong>4%p<span>실적</span></strong><span class="pass">충족</span></div>
+    </div>
+    <div class="gap-note"><strong>3,180<small>장</small></strong><p style="font-size: 1.0625cqw">2027년 3월 300곳의 월 수요는 현재 생산 능력 3,000장을 180장 초과함. 2호 라인이 3월에 가동하면 월 4,500장(가동률 71%)이고, 지연되면 잔업으로 3,100장을 생산해 월 80장이 부족함(2027년 손실 최대 0.15억&nbsp;원).</p></div>
+  </div>
+  <div class="base"><span><i>점검: 제품전략팀과 생산팀 공동 점검(2026.07.08)</i><i>출처: 생산팀 설비 가동 기록, 재무팀 제품 손익(2026.04~06), 판매처 반품 집계</i></span><span class="doc">결공방 제품전략팀 · 문서<b>GM-2607</b></span></div>
+</section>
+<!-- 14 · 월별 수요 칸(DATA.months, demand, capacity). 칸 하나 = 60장. 수요 = 120곳 × 13장 + 신규 × 9장: 1,560, 2,100, 2,640, 3,180. 굵은 계단선 = 생산 능력 -->
+<section class="slide crate" data-id="growth">
+<div class="at"><b>III</b>확대안 · 단계별 일정<span>결공방 · 결매트 90일 리뷰 · 2026.07</span></div>
+  <div class="wings"><span>I 판매 성과</span><span>II 제품과 품질</span><span class="open">III 확대안</span></div>
+  <h2 class="lead-line" data-hd="title">판매처 확대는 9월부터 60곳씩 3차례로 나눠 진행함</h2>
+  <p class="under" data-hd="sub">월별 판매처 수, 예상 수요와 생산 능력(장, 2026년 8월~2027년 3월)</p>
+  <div class="field" data-hd="body">
+<div class="pair" style="grid-template-columns: 58.125cqw 1fr; gap: 2.25cqw">
+      <div>
+        <div class="guide"><span data-cell="growth"><i></i>예상 월 수요(칸 하나 = 60장)</span><span><i class="hot"></i>300곳 완성 시점</span><span><i class="dash"></i>잔업 시 월 3,100장</span><span><i class="line"></i>월 생산 능력</span></div>
+        <div data-net="growth" style="margin-top: 1.375cqw"></div>
+      </div>
+      <div class="phase">
+        <div><b>9월</b><div><h4>1차 60곳<span>180곳</span></h4><p class="txt">편집숍 40곳, 화방 20곳. 11월 말에 판매 점검</p></div></div>
+        <div class="key"><b>11월</b><div><h4>점검과 발주 판단<span>2호 라인</span></h4><p class="txt">9장 미만 2차 30곳 축소, 9~11장 2차 진행과 발주 보류, 11장 이상 12월 발주</p></div></div>
+        <div><b>12월</b><div><h4>2차 60곳<span>240곳</span></h4><p class="txt">점검 통과 시. 편집숍 30, 화방 20, 온라인 10곳</p></div></div>
+        <div><b>3월</b><div><h4>3차 60곳, 2호 라인 가동<span>300곳</span></h4><p class="txt">가동이 지연되면 잔업 100장으로 예정대로 진행함</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="base"><span><i>기존 13장 = 4,700 ÷ 120곳 ÷ 3개월</i><i>신규 9장 = 기존의 70%(보수), 첫 4주 실적 13.9장</i><i>11월 값(개점 2~3개월 차)을 안정 수준의 대리 지표로 사용함</i><i>출처: 제품전략팀, 생산팀(2026.07)</i></span><span class="doc">결공방 제품전략팀 · 문서<b>GM-2607</b></span></div>
+</section>
+<!-- 15 · 손익 면(DATA.profit). 24.5 - 12.7 = 11.8, 11.8 - 3.7 - 2.0 - 1.2 - 0.5 = 4.4억&nbsp;원. 감가상각 0.5 = 3억&nbsp;원 ÷ 5년 × 10개월 ÷ 12. 대안 비교: 장당 공헌이익 18,610원 = 66,200 × 33% - 물류 3,236원(1.2억&nbsp;원 ÷ 37,080장). 잔업 운영: 3,180 - 3,100 = 월 80장 부족 × 10개월 = 800장 × 18,610원 = 0.15억&nbsp;원. 3차 연기: 60곳 × 9장 × 10개월 = 5,400장 × 18,610원 = 1.00억&nbsp;원. 2028년 성장 가정(신규 180곳도 13장, 월 3,900장): (3,900 - 3,100) × 12 = 9,600장 × 18,610원 = 1.79억&nbsp;원. 회수(3월 가동부터): 10 + (3 - 0.15) ÷ 1.79 × 12 = 29개월, 성장 없으면 3 ÷ (80 × 12 × 18,610원) = 약 17년. 신규 11장: 월 3,540장, (3,540 - 3,100) × 12 × 18,610원 = 0.98억&nbsp;원, 10 + 2.85 ÷ 0.98 × 12 = 45개월(3.7년). 10장이면 5.7년이라 조건을 11장으로 둠. 2분기 판단: 7월 발주, 10월 가동, 3~9월 부족 80장 × 7개월 = 560장 × 18,610원 = 0.10억&nbsp;원 -->
+<section class="slide sheet" data-id="profit">
+<div class="at"><b>III</b>확대안 · 2027년 손익<span>결공방 · 결매트 90일 리뷰 · 2026.07</span></div>
+  <div class="wings"><span>I 판매 성과</span><span>II 제품과 품질</span><span class="open">III 확대안</span></div>
+  <h2 class="lead-line" data-hd="title">2027년 영업이익 4.4억&nbsp;원, 이익률 <em>18.0%</em>를 예상함</h2>
+  <p class="under" data-hd="sub">2027년 손익 전망과 2호 라인 대안 비교(억&nbsp;원, 판매처 300곳 확대 기준)</p>
+  <div class="field" data-hd="body">
+<div class="pair" style="grid-template-columns: 58.75cqw 1fr; gap: 2.5cqw">
+      <div>
+        <div data-net="profit"></div>
+        <table class="lay" style="--row: 2.125cqw; margin-top: 1cqw; font-size: 1cqw">
+          <thead><tr><th>2호 라인 대안</th><th class="mid ours">조건부 발주(제안)<br><span style="font-weight: 500">미달 시 잔업안과 같음</span></th><th class="mid">잔업 운영</th><th class="mid">3차 연기</th><th class="mid">2분기로 판단 연기</th></tr></thead>
+          <tbody><tr><td>투자</td><td class="mid ours">3억&nbsp;원(12월)</td><td class="mid">0</td><td class="mid">0</td><td class="mid">3억&nbsp;원(7월)</td></tr><tr><td>3월 이후 월 공급</td><td class="mid ours">4,500장</td><td class="mid">3,100장</td><td class="mid">3,000장</td><td class="mid">3,100장</td></tr><tr><td>2027년 손실</td><td class="mid ours">0</td><td class="mid">0.15억&nbsp;원</td><td class="mid">1.00억&nbsp;원</td><td class="mid">0.10억&nbsp;원</td></tr><tr><td>2028년부터 연 손실③</td><td class="mid ours">0</td><td class="mid">1.79억&nbsp;원</td><td class="mid">1.79억&nbsp;원</td><td class="mid">0</td></tr></tbody>
+        </table>
+        <p class="txt" style="font-size: 0.9375cqw; margin-top: 0.5cqw">조건부 12월 발주는 2분기 판단안의 2027년 손실 0.10억&nbsp;원을 방지하고, 11장 조건으로 성장 미달 위험을 제한함. 두 안의 차이는 작음.</p>
+      </div>
+      <div class="terms">
+        <div><span>2027년 판매 수량①</span><b>37,080장</b></div><div><span>평균 판매가(원가율 52%, 수수료율 15%)</span><b>66,200원</b></div><div><span>장당 공헌이익②</span><b>18,610원</b></div><div><span>회수, 신규 13장③(월 3,900장)</span><b><em>29개월</em></b></div><div><span>발주 기준 신규 11장④(회수 4년 이내)</span><b>3.7년</b></div><div><span>회수, 성장 없음(월 3,180장)</span><b>약 17년</b></div><div class="last"><span>영업이익률<br>4.4 ÷ 24.5</span><b>18.0%</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="base"><span><i>① 2,640장 × 2 + 3,180장 × 10</i><i>② 66,200원 × 33% - 물류 3,236원</i><i>③ 300곳 × 13장</i><i>④ 10장이면 5.7년</i><i>연기안은 2028년 3차 진행 가정, 잔업 수당 제외</i><i>출처: 재무팀(2026.07)</i></span><span class="doc">결공방 제품전략팀 · 문서<b>GM-2607</b></span></div>
+</section>
+<!-- 16 · 위험 전개도(DATA.risks). 아홉 면(가로 가능성, 세로 영향)과 축 이름을 적은 날개. 두 단계의 합이 클수록 밝은 면 -->
+<section class="slide crate" data-id="risk">
+<div class="at"><b>III</b>확대안 · 위험과 대응<span>결공방 · 결매트 90일 리뷰 · 2026.07</span></div>
+  <div class="wings"><span>I 판매 성과</span><span>II 제품과 품질</span><span class="open">III 확대안</span></div>
+  <h2 class="lead-line" data-hd="title">가장 큰 위험은 <em>2호 라인 지연</em>이며 잔업으로 3차를 예정대로 진행함</h2>
+  <p class="under" data-hd="sub">위험 5개의 가능성과 영향, 조기 신호와 대응</p>
+  <div class="field" data-hd="body">
+<div class="pair" style="grid-template-columns: 31.25cqw 1fr; gap: 2.25cqw">
+      <div><div data-net="risk"></div></div>
+      <div style="display: flex; flex-direction: column; justify-content: space-between">
+        <div class="sleeve" style="padding: 1cqw 1.375cqw 0">
+          <table class="lay" style="--row: 3.875cqw; font-size: 1cqw">
+            <thead><tr><th></th><th>위험</th><th>조기 신호</th><th>대응</th></tr></thead>
+            <tbody><tr><td><span class="tagr">R1</span></td><td style="white-space: nowrap">신규 판매처 판매 부진</td><td>1차 60곳 점포당 월 판매 9장 미만</td><td>11월 점검에서 미달이면 2차 확대를 30곳으로 축소함</td></tr><tr class="hot"><td><span class="tagr hot">R2</span></td><td style="white-space: nowrap">2호 라인 가동 지연</td><td>2월 시운전 미완료</td><td>잔업 100장으로 3차 60곳을 예정대로 진행</td></tr><tr><td><span class="tagr">R3</span></td><td style="white-space: nowrap">천연 고무 원가 상승</td><td>고무 단가 10% 상승 시 총이익률 2.1%p 하락</td><td>2026년 10월 6개월 고정가 계약(2027년 3월까지), 4월분은 2월에 재계약</td></tr><tr><td><span class="tagr">R4</span></td><td style="white-space: nowrap">모방 제품 출시</td><td>편집숍 진열대의 유사 제품 등장</td><td>표면 복원 소재 특허 출원(2026.05) 공지</td></tr><tr><td><span class="tagr">R5</span></td><td style="white-space: nowrap">판매처 재고 부담</td><td>판매처 재고 회전 60일 초과</td><td>위탁이 아닌 매입 조건 유지, 소량 재주문 허용</td></tr></tbody>
+          </table>
+        </div>
+        <div class="facts"><div><strong>2월 15일</strong><span class="cap">2호 라인 시운전 판정일<br>미달이면 잔업 체제로 전환</span></div><div><strong>0.15<small>억&nbsp;원</small></strong><span class="cap">가동이 연말까지 지연될 때<br>2027년 최대 손실</span></div><div><strong>100<small>장</small></strong><span class="cap">잔업 월 최대치<br>부족분 180장 중 80장은 충당 불가</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="base"><span><i>R3: 원가율 52% × 고무 비중 40% × 10% = 2.1%p</i><i>0.15억&nbsp;원 = 80장 × 10개월 × 장당 공헌이익 18,610원</i><i>출처: 위험 점검 회의(2026.07.10)</i></span><span class="doc">결공방 제품전략팀 · 문서<b>GM-2607</b></span></div>
+</section>
+<!-- 17 · 마무리. 결정 세 면과 담당 면이 한 줄로 이어진 상자 띠, 아래 일정 6단계 -->
+<section class="slide crate" data-id="finish" data-hd-skip>
+<div class="at">결정 요청 · 8월 12일 경영회의<span>결공방 · 결매트 90일 리뷰 · 2026.07</span></div>
+  <div class="finish">
+    <span class="cap">의사결정 요청</span>
+    <h2>판매처 확대, 2호 라인, 마케팅 예산<br><em>3건</em>의 승인을 요청함</h2>
+    <div class="strip">
+      <div><span class="cap">결정 1</span><strong>+180<small>곳</small></strong><p>3차례 60곳씩 300곳으로 확대함. 잔업 시 월 80장 부족</p><p class="why-line">근거: 선결 조건 4개 통과</p></div>
+      <div><span class="cap">결정 2</span><strong>3<small>억&nbsp;원</small></strong><p>2호 생산 라인 조건부 승인을 요청함. 신규 점포 월 11장 이상이면 12월 발주</p><p class="why-line">근거: 회수 29개월, 11장이면 3.7년</p></div>
+      <div><span class="cap">결정 3</span><strong>2.0<small>억&nbsp;원</small></strong><p>2027년 판매처 진열대와 시연회 마케팅 예산</p><p class="why-line">근거: 시연회 매장 판매 1.6배</p></div>
+      <div class="who"><span class="cap">담당과 첨부</span><h3>결공방 제품전략팀 한지민 팀장</h3><p><b>첨부 3건</b>판매처 계약 초안, 2호 라인 설비 견적, 2027년 손익 전망</p><p><b>결정 2 미달 시</b>발주 보류, 잔업 운영, 2분기 재판단. 판정은 제품전략팀과 재무팀이 하고 12월 경영회의에 보고</p></div>
+    </div>
+    <div class="when"><div class="key"><b>2026년 8월 12일</b>경영회의 승인</div><div><b>9월</b>1차 판매처 60곳</div><div><b>11월 말</b>점검, 2호 라인 발주 판단</div><div><b>12월</b>2차 60곳(점검 통과 시)</div><div><b>2027년 2월 15일</b>2호 라인 시운전 판정</div><div class="key"><b>2027년 3월</b>3차 60곳, 라인 가동(발주 시)</div></div>
+  </div>
+  <div class="base"><span>본 문서는 경영회의 심의용이며 외부 공유를 금함</span><span class="doc">결공방 제품전략팀 · 문서<b>GM-2607</b></span></div>
+</section>
+</div>
+<script>
+/* 그림 숫자는 여기에만 둔다 */
+const DATA = {
+  unit: '장', // 판매 수량 단위
+  weeks: [210, 250, 290, 300, 330, 350, 360, 380, 400, 420, 440, 470, 500], // 주간 판매(장). 누적은 더해서 구함
+  planYear: 8000, // 연간 목표(장). 계획선은 8,000 ÷ 52 × 주차
+  weekNotes: [[5, '①'], [9, '②']], // 누적 선 위 번호(주차, 번호)
+  life: [['결매트', '자가 복원 복합층', 30], ['가죽', '식물성 무두질', 22], ['유리', '강화 유리판', 18], ['고무', '단일층 고무', 11], ['PVC 매트', '문구점 일반형', 6]], // 첫 줄이 자사. 뒤 줄의 평균이 점선
+  lifeUnit: '개월', lifeMean: '경쟁 {n}종 평균',
+  months: [['8월', 120], ['9월', 180, 60], ['10월', 180], ['11월', 180], ['12월', 240, 60], ['1월', 240], ['2월', 240], ['3월', 300, 60]], // 판매처 수, 그 달에 더한 수
+  demand: [13, 9], // 점포당 월 판매(기존, 신규). 첫 달 판매처가 기존
+  capacity: { now: 3000, extra: 3100, next: 4500, from: '3월', nextName: '2호 라인 가동 후' }, // 월 생산 능력(지금, 잔업, 늘린 뒤)과 늘어나는 달. 늘리지 않으면 now만 둠
+  years: ['2026년', '2027년'], // 1월부터 둘째 해
+  profit: [['매출', 24.5], ['매출원가', -12.7], ['매출총이익', 11.8], ['수수료', -3.7], ['마케팅', -2.0], ['물류', -1.2], ['감가상각', -0.5], ['영업이익', 4.4]], // 뺄 값은 음수. 앞 단계까지의 합과 같은 값은 소계로 그림
+  profitUnit: '억 원',
+  buyers: [['가죽 공방', 34], ['디자인 스튜디오', 27], ['건축·모형', 19], ['취미 개인', 20]], // 비중(%). 2~6개. 앞의 절반이 왼쪽 열
+  risks: [['R1', 2, 2], ['R2', 2, 3, 'hot'], ['R3', 2, 2], ['R4', 2, 2], ['R5', 1, 2]] // 가능성, 영향(1 낮음, 2 중간, 3 높음)
+};
+const el = (host, tag, set, text) => { const n = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in set) n.setAttribute(k, set[k]); if (text !== undefined) n.textContent = text; return host.appendChild(n); };
+const board = (name, w, h, label) => { const s = el(document.querySelector(`[data-net="${name}"]`), 'svg', { viewBox: `0 0 ${w} ${h}`, role: 'img', 'aria-label': label, class: 'net' }); s.style.width = w / 16 + 'cqw'; return s; };
+const comma = n => n.toLocaleString('ko-KR');
+/* 눈금과 칸 단위는 값에서 정한다. nice: want 이상인 가장 가까운 깔끔한 수 */
+const nice = (want, list = [1, 2, 5, 10]) => { const ten = 10 ** Math.floor(Math.log10(want) + 1e-9); return +(list.find(k => k * ten >= want * (1 - 1e-9)) * ten).toPrecision(6); };
+const cell = (name, v) => document.querySelectorAll(`[data-cell="${name}"]`).forEach(box => { const w = box.lastChild; w.textContent = w.textContent.replace(/칸 하나 = [\d,.]+/, '칸 하나 = ' + comma(v)); });
+
+/* 네모 칸 묶음. v 값, unit 칸 하나의 값, cols 한 줄 칸 수, w와 h 칸 크기, of 전체 칸 수(남는 칸은 blank), up이면 아래부터 쌓음 */
+function pack(host, x, y, o) {
+  const n = o.v / o.unit, all = Math.max(Math.ceil(n - 1e-9), o.of || 0), gap = 2;
+  for (let i = 0; i < all; i++) {
+    const cx = x + i % o.cols * o.w, line = Math.floor(i / o.cols), cy = o.up ? y - (line + 1) * o.h : y + line * o.h, part = Math.min(1, Math.max(0, n - i));
+    if (o.of && part < 1) el(host, 'rect', { x: cx, y: cy, width: o.w - gap, height: o.h - gap, class: 't-blank' });
+    if (part > 0.01) el(host, 'rect', { x: cx + (o.tone === 'dash' ? 1 : 0), y: cy + (o.tone === 'dash' ? 1 : 0), width: Math.max(1, (o.w - gap) * part - (o.tone === 'dash' ? 2 : 0)), height: o.h - gap - (o.tone === 'dash' ? 2 : 0), class: 't-' + (o.tone || 'base') });
+  }
+}
+document.querySelectorAll('.tiles').forEach(box => {
+  const d = box.dataset, o = { v: +d.v, unit: +d.unit || 1, w: +d.w || 18, h: +d.h || 22, of: +d.of || 0, tone: d.tone }, n = Math.max(Math.ceil(o.v / o.unit - 1e-9), o.of, 1);
+  o.cols = +d.cols || n;
+  const W = o.cols * o.w, H = Math.ceil(n / o.cols) * o.h, svg = el(box, 'svg', { viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' });
+  svg.style.width = W / 16 + 'cqw'; pack(svg, 0, 0, o);
+  if (d.mark) box.parentElement.style.setProperty('--at', d.mark / o.unit * o.w / 16 + 'cqw'); // 기준선 자리
+});
+
+/* 누적 판매 선과 주간 판매 칸. 누적 눈금은 5칸 안팎(높이 210), 주간은 13줄 안(높이 155), 바닥 y 466. 주 수만큼 폭을 나눔 */
+(function weekly() {
+  const list = DATA.weeks, N = list.length, gap = 806 / N, plan = DATA.planYear / 52 * N, all = list.reduce((a, b) => a + b, 0), most = Math.max(all, plan), tick = nice(most / 5), high = Math.ceil(most / tick - 1e-9) * tick;
+  const s = board('weekly', 900, 494, '주간 판매와 누적 판매 추이'), X = k => 74 + k * gap, Y = v => 250 - v * 210 / high, unit = nice(Math.max(...list) / 13), h = Math.min(22, 155 / Math.ceil(Math.max(...list) / unit)), w = Math.min(72, gap * 48 / 62);
+  for (let v = 0; v <= high + 1e-6; v += tick) { el(s, 'line', { x1: 66, x2: 890, y1: Y(v), y2: Y(v), stroke: 'var(--board-line)', 'stroke-width': v ? 1 : 2 }); el(s, 'text', { x: 56, y: Y(v) + 5, 'text-anchor': 'end', class: 'faint' }, comma(v)); }
+  let sum = 0; const path = [[X(0), Y(0)]]; list.forEach((v, i) => { sum += v; path.push([X(i + 1), Y(sum)]); });
+  el(s, 'polygon', { points: path.concat([[X(N), Y(0)]]).join(' '), fill: 'var(--board-dim)' });
+  el(s, 'line', { x1: X(0), y1: Y(0), x2: X(N), y2: Y(plan), class: 'crease' });
+  el(s, 'polyline', { points: path.join(' '), fill: 'none', stroke: 'var(--leaf-ink)', 'stroke-width': 3 });
+  path.slice(1).forEach(p => el(s, 'rect', { x: p[0] - 5, y: p[1] - 5, width: 10, height: 10, fill: 'var(--leaf-ink)' }));
+  const [over, below] = plan > sum ? [Y(plan) - 14, Y(sum) + 30] : [Y(sum) - 14, Y(plan) + 28];
+  el(s, 'text', { x: X(N) + 6, y: plan > sum ? below : over, 'text-anchor': 'end', class: 'hot', style: 'font-size: 22px' }, comma(sum));
+  el(s, 'text', { x: X(N), y: plan > sum ? over : below, 'text-anchor': 'end', class: 'heavy', style: 'font-size: 15px' }, '계획 ' + comma(Math.round(plan)));
+  DATA.weekNotes.filter(([k]) => k <= N).forEach(([k, t]) => el(s, 'text', { x: path[k][0], y: path[k][1] - 16, 'text-anchor': 'middle', class: 'heavy' }, t));
+  el(s, 'text', { x: 0, y: 286, class: 'heavy', style: 'font-size: 15px' }, `주간 판매(칸 하나 = ${comma(unit)}${DATA.unit})`);
+  list.forEach((v, i) => {
+    const mid = X(i + 1), hot = i >= N - 4; pack(s, mid - w / 2 + 1, 466, { v, unit, cols: 1, w, h, up: true, tone: hot ? 'plum' : 'base' });
+    el(s, 'text', { x: mid, y: 458 - Math.ceil(v / unit) * h, 'text-anchor': 'middle', class: hot ? 'hot' : 'heavy', style: 'font-size: 15px' }, comma(v));
+    el(s, 'text', { x: mid, y: 488, 'text-anchor': 'middle', class: 'faint' }, i + 1 + '주');
+  });
+})();
+
+/* 구매 고객 직군. 펼친 상자 한 면(500 x 290)을 비중만큼 나눔. 열 폭은 그 열의 합, 열 안의 높이는 항목의 비중 */
+(function buyers() {
+  const s = board('buyers', 540, 330, '구매 고객 직군 구성'), list = DATA.buyers, w = 500, h = 290, x = 20, y = 20, half = Math.ceil(list.length / 2), total = l => l.reduce((t, k) => t + k[1], 0);
+  [`${x},${y} ${x + 18},2 ${x + w - 18},2 ${x + w},${y}`, `${x},${y + h} ${x + 18},${y + h + 18} ${x + w - 18},${y + h + 18} ${x + w},${y + h}`].forEach(points => el(s, 'polygon', { points, fill: 'var(--board-dim)' }));
+  const tones = ['plum', 'olive', 'olive-face', 'board-dim', 'olive-face', 'board-dim'], left = w * total(list.slice(0, half)) / total(list); let folds = `M${x + left},${y}V${y + h}`;
+  [[list.slice(0, half), x, left, 0], [list.slice(half), x + left, w - left, half]].forEach(([col, px, pw, from]) => {
+    let py = y;
+    col.forEach((item, k) => {
+      const ph = h * item[1] / total(col), cls = from + k ? '' : 'on-plum', low = ph < 80;
+      el(s, 'rect', { x: px, y: py, width: pw, height: ph, fill: `var(--${tones[from + k]})` });
+      el(s, 'text', { x: px + 16, y: low ? py + ph / 2 + 6 : py + 32, class: cls, style: 'font-size: 16px; font-weight: 700' }, low ? `${item[0]} ${item[1]}%` : item[0]);
+      if (!low) el(s, 'text', { x: px + 16, y: py + 66, class: cls, style: 'font-size: 30px; font-weight: 800' }, item[1] + '%');
+      if (k) folds += `M${px},${py}H${px + pw}`;
+      py += ph;
+    });
+  });
+  el(s, 'rect', { x, y, width: w, height: h, class: 'cut' }); el(s, 'path', { d: folds, class: 'crease' });
+})();
+
+/* 소재별 수명. 한 줄 3칸, 가장 큰 값이 33칸 안에 들도록 칸 단위를 정함. 바닥 y 420. 평균선은 첫 줄을 뺀 평균 */
+(function life() {
+  const list = DATA.life, most = Math.max(...list.map(k => k[2])), unit = nice(most / 33), h = Math.min(48, 390 / Math.ceil(Math.ceil(most / unit - 1e-9) / 3)), gap = 880 / list.length, w = Math.min(38, (gap - 12) / 3);
+  const s = board('life', 900, 490, '제품별 비교'), rest = list.slice(1), avg = rest.reduce((t, k) => t + k[2], 0) / rest.length, mean = 420 - avg / unit / 3 * h; cell('life', unit);
+  list.forEach(([name, kind, v], i) => {
+    const x = 30 + i * gap + (gap - 62 - w * 3) / 2, mid = x + w * 1.5 - 1, hot = i === 0, over = 413 - Math.ceil(Math.ceil(v / unit - 1e-9) / 3) * h, y = i && over > mean - 7 && over < mean + 18 ? mean - 7 : over; pack(s, x, 420, { v, unit, cols: 3, w, h, up: true, tone: hot ? 'plum' : 'base' });
+    el(s, 'text', { x: mid, y, 'text-anchor': 'middle', class: 'heavy', style: `font-size: ${hot ? 28 : 22}px` }, comma(v));
+    el(s, 'text', { x: mid, y: 450, 'text-anchor': 'middle', class: 'heavy' }, name); el(s, 'text', { x: mid, y: 474, 'text-anchor': 'middle' }, kind);
+  });
+  el(s, 'line', { x1: Math.max(30 + gap - 46, 0), x2: 890, y1: mean, y2: mean, class: 'crease' }); el(s, 'text', { x: 890, y: mean - 12, 'text-anchor': 'end', class: 'heavy' }, `${DATA.lifeMean.replace('{n}', rest.length)} ${comma(+avg.toFixed(avg < 100 ? 2 : 0))}${DATA.lifeUnit}`); el(s, 'line', { x1: 10, x2: 890, y1: 420, y2: 420, class: 'cut' });
+})();
+
+/* 월별 예상 수요 = 기존 판매처 × demand[0] + 신규 × demand[1]. 한 줄 5칸, 눈금 3칸(높이 375). 굵은 계단선은 capacity */
+(function growth() {
+  const { months, demand, capacity: cap, unit: word } = DATA, old = months[0][1], needs = months.map(m => old * demand[0] + (m[1] - old) * demand[1]), most = Math.max(cap.next || cap.now, ...needs), when = months.findIndex(m => m[0] === cap.from);
+  const tick = nice(most / 3, [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]), high = Math.ceil(most / tick - 1e-9) * tick, unit = nice(high / 75, [1, 2, 3, 4, 5, 6, 8, 10]), h = unit * 5 * 375 / high, gap = 848 / months.length, w = Math.min(22, gap * 16 / 106);
+  const s = board('growth', 930, 484, '월별 예상 수요와 생산 능력'), foot = 400, Y = v => foot - v * 375 / high, left = i => 82 + i * gap, turn = cap.next && when > 0 ? left(when) - 12 : 926; cell('growth', unit);
+  for (let v = 0; v <= high + 1e-6; v += tick) { el(s, 'line', { x1: 66, x2: 926, y1: Y(v), y2: Y(v), stroke: 'var(--crease)', 'stroke-width': 1 }); el(s, 'text', { x: 56, y: Y(v) + 5, 'text-anchor': 'end' }, comma(v)); }
+  months.forEach(([name, shops, more], i) => {
+    const v = needs[i], x = left(i), mid = x + w * 2.5 - 1, hot = shops === months.at(-1)[1]; pack(s, x, foot, { v, unit, cols: 5, w, h, up: true, tone: hot ? 'plum' : 'base' });
+    const over = foot - 6 - Math.ceil(v / unit / 5) * h, roof = x < turn ? Y(cap.now) : Y(cap.next);
+    el(s, 'text', { x: mid, y: over > roof - 5 && over < roof + 16 ? roof - 7 : over, 'text-anchor': 'middle', class: 'heavy', style: 'font-size: 15px' }, comma(v));
+    el(s, 'text', { x: mid, y: 424, 'text-anchor': 'middle', class: 'heavy' }, name); el(s, 'text', { x: mid, y: 447, 'text-anchor': 'middle' }, shops + '곳');
+    if (more) { el(s, 'polygon', { points: `${mid - 33},456 ${mid + 33},456 ${mid + 23},480 ${mid - 23},480`, fill: 'var(--leaf-ink)' }); el(s, 'text', { x: mid, y: 474, 'text-anchor': 'middle', class: 'on-plum' }, '+' + more); }
+  });
+  el(s, 'path', { d: `M66,${Y(cap.now)}H${turn}` + (turn < 926 ? `V${Y(cap.next)}H926` : ''), class: 'cut', style: 'stroke-width: 3.5' }); if (cap.extra) el(s, 'line', { x1: turn < 926 ? turn : 66, x2: 926, y1: Y(cap.extra) - 3, y2: Y(cap.extra) - 3, class: 'crease' });
+  el(s, 'text', { x: 74, y: Y(cap.now) - 12, class: 'heavy', style: 'font-size: 15px' }, `생산 능력 월 ${comma(cap.now)}${word}`); if (turn < 926) el(s, 'text', { x: 926, y: Y(cap.next) - 12, 'text-anchor': 'end', class: 'heavy', style: 'font-size: 15px' }, `${cap.nextName} ${comma(cap.next)}${word}`);
+  el(s, 'text', { x: 0, y: 474, class: 'heavy', style: 'font-size: 15px' }, DATA.years[0]);
+  const jan = months.findIndex((m, i) => i && m[0] === '1월'); if (jan < 0) return;
+  el(s, 'text', { x: left(jan) + (months[jan][2] ? w * 2.5 + 38 : -14), y: 474, class: 'heavy', style: 'font-size: 15px' }, DATA.years[1]); el(s, 'line', { x1: left(jan) - 21, x2: left(jan) - 21, y1: 60, y2: 480, class: 'crease', style: 'stroke-width: 1.2' });
+})();
+
+/* 손익. 가장 큰 단계의 면 높이 = 186.2, 바닥 y 216. 점선은 다음 면으로 이어지는 접는 선 */
+(function profit() {
+  const list = DATA.profit, N = list.length, gap = 864 / N, w = Math.min(110, gap * 80 / 108), one = v => v.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); let run = 0;
+  const steps = list.map(([name, v], i) => { const total = !i || i === N - 1 || Math.abs(v - run) < 0.051, from = total ? 0 : run; run = from + v; return { name, v, total, end: run, top: Math.max(from, run), low: Math.min(from, run) }; });
+  const least = Math.min(0, ...steps.map(k => k.low)), scale = 186.2 / (Math.max(...steps.map(k => k.top)) - least), foot = 216 + least * scale, s = board('profit', 940, 270, '손익 단계'), Y = v => foot - v * scale;
+  steps.forEach(({ name, v, total, end, top, low }, i) => {
+    const x = 74 + i * gap, mid = x + w / 2, last = i === N - 1;
+    el(s, 'rect', { x, y: Y(top), width: w, height: Math.max(3, Y(low) - Y(top)), fill: last ? 'var(--plum)' : total ? 'var(--olive-deep)' : 'var(--olive-face)' });
+    if (!last) el(s, 'line', { x1: x + w, x2: x + gap, y1: Y(end), y2: Y(end), class: 'crease', style: 'stroke-dasharray: 5 4' });
+    el(s, 'text', { x: mid, y: Y(top) - 9, 'text-anchor': 'middle', class: last ? 'hot' : 'heavy', style: last ? 'font-size: 24px' : '' }, one(v));
+    el(s, 'text', { x: mid, y: 238, 'text-anchor': 'middle', class: last ? 'hot' : total ? 'heavy' : '', style: 'font-size: 16px' }, name); el(s, 'text', { x: mid, y: 262, 'text-anchor': 'middle', class: last ? 'hot' : 'faint' }, (Math.abs(v) / list[0][1] * 100).toFixed(1) + '%');
+  });
+  el(s, 'line', { x1: 66, x2: 930, y1: foot, y2: foot, class: 'cut' }); el(s, 'text', { x: 0, y: 262, class: 'faint' }, list[0][0] + ' 대비'); el(s, 'text', { x: 0, y: 20, class: 'faint' }, DATA.profitUnit);
+})();
+
+/* 위험 전개도. 면 하나 140 x 142. 두 단계의 합이 클수록 밝은 면. 한 면에 여럿이면 옆으로 놓고, hot은 크게 */
+(function risk() {
+  const s = board('risk', 500, 520, '위험 매트릭스'), names = ['낮음', '중간', '높음'], bold = 'font-weight: 700';
+  ['M66,30L86,4H466L486,30Z', 'M66,456L86,482H466L486,456Z', 'M66,30L6,54V432L66,456Z'].forEach(d => el(s, 'path', { d, fill: '#B3BB76' }));
+  for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) el(s, 'rect', { x: 66 + a * 140, y: 314 - b * 142, width: 140, height: 142, fill: `var(--${['olive-face', 'board-dim', 'board'][Math.max(0, a + b - 2)]})` });
+  el(s, 'path', { class: 'crease', d: 'M206,30V456M346,30V456M66,172H486M66,314H486' }); el(s, 'rect', { class: 'cut', x: 66, y: 30, width: 420, height: 426 });
+  names.forEach((name, k) => { el(s, 'text', { x: 136 + k * 140, y: 475, 'text-anchor': 'middle', style: bold }, name); el(s, 'text', { x: 36, y: 390 - k * 142, 'text-anchor': 'middle', style: bold }, name); });
+  el(s, 'text', { x: 276, y: 508, 'text-anchor': 'middle', class: 'heavy' }, '가능성'); el(s, 'text', { x: 36, y: 24, 'text-anchor': 'middle', class: 'heavy' }, '영향');
+  DATA.risks.forEach(item => {
+    const [name, a, b, hot] = item, mates = DATA.risks.filter(k => k[1] === a && k[2] === b), same = mates.filter(k => !k[3] === !hot), k = same.indexOf(item), lines = Math.ceil(same.length / 3), line = Math.floor(k / 3), inLine = Math.min(3, same.length - line * 3), mixed = same.length < mates.length;
+    const x = 66 + a * 140 - 70 + (k % 3 - (inLine - 1) / 2) * (hot ? 64 : 44), y = 456 - b * 142 + 71 + (line - (lines - 1) / 2) * 40 + (mixed ? (hot ? -30 : 34) : 0), w = hot ? 60 : 40, h = hot ? 48 : 34;
+    el(s, 'rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, fill: hot ? 'var(--plum)' : 'var(--leaf-ink)' }); el(s, 'text', { x, y: y + 6, 'text-anchor': 'middle', class: 'on-plum', style: hot ? 'font-size: 20px' : '' }, name);
+  });
+})();
+
+/* 장 넘김: 화살표, 스페이스, PageUp과 PageDown, Home과 End, 무대 좌우 누르기 */
+(function pager() {
+  const stage = document.querySelector('.sl-frame'), pages = Array.from(stage.querySelectorAll('.slide'));
+  const last = pages.length - 1, typing = 'input, textarea, select, [contenteditable="true"]';
+  let at = 0;
+  window.showSlide = n => { at = Math.min(last, Math.max(0, n)); pages.forEach((p, k) => p.classList.toggle('active', k === at)); };
+  const jump = { ArrowRight: () => at + 1, ArrowDown: () => at + 1, PageDown: () => at + 1, ' ': () => at + 1, ArrowLeft: () => at - 1, ArrowUp: () => at - 1, PageUp: () => at - 1, Home: () => 0, End: () => last };
+  document.addEventListener('keydown', ev => {
+    if (!jump[ev.key] || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest?.(typing)) return;
+    if (ev.key === ' ' && ev.target.closest?.('button, a')) return;
+    ev.preventDefault(); window.showSlide(jump[ev.key]());
+  });
+  stage.addEventListener('click', ev => {
+    if (ev.target.closest('.sl-fs, a, button, [role="button"], ' + typing)) return;
+    const box = stage.getBoundingClientRect(); window.showSlide(at + (ev.clientX > box.left + box.width / 2 ? 1 : -1));
+  });
+})();
+</script>
 <!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
 <div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
   <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">

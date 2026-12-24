@@ -1,11 +1,11 @@
 {
   "slug": "black-yellow",
   "name": "브랜드 리뉴얼 제안",
-  "tagline": "흑색 바탕에 황색 글자를 쓴 고대비 디자인입니다. 재단선과 스펙 머리로 디자인 스튜디오의 제안서 인상을 만듭니다.",
+  "tagline": "먹색과 종이빛 장에 꿀빛 노랑 하나로 강조하고, 비중과 개수를 육각형 벌집 칸으로 세어 읽는 제안서입니다.",
   "mood": [
-    "강렬한",
-    "그래픽적인",
-    "현대적인"
+    "선명한",
+    "단단한",
+    "그래픽적인"
   ],
   "occasion": [
     "스튜디오 소개서",
@@ -16,17 +16,17 @@
   "tone": [
     "대담한",
     "명료한",
-    "현대적인"
+    "담백한"
   ],
   "formality": "medium",
   "density": "high",
   "palette": {
-    "bg": "#1c1c1c",
-    "bg_alt": "#272724",
-    "fg": "#f5d200",
-    "accent": "#f5d200",
-    "bg_light": "#f5d200",
-    "description": "near-black canvas with one signature electric-yellow that doubles as foreground type AND accent; reverses to yellow-paper mode for breathing room"
+    "bg": "#15130F",
+    "bg_alt": "#231F18",
+    "fg": "#FFFBEF",
+    "accent": "#FFC21A",
+    "bg_light": "#FFFBEF",
+    "description": "따뜻한 먹색 바탕과 흰 종이빛 바탕을 번갈아 쓰고, 꿀빛 노랑 하나로 강조함. 비교 대상과 보조 글자는 회갈색임."
   },
   "typography": {
     "family": "Pretendard Variable",
@@ -38,6 +38,9 @@
   "slide_count": 18,
   "navigation": "inline keyboard handler",
   "aliases": [
-    "Studio"
+    "벌집 제안서",
+    "브랜드 리뉴얼 제안서",
+    "리브랜딩 제안",
+    "육각형 템플릿"
   ]
 }

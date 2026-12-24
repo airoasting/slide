@@ -1,11 +1,11 @@
 {
   "slug": "bw-typo",
   "name": "흑백 리서치 리포트",
-  "tagline": "아이보리 지면에 먹 한 색으로 원장 머리, 근거 띠, 대괄호 각주를 갖춘 리서치 보고서 디자인입니다. 사용자 리서치 종합, 화이트페이퍼, 정책 보고에 적합합니다.",
+  "tagline": "흰 면과 먹 면이 수직 경계에서 만나고 경계를 건너는 큰 글자가 흑백으로 뒤집히는 리서치 보고서 디자인입니다.",
   "mood": [
-    "절제된",
-    "중립적인",
-    "담백한"
+    "또렷한",
+    "힘 있는",
+    "절제된"
   ],
   "occasion": [
     "사용자 조사 보고",
@@ -23,12 +23,11 @@
   "formality": "high",
   "density": "high",
   "palette": {
-    "bg": "#fafadf",
-    "bg_alt": "#f2f2d2",
-    "bg_cream": "#f5f0e4",
-    "fg": "#1a1a16",
-    "fg_2": "#5e5e54",
-    "description": "ivory paper with ink-black type and four grey chart steps; no hue at all; emphasis by weight, solid ink fills and hatching"
+    "bg": "#F7F8F9",
+    "fg": "#0E1013",
+    "fg_2": "#555B63",
+    "rule": "#878E96",
+    "description": "차가운 흰 면과 먹 면, 회색 두 단계만 씀. 색 대신 흑백 반전으로 강조함."
   },
   "typography": {
     "family": "Pretendard Variable",
@@ -36,10 +35,12 @@
   },
   "scheme": "light",
   "best_for": "사용자 리서치 종합, 화이트페이퍼, 장문 보고서, 학술·정책 브리프, 자문 보고서처럼 글과 숫자 중심의 문서에 적합함.",
-  "avoid_for": "사진이나 색으로 분위기를 전달하는 발표에는 맞지 않음. 색은 먹 한 가지만 사용함.",
+  "avoid_for": "사진이나 색으로 분위기를 전달하는 발표에는 맞지 않음. 색은 흰 면과 먹, 회색 두 단계만 사용함.",
   "slide_count": 18,
-  "navigation": "inline keyboard handler",
+  "navigation": "window.showSlide, 화살표, Home, End",
   "aliases": [
-    "Monochrome"
+    "흑백 반전 보고서",
+    "흑백 타이포",
+    "흑백 리서치"
   ]
 }

@@ -1,69 +1,37 @@
-# Agent Instructions
+# 덱 제작 안내 (에이전트용)
 
-You are an agent working with the **slide library** (created and maintained by AI Roasting). Your job is to take a user's brief and produce a finished HTML deck by **picking the right template, cloning it, and replacing the placeholder content with the user's real content**.
-
-This document is your operating manual. Read it once at the start of any deck-building task.
+This repo is a Korean business slide library by AI Roasting: 50 HTML templates and 50 charts. When someone asks for a deck, choose a template that suits the meeting, copy it, and fill it with their material. The sections below cover choosing, building, checking and delivering, in that order.
 
 ---
 
-## 1. The full workflow
-
-For every deck-building request, follow this exact sequence. Do **not** skip the clarifying step or the preview step.
+## 1. From request to finished deck
 
 ### Step 0. If the user names a template, skip the picking
 
 If the user names a template or a style ("전략 컨설팅 스타일로", "전략 컨설팅 보고서로"), look the name up in `docs/index.json` against `slug`, `name` and `aliases`. If exactly one template matches, skip Steps 1 to 4 and go straight to Step 5 with it. If several match or none does, start at Step 1. If the user names a real consulting firm's style, treat it as "전략 컨설팅 스타일" (consulting-deck) and never write the firm's name into the deck.
 
-### Step 1. Ask the user about occasion and mood
+### Step 1. Settle the meeting and the impression
 
-Before reading any files, ask the user:
+Two facts decide the template: who will sit in the room to decide what, and how the deck should come across (dry and numeric, warm, loud, calm). Take whatever the request already says. If one of the two is missing, ask for both in a single short message, in the user's language, and wait. If the user says to just go ahead, assume the most likely meeting, say what you assumed, and continue.
 
-> "Two quick questions before I pick a template:
-> 1. **What's the occasion?** (e.g. founder pitch, research synthesis, brand manifesto, classroom kickoff, etc.)
-> 2. **What mood / vibe do you want?** (e.g. confident & punchy, quiet & literary, warm & playful, dark & moody, etc.)"
+### Step 2. Shortlist three
 
-Wait for the user's answer. Do not pick yet. Even if the brief seems obvious, still ask. The user's **taste** often surprises in ways no inferred brief can capture.
+`docs/index.json` lists every template with the fields explained in §2. Choose three that would each work for this meeting but look nothing alike: the safest fit, a second one with a different density or temperature, and one the user would not have thought of. The files are under `docs/templates/<slug>/`.
 
-### Step 2. Read `index.json` and pick 3 candidates
+### Step 3. Make three covers with the real title
 
-Read `index.json` in the `docs/` folder (`docs/index.json`); the templates themselves live under `docs/templates/<slug>/`. Match the user's stated occasion + mood against each template's `mood`, `tone`, `best_for`, and `formality`. **Pick three templates** whose tones genuinely fit. The three should be **different enough from each other** that the user has a real choice, e.g. don't pick three editorial templates if the brief is editorial; pick one editorial, one warmer alternative, and one wildcard that re-interprets the brief.
+Copy each candidate's folder into a scratch folder such as `previews/`, keep only its cover, and put in the user's own title, subtitle, company, presenter and date. A cover with sample text tells the user nothing, so never show one. Each file has to open without the rest of the repo.
 
-### Step 3. Build a title-slide preview of each candidate
+### Step 4. Let the user choose
 
-For each of the 3 candidates:
+Open the three covers in the browser (`open` on macOS). List the names, one line on how each feels, and each file path, then ask which one to use.
 
-1. Read the template's `template.html` to learn its visual system.
-2. Take the **first slide only** (the cover / title slide of that template).
-3. Replace the placeholder content with **the user's actual deck topic / title / subtitle / author / date**: i.e., make this preview real, not generic.
-4. Save the preview as a standalone HTML file in a temp folder, e.g. `previews/01-<slug>.html`. Keep all sibling assets (`styles.css`, `deck-stage.js`, etc.) the template needs so the preview opens correctly.
+### Step 5. Fill the chosen template
 
-These three preview files should be self-contained. Opening any of them shows that template's title slide, populated with the user's real content.
-
-### Step 4. Open all 3 previews in the browser, send paths to user
-
-Open each of the 3 preview files in the browser using `open <path>` (macOS). Then send the user a message like:
-
-> "Three options to compare:
->
-> 1. **<Template A>**: <one-line tone description>
->    `/path/to/previews/01-template-a.html`
-> 2. **<Template B>**: <one-line tone description>
->    `/path/to/previews/02-template-b.html`
-> 3. **<Template C>**: <one-line tone description>
->    `/path/to/previews/03-template-c.html`
->
-> Which one feels right?"
-
-Wait for the user to pick.
-
-### Step 5. Build the full deck in the chosen template
-
-Once the user picks:
-
-1. Clone the chosen template's full folder into the user's project workspace.
-2. **Run Step 5.5 (copy gate) on the final headlines, subtitles and body copy first.** Only then adapt every slide per the rules in §3 (preserve / replace / extend).
-3. If the user's deck needs more slides than the template's demo holds, duplicate existing layouts to fit; if it needs fewer, drop slides from the bottom. Update page-number labels.
-4. **If a slide needs a layout the template doesn't have, design it from scratch using the template's design system**: same fonts, same color palette, same decorative vocabulary, same spacing rhythm, same component grammar. Do not bail back to the user; do not pick a different template; do not import a new visual language. The new slide should look like a natural extension of the template, not a graft. (See §5: designing missing layouts.)
+1. Copy the template folder next to the user's project files. Leave the one in this repo untouched.
+2. Write the storyline and all copy first and pass it through Step 5.5. Then place it in the HTML under the rules in §3.
+3. Match the number of slides to the story, not to the sample. Repeat a layout when there is more to say, and cut slides that have nothing to say.
+4. When no layout fits a message, draw a new one in the same visual language (§5) and keep going without asking.
 
 ### Step 5.5. Korean copy gate (before assembling HTML)
 
@@ -83,15 +51,9 @@ No page numbers inside slides (no `04 / 10`, no chapter numbers that mirror slid
 
 Measure it: `python3 ~/.claude/skills/korean/scripts/count-patterns.py <deck.html>`, or before assembly pipe the copy as text with `--genre slide`, prefixing every headline line with `#` (lines without `#` count as body). Target: zero gate violations (two-clause headline, headline over 40 chars, body sentence over 60, personification, metaphor subject) and zero 치명. Coinage candidates are a reference signal you check by eye. Fix the three worst lines it prints, re-measure, and include the score plus the three worst lines as before → after pairs in your final message. If 치명 remain after two passes, or the user asks for it, invoke the `korean` skill with "슬라이드 카피 윤문" for the full BLACK + four-critic pass.
 
-### Step 6. Open the final deck in the browser, send the file path
+### Step 6. Hand it over
 
-Open the finished deck with `open <path>`. Send the user a message like:
-
-> "Done. Your deck is at `/path/to/deck/template.html`. Opened it in your browser.
->
-> [One line about what you did and any caveats.]"
-
-This applies to **every artifact you produce**: preview files, intermediate iterations, final deck. Always open it, always send the path.
+Open the finished file and report as described in §7.
 
 ---
 
@@ -101,115 +63,76 @@ This manual is for agents using the repo as a skill. Read `template.html` (the d
 
 ---
 
-## 2. What's in `index.json`
+## 2. Fields in `docs/index.json`
+
+`templates` is an array of objects such as this one (shortened):
 
 ```jsonc
 {
-  "schema_version": 1,
-  "template_count": 50,
-  "templates": [
-    {
-      "slug": "neon-yellow",
-      "name": "스타트업 실적 발표",
-      "tagline": "Editorial neo-brutalism with a single neon yellow accent on off-white paper.",
-      "mood": ["confident", "punchy", "editorial", "modern"],
-      "occasion": ["product launch", "design review", "founder pitch", ...],
-      "tone": ["bold", "minimal", "design-led", "graphic"],
-      "formality": "medium",
-      "density": "high",
-      "scheme": "light",
-      "best_for": "Anything that should feel confident and editorial-graphic ...",
-      "avoid_for": "Contexts that need to feel quiet, traditional, or warm ...",
-      "slide_count": 12
-    },
-    ...
-  ]
+  "slug": "abacus-report",      // folder name under docs/templates/
+  "name": "스타트업 실적 발표",    // name on the site
+  "aliases": ["..."],           // other names a user may call it by
+  "tagline": "...",             // one-sentence description
+  "mood": ["..."], "tone": ["..."], "occasion": ["..."],
+  "formality": "medium", "density": "medium", "scheme": "light",
+  "best_for": "...", "avoid_for": "...",
+  "slide_count": 10
 }
 ```
 
-Field definitions:
+- `best_for` and `avoid_for` carry the most weight. They say which meeting the template suits and where it would look out of place.
+- `mood` and `tone` say how it comes across and how its copy sounds. Compare them with the impression from Step 1.
+- `formality` guards against embarrassment: warn the user before putting a `low` template in front of a board.
+- `density` should follow the material. Many tables call for `high`, a talk with one line per slide for `low`.
+- `scheme` settles light or dark when the room or the user has a preference; `mixed` alternates both.
+- `occasion` gives examples only. A meeting missing from the list can still be a good match.
+- `slide_count` is the length of the sample, not a limit.
 
-| field | how to use it |
-|---|---|
-| `mood` | emotional adjectives. Match against the user's **feeling** keywords. |
-| `occasion` | example use cases. Useful as soft signal, not a hard filter. |
-| `tone` | voice / personality. Match against descriptors like "playful", "serious", "literary". |
-| `formality` | `low` / `medium-low` / `medium` / `medium-high` / `high`. Sanity-check against the user's audience. |
-| `density` | how much content per slide the template can hold. Match against the user's content volume. |
-| `scheme` | `light` / `dark` / `mixed`. Hard signal if the user explicitly wants light or dark. |
-| `best_for` | the **feeling** + example contexts. Lead with this when narrating your pick. |
-| `avoid_for` | tone **clashes**, soft warning, not a veto. |
-| `slide_count` | size of the demo deck. Hint for how many layouts the template demonstrates. |
-
-You only need a deeper read of a template's actual HTML/CSS once you've shortlisted it.
+Open a template's HTML only after it has made the shortlist.
 
 ---
 
-## 3. How to adapt a chosen template
+## 3. Working inside a template
 
-Once you've cloned the template's folder into the user's workspace, follow these rules.
+### What stays as it is
 
-### Always preserve (these ARE the design system)
+- The `:root` colors, the Pretendard font, the type sizes and the grid positions. These make fifty templates look like fifty templates.
+- The motif and its meaning. In most templates the drawing is the chart: one bead, tag or swatch stands for a fixed amount. Redraw it from the new numbers so that counts and lengths still match the data.
+- Class names, the `data-hd` marks, and the drawing functions fed by `DATA`.
+- **The 16:9 stage and the control bar.** Every template is 16:9 regardless of window shape, and the area outside the stage is black on screen. Every template shows the same bottom-right control bar: prev, page count (`3 / 10`), next, a divider, fullscreen (also arrow keys and F). Templates wrap the body in `<div class="sl-frame">` (styled by `<style id="sl-169">`) and carry the shared `<div class="sl-fs sl-nav">` block (style plus script) just before `</body>`; it moves the page background into the stage, paints the outside black, and counts visible `.slide` (or `section`) elements itself. Keep both unchanged. Size new content in `cqw`/`cqh` (stage units), never `vw`/`vh` (window units), or it will overflow the stage when the window is not 16:9. On screen the control-bar code stacks every slide vertically in its own 16:9 cell so the deck scrolls like a page, with a gap between slides; fullscreen (button or F) switches to one-slide presentation at the slide in view. For this to work, each deck exposes `window.showSlide(i)` (0-based, updates the deck's current index, clears any transition lock), and everything a slide shows lives inside that slide element.
 
-- **Fonts.** Whatever the template imports from Google Fonts or declares in `font-family`, keep it. Never substitute.
-- **Color palette.** All `:root` CSS variables and color values. Never recolor.
-- **Layout grid.** The grid columns, the absolute positioning, the flex hierarchies. Don't restructure.
-- **Slide-level CSS classes** (e.g. `.s-toc`, `.slide--quote`, `.layout-cover`). These carry the visual identity.
-- **Decorative elements**: corner brackets, paper grain, geometric shapes, illustrated SVGs, hand-drawn doodles. They are part of the system, not optional ornament.
-- **The navigation runtime**: whether it's `deck-stage.js`, an inline keyboard handler, scroll-snap, or nothing. Whatever the template uses, keep using.
-- **The 16:9 stage and the control bar.** Every template is 16:9 regardless of window shape, and the area outside the stage is black on screen. Every template shows the same bottom-right control bar: prev, page count (`3 / 10`), next, a divider, fullscreen (also arrow keys and F). Templates with `deck-stage.js` scale a 1920×1080 canvas and draw that bar themselves. All other templates wrap the body in `<div class="sl-frame">` (styled by `<style id="sl-169">`) and carry the shared `<div class="sl-fs sl-nav">` block (style plus script) just before `</body>`; it moves the page background into the stage, paints the outside black, and counts visible `.slide` (or `section`) elements itself. Keep both unchanged. Size new content in `cqw`/`cqh` (stage units), never `vw`/`vh` (window units), or it will overflow the stage when the window is not 16:9. Deck-stage templates are drawn in px at 1920×1080. On screen the control-bar code (or `deck-stage.js`) stacks every slide vertically in its own 16:9 cell so the deck scrolls like a page, with a gap between slides; fullscreen (button or F) switches to one-slide presentation at the slide in view. For this to work, each deck exposes `window.showSlide(i)` (0-based, updates the deck's current index, clears any transition lock), and everything a slide shows lives inside that slide element.
+### What must be replaced
 
-### Always replace (this is the user's content)
+- Every company, person, date, number and sentence. All sample content is fictional, and one leftover sample figure discredits the deck.
+- `AI ROASTING` and `Slide Library` marks: put the user's name or logo there, or remove the element.
+- Chart values in `DATA`, the labels written near the chart, and the `출처:` line under it.
+- Picture slots: use the user's image at the same size. Without an image, choose a layout that needs none.
 
-- **Headlines**: `<h1>`, `<h2>`, `<h3>`, etc.
-- **Body copy**: `<p>`, list items, captions.
-- **Numbers and stats**: placeholder values like `47%`, `2.4M`, `+142%`.
-- **Names, dates, attributions**: author names, citation lines, "May 2026" placeholders.
-- **Section labels and chrome text**: the `[Topic]`, `[Year]`, `[Studio]`, etc. tokens that templates use as authored placeholders.
-- **Brand marks**: the `AI ROASTING` and `Slide Library` marks are samples. Replace them with the user's company name or logo, or delete the element if they have none.
-- **Image placeholders**: replace `<div class="img-placeholder">Image Placeholder</div>` or `<img src="placeholder.jpg">` with the user's real image, **at the same dimensions**.
+### Changing the number of slides
 
-### Adding more slides (existing layout)
-
-If the user has more content than the template's demo deck holds, duplicate an existing slide of the most appropriate layout and replace its content. Update page-number labels (`NN / TT`).
-
-### Removing slides
-
-Drop slides from the bottom if the user doesn't need them. Update page-number labels.
+Copy a whole `<section class="slide">` and give it its own `data-id`, or delete one. Only the first slide carries `active`. The control bar counts slides by itself, so there is no page number to edit.
 
 ---
 
-## 4. Tone-first matching
+## 4. Choosing by impression, not by industry
 
-Templates have **tones**, not industries. The `best_for` and `avoid_for` fields describe how a template **feels**, not what industry it belongs to.
+A template belongs to a way of speaking, not to a sector. A hospital and a game studio can use the same one if both want to sound calm and exact. So:
 
-This means: **a confident editorial deck can carry a tech talk** if the user wants to feel design-led. **A playful pastel deck can carry a finance review** if the user is intentionally rejecting the formal-finance look. The user's taste wins.
-
-When matching:
-
-- **Lead with `mood` + `tone` + `best_for`.** Match the **feeling** the user wants.
-- **Treat `avoid_for` as a soft warning, not a hard rule.** If the user has explicitly asked for the look that a template's `avoid_for` flags against, the user wins.
-- **Use `formality` and `density` to sanity-check**: a low-formality template for a senior board presentation is probably the wrong call regardless of tone overlap, and you should flag that to the user.
-- **Don't over-fit on `occasion`.** That field is example contexts, not the canon list.
-- **In Step 1, ask about tone, not industry.** Good question: "Should this feel polished and authoritative, or warm and design-led?" Bad question: "Is this for finance or tech?"
+- Ask what the audience should feel and decide, not which industry it is.
+- When the user picks a look that `avoid_for` warns about, mention the risk once and respect the choice.
+- When two candidates tie, take the one whose density matches the amount of material.
 
 ---
 
-## 5. Designing missing layouts (extending a template)
+## 5. Drawing a layout the template does not have
 
-Some user briefs require a slide layout the chosen template doesn't include, e.g., a comparison table when the template only has process-flow and stat-grid layouts. In that case **design the missing slide using the template's existing design system**. Do not bail. Do not pick a different template. Do not import a new visual language.
+Name the one thing the slide has to show, then build it from parts already in the deck.
 
-The rules:
-
-- **Same fonts.** Use the same `font-family` declarations the template uses for h1 / h2 / body / mono. Same weights, same letter-spacing, same line-heights.
-- **Same color palette.** Use the existing `:root` CSS variables. If the new layout needs a "warning" or "highlight" color and one isn't in the palette, pick the closest existing accent rather than introducing a new hex.
-- **Same decorative vocabulary.** If the template uses corner brackets, paper grain overlays, hand-drawn doodles, geometric shapes, etc., your new slide should use the same vocabulary. A bare slide with no decoration in a template full of ornament will look broken.
-- **Same spacing rhythm.** If the template uses `padding: 64px` on its slides, your new slide does too. If it uses an 8-column grid with 24px gutter, so do you.
-- **Same component grammar.** If the template's stat cards use a specific structure (large number → label → description → mono caption), reuse that structure for new stat-like elements rather than inventing a different one.
-- **Same chrome.** Top label / bottom page-number / corner mark, match whatever the rest of the deck shows.
-- **Same navigation behavior.** A new slide must integrate with the template's existing nav (deck-stage / inline keyboard / scroll-snap). Add it as a sibling section / div in the same way existing slides are structured.
-
-A good test: open your new slide between two existing slides in the deck. If it visibly **belongs** (same fonts, same colors, same decorations, same rhythm), you've succeeded. If it looks like a different template grafted on, you've failed; redo it.
+- Colors come from the existing variables. For a warning or a highlight, use the accent that is there.
+- Text sizes, weights and line heights are copied from the nearest existing element of the same role.
+- Margins, the title position and the top and bottom lines of the content area are the same as on the neighbouring slides.
+- Boxes, rules, labels and pictures follow the motif. A plain rectangle among beads or tags stands out as a mistake.
+- Put the slide between its neighbours and look at all three. If the new one is easy to pick out, revise it.
 
 ### 5.1 Charts and visuals
 
@@ -233,27 +156,22 @@ Data decks fail when every insight gets the same bar chart and nothing tells the
 
 ---
 
-## 6. Common pitfalls (design)
+## 6. Mistakes to avoid
 
-- **Don't build from `prompt.md` alone.** `prompt.md` describes the rules; the design lives in `template.html`. Always clone `template.html` and replace content. Rebuilding from the prompt gets the palette and fonts right but the layouts, components and decoration wrong.
-- **Don't substitute fonts.** "Inter is similar enough", no, the typography is the design system. If the original Cormorant Garamond doesn't load, fix the import, don't replace the family.
-- **Don't recolor.** Even small accent shifts break the palette's harmony.
-- **Don't combine layouts from different templates.** Each template is a closed visual system. Mixing slide A from `rough-grid` with slide B from `neon-yellow` will look amateur. (This is **different** from §5: extending one template is fine; mashing two templates is not.)
-- **Don't strip "extra" decoration thinking it's noise.** Corner brackets, paper grain, SVG ornaments, they are part of the identity.
-- **Don't try to "modernize" old templates**: they're working as designed. If a template feels dated, pick a different template, don't edit the existing one.
+- Building from `prompt.md` alone. It holds the rules, while the drawing lives in `template.html`. Start from a copy of the HTML.
+- Taking a slide from one template and a slide from another. Pick one template and extend it.
+- Changing a color or a font because it seems close enough. If the look is wrong for the user, change the template.
+- Deleting parts of the motif to make room. Cut words instead.
+- Shrinking text until it fits. Shorten the sentence or split the slide.
 
 ---
 
-## 7. Output contract
+## 7. Delivery
 
-After **every artifact** you produce (title-slide previews, intermediate iterations, the final deck), do both of these:
+Whenever you produce a file, open it in the browser and give its absolute path on a line of its own. With the final deck, add in a few lines:
 
-1. **Open the file in the browser.** Use `open /absolute/path/to/file.html`. Don't just announce it; actually open it.
-2. **Send the user the absolute file path** in your message, on its own line, formatted as a path so it's clickable.
+- which template you used and why it suits this meeting,
+- the Step 5.5 result: score, gate violations, and the three worst lines before and after,
+- anything the user should check, such as assumed figures or slides you drew yourself.
 
-For the final deck, also include:
-- A one-line note about which template you picked and why (the **tone match**).
-- The copy-gate result from Step 5.5: score, gate violations, and the three worst lines as before → after pairs.
-- Any caveats (e.g., "I designed slides 4 and 7 from scratch using the template's design system since you needed a comparison table and a 4-column timeline that the demo deck didn't include").
-
-Do not narrate every step you took. The user wants the artifact + the path + a one-line rationale, not a transcript.
+Leave out the work log.

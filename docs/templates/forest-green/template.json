@@ -1,11 +1,11 @@
 {
   "slug": "forest-green",
   "name": "브랜드 전략 제안",
-  "tagline": "짙은 숲 녹색과 크림색 장을 번갈아 쓰고 빨강 하나로 결론을 짚는 디자인입니다. 나이테 진행 표시와 빨간 줄기 괘선이 장의 흐름을 이끌어 브랜드 전환, 자문 보고에 적합합니다.",
+  "tagline": "위에서 내려다본 전나무 숲과 등고선 위에 노란 우듬지 하나로 결론을 짚어 주는 디자인입니다.",
   "mood": [
-    "자연스러운",
+    "깊은 숲 같은",
     "차분한",
-    "성숙한"
+    "단단한"
   ],
   "occasion": [
     "지속가능성 보고",
@@ -21,12 +21,12 @@
   "formality": "medium-high",
   "density": "medium",
   "palette": {
-    "bg": "#192b1b",
-    "bg_alt": "#213824",
-    "fg": "#d4cfbf",
-    "accent": "#c8524a",
-    "bg_light": "#e8e4d6",
-    "description": "deep forest green canvas with warm bone type and a single rust-red accent; alternate cream-paper mode for breathing room"
+    "bg": "#0C3B2E",
+    "bg_alt": "#124838",
+    "fg": "#E6EFD9",
+    "accent": "#F0A81C",
+    "bg_light": "#EAF0E0",
+    "description": "전나무 청록 녹색과 이끼빛 옅은 장, 연둣빛 보조색에 열매 노랑 하나를 강조로 씀"
   },
   "typography": {
     "family": "Pretendard Variable",
@@ -38,6 +38,9 @@
   "slide_count": 17,
   "navigation": "inline keyboard handler",
   "aliases": [
-    "Grove"
+    "숲 지도",
+    "우듬지와 등고선",
+    "브랜드 전환 제안",
+    "경영회의 승인 요청"
   ]
 }
