@@ -12,6 +12,10 @@
 
 [Browse the gallery](https://slide.airoasting.com/) · [Explore the charts](https://slide.airoasting.com/charts/) · [Agent instructions](./AGENTS.md) · [Skill](./SKILL.md) · [한국어 사용법](#한국어-사용법)
 
+### Try it without installing anything
+
+[Open a sample consulting deck in your browser](https://slide.airoasting.com/templates/consulting-deck/template.html) or [download its complete design prompt](https://slide.airoasting.com/templates/consulting-deck/prompt-bundle.md). Attach the prompt to your AI assistant with your own topic and ask for a deck using that design. No repository clone is needed for this route.
+
 ### Try it with your coding agent
 
 Paste this example into your agent. The original template examples and gallery are in Korean; specify the language you want for the final deck.
