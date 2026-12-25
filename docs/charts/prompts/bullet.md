@@ -2,10 +2,10 @@
 
 아래 완성 HTML과 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
 
-- 쓰임: 달성률을 한 축에서 비교하고, 남고 모자란 금액을 이어 붙여 전체 부족분이 어디서 났는지 보여 주는 차트
+- 쓰임: 목표를 홈으로 파고 실적을 끼워, 비어 남은 넓이로 모자란 금액을 읽는 차트
 - 잘 맞는 경우: 목표가 있는 KPI 여러 개를 좁은 자리에 모아 볼 때 잘 맞습니다.
 - 맞지 않는 경우: 목표가 정해져 있지 않을 때는 맞지 않습니다. 이때는 막대 차트가 낫습니다.
-- 엑셀 기본 차트와 다른 점: 달성률 옆에 남고 모자란 금액을 이어 붙여, 전체 부족분이 어느 항목에서 났는지 보인다. 누가 물으면 이대로 답한다.
+- 엑셀 기본 차트와 다른 점: 목표를 선이 아니라 홈으로 판다. 홈의 높이가 금액이라 비어 남은 넓이가 곧 모자란 돈이다. 누가 물으면 이대로 답한다.
 
 ## 내 데이터의 모양
 
@@ -21,7 +21,7 @@
 - 부록의 완성 HTML을 옮기고 spec과 head의 title만 내 데이터로 바꾼다. "그리는 코드"와 style은 줄이거나 고치지 않는다(슬라이드에 넣을 때, 색을 바꿀 때, 음수가 있을 때만 아래 안내대로 바꾼다). 눈금, 비율, 라벨 자리, 화면 크기에 맞춘 배치는 코드가 계산한다.
 - 데이터의 필드 이름을 바꾸면 encoding도 함께 바꾼다. 지금은 label은 채널, value는 실적, target은 목표, sum은 합계이다.
 - 단위는 options.unit에 적는다. highlight에는 예시와 같은 종류의 이름(항목이면 항목, 계열이면 계열)을 데이터와 똑같이 적는다. 결론이 전체 합계나 추세라면 거기에 가장 크게 영향을 준 이름을 고른다.
-- 행은 22개까지 그대로 들어간다. 행이 많으면 실적과 목표가 막대 오른쪽 칸으로 옮겨진다. 더 많으면 #chart의 height를 한 행에 20px씩 늘린다. 행마다 실적과 목표를 넣으면 달성률은 코드가 계산한다. 합계 행에는 합계를 true로 적고 맨 끝에 둔다. 넓은 화면에서는 항목마다 남고 모자란 금액이 이어져 합계의 차이와 만난다. 목표가 없는 항목은 목표를 null로 둔다. 합계의 실적과 목표는 목표가 있는 항목만 더하고, 뺀 항목을 부제에 적는다. 그래서 내 표의 합계와 달라지면 바뀐 까닭을 답변에 적는다. 100%에 조금 못 미치는 값을 100%로 올려 적지 않는다. 모자란 금액은 코드가 계산해 빗금 위에 적는다. 실적이 음수인 항목도 숫자를 그대로 넣는다. 달성률 대신 "적자"와 모자란 금액이 나온다.
+- 항목이 8개 이하이고 항목마다 목표가 있으면 홈에 끼우는 꼴로, 그보다 많거나 목표가 빈 항목이 있으면 달성률 막대로 그려진다. 홈의 높이가 목표 금액이라 빈 홈의 넓이가 모자란 금액이다. 행은 22개까지 그대로 들어간다. 행이 많으면 실적과 목표가 막대 오른쪽 칸으로 옮겨진다. 더 많으면 #chart의 height를 한 행에 20px씩 늘린다. 행마다 실적과 목표를 넣으면 달성률은 코드가 계산한다. 합계 행에는 합계를 true로 적고 맨 끝에 둔다. 목표가 없는 항목은 목표를 null로 둔다. 합계의 실적과 목표는 목표가 있는 항목만 더하고, 뺀 항목을 부제에 적는다. 그래서 내 표의 합계와 달라지면 바뀐 까닭을 답변에 적는다. 100%에 조금 못 미치는 값을 100%로 올려 적지 않는다. 모자란 금액은 코드가 계산해 적는다. 실적이 음수인 항목도 숫자를 그대로 넣는다. 달성률 대신 "적자"와 모자란 금액이 나온다.
 
 ## 숫자를 다루는 법
 
@@ -236,7 +236,31 @@ function wrap(s, width, size = 13, weight = 600, max = 2) {
   (wrap.cut ??= []).push([cut[max - 1], String(s)]);
   return cut;
 }
-function bullet(c) {
+function bullet(c) { return grooves(c) ?? rateBars(c); }
+function grooves(c) {
+  const { w, h, rows, e, u } = c, sum = rows.find(r => r[e.sum]), own = rows.filter(r => !r[e.sum]), goal = total(own.map(r => r[e.target])), rate = r => r[e.value] / r[e.target] * 100;
+  if (own.length < 2 || own.length > 8 || own.some(r => !(r[e.target] > 0) || r[e.value] == null || r[e.value] < 0) || sum && (sum[e.value] == null || Math.abs(goal - sum[e.target]) > goal * .002)) return null;
+  if (w < 480) c.room(330);
+  const top = 30, foot = sum ? 62 : 6, H = h - top - foot, left = Math.min(w * .26, Math.max(...rows.map(r => textWidth(r[e.label], 14, 800))) + 14), high = r => H * r[e.target] / goal;
+  if (own.some(r => high(r) < 26) || own.some(r => rate(r) > 180)) return null;
+  const x = scale(0, Math.max(100, ...own.map(rate)), left, w - 58 - Math.max(0, ...own.filter(r => rate(r) > 100).map(r => textWidth(gap(r[e.value] - r[e.target]), 13, 800) + 8))), lack = total(own.map(r => Math.max(0, r[e.target] - r[e.value]))), over = total(own.map(r => Math.max(0, r[e.value] - r[e.target])));
+  c.key(['note', '홈의 높이는 목표 금액'], lack > 0 && ['paper', '빈 홈: 못 채운 금액'], over > 0 && ['ink', '홈 밖: 넘친 금액']);
+  let y = top;
+  const body = own.map(r => {
+    const t = high(r), Y = y, on = hot(c, r[e.label]), v = r[e.value], g = r[e.target], p = rate(r), miss = gap(+(v - g).toFixed(6), u), short = gap(+(v - g).toFixed(6)), hole = x(100) - x(Math.min(100, p)), fill = Math.max(0, x(Math.min(100, p)) - x(0)), hs = hole > textWidth(miss, 14, 800) + 8 ? miss : hole > textWidth(short, 14, 800) + 6 ? short : '', says = [`${num(v)} / ${num(g, u)}`, `${num(v)} / ${num(g)}`, num(v)], say = says.find(s => textWidth(s, 13, 600) + 16 < Math.max(fill, p > 100 ? 0 : w - 60 - x(0) - fill)) ?? num(v), inside = p > 100 || fill > textWidth(say, 13, 600) + 16; y += t;
+    return `<rect x="${x(0).toFixed(1)}" y="${(Y + 2).toFixed(1)}" width="${(x(100) - x(0)).toFixed(1)}" height="${(t - 4).toFixed(1)}" fill="${K.paper}" stroke="${on ? K.red : K.ink}" stroke-width="1.5"${tip(`${r[e.label]} 목표|${num(g, u)}`)}/>` + (fill ? box(x(0), Y + 5, fill, t - 10, on ? 'red' : 'sand', `${r[e.label]}|${num(v, u)}, 목표의 ${percent(p)}`) : '')
+      + (p > 100 ? box(x(100), Y + 5, x(p) - x(100), t - 10, 'ink', `${r[e.label]} 넘친 몫|${miss}`) + text(x(p) + 6, Y + t / 2, short, { size: 13, weight: 800 }) : '')
+      + (inside ? text(x(0) + 10, Y + t / 2, say, { size: 13, weight: 600, fill: on ? 'var(--sc-on-red)' : K.ink }) : text(x(0) + fill + 8, Y + t / 2, say, { size: 13, weight: 600, halo: true })) + (hs && (inside || hole > textWidth(say, 13, 600) + textWidth(hs, 14, 800) + 30) ? text(inside ? x(100) - hole / 2 : x(100) - textWidth(hs, 14, 800) / 2 - 8, Y + t / 2, hs, { size: 14, weight: 800, at: 'middle', fill: on ? K.red : K.ink }) : '')
+      + text(left - 10, Y + t / 2, wrap(r[e.label], left - 12, 14, 700, t > 40 ? 2 : 1), { size: 14, weight: on ? 800 : 600, at: 'end' }) + text(w, Y + t / 2, percent(p), { size: 18, weight: 800, at: 'end', fill: on ? K.red : K.ink });
+  }).join('');
+  let end = '';
+  if (sum) {
+    const Y = h - foot + 22, d = +(sum[e.value] - sum[e.target]).toFixed(6), why = lack && over ? `빈 홈 ${num(lack)}에 넘친 ${num(over)}을 ${d < 0 ? `메워도 ${num(-d)}이 모자람` : d ? `메우고 ${num(d)}이 남음` : '메우면 딱 맞음'}`.replace(/(\d)을/g, (m, n) => n + ('2459'.includes(n) ? '를' : '을')).replace(/(\d)이/g, (m, n) => n + ('2459'.includes(n) ? '가' : '이')) : `목표와의 차이 ${gap(d, u)}`;
+    end = line(0, h - foot + 6, w, h - foot + 6, K.ink, 2) + text(left - 10, Y, wrap(sum[e.label], left - 12, 14, 800, 1), { size: 14, weight: 800, at: 'end' }) + text(left, Y, `${num(sum[e.value])} / ${num(sum[e.target], u)}`, { size: 14, weight: 700 }) + text(w, Y, percent(rate(sum)), { size: 18, weight: 800, at: 'end' }) + text(w < 480 ? 0 : left, Y + 22, wrap(why, w - (w < 480 ? 0 : left), 13, 500, 1), { size: 13, fill: K.sub });
+  }
+  return body + ruler(x(100), top - 4, x(100), top + H, '목표 100%', w) + end;
+}
+function rateBars(c) {
   const { w, h, rows, e, u } = c, rate = r => r[e.value] == null || r[e.value] < 0 || !(r[e.target] > 0) ? null : r[e.value] / r[e.target] * 100, rates = rows.map(rate).filter(v => v != null), left = Math.min(w * .3, Math.max(...rows.map(r => textWidth(r[e.label], 14, 700))) + 14), bare = rows.filter(r => !r[e.sum] && r[e.target] == null && r[e.value] != null), sum = rows.find(r => r[e.sum]), diff = r => minus(r[e.value], r[e.target]);
   if (sum && bare.length && Math.abs(total(rows.filter(r => !r[e.sum]).map(r => r[e.value])) - sum[e.value]) < 1e-6 * Math.abs(sum[e.value]) + 1e-9) c.key(['none', `${sum[e.label]} 실적에 목표 없는 ${bare.map(r => r[e.label]).join(', ')} 포함`]);
   c.key((rates.some(v => v < 99.95) || rows.some(r => r[e.value] < 0 && r[e.target] > 0)) && ['hatch', '목표까지 모자란 만큼'], rows.some(r => r[e.value] < 0) && ['note', '적자는 달성률 대신 모자란 금액만 적음']);
@@ -329,11 +353,13 @@ function swatch(kind) {
   return `<svg style="width:${kind.startsWith('line') ? 20 : 16}px;height:16px" aria-hidden="true">${art[kind] ?? box(1, 1, 14, 14, kind) + (kind === 'rose' ? line(2.5, 1, 2.5, 15, K.red, 3) : '')}</svg>`;
 }
 function tune(root) {
-  const css = getComputedStyle(root), pen = tune.pen ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  const read = name => { pen.fillStyle = '#000'; pen.fillStyle = css.getPropertyValue(name).trim(); pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  // 캔버스로 색을 읽으면 추적을 막는 브라우저나 바쁜 기기에서 빈 값이 나와 색이 검어진다. 브라우저가 계산한 색 글자를 읽는다.
+  const probe = document.createElement('i'), dark = root.classList.contains('is-dark'); probe.style.display = 'none'; root.append(probe);
+  const parse = s => { const n = s.match(/-?[\d.]+(?:e-?\d+)?/g)?.map(Number); return !n ? null : /^rgb/.test(s) ? n.slice(0, 3) : /^color\(srgb/.test(s) ? n.slice(0, 3).map(v => Math.round(Math.max(0, Math.min(1, v)) * 255)) : null; };
+  const read = name => { const v = `var(${name})`; for (const q of [v, `color-mix(in srgb, ${v} 100%, white)`]) { probe.style.color = ''; probe.style.color = q; const got = parse(getComputedStyle(probe).color); if (got) return got; } return was[name.slice(5)]; };
   const mix = (a, b, k) => a.map((v, i) => Math.round(v * k + b[i] * (1 - k))), css3 = v => `rgb(${v.join(' ')})`, set = (n, v) => root.style.setProperty(n, v), same = (a, b) => a.every((v, i) => v === b[i]);
   const light = v => { const [r, g, b] = v.map(q => (q /= 255) <= .03928 ? q / 12.92 : ((q + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }, contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
-  const was = root.classList.contains('is-dark') ? { paper: [27, 23, 24], ink: [246, 239, 226], sub: [189, 176, 162], edge: [150, 134, 111], sand: [74, 64, 52], cross: [77, 68, 58], red: [255, 107, 80] } : { paper: [255, 253, 248], ink: [31, 27, 28], sub: [102, 93, 87], edge: [140, 125, 104], sand: [234, 223, 199], cross: [211, 198, 172], red: [207, 51, 31] }, kept = n => same(read('--sc-' + n), was[n]);
+  const was = dark ? { paper: [27, 23, 24], ink: [246, 239, 226], sub: [189, 176, 162], edge: [150, 134, 111], sand: [74, 64, 52], cross: [77, 68, 58], red: [255, 107, 80] } : { paper: [255, 253, 248], ink: [31, 27, 28], sub: [102, 93, 87], edge: [140, 125, 104], sand: [234, 223, 199], cross: [211, 198, 172], red: [207, 51, 31] }, kept = n => same(read('--sc-' + n), was[n]);
   // 카드 없이 덱에 얹으면 그 장의 바탕색을 읽어 글자 테두리와 빈칸의 색으로 쓴다
   if (root.classList.contains('is-bare') && kept('paper')) for (let box = root.parentElement; box; box = box.parentElement) { const color = getComputedStyle(box).backgroundColor; if (/^rgb\(/.test(color)) { set('--sc-paper', color); break; } }
   const paper = read('--sc-paper'), moved = contrast(paper, was.paper) > 1.35, dim = light(paper) < .18;
@@ -343,7 +369,7 @@ function tune(root) {
     Object.entries({ sub: .74, edge: .55, sand: dim ? .24 : .16, cross: .26 }).forEach(([n, k]) => { if (kept(n)) set('--sc-' + n, css3(mix(pen, paper, k))); });
     if (kept('red')) set('--sc-red', css3([[207, 51, 31], [255, 107, 80]].sort((a, b) => contrast(b, paper) - contrast(a, paper))[0]));
   }
-  const red = read('--sc-red'), ink = read('--sc-ink');
+  const red = read('--sc-red'), ink = read('--sc-ink'); probe.remove();
   if (!moved && same(red, was.red)) return;
   const pale = contrast(red, [255, 255, 255]) < 3.6;
   set('--sc-on-red', pale ? css3(contrast(red, ink) > 4 ? ink : [31, 27, 28]) : '#fff');

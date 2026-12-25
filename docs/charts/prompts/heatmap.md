@@ -372,13 +372,13 @@ function heatmap(c) {
       const X = left + cw * (i + .5), r = rows.find(q => q[fx] === m && q[fy] === n), v = r?.[e.value] ?? null, k = c.o.min == null ? Math.sqrt(Math.min(1, Math.abs(v ?? 0) / max)) : 1, name = turn ? `${m} ${n}` : `${n} ${m}`;
       if (v == null) { out += blank(X - fw / 2, Y - fh / 2, fw, fh, `${name}|자료 없음`); return; }
       out += `<rect x="${(X - fw / 2).toFixed(1)}" y="${(Y - fh / 2).toFixed(1)}" width="${fw.toFixed(1)}" height="${fh.toFixed(1)}" fill="${K.paper}" stroke="${K.cross}"${tip(`${name}|${num(v, u)}`)}/><rect x="${(X - fw * k / 2).toFixed(1)}" y="${(Y - fh * k / 2).toFixed(1)}" width="${(fw * k).toFixed(1)}" height="${(fh * k).toFixed(1)}" fill="${v < 0 ? K.hatch : shade(v, base, max).fill}"${tip(`${name}|${num(v, u)}`)}/>`;
-      const base1 = c.o.min == null && v > 0 ? norm(r) : null, q = base1 > 0 ? Math.sqrt(base1 / max) : 0, peak = v === best && pool.includes(r), clear = fw * q > textWidth(num(v), 12, 700) + 3 && fh * q > 15 || fh * q > 20;
+      const base1 = c.o.min == null && v > 0 ? norm(r) : null, q = base1 > 0 ? Math.sqrt(base1 / max) : 0, peak = v === best && pool.includes(r), below = v > base1 && fh * (1 - q) >= 11.5, clear = below || fw * q > textWidth(num(v), 12, 700) + 3 && fh * q > 15;
       if (peak && base1 > 0 && base1 < best * .75) calm ??= [r[e.y], base1];
-      let bare = false;
-      if (q && (v > base1 * 1.35 || v < base1 * .7) && Math.abs(q - k) * Math.min(fw, fh) > 3 && (peak || clear)) { dotted++; bare = !clear; const [a, b] = [fw * q / 2, fh * q / 2], s = Math.min(7, b * .5); pin += `<path d="${[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([m, n]) => `M${(X + m * (a - s)).toFixed(1)} ${(Y + n * b).toFixed(1)}H${(X + m * a).toFixed(1)}V${(Y + n * (b - s)).toFixed(1)}`).join('')}" fill="none" stroke="${v < base1 ? K.ink : shade(v, base, max).ink}" stroke-width="1.8" pointer-events="none"/>`; }
+      let lift = 0;
+      if (q && (v > base1 * 1.35 || v < base1 * .7) && Math.abs(q - k) * Math.min(fw, fh) > 3 && clear) { dotted++; const [a, b] = [fw * q / 2, fh * q / 2], dy = below ? (fh - fh * q) / 2 - 2 : 0; lift = below ? Y - fh / 2 + Math.max(7.5, fh * (1 - q) / 2) : 0, s = Math.min(7, b * .5); pin += `<path d="${[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([m, n]) => `M${(X + m * (a - s)).toFixed(1)} ${(Y + dy + n * b).toFixed(1)}H${(X + m * a).toFixed(1)}V${(Y + dy + n * (b - s)).toFixed(1)}`).join('')}" fill="none" stroke="${v < base1 ? K.ink : shade(v, base, max).ink}" stroke-width="1.8" pointer-events="none"/>`; }
       if (v === best && pool.includes(r)) { const more = ties > 1 ? ` 외 ${ties - 1}곳` : ''; pin += `<rect x="${(X - fw / 2).toFixed(1)}" y="${(Y - fh / 2).toFixed(1)}" width="${fw.toFixed(1)}" height="${fh.toFixed(1)}" fill="none" stroke="${K.ink}" stroke-width="3"/>` + (tagged++ ? '' : tag(w, h - (w < 480 ? 48 : 20), `${name} ${num(v, u)}${more}`)); }
-      // 모서리 표시가 숫자보다 작으면 숫자는 아래 이름표에만 적는다
-      if (!bare && fw > room && fh > 13 && (every1 || v === top[r[e.y]] || v > max * .8 || v === best)) out += text(X, Y, num(v), { size: 12, weight: 700, at: 'middle', fill: v < 0 ? K.ink : shade(v, base, max).ink, halo: v < 0 });
+      // 숫자는 모서리 표시의 위쪽에 적고, 자리가 없으면 표시를 빼고 숫자를 남긴다
+      if (fw > room && fh > 13 && (every1 || v === top[r[e.y]] || v > max * .8 || v === best)) out += text(X, lift || Y, num(v), { size: 12, weight: 700, at: 'middle', fill: v < 0 ? K.ink : shade(v, base, max).ink, halo: v < 0 });
     });
   });
   if (calm) c.key(['note', `${josa(calm[0], '은', '는')} 평소(중앙값) ${num(calm[1], u, Math.abs(calm[1]) < 10 ? 2 : 1)}, ${asked.length ? '표시한' : '가장 큰'} 칸은 그 ${num(best / calm[1], '배', 1)}`]);
@@ -409,11 +409,13 @@ function swatch(kind) {
   return `<svg style="width:${kind.startsWith('line') ? 20 : 16}px;height:16px" aria-hidden="true">${art[kind] ?? box(1, 1, 14, 14, kind) + (kind === 'rose' ? line(2.5, 1, 2.5, 15, K.red, 3) : '')}</svg>`;
 }
 function tune(root) {
-  const css = getComputedStyle(root), pen = tune.pen ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  const read = name => { pen.fillStyle = '#000'; pen.fillStyle = css.getPropertyValue(name).trim(); pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  // 캔버스로 색을 읽으면 추적을 막는 브라우저나 바쁜 기기에서 빈 값이 나와 색이 검어진다. 브라우저가 계산한 색 글자를 읽는다.
+  const probe = document.createElement('i'), dark = root.classList.contains('is-dark'); probe.style.display = 'none'; root.append(probe);
+  const parse = s => { const n = s.match(/-?[\d.]+(?:e-?\d+)?/g)?.map(Number); return !n ? null : /^rgb/.test(s) ? n.slice(0, 3) : /^color\(srgb/.test(s) ? n.slice(0, 3).map(v => Math.round(Math.max(0, Math.min(1, v)) * 255)) : null; };
+  const read = name => { const v = `var(${name})`; for (const q of [v, `color-mix(in srgb, ${v} 100%, white)`]) { probe.style.color = ''; probe.style.color = q; const got = parse(getComputedStyle(probe).color); if (got) return got; } return was[name.slice(5)]; };
   const mix = (a, b, k) => a.map((v, i) => Math.round(v * k + b[i] * (1 - k))), css3 = v => `rgb(${v.join(' ')})`, set = (n, v) => root.style.setProperty(n, v), same = (a, b) => a.every((v, i) => v === b[i]);
   const light = v => { const [r, g, b] = v.map(q => (q /= 255) <= .03928 ? q / 12.92 : ((q + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }, contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
-  const was = root.classList.contains('is-dark') ? { paper: [27, 23, 24], ink: [246, 239, 226], sub: [189, 176, 162], edge: [150, 134, 111], sand: [74, 64, 52], cross: [77, 68, 58], red: [255, 107, 80] } : { paper: [255, 253, 248], ink: [31, 27, 28], sub: [102, 93, 87], edge: [140, 125, 104], sand: [234, 223, 199], cross: [211, 198, 172], red: [207, 51, 31] }, kept = n => same(read('--sc-' + n), was[n]);
+  const was = dark ? { paper: [27, 23, 24], ink: [246, 239, 226], sub: [189, 176, 162], edge: [150, 134, 111], sand: [74, 64, 52], cross: [77, 68, 58], red: [255, 107, 80] } : { paper: [255, 253, 248], ink: [31, 27, 28], sub: [102, 93, 87], edge: [140, 125, 104], sand: [234, 223, 199], cross: [211, 198, 172], red: [207, 51, 31] }, kept = n => same(read('--sc-' + n), was[n]);
   // 카드 없이 덱에 얹으면 그 장의 바탕색을 읽어 글자 테두리와 빈칸의 색으로 쓴다
   if (root.classList.contains('is-bare') && kept('paper')) for (let box = root.parentElement; box; box = box.parentElement) { const color = getComputedStyle(box).backgroundColor; if (/^rgb\(/.test(color)) { set('--sc-paper', color); break; } }
   const paper = read('--sc-paper'), moved = contrast(paper, was.paper) > 1.35, dim = light(paper) < .18;
@@ -423,7 +425,7 @@ function tune(root) {
     Object.entries({ sub: .74, edge: .55, sand: dim ? .24 : .16, cross: .26 }).forEach(([n, k]) => { if (kept(n)) set('--sc-' + n, css3(mix(pen, paper, k))); });
     if (kept('red')) set('--sc-red', css3([[207, 51, 31], [255, 107, 80]].sort((a, b) => contrast(b, paper) - contrast(a, paper))[0]));
   }
-  const red = read('--sc-red'), ink = read('--sc-ink');
+  const red = read('--sc-red'), ink = read('--sc-ink'); probe.remove();
   if (!moved && same(red, was.red)) return;
   const pale = contrast(red, [255, 255, 255]) < 3.6;
   set('--sc-on-red', pale ? css3(contrast(red, ink) > 4 ? ink : [31, 27, 28]) : '#fff');

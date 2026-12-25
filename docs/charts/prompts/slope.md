@@ -2,10 +2,10 @@
 
 아래 완성 HTML과 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
 
-- 쓰임: 두 시점의 비중을 띠의 폭으로 잇고 순위가 바뀐 자리를 보여 주는 차트
+- 쓰임: 두 시점의 비중을 띠로 잇고, 줄어든 쪽에서 깎인 폭을 늘어난 쪽에 얹어 보여 주는 차트
 - 잘 맞는 경우: 작년과 올해처럼 두 시점만 견줘 누가 오르고 내렸는지 말할 때 잘 맞습니다.
 - 맞지 않는 경우: 시점이 3개 이상일 때는 맞지 않습니다. 이때는 라인 차트나 범프 차트가 낫습니다.
-- 엑셀 기본 차트와 다른 점: 선 대신 폭이 비중인 띠로 이어, 순위와 크기의 변화를 함께 본다. 누가 물으면 이대로 답한다.
+- 엑셀 기본 차트와 다른 점: 늘어난 비중이 어디서 깎여 왔는지 조각을 모아 보인다. 누가 물으면 이대로 답한다.
 
 ## 내 데이터의 모양
 
@@ -21,7 +21,7 @@
 - 부록의 완성 HTML을 옮기고 spec과 head의 title만 내 데이터로 바꾼다. "그리는 코드"와 style은 줄이거나 고치지 않는다(슬라이드에 넣을 때, 색을 바꿀 때, 음수가 있을 때만 아래 안내대로 바꾼다). 눈금, 비율, 라벨 자리, 화면 크기에 맞춘 배치는 코드가 계산한다.
 - 데이터의 필드 이름을 바꾸면 encoding도 함께 바꾼다. 지금은 x는 연도, y는 비중, series는 제품군이다.
 - 단위는 options.unit에 적는다. highlight에는 예시와 같은 종류의 이름(항목이면 항목, 계열이면 계열)을 데이터와 똑같이 적는다. 결론이 전체 합계나 추세라면 거기에 가장 크게 영향을 준 이름을 고른다.
-- 시점은 꼭 두 개여야 한다. 세 개 이상이면 라인 차트를 쓰자고 제안한다. 계열은 7개까지다. 단위가 %이고 시점마다 합이 100이면 폭이 비중인 띠로, 아니면 기울기로 그려진다.
+- 시점은 꼭 두 개여야 한다. 세 개 이상이면 라인 차트를 쓰자고 제안한다. 계열은 7개까지다. 단위가 %이고 시점마다 합이 100이면 폭이 비중인 띠로, 아니면 기울기로 그려진다. 띠에서는 줄어든 비중이 늘어난 쪽에 얹힌다. 비중이 옮겨 간 것이지 고객이나 매출이 그만큼 옮겨 갔다는 뜻은 아니므로 결론에 그렇게 적지 않는다.
 
 ## 숫자를 다루는 법
 
@@ -255,12 +255,17 @@ function slope(c) {
   if (u === '%' && ss.length > 1 && xs.every(x => { const v = ss.map(s => find(s, x)); return v.every(q => q > 0) && Math.abs(total(v) - 100) < 1.6; })) {
     const air = 8, H = h - 34 - air * (ss.length - 1), at = xs.map(x => { let y = 28, k = 0; return Object.fromEntries([...ss].sort((a, b) => find(b, x) - find(a, x)).map(s => { const t = H * find(s, x) / 100, o = { y, t, k: ++k }; y += t + air; return [s, o]; })); });
     const says = xs.map((x, i) => spread(ss.map(s => ({ s, v: find(s, x), y: at[i][s].y + at[i][s].t / 2 })), 19, 36, h - 10)), side = Math.min(w * (w < 340 ? .37 : .4), Math.max(...says.flatMap((l, i) => l.map(p => textWidth(name(p, i), fs, 800)))) + 12), A = side + (w < 340 ? 16 : 24), B = w - side - (w < 340 ? 16 : 24), M = (A + B) / 2;
-    const band = s => { const [p, q] = at.map(l => l[s]); return `<path d="M${A} ${p.y.toFixed(1)}C${M} ${p.y.toFixed(1)} ${M} ${q.y.toFixed(1)} ${B} ${q.y.toFixed(1)}V${(q.y + q.t).toFixed(1)}C${M} ${(q.y + q.t).toFixed(1)} ${M} ${(p.y + p.t).toFixed(1)} ${A} ${(p.y + p.t).toFixed(1)}Z" fill="${hot(c, s) ? K.red : K.sand}" fill-opacity="${hot(c, s) ? .92 : .6}" stroke="${hot(c, s) ? K.red : K.edge}"${tip(`${s}|${num(find(s, xs[0]), u)}에서 ${num(find(s, xs[1]), u)}`)}/>`; };
-    c.key(['note', '띠의 폭은 비중, 네모 안은 순위']);
-    return xs.map((x, i) => text(i ? w : 0, 12, x, { size: 14, weight: 800, at: i ? 'end' : 'start' })).join('') + [...ss].sort((a, b) => hot(c, a) - hot(c, b)).map(band).join('')
-      + ss.map(s => at.map((l, i) => { const o = l[s], X = i ? B : side, on = hot(c, s), D = w < 340 ? 16 : 24; return box(X, o.y, D, o.t, on ? 'red' : 'paper') + (o.t > 9 ? text(X + D / 2, o.y + o.t / 2, String(o.k), { size: o.t > 13 ? 13 : 12, weight: 800, at: 'middle', fill: on ? 'var(--sc-on-red)' : K.ink }) : ''); }).join('')).join('')
+    // 띠마다 남은 폭은 그대로 잇고, 줄어든 쪽에서 깎인 폭을 늘어난 쪽에 얹는다
+    const move = Object.fromEntries(ss.map(s => [s, at[1][s].t - at[0][s].t])), lose = ss.filter(s => move[s] < -.01).sort((a, b) => at[0][a].y - at[0][b].y), gain = ss.filter(s => move[s] > .01), L = total(lose.map(s => -move[s])), W = total(gain.map(s => move[s]));
+    const strip = (y0, t0, y1, t1, style, s) => `<path d="M${A} ${y0.toFixed(1)}C${M} ${y0.toFixed(1)} ${M} ${y1.toFixed(1)} ${B} ${y1.toFixed(1)}V${(y1 + t1).toFixed(1)}C${M} ${(y1 + t1).toFixed(1)} ${M} ${(y0 + t0).toFixed(1)} ${A} ${(y0 + t0).toFixed(1)}Z" ${style}${tip(s)}/>`, keep = s => Math.min(at[0][s].t, at[1][s].t);
+    const kept = s => strip(at[0][s].y, keep(s), at[1][s].y, keep(s), hot(c, s) ? `fill="${K.red}"` : `fill="${K.sand}" fill-opacity=".6" stroke="${K.edge}" stroke-width=".8"`, `${s}|${num(find(s, xs[0]), u)}에서 ${num(find(s, xs[1]), u)}`);
+    const shed = L && W ? lose.flatMap(s => { let a = at[0][s].y + keep(s); return gain.map(g => { const t0 = -move[s] * move[g] / W, t1 = move[g] * -move[s] / L, before = total(lose.slice(0, lose.indexOf(s)).map(q => -move[q])) * move[g] / L, d = strip(a, t0, at[1][g].y + keep(g) + before, t1, hot(c, g) ? `fill="${K.rose}" stroke="${K.red}" stroke-width="1.2"` : `fill="${K.hatch}" stroke="${K.edge}" stroke-width=".8"`, `${s}에서 줄어든 비중|${gap(minus(find(s, xs[1]), find(s, xs[0])), u)}`); a += t0; return [hot(c, g), d]; }); }) : [];
+    const diff = s => gap(+minus(find(s, xs[1]), find(s, xs[0])).toFixed(6), u), lost = lose.map(s => `${s} ${diff(s)}`);
+    c.key(['note', '띠의 폭은 비중, 네모 안은 순위'], gain.some(s => hot(c, s)) && ['rose', `줄어든 비중만큼 얹힌 몫: ${lost.slice(0, 4).join(', ')}${lost.length > 4 ? ` 외 ${lost.length - 4}개` : ''}`], L && W && !gain.some(s => hot(c, s)) && ['hatch', '줄어든 비중이 늘어난 쪽에 얹힌 몫'], L && W && ['note', '고객이 옮겨 갔다는 뜻은 아님']);
+    return xs.map((x, i) => text(i ? w : 0, 12, x, { size: 14, weight: 800, at: i ? 'end' : 'start' })).join('') + ss.filter(s => !hot(c, s)).map(kept).join('') + shed.sort((a, b) => a[0] - b[0]).map(p => p[1]).join('') + ss.filter(s => hot(c, s)).map(kept).join('')
+      + ss.map(s => at.map((l, i) => { const o = l[s], X = i ? B : side, on = hot(c, s), D = w < 340 ? 16 : 24; return box(X, o.y, D, o.t, on ? 'red' : 'paper') + (!i && move[s] < -.01 ? box(X, o.y + keep(s), D, -move[s], on ? 'rose' : 'hatch') : '') + (o.t > 9 ? text(X + D / 2, o.y + Math.min(keep(s), o.t) / 2, keep(s) > 9 ? String(o.k) : '', { size: keep(s) > 13 ? 13 : 12, weight: 800, at: 'middle', fill: on ? 'var(--sc-on-red)' : K.ink }) : ''); }).join('')).join('')
       + says.map((l, i) => l.map(p => text(i ? w - side + 8 : side - 8, p.y, name(p, i), { size: fs, weight: hot(c, p.s) ? 800 : 500, at: i ? 'start' : 'end' })).join('')).join('')
-      + [].concat(c.o.highlight ?? []).filter(s => ss.includes(s)).map(s => { const [p, q] = at.map(l => l[s]), y = (p.y + p.t / 2 + q.y + q.t / 2) / 2; return B - A > 130 ? flag(M, y, gap(minus(find(s, xs[1]), find(s, xs[0])), u), w, { pole: 26, left: q.y < p.y }) : ''; }).join('');
+      + ss.filter(s => hot(c, s) && Math.abs(move[s]) > 15 && B - A > 100).map(s => { const o = move[s] > 0 ? at[1][s] : at[0][s], m = o.y + keep(s) + Math.abs(move[s]) / 2, tw = textWidth(diff(s), 14, 800) + 6; return `<rect x="${(move[s] > 0 ? B - 5 - tw : A + 5).toFixed(1)}" y="${(m - 7.5).toFixed(1)}" width="${tw.toFixed(1)}" height="15" fill="${K.rose}" pointer-events="none"/>` + text(move[s] > 0 ? B - 8 : A + 8, m, diff(s), { size: 14, weight: 800, at: move[s] > 0 ? 'end' : 'start', fill: K.red }); }).join('');
   }
   const ends = xs.map(x => spread(ss.filter(s => find(s, x) != null).map(s => ({ s, v: find(s, x), y: y(find(s, x)) })), 20, 44, h - 10)), side = Math.min(w * .42, Math.max(...ends.flatMap((l, i) => l.map(p => textWidth(name(p, i), fs, 800)))) + 18), x0 = side, x1 = w - side;
   return [0, 1].map(i => line([x0, x1][i], 28, [x0, x1][i], h, K.ink, 2) + text([x0, x1][i], 12, xs[i], { size: 14, weight: 800, at: 'middle' })).join('')
@@ -332,11 +337,13 @@ function swatch(kind) {
   return `<svg style="width:${kind.startsWith('line') ? 20 : 16}px;height:16px" aria-hidden="true">${art[kind] ?? box(1, 1, 14, 14, kind) + (kind === 'rose' ? line(2.5, 1, 2.5, 15, K.red, 3) : '')}</svg>`;
 }
 function tune(root) {
-  const css = getComputedStyle(root), pen = tune.pen ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  const read = name => { pen.fillStyle = '#000'; pen.fillStyle = css.getPropertyValue(name).trim(); pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  // 캔버스로 색을 읽으면 추적을 막는 브라우저나 바쁜 기기에서 빈 값이 나와 색이 검어진다. 브라우저가 계산한 색 글자를 읽는다.
+  const probe = document.createElement('i'), dark = root.classList.contains('is-dark'); probe.style.display = 'none'; root.append(probe);
+  const parse = s => { const n = s.match(/-?[\d.]+(?:e-?\d+)?/g)?.map(Number); return !n ? null : /^rgb/.test(s) ? n.slice(0, 3) : /^color\(srgb/.test(s) ? n.slice(0, 3).map(v => Math.round(Math.max(0, Math.min(1, v)) * 255)) : null; };
+  const read = name => { const v = `var(${name})`; for (const q of [v, `color-mix(in srgb, ${v} 100%, white)`]) { probe.style.color = ''; probe.style.color = q; const got = parse(getComputedStyle(probe).color); if (got) return got; } return was[name.slice(5)]; };
   const mix = (a, b, k) => a.map((v, i) => Math.round(v * k + b[i] * (1 - k))), css3 = v => `rgb(${v.join(' ')})`, set = (n, v) => root.style.setProperty(n, v), same = (a, b) => a.every((v, i) => v === b[i]);
   const light = v => { const [r, g, b] = v.map(q => (q /= 255) <= .03928 ? q / 12.92 : ((q + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }, contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
-  const was = root.classList.contains('is-dark') ? { paper: [27, 23, 24], ink: [246, 239, 226], sub: [189, 176, 162], edge: [150, 134, 111], sand: [74, 64, 52], cross: [77, 68, 58], red: [255, 107, 80] } : { paper: [255, 253, 248], ink: [31, 27, 28], sub: [102, 93, 87], edge: [140, 125, 104], sand: [234, 223, 199], cross: [211, 198, 172], red: [207, 51, 31] }, kept = n => same(read('--sc-' + n), was[n]);
+  const was = dark ? { paper: [27, 23, 24], ink: [246, 239, 226], sub: [189, 176, 162], edge: [150, 134, 111], sand: [74, 64, 52], cross: [77, 68, 58], red: [255, 107, 80] } : { paper: [255, 253, 248], ink: [31, 27, 28], sub: [102, 93, 87], edge: [140, 125, 104], sand: [234, 223, 199], cross: [211, 198, 172], red: [207, 51, 31] }, kept = n => same(read('--sc-' + n), was[n]);
   // 카드 없이 덱에 얹으면 그 장의 바탕색을 읽어 글자 테두리와 빈칸의 색으로 쓴다
   if (root.classList.contains('is-bare') && kept('paper')) for (let box = root.parentElement; box; box = box.parentElement) { const color = getComputedStyle(box).backgroundColor; if (/^rgb\(/.test(color)) { set('--sc-paper', color); break; } }
   const paper = read('--sc-paper'), moved = contrast(paper, was.paper) > 1.35, dim = light(paper) < .18;
@@ -346,7 +353,7 @@ function tune(root) {
     Object.entries({ sub: .74, edge: .55, sand: dim ? .24 : .16, cross: .26 }).forEach(([n, k]) => { if (kept(n)) set('--sc-' + n, css3(mix(pen, paper, k))); });
     if (kept('red')) set('--sc-red', css3([[207, 51, 31], [255, 107, 80]].sort((a, b) => contrast(b, paper) - contrast(a, paper))[0]));
   }
-  const red = read('--sc-red'), ink = read('--sc-ink');
+  const red = read('--sc-red'), ink = read('--sc-ink'); probe.remove();
   if (!moved && same(red, was.red)) return;
   const pale = contrast(red, [255, 255, 255]) < 3.6;
   set('--sc-on-red', pale ? css3(contrast(red, ink) > 4 ? ink : [31, 27, 28]) : '#fff');

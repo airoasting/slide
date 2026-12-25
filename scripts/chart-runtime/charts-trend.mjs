@@ -359,27 +359,25 @@ export function histogram(c) {
   return out;
 }
 
-/** 박스 플롯. 표본을 바코드처럼 세우고 그 위에 가운데 절반과 중앙값을 얹는다. */
+/** 박스 플롯. 표본을 작은 것부터 한 가닥씩 눕혀 빗처럼 세운다. 한가운데 가닥이 중앙값이고 가운데 절반은 진하다. 끝이 가지런하면 고른 것이고, 비스듬하면 들쭉날쭉한 것이다. */
 export function boxPlot(c) {
-  const { w, h, e, u } = c, rows = filled(c, [e.value], e.group), names = uniq(c.rows.map(r => r[e.group])), all = rows.map(r => r[e.value]), left = Math.min(w * .26, Math.max(...names.map(n => textWidth(n, 14, 700))) + 14), hi = Math.max(...all), lo = Math.min(0, ...all), step = (h - 38) / names.length, aside = step < (c.o.mean ? 96 : 64), x = scale(lo, hi, left + 6, w - (aside ? textWidth(num(hi, u, Math.max(1, places(all))), 14, 800) + 18 : 12)), bh = Math.min(34, step * .4), marks = ticks(lo, hi, 5), dp = places(all), dm = Math.max(dp, c.o.mean ? 1 : 0, Math.min(1, places(names.map(n => quantile(rows.filter(r => r[e.group] === n).map(r => r[e.value]), .5)).filter(q => Number.isFinite(q)))));
-  const picks = names.filter(n => hot(c, n)), count = n => rows.filter(r => r[e.group] === n).length, guide = picks.find(n => count(n) >= 10) ?? names.find(n => count(n) >= 10);
-  let told = false;
-  const body = names.map((n, i) => {
-    const v = rows.filter(r => r[e.group] === n).map(r => r[e.value]), y = 8 + step * (i + .5), on = hot(c, n), head = text(left - 8, y, wrap(n, left - 10, 14, 700), { size: 14, weight: on ? 800 : 600, at: 'end' });
-    if (!v.length) return head + text(left + 14, y, '자료 없음', { fill: K.sub });
-    const strip = picks.length && !on && v.length >= 10 ? '' : `<path d="${v.map(q => `M${x(q).toFixed(1)} ${(v.length < 10 ? y - 8 : y + bh / 2 - 4).toFixed(1)}v${v.length < 10 ? 16 : 13}`).join('')}" stroke="${on ? K.red : K.edge}" stroke-width="${v.length > 40 ? 1 : 1.3}" pointer-events="none"/>`;
-    const avg = total(v) / v.length, rhomb = M => `<path d="${points([[M - 7, y], [M, y - 7], [M + 7, y], [M, y + 7]], true)}" fill="${K.paper}" stroke="${K.ink}" stroke-width="2"/>`;
-    if (v.length < 10) return head + strip + (c.o.mean ? line(x(quantile(v, .5)), y - 12, x(quantile(v, .5)), y + 12, on ? K.red : K.ink, 5) + rhomb(x(avg)) : '') + (s => x(Math.max(...v)) + 12 + textWidth(s, 12, 500) < w ? text(x(Math.max(...v)) + 10, y, s, { size: 12, fill: K.sub, halo: true }) : text(w, y + 19, s, { size: 12, at: 'end', fill: K.sub, halo: true }))(`표본 ${v.length}개뿐${c.o.mean ? `. 중앙값 ${num(quantile(v, .5), '', dm)}, 평균 ${num(avg, u, dm)}` : ''}`);
-    const [q1, q2, q3] = [.25, .5, .75].map(q => quantile(v, q));
-    // 상자를 읽는 법은 결론 상자 하나에만 적는다
-    let own = '';
-    if (n === guide) { const s = '가운데 절반', tw = textWidth(s, 12, 700), end = aside ? w - textWidth(num(hi, u, dm), 14, 800) - 10 : w, up = y - bh / 2 - 10; const X = x(q3) - x(q2) > tw + 10 ? x(q2) + 7 : aside && x(q2) - x(q1) > tw + 10 ? x(q1) : null; if (aside && X != null && up > 9) own = text(X, up, s, { size: 12, weight: 700 }); else if (x(q3) + 8 + tw < end) own = text(x(q3) + 8, y - 5, s, { size: 12, weight: 700, halo: true }); told = !!own; }
-    return head + own + box(x(q1), y - bh / 2, x(q3) - x(q1), bh, on ? 'rose' : 'sand', `${n}|절반이 ${num(q1, '', dm)}~${num(q3, u, dm)}`)
-      + strip + line(x(q2), y - bh / 2 - 8, x(q2), y + bh / 2 + 2, on ? K.red : K.ink, 5) + (aside ? text(w, y, num(q2, u, dm), { size: 14, weight: 800, at: 'end', fill: on ? K.red : K.ink }) : text(x(q2), y - bh / 2 - 19, num(q2, u, dm), { size: 14, weight: 800, at: 'middle', halo: true }))
-      + (c.o.mean ? (M => rhomb(M) + text(Math.max(M, left + 7 + textWidth(num(total(v) / v.length, u, dm), 12, 600) / 2), y + bh / 2 + 19, num(total(v) / v.length, u, dm), { size: 12, weight: 600, at: 'middle', halo: true }))(x(total(v) / v.length)) : '');
+  const { w, h, e, u } = c, rows = filled(c, [e.value], e.group), names = uniq(c.rows.map(r => r[e.group])), all = rows.map(r => r[e.value]), of = n => rows.filter(r => r[e.group] === n).map(r => r[e.value]).sort((a, b) => a - b), sets = names.map(n => ({ n, v: of(n) })), full = sets.filter(p => p.v.length), dp = places(all), dm = Math.max(dp, c.o.mean ? 1 : 0, Math.min(1, places(full.map(p => quantile(p.v, .5)))));
+  const lo = Math.min(0, ...all), hi = Math.max(0, ...all), left = Math.min(w * .26, Math.max(...names.map(n => textWidth(n, 14, 700))) + 14), aside = Math.max(textWidth('중앙값', 12, 700), ...full.map(p => textWidth(num(quantile(p.v, .5), u, dm), 16, 800)), ...(c.o.mean ? full.map(p => textWidth(`평균 ${num(total(p.v) / p.v.length, '', dm)}`, 12, 500)) : []), ...full.filter(p => p.v.length < 10).map(p => textWidth(`${p.v.length}개뿐`, 12, 500))) + 14;
+  const x = scale(lo, hi, left + (lo < 0 ? 8 : 0), w - aside - 8), top = 20, step = (h - top - 26) / names.length, tall = step - Math.min(10, step * .18), most = Math.max(5, Math.floor(tall / 1.6)), marks = ticks(lo, hi, w < 480 ? 3 : 5), thin = full.some(p => p.v.length > most);
+  if (w < 480) c.room(top + 26 + names.length * 62);
+  const comb = (l, y, t, color, wide) => l.length ? `<path d="${l.map(([q, i]) => `M${x(0).toFixed(1)} ${(y + t * (i + .5)).toFixed(1)}H${x(q).toFixed(1)}`).join('')}" stroke="${color}" stroke-width="${wide.toFixed(2)}" fill="none" pointer-events="none"/>` : '';
+  const body = sets.map(({ n, v }, i) => {
+    const y = top + step * i + (step - tall) / 2, m = y + tall / 2, on = hot(c, n), head = text(left - 10, m, wrap(n, left - 12, 14, 700), { size: 14, weight: on ? 800 : 600, at: 'end' });
+    if (!v.length) return head + text(left + 14, m, '자료 없음', { fill: K.sub });
+    // 표본이 가닥보다 많으면 고르게 뽑아 그린다
+    const N = Math.min(v.length, most), few = v.length < 10, list = Array.from({ length: N }, (_, k) => [N === v.length ? v[k] : quantile(v, (k + .5) / N), k]), t = Math.min(few ? 9 : 99, tall / N), Y = m - t * N / 2, core = ([, k]) => k + .5 > N * .25 && k + .5 < N * .75, q2 = quantile(v, .5), color = on ? K.red : K.ink, avg = total(v) / v.length;
+    return head + `<rect x="${Math.min(x(v[0]), x(0)).toFixed(1)}" y="${Y.toFixed(1)}" width="${Math.max(1, x(v.at(-1)) - Math.min(x(v[0]), x(0))).toFixed(1)}" height="${(t * N).toFixed(1)}" fill="transparent"${tip(`${n}|표본 ${v.length}개, 절반이 ${num(quantile(v, .25), '', dm)}~${num(quantile(v, .75), u, dm)}`)}/>`
+      + comb(few ? list : list.filter(p => !core(p)), Y, t, on ? 'var(--sc-s3)' : K.cross, few ? 5 : Math.max(1.1, t * .6)) + (few ? '' : comb(list.filter(core), Y, t, on ? K.red : K.edge, Math.max(1.3, t * .8)))
+      + line(x(0), m, x(q2), m, K.ink, 3) + `<path d="${points([[x(q2) - 1, m - 5], [x(q2) + 6, m], [x(q2) - 1, m + 5]], true)}" fill="${K.ink}"/>` + (c.o.mean ? `<path d="${points([[x(avg) - 6, m + tall / 2 - 5], [x(avg), m + tall / 2 - 11], [x(avg) + 6, m + tall / 2 - 5], [x(avg), m + tall / 2 + 1]], true)}" fill="${K.paper}" stroke="${K.ink}" stroke-width="2"/>` : '')
+      + text(w, m - (c.o.mean || few ? 8 : 0), num(q2, u, dm), { size: 16, weight: 800, at: 'end', fill: color }) + (c.o.mean || few ? text(w, m + 10, few ? `${v.length}개뿐` : `평균 ${num(avg, '', dm)}`, { size: 12, at: 'end', fill: K.sub }) : '');
   }).join('');
-  c.key(!told && names.some(n => count(n) >= 10) && ['sand', '가운데 절반'], ['line-ink', aside ? '중앙값(오른쪽 숫자)' : '중앙값'], [picks.length ? 'line-red' : 'line-edge', `${picks.length ? `${picks.join(', ')}의 ` : ''}${c.o.countLabel ?? '표본 1개'}`], c.o.mean && ['note', '흰 마름모는 평균']);
-  return crosses(marks.map(x), names.map((_, i) => 8 + step * i)) + tickText(marks, x, h - 10, m => num(m, u), w) + body + line(left, 0, left, h - 26, K.ink, 2);
+  c.key(['line-edge', `한 가닥이 ${thin ? '표본 몇 개' : c.o.countLabel ?? '표본 1개'}, 진한 쪽이 가운데 절반`], ['line-ink', '한가운데 가닥이 중앙값'], ['note', '끝이 비스듬할수록 들쭉날쭉함'], c.o.mean && ['note', '흰 마름모는 평균']);
+  return tickText(marks, x, h - 10, q => num(q, u), w - aside) + text(w, 8, '중앙값', { size: 12, weight: 700, at: 'end', fill: K.sub }) + body + line(x(0), top - 4, x(0), h - 24, K.ink, 2);
 }
 
 /** 비스웜. 사람 한 명이 점 하나다. 점 옆에는 목표선에서 위로 달성한 사람, 아래로 못 미친 사람을 한 칸씩 쌓아 인원을 바로 견준다. */
@@ -409,12 +407,12 @@ export function ridgeline(c) {
   const slot = v => Math.floor(v / unit + 1e-9), a = slot(Math.min(...all)), b = slot(Math.max(...all)) + 1, x = scale(a * unit, b * unit, left, w - 6), cell = (w - 6 - left) / (b - a), step = (h - 34) / names.length;
   const piles = names.map(n => { const v = rows.filter(r => r[e.group] === n).map(r => r[e.value]).sort((p, q) => p - q), bins = {}; v.forEach((q, i) => (bins[slot(q)] ??= []).push([q, i])); return { n, v, bins, mid: quantile(v, .5) }; });
   const most = Math.max(...piles.flatMap(p => Object.values(p.bins).map(q => q.length))), fit = m => Math.min((cell - 2) / m, (step - 9) / Math.ceil(most / m)), m = Array.from({ length: 12 }, (_, i) => i + 1).reduce((p, q) => fit(q) > fit(p) ? q : p, 1), bw = (cell - 2) / m, tall = Math.min(bw * 1.3, (step - 9) / Math.ceil(most / m)), dp = places(piles.map(p => p.mid)), marks = ticks(a * unit, b * unit, w < 480 ? 4 : 7);
-  c.key(['sand', `벽돌 하나가 ${c.o.countLabel ?? '표본 1개'}`], ['ink', `중앙값이 든 벽돌. 이름 밑은 중앙값(${u.trim()})`]);
+  c.key(['sand', `벽돌 하나가 ${c.o.countLabel ?? '표본 1개'}`], ['line-ink', `세운 핀이 중앙값. 이름 밑의 숫자(${u.trim()})`]);
   return marks.map(m => line(x(m), 4, x(m), h - 26, K.cross, 1, '2 4') + text(Math.min(w - textWidth(num(m), 12, 500) / 2, x(m)), h - 10, num(m), { size: 12, at: 'middle', fill: K.sub })).join('') + piles.map(({ n, v, bins, mid }, i) => {
     const y = step * (i + 1), on = hot(c, n), core = slot(mid), high = Math.ceil((bins[core] ?? []).length / m);
-    return Object.entries(bins).map(([s, list]) => list.map(([q, i0], k) => `<rect x="${(x(s * unit) + 1 + (k % m) * bw + .5).toFixed(1)}" y="${(y - (Math.floor(k / m) + 1) * tall + .6).toFixed(1)}" width="${Math.max(.5, bw - 1).toFixed(1)}" height="${Math.max(.5, tall - 1.2).toFixed(1)}" fill="${v.length % 2 ? i0 === (v.length - 1) / 2 ? K.ink : on ? K.red : K.sand : i0 === v.length / 2 || i0 === v.length / 2 - 1 ? K.ink : on ? K.red : K.sand}" stroke="${on ? K.red : K.edge}" stroke-width=".7"${tip(`${n}|${num(q, u)}`)}/>`).join('')).join('')
+    return Object.entries(bins).map(([s, list]) => list.map(([q, i0], k) => `<rect x="${(x(s * unit) + 1 + (k % m) * bw + .5).toFixed(1)}" y="${(y - (Math.floor(k / m) + 1) * tall + .6).toFixed(1)}" width="${Math.max(.5, bw - 1).toFixed(1)}" height="${Math.max(.5, tall - 1.2).toFixed(1)}" fill="${on ? K.red : K.sand}" stroke="${on ? K.red : K.edge}" stroke-width=".7"${tip(`${n}|${num(q, u)}`)}/>`).join('')).join('')
       + line(left, y, w - 6, y, K.ink, 1.4) + (([name, few]) => text(left - 10, y - 24 - (name.length - 1) * 8, name, { size: name.length > 1 ? 12 : 14, weight: on ? 800 : 600, at: 'end' }) + text(left - 10, y - 8, `${num(mid, '', dp, true)}${few}`, { size: few ? 12 : 14, weight: 800, at: 'end', fill: on ? K.red : K.ink }))([wrap(n, left - 12, textWidth(n, 14, 700) > left - 12 && step > 44 ? 12 : 14, 700, step > 44 ? 2 : 1), v.length < 10 ? `(${v.length}개)` : ''])
-      + (high ? '' : line(x(mid), y, x(mid), y - tall, K.ink, 3));
+      + line(x(mid), y, x(mid), y - high * tall - 5, K.paper, 6) + line(x(mid), y, x(mid), y - high * tall - 5, K.ink, 3) + `<circle cx="${x(mid).toFixed(1)}" cy="${(y - high * tall - 5).toFixed(1)}" r="4" fill="${K.ink}" stroke="${K.paper}"${tip(`${n} 중앙값|${num(mid, u)}`)}/>`;
   }).join('');
 }
 

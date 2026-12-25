@@ -2,10 +2,10 @@
 
 아래 완성 HTML과 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
 
-- 쓰임: 크기가 같은 타일마다 자를 새겨 지역의 수치를 고르게 비교하는 지도
+- 쓰임: 시도마다 평균만큼 담기는 잔을 놓고 값을 부어, 넘친 곳과 덜 찬 곳을 가르는 지도
 - 잘 맞는 경우: 시도별 비율이나 평균처럼 작은 지역도 큰 지역만큼 잘 보여야 할 때 잘 맞습니다.
 - 맞지 않는 경우: 정확한 위치와 거리가 중요할 때는 맞지 않습니다. 이때는 기호 지도나 흐름 지도가 낫습니다.
-- 엑셀 기본 차트와 다른 점: 면적이 다른 시도를 같은 크기 타일로 바꾸고, 타일마다 같은 자를 새겨 값의 자리를 읽는다. 누가 물으면 이대로 답한다.
+- 엑셀 기본 차트와 다른 점: 타일마다 평균만큼 담기는 잔을 놓는다. 넘친 잔과 덜 찬 잔은 색 없이도 갈린다. 누가 물으면 이대로 답한다.
 
 ## 내 데이터의 모양
 
@@ -142,6 +142,9 @@ const spec = {
 
 // 2. 그리는 코드. 고치지 않고 그대로 옮긴다.
 const K = {"red":"var(--sc-red)","rose":"var(--sc-rose)","gold":"var(--sc-gold)","ink":"var(--sc-ink)","sub":"var(--sc-sub)","edge":"var(--sc-edge)","sand":"var(--sc-sand)","cross":"var(--sc-cross)","paper":"var(--sc-paper)","hatch":"url(#sc-hatch)"};
+function blank(x, y, w, h, label = '자료 없음') {
+  return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${K.paper}" stroke="${K.edge}" stroke-dasharray="3 3"${tip(label)}/>` + line(x + w * .3, y + h * .3, x + w * .7, y + h * .7, K.edge) + line(x + w * .7, y + h * .3, x + w * .3, y + h * .7, K.edge);
+}
 function bounds(v) {
   if (!v.length) throw new Error('자료 없음: 그릴 값이 하나도 없습니다.');
   const lo = Math.min(...v), hi = Math.max(...v);
@@ -165,6 +168,7 @@ function filled(c, fields, name, why = '') {
   if (gone.length) c.key(['none', `자료 없음: ${names.length ? names.slice(0, 3).join(', ') + (names.length > 3 ? ` 외 ${names.length - 3}건` : '') : `${gone.length}건`}${why}`]);
   return c.rows.filter(r => !gone.includes(r));
 }
+function gap(v, unit = '') { return (v > 0 ? '+' : '') + num(v, unit === '%' ? '%p' : unit); }
 function hot(c, name) { return [].concat(c.o.highlight ?? []).includes(name); }
 function line(x1, y1, x2, y2, color = K.ink, width = 1, dash = '') {
   return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${width}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
@@ -223,6 +227,7 @@ function ticks(min, max, count = 4) {
   return out;
 }
 function tip(s) { return s ? ` data-tip="${esc(s)}"` : ''; }
+function total(list) { return list.reduce((a, b) => a + (+b || 0), 0); }
 function uniq(list) { return [...new Set(list)]; }
 function wrap(s, width, size = 13, weight = 600, max = 2) {
   const out = [''];
@@ -294,6 +299,18 @@ function bubble(c) {
   if (tiny.length) c.key(['note', `번호로 적은 곳: ${tiny.slice(0, 8).join(', ')}${tiny.length > 8 ? ` 외 ${tiny.length - 8}곳` : ''}`]);
   return out + rows.map((q, i) => [hot(c, q[e.label]), piles[i].svg]).sort((a, b) => a[0] - b[0]).map(p => p[1]).join('') + pins + names + (book ? book.draw(whole - book.h) : '');
 }
+function dialTiles(c, rows, v) {
+  const { w, h, u } = c, [lo, hi] = bounds(v), cw = Math.min(w / 4, 150), ch = (h - 40) / 6, x0 = (w - cw * 4) / 2, dp = places(v), lead = [].concat(c.o.highlight ?? []).map(sido), marks = ticks(lo, hi, 4);
+  // 눈금의 양 끝 값은 제주 타일에 바로 적는다. 자리가 없으면 범례로 옮긴다.
+  const inset = Math.max(textWidth(num(lo), 12, 600), textWidth(num(hi), 12, 600)) + 12, inside = inset < cw * .26 && ch - 4 > 40 && rows.some(r => r.n === '제주' && r.v != null), pad = inside ? inset : 8;
+  if (!inside) c.key(['note', `타일 안의 눈금은 왼쪽 끝 ${num(lo, u)}, 오른쪽 끝 ${num(hi, u)}`]);
+  return Object.entries(TILES).map(([n, [i, j]]) => {
+    const q = rows.find(r => r.n === n)?.v, s = q == null ? { fill: K.hatch, ink: K.ink } : shade(q, lo, hi), x = x0 + i * cw + 2, y = j * ch + 2, tw = cw - 4, th = ch - 4, on = lead.includes(n), say = q == null && cw < 100 ? '없음' : num(q, '', dp, true), size = cw < 100 ? 12 : 14, one = th < 50 && tw > textWidth(n, size, 700) + textWidth(say, size, 800) + 12, X = scale(lo, hi, x + pad, x + tw - pad), base = y + th - 4, mid = y + (th - 12) / 2;
+    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${tw.toFixed(1)}" height="${th.toFixed(1)}" fill="${s.fill}" stroke="${on ? K.ink : K.edge}" stroke-width="${on ? 4 : .8}"${tip(`${n}|${num(q, u)}`)}/>`
+      + (one ? text(x + (cw < 100 ? 5 : 8), mid, n, { size, weight: 700, fill: s.ink, halo: q == null }) + text(x + tw - (cw < 100 ? 5 : 8), mid, say, { size, weight: 800, at: 'end', fill: s.ink, halo: q == null }) : text(x + tw / 2, mid, [n, say], { size: th < 50 ? 12 : 14, weight: 800, at: 'middle', fill: s.ink, halo: q == null }))
+      + (q == null ? '' : (inside && n === '제주' ? text(x + pad - 5, base - 5, num(lo), { size: 12, weight: 600, at: 'end', fill: s.ink }) + text(x + tw - pad + 5, base - 5, num(hi), { size: 12, weight: 600, fill: s.ink }) : '') + `<path pointer-events="none" d="M${(x + pad).toFixed(1)} ${base.toFixed(1)}h${(tw - pad * 2).toFixed(1)}${marks.map(m => `M${X(m).toFixed(1)} ${base.toFixed(1)}v-3`).join('')}" stroke="${s.ink}" stroke-width="1"/><path pointer-events="none" d="M${X(q).toFixed(1)} ${(base + 1).toFixed(1)}l-4 -8h8z" fill="${s.ink}"/>`);
+  }).join('') + shadeKey(x0, h - 28, lo, hi, u);
+}
 function plane(c, xs, ys, left = 46, room = .1) {
   const { w, h, o } = c, px = (Math.max(...xs) - Math.min(...xs)) * room || Math.abs(xs[0]) * .5 || 1, py = (Math.max(...ys) - Math.min(...ys)) * room * 1.2 || Math.abs(ys[0]) * .5 || 1, xt = ticks(Math.min(...xs) - px, Math.max(...xs) + px, w < 480 ? 4 : 6), yt = ticks(Math.min(...ys) - py, Math.max(...ys) + py, 5);
   const x = scale(Math.min(...xs) - px, Math.max(...xs) + px, left, w), y = scale(Math.min(...ys) - py, Math.max(...ys) + py, h - 44, 24);
@@ -321,16 +338,18 @@ function seat(X, Y, d, tw, taken, [x0, y0, x1, y1]) {
 }
 function sido(name) { const n = String(name).trim(), cut = n.replace(/(특별자치도|특별자치시|통합특별시|특별시|광역시|도|시)$/, ''); return SIDO_ALIAS[n] ?? SIDO_ALIAS[cut] ?? (KOREA[n] ? n : cut); }
 function tileMap(c) {
-  const { w, h, u } = c, rows = regions(c), v = rows.map(r => r.v).filter(q => q != null), [lo, hi] = bounds(v), cw = Math.min(w / 4, 150), ch = (h - 40) / 6, x0 = (w - cw * 4) / 2, dp = places(v), lead = [].concat(c.o.highlight ?? []).map(sido), marks = ticks(lo, hi, 4);
-  // 눈금의 양 끝 값은 제주 타일에 바로 적는다. 자리가 없으면 범례로 옮긴다.
-  const inset = Math.max(textWidth(num(lo), 12, 600), textWidth(num(hi), 12, 600)) + 12, inside = inset < cw * .26 && ch - 4 > 40 && rows.some(r => r.n === '제주' && r.v != null), pad = inside ? inset : 8;
-  if (!inside) c.key(['note', `타일 안의 눈금은 왼쪽 끝 ${num(lo, u)}, 오른쪽 끝 ${num(hi, u)}`]);
+  const { w, h, u } = c, rows = regions(c), v = rows.map(r => r.v).filter(q => q != null), mean = c.o.average ?? total(v) / v.length;
+  if (!v.length || Math.min(...v) < 0 || !(mean > 0) || Math.max(...v) > mean * 4) return dialTiles(c, rows, v);
+  const cw = w / 4, ch = h / 6, dp = places(v), lead = [].concat(c.o.highlight ?? []).map(sido), max = Math.max(...v, mean), narrow = cw < 110, cup = narrow ? 20 : Math.min(66, cw * .42), H = ch - 9, y = q => H * q / max;
+  c.key(['paper', `잔 하나에 담기는 양이 ${c.o.average != null ? c.o.averageLabel ?? '전국 평균' : '시도 단순 평균'} ${num(mean, u, Math.max(1, dp))}`], ['ink', '평균을 넘친 몫'], lead.length && ['red', lead.join(', ')]);
   return Object.entries(TILES).map(([n, [i, j]]) => {
-    const q = rows.find(r => r.n === n)?.v, s = q == null ? { fill: K.hatch, ink: K.ink } : shade(q, lo, hi), x = x0 + i * cw + 2, y = j * ch + 2, tw = cw - 4, th = ch - 4, on = lead.includes(n), say = q == null && cw < 100 ? '없음' : num(q, '', dp, true), size = cw < 100 ? 12 : 14, one = th < 50 && tw > textWidth(n, size, 700) + textWidth(say, size, 800) + 12, X = scale(lo, hi, x + pad, x + tw - pad), base = y + th - 4, mid = y + (th - 12) / 2;
-    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${tw.toFixed(1)}" height="${th.toFixed(1)}" fill="${s.fill}" stroke="${on ? K.ink : K.edge}" stroke-width="${on ? 4 : .8}"${tip(`${n}|${num(q, u)}`)}/>`
-      + (one ? text(x + (cw < 100 ? 5 : 8), mid, n, { size, weight: 700, fill: s.ink, halo: q == null }) + text(x + tw - (cw < 100 ? 5 : 8), mid, say, { size, weight: 800, at: 'end', fill: s.ink, halo: q == null }) : text(x + tw / 2, mid, [n, say], { size: th < 50 ? 12 : 14, weight: 800, at: 'middle', fill: s.ink, halo: q == null }))
-      + (q == null ? '' : (inside && n === '제주' ? text(x + pad - 5, base - 5, num(lo), { size: 12, weight: 600, at: 'end', fill: s.ink }) + text(x + tw - pad + 5, base - 5, num(hi), { size: 12, weight: 600, fill: s.ink }) : '') + `<path pointer-events="none" d="M${(x + pad).toFixed(1)} ${base.toFixed(1)}h${(tw - pad * 2).toFixed(1)}${marks.map(m => `M${X(m).toFixed(1)} ${base.toFixed(1)}v-3`).join('')}" stroke="${s.ink}" stroke-width="1"/><path pointer-events="none" d="M${X(q).toFixed(1)} ${(base + 1).toFixed(1)}l-4 -8h8z" fill="${s.ink}"/>`);
-  }).join('') + shadeKey(x0, h - 28, lo, hi, u);
+    const q = rows.find(r => r.n === n)?.v ?? null, on = lead.includes(n), x = cw * i + 2, base = ch * (j + 1) - 4, rim = base - y(mean), tx = x + cup + (narrow ? 5 : 10), fs = narrow ? 12 : 14, name = text(tx, base - H * .5 - fs * .1 - 8, n, { size: fs, weight: on ? 800 : 600 }) + text(tx, base - H * .5 + fs * .9 + 1, q == null ? '없음' : num(q, '', dp, true), { size: narrow ? 13 : 17, weight: 800, fill: on ? K.red : q == null ? K.sub : K.ink });
+    if (q == null) return blank(x, rim, cup, base - rim, `${n}|자료 없음`) + name;
+    const inside = Math.min(q, mean), more = q - mean;
+    return `<rect x="${x.toFixed(1)}" y="${rim.toFixed(1)}" width="${cup.toFixed(1)}" height="${(base - rim).toFixed(1)}" fill="${K.paper}"${tip(`${n}|${num(q, u)}, 평균보다 ${gap(+(q - mean).toFixed(dp + 1), u)}`)}/>` + (q ? `<rect x="${x.toFixed(1)}" y="${(base - y(inside)).toFixed(1)}" width="${cup.toFixed(1)}" height="${y(inside).toFixed(1)}" fill="${on ? more > 0 ? K.rose : K.red : K.sand}" pointer-events="none"/>` : '')
+      // 넘친 몫은 잔보다 넓게 퍼진다
+      + (more > 1e-9 ? `<rect x="${(x - 2).toFixed(1)}" y="${(rim - y(more)).toFixed(1)}" width="${(cup + 4).toFixed(1)}" height="${y(more).toFixed(1)}" fill="${on ? K.red : K.ink}" pointer-events="none"/>` : '') + `<path d="M${x.toFixed(1)} ${rim.toFixed(1)}V${base.toFixed(1)}H${(x + cup).toFixed(1)}V${rim.toFixed(1)}" fill="none" stroke="${on ? K.red : K.ink}" stroke-width="2" pointer-events="none"/>` + name;
+  }).join('');
 }
 function swatch(kind) {
   if (kind === 'note') return '';
@@ -338,11 +357,13 @@ function swatch(kind) {
   return `<svg style="width:${kind.startsWith('line') ? 20 : 16}px;height:16px" aria-hidden="true">${art[kind] ?? box(1, 1, 14, 14, kind) + (kind === 'rose' ? line(2.5, 1, 2.5, 15, K.red, 3) : '')}</svg>`;
 }
 function tune(root) {
-  const css = getComputedStyle(root), pen = tune.pen ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  const read = name => { pen.fillStyle = '#000'; pen.fillStyle = css.getPropertyValue(name).trim(); pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  // 캔버스로 색을 읽으면 추적을 막는 브라우저나 바쁜 기기에서 빈 값이 나와 색이 검어진다. 브라우저가 계산한 색 글자를 읽는다.
+  const probe = document.createElement('i'), dark = root.classList.contains('is-dark'); probe.style.display = 'none'; root.append(probe);
+  const parse = s => { const n = s.match(/-?[\d.]+(?:e-?\d+)?/g)?.map(Number); return !n ? null : /^rgb/.test(s) ? n.slice(0, 3) : /^color\(srgb/.test(s) ? n.slice(0, 3).map(v => Math.round(Math.max(0, Math.min(1, v)) * 255)) : null; };
+  const read = name => { const v = `var(${name})`; for (const q of [v, `color-mix(in srgb, ${v} 100%, white)`]) { probe.style.color = ''; probe.style.color = q; const got = parse(getComputedStyle(probe).color); if (got) return got; } return was[name.slice(5)]; };
   const mix = (a, b, k) => a.map((v, i) => Math.round(v * k + b[i] * (1 - k))), css3 = v => `rgb(${v.join(' ')})`, set = (n, v) => root.style.setProperty(n, v), same = (a, b) => a.every((v, i) => v === b[i]);
   const light = v => { const [r, g, b] = v.map(q => (q /= 255) <= .03928 ? q / 12.92 : ((q + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }, contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
-  const was = root.classList.contains('is-dark') ? { paper: [27, 23, 24], ink: [246, 239, 226], sub: [189, 176, 162], edge: [150, 134, 111], sand: [74, 64, 52], cross: [77, 68, 58], red: [255, 107, 80] } : { paper: [255, 253, 248], ink: [31, 27, 28], sub: [102, 93, 87], edge: [140, 125, 104], sand: [234, 223, 199], cross: [211, 198, 172], red: [207, 51, 31] }, kept = n => same(read('--sc-' + n), was[n]);
+  const was = dark ? { paper: [27, 23, 24], ink: [246, 239, 226], sub: [189, 176, 162], edge: [150, 134, 111], sand: [74, 64, 52], cross: [77, 68, 58], red: [255, 107, 80] } : { paper: [255, 253, 248], ink: [31, 27, 28], sub: [102, 93, 87], edge: [140, 125, 104], sand: [234, 223, 199], cross: [211, 198, 172], red: [207, 51, 31] }, kept = n => same(read('--sc-' + n), was[n]);
   // 카드 없이 덱에 얹으면 그 장의 바탕색을 읽어 글자 테두리와 빈칸의 색으로 쓴다
   if (root.classList.contains('is-bare') && kept('paper')) for (let box = root.parentElement; box; box = box.parentElement) { const color = getComputedStyle(box).backgroundColor; if (/^rgb\(/.test(color)) { set('--sc-paper', color); break; } }
   const paper = read('--sc-paper'), moved = contrast(paper, was.paper) > 1.35, dim = light(paper) < .18;
@@ -352,7 +373,7 @@ function tune(root) {
     Object.entries({ sub: .74, edge: .55, sand: dim ? .24 : .16, cross: .26 }).forEach(([n, k]) => { if (kept(n)) set('--sc-' + n, css3(mix(pen, paper, k))); });
     if (kept('red')) set('--sc-red', css3([[207, 51, 31], [255, 107, 80]].sort((a, b) => contrast(b, paper) - contrast(a, paper))[0]));
   }
-  const red = read('--sc-red'), ink = read('--sc-ink');
+  const red = read('--sc-red'), ink = read('--sc-ink'); probe.remove();
   if (!moved && same(red, was.red)) return;
   const pale = contrast(red, [255, 255, 255]) < 3.6;
   set('--sc-on-red', pale ? css3(contrast(red, ink) > 4 ? ink : [31, 27, 28]) : '#fff');

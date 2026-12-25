@@ -2,7 +2,7 @@
 
 아래 완성 HTML과 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
 
-- 쓰임: 표본 하나를 벽돌 하나로 쌓아 그룹마다 분포의 자리와 폭을 비교하는 차트
+- 쓰임: 표본 하나를 벽돌 하나로 쌓고 중앙값에 핀을 세워, 그룹마다 분포의 자리와 폭을 비교하는 차트
 - 잘 맞는 경우: 직급별 연봉처럼 그룹 5~12개의 분포를 함께 비교할 때 잘 맞습니다.
 - 맞지 않는 경우: 그룹이 3개 이하일 때는 맞지 않습니다. 이때는 박스 플롯이 간결합니다.
 - 엑셀 기본 차트와 다른 점: 매끈한 곡선 대신 벽돌로 쌓아, 봉우리 높이가 실제 사람 수다. 누가 물으면 이대로 답한다.
@@ -21,7 +21,7 @@
 - 부록의 완성 HTML을 옮기고 spec과 head의 title만 내 데이터로 바꾼다. "그리는 코드"와 style은 줄이거나 고치지 않는다(슬라이드에 넣을 때, 색을 바꿀 때, 음수가 있을 때만 아래 안내대로 바꾼다). 눈금, 비율, 라벨 자리, 화면 크기에 맞춘 배치는 코드가 계산한다.
 - 데이터의 필드 이름을 바꾸면 encoding도 함께 바꾼다. 지금은 group은 직급, value는 연봉이다.
 - 단위는 options.unit에 적는다. highlight에는 예시와 같은 종류의 이름(항목이면 항목, 계열이면 계열)을 데이터와 똑같이 적는다. 결론이 전체 합계나 추세라면 거기에 가장 크게 영향을 준 이름을 고른다.
-- 한 행이 표본 하나이고, 화면에서도 벽돌 하나가 표본 하나다. 검은 벽돌이 중앙값이 든 자리이고, 중앙값은 이름 밑에 적힌다. 그룹마다 20개는 있어야 모양을 읽을 수 있고, 10개가 안 되면 코드가 표본 수를 적는다. options.countLabel에 벽돌 하나를 부르는 말(예: 직원 1명)을 적는다.
+- 한 행이 표본 하나이고, 화면에서도 벽돌 하나가 표본 하나다. 세운 핀이 중앙값의 정확한 자리이고, 중앙값은 이름 밑에 적힌다. 그룹마다 20개는 있어야 모양을 읽을 수 있고, 10개가 안 되면 코드가 표본 수를 적는다. options.countLabel에 벽돌 하나를 부르는 말(예: 직원 1명)을 적는다.
 
 ## 숫자를 다루는 법
 
@@ -422,12 +422,12 @@ function ridgeline(c) {
   const slot = v => Math.floor(v / unit + 1e-9), a = slot(Math.min(...all)), b = slot(Math.max(...all)) + 1, x = scale(a * unit, b * unit, left, w - 6), cell = (w - 6 - left) / (b - a), step = (h - 34) / names.length;
   const piles = names.map(n => { const v = rows.filter(r => r[e.group] === n).map(r => r[e.value]).sort((p, q) => p - q), bins = {}; v.forEach((q, i) => (bins[slot(q)] ??= []).push([q, i])); return { n, v, bins, mid: quantile(v, .5) }; });
   const most = Math.max(...piles.flatMap(p => Object.values(p.bins).map(q => q.length))), fit = m => Math.min((cell - 2) / m, (step - 9) / Math.ceil(most / m)), m = Array.from({ length: 12 }, (_, i) => i + 1).reduce((p, q) => fit(q) > fit(p) ? q : p, 1), bw = (cell - 2) / m, tall = Math.min(bw * 1.3, (step - 9) / Math.ceil(most / m)), dp = places(piles.map(p => p.mid)), marks = ticks(a * unit, b * unit, w < 480 ? 4 : 7);
-  c.key(['sand', `벽돌 하나가 ${c.o.countLabel ?? '표본 1개'}`], ['ink', `중앙값이 든 벽돌. 이름 밑은 중앙값(${u.trim()})`]);
+  c.key(['sand', `벽돌 하나가 ${c.o.countLabel ?? '표본 1개'}`], ['line-ink', `세운 핀이 중앙값. 이름 밑의 숫자(${u.trim()})`]);
   return marks.map(m => line(x(m), 4, x(m), h - 26, K.cross, 1, '2 4') + text(Math.min(w - textWidth(num(m), 12, 500) / 2, x(m)), h - 10, num(m), { size: 12, at: 'middle', fill: K.sub })).join('') + piles.map(({ n, v, bins, mid }, i) => {
     const y = step * (i + 1), on = hot(c, n), core = slot(mid), high = Math.ceil((bins[core] ?? []).length / m);
-    return Object.entries(bins).map(([s, list]) => list.map(([q, i0], k) => `<rect x="${(x(s * unit) + 1 + (k % m) * bw + .5).toFixed(1)}" y="${(y - (Math.floor(k / m) + 1) * tall + .6).toFixed(1)}" width="${Math.max(.5, bw - 1).toFixed(1)}" height="${Math.max(.5, tall - 1.2).toFixed(1)}" fill="${v.length % 2 ? i0 === (v.length - 1) / 2 ? K.ink : on ? K.red : K.sand : i0 === v.length / 2 || i0 === v.length / 2 - 1 ? K.ink : on ? K.red : K.sand}" stroke="${on ? K.red : K.edge}" stroke-width=".7"${tip(`${n}|${num(q, u)}`)}/>`).join('')).join('')
+    return Object.entries(bins).map(([s, list]) => list.map(([q, i0], k) => `<rect x="${(x(s * unit) + 1 + (k % m) * bw + .5).toFixed(1)}" y="${(y - (Math.floor(k / m) + 1) * tall + .6).toFixed(1)}" width="${Math.max(.5, bw - 1).toFixed(1)}" height="${Math.max(.5, tall - 1.2).toFixed(1)}" fill="${on ? K.red : K.sand}" stroke="${on ? K.red : K.edge}" stroke-width=".7"${tip(`${n}|${num(q, u)}`)}/>`).join('')).join('')
       + line(left, y, w - 6, y, K.ink, 1.4) + (([name, few]) => text(left - 10, y - 24 - (name.length - 1) * 8, name, { size: name.length > 1 ? 12 : 14, weight: on ? 800 : 600, at: 'end' }) + text(left - 10, y - 8, `${num(mid, '', dp, true)}${few}`, { size: few ? 12 : 14, weight: 800, at: 'end', fill: on ? K.red : K.ink }))([wrap(n, left - 12, textWidth(n, 14, 700) > left - 12 && step > 44 ? 12 : 14, 700, step > 44 ? 2 : 1), v.length < 10 ? `(${v.length}개)` : ''])
-      + (high ? '' : line(x(mid), y, x(mid), y - tall, K.ink, 3));
+      + line(x(mid), y, x(mid), y - high * tall - 5, K.paper, 6) + line(x(mid), y, x(mid), y - high * tall - 5, K.ink, 3) + `<circle cx="${x(mid).toFixed(1)}" cy="${(y - high * tall - 5).toFixed(1)}" r="4" fill="${K.ink}" stroke="${K.paper}"${tip(`${n} 중앙값|${num(mid, u)}`)}/>`;
   }).join('');
 }
 function bubble(c) {
@@ -494,11 +494,13 @@ function swatch(kind) {
   return `<svg style="width:${kind.startsWith('line') ? 20 : 16}px;height:16px" aria-hidden="true">${art[kind] ?? box(1, 1, 14, 14, kind) + (kind === 'rose' ? line(2.5, 1, 2.5, 15, K.red, 3) : '')}</svg>`;
 }
 function tune(root) {
-  const css = getComputedStyle(root), pen = tune.pen ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  const read = name => { pen.fillStyle = '#000'; pen.fillStyle = css.getPropertyValue(name).trim(); pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  // 캔버스로 색을 읽으면 추적을 막는 브라우저나 바쁜 기기에서 빈 값이 나와 색이 검어진다. 브라우저가 계산한 색 글자를 읽는다.
+  const probe = document.createElement('i'), dark = root.classList.contains('is-dark'); probe.style.display = 'none'; root.append(probe);
+  const parse = s => { const n = s.match(/-?[\d.]+(?:e-?\d+)?/g)?.map(Number); return !n ? null : /^rgb/.test(s) ? n.slice(0, 3) : /^color\(srgb/.test(s) ? n.slice(0, 3).map(v => Math.round(Math.max(0, Math.min(1, v)) * 255)) : null; };
+  const read = name => { const v = `var(${name})`; for (const q of [v, `color-mix(in srgb, ${v} 100%, white)`]) { probe.style.color = ''; probe.style.color = q; const got = parse(getComputedStyle(probe).color); if (got) return got; } return was[name.slice(5)]; };
   const mix = (a, b, k) => a.map((v, i) => Math.round(v * k + b[i] * (1 - k))), css3 = v => `rgb(${v.join(' ')})`, set = (n, v) => root.style.setProperty(n, v), same = (a, b) => a.every((v, i) => v === b[i]);
   const light = v => { const [r, g, b] = v.map(q => (q /= 255) <= .03928 ? q / 12.92 : ((q + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }, contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
-  const was = root.classList.contains('is-dark') ? { paper: [27, 23, 24], ink: [246, 239, 226], sub: [189, 176, 162], edge: [150, 134, 111], sand: [74, 64, 52], cross: [77, 68, 58], red: [255, 107, 80] } : { paper: [255, 253, 248], ink: [31, 27, 28], sub: [102, 93, 87], edge: [140, 125, 104], sand: [234, 223, 199], cross: [211, 198, 172], red: [207, 51, 31] }, kept = n => same(read('--sc-' + n), was[n]);
+  const was = dark ? { paper: [27, 23, 24], ink: [246, 239, 226], sub: [189, 176, 162], edge: [150, 134, 111], sand: [74, 64, 52], cross: [77, 68, 58], red: [255, 107, 80] } : { paper: [255, 253, 248], ink: [31, 27, 28], sub: [102, 93, 87], edge: [140, 125, 104], sand: [234, 223, 199], cross: [211, 198, 172], red: [207, 51, 31] }, kept = n => same(read('--sc-' + n), was[n]);
   // 카드 없이 덱에 얹으면 그 장의 바탕색을 읽어 글자 테두리와 빈칸의 색으로 쓴다
   if (root.classList.contains('is-bare') && kept('paper')) for (let box = root.parentElement; box; box = box.parentElement) { const color = getComputedStyle(box).backgroundColor; if (/^rgb\(/.test(color)) { set('--sc-paper', color); break; } }
   const paper = read('--sc-paper'), moved = contrast(paper, was.paper) > 1.35, dim = light(paper) < .18;
@@ -508,7 +510,7 @@ function tune(root) {
     Object.entries({ sub: .74, edge: .55, sand: dim ? .24 : .16, cross: .26 }).forEach(([n, k]) => { if (kept(n)) set('--sc-' + n, css3(mix(pen, paper, k))); });
     if (kept('red')) set('--sc-red', css3([[207, 51, 31], [255, 107, 80]].sort((a, b) => contrast(b, paper) - contrast(a, paper))[0]));
   }
-  const red = read('--sc-red'), ink = read('--sc-ink');
+  const red = read('--sc-red'), ink = read('--sc-ink'); probe.remove();
   if (!moved && same(red, was.red)) return;
   const pale = contrast(red, [255, 255, 255]) < 3.6;
   set('--sc-on-red', pale ? css3(contrast(red, ink) > 4 ? ink : [31, 27, 28]) : '#fff');

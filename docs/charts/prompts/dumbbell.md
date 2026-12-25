@@ -251,10 +251,10 @@ function dumbbell(c) {
     out += text(left - 10, y, wrap(r[e.label], left - 12, 14, 700), { size: 14, weight: on ? 800 : 600, at: 'end' });
     if (move != null) out += line(x(p), y, x(q) - d * 6, y, color, on ? 4 : 2);
     if (move && span > 5) for (let k = 1; k * span < Math.abs(x(q) - x(p)) - 6; k++) if (k * span > 9) out += line(x(p) + d * k * span, y - (k % 5 ? 5 : 8), x(p) + d * k * span, y + (k % 5 ? 5 : 8), color, on ? 2 : 1.4);
-    const tight = p != null && move && Math.abs(x(p) - x(q)) < 20;
-    if (!tight) if (p != null) out += `<rect x="${(x(p) - 7).toFixed(1)}" y="${y - 7}" width="14" height="14" fill="${K.paper}" stroke="${color}" stroke-width="2"${tip(`${r[e.label]} ${a}|${num(p, u)}`)}/>`;
-    if (q != null) out += move ? `<path d="${points([[x(q) + d * 9, y], [x(q) - d * 7, y - 9], [x(q) - d * 7, y + 9]], true)}" fill="${color}"${tip(`${r[e.label]} ${b}|${num(q, u)}`)}/>` : `<rect x="${(x(q) - 4).toFixed(1)}" y="${y - 4}" width="8" height="8" fill="${color}"${tip(`${r[e.label]} ${b}|${num(q, u)}`)}/>`;
-    if (tight) out += line(Math.abs(x(p) - x(q)) < 10 ? x(q) - d * 10 : x(p), y - 11, Math.abs(x(p) - x(q)) < 10 ? x(q) - d * 10 : x(p), y + 11, color, 3);
+    // 두 값이 바짝 붙으면 네모와 화살촉을 함께 줄여 서로 덮지 않게 한다
+    const far = p != null && move ? Math.abs(x(p) - x(q)) : 99, half = far < 20 ? Math.max(3, Math.min(5, far * .4)) : 7, tipLong = far < 20 ? Math.max(7, far - half + 1) : 16, tipHigh = far < 20 ? 7 : 9, ahead = far < 20 ? 4 : 9;
+    if (p != null) out += `<rect x="${(x(p) - half - (far < 20 ? d * 2 : 0)).toFixed(1)}" y="${y - half}" width="${half * 2}" height="${half * 2}" fill="${K.paper}" stroke="${color}" stroke-width="2"${tip(`${r[e.label]} ${a}|${num(p, u)}`)}/>`;
+    if (q != null) out += move ? `<path d="${points([[x(q) + d * ahead, y], [x(q) + d * (ahead - tipLong), y - tipHigh], [x(q) + d * (ahead - tipLong), y + tipHigh]], true)}" fill="${color}"${tip(`${r[e.label]} ${b}|${num(q, u)}`)}/>` : `<rect x="${(x(q) - 4).toFixed(1)}" y="${y - 4}" width="8" height="8" fill="${color}"${tip(`${r[e.label]} ${b}|${num(q, u)}`)}/>`;
     const near = move != null && Math.abs(x(p) - x(q)) < 40;
     out += (p == null || (near && !move) ? '' : text(x(p) - (near ? d * 4 : 0), y - 17, num(p, '', dp, true), { size: 12, at: near ? d > 0 ? 'end' : 'start' : 'middle', fill: K.sub })) + (q == null ? '' : text(x(q) + (near && move ? d * 4 : 0), y - 17, num(q, '', dp, true), { size: 12, weight: 700, at: near && move ? d > 0 ? 'start' : 'end' : 'middle' }));
     // 옮겨 간 폭만 떼어 0에서 다시 세운다. 좁은 화면에서는 숫자를 막대 위에 올린다.
@@ -327,11 +327,13 @@ function swatch(kind) {
   return `<svg style="width:${kind.startsWith('line') ? 20 : 16}px;height:16px" aria-hidden="true">${art[kind] ?? box(1, 1, 14, 14, kind) + (kind === 'rose' ? line(2.5, 1, 2.5, 15, K.red, 3) : '')}</svg>`;
 }
 function tune(root) {
-  const css = getComputedStyle(root), pen = tune.pen ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  const read = name => { pen.fillStyle = '#000'; pen.fillStyle = css.getPropertyValue(name).trim(); pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  // 캔버스로 색을 읽으면 추적을 막는 브라우저나 바쁜 기기에서 빈 값이 나와 색이 검어진다. 브라우저가 계산한 색 글자를 읽는다.
+  const probe = document.createElement('i'), dark = root.classList.contains('is-dark'); probe.style.display = 'none'; root.append(probe);
+  const parse = s => { const n = s.match(/-?[\d.]+(?:e-?\d+)?/g)?.map(Number); return !n ? null : /^rgb/.test(s) ? n.slice(0, 3) : /^color\(srgb/.test(s) ? n.slice(0, 3).map(v => Math.round(Math.max(0, Math.min(1, v)) * 255)) : null; };
+  const read = name => { const v = `var(${name})`; for (const q of [v, `color-mix(in srgb, ${v} 100%, white)`]) { probe.style.color = ''; probe.style.color = q; const got = parse(getComputedStyle(probe).color); if (got) return got; } return was[name.slice(5)]; };
   const mix = (a, b, k) => a.map((v, i) => Math.round(v * k + b[i] * (1 - k))), css3 = v => `rgb(${v.join(' ')})`, set = (n, v) => root.style.setProperty(n, v), same = (a, b) => a.every((v, i) => v === b[i]);
   const light = v => { const [r, g, b] = v.map(q => (q /= 255) <= .03928 ? q / 12.92 : ((q + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }, contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
-  const was = root.classList.contains('is-dark') ? { paper: [27, 23, 24], ink: [246, 239, 226], sub: [189, 176, 162], edge: [150, 134, 111], sand: [74, 64, 52], cross: [77, 68, 58], red: [255, 107, 80] } : { paper: [255, 253, 248], ink: [31, 27, 28], sub: [102, 93, 87], edge: [140, 125, 104], sand: [234, 223, 199], cross: [211, 198, 172], red: [207, 51, 31] }, kept = n => same(read('--sc-' + n), was[n]);
+  const was = dark ? { paper: [27, 23, 24], ink: [246, 239, 226], sub: [189, 176, 162], edge: [150, 134, 111], sand: [74, 64, 52], cross: [77, 68, 58], red: [255, 107, 80] } : { paper: [255, 253, 248], ink: [31, 27, 28], sub: [102, 93, 87], edge: [140, 125, 104], sand: [234, 223, 199], cross: [211, 198, 172], red: [207, 51, 31] }, kept = n => same(read('--sc-' + n), was[n]);
   // 카드 없이 덱에 얹으면 그 장의 바탕색을 읽어 글자 테두리와 빈칸의 색으로 쓴다
   if (root.classList.contains('is-bare') && kept('paper')) for (let box = root.parentElement; box; box = box.parentElement) { const color = getComputedStyle(box).backgroundColor; if (/^rgb\(/.test(color)) { set('--sc-paper', color); break; } }
   const paper = read('--sc-paper'), moved = contrast(paper, was.paper) > 1.35, dim = light(paper) < .18;
@@ -341,7 +343,7 @@ function tune(root) {
     Object.entries({ sub: .74, edge: .55, sand: dim ? .24 : .16, cross: .26 }).forEach(([n, k]) => { if (kept(n)) set('--sc-' + n, css3(mix(pen, paper, k))); });
     if (kept('red')) set('--sc-red', css3([[207, 51, 31], [255, 107, 80]].sort((a, b) => contrast(b, paper) - contrast(a, paper))[0]));
   }
-  const red = read('--sc-red'), ink = read('--sc-ink');
+  const red = read('--sc-red'), ink = read('--sc-ink'); probe.remove();
   if (!moved && same(red, was.red)) return;
   const pale = contrast(red, [255, 255, 255]) < 3.6;
   set('--sc-on-red', pale ? css3(contrast(red, ink) > 4 ? ink : [31, 27, 28]) : '#fff');

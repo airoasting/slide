@@ -2,10 +2,10 @@
 
 아래 완성 HTML과 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
 
-- 쓰임: 긴 자 위에 지금 달성률과 계획 위치를 함께 놓은 차트
+- 쓰임: 줄자를 지금 값만큼 뽑아 놓고, 계획까지 모자란 몫과 끝까지 남은 몫을 재는 차트
 - 잘 맞는 경우: 지표 하나가 목표 대비 어디쯤인지 분명히 보여야 할 때 잘 맞습니다.
 - 맞지 않는 경우: 여러 항목의 달성률을 함께 비교할 때는 맞지 않습니다. 이때는 불릿 차트가 낫습니다.
-- 엑셀 기본 차트와 다른 점: 반원 계기판 대신 긴 자를 눕혀, 1% 차이도 눈금으로 읽는다. 누가 물으면 이대로 답한다.
+- 엑셀 기본 차트와 다른 점: 반원 계기판 대신 줄자를 뽑는다. 지나온 분기의 길이로 남은 길이를 가늠한다. 누가 물으면 이대로 답한다.
 
 ## 내 데이터의 모양
 
@@ -20,7 +20,7 @@
 - 부록의 완성 HTML을 옮기고 spec과 head의 title만 내 데이터로 바꾼다. "그리는 코드"와 style은 줄이거나 고치지 않는다(슬라이드에 넣을 때, 색을 바꿀 때, 음수가 있을 때만 아래 안내대로 바꾼다). 눈금, 비율, 라벨 자리, 화면 크기에 맞춘 배치는 코드가 계산한다.
 - 데이터의 필드 이름을 바꾸면 encoding도 함께 바꾼다. 지금은 label은 항목, value는 값, target은 계획이다.
 - 단위는 options.unit에 적는다.
-- 행은 하나다. 계획이 없으면 계획 필드를 null로 둔다. 100을 넘으면 자가 저절로 길어지고 100% 자리에 굵은 선이 생긴다. 빨강과 큰 차이는 계획과 견준 것이다. "연간 목표를 넘겼나"가 질문이면 계획에 100을, options.targetLabel에 "연간 목표"를 적어 결론과 그림이 같은 값을 견주게 하고, 원래 계획의 값은 부제에 적는다.
+- 행은 하나다. 계획이 없으면 계획 필드를 null로 둔다. 분기나 달마다 쌓인 값이 있으면 options.steps에 [{"label":"1분기","value":21}]처럼 차례로 적는다. 합이 지금 값과 같아야 하고, 그러면 끝까지 남은 몫을 지난 평균과 견준다. 남은 몫을 부르는 말은 options.rest에 적는다. 그런 값을 받지 못했으면 지어내지 말고 두 옵션을 모두 지운다. 100을 넘으면 줄자가 저절로 길어진다. 빨강과 큰 차이는 계획과 견준 것이다. "연간 목표를 넘겼나"가 질문이면 계획에 100을, options.targetLabel에 "연간 목표"를 적어 결론과 그림이 같은 값을 견주게 하고, 원래 계획의 값은 부제에 적는다.
 
 ## 숫자를 다루는 법
 
@@ -117,7 +117,7 @@ body { margin: 0; padding: clamp(0px, 3vw, 32px); background: #fff; }
 // 1. 내 데이터. 바꾸는 곳은 여기뿐이다.
 const spec = {
   encoding: {"label":"항목","value":"값","target":"계획"},
-  options: {"unit":"%","targetLabel":"3분기 계획"},
+  options: {"unit":"%","targetLabel":"3분기 계획","steps":[{"label":"1분기","value":21},{"label":"2분기","value":24},{"label":"3분기","value":23}],"rest":"4분기에 낼 몫"},
   card: {"title":"연간 영업이익 달성률","subtitle":"3분기 누적 영업이익, 연간 목표 대비(%)","takeaway":"누적 달성률이 68%로 3분기 계획 75%에 7%p 못 미침","source":"가상 데이터","key":"7%p"},
   data: [
     {"항목":"영업이익 누적 달성률","값":68,"계획":75}
@@ -153,12 +153,12 @@ function num(v, unit = '', digits, fixed = false) {
   if (v == null || v === '' || Number.isNaN(+v)) return '자료 없음';
   return (+v).toLocaleString('ko-KR', { maximumFractionDigits: digits ?? precision(v), minimumFractionDigits: fixed ? digits : 0 }).replace(/^-0$/, '0') + unit;
 }
-function part(c, v, all) { return c.u === '%' && Math.abs(all - 100) <= 3 ? v : v / all * 100; }
 function pile(x, y, v, unit, cell, tone, label, cols) {
   const n = v / unit, k = cols ?? Math.max(1, Math.ceil(Math.sqrt(n) - 1e-9)), rows = Math.max(1, Math.ceil(n / k - 1e-9)), W = Math.min(k, Math.max(1, n)) * cell, x0 = x - W / 2, low = cols ? y : y + rows * cell / 2, edge = tone === 'red' ? K.paper : K.ink;
   const svg = Array.from({ length: Math.ceil(n - 1e-9) }, (_, i) => `<rect x="${(x0 + (i % k) * cell).toFixed(1)}" y="${(low - (Math.floor(i / k) + 1) * cell).toFixed(1)}" width="${Math.max(1.5, Math.min(1, n - i) * cell).toFixed(1)}" height="${cell.toFixed(1)}" fill="${K[tone]}" stroke="${edge}" stroke-width=".9"/>`).join('');
   return { svg: `<g${tip(label)}>${svg}</g>`, area: [x0, low - rows * cell, W, rows * cell] };
 }
+function points(list, close = false) { return 'M' + list.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + (close ? 'Z' : ''); }
 function precision(v) {
   const a = Math.abs(v), d = (String(+(+v).toPrecision(12)).split('.')[1] ?? '').length;
   if (a >= 1000) return 0;
@@ -199,6 +199,7 @@ function ticks(min, max, count = 4) {
   return out;
 }
 function tip(s) { return s ? ` data-tip="${esc(s)}"` : ''; }
+function total(list) { return list.reduce((a, b) => a + (+b || 0), 0); }
 function uniq(list) { return [...new Set(list)]; }
 function wrap(s, width, size = 13, weight = 600, max = 2) {
   const out = [''];
@@ -228,18 +229,30 @@ function wrap(s, width, size = 13, weight = 600, max = 2) {
   return cut;
 }
 function gauge(c) {
-  const { w, h, e, u } = c, r = c.rows[0], v = r[e.value], plan = r[e.target], label = c.o.targetLabel ?? '계획', big = Math.max(v ?? 0, plan ?? 0), max = big > (c.o.max ?? 100) ? ticks(0, big * 1.12, 5).at(-1) + (t => t[1] - t[0])(ticks(0, big * 1.12, 5)) : c.o.max ?? 100, x = scale(0, max, 6, w - 6), band = Math.min(110, h * .3), y = h - band - 44, off = gap(minus(v, plan), u), ds = Math.min(34, w * .44 / textWidth(off, 100, 800) * 100), fs = Math.min(86, w * .17, h * .24, (plan == null ? w * .62 : w - 20 - Math.max(textWidth(off, ds, 800), 84)) / textWidth(num(v, u), 100, 800) * 100), say = (y - 34) / 2;
-  let out = text(0, say, num(v, v == null ? '' : u), { size: v == null ? fs * .5 : fs, weight: 800, fill: v == null ? K.sub : plan == null ? K.red : K.ink });
-  out += plan == null ? text(w, say, `${label} 자료 없음`, { fill: K.sub, at: 'end' }) : text(w, say - 24, `${josa(label, '과', '와')}의 차이`, { fill: K.sub, at: 'end' }) + text(w, say + 10, off, { size: ds, weight: 800, at: 'end', fill: K.red });
-  out += box(x(0), y, x(max) - x(0), band, 'paper') + (v != null && plan > v ? box(x(Math.max(0, v)), y, x(plan) - x(Math.max(0, v)), band, 'red', `${label}까지|${num(plan - v, u === '%' ? '%p' : u)}`) : '') + (v > 0 ? box(x(0), y, x(v) - x(0), band, plan == null ? 'red' : 'sand', `${r[e.label] ?? '실적'}|${num(v, u)}`) + (plan != null && plan >= 0 && v > plan ? box(x(plan), y, x(v) - x(plan), band, 'red', `${label}보다 더|${gap(v - plan, u)}`) : '') : '');
-  if (v != null && plan != null && v !== plan) c.key(['sand', r[e.label] ?? '실적'], ['red', v < plan ? `${label}까지 모자란 몫` : `${label}보다 더 한 몫`]);
-  // 100%를 넘는 자에는 100% 자리를 꼭 적고 굵게 긋는다
-  const part = u === '%' && max > 100 ? [20, 25, 50, 100, 200, 500].find(s => max / s <= (w < 480 ? 4 : 7)) ?? max / 5 : null;
-  if (part) { for (let t = 0; t < max - 1e-6; t += part / 5) { const p = x(t), long = Math.abs(t / part - Math.round(t / part)) < 1e-6, on = v != null && (plan == null ? t < v : t > Math.min(v, plan) && t < Math.max(v, plan)); out += line(p, y, p, Math.abs(t - 100) < 1e-6 ? y + band : y + (long ? 20 : 9), on ? 'var(--sc-on-red)' : K.ink, Math.abs(t - 100) < 1e-6 ? 2.5 : long ? 1.6 : 1); } }
-  else for (let i = 0; i <= 50; i++) { const p = x(max * i / 50), long = i % 5 ? 9 : 20, at50 = max * i / 50, on = v != null && (plan == null ? at50 < v : at50 > Math.min(v, plan) && at50 < Math.max(v, plan)); if (i % 50) out += line(p, y, p, y + long, on ? 'var(--sc-on-red)' : K.ink, i % 5 ? 1 : 1.6); }
-  if (v < 0) out += text(x(0) + 10, y + band / 2, '0보다 작아 막대를 그리지 않음', { fill: K.sub });
-  out += tickText(part ? Array.from({ length: Math.floor(max / part + 1e-6) + 1 }, (_, i) => i * part) : [0, .2, .4, .6, .8, 1].map(k => max * k), x, y + band + 16, t => num(t, u), w);
-  return out + (plan != null ? ruler(x(plan), y - 14, x(plan), y + band, `${label} ${num(plan, u)}`, w) : '');
+  const { w, h, e, u, o } = c, r = c.rows[0], v = r[e.value], plan = r[e.target], label = o.targetLabel ?? '계획', big = Math.max(v ?? 0, plan ?? 0), full = o.max ?? 100, max = big > full ? (t => t.at(-1) + t[1] - t[0])(ticks(0, big * 1.12, 5)) : full, narrow = (w < 480 && c.room(Array.isArray(o.steps) ? 250 : 0), w < 480), D = narrow ? 88 : Math.min(150, w * .24), x = scale(0, max, D, w - 10), pp = u === '%' ? '%p' : u;
+  const steps = v > 0 && Array.isArray(o.steps) && o.steps.every(s => s.value > 0) && Math.abs(total(o.steps.map(s => s.value)) - v) < Math.max(.11, v * .002) ? o.steps : null, avg = steps ? v / steps.length : 0, rest = steps ? +(full - v).toFixed(6) : 0, ahead = rest > 0;
+  const band = Math.min(64, c.h * .2), y = ahead ? Math.min(h * .42, h - band - 80 - Math.min(26, h * .09)) : h * .5, body = Math.min(D * .92, h * .42), by = y + band - body, off = gap(minus(v, plan), u), fs = Math.min(46, (D - 16) / textWidth(num(v, v == null ? '' : u), 10, 800) * 10), hot1 = v != null && plan != null;
+  // 몸통. 모서리를 접은 상자에 지금 값을 적는다
+  let out = `<path d="${points([[0, by + 16], [16, by], [D - 16, by], [D, by + 16], [D, y + band], [0, y + band]], true)}" fill="${K.ink}"${tip(`${r[e.label] ?? '지금 값'}|${num(v, u)}`)}/>` + text(D / 2, by + body * .5, num(v, v == null ? '' : u), { size: fs, weight: 800, at: 'middle', fill: K.paper });
+  out += line(D, y + band, x(max), y + band, K.edge, 1.5, '2 4') + line(x(max), y - 6, x(max), y + band + 6, K.ink, 5);
+  if (v > 0) {
+    out += box(D, y + 4, x(v) - D, band - 8, plan == null ? 'red' : 'sand', `${r[e.label] ?? '실적'}|${num(v, u)}`) + (hot1 && plan >= 0 && v > plan ? box(x(plan), y + 4, x(v) - x(plan), band - 8, 'red', `${label}보다 더|${gap(v - plan, u)}`) : '');
+    out += `<path pointer-events="none" d="${Array.from({ length: 51 }, (_, i) => i).filter(i => i && max * i / 50 < v - max * .004).map(i => `M${x(max * i / 50).toFixed(1)} ${(y + 4).toFixed(1)}v${i % 5 ? 6 : 12}`).join('')}" stroke="${plan == null ? 'var(--sc-on-red)' : K.ink}"/>` + `<rect x="${(x(v) - 2).toFixed(1)}" y="${(y + 2).toFixed(1)}" width="5" height="${(band + 8).toFixed(1)}" fill="${K.ink}"/>`;
+    let run = 0;
+    if (steps) out += steps.map((s, i) => { const a = x(run), b = x(run += s.value), t = [`${s.label} ${num(s.value)}`, s.label, num(s.value)].find(q => textWidth(q, 12, 700) < b - a - 8); return (i ? line(a, y + 4, a, y + band - 4, K.ink, 2) : '') + (t ? text((a + b) / 2, y + band / 2 + 8, t, { size: 12, weight: 700, at: 'middle' }) : ''); }).join('');
+  } else if (v != null) out += text(D + 12, y + band / 2, v < 0 ? '0보다 작아 줄자를 뽑지 않음' : '아직 뽑지 않음', { fill: K.sub });
+  if (hot1 && plan > v && plan > 0) out += `<rect x="${(x(Math.max(0, v)) + 3).toFixed(1)}" y="${(y + 4).toFixed(1)}" width="${Math.max(1, x(plan) - x(Math.max(0, v)) - 3).toFixed(1)}" height="${(band - 8).toFixed(1)}" fill="${K.rose}" stroke="${K.red}" stroke-width="1.6" stroke-dasharray="4 3"${tip(`${label}까지|${num(plan - v, pp)}`)}/>`;
+  if (hot1) out += (s => text(w, Math.min(24, y * .22), `${josa(label, '과', '와')}의 차이`, { size: 13, fill: K.sub, at: 'end' }) + text(w, Math.min(24, y * .22) + s * .5 + 13, off, { size: s, weight: 800, at: 'end', fill: K.red }))(Math.min(38, h * .11, (w - D) * .5 / textWidth(off, 10, 800) * 10));
+  else if (plan == null) out += text(w, 12, `${label} 자료 없음`, { fill: K.sub, at: 'end' });
+  out += plan != null && plan >= 0 ? ruler(x(plan), x(plan) - textWidth(`${label} ${num(plan, u)}`, 13, 800) / 2 - 12 < D ? by - 10 : y - 12, x(plan), y + band, `${label} ${num(plan, u)}`, w) : '';
+  // 줄자 아래에는 끝까지 남은 몫을 지난 마디의 평균과 견준다
+  if (ahead) {
+    const Y = y + band + 34, a = x(v), b = x(full), m = Math.min(b, x(v + avg)), hh = Math.min(26, h * .09), more = rest / avg, n = o.rest ?? '남은 몫', s1 = `${n} ${num(rest, pp)}`, s2 = `지난 ${steps.length}번 평균 ${num(+avg.toFixed(1), pp)}의 ${num(more, '배', 1)}`;
+    out += line(a, y + band + 12, a, Y + hh, K.ink, 1, '3 3') + box(a, Y, m - a, hh, 'hatch', `지난 평균|${num(+avg.toFixed(1), pp)}`) + (rest > avg ? box(m, Y, b - m, hh, 'red', `평균보다 더|${gap(+(rest - avg).toFixed(1), pp)}`) : `<rect x="${a.toFixed(1)}" y="${Y.toFixed(1)}" width="${(b - a).toFixed(1)}" height="${hh.toFixed(1)}" fill="none" stroke="${K.ink}" stroke-width="2"/>`) + text(w, Y + hh + 16, s1, { size: 15, weight: 800, at: 'end' }) + text(w, Y + hh + 36, s2, { size: 13, at: 'end', fill: K.sub });
+  }
+  out += tickText([0, .25, .5, .75, 1].map(k => max * k).filter(t => !ahead || Math.abs(x(t) - x(v)) > 16), x, y + band + 20, t => num(t, u), w, D - 6);
+  if (hot1 && v !== plan) c.key(['sand', `뽑은 길이: ${r[e.label] ?? '실적'}`], [v < plan ? 'rose' : 'red', v < plan ? `${label}까지 모자란 몫` : `${label}보다 더 한 몫`], ahead && ['hatch', '지난 마디의 평균 길이'], ahead && rest > avg && ['red', '평균보다 더 내야 할 몫']);
+  return out;
 }
 function bubble(c) {
   const tall = c.w < 480, rows = filled(c, [c.e.x, c.e.y, c.e.size], c.e.label).sort((a, b) => b[c.e.size] - a[c.e.size]), book = tall ? roster(rows.map((q, i) => ({ n: i + 1, s: q[c.e.label], v: num(q[c.e.size]), on: hot(c, q[c.e.label]) })), c.w) : null, whole = c.h, tiny = [];
@@ -305,11 +318,13 @@ function swatch(kind) {
   return `<svg style="width:${kind.startsWith('line') ? 20 : 16}px;height:16px" aria-hidden="true">${art[kind] ?? box(1, 1, 14, 14, kind) + (kind === 'rose' ? line(2.5, 1, 2.5, 15, K.red, 3) : '')}</svg>`;
 }
 function tune(root) {
-  const css = getComputedStyle(root), pen = tune.pen ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  const read = name => { pen.fillStyle = '#000'; pen.fillStyle = css.getPropertyValue(name).trim(); pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  // 캔버스로 색을 읽으면 추적을 막는 브라우저나 바쁜 기기에서 빈 값이 나와 색이 검어진다. 브라우저가 계산한 색 글자를 읽는다.
+  const probe = document.createElement('i'), dark = root.classList.contains('is-dark'); probe.style.display = 'none'; root.append(probe);
+  const parse = s => { const n = s.match(/-?[\d.]+(?:e-?\d+)?/g)?.map(Number); return !n ? null : /^rgb/.test(s) ? n.slice(0, 3) : /^color\(srgb/.test(s) ? n.slice(0, 3).map(v => Math.round(Math.max(0, Math.min(1, v)) * 255)) : null; };
+  const read = name => { const v = `var(${name})`; for (const q of [v, `color-mix(in srgb, ${v} 100%, white)`]) { probe.style.color = ''; probe.style.color = q; const got = parse(getComputedStyle(probe).color); if (got) return got; } return was[name.slice(5)]; };
   const mix = (a, b, k) => a.map((v, i) => Math.round(v * k + b[i] * (1 - k))), css3 = v => `rgb(${v.join(' ')})`, set = (n, v) => root.style.setProperty(n, v), same = (a, b) => a.every((v, i) => v === b[i]);
   const light = v => { const [r, g, b] = v.map(q => (q /= 255) <= .03928 ? q / 12.92 : ((q + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }, contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
-  const was = root.classList.contains('is-dark') ? { paper: [27, 23, 24], ink: [246, 239, 226], sub: [189, 176, 162], edge: [150, 134, 111], sand: [74, 64, 52], cross: [77, 68, 58], red: [255, 107, 80] } : { paper: [255, 253, 248], ink: [31, 27, 28], sub: [102, 93, 87], edge: [140, 125, 104], sand: [234, 223, 199], cross: [211, 198, 172], red: [207, 51, 31] }, kept = n => same(read('--sc-' + n), was[n]);
+  const was = dark ? { paper: [27, 23, 24], ink: [246, 239, 226], sub: [189, 176, 162], edge: [150, 134, 111], sand: [74, 64, 52], cross: [77, 68, 58], red: [255, 107, 80] } : { paper: [255, 253, 248], ink: [31, 27, 28], sub: [102, 93, 87], edge: [140, 125, 104], sand: [234, 223, 199], cross: [211, 198, 172], red: [207, 51, 31] }, kept = n => same(read('--sc-' + n), was[n]);
   // 카드 없이 덱에 얹으면 그 장의 바탕색을 읽어 글자 테두리와 빈칸의 색으로 쓴다
   if (root.classList.contains('is-bare') && kept('paper')) for (let box = root.parentElement; box; box = box.parentElement) { const color = getComputedStyle(box).backgroundColor; if (/^rgb\(/.test(color)) { set('--sc-paper', color); break; } }
   const paper = read('--sc-paper'), moved = contrast(paper, was.paper) > 1.35, dim = light(paper) < .18;
@@ -319,7 +334,7 @@ function tune(root) {
     Object.entries({ sub: .74, edge: .55, sand: dim ? .24 : .16, cross: .26 }).forEach(([n, k]) => { if (kept(n)) set('--sc-' + n, css3(mix(pen, paper, k))); });
     if (kept('red')) set('--sc-red', css3([[207, 51, 31], [255, 107, 80]].sort((a, b) => contrast(b, paper) - contrast(a, paper))[0]));
   }
-  const red = read('--sc-red'), ink = read('--sc-ink');
+  const red = read('--sc-red'), ink = read('--sc-ink'); probe.remove();
   if (!moved && same(red, was.red)) return;
   const pale = contrast(red, [255, 255, 255]) < 3.6;
   set('--sc-on-red', pale ? css3(contrast(red, ink) > 4 ? ink : [31, 27, 28]) : '#fff');

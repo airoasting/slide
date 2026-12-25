@@ -286,7 +286,7 @@ function parallel(c) {
   const { w, h, rows, e, o } = c, dims = o.dimensions, right = Math.min(w * .28, Math.max(...rows.map(r => textWidth(r[e.label], 14, 800)))) + 24, side = w < 480 ? 34 : 52, x = i => side + (w - side - right) * i / (dims.length - 1), top = 92, low = h - (c.o.highlight != null ? 48 : 22), lost = rows.flatMap(r => dims.filter(d => r[d] == null).map(d => `${r[e.label]} ${d}`));
   const at = dims.map(d => { const v = rows.map(r => r[d]).filter(q => q != null); if (!v.length) throw new Error(`자료 없음: ${d} 값이 하나도 없습니다. dimensions에서 빼 주세요.`); const a = Math.min(...v), b = Math.max(...v), turn = (o.invert ?? []).includes(d); return { best: turn ? a : b, worst: turn ? b : a, y: a === b ? () => (top + low) / 2 : scale(turn ? b : a, turn ? a : b, low - 8, top + 8) }; });
   // 축은 위로 향한 화살이다. 낮을수록 좋은 지표는 뒤집어 세우고 그렇다고 적는다.
-  const pitch = (w - side - right) / (dims.length - 1 || 1) - 4, fair = dims.map(d => { const s = (o.invert ?? []).includes(d) ? '낮을수록' : '높을수록'; return textWidth(`${s} 유리`, 12, 600) < pitch ? `${s} 유리` : textWidth(s, 12, 600) < pitch ? s : s[0]; });
+  const pitch = (w - side - right) / (dims.length - 1 || 1) - 4, fair = dims.map(d => { const s = (o.invert ?? []).includes(d) ? '낮' : '높'; return [`${s}을수록 유리`, `${s}은 쪽`].find(q => textWidth(q, 12, 600) < pitch) ?? s; });
   c.key(['note', '화살 쪽이 유리']);
   if (lost.length) c.key(['none', `선이 끊긴 곳은 자료 없음: ${lost.slice(0, 2).join(', ')}${lost.length > 2 ? ` 외 ${lost.length - 2}건` : ''}`]);
   let out = dims.map((d, i) => `<rect x="${(x(i) - 7).toFixed(1)}" y="${top}" width="14" height="${(low - top).toFixed(1)}" fill="${K.sand}" stroke="${K.edge}"/><path d="${Array.from({ length: 19 }, (_, k) => `M${(x(i) - 7).toFixed(1)} ${(top + (low - top) * (k + 1) / 20).toFixed(1)}h${k % 5 === 4 ? 14 : 5}`).join('')}" stroke="${K.edge}"/>` + text(x(i), 24, (o.dimensionLabels?.[d] ?? d).split(/(?=\()/).flatMap(s => wrap(s, Math.min(120, (w - right) / dims.length - 2), 12, 700)), { size: 12, weight: 700, at: 'middle' }) + `<path d="${points([[x(i) - 11, top], [x(i), top - 13], [x(i) + 11, top]], true)}" fill="${K.ink}"/>` + text(x(i), 53, fair[i], { size: 12, weight: 600, at: 'middle', fill: K.sub }) + text(x(i), top - 23, num(at[i].best), { size: 12, at: 'middle', fill: K.sub }) + text(x(i), low + 12, num(at[i].worst), { size: 12, at: 'middle', fill: K.sub })).join('');
@@ -321,11 +321,13 @@ function swatch(kind) {
   return `<svg style="width:${kind.startsWith('line') ? 20 : 16}px;height:16px" aria-hidden="true">${art[kind] ?? box(1, 1, 14, 14, kind) + (kind === 'rose' ? line(2.5, 1, 2.5, 15, K.red, 3) : '')}</svg>`;
 }
 function tune(root) {
-  const css = getComputedStyle(root), pen = tune.pen ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  const read = name => { pen.fillStyle = '#000'; pen.fillStyle = css.getPropertyValue(name).trim(); pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  // 캔버스로 색을 읽으면 추적을 막는 브라우저나 바쁜 기기에서 빈 값이 나와 색이 검어진다. 브라우저가 계산한 색 글자를 읽는다.
+  const probe = document.createElement('i'), dark = root.classList.contains('is-dark'); probe.style.display = 'none'; root.append(probe);
+  const parse = s => { const n = s.match(/-?[\d.]+(?:e-?\d+)?/g)?.map(Number); return !n ? null : /^rgb/.test(s) ? n.slice(0, 3) : /^color\(srgb/.test(s) ? n.slice(0, 3).map(v => Math.round(Math.max(0, Math.min(1, v)) * 255)) : null; };
+  const read = name => { const v = `var(${name})`; for (const q of [v, `color-mix(in srgb, ${v} 100%, white)`]) { probe.style.color = ''; probe.style.color = q; const got = parse(getComputedStyle(probe).color); if (got) return got; } return was[name.slice(5)]; };
   const mix = (a, b, k) => a.map((v, i) => Math.round(v * k + b[i] * (1 - k))), css3 = v => `rgb(${v.join(' ')})`, set = (n, v) => root.style.setProperty(n, v), same = (a, b) => a.every((v, i) => v === b[i]);
   const light = v => { const [r, g, b] = v.map(q => (q /= 255) <= .03928 ? q / 12.92 : ((q + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }, contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
-  const was = root.classList.contains('is-dark') ? { paper: [27, 23, 24], ink: [246, 239, 226], sub: [189, 176, 162], edge: [150, 134, 111], sand: [74, 64, 52], cross: [77, 68, 58], red: [255, 107, 80] } : { paper: [255, 253, 248], ink: [31, 27, 28], sub: [102, 93, 87], edge: [140, 125, 104], sand: [234, 223, 199], cross: [211, 198, 172], red: [207, 51, 31] }, kept = n => same(read('--sc-' + n), was[n]);
+  const was = dark ? { paper: [27, 23, 24], ink: [246, 239, 226], sub: [189, 176, 162], edge: [150, 134, 111], sand: [74, 64, 52], cross: [77, 68, 58], red: [255, 107, 80] } : { paper: [255, 253, 248], ink: [31, 27, 28], sub: [102, 93, 87], edge: [140, 125, 104], sand: [234, 223, 199], cross: [211, 198, 172], red: [207, 51, 31] }, kept = n => same(read('--sc-' + n), was[n]);
   // 카드 없이 덱에 얹으면 그 장의 바탕색을 읽어 글자 테두리와 빈칸의 색으로 쓴다
   if (root.classList.contains('is-bare') && kept('paper')) for (let box = root.parentElement; box; box = box.parentElement) { const color = getComputedStyle(box).backgroundColor; if (/^rgb\(/.test(color)) { set('--sc-paper', color); break; } }
   const paper = read('--sc-paper'), moved = contrast(paper, was.paper) > 1.35, dim = light(paper) < .18;
@@ -335,7 +337,7 @@ function tune(root) {
     Object.entries({ sub: .74, edge: .55, sand: dim ? .24 : .16, cross: .26 }).forEach(([n, k]) => { if (kept(n)) set('--sc-' + n, css3(mix(pen, paper, k))); });
     if (kept('red')) set('--sc-red', css3([[207, 51, 31], [255, 107, 80]].sort((a, b) => contrast(b, paper) - contrast(a, paper))[0]));
   }
-  const red = read('--sc-red'), ink = read('--sc-ink');
+  const red = read('--sc-red'), ink = read('--sc-ink'); probe.remove();
   if (!moved && same(red, was.red)) return;
   const pale = contrast(red, [255, 255, 255]) < 3.6;
   set('--sc-on-red', pale ? css3(contrast(red, ink) > 4 ? ink : [31, 27, 28]) : '#fff');

@@ -41,6 +41,8 @@ const EXTRA = {
 
 const open = async () => {
   const page = await browser.newPage();
+  // 추적을 막는 브라우저처럼 캔버스에서 빈 색이 나와도 차트의 색은 그대로여야 한다
+  await page.addInitScript(() => { window.__blind = false; const real = CanvasRenderingContext2D.prototype.getImageData; CanvasRenderingContext2D.prototype.getImageData = function (...a) { const d = real.apply(this, a); if (window.__blind) d.data.fill(0); return d; }; });
   await page.setContent('<body></body>');
   for (const f of ['charts/charts.js', 'vendor/slide-charts.js']) await page.addScriptTag({ path: join(DOCS, f) });
   await page.evaluate((more) => { for (const [id, spec] of Object.entries(more)) window.CHART_LIBRARY.push({ id, spec }); }, Object.fromEntries(Object.entries(EXTRA).map(([id, spec]) => [id, { ...spec, card }])));
@@ -103,7 +105,8 @@ const ON_LINE = {
 /** 페이지 안에서 견본 하나를 그려 글자 상자를 지나가는 선을 찾는다 */
 function crossed([W, H, id, allowed]) {
   const box = document.createElement('div'), bad = []; box.style.cssText = `width:${W}px;height:${H}px;position:absolute;left:0;top:0`; document.body.append(box);
-  window.SlideCharts.render(box, window.CHART_LIBRARY.find((c) => c.id === id).spec);
+  window.__blind = true; window.SlideCharts.render(box, window.CHART_LIBRARY.find((c) => c.id === id).spec); window.__blind = false;
+  const rose = getComputedStyle(box.querySelector('.sc')).getPropertyValue('--sc-rose').trim(); if (rose !== '#F7D4C8') bad.push(`${W} ${id} [견본] 캔버스가 막히면 색이 바뀜: ${rose}`);
   const all = [...box.querySelectorAll('svg[role] *')].filter((q) => !q.closest('defs')), shapes = all.map((q, i) => ({ q, i })).filter(({ q }) => q.getTotalLength).map((g) => ({ ...g, r: g.q.getBoundingClientRect(), css: getComputedStyle(g.q), ink: g.q.getAttribute('stroke') }));
   all.forEach((t, i) => {
     if (t.tagName !== 'text') return;
@@ -125,6 +128,9 @@ function crossed([W, H, id, allowed]) {
       if (over > 1) bad.push(`${W} ${id} [견본] 선이 글자를 지나감: ${t.textContent}`); else if (under > 1) bad.push(`${W} ${id} [견본] 글자 바탕이 선을 가림: ${t.textContent}`);
     }
   });
+  // 결론이 데이터의 값을 그대로 말하면 그 숫자가 그림이나 범례에도 있어야 한다
+  const { spec } = window.CHART_LIBRARY.find((c) => c.id === id), key = spec.card?.key?.match(/[\d,.]*\d/)?.[0], said = [...box.querySelectorAll('svg[role] text, .sc-key')].map((q) => q.textContent).join(' ');
+  if (key && spec.data.some((r) => Object.values(r).includes(+key.replace(/,/g, ''))) && !said.includes(key)) bad.push(`${W} ${id} [견본] 결론의 숫자가 그림에 없음: ${key}`);
   window.SlideCharts.destroy(box); box.remove();
   return [...new Set(bad)];
 }

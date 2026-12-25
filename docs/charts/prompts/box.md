@@ -2,10 +2,10 @@
 
 아래 완성 HTML과 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
 
-- 쓰임: 가운데 절반을 상자로, 중앙값을 굵은 선으로 놓고 결론 그룹의 표본을 바코드처럼 세우는 차트
+- 쓰임: 표본을 작은 것부터 한 가닥씩 눕혀 빗처럼 세우고, 끝이 비스듬한 만큼 들쭉날쭉함을 읽는 차트
 - 잘 맞는 경우: 공급사별 납기 지연처럼 분포의 중심과 흩어짐, 이상값을 함께 볼 때 잘 맞습니다.
 - 맞지 않는 경우: 청중이 사분위에 익숙하지 않을 때는 맞지 않습니다. 이때는 비스웜 차트가 읽기 쉽습니다.
-- 엑셀 기본 차트와 다른 점: 상자 밑에 표본을 바코드처럼 찍어, 값이 몰린 곳과 표본 수를 숨기지 않는다. 누가 물으면 이대로 답한다.
+- 엑셀 기본 차트와 다른 점: 상자 대신 표본을 한 가닥씩 눕힌다. 공급사의 고르기를 빗의 끝이 가지런한지로 읽는다. 누가 물으면 이대로 답한다.
 
 ## 내 데이터의 모양
 
@@ -21,7 +21,7 @@
 - 부록의 완성 HTML을 옮기고 spec과 head의 title만 내 데이터로 바꾼다. "그리는 코드"와 style은 줄이거나 고치지 않는다(슬라이드에 넣을 때, 색을 바꿀 때, 음수가 있을 때만 아래 안내대로 바꾼다). 눈금, 비율, 라벨 자리, 화면 크기에 맞춘 배치는 코드가 계산한다.
 - 데이터의 필드 이름을 바꾸면 encoding도 함께 바꾼다. 지금은 group은 공급사, value는 지연일수이다.
 - 단위는 options.unit에 적는다. highlight에는 예시와 같은 종류의 이름(항목이면 항목, 계열이면 계열)을 데이터와 똑같이 적는다. 결론이 전체 합계나 추세라면 거기에 가장 크게 영향을 준 이름을 고른다.
-- 한 행이 표본 하나다. 가운데 절반과 중앙값은 코드가 계산한다. 표본이 10개가 안 되는 그룹은 상자 대신 값을 눈금으로 찍고 표본 수를 적는다. 평균도 보이려면 options에 mean: true를 넣는다. 평균이 중앙값보다 크면 위쪽에 유난히 큰 값이 있다는 뜻이다.
+- 한 행이 표본 하나다. 가운데 절반과 중앙값은 코드가 계산한다. 가닥 하나가 표본 하나이고 진한 가닥이 가운데 절반이다. 표본이 그릴 수 있는 가닥보다 많으면 고르게 뽑아 그리고 범례에 알린다. 표본이 10개가 안 되는 그룹은 표본 수를 적는다. options.countLabel에 가닥 하나를 부르는 말(예: 발주 1건)을 적을 수 있다. 평균도 보이려면 options에 mean: true를 넣는다. 평균이 중앙값보다 크면 위쪽에 유난히 큰 값이 있다는 뜻이다.
 
 ## 숫자를 다루는 법
 
@@ -356,25 +356,23 @@ function wrap(s, width, size = 13, weight = 600, max = 2) {
   return cut;
 }
 function boxPlot(c) {
-  const { w, h, e, u } = c, rows = filled(c, [e.value], e.group), names = uniq(c.rows.map(r => r[e.group])), all = rows.map(r => r[e.value]), left = Math.min(w * .26, Math.max(...names.map(n => textWidth(n, 14, 700))) + 14), hi = Math.max(...all), lo = Math.min(0, ...all), step = (h - 38) / names.length, aside = step < (c.o.mean ? 96 : 64), x = scale(lo, hi, left + 6, w - (aside ? textWidth(num(hi, u, Math.max(1, places(all))), 14, 800) + 18 : 12)), bh = Math.min(34, step * .4), marks = ticks(lo, hi, 5), dp = places(all), dm = Math.max(dp, c.o.mean ? 1 : 0, Math.min(1, places(names.map(n => quantile(rows.filter(r => r[e.group] === n).map(r => r[e.value]), .5)).filter(q => Number.isFinite(q)))));
-  const picks = names.filter(n => hot(c, n)), count = n => rows.filter(r => r[e.group] === n).length, guide = picks.find(n => count(n) >= 10) ?? names.find(n => count(n) >= 10);
-  let told = false;
-  const body = names.map((n, i) => {
-    const v = rows.filter(r => r[e.group] === n).map(r => r[e.value]), y = 8 + step * (i + .5), on = hot(c, n), head = text(left - 8, y, wrap(n, left - 10, 14, 700), { size: 14, weight: on ? 800 : 600, at: 'end' });
-    if (!v.length) return head + text(left + 14, y, '자료 없음', { fill: K.sub });
-    const strip = picks.length && !on && v.length >= 10 ? '' : `<path d="${v.map(q => `M${x(q).toFixed(1)} ${(v.length < 10 ? y - 8 : y + bh / 2 - 4).toFixed(1)}v${v.length < 10 ? 16 : 13}`).join('')}" stroke="${on ? K.red : K.edge}" stroke-width="${v.length > 40 ? 1 : 1.3}" pointer-events="none"/>`;
-    const avg = total(v) / v.length, rhomb = M => `<path d="${points([[M - 7, y], [M, y - 7], [M + 7, y], [M, y + 7]], true)}" fill="${K.paper}" stroke="${K.ink}" stroke-width="2"/>`;
-    if (v.length < 10) return head + strip + (c.o.mean ? line(x(quantile(v, .5)), y - 12, x(quantile(v, .5)), y + 12, on ? K.red : K.ink, 5) + rhomb(x(avg)) : '') + (s => x(Math.max(...v)) + 12 + textWidth(s, 12, 500) < w ? text(x(Math.max(...v)) + 10, y, s, { size: 12, fill: K.sub, halo: true }) : text(w, y + 19, s, { size: 12, at: 'end', fill: K.sub, halo: true }))(`표본 ${v.length}개뿐${c.o.mean ? `. 중앙값 ${num(quantile(v, .5), '', dm)}, 평균 ${num(avg, u, dm)}` : ''}`);
-    const [q1, q2, q3] = [.25, .5, .75].map(q => quantile(v, q));
-    // 상자를 읽는 법은 결론 상자 하나에만 적는다
-    let own = '';
-    if (n === guide) { const s = '가운데 절반', tw = textWidth(s, 12, 700), end = aside ? w - textWidth(num(hi, u, dm), 14, 800) - 10 : w, up = y - bh / 2 - 10; const X = x(q3) - x(q2) > tw + 10 ? x(q2) + 7 : aside && x(q2) - x(q1) > tw + 10 ? x(q1) : null; if (aside && X != null && up > 9) own = text(X, up, s, { size: 12, weight: 700 }); else if (x(q3) + 8 + tw < end) own = text(x(q3) + 8, y - 5, s, { size: 12, weight: 700, halo: true }); told = !!own; }
-    return head + own + box(x(q1), y - bh / 2, x(q3) - x(q1), bh, on ? 'rose' : 'sand', `${n}|절반이 ${num(q1, '', dm)}~${num(q3, u, dm)}`)
-      + strip + line(x(q2), y - bh / 2 - 8, x(q2), y + bh / 2 + 2, on ? K.red : K.ink, 5) + (aside ? text(w, y, num(q2, u, dm), { size: 14, weight: 800, at: 'end', fill: on ? K.red : K.ink }) : text(x(q2), y - bh / 2 - 19, num(q2, u, dm), { size: 14, weight: 800, at: 'middle', halo: true }))
-      + (c.o.mean ? (M => rhomb(M) + text(Math.max(M, left + 7 + textWidth(num(total(v) / v.length, u, dm), 12, 600) / 2), y + bh / 2 + 19, num(total(v) / v.length, u, dm), { size: 12, weight: 600, at: 'middle', halo: true }))(x(total(v) / v.length)) : '');
+  const { w, h, e, u } = c, rows = filled(c, [e.value], e.group), names = uniq(c.rows.map(r => r[e.group])), all = rows.map(r => r[e.value]), of = n => rows.filter(r => r[e.group] === n).map(r => r[e.value]).sort((a, b) => a - b), sets = names.map(n => ({ n, v: of(n) })), full = sets.filter(p => p.v.length), dp = places(all), dm = Math.max(dp, c.o.mean ? 1 : 0, Math.min(1, places(full.map(p => quantile(p.v, .5)))));
+  const lo = Math.min(0, ...all), hi = Math.max(0, ...all), left = Math.min(w * .26, Math.max(...names.map(n => textWidth(n, 14, 700))) + 14), aside = Math.max(textWidth('중앙값', 12, 700), ...full.map(p => textWidth(num(quantile(p.v, .5), u, dm), 16, 800)), ...(c.o.mean ? full.map(p => textWidth(`평균 ${num(total(p.v) / p.v.length, '', dm)}`, 12, 500)) : []), ...full.filter(p => p.v.length < 10).map(p => textWidth(`${p.v.length}개뿐`, 12, 500))) + 14;
+  const x = scale(lo, hi, left + (lo < 0 ? 8 : 0), w - aside - 8), top = 20, step = (h - top - 26) / names.length, tall = step - Math.min(10, step * .18), most = Math.max(5, Math.floor(tall / 1.6)), marks = ticks(lo, hi, w < 480 ? 3 : 5), thin = full.some(p => p.v.length > most);
+  if (w < 480) c.room(top + 26 + names.length * 62);
+  const comb = (l, y, t, color, wide) => l.length ? `<path d="${l.map(([q, i]) => `M${x(0).toFixed(1)} ${(y + t * (i + .5)).toFixed(1)}H${x(q).toFixed(1)}`).join('')}" stroke="${color}" stroke-width="${wide.toFixed(2)}" fill="none" pointer-events="none"/>` : '';
+  const body = sets.map(({ n, v }, i) => {
+    const y = top + step * i + (step - tall) / 2, m = y + tall / 2, on = hot(c, n), head = text(left - 10, m, wrap(n, left - 12, 14, 700), { size: 14, weight: on ? 800 : 600, at: 'end' });
+    if (!v.length) return head + text(left + 14, m, '자료 없음', { fill: K.sub });
+    // 표본이 가닥보다 많으면 고르게 뽑아 그린다
+    const N = Math.min(v.length, most), few = v.length < 10, list = Array.from({ length: N }, (_, k) => [N === v.length ? v[k] : quantile(v, (k + .5) / N), k]), t = Math.min(few ? 9 : 99, tall / N), Y = m - t * N / 2, core = ([, k]) => k + .5 > N * .25 && k + .5 < N * .75, q2 = quantile(v, .5), color = on ? K.red : K.ink, avg = total(v) / v.length;
+    return head + `<rect x="${Math.min(x(v[0]), x(0)).toFixed(1)}" y="${Y.toFixed(1)}" width="${Math.max(1, x(v.at(-1)) - Math.min(x(v[0]), x(0))).toFixed(1)}" height="${(t * N).toFixed(1)}" fill="transparent"${tip(`${n}|표본 ${v.length}개, 절반이 ${num(quantile(v, .25), '', dm)}~${num(quantile(v, .75), u, dm)}`)}/>`
+      + comb(few ? list : list.filter(p => !core(p)), Y, t, on ? 'var(--sc-s3)' : K.cross, few ? 5 : Math.max(1.1, t * .6)) + (few ? '' : comb(list.filter(core), Y, t, on ? K.red : K.edge, Math.max(1.3, t * .8)))
+      + line(x(0), m, x(q2), m, K.ink, 3) + `<path d="${points([[x(q2) - 1, m - 5], [x(q2) + 6, m], [x(q2) - 1, m + 5]], true)}" fill="${K.ink}"/>` + (c.o.mean ? `<path d="${points([[x(avg) - 6, m + tall / 2 - 5], [x(avg), m + tall / 2 - 11], [x(avg) + 6, m + tall / 2 - 5], [x(avg), m + tall / 2 + 1]], true)}" fill="${K.paper}" stroke="${K.ink}" stroke-width="2"/>` : '')
+      + text(w, m - (c.o.mean || few ? 8 : 0), num(q2, u, dm), { size: 16, weight: 800, at: 'end', fill: color }) + (c.o.mean || few ? text(w, m + 10, few ? `${v.length}개뿐` : `평균 ${num(avg, '', dm)}`, { size: 12, at: 'end', fill: K.sub }) : '');
   }).join('');
-  c.key(!told && names.some(n => count(n) >= 10) && ['sand', '가운데 절반'], ['line-ink', aside ? '중앙값(오른쪽 숫자)' : '중앙값'], [picks.length ? 'line-red' : 'line-edge', `${picks.length ? `${picks.join(', ')}의 ` : ''}${c.o.countLabel ?? '표본 1개'}`], c.o.mean && ['note', '흰 마름모는 평균']);
-  return crosses(marks.map(x), names.map((_, i) => 8 + step * i)) + tickText(marks, x, h - 10, m => num(m, u), w) + body + line(left, 0, left, h - 26, K.ink, 2);
+  c.key(['line-edge', `한 가닥이 ${thin ? '표본 몇 개' : c.o.countLabel ?? '표본 1개'}, 진한 쪽이 가운데 절반`], ['line-ink', '한가운데 가닥이 중앙값'], ['note', '끝이 비스듬할수록 들쭉날쭉함'], c.o.mean && ['note', '흰 마름모는 평균']);
+  return tickText(marks, x, h - 10, q => num(q, u), w - aside) + text(w, 8, '중앙값', { size: 12, weight: 700, at: 'end', fill: K.sub }) + body + line(x(0), top - 4, x(0), h - 24, K.ink, 2);
 }
 function bubble(c) {
   const tall = c.w < 480, rows = filled(c, [c.e.x, c.e.y, c.e.size], c.e.label).sort((a, b) => b[c.e.size] - a[c.e.size]), book = tall ? roster(rows.map((q, i) => ({ n: i + 1, s: q[c.e.label], v: num(q[c.e.size]), on: hot(c, q[c.e.label]) })), c.w) : null, whole = c.h, tiny = [];
@@ -440,11 +438,13 @@ function swatch(kind) {
   return `<svg style="width:${kind.startsWith('line') ? 20 : 16}px;height:16px" aria-hidden="true">${art[kind] ?? box(1, 1, 14, 14, kind) + (kind === 'rose' ? line(2.5, 1, 2.5, 15, K.red, 3) : '')}</svg>`;
 }
 function tune(root) {
-  const css = getComputedStyle(root), pen = tune.pen ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  const read = name => { pen.fillStyle = '#000'; pen.fillStyle = css.getPropertyValue(name).trim(); pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  // 캔버스로 색을 읽으면 추적을 막는 브라우저나 바쁜 기기에서 빈 값이 나와 색이 검어진다. 브라우저가 계산한 색 글자를 읽는다.
+  const probe = document.createElement('i'), dark = root.classList.contains('is-dark'); probe.style.display = 'none'; root.append(probe);
+  const parse = s => { const n = s.match(/-?[\d.]+(?:e-?\d+)?/g)?.map(Number); return !n ? null : /^rgb/.test(s) ? n.slice(0, 3) : /^color\(srgb/.test(s) ? n.slice(0, 3).map(v => Math.round(Math.max(0, Math.min(1, v)) * 255)) : null; };
+  const read = name => { const v = `var(${name})`; for (const q of [v, `color-mix(in srgb, ${v} 100%, white)`]) { probe.style.color = ''; probe.style.color = q; const got = parse(getComputedStyle(probe).color); if (got) return got; } return was[name.slice(5)]; };
   const mix = (a, b, k) => a.map((v, i) => Math.round(v * k + b[i] * (1 - k))), css3 = v => `rgb(${v.join(' ')})`, set = (n, v) => root.style.setProperty(n, v), same = (a, b) => a.every((v, i) => v === b[i]);
   const light = v => { const [r, g, b] = v.map(q => (q /= 255) <= .03928 ? q / 12.92 : ((q + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }, contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
-  const was = root.classList.contains('is-dark') ? { paper: [27, 23, 24], ink: [246, 239, 226], sub: [189, 176, 162], edge: [150, 134, 111], sand: [74, 64, 52], cross: [77, 68, 58], red: [255, 107, 80] } : { paper: [255, 253, 248], ink: [31, 27, 28], sub: [102, 93, 87], edge: [140, 125, 104], sand: [234, 223, 199], cross: [211, 198, 172], red: [207, 51, 31] }, kept = n => same(read('--sc-' + n), was[n]);
+  const was = dark ? { paper: [27, 23, 24], ink: [246, 239, 226], sub: [189, 176, 162], edge: [150, 134, 111], sand: [74, 64, 52], cross: [77, 68, 58], red: [255, 107, 80] } : { paper: [255, 253, 248], ink: [31, 27, 28], sub: [102, 93, 87], edge: [140, 125, 104], sand: [234, 223, 199], cross: [211, 198, 172], red: [207, 51, 31] }, kept = n => same(read('--sc-' + n), was[n]);
   // 카드 없이 덱에 얹으면 그 장의 바탕색을 읽어 글자 테두리와 빈칸의 색으로 쓴다
   if (root.classList.contains('is-bare') && kept('paper')) for (let box = root.parentElement; box; box = box.parentElement) { const color = getComputedStyle(box).backgroundColor; if (/^rgb\(/.test(color)) { set('--sc-paper', color); break; } }
   const paper = read('--sc-paper'), moved = contrast(paper, was.paper) > 1.35, dim = light(paper) < .18;
@@ -454,7 +454,7 @@ function tune(root) {
     Object.entries({ sub: .74, edge: .55, sand: dim ? .24 : .16, cross: .26 }).forEach(([n, k]) => { if (kept(n)) set('--sc-' + n, css3(mix(pen, paper, k))); });
     if (kept('red')) set('--sc-red', css3([[207, 51, 31], [255, 107, 80]].sort((a, b) => contrast(b, paper) - contrast(a, paper))[0]));
   }
-  const red = read('--sc-red'), ink = read('--sc-ink');
+  const red = read('--sc-red'), ink = read('--sc-ink'); probe.remove();
   if (!moved && same(red, was.red)) return;
   const pale = contrast(red, [255, 255, 255]) < 3.6;
   set('--sc-on-red', pale ? css3(contrast(red, ink) > 4 ? ink : [31, 27, 28]) : '#fff');

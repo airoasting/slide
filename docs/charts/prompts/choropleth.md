@@ -2,10 +2,10 @@
 
 아래 완성 HTML과 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
 
-- 쓰임: 지역의 수치를 색으로 칠하고 시도 평균과의 차이를 옆 막대로 읽는 지도
+- 쓰임: 지도를 평균에서 둘로 갈라, 평균을 넘은 시도와 못 미친 시도를 따로 보는 지도
 - 잘 맞는 경우: 어디가 높고 어디가 낮은지 지리적 패턴이 메시지일 때 잘 맞습니다.
 - 맞지 않는 경우: 면적이나 인구에 비례해 커지는 합계일 때는 맞지 않습니다. 이때는 기호 지도나 타일 격자 지도가 낫습니다.
-- 엑셀 기본 차트와 다른 점: 지도 옆에 평균과의 차이를 막대로 이어, 색으로는 안 보이는 차이를 길이로 읽는다. 누가 물으면 이대로 답한다.
+- 엑셀 기본 차트와 다른 점: 한 장의 색 지도를 평균에서 둘로 가른다. 못 미친 시도가 어디에 모여 있는지 따로 보인다. 누가 물으면 이대로 답한다.
 
 ## 내 데이터의 모양
 
@@ -166,7 +166,6 @@ function filled(c, fields, name, why = '') {
   if (gone.length) c.key(['none', `자료 없음: ${names.length ? names.slice(0, 3).join(', ') + (names.length > 3 ? ` 외 ${names.length - 3}건` : '') : `${gone.length}건`}${why}`]);
   return c.rows.filter(r => !gone.includes(r));
 }
-function gap(v, unit = '') { return (v > 0 ? '+' : '') + num(v, unit === '%' ? '%p' : unit); }
 function hot(c, name) { return [].concat(c.o.highlight ?? []).includes(name); }
 function line(x1, y1, x2, y2, color = K.ink, width = 1, dash = '') {
   return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${width}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
@@ -201,11 +200,6 @@ function scale(a, b, from, to) { return v => from + (v - a) / (b - a || 1) * (to
 function shade(v, min, max) {
   const i = Math.max(0, Math.min(4, Math.floor((v - min) / (max - min || 1) * 5 + 1e-9)));
   return { fill: `var(--sc-s${i + 1})`, ink: i > 3 ? 'var(--sc-on-red)' : 'var(--sc-on-step)' };
-}
-function shadeKey(x, y, min, max, unit, cell = 30) {
-  let out = '';
-  for (let i = 0; i < 5; i++) out += `<rect x="${x + i * cell}" y="${y}" width="${cell}" height="10" fill="var(--sc-s${i + 1})" stroke="${K.edge}"/>`;
-  return out + text(x, y + 21, num(min, unit), { size: 12, fill: K.sub }) + text(x + cell * 5, y + 21, num(max, unit), { size: 12, fill: K.sub, at: 'end' });
 }
 function text(x, y, s, { size = 13, weight = 500, at = 'start', fill = K.ink, halo = false } = {}) {
   const rows = Array.isArray(s) ? s : [s], step = size * 1.25;
@@ -299,16 +293,21 @@ function bubble(c) {
   return out + rows.map((q, i) => [hot(c, q[e.label]), piles[i].svg]).sort((a, b) => a[0] - b[0]).map(p => p[1]).join('') + pins + names + (book ? book.draw(whole - book.h) : '');
 }
 function choropleth(c) {
-  const { w, h, u } = c, rows = regions(c), known = rows.filter(r => r.v != null).sort((a, b) => b.v - a.v), v = known.map(r => r.v), [lo, hi] = bounds(v), tall = w < 480, side = tall ? w * .47 : Math.min(320, w * .46), mw = w - side - 14, of = n => rows.find(r => r.n === n)?.v, lead = [].concat(c.o.highlight ?? []).map(sido), map = korea(mw, h - 34, 0, n => of(n) == null ? K.hatch : shade(of(n), lo, hi).fill, n => `${n}|${num(of(n), u)}`), list = known.concat(rows.filter(r => r.v == null));
-  const mean = c.o.average ?? total(v) / v.length, dp = places(v), x0 = w - side, nw = tall ? 56 : 66, vw = Math.max(...v.map(q => textWidth(num(q, u, dp, true), 13, 800))) + 8, axis = x0 + nw + (w - vw - x0 - nw) * (Math.max(...v.map(q => mean - q), 0) / ((Math.max(...v.map(q => mean - q), 0) + Math.max(...v.map(q => q - mean), 0)) || 1)), k = (w - vw - x0 - nw) / ((Math.max(...v) - Math.min(...v)) || 1), top = 28, step = (h - top) / Math.max(rows.length, 1), row = i => top + step * (i + .5);
-  let out = map.svg + line(axis, top - 3, axis, h, K.gold, 5) + line(axis, top - 3, axis, h, K.ink, 1.2), s = `${c.o.average != null ? c.o.averageLabel ?? '전국 평균' : v.length === 17 || v.length === 16 ? '시도 단순 평균' : `${v.length}곳 단순 평균`} ${num(mean, u, dp)}`, sw = textWidth(s, 12, 700) + 14, sx = Math.max(x0, Math.min(w - sw, axis - sw / 2));
-  out += `<rect x="${sx.toFixed(1)}" y="2" width="${sw.toFixed(1)}" height="21" fill="${K.gold}" stroke="${K.ink}"/>` + text(sx + sw / 2, 12.5, s, { size: 12, weight: 700, at: 'middle', fill: 'var(--sc-on-gold)' });
-  out += list.map((r, i) => { const y = row(i), on = lead.includes(r.n), d = r.v == null ? 0 : (r.v - mean) * k; return (r.v == null ? '' : `<rect x="${Math.min(axis, axis + d).toFixed(1)}" y="${(y - step * .3).toFixed(1)}" width="${Math.max(1.5, Math.abs(d)).toFixed(1)}" height="${(step * .6).toFixed(1)}" fill="${shade(r.v, lo, hi).fill}" stroke="${on ? K.ink : K.edge}" stroke-width="${on ? 2.2 : .7}"${tip(`${r.n}|${num(r.v, u)}, 평균보다 ${gap(r.v - mean, u)}`)}/>`) + text(x0 + 4, y, r.n, { size: 13, weight: on ? 800 : 500 }) + text(w, y, num(r.v, r.v == null ? '' : u, dp, true), { size: 13, weight: on ? 800 : 500, at: 'end', fill: on ? K.red : K.ink }); }).join('');
-  lead.filter(n => KOREA[n]).forEach(n => {
-    const [x, y] = map.middle(n), i = list.findIndex(r => r.n === n), ty = i < 0 ? y : row(i), bend = x0 - 8;
-    out += `<path d="${KOREA[n].map(r => points(r.map(p => map.at(...p)), true)).join('')}" fill="none" stroke="${K.ink}" stroke-width="2.2" stroke-linejoin="round" pointer-events="none"/>` + `<path d="${points([[x, y], [bend, y], [bend, ty], [x0, ty]])}" fill="none" stroke="${K.red}" stroke-width="2"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${K.red}" stroke="${K.paper}" stroke-width="1.5"/>`;
+  const { w, h, u } = c, rows = regions(c), known = rows.filter(r => r.v != null).sort((a, b) => b.v - a.v), v = known.map(r => r.v), [lo, hi] = bounds(v), lead = [].concat(c.o.highlight ?? []).map(sido), mean = c.o.average ?? total(v) / v.length, dp = places(v), narrow = w < 480, sides = [known.filter(r => r.v >= mean - 1e-9), known.filter(r => r.v < mean - 1e-9)], most = Math.max(...sides.map(l => l.length), 1), G = narrow ? 14 : 24, half = (w - G) / 2;
+  const top = narrow ? 34 : 60, row = narrow ? 19 : Math.min(26, (h - top) / most), lw = narrow ? half : Math.max(...rows.map(r => textWidth(r.n, 13, 800))) + Math.max(...v.map(q => textWidth(num(q, u, dp, true), 13, 800))) + 14, wide = !narrow && most < 11 ? 36 : 0, mw = narrow ? half : half - lw - 14 + wide;
+  if (narrow) c.room(top + 200 + most * row);
+  const mh = narrow ? h - top - most * row : h, name = c.o.average != null ? c.o.averageLabel ?? '전국 평균' : v.length >= 16 ? '시도 단순 평균' : `${v.length}곳 단순 평균`;
+  c.key(['line-gold', `${name} ${num(mean, u, dp)}`], ['note', '진할수록 높음. 점선은 다른 쪽 지도로 옮겨 간 시도']);
+  const X0 = i => i ? half + G : narrow ? 0 : lw + 14, maps = sides.map((l, i) => {
+    const has = n => l.find(r => r.n === n), empty = n => !known.some(r => r.n === n), map = korea(mw, Math.max(60, mh), X0(i), n => has(n) ? shade(has(n).v, lo, hi).fill : !i && empty(n) ? K.hatch : 'none', n => has(n) ? `${n}|${num(has(n).v, u)}` : ''), ring = (n, style) => `<path d="${KOREA[n].map(r => points(r.map(p => map.at(...p)), true)).join('')}" fill="none" ${style} stroke-linejoin="round" pointer-events="none"/>`;
+    const lx = narrow ? X0(i) : i ? w - lw : 0, ly = k => (narrow ? h - most * row : h - l.length * row) + row * (k + .5);
+    let out = (has('경북') ? map.svg : map.svg.replace(/<g[^>]*>.*<\/g>$/, '')) + Object.keys(KOREA).filter(n => !has(n) && (i || !empty(n))).map(n => ring(n, `stroke="${K.edge}" stroke-width=".9" stroke-dasharray="2 3"`)).join('');
+    out += l.map((r, k) => { const on = lead.includes(r.n); return text(lx, ly(k), r.n, { size: 13, weight: on ? 800 : 500, fill: on ? K.red : K.ink }) + text(lx + lw, ly(k), num(r.v, u, dp, true), { size: 13, weight: on ? 800 : 500, at: 'end', fill: on ? K.red : K.ink }); }).join('');
+    out += l.map((r, k) => { if (!lead.includes(r.n)) return ''; const [px, py] = map.middle(r.n), edge = i ? lx - 5 : lx + lw + 5; return ring(r.n, `stroke="${K.red}" stroke-width="3"`) + `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${K.red}" stroke="${K.paper}" stroke-width="1.5"/>` + (narrow ? '' : `<path d="${points([[px, py], [edge - (i ? 8 : -8), py], [edge - (i ? 8 : -8), ly(k)], [edge, ly(k)]])}" fill="none" stroke="${K.red}" stroke-width="1.8"/>`); }).join('');
+    const s = [` ${l.length}곳`, ''].map(q => (i ? '평균 아래' : '평균 이상') + q).find(q => textWidth(q, 14, 800) < lw + (i && !narrow ? w < 640 ? -30 : -12 : 20)) ?? '';
+    return out + text(i ? narrow ? lx : w : 0, (narrow ? h - most * row : h - l.length * row) - 12, s, { size: 14, weight: 800, at: i && !narrow ? 'end' : 'start' });
   });
-  return out + shadeKey(0, h - 28, lo, hi, u, Math.min(30, Math.floor((mw - 16) / 5)));
+  return maps.join('') + ruler(half + G / 2, 34, half + G / 2, narrow ? h - most * row - 26 : h, `평균 ${num(mean, u, dp)}`, w);
 }
 function korea(w, h, x0 = 0, fill = () => K.sand, note = () => '', view = [125.9, 130.45, 33.1, 38.65]) {
   const lon = view.slice(0, 2), lat = view.slice(2), k = Math.min(w / ((lon[1] - lon[0]) * .806), h / (lat[1] - lat[0])), dx = x0 + (w - (lon[1] - lon[0]) * .806 * k) / 2, at = (a, b) => [dx + (a - lon[0]) * .806 * k, (lat[1] - b) * k];
@@ -349,11 +348,13 @@ function swatch(kind) {
   return `<svg style="width:${kind.startsWith('line') ? 20 : 16}px;height:16px" aria-hidden="true">${art[kind] ?? box(1, 1, 14, 14, kind) + (kind === 'rose' ? line(2.5, 1, 2.5, 15, K.red, 3) : '')}</svg>`;
 }
 function tune(root) {
-  const css = getComputedStyle(root), pen = tune.pen ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  const read = name => { pen.fillStyle = '#000'; pen.fillStyle = css.getPropertyValue(name).trim(); pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  // 캔버스로 색을 읽으면 추적을 막는 브라우저나 바쁜 기기에서 빈 값이 나와 색이 검어진다. 브라우저가 계산한 색 글자를 읽는다.
+  const probe = document.createElement('i'), dark = root.classList.contains('is-dark'); probe.style.display = 'none'; root.append(probe);
+  const parse = s => { const n = s.match(/-?[\d.]+(?:e-?\d+)?/g)?.map(Number); return !n ? null : /^rgb/.test(s) ? n.slice(0, 3) : /^color\(srgb/.test(s) ? n.slice(0, 3).map(v => Math.round(Math.max(0, Math.min(1, v)) * 255)) : null; };
+  const read = name => { const v = `var(${name})`; for (const q of [v, `color-mix(in srgb, ${v} 100%, white)`]) { probe.style.color = ''; probe.style.color = q; const got = parse(getComputedStyle(probe).color); if (got) return got; } return was[name.slice(5)]; };
   const mix = (a, b, k) => a.map((v, i) => Math.round(v * k + b[i] * (1 - k))), css3 = v => `rgb(${v.join(' ')})`, set = (n, v) => root.style.setProperty(n, v), same = (a, b) => a.every((v, i) => v === b[i]);
   const light = v => { const [r, g, b] = v.map(q => (q /= 255) <= .03928 ? q / 12.92 : ((q + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }, contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
-  const was = root.classList.contains('is-dark') ? { paper: [27, 23, 24], ink: [246, 239, 226], sub: [189, 176, 162], edge: [150, 134, 111], sand: [74, 64, 52], cross: [77, 68, 58], red: [255, 107, 80] } : { paper: [255, 253, 248], ink: [31, 27, 28], sub: [102, 93, 87], edge: [140, 125, 104], sand: [234, 223, 199], cross: [211, 198, 172], red: [207, 51, 31] }, kept = n => same(read('--sc-' + n), was[n]);
+  const was = dark ? { paper: [27, 23, 24], ink: [246, 239, 226], sub: [189, 176, 162], edge: [150, 134, 111], sand: [74, 64, 52], cross: [77, 68, 58], red: [255, 107, 80] } : { paper: [255, 253, 248], ink: [31, 27, 28], sub: [102, 93, 87], edge: [140, 125, 104], sand: [234, 223, 199], cross: [211, 198, 172], red: [207, 51, 31] }, kept = n => same(read('--sc-' + n), was[n]);
   // 카드 없이 덱에 얹으면 그 장의 바탕색을 읽어 글자 테두리와 빈칸의 색으로 쓴다
   if (root.classList.contains('is-bare') && kept('paper')) for (let box = root.parentElement; box; box = box.parentElement) { const color = getComputedStyle(box).backgroundColor; if (/^rgb\(/.test(color)) { set('--sc-paper', color); break; } }
   const paper = read('--sc-paper'), moved = contrast(paper, was.paper) > 1.35, dim = light(paper) < .18;
@@ -363,7 +364,7 @@ function tune(root) {
     Object.entries({ sub: .74, edge: .55, sand: dim ? .24 : .16, cross: .26 }).forEach(([n, k]) => { if (kept(n)) set('--sc-' + n, css3(mix(pen, paper, k))); });
     if (kept('red')) set('--sc-red', css3([[207, 51, 31], [255, 107, 80]].sort((a, b) => contrast(b, paper) - contrast(a, paper))[0]));
   }
-  const red = read('--sc-red'), ink = read('--sc-ink');
+  const red = read('--sc-red'), ink = read('--sc-ink'); probe.remove();
   if (!moved && same(red, was.red)) return;
   const pale = contrast(red, [255, 255, 255]) < 3.6;
   set('--sc-on-red', pale ? css3(contrast(red, ink) > 4 ? ink : [31, 27, 28]) : '#fff');
