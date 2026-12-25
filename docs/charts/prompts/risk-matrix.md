@@ -2,10 +2,10 @@
 
 아래 완성 HTML과 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
 
-- 쓰임: 가능성과 영향을 두 변으로 하는 네모를 둘러 칸의 수로 점수를 세고, 대응 기준을 넘긴 위험을 가려내는 차트
+- 쓰임: 가능성과 영향을 곱한 점수로 위험을 칸에 놓고, 대응 기준을 넘긴 위험을 가려내는 차트
 - 잘 맞는 경우: 위험 요인 5~12개를 두고 어디부터 손쓸지 정할 때 잘 맞습니다.
 - 맞지 않는 경우: 점수의 근거를 설명할 수 없거나 위험이 서너 개뿐일 때는 맞지 않습니다. 이때는 표로 적거나, 금액 영향을 셈할 수 있으면 민감도 차트를 씁니다.
-- 엑셀 기본 차트와 다른 점: 가능성과 영향을 두 변으로 하는 네모를 둘러, 안에 든 칸의 수로 점수를 센다. 대응 기준은 칸을 따라 계단으로 긋는다. 누가 물으면 이대로 답한다.
+- 엑셀 기본 차트와 다른 점: 대응 기준을 칸을 따라 계단으로 긋고, 기준을 넘긴 위험이 있는 칸만 빨갛게 칠한다. 누가 물으면 이대로 답한다.
 
 ## 내 데이터의 모양
 
@@ -71,11 +71,12 @@
 - 한국어가 아니면 card, 항목 이름, 단위, options의 글을 모두 그 언어로 옮기고, 필드 이름을 옮기면 encoding도 똑같이 맞추고, html의 lang(en, ja, zh-Hans 등)과 title도 바꾼다. 사람과 회사의 이름은 알려진 표기가 없으면 그대로 옮겨 적고 답변에 알린다.
 - 그리는 코드가 만드는 한글은 코드를 고치지 말고 spec 맨 앞에 words를 넣어 바꾼다. 왼쪽은 한글, 오른쪽은 옮긴 글이다. {}는 숫자나 이름이 들어가는 자리이고, 순서가 바뀌면 {1}, {2}로 적는다. 예: words: { "{}까지": "to {}", "{}이 {}보다 큼": "{1} exceeds {2}", "%p": "pp" }. 아래 말을 모두 옮겨 넣는다. 조사만 다른 말은 이름의 받침에 따라 둘 다 나오므로 모두 넣는다.
   - {}점
+  - 영향
   - 이 선부터 대응({}점)
   - 이름 옆 숫자는 점수
-  - 점선 안의 칸을 세면 {}번의 점수: {}×{}={}
   - 줄여 적은 이름: {}
   - 출처
+  - 칸의 숫자는 두 점수의 곱. {}번은 {}×{}={}
 - 이 밖에 그리는 코드 안의 따옴표에 든 한글(자료 없음, 확인 필요, 목표, 평균, 기타 등)도 내 데이터에서 나올 만하면 words에 더한다. 완성 HTML을 열어 볼 수 있으면 브라우저 콘솔의 "words에 없는 말"이 비었는지 보고, 남은 말을 더한다.
 - 시점은 2026-09나 2026-09-01처럼 적고 words에 "{}월", "{}월 {}일"을 그 언어의 표기로 넣는다. 영어는 "1월": "Jan", "1월 {}일": "Jan {}"부터 "12월": "Dec", "12월 {}일": "Dec {}"까지 달마다 따로 넣는다. "'{}.{}월"이 목록에 있으면 "'{}.1월": "Jan '{}"처럼 넣는다.
 - 글꼴은 코드가 lang을 보고 고른다. 일본어는 "Noto Sans JP", 중국어 간체는 "Noto Sans SC"가 앞에 서고 시스템 글꼴이 뒤를 받친다. Pretendard에는 이 언어의 한자가 없으니 앞에 두지 않는다. 바깥 글꼴 파일은 불러오지 않는다.
@@ -324,12 +325,11 @@ function riskMatrix(c) {
     out += `<rect x="${x(i).toFixed(1)}" y="${y(j).toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" fill="${here ? K.red : over ? K.rose : K.paper}" stroke="${K.cross}"/>`;
     marks += ch < 34 && list.filter(r => r[e.x] === i && r[e.y] === j).length > 1 ? '' : text(x(i) + cw - 5, y(j) + 12, s, { size: 12, at: 'end', weight: over ? 800 : 500, fill: here ? 'var(--sc-on-red)' : over ? K.ink : K.sub });
   }));
-  // 왼쪽 아래 구석부터 1번 자리까지 네모를 두르면 가로 곱하기 세로라, 안에 든 칸의 수가 곧 점수다. 대응 기준은 점수가 기준에 닿는 칸을 따라 계단으로 긋는다
+  // 대응 기준은 점수가 기준에 닿는 칸을 따라 계단으로 긋는다
   const px = v => left + cw * v, py = v => ch * (5 - v), known = list.filter(r => score(r) != null), above = known.filter(r => score(r) >= limit), first = known[0], steps = five.map(i => five.find(j => i * j >= limit) ?? 6);
   out += marks + line(px(0), 0, px(0), py(0), K.ink, 2.4) + line(px(0), py(0), px(5), py(0), K.ink, 2.4);
   if (steps.some(j => j < 6)) { const from = steps.findIndex(j => j < 6), way = [[px(from), 0], ...five.slice(from).flatMap((_, k) => [[px(from + k), py(steps[from + k] - 1)], [px(from + k + 1), py(steps[from + k] - 1)]])]; out += `<path d="${points(way)}" stroke="${K.gold}" stroke-width="7" fill="none"/><path d="${points(way)}" stroke="${K.ink}" stroke-width="1.5" fill="none"/>`; }
-  if (first) out += `<rect x="${(px(0) + 3).toFixed(1)}" y="${(py(first[e.y]) + 3).toFixed(1)}" width="${(cw * first[e.x] - 6).toFixed(1)}" height="${(ch * first[e.y] - 6).toFixed(1)}" fill="none" stroke="${above.length ? K.red : K.ink}" stroke-width="2.4" stroke-dasharray="7 4" pointer-events="none"/>`;
-  c.key(['line-gold', `이 선부터 대응(${limit}점)`], first && ['note', `점선 안의 칸을 세면 1번의 점수: ${first[e.x]}×${first[e.y]}=${score(first)}`], !side && ['note', '이름 옆 숫자는 점수']);
+  c.key(['line-gold', `이 선부터 대응(${limit}점)`], first && ['note', `칸의 숫자는 두 점수의 곱. 1번은 ${first[e.x]}×${first[e.y]}=${score(first)}`], !side && ['note', '이름 옆 숫자는 점수']);
   five.forEach(i => { out += text(x(i) + cw / 2, ch * 5 + 11, i, { size: 12, at: 'middle', fill: K.sub }) + text(left - 9, y(i) + ch / 2, i, { size: 12, at: 'middle', fill: K.sub }); });
   out += text(x(3) + cw / 2, ch * 5 + 28, e.x, { size: 12, weight: 700, at: 'middle' }) + `<text transform="translate(7 ${(ch * 2.5).toFixed(1)}) rotate(-90)" dy=".35em" style="font-size:12px;font-weight:700;text-anchor:middle;fill:${K.ink}">${esc(e.y)}</text>`;
   uniq(list.filter(r => score(r) != null).map(r => r[e.x] + '-' + r[e.y])).forEach(key => {

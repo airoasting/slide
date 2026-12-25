@@ -2,10 +2,10 @@
 
 아래 완성 HTML과 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
 
-- 쓰임: 날마다 칸에 물을 채우고, 칸에 담기지 않는 하루가 달력을 뚫고 솟는 만큼 특이일을 재는 달력
+- 쓰임: 날마다 칸에 물을 채우고, 칸을 넘친 하루는 평소 하루를 한 마디로 하는 막대로 재는 달력
 - 잘 맞는 경우: 출고, 주문처럼 하루 단위 활동의 요일 리듬과 특이일을 찾을 때 잘 맞습니다.
 - 맞지 않는 경우: 기간이 한 달보다 짧을 때는 맞지 않습니다. 이때는 막대 차트로 날마다 비교합니다.
-- 엑셀 기본 차트와 다른 점: 둘째로 많은 날이 칸을 가득 채우게 맞춰, 튀는 하루가 달력을 뚫고 솟는다. 평소 같은 요일의 몫은 옅게 남긴다. 누가 물으면 이대로 답한다.
+- 엑셀 기본 차트와 다른 점: 둘째로 많은 날이 칸을 가득 채우게 맞추고, 칸을 넘친 하루는 달력 아래에서 평소 며칠 치인지 잰다. 누가 물으면 이대로 답한다.
 
 ## 내 데이터의 모양
 
@@ -21,7 +21,7 @@
 - 부록의 완성 HTML을 옮기고 spec과 head의 title만 내 데이터로 바꾼다. "그리는 코드"와 style은 줄이거나 고치지 않는다(언어는 words와 lang으로 바꾸고, 슬라이드에 넣을 때, 색을 바꿀 때, 음수가 있을 때만 아래 안내대로 바꾼다). 눈금, 비율, 라벨 자리, 화면 크기에 맞춘 배치는 코드가 계산한다.
 - 데이터의 필드 이름을 바꾸면 encoding도 함께 바꾼다. 지금은 date는 일자, value는 출고이다.
 - 단위는 options.unit에 적는다.
-- 날짜는 2026-11-11 모양으로 적는다. 가장 큰 날에 이름표가 붙는다. 여섯 달까지 어울린다. 달마다 합계와 요일별 하루 평균은 코드가 계산한다. 가장 큰 날은 같은 달의 같은 요일 평균과 견주어, 넘긴 몫만 빨갛게 세운다. 튀는 날이 첫 주에 있거나 튀는 폭이 작으면 색 달력으로 바뀐다. 결론에 배수를 쓸 때도 이 기준으로 계산한다.
+- 날짜는 2026-11-11 모양으로 적는다. 가장 큰 날에 이름표가 붙는다. 여섯 달까지 어울린다. 달마다 합계와 요일별 하루 평균은 코드가 계산한다. 가장 큰 날은 같은 달의 같은 요일 평균과 견주어, 넘긴 몫만 달력 아래 막대에 빨갛게 그린다. 튀는 폭이 작으면 색 달력으로 바뀐다. 결론에 배수를 쓸 때도 이 기준으로 계산한다.
 
 ## 숫자를 다루는 법
 
@@ -72,6 +72,7 @@
 - 그리는 코드가 만드는 한글은 코드를 고치지 말고 spec 맨 앞에 words를 넣어 바꾼다. 왼쪽은 한글, 오른쪽은 옮긴 글이다. {}는 숫자나 이름이 들어가는 자리이고, 순서가 바뀌면 {1}, {2}로 적는다. 예: words: { "{}까지": "to {}", "{}이 {}보다 큼": "{1} exceeds {2}", "%p": "pp" }. 아래 말을 모두 옮겨 넣는다. 조사만 다른 말은 이름의 받침에 따라 둘 다 나오므로 모두 넣는다.
   - '{}.{}월
   - {}, 평소 수요일 {}
+  - {}건
   - {}년 {}월
   - {}월
   - {}월 {}일
@@ -84,6 +85,7 @@
   - 출처
   - 칸이 가득 차면 {}, 둘째로 많은 날
   - 토
+  - 평소
   - 평소 수요일 {}
   - 평소를 넘긴 몫
   - 합계 {}
@@ -432,8 +434,8 @@ function burst(c) {
   if (vals.length < 20 || Math.min(...vals) < 0) return null;
   const by = new Map(rows.map(r => [r[e.date], r[e.value]])), list = timeAxis(rows.map(r => r[e.date].slice(0, 7))).xs, dow = s => new Date(s + 'T00:00:00Z').getUTCDay(), long = m => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5), 0)).getUTCDate(), weeks = m => Math.ceil((dow(m + '-01') + long(m)) / 7), peak = rows.reduce((a, b) => (b[e.value] ?? -1) > (a[e.value] ?? -1) ? b : a), pm = peak[e.date].slice(0, 7), pk = dow(peak[e.date]), rest = rows.filter(r => r !== peak && r[e.value] != null), cap = Math.max(...rest.map(r => r[e.value])), same = rest.filter(r => r[e.date].slice(0, 7) === pm && dow(r[e.date]) === pk).map(r => r[e.value]);
   if (!cap || !same.length || list.length > 6) return null;
-  const usual = total(same) / same.length, times = peak[e.value] / usual, tall = peak[e.value] / cap, row = Math.floor((dow(pm + '-01') + +peak[e.date].slice(8) - 1) / 7);
-  if (times < 1.4 || tall < 1.25 || tall > row + 1.02) return null;
+  const usual = total(same) / same.length, times = peak[e.value] / usual, tall = peak[e.value] / cap;
+  if (times < 1.4 || tall < 1.25) return null;
   const cols = w / list.length / 7 > 15 ? list.length : w < 480 ? Math.min(2, list.length) : Math.ceil(list.length / 2), lines = Math.ceil(list.length / cols), gapX = 20;
   c.room(lines * 168 + 50);
   const most = Math.max(...list.map(weeks)), cw = Math.min(54, (w - gapX * (cols - 1)) / cols / 7), mh = (c.h - 46) / lines, ch = Math.min(cw * 2.4, (mh - 58) / most), dx = (w - gapX * (cols - 1) - cw * 7 * cols) / 2;
@@ -447,12 +449,14 @@ function burst(c) {
       if (v == null) { lost++; out += box(x, y, W, H, 'hatch', `${shortDate(key)}|자료 없음`); continue; }
       const t = Math.min(1, v / cap) * H;
       out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" fill="${K.paper}" stroke="${K.cross}" stroke-width=".8"/>` + (key === peak[e.date] ? '' : `<rect x="${x.toFixed(1)}" y="${(foot - t).toFixed(1)}" width="${W.toFixed(1)}" height="${t.toFixed(1)}" fill="${K.cross}"${tip(`${shortDate(key)}|${num(v, u)}`)}/>`);
-      if (key === peak[e.date]) { const a = usual / cap * H, b = tall * ch - 2.5, note = `${shortDate(key)}|${num(v, u)}, 평소 ${'일월화수목금토'[pk]}요일 ${num(usual, u, 0)}`; const N = W * .5, X = x + W - N; tower = `<rect x="${(X - 1.5).toFixed(1)}" y="${(foot - b - 1.5).toFixed(1)}" width="${(N + 3).toFixed(1)}" height="${(b + 3).toFixed(1)}" fill="${K.paper}"/>` + box(X, foot - a, N, a, 'rose', note) + box(X, foot - b, N, b - a, 'red', note) + `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" fill="none" stroke="${K.red}" stroke-width="2"/><path d="M${X.toFixed(1)} ${foot.toFixed(1)}V${(foot - b).toFixed(1)}H${(x + W).toFixed(1)}V${foot.toFixed(1)}" fill="none" stroke="${K.red}" stroke-width="1.6"/>`; }
+      if (key === peak[e.date]) tower = box(x, y, W, H, 'red', `${shortDate(key)}|${num(v, u)}, 평소 ${'일월화수목금토'[pk]}요일 ${num(usual, u, 0)}`) + `<rect x="${(x - 1.5).toFixed(1)}" y="${(y - 1.5).toFixed(1)}" width="${(W + 3).toFixed(1)}" height="${(H + 3).toFixed(1)}" fill="none" stroke="${K.ink}" stroke-width="2"/>`;
     }
   });
   c.key(['cross', `칸이 가득 차면 ${num(cap, u)}, 둘째로 많은 날`], ['rose', `평소 ${'일월화수목금토'[pk]}요일 ${num(usual, u, 0)}`], ['red', '평소를 넘긴 몫'], lost && ['hatch', `자료 없음 ${lost}일`]);
   const said = `${shortDate(peak[e.date])} ${num(peak[e.value], u)}, 평소 ${'일월화수목금토'[pk]}요일의 ${num(times, '배', 1)}`, size = Math.min(19, 19 * w / textWidth(said, 19, 800)), tw = textWidth(said, size, 800), px = dx + (list.indexOf(pm) % cols) * (cw * 7 + gapX) + cw * (pk + .5);
-  return out + tower + text(Math.max(0, Math.min(w - tw, px - tw / 2)), Math.min(c.h - 12, mh * (lines - 1) + 48 + ch * most + 24), said, { size, weight: 800, fill: K.red });
+  // 칸을 넘친 양은 아래에 평소 하루를 한 마디로 하는 막대로 잇는다
+  const foot = (a, b) => { const one = tw / times; return text(a, b, said, { size, weight: 800, fill: K.red }) + box(a, b + 15, one, 13, 'rose', `평소|${num(usual, u, 0)}`) + box(a + one, b + 15, tw - one, 13, 'red', `${shortDate(peak[e.date])}|${num(peak[e.value], u)}`) + Array.from({ length: Math.ceil(times) - 2 }, (_, i) => line(a + one * (i + 2), b + 15, a + one * (i + 2), b + 28, 'var(--sc-on-red)', 1.5)).join(''); };
+  return out + tower + foot(Math.max(0, Math.min(w - tw, px - tw / 2)), Math.min(c.h - 30, mh * (lines - 1) + 48 + ch * most + 16));
 }
 function calendar(c) { return burst(c) ?? months7(c); }
 function months7(c) {

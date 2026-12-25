@@ -1,355 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
+<!-- 직접 고칠 때: 글은 화면에 보이는 문장을 찾아 바꾼다. 제목은 40자까지다. 차트 숫자는 DATA에서 바꾸고, 제목과 부제의 숫자는 따로 바꾼다. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ESG 임팩트 리포트 - AI ROASTING</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESG 성과 보고서</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
-/* =========================================================
-   임팩트 블록 (impact-blocks) : 흰 바탕 위 솔리드 색블록이 곧 데이터 단위가 되는 연차 임팩트 리포트
-   시그니처: 모서리 컷 블록. 데이터 블록은 오른쪽 위 모서리가 45도로 잘려 있고,
-   결론 값을 담은 블록 하나만 잘린 자리를 라임 삼각으로 다시 채운다(.cut.key).
-   잘린 삼각은 키커 칩, 쪽 번호 블록, 범례 칩으로 덱 전체에 반복된다.
-   ========================================================= */
-:root{
-  --ink:#17332C;      /* 주축 블록, 본문, 1계열, 다크 배경 */
-  --ink-2:#2F4C44;    /* 서브타이틀, 다크 위 보조 블록 */
-  --muted:#56665F;    /* 라벨, 출처, 축 (흰 바탕 대비 6:1) */
-  --stone:#A6B0AB;    /* 기준값, 전년 값, 비활성 막대 */
-  --line:#D8DEDA;     /* 헤어라인 */
-  --tint:#EDF1EE;     /* 옅은 패널, 남은 칸 */
-  --paper:#FFFFFF;    /* 기본 바탕 */
-  --lime:#C5DD3A;    /* 장당 강조 1곳 (결론 값) */
-  --lime-d:#5C6E00;  /* 흰 바탕 위 라임 글자 */
-  --lime-t:#F2F7D3;  /* 라임 틴트 */
-  --iris:#5560B5;   /* 대비 블록, 2계열, 바람직한 방향 */
-  --iris-2:#A0A8DC; /* 3계열, 보조 */
-  --iris-t:#E5E7F6; /* 아이리스 틴트 */
-  --alert:#B83A26;    /* 목표 미달, 바람직하지 않은 방향만 */
-  --alert-t:#F6E0DA;  /* 미달 행 틴트 */
-  --cut:1.5cqw;       /* 모서리 컷 크기 */
-  --hd-h:10.4cqw;     /* 헤더 블록 높이(키커 + 헤드라인 2줄 + 서브타이틀 1줄). 헤드라인이 1줄이어도 같다 */
-  --bg:var(--paper); --fg:var(--ink); --fg-2:var(--ink-2); --fg-m:var(--muted); --rule:var(--line);
-  --num: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --kr: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{background:#E2E7E4;overflow:hidden}
-body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased}
-.sl-frame{background:var(--paper)}
-
-/* ---------- 슬라이드 공통 ---------- */
-.slide{position:absolute;inset:0;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;
-  padding:3cqw 4.4cqw 0;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+:root{--paper:#FFFFFF;--ink:#17332C;--moss:#4A6B60;--mute:#51645D;--pale:#E3EAE5;--line:#C4D0C9;--lime:#C5DD3A;--iris:#5560B5;--sky:#A0A8DC;--rust:#B83A26}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Pretendard Variable',Pretendard, SL Malgun,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;word-break:keep-all;color:var(--ink)}
+h1,h2,p,ol,ul,dl,dd,table{margin:0;padding:0}
+ol,ul{list-style:none}
+.slide{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .3s;background:var(--paper)}
 .slide.active{opacity:1;visibility:visible}
-.slide.dark{--bg:var(--ink);--fg:#FFFFFF;--fg-2:#D0DAD5;--fg-m:#AFBDB6;--rule:#42605A}
+.body svg,.full svg{display:block;width:100%;height:100%;overflow:visible}
+svg text{font-family:inherit;fill:currentColor}
+@media print{.slide{position:relative;opacity:1;visibility:visible;width:100%;height:100cqh;break-after:page}}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
 
-/* 키커: 컷 칩 + 영문 섹션 라벨 */
-.kicker{display:flex;align-items:center;gap:.7cqw;font:700 .95cqw/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:.16em;color:var(--fg-m);text-transform:uppercase}
-.chip{display:inline-block;width:1.05cqw;height:1.05cqw;background:var(--ink);clip-path:polygon(0 0,100% 0,100% 100%);flex:none}
-.chip.a{background:var(--lime)} .chip.p{background:var(--iris)} .chip.w{background:#fff}
-.hd{flex:none;height:var(--hd-h);display:flex;flex-direction:column;padding-bottom:1.7cqw}
-.hd>[data-hd="sub"]{margin-top:auto}
-.ttl{font-weight:800;font-size:2.75cqw;line-height:1.2;letter-spacing:-.025em;margin-top:.2cqw}
-.sub{font-size:1.4cqw;line-height:1.4;color:var(--fg);margin-top:.6cqw;font-weight:700;letter-spacing:-.015em}
-.body{flex:1;min-height:0;margin-top:1.3cqw;position:relative}
-
-/* 푸터: 출처와 브랜드 */
-.ft{flex:none;height:3.6cqw;margin-top:1.1cqw;border-top:1px solid var(--rule);display:flex;align-items:center;gap:1.6cqw;font-size:.95cqw;color:var(--fg-m)}
-.ft .src{flex:1;min-width:0;font-size:.75cqw;font-weight:400}
-.ft .brand{display:flex;align-items:center;gap:.5cqw;font:700 .95cqw/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:.12em}
-.ft .brand .mk{display:flex;gap:.18cqw}
-.ft .brand .mk i{width:.9cqw;height:.9cqw;clip-path:polygon(0 0,100% 0,100% 100%);background:var(--ink)}
-.ft .brand .mk i:nth-child(2){background:var(--iris)} .ft .brand .mk i:nth-child(3){background:var(--lime)}
-.dark .ft .brand .mk i:nth-child(1){background:#fff}
-
-/* ---------- 시그니처: 모서리 컷 블록 ---------- */
-.blk{position:relative;background:var(--tint);color:var(--ink)}
-.blk.ink{background:var(--ink);color:#fff} .blk.ir{background:var(--iris);color:#fff}
-.blk.lm{background:var(--lime);color:var(--ink)} .blk.irt{background:var(--iris-t)} .blk.al{background:var(--alert-t)}
-.cut::after{content:"";position:absolute;top:0;right:0;width:var(--cut);height:var(--cut);background:var(--bg);clip-path:polygon(0 0,100% 0,100% 100%)}
-.cut.key::after{background:var(--lime)}
-.blk.lm.cut.key::after{background:var(--ink)}
-
-/* 공통 숫자·라벨 */
-.lab{font:700 .95cqw/1.25 var(--num);font-variant-numeric:tabular-nums;letter-spacing:.14em;text-transform:uppercase}
-.lab .k{font-family:var(--kr);letter-spacing:0;text-transform:none;font-weight:600}
-.big{font:800 5.2cqw/0.95 var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-.mid{font:800 3.2cqw/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
-.u{font-family:var(--kr);font-weight:800;font-size:.38em;letter-spacing:0;margin-left:.15em}
-.note{font-size:1.02cqw;line-height:1.45}
-.tag{display:inline-flex;align-items:center;gap:.35cqw;padding:.3cqw .6cqw;font:700 .95cqw/1.1 var(--num);font-variant-numeric:tabular-nums;background:var(--ink);color:#fff}
-.tag.ok{background:var(--iris)} .tag.ng{background:var(--alert)} .tag.lt{background:rgba(255,255,255,.16)}
-
-/* ---------- 01 표지 ---------- */
-.cover{padding:3.4cqw 4.4cqw 0}
-.cv{flex:1;min-height:0;display:grid;grid-template-columns:40fr 60fr;gap:3cqw}
-.cv-left{display:flex;flex-direction:column}
-.lock{display:flex;align-items:center;gap:.6cqw;font:800 1.05cqw/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:.24em}
-.cv-eye{margin-top:auto;font-size:1.15cqw;font-weight:700;color:var(--iris)}
-.cv-title{font-size:5cqw;line-height:1.08;font-weight:900;letter-spacing:-.04em;margin-top:1cqw}
-.cv-title .y{font-family:var(--num); font-variant-numeric: tabular-nums;font-weight:800;letter-spacing:-.03em}
-.cv-sub{font-size:1.4cqw;line-height:1.45;font-weight:600;margin-top:1.6cqw;color:var(--ink-2);max-width:36cqw}
-.cv-meta{margin-top:2.4cqw;border-top:2px solid var(--ink);display:grid;grid-template-columns:auto 1fr;column-gap:1.6cqw}
-.cv-meta dt,.cv-meta dd{padding:.62cqw 0;border-bottom:1px solid var(--line);font-size:1cqw}
-.cv-meta dt{font-weight:700;color:var(--muted)} .cv-meta dd{font-weight:600}
-.cv-right{display:flex;flex-direction:column;min-height:0}
-.cv-cap{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:.8cqw}
-.cv-cap .lab{color:var(--muted)}
-.stairs{flex:1;min-height:0;display:flex;align-items:flex-end;gap:.35cqw}
-.stair{flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding:1cqw .9cqw}
-.stair .yr{font:700 1cqw/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:.06em;opacity:.85}
-.stair .v{font:600 1.3cqw/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:0;margin-top:.5cqw;opacity:.8}
-.stair.key .yr{opacity:1}
-.stair .drop{margin-top:auto;font:800 3.6cqw/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-.stair .dl{font-size:.98cqw;font-weight:700;margin-top:.35cqw}
-
-/* ---------- 02 한눈에 보기 ---------- */
-.glance{display:grid;height:100%;grid-template-columns:5fr 7fr;grid-template-rows:1fr 1fr;gap:.45cqw}
-.glance .blk{padding:1.4cqw 1.5cqw;display:flex;flex-direction:column}
-.g-a{grid-row:1/3}
-.g-row2{display:grid;gap:.45cqw}
-.g-f .scx{display:flex;align-items:flex-end;gap:2cqw;margin-top:auto}
-.g-f .scx .notes{display:flex;flex-direction:column;gap:.6cqw;padding-bottom:.4cqw}
-.g-row2 .tag{align-self:flex-start;margin-top:.7cqw}
-.glance .lab{opacity:.9}
-.glance .blk .foot{margin-top:auto;display:flex;align-items:center;gap:.7cqw;flex-wrap:wrap}
-.g-a .big{font-size:7.4cqw;margin-top:auto}
-.g-a .big{font-size:6.6cqw}
-/* 스파크라인: 한 지표의 흐름만 보여주는 선. 막대 계열은 표지와 03장에만 둔다 */
-.spark{position:relative;height:7cqw;margin-top:2cqw}
-.spark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.spark .dt{position:absolute;width:1cqw;height:1cqw;transform:translate(-50%,50%);background:#fff}
-.spark .dt.s{background:#86968F}
-.spark-ax{display:flex;justify-content:space-between;margin-top:.7cqw;font:700 .95cqw/1.3 var(--num);font-variant-numeric:tabular-nums;color:#C6D1CC}
-.spark-ax b{display:block;font-size:1.15cqw;color:#fff}
-.g-f .big{font-size:6.2cqw}
-.g-row2 .mid{margin-top:auto;font-size:2.7cqw}
-.glance .blk:not(.ink):not(.lm) .note{color:var(--ink-2)}
-.glance .note{font-size:1.15cqw;font-weight:600}
-.glance .tag{font-size:1.05cqw}
-.g-row2 .note{margin-top:.5cqw}
-.mtr{position:relative;height:.9cqw;background:#fff;margin:.8cqw 0 .5cqw}
-.mtr i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
-.mtr i.ng{background:var(--alert)}
-.mtr b{position:absolute;top:-.35cqw;bottom:-.35cqw;width:.2cqw;background:var(--ink)}
-
-/* ---------- 03 배출 추이 (다크) ---------- */
-.trend{display:grid;grid-template-columns:8.2fr 3.8fr;gap:2.4cqw;height:100%}
-.cols{position:relative;display:flex;flex-direction:column;min-height:0}
-.cols .unit{font:700 .95cqw/1 var(--num);font-variant-numeric:tabular-nums;color:var(--fg-m);letter-spacing:.06em;margin-bottom:.6cqw}
-.cols .plot{flex:1;min-height:0;display:flex;align-items:flex-end;gap:.9cqw;border-bottom:2px solid #86968F;position:relative}
-.col{flex:1;position:relative;background:#5A756C}
-.col.key{background:var(--lime)}
-.col.tg{background:repeating-linear-gradient(135deg,#2F4B43 0 .45cqw,#42605A .45cqw .9cqw)}
-.col .val{position:absolute;bottom:100%;left:0;right:0;text-align:center;font:800 1.35cqw/1.6 var(--num);font-variant-numeric:tabular-nums;color:#fff}
-.col.key .val{color:var(--lime);bottom:calc(100% + .9cqw)}
-.col .mark{position:absolute;left:-.45cqw;right:-.45cqw;height:0;border-top:2px dashed #fff}
-/* 목표선 라벨은 결론 막대 안, 선 바로 아래 두 줄로 둔다(옆 막대 값 라벨과 겹치지 않게) */
-.col .mark span{position:absolute;left:.9cqw;top:.45cqw;white-space:nowrap;font:700 .95cqw/1.25 var(--num);font-variant-numeric:tabular-nums;color:var(--ink)}
-.cols .xl{display:flex;gap:.9cqw;margin-top:.6cqw}
-.cols .xl span{flex:1;text-align:center;font:700 1cqw/1.2 var(--num);font-variant-numeric:tabular-nums;color:var(--fg-2)}
-.panel{display:flex;flex-direction:column;gap:.45cqw}
-.panel .blk{flex:1;display:flex;flex-direction:column;justify-content:center}
-.panel .blk{padding:1.2cqw 1.3cqw}
-.dark .panel .blk{background:#23423A;color:#fff}
-.dark .panel .blk.lm{background:var(--lime);color:var(--ink)}
-.panel .mid{margin-top:.5cqw}
-.panel .note{margin-top:.4cqw}
-
-/* ---------- 04 브리지(워터폴) ---------- */
-.bridge{display:grid;grid-template-columns:8.3fr 3.7fr;gap:2.4cqw;height:100%}
-.wf{display:flex;flex-direction:column;min-height:0}
-.wf .unit{font:700 .95cqw/1 var(--num);font-variant-numeric:tabular-nums;color:var(--muted);letter-spacing:.06em;margin-bottom:.6cqw}
-.wf .plot{flex:1;min-height:0;position:relative;border-bottom:2px solid var(--ink)}
-.wf .bar{position:absolute;background:var(--iris)}
-.wf .bar.tot{background:var(--ink)} .wf .bar.key{background:var(--lime)} .wf .bar.up{background:var(--alert)}
-.wf .bar .val{position:absolute;bottom:100%;left:-1cqw;right:-1cqw;text-align:center;font:800 1.35cqw/1.6 var(--num);font-variant-numeric:tabular-nums;color:var(--ink)}
-.wf .bar.dn .val{bottom:auto;top:100%}
-.wf .bar.key .val{color:var(--lime-d)}
-.wf .bar .brk{position:absolute;left:-.3cqw;right:-.3cqw;bottom:14%;height:1.1cqw;background:var(--paper);clip-path:polygon(0 35%,100% 0,100% 65%,0 100%)}
-.wf .link{position:absolute;height:0;border-top:1.5px dashed var(--stone)}
-.wf .xl{position:relative;height:3.4cqw}
-.wf .xl span{position:absolute;top:.6cqw;text-align:center;font-size:1cqw;font-weight:600;line-height:1.3;color:var(--ink-2)}
-.ledger{display:flex;flex-direction:column;gap:.45cqw}
-.ledger .blk{padding:1.1cqw 1.3cqw;display:flex;justify-content:space-between;align-items:baseline}
-.ledger .mid{font-size:2.5cqw}
-.ledger .share{margin-top:1.2cqw}
-.ledger .share .lab{color:var(--muted)}
-.sharebar{display:flex;height:2.6cqw;margin-top:.6cqw}
-.sharebar div{display:flex;align-items:center;padding-left:.6cqw;font:800 1cqw/1 var(--num);font-variant-numeric:tabular-nums;color:#fff}
-.ledger .note{margin-top:.6cqw;color:var(--ink-2)}
-
-/* ---------- 05 사업장 덤벨 ---------- */
-.db{display:flex;flex-direction:column;height:100%}
-.db .legend{display:flex;gap:1.6cqw;align-items:center;font-size:1cqw;color:var(--ink-2);margin-bottom:.8cqw;padding-left:15cqw}
-.db .legend .best{margin-left:auto;font-weight:700;color:var(--ink)}
-.db .legend i{display:inline-block;width:1cqw;height:1cqw;margin-right:.4cqw;vertical-align:-.1cqw}
-.db .rows{flex:1;min-height:0;display:flex;flex-direction:column}
-.db .row{flex:1;display:grid;grid-template-columns:15cqw 1fr 8cqw;align-items:center;border-top:1px solid var(--line)}
-.db .row.tot{background:var(--tint);border-top:2px solid var(--ink)}
-.db .nm{font-size:1.15cqw;font-weight:700;padding-left:.8cqw}
-.db .nm small{display:block;font-size:.95cqw;font-weight:500;color:var(--muted);margin-top:.15cqw}
-.db .tr{position:relative;height:100%}
-.db .seg{position:absolute;top:50%;height:.7cqw;transform:translateY(-50%);background:var(--iris-t)}
-.db .dot{position:absolute;top:50%;width:1.5cqw;height:1.5cqw;transform:translate(-50%,-50%);background:var(--stone)}
-.db .dot.b{background:var(--ink)}
-.db .row.tot .dot.b{background:var(--lime)}
-.db .dv{position:absolute;top:50%;transform:translateY(-50%);font:800 1.15cqw/1 var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
-.db .dv.a{color:var(--muted)}
-.db .row.tot .dv.b{color:var(--lime-d)}
-.db .dl{justify-self:end;margin-right:.6cqw}
-.db .axis{display:grid;grid-template-columns:15cqw 1fr 8cqw;border-top:2px solid var(--ink)}
-.db .axis .ticks{position:relative;height:2.2cqw}
-.db .axis .ticks span{position:absolute;top:.5cqw;transform:translateX(-50%);font:600 .95cqw/1 var(--num);font-variant-numeric:tabular-nums;color:var(--muted)}
-
-/* ---------- 06 단위 그리드 ---------- */
-.unitg{display:grid;grid-template-columns:50cqw 1fr;gap:3.2cqw;height:100%;align-items:center}
-.ugrid{width:48.5cqw;aspect-ratio:20/15;display:grid;grid-template-columns:repeat(20,1fr);grid-template-rows:repeat(15,1fr);gap:.22cqw}
-.ugrid i{background:var(--tint)}
-.ugrid i.c0{background:var(--ink)} .ugrid i.c1{background:var(--iris)} .ugrid i.c2{background:var(--iris-2)}
-.ugrid i.off{visibility:hidden}
-.ug-side{display:flex;flex-direction:column;min-width:0;height:100%}
-.ug-side .big{font-size:6.6cqw}
-.ug-side .pct{margin-top:.8cqw;font-size:1.2cqw;font-weight:700}
-.ug-side .pct b{font:800 1.7cqw/1 var(--num);font-variant-numeric:tabular-nums;color:var(--lime-d)}
-.prog{position:relative;height:3cqw;background:var(--tint);margin-top:3.2cqw}
-.prog .gm{position:absolute;top:-.5cqw;bottom:-.5cqw;width:.2cqw;background:var(--iris);z-index:1}
-.prog .gm span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:.3cqw;white-space:nowrap;font-size:.95cqw;font-weight:700;color:var(--iris)}
-.prog i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);display:flex;align-items:center;padding-left:.8cqw}
-.prog i span{font:800 1.1cqw/1 var(--num);font-variant-numeric:tabular-nums;color:#fff}
-.prog em{position:absolute;right:2cqw;top:50%;transform:translateY(-50%);font-style:normal;font-size:.95cqw;font-weight:700;color:var(--ink-2)}
-.prog-ax{display:flex;justify-content:space-between;margin-top:.4cqw;font-size:.95cqw;color:var(--muted)}
-.lg{margin-top:auto;border-top:2px solid var(--ink)}
-.lg .r{display:grid;grid-template-columns:1.3cqw 1fr auto 4.6cqw;align-items:center;gap:.8cqw;padding:.62cqw 0;border-bottom:1px solid var(--line)}
-.lg .sw{width:1.3cqw;height:1.3cqw}
-.lg .n{font-size:1.08cqw;font-weight:700}
-.lg .n small{display:block;font-size:1.02cqw;font-weight:500;color:var(--muted)}
-.lg .v{font:800 1.3cqw/1 var(--num);font-variant-numeric:tabular-nums;text-align:right}
-.lg .v .u{font-size:1.02cqw}
-.lg .c{font:600 1.05cqw/1 var(--num);font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
-
-/* ---------- 07 퍼널 (아이리스 필드) ---------- */
-.slide.field{--bg:var(--iris);--fg:#FFFFFF;--fg-2:#E9EBF8;--fg-m:#E9EBF8;--rule:rgba(255,255,255,.3)}
-.field .ft .brand .mk i:nth-child(1){background:#fff} .field .ft .brand .mk i:nth-child(2){background:var(--ink)}
-.fun{display:grid;grid-template-columns:1fr 13cqw;gap:2cqw;height:100%}
-.fun .stack{display:flex;flex-direction:column;gap:.4cqw;min-height:0}
-.fun .tier{flex:1;display:flex;justify-content:center;min-height:0}
-.fun .tb{height:100%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 1.2cqw;gap:1cqw;min-width:0}
-.fun .tb .n{font-size:1.1cqw;font-weight:700;white-space:nowrap}
-.fun .tb .v{font:800 1.9cqw/1 var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
-.fun .tb .v .u{font-size:.55em}
-.fun .tier.key .tb{background:var(--lime);color:var(--ink)}
-.fun .tier.s1 .tb{background:var(--ink-2)} .fun .tier.s2 .tb{background:var(--iris)} .fun .tier.s3 .tb{background:var(--iris-2);color:var(--ink)}
-.fun .conv{display:flex;flex-direction:column;gap:.4cqw}
-.fun .conv div{flex:1;display:flex;flex-direction:column;justify-content:center;border-left:2px solid var(--rule);padding-left:1cqw}
-.fun .conv b{font:800 1.7cqw/1 var(--num);font-variant-numeric:tabular-nums}
-.fun .conv span{font-size:.95cqw;color:var(--fg-2);margin-top:.3cqw}
-.fun .conv .key b{color:var(--lime-d)}
-/* 아이리스 필드 변형(.slide.field): 흰 블록 단계 */
-.field .fun .tb{background:#fff;color:var(--ink)} .field .fun .tier.key .tb{background:var(--lime)}
-.field .fun .tier.s1 .tb{background:#E9EBF8} .field .fun .tier.s2 .tb{background:#D5D9F1} .field .fun .tier.s3 .tb{background:#C0C6EA}
-.field .fun .conv div{border-left-color:rgba(255,255,255,.45)} .field .fun .conv .key b{color:var(--lime)}
-.fun .conv .hd0 b{font-size:1cqw;font-family:var(--num); font-variant-numeric: tabular-nums;letter-spacing:.14em}
-
-/* ---------- 08 예산 트리맵 ---------- */
-.bud{display:grid;grid-template-columns:7.6fr 4.4fr;gap:2.6cqw;height:100%}
-.tm-wrap{display:flex;flex-direction:column;min-height:0}
-.tm-band{position:relative;height:2.4cqw;margin-bottom:.35cqw}
-.tm-band div{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding-left:.8cqw;font-size:1cqw;font-weight:700}
-.tm{flex:1;min-height:0;position:relative}
-.tm .cell{position:absolute;padding:1cqw 1.1cqw;display:flex;flex-direction:column;border:.2cqw solid var(--paper);overflow:hidden}
-.tm .cell .n{font-size:1.05cqw;font-weight:700;line-height:1.3}
-.tm .cell .v{font:800 2.2cqw/1 var(--num);font-variant-numeric:tabular-nums;margin-top:auto}
-.tm .cell .v .u{font-size:.5em}
-.tm .cell .p{font:700 1cqw/1 var(--num);font-variant-numeric:tabular-nums;margin-top:.4cqw;opacity:.9}
-.pc{display:flex;flex-direction:column}
-.pc .lab{color:var(--muted)}
-.pc .rows{margin-top:3.2cqw;position:relative;display:flex;flex-direction:column;gap:1.5cqw}
-.pc .r .n{font-size:1.05cqw;font-weight:700;margin-bottom:.45cqw}
-.pc .r .bar{position:relative;height:2.3cqw;background:var(--tint)}
-.pc .r .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink-2)}
-.pc .r .bar b{position:absolute;top:50%;left:.7cqw;transform:translateY(-50%);font:800 1.15cqw/1 var(--num);font-variant-numeric:tabular-nums;color:#fff}
-.pc .blk{margin-top:auto;padding:1.2cqw 1.3cqw}
-.pc .blk .mid{margin-top:.5cqw}
-.pc .blk .note{margin-top:.4cqw}
-.pc .avg{position:absolute;top:-.8cqw;bottom:-.6cqw;border-left:2px dashed var(--lime-d)}
-.pc .avg span{position:absolute;bottom:100%;left:-6cqw;width:12cqw;text-align:center;font-size:.95cqw;font-weight:700;color:var(--lime-d)}
-.pc .note{color:var(--ink-2);margin-top:1cqw}
-
-/* ---------- 09 미달 지표 분해 미터 표 ---------- */
-.sc{display:flex;flex-direction:column;height:100%}
-.sc .th,.sc .tr{display:grid;grid-template-columns:22cqw 6cqw 6cqw 1fr 7cqw;align-items:center;gap:1.4cqw}
-.sc .th{border-bottom:2px solid var(--ink);padding:0 .9cqw .6cqw;font-size:.95cqw;font-weight:700;color:var(--muted)}
-.sc .th span:nth-child(2),.sc .th span:nth-child(3){text-align:right}
-.sc .tbody{flex:1;min-height:0;display:flex;flex-direction:column}
-.sc .tr{flex:1;padding:0 .9cqw;border-bottom:1px solid var(--line)}
-.sc .tr.tot.ng{background:var(--alert-t)}
-.sc .tr.tot{border-top:2px solid var(--ink);border-bottom:0}
-.sc .tr.tot .n{font-weight:800}
-.sc .n{font-size:1.15cqw;font-weight:700}
-.sc .n small{display:block;font-size:.95cqw;font-weight:500;color:var(--muted);margin-top:.15cqw}
-.sc .t,.sc .a{font:700 1.4cqw/1 var(--num);font-variant-numeric:tabular-nums;text-align:right}
-.sc .t{color:var(--muted)}
-.sc .meter{position:relative;height:1.7cqw;background:var(--tint)}
-.sc .tr.tot.ng .meter{background:#fff}
-.sc .meter i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
-.sc .tr.ng .meter i{background:var(--alert)}
-.sc .meter b{position:absolute;top:-.5cqw;bottom:-.5cqw;width:.2cqw;background:var(--ink)}
-.sc .meter em{position:absolute;top:50%;transform:translateY(-50%);margin-left:.6cqw;font:800 1.05cqw/1 var(--num);font-variant-numeric:tabular-nums;font-style:normal;color:var(--ink)}
-.sc .tr.ng .meter em{color:var(--alert)}
-.sc .tr.ng .a{color:var(--alert)}
-.sc .v{justify-self:start}
-.sc .scale{display:grid;grid-template-columns:22cqw 6cqw 6cqw 1fr 7cqw;gap:1.4cqw;padding:0 .9cqw}
-.sc .scale .ticks{position:relative;height:2cqw}
-.sc .scale .ticks span{position:absolute;top:.5cqw;transform:translateX(-50%);font:600 .95cqw/1 var(--num);font-variant-numeric:tabular-nums;color:var(--muted)}
-
-/* ---------- 10 마무리 (다크) ---------- */
-.close{display:grid;grid-template-columns:6.4fr 5.6fr;gap:2.4cqw;height:100%}
-.cmp{display:flex;flex-direction:column}
-.cmp .hd2,.cmp .r{display:grid;grid-template-columns:1fr 8.5cqw 8.5cqw;gap:.45cqw}
-.cmp .hd2 span{padding:.6cqw .9cqw;font:700 .95cqw/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:.1em;color:var(--fg-m)}
-.cmp .hd2 span:nth-child(2),.cmp .hd2 span:nth-child(3){text-align:right}
-.cmp .hd2 .tg{background:var(--iris);color:#fff}
-.cmp .rs{flex:1;display:flex;flex-direction:column;gap:.45cqw;margin-top:.45cqw}
-.cmp .r{flex:1}
-.cmp .r>div{display:flex;align-items:center;padding:0 .9cqw;background:#23423A}
-.cmp .r .n{font-size:1.1cqw;font-weight:700}
-.cmp .r .n small{font-size:.95cqw;font-weight:500;color:var(--fg-m);margin-left:.5cqw}
-.cmp .r .a,.cmp .r .t{justify-content:flex-end;font:800 1.5cqw/1 var(--num);font-variant-numeric:tabular-nums}
-.cmp .r .a{color:#D0DAD5}
-.cmp .r .t{background:#34554B}
-.cmp .r.key .t{background:var(--lime);color:var(--ink)}
-.steps{display:flex;flex-direction:column;gap:.45cqw}
-.steps .st{flex:1;display:grid;grid-template-columns:7.6cqw 1fr;background:#23423A}
-.steps .when{background:var(--iris);display:flex;flex-direction:column;justify-content:center;padding:0 .9cqw;font:800 1.5cqw/1.1 var(--num);font-variant-numeric:tabular-nums}
-.steps .when small{font:700 .95cqw/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:.1em;margin-bottom:.35cqw;opacity:.9}
-.steps .what{padding:1cqw 1.2cqw;display:flex;flex-direction:column;justify-content:center}
-.steps .what b{font-size:1.15cqw;font-weight:700;line-height:1.4}
-.steps .what span{font-size:.98cqw;color:var(--fg-m);margin-top:.35cqw}
-.steps .st.cut::after{background:var(--ink)}
-.steps .st.cut.key::after{background:var(--lime)}
-
-@media print{
-  html,body{background:#fff;overflow:visible}
-  .slide{position:relative!important;opacity:1!important;visibility:visible!important;transform:none!important;width:100%;height:100cqh;break-after:page;transition:none}
-  /* 인쇄용 밝은 팔레트: 다크·필드 장(03, 07, 10)을 종이 바탕으로 바꾼다. 라임과 아이리스는 유지 */
-  .slide.dark,.slide.field{--bg:#fff;--fg:var(--ink);--fg-2:var(--ink-2);--fg-m:var(--muted);--rule:var(--line)}
-  .dark .chip.w,.field .chip.w{background:var(--ink)}
-  .dark .ft .brand .mk i:nth-child(1),.field .ft .brand .mk i:nth-child(1){background:var(--ink)}
-  .field .ft .brand .mk i:nth-child(2){background:var(--iris)}
-  .col .val{color:var(--ink)} .col.key .val{color:var(--lime-d)}
-  .col .mark{border-top-color:var(--ink)} .col .mark span{color:var(--ink)}
-  .dark .panel .blk{background:var(--tint);color:var(--ink)}
-  .cmp .r>div{background:var(--tint)} .cmp .r .a{color:var(--ink-2)} .cmp .r .t{background:#DBE2DE}
-  .steps .st{background:var(--tint)} .steps .when{color:#fff} .steps .st.cut::after{background:#fff}
-  .field .fun .tb{background:var(--iris-t)} .field .fun .tier.s1 .tb{background:#D5D9F1} .field .fun .tier.s2 .tb{background:#C0C6EA} .field .fun .tier.s3 .tb{background:#AAB2E1}
-  .field .fun .tier.key .tb{background:var(--lime)}
-  .field .fun .conv div{border-left-color:var(--line)} .field .fun .conv .key b{color:var(--lime-d)}
-}
+.dark{background:var(--ink);color:#F2F6F1}
+.hd{position:absolute;left:4.4cqw;right:4.4cqw;top:5.6cqh;padding-left:3.7cqw}
+.hd::before{content:"";position:absolute;left:0;top:.9cqh;width:2.3cqw;height:2.3cqw;background:var(--mark,var(--ink))}
+.hd::after{content:"";position:absolute;left:0;top:calc(.9cqh + 2.6cqw);width:2.3cqw;height:.55cqw;background:var(--lime)}
+.dark .hd{--mark:#F2F6F1}.alert .hd{--mark:var(--rust)}
+.hd h2{font-size:2.85cqw;line-height:1.25;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+.hd p{margin-top:1.2cqh;font-size:1.5cqw;line-height:1.45;font-weight:600;color:var(--mute)}
+.dark .hd p{color:#BCCDC5}
+.body{position:absolute;left:4.4cqw;right:4.4cqw;top:23.6cqh;bottom:11.4cqh}
+.foot{position:absolute;left:4.4cqw;right:4.4cqw;bottom:4cqh;display:flex;justify-content:space-between;gap:3cqw;font-size:.92cqw;line-height:1.45;color:var(--mute)}
+.foot b{font-size:1.02cqw;font-weight:700;white-space:nowrap;padding-right:9cqw}
+.dark .foot{color:#BCCDC5}
+.two{display:grid;gap:3cqw}
+/* 덩어리는 그대로 있는 양, 낱개 블록은 움직인 양이다. 라임은 좋은 쪽, 적갈은 나쁜 쪽으로 움직인 블록, 테두리는 빠져나간 자리나 아직 남은 양 */
+.b{fill:var(--ink)}.b-moss{fill:var(--moss)}.b-pale{fill:var(--pale)}.b-lime{fill:var(--lime)}.b-iris{fill:var(--iris)}.b-sky{fill:var(--sky)}.b-rust{fill:var(--rust)}.b-gap{fill:var(--paper)}
+.b-out{fill:none;stroke:#7F968B;stroke-width:1.6}
+.b-now{fill:var(--ink)}.b-plan{fill:var(--line)}.dark .b-now{fill:#F2F6F1}.dark .b-plan{fill:#456A5E}.dark .b{fill:#7FA093}.dark .b-out{stroke:#8FB0A3}
+.x{stroke:#fff;stroke-width:3.5;fill:none}
+.rule{stroke:var(--line);stroke-width:1.6;fill:none}.cap{stroke:var(--ink);stroke-width:4;fill:none}.goal{stroke:var(--lime);stroke-width:4;fill:none}.dark .rule{stroke:#48655B}
+.t{font-size:20px;font-weight:600}.s{font-size:17px;font-weight:500;fill:var(--mute)}.h{font-size:23px;font-weight:700;letter-spacing:-.02em}.v{font-size:38px;font-weight:800;letter-spacing:-.04em}.g{font-size:76px;font-weight:800;letter-spacing:-.055em}
+.dark .s{fill:#BCCDC5}.rusty{fill:var(--rust)}.limey{fill:var(--lime)}
+.facts li{padding:1.7cqh 0;border-top:1.5px solid var(--line);font-size:1.2cqw;line-height:1.5;font-weight:500}
+.facts li:first-child{border-top:4px solid var(--ink)}
+.dark .facts li{border-top-color:#48655B}.dark .facts li:first-child{border-top-color:var(--lime)}
+.facts b{display:block;font-size:2.5cqw;line-height:1.2;font-weight:800;letter-spacing:-.045em}
+.facts b small{font-size:1.25cqw;letter-spacing:0;margin-left:.3cqw}
+.facts .bad b{color:var(--rust)}
+.col{display:flex;flex-direction:column;justify-content:center}
+/* 표지 */
+.full{position:absolute;inset:0}
+.co{position:absolute;left:4.4cqw;top:6.6cqh;width:32cqw;font-size:1.4cqw;line-height:1.4;font-weight:700}
+.cv h1{position:absolute;left:4.4cqw;top:24cqh;font-size:5.9cqw;line-height:1.08;font-weight:800;letter-spacing:-.06em}
+.cv .lead{position:absolute;left:4.4cqw;top:50cqh;width:28cqw;font-size:1.45cqw;line-height:1.6;font-weight:500}
+.cv .meta{position:absolute;left:4.4cqw;bottom:6.6cqh;font-size:1.1cqw;line-height:1.7;font-weight:500;color:var(--mute)}
+.steps li{display:grid;grid-template-columns:6.4cqw 1fr;gap:1.2cqw;padding:2cqh 0;border-top:1.5px solid #48655B;font-size:1.2cqw;line-height:1.55;font-weight:500}
+.steps li:first-child{border-top:4px solid var(--lime)}
+.steps b{font-size:1.4cqw;font-weight:800}.steps strong{display:block;font-size:1.5cqw;line-height:1.4;font-weight:700}
 </style>
 <style id="sl-169">
+  /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @media (max-height: 500px) { html.sl-scroll { --sl-pad: 4px !important; } }
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
      슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
   html, body { height: 100%; }
@@ -391,7 +104,7 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
   function fit() {
     var w = root.clientWidth || innerWidth, h = innerHeight;
     var k = Math.min(w / 1600, h / 900);
-    var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+    var side = lim(12, w * 0.04, 56), pad = h < 500 ? 4 : lim(16, w * 0.04, 56);
     var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
     root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
     root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
@@ -400,545 +113,335 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
   addEventListener('resize', fit);
 })();
 </script>
+<style id="sl-lang">
+  /* 다른 언어 (slide-library 공통). <html lang>을 ja나 zh-CN으로 바꾸면 한자가 있는 글꼴과 그 언어의 줄바꿈을 쓴다. */
+  .sl-frame:lang(ja), .sl-frame:lang(ja) * { font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif !important; word-break: normal !important; line-break: strict; }
+  .sl-frame:lang(zh), .sl-frame:lang(zh) * { font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif !important; word-break: normal !important; line-break: strict; }
+  @supports (word-break: auto-phrase) { .sl-frame:lang(ja), .sl-frame:lang(ja) * { word-break: auto-phrase !important; } }
+</style>
+<script id="sl-lang-js">
+/* 조작 바와 화면 낭독기의 말 (slide-library 공통). <html lang>을 따른다. */
+window.slWord = (function () {
+  var all = {
+    ko: { bar: '슬라이드 조작', prev: '이전 슬라이드', prevTip: '이전 (←)', next: '다음 슬라이드', nextTip: '다음 (→)', full: '전체화면', fullTip: '전체화면 (F)', slide: '슬라이드', chart: '차트 값: ' },
+    en: { bar: 'Slide controls', prev: 'Previous slide', prevTip: 'Previous (←)', next: 'Next slide', nextTip: 'Next (→)', full: 'Full screen', fullTip: 'Full screen (F)', slide: 'slide', chart: 'Chart values: ' },
+    ja: { bar: 'スライドの操作', prev: '前のスライド', prevTip: '前へ (←)', next: '次のスライド', nextTip: '次へ (→)', full: '全画面表示', fullTip: '全画面表示 (F)', slide: 'スライド', chart: 'グラフの値: ' },
+    zh: { bar: '幻灯片控制', prev: '上一张', prevTip: '上一张 (←)', next: '下一张', nextTip: '下一张 (→)', full: '全屏', fullTip: '全屏 (F)', slide: '幻灯片', chart: '图表数值: ' }
+  };
+  var lang = (document.documentElement.lang || 'ko').slice(0, 2), w = all[lang] || all.en;
+  if (lang !== 'ko') document.addEventListener('DOMContentLoaded', function () {
+    [['.sl-nav', 'bar'], ['.sl-nav-prev', 'prev', 'prevTip'], ['.sl-nav-next', 'next', 'nextTip'], ['.sl-fs-btn', 'full', 'fullTip']].forEach(function (a) {
+      var e = document.querySelector(a[0]);
+      if (!e) return;
+      e.setAttribute('aria-label', w[a[1]]);
+      if (a[2]) e.title = w[a[2]];
+    });
+  });
+  return w;
+})();
+</script>
 </head>
 <body>
 <div class="sl-frame">
-
-<!-- 01 표지 -->
-<section class="slide cover active" data-name="cover" data-hd-skip>
-  <div class="cv">
-    <div class="cv-left">
-      <div class="lock"><i class="chip a"></i>AI ROASTING</div>
-      <div class="cv-eye">해솔머티리얼즈 · 지속가능경영 연차 보고</div>
-      <h1 class="cv-title"><span class="y">2026</span><br>임팩트 리포트</h1>
-      <p class="cv-sub">잠정 집계로 온실가스 배출량을 기준연도 2022년 대비 22.5% 감축함</p>
-      <dl class="cv-meta">
-        <dt>보고 대상</dt><dd>이사회, 주요 이해관계자</dd>
-        <dt>보고일</dt><dd>2027년 2월 24일 정기 이사회</dd>
-        <dt>기준일</dt><dd>2026년 12월 31일</dd>
-      </dl>
-    </div>
-    <div class="cv-right">
-      <div class="cv-cap"><span class="lab">SCOPE 1·2 EMISSIONS <span class="k">· 연도별 배출량, tCO2e</span></span></div>
-      <div class="stairs" id="cvStairs"></div>
-    </div>
-  </div>
-  <footer class="ft"><span class="src">해솔머티리얼즈 ESG전략실 · 해솔재단</span><span class="brand"><span class="mk"><i></i><i></i><i></i></span>HAESOL IMPACT REPORT 2026</span></footer>
+<section class="slide cv active" data-id="cover" data-hd-skip>
+<div class="full"><svg id="b-cover" viewBox="0 0 1600 900"></svg></div>
+<p class="co">해솔머티리얼즈</p>
+<h1 data-room="34">2026<br>임팩트 리포트</h1>
+<p class="lead">온실가스를 2022년보다 22.5% 줄임(잠정). 산업재해는 13건으로 상한 10건을 넘김.</p>
+<p class="meta">정기 이사회 보고, 2027년 2월 24일<br>ESG전략실, 해솔재단</p>
 </section>
-
-<!-- 02 한눈에 보기 -->
-<section class="slide" data-name="glance" data-sec="AT A GLANCE">
-  <header class="hd">
-    <div class="kicker"><i class="chip a"></i><span><span class="sno"></span> AT A GLANCE</span></div>
-    <h2 class="ttl" data-hd="title">핵심 지표 <span data-kpi="n">5</span>개 중 <span data-kpi="met">4</span>개가 목표를 달성함(배출량은 잠정치)</h2>
-    <p class="sub" data-hd="sub">핵심 지표별 2026년 실적과 목표 달성 여부(2026년 12월 31일 기준)</p>
-  </header>
-  <div class="body" data-hd="body">
-    <div class="glance" id="glance"></div>
-  </div>
-  <footer class="ft"><span class="src">출처: ESG전략실 지표 관리대장(가상), 2026.12.31 기준. 산정 기준 GRI 305·403. 배출량은 제3자 검증 전 잠정치(2027.03 검증 예정)</span><span class="brand"><span class="mk"><i></i><i></i><i></i></span>HAESOL IMPACT REPORT 2026</span></footer>
+<section class="slide " data-id="glance">
+<header class="hd"><h2 data-hd="title">산업재해율은 상한을 넘겼고, 나머지 4개 지표는 목표를 달성함</h2><p data-hd="sub">핵심 지표 5개의 2026년 실적과 목표의 차이(2026년 12월 31일 기준)</p></header>
+<div class="body" data-hd="body"><svg id="b-glance" viewBox="0 0 1460 584"></svg></div>
+<footer class="foot"><span>주: 배출량은 제3자 검증 전 잠정치임(2027.03 검증 예정). 나머지는 내부 집계임. 출처: ESG전략실 지표 관리대장</span><b>해솔머티리얼즈 2026 임팩트 리포트</b></footer>
 </section>
-
-<!-- 03 배출 추이 (다크) -->
-<section class="slide dark" data-name="trend" data-sec="CLIMATE">
-  <header class="hd">
-    <div class="kicker"><i class="chip w"></i><span><span class="sno"></span> CLIMATE · 5-YEAR TREND</span></div>
-    <h2 class="ttl" data-hd="title">잠정 배출량은 40,300t으로 연간 목표보다 700t 적음</h2>
-    <p class="sub" data-hd="sub">연도별 Scope 1·2 배출량과 목표(tCO2e, 2022~2030년)</p>
-  </header>
-  <div class="body" data-hd="body">
-    <div class="trend">
-      <div class="cols">
-        <div class="unit">SCOPE 1·2 배출량, tCO2e (빗금 = 목표). Scope 3(가치사슬 배출)는 이번 집계에서 제외함</div>
-        <div class="plot" id="trPlot"></div>
-        <div class="xl" id="trXl"></div>
-      </div>
-      <div class="panel">
-        <div class="blk lm cut key"><div class="lab">VS 2022 <span class="k">· 기준연도 대비</span></div><div class="mid" id="trP1"></div><div class="note" id="trN1"></div></div>
-        <div class="blk"><div class="lab">VS 2025 <span class="k">· 전년 대비</span></div><div class="mid" id="trP2"></div><div class="note" id="trN2"></div></div>
-        <div class="blk"><div class="lab">TO 2030 <span class="k">· 남은 감축량</span></div><div class="mid" id="trP3"></div><div class="note" id="trN3"></div></div>
-      </div>
-    </div>
-  </div>
-  <footer class="ft"><span class="src">출처: 해솔머티리얼즈 온실가스 인벤토리(가상, 제3자 검증 전 잠정치), 2026.12.31 기준</span><span class="brand"><span class="mk"><i></i><i></i><i></i></span>HAESOL IMPACT REPORT 2026</span></footer>
+<section class="slide alert" data-id="safety">
+<header class="hd"><h2 data-hd="title">재해 13건 중 10건이 울산 1·2공장에서 발생해 상한을 넘김</h2><p data-hd="sub">사업장별 휴업 재해 건수와 근로시간에 맞춘 상한(건, 2026년)</p></header>
+<div class="body" data-hd="body"><div class="two" style="grid-template-columns:63cqw 1fr;height:100%"><svg id="b-safety" viewBox="0 0 1008 584"></svg><div class="col"><ul class="facts">
+<li class="bad"><b>0.26</b>산업재해율, 상한은 0.20임. 근로 20만 시간당 휴업 재해 건수(LTIR)를 뜻함</li>
+<li><b>설비 정비 중 끼임</b>울산 1공장 6건 중 4건. 정비 전 전원 차단을 3월부터 이중으로 확인함</li>
+<li><b>야간 교대 넘어짐</b>울산 2공장 4건 중 3건. 통로 조명과 교대 시간을 4월까지 바꿈</li></ul></div></div></div>
+<footer class="foot"><span>주: 상한 건수 = 상한 0.20 × 근로시간 ÷ 20만. 출처: 안전환경본부 재해 통계(2026.12.31 기준)</span><b>해솔머티리얼즈 2026 임팩트 리포트</b></footer>
 </section>
-
-<!-- 04 감축 브리지 (워터폴) -->
-<section class="slide" data-name="bridge" data-sec="CLIMATE">
-  <header class="hd">
-    <div class="kicker"><i class="chip"></i><span><span class="sno"></span> CLIMATE · REDUCTION BRIDGE</span></div>
-    <h2 class="ttl" data-hd="title">총감축 3,900t의 54%를 재생에너지 PPA 전환으로 달성함</h2>
-    <p class="sub" data-hd="sub">2025년 대비 2026년 배출량 변동의 요인별 기여(tCO2e)</p>
-  </header>
-  <div class="body" data-hd="body">
-    <div class="bridge">
-      <div class="wf">
-        <div class="unit">배출량, tCO2e (세로축 <span id="wfMin"></span>t부터 표시, 물결 = 축 생략)</div>
-        <div class="plot" id="wfPlot"></div>
-        <div class="xl" id="wfXl"></div>
-      </div>
-      <div class="ledger">
-        <div class="blk irt"><span class="lab"><span class="k">총감축</span></span><span class="mid" id="lgGross"></span></div>
-        <div class="blk al"><span class="lab"><span class="k">생산량 증가분</span></span><span class="mid" style="color:var(--alert)" id="lgUp"></span></div>
-        <div class="blk ink cut key"><span class="lab"><span class="k">순감축</span></span><span class="mid" id="lgNet"></span></div>
-        <div class="share">
-          <div class="lab">GROSS MIX <span class="k">· 총감축 구성, t</span></div>
-          <div class="sharebar" id="shareBar"></div>
-          <p class="note" id="shareNote"></p>
-        </div>
-      </div>
-    </div>
-  </div>
-  <footer class="ft"><span class="src">출처: 해솔머티리얼즈 온실가스 인벤토리, 감축 사업별 산정서(가상), 2026.12.31 기준</span><span class="brand"><span class="mk"><i></i><i></i><i></i></span>HAESOL IMPACT REPORT 2026</span></footer>
+<section class="slide dark" data-id="trend">
+<header class="hd"><h2 data-hd="title">배출량은 40,300t(잠정)으로 줄었으나 2030년까지 10,100t이 남음</h2><p data-hd="sub">연도별 온실가스 배출량과 목표(tCO2e, 사업장 직접 배출과 구매 전력 기준, 2022~2030년)</p></header>
+<div class="body" data-hd="body"><svg id="b-trend" viewBox="0 0 1460 584"></svg></div>
+<footer class="foot"><span>주: 협력사와 제품 사용 단계의 배출(스코프 3)은 이번 집계에 넣지 않음. 출처: 온실가스 인벤토리(2026.12.31 기준)</span><b>해솔머티리얼즈 2026 임팩트 리포트</b></footer>
 </section>
-
-<!-- 05 사업장별 재생에너지 (덤벨) -->
-<section class="slide" data-name="sites" data-sec="CLIMATE">
-  <header class="hd">
-    <div class="kicker"><i class="chip"></i><span><span class="sno"></span> CLIMATE · RENEWABLES BY SITE</span></div>
-    <h2 class="ttl" data-hd="title">전사 재생에너지 비율은 38%로 전년 대비 12%p 상승함</h2>
-    <p class="sub" data-hd="sub">사업장별 재생에너지 비율과 전사 기여(%, %p, 2025년 대비 2026년)</p>
-  </header>
-  <div class="body" data-hd="body">
-    <div class="db">
-      <div class="legend"><span><i style="background:var(--stone)"></i>2025년</span><span><i style="background:var(--ink)"></i>2026년</span><span><i style="background:var(--lime)"></i>2026년 전사</span><span class="best" id="dbBest"></span></div>
-      <div class="rows" id="dbRows"></div>
-      <div class="axis"><span></span><div class="ticks" id="dbTicks"></div><span></span></div>
-    </div>
-  </div>
-  <footer class="ft"><span class="src">출처: 사업장별 전력 사용량과 PPA·REC 구매 실적(가상), 전력 사용량 가중평균, 2026.12.31 기준</span><span class="brand"><span class="mk"><i></i><i></i><i></i></span>HAESOL IMPACT REPORT 2026</span></footer>
+<section class="slide " data-id="bridge">
+<header class="hd"><h2 data-hd="title">감축분 3,900t 중 2,100t(54%)은 재생에너지 전환으로 줄임</h2><p data-hd="sub">2025년 43,800t에서 2026년 40,300t(잠정)이 되기까지 요인별 증감(tCO2e)</p></header>
+<div class="body" data-hd="body"><svg id="b-bridge" viewBox="0 0 1460 584"></svg></div>
+<footer class="foot"><span>주: 54%의 분모는 줄어든 항목의 합 3,900t임. 생산량이 늘어 400t이 더해져 순감축은 3,500t임. 출처: 감축 사업별 산정서</span><b>해솔머티리얼즈 2026 임팩트 리포트</b></footer>
 </section>
-
-<!-- 06 수혜자 단위 그리드 -->
-<section class="slide" data-name="reach" data-sec="COMMUNITY">
-  <header class="hd">
-    <div class="kicker"><i class="chip p"></i><span><span class="sno"></span> COMMUNITY · ONE SQUARE = <span id="ugUnitK"></span> PEOPLE</span></div>
-    <h2 class="ttl" data-hd="title">사회공헌 수혜자는 24,600명으로 2026년 목표 24,000명을 초과함</h2>
-    <p class="sub" data-hd="sub">사업별 사회공헌 수혜자와 2027년 목표 대비 진척(명, 2026년)</p>
-  </header>
-  <div class="body" data-hd="body">
-    <div class="unitg">
-      <div class="ugrid" id="ugrid"></div>
-      <div class="ug-side">
-        <div class="lab" style="color:var(--muted)">BENEFICIARIES <span class="k">· 2026년 수혜자</span></div>
-        <div class="big" style="margin-top:.6cqw">24,600<span class="u">명</span></div>
-        <div class="pct" id="ugPct"></div>
-        <div class="prog cut key" id="ugProg"></div>
-        <div class="prog-ax" id="ugAx"></div>
-        <div class="lg" id="ugLegend"></div>
-      </div>
-    </div>
-  </div>
-  <footer class="ft"><span class="src">출처: 해솔재단 사업관리시스템(가상), 사업별 실참여자 합계(중복 제외), 2026.12.31 기준</span><span class="brand"><span class="mk"><i></i><i></i><i></i></span>HAESOL IMPACT REPORT 2026</span></footer>
+<section class="slide " data-id="sites">
+<header class="hd"><h2 data-hd="title">전사 전력의 38%를 재생에너지로 바꿨고 울산 1공장이 가장 많이 남음</h2><p data-hd="sub">사업장별 전력 사용 비중과 재생에너지 전환분(전사 전력 100% 기준, 2025년과 2026년)</p></header>
+<div class="body" data-hd="body"><svg id="b-sites" viewBox="0 0 1460 584"></svg></div>
+<footer class="foot"><span>주: 전력구매계약(PPA)과 인증서(REC) 구매분을 합산함. 출처: 사업장별 전력 사용량(2026.12.31 기준)</span><b>해솔머티리얼즈 2026 임팩트 리포트</b></footer>
 </section>
-
-<!-- 07 청년 그린잡 퍼널 (아이리스 필드) -->
-<section class="slide" data-name="funnel" data-sec="COMMUNITY">
-  <header class="hd">
-    <div class="kicker"><i class="chip a"></i><span><span class="sno"></span> COMMUNITY · GREEN JOB FUNNEL</span></div>
-    <h2 class="ttl" data-hd="title">청년 그린잡 취업자 1,240명 중 81.5%가 6개월 이상 근속함</h2>
-    <p class="sub" data-hd="sub">청년 그린잡 단계별 인원과 전 단계 대비 전환율(명, %, 2026년)</p>
-  </header>
-  <div class="body" data-hd="body">
-    <div class="fun">
-      <div class="stack" id="funStack"></div>
-      <div class="conv" id="funConv"></div>
-    </div>
-  </div>
-  <footer class="ft"><span class="src">출처: 해솔재단 청년 그린잡 사업단(가상), 취업 = 2026년 6월 말까지 고용보험 가입, 근속은 2026.12.31 확인</span><span class="brand"><span class="mk"><i></i><i></i><i></i></span>HAESOL IMPACT REPORT 2026</span></footer>
+<section class="slide " data-id="reach">
+<header class="hd"><h2 data-hd="title">사회공헌 수혜자는 24,600명으로 목표보다 600명 많음</h2><p data-hd="sub">사업별 수혜자와 2027년 목표 30,000명까지 남은 인원(명, 2026년)</p></header>
+<div class="body" data-hd="body"><svg id="b-reach" viewBox="0 0 1460 584"></svg></div>
+<footer class="foot"><span>주: 사업별 실제 참여자 합계이며 중복은 제외함. 출처: 해솔재단 사업관리시스템(2026.12.31 기준)</span><b>해솔머티리얼즈 2026 임팩트 리포트</b></footer>
 </section>
-
-<!-- 08 사회공헌 예산 트리맵 -->
-<section class="slide" data-name="budget" data-sec="FINANCE">
-  <header class="hd">
-    <div class="kicker"><i class="chip p"></i><span><span class="sno"></span> FINANCE · WHERE THE MONEY WENT</span></div>
-    <h2 class="ttl" data-hd="title">사회공헌 사업비 비율은 81.6%로 목표 80%를 초과함</h2>
-    <p class="sub" data-hd="sub">사회공헌 집행액의 항목별 구성과 수혜자 1인당 사업비(억 원, 만 원, 2026년)</p>
-  </header>
-  <div class="body" data-hd="body">
-    <div class="bud">
-      <div class="tm-wrap">
-        <div class="tm-band" id="tmBand"></div>
-        <div class="tm" id="tm"></div>
-      </div>
-      <div class="pc">
-        <div class="lab">PER PERSON <span class="k">· 수혜자 1인당 사업비, 만 원</span></div>
-        <div class="rows" id="pcRows"></div>
-        <div class="blk irt cut"><div class="lab"><span class="k">세 사업 평균 (점선)</span></div><div class="mid">42.4<span class="u">만 원</span></div><p class="note">지원 방식이 달라 사업 간 효율 비교에는 사용하지 않음 (막대 끝 = <span id="pcMax"></span>만 원)</p></div>
-      </div>
-    </div>
-  </div>
-  <footer class="ft"><span class="src">출처: 해솔재단 결산서(가상), 사업비 104.4억 원 + 운영비 15.0억 원 + 성과 평가 8.6억 원, 2026.12.31 기준</span><span class="brand"><span class="mk"><i></i><i></i><i></i></span>HAESOL IMPACT REPORT 2026</span></footer>
+<section class="slide " data-id="jobs">
+<header class="hd"><h2 data-hd="title">청년 그린잡 참여자 4,500명 중 1,010명이 6개월 넘게 일함</h2><p data-hd="sub">단계별로 남은 인원과 빠져나간 인원(명, 2026년)</p></header>
+<div class="body" data-hd="body"><svg id="b-jobs" viewBox="0 0 1460 584"></svg></div>
+<footer class="foot"><span>주: 취업은 2026년 6월 말까지 고용보험에 가입한 인원임. 출처: 해솔재단 청년 그린잡 사업단(2026.12.31 확인)</span><b>해솔머티리얼즈 2026 임팩트 리포트</b></footer>
 </section>
-
-<!-- 09 미달 지표 분해 미터 표 -->
-<section class="slide" data-name="safety" data-sec="SAFETY" id="s-safety">
-  <header class="hd">
-    <div class="kicker"><i class="chip"></i><span><span class="sno"></span> SAFETY · WHERE THE MISS CAME FROM</span></div>
-    <h2 class="ttl" data-hd="title">재해 13건 중 10건이 울산 1·2공장에서 발생함</h2>
-    <p class="sub" data-hd="sub">사업장별 휴업 재해 건수와 LTIR(20만 근로시간당, 2026년)</p>
-  </header>
-  <div class="body" data-hd="body">
-    <div class="sc">
-      <div class="th"><span>사업장 (근로시간 · 주요 재해 유형)</span><span>재해</span><span>LTIR</span><span>LTIR 막대 (눈금 = 목표 <span id="scGoal"></span>)</span><span>판정</span></div>
-      <div class="tbody" id="scRows"></div>
-      <div class="scale"><span></span><span></span><span></span><div class="ticks" id="scTicks"></div><span></span></div>
-    </div>
-  </div>
-  <footer class="ft"><span class="src">출처: 안전환경본부 재해 통계(가상), 2026.12.31 기준. LTIR = 휴업 재해 건수 × 20만 ÷ 근로시간</span><span class="brand"><span class="mk"><i></i><i></i><i></i></span>HAESOL IMPACT REPORT 2026</span></footer>
+<section class="slide " data-id="budget">
+<header class="hd"><h2 data-hd="title">사회공헌 예산 128억 원 중 104.4억 원(81.6%)을 사업에 씀</h2><p data-hd="sub">항목별 집행액과 수혜자 1인당 사업비(억 원, 만 원, 2026년)</p></header>
+<div class="body" data-hd="body"><svg id="b-budget" viewBox="0 0 1460 584"></svg></div>
+<footer class="foot"><span>주: 지원 방식이 달라 1인당 사업비로 사업의 효율을 비교하지 않음. 출처: 해솔재단 결산서(2026.12.31 기준)</span><b>해솔머티리얼즈 2026 임팩트 리포트</b></footer>
 </section>
-
-<!-- 10 마무리 (다크) -->
-<section class="slide dark" data-name="close" data-sec="NEXT YEAR">
-  <header class="hd">
-    <div class="kicker"><i class="chip a"></i><span><span class="sno"></span> NEXT YEAR · 2027 TARGETS</span></div>
-    <h2 class="ttl" data-hd="title">2027년 목표는 수혜자 30,000명과 배출량 37,500t임</h2>
-    <p class="sub" data-hd="sub">지표별 2026년 실적과 2027년 목표, 실행 일정(2027년 3~6월)</p>
-  </header>
-  <div class="body" data-hd="body">
-    <div class="close">
-      <div class="cmp">
-        <div class="hd2"><span>지표</span><span>2026 실적</span><span class="tg">2027 목표</span></div>
-        <div class="rs">
-          <div class="r key"><div class="n">온실가스 배출량<small>tCO2e</small></div><div class="a">40,300</div><div class="t">37,500</div></div>
-          <div class="r"><div class="n">재생에너지 비율<small>%</small></div><div class="a">38</div><div class="t">45</div></div>
-          <div class="r"><div class="n">사회공헌 수혜자<small>명</small></div><div class="a">24,600</div><div class="t">30,000</div></div>
-          <div class="r"><div class="n">사업비 비율<small>%</small></div><div class="a">81.6</div><div class="t">82.0</div></div>
-          <div class="r"><div class="n">산업재해율 LTIR<small>20만 근로시간당</small></div><div class="a">0.26</div><div class="t">0.20</div></div>
-        </div>
-      </div>
-      <div class="steps">
-        <div class="st cut"><div class="when"><small>STEP 01</small>2027.03</div><div class="what"><b>울산 2공장 재생에너지 PPA 2차 계약 체결</b><span>담당: ESG전략실 · 재생에너지 45% 목표의 근거 물량</span></div></div>
-        <div class="st cut"><div class="when"><small>STEP 02</small>2027.04</div><div class="what"><b>안전 개선 TF 가동, LTIR 분기 보고 시작</b><span>담당: 안전환경본부 · 1분기 실적부터 이사회 보고</span></div></div>
-        <div class="st cut"><div class="when"><small>STEP 03</small>2027.06</div><div class="what"><b>청년 그린잡 2기 참여자 5,000명 모집</b><span>담당: 해솔재단 · 수혜자 증가분 5,400명 중 500명 담당, 4,900명은 STEM·바우처에서 확보</span></div></div>
-      </div>
-    </div>
-  </div>
-  <footer class="ft"><span class="src">문의: ESG전략실 (지속가능경영 보고 총괄), 다음 보고: 2027년 5월 1분기 이사회</span><span class="brand"><span class="mk"><i></i><i></i><i></i></span>HAESOL IMPACT REPORT 2026</span></footer>
+<section class="slide dark" data-id="close" data-hd-skip>
+<header class="hd"><h2>2월 24일 이사회에 2027년 목표 5개와 안전 대책의 승인을 요청함</h2><p>2026년 실적에서 2027년 목표까지 옮겨야 할 블록</p></header>
+<div class="body two" style="grid-template-columns:54cqw 1fr"><svg id="b-close" viewBox="0 0 864 584"></svg>
+<div class="col"><ol class="steps"><li><b>3월</b><span><strong>울산 2공장 재생에너지 2차 계약</strong>45% 목표의 근거임</span></li>
+<li><b>4월</b><span><strong>안전 개선 전담팀 가동</strong>분기마다 이사회에 보고함</span></li>
+<li><b>6월</b><span><strong>청년 그린잡 2기 5,000명 모집</strong>수혜자 500명을 늘림</span></li>
+<li><b>나쁜 경우</b><span><strong>2차 계약이 한 분기 늦어질 때</strong>배출량이 38,200t에 그칠 전망임</span></li></ol></div></div>
+<footer class="foot"><span>주: 2차 계약 감축분 연 2,800t의 4분의 1이 빠진다고 본 추정임. 다음 보고: 2027년 5월</span><b>해솔머티리얼즈 2026 임팩트 리포트</b></footer>
 </section>
-
 </div>
-
 <script>
-/* =========================================================
-   DATA : 차트 숫자는 모두 여기서 고친다. 슬라이드 간 합계가 맞물린다.
-   숫자 표기는 덱 전체에서 하나다: 배출량은 tCO2e 정수(40,300), 사람은 명(24,600), 돈은 억 원.
-   배출 40,300 = 43,800 − 2,100 − 1,000 − 800 + 400 · 수혜자 24,600 = 11,400 + 8,700 + 4,500
-   2027년 수혜자 30,000 = 그린잡 2기 5,000(전년 4,500보다 500 늘림) + STEM·바우처 25,000(전년 20,100보다 4,900 늘림)
-   집행 128.0 = 사업비 104.4(46.2 + 38.6 + 19.6) + 운영 15.0 + 성과 평가 8.6
-   재해 13건 = 6 + 4 + 2 + 1 + 0, 근로 1,000만 시간 = 340 + 270 + 180 + 130 + 80, 전사 LTIR 0.26
-   지원 범위: 배출 연도 4~8개(목표 막대 포함), 워터폴 요인 2~6개, 덤벨 행 3~7개,
-   그리드 사업 2~4개(300칸, 한 칸 값 = ceil(목표 ÷ 300)), 퍼널 단계 3~6개, 트리맵 사업비 2~4개 + 간접비 1~3개, 미터 표 행 3~7개.
-   축 최댓값과 눈금은 모두 데이터에서 계산한다(각 차트 주석의 식).
-   ========================================================= */
-var DATA = {
-  /* 한눈에 보기(02) 지표: 값과 목표는 아래 원본 데이터에서 계산한다(src). dir = 'up'(높을수록 좋음) 또는 'down'(낮을수록 좋음).
-     hero 1개는 왼쪽 큰 블록, 나머지는 아래 줄 타일. 지원 범위 3~6개(타일 2~5개) */
-  kpis: [
-    {src:'ghg', en:'GHG EMISSIONS', n:'온실가스 배출량', unit:'tCO2e', dir:'down', dec:0, hero:true, prov:'검증 전 잠정치'},
-    {src:'renew', n:'재생에너지 비율', unit:'%', dir:'up', dec:0},
-    {src:'reach', n:'사회공헌 수혜자', unit:'명', dir:'up', dec:0},
-    {src:'budget', n:'사회공헌 사업비 비율', unit:'%', dir:'up', dec:1},
-    {src:'ltir', n:'산업재해율 (LTIR)', unit:'', dir:'down', dec:2, ref:'s-safety'} ],
-  assurance: '제3자 검증은 배출량만 받음(2027.03 예정), 나머지는 내부 집계임',
-  emissions: [ {y:'2022', v:52000}, {y:'2023', v:49600}, {y:'2024', v:46100}, {y:'2025', v:43800}, {y:'2026', v:40300, key:true} ],
-  emissionTarget2026: 41000,
-  emissionTargets: [ {y:'2027 목표', v:37500}, {y:'2030 목표', v:30200} ],
-  bridge: {
-    start:{ l:'2025년 배출', v:43800 },
-    steps:[ {l:'재생에너지 PPA', s:'PPA', v:-2100, key:true}, {l:'공정 전기화', v:-1000}, {l:'설비 효율 개선', v:-800}, {l:'생산량 증가', v:400} ],
-    end:{ l:'2026년 배출', v:40300 } },
-  sites: { step:20, rows:[
-    {n:'울산 1공장', w:34, d:'전력 비중 34%', a:21, b:29},
-    {n:'울산 2공장', w:27, d:'전력 비중 27%', a:23, b:35},
-    {n:'여수 공장', w:18, d:'전력 비중 18%', a:27, b:38},
-    {n:'구미 공장', w:13, d:'전력 비중 13%', a:34, b:46},
-    {n:'평택 R&D 센터', w:8, d:'전력 비중 8%', a:40, b:72},
-    {n:'전사 가중평균', d:'전력 사용량 기준', a:26, b:38, total:true} ] },
-  renewGoal:35,
-  programs: { goal:30000, goalNow:24000, cols:20, rows:15, items:[
-    {n:'청소년 STEM 교실', d:'중고생 과학·코딩 교육', p:11400, cls:'c0', sw:'var(--ink)'},
-    {n:'에너지 바우처', d:'저소득 가구 냉난방비 지원', p:8700, cls:'c1', sw:'var(--iris)'},
-    {n:'청년 그린잡', d:'친환경 산업 실습과 취업 연계', p:4500, cls:'c2', sw:'var(--iris-2)'} ] },
-  funnel: { prev:74.0, tiers:[
-    {n:'참여', v:4500}, {n:'교육 수료', v:3150}, {n:'현장 실습', v:2020}, {n:'취업', v:1240}, {n:'6개월 근속', v:1010, key:true} ] },
-  budget: { total:128.0, goal:80.0, items:[
-    {n:'청소년 STEM 교실', v:46.2, people:11400, biz:true, bg:'var(--ink)', fg:'#fff'},
-    {n:'에너지 바우처', v:38.6, people:8700, biz:true, bg:'var(--iris)', fg:'#fff'},
-    {n:'청년 그린잡', v:19.6, people:4500, biz:true, bg:'var(--iris-2)', fg:'var(--ink)'},
-    {n:'운영비', v:15.0, bg:'#D0D8D4', fg:'var(--ink)'},
-    {n:'성과 평가', v:8.6, bg:'#E5EAE7', fg:'var(--ink)'} ] },
-  safety: { goal:0.20, step:0.1, rows:[
-    {n:'울산 1공장', h:340, c:6, d:'끼임 4건 등, 설비 정비 중'},
-    {n:'울산 2공장', h:270, c:4, d:'넘어짐 3건 등, 야간 교대'},
-    {n:'여수 공장', h:180, c:2, d:'협력사 작업 2건'},
-    {n:'구미 공장', h:130, c:1, d:'베임 1건'},
-    {n:'평택 R&D 센터', h:80, c:0, d:'재해 없음'} ] }
+/* 장 넘김: 화살표, 스페이스, PageUp과 PageDown, Home과 End, 무대 좌우 누르기 */
+(function pager() {
+  const stage = document.querySelector('.sl-frame'), pages = Array.from(stage.querySelectorAll('.slide'));
+  const last = pages.length - 1, typing = 'input, textarea, select, [contenteditable="true"]';
+  let at = 0;
+  window.showSlide = n => { at = Math.min(last, Math.max(0, n)); pages.forEach((p, k) => p.classList.toggle('active', k === at)); };
+  const jump = { ArrowRight: () => at + 1, ArrowDown: () => at + 1, PageDown: () => at + 1, ' ': () => at + 1, ArrowLeft: () => at - 1, ArrowUp: () => at - 1, PageUp: () => at - 1, Home: () => 0, End: () => last };
+  document.addEventListener('keydown', ev => {
+    if (!jump[ev.key] || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest?.(typing)) return;
+    if (ev.key === ' ' && ev.target.closest?.('button, a')) return;
+    ev.preventDefault(); window.showSlide(jump[ev.key]());
+  });
+  stage.addEventListener('click', ev => {
+    if (ev.target.closest('.sl-fs, a, button, [role="button"], ' + typing)) return;
+    const box = stage.getBoundingClientRect(); window.showSlide(at + (ev.clientX > box.left + box.width / 2 ? 1 : -1));
+  });
+})();
+
+(() => {
+/* 그리기 도구. 값과 말은 모두 DATA에서 받는다. DATA나 그릴 자리가 없으면 그 장만 건너뛴다. */
+const byId = id => document.getElementById(id);
+const ok = v => v !== null && v !== undefined && v !== '' && Number.isFinite(+v);
+/* 코드가 만드는 말은 모두 DATA.words에서 가져온다. {a}에는 값이 들어가고, {a:을/를}처럼 적으면 앞말의 받침에 맞는 조사 하나를 붙인다. 다른 언어로 만들 때는 조사 없이 적는다 */
+const ends = (s, a, b) => { const c = s.replace(/[^\p{L}\p{N}%]+$/u, '').slice(-1), t = c >= '\uAC00' && c <= '\uD7A3' ? (c.charCodeAt(0) - 0xAC00) % 28 : /\d/.test(c) ? [21, 8, 0, 16, 0, 0, 1, 8, 8, 0][+c] : /[lr]/i.test(c) ? 8 : /[mn]/i.test(c) ? 4 : 0; return !t || (t === 8 && a.length > b.length) ? b : a; };
+const speak = (k, v = {}) => String(DATA.words[k] ?? k).replace(/\{(\w+)(?::([^/}]*)\/([^}]*))?\}/g, (_, n, a, b) => { const s = String(v[n] ?? ''); return s + (a === undefined ? '' : ends(s, a, b)); });
+/* 소수는 입력한 자리까지 그대로 보인다. 나눗셈으로 얻은 값만 자릿수 d를 따로 준다 */
+const num = (v, d = 6) => ok(v) ? Number(v).toLocaleString('ko-KR', { maximumFractionDigits: d }).replace('-', '−') : speak('none');
+const signed = (v, d = 6) => !ok(v) ? speak('none') : +(+v).toFixed(d) === 0 ? speak('same') : (v > 0 ? '+' : '') + num(v, d);
+/* 빈 값(null)은 0이 아니다. 블록을 쌓지 않고 단위 없이 '자료 없음'으로 적는다. 합계는 아는 값만 더하고, 비율은 모두 알 때만 낸다 */
+const amt = (v, u) => ok(v) ? frontUnit(num(v) + u) : speak('none'), known = a => a.length > 0 && a.every(ok), total = a => a.some(ok) ? sum(a) : null;
+const withUnit = (s, u) => s === speak('none') || s === speak('same') ? s : s + u;
+const sum = a => a.reduce((p, c) => p + (ok(c) ? +c : 0), 0);
+const top = (a, floor = 1) => Math.max(floor, ...a.filter(ok).map(Number));
+/* room을 주면 그 폭에 들어가도록 글자를 줄인다. 15보다 작아지지 않는다 */
+const SIZE = { g: 76, v: 38, h: 23, t: 20, s: 17 };
+/* 글자의 실제 폭을 재서 이름표 자리를 정한다. 글꼴이 늦게 오면 다 온 뒤에 다시 그린다 */
+const pen = document.createElement('canvas').getContext('2d'), faces = {}, face = cls => { const k = cls.split(' ')[0]; if (faces[k]) return faces[k]; const n = document.createElementNS('http://www.w3.org/2000/svg', 'text'), host = document.querySelector('.slide svg'); n.setAttribute('class', k); host.append(n); const s = getComputedStyle(n), z = SIZE[k] || 20; faces[k] = { n: /tabular/.test(s.fontVariantNumeric), w: s.fontWeight, f: s.fontFamily, g: (parseFloat(s.letterSpacing) || 0) / z }; n.remove(); return faces[k]; };
+const span = (s, cls = 't', z = SIZE[cls.split(' ')[0]] || 20) => { const o = face(cls), q = String(s ?? '').replace(/&\w+;/g, 'W').replace(/\d/g, o.n ? '0' : '$&'); pen.font = `${o.w} ${z}px ${o.f}`; return pen.measureText(q).width + q.length * o.g * z; };
+const text = (x, y, s, cls = '', at = 'start', room = 0) => { const z = SIZE[cls.split(' ')[0]] || 20, need = room ? span(s, cls) : 0; return `<text x="${+x.toFixed(1)}" y="${+y.toFixed(1)}" class="${cls}" text-anchor="${at}"${need > room ? ` style="font-size:${Math.max(15, z * room / need).toFixed(1)}px"` : ''}>${frontUnit(s)}</text>`; };
+const rect = (x, y, w, h, cls = '') => w > 0 && h > 0 ? `<rect x="${+x.toFixed(2)}" y="${+y.toFixed(2)}" width="${+w.toFixed(2)}" height="${+h.toFixed(2)}" class="${cls}"/>` : '';
+const line = (x1, y1, x2, y2, cls = '') => `<path d="M${+x1.toFixed(1)} ${+y1.toFixed(1)}L${+x2.toFixed(1)} ${+y2.toFixed(1)}" class="${cls}"/>`;
+const poly = (pts, cls = '') => `<polygon points="${pts.map(p => p.map(n => n.toFixed(1)).join()).join(' ')}" class="${cls}"/>`;
+const wrap = (t, n) => { t = String(t); const out = [''], g = glueOf(t), z = rateOf(t); wordsOf(t).flatMap(w => w.length * z > n + 2 ? w.match(new RegExp(`.{1,${Math.max(2, z === 1 ? n : Math.floor(n / z))}}`, 'gu')) : [w]).forEach(w => { const k = out.length - 1, j = (out[k] + g + w).trim(); if (j.length * z > n && out[k]) out.push(w); else out[k] = j; }); return out; };
+const jobs = [];
+function paint(id, d, make) { jobs.push([id, d, make]); show(id, d, make); }
+function show(id, d, make) {
+  const el = byId(id);
+  if (!el || !d) return;
+  const [, , W, H] = el.getAttribute('viewBox').split(' ').map(Number);
+  try { el.innerHTML = make(d, W, H); } catch (e) { console.warn(id + ' 장의 DATA를 확인할 것', e.message); return; }
+  el.setAttribute('role', 'img');
+  if (d.say) el.setAttribute('aria-label', d.say);
+}
+
+/* 블록 하나 = 각 장의 per. 배출량 100t, 재해 1건, 사람 100명, 예산 1억 원, 비율 1%p로 덱 전체에서 같게 둔다. 사업장 전력(sites)만 폭과 높이로 읽는 칸이다. */
+const DATA = {
+  /* 그림 안에 코드가 적는 말. 다른 언어로 만들 때 여기를 함께 바꾼다 */
+  words: { pre: '$£€¥', none: '자료 없음', same: '같음', skip: '(빈 칸 제외)', block: '블록 하나 = {v}', noCap: '{name} 자료 없음', noGap: '목표와의 차이 자료 없음', year: '{y}년', cells: '{n}칸', cellsOf: '{n}칸, {t}', moved: '{cut} {a}칸, {add} {b}칸', prev: '앞 단계의 {v}', was: '지난해 {v}', share: '전력 비중 {v}' },
+  cover: { say: '2022년 배출량 52,000t 가운데 11,700t을 줄여 40,300t이 남음', per: 100, base: 52000, now: 40300, cols: 22, key: '블록 하나 = {per}t', nowName: '2026년 40,300t(잠정)', cutName: '줄인 11,700t' },
+  glance: { say: '산업재해는 상한 10건을 3건 넘겼고 나머지 네 지표는 목표를 달성함', main: { name: '산업재해', per: 1, now: 13, cap: 10, unit: '건', key: '블록 하나 = 재해 1건', capName: '상한 10건', over: '{d}건 초과', note: '재해율 0.26, 상한 0.20' },
+    rows: [{ name: '온실가스 배출량(잠정)', now: '40,300t', goal: '목표 41,000t 이하', gap: 7, key: '한 칸 100t', word: '목표보다 700t 적음' }, { name: '재생에너지 비율', now: '38%', goal: '목표 35%', gap: 3, key: '한 칸 1%p', word: '목표보다 3%p 높음' },
+           { name: '사회공헌 수혜자', now: '24,600명', goal: '목표 24,000명', gap: 6, key: '한 칸 100명', word: '목표보다 600명 많음' }, { name: '사업비 비율', now: '81.6%', goal: '목표 80%', gap: 1.6, key: '한 칸 1%p', word: '목표보다 1.6%p 높음' }] },
+  safety: { say: '울산 1공장과 2공장의 재해가 근로시간에 맞춘 상한을 넘김', key: '블록 하나 = 재해 1건. 굵은 선은 그 사업장의 상한', per: 1, unit: '건', capWord: '상한',
+    rows: [['울산 1공장', 6, 3.4, '근로 340만 시간'], ['울산 2공장', 4, 2.7, '근로 270만 시간'], ['여수 공장', 2, 1.8, '근로 180만 시간'], ['구미 공장', 1, 1.3, '근로 130만 시간'], ['평택 연구센터', 0, 0.8, '근로 80만 시간']] },
+  trend: { say: '2022년 52,000t에서 2026년 40,300t으로 줄었고 2030년 목표는 30,200t임', key: '블록 하나 = {per}t. 떨어져 있는 블록이 앞 시점보다 줄인 양', per: 500, hot: '2026', unit: 't',
+    rows: [['2022', 52000, '기준 연도'], ['2023', 49600, ''], ['2024', 46100, ''], ['2025', 43800, ''], ['2026', 40300, '잠정, 목표 41,000t'], ['2027', 37500, '목표', 1], ['2030', 30200, '목표', 1]],
+    notes: [['2022년보다', '−22.5%'], ['2025년보다', '−8%'], ['2030년 목표까지', '10,100t 남음']] },
+  bridge: { say: '재생에너지 전환 2,100t, 공정 전기화 1,000t, 설비 효율 800t을 줄이고 생산 증가로 400t이 늘어남', key: '블록 하나 = {per}t', per: 100, unit: 't', from: ['2025년', 43800], to: ['2026년(잠정)', 40300],
+    rows: [['재생에너지 전환', -2100, '전력구매계약(PPA) 체결'], ['공정 전기화', -1000, '가스 가열로를 전기로로 교체'], ['설비 효율 개선', -800, '압축기와 보일러 교체'], ['생산량 증가', 400, '감축분을 일부 상쇄함']], cut: '빼낸 블록', add: '더해진 블록' },
+  sites: { say: '울산 1공장은 전사 전력의 34%를 쓰지만 재생에너지로 바꾼 몫은 9.9%p임', key: '한 칸 = 폭은 전사 전력의 {per}%, 높이는 전환율 10%',
+    legend: [['b', '2025년까지 바꾼 몫'], ['b-lime', '2026년에 바꾼 몫'], ['b-pale', '아직 바꾸지 못한 몫']],
+    rows: [['울산 1공장', 34, 21, 29], ['울산 2공장', 27, 23, 35], ['여수 공장', 18, 27, 38], ['구미 공장', 13, 34, 46], ['평택 연구센터', 8, 40, 72]] },
+  reach: { say: '세 사업의 수혜자 24,600명과 2027년 목표까지 남은 5,400명', key: '블록 하나 = {per}명. 테두리만 있는 블록은 목표까지 남은 인원', per: 100, high: 9, unit: '명',
+    rows: [['청소년 과학교실', 11400, 'b'], ['에너지 바우처', 8700, 'b-iris'], ['청년 그린잡', 4500, 'b-moss'], ['2027년 목표까지', 5400, 'b-out']] },
+  jobs: { say: '참여 4,500명 중 교육 수료 3,150명, 현장 실습 2,020명, 취업 1,240명, 6개월 근속 1,010명이 남음', key: '블록 하나 = {per}명. 테두리만 있는 블록은 앞 단계에서 빠져나간 인원', per: 100, unit: '명',
+    rows: [['참여', 4500], ['교육 수료', 3150], ['현장 실습', 2020], ['취업', 1240], ['6개월 근속', 1010]], note: '취업자의 81.5%가 6개월 넘게 일해 지난해 74%보다 7.5%p 높아짐. 빠져나간 인원은 참여와 교육 수료 사이(1,350명), 비율은 실습과 취업 사이(38.6%)가 가장 큼' },
+  budget: { say: '사업비 104.4억 원이 예산의 81.6%이고 운영비와 평가비는 23.6억 원임', key: '블록 하나 = {per}억 원. 덩어리도 같은 배율이고 테두리만 있는 블록은 간접비', per: 1, unit: '억 원', short: '억',
+    rows: [['청소년 과학교실', 46.2, 'b', '1인당 40.5만 원'], ['에너지 바우처', 38.6, 'b-iris', '1인당 44.4만 원'], ['청년 그린잡', 19.6, 'b-moss', '1인당 43.6만 원'], ['운영비', 15, 'b-out', '예산의 11.7%'], ['성과 평가', 8.6, 'b-out', '예산의 6.7%']],
+    groups: [[0, 3, '사업비 104.4억 원(81.6%)'], [3, 5, '간접비 23.6억 원(18.4%)']] },
+  close: { say: '2027년 목표까지 배출량 28칸, 재생에너지 7칸, 수혜자 54칸, 재해 3칸을 옮겨야 함', heads: ['2026년', '2027년 목표', '옮길 블록'],
+    rows: [['산업재해', '13건', '10건 이하', 3, '건', 'b-rust', '한 칸 1건'], ['온실가스', '40,300t', '37,500t', 28, '', 'b-lime', '한 칸 100t'], ['재생에너지', '38%', '45%', 7, '', 'b-lime', '한 칸 1%p'], ['수혜자', '24,600명', '30,000명', 54, '', 'b-lime', '한 칸 100명'], ['사업비 비율', '81.6%', '82%', 0.4, '', 'b-lime', '한 칸 1%p']] }
 };
+/* 다른 언어. 한국어 덱에서는 아무것도 바꾸지 않는다. frontUnit은 단위 앞에 적은 화폐 기호(words.pre)를 숫자 앞으로 옮긴다(1,200과 '$M'은 $1,200M). wordsOf는 띄어 쓰지 않는 일본어와 중국어를 낱말로 나누고, rateOf는 글자 수로 세는 폭을 언어에 맞춘다 */
+const KOREAN = /^ko/i.test(document.documentElement.lang || 'ko'), SEP = DATA.words.sep ?? ', ', MID = DATA.words.mid ?? '·';
+const hanOnly = s => /[\u3040-\u30ff\u3400-\u9fff]/.test(s) && !/[가-힣]/.test(s), glueOf = s => hanOnly(s) ? '' : ' ', rateOf = s => KOREAN ? 1 : hanOnly(s) ? 1.15 : /[a-z]/i.test(s) && !/[가-힣]/.test(s) ? .64 : 1, runOf = s => String(s ?? '').length * rateOf(String(s ?? ''));
+const wordsOf = s => { s = String(s ?? ''); if (!hanOnly(s) || !window.Intl?.Segmenter) return s.split(' '); return [...new Intl.Segmenter(document.documentElement.lang || 'ja', { granularity: 'word' }).segment(s)].reduce((a, { segment: q, isWordLike }) => { const p = a.at(-1), opens = /[「『（(【\[$£€¥+\-−]$/; if (p !== undefined && ((!isWordLike && !opens.test(q)) || /^[\u3041-\u309fー]+$/.test(q) || /\d$/.test(p) || opens.test(p))) a[a.length - 1] = p + q; else a.push(q); return a; }, []); };
+const frontUnit = s => { const c = DATA.words.pre ?? '$£€¥'; return s == null ? '' : c ? String(s).replace(new RegExp(`(\\d[\\d,.]*)((?:<tspan[^>]*>)?)([A-Z]{0,2}[${c}])(?! ?\\d)`, 'g'), '$3$1$2') : String(s); };
+/* 다른 언어에서 제목이 정한 줄 수보다 길어지면 글자를 줄인다. data-room은 표지 제목이 쓸 수 있는 폭(cqw)이다 */
+const fitTitles = () => KOREAN || document.querySelectorAll('.slide h1, .slide h2').forEach(n => { n.style.fontSize = ''; const stage = n.closest('.slide').getBoundingClientRect(), full = parseFloat(getComputedStyle(n).fontSize) / stage.width * 100, r = document.createRange(), room = +n.dataset.room || 90; r.selectNodeContents(n); for (let k = 1; k > .6; k -= .04) { if (k < 1) n.style.fontSize = `${(full * k).toFixed(2)}cqw`; const b = r.getBoundingClientRect(), c = getComputedStyle(n), z = parseFloat(c.fontSize), h = parseFloat(c.lineHeight) || z * 1.2; if (Math.round((b.height - z * 1.2) / h) <= n.querySelectorAll('br').length && b.right <= n.getBoundingClientRect().left + stage.width * room / 100 + 1) break; } });
+fitTitles(); if (!KOREAN) { document.fonts?.ready.then(() => { fitTitles(); [90, 400, 1200].forEach(t => setTimeout(fitTitles, t)); }); window.addEventListener('beforeprint', () => setTimeout(fitTitles, 5)); }
 
-function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
-function fmt(n, d){ return n.toLocaleString('ko-KR',{minimumFractionDigits:d||0, maximumFractionDigits:d||0}); }
-
-/* 한눈에 보기(02): 타일, 달성 개수, 쪽 참조를 모두 DATA에서 만든다.
-   달성 판정: up이면 값 ≥ 목표, down이면 값 ≤ 목표(상한).
-   up 미터: 채움 = 값 ÷ (목표 × 1.2) × 100% (120% 넘으면 끝까지), 목표 눈금 = 1 ÷ 1.2 = 83.3%.
-   down 미터(낮을수록 좋음): 축 최대 = 상한 × 1.5, 채움 = 값 ÷ 축 최대, 상한 눈금 = 1 ÷ 1.5 = 66.7%. 달성률(%)을 쓰지 않고 실적 대비 상한으로 적는다 */
-(function(){
-  var E=DATA.emissions, S=DATA.safety, B=DATA.budget, P=DATA.programs;
-  var H=0,C=0; S.rows.forEach(function(d){ H+=d.h; C+=d.c; });
-  var bizSum=B.items.filter(function(i){return i.biz;}).reduce(function(a,b){return a+b.v;},0);
-  var SRC={
-    ghg:   {v:E[E.length-1].v, goal:DATA.emissionTarget2026, gl:'연간 목표 '},
-    renew: {v:DATA.sites.rows.filter(function(r){return r.total;})[0].b, goal:DATA.renewGoal},
-    reach: {v:P.items.reduce(function(a,b){return a+b.p;},0), goal:P.goalNow},
-    budget:{v:bizSum/B.total*100, goal:B.goal},
-    ltir:  {v:Math.round(C*20/H*100)/100, goal:S.goal} };
-  var K=DATA.kpis.map(function(k){ var s=SRC[k.src]; var ok=k.dir==='down'?s.v<=s.goal:s.v>=s.goal; return Object.assign({},k,{v:s.v,goal:s.goal,ok:ok}); });
-  var met=K.filter(function(k){return k.ok;}).length, miss=K.filter(function(k){return !k.ok;});
-  [].forEach.call(document.querySelectorAll('[data-kpi]'),function(e){ var w=e.getAttribute('data-kpi'); e.textContent=w==='n'?K.length:w==='met'?met:miss.length; });
-  function f(k,v){ return fmt(v,k.dec)+(k.unit==='%'?'%':k.unit==='명'?'명':k.unit==='tCO2e'?'t':''); }
-  function goalNote(k){
-    if(k.dir==='down'){ var d=k.v-k.goal; return '상한 '+f(k,k.goal)+'<br>'+(d>0?'<b style="color:var(--alert)">'+fmt(d,k.dec)+' 초과</b>':fmt(-d,k.dec)+' 여유'); }
-    return '목표 '+f(k,k.goal)+'<br>달성률 '+(k.v/k.goal*100).toFixed(1)+'%';
+/* 블록 벽: 값을 per로 나눈 수만큼 깐다. 한 칸이 안 되는 나머지는 그만큼만 좁게 그린다. byCol이면 세로줄부터 채운다. */
+const per = (c, vals, most = 900) => { const one = c.per > 0 ? c.per : 1; let p = one, k = 1; while (sum(vals.map(v => Math.abs(v || 0))) / p > most && k < 40) { p = one * [1, 2, 5][k % 3] * 10 ** Math.floor(k / 3); k++; } return p; };
+const keyOf = (c, p) => (c.key || '').replace('{per}', num(p, 4));
+function blocks(x, y, n, wide, u, cls, { up = false, byCol = false, from = 0, gap = .12 } = {}) {
+  let s = '', end = from + Math.max(0, n);
+  for (let i = Math.floor(from + 1e-9); i < end - 1e-9; i++) {
+    const a = Math.max(from, i) - i, b = Math.min(end, i + 1) - i, m = Math.floor(i / wide), q = i % wide;
+    const cx = byCol ? m : q, cy = byCol ? q : m, z = u * (1 - gap);
+    s += rect(x + cx * u + a * z, up ? y - (cy + 1) * u + u * gap : y + cy * u, (b - a) * z, z, typeof cls === 'function' ? cls(i) : cls);
   }
-  function meter(k){
-    var mx=k.dir==='down'?k.goal*1.5:k.goal*1.2, w=Math.min(k.v/mx,1)*100;
-    return '<div class="mtr"><i'+(k.ok?'':' class="ng"')+' style="width:'+w+'%"></i><b style="left:'+(k.goal/mx*100)+'%"></b></div>';
+  return s;
+}
+
+/* 덩어리: 그대로 있는 양이다. 칸을 나누지 않고 한 면으로 칠한다. 움직인 양만 blocks()로 낱개를 그린다. 넓이는 블록 수와 같다 */
+const slab = (x, y, n, wide, u, cls) => rect(x, y - n / wide * u, wide * u - u * .12, n / wide * u, cls);      /* y가 바닥이고 윗면이 평평하다 */
+function mass(x, y, n, wide, u, cls, { byCol = false, from = 0 } = {}) {                  /* 앞의 덩어리에 이어 붙일 때 쓴다 */
+  let s = '', end = from + Math.max(0, n), m = Math.floor(from / wide + 1e-9); const z = u * .12;
+  while (m * wide < end - 1e-9) {
+    const a = Math.max(from, m * wide) - m * wide, b = Math.min(end, (m + 1) * wide) - m * wide; let k = 1;
+    if (a < 1e-9 && b > wide - 1e-9) while ((m + k + 1) * wide <= end + 1e-9) k++;
+    const last = (m + k) * wide >= end - 1e-9, len = (b - a) * u - z, high = k * u - (last ? z : -.4);
+    s += byCol ? rect(x + m * u, y + a * u, high, len, cls) : rect(x + a * u, y + m * u, len, high, cls); m += k;
   }
-  var g=document.getElementById('glance'), hero=K.filter(function(k){return k.hero;})[0], rest=K.filter(function(k){return !k.hero;});
-  if(hero){
-    var first=E[0], pct=(hero.v/first.v-1)*100;
-    var a=el('div','blk ink cut g-a','<div class="lab">'+hero.en+' <span class="k">· '+hero.n+'</span></div><div class="spark" id="gSpark"></div><div class="spark-ax" id="gSparkAx"></div>'
-      +'<div class="big" style="margin-top:auto">'+fmt(hero.v,hero.dec)+'<span class="u">'+hero.unit+'</span></div>'
-      +'<div class="foot"><span class="tag '+(hero.ok?'ok':'ng')+'">'+(hero.ok?'달성':'미달')+'</span>'+(hero.prov?'<span class="tag lt">'+hero.prov+'</span>':'')+'<span class="note">'+(SRC[hero.src].gl||'목표 ')+fmt(hero.goal)+'t 이하 · '+first.y+'년 대비 '+(pct<0?'−':'+')+Math.abs(pct).toFixed(1)+'%</span></div>');
-    g.appendChild(a);
-  }
-  var right=el('div','g-side'); right.style.cssText='grid-row:1/3;display:grid;grid-template-rows:1fr 1fr;gap:.45cqw;min-height:0';
-  var missTxt=miss.map(function(k){ return k.n.replace(/ \(.*\)/,''); }).join(', ');
-  var refK=miss.filter(function(k){return k.ref;})[0];
-  right.appendChild(el('div','blk lm cut key g-f','<div class="lab">SCORECARD <span class="k">· 목표 달성 지표</span></div><div class="scx"><div class="big">'+met+'<span class="u">/ '+K.length+'개</span></div><div class="notes">'
-    +(miss.length?'<span class="note">미달: '+missTxt+(refK?', 사업장별 분해는 <span data-ref="'+refK.ref+'"></span>':'')+'</span>':'<span class="note">모든 지표가 목표를 달성함</span>')
-    +'<span class="note" style="font-weight:500">'+DATA.assurance+'</span></div></div>'));
-  var row=el('div','g-row2'); row.style.gridTemplateColumns='repeat('+rest.length+',1fr)';
-  rest.forEach(function(k){
-    row.appendChild(el('div','blk cut','<div class="lab"'+(k.ok?'':' style="color:var(--alert)"')+'><span class="k">'+k.n+'</span></div>'
-      +'<div class="mid"'+(k.ok?'':' style="color:var(--alert)"')+'>'+fmt(k.v,k.dec)+(k.unit?'<span class="u">'+k.unit+'</span>':'')+'</div>'
-      +meter(k)+'<div class="note">'+goalNote(k)+'</div><span class="tag '+(k.ok?'ok':'ng')+'">'+(k.ok?'달성':'미달')+'</span>'));
+  return s;
+}
+
+paint('b-cover', DATA.cover, (raw, W, H) => {
+  /* 왼쪽은 남은 양의 덩어리와 빠져나간 자리, 오른쪽은 빼낸 블록을 다시 쌓은 더미 */
+  const cols = raw.cols > 0 ? raw.cols : 22, p = per(raw, [Math.max(raw.base, raw.now, 0)], 700), both = ok(raw.base) && ok(raw.now), a = (raw.base || 0) / p, b = (raw.now || 0) / p, move = both ? Math.abs(a - b) : 0, side = move ? Math.max(3, Math.ceil(cols * .36)) : 0, rows = Math.max(1, Math.ceil(Math.max(a, b) / cols)), u = Math.min(880 / (cols + side + 1.4), 690 / rows, 90), x = 650, y0 = H - 96, sx = x + (cols + 1.4) * u, bad = (b > a) !== !!raw.upGood, high = Math.ceil(move / side) * u;
+  return (both && b < a ? slab(x, y0, a, cols, u, 'b-out') : '') + slab(x, y0, both ? Math.max(0, Math.min(a, b)) : Math.max(0, b), cols, u, 'b') + (move ? blocks(sx, y0, move, side, u, bad ? 'b-rust' : 'b-lime', { up: true }) + text(sx, y0 - high - 14, raw.cutName, 'h', 'start', Math.min(W - 40 - sx, side * u + 50)) : '') +
+    text(x, H - 46, raw.nowName, 'v', 'start', 560) + text(W - 70, H - 50, keyOf(raw, p), 't', 'end');
+});
+
+paint('b-glance', DATA.glance, (c, W, H) => {
+  const m = c.main, over = ok(m.now) && ok(m.cap) ? +(m.now - m.cap).toFixed(6) : 0, bad = m.reach ? over < 0 : over > 0, p = per(m, [Math.max(m.now, m.cap, 0)], 200), all = Math.max(0, m.now || 0) / p, lim = ok(m.cap) ? Math.max(0, m.cap) / p : Infinity, n = Math.max(all, ok(m.cap) ? lim : 0, .01), off = over > 0 && lim < Infinity ? all - lim : 0, body = off ? lim : n, cols = Math.max(1, Math.ceil(Math.sqrt(body * 1.6))), rows = Math.max(1, Math.ceil(body / cols)), side = off ? Math.max(1, Math.ceil(off / rows)) : 0, u = Math.min(124, 600 / (cols + side + (off ? .3 : 0)), 376 / rows);
+  let s = rect(0, 0, 640, 5, bad || !m.reach ? 'b-rust' : 'b-lime') + text(0, 46, m.name, 'h', 'start', 400) + text(0, 122, amt(m.now, m.unit), (ok(m.now) ? 'g' : 'v') + (bad ? ' rusty' : ''), 'start', 430);
+  s += text(640, 46, p === m.per ? m.key : speak('block', { v: num(p, 4) + m.unit }), 's', 'end') + text(640, 84, ok(m.cap) ? m.capName : speak('noCap', { name: String(m.capName).split(' ')[0] }), 't', 'end') + text(640, 118, (over > 0 ? m.over || '' : over < 0 && m.reach ? m.lack || '' : '').replace('{d}', num(Math.abs(over))), 'h' + (bad ? ' rusty' : ' limey'), 'end', 210);
+  const base = { gap: .1 };
+  /* 상한까지는 한 덩어리, 넘친 블록은 떼어 옆에 쌓는다 */
+  const y1 = 150 + rows * u; s += slab(0, y1, Math.min(all, lim), cols, u, 'b') + (off ? blocks((cols + .3) * u, y1, off, side, u, m.reach ? 'b-lime' : 'b-rust', { up: true, ...base }) : lim < Infinity ? slab(0, y1, lim, cols, u, 'b-out') : '');
+  s += text(0, 158 + rows * u + 26, m.note, 't');
+  const rh = H / Math.max(1, c.rows.length), z = Math.min(1, rh / 124), k = Math.min(30, rh * .22, 270 / top(c.rows.map(r => Math.abs(r.gap || 0))));
+  return s + c.rows.map((r, i) => { const y = rh * i, bad = ok(r.gap) && r.gap < 0; return line(730, y + 2, W, y + 2, i ? 'rule' : 'cap') + (z < .7 ? text(730, y + rh * .42, r.name, 't', 'start', 340) + text(730, y + rh * .84, r.now, 'h', 'start', 130) + text(870, y + rh * .84, r.goal, 's', 'start', 200) : text(730, y + 44 * z, r.name, 'h', 'start', 340) + text(730, y + 90 * z, r.now, 'v', 'start', 340) + text(730, y + 120 * z, r.goal, 's', 'start', 340)) + blocks(1090, y + (z < .7 ? rh * .16 : 34 * z), Math.abs(r.gap || 0), Math.max(1, Math.ceil(Math.abs(r.gap || 0))), k, bad ? 'b-rust' : 'b-lime') + text(1090, y + (z < .7 ? rh * .84 : 92 * z), ok(r.gap) ? r.word : speak('noGap'), 't' + (bad ? ' rusty' : ''), 'start', z < .7 ? 230 : W - 1090) + (ok(r.gap) ? text(z < .7 ? W : 1090, y + (z < .7 ? rh * .84 : 120 * z), r.key, 's', z < .7 ? 'end' : 'start', z < .7 ? 125 : 0) : ''); }).join('');
+});
+
+paint('b-safety', DATA.safety, (c, W, H) => {
+  const p = per(c, [top(c.rows.flatMap(r => [r[1], r[2]]))], 40), rh = (H - 40) / Math.max(1, c.rows.length), tight = rh < 78, tell = Math.max(150, ...c.rows.map(r => Math.max(span(amt(r[1], c.unit), tight || !ok(r[1]) ? 'h' : 'v'), span(`${c.capWord} ${amt(r[2], c.unit)}`, 's')) + 24)), u = Math.min(rh * .84, Math.min(590, W - 210 - tell) / top(c.rows.flatMap(r => [(r[1] || 0) / p, (r[2] || 0) / p])));
+  return text(0, 20, p === c.per ? c.key : c.key.replace(/= [^.]*/, () => `= ${num(p, 4)}${c.unit}`), 't') + c.rows.map(([n, v, cap, h], i) => {
+    const y = 40 + rh * i, has = ok(cap), over = ok(v) && has && v > cap, bad = ok(v) && has && (c.reach ? v < cap : over), x0 = 210, by = y + (rh - u * .88) / 2, xc = x0 + cap / p * u;
+    let s = line(0, y, W, y, 'rule') + text(0, y + rh / 2 - 2, n, 'h', 'start', 196) + text(0, y + rh / 2 + 24, h, 's', 'start', 196);
+    s += mass(x0, by, (has ? Math.min(v || 0, cap) : v || 0) / p, 9999, u, 'b') + (over ? blocks(x0 + 16, by, (v - cap) / p, 9999, u, c.reach ? 'b-lime' : 'b-rust', { from: cap / p }) : bad ? blocks(x0, by, (cap - v) / p, 9999, u, 'b-out', { from: v / p }) : '') + (has ? line(xc - 2, by - 8, xc - 2, by + u * .88 + 8, 'cap') : '');
+    return s + text(W, y + rh / 2 + (tight ? -2 : 4), amt(v, c.unit), (tight || !ok(v) ? 'h' : 'v') + (bad ? ' rusty' : ''), 'end') + text(W, y + rh / 2 + (tight ? 22 : 30), `${c.capWord} ${amt(cap, c.unit)}`, 's', 'end');
+  }).join('');
+});
+
+paint('b-trend', DATA.trend, (c, W, H) => {
+  /* 연도는 실제 간격에 놓는다. 건너뛴 해는 자리를 비우고 연도만 적는다 */
+  const vals = c.rows.map(r => r[1]), p = (q => { while (top(vals, 0) > 0 && top(vals, 0) / q < 12) q /= 10; return q; })(per(c, vals, 1000)), x1 = W - 250, yrs = c.rows.map(r => /^\d{4}$/.test(r[0]) ? +r[0] : NaN), far = yrs.at(-1) - yrs[0] + 1, real = yrs.every((y, i) => !i || y > yrs[i - 1]) && far <= Math.max(12, yrs.length), seats = real ? yrs.map(y => y - yrs[0]) : yrs.map((_, i) => i), n0 = real ? far : yrs.length, cell = x1 / n0, y0 = H - 66, room = y0 - 96, wide = Math.min(cell - 20, 150), cols = Math.max(3, Math.ceil(Math.sqrt(top(vals) / p * wide / room))), rows = Math.max(1, Math.ceil(top(vals) / p / cols)), u = Math.min(wide / cols, room / (rows + 1));
+  const skipped = real ? [...Array(n0).keys()].filter(k => !seats.includes(k)).map(k => text(cell * k, y0 + 32, speak('year', { y: yrs[0] + k }), 's', 'start', cell - 8)).join('') : '';
+  return text(0, 20, keyOf(c, p), 't') + line(0, y0 + 5, x1 - 20, y0 + 5, 'rule') + skipped + c.rows.map(([yr, v, t, plan], i) => {
+    const x = cell * seats[i], hot = yr === c.hot, n = Math.max(0, v || 0) / p, last = i ? c.rows[i - 1][1] : null, q = ok(v) && ok(last) ? Math.max(0, last) / p : n, low = Math.min(n, q), high = Math.max(n, q), bad = (n > q) !== !!c.upGood;
+    const y2 = y0 - low / cols * u;
+    return slab(x, y0, low, cols, u, hot ? 'b-now' : plan ? 'b-plan' : 'b') + blocks(x, y2 - 7, high - low, cols, u, plan ? 'b-out' : bad ? 'b-rust' : 'b-lime', { up: true, gap: .16 }) + text(x, y2 - Math.ceil((high - low) / cols - 1e-9) * u - (high > low ? 18 : 12), num(v), ok(v) ? 'h' : 's', 'start', cell - 8) + text(x, y0 + 32, /^\d{4}$/.test(yr) ? speak('year', { y: yr }) : yr, 't', 'start', cell - 8) + (cut => cut.map((q, m) => text(x, y0 + 58 + m * 20, q, 's', 'start', cell - 6)))(span(t, 's') > cell - 8 ? wrap(t, Math.max(2, Math.floor((cell - 6) / 14))).slice(0, 2) : [t]).join('');
+  }).join('') + (c.notes || []).map(([a, b], i) => { const y = 74 + i * Math.min(142, 440 / c.notes.length); return line(x1 + 20, y, W, y, 'rule') + text(x1 + 20, y + (c.notes.length > 4 ? 26 : 34), a, c.notes.length > 4 ? 's' : 't', 'start', 228) + text(x1 + 20, y + (c.notes.length > 4 ? 56 : 78), b, (c.notes.length > 4 ? 'h' : 'v') + (i === 2 && c.notes.length < 5 ? ' limey' : ''), 'start', 228); }).join('');
+});
+
+paint('b-bridge', DATA.bridge, (c, W, H) => {
+  const vals = c.rows.map(r => Math.abs(r[1] || 0)), p = per(c, vals, 200), cell = W / Math.max(1, c.rows.length), cols = Math.max(3, Math.ceil(Math.sqrt(top(vals) / p * (cell - 40) / 262))), rows = Math.max(1, Math.ceil(top(vals) / p / cols)), u = Math.min((cell - 40) / cols, 262 / rows, 64), y0 = 400;
+  return text(0, 30, c.from[0], 't') + text(0, 74, amt(c.from[1], c.unit), 'v') + text(W, 30, c.to[0], 't', 'end') + text(W, 74, amt(c.to[1], c.unit), 'v', 'end') + line(250, 60, W - 250, 60, 'rule') + text(W / 2, 48, keyOf(c, p), 't', 'middle') + text(W / 2, 88, speak('moved', { cut: c.cut, add: c.add, a: num(sum(c.rows.filter(r => r[1] < 0).map(r => -r[1])) / p, 1), b: num(sum(c.rows.filter(r => r[1] > 0).map(r => r[1])) / p, 1) }) + (known(c.rows.map(r => r[1])) ? '' : speak('skip')), 't', 'middle') +
+    c.rows.map(([n, v, t], i) => { const x = cell * i, bad = ok(v) && v !== 0 && (v > 0) !== !!c.upGood; return blocks(x, y0, Math.abs(v) / p, cols, u, bad ? 'b-rust' : 'b-lime', { up: true }) + line(x, y0 + 6, x + cell - 24, y0 + 6, 'cap') + text(x, y0 + 78, withUnit(signed(v), c.unit), (!ok(v) || cell < 180 ? 'h' : cell < 330 ? 'v' : 'g') + (bad ? ' rusty' : ''), 'start', cell - 16) + text(x, y0 + 124, n, 'h', 'start', cell - 16) + (cell < 260 ? wrap(t, Math.floor(cell / 15)) : [t]).map((q, m) => text(x, y0 + (cell < 260 ? 146 : 154) + m * 20, q, 's', 'start', cell - 10)).join(''); }).join('');
+});
+
+paint('b-sites', DATA.sites, (c, W, H) => {
+  /* 칸 하나의 크기는 모든 사업장에서 같다. 폭은 전력 비중, 높이는 전환율(전체 높이가 100%)이라 색이 바뀌는 높이끼리 바로 견줄 수 있다 */
+  const n = Math.max(1, c.rows.length), y0 = 58, high = 366, gap = Math.min(36, 200 / n), slim = Math.min(146, W / n - gap), part = c.rows.map(r => Math.max(0, r[1] || 0)), wide = k => sum(part.map(v => Math.max(v * k, slim))) + gap * (n - 1);
+  let k = W / Math.max(1, sum(part)), x = 0; for (let q = 0; q < 200 && wide(k) > W + .01; q++) k *= .99;
+  const step = [1, 2, 5, 10, 20].find(v => v * k >= 24) || 50, cut = 3;
+  const key = c.key.replace('{per}', step); let lx = Math.max(330, span(key, 't') + 40); const room = (W - lx) / c.legend.length; const lg = c.legend.map(([q, t]) => { const s = rect(lx, 4, 20, 20, q) + text(lx + 30, 20, t, 't', 'start', room - 34); lx += Math.min(room, 58 + span(t, 't')); return s; }).join('');
+  return text(0, 20, key, 't') + lg + c.rows.map(([name, share, was, now], i) => {
+    /* 지난해를 모르면 올해까지 바꾼 몫을 한 색으로, 올해를 모르면 칸 전체를 옅게 그린다 */
+    const lim = v => Math.max(0, Math.min(100, v)), top = ok(now) ? lim(now) : 0, low = ok(now) && ok(was) ? Math.min(lim(was), top) : top, w = part[i] * k, slot = Math.max(w, slim), at = v => y0 + high * (1 - v / 100), b = y0 + high;
+    let s = rect(x, y0, w, at(top) - y0, 'b-pale') + rect(x, at(top), w, at(low) - at(top), 'b-lime') + rect(x, at(low), w, b - at(low), 'b');
+    if (w) { for (let q = step; q * k < w - 1; q += step) s += rect(x + q * k - cut / 2, y0, cut, high, 'b-gap'); for (let q = 10; q < 100; q += 10) s += rect(x, at(q) - cut / 2, w, cut, 'b-gap'); }
+    s += text(x, b + 38, name, 'h', 'start', slot + gap - 8) + text(x, b + 82, amt(now, '%'), ok(now) ? 'v' : 'h', 'start', slot + gap - 8) + text(x, b + 110, speak('was', { v: amt(was, '%') }), 's', 'start', slot + gap - 6) + text(x, b + 134, speak('share', { v: amt(share, '%') }), 's', 'start', slot + gap - 6);
+    x += slot + gap; return s;
+  }).join('');
+});
+
+paint('b-reach', DATA.reach, (raw, W, H) => {
+  const c = { ...raw, high: raw.high > 0 ? raw.high : 9 }, slot = Math.min(196, (W + 16) / raw.rows.length), many = slot < 196;
+  const p = per(c, c.rows.map(r => r[1]), 700), n = sum(c.rows.map(r => Math.max(0, r[1] || 0))) / p, cols = Math.max(1, Math.ceil(n / c.high)), u = Math.min(W / cols, 384 / c.high); let from = 0;
+  const at = []; let f = 0; c.rows.forEach((q, i) => { at.push(Math.max(Math.ceil(f / c.high - .001) * u, i ? at[i - 1] + slot : 0)); f += Math.max(0, q[1] || 0) / p; });
+  for (let i = at.length - 1; i >= 0; i--) at[i] = Math.min(at[i], W - slot + 16 - (at.length - 1 - i) * slot);
+  return text(0, 20, keyOf(c, p), 't') + c.rows.map(([name, v, cls], i) => { const k = Math.max(0, v || 0) / p, x = at[i], s = (cls === 'b-out' ? blocks : mass)(0, 44, k, c.high, u, cls, { byCol: true, from }) + line(x, 44 + c.high * u + 10, x, 44 + c.high * u + 132, 'cap') + text(x + 14, 44 + c.high * u + 40, name, 'h', 'start', slot - 22) + text(x + 14, 44 + c.high * u + 84, amt(v, c.unit), ok(v) ? 'v' : 'h', 'start', slot - 22) + (ok(v) ? text(x + 14, 44 + c.high * u + 114, speak('cells', { n: num(k, 1) }), 's') : ''); from += k; return s; }).join('');
+});
+
+paint('b-jobs', DATA.jobs, (c, W, H) => {
+  const p = per(c, [top(c.rows.map(r => r[1]))], 60), rh = (H - 100) / Math.max(1, c.rows.length), u = Math.min(rh * .56, (W - Math.max(420, 262 + Math.max(0, ...c.rows.map(r => span(amt(r[1], c.unit), 'v'))))) / (top(c.rows.map(r => r[1])) / p));
+  return text(0, 20, keyOf(c, p), 't') + c.rows.map(([n, v], i) => { const y = 40 + rh * i, k = Math.max(0, v || 0) / p, prev = i ? c.rows[i - 1][1] : v, two = ok(v) && ok(prev), low = rh < 70, by = y + (rh - u * .88) / 2; return line(0, y, W, y, 'rule') + text(0, y + rh / 2 + 8, n, 'h', 'start', 160) + mass(170, by, k, 9999, u, 'b') + blocks(182, by, two ? Math.max(0, prev - v) / p : 0, 9999, u, 'b-out', { from: k }) + text(W, y + rh / 2 + (low ? 0 : 6), amt(v, c.unit), low || !ok(v) ? 'h' : 'v', 'end') + (i && two && prev > 0 ? text(W, y + rh / 2 + (low ? 20 : 32), speak('prev', { v: num(v / prev * 100, 1) + '%' }), 's', 'end') : ''); }).join('') + line(0, H - 58, W, H - 58, 'cap') + text(0, H - 18, c.note, 't');
+});
+
+paint('b-budget', DATA.budget, (c, W, H) => {
+  const p = per(c, c.rows.map(r => r[1]), 500), cell = W / Math.max(1, c.rows.length), y0 = 430, m = top(c.rows.map(r => r[1])) / p, cols = Math.max(3, Math.floor(Math.sqrt(m * (cell - 54) / 370))), rows = Math.ceil(m / cols), u = Math.min((cell - 54) / cols, 370 / rows);
+  return text(W, 20, keyOf(c, p), 't', 'end') + c.rows.map(([n, v, cls, t], i) => { const x = cell * i, k = Math.max(0, v || 0) / p; return (cls === 'b-out' ? blocks : slab)(x, y0, k, cols, u, cls, { up: true }) + text(x, y0 + 82, amt(v, c.short || c.unit), ok(v) ? 'v' : 'h', 'start', cell - 14) + text(x, y0 + 116, n, 'h', 'start', cell - 12) + text(x, y0 + 144, t, 's', 'start', cell - 10); }).join('') +
+    c.groups.filter(g => c.rows[g[0]]).map(([a, b, t]) => line(cell * a, y0 + 8, cell * Math.min(b, c.rows.length) - 34, y0 + 8, 'cap') + text(cell * a, y0 + 38, t, 't', 'start', cell * (Math.min(b, c.rows.length) - a) - 10)).join('');
+});
+
+paint('b-close', DATA.close, (c, W, H) => {
+  const rh = (H - 36) / Math.max(1, c.rows.length), most = top(c.rows.map(r => Math.abs(r[3] || 0))), tight = rh < 80, cols = Math.max(Math.min(18, Math.ceil(most)), Math.ceil(Math.sqrt(most * 6))), u = Math.min(20, (tight ? 200 : 340) / cols, rh * (tight ? .8 : .56) / Math.ceil(most / cols));
+  return text(150, 20, c.heads[0], 's') + text(300, 20, c.heads[1], 's') + text(500, 20, c.heads[2], 's') + c.rows.map((r, i) => { const y = 36 + rh * i, k = Math.abs(r[3] || 0), z = u, h = Math.ceil(k / cols) * z; return line(0, y, W, y, 'rule') + text(0, y + rh / 2 + 8, r[0], 'h', 'start', 142) + text(150, y + rh / 2 + 8, r[1], 't', 'start', 142) + text(300, y + rh / 2 + 10, r[2], 'h limey', 'start', 190) + blocks(500, y + (rh - h) / 2 - (tight ? 0 : 8), k, cols, z, r[5]) + text(tight ? W : 500, tight ? y + rh / 2 + 8 : y + (rh + h) / 2 + 14, ok(r[3]) ? speak('cellsOf', { n: num(k), t: r[6] }) : speak('none'), 's', tight ? 'end' : 'start'); }).join('');
+});
+
+/* 마지막 손질. 선이 지나가는 글자에는 바탕 판을 깔고, 바탕과 대비가 모자란 글자는 색을 바꾼다. 도형에 가린 글자는 맨 앞으로 옮긴다 */
+const settle = svg => {
+  const rgb = s => { const m = /^rgb/.test(s) && s.match(/[\d.]+/g); return m ? [+m[0], +m[1], +m[2], m[3] === undefined ? 1 : +m[3]] : null; }, light = c => { const f = v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); }, gap = (a, b) => { const p = light(a), q = light(b); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); }, mix = (a, k, b) => [0, 1, 2].map(i => a[i] * k + b[i] * (1 - k));
+  const base = svg.getScreenCTM(); if (!base) return; const root = base.inverse(); let floor = [255, 255, 255]; for (let n = svg; n && n.nodeType === 1; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if (c && c[3] > 0.9) { floor = c.slice(0, 3); break; } }
+  const items = [...svg.querySelectorAll('rect,path,line,polyline,polygon,circle,ellipse,text')].filter(e => !e.closest('defs,symbol,pattern,clipPath,mask') && e.ownerSVGElement === svg).map(e => {
+    const c = getComputedStyle(e), text = e.tagName === 'text', wide = parseFloat(c.strokeWidth) || 0, own = e.closest('[transform]'), m = own && svg.contains(own) ? root.multiply(e.getScreenCTM()) : null, b = e.getBBox(); let see = 1; for (let n = e; n !== svg; n = n.parentElement) see *= +getComputedStyle(n).opacity;
+    const pts = m ? [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => new DOMPoint(x, y).matrixTransform(m)) : null, xs = pts && pts.map(p => p.x), ys = pts && pts.map(p => p.y), box = pts ? { x: Math.min(...xs), y: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) } : b;
+    const bare = c.fill === 'none' || +c.fillOpacity * see < 0.1 || e.tagName === 'line', hair = e.tagName === 'rect' && Math.min(box.width, box.height) <= 4 && Math.max(box.width, box.height) > 24, near = e.closest('[clip-path]'), cut = near && svg.querySelector('[id="' + (getComputedStyle(near).clipPath.match(/#([^")]+)/) || [])[1] + '"] > *');
+    return { e, c, m, inv: m && m.inverse(), see, box, text, hair, cut, size: parseFloat(c.fontSize) * (m ? Math.hypot(m.a, m.b) : 1), turned: m && Math.abs(m.b) > 0.01, line: !text && see > 0.1 && ((c.stroke !== 'none' && bare && wide > 0 && wide < 12) || hair), fill: !text && (!bare && !hair ? rgb(c.fill) : bare && wide >= 12 && rgb(c.stroke)), rim: !text && bare };
   });
-  right.appendChild(row); g.appendChild(right);
+  const inside = (o, x, y) => { const b = o.box, z = o.rim ? parseFloat(o.c.strokeWidth) / 2 : 0; if (x < b.x - z || x > b.x + b.width + z || y < b.y - z || y > b.y + b.height + z) return false; const p = o.inv ? new DOMPoint(x, y).matrixTransform(o.inv) : new DOMPoint(x, y); try { return (!o.cut || o.cut.isPointInFill(p)) && (o.rim ? o.e.isPointInStroke(p) : (o.e.tagName === 'rect' && !o.m) || o.e.isPointInFill(p)); } catch { return false; } };
+  const under = (n, x, y) => { let c = floor; for (let i = 0; i < n; i++) { const o = items[i]; if (o.fill && inside(o, x, y)) c = mix(o.fill, o.fill[3] * o.see * (o.rim ? 1 : +o.c.fillOpacity), c); } return c; }, solid = o => o.fill && o.fill[3] * o.see * (o.rim ? 1 : +o.c.fillOpacity) > 0.8;
+  const trace = o => { if (o.pts) return o.pts; const b = o.box, out = []; if (o.hair) { const flat = b.width > b.height; for (let k = 0; k <= (flat ? b.width : b.height); k += 2) out.push(flat ? [b.x + k, b.y + b.height / 2] : [b.x + b.width / 2, b.y + k]); } else { const n = o.e.getTotalLength(), step = Math.max(2, n / 2500); for (let k = 0; k <= n; k += step) { let p = o.e.getPointAtLength(k); if (o.m) p = p.matrixTransform(o.m); out.push([p.x, p.y]); } } return o.pts = out; };
+  const inks = [...new Set([...items.filter(o => o.text).map(o => o.c.fill), 'rgb(255, 255, 255)'])].map(rgb).filter(c => c && c[3] > 0.9);
+  const tidy = o => {
+    let own = rgb(o.c.fill); if (!own || o.turned || !o.box.width || o.see < 0.1) return; const halo = o.c.paintOrder.startsWith('stroke') && o.c.stroke !== 'none', mid = o.box.y + o.box.height / 2, L = o.box.x + 1, R = L + o.box.width - 2, T = mid - o.size * 0.33, B = mid + o.size * 0.35, X = [...Array(13)].map((_, a) => L + (R - L) * a / 12); let me = items.indexOf(o);
+    const lid = items.filter((q, i) => i > me && solid(q)); if (lid.length && X.filter(x => lid.some(q => inside(q, x, mid))).length > 3 && !o.m) { o.e.style.fill = o.c.fill; svg.append(o.e); items.push(...items.splice(me, 1)); me = items.length - 1; }
+    const cross = halo ? [] : items.filter((q, i) => { const b = q.box; if (!q.line || b.x > R || b.x + b.width < L || b.y > B || b.y + b.height < T) return false; return trace(q).some(([x, y]) => x > L && x < R && y > T && y < B && (!q.cut || inside({ ...q, box: { x: x - 1, y: y - 1, width: 2, height: 2 }, m: 1, e: q.cut }, x, y)) && !items.some((z, j) => j > i && j < me && solid(z) && inside(z, x, y))); });
+    let spots = []; X.forEach(x => [0, 0.25, 0.5, 0.75, 1].forEach(k => spots.push(under(me, x, T + (B - T) * k))));
+    let need = o.size >= 24 || (o.size >= 18.7 && +o.c.fontWeight >= 700) ? 3 : 4.5, strong = o.see * +o.c.fillOpacity * own[3], poor = c => spots.filter(s => gap(strong < 1 && c === own ? mix(c, strong, s) : c, s) < need).length / spots.length;
+    const main = () => { const n = {}; spots.forEach(s => { const k = s.map(Math.round).join(); n[k] = (n[k] || 0) + 1; }); return Object.keys(n).sort((a, b) => n[b] - n[a])[0].split(',').map(Number); };
+    const plate = () => { const c = main(), r = document.createElementNS('http://www.w3.org/2000/svg', 'rect'), b = o.e.getBBox(), z = parseFloat(o.c.fontSize), at = { x: b.x - 4, y: b.y + b.height / 2 - z * 0.5, width: b.width + 8, height: z }; for (const k in at) r.setAttribute(k, at[k]); r.setAttribute('style', `fill:rgb(${c});stroke:none;opacity:1`); const last = cross[cross.length - 1]; if (last && items.indexOf(last) > me) { svg.append(o.e); o.e.style.fill = o.c.fill; } o.e.before(r); spots = [c]; return r; };
+    const pick = () => { const dark = light(main()) < 0.18 ? [255, 255, 255] : [0, 0, 0]; for (let k = 0.08; k < 0.45; k += 0.06) { const c = mix(dark, k, own); if (!poor(c)) return c; } const worst = c => Math.min(...spots.map(s => gap(c, s))); return inks.slice().sort((a, b) => poor(a) - poor(b) || worst(b) - worst(a))[0]; };
+    if (cross.length) plate();
+    if (poor(own) > 0.05) { let c = pick(); if (poor(c) > 0.05) { const r = plate(); c = poor(own) ? pick() : own; for (let k = 1; k < 9 && poor(c); k++) { spots = [mix(light(c) > 0.18 ? [0, 0, 0] : [255, 255, 255], 0.08, spots[0])]; r.style.fill = `rgb(${spots[0].map(Math.round)})`; } } o.e.style.fill = `rgb(${c.slice(0, 3).map(Math.round)})`; if (strong < 1) o.e.style.opacity = 1; }
+    o.e.querySelectorAll('tspan').forEach(n => { const c = getComputedStyle(n); own = rgb(c.fill); if (!own || (c.fill === o.c.fill && c.fontSize === o.c.fontSize)) return; const z = o.size * parseFloat(c.fontSize) / parseFloat(o.c.fontSize); need = z >= 24 || (z >= 18.7 && +c.fontWeight >= 700) ? 3 : 4.5; strong = o.see * own[3]; if (poor(own) > 0.05) n.style.fill = `rgb(${pick().slice(0, 3).map(Math.round)})`; });
+  };
+  items.filter(o => o.text).forEach(tidy);
+};
+const finish = () => document.querySelectorAll('.slide svg').forEach(s => { try { settle(s); } catch (e) { console.warn('settle: ' + e.message); } });
+finish();
+/* 글꼴이 다 온 뒤 실제 폭으로 한 번 더 그린다 */
+if (document.fonts) document.fonts.ready.then(() => { jobs.forEach(q => show(...q)); finish(); });
 })();
 
-
-/* 표지 계단: 높이 = v ÷ 첫 해 값(샘플 52,000) × 100% (기준연도가 가장 높은 단) */
-(function(){
-  var box=document.getElementById('cvStairs'), E=DATA.emissions, top=E[0].v, base=E[0].v;
-  E.forEach(function(d){
-    var s=el('div','stair blk '+(d.key?'lm cut key':'ink'));
-    s.style.height=(d.v/top*100)+'%';
-    s.style.background=d.key?'':'';
-    s.appendChild(el('div','yr',d.y));
-    s.appendChild(el('div','v',fmt(d.v)));
-    if(d.key){ s.appendChild(el('div','drop','−'+((1-d.v/base)*100).toFixed(1)+'%')); s.appendChild(el('div','dl','2022년 대비')); }
-    box.appendChild(s);
-  });
-  var st=box.children; for(var i=1;i<st.length-1;i++){ st[i].style.background=['#25433B','#2F4C44','#42605A'][i-1]; }
-})();
-
-/* 한눈에 보기 스파크라인: x% = i ÷ (n − 1) × 100, y% = (v − 최솟값) ÷ (최댓값 − 최솟값) × 100 (아래에서 위로).
-   흐름만 보여주는 선이라 0 기준이 아니다. 값은 처음과 끝 두 개만 적는다. 연도 2~10개 */
-(function(){
-  var box=document.getElementById('gSpark'), ax=document.getElementById('gSparkAx'), E=DATA.emissions, n=E.length;
-  var vs=E.map(function(d){return d.v;}), lo=Math.min.apply(null,vs), hi=Math.max.apply(null,vs), rg=(hi-lo)||1;
-  function X(i){ return n>1?i/(n-1)*100:50; } function Y(v){ return (v-lo)/rg*100; }
-  var pts=E.map(function(d,i){ return X(i)+','+(100-Y(d.v)); }).join(' ');
-  box.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
-  E.forEach(function(d,i){ var t=el('i','dt'+(d.key?'':' s')); t.style.left=X(i)+'%'; t.style.bottom=Y(d.v)+'%'; box.appendChild(t); });
-  var a=E[0], b=E[n-1];
-  ax.innerHTML='<span>'+a.y+'<b>'+fmt(a.v)+'</b></span><span style="text-align:right">'+b.y+'<b>'+fmt(b.v)+'</b></span>';
-})();
-
-/* 배출 추이: 막대 높이 = v ÷ MAX × 100% (0 기준). MAX = 최댓값 × 1.15를 10,000 단위로 올림 (샘플 52,000 → 60,000).
-   막대는 flex로 같은 폭을 나눠 가지므로 4~8개 어느 수든 간격이 자동으로 맞는다 */
-(function(){
-  var p=document.getElementById('trPlot'), x=document.getElementById('trXl');
-  var all=DATA.emissions.concat(DATA.emissionTargets.map(function(t){return {y:t.y,v:t.v,tg:true};}));
-  var MAX=Math.ceil(Math.max.apply(null,all.map(function(d){return d.v;}))*1.15/10000)*10000;
-  all.forEach(function(d){
-    var c=el('div','col'+(d.key?' key':'')+(d.tg?' tg':'')); c.style.height=(d.v/MAX*100)+'%';
-    c.appendChild(el('span','val',fmt(d.v)));
-    if(d.key){ var m=el('div','mark'); m.style.bottom=(DATA.emissionTarget2026/d.v*100)+'%'; m.appendChild(el('span','','연간 목표<br>'+fmt(DATA.emissionTarget2026))); c.appendChild(m); }
-    p.appendChild(c); x.appendChild(el('span','',d.y));
-  });
-  /* 오른쪽 패널: 기준연도 대비, 전년 대비, 마지막 목표까지 남은 양 */
-  var E=DATA.emissions, f=E[0], cur=E[E.length-1], prv=E[E.length-2], fin=DATA.emissionTargets[DATA.emissionTargets.length-1];
-  function pct(a,b){ return (a/b-1)*100; } function sg(v,d){ return (v<0?'−':'+')+Math.abs(v).toFixed(d); }
-  document.getElementById('trP1').innerHTML=sg(pct(cur.v,f.v),1)+'<span class="u">%</span>';
-  document.getElementById('trN1').textContent=f.y+'년 '+fmt(f.v)+'t, '+cur.y+'년 '+fmt(cur.v)+'t';
-  document.getElementById('trP2').innerHTML=sg(pct(cur.v,prv.v),1)+'<span class="u">%</span>';
-  document.getElementById('trN2').textContent=prv.y+'년 '+fmt(prv.v)+'t 대비 '+fmt(prv.v-cur.v)+'t 순감축';
-  document.getElementById('trP3').innerHTML=fmt(cur.v-fin.v)+'<span class="u">t</span>';
-  document.getElementById('trN3').textContent=fin.y.replace(' 목표','')+'년 목표 '+fmt(fin.v)+'t ('+f.y+'년 대비 '+sg(pct(fin.v,f.v),0)+'%)';
-})();
-
-/* 워터폴: y% = (v − MIN) ÷ (MAX − MIN) × 100. 칸 n = 요인 수 + 2, 칸 폭 W = 100 ÷ n, 막대 폭 = W × 0.62
-   누계의 최저 lo, 최고 hi, 폭 span = hi − lo 에서 MIN = floor((lo − span) ÷ 1,000) × 1,000, MAX = ceil((hi + span × 0.25) ÷ 1,000) × 1,000 (샘플 36,000~45,000) */
-(function(){
-  var B=DATA.bridge, p=document.getElementById('wfPlot'), x=document.getElementById('wfXl');
-  var runs=[B.start.v], r0=B.start.v; B.steps.forEach(function(s){ r0+=s.v; runs.push(r0); }); runs.push(B.end.v);
-  var lo=Math.min.apply(null,runs), hi=Math.max.apply(null,runs), span=hi-lo;
-  B.min=Math.floor((lo-span)/1000)*1000; B.max=Math.ceil((hi+span*0.25)/1000)*1000;
-  document.getElementById('wfMin').textContent=fmt(B.min);
-  var cols=[{l:B.start.l,lo:B.min,hi:B.start.v,tot:true,v:B.start.v}], run=B.start.v;
-  B.steps.forEach(function(s){ var n=run+s.v; cols.push({l:s.l,lo:Math.min(run,n),hi:Math.max(run,n),v:s.v,key:s.key,up:s.v>0,from:run,to:n}); run=n; });
-  cols.push({l:B.end.l,lo:B.min,hi:B.end.v,tot:true,v:B.end.v});
-  var n=cols.length, W=100/n, bw=W*0.62;
-  function y(v){ return (v-B.min)/(B.max-B.min)*100; }
-  cols.forEach(function(c,i){
-    var b=el('div','bar'+(c.tot?' tot':'')+(c.key?' key':'')+(c.up?' up':''));
-    b.style.left=(i*W+(W-bw)/2)+'%'; b.style.width=bw+'%'; b.style.bottom=y(c.lo)+'%'; b.style.height=(y(c.hi)-y(c.lo))+'%';
-    var txt=c.tot?fmt(c.v):(c.v>0?'+':'−')+fmt(Math.abs(c.v));
-    b.appendChild(el('span','val',txt));
-    if(c.tot) b.appendChild(el('i','brk'));
-    p.appendChild(b);
-    var lab=el('span','',c.l); lab.style.left=(i*W)+'%'; lab.style.width=W+'%'; x.appendChild(lab);
-    if(i<n-1){ var lv=c.tot?c.hi:c.to; var ln=el('div','link'); ln.style.left=(i*W+(W+bw)/2)+'%'; ln.style.width=(W-bw)+'%'; ln.style.bottom=y(lv)+'%'; p.appendChild(ln); }
-  });
-  /* 원장과 구성 띠: 총감축 = 음수 요인 합, 증가분 = 양수 요인 합, 순감축 = 둘의 합. 띠 폭 = 요인 ÷ 총감축 × 100% */
-  var dn=B.steps.filter(function(s){return s.v<0;}), gross=0, up=0;
-  B.steps.forEach(function(s){ if(s.v<0) gross+=-s.v; else up+=s.v; });
-  document.getElementById('lgGross').innerHTML='−'+fmt(gross)+'<span class="u">t</span>';
-  document.getElementById('lgUp').innerHTML='+'+fmt(up)+'<span class="u">t</span>';
-  document.getElementById('lgNet').innerHTML='−'+fmt(gross-up)+'<span class="u">t</span>';
-  var bar=document.getElementById('shareBar'), pal=[['var(--iris)','#fff'],['var(--iris-2)','var(--ink)'],['var(--stone)','var(--ink)'],['var(--tint)','var(--ink)'],['#D0D8D4','var(--ink)']], k=0;
-  dn.forEach(function(s){ var w=-s.v/gross*100, c=s.key?['var(--lime)','var(--ink)']:pal[k++];
-    var d=el('div','',(s.key?(s.s||s.l)+' ':'')+fmt(-s.v)); d.style.cssText='width:'+w+'%;background:'+c[0]+';color:'+c[1]; bar.appendChild(d); });
-  var keyS=dn.filter(function(s){return s.key;})[0], others=dn.filter(function(s){return !s.key;});
-  if(keyS) document.getElementById('shareNote').textContent='나머지 '+Math.round((1+keyS.v/gross)*100)+'%는 '+others.map(function(s){return s.l+' '+fmt(-s.v)+'t';}).join(', ')+'임';
-})();
-
-/* 덤벨: x% = 값 ÷ MAX × 100. MAX = 가장 큰 값을 step(20) 단위로 올림 (샘플 72 → 80), 눈금 = 0부터 step 간격 */
-(function(){
-  var S=DATA.sites, r=document.getElementById('dbRows'), t=document.getElementById('dbTicks');
-  var top=0; S.rows.forEach(function(d){ top=Math.max(top,d.a,d.b); });
-  S.max=Math.ceil(top/S.step)*S.step; S.ticks=[]; for(var k=0;k<=S.max;k+=S.step) S.ticks.push(k);
-  function x(v){ return v/S.max*100; }
-  /* 전사 기여 = (2026 − 2025) × 전력 비중 ÷ 100 (%p). 합이 전사 상승분과 같고, 가장 큰 행의 태그를 진하게 칠한다 */
-  var best=null; S.rows.forEach(function(d){ if(!d.total){ d.ctb=(d.b-d.a)*d.w/100; if(!best||d.ctb>best.ctb) best=d; } });
-  S.rows.forEach(function(d){
-    var row=el('div','row'+(d.total?' tot':''));
-    row.appendChild(el('div','nm',d.n.replace('&','&amp;')+'<small>'+d.d+(d.total?'':' · 전사 기여 +'+d.ctb.toFixed(1)+'%p')+'</small>'));
-    var tr=el('div','tr');
-    var seg=el('div','seg'); seg.style.left=x(d.a)+'%'; seg.style.width=(x(d.b)-x(d.a))+'%'; tr.appendChild(seg);
-    var da=el('div','dot'); da.style.left=x(d.a)+'%'; tr.appendChild(da);
-    var db=el('div','dot b'); db.style.left=x(d.b)+'%'; tr.appendChild(db);
-    var la=el('div','dv a',d.a+'%'); la.style.right='calc('+(100-x(d.a))+'% + 1.3cqw)'; tr.appendChild(la);
-    var lb=el('div','dv b',d.b+'%'); lb.style.left='calc('+x(d.b)+'% + 1.3cqw)'; tr.appendChild(lb);
-    row.appendChild(tr);
-    var tg=el('span','tag dl '+(d.total||d===best?'':'ok'),'▲ +'+(d.b-d.a)+'%p'); if(d.total){ tg.style.background='var(--lime)'; tg.style.color='var(--ink)'; }
-    row.appendChild(tg);
-    r.appendChild(row);
-  });
-  if(best) document.getElementById('dbBest').textContent='전사 기여 1위 '+best.n+' +'+best.ctb.toFixed(1)+'%p(진한 태그)';
-  S.ticks.forEach(function(v){ var s=el('span','',v+'%'); s.style.left=x(v)+'%'; t.appendChild(s); });
-})();
-
-/* 단위 그리드: 칸 N = cols × rows = 300. 한 칸 값 unit = ceil(목표 ÷ N) (샘플 30,000 ÷ 300 = 100명).
-   목표 칸 = ceil(목표 ÷ unit)이고 그 뒤 칸은 숨긴다. 열 우선(위에서 아래, 왼쪽에서 오른쪽)으로 채워
-   사업 경계가 세로 계단이 되고, 외톨이 한 칸이 생기지 않는다. 칸 = round(인원 ÷ unit) */
-(function(){
-  var P=DATA.programs, g=document.getElementById('ugrid'), lg=document.getElementById('ugLegend');
-  var N=P.cols*P.rows; P.unit=Math.ceil(P.goal/N);
-  var cells=[], total=0;
-  P.items.forEach(function(it){ var c=Math.round(it.p/P.unit); total+=it.p; for(var i=0;i<c;i++) cells.push(it.cls); });
-  var goalCells=Math.ceil(P.goal/P.unit);
-  for(var i=0;i<N;i++){ var col=Math.floor(i/P.rows), row=i%P.rows; var c=el('i',i<goalCells?(cells[i]||''):'off'); c.style.gridColumn=(col+1); c.style.gridRow=(row+1); g.appendChild(c); }
-  g.setAttribute('aria-label','한 칸 '+fmt(P.unit)+'명, '+goalCells+'칸 = 목표 '+fmt(P.goal)+'명');
-  document.getElementById('ugUnitK').textContent=fmt(P.unit);
-  var r=total/P.goal*100;
-  document.getElementById('ugPct').innerHTML='2027년 목표 '+fmt(P.goal)+'명 대비 <b>'+Math.round(r)+'%</b> · '+cells.length+'칸 / '+goalCells+'칸';
-  /* 진행 띠: 채움 = 실적 ÷ 목표, 눈금 = 올해 목표 ÷ 내년 목표 (샘플 24,600 ÷ 30,000 = 82%, 24,000 ÷ 30,000 = 80%) */
-  document.getElementById('ugProg').innerHTML='<i style="width:'+r+'%"><span>'+fmt(total)+'명</span></i>'+(P.goalNow?'<b class="gm" style="left:'+(P.goalNow/P.goal*100)+'%"><span>2026 목표 '+fmt(P.goalNow)+'명</span></b>':'');
-  document.getElementById('ugAx').innerHTML='<span>0명</span><span>남은 '+fmt(P.goal-total)+'명 · 2027년 목표 '+fmt(P.goal)+'명</span>';
-  P.items.forEach(function(it){
-    lg.appendChild(el('div','r','<i class="sw" style="background:'+it.sw+'"></i><div class="n">'+it.n+'<small>'+it.d+' · '+(it.p/total*100).toFixed(1)+'%</small></div><div class="v">'+fmt(it.p)+'<span class="u">명</span></div><div class="c">'+Math.round(it.p/P.unit)+'칸</div>'));
-  });
-  var rest=P.goal-total;
-  lg.appendChild(el('div','r','<i class="sw" style="background:var(--tint)"></i><div class="n">2027년 목표까지<small>목표 '+fmt(P.goal)+'명 − 실적 '+fmt(total)+'명</small></div><div class="v">'+fmt(rest)+'<span class="u">명</span></div><div class="c">'+Math.round(rest/P.unit)+'칸</div>'));
-})();
-
-/* 퍼널: 블록 폭 = v ÷ 4,500 × 100% (가운데 정렬), 전환율 = v ÷ 앞 단계 v */
-(function(){
-  var F=DATA.funnel, s=document.getElementById('funStack'), c=document.getElementById('funConv'), top=F.tiers[0].v;
-  F.tiers.forEach(function(t,i){
-    var tier=el('div','tier'+(t.key?' key':'')+(i===1?' s1':'')+(i===2?' s2':'')+(i===3?' s3':''));
-    var b=el('div','tb','<span class="n">'+t.n+'</span><span class="v">'+fmt(t.v)+'<span class="u">명</span></span>'); b.style.width=(t.v/top*100)+'%';
-    tier.appendChild(b); s.appendChild(tier);
-    if(i===0){ c.appendChild(el('div','hd0','<b>CONVERSION</b><span>전 단계 대비 비율</span>')); }
-    else { var r=(t.v/F.tiers[i-1].v*100).toFixed(1); c.appendChild(el('div',t.key?'key':'','<b>'+r+'%</b><span>'+(t.key?'전년 '+F.prev.toFixed(1)+'% 대비 +'+(r-F.prev).toFixed(1)+'%p':F.tiers[i-1].n+' 대비')+'</span>')); }
-  });
-})();
-
-/* 트리맵: 폭·높이 = 금액 비례. 사업비 묶음 폭 = 104.4 ÷ 128.0, STEM 폭 = 46.2 ÷ 128.0, 나머지 열은 세로로 나눔 */
-(function(){
-  var B=DATA.budget, tm=document.getElementById('tm'), band=document.getElementById('tmBand'), rows=document.getElementById('pcRows');
-  var biz=B.items.filter(function(i){return i.biz;}), oh=B.items.filter(function(i){return !i.biz;});
-  var bizSum=biz.reduce(function(a,b){return a+b.v;},0), ohSum=oh.reduce(function(a,b){return a+b.v;},0);
-  var wBiz=bizSum/B.total*100, w0=biz[0].v/B.total*100;
-  function cell(it,l,t,w,h){ var c=el('div','cell','<span class="n">'+it.n+'</span><span class="v">'+it.v.toFixed(1)+'<span class="u">억 원</span></span><span class="p">'+(it.v/B.total*100).toFixed(1)+'%</span>');
-    c.style.cssText+='left:'+l+'%;top:'+t+'%;width:'+w+'%;height:'+h+'%;background:'+it.bg+';color:'+it.fg; tm.appendChild(c); }
-  cell(biz[0],0,0,w0,100);
-  var rest=biz.slice(1), restSum=rest.reduce(function(a,b){return a+b.v;},0), top=0;
-  rest.forEach(function(it){ var h=it.v/restSum*100; cell(it,w0,top,wBiz-w0,h); top+=h; });
-  top=0; oh.forEach(function(it){ var h=it.v/ohSum*100; cell(it,wBiz,top,100-wBiz,h); top+=h; });
-  var a=el('div','',"사업비 "+bizSum.toFixed(1)+'억 원 · '+(bizSum/B.total*100).toFixed(1)+'%'); a.style.cssText='left:0;width:calc('+wBiz+'% - .1cqw);background:var(--lime);color:var(--ink)'; band.appendChild(a);
-  var o=el('div','','간접비 '+(ohSum/B.total*100).toFixed(1)+'%'); o.style.cssText='left:'+wBiz+'%;right:0;background:var(--tint);color:var(--ink-2);padding-left:.5cqw'; band.appendChild(o);
-  /* 1인당 막대: 폭 = 만 원 ÷ MAX × 100%. MAX = 가장 큰 1인당 값을 10만 원 단위로 올림 (샘플 44.4 → 50) */
-  var MAX=Math.ceil(Math.max.apply(null,biz.map(function(it){return it.v*10000/it.people;}))/10)*10, pp=0, ppl=0;
-  document.getElementById('pcMax').textContent=MAX;
-  biz.forEach(function(it){ var v=it.v*10000/it.people; pp+=it.v; ppl+=it.people;
-    rows.appendChild(el('div','r','<div class="n">'+it.n+'</div><div class="bar"><i style="width:'+(v/MAX*100)+'%"></i><b>'+v.toFixed(1)+'</b></div>')); });
-  var avg=pp*10000/ppl; var av=el('div','avg','<span>평균 '+avg.toFixed(1)+'</span>'); av.style.left=(avg/MAX*100)+'%'; rows.appendChild(av);
-})();
-
-/* 미달 지표 분해: LTIR = 재해 건수 × 20만 ÷ 근로시간(만 시간 단위면 c × 20 ÷ h).
-   막대 폭 = LTIR ÷ MAX × 100%, MAX = 가장 큰 LTIR을 step(0.1) 단위로 올림 (샘플 0.35 → 0.4). 목표 눈금 = goal ÷ MAX.
-   마지막 행은 전사 합계(건수 합 × 20 ÷ 시간 합)이고 행은 합계 포함 3~7개 */
-(function(){
-  var S=DATA.safety, r=document.getElementById('scRows'), t=document.getElementById('scTicks');
-  var rows=S.rows.map(function(d){ return {n:d.n,d:'근로 '+fmt(d.h)+'만 시간 · '+d.d,c:d.c,v:d.c*20/d.h}; });
-  var H=0,C=0; S.rows.forEach(function(d){ H+=d.h; C+=d.c; });
-  rows.push({n:'전사',d:'근로 '+fmt(H)+'만 시간 · 재해 '+C+'건',c:C,v:C*20/H,tot:true});
-  var MAX=Math.ceil(Math.max.apply(null,rows.map(function(d){return d.v;}))/S.step-1e-9)*S.step;
-  document.getElementById('scGoal').textContent=S.goal.toFixed(2);
-  rows.forEach(function(d){
-    var v=Math.round(d.v*100)/100, miss=v>S.goal, w=v/MAX*100;
-    r.appendChild(el('div','tr'+(miss?' ng':'')+(d.tot?' tot':''),'<div class="n">'+d.n.replace('&','&amp;')+'<small>'+d.d+'</small></div><div class="t">'+d.c+'건</div><div class="a">'+v.toFixed(2)+'</div><div class="meter"><i style="width:'+w+'%"></i><b style="left:'+(S.goal/MAX*100)+'%"></b></div><span class="tag v '+(miss?'ng':'ok')+'">'+(miss?'▼ 미달':'▲ 달성')+'</span>'));
-  });
-  for(var k=0;k<=MAX+1e-9;k+=S.step){ var s=el('span','',k.toFixed(1)); s.style.left=(k/MAX*100)+'%'; t.appendChild(s); }
-})();
-
-/* 네비게이션과 키커 섹션 번호 */
-(function(){
-  var slides=[].slice.call(document.querySelectorAll('.slide')), n=slides.length, cur=0;
-  function pad(i){ return (i<10?'0':'')+i; }
-  /* 키커 섹션 번호: data-sec가 처음 나오는 순서대로 00부터 매긴다. 장을 빼거나 옮기면 저절로 다시 매겨진다 */
-  var secs=[]; slides.forEach(function(s){ var k=s.getAttribute('data-sec'); if(k&&secs.indexOf(k)<0) secs.push(k); var o=s.querySelector('.sno'); if(o) o.textContent=pad(secs.indexOf(k)); });
-  /* 쪽 참조: data-ref="id"는 그 장의 쪽 번호 "NN쪽"이 된다. 대상 장이 없으면 data-needs를 단 요소를 통째로 숨긴다 */
-  [].forEach.call(document.querySelectorAll('[data-ref]'),function(r){ var t=document.getElementById(r.getAttribute('data-ref')), i=slides.indexOf(t); if(i>=0) r.textContent=pad(i+1)+'쪽'; });
-  [].forEach.call(document.querySelectorAll('[data-needs]'),function(r){ var t=document.getElementById(r.getAttribute('data-needs')); if(!t||slides.indexOf(t)<0) r.style.display='none'; });
-  window.showSlide=function(i){ i=Math.max(0,Math.min(n-1,i|0)); slides[cur].classList.remove('active'); cur=i; slides[cur].classList.add('active'); };
-  document.addEventListener('keydown',function(e){
-    var t=e.target; if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if(e.metaKey||e.ctrlKey||e.altKey) return;
-    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){ e.preventDefault(); showSlide(cur+1); }
-    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); showSlide(cur-1); }
-    else if(e.key==='Home'){ showSlide(0); } else if(e.key==='End'){ showSlide(n-1); }
-  });
-  document.querySelector('.sl-frame').addEventListener('click',function(e){
-    if(e.target.closest('.sl-fs,a,button,input,select,textarea,[data-interactive]')) return;
-    var r=this.getBoundingClientRect(); showSlide(e.clientX-r.left>r.width/2?cur+1:cur-1);
-  });
-})();
 </script>
 <!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
 <div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
@@ -1089,6 +592,7 @@ function fmt(n, d){ return n.toLocaleString('ko-KR',{minimumFractionDigits:d||0,
       if (W.scrollY !== y) W.scrollTo(0, y);
     }
     mark(s, true);
+    setTimeout(tidy, 0);
   }
   function onIO(entries) {
     entries.forEach(function (en) {
@@ -1175,9 +679,9 @@ function fmt(n, d){ return n.toLocaleString('ko-KR',{minimumFractionDigits:d||0,
   W.addEventListener('keydown', function (e) {
     if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
     var k = e.key, n = slides().length, t = e.target;
-    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
-    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
-    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    if ((k === ' ' || k === 'Enter') && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End|Enter)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === 'Enter' || k === ' ' && !e.shiftKey) step(1);
     else if (k === 'PageUp' || k === ' ') step(-1);
     else if (k === 'Home') presGo(0);
     else if (k === 'End') presGo(n - 1);
@@ -1185,6 +689,35 @@ function fmt(n, d){ return n.toLocaleString('ko-KR',{minimumFractionDigits:d||0,
     e.preventDefault(); e.stopImmediatePropagation();
     show(); setTimeout(sync, 400);
   }, true);
+  /* 발표 모드의 마우스, 터치, 리모컨. 템플릿 리스너보다 앞선다. 왼쪽 4분의 1을 누르면 이전, 나머지는 다음이다. */
+  function presenting(t) { return !scrollOn && frame && !(t && t.closest && t.closest('.sl-nav')); }
+  function hot(t) {
+    if (!t || !t.closest) return false;
+    if (t.closest('a, button, input, select, textarea, label, summary, [role="button"], [data-go], [contenteditable="true"]')) return true;
+    return getComputedStyle(t).cursor === 'pointer';
+  }
+  W.addEventListener('click', function (e) {
+    if (!e.isTrusted || !presenting(e.target) || hot(e.target)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    moved = true;
+    var r = frame.getBoundingClientRect();
+    step(e.clientX < r.left + r.width * 0.25 ? -1 : 1); show();
+  }, true);
+  var wheelAt = 0, touch = null;
+  W.addEventListener('wheel', function (e) {
+    if (!presenting(e.target) || e.ctrlKey || Math.abs(e.deltaY) < 8) return;
+    e.stopImmediatePropagation();
+    if (Date.now() - wheelAt < 450) return;
+    wheelAt = Date.now(); moved = true; step(e.deltaY > 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
+  W.addEventListener('touchstart', function (e) { touch = presenting(e.target) && e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { capture: true, passive: true });
+  W.addEventListener('touchend', function (e) {
+    if (!touch) return;
+    var x = e.changedTouches[0].clientX - touch[0], y = e.changedTouches[0].clientY - touch[1];
+    touch = null;
+    if (Math.abs(x) < 50 || Math.abs(x) < Math.abs(y) * 1.5) return;
+    moved = true; step(x < 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });
@@ -1195,6 +728,60 @@ function fmt(n, d){ return n.toLocaleString('ko-KR',{minimumFractionDigits:d||0,
     if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
     if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
   });
+
+  /* 화면 낭독기. 장마다 번호와 제목을 읽고, 이름 없는 차트에는 장 제목과 차트 속 글자를 이름으로 붙인다. */
+  function name() {
+    var l = slides();
+    l.forEach(function (s, i) {
+      var h = s.querySelector('h1, h2, [data-hd="title"]');
+      var title = (h ? h.innerText || h.textContent : s.getAttribute('data-title') || '').replace(/\s+/g, ' ').trim();
+      s.setAttribute('role', 'group');
+      s.setAttribute('aria-roledescription', window.slWord.slide);
+      if (!s.hasAttribute('aria-label') && !s.hasAttribute('aria-labelledby')) s.setAttribute('aria-label', (i + 1) + ' / ' + l.length + (title ? ', ' + title : ''));
+      var W0 = s.clientWidth * s.clientHeight;
+      Array.prototype.forEach.call(s.querySelectorAll('svg'), function (g) {
+        if (g.closest('[role="img"]') || (g.parentElement && g.parentElement.closest('svg'))) return;
+        var words = Array.prototype.map.call(g.querySelectorAll('text'), function (t) { return t.textContent.trim(); }).filter(Boolean);
+        var r = g.getBoundingClientRect();
+        if (words.length < 3 || r.width * r.height < W0 * 0.03) { if (!words.length && !g.hasAttribute('aria-label')) g.setAttribute('aria-hidden', 'true'); return; }
+        if (g.hasAttribute('aria-label') || g.closest('[aria-hidden="true"]') && g.closest('[aria-hidden="true"]') !== g) return;
+        g.removeAttribute('aria-hidden');
+        g.setAttribute('role', 'img');
+        g.setAttribute('aria-label', (title ? title + '. ' : '') + window.slWord.chart + words.join(', ').slice(0, 600));
+      });
+    });
+  }
+  W.addEventListener('load', function () { setTimeout(name, 0); });
+  /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  function fitTitles() {
+    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    slides().forEach(function (s) {
+      if (s.hasAttribute('data-hd-skip')) return;
+      var h = s.querySelector('[data-hd="title"]');
+      if (!h || !h.getClientRects().length) return;
+      var under = [s.querySelector('[data-hd="sub"]'), s.querySelector('[data-hd="body"]')].filter(function (e) {
+        return e && e.getClientRects().length && e.textContent.trim();
+      })[0];
+      var S = s.getBoundingClientRect(), W = S.width;
+      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      function bad() {
+        var b = box(h);
+        if (b.right > S.right - pad + 2) return true;
+        return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
+      }
+      if (!bad()) return;
+      var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
+      h.style.whiteSpace = 'normal';
+      h.style.lineHeight = '1.2';
+      h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
+      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+    });
+  }
+  function tidy() { try { fitTitles(); name(); } catch (e) {} }
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });
+  W.addEventListener('beforeprint', function () { setTimeout(fitTitles, 0); });
 
   function sync() {
     var l = scrollOn ? list : slides(), c = 0;
@@ -1281,4 +868,5 @@ function fmt(n, d){ return n.toLocaleString('ko-KR',{minimumFractionDigits:d||0,
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
-</body></html>
+</body>
+</html>

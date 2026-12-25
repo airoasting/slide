@@ -141,7 +141,7 @@ body { margin: 0; padding: clamp(0px, 3vw, 32px); background: #fff; }
 const spec = {
   encoding: {"x":"분기","series":"구분","y":"매출"},
   options: {"unit":"억 원","highlight":"4분기"},
-  card: {"title":"분기별 계획 대비 매출","subtitle":"2026년 분기 매출(억 원)","takeaway":"4분기 실적이 계획을 5.9% 웃돌아 올해 처음 계획을 달성함","source":"가상 데이터","key":"5.9%"},
+  card: {"title":"분기별 계획 대비 매출","subtitle":"2026년 분기 매출(억 원), 연간은 계획 2,205에 실적 2,190","takeaway":"4분기 실적이 계획을 5.9% 웃돌아 올해 처음 계획을 달성함","source":"가상 데이터","key":"5.9%"},
   data: [
     {"분기":"1분기","구분":"계획","매출":500},
     {"분기":"1분기","구분":"실적","매출":474},

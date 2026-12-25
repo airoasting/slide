@@ -40,6 +40,13 @@ const EXTRA = {
   'line+깃발 둘': { type: 'line', encoding: { x: '월', y: '이탈률', series: '요금제' }, options: { unit: '%', highlight: '기본', mark: [{ x: '2026-03', label: '1차 요금 인상' }, { x: '2026-06', label: '2차 요금 인상' }] }, data: months.flatMap((m, i) => [{ 월: m, 요금제: '기본', 이탈률: churn[i] }, { 월: m, 요금제: '프리미엄', 이탈률: +(churn[i] / 3 + .5).toFixed(1) }]) },
   'stacked-bar+강조 둘': { type: 'stackedBar', encoding: { x: '분기', series: '채널', y: '매출' }, options: { unit: '억 원', highlight: ['온라인', 'B2B'] }, data: ['1분기', '2분기', '3분기', '4분기'].flatMap((q, i) => [['매장', 220 + i * 5], ['온라인', 136 + i * 40], ['B2B', 90 + i * 22]].map(([c, v]) => ({ 분기: q, 채널: c, 매출: v }))) },
   'heatmap+칸 지정': { type: 'heatmap', encoding: { x: '월', y: '팀', value: '건수' }, options: { unit: '건', highlight: ['5월', '지원'] }, data: [['영업', 30, 44, 38, 41, 39, 60], ['지원', 12, 13, 11, 14, 28, 12], ['개발', 20, 19, 24, 22, 21, 25]].flatMap(([t, ...v]) => v.map((n, i) => ({ 팀: t, 월: `${i + 1}월`, 건수: n }))) },
+  'chord+여덟 곳': { type: 'chord', encoding: { source: '보내는 곳', target: '받는 곳', value: '금액' }, options: { unit: '억 원', highlight: '가' }, data: [...'가나다라마바사아'].flatMap((s, i, l) => [1, 3].map(k => ({ '보내는 곳': s, '받는 곳': l[(i + k) % 8], 금액: 40 + i * 23 + k * 11 }))) },
+  'treemap+잔 항목': { type: 'treemap', encoding: { group: '묶음', label: '항목', value: '매출' }, options: { unit: '억 원', highlight: '항목 1' }, data: Array.from({ length: 14 }, (_, i) => ({ 묶음: `묶음 ${i % 3 + 1}`, 항목: `항목 ${i + 1}`, 매출: Math.round(400 / (i + 1) ** 1.3) })) },
+  'donut+작은 결론': { type: 'donut', encoding: { label: '항목', value: '비용' }, options: { unit: '억 원', highlight: '임차료' }, data: [['인건비', 312], ['광고비', 148], ['임차료', 86], ['수수료', 64], ['기타', 42]].map(([항목, 비용]) => ({ 항목, 비용 })) },
+  'donut+절반 넘음': { type: 'donut', encoding: { label: '항목', value: '비율' }, options: { unit: '%', highlight: '온라인' }, data: [['온라인', 58], ['매장', 27], ['도매', 15]].map(([항목, 비율]) => ({ 항목, 비율 })) },
+  'marimekko+낮은 비중': { type: 'marimekko', encoding: { x: '권역', series: '채널', value: '매출' }, options: { unit: '억 원', highlight: '도매' }, data: [['북부', 80, 60, 9], ['중부', 50, 44, 8], ['남부', 30, 41, 4]].flatMap(([x, ...v]) => ['매장', '온라인', '도매'].map((s, i) => ({ 권역: x, 채널: s, 매출: v[i] }))) },
+  'symbol-map+열네 곳': { type: 'symbolMap', encoding: { label: '거점', lon: '경도', lat: '위도', size: '출고' }, options: { unit: '건', highlight: '거점 1' }, data: Array.from({ length: 14 }, (_, i) => ({ 거점: `거점 ${i + 1}`, 경도: 126.8 + (i % 4) * .6, 위도: 37.6 - Math.floor(i / 4) * .7, 출고: 900 + i * 410 })) },
+  'flow-map+강조 없음': { type: 'flowMap', encoding: { source: '출발', target: '도착', value: '물량' }, options: { unit: '팔레트', places: { 창원: [128.68, 35.23], 용인: [127.18, 37.24], 광주: [126.85, 35.16], 부산: [129.08, 35.18] } }, data: [['창원', '부산', 2600], ['창원', '용인', 1100], ['창원', '광주', 900]].map(([출발, 도착, 물량]) => ({ 출발, 도착, 물량 })) },
 };
 
 const open = async () => {
@@ -100,8 +107,8 @@ function trial([W, H, id]) {
 
 /** 선 위에 값을 올리도록 설계한 곳. 여기 적은 것만 글자와 선의 겹침에서 뺀다. */
 const ON_LINE = {
-  network: '관계의 굵은 선 위에 그 값을 적는다. 이름표는 바탕을 깔고 선 위에 놓는다', chord: '띠 위에 그 띠의 값을 적는다',
-  'symbol-map': '지도의 시도 경계 위에 값을 적는다', 'flow-map': '지도의 시도 경계 위에 이름을 적는다',
+  network: '관계의 굵은 선 위에 그 값을 적는다. 이름표는 바탕을 깔고 선 위에 놓는다', chord: '관과 띠 위에 그 값을 적는다',
+  'symbol-map': '지도의 시도 경계 위에 값을 적는다', 'flow-map': '지도의 시도 경계와 확대한 길 위에 이름을 적는다',
   'gantt-timeline': '남은 날의 길이를 재는 선 위에 날수를 적는다', bubble: '겹친 거품의 번호는 바탕을 깔고 적는다',
 };
 
@@ -177,7 +184,7 @@ fail.push(...lines);
 // 낱말 표: 옮긴 말이 정확히 들어가고, 옮긴 차트 다음에 그린 한국어 차트에 섞이지 않는지 본다
 fail.push(...await first.evaluate(() => {
   const draw = (words) => { const box = document.createElement('div'); box.style.cssText = 'width:860px;height:480px'; document.body.append(box); window.SlideCharts.render(box, { type: 'bar', words, data: [{ n: 'Seoul', v: 90 }, { n: 'Busan', v: 60 }, { n: 'Daegu', v: 40 }], encoding: { label: 'n', value: 'v' }, options: { unit: '{} pcs', highlight: 'Seoul' }, card: { title: 'Sales', takeaway: 'Seoul leads', source: 'Sample' } }); const s = box.querySelector('.sc').outerHTML; window.SlideCharts.destroy(box); box.remove(); return s; };
-  const plain = draw(), words = { 출처: 'Source' }, more = draw({ ...words, '층마다 적은 숫자는 바로 위 순위와의 차이({})': 'Gap to the rank above ({})' }), again = draw(), bad = [];
+  const plain = draw(), words = { 출처: 'Source' }, more = draw({ ...words, '층마다 적은 숫자는 바로 위 순위와의 차이({}). 1위는 2위보다 앞선 몫': 'Gap to the rank above ({}). For the first, lead over the second' }), again = draw(), bad = [];
   if (!more.includes('Source: Sample') || /[가-힣]/.test(more)) bad.push(`낱말 표 [영어] 옮기지 못한 말이 남음: ${more}`);
   if (!more.includes('90 pcs')) bad.push(`낱말 표 [단위] 자리표가 듣지 않음: ${more}`);
   if (plain !== again) bad.push('낱말 표 [한국어] 앞 차트의 말이 섞임');

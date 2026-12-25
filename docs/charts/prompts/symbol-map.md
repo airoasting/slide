@@ -2,10 +2,10 @@
 
 아래 완성 HTML과 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
 
-- 쓰임: 지점마다 벽돌 탑을 세우고, 몰려 있는 지점은 확대 창에 나란히 세워 비교하는 지도
+- 쓰임: 지도의 제자리에서 벽돌 줄을 옆으로 끌어내, 위치와 크기를 한 줄에서 함께 읽는 지도
 - 잘 맞는 경우: 거점별 출고량, 매장별 매출처럼 값이 지점에 있고 절대량을 견줘야 할 때 잘 맞습니다.
 - 맞지 않는 경우: 지역 전체의 비율일 때는 맞지 않습니다. 이때는 단계구분도가 낫습니다.
-- 엑셀 기본 차트와 다른 점: 지도에는 벽돌 탑을 세우고 목록에는 같은 벽돌을 눕혀, 멀리 떨어진 지점도 길이로 견준다. 누가 물으면 이대로 답한다.
+- 엑셀 기본 차트와 다른 점: 지도 위에 크기를 겹쳐 그리지 않고, 제자리에서 끌어낸 벽돌 줄로 센다. 줄의 순서도 북쪽부터다. 누가 물으면 이대로 답한다.
 
 ## 내 데이터의 모양
 
@@ -21,7 +21,7 @@
 - 부록의 완성 HTML을 옮기고 spec과 head의 title만 내 데이터로 바꾼다. "그리는 코드"와 style은 줄이거나 고치지 않는다(언어는 words와 lang으로 바꾸고, 슬라이드에 넣을 때, 색을 바꿀 때, 음수가 있을 때만 아래 안내대로 바꾼다). 눈금, 비율, 라벨 자리, 화면 크기에 맞춘 배치는 코드가 계산한다.
 - 데이터의 필드 이름을 바꾸면 encoding도 함께 바꾼다. 지금은 lon은 경도, lat은 위도, size는 출고, label은 거점이다.
 - 단위는 options.unit에 적는다. highlight에는 예시와 같은 종류의 이름(항목이면 항목, 계열이면 계열)을 데이터와 똑같이 적는다. 결론이 전체 합계나 추세라면 거기에 가장 크게 영향을 준 이름을 고른다.
-- 벽돌 하나가 얼마인지는 코드가 정해 범례에 적는다. 경도와 위도를 숫자로 적는다. 도시 이름만 받았으면 시청 근처 좌표를 쓰고 부제에 "도시 중심에 표시"라고 적는다. 광주처럼 같은 이름의 도시가 둘이면 광역시로 그리고, 맞는지 답변에서 묻는다. 어디인지 알 수 없는 곳은 지어내지 말고 묻는다.
+- 벽돌 하나가 얼마인지는 코드가 정해 범례에 적는다. 거점은 12곳까지 북쪽부터 줄로 선다. 경도와 위도를 숫자로 적는다. 도시 이름만 받았으면 시청 근처 좌표를 쓰고 부제에 "도시 중심에 표시"라고 적는다. 광주처럼 같은 이름의 도시가 둘이면 광역시로 그리고, 맞는지 답변에서 묻는다. 어디인지 알 수 없는 곳은 지어내지 말고 묻는다.
 - 지도는 우리나라만 그린다. 다른 나라의 지점이면 막대 차트로 바꾸자고 제안한다.
 
 ## 숫자를 다루는 법
@@ -71,11 +71,11 @@
 - 결과물은 내가 이 글과 데이터에 쓴 언어로 만든다. 언어를 따로 말하면 그것을 따른다. 이 안내가 한국어라는 이유로 한국어로 만들지 않는다. 내 데이터와 하고 싶은 말이 비어 있거나 한국어면 한국어로 만들고 아래 규칙은 건너뛴다.
 - 한국어가 아니면 card, 항목 이름, 단위, options의 글을 모두 그 언어로 옮기고, 필드 이름을 옮기면 encoding도 똑같이 맞추고, html의 lang(en, ja, zh-Hans 등)과 title도 바꾼다. 사람과 회사의 이름은 알려진 표기가 없으면 그대로 옮겨 적고 답변에 알린다.
 - 그리는 코드가 만드는 한글은 코드를 고치지 말고 spec 맨 앞에 words를 넣어 바꾼다. 왼쪽은 한글, 오른쪽은 옮긴 글이다. {}는 숫자나 이름이 들어가는 자리이고, 순서가 바뀌면 {1}, {2}로 적는다. 예: words: { "{}까지": "to {}", "{}이 {}보다 큼": "{1} exceeds {2}", "%p": "pp" }. 아래 말을 모두 옮겨 넣는다. 조사만 다른 말은 이름의 받침에 따라 둘 다 나오므로 모두 넣는다.
+  - {}건
   - 벽돌 하나가 {}
-  - 빨간 {}곳이 {}%
   - 빨간 {}곳이 전체의 {}%
   - 울릉도와 독도
-  - 줄여 적은 이름: {}, {}, {}, {}, {}, {}, {}, {}, {}
+  - 위에서부터 북쪽
   - 출처
 - 이 밖에 그리는 코드 안의 따옴표에 든 한글(자료 없음, 확인 필요, 목표, 평균, 기타 등)도 내 데이터에서 나올 만하면 words에 더한다. 완성 HTML을 열어 볼 수 있으면 브라우저 콘솔의 "words에 없는 말"이 비었는지 보고, 남은 말을 더한다.
 - 시점은 2026-09나 2026-09-01처럼 적고 words에 "{}월", "{}월 {}일"을 그 언어의 표기로 넣는다. 영어는 "1월": "Jan", "1월 {}일": "Jan {}"부터 "12월": "Dec", "12월 {}일": "Dec {}"까지 달마다 따로 넣는다. "'{}.{}월"이 목록에 있으면 "'{}.1월": "Jan '{}"처럼 넣는다.
@@ -315,6 +315,25 @@ function bubble(c) {
   if (tiny.length) c.key(['note', `번호로 적은 곳: ${tiny.slice(0, 8).join(', ')}${tiny.length > 8 ? ` 외 ${tiny.length - 8}곳` : ''}`]);
   return out + rows.map((q, i) => [hot(c, q[e.label]), piles[i].svg]).sort((a, b) => a[0] - b[0]).map(p => p[1]).join('') + pins + names + (book ? book.draw(whole - book.h) : '');
 }
+function drawnOut(c) {
+  const { w, h, e, u } = c, small = w < 480;
+  inKorea(c.rows.map(r => [r[e.label], r[e.lon], r[e.lat]]));
+  if (c.rows.length > 24 || c.rows.some(r => r[e.size] < 0)) return null;
+  const rows = [...c.rows].sort((a, b) => b[e.lat] - a[e.lat] || a[e.lon] - b[e.lon]), picks = rows.filter(r => hot(c, r[e.label])), every = total(rows.map(r => r[e.size])), top = Math.max(...rows.map(r => r[e.size] ?? 0)), say = r => r[e.size] == null ? '자료 없음' : num(r[e.size], u);
+  if (!top) return null;
+  c.room(26 + rows.length * (small ? 40 : 21));
+  const share = picks.length && picks.length < rows.length ? total(picks.map(r => r[e.size])) / every * 100 : 0, head = share ? 28 : 4, step = (h - head) / rows.length;
+  if (step < (small ? 34 : 19)) return null;
+  const mw = small ? w * .36 : Math.min(w * .36, h * .662), map = korea(mw, Math.min(h - (small ? 40 : 0), mw / .661)), x0 = mw + (small ? 18 : 34), nw = small ? 0 : Math.min(110, Math.max(...rows.map(r => textWidth(r[e.label], 14, 800))) + 12), xb = x0 + nw, vw = Math.max(...rows.map(r => textWidth(say(r), 14, 800))) + 10, t = ticks(0, top, small ? 12 : 20), unit = t[1] - t[0], long = w - xb - (small ? 0 : vw), cell = Math.min(long / (top / unit), 18), bh = Math.min(small ? 12 : 18, step * .56), dy = (h - Math.min(h, mw / .661)) / 2;
+  if (long < 60 || rows.some(r => textWidth(r[e.label], 14, 800) > (small ? w - x0 - vw : nw))) return null;
+  c.key(['sand', `벽돌 하나가 ${num(unit, u)}`], ['note', '위에서부터 북쪽']);
+  const spot = rows.map((r, i) => { const [x, y] = map.at(r[e.lon], r[e.lat]); return { r, x, y: y + dy, Y: head + step * (i + .5) + (small ? 8 : 0), on: hot(c, r[e.label]) }; });
+  const lead = p => `<path d="${points([[p.x, p.y], [mw + 4, p.Y], [x0 - 5, p.Y]])}" fill="none" stroke="${p.on ? K.red : K.edge}" stroke-width="${p.on ? 2 : 1.2}" pointer-events="none"/>`;
+  return `<g transform="translate(0 ${dy.toFixed(1)})">${map.svg.replaceAll(`fill="${K.sand}"`, `fill="${K.cross}" fill-opacity=".55"`)}</g>` + spot.filter(p => !p.on).map(lead).join('') + spot.filter(p => p.on).map(lead).join('')
+    + spot.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.on ? 5 : 3.5}" fill="${p.on ? K.red : K.ink}" stroke="${K.paper}" stroke-width="1.5"/>`).join('')
+    + (share ? text(x0, 9, wrap(`${picks.length > 1 ? `빨간 ${picks.length}곳이` : josa(picks[0][e.label], '이', '가')} 전체의 ${percent(share)}`, w - x0, 15, 800, 1), { size: 15, weight: 800, fill: K.red }) : '')
+    + spot.map(({ r, Y, on }) => { const n = (r[e.size] ?? 0) / unit, y = Y - bh / 2; return `<g${tip(`${r[e.label]}|${say(r)}`)}>` + Array.from({ length: Math.ceil(n - 1e-9) }, (_, i) => `<rect x="${(xb + cell * i).toFixed(1)}" y="${y.toFixed(1)}" width="${(Math.min(1, n - i) * cell).toFixed(1)}" height="${bh.toFixed(1)}" fill="${on ? K.red : K.sand}" stroke="${on ? K.paper : K.edge}"/>`).join('') + '</g>' + (small ? text(x0, Y - 17, r[e.label], { size: 14, weight: on ? 800 : 700 }) + text(w, Y - 17, say(r), { size: 14, weight: on ? 800 : 500, at: 'end' }) : text(x0, Y, r[e.label], { size: 14, weight: on ? 800 : 700, fill: on ? K.red : K.ink }) + text(xb + n * cell + 8, Y, say(r), { size: 14, weight: on ? 800 : 600 })); }).join('');
+}
 function inKorea(list) {
   const lost = list.filter(([, a, b]) => !(a > 124 && a < 132 && b > 33 && b < 39)).map(p => p[0]);
   const empty = list.filter(p => p[1] == null || p[2] == null).map(p => p[0]);
@@ -324,7 +343,7 @@ function inKorea(list) {
 function korea(w, h, x0 = 0, fill = () => K.sand, note = () => '', view = [125.9, 130.45, 33.1, 38.65]) {
   const lon = view.slice(0, 2), lat = view.slice(2), k = Math.min(w / ((lon[1] - lon[0]) * .806), h / (lat[1] - lat[0])), dx = x0 + (w - (lon[1] - lon[0]) * .806 * k) / 2, at = (a, b) => [dx + (a - lon[0]) * .806 * k, (lat[1] - b) * k];
   const svg = Object.entries(KOREA).sort((a, b) => b[1][0].length - a[1][0].length).map(([n, rings]) => `<path d="${rings.map(r => points(r.map(p => at(...p)), true)).join('')}" fill="${fill(n)}" stroke="${K.paper}" stroke-width="2" stroke-linejoin="round"${tip(note(n))}/>`).join('');
-  const [ix, iy] = at(129.75, 37.75), far = .7 * .806 * k, tall = .7 * k, [[a0, b0], [a1, b1]] = ISLETS, islets = `<g${tip(note('경북') || '울릉도와 독도')}><rect x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" width="${far.toFixed(1)}" height="${tall.toFixed(1)}" fill="none" stroke="${K.edge}" stroke-width=".8"/>` + [[.3, .3, 6], [.3 + (a1 - a0) * .4, .3 + (b0 - b1) * 1.6, 4]].map(([u, v, s]) => `<rect x="${(ix + far * u - s / 2).toFixed(1)}" y="${(iy + tall * v - s / 2).toFixed(1)}" width="${s}" height="${s}" fill="${fill('경북')}" stroke="${K.edge}" stroke-width=".8"/>`).join('') + '</g>'; // 울릉도와 독도는 본토 가까이 옮긴 칸 안에 그린다
+  const [ix, iy] = at(129.75, 37.75), far = .7 * .806 * k, tall = .7 * k, [[a0, b0], [a1, b1]] = ISLETS, islets = `<g${tip(note('경북') || '울릉도와 독도')}><rect x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" width="${far.toFixed(1)}" height="${tall.toFixed(1)}" fill="none" stroke="${K.edge}" stroke-width=".8"/>` + [[.3, .3, 6], [.3 + (a1 - a0) * .4, .3 + (b0 - b1) * 1.6, 4]].map(([u, v, s]) => `<path d="${points([[-.5, -.1], [-.1, -.5], [.45, -.3], [.5, .2], [0, .5]].map(([a, b]) => [ix + far * u + a * s * 1.3, iy + tall * v + b * s * 1.3]), true)}" fill="${fill('경북')}" stroke="${K.edge}" stroke-width=".8"/>`).join('') + '</g>'; // 울릉도와 독도는 본토 가까이 옮긴 칸 안에 그린다
   const middle = n => { const r = KOREA[n][0], X = r.map(p => p[0]), Y = r.map(p => p[1]); return at((Math.min(...X) + Math.max(...X)) / 2, (Math.min(...Y) + Math.max(...Y)) / 2); };
   return { at, svg: view[2] > 33.2 ? `<svg x="0" y="0" width="${w.toFixed(1)}" height="${h.toFixed(1)}" style="overflow:hidden">${svg}<rect x=".5" y=".5" width="${(w - 1).toFixed(1)}" height="${(h - 1).toFixed(1)}" fill="none" stroke="${K.edge}" stroke-dasharray="3 4"/></svg>` : svg + islets, middle };
 }
@@ -346,7 +365,8 @@ function seat(X, Y, d, tw, taken, [x0, y0, x1, y1]) {
   }));
   return all.reduce((m, s) => s.score < m.score ? s : m);
 }
-function symbolMap(c) {
+function symbolMap(c) { return drawnOut(c) ?? towers(c); }
+function towers(c) {
   const { w, h, e, u } = c;
   inKorea(c.rows.map(r => [r[e.label], r[e.lon], r[e.lat]]));
   if (c.rows.some(r => r[e.size] < 0)) throw new Error('음수는 벽돌로 쌓을 수 없습니다. 막대 차트를 쓰세요.');

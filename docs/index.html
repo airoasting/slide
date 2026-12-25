@@ -27,7 +27,7 @@
     document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="./assets/site.css?v=5" />
+<link rel="stylesheet" href="./assets/site.css?v=8" />
 </head>
 <body data-world="slide" id="top">
 
@@ -38,7 +38,7 @@
       <span class="brand-name">AI ROASTING</span>
     </a>
     <nav class="worlds" aria-label="라이브러리 고르기">
-      <a class="to-slide" href="#catalog" aria-current="page"><i aria-hidden="true"></i>슬라이드 <span>50</span></a>
+      <a class="to-slide" href="#top" aria-current="page"><i aria-hidden="true"></i>슬라이드 <span>50</span></a>
       <a class="to-chart" href="./charts/"><i aria-hidden="true"></i>차트 <span>50</span></a>
     </nav>
     <div class="topbar-meta">
@@ -92,14 +92,13 @@
         <button class="chip" type="button" data-value="strategy" aria-pressed="false">전략 보고</button>
         <button class="chip" type="button" data-value="board" aria-pressed="false">이사회</button>
         <button class="chip" type="button" data-value="result" aria-pressed="false">실적</button>
-        <button class="chip" type="button" data-value="data" aria-pressed="false">데이터 리포트</button>
-        <button class="chip" type="button" data-value="research" aria-pressed="false">리서치</button>
-        <button class="chip" type="button" data-value="people" aria-pressed="false">사내 소통</button>
+        <button class="chip" type="button" data-value="project" aria-pressed="false">프로젝트</button>
+        <button class="chip" type="button" data-value="data" aria-pressed="false">시장 리포트</button>
+        <button class="chip" type="button" data-value="research" aria-pressed="false">조사와 교육</button>
+        <button class="chip" type="button" data-value="people" aria-pressed="false">조직과 소통</button>
         <button class="chip" type="button" data-value="ir" aria-pressed="false">투자 유치</button>
         <button class="chip" type="button" data-value="keynote" aria-pressed="false">키노트</button>
-        <button class="chip" type="button" data-value="brand" aria-pressed="false">브랜드 제안</button>
-        <button class="chip" type="button" data-value="closing" aria-pressed="false">결산과 유통</button>
-        <button class="chip" type="button" data-value="product" aria-pressed="false">제품과 게임</button>
+        <button class="chip" type="button" data-value="brand" aria-pressed="false">제안과 마케팅</button>
     </div>
   </div>
   <div class="filter-group" data-filter="scheme" role="group" aria-label="컬러로 고르기">
@@ -163,7 +162,7 @@
     <div class="guide-head">
             <h2 class="guide-title">처음 <em>오셨나요?</em></h2>
       <p class="guide-lede">
-        50개 HTML 슬라이드 템플릿을 둘러보고, 마음에 드는 디자인을 골라 내 발표 자료에 바로 활용할 수 있습니다. 5단계만 따라 하면 됩니다.
+        템플릿 50종과 차트 50종에서 마음에 드는 디자인을 고르고, 프롬프트를 복사해 AI에게 내 내용으로 만들어 달라고 하면 됩니다. 코드를 몰라도 됩니다.
       </p>
     </div>
     <div class="guide-body">
@@ -180,24 +179,25 @@
         <div class="guide-step-num">02</div>
         <div>
           <h3>카드 위에서 미리보기</h3>
-          <p>카드 위에서 마우스를 좌우로 움직이면 슬라이드 3장이 차례로 넘어갑니다. 표지뿐 아니라 본문 배치까지 확인할 수 있습니다.</p>
-          <p class="note">카드 아래에 슬라이드 장수와 격식이 함께 표시됩니다.</p>
+          <p>카드 위에서 마우스를 좌우로 움직이면 슬라이드 3장이 차례로 넘어갑니다. 표지뿐 아니라 본문 배치까지 확인할 수 있습니다. 휴대폰에서는 카드를 누르면 세 장이 함께 보입니다.</p>
+          <p class="note">카드 아래에 슬라이드 장수와 어울리는 자리가 함께 표시됩니다.</p>
         </div>
       </div>
 
       <div class="guide-step">
         <div class="guide-step-num">03</div>
         <div>
-          <h3>카드를 눌러 자세히 보기</h3>
-          <p>카드를 누르면 상세 모달이 열리고, 대표 슬라이드 3장과 분위기, 적합한 용도를 볼 수 있습니다. 나머지 장은 <strong>템플릿 열기</strong>를 누르면 모두 볼 수 있습니다.</p>
+          <h3>카드를 눌러 프롬프트 복사하기</h3>
+          <p>카드를 누르면 대표 슬라이드 3장과 어울리는 자리, 맞지 않는 자리가 보입니다. 마음에 들면 <strong>프롬프트 복사</strong>를 누릅니다.</p>
+          <p class="note">나머지 장은 "템플릿 열기"에서 모두 볼 수 있습니다.</p>
         </div>
       </div>
 
       <div class="guide-step">
         <div class="guide-step-num">04</div>
         <div>
-          <h3>프롬프트 복사해 AI에게 맡기기</h3>
-          <p><strong>프롬프트 보기</strong>를 누르고 복사해서 Claude, ChatGPT, Codex 대화창에 붙여 넣고, 주제와 청중, 넣을 숫자를 이어서 말하면 됩니다.</p>
+          <h3>AI 대화창에 붙여 넣고 내용 말하기</h3>
+          <p>Claude, ChatGPT, Codex 대화창에 붙여 넣고 주제와 청중, 넣을 숫자를 이어서 말합니다. 붙여 넣기에 너무 길다고 나오면 "프롬프트 보기"에서 <strong>.md 파일로 받기</strong>를 눌러 파일로 첨부합니다.</p>
           <p class="note">파워포인트 파일이 필요하면 "파워포인트로 만들어줘"라고 덧붙이세요.</p>
         </div>
       </div>
@@ -205,10 +205,36 @@
       <div class="guide-step">
         <div class="guide-step-num">05</div>
         <div>
-          <h3>PDF로 저장하기</h3>
-          <p>완성한 HTML을 크롬에서 열고 <code>⌘P</code> 또는 <code>Ctrl+P</code>를 누른 다음 "PDF로 저장"을 고릅니다. 한 장이 한 쪽으로 저장됩니다.</p>
-          <p class="note">색이 빠져 보이면 인쇄 설정에서 "배경 그래픽"을 켜세요.</p>
+          <h3>받은 답을 파일로 저장해 열기</h3>
+          <p>"HTML 파일로 만들어줘"라고 하면 대개 내려받을 파일로 줍니다. 받은 파일을 두 번 누르면 브라우저에서 열립니다.</p>
+          <p class="note">답이 코드로만 나오면 전부 복사해 메모장에 붙여 넣고 이름을 <code>보고.html</code>로 저장합니다. 맥의 텍스트 편집기에서는 먼저 포맷 메뉴의 "일반 텍스트 만들기"를 고릅니다.</p>
         </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="guide-step-num">06</div>
+        <div>
+          <h3>발표하거나 PDF로 저장하기</h3>
+          <p>브라우저에서 <code>F</code>를 눌러 전체 화면으로 열고 <code>←</code> <code>→</code>나 마우스 클릭으로 넘깁니다. PDF가 필요하면 크롬에서 <code>⌘P</code> 또는 <code>Ctrl+P</code>를 누르고 "PDF로 저장"을 고릅니다.</p>
+          <p class="note">색이 빠져 보이면 인쇄 설정에서 "배경 그래픽"을 켜세요. 휴대폰으로 볼 사람에게는 PDF로 보내거나, 화면을 가로로 돌려 보라고 알려 주세요.</p>
+        </div>
+      </div>
+
+      <div class="guide-tips" id="guideCharts">
+        <h4>차트만 필요할 때</h4>
+        <ul>
+          <li>위쪽 <strong>차트</strong> 메뉴에서 갈래를 고르거나 "매출 비교", "목표 달성"처럼 하고 싶은 말로 찾습니다.</li>
+          <li>마음에 드는 차트에서 <strong>프롬프트 복사</strong>를 누르고 AI 대화창에 붙여 넣은 다음, 맨 끝에 내 데이터를 붙입니다. 엑셀에서 복사한 표도 됩니다.</li>
+          <li>받은 HTML 파일을 브라우저에서 열어 확인하고, 화면을 캡처하거나 "이 차트를 5번 슬라이드에 넣어줘"라고 이어서 부탁합니다.</li>
+        </ul>
+      </div>
+
+      <div class="guide-tips">
+        <h4>회사에서 써도 되나요?</h4>
+        <ul>
+          <li>회사와 개인 모두 자유롭게 쓰고 고칠 수 있습니다. 상업용 발표에도 쓸 수 있습니다.</li>
+          <li>예시에 나오는 회사명과 숫자, 출처는 모두 가상이니 내 것으로 바꾸세요. 회사 색을 말하면 AI가 강조색을 바꿉니다.</li>
+        </ul>
       </div>
 
       <div class="guide-tips">
@@ -217,7 +243,6 @@
           <li>프롬프트를 먼저 붙여 넣고 내용을 이어서 말하면 AI가 글꼴, 색, 배치를 그대로 유지합니다.</li>
           <li>"표지의 부제만 바꿔줘", "5번 슬라이드를 비교 표로 다시 그려줘"처럼 슬라이드 번호와 영역을 지정하면 정확도가 올라갑니다.</li>
           <li>슬라이드 추가·삭제, 순서 바꾸기, 색 조정도 한 번에 요청 가능합니다.</li>
-          <li>슬라이드 내에서 <code>←</code> <code>→</code> 키로 이동, <code>F</code> 키로 전체 화면이 됩니다.</li>
         </ul>
       </div>
 
@@ -238,9 +263,10 @@
 
 <footer class="site-footer">
   <p class="footer-brand">SLIDE · CHART LIBRARY</p>
+  <p class="footer-desc">라이브러리가 도움이 되셨다면 <a href="https://github.com/airoasting/slide" target="_blank" rel="noopener">GitHub에서 스타(★)로 응원해 주세요.</a></p>
   <p class="footer-desc footer-credit">슬라이드는 <a href="https://github.com/zarazhangrui/beautiful-html-templates" target="_blank" rel="noopener">beautiful-html-templates</a>(zarazhangrui), 차트는 <a href="https://github.com/Junhan2/ztd-charts" target="_blank" rel="noopener">ztd-charts</a>(Junhan2)에서 영감을 받았습니다. 회사명과 숫자는 모두 가상입니다.</p>
   <div class="footer-bottom">
-    <span>© 2026 AI ROASTING. All rights reserved.</span>
+    <span>© 2026 AI ROASTING</span>
     <div class="footer-bottom-right"><span>강정구 · Jayden Kang</span><div class="footer-social">
         <a href="https://www.linkedin.com/in/jayden-kang/" target="_blank" rel="noopener" aria-label="LinkedIn">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
@@ -259,330 +285,328 @@
     // 비슷한 용도끼리 묶은 순서다. 전략 컨설팅 보고서가 맨 앞이다.
     // 전략과 경영 보고
     {slug:"consulting-deck", name:"전략 컨설팅 보고서", nameEn:"Strategy Consulting Report",
-      tagline:"흰 바탕에 딥 네이비 강조 장을 두고 액션 타이틀로 결론을 먼저 말하고, 폭포, 가치·용이성 버블, 간트, 민감도 차트로 근거를 쌓는 전략 컨설팅 덱입니다.",
-      scheme:"mixed", formality:"high", density:"high", slides:16,
-      mood:["전략적","권위 있는","구조적","데이터 중심","컨설팅"],
-      occasion:["전략 보고서","경영진 발표","M&A 자문","컨설팅 산출물","이사회 발표"],
-      shots:[1,2,3], hasPrompt:true},
-    {slug:"strategy-atlas", name:"사업 포트폴리오 지도", nameEn:"Portfolio Strategy Map",
-      tagline:"사업 구역도 한 장을 확대와 이동으로 탐색하며 포트폴리오, 성장 영역, 로드맵을 제시하는 전략 지도입니다.",
+      tagline:"큰 투자의 승인을 받을 때 쓰는 보고서입니다. 금액은 수문이 올라간 높이로, 통과 조건은 열리고 닫힌 문으로 보여 줍니다.",
+      scheme:"light", formality:"high", density:"high", slides:14,
+      mood:["신뢰감 있는","차분한","단단한","논리적인","정돈된"],
+      occasion:["이사회 투자 승인","경영회의 심의","AI 전환 투자안","설비 투자 심의","컨설팅 최종 보고"],
+      shots:[1,5,11], hasPrompt:true},
+    {slug:"strategy-atlas", name:"중장기 사업 전략 보고", nameEn:"Mid-Term Strategy",
+      tagline:"사업별 투자와 매출 목표를 정할 때, 건물 층수로 지금과 목표의 차이를 보여 줍니다.",
       scheme:"light", formality:"high", density:"medium", slides:11,
-      mood:["전략적","탐색적","공간적","차분한","설명적"],
-      occasion:["중장기 전략 설명","임원 전략 워크숍","사내 전략 교육","사업 포트폴리오 재편","실행 로드맵 공유"],
-      shots:[3, 5, 9], hasPrompt:true},
-    {slug:"scenario-fork", name:"시나리오 분석", nameEn:"Scenario Analysis",
-      tagline:"선택마다 갈라지는 길 위에서 가격, 인력, 투자 변수를 이정표 버튼으로 바꿔 이익과 회수 시점을 재산출하는 시나리오 분석 덱입니다.",
+      mood:["전략적","구조적","단단한","차분한","설득력 있는"],
+      occasion:["중장기 전략 보고","임원 전략 회의","사업 포트폴리오 재편","투자 배분 승인","이사회 전략 보고"],
+      shots:[1,9,5], hasPrompt:true},
+    {slug:"scenario-fork", name:"사업계획 시나리오 비교", nameEn:"Scenario Comparison",
+      tagline:"가격, 인력, 투자 가정을 회의에서 바꿔 가며 안을 고르는 덱으로, 갈림길의 높이가 이익입니다.",
       scheme:"light", formality:"high", density:"medium", slides:10,
       mood:["차분한","분석적","참여형","탐색하는","유기적인"],
       occasion:["사업계획 시나리오 워크숍","경영전략회의","가격 정책 검토","투자 시점 의사결정","인력 계획 검토"],
-      shots:[1, 5, 8], hasPrompt:true},
-    {slug:"navy-gold", name:"격식형 전략 검토", nameEn:"Formal Strategy Review",
-      tagline:"검푸른 남색 바탕에 건물 정면의 기둥과 처마, 계단으로 값과 단계를 보여 주는 격식형 보고서 디자인입니다. 이사회, 투자심의, 정책 보고에 어울립니다.",
-      scheme:"mixed", formality:"high", density:"high", slides:20,
-      mood:["기관적인","신뢰감","사려 깊은","무게감 있는"],
-      occasion:["IR 덱","컨설팅 산출물","이사회 발표","법무·정책 브리프"],
-      shots:[1,8,18]},
-    {slug:"marker-brief", name:"경영진 데이터 브리핑", nameEn:"Executive Data Briefing",
-      tagline:"순백 지면에 핵심 수치 하나만 민트 형광펜으로 강조하는 경영진 데이터 브리핑입니다.",
+      shots:[1,5,9], hasPrompt:true},
+    {slug:"navy-gold", name:"이사회 투자 승인안", nameEn:"Investment Approval",
+      tagline:"투자 금액, 이익, 회수 시점을 문이 열린 폭과 계단으로 보여 주는 이사회 승인안입니다.",
+      scheme:"mixed", formality:"high", density:"high", slides:14,
+      mood:["묵직한","격식 있는","반듯한"],
+      occasion:["이사회 투자 승인","투자심의위원회 안건","신사업과 설비 투자 결의","중기 투자 계획 보고"],
+      shots:[1,2,9]},
+    {slug:"marker-brief", name:"원인 분석 브리핑", nameEn:"Root Cause Brief",
+      tagline:"지표가 움직인 원인을 밝히고 예산을 요청할 때, 회색 대장의 해당 줄에만 형광펜을 그어 보여 주는 보고서입니다.",
       scheme:"light", formality:"high", density:"medium", slides:10,
-      mood:["명료한","분석적","절제된","데이터 중심","보고서형"],
-      occasion:["경영진 데이터 브리핑","원인 분석 보고","리서치 결과 공유","경영위원회 결정 요청","월간 지표 리뷰"],
-      shots:[1, 4, 5], hasPrompt:true},
-    {slug:"bulletin-navy", name:"개조식 추진 보고서", nameEn:"Bullet-point Action Plan",
-      tagline:"네이비 헤더와 보고 단계 표시 위에 □ ○ - ※ 개조식으로 구성한 결재용 추진계획 보고서입니다.",
+      mood:["명료한","분석적","절제된","근거 중심","보고서형"],
+      occasion:["지표 하락 원인 보고","해지와 이탈 분석","불량과 반품 분석","경영위원회 예산 요청","시범 사업 승인"],
+      shots:[1,4,7], hasPrompt:true},
+    {slug:"bulletin-navy", name:"결재용 추진계획 보고서", nameEn:"Executive Action Plan",
+      tagline:"결재선을 거치는 연간 추진계획에 씁니다. 개조식 기호 □ ○ - ※의 크기로 예산, 진척, 기간, 위험을 보여 줍니다.",
       scheme:"light", formality:"high", density:"high", slides:10,
       mood:["단정한","공식적","체계적","실무적","신뢰감 있는"],
       occasion:["전사 추진계획 보고","대표이사 업무보고","연간 사업계획","경영회의 안건","공공 보고서"],
-      shots:[1, 6, 8], hasPrompt:true},
+      shots:[1,4,7], hasPrompt:true},
     // 이사회와 리스크
-    {slug:"horizon-board", name:"이사회 의결 문서", nameEn:"Board Resolution Paper",
-      tagline:"상아색 지면에 먹색 고딕 결론 문장을 배치하고, 주홍 인장으로 의결 요청을 표시하는 이사회 문서입니다.",
-      scheme:"mixed", formality:"high", density:"high", slides:10,
-      mood:["격식 있는","절제된","권위 있는","문서적","단단한"],
-      occasion:["이사회 보고","중장기 전략 보고","자본 배분 계획","지주사 포트폴리오 재편","의결 요청 안건"],
-      shots:[1, 5, 8], hasPrompt:true},
-    {slug:"board-preread", name:"이사회 사전 자료", nameEn:"Board Pre-read",
-      tagline:"도표 번호와 주석을 갖추고 결정 요청으로 마무리하는 이사회 사전 배포 자료입니다.",
-      scheme:"light", formality:"high", density:"high", slides:10,
-      mood:["정밀한","절제된","문서형","신뢰감 있는","밀도 높은"],
-      occasion:["이사회 사전 배포 자료","투자 심의 안건","경영위원회 보고서","감사위원회 검토 자료","중기 사업계획 승인"],
-      shots:[1, 4, 8], hasPrompt:true},
-    {slug:"risk-mono", name:"리스크 위원회 보고", nameEn:"Risk Committee Report",
-      tagline:"먹색과 회색에 신호색 하나로 한도 대비 잔여 여력을 측정하는 리스크위원회 보고서입니다.",
-      scheme:"mixed", formality:"high", density:"high", slides:10,
+    {slug:"horizon-board", name:"이사회 의결 문서", nameEn:"Board Resolution",
+      tagline:"이사회에 중장기 전략과 자본 배분을 보고하고 의안별 의결을 받는 덱입니다. 자본비용이 수평선, 계열사가 그 위아래의 섬입니다.",
+      scheme:"light", formality:"high", density:"high", slides:12,
+      mood:["격식 있는","절제된","권위 있는","차분한","단단한"],
+      occasion:["이사회 의결 요청","중장기 전략 보고","자본 배분 계획","계열사 재편과 매각 안건","정기 주주총회 의안"],
+      shots:[1,5,9], hasPrompt:true},
+    {slug:"board-preread", name:"이사회 투자 승인 사전 자료", nameEn:"Board Pre-Read",
+      tagline:"이사회가 투자 승인을 미리 검토할 때, 다섯 판단 기준을 실로 꿰어 근거와 물을 곳을 보여 주는 사전 자료입니다.",
+      scheme:"light", formality:"high", density:"high", slides:11,
+      mood:["정밀한","절제된","격식 있는","신뢰감 있는","문서형"],
+      occasion:["이사회 투자 승인","투자심의위원회 안건","경영위원회 사전 자료","설비 증설 심의","사업 정리 동의"],
+      shots:[1,6,9], hasPrompt:true},
+    {slug:"risk-mono", name:"리스크와 사고 보고", nameEn:"Risk and Incident Report",
+      tagline:"한도까지 남은 여유를 꺾쇠의 길이로 재고, 사고 경위와 재발 방지까지 한 번에 보고하는 덱입니다.",
+      scheme:"mixed", formality:"high", density:"high", slides:11,
       mood:["엄정한","절제된","경고형","구조적","모노크롬"],
-      occasion:["리스크관리위원회 보고","감사위원회 보고","내부통제 점검 결과","스트레스 테스트 결과","이사회 리스크 안건"],
-      shots:[1, 3, 4], hasPrompt:true},
-    // 실적과 운영 숫자
-    {slug:"quarter-trace", name:"분기 실적 보고", nameEn:"Quarterly Results Report",
-      tagline:"순백 바탕에 인디고 강조색과 90도 쿼터 아크로 분기 실적과 목표 달성도를 보고합니다.",
+      occasion:["리스크관리위원회 보고","감사위원회 보고","사고 경위와 재발 방지 보고","위기 상황 보고","내부통제 점검 결과","스트레스 테스트 결과"],
+      shots:[1,3,7], hasPrompt:true},
+    // 실적과 결산
+    {slug:"quarter-trace", name:"분기 실적 보고", nameEn:"Quarterly Performance",
+      tagline:"분기 실적을 목표와 견주어 보고하는 자료입니다. 도면의 문이 90도로 열리면 목표 100%이고, 정확한 숫자는 바로 옆 표에서 읽습니다.",
       scheme:"light", formality:"high", density:"medium", slides:10,
-      mood:["정밀한","차분한","데이터 중심","현대적","절제된"],
-      occasion:["분기 사업 리뷰(QBR)","경영진 실적 보고","월간 경영 회의","사업부 성과 점검","이사회 사전 보고"],
-      shots:[1, 2, 6], hasPrompt:true},
+      mood:["정확한","차분한","도면 같은","절제된","단정한"],
+      occasion:["분기 실적 경영회의","월간 경영회의","사업부 성과 점검","이사회 사전 보고","연간 목표 중간 점검"],
+      shots:[1,4,6], hasPrompt:true},
     {slug:"commercial-review", name:"분기 영업 리뷰", nameEn:"Quarterly Sales Review",
-      tagline:"모든 장 상단의 시세 띠에 핵심 지표 7개를 고정하고 분기 수주, 커버리지, ARR, 차기 전망을 수치로 보고하는 영업 리뷰 덱입니다.",
-      scheme:"mixed", formality:"high", density:"medium", slides:10,
-      mood:["자신감 있는","숫자 중심","단호한","따뜻한 종이감","긴장감 있는"],
-      occasion:["분기 영업 실적 리뷰","CEO 파이프라인 점검","GTM 전략 회의","영업 포캐스트 콜","연간 영업 계획 중간 점검"],
-      shots:[1, 3, 7], hasPrompt:true},
-    {slug:"calm-classic", name:"연간 사업 검토", nameEn:"Annual Business Review",
-      tagline:"따뜻한 본 페이퍼와 먹색 단계, 장 다이얼과 각주 꼬리말로 차분하면서도 근거가 촘촘한 경영 보고 디자인입니다.",
-      scheme:"light", formality:"high", density:"high", slides:18,
-      mood:["조용한","사려 깊은","우아한","웜 미니멀"],
-      occasion:["투자 논제","화이트 페이퍼","어드바이저리 산출물","리서치 리포트"],
-      shots:[1,4,8]},
-    {slug:"infra-ledger", name:"펀드 운용 보고서", nameEn:"Fund Performance Report",
-      tagline:"미색 제도 용지에 잉크 선과 표제란으로 펀드 실적을 도면처럼 정리하는 투자자 보고서입니다.",
-      scheme:"light", formality:"high", density:"high", slides:10,
-      mood:["정밀한","기술 도면","절제된","신뢰감 있는","데이터 중심"],
-      occasion:["LP 연례 총회","인프라·실물자산 펀드 운용 보고","투자자 반기 보고","자산별 운영 실적 보고","투자위원회 보고"],
-      shots:[1, 4, 8], hasPrompt:true},
-    {slug:"pmo-status", name:"프로젝트 현황 보고", nameEn:"Project Status Report",
-      tagline:"워크스트림별 상태, 일정, 예산, 이슈를 신호 체계로 정리하고 운영위원회 결정 요청으로 마무리하는 운영 보고서입니다.",
-      scheme:"light", formality:"high", density:"high", slides:10,
-      mood:["운영형","정돈된","밀도 높은","신호가 분명한","실무적인"],
-      occasion:["전환 프로그램 운영위원회 보고","PMO 주간·월간 현황 보고","ERP 구축 프로젝트 점검","CEO 프로그램 리뷰","통합 과제 진척 보고"],
-      shots:[1, 3, 6], hasPrompt:true},
-    // 데이터 리서치 리포트
-    {slug:"figure-report", name:"산업 분석 리포트", nameEn:"Industry Analysis Report",
-      tagline:"색은 데이터에만 사용하고 모든 도표에 FIG 번호, 단위, 출처를 명기하는 산업 리포트입니다.",
-      scheme:"light", formality:"high", density:"high", slides:10,
-      mood:["분석적","정밀한","데이터 중심","리서치","절제된"],
-      occasion:["산업 동향 리포트","시장 전망 보고","임원 리서치 브리핑","투자 검토 자료","연구소 정기 간행물"],
-      shots:[1, 4, 8], hasPrompt:true},
-    {slug:"strata-report", name:"시장 분석 리포트", nameEn:"Market Analysis Report",
-      tagline:"얼음빛 바탕에 두께가 값에 비례하는 청회색 층을 쌓고, 결론을 실은 층 하나만 주홍으로 칠한 시장 리포트입니다.",
-      scheme:"light", formality:"high", density:"medium", slides:12,
-      mood:["정밀한","차분한","데이터 중심","지층 단면 같은","맑고 서늘한"],
-      occasion:["연간 시장 리포트","산업 동향 보고","경영진 데이터 브리핑","수요 전망 보고","전략연구소 정기 시장 보고"],
-      shots:[1, 5, 8], hasPrompt:true},
-    {slug:"switch-grid", name:"AI 전환 기술 보고", nameEn:"AI Transformation Tech Report",
-      tagline:"돌빛 바탕의 점 격자에 켜진 접점과 직각 배선을 그려, 접점 개수로 기술 지표를 읽게 하는 보고서입니다.",
-      scheme:"light", formality:"high", density:"medium", slides:10,
-      mood:["정연한","정밀한","차분한","데이터 중심","따뜻한 회색"],
-      occasion:["AI 도입 성과 보고","CTO 경영위원회 보고","IT 인프라 투자 요청","디지털 전환 점검","기술 운영 지표 리뷰"],
-      shots:[1, 4, 8], hasPrompt:true},
-    {slug:"metro-platform", name:"시스템 구축 제안서", nameEn:"System Proposal",
-      tagline:"따뜻한 흰 종이 위에 시스템은 역, 연동은 노선으로 그린 지하철 노선도로 구조와 전환 효과를 설명하는 B2B 제안서입니다.",
-      scheme:"light", formality:"high", density:"medium", slides:10,
-      mood:["명료한","체계적","차분한","구조적","신뢰감 있는"],
-      occasion:["B2B 플랫폼 제안","시스템 아키텍처 설명","IT 전환 계획 보고","CIO·COO 대상 발표","SaaS 고객 제안"],
-      shots:[1, 5, 7], hasPrompt:true},
-    {slug:"impact-blocks", name:"ESG 임팩트 리포트", nameEn:"ESG Impact Report",
-      tagline:"흰 바탕 위 단색 블록 하나하나가 데이터 단위가 되는 연차 임팩트 리포트입니다.",
-      scheme:"mixed", formality:"high", density:"high", slides:10,
-      mood:["명료한","단단한","데이터 중심","인포그래픽","신뢰감 있는"],
-      occasion:["ESG 연차 보고","사회공헌 성과 보고","이사회 지속가능경영 보고","재단 연차 보고서","이해관계자 설명회"],
-      shots:[1, 4, 8], hasPrompt:true},
-    {slug:"isotype-review", name:"인포그래픽 인력 리포트", nameEn:"Infographic Workforce Report",
-      tagline:"신문지 회색 지면에 인물 기호로 인원을 집계하는 싱크탱크형 그래픽 리포트입니다.",
-      scheme:"mixed", formality:"high", density:"medium", slides:10,
-      mood:["차분한","분석적","저널리즘","신뢰감 있는","인간 중심"],
-      occasion:["정책 브리핑","ESG·사회 영향 보고","인력 계획 보고","경영회의 안건 보고","연구소 정기 리포트"],
-      shots:[1, 4, 8], hasPrompt:true},
-    {slug:"seed-catalog", name:"트렌드 리포트", nameEn:"Trend Report",
-      tagline:"트렌드 하나를 식물 한 포기로 그려 성장 단계와 근거 수를 비교하고, 어디에 투자할지 제안하는 보고서입니다.",
-      scheme:"light", formality:"medium", density:"medium", slides:10,
-      mood:["자연스러운","산뜻한","관찰하는","정교한","차분한"],
-      occasion:["연간 트렌드 보고","신사업 후보 비교","투자심의회 사전 자료","소비자 조사 공유","기술 도입 우선순위 결정"],
-      shots:[1,4,6]},
-    // 문서형 리서치와 에세이
-    {slug:"bw-typo", name:"흑백 리서치 리포트", nameEn:"Monochrome Research Report",
-      tagline:"흰 면과 먹 면이 수직 경계에서 만나고 경계를 건너는 큰 글자가 흑백으로 뒤집히는 리서치 보고서 디자인입니다.",
-      scheme:"light", formality:"high", density:"high", slides:18,
-      mood:["절제된","문학적인","아카이브풍","장부 같은"],
-      occasion:["사용자 리서치 합의문","화이트 페이퍼","롱폼 리포트","학술 덱"],
-      shots:[1,4,12]},
-    {slug:"navy-library", name:"리서치 에세이", nameEn:"Research Essay",
-      tagline:"짙은 잉크 청색 바탕에 서가의 책등 높이와 두께로 값을 보여 주는 에세이형 보고서 디자인입니다. 연구 결과, 백서, 자문 보고서에 어울립니다.",
-      scheme:"mixed", formality:"high", density:"medium", slides:17,
-      mood:["학자적인","문학적인","사려 깊은","조용한","지적인"],
-      occasion:["리서치 결과물","화이트 페이퍼·롱폼 리포트","대학·학술 덱","어드바이저리 산출물"],
-      shots:[1,4,8]},
-    {slug:"dialogue-log", name:"고객 리서치 보고", nameEn:"Customer Research Report",
-      tagline:"인터뷰에서 주고받은 말을 길이가 있는 띠로 쌓아, 고객 조사에서 찾은 원인과 실행 과제를 보여 주는 보고서입니다.",
-      scheme:"light", formality:"medium", density:"medium", slides:10,
-      mood:["맑은","또렷한","담백한","대담한","기록적인"],
-      occasion:["고객 인터뷰 결과 보고","설문 조사 결과 공유","해지 원인 분석 보고","고객 경험 개선 제안","서비스 개편 근거 보고"],
-      shots:[1,5,7]},
-    // 조직과 사내 소통, 워크숍
-    {slug:"sand-diagram", name:"조직 진단 보고서", nameEn:"Organization Diagnosis",
-      tagline:"샌드 바탕에 갈색 선 도식과 테라코타 교차점으로 조직의 병목을 진단하는 덱입니다.",
-      scheme:"mixed", formality:"high", density:"medium", slides:12,
-      mood:["차분한","정밀한","따뜻한","진단적","절제된"],
-      occasion:["조직 진단 보고","변화 관리 제안","조직 개편안 보고","HR 전략 보고","경영위원회 사전 보고"],
-      shots:[1, 5, 8], hasPrompt:true},
-    {slug:"townhall-letter", name:"전 직원 타운홀", nameEn:"All-hands Town Hall",
-      tagline:"대표가 전 직원에게 보내는 서신처럼 성과, 변화, 감사, 난제, 당부를 큰 글자로 전하는 타운홀 덱입니다.",
-      scheme:"light", formality:"medium", density:"low", slides:10,
-      mood:["따뜻한","솔직한","사람 중심","차분한","큰 글자"],
-      occasion:["CEO 전 직원 타운홀","반기 결산 올핸즈","성과급과 보상 설명회","조직 개편 공지 미팅","본부장 사내 설명회"],
-      shots:[1, 6, 9], hasPrompt:true},
-    {slug:"newsroom-brief", name:"사내 뉴스레터", nameEn:"Company Newsletter",
-      tagline:"신문 용지에 제호와 단 괘선, 굵은 고딕 헤드라인으로 월간 소식을 1면처럼 편집한 사내 브리핑입니다.",
-      scheme:"light", formality:"medium", density:"high", slides:10,
-      mood:["신문 지면","단정한","밀도 있는","신뢰감 있는","사내 소통"],
-      occasion:["대표이사 월간 레터","전 직원 월간 브리핑","타운홀 미팅","분기 실적 사내 공유","사내 뉴스레터"],
-      shots:[1, 4, 8], hasPrompt:true},
-    {slug:"overlay-brief", name:"주민 설명회 자료", nameEn:"Public Briefing",
-      tagline:"현행 도면 위에 계획 레이어를 한 장씩 겹쳐 변경 지점을 제시하는 공개 브리핑입니다.",
-      scheme:"light", formality:"high", density:"medium", slides:10,
-      mood:["투명한","차분한","공적인","설명적인","정돈된"],
-      occasion:["주민 설명회","지자체·의회 보고","가맹점주 설명회","이해관계자 브리핑","정책 변경 안내"],
-      shots:[1, 4, 8], hasPrompt:true},
-    {slug:"ticket-workshop", name:"워크숍 결과 보고", nameEn:"Workshop Readout",
-      tagline:"과제 하나를 번호표 한 장으로 표시해, 워크숍에서 확정한 과제와 중단한 과제를 개수로 보여 주는 결과 보고서입니다.",
-      scheme:"light", formality:"medium", density:"medium", slides:10,
-      mood:["정돈된","차분한","기록적인","참여적","또렷한"],
-      occasion:["임원 오프사이트 결과 공유","리더십 워크숍 플레이북","전략 워크숍 사전 자료","퍼실리테이션 결과 보고","조직 진단 워크숍"],
-      shots:[1, 4, 7], hasPrompt:true},
-    {slug:"tray-line", name:"아이디어 워크숍 보드", nameEn:"Idea Workshop Board",
-      tagline:"의견 하나를 컵 하나로 놓고, 많은 의견에서 시범 운영할 것을 고른 과정과 결과를 개수와 음료 높이로 보여 주는 워크숍 자료입니다.",
-      scheme:"light", formality:"medium", density:"medium", slides:10,
-      mood:["따뜻한","정돈된","참여적","담백한","친근한"],
-      occasion:["현장 의견 수렴 워크숍","아이디어 투표와 선정 회의","시범 운영 결과 보고","개선 과제 확대 승인 요청","부서 간 역할 분담 회의"],
-      shots:[1,4,7]},
-    {slug:"binder-note", name:"업무 개선 보고", nameEn:"Process Improvement Report",
-      tagline:"업무 시간과 서류 양을 바인더의 책등 폭과 속지 두께로 비교해, 절차 개선 결과와 확대안을 경영진에 보고하는 템플릿입니다.",
-      scheme:"light", formality:"high", density:"medium", slides:10,
-      mood:["단정한","실무적인","차분한","묵직한","꼼꼼한"],
-      occasion:["업무 절차 개선 결과 보고","시범 운영 결과와 확대안 승인","부서 생산성 개선 보고","업무 표준화 추진 보고","비용 절감 과제 보고"],
-      shots:[1,3,6]},
-    // 투자 유치와 IR 피치
-    {slug:"roadshow-tape", name:"IR 로드쇼", nameEn:"IR Roadshow",
-      tagline:"설비 가동 기록 테이프의 눈금과 빈 구간으로 정지 시간, ARR, 회수 기간, 모집액을 읽게 하는 IR 로드쇼 덱입니다.",
-      scheme:"mixed", formality:"medium", density:"medium", slides:12,
-      mood:["차분한 자신감","정밀한","숫자 중심","기록하는","단정한"],
-      occasion:["시리즈 A~C 투자 유치","IR 로드쇼","투자심의위원회 발표","데모데이","주주 업데이트"],
-      shots:[1, 3, 6], hasPrompt:true},
-    {slug:"chapter-pitch", name:"투자 유치 피치", nameEn:"Investor Pitch",
-      tagline:"흰 바탕에 네 가지 챕터 색과 색인 탭으로 초기 투자 피치를 장별로 구분하는 덱입니다.",
-      scheme:"light", formality:"medium", density:"medium", slides:10,
-      mood:["밝은","명료한","숫자 중심","경쾌한","초기 단계"],
-      occasion:["시드에서 시리즈 A 투자 유치","데모데이","엔젤과 액셀러레이터 미팅","정부 지원사업 발표","신사업 사내 피치"],
-      shots:[1, 4, 8], hasPrompt:true},
-    {slug:"abacus-report", name:"스타트업 실적 발표", nameEn:"Startup Results Deck",
-      tagline:"주판의 알 하나하나로 매출과 목표를 정확히 읽게 하는, 스타트업 분기 실적과 다음 분기 계획 보고서입니다.",
-      scheme:"light", formality:"high", density:"medium", slides:10,
+      tagline:"분기 수주와 다음 분기 전망을 목표선, 상한선과 견줘 보고하고 승인을 받는 덱입니다. 짐을 실은 배가 잠긴 깊이가 실적입니다.",
+      scheme:"light", formality:"high", density:"medium", slides:11,
+      mood:["숫자 중심의","단단한","바다 같은","절제된","결정 지향의"],
+      occasion:["분기 영업 리뷰(QBR)","대표이사 파이프라인 점검","영업 전망 회의","목표와 상한 점검 회의","연간 영업 계획 중간 점검"],
+      shots:[1,2,5], hasPrompt:true},
+    {slug:"abacus-report", name:"분기 실적 이사회 보고", nameEn:"Quarterly Board Results",
+      tagline:"분기 실적과 다음 분기 비용 승인을 한 번에 다루는 이사회 보고서로, 주판알이 값을 그대로 보여 줍니다.",
+      scheme:"light", formality:"high", density:"medium", slides:11,
       mood:["단단한","정확한","따뜻한","담백한","고전적인"],
-      occasion:["분기 실적 이사회 보고","투자자 정기 보고","다음 분기 목표와 비용 의결","스타트업 월간 경영 실적 공유","사업 계획 대비 실적 점검"],
-      shots:[1,5,10]},
-    {slug:"climb-wall", name:"데모데이 피치", nameEn:"Demo Day Pitch",
-      tagline:"암벽 홀드의 높이로 성장과 경쟁력을, 벽면 넓이로 시장을, 로프 길이로 자금 계획을 보여 주는 창업팀 발표 자료입니다.",
-      scheme:"mixed", formality:"medium", density:"medium", slides:10,
-      mood:["대담한","힘 있는","입체적인","단단한","또렷한"],
-      occasion:["데모데이 발표","시드 투자 유치","창업 경진대회","액셀러레이터 최종 발표","신사업 투자 심의"],
-      shots:[1,6,7]},
-    {slug:"type-block", name:"포스터형 피치", nameEn:"Poster-style Pitch",
-      tagline:"입체 활자로 문장 하나와 숫자 하나를 화면 가득 보여 주는, 비전과 사업 제안 발표용 덱입니다.",
-      scheme:"dark", formality:"medium", density:"low", slides:10,
-      mood:["대담한","단단한","또렷한","따뜻한","고전적인"],
-      occasion:["투자 제안 발표","신사업 제안","비전 선포","임원 설득용 짧은 발표","제품과 서비스 소개"],
-      shots:[1,4,6]},
-    // 키노트와 비전
-    {slug:"keynote-mono", name:"CEO 키노트", nameEn:"CEO Keynote",
-      tagline:"흑백 무대를 교차하며 한 장에 한 메시지를 민트 강조색으로 비추는 CEO 키노트입니다.",
-      scheme:"mixed", formality:"high", density:"low", slides:10,
-      mood:["절제된","무대형","선언적","여백 중심","자신감 있는"],
-      occasion:["CEO 타운홀","전사 발표","연말 성과 공유","전략 전환 선포","신년 키노트"],
-      shots:[1, 4, 8], hasPrompt:true},
-    {slug:"vista-cinema", name:"10년 비전 발표", nameEn:"10-year Vision Keynote",
-      tagline:"흑색 레터박스 무대에 차가운 청백색 하나로 10년 비전을 장면 단위로 구성한 키노트입니다.",
-      scheme:"dark", formality:"high", density:"medium", slides:10,
-      mood:["시네마틱","장엄한","절제된","서사적","확신 있는"],
-      occasion:["창업자 비전 발표","중장기 전략 선포","전략 파트너 설명회","임직원 타운홀","투자 유치 키노트"],
-      shots:[1, 4, 8], hasPrompt:true},
-    // 브랜드와 크리에이티브 제안
-    {slug:"forest-green", name:"브랜드 전략 제안", nameEn:"Brand Strategy Proposal",
-      tagline:"위에서 내려다본 전나무 숲과 등고선 위에 노란 우듬지 하나로 결론을 짚어 주는 디자인입니다.",
-      scheme:"mixed", formality:"medium-high", density:"medium", slides:17,
-      mood:["유기적인","사려 깊은","따뜻한","문학적인","자연적인"],
-      occasion:["지속가능성 브랜드","웰니스 브랜드","아웃도어 / 자연 제품","와이너리·레스토랑"],
-      shots:[1,4,8]},
-    {slug:"black-yellow", name:"브랜드 리뉴얼 제안", nameEn:"Rebrand Proposal",
-      tagline:"먹색과 종이빛 장에 꿀빛 노랑 하나로 강조하고, 비중과 개수를 육각형 벌집 칸으로 세어 읽는 제안서입니다.",
-      scheme:"dark", formality:"medium", density:"high", slides:18,
-      mood:["일렉트릭","대담한","그래픽","디자인 주도","고대비"],
-      occasion:["디자인 스튜디오 크레덴셜","에이전시 피치","브랜드 쇼케이스","패션·스니커 브랜드"],
-      shots:[1,4,8]},
-    {slug:"jogakbo", name:"사업 제안서", nameEn:"Business Proposal",
-      tagline:"문제의 비중, 과업 범위, 비용을 조각보의 조각 넓이로 정확히 그려 고객사와 경영진의 결정을 돕는 사업 제안서입니다.",
-      scheme:"light", formality:"high", density:"medium", slides:10,
-      mood:["단정한","따뜻한","정교한","신뢰감 있는","선명한"],
-      occasion:["고객사 사업 제안","경영진 투자 승인 요청","컨설팅과 시스템 구축 제안","입찰 제안 발표","신규 과제 예산 요청"],
-      shots:[1,3,7]},
-    {slug:"paper-mobile", name:"크리에이티브 전략 제안", nameEn:"Creative Strategy Proposal",
-      tagline:"종이 조각의 넓이로 금액을, 막대의 받침점으로 비중을 보여 주는 브랜드와 콘텐츠 전략 제안서입니다.",
-      scheme:"light", formality:"medium", density:"medium", slides:10,
-      mood:["차분한","균형 잡힌","조형적인","여유 있는","따뜻한"],
-      occasion:["브랜드 전략 제안","콘텐츠 예산 재배분","마케팅 대안 비교","연간 크리에이티브 계획","팀 역할 재배치"],
-      shots:[1,7,5]},
-    {slug:"street-banner", name:"캠페인 결과 발표", nameEn:"Campaign Results Deck",
-      tagline:"가로등 사이에 매단 천의 폭으로 채널별 도달, 예산, 전환율을 비교하고 다음 캠페인 예산을 승인받는 결과 보고서입니다.",
-      scheme:"mixed", formality:"medium", density:"medium", slides:10,
-      mood:["활기찬","대담한","또렷한","현장감 있는","친근한"],
-      occasion:["마케팅 캠페인 결과 보고","사회 캠페인 성과 공유","채널별 예산 재배분 회의","지역 행사와 홍보 결과 발표","다음 캠페인 계획 승인"],
-      shots:[1,6,5]},
-    {slug:"olive-modern", name:"제품 출시 리뷰", nameEn:"Product Launch Review",
-      tagline:"밝은 올리브 바탕에 자두색 하나로 강조하고, 펼친 포장 상자의 면과 칸으로 값을 읽는 제품 출시 리뷰입니다.",
-      scheme:"light", formality:"medium", density:"high", slides:17,
-      mood:["웜 모던","사려 깊은","촉각적인","미드센추리"],
-      occasion:["디자인 스튜디오 크레덴셜","건축·인테리어 브랜드","세라믹·공예 브랜드"],
-      shots:[1,4,8]},
-    {slug:"soft-neumorph", name:"UX 디자인 리뷰", nameEn:"UX Design Review",
-      tagline:"청회색 바탕에 양각과 음각 그림자로 입체감을 표현한 촉각형 디자인입니다.",
-      scheme:"light", formality:"medium-high", density:"medium", slides:10,
-      mood:["부드러운","촉각적인","현대적인","정제된","디지털"],
-      occasion:["프로덕트 디자인 리뷰","디자인 시스템 발표","테크 제품 런칭","UX 리서치 공유","스타트업 피치"],
-      shots:[1,3,7]},
-    // 결산과 유통
-    {slug:"moon-almanac", name:"월별 연간 리뷰", nameEn:"Month-by-Month Annual Review",
-      tagline:"달의 밝은 면적으로 달성률을 표시해, 열두 달의 실적과 원인을 돌아보고 다음 해 계획을 정하는 연간 리뷰입니다.",
+      occasion:["분기 실적 이사회 보고","다음 분기 목표와 비용 의결","투자자 정기 보고","월간 경영 실적 공유","사업 계획 대비 실적 점검"],
+      shots:[1,9,11]},
+    {slug:"calm-classic", name:"연간 전략과 투자 승인", nameEn:"Annual Strategy",
+      tagline:"연간 실적부터 투자 회수까지 한 번에 승인받는 보고서로, 서랍의 칸 수와 길이가 금액입니다.",
+      scheme:"light", formality:"high", density:"high", slides:18,
+      mood:["차분한","단단한","정돈된"],
+      occasion:["연간 전략 보고","이사회 안건","경영회의 보고","투자 심의","중기 계획"],
+      shots:[1,14,4]},
+    {slug:"receipt-review", name:"연간 손익 리뷰", nameEn:"Annual P&L Review",
+      tagline:"이익이 왜 줄고 늘었는지 항목별로 밝히고 개선안 승인을 받는 덱으로, 금액을 영수증 길이로 잽니다.",
+      scheme:"light", formality:"medium", density:"high", slides:10,
+      mood:["투명한","담백한","꼼꼼한","또렷한","차분한"],
+      occasion:["연간 경영 리뷰","분기 실적 보고","비용 구조 점검","수익성 개선 회의","거래처별 손익 보고"],
+      shots:[1,3,6]},
+    {slug:"moon-almanac", name:"연간 매출 결산과 다음 해 계획", nameEn:"Annual Sales Review",
+      tagline:"한 해 실적이 목표에 얼마나 모자랐는지 달의 밝은 면적으로 보여 주고, 원인과 다음 해 계획을 보고하는 자료입니다.",
       scheme:"dark", formality:"high", density:"medium", slides:10,
       mood:["고요한","깊이 있는","서정적인","정밀한","기록적인"],
       occasion:["연간 실적 리뷰","차년도 사업계획 보고","연말 경영회의","월별 목표 달성 점검","전사 연간 회고"],
-      shots:[1,3,5]},
-    {slug:"receipt-review", name:"영수증형 경영 리뷰", nameEn:"Receipt-style Business Review",
-      tagline:"매출, 비용, 이익을 항목별 영수증으로 정리해 금액의 크기를 종이 길이로 보여 주는 경영 보고서입니다.",
-      scheme:"light", formality:"medium", density:"high", slides:10,
-      mood:["투명한","담백한","꼼꼼한","또렷한","경쾌한"],
-      occasion:["연간 경영 리뷰","분기 실적 보고","비용 구조 점검","수익성 개선 회의","거래처별 손익 보고"],
-      shots:[1,3,5]},
-    {slug:"fabric-swatch", name:"패션 리테일 리포트", nameEn:"Fashion Retail Report",
-      tagline:"품목군마다 정해진 원단 무늬와 견본의 크기로 시즌 판매, 매장, 재고를 보여 주고 다음 시즌 발주를 제안하는 보고서입니다.",
+      shots:[1,8,10]},
+    {slug:"fabric-swatch", name:"시즌 판매 결산과 발주안", nameEn:"Season Sales and Orders",
+      tagline:"시즌 판매와 재고를 품목별로 따져 다음 발주 예산을 승인받는 보고서로, 견본의 크기가 값입니다.",
       scheme:"light", formality:"high", density:"high", slides:10,
       mood:["촉감 있는","정교한","차분한","실무적인","단단한"],
       occasion:["의류 브랜드 시즌 결산","다음 시즌 발주 승인","품목군별 재고 점검","매장 효율 보고","상품기획 회의"],
-      shots:[1,4,6]},
-    // 제품과 게임
-    {slug:"board-game", name:"게임 서비스 발표", nameEn:"Game Service Deck",
-      tagline:"칸이 이어진 말판 위에서 이용자 잔존은 말의 수로, 일정은 칸 이동으로 읽게 하는 게임과 콘텐츠 서비스 성과 보고서입니다.",
+      shots:[1,3,6]},
+    {slug:"infra-ledger", name:"펀드 운용 보고서", nameEn:"Fund Report",
+      tagline:"출자자에게 자산별 실적을 보고할 때, 투자금만큼 넓은 방으로 수익과 공실을 보여 줍니다.",
+      scheme:"light", formality:"high", density:"high", slides:10,
+      mood:["정밀한","절제된","신뢰감 있는","데이터 중심","건축적인"],
+      occasion:["출자자 연례 총회","인프라와 부동산 펀드 운용 보고","투자자 반기 보고","자산별 운영 실적 보고","투자위원회 보고"],
+      shots:[1,4,8], hasPrompt:true},
+    // 프로젝트와 업무 개선
+    {slug:"pmo-status", name:"프로젝트 현황과 지연 보고", nameEn:"Project Status Report",
+      tagline:"작업마다 남은 여유와 지연을 줄의 처짐으로 보여 주고, 필요한 결정까지 요청하는 현황 보고서입니다.",
+      scheme:"light", formality:"high", density:"high", slides:11,
+      mood:["단호한","또렷한","긴장감 있는","실무적인","솔직한"],
+      occasion:["프로젝트 지연 보고","프로젝트 운영위원회 보고","월간 현황 보고","시스템 구축 점검 회의","일정 연기와 증액 요청"],
+      shots:[1,3,9], hasPrompt:true},
+    {slug:"binder-note", name:"업무 개선 결과와 확대 승인 보고", nameEn:"Process Improvement",
+      tagline:"시범 운영에서 줄인 시간과 단계를 보고하고 확대 비용을 승인받는 자료로, 값을 속지 두께로 보여 줍니다.",
+      scheme:"light", formality:"high", density:"medium", slides:10,
+      mood:["단정한","실무적인","차분한","묵직한","꼼꼼한"],
+      occasion:["업무 절차 개선 결과 보고","시범 운영 결과와 확대안 승인","부서 생산성 개선 보고","업무 표준화 추진 보고","비용 절감 과제 보고"],
+      shots:[1,7,10]},
+    {slug:"metro-platform", name:"시스템 통합 전환 제안", nameEn:"System Integration Proposal",
+      tagline:"여러 시스템의 연결 구조와 전환 비용, 효과를 경영진에게 제안하는 자료로, 시스템은 역이고 연동은 노선입니다.",
+      scheme:"light", formality:"high", density:"medium", slides:10,
+      mood:["명료한","체계적","차분한","구조적","신뢰감 있는"],
+      occasion:["B2B 플랫폼 제안","시스템 아키텍처 설명","IT 전환 계획 보고","CIO·COO 대상 발표","SaaS 고객 제안"],
+      shots:[1,4,10], hasPrompt:true},
+    {slug:"ticket-workshop", name:"임원 워크숍 결정 사항 보고", nameEn:"Executive Workshop",
+      tagline:"워크숍에서 남긴 과제와 끝낸 과제, 담당과 기한을 보고하는 자료로, 과제 하나를 번호표 한 장으로 그립니다.",
+      scheme:"light", formality:"medium", density:"medium", slides:10,
+      mood:["정돈된","차분한","기록적인","참여적","또렷한"],
+      occasion:["임원 오프사이트 결과 공유","리더십 워크숍 플레이북","전략 워크숍 사전 자료","퍼실리테이션 결과 보고","조직 진단 워크숍"],
+      shots:[1,7,10], hasPrompt:true},
+    {slug:"tray-line", name:"직원 의견과 시범 운영 보고", nameEn:"Employee Pilot Report",
+      tagline:"직원 의견을 모아 고르고 시범 운영한 결과로 확대 승인을 받는 덱으로, 의견 하나를 컵 하나로 셉니다.",
+      scheme:"light", formality:"medium", density:"medium", slides:10,
+      mood:["따뜻한","정돈된","참여적","담백한","친근한"],
+      occasion:["직원 의견 수렴 워크숍","사내 복지와 시설 개선","시범 운영 결과 보고","개선 과제 확대 승인 요청","아이디어 투표와 선정 회의"],
+      shots:[1,4,7]},
+    // 시장과 데이터 리포트
+    {slug:"figure-report", name:"산업 분석 리포트", nameEn:"Industry Analysis Report",
+      tagline:"시장 규모와 성장, 가격과 전망을 열 폭 병풍의 높이로 견주어 보는 시장 분석 리포트입니다.",
+      scheme:"light", formality:"high", density:"medium", slides:10,
+      mood:["선명한","단단한","한국적인","분석적인","자신 있는"],
+      occasion:["시장 조사 발표","산업 전망 보고","신사업 타당성 검토","고객 조사 결과 공유","리서치 구독 자료"],
+      shots:[1,4,6], hasPrompt:true},
+    {slug:"strata-report", name:"시장 규모와 전망 리포트", nameEn:"Market Size Report",
+      tagline:"시장이 무엇으로 얼마나 커졌는지 보고하는 덱으로, 쌓인 층의 두께가 매출입니다.",
+      scheme:"light", formality:"high", density:"medium", slides:12,
+      mood:["정밀한","차분한","데이터 중심","지층 단면 같은","맑고 서늘한"],
+      occasion:["연간 시장 리포트","산업 동향 보고","경영진 데이터 브리핑","수요 전망 보고","전략연구소 정기 시장 보고"],
+      shots:[1,5,8], hasPrompt:true},
+    {slug:"seed-catalog", name:"신사업 투자 배정 제안", nameEn:"Venture Portfolio",
+      tagline:"신사업 후보를 비교해 어디에 얼마를 쓸지 승인받는 자료로, 후보 하나를 식물 한 포기로 그립니다.",
+      scheme:"light", formality:"medium", density:"medium", slides:10,
+      mood:["자연스러운","산뜻한","관찰하는","정교한","차분한"],
+      occasion:["연간 트렌드 보고","신사업 후보 비교","투자심의회 사전 자료","소비자 조사 공유","기술 도입 우선순위 결정"],
+      shots:[1,5,10]},
+    {slug:"switch-grid", name:"핵심 지표와 투자 요청 보고", nameEn:"Key Metrics Report",
+      tagline:"핵심 지표의 목표 충족 여부를 판정하고 예산을 요청하는 보고서로, 켜진 점의 개수가 값입니다.",
+      scheme:"light", formality:"high", density:"medium", slides:10,
+      mood:["정연한","정밀한","차분한","데이터 중심","따뜻한 회색"],
+      occasion:["AI 도입 성과 보고","월간 핵심 지표 보고","경영위원회 투자 요청","디지털 전환 점검","운영 지표 리뷰"],
+      shots:[1,5,2], hasPrompt:true},
+    {slug:"impact-blocks", name:"ESG 성과 보고서", nameEn:"ESG Performance Report",
+      tagline:"ESG와 사회공헌 성과를 목표와 견줄 때, 같은 크기의 블록을 세어 초과와 달성을 보여 줍니다.",
+      scheme:"mixed", formality:"high", density:"high", slides:10,
+      mood:["명료한","단단한","데이터 중심","신뢰감 있는","정직한"],
+      occasion:["ESG 연차 보고","사회공헌 성과 보고","이사회 지속가능경영 보고","재단 연차 보고","안전과 환경 지표 점검"],
+      shots:[1,2,7], hasPrompt:true},
+    // 조사와 교육 자료
+    {slug:"bw-typo", name:"사용자 조사 보고서", nameEn:"User Research Report",
+      tagline:"사용자 조사 결과를 화면을 가르는 흑백 경계로 보여 주고 개선안 승인까지 잇는 보고서입니다.",
+      scheme:"light", formality:"high", density:"high", slides:16,
+      mood:["또렷한","힘 있는","절제된"],
+      occasion:["사용자 조사 보고","설문과 인터뷰 결과 보고","제품 개선안 승인","정책 조사 보고","백서"],
+      shots:[1,3,6]},
+    {slug:"dialogue-log", name:"고객 해지 원인 조사 보고", nameEn:"Churn Interview Report",
+      tagline:"고객 인터뷰와 설문에서 찾은 원인을 보고하고 개선 예산을 요청하는 자료로, 띠의 길이가 값입니다.",
+      scheme:"light", formality:"medium", density:"medium", slides:10,
+      mood:["맑은","또렷한","담백한","대담한","기록적인"],
+      occasion:["고객 인터뷰 결과 보고","설문 조사 결과 공유","해지 원인 분석 보고","고객 경험 개선 제안","서비스 개편 근거 보고"],
+      shots:[1,4,5]},
+    {slug:"navy-library", name:"사내 보고서 작성 교육", nameEn:"Report Writing Course",
+      tagline:"신입사원과 팀장에게 일하는 방법을 단계별로 가르칠 때 쓰는, 책 두께로 재는 교육 자료입니다.",
+      scheme:"mixed", formality:"medium", density:"medium", slides:12,
+      mood:["차분한","친절한","지적인"],
+      occasion:["사내 보고서 작성 교육","신입사원 교육","팀장 교육","업무 절차 교육","사내 연수"],
+      shots:[1,2,12]},
+    // 조직과 사내외 소통
+    {slug:"townhall-letter", name:"전 직원 타운홀 편지", nameEn:"Town Hall Letter",
+      tagline:"전 직원에게 반기 결과와 어려운 소식, 부탁드릴 일을 전하는 덱입니다. 우편 분류함에 꽂힌 봉투 수가 곧 숫자입니다.",
+      scheme:"light", formality:"medium", density:"low", slides:10,
+      mood:["솔직한","차분한","편지 같은","정돈된","책임지는"],
+      occasion:["반기 타운홀","전사 올핸즈","성과급 안내","조직 변경 안내","희망퇴직과 사과 안내(장식 없는 장 사용)"],
+      shots:[1,6,8], hasPrompt:true},
+    {slug:"newsroom-brief", name:"사내 소식과 전 직원 안내", nameEn:"Company News",
+      tagline:"회사 소식과 일정을 전 직원에게 알리는 자료로, 신문 글줄의 수로 실적과 변화를 세어 보여 줍니다.",
+      scheme:"light", formality:"medium", density:"medium", slides:10,
+      mood:["다정한","또렷한","활기찬","담백한","가까운"],
+      occasion:["월간 사내 소식","전 직원 공지","운영 일정 안내","실적 공유","새 동료 소개"],
+      shots:[1,6,9], hasPrompt:true},
+    {slug:"sand-diagram", name:"조직 진단 보고서", nameEn:"Organization Diagnosis",
+      tagline:"조직이나 업무의 병목을 진단할 때, 기다린 시간을 모래알로 쌓아 어디에 쌓였는지 보여 줍니다.",
+      scheme:"mixed", formality:"high", density:"medium", slides:12,
+      mood:["차분한","정밀한","따뜻한","진단적","절제된"],
+      occasion:["조직 진단 보고","변화 관리 제안","결재와 업무 절차 개선안","인사 제도 개편 보고","경영위원회 보고"],
+      shots:[1,5,2], hasPrompt:true},
+    {slug:"isotype-review", name:"인력 계획과 퇴직 공백 보고", nameEn:"Workforce Plan",
+      tagline:"퇴직과 채용, 남는 빈자리를 근무 명찰판으로 세어 보여 주고 대책을 요청하는 인력 보고서입니다.",
+      scheme:"light", formality:"high", density:"medium", slides:10,
+      mood:["묵직한","현장감 있는","정직한","또렷한","차분한"],
+      occasion:["인력 계획 보고","정년 퇴직 대응","채용 계획 승인","정원 조정 회의","전환 배치 보고"],
+      shots:[1,2,5], hasPrompt:true},
+    {slug:"type-block", name:"채용 설명회 포스터", nameEn:"Recruiting Session",
+      tagline:"구직자에게 하루의 일과 보상, 지원 일정을 알리는 채용 설명회 덱으로, 활자 한 칸이 일정한 양을 나타냅니다.",
+      scheme:"dark", formality:"medium", density:"low", slides:10,
+      mood:["대담한","단단한","또렷한","따뜻한","고전적인"],
+      occasion:["채용 설명회","회사 소개","신입 사원 환영","교육 과정 설명회","비전 선포"],
+      shots:[1,4,7]},
+    {slug:"overlay-brief", name:"주민 설명회 자료", nameEn:"Public Briefing",
+      tagline:"주민에게 바뀌는 것을 설명할 때, 지금 모습 위에 계획을 포개 좋은 변화와 피해를 함께 보여 줍니다.",
+      scheme:"light", formality:"high", density:"medium", slides:12,
+      mood:["차분한","공적인","솔직한","설명적인","정돈된"],
+      occasion:["주민 설명회","의회와 지자체 보고","가맹점주 설명회","공사와 이전 안내","정책 변경 안내"],
+      shots:[1,5,9], hasPrompt:true},
+    // 투자 유치
+    {slug:"roadshow-tape", name:"투자 유치 설명회 발표", nameEn:"IR Roadshow",
+      tagline:"투자자에게 매출 성장, 회수 기간, 남은 모집액을 설명하는 자료로, 눈금 하나가 1억 원이나 한 달이 됩니다.",
+      scheme:"mixed", formality:"medium", density:"medium", slides:12,
+      mood:["차분한 자신감","정밀한","숫자 중심","기록하는","단정한"],
+      occasion:["시리즈 A~C 투자 유치","IR 로드쇼","투자심의위원회 발표","데모데이","주주 업데이트"],
+      shots:[1,3,12], hasPrompt:true},
+    {slug:"chapter-pitch", name:"투자 유치 피치", nameEn:"Fundraising Pitch",
+      tagline:"투자자에게 금액과 쓸 곳, 회수 조건을 설명할 때, 열쇠 날의 높이로 숫자를 보여 주는 투자 유치 자료입니다.",
+      scheme:"light", formality:"medium", density:"medium", slides:11,
+      mood:["밝은","명료한","숫자 중심","단단한","초기 단계"],
+      occasion:["시드에서 시리즈 A 투자 유치","투자자 미팅","데모데이","정부 지원사업 발표","사내 신사업 심의"],
+      shots:[1,5,8], hasPrompt:true},
+    {slug:"climb-wall", name:"신규 서비스 투자 유치 발표", nameEn:"Demo Day Pitch",
+      tagline:"투자자나 심의위원에게 문제, 성과, 시장, 요청 금액을 짧게 발표하는 자료로, 높이와 넓이가 값입니다.",
       scheme:"mixed", formality:"medium", density:"medium", slides:10,
-      mood:["선명한","경쾌한","입체적인","친근한","또렷한"],
-      occasion:["게임 출시 성과 보고","퍼블리셔 정기 보고","콘텐츠 서비스 운영 계획 승인","이용자 잔존율 개선 제안","시즌 일정과 예산 의결"],
+      mood:["대담한","힘 있는","입체적인","단단한","또렷한"],
+      occasion:["데모데이 발표","시드 투자 유치","창업 경진대회","액셀러레이터 최종 발표","신사업 투자 심의"],
+      shots:[1,6,10]},
+    // 키노트와 비전
+    {slug:"keynote-mono", name:"신제품 출시 키노트", nameEn:"Product Launch Keynote",
+      tagline:"신제품이 고객의 시간을 어떻게 바꾸는지 무대에서 발표하는 자료입니다. 조명이 비춘 바닥의 폭으로 비중과 시간을 보여 줍니다.",
+      scheme:"mixed", formality:"high", density:"low", slides:10,
+      mood:["절제된","무대형","선언적","극적인","자신감 있는"],
+      occasion:["신제품 출시 발표","새 서비스 공개","고객 행사 기조연설","전략 전환 선포","신년 키노트"],
+      shots:[1,5,4], hasPrompt:true},
+    {slug:"vista-cinema", name:"10년 비전과 공동투자 제안", nameEn:"Ten Year Vision",
+      tagline:"10년 비전을 발표하고 함께 투자할 파트너를 구하는 자료입니다. 검은 띠 사이로 열린 높이가 금액이고, 마지막에 화면이 가득 열립니다.",
+      scheme:"dark", formality:"high", density:"medium", slides:11,
+      mood:["장엄한","서사적","따뜻한","절제된","확신 있는"],
+      occasion:["창업자 비전 발표","전략 파트너 투자 설명회","중장기 전략 선포","대규모 설비 투자 발표","창립 기념 행사"],
+      shots:[1,8,11], hasPrompt:true},
+    // 제안과 마케팅
+    {slug:"jogakbo", name:"사업 범위와 비용 제안", nameEn:"Scope and Cost Proposal",
+      tagline:"고객사나 경영진에게 문제의 크기, 과업 범위, 비용을 제안하고 결정을 받는 자료로, 조각 넓이가 값입니다.",
+      scheme:"light", formality:"high", density:"medium", slides:10,
+      mood:["단정한","따뜻한","정교한","신뢰감 있는","선명한"],
+      occasion:["고객사 사업 제안","경영진 투자 승인 요청","컨설팅과 시스템 구축 제안","입찰 제안 발표","신규 과제 예산 요청"],
+      shots:[1,3,10]},
+    {slug:"forest-green", name:"광고 예산 전환 제안", nameEn:"Ad Budget Shift",
+      tagline:"광고 예산을 어디로 옮길지 나무 수로 세어 보이고 이익과 멈출 조건까지 담는 제안서입니다.",
+      scheme:"mixed", formality:"medium-high", density:"medium", slides:13,
+      mood:["깊은 숲 같은","차분한","단단한"],
+      occasion:["광고 예산 전환 제안","마케팅 예산 재배분","커뮤니티 확대 승인","시범 사업 확대 보고","경영회의 승인 요청"],
+      shots:[1,6,8]},
+    {slug:"black-yellow", name:"브랜드 리뉴얼 제안", nameEn:"Brand Renewal Proposal",
+      tagline:"브랜드 리뉴얼을 제안할 때 문제, 인력, 비용을 벌집 칸으로 세어 보여 주는 제안서입니다.",
+      scheme:"dark", formality:"medium", density:"high", slides:13,
+      mood:["선명한","단단한","그래픽적인"],
+      occasion:["브랜드 리뉴얼 제안","리브랜딩 경쟁 제안","디자인 용역 제안","캠페인 제안"],
+      shots:[1,6,12]},
+    {slug:"paper-mobile", name:"마케팅 예산 재배분 제안", nameEn:"Marketing Budget Balance",
+      tagline:"정해진 예산을 어디로 옮길지 승인받는 제안서로, 종이 조각의 넓이가 금액이고 받침점이 비중입니다.",
+      scheme:"light", formality:"medium", density:"medium", slides:10,
+      mood:["차분한","균형 잡힌","조형적인","여유 있는","따뜻한"],
+      occasion:["마케팅 예산 재배분","콘텐츠와 광고비 조정","연간 예산 배분 회의","대안 비교와 승인 요청","인력과 역할 재배치"],
+      shots:[1,4,8]},
+    {slug:"olive-modern", name:"신제품 90일 보고", nameEn:"90-Day Launch Review",
+      tagline:"신제품 90일 실적을 점검하고 판매처 확대 승인을 요청하는, 펼친 포장 상자의 면으로 재는 보고서입니다.",
+      scheme:"light", formality:"medium", density:"high", slides:14,
+      mood:["싱그러운","정돈된","손에 잡히는"],
+      occasion:["신제품 출시 90일 점검","판매처 확대 승인","설비 증설 승인","출시 후 성과 보고"],
       shots:[1,3,8]},
-    {slug:"vending-catalog", name:"제품 카탈로그", nameEn:"Product Catalog",
-      tagline:"자판기 진열창의 칸 위치, 선반 높이, 남은 상품 개수로 신제품 라인업과 가격, 판매 반응을 보여 주는 제품 카탈로그입니다.",
+    {slug:"street-banner", name:"캠페인 결과와 예산 재배분", nameEn:"Campaign Results",
+      tagline:"캠페인 성과를 채널별로 비교하고 다음 예산을 승인받는 보고서로, 거리에 건 현수막의 폭이 값입니다.",
+      scheme:"mixed", formality:"medium", density:"medium", slides:10,
+      mood:["활기찬","대담한","또렷한","현장감 있는","친근한"],
+      occasion:["마케팅 캠페인 결과 보고","사회 캠페인 성과 공유","채널별 예산 재배분 회의","지역 행사와 홍보 결과 발표","다음 캠페인 계획 승인"],
+      shots:[1,6,7]},
+    {slug:"vending-catalog", name:"신제품 출시와 발주 제안", nameEn:"Launch and Order Plan",
+      tagline:"신제품의 가격과 시범 판매 결과를 보이고 발주를 요청하는 자료로, 제품을 자판기 선반에 놓아 비교합니다.",
       scheme:"light", formality:"medium", density:"medium", slides:10,
       mood:["산뜻한","정돈된","친근한","또렷한","실용적인"],
       occasion:["신제품 라인업 설명회","유통사 입점 상담","출시 승인 회의","가격 정책 보고","상품 기획 보고"],
-      shots:[1,6,3]}
+      shots:[1,5,10]},
+    {slug:"soft-neumorph", name:"화면 개편 리뷰", nameEn:"Interface Redesign Review",
+      tagline:"앱 화면을 바꾸기 전과 뒤를 견줄 때 씁니다. 실패율은 단추가 눌린 깊이로, 사람 수는 돌기 하나하나로 보여 줍니다.",
+      scheme:"light", formality:"medium", density:"medium", slides:9,
+      mood:["차분한","촉각적인","절제된","정직한","디지털"],
+      occasion:["화면 개편 리뷰","사용성 테스트 보고","시범 적용 결과 보고","디자인 시스템 승인","제품 출시 심의"],
+      shots:[1,2,5]},
+    {slug:"board-game", name:"출시 성과와 운영 전환 보고", nameEn:"Launch to Live Service",
+      tagline:"출시 뒤 남은 사람과 매출을 보고하고 다음 운영 예산을 승인받는 자료로, 말판의 칸과 말이 값입니다.",
+      scheme:"mixed", formality:"medium", density:"medium", slides:10,
+      mood:["선명한","경쾌한","입체적인","친근한","또렷한"],
+      occasion:["게임 출시 성과 보고","퍼블리셔 정기 보고","콘텐츠 서비스 운영 계획 승인","이용자 잔존율 개선 제안","시즌 일정과 예산 의결"],
+      shots:[1,3,9]},
   ];
 
   // 용도 묶음. TEMPLATES의 순서가 곧 묶음 순서라서, 각 묶음의 첫 템플릿만 적는다. words는 검색에만 쓰는 비슷한 말이다.
   const GROUPS = [
-    {key:'strategy', title:'전략과 경영 보고', first:'consulting-deck', words:'전략과 경영 보고 기획안 품의 보고서'},
-    {key:'board', title:'이사회와 리스크', first:'horizon-board', words:'이사회와 리스크 투자안 투자 승인 품의 결재 의결 안건'},
-    {key:'result', title:'실적과 운영 숫자', first:'quarter-trace', words:'실적과 운영 숫자 매출 결산 월간 주간 보고'},
-    {key:'data', title:'데이터 리서치 리포트', first:'figure-report', words:'데이터 리서치 리포트 통계 시장 조사 분석'},
-    {key:'research', title:'문서형 리서치와 에세이', first:'bw-typo', words:'문서형 리서치와 에세이 논문 교육 강의'},
-    {key:'people', title:'조직과 사내 소통, 워크숍', first:'sand-diagram', words:'조직과 사내 소통, 워크숍 인사 채용 교육 전사'},
-    {key:'ir', title:'투자 유치와 IR 피치', first:'roadshow-tape', words:'투자 유치와 IR 피치 투자자 사업계획서 스타트업'},
-    {key:'keynote', title:'키노트와 비전', first:'keynote-mono', words:'키노트와 비전 연설 신년사 컨퍼런스'},
-    {key:'brand', title:'브랜드와 크리에이티브 제안', first:'forest-green', words:'브랜드와 크리에이티브 제안서 마케팅 캠페인 광고 영업 제안'},
-    {key:'closing', title:'결산과 유통', first:'moon-almanac', words:'결산과 유통 연간 매출 리테일 패션'},
-    {key:'product', title:'제품과 게임', first:'board-game', words:'제품과 게임 카탈로그 서비스'},
+    {key:'strategy', title:'전략과 경영 보고', first:'consulting-deck', words:'전략 기획안 품의 보고서'},
+    {key:'board', title:'이사회와 리스크', first:'horizon-board', words:'이사회 투자안 투자 승인 품의 결재 의결 안건'},
+    {key:'result', title:'실적과 결산', first:'quarter-trace', words:'실적 매출 결산 보고'},
+    {key:'project', title:'프로젝트와 업무 개선', first:'pmo-status', words:'업무 개선 과제 실무 보고'},
+    {key:'data', title:'시장과 데이터 리포트', first:'figure-report', words:'시장 통계 조사 분석'},
+    {key:'research', title:'조사와 교육 자료', first:'bw-typo', words:'조사 연구'},
+    {key:'people', title:'조직과 사내외 소통', first:'townhall-letter', words:'사내 소통 안내'},
+    {key:'ir', title:'투자 유치', first:'roadshow-tape', words:'투자 유치 투자자 IR 피치 사업계획서 스타트업 벤처'},
+    {key:'keynote', title:'키노트와 비전', first:'keynote-mono', words:'키노트 연설 발표 컨퍼런스'},
+    {key:'brand', title:'제안과 마케팅', first:'jogakbo', words:'제안 제안서 마케팅'},
   ];
   let groupAt = GROUPS[0];
   TEMPLATES.forEach(t => { groupAt = GROUPS.find(g => g.first === t.slug) || groupAt; t.group = groupAt; });
@@ -598,24 +622,31 @@
   };
 
   const formalityLabelKo = {
-    low: '캐주얼',
-    medium: '중간',
-    high: '정중',
+    low: '편한 자리',
+    medium: '두루 쓰는 자리',
+    high: '격식 있는 자리',
   };
 
   const grid = document.getElementById('grid');
   const visibleCountEl = document.getElementById('visibleCount');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sameWord = (x) => x.replace(/임원\s*회의/g, '경영회의').replace(/워크샵/g, '워크숍').replace(/사업\s*계획|경영\s*계획|(내년|차년도|새해)\s*(사업\s*)?계획/g, '사업계획').replace(/프리젠테이션/g, '프레젠테이션');
+  const squeeze = (x) => sameWord(x.toLowerCase()).replace(/[\s·,]+/g, '');
   const thumb = (t, s) => `./assets/thumbs/${t.slug}-${s}.webp`;
 
-  // 별명도 검색에 넣는다
+  // 별명은 검색에, 맞지 않는 자리는 상세 창에 쓴다
+  const politely = (x) => x.replace(/무거움(?=\.|$)/g, '무겁습니다').replace(/음(?=\.|$)/g, '습니다').replace(/함(?=\.|$)/g, '합니다').replace(/임(?=\.|$)/g, '입니다').replace(/고름(?=\.|$)/g, '고릅니다');
   fetch('./index.json').then(r => r.json()).then(j => (j.templates || []).forEach(t => {
     const i = TEMPLATES.findIndex(x => x.slug === t.slug);
-    if (cards[i]) cards[i].dataset.search += ' ' + (t.aliases || []).join(' ').toLowerCase();
+    if (!cards[i]) return;
+    TEMPLATES[i].best = politely(t.best_for || '');
+    TEMPLATES[i].avoid = politely(t.avoid_for || '');
+    cards[i].dataset.search += '|' + squeeze((t.aliases || []).join('|'));
   })).catch(() => {});
 
   // -------- 첫 화면: 점 50개는 charts/index.json의 차트 --------
   fetch('./charts/index.json').then(r => r.json()).then(j => j.charts).catch(() => []).then(charts => {
+    chartList = charts;
     startDuo({
       sheets: TEMPLATES.map(t => ({ src: thumb(t, t.shots[0]), name: t.name })),
       dots: charts,
@@ -680,12 +711,12 @@
     card.tabIndex = 0;
     card.setAttribute('role', 'button');
     card.setAttribute('aria-label', `${t.name} 자세히 보기`);
-    card.dataset.search = [t.name, t.nameEn, t.tagline, ...(t.mood || []), ...(t.occasion || []), t.group.words, schemeWords[t.scheme]].join(' ').toLowerCase();
+    card.dataset.search = [t.name, t.nameEn, t.tagline, ...(t.mood || []), ...(t.occasion || []), t.group.words, schemeWords[t.scheme]].map(squeeze).join('|');
     card.innerHTML = `
       <div class="card-frame">${t.shots.map((s, n) => `<img class="${n ? '' : 'is-active'}" loading="lazy" src="${thumb(t, s)}" alt="${t.name} 슬라이드 ${s}" />`).join('')}</div>
       <div class="card-pager" aria-hidden="true">${t.shots.map((_, n) => `<span class="${n ? '' : 'is-active'}"></span>`).join('')}</div>
       <h4 class="card-name">${t.name}</h4>
-      <p class="card-meta">${t.slides}장 · 격식 ${formalityLabelKo[formalityBucket(t.formality)]}</p>
+      <p class="card-meta">${t.slides}장 · ${formalityLabelKo[formalityBucket(t.formality)]}</p>
       <p class="card-tagline">${t.tagline}</p>`;
     const frame = card.querySelector('.card-frame');
     const imgs = [...card.querySelectorAll('img')], bars = [...card.querySelectorAll('.card-pager span')];
@@ -717,28 +748,93 @@
 
   const empty = document.createElement('p');
   empty.className = 'empty hidden';
-  empty.textContent = '맞는 템플릿이 없습니다. 다른 검색어나 필터를 골라 보세요.';
+  empty.innerHTML = '맞는 템플릿이 없습니다.<span class="empty-near"></span><button class="btn btn-ghost" type="button">조건 지우기</button>';
+  empty.querySelector('button').addEventListener('click', clearFilters);
   grid.appendChild(empty);
+
+  // 같은 갈래에서 바로 옆에 놓인 둘을 비슷한 템플릿으로 권한다
+  function neighbors(t) {
+    const kin = TEMPLATES.filter(x => x.group === t.group), at = kin.indexOf(t);
+    return [1, 2].map(k => kin[(at + k) % kin.length]).filter((x, i, all) => x !== t && all.indexOf(x) === i);
+  }
 
   // -------- FILTERS --------
   const state = { scheme: 'all', group: 'all', q: '' };
   // 띄어 쓴 낱말은 모두 들어맞아야 한다. 어느 템플릿에나 해당하는 말(PPT, 템플릿)은 빼고 찾는다.
-  const queryWords = (q) => q.split(/\s+/).filter(w => w && !/^(ppt|pptx|파워포인트|슬라이드|템플릿|발표자료)$/.test(w));
+  // 붙여 쓴 말(이사회보고)도 띄어 쓴 말과 같게 찾는다.
+  const queryWords = (q) => sameWord(q.replace(/m\s*&\s*a/gi, '인수합병')).replace(/(원가|비용)\s*절감/g, '원가절감').replace(/(고객|소비자)\s*(불만|클레임)/g, '고객불만').replace(/경쟁사?\s*(비교|분석)?(?=\s|$)/g, '경쟁사').replace(/해외\s*진출|글로벌\s*진출/g, '해외진출').replace(/전년\s*대비/g, '전년대비').replace(/중대\s*재해/g, '중대재해').replace(/회사\s*소개서?/g, '회사소개').replace(/재발\s*방지/g, '재발방지').replace(/([가-힣]{2,})(보고서|보고|발표|회의)(?=\s|$)/g, '$1 $2').split(/\s+/).map(w => w.replace(/(하는|하기|했다|했어요?|합니다|해야|받아야|스러운|스럽게|하게|에서|으로|에게)$/, '') || w).filter(w => w && !/^(ppt|pptx|파워포인트|슬라이드|템플릿|발표자료|자료|내일|오늘|모레|이번|이번주|다음주|급한|급|빨리|함|한다|해요|만들|만들어|만들어줘|필요한|필요|위한|관련|용|좋은|쓸|왜|좀|제일|가장)$/.test(w));
+
+  // 경영자가 쓰는 말을 템플릿 설명에 있는 말로 잇는다. 왼쪽 낱말로 찾으면 오른쪽 낱말도 함께 찾는다.
+  const LIKE = [
+    ['사과 사과문 사고 안전사고 재발방지 위기 장애', '리스크 전직원타운홀'], ['감원 희망퇴직 구조조정', '전직원타운홀'], ['벤처 엔젤', '스타트업 벤처'], ['지연 지체 연기', '지연 진척 pmo'],
+    ['교육 연수 강의 강연 특강 세미나 신입 온보딩 매뉴얼', '교육'], ['채용 구직 리크루팅', '채용'], ['공지 안내 사내공지', '타운홀 뉴스레터'],
+    ['주주총회 주총', '이사회 의결'], ['주간회의 주간보고 주간 주례 월례', '주간 월간 진척'], ['회사소개', '제안서 투자유치'],
+    ['제조 공장 생산 현장 품질', '원인분석 현장 공정'], ['원가 비용 손익 영업이익 이익 수익성', '실적 손익 결산'], ['매출 판매 영업', '실적 영업 매출'],
+    ['예산 투자안 품의 결재 승인', '승인 의결 결재'], ['조직개편 인사 인력', '조직 인사 인력'], ['신년사 비전선포 시무식', '키노트 비전 신년사'],
+    ['신사업 사업계획 중장기', '전략 사업계획 신사업'], ['프로젝트 진척 일정 pmo', '프로젝트 진척 pmo'], ['고객 소비자 설문 인터뷰', '고객 리서치 인터뷰'],
+    ['트렌드 동향 전망 시장', '시장 트렌드 전망'], ['회의 임원회의 경영회의', '경영회의 경영진'], ['시스템 it 전산 플랫폼 ai', '플랫폼 시스템 it ai'],
+    ['kpi okr 핵심지표 성과지표', '핵심지표 월간지표 달성률'], ['원가절감', '손익 업무효율화 수익성'], ['경쟁사', '시장분석 산업분석 영업'], ['고객불만 클레임 voc', '해지 고객조사'],
+    ['인수합병 인수 합병 매각', '컨설팅 의결'], ['해외진출', '시장규모 신사업 중장기'], ['임금 급여 연봉 보상', '인력계획 전직원타운홀'], ['중대재해 산재', '리스크 전직원타운홀'], ['전년대비 전년', '분기실적 연간'],
+    ['임원 대표이사 대표 사장 상사 본부장', '경영회의 경영진 이사회'], ['하락 감소 부진 악화 떨어진 줄었나', '하락 감소 원인'], ['충원 신규채용 증원', '채용 인력계획'],
+    ['심플 미니멀 단순 간단 simple', '간결한 담백한 절제된'], ['깔끔 깨끗 정갈', '정돈된 단정한 담백한'], ['고급 세련 럭셔리 프리미엄', '절제된 정교한 묵직한'], ['화려 튀 강렬 눈에띄 임팩트', '대담한 선명한 극적인'],
+    ['귀여 재미 재밌 발랄', '경쾌한 활기찬 친근한'], ['전문 프로페셔널 진지 격식', '신뢰감있는 격식있는 분석적'], ['부드러 포근', '따뜻한 다정한'],
+    ['감사 컴플라이언스', '리스크 감사 통제'], ['제안서 수주 입찰', '제안'], ['신제품 출시 런칭', '출시 신제품'], ['캠페인 광고 홍보', '캠페인 마케팅'],
+  ].map(([from, to]) => [from.split(' '), to.split(' ')]);
+  const alike = (w) => [w, ...LIKE.filter(([from]) => from.some(f => w === f || (f.length > 1 && w.startsWith(f)))).flatMap(([, to]) => to)];
+  const heads2 = (w) => Array.from({ length: Math.max(1, w.length - 1) }, (_, i) => w.slice(i, i + 2));
+
+  // 조건을 다 채우는 것이 없을 때, 검색어와 가장 가까운 셋을 권한다
+  function nearest(words) {
+    const parts = words.flatMap(w => [...alike(w), ...heads2(w)]);
+    return cards.map((c, i) => [parts.filter(x => c.dataset.search.includes(x)).length
+      + (state.group !== 'all' && c.dataset.group === state.group ? 3 : 0) + (state.scheme !== 'all' && c.dataset.scheme === state.scheme ? 1 : 0), i])
+      .filter(([n]) => n > 0).sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, 3).map(([, i]) => i);
+  }
+  function clearFilters() {
+    document.getElementById('searchInput').value = '';
+    state.q = '';
+    state.scheme = state.group = 'all';
+    document.querySelectorAll('.filter-group .chip').forEach(c => {
+      c.classList.toggle('is-active', c.dataset.value === 'all');
+      c.setAttribute('aria-pressed', String(c.dataset.value === 'all'));
+    });
+    applyFilter();
+  }
 
   function applyFilter() {
     let visible = 0;
     const words = queryWords(state.q);
-    cards.forEach(card => {
+    // 낱말 그대로 맞는 것이 하나도 없을 때만 비슷한 말로 넓힌다
+    const fits = (c, w) => c.dataset.search.includes(w);
+    const exact = cards.some(c => words.every(w => fits(c, w)));
+    // 모든 낱말에 맞는 것이 없으면 가장 많은 낱말에 맞는 것만 보여 준다. 절반도 못 맞히면 없다고 알린다.
+    const hits = cards.map(c => words.filter(w => exact ? fits(c, w) : alike(w).some(x => fits(c, x))).length);
+    const need = Math.max(Math.ceil(words.length / 2), ...hits);
+    cards.forEach((card, i) => {
       const matchScheme = state.scheme === 'all' || card.dataset.scheme === state.scheme;
       const matchGroup = state.group === 'all' || card.dataset.group === state.group;
-      const matchSearch = words.every(w => card.dataset.search.includes(w));
+      const matchSearch = !words.length || hits[i] >= need;
       const show = matchScheme && matchGroup && matchSearch;
       card.classList.toggle('hidden', !show);
       if (show) visible++;
     });
     visibleCountEl.textContent = visible;
-    Object.entries(heads).forEach(([key, head]) => head.classList.toggle('hidden', !cards.some(c => c.dataset.group === key && !c.classList.contains('hidden'))));
+    Object.entries(heads).forEach(([key, head]) => {
+      const n = cards.filter(c => c.dataset.group === key && !c.classList.contains('hidden')).length;
+      head.classList.toggle('hidden', !n);
+      head.querySelector('span').textContent = n;
+    });
     empty.classList.toggle('hidden', visible > 0);
+    if (!visible) {
+      const near = nearest(words), box = empty.querySelector('.empty-near');
+      box.textContent = near.length ? ' 가까운 템플릿은 다음과 같습니다.' : ' 다른 낱말로 찾아 보세요.';
+      near.forEach(i => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'chip'; b.textContent = TEMPLATES[i].name;
+        b.addEventListener('click', () => openModal(TEMPLATES[i], i));
+        box.appendChild(b);
+      });
+    }
   }
   // 칩을 누르면 남는 카드가 제자리로 미끄러진다
   function filterWithMotion() {
@@ -777,7 +873,11 @@
   // 창을 열면 닫기 버튼으로 초점을 옮기고, Tab이 창 안에서만 돌게 하고, 닫으면 창을 연 자리로 되돌린다.
   const focusStack = [];
   function holdFocus(dialog) {
-    if (!focusStack.some(f => f.dialog === dialog)) focusStack.push({ dialog, back: document.activeElement });
+    if (!focusStack.some(f => f.dialog === dialog)) {
+      focusStack.push({ dialog, back: document.activeElement });
+      // 뒤로 가기로도 창이 닫히도록 방문 기록을 한 칸 쌓는다
+      if (!(dialog === guideModal && guideFromCharts)) history.pushState({ window: focusStack.length }, '');
+    }
     // 창이 나타나는 전환이 끝나기 전에는 초점을 받지 못할 수 있어 두 번 시도한다.
     const close = dialog.querySelector('.modal-close');
     const focus = () => { if (!dialog.contains(document.activeElement)) close.focus({ preventScroll: true }); };
@@ -790,7 +890,14 @@
     const [{ back }] = focusStack.splice(i, 1);
     if (back && back.isConnected) back.focus({ preventScroll: true });
   }
+  // 닫기 단추, 바깥 누르기, Esc는 모두 뒤로 가기와 같은 길로 닫는다
+  const stepBack = () => { if (focusStack.length) history.back(); };
+  addEventListener('popstate', () => {
+    const top = focusStack[focusStack.length - 1];
+    if (top) ({ modal: closeModal, promptModal: closePrompt, guideModal: closeGuide })[top.dialog.id]();
+  });
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') stepBack();
     const top = focusStack[focusStack.length - 1];
     if (e.key !== 'Tab' || !top) return;
     const all = [...top.dialog.querySelectorAll('a[href], button, input, [tabindex="0"]')].filter(el => el.offsetParent);
@@ -804,6 +911,19 @@
   // -------- MODAL --------
   const modal = document.getElementById('modal');
   const modalCard = document.getElementById('modalCard');
+
+  // 설명 속 템플릿을 한글 이름 단추로 바꾸고, 뒤에 붙은 조사를 이름의 끝소리에 맞춘다
+  const JOSA = { 나: ['이나', '나'], 를: ['을', '를'], 을: ['을', '를'], 가: ['이', '가'], 이: ['이', '가'], 로: ['으로', '로'], 은: ['은', '는'], 는: ['은', '는'] };
+  const linkNames = (x) => x.replace(new RegExp(`(${TEMPLATES.map(t => t.slug).join('|')})(이나|[나를을가이로은는])?`, 'g'), (_, slug, j = '') => {
+    const n = TEMPLATES.find(t => t.slug === slug).name, end = (n.charCodeAt(n.length - 1) - 0xAC00) % 28;
+    const pair = JOSA[j === '이나' ? '나' : j];
+    return `<button class="modal-link" type="button" data-near="${slug}">${n}</button>${pair ? pair[end > 0 && !(j === '로' && end === 8) ? 0 : 1] : ''}`;
+  });
+
+  // 덱에 넣기 좋은 차트 두 가지
+  const WITH = Object.fromEntries(`abacus-report waterfall bullet|binder-note dumbbell bar|black-yellow segmented radar|board-game cohort funnel|board-preread tornado break-even|bulletin-navy gantt-timeline spark-table|bw-typo segmented heatmap|calm-classic stacked-bar scenario-fan|chapter-pitch line cohort|climb-wall funnel break-even|commercial-review bullet funnel|consulting-deck waterfall tornado|dialogue-log segmented pareto|fabric-swatch heatmap grouped-bar|figure-report area marimekko|forest-green sankey bar|horizon-board waterfall bubble|impact-blocks bullet waffle|infra-ledger waterfall treemap|isotype-review waterfall butterfly-bar|jogakbo donut gantt-timeline|keynote-mono dumbbell line|marker-brief pareto calendar|metro-platform network sankey|moon-almanac calendar bullet|navy-gold break-even tornado|navy-library lollipop dumbbell|newsroom-brief line calendar|olive-modern line pareto|overlay-brief dumbbell gantt-timeline|paper-mobile slope sankey|pmo-status gantt-timeline spark-table|quarter-trace waterfall bullet|receipt-review waterfall donut|risk-mono risk-matrix timeline|roadshow-tape line break-even|sand-diagram tree histogram|scenario-fork scenario-fan tornado|seed-catalog bubble parallel|soft-neumorph funnel dumbbell|strata-report area stream|strategy-atlas bubble treemap|street-banner funnel bar|switch-grid spark-table line|ticket-workshop gantt-timeline segmented|townhall-letter segmented timeline|tray-line lollipop dumbbell|type-block donut line|vending-catalog bubble bar|vista-cinema scenario-fan area`
+    .split('|').map(x => x.split(' ')).map(([k, ...v]) => [k, v]));
+  let chartList = [];
 
   function openModal(t, idx) {
     const ext = t.ext || 'png';
@@ -822,13 +942,18 @@
         <div class="modal-eyebrow">
           <span>${t.group.title}</span>
           <span>${t.slides}장</span>
-          <span>격식 · ${formalityLabelKo[formalityBucket(t.formality)]}</span>
+          <span>${formalityLabelKo[formalityBucket(t.formality)]}</span>
         </div>
         <h2 class="modal-title">${t.name}</h2>
         <p class="modal-title-en">${t.nameEn}</p>
         <p class="modal-tagline">${t.tagline}</p>
+        <img class="modal-lead" src="./assets/thumbs/${t.slug}-${t.shots[0]}.webp" alt="${t.name} 표지" />
         <div class="modal-actions">
-          <a class="btn btn-primary" href="./templates/${t.slug}/template.html" target="_blank" rel="noopener">
+          <button class="btn btn-primary" data-copy-slug="${t.slug}">
+            프롬프트 복사
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 9h10v10H9zM5 15V5h10"/></svg>
+          </button>
+          <a class="btn btn-ghost" href="./templates/${t.slug}/template.html" target="_blank" rel="noopener">
             템플릿 열기
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
           </a>
@@ -836,6 +961,24 @@
             프롬프트 보기
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
           </button>
+          <a class="btn btn-ghost" href="./templates/${t.slug}/prompt-bundle.md" download="${t.slug}-prompt.md">
+            .md 파일로 받기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="modal-meta modal-fit">
+        ${t.best ? `<div class="modal-meta-block">
+          <h4>어울리는 자리</h4>
+          <p>${linkNames(t.best)}</p>
+        </div>` : ''}
+        ${t.avoid ? `<div class="modal-meta-block">
+          <h4>맞지 않는 자리</h4>
+          <p>${linkNames(t.avoid)}</p>
+        </div>` : ''}
+        <div class="modal-meta-block modal-wide">
+          <h4>비슷한 템플릿</h4>
+          ${neighbors(t).map(n => `<button class="modal-near" type="button" data-near="${n.slug}"><strong>${n.name}</strong> ${n.tagline}</button>`).join('')}
         </div>
       </div>
       <div class="modal-shots">${shotsHtml}</div>
@@ -848,6 +991,10 @@
           <h4>적합한 용도</h4>
           <p>${(t.occasion || []).join(' · ')}</p>
         </div>
+        ${chartList.length ? `<div class="modal-meta-block">
+          <h4>함께 쓰기 좋은 차트</h4>
+          ${WITH[t.slug].map(id => chartList.find(c => c.id === id)).map(c => `<a class="modal-near" href="./charts/#${c.id}"><strong>${c.name}</strong> ${c.summary}</a>`).join('')}
+        </div>` : ''}
       </div>
     `;
     modal.classList.add('is-open');
@@ -855,7 +1002,15 @@
     document.body.style.overflow = 'hidden';
     modal.scrollTop = 0;
     holdFocus(modal);
-    modalCard.querySelector('.modal-close').addEventListener('click', closeModal);
+    modalCard.querySelector('.modal-close').addEventListener('click', stepBack);
+    loadPrompt(t.slug).catch(() => {}); // 누르자마자 복사되도록 미리 받아 둔다
+    modalCard.querySelector('[data-copy-slug]').addEventListener('click', async () => {
+      try { copyPrompt(await loadPrompt(t.slug)); } catch (e) { showToast('프롬프트를 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.'); }
+    });
+    modalCard.querySelectorAll('[data-near]').forEach(b => b.addEventListener('click', () => {
+      const i = TEMPLATES.findIndex(x => x.slug === b.dataset.near);
+      openModal(TEMPLATES[i], i);
+    }));
     for (const promptBtn of modalCard.querySelectorAll('[data-prompt-slug]')) {
       promptBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -874,10 +1029,7 @@
   }
 
   modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('is-open') && !promptModal.classList.contains('is-open')) closeModal();
+    if (e.target === modal) stepBack();
   });
 
   // -------- PROMPT MODAL --------
@@ -895,6 +1047,15 @@
   let currentSlug = '';
   let toastTimer = null;
 
+  async function loadPrompt(slug) {
+    if (!promptCache[slug]) {
+      const res = await fetch(`./templates/${slug}/prompt-bundle.md`, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      promptCache[slug] = await res.text();
+    }
+    return promptCache[slug];
+  }
+
   async function openPrompt(slug, name) {
     currentSlug = slug;
     promptTitle.textContent = name;
@@ -911,14 +1072,9 @@
     currentPromptText = '';
 
     try {
-      let text = promptCache[slug];
-      if (!text) {
-        const res = await fetch(`./templates/${slug}/prompt-bundle.md`, { cache: 'no-cache' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        text = await res.text();
-        promptCache[slug] = text;
-      }
+      const text = await loadPrompt(slug);
       if (slug !== currentSlug) return;
+      promptEyebrow.textContent = `프롬프트 · 약 ${Math.round(text.length / 10000)}만 자`;
       currentPromptText = text;
       promptPre.textContent = currentPromptText;
     } catch (err) {
@@ -940,15 +1096,12 @@
     copyToast.textContent = msg;
     copyToast.classList.add('is-visible');
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => copyToast.classList.remove('is-visible'), 1800);
+    toastTimer = setTimeout(() => copyToast.classList.remove('is-visible'), 8000);
   }
 
-  promptCloseBtn.addEventListener('click', closePrompt);
+  promptCloseBtn.addEventListener('click', stepBack);
   promptModal.addEventListener('click', (e) => {
-    if (e.target === promptModal) closePrompt();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && promptModal.classList.contains('is-open')) closePrompt();
+    if (e.target === promptModal) stepBack();
   });
   promptDownload.addEventListener('click', (e) => {
     if (!currentPromptText) return;
@@ -959,31 +1112,28 @@
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
-  promptCopy.addEventListener('click', async () => {
-    if (!currentPromptText) return;
+  const COPIED = '복사했습니다. AI 대화창에 붙여 넣고 이어서 쓰세요. 예: "3분기 실적, 임원회의용, 5장, 아래 숫자로 만들어 주세요." 너무 길다고 나오면 .md 파일로 첨부하면 됩니다.';
+  async function copyPrompt(text) {
     try {
-      await navigator.clipboard.writeText(currentPromptText);
-      showToast('프롬프트가 복사되었습니다.');
+      await navigator.clipboard.writeText(text);
+      showToast(COPIED);
     } catch (err) {
-      const range = document.createRange();
-      range.selectNodeContents(promptPre);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-      try {
-        document.execCommand('copy');
-        showToast('프롬프트가 복사되었습니다.');
-      } catch (e2) {
-        showToast('복사에 실패했습니다. 수동으로 선택해 주세요.');
-      }
-      sel.removeAllRanges();
+      const box = document.createElement('textarea');
+      box.value = text;
+      (focusStack.length ? focusStack[focusStack.length - 1].dialog : document.body).appendChild(box);
+      box.select();
+      showToast(document.execCommand('copy') ? COPIED : '복사하지 못했습니다. 프롬프트 보기에서 .md 파일로 받아 주세요.');
+      box.remove();
     }
-  });
+  }
+  promptCopy.addEventListener('click', () => { if (currentPromptText) copyPrompt(currentPromptText); });
 
   // -------- GUIDE MODAL --------
   const guideModal = document.getElementById('guideModal');
   const guideLink = document.getElementById('guideLink');
   const guideClose = document.getElementById('guideClose');
+
+  let guideFromCharts = false;
 
   function openGuide() {
     guideModal.classList.add('is-open');
@@ -1003,34 +1153,37 @@
     e.preventDefault();
     openGuide();
   });
-  if (location.hash === '#guide') openGuide();
+  if (location.hash === '#guide') {
+    // 차트 화면에서 왔으면 차트 쓰는 법을 먼저 보여 주고, 닫으면 차트로 돌아간다
+    guideFromCharts = /\/charts\//.test(document.referrer) && history.length > 1;
+    if (guideFromCharts) document.querySelector('.guide-body').prepend(document.getElementById('guideCharts'));
+    else history.replaceState(null, '', location.pathname);
+    openGuide();
+  }
 
   // -------- 차트 안내: 가까이 오면 차트 묶음을 불러와 카테고리마다 하나씩 그린다 --------
   (function chartKinds() {
-    const KINDS = [['distribution-trend', '분포·추이', 'ridgeline'], ['kpi', 'KPI', 'bullet'], ['comparison-proportion', '비교·비율', 'waterfall'], ['relationship-flow', '관계·흐름', 'sankey'], ['hierarchy', '계층', 'treemap'], ['map', '지도', 'tile-map']];
+    const KINDS = [['distribution-trend', '분포·추이', 'ridgeline'], ['kpi', 'KPI', 'bullet'], ['comparison-proportion', '비교·비율', 'waterfall'], ['relationship-flow', '관계·흐름', 'scatter'], ['hierarchy', '계층', 'treemap'], ['map', '지도', 'tile-map']];
     const root = document.getElementById('kinds');
     root.innerHTML = KINDS.map(([key, name]) => `<a class="kind" href="./charts/?group=${key}#catalog"><div class="kind-box"><div></div></div><div class="kind-name"><span>${name}</span><span class="kind-n"></span></div></a>`).join('');
     const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
     new IntersectionObserver(async (es, io) => {
       if (!es.some(e => e.isIntersecting)) return;
       io.disconnect();
-      try { await load('./vendor/slide-charts.js'); await load('./charts/charts.js'); } catch (e) { return; }
+      try { await load('./vendor/slide-charts.js?v=7'); await load('./charts/charts.js?v=7'); } catch (e) { return; }
       root.querySelectorAll('.kind').forEach((el, i) => {
         const [key, , id] = KINDS[i], of = window.CHART_LIBRARY.filter(c => c.group === key), c = of.find(x => x.id === id) || of[0];
         el.querySelector('.kind-n').textContent = of.length;
         const spec = JSON.parse(JSON.stringify(c.spec)); delete spec.card;
         const box = el.querySelector('.kind-box > div');
-        try { window.SlideCharts.render(box, spec, { theme: 'light', locale: 'ko-KR', height: box.clientHeight }); } catch (e) { console.error(c.id, e); }
+        try { window.SlideCharts.render(box, spec, { height: box.clientHeight }); } catch (e) { console.error(c.id, e); }
       });
     }, { rootMargin: '800px 0px' }).observe(root);
   })();
 
-  guideClose.addEventListener('click', closeGuide);
+  guideClose.addEventListener('click', stepBack);
   guideModal.addEventListener('click', (e) => {
-    if (e.target === guideModal) closeGuide();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && guideModal.classList.contains('is-open')) closeGuide();
+    if (e.target === guideModal) stepBack();
   });
 
   applyFilter();

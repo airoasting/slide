@@ -70,7 +70,10 @@
 - 결과물은 내가 이 글과 데이터에 쓴 언어로 만든다. 언어를 따로 말하면 그것을 따른다. 이 안내가 한국어라는 이유로 한국어로 만들지 않는다. 내 데이터와 하고 싶은 말이 비어 있거나 한국어면 한국어로 만들고 아래 규칙은 건너뛴다.
 - 한국어가 아니면 card, 항목 이름, 단위, options의 글을 모두 그 언어로 옮기고, 필드 이름을 옮기면 encoding도 똑같이 맞추고, html의 lang(en, ja, zh-Hans 등)과 title도 바꾼다. 사람과 회사의 이름은 알려진 표기가 없으면 그대로 옮겨 적고 답변에 알린다.
 - 그리는 코드가 만드는 한글은 코드를 고치지 말고 spec 맨 앞에 words를 넣어 바꾼다. 왼쪽은 한글, 오른쪽은 옮긴 글이다. {}는 숫자나 이름이 들어가는 자리이고, 순서가 바뀌면 {1}, {2}로 적는다. 예: words: { "{}까지": "to {}", "{}이 {}보다 큼": "{1} exceeds {2}", "%p": "pp" }. 아래 말을 모두 옮겨 넣는다. 조사만 다른 말은 이름의 받침에 따라 둘 다 나오므로 모두 넣는다.
-  - {} {}, {}의 {}배
+  - {} {}, {} {}의 {}배
+  - {} {}의 {}배
+  - {} 값
+  - {}주
   - 가장 많은 때 {}
   - 기준선 아래: {}
   - 기준선 위: 나머지
@@ -451,6 +454,7 @@ function area(c) {
     out += spans.map(p => { const q = p.length > 1 ? p.map(i => [x(i), i]) : [[x(p[0]) - 4, p[0]], [x(p[0]) + 4, p[0]]]; return shape([...q.map(([X, i]) => [X, y(top[i])]), ...q.map(([X, i]) => [X, y(base[i])]).reverse()], tone[s], `${s}|${shortDate(xs[p.at(-1)])} ${num(find(xs[p.at(-1)], s), u)}`); }).join('');
     base = top;
   });
+  if ([first, end].some(i => total(ss.map(s => Math.round(find(xs[i], s) / sums[i] * 100))) !== 100)) c.key(['note', '비중은 반올림해 합이 100%가 아닐 수 있음']);
   // 양 끝에 100%짜리 자를 세워, 가운데의 양과 따로 비중을 잰다
   [[first, 0], [end, x(end) + 10]].forEach(([i, X], side) => {
     let run = 0;
@@ -458,7 +462,7 @@ function area(c) {
     ss.forEach((s, k) => {
       const v = find(xs[i], s) / sums[i], t = v * (h - 54), Y = h - 30 - run - t, on = hot(c, s) || !k; run += t;
       out += box(X, Y, post, t, tone[s], `${shortDate(xs[i])} ${s}|${num(v * 100, '%')}`) + (on ? '' : t > 15 ? text(X + post / 2, Y + t / 2, num(v * 100, '%', 0), { size: 12, at: 'middle', fill: tone[s] === 'ink' ? K.paper : K.ink, halo: tone[s] === 'hatch' }) : '');
-      if (on) out += t > 22 ? text(X + post / 2, Y + t / 2, num(v * 100, '%', 0), { size: post > 40 ? 18 : 14, weight: 800, at: 'middle', fill: tone[s] === 'red' ? 'var(--sc-on-red)' : K.ink }) : plate(X + post / 2, Y - 11, num(v * 100, '%', 0), { size: 14, weight: 800, at: 'middle', fill: K.red });
+      if (on) out += t > 15 ? text(X + post / 2, Y + t / 2, num(v * 100, '%', 0), { size: Math.min(t - 3, post > 40 ? 18 : 14), weight: 800, at: 'middle', fill: tone[s] === 'red' ? 'var(--sc-on-red)' : K.ink }) : plate(X + post / 2, Y - 11, num(v * 100, '%', 0), { size: 14, weight: 800, at: 'middle', fill: K.red });
       if (side) names.push({ s, y: Y + t / 2 });
     });
     out += `<path pointer-events="none" d="${Array.from({ length: 9 }, (_, k) => `M${side ? X : X + post} ${(h - 30 - (h - 54) * (k + 1) / 10).toFixed(1)}h${(side ? 1 : -1) * (k === 4 ? 9 : 5)}`).join('')}" stroke="${K.ink}"/>`;
@@ -507,9 +511,9 @@ function lineChart(c) {
   if (b0 >= 0 && b0 < e0) { const v0 = find(xs[b0], main), next = xs.slice(b0 + 1).map(q => find(q, main)).find(v => v != null), near = d => ss.some(s => { const v = s === main ? null : find(xs[b0], s); return v != null && (y(v0) - y(v)) * d > 0 && Math.abs(y(v0) - y(v)) < 34; }), rise = y(v0) - y(next) > 6, up = rise ? near(-1) && !near(1) : !near(1), Y0 = y(v0) + (up ? -16 : 17); first.push([x(b0) + 5, Y0 - 9, x(b0) + 5 + textWidth(num(v0), 14, 800), Y0 + 9]); out += text(x(b0) + 5, y(v0) + (up ? -16 : 17), num(v0), { size: 14, weight: 800, fill: K.red, halo: true }); }
   if (ss.length === 1 && e0 >= 0 && !e.series) out += text(x(e0) + 12, y(find(xs[e0], main)), num(find(xs[e0], main)), { size: 14, weight: 800, fill: K.red, halo: true });
   if (band) {
-    const [a, b] = c.o.between, d = xs.map(q => minus(find(q, a), find(q, b))), room = xs.length > 1 ? x(1) - x(0) : 60, most = Math.max(...d.map(v => Math.abs(v ?? 0))) || 1, full = room > Math.max(...d.map(v => textWidth(v == null ? '' : gap(v), 12, 800))) + 5, mid = h + 34, amp = 20;
+    const [a, b] = c.o.between, d = xs.map(q => minus(find(q, a), find(q, b))), room = xs.length > 1 ? x(1) - x(0) : 60, most = Math.max(...d.map(v => Math.abs(v ?? 0))) || 1, full = room > Math.max(...d.map(v => textWidth(v == null ? '' : gap(v), 12, 800))) + 5, mid = h + 30, amp = 14;
     // 차이의 크기를 달마다 위아래로 세워, 언제 뒤집혔고 얼마나 벌어졌는지 읽는다
-    out += line(left - 4, mid, w - right + 6, mid, K.ink, 1.4) + d.map((v, i) => v == null ? '' : box(x(i) - Math.min(16, room * .3), v > 0 ? mid - amp * v / most : mid, Math.min(32, room * .6), amp * Math.abs(v) / most, v > 0 ? 'red' : 'hatch', `${shortDate(xs[i])} 차이|${gap(v, u)}`) + (full || i === 0 || i === xs.length - 1 ? text(x(i), v > 0 ? mid + 8 : mid - 8, gap(v), { size: 12, weight: 800, at: 'middle', fill: v > 0 ? K.red : K.ink }) : '')).join('');
+    out += line(left - 4, mid, w - right + 6, mid, K.ink, 1.4) + d.map((v, i) => v == null ? '' : box(x(i) - Math.min(16, room * .3), v > 0 ? mid - amp * v / most : mid, Math.min(32, room * .6), amp * Math.abs(v) / most, v > 0 ? 'red' : 'hatch', `${shortDate(xs[i])} 차이|${gap(v, u)}`) + (full || i === 0 || i === xs.length - 1 ? text(x(i), v > 0 ? mid - amp * v / most - 9 : mid + amp * Math.abs(v) / most + 9, gap(v), { size: 12, weight: 800, at: 'middle', fill: v > 0 ? K.red : K.ink }) : '')).join('');
     c.key(['note', `맨 아래는 ${a}에서 ${josa(b, '을', '를')} 뺀 값`]);
   }
   // 깃발이 여럿이면 앞의 깃발과 겹치지 않는 높이와 방향을 찾고, 자리가 없으면 범례에 적는다
@@ -560,7 +564,7 @@ function stream(c) {
   const v = xs.map((_, i) => val(i, low[0])), i = v.indexOf(Math.max(...v)), one = v[first], n = one ? v[i] / one : 0, pen = tone[low[0]] === 'ink' ? K.paper : 'var(--sc-on-red)', H = y(-one) - y(0);
   let seat1 = null;
   if (i > first && (n > 1.2 || !one)) {
-    const X = x(i), nice = H > 5, back = X > 120, say = `${axis.names[i]} ${num(v[i], u, 1)}`, more = one ? `${axis.names[first]}의 ${num(n, '배', 1)}` : `${axis.names[first]}는 0`, tw = Math.max(textWidth(say, 14, 800), textWidth(more, 14, 800));
+    const X = x(i), nice = H > 5, back = X > 120, say = `${axis.names[i]} ${num(v[i], u, 1)}`, more = one ? `${axis.names[first]} ${num(one, '', 2)}의 ${num(n, '배', 1)}` : `${axis.names[first]}는 0`, tw = Math.max(textWidth(say, 14, 800), textWidth(more, 14, 800));
     if (nice) out += line(x(first), y(-one), X, y(-one), pen === K.paper ? K.edge : K.red, 1.5, '4 3') + line(x(first), y(-one), X, y(-one), K.paper, .6, '4 3');
     out += line(X, y(0), X, y(-v[i]), pen, 2.5) + (nice ? Array.from({ length: Math.floor(n + 1e-9) + 1 }, (_, k) => line(X - (k ? 7 : 0), y(-one * k), X + (k ? 7 : 0), y(-one * k), pen, 2.5)).join('') : '');
     // 물결이 얕아 비어 있는 자리를 찾아 적고, 자의 끝과 선으로 잇는다
@@ -572,7 +576,7 @@ function stream(c) {
   const deepest = (a, b) => Math.max(...Array.from({ length: 9 }, (_, t) => { const q = a + (b - a) * t / 8, k = Math.max(1, xs.findIndex((_, k) => x(k) >= q)), r = xs.length < 2 ? 0 : (q - x(k - 1)) / ((x(k) - x(k - 1)) || 1); return y(-sum(k - 1, low)) * (1 - r) + y(-(xs[k] == null ? 0 : sum(k, low))) * r; })), hint = '아래로 두꺼울수록 많음', hw = textWidth(hint, 12, 600), spot = [w - right - hw - 4, 4].map(a => [a, a < 0 || xs.length < 2 ? h : deepest(a, a + hw) + 14]).find(([a, b]) => b < h - 34 && !(seat1 && a < seat1[0] + seat1[2] + 6 && a + hw + 6 > seat1[0] && b + 10 > seat1[1]));
   if (spot) out += text(spot[0], spot[1], hint, { size: 12, weight: 600, fill: K.sub });
   else c.key(['note', '아래로 두꺼울수록 많음']);
-  return out + axisNames(axis.names, xs.map((_, i) => x(i)).map((q, i) => i === 0 ? q + 14 : i === xs.length - 1 ? q - 14 : q), h - 11) + spread(ends, 20, 14, h - 40).map(p => text(x(end) + 10, p.y, says[p.s], { size: 14, weight: hot(c, p.s) ? 800 : 600, halo: true })).join('');
+  return out + axisNames(axis.names, xs.map((_, i) => x(i)).map((q, i) => i === 0 ? q + 14 : i === xs.length - 1 ? q - 14 : q), h - 11) + text(x(end) + 10, 5, `${axis.names[end]} 값`, { size: 12, weight: 600, fill: K.sub }) + spread(ends, 20, 26, h - 40).map(p => text(x(end) + 10, p.y, says[p.s], { size: 14, weight: hot(c, p.s) ? 800 : 600, halo: true })).join('');
 }
 function bubble(c) {
   const tall = c.w < 480, rows = filled(c, [c.e.x, c.e.y, c.e.size], c.e.label).sort((a, b) => b[c.e.size] - a[c.e.size]), book = tall ? roster(rows.map((q, i) => ({ n: i + 1, s: q[c.e.label], v: num(q[c.e.size]), on: hot(c, q[c.e.label]) })), c.w) : null, whole = c.h, tiny = [];

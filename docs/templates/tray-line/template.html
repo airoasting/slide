@@ -1,12 +1,13 @@
 <!doctype html>
+<!-- 직접 고칠 때: 글은 화면에 보이는 문장을 찾아 바꾼다. 제목은 40자까지다. 차트 숫자는 DATA에서 바꾸고, 제목과 부제의 숫자는 따로 바꾼다. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>아이디어 워크숍 보드 - AI ROASTING</title>
+<title>사내 식당과 카페 개선 - 새벽나루</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
-:root { --milk: #E9D9C6; --steam: #F5ECE0; --bean: #33200F; --mocha: #67462C; --porcelain: #FFFDF9; --glaze: #BFA68A; --oak: #D2A56F; --oak-rim: #A87443; --walnut: #5B3A22; --walnut-rim: #41270F; --crema: #C08A50; --tea: #00646E; --letter: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+:root { --milk: #E9D9C6; --steam: #F5ECE0; --bean: #33200F; --mocha: #67462C; --porcelain: #FFFDF9; --glaze: #BFA68A; --oak: #D2A56F; --oak-rim: #A87443; --walnut: #5B3A22; --walnut-rim: #41270F; --crema: #C08A50; --tea: #00646E; --letter: 'Pretendard Variable', Pretendard, SL Malgun, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body { overflow: hidden; background: var(--milk); color: var(--bean); font-family: var(--letter); font-variant-numeric: tabular-nums; word-break: keep-all; }
 .slide { position: absolute; inset: 0; overflow: hidden; background: var(--milk); opacity: 0; visibility: hidden; }
@@ -15,17 +16,19 @@ body { overflow: hidden; background: var(--milk); color: var(--bean); font-famil
 .scope { position: absolute; left: 5cqw; top: 16.3cqh; width: 90cqw; font-size: 1.5cqw; line-height: 1.25; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap; }
 .table-top { position: absolute; left: 5cqw; top: 25cqh; width: 90cqw; height: 64.5cqh; }
 .table-top > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.receipt { position: absolute; left: 5cqw; bottom: 3.6cqh; width: 74cqw; font-size: 0.8cqw; line-height: 1.45; font-weight: 500; color: var(--mocha); }
+.receipt { position: absolute; left: 5cqw; bottom: 3.6cqh; width: 74cqw; font-size: 1cqw; line-height: 1.35; font-weight: 500; color: var(--mocha); }
 .wood-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
 svg text { font-family: var(--letter); font-variant-numeric: tabular-nums; }
 .name-tray { position: absolute; left: 24.6cqw; top: 34.2cqh; width: 43cqw; height: 32.2cqh; color: var(--porcelain); display: flex; flex-direction: column; justify-content: space-between; }
+.name-tray .house span:first-child { overflow-wrap: anywhere; padding-right: 1.5cqw; }
+.name-tray .house span:last-child { flex: none; }
 .name-tray .house { font-size: 1.15cqw; font-weight: 600; display: flex; justify-content: space-between; }
 .name-tray h1 { font-size: 5.1cqw; line-height: 1.1; font-weight: 900; letter-spacing: -0.045em; }
 .name-tray .gist { font-size: 1.5cqw; font-weight: 700; line-height: 1.3; }
-.name-tray .key { font-size: 1cqw; font-weight: 500; margin-top: 0.5cqh; color: #EBD9C3; }
-.menu { position: absolute; display: grid; font-size: 1.06cqw; line-height: 1.35; font-weight: 500; }
-.menu > * { border-top: 1px solid var(--glaze); padding: 0.75cqh 0; }
-.menu > .top { border-top: 2px solid var(--bean); font-weight: 700; font-size: 1cqw; }
+.name-tray .key { font-size: 1.125cqw; font-weight: 500; margin-top: 0.5cqh; color: #EBD9C3; }
+.menu { position: absolute; display: grid; font-size: 1.125cqw; line-height: 1.35; font-weight: 500; }
+.menu > * { border-top: 1px solid var(--glaze); padding: 0.65cqh 0; }
+.menu > .top { border-top: 2px solid var(--bean); font-weight: 700; font-size: 1.06cqw; }
 .menu b { font-weight: 800; }
 .menu .num { text-align: right; font-weight: 700; }
 .menu .sum { border-top: 2px solid var(--bean); font-weight: 800; }
@@ -48,6 +51,10 @@ svg text { font-family: var(--letter); font-variant-numeric: tabular-nums; }
 @media print { html, body { width: 1600px; height: auto; overflow: visible; } .slide { position: relative; inset: auto; width: 1600px; height: 900px; container-type: size; opacity: 1; visibility: visible; break-after: page; } .slide:last-of-type { break-after: auto; } }
 </style>
 <style id="sl-169">
+  /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @media (max-height: 500px) { html.sl-scroll { --sl-pad: 4px !important; } }
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
      슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
   html, body { height: 100%; }
@@ -89,7 +96,7 @@ svg text { font-family: var(--letter); font-variant-numeric: tabular-nums; }
   function fit() {
     var w = root.clientWidth || innerWidth, h = innerHeight;
     var k = Math.min(w / 1600, h / 900);
-    var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+    var side = lim(12, w * 0.04, 56), pad = h < 500 ? 4 : lim(16, w * 0.04, 56);
     var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
     root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
     root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
@@ -98,188 +105,284 @@ svg text { font-family: var(--letter); font-variant-numeric: tabular-nums; }
   addEventListener('resize', fit);
 })();
 </script>
+<style id="sl-lang">
+  /* 다른 언어 (slide-library 공통). <html lang>을 ja나 zh-CN으로 바꾸면 한자가 있는 글꼴과 그 언어의 줄바꿈을 쓴다. */
+  .sl-frame:lang(ja), .sl-frame:lang(ja) * { font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif !important; word-break: normal !important; line-break: strict; }
+  .sl-frame:lang(zh), .sl-frame:lang(zh) * { font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif !important; word-break: normal !important; line-break: strict; }
+  @supports (word-break: auto-phrase) { .sl-frame:lang(ja), .sl-frame:lang(ja) * { word-break: auto-phrase !important; } }
+</style>
+<script id="sl-lang-js">
+/* 조작 바와 화면 낭독기의 말 (slide-library 공통). <html lang>을 따른다. */
+window.slWord = (function () {
+  var all = {
+    ko: { bar: '슬라이드 조작', prev: '이전 슬라이드', prevTip: '이전 (←)', next: '다음 슬라이드', nextTip: '다음 (→)', full: '전체화면', fullTip: '전체화면 (F)', slide: '슬라이드', chart: '차트 값: ' },
+    en: { bar: 'Slide controls', prev: 'Previous slide', prevTip: 'Previous (←)', next: 'Next slide', nextTip: 'Next (→)', full: 'Full screen', fullTip: 'Full screen (F)', slide: 'slide', chart: 'Chart values: ' },
+    ja: { bar: 'スライドの操作', prev: '前のスライド', prevTip: '前へ (←)', next: '次のスライド', nextTip: '次へ (→)', full: '全画面表示', fullTip: '全画面表示 (F)', slide: 'スライド', chart: 'グラフの値: ' },
+    zh: { bar: '幻灯片控制', prev: '上一张', prevTip: '上一张 (←)', next: '下一张', nextTip: '下一张 (→)', full: '全屏', fullTip: '全屏 (F)', slide: '幻灯片', chart: '图表数值: ' }
+  };
+  var lang = (document.documentElement.lang || 'ko').slice(0, 2), w = all[lang] || all.en;
+  if (lang !== 'ko') document.addEventListener('DOMContentLoaded', function () {
+    [['.sl-nav', 'bar'], ['.sl-nav-prev', 'prev', 'prevTip'], ['.sl-nav-next', 'next', 'nextTip'], ['.sl-fs-btn', 'full', 'fullTip']].forEach(function (a) {
+      var e = document.querySelector(a[0]);
+      if (!e) return;
+      e.setAttribute('aria-label', w[a[1]]);
+      if (a[2]) e.title = w[a[2]];
+    });
+  });
+  return w;
+})();
+</script>
 </head>
 <body>
 <div class="sl-frame">
 <section class="slide active" data-id="cover" data-hd-skip>
-  <svg id="scene-cover" class="wood-scene" viewBox="0 0 1600 900" role="img" aria-label="쟁반 다섯 개에 나눠 놓은 컵 48개와 제목이 적힌 가운데 쟁반"></svg>
+  <svg id="scene-cover" data-bleed class="wood-scene" viewBox="0 0 1600 900" role="img" aria-label="쟁반 다섯 개에 나눠 놓은 컵 48개와 제목이 적힌 가운데 쟁반"></svg>
   <div class="name-tray">
-    <p class="house"><span>새벽나루물류 안성 저온센터</span><span>2026년 11월 19일(목)</span></p>
-    <h1>야간 출고 개선<br>아이디어 워크숍</h1>
+    <p class="house"><span>새벽나루 본사 총무팀</span><span>2026년 11월 19일(목)</span></p>
+    <h1>사내 식당과 카페<br>개선안 확대 제안</h1>
     <div>
-      <p class="gist">현장 의견 48개에서 3개를 골라 4주간 시범 운영함</p>
+      <p class="gist">직원 의견 48개에서 3개를 골라 본관에서 4주간 시범 운영함</p>
       <p class="key">컵 1개 = 의견 1개, 쟁반 1개 = 주제 1개, 잎이 뜬 청록 컵 = 시범 운영 3개</p>
     </div>
   </div>
 </section>
 <section class="slide" data-id="summary">
-  <h2 class="claim" data-hd="title">의견 48개에서 고른 3개로 A동 지연을 30건 줄임</h2>
+  <h2 class="claim" data-hd="title">직원 의견 48개에서 고른 3개로 본관의 긴 대기를 30건 줄임</h2>
   <p class="scope" data-hd="sub">의견 선정 단계별 개수와 시범 운영 결과(개, 건, 2026년 9월 17일~11월 6일)</p>
   <div class="table-top" data-hd="body">
     <svg id="scene-path" viewBox="0 0 1440 580" role="img" aria-label="의견 48개, 실행안 12개, 시범 운영 3개로 좁힌 과정"></svg>
   </div>
-  <p class="receipt">주: 컵 1개는 의견 또는 실행안 1개임. 오른쪽 컵의 음료 높이는 월 예상 절감 시간임.<br>출처: 새벽나루물류 안성 저온센터 워크숍 기록(2026년 9월 17일), A동 시범 운영 일지(2026년 10월 12일~11월 6일)</p>
+  <p class="receipt">주: 긴 대기는 줄을 선 뒤 10분을 넘긴 이용 건임. 오른쪽 컵의 음료 높이는 한 달에 줄어들 대기 시간의 추정임.<br>출처: 직원 워크숍 기록(2026년 9월 17일), 본관 시범 운영 일지(2026년 10월 12일~11월 6일)</p>
 </section>
 <section class="slide" data-id="cause">
-  <h2 class="claim" data-hd="title">야간 지연 120건의 45%는 상차 순서 대기 때문임</h2>
-  <p class="scope" data-hd="sub">지연 원인별 건수와 동별 지연율(건, %, 2026년 8월 3~28일 야간 20일)</p>
+  <h2 class="claim" data-hd="title">긴 대기 120건 가운데 54건이 음료 주문 줄에서 생김</h2>
+  <p class="scope" data-hd="sub">줄이 생긴 자리와 건물별 긴 대기 비율(건, %, 2026년 8월 3~31일 점심 20일)</p>
   <div class="table-top" data-hd="body">
-    <svg id="scene-cause" viewBox="0 0 1440 580" role="img" aria-label="지연 원인 다섯 층을 담은 큰 컵과 동별 지연율 컵 세 개"></svg>
+    <svg id="scene-cause" viewBox="0 0 1440 580" role="img" aria-label="음료 주문 줄이 긴 대기의 45%이고 본관의 긴 대기 비율이 6.0%로 가장 높음"></svg>
   </div>
-  <p class="receipt">주: 지연은 출고 예정 시각을 30분 넘긴 건임. 지연율은 지연 건수를 야간 출고 건수로 나눈 값임. 공휴일인 8월 17일에도 출고함.<br>출처: 안성 저온센터 야간 출고 기록(2026년 8월 3~28일, 출고 2,400건)</p>
+  <p class="receipt">주: 긴 대기는 줄을 선 뒤 10분을 넘긴 이용 건임. 비율의 분모는 관찰한 이용 건수임.<br>출처: 점심시간 표본 관찰(2026년 8월 3~31일, 오전 11시 30분~오후 1시, 이용 2,400건)</p>
 </section>
 <section class="slide" data-id="group">
-  <h2 class="claim" data-hd="title">현장 의견 48개 중 15개가 대기와 이동 주제임</h2>
-  <p class="scope" data-hd="sub">주제별 의견 수와 제안자 구분(개, 참가 36명, 2026년 9월 17일)</p>
+  <h2 class="claim" data-hd="title">직원 의견은 주문과 대기에 15개로 가장 많이 모임</h2>
+  <p class="scope" data-hd="sub">주제별 의견 수와 제안자의 근무 건물(개, 참가 36명, 2026년 9월 17일)</p>
   <div class="table-top" data-hd="body">
     <svg id="scene-group" viewBox="0 0 1440 580" role="img" aria-label="주제 다섯 개의 쟁반에 놓인 의견 컵 48개"></svg>
     <div class="menu voices" id="voice-list"></div>
   </div>
-  <p class="receipt">주: 비슷한 의견을 합쳐 실행안 12개로 정리함.<br>출처: 야간 출고 개선 워크숍 의견 기록(2026년 9월 17일, 야간 18명, 주간 12명, 운송 6명)</p>
+  <p class="receipt">출처: 직원 워크숍 기록(2026년 9월 17일, 본관 18명, 별관 12명, 신관 6명)</p>
 </section>
 <section class="slide" data-id="vote">
-  <h2 class="claim" data-hd="title">상위 3개 실행안이 전체 108표 중 59표를 차지함</h2>
+  <h2 class="claim" data-hd="title">상위 3개 실행안이 전체 108표 중 59표를 얻음</h2>
   <p class="scope" data-hd="sub">실행안 12개별 득표 수(표, 36명 × 3표, 2026년 9월 17일)</p>
   <div class="table-top" data-hd="body">
     <svg id="scene-vote" viewBox="0 0 1440 580" role="img" aria-label="실행안 12개의 득표 수를 컵 개수로 놓은 쟁반"></svg>
   </div>
-  <p class="receipt">출처: 야간 출고 개선 워크숍 투표 기록(2026년 9월 17일, 참가 36명)</p>
+  <p class="receipt">출처: 워크숍 투표 기록(2026년 9월 17일, 참가 36명)</p>
 </section>
 <section class="slide" data-id="weigh">
-  <h2 class="claim" data-hd="title">준비 4주 이내, 월 40시간 이상 절감은 3개뿐임</h2>
-  <p class="scope" data-hd="sub">실행안별 준비 기간과 월 예상 절감 시간(주, 시간, 센터 전체 기준, 2026년 9월 추정)</p>
+  <h2 class="claim" data-hd="title">4주 안에 준비해 월 40시간 이상 줄일 안은 3개로 좁혀짐</h2>
+  <p class="scope" data-hd="sub">실행안별 준비 기간과 한 달에 줄어들 대기 시간(주, 시간, 세 건물 전체, 2026년 9월 추정)</p>
   <div class="table-top" data-hd="body">
     <svg id="scene-weigh" viewBox="0 0 1440 580" role="img" aria-label="준비 기간과 절감 시간으로 놓은 실행안 컵 12개"></svg>
   </div>
-  <p class="receipt">주: 월은 야간 20일 기준임. 절감 시간은 8월 작업 대기 기록에 실행안별 해소 비율을 곱한 추정임.<br>출처: 안성 저온센터 운영팀 추정(2026년 9월 22일)</p>
+  <p class="receipt">주: 한 달은 점심 20일 기준임. 줄어들 시간은 8월 대기 기록에 실행안별 해소 비율을 곱한 추정임.<br>출처: 총무팀 추정(2026년 9월 22일)</p>
 </section>
 <section class="slide" data-id="trial">
-  <h2 class="claim" data-hd="title">시범 운영 4주간 A동 지연이 48건에서 18건으로 감소함</h2>
-  <p class="scope" data-hd="sub">A동 지연 건수의 원인별 전후 비교(건, 기준 8월 3~28일, 시범 10월 12일~11월 6일)</p>
+  <h2 class="claim" data-hd="title">시범 운영 4주 동안 본관의 긴 대기가 48건에서 18건으로 줄어듦</h2>
+  <p class="scope" data-hd="sub">본관의 긴 대기, 줄이 생긴 자리별 전후 비교(건, 기준 8월 3~31일, 시범 10월 12일~11월 6일)</p>
   <div class="table-top" data-hd="body">
-    <svg id="scene-trial" viewBox="0 0 1440 580" role="img" aria-label="A동 지연의 시범 운영 전후를 음료 높이로 비교한 컵 여섯 개"></svg>
+    <svg id="scene-trial" viewBox="0 0 1440 580" role="img" aria-label="본관의 긴 대기가 48건에서 18건으로 줄고 음료 주문은 22건에서 7건으로 줄어듦"></svg>
     <div class="menu gauge" id="gauge-list"></div>
   </div>
-  <p class="receipt">주: 두 기간 모두 야간 20일임. 점선은 기준 기간 건수임. 모든 컵의 눈금은 같음. B동과 C동은 시범 운영을 적용하지 않음.<br>출처: 안성 저온센터 야간 출고 기록, A동 작업 대기 기록(2026년 8월, 10~11월)</p>
+  <p class="receipt">주: 두 기간 모두 점심 20일임. 이용 건수는 기준 800건, 시범 820건임. 점선은 기준 기간이며 모든 컵의 눈금은 같음.<br>출처: 점심시간 표본 관찰(2026년 8월, 10~11월)</p>
 </section>
 <section class="slide" data-id="roles">
-  <h2 class="claim" data-hd="title">확대 업무 6개 중 3개를 센터 운영팀이 주관함</h2>
-  <p class="scope" data-hd="sub">B동과 C동 확대 업무별 담당과 완료일(2026년 11월~2027년 2월)</p>
+  <h2 class="claim" data-hd="title">별관과 신관에는 2027년 2월 1일부터 적용할 계획임</h2>
+  <p class="scope" data-hd="sub">확대 업무별 담당과 완료일(2026년 11월~2027년 2월, 별관과 신관)</p>
   <div class="table-top" data-hd="body">
-    <svg id="scene-roles" viewBox="0 0 1440 580" role="img" aria-label="업무 6개와 팀 5개의 역할을 음료 높이로 표시한 선반"></svg>
+    <svg id="scene-roles" viewBox="0 0 1440 580" role="img" aria-label="업무 6개의 주관과 지원, 완료일. 마지막 업무인 별관과 신관 운영 시작은 2월 1일"></svg>
   </div>
-  <p class="receipt">주: 가득 찬 컵은 주관, 절반은 지원, 빈 컵은 확인임. 업무마다 주관 팀은 1곳임.<br>출처: 안성 저온센터 확대 운영 계획안(2026년 11월 19일)</p>
+  <p class="receipt">주: 잔이 놓인 칸이 업무를 주관하는 팀임. 지원과 확인은 글자로 적음.<br>출처: 확대 운영 계획안(2026년 11월 19일)</p>
 </section>
 <section class="slide" data-id="payback">
-  <h2 class="claim" data-hd="title">확대 비용 2,300만 원은 2027년 7월에 회수 예정임</h2>
-  <p class="scope" data-hd="sub">월별 누적 절감액과 확대 비용(만 원, 2027년 2~9월 추정)</p>
+  <h2 class="claim" data-hd="title">확대 비용 2,300만 원은 2027년 7월에 회수할 전망임</h2>
+  <p class="scope" data-hd="sub">월별 누적 절감액과 확대 비용(만 원, 2027년 2~9월 전망)</p>
   <div class="table-top" data-hd="body">
     <svg id="scene-payback" viewBox="0 0 1440 580" role="img" aria-label="2월부터 9월까지 누적 절감액을 음료 높이로 표시한 컵 여덟 개"></svg>
     <div class="menu costs" id="cost-list"></div>
     <div class="menu risks" id="risk-list"></div>
   </div>
-  <p class="receipt">주: B동과 C동 월 절감 125시간(워크숍 추정 136시간 × A동 실측률 92%)에 시간당 3.2만 원을 곱해 월 400만 원으로 계산함.<br>출처: 안성 저온센터 운영팀, 구매팀 견적(2026년 11월 13일)</p>
+  <p class="receipt">주: 월 400만 원 = 본관 시범 실측 200만 원(남는 식재료 130만, 점심 추가 근무 70만) × 이용 건수 2배(별관 840건 + 신관 760건 ÷ 본관 800건).<br>출처: 식당 운영 정산(2026년 11월), 구매팀 견적(2026년 11월 13일)</p>
 </section>
 <section class="slide" data-id="close" data-hd-skip>
-  <svg id="scene-close" class="wood-scene" viewBox="0 0 1600 900" role="img" aria-label="시범 운영한 실행안 세 개를 담은 쟁반"></svg>
+  <svg id="scene-close" data-bleed class="wood-scene" viewBox="0 0 1600 900" role="img" aria-label="시범 운영한 미리 주문, 메뉴 화면, 간편 계산대"></svg>
   <div class="shut">
-    <h2>11월 26일까지 확대 예산<br>2,300만 원 승인이 필요함</h2>
-    <p>승인 후 2027년 2월 1일 B동과 C동 동시 적용</p>
+    <h2>11월 26일까지 확대 예산<br>2,300만 원 승인을 요청함</h2>
+    <p>2027년 2월 1일 별관과 신관 적용, 7월 회수 전망</p>
   </div>
   <ol class="orders" id="order-list"></ol>
-  <p class="receipt">주: 지연율 목표 2.5%는 A동 시범 결과 2.2%를 반영한 센터 전체 기준임.<br>출처: 안성 저온센터 확대 운영 계획안(2026년 11월 19일)</p>
+  <p class="receipt">주: 목표 2.5%는 본관 시범 결과 2.2%를 반영한 세 건물 전체 기준임.<br>출처: 확대 운영 계획안(2026년 11월 19일)</p>
 </section>
 </div>
 <script>
+/* 장 넘김: 화살표, 스페이스, PageUp과 PageDown, Home과 End, 무대 좌우 누르기 */
+(function pager() {
+  const stage = document.querySelector('.sl-frame'), pages = Array.from(stage.querySelectorAll('.slide'));
+  const last = pages.length - 1, typing = 'input, textarea, select, [contenteditable="true"]';
+  let at = 0;
+  window.showSlide = n => { at = Math.min(last, Math.max(0, n)); pages.forEach((p, k) => p.classList.toggle('active', k === at)); };
+  const jump = { ArrowRight: () => at + 1, ArrowDown: () => at + 1, PageDown: () => at + 1, ' ': () => at + 1, ArrowLeft: () => at - 1, ArrowUp: () => at - 1, PageUp: () => at - 1, Home: () => 0, End: () => last };
+  document.addEventListener('keydown', ev => {
+    if (!jump[ev.key] || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest?.(typing)) return;
+    if (ev.key === ' ' && ev.target.closest?.('button, a')) return;
+    ev.preventDefault(); window.showSlide(jump[ev.key]());
+  });
+  stage.addEventListener('click', ev => {
+    if (ev.target.closest('.sl-fs, a, button, [role="button"], ' + typing)) return;
+    const box = stage.getBoundingClientRect(); window.showSlide(at + (ev.clientX > box.left + box.width / 2 ? 1 : -1));
+  });
+})();
+
 /* 숫자와 이름은 모두 여기에서 고친다. 제목과 부제의 숫자만 slides 쪽 HTML에 적혀 있다. */
 const DATA = {
-  /* 주제 묶음: who는 [야간, 주간, 운송] 의견 수, col은 쟁반 한 줄의 컵 수 */
+  /* 주제 묶음: who는 DATA.who 순서의 의견 수, col은 쟁반 한 줄의 컵 수, pick은 청록으로 바꿀 컵 수, key는 강조할 묶음 */
   groups: [
-    { name: '대기와 이동', who: [7, 3, 5], col: 5, pick: 1, voice: '상차 순서를 몰라 문 앞에서 차례를 기다림' },
-    { name: '표시와 안내', who: [5, 5, 1], col: 4, pick: 1, voice: '통로 번호가 가려져 피킹 위치를 다시 확인함' },
-    { name: '장비와 충전', who: [4, 4, 1], col: 3, pick: 1, voice: '교대 직후 전동 파렛트가 한꺼번에 방전됨' },
-    { name: '교대와 인계', who: [4, 3, 1], col: 4, pick: 0, voice: '보류 물량이 다음 조에 전달되지 않음' },
-    { name: '휴게와 안전', who: [2, 1, 2], col: 3, pick: 0, voice: '저온 구역에서 휴게실까지 왕복 8분이 걸림' }
+    { name: '주문과 대기', who: [7, 3, 5], col: 5, pick: 1, key: true, voice: '12시 10분이면 음료 줄이 문밖까지 이어짐' },
+    { name: '메뉴 안내', who: [5, 5, 1], col: 4, pick: 1, voice: '줄을 서고 나서야 오늘 메뉴를 알게 됨' },
+    { name: '계산과 결제', who: [4, 4, 1], col: 3, pick: 1, voice: '사원증 인식이 늦어 계산 줄이 밀림' },
+    { name: '반납과 정리', who: [4, 3, 1], col: 4, pick: 0, voice: '반납대 앞에서 나가는 사람과 엉킴' },
+    { name: '맛과 건강', who: [2, 1, 2], col: 3, pick: 0, voice: '채식 메뉴가 일주일에 한 번뿐임' }
   ],
-  who: ['야간 근무자', '주간 근무자', '운송 기사'],
-  /* 실행안: votes 득표, weeks 준비 기간, hours 월 절감 시간, at은 산점도 이름 위치(r 오른쪽, u 위, d 아래) */
+  who: ['본관 직원', '별관 직원', '신관 직원'],
+  /* 실행안: votes 득표, weeks 준비 기간, hours 한 달에 줄어들 시간, at은 산점도 이름 위치(r 오른쪽, l 왼쪽) */
   ideas: [
-    { name: '상차 순서판', votes: 24, weeks: 2, hours: 96, at: 'r', pick: true },
-    { name: '통로 바닥 번호', votes: 19, weeks: 3, hours: 64, at: 'l', pick: true },
-    { name: '충전 시간표', votes: 16, weeks: 1, hours: 48, at: 'r', pick: true },
-    { name: '인계 확인표', votes: 11, weeks: 1, hours: 28, at: 'r' },
-    { name: '목록 글자 확대', votes: 9, weeks: 2, hours: 14, at: 'r' },
-    { name: '대기 호출기', votes: 8, weeks: 7, hours: 44, at: 'r' },
-    { name: '도크 예약제', votes: 7, weeks: 12, hours: 88, at: 'r' },
-    { name: '휴게실 이동', votes: 5, weeks: 13, hours: 10, at: 'r' },
-    { name: '보온 장갑 교체', votes: 4, weeks: 5, hours: 8, at: 'r' },
-    { name: '조끼 색 구분', votes: 3, weeks: 5, hours: 24, at: 'r' },
-    { name: '지게차 1대 추가', votes: 1, weeks: 10, hours: 36, at: 'r' },
-    { name: '무인 이송차', votes: 1, weeks: 15, hours: 120, at: 'r' }
+    { name: '미리 주문', votes: 24, weeks: 2, hours: 96, at: 'r', pick: true },
+    { name: '메뉴 화면', votes: 19, weeks: 3, hours: 64, at: 'l', pick: true },
+    { name: '간편 계산대', votes: 16, weeks: 1, hours: 48, at: 'r', pick: true },
+    { name: '반납대 옮기기', votes: 11, weeks: 1, hours: 28, at: 'r' },
+    { name: '메뉴판 글씨', votes: 9, weeks: 2, hours: 14, at: 'r' },
+    { name: '진동 호출기', votes: 8, weeks: 7, hours: 44, at: 'r' },
+    { name: '식사 시간 예약', votes: 7, weeks: 12, hours: 88, at: 'r' },
+    { name: '창가 좌석 추가', votes: 5, weeks: 13, hours: 10, at: 'r' },
+    { name: '보온 국그릇', votes: 4, weeks: 5, hours: 8, at: 'r' },
+    { name: '채식 줄 분리', votes: 3, weeks: 5, hours: 24, at: 'r' },
+    { name: '배식구 추가', votes: 1, weeks: 10, hours: 36, at: 'r' },
+    { name: '자동 배식 장비', votes: 1, weeks: 15, hours: 120, at: 'r' }
   ],
   limit: { weeks: 4, hours: 40 },
   /* 효과를 재는 말. hours 값의 단위와 이름이다. 예: 건, 감소 */
-  gain: { unit: '시간', name: '절감', split: 'A동 72, B동 76, C동 60시간' },
+  gain: { unit: '시간', name: '대기 감소', split: '본관 72, 별관 76, 신관 60시간' },
   causes: [
-    { name: '상차 순서 대기', all: 54, before: 22, after: 7 },
-    { name: '피킹 위치 재확인', all: 30, before: 13, after: 4 },
-    { name: '충전 대기', all: 18, before: 7, after: 2 },
-    { name: '인계 누락', all: 12, before: 4, after: 4 },
+    { name: '음료 주문', all: 54, before: 22, after: 7, key: true },
+    { name: '메뉴 확인', all: 30, before: 13, after: 4 },
+    { name: '계산 줄', all: 18, before: 7, after: 2 },
+    { name: '식기 반납', all: 12, before: 4, after: 4 },
     { name: '기타', all: 6, before: 2, after: 1 }
   ],
-  zones: [{ name: 'A동', late: 48, out: 800 }, { name: 'B동', late: 42, out: 840 }, { name: 'C동', late: 30, out: 760 }],
+  zones: [{ name: '본관', late: 48, out: 800 }, { name: '별관', late: 42, out: 840 }, { name: '신관', late: 30, out: 760 }],
+  /* 그림 안의 말. 주제를 바꾸면 함께 고친다 */
+  words: {
+    item: '건', zoneTitle: '건물별 긴 대기 비율', zoneNote: (late, out) => `긴 대기 ${late} / 이용 ${out}건`, who: '제안자', topic: '주제', voice: '대표 의견',
+    vote: '표', voteUnit: '컵 1개 = 1표', pickSum: '고른 3개 합계', pass: '시범 운영 기준 충족', weeks: '준비 기간(주)', picked: '고른 3개', task: '업무', due: '완료일',
+    roles: ['확인', '지원', '주관'], cost: '확대 비용', count: '수량', money: '만 원', month: '월', total: '합계', risk: '나쁜 경우와 대응', per: '월'
+  },
   /* 시범 전이라면 now는 '시범 목표', tag는 '목표 '로 바꾼다. */
-  trial: { whole: 'A동 전체', base: '기준', now: '시범 기간', tag: '', unit: '건' },
-  causeNote: '지연율이 가장 높은 A동을 시범 구역으로 정함',
+  trial: { whole: '본관 전체', base: '기준', now: '시범 기간', tag: '', unit: '건' },
+  causeNote: '비율이 가장 높은 본관에서 먼저 시범 운영함',
   steps: [
-    ['의견', ['워크숍 참가자 36명이 9월 17일에 제출함', '주제 5개로 묶고 실행안 12개로 합침']],
-    ['실행안', ['1인 3표로 108표를 모음', '절감 시간과 준비 기간을 비교함']],
-    ['시범 운영', ['A동 지연이 4주 기준 48건에서 18건으로 감소함', 'B동과 C동 확대에 2,300만 원이 필요함']]
+    ['의견', ['직원 36명이 9월 17일 워크숍에서 냄', '주제 5개로 묶고 실행안 12개로 합침']],
+    ['실행안', ['1인 3표로 108표를 모음', '효과와 준비 기간을 비교함']],
+    ['시범 운영', ['본관의 긴 대기가 48건에서 18건으로 줄어듦', '별관과 신관 확대에 2,300만 원이 필요함']]
   ],
   gauge: [
-    ['A동 지연율', '6.0%', '2.2%', '3.8%p 감소'],
-    ['A동 작업 대기', '214시간', '148시간', '66시간 감소'],
-    ['B동과 C동 지연(미적용)', '72건', '70건', '2건 감소']
+    ['본관 긴 대기 비율', '6.0%', '2.2%', '3.8%p 감소'],
+    ['본관 한 달 대기 시간', '214시간', '148시간', '66시간 감소'],
+    ['별관과 신관(미적용)', '72건', '70건', '2건 감소']
   ],
-  teams: ['센터 운영팀', '시설팀', '구매팀', '장비팀', '야간 조장'],
-  /* 역할: 2 주관(가득), 1 지원(절반), 0 확인(빈 컵), null 해당 없음 */
+  teams: ['총무팀', '시설팀', '구매팀', '정보팀', '식당 운영사'],
+  /* 역할: 2 주관(잔을 놓음), 1 지원, 0 확인(둘은 글자만), null 해당 없음 */
   tasks: [
     { name: '확대 예산 승인 요청', role: [2, null, 1, null, 0], due: '11월 26일(목)' },
-    { name: '상차 순서판 2대 발주', role: [1, null, 2, 1, null], due: '12월 2일(수)' },
-    { name: '통로 바닥 번호 시공', role: [0, 2, null, null, 1], due: '12월 18일(금)' },
-    { name: '충전 시간표 배포', role: [0, null, null, 2, 1], due: '1월 8일(금)' },
-    { name: '작업자 교육 2회', role: [2, null, null, 1, 1], due: '1월 22일(금)' },
-    { name: 'B동과 C동 운영 시작', role: [2, 0, null, 1, 1], due: '2월 1일(월)' }
+    { name: '주문 단말 2대 발주', role: [1, null, 2, 1, null], due: '12월 2일(수)' },
+    { name: '메뉴 화면 설치', role: [0, 2, null, null, 1], due: '12월 18일(금)' },
+    { name: '간편 계산대 연결', role: [0, null, null, 2, 1], due: '1월 8일(금)' },
+    { name: '배식 직원 교육 2회', role: [1, null, null, 1, 2], due: '1월 22일(금)' },
+    { name: '별관과 신관 운영 시작', role: [2, 0, null, 1, 1], due: '2월 1일(월)' }
   ],
-  payback: { from: 2, months: 8, monthly: 400, full: 3400 },
-  costs: [['상차 순서판', '2대', 1280], ['바닥 번호 시공', '2개 동', 620], ['충전기', '4대', 300], ['작업자 교육', '2회', 100]],
+  payback: { from: 2, months: 8, monthly: 400 },
+  costs: [['주문 단말', '2대', 1280], ['메뉴 화면', '2개 건물', 620], ['간편 계산대', '4대', 300], ['직원 교육', '2회', 100]],
   risks: [
-    ['절감액이 월 320만 원에 그침', '회수 시점이 7월에서 9월로 늦어짐'],
-    ['순서판 납기가 한 달 늦어짐', '3월 시작, 8월 회수로 계획을 바꿈'],
-    ['센터 지연율이 2주 연속 5.0%를 넘음', '추가 지출을 멈추고 원인을 점검함']
+    ['절감액이 월 320만 원에 그치면', '회수가 7월에서 9월로 두 달 늦어짐'],
+    ['단말 납기가 한 달 늦어지면', '3월에 시작하고 8월에 회수함'],
+    ['긴 대기가 2주 연속 5.0%를 넘으면', '남은 지출을 멈추고 줄이 생긴 자리를 점검함']
   ],
   orders: [
-    ['11월 26일(목)', '확대 예산 2,300만 원 승인', '센터장이 운영팀 요청안을 검토해 확정할 예정임'],
-    ['2월 1일(월)', 'B동과 C동에 3개 실행안 동시 적용', '센터 운영팀이 주관하고 야간 조장이 지원함'],
-    ['2월 26일(금)', '센터 지연율 2.5% 이하 여부 점검', '목표를 넘으면 원인별 건수를 다시 확인함']
+    ['11월 26일(목)', '확대 예산 2,300만 원 승인', '경영지원본부장이 총무팀 요청안을 검토할 예정임'],
+    ['2월 1일(월)', '별관과 신관에 3개 실행안 동시 적용', '총무팀이 주관하고 식당 운영사가 지원함'],
+    ['2월 26일(금)', '세 건물의 긴 대기 비율 2.5% 이하 점검', '목표를 넘으면 자리별 건수를 다시 확인함']
   ]
 };
+/* 코드가 그림과 글에 넣는 말. 다른 언어로 옮길 때는 DATA, 이 표, 화면의 HTML 글만 바꾼다. {0}, {1}은 값이 들어가는 자리다.
+   units는 숫자 뒤에 붙는 단위다. 값이 없으면 none만 적고 뒤의 단위를 지운다. 새 단위를 쓰면 여기에도 더한다. */
+const TEXT = {
+  pp: '%p', sep: ', ', /* 비율의 차이를 적는 단위, 여러 값을 한 줄에 이을 때 쓰는 쉼표 */
+  oneCup: '컵 {0}개 = 의견 {0}개',
+  locale: 'ko-KR', digits: 1, none: '자료 없음', same: '같음',
+  drawPath1: '{0} {1}개',
+  wide1: '{0}개', wide2: '컵 1개 = {0}개',
+  drawVote1: '전체의 {0}%', drawVote2: '적음', drawVote3: '많음', drawVote4: '다음 순위 {0}: {1}{2}, {3}보다 {4}{5} {6}',
+  drawVote5: '다음 순위 {0}: {1}{2}, 고른 실행안의 마지막 순위와 같음', drawVote6: '하위 {0}개 합계: {1}{2}',
+  word1: '준비 {0}주, {1} {2}{3}', word2: '한 달 {0} 추정 합계',
+  tight1: '{0}{1}, 같음', tight2: '{0}{1}에서 {2}{3}', tight3: '지표', tight4: '차이',
+  hits1: '{0}개월째', hits2: '점선: {0} {1}{2}',
+  drawClose1: '{0} {1}{2} {3} 추정',
+  units: ['시간', '건', '표', '개', '만 원', '주', '%', '월', '명', '원', '회'],
+};
+/* 거친 자료 대비: 0으로 나눈 값은 그림에서 0으로, 글자에서는 "자료 없음"으로 바꾼다. 크기가 음수면 0으로 그린다. */
+const fin = (v, k) => { if (typeof v === 'number') return !isFinite(v) || (v < 0 && /^(width|height|r|rx|ry)$/.test(k)) ? 0 : v; return typeof v === 'string' ? v.replace(/-?(NaN|Infinity)/g, '0') : v; };
+const BARE = new RegExp('[+\u2212-]?' + TEXT.none + '(\\s?(' + TEXT.units.concat(TEXT.pp).filter(Boolean).sort((a, b) => b.length - a.length).map(u => u.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s')).join('|') + '))?', 'g');
+/* 조사는 TEXT에 [을/를], [이/가], [은/는], [으로/로], [과/와]처럼 적고, 화면에 넣을 때 앞말의 소리로 고른다.
+   숫자는 우리말로 읽은 소리, 영문은 단위와 글자 이름의 소리를 따른다. 0은 받침 없음, 2는 ㄹ 받침, 1은 그 밖의 받침이다. */
+const coda = word => {
+  const w = String(word).replace(/<[^>]*>/g, '').replace(/[\s)\]"'”’.,]+$/, ''), c = w.slice(-1), n = c.charCodeAt(0) - 0xAC00;
+  if (n >= 0 && n < 11172) return n % 28 === 8 ? 2 : n % 28 ? 1 : 0;
+  if (/\d/.test(c)) return [1, 2, 0, 1, 0, 0, 1, 2, 2, 0][c];
+  const unit = (w.match(/[A-Za-z]+$/) || [''])[0];
+  if (/^(k|m)?g$/.test(unit)) return 1;
+  if (/^(k|c|m)?m$|^m?L$|^k?W$|^p$/.test(unit) && (unit !== 'p' || /%p$/.test(w))) return 0;
+  if (unit === 't') return 1;
+  if (unit.length > 1 && /[a-z]$/.test(unit)) return /(l|le)$/.test(unit) ? 2 : /([mn]|ng|[aeiou][bckp])$/.test(unit) ? 1 : 0;
+  return /[LR]/.test(c) ? 2 : /[MN]/.test(c) ? 1 : 0;
+};
+const ear = s => s.replace(/\[([가-힣]+)\/([가-힣]+)\]/g, (all, a, b, at) => { const c = coda(s.slice(0, at)); return !at ? all : c === 1 || (c === 2 && a !== '으로') ? a : b; });
+/* 앞 단위: 단위를 '앞|뒤'로 적으면 앞의 것을 숫자 앞으로 옮긴다. '$|M'이면 −12.0$|M이 −$12.0M이 된다. 세로줄이 없으면 아무 일도 하지 않는다. */
+const lead1 = window.lead1 = s => s.includes('|') ? s.replace(/(\d[\d.,]*)(\s?)([^\s\d|]{1,4})\|/g, '$3$1$2').replace(/([^\s\d|(가-힣]{1,4})\|/g, '$1') : s;
+const tell = s => s == null ? '' : lead1(ear(String(s).replace(/NaN|[+\u2212-]?Infinity/g, TEXT.none).replace(BARE, TEXT.none)));
+const phrase = (form, ...v) => tell(form.replace(/\{(\d+)\}/g, (_, i) => v[i] ?? TEXT.none));
+/* 빈 값 셈: 빈 값은 0으로 세지 않고 뺀다. 모두 비면 결과도 비운다. less는 둘 중 하나라도 비면 차이를 비운다. */
+const has = v => v != null && !Number.isNaN(v), less = (a, b) => has(a) && has(b) ? a - b : null, quot = (a, b) => has(a) && has(b) && b !== 0 ? a / b : null;
+const addUp = list => { const r = list.filter(has); return r.length || !list.length ? r.reduce((a, b) => a + b, 0) : null; };
+const tame = (v, most) => Math.max(0, Math.min(most, isFinite(v) ? v : 0));
 
-const sum = list => list.reduce((a, b) => a + b, 0);
-const comma = n => n.toLocaleString('ko-KR');
-const picked = DATA.ideas.filter(i => i.pick);
+
+const sum = addUp;
+const comma = n => n == null || !isFinite(n) ? TEXT.none : (+n).toLocaleString(TEXT.locale).replace('-', '\u2212');
+const W = DATA.words, picked = (DATA.ideas || []).filter(i => i.pick);
+const scene = id => document.getElementById(id);
+/* 강조할 항목: key가 있는 것, 없으면 첫 항목 */
+const keyOf = list => Math.max(0, list.findIndex(v => v.key));
 /* 눈금 간격: 최댓값을 parts칸 안팎으로 나누는 읽기 쉬운 수 */
-const evenStep = (most, parts) => { const raw = most / parts, unit = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 4, 5, 10].map(m => m * unit).find(v => v >= raw * 0.999); };
+const evenStep = (most, parts) => { const raw = Math.max(most, 1) / parts, unit = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 4, 5, 10].map(m => m * unit).find(v => v >= raw * 0.999); };
 
 /* 그림 도구: ink(요소), say(글자) */
 function ink(home, shape, props) {
   const node = document.createElementNS('http://www.w3.org/2000/svg', shape);
-  for (const key in props) node.setAttribute(key, props[key]);
+  for (const key in props) node.setAttribute(key, fin(props[key], key));
   return home.appendChild(node);
 }
 function say(home, x, y, words, size, weight = 600, tone = '--bean', anchor = 'start') {
   const node = ink(home, 'text', { x, y, 'text-anchor': anchor, style: `font-size:${size}px;font-weight:${weight};fill:var(${tone});letter-spacing:-0.02em` });
-  node.textContent = words;
+  node.textContent = tell(words);
   return node;
 }
 
@@ -342,6 +445,7 @@ function cupTop(home, cx, cy, size, kind, turn = 35) {
 /* 옆에서 본 컵(단면): x는 안쪽 왼쪽 끝, base는 바닥 높이, w와 h는 안쪽 너비와 전체 높이.
    layers는 아래부터 [값, 색], full은 컵 안쪽 가득에 해당하는 값이라 높이 = 값 ÷ full × 안쪽 높이다. */
 function cupSide(home, x, base, w, h, layers, full, opt = {}) {
+  w = Math.max(1, w); h = Math.max(1, h); full = full > 0 ? full : 1;
   const t = Math.max(4, Math.min(10, w * 0.055)), ry = Math.min(15, w * 0.085), floor = base - t * 1.5 - ry, top = base - h, room = floor - top, px = room / full, rx = w / 2;
   const wall = (x1, x2, up, down, b) => `M${x1} ${up}V${down}A${(x2 - x1) / 2} ${b} 0 0 0 ${x2} ${down}V${up}`;
   const g = ink(home, 'g', {});
@@ -355,8 +459,9 @@ function cupSide(home, x, base, w, h, layers, full, opt = {}) {
   ink(g, 'path', { d: wall(x, x + w, top, floor, ry) + `A${rx} ${ry} 0 0 0 ${x} ${top}Z`, fill: '#EFE3D3' });
   let at = floor;
   layers.forEach(([v, tone], i) => {
-    if (!v) return;
-    const next = at - v * px;
+    /* 컵은 0보다 큰 값만 담는다. 음수는 빈 컵과 숫자로 적는다. */
+    if (!(v > 0)) return;
+    const next = Math.max(top - 2, at - v * px);
     ink(g, 'path', { d: `M${x} ${next}V${at}A${rx} ${ry} 0 0 0 ${x + w} ${at}V${next}A${rx} ${ry} 0 0 1 ${x} ${next}Z`, fill: tone });
     ink(g, 'path', { d: `M${x} ${next}A${rx} ${ry} 0 0 0 ${x + w} ${next}`, fill: 'none', stroke: '#fff', 'stroke-width': 1.6, opacity: 0.6 });
     if (i === layers.length - 1) {
@@ -370,7 +475,7 @@ function cupSide(home, x, base, w, h, layers, full, opt = {}) {
     const my = floor - opt.mark * px;
     ink(g, 'path', { d: `M${x} ${my}A${rx} ${ry} 0 0 0 ${x + w} ${my}`, fill: 'none', style: 'stroke:var(--mocha)', 'stroke-width': 3, 'stroke-dasharray': '7 5' });
   }
-  return { cx: x + rx, top, floor, y: v => floor - v * px };
+  return { cx: x + rx, top, floor, y: v => floor - tame(v * px, room) };
 }
 
 /* 카운터: 윗면은 밝은 나무, 앞면은 짙은 나무. 앞면에 이름을 적는다. */
@@ -384,7 +489,9 @@ function counter(home, x, y, w, front = 60) {
 const turns = [32, -28, 148, 58, -52, 200, 18, 126];
 const drinks = ['bean', 'latte', 'bare'];
 /* 묶음 하나의 음료 목록: 야간, 주간, 운송 순서로 놓고 앞의 pick개를 선택 컵으로 바꾼다. */
-const pourGroup = g => g.who.flatMap((n, k) => Array(n).fill(drinks[k])).map((d, i) => i < g.pick ? 'leaf' : d);
+/* 한 묶음이 60개를 넘으면 컵 하나가 perCup개를 뜻하고, 그 수를 4장 범례에 적는다. */
+const perCup = Math.max(1, Math.ceil(Math.max(0, ...(DATA.groups || []).map(g => sum(g.who.map(v => Math.max(0, v || 0))))) / 60));
+const pourGroup = g => g.who.flatMap((n, k) => Array(Math.round(Math.max(0, n || 0) / perCup)).fill(drinks[k % 3])).map((d, i) => i < g.pick ? 'leaf' : d);
 
 /* 표지 쟁반 자리. 컵 수에 맞춰 줄과 간격을 스스로 나눈다. */
 function drawCover() {
@@ -396,16 +503,18 @@ function drawCover() {
     { box: [1160, -44, 490, 670], cups: (i, n) => { const c = n > 8 ? 3 : 2, rows = Math.ceil(n / c), p = Math.min(180, 444 / Math.max(1, rows - 1)); return [1383 + (i % c - (c - 1) / 2) * (c > 2 ? 137 : 180), 298 + (Math.floor(i / c) - (rows - 1) / 2) * p]; } },
     { box: [-44, 274, 354, 680], cups: (i, n) => { const p = split(504, n, 190), a = half(n), y = 600 - p * (n % 2 ? a - 1 : a - 0.5) / 2; return i < a ? [74, y + i * p] : [214, y + (i - a) * p + p / 2 + 1]; } },
     { box: [340, 656, 610, 300], cups: (i, n) => [pair(n, i, 646, Math.min(144, 480 / Math.max(1, half(n) - 1))), n < 5 ? 784 : i < half(n) ? 728 : 844] },
-    { box: [980, 656, 670, 300], cups: (i, n) => [pair(n, i, n < 5 ? 1290 : 1250, Math.min(n < 5 ? 144 : 170, 510 / Math.max(1, half(n) - 1))), n < 5 ? 784 : i < half(n) ? 728 : 842] }
+    { box: [980, 656, 670, 300], cups: (i, n) => [pair(n, i, n < 5 ? 1290 : n < 7 ? 1250 : 1295, n < 5 ? 144 : n < 7 ? 170 : Math.min(144, 470 / (half(n) - 1))), n < 5 ? 784 : i < half(n) ? 728 : 842] }
   ];
-  const seats = DATA.groups.map((g, k) => { const n = sum(g.who); return g.who.flatMap((_, w) => Array(g.who[w]).fill(0)).map((_, i) => mats[k].cups(i, n)); });
+  const load = mats.map(() => []);
+  DATA.groups.forEach((g, k) => load[k % 5].push(...pourGroup(g)));
+  const seats = load.map((pour, k) => pour.map((_, i) => mats[k].cups(i, pour.length)));
   /* 가장 가까운 두 컵이 겹치지 않는 지름을 모든 컵에 함께 쓴다. */
-  const near = Math.min(...seats.flatMap(list => list.flatMap((a, i) => list.slice(i + 1).map(b => Math.hypot(a[0] - b[0], a[1] - b[1])))));
+  const near = Math.min(400, ...seats.flatMap(list => list.flatMap((a, i) => list.slice(i + 1).map(b => Math.hypot(a[0] - b[0], a[1] - b[1])))));
   const size = Math.min(104, near * 0.9);
   mats.forEach((m, k) => {
     tray(s, ...m.box);
-    if (!DATA.groups[k]) return;
-    const pour = pourGroup(DATA.groups[k]), n = pour.length;
+    const pour = load[k], n = pour.length;
+    if (!n) return;
     /* 컵 수와 서로소인 걸음이라 음료 색이 한쪽에 몰리지 않는다. */
     const step = n % 7 ? 7 : 5;
     pour.forEach((d, i) => { const [x, y] = seats[k][(i * step + 4) % n]; cupTop(s, x, y, size, d, turns[(i * 3 + k) % 8]); });
@@ -415,7 +524,7 @@ function drawCover() {
 
 /* 쟁반 안쪽 w × h에 n개를 가장 크게 놓는 열 수와 간격 */
 function fitGrid(n, w, h, most) {
-  let best = { gap: 0 };
+  let best = { gap: 0, cols: 1, rows: 1 };
   for (let cols = 1; cols <= n; cols++) { const rows = Math.ceil(n / cols), gap = Math.min(most, w / cols, h / rows); if (gap > best.gap + 0.01) best = { cols, rows, gap }; }
   return best;
 }
@@ -426,17 +535,18 @@ function drawPath() {
   tray(s, 0, 0, 484, 372);
   const all = DATA.groups.flatMap(pourGroup), pace = all.length % 11 ? 11 : 7, a = fitGrid(all.length, 448, 336, 84), b = fitGrid(DATA.ideas.length, 252, 336, 84);
   all.forEach((_, k) => cupTop(s, ...gridSpot(a, k, 242, 186), Math.round(a.gap * 0.84), all[(k * pace + 3) % all.length], turns[k % 8]));
+  say(s, 242, 402, phrase(TEXT.oneCup, comma(1)), 18, 700, '--bean', 'middle');
   tray(s, 566, 0, 292, 372);
   DATA.ideas.forEach((d, k) => cupTop(s, ...gridSpot(b, k, 712, 186), Math.round(b.gap * 0.81), d.pick ? 'leaf' : 'bean', turns[k % 8]));
   for (const x of [498, 872]) ink(s, 'path', { d: `M${x} 186h42m-13 -13l13 13l-13 13`, fill: 'none', style: 'stroke:var(--bean)', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
   counter(s, 936, 316, 504, 46);
-  const brim = Math.max(...picked.map(d => d.hours)) * 55 / 48;
+  const brim = Math.max(1, ...picked.map(d => d.hours)) * 55 / 48, stride = 486 / Math.max(3, picked.length);
   picked.forEach((d, k) => {
-    const c = cupSide(s, 966 + k * 162, 312, 100, 252, [[d.hours, '#00646E']], brim);
-    say(s, c.cx, c.top - 20, `월 ${d.hours}${DATA.gain.unit}`, 20, 800, '--bean', 'middle');
-    say(s, c.cx, 358, d.name, 18, 700, '--porcelain', 'middle');
+    const c = cupSide(s, 966 + k * stride, 312, Math.min(100, stride * 0.62), 252, [[d.hours, '#00646E']], brim);
+    say(s, c.cx, c.top - 20, `${W.per} ${comma(d.hours)}${DATA.gain.unit}`, 20, 800, '--bean', 'middle');
+    say(s, c.cx, 358, d.name, Math.min(18, stride / 8.5), 700, '--porcelain', 'middle');
   });
-  const notes = DATA.steps.map(([name, lines], k) => [[0, 566, 936][k], `${name} ${[all, DATA.ideas, picked][k].length}개`, lines, k === 2 ? '--tea' : '--bean']);
+  const notes = DATA.steps.slice(0, 3).map(([name, lines], k) => [[0, 566, 936][k], phrase(TEXT.drawPath1, name, comma([sum(DATA.groups.map(g => sum(g.who))), DATA.ideas.length, picked.length][k])), lines, k === 2 ? '--tea' : '--bean']);
   for (const [x, head, lines, tone] of notes) {
     say(s, x, 458, head, 46, 800, tone);
     lines.forEach((l, k) => say(s, x, 506 + k * 32, l, 20, 500));
@@ -444,36 +554,40 @@ function drawPath() {
 }
 
 function drawCause() {
-  const s = document.getElementById('scene-cause'), all = sum(DATA.causes.map(c => c.all));
-  const tones = ['#00646E', '#4A2C16', '#8F5C31', '#C9985F', '#E3C59D'];
-  const cup = cupSide(s, 24, 570, 330, 566, DATA.causes.map((c, i) => [c.all, tones[i]]), all * 1.06);
-  let at = 0;
-  DATA.causes.forEach((c, i) => {
-    const y = cup.y(at + c.all / 2) + 10, big = i === 0;
-    at += c.all;
-    ink(s, 'path', { d: `M${big ? 452 : 440} ${y}H478`, style: `stroke:var(--bean)`, 'stroke-width': 1.6 });
-    ink(s, 'circle', { cx: 340, cy: y, r: 4, style: 'fill:var(--porcelain);stroke:var(--bean)', 'stroke-width': 1.4 });
-    ink(s, 'path', { d: `M344 ${y}H${big ? 452 : 440}`, style: 'stroke:var(--bean)', 'stroke-width': 1.6 });
+  const s = scene('scene-cause'), all = sum(DATA.causes.map(c => has(c.all) ? Math.max(0, c.all) : null)), key = keyOf(DATA.causes);
+  const rest = ['#4A2C16', '#8F5C31', '#C9985F', '#E3C59D'];
+  /* 강조할 층은 맨 아래에 둔다. */
+  const layers = [DATA.causes[key], ...DATA.causes.filter((_, i) => i !== key)];
+  const cup = cupSide(s, 24, 570, 330, 566, layers.map((c, i) => [c.all, i ? rest[(i - 1) % 4] : '#00646E']), (all || 0) * 1.06);
+  let at = 0, floor = 600;
+  const line = Math.min(34, 560 / layers.length), lowest = k => 14 + (layers.length - 1 - k) * line;
+  layers.forEach((c, i) => {
+    const dot = cup.y(at + c.all / 2) + 10, big = i === 0, y = Math.max(lowest(i), Math.min(dot, floor - (i ? line : 0))), wide = comma(c.all).length > 4;
+    at += Math.max(0, c.all); floor = y;
+    ink(s, 'circle', { cx: 340, cy: dot, r: 4, style: 'fill:var(--porcelain);stroke:var(--bean)', 'stroke-width': 1.4 });
+    ink(s, 'path', { d: `M344 ${dot}H440L456 ${y}H478`, fill: 'none', style: 'stroke:var(--bean)', 'stroke-width': 1.6 });
     say(s, 490, y + (big ? 9 : 7), c.name, big ? 26 : 20, big ? 800 : 600, big ? '--tea' : '--bean');
-    say(s, 742, y + (big ? 10 : 7), `${c.all}건`, big ? 30 : 20, 800, big ? '--tea' : '--bean', 'end');
-    say(s, 826, y + (big ? 10 : 7), `${Math.round(c.all / all * 100)}%`, big ? 30 : 20, 800, big ? '--tea' : '--bean', 'end');
+    say(s, wide ? 750 : 742, y + (big ? 10 : 7), `${comma(c.all)}${W.item}`, big ? (wide ? 24 : 30) : 20, 800, big ? '--tea' : '--bean', 'end');
+    say(s, wide ? 840 : 826, y + (big ? 10 : 7), all && has(c.all) ? `${comma(Math.round(c.all / all * 100))}%` : has(c.all) ? TEXT.none : '', big ? 30 : 20, 800, big ? '--tea' : '--bean', 'end');
   });
-  say(s, 910, 20, '동별 야간 지연율', 22, 800);
+  if (!DATA.zones) return;
+  const rates = DATA.zones.map(z => z.out > 0 && has(z.late) ? z.late / z.out * 100 : NaN), brim = Math.max(1e-6, ...rates.filter(has)) * 1.13, step = 516 / DATA.zones.length, w = Math.min(112, step * 0.65);
+  say(s, 910, 20, W.zoneTitle, 22, 800);
   counter(s, 900, 452, 540, 86);
   DATA.zones.forEach((z, i) => {
-    const rate = z.late / z.out * 100, c = cupSide(s, 938 + i * 172, 448, 112, 330, [[rate, '#4A2C16']], 6.8);
-    say(s, c.cx, c.top - 24, `${rate.toFixed(1)}%`, 28, 800, '--bean', 'middle');
-    say(s, c.cx, 498, z.name, 22, 800, '--porcelain', 'middle');
-    say(s, c.cx, 526, `지연 ${z.late}건 / 출고 ${z.out}건`, 15, 500, '--porcelain', 'middle');
+    const c = cupSide(s, 912 + step * i + (step - w) / 2 - 10, 448, w, 330, [[rates[i] || 0, '#4A2C16']], brim);
+    say(s, c.cx, c.top - 24, isFinite(rates[i]) ? `${rates[i].toFixed(TEXT.digits).replace('-', '\u2212')}%` : TEXT.none, Math.min(28, step / 5), 800, '--bean', 'middle');
+    say(s, c.cx, 498, z.name, Math.min(22, step / 6), 800, '--porcelain', 'middle');
+    if (step > 160) say(s, c.cx, 526, W.zoneNote(comma(z.late), comma(z.out)), 16, 500, '--porcelain', 'middle');
   });
   say(s, 910, 576, DATA.causeNote, 19, 600);
 }
 
 function drawGroup() {
-  const s = document.getElementById('scene-group'), sheet = 577 - (DATA.groups.length + 1) * 36;
+  const s = document.getElementById('scene-group'), sheet = Math.max(330, 577 - (DATA.groups.length + 1) * 37.5);
   /* 쟁반을 왼쪽부터 놓고, 오른쪽 범례에 닿으면 다음 줄로 넘긴다. 아래 끝이나 의견 표에 닿으면 컵 간격 p를 줄인다. */
   let p = 88, spot, fits;
-  const wide = g => g.col * p + 36, tall = g => Math.ceil(sum(g.who) / g.col) * (p - 3) + 71, peak = list => Math.max(0, ...list.map(tall));
+  const wide = g => g.col * p + 36, tall = g => Math.ceil(pourGroup(g).length / g.col) * (p - 3) + 71, peak = list => Math.max(0, ...list.map(tall));
   do {
     p -= 2; spot = [];
     let x0 = 0, first = DATA.groups.length;
@@ -481,106 +595,117 @@ function drawGroup() {
     const upper = DATA.groups.slice(0, first), lower = DATA.groups.slice(first);
     if (lower.length) { const y = Math.max(20 + peak(upper), Math.min(340, 577 - peak(lower))); spot.slice(first).forEach(q => { q[1] = y; }); }
     fits = DATA.groups.every((g, k) => { const [x, y] = spot[k], end = y + tall(g); return end <= 580 && (x + wide(g) <= 740 || end <= sheet - 8); });
-  } while (!fits && p > 44);
+  } while (!fits && p > 12);
   DATA.groups.forEach((g, k) => {
-    const pour = pourGroup(g).map(d => d === 'leaf' ? drinks[0] : d), n = pour.length, rows = Math.ceil(n / g.col), [x, y] = spot[k], w = g.col * p + 36, big = k === 0;
+    const pour = pourGroup(g).map(d => d === 'leaf' ? drinks[0] : d), n = pour.length, rows = Math.ceil(n / g.col), [x, y] = spot[k], w = g.col * p + 36, big = k === keyOf(DATA.groups);
     say(s, x + 2, y + 20, g.name, 22, 800, big ? '--tea' : '--bean');
-    say(s, x + w - 4, y + 20, `${n}개`, big ? 28 : 22, 800, big ? '--tea' : '--bean', 'end');
+    say(s, x + w - 4, y + 20, phrase(TEXT.wide1, comma(sum(g.who))), big ? 28 : 22, 800, big ? '--tea' : '--bean', 'end');
     tray(s, x, y + 34, w, rows * (p - 3) + 37);
     pour.forEach((d, i) => cupTop(s, x + 18 + p * (i % g.col + 0.5), y + 52 + (p - 3) * (Math.floor(i / g.col) + 0.5), 68 * p / 86, d, turns[(i + k) % 8]));
   });
-  say(s, 1262, 20, '제안자', 22, 800);
+  say(s, 1262, 20, W.who, 22, 800);
   DATA.who.forEach((w, k) => {
-    cupTop(s, 1294, 78 + k * 92, 58, drinks[k], 32);
+    cupTop(s, 1294, 78 + k * 92, 58, drinks[k % 3], 32);
     say(s, 1342, 72 + k * 92, w, 18, 600);
-    say(s, 1342, 98 + k * 92, `${sum(DATA.groups.map(g => g.who[k]))}개`, 22, 800);
+    say(s, 1342, 98 + k * 92, phrase(TEXT.wide1, comma(sum(DATA.groups.map(g => g.who[k])))), 22, 800);
   });
-  document.getElementById('voice-list').innerHTML = '<span class="top">주제</span><span class="top">대표 의견</span>' + DATA.groups.map((g, k) => `<b${k ? '' : ' class="tea"'}>${g.name}</b><span>${g.voice}</span>`).join('');
+  if (perCup > 1) say(s, 1262, 78 + DATA.who.length * 92, phrase(TEXT.wide2, comma(perCup)), 18, 700);
+  document.getElementById('voice-list').innerHTML = `<span class="top">${W.topic}</span><span class="top">${W.voice}</span>` + DATA.groups.map((g, k) => `<b${k === keyOf(DATA.groups) ? ' class="tea"' : ''}>${g.name}</b><span>${g.voice}</span>`).join('');
 }
 
 function drawVote() {
-  const s = document.getElementById('scene-vote'), rows = DATA.ideas.length, h = 580 / rows, all = sum(DATA.ideas.map(d => d.votes));
-  const p = Math.min(38, 920 / DATA.ideas[0].votes);
-  DATA.ideas.forEach((d, i) => {
-    const y = i * h, mid = y + h / 2, w = d.votes * p + 20;
-    say(s, 0, mid + 7, d.name, 20, d.pick ? 800 : 600, d.pick ? '--tea' : '--bean');
-    say(s, 236, mid + 8, `${d.votes}표`, 22, 800, d.pick ? '--tea' : '--bean', 'end');
+  const s = scene('scene-vote'), list = [...DATA.ideas].sort((a, b) => (b.votes ?? -1e9) - (a.votes ?? -1e9)), rows = list.length, h = 580 / rows, all = sum(list.map(d => d.votes));
+  /* 컵이 40개를 넘으면 컵 하나가 여러 표를 뜻하게 하고 그 수를 범례에 적는다. */
+  const most = Math.max(1, list[0].votes), per = most > 40 ? evenStep(most, 24) : 1, p = Math.min(38, h * 0.8, 920 * per / most), size = Math.min(27, h * 0.56);
+  list.forEach((d, i) => {
+    const y = i * h, mid = y + h / 2, n = Math.max(0, d.votes) / per, w = n * p + 20, f = Math.min(20, h * 0.5);
+    say(s, 0, mid + f * 0.35, d.name, f, d.pick ? 800 : 600, d.pick ? '--tea' : '--bean');
+    say(s, 236, mid + f * 0.38, comma(d.votes) + W.vote, f * 1.1, 800, d.pick ? '--tea' : '--bean', 'end');
     tray(s, 262, y + 2, w, h - 5, 'oak', false);
-    for (let k = 0; k < d.votes; k++) cupTop(s, 272 + p * (k + 0.5), mid - 0.5, 27, d.pick ? 'leaf' : 'bean', 32);
+    for (let k = 0; k < Math.min(60, Math.round(n)); k++) cupTop(s, 272 + p * (k + 0.5), mid - 0.5, size, d.pick ? 'leaf' : 'bean', 32);
   });
-  const top = sum(picked.map(d => d.votes)), n = picked.length, next = DATA.ideas[n], tail = DATA.ideas.slice(-Math.floor(rows / 2));
-  const hasEnd = t => (t.charCodeAt(t.length - 1) - 0xAC00) % 28 > 0;
+  const top = sum(picked.map(d => d.votes)), known = list.filter(d => has(d.votes)), next = known.find(d => !d.pick), last = [...known].reverse().find(d => d.pick), tail = known.slice(-Math.floor(known.length / 2)), apart = next && last ? last.votes - next.votes : 0;
   tray(s, 880, 232, 560, 348, 'walnut');
-  say(s, 924, 300, `상위 ${picked.length}개 합계`, 24, 700, '--porcelain');
-  say(s, 924, 396, `${top}표`, 88, 800, '--porcelain');
-  say(s, 1128, 394, `전체의 ${Math.round(top / all * 100)}%`, 34, 700, '--porcelain');
+  say(s, 924, 300, W.pickSum, 24, 700, '--porcelain');
+  const big = say(s, 924, 396, comma(top) + W.vote, top > 999 ? 68 : 88, 800, '--porcelain');
+  say(s, 924 + big.getComputedTextLength() + 24, 394, all > 0 && has(top) ? phrase(TEXT.drawVote1, comma(Math.round(top / all * 100))) : '', 34, 700, '--porcelain');
   ink(s, 'path', { d: 'M924 428H1396', stroke: '#C9AE8E', 'stroke-width': 1.2 });
-  say(s, 924, 468, `${n + 1}위 ${next.name}${hasEnd(next.name) ? '과' : '와'} ${n}위의 차이는 ${DATA.ideas[n - 1].votes - next.votes}표임`, 20, 500, '--porcelain');
-  say(s, 924, 500, `하위 ${tail.length}개는 모두 합쳐 ${sum(tail.map(d => d.votes))}표임`, 20, 500, '--porcelain');
-  say(s, 924, 532, '컵 1개 = 1표', 20, 500, '--porcelain');
+  if (next && last) say(s, 924, 468, apart ? phrase(TEXT.drawVote4, next.name, comma(next.votes), W.vote, last.name, comma(Math.abs(apart)), W.vote, apart > 0 ? TEXT.drawVote2 : TEXT.drawVote3) : phrase(TEXT.drawVote5, next.name, comma(next.votes), W.vote), 19, 500, '--porcelain');
+  if (tail.length) say(s, 924, 500, phrase(TEXT.drawVote6, tail.length, comma(sum(tail.map(d => d.votes))), W.vote), 19, 500, '--porcelain');
+  say(s, 924, 532, per > 1 ? W.voteUnit.replace(/= *\d+/, '= ' + per) : W.voteUnit, 19, 500, '--porcelain');
 }
 
 function drawWeigh() {
   const s = document.getElementById('scene-weigh'), L = DATA.limit, x0 = 84, x1 = 1010, y0 = 500, y1 = 24;
-  const lateWeek = Math.max(...DATA.ideas.map(d => d.weeks)), highest = Math.max(...DATA.ideas.map(d => d.hours)), maxWeeks = Math.ceil(lateWeek * 1.1), maxHours = highest * 1.125, edge = L.weeks + maxWeeks * 0.45 / 17;
+  const lateWeek = Math.max(1, ...DATA.ideas.map(d => d.weeks)), highest = Math.max(1, ...DATA.ideas.map(d => d.hours)), maxWeeks = Math.ceil(lateWeek * 1.1), maxHours = highest * 1.125, edge = Math.max(0, L.weeks) + maxWeeks * 0.45 / 17;
   const ticks = (step, end) => Array.from({ length: Math.floor(end / step + 1e-9) }, (_, k) => +(step * (k + 1)).toFixed(4));
-  const X = w => x0 + (x1 - x0) * w / maxWeeks, Y = v => y0 - (y0 - y1) * v / maxHours;
+  const X = w => x0 + (x1 - x0) * tame(w / maxWeeks, 1), Y = v => y0 - (y0 - y1) * tame(v / maxHours, 1);
+  const bar = has(L.weeks) && has(L.hours);
   tray(s, 56, 0, 984, 524);
-  ink(s, 'rect', { x: 74, y: 18, width: X(edge) - 74, height: Y(L.hours) - 18, rx: 12, style: 'fill:var(--steam);stroke:var(--tea)', 'stroke-width': 2.5 });
-  say(s, 90, 48, '시범 운영 기준 충족', 18, 800, '--tea');
+  /* 기준 두 개가 모두 있을 때만 기준 구역을 그린다. 준비 기간이나 효과를 모르는 실행안은 그림에서 뺀다. */
+  if (bar) ink(s, 'rect', { x: 74, y: 18, width: X(edge) - 74, height: Y(L.hours) - 18, rx: 12, style: 'fill:var(--steam);stroke:var(--tea)', 'stroke-width': 2.5 });
+  if (bar) say(s, 90, 48, W.pass, 18, 800, '--tea');
   for (const v of ticks(evenStep(highest, 3), maxHours)) {
-    ink(s, 'path', { d: `M${v >= L.hours ? X(edge) : 74} ${Y(v)}H1022`, style: 'stroke:var(--walnut)', 'stroke-width': 1, 'stroke-dasharray': '2 6', opacity: 0.7 });
-    say(s, 46, Y(v) + 6, v, 17, 600, '--mocha', 'end');
+    ink(s, 'path', { d: `M${bar && v >= L.hours ? X(edge) : 74} ${Y(v)}H1022`, style: 'stroke:var(--walnut)', 'stroke-width': 1, 'stroke-dasharray': '2 6', opacity: 0.7 });
+    say(s, 46, Y(v) + 6, comma(v), 17, 600, '--mocha', 'end');
   }
-  say(s, 0, 20, DATA.gain.unit, 16, 600, '--mocha');
+  say(s, 0, 20, DATA.gain.unit, 17, 600, '--mocha');
   for (const w of ticks(evenStep(lateWeek, 8), maxWeeks)) say(s, X(w), 548, w, 17, 600, '--mocha', 'middle');
-  say(s, 548, 576, '준비 기간(주)', 17, 600, '--mocha', 'middle');
-  DATA.ideas.forEach((d, i) => {
-    cupTop(s, X(d.weeks), Y(d.hours), 48, d.pick ? 'leaf' : 'bean', turns[i % 4 === 0 ? 1 : 2]);
-    const left = d.at === 'l';
-    say(s, X(d.weeks) + (left ? -36 : 31), Y(d.hours) + 6, d.name, 17, d.pick ? 800 : 600, '--bean', left ? 'end' : 'start');
-  });
-  say(s, 1090, 22, '선정한 3개', 22, 800);
+  say(s, 548, 576, W.weeks, 17, 600, '--mocha', 'middle');
+  DATA.ideas.filter(d => has(d.weeks) && has(d.hours)).map(d => {
+    /* 오른쪽 이름이 쟁반 안쪽 면을 넘으면 왼쪽으로 옮긴다. 손잡이는 이름 반대쪽에 둔다. */
+    const name = say(s, X(d.weeks) + 31, Y(d.hours) + 6, d.name, 18, d.pick ? 800 : 600);
+    const left = d.at === 'l' || X(d.weeks) + 31 + name.getComputedTextLength() > 1008;
+    if (left) { name.setAttribute('x', X(d.weeks) - 36); name.setAttribute('text-anchor', 'end'); }
+    cupTop(s, X(d.weeks), Y(d.hours), 48, d.pick ? 'leaf' : 'bean', turns[left ? 1 : 2]);
+    /* 이름은 점선 위에 놓여도 읽히도록 바탕색 테두리를 두른다. */
+    if (!d.pick) { name.style.stroke = 'var(--oak)'; name.style.strokeWidth = '5px'; name.style.paintOrder = 'stroke'; }
+    return name;
+  }).forEach(name => s.append(name));
+  say(s, 1090, 22, W.picked, 22, 800);
   picked.forEach((d, i) => {
-    const y = 48 + i * 122;
+    const y = 48 + i * Math.min(122, 366 / picked.length);
     ink(s, 'path', { d: `M1090 ${y}H1440`, style: 'stroke:var(--glaze)', 'stroke-width': 1.2 });
-    cupTop(s, 1130, y + 60, 66, 'leaf', -28);
-    say(s, 1186, y + 52, d.name, 22, 800);
-    say(s, 1186, y + 84, `준비 ${d.weeks}주, 월 ${d.hours}${DATA.gain.unit}`, 19, 500);
+    const q = Math.min(1, 3 / picked.length);
+    cupTop(s, 1130, y + 60 * q, 66 * q, 'leaf', -28);
+    say(s, 1186, y + 52 * q, d.name, 22, 800);
+    if (q > 0.6) say(s, 1186, y + 84 * q, phrase(TEXT.word1, comma(d.weeks), W.per, comma(d.hours), DATA.gain.unit), 19, 500);
   });
   ink(s, 'path', { d: 'M1090 414H1440', style: 'stroke:var(--bean)', 'stroke-width': 2.5 });
-  say(s, 1090, 452, `월 예상 ${DATA.gain.name} 합계`, 20, 700);
-  say(s, 1090, 524, `${sum(picked.map(d => d.hours))}${DATA.gain.unit}`, 64, 800, '--tea');
+  say(s, 1090, 452, phrase(TEXT.word2, DATA.gain.name), 20, 700);
+  say(s, 1090, 524, comma(sum(picked.map(d => d.hours))) + DATA.gain.unit, 64, 800, '--tea');
   say(s, 1090, 566, DATA.gain.split, 19, 500);
 }
 
 function drawTrial() {
-  const s = document.getElementById('scene-trial'), base = 508, W = DATA.trial;
-  const before = sum(DATA.causes.map(c => c.before)), after = sum(DATA.causes.map(c => c.after));
+  const s = document.getElementById('scene-trial'), base = 508, Q = DATA.trial;
+  /* 합계는 시범 전과 후가 모두 있는 자리만 짝지어 더한다. 짝이 하나도 없으면 있는 쪽만 더한다. */
+  const both = DATA.causes.filter(c => has(c.before) && has(c.after)), pairs = both.length ? both : DATA.causes, before = sum(pairs.map(c => c.before)), after = sum(pairs.map(c => c.after));
   /* 모든 컵은 1건의 높이가 같다. 큰 컵 454칸, 작은 컵 210칸 안에 가장 큰 값이 들어가게 정한다. */
-  const scale = Math.min(453.6 / (Math.max(before, after) * 1.125), 210 / (Math.max(...DATA.causes.flatMap(c => [c.before, c.after])) * 25 / 22));
+  const n = DATA.causes.length, gap = 1020 / n, slim = Math.min(122, gap * 0.6);
+  const scale = Math.min(453.6 / (Math.max(1, before, after) * 1.125), 210 / (Math.max(1, ...DATA.causes.flatMap(c => [c.before, c.after])) * 25 / 22));
   const cup = (x, w, a, b, full, tone) => { const pad = Math.max(4, Math.min(10, w * 0.055)) * 1.5 + Math.min(15, w * 0.085); return cupSide(s, x, base - 4, w, full * scale + pad, [[b, tone]], full, { mark: a }); };
   counter(s, 0, base, 1440, 60);
   const t = cup(34, 250, before, after, 453.6 / scale, '#00646E');
   /* 두 높이가 가까우면 기준은 점선 위에, 결과는 음료 안에 적는다. */
   const tight = (before - after) * scale < 135;
-  say(s, t.cx, t.y(before) + (tight ? -12 : 48), `${W.base} ${before}${W.unit}`, 24, 700, '--mocha', 'middle');
-  say(s, t.cx, t.y(after) + (tight ? 84 : -28), `${W.tag}${after}${W.unit}`, W.tag ? 46 : 62, 800, tight ? '--porcelain' : '--tea', 'middle');
-  say(s, t.cx, base + 48, W.whole, 22, 800, '--porcelain', 'middle');
+  if (has(before)) say(s, t.cx, t.y(before) + (tight ? -12 : 48), `${Q.base} ${comma(before)}${Q.unit}`, 24, 700, after > before ? '--porcelain' : '--mocha', 'middle');
+  say(s, t.cx, t.y(after) + (tight ? 84 : -28), has(after) ? `${Q.tag}${comma(after)}${Q.unit}` : TEXT.none, Q.tag || !has(after) ? 46 : 62, 800, tight ? '--porcelain' : '--tea', 'middle');
+  say(s, t.cx, base + 48, Q.whole, 22, 800, '--porcelain', 'middle');
   DATA.causes.forEach((c, i) => {
-    const k = cup(446 + i * 204, 122, c.before, c.after, 210 / scale, '#4A2C16');
-    say(s, k.cx, k.top - 20, `${c.before}${W.unit}에서 ${c.after}${W.unit}`, 21, 800, '--bean', 'middle');
-    say(s, k.cx, base + 47, c.name, 19, 700, '--porcelain', 'middle');
+    const k = cup(420 + i * gap + (gap - slim) / 2 - 14, slim, c.before, c.after, 210 / scale, '#4A2C16');
+    say(s, k.cx, k.top - 20, !has(c.before) && !has(c.after) ? TEXT.none : !has(c.after) ? `${Q.base} ${comma(c.before)}${Q.unit}` : !has(c.before) ? `${Q.now} ${comma(c.after)}${Q.unit}` : c.before === c.after ? phrase(TEXT.tight1, comma(c.after), Q.unit) : phrase(TEXT.tight2, comma(c.before), Q.unit, comma(c.after), Q.unit), Math.min(21, gap / 9), 800, '--bean', 'middle');
+    say(s, k.cx, base + 47, c.name, Math.min(19, gap / 8), 700, '--porcelain', 'middle');
   });
-  document.getElementById('gauge-list').innerHTML = ['지표', W.base, W.now, '차이'].map((h, i) => `<span class="top${i ? ' num' : ''}">${h}</span>`).join('') + DATA.gauge.map(r => r.map((v, i) => i ? `<span class="num">${v}</span>` : `<b>${v}</b>`).join('')).join('');
+  document.getElementById('gauge-list').innerHTML = [TEXT.tight3, Q.base, Q.now, TEXT.tight4].map((h, i) => `<span class="top${i ? ' num' : ''}">${h}</span>`).join('') + DATA.gauge.map(r => r.map((v, i) => i ? `<span class="num">${v}</span>` : `<b>${v}</b>`).join('')).join('');
 }
 
 function drawRoles() {
-  const s = document.getElementById('scene-roles'), rows = DATA.tasks.length, head = 44, h = (580 - head) / rows, x0 = 330, step = 184;
+  const s = document.getElementById('scene-roles'), rows = DATA.tasks.length, head = 44, h = (580 - head) / rows, x0 = 330, step = 920 / DATA.teams.length, k = Math.min(1, h / 89), cw = Math.min(62, step * 0.4) * k;
   const cx = i => x0 + step * (i + 0.5), far = x0 + step * DATA.teams.length;
-  say(s, 0, 22, '업무', 19, 800);
-  DATA.teams.forEach((t, i) => say(s, cx(i), 22, t, 19, 800, i ? '--bean' : '--tea', 'middle'));
-  say(s, 1440, 22, '완료일', 19, 800, '--bean', 'end');
+  say(s, 0, 22, W.task, 19, 800);
+  DATA.teams.forEach((t, i) => say(s, cx(i), 22, t, Math.min(19, step / 7), 800, '--bean', 'middle'));
+  say(s, 1440, 22, W.due, 19, 800, '--bean', 'end');
   DATA.tasks.forEach((t, r) => {
     const y = head + (r + 1) * h - 20;
     ink(s, 'path', { d: `M0 ${y + 13}H1440`, style: 'stroke:var(--glaze)', 'stroke-width': 1 });
@@ -590,65 +715,147 @@ function drawRoles() {
     say(s, 0, y - 14, t.name, 21, 700);
     say(s, 1440, y - 14, t.due, 21, 700, '--bean', 'end');
     t.role.forEach((v, i) => {
-      if (v === null) return;
-      const mine = v === 2 && i === 0;
-      cupSide(s, cx(i) - 58, y + 1, 48, 58, [[v, mine ? '#00646E' : '#4A2C16']], 2.25);
-      say(s, cx(i) + 22, y - 16, ['확인', '지원', '주관'][v], 18, v === 2 ? 800 : 500, mine ? '--tea' : '--bean');
+      if (v == null) return;
+      /* 잔은 주관 칸에만 둔다. 지원과 확인은 선반 위에 글자만 적는다 */
+      if (v !== 2) { say(s, cx(i), y - 16 * k, W.roles[v], 19, 600, '--bean', 'middle'); return; }
+      cupSide(s, cx(i) - cw - 8, y + 1, cw, 70 * k, [[2, '#00646E']], 2.2);
+      say(s, cx(i) + cw * 0.5, y - 20 * k, W.roles[2], 23, 800, '--tea');
     });
   });
 }
 
 function drawPayback() {
-  const s = document.getElementById('scene-payback'), P = DATA.payback, cost = sum(DATA.costs.map(c => c[2])), base = 516, step = 970 / P.months;
+  const s = document.getElementById('scene-payback'), P = DATA.payback, cost = sum(DATA.costs.map(c => c[2])), months = Math.max(1, Math.min(24, Math.round(P.months) || 1)), base = 516, step = 970 / months, last = (P.monthly || 0) * months, known = DATA.costs.every(c => has(c[2])), brim = (P.full || Math.max(cost, last, 1) * 1.0625);
+  /* 비용이 하나라도 비면 회수 시점을 판정하지 않는다. */
+  const hits = m => known && P.monthly > 0 && P.monthly * m >= cost;
   counter(s, 0, base, 970, 48);
-  const cups = Array.from({ length: P.months }, (_, i) => {
-    const total = P.monthly * (i + 1), hit = total >= cost && total - P.monthly < cost;
-    const c = cupSide(s, 16 + i * step, base - 4, 76, 440, [[total, hit ? '#00646E' : '#4A2C16']], P.full, { ear: 0.52 });
-    say(s, c.cx, base + 41, `${P.from + i}월`, 19, 700, '--porcelain', 'middle');
+  const cups = Array.from({ length: months }, (_, i) => {
+    const total = has(P.monthly) ? P.monthly * (i + 1) : null, hit = hits(i + 1) && !hits(i);
+    const c = cupSide(s, 16 + i * step, base - 4, Math.min(76, step * 0.63), 440, [[total, hit ? '#00646E' : '#4A2C16']], brim, { ear: 0.52 });
+    say(s, c.cx, base + 41, `${has(P.from) ? ((Math.round(P.from) + i - 1) % 12 + 12) % 12 + 1 + W.month : phrase(TEXT.hits1, i + 1)}`, 19, 700, '--porcelain', 'middle');
     return { c, total, hit };
   });
   const y = cups[0].c.y(cost);
-  ink(s, 'path', { d: `M0 ${y}H970`, style: 'stroke:var(--bean)', 'stroke-width': 2.5, 'stroke-dasharray': '9 6' });
+  if (known) ink(s, 'path', { d: `M0 ${y}H970`, style: 'stroke:var(--bean)', 'stroke-width': 2.5, 'stroke-dasharray': '9 6' });
   /* 음료가 비용선을 넘은 컵에서는 점선을 밝은 색으로 덧그린다. */
-  cups.filter(k => k.total >= cost).forEach(({ c }) => ink(s, 'path', { d: `M${c.cx - 38} ${y}h76`, style: 'stroke:var(--porcelain)', 'stroke-width': 2.5, 'stroke-dasharray': '9 6' }));
-  cups.forEach(({ c, total, hit }) => say(s, c.cx, c.top - 22, comma(total), hit ? 26 : 20, 800, hit ? '--tea' : '--bean', 'middle'));
-  say(s, 0, 16, `점선: 확대 비용 ${comma(cost)}만 원`, 18, 700);
-  document.getElementById('cost-list').innerHTML = '<span class="top">확대 비용</span><span class="top num">수량</span><span class="top num">만 원</span>' + DATA.costs.map(([a, b, v]) => `<span>${a}</span><span class="num">${b}</span><span class="num">${comma(v)}</span>`).join('') + `<span class="sum">합계</span><span class="sum"></span><span class="sum num">${comma(cost)}</span>`;
-  document.getElementById('risk-list').innerHTML = '<span class="top">위험과 대응</span>' + DATA.risks.map(([a, b]) => `<p><b>${a}</b><br>${b}</p>`).join('');
+  cups.filter(k => known && k.total >= cost).forEach(({ c }) => ink(s, 'path', { d: `M${c.cx - 38} ${y}h76`, style: 'stroke:var(--porcelain)', 'stroke-width': 2.5, 'stroke-dasharray': '9 6' }));
+  cups.forEach(({ c, total, hit }) => say(s, c.cx, c.top - 22, comma(total), Math.min(hit ? 26 : 20, step / 4), 800, hit ? '--tea' : '--bean', 'middle'));
+  if (known) say(s, 0, 16, phrase(TEXT.hits2, W.cost, comma(cost), W.money), 18, 700);
+  document.getElementById('cost-list').innerHTML = `<span class="top">${W.cost}</span><span class="top num">${W.count}</span><span class="top num">${W.money}</span>` + DATA.costs.map(([a, b, v]) => `<span>${a}</span><span class="num">${b}</span><span class="num">${comma(v)}</span>`).join('') + `<span class="sum">${W.total}</span><span class="sum"></span><span class="sum num">${DATA.costs.every(c => has(c[2])) ? comma(cost) : TEXT.none}</span>`;
+  document.getElementById('risk-list').innerHTML = `<span class="top">${W.risk}</span>` + DATA.risks.map(([a, b]) => `<p><b>${a}</b><br>${b}</p>`).join('');
 }
 
 function drawClose() {
   const s = document.getElementById('scene-close');
   tray(s, 880, -50, 780, 1000);
-  [[1090, 184, -28], [1400, 420, 32], [1090, 656, 208]].forEach(([x, y, turn], i) => {
-    const d = picked[i];
-    if (!d) return;
-    cupTop(s, x, y, 270, 'leaf', turn);
-    const tx = i === 1 ? 1240 : 1266, ty = i === 1 ? y - 26 : y - 8, side = i === 1 ? 'end' : 'start';
+  /* 고른 것이 셋보다 많으면 세로 자리를 고르게 나누고 지름을 줄인다. 하나도 빠뜨리지 않는다 */
+  const many = picked.length, D = many < 4 ? 270 : 780 / many, room = 780 / many;
+  picked.forEach((d, i) => {
+    const odd = i % 2, x = odd ? 1400 : 1090, y = many < 4 ? 184 + i * 236 : 30 + (i + 0.5) * room, turn = [-28, 32, 208, 148][i % 4];
+    cupTop(s, x, y, D, 'leaf', turn);
+    const tx = many < 4 ? (odd ? 1240 : 1266) : odd ? x - D * 0.6 : x + D * 0.65, ty = odd ? y - 26 : y - 8, side = odd ? 'end' : 'start';
     say(s, tx, ty, d.name, 30, 800, '--bean', side);
-    say(s, tx, ty + 38, `월 ${d.hours}${DATA.gain.unit} ${DATA.gain.name} 예상`, 21, 600, '--bean', side);
+    say(s, tx, ty + 38, phrase(TEXT.drawClose1, W.per, comma(d.hours), DATA.gain.unit, DATA.gain.name), 21, 600, '--bean', side);
   });
   document.getElementById('order-list').innerHTML = DATA.orders.map(([a, b, c]) => `<li><time>${a}</time><div><strong>${b}</strong><span>${c}</span></div></li>`).join('');
 }
 
-[drawCover, drawPath, drawCause, drawGroup, drawVote, drawWeigh, drawTrial, drawRoles, drawPayback, drawClose].forEach(draw => draw());
+/* 장마다 [그리는 함수, 그림 id, 쓰는 DATA]. 장이나 DATA가 없으면 그 장만 건너뛴다. */
+[[drawCover, 'cover', ['groups']], [drawPath, 'path', ['groups', 'ideas', 'steps', 'gain']], [drawCause, 'cause', ['causes']], [drawGroup, 'group', ['groups', 'who']], [drawVote, 'vote', ['ideas']], [drawWeigh, 'weigh', ['ideas', 'limit', 'gain']],
+ [drawTrial, 'trial', ['causes', 'trial', 'gauge']], [drawRoles, 'roles', ['tasks', 'teams']], [drawPayback, 'payback', ['payback', 'costs', 'risks']], [drawClose, 'close', ['ideas', 'orders', 'gain']]]
+  .forEach(([draw, id, needs]) => { if (scene('scene-' + id) && needs.every(k => DATA[k])) draw(); });
+/* 글자 폭을 재서 자리를 정하는 두 장은 웹폰트가 온 뒤 다시 그린다 */
+if (document.fonts) document.fonts.ready.then(() => [[drawVote, 'vote', ['ideas']], [drawWeigh, 'weigh', ['ideas', 'limit', 'gain']]].forEach(([draw, id, needs]) => { const s = scene('scene-' + id); if (s && needs.every(k => DATA[k])) { s.replaceChildren(); draw(); } }));
 
-/* 장 넘김: 화살표, 스페이스, PageUp과 PageDown, Home과 End, 무대 좌우 누르기 */
-(function pager() {
-  const stage = document.querySelector('.sl-frame'), pages = Array.from(stage.querySelectorAll('.slide'));
-  const last = pages.length - 1, typing = 'input, textarea, select, [contenteditable="true"]';
-  let at = 0;
-  window.showSlide = n => { at = Math.min(last, Math.max(0, n)); pages.forEach((p, k) => p.classList.toggle('active', k === at)); };
-  const jump = { ArrowRight: () => at + 1, ArrowDown: () => at + 1, PageDown: () => at + 1, ' ': () => at + 1, ArrowLeft: () => at - 1, ArrowUp: () => at - 1, PageUp: () => at - 1, Home: () => 0, End: () => last };
-  document.addEventListener('keydown', ev => {
-    if (!jump[ev.key] || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest?.(typing)) return;
-    if (ev.key === ' ' && ev.target.closest?.('button, a')) return;
-    ev.preventDefault(); window.showSlide(jump[ev.key]());
-  });
-  stage.addEventListener('click', ev => {
-    if (ev.target.closest('.sl-fs, a, button, [role="button"], ' + typing)) return;
-    const box = stage.getBoundingClientRect(); window.showSlide(at + (ev.clientX > box.left + box.width / 2 ? 1 : -1));
-  });
+/* 앞 단위가 숫자와 다른 토막에 적힌 곳까지 한 번 더 살핀다. 세로줄이 붙은 글이 없으면 아무 일도 하지 않는다. */
+(function () {
+  const w = document.createTreeWalker(document.body, 4); let n;
+  while ((n = w.nextNode())) if (n.data.includes('|') && n.parentElement.closest('.slide') && !n.parentElement.closest('script,style')) { const s = window.lead1(n.data); if (s !== n.data) n.data = s; }
+})();
+/* 이름이나 단위가 길어 글자가 여백선이나 판의 가장자리를 넘거나 옆 글자와 부딪히면 그 글자만 줄인다.
+   다 줄여도 모자라면 두 줄로 나누고, 여백선을 넘은 글자는 안쪽으로 민다.
+   16px보다 작게(1600px 화면 기준), 그리고 원래 크기의 0.7배보다 작게는 줄이지 않는다. 부딪히지 않으면 아무 일도 하지 않는다. */
+(function () {
+  const EDGE = 0.95, SKIP = '';
+  function fit() {
+    document.querySelectorAll('.slide').forEach(slide => { const old = slide.getAttribute('style'); slide.style.transition = 'none'; slide.style.visibility = 'visible'; one(slide); if (old === null) slide.removeAttribute('style'); else slide.setAttribute('style', old); });
+  }
+  function one(slide) {
+      if (SKIP && slide.matches(SKIP)) return;
+      const F = slide.getBoundingClientRect(), U = F.width / 1600; if (!F.width) return;
+      const plates = [...slide.querySelectorAll('svg rect')].filter(e => { const c = getComputedStyle(e); return !e.closest('defs,pattern,mask,clipPath') && (c.stroke !== 'none' || c.fill !== 'none' && +c.fillOpacity > 0.05 && +c.opacity > 0.05); });
+      for (let turn = 0; turn < 4; turn++) {
+        const seen = new Map(), w = document.createTreeWalker(slide, 4); let n;
+        while ((n = w.nextNode())) {
+          const p = n.parentElement; if (!n.data.trim() || p.closest('script,style,title,desc,defs,h1,h2')) continue;
+          const e = p.closest('svg text') || p, g = document.createRange(); if (seen.has(e)) continue; g.selectNodeContents(e); const q = g.getBoundingClientRect(), c = getComputedStyle(e), m = e.getScreenCTM && e.getScreenCTM();
+          if (!q.width || c.visibility === 'hidden' || +c.opacity === 0 || m && Math.abs(m.b) > 0.02 || !m && q.height > parseFloat(c.fontSize) * 1.9) continue;
+          const a = m ? c.textAnchor : /right|end/.test(c.textAlign) || Math.abs(e.parentElement.getBoundingClientRect().right - q.right) < 2 && getComputedStyle(e.parentElement).justifyContent === 'space-between' && e.previousElementSibling ? 'end' : c.textAlign === 'center' ? 'middle' : 'start';
+          const now = parseFloat(c.fontSize) * (m ? m.a : 1) / U, floor = Math.min(1, Math.max(0.7 * (e.fitFrom || (e.fitFrom = now)), Math.min(16, now)) / now), k = q.height * 0.18;
+          seen.set(e, { e, m, a, floor, l: q.left, r: q.right, t: q.top + k, b: q.bottom - k, w: q.width, s: 1, now, need: 1 });
+        }
+        const T = [...seen.values()], cut = (x, room) => { x.need = Math.min(x.need, room / x.w); x.s = Math.min(x.s, Math.max(x.floor, room / x.w)); };
+        const L = F.left + F.width * 0.038, R = F.left + F.width * EDGE, within = (x, l, r) => cut(x, x.a === 'end' ? x.r - l : x.a === 'middle' ? 2 * Math.min((x.l + x.r) / 2 - l, r - (x.l + x.r) / 2) : r - x.l);
+        T.forEach(x => {
+          if (x.r > R + 2 && x.l < R || x.l < L - 2 && x.r > L) within(x, L, R);
+          const at = x.a === 'end' ? x.r - 1 : x.a === 'middle' ? (x.l + x.r) / 2 : x.l + 1, mid = (x.t + x.b) / 2;
+          plates.forEach(e => { const q = e.getBoundingClientRect(); if (q.width < 24 * U || q.height < 12 * U || at < q.left || at > q.right || mid < q.top || mid > q.bottom || x.l >= q.left - 3 && x.r <= q.right + 3) return; within(x, q.left + 4 * U, q.right - 4 * U); });
+        });
+        T.forEach((x, i) => T.slice(i + 1).forEach(y => {
+          if (x.e.contains(y.e) || y.e.contains(x.e)) return;
+          const W = Math.min(x.r, y.r) - Math.max(x.l, y.l), h = Math.min(x.b, y.b) - Math.max(x.t, y.t); if (W < 2 || h < 2 || h < 0.4 * Math.min(x.b - x.t, y.b - y.t)) return;
+          const [l, r] = x.l <= y.l ? [x, y] : [y, x], gap = 6 * U;
+          if (l.a === 'start' && r.a === 'start') cut(l, r.l - gap - l.l);
+          else if (l.a === 'end' && r.a === 'end') cut(r, r.r - gap - l.r);
+          else if (l.a !== 'end' || r.a !== 'start') { const s = (l.w + r.w - (W + gap) * (l.a === 'middle' || r.a === 'middle' ? 2 : 1)) / (l.w + r.w); cut(l, l.w * s); cut(r, r.w * s); }
+        }));
+        const work = T.filter(x => x.s < 0.995 || x.need < 0.97); if (!work.length) return;
+        work.forEach(x => {
+          const push = (x.r > R + 2 ? R - x.r : x.l < L - 2 ? L - x.l : 0) / U, word = x.e.textContent.trim();
+          if (x.need < x.floor * 0.97 && x.s > 0.97) {
+            if (!x.e.fitCut && x.need > 0.3 && word.length > 5 && !x.e.childElementCount && !/^[\d.,+−%\s-]+$/.test(word)) {
+              x.e.fitCut = 1; const half = word.length / 2, gaps = breaks(word).filter(i => i > 1 && Math.abs(i - half) < half * 0.6).sort((a, b) => Math.abs(a - half) - Math.abs(b - half)), at = gaps.length ? gaps[0] : Math.ceil(half), rows = [word.slice(0, at), word.slice(at).trim()];
+              if (x.m) { const cx = x.e.getAttribute('x') || 0; x.e.textContent = ''; rows.forEach((s, i) => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); p.setAttribute('x', cx); p.setAttribute('dy', i ? '1.08em' : '-0.54em'); p.textContent = s; x.e.append(p); }); }
+              else { x.e.style.whiteSpace = 'pre-line'; x.e.style.lineHeight = '1.15'; x.e.textContent = rows.join('\n'); }
+              return;
+            }
+            if (push && Math.abs(push) < 90 && !x.e.fitPush) { x.e.fitPush = 1; if (x.m) x.e.setAttribute('transform', `translate(${push * U / x.m.a} 0) ${x.e.getAttribute('transform') || ''}`); else x.e.style.translate = push / 16 + 'cqw 0'; }
+            return;
+          }
+          if (!x.m) { x.e.style.fontSize = x.now * x.s / 16 + 'cqw'; return; }
+          const o = x.e.getBBox(), px = x.a === 'end' ? o.x + o.width : x.a === 'middle' ? o.x + o.width / 2 : o.x, py = o.y + o.height * 0.78;
+          x.e.setAttribute('transform', `${x.e.getAttribute('transform') || ''} translate(${px * (1 - x.s)} ${py * (1 - x.s)}) scale(${x.s})`);
+        });
+      }
+  }
+  const run = () => requestAnimationFrame(fit); document.readyState === 'complete' ? run() : addEventListener('load', run); if (document.fonts) document.fonts.ready.then(run); window.fitIn = fit;
+})();
+/* 띄어쓰기가 없는 일본어와 중국어는 낱말 경계에서 나눈다. 구두점은 앞 토막에, 단위는 앞 숫자에 붙인다. */
+function breaks(word) {
+  if (/[\u3040-\u30ff\u3400-\u9fff]/.test(word) && window.Intl && Intl.Segmenter) return [...new Intl.Segmenter(document.documentElement.lang || 'ja', { granularity: 'word' }).segment(word)].filter(p => p.index && !/^[\s、。，．,.!?）)」』】％%・ー〜~:：]/.test(p.segment) && !/[\d（(「『【$¥£€・]$/.test(word.slice(0, p.index))).map(p => p.index);
+  return [...word].map((c, i) => c === ' ' ? i : -1);
+}
+/* 항목이 많거나 값이 커서 글자가 화면을 넘으면 그 그림이나 묶음만 줄여 화면 안에 둔다. 넘지 않으면 아무 일도 하지 않는다.
+   0.8배보다 작게는 줄이지 않는다. 그래도 넘치면 prompt.md의 항목 한도에 맞춰 장을 나눈다. */
+(function () {
+  function texts(box) { const out = [], w = document.createTreeWalker(box, 4); let n; while ((n = w.nextNode())) { if (!n.data.trim() || n.parentElement.closest('script,style,title,desc,defs')) continue; const g = document.createRange(); g.selectNodeContents(n); const q = g.getBoundingClientRect(); if (q.width) out.push([n, q]); } return out; }
+  function keep() {
+    document.querySelectorAll('.slide').forEach(slide => {
+      for (let turn = 0; turn < 3; turn++) {
+        const F = slide.getBoundingClientRect(); if (!F.width) return;
+        const off = q => Math.max(F.left - q.left, q.right - F.right, F.top - q.top, q.bottom - F.bottom) > 1, homes = new Set();
+        texts(slide).forEach(([n, q]) => { if (!off(q)) return; let e = n.parentElement.ownerSVGElement || n.parentElement; if (!n.parentElement.ownerSVGElement) while (e.parentElement !== slide && !e.parentElement.matches('[data-hd="body"]') && !e.parentElement.querySelector(':scope > svg')) e = e.parentElement; homes.add(e); });
+        if (!homes.size) return;
+        homes.forEach(e => {
+          const list = texts(e).map(t => t[1]), l = Math.min(...list.map(q => q.left)), r = Math.max(...list.map(q => q.right)), t = Math.min(...list.map(q => q.top)), b = Math.max(...list.map(q => q.bottom));
+          const L = F.left + F.width * 0.02, R = F.right - F.width * 0.02, T = F.top + F.height * 0.02, D = F.bottom - F.height * 0.05, done = e.keepScale || 1, s = Math.max(0.8 / done, Math.min(1, (R - L) / (r - l), (D - Math.max(T, Math.min(t, F.top + F.height * 0.3))) / (b - t))); e.keepScale = done * s;
+          const x = Math.max(L, Math.min(l, R - (r - l) * s)), y = Math.max(T, Math.min(t, D - (b - t) * s)), o = e.getBoundingClientRect(), old = getComputedStyle(e).transform;
+          e.style.transformOrigin = '0 0'; e.style.transform = `translate(${(x - o.left - (l - o.left) * s) / F.width * 100}cqw, ${(y - o.top - (t - o.top) * s) / F.width * 100}cqw) scale(${s})` + (old === 'none' ? '' : ' ' + old);
+        });
+      }
+    });
+  }
+  const run = () => requestAnimationFrame(keep); document.readyState === 'complete' ? run() : addEventListener('load', run); if (document.fonts) document.fonts.ready.then(run); window.keepIn = keep;
 })();
 </script>
 <!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
@@ -800,6 +1007,7 @@ function drawClose() {
       if (W.scrollY !== y) W.scrollTo(0, y);
     }
     mark(s, true);
+    setTimeout(tidy, 0);
   }
   function onIO(entries) {
     entries.forEach(function (en) {
@@ -882,20 +1090,49 @@ function drawClose() {
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
-  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 위아래 화살표, 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
   W.addEventListener('keydown', function (e) {
     if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
     var k = e.key, n = slides().length, t = e.target;
-    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
-    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
-    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
-    else if (k === 'PageUp' || k === ' ') step(-1);
+    if ((k === ' ' || k === 'Enter') && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End|Enter)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === 'ArrowDown' || k === 'Enter' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === 'ArrowUp' || k === ' ') step(-1);
     else if (k === 'Home') presGo(0);
     else if (k === 'End') presGo(n - 1);
     else return;
     e.preventDefault(); e.stopImmediatePropagation();
     show(); setTimeout(sync, 400);
   }, true);
+  /* 발표 모드의 마우스, 터치, 리모컨. 템플릿 리스너보다 앞선다. 왼쪽 4분의 1을 누르면 이전, 나머지는 다음이다. */
+  function presenting(t) { return !scrollOn && frame && !(t && t.closest && t.closest('.sl-nav')); }
+  function hot(t) {
+    if (!t || !t.closest) return false;
+    if (t.closest('a, button, input, select, textarea, label, summary, [role="button"], [data-go], [contenteditable="true"]')) return true;
+    return getComputedStyle(t).cursor === 'pointer';
+  }
+  W.addEventListener('click', function (e) {
+    if (!e.isTrusted || !presenting(e.target) || hot(e.target)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    moved = true;
+    var r = frame.getBoundingClientRect();
+    step(e.clientX < r.left + r.width * 0.25 ? -1 : 1); show();
+  }, true);
+  var wheelAt = 0, touch = null;
+  W.addEventListener('wheel', function (e) {
+    if (!presenting(e.target) || e.ctrlKey || Math.abs(e.deltaY) < 8) return;
+    e.stopImmediatePropagation();
+    if (Date.now() - wheelAt < 450) return;
+    wheelAt = Date.now(); moved = true; step(e.deltaY > 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
+  W.addEventListener('touchstart', function (e) { touch = presenting(e.target) && e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { capture: true, passive: true });
+  W.addEventListener('touchend', function (e) {
+    if (!touch) return;
+    var x = e.changedTouches[0].clientX - touch[0], y = e.changedTouches[0].clientY - touch[1];
+    touch = null;
+    if (Math.abs(x) < 50 || Math.abs(x) < Math.abs(y) * 1.5) return;
+    moved = true; step(x < 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });
@@ -906,6 +1143,60 @@ function drawClose() {
     if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
     if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
   });
+
+  /* 화면 낭독기. 장마다 번호와 제목을 읽고, 이름 없는 차트에는 장 제목과 차트 속 글자를 이름으로 붙인다. */
+  function name() {
+    var l = slides();
+    l.forEach(function (s, i) {
+      var h = s.querySelector('h1, h2, [data-hd="title"]');
+      var title = (h ? h.innerText || h.textContent : s.getAttribute('data-title') || '').replace(/\s+/g, ' ').trim();
+      s.setAttribute('role', 'group');
+      s.setAttribute('aria-roledescription', window.slWord.slide);
+      if (!s.hasAttribute('aria-label') && !s.hasAttribute('aria-labelledby')) s.setAttribute('aria-label', (i + 1) + ' / ' + l.length + (title ? ', ' + title : ''));
+      var W0 = s.clientWidth * s.clientHeight;
+      Array.prototype.forEach.call(s.querySelectorAll('svg'), function (g) {
+        if (g.closest('[role="img"]') || (g.parentElement && g.parentElement.closest('svg'))) return;
+        var words = Array.prototype.map.call(g.querySelectorAll('text'), function (t) { return t.textContent.trim(); }).filter(Boolean);
+        var r = g.getBoundingClientRect();
+        if (words.length < 3 || r.width * r.height < W0 * 0.03) { if (!words.length && !g.hasAttribute('aria-label')) g.setAttribute('aria-hidden', 'true'); return; }
+        if (g.hasAttribute('aria-label') || g.closest('[aria-hidden="true"]') && g.closest('[aria-hidden="true"]') !== g) return;
+        g.removeAttribute('aria-hidden');
+        g.setAttribute('role', 'img');
+        g.setAttribute('aria-label', (title ? title + '. ' : '') + window.slWord.chart + words.join(', ').slice(0, 600));
+      });
+    });
+  }
+  W.addEventListener('load', function () { setTimeout(name, 0); });
+  /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  function fitTitles() {
+    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    slides().forEach(function (s) {
+      if (s.hasAttribute('data-hd-skip')) return;
+      var h = s.querySelector('[data-hd="title"]');
+      if (!h || !h.getClientRects().length) return;
+      var under = [s.querySelector('[data-hd="sub"]'), s.querySelector('[data-hd="body"]')].filter(function (e) {
+        return e && e.getClientRects().length && e.textContent.trim();
+      })[0];
+      var S = s.getBoundingClientRect(), W = S.width;
+      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      function bad() {
+        var b = box(h);
+        if (b.right > S.right - pad + 2) return true;
+        return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
+      }
+      if (!bad()) return;
+      var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
+      h.style.whiteSpace = 'normal';
+      h.style.lineHeight = '1.2';
+      h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
+      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+    });
+  }
+  function tidy() { try { fitTitles(); name(); } catch (e) {} }
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });
+  W.addEventListener('beforeprint', function () { setTimeout(fitTitles, 0); });
 
   function sync() {
     var l = scrollOn ? list : slides(), c = 0;

@@ -1,9 +1,10 @@
 <!DOCTYPE html>
+<!-- 직접 고칠 때: 글은 화면에 보이는 문장을 찾아 바꾼다. 제목은 40자까지다. 차트는 숫자와 그림을 함께 바꿔야 하므로 AI에게 맡긴다. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>시스템 구축 제안서 - AI ROASTING</title>
+<title>시스템 통합 전환 제안</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
   /* ===== 노선도 토큰 ===== */
@@ -20,9 +21,9 @@
     --slate:   #5B788A;   /* 보조 노선 (이중선) */
     --zone-1:  #F2EFE3;  --zone-2: #E8E5D4;  --zone-3: #DBDAC5;  --zone-4: #F3E1EA;   /* 요금대 구역, 바깥에서 안쪽 */
     --body-top: 29cqh; --body-bot: 11cqh;
-    --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --sans: 'Pretendard Variable', Pretendard, SL Malgun, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; border: 0 solid; }
   html, body { background: var(--bg); overflow: hidden; }
   body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
   .sl-frame { background: var(--bg); }
@@ -33,9 +34,9 @@
   /* ===== 크롬: 왼쪽 가장자리에서 들어오는 노선, 갈래 번호 역, 키커, 바닥 ===== */
   .top { position: absolute; top: 3.7cqh; left: 0; right: 5cqw; height: 3.2cqh; display: flex; align-items: center; }
   .top::before { content: ''; width: 5cqw; height: 0.45cqw; background: var(--ink); }
-  .no { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.8cqw; height: 1.8cqw; border: 0.2cqw solid var(--ink); border-radius: 50%; background: var(--white); font-size: 0.95cqw; font-weight: 750; line-height: 1; color: var(--ink); }
+  .no { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.8cqw; height: 1.8cqw; border: 0.2cqw solid var(--ink); border-radius: 50%; background: var(--white); font-size: 1.025cqw; font-weight: 750; line-height: 1; color: var(--ink); }
   .top .no { margin-left: -0.1cqw; }
-  .kicker { margin-left: 0.8cqw; font-size: 0.95cqw; font-weight: 650; letter-spacing: .06em; color: var(--muted); }
+  .kicker { margin-left: 0.8cqw; font-size: 1.025cqw; font-weight: 650; letter-spacing: .06em; color: var(--muted); }
 
   .head { position: absolute; top: 10.4cqh; left: 5cqw; width: 90cqw; height: 16.3cqh; display: flex; flex-direction: column; padding-bottom: 1.7cqw; }
   .head h2 { font-size: 2.75cqw; font-weight: 750; line-height: 1.2; letter-spacing: -0.03em; color: var(--ink); max-height: calc(2.75cqw * 1.2 * 2); overflow: hidden; }
@@ -45,28 +46,28 @@
   .stage > svg { position: absolute; top: 0; display: block; overflow: visible; }
 
   .foot { position: absolute; left: 5cqw; right: 5cqw; bottom: 3.6cqh; display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid var(--hair); padding-top: 1.3cqh; }
-  .source { font-size: 0.75cqw; font-weight: 400; color: var(--muted); line-height: 1.4; }
+  .source { font-size: 0.9cqw; font-weight: 400; color: var(--muted); line-height: 1.4; }
   .source b { font-weight: 400; color: var(--ink-2); }
-  .doc { font-size: 0.95cqw; color: var(--muted); letter-spacing: .02em; white-space: nowrap; }
+  .doc { font-size: 1.025cqw; color: var(--muted); letter-spacing: .02em; white-space: nowrap; }
 
   /* ===== 역명판: 얇은 테두리, 왼쪽 노선 번호 원, 흰 바탕 ===== */
   .sign { position: absolute; top: 0; right: 0; width: 27cqw; border: 1.5px solid var(--ink); border-radius: 0.8cqw; background: var(--white); padding: 2cqh 1.5cqw 1cqh; }
   .sign.left { left: 0; right: auto; width: 24cqw; }
-  .sign .st { display: flex; align-items: center; gap: 0.7cqw; font-size: 1.1cqw; font-weight: 700; color: var(--ink); }
+  .sign .st { display: flex; align-items: center; gap: 0.7cqw; font-size: 1.175cqw; font-weight: 700; color: var(--ink); }
   .sign .big { margin-top: 1.4cqh; font-size: 5.4cqw; font-weight: 750; letter-spacing: -0.045em; line-height: 1; color: var(--ink); white-space: nowrap; }
   .sign .big.hit { color: var(--plum); }
   .sign .big small { font-size: 1.6cqw; font-weight: 700; letter-spacing: -0.01em; margin-left: 0.4cqw; }
-  .sign .pn { margin: 1.5cqh 0; text-wrap: balance; font-size: 1.05cqw; line-height: 1.55; color: var(--ink-2); }
+  .sign .pn { margin: 1.5cqh 0; text-wrap: balance; font-size: 1.125cqw; line-height: 1.55; color: var(--ink-2); }
   .rows { list-style: none; }
   .sign .rows { border-top: 1.5px solid var(--ink); }
-  .rows li { display: flex; justify-content: space-between; align-items: center; gap: 1cqw; padding: 1.25cqh 0; border-bottom: 1px solid var(--hair); font-size: 1.05cqw; color: var(--ink-2); }
+  .rows li { display: flex; justify-content: space-between; align-items: center; gap: 1cqw; padding: 1.25cqh 0; border-bottom: 1px solid var(--hair); font-size: 1.125cqw; color: var(--ink-2); }
   .rows li:last-child { border-bottom: 0; }
   .rows li > span:first-child { display: inline-flex; align-items: center; gap: 0.7cqw; }
   .rows li > span:last-child { font-weight: 650; color: var(--ink); white-space: nowrap; }
   .rows li.key > span { color: var(--ink); font-weight: 750; }
   .rows svg { width: 3cqw; height: 0.8cqw; flex: none; }
 
-  .legend { display: flex; flex-wrap: wrap; gap: 0.6cqh 1.4cqw; padding: 1.4cqh 0 0.6cqh; font-size: 0.98cqw; color: var(--ink-2); }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.6cqh 1.4cqw; padding: 1.4cqh 0 0.6cqh; font-size: 1.055cqw; color: var(--ink-2); }
   .legend span { display: inline-flex; align-items: center; gap: 0.5cqw; }
   .legend svg { width: 1.4cqw; height: 1.4cqw; }
 
@@ -74,6 +75,7 @@
   svg text { font-family: var(--sans); fill: var(--ink); font-variant-numeric: tabular-nums; }
   .rail { fill: none; stroke-linejoin: round; }
   .rail.hit { stroke: var(--plum); }  .rail.ink { stroke: var(--ink); }  .rail.olive { stroke: var(--olive); }  .rail.slate { stroke: var(--slate); }  .rail.mustard { stroke: var(--mustard); }
+  .rail.ash { stroke: #B4B9AB; }
   .rail.core { stroke: var(--bg); }
   .rail.dots { stroke-linecap: round; }
   .stop { fill: var(--white); stroke: var(--ink); }
@@ -82,12 +84,12 @@
   .guide { stroke: var(--hair); stroke-width: 1; fill: none; }
   .drop { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 2 5; stroke-linecap: round; fill: none; }
   .axis { stroke: var(--ink); stroke-width: 1.6; fill: none; }
-  .lb { font-size: 17px; font-weight: 700; }
-  .lb-s { font-size: 16px; fill: var(--ink-2); }
-  .lb-m { font-size: 16px; font-weight: 600; fill: var(--muted); }
-  .lb-v { font-size: 19px; font-weight: 700; }
-  .lb-l { font-size: 20px; font-weight: 750; }
-  .lb-no { font-size: 15px; font-weight: 750; }
+  .lb { font-size: 18.2px; font-weight: 700; }
+  .lb-s { font-size: 17.2px; fill: var(--ink-2); }
+  .lb-m { font-size: 17.2px; font-weight: 600; fill: var(--muted); }
+  .lb-v { font-size: 19.8px; font-weight: 700; }
+  .lb-l { font-size: 20.8px; font-weight: 750; }
+  .lb-no { font-size: 16.2px; font-weight: 750; }
   .lb-hit { fill: var(--plum); }
   .lb-big { font-size: 58px; font-weight: 750; letter-spacing: -0.04em; }
   .halo-w { paint-order: stroke; stroke: var(--white); stroke-width: 6px; stroke-linejoin: round; }
@@ -96,28 +98,28 @@
   /* ===== 01 표지 ===== */
   .cover-map { position: absolute; inset: 0; width: 100cqw; height: 100cqh; }
   .cover-l { position: absolute; left: 5cqw; top: 0; bottom: 0; width: 38cqw; }
-  .lockup { position: absolute; top: 6.4cqh; display: flex; align-items: center; gap: 0.7cqw; font-size: 1cqw; font-weight: 700; letter-spacing: .16em; color: var(--ink); }
+  .lockup { position: absolute; top: 6.4cqh; display: flex; align-items: center; gap: 0.7cqw; font-size: 1.075cqw; font-weight: 700; letter-spacing: 0; color: var(--ink); }
   .lockup svg { width: 3cqw; height: 1.5cqw; }
-  .cover-k { position: absolute; top: 20.5cqh; font-size: 0.95cqw; font-weight: 650; letter-spacing: .05em; color: var(--muted); }
+  .cover-k { position: absolute; top: 20.5cqh; font-size: 1.025cqw; font-weight: 650; letter-spacing: .05em; color: var(--muted); }
   .cover-l h1 { position: absolute; top: 25cqh; font-size: 4.7cqw; font-weight: 800; line-height: 1.14; letter-spacing: -0.05em; white-space: nowrap; }
-  .cover-l .sub { position: absolute; top: 47.5cqh; width: 33cqw; text-wrap: balance; font-size: 1.35cqw; line-height: 1.55; color: var(--ink-2); }
+  .cover-l .sub { position: absolute; top: 47.5cqh; width: 33cqw; text-wrap: balance; font-size: 1.369cqw; line-height: 1.55; color: var(--ink-2); }
   .meta { position: absolute; top: 82.5cqh; left: 0; display: flex; border: 1.5px solid var(--ink); border-radius: 0.8cqw; background: var(--white); }
   .meta div { padding: 1.5cqh 1.8cqw 1.6cqh 1.4cqw; }
   .meta div + div { border-left: 1px solid var(--hair); }
-  .meta dt { font-size: 0.95cqw; font-weight: 600; color: var(--muted); }
-  .meta dd { margin-top: 0.5cqh; font-size: 1.15cqw; font-weight: 700; color: var(--ink); }
+  .meta dt { font-size: 1.025cqw; font-weight: 600; color: var(--muted); }
+  .meta dd { margin-top: 0.5cqh; font-size: 1.225cqw; font-weight: 700; color: var(--ink); }
 
   /* ===== 02 요약: 한 노선 위의 역명판 네 장 ===== */
   .stops { position: absolute; left: 5cqw; right: 5cqw; top: var(--body-top); bottom: var(--body-bot); list-style: none; display: flex; flex-direction: column; gap: 1.8cqh; }
   .stops::before { content: ''; position: absolute; left: 1.95cqw; top: 7cqh; bottom: 7cqh; width: 0.5cqw; background: var(--ink); }
   .stops li { position: relative; flex: 1; display: flex; align-items: center; }
   .stops .no { width: 4.4cqw; height: 4.4cqw; border-width: 0.4cqw; font-size: 1.7cqw; }
-  .stops .plate { flex: 1; align-self: stretch; margin-left: 1.6cqw; display: grid; grid-template-columns: 12cqw 1fr 19cqw 6cqw; align-items: center; gap: 1.4cqw; padding: 0 1.8cqw; border: 1.5px solid var(--ink); border-radius: 0.8cqw; background: var(--white); }
+  .stops .plate { flex: 1; align-self: stretch; margin-left: 1.6cqw; display: grid; grid-template-columns: 11cqw 1fr 19cqw 7.6cqw; align-items: center; gap: 1.4cqw; padding: 0 1.8cqw; border: 1.5px solid var(--ink); border-radius: 0.8cqw; background: var(--white); }
   .stops .ln { font-size: 1.5cqw; font-weight: 750; }
-  .stops .lt { font-size: 1.15cqw; line-height: 1.5; color: var(--ink-2); }
+  .stops .lt { font-size: 1.225cqw; line-height: 1.5; color: var(--ink-2); }
   .stops .lk { font-size: 2.3cqw; font-weight: 750; letter-spacing: -0.035em; line-height: 1.15; white-space: nowrap; }
-  .stops .lk small { display: block; font-size: 0.95cqw; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-top: 0.5cqh; }
-  .stops .lp { font-size: 1cqw; font-weight: 650; color: var(--ink); text-align: right; }
+  .stops .lk small { display: block; font-size: 1.025cqw; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-top: 0.5cqh; }
+  .stops .lp { font-size: 1.075cqw; line-height: 1.45; font-weight: 650; color: var(--ink); text-align: right; }
   .stops li.key .no { border-color: var(--plum); color: var(--plum); }
   .stops li.key .plate { border-color: var(--plum); border-width: 2.5px; }
   .stops li.key .lk { color: var(--plum); }
@@ -127,29 +129,25 @@
   .phases { list-style: none; margin-top: 1.6cqh; border-top: 1.5px solid var(--ink); }
   .phases li { padding: 1.4cqh 0 1.5cqh; border-bottom: 1px solid var(--hair); }
   .phases .ph { display: flex; align-items: center; gap: 0.6cqw; }
-  .phases .pc { font-size: 1cqw; font-weight: 750; color: var(--muted); }
-  .phases .pt { font-size: 1.15cqw; font-weight: 750; }
-  .phases .pm { margin-left: auto; font-size: 0.95cqw; font-weight: 600; color: var(--ink-2); }
-  .phases .pd { margin-top: 0.6cqh; font-size: 1cqw; line-height: 1.5; color: var(--ink-2); }
+  .phases .pc { font-size: 1.075cqw; font-weight: 750; color: var(--muted); }
+  .phases .pt { font-size: 1.225cqw; font-weight: 750; }
+  .phases .pm { margin-left: auto; font-size: 1.025cqw; font-weight: 600; color: var(--ink-2); }
+  .phases .pd { margin-top: 0.6cqh; font-size: 1.075cqw; line-height: 1.5; color: var(--ink-2); }
 
-  /* ===== 10 마무리 ===== */
-  .close-l { position: absolute; left: 5cqw; top: var(--body-top); bottom: var(--body-bot); width: 46cqw; }
-  .ask { position: absolute; top: 0; left: 0; width: 46cqw; border: 2.5px solid var(--plum); border-radius: 0.8cqw; background: var(--white); padding: 1.6cqh 1.5cqw 0.6cqh; }
-  .ask .ak { font-size: 0.95cqw; font-weight: 650; color: var(--muted); }
-  .ask .av { margin-top: 0.3cqh; font-size: 2.2cqw; font-weight: 500; letter-spacing: -0.03em; color: var(--ink); }
-  .ask .av b { font-weight: 750; color: var(--plum); }
-  .ask .rows { margin-top: 0.8cqh; border-top: 1px solid var(--hair); }
-  .ask .rows li { padding: 0.8cqh 0; font-size: 1cqw; }
-  .steps { position: absolute; top: 30.6cqh; left: 0; width: 46cqw; list-style: none; }
-  .steps::before { content: ''; position: absolute; left: 0.72cqw; top: 2cqh; bottom: 4.6cqh; width: 0.36cqw; background: var(--ink); }
-  .steps li { position: relative; display: grid; grid-template-columns: 1.8cqw 7.6cqw 1fr; gap: 1cqw; padding: 0.7cqh 0; align-items: start; }
-  .steps .no { height: 1.8cqw; }
-  .steps .sd { font-size: 1.05cqw; font-weight: 700; line-height: 1.8cqw; color: var(--ink); }
-  .steps .st { font-size: 1.15cqw; font-weight: 750; line-height: 1.8cqw; }
-  .steps .so { font-size: 1cqw; line-height: 1.45; color: var(--ink-2); }
-  .contact { position: absolute; bottom: calc(4.6cqh - var(--body-bot)); left: 0; font-size: 1cqw; color: var(--ink-2); }
-  .contact b { font-weight: 700; color: var(--ink); }
-  .close-map { position: absolute; left: 54cqw; top: var(--body-top); width: 41cqw; height: 66cqh; overflow: visible; }
+  /* ===== 10 마무리: 출발 안내판 ===== */
+  .depart { position: absolute; inset: 0 0 auto 0; background: var(--ink); color: var(--white); border-radius: 0.8cqw; padding: 1.2cqh 2cqw 1cqh; }
+  .depart > div { display: grid; grid-template-columns: 14cqw 30cqw 17cqw 1fr; column-gap: 1.4cqw; align-items: center; height: 7cqh; border-top: 1px solid #4B665F; font-size: 1.35cqw; font-weight: 600; }
+  .depart > div:first-child { height: 4.4cqh; border-top: 0; font-size: 1.1cqw; color: #C5D0C9; }
+  .depart b { font-size: 1.6cqw; font-weight: 750; letter-spacing: -0.02em; }
+  .depart .day { font-size: 1.5cqw; font-weight: 750; }
+  .depart .out { display: flex; align-items: center; gap: 0.8cqw; }
+  .depart svg { width: 1.7cqw; height: 1.7cqw; flex: none; }
+  .depart .hit { margin: 0 -2cqw; padding: 0 2cqw; background: var(--plum); border-top: 0; height: 8.4cqh; }
+  .depart .hit b { font-size: 2.2cqw; }
+  .fare { position: absolute; left: 0; right: 0; bottom: 1.6cqh; display: grid; grid-template-columns: 1.9fr 1fr 1fr 1.05fr; column-gap: 2cqw; }
+  .fare div { border-top: 2.5px solid var(--ink); padding-top: 1.1cqh; }
+  .fare dt { font-size: 1.1cqw; font-weight: 600; color: var(--muted); }
+  .fare dd { margin-top: 0.4cqh; font-size: 1.7cqw; font-weight: 750; letter-spacing: -0.03em; white-space: nowrap; }
 
   @media print {
     html, body { overflow: visible; }
@@ -157,6 +155,10 @@
   }
 </style>
 <style id="sl-169">
+  /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @media (max-height: 500px) { html.sl-scroll { --sl-pad: 4px !important; } }
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
      슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
   html, body { height: 100%; }
@@ -198,13 +200,40 @@
   function fit() {
     var w = root.clientWidth || innerWidth, h = innerHeight;
     var k = Math.min(w / 1600, h / 900);
-    var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+    var side = lim(12, w * 0.04, 56), pad = h < 500 ? 4 : lim(16, w * 0.04, 56);
     var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
     root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
     root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
   }
   fit();
   addEventListener('resize', fit);
+})();
+</script>
+<style id="sl-lang">
+  /* 다른 언어 (slide-library 공통). <html lang>을 ja나 zh-CN으로 바꾸면 한자가 있는 글꼴과 그 언어의 줄바꿈을 쓴다. */
+  .sl-frame:lang(ja), .sl-frame:lang(ja) * { font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif !important; word-break: normal !important; line-break: strict; }
+  .sl-frame:lang(zh), .sl-frame:lang(zh) * { font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif !important; word-break: normal !important; line-break: strict; }
+  @supports (word-break: auto-phrase) { .sl-frame:lang(ja), .sl-frame:lang(ja) * { word-break: auto-phrase !important; } }
+</style>
+<script id="sl-lang-js">
+/* 조작 바와 화면 낭독기의 말 (slide-library 공통). <html lang>을 따른다. */
+window.slWord = (function () {
+  var all = {
+    ko: { bar: '슬라이드 조작', prev: '이전 슬라이드', prevTip: '이전 (←)', next: '다음 슬라이드', nextTip: '다음 (→)', full: '전체화면', fullTip: '전체화면 (F)', slide: '슬라이드', chart: '차트 값: ' },
+    en: { bar: 'Slide controls', prev: 'Previous slide', prevTip: 'Previous (←)', next: 'Next slide', nextTip: 'Next (→)', full: 'Full screen', fullTip: 'Full screen (F)', slide: 'slide', chart: 'Chart values: ' },
+    ja: { bar: 'スライドの操作', prev: '前のスライド', prevTip: '前へ (←)', next: '次のスライド', nextTip: '次へ (→)', full: '全画面表示', fullTip: '全画面表示 (F)', slide: 'スライド', chart: 'グラフの値: ' },
+    zh: { bar: '幻灯片控制', prev: '上一张', prevTip: '上一张 (←)', next: '下一张', nextTip: '下一张 (→)', full: '全屏', fullTip: '全屏 (F)', slide: '幻灯片', chart: '图表数值: ' }
+  };
+  var lang = (document.documentElement.lang || 'ko').slice(0, 2), w = all[lang] || all.en;
+  if (lang !== 'ko') document.addEventListener('DOMContentLoaded', function () {
+    [['.sl-nav', 'bar'], ['.sl-nav-prev', 'prev', 'prevTip'], ['.sl-nav-next', 'next', 'nextTip'], ['.sl-fs-btn', 'full', 'fullTip']].forEach(function (a) {
+      var e = document.querySelector(a[0]);
+      if (!e) return;
+      e.setAttribute('aria-label', w[a[1]]);
+      if (a[2]) e.title = w[a[2]];
+    });
+  });
+  return w;
 })();
 </script>
 </head>
@@ -217,8 +246,8 @@
   <!-- 표지 노선도: 9개 역에서 나온 27개 노선이 8개로 합쳐져 4개 층(굵은 가로 노선)을 지난다. 개수는 DATA.cover에서 읽는다 -->
   <svg class="cover-map" id="map-cover" data-fig viewBox="0 0 1600 900" aria-label="얽힌 27개 연동 노선이 4개 층 플랫폼을 지나는 8개 노선으로 합쳐지는 노선도"></svg>
   <div class="cover-l">
-    <div class="lockup"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M0 12H48" stroke="#10302C" stroke-width="6"/><circle cx="24" cy="12" r="9" fill="#FFFFFF" stroke="#8A1C5B" stroke-width="5"/></svg>AI ROASTING</div>
-    <div class="cover-k">PROPOSAL · CL-2026-1208 · 큐브라인 제안</div>
+    <div class="lockup"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M0 12H48" stroke="#10302C" stroke-width="6"/><circle cx="24" cy="12" r="9" fill="#FFFFFF" stroke="#8A1C5B" stroke-width="5"/></svg>큐브라인</div>
+    <div class="cover-k">운영 진단과 전환 제안</div>
     <h1>통합 운영<br>플랫폼 전환 제안</h1>
     <p class="sub" data-hd="sub">9개 시스템과 27개 연동을 4개 층 플랫폼 하나로 통합하는 12개월 전환안을 제안함</p>
     <dl class="meta">
@@ -229,23 +258,24 @@
 </section>
 
 <!-- ===================== 02 요약 ===================== -->
-<section class="slide" data-id="summary" data-hd-nosub>
-  <div class="top"><span class="no"></span><div class="kicker" data-k="요약 / EXECUTIVE SUMMARY"></div></div>
+<section class="slide" data-id="summary">
+  <div class="top"><span class="no"></span><div class="kicker" data-k="요약"></div></div>
   <div class="head">
-    <h2 data-hd="title">4개 층 플랫폼 전환의 3년 현금 순효과는 13.3억 원으로 추정됨</h2>
+    <h2 data-hd="title">4개 층 플랫폼으로 바꾸면 3년 동안 현금 13.3억 원이 남을 전망임</h2>
+    <p class="sub" data-hd="sub">진단, 목표 구조, 전환 계획, 효과의 핵심 수치(시간, 개, 개월, 억 원, 2026~2029년)</p>
   </div>
   <ol class="stops" data-hd="body">
-    <li><span class="no">1</span><div class="plate"><span class="ln">진단</span><span class="lt">시스템 9개를 잇는 연동 27개로 인해 수기 작업이 인력 한계를 초과함</span><span class="lk">2,140시간<small>월 수기 작업 (2026E)</small></span><span class="lp" data-ref="asis,load"></span></div></li>
-    <li><span class="no">2</span><div class="plate"><span class="ln">목표 구조</span><span class="lt">4개 층 플랫폼에 기능을 모으고 레거시 6개는 종료함</span><span class="lk">27 → 8<small>연동 수, 허브 바깥 연결 기준</small></span><span class="lp" data-ref="stack,dispo"></span></div></li>
+    <li><span class="no">1</span><div class="plate"><span class="ln">진단</span><span class="lt">시스템 9개를 잇는 연동 27개로 인해 수기 작업이 인력 한계를 초과함</span><span class="lk">2,140시간<small>월 수기 작업(2026년)</small></span><span class="lp" data-ref="asis,load"></span></div></li>
+    <li><span class="no">2</span><div class="plate"><span class="ln">목표 구조</span><span class="lt">4개 층 플랫폼에 기능을 모으고 옛 시스템 6개는 종료함</span><span class="lk">27 → 8<small>연동 수, 허브 바깥 연결 기준</small></span><span class="lp" data-ref="stack,dispo"></span></div></li>
     <li><span class="no">3</span><div class="plate"><span class="ln">전환 계획</span><span class="lt">2027년 1월부터 3단계로 연동 27개를 모두 이전함</span><span class="lk">12개월<small>2027년 1~12월</small></span><span class="lp" data-ref="plan"></span></div></li>
     <li class="key"><span class="no">4</span><div class="plate"><span class="ln">효과와 보안</span><span class="lt">투자와 병행 운영비 24.3억 원을 회수하고, 고객 데이터는 볼트 한 곳에 저장함</span><span class="lk">13.3억 원<small>3년 현금 순효과, 시간 환산 포함 33.7억 원</small></span><span class="lp" data-ref="roi,sec"></span></div></li>
   </ol>
-  <div class="foot"><div class="source"><b>출처:</b> 큐브라인 운영 진단 (하늬식품 2026년 10~11월), 제안팀 분석</div><div class="doc">CUBELINE × 하늬식품 · 통합 운영 플랫폼 제안</div></div>
+  <div class="foot"><div class="source"><b>출처:</b> 큐브라인 운영 진단 (하늬식품 2026년 10~11월), 제안팀 분석</div><div class="doc">하늬식품 통합 운영 플랫폼 제안</div></div>
 </section>
 
 <!-- ===================== 03 현황 지도 ===================== -->
 <section class="slide" data-id="asis">
-  <div class="top"><span class="no">1</span><div class="kicker" data-k="진단 / AS-IS SYSTEM MAP"></div></div>
+  <div class="top"><span class="no">1</span><div class="kicker" data-k="진단, 현재 연동"></div></div>
   <div class="head">
     <h2 data-hd="title">연동 27개 중 11개가 엑셀 수기 업로드에 의존함</h2>
     <p class="sub" data-hd="sub">시스템 9개와 유형별 연동 27개의 현황 지도(개, 2026년 11월 실사)</p>
@@ -254,49 +284,35 @@
     <!-- 현황 노선도: 역을 왼쪽 위에서 오른쪽 아래로 대각선에 놓고, 연동 (i, j)는 역 i의 오른쪽에서 나와 수평, 45도, 수직으로 꺾어 역 j의 위로 들어간다. 역 크기 = 연결 자리 수, 간격은 개수에서 계산 -->
     <svg id="map-asis" viewBox="0 0 912 540" style="left:0; width:57cqw; height:60cqh" aria-label="시스템 9개와 연동 27개 노선도"></svg>
     <div class="sign">
-      <div class="st"><span class="no">1</span>연동 수 (유형별)</div>
-      <div class="big">27<small>개</small></div>
+      <div class="st"><svg class="key-manual" viewBox="0 0 48 13" style="width:3cqw;flex:none" aria-hidden="true"></svg>엑셀 수기 업로드</div>
+      <div class="big">11<small>개</small></div>
+      <p class="pn">전체 연동 27개의 41%이고, 그중 5개가 엑셀 정산 시트(I) 한 곳에 집중됨</p>
       <ul class="rows" style="margin-top:2cqh">
-        <li><span><svg class="key-rt" viewBox="0 0 48 13" aria-hidden="true"></svg>실시간 API</span><span>5</span></li>
         <li><span><svg class="key-batch" viewBox="0 0 48 13" aria-hidden="true"></svg>야간 배치</span><span>11</span></li>
-        <li class="key"><span><svg class="key-manual" viewBox="0 0 48 13" aria-hidden="true"></svg>엑셀 수기 업로드</span><span>11</span></li>
+        <li><span><svg class="key-rt" viewBox="0 0 48 13" aria-hidden="true"></svg>실시간 API</span><span>5</span></li>
       </ul>
-      <ul class="rows"><li><span><svg class="key-hub" viewBox="0 0 48 13" aria-hidden="true"></svg>그중 정산 시트로 가는 연동</span><span>5</span></li></ul>
-      <p class="pn">수기 연동 11개 중 5개는 엑셀 정산 시트(I) 한 곳에 집중됨</p>
     </div>
   </div>
-  <div class="foot"><div class="source"><b>출처:</b> 큐브라인 인터페이스 실사 (하늬식품 IT팀 협조, 2026년 11월). 역 안 숫자는 시스템별 연동 수</div><div class="doc">CUBELINE × 하늬식품 · 통합 운영 플랫폼 제안</div></div>
+  <div class="foot"><div class="source"><b>출처:</b> 큐브라인 인터페이스 실사 (하늬식품 IT팀 협조, 2026년 11월). 역 안 숫자는 시스템별 수기 연동 수</div><div class="doc">하늬식품 통합 운영 플랫폼 제안</div></div>
 </section>
 
 <!-- ===================== 04 수기 작업 부하 ===================== -->
 <section class="slide" data-id="load">
-  <div class="top"><span class="no">1</span><div class="kicker" data-k="진단 / MANUAL WORKLOAD"></div></div>
+  <div class="top"><span class="no">1</span><div class="kicker" data-k="진단, 수기 작업"></div></div>
   <div class="head">
-    <h2 data-hd="title">수기 연동 작업은 2026년 월 2,140시간으로 인력 한계를 초과함</h2>
-    <p class="sub" data-hd="sub">연도별 월 수기 연동 작업 시간과 인력 한계(시간, 2022~2026년E)</p>
+    <h2 data-hd="title">수기 연동 작업이 월 2,140시간으로 늘어 인력 한계를 240시간 넘음</h2>
+    <p class="sub" data-hd="sub">연도별 월 수기 연동 작업 시간(시간, 출발역에서 떨어진 거리 = 시간, 2022~2026년)</p>
   </div>
   <div class="stage" data-hd="body">
-    <!-- 세로 노선 막대: 막대 i의 x = 150 + i × 660 ÷ (n − 1), y = 470 − 값 × (370 ÷ 최댓값). 종점 역의 중심이 값이다. 마지막 막대에서 한계를 넘은 구간만 자두색 -->
-    <svg id="map-load" viewBox="0 0 944 540" style="left:0; width:59cqw; height:60cqh" aria-label="연도별 월 수기 작업 시간 세로 노선 막대"></svg>
-    <div class="sign">
-      <div class="st"><span class="no">1</span>한계 초과분 (2026E, 월)</div>
-      <div class="big hit">+240<small>시간</small></div>
-      <p class="pn">한계는 담당 12명의 월 가용 1,900시간임. 수기 작업은 2022년 980시간에서 2.2배로 증가함</p>
-      <ul class="rows">
-        <li><span>엑셀 업로드</span><span>1,180시간</span></li>
-        <li><span>시스템 간 대사 확인</span><span>620시간</span></li>
-        <li><span>오류 재작업</span><span>340시간</span></li>
-        <li class="key"><span>합계 (2026E)</span><span>2,140시간</span></li>
-        <li><span>전환 후 목표 (2028E, −80%)</span><span>430시간</span></li>
-      </ul>
-    </div>
+    <!-- 거리 노선: 역의 x = X0 + 시간 × 배율. 세 줄이 같은 배율이다. 한계를 넘은 구간만 자두색 -->
+    <svg id="map-load" viewBox="0 0 1440 540" style="left:0; width:90cqw; height:60cqh" aria-label="연도별 월 수기 작업 시간을 출발역에서 떨어진 거리로 나타낸 노선"></svg>
   </div>
-  <div class="foot"><div class="source"><b>주:</b> 2026E는 1~10월 실적의 월평균, 막대 높이는 값에 비례. <b>출처:</b> 하늬식품 업무 일지 집계, 큐브라인 운영 진단</div><div class="doc">CUBELINE × 하늬식품 · 통합 운영 플랫폼 제안</div></div>
+  <div class="foot"><div class="source"><b>주:</b> 2026년은 1~10월 실적의 월평균임. 한계는 담당 12명이 월에 쓸 수 있는 시간임. <b>출처:</b> 하늬식품 업무 일지 집계, 큐브라인 운영 진단</div><div class="doc">하늬식품 통합 운영 플랫폼 제안</div></div>
 </section>
 
 <!-- ===================== 05 목표 구조 ===================== -->
 <section class="slide" data-id="stack">
-  <div class="top"><span class="no">2</span><div class="kicker" data-k="목표 구조 / TARGET NETWORK"></div></div>
+  <div class="top"><span class="no">2</span><div class="kicker" data-k="목표 구조, 연동"></div></div>
   <div class="head">
     <h2 data-hd="title">4개 층 플랫폼으로 통합하면 연동은 27개에서 8개로 감소함</h2>
     <p class="sub" data-hd="sub">4개 층 플랫폼의 층별 기능 배치와 연동 수(개, 목표 구조)</p>
@@ -305,26 +321,26 @@
     <!-- 목표 노선도: 층 i(아래가 L1)의 y = 470 − i × 100. 굵은 가로 노선이 왼쪽 공용 환승역(세로 캡슐)을 지나고, 허브 노선 끝의 표준 API 역에서 외부 연동이 갈라진다. 갈래 수 = DATA.stack.outer의 합 -->
     <svg id="map-stack" viewBox="0 0 1440 540" style="left:0; width:90cqw; height:60cqh" aria-label="4개 층 노선과 표준 API 연동 8개 노선도"></svg>
   </div>
-  <div class="foot"><div class="source"><b>주:</b> 연동 8개는 허브 바깥 연결(외부 5개, 유지 시스템 3개) 기준이며 허브 안 모듈 간 호출은 제외함. 역 간격은 개념 표시. <b>출처:</b> 큐브라인 아키텍처 문서 v3.1</div><div class="doc">CUBELINE × 하늬식품 · 통합 운영 플랫폼 제안</div></div>
+  <div class="foot"><div class="source"><b>주:</b> 연동 8개는 허브 바깥 연결(외부 5개, 유지 시스템 3개) 기준이며 허브 안 모듈 간 호출은 제외함. 역 간격은 개념 표시. <b>출처:</b> 큐브라인 아키텍처 문서 v3.1</div><div class="doc">하늬식품 통합 운영 플랫폼 제안</div></div>
 </section>
 
 <!-- ===================== 06 시스템 처분 ===================== -->
 <section class="slide" data-id="dispo">
-  <div class="top"><span class="no">2</span><div class="kicker" data-k="목표 구조 / SYSTEM DISPOSITION"></div></div>
+  <div class="top"><span class="no">2</span><div class="kicker" data-k="목표 구조, 시스템 정리"></div></div>
   <div class="head">
-    <h2 data-hd="title">9개 시스템 중 3개는 유지하고 6개는 기능 이관 후 단계적으로 종료함</h2>
-    <p class="sub" data-hd="sub">처분 묶음별 시스템 연 유지보수비(억 원, 2026년 IT 예산 기준)</p>
+    <h2 data-hd="title">9개 시스템 중 3개를 유지하고 6개는 기능을 옮긴 뒤 종료함</h2>
+    <p class="sub" data-hd="sub">시스템별 연 유지보수비(억 원, 노선 길이 = 금액, 2026년 IT 예산 기준)</p>
   </div>
   <div class="stage" data-hd="body">
     <!-- 처분 막대: 묶음 t는 열 t, 열 너비 cw = 1464 ÷ 묶음 수(사이 24). 노선 길이 = 값 × sx, sx = 막대 구역 폭(cw − 222) ÷ 축 최댓값, 축 최댓값 = 최댓값을 0.5 단위로 올림(지금 2.0). 끝 역의 중심이 값이고 모든 묶음이 같은 축척임 -->
     <svg id="map-dispo" viewBox="0 0 1440 540" style="left:0; width:90cqw; height:60cqh" aria-label="유지, 운영 코어 이관, 채널 층 이관 세 묶음의 시스템별 연 유지보수비 막대"></svg>
   </div>
-  <div class="foot"><div class="source"><b>주:</b> 노선 길이와 숫자는 시스템별 연 유지보수비(억 원), 세 묶음 같은 축척. <b>출처:</b> 하늬식품 IT 예산 2026, 큐브라인 분석</div><div class="doc">CUBELINE × 하늬식품 · 통합 운영 플랫폼 제안</div></div>
+  <div class="foot"><div class="source"><b>주:</b> 사선 그은 역은 종료하는 시스템, 빈 역은 유지하는 시스템임. <b>출처:</b> 하늬식품 IT 예산 2026, 큐브라인 분석</div><div class="doc">하늬식품 통합 운영 플랫폼 제안</div></div>
 </section>
 
 <!-- ===================== 07 전환 계획 ===================== -->
 <section class="slide" data-id="plan">
-  <div class="top"><span class="no">3</span><div class="kicker" data-k="전환 계획 / MIGRATION LINE"></div></div>
+  <div class="top"><span class="no">3</span><div class="kicker" data-k="전환 계획"></div></div>
   <div class="head">
     <h2 data-hd="title">3단계 12개월 전환으로 2027년 말까지 연동 27개를 모두 이전함</h2>
     <p class="sub" data-hd="sub">단계별 전환 기간과 누적 이전 연동 수(개, 2027년 1~12월)</p>
@@ -341,15 +357,15 @@
       </div>
     </div>
   </div>
-  <div class="foot"><div class="source"><b>주:</b> 노선 높이는 누적 이전 연동 수. <b>출처:</b> 큐브라인 전환 계획서 초안 (2026년 12월)</div><div class="doc">CUBELINE × 하늬식품 · 통합 운영 플랫폼 제안</div></div>
+  <div class="foot"><div class="source"><b>주:</b> 노선 높이는 누적 이전 연동 수. <b>출처:</b> 큐브라인 전환 계획서 초안 (2026년 12월)</div><div class="doc">하늬식품 통합 운영 플랫폼 제안</div></div>
 </section>
 
 <!-- ===================== 08 3년 효과 ===================== -->
 <section class="slide" data-id="roi">
-  <div class="top"><span class="no">4</span><div class="kicker" data-k="효과 / 3-YEAR NET EFFECT"></div></div>
+  <div class="top"><span class="no">4</span><div class="kicker" data-k="3년 효과"></div></div>
   <div class="head">
-    <h2 data-hd="title">3년 순효과 33.7억 원 중 현금 효과는 13.3억 원임</h2>
-    <p class="sub" data-hd="sub">3년 절감 항목과 투자의 누적 흐름(억 원, 2027~2029년 명목)</p>
+    <h2 data-hd="title">3년 동안 현금 37.6억 원을 아끼고 24.3억 원을 써 13.3억 원을 남김</h2>
+    <p class="sub" data-hd="sub">절감과 투자를 더해 가는 누적 노선(억 원, 노선 높이 = 누적 금액, 2027~2029년)</p>
   </div>
   <div class="stage" data-hd="body">
     <!-- 워터폴(세로 노선 막대): 막대 값 = DATA.roi.items[].y 연도별 값의 합. 현금 항목 다음에 "현금 순효과" 소계, 비현금 항목(nc) 다음에 "순효과" 합계를 계산해 넣음. 막대 i의 x = 50 + step × i, step = 880 ÷ 막대 수(항목 + 합계 2개). y = 460 − 값 × sc, sc = 370 ÷ 축 최댓값(누적 최고점을 10 단위로 올림, 지금 40). 항목 4~8개 -->
@@ -361,14 +377,14 @@
       <ul class="rows" id="roi-rows"></ul>
     </div>
   </div>
-  <div class="foot"><div class="source"><b>주:</b> 시간 환산은 월 1,710시간 × 5.5만 원 × 12 = 연 11.3억 원에서 결원 4명분(2028년부터 연 4.2억 원)을 뺀 비현금 값. 재고는 손실 9.5억 원 × 80%. 2027년은 55%, 42%만 반영. 할인 전 명목 금액. <b>출처:</b> 하늬식품 재무팀, 큐브라인 모델</div><div class="doc">CUBELINE × 하늬식품 · 통합 운영 플랫폼 제안</div></div>
+  <div class="foot"><div class="source"><b>주:</b> 재고 손실은 연 9.5억 원이고 그중 80%가 입력 지연에서 생겨 연 7.6억 원을 줄임. 2027년은 8월 가동 뒤 5개월분(42%)만 넣음. 시간 환산은 월 1,710시간 × 5.5만 원이며 2027년은 월별 이전 비율의 평균(55%)만 넣고 결원 4명분을 뺌. <b>출처:</b> 하늬식품 재무팀, 큐브라인 모델</div><div class="doc">하늬식품 통합 운영 플랫폼 제안</div></div>
 </section>
 
 <!-- ===================== 09 보안 ===================== -->
 <section class="slide" data-id="sec">
-  <div class="top"><span class="no">4</span><div class="kicker" data-k="보안 / ACCESS BOUNDARY"></div></div>
+  <div class="top"><span class="no">4</span><div class="kicker" data-k="보안"></div></div>
   <div class="head">
-    <h2 data-hd="title">고객 데이터는 4겹 접근 경계 중 가장 안쪽 볼트에만 저장함</h2>
+    <h2 data-hd="title">고객 데이터를 4겹 경계의 가장 안쪽 볼트에만 저장함</h2>
     <p class="sub" data-hd="sub">4겹 접근 경계와 볼트 접근 통제 기준(역할 수, 보관 기간, 복구 목표)</p>
   </div>
   <div class="stage" data-hd="body">
@@ -386,46 +402,57 @@
     <!-- 요금대 구역: 구역 k의 왼쪽 경계 x = 44 + 232k, 위아래와 오른쪽은 안으로 들어갈수록 줄어든다. 출입 노선이 경계마다 인증 역을 하나씩 지난다. 점 하나 = 역할 하나 -->
     <svg id="map-sec" viewBox="0 0 1056 540" style="right:0; width:66cqw; height:60cqh" aria-label="4겹 접근 경계 구역도"></svg>
   </div>
-  <div class="foot"><div class="source"><b>주:</b> 구역 크기는 개념 표시. <b>출처:</b> 큐브라인 보안 아키텍처 기준서 v2.4, 하늬식품 정보보호 정책 (2026)</div><div class="doc">CUBELINE × 하늬식품 · 통합 운영 플랫폼 제안</div></div>
+  <div class="foot"><div class="source"><b>주:</b> 구역 크기는 개념 표시. <b>출처:</b> 큐브라인 보안 아키텍처 기준서 v2.4, 하늬식품 정보보호 정책 (2026)</div><div class="doc">하늬식품 통합 운영 플랫폼 제안</div></div>
 </section>
 
 <!-- ===================== 10 마무리 ===================== -->
 <section class="slide" data-id="close">
-  <div class="top"><span class="no"></span><div class="kicker" data-k="다음 단계 / NEXT STEPS"></div></div>
+  <div class="top"><span class="no"></span><div class="kicker" data-k="결정 요청"></div></div>
   <div class="head">
-    <h2 data-hd="title">2027년 1월에 착수하면 그해 12월까지 레거시 6개를 종료함</h2>
-    <p class="sub" data-hd="sub">결정 요청 사항과 착수까지의 일정(2026년 12월~2027년 1월)</p>
+    <h2 data-hd="title">2026년 12월 15일까지 투자 23.1억 원의 승인을 요청함</h2>
+    <p class="sub" data-hd="sub">승인하면 2027년 12월까지 옛 시스템 6개를 종료하고 연동을 27개에서 8개로 줄임</p>
   </div>
-  <div class="close-l" data-hd="body">
-    <div class="ask">
-      <div class="ak">결정 요청 · 2026.12.15 회의</div>
-      <div class="av"><b>투자 23.1억 원</b> 승인</div>
-      <ul class="rows">
-        <li><span>구성</span><span>구축비 9.6억 원 + 구독료 연 4.5억 원 × 3년</span></li>
-        <li><span>승인 주체</span><span>하늬식품 CIO·COO</span></li>
-        <li><span>전환 조건</span><span>가용성 SLA 99.9%, 단계마다 병행 후 종료</span></li>
-        <li><span>별도 집행</span><span>병행 운영비 1.2억 원은 2027년 운영 예산</span></li>
-      </ul>
-    </div>
-    <ol class="steps">
-      <li><span class="no"></span><span class="sd">2026.12.15</span><div><div class="st">범위와 예산 확정 회의</div><div class="so">하늬식품 CIO·COO, 큐브라인 제안팀. 이날 확정해야 2027년 4월에 데이터 허브를 가동할 수 있음</div></div></li>
-      <li><span class="no"></span><span class="sd">2026.12.22</span><div><div class="st">PoC 데이터 연결 시작</div><div class="so">1공장 MES와 ERP를 허브에 2주간 연결</div></div></li>
-      <li><span class="no"></span><span class="sd">2027.01.04</span><div><div class="st">1단계 착수</div><div class="so">보안·ID 기반과 데이터 허브 구축 (4개월)</div></div></li>
-    </ol>
-    <div class="contact"><b>담당</b> 큐브라인 엔터프라이즈 제안팀 문지후 수석</div>
+  <div class="stage" data-hd="body">
+    <div class="depart" id="depart"></div>
+    <dl class="fare" id="fare"></dl>
   </div>
-  <!-- 완성 노선도: 유지 시스템 3개(위)와 외부 연결 5개(아래)가 4개 층 환승역으로 모이고, 종료한 6개 역은 맨 아래에 폐역으로 남긴다 -->
-  <svg class="close-map" id="map-close" data-fig viewBox="0 0 656 594" aria-label="전환 완료 후 4개 층 플랫폼, 유지 시스템 3개, 외부 연결 5개, 종료 시스템 6개 노선도"></svg>
+  <div class="foot"><div class="source"><b>주:</b> 병행 운영비 1.2억 원은 2027년 운영 예산에서 씀. 가용성 99.9%를 확인한 단계만 옛 시스템을 끔. <b>출처:</b> 큐브라인 전환 계획서 초안 (2026년 12월)</div><div class="doc">하늬식품 통합 운영 플랫폼 제안</div></div>
 </section>
 
 </div>
 
 <script>
+/* 그림의 좌표와 크기가 숫자가 아니면 0으로 둔다. 너비와 높이는 음수가 될 수 없다. */
+function sane(k, v) { if (/href$/.test(k)) return v; if (/NaN|Infinity/.test(v)) v = String(v).replace(/-?(NaN|Infinity)/g, '0'); return /^(width|height|r|rx|ry)$/.test(k) && parseFloat(v) < 0 ? 0 : v; }
+/* 장 넘김: 그리기보다 먼저 정의한다 */
+(function pager() {
+  var slides = [].slice.call(document.querySelectorAll('.slide')), T = slides.length;
+  var cur = 0;
+  window.showSlide = function (i) {
+    i = Math.max(0, Math.min(T - 1, i));
+    slides[cur].classList.remove('active'); slides[i].classList.add('active'); cur = i;
+  };
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (t?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); showSlide(cur + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); showSlide(cur - 1); }
+    else if (e.key === 'Home') { showSlide(0); }
+    else if (e.key === 'End') { showSlide(T - 1); }
+  });
+  document.querySelector('.sl-frame').addEventListener('click', function (e) {
+    if (e.target.closest('.sl-fs, a, button, input, select, textarea, [data-interactive]')) return;
+    var r = this.getBoundingClientRect();
+    showSlide(e.clientX - r.left > r.width / 2 ? cur + 1 : cur - 1);
+  });
+})();
+
 /* ===== DATA: 숫자와 라벨은 이 블록만 고친다. 요약 쪽 참조와 합계는 자동 계산함 =====
    노선도 규칙(모든 그림 공통): 노선은 수평, 수직, 45도만 쓰고 꺾이는 곳은 둥글게 잇는다. 점 배열을 rail()에 넘기면 모서리를 처리한다.
    역 종류 k: 'keep' 유지(흰 원, 잉크 테두리), 'end' 종료 예정(사선 그은 원), 'hit' 결론 역(자두색 테두리)
    노선 종류: slate 이중선 = 실시간, olive 실선 = 배치, mustard 점선 = 수기, plum = 그 장의 결론 */
 var DATA = {
+  monthNames: null, /* 영문 덱이면 달 이름 12개. 예: ['Jan', 'Feb', …] */
   cover: { lines: 27, out: [5, 3], outName: ['외부 연결', '유지 시스템'], layers: 4, layerLabel: '플랫폼 4개 층' },
   asis: {
     nodes: [ /* 지원 4~12개. 대각선 위 자리는 순서대로 자동 배치. 12개를 넘으면 두 장으로 나눔(예: 생산 계열, 영업 계열) */
@@ -437,7 +464,8 @@ var DATA = {
     manual: ['DI', 'DF', 'GI', 'HI', 'DB', 'DC', 'GE', 'HF', 'FI', 'GA', 'BI'],
     hub: 'I' /* 수기 연동이 모이는 역. 이 역으로 가는 수기 노선만 자두색 */
   },
-  load: { years: ['2022', '2023', '2024', '2025', '2026E'], v: [980, 1240, 1520, 1810, 2140], limit: 1900, key: 4 }, /* 막대 3~7개. 간격과 축척은 개수와 최댓값에서 계산함 */
+  load: { years: ['2022년', '2023년', '2024년', '2025년', '2026년'], v: [980, 1240, 1520, 1810, 2140], limit: 1900, key: 4, /* 역 3~6개. 배율은 최댓값에서 계산함 */
+    head: '월 수기 작업 시간', partHead: '2026년 시간의 구성', parts: [['엑셀 업로드', 1180], ['시스템 간 대사 확인', 620], ['오류 재작업', 340]], goalHead: '전환 후 목표(2028년)', goal: 430 },
   stack: {
     from: 27, to: 8,
     layers: [ /* 아래(L1)부터. stops = 층의 기능 역, kind = 이름 옆 개수, note = 이름 아래 한 줄(없으면 빈칸). api: true인 층의 마지막 역에서 외부 연동이 갈라짐 */
@@ -472,6 +500,7 @@ var DATA = {
       { l: '병행 운영비', y: [-1.2, 0, 0] },
       /* 수기 시간 환산(비현금): 월 1,710시간 × 5.5만 원 × 12 = 연 11.3억 원, 2027년 55% 반영. 결원 미충원분 연 4.2억 원을 뺀 나머지는 재배치되는 시간 */
       { l: '시간 환산', y: [6.2, 7.1, 7.1], nc: true } ],
+    half: 1, /* 나쁜 경우: 이 순서(0부터)의 항목이 절반일 때를 역명판 끝에 적음 */
     cashLabel: '현금 순효과', net: '순효과' },
   sec: { /* 구역 3~5겹, 바깥에서 안쪽으로 */
     roles: 62, allowed: 4,
@@ -480,13 +509,83 @@ var DATA = {
       { code: 'B2', name: '통합 ID', desc: 'SSO, 다중 인증, 세션 30분' },
       { code: 'B3', name: '플랫폼 코어', desc: '역할 권한 62개, 변경 이력 기록' },
       { code: 'B4', name: '데이터 볼트', desc: 'AES-256 암호화, 국내 리전, 허용 역할 4개' } ] },
-  close: { mark: ['전환 완료', '2027.12'] }
+  close: { /* 출발 안내판. k: hit = 이번 결정, keep = 진행, end = 종료 */
+    head: ['날짜', '할 일', '담당', '결과'],
+    board: [
+      ['2026. 12. 15.', '투자 23.1억 원 승인', '하늬식품 CIO·COO', '이번 결정', 'hit'],
+      ['2026. 12. 22.', '1공장 MES와 ERP 시범 연결', '큐브라인', '2주 동안 확인', 'keep'],
+      ['2027. 1. 4.', '1단계 착수', '큐브라인, IT팀', '4월에 데이터 허브 가동', 'keep'],
+      ['2027. 8. 31.', '운영 코어 이관', '운영팀, IT팀', '옛 시스템 3개 종료', 'end'],
+      ['2027. 12. 31.', '채널 전환', '영업팀, IT팀', '옛 시스템 3개 종료, 전환 완료', 'end'] ],
+    terms: [['투자 구성', '구축비 9.6억 원, 구독료 3년 13.5억 원'], ['현금 회수', '2028년 12월'], ['3년 현금 순효과', '13.3억 원'], ['재고 효과가 절반이면', '4.1억 원']] },
+  /* 그림 안에 찍히는 말. 왼쪽은 이름표이므로 두고, 오른쪽만 주제에 맞게 바꾼다. */
+  words: {
+    ', ': ', ', '자료 없음': '자료 없음', '단계 단위': '개', '개는 종료': '개는 종료', '그림': '그림', '개': '개', '연동': '연동', '개 중 사선 그은 역': '개 중 사선 그은 역', '개는 종료, 빈 역': '개는 종료, 빈 역', '개는 유지 후 API 연결': '개는 유지 후 API 연결', '유지': '유지',
+    '종료 예정': '종료 예정', '역 안 숫자: 수기 연동 수(개)': '역 안 숫자: 수기 연동 수(개)', '시간': '시간', '인력 한계': '인력 한계', '시간,': '시간,', '증가': '증가', '감소': '감소',
+    '연동 수, 현재 → 전환 후': '연동 수, 현재 → 전환 후', '개, 표준 API': '개, 표준 API', '연': '연', '억 원': '억 원', '절감': '절감', '연동만 표준 API로 바꿈': '연동만 표준 API로 바꿈',
+    '종료한 다음 해부터 모두 줄어듦': '종료한 다음 해부터 모두 줄어듦', '종료': '종료', '개를 더하면 {0}년부터 연': '개를 더하면 {0}년부터 연', '억 원이 줄어듦': '억 원이 줄어듦', '월': '월', '이전 연동': '이전 연동',
+    '노선 높이: 누적 이전 연동 수(개)': '노선 높이: 누적 이전 연동 수(개)', '월 · 연동': '월 · 연동', '비현금': '비현금', '현금': '현금', '현금 절감': '현금 절감', '단위: 억 원,': '단위: 억 원,', '년 누적': '년 누적',
+    '투자와 병행 운영비': '투자와 병행 운영비', '시간 환산 (비현금)': '시간 환산 (비현금)', '시간 환산 포함)': '시간 환산 포함)', '절반일 때 현금': '절반일 때 현금', '시간 환산': '시간 환산',
+    '은 직원이 다른 일에 쓰는 시간이라 현금에서 뺌': '은 직원이 다른 일에 쓰는 시간이라 현금에서 뺌', '인증': '인증', '역할': '역할', '개는 코어까지': '개는 코어까지', '허용 역할': '허용 역할',
+    '비율': '비율', '점 1개 =': '점 1개 =', '약': '약'
+  }
 };
-
+/* 그림 안의 말은 DATA.words에서 찾고, 없으면 이름표를 그대로 쓴다. */
+/* 다른 언어: 한자와 가나는 넓게 센다. kan은 글의 길이를 한글 글자 수로 어림하고, tomak은 줄을 나눌 토막과 잇는 글자를 돌려준다(일본어와 중국어는 낱말 단위, 구두점과 숫자 뒤 단위는 앞에 붙인다). */
+const HANJA = /[\u3000-\u9fff\uf900-\ufaff\uff00-\uff60]/;
+const kan = t => { t = String(t); return HANJA.test(t) ? [...t].reduce((n, c) => n + (HANJA.test(c) ? 1.15 : 0.72), 0) : /[가-힣]/.test(t) || !/[A-Za-z]{3}/.test(t) ? t.length : t.length * 0.72; };
+const tomak = t => {
+  t = String(t); if (!HANJA.test(t)) return [t.split(' '), ' '];
+  const cut = window.Intl && Intl.Segmenter ? [...new Intl.Segmenter(document.documentElement.lang || 'ja', { granularity: 'word' }).segment(t)].map(s => s.segment) : [...t];
+  return [cut.reduce((a, w) => { const k = a.length - 1; if (k >= 0 && (/^[\s、。，．・：；！？）」』】％%),.:;!?ーぁぃぅぇぉっゃゅょァィゥェォッャュョ々]/.test(w) || /[\d（「『【(]$/.test(a[k]))) a[k] += w; else a.push(w); return a; }, []), ''];
+};
+/* 다른 언어로 만든 덱에서만 돈다. 앞 이름표가 길어져 같은 줄의 다음 글에 닿으면 앞 글의 실제 폭만큼 뒤 글을 밀고, 자리가 없으면 두 글을 14px까지 함께 줄인다. */
+function bikida() {
+  document.querySelectorAll('.slide').forEach(slide => {
+    const F = slide.getBoundingClientRect(), u = F.width / 1600; if (!u) return;
+    /* 긴 제목이 점검에서 왼쪽 위로 옮겨졌으면 제자리로 돌리고, 장 밖으로 나가면 글자를 줄인다 */
+    slide.querySelectorAll('h1, h2, [data-hd="title"]').forEach(h => { h.style.removeProperty('translate'); const g = document.createRange(); g.selectNodeContents(h); const q = g.getBoundingClientRect(), room = F.right - 56 * u - q.left; if (q.width > room && room > 0) h.style.fontSize = parseFloat(getComputedStyle(h).fontSize) * Math.max(0.55, room / q.width) / F.width * 100 + 'cqw'; });
+    const box = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }, seen = new Set(), all = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT); let n;
+    while ((n = all.nextNode())) { const e = n.parentNode.closest('svg text') || n.parentNode; if (n.data.trim() && !e.closest('h1, h2, style, script, [data-hd="title"], [aria-hidden="true"] .bead') && getComputedStyle(e).writingMode === 'horizontal-tb') seen.add(e); }
+    seen.forEach(e => { if (/^translate\([^)]*\) $/.test(e.getAttribute('transform') || '')) e.removeAttribute('transform'); }); /* 점검이 안쪽으로 옮긴 글자는 제자리로 돌려놓고 크기로 맞춘다 */
+    const list = [...seen], isSvg = e => !!e.ownerSVGElement, small = (e, k) => { const z = parseFloat(getComputedStyle(e).fontSize), m = isSvg(e) ? e.getScreenCTM().a : 1, next = Math.max(14 * u, z * m * k); if (next >= z * m) return false; e.style.fontSize = isSvg(e) ? next / m + 'px' : next / F.width * 100 + 'cqw'; return true; };
+    for (let turn = 0; turn < 12; turn++) {
+      let hit = 0; const R = list.map(box);
+      for (let i = 0; i < list.length; i++) for (let j = 0; j < list.length; j++) {
+        const a = R[i], b = R[j], A = list[i], B = list[j];
+        if (i === j || !a.width || !b.width || a.left > b.left || a.left === b.left && i > j || A.contains(B) || B.contains(A)) continue;
+        const tallest = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top), lap = a.right + 6 * u - b.left; if (tallest < Math.min(a.height, b.height) * 0.45 || lap <= 0.5 || a.right - b.left < -5 * u) continue;
+        const anchor = getComputedStyle(B).textAnchor; let room = 0;
+        if (isSvg(B) && anchor === 'start' && !B.hasAttribute('transform') && B.hasAttribute('x')) { const end = R.reduce((m, c, k) => k !== j && k !== i && c.width && c.left >= b.right - 1 && Math.min(c.bottom, b.bottom) - Math.max(c.top, b.top) > 0 ? Math.min(m, c.left - 10 * u) : m, F.right - 78 * u); room = end - b.right; }
+        if (room >= lap && lap < 260 * u) { B.setAttribute('x', +B.getAttribute('x') + (lap + 6 * u) / B.getScreenCTM().a); hit++; }
+        else { const p = small(A, 0.94), q = small(B, 0.94); if (p || q) hit++; }
+        R[i] = box(A); R[j] = box(B);
+      }
+      if (!hit) break;
+    }
+    for (const e of list) { const q = box(e), over = q.right - (F.right - 20 * u); if (isSvg(e) && over > 0 && q.width > over) small(e, getComputedStyle(e).textAnchor === 'middle' ? 1 - 2 * over / q.width : 1 - over / q.width); } /* 장 밖으로 나가는 그림 글자 */
+    /* 상자나 막대 안에서 시작한 글이 상자 밖으로 나가면 들어갈 만큼 줄인다 */
+    const shapes = [...slide.querySelectorAll('svg rect, svg path')].filter(p => p.getAttribute('fill') !== 'none').map(p => [p, p.getBoundingClientRect()]).filter(([, q]) => q.width > 70 * u && q.height > 18 * u && q.width < F.width * 0.6);
+    for (const e of list) {
+      if (!isSvg(e)) continue; const q = box(e), mid = (q.top + q.bottom) / 2, c = (q.left + q.right) / 2, start = getComputedStyle(e).textAnchor === 'start';
+      const hold = shapes.filter(([p, r]) => p.compareDocumentPosition(e) & 4 && r.top < mid && r.bottom > mid && (start ? r.left <= q.left && r.right > q.left + 40 * u : r.left < c && r.right > c)).sort((a, b) => a[1].width - b[1].width)[0]; if (!hold) continue;
+      const room = start ? hold[1].right - 8 * u - q.left : hold[1].width - 12 * u; if (q.width > room && room > q.width * 0.6) small(e, room / q.width);
+    }
+  });
+}
+if (!/^ko/.test(document.documentElement.lang || 'ko') && document.fonts) document.fonts.ready.then(() => setTimeout(bikida, 40));
+/* 앞 단위: 단위 자리에 '$|'나 '$|M'처럼 적으면 | 앞의 말이 부호 뒤, 숫자 앞으로 간다. 예: -4.8과 '$|M'은 -$4.8M */
+const apdan = t => t.replace(/([\d][\d.,]*)\s*((?:[A-Z]{0,3}[$£€¥₩]|[A-Z]{3} ?))\|/g, '$2$1').replace(/((?:[A-Z]{0,3}[$£€¥₩]|[A-Z]{3} ?))\|/g, '$1');
+queueMicrotask(() => { const all = document.createTreeWalker(document.querySelector('.sl-frame') || document.body, NodeFilter.SHOW_TEXT); let n, last; while ((n = all.nextNode())) { if (n.data.includes('|') && !/SCRIPT|STYLE/.test(n.parentNode.tagName)) { const m = n.data.match(/^\s*((?:[A-Z]{0,3}[$£€¥₩]|[A-Z]{3} ?))\|/); if (m && last && last.parentNode === n.parentNode.parentNode && /\d$/.test(last.data)) { last.data = last.data.replace(/[\d][\d.,]*$/, v => m[1] + v); n.data = n.data.replace(m[0], ''); } else n.data = apdan(n.data); } last = n; } });
+var mal = function (k) { return DATA.words?.[k] ?? k; };
+/* 개수와 순서는 범위 안으로 맞추고, 길이는 0보다 작아지지 않게 한다. */
+var within = function (v, a, b) { return Math.min(b, Math.max(a, Math.round(v) || 0)); }, plus = function (v) { return v > 0 ? v : 0; };
+/* 장마다 따로 그린다. 값을 지웠거나 화면에서 뺀 장은 건너뛰고 나머지는 그대로 그린다. */
+var scene = function (fn) { try { fn(); } catch (err) { console.info('건너뛴 그림:', fn.name, err.message); } };
 (function () {
   var NS = 'http://www.w3.org/2000/svg';
   function $(id) { return document.getElementById(id); }
-  function el(p, tag, a, txt) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; p.appendChild(e); return e; }
+  function el(p, tag, a, txt) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, sane(k, a[k])); if (txt != null) e.textContent = txt; p.appendChild(e); return e; }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function f1(n) { return Math.round(n * 10) / 10; }
   function text(g, x, y, s, cls, anchor) { return el(g, 'text', { x: f1(x), y: f1(y), 'class': cls || 'lb', 'text-anchor': anchor || 'start' }, s); }
@@ -515,61 +614,80 @@ var DATA = {
   }
   /* 환승역: 여러 노선을 관통하는 캡슐 */
   function pill(g, x0, y0, x1, y1, k, w) { return el(g, 'rect', { 'class': 'stop' + (k ? ' ' + k : ''), x: f1(x0), y: f1(y0), width: f1(x1 - x0), height: f1(y1 - y0), rx: f1(Math.min(x1 - x0, y1 - y0) / 2), 'stroke-width': w || 4 }); }
+  /* 최댓값에서 눈금 간격을 정한다 */
+  function tick(max, n) { var u = Math.pow(10, Math.floor(Math.log10(max / n))); return [1, 2, 5, 10].map(function (k) { return k * u; }).find(function (s) { return max / s <= n; }) || max; }
+  /* 돈의 소수 자리: 값이 모두 정수면 0, 하나라도 소수면 1 */
+  var DEC = [].concat((DATA.groups || []).flatMap(function (t) { return t.items.map(function (i) { return i.v; }); }), (DATA.roi && DATA.roi.items || []).flatMap(function (i) { return i.y; })).some(function (v) { return v != null && v % 1; }) ? 1 : 0;
+  function until(a, b) { return a === b ? month(a) : month(a) + '~' + month(b); } /* 시작과 끝이 같은 달이면 한 번만 적는다 */
+  function month(m) { return DATA.monthNames ? DATA.monthNames[(m - 1) % 12] : m + mal('월'); }
+  function much(v, unit) { return v == null ? mal('자료 없음') : v + unit; }
+  /* 글자 폭을 어림한다(20px 글자 기준) */
+  /* 그림 글꼴로 잰 실제 글자 폭 */
+  function span(s, cls, style) { var t = el($('map-load') || document.querySelector('.slide svg'), 'text', { 'class': cls, style: (style || '') + ';visibility:hidden' }, s), w = t.getComputedTextLength(); t.remove(); return w || wide(s); }
+  function wide(s) { return [].reduce.call(String(s), function (a, c) { return a + (/[ -~]/.test(c) ? 11 : 18); }, 0); }
+  function num(v, d) { return v == null ? mal('자료 없음') : v.toLocaleString('ko-KR', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
   /* 노선 번호 원 */
   function badge(g, x, y, s, k) { el(g, 'circle', { 'class': 'stop' + (k ? ' ' + k : ''), cx: f1(x), cy: f1(y), r: 17, 'stroke-width': 3 }); text(g, x, y + 5.5, s, 'lb-no' + (k ? ' lb-hit' : ''), 'middle'); }
   /* 그림 번호: data-fig가 달린 SVG의 DOM 순서로 매김 */
-  function figNo(svg) { return 'FIG. ' + pad([].indexOf.call(document.querySelectorAll('[data-fig]'), svg) + 1); }
+  function figNo(svg) { return (mal('그림') + ' ') + ([].indexOf.call(document.querySelectorAll('[data-fig]'), svg) + 1); }
 
   /* ----- 키커, 요약 참조, 범례 ----- */
   var slides = [].slice.call(document.querySelectorAll('.slide')), T = slides.length;
   slides.forEach(function (s) { var k = s.querySelector('.kicker[data-k]'); if (k) k.textContent = k.getAttribute('data-k'); });
   [].forEach.call(document.querySelectorAll('[data-ref]'), function (e) {
     var nums = e.getAttribute('data-ref').split(',').map(function (id) { for (var i = 0; i < T; i++) if (slides[i].getAttribute('data-id') === id.trim()) return i + 1; return 0; }).filter(Boolean);
-    if (nums.length) e.textContent = 'p.' + pad(nums[0]) + (nums.length > 1 ? '~' + pad(nums[nums.length - 1]) : '');
+    /* 쪽 번호 대신 장 이름을 적는다. '진단, 현재 연동'이면 쉼표 뒤만 쓴다 */
+    e.innerHTML = nums.map(function (n) { var k = slides[n - 1].querySelector('.kicker[data-k]'); return k ? k.getAttribute('data-k').split(', ').pop() : slides[n - 1].getAttribute('data-title') || ''; }).filter(Boolean).join('<br>');
   });
+  var ASH = { rt: ['ash', 2.4, 'solid'], batch: ['ash', 2.4, 'solid'], manual: ['mustard', 8, 'solid'], hub: ['mustard', 8, 'solid'] }; /* 03 현황: 결론인 수기 연동만 색을 쓴다 */
   var TYPE = { rt: ['slate', 6, 'double'], batch: ['olive', 3.2, 'solid'], manual: ['mustard', 5, 'dots'], hub: ['hit', 5, 'dots'] };
-  Object.keys(TYPE).forEach(function (k) { [].forEach.call(document.querySelectorAll('svg.key-' + k), function (s) { rail(s, [[4, 6.5], [44, 6.5]], TYPE[k][0], TYPE[k][1], TYPE[k][2]); }); });
+  Object.keys(TYPE).forEach(function (k) { [].forEach.call(document.querySelectorAll('svg.key-' + k), function (s) { rail(s, [[4, 6.5], [44, 6.5]], ASH[k][0], ASH[k][1], ASH[k][2]); }); });
   ['keep', 'end', 'hit'].forEach(function (k) { [].forEach.call(document.querySelectorAll('svg.stn-' + k), function (s) { stop(s, 12, 12, 8, k, 3); }); });
 
   /* ----- 01 표지: x열 9개 역 → 27개 노선 → 8개 노선 → 4개 층 ----- */
-  (function () {
+  scene(function cover() {
     var svg = $('map-cover'), D = DATA.cover, N = DATA.asis.nodes, g = el(svg, 'g', {}), n = N.length, i, j;
-    var X0 = 758, X1 = 1518, step = (X1 - X0) / (n - 1), top = 136, nOut = D.out[0] + D.out[1];
-    var tx = []; for (i = 0; i < nOut; i++) tx.push(850 + i * 76 + (i >= D.out[0] ? 44 : 0));
-    var per = D.lines / n, kinds = [], cnt = tx.map(function () { return 0; }), E = [];
+    var X0 = 758, X1 = 1518, step = (X1 - X0) / (n - 1), top = 136, out = D.out.map(function (c) { return within(c, 0, 12); }), nOut = out[0] + out[1], rows = within(D.layers, 1, 6);
+    var tx = []; for (i = 0; i < nOut; i++) tx.push(850 + i * Math.min(76, 532 / Math.max(1, nOut - 1)) + (i >= out[0] ? 44 : 0));
+    var lines = within(D.lines, 0, 90), per = lines / n, kinds = [], cnt = tx.map(function () { return 0; }), E = [];
     ['rt', 'batch', 'manual'].forEach(function (k) { DATA.asis[k].forEach(function () { kinds.push(k); }); }); /* 유형별 개수는 현황과 같음 */
-    for (i = 0; i < D.lines; i++) { var s = Math.floor(i / per); E.push({ x: X0 + s * step + (i % per - (per - 1) / 2) * 11, t: (i * 5 + s * 2) % nOut, k: kinds[(i * 7) % D.lines] }); }
-    E.forEach(function (e, i) { e.o = cnt[e.t]++; e.y = 172 + ((i * 11) % D.lines) * 8.2; });
+    /* 이동이 역보다 적으면 역끼리 먼저 잇고, 두 역 사이마다 이동 하나를 내려보낸다. 선 없이 남는 역이 생기지 않는다 */
+    var few = lines > 0 && lines < n; if (few) rail(g, [[X0, top], [X1, top]], 'slate', 9, 'solid');
+    for (i = 0; i < lines && nOut; i++) { if (few) { E.push({ x: X0 + (i + 0.5) * (X1 - X0) / lines, t: Math.min(nOut - 1, Math.floor(i * nOut / lines)), k: kinds[(i * 7) % kinds.length] }); continue; } var s = Math.floor(i / per); E.push({ x: X0 + s * step + (i % per - (per - 1) / 2) * 11, t: (i * 5 + s * 2) % nOut, k: kinds[(i * 7) % kinds.length] }); }
+    E.forEach(function (e, i) { e.o = cnt[e.t]++; e.y = 172 + ((i * 11) % lines) * Math.min(8.2, 221.4 / lines); });
+    var near = tx.reduce(function (m, x, i) { return i ? Math.min(m, x - tx[i - 1]) : m; }, 76), pw = Math.min(25, near * 0.42), lw = Math.min(13, near * 0.3); /* 노선이 많으면 캡슐을 간격에 맞춰 좁힌다 */
     E.forEach(function (e) {
-      var ex = tx[e.t] + (e.o - (cnt[e.t] - 1) / 2) * 9, dx = ex - e.x, sg = dx < 0 ? -1 : 1, a = Math.min(Math.abs(dx) / 2, 46), ty = TYPE[e.k];
+      var ex = tx[e.t] + (e.o - (cnt[e.t] - 1) / 2) * Math.min(9, pw * 1.6 / Math.max(1, cnt[e.t] - 1)), dx = ex - e.x, sg = dx < 0 ? -1 : 1, a = Math.min(Math.abs(dx) / 2, 46), ty = TYPE[e.k];
       rail(g, [[e.x, top], [e.x, e.y], [e.x + sg * a, e.y + a], [ex - sg * a, e.y + a], [ex, e.y + 2 * a], [ex, 520]], ty[0], ty[1] * 0.92, ty[2], 16);
     });
     var LC = ['slate', 'olive', 'ink', 'mustard'], ly = [], k;
-    for (k = 0; k < D.layers; k++) { ly.push(588 + k * 30); rail(g, [[0, ly[k]], [1600, ly[k]]], LC[k % 4], 13, 'solid'); }
+    for (k = 0; k < rows; k++) { ly.push(588 + k * 30); rail(g, [[0, ly[k]], [1600, ly[k]]], LC[k % 4], 13, 'solid'); }
     tx.forEach(function (x, i) {
       rail(g, [[x, 520], [x, 772]], 'hit', 9, 'solid');
-      pill(g, x - 25, 509, x + 25, 531, 'hit', 4.5);
-      pill(g, x - 13, ly[0] - 15, x + 13, ly[ly.length - 1] + 15, '', 4.5);
-      stop(g, x, 772, 11, 'hit', 5);
+      pill(g, x - pw, 509, x + pw, 531, 'hit', 4.5);
+      pill(g, x - lw, ly[0] - 15, x + lw, ly[ly.length - 1] + 15, '', 4.5);
+      stop(g, x, 772, Math.min(11, near * 0.36), 'hit', 5);
     });
     N.forEach(function (s, i) {
       var x = X0 + i * step; stop(g, x, top, 19, s.k, 5);
       text(g, x, top - 34, s.name, 'lb-m', 'middle');
     });
     text(g, 80, ly[0] - 24, D.layerLabel, 'lb');
-    var a = 0; D.out.forEach(function (c, i) { var m = (tx[a] + tx[a + c - 1]) / 2; text(g, m, 814, D.outName[i] + ' ' + c + '개', 'lb', 'middle'); a += c; });
-    text(g, X0 - 20, 66, '연동 ' + D.lines + '개', 'lb-v'); 
-    text(g, tx[nOut - 1] + 44, 526, '연동 ' + nOut + '개', 'lb-v lb-hit halo');
+    var a = 0; out.forEach(function (c, i) { var m = c ? (tx[a] + tx[a + c - 1]) / 2 : 990 + i * 300; text(g, m, 814, D.outName[i] + ' ' + much(D.out[i], mal('개')), 'lb', 'middle'); a += c; });
+    text(g, X0 - 20, 66, (mal('연동') + ' ') + much(D.lines, mal('개')), 'lb-v'); 
+    text(g, nOut ? tx[nOut - 1] + 44 : 1400, 526, (mal('연동') + ' ') + (D.out[0] + D.out[1]) + mal('개'), 'lb-v lb-hit halo');
     var endN = N.filter(function (s) { return s.k === 'end'; }).length;
     text(g, X0 - 20, 856, figNo(svg), 'lb-m');
-    text(g, X0 + 46, 856, n + '개 중 사선 그은 역 ' + endN + '개는 종료, 빈 역 ' + (n - endN) + '개는 유지 후 API 연결', 'lb-s');
-  })();
+    /* 종료하거나 유지할 시스템이 0개면 그 말을 뺀다 */
+    text(g, X0 + 46, 856, !endN ? n + mal('개는 유지 후 API 연결') : n + (mal('개 중 사선 그은 역') + ' ') + endN + (n === endN ? mal('개는 종료') : (mal('개는 종료, 빈 역') + ' ') + (n - endN) + mal('개는 유지 후 API 연결')), 'lb-s');
+  });
 
   /* ----- 03 현황 노선도 ----- */
-  (function () {
+  scene(function asis() {
     var svg = $('map-asis'), D = DATA.asis, g = el(svg, 'g', {}), N = D.nodes, ix = {}, E = [], H = 532, X0 = 150, X1 = 900;
     N.forEach(function (n, i) { ix[n.id] = i; n.o = []; n.i = []; });
     ['batch', 'rt', 'manual'].forEach(function (t) { D[t].forEach(function (p) {
+      if (ix[p[0]] == null || ix[p[1]] == null) return; /* 지운 역에 이어진 연동은 그리지 않는다 */
       var a = Math.min(ix[p[0]], ix[p[1]]), b = Math.max(ix[p[0]], ix[p[1]]), e = { a: a, b: b, t: t === 'manual' && p.indexOf(D.hub) >= 0 ? 'hub' : t };
       E.push(e); N[a].o.push(e); N[b].i.push(e);
     }); });
@@ -580,119 +698,144 @@ var DATA = {
     });
     var gy = (H - sumH) / (N.length - 1), gx = (X1 - X0 - sumW) / (N.length - 1), x = X0, y = 0;
     N.forEach(function (n) { n.x = x; n.y = y; x += n.w + gx; y += n.h + gy; });
+    E.sort(function (p, q) { return (p.t === 'manual' || p.t === 'hub') - (q.t === 'manual' || q.t === 'hub'); }); /* 수기 연동을 맨 위에 그린다 */
     E.forEach(function (e) {
-      var A = N[e.a], B = N[e.b], y0 = A.y + A.h / 2 + (A.o.indexOf(e) - (A.o.length - 1) / 2) * PO, x1 = B.x + B.w / 2 + (B.i.indexOf(e) - (B.i.length - 1) / 2) * 10, c = 14, ty = TYPE[e.t];
+      var A = N[e.a], B = N[e.b], y0 = A.y + A.h / 2 + (A.o.indexOf(e) - (A.o.length - 1) / 2) * PO, x1 = B.x + B.w / 2 + (B.i.indexOf(e) - (B.i.length - 1) / 2) * 10, c = 14, ty = ASH[e.t];
       rail(g, [[A.x + A.w - 2, y0], [x1 - c, y0], [x1, y0 + c], [x1, B.y + 2]], ty[0], ty[1], ty[2], 8);
     });
     N.forEach(function (n) {
       var hub = n.id === D.hub, m = n.y + n.h / 2;
       var r = pill(g, n.x, n.y, n.x + n.w, n.y + n.h, hub ? 'hit' : '', hub ? 4.5 : 3.5); r.setAttribute('rx', 13);
-      text(g, n.x + n.w / 2, m + 6, String(n.o.length + n.i.length), 'lb' + (hub ? ' lb-hit' : ''), 'middle');
+      text(g, n.x + n.w / 2, m + 6, String(n.o.concat(n.i).filter(function (e) { return e.t === 'manual' || e.t === 'hub'; }).length), 'lb' + (hub ? ' lb-hit' : ''), 'middle');
       stop(g, n.x - 20, m, 7, n.k, 2.6);
       text(g, n.x - 36, m + 6, n.id + '  ' + n.name, 'lb', 'end');
     });
     var ends = N.filter(function (n) { return n.k === 'end'; }).length;
-    stop(g, 10, 498, 7, 'keep', 2.6); text(g, 28, 504, '유지 ' + (N.length - ends) + '개', 'lb-s');
-    stop(g, 112, 498, 7, 'end', 2.6); text(g, 130, 504, '종료 예정 ' + ends + '개', 'lb-s');
-    text(g, 0, 532, '역 안 숫자: 시스템별 연동 수(개)', 'lb-s');
-  })();
+    if (N.length > ends) { stop(g, 10, 498, 7, 'keep', 2.6); text(g, 28, 504, (mal('유지') + ' ') + (N.length - ends) + mal('개'), 'lb-s'); }
+    var ex = N.length > ends ? Math.max(112, 50 + span((mal('유지') + ' ') + (N.length - ends) + mal('개'), 'lb-s')) : 10; if (ends) { stop(g, ex, 498, 7, 'end', 2.6); text(g, ex + 18, 504, (mal('종료 예정') + ' ') + ends + mal('개'), 'lb-s'); }
+    text(g, 0, 532, mal('역 안 숫자: 수기 연동 수(개)'), 'lb-s');
+  });
 
-  /* ----- 04 수기 작업 세로 노선 막대 ----- */
-  (function () {
-    var svg = $('map-load'), D = DATA.load, g = el(svg, 'g', {}), n = D.v.length, Y0 = 470, sc = 370 / Math.max.apply(null, D.v.concat([D.limit]));
-    function X(i) { return 150 + i * 660 / (n - 1); }
-    var ly = Y0 - D.limit * sc;
-    rail(g, [[0, ly], [930, ly]], 'ink', 2.4, 'dots');
-    text(g, 0, ly - 34, '인력 한계', 'lb'); text(g, 0, ly - 13, '월 ' + D.limit.toLocaleString('en-US') + '시간', 'lb-s');
-    rail(g, [[0, Y0], [930, Y0]], 'ink', 5, 'solid');
+  /* ----- 04 수기 작업: 출발역에서 떨어진 거리 = 시간 ----- */
+  scene(function load() {
+    var svg = $('map-load'), D = DATA.load, g = el(svg, 'g', {}), X0 = 60, max = Math.max.apply(null, D.v.concat([D.limit, D.goal || 0, (D.parts || []).reduce(function (s, q) { return s + plus(q[1]); }, 0)])) || 1, now = within(D.key, 0, D.v.length - 1), k = 1290 / max, Y = 150, lx, last = -99;
+    function X(v) { return X0 + plus(v) * k; }
+    lx = X(D.limit);
+    /* 첫 줄: 해마다 멀어지는 역 */
+    var far = Math.max.apply(null, D.v), cur = D.v[now] == null ? 0 : D.v[now]; /* 초과는 과거의 최댓값이 아니라 지금 값으로 판단한다 */
+    rail(g, [[X0, Y], [Math.min(lx, X(far)), Y]], 'slate', 18, 'solid');
+    if (far > D.limit && far > cur) rail(g, [[Math.max(lx, X(cur)), Y], [X(far), Y]], 'ash', 18, 'solid');
+    if (cur > D.limit) rail(g, [[lx, Y], [X(cur), Y]], 'hit', 18, 'solid');
+    text(g, 0, 16, D.head, 'lb-l'); var none = D.years.filter(function (_, i) { return D.v[i] == null; }); if (none.length) text(g, 1440, 16, none.join(mal(', ')) + ' ' + mal('자료 없음'), 'lb-s', 'end'); stop(g, X0, Y, 13, 'keep', 5); text(g, X0, Y + 42, '0', 'lb-m', 'middle');
+    /* 이름표는 실제 폭을 재어 놓는다. 이웃 역과 닿으면 한 층 올려 가는 선으로 잇고, 그래도 닿으면 눈금만 남긴다 */
+    var over = cur > D.limit ? '+' + num(cur - D.limit) + mal('시간') : '', bigAt = [lx - 6, over ? lx + 26 + span(over, 'lb-big', 'font-size:44px') : lx + 6], down = 0, set = [], heads = [0, span(D.head, 'lb-l') + 16];
+    function hits(a, b, lv) { return set.some(function (q) { return q[2] === lv && a < q[1] + 10 && b > q[0] - 10; }) || lv === 1 && a < heads[1]; }
+    var level = {}; D.v.map(function (v, i) { return i; }).sort(function (a, b) { return (b === now) - (a === now) || a - b; }).forEach(function (i) {
+      if (D.v[i] == null) return; var x = X(D.v[i]), h = Math.max(span(D.years[i], 'lb-m'), span(num(D.v[i]) + mal('시간'), i === now ? 'lb-l' : 'lb-v')) / 2, lv = !hits(x - h, x + h, 0) ? 0 : !hits(x - h, x + h, 1) ? 1 : -1; level[i] = lv; if (lv >= 0) set.push([x - h, x + h, lv]); });
     D.v.forEach(function (v, i) {
-      var x = X(i), y = Y0 - v * sc, key = i === D.key;
-      rail(g, [[x, Y0], [x, key ? ly : y]], 'slate', 26, 'solid');
-      if (key) rail(g, [[x, ly + 0.5], [x, y]], 'hit', 26, 'solid');
-      stop(g, x, y, 18, key ? 'hit' : 'keep', 6); stop(g, x, Y0, 9, 'keep', 4);
-      if (key) { text(g, x, y - 34, v.toLocaleString('en-US') + '시간', 'lb-l lb-hit halo', 'middle'); text(g, x + 30, (y + ly) / 2 + 12, '+' + (v - D.limit).toLocaleString('en-US'), 'lb lb-hit halo'); }
-      else text(g, x, y - 32, v.toLocaleString('en-US'), 'lb-v halo', 'middle');
-      text(g, x, Y0 + 40, D.years[i], 'lb-m', 'middle');
+      if (v == null) return;
+      var x = X(v), key = i === now, lift = level[i] * 52;
+      stop(g, x, Y, key ? 24 : 18, key ? 'hit' : 'keep', key ? 8 : 6);
+      if (lift < 0) return;
+      if (lift) el(g, 'path', { 'class': 'axis', d: 'M' + f1(x) + ' ' + (Y - 34) + 'V' + (Y - 24) });
+      text(g, x, Y - 72 - lift, D.years[i], 'lb-m', 'middle');
+      text(g, x, Y - 42 - lift, num(v) + mal('시간'), (key ? 'lb-l lb-hit' : 'lb-v') + ' halo', 'middle');
+      var a = i ? D.v[i - 1] : null;
+      /* 구간 증가: 한계선과 초과 글자에 닿으면 구간 안에서 비켜 놓고, 초과 글자를 한 줄 내린다 */
+      if (a != null && Math.abs(x - X(a)) > 84 && !key) { var step = (v < a ? '−' : '+') + num(Math.abs(v - a)), hw = span(step, 'lb-s') / 2, lo = Math.min(x, X(a)) + hw + 8, hi = Math.max(x, X(a)) - hw - 8, mid = (x + X(a)) / 2;
+        if (mid - hw < lx + 12 && mid + hw > lx - 12) mid = lx + 14 + hw <= hi ? lx + 14 + hw : lx - 14 - hw >= lo ? lx - 14 - hw : null;
+        if (mid != null && over && mid + hw > bigAt[0] && mid - hw < bigAt[1]) down = 26; if (mid != null) text(g, mid, Y + 42, step, 'lb-s', 'middle'); }
     });
-    text(g, 0, 16, '단위: 월 시간', 'lb-s');
-  })();
+    el(g, 'path', { 'class': 'axis', d: 'M' + f1(lx) + ' ' + (Y - 28) + 'V' + (Y + 84 + down), style: 'stroke-width:4' });
+    var tight = lx < 260; text(g, tight ? lx + 14 : lx - 14, Y + (tight ? 118 : 80) + down, (mal('인력 한계') + ' ') + num(D.limit) + mal('시간'), 'lb', tight ? 'start' : 'end');
+    if (over) text(g, Math.min(lx + 14, 1438 - (bigAt[1] - lx - 26)), Y + 84 + down, over, 'lb-big lb-hit').setAttribute('style', 'font-size:44px');
+    /* 둘째 줄: 올해 시간의 구성 */
+    var P = D.parts || [], y2 = 356, at = 0, edge = 0, C = ['mustard', 'olive', 'slate', 'ink'];
+    if (P.length) {
+      text(g, 0, y2 - 66, D.partHead, 'lb-l'); 
+      P.forEach(function (q, i) { rail(g, [[X(at), y2], [X(at + q[1]), y2]], C[i % 4], 18, 'solid'); /* 이름표는 구간 한가운데에 두고, 앞 이름표에 닿을 때만 그 옆으로 민다 */
+        var tag = q[0] + ' ' + (q[1] == null ? num(null) : num(q[1]) + mal('시간')), half = wide(tag) / 2, tx = Math.max(edge + half, X(at + q[1] / 2)); text(g, tx, y2 - 24, tag, 'lb', 'middle'); edge = tx + half + 18; at += q[1]; });
+      at = 0; stop(g, X0, y2, 13, 'keep', 5); P.forEach(function (q) { at += q[1]; stop(g, X(at), y2, 13, 'keep', 5); });
+    }
+    /* 셋째 줄: 전환 뒤 목표 */
+    if (D.goal != null) {
+      var y3 = 484; text(g, 0, y3 - 46, D.goalHead, 'lb-l');
+      rail(g, [[X(D.goal), y3], [X(cur), y3]], 'ash', 5, 'dots'); rail(g, [[X0, y3], [X(D.goal), y3]], 'ink', 18, 'solid');
+      stop(g, X0, y3, 13, 'keep', 5); stop(g, X(D.goal), y3, 18, 'keep', 6);
+      text(g, X(D.goal) + 34, y3 - 22, num(D.goal) + (mal('시간,') + ' ') + (D.v[now] ? Math.abs(Math.round((1 - D.goal / D.v[now]) * 100)) + '% ' + (D.goal > D.v[now] ? mal('증가') : mal('감소')) : mal('비율') + ' ' + mal('자료 없음')), 'lb-l halo');
+    }
+  });
 
   /* ----- 05 목표 노선도 ----- */
-  (function () {
+  scene(function stack() {
     var svg = $('map-stack'), D = DATA.stack, g = el(svg, 'g', {}), nL = D.layers.length, gap = 300 / (nL - 1), XA = 392, XB = 930, API = 940;
     function Y(i) { return 470 - i * gap; }
     /* 표준 API에서 갈라지는 연동 */
-    var tot = D.outer.reduce(function (s, o) { return s + o.n; }, 0), ai = 0; D.layers.forEach(function (L, i) { if (L.api) ai = i; });
-    var ya = Y(ai), k = 0, TX = 1172, sp = 44, extra = 34, y0 = 496 - (tot - 1) * sp - extra * (D.outer.length - 1);
+    var tot = D.outer.reduce(function (s, o) { return s + within(o.n, 0, 20); }, 0), knit = Math.min(9, 90 / Math.max(1, tot)), ai = 0; D.layers.forEach(function (L, i) { if (L.api) ai = i; });
+    var ya = Y(ai), k = 0, TX = 1172, extra = 34, sp = Math.min(44, 446 / Math.max(1, tot - 1)), y0 = 496 - (tot - 1) * sp - extra * (D.outer.length - 1);
     D.outer.forEach(function (o, oi) {
-      var first = 0, last = 0;
-      for (var j = 0; j < o.n; j++, k++) {
-        var yt = y0 + k * sp + oi * extra, ys = ya + (k - (tot - 1) / 2) * 9, dy = yt - ys, lane = dy < 0 ? k : tot - 1 - k, xs = API + 26 + lane * 10 * 1.0;
-        rail(g, [[API, ys], [xs, ys], [xs + Math.abs(dy), yt], [TX, yt]], 'hit', 5, 'solid', 12);
+      var first = y0 + k * sp + oi * extra, last = first, count = within(o.n, 0, 20);
+      for (var j = 0; j < count; j++, k++) {
+        var yt = y0 + k * sp + oi * extra, ys = ya + (k - (tot - 1) / 2) * knit, dy = yt - ys, lane = dy < 0 ? k : tot - 1 - k, xs = API + 26 + lane * Math.min(10, 200 / Math.max(1, tot));
+        rail(g, [[API, ys], [xs, ys], [Math.min(xs + Math.abs(dy), TX - 10), yt], [TX, yt]], 'hit', 5, 'solid', 12);
         stop(g, TX, yt, 9, 'hit', 4);
-        if (o.stops) text(g, TX + 22, yt + 6, o.stops[j], 'lb');
+        if (o.stops && o.stops[j]) text(g, TX + 22, yt + 6, o.stops[j], 'lb');
         if (!j) first = yt; last = yt;
       }
-      if (!o.stops) { el(g, 'path', { 'class': 'axis', d: 'M' + (TX + 24) + ' ' + first + 'h8V' + last + 'h-8' }); text(g, TX + 46, (first + last) / 2 + 6, o.name + ' ' + o.n + '개', 'lb-l'); }
-      else { el(g, 'path', { 'class': 'axis', d: 'M' + (TX + 118) + ' ' + first + 'h8V' + last + 'h-8' }); text(g, TX + 140, (first + last) / 2 + 6, o.name + ' ' + o.n + '개', 'lb-l'); }
+      if (!o.stops) { el(g, 'path', { 'class': 'axis', d: 'M' + (TX + 24) + ' ' + first + 'h8V' + last + 'h-8' }); text(g, TX + 46, (first + last) / 2 + 6, o.name + ' ' + much(o.n, mal('개')), 'lb-l'); }
+      else { var side = o.stops.reduce(function (m, t) { return Math.max(m, 24 + span(t, 'lb')); }, 118); el(g, 'path', { 'class': 'axis', d: 'M' + (TX + side) + ' ' + first + 'h8V' + last + 'h-8' }); text(g, TX + side + 22, (first + last) / 2 + 6, o.name + ' ' + much(o.n, mal('개')), 'lb-l'); }
     });
     D.layers.forEach(function (L, i) {
       var y = Y(i); rail(g, [[XA, y], [L.api ? API : XB, y]], L.c, 15, 'solid');
       badge(g, 18, y, L.code); text(g, 48, y + (L.note ? -3 : 7), L.name + (L.kind ? ', ' + L.kind : ''), 'lb-l'); if (L.note) text(g, 48, y + 21, L.note, 'lb-s');
       L.stops.forEach(function (s, j) {
         var api = L.api && j === L.stops.length - 1, x = api ? API : 520 + j * (L.stops.length > 3 ? 116 : 160);
-        if (api) { pill(g, x - 14, y - tot * 4.5 - 8, x + 14, y + tot * 4.5 + 8, 'hit', 5); text(g, x - 26, y + 36, s + ' ' + D.to + '개', 'lb lb-hit halo', 'end'); }
+        if (api) { pill(g, x - 14, y - tot * knit / 2 - 8, x + 14, y + tot * knit / 2 + 8, 'hit', 5); text(g, x - 26, y + 36, s + ' ' + much(D.to, mal('개')), 'lb lb-hit halo', 'end'); }
         else { stop(g, x, y, 11, 'keep', 4.5); text(g, x, y + 36, s, 'lb-s halo', 'middle'); }
       });
     });
     pill(g, XA - 16, Y(nL - 1) - 24, XA + 16, Y(0) + 24, '', 5);
     /* 결론: 연동 수 현재 → 전환 후 */
-    text(g, 0, 16, '연동 수, 현재 → 전환 후', 'lb-s');
+    text(g, 0, 16, mal('연동 수, 현재 → 전환 후'), 'lb-s');
     var co = el(g, 'text', { x: 0, y: 72, 'class': 'lb-big' });
-    el(co, 'tspan', {}, D.from + ' → '); el(co, 'tspan', { 'class': 'lb-hit' }, D.to);
-    el(co, 'tspan', { 'class': 'lb', dx: 8, style: 'letter-spacing:0' }, '개, 표준 API');
-  })();
+    el(co, 'tspan', {}, (D.from == null ? num(null) : D.from) + ' → '); el(co, 'tspan', { 'class': 'lb-hit' }, D.to);
+    el(co, 'tspan', { 'class': 'lb', dx: 8, style: 'letter-spacing:0' }, mal('개, 표준 API'));
+  });
 
-  /* ----- 06 처분 막대 ----- */
-  (function () {
-    var svg = $('map-dispo'), D = DATA.groups, g = el(svg, 'g', {}), nT = D.length, maxV = 0, maxN = 0;
-    D.forEach(function (t) { maxN = Math.max(maxN, t.items.length); t.items.forEach(function (it) { maxV = Math.max(maxV, it.v); }); });
-    var cw = 1464 / nT, pw = cw - 24, LW = 122, top = Math.ceil(maxV * 2) / 2, sx = (cw - 222) / top, rowH = 228 / maxN;
-    D.forEach(function (t, ti) {
-      var x0 = ti * cw, bx = x0 + LW, sum = Math.round(t.items.reduce(function (s, it) { return s + it.v; }, 0) * 10) / 10;
-      el(g, 'rect', { x: x0 + 1, y: 1, width: pw, height: 468, rx: 13, fill: 'var(--white)', stroke: 'var(--ink)', 'stroke-width': 1.5 });
-      badge(g, x0 + 36, 40, String(ti + 1)); text(g, x0 + 66, 38, t.title, 'lb-l'); text(g, x0 + 66, 62, t.when, 'lb-s');
-      for (var v = 0; v <= top + 1e-6; v += 0.5) { /* 눈금 0.5억 원 */
-        var gx = bx + v * sx;
-        el(g, 'path', { 'class': v ? 'guide' : 'axis', d: 'M' + f1(gx) + ' 124V' + f1(134 + maxN * rowH) });
-        if (v % 1 === 0) text(g, gx, 114, v.toFixed(1), 'lb-m', 'middle');
-      }
-      t.items.forEach(function (it, j) {
-        var y = 134 + (j + 0.5) * rowH, x1 = bx + it.v * sx;
-        text(g, bx - 14, y + 6, it.n, 'lb-s', 'end');
-        rail(g, [[bx, y], [x1, y]], t.keep ? 'ink' : 'mustard', t.keep ? 12 : 12, t.keep ? 'solid' : 'double');
-        stop(g, x1, y, 12, t.keep ? 'keep' : 'end', 4);
-        text(g, x1 + 24, y + 7, it.v.toFixed(1), 'lb-v halo-w');
-      });
-      var sy = 134 + maxN * rowH + 46;
-      el(g, 'path', { 'class': 'axis', d: 'M' + (x0 + 20) + ' ' + (sy - 30) + 'H' + (x0 + pw - 18) });
-      text(g, x0 + 20, sy, '유지보수비 합계', 'lb-s');
-      text(g, x0 + pw - 18, sy, '연 ' + sum.toFixed(1) + '억 원 ' + (t.keep ? '유지' : '절감'), 'lb-v', 'end');
-      text(g, x0 + 20, sy + 32, t.keep ? '연동만 표준 API로 교체' : '종료 후 다음 해부터 전액 절감', 'lb-s');
+  /* ----- 06 시스템 정리: 본선에서 갈라진 지선의 길이 = 연 유지보수비 ----- */
+  scene(function dispo() {
+    var svg = $('map-dispo'), D = DATA.groups, g = el(svg, 'g', {}), all = [], TX = 470, WX = 1160;
+    D.forEach(function (t) { t.items.forEach(function (it) { all.push(it.v || 0); }); });
+    var rows = all.length, gap = 26, h = (470 - gap * (D.length - 1)) / rows, sx = (WX - 100 - TX) / (Math.max.apply(null, all.concat(0)) || 1), y = 6, spans = [];
+    D.forEach(function (t) { t.y0 = y + h / 2; t.y1 = y + h * (t.items.length - 0.5); y += h * t.items.length + gap; });
+    D.forEach(function (t, i) { /* 본선: 유지는 실선, 종료는 점선 */
+      if (i) rail(g, [[TX, D[i - 1].y1], [TX, t.y0]], t.keep ? 'ink' : 'mustard', t.keep ? 12 : 7, t.keep ? 'solid' : 'dots');
+      if (t.y1 > t.y0) rail(g, [[TX, t.y0], [TX, t.y1]], t.keep ? 'ink' : 'mustard', t.keep ? 12 : 7, t.keep ? 'solid' : 'dots');
     });
-    var retN = 0, retV = 0;
-    D.forEach(function (t) { if (!t.keep) t.items.forEach(function (it) { retN++; retV += it.v; }); });
-    text(g, 0, 514, '종료 ' + retN + '개 합계 연 ' + (Math.round(retV * 10) / 10).toFixed(1) + '억 원, 2028년부터 전액 절감', 'lb-l lb-hit');
-    text(g, 1440, 514, '단위: 연 억 원, 사선 그은 역 = 종료 예정, 빈 역 = 유지', 'lb-s', 'end');
-  })();
+    D.forEach(function (t, i) {
+      var sum = t.items.reduce(function (s, it) { return s + (it.v || 0); }, 0), m = (t.y0 + t.y1) / 2, yy = t.y0;
+      badge(g, 18, m - 4, String(i + 1)); text(g, 48, m - 8, t.title, 'lb-l'); text(g, 48, m + 20, t.when, 'lb-s');
+      t.items.forEach(function (it) {
+        var x1 = TX + plus(it.v) * sx;
+        text(g, TX - 26, yy + 6, it.n, 'lb', 'end');
+        rail(g, [[TX, yy], [x1, yy]], t.keep ? 'ink' : 'mustard', 12, t.keep ? 'solid' : 'double');
+        stop(g, TX, yy, 8, 'keep', 3.4); stop(g, x1, yy, 14, t.keep ? 'keep' : 'end', 4.6);
+        text(g, x1 + 28, yy + 7, num(it.v, DEC), 'lb-v halo'); yy += h;
+      });
+      el(g, 'path', { 'class': 'axis', d: 'M' + WX + ' ' + f1(t.y0 - 14) + 'h10V' + f1(t.y1 + 14) + 'h-10' });
+      text(g, WX + 32, m - 4, (mal('연') + ' ') + (t.items.every(function (it) { return it.v == null; }) ? num(null) : num(sum, DEC) + (mal('억 원') + ' ') + (t.keep ? mal('유지') : mal('절감'))), 'lb-l'); text(g, WX + 32, m + 24, t.keep ? mal('연동만 표준 API로 바꿈') : mal('종료한 다음 해부터 모두 줄어듦'), 'lb-s');
+    });
+    var end = D.filter(function (t) { return !t.keep; }), n = 0, v = 0; end.forEach(function (t) { t.items.forEach(function (it) { if (it.v != null) n++; v += it.v || 0; }); });
+    if (n) text(g, 0, 524, (mal('종료') + ' ') + n + (mal('개를 더하면 {0}년부터 연').replace('{0}', String((DATA.roi.years || [])[1] || '').replace(/년$/, '')) + ' ') + num(v, DEC) + mal('억 원이 줄어듦'), 'lb-l lb-hit');
+  });
 
   /* ----- 07 개통 노선 ----- */
-  (function () {
-    var svg = $('map-plan'), D = DATA.phases, g = el(svg, 'g', {}), M = D[D.length - 1].m[1], TOT = D.reduce(function (s, p) { return s + p.moved; }, 0), mw = 816 / M, AX = 466;
-    function X(m) { return 60 + m * mw; }
-    function Y(c) { return 430 - c / TOT * 330; }
-    el(g, 'path', { 'class': 'axis', d: 'M' + X(0) + ' ' + AX + 'H' + X(M) });
-    for (var m = 0; m <= M; m++) { el(g, 'path', { 'class': 'axis', d: 'M' + f1(X(m)) + ' ' + AX + 'v8' }); if (m < M) text(g, X(m + 0.5), AX + 30, (m + 1) + '월', 'lb-m', 'middle'); }
+  scene(function plan() {
+    var svg = $('map-plan'), D = DATA.phases, g = el(svg, 'g', {}), M = within(Math.max.apply(null, D.map(function (p) { return p.m[1]; })), 1, 60), S = within(Math.min.apply(null, D.map(function (p) { return p.m[0]; })) - 1, 0, M - 1), every = Math.ceil((M - S) / 14), TOT = D.reduce(function (s, p) { return s + p.moved; }, 0), mw = 816 / (M - S), AX = 466; /* 가로축은 첫 단계가 시작하는 달부터 그린다 */
+    function X(m) { return 60 + Math.max(0, Math.min(M, plus(m)) - S) * mw; }
+    function Y(c) { return 396 - (TOT > 0 ? Math.min(1, plus(c) / TOT) : 0) * 296; }
+    el(g, 'path', { 'class': 'axis', d: 'M' + X(S) + ' ' + AX + 'H' + X(M) });
+    for (var m = S; m <= M; m++) { el(g, 'path', { 'class': 'axis', d: 'M' + f1(X(m)) + ' ' + AX + 'v8' }); if (m < M && (m - S) % every === 0) text(g, X(m + 0.5), AX + 30, month(m + 1), 'lb-m', 'middle'); }
     var cum = 0, ends = [];
     D.forEach(function (p, i) {
       var y0 = Y(cum), x0 = X(p.m[0] - 1), x1 = X(p.m[1]); cum += p.moved; var y1 = Y(cum), up = y0 - y1;
@@ -700,79 +843,83 @@ var DATA = {
       rail(g, [[x0, y0], [x1 - up, y0], [x1, y1]], p.c, 13, 'solid', 26);
       ends.push({ x: x1, y: y1, cum: cum, p: p, x0: x0, y0: y0, last: i === D.length - 1 });
     });
-    stop(g, X(0), Y(0), 11, 'keep', 4.5);
+    stop(g, X(S), Y(0), 11, 'keep', 4.5);
     ends.forEach(function (e, i) {
       stop(g, e.x, e.y, 17, e.last ? 'hit' : 'keep', 6);
-      text(g, e.x0 + (i ? 30 : 0), e.y0 + (i ? 32 : -22), e.p.code + '  ' + e.p.title, 'lb');
-      if (e.last) { text(g, e.x + 18, e.y - 58, '이전 연동', 'lb-m', 'end'); }
+      text(g, e.x0 + (i ? 30 : 0), e.y0 + 32, e.p.code + '  ' + e.p.title, 'lb halo');
+      if (e.last) { text(g, e.x + 18, e.y - 58, mal('이전 연동'), 'lb-m', 'end'); }
       text(g, e.last ? e.x + 18 : e.x - 28, e.last ? e.y - 32 : e.y - 14, e.cum + '/' + TOT, 'lb-l' + (e.last ? ' lb-hit' : ''), 'end');
-      e.p.retire.forEach(function (s, j) { var yy = AX - 24 - (e.p.retire.length - 1 - j) * 30; stop(g, e.x - 20, yy, 7, 'end', 2.6); text(g, e.x - 38, yy + 6, s, 'lb-s', 'end'); });
+      e.p.retire.forEach(function (s, j) { var yy = AX - 24 - (e.p.retire.length - 1 - j) * 30; stop(g, e.x - 20, yy, 7, 'end', 2.6); text(g, e.x - 38, yy + 6, s, 'lb-s halo', 'end'); });
     });
-    text(g, 0, 16, '노선 높이: 누적 이전 연동 수(개)', 'lb-s');
+    text(g, 0, 16, mal('노선 높이: 누적 이전 연동 수(개)'), 'lb-s');
     var list = $('phase-list');
     D.forEach(function (ph) {
-      var li = document.createElement('li');
-      li.innerHTML = '<div class="ph"><span class="pc">' + ph.code + '</span><span class="pt">' + ph.title + '</span><span class="pm">' + ph.m[0] + '~' + ph.m[1] + '월 · 연동 ' + ph.moved + '개</span></div><div class="pd">' + ph.desc + '</div>';
+      var li = document.createElement('li'); if (!list) return;
+      li.innerHTML = '<div class="ph"><span class="pc">' + ph.code + '</span><span class="pt">' + ph.title + '</span><span class="pm">' + (DATA.monthNames ? until(ph.m[0], ph.m[1]) + mal('월 · 연동').replace(/^월/, '') : (ph.m[0] === ph.m[1] ? '' : ph.m[0] + '~') + ph.m[1] + mal('월 · 연동')) + ' ' + much(ph.moved, DATA.words && DATA.words['단계 단위'] != null ? DATA.words['단계 단위'] : mal('개')) + `</span></div><div class="pd">` + ph.desc + '</div>';
       list.appendChild(li);
     });
-  })();
+  });
 
   /* ----- 08 워터폴. 현금과 비현금을 소계로 나눔 ----- */
-  (function () {
+  scene(function roi() {
     var svg = $('map-roi'), D = DATA.roi, g = el(svg, 'g', {});
     function r1(v) { return Math.round(v * 10) / 10; }
-    function won(v) { return (v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '억 원'; }
-    D.items.forEach(function (it) { it.v = r1(it.y.reduce(function (s, x) { return s + x; }, 0)); }); /* 막대 값 = 연도별 값의 합 */
+    function won(v) { return (v < 0 ? '−' : '') + num(Math.abs(v), DEC) + mal('억 원'); }
+    D.items.forEach(function (it) { it.blank = it.y.every(function (x) { return x == null; }); it.v = r1(it.y.reduce(function (s, x) { return s + x; }, 0)); }); /* 막대 값 = 연도별 값의 합 */
     var run = 0, peak = 0, bars = [], cashNet = null, cashSav = 0, cost = 0, nonCash = 0;
-    D.items.forEach(function (it) {
+    var parts = D.items.filter(function (it) { return !(it.nc && !it.blank && it.v === 0); }), soft = parts.some(function (it) { return it.nc; }); /* 비현금 항목이 0이면 막대, 줄, 설명을 모두 뺀다 */
+    parts.forEach(function (it) {
       if (it.nc && cashNet === null) { cashNet = r1(run); bars.push({ l: D.cashLabel, v: cashNet, from: 0, end: cashNet, tot: 'cash' }); }
-      bars.push({ l: it.l, v: it.v, from: run, end: run + it.v, nc: it.nc });
+      bars.push({ l: it.l, v: it.v, blank: it.blank, from: run, end: run + it.v, nc: it.nc });
       run += it.v; peak = Math.max(peak, run);
       if (it.nc) nonCash += it.v; else if (it.v < 0) cost += it.v; else cashSav += it.v;
     });
     if (cashNet === null) cashNet = r1(run);
-    bars.push({ l: D.net, v: r1(run), from: 0, end: run, tot: 'net' });
-    var X0 = 50, X1 = 930, Y0 = 460, Y1 = 90, n = bars.length, step = (X1 - X0) / n, top = Math.ceil(peak / 10) * 10, sc = (Y0 - Y1) / top, bw = Math.min(36, step * 0.4);
-    function Y(v) { return Y0 - v * sc; }
-    for (var t = 0; t <= top; t += 10) { if (t) el(g, 'path', { 'class': 'guide', d: 'M' + X0 + ' ' + f1(Y(t)) + 'H' + X1 }); text(g, X0 - 14, Y(t) + 6, String(t), 'lb-m', 'end'); }
-    el(g, 'path', { 'class': 'axis', d: 'M' + X0 + ' ' + Y0 + 'H' + X1 });
+    bars.push({ l: soft ? D.net : D.cashLabel, v: r1(run), from: 0, end: run, tot: 'net' });
+    var X0 = 50, X1 = 930, Y0 = 460, Y1 = 90, n = bars.length, step = (X1 - X0) / n, low = Math.min.apply(null, [0].concat(bars.map(function (b) { return b.end; }))), u = tick(Math.max(peak - low, 1), 5), bot = Math.floor(low / u) * u, top = Math.ceil(peak / u) * u || (bot < 0 ? 0 : u), sc = (Y0 - Y1) / (top - bot);
+    function Y(v) { return Y0 - (v - bot) * sc; }
+    for (var t = bot; t <= top + 1e-6; t += u) { if (t) el(g, 'path', { 'class': 'guide', d: 'M' + X0 + ' ' + f1(Y(t)) + 'H' + X1 }); text(g, X0 - 14, Y(t) + 6, num(Math.round(t * 100) / 100, u < 1 ? 1 : 0), 'lb-m', 'end'); }
+    el(g, 'path', { 'class': 'axis', d: 'M' + X0 + ' ' + f1(Y(0)) + 'H' + X1 });
     function cx(i) { return X0 + step * (i + 0.5); }
     var ncx = null, pi = -1;
     bars.forEach(function (b, i) { /* 이어지는 높이 */
       if (b.nc && ncx === null) ncx = X0 + step * i;
       if (!b.tot && pi < 0 && Math.abs(b.end - peak) < 1e-9) pi = i;
-      if (i < n - 1) el(g, 'path', { 'class': 'drop', d: 'M' + f1(cx(i)) + ' ' + f1(Y(b.end)) + 'H' + f1(cx(i + 1)) });
     });
     bars.forEach(function (b, i) {
-      var x = cx(i), c = b.tot === 'cash' ? 'hit' : b.tot ? 'ink' : b.nc ? 'slate' : b.v < 0 ? 'mustard' : 'olive', hi = Math.max(b.from, b.end), lo = Math.min(b.from, b.end);
-      rail(g, [[x, Y(b.from)], [x, Y(b.end)]], c, bw, b.nc || (b.v < 0 && !b.tot) ? 'double' : 'solid');
-      var sw = b.tot ? 5 : 4; el(g, 'rect', { 'class': 'stop' + (b.tot === 'cash' ? ' hit' : ''), x: f1(x - bw / 2 - 5), y: f1(Y(b.end) - 6), width: f1(bw + 10), height: 12, rx: 6, 'stroke-width': sw });
-      var up = b.tot || b.v >= 0;
-      text(g, x, up ? Y(hi) - 18 : Y(lo) + 32, b.tot ? b.v.toFixed(1) : (b.v > 0 ? '+' : '−') + Math.abs(b.v).toFixed(1), 'lb-v halo' + (b.tot === 'cash' ? ' lb-hit' : ''), 'middle');
-      var ws = b.l.split(' '); /* 라벨은 띄어쓰기에서 두 줄로 나눔 */
-      text(g, x, Y0 + 28, ws.length > 1 ? ws.slice(0, -1).join(' ') : b.l, b.tot ? 'lb' : 'lb-s', 'middle');
+      var x = cx(i), h = step / 2, c = b.tot === 'cash' ? 'hit' : b.tot ? 'ink' : b.nc ? 'slate' : b.v < 0 ? 'mustard' : 'olive', hi = Math.max(b.from, b.end), lo = Math.min(b.from, b.end), up = b.tot || b.v >= 0;
+      if (b.tot) { /* 합계 역: 지나온 높이에 큰 역을 두고 0까지 선을 내린다 */
+        rail(g, [[x, Y(b.end)], [x, Y(0)]], c, 5, 'dots');
+        rail(g, [[x - h, Y(b.end)], [b.tot === 'net' ? x : x + h, Y(b.end)]], c, 13, 'solid');
+        stop(g, x, Y(b.end), 21, b.tot === 'cash' ? 'hit' : 'keep', 7);
+      } else rail(g, [[i ? x - h : x, Y(b.from)], [x, Y(b.from)], [x, Y(b.end)], [x + h, Y(b.end)]], c, 13, b.nc ? 'double' : 'solid', 16);
+      text(g, x, up ? Y(hi) - (b.tot ? 36 : 20) : Y(lo) + 34, b.blank ? num(null) : b.tot ? num(b.v, DEC) : (b.v > 0 ? '+' : b.v < 0 ? '−' : '') + num(Math.abs(b.v), DEC), (b.tot ? 'lb-l' : 'lb-v') + ' halo' + (b.tot === 'cash' ? ' lb-hit' : ''), 'middle');
+      var bits = tomak(b.l), ws = bits[0]; /* 라벨은 낱말 사이에서 두 줄로 나눔 */
+      text(g, x, Y0 + 28, ws.length > 1 ? ws.slice(0, -1).join(bits[1]) : b.l, b.tot ? 'lb' : 'lb-s', 'middle');
       if (ws.length > 1) text(g, x, Y0 + 50, ws[ws.length - 1], b.tot ? 'lb' : 'lb-s', 'middle');
     });
+    bars.forEach(function (b, i) { if (i < n - 1 && !b.tot) stop(g, X0 + step * (i + 1), Y(b.end), 9, 'keep', 4); });
     if (ncx !== null) { /* 현금과 비현금 구역 경계 */
       el(g, 'path', { 'class': 'axis', d: 'M' + f1(ncx) + ' 56V' + (Y0 + 60), style: 'stroke-dasharray:3 4' });
-      text(g, ncx + 10, 70, '비현금', 'lb-s'); text(g, ncx - 10, 70, '현금', 'lb-s', 'end');
+      text(g, ncx + 10, 70, mal('비현금'), 'lb-s'); text(g, ncx - 10, 70, mal('현금'), 'lb-s', 'end');
     }
-    text(g, cx(pi) + step * 0.46, Y(peak) - 12, '현금 절감 누적 ' + peak.toFixed(1), 'lb halo'); /* 누적 최고점: 현금 절감을 모두 더한 높이 */
-    text(g, 0, 24, '단위: 억 원, ' + D.years[0] + '~' + D.years[D.years.length - 1] + '년 누적', 'lb-s');
+    if (pi >= 0) text(g, cx(pi) + step * 0.46 + 14, Y(peak) - 16, (mal('현금 절감') + ' ') + num(r1(cashSav), DEC), 'lb halo'); /* 누적 최고점: 현금 절감을 모두 더한 높이 */
+    text(g, 0, 24, (mal('단위: 억 원,') + ' ') + D.years[0] + '~' + D.years[D.years.length - 1] + mal('년 누적'), 'lb-s');
     /* 역명판: 큰 숫자 = 현금 순효과. 행은 현금 절감, 투자와 병행 운영비, 현금 순효과, 시간 환산, 순효과 */
     var net = r1(run), html = '';
-    html += '<li><span>현금 절감</span><span>' + won(r1(cashSav)) + '</span></li>';
-    html += '<li><span>투자와 병행 운영비</span><span>' + won(r1(cost)) + '</span></li>';
+    html += `<li><span>${mal('현금 절감')}</span><span>` + won(r1(cashSav)) + '</span></li>';
+    html += `<li><span>${mal('투자와 병행 운영비')}</span><span>` + won(r1(cost)) + '</span></li>';
     html += '<li class="key"><span>' + D.cashLabel + '</span><span>' + won(cashNet) + '</span></li>';
-    html += '<li><span>시간 환산 (비현금)</span><span>+' + won(r1(nonCash)) + '</span></li>';
-    html += '<li><span>' + D.net + ' (시간 환산 포함)</span><span>' + won(net) + '</span></li>';
+    if (soft) html += `<li><span>${mal('시간 환산 (비현금)')}</span><span>` + (nonCash > 0 ? '+' : '') + won(r1(nonCash)) + '</span></li>';
+    if (soft) html += '<li><span>' + D.net + ` (${mal('시간 환산 포함)')}</span><span>` + won(net) + '</span></li>';
+    if (D.half != null && D.items[D.half] && !D.items[D.half].blank) html += '<li class="key"><span>' + D.items[D.half].l + ` ${mal('절반일 때 현금')}</span><span>` + won(r1(cashNet - D.items[D.half].v / 2)) + '</span></li>';
     $('roi-rows').innerHTML = html;
-    $('roi-big').textContent = cashNet.toFixed(1);
-    $('roi-cash').textContent = '시간 환산 ' + won(r1(nonCash)) + '은 재배치 시간의 환산액이므로 현금 효과에서 제외함';
-  })();
+    $('roi-big').textContent = num(cashNet, DEC);
+    $('roi-cash').textContent = !soft ? '' : (mal('시간 환산') + ' ') + won(r1(nonCash)) + mal('은 직원이 다른 일에 쓰는 시간이라 현금에서 뺌');
+  });
 
   /* ----- 09 요금대 구역 ----- */
-  (function () {
+  scene(function sec() {
     var svg = $('map-sec'), D = DATA.sec, Z = D.zones, n = Z.length, g = el(svg, 'g', {}), bw = 928 / n, LY = 268, xs = [], VX;
     Z.forEach(function (z, k) { /* 모서리를 45도로 깎은 구역 */
       var x0 = 44 + k * bw, y0 = k * 22 + 1, x1 = 1054 - k * 12, y1 = 538 - k * 22, c = 34, last = k === n - 1; xs.push(x0);
@@ -783,57 +930,53 @@ var DATA = {
     Z.forEach(function (z, k) {
       var last = k === n - 1, x = xs[k];
       stop(g, x, LY, 15, last ? 'hit' : 'keep', 6);
-      text(g, x + 26, LY + 36, '인증 ' + (k + 1), 'lb-s');
+      text(g, x + 26, LY + 36, (mal('인증') + ' ') + (k + 1), 'lb-s');
       badge(g, x + 42, 132, z.code, last ? 'hit' : ''); text(g, x + 68, 138, z.name, 'lb');
       z.desc.split(', ').forEach(function (s, j) { text(g, x + 26, 176 + j * 24, s, 'lb-s'); });
     });
     stop(g, VX, LY, 24, 'hit', 9);
     /* 역할 점: 볼트 앞에서 멈추는 역할과 볼트까지 가는 역할 */
-    var out = D.roles - D.allowed, bx = xs[n - 2] + 34, cols = 10, i;
-    for (i = 0; i < out; i++) el(g, 'circle', { cx: bx + (i % cols) * 18, cy: 340 + Math.floor(i / cols) * 18, r: 5.5, fill: 'var(--muted)' });
-    text(g, bx - 6, 340 + Math.ceil(out / cols) * 18 + 16, '역할 ' + out + '개는 코어까지', 'lb-s');
-    for (i = 0; i < D.allowed; i++) stop(g, xs[n - 1] + 40 + i * 32, 352, 9, 'hit', 5);
-    text(g, xs[n - 1] + 28, 396, '허용 역할 ' + D.allowed + '/' + D.roles, 'lb-l lb-hit');
-  })();
-
-  /* ----- 10 완성 노선도 ----- */
-  (function () {
-    var svg = $('map-close'), g = el(svg, 'g', {}), N = DATA.asis.nodes, L = DATA.stack.layers.slice().reverse(), O = DATA.stack.outer[0], mk = DATA.close.mark;
-    var keep = N.filter(function (n) { return n.k === 'keep'; }), gone = N.filter(function (n) { return n.k === 'end'; }), ly = L.map(function (l, i) { return 190 + i * 40; }), CX = 390;
-    L.forEach(function (l, i) { rail(g, [[190, ly[i]], [656, ly[i]]], l.c, 14, 'solid'); badge(g, 17, ly[i], l.code); text(g, 44, ly[i] + 6, l.name, 'lb-s'); });
-    function fan(cnt, w, yEnd, dir, each) { for (var i = 0; i < cnt; i++) { var o = i - (cnt - 1) / 2, xe = CX + o * w, xc = CX + o * 13, dy = Math.abs(xe - xc); each(i, xe); rail(g, [[xe, yEnd], [xe, (dir > 0 ? ly[0] - 40 : ly[3] + 40) - dir * dy], [xc, dir > 0 ? ly[0] - 40 : ly[3] + 40], [xc, dir > 0 ? ly[0] : ly[3]]], 'hit', 6, 'solid', 12); stop(g, xe, yEnd, 11, 'hit', 5); } }
-    fan(keep.length, 104, 48, 1, function (i, x) { text(g, x, 22, keep[i].name, 'lb', 'middle'); });
-    fan(O.n, 46, 424, -1, function () {});
-    pill(g, CX - 42, ly[0] - 24, CX + 42, ly[ly.length - 1] + 24, '', 6);
-    text(g, CX, ly[1] + 14, 'API', 'lb lb-hit', 'middle'); text(g, CX, ly[2] + 2, (keep.length + O.n) + '개', 'lb-l lb-hit', 'middle');
-    text(g, CX, 466, O.name + ' ' + O.n + '개', 'lb', 'middle');
-    text(g, 0, 22, mk[0], 'lb-m'); text(g, 0, 56, mk[1], 'lb-v lb-hit', 'start').setAttribute('style', 'font-size:32px;font-weight:750;letter-spacing:-0.03em');
-    /* 폐역 */
-    var gw = 656 / gone.length;
-    rail(g, [[gw / 2, 512], [656 - gw / 2, 512]], 'mustard', 4, 'dots');
-    gone.forEach(function (n, i) { stop(g, gw * (i + 0.5), 512, 10, 'end', 3.4); text(g, gw * (i + 0.5), 544, n.name, 'lb-s', 'middle'); });
-    text(g, 0, 584, figNo(svg), 'lb-m'); text(g, 66, 584, '전환 완료 후: 4개 층 플랫폼과 유지 시스템 ' + keep.length + '개, 종료 ' + gone.length + '개', 'lb-s');
-  })();
-
-  /* ----- 내비게이션 ----- */
-  var cur = 0;
-  window.showSlide = function (i) {
-    i = Math.max(0, Math.min(T - 1, i));
-    slides[cur].classList.remove('active'); slides[i].classList.add('active'); cur = i;
-  };
-  document.addEventListener('keydown', function (e) {
-    var t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); showSlide(cur + 1); }
-    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); showSlide(cur - 1); }
-    else if (e.key === 'Home') { showSlide(0); }
-    else if (e.key === 'End') { showSlide(T - 1); }
+    var out = D.roles - D.allowed, bx = xs[n - 2] + 34, cols = 10, i, unit = out > 60 ? Math.ceil(out / 60) : 1, dots = Math.ceil(plus(out) / unit);
+    for (i = 0; i < dots; i++) el(g, 'circle', { cx: bx + (i % cols) * 18, cy: 340 + Math.floor(i / cols) * 18, r: 5.5, fill: 'var(--muted)' });
+    text(g, bx - 6, 340 + Math.ceil(dots / cols) * 18 + 16, (mal('역할') + ' ') + (D.roles == null || D.allowed == null ? num(null) : out + mal('개는 코어까지')), 'lb-s');
+    if (unit > 1) text(g, bx - 6, 340 + Math.ceil(dots / cols) * 18 + 36, '(' + mal('점 1개 =') + ' ' + (out % unit ? mal('약') + ' ' : '') + unit + mal('개') + ')', 'lb-s');
+    for (i = 0; i < within(D.allowed, 0, 6); i++) stop(g, xs[n - 1] + 40 + i * 32, 352, 9, 'hit', 5);
+    text(g, xs[n - 1] + 28, 396, (mal('허용 역할') + ' ') + much(D.allowed, '') + '/' + much(D.roles, ''), 'lb-l lb-hit');
   });
-  document.querySelector('.sl-frame').addEventListener('click', function (e) {
-    if (e.target.closest('.sl-fs, a, button, input, select, textarea, [data-interactive]')) return;
-    var r = this.getBoundingClientRect();
-    showSlide(e.clientX - r.left > r.width / 2 ? cur + 1 : cur - 1);
+
+  /* ----- 10 출발 안내판 ----- */
+  scene(function close() {
+    var D = DATA.close, box = $('depart');
+    box.innerHTML = '<div>' + D.head.map(function (h) { return '<span>' + h + '</span>'; }).join('') + '</div>' + D.board.map(function (b) { return '<div class="' + b[4] + '"><span class="day">' + b[0] + '</span><b>' + b[1] + '</b><span>' + b[2] + '</span><span class="out"><svg viewBox="0 0 24 24"></svg>' + b[3] + '</span></div>'; }).join('');
+    D.board.forEach(function (b, i) { stop(box.querySelectorAll('svg')[i], 12, 12, 8, b[4], 3); });
+    $('fare').innerHTML = D.terms.map(function (t) { return '<div><dt>' + t[0] + '</dt><dd>' + t[1] + '</dd></div>'; }).join('');
   });
+
+})();
+
+/* 마지막 점검. 계산하지 못한 숫자는 "자료 없음"으로 바꾸고, 장 밖으로 나간 글자는 안쪽 끝으로 옮긴다.
+   보통의 자료에서는 아무것도 바꾸지 않는다. 바꾼 글자가 있으면 콘솔에 개수를 남긴다. */
+(function tidy() {
+  var bad = 0, moved = 0;
+  function walk(slide, fn) { var w = document.createTreeWalker(slide, 4), list = [], n; while ((n = w.nextNode())) if (n.data.trim() && !/^(STYLE|SCRIPT|TITLE)$/i.test(n.parentNode.tagName)) list.push(n); list.forEach(fn); }
+  function box(n) { var g = document.createRange(); g.selectNodeContents(n); return g.getBoundingClientRect(); }
+  function out(q, f) { return q.width && (q.left < f.left - 2 || q.right > f.right + 2 || q.top < f.top - 2 || q.bottom > f.bottom + 2); }
+  function pull(n, slide) {
+    var f = slide.getBoundingClientRect(), q = box(n), e = n.parentNode, pad = f.width * 0.012; if (!f.width || !out(q, f)) return;
+    var svg = e.ownerSVGElement, t = svg ? e.closest('text') : e; if (!t) return; moved++;
+    if (q.width > f.width - pad * 2) { t.style.fontSize = parseFloat(getComputedStyle(t).fontSize) * (f.width - pad * 2) / q.width * 0.98 + 'px'; q = box(n); }
+    var dx = q.left < f.left + pad ? f.left + pad - q.left : q.right > f.right - pad ? f.right - pad - q.right : 0, dy = q.top < f.top + pad ? f.top + pad - q.top : q.bottom > f.bottom - pad ? f.bottom - pad - q.bottom : 0;
+    if (!svg) { var was = (t.style.translate || '0 0').split(' ').map(parseFloat); t.style.translate = ((was[0] || 0) + dx) + 'px ' + ((was[1] || 0) + dy) + 'px'; return; }
+    var m = t.parentNode.getScreenCTM(); if (!m) return; m = m.inverse();
+    t.setAttribute('transform', 'translate(' + (m.a * dx + m.c * dy) + ' ' + (m.b * dx + m.d * dy) + ') ' + (t.getAttribute('transform') || ''));
+  }
+  function run() { document.querySelectorAll('.slide').forEach(function (s) {
+    walk(s, function (n) { if (/NaN|Infinity|undefined/.test(n.data)) { bad++; n.data = mal('자료 없음'); } });
+    /* 빈 값에 단위가 붙어 찍힌 글자(null곳)는 자료 없음으로 바꾸고, 넓어진 만큼 글자를 줄인다 */
+    walk(s, function (n) { if (!/(^|[^A-Za-z])null(?![A-Za-z])/.test(n.data)) return; var t = n.parentNode, w = box(n).width, z = parseFloat(getComputedStyle(t).fontSize); n.data = n.data.replace(/[-+\u2212]?null[^\s,)(\/×·~<>]*/g, mal('자료 없음')); var v = box(n).width, p = Math.max(w * 1.25, w * 18 / z * 2.2); if (v > p && z > 20) t.style.fontSize = Math.max(18 * z / parseFloat(getComputedStyle(t).fontSize), z * p / v) + 'px'; });
+    walk(s, function (n) { pull(n, s); });
+  }); if (bad || moved) console.info('점검: 자료 없음 ' + bad + '개, 안으로 옮긴 글자 ' + moved + '개'); }
+  run();
 })();
 </script>
 
@@ -986,6 +1129,7 @@ var DATA = {
       if (W.scrollY !== y) W.scrollTo(0, y);
     }
     mark(s, true);
+    setTimeout(tidy, 0);
   }
   function onIO(entries) {
     entries.forEach(function (en) {
@@ -1068,20 +1212,49 @@ var DATA = {
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
-  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 위아래 화살표, 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
   W.addEventListener('keydown', function (e) {
     if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
     var k = e.key, n = slides().length, t = e.target;
-    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
-    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
-    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
-    else if (k === 'PageUp' || k === ' ') step(-1);
+    if ((k === ' ' || k === 'Enter') && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End|Enter)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === 'ArrowDown' || k === 'Enter' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === 'ArrowUp' || k === ' ') step(-1);
     else if (k === 'Home') presGo(0);
     else if (k === 'End') presGo(n - 1);
     else return;
     e.preventDefault(); e.stopImmediatePropagation();
     show(); setTimeout(sync, 400);
   }, true);
+  /* 발표 모드의 마우스, 터치, 리모컨. 템플릿 리스너보다 앞선다. 왼쪽 4분의 1을 누르면 이전, 나머지는 다음이다. */
+  function presenting(t) { return !scrollOn && frame && !(t && t.closest && t.closest('.sl-nav')); }
+  function hot(t) {
+    if (!t || !t.closest) return false;
+    if (t.closest('a, button, input, select, textarea, label, summary, [role="button"], [data-go], [contenteditable="true"]')) return true;
+    return getComputedStyle(t).cursor === 'pointer';
+  }
+  W.addEventListener('click', function (e) {
+    if (!e.isTrusted || !presenting(e.target) || hot(e.target)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    moved = true;
+    var r = frame.getBoundingClientRect();
+    step(e.clientX < r.left + r.width * 0.25 ? -1 : 1); show();
+  }, true);
+  var wheelAt = 0, touch = null;
+  W.addEventListener('wheel', function (e) {
+    if (!presenting(e.target) || e.ctrlKey || Math.abs(e.deltaY) < 8) return;
+    e.stopImmediatePropagation();
+    if (Date.now() - wheelAt < 450) return;
+    wheelAt = Date.now(); moved = true; step(e.deltaY > 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
+  W.addEventListener('touchstart', function (e) { touch = presenting(e.target) && e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { capture: true, passive: true });
+  W.addEventListener('touchend', function (e) {
+    if (!touch) return;
+    var x = e.changedTouches[0].clientX - touch[0], y = e.changedTouches[0].clientY - touch[1];
+    touch = null;
+    if (Math.abs(x) < 50 || Math.abs(x) < Math.abs(y) * 1.5) return;
+    moved = true; step(x < 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });
@@ -1092,6 +1265,60 @@ var DATA = {
     if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
     if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
   });
+
+  /* 화면 낭독기. 장마다 번호와 제목을 읽고, 이름 없는 차트에는 장 제목과 차트 속 글자를 이름으로 붙인다. */
+  function name() {
+    var l = slides();
+    l.forEach(function (s, i) {
+      var h = s.querySelector('h1, h2, [data-hd="title"]');
+      var title = (h ? h.innerText || h.textContent : s.getAttribute('data-title') || '').replace(/\s+/g, ' ').trim();
+      s.setAttribute('role', 'group');
+      s.setAttribute('aria-roledescription', window.slWord.slide);
+      if (!s.hasAttribute('aria-label') && !s.hasAttribute('aria-labelledby')) s.setAttribute('aria-label', (i + 1) + ' / ' + l.length + (title ? ', ' + title : ''));
+      var W0 = s.clientWidth * s.clientHeight;
+      Array.prototype.forEach.call(s.querySelectorAll('svg'), function (g) {
+        if (g.closest('[role="img"]') || (g.parentElement && g.parentElement.closest('svg'))) return;
+        var words = Array.prototype.map.call(g.querySelectorAll('text'), function (t) { return t.textContent.trim(); }).filter(Boolean);
+        var r = g.getBoundingClientRect();
+        if (words.length < 3 || r.width * r.height < W0 * 0.03) { if (!words.length && !g.hasAttribute('aria-label')) g.setAttribute('aria-hidden', 'true'); return; }
+        if (g.hasAttribute('aria-label') || g.closest('[aria-hidden="true"]') && g.closest('[aria-hidden="true"]') !== g) return;
+        g.removeAttribute('aria-hidden');
+        g.setAttribute('role', 'img');
+        g.setAttribute('aria-label', (title ? title + '. ' : '') + window.slWord.chart + words.join(', ').slice(0, 600));
+      });
+    });
+  }
+  W.addEventListener('load', function () { setTimeout(name, 0); });
+  /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  function fitTitles() {
+    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    slides().forEach(function (s) {
+      if (s.hasAttribute('data-hd-skip')) return;
+      var h = s.querySelector('[data-hd="title"]');
+      if (!h || !h.getClientRects().length) return;
+      var under = [s.querySelector('[data-hd="sub"]'), s.querySelector('[data-hd="body"]')].filter(function (e) {
+        return e && e.getClientRects().length && e.textContent.trim();
+      })[0];
+      var S = s.getBoundingClientRect(), W = S.width;
+      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      function bad() {
+        var b = box(h);
+        if (b.right > S.right - pad + 2) return true;
+        return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
+      }
+      if (!bad()) return;
+      var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
+      h.style.whiteSpace = 'normal';
+      h.style.lineHeight = '1.2';
+      h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
+      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+    });
+  }
+  function tidy() { try { fitTitles(); name(); } catch (e) {} }
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });
+  W.addEventListener('beforeprint', function () { setTimeout(fitTitles, 0); });
 
   function sync() {
     var l = scrollOn ? list : slides(), c = 0;

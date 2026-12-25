@@ -70,9 +70,10 @@
 - 결과물은 내가 이 글과 데이터에 쓴 언어로 만든다. 언어를 따로 말하면 그것을 따른다. 이 안내가 한국어라는 이유로 한국어로 만들지 않는다. 내 데이터와 하고 싶은 말이 비어 있거나 한국어면 한국어로 만들고 아래 규칙은 건너뛴다.
 - 한국어가 아니면 card, 항목 이름, 단위, options의 글을 모두 그 언어로 옮기고, 필드 이름을 옮기면 encoding도 똑같이 맞추고, html의 lang(en, ja, zh-Hans 등)과 title도 바꾼다. 사람과 회사의 이름은 알려진 표기가 없으면 그대로 옮겨 적고 답변에 알린다.
 - 그리는 코드가 만드는 한글은 코드를 고치지 말고 spec 맨 앞에 words를 넣어 바꾼다. 왼쪽은 한글, 오른쪽은 옮긴 글이다. {}는 숫자나 이름이 들어가는 자리이고, 순서가 바뀌면 {1}, {2}로 적는다. 예: words: { "{}까지": "to {}", "{}이 {}보다 큼": "{1} exceeds {2}", "%p": "pp" }. 아래 말을 모두 옮겨 넣는다. 조사만 다른 말은 이름의 받침에 따라 둘 다 나오므로 모두 넣는다.
+  - {}건
   - {}에서 {}
   - 여기서 멈춤
-  - 점선은 {}의 폭
+  - 점선은 {}의 폭. 위 칸 가운데 어디서 왔는지는 뜻하지 않음
   - 출처
 - 이 밖에 그리는 코드 안의 따옴표에 든 한글(자료 없음, 확인 필요, 목표, 평균, 기타 등)도 내 데이터에서 나올 만하면 words에 더한다. 완성 HTML을 열어 볼 수 있으면 브라우저 콘솔의 "words에 없는 말"이 비었는지 보고, 남은 말을 더한다.
 - 시점은 2026-09나 2026-09-01처럼 적고 words에 "{}월", "{}월 {}일"을 그 언어의 표기로 넣는다. 영어는 "1월": "Jan", "1월 {}일": "Jan {}"부터 "12월": "Dec", "12월 {}일": "Dec {}"까지 달마다 따로 넣는다. "'{}.{}월"이 목록에 있으면 "'{}.1월": "Jan '{}"처럼 넣는다.
@@ -382,7 +383,7 @@ function sankey(c) {
   layers.forEach((_, d) => { const row = loose.filter(p => p.d === d).sort((p, q) => p.on - q.on || p.v - q.v); while (row.length && total(row.map(p => p.w + 8)) > w - L) { const p = row.shift(); moved.push(p.s.join(' ')); loose.splice(loose.indexOf(p), 1); } });
   if (moved.length) c.key(['note', `작은 칸: ${moved.join(', ')}`]);
   layers.forEach((_, d) => { svg += apart(loose.filter(p => p.d === d), L - 1, w, 6).map(p => (Math.abs(p.x - p.home) > 12 ? line(p.home, p.y, p.x, p.y + 6, K.edge) : '') + text(p.x, p.y + (slim ? 12 : 19), p.s, { size: 12, weight: p.on ? 800 : 600, at: 'middle', halo: true })).join(''); });
-  if (key.some(n => depth[n] > 1)) c.key(['note', `점선은 ${key[0]}의 폭`]);
+  if (key.some(n => depth[n] > 1)) c.key(['note', `점선은 ${key[0]}의 폭. 위 칸 가운데 어디서 왔는지는 뜻하지 않음`]);
   return svg;
 }
 function seat(X, Y, d, tw, taken, [x0, y0, x1, y1]) {

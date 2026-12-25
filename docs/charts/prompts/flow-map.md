@@ -2,10 +2,10 @@
 
 아래 완성 HTML과 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
 
-- 쓰임: 물량만큼 차선을 깔아 방향을 보이고, 옆 목록에 같은 자로 잰 길이를 붙여 크기를 비교하는 지도
+- 쓰임: 결론이 되는 구간을 크게 떼어 차선 수로 물량을 세고, 전체 지도와 목록을 함께 두는 지도
 - 잘 맞는 경우: 공장에서 물류센터로 가는 물량처럼 어디서 어디로 얼마나 가는지가 중요할 때 잘 맞습니다.
 - 맞지 않는 경우: 양만 중요하고 자리에 뜻이 없을 때는 맞지 않습니다. 이때는 생키 다이어그램이나 코드 다이어그램이 낫습니다.
-- 엑셀 기본 차트와 다른 점: 물량만큼 차선을 나란히 깔고, 거리에 속지 않게 목록에도 같은 자로 잰 길이를 붙인다. 누가 물으면 이대로 답한다.
+- 엑셀 기본 차트와 다른 점: 짧은 구간이 지도에 묻히지 않게 결론 구간만 떼어 크게 그리고, 전체 지도에는 자리를 네모로 남긴다. 누가 물으면 이대로 답한다.
 
 ## 내 데이터의 모양
 
@@ -21,7 +21,7 @@
 - 부록의 완성 HTML을 옮기고 spec과 head의 title만 내 데이터로 바꾼다. "그리는 코드"와 style은 줄이거나 고치지 않는다(언어는 words와 lang으로 바꾸고, 슬라이드에 넣을 때, 색을 바꿀 때, 음수가 있을 때만 아래 안내대로 바꾼다). 눈금, 비율, 라벨 자리, 화면 크기에 맞춘 배치는 코드가 계산한다.
 - 데이터의 필드 이름을 바꾸면 encoding도 함께 바꾼다. 지금은 source는 출발, target은 도착, value는 물량이다.
 - 단위는 options.unit에 적는다. highlight에는 예시와 같은 종류의 이름(항목이면 항목, 계열이면 계열)을 데이터와 똑같이 적는다. 결론이 전체 합계나 추세라면 거기에 가장 크게 영향을 준 이름을 고른다.
-- places에 출발지와 도착지의 [경도, 위도]를 적고 highlight에 강조할 [출발, 도착] 짝을 적는다. 강조한 흐름만 차선으로 그려지고 나머지는 선 하나로 합쳐진다. 위경도를 모르는 곳은 지어내지 말고 나에게 묻는다.
+- places에 출발지와 도착지의 [경도, 위도]를 적고 highlight에 강조할 [출발, 도착] 짝을 적는다. 강조한 구간이 지도에서 짧으면 그 둘레를 크게 떼어 차선으로 그린다. 나머지는 전체 지도에 가는 화살표로 남는다. 위경도를 모르는 곳은 지어내지 말고 나에게 묻는다.
 - 지도는 우리나라만 그린다. 다른 나라의 지점이면 막대 차트로 바꾸자고 제안한다.
 
 ## 숫자를 다루는 법
@@ -72,15 +72,34 @@
 - 한국어가 아니면 card, 항목 이름, 단위, options의 글을 모두 그 언어로 옮기고, 필드 이름을 옮기면 encoding도 똑같이 맞추고, html의 lang(en, ja, zh-Hans 등)과 title도 바꾼다. 사람과 회사의 이름은 알려진 표기가 없으면 그대로 옮겨 적고 답변에 알린다.
 - 그리는 코드가 만드는 한글은 코드를 고치지 말고 spec 맨 앞에 words를 넣어 바꾼다. 왼쪽은 한글, 오른쪽은 옮긴 글이다. {}는 숫자나 이름이 들어가는 자리이고, 순서가 바뀌면 {1}, {2}로 적는다. 예: words: { "{}까지": "to {}", "{}이 {}보다 큼": "{1} exceeds {2}", "%p": "pp" }. 아래 말을 모두 옮겨 넣는다. 조사만 다른 말은 이름의 받침에 따라 둘 다 나오므로 모두 넣는다.
   - {} {}의 {}%
+  - {}. 차선 하나가 {}
+  - {}아산에서 {}광주
+  - {}아산에서 {}김포
+  - {}아산에서 {}대전
+  - {}아산에서 {}용인
   - {}에서 {}
+  - {}월 {}
   - {}의 {}%
+  - {}창원에서 {}광주
+  - {}창원에서 {}부산
+  - {}창원에서 {}용인
+  - {}창원에서 {}칠곡
   - 광주
   - 대전
   - 도착
   - 부산
+  - 아산에서 광주
+  - 아산에서 김포
+  - 아산에서 대전
+  - 아산에서 용인
   - 울릉도와 독도
   - 줄여 적은 이름: {}아산, {}용인, {}김포, {}대전, {}광주, {}창원, {}부산, {}칠곡, {} {}의 {}%, {}, {}, {}, {}, {}, {}, {}, {}
+  - 줄여 적은 이름: {}아산에서 {}용인, {}아산에서 {}김포, {}창원에서 {}부산, {}창원에서 {}칠곡, {}아산에서 {}대전, {}아산에서 {}광주, {}창원에서 {}용인, {}창원에서 {}광주
   - 차선 하나가 {}, 남는 양은 가는 차선
+  - 창원에서 광주
+  - 창원에서 부산
+  - 창원에서 용인
+  - 창원에서 칠곡
   - 출발
   - 출처
 - 이 밖에 그리는 코드 안의 따옴표에 든 한글(자료 없음, 확인 필요, 목표, 평균, 기타 등)도 내 데이터에서 나올 만하면 words에 더한다. 완성 HTML을 열어 볼 수 있으면 브라우저 콘솔의 "words에 없는 말"이 비었는지 보고, 남은 말을 더한다.
@@ -386,7 +405,7 @@ function stairs(c) {
     const cw = w / n, foot = 40, y = scale(0, v[0], h - foot, 30);
     if (names.some(s => wrap(s, cw - 6, 13, 700, 9).length > 2) || v.some(q => textWidth(say(q), 15, 800) > cw - 6) || (lead && y(v[1]) - y(v[0]) < 26 && textWidth(big, 15, 800) > cw)) return null;
     if (!lead) redKey(c, stars.map(r => r[e.value]), v, null, '');
-    c.key(['note', `층마다 적은 숫자는 바로 위 순위와의 차이${u.trim() ? `(${u.trim()})` : ''}`]);
+    c.key(['note', `층마다 적은 숫자는 바로 위 순위와의 차이${u.trim() ? `(${u.trim()})` : ''}. 1위는 2위보다 앞선 몫`]);
     return rows.map((r, i) => {
       const x = cw * i, on = hot(c, names[i]), top = y(v[i]), tall = h - foot - top, cut = lead && !i, mid = x + cw / 2;
       return box(x, top, cw, tall, cut ? 'rose' : on ? 'red' : 'sand', `${names[i]}|${num(v[i], u)}`)
@@ -399,7 +418,7 @@ function stairs(c) {
   const left = Math.max(...names.map(s => textWidth(s, 13, 700))) + 12, right = Math.max(...v.map(q => textWidth(say(q, u), 13, 800))) + 10;
   if (left > w * .34) return null;
   if (!lead) redKey(c, stars.map(r => r[e.value]), v, null, '');
-  c.key(['note', `막대 안의 숫자는 바로 위 순위와의 차이${u.trim() ? `(${u.trim()})` : ''}`]);
+  c.key(['note', `막대 안의 숫자는 바로 위 순위와의 차이${u.trim() ? `(${u.trim()})` : ''}. 1위는 2위보다 앞선 몫`]);
   c.room(8 + n * 34);
   const x = scale(0, v[0], left, w - right), step = (h - 8) / n;
   return rows.map((r, i) => {
@@ -450,13 +469,57 @@ function bubble(c) {
   if (tiny.length) c.key(['note', `번호로 적은 곳: ${tiny.slice(0, 8).join(', ')}${tiny.length > 8 ? ` 외 ${tiny.length - 8}곳` : ''}`]);
   return out + rows.map((q, i) => [hot(c, q[e.label]), piles[i].svg]).sort((a, b) => a[0] - b[0]).map(p => p[1]).join('') + pins + names + (book ? book.draw(whole - book.h) : '');
 }
+function closeRoutes(c) {
+  const { w, h, e, u, o } = c, small = w < 480, rows = [...c.rows].sort((a, b) => (b[e.value] ?? -1) - (a[e.value] ?? -1)), lead = r => (o.highlight ?? []).some(p => p[0] === r[e.source] && p[1] === r[e.target]), main = rows.filter(lead), spots = uniq(rows.flatMap(r => [r[e.source], r[e.target]]));
+  if (!main.length || main.length > 4 || main.length === rows.length || rows.length > 12 || spots.some(n => !o.places?.[n]) || rows.some(r => !(r[e.value] > 0))) return null;
+  inKorea(spots.map(n => [n, ...o.places[n]]));
+  const near = uniq(main.flatMap(r => [r[e.source], r[e.target]])), reach = l => { const X = l.map(n => o.places[n][0] * .806), Y = l.map(n => o.places[n][1]); return Math.hypot(Math.max(...X) - Math.min(...X), Math.max(...Y) - Math.min(...Y)); };
+  if (reach(near) > reach(spots) * .5 || main.some(r => reach([r[e.source], r[e.target]]) < .15)) return null;
+  const brief = s => s.replace(/ (공장|센터)$/, ''), gutter = small ? 10 : 16, topH = small ? 250 : h, side = small ? w : Math.min(216, w * .37), mw = small ? w * .4 : (w - side) * .4, zw = (small ? w : w - side) - mw - gutter - (small ? 0 : gutter), org = uniq(main.map(r => r[e.source])), pool = org.length === 1 && uniq(rows.map(r => r[e.source])).length > 1 ? rows.filter(r => r[e.source] === org[0]) : rows, all = total(pool.map(r => r[e.value])), share = total(main.map(r => r[e.value])) / all * 100, bar = share < 99.9 ? 46 : 0;
+  if (small) c.room(topH + 14 + bar + rows.length * 28);
+  const y0 = small ? topH + 14 : 0, x0 = small ? 0 : w - side, step = Math.min(40, (h - y0 - bar) / rows.length);
+  if (step < 22 || zw < 130 || topH < 210) return null;
+  const X = near.map(n => o.places[n][0]), Y = near.map(n => o.places[n][1]), k = Math.min(zw * .44 / ((Math.max(...X) - Math.min(...X) || .1) * .806), (topH - 96) / (Math.max(...Y) - Math.min(...Y) || .1)), cx = (Math.max(...X) + Math.min(...X)) / 2, cy = (Math.max(...Y) + Math.min(...Y)) / 2, view = [cx - zw / k / .806 / 2, cx + zw / k / .806 / 2, cy - topH / k / 2, cy + topH / k / 2];
+  const land = korea(mw, topH, 0, undefined, undefined, closeUp(spots.map(n => o.places[n]), mw, topH)), wide = { at: (a, b) => { const [p, q] = land.at(a, b); return [p + zw + gutter, q]; }, svg: `<g transform="translate(${(zw + gutter).toFixed(1)} 0)">${land.svg}</g>` }, zoom = korea(zw, topH, 0, undefined, undefined, view), max = Math.max(...main.map(r => r[e.value])), lots = ticks(0, max, 5), lane = lots[1] - lots[0], pitch = Math.min(8, zw * .2 / Math.ceil(max / lane)), lw = pitch - 1.6;
+  const frame = (x, y, a, b) => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${a.toFixed(1)}" height="${b.toFixed(1)}" fill="none" stroke="${K.ink}" stroke-width="1.4" pointer-events="none"/>`;
+  // 확대 창. 같은 곳에서 나가는 길은 도착지의 방향대로 옆으로 벌린다
+  const start = new Map();
+  org.forEach(n => { const [a, b] = zoom.at(...o.places[n]), l = main.filter(r => r[e.source] === n).map(r => { const [p, q] = zoom.at(...o.places[r[e.target]]); return { r, t: Math.atan2(p - a, b - q), W: Math.ceil(r[e.value] / lane - 1e-9) * pitch + 8 }; }).sort((p, q) => p.t - q.t); let run = -total(l.map(p => p.W)) / 2; const m = total(l.map(p => p.t)) / l.length; l.forEach(p => { const s = run + p.W / 2; run += p.W; start.set(p.r, l.length > 1 ? [a + Math.cos(m) * s + Math.sin(m) * 12, b + Math.sin(m) * s - Math.cos(m) * 12] : [a, b]); }); });
+  const roads = main.map(r => { const [a, b] = start.get(r), [p, q] = zoom.at(...o.places[r[e.target]]), L = Math.hypot(p - a, q - b), [ux, uy] = [(p - a) / L, (q - b) / L], n = Math.ceil(r[e.value] / lane - 1e-9), W = n * pitch, at = (d, s) => [a + ux * d - uy * s, b + uy * d + ux * s], stop = L - 24; return `<g${tip(`${r[e.source]}에서 ${r[e.target]}|${num(r[e.value], u)}`)}>` + Array.from({ length: n }, (_, i) => { const f = Math.min(1, r[e.value] / lane - i), s = -W / 2 + pitch * (i + .5); return `<path d="${points([at(4, s), at(stop, s)])}" stroke="${K.red}" stroke-width="${Math.max(1, lw * f).toFixed(1)}"/>`; }).join('') + `<path d="${points([at(stop - 1, -W / 2 - 5), at(L - 6, 0), at(stop - 1, W / 2 + 5)], true)}" fill="${K.red}"/></g>`; }).join('');
+  const dot = ([x, y], out, s = 1) => out ? `<rect x="${(x - 7 * s).toFixed(1)}" y="${(y - 7 * s).toFixed(1)}" width="${14 * s}" height="${14 * s}" fill="${K.ink}" stroke="${K.paper}" stroke-width="1.5"/>` : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(5.5 * s).toFixed(1)}" fill="${K.paper}" stroke="${K.ink}" stroke-width="2"/>`, out = n => rows.some(r => r[e.source] === n);
+  const big = near.map(n => { const [x, y] = zoom.at(...o.places[n]), v = total(main.filter(r => r[e.target] === n).map(r => r[e.value])), s = [brief(n), ...(v ? [num(v)] : [])], tw = Math.max(...s.map(q => textWidth(q, 16, 800))), right = x + 12 + tw < zw - 4, ax = v ? right ? x + 12 : Math.min(x - tw / 2, zw - tw - 6) : Math.max(6, Math.min(zw - tw - 6, x - tw / 2)); return dot([x, y], out(n)) + text(ax, v ? right ? y - 12 : y - 29 : y + 21, s, { size: 16, weight: 800, fill: v ? K.red : K.ink, halo: true }); }).join('');
+  // 전체 지도에는 모든 길을 가는 선으로 긋고, 확대한 자리에 네모를 두른다
+  const [fx, fy] = wide.at(view[0], view[3]), [gx, gy] = wide.at(view[1], view[2]), bx = Math.max(zw + gutter, fx), by = Math.max(0, fy), taken = spots.map(n => { const [x, y] = wide.at(...o.places[n]); return [x - 5, y - 5, 10, 10]; });
+  const thin = [...rows].reverse().map(r => { const [a, b] = wide.at(...o.places[r[e.source]]), [p, q] = wide.at(...o.places[r[e.target]]), L = Math.hypot(p - a, q - b) || 1, [ux, uy] = [(p - a) / L, (q - b) / L], col = lead(r) ? K.red : K.edge; return `<g${tip(`${r[e.source]}에서 ${r[e.target]}|${num(r[e.value], u)}`)}>` + line(a, b, p - ux * 8, q - uy * 8, col, lead(r) ? 2.4 : 1.4) + `<path d="${points([[p - ux * 4, q - uy * 4], [p - ux * 11 - uy * 3.5, q - uy * 11 + ux * 3.5], [p - ux * 11 + uy * 3.5, q - uy * 11 - ux * 3.5]], true)}" fill="${col}"/></g>`; }).join('');
+  const ways = rows.flatMap(r => { const [a, b] = wide.at(...o.places[r[e.source]]), [p, q] = wide.at(...o.places[r[e.target]]), n = Math.ceil(Math.hypot(p - a, q - b) / 6); return Array.from({ length: n + 1 }, (_, k) => [a + (p - a) * k / n - 1, b + (q - b) * k / n - 1, 2, 2]); });
+  const pins = spots.map((n, i) => { const at = wide.at(...o.places[n]); if (near.includes(n)) return dot(at, out(n), .6); const s = brief(n), tw = textWidth(s, 12, 700), p = seat(...at, 5, tw, taken.concat(ways).filter((_, j) => j !== i), [zw + gutter + 2, 2, zw + gutter + mw - 2, topH - 2]); taken.push([p.a, p.b - 8, tw, 16]); return p.lead + dot(at, out(n), .7) + text(p.a, p.b, s, { size: 12, weight: 700, halo: true }); }).join('');
+  c.key(['ink', '출발'], ['mark-circle', '도착'], ['red', `${o.highlightLabel ?? '강조한 흐름'}. 차선 하나가 ${num(lane, u)}`]);
+  let run = 0; const top = y0 + bar;
+  const gauge = !bar ? '' : [...pool].sort((a, b) => lead(b) - lead(a)).map(r => { const t = r[e.value] / all * side, Q = x0 + run; run += t; return box(Q, y0 + 18, t, 14, lead(r) ? 'red' : 'sand', `${r[e.source]}에서 ${r[e.target]}|${num(r[e.value] / all * 100, '%', 0)}`); }).join('') + text(x0, y0 + 8, wrap(`${pool === rows ? '전체' : `${org[0]} 출발`}의 ${percent(share)}`, side, 14, 800, 1), { size: 14, weight: 800, fill: K.red });
+  return zoom.svg + roads + big + frame(.7, .7, zw - 1.4, topH - 1.4) + wide.svg + thin + pins + frame(bx, by, Math.min(gx, zw + gutter + mw - 1) - bx, Math.min(gy, topH) - by) + line(zw, .7, bx, by, K.ink, 1) + line(zw, topH - .7, bx, Math.min(gy, topH), K.ink, 1) + gauge
+    + rows.map((r, i) => { const y = top + step * (i + .5) - 3, on = lead(r), v = num(r[e.value], small ? '' : u), room = side - textWidth(v, 14, 800) - 8; return text(x0, y, wrap(`${brief(r[e.source])}에서 ${brief(r[e.target])}`, room, 13, 800, 1), { size: 13, weight: on ? 800 : 600 }) + text(x0 + side, y, v, { size: 14, weight: on ? 800 : 500, at: 'end' }) + line(x0, y + step / 2, x0 + side, y + step / 2, K.cross) + box(x0, y + step / 2 - 3, r[e.value] / rows[0][e.value] * side, 4, on ? 'red' : 'sand', `${r[e.source]}에서 ${r[e.target]}|${num(r[e.value], u)}`); }).join('');
+}
 function closeUp(list, w, h) {
   const X = list.map(p => p[0]), Y = list.map(p => p[1]), full = [125.9, 130.45, 33.1, 38.65];
   if (Math.min(...Y) < 34.3) return full;
   const cx = (Math.min(...X) + Math.max(...X)) / 2, cy = (Math.min(...Y) + Math.max(...Y)) / 2, k = Math.min(w * .74 / ((Math.max(...X) - Math.min(...X) || .5) * .806), h * .74 / (Math.max(...Y) - Math.min(...Y) || .5), w / 1.2), dx = w / k / .806 / 2, dy = h / k / 2;
   return cy - dy < 33.2 ? full : [cx - dx, cx + dx, cy - dy, cy + dy];
 }
-function flowMap(c) {
+function flowMap(c) { return closeRoutes(c) ?? lanesMap(c); }
+function inKorea(list) {
+  const lost = list.filter(([, a, b]) => !(a > 124 && a < 132 && b > 33 && b < 39)).map(p => p[0]);
+  const empty = list.filter(p => p[1] == null || p[2] == null).map(p => p[0]);
+  if (empty.length) throw new Error(`위치가 비어 있습니다: ${empty.join(', ')}. 경도와 위도를 적거나 막대 차트를 쓰세요.`);
+  if (lost.length) throw new Error(`우리나라 지도에 놓을 수 없는 곳입니다: ${lost.join(', ')}. [경도, 위도] 순서로 적었는지 확인하고, 다른 나라면 막대 차트를 쓰세요.`);
+}
+function korea(w, h, x0 = 0, fill = () => K.sand, note = () => '', view = [125.9, 130.45, 33.1, 38.65]) {
+  const lon = view.slice(0, 2), lat = view.slice(2), k = Math.min(w / ((lon[1] - lon[0]) * .806), h / (lat[1] - lat[0])), dx = x0 + (w - (lon[1] - lon[0]) * .806 * k) / 2, at = (a, b) => [dx + (a - lon[0]) * .806 * k, (lat[1] - b) * k];
+  const svg = Object.entries(KOREA).sort((a, b) => b[1][0].length - a[1][0].length).map(([n, rings]) => `<path d="${rings.map(r => points(r.map(p => at(...p)), true)).join('')}" fill="${fill(n)}" stroke="${K.paper}" stroke-width="2" stroke-linejoin="round"${tip(note(n))}/>`).join('');
+  const [ix, iy] = at(129.75, 37.75), far = .7 * .806 * k, tall = .7 * k, [[a0, b0], [a1, b1]] = ISLETS, islets = `<g${tip(note('경북') || '울릉도와 독도')}><rect x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" width="${far.toFixed(1)}" height="${tall.toFixed(1)}" fill="none" stroke="${K.edge}" stroke-width=".8"/>` + [[.3, .3, 6], [.3 + (a1 - a0) * .4, .3 + (b0 - b1) * 1.6, 4]].map(([u, v, s]) => `<path d="${points([[-.5, -.1], [-.1, -.5], [.45, -.3], [.5, .2], [0, .5]].map(([a, b]) => [ix + far * u + a * s * 1.3, iy + tall * v + b * s * 1.3]), true)}" fill="${fill('경북')}" stroke="${K.edge}" stroke-width=".8"/>`).join('') + '</g>'; // 울릉도와 독도는 본토 가까이 옮긴 칸 안에 그린다
+  const middle = n => { const r = KOREA[n][0], X = r.map(p => p[0]), Y = r.map(p => p[1]); return at((Math.min(...X) + Math.max(...X)) / 2, (Math.min(...Y) + Math.max(...Y)) / 2); };
+  return { at, svg: view[2] > 33.2 ? `<svg x="0" y="0" width="${w.toFixed(1)}" height="${h.toFixed(1)}" style="overflow:hidden">${svg}<rect x=".5" y=".5" width="${(w - 1).toFixed(1)}" height="${(h - 1).toFixed(1)}" fill="none" stroke="${K.edge}" stroke-dasharray="3 4"/></svg>` : svg + islets, middle };
+}
+function lanesMap(c) {
   const { w, h, e, u, o } = c, spots = uniq(c.rows.flatMap(r => [r[e.source], r[e.target]])), lost = spots.filter(n => !o.places?.[n]);
   if (lost.length) throw new Error(`위치를 모르는 곳입니다: ${lost.join(', ')}. options.places에 [경도, 위도]를 적어 주세요.`);
   inKorea(spots.map(n => [n, ...o.places[n]]));
@@ -489,19 +552,6 @@ function flowMap(c) {
   let run = 0;
   const gauge = !bar ? '' : [...pool].sort((a, b) => lead(b) - lead(a)).map(r => { const t = (r[e.value] ?? 0) / all * side, X = x0 + run; run += t; return box(X, 18, t, 14, lead(r) ? 'red' : 'sand', `${r[e.source]}에서 ${r[e.target]}|${pool === rows ? '전체' : org[0]}의 ${num((r[e.value] ?? 0) / all * 100, '%', 0)}`); }).join('') + Array.from({ length: 9 }, (_, k) => line(x0 + side * (k + 1) / 10, 32, x0 + side * (k + 1) / 10, k === 4 ? 39 : 36, K.ink)).join('') + text(x0, 8, wrap(`${pool === rows ? '전체' : `${org[0]} 출발`}의 ${percent(share / all * 100)}`, side, 14, 800, 1), { size: 14, weight: 800, fill: K.red });
   return map.svg + way.join('') + pins + gauge + rows.map((r, i) => { const y = top + step * (i + .5) - (step < 34 ? 4 : 5), on = lead(r); const room = side - textWidth(num(r[e.value], w < 480 ? '' : u), 14, 800) - 8; return (step < 34 ? text(x0, y, (all => textWidth(all, 13, 800) <= room ? all : wrap(`${brief(r[e.target])}(으)로`, room, 13, 800, 1))(`${brief(r[e.source])}에서 ${brief(r[e.target])}`), { size: 13, weight: on ? 800 : 600 }) : text(x0, y - 9, wrap(r[e.source], room, 12, 600, 1), { size: 12, fill: K.sub }) + text(x0, y + 6, wrap(r[e.target], room, 14, 800, 1), { size: 14, weight: on ? 800 : 600 })) + text(w, y, num(r[e.value], w < 480 ? '' : u), { size: 14, weight: on ? 800 : 500, at: 'end' }) + line(x0, y + step / 2, w, y + step / 2, K.cross) + (r[e.value] ? ruled(scale(0, max, x0, w), 0, r[e.value], y + step / 2 - 4, 5, on ? 'red' : 'sand', `${r[e.source]}에서 ${r[e.target]}|${num(r[e.value], u)}`, lots) : '') + (on ? `<rect x="${x0 - 9}" y="${(y - step * .34).toFixed(1)}" width="4" height="${(step * .68).toFixed(1)}" fill="${K.red}"/>` : ''); }).join('');
-}
-function inKorea(list) {
-  const lost = list.filter(([, a, b]) => !(a > 124 && a < 132 && b > 33 && b < 39)).map(p => p[0]);
-  const empty = list.filter(p => p[1] == null || p[2] == null).map(p => p[0]);
-  if (empty.length) throw new Error(`위치가 비어 있습니다: ${empty.join(', ')}. 경도와 위도를 적거나 막대 차트를 쓰세요.`);
-  if (lost.length) throw new Error(`우리나라 지도에 놓을 수 없는 곳입니다: ${lost.join(', ')}. [경도, 위도] 순서로 적었는지 확인하고, 다른 나라면 막대 차트를 쓰세요.`);
-}
-function korea(w, h, x0 = 0, fill = () => K.sand, note = () => '', view = [125.9, 130.45, 33.1, 38.65]) {
-  const lon = view.slice(0, 2), lat = view.slice(2), k = Math.min(w / ((lon[1] - lon[0]) * .806), h / (lat[1] - lat[0])), dx = x0 + (w - (lon[1] - lon[0]) * .806 * k) / 2, at = (a, b) => [dx + (a - lon[0]) * .806 * k, (lat[1] - b) * k];
-  const svg = Object.entries(KOREA).sort((a, b) => b[1][0].length - a[1][0].length).map(([n, rings]) => `<path d="${rings.map(r => points(r.map(p => at(...p)), true)).join('')}" fill="${fill(n)}" stroke="${K.paper}" stroke-width="2" stroke-linejoin="round"${tip(note(n))}/>`).join('');
-  const [ix, iy] = at(129.75, 37.75), far = .7 * .806 * k, tall = .7 * k, [[a0, b0], [a1, b1]] = ISLETS, islets = `<g${tip(note('경북') || '울릉도와 독도')}><rect x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" width="${far.toFixed(1)}" height="${tall.toFixed(1)}" fill="none" stroke="${K.edge}" stroke-width=".8"/>` + [[.3, .3, 6], [.3 + (a1 - a0) * .4, .3 + (b0 - b1) * 1.6, 4]].map(([u, v, s]) => `<rect x="${(ix + far * u - s / 2).toFixed(1)}" y="${(iy + tall * v - s / 2).toFixed(1)}" width="${s}" height="${s}" fill="${fill('경북')}" stroke="${K.edge}" stroke-width=".8"/>`).join('') + '</g>'; // 울릉도와 독도는 본토 가까이 옮긴 칸 안에 그린다
-  const middle = n => { const r = KOREA[n][0], X = r.map(p => p[0]), Y = r.map(p => p[1]); return at((Math.min(...X) + Math.max(...X)) / 2, (Math.min(...Y) + Math.max(...Y)) / 2); };
-  return { at, svg: view[2] > 33.2 ? `<svg x="0" y="0" width="${w.toFixed(1)}" height="${h.toFixed(1)}" style="overflow:hidden">${svg}<rect x=".5" y=".5" width="${(w - 1).toFixed(1)}" height="${(h - 1).toFixed(1)}" fill="none" stroke="${K.edge}" stroke-dasharray="3 4"/></svg>` : svg + islets, middle };
 }
 function plane(c, xs, ys, left = 46, room = .1, foot = false) {
   const { w, h, o } = c, px = (Math.max(...xs) - Math.min(...xs)) * room || Math.abs(xs[0]) * .5 || 1, py = (Math.max(...ys) - Math.min(...ys)) * room * 1.2 || Math.abs(ys[0]) * .5 || 1, xt = ticks(Math.min(...xs) - px, Math.max(...xs) + px, w < 480 ? 4 : 6), least = foot ? 0 : Math.min(...ys) - py, yt = ticks(least, Math.max(...ys) + py, 5);

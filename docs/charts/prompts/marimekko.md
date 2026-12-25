@@ -2,10 +2,10 @@
 
 아래 완성 HTML과 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
 
-- 쓰임: 열 너비로 규모를, 높이로 구성비를 보여 주고 전체 평균을 넘긴 몫만 칠하는 차트
+- 쓰임: 폭이 다른 칸에 결론 계열을 물처럼 담고, 칸막이를 뺀 높이와 견주어 넘친 몫을 보는 차트
 - 잘 맞는 경우: 권역별 매출 규모와 채널 구성을 한 장에 담을 때 잘 맞습니다.
 - 맞지 않는 경우: 열이 6개를 넘거나 계열이 4개를 넘을 때는 맞지 않습니다. 이때는 히트맵이나 누적 막대 차트가 낫습니다.
-- 엑셀 기본 차트와 다른 점: 전체 평균에 자를 긋고, 평균을 넘긴 몫만 빨갛게 칠한다. 누가 물으면 이대로 답한다.
+- 엑셀 기본 차트와 다른 점: 칸막이를 뺐을 때 물이 서는 높이를 평균으로 삼고, 그 위로 찬 몫만 빨갛게 칠한다. 누가 물으면 이대로 답한다.
 
 ## 내 데이터의 모양
 
@@ -71,10 +71,13 @@
 - 한국어가 아니면 card, 항목 이름, 단위, options의 글을 모두 그 언어로 옮기고, 필드 이름을 옮기면 encoding도 똑같이 맞추고, html의 lang(en, ja, zh-Hans 등)과 title도 바꾼다. 사람과 회사의 이름은 알려진 표기가 없으면 그대로 옮겨 적고 답변에 알린다.
 - 그리는 코드가 만드는 한글은 코드를 고치지 말고 spec 맨 앞에 words를 넣어 바꾼다. 왼쪽은 한글, 오른쪽은 옮긴 글이다. {}는 숫자나 이름이 들어가는 자리이고, 순서가 바뀌면 {1}, {2}로 적는다. 예: words: { "{}까지": "to {}", "{}이 {}보다 큼": "{1} exceeds {2}", "%p": "pp" }. 아래 말을 모두 옮겨 넣는다. 조사만 다른 말은 이름의 받침에 따라 둘 다 나오므로 모두 넣는다.
   - 전체 평균 {}%
+  - 전체 평균 {}%. 칸막이를 빼면 서는 높이
   - 전체 평균보다 높은 몫
   - 줄여 적은 이름: {}
   - 출처
+  - 칸의 폭은 {}별 {}
   - 평균보다 {}%p
+  - 평균보다 높이 찬 몫
 - 이 밖에 그리는 코드 안의 따옴표에 든 한글(자료 없음, 확인 필요, 목표, 평균, 기타 등)도 내 데이터에서 나올 만하면 words에 더한다. 완성 HTML을 열어 볼 수 있으면 브라우저 콘솔의 "words에 없는 말"이 비었는지 보고, 남은 말을 더한다.
 - 시점은 2026-09나 2026-09-01처럼 적고 words에 "{}월", "{}월 {}일"을 그 언어의 표기로 넣는다. 영어는 "1월": "Jan", "1월 {}일": "Jan {}"부터 "12월": "Dec", "12월 {}일": "Dec {}"까지 달마다 따로 넣는다. "'{}.{}월"이 목록에 있으면 "'{}.1월": "Jan '{}"처럼 넣는다.
 - 글꼴은 코드가 lang을 보고 고른다. 일본어는 "Noto Sans JP", 중국어 간체는 "Noto Sans SC"가 앞에 서고 시스템 글꼴이 뒤를 받친다. Pretendard에는 이 언어의 한자가 없으니 앞에 두지 않는다. 바깥 글꼴 파일은 불러오지 않는다.
@@ -139,7 +142,7 @@ body { margin: 0; padding: clamp(0px, 3vw, 32px); background: #fff; }
 const spec = {
   encoding: {"x":"권역","series":"채널","value":"매출"},
   options: {"unit":"억 원","highlight":"온라인"},
-  card: {"title":"권역별 매출 규모와 채널 구성","subtitle":"2026년 1~11월 매출(억 원), 권역의 폭은 매출 규모","takeaway":"수도권은 전체 매출의 51%를 차지하고 온라인 비중도 38%로 권역 가운데 가장 높음","source":"가상 데이터","key":"온라인 비중도 38%"},
+  card: {"title":"권역별 매출 규모와 채널 구성","subtitle":"2026년 1~11월 매출(억 원), 권역의 폭은 매출 규모","takeaway":"수도권은 전체 매출의 51%를 차지하고 온라인 비중도 37.7%로 권역 가운데 가장 높음","source":"가상 데이터","key":"온라인 비중도 37.7%"},
   data: [
     {"권역":"수도권","채널":"매장","매출":382},
     {"권역":"수도권","채널":"온라인","매출":380},
@@ -208,6 +211,7 @@ function pile(x, y, v, unit, cell, tone, label, cols) {
   const svg = Array.from({ length: Math.ceil(n - 1e-9) }, (_, i) => `<rect x="${(x0 + (i % k) * cell).toFixed(1)}" y="${(low - (Math.floor(i / k) + 1) * cell).toFixed(1)}" width="${Math.max(1.5, Math.min(1, n - i) * cell).toFixed(1)}" height="${cell.toFixed(1)}" fill="${K[tone]}" stroke="${edge}" stroke-width=".9"/>`).join('');
   return { svg: `<g${tip(label)}>${svg}</g>`, area: [x0, low - rows * cell, W, rows * cell] };
 }
+function points(list, close = false) { return 'M' + list.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + (close ? 'Z' : ''); }
 function precision(v) {
   const a = Math.abs(v), d = (String(+(+v).toPrecision(12)).split('.')[1] ?? '').length;
   if (a >= 1000) return 0;
@@ -298,7 +302,8 @@ function wrap(s, width, size = 13, weight = 600, max = 2) {
   (wrap.cut ??= []).push([cut[max - 1], String(s)]);
   return cut;
 }
-function marimekko(c) {
+function marimekko(c) { return tanks(c) ?? mosaic(c); }
+function mosaic(c) {
   const { w, h, e, u } = c, open = c.rows.filter(r => r[c.e.value] == null).map(r => r[c.e.x]), some = parts(c, e.value, e.x, '. 그 묶음은 빼고 나머지로만 비율을 냄'), rows = some.filter(r => !open.includes(r[e.x])), xs = uniq(rows.map(r => r[e.x])), ss = uniq(rows.map(r => r[e.series])).sort((a, b) => hot(c, b) - hot(c, a)), tone = tones(c, ss), find = (x, s) => rows.find(r => r[e.x] === x && r[e.series] === s)?.[e.value] ?? 0;
   const tall = w < 480, sums = xs.map(x => total(ss.map(s => find(x, s)))), all = total(sums), long = (tall ? h : w) - (xs.length - 1) * 4, name = (x, i) => wrap(x, Math.max(sums[i] / all * long, 30), 13, 700, 2), side = tall ? Math.max(...xs.map(n => textWidth(n, 13, 700))) + 44 : 0, top = tall ? 0 : xs.some((x, i) => name(x, i).length > 1) ? 62 : 42;
   if (!xs.length) throw new Error('모든 묶음에 빈 값이 있어 비율을 낼 수 없습니다. 묶은 막대 차트를 쓰세요.');
@@ -323,6 +328,38 @@ function marimekko(c) {
   apart(heads, 0, w, 6).forEach(p => { out += text(p.x, top > 50 ? 17 : 9, p.s, { weight: 700, at: 'middle' }); });
   if (avg != null) { const q = tall ? side + avg * (w - side) : h - avg * (h - top); out += tall ? ruler(q, 0, q, h, '') : ruler(0, q, w, q, ''); out += over; }
   return out + (tall ? line(side, 0, side, h, K.ink, 2) : line(0, h, w, h, K.ink, 2));
+}
+function tanks(c) {
+  const { w, h, e, u } = c, xs = uniq(c.rows.map(r => r[e.x])), all4 = uniq(c.rows.map(r => r[e.series])), main = all4.filter(s => hot(c, s)), find = (x, s) => c.rows.find(r => r[e.x] === x && r[e.series] === s)?.[e.value] ?? 0, small = w < 480;
+  if (main.length !== 1 || xs.length < 2 || xs.length > 7 || all4.length < 2 || all4.length > 4 || c.rows.some(r => !(r[e.value] >= 0) || r[e.value] == null)) return null;
+  const rest = all4.filter(s => s !== main[0]), sums = xs.map(x => total(all4.map(s => find(x, s)))), all = total(sums);
+  if (sums.some(v => !v)) return null;
+  if (small) c.room(360);
+  const wallW = 3, long = w - wallW * 2, share = xs.map((x, i) => find(x, main[0]) / sums[i]), avg = total(xs.map(x => find(x, main[0]))) / all, names = xs.map((x, i) => wrap(x, Math.max(sums[i] / all * long - 6, 34), 13, 800, 2)), head = names.some(l => l.length > 1) ? 56 : 40, foot = 24, H = h - head - foot, y = v => head + H * (1 - v), tone = Object.fromEntries(rest.map((s, i) => [s, ['hatch', 'paper', 'sand'][i]]));
+  if (H < 120 || avg < .12 || avg > .8 || Math.max(...share) > .92 || names.some(l => l.some(s => s.includes('…'))) || xs.some((_, i) => sums[i] / all * long < 15) || total(names.map(l => Math.max(...l.map(s => textWidth(s, 13, 800))) + 5)) > w) return null;
+  c.key(['rose', main[0]], ...rest.map(s => [tone[s], s]), ['red', '평균보다 높이 찬 몫'], ['line-gold', `전체 평균 ${num(avg * 100, '%', 1)}. 칸막이를 빼면 서는 높이`]);
+  const lost = [];
+  let at = wallW, out = '', labels = '', tops = [];
+  xs.forEach((n, i) => {
+    const bw = sums[i] / all * long, cx = at + bw / 2, level = share[i], pct = v => num(v * 100, bw > 40 ? '%' : '', 1, true), wide = s => textWidth(s, 12, 700) + 4 < bw;
+    let base = level;
+    rest.forEach(s => { const v = find(n, s) / sums[i]; if (v) { const a = y(base + v), t = y(base); out += box(at, a, bw, t - a, tone[s], `${n} ${s}|${num(find(n, s), u)} (${num(v * 100, '%')})`); const near = Math.abs((a + t) / 2 - y(avg)) < 13; if (t - a > 15 && wide(pct(v))) labels += text(cx, near ? y(avg) - 16 : (a + t) / 2, pct(v), { size: 12, weight: 600, at: 'middle', halo: tone[s] === 'hatch' }); else lost.push(`${n} ${s} ${num(v * 100, '%', 1)}`); } base += v; });
+    // 물의 겉면은 잔물결로 그린다. 평균을 넘긴 물만 빨갛다
+    const wave = v => { const k = Math.max(2, Math.round(bw / 16)), q = bw / k; return `M${at.toFixed(1)} ${y(v).toFixed(1)}` + Array.from({ length: k }, (_, j) => `q${(q / 4).toFixed(2)} -3 ${(q / 2).toFixed(2)} 0t${(q / 2).toFixed(2)} 0`).join(''); }, water = (v, low, t, s) => `<path d="${wave(v)}V${y(low).toFixed(1)}H${at.toFixed(1)}Z" fill="${K[t]}"${tip(s)}/>`;
+    out += water(level, 0, 'rose', `${n} ${main[0]}|${num(find(n, main[0]), u)} (${num(level * 100, '%')})`) + (level > avg + 1e-9 ? water(level, avg, 'red', `${n} ${main[0]}|평균보다 ${gap((level - avg) * 100, '%', 1)}`) : '') + `<path d="${wave(level)}" fill="none" stroke="${K.red}" stroke-width="2" pointer-events="none"/>`;
+    const s = pct(level), fs = [20, 15, 13].find(q => textWidth(s, q, 800) + 9 < bw) ?? 12; if (textWidth(s, fs, 800) + 3 < bw) labels += text(cx, y(Math.min(level, avg) / 2), s, { size: fs, weight: 800, at: 'middle' });
+    else lost.push(`${n} ${main[0]} ${num(level * 100, '%', 1)}`);
+    tops.push({ x: cx, l: names[i], p: num(sums[i] / all * 100, '%', 0), w: Math.max(...names[i].map(q => textWidth(q, 13, 800)), textWidth(num(sums[i] / all * 100, '%', 0), 13, 600)) });
+    at += bw;
+    if (i < xs.length - 1) out += line(at, y(1), at, y(0), K.ink, 2);
+  });
+  if (lost.length) c.key(['note', lost.slice(0, 6).join(', ') + (lost.length > 6 ? ` 외 ${lost.length - 6}개` : '')]);
+  // 비중이 가장 높은 칸이 넓으면 평균과의 차이를 물 안에 적는다
+  const best = share.indexOf(Math.max(...share)), bx = wallW + total(sums.slice(0, best)) / all * long, bwBest = sums[best] / all * long, extra = `평균보다 ${gap((share[best] - avg) * 100, '%')}`.replace(/\d+\.\d+/, m => (+m).toFixed(1));
+  if (bwBest > textWidth(extra, 13, 700) + 10 && avg * H / 2 > 34) labels += text(bx + bwBest / 2, y(avg / 2) + 20, extra, { weight: 700, at: 'middle' });
+  return out + ruler(0, y(avg), w, y(avg), '') + `<path d="${points([[1.5, y(1) - 6], [1.5, y(0) + 1.5], [w - 1.5, y(0) + 1.5], [w - 1.5, y(1) - 6]])}" fill="none" stroke="${K.ink}" stroke-width="4" stroke-linejoin="round"/>` + labels
+    + apart(tops, 0, w, 4).map(p => text(p.x, head - 26 - (p.l.length - 1) * 8, p.l, { weight: 800, at: 'middle' }) + text(p.x, head - 9, p.p, { weight: 600, at: 'middle' })).join('')
+    + text(0, y(0) + 14, `칸의 폭은 ${e.x}별 ${e.value}`, { size: 12, fill: K.sub });
 }
 function bubble(c) {
   const tall = c.w < 480, rows = filled(c, [c.e.x, c.e.y, c.e.size], c.e.label).sort((a, b) => b[c.e.size] - a[c.e.size]), book = tall ? roster(rows.map((q, i) => ({ n: i + 1, s: q[c.e.label], v: num(q[c.e.size]), on: hot(c, q[c.e.label]) })), c.w) : null, whole = c.h, tiny = [];

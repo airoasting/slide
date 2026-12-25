@@ -1,12 +1,13 @@
 <!doctype html>
+<!-- 직접 고칠 때: 글은 화면에 보이는 문장을 찾아 바꾼다. 제목은 40자까지다. 차트 숫자는 DATA에서 바꾸고, 제목과 부제의 숫자는 따로 바꾼다. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>스타트업 실적 발표 - AI ROASTING</title>
+<title>분기 실적 이사회 보고</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
-:root { --hanji: #F5EEEC; --daechu: #2E1512; --dusk: #6E4A41; --hong: #A3231A; --namu: #7A4A2C; --namu-dk: #57301A; --namu-lt: #DDB892; --gyeol: #D9C6BE; --paper: #FCF8F6; --gulkkol: 'Pretendard Variable', Pretendard, -apple-system, system-ui, sans-serif; }
+:root { --hanji: #F5EEEC; --daechu: #2E1512; --dusk: #6E4A41; --hong: #A3231A; --namu: #7A4A2C; --namu-dk: #57301A; --namu-lt: #DDB892; --gyeol: #D9C6BE; --paper: #FCF8F6; --gulkkol: 'Pretendard Variable', Pretendard, SL Malgun, -apple-system, system-ui, sans-serif; }
 *, *::before, *::after { padding: 0; margin: 0; box-sizing: border-box; }
 body { background: var(--hanji); color: var(--daechu); font-family: var(--gulkkol); font-variant-numeric: tabular-nums; word-break: keep-all; overflow: hidden; }
 .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; background: var(--hanji); overflow: hidden; }
@@ -14,10 +15,10 @@ body { background: var(--hanji); color: var(--daechu); font-family: var(--gulkko
 .meori { position: absolute; left: 5cqw; right: 5cqw; top: 7.2cqh; height: 13.6cqh; }
 .gyeolron { position: absolute; left: 0; top: 0; font-size: 2.85cqw; line-height: 1.18; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
 .gijun { position: absolute; left: 0; bottom: 0; font-size: 1.5cqw; line-height: 1.3; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap; }
-.kkoji { position: absolute; left: 5cqw; right: 5cqw; top: 3.1cqh; display: flex; justify-content: space-between; font-size: 0.95cqw; font-weight: 600; color: var(--dusk); }
+.kkoji { position: absolute; left: 5cqw; right: 5cqw; top: 3.1cqh; display: flex; justify-content: space-between; font-size: 1cqw; font-weight: 600; color: var(--dusk); }
 .pan { position: absolute; left: 5cqw; right: 5cqw; top: 26cqh; bottom: 9.8cqh; }
 .pan > svg, .geopan > svg { display: block; width: 100%; height: 100%; }
-.geunge { position: absolute; left: 5cqw; right: 20cqw; bottom: 3.6cqh; font-size: 0.75cqw; line-height: 1.5; color: var(--dusk); }
+.geunge { position: absolute; left: 5cqw; right: 20cqw; bottom: 3.6cqh; font-size: 0.9cqw; line-height: 1.4; color: var(--dusk); }
 svg text { font-family: var(--gulkkol); fill: var(--daechu); font-weight: 600; }
 svg text.jin { font-weight: 800; }
 svg text.heu { fill: var(--dusk); }
@@ -27,20 +28,23 @@ svg text.saegim { fill: var(--hanji); font-weight: 700; }
 .pyoje { position: absolute; left: 5cqw; right: 5cqw; top: 5.2cqh; }
 .pyoje .nugu { display: flex; justify-content: space-between; font-size: 1.15cqw; font-weight: 600; color: var(--dusk); }
 .pyoje h1 { margin-top: 2.6cqh; font-size: 5.6cqw; line-height: 1.1; font-weight: 900; letter-spacing: -0.045em; white-space: nowrap; }
-.pyoje p { margin-top: 1.6cqh; font-size: 1.6cqw; font-weight: 700; letter-spacing: -0.015em; }
+.pyoje p { margin-top: 1.6cqh; display: flex; justify-content: space-between; align-items: baseline; font-size: 1.6cqw; font-weight: 700; letter-spacing: -0.015em; }
+.pyoje p b { font-weight: 700; }
+.pyoje p span { font-size: 1.1cqw; font-weight: 600; color: var(--dusk); }
 .jangbu { display: grid; grid-template-rows: 6.6cqh; grid-auto-rows: 1fr; height: 100%; }
-.jangbu .jul { display: grid; grid-template-columns: 17cqw 17cqw 15cqw 14cqw 14cqw 13cqw; align-items: center; border-top: 1px solid var(--gyeol); }
-.jangbu .jul:first-child { border-top: 0; font-size: 1cqw; font-weight: 600; color: var(--dusk); }
-.jangbu .jul svg { height: 13.2cqh; width: auto; display: block; }
+.jangbu .jul { display: grid; grid-template-columns: 15cqw 15cqw 21cqw 12.5cqw 17.5cqw 9cqw; align-items: center; border-top: 1px solid var(--gyeol); }
+.jangbu .jul:first-child { border-top: 0; font-size: 1.125cqw; font-weight: 600; color: var(--dusk); }
+.jangbu .jul svg { width: 12.4cqw; height: auto; display: block; }
+.jangbu .jul svg text { font-size: 27px; font-weight: 700; fill: var(--dusk); text-anchor: middle; }
 .jangbu .ireum { font-size: 1.6cqw; font-weight: 800; }
-.jangbu .ireum small { display: block; margin-top: 0.4cqh; font-size: 0.98cqw; font-weight: 500; color: var(--dusk); }
-.jangbu .kap { font-size: 3cqw; font-weight: 800; letter-spacing: -0.03em; }
+.jangbu .ireum small { display: block; margin-top: 0.4cqh; font-size: 1.125cqw; font-weight: 500; color: var(--dusk); }
+.jangbu .kap { font-size: 5cqw; line-height: 1; font-weight: 800; letter-spacing: -0.03em; }
 .jangbu .mok { font-size: 1.4cqw; font-weight: 600; }
 .jangbu .pan-jeong { font-size: 1.4cqw; font-weight: 800; }
 .jangbu .mi .kap, .jangbu .mi .pan-jeong, .jangbu .mi .cha { color: var(--hong); }
 .sonik { position: absolute; left: 0; top: 0; bottom: 0; width: 55cqw; display: grid; grid-template-rows: 5.4cqh; grid-auto-rows: 1fr; }
 .sonik div { display: grid; grid-template-columns: 17cqw repeat(4, 9.5cqw); align-items: center; font-size: 1.2cqw; font-weight: 500; border-top: 1px solid var(--gyeol); }
-.sonik div:first-child { border-top: 0; font-size: 1cqw; font-weight: 600; color: var(--dusk); }
+.sonik div:first-child { border-top: 0; font-size: 1.125cqw; font-weight: 600; color: var(--dusk); }
 .sonik span:not(:first-child) { text-align: right; }
 .sonik .deul span:first-child { padding-left: 1.6cqw; }
 .sonik .hap { font-weight: 800; border-top: 2px solid var(--namu); }
@@ -51,25 +55,21 @@ svg text.saegim { fill: var(--hanji); font-weight: 700; }
 .hyeongeum svg { width: 100%; height: 100%; display: block; }
 .wiheom { position: absolute; left: 50cqw; right: 0; top: 0; bottom: 0; display: grid; grid-template-rows: 5.4cqh; grid-auto-rows: 1fr; }
 .wiheom .kan { display: grid; grid-template-columns: 11cqw 1fr; column-gap: 1.4cqw; align-content: center; border-top: 1px solid var(--gyeol); }
-.wiheom .kan:first-child { border-top: 0; font-size: 1cqw; font-weight: 600; color: var(--dusk); }
+.wiheom .kan:first-child { border-top: 0; font-size: 1.125cqw; font-weight: 600; color: var(--dusk); }
 .wiheom b { font-size: 1.45cqw; font-weight: 800; line-height: 1.35; }
 .wiheom p { font-size: 1.2cqw; font-weight: 500; line-height: 1.5; }
 .wiheom p + p { margin-top: 0.7cqh; font-weight: 700; }
 .wiheom i { font-style: normal; font-weight: 600; color: var(--dusk); margin-right: 0.7cqw; }
-.maejeum { position: absolute; left: 5cqw; width: 48cqw; top: 7.2cqh; bottom: 9.8cqh; display: flex; flex-direction: column; }
-.maejeum .nugu { font-size: 1.05cqw; font-weight: 600; color: var(--dusk); }
-.maejeum h2 { margin-top: 2.4cqh; font-size: 3.45cqw; line-height: 1.2; font-weight: 900; letter-spacing: -0.04em; }
-.maejeum .deot { margin-top: 2cqh; font-size: 1.35cqw; line-height: 1.5; font-weight: 600; }
-.angeon { margin-top: 3.4cqh; list-style: none; border-top: 2px solid var(--namu); }
-.angeon li { display: grid; grid-template-columns: 11cqw 14cqw 1fr; align-items: center; height: 11cqh; border-bottom: 1px solid var(--gyeol); font-size: 1.15cqw; font-weight: 500; }
-.angeon b { font-size: 1.35cqw; font-weight: 800; }
-.angeon em { font-style: normal; font-size: 1.75cqw; font-weight: 800; letter-spacing: -0.02em; }
-.nalja { margin-top: auto; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; }
-.nalja dt { font-size: 1.25cqw; font-weight: 800; }
-.nalja dd { margin-top: 0.6cqh; font-size: 1.1cqw; font-weight: 500; }
+.hyeonpan { position: absolute; left: 5cqw; right: 5cqw; top: 4.6cqh; color: var(--hanji); }
+.hyeonpan p { font-size: 1.15cqw; font-weight: 600; }
+.hyeonpan h2 { margin-top: 1.8cqh; font-size: 3cqw; line-height: 1.2; font-weight: 800; letter-spacing: -0.035em; white-space: nowrap; }
 @media print { html, body { height: auto; overflow: visible; background: none; } .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1; visibility: visible; container-type: size; break-after: page; } .slide:last-of-type { break-after: auto; } }
 </style>
 <style id="sl-169">
+  /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @media (max-height: 500px) { html.sl-scroll { --sl-pad: 4px !important; } }
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
      슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
   html, body { height: 100%; }
@@ -111,13 +111,40 @@ svg text.saegim { fill: var(--hanji); font-weight: 700; }
   function fit() {
     var w = root.clientWidth || innerWidth, h = innerHeight;
     var k = Math.min(w / 1600, h / 900);
-    var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+    var side = lim(12, w * 0.04, 56), pad = h < 500 ? 4 : lim(16, w * 0.04, 56);
     var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
     root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
     root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
   }
   fit();
   addEventListener('resize', fit);
+})();
+</script>
+<style id="sl-lang">
+  /* 다른 언어 (slide-library 공통). <html lang>을 ja나 zh-CN으로 바꾸면 한자가 있는 글꼴과 그 언어의 줄바꿈을 쓴다. */
+  .sl-frame:lang(ja), .sl-frame:lang(ja) * { font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif !important; word-break: normal !important; line-break: strict; }
+  .sl-frame:lang(zh), .sl-frame:lang(zh) * { font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif !important; word-break: normal !important; line-break: strict; }
+  @supports (word-break: auto-phrase) { .sl-frame:lang(ja), .sl-frame:lang(ja) * { word-break: auto-phrase !important; } }
+</style>
+<script id="sl-lang-js">
+/* 조작 바와 화면 낭독기의 말 (slide-library 공통). <html lang>을 따른다. */
+window.slWord = (function () {
+  var all = {
+    ko: { bar: '슬라이드 조작', prev: '이전 슬라이드', prevTip: '이전 (←)', next: '다음 슬라이드', nextTip: '다음 (→)', full: '전체화면', fullTip: '전체화면 (F)', slide: '슬라이드', chart: '차트 값: ' },
+    en: { bar: 'Slide controls', prev: 'Previous slide', prevTip: 'Previous (←)', next: 'Next slide', nextTip: 'Next (→)', full: 'Full screen', fullTip: 'Full screen (F)', slide: 'slide', chart: 'Chart values: ' },
+    ja: { bar: 'スライドの操作', prev: '前のスライド', prevTip: '前へ (←)', next: '次のスライド', nextTip: '次へ (→)', full: '全画面表示', fullTip: '全画面表示 (F)', slide: 'スライド', chart: 'グラフの値: ' },
+    zh: { bar: '幻灯片控制', prev: '上一张', prevTip: '上一张 (←)', next: '下一张', nextTip: '下一张 (→)', full: '全屏', fullTip: '全屏 (F)', slide: '幻灯片', chart: '图表数值: ' }
+  };
+  var lang = (document.documentElement.lang || 'ko').slice(0, 2), w = all[lang] || all.en;
+  if (lang !== 'ko') document.addEventListener('DOMContentLoaded', function () {
+    [['.sl-nav', 'bar'], ['.sl-nav-prev', 'prev', 'prevTip'], ['.sl-nav-next', 'next', 'nextTip'], ['.sl-fs-btn', 'full', 'fullTip']].forEach(function (a) {
+      var e = document.querySelector(a[0]);
+      if (!e) return;
+      e.setAttribute('aria-label', w[a[1]]);
+      if (a[2]) e.title = w[a[2]];
+    });
+  });
+  return w;
 })();
 </script>
 </head>
@@ -128,70 +155,89 @@ svg text.saegim { fill: var(--hanji); font-weight: 700; }
   <div class="pyoje">
     <div class="nugu"><span>아침저울 주식회사</span><span>정기 이사회, 2026년 10월 22일 목요일</span></div>
     <h1>2026년 3분기 실적과 4분기 계획</h1>
-    <p>3분기 매출은 1,286,437,250원으로 분기 목표 12억 4,000만 원의 103.7%를 달성함</p>
+    <p><b>3분기 매출은 12억 8,600만 원으로 목표를 3.7% 넘겼으나 유료 매장은 목표보다 120곳 모자람</b><span>가름대에 붙은 알만 셈: 위 알 1개 = 5, 아래 알 1개 = 1</span></p>
   </div>
 </section>
 <section class="slide" data-id="summary">
   <div class="kkoji"><span>핵심 요약</span><span>아침저울 2026년 3분기 이사회</span></div>
-  <header class="meori"><h2 class="gyeolron" data-hd="title">핵심 지표 4개 중 유료 매장만 3분기 목표에 미달함</h2><p class="gijun" data-hd="sub">핵심 지표 4개의 실적과 분기 목표(2026년 9월 30일 기준)</p></header>
+  <header class="meori"><h2 class="gyeolron" data-hd="title">유료 매장이 목표보다 120곳 모자라고 나머지 지표 3개는 달성함</h2><p class="gijun" data-hd="sub">핵심 지표 4개의 실적과 분기 목표(2026년 9월 30일 기준)</p></header>
   <div class="pan" data-hd="body"><div class="jangbu" id="g-summary"></div></div>
-  <p class="geunge">주: 주판은 가름대에 붙은 알만 셈. 위 알 1개는 5, 아래 알 1개는 1임. 영업손실은 목표보다 작을수록 좋음.<br>출처: 아침저울 재무팀 3분기 결산(감사 전), 고객 관리 시스템 매장 원장</p>
+  <p class="geunge">주: 가름대에 붙은 알만 셈. 위 알 1개는 5, 아래 알 1개는 1임.<br>출처: 재무팀 3분기 결산(감사 전), 고객 관리 시스템 매장 원장</p>
 </section>
 <section class="slide" data-id="trend">
   <div class="kkoji"><span>매출 추이</span><span>아침저울 2026년 3분기 이사회</span></div>
-  <header class="meori"><h2 class="gyeolron" data-hd="title">3분기 매출은 1년 전보다 58.4% 늘어난 12억 8,600만 원임</h2><p class="gijun" data-hd="sub">분기별 매출과 직전 분기 대비 증감률(백만 원, 2025년 3분기~2026년 3분기)</p></header>
+  <header class="meori"><h2 class="gyeolron" data-hd="title">3분기 매출이 1년 전보다 58.4% 늘어 12억 8,600만 원을 기록함</h2><p class="gijun" data-hd="sub">분기별 매출과 직전 분기 대비 증감률(백만 원, 2025년 3분기~2026년 3분기)</p></header>
   <div class="pan" data-hd="body"><svg id="g-trend" viewBox="0 0 1440 578" role="img" aria-label="분기별 매출을 알 더미 높이로 비교한 그림"></svg></div>
-  <p class="geunge">주: 백만 원 미만은 반올림함. 맨 위 알은 남은 금액만큼만 그림.<br>출처: 아침저울 재무팀 분기 결산 원장</p>
+  <p class="geunge">주: 맨 위 알은 남은 금액만큼만 그림.<br>출처: 재무팀 분기 결산 원장</p>
 </section>
 <section class="slide" data-id="mix">
   <div class="kkoji"><span>매출 증가 내역</span><span>아침저울 2026년 3분기 이사회</span></div>
-  <header class="meori"><h2 class="gyeolron" data-hd="title">매출 증가분 1억 4,400만 원 중 9,400만 원이 구독료임</h2><p class="gijun" data-hd="sub">매출 항목별 직전 분기 대비 증감(백만 원, 2026년 2분기와 3분기 비교)</p></header>
+  <header class="meori"><h2 class="gyeolron" data-hd="title">늘어난 매출 1억 5,400만 원 중 9,400만 원이 구독료에서 나옴</h2><p class="gijun" data-hd="sub">매출 항목별 직전 분기 대비 증감(백만 원, 2026년 2분기와 3분기 비교)</p></header>
   <div class="pan" data-hd="body"><svg id="g-mix" viewBox="0 0 1440 578" role="img" aria-label="매출 항목별 증감을 줄에 밀어 놓은 알로 그린 그림"></svg></div>
-  <p class="geunge">주: 도입 서비스는 신규 매장의 초기 설정과 교육 매출임.<br>출처: 아침저울 재무팀 분기 결산 원장</p>
+  <p class="geunge">주: 구독료와 발주 수수료의 증가분 합이 1억 5,400만 원이고, 도입 서비스(신규 매장 설정과 교육) 감소분 1,000만 원을 빼면 1억 4,400만 원 늘어남.<br>출처: 재무팀 분기 결산 원장</p>
 </section>
 <section class="slide" data-id="churn">
   <div class="kkoji"><span>매장 해지 원인</span><span>아침저울 2026년 3분기 이사회</span></div>
   <header class="meori"><h2 class="gyeolron" data-hd="title">입력 불편으로 해지한 매장이 64곳에서 38곳으로 줄어듦</h2><p class="gijun" data-hd="sub">해지 사유별 유료 매장 수(곳, 2026년 2분기와 3분기)</p></header>
   <div class="pan" data-hd="body"><svg id="g-churn" viewBox="0 0 1440 578" role="img" aria-label="해지 매장 한 곳을 알 한 개로 센 그림"></svg></div>
-  <p class="geunge">주: 영수증 자동 입력은 7월 6일에 적용함. 해지 감소와의 인과는 따로 확인하지 않음. 해지율은 분기 초 유료 매장 대비임.<br>출처: 아침저울 고객팀 해지 접수 기록(매장당 대표 사유 1건)</p>
+  <p class="geunge">주: 영수증 자동 입력은 7월 6일에 적용했으나 해지 감소와의 인과는 미확인임. 해지율은 분기 초 유료 매장 대비임.<br>출처: 고객팀 해지 접수 기록(매장당 대표 사유 1건)</p>
 </section>
 <section class="slide" data-id="supplier">
   <div class="kkoji"><span>공급사 계약</span><span>아침저울 2026년 3분기 이사회</span></div>
-  <header class="meori"><h2 class="gyeolron" data-hd="title">공급사 계약 부족분 24곳 중 10곳이 수산 품목임</h2><p class="gijun" data-hd="sub">품목별 공급사 계약 수와 3분기 목표까지 남은 수(곳, 2026년 9월 30일 기준)</p></header>
+  <header class="meori"><h2 class="gyeolron" data-hd="title">목표보다 모자란 공급사 24곳 중 10곳이 수산 품목에 몰림</h2><p class="gijun" data-hd="sub">품목별 공급사 계약 수와 3분기 목표까지 남은 수(곳, 2026년 9월 30일 기준)</p></header>
   <div class="pan" data-hd="body"><svg id="g-supplier" viewBox="0 0 1440 578" role="img" aria-label="품목별 계약 공급사와 남은 공급사를 알로 센 그림"></svg></div>
-  <p class="geunge">출처: 아침저울 공급사팀 계약 대장</p>
+  <p class="geunge">출처: 공급사팀 계약 대장</p>
 </section>
 <section class="slide" data-id="pnl">
   <div class="kkoji"><span>손익</span><span>아침저울 2026년 3분기 이사회</span></div>
-  <header class="meori"><h2 class="gyeolron" data-hd="title">영업손실은 한 분기 만에 7,900만 원 줄어든 1억 8,400만 원임</h2><p class="gijun" data-hd="sub">항목별 손익과 직전 분기 대비 증감(백만 원, 2026년 2분기와 3분기)</p></header>
+  <header class="meori"><h2 class="gyeolron" data-hd="title">3분기 영업손실이 한 분기 만에 7,900만 원 줄어 1억 8,400만 원이 됨</h2><p class="gijun" data-hd="sub">항목별 손익과 직전 분기 대비 증감(백만 원, 2026년 2분기와 3분기)</p></header>
   <div class="pan" data-hd="body"><div class="sonik" id="g-table"></div><div class="gyeot"><svg id="g-loss" viewBox="0 0 480 578" role="img" aria-label="주판에 놓은 2분기 영업손실 263과 3분기 영업손실 184"></svg></div></div>
-  <p class="geunge">주: 증감과 비중은 백만 원으로 반올림한 금액으로 계산함.<br>출처: 아침저울 재무팀 분기 결산 원장(감사 전)</p>
+  <p class="geunge">주: 증감과 비중은 백만 원으로 반올림한 금액으로 계산함.<br>출처: 재무팀 분기 결산 원장(감사 전)</p>
 </section>
 <section class="slide" data-id="plan">
   <div class="kkoji"><span>4분기 계획</span><span>아침저울 2026년 3분기 이사회</span></div>
-  <header class="meori"><h2 class="gyeolron" data-hd="title">수산 공급사 10곳 계약은 12월 4일까지 완료할 계획임</h2><p class="gijun" data-hd="sub">4분기 과제별 주간 일정과 예상 매출 증가분(백만 원, 2026년 10월 26일~12월 31일)</p></header>
+  <header class="meori"><h2 class="gyeolron" data-hd="title">부족한 수산 공급사 10곳은 12월 4일까지 계약할 계획임</h2><p class="gijun" data-hd="sub">4분기 과제별 주간 일정과 예상 매출 증가분(백만 원, 2026년 10월 26일~12월 31일)</p></header>
   <div class="pan" data-hd="body"><svg id="g-plan" viewBox="0 0 1440 578" role="img" aria-label="과제별 진행 주를 알로 놓은 일정표"></svg></div>
-  <p class="geunge">주: 예상 매출 증가분은 3분기 매출 1,286백만 원 대비이며 4분기 목표 1,420백만 원과의 차이를 과제별로 나눈 추정치임.<br>출처: 아침저울 경영기획팀 4분기 실행 계획안</p>
+  <p class="geunge">주: 예상 매출 증가분은 4분기 목표와 3분기 매출의 차이를 과제별로 나눈 추정치임.<br>출처: 경영기획팀 4분기 실행 계획안</p>
+</section>
+<section class="slide" data-id="outlook">
+  <div class="kkoji"><span>4분기 손익 전망</span><span>아침저울 2026년 3분기 이사회</span></div>
+  <header class="meori"><h2 class="gyeolron" data-hd="title">채용과 마케팅을 먼저 늘려 4분기 영업손실이 1억 8,700만 원으로 커질 전망임</h2><p class="gijun" data-hd="sub">매출에 따른 4분기 영업손실 전망(백만 원, 3분기 실적과 비교)</p></header>
+  <div class="pan" data-hd="body"><svg id="g-outlook" viewBox="0 0 1440 578" role="img" aria-label="영업손실이 3분기 184에서 4분기 계획 187, 매출이 늘지 않으면 281이 됨을 주판 세 개로 비교한 그림"></svg></div>
+  <p class="geunge">주: 매출총이익률은 3분기와 같은 70%로 봄. 손익분기 매출 = 영업비용 1,181 ÷ 70% = 1,687. 매출 분기 증가율 12%는 최근 4개 분기 증가율(11.5~12.6%) 안의 값임.<br>출처: 재무팀 분기 결산 원장, 경영기획팀 4분기 실행 계획안</p>
 </section>
 <section class="slide" data-id="risk">
   <div class="kkoji"><span>자금과 위험</span><span>아침저울 2026년 3분기 이사회</span></div>
-  <header class="meori"><h2 class="gyeolron" data-hd="title">월 현금 유출이 두 배가 되면 운영 가능 기간은 15개월임</h2><p class="gijun" data-hd="sub">월 현금 유출별 운영 가능 개월 수(현금 25억 2,000만 원, 2026년 9월 30일 기준)</p></header>
+  <header class="meori"><h2 class="gyeolron" data-hd="title">월 현금 유출이 두 배가 되면 운영 기간이 15개월로 줄어 하한 18개월에 못 미침</h2><p class="gijun" data-hd="sub">월 현금 유출별 운영 가능 개월 수(현금 25억 2,000만 원, 2026년 9월 30일 기준)</p></header>
   <div class="pan" data-hd="body"><div class="hyeongeum"><svg id="g-cash" viewBox="0 0 736 578" role="img" aria-label="월 유출별 운영 가능 개월 수를 알로 쌓은 그림"></svg></div><div class="wiheom" id="g-risk"></div></div>
-  <p class="geunge">주: 운영 가능 기간은 현금 잔액을 월 순유출로 나눈 값임. 추가 투자 유치는 포함하지 않음.<br>출처: 아침저울 재무팀 자금 계획, 이사회 자금 운용 기준</p>
+  <p class="geunge">주: 운영 가능 기간은 현금 잔액을 월 순유출로 나눈 값이며 추가 투자 유치는 뺌.<br>출처: 재무팀 자금 계획, 이사회 자금 운용 기준</p>
 </section>
 <section class="slide" data-id="close" data-hd-skip>
-  <div class="geopan"><svg id="g-close" viewBox="0 0 1600 900" role="img" aria-label="네 자리 주판에 4분기 매출 목표 1,420백만 원을 놓은 그림"></svg></div>
-  <div class="maejeum">
-    <p class="nugu">의결 요청</p>
-    <h2>4분기 매출 목표<br>14억 2,000만 원의 승인을 요청함</h2>
-    <p class="deot">목표를 달성하면 2026년 매출은 48억 6,600만 원으로 연간 목표 48억 원의 101.4%임</p>
-    <ul class="angeon" id="g-agenda"></ul>
-    <dl class="nalja" id="g-dates"></dl>
-  </div>
-  <p class="geunge">주: 영업비용 증액분은 인건비 5,800만 원, 마케팅비 2,700만 원, 기타 비용 1,200만 원임.<br>출처: 아침저울 경영기획팀 4분기 실행 계획안, 재무팀 분기 결산 원장</p>
+  <div class="geopan"><svg id="g-close" viewBox="0 0 1600 900" role="img" aria-label="4분기 영업비용 11억 8,100만 원 가운데 이번에 요청하는 증액 9,700만 원을 붉은 알로 놓은 그림"></svg></div>
+  <div class="hyeonpan"><p>의결 요청</p><h2>오늘 이사회에 4분기 영업비용 11억 8,100만 원의 승인을 요청함</h2></div>
+  <p class="geunge">주: 영업비용 증액분은 인건비 5,800만 원, 마케팅비 2,700만 원, 기타 비용 1,200만 원임. 매출 목표를 달성하면 2026년 매출은 48억 6,600만 원으로 연간 목표의 101.4%가 됨.<br>출처: 경영기획팀 4분기 실행 계획안, 재무팀 분기 결산 원장</p>
 </section>
 </div>
 <script>
+/* 그림의 좌표와 크기가 숫자가 아니면 0으로 둔다. 너비와 높이는 음수가 될 수 없다. */
+function sane(k, v) { if (/href$/.test(k)) return v; if (/NaN|Infinity/.test(v)) v = String(v).replace(/-?(NaN|Infinity)/g, '0'); return /^(width|height|r|rx|ry)$/.test(k) && parseFloat(v) < 0 ? 0 : v; }
+/* 장 넘김: 화살표, 스페이스, PageUp과 PageDown, Home과 End, 무대 좌우 누르기 */
+(function pager() {
+  const stage = document.querySelector('.sl-frame'), pages = Array.from(stage.querySelectorAll('.slide'));
+  const last = pages.length - 1, typing = 'input, textarea, select, [contenteditable="true"]';
+  let at = 0;
+  window.showSlide = n => { at = Math.min(last, Math.max(0, n)); pages.forEach((p, k) => p.classList.toggle('active', k === at)); };
+  const jump = { ArrowRight: () => at + 1, ArrowDown: () => at + 1, PageDown: () => at + 1, ' ': () => at + 1, ArrowLeft: () => at - 1, ArrowUp: () => at - 1, PageUp: () => at - 1, Home: () => 0, End: () => last };
+  document.addEventListener('keydown', ev => {
+    if (!jump[ev.key] || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest?.(typing)) return;
+    if (ev.key === ' ' && ev.target.closest?.('button, a')) return;
+    ev.preventDefault(); window.showSlide(jump[ev.key]());
+  });
+  stage.addEventListener('click', ev => {
+    if (ev.target.closest('.sl-fs, a, button, [role="button"], ' + typing)) return;
+    const box = stage.getBoundingClientRect(); window.showSlide(at + (ev.clientX > box.left + box.width / 2 ? 1 : -1));
+  });
+})();
 /* 숫자 원장. 단위는 따로 적지 않으면 백만 원이다. 그림의 알 개수와 표의 값은 모두 여기에서 나온다. */
 const DATA = {
   /* 여러 그림이 함께 쓰는 기간과 대상 이름 */
@@ -218,29 +264,103 @@ const DATA = {
     ['수산 공급사<br>계약 지연', '12월 4일 기준 계약 7곳 미만', '산지 직거래 대신 지역 도매상 계약으로 바꿈'],
     ['인건비<br>먼저 증가', '10~11월 누적 매출 9억 3,000만 원 미만', '채용 6명 중 3명의 입사를 2027년 1분기로 미룸']
   ],
+  outlook: {
+    margin: 0.7, focus: 1, unit: '백만 원', lossName: '영업손실', profitName: '영업이익',
+    cases: [['3분기 실적', 1286, 1084], ['4분기 계획', 1420, 1181], ['매출이 늘지 않으면', 1286, 1181]],
+    even: ['손익분기 매출', '이 비용을 유지하고 매출이 분기마다 12%씩 늘면 2027년 2분기에 1,781이 되어 흑자로 바뀜']
+  },
+  /* 의결 안건. [이름, 이미 있는 몫, 더할 몫, 값 글, 설명, 알의 단위]. 알의 개수가 값이고 focus 줄의 더할 몫만 붉다. */
   close: {
-    target: 1420,
-    agenda: [['매출 목표', '14억 2,000만 원', '3분기보다 10.4% 많음'], ['영업비용', '11억 8,100만 원', '3분기보다 9,700만 원 많음'], ['채용 인원', '6명', '3명은 11월 매출 확인 후 확정함']],
+    focus: 1, legend: ['3분기 실적', '이번에 승인을 요청하는 몫', '4분기에 새로 채울 몫'],
+    agenda: [['매출 목표', 12.86, 1.34, '14억 2,000만 원', '3분기보다 1억 3,400만 원 많음', '알 1개 = 1억 원'], ['영업비용', 10.84, 0.97, '11억 8,100만 원', '3분기보다 9,700만 원 많음', '알 1개 = 1억 원'], ['채용 인원', 0, 6, '6명', '3명은 11월 매출을 확인한 뒤 채용', '알 1개 = 1명']],
     dates: [['11월 2일 월요일', '1차 채용 3명 공고'], ['12월 4일 금요일', '수산 공급사 계약 점검'], ['2027년 1월 21일 목요일', '4분기 실적 이사회 보고']]
+  },
+  /* 그림 안에 찍히는 말. 왼쪽은 이름표이므로 두고, 오른쪽만 주제에 맞게 바꾼다. */
+  words: {
+    '초과': '초과', '영업이익': '영업이익', '같음': '같음', '비율 없음': '비율 없음', '(반올림)': '(반올림)', '이전': '이전', '이번': '이번', '십억': '십억', '억': '억', '천만': '천만', '백만': '백만', '십만': '십만', '만': '만', '천': '천', '백': '백', '십': '십', '일': '일',
+    '지표': '지표', '주판에 놓은 실적': '주판에 놓은 실적', '실적': '실적', '목표': '목표', '목표와 차이': '목표와 차이', '판정': '판정', ', ': ', ', '자료 없음': '자료 없음', '이내': '이내', '확인 필요': '확인 필요', '달성': '달성', '미달': '미달',
+    '대비': '대비', '알 1개': '알 1개', '백만 원': '백만 원', '증감': '증감', '비중': '비중', '백만 원, 5개마다 띄움. 속이 빈 알은 감소분': '백만 원, 5개마다 띄움. 속이 빈 알은 감소분', '해지': '해지', '해지율': '해지율',
+    '막대 1개에 10': '막대 1개에 10', '유료': '유료', '신규': '신규', '채운 알 1개 = 계약한': '채운 알 1개 = 계약한', '빈 알 1개 = 목표까지 남은 1': '빈 알 1개 = 목표까지 남은 1', '계약 / 목표': '계약 / 목표', '달성률': '달성률',
+    '부족': '부족', '합계': '합계', '계약, 목표': '계약, 목표', '매출': '매출', '매출원가': '매출원가', '매출총이익': '매출총이익', '인건비': '인건비', '마케팅비': '마케팅비', '기타 비용': '기타 비용', '영업비용 합계': '영업비용 합계',
+    '영업손익': '영업손익', '항목': '항목', '매출 대비': '매출 대비', '영업손실': '영업손실', '과제와 담당': '과제와 담당', '예상 매출 증가분': '예상 매출 증가분', '완료': '완료',
+    '알 1개 = 진행하는 한 주(월요일 날짜 표시), 마지막 알 = 완료하는 주': '알 1개 = 진행하는 한 주(월요일 날짜 표시), 마지막 알 = 완료하는 주', '개월': '개월', '월': '월', '백만 원 유출': '백만 원 유출', '이사회 하한': '이사회 하한',
+    '위험': '위험', '확인 기준과 대응': '확인 기준과 대응', '기준': '기준', '대응': '대응', '영업비용': '영업비용'
   }
 };
-
+/* 그림 안의 말은 DATA.words에서 찾고, 없으면 이름표를 그대로 쓴다. */
+/* 다른 언어: 한자와 가나는 넓게 센다. kan은 글의 길이를 한글 글자 수로 어림하고, tomak은 줄을 나눌 토막과 잇는 글자를 돌려준다(일본어와 중국어는 낱말 단위, 구두점과 숫자 뒤 단위는 앞에 붙인다). */
+const HANJA = /[\u3000-\u9fff\uf900-\ufaff\uff00-\uff60]/;
+const kan = t => { t = String(t); return HANJA.test(t) ? [...t].reduce((n, c) => n + (HANJA.test(c) ? 1.15 : 0.72), 0) : /[가-힣]/.test(t) || !/[A-Za-z]{3}/.test(t) ? t.length : t.length * 0.72; };
+const tomak = t => {
+  t = String(t); if (!HANJA.test(t)) return [t.split(' '), ' '];
+  const cut = window.Intl && Intl.Segmenter ? [...new Intl.Segmenter(document.documentElement.lang || 'ja', { granularity: 'word' }).segment(t)].map(s => s.segment) : [...t];
+  return [cut.reduce((a, w) => { const k = a.length - 1; if (k >= 0 && (/^[\s、。，．・：；！？）」』】％%),.:;!?ーぁぃぅぇぉっゃゅょァィゥェォッャュョ々]/.test(w) || /[\d（「『【(]$/.test(a[k]))) a[k] += w; else a.push(w); return a; }, []), ''];
+};
+/* 다른 언어로 만든 덱에서만 돈다. 앞 이름표가 길어져 같은 줄의 다음 글에 닿으면 앞 글의 실제 폭만큼 뒤 글을 밀고, 자리가 없으면 두 글을 14px까지 함께 줄인다. */
+function bikida() {
+  document.querySelectorAll('.slide').forEach(slide => {
+    const F = slide.getBoundingClientRect(), u = F.width / 1600; if (!u) return;
+    /* 긴 제목이 점검에서 왼쪽 위로 옮겨졌으면 제자리로 돌리고, 장 밖으로 나가면 글자를 줄인다 */
+    slide.querySelectorAll('h1, h2, [data-hd="title"]').forEach(h => { h.style.removeProperty('translate'); const g = document.createRange(); g.selectNodeContents(h); const q = g.getBoundingClientRect(), room = F.right - 56 * u - q.left; if (q.width > room && room > 0) h.style.fontSize = parseFloat(getComputedStyle(h).fontSize) * Math.max(0.55, room / q.width) / F.width * 100 + 'cqw'; });
+    const box = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }, seen = new Set(), all = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT); let n;
+    while ((n = all.nextNode())) { const e = n.parentNode.closest('svg text') || n.parentNode; if (n.data.trim() && !e.closest('h1, h2, style, script, [data-hd="title"], [aria-hidden="true"] .bead') && getComputedStyle(e).writingMode === 'horizontal-tb') seen.add(e); }
+    seen.forEach(e => { if (/^translate\([^)]*\) $/.test(e.getAttribute('transform') || '')) e.removeAttribute('transform'); }); /* 점검이 안쪽으로 옮긴 글자는 제자리로 돌려놓고 크기로 맞춘다 */
+    const list = [...seen], isSvg = e => !!e.ownerSVGElement, small = (e, k) => { const z = parseFloat(getComputedStyle(e).fontSize), m = isSvg(e) ? e.getScreenCTM().a : 1, next = Math.max(14 * u, z * m * k); if (next >= z * m) return false; e.style.fontSize = isSvg(e) ? next / m + 'px' : next / F.width * 100 + 'cqw'; return true; };
+    for (let turn = 0; turn < 12; turn++) {
+      let hit = 0; const R = list.map(box);
+      for (let i = 0; i < list.length; i++) for (let j = 0; j < list.length; j++) {
+        const a = R[i], b = R[j], A = list[i], B = list[j];
+        if (i === j || !a.width || !b.width || a.left > b.left || a.left === b.left && i > j || A.contains(B) || B.contains(A)) continue;
+        const tallest = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top), lap = a.right + 6 * u - b.left; if (tallest < Math.min(a.height, b.height) * 0.45 || lap <= 0.5 || a.right - b.left < -5 * u) continue;
+        const anchor = getComputedStyle(B).textAnchor; let room = 0;
+        if (isSvg(B) && anchor === 'start' && !B.hasAttribute('transform') && B.hasAttribute('x')) { const end = R.reduce((m, c, k) => k !== j && k !== i && c.width && c.left >= b.right - 1 && Math.min(c.bottom, b.bottom) - Math.max(c.top, b.top) > 0 ? Math.min(m, c.left - 10 * u) : m, F.right - 78 * u); room = end - b.right; }
+        if (room >= lap && lap < 260 * u) { B.setAttribute('x', +B.getAttribute('x') + (lap + 6 * u) / B.getScreenCTM().a); hit++; }
+        else { const p = small(A, 0.94), q = small(B, 0.94); if (p || q) hit++; }
+        R[i] = box(A); R[j] = box(B);
+      }
+      if (!hit) break;
+    }
+    for (const e of list) { const q = box(e), over = q.right - (F.right - 20 * u); if (isSvg(e) && over > 0 && q.width > over) small(e, getComputedStyle(e).textAnchor === 'middle' ? 1 - 2 * over / q.width : 1 - over / q.width); } /* 장 밖으로 나가는 그림 글자 */
+    /* 상자나 막대 안에서 시작한 글이 상자 밖으로 나가면 들어갈 만큼 줄인다 */
+    const shapes = [...slide.querySelectorAll('svg rect, svg path')].filter(p => p.getAttribute('fill') !== 'none').map(p => [p, p.getBoundingClientRect()]).filter(([, q]) => q.width > 70 * u && q.height > 18 * u && q.width < F.width * 0.6);
+    for (const e of list) {
+      if (!isSvg(e)) continue; const q = box(e), mid = (q.top + q.bottom) / 2, c = (q.left + q.right) / 2, start = getComputedStyle(e).textAnchor === 'start';
+      const hold = shapes.filter(([p, r]) => p.compareDocumentPosition(e) & 4 && r.top < mid && r.bottom > mid && (start ? r.left <= q.left && r.right > q.left + 40 * u : r.left < c && r.right > c)).sort((a, b) => a[1].width - b[1].width)[0]; if (!hold) continue;
+      const room = start ? hold[1].right - 8 * u - q.left : hold[1].width - 12 * u; if (q.width > room && room > q.width * 0.6) small(e, room / q.width);
+    }
+  });
+}
+if (!/^ko/.test(document.documentElement.lang || 'ko') && document.fonts) document.fonts.ready.then(() => setTimeout(bikida, 40));
+/* 앞 단위: 단위 자리에 '$|'나 '$|M'처럼 적으면 | 앞의 말이 부호 뒤, 숫자 앞으로 간다. 예: -4.8과 '$|M'은 -$4.8M */
+const apdan = t => t.replace(/([\d][\d.,]*)\s*((?:[A-Z]{0,3}[$£€¥₩]|[A-Z]{3} ?))\|/g, '$2$1').replace(/((?:[A-Z]{0,3}[$£€¥₩]|[A-Z]{3} ?))\|/g, '$1');
+queueMicrotask(() => { const all = document.createTreeWalker(document.querySelector('.sl-frame') || document.body, NodeFilter.SHOW_TEXT); let n, last; while ((n = all.nextNode())) { if (n.data.includes('|') && !/SCRIPT|STYLE/.test(n.parentNode.tagName)) { const m = n.data.match(/^\s*((?:[A-Z]{0,3}[$£€¥₩]|[A-Z]{3} ?))\|/); if (m && last && last.parentNode === n.parentNode.parentNode && /\d$/.test(last.data)) { last.data = last.data.replace(/[\d][\d.,]*$/, v => m[1] + v); n.data = n.data.replace(m[0], ''); } else n.data = apdan(n.data); } last = n; } });
+/* 웹폰트가 늦게 실려 글자 폭이 달라졌으면 그림을 처음 상태로 되돌리고 한 번 더 그린다. */
+const DASI = [], CHEOEUM = [...document.querySelectorAll('.slide svg[id]')].map(e => [e, e.innerHTML]);
+const jaeda = () => { const c = document.createElement('canvas').getContext('2d'), e = document.querySelector('.slide'); c.font = `700 40px ${e ? getComputedStyle(e).fontFamily : 'sans-serif'}`; return c.measureText('목표 2026 Target 目標なのだ').width; }, CHEOPOK = jaeda();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (Math.abs(jaeda() - CHEOPOK) < 1) return; CHEOEUM.forEach(([e, h]) => { e.innerHTML = h; }); DASI.forEach(fn => { try { fn(); } catch (err) { console.info('건너뛴 그림:', fn.name, err.message); } }); });
+const mal = k => DATA.words?.[k] ?? k;
+/* 장마다 따로 그린다. 값을 지웠거나 화면에서 뺀 장은 건너뛰고 나머지는 그대로 그린다. */
+const draw = fn => { DASI.push(fn); try { fn(); } catch (err) { console.info('건너뛴 그림:', fn.name, err.message); } };
 /* 알의 상태: set 센 알, key 결론, idle 세지 않은 알, left 남은 몫, keyleft 결론인 남은 몫 */
 const TINT = {
   set: ['#5A2C26', '#2E1512', '#2E1512'], key: ['#C03A2C', '#A3231A', '#6F140E'], idle: ['#E6C6A3', '#CFA278', '#8A5A3A'],
   left: ['#FCF8F6', '#F0E3DB', '#7A4A2C'], keyleft: ['#FCF8F6', '#F6DEDA', '#A3231A']
 };
 const pick = id => document.getElementById(id);
-const comma = n => n.toLocaleString('en-US');
-const signed = n => (n > 0 ? '+' : n < 0 ? '-' : '') + comma(Math.abs(n));
-const pct = (a, b) => (a / b * 100).toFixed(1) + '%';
-const gain = (diff, base) => (diff > 0 ? '+' : diff < 0 ? '-' : '') + pct(Math.abs(diff), base);
-const T = DATA.terms;
+const comma = n => n == null || Number.isNaN(n) ? mal('자료 없음') : (n === 0 ? 0 : n).toLocaleString('en-US');
+/* 빈 값이 하나라도 끼면 빈 값을 돌려준다. 빈 값을 0으로 셈하지 않기 위해서다. */
+const full = (...v) => v.every(x => x != null && !Number.isNaN(x)), minus = (a, b) => full(a, b) ? a - b : null, neg = v => full(v) ? -v : null, whole = list => full(...list) ? list.reduce((a, v) => a + v, 0) : null;
+/* 순서나 칸 번호가 범위를 벗어나면 안쪽 끝 값으로 맞춘다. */
+const within = (v, a, b) => Math.min(b, Math.max(a, Math.round(v) || 0));
+const signed = n => n == null || Number.isNaN(n) ? mal('자료 없음') : n ? (n > 0 ? '+' : '-') + comma(Math.abs(n)) : mal('같음');
+const pct = (a, b) => b && full(a) ? (a / b * 100).toFixed(1) + '%' : mal('비율 없음');
+const gain = (diff, base) => !base || !full(diff, base) ? mal('비율 없음') : (diff > 0 ? '+' : diff < 0 ? '-' : '') + pct(Math.abs(diff), Math.abs(base));
+const T = DATA.terms || { before: mal('이전'), after: mal('이번'), place: '', count: '', partner: '' };
 const add = (a, v) => a + v;
 
 function put(host, name, attrs) {
   const node = document.createElementNS('http://www.w3.org/2000/svg', name);
-  for (const k in attrs) node.setAttribute(k, attrs[k]);
+  for (const k in attrs) node.setAttribute(k, sane(k, attrs[k]));
   return host.appendChild(node);
 }
 function say(host, x, y, str, size, cls = '', side = 'start') {
@@ -281,7 +401,8 @@ function timber(host, x, y, w, h) {
 }
 /* 주판. 막대 하나가 한 자리, 위 알 1개는 5, 아래 알 1개는 1이다. 가름대에 붙은 알만 값으로 센다. */
 function abacus(host, { x, y, value, rods, pitch, thick, rail, sole = rail, post, beam, look = 'set' }) {
-  const digits = String(value).padStart(rods, ' ').split(''), slot = thick * 1.05;
+  /* 소수가 있으면 소수점을 빼고 자리대로 놓고, 가름대의 점(천 단위 표시)을 일의 자리에 맞춰 옮긴다 */
+  const past = (String(value).split('.')[1] || '').length, digits = String(value).replace('.', '').padStart(rods, ' ').split(''), slot = thick * 1.05;
   const upper = y + rail, bar = upper + slot * 2, lower = bar + beam, base = lower + slot * 5, wide = pitch * rods;
   digits.forEach((ch, i) => {
     const cx = x + post + pitch * (i + 0.5), n = Number(ch) || 0, five = n >= 5, ones = n % 5;
@@ -290,79 +411,85 @@ function abacus(host, { x, y, value, rods, pitch, thick, rail, sole = rail, post
     for (let k = 0; k < 4; k++) bead(host, cx, lower + slot * (k + (k < ones ? 0.5 : 1.5)), pitch * 0.92, thick, k < ones ? look : 'idle');
   });
   timber(host, x + post, bar, wide, beam);
-  digits.forEach((ch, i) => { if ((rods - 1 - i) % 3 === 0) put(host, 'circle', { cx: x + post + pitch * (i + 0.5), cy: bar + beam / 2, r: Math.max(1.6, beam * 0.2), fill: '#F5EEEC' }); });
+  digits.forEach((ch, i) => { if (rods - 1 - i >= past && (rods - 1 - i - past) % 3 === 0) put(host, 'circle', { cx: x + post + pitch * (i + 0.5), cy: bar + beam / 2, r: Math.max(1.6, beam * 0.2), fill: '#F5EEEC' }); });
   timber(host, x, y, wide + post * 2, rail); timber(host, x, base, wide + post * 2, sole);
   timber(host, x, y, post, base + sole - y); timber(host, x + post + wide, y, post, base + sole - y);
   return { width: wide + post * 2, bar, base, at: i => x + post + pitch * (i + 0.5) };
 }
 /* 알 한 개를 몇 단위로 셌는지 그림 안에 적는다. */
 function rule(host, x, y, str, look = 'set') {
-  bead(host, x + 13, y - 6, 26, 15, look); say(host, x + 34, y, str, 17, 'heu');
+  bead(host, x + 13, y - 6, 26, 15, look); say(host, x + 34, y, str, 18, 'heu');
 }
 
 function drawCover() {
-  const g = pick('g-cover'), { won, rods } = DATA.cover, post = 40;
+  const g = pick('g-cover'), { won } = DATA.cover, rods = within(DATA.cover.rods, Math.max(10, String(won).length), 16), post = 40;
   const box = abacus(g, { x: 0, y: 284, value: won, rods, pitch: (1600 - post * 2) / rods, thick: 64, rail: 46, sole: 74, post, beam: 26, look: 'key' });
   const digits = String(won).padStart(rods, ' ').split('');
   digits.forEach((ch, i) => { if (ch !== ' ') say(g, box.at(i), box.base + 52, ch, 44, 'saegim', 'middle'); });
-  ['십억', '억', '천만', '백만', '십만', '만', '천', '백', '십', '일'].forEach((s, i) => say(g, box.at(rods - 10 + i), 315, s, 19, 'saegim', 'middle'));
+  [mal('십억'), mal('억'), mal('천만'), mal('백만'), mal('십만'), mal('만'), mal('천'), mal('백'), mal('십'), mal('일')].forEach((s, i) => say(g, box.at(rods - 10 + i), 315, s, 19, 'saegim', 'middle'));
 }
 
 function drawSummary() {
   const host = pick('g-summary');
-  const head = ['지표', '주판에 놓은 실적', `${T.after} 실적`, `${T.after} 목표`, '목표와 차이', '판정'];
+  const head = [mal('지표'), mal('주판에 놓은 실적'), `${T.after} ${mal('실적')}`, `${T.after} ${mal('목표')}`, mal('목표와 차이'), mal('판정')];
   host.innerHTML = `<div class="jul">${head.map(h => `<span>${h}</span>`).join('')}</div>`;
-  const met = row => row.better === 'up' ? row.real >= row.goal : row.real <= row.goal;
+  const met = row => full(row.real, row.goal) && (row.better === 'up' ? row.real >= row.goal : row.real <= row.goal);
   const hot = DATA.summary.find(row => row.key) || DATA.summary.find(row => !met(row));
-  DATA.summary.forEach(row => {
-    const gap = row.real - row.goal, ok = met(row);
+  const neat = v => Math.abs(+Number(v || 0).toFixed(2)), most = Math.max(4, ...DATA.summary.map(q => String(neat(q.real)).replace('.', '').length)); /* 소수도 자리대로 놓는다 */
+  DATA.summary.forEach((row, nth) => {
+    const first = !nth && row.real != null; /* 첫 줄만 자리마다 숫자를 적어 주판 읽는 법을 보인다 */
+    const none = !full(row.real, row.goal), gap = none ? 0 : row.real - row.goal, ok = !none && met(row);
     const line = document.createElement('div');
     line.className = row === hot ? 'jul mi' : 'jul';
-    line.innerHTML = `<span class="ireum">${row.name}<small>${row.unit}</small></span><svg viewBox="0 0 216 118" aria-hidden="true"></svg><span class="kap">${comma(row.real)}</span><span class="mok">${comma(row.goal)}${row.better === 'down' ? ' 이내' : ''}</span><span class="mok cha">${signed(gap)} (${gain(gap, row.goal)})</span><span class="pan-jeong">${ok ? '달성' : '미달'}</span>`;
+    line.innerHTML = `<span class="ireum">${row.name}<small>${row.unit}</small></span><svg viewBox="0 0 312 ${first ? 152 : 121}" aria-hidden="true"></svg><span class="kap"${row.real == null ? ' style="font-size:2.2cqw"' : comma(row.real).length > 7 ? ` style="font-size:${Math.max(1.6, 33 / comma(row.real).length).toFixed(1)}cqw"` : ''}>${comma(row.real)}</span><span class="mok">${comma(row.goal)}${row.better === 'down' && row.goal != null ? (' ' + mal('이내')) : ''}</span><span class="mok cha">${none ? '' : gap ? `${signed(gap)} (${gain(gap, row.goal)})` : mal('같음')}</span><span class="pan-jeong">${none ? mal('확인 필요') : ok ? mal('달성') : mal('미달')}</span>`;
     host.appendChild(line);
-    abacus(line.querySelector('svg'), { x: 0, y: 0, value: row.real, rods: 4, pitch: 50, thick: 13, rail: 8, post: 8, beam: 6, look: row === hot ? 'key' : 'set' });
+    const drawn = abacus(line.querySelector('svg'), { x: 0, y: 0, value: row.real == null ? '' : neat(row.real), rods: most, pitch: 296 / most, thick: 13.6, rail: 7, post: 8, beam: 7, look: row === hot ? 'key' : 'set' });
+    if (first) String(neat(row.real)).replace('.', '').padStart(most, ' ').split('').forEach((ch, i) => { if (ch !== ' ') put(line.querySelector('svg'), 'text', { x: drawn.at(i), y: 146 }).textContent = ch; });
   });
 }
 
+/* 알 1개가 뜻하는 금액이 0 이하이면 1로 본다. */
+[DATA.trend, DATA.mix].forEach(o => { if (o && !(o.per > 0)) o.per = 1; });
 function drawTrend() {
   const g = pick('g-trend'), { per, goal, rows } = DATA.trend, floor = 516, step = 1440 / rows.length;
-  const unit = Math.min(16.4, 430 / (Math.max(...rows.map(r => r[1])) / per)), up = v => v / per * unit, wide = Math.min(168, step * 0.6);
+  const unit = Math.min(16.4, 430 / (Math.max(1, ...rows.map(r => r[1])) / per)), up = v => Math.max(0, v) / per * unit, wide = Math.min(168, step * 0.6);
   const first = rows[0][1], final = rows[rows.length - 1][1];
-  say(g, 0, 84, gain(final - first, first), 104, 'bul'); say(g, 4, 122, `${rows[0][0]} ${comma(first)} 대비`, 20, 'jin');
-  rule(g, 4, 160, `알 1개 = ${per}백만 원`);
+  say(g, 0, 84, gain(final - first, first), 104, 'bul'); say(g, 4, 122, `${rows[0][0]} ${comma(first)} ${mal('대비')}`, 20, 'jin');
+  rule(g, 4, 160, `${mal('알 1개')} = ${per}${mal('백만 원')}`);
   rows.forEach(([name, v], i) => {
     const cx = step * (i + 0.5), last = i === rows.length - 1, top = floor - up(v), id = 'cut' + i;
     rod(g, cx, floor, cx, top - 12, 9);
     const hole = put(g, 'clipPath', { id }); plank(hole, cx - wide, top, wide * 2, up(v) + 4);
     const pile = put(g, 'g', { 'clip-path': `url(#${id})` });
     for (let k = 0; k * per < v; k++) bead(pile, cx, floor - unit * (k + 0.5), wide, unit * 0.96, last ? 'key' : 'set');
-    say(g, cx, top - 24, comma(v), last ? 46 : 34, last ? 'bul' : 'jin', 'middle');
+    say(g, cx, top - 24, v == null ? mal('자료 없음') : comma(v), v == null ? 22 : last ? 46 : 34, last ? 'bul' : 'jin', 'middle');
     say(g, cx, 566, name, 20, last ? 'jin' : '', 'middle');
-    if (i) say(g, cx - step / 2, floor - 24, gain(v - rows[i - 1][1], rows[i - 1][1]), 20, 'jin', 'middle');
+    if (i && v != null && rows[i - 1][1]) say(g, cx - step / 2, floor - 24, gain(v - rows[i - 1][1], rows[i - 1][1]), 20, 'jin', 'middle');
     if (last && goal) {
       const y = floor - up(goal); put(g, 'line', { x1: cx - wide / 2 - 100, x2: cx - wide / 2 - 4, y1: y, y2: y, stroke: '#2E1512', 'stroke-width': 2 });
-      say(g, cx - wide / 2 - 8, y + 24, `목표 ${comma(goal)}`, 18, 'jin', 'end');
+      say(g, cx - wide / 2 - 8, y + 24, `${mal('목표')} ${comma(goal)}`, 18, 'jin', 'end');
     }
   });
   timber(g, 0, floor, 1440, 18);
 }
 
 function drawMix() {
-  const g = pick('g-mix'), { per, focus, total: totalName, changes, lastHead, rows } = DATA.mix, x0 = 226, wide = 806, d = rows.map(r => changes ? r[2] : r[2] - r[1]);
-  let run = 0, peak = 0; d.forEach(v => { run += v; peak = Math.max(peak, run); });
-  const n = Math.round(peak / per), gapN = Math.floor((n - 1) / 5), p = (wide - 132 - gapN * 4) / n, px = k => x0 + 14 + k * p + Math.floor(k / 5) * 4;
-  const sum = k => rows.map(r => r[k]).reduce(add, 0), all = [...rows, [totalName, sum(1), sum(2), '']], hgt = 480 / all.length, cols = [1166, 1286, 1440];
-  (changes ? [`${T.before} 증감`, `${T.after} 증감`, lastHead || ''] : [T.before, T.after, `${T.after} 비중`]).forEach((t, i) => say(g, cols[i], 20, t, 17, 'heu', 'end')); rule(g, x0, 24, `알 1개 = ${per}백만 원, 5개마다 띄움. 속이 빈 알은 감소분`);
+  const g = pick('g-mix'), { per, focus, total: totalName, changes, lastHead, rows } = DATA.mix, x0 = 226, wide = 806, d = rows.map(r => changes ? r[2] ?? 0 : minus(r[2], r[1]) ?? 0), known = rows.filter(r => changes || full(r[1], r[2])); /* 합계는 두 기간의 값이 모두 있는 행만 더한다 */
+  let run = 0, peak = 0, low = 0; d.forEach(v => { run += v; peak = Math.max(peak, run); low = Math.min(low, run); });
+  const under = low / per, n = Math.max(1, Math.round((peak - low) / per)), gapN = Math.floor((n - 1) / 5), p = (wide - 132 - gapN * 4) / n, px = q => { const k = q - under; return x0 + 14 + k * p + Math.floor(k / 5) * 4; };
+  const sum = k => known.map(r => r[k]).reduce(add, 0), all = [...rows, [totalName, sum(1), sum(2), '']], hgt = 480 / all.length, cols = [1166, 1286, 1440];
+  (changes ? [`${T.before} ${mal('증감')}`, `${T.after} ${mal('증감')}`, lastHead || ''] : [T.before, T.after, `${T.after} ${mal('비중')}`]).forEach((t, i) => say(g, cols[i], 20, t, 18, 'heu', 'end')); rule(g, x0, 24, `${mal('알 1개')} = ${per}${mal('백만 원, 5개마다 띄움. 속이 빈 알은 감소분')}${[...d, d.reduce(add, 0)].some(v => Math.abs(v / per - Math.round(v / per)) > 1e-6) ? mal('(반올림)') : ''}`);
   run = 0;
   all.forEach(([name, a, b, note = ''], i) => {
-    const y = 58 + hgt * (i + 0.5), total = i === rows.length, diff = changes ? b : b - a, from = total ? 0 : run, lo = Math.min(from, from + diff) / per, cnt = Math.round(Math.abs(diff) / per);
+    const y = 58 + hgt * (i + 0.5), total = i === rows.length, gone = changes ? b == null : !full(a, b), diff = gone ? 0 : changes ? b : b - a, from = total ? 0 : run, lo = Math.min(from, from + diff) / per, cnt = Math.abs(diff) > 0 ? Math.max(1, Math.round(Math.abs(diff) / per)) : 0;
     if (i) plank(g, 1062, 58 + hgt * i, 378, total ? 2 : 1, total ? '#7A4A2C' : '#D9C6BE');
     rod(g, x0, y, x0 + wide, y, 7);
     for (let k = 0; k < cnt; k++) bead(g, px(lo + k) + p / 2, y, 66, p * 0.95, diff < 0 ? (i === focus ? 'keyleft' : 'left') : i === focus ? 'key' : 'set', true);
     const tip = px(lo + cnt - 1) + p + 12;
-    plank(g, tip - 4, y - 24, Math.abs(diff) > 99 ? 112 : 92, 46, '#F5EEEC'); say(g, tip + 2, y + 13, signed(diff), 38, i === focus ? 'bul' : 'jin');
+    const cover = plank(g, tip - 4, y - 24, Math.abs(diff) > 99 ? 112 : 92, 46, '#F5EEEC'), told = say(g, tip + 2, y + 13, gone ? mal('자료 없음') : signed(diff), gone ? 22 : 38, i === focus ? 'bul' : 'jin'); cover.setAttribute('width', Math.max(+cover.getAttribute('width'), (told.getComputedTextLength?.() || 0) + 12)); /* 막대를 가리는 판은 글자보다 좁아지지 않게 한다 */
+    { const long = told.getComputedTextLength?.() || 0, room = x0 + wide - 4 - tip; if (long > room) { told.style.fontSize = 38 * room / long + 'px'; cover.setAttribute('width', room); } } /* 오른쪽 표에 닿으면 글자를 줄인다 */
     say(g, 0, y + 9, name, 26, i === focus ? 'bul' : 'jin');
-    (changes ? [signed(a), signed(b), note] : [comma(a), comma(b), pct(b, sum(2))]).forEach((t, c) => say(g, cols[c], y + 9, t, 26, i === focus && c ? 'bul' : total ? 'jin' : '', 'end'));
+    (changes ? [signed(a), signed(b), note] : [comma(a), comma(b), gone ? mal('자료 없음') : pct(b, sum(2))]).forEach((t, c) => say(g, cols[c], y + 9, t, 26, i === focus && c ? 'bul' : total ? 'jin' : '', 'end'));
     if (!total) run += diff;
   });
   timber(g, x0 - 16, 48, wide + 32, 16); timber(g, x0 - 16, 532, wide + 32, 16); timber(g, x0 - 16, 48, 16, 500); timber(g, x0 + wide, 48, 16, 500);
@@ -370,11 +497,11 @@ function drawMix() {
 
 function drawChurn() {
   const g = pick('g-churn'), { focus, reasons, before, after, openBefore, openAfter, joined } = DATA.churn;
-  const need = [before, after].map(a => a.map(v => Math.ceil(v / 10))), rods = need.flat().reduce(add, 0), gap = 26, post = 16, pitch = (1440 - 54 - post * 4 - 40 - gap * (reasons.length - 1) * 2) / rods;
+  const need = [before, after].map(a => a.map(v => Math.max(1, Math.ceil(v / 10)))), rods = need.flat().reduce(add, 0), gap = 26, post = 16, pitch = (1440 - 54 - post * 4 - 40 - gap * (reasons.length - 1) * 2) / rods;
   let x = 0;
-  [[before, `${T.before} 해지`, openBefore], [after, `${T.after} 해지`, openAfter]].forEach(([list, head, open], f) => {
+  [[before, `${T.before} ${mal('해지')}`, openBefore], [after, `${T.after} ${mal('해지')}`, openAfter]].forEach(([list, head, open], f) => {
     const total = list.reduce(add, 0), wide = need[f].reduce(add, 0) * pitch + gap * (reasons.length - 1) + 20 + post * 2, y = 74, base = 442;
-    const h = say(g, x, 48, `${head} ${total}${T.count}`, 38, 'jin'); say(g, x + h.getComputedTextLength() + 16, 48, `해지율 ${pct(total, open)}`, 20);
+    const h = say(g, x, 48, `${head} ${total}${T.count}`, 38, 'jin'); say(g, x + h.getComputedTextLength() + 16, 48, `${mal('해지율')} ${full(...list) ? pct(total, open) : mal('자료 없음')}`, 20);
     let cx = x + post + 10;
     list.forEach((v, r) => {
       const n = need[f][r];
@@ -389,99 +516,139 @@ function drawChurn() {
     timber(g, x, y - 16, wide, 16); timber(g, x, base, wide, 20); timber(g, x, y - 16, post, base + 36 - y); timber(g, x + wide - post, y - 16, post, base + 36 - y);
     x += wide + 54;
   });
-  rule(g, 0, 571, `알 1개 = ${T.place} 1${T.count}, 막대 1개에 10${T.count}`); say(g, 1440, 571, `유료 ${T.place} ${comma(openAfter)}${T.count} + 신규 ${joined}${T.count} - 해지 ${after.reduce(add, 0)}${T.count} = ${comma(openAfter + joined - after.reduce(add, 0))}${T.count}`, 18, '', 'end');
+  rule(g, 0, 571, `${mal('알 1개')} = ${T.place} 1${T.count}${mal(', ')}${mal('막대 1개에 10')}${T.count}`); say(g, 1440, 571, `${mal('유료')} ${T.place} ${openAfter == null ? mal('자료 없음') : comma(openAfter) + T.count} + ${mal('신규')} ${joined}${T.count} - ${mal('해지')} ${after.reduce(add, 0)}${T.count} = ${full(openAfter, joined, ...after) ? comma(openAfter + joined - after.reduce(add, 0)) + T.count : mal('자료 없음')}`, 18, '', 'end');
 }
 
 function drawSupplier() {
   const g = pick('g-supplier'), { focus, rows } = DATA.supplier, x0 = 170, wide = 918, most = Math.max(...rows.map(r => r[2])), p = Math.min(40, (wide - 64) / most), hgt = 440 / rows.length;
-  rule(g, x0 - 16, 24, `채운 알 1개 = 계약한 ${T.partner} 1${T.count}`); rule(g, x0 + 300, 24, `빈 알 1개 = 목표까지 남은 1${T.count}`, 'left');
-  const cols = [1218, 1322, 1440]; ['계약 / 목표', '달성률', '부족'].forEach((t, i) => say(g, cols[i], 24, t, 17, 'heu', 'end'));
+  rule(g, x0 - 16, 24, `${mal('채운 알 1개 = 계약한')} ${T.partner} 1${T.count}`); rule(g, x0 + 300, 24, `${mal('빈 알 1개 = 목표까지 남은 1')}${T.count}`, 'left');
+  const cols = [1218, 1322, 1440]; [mal('계약 / 목표'), mal('달성률'), mal('부족')].forEach((t, i) => say(g, cols[i], 24, t, 18, 'heu', 'end'));
   rows.forEach(([name, done, goal], i) => {
     const y = 62 + hgt * (i + 0.5), hot = i === focus;
     if (i) plank(g, 1118, 62 + hgt * i, 322, 1, '#D9C6BE');
     rod(g, x0, y, x0 + wide, y, 8);
     for (let k = 0; k < goal; k++) bead(g, x0 + 10 + p * (k + 0.5) + (k < done ? 0 : 44), y, 68, p * 0.95, k < done ? 'set' : hot ? 'keyleft' : 'left', true);
     say(g, 0, y + 9, name, 27, hot ? 'bul' : 'jin');
-    say(g, cols[0], y + 9, `${done} / ${goal}`, 25, '', 'end'); say(g, cols[1], y + 9, pct(done, goal), 25, '', 'end'); say(g, cols[2], y + 11, goal - done + T.count, 32, hot ? 'bul' : 'jin', 'end');
+    say(g, cols[0], y + 9, `${done} / ${goal}`, 25, '', 'end'); say(g, cols[1], y + 9, pct(done, goal), 25, '', 'end'); say(g, cols[2], y + 11, full(done, goal) ? comma(+Math.abs(goal - done).toFixed(2)) + T.count + (goal < done ? ` ${mal('초과')}` : '') : mal('자료 없음'), full(done, goal) && goal >= done ? 32 : 22, hot ? 'bul' : 'jin', 'end');
   });
-  const a = rows.map(r => r[1]).reduce(add, 0), b = rows.map(r => r[2]).reduce(add, 0);
+  const both = rows.filter(r => full(r[1], r[2])), a = both.map(r => r[1]).reduce(add, 0), b = both.map(r => r[2]).reduce(add, 0); /* 계약과 목표가 모두 있는 행만 더한다 */
   timber(g, x0 - 16, 46, wide + 32, 16); timber(g, x0 - 16, 502, wide + 32, 16); timber(g, x0 - 16, 46, 16, 472); timber(g, x0 + wide, 46, 16, 472);
-  plank(g, 1118, 510, 322, 2); say(g, x0 - 16, 560, `합계 ${a}${T.count} 계약, 목표 ${b}${T.count}`, 26, 'jin');
-  say(g, cols[0], 560, `${a} / ${b}`, 25, 'jin', 'end'); say(g, cols[1], 560, pct(a, b), 25, 'jin', 'end'); say(g, cols[2], 560, b - a + T.count, 32, 'jin', 'end');
+  plank(g, 1118, 510, 322, 2); say(g, x0 - 16, 560, `${mal('합계')} ${comma(a)}${T.count} ${mal('계약, 목표')} ${comma(b)}${T.count}`, 26, 'jin');
+  say(g, cols[0], 560, `${comma(a)} / ${comma(b)}`, 25, 'jin', 'end'); say(g, cols[1], 560, pct(a, b), 25, 'jin', 'end'); say(g, cols[2], 560, comma(+(b - a).toFixed(2)) + T.count, 32, 'jin', 'end');
 }
 
 function drawPnl() {
-  const full = q => { const gross = q.sales - q.cogs, spend = q.staff + q.promo + q.misc; return { ...q, gross, spend, loss: gross - spend }; };
+  const full = q => { const gross = minus(q.sales, q.cogs), spend = whole([q.staff, q.promo, q.misc]); return { ...q, gross, spend, loss: minus(gross, spend) }; };
   const a = full(DATA.pnl.q2), b = full(DATA.pnl.q3);
-  const rows = [['매출', 'sales', ''], ['매출원가', 'cogs', 'deul'], ['매출총이익', 'gross', 'hap'], ['인건비', 'staff', 'deul'], ['마케팅비', 'promo', 'deul'], ['기타 비용', 'misc', 'deul'], ['영업비용 합계', 'spend', ''], ['영업손익', 'loss', 'hap kkeut']];
-  pick('g-table').innerHTML = '<div><span>항목</span><span>' + T.before + '</span><span>' + T.after + '</span><span>증감</span><span>' + T.after + ' 매출 대비</span></div>' + rows.map(([n, k, c]) => `<div class="${c}"><span>${n}</span><span>${comma(a[k])}</span><span>${comma(b[k])}</span><span>${signed(b[k] - a[k])}</span><span>${pct(b[k], b.sales)}</span></div>`).join('');
-  const g = pick('g-loss');
-  [[`${T.before} 영업손실`, a.loss, 'set', 0], [`${T.after} 영업손실`, b.loss, 'key', 298]].forEach(([t, v, look, y]) => {
-    const cls = look === 'key' ? 'bul' : 'jin', box = abacus(g, { x: 0, y: y, value: -v, rods: 3, pitch: 78, thick: 29, rail: 16, post: 16, beam: 12, look });
-    say(g, 296, y + 118, t, 22, cls); say(g, 294, y + 190, comma(-v), 74, cls); say(g, 296, y + 222, '백만 원', 18, 'heu');
+  const rows = [[mal('매출'), 'sales', ''], [mal('매출원가'), 'cogs', 'deul'], [mal('매출총이익'), 'gross', 'hap'], [mal('인건비'), 'staff', 'deul'], [mal('마케팅비'), 'promo', 'deul'], [mal('기타 비용'), 'misc', 'deul'], [mal('영업비용 합계'), 'spend', ''], [mal('영업손익'), 'loss', 'hap kkeut']];
+  pick('g-table').innerHTML = `<div><span>${mal('항목')}</span><span>` + T.before + '</span><span>' + T.after + `</span><span>${mal('증감')}</span><span>` + T.after + ` ${mal('매출 대비')}</span></div>` + rows.map(([n, k, c]) => `<div class="${c}"><span>${n}</span><span>${comma(a[k])}</span><span>${comma(b[k])}</span><span>${signed(minus(b[k], a[k]))}</span><span>${pct(b[k], b.sales)}</span></div>`).join('');
+  const g = pick('g-loss'), wideRods = Math.max(3, ...[a.loss, b.loss].map(v => String(Math.abs(v || 0)).replace('.', '').length));
+  const kind = v => v > 0 ? mal('영업이익') : mal('영업손실'); /* 흑자면 이름을 영업이익으로 바꾼다 */
+  [[`${T.before} ${kind(a.loss)}`, a.loss, 'set', 0], [`${T.after} ${kind(b.loss)}`, b.loss, 'key', 298]].forEach(([t, v, look, y]) => {
+    const cls = look === 'key' ? 'bul' : 'jin', box = abacus(g, { x: 0, y: y, value: v == null ? '' : Math.abs(v), rods: wideRods, pitch: 234 / wideRods, thick: 29, rail: 16, post: 16, beam: 12, look });
+    say(g, 296, y + 118, t, 22, cls); say(g, 294, y + 190, comma(v == null || Number.isNaN(v) ? v : Math.abs(v)), v == null ? 36 : Math.min(74, 300 / comma(Math.abs(v)).length), cls); say(g, 296, y + 222, mal('백만 원'), 18, 'heu');
   });
 }
 
 function drawPlan() {
   const g = pick('g-plan'), { weeks, focus, rows } = DATA.plan, x0 = 316, wide = 900, p = wide / weeks.length, hgt = 440 / rows.length;
   weeks.forEach((w, i) => { say(g, x0 + p * (i + 0.5), 28, w, 18, 'heu', 'middle'); plank(g, x0 + p * (i + 0.5) - 0.5, 62, 1, 442, '#D9C6BE'); });
-  say(g, 0, 28, '과제와 담당', 17, 'heu'); say(g, 1440, 28, '예상 매출 증가분', 17, 'heu', 'end');
-  rows.forEach(([name, team, s, e, due, gain], i) => {
+  say(g, 0, 28, mal('과제와 담당'), 18, 'heu'); say(g, 1440, 28, mal('예상 매출 증가분'), 18, 'heu', 'end');
+  rows.forEach(([name, team, from, to, due, gain], i) => {
+    const s = within(from, 0, weeks.length - 1), e = within(to, s, weeks.length - 1);
     const y = 72 + hgt * (i + 0.5), hot = i === focus, cls = hot ? 'bul' : 'jin';
     rod(g, x0, y, x0 + wide, y, 8);
     for (let k = s; k <= e; k++) bead(g, x0 + p * (k + 0.5), y, 64, p * 0.62, hot ? 'key' : 'set', true);
     const ex = x0 + p * (e + 0.5), over = e >= weeks.length - 2;
-    say(g, over ? ex - p * 0.45 : ex + p * 0.45, y - (over ? 38 : 14), due + ' 완료', 20, cls, over ? 'end' : 'start');
+    { const t = say(g, over ? ex - p * 0.45 : ex + p * 0.45, y - (over ? 38 : 14), due + (' ' + mal('완료')), 20, cls, over ? 'end' : 'start'); t.setAttribute('paint-order', 'stroke'); t.style.cssText += ';paint-order:stroke;stroke:#F5EEEC;stroke-width:7px;stroke-linejoin:round'; } /* 주 눈금선이 글자를 지나지 않게 바탕색 테두리를 두른다 */
     say(g, 0, y - 2, name, 23, cls); say(g, 0, y + 27, team, 18, 'heu'); say(g, 1440, y + 12, signed(gain), 36, cls, 'end');
     if (i) plank(g, 1250, 72 + hgt * i, 190, 1, '#D9C6BE');
   });
   timber(g, x0 - 16, 46, wide + 32, 16); timber(g, x0 - 16, 504, wide + 32, 16); timber(g, x0 - 16, 46, 16, 474); timber(g, x0 + wide, 46, 16, 474);
-  plank(g, 1250, 511, 190, 2); rule(g, x0 - 16, 556, '알 1개 = 진행하는 한 주(월요일 날짜 표시), 마지막 알 = 완료하는 주');
-  say(g, 1250, 560, '합계', 22, 'jin'); say(g, 1440, 563, signed(rows.map(r => r[5]).reduce(add, 0)), 36, 'jin', 'end');
+  plank(g, 1250, 511, 190, 2); rule(g, x0 - 16, 556, mal('알 1개 = 진행하는 한 주(월요일 날짜 표시), 마지막 알 = 완료하는 주'));
+  say(g, 1250, 560, mal('합계'), 22, 'jin'); say(g, 1440, 563, signed(rows.map(r => r[5]).reduce(add, 0)), 36, 'jin', 'end');
 }
 
 function drawCash() {
-  const g = pick('g-cash'), { balance, floor, focus, rows } = DATA.cash, life = rows.map(r => Math.round(balance / r[1])), top = Math.max(...life), base = 480, u = Math.min(13.6, 408 / top), beam = 12, step = 680 / rows.length;
+  const g = pick('g-cash'), { balance, floor: least, focus, rows } = DATA.cash, floor = Math.max(0, least), last = rows.map(r => r[1] > 0 ? Math.max(0, Math.floor(balance / r[1] * 10 + 1e-6) / 10) : 0), life = last.map(Math.floor) /* 알은 온전히 버티는 달만 센다 */, top = Math.max(1, floor, ...life), base = 480, u = Math.min(13.6, 408 / top), beam = 12, step = 680 / rows.length;
   const line = base - u * floor;
   rows.forEach(([name, out], i) => {
     const cx = 28 + step * (i + 0.5), n = life[i], cls = i === focus ? 'bul' : 'jin';
     rod(g, cx, 8, cx, base, 8);
     for (let k = 0; k < n; k++) bead(g, cx, base - u * (k + 0.5) - (k >= floor ? beam : 0), 118, u * 0.95, i === focus ? 'key' : 'set');
     const tip = base - u * n - (n > floor ? beam : 0);
-    plank(g, cx - 66, tip - 38, 132, 35, '#F5EEEC'); say(g, cx, tip - 9, n + '개월', 32, cls, 'middle');
-    say(g, cx, 530, name, 20, cls, 'middle'); say(g, cx, 562, `월 ${comma(out)}백만 원 유출`, 18, '', 'middle');
+    plank(g, cx - 66, tip - 38, 132, 35, '#F5EEEC'); say(g, cx, tip - 9, rows[i][1] > 0 && balance != null ? last[i] + mal('개월') : mal('자료 없음'), rows[i][1] > 0 && balance != null ? 32 : 24, cls, 'middle');
+    say(g, cx, 530, name, 20, cls, 'middle'); say(g, cx, 562, `${mal('월')} ${comma(out)}${mal('백만 원 유출')}`, 18, '', 'middle');
   });
   timber(g, 14, line - beam, 708, beam);
   timber(g, 0, 0, 736, 14); timber(g, 0, base, 736, 18); timber(g, 0, 0, 14, base + 18); timber(g, 722, 0, 14, base + 18);
-  const lab = 28 + step * 2.5; plank(g, lab - 104, line - beam - 34, 208, 30, '#F5EEEC'); say(g, lab, line - beam - 12, `이사회 하한 ${floor}개월`, 18, 'jin', 'middle');
-  pick('g-risk').innerHTML = '<div class="kan"><span>위험</span><span>확인 기준과 대응</span></div>' + DATA.risks.map(([n, sign, act]) => `<div class="kan"><b>${n}</b><div><p><i>기준</i>${sign}</p><p><i>대응</i>${act}</p></div></div>`).join('');
+  const lab = 28 + step * 2.5; plank(g, lab - 104, line - beam - 34, 208, 30, '#F5EEEC'); say(g, lab, line - beam - 12, `${mal('이사회 하한')} ${least}${mal('개월')}`, 18, 'jin', 'middle');
+  pick('g-risk').innerHTML = `<div class="kan"><span>${mal('위험')}</span><span>${mal('확인 기준과 대응')}</span></div>` + (DATA.risks || []).map(([n, sign, act]) => `<div class="kan"><b>${n}</b><div><p><i>${mal('기준')}</i>${sign}</p><p><i>${mal('대응')}</i>${act}</p></div></div>`).join('');
 }
 
+/* 매출총이익과 영업비용을 견주어 남는 손익을 주판에 놓는다. */
+function drawOutlook() {
+  const g = pick('g-outlook'), { margin, focus, unit, lossName, profitName, cases, even } = DATA.outlook, step = 1440 / cases.length;
+  const profit = sales => full(sales, margin) ? Math.round(sales * margin) : null, res = cases.map(([, sales, cost]) => minus(profit(sales), cost)), rods = Math.max(3, ...res.filter(v => v != null).map(v => String(Math.abs(v)).length));
+  cases.forEach(([name, sales, cost], i) => {
+    const x = step * i, v = res[i], hot = i === focus, cls = hot ? 'bul' : 'jin', pitch = 234 / rods;
+    if (i) plank(g, x - 22, 0, 1, 470, '#D9C6BE');
+    say(g, x, 26, name, 28, cls);
+    [[mal('매출'), sales], [mal('매출총이익'), profit(sales)], [mal('영업비용'), cost]].forEach(([k, n], j) => { say(g, x, 72 + j * 34, k, 20, 'heu'); say(g, x + 290, 72 + j * 34, comma(n), 23, 'jin', 'end'); });
+    plank(g, x, 156, 290, 2);
+    abacus(g, { x, y: 186, value: v == null ? '' : Math.abs(v), rods, pitch, thick: 29, rail: 16, post: 16, beam: 12, look: hot ? 'key' : 'set' });
+    say(g, x + 284, 300, v < 0 ? lossName : profitName, 20, cls); say(g, x + 282, 366, v == null ? mal('자료 없음') : comma(Math.abs(v)), v == null ? 36 : Math.min(70, 260 / comma(Math.abs(v)).length), cls); say(g, x + 284, 396, unit, 18, 'heu');
+  });
+  timber(g, 0, 492, 1440, 8);
+  const need = margin > 0 && cases[within(focus, 0, cases.length - 1)][2] != null ? comma(Math.round(cases[within(focus, 0, cases.length - 1)][2] / margin)) : mal('자료 없음'); say(g, 0, 548, `${even[0]} ${need}`, 30, 'jin'); say(g, 330, 547, even[1], 22);
+}
+
+/* 가로로 누인 주판. 틀 윗면에 요청을 새기고, 안건 하나가 막대 한 줄이다. 소수 부분은 알을 그만큼 잘라 그린다. */
 function drawClose() {
-  const g = pick('g-close'), pitch = 154, post = 46, box = abacus(g, { x: 898, y: -40, value: DATA.close.target, rods: 4, pitch, thick: 104, rail: 70, sole: 66, post, beam: 40, look: 'key' });
-  String(DATA.close.target).split('').forEach((ch, i) => say(g, box.at(i), box.base + 47, ch, 42, 'saegim', 'middle'));
-  say(g, 1554 - 8, 20, '단위: 백만 원', 18, 'saegim', 'end');
-  pick('g-agenda').innerHTML = DATA.close.agenda.map(([k, v, w]) => `<li><b>${k}</b><em>${v}</em><span>${w}</span></li>`).join('');
-  pick('g-dates').innerHTML = DATA.close.dates.map(([d, t]) => `<div><dt>${d}</dt><dd>${t}</dd></div>`).join('');
+  const g = pick('g-close'), { focus, agenda, dates, legend } = DATA.close, x0 = 330, wide = 830, top = 206, foot = 690, n = Math.max(4, ...agenda.map(a => a[1] + a[2])), p = Math.min(58, (wide - 30) / n), hgt = (foot - top - 44) / agenda.length;
+  timber(g, 0, 0, 1600, top); timber(g, 0, foot, 1600, 104); timber(g, 0, 0, 40, foot + 104); timber(g, 1560, 0, 40, foot + 104);
+  agenda.forEach(([name, have, add, txt, note, unit], i) => {
+    const y = top + 44 + hgt * (i + 0.5), hot = i === focus, x = x0 + 14, sum = have + add;
+    if (i) plank(g, 80, top + 44 + hgt * i, 1440, 1, '#D9C6BE');
+    rod(g, 40, y, 1560, y, 9); plank(g, 80, y - 34, 236, 68, '#F5EEEC'); plank(g, 1184, y - 42, 340, 84, '#F5EEEC');
+    [[sum, hot ? 'key' : 'left', 'a'], [have, 'set', 'b']].forEach(([v, look, k]) => {
+      if (v <= 0) return;
+      const id = 'req' + i + k, hole = put(g, 'clipPath', { id }); plank(hole, x, y - 60, p * v, 120);
+      const row = put(g, 'g', { 'clip-path': `url(#${id})` });
+      for (let c = 0; c < v; c++) bead(row, x + p * (c + 0.5), y, 92, p * 0.95, look, true);
+    });
+    say(g, 80, y - 2, name, 30, hot ? 'bul' : 'jin'); say(g, 80, y + 26, unit, 18, 'heu');
+    say(g, 1520, y + 2, txt, 38, hot ? 'bul' : 'jin', 'end'); say(g, 1520, y + 32, note, 18, '', 'end');
+  });
+  let lx = x0; legend.forEach((t, i) => { rule(g, lx, top + 34, t, ['set', 'key', 'left'][i]); lx += 300; });
+  dates.forEach(([d, t], i) => { const x = 80 + 1440 / dates.length * i; say(g, x, foot + 46, d, 24, 'saegim'); say(g, x, foot + 76, t, 19, 'saegim'); });
 }
-[drawCover, drawSummary, drawTrend, drawMix, drawChurn, drawSupplier, drawPnl, drawPlan, drawCash, drawClose].forEach(fn => fn());
+/* DATA에서 지운 장이나 화면에서 뺀 장은 건너뛴다. */
+[['cover', drawCover], ['summary', drawSummary], ['trend', drawTrend], ['mix', drawMix], ['churn', drawChurn], ['supplier', drawSupplier], ['pnl', drawPnl], ['plan', drawPlan], ['outlook', drawOutlook], ['cash', drawCash], ['close', drawClose]].forEach(([key, paint]) => { if (DATA[key] && pick(key === 'pnl' ? 'g-table' : 'g-' + key)) draw(paint); });
 
-/* 장 넘김: 화살표, 스페이스, PageUp과 PageDown, Home과 End, 무대 좌우 누르기 */
-(function pager() {
-  const stage = document.querySelector('.sl-frame'), pages = Array.from(stage.querySelectorAll('.slide'));
-  const last = pages.length - 1, typing = 'input, textarea, select, [contenteditable="true"]';
-  let at = 0;
-  window.showSlide = n => { at = Math.min(last, Math.max(0, n)); pages.forEach((p, k) => p.classList.toggle('active', k === at)); };
-  const jump = { ArrowRight: () => at + 1, ArrowDown: () => at + 1, PageDown: () => at + 1, ' ': () => at + 1, ArrowLeft: () => at - 1, ArrowUp: () => at - 1, PageUp: () => at - 1, Home: () => 0, End: () => last };
-  document.addEventListener('keydown', ev => {
-    if (!jump[ev.key] || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest?.(typing)) return;
-    if (ev.key === ' ' && ev.target.closest?.('button, a')) return;
-    ev.preventDefault(); window.showSlide(jump[ev.key]());
-  });
-  stage.addEventListener('click', ev => {
-    if (ev.target.closest('.sl-fs, a, button, [role="button"], ' + typing)) return;
-    const box = stage.getBoundingClientRect(); window.showSlide(at + (ev.clientX > box.left + box.width / 2 ? 1 : -1));
-  });
+/* 마지막 점검. 계산하지 못한 숫자는 "자료 없음"으로 바꾸고, 장 밖으로 나간 글자는 안쪽 끝으로 옮긴다.
+   보통의 자료에서는 아무것도 바꾸지 않는다. 바꾼 글자가 있으면 콘솔에 개수를 남긴다. */
+(function tidy() {
+  var bad = 0, moved = 0;
+  function walk(slide, fn) { var w = document.createTreeWalker(slide, 4), list = [], n; while ((n = w.nextNode())) if (n.data.trim() && !/^(STYLE|SCRIPT|TITLE)$/i.test(n.parentNode.tagName)) list.push(n); list.forEach(fn); }
+  function box(n) { var g = document.createRange(); g.selectNodeContents(n); return g.getBoundingClientRect(); }
+  function out(q, f) { return q.width && (q.left < f.left - 2 || q.right > f.right + 2 || q.top < f.top - 2 || q.bottom > f.bottom + 2); }
+  function pull(n, slide) {
+    var f = slide.getBoundingClientRect(), q = box(n), e = n.parentNode, pad = f.width * 0.012; if (!f.width || !out(q, f)) return;
+    var svg = e.ownerSVGElement, t = svg ? e.closest('text') : e; if (!t) return; moved++;
+    if (q.width > f.width - pad * 2) { t.style.fontSize = parseFloat(getComputedStyle(t).fontSize) * (f.width - pad * 2) / q.width * 0.98 + 'px'; q = box(n); }
+    var dx = q.left < f.left + pad ? f.left + pad - q.left : q.right > f.right - pad ? f.right - pad - q.right : 0, dy = q.top < f.top + pad ? f.top + pad - q.top : q.bottom > f.bottom - pad ? f.bottom - pad - q.bottom : 0;
+    if (!svg) { var was = (t.style.translate || '0 0').split(' ').map(parseFloat); t.style.translate = ((was[0] || 0) + dx) + 'px ' + ((was[1] || 0) + dy) + 'px'; return; }
+    var m = t.parentNode.getScreenCTM(); if (!m) return; m = m.inverse();
+    t.setAttribute('transform', 'translate(' + (m.a * dx + m.c * dy) + ' ' + (m.b * dx + m.d * dy) + ') ' + (t.getAttribute('transform') || ''));
+  }
+  function run() { document.querySelectorAll('.slide').forEach(function (s) {
+    walk(s, function (n) { if (/NaN|Infinity|undefined/.test(n.data)) { bad++; n.data = mal('자료 없음'); } });
+    /* 빈 값에 단위가 붙어 찍힌 글자(null곳)는 자료 없음으로 바꾸고, 넓어진 만큼 글자를 줄인다 */
+    walk(s, function (n) { if (!/(^|[^A-Za-z])null(?![A-Za-z])/.test(n.data)) return; var t = n.parentNode, w = box(n).width, z = parseFloat(getComputedStyle(t).fontSize); n.data = n.data.replace(/[-+\u2212]?null[^\s,)(\/×·~<>]*/g, mal('자료 없음')); var v = box(n).width, p = Math.max(w * 1.25, w * 18 / z * 2.2); if (v > p && z > 20) t.style.fontSize = Math.max(18 * z / parseFloat(getComputedStyle(t).fontSize), z * p / v) + 'px'; });
+    walk(s, function (n) { pull(n, s); });
+  }); if (bad || moved) console.info('점검: 자료 없음 ' + bad + '개, 안으로 옮긴 글자 ' + moved + '개'); }
+  run();
 })();
 </script>
 <!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
@@ -633,6 +800,7 @@ function drawClose() {
       if (W.scrollY !== y) W.scrollTo(0, y);
     }
     mark(s, true);
+    setTimeout(tidy, 0);
   }
   function onIO(entries) {
     entries.forEach(function (en) {
@@ -715,20 +883,49 @@ function drawClose() {
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
-  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 위아래 화살표, 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
   W.addEventListener('keydown', function (e) {
     if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
     var k = e.key, n = slides().length, t = e.target;
-    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
-    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
-    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
-    else if (k === 'PageUp' || k === ' ') step(-1);
+    if ((k === ' ' || k === 'Enter') && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End|Enter)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === 'ArrowDown' || k === 'Enter' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === 'ArrowUp' || k === ' ') step(-1);
     else if (k === 'Home') presGo(0);
     else if (k === 'End') presGo(n - 1);
     else return;
     e.preventDefault(); e.stopImmediatePropagation();
     show(); setTimeout(sync, 400);
   }, true);
+  /* 발표 모드의 마우스, 터치, 리모컨. 템플릿 리스너보다 앞선다. 왼쪽 4분의 1을 누르면 이전, 나머지는 다음이다. */
+  function presenting(t) { return !scrollOn && frame && !(t && t.closest && t.closest('.sl-nav')); }
+  function hot(t) {
+    if (!t || !t.closest) return false;
+    if (t.closest('a, button, input, select, textarea, label, summary, [role="button"], [data-go], [contenteditable="true"]')) return true;
+    return getComputedStyle(t).cursor === 'pointer';
+  }
+  W.addEventListener('click', function (e) {
+    if (!e.isTrusted || !presenting(e.target) || hot(e.target)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    moved = true;
+    var r = frame.getBoundingClientRect();
+    step(e.clientX < r.left + r.width * 0.25 ? -1 : 1); show();
+  }, true);
+  var wheelAt = 0, touch = null;
+  W.addEventListener('wheel', function (e) {
+    if (!presenting(e.target) || e.ctrlKey || Math.abs(e.deltaY) < 8) return;
+    e.stopImmediatePropagation();
+    if (Date.now() - wheelAt < 450) return;
+    wheelAt = Date.now(); moved = true; step(e.deltaY > 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
+  W.addEventListener('touchstart', function (e) { touch = presenting(e.target) && e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { capture: true, passive: true });
+  W.addEventListener('touchend', function (e) {
+    if (!touch) return;
+    var x = e.changedTouches[0].clientX - touch[0], y = e.changedTouches[0].clientY - touch[1];
+    touch = null;
+    if (Math.abs(x) < 50 || Math.abs(x) < Math.abs(y) * 1.5) return;
+    moved = true; step(x < 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });
@@ -739,6 +936,60 @@ function drawClose() {
     if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
     if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
   });
+
+  /* 화면 낭독기. 장마다 번호와 제목을 읽고, 이름 없는 차트에는 장 제목과 차트 속 글자를 이름으로 붙인다. */
+  function name() {
+    var l = slides();
+    l.forEach(function (s, i) {
+      var h = s.querySelector('h1, h2, [data-hd="title"]');
+      var title = (h ? h.innerText || h.textContent : s.getAttribute('data-title') || '').replace(/\s+/g, ' ').trim();
+      s.setAttribute('role', 'group');
+      s.setAttribute('aria-roledescription', window.slWord.slide);
+      if (!s.hasAttribute('aria-label') && !s.hasAttribute('aria-labelledby')) s.setAttribute('aria-label', (i + 1) + ' / ' + l.length + (title ? ', ' + title : ''));
+      var W0 = s.clientWidth * s.clientHeight;
+      Array.prototype.forEach.call(s.querySelectorAll('svg'), function (g) {
+        if (g.closest('[role="img"]') || (g.parentElement && g.parentElement.closest('svg'))) return;
+        var words = Array.prototype.map.call(g.querySelectorAll('text'), function (t) { return t.textContent.trim(); }).filter(Boolean);
+        var r = g.getBoundingClientRect();
+        if (words.length < 3 || r.width * r.height < W0 * 0.03) { if (!words.length && !g.hasAttribute('aria-label')) g.setAttribute('aria-hidden', 'true'); return; }
+        if (g.hasAttribute('aria-label') || g.closest('[aria-hidden="true"]') && g.closest('[aria-hidden="true"]') !== g) return;
+        g.removeAttribute('aria-hidden');
+        g.setAttribute('role', 'img');
+        g.setAttribute('aria-label', (title ? title + '. ' : '') + window.slWord.chart + words.join(', ').slice(0, 600));
+      });
+    });
+  }
+  W.addEventListener('load', function () { setTimeout(name, 0); });
+  /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  function fitTitles() {
+    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    slides().forEach(function (s) {
+      if (s.hasAttribute('data-hd-skip')) return;
+      var h = s.querySelector('[data-hd="title"]');
+      if (!h || !h.getClientRects().length) return;
+      var under = [s.querySelector('[data-hd="sub"]'), s.querySelector('[data-hd="body"]')].filter(function (e) {
+        return e && e.getClientRects().length && e.textContent.trim();
+      })[0];
+      var S = s.getBoundingClientRect(), W = S.width;
+      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      function bad() {
+        var b = box(h);
+        if (b.right > S.right - pad + 2) return true;
+        return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
+      }
+      if (!bad()) return;
+      var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
+      h.style.whiteSpace = 'normal';
+      h.style.lineHeight = '1.2';
+      h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
+      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+    });
+  }
+  function tidy() { try { fitTitles(); name(); } catch (e) {} }
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });
+  W.addEventListener('beforeprint', function () { setTimeout(fitTitles, 0); });
 
   function sync() {
     var l = scrollOn ? list : slides(), c = 0;

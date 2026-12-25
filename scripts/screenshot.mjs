@@ -8,64 +8,15 @@
  * 다른 폴더에 저장: SHOTS_DIR=/경로 node scripts/screenshot.mjs
  */
 import { chromium } from 'playwright';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 
 const HOME = new URL('../', import.meta.url);
 const OUT = process.env.SHOTS_DIR || decodeURI(new URL('docs/assets/screenshots', HOME).pathname);
 const TABS = 6;
 
-const MANIFEST = [
-  { slug: 'consulting-deck',    shots: [1, 2, 3] },
-  { slug: 'navy-gold',          shots: [1, 8, 18] },
-  { slug: 'navy-library',       shots: [1, 4, 8] },
-  { slug: 'bw-typo',            shots: [1, 4, 12] },
-  { slug: 'calm-classic',       shots: [1, 4, 8] },
-  { slug: 'dialogue-log',       shots: [1, 5, 7] },
-  { slug: 'seed-catalog',       shots: [1, 4, 6] },
-  { slug: 'moon-almanac',       shots: [1, 3, 5] },
-  { slug: 'type-block',         shots: [1, 4, 6] },
-  { slug: 'street-banner',      shots: [1, 6, 5] },
-  { slug: 'fabric-swatch',      shots: [1, 4, 6] },
-  { slug: 'binder-note',        shots: [1, 3, 6] },
-  { slug: 'forest-green',       shots: [1, 4, 8] },
-  { slug: 'olive-modern',       shots: [1, 4, 8] },
-  { slug: 'black-yellow',       shots: [1, 4, 8] },
-  { slug: 'abacus-report',      shots: [1, 5, 10] },
-  { slug: 'jogakbo',            shots: [1, 3, 7] },
-  { slug: 'paper-mobile',       shots: [1, 7, 5] },
-  { slug: 'climb-wall',         shots: [1, 6, 7] },
-  { slug: 'tray-line',          shots: [1, 4, 7] },
-  { slug: 'board-game',         shots: [1, 3, 8] },
-  { slug: 'receipt-review',     shots: [1, 3, 5] },
-  { slug: 'vending-catalog',    shots: [1, 6, 3] },
-  { slug: 'soft-neumorph',      shots: [1, 3, 7] },
-  { slug: 'horizon-board',      shots: [1, 5, 8] },
-  { slug: 'quarter-trace',      shots: [1, 2, 6] },
-  { slug: 'roadshow-tape',    shots: [1, 3, 6] },
-  { slug: 'risk-mono',          shots: [1, 3, 4] },
-  { slug: 'bulletin-navy',      shots: [1, 6, 8] },
-  { slug: 'strategy-atlas',     shots: [3, 5, 9] },
-  { slug: 'scenario-fork',       shots: [1, 5, 8] },
-  { slug: 'sand-diagram',       shots: [1, 5, 8] },
-  { slug: 'marker-brief',       shots: [1, 4, 5] },
-  { slug: 'strata-report',        shots: [1, 5, 8] },
-  { slug: 'board-preread',      shots: [1, 4, 8] },
-  { slug: 'infra-ledger',       shots: [1, 4, 8] },
-  { slug: 'overlay-brief',      shots: [1, 4, 8] },
-  { slug: 'metro-platform',       shots: [1, 5, 7] },
-  { slug: 'ticket-workshop',    shots: [1, 4, 7] },
-  { slug: 'figure-report',      shots: [1, 4, 8] },
-  { slug: 'isotype-review',     shots: [1, 4, 8] },
-  { slug: 'switch-grid',        shots: [1, 4, 8] },
-  { slug: 'impact-blocks',      shots: [1, 4, 8] },
-  { slug: 'keynote-mono',       shots: [1, 4, 8] },
-  { slug: 'vista-cinema',       shots: [1, 4, 8] },
-  { slug: 'newsroom-brief',     shots: [1, 4, 8] },
-  { slug: 'chapter-pitch',      shots: [1, 4, 8] },
-  { slug: 'pmo-status',         shots: [1, 3, 6] },
-  { slug: 'townhall-letter',    shots: [1, 6, 9] },
-  { slug: 'commercial-review',  shots: [1, 3, 7] },
-];
+// 대표 장은 사이트 카드(docs/index.html)의 shots 한 곳에서만 정한다.
+const MANIFEST = [...readFileSync(new URL('docs/index.html', HOME), 'utf8').matchAll(/\{slug:"([^"]+)"[\s\S]*?shots:\[([^\]]+)\]/g)]
+  .map(([, slug, shots]) => ({ slug, shots: shots.split(',').map(Number) }));
 
 const want = process.argv.slice(2);
 const every = MANIFEST.flatMap(({ slug, shots }) => shots.map(no => ({ slug, no, id: `${slug}-${no}` })));

@@ -2,10 +2,10 @@
 
 아래 완성 HTML과 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
 
-- 쓰임: 값을 네모의 크기와 색으로 놓고, 튀는 칸에 그 줄의 평소 크기를 겹쳐 보여 주는 표
+- 쓰임: 값을 네모의 크기와 색으로 놓고, 가장 튀는 칸이 그 줄의 평소보다 몇 배인지 적어 주는 표
 - 잘 맞는 경우: 월과 카테고리처럼 두 기준이 겹치는 곳의 패턴을 찾을 때 잘 맞습니다.
 - 맞지 않는 경우: 값 하나하나를 정확히 비교해야 할 때는 맞지 않습니다. 이때는 묶은 막대 차트나 라인 차트가 낫습니다.
-- 엑셀 기본 차트와 다른 점: 튀는 칸마다 그 줄의 평소 크기를 모서리로 겹쳐, 평소보다 얼마나 큰지 바로 본다. 누가 물으면 이대로 답한다.
+- 엑셀 기본 차트와 다른 점: 칸 안의 네모 크기와 색을 함께 써서 색을 가리기 어려워도 읽히고, 결론 칸이 그 줄의 평소보다 몇 배인지 적는다. 누가 물으면 이대로 답한다.
 
 ## 내 데이터의 모양
 
@@ -72,7 +72,6 @@
 - 그리는 코드가 만드는 한글은 코드를 고치지 말고 spec 맨 앞에 words를 넣어 바꾼다. 왼쪽은 한글, 오른쪽은 옮긴 글이다. {}는 숫자나 이름이 들어가는 자리이고, 순서가 바뀌면 {1}, {2}로 적는다. 예: words: { "{}까지": "to {}", "{}이 {}보다 큼": "{1} exceeds {2}", "%p": "pp" }. 아래 말을 모두 옮겨 넣는다. 조사만 다른 말은 이름의 받침에 따라 둘 다 나오므로 모두 넣는다.
   - {}는 평소(중앙값) {}, 가장 큰 칸은 그 {}배
   - {}은 평소(중앙값) {}, 가장 큰 칸은 그 {}배
-  - 모서리 표시는 그 줄의 평소 크기
   - 숫자는 {}마다 가장 큰 값과 가장 진한 칸
   - 출처
 - 이 밖에 그리는 코드 안의 따옴표에 든 한글(자료 없음, 확인 필요, 목표, 평균, 기타 등)도 내 데이터에서 나올 만하면 words에 더한다. 완성 HTML을 열어 볼 수 있으면 브라우저 콘솔의 "words에 없는 말"이 비었는지 보고, 남은 말을 더한다.
@@ -251,6 +250,7 @@ function pile(x, y, v, unit, cell, tone, label, cols) {
   const svg = Array.from({ length: Math.ceil(n - 1e-9) }, (_, i) => `<rect x="${(x0 + (i % k) * cell).toFixed(1)}" y="${(low - (Math.floor(i / k) + 1) * cell).toFixed(1)}" width="${Math.max(1.5, Math.min(1, n - i) * cell).toFixed(1)}" height="${cell.toFixed(1)}" fill="${K[tone]}" stroke="${edge}" stroke-width=".9"/>`).join('');
   return { svg: `<g${tip(label)}>${svg}</g>`, area: [x0, low - rows * cell, W, rows * cell] };
 }
+function places(list) { return Math.max(0, ...list.filter(v => v != null).map(precision)); }
 function precision(v) {
   const a = Math.abs(v), d = (String(+(+v).toPrecision(12)).split('.')[1] ?? '').length;
   if (a >= 1000) return 0;
@@ -403,28 +403,23 @@ function heatmap(c) {
   const ties = pool.filter(r => r[e.value] === best).length;
   const norm = r => { const list = rows.filter(q => q !== r && q[e.y] === r[e.y] && q[e.value] != null).map(q => q[e.value]); return list.length > 2 ? quantile(list, .5) : null; };
   // 평소는 어디서나 그 칸을 뺀 같은 줄의 중앙값 하나로 잰다
-  let calm = null, dotted = 0;
-  // 결론 칸에 표시를 넣을 자리가 없으면 다른 칸에도 넣지 않는다. 범례가 결론 칸에 없는 표시를 설명하지 않게 한다
-  const chief = pool.find(r => r[e.value] === best), usual = c.o.min == null && best > 0 ? norm(chief) : null, bare = usual > 0 && usual < best * .75 && fh * (1 - Math.sqrt(usual / max)) < 13;
+  let calm = null;
+  const chief = pool.find(r => r[e.value] === best);
   let tagged = 0;
   ys.forEach((n, j) => {
     const Y = topY + ch * (j + .5);
-    out += text(left - 10, Y, wrap(n, left - 12, turn ? 12 : 14, 600, ch < 30 ? 1 : 2), { size: turn ? 12 : 14, weight: 600, at: 'end' });
+    out += text(left - 10, Y, wrap(n, left - 12, turn ? 12 : 14, 600, ch < 30 ? 1 : 2), { size: turn ? 12 : 14, weight: chief[fy] === n ? 800 : 600, at: 'end', fill: chief[fy] === n ? K.red : K.ink });
     xs.forEach((m, i) => {
       const X = left + cw * (i + .5), r = rows.find(q => q[fx] === m && q[fy] === n), v = r?.[e.value] ?? null, k = c.o.min == null ? Math.sqrt(Math.min(1, Math.abs(v ?? 0) / max)) : 1, name = turn ? `${m} ${n}` : `${n} ${m}`;
       if (v == null) { out += blank(X - fw / 2, Y - fh / 2, fw, fh, `${name}|자료 없음`); return; }
       out += `<rect x="${(X - fw / 2).toFixed(1)}" y="${(Y - fh / 2).toFixed(1)}" width="${fw.toFixed(1)}" height="${fh.toFixed(1)}" fill="${K.paper}" stroke="${K.cross}"${tip(`${name}|${num(v, u)}`)}/><rect x="${(X - fw * k / 2).toFixed(1)}" y="${(Y - fh * k / 2).toFixed(1)}" width="${(fw * k).toFixed(1)}" height="${(fh * k).toFixed(1)}" fill="${v < 0 ? K.hatch : shade(v, base, max).fill}"${tip(`${name}|${num(v, u)}`)}/>`;
-      const base1 = c.o.min == null && v > 0 ? norm(r) : null, q = base1 > 0 ? Math.sqrt(base1 / max) : 0, peak = v === best && pool.includes(r), below = v > base1 && fh * (1 - q) >= 11.5, clear = below || fw * q > textWidth(num(v), 12, 700) + 3 && fh * q > 15;
+      const base1 = c.o.min == null && v > 0 ? norm(r) : null, peak = v === best && pool.includes(r);
       if (peak && base1 > 0 && base1 < best * .75) calm ??= [r[e.y], base1];
-      let lift = 0;
-      if (!bare && q && (v > base1 * 1.35 || v < base1 * .7) && Math.abs(q - k) * Math.min(fw, fh) > 3 && clear) { dotted++; const [a, b] = [fw * q / 2, fh * q / 2], dy = below ? (fh - fh * q) / 2 - 2 : 0; lift = below ? Y - fh / 2 + Math.max(7.5, fh * (1 - q) / 2) : 0, s = Math.min(7, b * .5); pin += `<path d="${[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([m, n]) => `M${(X + m * (a - s)).toFixed(1)} ${(Y + dy + n * b).toFixed(1)}H${(X + m * a).toFixed(1)}V${(Y + dy + n * (b - s)).toFixed(1)}`).join('')}" fill="none" stroke="${v < base1 ? K.ink : shade(v, base, max).ink}" stroke-width="1.8" pointer-events="none"/>`; }
       if (v === best && pool.includes(r)) { const more = ties > 1 ? ` 외 ${ties - 1}곳` : ''; pin += `<rect x="${(X - fw / 2).toFixed(1)}" y="${(Y - fh / 2).toFixed(1)}" width="${fw.toFixed(1)}" height="${fh.toFixed(1)}" fill="none" stroke="${K.ink}" stroke-width="3"/>` + (tagged++ ? '' : tag(w, h - (w < 480 ? 48 : 20), `${name} ${num(v, u)}${more}`)); }
-      // 숫자는 모서리 표시의 위쪽에 적고, 자리가 없으면 표시를 빼고 숫자를 남긴다
-      if (fw > room && fh > 13 && (every1 || v === top[r[e.y]] || v > max * .8 || v === best)) out += text(X, lift || Y, num(v), { size: 12, weight: 700, at: 'middle', fill: v < 0 ? K.ink : shade(v, base, max).ink, halo: v < 0 });
+      if (fw > room && fh > 13 && (every1 || v === top[r[e.y]] || v > max * .8 || v === best)) out += text(X, Y, num(v, '', places(vals), true), { size: 12, weight: 700, at: 'middle', fill: v < 0 ? K.ink : shade(v, base, max).ink, halo: v < 0 });
     });
   });
   if (calm) c.key(['note', `${josa(calm[0], '은', '는')} 평소(중앙값) ${num(calm[1], u, Math.abs(calm[1]) < 10 ? 2 : 1)}, ${asked.length ? '표시한' : '가장 큰'} 칸은 그 ${num(best / calm[1], '배', 1)}`]);
-  if (dotted) c.key(['none-dot', `모서리 표시는 그 ${turn ? e.y : '줄'}의 평소 크기`]);
   return out + pin + shadeKey(left, h - 28, base, max, u);
 }
 function plane(c, xs, ys, left = 46, room = .1, foot = false) {

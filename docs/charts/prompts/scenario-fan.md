@@ -77,8 +77,10 @@
   - 목표 {}
   - 목표를 넘긴 몫
   - 목표에 못 미친 몫
+  - 목표와의 차이를 모두 더하면 -{}
   - 분기
   - 비관
+  - 세로축은 0부터가 아님
   - 세로축은 {}부터가 아님
   - 실적
   - 전망
@@ -292,6 +294,7 @@ function timeAxis(list) {
   return { xs: all, at: i => (order(all[i]) - n[0]) / (n.at(-1) - n[0]), names: all.map(s => shortDate(s, years)), gone: all.filter(s => !raw.includes(s)) };
 }
 function tip(s) { return s ? ` data-tip="${esc(s)}"` : ''; }
+function total(list) { return list.reduce((a, b) => a + (+b || 0), 0); }
 function trail(list, color = K.edge, width = 2, dash = '') {
   const runs = [[]];
   for (const p of list) p[1] == null || Number.isNaN(p[1]) ? runs.push([]) : runs.at(-1).push(p);
@@ -343,9 +346,9 @@ function scenarioFan(c) {
   c.key(next.some(r => r[low] != null && r[high] != null) && ['sand', `기둥은 비관에서 낙관까지, 한 칸이 ${num(rung, u)}`]);
   if (c.o.goal) {
     // 기준 전망에서 목표까지를 기둥 안에 채운다. 못 미친 몫만 빨갛고, 넘긴 몫은 검다.
-    const goal = c.o.goal.value, G = y(goal), miss = next.map((r, i) => r[mid] == null ? null : { X: x(k + 1 + i), d: r[mid] - goal, top: Math.min(G, y(r[mid]), r[high] == null ? G : y(r[high])) }).filter(Boolean), fs = room > 46 ? 14 : 12, fit = room > Math.max(...miss.map(m => textWidth(gap(m.d), fs, 800))) + 6;
+    const goal = c.o.goal.value, G = y(goal), miss = next.map((r, i) => r[mid] == null ? null : { X: x(k + 1 + i), d: r[mid] - goal, top: Math.min(G, y(r[mid]), r[high] == null ? G : y(r[high])) }).filter(Boolean), fs = room > 46 ? 14 : 12, fit = room > Math.max(...miss.map(m => textWidth(gap(m.d), fs, 800))) + 1.5, sum = +total(miss.map(m => m.d)).toFixed(6);
     out += ruler(x(k), G, x(n - 1) + cw / 2, G, '', w) + miss.filter(m => m.d).map(m => box(m.X - cw * .24, Math.min(G, y(goal + m.d)), cw * .48, Math.abs(y(goal + m.d) - G), m.d < 0 ? 'red' : 'ink') + (fit ? text(m.X, m.top - 13, gap(m.d), { size: fs, weight: 800, at: 'middle', fill: m.d < 0 ? K.red : K.ink }) : '')).join('');
-    c.key(miss.some(m => m.d < 0) && ['red', '목표에 못 미친 몫'], miss.some(m => m.d > 0) && ['ink', '목표를 넘긴 몫']);
+    c.key(miss.some(m => m.d < 0) && ['red', '목표에 못 미친 몫'], miss.some(m => m.d > 0) && ['ink', '목표를 넘긴 몫'], miss.length > 1 && sum && ['note', `목표와의 차이를 모두 더하면 ${gap(sum, u)}`]);
   }
   rows.forEach((r, i) => { const v = i > k ? r[mid] : r[e.actual]; if (v != null) out += i > k ? line(x(i) - cw / 2 - 3, y(v), x(i) + cw / 2 + 3, y(v), K.ink, 4) : `<rect x="${(x(i) - 5).toFixed(1)}" y="${(y(v) - 5).toFixed(1)}" width="10" height="10" fill="${K.ink}"${tip(`${r[e.x]}|${i > k ? `기준 ${num(v, u)}, 비관 ${num(r[low])}, 낙관 ${num(r[high])}` : num(v, u)}`)}/>`; });
   const names = [[high, '낙관'], [mid, '기준'], [low, '비관']].map(([f, s]) => [f, s, next.map(r => r[f]).filter(v => v != null).at(-1)]).filter(q => q[2] != null).map(([f, s, v]) => ({ s: `${s} ${num(v)}`, on: f === mid, y: y(v) }));

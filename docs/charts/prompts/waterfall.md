@@ -70,6 +70,7 @@
 - 결과물은 내가 이 글과 데이터에 쓴 언어로 만든다. 언어를 따로 말하면 그것을 따른다. 이 안내가 한국어라는 이유로 한국어로 만들지 않는다. 내 데이터와 하고 싶은 말이 비어 있거나 한국어면 한국어로 만들고 아래 규칙은 건너뛴다.
 - 한국어가 아니면 card, 항목 이름, 단위, options의 글을 모두 그 언어로 옮기고, 필드 이름을 옮기면 encoding도 똑같이 맞추고, html의 lang(en, ja, zh-Hans 등)과 title도 바꾼다. 사람과 회사의 이름은 알려진 표기가 없으면 그대로 옮겨 적고 답변에 알린다.
 - 그리는 코드가 만드는 한글은 코드를 고치지 말고 spec 맨 앞에 words를 넣어 바꾼다. 왼쪽은 한글, 오른쪽은 옮긴 글이다. {}는 숫자나 이름이 들어가는 자리이고, 순서가 바뀌면 {1}, {2}로 적는다. 예: words: { "{}까지": "to {}", "{}이 {}보다 큼": "{1} exceeds {2}", "%p": "pp" }. 아래 말을 모두 옮겨 넣는다. 조사만 다른 말은 이름의 받침에 따라 둘 다 나오므로 모두 넣는다.
+  - 남은 몫 {}
   - 늘린 몫과 줄인 몫은 같은 길이만큼 서로 지움
   - 늘린 요인
   - 빈 요인이 있어 합계는 확정 전
@@ -78,7 +79,7 @@
   - 줄여 적은 이름: {}, {}, {}, {}
   - 줄인 요인
   - 지우고 남은 몫
-  - 지우고 남은 몫 +{}, 특정 요인의 몫은 아님
+  - 지우고 남은 몫 +{}
   - 출처
 - 이 밖에 그리는 코드 안의 따옴표에 든 한글(자료 없음, 확인 필요, 목표, 평균, 기타 등)도 내 데이터에서 나올 만하면 words에 더한다. 완성 HTML을 열어 볼 수 있으면 브라우저 콘솔의 "words에 없는 말"이 비었는지 보고, 남은 말을 더한다.
 - 시점은 2026-09나 2026-09-01처럼 적고 words에 "{}월", "{}월 {}일"을 그 언어의 표기로 넣는다. 영어는 "1월": "Jan", "1월 {}일": "Jan {}"부터 "12월": "Dec", "12월 {}일": "Dec {}"까지 달마다 따로 넣는다. "'{}.{}월"이 목록에 있으면 "'{}.1월": "Jan '{}"처럼 넣는다.
@@ -340,19 +341,20 @@ function cancelOut(c) {
   const tags = l => l.map(r => ({ r, l: [wrap(r[e.label], 104, 12, 700, 1)[0], gap(r[e.value])] })).map(p => ({ ...p, w: Math.max(textWidth(p.l[0], 12, 700), textWidth(p.l[1], 12, 800)) })), sets = [big(ups), big(downs)].map(tags);
   if (sets.some(l => total(l.map(p => p.w + 10)) > w - left)) return null;
   if (narrow) c.room(390);
-  const lab = 40, low2 = narrow ? Math.max(40, downs.length * 16 + 8) : 40, bh = Math.min(38, (h - lab - low2 - top * 4 - 34) / 4), free = Math.max(0, h - bh * 4 - lab - low2 - top * 4), y0 = top, y1 = y0 + bh + free * .3 + top + lab, y2 = y1 + bh + 4 + top, y3 = h - bh - 2, up = net > 0, keep = Math.min(U, D);
+  // 줄인 요인의 이름이 가로로 다 들어가면 옆으로, 아니면 아래로 이어 적는다. 둘 다 안 되면 남은 몫을 줄의 빈 끝에 둔다
+  const up = net > 0, keep = Math.min(U, D), span = x(keep) - left, beside = total(sets[1].map(p => p.w + 8)) < span, rowsOf = up && !beside && sets[1].length < 5 && sets[1].every(p => textWidth(`${p.l[0]} ${p.l[1]}`, 12, 700) < span - 12), own = up && (beside || rowsOf);
+  const lab = 40, low2 = rowsOf || narrow ? Math.max(40, downs.length * 16 + 8) : 40, bh = Math.min(38, (h - lab - low2 - top * 4 - 34) / 4), free = Math.max(0, h - bh * 4 - lab - low2 - top * 4), y0 = top, y1 = y0 + bh + free * .3 + top + lab, y2 = y1 + bh + 4 + top, y3 = h - bh - 2;
   const head = (s, y, on) => narrow ? text(6, y - 10, s, { size: 13, weight: on ? 800 : 700 }) : text(left - 10, y + bh / 2, wrap(s, left - 12, 14, 800, 1), { size: 14, weight: on ? 800 : 700, at: 'end' });
-  const strip = (l, y, tone, over) => { let run = 0; return l.map(({ r }) => { const v = Math.abs(r[e.value]), s = box(x(run), y, x(v) - x(0), bh, tone, `${r[e.label]}|${gap(r[e.value], u)}`); run += v; return s; }).join('') + (over ? `<rect x="${x(keep).toFixed(1)}" y="${y.toFixed(1)}" width="${(x(keep + Math.abs(net)) - x(keep)).toFixed(1)}" height="${bh.toFixed(1)}" fill="${K.red}" stroke="${K.red}"${tip(`지우고 남은 몫|${gap(net, u)}`)}/>` + l.map(({ r }, i) => total(l.slice(0, i).map(p => Math.abs(p.r[e.value])))).filter(v => v > keep + 1e-9).map(v => line(x(v), y, x(v), y + bh, 'var(--sc-on-red)', 1.5)).join('') : ''); };
+  const strip = (l, y, tone) => { let run = 0; return l.map(({ r }) => { const v = Math.abs(r[e.value]), s = box(x(run), y, x(v) - x(0), bh, tone, `${r[e.label]}|${gap(r[e.value], u)}`); run += v; return s; }).join(''); };
   // 요인의 이름은 줄 바깥에 적고, 좁은 칸에서는 이음선으로 잇는다
-  const rowsOf = narrow && up && total(sets[1].map(p => p.w + 8)) >= x(keep) - left && sets[1].length < 5 && sets[1].every(p => p.l[0].length && textWidth(`${p.l[0]} ${p.l[1]}`, 12, 700) < x(keep) - 12);
-  const names = (l, y, below) => { if (below && rowsOf) return l.map((p, i) => text(6, y + bh + 14 + i * 16, `${p.l[0]} ${p.l[1]}`, { size: 12, weight: 700 })).join(''); let run = 0; const at = l.map(p => { const v = Math.abs(p.r[e.value]), m = (x(run) + x(run + v)) / 2; run += v; return { ...p, x: m, own: m }; }); const edge = up && below && total(at.map(p => p.w + 8)) < x(keep) - left ? x(keep) - 4 : w; return apart(at, left, edge).map(p => (Math.abs(p.x - p.own) > p.w / 2 ? line(p.own, below ? y + bh : y, p.x, below ? y + bh + 7 : y - 6, K.edge, 1) : '') + text(p.x, below ? y + bh + 16 : y - 28, p.l[0], { size: 12, weight: 600, at: 'middle', halo: below }) + text(p.x, below ? y + bh + 31 : y - 14, p.l[1], { size: 12, weight: 800, at: 'middle' })).join(''); };
-  const src = up ? y1 : y2, s0 = x(keep), s1 = x(keep + Math.abs(net)), t0 = x(Math.min(a[e.value], end)), t1 = x(Math.max(a[e.value], end)), low = src + bh, say = gap(net), fits = q => q > textWidth(say, 14, 800) + 6;
+  const names = (l, y, below) => { if (below && rowsOf) return l.map((p, i) => text(left + 6, y + bh + 14 + i * 16, `${p.l[0]} ${p.l[1]}`, { size: 12, weight: 700 })).join(''); let run = 0; const at = l.map(p => { const v = Math.abs(p.r[e.value]), m = (x(run) + x(run + v)) / 2; run += v; return { ...p, x: m, own: m }; }); const edge = own && below ? x(keep) - 6 : w; return apart(at, left, edge).map(p => (Math.abs(p.x - p.own) > p.w / 2 ? line(p.own, below ? y + bh : y, p.x, below ? y + bh + 7 : y - 6, K.edge, 1) : '') + text(p.x, below ? y + bh + 16 : y - 28, p.l[0], { size: 12, weight: 600, at: 'middle', halo: below }) + text(p.x, below ? y + bh + 31 : y - 14, p.l[1], { size: 12, weight: 800, at: 'middle' })).join(''); };
+  const src = own ? y2 + bh + 6 : up ? y2 : y1, sh = own ? Math.min(28, low2 - 10) : bh, s0 = x(keep), s1 = x(keep + Math.abs(net)), t0 = x(Math.min(a[e.value], end)), t1 = x(Math.max(a[e.value], end)), low = src + sh, say = gap(net), left1 = `남은 몫 ${say}`, fits = q => q > textWidth(say, 14, 800) + 6;
   // 남은 몫이 옮겨 가는 길. 두 줄 사이를 지날 때는 이름을 피해 곧게 내려간다.
-  const bend = up ? Math.min(y2 + bh + (rowsOf ? downs.length * 16 + 8 : 36), y3 - 24) : low + 2, road = `<path d="M${s0.toFixed(1)} ${low.toFixed(1)}V${bend.toFixed(1)}C${s0.toFixed(1)} ${((bend + y3) / 2).toFixed(1)} ${t0.toFixed(1)} ${((bend + y3) / 2).toFixed(1)} ${t0.toFixed(1)} ${y3.toFixed(1)}H${t1.toFixed(1)}C${t1.toFixed(1)} ${((bend + y3) / 2).toFixed(1)} ${s1.toFixed(1)} ${((bend + y3) / 2).toFixed(1)} ${s1.toFixed(1)} ${bend.toFixed(1)}V${low.toFixed(1)}Z" fill="${K.rose}" pointer-events="none"/>`;
-  c.key(['note', '늘린 몫과 줄인 몫은 같은 길이만큼 서로 지움'], ['red', `지우고 남은 몫 ${gap(net, u)}, 특정 요인의 몫은 아님`]);
+  const bend = up ? Math.min(y2 + bh + (rowsOf ? downs.length * 16 + 8 : 36), y3 - 24) : y2 + bh + 2, road = `<path d="M${s0.toFixed(1)} ${low.toFixed(1)}V${bend.toFixed(1)}C${s0.toFixed(1)} ${((bend + y3) / 2).toFixed(1)} ${t0.toFixed(1)} ${((bend + y3) / 2).toFixed(1)} ${t0.toFixed(1)} ${y3.toFixed(1)}H${t1.toFixed(1)}C${t1.toFixed(1)} ${((bend + y3) / 2).toFixed(1)} ${s1.toFixed(1)} ${((bend + y3) / 2).toFixed(1)} ${s1.toFixed(1)} ${bend.toFixed(1)}V${low.toFixed(1)}Z" fill="${K.rose}" pointer-events="none"/>`;
+  c.key(['note', '늘린 몫과 줄인 몫은 같은 길이만큼 서로 지움'], ['red', `지우고 남은 몫 ${gap(net, u)}`]);
   return road + head(heads[0], y0) + box(x(0), y0, x(a[e.value]) - x(0), bh, 'ink', `${heads[0]}|${put(a[e.value])}`) + text(x(a[e.value]) + 8, y0 + bh / 2, put(a[e.value]), { size: 14, weight: 800 })
-    + head(heads[1], y1 - (narrow ? 34 : 0)) + strip(sets[0], y1, 'sand', up) + names(sets[0], y1) + head(heads[2], y2) + strip(sets[1], y2, 'hatch', !up) + names(sets[1], y2, true)
-    + text(Math.max(s1, x(up ? U : D)) + 8, src + bh / 2, say, { size: 14, weight: 800, fill: K.red, halo: true })
+    + head(heads[1], y1 - (narrow ? 34 : 0)) + strip(sets[0], y1, 'sand') + names(sets[0], y1) + head(heads[2], y2) + strip(sets[1], y2, 'hatch') + (own ? line(s1, y1 + bh, s1, src, K.red, 1.2, '3 3') + line(s0, y2 + bh, s0, src, K.red, 1.2, '3 3') : '') + box(s0, src, s1 - s0, sh, 'red', `지우고 남은 몫|${gap(net, u)}`) + names(sets[1], y2, true)
+    + text(s1 + 8, src + sh / 2, textWidth(left1, 14, 800) < w - s1 - 10 ? left1 : say, { size: 14, weight: 800, fill: K.red, halo: true })
     + head(heads[3], y3, true) + box(x(0), y3, t0 - x(0), bh, 'ink', `${heads[3]}|${put(end)}`) + (up ? box(t0, y3, t1 - t0, bh, 'red') : `<rect x="${t0.toFixed(1)}" y="${y3.toFixed(1)}" width="${(t1 - t0).toFixed(1)}" height="${bh.toFixed(1)}" fill="${K.paper}" stroke="${K.red}" stroke-width="1.5" stroke-dasharray="4 3"/>`) + (fits(t1 - t0) ? text((t0 + t1) / 2, y3 + bh / 2, say, { size: 14, weight: 800, at: 'middle', fill: up ? 'var(--sc-on-red)' : K.red }) : '')
     + text(t1 + 8, y3 + bh / 2, put(end), { size: 14, weight: 800, halo: true }) + line(x(0), y0, x(0), y3 + bh, K.ink, 2);
 }

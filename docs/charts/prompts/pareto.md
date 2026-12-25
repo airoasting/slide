@@ -71,6 +71,8 @@
 - 한국어가 아니면 card, 항목 이름, 단위, options의 글을 모두 그 언어로 옮기고, 필드 이름을 옮기면 encoding도 똑같이 맞추고, html의 lang(en, ja, zh-Hans 등)과 title도 바꾼다. 사람과 회사의 이름은 알려진 표기가 없으면 그대로 옮겨 적고 답변에 알린다.
 - 그리는 코드가 만드는 한글은 코드를 고치지 말고 spec 맨 앞에 words를 넣어 바꾼다. 왼쪽은 한글, 오른쪽은 옮긴 글이다. {}는 숫자나 이름이 들어가는 자리이고, 순서가 바뀌면 {1}, {2}로 적는다. 예: words: { "{}까지": "to {}", "{}이 {}보다 큼": "{1} exceeds {2}", "%p": "pp" }. 아래 말을 모두 옮겨 넣는다. 조사만 다른 말은 이름의 받침에 따라 둘 다 나오므로 모두 넣는다.
   - {}개가 {}%
+  - {}건
+  - 기타
   - 나머지 {}개가 {}%
   - 줄여 적은 이름: {}, {}, {}, {}, {}
   - 출처
@@ -324,7 +326,8 @@ function seesaw(c) {
     out += box(lx, y, lw, t - 1.5, 'red', `${r[e.label]}|${num(r[e.value], u)} (${num(r[e.value] / all * 100, '%')})`) + (two ? text(lx + lw / 2, y + t / 2 - 9, name, { size: small ? 12 : 14, weight: 800, at: 'middle', fill: 'var(--sc-on-red)' }) + text(lx + lw / 2, y + t / 2 + name.length * 9 + 1, tag(r), { size: small ? 13 : 14, weight: 700, at: 'middle', fill: 'var(--sc-on-red)' }) : t > 16 && textWidth(one, 13, 800) < lw - 8 ? text(lx + lw / 2, y + t / 2 - 1, one, { size: 13, weight: 800, at: 'middle', fill: 'var(--sc-on-red)' }) : (c.key(['note', `${r[e.label]} ${tag(r)}`]), ''));
   });
   const roof = y;
-  out += text(lx, roof - 15, `${n}개가 ${num(share, '%', share < goal + .5 && share > goal ? 1 : 0)}`, { size: 19, weight: 800, fill: K.red });
+  const markY = Lb - goal / 100 * all * k; // 기준 비중의 이름표가 제목과 겹치면 제목을 올린다
+  out += text(lx, small ? Math.min(roof - 15, markY - 25) : roof - 15, `${n}개가 ${num(share, '%', share < goal + .5 && share > goal ? 1 : 0)}`, { size: 19, weight: 800, fill: K.red });
   // 오른쪽 접시의 토막은 왼쪽과 같은 자로 쌓고, 이름은 옆에 벌려 적는다
   let z = Rb; const seats = right.map(r => { const t = r[e.value] * k; z -= t; out += box(rx, z, rw, Math.max(.8, t - 1), 'sand', `${r[e.label]}|${num(r[e.value], u)} (${num(r[e.value] / all * 100, '%')})`); return { r, at: z + t / 2, y: z + t / 2 }; }), gapY = Math.min(19, (Rb - top - 50) / right.length);
   if (gapY < least - 1) return null;

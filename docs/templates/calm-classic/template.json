@@ -1,45 +1,52 @@
 {
   "slug": "calm-classic",
-  "name": "연간 사업 검토",
-  "tagline": "따뜻한 본 페이퍼와 먹색 단계, 장 다이얼과 각주 꼬리말로 차분하면서도 근거가 촘촘한 경영 보고 디자인입니다.",
+  "name": "연간 전략과 투자 승인",
+  "tagline": "연간 실적부터 투자 회수까지 한 번에 승인받는 보고서로, 서랍의 칸 수와 길이가 금액입니다.",
   "mood": [
     "차분한",
-    "고전적인",
-    "절제된"
+    "단단한",
+    "정돈된"
   ],
   "occasion": [
-    "투자 논거 보고",
-    "백서",
-    "자문 보고서",
-    "리서치 보고서",
-    "전시 기획서"
+    "연간 전략 보고",
+    "이사회 안건",
+    "경영회의 보고",
+    "투자 심의",
+    "중기 계획"
   ],
   "tone": [
-    "차분한",
+    "격식 있는",
     "절제된",
     "신뢰감 있는"
   ],
   "formality": "high",
   "density": "high",
   "palette": {
-    "bg_primary": "#EDE8E0",
-    "bg_secondary": "#E2DBD1",
-    "text_primary": "#1A1A1A",
-    "text_secondary": "#5A5A5A",
-    "accent": "#8A8178",
-    "line": "#B8B0A4",
-    "description": "warm bone and stone neutrals only; no saturated color; the entire system runs on tonal contrast and typography"
+    "bg_primary": "#EEF2F5",
+    "bg_secondary": "#371B18",
+    "surface": "#FAFCFE",
+    "text_primary": "#241719",
+    "text_secondary": "#4F5B66",
+    "wood": "#57302B",
+    "accent": "#B47D1C",
+    "accent_text": "#7B5107",
+    "line": "#C4CDD5",
+    "description": "찬 회백색 바탕에 짙은 자단목 색과 니켈 회색을 쓰고, 황동색은 그 장의 결론에만 씀."
   },
   "typography": {
     "family": "Pretendard Variable",
-    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+    "style": "Pretendard 한 가지로 씀. 위계는 크기와 굵기로 만들고, 숫자는 자릿수 폭을 맞춤."
   },
   "scheme": "light",
-  "best_for": "투자 논거, 백서, 자문 보고서처럼 차분하게 읽히는 문서형 발표에 적합함.",
-  "avoid_for": "강한 색이나 긴박한 분위기가 필요한 발표에는 맞지 않음.",
+  "best_for": "한 해 실적, 다음 해 목표, 투자 금액과 회수 시점, 책임자를 한 덱에서 설명하고 승인받는 이사회와 경영회의 보고에 적합함.",
+  "avoid_for": "행사 홍보나 숫자가 거의 없는 발표에는 맞지 않음. 감원, 사고, 사과를 전하는 자리에는 townhall-letter나 risk-mono를 권함.",
   "slide_count": 18,
-  "navigation": "keyboard handler (arrows, Home, End) with shared bottom-right nav bar; in-slide chapter dial instead of page numbers",
+  "navigation": "화살표, Home, End 키와 공통 조작 바. 부 표시는 위 모서리의 서랍 네 칸, 절 이름은 꼬리말 오른쪽",
   "aliases": [
-    "Calm Classic"
+    "서랍장 보고서",
+    "연간 사업 검토",
+    "연간 전략 보고",
+    "경영회의 보고",
+    "이사회 안건"
   ]
 }

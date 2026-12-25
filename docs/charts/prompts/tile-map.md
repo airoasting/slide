@@ -70,10 +70,15 @@
 - 결과물은 내가 이 글과 데이터에 쓴 언어로 만든다. 언어를 따로 말하면 그것을 따른다. 이 안내가 한국어라는 이유로 한국어로 만들지 않는다. 내 데이터와 하고 싶은 말이 비어 있거나 한국어면 한국어로 만들고 아래 규칙은 건너뛴다.
 - 한국어가 아니면 card, 항목 이름, 단위, options의 글을 모두 그 언어로 옮기고, 필드 이름을 옮기면 encoding도 똑같이 맞추고, html의 lang(en, ja, zh-Hans 등)과 title도 바꾼다. 사람과 회사의 이름은 알려진 표기가 없으면 그대로 옮겨 적고 답변에 알린다.
 - 그리는 코드가 만드는 한글은 코드를 고치지 말고 spec 맨 앞에 words를 넣어 바꾼다. 왼쪽은 한글, 오른쪽은 옮긴 글이다. {}는 숫자나 이름이 들어가는 자리이고, 순서가 바뀌면 {1}, {2}로 적는다. 예: words: { "{}까지": "to {}", "{}이 {}보다 큼": "{1} exceeds {2}", "%p": "pp" }. 아래 말을 모두 옮겨 넣는다. 조사만 다른 말은 이름의 받침에 따라 둘 다 나오므로 모두 넣는다.
+  - {} {}, {} {}의 {}배
   - {}, 평균보다 {}
   - 시도
   - 잔 하나에 담기는 양이 {} 단순 평균 {}
+  - 전남광주
+  - 제주
   - 출처
+  - 칸의 자리는 실제 {}의 방향을 따름
+  - 칸의 자리는 실제 시도의 방향을 따름
   - 평균을 넘친 몫
 - 이 밖에 그리는 코드 안의 따옴표에 든 한글(자료 없음, 확인 필요, 목표, 평균, 기타 등)도 내 데이터에서 나올 만하면 words에 더한다. 완성 HTML을 열어 볼 수 있으면 브라우저 콘솔의 "words에 없는 말"이 비었는지 보고, 남은 말을 더한다.
 - 시점은 2026-09나 2026-09-01처럼 적고 words에 "{}월", "{}월 {}일"을 그 언어의 표기로 넣는다. 영어는 "1월": "Jan", "1월 {}일": "Jan {}"부터 "12월": "Dec", "12월 {}일": "Dec {}"까지 달마다 따로 넣는다. "'{}.{}월"이 목록에 있으면 "'{}.1월": "Jan '{}"처럼 넣는다.
@@ -383,7 +388,10 @@ function tileMap(c) {
   if (!v.length || Math.min(...v) < 0 || !(mean > 0) || Math.max(...v) > mean * 4) return dialTiles(c, rows, v);
   const cw = w / 4, ch = h / 6, dp = places(v), lead = [].concat(c.o.highlight ?? []).map(sido), max = Math.max(...v, mean), narrow = cw < 110, cup = narrow ? 20 : Math.min(66, cw * .42), H = ch - 9, y = q => H * q / max;
   c.key(['paper', `잔 하나에 담기는 양이 ${c.o.average != null ? c.o.averageLabel ?? '전국 평균' : '시도 단순 평균'} ${num(mean, u, Math.max(1, dp))}`], ['ink', '평균을 넘친 몫'], lead.length && ['red', lead.join(', ')]);
-  return Object.entries(TILES).map(([n, [i, j]]) => {
+  // 남동쪽 빈자리에 가장 높은 곳과 낮은 곳의 차이를 적는다
+  const sorted = rows.filter(r => r.v != null).sort((a, b) => b.v - a.v), [best, last] = [sorted[0], sorted.at(-1)], free = w - cw * 1.75, says = last.v > 0 && best.v > last.v ? wrap(`${best.n} ${num(best.v, u, dp, true)}, ${last.n} ${num(last.v, u, dp, true)}의 ${num(best.v / last.v, '배', 1)}`, free, narrow ? 14 : 18, 800, 2) : [];
+  const aside = (says.length ? text(w, ch * 5 - (says.length - 1) * 11, says, { size: narrow ? 14 : 18, weight: 800, at: 'end', fill: lead.includes(best.n) || lead.includes(last.n) ? K.red : K.ink }) : '') + text(w, ch * 5 + 24, wrap('칸의 자리는 실제 시도의 방향을 따름', free, 12, 600, 2), { size: 12, weight: 600, at: 'end', fill: K.sub });
+  return aside + Object.entries(TILES).map(([n, [i, j]]) => {
     const q = rows.find(r => r.n === n)?.v ?? null, on = lead.includes(n), x = cw * i + 2, base = ch * (j + 1) - 4, rim = base - y(mean), tx = x + cup + (narrow ? 5 : 10), fs = narrow ? 12 : 14, name = text(tx, base - H * .5 - fs * .1 - 8, n, { size: fs, weight: on ? 800 : 600 }) + text(tx, base - H * .5 + fs * .9 + 1, q == null ? '없음' : num(q, '', dp, true), { size: narrow ? 13 : 17, weight: 800, fill: on ? K.red : q == null ? K.sub : K.ink });
     if (q == null) return blank(x, rim, cup, base - rim, `${n}|자료 없음`) + name;
     const inside = Math.min(q, mean), more = q - mean;

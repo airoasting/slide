@@ -72,13 +72,17 @@
 - 한국어가 아니면 card, 항목 이름, 단위, options의 글을 모두 그 언어로 옮기고, 필드 이름을 옮기면 encoding도 똑같이 맞추고, html의 lang(en, ja, zh-Hans 등)과 title도 바꾼다. 사람과 회사의 이름은 알려진 표기가 없으면 그대로 옮겨 적고 답변에 알린다.
 - 그리는 코드가 만드는 한글은 코드를 고치지 말고 spec 맨 앞에 words를 넣어 바꾼다. 왼쪽은 한글, 오른쪽은 옮긴 글이다. {}는 숫자나 이름이 들어가는 자리이고, 순서가 바뀌면 {1}, {2}로 적는다. 예: words: { "{}까지": "to {}", "{}이 {}보다 큼": "{1} exceeds {2}", "%p": "pp" }. 아래 말을 모두 옮겨 넣는다. 조사만 다른 말은 이름의 받침에 따라 둘 다 나오므로 모두 넣는다.
   - {} 단순 평균 {}
+  - 경북
   - 시도
   - 울릉도와 독도
+  - 전남광주
   - 진할수록 높음. 점선은 다른 쪽 지도로 옮겨 간 {}
+  - 진할수록 높음. 점선은 다른 쪽 지도로 옮겨 간 시도
   - 출처
   - 평균 {}
   - 평균 아래
   - 평균 아래 {}곳
+  - 평균 이상
   - 평균 이상 {}곳
 - 이 밖에 그리는 코드 안의 따옴표에 든 한글(자료 없음, 확인 필요, 목표, 평균, 기타 등)도 내 데이터에서 나올 만하면 words에 더한다. 완성 HTML을 열어 볼 수 있으면 브라우저 콘솔의 "words에 없는 말"이 비었는지 보고, 남은 말을 더한다.
 - 시점은 2026-09나 2026-09-01처럼 적고 words에 "{}월", "{}월 {}일"을 그 언어의 표기로 넣는다. 영어는 "1월": "Jan", "1월 {}일": "Jan {}"부터 "12월": "Dec", "12월 {}일": "Dec {}"까지 달마다 따로 넣는다. "'{}.{}월"이 목록에 있으면 "'{}.1월": "Jan '{}"처럼 넣는다.
@@ -349,7 +353,9 @@ function choropleth(c) {
     let out = (has('경북') ? map.svg : map.svg.replace(/<g[^>]*>.*<\/g>$/, '')) + Object.keys(KOREA).filter(n => !has(n) && (i || !empty(n))).map(n => ring(n, `stroke="${K.edge}" stroke-width=".9" stroke-dasharray="2 3"`)).join('');
     out += l.map((r, k) => { const on = lead.includes(r.n); return text(lx, ly(k), r.n, { size: 13, weight: on ? 800 : 500, fill: on ? K.red : K.ink }) + text(lx + lw, ly(k), num(r.v, u, dp, true), { size: 13, weight: on ? 800 : 500, at: 'end', fill: on ? K.red : K.ink }); }).join('');
     out += l.map((r, k) => { if (!lead.includes(r.n)) return ''; const [px, py] = map.middle(r.n), edge = i ? lx - 5 : lx + lw + 5; return ring(r.n, `stroke="${K.red}" stroke-width="3"`) + `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${K.red}" stroke="${K.paper}" stroke-width="1.5"/>` + (narrow ? '' : `<path d="${points([[px, py], [edge - (i ? 8 : -8), py], [edge - (i ? 8 : -8), ly(k)], [edge, ly(k)]])}" fill="none" stroke="${K.red}" stroke-width="1.8"/>`); }).join('');
-    const s = [` ${l.length}곳`, ''].map(q => (i ? '평균 아래' : '평균 이상') + q).find(q => textWidth(q, 14, 800) < lw + (i && !narrow ? w < 640 ? -30 : -12 : 20)) ?? '';
+    // 가장 높은 곳은 지도에서 작아도 찾을 수 있게 목록과 이어 준다
+    if (!i && l.length && !lead.includes(l[0].n)) { const [px, py] = map.middle(l[0].n), ex = lx + lw + 5; const tw = textWidth(l[0].n, 12, 800); out += narrow ? line(px, py, half - tw - 9, py, K.ink, 1.2) + `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3" fill="${K.ink}"/>` + text(half - 6, py, l[0].n, { size: 12, weight: 800, at: 'end' }) : `<path d="${points([[px, py], [ex + 8, py], [ex + 8, ly(0)], [ex, ly(0)]])}" fill="none" stroke="${K.ink}" stroke-width="1.4"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.5" fill="${K.ink}" stroke="${K.paper}" stroke-width="1.2"/>`; }
+    const fit = q => textWidth(q, 14, 800) < lw + (!narrow ? w < 640 ? -30 : -12 : 20), long = `평균 이상 ${most}곳`, s = (i ? '평균 아래' : '평균 이상') + (fit(long) ? ` ${l.length}곳` : '');
     return out + text(i ? narrow ? lx : w : 0, (narrow ? h - most * row : h - l.length * row) - 12, s, { size: 14, weight: 800, at: i && !narrow ? 'end' : 'start' });
   });
   return maps.join('') + ruler(half + G / 2, 34, half + G / 2, narrow ? h - most * row - 26 : h, `평균 ${num(mean, u, dp)}`, w);
@@ -357,7 +363,7 @@ function choropleth(c) {
 function korea(w, h, x0 = 0, fill = () => K.sand, note = () => '', view = [125.9, 130.45, 33.1, 38.65]) {
   const lon = view.slice(0, 2), lat = view.slice(2), k = Math.min(w / ((lon[1] - lon[0]) * .806), h / (lat[1] - lat[0])), dx = x0 + (w - (lon[1] - lon[0]) * .806 * k) / 2, at = (a, b) => [dx + (a - lon[0]) * .806 * k, (lat[1] - b) * k];
   const svg = Object.entries(KOREA).sort((a, b) => b[1][0].length - a[1][0].length).map(([n, rings]) => `<path d="${rings.map(r => points(r.map(p => at(...p)), true)).join('')}" fill="${fill(n)}" stroke="${K.paper}" stroke-width="2" stroke-linejoin="round"${tip(note(n))}/>`).join('');
-  const [ix, iy] = at(129.75, 37.75), far = .7 * .806 * k, tall = .7 * k, [[a0, b0], [a1, b1]] = ISLETS, islets = `<g${tip(note('경북') || '울릉도와 독도')}><rect x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" width="${far.toFixed(1)}" height="${tall.toFixed(1)}" fill="none" stroke="${K.edge}" stroke-width=".8"/>` + [[.3, .3, 6], [.3 + (a1 - a0) * .4, .3 + (b0 - b1) * 1.6, 4]].map(([u, v, s]) => `<rect x="${(ix + far * u - s / 2).toFixed(1)}" y="${(iy + tall * v - s / 2).toFixed(1)}" width="${s}" height="${s}" fill="${fill('경북')}" stroke="${K.edge}" stroke-width=".8"/>`).join('') + '</g>'; // 울릉도와 독도는 본토 가까이 옮긴 칸 안에 그린다
+  const [ix, iy] = at(129.75, 37.75), far = .7 * .806 * k, tall = .7 * k, [[a0, b0], [a1, b1]] = ISLETS, islets = `<g${tip(note('경북') || '울릉도와 독도')}><rect x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" width="${far.toFixed(1)}" height="${tall.toFixed(1)}" fill="none" stroke="${K.edge}" stroke-width=".8"/>` + [[.3, .3, 6], [.3 + (a1 - a0) * .4, .3 + (b0 - b1) * 1.6, 4]].map(([u, v, s]) => `<path d="${points([[-.5, -.1], [-.1, -.5], [.45, -.3], [.5, .2], [0, .5]].map(([a, b]) => [ix + far * u + a * s * 1.3, iy + tall * v + b * s * 1.3]), true)}" fill="${fill('경북')}" stroke="${K.edge}" stroke-width=".8"/>`).join('') + '</g>'; // 울릉도와 독도는 본토 가까이 옮긴 칸 안에 그린다
   const middle = n => { const r = KOREA[n][0], X = r.map(p => p[0]), Y = r.map(p => p[1]); return at((Math.min(...X) + Math.max(...X)) / 2, (Math.min(...Y) + Math.max(...Y)) / 2); };
   return { at, svg: view[2] > 33.2 ? `<svg x="0" y="0" width="${w.toFixed(1)}" height="${h.toFixed(1)}" style="overflow:hidden">${svg}<rect x=".5" y=".5" width="${(w - 1).toFixed(1)}" height="${(h - 1).toFixed(1)}" fill="none" stroke="${K.edge}" stroke-dasharray="3 4"/></svg>` : svg + islets, middle };
 }

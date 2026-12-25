@@ -1,216 +1,99 @@
 <!doctype html>
+<!-- 직접 고칠 때: 글은 화면에 보이는 문장을 찾아 바꾼다. 제목은 40자까지다. 차트 숫자는 DATA에서 바꾸고, 제목과 부제의 숫자는 따로 바꾼다. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CEO 키노트 - AI ROASTING</title>
+<title>신제품 출시 키노트</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
-  /* =========================================================
-     키노트 모노 (keynote-mono)
-     검정 무대와 흰 무대를 번갈아 쓰는 CEO 키노트 템플릿.
-     시그니처: 스포트 큐(Spot Cue). 민트색 조명 머리(.cue)가
-     모든 장의 헤드라인 위에 있고, 검정 무대에서는 그 머리에서
-     원뿔 빛(.spot)이 내려와 그 장의 한 메시지를 비춘다.
-     ========================================================= */
+  /* 키노트 모노: 검은 무대에 조명을 비춘다. 바닥에 닿은 빛의 폭이 비중이고, 무대 바닥 끝에서 끝까지가 100%다. */
   :root {
-    --black: #000000;
-    --white: #FFFFFF;
+    --stage: #000000;
+    --paper: #FFFFFF;
     --ink: #141416;
-    --paper-2: #F4F4F6;
-    --mint: #008462;      /* 흰 무대 액센트 (흰 배경 대비 4.9:1) */
-    --mint-hi: #3EE3B4;   /* 검정 무대 액센트 */
-    --grey-1: #62626A;    /* 흰 무대 보조 글자 */
-    --grey-2: #A1A1A8;    /* 검정 무대 보조 글자 */
-    --hair-l: #D6D6DB;
-    --hair-d: #34343A;
-    --bar-l: #CDCDD3;
-    --bar-d: #3A3A40;
-    --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --mint: #008462;      /* 흰 무대의 결론 */
+    --mint-hi: #3EE3B4;   /* 검은 무대의 결론 */
+    --ash: #B4B4BC;       /* 검은 무대 보조 글자 */
+    --ash-l: #595961;     /* 흰 무대 보조 글자 */
+    --font: 'Pretendard Variable', Pretendard, SL Malgun, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: #000; font-family: var(--font); -webkit-font-smoothing: antialiased; }
-  body { overflow: hidden; }
-  .sl-frame { background: #000; }
-
-  /* ---------- 무대 ---------- */
+  *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--stage); }
+  body { overflow: hidden; font-family: var(--font); -webkit-font-smoothing: antialiased; }
   .slide {
-    position: absolute; inset: 0; overflow: hidden;
-    background: var(--bg); color: var(--fg);
-    opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility .5s;
-    font-size: 1cqw;
+    --bg: var(--stage); --fg: #F6F6F8; --mute: var(--ash); --edge: #4A4A52; --lit: #FFFFFF; --key: var(--mint-hi); --on: #0B0B0D;
+    position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: var(--fg);
+    opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility .45s; word-break: keep-all; font-variant-numeric: tabular-nums;
   }
   .slide.active { opacity: 1; visibility: visible; }
-  .slide.light { --bg: var(--white); --fg: var(--ink); --mute: var(--grey-1); --hair: var(--hair-l); --acc: var(--mint); --bar: var(--bar-l); --bar2: #8E8E96; }
-  .slide.dark  { --bg: var(--black); --fg: #F5F5F7; --mute: var(--grey-2); --hair: var(--hair-d); --acc: var(--mint-hi); --bar: var(--bar-d); --bar2: #6E6E76; }
+  .slide.house { --bg: var(--paper); --fg: var(--ink); --mute: var(--ash-l); --edge: #C9C9D0; --key: var(--mint); }
 
-  /* ---------- 헤더: 큐, 키커, 헤드라인, 서브 ---------- */
-  /* 헤더 블록은 높이 고정(큐, 키커, 헤드라인 최대 2줄, 서브타이틀 1줄). 헤드라인이 1줄이면 서브타이틀 아래가 빈다.
-     콘텐츠 영역(.bd)은 모든 콘텐츠 장에서 위 36cqh, 아래 88cqh(꼬리말 위)로 같다. 안의 요소는 .bd 기준으로 놓는다. */
-  .slide { --hd-top: 7.5cqh; --hd-h: 26cqh; --bd-top: 36cqh; --bd-bot: 12cqh; }
-  .hd { position: absolute; left: 6.5cqw; right: 6.5cqw; top: var(--hd-top); height: var(--hd-h); z-index: 2; display: flex; flex-direction: column; }
-  .hd > [data-hd="sub"] { margin-top: auto; margin-bottom: 1.65cqw; }
-  .bd { position: absolute; left: 0; right: 0; top: var(--bd-top); bottom: var(--bd-bot); z-index: 2; }
-  .cue { display: block; width: 2.6cqw; height: max(3px, 0.55cqh); background: var(--acc); margin-bottom: 2.4cqh; }
-  .kicker { font-size: 1cqw; font-weight: 500; letter-spacing: 0.06em; color: var(--mute); margin-bottom: 1.6cqh; }
-  .title { font-size: 3.1cqw; font-weight: 700; letter-spacing: -0.03em; line-height: 1.18; max-width: 74cqw; word-break: keep-all; }
-  .sub { font-size: 1.5cqw; font-weight: 700; letter-spacing: -0.015em; color: var(--fg); margin-top: 1.8cqh; line-height: 1.45; max-width: 70cqw; word-break: keep-all; }
-  .acc { color: var(--acc); }
+  /* 머리말: 모든 본문 장에서 같은 자리 */
+  .hd { position: absolute; left: 6.25cqw; right: 6.25cqw; top: 7.2cqh; z-index: 2; }
+  .title { font-size: 2.95cqw; font-weight: 700; letter-spacing: -.032em; line-height: 1.2; white-space: nowrap; }
+  .sub { position: absolute; top: 9.1cqh; left: 0; font-size: 1.45cqw; font-weight: 500; line-height: 1.4; letter-spacing: -.012em; color: var(--mute); white-space: nowrap; }
+  .bd { position: absolute; left: 0; right: 0; top: 25cqh; bottom: 10.4cqh; }
+  .foot { position: absolute; left: 6.25cqw; bottom: 3.8cqh; width: 72cqw; font-size: .92cqw; line-height: 1.45; color: var(--mute); z-index: 2; }
+  /* 조명 그림은 무대 전체(1600 × 900)를 좌표로 쓴다. .bd 안에 있어도 무대 왼쪽 위가 원점이다 */
+  .rig { position: absolute; left: 0; top: 0; width: 100cqw; height: 100cqh; display: block; }
+  .bd > .rig { top: -25cqh; }
+  .rig text { font-family: var(--font); letter-spacing: -.015em; }
 
-  /* ---------- 바닥 크롬 ---------- */
-  .foot { position: absolute; left: 6.5cqw; right: 6.5cqw; bottom: 4.6cqh; display: flex; align-items: baseline; gap: 2cqw; font-size: 0.95cqw; color: var(--mute); z-index: 2; }
-  /* 주석과 출처는 12px(1600x900 기준), 굵기 400, 보조 회색. 15px 하한의 유일한 예외다 */
-  .foot .src { flex: 1; font-size: 0.75cqw; font-weight: 400; color: var(--mute); }
-  .foot .event { letter-spacing: 0.04em; }
+  .c-fg { fill: var(--fg); } .c-mute { fill: var(--mute); } .c-key { fill: var(--key); } .c-on { fill: var(--on); } .c-lit { fill: var(--lit); }
+  .l-edge { stroke: var(--edge); } .l-fg { stroke: var(--fg); } .l-key { stroke: var(--key); } .l-mute { stroke: var(--mute); }
+  .g-lit { stop-color: var(--lit); } .g-key { stop-color: var(--key); }
 
-  /* ---------- 시그니처: 스포트 큐 ---------- */
-  .spot { position: absolute; top: 0; height: 100%; pointer-events: none; z-index: 0; }
-  .spot .lamp { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 4.2cqw; height: max(4px, 0.8cqh); background: var(--mint-hi); }
-  .spot .beam { position: absolute; top: 0.8cqh; left: 0; right: 0; bottom: 14cqh;
-    background: linear-gradient(to bottom, rgba(62,227,180,.20), rgba(255,255,255,.07) 45%, rgba(255,255,255,.015) 100%);
-    clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); filter: blur(0.6cqw); }
-  /* 흰 무대의 스포트 큐: 화면 위 가장자리 조명 머리에서 큐 막대까지 좁은 빛이 내려옴.
-     조명 머리와 빛의 x, 폭은 큐 막대(left 6.5cqw, 폭 2.6cqw)와 같음. */
-  .slide.light::before { content: ''; position: absolute; top: 0; left: 6.5cqw; width: 2.6cqw; height: max(4px, 0.8cqh); background: var(--acc); z-index: 1; }
-  .slide.light::after { content: ''; position: absolute; top: 0.8cqh; left: 5.9cqw; width: 3.8cqw; height: 6.7cqh; z-index: 0; pointer-events: none;
-    background: linear-gradient(to bottom, rgba(0,132,98,.16), rgba(0,132,98,0));
-    clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%); }
-  .spot .floor { position: absolute; left: -6%; right: -6%; bottom: 8cqh; height: 13cqh; border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(255,255,255,.13), rgba(255,255,255,.04) 60%, rgba(255,255,255,0)); }
+  /* 01 표지 */
+  .open h1 { position: absolute; left: 0; right: 0; top: 33cqh; text-align: center; font-size: 9.4cqw; font-weight: 700; letter-spacing: -.055em; line-height: 1; }
+  .open .lead { position: absolute; left: 0; right: 0; top: 55.5cqh; text-align: center; font-size: 2.1cqw; font-weight: 500; letter-spacing: -.02em; }
+  .open .lead b { color: var(--key); font-weight: 700; }
+  .open .who { max-width: 58cqw; white-space: nowrap; position: absolute; left: 6.25cqw; top: 6cqh; font-size: 1.35cqw; font-weight: 700; letter-spacing: -.01em; }
+  .open .when { position: absolute; right: 6.25cqw; top: 6cqh; font-size: 1.25cqw; color: var(--mute); }
 
-  /* ---------- 01 표지 ---------- */
-  .cover .lockup { position: absolute; top: 6cqh; left: 6.5cqw; font-size: 1cqw; font-weight: 600; letter-spacing: 0.32em; color: var(--mute); z-index: 2; }
-  .cover .event-top { position: absolute; top: 6cqh; right: 6.5cqw; font-size: 1cqw; letter-spacing: 0.2em; color: var(--mute); z-index: 2; }
-  .cover .spot { left: 30cqw; width: 40cqw; }
-  .cover .center { position: absolute; left: 0; right: 0; top: 40cqh; text-align: center; z-index: 2; }
-  .cover .deck-title { font-size: 6.4cqw; font-weight: 600; letter-spacing: -0.045em; line-height: 1.05; }
-  .cover .deck-sub { font-size: 1.6cqw; color: #E6E6EA; margin-top: 3.2cqh; }
-  .cover .deck-sub b { color: var(--mint-hi); font-weight: 600; }
-  .cover .meta { margin-top: 2cqh; font-size: 1.25cqw; color: var(--mute); letter-spacing: 0.04em; }
+  /* 02 약속 */
+  .vow { position: absolute; left: 6.25cqw; top: 4cqh; list-style: none; }
+  .vow li { font-size: 3.7cqw; font-weight: 700; letter-spacing: -.04em; line-height: 1.36; }
+  .vow li:last-child { color: var(--key); }
+  .vow-note { position: absolute; left: 6.25cqw; top: 38cqh; width: 40cqw; font-size: 1.45cqw; line-height: 1.6; color: var(--mute); }
 
-  /* ---------- 02 아젠다 ---------- */
-  /* 항목마다 얇은 테두리 박스 하나. 번호, 절 이름, 핵심 한 줄만 둔다(쪽 번호 없음). 강조 절은 민트 테두리 */
-  .agenda { position: absolute; left: 6.5cqw; right: 6.5cqw; top: 0; bottom: 0; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(6, 1fr); gap: 1.2cqh; }
-  .agenda li { list-style: none; display: grid; grid-template-columns: 5cqw 24cqw 1fr; align-items: center; padding: 0 2cqw; border: 1px solid var(--hair); background: #F7F7F9; }
-  .agenda li.on { border: 2px solid var(--acc); background: var(--white); }
-  .agenda .no { font-size: 1.3cqw; color: var(--mute); font-variant-numeric: tabular-nums; }
-  .agenda .word { font-size: 2cqw; font-weight: 600; letter-spacing: -0.02em; }
-  .agenda .desc { font-size: 1.35cqw; color: var(--mute); }
-  .agenda li.on .word { color: var(--acc); }
+  /* 04 제품 한 장. DATA.product.photo에 주소를 넣으면 그림 대신 사진이 자리를 채운다 */
+  .shot { position: absolute; left: 44cqw; right: 0; top: -25cqh; height: 100cqh; overflow: hidden; background: linear-gradient(#F1F1F4, #DCDCE2); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .phone { position: absolute; left: 11cqw; top: 9cqh; width: 34cqw; height: 104cqh; border-radius: 3.6cqw 3.6cqw 0 0; background: #101013; padding: 1.05cqw 1.05cqw 0; box-shadow: 0 2.4cqw 5cqw rgba(20,20,30,.28); }
+  .scr { height: 100%; border-radius: 2.7cqw 2.7cqw 0 0; background: #fff; overflow: hidden; }
+  .scr .bar { background: var(--mint); color: #fff; padding: 2.6cqw 2.4cqw 2cqw; }
+  .scr .bar p { font-size: 1.3cqw; font-weight: 500; }
+  .scr .bar b { display: block; font-size: 2.6cqw; font-weight: 700; letter-spacing: -.035em; margin-top: .3cqw; }
+  .talk { padding: 1.9cqw 2cqw 0; display: flex; flex-direction: column; gap: 1.15cqw; }
+  .talk p { max-width: 84%; font-size: 1.5cqw; line-height: 1.45; padding: .95cqw 1.35cqw; border-radius: 1.3cqw; background: #EEEEF2; align-self: flex-start; }
+  .talk p.me { background: #1D1D21; color: #fff; align-self: flex-end; }
+  .talk p.ok { background: #DDF3EC; color: #00513C; font-weight: 700; }
+  .talk p small { display: block; font-size: 1.1cqw; font-weight: 600; color: #595961; margin-bottom: .15cqw; }
+  .talk p.ok small { color: #00513C; }
+  .feat { position: absolute; left: 6.25cqw; top: 3cqh; width: 33cqw; list-style: none; }
+  .feat li { padding: 2.5cqh 0 2.7cqh; border-top: 2px solid var(--fg); }
+  .feat li + li { border-top: 1px solid var(--edge); }
+  .feat b { display: block; font-size: 2cqw; letter-spacing: -.03em; line-height: 1.35; }
+  .feat span { display: block; font-size: 1.4cqw; line-height: 1.5; color: var(--mute); margin-top: .5cqh; }
+  .house .foot { width: 34cqw; }
 
-  /* ---------- 03 빅 넘버 ---------- */
-  .bign-wrap { position: absolute; left: 6.5cqw; right: 6.5cqw; top: 1cqh; display: flex; align-items: flex-end; justify-content: space-between; gap: 4cqw; }
-  .bign-label { font-size: 1.25cqw; letter-spacing: 0.2em; color: var(--mute); margin-bottom: 1cqh; }
-  .bign { font-size: 19cqw; font-weight: 200; letter-spacing: -0.06em; line-height: 0.86; font-variant-numeric: tabular-nums; }
-  .bign small { font-size: 3.6cqw; font-weight: 500; letter-spacing: -0.02em; margin-left: 0.8cqw; }
-  .split { width: 32cqw; margin-bottom: 1.2cqh; border-top: 1px solid var(--fg); }
-  .split .row { display: grid; grid-template-columns: 1fr auto; padding: 1.6cqh 0; border-bottom: 1px solid var(--hair); align-items: baseline; }
-  .split .k { font-size: 1.3cqw; color: var(--mute); }
-  .split .v { font-size: 2cqw; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
-  .split .d { grid-column: 1 / -1; font-size: 1.3cqw; color: var(--mute); margin-top: .5cqh; }
-  .split .d b { color: var(--acc); font-weight: 600; }
+  /* 10 마무리 */
+  .exit h2 { position: absolute; left: 6.25cqw; top: 24cqh; font-size: 7cqw; font-weight: 700; letter-spacing: -.05em; line-height: 1.16; }
+  .exit .next { position: absolute; left: 6.25cqw; top: 56cqh; font-size: 2.1cqw; font-weight: 600; letter-spacing: -.02em; }
+  .exit .then { position: absolute; left: 6.25cqw; top: 62.5cqh; font-size: 1.5cqw; color: var(--mute); }
 
-  /* ---------- 04 단일 라인 차트 ---------- */
-  .chart-line { position: absolute; left: 6.5cqw; top: 2cqh; height: 49cqh; }
-  .chart-line svg { height: 100%; width: auto; display: block; overflow: visible; }
-  .svgt { font-family: var(--font); }
-
-  /* ---------- 05 한 문장 + 목표 사다리 ---------- */
-  .shift .spot { left: 4cqw; width: 46cqw; }
-  .ladder { position: absolute; left: 6.5cqw; right: 6.5cqw; bottom: 0; display: flex; align-items: flex-end; gap: 1cqw; z-index: 2; }
-  .ladder .step { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; }
-  .ladder .step .n { font-size: 3.6cqw; font-weight: 200; letter-spacing: -0.04em; line-height: 1; margin-bottom: 1.4cqh; }
-  .ladder .step .blk { width: 100%; background: var(--bar); }
-  .ladder .step .l { font-size: 1.3cqw; color: var(--mute); margin-top: 1.2cqh; }
-  .ladder .step.goal .blk { background: var(--acc); }
-  .ladder .step.goal .n { color: var(--acc); font-weight: 300; }
-
-  /* ---------- 06 비중 막대 하나 ---------- */
-  .alloc { position: absolute; left: 6.5cqw; right: 6.5cqw; top: 4cqh; }
-  .alloc .total { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.3cqw; color: var(--mute); margin-bottom: 1.4cqh; }
-  .alloc .total b { color: var(--fg); font-weight: 600; font-size: 1.5cqw; }
-  .alloc .bar { display: flex; height: 13cqh; gap: 0.35cqw; }
-  .alloc .seg { height: 100%; background: var(--bar); display: flex; align-items: center; padding-left: 1cqw; font-size: 2.2cqw; font-weight: 300; letter-spacing: -0.02em; color: var(--ink); }
-  .alloc .seg.win { background: var(--acc); color: #fff; }
-  .alloc .legend { display: flex; gap: 0.35cqw; margin-top: 2.4cqh; }
-  .alloc .item { border-top: 1px solid var(--fg); padding-top: 1.4cqh; padding-right: 1.2cqw; }
-  .alloc .item .nm { font-size: 1.9cqw; font-weight: 600; letter-spacing: -0.02em; }
-  .alloc .item .amt { font-size: 1.35cqw; color: var(--mute); margin-top: 0.6cqh; font-variant-numeric: tabular-nums; }
-  .alloc .item .kl { font-size: 1.25cqw; color: var(--mute); margin-top: 2.4cqh; letter-spacing: 0.04em; }
-  .alloc .item .kpi { font-size: 1.4cqw; margin-top: 0.6cqh; line-height: 1.45; word-break: keep-all; }
-  .alloc .item.win .nm { color: var(--acc); }
-
-  /* ---------- 07 SVG 개념도 ---------- */
-  .flow { position: absolute; left: 6.5cqw; right: 6.5cqw; top: 0; height: 52cqh; }
-  .flow svg { width: 100%; height: 100%; display: block; }
-
-  /* ---------- 08 인용 ---------- */
-  .quote { position: absolute; left: 6.5cqw; width: 38cqw; top: 4cqh; }
-  .quote .mark { font-size: 10cqw; line-height: 1; font-weight: 700; color: var(--bar); height: 8cqh; overflow: hidden; font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
-  .quote blockquote { font-size: 2.7cqw; font-weight: 500; letter-spacing: -0.035em; line-height: 1.3; word-break: keep-all; }
-  .quote .who { margin-top: 3cqh; font-size: 1.3cqw; color: var(--mute); }
-  /* 요청 순위 막대: 막대 폭 = 요청 인원 ÷ 응답 인원 × 100%(트랙 전체 = 응답 전원) */
-  .rank { position: absolute; right: 6.5cqw; width: 40cqw; top: 5cqh; border-top: 1px solid var(--fg); padding-top: 1.6cqh; }
-  .rank .cap { font-size: 1.3cqw; color: var(--mute); margin-bottom: 1.4cqh; }
-  .rank .r { padding: 1.4cqh 0 1.6cqh; border-bottom: 1px solid var(--hair); }
-  .rank .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1cqw; }
-  .rank .nm { font-size: 1.45cqw; font-weight: 600; letter-spacing: -0.02em; }
-  .rank .v { font-size: 1.3cqw; color: var(--mute); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .rank .trk { position: relative; height: 2.6cqh; margin-top: 1cqh; background: var(--paper-2); }
-  .rank .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--bar); }
-  .rank .r.win .nm, .rank .r.win .v { color: var(--acc); }
-  .rank .r.win .fill { background: var(--acc); }
-
-  /* ---------- 09 타임라인 ---------- */
-  .tl { position: absolute; left: 6.5cqw; right: 6.5cqw; top: 8cqh; height: 44cqh; }
-  .tl .axis { position: absolute; left: 0; right: 0; top: 4cqh; height: 1px; background: var(--fg); }
-  .tl .pt { position: absolute; top: 0; }
-  .tl .pt .dot { position: absolute; top: 4cqh; left: 0; width: 1.3cqw; height: 1.3cqw; border-radius: 50%; background: var(--fg); transform: translate(-50%, -50%); }
-  .tl .pt .date { font-size: 1.4cqw; white-space: nowrap; color: var(--mute); font-variant-numeric: tabular-nums; position: absolute; top: 0; left: 0; transform: translateY(-0.4cqh); }
-  .tl .pt .txt { position: absolute; top: 8.5cqh; left: 0; width: 100%; }
-  .tl .pt .w { font-size: 2.5cqw; font-weight: 600; letter-spacing: -0.02em; }
-  .tl .pt .ow { font-size: 1.3cqw; color: var(--mute); margin-top: 2.4cqh; padding-top: 1cqh; border-top: 1px solid var(--hair); }
-  .tl .pt .ds { font-size: 1.55cqw; color: var(--fg); margin-top: 1.4cqh; line-height: 1.5; word-break: keep-all; }
-  .tl .pt.end { text-align: right; transform: translateX(-100%); }
-  .tl .pt.end .dot { left: 100%; width: 2.2cqw; height: 2.2cqw; background: var(--acc); }
-  .tl .pt.end .date { left: auto; right: 0; }
-  .tl .pt.end .txt { left: auto; right: 0; }
-  .tl .pt.end .w { color: var(--acc); }
-  .tl .today { position: absolute; top: 4cqh; left: 0; width: 1px; height: 0; }
-
-  /* ---------- 10 마무리 ---------- */
-  .closing .spot { left: 2cqw; width: 50cqw; }
-  .steps { position: absolute; left: 6.5cqw; right: 6.5cqw; top: 6cqh; border-top: 1px solid var(--fg); z-index: 2; }
-  .steps li { list-style: none; display: grid; grid-template-columns: 14cqw 1fr auto; align-items: baseline; padding: 1.7cqh 0; border-bottom: 1px solid var(--hair); }
-  .steps .when { font-size: 1.3cqw; color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .steps .what { font-size: 1.6cqw; font-weight: 500; letter-spacing: -0.02em; }
-  .steps .owner { font-size: 1.3cqw; color: var(--mute); }
-
-  /* ---------- 인쇄: 한 장에 한 쪽, 검정 무대는 밝은 인쇄 팔레트로 ---------- */
+  /* 인쇄: 한 장에 한 쪽. 검은 무대는 종이 색으로 바꾸고 빛은 회색 면으로 찍는다 */
   @media print {
-    html, body { background: #fff !important; overflow: visible; }
-    .sl-frame { background: #fff; }
-    .slide{position:relative!important;opacity:1!important;visibility:visible!important;transform:none!important;width:100%;height:100cqh;break-after:page}
-    .slide { transition: none; }
-    .slide.dark { --bg: #FFFFFF; --fg: #141416; --mute: #55555C; --hair: #D6D6DB; --acc: #007A5A; --bar: #CDCDD3; --bar2: #8E8E96; }
-    .slide.dark .spot .beam, .slide.dark .spot .floor { display: none; }
-    .slide.dark .spot .lamp { background: #007A5A; }
-    .cover .deck-sub { color: #141416; }
-    .cover .deck-sub b { color: #007A5A; }
-  }
-</style>
-<style>
-  /* SVG 색 클래스 (무대 색 변수를 따라감) */
-  .f-fg { fill: var(--fg); } .f-mute { fill: var(--mute); } .f-acc { fill: var(--acc); } .f-bg { fill: var(--bg); }
-  .s-fg { stroke: var(--fg); } .s-mute { stroke: var(--mute); } .s-acc { stroke: var(--acc); } .s-hair { stroke: var(--hair); } .s-bar { stroke: var(--bar2); }
-  .side { position: absolute; right: 6.5cqw; top: 4cqh; width: 17cqw; border-top: 1px solid var(--fg); padding-top: 1.6cqh; }
-  .side .k { font-size: 1.25cqw; color: var(--mute); }
-  .side .v { font-size: 2.6cqw; font-weight: 300; letter-spacing: -0.03em; margin-top: 0.8cqh; font-variant-numeric: tabular-nums; }
-  .side .v small { font-size: 1.2cqw; font-weight: 500; margin-left: 0.3cqw; }
-  .side .d { font-size: 1.25cqw; color: var(--mute); margin-top: 0.6cqh; }
-  .side + .side { top: 24cqh; }
+  html, body { overflow: visible; }
+  .slide { position: relative !important; width: 100%; height: 100cqh; opacity: 1 !important; visibility: visible !important; transition: none; break-after: page; }
+}
 </style>
 <style id="sl-169">
+  /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @media (max-height: 500px) { html.sl-scroll { --sl-pad: 4px !important; } }
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
      슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
   html, body { height: 100%; }
@@ -252,7 +135,7 @@
   function fit() {
     var w = root.clientWidth || innerWidth, h = innerHeight;
     var k = Math.min(w / 1600, h / 900);
-    var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+    var side = lim(12, w * 0.04, 56), pad = h < 500 ? 4 : lim(16, w * 0.04, 56);
     var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
     root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
     root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
@@ -261,405 +144,367 @@
   addEventListener('resize', fit);
 })();
 </script>
-
+<style id="sl-lang">
+  /* 다른 언어 (slide-library 공통). <html lang>을 ja나 zh-CN으로 바꾸면 한자가 있는 글꼴과 그 언어의 줄바꿈을 쓴다. */
+  .sl-frame:lang(ja), .sl-frame:lang(ja) * { font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif !important; word-break: normal !important; line-break: strict; }
+  .sl-frame:lang(zh), .sl-frame:lang(zh) * { font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif !important; word-break: normal !important; line-break: strict; }
+  @supports (word-break: auto-phrase) { .sl-frame:lang(ja), .sl-frame:lang(ja) * { word-break: auto-phrase !important; } }
+</style>
+<script id="sl-lang-js">
+/* 조작 바와 화면 낭독기의 말 (slide-library 공통). <html lang>을 따른다. */
+window.slWord = (function () {
+  var all = {
+    ko: { bar: '슬라이드 조작', prev: '이전 슬라이드', prevTip: '이전 (←)', next: '다음 슬라이드', nextTip: '다음 (→)', full: '전체화면', fullTip: '전체화면 (F)', slide: '슬라이드', chart: '차트 값: ' },
+    en: { bar: 'Slide controls', prev: 'Previous slide', prevTip: 'Previous (←)', next: 'Next slide', nextTip: 'Next (→)', full: 'Full screen', fullTip: 'Full screen (F)', slide: 'slide', chart: 'Chart values: ' },
+    ja: { bar: 'スライドの操作', prev: '前のスライド', prevTip: '前へ (←)', next: '次のスライド', nextTip: '次へ (→)', full: '全画面表示', fullTip: '全画面表示 (F)', slide: 'スライド', chart: 'グラフの値: ' },
+    zh: { bar: '幻灯片控制', prev: '上一张', prevTip: '上一张 (←)', next: '下一张', nextTip: '下一张 (→)', full: '全屏', fullTip: '全屏 (F)', slide: '幻灯片', chart: '图表数值: ' }
+  };
+  var lang = (document.documentElement.lang || 'ko').slice(0, 2), w = all[lang] || all.en;
+  if (lang !== 'ko') document.addEventListener('DOMContentLoaded', function () {
+    [['.sl-nav', 'bar'], ['.sl-nav-prev', 'prev', 'prevTip'], ['.sl-nav-next', 'next', 'nextTip'], ['.sl-fs-btn', 'full', 'fullTip']].forEach(function (a) {
+      var e = document.querySelector(a[0]);
+      if (!e) return;
+      e.setAttribute('aria-label', w[a[1]]);
+      if (a[2]) e.title = w[a[2]];
+    });
+  });
+  return w;
+})();
+</script>
 </head>
 <body>
 <div class="sl-frame">
-
-  <!-- 01 표지 (검정 무대, 스포트 큐) -->
-  <section class="slide dark cover active" id="s-cover" data-hd-skip data-title="표지">
-    <p class="lockup">AI ROASTING</p>
-    <p class="event-top">GYEOLON TOWN HALL 2026</p>
-    <div class="spot" aria-hidden="true"><span class="lamp"></span><span class="beam"></span><span class="floor"></span></div>
-    <div class="center">
-      <h1 class="deck-title">결온 2026 타운홀</h1>
-      <p class="deck-sub">1년 만에 <b>74%</b> 증가한 구독 매출을 2027년 전략의 중심으로 정함</p>
-      <p class="meta">2026.12.18 · 본사 대강당 · 대표이사 한도윤</p>
-    </div>
+  <!-- 01 표지: 조명 하나 아래 고객과 담당자 -->
+  <section class="slide open active" data-title="표지" data-hd-skip>
+    <svg class="rig" id="rig-open" viewBox="0 0 1600 900" role="img"></svg>
+    <p class="who">결온</p>
+    <p class="when">2026년 12월 18일 · 본사 대강당</p>
+    <h1>결온 원</h1>
+    <p class="lead">고객 문의 한 건을 <b>담당자 한 명</b>이 끝까지 맡습니다</p>
   </section>
 
-  <!-- 02 아젠다 (흰 무대) -->
-  <section class="slide light" id="s-today" data-title="아젠다">
+  <!-- 02 약속 -->
+  <section class="slide" data-title="약속">
     <header class="hd">
-      <span class="cue"></span>
-      <p class="kicker">AGENDA</p>
-      <h2 class="title" data-hd="title">아젠다</h2>
-      <p class="sub" data-hd="sub">2027년 전략 6개 항목과 항목별 핵심 수치</p>
+      <h2 class="title" data-hd="title">오늘은 한 가지만 약속드립니다</h2>
+      <p class="sub" data-hd="sub">2027년 1월 4일 6개 팀에서 시작해 8월까지 모든 문의에 적용할 원칙</p>
     </header>
     <div class="bd" data-hd="body">
-      <ol class="agenda">
-        <!-- 번호(.no)와 각 장 키커 번호는 JS가 채움. 쪽 번호는 넣지 않음. data-sec = 그 절에 속한 슬라이드의 data-sec -->
-        <li data-sec="rev"><span class="no"></span><span class="word">2026년 실적</span><span class="desc">매출 증가분 670억 원 중 98%가 구독</span></li>
-        <li data-sec="shift" class="on"><span class="no"></span><span class="word">사업 구조 전환</span><span class="desc">2028년 구독 비중 50% 목표</span></li>
-        <li data-sec="alloc"><span class="no"></span><span class="word">투자 우선순위</span><span class="desc">투자 620억 원의 배분</span></li>
-        <li data-sec="work"><span class="no"></span><span class="word">업무 방식 개선</span><span class="desc">고객 문의 담당자 1인 방식</span></li>
-        <li data-sec="plan"><span class="no"></span><span class="word">2027년 일정</span><span class="desc">8월 중간 점검과 12월 판정</span></li>
-        <li data-sec="ask"><span class="no"></span><span class="word">시행 요청</span><span class="desc">1월 4일부터 전 부서 시행</span></li>
-      </ol>
+      <svg class="rig" id="rig-vow" viewBox="0 0 1600 900" role="img"></svg>
+      <ul class="vow"><li>처음 문의를 받은 사람이</li><li>해결될 때까지</li><li>맡습니다.</li></ul>
+      <p class="vow-note">다른 부서의 확인이 필요하면 담당자가 직접 묻고 답을 가져옵니다. 고객은 같은 설명을 되풀이하지 않습니다.</p>
     </div>
-    <footer class="foot"><p class="src">출처: 결온 재무실 2026년 연결 매출 잠정치</p><p class="event">결온 타운홀 2026</p></footer>
+    <p class="foot">출처: 결온 고객경험실 운영 원칙, 2026년 12월</p>
   </section>
 
-  <!-- 03 빅 넘버 (검정 무대) -->
-  <section class="slide dark" id="s-rev" data-title="매출" data-sec="rev">
+  <!-- 03 이전 방식 -->
+  <section class="slide" data-title="이전 방식">
     <header class="hd">
-      <span class="cue"></span>
-      <p class="kicker" data-sec-kicker>2026년 실적</p>
-      <h2 class="title" data-hd="title">2026년 매출은 4,820억 원으로 16.1% 증가함</h2>
-      <p class="sub" data-hd="sub">2026년 연결 매출과 구독, 구독 외 매출 구분(억 원, 잠정치)</p>
+      <h2 class="title" data-hd="title">52시간 중 35시간은 담당자가 없었습니다</h2>
+      <p class="sub" data-hd="sub">문의 한 건이 해결될 때까지 걸린 평균 시간(시간, 시범 3개 팀, 2026년 상반기)</p>
+    </header>
+    <div class="bd" data-hd="body"><svg class="rig" id="rig-before" viewBox="0 0 1600 900" role="img"></svg></div>
+    <p class="foot">출처: 결온 고객경험실 문의 기록. 이관은 평균 3.8회이고 그림에는 4회로 그렸습니다. 시간은 단계별 평균입니다.</p>
+  </section>
+
+  <!-- 04 제품 한 장 (불이 모두 켜진 흰 무대) -->
+  <section class="slide house" data-title="제품">
+    <header class="hd">
+      <h2 class="title" data-hd="title">담당자가 처음부터 보입니다</h2>
+      <p class="sub" data-hd="sub">결온 원 고객 화면, 배송지 변경 문의의 예</p>
     </header>
     <div class="bd" data-hd="body">
-      <div class="bign-wrap">
-        <div>
-          <p class="bign-label">REVENUE 2026 · 연결 기준</p>
-          <p class="bign" data-bind="revenue">4,820<small>억 원</small></p>
-        </div>
-        <div class="split">
-          <div class="row win"><span class="k">구독 매출</span><span class="v">1,542억 원</span><span class="d">2025년 884억 원, <b>+658억 원</b></span></div>
-          <div class="row"><span class="k">구독 외 매출</span><span class="v">3,278억 원</span><span class="d">2025년 3,266억 원, +12억 원</span></div>
-        </div>
-      </div>
+      <ul class="feat" id="feat"></ul>
+      <div class="shot" id="shot"></div>
     </div>
-    <footer class="foot"><p class="src">출처: 결온 재무실 2026년 연결 매출 잠정치(12월은 전망치 포함), 2025년 4,150억 원 대비</p><p class="event">결온 타운홀 2026</p></footer>
+    <p class="foot">출처: 결온 고객경험실, 화면은 출시판 예시</p>
   </section>
 
-  <!-- 04 단일 라인 차트 (흰 무대) : JS가 DATA.share로 그림 -->
-  <section class="slide light" id="s-share" data-title="구독 비중" data-sec="rev">
+  <!-- 05 전후 비교 -->
+  <section class="slide" data-title="전후">
     <header class="hd">
-      <span class="cue"></span>
-      <p class="kicker" data-sec-kicker>2026년 실적</p>
-      <h2 class="title" data-hd="title">구독 매출 비중은 3년 만에 9%에서 32%로 상승함</h2>
-      <p class="sub" data-hd="sub">연결 매출 중 구독 매출 비중 추이(%, 2023~2026년)</p>
+      <h2 class="title" data-hd="title">담당자 한 명이 맡은 문의는 19시간에 끝났습니다</h2>
+      <p class="sub" data-hd="sub">시범 3개 팀의 문의 한 건당 평균 해결 시간(시간, 2026년 상반기와 7~11월)</p>
     </header>
-    <div class="bd" data-hd="body">
-      <div class="chart-line" id="chart-share"></div>
-      <div class="side"><p class="k">구독 매출, 2026년</p><p class="v">1,542<small>억 원</small></p><p class="d">2023년 320억 원의 4.8배</p></div>
-      <div class="side"><p class="k">구독 외 매출, 2026년</p><p class="v">3,278<small>억 원</small></p><p class="d">2023년 3,240억 원 대비 +1.2%</p></div>
-    </div>
-    <footer class="foot"><p class="src">출처: 결온 재무실, 연결 매출 중 정기 구독 계약 매출 비중(%), 2026년은 잠정치</p><p class="event">결온 타운홀 2026</p></footer>
+    <div class="bd" data-hd="body"><svg class="rig" id="rig-after" viewBox="0 0 1600 900" role="img"></svg></div>
+    <p class="foot" id="after-foot"></p>
   </section>
 
-  <!-- 05 한 문장 + 목표 사다리 (검정 무대, 스포트 큐) -->
-  <section class="slide dark shift" id="s-shift" data-title="전환" data-sec="shift">
-    <div class="spot" aria-hidden="true"><span class="lamp"></span><span class="beam"></span><span class="floor"></span></div>
+  <!-- 06 추이 -->
+  <section class="slide" data-title="구독 비중">
     <header class="hd">
-      <span class="cue"></span>
-      <p class="kicker" data-sec-kicker>사업 구조 전환</p>
-      <h2 class="title" data-hd="title">2028년 구독 비중을 50%로 확대함</h2>
-      <p class="sub" data-hd="sub">연도별 구독 매출 비중 실적과 목표(%, 2026~2028년)</p>
+      <h2 class="title" data-hd="title">구독은 3년 만에 매출의 32%가 됐습니다</h2>
+      <p class="sub" data-hd="sub">연결 매출 가운데 구독 매출의 비중(%, 2023~2026년, 2026년은 잠정치)</p>
     </header>
-    <div class="bd" data-hd="body">
-      <div class="ladder" id="ladder"></div>
-    </div>
-    <footer class="foot"><p class="src">출처: 결온 경영기획실 중기 계획(2027~2028년), 2026년은 잠정치</p><p class="event">결온 타운홀 2026</p></footer>
+    <div class="bd" data-hd="body"><svg class="rig" id="rig-share" viewBox="0 0 1600 900" role="img"></svg></div>
+    <p class="foot">출처: 결온 재무실. 2026년 매출 4,820억 원 가운데 구독 1,542억 원, 2023년 3,560억 원 가운데 320억 원입니다.</p>
   </section>
 
-  <!-- 06 비중 막대 하나 (흰 무대) : JS가 DATA.alloc으로 그림 -->
-  <section class="slide light" id="s-alloc" data-title="우선순위" data-sec="alloc">
+  <!-- 07 목표 -->
+  <section class="slide" data-title="목표">
     <header class="hd">
-      <span class="cue"></span>
-      <p class="kicker" data-sec-kicker>투자 우선순위</p>
-      <h2 class="title" data-hd="title">2027년 투자 620억 원 중 45%를 구독 플랫폼에 배정함</h2>
-      <p class="sub" data-hd="sub">2027년 투자 계획의 우선순위별 배분(억 원, %)</p>
+      <h2 class="title" data-hd="title">2028년 목표는 매출의 절반을 구독으로 채우는 것입니다</h2>
+      <p class="sub" data-hd="sub">연결 매출 가운데 구독 매출의 비중(%, 2026년 잠정치와 2027~2028년 목표)</p>
     </header>
-    <div class="bd" data-hd="body">
-      <div class="alloc" id="alloc"></div>
-    </div>
-    <footer class="foot"><p class="src">출처: 결온 경영기획실 2027년 투자 계획(이사회 승인안), 비중은 반올림</p><p class="event">결온 타운홀 2026</p></footer>
+    <div class="bd" data-hd="body"><svg class="rig" id="rig-goal" viewBox="0 0 1600 900" role="img"></svg></div>
+    <p class="foot">출처: 결온 경영기획실 중기 계획, 2026년 12월</p>
   </section>
 
-  <!-- 07 SVG 개념도 (검정 무대) -->
-  <section class="slide dark" id="s-flow" data-title="업무 방식 개선" data-sec="work">
+  <!-- 08 투자 -->
+  <section class="slide" data-title="투자">
     <header class="hd">
-      <span class="cue"></span>
-      <p class="kicker" data-sec-kicker>업무 방식 개선</p>
-      <h2 class="title" data-hd="title">시범 3개 팀의 문의 이관은 3.8회에서 1.2회로 감소함</h2>
-      <p class="sub" data-hd="sub">시범 3개 팀의 문의 처리 경로, 이관 횟수, 해결 시간(2026년 상반기 대비 하반기)</p>
+      <h2 class="title" data-hd="title">2027년 투자의 45%를 구독 서비스에 씁니다</h2>
+      <p class="sub" data-hd="sub">2027년 투자 계획 620억 원의 배분(억 원, %)</p>
     </header>
-    <div class="bd" data-hd="body">
-      <div class="flow" id="flow"></div>
-    </div>
-    <footer class="foot"><p class="src">출처: 결온 고객경험실 문의 기록(상반기 7,140건, 하반기는 11월까지 6,830건). 시범 팀은 문의량 상위 3개 팀을 지정함(무작위 아님). <span data-flow-control></span></p><p class="event">결온 타운홀 2026</p></footer>
+    <div class="bd" data-hd="body"><svg class="rig" id="rig-money" viewBox="0 0 1600 900" role="img"></svg></div>
+    <p class="foot">출처: 결온 경영기획실 2027년 투자 계획(이사회 승인안). 2026년 410억 원보다 210억 원 많습니다. 비중은 반올림했습니다.</p>
   </section>
 
-  <!-- 08 인용 (흰 무대) -->
-  <section class="slide light" id="s-voice" data-title="직원의 목소리" data-sec="work">
+  <!-- 09 일정 -->
+  <section class="slide" data-title="일정">
     <header class="hd">
-      <span class="cue"></span>
-      <p class="kicker" data-sec-kicker>업무 방식 개선</p>
-      <h2 class="title" data-hd="title">직원 요청 1위는 현장 결정 권한으로 응답자의 41%임</h2>
-      <p class="sub" data-hd="sub">직원 요청 주제별 응답 인원(명, %, 2026년 10월 사내 설문)</p>
+      <h2 class="title" data-hd="title">2027년 8월이면 12개 팀이 모두 결온 원으로 일합니다</h2>
+      <p class="sub" data-hd="sub">2027년 단계별 적용 기간과 참여 팀 수(월, 팀, 계획)</p>
     </header>
-    <div class="bd" data-hd="body">
-      <div class="quote">
-        <p class="mark" aria-hidden="true">“</p>
-        <blockquote>고객을 응대하는 직원이<br>현장에서 직접 결정할 수<br>있기를 바랍니다.</blockquote>
-        <p class="who">물류센터 운영팀 응답, 2026년 10월 사내 설문(익명)</p>
-      </div>
-      <div class="rank" id="rank"></div>
-    </div>
-    <footer class="foot"><p class="src">출처: 결온 인사실 2026년 10월 사내 설문(재직 1,480명 중 1,212명 응답, 응답률 82%), 자유 응답을 한 사람당 주제 하나로 분류</p><p class="event">결온 타운홀 2026</p></footer>
+    <div class="bd" data-hd="body"><svg class="rig" id="rig-plan" viewBox="0 0 1600 900" role="img"></svg></div>
+    <p class="foot">출처: 결온 고객경험실 2027년 적용 계획. 팀 수는 시범 3개 팀을 포함한 누적입니다.</p>
   </section>
 
-  <!-- 09 타임라인 (흰 무대) : JS가 DATA.timeline으로 그림 -->
-  <section class="slide light" id="s-plan" data-title="2027 일정" data-sec="plan">
-    <header class="hd">
-      <span class="cue"></span>
-      <p class="kicker" data-sec-kicker>2027년 일정</p>
-      <h2 class="title" data-hd="title">2027년 성과는 연간 구독 비중 40%로 판정함</h2>
-      <p class="sub" data-hd="sub">2027년 실행 일정과 점검 기준(월별)</p>
-    </header>
-    <div class="bd" data-hd="body">
-      <div class="tl" id="timeline"><div class="axis"></div></div>
-    </div>
-    <footer class="foot"><p class="src">출처: 결온 경영기획실 2027년 실행 일정, 구독 고객은 월말 유효 계약 기준</p><p class="event">결온 타운홀 2026</p></footer>
+  <!-- 10 마무리 -->
+  <section class="slide exit" data-title="출시" data-hd-skip>
+    <svg class="rig" id="rig-exit" viewBox="0 0 1600 900" role="img"></svg>
+    <h2>문의 한 건,<br>담당자 한 명.</h2>
+    <p class="next">2027년 1월 4일 월요일, 결온 원을 시작합니다.</p>
+    <p class="then">지금부터 20분 동안 질문을 받겠습니다.</p>
   </section>
-
-  <!-- 10 마무리 (검정 무대, 스포트 큐) -->
-  <section class="slide dark closing" id="s-ask" data-title="시행 요청" data-sec="ask">
-    <div class="spot" aria-hidden="true"><span class="lamp"></span><span class="beam"></span><span class="floor"></span></div>
-    <header class="hd">
-      <span class="cue"></span>
-      <p class="kicker" data-sec-kicker>시행 요청</p>
-      <h2 class="title" data-hd="title">1월 4일부터 고객 문의를 <span class="acc">담당자 1명</span>이 전담함</h2>
-      <p class="sub" data-hd="sub">2027년 1분기까지의 실행 단계와 담당(2026년 12월 18일 기준)</p>
-    </header>
-    <div class="bd" data-hd="body">
-      <ol class="steps">
-        <li><span class="when">2026.12.18</span><span class="what">현장 질의응답을 20분간 진행하고 추가 질문은 사내 게시판으로 접수함</span><span class="owner">대표이사, 12.24 마감</span></li>
-        <li><span class="when">2027.01.04</span><span class="what">담당자 1인 방식을 전 부서에 시행하고 평균 이관 1.2회를 관리 기준으로 적용함</span><span class="owner">고객경험실</span></li>
-        <li><span class="when">2027.01.15</span><span class="what">팀별 결정 권한 목록을 사내 게시판에 공개함</span><span class="owner">인사실</span></li>
-        <li><span class="when">2027.03.19</span><span class="what">1분기 타운홀에서 부서별 이관 횟수(1~2월)를 공유함</span><span class="owner">대표이사</span></li>
-      </ol>
-    </div>
-    <footer class="foot"><p class="src"></p><p class="event">결온 타운홀 2026</p></footer>
-  </section>
-
 </div>
-
 <script>
-/* =========================================================
-   DATA: 차트 숫자는 여기만 고친다. 덱 안의 다른 숫자와 맞물린다.
-   - 매출(억 원): 2023 3,560 / 2024 3,820 / 2025 4,150 / 2026 4,820
-   - 구독 매출(억 원): 2025 884 / 2026 1,542 (= 4,820 × 32%), 증가 658 = 증가분 670의 98%
-   - 구독 외 매출(억 원): 2025 3,266 / 2026 3,278, 증가 12
-   지원 범위: share 3~7점(목표 점 별도), ladder 2~4단, alloc.items 2~4개,
-   flow.before.nodes 3~8개, flow.after.nodes 3~5개(예시 경로의 이관 = 노드 수 − 3, 평균과 가까운 수로 고름), rank 2~4행, timeline 3~5점(라벨 폭은 다음 점까지 거리로 계산).
-   ========================================================= */
+(() => {
+/* 넘김 */
+const deck = [...document.querySelectorAll('.sl-frame .slide')]; let now = 0;
+window.showSlide = i => { now = Math.max(0, Math.min(deck.length - 1, i | 0)); deck.forEach((s, k) => s.classList.toggle('active', k === now)); };
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  const go = { ArrowRight: now + 1, PageDown: now + 1, ' ': now + 1, ArrowLeft: now - 1, PageUp: now - 1, Home: 0, End: deck.length - 1 }[e.key];
+  if (go !== undefined) { e.preventDefault(); showSlide(go); }
+});
+document.querySelector('.sl-frame').addEventListener('click', e => {
+  if (e.target.closest('a, button, input, select, textarea, [contenteditable]')) return;
+  const b = e.currentTarget.getBoundingClientRect(); showSlide(now + (e.clientX > b.left + b.width / 2 ? 1 : -1));
+});
+
+/* DATA: 그림의 숫자와 글은 모두 여기서 고친다. 제목, 부제, 출처의 숫자는 HTML에 있으니 함께 맞춘다.
+   읽는 법: 바닥에 닿은 빛의 폭 = 값. 무대 바닥 1400(x 100~1500)이 100%다.
+   쓰지 않는 장은 section과 그 키를 함께 지운다. 키가 없으면 그리는 함수가 건너뛴다. */
 const DATA = {
-  share: [ { y: '2023', v: 9 }, { y: '2024', v: 14 }, { y: '2025', v: 21 }, { y: '2026', v: 32 } ],
-  shareTarget: null,  // 목표 점(예 { y: '2027 목표', v: 40 })은 선택. 목표 장(05)이 따로 있으면 null로 둬서 같은 근거를 두 번 보이지 않음
-  ladder: [
-    { v: 32, l: '2026년 잠정치' },
-    { v: 40, l: '2027년 연간 목표, 12월 판정' },
-    { v: 50, l: '2028년 목표', goal: true }
-  ],
-  flow: {
-    before: { label: '이전 방식, 시범 3개 팀 2026년 상반기 평균', nodes: ['고객', '상담', '주문팀', '물류', '정산팀', '상담', '해결'], handoff: '3.8회', hours: '52시간' },
-    after:  { label: '담당자 1인 방식, 같은 3개 팀 2026년 하반기 평균', nodes: ['고객', '담당자 1명', '전문팀', '해결'], handoff: '1.2회', hours: '19시간' },
-    control: '비교 집단 시범 외 9개 팀은 같은 기간 3.7회에서 3.6회로 0.1회 감소에 그침'
+  open: { alt: '조명 하나 아래에 고객과 담당자가 함께 서 있음' },
+  vow: { rule: '빛의 폭이 곧 비중입니다', note: '무대 끝에서 끝까지가 100%', demo: [25, 50, 100] },
+  time: {                       // 03, 05가 함께 씀. on = 담당자가 정해진 시간, wait = 다음 담당자를 기다린 시간
+    unit: '시간', rule: '빛의 폭 = 담당자가 있는 시간, 바닥 전체 = ', who: ['고객', '담당자'], idle: '기다림',
+    before: { name: '이전 방식', when: '2026년 상반기', steps: [
+      { who: '상담', on: 3, wait: 9 }, { who: '주문팀', on: 4, wait: 10 }, { who: '물류팀', on: 4, wait: 9 },
+      { who: '정산팀', on: 3, wait: 7 }, { who: '상담', on: 3, wait: 0 } ] },
+    after: { name: '결온 원', when: '2026년 7~11월', steps: [ { who: '담당자 한 명', on: 19, wait: 0 } ] },
+    save: ['이전보다 줄어든 시간', '이전보다 늘어난 시간', '이전과 같음'], sums: ['담당자 있음', '담당자 없음'], tail: '담당자 한 명이 끝까지',
+    foot: '출처: 결온 고객경험실 문의 기록. 문의가 많은 3개 팀을 골라 시범 운영했습니다. 같은 기간 나머지 9개 팀은 51시간에서 50시간으로 거의 그대로였습니다.'
   },
-  rank: {
-    base: 1212, cap: '요청 상위 3개, 응답 1,212명 기준',
-    items: [
-      { nm: '현장 결정 권한', n: 497, win: true },
-      { nm: '업무 도구 개선', n: 318 },
-      { nm: '부서 간 협업 절차', n: 236 }
-    ]
+  product: {
+    photo: '',                  // 실제 제품 사진이나 화면 주소. 비우면 아래 대화 화면을 그림
+    alt: '담당자 이름과 해결 예정 시각이 맨 위에 보이는 결온 원 고객 화면',
+    top: ['내 문의를 맡은 사람', '상담 2팀 담당자', '내일 오전 10시까지 해결 예정'],
+    talk: [ { t: '이사 날짜가 바뀌어서 배송지를 바꾸고 싶어요.', me: true }, { by: '담당자', t: '제가 끝까지 맡겠습니다. 물류팀에 바로 확인하겠습니다.' },
+            { by: '물류팀 확인', t: '출고 전이라 바꿀 수 있습니다.' }, { by: '담당자', t: '새 주소로 바꿨습니다. 토요일에 도착합니다.', ok: true } ],
+    points: [ ['맡은 사람과 끝나는 시각', '문의를 남기면 화면 맨 위에 바로 나옵니다'], ['부서 확인도 한 대화 안에서', '담당자가 묻고 답을 가져옵니다'], ['바뀌면 이유부터', '담당자가 바뀔 때는 먼저 알려 드립니다'] ]
   },
-  alloc: {
-    total: 620, unit: '억 원', prev: 410,
-    items: [
-      { nm: '구독 플랫폼', amt: 280, pct: 45, kpi: '구독 고객 62만 명에서 100만 명으로 확대', win: true },
-      { nm: '직영 물류', amt: 210, pct: 34, kpi: '익일 배송 비중 38%에서 80%로 확대' },
-      { nm: '인력과 조직', amt: 130, pct: 21, kpi: '핵심 직무 120명 채용' }
-    ]
-  },
-  timeline: [
-    { m: 1,  date: '2027.01', w: '담당자 1인 방식', ds: '전 부서 고객 문의에 적용', ow: '고객경험실' },
-    { m: 5,  date: '2027.05', w: '이천 직영 센터', ds: '수도권 익일 배송 물량 처리', ow: '물류본부' },
-    { m: 8,  date: '2027.08', w: '중간 점검', ds: '구독 고객 80만 명 달성 여부', ow: '경영기획실' },
-    { m: 12, date: '2027.12', w: '최종 판정', ds: '구독 비중 40% 달성 여부', ow: '이사회 보고', end: true }
-  ]
+  share: { rule: '빛의 폭 = 매출에서 구독이 차지하는 비중(네 해가 같은 눈금)', shrink: '폭을 줄인 비율', unit: '%', alt: '구독 비중이 해마다 넓어짐',
+    items: [   // 결론을 바꾸려면 key: 순번(0부터). 없으면 마지막
+      { v: 9, l: '2023년' }, { v: 14, l: '2024년' }, { v: 21, l: '2025년' }, { v: 32, l: '2026년' } ] },
+  goal: { rule: ['무대 바닥 전체 = 매출 100%', '무대 바닥 전체 = {n}%, 흰 눈금 = 100%'], unit: '%', alt: '구독 비중의 현재와 목표',
+    items: [ { v: 32, l: '2026년' }, { v: 40, l: '2027년 목표' }, { v: 50, l: '2028년 목표' } ] },   // 작은 값부터
+  money: { rule: '무대 바닥 전체 = ', unit: '억 원', alt: '2027년 투자 배분', key: 0,
+    items: [ { nm: '구독 서비스', v: 280, d: ['구독 고객을 62만 명에서', '100만 명으로 늘립니다'] },
+             { nm: '직영 물류', v: 210, d: ['다음 날 도착하는 주문을', '38%에서 80%로 늘립니다'] },
+             { nm: '인력과 조직', v: 130, d: ['핵심 직무에서', '120명을 채용합니다'] } ] },
+  plan: { rule: '빛의 폭 = 기간, 서 있는 사람 1명 = {n}개 팀', span: 12, tick: '월', unit: '개 팀', alt: '2027년 단계별 적용 팀 수',
+    items: [ { from: 1, to: 3, n: 6, nm: '1월 4일 출시', d: '문의가 많은 팀부터' }, { from: 4, to: 7, n: 9, nm: '중간 점검', d: '7월 말 해결 시간 확인' },
+             { from: 8, to: 12, n: 12, nm: '전체 적용', d: '12월 말 구독 비중 40% 확인(목표)' } ] },
+  exit: { alt: '조명 하나가 고객과 담당자를 무대 끝까지 따라감' }
 };
 
-(function () {
-  const NS = 'http://www.w3.org/2000/svg';
-  const el = (tag, attrs, text) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text != null) n.textContent = text; return n; };
+const X0 = 100, SPAN = 1400;
+/* 그림에 스스로 쓰는 낱말. 바꾸려면 DATA.words에 같은 이름으로 적는다 */
+const WORDS = { none: '자료 없음', except: '(빈 값 제외)', gap: '차이', span: '기간', seeTime: '{name}: 전체 {all} 가운데 {word} {wait}', comma: ', ', ...DATA.words };
+const num = v => Number(v).toLocaleString('ko-KR', { maximumFractionDigits: 6 });   // 적은 소수는 반올림하지 않음
+/* 값에 단위를 붙인다. 값이 없으면 단위 없이 "자료 없음"만 적는다. sumOf는 빈 값을 0으로 세지 않고 뺀 사실을 함께 적는다 */
+const amt = (v, u) => v == null ? none : glue(num(v), u), holes = l => l.some(v => v == null), add = l => l.reduce((a, v) => a + (v || 0), 0);
+const sumOf = (l, u) => l.every(v => v == null) || (holes(l) && !add(l)) ? none : glue(num(add(l)), u) + (holes(l) ? WORDS.except : '');
+const cut = v => Math.round(v * 10) / 10;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const say = (x, y, t, size, o = {}) => `<text x="${cut(x)}" y="${cut(y)}" font-size="${size}" font-weight="${o.w || 500}" text-anchor="${o.a || 'middle'}" class="${o.c || 'c-fg'}${o.c === 'c-key' ? ' t-key' : ''}">${esc(t)}</text>`;
+/* 단위를 숫자에 붙인다. '$|M'처럼 |를 넣어 적으면 | 앞은 숫자 앞(부호 뒤)에, | 뒤는 숫자 뒤에 붙는다. 값과 단위 사이의 빈칸도 단위에 적는다. plain은 단위만 따로 적을 때 쓴다 */
+const glue = (t, u) => { const [a, b] = String(u ?? '').split('|'); return b === undefined ? t + a : /\d/.test(t) ? String(t).replace(/^[+\-−]?/, s => s + a) + b : t; }, plain = u => String(u ?? '').replace('|', '');
+/* 한자와 가나는 글자 크기만큼 넓고 빈칸 없이 이어진다. pieces는 줄을 나눌 토막과 토막을 잇는 글자를 돌려준다 */
+const FULL = /[\u3000-\u9fff\uf900-\ufaff\uff00-\uff60]/, pieces = s => { s = String(s); if (!FULL.test(s) || /[가-힣]/.test(s) || !Intl.Segmenter) return [s.split(' '), ' ']; const L = []; for (const { segment: q } of new Intl.Segmenter(document.documentElement.lang || 'ja', { granularity: 'word' }).segment(s)) { const z = L[L.length - 1]; if (z && (/^[\s、。，．・：；！？）」』】〉》ー〜％%),.:;!?]/.test(q) || /[（「『【〈《(]$/.test(z) || (/[0-9][万亿億兆千百]?$/.test(z) && !/^[ぁ-んァ-ヶ]/.test(q)))) L[L.length - 1] += q; else L.push(q); } return [L, '']; };
+const count = t => /[가-힣]/.test(t) ? t.length : Math.max(1, wide(t, 1) / .9);   // 글자 수. 한글이 없는 글은 폭으로 센다
+const wide = (t, size) => [...String(t)].reduce((a, ch) => a + (/[MWmw]/.test(ch) ? .88 : /[ -~]/.test(ch) ? .56 : FULL.test(ch) ? 1 : .92), 0) * size;   // 글자 폭 어림
 
-  /* 04 라인 차트. viewBox 1000 × 430. 점 m개 = share n개 + 목표 0~1개(shareTarget이 null이면 0).
-     x = 70 + i × step, step = 840 ÷ (m − 1)
-     y = 360 − v × k, k = 280 ÷ 최댓값(목표 포함). 최댓값 점이 y 80에 놓임 */
-  (function drawShare() {
-    const box = document.getElementById('chart-share'); if (!box) return;
-    const t = DATA.shareTarget;
-    const n = DATA.share.length, m = n + (t ? 1 : 0), step = 840 / (m - 1);
-    const vmax = Math.max(t ? t.v : 0, ...DATA.share.map(d => d.v)), k = 280 / vmax;
-    const X = i => 70 + i * step, Y = v => 360 - v * k;
-    const svg = el('svg', { viewBox: '0 0 1000 430', role: 'img', 'aria-label': '구독 매출 비중 추이' });
-    svg.appendChild(el('line', { class: 's-hair', x1: 0, y1: 360, x2: 1000, y2: 360, 'stroke-width': 1.5 }));
-    const pts = DATA.share.map((d, i) => [X(i), Y(d.v)]);
-    // 목표 구간: 점선(목표가 있을 때만)
-    if (t) svg.appendChild(el('line', { class: 's-mute', x1: pts[n - 1][0], y1: pts[n - 1][1], x2: X(n), y2: Y(t.v), 'stroke-width': 2, 'stroke-dasharray': '6 7' }));
-    svg.appendChild(el('polyline', { class: 's-fg', fill: 'none', 'stroke-width': 3, points: pts.map(p => p.join(',')).join(' ') }));
-    DATA.share.forEach((d, i) => {
-      const last = i === n - 1;
-      svg.appendChild(el('circle', { class: last ? 'f-acc' : 'f-fg', cx: X(i), cy: Y(d.v), r: last ? 11 : 6 }));
-      svg.appendChild(el('text', { class: 'svgt ' + (last ? 'f-acc' : 'f-fg'), x: X(i), y: Y(d.v) - (last ? 28 : 20), 'text-anchor': 'middle', 'font-size': last ? 44 : 26, 'font-weight': last ? 600 : 400 }, d.v + '%'));
-      svg.appendChild(el('text', { class: 'svgt f-mute', x: X(i), y: 404, 'text-anchor': 'middle', 'font-size': 22 }, d.y));
-    });
-    if (t) {
-      svg.appendChild(el('circle', { class: 'f-bg s-mute', cx: X(n), cy: Y(t.v), r: 7, 'stroke-width': 2 }));
-      svg.appendChild(el('text', { class: 'svgt f-mute', x: X(n), y: Y(t.v) - 20, 'text-anchor': 'middle', 'font-size': 26 }, t.v + '%'));
-      svg.appendChild(el('text', { class: 'svgt f-mute', x: X(n), y: 404, 'text-anchor': 'middle', 'font-size': 22 }, t.y));
-    }
-    svg.appendChild(el('text', { class: 'svgt f-mute', x: 0, y: 24, 'font-size': 20 }, '구독 매출 비중(%)'));
-    box.appendChild(svg);
-  })();
+/* 조명 하나. x = 바닥에 닿은 빛의 왼쪽, w = 빛의 폭(값에 비례), top = 조명 높이, y = 바닥 높이 */
+let seq = 0;
+function lamp(x, w, top, y, o = {}) {
+  const c = o.key ? 'key' : 'lit', id = 'b' + (++seq), cx = o.at == null ? x + w / 2 : o.at, r = Math.max(3, Math.min(20, w * .06 + 4)), a = o.dim || 1;
+  const head = Math.min(24, Math.max(10, w * .12));
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="g-${c}" stop-opacity="${.5 * a}"/><stop offset="1" class="g-${c}" stop-opacity="${.13 * a}"/></linearGradient></defs>
+  <path d="M${cut(cx - head / 2)} ${top}H${cut(cx + head / 2)}L${cut(x + w)} ${y}H${cut(x)}Z" fill="url(#${id})"/>
+  <rect x="${cut(cx - head / 2 - 3)}" y="${top - 9}" width="${cut(head + 6)}" height="10" class="c-${c}" opacity="${a}"/>
+  <ellipse cx="${cut(x + w / 2)}" cy="${y}" rx="${cut(w / 2)}" ry="${cut(r)}" class="c-${c}" opacity="${a}"/>`;
+}
+/* 사람: 채운 기둥은 담당자, 빈 기둥은 고객. y = 발이 닿는 높이 */
+const person = (x, y, h, o = {}) => { const w = h * .34; return `<rect x="${cut(x - w / 2)}" y="${cut(y - h)}" width="${cut(w)}" height="${h}" rx="${cut(w / 2)}" class="${o.hollow ? 'l-' + (o.c || 'fg') : 'c-' + (o.c || 'fg')}" ${o.hollow ? `fill="${o.fill || 'none'}" stroke-width="3"` : ''}/>`; };
+const floor = (y, x = X0, w = SPAN) => `<path d="M${x} ${y}H${x + w}M${x} ${y - 9}V${y + 9}M${x + w} ${y - 9}V${y + 9}" class="l-edge" fill="none" stroke-width="2"/>`;
+/* 장마다 따로 그린다. 요소나 DATA가 없으면 건너뛰고, 한 장의 값이 잘못돼도 다른 장은 그린다 */
+const put = (id, key, fn) => { const s = document.getElementById(id); if (!s || !DATA[key]) return; try { const r = fn(DATA[key]); s.innerHTML = r.svg; s.setAttribute('aria-label', r.alt); } catch (e) { console.warn(id, e); } };
+/* 0 이하이거나 값이 없으면 불 꺼진 조명으로 그린다. 음수는 점선 바닥의 폭이 크기다 */
+const unlit = (x, w, top, y) => `<rect x="${cut(x + w / 2 - 11)}" y="${top - 9}" width="22" height="10" fill="none" class="l-mute" stroke-width="2"/>` + (w > 4 ? `<ellipse cx="${cut(x + w / 2)}" cy="${y}" rx="${cut(w / 2)}" ry="${cut(Math.max(3, Math.min(20, w * .06 + 4)))}" fill="none" class="l-mute" stroke-width="2.5" stroke-dasharray="7 6"/>` : '');
+const beam = (v, x, w, top, y, o) => v > 0 ? lamp(x, w, top, y, o) : unlit(x, v == null ? 0 : w, top, y);
+const none = WORDS.none, hot = (d, n) => d.key == null ? n - 1 : d.key;
+const ons = st => st.map(s => s.on), waits = st => st.map(s => s.wait), both = st => [...ons(st), ...waits(st)], total = st => add(both(st));
 
-  /* 06 비중 막대: 막대 폭 = pct % */
-  (function drawAlloc() {
-    const box = document.getElementById('alloc'); if (!box) return;
-    const a = DATA.alloc;
-    const fmt = v => v.toLocaleString('ko-KR');
-    let html = `<div class="total"><span>2027년 투자 계획 합계${a.prev ? `, 2026년 ${fmt(a.prev)}억 원보다 ${fmt(a.total - a.prev)}억 원 증액` : ''}</span><b>${fmt(a.total)}${a.unit === '억 원' ? '억 원' : a.unit}</b></div><div class="bar">`;
-    html += a.items.map(it => `<div class="seg${it.win ? ' win' : ''}" style="width:${it.pct}%">${it.pct}%</div>`).join('');
-    html += '</div><div class="legend">';
-    html += a.items.map(it => `<div class="item${it.win ? ' win' : ''}" style="width:${it.pct}%"><p class="nm">${it.nm}</p><p class="amt">${fmt(it.amt)}억 원</p><p class="kl">2027년 목표</p><p class="kpi">${it.kpi}</p></div>`).join('');
-    box.innerHTML = html + '</div>';
-  })();
+put('rig-open', 'open', d => ({ alt: d.alt, svg: lamp(420, 760, 9, 790) + person(772, 792, 74, { hollow: true, c: 'fg', fill: '#17171a' }) + person(828, 792, 74, { c: 'on' }) }));
 
-  /* 05 목표 계단: 높이 = v × (20 ÷ 최댓값) cqh. 최댓값 단이 20cqh */
-  (function drawLadder() {
-    const box = document.getElementById('ladder'); if (!box) return;
-    const vmax = Math.max(...DATA.ladder.map(d => d.v)), k = 20 / vmax;
-    box.innerHTML = DATA.ladder.map(d => `<div class="step${d.goal ? ' goal' : ''}"><p class="n">${d.v}%</p><div class="blk" style="height:${(d.v * k).toFixed(2)}cqh"></div><p class="l">${d.l}</p></div>`).join('');
-  })();
+/* 02 읽는 법: 폭이 다른 빛 셋을 같은 바닥에 비춤 */
+put('rig-vow', 'vow', d => {
+  const x = 940, w = 560; let s = say(x, 266, d.rule, 26, { a: 'start', w: 700 }) + say(x, 304, d.note, 21, { a: 'start', c: 'c-mute' });
+  d.demo.forEach((v, i) => { const y = 432 + i * 146; s += floor(y, x, w) + beam(v, x, w * Math.min(100, Math.abs(v || 0)) / 100, y - 88, y, { key: false }) + say(x + 4, y + 48, amt(v, '%'), 24, { a: 'start', w: 700 }); });
+  return { svg: s, alt: `${d.rule}. ${d.note}` };
+});
 
-  /* 07 개념도. viewBox 1400 × 500, 1 단위 ≈ 0.062cqw(무대 폭 87cqw ÷ 1400), 글자 24~30 단위 = 1.5~1.9cqw(24~30px).
-     값을 길이로 나타내지 않으므로 축척은 없고, 노드 배치만 노드 수에서 계산함.
-     노드 n개: x = 20 + i × step, step = 980 ÷ (n − 1). 위 줄 양 끝은 y 150, 가운데는 y 100과 200을 번갈아 씀.
-     아래 줄: 같은 x 공식으로 y 392 직선 위에 놓고, 두 번째 노드(담당자)만 액센트.
-     이관 = 첫 선분(고객 접수)과 마지막 선분(해결)을 뺀 선분, 곧 노드 수 − 3개. 이관 선분 가운데에 번호 배지를 달고,
-     줄 라벨 끝에 "예시 경로, 이관 N회"를 계산해 붙임. 예시 N은 평균(handoff)과 가까운 정수로 고름.
-     지표 열 x = 1150(이관 횟수), 1390(해결 시간), 오른쪽 정렬. 비교 집단 한 줄(DATA.flow.control)은 출처 줄로 보냄. */
-  (function drawFlow() {
-    const box = document.getElementById('flow'); if (!box) return;
-    const F = DATA.flow;
-    const svg = el('svg', { viewBox: '0 0 1400 500', role: 'img', 'aria-label': '이전 방식과 담당자 1인 방식의 문의 처리 경로 비교' });
-    const xs = n => { const st = 980 / (n - 1); return Array.from({ length: n }, (_, i) => 20 + i * st); };
-    const badge = (x, y, k, cls) => {
-      svg.appendChild(el('circle', { class: 'f-bg ' + cls, cx: x, cy: y, r: 17, 'stroke-width': 2 }));
-      svg.appendChild(el('text', { class: 'svgt f-fg', x, y: y + 8, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 600 }, k));
-    };
-    const pathLabel = (d, y) => svg.appendChild(el('text', { class: 'svgt f-mute', x: 0, y, 'font-size': 26 }, d.label + ' (예시 경로, 이관 ' + Math.max(0, d.nodes.length - 3) + '회)'));
-    // 위 줄
-    const b = F.before, bx = xs(b.nodes.length), last = b.nodes.length - 1;
-    const by = i => (i === 0 || i === last) ? 150 : (i % 2 ? 100 : 200);
-    pathLabel(b, 30);
-    svg.appendChild(el('polyline', { class: 's-bar', fill: 'none', 'stroke-width': 3.5, 'stroke-linejoin': 'round', points: bx.map((x, i) => x + ',' + by(i)).join(' ') }));
-    for (let i = 1, k = 1; i + 1 < last; i++) badge((bx[i] + bx[i + 1]) / 2, (by(i) + by(i + 1)) / 2, k++, 's-bar');
-    b.nodes.forEach((nm, i) => {
-      const y = by(i);
-      svg.appendChild(el('circle', { class: 'f-mute', cx: bx[i], cy: y, r: 10 }));
-      const ly = y === 100 ? 74 : (y === 200 ? 242 : 196);
-      svg.appendChild(el('text', { class: 'svgt f-fg', x: bx[i], y: ly, 'text-anchor': 'middle', 'font-size': 30 }, nm));
-    });
-    [[1150, b.handoff, '평균 이관'], [1390, b.hours, '평균 해결 시간']].forEach(([x, v, l]) => {
-      svg.appendChild(el('text', { class: 'svgt f-fg', x, y: 162, 'font-size': 56, 'font-weight': 200, 'text-anchor': 'end' }, v));
-      svg.appendChild(el('text', { class: 'svgt f-mute', x, y: 198, 'font-size': 24, 'text-anchor': 'end' }, l));
-    });
-    svg.appendChild(el('line', { class: 's-hair', x1: 0, y1: 280, x2: 1400, y2: 280, 'stroke-width': 1.5 }));
-    // 아래 줄
-    const a = F.after, ax = xs(a.nodes.length), alast = a.nodes.length - 1;
-    pathLabel(a, 330);
-    svg.appendChild(el('line', { class: 's-acc', x1: ax[0], y1: 410, x2: ax[alast], y2: 410, 'stroke-width': 6 }));
-    for (let i = 1, k = 1; i + 1 < alast; i++) badge((ax[i] + ax[i + 1]) / 2, 410, k++, 's-acc');
-    a.nodes.forEach((nm, i) => {
-      const hub = i === 1 && alast > 1;
-      svg.appendChild(el('circle', { class: hub ? 'f-acc' : 'f-fg', cx: ax[i], cy: 410, r: hub ? 17 : 10 }));
-      svg.appendChild(el('text', { class: 'svgt ' + (hub ? 'f-acc' : 'f-fg'), x: ax[i], y: hub ? 376 : 456, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': hub ? 600 : 400 }, nm));
-    });
-    [[1150, a.handoff, '평균 이관'], [1390, a.hours, '평균 해결 시간']].forEach(([x, v, l]) => {
-      svg.appendChild(el('text', { class: 'svgt f-acc', x, y: 428, 'font-size': 56, 'font-weight': 300, 'text-anchor': 'end' }, v));
-      svg.appendChild(el('text', { class: 'svgt f-mute', x, y: 464, 'font-size': 24, 'text-anchor': 'end' }, l));
-    });
-    const ctl = document.querySelector('[data-flow-control]');
-    if (ctl) ctl.textContent = F.control ? F.control + '.' : '';
-    box.appendChild(svg);
-  })();
+/* 시간 바닥: 1시간 = SPAN ÷ 긴 쪽 합계. steps의 on은 빛, wait는 어둠 */
+function timeRow(st, unit, top, y, o) {
+  let x = X0, s = '', last = -1e3; const slot = SPAN / st.length;
+  if (!total(st)) return st.map((p, i) => { const c = X0 + (i + .5) * slot; return unlit(c, 0, top, y) + (o.label ? say(c, y + 58, p.who, 20, { w: 700 }) + say(c, y + 90, none, 18, { c: 'c-mute' }) : ''); }).join('');   // 아는 시간이 하나도 없으면 꺼진 조명만 같은 간격으로 둠
+  st.forEach(p => {
+    const blank = p.on == null, w = (p.on || 0) * unit, z = st.length > 6 ? 18 : 23;
+    if (w > 0) s += lamp(x, w, top, y, { key: o.key });
+    if (blank) s += unlit(x, 0, top, y);
+    s += o.people && !blank ? person(x + w / 2 - (w > 60 ? 15 : 12), y + 2, o.people, { hollow: true, fill: '#17171a' }) + person(x + w / 2 + (w > 60 ? 15 : 12), y + 2, o.people, { c: o.key ? 'on' : 'fg' }) : '';
+    if (o.label) { const short = p.wait > 0 && p.wait * unit <= 96 ? `${o.idle} ${amt(p.wait, o.label)}` : p.wait == null ? `${o.idle} ${none}` : '', lx = Math.min(X0 + SPAN - 20, Math.max(x + w / 2, last + Math.max(wide(p.who, z), short && p.wait != null ? wide(short, 16) : 0, 70) + 8));   /* 좁아서 위에 못 적는 기다림은 이름 아래에 적는다 */ last = lx; s += say(lx, y + 58, p.who, z, { w: 700 }) + say(lx, y + 90, amt(p.on, o.label), blank ? 17 : Math.min(21, z), { c: 'c-mute' }) + (short ? say(lx, y + 114, short, 16, { c: 'c-mute' }) : ''); }
+    x += w;
+    if (p.wait > 0) { const g = p.wait * unit; if (o.people) s += person(x + g / 2, y + 2, o.people, { hollow: true, c: 'mute' }); if (o.label && g > 96) s += say(x + g / 2, y - o.people - 22, `${o.idle} ${amt(p.wait, o.label)}`, 21, { c: 'c-mute' }); x += g; }
+  });
+  return s;
+}
+put('rig-before', 'time', d => {
+  const st = d.before.steps, t = total(st), k = SPAN / (t || 1);
+  return { alt: WORDS.seeTime.replace('{name}', d.before.name).replace('{all}', sumOf(both(st), d.unit)).replace('{word}', d.sums[1]).replace('{wait}', sumOf(waits(st), d.unit)),
+    svg: say(X0, 250, `${d.rule}${sumOf(both(st), d.unit)}`, 21, { a: 'start', c: 'c-mute' }) + person(1282, 254, 32, { hollow: true }) + say(1298, 250, d.who[0], 21, { a: 'start' }) + person(1392, 254, 32, {}) + say(1408, 250, d.who[1], 21, { a: 'start' }) + floor(640) + timeRow(st, k, 300, 640, { people: 76, label: d.unit, idle: d.idle })
+      + say(X0, 792, `${d.sums[0]} ${sumOf(ons(st), d.unit)}`, 26, { a: 'start', w: 700 }) + say(X0 + SPAN, 792, `${d.sums[1]} ${sumOf(waits(st), d.unit)}`, 26, { a: 'end', w: 700, c: 'c-key' }) };
+});
+/* 05 같은 눈금의 두 무대. 아래 무대는 조명 하나가 레일을 따라 움직이며 지나간 자리를 모두 비춤 */
+put('rig-after', 'time', d => {
+  const a = d.before.steps, b = d.after.steps, ta = total(a), tb = total(b), k = SPAN / (Math.max(ta, tb) || 1), sa = sumOf(both(a), d.unit), sb = sumOf(both(b), d.unit), open = holes([...both(a), ...both(b)]), x1 = X0 + tb * k;
+  const head = (y, r, t, c) => say(X0, y, `${r.name}  ${t}`, 30, { a: 'start', w: 700, c }) + say(X0 + wide(`${r.name}  ${t}`, 30) + 22, y, r.when, 21, { a: 'start', c: 'c-mute' });
+  let s = head(254, d.before, sa) + floor(442) + timeRow(a, k, 296, 442, { people: 50 });
+  s += head(540, d.after, sb, 'c-key') + floor(748);
+  const w = tb * k, n = 5, one = Math.min(150, w);
+  if (b.length > 1 || !tb) s += timeRow(b, k, 592, 748, { people: 50, key: true });   // 담당자가 여럿이면 지나간 자리 대신 조명을 따로 켬
+  else for (let i = 0; i < n; i++) { const x = X0 + (w - one) * i / (n - 1); s += lamp(x, one, 592, 748, { key: true, dim: i === n - 1 ? 1 : .34 }); }
+  if (b.length === 1 && tb) s += `<path d="M${X0 + one / 2} 587H${cut(x1 - one / 2)}" class="l-key" stroke-width="2.5" stroke-dasharray="3 7"/><rect x="${X0}" y="744" width="${cut(w)}" height="8" class="c-key"/>`;
+  if (b.length === 1 && tb) s += person(x1 - one / 2 - 15, 750, 58, { hollow: true, fill: '#17171a' }) + person(x1 - one / 2 + 15, 750, 58, { c: 'on' });
+  if (tb) s += say(X0, 794, d.tail || '', 22, { a: 'start', w: 600 });
+  const gap = open ? 0 : +(ta - tb).toFixed(6);   // 빈 시간이 있으면 차이를 말하지 않음
+  const word = open ? `${WORDS.gap} ${none}` : gap > 0 ? d.save[0] : gap < 0 ? d.save[1] : d.save[2];
+  if (SPAN - w > 520) s += say(X0 + SPAN, 568, word, 28, { a: 'end', w: 600 }) + (gap ? say(X0 + SPAN, 700, glue(num(Math.abs(gap)), d.unit), 124, { a: 'end', w: 300, c: 'c-key' }) : '');
+  else s += say(X0 + SPAN, 540, gap ? `${word} ${glue(num(Math.abs(gap)), d.unit)}` : word, 26, { a: 'end', w: 700, c: 'c-key' });
+  const f = document.getElementById('after-foot'); if (f) f.textContent = d.foot;
+  return { svg: s, alt: `${d.before.name} ${sa}${WORDS.comma}${d.after.name} ${sb}` };
+});
 
-  /* 08 요청 순위: 막대 폭 = n ÷ base × 100%(트랙 = 응답 전원), 비중 = 반올림(n ÷ base × 100) */
-  (function drawRank() {
-    const box = document.getElementById('rank'); if (!box) return;
-    const R = DATA.rank, fmt = v => v.toLocaleString('ko-KR');
-    box.innerHTML = `<p class="cap">${R.cap}</p>` + R.items.map((d, i) => {
-      const pct = d.n / R.base * 100;
-      return `<div class="r${d.win ? ' win' : ''}"><div class="top"><span class="nm">${i + 1}. ${d.nm}</span><span class="v">${fmt(d.n)}명, ${Math.round(pct)}%</span></div><div class="trk"><div class="fill" style="width:${pct.toFixed(2)}%"></div></div></div>`;
-    }).join('');
-  })();
+/* 04 제품: 사진이 있으면 사진, 없으면 대화 화면 */
+(() => {
+  const d = DATA.product, box = document.getElementById('shot'), li = document.getElementById('feat'); if (!d || !box) return;
+  box.setAttribute('role', 'img'); box.setAttribute('aria-label', d.alt);
+  box.innerHTML = d.photo ? `<img src="${esc(d.photo)}" alt="">` : `<div class="phone"><div class="scr"><div class="bar"><p>${esc(d.top[0])}</p><b>${esc(d.top[1])}</b><p>${esc(d.top[2])}</p></div><div class="talk">${d.talk.map(m => `<p class="${m.me ? 'me' : m.ok ? 'ok' : ''}">${m.by ? `<small>${esc(m.by)}</small>` : ''}${esc(m.t)}</p>`).join('')}</div></div></div>`;
+  if (li) li.innerHTML = d.points.map(p => `<li><b>${esc(p[0])}</b><span>${esc(p[1])}</span></li>`).join('');
+})();
 
-  /* 09 타임라인: x = (월 − 1) ÷ 11 × 100%.
-     라벨 폭은 다음 점까지의 거리에서 계산함: 폭 = 다음 점 x − 이 점 x − 2%(마지막 앞 점은 다음 점이 end라
-     오른쪽 정렬 라벨이 차지하는 END_W를 뺌). 상한 30%. end 점은 폭 END_W, 오른쪽 정렬. */
-  (function drawTimeline() {
-    const box = document.getElementById('timeline'); if (!box) return;
-    const T = DATA.timeline, END_W = 20, xs = T.map(d => (d.m - 1) / 11 * 100);
-    T.forEach((d, i) => {
-      const p = document.createElement('div');
-      p.className = 'pt' + (d.end ? ' end' : '');
-      p.style.left = xs[i] + '%';
-      let w = END_W;
-      if (!d.end) {
-        const nx = i + 1 < T.length ? (T[i + 1].end ? xs[i + 1] - END_W : xs[i + 1]) : 100;
-        w = Math.min(30, nx - xs[i] - 2);
-      }
-      p.style.width = w + '%';
-      p.innerHTML = `<span class="dot"></span><span class="date">${d.date}</span><div class="txt"><p class="w">${d.w}</p><p class="ds">${d.ds}</p><p class="ow">${d.ow}</p></div>`;
-      box.appendChild(p);
-    });
-  })();
+/* 06 추이: 해마다 조명 하나. 폭의 합이 바닥을 넘으면 모두 같은 비율로 줄이고 눈금 문장에 배율을 적음 */
+put('rig-share', 'share', d => {
+  const it = d.items, mag = p => Math.abs(p.v || 0), n = it.length, key = hot(d, n), least = Math.min(6.6, 80 / n), need = k => it.reduce((a, p) => a + Math.max(least, mag(p) * k), 0);
+  let k = 1; while (need(k) + 2 * (n - 1) > 100 && k > .001) k *= .98;
+  const gap = n > 1 ? Math.min(12, (100 - need(k)) / (n - 1)) : 0;
+  let x = X0, s = say(X0, 250, d.rule + (k < 1 ? ` · ${d.shrink} ${Math.round(k * 100)}%` : ''), 21, { a: 'start', c: 'c-mute' }) + floor(680);
+  it.forEach((p, i) => { const w = mag(p) * k * SPAN / 100, room = Math.max(least * SPAN / 100, w); x += (room - w) / 2; const on = i === key, z = p.v == null ? 22 : on ? Math.min(96, Math.max(40, w * .3)) : Math.min(60, Math.max(28, w * .44));
+    s += beam(p.v, x, Math.max(3, w), 300, 680, { key: on, dim: on ? 1 : .8 }) + say(x + w / 2, 640, p.v == null ? none : glue(num(p.v), d.unit), z, { w: on ? 700 : 600, c: on ? 'c-key' : 'c-fg' }) + say(x + w / 2, 744, p.l, n > 6 ? 19 : 24, { w: on ? 700 : 500, c: on ? 'c-fg' : 'c-mute' }); x += w + (room - w) / 2 + gap * SPAN / 100; });
+  return { svg: s, alt: `${d.alt}: ${it.map(p => p.l + ' ' + amt(p.v, d.unit)).join(WORDS.comma)}` };
+});
 
-  /* 네비게이션 */
-  const slides = Array.from(document.querySelectorAll('.slide'));
-  const total = slides.length;
-  const pad = n => String(n).padStart(2, '0');
+/* 07 목표: 조명 하나가 넓어짐. 가운데를 맞춘 빛 여러 겹, 아래에 폭을 재는 선. 100을 넘는 값이 있으면 바닥 전체가 최댓값이 되고 100 자리에 눈금을 둠 */
+put('rig-goal', 'goal', d => {
+  const it = d.items, n = it.length, cx = X0 + SPAN / 2, y = 566, key = hot(d, n), whole = d.full || 100, full = Math.max(whole, ...it.map(p => p.v || 0)), W = v => Math.max(0, v) / full * SPAN; let s = floor(y);
+  if (full > whole) s += `<path d="M${cut(cx - W(whole) / 2)} ${y - 14}v28M${cut(cx + W(whole) / 2)} ${y - 14}v28" class="l-fg" stroke-width="3"/>` + say(cx + W(whole) / 2, y - 24, glue(num(whole), d.unit), 20, { c: 'c-mute' });
+  it.filter(p => p.v != null).sort((a, b) => b.v - a.v).forEach((p, j, all) => { const w = W(p.v), small = n > 1 && p === it[0]; s += w ? lamp(cx - w / 2, w, 236, y, { key: !small, dim: small ? 1 : j ? .5 : .9 }) : ''; });
+  s += say(X0, 250, d.rule[full > whole ? 1 : 0].replace('{n}', num(full)), 21, { a: 'start', c: 'c-mute' });
+  it.forEach((p, i) => { const w = W(p.v || 0), step = Math.min(58, 200 / n), yy = y + 60 + i * step, on = i === key, t = `${p.l} ${amt(p.v, d.unit)}`, z = Math.min(on ? 38 : 26, step * .8), half = wide(t, z) / 2 + 16;
+    const ln = w / 2 > half + 10 ? `M${cut(cx - w / 2)} ${cut(yy)}H${cut(cx - half)}M${cut(cx + half)} ${cut(yy)}H${cut(cx + w / 2)}` : '', ends = w / 2 > half ? `M${cut(cx - w / 2)} ${cut(yy - 10)}v20M${cut(cx + w / 2)} ${cut(yy - 10)}v20` : '';
+    s += (p.v == null ? '' : `<path d="${ln}${ends}" class="${on ? 'l-key' : 'l-mute'}" fill="none" stroke-width="${on ? 4 : 2}"/>`) + say(cx, yy + z * .35, t, z, { w: on ? 700 : 600, c: on ? 'c-key' : 'c-fg' }); });
+  return { svg: s, alt: `${d.alt}: ${it.map(p => p.l + ' ' + amt(p.v, d.unit)).join(WORDS.comma)}` };
+});
 
-  /* 아젠다 장의 절 번호와 각 장 키커 번호는 계산함. 절 번호 = 아젠다 행 순서. */
-  (function wireSections() {
-    const rows = Array.from(document.querySelectorAll('.agenda li[data-sec]'));
-    const first = sec => slides.findIndex(s => s.dataset.sec === sec);
-    rows.forEach((li, r) => {
-      const sec = li.dataset.sec, idx = first(sec);
-      const no = li.querySelector('.no'); if (no) no.textContent = pad(r + 1);
-      slides.forEach(s => {
-        if (s.dataset.sec !== sec) return;
-        const k = s.querySelector('[data-sec-kicker]');
-        if (k) k.textContent = pad(r + 1) + ' ' + li.querySelector('.word').textContent;
-      });
-    });
-  })();
-  let cur = Math.max(0, slides.findIndex(s => s.classList.contains('active')));
-  window.showSlide = function (i) {
-    i = Math.max(0, Math.min(total - 1, i | 0));
-    slides[cur].classList.remove('active');
-    slides[i].classList.add('active');
-    cur = i;
+/* 08 배분: 바닥 전체를 값의 크기 비율로 나눔. 항목이 5개 이상이면 이름을 같은 간격으로 늘어놓고 가는 선으로 잇는다. 음수가 섞이면 비중 대신 금액을 크게 적음 */
+put('rig-money', 'money', d => {
+  const it = d.items, n = it.length, mag = p => Math.abs(p.v || 0), sum = it.reduce((a, p) => a + mag(p), 0) || 1, mixed = it.some(p => p.v == null || p.v < 0), many = n > 4 || it.some(p => mag(p) / sum * SPAN < 110), slot = SPAN / n, key = d.key == null ? 0 : d.key, y = many ? 520 : 566;
+  let x = X0, s = say(X0, 250, `${d.rule}${sumOf(it.map(p => p.v == null ? null : mag(p)), d.unit)}`, 21, { a: 'start', c: 'c-mute' }) + floor(y);
+  it.forEach((p, i) => { const w = mag(p) / sum * SPAN, on = i === key, c = x + w / 2, lx = many ? X0 + slot * (i + .5) : c, amt = p.v == null ? none : glue(num(p.v), d.unit), big = mixed ? amt : Math.round(mag(p) / sum * 100) + '%', z = Math.min(92, w / big.length * .92);
+    s += beam(p.v, x + 4, Math.max(4, w - 8), 296, y, { key: on, dim: on ? 1 : .7 }); if (z >= 22) s += say(c, y - 50, big, cut(z), { w: on ? 700 : 500, c: on ? 'c-key' : 'c-fg' });
+    if (many) { const q = Math.min(24, slot / (count(p.nm) * .95)); s += (p.v == null ? '' : `<path d="M${cut(c)} ${y + 24}L${cut(lx)} ${y + 84}" class="l-mute" stroke-width="1.5"/>`) + say(lx, y + 118, p.nm, cut(Math.max(16, q)), { w: 700, c: on ? 'c-key' : 'c-fg' }) + say(lx, y + 150, amt, 19, { c: 'c-mute' }) + (mixed ? '' : say(lx, y + 178, big, 19, { w: 600 })); if (n < 5) (p.d || []).forEach((t, j) => s += say(lx, y + 216 + j * 30, t, 20)); }
+    else { s += say(c, y + 68, p.nm, cut(Math.min(30, Math.max(18, w / 6))), { w: 700 }) + say(c, y + 104, amt, 23, { c: 'c-mute' }); (p.d || []).forEach((t, j) => s += say(c, y + 156 + j * 32, t, w > 230 ? 22 : 18, { w: 500 })); }
+    x += w; });
+  return { svg: s, alt: `${d.alt}: ${it.map(p => `${p.nm} ${amt(p.v, d.unit)}`).join(WORDS.comma)}` };
+});
+
+/* 09 일정: 바닥 = span개월. 빛의 폭 = 기간, 빛 안에 선 사람 수 = 참여 팀 */
+put('rig-plan', 'plan', d => {
+  const lost = d.items.filter(p => p.from == null || p.to == null), span = d.span || Math.max(1, ...d.items.map(p => p.to || 0)), u = SPAN / span, y = 590, n = d.items.length, key = hot(d, n), one = Math.max(1, Math.ceil(Math.max(...d.items.map(p => p.n || 0)) / 18)); let s = say(X0, 250, d.rule.replace('{n}', one), 21, { a: 'start', c: 'c-mute' }) + floor(y);
+  for (let m = 1; m <= span; m++) s += say(X0 + (m - .5) * u, y + 48, d.ticks ? d.ticks[m - 1] ?? '' : m + d.tick, 21, { c: 'c-mute' });
+  d.items.forEach((p, i) => { if (lost.includes(p)) return; const x = X0 + (p.from - 1) * u, w = (p.to - p.from + 1) * u, c = x + w / 2, last = i === key, full = p.n > 0 ? p.n / one : 0, cnt = Math.ceil(full - 1e-6), per = Math.max(1, Math.min(6, cnt, Math.floor((w - 24) / 22))), rows = Math.ceil(cnt / per), g = Math.min(44, (w - 40) / per), lift = Math.min(60, 200 / Math.max(1, rows));
+    s += lamp(x + 4, w - 8, 296, y, { key: last, dim: last ? 1 : .7 });
+    for (let q = 0; q < cnt; q++) { const r = Math.floor(q / per), inRow = Math.min(per, cnt - r * per); const part = Math.min(1, full - q), px = c + (q % per - (inRow - 1) / 2) * g, py = y + 2 - r * lift; s += part > .99 ? person(px, py, lift - 10, {}) : person(px, py, lift - 10, { hollow: true }) + `<clipPath id="part-${i}"><rect x="${cut(px - lift)}" y="${cut(py - (lift - 10) * part)}" width="${cut(lift * 2)}" height="${cut(lift * part)}"/></clipPath><g clip-path="url(#part-${i})">${person(px, py, lift - 10, {})}</g>`; }   /* 소수는 한 사람을 그 몫만큼만 채운다 */
+    s += say(c, y + 2 - rows * lift - 22, amt(p.n, d.unit), p.n == null ? 22 : 32, { w: 700, c: last ? 'c-key' : 'c-fg' });
+    s += say(c, y + 116, p.nm, cut(Math.min(28, Math.max(17, w / count(p.nm)))), { w: 700 }) + say(c, y + 154, p.d, cut(Math.min(22, Math.max(15, w / count(p.d || ' ') * 1.15))), { c: 'c-mute' }); });
+  if (lost.length) s += say(X0, y + 206, `${WORDS.span} ${none}: ${lost.map(p => `${p.nm} ${amt(p.n, d.unit)}`).join(WORDS.comma)}`, 21, { a: 'start', c: 'c-mute' });
+  return { svg: s, alt: `${d.alt}: ${d.items.map(p => `${lost.includes(p) ? `${WORDS.span} ${none}` : `${p.from}~${p.to}${d.tick}`} ${amt(p.n, d.unit)}`).join(WORDS.comma)}` };
+});
+
+put('rig-exit', 'exit', d => {
+  let s = floor(772); [0, 1, 2, 3].forEach(i => s += lamp(100 + i * 270, 270, 9, 772, { dim: .1 + i * .05 }));
+  return { alt: d.alt, svg: s + lamp(1180, 320, 9, 772, { key: true }) + person(1318, 774, 78, { hollow: true, fill: '#17171a' }) + person(1364, 774, 78, { c: 'on' }) };
+});
+/* 마지막 손질. 도형이 글자를 덮으면 글자를 위로 올리고, 선이 글자를 지나가면 바탕색 판을 깔고, 바탕과 글자색이 비슷하면 그림에 쓴 색 가운데 가장 잘 보이는 색으로 바꾼다. 문제가 없는 글자는 건드리지 않는다 */
+const settle = svg => {
+  const view = getComputedStyle(svg), rgb = s => { const m = /^rgb/.test(s) && s.match(/[\d.]+/g); return m ? [+m[0], +m[1], +m[2], m[3] === undefined ? 1 : +m[3]] : null; };
+  const light = c => { const f = v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); }, gapOf = (a, b) => { const p = light(a), q = light(b); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  const mix = (top, a, under) => [0, 1, 2].map(i => top[i] * a + under[i] * (1 - a)); let floor = [255, 255, 255]; for (let n = svg; n && n.nodeType === 1; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if (c && c[3] > 0.9) { floor = c.slice(0, 3); break; } }
+  const items = [...svg.querySelectorAll('rect,path,line,polyline,polygon,circle,ellipse,text')].filter(e => !e.closest('defs,symbol,pattern,clipPath,mask') && !(e.ownerSVGElement !== svg)).map(e => { const c = getComputedStyle(e); let see = 1; for (let n = e; n !== svg; n = n.parentElement) see *= +getComputedStyle(n).opacity; const box = e.getBBox(), wide = parseFloat(c.strokeWidth) || 0, text = e.tagName === 'text', bare = c.fill === 'none' || +c.fillOpacity * see < 0.1 || e.tagName === 'line', hair = e.tagName === 'rect' && Math.min(box.width, box.height) <= 4 && Math.max(box.width, box.height) > 24; return { e, c, see, box, text, hair, line: !text && see > 0.1 && ((c.stroke !== 'none' && bare && wide < 12) || hair), fill: !text && !bare && !hair, moved: e.closest('[transform]') && svg.contains(e.closest('[transform]')) }; });
+  const shade = (o, x, y) => { const c = rgb(o.c.fill); if (c) return [c, c[3]]; const id = (o.c.fill.match(/#([^")]+)/) || [])[1], g = id && svg.querySelector('[id="' + id + '"]'); if (!g || g.tagName !== 'linearGradient') return null; const own = g.getAttribute('gradientUnits') !== 'userSpaceOnUse', at = (k, d) => { const v = parseFloat(g.getAttribute(k) ?? d); return v; }, X = v => own ? o.box.x + v * o.box.width : v, Y = v => own ? o.box.y + v * o.box.height : v, x1 = X(at('x1', 0)), y1 = Y(at('y1', 0)), x2 = X(at('x2', 1)), y2 = Y(at('y2', 0)), t = Math.max(0, Math.min(1, ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / ((x2 - x1) ** 2 + (y2 - y1) ** 2 || 1))), stops = [...g.children].map(s => { const c = getComputedStyle(s), v = rgb(c.stopColor) || [128, 128, 128, 1]; return [parseFloat(s.getAttribute('offset')) || 0, v, +c.stopOpacity * v[3]]; }), b = Math.max(1, stops.findIndex(s => s[0] >= t)), p = stops[b - 1], q = stops[b] || p, r = Math.max(0, Math.min(1, (t - p[0]) / (q[0] - p[0] || 1))); return [mix(q[1], r, p[1]), p[2] + (q[2] - p[2]) * r]; };
+  const spot = new DOMPoint(), inside = (o, x, y) => { const b = o.box; if (o.moved || x < b.x || x > b.x + b.width || y < b.y || y > b.y + b.height) return false; if (o.e.tagName === 'rect') return true; spot.x = x; spot.y = y; try { return o.e.isPointInFill(spot); } catch { return false; } };
+  const under = (upto, x, y) => { let c = floor; for (let i = 0; i < upto; i++) { const o = items[i]; if (!o.fill || !inside(o, x, y)) continue; const s = shade(o, x, y); if (s) c = mix(s[0], s[1] * o.see * +o.c.fillOpacity, c); } return c; };
+  const inks = [...new Set([view.color, ...items.filter(o => o.text).map(o => o.c.fill), 'rgb(255, 255, 255)'])].filter(rgb);
+  const late = [], tidy = (o, me) => {
+    if (!o.text || o.moved || !o.box.width || (o.c.paintOrder.startsWith('stroke') && o.c.stroke !== 'none')) return; for (let n = o.e; n !== svg; n = n.parentElement) if (getComputedStyle(n).mixBlendMode !== 'normal' || n.hasAttribute('clip-path')) return;
+    const size = parseFloat(o.c.fontSize), mid = o.box.y + o.box.height / 2, L = o.box.x + 1, R = L + o.box.width - 2, T = mid - size * 0.33, B = mid + size * 0.35;
+    const over = items.filter((q, i) => i > me && q.fill && q.see * +q.c.fillOpacity > 0.8); if (over.length && !o.e.parentNode.closest('[transform]')) { let n = 0; for (let a = 0; a <= 12; a++) if (over.some(q => inside(q, L + (R - L) * a / 12, mid))) n++; if (n > 3) { const ink = o.c.fill; svg.append(o.e); o.e.style.fill = ink; items.push(...items.splice(me, 1)); return late.push(o); } }
+    const cross = items.filter((q, i) => { const b = q.box; if (!q.line || q.moved || b.x > R || b.x + b.width < L || b.y > B || b.y + b.height < T) return false; const pts = []; if (q.hair) { const flat = b.width > b.height; for (let k = 0; k <= (flat ? b.width : b.height); k += 2) pts.push(flat ? [b.x + k, b.y + b.height / 2] : [b.x + b.width / 2, b.y + k]); } else { const len = q.e.getTotalLength(), step = Math.max(2, len / 2500); for (let k = 0; k <= len; k += step) { const p = q.e.getPointAtLength(k); pts.push([p.x, p.y]); } }
+      const hit = pts.filter(([x, y]) => x > L && x < R && y > T && y < B && !items.some((z, j) => z.fill && j > i && j < me && z.see * +z.c.fillOpacity > 0.8 && inside(z, x, y))); if (!hit.length) return false; const xs = hit.map(p => p[0]), ys = hit.map(p => p[1]); return Math.max(...xs) - Math.min(...xs) > Math.min(12, (R - L) * 0.28) || Math.max(...ys) - Math.min(...ys) > (B - T) * 0.4; });
+    let spots = []; for (let a = 0; a <= 12; a++) for (const k of [0, 0.25, 0.5, 0.75, 1]) spots.push(under(me, L + (R - L) * a / 12, T + (B - T) * k));
+    const need = (size >= 24 || (size >= 18.6 && +o.c.fontWeight >= 700) ? 3 : 4.5), own = rgb(o.c.fill); if (!own) return; const strong = o.see * +o.c.fillOpacity * own[3], poor = c => spots.filter(s => gapOf(strong < 1 && c === own ? mix(c, strong, s) : c, s) < need).length / spots.length;
+    const plate = () => { const tally = {}; spots.forEach(s => { const k = s.map(Math.round).join(); tally[k] = (tally[k] || 0) + 1; }); const c = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0].split(',').map(Number), r = document.createElementNS('http://www.w3.org/2000/svg', 'rect'), at = { x: L - 5, y: mid - size * 0.5, width: R - L + 10, height: size, fill: `rgb(${c})` }; for (const k in at) r.setAttribute(k, at[k]); r.style.fill = at.fill; const last = cross[cross.length - 1]; if (last && items.indexOf(last) > me) last.e.after(r, o.e); else o.e.before(r); spots = [c]; };
+    const best = () => inks.map(rgb).sort((a, b) => poor(a) - poor(b) || Math.min(...spots.map(s => gapOf(b, s))) - Math.min(...spots.map(s => gapOf(a, s))))[0];
+    if (cross.length) plate(); if (poor(own) <= 0.12) return; let c = best(); if (poor(c) > 0.12) { plate(); c = poor(own) ? best() : own; } o.e.style.fill = `rgb(${c.slice(0, 3)})`; if (strong < 1) o.e.style.opacity = 1;
   };
-  document.addEventListener('keydown', e => {
-    const t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (['ArrowRight', 'PageDown', ' ', 'Spacebar'].includes(e.key)) { e.preventDefault(); showSlide(cur + 1); }
-    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); showSlide(cur - 1); }
-    else if (e.key === 'Home') { e.preventDefault(); showSlide(0); }
-    else if (e.key === 'End') { e.preventDefault(); showSlide(total - 1); }
-  });
-  document.querySelector('.sl-frame').addEventListener('click', e => {
-    if (e.target.closest('.sl-fs, a, button, input, select, textarea, label, [contenteditable], [data-interactive]')) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    showSlide(e.clientX - r.left > r.width / 2 ? cur + 1 : cur - 1);
-  });
+  [...items].forEach(o => tidy(o, items.indexOf(o))); [...late].forEach(o => tidy(o, items.indexOf(o)));
+};
+const settleAll = () => document.querySelectorAll('.slide svg').forEach(s => { try { settle(s); } catch (e) { console.warn('settle: ' + e.message); } });
+settleAll(); if (document.fonts) document.fonts.ready.then(settleAll);   /* 웹폰트가 늦게 오면 글자 폭이 달라지므로 한 번 더 본다 */
 })();
 </script>
 <!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
@@ -811,6 +656,7 @@ const DATA = {
       if (W.scrollY !== y) W.scrollTo(0, y);
     }
     mark(s, true);
+    setTimeout(tidy, 0);
   }
   function onIO(entries) {
     entries.forEach(function (en) {
@@ -893,20 +739,49 @@ const DATA = {
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
-  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 위아래 화살표, 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
   W.addEventListener('keydown', function (e) {
     if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
     var k = e.key, n = slides().length, t = e.target;
-    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
-    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
-    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
-    else if (k === 'PageUp' || k === ' ') step(-1);
+    if ((k === ' ' || k === 'Enter') && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End|Enter)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === 'ArrowDown' || k === 'Enter' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === 'ArrowUp' || k === ' ') step(-1);
     else if (k === 'Home') presGo(0);
     else if (k === 'End') presGo(n - 1);
     else return;
     e.preventDefault(); e.stopImmediatePropagation();
     show(); setTimeout(sync, 400);
   }, true);
+  /* 발표 모드의 마우스, 터치, 리모컨. 템플릿 리스너보다 앞선다. 왼쪽 4분의 1을 누르면 이전, 나머지는 다음이다. */
+  function presenting(t) { return !scrollOn && frame && !(t && t.closest && t.closest('.sl-nav')); }
+  function hot(t) {
+    if (!t || !t.closest) return false;
+    if (t.closest('a, button, input, select, textarea, label, summary, [role="button"], [data-go], [contenteditable="true"]')) return true;
+    return getComputedStyle(t).cursor === 'pointer';
+  }
+  W.addEventListener('click', function (e) {
+    if (!e.isTrusted || !presenting(e.target) || hot(e.target)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    moved = true;
+    var r = frame.getBoundingClientRect();
+    step(e.clientX < r.left + r.width * 0.25 ? -1 : 1); show();
+  }, true);
+  var wheelAt = 0, touch = null;
+  W.addEventListener('wheel', function (e) {
+    if (!presenting(e.target) || e.ctrlKey || Math.abs(e.deltaY) < 8) return;
+    e.stopImmediatePropagation();
+    if (Date.now() - wheelAt < 450) return;
+    wheelAt = Date.now(); moved = true; step(e.deltaY > 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
+  W.addEventListener('touchstart', function (e) { touch = presenting(e.target) && e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { capture: true, passive: true });
+  W.addEventListener('touchend', function (e) {
+    if (!touch) return;
+    var x = e.changedTouches[0].clientX - touch[0], y = e.changedTouches[0].clientY - touch[1];
+    touch = null;
+    if (Math.abs(x) < 50 || Math.abs(x) < Math.abs(y) * 1.5) return;
+    moved = true; step(x < 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });
@@ -917,6 +792,60 @@ const DATA = {
     if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
     if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
   });
+
+  /* 화면 낭독기. 장마다 번호와 제목을 읽고, 이름 없는 차트에는 장 제목과 차트 속 글자를 이름으로 붙인다. */
+  function name() {
+    var l = slides();
+    l.forEach(function (s, i) {
+      var h = s.querySelector('h1, h2, [data-hd="title"]');
+      var title = (h ? h.innerText || h.textContent : s.getAttribute('data-title') || '').replace(/\s+/g, ' ').trim();
+      s.setAttribute('role', 'group');
+      s.setAttribute('aria-roledescription', window.slWord.slide);
+      if (!s.hasAttribute('aria-label') && !s.hasAttribute('aria-labelledby')) s.setAttribute('aria-label', (i + 1) + ' / ' + l.length + (title ? ', ' + title : ''));
+      var W0 = s.clientWidth * s.clientHeight;
+      Array.prototype.forEach.call(s.querySelectorAll('svg'), function (g) {
+        if (g.closest('[role="img"]') || (g.parentElement && g.parentElement.closest('svg'))) return;
+        var words = Array.prototype.map.call(g.querySelectorAll('text'), function (t) { return t.textContent.trim(); }).filter(Boolean);
+        var r = g.getBoundingClientRect();
+        if (words.length < 3 || r.width * r.height < W0 * 0.03) { if (!words.length && !g.hasAttribute('aria-label')) g.setAttribute('aria-hidden', 'true'); return; }
+        if (g.hasAttribute('aria-label') || g.closest('[aria-hidden="true"]') && g.closest('[aria-hidden="true"]') !== g) return;
+        g.removeAttribute('aria-hidden');
+        g.setAttribute('role', 'img');
+        g.setAttribute('aria-label', (title ? title + '. ' : '') + window.slWord.chart + words.join(', ').slice(0, 600));
+      });
+    });
+  }
+  W.addEventListener('load', function () { setTimeout(name, 0); });
+  /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  function fitTitles() {
+    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    slides().forEach(function (s) {
+      if (s.hasAttribute('data-hd-skip')) return;
+      var h = s.querySelector('[data-hd="title"]');
+      if (!h || !h.getClientRects().length) return;
+      var under = [s.querySelector('[data-hd="sub"]'), s.querySelector('[data-hd="body"]')].filter(function (e) {
+        return e && e.getClientRects().length && e.textContent.trim();
+      })[0];
+      var S = s.getBoundingClientRect(), W = S.width;
+      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      function bad() {
+        var b = box(h);
+        if (b.right > S.right - pad + 2) return true;
+        return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
+      }
+      if (!bad()) return;
+      var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
+      h.style.whiteSpace = 'normal';
+      h.style.lineHeight = '1.2';
+      h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
+      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+    });
+  }
+  function tidy() { try { fitTitles(); name(); } catch (e) {} }
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });
+  W.addEventListener('beforeprint', function () { setTimeout(fitTitles, 0); });
 
   function sync() {
     var l = scrollOn ? list : slides(), c = 0;

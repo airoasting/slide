@@ -1,325 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
+<!-- 직접 고칠 때: 글은 화면에 보이는 문장을 찾아 바꾼다. 제목은 40자까지다. 차트 숫자는 DATA에서 바꾸고, 제목과 부제의 숫자는 따로 바꾼다. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>펀드 운용 보고서 - AI ROASTING</title>
+<title>펀드 운용 보고서</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
-  /* =========================================================
-     인프라 레저 (infra-ledger)
-     제도 용지(드래프팅 시트) 문법: 미색 용지 + 옅은 모눈, 1.5px 잉크 테두리,
-     구역 번호, 하단 전폭 표제란, 상세 기호(콜아웃 원) 쪽 번호.
-     강조색은 측량 초록 하나뿐이며 결론 값에만 쓴다.
-     ========================================================= */
-  :root {
-    --paper: #F4F3EE;   /* 제도 용지 */
-    --ink: #151515;     /* 잉크, 테두리, 본문 */
-    --ink-2: #2E2E2B;   /* 부제, 표 본문 */
-    --g1: #5C5C58;      /* 보조 텍스트, 라벨 (대비 5.9:1) */
-    --g2: #A9A8A2;      /* 보조 선, 눈금 (텍스트 금지) */
-    --g3: #DAD8D0;      /* 격자, 구분선 */
-    --tint: #E7E5DC;    /* 소계 면, 표 머리 */
-    --grid: rgba(21, 21, 21, 0.045); /* 모눈 */
-    --acc: #0E6B4C;     /* 측량 초록: 결론 값 하나 */
-    --acc-tint: #D7E8DF;
-    --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    --mono: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    --line: 1.5px;
-    /* 타입 스케일 (1cqw = 1600px 창에서 16px) */
-    --t-hl: 2.75cqw;
-    --t-sub: 1.4cqw;
-    --t-body: 1.05cqw;
-    --t-lab: 1cqw;     /* 1600px 창에서 16px, 최소 글자 */
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: #1B1B1A; overflow: hidden; }
-  body { font-family: var(--sans); color: var(--ink); word-break: keep-all; -webkit-font-smoothing: antialiased; }
-  .sl-frame { background: var(--paper); }
+:root{--paper:#F4F3EE;--ink:#1B1D1C;--mute:#565A56;--line:#B9BAB2;--tile:#DDDED4;--green:#0E6B4C;--mint:#CFE3D8;--warn:#A33B1F}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Pretendard Variable',Pretendard, SL Malgun,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;word-break:keep-all;color:var(--ink)}
+h1,h2,p,ol,ul,dl,dd,table{margin:0;padding:0}
+ol,ul{list-style:none}
+.slide{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .3s;background:var(--paper)}
+.slide.active{opacity:1;visibility:visible}
+.body svg,.full svg{display:block;width:100%;height:100%;overflow:visible}
+svg text{font-family:inherit;fill:currentColor}
+@media print{.slide{position:relative;opacity:1;visibility:visible;width:100%;height:100cqh;break-after:page}}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
 
-  /* ---------- 슬라이드 스택 ---------- */
-  .slide { position: absolute; inset: 0; background: var(--paper); opacity: 0; visibility: hidden; transition: opacity 0.25s linear, visibility 0s linear 0.25s; overflow: hidden; }
-  .slide.active { opacity: 1; visibility: visible; transition: opacity 0.25s linear; }
-
-  /* ---------- 시트: 테두리 + 모눈 ---------- */
-  .sheet { position: absolute; inset: 1.6cqw; border: var(--line) solid var(--ink);
-    background-color: var(--paper);
-    background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-    background-size: 2cqw 2cqw; background-position: -1px -1px; }
-  /* 구역 번호: 시트 바깥 여백에 JS가 생성 */
-  .zones { position: absolute; inset: 0; pointer-events: none; }
-  .zones span { position: absolute; font: 500 var(--t-lab)/1 var(--mono);font-variant-numeric:tabular-nums; color: var(--g1); transform: translate(-50%, -50%); }
-  .zones i { position: absolute; background: var(--ink); }
-
-  /* ---------- 머리: 키커, 헤드라인, 부제, 치수선 ---------- */
-  /* 헤더 블록 높이 고정(19cqh): 키커, 헤드라인(최대 2줄), 서브타이틀(명사형 1줄), 아래 치수선. 치수선과 본문 시작선(22.6cqh)은 헤드라인 줄 수와 상관없이 같다. */
-  .hd { position: absolute; left: 2.4cqw; right: 2.4cqw; top: 2.0cqh; height: 19.6cqh; display: flex; flex-direction: column; }
-  .kicker { font: 500 var(--t-lab)/1.2 var(--mono);font-variant-numeric:tabular-nums; letter-spacing: 0.1em; color: var(--g1); display: flex; gap: 1.2cqw; align-items: center; text-transform: uppercase; }
-  .kicker b { color: var(--ink); font-weight: 700; }
-  .hl { font-size: var(--t-hl); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; margin-top: 0; max-height: calc(var(--t-hl) * 1.2 * 2); overflow: hidden; }
-  .hd .sub { font-size: var(--t-sub); font-weight: 700; letter-spacing: -0.015em; color: var(--ink); line-height: 1.4; margin-top: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .acc { color: var(--acc); }
-  .hd-rule { margin-top: calc(1cqh + 1.8cqw); border-top: var(--line) solid var(--ink); position: relative; }
-  .hd-rule::before, .hd-rule::after { content: ""; position: absolute; top: -0.8cqh; height: 1.6cqh; border-left: var(--line) solid var(--ink); }
-  .hd-rule::before { left: 0; } .hd-rule::after { right: 0; }
-
-  /* ---------- 본문 영역 ---------- */
-  .bd { position: absolute; left: 2.4cqw; right: 2.4cqw; top: 22.6cqh; bottom: 9cqh; }
-  .lab { font: 600 var(--t-lab)/1.3 var(--mono);font-variant-numeric:tabular-nums; letter-spacing: 0.08em; color: var(--g1); text-transform: uppercase; }
-  .lab-k { font: 600 var(--t-lab)/1.3 var(--sans); color: var(--g1); }
-  .note { font-size: 0.75cqw; font-weight: 400; color: var(--g1); line-height: 1.5; }
-  .body { font-size: var(--t-body); line-height: 1.55; color: var(--ink-2); }
-  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-
-  /* ---------- 표제란 (하단 전폭) ---------- */
-  .tb { position: absolute; left: 0; right: 0; bottom: 0; height: 6.6cqh; border-top: var(--line) solid var(--ink); display: grid; grid-template-columns: 1fr; background: var(--paper); }
-  .tb > div { border-left: var(--line) solid var(--ink); display: flex; align-items: center; padding: 0 1.1cqw; font: 500 var(--t-lab)/1.3 var(--mono);font-variant-numeric:tabular-nums; color: var(--g1); gap: 0.8cqw; white-space: nowrap; }
-  .tb > div:first-child { border-left: 0; font-family: var(--sans); white-space: normal; }
-  .tb:not(.cover) > div:first-child { font-size: 0.75cqw; font-weight: 400; }
-  .tb .tb-strong { color: var(--ink); font-weight: 700; }
-
-  /* ---------- 시그니처: 상세 기호(콜아웃 원) ---------- */
-  .cb { --d: 3cqw; width: var(--d); height: var(--d); flex: none; border: var(--line) solid var(--ink); border-radius: 50%; background: var(--paper); display: grid; grid-template-rows: 1fr 1fr; position: relative; font: 700 var(--t-lab)/1 var(--mono);font-variant-numeric:tabular-nums; color: var(--ink); text-align: center; }
-  .cb::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: var(--line) solid var(--ink); }
-  .cb > span { display: block; }
-  .cb > span:first-child { align-self: end; padding-bottom: 0.18em; }
-  .cb > span:last-child { align-self: start; padding-top: 0.22em; font-weight: 500; color: var(--g1); }
-  .cb.sm { --d: 2.7cqw; }
-  .cb.is-acc { border-color: var(--acc); }
-  .cb.is-acc::after { border-color: var(--acc); }
-  .cb.is-acc > span:first-child { color: var(--acc); }
-
-  /* ---------- 해치 패턴 (섹터) ---------- */
-  .h-diag  { background-image: repeating-linear-gradient(45deg, rgba(21,21,21,.42) 0 1px, transparent 1px 0.62cqw); }
-  .h-cross { background-image: repeating-linear-gradient(45deg, rgba(21,21,21,.38) 0 1px, transparent 1px 0.7cqw), repeating-linear-gradient(-45deg, rgba(21,21,21,.38) 0 1px, transparent 1px 0.7cqw); }
-  .h-vert  { background-image: repeating-linear-gradient(90deg, rgba(21,21,21,.40) 0 1px, transparent 1px 0.55cqw); }
-  .h-horz  { background-image: repeating-linear-gradient(0deg, rgba(21,21,21,.40) 0 1px, transparent 1px 0.55cqw); }
-  .h-dot   { background-image: radial-gradient(rgba(21,21,21,.5) 0.09cqw, transparent 0.11cqw); background-size: 0.7cqw 0.7cqw; }
-  .h-acc   { background-image: repeating-linear-gradient(45deg, rgba(14,107,76,.55) 0 1px, transparent 1px 0.5cqw); }
-
-  /* ---------- 01 표지 ---------- */
-  .cv-left { position: absolute; left: 2.8cqw; top: 4.5cqh; width: 40cqw; bottom: 13cqh; display: flex; flex-direction: column; }
-  .lockup { font: 700 var(--t-lab)/1 var(--mono);font-variant-numeric:tabular-nums; letter-spacing: 0.22em; color: var(--ink); display: flex; align-items: center; gap: 0.8cqw; }
-  .lockup::before { content: ""; width: 1.6cqw; border-top: 3px solid var(--acc); }
-  .cv-kicker { margin-top: 9cqh; font: 500 var(--t-lab)/1.4 var(--mono);font-variant-numeric:tabular-nums; color: var(--g1); letter-spacing: 0.06em; }
-  .cv-title { margin-top: 2cqh; font-size: 4.6cqw; font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; }
-  .cv-sub { margin-top: 3.2cqh; font-size: 1.35cqw; line-height: 1.5; color: var(--ink-2); max-width: 36cqw; }
-  .cv-meta { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: var(--line) solid var(--ink); column-gap: 1.6cqw; }
-  .cv-meta > div:nth-child(n+4) { border-top: 1px solid var(--g3); }
-  .cv-meta > div { padding: 1.4cqh 0 0.6cqh; }
-  .cv-meta .v { font-size: var(--t-body); font-weight: 600; margin-top: 0.5cqh; }
-  .plan-wrap { position: absolute; left: 47cqw; right: 3cqw; top: 9cqh; bottom: 13cqh; }
-  .plan { position: absolute; left: 3.6cqw; right: 0; top: 4.4cqh; bottom: 0; border: var(--line) solid var(--ink); }
-  .plot { position: absolute; border: var(--line) solid var(--ink); }
-  .plot-tag { position: absolute; left: 0.8cqw; top: 0.8cqw; display: flex; gap: 0.7cqw; align-items: center; background: var(--paper); border: 1px solid var(--ink); padding: 0.5cqw 0.8cqw 0.5cqw 0.5cqw; }
-  .plot-tag .nm { font-size: var(--t-body); font-weight: 700; line-height: 1.2; }
-  .plot-tag .vv { font: 500 var(--t-lab)/1.3 var(--mono);font-variant-numeric:tabular-nums; color: var(--g1); }
-  .plot-tag .nm, .plot-tag .vv { white-space: nowrap; }
-  .plot-tag.stack { flex-direction: column; align-items: flex-start; gap: 0.7cqh; padding: 0.5cqw 0.8cqw 0.6cqw 0.5cqw; }
-  .dim-h { position: absolute; left: 3.6cqw; right: 0; top: 0; height: 3cqh; }
-  .dim-v { position: absolute; left: 0; top: 4.4cqh; bottom: 0; width: 2.6cqw; }
-  .dim-h::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--ink); }
-  .dim-v::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px solid var(--ink); }
-  .dim-h .t, .dim-v .t { position: absolute; background: var(--paper); font: 600 var(--t-lab)/1 var(--mono);font-variant-numeric:tabular-nums; padding: 0 0.6cqw; color: var(--ink); white-space: nowrap; }
-  .dim-h .t { left: 50%; top: 50%; transform: translate(-50%, -50%); }
-  .dim-v .t { left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-90deg); }
-  .dim-h i, .dim-v i { position: absolute; background: var(--ink); }
-  .dim-h i { top: 15%; bottom: 15%; width: 1px; } .dim-h i:first-of-type { left: 0; } .dim-h i:last-of-type { right: 0; }
-  .dim-v i { left: 25%; right: 25%; height: 1px; } .dim-v i:first-of-type { top: 0; } .dim-v i:last-of-type { bottom: 0; }
-  .tb.cover { grid-template-columns: 1fr 13cqw 15cqw 15cqw; }
-
-  /* ---------- 02 검측표 + 도면 목록 ---------- */
-  .sum { display: grid; grid-template-columns: 1.55fr 1fr; gap: 3cqw; height: 100%; }
-  .gauges { display: flex; flex-direction: column; }
-  .g-row { flex: 1; display: grid; grid-template-columns: 12.5cqw 9.5cqw 1fr 6.4cqw; align-items: center; gap: 1.4cqw; border-top: 1px solid var(--ink); }
-  .g-row:last-child { border-bottom: 1px solid var(--ink); }
-  .g-name { font-size: var(--t-body); font-weight: 700; }
-  .g-name .note { font-weight: 400; margin-top: 0.4cqh; }
-  .g-val { font: 600 2.5cqw/1 var(--mono);font-variant-numeric:tabular-nums; letter-spacing: -0.03em; }
-  .g-val small { font-size: 0.42em; margin-left: 0.15em; letter-spacing: 0; }
-  .g-track { position: relative; height: 6.6cqh; }
-  .g-st { font: 700 var(--t-lab)/1 var(--mono);font-variant-numeric:tabular-nums; text-align: center; padding: 0.7cqh 0; border: var(--line) solid var(--ink); }
-  .g-st.ok { color: var(--acc); border-color: var(--acc); }
-  /* 아젠다: 항목마다 도면 칸 같은 1px 먹선 박스 하나, 2열 */
-  .idx-head { display: flex; justify-content: space-between; align-items: end; }
-  .idx-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9cqh 0.7cqw; margin-top: 1cqh; }
-  .idx-row { display: grid; grid-template-columns: 2.2cqw 1fr; grid-template-rows: auto auto; column-gap: 0.5cqw; row-gap: 0.5cqh; align-items: baseline; padding: 1cqh 0.8cqw; border: 1px solid var(--ink); background: var(--paper); }
-  .idx-row .n { grid-row: 1 / span 2; font: 700 var(--t-lab)/1.3 var(--mono);font-variant-numeric:tabular-nums; }
-  .idx-row .t { font-size: var(--t-lab); font-weight: 600; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .fund { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 2.4cqh; border-top: var(--line) solid var(--ink); border-bottom: 1px solid var(--ink); }
-  .fund > div { padding: 1.2cqh 0.8cqw 1.2cqh 0; }
-  .fund > div + div { border-left: 1px solid var(--g3); padding-left: 1cqw; }
-  .fund .v { font: 600 1.8cqw/1 var(--mono);font-variant-numeric:tabular-nums; letter-spacing: -0.03em; margin-top: 0.8cqh; }
-  .fund .v small { font-size: max(0.5em, 15px); letter-spacing: 0; margin-left: 0.1em; }
-  .fund .note { margin-top: 0.6cqh; }
-  .cb-key { display: flex; gap: 1.2cqw; align-items: center; margin-top: 2.4cqh; padding: 1.6cqh 1.2cqw; border: 1px dashed var(--g2); }
-  .cb-key b { color: var(--ink); }
-  .idx-row .f { font: 500 var(--t-lab)/1.3 var(--mono);font-variant-numeric:tabular-nums; color: var(--g1); }
-
-  /* ---------- 03 자산 원장 ---------- */
-  table.ledger { width: 100%; border-collapse: collapse; font-size: 1.2cqw; }
-  .ledger th { font: 600 var(--t-lab)/1.3 var(--sans); color: var(--g1); text-align: left; padding: 1cqh 0.8cqw; background: var(--tint); border-top: var(--line) solid var(--ink); border-bottom: 1px solid var(--ink); vertical-align: bottom; }
-  .ledger th.r, .ledger td.r { text-align: right; }
-  .ledger th small { display: block; font: 500 var(--t-lab)/1.2 var(--mono);font-variant-numeric:tabular-nums; }
-  .ledger td { padding: 1.2cqh 0.8cqw; border-bottom: 1px solid var(--g3); vertical-align: middle; color: var(--ink-2); }
-  .ledger td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 500; text-align: right; color: var(--ink); }
-  .ledger td.nm { font-weight: 700; color: var(--ink); white-space: nowrap; }
-  .ledger td.nw { white-space: nowrap; }
-  .ledger tr.tot td { border-top: var(--line) solid var(--ink); border-bottom: var(--line) solid var(--ink); font-weight: 700; color: var(--ink); background: transparent; }
-  .ledger td.num.acc { color: var(--acc); font-weight: 600; }
-
-  /* ---------- 공통 차트 조각 ---------- */
-  .chart { position: absolute; }
-  .abs { position: absolute; }
-  .gl { position: absolute; left: 0; right: 0; border-top: 1px solid var(--g3); }
-  .ylab { position: absolute; font: 500 var(--t-lab)/1 var(--mono);font-variant-numeric:tabular-nums; color: var(--g1); transform: translateY(-50%); }
-  .xlab { position: absolute; font: 600 var(--t-lab)/1.3 var(--mono);font-variant-numeric:tabular-nums; color: var(--ink); transform: translateX(-50%); text-align: center; white-space: nowrap; }
-  .side { position: absolute; top: 0; bottom: 0; right: 0; border-left: var(--line) solid var(--ink); padding-left: 2cqw; display: flex; flex-direction: column; }
-  .side .big { font: 600 3.4cqw/1 var(--mono);font-variant-numeric:tabular-nums; letter-spacing: -0.04em; margin-top: 1cqh; }
-  .side .big small { font-size: 0.38em; letter-spacing: 0; margin-left: 0.15em; }
-  .side .big.hero { font-size: 6.4cqw; margin-top: 1.4cqh; }
-  .kv { display: grid; grid-template-columns: 1fr auto; gap: 0.6cqw; padding: 1.1cqh 0; border-top: 1px solid var(--g3); font-size: var(--t-body); }
-  .kv .k { color: var(--g1); }
-  .kv .v { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
-  .kv .v.acc { color: var(--acc); }
-  .notes { margin-top: auto; border: 1px solid var(--ink); padding: 1.4cqh 1.1cqw 1.2cqh; background: var(--paper); }
-  .notes ol { margin: 0.8cqh 0 0 1.2cqw; font-size: 1.2cqw; line-height: 1.5; color: var(--ink-2); }
-  .notes li + li { margin-top: 0.5cqh; }
-
-  /* 04 표고 표식 */
-  .el-stem { position: absolute; bottom: 0; border-left: var(--line) solid var(--ink); transform: translateX(-50%); }
-  .el-stem.is-plan { border-left-style: dashed; border-left-color: var(--g1); }
-  .el-base { position: absolute; bottom: -0.1cqh; width: 3cqw; border-top: 3px solid var(--ink); transform: translateX(-50%); }
-  .el-lvl { position: absolute; width: 5cqw; border-top: var(--line) solid var(--ink); transform: translateX(-50%); }
-  .el-dot { position: absolute; width: 1.3cqw; height: 1.3cqw; border-radius: 50%; background: var(--ink); transform: translate(-50%, -50%); }
-  .el-dot.is-plan { background: var(--paper); border: var(--line) dashed var(--g1); }
-  .el-dot.key { background: var(--acc); }
-  .el-val { position: absolute; font: 600 1.6cqw/1 var(--mono);font-variant-numeric:tabular-nums; transform: translate(-50%, -100%); white-space: nowrap; letter-spacing: -0.02em; }
-  .el-val.key { color: var(--acc); }
-  .el-val.is-plan { color: var(--g1); }
-  .el-tgt { position: absolute; border-top: var(--line) dashed var(--acc); }
-  .el-tgt-l { position: absolute; font: 600 var(--t-lab)/1 var(--mono);font-variant-numeric:tabular-nums; color: var(--acc); white-space: nowrap; transform: translateY(-50%); background: var(--paper); padding: 0 0.3cqw; }
-
-  /* 05 가로 폭포 */
-  .wf-row { position: absolute; left: 0; right: 0; display: grid; grid-template-columns: 11cqw 1fr; align-items: center; }
-  .wf-k { font-size: var(--t-body); font-weight: 600; }
-  .wf-k.sub { color: var(--g1); }
-  .wf-area { position: relative; height: 100%; }
-  .wf-bar { position: absolute; top: 18%; bottom: 18%; border: var(--line) solid var(--ink); }
-  .wf-bar.total { background: var(--ink); }
-  .wf-bar.sub { background: var(--tint); }
-  .wf-bar.key { background: var(--acc); border-color: var(--acc); }
-  .wf-bar.neg { background-color: var(--paper); }
-  .wf-v { position: absolute; top: 50%; transform: translateY(-50%); font: 600 var(--t-body)/1 var(--mono);font-variant-numeric:tabular-nums; white-space: nowrap; padding-left: 0.7cqw; }
-  .wf-v.key { color: var(--acc); }
-  .wf-conn { position: absolute; border-left: 1px dashed var(--g1); }
-
-  /* 06 공차 점도표 */
-  .dp-row { position: absolute; left: 0; right: 0; display: grid; grid-template-columns: 16cqw 1fr 20cqw; align-items: center; gap: 1.2cqw; border-top: 1px solid var(--g3); }
-  .dp-name { display: flex; align-items: center; gap: 0.8cqw; font-size: var(--t-body); font-weight: 700; }
-  .dp-track { position: relative; height: 100%; }
-  .dp-line { position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--g2); }
-  .dp-band { position: absolute; top: 28%; bottom: 28%; background: var(--tint); border-left: var(--line) solid var(--ink); }
-  .dp-prev { position: absolute; top: 50%; width: 1.2cqw; height: 1.2cqw; border: var(--line) solid var(--g1); border-radius: 50%; background: var(--paper); transform: translate(-50%, -50%); }
-  .dp-cur { position: absolute; top: 50%; width: 1.25cqw; height: 1.25cqw; background: var(--ink); transform: translate(-50%, -50%); }
-  .dp-cur.key { background: var(--acc); }
-  .dp-gap { position: absolute; top: 50%; border-top: var(--line) solid var(--acc); }
-  .dp-v, .dp-head { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.6cqw; text-align: right; }
-  .dp-v { font: 500 1.2cqw/1.2 var(--mono);font-variant-numeric:tabular-nums; color: var(--g1); }
-  .dp-v b { font-weight: 700; color: var(--ink); }
-  .dp-v.key, .dp-v.key b { color: var(--acc); }
-  .dp-head { position: absolute; right: 0; width: 20cqw; top: -3.4cqh; font: 600 var(--t-lab)/1.3 var(--sans); color: var(--g1); }
-  .legend { display: flex; gap: 2cqw; align-items: center; font-size: var(--t-lab); color: var(--g1); }
-  .legend span { display: inline-flex; align-items: center; gap: 0.5cqw; }
-  .legend .sw { display: inline-block; }
-
-  /* 07 브리지 */
-  .br-bar { position: absolute; border: var(--line) solid var(--ink); }
-  .br-bar.total { background: var(--ink); }
-  .br-bar.pos { background-color: var(--paper); }
-  .br-bar.neg { background-color: var(--paper); }
-  .br-v { position: absolute; font: 600 var(--t-body)/1 var(--mono);font-variant-numeric:tabular-nums; transform: translateX(-50%); white-space: nowrap; }
-  .br-conn { position: absolute; border-top: 1px dashed var(--g1); }
-  .br-break { position: absolute; height: 1.6cqh; }
-  .br-brk { position: absolute; border: var(--line) solid var(--acc); border-bottom: 0; }
-  .br-brk-l { position: absolute; font: 700 var(--t-body)/1.2 var(--sans); color: var(--acc); transform: translate(-50%, -100%); white-space: nowrap; background: var(--paper); padding: 0 0.5cqw; }
-
-  /* 08 토네이도 */
-  .tn-row { position: absolute; left: 0; right: 0; display: grid; grid-template-columns: 15cqw 1fr; align-items: center; }
-  .tn-k { font-size: var(--t-body); font-weight: 700; }
-  .tn-k small { display: block; font: 500 var(--t-body)/1.3 var(--mono);font-variant-numeric:tabular-nums; color: var(--g1); margin-top: 0.3cqh; }
-  .tn-area { position: relative; height: 100%; }
-  .tn-bar { position: absolute; top: 22%; bottom: 22%; border: var(--line) solid var(--ink); }
-  .tn-bar.lo { background: var(--ink); }
-  .tn-bar.hi { background: var(--paper); }
-  .tn-bar.key { background: var(--acc); border-color: var(--acc); }
-  .tn-v { position: absolute; top: 50%; transform: translateY(-50%); font: 600 var(--t-body)/1 var(--mono);font-variant-numeric:tabular-nums; white-space: nowrap; }
-  .tn-v.key { color: var(--acc); }
-  .tn-axis { position: absolute; top: 0; bottom: 0; border-left: var(--line) solid var(--ink); }
-
-  /* 09 간트 */
-  .alloc { display: grid; grid-template-columns: 17cqw 1fr; align-items: center; gap: 1.2cqw; }
-  .alloc-bar { display: flex; height: 5.2cqh; border: var(--line) solid var(--ink); }
-  .alloc-bar > div { display: flex; align-items: center; justify-content: space-between; padding: 0 1cqw; font-size: var(--t-body); font-weight: 700; gap: 1cqw; }
-  .alloc-bar .a1 { background: var(--acc); color: #fff; }
-  .alloc-bar .a2 { border-left: var(--line) solid var(--ink); }
-  .alloc-bar .a2 span { background: var(--paper); padding: 0.2cqh 0.5cqw; }
-  .alloc-bar .mono { font-weight: 600; }
-  .gt { position: relative; }
-  .gt-head, .gt-row { display: grid; grid-template-columns: 17cqw 1fr; gap: 1.2cqw; align-items: center; }
-  .gt-row { border-top: 1px solid var(--g3); }
-  .gt-k { font-size: var(--t-body); font-weight: 700; line-height: 1.3; }
-  .gt-k small { display: block; font: 500 var(--t-lab)/1.3 var(--mono);font-variant-numeric:tabular-nums; color: var(--g1); font-weight: 500; }
-  .gt-k small.acc { color: var(--acc); }
-  .gt-k .tag { display: inline-block; margin-left: 0.6cqw; padding: 0.3cqh 0.5cqw; border: 1.5px solid var(--g1); font: 600 var(--t-lab)/1 var(--sans); color: var(--g1); vertical-align: 0.15em; }
-  .gt-cells { position: relative; height: 100%; }
-  .gt-months { display: grid; grid-template-columns: repeat(12, 1fr); }
-  .gt-months span { font: 600 var(--t-lab)/1 var(--mono);font-variant-numeric:tabular-nums; text-align: center; color: var(--g1); padding: 0.8cqh 0; }
-  .gt-months span.q { color: var(--ink); }
-  .gt-vl { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--g3); }
-  .gt-vl.q { border-left-color: var(--g2); }
-  .gt-bar { position: absolute; top: 56%; bottom: 14%; border: var(--line) solid var(--ink); }
-  .gt-bar.key { background: var(--acc); border-color: var(--acc); }
-  .gt-bar.dash { border-style: dashed; border-color: var(--g1); }
-  .gt-ms { position: absolute; top: 71%; width: 1.1cqw; height: 1.1cqw; background: var(--ink); transform: translate(-50%, -50%) rotate(45deg); border: 2px solid var(--paper); box-sizing: content-box; }
-  .gt-ms.key { background: var(--acc); }
-  .gt-ml { position: absolute; font: 600 var(--t-lab)/1.2 var(--sans); white-space: nowrap; color: var(--ink); }
-  .gt-now { position: absolute; top: -3.2cqh; bottom: 0; border-left: var(--line) solid var(--ink); }
-  .gt-now span { position: absolute; top: 0; left: 0.4cqw; font: 700 var(--t-lab)/1 var(--mono);font-variant-numeric:tabular-nums; white-space: nowrap; }
-
-  /* 10 마무리 */
-  .cl { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3.4cqw; height: 100%; }
-  .cl-hl { font-size: 2.7cqw; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; margin-top: 1.6cqh; }
-  .cl-fig { font: 600 7.2cqw/1 var(--mono);font-variant-numeric:tabular-nums; letter-spacing: -0.04em; margin-top: 1.6cqh; }
-  .cl-fig small { font-size: 0.45em; letter-spacing: 0; margin-left: 0.1em; }
-  .cl-sub { font-size: 1.2cqw; color: var(--ink-2); line-height: 1.5; margin-top: 1.6cqh; }
-  .build { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr auto 1fr; align-items: stretch; margin-top: 1.2cqh; }
-  .build > div { border: var(--line) solid var(--ink); padding: 2cqh 0.8cqw; display: flex; flex-direction: column; justify-content: space-between; gap: 1cqh; }
-  .build > div.key { border-color: var(--acc); background: var(--acc-tint); }
-  .build .k { font-size: var(--t-lab); color: var(--g1); line-height: 1.3; }
-  .build .v { font: 600 1.9cqw/1 var(--mono);font-variant-numeric:tabular-nums; letter-spacing: -0.03em; }
-  .build .key .v, .build .key .k { color: var(--acc); }
-  .build i { font: 600 1.3cqw/1 var(--mono);font-variant-numeric:tabular-nums; font-style: normal; align-self: center; padding: 0 0.5cqw; }
-  .cl-res { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); border-top: var(--line) solid var(--ink); border-bottom: 1px solid var(--ink); }
-  .cl-res > div { padding: 1.6cqh 1cqw 1.6cqh 0; }
-  .cl-res > div + div { border-left: 1px solid var(--g3); padding-left: 1.2cqw; }
-  .cl-res .v { font: 600 2.2cqw/1 var(--mono);font-variant-numeric:tabular-nums; margin-top: 1cqh; letter-spacing: -0.03em; }
-  .cl-res .v small { font-size: 0.45em; letter-spacing: 0; }
-  .steps-h { display: flex; justify-content: space-between; align-items: end; padding-bottom: 1cqh; border-bottom: var(--line) solid var(--ink); }
-  .step { display: grid; grid-template-columns: 3.6cqw 1fr; gap: 1cqw; padding: 4.2cqh 0; border-bottom: 1px solid var(--g3); align-items: start; }
-  .step .n { font: 700 1.6cqw/1 var(--mono);font-variant-numeric:tabular-nums; }
-  .step .t { font-size: 1.3cqw; font-weight: 700; line-height: 1.35; }
-  .step .m { font: 500 var(--t-lab)/1.4 var(--mono);font-variant-numeric:tabular-nums; color: var(--g1); margin-top: 0.6cqh; }
-  .contact { margin-top: auto; padding: 1.6cqh 1.1cqw; border: 1px solid var(--ink); font-size: var(--t-lab); color: var(--g1); line-height: 1.6; }
-  .contact b { color: var(--ink); }
-
-  /* ---------- 인쇄 ---------- */
-  @media print {
-    html, body { background: var(--paper); overflow: visible; }
-    .slide { position: relative !important; opacity: 1 !important; visibility: visible !important; transform: none !important; width: 100%; height: 100cqh; break-after: page; }
-  }
+.hd{position:absolute;left:5cqw;right:5cqw;top:6cqh}
+.hd h2{font-size:2.8cqw;line-height:1.25;font-weight:700;letter-spacing:-.035em;white-space:nowrap}
+.hd p{margin-top:1.2cqh;font-size:1.5cqw;line-height:1.45;font-weight:600;color:var(--mute)}
+.body{position:absolute;left:5cqw;right:5cqw;top:23.6cqh;bottom:12.6cqh}
+/* 표제란: 도면 아래 칸처럼 출처와 문서 이름을 나눠 적는다 */
+.foot{position:absolute;left:5cqw;right:5cqw;bottom:3.2cqh;min-height:5.4cqh;display:grid;grid-template-columns:1fr auto;border-top:3px solid var(--ink);font-size:.92cqw;line-height:1.45;color:var(--mute)}
+.foot span{padding-top:1cqh}.foot b{margin:1cqh 9cqw 0 2cqw;padding-left:1.4cqw;border-left:1.5px solid var(--ink);font-size:1.02cqw;font-weight:700;color:var(--ink);white-space:nowrap}
+.two{display:grid;gap:3.4cqw}
+/* 평면도: 벽, 찬 바닥, 빈 바닥(빗금), 결론 방 */
+.wall{fill:none;stroke:var(--ink);stroke-width:9}.wall-in{fill:none;stroke:var(--ink);stroke-width:5}.wall-new{fill:none;stroke:var(--green);stroke-width:5;stroke-dasharray:14 9}
+.floor{fill:var(--tile)}.floor-hot{fill:var(--green)}.floor-mint{fill:var(--mint)}.void{fill:#FBFAF6}.hatch{stroke:var(--warn);stroke-width:2.4}.lack{fill:none;stroke:var(--warn);stroke-width:6}.hatch-line{stroke:var(--mute);stroke-width:1.6}
+.thin{stroke:var(--line);stroke-width:1.6;fill:none}.thick{stroke:var(--ink);stroke-width:4;fill:none}.dim{stroke:var(--ink);stroke-width:1.6;fill:none}
+.t{font-size:20px;font-weight:600}.s{font-size:17px;font-weight:500;fill:var(--mute)}.h{font-size:23px;font-weight:700;letter-spacing:-.02em}.v{font-size:36px;font-weight:700;letter-spacing:-.04em}.g{font-size:66px;font-weight:700;letter-spacing:-.055em}
+.on{fill:#fff}.gr{fill:var(--green)}.wa{fill:var(--warn)}
+.col{display:flex;flex-direction:column;justify-content:center}
+.lst li{display:flex;justify-content:space-between;align-items:baseline;gap:1.4cqw;padding:1.45cqh 0;border-bottom:1.5px solid var(--line);font-size:1.18cqw;font-weight:500;line-height:1.5}
+.lst{border-top:4px solid var(--ink)}.lst b{font-size:1.3cqw;font-weight:700;white-space:nowrap}.lst .key b{font-size:2.5cqw;line-height:1.15;color:var(--green);letter-spacing:-.04em}.lst .bad b{color:var(--warn)}
+.say{margin-top:2.4cqh;font-size:1.2cqw;line-height:1.6;font-weight:500}
+.terms{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;border-top:1.5px solid var(--line);padding-top:1.4cqh}
+.terms div{font-size:1.06cqw;line-height:1.5;color:var(--mute);font-weight:500}.terms dt{font-size:1.15cqw;font-weight:700;color:var(--ink)}.terms dd{margin:0}
+.tb{width:100%;border-collapse:collapse;font-size:1.15cqw;font-weight:500}
+.tb th{font-size:1.04cqw;font-weight:600;color:var(--mute);text-align:right;padding:0 0 1cqh;border-bottom:4px solid var(--ink)}
+.tb td{padding:1.5cqh 0;text-align:right;border-bottom:1.5px solid var(--line)}
+.tb th:first-child,.tb td:first-child{text-align:left}.tb .on td{font-weight:700;color:var(--green)}.tb .low td{font-weight:700;color:var(--warn)}.tb .all td{font-weight:700;border-bottom:0}
+.acts li{display:grid;grid-template-columns:6.4cqw 1fr;gap:1.2cqw;padding:1.9cqh 0;border-bottom:1.5px solid var(--line);font-size:1.18cqw;line-height:1.55;font-weight:500}
+.acts{border-top:4px solid var(--ink)}.acts b{font-size:1.3cqw;font-weight:700}.acts strong{display:block;font-size:1.5cqw;line-height:1.4;font-weight:700}
+/* 표지 */
+.full{position:absolute;inset:0}
+.co{position:absolute;left:5cqw;top:7cqh;width:31cqw;font-size:1.35cqw;line-height:1.4;font-weight:700}
+.cv h1{position:absolute;left:5cqw;top:24cqh;font-size:4.9cqw;line-height:1.16;font-weight:700;letter-spacing:-.055em}
+.cv .lead{position:absolute;left:5cqw;top:47cqh;width:29cqw;font-size:1.4cqw;line-height:1.65;font-weight:500}
+.cv .meta{position:absolute;left:5cqw;bottom:7cqh;font-size:1.1cqw;line-height:1.75;color:var(--mute);font-weight:500}
 </style>
 <style id="sl-169">
+  /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @media (max-height: 500px) { html.sl-scroll { --sl-pad: 4px !important; } }
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
      슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
   html, body { height: 100%; }
@@ -361,7 +99,7 @@
   function fit() {
     var w = root.clientWidth || innerWidth, h = innerHeight;
     var k = Math.min(w / 1600, h / 900);
-    var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+    var side = lim(12, w * 0.04, 56), pad = h < 500 ? 4 : lim(16, w * 0.04, 56);
     var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
     root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
     root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
@@ -370,672 +108,309 @@
   addEventListener('resize', fit);
 })();
 </script>
+<style id="sl-lang">
+  /* 다른 언어 (slide-library 공통). <html lang>을 ja나 zh-CN으로 바꾸면 한자가 있는 글꼴과 그 언어의 줄바꿈을 쓴다. */
+  .sl-frame:lang(ja), .sl-frame:lang(ja) * { font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif !important; word-break: normal !important; line-break: strict; }
+  .sl-frame:lang(zh), .sl-frame:lang(zh) * { font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif !important; word-break: normal !important; line-break: strict; }
+  @supports (word-break: auto-phrase) { .sl-frame:lang(ja), .sl-frame:lang(ja) * { word-break: auto-phrase !important; } }
+</style>
+<script id="sl-lang-js">
+/* 조작 바와 화면 낭독기의 말 (slide-library 공통). <html lang>을 따른다. */
+window.slWord = (function () {
+  var all = {
+    ko: { bar: '슬라이드 조작', prev: '이전 슬라이드', prevTip: '이전 (←)', next: '다음 슬라이드', nextTip: '다음 (→)', full: '전체화면', fullTip: '전체화면 (F)', slide: '슬라이드', chart: '차트 값: ' },
+    en: { bar: 'Slide controls', prev: 'Previous slide', prevTip: 'Previous (←)', next: 'Next slide', nextTip: 'Next (→)', full: 'Full screen', fullTip: 'Full screen (F)', slide: 'slide', chart: 'Chart values: ' },
+    ja: { bar: 'スライドの操作', prev: '前のスライド', prevTip: '前へ (←)', next: '次のスライド', nextTip: '次へ (→)', full: '全画面表示', fullTip: '全画面表示 (F)', slide: 'スライド', chart: 'グラフの値: ' },
+    zh: { bar: '幻灯片控制', prev: '上一张', prevTip: '上一张 (←)', next: '下一张', nextTip: '下一张 (→)', full: '全屏', fullTip: '全屏 (F)', slide: '幻灯片', chart: '图表数值: ' }
+  };
+  var lang = (document.documentElement.lang || 'ko').slice(0, 2), w = all[lang] || all.en;
+  if (lang !== 'ko') document.addEventListener('DOMContentLoaded', function () {
+    [['.sl-nav', 'bar'], ['.sl-nav-prev', 'prev', 'prevTip'], ['.sl-nav-next', 'next', 'nextTip'], ['.sl-fs-btn', 'full', 'fullTip']].forEach(function (a) {
+      var e = document.querySelector(a[0]);
+      if (!e) return;
+      e.setAttribute('aria-label', w[a[1]]);
+      if (a[2]) e.title = w[a[2]];
+    });
+  });
+  return w;
+})();
+</script>
 </head>
 <body>
 <div class="sl-frame">
-
-<!-- ===================== 01 표지 ===================== -->
-<section class="slide active" id="s-cover" data-title="표지" data-hd-skip>
-  <div class="sheet">
-    <div class="cv-left">
-      <div class="lockup">AI ROASTING</div>
-      <div class="cv-kicker">한빛인프라자산운용 · 2026 LP 연례 총회</div>
-      <h1 class="cv-title">코어인프라 2호<br>2026 운용 보고</h1>
-      <p class="cv-sub">6개 자산 EBITDA 880억 원, 분배수익률 <span class="acc">6.0%</span>로 연초 목표를 초과함</p>
-      <div class="cv-meta">
-        <div><div class="lab">펀드 약정</div><div class="v">8,000억 원</div></div>
-        <div><div class="lab">납입 투자금</div><div class="v">7,200억 원</div></div>
-        <div><div class="lab">기말 NAV</div><div class="v">8,403억 원</div></div>
-        <div><div class="lab">대상</div><div class="v">출자자(LP) 18곳</div></div>
-        <div><div class="lab">기준일</div><div class="v">2026년 11월 30일</div></div>
-        <div><div class="lab">총회</div><div class="v">2026년 12월 4일</div></div>
-      </div>
-    </div>
-    <div class="plan-wrap" aria-label="자산 배치도: 면적은 투자금 비례">
-      <div class="dim-h"><i></i><i></i><span class="t" id="cv-dim-h"></span></div>
-      <div class="dim-v"><i></i><i></i><span class="t" id="cv-dim-v"></span></div>
-      <div class="plan" id="cover-plan"></div>
-    </div>
-    <div class="tb cover">
-      <div>자산 배치도: 면적은 자산별 투자금에 비례함</div>
-      <div><span>작성</span><span class="tb-strong">IR실</span></div>
-      <div><span>문서</span><span class="tb-strong">DD-CI2-2612</span></div>
-      <div><span>REV</span><span class="tb-strong">0 총회 배포본</span></div>
-    </div>
-  </div>
+<section class="slide cv active" data-id="cover" data-hd-skip>
+<div class="full"><svg id="p-cover" viewBox="0 0 1600 900"></svg></div>
+<p class="co">한빛인프라자산운용</p>
+<h1 data-room="33">코어인프라 2호<br>2026 운용 보고</h1>
+<p class="lead">분배수익률은 6%로 목표 5.8%를 넘김. 가동률은 물류센터 공실 때문에 목표에 0.4%p 부족함.</p>
+<p class="meta">출자자 연례 총회, 2026년 12월 4일<br>기준일 2026년 11월 30일</p>
 </section>
-
-<!-- ===================== 02 요약 + 도면 목록 ===================== -->
-<section class="slide" id="s-summary" data-title="요약과 아젠다">
-  <div class="sheet">
-    <div class="hd">
-      <div class="kicker"><b>SUMMARY</b><span>핵심 지표 점검</span></div>
-      <h2 class="hl" data-hd="title">올해 핵심 지표 4개 중 3개가 연초 목표를 초과함</h2>
-      <p class="sub" data-hd="sub">핵심 지표 4개의 실적과 목표, 아젠다(2026년 11월 30일 기준)</p>
-      <div class="hd-rule"></div>
-    </div>
-    <div class="bd" data-hd="body">
-      <div class="sum">
-        <div class="gauges" id="kpi-gauges"></div>
-        <div>
-          <div class="idx-head"><span class="lab">아젠다 · Agenda</span><span class="lab">항목과 핵심 수치</span></div>
-          <div class="idx-list" id="sheet-index"></div>
-          <div class="fund" id="fund"></div>
-          <div class="cb-key"><span class="cb"><span>A2</span><span data-ref="s-ops"></span></span><div class="note"><b>상세 기호 표기 기준</b><br>위 칸은 자산 ID, 아래 칸은 상세 시트 번호임</div></div>
-        </div>
-      </div>
-    </div>
-    <div class="tb">
-      <div>출처: 한빛인프라자산운용 운용 원장, 2026년 11월 30일 기준(가상)</div>
-    </div>
-  </div>
+<section class="slide " data-id="summary">
+<header class="hd"><h2 data-hd="title">핵심 지표 4개 중 3개를 달성했고 가동률은 목표에 0.4%p 부족함</h2><p data-hd="sub">핵심 지표의 2026년 실적과 연초 목표(2026년 11월 30일 기준)</p></header>
+<div class="body" data-hd="body"><div style="position:absolute;left:0;right:0;top:0;height:74%"><svg id="p-sum" viewBox="0 0 1440 424"></svg></div><dl class="terms"><div><dt>상환여력(DSCR)</dt><dd>빚을 갚을 수 있는 현금이 갚을 원리금의 몇 배인지를 뜻함</dd></div><div><dt>영업현금이익(EBITDA)</dt><dd>이자, 세금, 감가상각을 빼기 전의 이익임</dd></div><div><dt>순자산(NAV)</dt><dd>자산을 시가로 평가한 값에서 빚과 미지급금을 뺀 금액임</dd></div><div><dt>누적 성과</dt><dd>순 내부수익률 8.2%, 분배 0.25배, 분배와 순자산 합계 1.41배임</dd></div></dl></div>
+<footer class="foot"><span>출처: 한빛인프라자산운용 운용 원장(2026.11.30 기준). 누적 성과는 보수를 뺀 뒤의 값이며 배수의 분모는 납입 투자금임</span><b>코어인프라 2호 2026 운용 보고</b></footer>
 </section>
-
-<!-- ===================== 03 자산 원장 ===================== -->
-<section class="slide" id="s-ledger" data-title="자산 원장" data-fig="EBITDA 880억 원">
-  <div class="sheet">
-    <div class="hd">
-      <div class="kicker"><b>PORTFOLIO</b><span>자산 원장</span></div>
-      <h2 class="hl" data-hd="title">도로와 데이터센터 2곳이 EBITDA의 59.7%를 차지함</h2>
-      <p class="sub" data-hd="sub">자산 6개의 투자금, 가동률, EBITDA 원장(억 원, %, 2026년 1~11월 연환산)</p>
-      <div class="hd-rule"></div>
-    </div>
-    <div class="bd" data-hd="body">
-      <table class="ledger" id="ledger"></table>
-    </div>
-    <div class="tb">
-      <div>출처: SPV별 2026년 1~11월 관리회계, 연환산(가상). 가동률은 물류·데이터센터는 임대율 기준</div>
-    </div>
-  </div>
+<section class="slide " data-id="assets">
+<header class="hd"><h2 data-hd="title">도로와 데이터센터 두 곳이 영업현금이익의 59.7%를 냄</h2><p data-hd="sub">자산별 투자금과 한 해 영업현금이익(억 원, 2026년 1~11월 연환산)</p></header>
+<div class="body" data-hd="body"><div class="two" style="grid-template-columns:49cqw 1fr;height:100%"><svg id="p-assets" viewBox="0 0 784 574"></svg><div class="col"><table class="tb" id="t-assets"></table></div></div></div>
+<footer class="foot"><span>주: 영업현금이익은 펀드 지분 몫임(데이터센터 70%, 연료전지 60%). 출처: 자산별 관리회계(2026.01~11)</span><b>코어인프라 2호 2026 운용 보고</b></footer>
 </section>
-
-<!-- ===================== 04 분배 이력 (표고 표식) ===================== -->
-<section class="slide" id="s-dist" data-title="분배수익률 이력" data-fig="6.0%">
-  <div class="sheet">
-    <div class="hd">
-      <div class="kicker"><b>DISTRIBUTION</b><span>분배수익률 이력</span></div>
-      <h2 class="hl" data-hd="title">분배수익률은 4년 동안 1.9%p 상승해 6.0%를 기록함</h2>
-      <p class="sub" data-hd="sub">연간 분배수익률 이력과 2027년 목표(%, 납입 투자금 대비, 2022~2027년)</p>
-      <div class="hd-rule"></div>
-    </div>
-    <div class="bd" data-hd="body">
-      <div class="lab-k abs" style="left:0;top:0">연간 분배수익률(%, 납입 투자금 대비)</div>
-      <div class="chart" id="elev" style="left:3cqw;right:29cqw;top:5cqh;bottom:7.5cqh"></div>
-      <div class="side" style="width:25cqw">
-        <div class="lab">2026 분배 산식</div>
-        <div class="big hero acc">6.0<small>%</small></div>
-        <div class="note" style="margin:1cqh 0 0.4cqh">분배금 ÷ 납입 투자금</div>
-        <div class="kv"><span class="k">분배금</span><span class="v">432억 원</span></div>
-        <div class="kv"><span class="k">납입 투자금</span><span class="v">7,200억 원</span></div>
-        <div class="kv"><span class="k">연초 목표</span><span class="v">5.8%</span></div>
-        <div class="kv"><span class="k">2022년 대비</span><span class="v">+1.9%p</span></div>
-        <div class="kv" style="border-bottom:1px solid var(--g3)"><span class="k">2027년 목표</span><span class="v">6.1%</span></div>
-        <div class="notes"><div class="lab">Notes · 주기</div><ol><li>분배수익률은 2022년 이후 4년 연속 상승함</li><li>2027년 목표 6.1%는 신규 투자 800억 원을 제외한 값임</li></ol></div>
-      </div>
-    </div>
-    <div class="tb">
-      <div>출처: 연도별 분배 결의 원장(가상). 2027년은 계획값</div>
-    </div>
-  </div>
+<section class="slide " data-id="occupancy">
+<header class="hd"><h2 data-hd="title">빈 바닥의 절반이 당진 물류센터 한 곳에서 생김</h2><p data-hd="sub">자산별 가동률과 목표(%, 2026년 1~11월 평균, 물류센터와 데이터센터는 임대율)</p></header>
+<div class="body" data-hd="body"><div class="two" style="grid-template-columns:49cqw 1fr;height:100%"><svg id="p-occ" viewBox="0 0 784 574"></svg><div class="col"><table class="tb" id="t-occ"></table><p class="say">7월에 임차인 1곳의 계약이 끝나 공실이 생김. 후속 임차인 2곳과 협의 중이며 2027년 6월까지 95% 회복이 목표임.</p></div></div></div>
+<footer class="foot"><span>주: 전체 가동률 97.1%는 투자금 가중 평균임(목표 97.5%). 출처: 자산별 운영 월보(2026.01~11)</span><b>코어인프라 2호 2026 운용 보고</b></footer>
 </section>
-
-<!-- ===================== 05 현금 흐름 (가로 폭포) ===================== -->
-<section class="slide" id="s-cash" data-title="현금 흐름과 분배" data-fig="DSCR 2.35배">
-  <div class="sheet">
-    <div class="hd">
-      <div class="kicker"><b>CASH FLOW</b><span>EBITDA에서 분배까지</span></div>
-      <h2 class="hl" data-hd="title">EBITDA 880억 원 중 432억 원을 LP에 분배함</h2>
-      <p class="sub" data-hd="sub">EBITDA에서 LP 분배까지 현금 흐름과 부채 상환 여력(억 원, 2026년 연환산)</p>
-      <div class="hd-rule"></div>
-    </div>
-    <div class="bd" data-hd="body">
-      <div class="chart" id="wf" style="left:0;right:29cqw;top:0;bottom:4.5cqh"></div>
-      <div class="side" style="width:25cqw">
-        <div class="lab">부채 상환 여력</div>
-        <div class="big">2.35<small>배</small></div>
-        <div class="note" style="margin:1cqh 0 2cqh">DSCR = CFADS ÷ 원리금</div>
-        <div class="kv"><span class="k">CFADS</span><span class="v">777억 원</span></div>
-        <div class="kv"><span class="k">원리금(이자 + 원금)</span><span class="v">330억 원</span></div>
-        <div class="kv"><span class="k">약정 하한</span><span class="v">1.20배</span></div>
-        <div class="kv" style="border-bottom:1px solid var(--g3)"><span class="k">분배 전환율</span><span class="v acc">49.1%</span></div>
-        <div class="notes"><div class="lab">Notes · 주기</div><ol><li>유보 적립 15억 원은 대수선 충당금임</li><li>분배금 432억 원은 2026년 12월 21일 지급 예정임</li></ol></div>
-      </div>
-    </div>
-    <div class="tb">
-      <div>출처: 펀드 현금흐름 원장, 2026년 연환산(가상). 단위 억 원</div>
-    </div>
-  </div>
+<section class="slide " data-id="cash">
+<header class="hd"><h2 data-hd="title">영업현금이익 880억 원 중 432억 원을 12월에 출자자에게 분배함</h2><p data-hd="sub">한 해 영업현금이익이 나뉘는 곳(억 원, 2026년 연환산)</p></header>
+<div class="body" data-hd="body"><div class="two" style="grid-template-columns:53cqw 1fr;height:100%"><svg id="p-cash" viewBox="0 0 848 574"></svg><div class="col"><ul class="lst"><li class="key"><span>상환여력(DSCR)</span><b>2.35배</b></li><li><span>빚 갚는 데 쓸 수 있는 현금</span><b>777억 원</b></li><li><span>갚은 원금과 이자</span><b>330억 원</b></li><li><span>대출 약정이 정한 하한</span><b>1.2배</b></li></ul><p class="say">분배금 432억 원은 12월 21일에 지급할 예정임. 11월 30일 순자산 8,403억 원은 이 미지급 분배금을 이미 뺀 금액임.</p></div></div></div>
+<footer class="foot"><span>주: 777억 원은 영업현금이익에서 유지 투자 68억 원과 법인세 35억 원을 뺀 값임. 출처: 펀드 현금흐름 원장</span><b>코어인프라 2호 2026 운용 보고</b></footer>
 </section>
-
-<!-- ===================== 06 자산별 가동률 (공차 점도표) ===================== -->
-<section class="slide" id="s-ops" data-title="자산별 가동률" data-fig="97.1%">
-  <div class="sheet">
-    <div class="hd">
-      <div class="kicker"><b>OPERATIONS</b><span>자산별 가동률과 목표</span></div>
-      <h2 class="hl" data-hd="title">6개 자산 중 당진 물류센터만 가동률 목표에 미달함</h2>
-      <p class="sub" data-hd="sub">자산별 가동률과 목표, 전년 대비 변화(%, %p, 2025년과 2026년)</p>
-      <div class="hd-rule"></div>
-    </div>
-    <div class="bd" data-hd="body">
-      <div class="legend abs" style="left:0;top:0" id="dp-legend"></div>
-      <div class="chart" id="dp" style="left:0;right:29cqw;top:5cqh;bottom:4cqh"></div>
-      <div class="side" style="width:25cqw">
-        <div class="lab">투자금 가중 평균</div>
-        <div class="big">97.1<small>%</small></div>
-        <div class="note" style="margin:1cqh 0 2cqh">목표 97.5%(자산별 목표의 투자금 가중 평균), 차이 −0.4%p</div>
-        <div class="kv"><span class="k">목표 달성 자산</span><span class="v">5 / 6곳</span></div>
-        <div class="kv"><span class="k">물류센터 임대율</span><span class="v acc">88.6%</span></div>
-        <div class="kv"><span class="k">물류센터 목표</span><span class="v">95.0%</span></div>
-        <div class="kv" style="border-bottom:1px solid var(--g3)"><span class="k">목표 달성 시 가중 평균</span><span class="v">97.9%</span></div>
-        <div class="notes"><div class="lab">Notes · 주기</div><ol><li>물류센터는 2026년 7월 임차인 1곳의 계약이 종료되어 공실이 발생함</li><li>후속 임차인 2곳과 협의 중임</li></ol></div>
-      </div>
-    </div>
-    <div class="tb">
-      <div>출처: 자산별 운영 월보, 2026년 1~11월 평균(가상). 물류·데이터센터는 임대율</div>
-    </div>
-  </div>
+<section class="slide " data-id="payout">
+<header class="hd"><h2 data-hd="title">분배수익률이 4년 동안 4.1%에서 6%로 오름</h2><p data-hd="sub">납입 투자금 대비 연간 분배수익률(%, 2022~2026년 실적과 2027년 목표)</p></header>
+<div class="body" data-hd="body"><svg id="p-pay" viewBox="0 0 1440 574"></svg></div>
+<footer class="foot"><span>주: 해마다 납입액이 달라 누적 분배 배수는 0.25배임. 2027년 목표에는 신규 투자 800억 원의 효과를 넣지 않음. 출처: 분배 결의 원장</span><b>코어인프라 2호 2026 운용 보고</b></footer>
 </section>
-
-<!-- ===================== 07 NAV 변동 (세로 브리지) ===================== -->
-<section class="slide" id="s-nav" data-title="NAV 변동" data-fig="8,403억 원">
-  <div class="sheet">
-    <div class="hd">
-      <div class="kicker"><b>NAV BRIDGE</b><span>순자산가치 변동</span></div>
-      <h2 class="hl" data-hd="title">NAV 수익률은 7.4%로 목표 7.0%를 초과함</h2>
-      <p class="sub" data-hd="sub">기초 NAV에서 기말 NAV까지 변동 요인(억 원, 2026년)</p>
-      <div class="hd-rule"></div>
-    </div>
-    <div class="bd" data-hd="body">
-      <div class="lab-k abs" style="left:0;top:0">순자산가치(억 원), 세로축 7,600억 원 아래 생략</div>
-      <div class="note abs" style="right:0;top:0;text-align:right">단순 방식으로 계산함(수익 585억 원 ÷ 기초 NAV 7,950억 원)<br>3월 납입 300억 원을 9/12만 반영하면 585 ÷ 8,175 = 7.2%임<br>평가 변동은 데이터센터 +210억 원, 물류센터 −95억 원으로 순 +115억 원임</div>
-      <div class="chart" id="bridge" style="left:4.6cqw;right:0;top:8.5cqh;bottom:6.5cqh"></div>
-    </div>
-    <div class="tb">
-      <div>출처: 외부 평가기관 2026년 11월 공정가치 평가, 펀드 회계 원장(가상)</div>
-    </div>
-  </div>
+<section class="slide " data-id="nav">
+<header class="hd"><h2 data-hd="title">순자산이 7,950억 원에서 8,403억 원으로 453억 원 늘어남</h2><p data-hd="sub">기초 순자산에서 기말 순자산까지 더해진 금액과 빠진 금액(억 원, 2026년)</p></header>
+<div class="body" data-hd="body"><svg id="p-nav" viewBox="0 0 1440 574"></svg></div>
+<footer class="foot"><span>주: 운용 수익 470억 원과 평가 변동 115억 원의 합 585억 원은 기초 순자산의 7.4%임. 3월 납입분을 반영하면 7.2%임. 출처: 외부 평가기관, 펀드 원장</span><b>코어인프라 2호 2026 운용 보고</b></footer>
 </section>
-
-<!-- ===================== 08 민감도 (토네이도) ===================== -->
-<section class="slide" id="s-risk" data-title="2027 분배 민감도" data-fig="−0.15%p">
-  <div class="sheet">
-    <div class="hd">
-      <div class="kicker"><b>RISK</b><span>2027년 분배수익률 민감도</span></div>
-      <h2 class="hl" data-hd="title">고정금리로 전환하면 금리 100bp 상승 영향이 −0.15%p로 축소됨</h2>
-      <p class="sub" data-hd="sub">변수별 2027년 분배수익률 민감도(%p, 기준 6.1%)</p>
-      <div class="hd-rule"></div>
-    </div>
-    <div class="bd" data-hd="body">
-      <div class="legend abs" style="left:0;top:0"><span><i class="sw" style="width:1.6cqw;height:1.2cqh;background:var(--ink)"></i>악화 시</span><span><i class="sw" style="width:1.6cqw;height:1.2cqh;border:1.5px solid var(--ink)"></i>개선 시</span><span id="tn-base"></span></div>
-      <div class="chart" id="tornado" style="left:0;right:29cqw;top:5cqh;bottom:6cqh"></div>
-      <div class="side" style="width:25cqw">
-        <div class="lab-k">조치하지 않을 때</div>
-        <div class="big">−0.29<small>%p</small></div>
-        <div class="note" style="margin:1cqh 0 2cqh">변동금리 2,100억 원을 그대로 유지할 때의 영향</div>
-        <div class="kv"><span class="k">전환 전 변동금리 차입</span><span class="v">2,100억 원</span></div>
-        <div class="kv"><span class="k">전환 후 변동금리 차입</span><span class="v">1,100억 원</span></div>
-        <div class="kv"><span class="k">전환 후 영향(차트 반영)</span><span class="v acc">−0.15%p</span></div>
-        <div class="kv" style="border-bottom:1px solid var(--g3)"><span class="k">전환 예정</span><span class="v">2027년 1월</span></div>
-        <div class="notes"><div class="lab">Notes · 주기</div><ol><li>변수는 한 번에 하나씩만 변한다고 가정함</li><li>전환 후 금리와 통행량이 함께 악화하면 영향이 −0.36%p로 커짐</li></ol></div>
-      </div>
-    </div>
-    <div class="tb">
-      <div>출처: 2027년 사업계획 모델, 투자금 7,200억 원 기준, 신규 투자 제외(가상)</div>
-    </div>
-  </div>
+<section class="slide " data-id="risk">
+<header class="hd"><h2 data-hd="title">전력 단가가 10% 내리면 2027년 분배수익률이 5.86%로 떨어질 전망임</h2><p data-hd="sub">변수가 나빠지거나 좋아질 때 2027년 분배수익률의 변화(%p, 기준 6.1%)</p></header>
+<div class="body" data-hd="body"><svg id="p-risk" viewBox="0 0 1440 574"></svg></div>
+<footer class="foot"><span>주: 변수는 하나씩만 바뀐다고 가정함. 금리와 통행량이 함께 나빠지면 0.36%p 떨어짐. 출처: 2027년 사업계획 모델</span><b>코어인프라 2호 2026 운용 보고</b></footer>
 </section>
-
-<!-- ===================== 09 투자 계획 (배정 막대 + 간트) ===================== -->
-<section class="slide" id="s-plan" data-title="2027 투자와 실행 계획" data-fig="잔여 800억 원">
-  <div class="sheet">
-    <div class="hd">
-      <div class="kicker"><b>PIPELINE</b><span>2027년 투자와 실행 계획</span></div>
-      <h2 class="hl" data-hd="title">잔여 약정 800억 원을 2027년 5월까지 2건에 배정할 계획임</h2>
-      <p class="sub" data-hd="sub">잔여 약정 배정과 2027년 실행 일정(억 원, 2027년 1~12월)</p>
-      <div class="hd-rule"></div>
-    </div>
-    <div class="bd" data-hd="body">
-      <div class="alloc">
-        <div class="gt-k">잔여 약정 800억 원<small>약정 8,000억 원<br>투자 완료 7,200억 원</small></div>
-        <div class="alloc-bar" id="alloc"></div>
-      </div>
-      <div class="gt" id="gantt" style="margin-top:3.6cqh"></div>
-    </div>
-    <div class="tb">
-      <div>출처: 투자위원회 안건 목록, 2026년 11월 기준(가상)</div>
-    </div>
-  </div>
+<section class="slide " data-id="plan">
+<header class="hd"><h2 data-hd="title">남은 약정 800억 원을 2027년 5월까지 두 곳에 투자할 계획임</h2><p data-hd="sub">신규 투자 두 건의 규모와 진행 상태(억 원, 2027년)</p></header>
+<div class="body" data-hd="body"><div class="two" style="grid-template-columns:53cqw 1fr;height:100%"><svg id="p-plan" viewBox="0 0 848 574"></svg><div class="col"><ul class="acts"><li><b>1월</b><span><strong>김포 데이터센터 2기 350억 원</strong>승인을 마침. 1월 200억 원, 5월 150억 원을 납입함</span></li><li><b>3월</b><span><strong>평택 전력저장장치 450억 원</strong>1~2월 실사 뒤 투자심의에 올림. 통과하면 5월에 납입함</span></li><li><b>보류</b><span><strong>울산 수소충전 280억 원</strong>남은 약정이 없어 후속 펀드에서 검토함</span></li></ul><p class="say">평택 건이 부결되면 450억 원은 부르지 않고 약정으로 남김.</p></div></div></div>
+<footer class="foot"><span>주: 펀드 약정 8,000억 원 중 7,200억 원을 투자함. 두 건의 수익은 2028년부터 반영할 전망임. 출처: 투자위원회 안건 목록(2026.11)</span><b>코어인프라 2호 2026 운용 보고</b></footer>
 </section>
-
-<!-- ===================== 10 결론과 다음 조치 ===================== -->
-<section class="slide" id="s-close" data-title="결론과 다음 조치" data-fig="목표 6.1%" data-hd-skip>
-  <div class="sheet">
-    <div class="bd" style="top:4.5cqh;bottom:9cqh">
-      <div class="cl">
-        <div style="display:flex;flex-direction:column">
-          <div class="kicker"><b>CONCLUSION</b><span>2027년 운용 목표</span></div>
-          <h2 class="cl-hl">2027년 분배수익률 목표를 6.1%로 설정함</h2>
-          <div class="cl-fig acc" aria-hidden="true">6.1<small>%</small></div>
-          <p class="cl-sub">1월 고정금리 전환과 6월 물류센터 임대율 95% 회복을 전제로 함</p>
-          <div class="lab-k" style="margin-top:auto">2027년 목표 구성 (분배수익률, 단위 %p)</div>
-          <div class="build">
-            <div><span class="k">2026 실적</span><span class="v">6.00%</span></div>
-            <i>+</i>
-            <div><span class="k">물류 임대율 회복</span><span class="v">+0.07</span></div>
-            <i>+</i>
-            <div><span class="k">요금·임대료 물가 연동</span><span class="v">+0.12</span></div>
-            <i>−</i>
-            <div><span class="k">고정금리 전환 이자</span><span class="v">0.05</span></div>
-            <i>=</i>
-            <div class="key"><span class="k">2027 합계</span><span class="v">6.14%</span></div>
-          </div>
-          <div class="note" style="margin-top:1.4cqh">물류 회복분: 임대료 증가분 9.4억 원 × 6/12 ÷ 납입 7,200억 원<br>(9.4억 원 = 연 임대료 130억 원 × 6.4%p ÷ 88.6%, 7~12월분만 반영)<br>물가 연동분: 연동 대상 수입 430억 원 × 물가 가정 2.0% ÷ 7,200억 원<br>금리 전환분: 1,000억 원 × 고정·변동 금리 차 0.36%p ÷ 7,200억 원<br>합계 6.14%를 반올림해 목표를 6.1%로 설정함. 다른 비용 변화는 없다고 가정함</div>
-          <div class="cl-res">
-            <div><div class="lab">2026 분배수익률</div><div class="v">6.0<small>%</small></div></div>
-            <div><div class="lab">2026 DSCR</div><div class="v">2.35<small>배</small></div></div>
-            <div><div class="lab">2026 NAV 수익률</div><div class="v">7.4<small>%</small></div></div>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column">
-          <div class="steps-h"><span class="lab">다음 조치</span><span class="lab">기한 · 담당</span></div>
-          <div class="step"><span class="n">01</span><div><div class="t">변동금리 차입 1,000억 원 고정금리 전환</div><div class="m">2027.01 · 재무팀</div></div></div>
-          <div class="step"><span class="n">02</span><div><div class="t">평택 BESS 450억 원 투자심의 상정</div><div class="m">2027.03 · 투자팀</div></div></div>
-          <div class="step"><span class="n">03</span><div><div class="t">당진 물류센터 임대율 95% 회복</div><div class="m">2027.06 · 자산관리팀</div></div></div>
-          <div class="contact">문의 <b>한빛인프라자산운용 IR실</b> · ir@hanbit-infra.example<br>다음 보고 <b>2027년 5월 반기 운용 보고</b></div>
-        </div>
-      </div>
-    </div>
-    <div class="tb">
-      <div>본 자료의 회사, 자산, 수치는 모두 가상이며 투자 권유가 아님</div>
-    </div>
-  </div>
+<section class="slide" data-id="close" data-hd-skip>
+<header class="hd"><h2>2027년 분배수익률 6.1%가 목표이며 물류센터 회복이 전제임</h2><p>목표를 지키기 위해 2027년 상반기에 마칠 일</p></header>
+<div class="body two" style="grid-template-columns:46cqw 1fr"><svg id="p-close" viewBox="0 0 736 574"></svg>
+<div class="col"><ul class="acts"><li><b>1월</b><span><strong>변동금리 차입 1,000억 원을 고정금리로 전환</strong>금리 1%p 상승의 영향이 0.29%p에서 0.15%p로 줄어듦. 재무팀</span></li><li><b>3월</b><span><strong>평택 전력저장장치 투자심의</strong>450억 원, 투자팀</span></li><li><b>6월</b><span><strong>당진 물류센터 임대율 95% 회복</strong>자산관리팀이 임차 협의 결과를 매달 공지함</span></li><li><b>나쁜 경우</b><span><strong>물류센터가 회복되지 않으면 6.07%</strong>5월 반기 보고에서 목표를 다시 설명함</span></li></ul></div></div>
+<footer class="foot"><span>주: 6% + 물류 회복 0.07 + 물가 연동 0.12 − 고정금리 전환 이자 0.05 = 6.14%. 회사와 수치는 모두 가상이며 투자 권유가 아님</span><b>코어인프라 2호 2026 운용 보고</b></footer>
 </section>
-
 </div>
-
 <script>
-/* =====================================================================
-   DATA: 덱의 모든 차트 수치는 여기서만 고친다. 숫자는 서로 맞물린다.
-   - 투자금 합 7,200억 원, EBITDA 합 880억 원
-   - 가중 가동률 = Σ(inv × util) ÷ 7,200 = 97.1%, 펀드 목표 97.5% = Σ(inv × target) ÷ 7,200
-   - EBITDA는 펀드 지분 해당분(A3 70%, A5 60% 반영) 기준
-   - 지원 범위: 자산 3~8개(표지 배치도, 원장, 점도표), 핵심 지표 3~5개, 분배 이력 4~8개 연도,
-     현금 흐름 5~9행, NAV 브리지 5~9개 막대, 민감도 3~6개 변수, 간트 3~6행(1~12월).
-     축 최대·최소와 눈금, 행·열 간격은 모두 데이터 개수와 값에서 계산한다.
-   - 분배 432 = 880 − 68 − 35 − 210 − 120 − 15, DSCR = 777 ÷ 330 = 2.35
-   - NAV: 7,950 + 300 − 432 + 470 + 210 − 95 = 8,403, 수익률 585 ÷ 7,950 = 7.4%
-   ===================================================================== */
+/* 장 넘김: 화살표, 스페이스, PageUp과 PageDown, Home과 End, 무대 좌우 누르기 */
+(function pager() {
+  const stage = document.querySelector('.sl-frame'), pages = Array.from(stage.querySelectorAll('.slide'));
+  const last = pages.length - 1, typing = 'input, textarea, select, [contenteditable="true"]';
+  let at = 0;
+  window.showSlide = n => { at = Math.min(last, Math.max(0, n)); pages.forEach((p, k) => p.classList.toggle('active', k === at)); };
+  const jump = { ArrowRight: () => at + 1, ArrowDown: () => at + 1, PageDown: () => at + 1, ' ': () => at + 1, ArrowLeft: () => at - 1, ArrowUp: () => at - 1, PageUp: () => at - 1, Home: () => 0, End: () => last };
+  document.addEventListener('keydown', ev => {
+    if (!jump[ev.key] || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest?.(typing)) return;
+    if (ev.key === ' ' && ev.target.closest?.('button, a')) return;
+    ev.preventDefault(); window.showSlide(jump[ev.key]());
+  });
+  stage.addEventListener('click', ev => {
+    if (ev.target.closest('.sl-fs, a, button, [role="button"], ' + typing)) return;
+    const box = stage.getBoundingClientRect(); window.showSlide(at + (ev.clientX > box.left + box.width / 2 ? 1 : -1));
+  });
+})();
+
+(() => {
+/* 그리기 도구. 값과 말은 모두 DATA에서 받는다. DATA나 그릴 자리가 없으면 그 장만 건너뛴다. */
+const byId = id => document.getElementById(id);
+const ok = v => v !== null && v !== undefined && v !== '' && Number.isFinite(+v);
+/* 코드가 만드는 말은 모두 DATA.words에서 가져온다. {a}에는 값이 들어가고, {a:을/를}처럼 적으면 앞말의 받침에 맞는 조사 하나를 붙인다. 다른 언어로 만들 때는 조사 없이 적는다 */
+const ends = (s, a, b) => { const c = s.replace(/[^\p{L}\p{N}%]+$/u, '').slice(-1), t = c >= '\uAC00' && c <= '\uD7A3' ? (c.charCodeAt(0) - 0xAC00) % 28 : /\d/.test(c) ? [21, 8, 0, 16, 0, 0, 1, 8, 8, 0][+c] : /[lr]/i.test(c) ? 8 : /[mn]/i.test(c) ? 4 : 0; return !t || (t === 8 && a.length > b.length) ? b : a; };
+const speak = (k, v = {}) => String(DATA.words[k] ?? k).replace(/\{(\w+)(?::([^/}]*)\/([^}]*))?\}/g, (_, n, a, b) => { const s = String(v[n] ?? ''); return s + (a === undefined ? '' : ends(s, a, b)); });
+/* 소수는 입력한 자리까지 그대로 보인다. 나눗셈으로 얻은 값만 자릿수 d를 따로 준다 */
+const num = (v, d = 6) => ok(v) ? Number(v).toLocaleString('ko-KR', { maximumFractionDigits: d }).replace('-', '−') : speak('none');
+const signed = (v, d = 6) => !ok(v) ? speak('none') : +(+v).toFixed(d) === 0 ? speak('same') : (v > 0 ? '+' : '') + num(v, d);
+/* 빈 값(null)은 0이 아니다. 방과 막대를 그리지 않고 단위 없이 '자료 없음'으로 적는다. 합계는 아는 값만 더하고, 비율은 모두 알 때만 낸다 */
+const amt = (v, u) => ok(v) ? frontUnit(num(v) + u) : speak('none'), known = a => a.length > 0 && a.every(ok), total = a => a.some(ok) ? sum(a) : null;
+const withUnit = (s, u) => s === speak('none') || s === speak('same') ? s : s + u;
+const sum = a => a.reduce((p, c) => p + (ok(c) ? +c : 0), 0);
+const top = (a, floor = 1) => Math.max(floor, ...a.filter(ok).map(Number));
+/* room을 주면 그 폭에 들어가도록 글자를 줄인다. 15보다 작아지지 않는다 */
+const SIZE = { g: 66, v: 36, h: 23, t: 20, s: 17 };
+/* 글자의 실제 폭을 재서 이름표 자리를 정한다. 글꼴이 늦게 오면 다 온 뒤에 다시 그린다 */
+const pen = document.createElement('canvas').getContext('2d'), faces = {}, face = cls => { const k = cls.split(' ')[0]; if (faces[k]) return faces[k]; const n = document.createElementNS('http://www.w3.org/2000/svg', 'text'), host = document.querySelector('.slide svg'); n.setAttribute('class', k); host.append(n); const s = getComputedStyle(n), z = SIZE[k] || 20; faces[k] = { n: /tabular/.test(s.fontVariantNumeric), w: s.fontWeight, f: s.fontFamily, g: (parseFloat(s.letterSpacing) || 0) / z }; n.remove(); return faces[k]; };
+const span = (s, cls = 't', z = SIZE[cls.split(' ')[0]] || 20) => { const o = face(cls), q = String(s ?? '').replace(/&\w+;/g, 'W').replace(/\d/g, o.n ? '0' : '$&'); pen.font = `${o.w} ${z}px ${o.f}`; return pen.measureText(q).width + q.length * o.g * z; };
+const text = (x, y, s, cls = '', at = 'start', room = 0) => { const z = SIZE[cls.split(' ')[0]] || 20, need = room ? span(s, cls) : 0; return `<text x="${+x.toFixed(1)}" y="${+y.toFixed(1)}" class="${cls}" text-anchor="${at}"${need > room ? ` style="font-size:${Math.max(15, z * room / need).toFixed(1)}px"` : ''}>${frontUnit(s)}</text>`; };
+const rect = (x, y, w, h, cls = '') => w > 0 && h > 0 ? `<rect x="${+x.toFixed(2)}" y="${+y.toFixed(2)}" width="${+w.toFixed(2)}" height="${+h.toFixed(2)}" class="${cls}"/>` : '';
+const line = (x1, y1, x2, y2, cls = '') => `<path d="M${+x1.toFixed(1)} ${+y1.toFixed(1)}L${+x2.toFixed(1)} ${+y2.toFixed(1)}" class="${cls}"/>`;
+const poly = (pts, cls = '') => `<polygon points="${pts.map(p => p.map(n => n.toFixed(1)).join()).join(' ')}" class="${cls}"/>`;
+const wrap = (t, n) => { t = String(t); const out = [''], g = glueOf(t), z = rateOf(t); wordsOf(t).flatMap(w => w.length * z > n + 2 ? w.match(new RegExp(`.{1,${Math.max(2, z === 1 ? n : Math.floor(n / z))}}`, 'gu')) : [w]).forEach(w => { const k = out.length - 1, j = (out[k] + g + w).trim(); if (j.length * z > n && out[k]) out.push(w); else out[k] = j; }); return out; };
+const jobs = [];
+function paint(id, d, make) { jobs.push([id, d, make]); show(id, d, make); }
+function show(id, d, make) {
+  const el = byId(id);
+  if (!el || !d) return;
+  const [, , W, H] = el.getAttribute('viewBox').split(' ').map(Number);
+  try { el.innerHTML = make(d, W, H); } catch (e) { console.warn(id + ' 장의 DATA를 확인할 것', e.message); return; }
+  el.setAttribute('role', 'img');
+  if (d.say) el.setAttribute('aria-label', d.say);
+}
+
+/* 방 하나 = 자산 하나, 방의 넓이 = 투자금. assets를 여섯 장이 함께 쓰므로 여기만 고치면 모든 평면도가 같이 바뀐다. */
 const DATA = {
+  /* 그림 안에 코드가 적는 말. 다른 언어로 만들 때 여기를 함께 바꾼다 */
+  words: { pre: '$£€¥', sep: ', ', none: '자료 없음', same: '같음', skip: '(빈 칸 제외)', more: '{list} 외 {n}개', noRoom: '방 없음: {list}', small: '작은 방: {list}', goal: '목표 {v}', over: '{d} 넘김', short: '{d} 부족', under: '{d} 낮음', even: '목표와 같음', profit: '이익 {v}', all: '전체', since: '{a}년부터 {v}', base: '기준 {v}', add: '새 투자 {v}' },
+  gapUnit: { '%': '%p' }, /* 비율끼리의 차이에 붙이는 단위 */
   assets: [
-    // inv 투자금(억 원), util 2026 가동률(%), util25 2025, target 목표(%), ebitda 2026(억 원)
-    { id: 'A1', name: '경춘 연결도로',   sector: '교통',   hatch: 'h-diag',  model: '통행료(수요형)', stake: '100%', inv: 1800, util: 99.3, util25: 99.1, target: 99.0, ebitda: 270, term: '22.0' },
-    { id: 'A2', name: '당진 물류센터',   sector: '물류',   hatch: 'h-horz',  model: '임대료',         stake: '100%', inv: 900,  util: 88.6, util25: 94.8, target: 95.0, ebitda: 72,  term: '4.5' },
-    { id: 'A3', name: '김포 데이터센터', sector: '디지털', hatch: 'h-cross', model: '장기 임대',      stake: '70%',  inv: 1700, util: 98.6, util25: 97.9, target: 98.0, ebitda: 255, term: '9.0' },
-    { id: 'A4', name: '새만금 태양광',   sector: '에너지', hatch: 'h-vert',  model: '장기 PPA',       stake: '100%', inv: 1100, util: 97.8, util25: 98.1, target: 97.0, ebitda: 121, term: '18.0' },
-    { id: 'A5', name: '오창 연료전지',   sector: '에너지', hatch: 'h-vert',  model: '고정가 계약',    stake: '60%',  inv: 700,  util: 95.2, util25: 94.6, target: 95.0, ebitda: 77,  term: '15.0' },
-    { id: 'A6', name: '남양주 하수처리', sector: '환경',   hatch: 'h-dot',   model: '임대형(BTL)',    stake: '100%', inv: 1000, util: 99.0, util25: 98.9, target: 98.5, ebitda: 85,  term: '16.0' }
+    { name: '경춘 연결도로', invest: 1800, profit: 270, occ: 99.3, goal: 99 },
+    { name: '김포 데이터센터', invest: 1700, profit: 255, occ: 98.6, goal: 98 },
+    { name: '새만금 태양광', invest: 1100, profit: 121, occ: 97.8, goal: 97 },
+    { name: '남양주 하수처리', invest: 1000, profit: 85, occ: 99, goal: 98.5 },
+    { name: '당진 물류센터', invest: 900, profit: 72, occ: 88.6, goal: 95 },
+    { name: '오창 연료전지', invest: 700, profit: 77, occ: 95.2, goal: 95 }
   ],
-  keyAssets: ['A1', 'A3'],      // 03 원장에서 강조할 행
-  keyOps: 'A2',                 // 06 점도표에서 강조할 행
-  // 표지 배치도: 열 → 줄 → 칸의 묶음만 적는다. 크기는 JS가 inv로 계산한다(슬라이스 트리맵).
-  // 열 폭 = 열 투자금 ÷ 전체, 줄 높이 = 줄 투자금 ÷ 열 투자금, 칸 폭 = 자산 투자금 ÷ 줄 투자금
-  plan: [ [['A1'], ['A3']], [['A4', 'A6'], ['A2', 'A5']] ],
-  kpis: [
-    { name: '분배수익률',  unit: '%', actual: 6.0,  target: 5.8,  min: 4, max: 7,   dec: 1, note: '분배금 ÷ 납입 투자금' },
-    { name: 'DSCR',        unit: '배', actual: 2.35, target: 2.0, min: 1, max: 3,   dec: 2, note: '내부 목표 2.00, 약정 하한 1.20배' },
-    { name: '가중 가동률', unit: '%', actual: 97.1, target: 97.5, min: 95, max: 100, dec: 1, note: '투자금 가중 평균' },
-    { name: 'NAV 수익률',  unit: '%', actual: 7.4,  target: 7.0,  min: 5, max: 9,   dec: 1, note: '수익 585억 원 ÷ 기초 NAV' }
-  ],
-  // 펀드 누적 성과(설정 2022년 이후). DPI = 누적 분배 ÷ 납입, TVPI = (누적 분배 + 기말 NAV) ÷ 납입
-  // 순 IRR은 보수 차감 후 LP 현금흐름 기준 값을 그대로 적는다(덱 안에서 계산하지 않음)
-  fund: { cumDist: 1780, netIrr: 8.2 },
-  dist: { target: { year: '2026', v: 5.8 }, rows: [
-    { y: '2022', v: 4.1 }, { y: '2023', v: 4.8 }, { y: '2024', v: 5.3 }, { y: '2025', v: 5.6 },
-    { y: '2026', v: 6.0, key: true }, { y: '2027 목표', v: 6.1, plan: true }
-  ] },
-  cash: { rows: [
-    { k: 'EBITDA', v: 880, type: 'total' }, { k: '유지 CAPEX', v: -68 }, { k: '법인세', v: -35 },
-    { k: 'CFADS', v: 777, type: 'sub' }, { k: '이자', v: -210 }, { k: '원금 상환', v: -120 },
-    { k: '유보 적립', v: -15 }, { k: 'LP 분배', v: 432, type: 'key' }
-  ] },
-  nav: { step: 200, bracket: [3, 5], bracketLabel: '수익 585억 원 = 기초 NAV의 7.4%', rows: [
-    { k: '기초 NAV', v: 7950, type: 'total' }, { k: '추가 납입', v: 300 }, { k: '분배', v: -432 },
-    { k: '운용 수익', v: 470 }, { k: '평가 변동\n데이터센터', v: 210 }, { k: '평가 변동\n물류센터', v: -95 },
-    { k: '기말 NAV', v: 8403, type: 'total' }
-  ] },
-  // 민감도: 기준은 2027 목표(고정금리 전환 반영). 금리 영향 = 전환 후 변동금리 1,100억 원 × 1%p ÷ 7,200 = 0.15%p
-  // 행은 영향이 큰 순서로 적는다. 지원 범위 3~6개 변수
-  sens: { base: 6.1, rows: [
-    { k: '전력 판매단가', r: '±10%', lo: -0.24, hi: 0.20 },
-    { k: '도로 통행량', r: '±5%', lo: -0.21, hi: 0.19 },
-    { k: '금리', r: '±100bp', lo: -0.15, hi: 0.15, key: true },
-    { k: '물류 임대율', r: '±5%p', lo: -0.12, hi: 0.10 },
-    { k: '데이터센터 전력비', r: '±10%', lo: -0.08, hi: 0.07 }
-  ] },
-  alloc: [ { k: '김포 데이터센터 2기 증설', v: 350, cls: 'a1', st: '승인' }, { k: '평택 BESS', v: 450, cls: 'a2 h-diag', st: '3월 심의 예정' } ],
-  // 간트: 월은 1~12, s~e는 막대 범위(포함), ms는 마일스톤 [월, 라벨]
-  gantt: [
-    { k: '김포 데이터센터 2기 증설', m: '350억 원 · 승인', key: true, bars: [[1, 5, 'key']], ms: [[2, '1차 납입 200억 원'], [5, '2차 150억 원']] },
-    { k: '평택 BESS(1~2월 실사)', m: '450억 원 · 3월 심의 예정', bars: [[1, 2, 'h-diag']], ms: [[3, '투자심의'], [5, '납입 450억 원']] },
-    { k: '변동금리 차입 고정 전환', m: '1,000억 원', bars: [], ms: [[1, '전환 완료']] },
-    { k: '당진 물류센터 임대 회복', m: '88.6% → 95%', bars: [[1, 6, '']], ms: [[6, '임대율 95%']] },
-    { k: '울산 수소충전', hold: true, m: '280억 원 · 약정 여력 없음', bars: [[7, 12, 'dash']], ms: [], note: '후속 펀드 이관 검토' }
-  ]
+  unit: '억 원', short: '억',
+  cover: { say: '여섯 자산의 투자금 7,200억 원을 방의 넓이로 그린 평면도. 당진 물류센터의 빈 바닥이 가장 넓음', key: '방의 넓이 = 투자금, 빗금 = 비어 있는 몫', total: '투자금 합계 7,200억 원' },
+  summary: { say: '분배수익률, 상환여력, 순자산 수익률은 목표를 넘고 가동률은 0.4%p 부족함', key: '방 하나 = 목표. 바닥이 벽까지 차면 달성, 문밖으로 나간 초록 바닥은 넘긴 몫, 붉은 칸은 모자란 몫',
+    rows: [{ name: '가동률', now: 97.1, goal: 97.5, unit: '%', word: '0.4%p 부족' }, { name: '분배수익률', now: 6, goal: 5.8, unit: '%', word: '0.2%p 넘김' }, { name: '상환여력(DSCR)', now: 2.35, goal: 2, unit: '배', word: '0.35배 넘김' }, { name: '순자산 수익률', now: 7.4, goal: 7, unit: '%', word: '0.4%p 넘김' }] },
+  profit: { say: '도로와 데이터센터 두 방에 놓인 이익 바닥이 가장 넓음', key: '초록 바닥의 넓이 = 한 해 영업현금이익(투자금과 같은 축척)', hot: ['경춘 연결도로', '김포 데이터센터'], heads: ['자산', '투자금', '현금이익', '비중'], total: '합계' },
+  occ: { say: '당진 물류센터의 빈 바닥이 전체 빈 바닥의 절반을 차지함', key: '빗금 넓이 = 비어 있는 몫에 해당하는 투자금', heads: ['자산', '가동률', '목표', '빈 몫'], word: ['빈 몫'] },
+  cash: { say: '880억 원 가운데 432억 원이 출자자 분배, 330억 원이 원리금 상환에 쓰임', key: '방의 넓이 = 금액. 전체 880억 원', hot: '출자자 분배', rows: [['출자자 분배', 432], ['이자', 210], ['원금 상환', 120], ['유지 투자', 68], ['법인세', 35], ['적립금', 15]] },
+  pay: { say: '해마다 돌려준 몫이 4.1%에서 6%로 넓어졌고 다섯 해를 더하면 25.8%임', key: '바닥의 폭 = 납입 투자금. 방 하나의 폭 = 그해 분배수익률', done: '5년 동안 투자금의 {t}%를 돌려줌', left: '남은 {v}%는 앞으로 회수할 몫임', cut: '100% 중 {v}%까지만 그림', rows: [['2022', 4.1], ['2023', 4.8], ['2024', 5.3], ['2025', 5.6], ['2026', 6], ['2027', 6.1, '목표']] },
+  nav: { say: '더해진 금액 980억 원에서 빠진 금액 527억 원을 빼면 453억 원이 늘어남', key: '두 평면도는 같은 축척임. 방의 넓이 = 금액', from: ['기초 순자산', 7950], to: ['기말 순자산', 8403], names: ['더해진 금액', '빠진 금액'],
+    rows: [['운용 수익', 470], ['추가 납입', 300], ['데이터센터 평가', 210], ['분배(미지급 포함)', -432], ['물류 평가', -95]] },
+  risk: { say: '전력 판매단가와 도로 통행량이 분배수익률을 가장 크게 움직임', base: 6.1, of: '%', unit: '%p', key: '가운데 굵은 벽 = 기준 6.1%. 벽이 밀린 거리 = 분배수익률의 변화', bad: '나빠질 때', good: '좋아질 때', hot: '전력 판매단가',
+    rows: [['전력 판매단가', '10% 변동', -0.24, 0.20], ['도로 통행량', '5% 변동', -0.21, 0.19], ['금리(고정 전환 뒤)', '1%p 변동', -0.15, 0.15], ['물류 임대율', '5%p 변동', -0.12, 0.10], ['데이터센터 전력비', '10% 변동', -0.08, 0.07]], side: ['고정금리로 바꾸지 않으면', '금리 1%p 상승에 0.29%p 떨어짐'] },
+  plan: { say: '기존 투자 7,200억 원 옆에 350억 원과 450억 원의 새 방이 붙음', key: '점선 방 = 새로 지을 몫. 넓이는 기존 방과 같은 축척임', now: '기존 투자 7,200억 원', rows: [['김포 2기', 350, '승인'], ['평택 저장장치', 450, '3월 심의']] },
+  close: { say: '당진 물류센터의 빈 바닥을 6월까지 채우는 것이 목표의 전제임', hot: '당진 물류센터', key: '초록 방의 빗금을 95%까지 채우는 것이 가장 큰 과제임' }
 };
+/* 다른 언어. 한국어 덱에서는 아무것도 바꾸지 않는다. frontUnit은 단위 앞에 적은 화폐 기호(words.pre)를 숫자 앞으로 옮긴다(1,200과 '$M'은 $1,200M). wordsOf는 띄어 쓰지 않는 일본어와 중국어를 낱말로 나누고, rateOf는 글자 수로 세는 폭을 언어에 맞춘다 */
+const KOREAN = /^ko/i.test(document.documentElement.lang || 'ko'), SEP = DATA.words.sep ?? ', ', MID = DATA.words.mid ?? '·';
+const hanOnly = s => /[\u3040-\u30ff\u3400-\u9fff]/.test(s) && !/[가-힣]/.test(s), glueOf = s => hanOnly(s) ? '' : ' ', rateOf = s => KOREAN ? 1 : hanOnly(s) ? 1.15 : /[a-z]/i.test(s) && !/[가-힣]/.test(s) ? .64 : 1, runOf = s => String(s ?? '').length * rateOf(String(s ?? ''));
+const wordsOf = s => { s = String(s ?? ''); if (!hanOnly(s) || !window.Intl?.Segmenter) return s.split(' '); return [...new Intl.Segmenter(document.documentElement.lang || 'ja', { granularity: 'word' }).segment(s)].reduce((a, { segment: q, isWordLike }) => { const p = a.at(-1), opens = /[「『（(【\[$£€¥+\-−]$/; if (p !== undefined && ((!isWordLike && !opens.test(q)) || /^[\u3041-\u309fー]+$/.test(q) || /\d$/.test(p) || opens.test(p))) a[a.length - 1] = p + q; else a.push(q); return a; }, []); };
+const frontUnit = s => { const c = DATA.words.pre ?? '$£€¥'; return s == null ? '' : c ? String(s).replace(new RegExp(`(\\d[\\d,.]*)((?:<tspan[^>]*>)?)([A-Z]{0,2}[${c}])(?! ?\\d)`, 'g'), '$3$1$2') : String(s); };
+/* 다른 언어에서 제목이 정한 줄 수보다 길어지면 글자를 줄인다. data-room은 표지 제목이 쓸 수 있는 폭(cqw)이다 */
+const fitTitles = () => KOREAN || document.querySelectorAll('.slide h1, .slide h2').forEach(n => { n.style.fontSize = ''; const stage = n.closest('.slide').getBoundingClientRect(), full = parseFloat(getComputedStyle(n).fontSize) / stage.width * 100, r = document.createRange(), room = +n.dataset.room || 90; r.selectNodeContents(n); for (let k = 1; k > .6; k -= .04) { if (k < 1) n.style.fontSize = `${(full * k).toFixed(2)}cqw`; const b = r.getBoundingClientRect(), c = getComputedStyle(n), z = parseFloat(c.fontSize), h = parseFloat(c.lineHeight) || z * 1.2; if (Math.round((b.height - z * 1.2) / h) <= n.querySelectorAll('br').length && b.right <= n.getBoundingClientRect().left + stage.width * room / 100 + 1) break; } });
+fitTitles(); if (!KOREAN) { document.fonts?.ready.then(() => { fitTitles(); [90, 400, 1200].forEach(t => setTimeout(fitTitles, t)); }); window.addEventListener('beforeprint', () => setTimeout(fitTitles, 5)); }
 
-/* ---------- 유틸 ---------- */
-const $ = (s, r = document) => r.querySelector(s);
-const el = (tag, cls, html, style) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (style) e.style.cssText = style; return e; };
-const fmt = (n, d = 0) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
-const sgn = (n, d = 0) => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n), d);
-const cb = (top, bottom, extra = '') => `<span class="cb ${extra}"><span>${top}</span><span>${bottom}</span></span>`;
-const slides = [...document.querySelectorAll('.slide')];
-const sheetNo = id => String(slides.findIndex(s => s.id === id) + 1).padStart(2, '0');
+const every = DATA.assets || [], assets = every.filter(a => ok(a.invest) && a.invest > 0), U = DATA.short ?? DATA.unit ?? '';
+/* 금액을 모르거나 0 이하라 방을 못 그린 항목과, 방이 작아 이름을 못 적은 항목을 그림 위에 글로 남긴다 */
+let hid = [];
+const some = a => a.length > 4 ? speak('more', { list: a.slice(0, 3).join(SEP), n: a.length - 3 }) : a.join(SEP);
+const rest = (list, x, y, room, u = U) => { const gone = list.filter(r => !(r.v > 0)).map(r => `${r.name} ${amt(r.v, u)}`), small = hid; hid = []; return gone.length + small.length ? text(x, y, [gone.length ? speak('noRoom', { list: some(gone) }) : '', small.length ? speak('small', { list: some(small) }) : ''].filter(Boolean).join('. '), 's', 'end', room) : ''; };
+const missing = () => every.map(a => ({ name: a.name, v: a.invest }));
+/* 방 나누기: 큰 값부터 긴 변에 줄을 세우고, 방이 가장 네모나게 나오는 데서 줄을 바꾼다. 같은 값이면 늘 같은 평면이 나온다. */
+function rooms(list, x, y, w, h) {
+  const a = list.filter(r => r.v > 0).sort((p, q) => q.v - p.v), k = w * h / Math.max(1e-9, sum(a.map(r => r.v))), out = [];
+  let i = 0;
+  while (i < a.length) {
+    const side = Math.min(w, h); let row = [a[i]], best = Infinity, j = i + 1;
+    const worst = r => { const s = sum(r.map(q => q.v)) * k, d = s / side; return Math.max(...r.map(q => { const l = q.v * k / d; return Math.max(l / d, d / l); })); };
+    best = worst(row);
+    while (j < a.length) { const t = worst([...row, a[j]]); if (t > best) break; row.push(a[j]); best = t; j++; }
+    const d = sum(row.map(q => q.v)) * k / side; let at = 0;
+    row.forEach(q => { const l = q.v * k / d; out.push(w >= h ? { ...q, x, y: y + at, w: d, h: l } : { ...q, x: x + at, y, w: l, h: d }); at += l; });
+    if (w >= h) { x += d; w -= d; } else { y += d; h -= d; }
+    i = j;
+  }
+  return out;
+}
+const hatch = (x, y, w, h, cls = 'hatch', gap = 11) => { let s = ''; for (let t = gap / 2; t < w + h; t += gap) { const x1 = Math.min(t, w), y1 = t - x1, y2 = Math.min(t, h), x2 = t - y2; s += line(x + x1, y + y1, x + x2, y + y2, cls); } return s; };
+const frame = (x, y, w, h, cls) => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" class="${cls}"/>`;
+const label = (r, a, b, cls = '', big = 'h') => { const small = r.w < 130 || r.h < 74, n = String(a).length * (small ? 17 : 22) > r.w - 20 ? wrap(a, Math.max(2, Math.floor((r.w - 20) / 19))) : [a], pad = r.w < 80 ? 9 : 14, back = r.back && r.w > 130 ? rect(r.x + 7, r.y + 7, Math.min(r.w - 14, Math.max(24 + runOf(a) * 21, 18 + span(a, 'h'))), Math.min(r.h - 14, 84), 'void') : ''; const fits = Math.max(...n.map(q => span(q, 't', 15)), 0) <= r.w - pad - 4 && n.length * 26 + 8 <= r.h; if (r.w < 60 || r.h < 34 || !fits) { hid.push(b ? `${a} ${b}` : a); return ''; } return back + n.map((q, i) => text(r.x + pad, r.y + 32 + i * 26, q, (small ? 't' : big) + cls, 'start', r.w - pad - 4)).join('') + (b && r.h > 60 + n.length * 26 ? text(r.x + pad, r.y + (r.w < 150 ? 32 : 46) + n.length * 27, b, (r.w < 150 ? 't' : 'v') + cls, 'start', r.w - pad - 4) : ''); };
+const plan = (list, x, y, w, h, body, lab) => { const rs = rooms(list, x, y, w, h); return rs.map(body).join('') + rs.map(r => frame(r.x, r.y, r.w, r.h, 'wall-in')).join('') + frame(x, y, w, h, 'wall') + rs.map(lab).join(''); };
+const byAsset = () => assets.map(a => ({ ...a, v: a.invest, back: ok(a.occ) && a.occ < 60 }));
+/* 빈 몫은 방의 오른쪽(좁은 방은 아래쪽)에 빗금으로 남긴다. */
+const lived = (r, cls = 'floor') => { if (!ok(r.occ)) return rect(r.x, r.y, r.w, r.h, 'void'); const f = Math.min(1, Math.max(0, r.occ / 100)), wide = r.w >= r.h, e = wide ? r.w * (1 - f) : r.h * (1 - f); return rect(r.x, r.y, r.w, r.h, 'void') + (wide ? rect(r.x, r.y, r.w - e, r.h, cls) + hatch(r.x + r.w - e, r.y, e, r.h) : rect(r.x, r.y, r.w, r.h - e, cls) + hatch(r.x, r.y + r.h - e, r.w, e)); };
+const low = a => ok(a.occ) && ok(a.goal) && a.occ < a.goal;
+const table = (id, d, heads, rows) => { const el = byId(id), thin = rows.length > 8 ? ` style="padding-top:${(5.6 / rows.length).toFixed(2)}cqh;padding-bottom:${(5.6 / rows.length).toFixed(2)}cqh"` : ''; if (el && d) el.innerHTML = `<thead><tr>${heads.map(q => `<th>${q}</th>`).join('')}</tr></thead><tbody>${rows.map(([c, ...r]) => `<tr class="${c}">${r.map(q => `<td${thin}>${q}</td>`).join('')}</tr>`).join('')}</tbody>`; };
 
-/* ---------- 교차 참조와 구역 번호 ---------- */
-slides.forEach((s, i) => {
-  s.querySelectorAll('[data-ref]').forEach(r => { r.textContent = sheetNo(r.dataset.ref); });
-  if (s.id !== 's-cover') return; // 구역 번호는 표지에만 둔다(장식, 내용 아님)
-  const z = el('div', 'zones');
-  const nx = 8, ny = 4, letters = 'ABCDEFGH';
-  // 구역 경계 틱은 시트 테두리 바깥 0.6cqw 길이
-  for (let k = 0; k < nx; k++) {
-    const x = `calc(1.6cqw + (100cqw - 3.2cqw) * ${(k + 0.5) / nx})`;
-    z.appendChild(el('span', '', k + 1, `left:${x};top:0.8cqw`));
-    z.appendChild(el('span', '', k + 1, `left:${x};top:calc(100cqh - 0.8cqw)`));
-    if (k) { const bx = `calc(1.6cqw + (100cqw - 3.2cqw) * ${k / nx})`; z.appendChild(el('i', '', null, `left:${bx};top:1cqw;width:1px;height:0.6cqw`)); z.appendChild(el('i', '', null, `left:${bx};top:calc(100cqh - 1.6cqw);width:1px;height:0.6cqw`)); }
-  }
-  for (let k = 0; k < ny; k++) {
-    const y = `calc(1.6cqw + (100cqh - 3.2cqw) * ${(k + 0.5) / ny})`;
-    z.appendChild(el('span', '', letters[k], `top:${y};left:0.8cqw`));
-    z.appendChild(el('span', '', letters[k], `top:${y};left:calc(100cqw - 0.8cqw)`));
-    if (k) { const by = `calc(1.6cqw + (100cqh - 3.2cqw) * ${k / ny})`; z.appendChild(el('i', '', null, `top:${by};left:1cqw;height:1px;width:0.6cqw`)); z.appendChild(el('i', '', null, `top:${by};left:calc(100cqw - 1.6cqw);height:1px;width:0.6cqw`)); }
-  }
-  s.insertBefore(z, s.firstChild);
+if (assets.length) paint('p-cover', DATA.cover, (c, W, H) => plan(byAsset(), 640, 96, 880, 692, r => lived(r), r => label(r, r.name, num(r.invest) + U)) + text(640, 66, c.total, 'h') + text(640, 834, c.key, 't') + rest(missing(), 1520, 834, 480));
+
+paint('p-sum', DATA.summary, (c, W, H) => {
+  /* 방 하나가 지표 하나다. 방의 폭이 목표이고, 바닥이 찬 폭이 실적이다. 넘긴 몫은 오른쪽 벽의 문으로 나간다 */
+  const n = Math.max(1, c.rows.length), cols = n > 6 ? 3 : n > 1 ? 2 : 1, lines = Math.ceil(n / cols), cw = W / cols, gapY = lines > 2 ? 14 : 20, rh = (H - 34 - gapY * (lines - 1)) / lines, most = 1.34, rw = (cw - 34) / most, z = rh < 120;
+  return text(0, 18, c.key, 't', 'start', W) + c.rows.map((r, i) => {
+    const x = (i % cols) * cw + 4, y = 34 + Math.floor(i / cols) * (rh + gapY), h = rh - 4, both = ok(r.now) && ok(r.goal), bar = both && r.goal > 0, k = bar ? r.now / r.goal : 0, gap = both ? Math.abs(+(r.now - r.goal).toFixed(6)) : 0, bad = both && gap > 0 && (r.low ? r.now > r.goal : r.now < r.goal), word = r.word || (gap ? speak(r.now > r.goal ? 'over' : r.low ? 'under' : 'short', { d: num(gap) + (DATA.gapUnit?.[r.unit] ?? r.unit) }) : speak('even'));
+    const w = rw * Math.min(most, Math.max(0, k)), miss = bad && k < 1 ? Math.max(6, rw - w) : 0, out = Math.max(0, w - rw), door = h * .42, dy = y + h * .52, tw = rw - 40, side = tw / 2, edge = x + rw - 20 - (miss > 40 ? 0 : miss);
+    /* 글자가 빗금 위에 놓이면 글자 뒤만 비운다 */
+    const note = (tx, ty, q, cls, at, room) => { const l = Math.min(room, span(q, cls)), size = SIZE[cls.split(' ')[0]] || 20, a = at === 'end' ? tx - l : tx; return (miss > 40 && a + l > x + rw - miss - 6 ? rect(a - 7, ty - size, l + 14, size * 1.32, 'void') : '') + text(tx, ty, q, cls, at, room); };
+    return rect(x, y, rw, h, 'void') + (bar ? rect(x, y, Math.max(0, Math.min(w, rw) - (miss && rw - w < 6 ? 6 : 0)), h, 'floor') + (miss ? hatch(x + rw - miss, y, miss, h) : '') : '') + frame(x, y, rw, h, 'wall-in') + (miss ? rect(x + rw - miss, y, miss, h, 'lack') : '') + (out ? rect(x + rw - 4, dy, out + 4, door, bad ? 'void' : 'floor-hot') + (bad ? hatch(x + rw, dy, out, door) : '') : '') +
+      note(x + 22, y + (z ? h * .42 : 40), r.name, 'h' + (bad ? ' wa' : ''), 'start', side + 40) + note(x + 22, y + (z ? h * .86 : h / 2 + 30), amt(r.now, r.unit), (ok(r.now) ? 'v' : 'h') + (bad ? ' wa' : ''), 'start', side - 10) + (both ? note(edge, y + (z ? h * .86 : h / 2 + 30), word, 'h' + (bad ? ' wa' : ' gr'), 'end', side - 10) : '') + note(edge, y + (z ? h * .42 : 40), speak('goal', { v: amt(r.goal, r.unit) }), 's', 'end', side - 50);
+  }).join('');
 });
 
-/* ---------- 01 표지 배치도 ---------- */
-(() => {
-  const host = $('#cover-plan'); const ref = sheetNo('s-ledger');
-  const inv = id => DATA.assets.find(a => a.id === id).inv;
-  const sum = ids => ids.reduce((t, id) => t + inv(id), 0);
-  const total = DATA.assets.reduce((t, a) => t + a.inv, 0);
-  $('#cv-dim-h').textContent = `투자금 합계 ${fmt(total)}억 원`;
-  $('#cv-dim-v').textContent = `자산 ${DATA.assets.length}개`;
-  // x = 앞 열 누계 ÷ total, w = 열 합 ÷ total; y·h는 열 안의 줄 합 비율; 칸 x·w는 줄 안의 자산 비율
-  const rect = {}; let cx = 0;
-  DATA.plan.forEach(col => {
-    const cs = col.flat().reduce((t, id) => t + inv(id), 0); const cw = cs / total * 100; let cy = 0;
-    col.forEach(row => {
-      const rs = sum(row); const rh = rs / cs * 100; let rx = cx;
-      row.forEach(id => { const w = inv(id) / rs * cw; rect[id] = [rx, cy, w, rh]; rx += w; });
-      cy += rh;
-    });
-    cx += cw;
+if (assets.length) paint('p-assets', DATA.profit, (c, W, H) => plan(byAsset(), 6, 40, W - 12, H - 46, r => { const f = Math.sqrt(Math.min(1, Math.max(0, r.profit / r.invest || 0))), hot = c.hot.includes(r.name); return rect(r.x, r.y, r.w, r.h, 'void') + rect(r.x, r.y + r.h * (1 - f), r.w * f, r.h * f, hot ? 'floor-hot' : 'floor-mint') + (r.profit > 0 && r.w * f > 44 && r.h > 130 ? text(r.x + 10, r.y + r.h - 14, num(r.profit), 't' + (hot ? ' on' : '')) : !(r.profit > 0) && r.h > 120 ? text(r.x + 10, r.y + r.h - 14, speak('profit', { v: num(r.profit) }), r.profit < 0 ? 't wa' : 's', 'start', r.w - 14) : ''); }, r => label({ ...r, back: false }, r.name, num(r.invest) + U, r.profit / r.invest > .5 && c.hot.includes(r.name) ? ' on' : '')) + text(0, 18, c.key, 't') + rest(missing(), W, 18, W - 460));
+if (DATA.profit) { const c = DATA.profit, t = total(every.map(a => a.profit)), full = known(every.map(a => a.profit)) && every.every(a => a.profit >= 0) && t > 0, part = k => known(every.map(a => a[k])) || !every.some(a => ok(a[k])) ? '' : `<br><small>${speak('skip')}</small>`; /* 비중을 셈할 수 없으면 그 열을 통째로 뺀다 */ const cut = r => full ? r : r.slice(0, -1); table('t-assets', c, cut(c.heads), [...every.map(a => [c.hot.includes(a.name) ? 'on' : '', a.name, num(a.invest), num(a.profit), full ? num(a.profit / t * 100, 1) + '%' : '']).map(cut), ['all', c.total, num(total(every.map(a => a.invest))) + part('invest'), num(t) + part('profit'), full ? '100%' : '']].map((r, i, l) => i === l.length - 1 ? cut(r) : r)); }
+
+if (assets.length) paint('p-occ', DATA.occ, (c, W, H) => plan(byAsset(), 6, 40, W - 12, H - 46, r => lived(r, low(r) ? 'floor-mint' : 'floor'), r => label(r, r.name, amt(r.occ, '%'), low(r) ? ' wa' : '')) + text(0, 18, c.key, 't') + rest(missing(), W, 18, W - 400));
+if (DATA.occ) { const gap = a => ok(a.occ) && ok(a.invest) ? a.invest * (100 - a.occ) / 100 : null, seen = assets.filter(a => ok(a.occ)), t = total(seen.map(gap)); table('t-occ', DATA.occ, DATA.occ.heads, [...every.map(a => [low(a) ? 'low' : '', a.name, withUnit(num(a.occ), '%'), withUnit(num(a.goal), '%'), withUnit(num(gap(a), 0), U)]), ['all', seen.length === every.length ? speak('all') : speak('all') + speak('skip'), seen.length ? num(100 - t / sum(seen.map(a => a.invest)) * 100, 1) + '%' : speak('none'), '', withUnit(num(t, 0), U)]]); }
+
+paint('p-cash', DATA.cash, (c, W, H) => plan(c.rows.map(([name, v]) => ({ name, v })), 6, 40, W - 12, H - 46, r => rect(r.x, r.y, r.w, r.h, r.name === c.hot ? 'floor-hot' : 'floor'), r => label(r, r.name, num(r.v) + U, r.name === c.hot ? ' on' : '')) + text(0, 18, c.key, 't') + rest(c.rows.map(([name, v]) => ({ name, v })), W, 18, W - 330));
+
+paint('p-pay', DATA.pay, (c, W, H) => {
+  const tot = sum(c.rows.map(r => Math.max(0, r[1] || 0))), full = Math.max(100, tot), wide = Math.min(full, Math.ceil((tot + 6) / 10) * 10), shown = wide < full && wide > 0 ? wide : full, none = known(c.rows.filter(r => !r[2]).map(r => r[1])) ? '' : speak('skip'), uu = c.unit ?? '%', k = (W - 12) / shown, y = 96, h = 330; let x = 6;
+  const done = total(c.rows.filter(r => !r[2]).map(r => r[1])), cells = c.rows.filter(r => r[1] > 0).map(r => { const w = Math.max(0, r[1] || 0) * k, q = { r, x, w }; x += w; return q; });
+  const tilt = cells.some(q => q.w < Math.max(58, span(amt(q.r[1], uu), 'h') + 14, span(q.r[0], 't') + 14)), base = y + h, said = done === null ? speak('since', { a: c.rows[0][0], v: speak('none') }) : c.done.replace('{t}', num(done)) + none, left = done === null ? '' : c.left.replace('{v}', num(full - done, 1));
+  return text(0, 18, c.key, 't') + rest(c.rows.map(([name, v]) => ({ name, v })), W, 18, W - 700, uu) + rect(6, y, W - 12, h, 'void') + cells.map((q, i) => { const plan = q.r[2], last = !plan && q.r === c.rows.filter(r => !r[2]).at(-1), up = tilt && i % 2 ? 26 : 0; return rect(q.x, y, q.w, h, last ? 'floor-hot' : plan ? 'void' : 'floor') + frame(q.x, y, q.w, h, plan ? 'wall-new' : 'wall-in') + text(q.x + q.w / 2, y - 18 - up, amt(q.r[1], uu), (ok(q.r[1]) ? 'h' : 's') + (last ? ' gr' : ''), 'middle') + text(q.x + q.w / 2, y + h + 34 + up, up && plan ? q.r[0] + ' ' + plan : q.r[0], 't', 'middle') + (plan && !up ? text(q.x + q.w / 2, y + h + 60, plan, 's', 'middle') : ''); }).join('') + (shown < full ? `<path d="M${W - 6} ${y}H6V${base}H${W - 6}" class="wall"/>` : frame(6, y, W - 12, h, 'wall')) +
+    /* 다 그리지 않은 바닥은 오른쪽 벽을 비우고 어디까지 그렸는지 적는다 */
+    (shown < full && W - x > 150 ? text(x + 28, y + h / 2 + 8, c.cut.replace('{v}', num(shown)), 't', 'start', W - x - 40) : '') + line(6, base + 86, 6 + Math.max(0, done || 0) * k, base + 86, 'thick') + text(6, base + 130, said, 'v', 'start', W * .6) + (left ? text(6 + Math.min(W * .6, span(said, 'v')) + 36, base + 128, left, 't', 'start', W * .36) : '');
+});
+
+paint('p-nav', DATA.nav, (c, W, H) => {
+  const up = c.rows.filter(r => r[1] > 0), dn = c.rows.filter(r => r[1] < 0), a = sum(up.map(r => r[1])), b = sum(dn.map(r => -r[1])), all = known(c.rows.map(r => r[1])), diff = all ? a - b : ok(c.from[1]) && ok(c.to[1]) ? c.to[1] - c.from[1] : null, off = c.rows.filter(r => !ok(r[1])).map(r => r[0]), h = 370, y = 164, k = (W - 90) * h / Math.max(1, a + b), wa = a * k / h, wb = b * k / h;
+  const part = (list, x, w, cls, lab) => w > 1 ? plan(list.map(([name, v]) => ({ name, v: Math.abs(v), raw: v })), x, y, w, h, r => rect(r.x, r.y, r.w, r.h, cls) + (cls === 'void' ? hatch(r.x, r.y, r.w, r.h, 'hatch-line', 16) + rect(r.x + 6, r.y + 6, Math.min(r.w - 12, Math.max(250, span(r.name, 'h') + 24)), Math.min(r.h - 12, 104), 'void') : ''), r => label(r, r.name, signed(r.raw) + U, lab)) : '';
+  return text(0, 22, c.from[0], 't') + text(0, 86, amt(c.from[1], U), ok(c.from[1]) ? 'g' : 'v') + text(W, 22, c.to[0], 't', 'end') + text(W, 86, amt(c.to[1], U), (ok(c.to[1]) ? 'g' : 'v') + (diff > 0 ? ' gr' : diff < 0 ? ' wa' : ''), 'end') + line(300, 58, W - 300, 58, 'dim') + text(W / 2, 46, withUnit(signed(diff), U), 'v', 'middle') + text(W / 2, 88, c.key, 't', 'middle') +
+    text(6, y - 20, `${c.names[0]} ${num(a)}${U}`, 'h') + (hid = [], '') + part(up, 6, wa, 'floor-mint', '') + text(wb > 260 ? Math.max(300, wa + 84) : W - 6, y - 20, `${c.names[1]} ${num(b)}${U}`, 'h', wb > 260 ? 'start' : 'end') + part(dn, wa + 84, wb, 'void', '') + rest(off.map(name => ({ name, v: null })), W, H - 8, W - 20);
+});
+
+paint('p-risk', DATA.risk, (c, W, H) => {
+  const xc = 800, k = 380 / Math.max(.0001, ...c.rows.flatMap(r => [Math.abs(r[2] || 0), Math.abs(r[3] || 0)])), y0 = 74, rh = (H - y0 - 64) / Math.max(1, c.rows.length);
+  /* 나쁜 쪽 값이 양수인 자료(비용, 불량률)는 좌우 이름을 바꿔 단다 */
+  const flip = c.rows.filter(r => r[2] > 0).length > c.rows.filter(r => r[2] < 0).length;
+  let s = text(0, 18, c.key, 't') + text(xc - (flip ? -20 : 20), 58, c.bad, 't wa', flip ? 'start' : 'end') + text(xc + (flip ? -20 : 20), 58, c.good, 't gr', flip ? 'end' : 'start');
+  const side = j => 'M' + c.rows.map((r, i) => { const x = xc + (r[j] || 0) * k; return `${x} ${y0 + rh * i}L${x} ${y0 + rh * (i + 1)}`; }).join('L');
+  c.rows.forEach((r, i) => { const y = y0 + rh * i, hot = r[0] === c.hot, end = v => xc + (v || 0) * k, tip = (v, j) => { const left = ok(v) && v !== 0 ? v < 0 : (j === 2) !== flip, twin = ok(r[2]) && ok(r[3]) && r[2] * r[3] > 0; return text(end(v) + (left ? -16 : 16), y + rh / 2 + 9 + (twin ? (j === 2 ? -13 : 13) : 0), signed(v), ok(v) ? 'h' + (v === 0 ? '' : j === 2 ? ' wa' : ' gr') : 's', left ? 'end' : 'start'); }, bar = (v, j) => { const w = Math.abs(v || 0) * k, x = v < 0 ? xc - w : xc; return j === 2 ? rect(x, y, w, rh, 'void') + hatch(x, y, w, rh) : rect(x, y, w, rh, 'floor-mint'); }; s += bar(r[2], 2) + bar(r[3], 3) + text(0, y + rh / 2 + (rh < 52 ? -3 : 2), r[0], (rh < 52 ? 't' : 'h') + (hot ? ' wa' : ''), 'start', 330) + text(0, y + rh / 2 + (rh < 52 ? 16 : 26), r[1], 's') + tip(r[2], 2) + tip(r[3], 3); });
+  s += `<path d="${side(2)}" class="wall-in"/><path d="${side(3)}" class="wall-in"/>` + line(xc, y0 - 6, xc, H - 54, 'wall') + text(xc, H - 18, speak('base', { v: amt(c.base, c.of ?? c.unit ?? '') }), 'h', 'middle');
+  return s + text(W, H - 44, c.side[0], 't', 'end') + text(W, H - 16, c.side[1], 't', 'end');
+});
+
+if (assets.length) paint('p-plan', DATA.plan, (c, W, H) => {
+  const old = sum(assets.map(a => a.invest)), add = sum(c.rows.map(r => Math.max(0, r[1] || 0))), h = H - 90, w = W - 24, wOld = w * old / Math.max(1, old + add), y = 40;
+  let yy = y, s = text(0, 18, c.key, 't') + plan(byAsset(), 6, y, wOld, h, r => rect(r.x, r.y, r.w, r.h, 'floor'), r => label(r, r.name, num(r.invest) + U)), tiny = hid;
+  hid = [];
+  c.rows.forEach(r => { if (!(r[1] > 0)) return; const q = h * Math.max(0, r[1] || 0) / Math.max(1, add), x = 6 + wOld + 10, ww = Math.max(4, w - wOld - 4), foot = span(r[2], 's', 15) > ww - 6 ? wrap(r[2], Math.max(2, Math.floor((ww - 6) / 16))) : [r[2]]; if (q <= 90 || ww < 48) hid.push(`${r[0]} ${amt(r[1], U)}`); s += rect(x, yy, ww, q, 'floor-mint') + frame(x, yy, ww, q, 'wall-new') + (q > 90 && ww >= 48 ? wrap(r[0], Math.max(3, Math.floor(ww / 21))).map((t, i, l) => text(x + ww / 2, yy + 34 + i * 25, t, 's gr', 'middle', ww - 8)).join('') + foot.map((t, i) => text(x + ww / 2, yy + q - 16 - (foot.length - 1 - i) * 22, t, 's', 'middle', ww - 6)).join('') + text(x + ww / 2, yy + q - 42 - (foot.length - 1) * 22, num(r[1]) + U, 'h', 'middle', ww - 6) : ''); yy += q; });
+  return s + text(6, H - 8, c.now, 't') + text(W, H - 8, speak('add', { v: amt(total(c.rows.map(r => r[1])), DATA.unit) }) + (add > 0 && !known(c.rows.map(r => r[1])) ? speak('skip') : ''), 't gr', 'end') + (hid = [...tiny, ...hid], rest([...missing(), ...c.rows.map(([name, v]) => ({ name, v }))], W, 18, W - 540));
+});
+
+if (assets.length) paint('p-close', DATA.close, (c, W, H) => plan(byAsset(), 6, 8, W - 12, H - 62, r => r.name === c.hot ? lived(r, 'floor-hot') : rect(r.x, r.y, r.w, r.h, 'floor'), r => label(r, r.name, r.name === c.hot ? amt(r.occ, '%') : '', r.name === c.hot && ok(r.occ) ? ' on' : '')) + text(0, H - 10, c.key, 't') + (hid = [], ''));
+
+/* 마지막 손질. 선이 지나가는 글자에는 바탕 판을 깔고, 바탕과 대비가 모자란 글자는 색을 바꾼다. 도형에 가린 글자는 맨 앞으로 옮긴다 */
+const settle = svg => {
+  const rgb = s => { const m = /^rgb/.test(s) && s.match(/[\d.]+/g); return m ? [+m[0], +m[1], +m[2], m[3] === undefined ? 1 : +m[3]] : null; }, light = c => { const f = v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); }, gap = (a, b) => { const p = light(a), q = light(b); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); }, mix = (a, k, b) => [0, 1, 2].map(i => a[i] * k + b[i] * (1 - k));
+  const base = svg.getScreenCTM(); if (!base) return; const root = base.inverse(); let floor = [255, 255, 255]; for (let n = svg; n && n.nodeType === 1; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if (c && c[3] > 0.9) { floor = c.slice(0, 3); break; } }
+  const items = [...svg.querySelectorAll('rect,path,line,polyline,polygon,circle,ellipse,text')].filter(e => !e.closest('defs,symbol,pattern,clipPath,mask') && e.ownerSVGElement === svg).map(e => {
+    const c = getComputedStyle(e), text = e.tagName === 'text', wide = parseFloat(c.strokeWidth) || 0, own = e.closest('[transform]'), m = own && svg.contains(own) ? root.multiply(e.getScreenCTM()) : null, b = e.getBBox(); let see = 1; for (let n = e; n !== svg; n = n.parentElement) see *= +getComputedStyle(n).opacity;
+    const pts = m ? [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => new DOMPoint(x, y).matrixTransform(m)) : null, xs = pts && pts.map(p => p.x), ys = pts && pts.map(p => p.y), box = pts ? { x: Math.min(...xs), y: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) } : b;
+    const bare = c.fill === 'none' || +c.fillOpacity * see < 0.1 || e.tagName === 'line', hair = e.tagName === 'rect' && Math.min(box.width, box.height) <= 4 && Math.max(box.width, box.height) > 24, near = e.closest('[clip-path]'), cut = near && svg.querySelector('[id="' + (getComputedStyle(near).clipPath.match(/#([^")]+)/) || [])[1] + '"] > *');
+    return { e, c, m, inv: m && m.inverse(), see, box, text, hair, cut, size: parseFloat(c.fontSize) * (m ? Math.hypot(m.a, m.b) : 1), turned: m && Math.abs(m.b) > 0.01, line: !text && see > 0.1 && ((c.stroke !== 'none' && bare && wide > 0 && wide < 12) || hair), fill: !text && (!bare && !hair ? rgb(c.fill) : bare && wide >= 12 && rgb(c.stroke)), rim: !text && bare };
   });
-  DATA.assets.forEach(a => {
-    const [x, y, w, h] = rect[a.id];
-    const p = el('div', 'plot ' + a.hatch, null, `left:calc(${x}% + 0.45cqw);top:calc(${y}% + 0.45cqw);width:calc(${w}% - 0.9cqw);height:calc(${h}% - 0.9cqw)`);
-    p.appendChild(el('div', 'plot-tag' + (w < 30 ? ' stack' : ''), `${cb(a.id, ref, 'sm')}<div><div class="nm">${a.name}</div><div class="vv">${fmt(a.inv)}억 원</div></div>`));
-    host.appendChild(p);
-  });
+  const inside = (o, x, y) => { const b = o.box, z = o.rim ? parseFloat(o.c.strokeWidth) / 2 : 0; if (x < b.x - z || x > b.x + b.width + z || y < b.y - z || y > b.y + b.height + z) return false; const p = o.inv ? new DOMPoint(x, y).matrixTransform(o.inv) : new DOMPoint(x, y); try { return (!o.cut || o.cut.isPointInFill(p)) && (o.rim ? o.e.isPointInStroke(p) : (o.e.tagName === 'rect' && !o.m) || o.e.isPointInFill(p)); } catch { return false; } };
+  const under = (n, x, y) => { let c = floor; for (let i = 0; i < n; i++) { const o = items[i]; if (o.fill && inside(o, x, y)) c = mix(o.fill, o.fill[3] * o.see * (o.rim ? 1 : +o.c.fillOpacity), c); } return c; }, solid = o => o.fill && o.fill[3] * o.see * (o.rim ? 1 : +o.c.fillOpacity) > 0.8;
+  const trace = o => { if (o.pts) return o.pts; const b = o.box, out = []; if (o.hair) { const flat = b.width > b.height; for (let k = 0; k <= (flat ? b.width : b.height); k += 2) out.push(flat ? [b.x + k, b.y + b.height / 2] : [b.x + b.width / 2, b.y + k]); } else { const n = o.e.getTotalLength(), step = Math.max(2, n / 2500); for (let k = 0; k <= n; k += step) { let p = o.e.getPointAtLength(k); if (o.m) p = p.matrixTransform(o.m); out.push([p.x, p.y]); } } return o.pts = out; };
+  const inks = [...new Set([...items.filter(o => o.text).map(o => o.c.fill), 'rgb(255, 255, 255)'])].map(rgb).filter(c => c && c[3] > 0.9);
+  const tidy = o => {
+    let own = rgb(o.c.fill); if (!own || o.turned || !o.box.width || o.see < 0.1) return; const halo = o.c.paintOrder.startsWith('stroke') && o.c.stroke !== 'none', mid = o.box.y + o.box.height / 2, L = o.box.x + 1, R = L + o.box.width - 2, T = mid - o.size * 0.33, B = mid + o.size * 0.35, X = [...Array(13)].map((_, a) => L + (R - L) * a / 12); let me = items.indexOf(o);
+    const lid = items.filter((q, i) => i > me && solid(q)); if (lid.length && X.filter(x => lid.some(q => inside(q, x, mid))).length > 3 && !o.m) { o.e.style.fill = o.c.fill; svg.append(o.e); items.push(...items.splice(me, 1)); me = items.length - 1; }
+    const cross = halo ? [] : items.filter((q, i) => { const b = q.box; if (!q.line || b.x > R || b.x + b.width < L || b.y > B || b.y + b.height < T) return false; return trace(q).some(([x, y]) => x > L && x < R && y > T && y < B && (!q.cut || inside({ ...q, box: { x: x - 1, y: y - 1, width: 2, height: 2 }, m: 1, e: q.cut }, x, y)) && !items.some((z, j) => j > i && j < me && solid(z) && inside(z, x, y))); });
+    let spots = []; X.forEach(x => [0, 0.25, 0.5, 0.75, 1].forEach(k => spots.push(under(me, x, T + (B - T) * k))));
+    let need = o.size >= 24 || (o.size >= 18.7 && +o.c.fontWeight >= 700) ? 3 : 4.5, strong = o.see * +o.c.fillOpacity * own[3], poor = c => spots.filter(s => gap(strong < 1 && c === own ? mix(c, strong, s) : c, s) < need).length / spots.length;
+    const main = () => { const n = {}; spots.forEach(s => { const k = s.map(Math.round).join(); n[k] = (n[k] || 0) + 1; }); return Object.keys(n).sort((a, b) => n[b] - n[a])[0].split(',').map(Number); };
+    const plate = () => { const c = main(), r = document.createElementNS('http://www.w3.org/2000/svg', 'rect'), b = o.e.getBBox(), z = parseFloat(o.c.fontSize), at = { x: b.x - 4, y: b.y + b.height / 2 - z * 0.5, width: b.width + 8, height: z }; for (const k in at) r.setAttribute(k, at[k]); r.setAttribute('style', `fill:rgb(${c});stroke:none;opacity:1`); const last = cross[cross.length - 1]; if (last && items.indexOf(last) > me) { svg.append(o.e); o.e.style.fill = o.c.fill; } o.e.before(r); spots = [c]; return r; };
+    const pick = () => { const dark = light(main()) < 0.18 ? [255, 255, 255] : [0, 0, 0]; for (let k = 0.08; k < 0.45; k += 0.06) { const c = mix(dark, k, own); if (!poor(c)) return c; } const worst = c => Math.min(...spots.map(s => gap(c, s))); return inks.slice().sort((a, b) => poor(a) - poor(b) || worst(b) - worst(a))[0]; };
+    if (cross.length) plate();
+    if (poor(own) > 0.05) { let c = pick(); if (poor(c) > 0.05) { const r = plate(); c = poor(own) ? pick() : own; for (let k = 1; k < 9 && poor(c); k++) { spots = [mix(light(c) > 0.18 ? [0, 0, 0] : [255, 255, 255], 0.08, spots[0])]; r.style.fill = `rgb(${spots[0].map(Math.round)})`; } } o.e.style.fill = `rgb(${c.slice(0, 3).map(Math.round)})`; if (strong < 1) o.e.style.opacity = 1; }
+    o.e.querySelectorAll('tspan').forEach(n => { const c = getComputedStyle(n); own = rgb(c.fill); if (!own || (c.fill === o.c.fill && c.fontSize === o.c.fontSize)) return; const z = o.size * parseFloat(c.fontSize) / parseFloat(o.c.fontSize); need = z >= 24 || (z >= 18.7 && +c.fontWeight >= 700) ? 3 : 4.5; strong = o.see * own[3]; if (poor(own) > 0.05) n.style.fill = `rgb(${pick().slice(0, 3).map(Math.round)})`; });
+  };
+  items.filter(o => o.text).forEach(tidy);
+};
+const finish = () => document.querySelectorAll('.slide svg').forEach(s => { try { settle(s); } catch (e) { console.warn('settle: ' + e.message); } });
+finish();
+/* 글꼴이 다 온 뒤 실제 폭으로 한 번 더 그린다 */
+if (document.fonts) document.fonts.ready.then(() => { jobs.forEach(q => show(...q)); finish(); });
 })();
 
-/* ---------- 02 검측 게이지 + 도면 목록 ---------- */
-(() => {
-  const host = $('#kpi-gauges');
-  DATA.kpis.forEach(k => {
-    const ok = k.actual >= k.target;
-    const pos = v => ((v - k.min) / (k.max - k.min) * 100).toFixed(2) + '%';
-    const row = el('div', 'g-row');
-    row.appendChild(el('div', 'g-name', `${k.name}<div class="note">${k.note}</div>`));
-    row.appendChild(el('div', 'g-val' + (ok ? '' : ''), `${fmt(k.actual, k.dec)}<small>${k.unit}</small>`));
-    const t = el('div', 'g-track');
-    // 축: 가로선 + 양끝 눈금, 목표 이상 구간은 옅은 면
-    t.appendChild(el('div', 'abs', null, `left:${pos(k.target)};right:0;top:22%;height:30%;background:var(--tint)`));
-    t.appendChild(el('div', 'abs', null, `left:0;right:0;top:52%;border-top:1px solid var(--ink)`));
-    [k.min, k.max].forEach(v => {
-      t.appendChild(el('div', 'abs', null, `left:${pos(v)};top:44%;height:16%;border-left:1px solid var(--ink)`));
-      t.appendChild(el('div', 'xlab', fmt(v, 0), `left:${pos(v)};top:64%;color:var(--g1);font-weight:500`));
-    });
-    t.appendChild(el('div', 'abs', null, `left:${pos(k.target)};top:10%;height:52%;border-left:1.5px dashed var(--ink)`));
-    // 실적이 목표에 가까우면(범위의 10% 미만) 목표 라벨을 선 위로 올려 표식과 겹치지 않게 한다
-    const near = Math.abs(k.actual - k.target) / (k.max - k.min) < 0.1;
-    t.appendChild(el('div', 'xlab', `목표 ${fmt(k.target, k.dec)}`, near ? `left:${pos(k.target)};bottom:92%;background:var(--paper);padding:0 0.3cqw` : `left:${pos(k.target)};top:64%`));
-    t.appendChild(el('div', 'abs', null, `left:${pos(k.actual)};top:37%;width:1.1cqw;height:1.1cqw;transform:translate(-50%,0);background:${ok ? 'var(--acc)' : 'var(--ink)'}`));
-    row.appendChild(t);
-    row.appendChild(el('div', 'g-st' + (ok ? ' ok' : ''), ok ? '달성' : '미달'));
-    host.appendChild(row);
-  });
-  // 펀드 누적 성과: 납입 = 자산 투자금 합, 기말 NAV = NAV 브리지 마지막 막대
-  const F = DATA.fund; const paid = DATA.assets.reduce((t, a) => t + a.inv, 0); const navEnd = DATA.nav.rows[DATA.nav.rows.length - 1].v;
-  $('#fund').innerHTML = `<div><div class="lab">순 IRR · 설정 이후</div><div class="v">${fmt(F.netIrr, 1)}<small>%</small></div><div class="note">보수 차감 후</div></div>`
-    + `<div><div class="lab">DPI</div><div class="v">${fmt(F.cumDist / paid, 2)}<small>배</small></div><div class="note">누적 분배 ÷ 납입</div></div>`
-    + `<div><div class="lab">TVPI</div><div class="v">${fmt((F.cumDist + navEnd) / paid, 2)}<small>배</small></div><div class="note">(분배 + NAV) ÷ 납입</div></div>`;
-  const idx = $('#sheet-index');
-  slides.forEach((s, i) => {
-    if (i < 2) return;
-    idx.appendChild(el('div', 'idx-row', `<span class="n">${String(i - 1).padStart(2, '0')}</span><span class="t">${s.dataset.title}</span><span class="f">${s.dataset.fig || ''}</span>`));
-  });
-})();
-
-/* ---------- 03 자산 원장 ---------- */
-(() => {
-  const t = $('#ledger'); const ref = sheetNo('s-ops');
-  const totInv = DATA.assets.reduce((a, b) => a + b.inv, 0);
-  const totE = DATA.assets.reduce((a, b) => a + b.ebitda, 0);
-  const wUtil = DATA.assets.reduce((a, b) => a + b.inv * b.util, 0) / totInv;
-  const keyE = DATA.assets.filter(a => DATA.keyAssets.includes(a.id)).reduce((a, b) => a + b.ebitda, 0);
-  // 자산이 7개 이상이면 계약 잔존 열을 빼 표 밀도를 낮춘다(지원 범위 3~8개)
-  const showTerm = DATA.assets.length <= 6;
-  const nSector = new Set(DATA.assets.map(a => a.sector)).size;
-  let h = `<thead><tr><th style="width:4.4cqw">ID</th><th>자산</th><th>섹터</th><th>수익 구조</th><th class="r">지분</th><th class="r">투자금<small>억 원</small></th><th class="r">가동률<small>2026, %</small></th>${showTerm ? '<th class="r">계약 잔존<small>년</small></th>' : ''}<th class="r">EBITDA<small>2026, 억 원</small></th><th class="r">EBITDA 비중<small>%</small></th></tr></thead><tbody>`;
-  DATA.assets.forEach(a => {
-    const sh = a.ebitda / totE * 100; const key = DATA.keyAssets.includes(a.id);
-    h += `<tr><td>${cb(a.id, ref, 'sm' + (key ? ' is-acc' : ''))}</td><td class="nm">${a.name}</td><td class="nw">${a.sector}</td><td class="nw">${a.model}</td><td class="num">${a.stake}</td><td class="num">${fmt(a.inv)}</td><td class="num">${fmt(a.util, 1)}</td>${showTerm ? `<td class="num">${a.term}</td>` : ''}<td class="num">${fmt(a.ebitda)}</td>
-      <td class="num${key ? ' acc' : ''}">${fmt(sh, 1)}</td></tr>`;
-  });
-  h += `<tr class="tot"><td></td><td class="nw">합계 ${DATA.assets.length}개 자산</td><td class="nw">${nSector}개 섹터</td><td></td><td></td><td class="num">${fmt(totInv)}</td><td class="num">${fmt(wUtil, 1)}*</td>${showTerm ? '<td></td>' : ''}<td class="num">${fmt(totE)}</td><td class="num">${DATA.keyAssets.join(' + ')} = <span class="acc">${fmt(keyE / totE * 100, 1)}</span></td></tr></tbody>`;
-  t.innerHTML = h;
-  const keyInv = DATA.assets.filter(a => DATA.keyAssets.includes(a.id)).reduce((v, a) => v + a.inv, 0);
-  t.insertAdjacentHTML('afterend', `<div class="note" style="margin-top:1.2cqh">* 투자금 가중 평균. EBITDA는 펀드 지분 해당분 기준(A3 70%, A5 60% 반영)임. 상세 기호 아래 칸은 운영 시트 번호(${ref})임. ${DATA.keyAssets.join(', ')} 투자금 ${fmt(keyInv)}억 원은 전체의 ${fmt(keyInv / totInv * 100, 1)}%임</div>`);
-})();
-
-/* ---------- 04 표고 표식 차트 ----------
-   y(%) = 100 − v ÷ max × 100, x(%) = (i + 0.5) ÷ n × 100 */
-(() => {
-  const host = $('#elev'); const D = DATA.dist; const n = D.rows.length;
-  D.max = Math.ceil(Math.max(...D.rows.map(r => r.v)) + 0.5); // 축 최대 = 최댓값 + 0.5를 올림
-  const y = v => (100 - v / D.max * 100);
-  for (let g = 0; g <= D.max; g++) {
-    host.appendChild(el('div', 'gl', null, `top:${y(g)}%;${g === 0 ? 'border-top:1.5px solid var(--ink)' : ''}`));
-    host.appendChild(el('div', 'ylab', fmt(g, 1), `top:${y(g)}%;left:-3cqw`));
-  }
-  D.rows.forEach((r, i) => {
-    const x = (i + 0.5) / n * 100; const c = r.key ? ' key' : r.plan ? ' is-plan' : '';
-    host.appendChild(el('div', 'el-stem' + (r.plan ? ' is-plan' : ''), null, `left:${x}%;top:${y(r.v)}%`));
-    host.appendChild(el('div', 'el-base', null, `left:${x}%`));
-    host.appendChild(el('div', 'el-lvl', null, `left:${x}%;top:${y(r.v)}%;${r.plan ? 'border-top-style:dashed;border-top-color:var(--g1)' : r.key ? 'border-top-color:var(--acc)' : ''}`));
-    host.appendChild(el('div', 'el-dot' + c, null, `left:${x}%;top:${y(r.v)}%`));
-    host.appendChild(el('div', 'el-val' + c, fmt(r.v, 1), `left:${x}%;top:calc(${y(r.v)}% - 1.2cqw)`));
-    host.appendChild(el('div', 'xlab', r.y, `left:${x}%;top:calc(100% + 1.2cqh);${r.plan ? 'color:var(--g1)' : ''}`));
-    if (i > 0 && !r.plan) host.appendChild(el('div', 'xlab', sgn(r.v - D.rows[i - 1].v, 1) + '%p', `left:${(i) / n * 100}%;top:calc(100% + 1.2cqh);color:var(--g1);font-weight:500`));
-    if (r.y === D.target.year) {
-      host.appendChild(el('div', 'el-tgt', null, `left:calc(${x}% - 4.5cqw);width:9cqw;top:${y(D.target.v)}%`));
-      host.appendChild(el('div', 'el-tgt-l', `목표 ${fmt(D.target.v, 1)}`, `left:calc(${x}% + 2.7cqw);top:${y(D.target.v)}%`));
-    }
-  });
-})();
-
-/* ---------- 05 가로 폭포 ----------
-   x(%) = v ÷ max × 100, 차감 막대는 누계 − 차감액 ~ 누계 */
-(() => {
-  const host = $('#wf'); const C = DATA.cash; const n = C.rows.length; const rh = 100 / n;
-  C.max = Math.max(...C.rows.filter(r => r.type).map(r => r.v)); // 축 최대 = 가장 큰 합계 막대
-  const x = v => v / C.max * 100;
-  let run = 0;
-  host.appendChild(el('div', 'abs', null, `left:11cqw;top:0;bottom:0;border-left:1.5px solid var(--ink)`));
-  C.rows.forEach((r, i) => {
-    const row = el('div', 'wf-row', `<span class="wf-k${r.type === 'sub' ? ' sub' : ''}">${r.k}</span>`, `top:${i * rh}%;height:${rh}%`);
-    const area = el('div', 'wf-area');
-    let a, b;
-    if (r.type) { a = 0; b = r.v; run = r.v; } else { a = run + r.v; b = run; run = a; }
-    const cls = r.type === 'total' ? 'total' : r.type === 'sub' ? 'sub' : r.type === 'key' ? 'key' : 'neg h-diag';
-    area.appendChild(el('div', 'wf-bar ' + cls, null, `left:${x(a)}%;width:${x(b - a)}%`));
-    const label = r.type ? fmt(r.v) : sgn(r.v);
-    area.appendChild(el('div', 'wf-v' + (r.type === 'key' ? ' key' : ''), label + (r.type === 'key' ? ' (49.1%)' : ''), `left:${x(b)}%`));
-    if (i < n - 1 && !(C.rows[i + 1].type)) area.appendChild(el('div', 'wf-conn', null, `left:${x(r.type ? b : a)}%;top:82%;height:36%`));
-    row.appendChild(area); host.appendChild(row);
-  });
-  // 눈금: 0부터 200 간격, 축 최대 이하
-  const ax = el('div', 'abs', null, `left:11cqw;right:0;top:100%;height:4cqh`);
-  Array.from({ length: Math.floor(C.max / 200) + 1 }, (_, k) => k * 200).forEach(v => ax.appendChild(el('div', 'xlab', fmt(v), `left:${x(v)}%;top:1cqh;color:var(--g1);font-weight:500`)));
-  host.appendChild(ax);
-  // CFADS 브래킷: 원리금 330 구간 표시
-  host.appendChild(el('div', 'lab-k abs', '억 원', `right:0;top:calc(100% + 1cqh)`));
-})();
-
-/* ---------- 06 공차 점도표 ----------
-   x(%) = (v − lo) ÷ (100 − lo) × 100, lo는 데이터에서 계산 */
-(() => {
-  const host = $('#dp'); const hi = 100;
-  const lo = Math.floor((Math.min(...DATA.assets.map(a => Math.min(a.util, a.util25, a.target))) - 1) / 5) * 5; /* 최솟값 − 1을 5 단위로 내림 */ const A = DATA.assets; const n = A.length; const rh = 100 / n;
-  const x = v => ((v - lo) / (hi - lo) * 100).toFixed(2) + '%';
-  const ref = sheetNo('s-ledger');
-  $('#dp-legend').innerHTML = `<span><i class="sw" style="width:1cqw;height:1cqw;border:1.5px solid var(--g1);border-radius:50%"></i>2025</span><span><i class="sw" style="width:1cqw;height:1cqw;background:var(--ink)"></i>2026</span><span><i class="sw" style="width:2cqw;height:1.2cqh;background:var(--tint);border-left:1.5px solid var(--ink)"></i>목표 이상 구간</span><span>단위 %</span>`;
-  host.appendChild(el('div', 'dp-head', '<span>2026</span><span>목표</span><span>전년 대비 %p</span>'));
-  A.forEach((a, i) => {
-    const key = a.id === DATA.keyOps;
-    const row = el('div', 'dp-row', null, `top:${i * rh}%;height:${rh}%`);
-    row.appendChild(el('div', 'dp-name', `${cb(a.id, ref, 'sm' + (key ? ' is-acc' : ''))}<span>${a.name}</span>`));
-    const tr = el('div', 'dp-track');
-    tr.appendChild(el('div', 'dp-line'));
-    tr.appendChild(el('div', 'dp-band', null, `left:${x(a.target)};right:0`));
-    if (key) tr.appendChild(el('div', 'dp-gap', null, `left:${x(a.util)};width:calc(${x(a.target)} - ${x(a.util)})`));
-    tr.appendChild(el('div', 'dp-prev', null, `left:${x(a.util25)}`));
-    tr.appendChild(el('div', 'dp-cur' + (key ? ' key' : ''), null, `left:${x(a.util)}`));
-    row.appendChild(tr);
-    row.appendChild(el('div', 'dp-v' + (key ? ' key' : ''), `<b>${fmt(a.util, 1)}</b><span>${fmt(a.target, 1)}</span><span>${sgn(a.util - a.util25, 1)}</span>`));
-    host.appendChild(row);
-  });
-  const ax = el('div', 'abs', null, `left:calc(16cqw + 1.2cqw);right:calc(20cqw + 1.2cqw);top:100%;height:3cqh`);
-  Array.from({ length: (hi - lo) / 5 + 1 }, (_, k) => lo + k * 5).forEach(v => ax.appendChild(el('div', 'xlab', v, `left:${x(v)};top:0.8cqh;color:var(--g1);font-weight:500;font-size:1.1cqw`)));
-  host.appendChild(ax);
-})();
-
-/* ---------- 07 NAV 브리지 ----------
-   y(%) = (max − v) ÷ (max − min) × 100, 바닥 min 아래는 생략 표시 */
-(() => {
-  const host = $('#bridge'); const N = DATA.nav; const n = N.rows.length;
-  // 축 범위: 누계의 최저·최고에서 한 눈금씩 띄워 step 단위로 내림·올림
-  { let run = 0; const lv = []; N.rows.forEach(r => { if (r.type) run = r.v; else { lv.push(run); run += r.v; } lv.push(run); });
-    N.min = Math.floor((Math.min(...lv) - N.step) / N.step) * N.step; N.max = Math.ceil((Math.max(...lv) + N.step) / N.step) * N.step; }
-  const y = v => ((N.max - v) / (N.max - N.min) * 100);
-  const cw = 100 / n; const bw = cw * 0.56;
-  for (let g = N.min; g <= N.max; g += N.step) {
-    host.appendChild(el('div', 'gl', null, `top:${y(g)}%;${g === N.min ? 'border-top:1.5px solid var(--ink)' : ''}`));
-    host.appendChild(el('div', 'ylab', fmt(g), `top:${y(g)}%;left:-4.6cqw`));
-  }
-  let run = 0; const tops = [];
-  N.rows.forEach((r, i) => {
-    const cx = (i + 0.5) * cw; let a, b;
-    if (r.type) { a = N.min; b = r.v; run = r.v; } else { a = Math.min(run, run + r.v); b = Math.max(run, run + r.v); run += r.v; }
-    const cls = r.type ? 'total' : (r.v > 0 ? 'pos h-diag' : 'neg');
-    host.appendChild(el('div', 'br-bar ' + cls, null, `left:${cx - bw / 2}%;width:${bw}%;top:${y(b)}%;height:${y(a) - y(b)}%`));
-    if (r.type) host.appendChild(el('div', 'br-break', `<svg viewBox="0 0 40 10" preserveAspectRatio="none" width="100%" height="100%"><polygon points="0,3 10,0 20,3 30,0 40,3 40,7 30,4 20,7 10,4 0,7" fill="#F4F3EE"/><polyline points="0,3 10,0 20,3 30,0 40,3" fill="none" stroke="#151515" stroke-width="1.5" vector-effect="non-scaling-stroke"/><polyline points="0,7 10,4 20,7 30,4 40,7" fill="none" stroke="#151515" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`, `left:${cx - bw / 2 - 0.6}%;width:${bw + 1.2}%;top:calc(${y(N.min)}% - 4.2cqh)`));
-    const lab = r.type ? fmt(r.v) : sgn(r.v);
-    const above = r.type || r.v > 0;
-    host.appendChild(el('div', 'br-v', lab, above ? `left:${cx}%;top:calc(${y(b)}% - 2.6cqh)` : `left:${cx}%;top:calc(${y(a)}% + 1cqh)`));
-    host.appendChild(el('div', 'xlab', r.k.replace('\n', '<br>'), `left:${cx}%;top:calc(100% + 1cqh);font-family:var(--sans)`));
-    tops.push(r.type ? r.v : run);
-    if (i < n - 1) host.appendChild(el('div', 'br-conn', null, `left:${cx + bw / 2}%;width:${cw - bw}%;top:${y(r.type ? r.v : run)}%`));
-  });
-  // 수익 구간 브래킷 (운용 수익 ~ 평가 변동)
-  const [b0, b1] = N.bracket; const yTop = y(Math.max(...tops.slice(b0 - 1, b1 + 1))) ;
-  const L = (b0 + 0.5) * cw - bw / 2, R = (b1 + 0.5) * cw + bw / 2;
-  host.appendChild(el('div', 'br-brk', null, `left:${L}%;width:${R - L}%;top:calc(${yTop}% - 6.5cqh);height:1.4cqh`));
-  host.appendChild(el('div', 'br-brk-l', N.bracketLabel, `left:${(L + R) / 2}%;top:calc(${yTop}% - 6.8cqh)`));
-})();
-
-/* ---------- 08 토네이도 ----------
-   x(%) = 50 + d ÷ span × 50, d는 기준 대비 %p */
-(() => {
-  const host = $('#tornado'); const S = DATA.sens; const n = S.rows.length; const rh = 100 / n;
-  $('#tn-base').textContent = `기준 ${fmt(S.base, 1)}%, 단위 %p`;
-  const ext = Math.max(...S.rows.map(r => Math.max(-r.lo, r.hi)));
-  S.span = (Math.ceil(ext * 10) + 0.5) / 10; // 반폭 = 최대 영향을 0.1 단위로 올리고 0.05 여유
-  const x = d => 50 + d / S.span * 50;
-  const areaWrap = el('div', 'abs', null, 'left:15cqw;right:0;top:0;bottom:0');
-  areaWrap.appendChild(el('div', 'tn-axis', null, `left:50%`));
-  const tk = Math.floor(S.span * 10);
-  Array.from({ length: tk * 2 + 1 }, (_, k) => (k - tk) / 10).forEach(d => {
-    areaWrap.appendChild(el('div', 'abs', null, `left:${x(d)}%;top:0;bottom:0;border-left:1px solid var(--g3)`));
-    areaWrap.appendChild(el('div', 'xlab', fmt(S.base + d, 1) + '%', `left:${x(d)}%;top:calc(100% + 1cqh);${d === 0 ? '' : 'color:var(--g1);font-weight:500'}`));
-  });
-  host.appendChild(areaWrap);
-  S.rows.forEach((r, i) => {
-    const row = el('div', 'tn-row', `<span class="tn-k">${r.k}<small>${r.r}</small></span>`, `top:${i * rh}%;height:${rh}%`);
-    const area = el('div', 'tn-area');
-    area.appendChild(el('div', 'tn-bar lo' + (r.key ? ' key' : ''), null, `left:${x(r.lo)}%;width:${x(0) - x(r.lo)}%`));
-    area.appendChild(el('div', 'tn-bar hi', null, `left:${x(0)}%;width:${x(r.hi) - x(0)}%`));
-    area.appendChild(el('div', 'tn-v' + (r.key ? ' key' : ''), sgn(r.lo, 2), `right:calc(${100 - x(r.lo)}% + 0.6cqw)`));
-    area.appendChild(el('div', 'tn-v', sgn(r.hi, 2), `left:calc(${x(r.hi)}% + 0.6cqw)`));
-    row.appendChild(area); host.appendChild(row);
-  });
-})();
-
-/* ---------- 09 배정 막대 + 간트 ----------
-   x(%) = (월 − 1) ÷ 12 × 100 */
-(() => {
-  const tot = DATA.alloc.reduce((a, b) => a + b.v, 0);
-  $('#alloc').innerHTML = DATA.alloc.map(a => `<div class="${a.cls}" style="width:${a.v / tot * 100}%"><span>${a.k} · ${a.st}</span><span class="mono">${fmt(a.v)}억 원</span></div>`).join('');
-  const g = $('#gantt');
-  const mx = m => ((m - 1) / 12 * 100);
-  // 행 높이 = 간트 영역 46cqh ÷ 행 수(3~6행)
-  const rowH = (46 / DATA.gantt.length).toFixed(2);
-  const head = el('div', 'gt-head', '<span class="lab">2027년 계획</span>');
-  head.appendChild(el('div', 'gt-months', Array.from({ length: 12 }, (_, i) => `<span class="${i % 3 === 0 ? 'q' : ''}">${i % 3 === 0 ? 'Q' + (i / 3 + 1) + ' ' : ''}${i + 1}월</span>`).join('')));
-  g.appendChild(head);
-  DATA.gantt.forEach(r => {
-    const row = el('div', 'gt-row', `<span class="gt-k">${r.k}${r.hold ? '<span class="tag">보류</span>' : ''}<small class="${r.key ? 'acc' : ''}">${r.m}</small></span>`, `height:${rowH}cqh`);
-    const c = el('div', 'gt-cells');
-    for (let m = 1; m < 12; m++) c.appendChild(el('div', 'gt-vl' + (m % 3 === 0 ? ' q' : ''), null, `left:${mx(m + 1)}%`));
-    r.bars.forEach(([s, e, cls]) => c.appendChild(el('div', 'gt-bar ' + cls, null, `left:${mx(s)}%;width:${mx(e + 1) - mx(s)}%`)));
-    r.ms.forEach(([m, lab]) => {
-      const cx = mx(m) + 100 / 24;
-      c.appendChild(el('div', 'gt-ms' + (r.key ? ' key' : ''), null, `left:${cx}%`));
-      c.appendChild(el('div', 'gt-ml', lab, `left:${cx}%;top:8%;transform:translateX(-50%);padding:0 0.3cqw`));
-    });
-    if (r.note) c.appendChild(el('div', 'gt-ml', r.note, `left:${mx(r.bars.length ? r.bars[0][0] : 1)}%;top:8%;color:var(--ink-2);padding:0 0.3cqw`));
-    row.appendChild(c); g.appendChild(row);
-  });
-})();
-
-/* ---------- 내비게이션 ---------- */
-(() => {
-  let cur = slides.findIndex(s => s.classList.contains('active')); if (cur < 0) cur = 0;
-  function show(i) {
-    i = Math.max(0, Math.min(slides.length - 1, i));
-    if (i === cur) return;
-    slides[cur].classList.remove('active'); cur = i; slides[cur].classList.add('active');
-  }
-  window.showSlide = show;
-  document.addEventListener('keydown', e => {
-    const t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); show(cur + 1); }
-    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
-    else if (e.key === 'Home') { e.preventDefault(); show(0); }
-    else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
-  });
-  const frame = document.querySelector('.sl-frame');
-  frame.addEventListener('click', e => {
-    if (e.target.closest('.sl-fs, a, button, input, select, textarea, [role="button"], [data-interactive]')) return;
-    const r = frame.getBoundingClientRect();
-    if (e.clientX - r.left > r.width / 2) show(cur + 1); else show(cur - 1);
-  });
-})();
 </script>
 <!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
 <div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
@@ -1186,6 +561,7 @@ slides.forEach((s, i) => {
       if (W.scrollY !== y) W.scrollTo(0, y);
     }
     mark(s, true);
+    setTimeout(tidy, 0);
   }
   function onIO(entries) {
     entries.forEach(function (en) {
@@ -1272,9 +648,9 @@ slides.forEach((s, i) => {
   W.addEventListener('keydown', function (e) {
     if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
     var k = e.key, n = slides().length, t = e.target;
-    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
-    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
-    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    if ((k === ' ' || k === 'Enter') && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End|Enter)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === 'Enter' || k === ' ' && !e.shiftKey) step(1);
     else if (k === 'PageUp' || k === ' ') step(-1);
     else if (k === 'Home') presGo(0);
     else if (k === 'End') presGo(n - 1);
@@ -1282,6 +658,35 @@ slides.forEach((s, i) => {
     e.preventDefault(); e.stopImmediatePropagation();
     show(); setTimeout(sync, 400);
   }, true);
+  /* 발표 모드의 마우스, 터치, 리모컨. 템플릿 리스너보다 앞선다. 왼쪽 4분의 1을 누르면 이전, 나머지는 다음이다. */
+  function presenting(t) { return !scrollOn && frame && !(t && t.closest && t.closest('.sl-nav')); }
+  function hot(t) {
+    if (!t || !t.closest) return false;
+    if (t.closest('a, button, input, select, textarea, label, summary, [role="button"], [data-go], [contenteditable="true"]')) return true;
+    return getComputedStyle(t).cursor === 'pointer';
+  }
+  W.addEventListener('click', function (e) {
+    if (!e.isTrusted || !presenting(e.target) || hot(e.target)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    moved = true;
+    var r = frame.getBoundingClientRect();
+    step(e.clientX < r.left + r.width * 0.25 ? -1 : 1); show();
+  }, true);
+  var wheelAt = 0, touch = null;
+  W.addEventListener('wheel', function (e) {
+    if (!presenting(e.target) || e.ctrlKey || Math.abs(e.deltaY) < 8) return;
+    e.stopImmediatePropagation();
+    if (Date.now() - wheelAt < 450) return;
+    wheelAt = Date.now(); moved = true; step(e.deltaY > 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
+  W.addEventListener('touchstart', function (e) { touch = presenting(e.target) && e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { capture: true, passive: true });
+  W.addEventListener('touchend', function (e) {
+    if (!touch) return;
+    var x = e.changedTouches[0].clientX - touch[0], y = e.changedTouches[0].clientY - touch[1];
+    touch = null;
+    if (Math.abs(x) < 50 || Math.abs(x) < Math.abs(y) * 1.5) return;
+    moved = true; step(x < 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });
@@ -1292,6 +697,60 @@ slides.forEach((s, i) => {
     if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
     if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
   });
+
+  /* 화면 낭독기. 장마다 번호와 제목을 읽고, 이름 없는 차트에는 장 제목과 차트 속 글자를 이름으로 붙인다. */
+  function name() {
+    var l = slides();
+    l.forEach(function (s, i) {
+      var h = s.querySelector('h1, h2, [data-hd="title"]');
+      var title = (h ? h.innerText || h.textContent : s.getAttribute('data-title') || '').replace(/\s+/g, ' ').trim();
+      s.setAttribute('role', 'group');
+      s.setAttribute('aria-roledescription', window.slWord.slide);
+      if (!s.hasAttribute('aria-label') && !s.hasAttribute('aria-labelledby')) s.setAttribute('aria-label', (i + 1) + ' / ' + l.length + (title ? ', ' + title : ''));
+      var W0 = s.clientWidth * s.clientHeight;
+      Array.prototype.forEach.call(s.querySelectorAll('svg'), function (g) {
+        if (g.closest('[role="img"]') || (g.parentElement && g.parentElement.closest('svg'))) return;
+        var words = Array.prototype.map.call(g.querySelectorAll('text'), function (t) { return t.textContent.trim(); }).filter(Boolean);
+        var r = g.getBoundingClientRect();
+        if (words.length < 3 || r.width * r.height < W0 * 0.03) { if (!words.length && !g.hasAttribute('aria-label')) g.setAttribute('aria-hidden', 'true'); return; }
+        if (g.hasAttribute('aria-label') || g.closest('[aria-hidden="true"]') && g.closest('[aria-hidden="true"]') !== g) return;
+        g.removeAttribute('aria-hidden');
+        g.setAttribute('role', 'img');
+        g.setAttribute('aria-label', (title ? title + '. ' : '') + window.slWord.chart + words.join(', ').slice(0, 600));
+      });
+    });
+  }
+  W.addEventListener('load', function () { setTimeout(name, 0); });
+  /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  function fitTitles() {
+    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    slides().forEach(function (s) {
+      if (s.hasAttribute('data-hd-skip')) return;
+      var h = s.querySelector('[data-hd="title"]');
+      if (!h || !h.getClientRects().length) return;
+      var under = [s.querySelector('[data-hd="sub"]'), s.querySelector('[data-hd="body"]')].filter(function (e) {
+        return e && e.getClientRects().length && e.textContent.trim();
+      })[0];
+      var S = s.getBoundingClientRect(), W = S.width;
+      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      function bad() {
+        var b = box(h);
+        if (b.right > S.right - pad + 2) return true;
+        return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
+      }
+      if (!bad()) return;
+      var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
+      h.style.whiteSpace = 'normal';
+      h.style.lineHeight = '1.2';
+      h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
+      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+    });
+  }
+  function tidy() { try { fitTitles(); name(); } catch (e) {} }
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });
+  W.addEventListener('beforeprint', function () { setTimeout(fitTitles, 0); });
 
   function sync() {
     var l = scrollOn ? list : slides(), c = 0;

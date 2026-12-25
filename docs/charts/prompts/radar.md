@@ -73,13 +73,14 @@
   - {} 대 {}
   - {}승 {}패
   - 베어 나간 만큼 {} 뒤짐
-  - 원은 {}의 {}
+  - 원의 둘레가 {}의 {}
   - 점수
   - 줄여 적은 이름: {}, {}
   - 출처
   - 튀어나온 만큼 {} 앞섬
   - 평균 {}
   - 한 겹이 {}, 작은 숫자는 {} 대 {}
+  - 항목
 - 이 밖에 그리는 코드 안의 따옴표에 든 한글(자료 없음, 확인 필요, 목표, 평균, 기타 등)도 내 데이터에서 나올 만하면 words에 더한다. 완성 HTML을 열어 볼 수 있으면 브라우저 콘솔의 "words에 없는 말"이 비었는지 보고, 남은 말을 더한다.
 - 시점은 2026-09나 2026-09-01처럼 적고 words에 "{}월", "{}월 {}일"을 그 언어의 표기로 넣는다. 영어는 "1월": "Jan", "1월 {}일": "Jan {}"부터 "12월": "Dec", "12월 {}일": "Dec {}"까지 달마다 따로 넣는다. "'{}.{}월"이 목록에 있으면 "'{}.1월": "Jan '{}"처럼 넣는다.
 - 글꼴은 코드가 lang을 보고 고른다. 일본어는 "Noto Sans JP", 중국어 간체는 "Noto Sans SC"가 앞에 서고 시스템 글꼴이 뒤를 받친다. Pretendard에는 이 언어의 한자가 없으니 앞에 두지 않는다. 바깥 글꼴 파일은 불러오지 않는다.
@@ -308,7 +309,7 @@ function coin(c) {
   const long = Math.max(...axes.map(a => Math.min(textWidth(a, 14, 800), small ? 78 : 160))), R = Math.min(w / 2 - (small ? long * .62 : long + 14), h / 2 - 44), cx = w / 2, cy = h / 2, ring = R * (up ? .62 : .96), k = Math.min(up ? (R * R - ring * ring) / 2 / ring / up : Infinity, down ? ring * .36 / down : Infinity), rad = d => Math.sqrt(Math.max(0, ring * ring + 2 * ring * k * d)), n = axes.length, turn = Math.PI * 2 / n, at = (r, t) => [cx + Math.cos(t) * r, cy + Math.sin(t) * r], win = list.filter(t => t.d > 0).length, loss = list.filter(t => t.d < 0).length, avg = +(total(list.map(t => t.d)) / n).toFixed(1);
   if (R < 60) return null;
   const wedge = (r0, r1, a, b, fill, stroke, label) => { const [p, q, s, t] = [at(r1, a), at(r1, b), at(r0, b), at(r0, a)], f = v => v.map(z => z.toFixed(1)).join(' '), arc = (r, dir, z) => `A${r.toFixed(1)} ${r.toFixed(1)} 0 0 ${dir} ${f(z)}`; return `<path d="M${f(p)}${arc(r1, 1, q)}L${f(s)}${arc(r0, 0, t)}Z" fill="${fill}" stroke="${stroke}" stroke-width="1.2"${tip(label)}/>`; }, unit = [1, 2, 5, 10, 20].find(q => q * k >= 5) ?? 50;
-  c.key(['sand', `원은 ${ss[0]}의 점수`], win && ['red', `튀어나온 만큼 ${ss[1]} 앞섬`], loss && ['none', `베어 나간 만큼 ${ss[1]} 뒤짐`], ['note', `한 겹이 ${num(unit, u)}, 작은 숫자는 ${ss[1]} 대 ${ss[0]}`]);
+  c.key(['sand', `원의 둘레가 ${ss[0]}의 점수`], win && ['red', `튀어나온 만큼 ${ss[1]} 앞섬`], loss && ['none', `베어 나간 만큼 ${ss[1]} 뒤짐`], ['note', `한 겹이 ${num(unit, u)}, 작은 숫자는 ${ss[1]} 대 ${ss[0]}`]);
   let out = `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${ring.toFixed(1)}" fill="${K.sand}" stroke="${K.ink}" stroke-width="1.6"/>`;
   list.forEach((t, i) => {
     const mid = -Math.PI / 2 + turn * i, [a, b] = [mid - turn * .43, mid + turn * .43], r = rad(t.d), label = `${t.a}|${ss[1]} ${num(t.q, u)}, ${ss[0]} ${num(t.p, u)}`, [r0, r1] = [Math.min(ring, r), Math.max(ring, r)];

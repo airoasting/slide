@@ -33,6 +33,16 @@ Open the three covers in the browser (`open` on macOS). List the names, one line
 3. Match the number of slides to the story, not to the sample. Repeat a layout when there is more to say, and cut slides that have nothing to say.
 4. When no layout fits a message, draw a new one in the same visual language (§5) and keep going without asking.
 
+### Step 5.4. Deck language
+
+Write the deck in the language the user asks for, or, if they do not say, the language they wrote their content in. The templates are Korean samples; keep one design and change only the language. The site prompts carry the same rule in `scripts/build-prompts.mjs`; change both together.
+
+1. Translate everything visible, including the words the scripts make (units, particles, dates, `목표`), `<title>` and `aria-label`. Set `<html lang>`. Search the finished file for leftover Hangul.
+2. Skip Step 5.5 for decks that are not Korean. English headlines are short sentences in sentence case with no period. Japanese report headlines end in a noun or a plain verb; spoken decks use です・ます.
+3. Pretendard has no Chinese characters. Use `Noto Sans JP` for Japanese and `Noto Sans SC` for Simplified Chinese, with system fallbacks.
+4. Keep the user's currency. When the unit name changes, recompute the value, the size of one mark, the ticks and the maximum (`1,200억 원` is `KRW 120 billion`).
+5. English runs longer. Cut words, never the font size.
+
 ### Step 5.5. Korean copy gate (before assembling HTML)
 
 Run this on the final content (headlines, subtitles, body copy) **before** you paste anything into the template HTML. Fixing copy after assembly changes character counts and breaks layouts.
@@ -45,9 +55,9 @@ Five rules. Canonical source: the `korean` skill's `references/korean-rules.md` 
 4. **No metaphor subjects.** Not `갈림길은`, `주범은`, `열쇠는`, `분수령은`, `승부처는`. Write `원인은`, `차이는`, `조건은`.
 5. **No coinages.** Not `앱화`, `잔차`. Spell it out.
 
-One sentence ending per deck: headlines end in `~함` / `~임` (개조식, e.g. `매출은 전년 대비 5.9% 증가함`, `인건비 비중이 3분기 연속 하락함`). Body sentences use the same ending; labels and card titles are noun phrases. On content slides the subtitle under the headline is a noun phrase, never a sentence: it names what is shown, in which unit, as of when (e.g. `제품군별 3개년 기여 이익(억 원, 2026~2028년)`). A sentence such as `기여는 첫해 −12억 원임` does not go in the subtitle; move it into the content area as a note or summary line. The headline sits at the top of the header block and the subtitle sits just above the content area (a fixed 44 to 52px gap at 1600×900), because the subtitle titles the content. Within a deck every content slide puts the headline and the subtitle at the same positions and starts and ends the content area at the same vertical lines (templates mark them with `data-hd="title"`, `data-hd="sub"`, `data-hd="body"`; cover and divider slides carry `data-hd-skip`). Use `~습니다` only when the user explicitly asks for it, with one exception: words a person actually says (letter body, direct quotes, apologies, thanks and closing greetings) are written in polite `~습니다` (`감사합니다`, not `감사함`). Every deck, including playful or retro designs, uses a professional reporting tone: no slang, exclamation marks, puns or sentimental lines; state subject, number and comparison (canonical rules: `references/content-rules.md` §4.7). The deck title on the cover is a noun phrase, never a sentence (e.g. `구매 혁신 전략`, `2026년 3분기 사업 리뷰`); put the cover's claim in the cover subtitle as a `~함`/`~임` sentence. The cover subtitle is the one place for a sentence under a title; it never ends in commentary such as `~한 상황임`, `~하는 추세임`, `~양상임`. Numbers, units, proper nouns and sources stay exactly as the user gave them.
+One sentence ending per deck (exception: `keynote-mono`, `vista-cinema` and `townhall-letter` are spoken decks and use 합니다체 throughout). Headlines end in `~함` / `~임` (개조식, e.g. `매출은 전년 대비 5.9% 증가함`, `인건비 비중이 3분기 연속 하락함`). Body sentences use the same ending; labels and card titles are noun phrases. On content slides the subtitle under the headline is a noun phrase, never a sentence: it names what is shown, in which unit, as of when (e.g. `제품군별 3개년 기여 이익(억 원, 2026~2028년)`). A sentence such as `기여는 첫해 −12억 원임` does not go in the subtitle; move it into the content area as a note or summary line. The headline sits at the top of the header block and the subtitle sits just above the content area (a fixed 44 to 52px gap at 1600×900), because the subtitle titles the content. Within a deck every content slide puts the headline and the subtitle at the same positions and starts and ends the content area at the same vertical lines (templates mark them with `data-hd="title"`, `data-hd="sub"`, `data-hd="body"`; cover and divider slides carry `data-hd-skip`). Use `~습니다` only when the user explicitly asks for it, with one exception: words a person actually says (letter body, direct quotes, apologies, thanks and closing greetings) are written in polite `~습니다` (`감사합니다`, not `감사함`). Every deck, including playful or retro designs, uses a professional reporting tone: no slang, exclamation marks, puns or sentimental lines; state subject, number and comparison (canonical rules: `references/content-rules.md` §4.7). The deck title on the cover is a noun phrase, never a sentence (e.g. `구매 혁신 전략`, `2026년 3분기 사업 리뷰`); put the cover's claim in the cover subtitle as a `~함`/`~임` sentence. The cover subtitle is the one place for a sentence under a title; it never ends in commentary such as `~한 상황임`, `~하는 추세임`, `~양상임`. Numbers, units, proper nouns and sources stay exactly as the user gave them.
 
-No page numbers inside slides (no `04 / 10`, no chapter numbers that mirror slide order, no fake timecodes, version or issue numbers); the page count shows only in the control bar at bottom right. Refer to other slides by chapter name. All text uses Pretendard only; build hierarchy with weight and size, and set `font-variant-numeric: tabular-nums` on table and metric numbers.
+No page numbers inside slides (no `04 / 10`, no chapter numbers that mirror slide order, no fake timecodes, version or issue numbers); the page count shows only in the control bar at bottom right. Refer to other slides by chapter name. All text uses Pretendard only (Step 5.4 covers Japanese and Chinese); build hierarchy with weight and size, and set `font-variant-numeric: tabular-nums` on table and metric numbers.
 
 Measure it: `python3 ~/.claude/skills/korean/scripts/count-patterns.py <deck.html>`, or before assembly pipe the copy as text with `--genre slide`, prefixing every headline line with `#` (lines without `#` count as body). Target: zero gate violations (two-clause headline, headline over 40 chars, body sentence over 60, personification, metaphor subject) and zero 치명. Coinage candidates are a reference signal you check by eye. Fix the three worst lines it prints, re-measure, and include the score plus the three worst lines as before → after pairs in your final message. If 치명 remain after two passes, or the user asks for it, invoke the `korean` skill with "슬라이드 카피 윤문" for the full BLACK + four-critic pass.
 
@@ -153,6 +163,23 @@ Data decks fail when every insight gets the same bar chart and nothing tells the
 4. **Charts the template lacks are allowed.** Draw them in inline SVG or HTML/CSS with the template's color variables, fonts, stroke widths, label sizes and axis/grid style. No new colors. The one allowed library is the bundled chart catalog (`docs/charts/index.json`, rules in `references/chart-rules.md`), and only where its card fits the template.
 5. **One accent.** Give the accent color only to the value (or group) that carries the conclusion; everything else stays in the template's neutrals.
 6. **Titles state the conclusion.** Units go on the axis or legend, the source at the bottom of the slide.
+7. **Keep the template's own measuring device.** Each template reads values in one signature way (water level, door angle, drawer depth). Put changes, before/after and schedules on that device as its `prompt.md` describes instead of falling back to plain bars. This outranks rule 3. Rescale the unit (what one cell is worth) to the user's numbers and print it on the slide.
+
+### 5.2 Honest content and rough input
+
+The Korean bundles carry these as §0.2 and §0.3 (`scripts/build-prompts.mjs`). Change both together.
+
+- Claim only what the data shows. Without a control group write "함께 나타난 변화", not "원인". Label targets, forecasts and assumptions as such.
+- Say bad news on slide 1 or 2, with the response and the deadline beside it.
+- Recompute totals and shares. When rises and falls mix, the denominator of a contribution is the sum of the same-direction items, and the slide says so.
+- A blank is "자료 없음", never 0. Leave it out of totals and say so in a note.
+- A deck that asks for money shows amount, gain, payback and the bad case on one slide. The last headline says by when, what and how much.
+- Speaking to employees, residents, applicants or customers: use 합니다체 in any template. For layoffs, accidents and apologies strip the decoration.
+- The user's slide count beats the template's range. One slide means no cover: conclusion, one visual, two or three numbers, one request.
+- Negative values go below the zero line. Losses are shown as a gap in won, not an achievement rate. Recompute scales and tick steps from the maximum.
+- Mixed currencies: show the original and the converted value side by side with the rate. No rate given, no conversion.
+- A brand color goes only where the accent was, and must keep 4.5:1 for body text (3:1 for large text).
+- Before finishing, search for leftover example names, dates and Korean words inside the drawing functions and `aria-label`.
 
 ---
 

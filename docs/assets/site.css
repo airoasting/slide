@@ -178,6 +178,9 @@ body[data-world="chart"] .chip.is-active { background: var(--chart); border-colo
 .card-name { margin-top: 10px; font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; }
 .card-meta { margin-top: 4px; font-size: 15px; font-weight: 500; color: var(--muted); }
 .card-tagline { margin-top: 8px; font-size: 16px; line-height: 1.55; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+/* 못 찾았을 때 권하는 템플릿과 단추 */
+.empty-near .chip { margin: 14px 4px 0; }
+.empty > .btn { display: flex; width: max-content; margin: 22px auto 0; }
 .empty { grid-column: 1 / -1; padding: 72px 0; text-align: center; font-size: 18px; color: var(--muted); }
 
 /* ---------- 메인 끝의 차트 안내 ---------- */
@@ -218,11 +221,21 @@ body[data-world="chart"] .chip.is-active { background: var(--chart); border-colo
 .modal-shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; box-shadow: 0 0 0 2px var(--ink); background: var(--paper-dk); }
 .modal-shot-caption { margin-top: 8px; font-size: 14px; color: var(--muted); }
 .modal-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: clamp(24px, 4vw, 44px); }
+.modal-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: stretch; }
+.modal-wide h4 { grid-column: 1 / -1; }
 .modal-meta h4 { font-size: 15px; color: var(--slide-hot); }
+.modal-fit { padding-top: 0; padding-bottom: 28px; }
+.modal-fit > :only-child { grid-column: 1 / -1; }
+.modal-near { display: block; width: 100%; margin-top: 8px; padding: 10px 12px; border: 2px solid var(--ink, #1a1a1a); background: none; color: inherit; font: inherit; font-size: 15px; line-height: 1.5; text-align: left; cursor: pointer; }
+.modal-near strong { display: block; font-size: 16px; }
+.modal-near:hover, .modal-near:focus-visible { background: rgb(0 0 0 / .05); }
+a.modal-near { text-decoration: none; }
+.modal-link { padding: 0; border: 0; border-bottom: 2px solid currentColor; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.modal-lead { display: none; }
 .modal-meta p { margin-top: 6px; font-size: 16px; line-height: 1.6; }
 .prompt-body { border-top: 2px solid var(--ink); max-height: 52vh; overflow: auto; background: var(--paper-dk); }
 .prompt-pre { margin: 0; padding: 24px clamp(20px, 4vw, 44px); font: 500 14px/1.7 'Pretendard Variable', Pretendard, sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; }
-.copy-toast { position: fixed; left: 50%; bottom: 32px; z-index: 200; padding: 14px 24px; background: var(--ink); color: #fff; font-weight: 700; transform: translate(-50%, 90px); opacity: 0; transition: transform .4s var(--ease), opacity .3s; pointer-events: none; }
+.copy-toast { width: max-content; max-width: calc(100vw - 32px); position: fixed; left: 50%; bottom: 32px; z-index: 200; padding: 14px 24px; background: var(--ink); color: #fff; font-weight: 700; transform: translate(-50%, 90px); opacity: 0; transition: transform .4s var(--ease), opacity .3s; pointer-events: none; }
 .copy-toast.is-visible { transform: translate(-50%, 0); opacity: 1; }
 
 .guide-body { padding: 0 clamp(20px, 4vw, 44px) clamp(24px, 4vw, 44px); }
@@ -282,7 +295,13 @@ body[data-world="chart"] .chip.is-active { background: var(--chart); border-colo
   .filter-group { flex-direction: column; gap: 6px; }
   .filter-label { flex: none; line-height: 1.4; }
   .chip-row { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + var(--pad) * 2); margin-inline: calc(var(--pad) * -1); padding: 4px var(--pad); scrollbar-width: none; }
-  .modal-shots, .modal-meta { grid-template-columns: 1fr; }
+  .modal-shots, .modal-meta, .modal-wide { grid-template-columns: 1fr; }
+  .modal-head .modal-lead { display: block; width: calc(100% + 60px); max-width: none; aspect-ratio: 16 / 9; margin-top: 18px; box-shadow: 0 0 0 2px var(--ink); }
+  .modal-head .modal-actions { display: grid; grid-template-columns: 1fr 1fr; width: calc(100% + 60px); }
+  .modal-head .modal-actions .btn { justify-content: space-between; min-width: 0; gap: 4px; padding-inline: clamp(8px, 3.4vw, 14px); font-size: clamp(14px, 4.2vw, 16px); white-space: nowrap; }
+  .modal-head .modal-actions .btn svg { flex: none; }
+  .modal-head .modal-actions .btn[download] svg { display: none; }
+  .modal-shot:first-child { display: none; }
 }
 @media (max-width: 440px) { .worlds a { padding: 0 6px; } .worlds a span { display: none; } }
 @media (max-width: 380px) { .worlds a i { display: none; } }

@@ -1,24 +1,25 @@
 <!doctype html>
+<!-- 직접 고칠 때: 글은 화면에 보이는 문장을 찾아 바꾼다. 제목은 40자까지다. 차트 숫자는 DATA에서 바꾸고, 제목과 부제의 숫자는 따로 바꾼다. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>포스터형 피치 - AI ROASTING</title>
+<title>채용 설명회 - 나들목케어</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
 /* 색: 녹청 조판대, 크림 활자면, 어두운 활자 몸통, 살구 강조 하나 */
-:root { --bed: #00514E; --sheet: #F7EFD9; --face: #FFFAEB; --shoulder: #E6DABA; --shank: #003331; --shank-deep: #001D1C; --ink: #00312F; --peach: #FFAE7A; --peach-edge: #EC935A; --quad: #0C6662; --dim-bed: #C3DAD1; --dim-sheet: #3F5F5B; --u: calc(100cqw / 1600); --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+:root { --bed: #00514E; --sheet: #F7EFD9; --face: #FFFAEB; --shoulder: #E6DABA; --shank: #003331; --shank-deep: #001D1C; --ink: #00312F; --peach: #FFAE7A; --peach-edge: #EC935A; --quad: #0C6662; --dim-bed: #C3DAD1; --dim-sheet: #3F5F5B; --u: calc(100cqw / 1600); --font: 'Pretendard Variable', Pretendard, SL Malgun, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
 body { background: var(--bed); color: var(--sheet); font-family: var(--font); font-variant-numeric: tabular-nums; word-break: keep-all; overflow: hidden; }
 .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; overflow: hidden; background: var(--bed); color: var(--sheet); --dim: var(--dim-bed); --hair: #3D7F7A; --low: var(--quad); --low-side: #003E3B; }
 .slide.active { opacity: 1; visibility: visible; }
 .slide.on-sheet { background: var(--sheet); color: var(--ink); --dim: var(--dim-sheet); --hair: #B9AE8D; --low: #E4D8B6; --low-side: #B5A880; }
 /* 머리와 바닥글: 본문 장 공통 위치 */
-.stamp { position: absolute; left: 5cqw; top: 2.9cqh; font-size: 0.95cqw; line-height: 1.3; font-weight: 600; color: var(--dim); }
+.stamp { position: absolute; left: 5cqw; top: 2.9cqh; font-size: 1cqw; line-height: 1.3; font-weight: 600; color: var(--dim); }
 .claim { position: absolute; left: 5cqw; right: 5cqw; top: 6.9cqh; font-size: 2.95cqw; line-height: 1.15; font-weight: 800; letter-spacing: -0.028em; white-space: nowrap; }
 .scope { position: absolute; left: 5cqw; right: 5cqw; top: 15cqh; font-size: 1.5cqw; line-height: 1.3; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap; }
 .galley { position: absolute; left: 5cqw; right: 5cqw; top: 23.8cqh; height: 66cqh; }
-.origin { position: absolute; left: 5cqw; bottom: 3.4cqh; font-size: 0.78cqw; line-height: 1.4; color: var(--dim); }
+.origin { position: absolute; left: 5cqw; bottom: 3.4cqh; font-size: 0.9cqw; line-height: 1.4; color: var(--dim); }
 /* 활자 한 개: 윗면은 요소 자신, 오른쪽과 아래 옆면은 가상 요소 */
 .sort { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); margin: 0 calc(var(--d) * var(--u)) calc(var(--d) * var(--u)) 0; background: var(--face); color: var(--ink); font-size: calc(var(--f) * var(--u)); line-height: 1; font-weight: 900; font-style: normal; letter-spacing: -0.04em; white-space: nowrap; }
 .sort::before { content: ""; position: absolute; left: 100%; top: 0; width: calc(var(--d) * var(--u)); height: 100%; background: var(--shank-deep); transform: skewY(45deg); transform-origin: 0 0; }
@@ -38,6 +39,7 @@ body { background: var(--bed); color: var(--sheet); font-family: var(--font); fo
 .say { font-size: calc(var(--s) * var(--u)); line-height: 1.35; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; }
 .say.hv { font-weight: 800; }
 .say.dm { color: var(--dim); }
+.say.on { background: var(--sheet); padding-right: 0.15em; line-height: 1.2; }
 .say.mid { transform: translateX(-50%); text-align: center; }
 .say.end { transform: translateX(-100%); text-align: right; }
 .lead { position: absolute; background: var(--hair); left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h, 2) * var(--u)); }
@@ -47,22 +49,19 @@ body { background: var(--bed); color: var(--sheet); font-family: var(--font); fo
 .forme .word { position: absolute; inset: 0; font-size: inherit; }
 .forme .bill { position: absolute; left: calc(var(--u) * 1216); top: calc(var(--u) * 474); width: calc(var(--u) * 376); }
 .bill .set + .set { margin-top: calc(var(--u) * 6); }
-.bill .maker { font-size: 1.5cqw; font-weight: 800; line-height: 1.3; }
-.bill .gist { font-size: 1.25cqw; font-weight: 700; line-height: 1.45; letter-spacing: -0.015em; margin: calc(var(--u) * 12) 0 calc(var(--u) * 26); }
-.bill .day { font-size: 1.05cqw; font-weight: 600; line-height: 1.5; color: var(--dim); margin-top: calc(var(--u) * 22); }
-/* 성장 기둥: 윗면은 활자면, 앞면 길이가 값 */
-.shaft { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); background: linear-gradient(90deg, #00524E, #003F3C 22%, var(--shank) 100%); }
-.shaft::before { content: ""; position: absolute; left: 100%; top: 0; width: calc(var(--d) * var(--u)); height: 100%; background: var(--shank-deep); transform: skewY(-45deg); transform-origin: 0 0; }
-.shaft .nick { position: absolute; left: 0; right: 0; bottom: calc(var(--n) * var(--u)); height: calc(var(--u) * 7); background: var(--shank-deep); border-bottom: calc(var(--u) * 1.5) solid #2C7A75; }
-.crown { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--d) * var(--u)); background: var(--face); border: calc(var(--u) * 1.5) solid var(--ink); transform: skewX(-45deg); transform-origin: 0 100%; display: flex; align-items: center; justify-content: center; }
-.crown.peach { background: var(--peach); }
-.crown > b { transform: skewX(45deg); font-size: calc(var(--u) * 47); line-height: 1; font-weight: 900; letter-spacing: -0.03em; color: var(--ink); }
+.bill .maker { overflow-wrap: anywhere; font-size: 1.5cqw; font-weight: 800; line-height: 1.3; }
+.bill .gist { font-size: 1.25cqw; font-weight: 700; line-height: 1.45; letter-spacing: -0.015em; margin: calc(var(--u) * 10) 0 calc(var(--u) * 16); }
+.bill .day { font-size: 1.125cqw; font-weight: 600; line-height: 1.5; color: var(--dim); margin-top: calc(var(--u) * 14); }
 /* 마무리: 큰 활자 네 개가 왼쪽 절반을 채우므로 글과 출처는 x 800에서 시작 */
 .plea .origin { left: 50cqw; }
 .finis { position: absolute; font-size: 2.95cqw; font-weight: 800; line-height: 1.25; letter-spacing: -0.028em; left: calc(var(--u) * 800); top: calc(var(--u) * 52); }
-@media print { html, body { height: auto; overflow: visible; background: none; } .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1; visibility: visible; break-after: page; break-inside: avoid; } .slide:last-child { break-after: auto; } }
+@media print { html, body { height: auto; overflow: visible; } .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1; visibility: visible; break-after: page; break-inside: avoid; } .slide:last-child { break-after: auto; } }
 </style>
 <style id="sl-169">
+  /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @media (max-height: 500px) { html.sl-scroll { --sl-pad: 4px !important; } }
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
      슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
   html, body { height: 100%; }
@@ -104,7 +103,7 @@ body { background: var(--bed); color: var(--sheet); font-family: var(--font); fo
   function fit() {
     var w = root.clientWidth || innerWidth, h = innerHeight;
     var k = Math.min(w / 1600, h / 900);
-    var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+    var side = lim(12, w * 0.04, 56), pad = h < 500 ? 4 : lim(16, w * 0.04, 56);
     var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
     root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
     root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
@@ -113,275 +112,109 @@ body { background: var(--bed); color: var(--sheet); font-family: var(--font); fo
   addEventListener('resize', fit);
 })();
 </script>
+<style id="sl-lang">
+  /* 다른 언어 (slide-library 공통). <html lang>을 ja나 zh-CN으로 바꾸면 한자가 있는 글꼴과 그 언어의 줄바꿈을 쓴다. */
+  .sl-frame:lang(ja), .sl-frame:lang(ja) * { font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif !important; word-break: normal !important; line-break: strict; }
+  .sl-frame:lang(zh), .sl-frame:lang(zh) * { font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif !important; word-break: normal !important; line-break: strict; }
+  @supports (word-break: auto-phrase) { .sl-frame:lang(ja), .sl-frame:lang(ja) * { word-break: auto-phrase !important; } }
+</style>
+<script id="sl-lang-js">
+/* 조작 바와 화면 낭독기의 말 (slide-library 공통). <html lang>을 따른다. */
+window.slWord = (function () {
+  var all = {
+    ko: { bar: '슬라이드 조작', prev: '이전 슬라이드', prevTip: '이전 (←)', next: '다음 슬라이드', nextTip: '다음 (→)', full: '전체화면', fullTip: '전체화면 (F)', slide: '슬라이드', chart: '차트 값: ' },
+    en: { bar: 'Slide controls', prev: 'Previous slide', prevTip: 'Previous (←)', next: 'Next slide', nextTip: 'Next (→)', full: 'Full screen', fullTip: 'Full screen (F)', slide: 'slide', chart: 'Chart values: ' },
+    ja: { bar: 'スライドの操作', prev: '前のスライド', prevTip: '前へ (←)', next: '次のスライド', nextTip: '次へ (→)', full: '全画面表示', fullTip: '全画面表示 (F)', slide: 'スライド', chart: 'グラフの値: ' },
+    zh: { bar: '幻灯片控制', prev: '上一张', prevTip: '上一张 (←)', next: '下一张', nextTip: '下一张 (→)', full: '全屏', fullTip: '全屏 (F)', slide: '幻灯片', chart: '图表数值: ' }
+  };
+  var lang = (document.documentElement.lang || 'ko').slice(0, 2), w = all[lang] || all.en;
+  if (lang !== 'ko') document.addEventListener('DOMContentLoaded', function () {
+    [['.sl-nav', 'bar'], ['.sl-nav-prev', 'prev', 'prevTip'], ['.sl-nav-next', 'next', 'nextTip'], ['.sl-fs-btn', 'full', 'fullTip']].forEach(function (a) {
+      var e = document.querySelector(a[0]);
+      if (!e) return;
+      e.setAttribute('aria-label', w[a[1]]);
+      if (a[2]) e.title = w[a[2]];
+    });
+  });
+  return w;
+})();
+</script>
 </head>
 <body>
 <div class="sl-frame">
 <section class="slide forme active" data-id="cover" data-hd-skip>
-  <h1 class="word" id="g-cover" aria-label="병원동행 구독제"></h1>
+  <h1 class="word" id="g-cover" aria-label="사람돕는 일자리"></h1>
   <div class="floor" aria-hidden="true"></div>
   <div class="bill">
     <p class="maker">나들목케어</p>
-    <p class="gist">직원 부모님의 병원 방문에<br>동행 매니저를 보내는 기업 복지 사업</p>
-    <div id="g-bill" role="img" aria-label="거점 병원 20곳, 확대 투자 제안"></div>
-    <p class="day">2027년 1월 13일(수) 투자사 설명회</p>
+    <p class="gist">어르신의 병원 방문을<br>처음부터 끝까지 함께하는 일</p>
+    <div id="g-bill" role="img" aria-label="매니저 40명 채용 설명회"></div>
+    <p class="day">2027년 1월 13일(수) 저녁 7시</p>
   </div>
 </section>
 <section class="slide on-sheet" data-id="summary">
-  <p class="stamp">나들목케어 | 2027년 투자 제안</p>
-  <h2 class="claim" data-hd="title">24억 원으로 거점 병원을 20곳까지 늘리는 제안임</h2>
-  <p class="scope" data-hd="sub">제안의 근거 수치 네 가지(2026년 실적과 2027년 계획)</p>
-  <div class="galley" data-hd="body" id="g-summary" role="img" aria-label="문제 56%, 원인 18분, 실적 6.5배, 요청 24억 원"></div>
-  <p class="origin">출처: 나들목케어 직장인 설문(2026년 9월, 1,200명), 이용 기록(2026년 1~12월, 3,240건), 2027년 사업 계획</p>
+  <p class="stamp">나들목케어 | 2027년 상반기 채용 설명회</p>
+  <h2 class="claim" data-hd="title">동행 매니저 40명을 정규직으로 채용합니다</h2>
+  <p class="scope" data-hd="sub">오늘 말씀드릴 네 가지(2026년 실적, 2027년 급여표와 채용 계획)</p>
+  <div class="galley" data-hd="body" id="g-summary" role="img" aria-label="경력 없이 시작한 비율 58%, 하루 중 동행 5시간, 첫해 월 급여 280만 원, 채용 인원 40명"></div>
+  <p class="origin">출처: 인사 기록(2026년 12월 31일), 근무 기록(2026년 10~12월), 2027년 급여표와 채용 계획</p>
 </section>
-<section class="slide " data-id="need">
-  <p class="stamp">나들목케어 | 2027년 투자 제안</p>
-  <h2 class="claim" data-hd="title">직장인 56%가 부모 병원 방문에 휴가를 사용함</h2>
-  <p class="scope" data-hd="sub">부모 병원 방문 때 쓴 방법의 비중(%, 최근 1년, 2026년 9월 기준)</p>
-  <div class="galley" data-hd="body" id="g-need" role="img" aria-label="연차 38%, 반차와 조퇴 18%, 형제와 지인 부탁 23%, 부모 혼자 방문 21%"></div>
-  <p class="origin">출처: 나들목케어 직장인 설문(2026년 9월 7~18일, 65세 이상 부모가 있는 직장인 1,200명, 주된 방법 1개 선택)</p>
+<section class="slide " data-id="people">
+  <p class="stamp">나들목케어 | 2027년 상반기 채용 설명회</p>
+  <h2 class="claim" data-hd="title">지금 일하는 매니저의 58%는 돌봄 경력 없이 시작했습니다</h2>
+  <p class="scope" data-hd="sub">재직 매니저의 입사 전 직업 비중(%, 150명, 2026년 12월 말)</p>
+  <div class="galley" data-hd="body" id="g-people" role="img" aria-label="돌봄 직종 42%, 판매와 서비스 26%, 사무 18%, 첫 직장 14%"></div>
+  <p class="origin">출처: 인사 기록(2026년 12월 31일 재직 매니저 150명, 입사 직전 직업 기준)</p>
 </section>
-<section class="slide on-sheet" data-id="cause">
-  <p class="stamp">나들목케어 | 2027년 투자 제안</p>
-  <h2 class="claim" data-hd="title">병원 방문 5.5시간 가운데 진료는 18분임</h2>
-  <p class="scope" data-hd="sub">병원 방문 1회의 단계별 소요 시간(분, 2026년 이용 3,240건 평균)</p>
-  <div class="galley" data-hd="body" id="g-cause" role="img" aria-label="이동 126분, 대기 114분, 진료 18분, 수납과 약국 72분"></div>
-  <p class="origin">출처: 나들목케어 이용 기록(2026년 1~12월, 집 출발부터 귀가까지)</p>
+<section class="slide on-sheet" data-id="day">
+  <p class="stamp">나들목케어 | 2027년 상반기 채용 설명회</p>
+  <h2 class="claim" data-hd="title">하루 9시간 가운데 5시간을 어르신과 함께합니다</h2>
+  <p class="scope" data-hd="sub">동행 매니저의 표준 하루(오전 9시 출근, 오후 6시 퇴근, 휴게 1시간 포함)</p>
+  <div class="galley" data-hd="body" id="g-day" role="img" aria-label="오전 동행 2시간 30분과 오후 동행 2시간 30분, 나머지는 준비, 휴게, 이동, 기록, 교육"></div>
+  <p class="origin">출처: 근무 기록(2026년 10~12월 평균, 하루 두 분을 모신 날 기준). 병원 사정에 따라 30분 안팎으로 달라집니다.</p>
 </section>
-<section class="slide " data-id="price">
-  <p class="stamp">나들목케어 | 2027년 투자 제안</p>
-  <h2 class="claim" data-hd="title">건당 요금은 연차 하루 비용의 51%임</h2>
-  <p class="scope" data-hd="sub">병원 방문 1회에 드는 비용의 방법별 비교(원, 2026년 12월 기준)</p>
-  <div class="galley" data-hd="body" id="g-price" role="img" aria-label="연차 하루 152,000원, 개인 동행 118,000원, 구독제 78,000원"></div>
-  <p class="origin">주: 구독 요금은 월 구독료를 이용 건수로 나눈 값임. 출처: 나들목케어 직장인 설문(평균 일 급여), 개인 동행 업체 5곳 가격 조사, 요금표</p>
+<section class="slide " data-id="seats">
+  <p class="stamp">나들목케어 | 2027년 상반기 채용 설명회</p>
+  <h2 class="claim" data-hd="title">3월에 24명, 5월에 16명이 네 지역에서 시작합니다</h2>
+  <p class="scope" data-hd="sub">지역별 채용 인원과 입사 달(명, 2027년 상반기 계획)</p>
+  <div class="galley" data-hd="body" id="g-seats" role="img" aria-label="서울 16명, 경기 12명, 부산 6명, 대전 6명, 합계 40명"></div>
+  <p class="origin">출처: 2027년 채용 계획(2027년 1월 8일 확정). 지원할 때 지역과 입사 달을 고를 수 있습니다.</p>
 </section>
-<section class="slide on-sheet" data-id="traction">
-  <p class="stamp">나들목케어 | 2027년 투자 제안</p>
-  <h2 class="claim" data-hd="title">4분기 이용 건수는 1분기의 6.5배임</h2>
-  <p class="scope" data-hd="sub">분기별 이용 건수와 분기 말 계약 기업 수(건, 곳, 2026년)</p>
-  <div class="galley" data-hd="body" id="g-traction" role="img" aria-label="1분기 240건, 2분기 510건, 3분기 930건, 4분기 1,560건"></div>
-  <p class="origin">출처: 나들목케어 이용 기록과 계약 대장(2026년 12월 31일 기준)</p>
+<section class="slide on-sheet" data-id="growth">
+  <p class="stamp">나들목케어 | 2027년 상반기 채용 설명회</p>
+  <h2 class="claim" data-hd="title">여섯째 달이면 한 달에 40건을 혼자 맡습니다</h2>
+  <p class="scope" data-hd="sub">입사 뒤 한 달 동행 건수와 선배가 함께 가는 건수(건, 2026년 입사자 평균)</p>
+  <div class="galley" data-hd="body" id="g-growth" role="img" aria-label="첫 달 8건, 둘째 달 18건, 넷째 달 30건, 여섯째 달 40건. 선배 동석은 8건에서 0건으로 감소"></div>
+  <p class="origin">출처: 근무 기록(2026년 입사자 62명 평균). 40건 = 하루 두 분 × 한 달 20일</p>
 </section>
-<section class="slide " data-id="unit">
-  <p class="stamp">나들목케어 | 2027년 투자 제안</p>
-  <h2 class="claim" data-hd="title">2인 배정으로 건당 이익을 1만 7천 원까지 높이는 계획임</h2>
-  <p class="scope" data-hd="sub">이용 1건의 요금과 비용 구성(원, 2026년 4분기 실적과 2027년 4분기 목표)</p>
-  <div class="galley" data-hd="body" id="g-unit" role="img" aria-label="건당 이익 7,000원에서 17,000원으로 증가"></div>
-  <p class="origin">출처: 나들목케어 관리회계(2026년 4분기), 2027년 사업 계획</p>
+<section class="slide " data-id="pay">
+  <p class="stamp">나들목케어 | 2027년 상반기 채용 설명회</p>
+  <h2 class="claim" data-hd="title">첫해 연봉은 3,360만 원, 5년 차는 4,680만 원입니다</h2>
+  <p class="scope" data-hd="sub">동행 매니저의 연차별 연봉(만 원, 세전, 2027년 급여표)</p>
+  <div class="galley" data-hd="body" id="g-pay" role="img" aria-label="첫해 3,360만 원, 3년 차 3,960만 원, 5년 차 4,680만 원"></div>
+  <p class="origin">출처: 2027년 급여표. 3년 차는 선임, 5년 차는 파트장으로 승진했을 때의 금액입니다.</p>
 </section>
-<section class="slide " data-id="plan">
-  <p class="stamp">나들목케어 | 2027년 투자 제안</p>
-  <h2 class="claim" data-hd="title">2027년 안에 거점 병원 14곳을 추가하는 계획임</h2>
-  <p class="scope" data-hd="sub">지역별 거점 병원과 운영 시작 분기(곳, 분기 말 기준, 2027년)</p>
-  <div class="galley" data-hd="body" id="g-plan" role="img" aria-label="서울 8곳, 경기 6곳, 부산 3곳, 대전 3곳, 합계 20곳"></div>
-  <p class="origin">출처: 나들목케어 2027년 사업 계획(병원 협의 현황 2027년 1월 8일 기준)</p>
+<section class="slide on-sheet" data-id="slip">
+  <p class="stamp">나들목케어 | 2027년 상반기 채용 설명회</p>
+  <h2 class="claim" data-hd="title">첫해에는 한 달에 280만 원을 받습니다</h2>
+  <p class="scope" data-hd="sub">월 급여 구성(천 원, 세전, 첫해와 3년 차)</p>
+  <div class="galley" data-hd="body" id="g-slip" role="img" aria-label="첫해 월 급여 2,800천 원, 3년 차 3,300천 원, 첫해 유급휴가 18일"></div>
+  <p class="origin">출처: 2027년 급여표, 취업규칙(2027년 1월 1일 시행). 한 달을 모두 근무했을 때의 금액입니다.</p>
 </section>
-<section class="slide on-sheet" data-id="risk">
-  <p class="stamp">나들목케어 | 2027년 투자 제안</p>
-  <h2 class="claim" data-hd="title">2027년 4분기 계획은 손익분기점의 68%임</h2>
-  <p class="scope" data-hd="sub">분기 이용 건수와 손익분기점(건), 위험별 투자 집행 보류 기준</p>
-  <div class="galley" data-hd="body" id="g-risk" role="img" aria-label="손익분기점 10,000건 가운데 4분기 계획 6,800건"></div>
-  <p class="origin">주: 손익분기점 1만 건 = 분기 고정비 1억 7,000만 원 ÷ 건당 이익 1만 7,000원. 출처: 나들목케어 2027년 사업 계획, 사고 기록(2026년)</p>
+<section class="slide " data-id="hard">
+  <p class="stamp">나들목케어 | 2027년 상반기 채용 설명회</p>
+  <h2 class="claim" data-hd="title">첫해에 100명 중 14명이 그만두었습니다</h2>
+  <p class="scope" data-hd="sub">2025년 입사자의 1년 안 퇴사 인원과 이유, 그 뒤에 바꾼 점(명)</p>
+  <div class="galley" data-hd="body" id="g-hard" role="img" aria-label="2025년 입사자 100명 중 14명 퇴사, 86명 재직"></div>
+  <p class="origin">출처: 인사 기록과 퇴사 면담(2025년 입사자 100명, 입사 뒤 1년). 이유는 한 사람당 한 가지만 셌습니다.</p>
 </section>
-<section class="slide plea" data-id="ask" data-hd-skip>
-  <div id="g-ask" role="img" aria-label="24억 원. 매니저 채용과 교육 11억, 거점 운영 7억, 배정 시스템 4억, 예비비 2억"></div>
-  <h2 class="finis">1월 27일 투자 심의에서<br>24억 원 승인을 요청함</h2>
-  <p class="origin">출처: 나들목케어 2027년 사업 계획(투자금 집행 기간 2027년 3~12월)</p>
+<section class="slide plea" data-id="apply" data-hd-skip>
+  <div id="g-apply" role="img" aria-label="지원 마감 1월 31일. 접수 14일, 서류 검토 5일, 면접 5일, 결과 안내 3일"></div>
+  <h2 class="finis">1월 31일 밤 12시까지<br>지원서를 보내 주세요</h2>
+  <p class="origin">출처: 2027년 채용 계획. 설 연휴(2월 6~9일)에는 전형을 쉽니다.</p>
 </section>
 </div>
 <script>
-/* 차트 숫자는 모두 여기에 둔다. 글자 한 칸이 단위 하나다. */
-const DATA = {
-  cover: { rows: ['병원동행', '구독제'], lines: ['거점 병원 20곳', '확대 투자 제안'] },
-  summary: [
-    { n: '56%', head: '직장인 100명 중 56명이 휴가를 사용함', tail: '부모 병원 방문에 연차, 반차, 조퇴를 사용한 비율' },
-    { n: '18분', head: '한 번에 5.5시간이 들고 진료는 18분임', tail: '나머지 312분은 이동, 대기, 수납과 약국 시간' },
-    { n: '6.5배', head: '4분기 이용 건수는 1분기의 6.5배임', tail: '2026년 1분기 240건, 4분기 1,560건, 계약 기업 18곳' },
-    { n: '24억', head: '2027년 투자금 24억 원을 요청함', tail: '거점 병원 6곳에서 20곳으로 확대', key: true }
-  ],
-  need: { total: 1200, note: '휴가를 쓴 직장인', parts: [
-    { ch: '연', name: '연차 사용', pct: 38, leave: true }, { ch: '반', name: '반차, 조퇴', pct: 18, leave: true },
-    { ch: '부', name: '형제, 지인에게 부탁', pct: 23 }, { ch: '혼', name: '부모 혼자 방문', pct: 21 } ] },
-  cause: { cell: 6, unit: '분', rest: '이동, 대기, 수납과 약국 시간임', steps: [
-    { ch: '이', name: '이동', min: 126 }, { ch: '대', name: '대기', min: 114 },
-    { ch: '진', name: '진료', min: 18, key: true }, { ch: '수', name: '수납, 약국', min: 72 } ] },
-  price: { cell: 2000, rows: [
-    { name: '연차 하루', memo: '평균 일 급여', won: 152000 }, { name: '개인 동행', memo: '업체 5곳 평균', won: 118000 },
-    { name: '구독제', memo: '이용 1건 환산', won: 78000, key: true } ] },
-  traction: { memo: '계약 기업', memoUnit: '곳', rows: [ { q: '1분기', n: 240, firms: 4 }, { q: '2분기', n: 510, firms: 8 }, { q: '3분기', n: 930, firms: 13 }, { q: '4분기', n: 1560, firms: 18 } ],
-    facts: [ ['연간 이용', '{합계}건'], ['연간 매출', '2억 5,272만 원'], ['연장 대상 기업 12곳', '11곳 연장'] ] },
-  unit: { heads: ['2026년 4분기', '2027년 4분기 목표'], price: 78000, share: 40, costs: [
-    { name: '매니저 인건비', now: 50000, goal: 40000 }, { name: '교통비', now: 8000, goal: 8000 },
-    { name: '배정, 상담', now: 9000, goal: 9000 }, { name: '보험, 결제', now: 4000, goal: 4000 } ],
-    side: { name: '2인 배정 비율 목표', note: '같은 병원 이용자 2명을 매니저 1명이<br>맡는 배정임 (2026년 4분기 0%)', saving: '건당 인건비 절감액', proof: ['50,000원 × 40% × 1/2', '= 10,000원'] } },
-  plan: { base: '2026년 말', steps: ['1분기', '2분기', '3분기', '4분기'], rows: [ { area: '서울', now: 4, add: [1, 1, 1, 1] }, { area: '경기', now: 2, add: [1, 0, 2, 1] }, { area: '부산', now: 0, add: [0, 2, 0, 1] }, { area: '대전', now: 0, add: [0, 1, 1, 1] } ] },
-  risk: { cell: 1000, even: 10000, goal: 6800, goalName: '2027년 4분기 계획', after: '4분기 계획을 달성해도', loss: '분기 손실<br>5,440만 원', rules: [
-    { name: '이용 부족', now: '3분기 계획 5,400건', stop: '3,780건 미만이면 신규 거점 4곳 보류' },
-    { name: '2인 배정 지연', now: '6월 말 목표 20%', stop: '20% 미만이면 시스템 잔여 투자 보류' },
-    { name: '동행 중 사고', now: '2026년 3,240건 중 2건', stop: '1,000건당 1건을 넘으면 신규 배정 중지' } ] },
-  ask: { word: ['24', '억원'], useTitle: '투자금 사용 계획 (활자 1칸 = 1억 원)', nextTitle: '승인 후 일정 (2027년)', uses: [ { name: '매니저 채용, 교육', n: 11 }, { name: '거점 운영', n: 7 }, { name: '배정 시스템', n: 4 }, { name: '예비비', n: 2 } ],
-    next: [ ['1월 27일(수)', '투자 심의'], ['2월 17일(수)', '계약과 1차 납입'], ['3월 2일(화)', '신규 거점 2곳 운영'] ] }
-};
-
-/* 그리기 도구: 좌표와 크기는 1600×900 무대의 px 값이다. */
-const sum = a => a.reduce((p, c) => p + c, 0);
-const won = v => v.toLocaleString('en-US');
-const vars = o => Object.entries(o).map(([k, v]) => `--${k}:${v}`).join(';');
-/* 활자 한 개. w 폭, h 세로, d 옆면 두께, f 글자 크기. x와 y를 주면 그 자리에 놓는다. */
-function cast(ch, { x, y, w, h, d = 6, f = h * 0.7, look = '' }) {
-  const spot = x === undefined ? '' : ';' + vars({ x, y });
-  return `<b class="sort ${look}${spot && ' put'}" style="${vars({ w, h, d, f })}${spot}"><i>${ch}</i></b>`;
-}
-/* 큰 낱말 조판: 쉼표와 마침표는 좁은 활자(0.45배), 한글과 %는 넓은 활자(1.25배)로 짜고 빈칸은 공목으로 채운다. 글자가 활자면을 넘으면 폭에 맞춰 줄인다. */
-function compose(word, { x, y, w, h, d = 14, f = h * 0.8, gap = 4, look = 'big' }) {
-  let cx = x;
-  return [...word].map(ch => {
-    const slim = '.,'.includes(ch), broad = /[가-힣%]/.test(ch), cw = Math.round(w * (slim ? 0.45 : broad ? 1.25 : 1)), fit = slim ? f : Math.min(f, cw * (broad ? 0.94 : 1.3));
-    const piece = cast(ch === ' ' ? '' : ch, { x: cx, y, w: cw, h, d, f: fit, look: ch === ' ' ? 'quad' : look });
-    cx += cw + d + gap; return piece;
-  }).join('');
-}
-const say = (x, y, s, str, cls = '') => `<p class="say put ${cls}" style="${vars({ x, y, s })}">${str}</p>`;
-const lead = (x, y, w, h = 2) => `<span class="lead" style="${vars({ x, y, w, h })}"></span>`;
-const art = (h, body) => `<svg class="art" viewBox="0 0 1440 ${h}" aria-hidden="true">${body}</svg>`;
-const lay = (id, html) => { document.getElementById('g-' + id).innerHTML = html; };
-
-/* 01 표지 */
-(() => {
-  const { rows, lines } = DATA.cover;
-  lay('cover', rows.map((r, j) => [...r].map((ch, i) => cast(ch, { x: 18 + i * 395, y: 18 + j * 442, w: 363, h: 408, d: 28, f: 352, look: 'big' + (j ? ' peach' : '') })).join('')).join(''));
-  lay('bill', lines.map(l => `<div class="set">${[...l].map(ch => cast(ch === ' ' ? '' : ch, { w: 35, h: 52, d: 6, f: 31, look: ch === ' ' ? 'quad' : '' })).join('')}</div>`).join(''));
-  document.querySelector('.forme .floor').innerHTML = [0, 1, 2].map(i => cast('', { x: 1216 + i * 125, y: 788, w: 111, h: 78, d: 12, f: 1, look: 'quad' })).join('');
-})();
-
-/* 02 요약: 한 줄이 근거 하나 */
-lay('summary', DATA.summary.map((r, i) => {
-  /* 낱말이 길면 활자 폭을 줄여 오른쪽 문장(x 560)과 떼어 놓는다 */
-  const y = i * 150, units = sum([...r.n].map(ch => '.,'.includes(ch) ? 0.45 : /[가-힣%]/.test(ch) ? 1.25 : 1)), w = Math.min(112, Math.floor((536 - 18 * r.n.length) / units));
-  return compose(r.n, { x: 0, y, w, h: 112, d: 14, f: 96, look: 'big' + (r.key ? ' peach' : '') })
-    + say(560, y + 6, 38, r.head, 'hv') + say(560, y + 66, 22, r.tail, 'dm') + (i < 3 ? lead(0, y + 137, 1440) : '');
-}).join(''));
-
-/* 03 백 칸 조판: 한 칸이 1% */
-(() => {
-  const { total, note, parts } = DATA.need, cells = parts.flatMap(p => Array(p.pct).fill(p)), pct = sum(parts.filter(p => p.leave).map(p => p.pct));
-  const x0 = 872, y0 = 32, step = 53;
-  const wedge = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0H86L74 14H0Z" fill="#C9BD98"/><path d="M12 14H86V0Z" fill="#8FA49A"/><circle cx="43" cy="7" r="4" fill="#001D1C"/></g>`;
-  lay('need', art(594, `<rect x="840" y="8" width="600" height="592" fill="#001D1C"/><rect x="832" y="0" width="602" height="592" fill="#00302E" stroke="#6E9A92" stroke-width="2"/><rect x="860" y="22" width="546" height="542" fill="#004441" stroke="#001D1C" stroke-width="2"/>` + [900, 1090, 1280].map(x => wedge(x, 571, 0)).join('') + [68, 254, 440].map(y => wedge(1427, y, 90)).join(''))
-    + compose(pct + '%', { x: 0, y: 0, w: 208, h: 290, d: 24, f: 262, look: 'big peach' })
-    + say(0, 334, 26, `${note} ${won(total * pct / 100)}명`, 'hv')
-    + parts.map((p, i) => {
-      const x = (i % 2) * 400, y = 392 + (i >> 1) * 96;
-      return lead(x, y, 372) + cast(p.ch, { x, y: y + 20, w: 48, h: 48, d: 7, f: 34, look: p.leave ? 'peach' : '' }) + say(x + 72, y + 14, 22, p.name) + say(x + 72, y + 44, 20, `${p.pct}%, ${won(total * p.pct / 100)}명`, 'dm');
-    }).join('')
-    + cells.map((p, i) => cast(p.ch, { x: x0 + (i % 10) * step, y: y0 + Math.floor(i / 10) * step, w: 44, h: 44, d: 6, f: 30, look: p.leave ? 'peach' : '' })).join(''));
-})();
-
-/* 04 식자틀 한 줄: 한 칸이 6분 */
-(() => {
-  const { cell, unit, rest, steps } = DATA.cause, all = sum(steps.map(s => s.min)), key = steps.find(s => s.key), pitch = 1296 / (all / cell), top = 348;
-  let at = 64, pieces = '', marks = '';
-  steps.forEach(s => {
-    const n = s.min / cell, wide = n * pitch, up = s.key ? 34 : 0;
-    for (let k = 0; k < n; k++) pieces += cast(s.ch, { x: at + k * pitch, y: top - up, w: pitch - 4, h: 118 + up, d: 4, f: 18, look: s.key ? 'peach' : '' });
-    marks += say(at + wide / 2, top - 78 - up, 30, `${s.name} ${s.min}${unit}`, 'hv mid') + (s.key ? '' : lead(at + 2, top - 26, wide - 8, 3)); at += wide;
-  });
-  lay('cause', art(594, `
-    <path d="M0 316H50V474H1418V554H0Z" fill="#001D1C" transform="translate(10 10)"/>
-    <path d="M0 316H50V474H1418V554H0Z" fill="#0B6460"/><path d="M0 316H50V474H1418V484H40V326H0Z" fill="#4E968F"/>
-    <path d="M0 540H1418V554H0Z" fill="#003F3C"/>
-    <path d="M1366 330h52v144h-52z" fill="#0B6460"/><path d="M1366 330h9v144h-9z" fill="#4E968F"/><path d="M1418 340l10 10v134h-10z" fill="#001D1C"/>
-    <circle cx="1392" cy="512" r="25" fill="#F7EFD9" stroke="#00312F" stroke-width="3"/><path d="M1376 520l32-16" stroke="#00312F" stroke-width="7"/>
-    <g stroke="#CFE3DA" stroke-width="2">${Array.from({ length: all / cell + 1 }, (_, i) => `<path d="M${64 + i * pitch} 490v${i % 10 ? 10 : 20}"/>`).join('')}</g>
-    <g fill="#F7EFD9" font-size="16" font-weight="600" text-anchor="middle">${Array.from({ length: Math.floor(all / cell / 10) + 1 }, (_, i) => i * 10 * cell).map(m => `<text x="${64 + m / cell * pitch}" y="529">${m}${unit}</text>`).join('')}</g>`)
-    + compose(key.min + unit, { x: 0, y: 0, w: 176, h: 202, d: 20, f: 180, look: 'big peach' })
-    + say(700, -8, 64, `전체 ${all}${unit}의 ${(key.min / all * 100).toFixed(1)}%`, 'hv') + say(700, 98, 26, `나머지 ${all - key.min}${unit}은 ${rest}`) + say(700, 144, 22, `활자 1칸 = ${cell}${unit}, 전체 ${all / cell}칸`, 'dm')
-    + pieces + marks);
-})();
-
-/* 05 줄 길이 비교: 한 칸이 2,000원 */
-(() => {
-  const { cell, rows } = DATA.price, base = rows[0].won, key = rows.find(r => r.key), pitch = 1160 / (base / cell);
-  lay('price', rows.map((r, i) => {
-    const y = i * 202, n = r.won / cell;
-    let html = say(0, y + 20, 32, r.name, 'hv') + say(0, y + 68, 20, r.memo, 'dm');
-    for (let k = 0; k < n; k++) html += cast('', { x: 270 + k * pitch, y: y + 62, w: pitch - 4, h: 96, d: 4, f: 1, look: r.key ? 'peach' : '' });
-    return html + say(270, y, 40, won(r.won) + '원', 'hv') + (i < 2 ? lead(0, y + 184, i ? 800 : 1440) : '');
-  }).join('')
-    + compose(Math.round(key.won / base * 100) + '%', { x: 942, y: 384, w: 132, h: 178, d: 16, f: 160, look: 'big peach' })
-    + say(1188, 330, 22, `활자 1칸 = ${won(cell)}원`, 'dm'));
-})();
-
-/* 06 활자 기둥: 앞면 길이가 이용 건수 */
-(() => {
-  const { rows: q, memo, memoUnit, facts } = DATA.traction, all = won(sum(q.map(r => r.n))), times = q[q.length - 1].n / q[0].n, k = 400 / Math.max(...q.map(r => r.n)), floor = 500, step = 1000 / q.length, w = Math.min(164, step - 86), d = 72;
-  lay('traction', q.map((r, i) => {
-    const x = i * step, h = r.n * k, y = floor - h;
-    return `<div class="shaft" style="${vars({ x, y, w, h, d })}">${h > 90 ? [22, 38].map(n => `<span class="nick" style="--n:${n}"></span>`).join('') : ''}</div>`
-      + `<div class="crown ${i === q.length - 1 ? 'peach' : ''}" style="${vars({ x, y: y - d, w, d })}"><b${w < 164 ? ` style="font-size:calc(var(--u) * ${Math.round(w * 0.287)})"` : ''}>${won(r.n)}</b></div>`
-      + say(x, floor + 16, 26, r.q, 'hv') + say(x, floor + 54, 20, `${memo} ${r.firms}${memoUnit}`, 'dm');
-  }).join('') + lead(0, floor, 986, 4)
-    + compose((times.toFixed(1) + '배').replace('.0', ''), { x: 1040, y: 0, w: 87, h: 168, d: 16, f: 112, look: 'big peach' })
-    + facts.map(([a, b], i) => lead(1040, 236 + i * 118, 400) + say(1040, 252 + i * 118, 20, a, 'dm') + say(1040, 282 + i * 118, 36, b.replace('{합계}', all), 'hv')).join(''));
-})();
-
-/* 07 숫자 조판 표: 자릿수마다 활자 하나 */
-(() => {
-  const { heads, price, costs, share, side } = DATA.unit, left = k => price - sum(costs.map(c => c[k]));
-  const digits = (v, right, y, look) => { let x = right; return [...won(v)].reverse().map(ch => { const cw = ch === ',' ? 20 : 42; x -= cw + 9; return cast(ch, { x, y, w: cw, h: 52, d: 6, f: 42, look }); }).join(''); };
-  const rows = [{ name: '건당 요금', now: price, goal: price }, ...costs, { name: '건당 이익', now: left('now'), goal: left('goal'), key: true }], pitch = 91;
-  lay('unit', say(560, -4, 20, heads[0], 'dm end') + say(880, -4, 20, heads[1], 'dm end')
-    + rows.map((r, i) => {
-      const y = 44 + i * pitch;
-      return lead(0, y - 6, 880, r.key ? 5 : 2) + say(0, y + 20, r.key ? 32 : 28, r.name, r.key ? 'hv' : '') + digits(r.now, 560, y + 14, '') + digits(r.goal, 880, y + 14, r.key ? 'peach' : '');
-    }).join('')
-    + compose(share + '%', { x: 966, y: 0, w: 124, h: 214, d: 18, f: 160, look: 'big' })
-    + say(966, 254, 30, side.name, 'hv') + say(966, 304, 22, side.note)
-    + lead(966, 392, 474) + say(966, 410, 22, side.saving, 'dm') + say(966, 446, 36, side.proof[0], 'hv') + say(966, 500, 36, side.proof[1], 'hv'));
-})();
-
-/* 08 거점 조판: 한 칸이 병원 1곳 */
-(() => {
-  const { base, steps: names, rows: p } = DATA.plan, start = sum(p.map(r => r.now)), adds = names.map((_, k) => sum(p.map(r => r.add[k]))), pitch = 150;
-  /* 한 행의 칸 수는 가장 많은 지역에 맞춘다 */
-  const cols = Math.max(4, ...p.map(r => r.now + sum(r.add))), wide = 880 / cols;
-  let run = start;
-  const steps = [[base, start], ...adds.map((a, k) => [`${names[k]} 말`, run += a])];
-  lay('plan', p.map((r, i) => {
-    const y = i * pitch, slots = [...Array(r.now).fill('운영 중'), ...r.add.flatMap((a, k) => Array(a).fill(names[k]))];
-    return say(0, y + 24, 36, r.area, 'hv') + say(0, y + 76, 22, `${slots.length}곳`, 'dm')
-      + Array.from({ length: cols }, (_, k) => cast(slots[k] || '', { x: 124 + k * wide, y: y + 6, w: wide - 16, h: 112, d: slots[k] ? 12 : 5, f: Math.min(38, Math.round((wide - 16) * 0.245)), look: !slots[k] ? 'quad' : slots[k] === '운영 중' ? '' : 'peach' })).join('')
-      + (i < 3 ? lead(0, y + pitch - 10, 992) : '');
-  }).join('')
-    + compose(run + '곳', { x: 1062, y: 0, w: 98, h: 190, d: 16, f: 126, look: 'big peach' })
-    + steps.map(([a, b], i) => lead(1062, 234 + i * 72, 378) + say(1062, 254 + i * 72, 24, a) + say(1440, 246 + i * 72, 34, b + '곳', 'hv end')).join(''));
-})();
-
-/* 09 줄 쌓기: 한 줄이 cell만큼 */
-(() => {
-  const { cell, even, goal, goalName, after, loss, rules } = DATA.risk, n = even / cell, wide = 500, step = 50, y0 = 48;
-  let html = say(0, -4, 22, `손익분기점 ${won(even)}건 (한 줄 = ${won(cell)}건)`, 'hv');
-  for (let k = 0; k < n; k++) {
-    const y = y0 + (n - 1 - k) * step, part = Math.max(0, Math.min(1, goal / cell - k)), full = Math.round(wide * part);
-    if (part < 1) html += cast('', { x: full + (part ? 12 : 0), y, w: wide - full - (part ? 12 : 0), h: 34, d: 5, f: 1, look: 'quad' });
-    if (part > 0) html += cast('', { x: 0, y, w: full, h: 34, d: 10, f: 1, look: 'peach' });
-  }
-  html += say(0, y0 + n * step + 8, 22, `${goalName} ${won(goal)}건, 부족분 ${won(even - goal)}건`, 'hv');
-  html += compose(Math.round(goal / even * 100) + '%', { x: 600, y: 0, w: 120, h: 178, d: 18, f: 150, look: 'big peach' })
-    + say(1090, 6, 24, after, 'dm') + say(1090, 46, 40, loss, 'hv');
-  html += rules.map((r, i) => { const y = 228 + i * 122; return lead(600, y, 840) + say(600, y + 20, 26, r.name, 'hv') + say(600, y + 62, 20, r.now, 'dm') + say(866, y + 36, 26, r.stop, 'hv'); }).join('');
-  lay('risk', html);
-})();
-
-/* 10 마무리: 한 칸이 1억 원 */
-(() => {
-  const { word, useTitle, nextTitle, uses, next } = DATA.ask;
-  lay('ask', word.map((r, j) => [...r].map((ch, i) => cast(ch, { x: 18 + i * 366, y: 18 + j * 420, w: 336, h: 388, d: 26, f: 318, look: 'big peach' })).join('')).join('')
-    + say(800, 194, 20, useTitle, 'dm')
-    + uses.map((u, i) => { const y = 236 + i * 76; return say(800, y + 12, 24, u.name) + Array.from({ length: u.n }, (_, k) => cast('억', { x: 1010 + k * 40, y, w: 32, h: 48, d: 6, f: 24 })).join('') + say(1520, y + 6, 30, u.n + '억', 'hv end'); }).join('')
-    + say(800, 562, 20, nextTitle, 'dm')
-    + next.map(([a, b], i) => lead(800, 600 + i * 70, 720) + say(800, 616 + i * 70, 28, a, 'hv') + say(1040, 618 + i * 70, 26, b)).join(''));
-})();
-
 /* 장 넘김: 화살표, 스페이스, PageUp과 PageDown, Home과 End, 무대 좌우 누르기 */
 (function pager() {
   const stage = document.querySelector('.sl-frame'), pages = Array.from(stage.querySelectorAll('.slide'));
@@ -398,6 +231,355 @@ lay('summary', DATA.summary.map((r, i) => {
     if (ev.target.closest('.sl-fs, a, button, [role="button"], ' + typing)) return;
     const box = stage.getBoundingClientRect(); window.showSlide(at + (ev.clientX > box.left + box.width / 2 ? 1 : -1));
   });
+})();
+
+/* 차트 숫자는 모두 여기에 둔다. 글자 한 칸이 단위 하나다. */
+const DATA = {
+  cover: { rows: ['사람돕는', '일자리'], lines: ['매니저 40명', '채용 설명회'] },
+  summary: [
+    { n: '58%', head: '돌봄 경력이 없어도 시작할 수 있습니다', tail: '재직 매니저 150명 가운데 87명이 다른 일을 하다 왔습니다' },
+    { n: '5시간', head: '하루 9시간 가운데 5시간을 어르신과 함께합니다', tail: '오전에 한 분, 오후에 한 분을 모십니다' },
+    { n: '280만', head: '첫해 월 급여는 280만 원입니다', tail: '세전 금액이고, 수습 3개월에도 똑같이 받습니다' },
+    { n: '40명', head: '1월 31일까지 지원서를 받습니다', tail: '서울 16명, 경기 12명, 부산 6명, 대전 6명', key: true }
+  ],
+  people: { total: 150, unit: '명', note: '돌봄 경력 없이 시작한 매니저', scale: '활자 1칸 = 1%', parts: [
+    { ch: '판', name: '판매, 서비스', pct: 26, on: true }, { ch: '사', name: '사무', pct: 18, on: true },
+    { ch: '첫', name: '첫 직장', pct: 14, on: true }, { ch: '돌', name: '요양, 간호 등 돌봄', pct: 42 } ] },
+  day: { cell: 10, from: 9, word: '5시간', scale: '활자 1칸 = 10분', rest: '나머지 4시간은 준비, 휴게, 이동, 기록, 교육입니다', steps: [
+    { ch: '준', name: '준비', min: 30 }, { ch: '동', name: '오전 동행', min: 150, on: true }, { ch: '휴', name: '휴게', min: 60 }, { ch: '이', name: '이동', min: 30 },
+    { ch: '동', name: '오후 동행', min: 150, on: true }, { ch: '이', name: '이동', min: 30 }, { ch: '기', name: '기록, 상담', min: 60 }, { ch: '배', name: '교육', min: 30 } ] },
+  seats: { cell: 2, unit: '명', scale: '활자 1칸 = 2명', waves: ['3월', '5월'], waveTail: ' 입사', rows: [ { area: '서울', n: [10, 6] }, { area: '경기', n: [8, 4] }, { area: '부산', n: [4, 2] }, { area: '대전', n: [2, 4] } ],
+    notes: [ ['고용 형태', '정규직'], ['자격', '운전면허 없어도 가능'] ] },
+  growth: { cell: 1, word: '40건', memo: '선배 동석', unit: '건', scale: '활자 1칸 = 1건, 한 줄에 다섯 칸', kinds: [ { ch: '선', name: '선배 동석' }, { ch: '혼', name: '혼자 맡음' } ], /* m = 입사 뒤 몇째 달. 가로 자리를 정한다 */
+    rows: [ { q: '첫 달', m: 1, n: 8, with: 8 }, { q: '둘째 달', m: 2, n: 18, with: 9 }, { q: '넷째 달', m: 4, n: 30, with: 3 }, { q: '여섯째 달', m: 6, n: 40, with: 0 } ],
+    facts: [ ['입사 교육', '2주, 80시간'], ['전담 선배', '한 사람에 한 명'], ['자격 취득 비용', '회사가 전액 부담'] ] },
+  pay: { cell: 120, unit: '만 원', word: '280만', wordNote: '첫해 월 급여(세전)', scale: '활자 1칸 = 120만 원, 10칸마다 띄움', rows: [
+    { name: '첫해', memo: '매니저', won: 3360, on: true }, { name: '3년 차', memo: '선임 매니저', won: 3960 }, { name: '5년 차', memo: '파트장', won: 4680 } ] },
+  slip: { heads: ['첫해', '3년 차'], total: '월 급여', rows: [
+    { name: '기본급', a: 2400, b: 2780 }, { name: '직무 수당', a: 150, b: 250 }, { name: '자격 수당', a: 50, b: 70 }, { name: '식대', a: 200, b: 200 } ],
+    word: '18일', side: '첫해 유급휴가', note: '입사 첫해에 쓸 수 있는 날입니다', proof: [ ['법으로 정한 휴가', '11일'], ['회사가 더하는 휴가', '7일'] ] },
+  hard: { cell: 10, all: 100, out: 14, unit: '명', head: '2025년 입사자', stay: '1년 뒤에도 일하는 분', word: '14명', after: '그만둔 이유를 물었고', change: '세 가지를 바꿨습니다', rules: [
+    { n: 7, name: '긴 병원 대기', stop: '대기 시간도 모두 근무 시간으로 계산합니다' },
+    { n: 4, name: '많이 걷는 일', stop: '신발 비용을 해마다 12만 원 드립니다' },
+    { n: 3, name: '마음의 부담', stop: '한 달에 한 번 전문 상담을 받습니다' } ] },
+  apply: { word: ['1월', '31일'], useTitle: '전형 일정 (활자 1칸 = 1일, 2027년)', nextTitle: '지원하시는 방법', steps: [ { ch: '접', name: '지원 접수', when: '1월 18~31일', n: 14 }, { ch: '서', name: '서류 검토', when: '2월 1~5일', n: 5 }, { ch: '면', name: '하루 체험, 면접', when: '2월 15~19일', n: 5 }, { ch: '결', name: '결과 안내', when: '2월 22~24일', n: 3 } ],
+    next: [ ['보내실 것', '이력서 한 장, 원하는 지역과 입사 달'], ['보내실 곳', 'join@nadeulmok.example'], ['첫 출근', '3월 2일(화) 또는 5월 3일(월)'] ] }
+};
+/* 코드가 그림과 글에 넣는 말. 다른 언어로 옮길 때는 DATA, 이 표, 화면의 HTML 글만 바꾼다. {0}, {1}은 값이 들어가는 자리다.
+   units는 숫자 뒤에 붙는 단위다. 값이 없으면 none만 적고 뒤의 단위를 지운다. 새 단위를 쓰면 여기에도 더한다. */
+const TEXT = {
+  pp: '%p', sep: ', ', /* 비율의 차이를 적는 단위, 여러 값을 한 줄에 이을 때 쓰는 쉼표 */
+  locale: 'ko-KR', none: '자료 없음', same: '같음',
+  word1: '{0}시간 {1}분', word2: '{0}분', word3: '{0}시간', word4: '{0} {1}{2} (한 줄 = {3}{4})', word5: '{0}{1}[이/가] 고른 이유', word6: '{0} {1}일',
+  rescale1: '{0}시', nextDay: '다음 날', rescale2: '하루의 {0}%', rescale3: '{0}, 전체 {1}칸',
+  units: ['%', '명', '만 원', '건', '일', '원', '회', '개', '점', '시간', '분'],
+};
+/* 거친 자료 대비: 0으로 나눈 값은 그림에서 0으로, 글자에서는 "자료 없음"으로 바꾼다. 크기가 음수면 0으로 그린다. */
+const fin = (v, k) => { if (typeof v === 'number') return !isFinite(v) || (v < 0 && /^(width|height|r|rx|ry)$/.test(k)) ? 0 : v; return typeof v === 'string' ? v.replace(/-?(NaN|Infinity)/g, '0') : v; };
+const BARE = new RegExp('[+\u2212-]?' + TEXT.none + '(\\s?(' + TEXT.units.concat(TEXT.pp).filter(Boolean).sort((a, b) => b.length - a.length).map(u => u.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s')).join('|') + '))?', 'g');
+/* 조사는 TEXT에 [을/를], [이/가], [은/는], [으로/로], [과/와]처럼 적고, 화면에 넣을 때 앞말의 소리로 고른다.
+   숫자는 우리말로 읽은 소리, 영문은 단위와 글자 이름의 소리를 따른다. 0은 받침 없음, 2는 ㄹ 받침, 1은 그 밖의 받침이다. */
+const coda = word => {
+  const w = String(word).replace(/<[^>]*>/g, '').replace(/[\s)\]"'”’.,]+$/, ''), c = w.slice(-1), n = c.charCodeAt(0) - 0xAC00;
+  if (n >= 0 && n < 11172) return n % 28 === 8 ? 2 : n % 28 ? 1 : 0;
+  if (/\d/.test(c)) return [1, 2, 0, 1, 0, 0, 1, 2, 2, 0][c];
+  const unit = (w.match(/[A-Za-z]+$/) || [''])[0];
+  if (/^(k|m)?g$/.test(unit)) return 1;
+  if (/^(k|c|m)?m$|^m?L$|^k?W$|^p$/.test(unit) && (unit !== 'p' || /%p$/.test(w))) return 0;
+  if (unit === 't') return 1;
+  if (unit.length > 1 && /[a-z]$/.test(unit)) return /(l|le)$/.test(unit) ? 2 : /([mn]|ng|[aeiou][bckp])$/.test(unit) ? 1 : 0;
+  return /[LR]/.test(c) ? 2 : /[MN]/.test(c) ? 1 : 0;
+};
+const ear = s => s.replace(/\[([가-힣]+)\/([가-힣]+)\]/g, (all, a, b, at) => { const c = coda(s.slice(0, at)); return !at ? all : c === 1 || (c === 2 && a !== '으로') ? a : b; });
+/* 앞 단위: 단위를 '앞|뒤'로 적으면 앞의 것을 숫자 앞으로 옮긴다. '$|M'이면 −12.0$|M이 −$12.0M이 된다. 세로줄이 없으면 아무 일도 하지 않는다. */
+const lead1 = window.lead1 = s => s.includes('|') ? s.replace(/(\d[\d.,]*)(\s?)([^\s\d|]{1,4})\|/g, '$3$1$2').replace(/([^\s\d|(가-힣]{1,4})\|/g, '$1') : s;
+const tell = s => s == null ? '' : lead1(ear(String(s).replace(/NaN|[+\u2212-]?Infinity/g, TEXT.none).replace(BARE, TEXT.none)));
+const phrase = (form, ...v) => tell(form.replace(/\{(\d+)\}/g, (_, i) => v[i] ?? TEXT.none));
+/* 빈 값 셈: 빈 값은 0으로 세지 않고 뺀다. 모두 비면 결과도 비운다. less는 둘 중 하나라도 비면 차이를 비운다. */
+const has = v => v != null && !Number.isNaN(v), less = (a, b) => has(a) && has(b) ? a - b : null, quot = (a, b) => has(a) && has(b) && b !== 0 ? a / b : null;
+const addUp = list => { const r = list.filter(has); return r.length || !list.length ? r.reduce((a, b) => a + b, 0) : null; };
+const tame = (v, most) => Math.max(0, Math.min(most, isFinite(v) ? v : 0));
+
+
+/* 그리기 도구: 좌표와 크기는 1600×900 무대의 px 값이다. */
+const sum = addUp, heavy = a => a.reduce((p, c) => p + c, 0);
+const minus = '\u2212', sign = v => !has(v) ? TEXT.none : typeof v === 'number' && v < 0 ? minus + -v : v;
+const won = v => v == null || !isFinite(v) ? TEXT.none : v.toLocaleString(TEXT.locale).replace('-', minus);
+const vars = o => Object.entries(o).map(([k, v]) => `--${k}:${fin(v, k === 'w' || k === 'h' ? 'width' : k)}`).join(';');
+/* 활자 한 개. w 폭, h 세로, d 옆면 두께, f 글자 크기. x와 y를 주면 그 자리에 놓는다. */
+function cast(ch, { x, y, w, h, d = 6, f = h * 0.7, look = '' }) {
+  const spot = x === undefined ? '' : ';' + vars({ x, y });
+  return `<b class="sort ${look}${spot && ' put'}" style="${vars({ w, h, d, f })}${spot}"><i>${ch}</i></b>`;
+}
+/* 큰 낱말 조판: 쉼표와 마침표는 좁은 활자(0.45배), 한글과 %는 넓은 활자(1.25배)로 짜고 빈칸은 공목으로 채운다. 글자가 활자면을 넘으면 폭에 맞춰 줄인다. */
+function compose(word, { x, y, w, h, d = 14, f = h * 0.8, gap = 4, look = 'big' }) {
+  let cx = x;
+  return [...tell(word).replace('-', minus)].map(ch => {
+    const slim = '.,'.includes(ch), broad = /[가-힣%\u3000-\u9fff\uf900-\ufaff\uff00-\uff60]/.test(ch), cw = Math.round(w * (slim ? 0.45 : broad ? 1.25 : 1)), fit = slim ? f : Math.min(f, cw * (broad ? 0.94 : 1.3));
+    const piece = cast(ch === ' ' ? '' : ch, { x: cx, y, w: cw, h, d, f: fit, look: ch === ' ' ? 'quad' : look });
+    cx += cw + d + gap; return piece;
+  }).join('');
+}
+const say = (x, y, s, str, cls = '') => `<p class="say put ${cls}" style="${vars({ x, y, s })}">${tell(str)}</p>`;
+const lead = (x, y, w, h = 2) => `<span class="lead" style="${vars({ x, y, w, h })}"></span>`;
+const art = (h, body) => `<svg class="art" viewBox="0 0 1440 ${h}" aria-hidden="true">${fin(body)}</svg>`;
+const lay = (id, html) => { const box = document.getElementById('g-' + id); if (box) box.innerHTML = html; };
+/* DATA에 없는 장은 그리지 않는다. */
+const draw = (id, fn) => { if (DATA[id]) fn(DATA[id]); };
+/* 낱말 하나를 주어진 폭에 맞추는 활자 폭 */
+const snug = (raw, room, most, d = 16, gap = 4, word = tell(raw)) => Math.min(most, Math.floor((room - (d + gap) * word.length) / heavy([...word].map(ch => '.,'.includes(ch) ? 0.45 : /[가-힣%\u3000-\u9fff\uf900-\ufaff\uff00-\uff60]/.test(ch) ? 1.25 : 1))));
+const mm = v => !has(v) ? TEXT.none : v % 1 ? phrase(TEXT.word2, +v.toFixed(2)) : v < 0 ? minus + mm(-v) : v % 60 ? (v > 60 ? phrase(TEXT.word1, Math.floor(v / 60), v % 60) : phrase(TEXT.word2, v)) : phrase(TEXT.word3, v / 60);
+
+/* 01 표지 */
+draw('cover', ({ rows, lines }) => {
+  lay('cover', rows.map((r, j) => {
+    /* 간격은 글자 수로 정한다. 첫 줄은 화면 폭, 둘째 줄은 오른쪽 안내 글 앞까지 쓴다 */
+    const step = Math.min(395, (j ? 1185 : 1580) / Math.max(1, [...r].length)), z = step / 395;
+    return [...r].map((ch, i) => cast(ch, { x: 18 + i * step, y: 18 + j * 442, w: step - 32 * z, h: 408, d: 28 * z, f: Math.min(352, (step - 32 * z) * 0.97), look: 'big' + (j ? ' peach' : '') })).join('');
+  }).join(''));
+  /* 안내 활자는 오른쪽 자리(376) 안에 들게 줄인다 */
+  const k = Math.min(1, 376 / (Math.max(1, ...lines.map(l => [...l].length)) * 41));
+  lay('bill', lines.map(l => `<div class="set">${[...l].map(ch => cast(ch === ' ' ? '' : ch, { w: 35 * k, h: 52 * Math.sqrt(k), d: 6 * k, f: 31 * k, look: ch === ' ' ? 'quad' : '' })).join('')}</div>`).join(''));
+  const floor = document.querySelector('.forme .floor'); if (floor) floor.innerHTML = [0, 1, 2].map(i => cast('', { x: 1216 + i * 125, y: 804, w: 111, h: 62, d: 12, f: 1, look: 'quad' })).join('');
+});
+
+/* 02 요약: 한 줄이 한 가지. 줄 높이는 줄 수에 맞춘다 */
+draw('summary', rows => {
+  const step = Math.min(150, 594 / rows.length), k = Math.min(1, step / 150), h = Math.round(112 * k), f = Math.round(96 * k);
+  lay('summary', rows.map((r, i) => {
+    const y = i * step;
+    return compose(r.n, { x: 0, y, w: snug(r.n, 536, Math.round(112 * k), 14 * k), h, d: 14 * k, f, look: 'big' + (r.key ? ' peach' : '') })
+      + say(560, y + 6 * k, 38 * k, r.head, 'hv') + say(560, y + 66 * k, Math.max(16, 22 * k), r.tail, 'dm') + (i < rows.length - 1 ? lead(0, y + step - 13 * k, 1440) : '');
+  }).join(''));
+});
+
+/* 03 백 칸 조판: 한 칸이 1% */
+draw('people', ({ total, unit, note, scale, parts }) => {
+  /* 백 칸을 넘는 몫은 그리지 않고 숫자로만 적는다 */
+  /* 소수가 있으면 버림한 뒤 나머지가 큰 몫부터 한 칸씩 더해 칸의 합을 비율의 합에 맞춘다 */
+  const exact = parts.map(p => tame(p.pct, 100)), seats = exact.map(Math.floor), spare = Math.round(heavy(exact)) - heavy(seats);
+  exact.map((v, i) => [v - seats[i], i]).sort((a, b) => b[0] - a[0]).slice(0, Math.max(0, spare)).forEach(([, i]) => seats[i]++);
+  const cells = parts.flatMap((p, i) => Array(seats[i]).fill(p)).slice(0, 100), pct = sum(parts.filter(p => p.on).map(p => p.pct));
+  const share = v => has(v) && has(total) ? Math.round(total * v / 100) : null;
+  const x0 = 872, y0 = 32, step = 53;
+  const wedge = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0H86L74 14H0Z" fill="#C9BD98"/><path d="M12 14H86V0Z" fill="#8FA49A"/><circle cx="43" cy="7" r="4" fill="#001D1C"/></g>`;
+  const row = Math.min(96, 260 / Math.ceil(parts.length / 2)), k = Math.min(1, row / 86), tight = k < 0.7;
+  lay('people', art(594, `<rect x="840" y="8" width="600" height="592" fill="#001D1C"/><rect x="832" y="0" width="602" height="592" fill="#00302E" stroke="#6E9A92" stroke-width="2"/><rect x="860" y="22" width="546" height="542" fill="#004441" stroke="#001D1C" stroke-width="2"/>` + [900, 1090, 1280].map(x => wedge(x, 571, 0)).join('') + [68, 254, 440].map(y => wedge(1427, y, 90)).join(''))
+    + compose(sign(pct) + '%', { x: 0, y: 0, w: snug(sign(pct) + '%', 790, 208, 24), h: 290, d: 24, f: 262, look: 'big peach' })
+    + say(0, 334, 26, `${note} ${won(share(pct))}${unit}`, 'hv') + say(800, 338, 20, scale, 'dm end')
+    + parts.map((p, i) => {
+      const x = (i % 2) * 400, y = 392 + (i >> 1) * row;
+      return lead(x, y, 372) + cast(p.ch, { x, y: y + 20 * k, w: 48 * k, h: 48 * k, d: 7 * k, f: 34 * k, look: p.on ? 'peach' : '' }) + (tight ? say(x + 60, y + 10 * k, 18, `${p.name} ${sign(p.pct)}%`) : say(x + 72, y + 14 * k, 22, p.name) + say(x + 72, y + 44 * k, 20, `${sign(p.pct)}%, ${won(share(p.pct))}${unit}`, 'dm'));
+    }).join('')
+    + cells.map((p, i) => cast(p.ch, { x: x0 + (i % 10) * step, y: y0 + Math.floor(i / 10) * step, w: 44, h: 44, d: 6, f: 30, look: p.on ? 'peach' : '' })).join(''));
+});
+
+/* 04 식자틀 한 줄: 한 칸이 cell분, 아래 눈금은 시각 */
+/* 정한 칸으로 144칸을 넘으면 한 칸의 뜻을 넓히고 단위 표시도 바꾼다. 음수 시간은 자리를 차지하지 않고 숫자만 적는다. */
+const wider = (cell, most, limit) => cell > 0 && most / cell <= limit ? cell : Math.max(1, Math.ceil(most / limit * 2));
+/* 정한 칸으로 나누어떨어지지 않는 값이 있으면 모두 나누어떨어지는 더 작은 칸을 쓴다. 칸이 limit개를 넘으면 정한 칸을 그대로 쓴다 */
+const finer = (cell, list, most, limit) => { const even = c => list.every(v => !has(v) || Math.abs(v / c - Math.round(v / c)) < 1e-6); if (even(cell)) return cell; for (const c of [...Array.from({ length: Math.max(0, Math.ceil(cell) - 1) }, (_, i) => Math.ceil(cell) - 1 - i), 0.5, 0.1]) if (c < cell && most / c <= limit && even(c)) return c; return cell; };
+const rescale = (words, was, now, text = now) => was === now ? words : words.replace(/= *[\d,.]+/, '= ' + text);
+draw('day', ({ cell: want, from, word, scale: label, rest, steps: plan }) => {
+  const steps = plan.map(s => ({ ...s, was: s.min, min: Math.max(0, s.min || 0) })), real = heavy(steps.map(s => s.min)), cell = finer(wider(want, real, 144), steps.map(s => s.min), real, 144), scale = rescale(label, want, cell);
+  const all = Math.max(1, real), on = heavy(steps.filter(s => s.on).map(s => s.min)), known = plan.every(s => has(s.min)), pitch = 1296 / Math.max(1, all / cell), top = 348, hour = 60 / cell;
+  let at = 64, pieces = '', marks = '';
+  steps.forEach(s => {
+    const n = Math.round(s.min / cell), wide = n * pitch, up = s.on ? 34 : 0, tight = wide < Math.max(190, [...`${s.name} ${mm(s.was)}`].reduce((n, ch) => n + (/[가-힣\u3000-\u9fff\uf900-\ufaff\uff00-\uff60]/.test(ch) ? 27 : 17), 0));
+    for (let k = 0; k < n; k++) pieces += cast(pitch < 20 ? '' : s.ch, { x: at + k * pitch, y: top - up, w: pitch - 4, h: 118 + up, d: 4, f: 18, look: s.on ? 'peach' : '' });
+    marks += tight ? say(at + wide / 2, top - 84 - (s.on ? 26 : 0), 20, `${s.name}<br>${mm(s.was)}`, 'mid') : say(at + wide / 2, top - 78 - up, 30, `${s.name} ${mm(s.was)}`, 'hv mid');
+    marks += s.on ? '' : lead(at + 2, top - 22, wide - 8, 3); at += wide;
+  });
+  lay('day', art(594, `
+    <path d="M0 316H50V474H1418V554H0Z" fill="#001D1C" transform="translate(10 10)"/>
+    <path d="M0 316H50V474H1418V554H0Z" fill="#0B6460"/><path d="M0 316H50V474H1418V484H40V326H0Z" fill="#4E968F"/>
+    <path d="M0 540H1418V554H0Z" fill="#003F3C"/>
+    <path d="M1366 330h52v144h-52z" fill="#0B6460"/><path d="M1366 330h9v144h-9z" fill="#4E968F"/><path d="M1418 340l10 10v134h-10z" fill="#001D1C"/>
+    <circle cx="1396" cy="508" r="17" fill="#F7EFD9" stroke="#00312F" stroke-width="3"/><path d="M1385 514l22-12" stroke="#00312F" stroke-width="7"/>
+    <g stroke="#CFE3DA" stroke-width="2">${Array.from({ length: Math.round(all / cell) + 1 }, (_, i) => `<path d="M${64 + i * pitch} 490v${i % hour ? 10 : 20}"/>`).join('')}</g>
+    <g fill="#F7EFD9" font-size="18" font-weight="600" text-anchor="middle">${Array.from({ length: Math.floor(Math.min(all, 1440) / 60) + 1 }, (_, i) => `<text x="${64 + i * hour * pitch}" y="529">${!has(from) ? '' : (from + i) % 24 || from + i === 0 ? phrase(TEXT.rescale1, sign((from + i) % 24)) : hour * pitch < 130 ? TEXT.nextDay : TEXT.nextDay + ' ' + phrase(TEXT.rescale1, 0)}</text>`).join('')}</g>`)
+    + compose(word, { x: 0, y: 0, w: snug(word, 660, 176, 20), h: 202, d: 20, f: 180, look: 'big peach' })
+    + say(700, -8, 60, phrase(TEXT.rescale2, known ? Math.round(on / all * 100) : TEXT.none), 'hv') + say(700, 92, 26, rest) + say(700, 138, 22, phrase(TEXT.rescale3, scale, Math.round(all / cell)), 'dm')
+    + pieces + marks);
+});
+
+/* 05 자리 조판: 한 칸이 cell명, 활자 글자는 입사 달 */
+draw('seats', ({ cell: want, unit, scale: label, waves, waveTail, rows, notes }) => {
+  const plus = r => heavy(r.n.map(v => Math.max(0, v || 0))), cell = finer(wider(want, Math.max(0, ...rows.map(plus)), 24), rows.flatMap(r => r.n), Math.max(0, ...rows.map(plus)), 24), scale = rescale(label, want, cell), gap = Math.min(80, 326 / (waves.length + notes.length)), g = gap / 80;
+  const pitch = Math.min(150, 594 / rows.length), k = pitch / 150, cols = Math.max(4, ...rows.map(r => plus(r) / cell)), name = Math.max(...rows.map(r => [...r.area].reduce((n, ch) => n + (/[가-힣\u3000-\u9fff\uf900-\ufaff\uff00-\uff60]/.test(ch) ? 0.9 : 0.56), 0))) * 36 * k, z = Math.min(1, 262 / name), left = Math.max(124, name * z + 20), /* 이름 자리는 가장 긴 이름에 맞춘다 */ wide = (1004 - left) / cols, all = sum(rows.map(r => sum(r.n))), word = sign(all) + unit;
+  lay('seats', rows.map((r, i) => {
+    const y = i * pitch, slots = r.n.flatMap((v, j) => Array(Math.round(Math.max(0, v || 0) / cell)).fill(j));
+    return say(0, y + 24 * k, 36 * k * z, r.area, 'hv') + say(0, y + 76 * k, Math.max(16, 22 * k), `${sign(sum(r.n))}${unit}`, 'dm')
+      + Array.from({ length: Math.ceil(cols) }, (_, c) => cast(slots[c] === undefined ? '' : waves[slots[c]], { x: left + c * wide, y: y + 6 * k, w: wide - 16, h: 112 * k, d: slots[c] === undefined ? 5 : 12 * k, f: Math.min(38 * k, Math.round((wide - 16) * 0.36)), look: slots[c] === undefined ? 'quad' : slots[c] ? '' : 'peach' })).join('')
+      + (i < rows.length - 1 ? lead(0, y + pitch - 10 * k, 992) : '');
+  }).join('')
+    + compose(word, { x: 1062, y: 0, w: snug(word, 378, 98), h: 190, d: 16, f: 126, look: 'big peach' })
+    + say(1062, 222, 20, scale, 'dm')
+    + [...waves.map((w, j) => [w + waveTail, sign(sum(rows.map(r => r.n[j]))) + unit]), ...notes].map(([a, b], i) => lead(1062, 268 + i * gap, 378) + say(1062, 268 + (24 + i * 80) * g, 24 * g, a) + say(1440, 268 + ((b.length > 6 ? 24 : 18) + i * 80) * g, (b.length > 6 ? 24 : 32) * g, b, 'hv end')).join(''));
+});
+
+/* 06 활자 쌓기: 활자 한 개가 cell건이고 한 줄에 다섯 개를 놓아 아래에서부터 쌓는다. 가로 자리는 m(몇째 달)의 실제 간격이라 건너뛴 달은 비어 있다. 왼쪽 숫자와 가로선이 높이의 눈금이다 */
+draw('growth', ({ cell: want = 1, word, rows: q, kinds, memo, unit, scale: label, facts }) => {
+  const most = Math.max(1e-9, ...q.map(r => Math.abs(r.n || 0))), cell = finer(wider(want, most, 60), q.flatMap(r => [r.n, r.with]), most, 60), scale = rescale(label, want, cell, won(cell)), FIVE = 5, floor = 500, left = 64;
+  const real = q.every(r => has(r.m)), at = q.map((r, i) => real ? r.m : i + 1), from = Math.min(...at), slot = (1000 - left) / Math.max(1, Math.max(...at) - from + 1), tall = Math.min(50, 396 / Math.ceil(most / cell / FIVE)), pitch = Math.min(28, (slot - 14) / FIVE), d = Math.min(5, pitch * 0.2, tall * 0.2);
+  const lines = Array.from({ length: Math.ceil(most / cell / FIVE / 2) }, (_, i) => i + 1).filter((_, i, all) => all.length < 7 || i % 2);
+  const X = i => left + (at[i] - from) * slot;
+  lay('growth', lines.map(i => lead(left - 8, floor - i * 2 * tall, 1008 - left, 1) + say(left - 16, floor - i * 2 * tall - 13, 18, won(i * 2 * FIVE * cell), 'dm end')).join('')
+    + q.map((r, i) => {
+      const x = X(i), n = Math.abs(r.n || 0) / cell, pal = Math.max(0, Math.min(n, (r.with || 0) / cell)); let html = '';
+      for (let row = Math.ceil(Math.ceil(n - 1e-9) / FIVE) - 1; row >= 0; row--) for (let c = 0; c < FIVE; c++) { const s = row * FIVE + c, part = Math.min(1, n - s); if (part > 1e-9) html += cast(pitch > 22 && tall > 24 && part === 1 && has(r.with) ? kinds[s < pal - 0.5 ? 0 : 1].ch : '', { x: x + c * pitch, y: floor - (row + 1) * tall, w: part * (pitch - d - 1), h: tall - d - 1, d, f: Math.min(18, pitch * 0.68), look: r.n < 0 ? 'quad' : s < pal - 0.5 || !has(r.with) ? '' : 'peach' }); }
+      const top = floor - Math.ceil(Math.ceil(n - 1e-9) / FIVE) * tall, words = won(r.n) + (has(r.n) ? unit : ''), f = Math.min(i === q.length - 1 ? 54 : 44, slot * 0.36, slot / words.length / 0.62);
+      return html + say(x, top - f * 1.35 - 4, has(r.n) ? f : Math.min(22, slot / 6), words, 'hv on') + say(x, floor + 14, Math.min(26, slot / 5.4), r.q, 'hv') + say(x, floor + 52, Math.max(16, Math.min(18, slot / 7.6)), `${memo} ${sign(r.with)}${has(r.with) ? unit : ''}`, 'dm');
+    }).join('')
+    + (real ? Array.from({ length: Math.max(...at) - from + 1 }, (_, i) => lead(left + i * slot, floor, 2, 10)).join('') : '') + lead(left - 8, floor, 1008 - left, 4)
+    + say(0, 0, 20, scale, 'dm') + kinds.map((o, i) => cast(o.ch, { x: 330 + i * 190, y: 0, w: 22, h: 28, d: 4, f: 18, look: i ? 'peach' : '' }) + say(366 + i * 190, 0, 20, o.name, 'dm')).join('')
+    + compose(word, { x: 1040, y: 0, w: snug(word, 400, 100), h: 168, d: 16, f: 126, look: 'big peach' })
+    + facts.map(([a, b], i, all) => { const p = Math.min(118, 354 / all.length), g = p / 118; return lead(1040, 236 + i * p, 400) + say(1040, 236 + i * p + 16 * g, 20 * g, a, 'dm') + say(1040, 236 + i * p + 46 * g, 34 * g, b, 'hv'); }).join(''));
+});
+
+/* 07 줄 길이 비교: 한 칸이 cell만 원, 열 칸마다 띄워 세기 쉽게 한다 */
+draw('pay', ({ cell: want, unit, word, wordNote, scale: label, rows }) => {
+  const cell = wider(want, Math.max(0, ...rows.map(r => Math.abs(r.won || 0))), 80), scale = rescale(label, want, cell, won(cell));
+  const most = Math.max(1, ...rows.map(r => Math.abs(r.won) / cell)), tens = Math.floor((most - 0.01) / 10), pitch = (940 - tens * 14) / most, row = Math.min(202, 594 / rows.length), k = row / 202;
+  const reach = n => 270 + n * pitch + Math.floor((n - 0.01) / 10) * 14;
+  lay('pay', rows.map((r, i) => {
+    const y = i * row, n = Math.abs(r.won) / cell; let html = say(0, y + 20 * k, 32 * k, r.name, 'hv') + say(0, y + 68 * k, Math.max(16, 20 * k), r.memo, 'dm');
+    for (let c = 0; c < n; c++) html += cast('', { x: 270 + c * pitch + Math.floor(c / 10) * 14, y: y + 62 * k, w: Math.min(1, n - c) * (pitch - 6), h: 96 * k, d: Math.min(6, pitch * 0.2), f: 1, look: r.won < 0 ? 'quad' : r.on ? 'peach' : '' });
+    const room = 1440 - reach(n) - 40;
+    if (r.on && room > 220) html += compose(word, { x: reach(n) + 40, y: y + 8 * k, w: snug(word, room, 110), h: 124 * k, d: 14, f: 112 * k, look: 'big peach' }) + say(reach(n) + 40, y + 148 * k, 20, wordNote, 'dm');
+    return html + say(270, y, 38 * k, won(r.won) + (r.won == null ? '' : unit), 'hv') + (i < rows.length - 1 ? lead(0, y + row - 18 * k, 1440) : '');
+  }).join('') + say(1440, rows.length > 4 ? 602 : 568, 20, scale, 'dm end'));
+});
+
+/* 08 숫자 조판 표: 자릿수마다 활자 하나. 합계는 rows에서 계산한다 */
+draw('slip', ({ heads, total, rows: items, word, side, note, proof }) => {
+  const digits = (v, right, y, k, look) => { if (!has(v)) return say(right, y + 8 * k, 26 * k, won(v), 'dm end'); const wide = ch => ch === ',' || ch === '.' ? 20 : ch === minus ? 30 : 42, all = heavy([...won(v)].map(ch => (wide(ch) + 9) * k)), z = Math.min(1, 304 / all); /* 자릿수가 많으면 활자 폭을 줄인다 */ let x = right; return [...won(v)].reverse().map(ch => { const cw = wide(ch) * k * z; x -= cw + 9 * k * z; return cast(ch, { x, y, w: cw, h: 52 * k, d: 6 * k, f: 42 * k * (0.4 + 0.6 * z), look }); }).join(''); };
+  const rows = [...items, { name: total, a: sum(items.map(r => r.a)), b: sum(items.map(r => r.b)), key: true }], pitch = Math.min(108, 550 / rows.length), k = Math.min(1.12, pitch / 84);
+  lay('slip', say(560, -4, 22, heads[0], 'hv end') + say(880, -4, 22, heads[1], 'hv end')
+    + rows.map((r, i) => {
+      const y = 44 + i * pitch, mid = (pitch - 58 * k) / 2 - 4;
+      return lead(0, y - 6, 880, r.key ? 5 : 2) + say(0, y + mid + 8 * k, Math.max(16, (r.key ? 32 : 28) * Math.min(1, k)), r.name, r.key ? 'hv' : '') + digits(r.a, 560, y + mid, k, r.key ? 'peach' : '') + digits(r.b, 880, y + mid, k, '');
+    }).join('')
+    + compose(word, { x: 966, y: 0, w: snug(word, 474, 128, 18), h: 214, d: 18, f: 176, look: 'big' })
+    + say(966, 258, 32, side, 'hv') + say(966, 312, 22, note)
+    + proof.map(([a, b], i, all) => { const p = Math.min(86, 200 / all.length), g = p / 86; return lead(966, 392 + i * p, 474) + say(966, 392 + i * p + 26 * g, 24 * g, a) + say(1440, 392 + i * p + 18 * g, 34 * g, b, 'hv end'); }).join(''));
+});
+
+/* 09 줄 쌓기: 한 줄이 cell명. 살구가 떠난 사람, 크림이 남은 사람 */
+draw('hard', ({ cell: want, all, out, unit, head, stay, word, after, change, rules }) => {
+  const cell = wider(want, Math.max(0, all), 60), n = Math.max(1, Math.ceil(all / cell)), wide = 500, step = Math.min(50, 500 / n), y0 = 48, th = step * 0.68;
+  let html = say(0, -4, 22, phrase(TEXT.word4, head, won(all), unit, won(cell), unit), 'hv');
+  for (let k = 0; k < n; k++) {
+    const y = y0 + k * step, size = tame(all / cell - k, 1), part = Math.max(0, Math.min(size, out / cell - k)), full = Math.round(wide * part);
+    if (part < size) html += cast('', { x: full + (part ? 14 : 0), y, w: wide * size - full - (part ? 14 : 0), h: th, d: step * 0.2, f: 1 });
+    if (part > 0) html += cast('', { x: 0, y, w: full, h: th, d: step * 0.2, f: 1, look: 'peach' });
+  }
+  html += say(0, y0 + n * step + 8, 22, `${stay} ${won(less(all, out))}${unit}`, 'hv');
+  const row = Math.min(122, 366 / rules.length);
+  html += compose(word, { x: 600, y: 0, w: snug(word, 440, 120, 18), h: 178, d: 18, f: 150, look: 'big peach' })
+    + say(1080, 20, 26, after, 'dm') + say(1080, 64, 34, change, 'hv');
+  html += rules.map((r, i) => { const y = 228 + i * row; return lead(600, y, 840) + say(600, y + row * .16, Math.min(26, row * .32), r.name, 'hv') + (row > 80 ? say(600, y + row * .5, 20, has(r.n) ? phrase(TEXT.word5, sign(r.n), unit) : TEXT.none, 'dm') : '') + say(856, y + row * .3, Math.min(27, row * .32), r.stop, 'hv'); }).join('');
+  lay('hard', html);
+});
+
+/* 10 마무리: 한 칸이 1일 */
+draw('apply', ({ word, useTitle, nextTitle, steps, next }) => {
+  const row = Math.min(76, 304 / steps.length), k = row / 76, peak = Math.max(1, ...steps.map(u => u.n || 0)), per = wider(1, peak, 60), p = Math.min(38, 510 / Math.ceil(peak / per)), useScale = rescale(useTitle, 1, per);
+  lay('apply', word.map((r, j) => [...r].map((ch, i, a) => { const g = 732 / a.length, w = g - 30; return cast(ch, { x: 18 + i * g, y: 18 + j * 420, w, h: 388, d: 26, f: Math.min(318, w * 0.98), look: 'big peach' }); }).join('')).join('')
+    + say(800, 194, 20, useScale, 'dm')
+    + steps.map((u, i) => { const y = 236 + i * row; return say(800, y - 4 * k, 24 * k, phrase(TEXT.word6, u.name, won(u.n)), 'hv') + say(800, y + 30 * k, Math.max(16, 19 * k), u.when, 'dm') + Array.from({ length: Math.round(Math.max(0, u.n) / per) }, (_, c) => cast(u.ch, { x: 1020 + c * p, y, w: p - 8, h: 48 * k, d: 5, f: Math.min(22 * k, p - 12), look: i ? '' : 'peach' })).join(''); }).join('')
+    + say(800, 556, 20, nextTitle, 'dm')
+    + next.map(([a, b], i, all) => { const p = Math.min(70, 210 / all.length), g = p / 70; return lead(800, 594 + i * p, 720) + say(800, 594 + i * p + 16 * g, 26 * g, a, 'hv') + say(1020, 594 + i * p + 17 * g, 24 * g, b); }).join(''));
+});
+
+/* 앞 단위가 숫자와 다른 토막에 적힌 곳까지 한 번 더 살핀다. 세로줄이 붙은 글이 없으면 아무 일도 하지 않는다. */
+(function () {
+  const w = document.createTreeWalker(document.body, 4); let n;
+  while ((n = w.nextNode())) if (n.data.includes('|') && n.parentElement.closest('.slide') && !n.parentElement.closest('script,style')) { const s = window.lead1(n.data); if (s !== n.data) n.data = s; }
+})();
+/* 이름이나 단위가 길어 글자가 여백선이나 판의 가장자리를 넘거나 옆 글자와 부딪히면 그 글자만 줄인다.
+   다 줄여도 모자라면 두 줄로 나누고, 여백선을 넘은 글자는 안쪽으로 민다.
+   16px보다 작게(1600px 화면 기준), 그리고 원래 크기의 0.7배보다 작게는 줄이지 않는다. 부딪히지 않으면 아무 일도 하지 않는다. */
+(function () {
+  const EDGE = 0.95, SKIP = '.cover, .slide:first-child';
+  function fit() {
+    document.querySelectorAll('.slide').forEach(slide => { const old = slide.getAttribute('style'); slide.style.transition = 'none'; slide.style.visibility = 'visible'; one(slide); if (old === null) slide.removeAttribute('style'); else slide.setAttribute('style', old); });
+  }
+  function one(slide) {
+      if (SKIP && slide.matches(SKIP)) return;
+      const F = slide.getBoundingClientRect(), U = F.width / 1600; if (!F.width) return;
+      const plates = [...slide.querySelectorAll('svg rect')].filter(e => { const c = getComputedStyle(e); return !e.closest('defs,pattern,mask,clipPath') && (c.stroke !== 'none' || c.fill !== 'none' && +c.fillOpacity > 0.05 && +c.opacity > 0.05); });
+      for (let turn = 0; turn < 4; turn++) {
+        const seen = new Map(), w = document.createTreeWalker(slide, 4); let n;
+        while ((n = w.nextNode())) {
+          const p = n.parentElement; if (!n.data.trim() || p.closest('script,style,title,desc,defs,h1,h2')) continue;
+          const e = p.closest('svg text') || p, g = document.createRange(); if (seen.has(e)) continue; g.selectNodeContents(e); const q = g.getBoundingClientRect(), c = getComputedStyle(e), m = e.getScreenCTM && e.getScreenCTM();
+          if (!q.width || c.visibility === 'hidden' || +c.opacity === 0 || m && Math.abs(m.b) > 0.02 || !m && q.height > parseFloat(c.fontSize) * 1.9) continue;
+          const a = m ? c.textAnchor : /right|end/.test(c.textAlign) || Math.abs(e.parentElement.getBoundingClientRect().right - q.right) < 2 && getComputedStyle(e.parentElement).justifyContent === 'space-between' && e.previousElementSibling ? 'end' : c.textAlign === 'center' ? 'middle' : 'start';
+          const now = parseFloat(c.fontSize) * (m ? m.a : 1) / U, floor = Math.min(1, Math.max(0.7 * (e.fitFrom || (e.fitFrom = now)), Math.min(16, now)) / now), k = q.height * 0.18;
+          seen.set(e, { e, m, a, floor, l: q.left, r: q.right, t: q.top + k, b: q.bottom - k, w: q.width, s: 1, now, need: 1 });
+        }
+        const T = [...seen.values()], cut = (x, room) => { x.need = Math.min(x.need, room / x.w); x.s = Math.min(x.s, Math.max(x.floor, room / x.w)); };
+        const L = F.left + F.width * 0.038, R = F.left + F.width * EDGE, within = (x, l, r) => cut(x, x.a === 'end' ? x.r - l : x.a === 'middle' ? 2 * Math.min((x.l + x.r) / 2 - l, r - (x.l + x.r) / 2) : r - x.l);
+        T.forEach(x => {
+          if (x.r > R + 2 && x.l < R || x.l < L - 2 && x.r > L) within(x, L, R);
+          const at = x.a === 'end' ? x.r - 1 : x.a === 'middle' ? (x.l + x.r) / 2 : x.l + 1, mid = (x.t + x.b) / 2;
+          plates.forEach(e => { const q = e.getBoundingClientRect(); if (q.width < 24 * U || q.height < 12 * U || at < q.left || at > q.right || mid < q.top || mid > q.bottom || x.l >= q.left - 3 && x.r <= q.right + 3) return; within(x, q.left + 4 * U, q.right - 4 * U); });
+        });
+        T.forEach((x, i) => T.slice(i + 1).forEach(y => {
+          if (x.e.contains(y.e) || y.e.contains(x.e)) return;
+          const W = Math.min(x.r, y.r) - Math.max(x.l, y.l), h = Math.min(x.b, y.b) - Math.max(x.t, y.t); if (W < 2 || h < 2 || h < 0.4 * Math.min(x.b - x.t, y.b - y.t)) return;
+          const [l, r] = x.l <= y.l ? [x, y] : [y, x], gap = 6 * U;
+          if (l.a === 'start' && r.a === 'start') cut(l, r.l - gap - l.l);
+          else if (l.a === 'end' && r.a === 'end') cut(r, r.r - gap - l.r);
+          else if (l.a !== 'end' || r.a !== 'start') { const s = (l.w + r.w - (W + gap) * (l.a === 'middle' || r.a === 'middle' ? 2 : 1)) / (l.w + r.w); cut(l, l.w * s); cut(r, r.w * s); }
+        }));
+        const work = T.filter(x => x.s < 0.995 || x.need < 0.97); if (!work.length) return;
+        work.forEach(x => {
+          const push = (x.r > R + 2 ? R - x.r : x.l < L - 2 ? L - x.l : 0) / U, word = x.e.textContent.trim();
+          if (x.need < x.floor * 0.97 && x.s > 0.97) {
+            if (!x.e.fitCut && x.need > 0.3 && word.length > 5 && !x.e.childElementCount && !/^[\d.,+−%\s-]+$/.test(word)) {
+              x.e.fitCut = 1; const half = word.length / 2, gaps = breaks(word).filter(i => i > 1 && Math.abs(i - half) < half * 0.6).sort((a, b) => Math.abs(a - half) - Math.abs(b - half)), at = gaps.length ? gaps[0] : Math.ceil(half), rows = [word.slice(0, at), word.slice(at).trim()];
+              if (x.m) { const cx = x.e.getAttribute('x') || 0; x.e.textContent = ''; rows.forEach((s, i) => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); p.setAttribute('x', cx); p.setAttribute('dy', i ? '1.08em' : '-0.54em'); p.textContent = s; x.e.append(p); }); }
+              else { x.e.style.whiteSpace = 'pre-line'; x.e.style.lineHeight = '1.15'; x.e.textContent = rows.join('\n'); }
+              return;
+            }
+            if (push && Math.abs(push) < 90 && !x.e.fitPush) { x.e.fitPush = 1; if (x.m) x.e.setAttribute('transform', `translate(${push * U / x.m.a} 0) ${x.e.getAttribute('transform') || ''}`); else x.e.style.translate = push / 16 + 'cqw 0'; }
+            return;
+          }
+          if (!x.m) { x.e.style.fontSize = x.now * x.s / 16 + 'cqw'; return; }
+          const o = x.e.getBBox(), px = x.a === 'end' ? o.x + o.width : x.a === 'middle' ? o.x + o.width / 2 : o.x, py = o.y + o.height * 0.78;
+          x.e.setAttribute('transform', `${x.e.getAttribute('transform') || ''} translate(${px * (1 - x.s)} ${py * (1 - x.s)}) scale(${x.s})`);
+        });
+      }
+  }
+  const run = () => requestAnimationFrame(fit); document.readyState === 'complete' ? run() : addEventListener('load', run); if (document.fonts) document.fonts.ready.then(run); window.fitIn = fit;
+})();
+/* 띄어쓰기가 없는 일본어와 중국어는 낱말 경계에서 나눈다. 구두점은 앞 토막에, 단위는 앞 숫자에 붙인다. */
+function breaks(word) {
+  if (/[\u3040-\u30ff\u3400-\u9fff]/.test(word) && window.Intl && Intl.Segmenter) return [...new Intl.Segmenter(document.documentElement.lang || 'ja', { granularity: 'word' }).segment(word)].filter(p => p.index && !/^[\s、。，．,.!?）)」』】％%・ー〜~:：]/.test(p.segment) && !/[\d（(「『【$¥£€・]$/.test(word.slice(0, p.index))).map(p => p.index);
+  return [...word].map((c, i) => c === ' ' ? i : -1);
+}
+/* 항목이 많거나 값이 커서 글자가 화면을 넘으면 그 그림이나 묶음만 줄여 화면 안에 둔다. 넘지 않으면 아무 일도 하지 않는다. */
+(function () {
+  function texts(box) { const out = [], w = document.createTreeWalker(box, 4); let n; while ((n = w.nextNode())) { if (!n.data.trim() || n.parentElement.closest('script,style,title,desc,defs')) continue; const g = document.createRange(); g.selectNodeContents(n); const q = g.getBoundingClientRect(); if (q.width) out.push([n, q]); } return out; }
+  function keep() {
+    document.querySelectorAll('.slide').forEach(slide => {
+      for (let turn = 0; turn < 3; turn++) {
+        const F = slide.getBoundingClientRect(); if (!F.width) return;
+        const off = q => Math.max(F.left - q.left, q.right - F.right, F.top - q.top, q.bottom - F.bottom) > 1, homes = new Set();
+        texts(slide).forEach(([n, q]) => { if (!off(q)) return; let e = n.parentElement.ownerSVGElement || n.parentElement; if (!n.parentElement.ownerSVGElement) while (e.parentElement !== slide && !e.parentElement.matches('[data-hd="body"]') && !e.parentElement.querySelector(':scope > svg')) e = e.parentElement; homes.add(e); });
+        if (!homes.size) return;
+        homes.forEach(e => {
+          const list = texts(e).map(t => t[1]), l = Math.min(...list.map(q => q.left)), r = Math.max(...list.map(q => q.right)), t = Math.min(...list.map(q => q.top)), b = Math.max(...list.map(q => q.bottom));
+          const L = F.left + F.width * 0.02, R = F.right - F.width * 0.02, T = F.top + F.height * 0.02, D = F.bottom - F.height * 0.05, s = Math.min(1, (R - L) / (r - l), (D - Math.max(T, Math.min(t, F.top + F.height * 0.3))) / (b - t));
+          const x = Math.max(L, Math.min(l, R - (r - l) * s)), y = Math.max(T, Math.min(t, D - (b - t) * s)), o = e.getBoundingClientRect(), old = getComputedStyle(e).transform;
+          e.style.transformOrigin = '0 0'; e.style.transform = `translate(${(x - o.left - (l - o.left) * s) / F.width * 100}cqw, ${(y - o.top - (t - o.top) * s) / F.width * 100}cqw) scale(${s})` + (old === 'none' ? '' : ' ' + old);
+        });
+      }
+    });
+  }
+  const run = () => requestAnimationFrame(keep); document.readyState === 'complete' ? run() : addEventListener('load', run); if (document.fonts) document.fonts.ready.then(run); window.keepIn = keep;
 })();
 </script>
 <!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
@@ -549,6 +731,7 @@ lay('summary', DATA.summary.map((r, i) => {
       if (W.scrollY !== y) W.scrollTo(0, y);
     }
     mark(s, true);
+    setTimeout(tidy, 0);
   }
   function onIO(entries) {
     entries.forEach(function (en) {
@@ -631,20 +814,49 @@ lay('summary', DATA.summary.map((r, i) => {
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
-  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 위아래 화살표, 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
   W.addEventListener('keydown', function (e) {
     if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
     var k = e.key, n = slides().length, t = e.target;
-    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
-    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
-    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
-    else if (k === 'PageUp' || k === ' ') step(-1);
+    if ((k === ' ' || k === 'Enter') && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End|Enter)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === 'ArrowDown' || k === 'Enter' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === 'ArrowUp' || k === ' ') step(-1);
     else if (k === 'Home') presGo(0);
     else if (k === 'End') presGo(n - 1);
     else return;
     e.preventDefault(); e.stopImmediatePropagation();
     show(); setTimeout(sync, 400);
   }, true);
+  /* 발표 모드의 마우스, 터치, 리모컨. 템플릿 리스너보다 앞선다. 왼쪽 4분의 1을 누르면 이전, 나머지는 다음이다. */
+  function presenting(t) { return !scrollOn && frame && !(t && t.closest && t.closest('.sl-nav')); }
+  function hot(t) {
+    if (!t || !t.closest) return false;
+    if (t.closest('a, button, input, select, textarea, label, summary, [role="button"], [data-go], [contenteditable="true"]')) return true;
+    return getComputedStyle(t).cursor === 'pointer';
+  }
+  W.addEventListener('click', function (e) {
+    if (!e.isTrusted || !presenting(e.target) || hot(e.target)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    moved = true;
+    var r = frame.getBoundingClientRect();
+    step(e.clientX < r.left + r.width * 0.25 ? -1 : 1); show();
+  }, true);
+  var wheelAt = 0, touch = null;
+  W.addEventListener('wheel', function (e) {
+    if (!presenting(e.target) || e.ctrlKey || Math.abs(e.deltaY) < 8) return;
+    e.stopImmediatePropagation();
+    if (Date.now() - wheelAt < 450) return;
+    wheelAt = Date.now(); moved = true; step(e.deltaY > 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
+  W.addEventListener('touchstart', function (e) { touch = presenting(e.target) && e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { capture: true, passive: true });
+  W.addEventListener('touchend', function (e) {
+    if (!touch) return;
+    var x = e.changedTouches[0].clientX - touch[0], y = e.changedTouches[0].clientY - touch[1];
+    touch = null;
+    if (Math.abs(x) < 50 || Math.abs(x) < Math.abs(y) * 1.5) return;
+    moved = true; step(x < 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });
@@ -655,6 +867,60 @@ lay('summary', DATA.summary.map((r, i) => {
     if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
     if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
   });
+
+  /* 화면 낭독기. 장마다 번호와 제목을 읽고, 이름 없는 차트에는 장 제목과 차트 속 글자를 이름으로 붙인다. */
+  function name() {
+    var l = slides();
+    l.forEach(function (s, i) {
+      var h = s.querySelector('h1, h2, [data-hd="title"]');
+      var title = (h ? h.innerText || h.textContent : s.getAttribute('data-title') || '').replace(/\s+/g, ' ').trim();
+      s.setAttribute('role', 'group');
+      s.setAttribute('aria-roledescription', window.slWord.slide);
+      if (!s.hasAttribute('aria-label') && !s.hasAttribute('aria-labelledby')) s.setAttribute('aria-label', (i + 1) + ' / ' + l.length + (title ? ', ' + title : ''));
+      var W0 = s.clientWidth * s.clientHeight;
+      Array.prototype.forEach.call(s.querySelectorAll('svg'), function (g) {
+        if (g.closest('[role="img"]') || (g.parentElement && g.parentElement.closest('svg'))) return;
+        var words = Array.prototype.map.call(g.querySelectorAll('text'), function (t) { return t.textContent.trim(); }).filter(Boolean);
+        var r = g.getBoundingClientRect();
+        if (words.length < 3 || r.width * r.height < W0 * 0.03) { if (!words.length && !g.hasAttribute('aria-label')) g.setAttribute('aria-hidden', 'true'); return; }
+        if (g.hasAttribute('aria-label') || g.closest('[aria-hidden="true"]') && g.closest('[aria-hidden="true"]') !== g) return;
+        g.removeAttribute('aria-hidden');
+        g.setAttribute('role', 'img');
+        g.setAttribute('aria-label', (title ? title + '. ' : '') + window.slWord.chart + words.join(', ').slice(0, 600));
+      });
+    });
+  }
+  W.addEventListener('load', function () { setTimeout(name, 0); });
+  /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  function fitTitles() {
+    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    slides().forEach(function (s) {
+      if (s.hasAttribute('data-hd-skip')) return;
+      var h = s.querySelector('[data-hd="title"]');
+      if (!h || !h.getClientRects().length) return;
+      var under = [s.querySelector('[data-hd="sub"]'), s.querySelector('[data-hd="body"]')].filter(function (e) {
+        return e && e.getClientRects().length && e.textContent.trim();
+      })[0];
+      var S = s.getBoundingClientRect(), W = S.width;
+      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      function bad() {
+        var b = box(h);
+        if (b.right > S.right - pad + 2) return true;
+        return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
+      }
+      if (!bad()) return;
+      var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
+      h.style.whiteSpace = 'normal';
+      h.style.lineHeight = '1.2';
+      h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
+      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+    });
+  }
+  function tidy() { try { fitTitles(); name(); } catch (e) {} }
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });
+  W.addEventListener('beforeprint', function () { setTimeout(fitTitles, 0); });
 
   function sync() {
     var l = scrollOn ? list : slides(), c = 0;

@@ -1,262 +1,64 @@
-<!doctype html>
+<!DOCTYPE html>
+<!-- 직접 고칠 때: 글은 화면에 보이는 문장을 찾아 바꾼다. 제목은 40자까지다. 차트 숫자는 DATA에서 바꾸고, 제목과 부제의 숫자는 따로 바꾼다. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>브랜드 리뉴얼 제안 - AI ROASTING</title>
+<title>브랜드 리뉴얼 제안</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
-/* 브랜드 리뉴얼 제안(black-yellow). 먹색 장과 종이빛 장을 번갈아 쓰고, 강조는 꿀빛 노랑 하나다.
-   그림은 벌집 하나로 통일한다. 육각형 칸이 채워지면 있는 값, 비면 없는 값이고, 칸 수를 세어 읽는다.
-   크기는 모두 cqw다. 1600x900 무대에서 1cqw = 16px이다. */
 :root {
-  --soot: #15130F;      /* 먹색 바탕, 종이 위 글자 */
-  --soot-lift: #231F18; /* 먹색 위 한 단 밝은 면 */
-  --soot-line: #40382B; /* 먹색 위 괘선과 빈 칸 테두리 */
-  --wax: #FFFBEF;       /* 종이빛 바탕, 먹색 위 글자 */
-  --wax-deep: #F5ECD6;  /* 종이 위 한 단 짙은 면 */
-  --wax-line: #DDD0B4;  /* 종이 위 괘선 */
-  --honey: #FFC21A;     /* 꿀빛 노랑. 강조 칸과 먹색 위 강조 글자 */
-  --honey-ink: #8A5800; /* 짙은 꿀색. 종이 위 강조 글자 */
-  --husk: #BBAB8F;      /* 회갈색. 먹색 위 보조 글자와 비교 칸 */
-  --husk-ink: #6A5D49;  /* 짙은 회갈색. 종이 위 보조 글자 */
-  --type: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --hexa: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  --soot: #15130F; --soot-lift: #241F18; --soot-line: #51483A; --wax: #FFFBEF; --wax-deep: #F5ECD6; --wax-line: #CFC09F;
+  --honey: #FFC21A; --honey-ink: #8A5800; --husk: #BBAB8F; --husk-ink: #655843; --husk-cell: #A08F74;
+  --letter: 'Pretendard Variable', Pretendard, SL Malgun, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 }
-*, ::before, ::after { margin: 0; padding: 0; box-sizing: border-box; }
-body { background: var(--soot); overflow: hidden; font-family: var(--type); word-break: keep-all; -webkit-font-smoothing: antialiased; }
-.slide { position: absolute; inset: 0; overflow: hidden; opacity: 0; visibility: hidden; font-size: 1.125cqw; line-height: 1.5; font-variant-numeric: tabular-nums; background: var(--ground); color: var(--ink); }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { overflow: hidden; font-family: var(--letter); word-break: keep-all; -webkit-font-smoothing: antialiased; }
+.slide { position: absolute; inset: 0; overflow: hidden; opacity: 0; visibility: hidden; font-variant-numeric: tabular-nums; }
 .slide.active { opacity: 1; visibility: visible; }
-.night { --ground: var(--soot); --ink: var(--wax); --soft: var(--husk); --rule: var(--soot-line); --lift: var(--soot-lift); --mark: var(--honey); --void: var(--soot-line); --other: #8C7D64; --rim: var(--honey); }
-.day { --ground: var(--wax); --ink: var(--soot); --soft: var(--husk-ink); --rule: var(--wax-line); --lift: var(--wax-deep); --mark: var(--honey-ink); --void: #B5A688; --other: #94856B; --rim: var(--soot); }
-.slide em { font-style: normal; color: var(--mark); }
-.slide small { font-size: 1.125cqw; font-weight: 700; letter-spacing: 0; margin-left: 0.15em; }
-.soft { color: var(--soft); }
-.tiny { font-size: 0.9375cqw; font-weight: 700; line-height: 1.4; color: var(--soft); }
-.say { font-size: 1.0625cqw; line-height: 1.5; color: var(--soft); }
-.end-r { text-align: right; }
+.slide em, .slide i { font-style: normal; }
+.slide svg { display: block; overflow: visible; }
+.slide svg text { font-family: var(--letter); font-variant-numeric: tabular-nums; }
 
-/* 머리와 꼬리: 왼쪽 장 번호 칸, 가운데 네 칸 길잡이, 오른쪽 작업 번호 */
-.brow { position: absolute; left: 5cqw; right: 5cqw; top: 2cqw; height: 2.625cqw; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; font-size: 0.9375cqw; font-weight: 700; white-space: nowrap; }
-.brow .where { display: flex; align-items: center; gap: 0.625cqw; }
-.brow .where b { width: 2.375cqw; height: 2.625cqw; clip-path: var(--hexa); background: var(--honey); color: var(--soot); display: grid; place-items: center; font-weight: 900; }
-.brow .code { text-align: right; color: var(--soft); }
-.trail { display: flex; gap: 1.375cqw; color: var(--soft); }
-.trail span { display: flex; align-items: center; gap: 0.4375cqw; }
-.trail span::before { content: ""; width: 0.875cqw; height: 1cqw; clip-path: var(--hexa); background: var(--void); }
-.trail .here { color: var(--ink); font-weight: 900; }
-.trail .here::before { background: var(--mark); }
-.claim { position: absolute; left: 5cqw; right: 5cqw; top: 6cqw; font-size: 3cqw; font-weight: 800; line-height: 3.375cqw; letter-spacing: -0.03em; white-space: nowrap; }
-.scope { position: absolute; left: 5cqw; right: 5cqw; top: 12.0625cqw; font-size: 1.5cqw; font-weight: 600; line-height: 2.125cqw; letter-spacing: -0.015em; white-space: nowrap; }
-.stage { position: absolute; left: 5cqw; right: 5cqw; top: 17cqw; height: 33.5cqw; }
-.foot { position: absolute; left: 5cqw; right: 15cqw; bottom: 2.125cqw; display: flex; justify-content: space-between; align-items: baseline; gap: 2.5cqw; font-size: 0.75cqw; line-height: 1.5; color: var(--soft); }
-.foot i { font-style: normal; margin-right: 1.6em; }
-.foot .pair { font-size: 0.9375cqw; font-weight: 700; white-space: nowrap; }
-.foot .pair b { color: var(--ink); font-weight: 900; }
-
-/* 벌집 칸: 스크립트가 .comb 안에 육각형을 그린다 */
-.comb { display: block; line-height: 0; }
-.comb svg { display: block; overflow: visible; }
-.comb text { font-family: var(--type); font-size: 15px; font-weight: 800; }
-.cell-void { fill: none; stroke: var(--void); stroke-width: 1.5; }
-.cell-open { fill: none; stroke: var(--soft); stroke-width: 1.8; }
-.cell-gone { fill: none; stroke: var(--soft); stroke-width: 1.8; stroke-dasharray: 5 4; }
-.cell-honey { fill: var(--honey); stroke: var(--rim); stroke-width: 1.2; }
-.cell-husk { fill: var(--other); stroke: var(--other); stroke-width: 1.2; }
-.cell-none { fill: none; }
-.cell-wax { fill: var(--wax); stroke: var(--ink); stroke-width: 1.8; }
-.cell-ink { fill: var(--ink); stroke: var(--ink); stroke-width: 1.2; }
-.key { display: flex; flex-wrap: wrap; gap: 0.375cqw 1.625cqw; font-size: 0.9375cqw; font-weight: 700; }
-.key span { display: inline-flex; align-items: center; gap: 0.5cqw; }
-.key .comb { flex: none; }
-
-/* 본문과 곁글: 곁글은 옅은 면 위에 세 항목을 쌓는다 */
-.split { display: grid; gap: 3cqw; height: 100%; }
-.nook { background: var(--lift); padding: 0.5cqw 1.75cqw; display: flex; flex-direction: column; }
-.nook > div { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-.nook > div + div { border-top: 0.0625cqw solid var(--rule); }
-.nook strong { font-size: 2.5cqw; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; }
-
-/* 표 */
-.ledger { width: 100%; border-collapse: collapse; font-size: 1.0625cqw; }
-.ledger th { font-size: 0.9375cqw; font-weight: 700; color: var(--soft); text-align: left; padding: 0 0.625cqw 0.5cqw 0; white-space: nowrap; border-bottom: 0.125cqw solid var(--ink); }
-.ledger td { padding: 0 0.625cqw 0 0; height: var(--row, 2.5625cqw); border-bottom: 0.0625cqw solid var(--rule); white-space: nowrap; }
-.ledger td:first-child { font-weight: 700; }
-.ledger .end-r { text-align: right; padding-right: 1.375cqw; }
-.ledger .sum td { font-weight: 800; border-bottom: 0; border-top: 0.125cqw solid var(--ink); }
-.ledger .hit { background: var(--lift); }
-.seal { display: inline-grid; place-items: center; width: 1.6875cqw; height: 1.875cqw; clip-path: var(--hexa); background: var(--ink); color: var(--ground); font-size: 0.9375cqw; font-weight: 800; vertical-align: middle; margin-right: 0.25cqw; }
-.seal.alone { background: var(--honey); color: var(--soot); }
-.tally { display: flex; align-items: center; gap: 0.75cqw; font-weight: 700; }
-
-/* 표지 */
-.hive { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hive .wall { fill: none; stroke: #37301F; stroke-width: 1.6; }
-.hive .left { fill: #262118; stroke: #4F452F; stroke-width: 1.6; }
-.hive .full { fill: var(--honey); stroke: var(--soot); stroke-width: 3; }
-.cover-top { position: absolute; left: 5cqw; right: 5cqw; top: 3cqw; display: flex; justify-content: space-between; font-size: 0.9375cqw; font-weight: 700; }
-.cover-top b { background: var(--soot); padding: 0.125cqw 0.875cqw; margin: -0.125cqw -0.875cqw 0 0; }
-.cover-name { position: absolute; left: 5cqw; top: 8.625cqw; width: 45cqw; }
-.cover-name h1 { font-size: 7.375cqw; font-weight: 800; line-height: 1.08; letter-spacing: -0.045em; margin: 1.125cqw 0 1.875cqw; white-space: nowrap; }
-.cover-name .say { font-size: 1.3125cqw; width: 40cqw; }
-.offer { position: absolute; left: 5cqw; right: 5cqw; top: 38.25cqw; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 3cqw; }
-.offer > .tiny { grid-column: 1 / -1; padding-bottom: 0.625cqw; color: var(--honey); }
-.offer > div { border-top: 0.0625cqw solid #5A4E38; padding-top: 0.875cqw; }
-.offer .ask { display: flex; align-items: center; justify-content: space-between; height: 3.625cqw; }
-.offer .ask strong { font-size: 2.75cqw; font-weight: 800; letter-spacing: -0.03em; line-height: 1; white-space: nowrap; }
-.offer .turn { display: grid; grid-template-columns: minmax(2.125cqw, auto) auto auto auto 1fr; align-items: center; gap: 0.5625cqw; margin-top: 1.125cqw; padding-top: 0.875cqw; border-top: 0.0625cqw solid var(--soot-line); font-size: 0.9375cqw; font-weight: 700; color: var(--husk); white-space: nowrap; }
-.offer .turn p { color: var(--wax); text-align: right; font-size: 1.0625cqw; }
-.imprint { position: absolute; left: 5cqw; right: 15cqw; bottom: 2.25cqw; display: flex; gap: 3.75cqw; font-size: 0.9375cqw; font-weight: 600; color: var(--soft); }
-
-/* 장 구분: 오른쪽 네 칸 차례, 아래 장마다 다른 벌집 */
-.gate-top { position: absolute; left: 5cqw; right: 5cqw; top: 2.5cqw; display: flex; justify-content: space-between; font-size: 0.9375cqw; font-weight: 700; }
-.gate { position: absolute; left: 5cqw; top: 6.75cqw; width: 48.125cqw; }
-.gate > b { display: block; font-size: 11.875cqw; font-weight: 800; line-height: 0.9; letter-spacing: -0.06em; margin-left: -0.5cqw; color: var(--mark); }
-.gate h1 { font-size: 3.75cqw; font-weight: 800; line-height: 1.2; letter-spacing: -0.035em; margin: 2.125cqw 0 1.375cqw; white-space: nowrap; }
-.gate .say { font-size: 1.375cqw; width: 43.125cqw; }
-.quad { position: absolute; left: 54.5cqw; top: 5.5cqw; width: 40.5cqw; height: 33.125cqw; }
-.quad div { position: absolute; width: 16cqw; height: 18.5cqw; clip-path: var(--hexa); background: var(--void); }
-.quad div::before { content: ""; position: absolute; inset: 0.125cqw; clip-path: var(--hexa); background: var(--ground); }
-.quad div:nth-child(1) { left: 0; top: 0; }
-.quad div:nth-child(2) { left: 16.375cqw; top: 0; }
-.quad div:nth-child(3) { left: 8.1875cqw; top: 14.1875cqw; }
-.quad div:nth-child(4) { left: 24.5625cqw; top: 14.1875cqw; }
-.quad div > * { position: relative; display: block; text-align: center; margin: 0 1.625cqw; }
-.quad b { padding-top: 4.125cqw; font-size: 1.125cqw; font-weight: 800; color: var(--soft); }
-.quad h4 { font-size: 1.75cqw; font-weight: 800; line-height: 1.3; }
-.quad p { font-size: 0.9375cqw; line-height: 1.5; margin-top: 0.5cqw; color: var(--soft); }
-.quad .here { background: var(--honey); color: var(--soot); }
-.quad .here::before { background: var(--honey); }
-.quad .here b, .quad .here p { color: var(--soot); }
-.dock { position: absolute; left: 5cqw; right: 15cqw; top: 41.375cqw; height: 11.875cqw; border-top: 0.0625cqw solid var(--rule); padding-top: 1.125cqw; display: grid; gap: 0 3cqw; align-content: start; }
-.dock .run { display: grid; grid-template-columns: 8.125cqw auto 1fr; align-items: center; gap: 0.875cqw; margin-top: 0.625cqw; font-weight: 700; }
-.dock .run b { font-size: 1.5cqw; font-weight: 800; }
-
-/* 요약 */
-.verdict { background: var(--soot); padding: 1.75cqw 2cqw 1.625cqw; display: flex; flex-direction: column; justify-content: space-between; }
-.verdict h3 { font-size: 1.5cqw; font-weight: 700; line-height: 1.45; letter-spacing: -0.02em; margin-top: 0.375cqw; }
-.verdict .run { display: grid; grid-template-columns: 11cqw auto 1fr; align-items: center; gap: 0.75cqw; font-size: 0.9375cqw; font-weight: 600; height: 2.5625cqw; }
-.verdict .run b { font-size: 1.125cqw; font-weight: 800; }
-.trio { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 0.0625cqw solid var(--rule); padding-top: 0.875cqw; }
-.trio strong { display: block; font-size: 2.125cqw; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
-.gist { display: grid; grid-auto-rows: 1fr; }
-.gist > div { display: grid; grid-template-columns: 6cqw 1fr; align-items: center; border-bottom: 0.0625cqw solid var(--rule); }
-.gist > div > b { font-size: 0.9375cqw; font-weight: 800; color: var(--honey-ink); }
-.gist h4 { font-size: 1.1875cqw; font-weight: 800; line-height: 1.4; }
-.gist .plea { background: var(--lift); border-bottom: 0; margin-left: -1.25cqw; padding-left: 1.25cqw; }
-
-/* 비교 막대 자리의 벌집: 연령대, 연도 */
-.ages { display: grid; grid-auto-rows: 1fr; height: 30.875cqw; margin-top: 0.75cqw; }
-.ages > div { display: grid; grid-template-columns: 5.75cqw 1fr 4.75cqw; align-items: center; gap: 0.875cqw; }
-.ages > div:last-child { border-top: 0.0625cqw dashed var(--soft); }
-.ages h4 { font-size: 1.125cqw; font-weight: 700; text-align: right; }
-.ages .pairs { display: grid; gap: 0; }
-.ages .pairs p { display: flex; align-items: center; gap: 0.75cqw; font-size: 1.0625cqw; font-weight: 700; color: var(--soft); }
-.ages .pairs p:first-child { color: var(--ink); font-weight: 800; }
-.ages strong { font-size: 1.625cqw; font-weight: 800; text-align: right; color: var(--soft); }
-.years { display: grid; grid-template-columns: 4.875cqw repeat(var(--n, 5), 1fr); column-gap: 0.875cqw; align-items: end; justify-items: center; font-size: 1.0625cqw; font-weight: 800; }
-.years > * { text-align: center; }
-.years .name { justify-self: end; text-align: right; align-self: center; }
-.years .line { grid-column: 1 / -1; width: 100%; border-top: 0.0625cqw solid var(--rule); margin: 0.75cqw 0 0.625cqw; }
-
-/* 인터뷰 */
-.voice { position: absolute; left: 5cqw; right: 5cqw; top: 7.375cqw; }
-.voice blockquote { font-size: 3.875cqw; font-weight: 800; line-height: 1.32; letter-spacing: -0.035em; }
-.voice .who { display: flex; gap: 1.125cqw; margin: 1.625cqw 0 2.125cqw; font-size: 1.0625cqw; font-weight: 600; color: var(--soft); }
-.voice .who b { color: var(--honey); }
-.voice .key { margin-top: 1.125cqw; }
-.proof { position: absolute; left: 5cqw; right: 5cqw; top: 41.5cqw; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5cqw; border-top: 0.0625cqw solid var(--rule); padding-top: 1.25cqw; }
-.proof strong { font-size: 3cqw; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
-
-/* 서비스 범위 */
-.pods { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.875cqw; height: 24.125cqw; }
-.pod { background: var(--lift); padding: 1.125cqw 1.125cqw 0.875cqw; display: flex; flex-direction: column; }
-.pod .cap { display: grid; grid-template-columns: 2.75cqw 1fr; gap: 0.75cqw; align-items: center; }
-.pod .cap > b { width: 2.75cqw; height: 3.125cqw; clip-path: var(--hexa); background: var(--honey); color: var(--soot); display: grid; place-items: center; font-size: 0.9375cqw; font-weight: 900; }
-.pod h4 { font-size: 1.125cqw; font-weight: 800; line-height: 1.35; margin: 0.75cqw 0 0.5cqw; height: 2.7em; }
-.pod ul { list-style: none; flex: 1; }
-.pod li { font-size: 1cqw; line-height: 1.4; padding: 0.25cqw 0; }
-.pod .fee { display: flex; justify-content: space-between; align-items: baseline; border-top: 0.0625cqw solid var(--rule); padding-top: 0.625cqw; font-size: 0.9375cqw; font-weight: 700; white-space: nowrap; }
-.pod .fee strong { font-size: 1.5625cqw; font-weight: 800; letter-spacing: -0.02em; }
-.pod .fee small { font-size: 0.9375cqw; }
-.pod.later { background: none; outline: 0.0938cqw dashed var(--soot-line); outline-offset: -0.0938cqw; color: var(--husk); }
-.pod.later .cap > b { background: var(--soot-line); color: var(--wax); }
-.pod.later .fee strong { font-size: 1.125cqw; }
-.purse { margin-top: 1.125cqw; }
-.purse .tiny { display: flex; justify-content: space-between; }
-.purse .tiny b { color: var(--ink); font-size: 1.125cqw; }
-.purse .shares { display: grid; white-space: nowrap; font-size: 0.9375cqw; font-weight: 700; margin: 0.5cqw 0 0.375cqw; }
-
-/* 앞뒤 비교 */
-.shrink { height: 100%; display: grid; grid-template-rows: 2.125cqw; grid-auto-rows: 1fr; }
-.shrink > div { display: grid; grid-template-columns: 12.5cqw 35cqw 6cqw 1fr; gap: 1.625cqw; align-items: center; border-bottom: 0.0625cqw solid var(--rule); }
-.shrink > div:first-child { border-bottom: 0.125cqw solid var(--ink); font-size: 0.9375cqw; font-weight: 700; color: var(--soft); align-items: start; }
-.shrink h4 { font-size: 1.1875cqw; font-weight: 800; line-height: 1.3; }
-.shrink h4 span { display: block; font-size: 0.9375cqw; font-weight: 600; color: var(--soft); }
-.shrink .tally { justify-content: space-between; font-size: 1.0625cqw; }
-.shrink strong { font-size: 1.75cqw; font-weight: 800; text-align: right; }
-
-/* 고객 칸 */
-.trades > div { display: grid; grid-template-columns: 9.375cqw 1fr 6.875cqw; align-items: center; height: 6.625cqw; border-bottom: 0.0625cqw solid var(--rule); }
-.trades h4 { font-size: 1.25cqw; font-weight: 800; line-height: 1.35; }
-.trades h4 span, .trades strong span { display: block; font-size: 0.9375cqw; font-weight: 600; letter-spacing: 0; color: var(--soft); }
-.trades strong { font-size: 1.875cqw; font-weight: 800; line-height: 1.2; text-align: right; }
-.gloss { display: grid; grid-template-columns: auto 1fr; gap: 0.5cqw 1.375cqw; margin-top: 1.5cqw; font-size: 1.0625cqw; }
-
-/* 12주 일정 */
-.weeks { display: grid; grid-template-columns: 17.75cqw repeat(var(--n, 12), 1fr); margin-top: 0.875cqw; }
-.weeks .wk { font-size: 0.9375cqw; line-height: 1.35; font-weight: 800; padding-left: 0.375cqw; height: 3cqw; }
-.weeks .wk span { display: block; font-weight: 600; color: var(--soft); }
-.weeks .job { grid-column: 1; height: var(--lane, 2.5625cqw); display: flex; align-items: center; font-size: 1.0625cqw; font-weight: 700; border-top: 0.0625cqw solid var(--rule); white-space: nowrap; }
-.weeks .lane { --shift: calc((var(--lane, 2.5625cqw) - 2.5625cqw) / 2); grid-column: 2 / -1; height: var(--lane, 2.5625cqw); position: relative; border-top: 0.0625cqw solid var(--rule); background: repeating-linear-gradient(90deg, var(--rule) 0 0.0625cqw, transparent 0.0625cqw calc(100% / var(--n, 12))); }
-.weeks .bar { position: absolute; top: calc(0.375cqw + var(--shift)); height: 1.75cqw; left: calc(var(--from) * 100% / var(--n, 12)); width: calc(var(--span) * 100% / var(--n, 12)); clip-path: polygon(0.5cqw 0, calc(100% - 0.5cqw) 0, 100% 50%, calc(100% - 0.5cqw) 100%, 0.5cqw 100%, 0 50%); background: var(--soot); color: var(--wax); display: flex; align-items: center; padding-left: 1cqw; font-size: 0.9375cqw; font-weight: 800; }
-.weeks .bar.two { background: #8A7C65; color: var(--soot); }
-.weeks .bar.three { background: var(--wax-line); color: var(--soot); }
-.weeks .meet { position: absolute; top: calc(0.3125cqw + var(--shift)); width: 1.6875cqw; height: 1.9375cqw; margin-left: -0.8438cqw; left: calc(var(--at) * 100% / var(--n, 12)); clip-path: var(--hexa); background: var(--soot); }
-.weeks .meet::after { content: ""; position: absolute; inset: 0.1562cqw; clip-path: var(--hexa); background: var(--honey); }
-.weeks .meet-name { position: absolute; top: calc(0.5625cqw + var(--shift)); right: calc(100% - var(--at) * 100% / var(--n, 12) + 1.25cqw); font-size: 0.9375cqw; font-weight: 800; white-space: nowrap; }
-.ready { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.75cqw; margin-top: 1.125cqw; background: var(--lift); padding: 0.875cqw 1.375cqw; }
-.ready b { font-size: 0.9375cqw; color: var(--honey-ink); }
-.ready p { font-size: 1.0625cqw; line-height: 1.45; }
-
-/* 목표와 지급 */
-.aims { display: grid; grid-template-columns: 1fr 1fr; gap: 0.875cqw; margin: 0.625cqw 0 0.75cqw; flex: 1; }
-.aim { background: var(--lift); padding: 0.875cqw 1cqw; display: flex; flex-direction: column; justify-content: space-between; }
-.aim strong { font-size: 3.125cqw; font-weight: 800; line-height: 1.05; letter-spacing: -0.04em; }
-.aim strong small { font-size: 1.375cqw; }
-.aim .tiny { display: flex; justify-content: space-between; }
-.aim .tiny b { color: var(--ink); }
-.aim .say { font-size: 1cqw; line-height: 1.45; }
-.stack { display: flex; flex-direction: column; }
-.dues { display: grid; font-size: 0.9375cqw; font-weight: 700; margin-top: 0.5cqw; white-space: nowrap; }
-.dues span { text-align: right; padding-right: 0.5cqw; color: var(--soft); }
-.dues.names span { text-align: left; color: var(--ink); }
-
-/* 마무리 */
-.close { position: absolute; left: 5cqw; right: 5cqw; top: 6.25cqw; }
-.close h1 { font-size: 4.375cqw; font-weight: 800; letter-spacing: -0.04em; line-height: 1.25; margin: 0.25cqw 0 0.5cqw; white-space: nowrap; }
-.close > .say { font-size: 1.375cqw; }
-.close > .say b { color: var(--ink); }
-.picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.375cqw; margin-top: 3cqw; }
-.picks > div { height: 13.5cqw; background: var(--soot); color: var(--wax); clip-path: polygon(2.75cqw 0, calc(100% - 2.75cqw) 0, 100% 50%, calc(100% - 2.75cqw) 100%, 2.75cqw 100%, 0 50%); padding: 2.25cqw 2.75cqw 0 4.125cqw; }
-.picks b { font-size: 0.9375cqw; font-weight: 800; color: var(--honey); }
-.picks strong { display: block; font-size: 2.375cqw; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; margin-bottom: 0.5cqw; white-space: nowrap; }
-.picks p { font-size: 1.125cqw; line-height: 1.5; color: var(--husk); }
-.path { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 3.375cqw; position: relative; }
-.path::before { content: ""; position: absolute; left: 0; right: 0; top: 1.0625cqw; border-top: 0.125cqw solid var(--wax-line); }
-.path .comb { position: relative; margin-bottom: 0.625cqw; }
-.path p { font-size: 1.3125cqw; font-weight: 700; line-height: 1.4; }
-.people { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5cqw; margin-top: 2.75cqw; border-top: 0.0625cqw solid var(--rule); padding-top: 1.125cqw; }
-.people b { margin-right: 0.875cqw; font-weight: 800; }
-
-/* 인쇄: 한 장을 한 쪽에 찍는다 */
-@media print {
-  html, body { height: auto; overflow: visible; }
-  .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1; visibility: visible; break-after: page; }
-  .sl-nav { display: none !important; }
-}
+/* 크기는 cqw와 cqh다. 1600x900에서 1cqw = 16px, 1cqh = 9px */
+.slide { background: var(--ground); color: var(--ink); }
+.night { --ground: var(--soot); --ink: var(--wax); --dim: var(--husk); --glow: var(--honey); --line: var(--soot-line); --cell: var(--husk-cell); --cell-ink: var(--soot); --rim: var(--honey); --patch: var(--soot-lift); }
+.day { --ground: var(--wax); --ink: var(--soot); --dim: var(--husk-ink); --glow: var(--honey-ink); --line: var(--wax-line); --cell: var(--soot); --cell-ink: var(--wax); --rim: var(--soot); --patch: var(--wax-deep); }
+.slide em { color: var(--glow); }
+/* 머리줄은 자리를 고정해, 앞뒤 요소를 지워도 밀리지 않는다 */
+.where { position: absolute; left: 6cqw; top: 5.2cqh; font-size: 1.125cqw; font-weight: 800; color: var(--glow); }
+.where::before { content: ''; display: inline-block; width: 1.3cqw; height: 1.5cqw; margin-right: 0.7cqw; vertical-align: -0.25cqw; background: var(--honey); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.meet { position: absolute; right: 6cqw; top: 5.2cqh; max-width: 50cqw; font-size: 1.125cqw; font-weight: 700; line-height: 1.6; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.claim { position: absolute; left: 6cqw; top: 11.4cqh; font-size: 2.95cqw; font-weight: 850; line-height: 1.15; letter-spacing: -0.035em; white-space: nowrap; }
+.scope { position: absolute; left: 6cqw; top: 18.6cqh; font-size: 1.5cqw; font-weight: 700; line-height: 1.35; white-space: nowrap; }
+.floor { position: absolute; left: 6cqw; right: 6cqw; top: 26.6667cqh; bottom: 11.1111cqh; }
+.floor svg { width: 100%; height: 100%; }
+.cite { position: absolute; left: 6cqw; right: 6cqw; bottom: 4.2cqh; display: flex; justify-content: space-between; gap: 3cqw; font-size: 1cqw; line-height: 1.4; color: var(--dim); }
+.cite b { flex: none; max-width: 24cqw; margin-right: 7cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.duo { display: grid; grid-template-columns: 1fr 19cqw; gap: 4cqw; }
+.facts { display: grid; grid-auto-rows: 1fr; background: var(--patch); }
+.facts div { margin: 0 1.8cqw; display: flex; flex-direction: column; justify-content: center; }
+.facts div + div { border-top: 2px solid var(--line); }
+.facts b { font-size: 3.1cqw; font-weight: 850; line-height: 1.1; letter-spacing: -0.04em; }
+.facts b small { font-size: 0.45em; letter-spacing: 0; }
+.facts span { margin-top: 1cqh; font-size: 1.2cqw; font-weight: 600; line-height: 1.45; color: var(--dim); }
+.opening svg { position: absolute; right: 0; top: 0; width: 54cqw; height: 100cqh; }
+.opening .title { position: absolute; left: 6cqw; top: 14cqh; width: 46cqw; }
+.opening .by { width: 42cqw; font-size: 1.3cqw; font-weight: 700; line-height: 1.45; color: var(--dim); }
+.opening h1 { margin-top: 3cqh; font-size: 6.2cqw; font-weight: 900; line-height: 1.1; letter-spacing: -0.05em; }
+.opening .lead { width: 37cqw; margin-top: 3.2cqh; font-size: 1.5cqw; font-weight: 600; line-height: 1.55; }
+.opening .key { position: absolute; left: 6cqw; bottom: 8cqh; width: 37cqw; padding-top: 2cqh; border-top: 2px solid var(--line); font-size: 1.2cqw; font-weight: 700; line-height: 1.5; color: var(--dim); }
+.sums { width: 100%; border-collapse: collapse; font-size: 1.25cqw; line-height: 1.4; }
+.sums td { padding: 1.5cqh 1cqw 1.5cqh 0; border-bottom: 1.5px solid var(--line); vertical-align: top; }
+.sums td:first-child { width: 17cqw; font-weight: 800; }
+.sums td:last-child { width: 13cqw; padding-right: 0; font-weight: 850; text-align: right; }
+@media print { html, body { overflow: visible; } .slide { position: relative !important; opacity: 1 !important; visibility: visible !important; width: 1600px; height: 900px; break-after: page; } .sl-nav { display: none !important; } }
 </style>
 <style id="sl-169">
+  /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @media (max-height: 500px) { html.sl-scroll { --sl-pad: 4px !important; } }
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
      슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
   html, body { height: 100%; }
@@ -298,7 +100,7 @@ body { background: var(--soot); overflow: hidden; font-family: var(--type); word
   function fit() {
     var w = root.clientWidth || innerWidth, h = innerHeight;
     var k = Math.min(w / 1600, h / 900);
-    var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+    var side = lim(12, w * 0.04, 56), pad = h < 500 ? 4 : lim(16, w * 0.04, 56);
     var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
     root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
     root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
@@ -307,484 +109,303 @@ body { background: var(--soot); overflow: hidden; font-family: var(--type); word
   addEventListener('resize', fit);
 })();
 </script>
+<style id="sl-lang">
+  /* 다른 언어 (slide-library 공통). <html lang>을 ja나 zh-CN으로 바꾸면 한자가 있는 글꼴과 그 언어의 줄바꿈을 쓴다. */
+  .sl-frame:lang(ja), .sl-frame:lang(ja) * { font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif !important; word-break: normal !important; line-break: strict; }
+  .sl-frame:lang(zh), .sl-frame:lang(zh) * { font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif !important; word-break: normal !important; line-break: strict; }
+  @supports (word-break: auto-phrase) { .sl-frame:lang(ja), .sl-frame:lang(ja) * { word-break: auto-phrase !important; } }
+</style>
+<script id="sl-lang-js">
+/* 조작 바와 화면 낭독기의 말 (slide-library 공통). <html lang>을 따른다. */
+window.slWord = (function () {
+  var all = {
+    ko: { bar: '슬라이드 조작', prev: '이전 슬라이드', prevTip: '이전 (←)', next: '다음 슬라이드', nextTip: '다음 (→)', full: '전체화면', fullTip: '전체화면 (F)', slide: '슬라이드', chart: '차트 값: ' },
+    en: { bar: 'Slide controls', prev: 'Previous slide', prevTip: 'Previous (←)', next: 'Next slide', nextTip: 'Next (→)', full: 'Full screen', fullTip: 'Full screen (F)', slide: 'slide', chart: 'Chart values: ' },
+    ja: { bar: 'スライドの操作', prev: '前のスライド', prevTip: '前へ (←)', next: '次のスライド', nextTip: '次へ (→)', full: '全画面表示', fullTip: '全画面表示 (F)', slide: 'スライド', chart: 'グラフの値: ' },
+    zh: { bar: '幻灯片控制', prev: '上一张', prevTip: '上一张 (←)', next: '下一张', nextTip: '下一张 (→)', full: '全屏', fullTip: '全屏 (F)', slide: '幻灯片', chart: '图表数值: ' }
+  };
+  var lang = (document.documentElement.lang || 'ko').slice(0, 2), w = all[lang] || all.en;
+  if (lang !== 'ko') document.addEventListener('DOMContentLoaded', function () {
+    [['.sl-nav', 'bar'], ['.sl-nav-prev', 'prev', 'prevTip'], ['.sl-nav-next', 'next', 'nextTip'], ['.sl-fs-btn', 'full', 'fullTip']].forEach(function (a) {
+      var e = document.querySelector(a[0]);
+      if (!e) return;
+      e.setAttribute('aria-label', w[a[1]]);
+      if (a[2]) e.title = w[a[2]];
+    });
+  });
+  return w;
+})();
+</script>
 </head>
 <body>
 <div class="sl-frame">
-<!-- 1 · 표지. 화면을 덮는 벌집에서 흩어진 11칸이 노란 한 덩어리로 모임. 아래는 요지 숫자 3개와 전후 칸(칸 하나 = 1개) -->
-<section class="slide night active" data-id="cover" data-hd-skip>
-<svg class="hive" data-n="11" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"></svg>
-  <div class="cover-top"><span>두레결 디자인 × 한결제과 · 2026년 12월 9일 제안 발표</span><b>제안서 DR-2612</b></div>
-  <div class="cover-name">
-    <span class="tiny">한결제과 브랜드 리뉴얼 · 12주 제안</span>
-    <h1>흩어진 11개를<br><em>하나의 한결</em>로</h1>
-    <p class="say">제품군 11개가 로고 4종, 주색 9개, 서체 5종을 함께 써서 매대에서 한 회사로 보이지 않음. 12주 안에 하나의 체계로 묶는 안을 제안함.</p>
+<!-- 이 덱의 장치: 육각형 벌집 칸 하나가 단위 하나다. 채운 칸의 수가 값이고 빈 테두리 칸은 남은 몫이나 줄어든 몫이다 -->
+<section class="slide active night opening" data-id="cover" data-hd-skip>
+  <svg data-fig="cover" viewBox="0 0 864 900" role="img" aria-label="서로 떨어진 벌집 칸 열한 개가 노란 칸 하나로 모이는 그림"></svg>
+  <div class="title">
+    <p class="by">두레결 디자인 · 2026년 12월 9일 제안</p>
+    <h1>브랜드 리뉴얼<br><em>12주 제안</em></h1>
+    <p class="lead">한결제과 제품 11종이 로고 4종을 섞어 씀. 12주 동안 2억 4,000만 원으로 하나의 체계로 묶는 안을 제안함.</p>
   </div>
-  <div class="offer">
-    <span class="tiny">제안 요지</span>
-    <div><div class="ask"><strong>12<small>주</small></strong><span class="tiny end-r">2027년 1월 6일 착수<br>3월 30일 최종 납품</span></div><div class="turn"><span>로고</span><span class="comb" data-v="0" data-tone="void" data-w="18" data-of="4"></span><span>에서</span><span class="comb" data-v="1" data-tone="honey" data-w="18"></span><p>4종에서 1종으로</p></div></div>
-    <div><div class="ask"><strong>2억&nbsp;4,000<small>만&nbsp;원</small></strong><span class="tiny end-r">서비스 3개<br>4번 나눠 지급</span></div><div class="turn"><span>주색</span><span class="comb" data-v="0" data-tone="void" data-w="18" data-of="9"></span><span>에서</span><span class="comb" data-v="3" data-tone="honey" data-w="18"></span><p>9개에서 3개로</p></div></div>
-    <div><div class="ask"><strong>45<small>%</small></strong><span class="tiny end-r">보조 인지도 목표<br>2027년 말, 지금 33%</span></div><div class="turn"><span>서체</span><span class="comb" data-v="0" data-tone="void" data-w="18" data-of="5"></span><span>에서</span><span class="comb" data-v="2" data-tone="honey" data-w="18"></span><p>5종에서 2종으로</p></div></div>
-  </div>
-  <div class="imprint"><span>두레결 디자인 × 한결제과</span><span>한결제과 브랜드 리뉴얼 제안</span><span>작업 번호 DR-2612</span></div>
+  <p class="key">벌집 칸 하나가 단위 하나임. 채운 칸을 세면 값이 되고, 빈 칸은 남은 몫이나 줄어든 몫임</p>
 </section>
-<!-- 2 · 요약. 왼쪽 먹색 결론 상자(결론, 보조 인지도 벌집 4줄, 수치 3개), 오른쪽 요지 5줄. 칸 하나 = 5% -->
-<section class="slide day" data-id="summary">
-<div class="brow"><span class="where"><b></b>요약 · 결론과 요청 사항</span><div class="trail"><span>01 진단</span><span>02 제안</span><span>03 근거</span><span>04 실행</span></div><span class="code">DR-2612 · 한결제과 브랜드 리뉴얼 제안</span></div>
-  <h2 class="claim" data-hd="title">12주, 2억&nbsp;4,000만&nbsp;원으로 브랜드 체계를 <em>통합</em>함</h2>
-  <p class="scope" data-hd="sub">진단, 제안, 근거, 실행의 요지와 요청 사항(2026년 12월 기준)</p>
-  <div class="stage" data-hd="body">
-<div class="split" style="grid-template-columns: 36.875cqw 1fr">
-      <div class="verdict night" style="color: var(--wax)">
-        <div><span class="tiny">결론</span><h3>제품군 11개를 로고 1종, 주색 3개, 공용 패키지 틀 3개로 묶고 <em>2027년 말 보조 인지도 45%</em>를 목표로 함.</h3></div>
-        <div><span class="tiny">보조 인지도(%, 칸 하나 = 5%)</span><div class="run"><span>한결제과 지금</span><span class="comb" data-v="33" data-tone="husk" data-w="26" data-unit="5" data-of="10"></span><b>33%</b></div><div class="run"><span>경쟁 3사 평균</span><span class="comb" data-v="45" data-tone="husk" data-w="26" data-unit="5" data-of="10"></span><b>45%</b></div><div class="run"><span>온담식품 리뉴얼 1년 뒤</span><span class="comb" data-v="41" data-tone="husk" data-w="26" data-unit="5" data-of="10"></span><b>41%</b></div><div class="run"><span>한결제과 2027년 말 목표</span><span class="comb" data-v="45" data-tone="honey" data-w="26" data-unit="5" data-of="10"></span><b>45%</b></div></div>
-        <div class="trio"><div><strong>12<small>주</small></strong><span class="tiny">착수에서 납품까지</span></div><div><strong>3<small>개</small></strong><span class="tiny">제안 서비스</span></div><div><strong>19<small>곳</small></strong><span class="tiny">리뉴얼 고객 재계약</span></div></div>
-      </div>
-      <div class="gist">
-        <div><b>01 진단</b><div><h4>제품군 11개가 한 회사 제품으로 읽히지 않음</h4><p class="say">로고 4종, 주색 9개, 서체 5종이 섞임. 회사 인지 응답률 47%(매출 가중 평균), 20대 보조 인지도 18%로 경쟁사 평균 41%의 절반 이하임.</p></div></div>
-        <div><b>02 제안</b><div><h4>서비스 3개로 체계와 첫 캠페인, 자사몰까지 바꿈</h4><p class="say">아이덴티티 시스템 1억&nbsp;1,000만&nbsp;원, 캠페인 6,000만&nbsp;원, 자사몰 7,000만&nbsp;원. 패키지는 공용 틀 3개로 정리함.</p></div></div>
-        <div><b>03 근거</b><div><h4>같은 문제를 푼 온담식품은 1년 새 인지도 22%에서 41%</h4><p class="say">리뉴얼 고객 23곳 중 19곳이 재계약함. 최근 3년 납기 준수율 96%.</p></div></div>
-        <div><b>04 실행</b><div><h4>12주 일정을 확정 회의 3번으로 나눠 진행함</h4><p class="say">1월 6일 착수, 2월 2일 전략 확정, 3월 2일 아이덴티티 확정, 3월 30일 최종 납품.</p></div></div>
-        <div class="plea"><b>요청</b><div><h4>12월 16일까지 범위 3개와 2억&nbsp;4,000만&nbsp;원 회신</h4><p class="say">회신 후 12월 23일 계약, 1월 6일 착수 회의 진행.</p></div></div>
-      </div>
-    </div>
-  </div>
-  <div class="foot"><span><i>33%와 45%는 진단 설문(n=600, 2026.11), 온담식품 41%는 분기 추적 조사(n=400, 2025.12)로 조사가 다름</i><i>출처: 두레결 디자인 진단 설문, 온담식품 브랜드 추적 조사</i></span><span class="pair">두레결 디자인 × <b>한결제과</b></span></div>
+<section class="slide day" data-id="brief">
+  <span class="where">요약</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
+  <h2 class="claim" data-hd="title"><em>2억 4,000만 원</em>으로 로고 4종을 1종으로 묶음</h2>
+  <p class="scope" data-hd="sub">서비스별 제안 금액(칸 하나 = 1,000만 원, 부가세 별도)</p>
+  <div class="floor duo" data-hd="body"><svg data-fig="brief" viewBox="0 0 1040 560" role="img" aria-label="아이덴티티 1억 1,000만, 자사몰 7,000만, 캠페인 6,000만 원"></svg><div class="facts"><div><b>8<small>억 원</small></b><span>손익분기 매출(더 팔아야 할 매출). 2026년 매출 1,840억 원의 0.4%</span></div><div><b>-2.4<small>억 원</small></b><span>매출이 그대로일 때의 손실. 한 번에 끝나는 비용임</span></div></div></div>
+  <p class="cite"><span>주: 공헌이익률 30%로 계산함(2.4억 ÷ 0.3 = 8억 원). 인지도 상승이 매출로 이어진다는 보장은 없음. 산식은 부록</span><b>두레결 디자인</b></p>
 </section>
-<!-- 3 · 장 구분 01. 아래 장치는 보조 인지도 벌집 2줄(칸 하나 = 5%) -->
-<section class="slide night" data-id="gate-1" data-hd-skip>
-<div class="gate-top"><span>01 · 진단</span><span class="soft">DR-2612 · 한결제과 브랜드 리뉴얼 제안</span></div>
-  <div class="gate"><b>01</b><h1>제품군 11개가 한 회사<br>제품으로 <em>읽히지 않는</em> 상태임</h1><p class="say">매대, 설문, 매출, 인터뷰 네 갈래로 한결제과 브랜드 인지가 약한 지점을 확인함.</p></div>
-  <div class="quad"><div class="here"><b>01</b><h4>진단</h4><p>로고와 색 사용, 보조 인지도, 매출 흐름, 소비자 인터뷰</p></div><div><b>02</b><h4>제안</h4><p>서비스 범위와 비용, 리뉴얼 전후 체계</p></div><div><b>03</b><h4>근거</h4><p>투입 팀, 온담식품 사례, 재계약</p></div><div><b>04</b><h4>실행</h4><p>12주 일정, 지급 조건, 목표 지표</p></div></div>
-  <div class="dock" style="grid-template-columns: 38.75cqw 1fr">
-<div><span class="tiny">보조 인지도(%, 2026년 11월, n=600, 칸 하나 = 5%)</span><div class="run"><span>한결제과</span><span class="comb" data-v="33" data-tone="honey" data-w="40" data-unit="5" data-of="10"></span><b>33%</b></div><div class="run"><span>경쟁 3사 평균</span><span class="comb" data-v="45" data-tone="husk" data-w="40" data-unit="5" data-of="10"></span><b>45%</b></div></div>
-    <p class="say" style="align-self: end">격차 12%p는 20대에서 23%p로 가장 큼. 같은 기간 매출 성장률은 2026년 1.7%로 4년 중 가장 낮음. 단독 로고 D 제품군 3개는 회사 인지 응답률이 18%로, 나머지 8개 56%의 3분의 1 수준임</p>
-  </div>
+<section class="slide night" data-id="logos">
+  <span class="where">진단 · 로고</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
+  <h2 class="claim" data-hd="title">제품 11종이 로고 <em>4종</em>을 섞어 씀</h2>
+  <p class="scope" data-hd="sub">로고별 제품과 한결 제품으로 알아본 비율(칸 하나 = 제품 1종, 채운 넓이 = 알아본 비율)</p>
+  <div class="floor" data-hd="body"><svg data-fig="logos" viewBox="0 0 1408 560" role="img" aria-label="단독 로고 D를 쓰는 3종은 12~22%만 한결 제품으로 알아봄"></svg></div>
+  <p class="cite"><span>주: 매대 사진을 보고 제조사를 한결제과로 고른 비율. 11종의 단순 평균은 43%. 600명 응답. 출처: 진단 설문(2026.11)</span><b>두레결 디자인</b></p>
 </section>
-<!-- 4 · 진단표. 회사 인지 응답률은 벌집 10칸(칸 하나 = 10%). 전체 행은 매출 가중 평균 Σ(매출 × 응답률) ÷ 1,840 = 47.3%, D 3개 18.1%, 나머지 8개 56.1%. 매출 합계 1,840, 비중 열은 반올림해 합 99.8% -->
-<section class="slide day" data-id="audit">
-<div class="brow"><span class="where"><b>01</b>진단 · 제품군별 사용 현황</span><div class="trail"><span class="here">01 진단</span><span>02 제안</span><span>03 근거</span><span>04 실행</span></div><span class="code">DR-2612 · 한결제과 브랜드 리뉴얼 제안</span></div>
-  <h2 class="claim" data-hd="title">제품군 11개에 쓰인 로고가 <em>4종</em>임</h2>
-  <p class="scope" data-hd="sub">제품군별 매출, 로고, 주색, 서체, 패키지 도입 연도, 회사 인지 응답률(억&nbsp;원, %, 2026년)</p>
-  <div class="stage" data-hd="body">
-<div class="split" style="grid-template-columns: 1fr 21.25cqw">
-      <table class="ledger" style="--row: 2.5938cqw">
-        <thead><tr><th>제품군</th><th class="end-r">2026년 전망 매출</th><th class="end-r">비중</th><th>로고</th><th>주색</th><th>서체</th><th class="end-r">패키지 도입 연도</th><th>회사 인지 응답률①</th></tr></thead>
-        <tbody>
-<tr><td>한결 버터쿠키</td><td class="end-r">310</td><td class="end-r soft">16.8%</td><td><span class="seal">C</span></td><td>빨강</td><td>명조</td><td class="end-r">2016</td><td><div class="tally"><span class="comb" data-v="71" data-tone="ink" data-w="16" data-unit="10" data-of="10"></span>71%</div></td></tr>
-<tr><td>보리건빵</td><td class="end-r">240</td><td class="end-r soft">13.0%</td><td><span class="seal">A</span></td><td>갈색</td><td>고딕</td><td class="end-r">2009</td><td><div class="tally"><span class="comb" data-v="64" data-tone="ink" data-w="16" data-unit="10" data-of="10"></span>64%</div></td></tr>
-<tr class="hit"><td>쌀과자 소담</td><td class="end-r">220</td><td class="end-r soft">12.0%</td><td><span class="seal alone">D</span></td><td>연두</td><td>손글씨</td><td class="end-r">2021</td><td><div class="tally"><span class="comb" data-v="22" data-tone="honey" data-w="16" data-unit="10" data-of="10"></span>22%</div></td></tr>
-<tr><td>초코칩 쿠키</td><td class="end-r">205</td><td class="end-r soft">11.1%</td><td><span class="seal">C</span></td><td>남색</td><td>고딕</td><td class="end-r">2018</td><td><div class="tally"><span class="comb" data-v="58" data-tone="ink" data-w="16" data-unit="10" data-of="10"></span>58%</div></td></tr>
-<tr><td>카스텔라</td><td class="end-r">190</td><td class="end-r soft">10.3%</td><td><span class="seal">B</span></td><td>노랑</td><td>명조</td><td class="end-r">2012</td><td><div class="tally"><span class="comb" data-v="47" data-tone="ink" data-w="16" data-unit="10" data-of="10"></span>47%</div></td></tr>
-<tr><td>웨하스</td><td class="end-r">170</td><td class="end-r soft">9.2%</td><td><span class="seal">B</span></td><td>분홍</td><td>둥근 고딕</td><td class="end-r">2013</td><td><div class="tally"><span class="comb" data-v="39" data-tone="ink" data-w="16" data-unit="10" data-of="10"></span>39%</div></td></tr>
-<tr><td>양갱</td><td class="end-r">140</td><td class="end-r soft">7.6%</td><td><span class="seal">A</span></td><td>갈색</td><td>명조</td><td class="end-r">2008</td><td><div class="tally"><span class="comb" data-v="52" data-tone="ink" data-w="16" data-unit="10" data-of="10"></span>52%</div></td></tr>
-<tr class="hit"><td>감자칩 바삭</td><td class="end-r">125</td><td class="end-r soft">6.8%</td><td><span class="seal alone">D</span></td><td>주황</td><td>손글씨</td><td class="end-r">2022</td><td><div class="tally"><span class="comb" data-v="15" data-tone="honey" data-w="16" data-unit="10" data-of="10"></span>15%</div></td></tr>
-<tr><td>약과</td><td class="end-r">90</td><td class="end-r soft">4.9%</td><td><span class="seal">C</span></td><td>금색</td><td>붓글씨</td><td class="end-r">2019</td><td><div class="tally"><span class="comb" data-v="33" data-tone="ink" data-w="16" data-unit="10" data-of="10"></span>33%</div></td></tr>
-<tr class="hit"><td>젤리 츄잉</td><td class="end-r">80</td><td class="end-r soft">4.3%</td><td><span class="seal alone">D</span></td><td>보라</td><td>둥근 고딕</td><td class="end-r">2023</td><td><div class="tally"><span class="comb" data-v="12" data-tone="honey" data-w="16" data-unit="10" data-of="10"></span>12%</div></td></tr>
-<tr><td>선물세트</td><td class="end-r">70</td><td class="end-r soft">3.8%</td><td><span class="seal">C</span></td><td>빨강</td><td>명조</td><td class="end-r">2020</td><td><div class="tally"><span class="comb" data-v="61" data-tone="ink" data-w="16" data-unit="10" data-of="10"></span>61%</div></td></tr>
-<tr class="sum"><td>전체 11개</td><td class="end-r">1,840</td><td class="end-r">100%</td><td>4종</td><td>9개</td><td>5종</td><td></td><td><div class="tally"><span class="comb" data-v="47.3" data-tone="ink" data-w="16" data-unit="10" data-of="10"></span>가중 평균 47%</div></td></tr>
-        </tbody>
-      </table>
-      <aside class="nook">
-<div><span class="tiny">로고 4종</span><strong>A · B · C · D</strong><p class="say">A 1998년, B 2009년, C 2016년. D는 2021년 이후 단독 로고</p></div>
-<div><span class="tiny">단독 로고 D 제품군 3개</span><strong>18<small>%</small></strong><p class="say">회사 인지 응답률 가중 평균. 나머지 8개 56%의 3분의 1 수준</p></div>
-<div><span class="tiny">매대 탐색 시간②</span><strong>14<small>초</small></strong><p class="say">한결 제품 3개를 찾는 시간. 경쟁사&nbsp;8초</p></div>
-</aside>
-    </div>
-  </div>
-  <div class="foot"><span><i>① 매대 진열 화면을 보고 제조사를 한결제과로 고른 비율(n=600). 전체와 D는 매출 가중 평균</i><i>② 매장 6곳 관찰, 24명 평균</i><i>출처: 한결제과 제품별 매출(2026년 전망), 진단 설문, 2026.11. 비중은 반올림 값</i></span><span class="pair">두레결 디자인 × <b>한결제과</b></span></div>
+<section class="slide day" data-id="ages">
+  <span class="where">진단 · 인지도</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
+  <h2 class="claim" data-hd="title">20대 인지도는 18%로 경쟁사 41%의 <em>절반 이하</em>임</h2>
+  <p class="scope" data-hd="sub">연령대별 보조 인지도(칸 하나 = 5%, 2026년 11월, 600명)</p>
+  <div class="floor duo" data-hd="body"><svg data-fig="ages" viewBox="0 0 1040 560" role="img" aria-label="20대 18 대 41, 30대 29 대 44, 40대 38 대 46, 50대 이상 47 대 49%"></svg><div class="facts"><div><b>33<small>%</small></b><span>전체 인지도. 경쟁 3사 평균은 45%</span></div><div><b>1.7<small>%</small></b><span>2026년 매출 성장률. 최근 4년 중 가장 낮음</span></div></div></div>
+  <p class="cite"><span>주: 보조 인지도 = 브랜드 이름을 보여 주고 아는지 물은 값. 경쟁사는 제과 매출 상위 3사 평균. 출처: 진단 설문(2026.11)</span><b>두레결 디자인</b></p>
 </section>
-<!-- 5 · 연령대별 벌집 쌍. 칸 하나 = 5%, 12칸 = 60%. 전체 = 네 연령대 단순 평균(150명씩): (18 + 29 + 38 + 47) ÷ 4 = 33, (41 + 44 + 46 + 49) ÷ 4 = 45 -->
-<section class="slide night" data-id="ages">
-<div class="brow"><span class="where"><b>01</b>진단 · 보조 인지도</span><div class="trail"><span class="here">01 진단</span><span>02 제안</span><span>03 근거</span><span>04 실행</span></div><span class="code">DR-2612 · 한결제과 브랜드 리뉴얼 제안</span></div>
-  <h2 class="claim" data-hd="title">20대 보조 인지도는 18%로 경쟁사의 <em>절반 이하</em>임</h2>
-  <p class="scope" data-hd="sub">연령대별 보조 인지도, 한결제과와 경쟁 3사 평균(%, 2026년 11월, n=600)</p>
-  <div class="stage" data-hd="body">
-<div class="split" style="grid-template-columns: 1fr 29.375cqw">
-      <div>
-        <div style="display: flex; justify-content: space-between"><div class="key"><span><span class="comb" data-v="1" data-tone="honey" data-w="16"></span>한결제과</span><span><span class="comb" data-v="1" data-tone="husk" data-w="16"></span>경쟁 3사 평균①</span><span><span class="comb" data-v="0" data-tone="void" data-w="16" data-of="1"></span>칸 하나 = 5%</span></div><span class="tiny">격차(%p)</span></div>
-        <div class="ages">
-<div><h4>20대</h4><div class="pairs"><p><span class="comb" data-v="18" data-tone="honey" data-w="41" data-unit="5" data-of="12"></span>18%</p><p><span class="comb" data-v="41" data-tone="husk" data-w="41" data-unit="5" data-of="12"></span>41%</p></div><strong style="color: var(--honey)">-23</strong></div>
-<div><h4>30대</h4><div class="pairs"><p><span class="comb" data-v="29" data-tone="honey" data-w="41" data-unit="5" data-of="12"></span>29%</p><p><span class="comb" data-v="44" data-tone="husk" data-w="41" data-unit="5" data-of="12"></span>44%</p></div><strong>-15</strong></div>
-<div><h4>40대</h4><div class="pairs"><p><span class="comb" data-v="38" data-tone="honey" data-w="41" data-unit="5" data-of="12"></span>38%</p><p><span class="comb" data-v="46" data-tone="husk" data-w="41" data-unit="5" data-of="12"></span>46%</p></div><strong>-8</strong></div>
-<div><h4>50대 이상</h4><div class="pairs"><p><span class="comb" data-v="47" data-tone="honey" data-w="41" data-unit="5" data-of="12"></span>47%</p><p><span class="comb" data-v="49" data-tone="husk" data-w="41" data-unit="5" data-of="12"></span>49%</p></div><strong>-2</strong></div>
-<div><h4>전체</h4><div class="pairs"><p><span class="comb" data-v="33" data-tone="honey" data-w="41" data-unit="5" data-of="12"></span>33%</p><p><span class="comb" data-v="45" data-tone="husk" data-w="41" data-unit="5" data-of="12"></span>45%</p></div><strong>-12</strong></div>
-        </div>
-      </div>
-      <aside class="nook">
-<div><span class="tiny">20대 격차</span><strong>-23<small>%p</small></strong><p class="say">18%로 경쟁 3사 평균 41%의 0.44배. 연령이 낮을수록 격차가 커짐</p></div>
-<div><span class="tiny">50대 이상 격차</span><strong>-2<small>%p</small></strong><p class="say">오래된 A, B 로고를 기억하는 층에서는 경쟁사와 비슷한 수준임</p></div>
-<div><span class="tiny">전체 목표 · 2027년 말</span><strong>33%에서 45<small>%</small></strong><p class="say">경쟁 3사 평균까지 12%p. 20대는 18%에서 30%가 목표</p></div>
-</aside>
-    </div>
-  </div>
-  <div class="foot"><span><i>① 제과 매출 상위 3사, 브랜드명 제시 후 아는지 물음</i><i>출처: 두레결 디자인 진단 설문, 연령대별 150명, 2026.11</i></span><span class="pair">두레결 디자인 × <b>한결제과</b></span></div>
+<section class="slide night" data-id="voices">
+  <span class="where">진단 · 인터뷰</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
+  <h2 class="claim" data-hd="title">48명 중 <em>31명</em>이 한결 제품을 다른 회사 것으로 답함</h2>
+  <p class="scope" data-hd="sub">한결 제품 5개의 제조사를 물은 결과(칸 하나 = 1명, 2026년 11월)</p>
+  <div class="floor" data-hd="body"><svg data-fig="voices" viewBox="0 0 1408 560" role="img" aria-label="2개 이상 틀림 31명, 1개 틀림 9명, 모두 맞힘 8명"></svg></div>
+  <p class="cite"><span>“봉지를 뒤집어 보기 전에는 한결 과자인 줄 몰랐습니다.” 20대 쌀과자 구매자. 출처: 진단 인터뷰(2026.11)</span><b>두레결 디자인</b></p>
 </section>
-<!-- 6 · 연간 매출 벌집 쌓기. 칸 하나 = 100억&nbsp;원(1,840 = 18.4칸). 아래 신제품 비중은 칸 하나 = 2%. 전년 대비 1,700 ÷ 1,610 = +5.6%, 1,770 ÷ 1,700 = +4.1%, 1,810 ÷ 1,770 = +2.3%, 1,840 ÷ 1,810 = +1.7%. 연평균 (1,840 ÷ 1,610)^(1/4) - 1 = 3.4% -->
-<section class="slide day" data-id="sales">
-<div class="brow"><span class="where"><b>01</b>진단 · 매출 흐름</span><div class="trail"><span class="here">01 진단</span><span>02 제안</span><span>03 근거</span><span>04 실행</span></div><span class="code">DR-2612 · 한결제과 브랜드 리뉴얼 제안</span></div>
-  <h2 class="claim" data-hd="title">매출 성장률은 2026년 <em>1.7%</em>로 4년 중 최저임</h2>
-  <p class="scope" data-hd="sub">연간 매출과 전년 대비 성장률, 신제품 매출 비중(억&nbsp;원, %, 2022~2026년)</p>
-  <div class="stage" data-hd="body">
-<div class="split" style="grid-template-columns: 1fr 27.5cqw">
-      <div>
-        <div class="key"><span><span class="comb" data-v="1" data-tone="ink" data-w="16"></span>매출 실적(칸 하나 = 100억&nbsp;원)</span><span><span class="comb" data-v="1" data-tone="honey" data-w="16"></span>2026년 전망</span><span><span class="comb" data-v="1" data-tone="husk" data-w="16"></span>신제품 매출 비중(칸 하나 = 2%)①</span></div>
-        <div class="years" style="margin-top: 0.875cqw"><span class="name tiny">매출</span><div>1,610<div style="height: 0.5cqw"></div><span class="comb" data-v="1610" data-tone="ink" data-w="44" data-unit="100" data-of="19" data-wrap="3" data-up data-rest="none"></span></div><div>1,700<div style="height: 0.5cqw"></div><span class="comb" data-v="1700" data-tone="ink" data-w="44" data-unit="100" data-of="19" data-wrap="3" data-up data-rest="none"></span></div><div>1,770<div style="height: 0.5cqw"></div><span class="comb" data-v="1770" data-tone="ink" data-w="44" data-unit="100" data-of="19" data-wrap="3" data-up data-rest="none"></span></div><div>1,810<div style="height: 0.5cqw"></div><span class="comb" data-v="1810" data-tone="ink" data-w="44" data-unit="100" data-of="19" data-wrap="3" data-up data-rest="none"></span></div><div>1,840<div style="height: 0.5cqw"></div><span class="comb" data-v="1840" data-tone="honey" data-w="44" data-unit="100" data-of="19" data-wrap="3" data-up data-rest="none"></span></div><span></span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026 전망</span><span class="name tiny">전년 대비</span><span></span><span>+5.6%</span><span>+4.1%</span><span>+2.3%</span><span style="color: var(--honey-ink)">+1.7%</span><i class="line"></i><span class="name tiny">신제품<br>매출 비중</span><div>14%<div style="height: 0.375cqw"></div><span class="comb" data-v="14" data-tone="husk" data-w="20" data-unit="2" data-of="7"></span></div><div>12%<div style="height: 0.375cqw"></div><span class="comb" data-v="12" data-tone="husk" data-w="20" data-unit="2" data-of="7"></span></div><div>11%<div style="height: 0.375cqw"></div><span class="comb" data-v="11" data-tone="husk" data-w="20" data-unit="2" data-of="7"></span></div><div>10%<div style="height: 0.375cqw"></div><span class="comb" data-v="10" data-tone="husk" data-w="20" data-unit="2" data-of="7"></span></div><div>9%<div style="height: 0.375cqw"></div><span class="comb" data-v="9" data-tone="husk" data-w="20" data-unit="2" data-of="7"></span></div></div>
-      </div>
-      <aside class="nook">
-<div><span class="tiny">연평균 성장률 · 2022~2026</span><strong>3.4<small>%</small></strong><p class="say">성장률은 해마다 낮아져 2026년 1.7%가 4년 중 가장 낮음</p></div>
-<div><span class="tiny">신제품 매출 비중</span><strong>14%에서 9<small>%</small></strong><p class="say">단독 로고 제품군 3개를 낸 2021년 이후와 시기가 겹침. 소담은 매출 3위라 로고만으로 설명되지 않음</p></div>
-<div><span class="tiny">20~30대 구매 비중②</span><strong>31%에서 24<small>%</small></strong><p class="say">2022년 대비 7%p 낮아짐. 5장의 젊은 층 인지도 격차와 같은 방향</p></div>
-</aside>
-    </div>
-  </div>
-  <div class="foot"><span><i>① 출시 3년 이내 제품 매출 ÷ 전체 매출</i><i>② 구매 패널 기준, 한결제과 구매 금액 중 20~30대 비중</i><i>출처: 한결제과 연간 매출(2026년 전망은 11월까지 실적과 12월 전망), 구매 패널, 2026.11</i></span><span class="pair">두레결 디자인 × <b>한결제과</b></span></div>
+<section class="slide day" data-id="before">
+  <span class="where">제안 · 바꿀 체계</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
+  <h2 class="claim" data-hd="title">로고 4종을 1종으로, 주색 9개를 <em>3개</em>로 줄임</h2>
+  <p class="scope" data-hd="sub">브랜드 요소의 수(칸 하나 = 1개, 빈 칸 = 줄어드는 몫)</p>
+  <div class="floor" data-hd="body"><svg data-fig="before" viewBox="0 0 1408 560" role="img" aria-label="로고 4에서 1, 주색 9에서 3, 서체 5에서 2, 패키지 틀 11에서 3"></svg></div>
+  <p class="cite"><span>주: 신제품 패키지 제작은 7주에서 2주, 매대에서 제품을 찾는 시간은 14초에서 8초가 목표임. 출처: 패키지 전수 검토(2026.12)</span><b>두레결 디자인</b></p>
 </section>
-<!-- 7 · 인터뷰. 응답자 48명을 48칸으로 그림. 31 + 9 + 8 = 48, 31 ÷ 48 = 64.6% -->
-<section class="slide night" data-id="voice" data-hd-skip>
-<div class="gate-top"><span>01 · 진단 · 소비자 인터뷰</span><span class="soft">DR-2612 · 한결제과 브랜드 리뉴얼 제안</span></div>
-  <div class="voice">
-    <blockquote>“봉지를 뒤집어 보기 전에는 <em>한결 과자인 줄</em><br>몰랐습니다. 다른 회사 제품인 줄 알았습니다.”</blockquote>
-    <div class="who"><b>응답자 C-07</b><span>20대, 쌀과자 소담 구매자 · 진단 인터뷰 2026년 11월</span></div>
-    <span class="tiny">인터뷰 48명에게 한결 제품 5개를 보여 주고 제조사를 물은 결과(칸 하나 = 1명)</span>
-    <div style="height: 0.875cqw"></div>
-    <span class="comb" data-v="31,9,8" data-tone="honey,husk,open" data-w="58" data-wrap="24"></span>
-    <div class="key"><span><span class="comb" data-v="1" data-tone="honey" data-w="18"></span>2개 이상을 다른 회사로 답함 31명</span><span><span class="comb" data-v="1" data-tone="husk" data-w="18"></span>1개만 틀림 9명</span><span><span class="comb" data-v="0" data-tone="void" data-w="18" data-of="1" data-rest="open"></span>모두 맞힘 8명</span></div>
-  </div>
-  <div class="proof">
-    <div><strong>48<small>명</small></strong><p class="say">심층 인터뷰 참가자, 20~50대</p></div>
-    <div><strong>65<small>%</small></strong><p class="say">31명이 한결 제품 2개 이상을 다른 회사 것으로 답함</p></div>
-    <div><strong>14<small>초</small></strong><p class="say">매대에서 한결 제품 3개를 찾는 시간, 경쟁사&nbsp;8초</p></div>
-    <div><strong>47<small>%</small></strong><p class="say">회사 인지 응답률, 제품군 11개 매출 가중 평균</p></div>
-  </div>
-  <div class="foot"><span><i>출처: 두레결 디자인 진단 인터뷰(48명), 매장 6곳 관찰(24명), 온라인 설문(n=600), 2026.11</i></span><span class="pair">두레결 디자인 × <b>한결제과</b></span></div>
+<section class="slide night" data-id="team">
+  <span class="where">근거 · 투입</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
+  <h2 class="claim" data-hd="title">팀원 12명이 <em>맡은 주차</em>에 이 일만 함</h2>
+  <p class="scope" data-hd="sub">역할별 투입 주차(칸 하나 = 1주, 채운 칸 = 투입)</p>
+  <div class="floor" data-hd="body"><svg data-fig="team" viewBox="0 0 1408 560" role="img" aria-label="전략 1~4주, 아이덴티티 4~8주, 패키지 6~10주, 캠페인 7~12주, 디지털 5~12주"></svg></div>
+  <p class="cite"><span>주: 디렉터 2명은 다른 일을 함께 맡음(주당 30%와 60%). 팀원은 담당 주차 밖에서 다른 일을 함. 출처: 인력 계획(2026.12)</span><b>두레결 디자인</b></p>
 </section>
-<!-- 8 · 장 구분 02. 아래 장치는 서비스 5개의 금액 벌집(칸 하나 = 1,000만&nbsp;원, 범위 밖은 점선 한 칸) -->
-<section class="slide day" data-id="gate-2" data-hd-skip>
-<div class="gate-top"><span>02 · 제안</span><span class="soft">DR-2612 · 한결제과 브랜드 리뉴얼 제안</span></div>
-  <div class="gate"><b>02</b><h1>제품군 11개를 하나의 체계로<br>묶는 안을 <em>제안</em>함</h1><p class="say">서비스 5개 중 3개로 아이덴티티, 첫 캠페인, 자사몰을 함께 바꾸고 나머지 2개는 2027년 하반기에 따로 정함.</p></div>
-  <div class="quad"><div><b>01</b><h4>진단</h4><p>로고와 색 사용, 보조 인지도, 매출 흐름, 소비자 인터뷰</p></div><div class="here"><b>02</b><h4>제안</h4><p>서비스 범위와 비용, 리뉴얼 전후 체계</p></div><div><b>03</b><h4>근거</h4><p>투입 팀, 온담식품 사례, 재계약</p></div><div><b>04</b><h4>실행</h4><p>12주 일정, 지급 조건, 목표 지표</p></div></div>
-  <div class="dock" style="grid-template-columns: auto auto auto auto auto">
-<div><span class="tiny" style="color: var(--ink)">S1 아이덴티티</span><div style="height: 0.5cqw"></div><span class="comb" data-v="11" data-tone="honey" data-w="36"></span><div style="height: 0.5cqw"></div><b>1억&nbsp;1,000만&nbsp;원</b></div><div><span class="tiny" style="color: var(--ink)">S2 캠페인</span><div style="height: 0.5cqw"></div><span class="comb" data-v="6" data-tone="honey" data-w="36"></span><div style="height: 0.5cqw"></div><b>6,000만&nbsp;원</b></div><div><span class="tiny" style="color: var(--ink)">S3 자사몰</span><div style="height: 0.5cqw"></div><span class="comb" data-v="7" data-tone="honey" data-w="36"></span><div style="height: 0.5cqw"></div><b>7,000만&nbsp;원</b></div><div><span class="tiny" style="color: var(--ink)">S4 영상</span><div style="height: 0.5cqw"></div><span class="comb" data-v="0" data-tone="gone" data-w="36" data-of="1" data-rest="gone"></span><div style="height: 0.5cqw"></div><b>범위 밖</b></div><div><span class="tiny" style="color: var(--ink)">S5 운영</span><div style="height: 0.5cqw"></div><span class="comb" data-v="0" data-tone="gone" data-w="36" data-of="1" data-rest="gone"></span><div style="height: 0.5cqw"></div><b>범위 밖</b></div>
-    <p class="say" style="grid-column: 1 / -1; margin-top: 0.625cqw">범위 안 3개 합계 2억&nbsp;4,000만&nbsp;원, 부가세 별도. S4, S5는 2027년 하반기에 따로 견적함. 칸 하나 = 1,000만&nbsp;원</p>
-  </div>
+<section class="slide day" data-id="case">
+  <span class="where">근거 · 사례</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
+  <h2 class="claim" data-hd="title">온담식품의 인지도가 리뉴얼 뒤 1년 동안 <em>19%p</em> 오름</h2>
+  <p class="scope" data-hd="sub">분기별 보조 인지도(칸 하나 = 2%, 분기마다 400명)</p>
+  <div class="floor" data-hd="body"><svg data-fig="case" viewBox="0 0 1408 560" role="img" aria-label="2024년 4분기 22%에서 2025년 4분기 41%로 오름"></svg></div>
+  <p class="cite"><span>주: 같은 기간 광고비도 늘어 리뉴얼만의 효과로 볼 수 없음. 고객 동의를 받아 공개함. 출처: 온담식품 추적 조사(2025.12)</span><b>두레결 디자인</b></p>
 </section>
-<!-- 9 · 서비스 묶음 5개와 금액 벌집 24칸(칸 하나 = 1,000만&nbsp;원). 11,000 + 6,000 + 7,000 = 24,000만&nbsp;원, 45.8%, 25.0%, 29.2% -->
-<section class="slide night" data-id="scope">
-<div class="brow"><span class="where"><b>02</b>제안 · 서비스 범위와 비용</span><div class="trail"><span>01 진단</span><span class="here">02 제안</span><span>03 근거</span><span>04 실행</span></div><span class="code">DR-2612 · 한결제과 브랜드 리뉴얼 제안</span></div>
-  <h2 class="claim" data-hd="title">제안 범위는 서비스 5개 중 3개, <em>2억&nbsp;4,000만&nbsp;원</em>임</h2>
-  <p class="scope" data-hd="sub">서비스 모듈별 산출물, 투입 주차, 금액(만&nbsp;원, 2027년 1~3월)</p>
-  <div class="stage" data-hd="body">
-<div class="pods">
-<div class="pod"><div class="cap"><b>S1</b><span class="tiny">제안 범위</span></div><h4>브랜드 전략과 아이덴티티 시스템</h4><ul><li>브랜드 원칙 1쪽과 말투 기준</li><li>로고 1종과 변형 4개</li><li>주색 3개, 보조색 6개, 서체 2종</li><li>공용 패키지 틀 3개, 11종 적용</li><li>브랜드 가이드북 64쪽</li><li>패키지 교정쇄 감수 11종</li></ul><div class="fee"><strong>1억&nbsp;1,000<small>만&nbsp;원</small></strong><span class="soft">1~10주</span></div></div>
-<div class="pod"><div class="cap"><b>S2</b><span class="tiny">제안 범위</span></div><h4>캠페인과 콘텐츠 디렉션</h4><ul><li>리뉴얼 출시 캠페인 1편</li><li>1년 쓰는 문구 틀 1종</li><li>매대 홍보물 4종, SNS 틀 6종</li><li>촬영 디렉션 2회</li><li>캠페인 핵심 문구 3안</li><li>출시 보도 자료 디자인</li></ul><div class="fee"><strong>6,000<small>만&nbsp;원</small></strong><span class="soft">7~12주</span></div></div>
-<div class="pod"><div class="cap"><b>S3</b><span class="tiny">제안 범위</span></div><h4>디지털 경험 디자인과 구축</h4><ul><li>자사몰 개편 화면 24개</li><li>상세 페이지 틀 2종</li><li>디자인 컴포넌트 60개</li><li>구축과 검수, 운영 교육 1회</li><li>모바일 우선 화면 설계</li><li>출시 뒤 4주 오류 대응</li></ul><div class="fee"><strong>7,000<small>만&nbsp;원</small></strong><span class="soft">5~12주</span></div></div>
-<div class="pod later"><div class="cap"><b>S4</b><span class="tiny">범위 밖</span></div><h4>모션과 영상 프로덕션</h4><ul><li>로고 모션 가이드</li><li>15초 광고 영상, 제품 소개 영상</li><li>제외 이유: 아이덴티티 확정 뒤에 만들어야 재작업이 없음</li><li>견적 시점: 3월 2일 확정 뒤</li></ul><div class="fee"><strong>2027년 하반기</strong><span class="soft">별도 견적</span></div></div>
-<div class="pod later"><div class="cap"><b>S5</b><span class="tiny">범위 밖</span></div><h4>월 단위 크리에이티브 운영</h4><ul><li>신제품 패키지 적용</li><li>월간 콘텐츠, 분기 브랜드 점검</li><li>제외 이유: 출시 3개월 뒤 물량을 보고 범위를 정함</li><li>견적 시점: 납품 3개월 뒤</li></ul><div class="fee"><strong>2027년 하반기</strong><span class="soft">별도 견적</span></div></div>
-    </div>
-    <div class="purse">
-      <div class="tiny"><span>제안 금액 구성(부가세 별도, 칸 하나 = 1,000만&nbsp;원)</span><b>합계 2억&nbsp;4,000만&nbsp;원</b></div>
-      <div style="height: 0.375cqw"></div>
-      <span class="comb" data-v="11,6,7" data-tone="honey,husk,open" data-w="60" ></span>
-      <div class="shares"><span>S1 아이덴티티 1억&nbsp;1,000만&nbsp;원 · 46%</span><span>S2 캠페인 6,000만&nbsp;원 · 25%</span><span>S3 자사몰 7,000만&nbsp;원 · 29%</span></div>
-      <p class="say"><b style="color: var(--ink)">S1만 선택하면</b> 1억&nbsp;1,000만&nbsp;원, 10주. 적용 목표는 회사 인지 응답률 58%와 신제품 패키지 제작 2주이고, 캠페인과 자사몰에 해당하는 보조 인지도 목표는 제외함</p>
-    </div>
-  </div>
-  <div class="foot"><span><i>출처: 두레결 디자인 견적, 2026.12. 금액은 부가세 별도, 인쇄와 촬영 실비 별도</i></span><span class="pair">두레결 디자인 × <b>한결제과</b></span></div>
+<section class="slide night" data-id="again">
+  <span class="where">근거 · 재계약</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
+  <h2 class="claim" data-hd="title">고객 23곳 중 <em>19곳</em>이 다시 계약함</h2>
+  <p class="scope" data-hd="sub">산업별 고객과 재계약(칸 하나 = 고객 1곳, 빈 칸 = 재계약 없음)</p>
+  <div class="floor duo" data-hd="body"><svg data-fig="again" viewBox="0 0 1040 560" role="img" aria-label="식품 9곳 중 8, 유통 7곳 중 6, 금융 4곳 중 3, 그 밖 3곳 중 2"></svg><div class="facts"><div><b>96<small>%</small></b><span>납기 준수율. 최근 3년 110건 중 106건</span></div><div><b>6<small>명</small></b><span>온담식품 리뉴얼에 참여한 이번 팀원</span></div></div></div>
+  <p class="cite"><span>주: 재계약하지 않은 4곳은 사업 철수 2곳, 사내 팀 신설 2곳. 출처: 계약 기록(2024~2026.11)</span><b>두레결 디자인</b></p>
 </section>
-<!-- 10 · 앞뒤 비교. 칸 하나 = 1(종, 개, 주, 초). 점선 칸까지가 지금, 채운 칸이 리뉴얼 후. 변화율 = 리뉴얼 후 ÷ 지금 - 1 -->
-<section class="slide day" data-id="shrink">
-<div class="brow"><span class="where"><b>02</b>제안 · 리뉴얼 전후 체계</span><div class="trail"><span>01 진단</span><span class="here">02 제안</span><span>03 근거</span><span>04 실행</span></div><span class="code">DR-2612 · 한결제과 브랜드 리뉴얼 제안</span></div>
-  <h2 class="claim" data-hd="title">로고 4종을 1종으로, 주색 9개를 <em>3개</em>로 정리함</h2>
-  <p class="scope" data-hd="sub">브랜드 체계 항목 6개의 지금과 리뉴얼 후 값, 변화율(종, 개, 주, 초)</p>
-  <div class="stage" data-hd="body">
-<div class="shrink">
-      <div><span>항목</span><div class="key"><span><span class="comb" data-v="1" data-tone="honey" data-w="16"></span>리뉴얼 후</span><span><span class="comb" data-v="0" data-tone="gone" data-w="16" data-of="1" data-rest="gone"></span>줄어드는 칸(채운 칸과 합치면 지금)</span></div><span class="end-r">변화</span><span>바꾸는 방법</span></div>
-<div><h4>로고<span>단위 종</span></h4><div class="tally"><span class="comb" data-v="1" data-tone="honey" data-w="30" data-of="4" data-rest="gone"></span><span>4종에서 1종</span></div><strong>-75%</strong><p class="say">C 로고를 다듬어 1종으로 줄임. 가로형, 세로형, 기호형, 단색형 변형 4개</p></div>
-<div><h4>주색<span>단위 개</span></h4><div class="tally"><span class="comb" data-v="3" data-tone="honey" data-w="30" data-of="9" data-rest="gone"></span><span>9개에서 3개</span></div><strong>-67%</strong><p class="say">한결 노랑, 먹색, 크림 3개. 제품군 구분은 보조색 6개가 맡음</p></div>
-<div><h4>서체<span>단위 종</span></h4><div class="tally"><span class="comb" data-v="2" data-tone="honey" data-w="30" data-of="5" data-rest="gone"></span><span>5종에서 2종</span></div><strong>-60%</strong><p class="say">제목용 1종과 본문용 1종. 손글씨와 붓글씨는 일러스트 안에만 씀</p></div>
-<div><h4>패키지 틀<span>단위 개</span></h4><div class="tally"><span class="comb" data-v="3" data-tone="honey" data-w="30" data-of="11" data-rest="gone"></span><span>11개에서 3개</span></div><strong>-73%</strong><p class="say">봉지, 상자, 선물세트 공용 틀 3개. 로고 자리와 제품명 크기 고정</p></div>
-<div><h4>신제품 패키지 제작<span>단위 주</span></h4><div class="tally"><span class="comb" data-v="2" data-tone="honey" data-w="30" data-of="7" data-rest="gone"></span><span>7주에서 2주</span></div><strong>-71%</strong><p class="say">틀 안에서 제품명과 일러스트만 바꿈. 온담식품은 6주에서 2주</p></div>
-<div><h4>매대 탐색 시간<span>단위 초</span></h4><div class="tally"><span class="comb" data-v="8" data-tone="honey" data-w="30" data-of="14" data-rest="gone"></span><span>14초에서 8초</span></div><strong>-43%</strong><p class="say">한결 제품 3개를 찾는 시간. 경쟁사 평균 8초 수준이 목표</p></div>
-    </div>
-  </div>
-  <div class="foot"><span><i>출처: 한결제과 패키지 원본 전수 검토(제품군 11개), 매장 6곳 관찰, 두레결 디자인 제안, 2026.12</i></span><span class="pair">두레결 디자인 × <b>한결제과</b></span></div>
-</section>
-<!-- 11 · 장 구분 03. 아래 장치는 연간 납품 벌집(칸 하나 = 1건, 노란 칸 식품과 유통 5, 8, 11, 14, 20건). 합계 14, 21, 28, 35, 47 = 145건, 47 ÷ 14 = 3.4배 -->
-<section class="slide night" data-id="gate-3" data-hd-skip>
-<div class="gate-top"><span>03 · 근거</span><span class="soft">DR-2612 · 한결제과 브랜드 리뉴얼 제안</span></div>
-  <div class="gate"><b>03</b><h1>식품 9곳을 포함한<br>리뉴얼 고객 <em>23곳</em>이 근거임</h1><p class="say">2014년부터 13년 동안 식품과 유통 브랜드를 주로 담당함. 2024~2026년 리뉴얼 고객 23곳 중 19곳이 다시 계약함.</p></div>
-  <div class="quad"><div><b>01</b><h4>진단</h4><p>로고와 색 사용, 보조 인지도, 매출 흐름, 소비자 인터뷰</p></div><div><b>02</b><h4>제안</h4><p>서비스 범위와 비용, 리뉴얼 전후 체계</p></div><div class="here"><b>03</b><h4>근거</h4><p>투입 팀, 온담식품 사례, 재계약</p></div><div><b>04</b><h4>실행</h4><p>12주 일정, 지급 조건, 목표 지표</p></div></div>
-  <div class="dock" style="grid-template-columns: auto 1fr 1fr">
-<div><span class="tiny">연간 납품 프로젝트(건, 노란 칸 식품과 유통, 칸 하나 = 1건)</span><div style="display: flex; gap: 1.625cqw; align-items: end; margin-top: 0.625cqw"><div style="text-align: center; font-weight: 800; line-height: 1.35">14<div style="height: 0.25cqw"></div><span class="comb" data-v="5,9" data-tone="honey,husk" data-w="13" data-wrap="8" data-up></span><span class="tiny">2022</span></div><div style="text-align: center; font-weight: 800; line-height: 1.35">21<div style="height: 0.25cqw"></div><span class="comb" data-v="8,13" data-tone="honey,husk" data-w="13" data-wrap="8" data-up></span><span class="tiny">2023</span></div><div style="text-align: center; font-weight: 800; line-height: 1.35">28<div style="height: 0.25cqw"></div><span class="comb" data-v="11,17" data-tone="honey,husk" data-w="13" data-wrap="8" data-up></span><span class="tiny">2024</span></div><div style="text-align: center; font-weight: 800; line-height: 1.35">35<div style="height: 0.25cqw"></div><span class="comb" data-v="14,21" data-tone="honey,husk" data-w="13" data-wrap="8" data-up></span><span class="tiny">2025</span></div><div style="text-align: center; font-weight: 800; line-height: 1.35">47<div style="height: 0.25cqw"></div><span class="comb" data-v="20,27" data-tone="honey,husk" data-w="13" data-wrap="8" data-up></span><span class="tiny">2026</span></div></div></div>
-    <div style="align-self: end"><b style="font-size: 2.5cqw; line-height: 1.2">212<small>건</small></b><p class="say">누적 납품, 2014~2026년. 연 14건에서 47건으로 3.4배</p></div>
-    <div style="align-self: end"><b style="font-size: 2.5cqw; line-height: 1.2">5에서 20<small>건</small></b><p class="say">식품과 유통 연간 납품, 2022~2026년</p></div>
-  </div>
-</section>
-<!-- 12 · 투입 팀 표. 벌집 칸 하나 = 1주, 노란 칸 전담, 회갈색 칸 겸임. 인원 1 + 1 + 2 + 3 + 2 + 2 + 3 = 14명, 전담 12명. 평균 경력 118 ÷ 14 = 8.4년 -->
-<section class="slide day" data-id="team">
-<div class="brow"><span class="where"><b>03</b>근거 · 투입 팀</span><div class="trail"><span>01 진단</span><span>02 제안</span><span class="here">03 근거</span><span>04 실행</span></div><span class="code">DR-2612 · 한결제과 브랜드 리뉴얼 제안</span></div>
-  <h2 class="claim" data-hd="title">팀은 <em>전담 12명</em>과 디렉터 2명으로 구성함</h2>
-  <p class="scope" data-hd="sub">역할별 인원, 경력, 담당 서비스, 주 단위 투입(명, 년, 2027년 1~3월)</p>
-  <div class="stage" data-hd="body">
-<div class="split" style="grid-template-columns: 1fr 22.5cqw">
-      <table class="ledger" style="--row: 3.9375cqw">
-        <thead><tr><th>역할</th><th class="end-r">인원</th><th class="end-r">경력</th><th>담당 서비스</th><th>투입</th><th>주 단위 투입(W1~W12)</th></tr></thead>
-        <tbody>
-<tr><td>총괄 · 김도현 기획 이사</td><td class="end-r">1명</td><td class="end-r">18년</td><td><span class="seal">S1</span><span class="seal">S2</span><span class="seal">S3</span></td><td class="soft">1~12주 · 30%</td><td><span class="comb" data-v="0,12,0" data-tone="void,husk,void" data-w="28" data-of="12"></span></td></tr>
-<tr><td>디자인 디렉터 · 박서윤</td><td class="end-r">1명</td><td class="end-r">15년</td><td><span class="seal">S1</span><span class="seal">S2</span></td><td class="soft">1~12주 · 60%</td><td><span class="comb" data-v="0,12,0" data-tone="void,husk,void" data-w="28" data-of="12"></span></td></tr>
-<tr><td>브랜드 전략</td><td class="end-r">2명</td><td class="end-r">9년</td><td><span class="seal">S1</span></td><td class="soft">1~4주 · 전담</td><td><span class="comb" data-v="0,4,8" data-tone="void,honey,void" data-w="28" data-of="12"></span></td></tr>
-<tr><td>아이덴티티 디자인</td><td class="end-r">3명</td><td class="end-r">7년</td><td><span class="seal">S1</span></td><td class="soft">4~8주 · 전담</td><td><span class="comb" data-v="3,5,4" data-tone="void,honey,void" data-w="28" data-of="12"></span></td></tr>
-<tr><td>패키지 디자인</td><td class="end-r">2명</td><td class="end-r">6년</td><td><span class="seal">S1</span></td><td class="soft">6~10주 · 전담</td><td><span class="comb" data-v="5,5,2" data-tone="void,honey,void" data-w="28" data-of="12"></span></td></tr>
-<tr><td>캠페인 디렉션</td><td class="end-r">2명</td><td class="end-r">8년</td><td><span class="seal">S2</span></td><td class="soft">7~12주 · 전담</td><td><span class="comb" data-v="6,6,0" data-tone="void,honey,void" data-w="28" data-of="12"></span></td></tr>
-<tr><td>디지털 디자인과 개발</td><td class="end-r">3명</td><td class="end-r">6년</td><td><span class="seal">S3</span></td><td class="soft">5~12주 · 전담</td><td><span class="comb" data-v="4,8,0" data-tone="void,honey,void" data-w="28" data-of="12"></span></td></tr>
-<tr class="sum"><td>합계</td><td class="end-r">14명</td><td class="end-r">평균 8.4년</td><td></td><td>전담 12명</td><td></td></tr>
-        </tbody>
-      </table>
-      <aside class="nook">
-<div><span class="tiny">이번 건 전담</span><strong>12<small>명</small></strong><p class="say">12주 동안 이 과제만 전담함. 디렉터 2명 겸임</p></div>
-<div><span class="tiny">동시 진행 상한</span><strong>3<small>건</small></strong><p class="say">디렉터 1명이 함께 맡는 프로젝트 수. 박서윤 디렉터의 다른 2건은 2월, 3월에 끝남</p></div>
-<div><span class="tiny">온담식품 리뉴얼 참여</span><strong>6<small>명</small></strong><p class="say">14명 중 6명이 같은 일을 먼저 수행함. 전략 2명, 아이덴티티 3명, 디렉터 1명</p></div>
-</aside>
-    </div>
-  </div>
-  <div class="foot"><span><i>출처: 두레결 디자인 인력 계획, 2026.12. 경력은 업계 경력 연수, 겸임 비율은 주당 근무 시간 기준</i></span><span class="pair">두레결 디자인 × <b>한결제과</b></span></div>
-</section>
-<!-- 13 · 분기 선 차트. 값은 .trend의 data-v에 적으면 스크립트가 그림. 41 - 22 = +19%p. 아래 벌집은 분기별 패키지 교체 제품군(칸 하나 = 1개), 6 + 8 = 14개 -->
-<section class="slide night" data-id="case">
-<div class="brow"><span class="where"><b>03</b>근거 · 온담식품 사례</span><div class="trail"><span>01 진단</span><span>02 제안</span><span class="here">03 근거</span><span>04 실행</span></div><span class="code">DR-2612 · 한결제과 브랜드 리뉴얼 제안</span></div>
-  <h2 class="claim" data-hd="title">온담식품 보조 인지도는 1년 새 <em>41%</em>로 상승함</h2>
-  <p class="scope" data-hd="sub">온담식품 분기별 보조 인지도와 패키지 교체 제품군 수(%, 개, 2024&nbsp;Q4~2025&nbsp;Q4)</p>
-  <div class="stage" data-hd="body">
-<div class="split" style="grid-template-columns: 56.25cqw 1fr">
-      <div>
-        <div class="key"><span><span class="comb" data-v="1" data-tone="honey" data-w="16"></span>온담식품 보조 인지도</span><span><span class="comb" data-v="1" data-tone="husk" data-w="16"></span>패키지 교체 제품군 수(아래, 칸 하나 = 1개)</span></div>
-        <div style="height: 0.625cqw"></div>
-        <svg class="trend" viewBox="0 0 900 392" style="width: 56.25cqw; display: block" role="img" aria-label="온담식품 분기별 보조 인지도" font-family="Pretendard Variable, Pretendard" font-weight="700" data-v="22,25,31,36,41" data-x="2024&nbsp;Q4,2025&nbsp;Q1,2025&nbsp;Q2,2025&nbsp;Q3,2025&nbsp;Q4" data-base="리뉴얼 전 22%" data-marks="0.5:1월 새 로고 공개|2.5:7월 캠페인 시작"></svg>
-        <div style="display: grid; font-weight: 800; align-items: center; height: 5.75cqw; border-top: 0.0625cqw solid var(--rule); margin-top: 0.5cqw"><span></span><div style="display: grid; justify-items: center; gap: 0.25cqw; line-height: 1.3"><span class="soft">0</span></div><div style="display: grid; justify-items: center; gap: 0.25cqw; line-height: 1.3"><span class="comb" data-v="6" data-tone="husk" data-w="26" data-wrap="4"></span><span>6개</span></div><div style="display: grid; justify-items: center; gap: 0.25cqw; line-height: 1.3"><span class="comb" data-v="8" data-tone="husk" data-w="26" data-wrap="4"></span><span>8개</span></div><div style="display: grid; justify-items: center; gap: 0.25cqw; line-height: 1.3"><span class="soft">0</span></div><div style="display: grid; justify-items: center; gap: 0.25cqw; line-height: 1.3"><span class="soft">0</span></div></div>
-      </div>
-      <aside class="nook">
-<div><span class="tiny">1년 변화</span><strong>+19<small>%p</small></strong><p class="say">22%에서 41%. 캠페인 시작 뒤 두 분기에 10%p가 오름</p></div>
-<div><span class="tiny">통합한 제품군</span><strong>14<small>개</small></strong><p class="say">2개 분기에 걸쳐 모두 교체. 로고 3종을 1종으로 줄임</p></div>
-<div><span class="tiny">신제품 패키지 제작</span><strong>6주에서 2<small>주</small></strong><p class="say">공용 틀 도입 뒤 2025년 하반기 신제품 4종에 적용함</p></div>
-</aside>
-    </div>
-  </div>
-  <div class="foot"><span><i>출처: 온담식품 분기 브랜드 추적 조사(분기별 n=400), 2025.12. 고객사 동의를 받아 공개함</i></span><span class="pair">두레결 디자인 × <b>한결제과</b></span></div>
-</section>
-<!-- 14 · 고객 벌집. 칸 하나 = 리뉴얼 고객 1곳, 점선 칸은 재계약 없음. 8 + 6 + 3 + 2 = 19, 9 + 7 + 4 + 3 = 23, 19 ÷ 23 = 82.6%. 납기 106 ÷ 110 = 96.4% -->
-<section class="slide day" data-id="renew">
-<div class="brow"><span class="where"><b>03</b>근거 · 재계약</span><div class="trail"><span>01 진단</span><span>02 제안</span><span class="here">03 근거</span><span>04 실행</span></div><span class="code">DR-2612 · 한결제과 브랜드 리뉴얼 제안</span></div>
-  <h2 class="claim" data-hd="title">리뉴얼 고객 23곳 중 <em>19곳</em>이 재계약함</h2>
-  <p class="scope" data-hd="sub">산업별 리뉴얼 고객과 재계약 수(곳, 2024~2026년)</p>
-  <div class="stage" data-hd="body">
-<div class="split" style="grid-template-columns: 1fr 26.25cqw">
-      <div>
-        <div class="trades">
-<div><h4>식품<span>제과, 음료, 간편식</span></h4><span class="comb" data-v="8" data-tone="honey" data-w="80" data-of="9" data-rest="gone"></span><strong>89%<span>9곳 중 8곳</span></strong></div>
-<div><h4>유통<span>자체 상품</span></h4><span class="comb" data-v="6" data-tone="honey" data-w="80" data-of="7" data-rest="gone"></span><strong>86%<span>7곳 중 6곳</span></strong></div>
-<div><h4>금융<span>카드, 보험</span></h4><span class="comb" data-v="3" data-tone="honey" data-w="80" data-of="4" data-rest="gone"></span><strong>75%<span>4곳 중 3곳</span></strong></div>
-<div><h4>그 밖의 산업<span>공공, 교육</span></h4><span class="comb" data-v="2" data-tone="honey" data-w="80" data-of="3" data-rest="gone"></span><strong>67%<span>3곳 중 2곳</span></strong></div>
-        </div>
-        <div class="gloss"><b>칸 하나</b><p>리뉴얼 고객 1곳. 채운 칸은 재계약, 점선 칸은 재계약 없음</p><b>재계약 없음 4곳</b><p>사업 철수 2곳, 사내 디자인팀 신설 2곳. 결과 불만으로 끝난 곳은 없음</p></div>
-      </div>
-      <aside class="nook">
-<div><span class="tiny">재계약률</span><strong>83<small>%</small></strong><p class="say">2024~2026년 리뉴얼 고객 23곳 중 19곳</p></div>
-<div><span class="tiny">재계약 규모</span><strong>1.6<small>배</small></strong><p class="say">첫 계약 금액 대비 재계약 금액 평균. 대개 운영 계약으로 이어짐</p></div>
-<div><span class="tiny">납기 준수율</span><strong>96<small>%</small></strong><p class="say">최근 3년 납품 110건 중 106건. 늦은 4건도 2주 이내</p></div>
-</aside>
-    </div>
-  </div>
-  <div class="foot"><span><i>출처: 두레결 디자인 계약 기록, 2026.11. 재계약은 리뉴얼 납품 뒤 12개월 안의 새 계약</i></span><span class="pair">두레결 디자인 × <b>한결제과</b></span></div>
-</section>
-<!-- 15 · 장 구분 04. 아래 장치는 12주 벌집(칸 하나 = 1주, 노란 칸은 착수 주와 확정 회의 주). 16장 일정과 같은 날짜 -->
-<section class="slide night" data-id="gate-4" data-hd-skip>
-<div class="gate-top"><span>04 · 실행</span><span class="soft">DR-2612 · 한결제과 브랜드 리뉴얼 제안</span></div>
-  <div class="gate"><b>04</b><h1>착수부터 납품까지<br><em>12주</em>로 설계함</h1><p class="say">확정 회의 3번을 관문으로 두고, 비용도 같은 시점에 맞춰 4번으로 나눠 청구함.</p></div>
-  <div class="quad"><div><b>01</b><h4>진단</h4><p>로고와 색 사용, 보조 인지도, 매출 흐름, 소비자 인터뷰</p></div><div><b>02</b><h4>제안</h4><p>서비스 범위와 비용, 리뉴얼 전후 체계</p></div><div><b>03</b><h4>근거</h4><p>투입 팀, 온담식품 사례, 재계약</p></div><div class="here"><b>04</b><h4>실행</h4><p>12주 일정, 지급 조건, 목표 지표</p></div></div>
-  <div class="dock" style="grid-template-columns: 1fr">
-<span class="tiny">12주 일정, 착수와 확정 회의 3번(2027년)</span>
-    <div style="height: 0.625cqw"></div>
-    <span class="comb" data-v="1,2,1,3,1,3,1" data-tone="honey,void,honey,void,honey,void,honey" data-w="66" data-say="W1,W2,W3,W4,W5,W6,W7,W8,W9,W10,W11,W12"></span>
-    <div style="display: grid; grid-template-columns: repeat(12, 4.125cqw); font-size: 1.0625cqw; line-height: 1.4; margin-top: 0.5cqw; white-space: nowrap"><div style="grid-column: 1"><b>01.06</b><br><span class="soft">착수 회의</span></div><div style="grid-column: 4"><b>02.02</b><br><span class="soft">전략 확정</span></div><div style="grid-column: 8"><b>03.02</b><br><span class="soft">아이덴티티 확정</span></div><div style="grid-column: 12"><b>03.30</b><br><span class="soft">최종 납품</span></div></div>
-  </div>
-</section>
-<!-- 16 · 12주 일정. 칸 하나 = 1주(W1 = 2027.01.06 수요일 시작). 막대 --from은 앞선 주 수, --span은 기간. 육각 표시는 그 주의 끝, 착수만 시작. S1 1~10주, S2 7~12주, S3 5~12주는 9장과 같음 -->
 <section class="slide day" data-id="weeks">
-<div class="brow"><span class="where"><b>04</b>실행 · 12주 일정</span><div class="trail"><span>01 진단</span><span>02 제안</span><span>03 근거</span><span class="here">04 실행</span></div><span class="code">DR-2612 · 한결제과 브랜드 리뉴얼 제안</span></div>
-  <h2 class="claim" data-hd="title">12주를 확정 회의 <em>3번</em>으로 나눠 진행함</h2>
-  <p class="scope" data-hd="sub">과제 7개의 주 단위 일정과 확정 회의, 한결제과 준비 사항(2027년 1월 6일~3월 30일)</p>
-  <div class="stage" data-hd="body">
-<div class="key"><span><i style="width: 1.625cqw; height: 1cqw; background: var(--soot)"></i>S1 아이덴티티</span><span><i style="width: 1.625cqw; height: 1cqw; background: #8A7C65"></i>S2 캠페인</span><span><i style="width: 1.625cqw; height: 1cqw; background: var(--wax-line)"></i>S3 자사몰</span><span><span class="comb" data-v="1" data-tone="honey" data-w="18"></span>착수 회의와 확정 회의 3번</span></div>
-    <div class="weeks"><span class="tiny">주 시작일</span><div class="wk">W1<span>01.06</span></div><div class="wk">W2<span>01.13</span></div><div class="wk">W3<span>01.20</span></div><div class="wk">W4<span>01.27</span></div><div class="wk">W5<span>02.03</span></div><div class="wk">W6<span>02.10</span></div><div class="wk">W7<span>02.17</span></div><div class="wk">W8<span>02.24</span></div><div class="wk">W9<span>03.03</span></div><div class="wk">W10<span>03.10</span></div><div class="wk">W11<span>03.17</span></div><div class="wk">W12<span>03.24</span></div><div class="job"><span class="seal">S1</span>&nbsp;진단 보강과 브랜드 전략</div><div class="lane"><span class="bar" style="--from: 0; --span: 4">4주</span></div>
-<div class="job"><span class="seal">S1</span>&nbsp;아이덴티티 디자인</div><div class="lane"><span class="bar" style="--from: 3; --span: 5">5주</span></div>
-<div class="job"><span class="seal">S1</span>&nbsp;패키지 틀 시안</div><div class="lane"><span class="bar" style="--from: 5; --span: 3">3주</span></div>
-<div class="job"><span class="seal">S1</span>&nbsp;패키지 11종 적용과 교정</div><div class="lane"><span class="bar" style="--from: 8; --span: 2">2주</span></div>
-<div class="job"><span class="seal">S3</span>&nbsp;자사몰 화면 디자인</div><div class="lane"><span class="bar three" style="--from: 4; --span: 5">5주</span></div>
-<div class="job"><span class="seal">S3</span>&nbsp;자사몰 구축과 검수</div><div class="lane"><span class="bar three" style="--from: 8; --span: 4">4주</span></div>
-<div class="job"><span class="seal">S2</span>&nbsp;캠페인 디렉션</div><div class="lane"><span class="bar two" style="--from: 6; --span: 6">6주</span></div>
-<div class="job">착수와 확정 회의</div><div class="lane"><i class="meet" style="--at: 0.16"></i><span class="meet-name" style="left: 2.25cqw; right: auto">착수 회의 01.06</span><i class="meet" style="--at: 4"></i><span class="meet-name" style="--at: 4">전략 확정 02.02</span><i class="meet" style="--at: 8"></i><span class="meet-name" style="--at: 8">아이덴티티 확정 03.02</span><i class="meet" style="--at: 11.84"></i><span class="meet-name" style="right: 2.25cqw">최종 납품 03.30</span></div></div>
-    <div class="ready"><div><b>W1 · 한결제과 준비</b><p>최근 3년 제품별 매출, 패키지 원본 파일 11종</p></div><div><b>W4 · 전략 확정</b><p>경영진 의견 한 번에 취합, 결정권자 2명 참석</p></div><div><b>W8 · 아이덴티티 확정</b><p>인쇄처 사양 공유, W10까지 교정쇄 승인</p></div><div><b>W12 · 최종 납품</b><p>자사몰 운영 담당 지정, 운영 교육 1회 참석</p></div></div>
-  </div>
-  <div class="foot"><span><i>W8 전 패키지 틀과 자사몰 화면은 시안 단계로 병행하고 확정 뒤 보정</i><i>출처: 두레결 디자인 작업 계획, 2026.12. 확정 회의가 1주 늦어지면 뒤 일정도 1주씩 연기함</i></span><span class="pair">두레결 디자인 × <b>한결제과</b></span></div>
+  <span class="where">실행 · 일정</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
+  <h2 class="claim" data-hd="title">확정 회의 <em>3번</em>을 거쳐 12주 안에 납품함</h2>
+  <p class="scope" data-hd="sub">과제별 주차(칸 하나 = 1주, 2027년 1월 6일~3월 30일)</p>
+  <div class="floor" data-hd="body"><svg data-fig="weeks" viewBox="0 0 1408 560" role="img" aria-label="4주 전략 확정, 8주 아이덴티티 확정, 12주 최종 납품"></svg></div>
+  <p class="cite"><span>주: 확정 회의가 1주 늦어지면 뒤 일정도 1주씩 늦어짐. 출처: 작업 계획(2026.12)</span><b>두레결 디자인</b></p>
 </section>
-<!-- 17 · 목표 4개와 지급. 목표 벌집은 칸 하나 = 10%(지금 ÷ 목표, 제작 기간만 목표 ÷ 지금): 33 ÷ 45 = 73%, 18 ÷ 30 = 60%, 47 ÷ 58 = 81%, 2 ÷ 7 = 29%. 지급 벌집은 칸 하나 = 10%: 7,200 + 4,800 + 7,200 + 4,800 = 24,000만&nbsp;원, 부가세 포함 26,400만&nbsp;원. 회사 인지 58% = (1,415 × 58.1 + 425 × 56.1) ÷ 1,840 = 57.6% 반올림 -->
-<section class="slide night" data-id="aims">
-<div class="brow"><span class="where"><b>04</b>실행 · 지급과 목표</span><div class="trail"><span>01 진단</span><span>02 제안</span><span>03 근거</span><span class="here">04 실행</span></div><span class="code">DR-2612 · 한결제과 브랜드 리뉴얼 제안</span></div>
+<section class="slide night" data-id="goals">
+  <span class="where">실행 · 목표</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
   <h2 class="claim" data-hd="title">2027년 말 보조 인지도 <em>45%</em>를 목표로 함</h2>
-  <p class="scope" data-hd="sub">2027년 말 목표 지표와 단계별 지급 비율, 금액(%, 주, 만&nbsp;원)</p>
-  <div class="stage" data-hd="body">
-<div class="split" style="grid-template-columns: 1fr 40cqw">
-      <div class="stack">
-        <span class="tiny">목표 지표(2027년 12월 측정. 매대 교체 완료를 2027년 6월로 가정, 그 뒤 6개월)</span>
-        <div class="aims">
-<div class="aim"><span class="tiny">보조 인지도 · 전체</span><strong style="color: var(--honey)">45<small>%</small></strong><div class="tiny"><span>지금 <b>33%</b></span><span>지금이 목표의 <b>73%</b></span></div><span class="comb" data-v="73" data-tone="honey" data-w="29" data-unit="10" data-of="10"></span><p class="say">경쟁 3사 평균과 같은 수준. 온담식품은 1년에 +19%p(조사 다름)</p></div>
-<div class="aim"><span class="tiny">보조 인지도 · 20대</span><strong>30<small>%</small></strong><div class="tiny"><span>지금 <b>18%</b></span><span>지금이 목표의 <b>60%</b></span></div><span class="comb" data-v="60" data-tone="husk" data-w="29" data-unit="10" data-of="10"></span><p class="say">격차 23%p 중 12%p를 줄임. 온담식품 1년 +19%p의 3분의 2 수준으로 잡음</p></div>
-<div class="aim"><span class="tiny">회사 인지 응답률</span><strong>58<small>%</small></strong><div class="tiny"><span>지금 <b>47%</b></span><span>지금이 목표의 <b>81%</b></span></div><span class="comb" data-v="81" data-tone="husk" data-w="29" data-unit="10" data-of="10"></span><p class="say">D 3개가 나머지 수준(56%)에 닿고 8개가 +2%p 오르면 58%. +2%p는 매대 노출 효과를 낮게 잡은&nbsp;값</p></div>
-<div class="aim"><span class="tiny">신제품 패키지 제작</span><strong>2<small>주</small></strong><div class="tiny"><span>지금 <b>7주</b></span><span>목표가 지금의 <b>29%</b></span></div><span class="comb" data-v="29" data-tone="husk" data-w="29" data-unit="10" data-of="10"></span><p class="say">공용 틀 3개 안에서 제작. 2027년 하반기 신제품부터 적용</p></div>
-        </div>
-        <p class="say">목표는 지급 조건이 아님. 미달하면 원인 진단 1회를 추가 비용 없이 진행함</p>
-      </div>
-      <div class="stack">
-        <span class="tiny">지급은 확정 회의 통과에 맞춤(만&nbsp;원, 누적, 칸 하나 = 10%)</span>
-        <div class="dues names"><span>착수 30%</span><span>전략 20%</span><span>아이덴티티 30%</span><span>납품 20%</span></div>
-        <span class="comb" data-v="3,2,3,2" data-tone="honey,husk,honey,husk" data-w="64"></span>
-        <div class="dues" style="margin-top: 0"><span>7,200</span><span>12,000</span><span>19,200</span><span>24,000</span></div>
-        <table class="ledger" style="--row: 2.625cqw; margin-top: 1.125cqw">
-          <thead><tr><th>단계</th><th>시점</th><th class="end-r">비율</th><th class="end-r">금액(만&nbsp;원)</th><th>지급 조건</th></tr></thead>
-          <tbody><tr><td>착수</td><td>1월 6일</td><td class="end-r">30%</td><td class="end-r"><b>7,200</b></td><td class="soft">계약 체결</td></tr><tr><td>전략 확정</td><td>2월 2일</td><td class="end-r">20%</td><td class="end-r"><b>4,800</b></td><td class="soft">W4 확정 회의 통과</td></tr><tr><td>아이덴티티 확정</td><td>3월 2일</td><td class="end-r">30%</td><td class="end-r"><b>7,200</b></td><td class="soft">W8 확정 회의 통과</td></tr><tr><td>최종 납품</td><td>3월 30일</td><td class="end-r">20%</td><td class="end-r"><b>4,800</b></td><td class="soft">검수 완료</td></tr><tr class="sum"><td>합계</td><td></td><td class="end-r">100%</td><td class="end-r">24,000</td><td></td></tr><tr><td class="soft">부가세 포함</td><td></td><td></td><td class="end-r soft">26,400</td><td class="soft">부가세 10%는 지급마다 따로 청구</td></tr></tbody>
-        </table>
-        <p class="say" style="margin-top: auto">확정 회의를 통과하지 못하면 다음 지급은 통과 시점까지 연기함</p>
-      </div>
-    </div>
-  </div>
-  <div class="foot"><span><i>목표는 4·5장과 같은 진단 설문(n=600)으로 측정. 온담식품 수치는 분기 추적 조사(n=400)로 조사가 다름</i><i>출처: 두레결 디자인 견적과 계약 조건안, 2026.12</i></span><span class="pair">두레결 디자인 × <b>한결제과</b></span></div>
+  <p class="scope" data-hd="sub">지금 값과 2027년 말 목표(칸 하나 = 5%, 테두리 칸 = 더 올릴 몫)</p>
+  <div class="floor duo" data-hd="body"><svg data-fig="goals" viewBox="0 0 1040 560" role="img" aria-label="전체 33에서 45, 20대 18에서 30, 회사 인지 43에서 53%"></svg><div class="facts"><div><b>0<small>원</small></b><span>목표에 못 미칠 때 원인 진단 1회의 추가 비용</span></div><div><b>2<small>주</small></b><span>신제품 패키지 제작 기간 목표. 지금은 7주</span></div></div></div>
+  <p class="cite"><span>주: 목표는 지급 조건이 아님. 2027년 12월에 같은 방식으로 600명에게 물음. 출처: 진단 설문, 제안안(2026.12)</span><b>두레결 디자인</b></p>
 </section>
-<!-- 18 · 마무리. 결정 2칸과 요청 1칸(옆으로 긴 육각형), 일정 4단계, 담당자 -->
-<section class="slide day" data-id="close" data-hd-skip>
-<div class="gate-top"><span>다음 단계 · 회신 요청</span><span class="soft">DR-2612 · 한결제과 브랜드 리뉴얼 제안</span></div>
-  <div class="close">
-    <span class="tiny">2026년 12월 9일 제안 발표</span>
-    <h1>12월 16일에 회신하면 <em>1월 6일</em>에 착수함</h1>
-    <p class="say">흩어진 11개를 <b>하나의 한결</b>로 묶는 첫 결정임. 로고 4종은 1종, 주색 9개는 3개, 서체 5종은 2종으로 줄임</p>
-    <div class="picks">
-      <div><b>결정 1</b><strong>서비스 3개</strong><p>S1, S2, S3. S1만 고르면 1억&nbsp;1,000만&nbsp;원, 10주</p></div>
-      <div><b>결정 2</b><strong>2억&nbsp;4,000만&nbsp;원</strong><p>부가세 별도. 착수와 확정 회의 3번에 맞춰 4번&nbsp;지급</p></div>
-      <div><b>요청</b><strong>결정권자 2명 지정</strong><p>확정 회의 3번에 참석해 의견을 한 번에 정리</p></div>
-    </div>
-    <div class="path">
-      <div><span class="comb" data-v="1" data-tone="ink" data-w="30"></span><span class="tiny">12월 9일 · 오늘</span><p>제안 발표와 질의</p></div>
-      <div><span class="comb" data-v="1" data-tone="honey" data-w="30"></span><span class="tiny">12월 16일 · 회신 기한</span><p>범위와 금액 회신</p></div>
-      <div><span class="comb" data-v="1" data-tone="wax" data-w="30"></span><span class="tiny">12월 23일</span><p>계약, 매출과 패키지 원본 자료 전달</p></div>
-      <div><span class="comb" data-v="1" data-tone="wax" data-w="30"></span><span class="tiny">2027년 1월 6일</span><p>착수 회의, W1 시작</p></div>
-    </div>
-    <div class="people"><div><b>김도현</b><span class="soft">기획 이사 · 범위, 금액, 계약 문의</span></div><div><b>박서윤</b><span class="soft">디자인 디렉터 · 작업 방식과 일정 문의</span></div></div>
-  </div>
-  <div class="imprint"><span>두레결 디자인 × 한결제과</span><span>한결제과 브랜드 리뉴얼 제안</span><span>작업 번호 DR-2612</span></div>
+<section class="slide day" data-id="decide">
+  <span class="where">회신 요청</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
+  <h2 class="claim" data-hd="title">12월 16일까지 <em>2억 4,000만 원</em> 계약의 회신을 요청함</h2>
+  <p class="scope" data-hd="sub">지급 시점과 금액(칸 하나 = 1,000만 원, 부가세 별도)</p>
+  <div class="floor" data-hd="body"><svg data-fig="decide" viewBox="0 0 1408 560" role="img" aria-label="착수 7,200만, 전략 확정 4,800만, 아이덴티티 확정 7,200만, 납품 4,800만 원"></svg></div>
+  <p class="cite"><span>주: 확정 회의를 통과하지 못하면 다음 지급도 미룸. 아이덴티티만 고르면 1억 1,000만 원, 10주임</span><b>두레결 디자인</b></p>
+</section>
+<section class="slide night" data-id="sums">
+  <span class="where">부록 · 계산 근거</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
+  <h2 class="claim" data-hd="title">손익분기 매출 <em>8억 원</em>과 목표치의 계산 근거를 적음</h2>
+  <p class="scope" data-hd="sub">가정과 산식(2026년 12월 기준)</p>
+  <div class="floor" data-hd="body"><table class="sums"><tbody><tr><td>손익분기 매출</td><td>2억 4,000만 원 ÷ 공헌이익률 30%. 공헌이익 = 매출에서 변동비를 뺀 이익</td><td>8억 원</td></tr><tr><td>매출 대비 비중</td><td>8억 원 ÷ 2026년 매출 전망 1,840억 원</td><td>0.4%</td></tr><tr><td>전체 인지도 목표</td><td>지금 33% + 12%p. 경쟁 3사 평균과 같은 수준</td><td>45%</td></tr><tr><td>20대 인지도 목표</td><td>지금 18% + 12%p. 경쟁사와의 격차 23%p 중 절반을 줄임</td><td>30%</td></tr><tr><td>회사 인지 응답률 목표</td><td>로고 D 제품 3종의 평균(16%)이 나머지 8종의 평균(53%)에 닿은 값. 제품별 비율을 단순 평균함</td><td>53%</td></tr><tr><td>제안 밖의 일</td><td>영상 제작과 월 단위 운영. 아이덴티티 확정 뒤 2027년 하반기에 따로 견적함</td><td>별도</td></tr></tbody></table></div>
+  <p class="cite"><span>주: 공헌이익률 30%는 제안사의 가정임. 한결제과의 실제 값으로 바꾸어 다시 계산함. 출처: 두레결 디자인(2026.12)</span><b>두레결 디자인</b></p>
 </section>
 </div>
 <script>
-/* 벌집 그리기. .comb 하나에 값을 적으면 육각형 칸으로 바뀐다.
-   data-v 값 목록(쉼표) / data-unit 칸 하나의 값 / data-tone 값마다 쓸 칸 종류(honey, husk, ink, wax, open, void, gone)
-   data-of 전체 칸 수(남는 칸은 data-rest 종류로 그림, 기본 void) / data-w 칸 너비 px / data-wrap 한 줄 칸 수 / data-up 아래부터 쌓기 / data-say 칸 안 글자 */
-const SVG = 'http://www.w3.org/2000/svg';
-const corners = (x, y, r) => [0, 1, 2, 3, 4, 5].map(k => [x + r * Math.sin(k * Math.PI / 3), y - r * Math.cos(k * Math.PI / 3)]);
-function trim(pts, axis, limit, keepLess) { // 덜 찬 칸은 값만큼만 남긴다
-  const inside = p => keepLess ? p[axis] <= limit : p[axis] >= limit, out = [];
-  pts.forEach((p, k) => {
-    const q = pts[(k + 1) % pts.length];
-    if (inside(p)) out.push(p);
-    if (inside(p) !== inside(q)) { const t = (limit - p[axis]) / (q[axis] - p[axis]); out.push([p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])]); }
-  });
-  return out;
-}
-function add(host, tag, set) { const n = document.createElementNS(SVG, tag); for (const k in set) n.setAttribute(k, set[k]); return host.appendChild(n); }
-const put = (host, pts, kind) => pts.length > 2 && add(host, 'polygon', { points: pts.map(p => p.map(n => n.toFixed(1)).join()).join(' '), class: kind });
-
-function fillComb(box) {
-  const d = box.dataset, unit = +d.unit || 1, vals = d.v.split(',').map(n => n / unit), tones = (d.tone || 'honey').split(',');
-  const sum = vals.reduce((a, b) => a + b, 0), count = Math.max(Math.ceil(sum - 1e-9), +d.of || 0), wrap = +d.wrap || count;
-  const w = Math.min(+d.w || 24, 1440 / wrap), side = w / Math.sqrt(3), rows = Math.ceil(count / wrap), up = 'up' in d, r = side - Math.min(1.6, w * 0.05), says = (d.say || '').split(',');
-  const W = (wrap + (rows > 1 ? 0.5 : 0)) * w, H = side * 2 + (rows - 1) * side * 1.5, svg = add(box, 'svg', { viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' });
-  svg.style.width = W / 16 + 'cqw';
-  Array.from({ length: count }, (_, i) => {
-    const row = Math.floor(i / wrap), x = (i % wrap + 0.5 + (row % 2 ? 0.5 : 0)) * w, y = up ? H - side - row * side * 1.5 : side + row * side * 1.5, whole = corners(x, y, r);
-    let from = 0, full = '';
-    vals.forEach((v, k) => { if (from <= i + 1e-9 && from + v >= i + 1 - 1e-9) { put(svg, whole, 'cell-' + (tones[k] || tones[0])); full = tones[k] || tones[0]; } from += v; });
-    if (!full) {
-      put(svg, whole, 'cell-' + (d.rest === 'none' && i < sum ? 'void' : d.rest || 'void')); from = 0;
-      vals.forEach((v, k) => { const part = Math.min(from + v, i + 1) - i; if (from <= i && part > 0.02 && part < 1) put(svg, up ? trim(whole, 1, y + r - part * 2 * r, false) : trim(whole, 0, x - w / 2 + part * w, true), 'cell-' + (tones[k] || tones[0])); from += v; });
-    }
-    if (says[i]) { const t = add(svg, 'text', { x, y: y + 5.5, 'text-anchor': 'middle', fill: full && full !== 'void' ? 'var(--soot)' : 'var(--soft)' }); t.textContent = says[i]; }
-  });
-}
-document.querySelectorAll('.comb').forEach(fillComb);
-
-/* 칸 줄 위아래의 이름(.shares, .dues)은 같은 묶음 안 .comb의 값만큼 폭을 나눈다 */
-document.querySelectorAll('.shares, .dues').forEach(row => {
-  const box = row.parentElement.querySelector(':scope > .comb'), unit = +box.dataset.unit || 1, vals = box.dataset.v.split(',').map(v => v / unit);
-  const one = parseFloat(box.firstChild.style.width) / Math.max(+box.dataset.of || 0, vals.reduce((a, b) => a + b, 0));
-  row.style.gridTemplateColumns = vals.map(v => v * one + 'cqw').join(' ');
-});
-/* 일정의 주 수(.wk)와 줄 수, 쌓기의 연도 수는 넣은 만큼 센다 */
-document.querySelectorAll('.weeks').forEach(box => {
-  box.style.setProperty('--n', box.querySelectorAll('.wk').length);
-  box.style.setProperty('--lane', Math.min(3.5, 20.5 / box.querySelectorAll('.lane').length) + 'cqw');
-});
-document.querySelectorAll('.years').forEach(box => box.style.setProperty('--n', Array.from(box.children).findIndex((el, k) => k && el.tagName === 'SPAN') - 1));
-
-/* 분기 선 차트. .trend의 data-v 값과 data-x 이름으로 눈금, 선, 육각 점, 기준선(첫 값)을 그린다.
-   data-base 기준선 이름 / data-marks 사건 점선(순번:이름, 0.5는 첫 점과 둘째 점 사이) / data-unit 단위. 바로 아래 칸 줄의 폭도 점에 맞춘다 */
-document.querySelectorAll('.trend').forEach(svg => {
-  const d = svg.dataset, vals = d.v.split(',').map(Number), names = d.x.split(','), unit = d.unit ?? '%', most = Math.max(...vals);
-  const ten = 10 ** Math.floor(Math.log10(most / 5)), step = [1, 2, 5, 10].map(k => k * ten).find(k => k >= most / 5 - 1e-9), high = Math.ceil(most * 1.08 / step) * step;
-  const gap = Math.min(180, 720 / (vals.length - 1)), px = k => 120 + k * gap, py = v => 356 - v * 350 / high;
-  const line = (x1, y1, x2, y2, set) => add(svg, 'line', { x1, y1, x2, y2, stroke: 'var(--soft)', ...set });
-  const word = (x, y, text, set) => { add(svg, 'text', { x, y, 'font-size': 15, fill: 'var(--soft)', ...set }).textContent = text; };
-  for (let v = 0; v <= high + step / 9; v += step) { line(60, py(v), 890, py(v), { stroke: 'var(--rule)' }); word(48, py(v) + 5, +v.toFixed(6) + unit, { 'text-anchor': 'end' }); }
-  line(60, py(vals[0]), 890, py(vals[0]), { 'stroke-width': 1.5, 'stroke-dasharray': '6 5' });
-  word(888, py(vals[0]) + (vals.at(-1) < vals[0] ? -10 : 22), d.base || '', { 'text-anchor': 'end' });
-  (d.marks || '').split('|').filter(Boolean).forEach(m => { const [k, name] = m.split(':'); line(px(+k), 18, px(+k), 356, { 'stroke-dasharray': '2 5' }); word(px(+k) + 9, 26, name); });
-  add(svg, 'polyline', { points: vals.map((v, k) => px(k) + ',' + py(v)).join(' '), fill: 'none', stroke: 'var(--mark)', 'stroke-width': 3 });
-  vals.forEach((v, k) => {
-    add(svg, 'polygon', { points: corners(px(k), py(v), 27).map(p => p.map(n => n.toFixed(1)).join()).join(' '), fill: k ? 'var(--honey)' : 'var(--ground)', stroke: 'var(--mark)', 'stroke-width': 2.5 });
-    word(px(k), py(v) + 6, v + unit, { 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 800, fill: k ? 'var(--soot)' : 'var(--mark)' });
-    word(px(k), 382, names[k], { 'text-anchor': 'middle', fill: 'var(--ink)' });
-  });
-  const under = svg.nextElementSibling; if (under) under.style.gridTemplateColumns = `${(120 - gap / 2) / 16}cqw repeat(${vals.length}, ${gap / 16}cqw)`;
-});
-
-/* 표지 벌집. 화면 전체를 칸으로 덮되 글이 놓이는 자리(HUSH)는 비운다. 노란 칸 수는 .hive의 data-n(16까지)이고,
-   GATHER를 앞에서부터 그만큼 쓰면 언제나 한 덩어리다. SCATTER는 떠나온 자리다. [줄, 칸] */
-const GATHER = [[2, 11], [2, 12], [3, 11], [3, 12], [1, 12], [1, 11], [2, 10], [3, 10], [4, 11], [4, 12], [3, 13], [2, 13], [1, 13], [4, 10], [4, 13], [1, 10]];
-const SCATTER = [[0, 9], [0, 13], [1, 8], [1, 14], [2, 14], [3, 8], [4, 9], [4, 14], [5, 8], [5, 12], [0, 11]];
-const HUSH = [[-200, -200, 800, 900], [-200, 590, 1600, 900], [1330, 0, 1600, 78]];
-(function drawHive() {
-  const svg = document.querySelector('.hive');
-  if (!svg) return;
-  const n = +svg.dataset.n || 11, near = GATHER.slice(0, n), far = SCATTER.slice(0, n), w = 112, side = w / Math.sqrt(3), has = (list, r, c) => list.some(p => p[0] === r && p[1] === c);
-  for (let r = 0; r < 7; r++) for (let c = 0; c < 16; c++) {
-    const x = (c + (r % 2 ? 0.5 : 0)) * w, y = 40 + r * side * 1.5;
-    if (HUSH.some(([a, b, m, n]) => x > a && x < m && y > b && y < n)) continue;
-    put(svg, corners(x, y, side - 1), has(near, r, c) ? 'full' : has(far, r, c) ? 'left' : 'wall');
-  }
-})();
-
 /* 장 넘김: 화살표, 스페이스, PageUp과 PageDown, Home과 End, 무대 좌우 누르기 */
-(function pager() {
-  const stage = document.querySelector('.sl-frame'), pages = Array.from(stage.querySelectorAll('.slide'));
-  const last = pages.length - 1, typing = 'input, textarea, select, [contenteditable="true"]';
-  let at = 0;
-  window.showSlide = n => { at = Math.min(last, Math.max(0, n)); pages.forEach((p, k) => p.classList.toggle('active', k === at)); };
-  const jump = { ArrowRight: () => at + 1, ArrowDown: () => at + 1, PageDown: () => at + 1, ' ': () => at + 1, ArrowLeft: () => at - 1, ArrowUp: () => at - 1, PageUp: () => at - 1, Home: () => 0, End: () => last };
+(() => {
+  const stage = document.querySelector('.sl-frame'), pages = [...stage.querySelectorAll('.slide')], typing = 'input, textarea, select, [contenteditable="true"]';
+  let here = 0;
+  window.showSlide = n => { here = Math.max(0, Math.min(pages.length - 1, n)); pages.forEach((p, i) => p.classList.toggle('active', i === here)); };
+  const keys = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ' ': 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1, Home: -999, End: 999 };
   document.addEventListener('keydown', ev => {
-    if (!jump[ev.key] || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest?.(typing)) return;
+    if (!(ev.key in keys) || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest?.(typing)) return;
     if (ev.key === ' ' && ev.target.closest?.('button, a')) return;
-    ev.preventDefault(); window.showSlide(jump[ev.key]());
+    ev.preventDefault(); showSlide(here + keys[ev.key]);
   });
   stage.addEventListener('click', ev => {
     if (ev.target.closest('.sl-fs, a, button, [role="button"], ' + typing)) return;
-    const box = stage.getBoundingClientRect(); window.showSlide(at + (ev.clientX > box.left + box.width / 2 ? 1 : -1));
+    const box = stage.getBoundingClientRect(); showSlide(here + (ev.clientX > box.left + box.width / 2 ? 1 : -1));
   });
+})();
+
+(() => {
+/* 이 덱의 값은 모두 여기 있다. cell은 벌집 칸 하나가 나타내는 양이다 */
+const DATA = {
+  cover: { from: 11, head: '제품 11종', to: '로고 1종', small: '2억 4,000만 원 · 12주' },
+  brief: { cell: 1000, unit: '만 원', pick: '아이덴티티', rows: [{ name: '아이덴티티', note: '로고, 색, 서체, 패키지 틀', v: 11000, text: '1억 1,000만 원' }, { name: '자사몰', note: '화면 24개와 구축', v: 7000 }, { name: '캠페인', note: '출시 캠페인과 매대 홍보물', v: 6000 }] },
+  logos: { unit: '%', count: '종', pick: 'D', groups: [{ name: 'A', note: '1998년', items: [['보리건빵', 64], ['양갱', 52]] }, { name: 'B', note: '2009년', items: [['카스텔라', 47], ['웨하스', 39]] }, { name: 'C', note: '2016년', items: [['버터쿠키', 71], ['초코칩', 58], ['약과', 33], ['선물세트', 61]] }, { name: 'D', note: '2021년 이후', items: [['쌀과자', 22], ['감자칩', 15], ['젤리', 12]] }] },
+  ages: { cell: 5, unit: '%', names: ['한결제과', '경쟁 3사 평균'], pick: '20대', rows: [{ name: '20대', a: 18, b: 41 }, { name: '30대', a: 29, b: 44 }, { name: '40대', a: 38, b: 46 }, { name: '50대 이상', a: 47, b: 49 }] },
+  voices: { unit: '명', parts: [{ name: '2개 이상 틀림', n: 31 }, { name: '1개 틀림', n: 9 }, { name: '모두 맞힘', n: 8 }] },
+  before: { join: '에서', unit: '개', rows: [{ name: '로고', note: '변형 4개로 씀', unit: '종', from: 4, to: 1 }, { name: '주색', note: '노랑, 먹색, 크림', from: 9, to: 3 }, { name: '서체', note: '제목용, 본문용', unit: '종', from: 5, to: 2 }, { name: '패키지 틀', note: '봉지, 상자, 선물', from: 11, to: 3 }] },
+  team: { count: 12, tail: '주', rows: [{ name: '브랜드 전략 2명', note: '경력 평균 9년', from: 1, to: 4 }, { name: '아이덴티티 3명', note: '7년', from: 4, to: 8 }, { name: '패키지 2명', note: '6년', from: 6, to: 10 }, { name: '캠페인 2명', note: '8년', from: 7, to: 12 }, { name: '디지털 3명', note: '6년', from: 5, to: 12 }], total: '합계' },
+  case: { cell: 2, unit: '%', cols: 4, pick: '2025년 4분기', rows: [{ name: '2024년 4분기', note: '리뉴얼 전', v: 22 }, { name: '2025년 1분기', note: '제품 6종 교체', v: 25 }, { name: '2025년 2분기', note: '제품 8종 교체', v: 31 }, { name: '2025년 3분기', note: '캠페인 시작', v: 36 }, { name: '2025년 4분기', note: '캠페인 지속', v: 41 }] },
+  again: { unit: '곳', rows: [{ name: '식품', all: 9, v: 8 }, { name: '유통', all: 7, v: 6 }, { name: '금융', all: 4, v: 3 }, { name: '공공과 교육', all: 3, v: 2 }] },
+  weeks: { count: 12, tail: '주', gates: [4, 8, 12], rows: [{ name: '진단과 전략', note: '4주차에 전략 확정', from: 1, to: 4 }, { name: '아이덴티티와 틀', note: '8주차에 아이덴티티 확정', from: 4, to: 8 }, { name: '패키지 11종 적용', note: '교정쇄 승인', from: 9, to: 10 }, { name: '자사몰', note: '화면 디자인과 구축', from: 5, to: 12 }, { name: '캠페인', note: '12주차에 최종 납품', from: 7, to: 12 }] },
+  goals: { cell: 5, unit: '%', rows: [{ name: '전체 인지도', note: '이름을 듣고 아는 비율', now: 33, goal: 45 }, { name: '20대 인지도', note: '격차 23%p의 절반', now: 18, goal: 30 }, { name: '회사 인지 응답률', note: '매대에서 알아본 비율', now: 43, goal: 53 }] },
+  decide: { cell: 1000, unit: '만 원', rows: [{ name: '착수', when: '1월 6일', cond: '계약 체결', v: 7200 }, { name: '전략 확정', when: '2월 2일', cond: '4주차 회의 통과', v: 4800 }, { name: '아이덴티티 확정', when: '3월 2일', cond: '8주차 회의 통과', v: 7200 }, { name: '최종 납품', when: '3월 30일', cond: '검수 완료', v: 4800 }], asks: ['범위와 금액 회신', '결정권자 2명 지정', '12월 23일 계약'] },
+};
+const SVGNS = 'http://www.w3.org/2000/svg';
+/* 도형 하나를 그려 host에 넣는다 */
+const put = (host, name, attrs = {}, words) => { const node = document.createElementNS(SVGNS, name); for (const k in attrs) if (attrs[k] != null) node.setAttribute(k, attrs[k]); if (words != null) node.textContent = words; host.append(node); return node; };
+/* 글자 폭 어림값. 자리를 넘는지 볼 때 쓴다 */
+/* 단위를 숫자에 붙인다. '$|M'처럼 |를 넣어 적으면 | 앞은 숫자 앞(부호 뒤)에, | 뒤는 숫자 뒤에 붙는다. 값과 단위 사이의 빈칸도 단위에 적는다. plain은 단위만 따로 적을 때 쓴다 */
+const glue = (t, u) => { const [a, b] = String(u ?? '').split('|'); return b === undefined ? t + a : /\d/.test(t) ? String(t).replace(/^[+\-−]?/, s => s + a) + b : t; }, plain = u => String(u ?? '').replace('|', '');
+/* 한자와 가나는 글자 크기만큼 넓고 빈칸 없이 이어진다. pieces는 줄을 나눌 토막과 토막을 잇는 글자를 돌려준다 */
+const FULL = /[\u3000-\u9fff\uf900-\ufaff\uff00-\uff60]/, pieces = s => { s = String(s); if (!FULL.test(s) || /[가-힣]/.test(s) || !Intl.Segmenter) return [s.split(' '), ' ']; const L = []; for (const { segment: q } of new Intl.Segmenter(document.documentElement.lang || 'ja', { granularity: 'word' }).segment(s)) { const z = L[L.length - 1]; if (z && (/^[\s、。，．・：；！？）」』】〉》ー〜％%),.:;!?]/.test(q) || /[（「『【〈《(]$/.test(z) || (/[0-9][万亿億兆千百]?$/.test(z) && !/^[ぁ-んァ-ヶ]/.test(q)))) L[L.length - 1] += q; else L.push(q); } return [L, '']; };
+const broad = (words, size) => [...String(words)].reduce((sum, c) => sum + (FULL.test(c) ? 1 : /[가-힣]/.test(c) ? 0.87 : /[MWmw]/.test(c) ? 0.9 : c === '$' ? 0.68 : c === '%' ? 0.92 : /[0-9A-Z+]/.test(c) ? 0.63 : /[ .,·:()]/.test(c) ? 0.3 : 0.6), 0) * size;
+/* 글 한 줄. o.w 굵기, o.c 색, o.a 정렬(l, m, r) */
+const say = (host, x, y, words, size = 18, o = {}) => put(host, 'text', { x, y, 'font-size': size, 'font-weight': o.w || 600, fill: o.c || 'currentColor', 'text-anchor': { l: 'start', m: 'middle', r: 'end' }[o.a || 'l'], 'letter-spacing': size > 34 ? '-0.03em' : null }, words);
+/* 폭에 맞춰 줄을 나눈 글. 쓴 줄 수를 돌려준다 */
+const tell = (host, x, y, words, size, room, o = {}) => { const rows = [''], [bits, sp] = pieces(words); bits.forEach(w => { const last = rows.length - 1, next = rows[last] ? rows[last] + sp + w : w; if (rows[last] && broad(next, size) > room) rows.push(w); else rows[last] = next; }); rows.forEach((r, i) => say(host, x, y + i * size * (o.lh || 1.4), r, size, o)); return rows.length; };
+/* 그림에 스스로 쓰는 낱말. 바꾸려면 DATA.words에 같은 이름으로 적는다 */
+const WORDS = { none: '자료 없음', same: '같음', period: '기간', gate: '확정', was: '전', next: '뒤', now: '지금', goal: '목표', of: '{all} 중 {v}', comma: ', ', to: ' ', ...DATA.words }, NODATA = WORDS.none, none = v => v == null || v === '' || !Number.isFinite(+v);
+/* 단위는 숫자가 있을 때만 붙인다 */
+const amount = (v, unit = '') => none(v) ? NODATA : glue(comma(v), unit);
+/* 자리에 맞춰 줄인 글자 크기. 16보다 작아지지 않는다 */
+const snug = (words, room, size) => Math.max(16, Math.min(size, room / (broad(words, 1) || 1)));
+/* 적은 소수는 반올림하지 않고 그대로 보인다. 6자리는 더하기에서 생기는 오차만 지운다 */
+const comma = v => none(v) ? NODATA : (Math.round(v * 1e6) / 1e6 || 0).toLocaleString('ko-KR', { maximumFractionDigits: 6 });
+const signed = v => none(v) ? NODATA : Math.round(v * 1e6) === 0 ? WORDS.same : (v > 0 ? '+' : '-') + comma(Math.abs(v));
+/* 빈 값은 더하지 않는다 */
+const total = list => list.reduce((a, b) => a + (none(b) ? 0 : b), 0), most = (list, low = 0) => Math.max(low, ...list.filter(v => !none(v)));
+/* DATA에 값이 있고 그림 자리가 있을 때만 그린다. 한 장이 잘못돼도 나머지 장은 그려진다 */
+const scene = (id, draw) => { const host = document.querySelector(`[data-fig="${id}"]`); if (!host || !DATA[id]) return; try { draw(host, DATA[id], ...(host.viewBox ? [host.viewBox.baseVal.width, host.viewBox.baseVal.height] : [])); } catch (err) { console.warn(id, err.message); } };
+
+const V = Object.fromEntries(['ink', 'dim', 'glow', 'line', 'cell', 'cell-ink', 'rim', 'patch', 'honey', 'soot', 'wax', 'ground'].map(k => [k, `var(--${k})`]));
+const S3 = Math.sqrt(3); let clips = 0;
+const outline = (cx, cy, r) => 'M' + [0, 1, 2, 3, 4, 5].map(k => `${(cx + r * Math.sin(k * Math.PI / 3)).toFixed(1)} ${(cy - r * Math.cos(k * Math.PI / 3)).toFixed(1)}`).join('L') + 'Z';
+/* 육각형을 왼쪽부터 채울 때 넓이가 p가 되는 폭의 비율 */
+const share = p => p <= 0.5 ? (Math.sqrt(1 + 6 * Math.max(0, p)) - 1) / 2 : 1 - (Math.sqrt(1 + 6 * Math.max(0, 1 - p)) - 1) / 2;
+/* 칸 하나. part가 1보다 작으면 왼쪽부터 그 넓이만큼만 채우고 테두리로 나머지를 보인다 */
+function cell(g, cx, cy, r, look = {}) {
+  const rr = r * 0.93, part = look.part == null ? 1 : look.part, d = outline(cx, cy, rr); if (r <= 20 && look.dash) look = { ...look, dash: null }; /* 작은 칸에서는 점선이 육각형으로 보이지 않아 실선으로 그린다 */
+  if (part >= 1) return put(g, 'path', { d, fill: look.fill || V.honey, stroke: look.edge || 'none', 'stroke-width': look.thick || 2.5, 'stroke-dasharray': look.dash });
+  if (part > 0) { const id = `comb-${++clips}`, c = put(g, 'clipPath', { id }); put(c, 'rect', { x: cx - rr, y: cy - rr, width: rr * (1 - S3 / 2) + rr * S3 * share(part), height: rr * 2 }); put(g, 'path', { d, fill: look.fill || V.honey, 'clip-path': `url(#${id})` }); }
+  put(g, 'path', { d, fill: 'none', stroke: look.edge || V.line, 'stroke-width': 2, 'stroke-dasharray': look.dash });
+}
+/* 벌집. n칸을 채우고 all칸까지 빈 칸을 둔다. cols칸마다 줄을 바꾸고 짝수 줄은 반 칸 민다. 쓴 높이를 돌려준다 */
+function comb(g, x, y, n, all, r, cols, look = {}) {
+  const W = r * S3, count = Math.ceil(Math.max(Math.abs(n), all || 0) - 1e-9), m = Math.abs(n);
+  for (let i = 0; i < count; i++) { const row = Math.floor(i / cols), cx = x + (i % cols + 0.5 + (row % 2) / 2) * W, cy = y + r + row * 1.5 * r, part = Math.max(0, Math.min(1, m - i)); cell(g, cx, cy, r, n < 0 ? { part: 0, edge: V.ink, dash: '5 4' } : { part, ...look, edge: part >= 1 ? null : look.blank || V.line, dash: part > 0 ? null : look.dash }); }
+  return count ? r * 2 + (Math.ceil(count / cols) - 1) * 1.5 * r : 0;
+}
+/* 높이와 폭에 맞는 가장 큰 칸 */
+function fit(n, w, h, cap = 90) { n = Number.isFinite(n) ? Math.ceil(n) : 0; let best = { r: 1, cols: Math.max(1, n) }; for (let cols = 1; cols <= Math.max(1, n); cols++) { const lines = Math.ceil(n / cols), r = Math.min(cap, w / S3 / (cols + (lines > 1 ? 0.5 : 0)), h / (2 + (lines - 1) * 1.5)); if (r > best.r + 0.01) best = { r, cols }; } return best; }
+/* cell을 비우면 가장 큰 값이 열두 칸이 되게 한다 */
+const cellOf = (d, list) => d.cell > 0 ? d.cell : most(list.map(v => Math.abs(v || 0))) / 12 || 1;
+const rule = (g, y, w) => put(g, 'path', { d: `M0 ${y}H${w}`, stroke: V.line, 'stroke-width': 1.5 });
+
+scene('cover', (g, d) => {
+  const r = 74, W = r * S3, spots = [[0, 0], [1.5, 1], [3, 0], [4.5, 1], [0.5, 3], [5, 2], [-0.5, 5], [4.5, 5], [0.5, 7], [2, 8], [3.5, 7]];
+  for (let y = 0; y < 9; y++) for (let x = -1; x < 7; x++) put(g, 'path', { d: outline(150 + (x + (y % 2) / 2) * W, 60 + y * 1.5 * r, r * 0.97), fill: 'none', stroke: V.line, 'stroke-width': 1.5, opacity: 0.55, 'data-bleed': '' });
+  spots.slice(0, d.from).forEach(([x, y]) => cell(g, 150 + (x + (y % 2 && x % 1 === 0 ? 0.5 : 0)) * W, 60 + y * 1.5 * r, r, { fill: 'var(--husk-cell)' }).setAttribute('data-bleed', ''));
+  const cx = 150 + 2.5 * W, cy = 60 + 4 * 1.5 * r; put(g, 'path', { d: outline(cx, cy, 214), fill: V.honey }); say(g, cx, cy - 64, d.head, snug(d.head, 300, 30), { a: 'm', w: 800, c: V.soot }); say(g, cx, cy + 20, d.to, snug(d.to, 340, 72), { a: 'm', w: 900, c: V.soot }); say(g, cx, cy + 72, d.small, snug(d.small, 320, 26), { a: 'm', w: 750, c: V.soot });
+});
+scene('brief', (g, d, w, h) => {
+  const row = h / d.rows.length, left = 280, right = 250, unit = cellOf(d, d.rows.map(r => r.v)), peak = most(d.rows.map(r => Math.abs(r.v || 0) / unit)) || 1, lines = [1, 2, 3].reduce((a, b) => Math.min((w - left - right) / S3 / (Math.ceil(peak / b) + 0.5), (row - 30) / (2 + (b - 1) * 1.5)) > Math.min((w - left - right) / S3 / (Math.ceil(peak / a) + 0.5), (row - 30) / (2 + (a - 1) * 1.5)) ? b : a), cols = Math.ceil(peak / lines), r = Math.min(56, (w - left - right) / S3 / (cols + 0.5), (row - 30) / (2 + (lines - 1) * 1.5));
+  d.rows.forEach((q, i) => { const y = i * row, hot = q.name === d.pick, n = (q.v || 0) / unit, hh = r * 2 + (Math.ceil(Math.abs(n) / cols) - 1) * 1.5 * r; if (i) rule(g, y, w); say(g, 0, y + row / 2 - 2, q.name, snug(q.name, left - 16, 28), { w: 850 }); tell(g, 0, y + row / 2 + 30, q.note, 19, left - 30, { c: V.dim }); comb(g, left, y + (row - hh) / 2, n, 0, r, cols, { fill: hot ? V.honey : V.cell }); const told = none(q.v) ? NODATA : q.text || amount(q.v, d.unit); say(g, w - 12, y + row / 2 + 12, told, snug(told, right - 26, none(q.v) ? 24 : 31), { a: 'r', w: 900 }); });
+});
+scene('logos', (g, d, w, h) => {
+  /* 칸 하나가 제품 하나, 채운 넓이가 비율이다. 값은 칸 아래에 적어 칸 안의 넓이가 그대로 보이게 한다 */
+  const colsOf = q => Math.max(1, Math.ceil(q.items.length / 2)), n = total(d.groups.map(colsOf)), G = d.groups.length, gap = Math.min(56, 340 / G), W = (w - gap * (G - 1)) / n, deep = Math.max(1, ...d.groups.map(q => Math.ceil(q.items.length / colsOf(q)))), row = (h - 84) / deep, r = Math.max(12, Math.min(W * 0.96 / S3, (row - 66) / 2)), full = d.full || 100; let x = 0;
+  d.groups.forEach(q => {
+    const cols = colsOf(q), hot = q.name === d.pick, gw = cols * W, more = [q.note, d.count ? q.items.length + d.count : ''].filter(Boolean).join(WORDS.comma), ns = snug(q.name, gw * 0.5, 46), nw = broad(q.name, ns);
+    say(g, x + 4, 42, q.name, ns, { w: 900, c: hot ? V.glow : V.ink }); say(g, x + nw + 16, 42, more, snug(more, gw + gap - nw - 24, 21), { w: 700, c: V.dim }); put(g, 'path', { d: `M${x + 4} 60H${x + gw - 4}`, stroke: hot ? V.honey : V.line, 'stroke-width': hot ? 4 : 2 });
+    q.items.forEach(([t, v], i) => { const cx = x + (i % cols + 0.5) * W, y = 84 + Math.floor(i / cols) * row, p = none(v) ? 0 : v / full, num = amount(v, d.unit), s = snug(num, W * 0.52, none(v) ? 20 : 36), nw2 = broad(num, s), room = W - nw2 - 14, side = broad(t, 20) <= room;
+      cell(g, cx, y + r, r, p > 0 ? { part: Math.min(1, p), fill: hot ? V.honey : V.cell, edge: hot ? V.honey : V.cell } : { part: 0, edge: p < 0 ? V.ink : V.cell, dash: none(v) || p < 0 ? '5 4' : null });
+      const by = y + r * 2 + 34, left = cx - (side ? nw2 + 8 + broad(t, 20) : nw2) / 2; say(g, left, by, num, s, { w: 900, c: hot ? V.glow : V.ink });
+      if (side) say(g, left + nw2 + 8, by, t, 20, { w: 750 }); else say(g, cx, by + 24, t, snug(t, W - 8, 20), { a: 'm', w: 750 }); }); x += gw + gap; });
+});
+scene('ages', (g, d, w, h) => {
+  const row = (h - 40) / d.rows.length, left = 170, unit = cellOf(d, d.rows.flatMap(q => [q.a, q.b])), peak = most(d.rows.flatMap(q => [q.a, q.b])) / unit || 1, r = Math.min(45, (w - left - 130) / S3 / Math.ceil(peak), (row - 22) / 4);
+  [[V.honey, d.names[0]], [V.cell, d.names[1]]].forEach(([c, t], i) => { cell(g, 14 + left + i * 220, 15, 13, { fill: c, edge: i ? null : V.rim }); say(g, left + 38 + i * 220, 22, t, snug(t, i ? 400 : 172, 21), { w: 800 }); });
+  d.rows.forEach((q, i) => { const y = 40 + i * row, hot = q.name === d.pick; if (i) rule(g, y, w); say(g, 0, y + row / 2 + 10, q.name, snug(q.name, left - 14, 28), { w: 850 }); [q.a, q.b].forEach((v, k) => { const yy = y + (row - r * 4) / 2 + k * r * 2; comb(g, left, yy, (v || 0) / unit, 0, r, 99, { fill: k ? V.cell : V.honey, blank: V.rim }); say(g, left + Math.ceil((v || 0) / unit) * r * S3 + 16, yy + r + Math.min(10, r * 0.5), amount(v, d.unit), Math.max(16, Math.min(none(v) ? 22 : k ? 26 : 32, r * 1.7)), { w: 900, c: hot && !k ? V.glow : k ? V.dim : V.ink }); }); });
+});
+scene('voices', (g, d, w, h) => {
+  const all = total(d.parts.map(p => Math.ceil((p.n || 0) - 1e-6))), f = fit(all, w, h - 130), used = Math.min(all, f.cols) * f.r * S3 + f.r * S3 / 2, x = (w - used) / 2; let i = 0;
+  d.parts.forEach((p, k) => { for (let n = 0; n < Math.ceil((p.n || 0) - 1e-6); n++, i++) { const part = Math.min(1, p.n - n), row = Math.floor(i / f.cols), cx = x + (i % f.cols + 0.5 + (row % 2) / 2) * f.r * S3; cell(g, cx, f.r + row * 1.5 * f.r, f.r, k === d.parts.length - 1 && k ? { part: 0, edge: V.dim } : { ...(k ? { fill: V.cell } : {}), ...(part < 1 ? { part } : {}) }); } });
+  d.parts.forEach((p, k) => { const at = k * w / d.parts.length; cell(g, at + 26, h - 52, 24, k === 0 ? {} : k === d.parts.length - 1 ? { part: 0, edge: V.dim } : { fill: V.cell }); const t = amount(p.n, d.unit), big = none(p.n) ? 26 : 50, slot = w / d.parts.length, nx = broad(t, big) + 14, wrap = 66 + nx + broad(p.name, 24) > slot; say(g, at + 66, h - (wrap ? 48 : 34), t, wrap ? Math.min(34, big) : big, { w: 900, c: k ? V.ink : V.glow }); say(g, at + 66 + (wrap ? 0 : nx), h - (wrap ? 20 : 38), p.name, wrap ? snug(p.name, slot - 74, 22) : 24, { w: 750 }); });
+});
+scene('before', (g, d, w, h) => {
+  const row = h / d.rows.length, left = 260, right = 300, peak = most(d.rows.flatMap(q => [q.from, q.to])) || 1, r = Math.min(62, (w - left - right) / S3 / Math.ceil(peak), (row - 16) / 2);
+  d.rows.forEach((q, i) => { const y = i * row + row / 2; if (i) rule(g, i * row, w); say(g, 0, y - 2, q.name, snug(q.name, left - 14, 30), { w: 850 }); say(g, 0, y + 30, q.note, snug(q.note || '', left - 14, 20), { c: V.dim }); const u = q.unit || d.unit, open = none(q.from) || none(q.to), t = open ? `${d.was || WORDS.was} ${amount(q.from, u)}${WORDS.comma}${d.next || WORDS.next} ${amount(q.to, u)}` : `${amount(q.from, u)}${d.join}${WORDS.to}${amount(q.to, u)}`; /* 바꾼 뒤를 모르면 지금 있는 수만 테두리 칸으로 보인다 */ if (none(q.to)) comb(g, left, y - r, 0, q.from || 0, r, 99, { blank: V.dim }); else comb(g, left, y - r, q.to, q.from, r, 99, { edge: V.rim, blank: V.dim, dash: '6 5' }); say(g, w, y + 14, t, snug(t, right - 10, 38), { a: 'r', w: 900 }); });
+});
+const span = (g, d, w, h) => {
+  const count = d.count || most(d.rows.map(q => q.to)) || 1, left = 330, r = Math.min(60, (w - left) / S3 / count, (h - 40) / d.rows.length / 2.1), W = r * S3, row = (h - 40) / d.rows.length, x = w - W * count, slim = Math.min(1, row / 62);
+  for (let k = 1; k <= count; k++) say(g, x + (k - 0.5) * W, 22, k + d.tail, snug(k + d.tail, W - 2, 20), { a: 'm', w: (d.gates || []).includes(k) ? 900 : 700, c: (d.gates || []).includes(k) ? V.glow : V.dim });
+  d.rows.forEach((q, i) => { const y = 40 + i * row + row / 2; rule(g, 40 + i * row, w); const open = none(q.from) || none(q.to), note = open ? `${q.note}${WORDS.comma}${WORDS.period} ${NODATA}` : q.note; say(g, 0, y - 2, q.name, snug(q.name, left - 10, 27 * slim), { w: 850 }); say(g, 0, y + 28 * slim, note, snug(note, left - 10, 20 * slim), { c: V.dim }); for (let k = 1; k <= count; k++) { const on = !open && k >= q.from && k <= q.to, gate = on && (d.gates || []).includes(k) && k === q.to; cell(g, x + (k - 0.5) * W, y, r, on ? { fill: d.gates && !gate ? V.cell : V.honey, edge: V.ground } : { part: 0 }); if (gate && r > 26) say(g, x + (k - 0.5) * W, y + 8, d.gateName || WORDS.gate, snug(d.gateName || WORDS.gate, r * 1.6, Math.min(22, r * 0.5)), { a: 'm', w: 850, c: V.soot }); } });
+};
+scene('team', span); scene('weeks', span);
+scene('case', (g, d, w, h) => {
+  const unit = cellOf(d, d.rows.map(q => q.v)), cols = d.cols || 4, col = w / d.rows.length, peak = Math.max(1, Math.ceil(most(d.rows.map(q => Math.abs(q.v || 0))) / unit)), low = h - 84, r = Math.min((col - 40) / S3 / (cols + 0.5), (low - 64) / (2 + (Math.ceil(peak / cols) - 1) * 1.5));
+  d.rows.forEach((q, i) => { const x = i * col, hot = q.name === d.pick, n = (q.v || 0) / unit, c = Math.ceil(Math.abs(n) - 1e-9); let top = low; for (let k = 0; k < c; k++) { const line = Math.floor(k / cols), cy = low - r - line * 1.5 * r; top = Math.min(top, cy - r); cell(g, x + (k % cols + 0.5 + (line % 2) / 2) * r * S3, cy, r, n < 0 ? { part: 0, edge: V.ink, dash: '5 4' } : { part: Math.min(1, n - k), fill: hot ? V.honey : V.cell, edge: hot ? V.rim : n - k < 1 ? V.cell : null }); }
+    say(g, x + 4, top - 16, amount(q.v, d.unit), snug(amount(q.v, d.unit), col - 10, none(q.v) ? 24 : hot ? 52 : 38), { w: 900, c: hot ? V.glow : V.ink }); say(g, x + 4, h - 40, q.name, snug(q.name, col - 12, 24), { w: 850 }); say(g, x + 4, h - 10, q.note, snug(q.note, col - 12, 20), { c: V.dim }); });
+});
+scene('again', (g, d, w, h) => { const row = h / d.rows.length, left = 200, peak = most(d.rows.flatMap(q => [q.all, q.v])) || 1, r = Math.min(66, (w - left - 210) / S3 / Math.ceil(peak), (row - 14) / 2); d.rows.forEach((q, i) => { const y = i * row + row / 2; if (i) rule(g, i * row, w); say(g, 0, y + 10, q.name, snug(q.name, left - 14, 28), { w: 850 }); if (!none(q.v)) comb(g, left, y - r, q.v, q.all, r, 99, { blank: V.dim, dash: '6 5' }); const t = none(q.all) ? amount(q.v, d.unit) : WORDS.of.replace('{all}', () => amount(q.all, d.unit)).replace('{v}', () => amount(q.v, d.unit)); say(g, w - 10, y + 12, t, snug(t, 200, 30), { a: 'r', w: 900 }); }); });
+scene('goals', (g, d, w, h) => {
+  const row = h / d.rows.length, left = 270, unit = cellOf(d, d.rows.flatMap(q => [q.goal, q.now])), peak = most(d.rows.flatMap(q => [q.goal, q.now])) / unit || 1, r = Math.min(40, (w - left - 200) / S3 / Math.ceil(peak), (row - 30) / 2);
+  d.rows.forEach((q, i) => { const y = i * row + row / 2, W = r * S3, n = (q.now || 0) / unit, m = (q.goal || 0) / unit; if (i) rule(g, i * row, w); say(g, 0, y - 4, q.name, snug(q.name, left - 14, 28), { w: 850 }); say(g, 0, y + 28, q.note, snug(q.note || '', left - 14, 20), { c: V.dim }); for (let k = 0; k < Math.ceil(Math.max(m, n) - 1e-9); k++) { const cx = left + (k + 0.5) * W; /* 목표가 지금보다 낮으면 줄일 칸을 빈 점선 칸으로 보인다 */ cell(g, cx, y, r, !none(q.goal) && m < n && k >= m - 1e-9 ? { part: 0, edge: V.cell, dash: '6 5' } : n - k >= 1 ? { fill: V.cell } : { part: Math.max(0, n - k), fill: V.cell, edge: none(q.goal) ? V.cell : V.honey, dash: none(q.now) ? '6 5' : null }); } const names = d.names || [WORDS.now, WORDS.goal], bare = none(q.goal), big = bare ? `${names[0]} ${amount(q.now, d.unit)}` : amount(q.goal, d.unit); say(g, w - 10, y + 2, big, snug(big, 190, bare ? 30 : 54), { a: 'r', w: 900, c: bare ? V.ink : V.glow }); say(g, w - 10, y + 36, bare ? `${names[1]} ${NODATA}` : `${names[0]} ${amount(q.now, d.unit)}`, 22, { a: 'r', w: 750, c: V.dim }); });
+});
+scene('decide', (g, d, w, h) => {
+  const col = w / d.rows.length, top = 230, unit = cellOf(d, d.rows.map(q => q.v)), peak = Math.ceil(most(d.rows.map(q => q.v)) / unit) || 1, f = fit(peak, col - 50, top - 10, 60);
+  d.rows.forEach((q, i) => { const x = i * col, n = (q.v || 0) / unit; comb(g, x, 0, n, 0, f.r, f.cols, { edge: V.rim, blank: V.rim }); say(g, x + 2, top + 56, amount(q.v, d.unit), snug(amount(q.v, d.unit), col - 14, 40), { w: 900 }); say(g, x + 2, top + 96, q.name, snug(q.name, col - 14, 27), { w: 850, c: V.glow }); say(g, x + 2, top + 128, `${q.when}${WORDS.comma}${q.cond}`, snug(`${q.when}${WORDS.comma}${q.cond}`, col - 14, 21), { w: 700, c: V.dim }); });
+  const y = h - 130, cw = w / d.asks.length; d.asks.forEach((t, i) => { const x = i * cw; put(g, 'path', { d: `M${x} ${y + 65}l30 -65H${x + cw - 40}l30 65l-30 65H${x + 30}Z`, fill: V.cell }); say(g, x + cw / 2 - 5, y + 76, `${i + 1}. ${t}`, snug(`${i + 1}. ${t}`, cw - 80, 32), { a: 'm', w: 850, c: V['cell-ink'] }); });
+});
+/* 마지막 손질. 도형이 글자를 덮으면 글자를 위로 올리고, 선이 글자를 지나가면 바탕색 판을 깔고, 바탕과 글자색이 비슷하면 그림에 쓴 색 가운데 가장 잘 보이는 색으로 바꾼다. 문제가 없는 글자는 건드리지 않는다 */
+const settle = svg => {
+  const view = getComputedStyle(svg), rgb = s => { const m = /^rgb/.test(s) && s.match(/[\d.]+/g); return m ? [+m[0], +m[1], +m[2], m[3] === undefined ? 1 : +m[3]] : null; };
+  const light = c => { const f = v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); }, gapOf = (a, b) => { const p = light(a), q = light(b); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  const mix = (top, a, under) => [0, 1, 2].map(i => top[i] * a + under[i] * (1 - a)); let floor = [255, 255, 255]; for (let n = svg; n && n.nodeType === 1; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if (c && c[3] > 0.9) { floor = c.slice(0, 3); break; } }
+  const items = [...svg.querySelectorAll('rect,path,line,polyline,polygon,circle,ellipse,text')].filter(e => !e.closest('defs,symbol,pattern,clipPath,mask') && !(e.ownerSVGElement !== svg)).map(e => { const c = getComputedStyle(e); let see = 1; for (let n = e; n !== svg; n = n.parentElement) see *= +getComputedStyle(n).opacity; const box = e.getBBox(), wide = parseFloat(c.strokeWidth) || 0, text = e.tagName === 'text', bare = c.fill === 'none' || +c.fillOpacity * see < 0.1 || e.tagName === 'line', hair = e.tagName === 'rect' && Math.min(box.width, box.height) <= 4 && Math.max(box.width, box.height) > 24; return { e, c, see, box, text, hair, line: !text && see > 0.1 && ((c.stroke !== 'none' && bare && wide < 12) || hair), fill: !text && !bare && !hair, moved: e.closest('[transform]') && svg.contains(e.closest('[transform]')) }; });
+  const shade = (o, x, y) => { const c = rgb(o.c.fill); if (c) return [c, c[3]]; const id = (o.c.fill.match(/#([^")]+)/) || [])[1], g = id && svg.querySelector('[id="' + id + '"]'); if (!g || g.tagName !== 'linearGradient') return null; const own = g.getAttribute('gradientUnits') !== 'userSpaceOnUse', at = (k, d) => { const v = parseFloat(g.getAttribute(k) ?? d); return v; }, X = v => own ? o.box.x + v * o.box.width : v, Y = v => own ? o.box.y + v * o.box.height : v, x1 = X(at('x1', 0)), y1 = Y(at('y1', 0)), x2 = X(at('x2', 1)), y2 = Y(at('y2', 0)), t = Math.max(0, Math.min(1, ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / ((x2 - x1) ** 2 + (y2 - y1) ** 2 || 1))), stops = [...g.children].map(s => { const c = getComputedStyle(s), v = rgb(c.stopColor) || [128, 128, 128, 1]; return [parseFloat(s.getAttribute('offset')) || 0, v, +c.stopOpacity * v[3]]; }), b = Math.max(1, stops.findIndex(s => s[0] >= t)), p = stops[b - 1], q = stops[b] || p, r = Math.max(0, Math.min(1, (t - p[0]) / (q[0] - p[0] || 1))); return [mix(q[1], r, p[1]), p[2] + (q[2] - p[2]) * r]; };
+  const spot = new DOMPoint(), inside = (o, x, y) => { const b = o.box; if (o.moved || x < b.x || x > b.x + b.width || y < b.y || y > b.y + b.height) return false; if (o.e.tagName === 'rect') return true; spot.x = x; spot.y = y; try { return o.e.isPointInFill(spot); } catch { return false; } };
+  const under = (upto, x, y) => { let c = floor; for (let i = 0; i < upto; i++) { const o = items[i]; if (!o.fill || !inside(o, x, y)) continue; const s = shade(o, x, y); if (s) c = mix(s[0], s[1] * o.see * +o.c.fillOpacity, c); } return c; };
+  const inks = [...new Set([view.color, ...items.filter(o => o.text).map(o => o.c.fill), 'rgb(255, 255, 255)'])].filter(rgb);
+  const late = [], tidy = (o, me) => {
+    if (!o.text || o.moved || !o.box.width || (o.c.paintOrder.startsWith('stroke') && o.c.stroke !== 'none')) return; for (let n = o.e; n !== svg; n = n.parentElement) if (getComputedStyle(n).mixBlendMode !== 'normal' || n.hasAttribute('clip-path')) return;
+    const size = parseFloat(o.c.fontSize), mid = o.box.y + o.box.height / 2, L = o.box.x + 1, R = L + o.box.width - 2, T = mid - size * 0.33, B = mid + size * 0.35;
+    const over = items.filter((q, i) => i > me && q.fill && q.see * +q.c.fillOpacity > 0.8); if (over.length && !o.e.parentNode.closest('[transform]')) { let n = 0; for (let a = 0; a <= 12; a++) if (over.some(q => inside(q, L + (R - L) * a / 12, mid))) n++; if (n > 3) { const ink = o.c.fill; svg.append(o.e); o.e.style.fill = ink; items.push(...items.splice(me, 1)); return late.push(o); } }
+    const cross = items.filter((q, i) => { const b = q.box; if (!q.line || q.moved || b.x > R || b.x + b.width < L || b.y > B || b.y + b.height < T) return false; const pts = []; if (q.hair) { const flat = b.width > b.height; for (let k = 0; k <= (flat ? b.width : b.height); k += 2) pts.push(flat ? [b.x + k, b.y + b.height / 2] : [b.x + b.width / 2, b.y + k]); } else { const len = q.e.getTotalLength(), step = Math.max(2, len / 2500); for (let k = 0; k <= len; k += step) { const p = q.e.getPointAtLength(k); pts.push([p.x, p.y]); } }
+      const hit = pts.filter(([x, y]) => x > L && x < R && y > T && y < B && !items.some((z, j) => z.fill && j > i && j < me && z.see * +z.c.fillOpacity > 0.8 && inside(z, x, y))); if (!hit.length) return false; const xs = hit.map(p => p[0]), ys = hit.map(p => p[1]); return Math.max(...xs) - Math.min(...xs) > Math.min(12, (R - L) * 0.28) || Math.max(...ys) - Math.min(...ys) > (B - T) * 0.4; });
+    let spots = []; for (let a = 0; a <= 12; a++) for (const k of [0, 0.25, 0.5, 0.75, 1]) spots.push(under(me, L + (R - L) * a / 12, T + (B - T) * k));
+    const need = (size >= 24 || (size >= 18.6 && +o.c.fontWeight >= 700) ? 3 : 4.5), own = rgb(o.c.fill); if (!own) return; const strong = o.see * +o.c.fillOpacity * own[3], poor = c => spots.filter(s => gapOf(strong < 1 && c === own ? mix(c, strong, s) : c, s) < need).length / spots.length;
+    const plate = () => { const tally = {}; spots.forEach(s => { const k = s.map(Math.round).join(); tally[k] = (tally[k] || 0) + 1; }); const c = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0].split(',').map(Number), r = document.createElementNS('http://www.w3.org/2000/svg', 'rect'), at = { x: L - 5, y: mid - size * 0.5, width: R - L + 10, height: size, fill: `rgb(${c})` }; for (const k in at) r.setAttribute(k, at[k]); r.style.fill = at.fill; const last = cross[cross.length - 1]; if (last && items.indexOf(last) > me) last.e.after(r, o.e); else o.e.before(r); spots = [c]; };
+    const best = () => inks.map(rgb).sort((a, b) => poor(a) - poor(b) || Math.min(...spots.map(s => gapOf(b, s))) - Math.min(...spots.map(s => gapOf(a, s))))[0];
+    if (cross.length) plate(); if (poor(own) <= 0.12) return; let c = best(); if (poor(c) > 0.12) { plate(); c = poor(own) ? best() : own; } o.e.style.fill = `rgb(${c.slice(0, 3)})`; if (strong < 1) o.e.style.opacity = 1;
+  };
+  [...items].forEach(o => tidy(o, items.indexOf(o))); [...late].forEach(o => tidy(o, items.indexOf(o)));
+};
+const settleAll = () => document.querySelectorAll('.slide svg').forEach(s => { try { settle(s); } catch (e) { console.warn('settle: ' + e.message); } });
+/* 다른 언어로 만든 덱에서만 돈다. 표지 제목이 왼쪽 자리(38cqw)를 넘어 벌집 그림에 닿거나 아래 설명에 닿으면 글자를 줄인다 */
+const headFit = () => { if (/^ko/.test(document.documentElement.lang || 'ko')) return; const s = document.querySelector('.slide.opening'), h = s && s.querySelector('h1'), box = s && s.querySelector('.title'), key = s && s.querySelector('.key'); if (!h) return; const F = s.getBoundingClientRect(); if (!F.width) return;
+  const over = () => { const g = document.createRange(); g.selectNodeContents(h); return g.getBoundingClientRect().right > F.left + F.width * 0.432 || (key && box.getBoundingClientRect().bottom > key.getBoundingClientRect().top - F.height * 0.02); };
+  for (let z = 6.2; z > 3.6 && over();) { z -= 0.1; h.style.fontSize = z.toFixed(1) + 'cqw'; } };
+/* 웹폰트가 오기 전에 재면 폭이 달라 엉뚱한 자리에 판이 깔리므로 글꼴이 온 뒤 한 번만 본다. 글꼴이 4초 안에 오지 않으면 기다리지 않는다 */
+let seen = false; const finish = () => { if (seen) return; seen = true; headFit(); settleAll(); }; if (document.fonts) { document.fonts.ready.then(finish); setTimeout(finish, 4000); } else finish();
 })();
 </script>
 <!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
@@ -936,6 +557,7 @@ const HUSH = [[-200, -200, 800, 900], [-200, 590, 1600, 900], [1330, 0, 1600, 78
       if (W.scrollY !== y) W.scrollTo(0, y);
     }
     mark(s, true);
+    setTimeout(tidy, 0);
   }
   function onIO(entries) {
     entries.forEach(function (en) {
@@ -1018,20 +640,49 @@ const HUSH = [[-200, -200, 800, 900], [-200, 590, 1600, 900], [1330, 0, 1600, 78
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
-  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 위아래 화살표, 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
   W.addEventListener('keydown', function (e) {
     if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
     var k = e.key, n = slides().length, t = e.target;
-    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
-    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
-    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
-    else if (k === 'PageUp' || k === ' ') step(-1);
+    if ((k === ' ' || k === 'Enter') && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End|Enter)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === 'ArrowDown' || k === 'Enter' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === 'ArrowUp' || k === ' ') step(-1);
     else if (k === 'Home') presGo(0);
     else if (k === 'End') presGo(n - 1);
     else return;
     e.preventDefault(); e.stopImmediatePropagation();
     show(); setTimeout(sync, 400);
   }, true);
+  /* 발표 모드의 마우스, 터치, 리모컨. 템플릿 리스너보다 앞선다. 왼쪽 4분의 1을 누르면 이전, 나머지는 다음이다. */
+  function presenting(t) { return !scrollOn && frame && !(t && t.closest && t.closest('.sl-nav')); }
+  function hot(t) {
+    if (!t || !t.closest) return false;
+    if (t.closest('a, button, input, select, textarea, label, summary, [role="button"], [data-go], [contenteditable="true"]')) return true;
+    return getComputedStyle(t).cursor === 'pointer';
+  }
+  W.addEventListener('click', function (e) {
+    if (!e.isTrusted || !presenting(e.target) || hot(e.target)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    moved = true;
+    var r = frame.getBoundingClientRect();
+    step(e.clientX < r.left + r.width * 0.25 ? -1 : 1); show();
+  }, true);
+  var wheelAt = 0, touch = null;
+  W.addEventListener('wheel', function (e) {
+    if (!presenting(e.target) || e.ctrlKey || Math.abs(e.deltaY) < 8) return;
+    e.stopImmediatePropagation();
+    if (Date.now() - wheelAt < 450) return;
+    wheelAt = Date.now(); moved = true; step(e.deltaY > 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
+  W.addEventListener('touchstart', function (e) { touch = presenting(e.target) && e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { capture: true, passive: true });
+  W.addEventListener('touchend', function (e) {
+    if (!touch) return;
+    var x = e.changedTouches[0].clientX - touch[0], y = e.changedTouches[0].clientY - touch[1];
+    touch = null;
+    if (Math.abs(x) < 50 || Math.abs(x) < Math.abs(y) * 1.5) return;
+    moved = true; step(x < 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });
@@ -1042,6 +693,60 @@ const HUSH = [[-200, -200, 800, 900], [-200, 590, 1600, 900], [1330, 0, 1600, 78
     if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
     if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
   });
+
+  /* 화면 낭독기. 장마다 번호와 제목을 읽고, 이름 없는 차트에는 장 제목과 차트 속 글자를 이름으로 붙인다. */
+  function name() {
+    var l = slides();
+    l.forEach(function (s, i) {
+      var h = s.querySelector('h1, h2, [data-hd="title"]');
+      var title = (h ? h.innerText || h.textContent : s.getAttribute('data-title') || '').replace(/\s+/g, ' ').trim();
+      s.setAttribute('role', 'group');
+      s.setAttribute('aria-roledescription', window.slWord.slide);
+      if (!s.hasAttribute('aria-label') && !s.hasAttribute('aria-labelledby')) s.setAttribute('aria-label', (i + 1) + ' / ' + l.length + (title ? ', ' + title : ''));
+      var W0 = s.clientWidth * s.clientHeight;
+      Array.prototype.forEach.call(s.querySelectorAll('svg'), function (g) {
+        if (g.closest('[role="img"]') || (g.parentElement && g.parentElement.closest('svg'))) return;
+        var words = Array.prototype.map.call(g.querySelectorAll('text'), function (t) { return t.textContent.trim(); }).filter(Boolean);
+        var r = g.getBoundingClientRect();
+        if (words.length < 3 || r.width * r.height < W0 * 0.03) { if (!words.length && !g.hasAttribute('aria-label')) g.setAttribute('aria-hidden', 'true'); return; }
+        if (g.hasAttribute('aria-label') || g.closest('[aria-hidden="true"]') && g.closest('[aria-hidden="true"]') !== g) return;
+        g.removeAttribute('aria-hidden');
+        g.setAttribute('role', 'img');
+        g.setAttribute('aria-label', (title ? title + '. ' : '') + window.slWord.chart + words.join(', ').slice(0, 600));
+      });
+    });
+  }
+  W.addEventListener('load', function () { setTimeout(name, 0); });
+  /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  function fitTitles() {
+    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    slides().forEach(function (s) {
+      if (s.hasAttribute('data-hd-skip')) return;
+      var h = s.querySelector('[data-hd="title"]');
+      if (!h || !h.getClientRects().length) return;
+      var under = [s.querySelector('[data-hd="sub"]'), s.querySelector('[data-hd="body"]')].filter(function (e) {
+        return e && e.getClientRects().length && e.textContent.trim();
+      })[0];
+      var S = s.getBoundingClientRect(), W = S.width;
+      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      function bad() {
+        var b = box(h);
+        if (b.right > S.right - pad + 2) return true;
+        return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
+      }
+      if (!bad()) return;
+      var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
+      h.style.whiteSpace = 'normal';
+      h.style.lineHeight = '1.2';
+      h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
+      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+    });
+  }
+  function tidy() { try { fitTitles(); name(); } catch (e) {} }
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });
+  W.addEventListener('beforeprint', function () { setTimeout(fitTitles, 0); });
 
   function sync() {
     var l = scrollOn ? list : slides(), c = 0;

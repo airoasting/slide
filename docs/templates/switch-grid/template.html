@@ -1,9 +1,10 @@
 <!doctype html>
+<!-- 직접 고칠 때: 글은 화면에 보이는 문장을 찾아 바꾼다. 제목은 40자까지다. 차트 숫자는 DATA에서 바꾸고, 제목과 부제의 숫자는 따로 바꾼다. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 전환 기술 보고 - AI ROASTING</title>
+<title>AI 업무 전환 현황과 2027 투자안 - 하람산업</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
 /* 교환대 접점판 (Switch Grid). 돌빛 바탕의 점 격자, 켜진 접점은 채운 원, 꺼진 접점은 빈 고리, 배선은 직각. 보라는 결론 하나. */
@@ -19,10 +20,11 @@
   --ink-2:    #443D4C;  /* 보조 본문 */
   --ink:      #1F1A2B;  /* 제목, 본문, 기준선 */
   --volt:     #5A2BD0;  /* 유일한 결론 강조 */
+  --volt-2:   #8A6CE0;  /* 4장 둘째 강조 업무. 첫째와 나눌 때만 */
   --on-volt:  #FFFFFF;  /* 보라 접점 안 글자 */
-  --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --sans: 'Pretendard Variable', Pretendard, SL Malgun, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
+*, ::before, ::after { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { background: var(--stone); color: var(--ink); font-family: var(--sans); font-variant-numeric: tabular-nums; }
 body { overflow: hidden; }
 .sl-frame { background: var(--stone); }
@@ -37,9 +39,8 @@ body { overflow: hidden; }
 .slide.active { opacity: 1; visibility: visible; }
 
 /* 상단 크롬 */
-.kick { position: absolute; left: calc(80 * var(--u)); top: calc(44 * var(--u)); font-size: calc(15.5 * var(--u)); font-weight: 600; color: var(--mute); }
-.top-right { position: absolute; right: calc(80 * var(--u)); top: calc(44 * var(--u)); font-size: calc(15.5 * var(--u)); color: var(--mute); }
-.lockup { font-size: calc(15.5 * var(--u)); letter-spacing: .2em; color: var(--ink); font-weight: 700; }
+.kick { position: absolute; left: calc(80 * var(--u)); top: calc(44 * var(--u)); font-size: calc(16 * var(--u)); font-weight: 600; color: var(--mute); }
+.top-right { position: absolute; right: calc(80 * var(--u)); top: calc(44 * var(--u)); font-size: calc(16 * var(--u)); color: var(--mute); }
 
 /* 제목과 부제. 헤더 블록: top 80에서 230까지 */
 .head { position: absolute; left: calc(80 * var(--u)); top: calc(80 * var(--u)); width: calc(1440 * var(--u)); height: calc(150 * var(--u)); display: flex; flex-direction: column; padding-bottom: calc(28 * var(--u)); }
@@ -50,13 +51,13 @@ body { overflow: hidden; }
 .bd { position: absolute; left: 0; right: 0; top: calc(250 * var(--u)); height: calc(540 * var(--u)); }
 
 /* 하단 크롬 */
-.src { position: absolute; left: calc(80 * var(--u)); top: calc(832 * var(--u)); font-size: calc(12 * var(--u)); font-weight: 400; color: var(--mute); }
-.lock-foot { position: absolute; right: calc(80 * var(--u)); top: calc(832 * var(--u)); }
+.src { position: absolute; left: calc(80 * var(--u)); top: calc(832 * var(--u)); font-size: calc(14.4 * var(--u)); font-weight: 400; color: var(--mute); }
 
 /* 차트 공통 (SVG 안 글자는 디자인 px 그대로) */
 svg.ch { position: absolute; display: block; overflow: visible; }
-.ch text { font-family: var(--sans); font-size: 16.5px; fill: var(--mute); font-variant-numeric: tabular-nums; }
-.ch .cat { font-size: 17px; fill: var(--ink-2); }
+.ch text { font-family: var(--sans); font-size: 17px; fill: var(--mute); font-variant-numeric: tabular-nums; }
+.ch .goal-t.halo { stroke-width: 9px; }
+.ch .cat { font-size: 18px; fill: var(--ink-2); }
 .ch .val { font-size: 18px; font-weight: 600; fill: var(--ink-2); }
 .ch .strong { font-weight: 700; fill: var(--ink); }
 .ch .big { font-size: 22px; font-weight: 700; fill: var(--ink); }
@@ -66,6 +67,11 @@ svg.ch { position: absolute; display: block; overflow: visible; }
 .ch .tick { stroke: var(--rule); stroke-width: 1; }
 .ch .base { stroke: var(--ring); stroke-width: 1.5; }
 .ch .goal { stroke: var(--ink); stroke-width: 1.8; stroke-dasharray: 7 5; fill: none; }
+.ch .bus { stroke: var(--pin); stroke-width: 6; }
+.ch .notch { stroke: var(--stone); stroke-width: 2; }
+.ch .rail { stroke: var(--hole); stroke-width: 6; stroke-linecap: round; }
+.ch .t-volt2 { fill: var(--volt-2); font-weight: 700; }
+.ch .halo-p { paint-order: stroke; stroke: var(--plate); stroke-width: 8px; stroke-linejoin: round; }
 .ch .lift { stroke: var(--stone); stroke-width: 5; }
 .ch .goal-t { fill: var(--ink); font-weight: 700; }
 .ch .strip { fill: var(--plate); }
@@ -75,11 +81,14 @@ svg.ch { position: absolute; display: block; overflow: visible; }
 .pin-on   { fill: var(--pin); }
 .pin-soft { fill: var(--pin-2); }
 .pin-volt { fill: var(--volt); }
+.pin-volt2 { fill: var(--volt-2); }
 .pin-off  { fill: var(--stone); stroke: var(--ring); stroke-width: 2.2; }
 .pin-gap  { fill: var(--stone); stroke: var(--ink); stroke-width: 3; }
 .wire      { fill: none; stroke: var(--pin); stroke-width: 2.4; stroke-linejoin: miter; }
 .wire-thin { fill: none; stroke: var(--ring); stroke-width: 1.6; stroke-dasharray: 3 5; }
 .wire-volt { fill: none; stroke: var(--volt); stroke-width: 3; stroke-linejoin: miter; }
+.wire-volt2 { fill: none; stroke: var(--volt-2); stroke-width: 3; stroke-linejoin: miter; }
+.wire-dim  { fill: none; stroke: var(--pin-2); stroke-width: 3; }
 .cut       { fill: none; stroke: var(--ink); stroke-width: 2.4; }
 
 /* 라벨 앞 접점 표지: CSS가 붙이는 작은 원 */
@@ -91,9 +100,9 @@ svg.ch { position: absolute; display: block; overflow: visible; }
 .side-v { font-size: calc(92 * var(--u)); font-weight: 800; color: var(--ink); letter-spacing: -.045em; line-height: 1.05; margin-top: calc(10 * var(--u)); }
 .side-v small { font-size: calc(32 * var(--u)); font-weight: 700; letter-spacing: 0; margin-left: calc(6 * var(--u)); }
 .side-v.lit { color: var(--volt); }
-.side-f { font-size: calc(17 * var(--u)); font-weight: 500; color: var(--ink-2); margin-top: calc(8 * var(--u)); }
+.side-f { font-size: calc(18 * var(--u)); font-weight: 500; color: var(--ink-2); margin-top: calc(8 * var(--u)); }
 .side-rule { height: 1px; background: var(--rule); margin: calc(22 * var(--u)) 0 calc(18 * var(--u)); }
-.side-note { font-size: calc(17 * var(--u)); color: var(--ink-2); line-height: 1.55; }
+.side-note { font-size: calc(18 * var(--u)); color: var(--ink-2); line-height: 1.55; }
 .side-note + .side-note { margin-top: calc(12 * var(--u)); }
 .side-note b { color: var(--ink); font-weight: 700; }
 .side svg.ch { position: relative; margin-top: calc(18 * var(--u)); }
@@ -101,17 +110,16 @@ svg.ch { position: absolute; display: block; overflow: visible; }
 /* 01 표지: 왼쪽 글, 오른쪽 절반(x 800~1600)은 접점판 */
 .cover .board { left: calc(800 * var(--u)); top: 0; width: calc(800 * var(--u)); height: calc(900 * var(--u)); background: var(--plate); }
 .cover .board .pin-off { fill: var(--plate); }
-.cover .lockup { position: absolute; left: calc(80 * var(--u)); top: calc(44 * var(--u)); }
 .cover-kick { position: absolute; left: calc(80 * var(--u)); top: calc(204 * var(--u)); font-size: calc(18 * var(--u)); font-weight: 600; color: var(--ink); }
 .cover-title { position: absolute; left: calc(80 * var(--u)); top: calc(248 * var(--u)); font-size: calc(74 * var(--u)); font-weight: 800; line-height: 1.18; letter-spacing: -.04em; color: var(--ink); white-space: nowrap; }
 .cover-sub { position: absolute; left: calc(80 * var(--u)); top: calc(450 * var(--u)); width: calc(640 * var(--u)); font-size: calc(22 * var(--u)); line-height: 1.5; color: var(--ink-2); }
 .cover-meta { position: absolute; left: calc(80 * var(--u)); top: calc(684 * var(--u)); width: calc(640 * var(--u)); display: grid; grid-template-columns: 1.25fr 1fr; row-gap: calc(20 * var(--u)); border-top: calc(2.4 * var(--u)) solid var(--ink); padding-top: calc(20 * var(--u)); }
-.cover-meta dt { font-size: calc(15.5 * var(--u)); color: var(--mute); }
+.cover-meta dt { font-size: calc(16 * var(--u)); color: var(--mute); }
 .cover-meta dd { font-size: calc(18 * var(--u)); font-weight: 600; color: var(--ink); margin-top: calc(2 * var(--u)); }
-.board .term-k { font-size: 17px; font-weight: 600; fill: var(--ink); }
+.board .term-k { font-size: 18px; font-weight: 600; fill: var(--ink); }
 .board .term-v { font-size: 66px; font-weight: 800; letter-spacing: -2.5px; fill: var(--ink); }
 .board .term-v .un { font-size: 28px; font-weight: 700; letter-spacing: 0; }
-.board .term-d { font-size: 16.5px; fill: var(--ink-2); }
+.board .term-d { font-size: 17px; fill: var(--ink-2); }
 .board .volt { fill: var(--volt); }
 
 /* 02 요약 */
@@ -119,10 +127,10 @@ svg.ch { position: absolute; display: block; overflow: visible; }
 .tally .n { font-size: calc(190 * var(--u)); font-weight: 800; line-height: .95; letter-spacing: -.06em; color: var(--volt); }
 .tally .n span { color: var(--mute); font-size: calc(96 * var(--u)); font-weight: 700; letter-spacing: -.02em; margin-left: calc(10 * var(--u)); }
 .tally svg.ch { position: relative; margin-top: calc(26 * var(--u)); }
-.tally .c { margin-top: calc(24 * var(--u)); font-size: calc(17.5 * var(--u)); color: var(--ink-2); line-height: 1.55; }
+.tally .c { margin-top: calc(24 * var(--u)); font-size: calc(18 * var(--u)); color: var(--ink-2); line-height: 1.55; }
 .kpi { position: absolute; left: calc(500 * var(--u)); top: 0; width: calc(1020 * var(--u)); border-collapse: collapse; }
 .kpi th { font-weight: 600; font-size: calc(17 * var(--u)); color: var(--mute); text-align: left; padding: 0 calc(12 * var(--u)) calc(12 * var(--u)); border-bottom: calc(2 * var(--u)) solid var(--ink); }
-.kpi td { height: calc(66 * var(--u)); padding: 0 calc(12 * var(--u)); border-bottom: 1px solid var(--rule); font-size: calc(21 * var(--u)); color: var(--ink); }
+.kpi td { height: calc(var(--rh, 66) * var(--u)); padding: 0 calc(12 * var(--u)); border-bottom: 1px solid var(--rule); font-size: calc(21 * var(--u)); color: var(--ink); }
 .kpi td.num { font-weight: 700; }
 .kpi td.tg { color: var(--ink-2); font-size: calc(19 * var(--u)); }
 .kpi td.pref { color: var(--mute); font-size: calc(17 * var(--u)); text-align: right; }
@@ -133,34 +141,37 @@ svg.ch { position: absolute; display: block; overflow: visible; }
 .ask { position: absolute; left: calc(500 * var(--u)); top: calc(472 * var(--u)); width: calc(1020 * var(--u)); display: flex; justify-content: space-between; align-items: baseline; padding: calc(13 * var(--u)) calc(20 * var(--u)); border: calc(2.4 * var(--u)) solid var(--volt); }
 .ask .k { font-size: calc(17 * var(--u)); font-weight: 700; color: var(--volt); }
 .ask .t { font-size: calc(20 * var(--u)); color: var(--ink); font-weight: 700; }
-.ask .p { font-size: calc(16.5 * var(--u)); color: var(--mute); }
+.ask .p { font-size: calc(17 * var(--u)); color: var(--mute); }
 
 /* 10 마무리 */
 .close-title { position: absolute; left: calc(80 * var(--u)); top: calc(104 * var(--u)); font-size: calc(50 * var(--u)); font-weight: 800; letter-spacing: -.035em; line-height: 1.2; color: var(--ink); }
 .close-sub { position: absolute; left: calc(80 * var(--u)); top: calc(180 * var(--u)); font-size: calc(21 * var(--u)); color: var(--ink-2); }
-.evid { position: absolute; left: calc(80 * var(--u)); top: calc(262 * var(--u)); width: calc(1440 * var(--u)); display: grid; grid-template-columns: repeat(3, 1fr); }
+.evid { position: absolute; left: calc(80 * var(--u)); top: calc(262 * var(--u)); width: calc(1440 * var(--u)); display: grid; grid-template-columns: 540fr repeat(var(--evs, 3), 300fr); align-items: start; }
 .ev { padding-left: calc(44 * var(--u)); }
 .ev .k { font-size: calc(17 * var(--u)); font-weight: 600; color: var(--ink); }
 .ev .v { font-size: calc(68 * var(--u)); font-weight: 800; color: var(--ink); letter-spacing: -.045em; line-height: 1.15; margin-top: calc(4 * var(--u)); }
 .ev .v small { font-size: calc(26 * var(--u)); font-weight: 700; margin-left: calc(4 * var(--u)); letter-spacing: 0; }
-.ev .d { font-size: calc(17 * var(--u)); color: var(--ink-2); margin-top: calc(2 * var(--u)); }
-.ev.on .v { color: var(--volt); }
-.steps-k { position: absolute; left: calc(124 * var(--u)); top: calc(500 * var(--u)); font-size: calc(17 * var(--u)); font-weight: 600; color: var(--ink); }
+.ev .d { font-size: calc(18 * var(--u)); color: var(--ink-2); margin-top: calc(2 * var(--u)); }
+.ev.on .v { color: var(--volt); font-size: calc(150 * var(--u)); line-height: 1; margin-top: calc(6 * var(--u)); }
+.ev.on .v small { font-size: calc(48 * var(--u)); }
+.steps-k { position: absolute; left: calc(124 * var(--u)); top: calc(520 * var(--u)); font-size: calc(17 * var(--u)); font-weight: 600; color: var(--ink); }
 .step { position: absolute; top: calc(622 * var(--u)); width: calc(320 * var(--u)); }
 .step .sd { font-size: calc(21 * var(--u)); color: var(--ink); font-weight: 700; }
 .step .sa { font-size: calc(18 * var(--u)); color: var(--ink-2); margin-top: calc(6 * var(--u)); line-height: 1.45; }
-.step .so { font-size: calc(16 * var(--u)); color: var(--mute); margin-top: calc(8 * var(--u)); }
+.step .so { font-size: calc(17 * var(--u)); color: var(--mute); margin-top: calc(8 * var(--u)); }
 .step.on .sd { color: var(--volt); }
 
-/* 인쇄: 슬라이드를 한 쪽씩, 바탕만 흰 종이로 */
+/* 인쇄: 슬라이드를 한 쪽씩, 색은 화면과 같음 */
 @media print {
-  :root { --stone: #FFFFFF; --plate: #F1EEE8; }
-  html, body { background: #fff; overflow: visible; }
-  .sl-frame { background: #fff; }
+  html, body { overflow: visible; }
   .slide { position: relative !important; opacity: 1 !important; visibility: visible !important; transform: none !important; width: 100%; height: 100cqh; break-after: page; }
 }
 </style>
 <style id="sl-169">
+  /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @media (max-height: 500px) { html.sl-scroll { --sl-pad: 4px !important; } }
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
      슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
   html, body { height: 100%; }
@@ -202,7 +213,7 @@ svg.ch { position: absolute; display: block; overflow: visible; }
   function fit() {
     var w = root.clientWidth || innerWidth, h = innerHeight;
     var k = Math.min(w / 1600, h / 900);
-    var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+    var side = lim(12, w * 0.04, 56), pad = h < 500 ? 4 : lim(16, w * 0.04, 56);
     var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
     root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
     root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
@@ -211,22 +222,48 @@ svg.ch { position: absolute; display: block; overflow: visible; }
   addEventListener('resize', fit);
 })();
 </script>
+<style id="sl-lang">
+  /* 다른 언어 (slide-library 공통). <html lang>을 ja나 zh-CN으로 바꾸면 한자가 있는 글꼴과 그 언어의 줄바꿈을 쓴다. */
+  .sl-frame:lang(ja), .sl-frame:lang(ja) * { font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif !important; word-break: normal !important; line-break: strict; }
+  .sl-frame:lang(zh), .sl-frame:lang(zh) * { font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif !important; word-break: normal !important; line-break: strict; }
+  @supports (word-break: auto-phrase) { .sl-frame:lang(ja), .sl-frame:lang(ja) * { word-break: auto-phrase !important; } }
+</style>
+<script id="sl-lang-js">
+/* 조작 바와 화면 낭독기의 말 (slide-library 공통). <html lang>을 따른다. */
+window.slWord = (function () {
+  var all = {
+    ko: { bar: '슬라이드 조작', prev: '이전 슬라이드', prevTip: '이전 (←)', next: '다음 슬라이드', nextTip: '다음 (→)', full: '전체화면', fullTip: '전체화면 (F)', slide: '슬라이드', chart: '차트 값: ' },
+    en: { bar: 'Slide controls', prev: 'Previous slide', prevTip: 'Previous (←)', next: 'Next slide', nextTip: 'Next (→)', full: 'Full screen', fullTip: 'Full screen (F)', slide: 'slide', chart: 'Chart values: ' },
+    ja: { bar: 'スライドの操作', prev: '前のスライド', prevTip: '前へ (←)', next: '次のスライド', nextTip: '次へ (→)', full: '全画面表示', fullTip: '全画面表示 (F)', slide: 'スライド', chart: 'グラフの値: ' },
+    zh: { bar: '幻灯片控制', prev: '上一张', prevTip: '上一张 (←)', next: '下一张', nextTip: '下一张 (→)', full: '全屏', fullTip: '全屏 (F)', slide: '幻灯片', chart: '图表数值: ' }
+  };
+  var lang = (document.documentElement.lang || 'ko').slice(0, 2), w = all[lang] || all.en;
+  if (lang !== 'ko') document.addEventListener('DOMContentLoaded', function () {
+    [['.sl-nav', 'bar'], ['.sl-nav-prev', 'prev', 'prevTip'], ['.sl-nav-next', 'next', 'nextTip'], ['.sl-fs-btn', 'full', 'fullTip']].forEach(function (a) {
+      var e = document.querySelector(a[0]);
+      if (!e) return;
+      e.setAttribute('aria-label', w[a[1]]);
+      if (a[2]) e.title = w[a[2]];
+    });
+  });
+  return w;
+})();
+</script>
 </head>
 <body>
 <div class="sl-frame">
 
 <!-- ===================== 01 표지 ===================== -->
 <section class="slide cover active" data-id="cover" data-hd-skip>
-  <div class="lockup">AI ROASTING</div>
   <!-- 표지 접점판: 오른쪽 절반(800×900). 왼쪽 열은 업무 이름(DATA.mix), 오른쪽 단자는 대표 지표 3개(DATA.cover).
        격자 간격 40, 업무 행 y = 180 + 80 × i. 결론 단자(요청) 하나만 보라 -->
-  <svg class="ch board" data-chart="board" viewBox="0 0 800 900"></svg>
+  <svg class="ch board" data-chart="board" data-bleed viewBox="0 0 800 900"></svg>
   <div class="top-right"><span>하람산업 AI 전략실 · 경영위원회 보고</span></div>
   <div class="cover-kick">2026 AI 전환 연간 보고</div>
   <h1 class="cover-title">AI 업무 전환 현황과<br>2027 투자안</h1>
   <p class="cover-sub">AI 처리 업무는 1월 월 18만 건에서 10월 92만 건으로 5.1배로 증가함</p>
   <dl class="cover-meta">
-    <div><dt>보고</dt><dd>하람산업 AI 전략실 (CTO 직속)</dd></div>
+    <div><dt>보고</dt><dd>하람산업 AI 전략실</dd></div>
     <div><dt>대상</dt><dd>경영위원회</dd></div>
     <div><dt>기간</dt><dd>2026년 1~10월 실적</dd></div>
     <div><dt>일자</dt><dd>2026.11.24</dd></div>
@@ -245,23 +282,15 @@ svg.ch { position: absolute; display: block; overflow: visible; }
   <div class="tally">
     <div class="n">5<span>/6</span></div>
     <svg class="ch" data-chart="tally" viewBox="0 0 350 52" style="width:calc(350*var(--u));height:calc(52*var(--u))"></svg>
-    <p class="c">10월 실적이 월 목표를 충족한 지표 수. 연간 판정은 12월 마감 뒤 확정. 미충족 1개는 계약서 검토 응답 p95 4.6초(기준 3초)</p>
+    <p class="c">10월 실적이 월 목표를 충족한 지표 수. 연간 판정은 12월 마감 뒤 확정. 미충족 1개는 계약서 검토 응답 4.6초(기준 3초)</p>
   </div>
   <table class="kpi">
     <thead><tr><th>지표</th><th>월 목표</th><th>10월 실적</th><th>10월 판정</th><th style="text-align:right">근거</th></tr></thead>
-    <tbody>
-      <tr><td>월 AI 처리 건수</td><td class="tg">80만 건</td><td class="num">92만 건</td><td class="sig">충족</td><td class="pref"><span data-ref="usage"></span></td></tr>
-      <tr><td>활성 사용자 비율</td><td class="tg">50%</td><td class="num">59%</td><td class="sig">충족</td><td class="pref"><span data-ref="usage"></span></td></tr>
-      <tr><td>건당 처리 비용</td><td class="tg">250원 이하</td><td class="num">168원</td><td class="sig">충족</td><td class="pref"><span data-ref="cost"></span></td></tr>
-      <tr class="gap-row"><td>응답 3초 이내 업무</td><td class="tg">6개 중 6개</td><td class="num">6개 중 5개</td><td class="sig">미충족</td><td class="pref"><span data-ref="latency"></span></td></tr>
-      <tr><td>월 가용성</td><td class="tg">99.5% 이상</td><td class="num">99.85%</td><td class="sig">충족</td><td class="pref"><span data-ref="uptime"></span></td></tr>
-      <tr><td>거버넌스 운영 영역</td><td class="tg">6개 중 4개</td><td class="num">6개 중 4개</td><td class="sig">충족</td><td class="pref"><span data-ref="gov"></span></td></tr>
-    </tbody>
+    <tbody></tbody>
   </table>
   <div class="ask"><span class="k">요청</span><span class="t">2027년 AI 예산 38억 원 승인</span><span class="p"><span data-ref="budget"></span></span></div>
   </div>
-  <div class="src">출처: 하람산업 AI 전략실 운영 대시보드, 2026년 10월 마감. 월 가용성 1~10월 평균은 99.49%(연간 목표 99.5%)</div>
-  <div class="lock-foot lockup">AI ROASTING</div>
+  <div class="src">출처: 하람산업 AI 전략실 운영 대시보드, 2026년 10월 마감</div>
 </section>
 
 <!-- ===================== 03 사용 현황 ===================== -->
@@ -273,8 +302,7 @@ svg.ch { position: absolute; display: block; overflow: visible; }
     <p class="sub" data-hd="sub">월별 AI 처리 건수와 월 목표, 활성 사용자 비율(만 건, %, 2026년 1~10월)</p>
   </div>
   <div class="bd" data-hd="body">
-  <!-- 월별 접점 기둥: 기둥 n개(6~12), 켜진 접점 1개 = 1만 건, 한 줄에 4개. 기둥 간격 = 940 ÷ n
-       축 최대 M = 월 값과 목표 중 큰 값을 20 단위로 올림, 접점 간격 q = min(17.5, 437 ÷ 줄 수), y = 470 − v ÷ 4 × q (v: 만 건) -->
+  <!-- 월별 접점 기둥. 접점 1개의 값과 한 줄 개수는 스크립트의 columns()가 최댓값과 목표에서 정한다 -->
   <svg class="ch" data-chart="usage" viewBox="0 0 1000 530" style="left:calc(80*var(--u));top:calc(0*var(--u));width:calc(1000*var(--u));height:calc(530*var(--u))"></svg>
   <div class="side" style="left:calc(1160*var(--u));top:calc(12*var(--u));width:calc(360*var(--u))">
     <div class="side-k">보조 지표, 활성 사용자 비율</div>
@@ -282,14 +310,13 @@ svg.ch { position: absolute; display: block; overflow: visible; }
     <div class="side-f">2,140명 / 전 직원 3,600명</div>
     <svg class="ch" data-chart="active" viewBox="0 0 360 126" style="width:calc(360*var(--u));height:calc(126*var(--u))"></svg>
     <div class="side-rule"></div>
-    <p class="side-note">활성 사용자는 <b>월 5회 이상</b> AI 도구를 사용한 직원임</p>
-    <p class="side-note">처리 건수 증가의 원인으로 해석하지 않는 참고 지표임. 10월 1인당 처리 건수는 <b>430건</b>임</p>
+    <p class="side-note">활성 사용자는 <b>월 5회 이상</b> AI 도구를 쓴 직원만 셈</p>
+    <p class="side-note">처리 건수가 늘어난 원인으로 보지 않고 참고만 함. 10월 1인당 처리 건수 <b>430건</b></p>
     <div class="side-rule"></div>
-    <p class="side-note">10월 처리 건수는 목표 대비 <b>+15%</b>, 1~10월 누적은 <b>502만 건</b>임</p>
+    <p class="side-note">10월 처리 건수는 목표를 <b>15%</b> 넘고, 1~10월 누적은 <b>502만 건</b>에 이름</p>
   </div>
   </div>
   <div class="src">출처: 하람산업 AI 전략실 운영 대시보드, 월별 처리 로그 집계 (2026년 1~10월)</div>
-  <div class="lock-foot lockup">AI ROASTING</div>
 </section>
 
 <!-- ===================== 04 업무 구성 ===================== -->
@@ -306,16 +333,15 @@ svg.ch { position: absolute; display: block; overflow: visible; }
     <div class="side-v lit">62<small>%</small></div>
     <div class="side-f">57만 건 / 92만 건</div>
     <div class="side-rule"></div>
-    <p class="side-note">고객 문의 <b>35만 건</b>, 문서 검색 <b>22만 건</b>임</p>
+    <p class="side-note">고객 문의 <b>35만 건</b>, 문서 검색 <b>22만 건</b></p>
     <p class="side-note">나머지 4개 업무를 합쳐도 <b>35만 건</b>으로 고객 문의 한 업무와 같음</p>
-    <p class="side-note">접점 1개는 10월 처리 건수의 1%임</p>
+    <p class="side-note">접점 1개 = 10월 처리 건수의 1%</p>
   </div>
   <!-- 100칸 접점판: 항목 4~6개, 10 × 10, 간격 50, 접점 1개 = 1%. 위 줄부터 왼쪽에서 오른쪽으로 채움.
        비중은 합이 100이 되게 최대 나머지 방식으로 정하고, 이름은 오른쪽 끝 접점에서 가로 배선으로 이음 -->
   <svg class="ch" data-chart="mix" viewBox="0 0 1040 520" style="left:calc(480*var(--u));top:calc(12*var(--u));width:calc(1040*var(--u));height:calc(520*var(--u))"></svg>
   </div>
   <div class="src">출처: 하람산업 AI 전략실, 업무 유형별 처리 로그 (2026년 10월, 단위 만 건)</div>
-  <div class="lock-foot lockup">AI ROASTING</div>
 </section>
 
 <!-- ===================== 05 처리 비용 ===================== -->
@@ -327,12 +353,10 @@ svg.ch { position: absolute; display: block; overflow: visible; }
     <p class="sub" data-hd="sub">월별 건당 처리 비용과 목표(원, 2026년 1~10월)</p>
   </div>
   <div class="bd" data-hd="body">
-  <!-- 계단선: 달 n개(6~12), 단 폭 = 1330 ÷ n, x = 80 + i × 단 폭
-       축 최대 M = 값과 목표 중 큰 값을 50 단위로 올림, y = 470 − v ÷ M × 427 (v: 원). 목표 이하인 달만 접점을 켬 -->
+  <!-- 낮을수록 좋은 접점 기둥. 목표를 넘은 몫은 빈 고리로 그린다. 공식은 columns() 참고 -->
   <svg class="ch" data-chart="cost" viewBox="0 0 1440 530" style="left:calc(80*var(--u));top:calc(0*var(--u));width:calc(1440*var(--u));height:calc(530*var(--u))"></svg>
   </div>
   <div class="src">출처: 하람산업 AI 전략실, 모델 사용료와 추론 인프라 비용 합계 ÷ 처리 건수 (월별)</div>
-  <div class="lock-foot lockup">AI ROASTING</div>
 </section>
 
 <!-- ===================== 06 응답 속도 ===================== -->
@@ -341,23 +365,21 @@ svg.ch { position: absolute; display: block; overflow: visible; }
   <div class="top-right"><span>하람산업 AI 전략실 · 2026 AI 전환 보고</span></div>
   <div class="head">
     <h2 class="h" data-hd="title">6개 업무 중 계약서 검토만 응답 3초 기준을 초과함</h2>
-    <p class="sub" data-hd="sub">업무별 응답 시간 p95, 1월과 10월 비교(초, 기준 3초)</p>
+    <p class="sub" data-hd="sub">업무별 100건 중 95건이 끝나는 시간, 1월과 10월(초, 기준 3초)</p>
   </div>
   <div class="bd" data-hd="body">
-  <!-- 두 시점 배선: 행 n개(3~7). 축 최대 M = 두 시점 최댓값을 2초 단위로 올림, x = 250 + v ÷ M × 720 (v: 초)
-       행 간격 g = min(70, 400 ÷ n), 행 y = 50 + i × g. 빈 고리는 1월, 채운 원은 10월 -->
+  <!-- 두 시점 접점 줄. 위 줄은 이전, 아래 줄은 지금. 공식은 CHARTS.latency 참고 -->
   <svg class="ch" data-chart="latency" viewBox="0 0 1000 520" style="left:calc(80*var(--u));top:calc(0*var(--u));width:calc(1000*var(--u));height:calc(520*var(--u))"></svg>
   <div class="side" style="left:calc(1160*var(--u));top:calc(12*var(--u));width:calc(360*var(--u))">
-    <div class="side-k">계약서 검토 p95</div>
+    <div class="side-k">계약서 검토 응답 시간</div>
     <div class="side-v">4.6<small>초</small></div>
-    <div class="side-f">기준 3.0초 · 초과 1.6초</div>
+    <div class="side-f">100건 중 95건이 끝나는 시간. 기준 3초</div>
     <div class="side-rule"></div>
-    <p class="side-note">나머지 5개 업무의 p95는 <b>1.6~2.8초</b>로 기준을 충족함</p>
+    <p class="side-note">나머지 5개 업무는 <b>1.6~2.8초</b>로 기준을 충족함</p>
     <p class="side-note">문서 분할 처리로 2027년 3월까지 <b>3초 이내</b>로 단축할 계획임</p>
   </div>
   </div>
-  <div class="src">출처: 하람산업 AI 전략실, 업무별 응답 시간 p95 (요청 100건 중 95번째, 2026년 1월과 10월)</div>
-  <div class="lock-foot lockup">AI ROASTING</div>
+  <div class="src">출처: 하람산업 AI 전략실, 업무별 응답 기록 (2026년 1월과 10월)</div>
 </section>
 
 <!-- ===================== 07 안정성 ===================== -->
@@ -376,11 +398,10 @@ svg.ch { position: absolute; display: block; overflow: visible; }
   <div class="side" style="left:calc(1160*var(--u));top:calc(76*var(--u));width:calc(360*var(--u))">
     <div class="side-k">월 장애 시간, 10월</div>
     <div class="side-v">65<small>분</small></div>
-    <div class="side-f">1월 346분 대비 -81%</div>
+    <div class="side-f">1월 346분에서 81% 줄어듦</div>
   </div>
   </div>
-  <div class="src">출처: 하람산업 IT운영팀 장애 기록, AI 서비스 6종 가중 평균. 장애 시간은 30일 환산 (2026년 1~10월)</div>
-  <div class="lock-foot lockup">AI ROASTING</div>
+  <div class="src">출처: 하람산업 IT운영팀 장애 기록, AI 서비스 6종 가중 평균. 장애 시간은 30일 환산</div>
 </section>
 
 <!-- ===================== 08 거버넌스 ===================== -->
@@ -405,7 +426,6 @@ svg.ch { position: absolute; display: block; overflow: visible; }
   <svg class="ch" data-chart="gov" viewBox="0 0 1040 540" style="left:calc(480*var(--u));top:calc(0*var(--u));width:calc(1040*var(--u));height:calc(540*var(--u))"></svg>
   </div>
   <div class="src">출처: 하람산업 AI 거버넌스 위원회 점검표 (2026년 10월)</div>
-  <div class="lock-foot lockup">AI ROASTING</div>
 </section>
 
 <!-- ===================== 09 투자 요청 ===================== -->
@@ -417,54 +437,91 @@ svg.ch { position: absolute; display: block; overflow: visible; }
     <p class="sub" data-hd="sub">2026년 집행 전망에서 2027년 요청까지 항목별 증감(억 원)</p>
   </div>
   <div class="bd" data-hd="body">
-  <!-- 증감 접점 기둥: 기둥 n개(4~7), 접점 1개 = 1억 원, 한 줄에 2개. 기둥 간격 = 900 ÷ n
-       축 최대 M = 누적 최댓값을 10 단위로 올림, 줄 높이 q = min(20.5, 410 ÷ (M ÷ 2)), y = 465 − v ÷ 2 × q (v: 억 원) -->
+  <!-- 증감 접점 기둥. 접점 1개의 값은 최댓값에서 정한다. 공식은 CHARTS.budget 참고 -->
   <svg class="ch" data-chart="budget" viewBox="0 0 980 530" style="left:calc(80*var(--u));top:calc(0*var(--u));width:calc(980*var(--u));height:calc(530*var(--u))"></svg>
   <div class="side" style="left:calc(1140*var(--u));top:calc(12*var(--u));width:calc(380*var(--u))">
     <div class="side-k">2027 기대 생산성 효과</div>
     <div class="side-v">62<small>억 원</small></div>
     <div class="side-f">15.5만 시간 × 시간당 4만 원</div>
     <div class="side-rule"></div>
-    <p class="side-note">15.5만 시간은 업무별 건당 절감 시간(표본 측정)에 2027년 예상 건수를 곱한 <b>추정치임</b></p>
-    <p class="side-note">시간당 4만 원은 평균 인건비 기준임. 62억 원은 <b>현금 절감액이 아님</b></p>
+    <p class="side-note">건당 절감 시간(표본 측정)에 2027년 예상 건수를 곱해 <b>추정</b>함. 인건비로 환산한 값이라 <b>현금 절감액이 아님</b></p>
+    <p class="side-note">효과가 매달 고르게 나면 <b>2027년 8월</b>에 예산 38억 원에 닿음</p>
     <div class="side-rule"></div>
-    <p class="side-note">증액 항목 18억 원 중 인프라 증설 <b>9억 원</b>이 50%를 차지함</p>
+    <p class="side-note">나쁜 경우: 처리 건수가 예상의 절반이면 효과는 31억 원에 그쳐 <b>예산보다 7억 원 적음</b>. 이때는 7월 보고에서 하반기 증설을 멈춤</p>
   </div>
   </div>
-  <div class="src">출처: 하람산업 AI 전략실 2027 예산안, 재무팀 검토본 (2026년 11월, 단위 억 원). 생산성 효과는 업무별 표본 측정 추정</div>
-  <div class="lock-foot lockup">AI ROASTING</div>
+  <div class="src">출처: 하람산업 AI 전략실 2027 예산안, 재무팀 검토본 (2026년 11월)</div>
 </section>
 
 <!-- ===================== 10 마무리 ===================== -->
 <section class="slide closing" data-id="close" data-hd-skip>
   <div class="kick">결론과 다음 단계</div>
   <div class="top-right"><span>하람산업 AI 전략실 · 2026 AI 전환 보고</span></div>
-  <h2 class="close-title">2027년 AI 예산 38억 원 승인을 12월 8일에 요청함</h2>
+  <h2 class="close-title">12월 8일 경영위원회에 2027년 AI 예산 승인을 요청함</h2>
   <p class="close-sub">10월 기준 6개 지표 중 5개가 월 목표를 충족함. 응답 속도는 2027년 3월까지 충족할 계획임</p>
   <div class="evid">
-    <div class="ev"><div class="k">10월 월 처리 건수</div><div class="v">92<small>만 건</small></div><div class="d">월 목표 80만 건 대비 +15%</div></div>
-    <div class="ev"><div class="k">10월 건당 처리 비용</div><div class="v">168<small>원</small></div><div class="d">1월 420원 대비 -60%</div></div>
-    <div class="ev on"><div class="k">2027 기대 생산성 효과</div><div class="v">62<small>억 원</small></div><div class="d">15.5만 시간 × 4만 원, 업무시간 환산</div></div>
+    <div class="ev on"><div class="k">2027년 AI 예산 요청</div><div class="v">38<small>억 원</small></div><div class="d">올해 집행 전망 21억 원의 1.8배</div></div>
+    <div class="ev"><div class="k">10월 월 처리 건수</div><div class="v">92<small>만 건</small></div><div class="d">월 목표 80만 건보다 15% 많음</div></div>
+    <div class="ev"><div class="k">10월 건당 처리 비용</div><div class="v">168<small>원</small></div><div class="d">1월 420원에서 60% 하락</div></div>
+    <div class="ev"><div class="k">2027 기대 생산성 효과</div><div class="v">62<small>억 원</small></div><div class="d">15.5만 시간 × 4만 원, 업무시간 환산</div></div>
   </div>
   <div class="steps-k">실행 일정</div>
-  <!-- 근거와 일정 배선: 근거 접점 x = 20 + i × (1440 ÷ 근거 수), 단계 n개(3~5, .step 개수), 단계 접점 x = 20 + i × (1440 ÷ n).
+  <!-- 근거와 일정 배선: 첫 칸은 요청 금액(폭 540), 나머지는 근거(폭 300씩). 단계 n개(3~5, .step 개수), 단계 접점 x = 20 + i × (1440 ÷ n).
        카드 left = 80 + i × (1440 ÷ n). 첫 단계(결정)만 켜진 보라, 이후 단계는 빈 고리 -->
   <svg class="ch" data-chart="steps" viewBox="0 0 1440 350" style="left:calc(80*var(--u));top:calc(262*var(--u));width:calc(1440*var(--u));height:calc(350*var(--u))"></svg>
   <div class="step on"><div class="sd">2026.12.08</div><div class="sa">2027년 예산 38억 원 승인 결정</div><div class="so">경영위원회</div></div>
   <div class="step"><div class="sd">2027.01</div><div class="sa">GPU 서버 증설 계약과 설치</div><div class="so">인프라팀</div></div>
   <div class="step"><div class="sd">2027.03</div><div class="sa">계약서 검토 응답 3초 이내, 거버넌스 2개 영역 운영 전환</div><div class="so">AI 전략실</div></div>
-  <div class="step"><div class="sd">2027.07</div><div class="sa">상반기 성과 보고 (처리 건수, 건당 비용, 생산성 효과)</div><div class="so">AI 전략실</div></div>
+  <div class="step"><div class="sd">2027.07</div><div class="sa">상반기 성과 보고, 하반기 증설 지속 여부 결정</div><div class="so">AI 전략실</div></div>
   <div class="src">문의: 하람산업 AI 전략실 (내선 4120) · 다음 보고 2027.07 경영위원회</div>
-  <div class="lock-foot lockup">AI ROASTING</div>
 </section>
 
 </div>
 
 <script>
+/* ============ 내비게이션 ============ */
+(function () {
+  const slides = [...document.querySelectorAll('.slide')];
+  let cur = Math.max(0, slides.findIndex(s => s.classList.contains('active')));
+  window.showSlide = function (i) {
+    i = Math.max(0, Math.min(slides.length - 1, i | 0));
+    slides[cur].classList.remove('active');
+    slides[i].classList.toggle('active', true);
+    cur = i;
+  };
+  window.addEventListener('keydown', (e) => {
+    const typing = e.target.isContentEditable || (e.target.matches && e.target.matches('input, textarea, select'));
+    if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); showSlide(cur + 1); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); showSlide(cur - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); showSlide(0); }
+    else if (e.key === 'End') { e.preventDefault(); showSlide(slides.length - 1); }
+  });
+  const frame = document.querySelector('.sl-frame');
+  frame.addEventListener('click', e => {
+    if (e.target.closest('.sl-fs, a, button, input, select, textarea, label, [role="button"]')) return;
+    const r = frame.getBoundingClientRect();
+    showSlide(e.clientX - r.left > r.width / 2 ? cur + 1 : cur - 1);
+  });
+})();
+
+(function () {
 /* ============ DATA: 모든 차트 값은 여기 한 곳에 둔다 ============
-   지원 범위: months·monthly·unitCost·uptime 6~12개, mix 4~6개, latency 3~7행,
-   gov.rows 4~7행, budget 4~7개, 실행 단계(.step) 3~5개. 축 최대와 간격은 개수와 값에서 계산함 */
+   배율, 눈금, 접점 하나의 값은 개수와 최댓값에서 계산한다. 모르는 값은 null, 없는 장의 항목은 지운다.
+   지원 범위: 월별 값 3~12개, kpi 2~9개, mix 2~9개, latency 2~9행, gov.rows 2~9행, budget 3~9개, 실행 단계(.step) 3~5개.
+   제목, 부제, 옆 설명 칸, 출처는 HTML 글이라 저절로 바뀌지 않는다. 함께 고친다 */
 const DATA = {
+  // 그림 속 말과 단위. 업종이 바뀌면 여기부터 고친다
+  words: { lit: '켜진 점 = 목표 충족', unlit: '빈 고리 = 미달', usage: '만 건', cost: '원', time: '초', digits: 1, money: '억 원', prev: '1월', now: '10월', run: '개월 연속', uptime: '월 가용성' },
+  // 핵심 지표 2~9개. 표지 왼쪽 단자와 2장 표가 함께 쓴다. ok: true 충족, false 미충족, null 판정 보류
+  kpi: [
+    { k: '월 AI 처리 건수', t: '80만 건', v: '92만 건', ok: true, ref: 'usage' },
+    { k: '활성 사용자 비율', t: '50%', v: '59%', ok: true, ref: 'usage' },
+    { k: '건당 처리 비용', t: '250원 이하', v: '168원', ok: true, ref: 'cost' },
+    { k: '응답 3초 이내 업무', t: '6개 중 6개', v: '6개 중 5개', ok: false, ref: 'latency' },
+    { k: '월 가용성', t: '99.5% 이상', v: '99.85%', ok: true, ref: 'uptime' },
+    { k: '거버넌스 운영 영역', t: '6개 중 4개', v: '6개 중 4개', ok: true, ref: 'gov' }
+  ],
   months: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월'],
   monthly: [18, 24, 29, 35, 43, 51, 60, 70, 80, 92],          // 월 AI 처리 건수, 만 건
   monthlyTarget: 80,                                            // 월 목표, 만 건
@@ -484,7 +541,7 @@ const DATA = {
     { k: '품질 검사 보고', v: 8 },
     { k: '계약서 검토', v: 5 }
   ],
-  latency: [                                                    // p95 응답 시간, 초 (1월, 10월)
+  latency: [                                                    // 100건 중 95건이 끝나는 시간, 초 (a 이전, b 지금)
     { k: '고객 문의 응대', a: 4.8, b: 1.6 },
     { k: '문서 요약·검색', a: 5.2, b: 2.1 },
     { k: '영업 제안서 초안', a: 7.9, b: 2.8 },
@@ -492,10 +549,11 @@ const DATA = {
     { k: '품질 검사 보고', a: 4.4, b: 1.9 },
     { k: '계약서 검토', a: 9.6, b: 4.6 }
   ],
-  latencySLO: 3,
+  latencySLO: 3, latencyBetter: 'down',                         // 낮을수록 좋으면 'down', 높을수록 좋으면 'up'
   uptime: [99.20, 99.31, 99.12, 99.40, 99.46, 99.38, 99.62, 99.71, 99.80, 99.85], // 월 가용성, %
-  uptimeTarget: 99.5,
+  uptimeTarget: 99.5, uptimeBetter: 'up', uptimeDigits: 2,
   gov: {                                                        // s: 단계별 상태 2 완료, 1 진행, 0 미착수
+    head: ['통제 영역', '운영 전환', '담당'],
     stages: ['정책 수립', '도구 적용', '운영 점검'],
     rows: [
       { k: '데이터 반출 통제',   s: [2, 2, 2], d: '2026.04',      o: '정보보안팀' },
@@ -514,15 +572,59 @@ const DATA = {
     { k: '라이선스 정리', v: -1, type: 'down' },
     { k: '2027 요청', v: 38, type: 'total' }
   ]
+  // 목표 대비 차이(선택): diverge: [{ k: '재구매율', v: -8.3 }], % 단위. 낮을수록 좋은 지표는 부호를 바꿔 넣는다
 };
-const ceilTo = (v, u) => Math.ceil(v / u) * u;
+/* 코드가 그림과 글에 넣는 말. 다른 언어로 옮길 때는 DATA, 이 표, 화면의 HTML 글만 바꾼다. {0}, {1}은 값이 들어가는 자리다.
+   units는 숫자 뒤에 붙는 단위다. 값이 없으면 none만 적고 뒤의 단위를 지운다. 새 단위를 쓰면 여기에도 더한다. */
+const TEXT = {
+  pp: '%p', sep: ', ', /* 비율의 차이를 적는 단위, 여러 값을 한 줄에 이을 때 쓰는 쉼표 */
+  locale: 'ko-KR', digits: 1, none: '자료 없음', same: '같음',
+  wired1: '월 목표 {0}{1}', wired2: '목표 도달', wired3: '한 마디', wired4: '접점 1개 = {0}{1}', wired5: '목표 {0}%', wired6: '{0} 자료 없음',
+  word1: '1% 미만', word2: '목표 {0}{1} 이하', word4: '띠 안 = ', word7: '김', word8: '모자람', above: '높음', below: '낮음',
+  word9: ', 기준보다 {0}{1} {2}', word10: '기준 {0}{1}', word11: '{0}(위 줄)', word12: '{0}, 기준 충족', word13: '{0}, 기준 미달', word14: '기준을 넘은 몫',
+  word15: '{0}(아래 줄)', word16: '모자란 몫', word17: '이하', word18: '이상', word19: '월 목표 {0}% {1} 연속 충족', word20: '월 목표 자료 없음',
+  word21: '자료가 있는 {0}개월 평균 {1}%', word22: '{0}~{1} 평균 {2}%', word23: '연간 목표 {0}% 충족', word24: '연간 목표 {0}%와 {1}%p 차이', word25: '%로 목표에 못 미침',
+  word26: '월별 판정 (채운 접점: 월 목표 충족, 빈 고리: 월 목표 미달)', word27: '진행 중', word28: '미착수', word29: '{0}배', word30: '접점 1개 = {0}{1}, 빈 고리는 줄인 몫', word31: '목표',
+  word32: '목표와 같음', word33: '접점 1개 = {0}%, 보라는 충족, 빈 고리는 미달',
+  table1: '충족', table2: '미충족', table3: '판정 보류',
+  units: ['만 건', '원', '초', '%', '%p', '억 원', '배', '개월', '개', '건', '점'],
+};
+/* 받은 소수는 반올림하지 않고 그대로 적는다. 계산한 값만 정한 자리로 줄인다. */
+const GIVEN = new Set(); (function scan(o) { if (typeof o === 'number') GIVEN.add(Math.abs(o)); else if (o && typeof o === 'object') Object.values(o).forEach(scan); })(DATA);
+const deep = (v, d) => GIVEN.has(Math.abs(v)) ? Math.max(d, (String(+(+v).toFixed(4)).split('.')[1] || '').length) : d;
+/* 거친 자료 대비: 0으로 나눈 값은 그림에서 0으로, 글자에서는 "자료 없음"으로 바꾼다. 크기가 음수면 0으로 그린다. */
+const fin = (v, k) => { if (typeof v === 'number') return !isFinite(v) || (v < 0 && /^(width|height|r|rx|ry)$/.test(k)) ? 0 : v; return typeof v === 'string' ? v.replace(/-?(NaN|Infinity)/g, '0') : v; };
+const BARE = new RegExp('[+\u2212-]?' + TEXT.none + '(\\s?(' + TEXT.units.concat(TEXT.pp).filter(Boolean).sort((a, b) => b.length - a.length).map(u => u.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s')).join('|') + '))?', 'g');
+/* 조사는 TEXT에 [을/를], [이/가], [은/는], [으로/로], [과/와]처럼 적고, 화면에 넣을 때 앞말의 소리로 고른다.
+   숫자는 우리말로 읽은 소리, 영문은 단위와 글자 이름의 소리를 따른다. 0은 받침 없음, 2는 ㄹ 받침, 1은 그 밖의 받침이다. */
+const coda = word => {
+  const w = String(word).replace(/<[^>]*>/g, '').replace(/[\s)\]"'”’.,]+$/, ''), c = w.slice(-1), n = c.charCodeAt(0) - 0xAC00;
+  if (n >= 0 && n < 11172) return n % 28 === 8 ? 2 : n % 28 ? 1 : 0;
+  if (/\d/.test(c)) return [1, 2, 0, 1, 0, 0, 1, 2, 2, 0][c];
+  const unit = (w.match(/[A-Za-z]+$/) || [''])[0];
+  if (/^(k|m)?g$/.test(unit)) return 1;
+  if (/^(k|c|m)?m$|^m?L$|^k?W$|^p$/.test(unit) && (unit !== 'p' || /%p$/.test(w))) return 0;
+  if (unit === 't') return 1;
+  if (unit.length > 1 && /[a-z]$/.test(unit)) return /(l|le)$/.test(unit) ? 2 : /([mn]|ng|[aeiou][bckp])$/.test(unit) ? 1 : 0;
+  return /[LR]/.test(c) ? 2 : /[MN]/.test(c) ? 1 : 0;
+};
+const ear = s => s.replace(/\[([가-힣]+)\/([가-힣]+)\]/g, (all, a, b, at) => { const c = coda(s.slice(0, at)); return !at ? all : c === 1 || (c === 2 && a !== '으로') ? a : b; });
+/* 앞 단위: 단위를 '앞|뒤'로 적으면 앞의 것을 숫자 앞으로 옮긴다. '$|M'이면 −12.0$|M이 −$12.0M이 된다. 세로줄이 없으면 아무 일도 하지 않는다. */
+const lead1 = window.lead1 = s => s.includes('|') ? s.replace(/(\d[\d.,]*)(\s?)([^\s\d|]{1,4})\|/g, '$3$1$2').replace(/([^\s\d|(가-힣]{1,4})\|/g, '$1') : s;
+const tell = s => s == null ? '' : lead1(ear(String(s).replace(/NaN|[+\u2212-]?Infinity/g, TEXT.none).replace(BARE, TEXT.none)));
+const phrase = (form, ...v) => tell(form.replace(/\{(\d+)\}/g, (_, i) => v[i] ?? TEXT.none));
+/* 빈 값 셈: 빈 값은 0으로 세지 않고 뺀다. 모두 비면 결과도 비운다. less는 둘 중 하나라도 비면 차이를 비운다. */
+const has = v => v != null && !Number.isNaN(v), less = (a, b) => has(a) && has(b) ? a - b : null, quot = (a, b) => has(a) && has(b) && b !== 0 ? a / b : null;
+const addUp = list => { const r = list.filter(has); return r.length || !list.length ? r.reduce((a, b) => a + b, 0) : null; };
+const tame = (v, most) => Math.max(0, Math.min(most, isFinite(v) ? v : 0));
+
 
 /* ============ SVG 도우미 ============ */
 const NS = 'http://www.w3.org/2000/svg';
 function S(svg, tag, attrs, text) {
   const e = document.createElementNS(NS, tag);
-  for (const k in attrs) e.setAttribute(k, attrs[k]);
-  if (text != null) e.textContent = text;
+  for (const k in attrs) e.setAttribute(k, fin(attrs[k], k));
+  if (text != null) e.textContent = tell(text);
   svg.appendChild(e);
   return e;
 }
@@ -531,304 +633,291 @@ const pin = (svg, x, y, r, kind) => S(svg, 'circle', { cx: x, cy: y, r, class: '
 /* 배선은 가로와 세로로만 간다. pts: [[x, y], …], 이웃한 두 점은 x나 y가 같아야 함 */
 const wire = (svg, pts, cls) => S(svg, 'polyline', { points: pts.map(p => p.join(',')).join(' '), class: cls || 'wire' });
 
+const NIL = TEXT.none, MINUS = '−', W = DATA.words, ok = v => v != null && isFinite(v);
+/* 화면에 적는 수: 네 자리부터 쉼표, 정수에는 소수를 붙이지 않는다 */
+const num = (v, dg) => !ok(v) ? NIL : (v < 0 ? MINUS : '') + Math.abs(dg == null ? +v.toFixed(deep(v, 1)) : v).toLocaleString(TEXT.locale, { minimumFractionDigits: dg || 0, maximumFractionDigits: deep(v, dg == null ? 1 : dg) });
+const signed = (v, u, dg) => !ok(v) ? NIL : Math.abs(v) < 0.005 ? TEXT.same : (v > 0 ? '+' : '') + num(v, dg) + (u || '');
+/* 접점 하나의 값: 최댓값을 cap개 안에 담는 1, 2, 5의 열 배. 정수만 있으면 1보다 작아지지 않는다 */
+const grain = (max, cap, whole) => { const raw = Math.max(1e-9, max) / cap, t = 10 ** Math.floor(Math.log10(raw) + 1e-9), u = [1, 2, 5, 10].map(k => k * t).find(k => k >= raw * 0.999); return whole ? Math.max(1, u) : +u.toPrecision(2); };
+const ticks = (max, n) => { const s = grain(max, n, false), r = []; for (let v = 0; v <= max * 1.001; v += s) r.push(+v.toPrecision(6)); return r; };
+const peak = l => { const m = Math.max(0, ...l.filter(ok)); return m > 0 ? m : 1; };
+/* 판정: better가 'up'이면 목표 이상, 'down'이면 목표 이하가 충족 */
+const meets = (v, t, better) => ok(v) && ok(t) && (better === 'down' ? v <= t : v >= t);
+/* 붙은 글자를 gap만큼 벌린다. need[i]는 i번째 줄의 높이 */
+const spread = (ys, need, lim) => { const o = ys.slice(); for (let i = 1; i < o.length; i++) o[i] = Math.max(o[i], o[i - 1] + (need[i - 1] + need[i]) / 2); for (let i = o.length - 1, b = lim; i >= 0; i--) { o[i] = Math.min(o[i], b - need[i] / 2); b = o[i] - need[i] / 2; } return o; };
+
 const CHARTS = {
-  /* 표지 접점판: 격자 간격 40, 구멍 x = 20 + 40c, y = 20 + 40r. 업무 i의 행 y = 180 + 80i, 접점 x = 220.
-     업무 배선은 x = 380 모선에 모이고, 모선에서 결과 지표 단자(x = 460)로 나감. 요청 단자만 보라 */
+  /* 표지 접점판: 격자 간격 40. 왼쪽 단자는 핵심 지표(DATA.kpi)이고, 목표를 충족한 지표만 보라로 켜져 가운데 모선에 이어진다.
+     오른쪽 단자는 DATA.cover 1~3개. 요청(on) 단자는 보라 */
   board(svg) {
-    const tasks = DATA.mix.map(m => m.k), terms = DATA.cover, TX = 220, BX = 380, KX = 460;
-    const ty = i => 180 + i * 80, ky = [180, 420, 660];
-    const clear = (x, y) => (y < 100 && x > 400) || ky.some(k => x > KX && y > k - 20 && y < k + 140) || (x < TX && tasks.some((_, i) => Math.abs(y - ty(i)) < 20));
-    const wired = (x, y) => (x >= TX && x <= BX && tasks.some((_, i) => y === ty(i))) || (x === BX && y >= ky[0] && y <= ky[2]) || (x >= BX && x <= KX && ky.includes(y));
+    const K = DATA.kpi, terms = DATA.cover, TX = 220, BX = 380, KX = 460, st = K.length > 6 ? 40 : 80;
+    const many = terms.length > 3, tp = many ? Math.max(1, Math.floor(620 / terms.length / 40)) * 40 : 240, ty = i => 180 + i * st, ky = terms.map((t, i) => 180 + i * tp), end = Math.max(ty(K.length - 1), ...ky.filter((k, i) => !terms[i].on));
+    const clear = (x, y) => y > 800 || (y < 100 && x > 240) || (many ? x > KX && y > 140 && y < ky[ky.length - 1] + 40 : ky.some(k => x > KX && y > k - 20 && y < k + 140)) || (x < TX && K.some((_, i) => Math.abs(y - ty(i)) < 20));
+    const wired = (x, y) => (x >= TX && x <= BX && K.some((_, i) => y === ty(i))) || (x === BX && y >= 180 && y <= Math.max(end, ...ky)) || (x >= BX && x <= KX && ky.includes(y));
     for (let x = 20; x < 800; x += 40) for (let y = 20; y < 900; y += 40) if (!clear(x, y) && !wired(x, y)) pin(svg, x, y, 4.5, 'off').style.strokeWidth = 1.4;
-    tasks.forEach((k, i) => wire(svg, [[TX, ty(i)], [BX, ty(i)]]));
-    wire(svg, [[BX, ty(0)], [BX, ty(tasks.length - 1)]]);
-    terms.forEach((t, i) => {
-      if (t.on) wire(svg, [[BX, ty(tasks.length - 1)], [BX, ky[i]], [KX, ky[i]]], 'wire-volt');
-      else wire(svg, [[BX, ky[i]], [KX, ky[i]]]);
-    });
-    tasks.forEach((k, i) => {
-      S(svg, 'text', { x: TX - 24, y: ty(i) + 6, 'text-anchor': 'end', class: 'term-k' }, k);
-      pin(svg, TX, ty(i), 12, 'on'); pin(svg, BX, ty(i), 7, 'on');
+    wire(svg, [[BX, 180], [BX, end]]);
+    terms.forEach((t, i) => t.on ? wire(svg, [[BX, 180], [BX, ky[i]], [KX, ky[i]]], 'wire-volt') : wire(svg, [[BX, ky[i]], [KX, ky[i]]]));
+    K.forEach((m, i) => {
+      wire(svg, [[TX, ty(i)], [m.ok ? BX : BX - 60, ty(i)]], m.ok ? 'wire-volt' : 'wire-thin');
+      S(svg, 'text', { x: TX - 24, y: ty(i) + 6, 'text-anchor': 'end', class: 'term-k' }, m.k);
+      const c = pin(svg, TX, ty(i), 12, m.ok ? 'volt' : m.ok == null ? 'hole' : 'gap'); if (m.ok === false) c.style.fill = 'var(--plate)';
+      if (m.ok) pin(svg, BX, ty(i), 7, 'volt');
     });
     terms.forEach((t, i) => {
-      const y = ky[i];
-      if (!t.on) pin(svg, BX, y, 7, 'on');
-      pin(svg, KX, y, t.on ? 16 : 12, t.on ? 'volt' : 'on');
-      S(svg, 'text', { x: KX + 32, y: y + 6, class: 'term-k' + (t.on ? ' volt' : '') }, t.k);
-      const v = S(svg, 'text', { x: KX + 30, y: y + 76, class: 'term-v' + (t.on ? ' volt' : '') }, t.v);
+      const y = ky[i], c = t.on ? ' volt' : '';
+      pin(svg, KX, y, t.on ? (many ? 12 : 16) : 9, t.on ? 'volt' : 'on');
+      S(svg, 'text', { x: KX + 32, y: y + 6, class: 'term-k' + c }, t.k);
+      if (many) { S(svg, 'text', { x: 780, y: y + 6, 'text-anchor': 'end', class: 'term-k' + c }, `${t.v}${t.u}`); return; }
+      const v = S(svg, 'text', { x: KX + 30, y: y + 76, class: 'term-v' + c, style: String(t.v).length > 6 ? 'font-size:46px' : '' }, t.v);
       S(v, 'tspan', { dx: 6, class: 'un' }, t.u);
       S(svg, 'text', { x: KX + 32, y: y + 108, class: 'term-d' }, t.d);
     });
+    pin(svg, 60, 848, 9, 'volt'); S(svg, 'text', { x: 78, y: 854, class: 'term-k' }, W.lit);
+    pin(svg, 262, 848, 9, 'gap').style.fill = 'var(--plate)'; S(svg, 'text', { x: 280, y: 854, class: 'term-k' }, W.unlit);
   },
 
-  /* 요약 접점 6개: 2장 표의 행 순서와 판정을 그대로 읽음. 간격 = 350 ÷ 행 수 */
+  /* 요약 접점: DATA.kpi의 순서와 판정을 그대로 읽는다. 간격 = 350 ÷ 지표 수 */
   tally(svg) {
-    const rows = [...document.querySelectorAll('.kpi tbody tr')], n = rows.length, p = 350 / n, r = Math.min(21, p * 0.38);
-    rows.forEach((tr, i) => pin(svg, r + 2 + i * p, 26, r, tr.classList.contains('gap-row') ? 'gap' : 'volt'));
+    const n = DATA.kpi.length, p = 350 / n, r = Math.min(21, p * 0.38);
+    DATA.kpi.forEach((m, i) => pin(svg, r + 2 + i * p, 26, m.ok == null ? 5 : r, m.ok ? 'volt' : m.ok == null ? 'hole' : 'gap'));
   },
 
-  /* 월별 접점 기둥: 켜진 접점 1개 = unit만 건(축 최대 100까지 1만 건), 한 줄에 4개. 접점 간격 q = min(17.5, 437 ÷ 줄 수).
-     기둥 간격 = 940 ÷ n, y = 470 − v ÷ (4 × unit) × q. 다 차지 않은 줄은 왼쪽부터 켬 */
+  /* 월별 처리 건수: 달마다 바닥 모선에서 세운 배선 한 줄. 길이 = 값(배율 = 400 ÷ 최댓값), 마디 하나 = unit.
+     목표 높이의 빈 접점(고리)에 닿으면 켜지고, 켜진 달끼리는 목표 모선으로 이어진다. 못 닿은 몫은 점선으로 비워 둔다 */
   usage(svg) {
-    const d = DATA.monthly, n = d.length, tg = DATA.monthlyTarget, C = 4;
-    const M = ceilTo(Math.max(...d, tg), 20), unit = Math.max(1, Math.ceil(M / 100)), rows = Math.ceil(M / unit / C);
-    const q = Math.min(17.5, 437 / rows), Y = v => 470 - v / unit / C * q;
-    const p = 940 / n, X = i => 60 + i * p + (p - C * q) / 2, r = q * 0.4;
-    for (let t = 0; t <= M; t += 20) {
-      if (t) S(svg, 'line', { x1: 50, y1: Y(t), x2: 1000, y2: Y(t), class: 'tick' });
-      S(svg, 'text', { x: 40, y: Y(t) + 6, 'text-anchor': 'end' }, t);
+    const d = DATA.monthly, tg = DATA.monthlyTarget, n = d.length, B = 470, max = peak([...d, tg]), k = 400 / max, Y = v => B - Math.max(0, v || 0) * k, p = 880 / n, X = i => 120 + p * (i + 0.5), r = Math.min(15, p * 0.2);
+    const unit = grain(max, 12, d.every(v => !ok(v) || v % 1 === 0)), met = d.map(v => meets(v, tg)), hit = met.indexOf(true), ty = ok(tg) ? Y(tg) : null, W2 = W.usage;
+    if (ok(tg)) {
+      wire(svg, [[X(0), ty], [1000, ty]], 'wire-thin');
+      met.forEach((m, i) => { if (m && (met[i + 1] || i === n - 1)) wire(svg, [[X(i), ty], [i === n - 1 ? 1000 : X(i + 1), ty]], 'wire-volt').style.strokeWidth = 6; });
     }
-    S(svg, 'text', { x: 40, y: Y(M) - 20, 'text-anchor': 'end' }, '만 건');
-    S(svg, 'line', { x1: 50, y1: 471, x2: 1000, y2: 471, class: 'base' });
-    const hit = d.findIndex(v => v >= tg), ty = Y(tg);
-    S(svg, 'line', { x1: 50, y1: ty, x2: 1000, y2: ty, class: 'goal' });
     d.forEach((v, i) => {
-      const on = v >= tg, k = Math.round(v / unit), mid = X(i) + C * q / 2;
-      for (let c = 0; c < rows * C; c++) {
-        const x = X(i) + (c % C + 0.5) * q, y = 470 - (Math.floor(c / C) + 0.5) * q;
-        pin(svg, x, y, c < k ? r : 1.5, c < k ? (on ? 'volt' : 'on') : 'hole');
-      }
-      if (i !== hit) S(svg, 'text', { x: mid, y: 470 - Math.ceil(k / C) * q - 9, 'text-anchor': 'middle', class: 'val halo' + (on ? ' t-volt' : '') }, v);
-      S(svg, 'text', { x: mid, y: 500, 'text-anchor': 'middle', class: 'cat' }, DATA.months[i]);
+      const x = X(i), y = Y(v), on = met[i], up = v > 0;
+      S(svg, 'text', { x, y: 506, 'text-anchor': 'middle', class: 'cat' }, DATA.months[i]);
+      if (!ok(v)) { S(svg, 'text', { x, y: B - 16, 'text-anchor': 'middle', class: 'halo' }, NIL); return; }
+      if (ok(tg) && !on) wire(svg, [[x, y], [x, ty + r]], 'wire-thin');
+      if (up) wire(svg, [[x, B], [x, y]], on ? 'wire-volt' : 'wire-dim').style.strokeWidth = 7;
+      for (let q = unit; q < v - unit * 0.05; q += unit) S(svg, 'line', { x1: x - 7, y1: Y(q), x2: x + 7, y2: Y(q), class: 'notch' });
+      if (ok(tg)) pin(svg, x, ty, r, on ? 'volt' : 'off');
+      if (!(on && Math.abs(y - ty) < r)) pin(svg, x, y, 9, on ? 'volt' : 'soft');
+      const side = !on, last = i === n - 1;
+      S(svg, 'text', side ? { x: x + 15, y: y + 7 + (ok(tg) && y - ty < 24 ? 14 : 0), class: 'val halo', ...(v < 0 ? { y: B - 22 } : {}) } : { x, y: Math.min(y, ty - r + 9) - 18, 'text-anchor': 'middle', class: 'halo t-volt ' + (last ? 'big' : 'val') }, num(v));
     });
-    S(svg, 'text', { x: 62, y: ty - 11, class: 'goal-t halo' }, `월 목표 ${tg}만 건`);
-    if (hit >= 0) {
-      const hx = X(hit) + C * q / 2, wy = ty - 46;
-      wire(svg, [[hx, ty - 2], [hx, wy], [hx - 46, wy]], 'wire-volt');
-      S(svg, 'text', { x: hx - 58, y: wy + 6, 'text-anchor': 'end', class: 'val t-volt halo' }, `${DATA.months[hit]} ${d[hit]}만 건, 목표 도달`);
-    }
-    S(svg, 'text', { x: 1000, y: 530, 'text-anchor': 'end' }, `켜진 접점 1개 = ${unit}만 건`);
+    S(svg, 'line', { x1: 110, y1: B, x2: 1000, y2: B, class: 'bus' });
+    const free = met.findIndex((m, i) => !m && !met[i + 1]); /* 목표 이름은 두 달 넘게 꺼진 자리 위에 적는다 */
+    if (ok(tg)) S(svg, 'text', free < 0 ? { x: 1000, y: B + 58, 'text-anchor': 'end', class: 'goal-t halo' } : { x: X(free) - r - 8, y: ty - 22, class: 'goal-t halo' }, phrase(TEXT.wired1, num(tg), W2));
+    if (hit > 0) { const hx = X(hit), hy = Math.min(Y(d[hit]), ty) - 58; wire(svg, [[hx, hy + 24], [hx, hy], [hx - 34, hy]], 'wire-volt'); S(svg, 'text', { x: hx - 44, y: hy + 6, 'text-anchor': 'end', class: 'val t-volt halo' }, `${DATA.months[hit]} ${TEXT.wired2}`); }
+    /* 한 마디 = 얼마: 첫 배선 왼쪽에서 바닥부터 잰다 */
+    if (unit < max * 0.6) { const x = X(0) - 20; wire(svg, [[x + 8, B - 2], [x, B - 2], [x, Y(unit)], [x + 8, Y(unit)]], 'wire'); S(svg, 'text', { x: x - 10, y: (B + Y(unit)) / 2 - 10, 'text-anchor': 'end', class: 'val strong halo' }, TEXT.wired3); S(svg, 'text', { x: x - 10, y: (B + Y(unit)) / 2 + 12, 'text-anchor': 'end', class: 'val strong halo' }, num(unit) + W2); }
   },
 
-  /* 비율 접점판: 20열 × 5행 = 100개, 접점 1개 = 1%. 왼쪽 열부터 위에서 아래로 켬. 목표선 x = 목표 ÷ 5 × 18 */
+  /* 비율 접점판: 접점 1개 = 1%. 왼쪽 열부터 위에서 아래로 켠다. 100%를 넘으면 모두 켜고 값은 글자로 적는다 */
   active(svg) {
-    const { v, target } = DATA.active, q = 18;
+    const { v, target } = DATA.active, q = 18, met = meets(v, target);
     for (let i = 0; i < 100; i++) {
-      const e = pin(svg, (Math.floor(i / 5) + 0.5) * q, (i % 5 + 0.5) * q + 6, i < v ? 7 : 5.6, i < v ? 'on' : 'off');
-      if (i >= v) e.style.strokeWidth = 1.6;
+      const e = pin(svg, (Math.floor(i / 5) + 0.5) * q, (i % 5 + 0.5) * q + 6, i < v ? 7 : 5.6, i < v ? (met ? 'volt' : 'soft') : 'off');
+      if (!(i < v)) e.style.strokeWidth = 1.6;
     }
-    const tx = target / 5 * q;
-    S(svg, 'line', { x1: tx, y1: -2, x2: tx, y2: 104, class: 'lift' });
-    S(svg, 'line', { x1: tx, y1: -2, x2: tx, y2: 104, class: 'goal' });
-    S(svg, 'text', { x: tx, y: 124, 'text-anchor': 'middle', class: 'goal-t' }, `목표 ${target}%`);
-    S(svg, 'text', { x: 0, y: 124 }, '0%');
-    S(svg, 'text', { x: 360, y: 124, 'text-anchor': 'end' }, '100%');
+    S(svg, 'text', { x: 0, y: 124 }, '0%'); S(svg, 'text', { x: 360, y: 124, 'text-anchor': 'end' }, '100%');
+    if (!ok(target)) return;
+    const tx = Math.max(0, Math.min(100, target)) / 5 * q;
+    S(svg, 'line', { x1: tx, y1: -2, x2: tx, y2: 104, class: 'lift' }); S(svg, 'line', { x1: tx, y1: -2, x2: tx, y2: 104, class: 'goal' });
+    S(svg, 'text', { x: Math.max(80, Math.min(236, tx)), y: 124, 'text-anchor': 'middle', class: 'goal-t' }, phrase(TEXT.wired5, num(target)));
   },
 
-  /* 100칸 접점판: 10 × 10, 간격 50, 접점 1개 = 1%. 비중은 최대 나머지 방식으로 합이 100이 되게 정함.
-     위 줄부터 왼쪽에서 오른쪽으로 채우고, 강조 항목 사이는 잉크색 경계선으로 나눔. 항목마다 오른쪽 끝 접점에서 가로 배선을 내어 이름과 잇음 */
+  /* 100칸 접점판: 10 × 10, 접점 1개 = 1%. 비중은 최대 나머지 방식으로 합이 100이 되게 정한다.
+     이름은 오른쪽 끝 접점에서 배선으로 잇고, 붙으면 위아래로 벌린다. 항목 2~9개 */
   mix(svg) {
-    const d = DATA.mix, tot = d.reduce((a, b) => a + b.v, 0), q = 50, r = 17;
+    const d = DATA.mix.filter(m => m.v > 0), tot = d.reduce((a, b) => a + b.v, 0), q = 50, r = 17; const blank = DATA.mix.filter(m => !ok(m.v)).map(m => m.k); if (blank.length) S(svg, 'text', { x: 0, y: 526 }, phrase(TEXT.wired6, blank.join(TEXT.sep))); if (!tot) { S(svg, 'text', { x: 0, y: 24, class: 'big' }, NIL); return; }
     const raw = d.map(m => m.v / tot * 100), k = raw.map(Math.floor);
     raw.map((v, i) => [v - k[i], i]).sort((a, b) => b[0] - a[0]).slice(0, 100 - k.reduce((a, b) => a + b, 0)).forEach(a => k[a[1]]++);
-    const cx = i => (i % 10 + 0.5) * q, cy = i => (Math.floor(i / 10) + 0.5) * q;
-    let s = 0;
+    const cx = i => (i % 10 + 0.5) * q, cy = i => (Math.floor(i / 10) + 0.5) * q, lead = gi => d.slice(0, gi).filter(m => m.on).length, kind = (m, gi) => m.on ? (lead(gi) % 2 ? 'volt2' : 'volt') : (gi % 2 ? 'on' : 'soft');
+    const at = []; let s = 0;
+    d.forEach((m, gi) => { const e = s + k[gi], ends = []; for (let i = s; i < e; i++) if (i % 10 === 9) ends.push(i); at.push({ s, e, ends, from: ends.length ? ends[Math.floor(ends.length / 2)] : Math.max(s, e - 1) }); s = e; });
+    const ys = spread(at.map(a => cy(Math.min(99, a.from))), d.map(m => m.on ? 66 : 34), 514);
     d.forEach((m, gi) => {
-      const e = s + k[gi], kind = m.on ? 'volt' : (gi % 2 ? 'on' : 'soft'), w = m.on ? 'wire-volt' : 'wire';
-      const ends = [];
-      for (let i = s; i < e; i++) {
-        if (i % 10 === 9) ends.push(i);
-        if (i + 1 < e && i % 10 !== 9) wire(svg, [[cx(i), cy(i)], [cx(i + 1), cy(i + 1)]], w);
-      }
-      const from = ends.length ? ends[Math.floor(ends.length / 2)] : e - 1, y = cy(from);
+      const { s, e, ends, from } = at[gi], w = m.on ? 'wire-' + kind(m, gi) : 'wire', y = ys[gi], y0 = cy(Math.min(99, from)), lane = 516 + gi % 4 * 9;
+      for (let i = s; i < e; i++) if (i + 1 < e && i % 10 !== 9) wire(svg, [[cx(i), cy(i)], [cx(i + 1), cy(i + 1)]], w);
       if (ends.length > 1) wire(svg, [[cx(9), cy(ends[0])], [cx(9), cy(ends[ends.length - 1])]], w);
-      wire(svg, [[cx(from), y], [560, y]], w);
-      for (let i = s; i < e; i++) pin(svg, cx(i), cy(i), r, kind);
-      pin(svg, 560, y, 6, kind);
+      if (e > s) { if (from % 10 === 9) wire(svg, [[cx(from), y0], [lane, y0], [lane, y], [560, y]], w); else wire(svg, [[cx(from), y0], [cx(from), y0 + 25], [lane, y0 + 25], [lane, y], [560, y]], w); }
+      for (let i = s; i < e; i++) pin(svg, cx(i), cy(i), r, kind(m, gi));
+      pin(svg, 560, y, 6, kind(m, gi));
       if (m.on) {
-        S(svg, 'text', { x: 584, y: y + 22, class: 't-volt', style: 'font-size:66px;font-weight:800;letter-spacing:-3px' }, `${k[gi]}%`);
-        S(svg, 'text', { x: 740, y: y - 5, class: 'big' }, m.k);
-        S(svg, 'text', { x: 740, y: y + 22, class: 'cat' }, `${m.v}만 건`);
+        const big = S(svg, 'text', { x: 584, y: y + 22, class: 't-' + kind(m, gi), style: 'font-size:66px;font-weight:800;letter-spacing:-3px' }, `${k[gi]}%`);
+        const tx = k[gi] > 99 ? 772 : 740; S(svg, 'text', { x: tx, y: y - 5, class: 'big' }, m.k); S(svg, 'text', { x: tx, y: y + 22, class: 'cat' }, num(m.v) + W.usage);
       } else {
-        S(svg, 'text', { x: 584, y: y + 7, class: 'val strong' }, `${k[gi]}%`);
-        S(svg, 'text', { x: 740, y: y + 7, class: 'cat', style: 'font-size:18px' }, m.k);
-        S(svg, 'text', { x: 1040, y: y + 7, 'text-anchor': 'end', class: 'cat', style: 'font-size:18px' }, `${m.v}만 건`);
+        S(svg, 'text', { x: 584, y: y + 7, class: 'val strong' }, k[gi] ? `${k[gi]}%` : TEXT.word1); S(svg, 'text', { x: 740, y: y + 7, class: 'cat' }, m.k); S(svg, 'text', { x: 1040, y: y + 7, 'text-anchor': 'end', class: 'cat' }, num(m.v) + W.usage);
       }
-      // 강조 항목끼리는 색이 같으므로 접점 사이로 지나가는 직각 경계선으로 나눔
-      if (m.on && d[gi + 1] && d[gi + 1].on) {
-        const row = Math.floor(e / 10) * q, col = e % 10 * q;
-        wire(svg, col ? [[10 * q, row], [col, row], [col, row + q], [0, row + q]] : [[10 * q, row], [0, row]], 'cut');
-      }
-      s = e;
+      // 강조 항목은 진한 보라와 옅은 보라로 번갈아 칠하고, 접점 사이로 지나가는 직각 경계선으로 한 번 더 나눈다
+      if (m.on && d[gi + 1] && d[gi + 1].on) { const row = Math.floor(e / 10) * q, col = e % 10 * q; wire(svg, col ? [[10 * q, row], [col, row], [col, row + q], [0, row + q]] : [[10 * q, row], [0, row]], 'cut'); }
     });
   },
 
-  /* 계단선: 달마다 폭 1330 ÷ n의 평평한 단. x = 80 + i × 단 폭, y = 470 − v ÷ M × 427, M은 50 단위로 올림.
-     접점은 단 가운데. 목표 이하인 달은 켜짐, 목표를 넘는 달은 꺼짐. 구멍 격자 한 줄 = 20원 */
+  /* 건당 처리 비용: 달마다 세로 레일 위의 스위치 하나. 손잡이 높이 = 값(배율 = 400 ÷ 최댓값), 낮을수록 좋다.
+     손잡이가 목표선 아래 띠로 내려오면 켜진다. 처음과 끝의 차이는 오른쪽 배선으로 잰다 */
   cost(svg) {
-    const d = DATA.unitCost, n = d.length, tg = DATA.costTarget, w = 1330 / n, x0 = 80;
-    const M = ceilTo(Math.max(...d, tg) + 1, 50), Y = v => 470 - v / M * 427, C = i => x0 + (i + 0.5) * w;
-    for (let t = 0; t <= M; t += 100) {
-      if (t) S(svg, 'line', { x1: 70, y1: Y(t), x2: 1440, y2: Y(t), class: 'tick' });
-      S(svg, 'text', { x: 58, y: Y(t) + 6, 'text-anchor': 'end' }, t);
-    }
-    S(svg, 'text', { x: 58, y: Y(M) - 8, 'text-anchor': 'end' }, '원');
-    S(svg, 'line', { x1: 70, y1: 471, x2: 1440, y2: 471, class: 'base' });
-    d.forEach((v, i) => { for (let c = 0; c < 7; c++) for (let h = 10; h < v - 12; h += 20) pin(svg, x0 + (i + (c + 0.5) / 7) * w, Y(h), 2, 'hole'); });
-    const ty = Y(tg), last = n - 1, ex = x0 + n * w + 14;
-    S(svg, 'line', { x1: 70, y1: ty, x2: 1440, y2: ty, class: 'goal' });
-    S(svg, 'text', { x: x0 + 8, y: ty - 11, class: 'goal-t halo' }, `목표 ${tg}원 이하`);
-    const pts = [];
-    d.forEach((v, i) => pts.push([x0 + i * w, Y(v)], [x0 + (i + 1) * w, Y(v)]));
-    wire(svg, pts).style.strokeWidth = 4;
-    wire(svg, [[C(0), Y(d[0])], [ex, Y(d[0])]], 'wire-thin');
-    wire(svg, [[ex, Y(d[0])], [ex, Y(d[last])], [C(last), Y(d[last])]], 'wire-volt').style.strokeWidth = 4;
-    const first = d.findIndex(v => v < tg);
+    const d = DATA.unitCost, tg = DATA.costTarget, n = d.length, B = 470, max = peak([...d, tg]), k = 400 / max, Y = v => B - Math.max(0, v || 0) * k, p = 1230 / n, X = i => 80 + p * (i + 0.5), R = Math.min(33, p * 0.36), a = d[0], b = d[n - 1], met = d.map(v => meets(v, tg, 'down')), hit = met.indexOf(true), ex = 1400;
+    if (ok(tg)) { S(svg, 'rect', { x: 70, y: Y(tg), width: 1250, height: Math.max(0, B - Y(tg)), class: 'strip' }); S(svg, 'line', { x1: 70, y1: Y(tg), x2: 1320, y2: Y(tg), class: 'goal' }); }
+    ticks(max, 5).forEach(t => S(svg, 'text', { x: 56, y: Y(t) + 6, 'text-anchor': 'end' }, num(t))); S(svg, 'text', { x: 56, y: Y(max) - 26, 'text-anchor': 'end' }, W.cost);
+    d.forEach((v, i) => { S(svg, 'line', { x1: X(i), y1: Y(max) - 10, x2: X(i), y2: B, class: 'rail' }); S(svg, 'text', { x: X(i), y: 528, 'text-anchor': 'middle', class: 'cat' }, DATA.months[i]); });
+    S(svg, 'line', { x1: 70, y1: B, x2: 1320, y2: B, class: 'base' });
+    /* 이웃한 손잡이를 직각 배선으로 잇는다. 둘 다 켜졌을 때만 보라 */
+    for (let i = 1; i < n; i++) if (ok(d[i]) && ok(d[i - 1])) { const h = (X(i - 1) + X(i)) / 2; wire(svg, [[X(i - 1), Y(d[i - 1])], [h, Y(d[i - 1])], [h, Y(d[i])], [X(i), Y(d[i])]], met[i] && met[i - 1] ? 'wire-volt' : 'wire').style.strokeWidth = 5; }
     d.forEach((v, i) => {
-      const on = v <= tg, y = Y(v);
-      pin(svg, C(i), y, i === last ? 13 : 10, i === last ? 'volt' : (on ? 'on' : 'off'));
-      S(svg, 'text', { x: C(i), y: 500, 'text-anchor': 'middle', class: 'cat' }, DATA.months[i]);
-      if (i === first) S(svg, 'text', { x: C(i) + w / 2 - 6, y: y + 40, 'text-anchor': 'end', class: 'val strong halo' }, `${v}원, 목표 첫 하회`);
-      else if (i === last) S(svg, 'text', { x: C(i), y: y - 24, 'text-anchor': 'middle', class: 'big t-volt halo' }, `${v}원`);
-      else S(svg, 'text', { x: C(i), y: i > first && first >= 0 ? y + 34 : y - 20, 'text-anchor': 'middle', class: (i ? 'val' : 'big') + ' halo' }, i ? v : `${v}원`);
+      if (!ok(v)) { S(svg, 'text', { x: X(i), y: B - 16, 'text-anchor': 'middle', class: 'halo' }, NIL); return; }
+      const s = num(v), c = pin(svg, X(i), Y(v), R, met[i] ? 'volt' : 'off'); c.style.strokeWidth = 4;
+      S(svg, 'text', { x: X(i), y: Y(v) + 7, 'text-anchor': 'middle', class: met[i] ? 't-on' : 'strong', style: `font-size:${s.length > 4 || R < 28 ? 16 : 21}px;font-weight:700` }, s);
     });
-    S(svg, 'text', { x: ex - 18, y: Y(d[0]) + 66, 'text-anchor': 'end', class: 't-volt', style: 'font-size:64px;font-weight:800;letter-spacing:-3px' }, `-${Math.round((1 - d[last] / d[0]) * 100)}%`);
-    // 범례: 켜짐과 꺼짐의 뜻
-    pin(svg, 90, 526, 7, 'off'); S(svg, 'text', { x: 106, y: 532 }, '목표 초과');
-    pin(svg, 204, 526, 7.5, 'on'); S(svg, 'text', { x: 220, y: 532 }, '목표 이하');
+    if (ok(tg)) { S(svg, 'text', B - Y(tg) > 120 || !(d[0] <= tg) && B - Y(tg) > 40 ? { x: 84, y: Y(tg) + 28, class: 'val t-volt halo-p' } : { x: 84, y: Y(max) - 26, class: 'val t-volt halo' }, `${TEXT.word4}${phrase(TEXT.word2, num(tg), W.cost)}`); }
+    if (hit > 0) { const hy = Y(d[hit]) + R + 30; S(svg, 'text', { x: X(hit), y: Math.min(hy, B - 12), 'text-anchor': 'middle', class: 'val t-volt halo-p' }, `${DATA.months[hit]} ${TEXT.wired2}`); }
+    if (a > 0 && ok(b)) {
+      const y1 = Y(a), y2 = Y(b), pct = signed(Math.round((b / a - 1) * 100), '%'), low = Math.max(y1, y2);
+      [[X(0) + R + 6, y1], [X(n - 1) + R + 6, y2]].forEach(([x, y]) => svg.insertBefore(wire(svg, [[x, y], [ex, y]], 'wire-thin'), svg.querySelector('circle')));
+      if (Math.abs(y1 - y2) > 6) { wire(svg, [[ex, y1], [ex, y2]], 'wire-volt').style.strokeWidth = 6; pin(svg, ex, y2, 9, 'volt'); }
+      const ny = b <= a && low - y1 > 110 ? y1 + 84 : y2 - R - Y(max) > 110 ? Y(max) + 66 : Math.min(B - 20, y2 + R + 90);
+      S(svg, 'text', { x: ex - 24, y: ny, 'text-anchor': 'end', class: 't-volt halo', style: 'font-size:84px;font-weight:800;letter-spacing:-3px' }, pct);
+    }
   },
 
-  /* 두 시점 배선: x = 250 + v ÷ M × 720, 행 간격 g = min(70, 400 ÷ n), 행 y = 50 + i × g.
-     1월은 위 레일(y − 12)의 빈 고리, 10월은 아래 레일(y + 12)의 채운 원. 배선은 왼쪽으로 갔다가 아래로 꺾임 */
+  /* 두 시점 접점 줄: 위 줄은 이전, 아래 줄은 지금. 접점 1개 = unit, 칸 간격 = 720 ÷ 최댓값의 접점 수. 기준을 넘은 몫은 굵은 고리 */
   latency(svg) {
-    const d = DATA.latency, slo = DATA.latencySLO, n = d.length, g = Math.min(70, 400 / n);
-    const M = ceilTo(Math.max(...d.map(r => Math.max(r.a, r.b)), slo), 2), X = v => 250 + v / M * 720;
-    d.forEach((r, i) => { for (let t = 0; t <= M; t += 0.5) [-12, 12].forEach(o => pin(svg, X(t), 50 + i * g + o, 2, 'hole')); });
-    for (let t = 0; t <= M; t += 2) S(svg, 'text', { x: X(t), y: 462, 'text-anchor': 'middle' }, t);
-    S(svg, 'line', { x1: 250, y1: 436, x2: X(M), y2: 436, class: 'base' });
-    S(svg, 'line', { x1: X(slo), y1: 12, x2: X(slo), y2: 436, class: 'goal' });
-    S(svg, 'text', { x: X(slo), y: 0, 'text-anchor': 'middle', class: 'goal-t' }, `기준 ${slo}초`);
+    const d = DATA.latency, slo = DATA.latencySLO, n = d.length, g = Math.min(70, 400 / n), down = DATA.latencyBetter !== 'up', max = peak([slo, ...d.flatMap(r => [r.a, r.b])]);
+    const unit = grain(max, 50, false), N = Math.ceil(max / unit), sp = 640 / N, X = v => 250 + Math.max(0, v || 0) / unit * sp, big = Math.min(sp * 0.42, g * 0.16), cnt = v => Math.max(0, Math.round((v || 0) / unit)), nS = cnt(slo);
+    ticks(N * unit, 5).forEach(t => S(svg, 'text', { x: X(t), y: 462, 'text-anchor': 'middle' }, num(t)));
+    S(svg, 'line', { x1: 250, y1: 436, x2: X(N * unit), y2: 436, class: 'base' });
+    if (ok(slo)) S(svg, 'line', { x1: X(slo), y1: 12, x2: X(slo), y2: 436, class: 'goal' });
+    /* 시간은 길고 짧음, 그 밖의 값은 높고 낮음으로 말한다. DATA.words.beyond에 적으면 그 말을 쓴다 */
+    const far0 = W.beyond || (/^\s*(초|분|시간|일|주|개월|ms|s|h)$/.test(W.time) ? (down ? TEXT.word7 : TEXT.word8) : down ? TEXT.above : TEXT.below);
     d.forEach((r, i) => {
-      const y = 50 + i * g, miss = r.b > slo;
-      S(svg, 'text', { x: 0, y: y + 6, class: 'cat' + (miss ? ' strong' : ''), style: 'font-size:18px' }, r.k);
-      wire(svg, [[X(r.a), y - 12], [X(r.b), y - 12], [X(r.b), y + 12]], miss ? 'wire-volt' : 'wire');
-      pin(svg, X(r.a), y - 12, 8, 'off');
-      pin(svg, X(r.b), y + 12, miss ? 12 : 9, miss ? 'volt' : 'on');
-      S(svg, 'text', { x: X(r.a) + 18, y: y - 6, class: 'val halo' }, r.a.toFixed(1));
-      S(svg, 'text', { x: X(r.b) - 18, y: y + 18, 'text-anchor': 'end', class: 'val halo' + (miss ? ' t-volt' : ' strong') }, r.b.toFixed(1));
-      if (miss) S(svg, 'text', { x: X(r.b) + 22, y: y + 19, class: 'val t-volt halo' }, `기준 대비 +${(r.b - slo).toFixed(1)}초`);
+      const y = 50 + i * g, dy = g * 0.17, miss = ok(r.b) && ok(slo) && !meets(r.b, slo, down ? 'down' : 'up');
+      S(svg, 'text', { x: 0, y: y + 6, class: 'cat' + (miss ? ' strong' : '') }, r.k);
+      for (let k = 0; k < cnt(r.a); k++) pin(svg, X((k + 0.5) * unit), y - dy, big * 0.62, down && ok(slo) && k >= nS ? 'off' : 'soft').style.strokeWidth = 1.3;
+      const far = miss && !down ? nS : cnt(r.b);
+      for (let k = 0; k < far; k++) { const out = miss && (down ? k >= nS : k >= cnt(r.b)); const c = pin(svg, X((k + 0.5) * unit), y + dy, out ? big * 0.86 : big, out ? 'gap' : miss || !ok(slo) ? 'on' : 'volt'); if (out) c.style.strokeWidth = 2.6; }
+      S(svg, 'text', { x: X(cnt(r.a) * unit) + 10, y: y - dy + 6, class: 'halo' }, num(r.a, W.digits));
+      let vx = X(far * unit) + 10; if (ok(slo) && vx < X(slo) + 4 && vx + 38 > X(slo)) vx = X(slo) + 10; // 값이 기준선에 걸리면 선 너머에 적는다
+      const tx = S(svg, 'text', { x: vx, y: y + dy + 7, class: 'val strong halo' }, num(r.b, W.digits) + (miss ? phrase(TEXT.word9, num(Math.abs(r.b - slo), W.digits), W.time.trim() === '%' ? TEXT.pp : W.time, far0) : ''));
+      /* 글이 옆 칸에 닿으면 넘은 폭만 부호로 적는다 */
+      if (miss && vx + tx.getComputedTextLength() > 1040) tx.textContent = `${num(r.b, W.digits)} (${r.b > slo ? '+' : '−'}${num(Math.abs(r.b - slo), W.digits)}${W.time.trim() === '%' ? TEXT.pp : W.time})`;
     });
-    S(svg, 'text', { x: 250, y: 506, class: 'cat' }, 'p95 응답 시간 (초)');
-    pin(svg, 430, 500, 8, 'off'); S(svg, 'text', { x: 448, y: 506, class: 'cat' }, '1월');
-    pin(svg, 512, 500, 9, 'on'); S(svg, 'text', { x: 530, y: 506, class: 'cat' }, '10월 (기준 초과는 보라)');
+    if (ok(slo)) S(svg, 'text', { x: X(slo), y: 0, 'text-anchor': 'middle', class: 'goal-t' }, phrase(TEXT.word10, num(slo), W.time));
+    let lx = 8; [['soft', 5, phrase(TEXT.word11, W.prev)], ['volt', 7.5, phrase(TEXT.word12, W.now)], ['on', 7.5, phrase(TEXT.word13, W.now)], ['gap', 6.5, TEXT.word14]].map(q => ok(slo) || q[0] === 'soft' ? q : q[0] === 'on' ? ['on', 7.5, phrase(TEXT.word15, W.now)] : null).filter(Boolean).forEach(([c, r, t]) => { if (!down && c === 'gap') t = TEXT.word16; pin(svg, lx, 500, r, c).style.strokeWidth = 2.6; const e = S(svg, 'text', { x: lx + 16, y: 506 }, t); lx += e.getComputedTextLength() + 50; });
+    S(svg, 'text', { x: 1000, y: 506, 'text-anchor': 'end' }, phrase(TEXT.wired4, num(unit, unit < 0.1 ? 2 : null), W.time));
   },
 
-  /* 연속 달성: 접점 n개, 간격 = 1440 ÷ n, 반지름 = min(50, 간격 × 0.36), 중심 y 428. 목표 이상인 달만 켜고,
-     마지막 달로 끝나는 연속 구간만 보라로 칠해 배선으로 이음. 큰 숫자는 그 구간의 개수 */
+  /* 연속 달성: 접점 n개, 간격 = 1440 ÷ n. 목표를 충족한 달만 켜고, 마지막으로 끝나는 연속 구간만 보라로 잇는다. 접점 크기는 값을 뜻하지 않는다 */
   uptime(svg) {
-    const d = DATA.uptime, tg = DATA.uptimeTarget, n = d.length, p = 1440 / n, r = Math.min(50, p * 0.36), cy = 428;
-    const on = d.map(a => a >= tg), X = i => p * (i + 0.5);
-    let l = on.lastIndexOf(true), f = l;
-    while (f > 0 && on[f - 1]) f--;
-    const run = l >= 0 ? l - f + 1 : 0;
-    S(svg, 'text', { x: 0, y: 22, class: 't-volt', style: 'font-size:19px' }, `월 목표 ${tg}% 이상 연속 충족`);
-    // 연간 판정용 누계 평균 = 월 값의 단순 평균, 소수 둘째 자리 반올림(0.01%p 단위 정수로 계산)
-    const ytd = Math.round(d.reduce((a, b) => a + Math.round(b * 100), 0) / n) / 100;
-    S(svg, 'text', { x: 1440, y: 22, 'text-anchor': 'end', class: 'cat strong', style: 'font-size:18px' }, `${DATA.months[0]}~${DATA.months[n - 1]} 평균 ${ytd.toFixed(2)}%, ` + (ytd >= tg ? `연간 목표 ${tg}% 충족` : `연간 목표 ${tg}%에 ${(Math.round((tg - ytd) * 100) / 100).toFixed(2)}%p 미달`));
-    const big = S(svg, 'text', { x: -8, y: 246, class: 't-volt', style: 'font-size:270px;font-weight:800;letter-spacing:-12px' }, run);
-    const bx = big.getComputedTextLength() + 14;
-    const cap = S(svg, 'text', { x: bx, y: 246, class: 'strong', style: 'font-size:72px;letter-spacing:-2.5px' }, '개월 연속');
-    S(svg, 'text', { x: bx + 4, y: 288, class: 'cat', style: 'font-size:19px' }, `${DATA.months[f]}~${DATA.months[l]} 월 가용성 ${d[f].toFixed(2)}~${d[l].toFixed(2)}%`);
-    if (l >= 0) {
+    const d = DATA.uptime, tg = DATA.uptimeTarget, dg = DATA.uptimeDigits, n = d.length, p = 1440 / n, r = Math.min(50, p * 0.36), cy = 428, on = d.map(a => meets(a, tg, DATA.uptimeBetter)), X = i => p * (i + 0.5);
+    const l = n - 1; let f = n; while (f > 0 && on[f - 1]) f--;
+    const run = n - f, seen = d.filter(ok), word = DATA.uptimeBetter === 'down' ? TEXT.word17 : TEXT.word18;
+    S(svg, 'text', { x: 0, y: 22, class: 't-volt', style: 'font-size:19px' }, ok(tg) ? phrase(TEXT.word19, num(tg), word) : TEXT.word20);
+    if (seen.length) {
+      const ytd = Math.round(seen.reduce((a, b) => a + Math.round(b * 100), 0) / seen.length) / 100;
+      S(svg, 'text', { x: 1440, y: 22, 'text-anchor': 'end', class: 'cat strong' }, (seen.length < n ? phrase(TEXT.word21, seen.length, num(ytd, dg)) : phrase(TEXT.word22, DATA.months[0], DATA.months[l], num(ytd, dg))) + (!ok(tg) || seen.length < n ? '' : TEXT.sep + (meets(ytd, tg, DATA.uptimeBetter) ? phrase(TEXT.word23, num(tg)) : phrase(TEXT.word24, num(tg), num(Math.abs(Math.round((tg - ytd) * 100) / 100), dg)))));
+    }
+    const big = S(svg, 'text', { x: -8, y: 246, class: run ? 't-volt' : 'strong', style: `font-size:${ok(tg) ? 270 : 60}px;font-weight:800;letter-spacing:${ok(tg) ? -12 : -2}px` }, ok(tg) ? run : NIL), bx = big.getComputedTextLength() + 14;
+    const cap = S(svg, 'text', { x: bx, y: 246, class: 'strong', style: 'font-size:72px;letter-spacing:-2.5px' }, ok(tg) ? W.run : '');
+    S(svg, 'text', { x: bx + 4, y: 288, class: 'cat', style: 'font-size:19px' }, run ? `${DATA.months[f]}~${DATA.months[l]} ${W.uptime} ${num(d[f], dg)}~${num(d[l], dg)}%` : `${DATA.months[l]} ${W.uptime} ${num(d[l], dg)}${!ok(d[l]) ? '' : ok(tg) ? TEXT.word25 : '%'}`);
+    if (run) {
       const sx = bx + cap.getComputedTextLength() + 24;
       if (X(f) > sx + 20) { wire(svg, [[sx, 222], [X(f), 222], [X(f), cy]], 'wire-volt').style.strokeWidth = 4; pin(svg, sx, 222, 8, 'volt'); }
-      wire(svg, [[X(f), cy], [X(l), cy]], 'wire-volt').style.strokeWidth = 4;
+      if (run > 1) wire(svg, [[X(f), cy], [X(l), cy]], 'wire-volt').style.strokeWidth = 4;
     }
-    S(svg, 'text', { x: 0, y: 352 }, '월별 판정 (채운 접점: 월 목표 이상, 빈 고리: 월 목표 미달)');
+    if (ok(tg)) S(svg, 'text', { x: 0, y: 352 }, TEXT.word26);
     d.forEach((a, i) => {
-      const c = pin(svg, X(i), cy, r, on[i] ? (i >= f ? 'volt' : 'on') : 'off');
-      if (!on[i]) c.style.strokeWidth = 3;
-      S(svg, 'text', { x: X(i), y: cy + 7, 'text-anchor': 'middle', class: on[i] ? 't-on' : 'strong', style: 'font-size:20px;font-weight:700' }, a.toFixed(2));
-      S(svg, 'text', { x: X(i), y: cy + r + 34, 'text-anchor': 'middle', class: 'cat', style: 'font-size:18px' }, DATA.months[i]);
+      if (ok(a)) { const c = pin(svg, X(i), cy, r, on[i] ? (i >= f ? 'volt' : 'on') : 'off'); if (!on[i]) c.style.strokeWidth = 3; } else pin(svg, X(i), cy - 24, 5, 'hole');
+      S(svg, 'text', { x: X(i), y: cy + 7, 'text-anchor': 'middle', class: on[i] ? 't-on' : 'strong', style: `font-size:${r < 38 ? 17 : 20}px;font-weight:700` }, num(a, dg));
+      S(svg, 'text', { x: X(i), y: cy + r + 34, 'text-anchor': 'middle', class: 'cat' }, DATA.months[i]);
     });
   },
 
-  /* 단계 배선 행렬: 행 간격 g = min(68, 408 ÷ n), 행 중심 y = 60 + i × g + g ÷ 2, 단계 접점 x = 300 + j × 170.
-     완료는 채운 원, 진행 중은 반만 채운 원, 미착수는 빈 고리. 마지막 단계(운영)를 켠 접점만 보라이고 세로로 이음 */
+  /* 단계 배선 행렬: 행 간격 = min(68, 470 ÷ 행 수). 완료는 채운 원, 진행 중은 반만 채운 원, 미착수는 빈 고리. 마지막 단계를 켠 접점만 보라 */
   gov(svg) {
-    const st = DATA.gov.stages, rows = DATA.gov.rows, n = rows.length, g = Math.min(68, 408 / n), L = st.length - 1;
-    const X = j => 300 + j * 170, DX = 774, OX = 926, R = 15, cyOf = i => 60 + i * g + g / 2;
-    S(svg, 'text', { x: 0, y: 24 }, '통제 영역');
-    st.forEach((k, j) => S(svg, 'text', { x: X(j), y: 24, 'text-anchor': 'middle' }, `${j + 1}. ${k}`));
-    S(svg, 'text', { x: DX, y: 24 }, '운영 전환');
-    S(svg, 'text', { x: OX, y: 24 }, '담당');
+    const st = DATA.gov.stages, rows = DATA.gov.rows, n = rows.length, g = Math.min(68, 470 / n), L = st.length - 1, H = DATA.gov.head;
+    const X = j => 300 + j * (L ? 340 / L : 0), DX = 774, OX = 926, R = Math.min(15, g * 0.3), cyOf = i => 60 + i * g + g / 2;
+    S(svg, 'text', { x: 0, y: 24 }, H[0]); st.forEach((k, j) => S(svg, 'text', { x: X(j), y: 24, 'text-anchor': 'middle' }, `${j + 1}. ${k}`)); S(svg, 'text', { x: DX, y: 24 }, H[1]); S(svg, 'text', { x: OX, y: 24 }, H[2]);
     S(svg, 'line', { x1: 0, y1: 44, x2: 1040, y2: 44, class: 'base' });
     rows.forEach((r, i) => {
-      const cy = cyOf(i), done = r.s.every(v => v === 2);
-      if (!done) S(svg, 'rect', { x: -14, y: 60 + i * g + 2, width: 1054, height: g - 4, class: 'strip' });
+      const cy = cyOf(i);
+      if (!r.s.every(v => v === 2)) S(svg, 'rect', { x: -14, y: 60 + i * g + 2, width: 1054, height: g - 4, class: 'strip' });
       for (let j = 0; j < L; j++) wire(svg, [[X(j), cy], [X(j + 1), cy]], r.s[j] === 2 && r.s[j + 1] > 0 ? 'wire' : 'wire-thin');
     });
     const lit = rows.map((r, i) => r.s[L] === 2 ? i : -1).filter(i => i >= 0);
     if (lit.length > 1) wire(svg, [[X(L), cyOf(lit[0])], [X(L), cyOf(lit[lit.length - 1])]], 'wire-volt').style.strokeWidth = 4;
     rows.forEach((r, i) => {
       const cy = cyOf(i), done = r.s.every(v => v === 2);
-      r.s.forEach((v, j) => {
-        const x = X(j);
+      st.forEach((_, j) => {
+        const x = X(j), v = r.s[j];
         pin(svg, x, cy, R, v === 2 ? (j === L ? 'volt' : 'on') : 'off');
         if (v === 1) S(svg, 'path', { d: `M${x} ${cy - R} A${R} ${R} 0 0 0 ${x} ${cy + R} Z`, class: 'pin-on' });
-        if (v < 2) S(svg, 'text', { x: x + 24, y: cy + 6, class: 'strong halo', style: 'stroke:var(--plate)' }, v === 1 ? '진행 중' : '미착수');
+        if (v !== 2) S(svg, 'text', { x: x + 24, y: cy + 6, class: 'strong halo', style: 'stroke:var(--plate)' }, v === 1 ? TEXT.word27 : ok(v) ? TEXT.word28 : NIL);
       });
-      S(svg, 'text', { x: 0, y: cy + 6, class: 'cat' + (done ? '' : ' strong'), style: 'font-size:18px' }, r.k);
-      S(svg, 'text', { x: DX, y: cy + 6, class: 'val' + (done ? '' : ' strong') }, r.d);
-      S(svg, 'text', { x: OX, y: cy + 6, class: 'cat' }, r.o);
+      S(svg, 'text', { x: 0, y: cy + 6, class: 'cat' + (done ? '' : ' strong') }, r.k); S(svg, 'text', { x: DX, y: cy + 6, class: 'val' + (done ? '' : ' strong') }, r.d || NIL); S(svg, 'text', { x: OX, y: cy + 6, class: 'cat' }, r.o || '');
       S(svg, 'line', { x1: 0, y1: 60 + (i + 1) * g, x2: 1040, y2: 60 + (i + 1) * g, class: 'tick' });
     });
   },
 
-  /* 증감 접점 기둥: 접점 1개 = 1억 원, 한 줄에 2개. k번째 억의 자리 = 줄 ⌊k ÷ 2⌋, 열 k mod 2 (모든 기둥이 같은 자리 규칙).
-     기둥 간격 = 900 ÷ n, 줄 높이 q = min(20.5, 410 ÷ (M ÷ 2)), y = 465 − (줄 + 0.5) × q. 감액은 빈 고리.
-     배선은 앞 기둥의 마지막 접점에서 다음 기둥의 첫 접점으로 직각으로 감 */
+  /* 증감 접점 기둥: 접점 1개 = unit, 한 줄에 2개, 모든 기둥이 같은 자리 규칙. 줄인 몫은 빈 고리.
+     배선은 앞 기둥의 마지막 접점에서 다음 기둥의 첫 접점으로 직각으로 간다 */
   budget(svg) {
-    const d = DATA.budget, n = d.length, p = 900 / n, y0 = 465;
-    let acc = 0, peak = 0;
-    d.forEach(r => { acc = r.type === 'base' || r.type === 'total' ? r.v : acc + r.v; peak = Math.max(peak, acc); });
-    const M = ceilTo(peak, 10), q = Math.min(20.5, 410 / (M / 2)), mid = i => 60 + (i + 0.36) * p;
-    const px = (i, k) => mid(i) + (k % 2 ? 1 : -1) * q * 0.55, py = k => y0 - (Math.floor(k / 2) + 0.5) * q, Y = v => y0 - v / 2 * q;
-    for (let t = 0; t <= M; t += 10) {
-      if (t) S(svg, 'line', { x1: 40, y1: Y(t), x2: 980, y2: Y(t), class: 'tick' });
-      S(svg, 'text', { x: 30, y: Y(t) + 6, 'text-anchor': 'end' }, t);
-    }
-    S(svg, 'text', { x: 30, y: Y(M) - 22, 'text-anchor': 'end' }, '억 원');
+    const d = DATA.budget.filter(r => ok(r.v)), blank = DATA.budget.filter(r => !ok(r.v)).map(r => r.k), n = d.length, p = 900 / n, y0 = 465; let run = 0;
+    /* 금액을 모르는 항목은 기둥으로 그리지 않고 이름만 적는다. */
+    if (blank.length) S(svg, 'text', { x: 30, y: 540 }, phrase(TEXT.wired6, blank.join(TEXT.sep)));
+    if (!n) return;
+    const span = d.map(r => { if (r.type === 'base' || r.type === 'total') { run = r.v; return [0, r.v]; } const from = run; run += r.v; return r.v >= 0 ? [from, run] : [run, from]; });
+    const max = peak(span.map(s => s[1])), unit = grain(max, 60, max >= 24 && d.every(r => r.v % 1 === 0)), M = Math.ceil(max / unit / 2) * 2, q = Math.min(20.5, 400 / (M / 2)), mid = i => 60 + (i + 0.36) * p;
+    const px = (i, k) => mid(i) + (Math.abs(k) % 2 ? 1 : -1) * q * 0.55, py = k => y0 - (Math.floor(k / 2) + 0.5) * q, Y = v => y0 - v / unit / 2 * q;
+    ticks(max * 1.06, 4).forEach(t => { if (t) S(svg, 'line', { x1: 40, y1: Y(t), x2: 980, y2: Y(t), class: 'tick' }); S(svg, 'text', { x: 30, y: Y(t) + 6, 'text-anchor': 'end' }, num(t)); });
+    S(svg, 'text', { x: 30, y: Y(max) - 34, 'text-anchor': 'end' }, W.money);
     S(svg, 'line', { x1: 40, y1: y0 + 1, x2: 980, y2: y0 + 1, class: 'base' });
-    let run = 0;
-    const cols = d.map(r => {
-      if (r.type === 'base' || r.type === 'total') { run = r.v; return { r, lo: 0, hi: r.v, a: r.v - 1, z: r.v - 1 }; }
-      const from = run; run += r.v;
-      return r.v > 0 ? { r, lo: from, hi: run, a: from, z: run - 1 } : { r, lo: run, hi: from, a: from - 1, z: run };
-    });
-    cols.forEach((c, i) => {
-      if (i === n - 1) return;
-      const m = cols[i + 1], x1 = px(i, c.z), x2 = px(i + 1, m.a), h = (mid(i) + mid(i + 1)) / 2;
-      wire(svg, [[x1, py(c.z)], [h, py(c.z)], [h, py(m.a)], [x2, py(m.a)]]).style.strokeWidth = 1.8;
-    });
+    const cols = d.map((r, i) => { const lo = Math.round(span[i][0] / unit), hi = Math.round(span[i][1] / unit), full = r.type === 'base' || r.type === 'total', up = r.v >= 0; return { r, lo, hi, a: Math.max(0, full ? hi - 1 : up ? Math.min(lo, hi) : hi - 1), z: Math.max(0, full || up ? hi - 1 : lo) }; });
+    cols.forEach((c, i) => { if (i === n - 1) return; const m = cols[i + 1], h = (mid(i) + mid(i + 1)) / 2; wire(svg, [[px(i, c.z), py(c.z)], [h, py(c.z)], [h, py(m.a)], [px(i + 1, m.a), py(m.a)]]).style.strokeWidth = 1.8; });
     const top = cols.map((c, i) => {
-      const t = c.r.type, kind = t === 'total' ? 'volt' : (t === 'down' ? 'off' : (t === 'up' ? 'soft' : 'on'));
-      for (let k = c.lo; k < c.hi; k++) pin(svg, px(i, k), py(k), q * 0.42, kind);
-      const y = py(c.hi - 1) - q * 0.5 - 10;
-      S(svg, 'text', { x: mid(i), y, 'text-anchor': 'middle', class: 'halo big' + (t === 'total' ? ' t-volt' : '') }, (t === 'up' ? '+' : '') + c.r.v);
-      S(svg, 'text', { x: mid(i), y: y0 + 32, 'text-anchor': 'middle', class: 'cat' + (t === 'total' ? ' strong' : '') }, c.r.k);
+      const t = c.r.type, kind = t === 'total' ? 'volt' : c.r.v < 0 ? 'off' : t === 'base' ? 'on' : 'soft';
+      for (let k = Math.max(0, c.lo); k < c.hi; k++) pin(svg, px(i, k), py(k), q * 0.42, kind);
+      const y = py(Math.max(0, c.hi - 1)) - q * 0.5 - 10;
+      S(svg, 'text', { x: mid(i), y, 'text-anchor': 'middle', class: 'halo big' + (t === 'total' ? ' t-volt' : '') }, t === 'up' || t === 'down' ? signed(c.r.v) : num(c.r.v));
+      S(svg, 'text', { x: mid(i), y: y0 + (p < 118 && i % 2 ? 54 : 32), 'text-anchor': 'middle', class: 'cat' + (t === 'total' ? ' strong' : '') }, c.r.k);
       return y - 26;
     });
-    const last = n - 1, wy = 0, tx = (mid(0) + mid(1)) / 2 + 30;
-    wire(svg, [[mid(0), top[0]], [mid(0), wy], [mid(last), wy], [mid(last), top[last]]], 'wire-volt');
-    pin(svg, mid(0), top[0], 5, 'volt'); pin(svg, mid(last), top[last], 5, 'volt');
-    S(svg, 'text', { x: tx, y: 46, 'text-anchor': 'middle', class: 't-volt halo', style: 'font-size:34px;font-weight:800;letter-spacing:-1px' }, `×${(d[last].v / d[0].v).toFixed(1)}`);
-    S(svg, 'text', { x: 980, y: 530, 'text-anchor': 'end' }, '접점 1개 = 1억 원, 빈 고리는 감액');
+    const last = n - 1;
+    if (n > 1 && d[0].v > 0 && d[0].type === 'base' && d[last].type === 'total') {
+      wire(svg, [[mid(0), top[0]], [mid(0), 0], [mid(last), 0], [mid(last), top[last]]], 'wire-volt'); pin(svg, mid(0), top[0], 5, 'volt'); pin(svg, mid(last), top[last], 5, 'volt');
+      S(svg, 'rect', { x: (mid(0) + mid(last)) / 2 - 52, y: -12, width: 104, height: 24, style: 'fill:var(--stone)' });
+      S(svg, 'text', { x: (mid(0) + mid(last)) / 2, y: 11, 'text-anchor': 'middle', class: 't-volt halo', style: 'font-size:32px;font-weight:800;letter-spacing:-1px' }, phrase(TEXT.word29, (d[last].v / d[0].v).toFixed(TEXT.digits)));
+    }
+    S(svg, 'text', { x: 980, y: 540, 'text-anchor': 'end' }, phrase(TEXT.word30, num(unit), W.money));
   },
 
-  /* 근거와 일정 배선: 근거 접점 x = 20 + i × 480(근거 3개), 모선 y = 214. 단계 접점 x = 20 + i × (1440 ÷ 단계 수), y = 326.
+  /* 목표 대비 차이(선택 레이아웃 D): 가운데가 목표, 접점 1개 = unit%. 오른쪽 보라는 충족, 왼쪽 빈 고리는 미달.
+     낮을수록 좋은 지표는 부호를 바꿔 넣어 오른쪽이 늘 좋은 쪽이 되게 하고, 출처 줄에 그 사실을 적는다 */
+  diverge(svg) {
+    const d = DATA.diverge, g = Math.min(66, 440 / d.length), CX = 640, q = 17, unit = grain(peak(d.map(r => Math.abs(r.v || 0))), 18, true);
+    S(svg, 'line', { x1: CX, y1: 14, x2: CX, y2: 24 + d.length * g, class: 'goal' }); S(svg, 'text', { x: CX, y: 2, 'text-anchor': 'middle', class: 'goal-t' }, TEXT.word31);
+    d.forEach((r, i) => {
+      const y = 24 + (i + 0.5) * g, s = r.v < 0 ? -1 : 1, k = r.v ? Math.max(1, Math.round(Math.abs(r.v) / unit)) : 0;
+      S(svg, 'text', { x: 0, y: y + 6, class: 'cat' + (s < 0 ? ' strong' : '') }, r.k);
+      for (let c = 0; c < 20; c++) [-1, 1].forEach(e => { if (e !== s || c >= k) pin(svg, CX + e * (c + 0.8) * q, y, 1.8, 'hole'); });
+      for (let c = 0; c < k; c++) pin(svg, CX + s * (c + 0.8) * q, y, 6.4, s < 0 ? 'gap' : 'volt').style.strokeWidth = 2.6;
+      S(svg, 'text', { x: CX + s * (k + 0.9) * q, y: y + 6, 'text-anchor': s < 0 ? 'end' : 'start', class: 'val strong halo' + (s < 0 || !r.v ? '' : ' t-volt') }, r.v === 0 ? TEXT.word32 : signed(r.v, '%'));
+    });
+    S(svg, 'text', { x: 1000, y: 506, 'text-anchor': 'end' }, phrase(TEXT.word33, unit));
+  },
+
+  /* 근거와 일정 배선: 첫 접점은 요청 금액, 그 옆이 근거 접점. 모선 y = 222. 단계 접점 x = 20 + i × (1440 ÷ 단계 수), y = 326.
      근거 배선이 모선에 모여 결정 접점(첫 단계)으로 내려감. 결정만 켜고 이후 단계는 빈 고리(예정) */
   steps(svg) {
     const slide = svg.closest('.slide'), cards = [...slide.querySelectorAll('.step')], evs = [...slide.querySelectorAll('.ev')];
-    const n = cards.length, p = 1440 / n, BY = 200, SY = 324;
-    const ex = i => 20 + i * 1440 / evs.length;
+    const n = cards.length, p = 1440 / n, BY = 222, SY = 324;
+    slide.querySelector('.evid')?.style.setProperty('--evs', Math.max(1, evs.length - 1));
+    const ex = i => i ? 20 + 1440 * (540 + (i - 1) * 300) / (540 + (evs.length - 1) * 300) : 20;
     evs.forEach((e, i) => { if (i) wire(svg, [[ex(i), 14], [ex(i), BY], [ex(0), BY]]); });
     wire(svg, [[ex(0), 14], [ex(0), BY]]);
     evs.forEach((e, i) => {
       if (e.classList.contains('on')) wire(svg, [[ex(i), 14], [ex(i), BY], [ex(0), BY]], 'wire-volt');
     });
     wire(svg, [[ex(0), BY], [ex(0), SY]], 'wire-volt');
-    evs.forEach((e, i) => { const o = e.classList.contains('on'); pin(svg, ex(i), 14, 11, o ? 'volt' : 'on'); if (!o) pin(svg, ex(i), BY, 6, 'on'); });
+    evs.forEach((e, i) => { const o = e.classList.contains('on'); pin(svg, ex(i), 14, o ? 16 : 11, o ? 'volt' : 'on'); if (!o) pin(svg, ex(i), BY, 6, 'on'); });
     wire(svg, [[20, SY], [20 + (n - 1) * p, SY]], 'wire-thin');
     cards.forEach((c, i) => {
       c.style.left = `calc(${80 + i * p} * var(--u))`;
@@ -839,54 +928,134 @@ const CHARTS = {
   }
 };
 
-/* 2장 판정 칸: 충족 행의 접점은 세로 배선으로 이어지고, 미충족 행에서는 배선이 직각으로 돌아감 */
-(function () {
-  const rows = [...document.querySelectorAll('.kpi tbody tr')], n = rows.length;
-  rows.forEach((tr, i) => {
-    const td = tr.querySelector('.sig'), svg = S(td, 'svg', { viewBox: '0 0 56 66', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
-    const x = 24, a = i ? 0 : 33, b = i === n - 1 ? 33 : 66;
-    if (tr.classList.contains('gap-row')) { wire(svg, [[x, a], [x, 8], [6, 8], [6, 58], [x, 58], [x, b]], 'wire-volt'); pin(svg, x, 33, 11, 'gap'); }
-    else { wire(svg, [[x, a], [x, b]], 'wire-volt'); pin(svg, x, 33, 11, 'volt'); }
+/* 2장 표와 큰 숫자: DATA.kpi에서 만든다. 행 높이 = min(66, 396 ÷ 지표 수) */
+function table() {
+  const body = document.querySelector('.kpi tbody'); if (!body || !DATA.kpi) return;
+  const K = DATA.kpi, n = K.length, H = Math.min(66, 396 / n), x = 24, m = H / 2, r = Math.min(11, H * 0.26);
+  body.closest('table').style.setProperty('--rh', H);
+  K.forEach((k, i) => {
+    const tr = document.createElement('tr'); if (k.ok === false) tr.className = 'gap-row';
+    [['', k.k], ['tg', k.t || NIL], ['num', k.v || NIL], ['sig', k.ok ? TEXT.table1 : k.ok === false ? TEXT.table2 : TEXT.table3], ['pref', '']].forEach(([c, v]) => { const td = document.createElement('td'); td.className = c; td.textContent = v; tr.appendChild(td); });
+    const ref = document.createElement('span'); ref.dataset.ref = k.ref || ''; tr.lastChild.appendChild(ref); body.appendChild(tr);
+    const svg = S(tr.querySelector('.sig'), 'svg', { viewBox: `0 0 56 ${H}`, preserveAspectRatio: 'none', 'aria-hidden': 'true' }), a = i ? 0 : m, b = i === n - 1 ? m : H, e = Math.min(8, H * 0.12);
+    // 충족 행은 배선이 곧게 지나가고, 미충족 행에서는 접점을 비켜 돌아간다
+    if (k.ok) wire(svg, [[x, a], [x, b]], 'wire-volt'); else wire(svg, [[x, i ? 0 : e], [x, e], [6, e], [6, H - e], [x, H - e], [x, i === n - 1 ? H - e : H]], 'wire-volt');
+    pin(svg, x, m, k.ok == null ? 5 : r, k.ok ? 'volt' : k.ok === false ? 'gap' : 'hole');
   });
-})();
-document.querySelectorAll('svg.ch[data-chart]').forEach(svg => { const f = CHARTS[svg.dataset.chart]; if (f) f(svg); });
+  const big = document.querySelector('.tally .n'); if (big) { big.firstChild.nodeValue = K.filter(k => k.ok).length; big.querySelector('span').textContent = '/' + n; }
+}
+
+/* 그림마다 필요한 DATA. 하나라도 없으면 그 그림만 건너뛰고 나머지 장은 그대로 그린다 */
+const NEED = { board: ['kpi', 'cover'], tally: ['kpi'], usage: ['months', 'monthly'], active: ['active'], mix: ['mix'], cost: ['months', 'unitCost'], latency: ['latency'], uptime: ['months', 'uptime'], gov: ['gov'], budget: ['budget'], diverge: ['diverge'] };
+table();
+document.querySelectorAll('svg.ch[data-chart]').forEach(svg => {
+  const id = svg.dataset.chart, f = CHARTS[id], sec = svg.closest('.slide'), h = sec.querySelector('h1, h2'), sub = sec.querySelector('.sub, .cover-sub, .close-sub');
+  svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', h.textContent + (sub ? '. ' + sub.textContent : ''));
+  if (f && (NEED[id] || []).every(k => DATA[k] != null)) f(svg);
+  /* 글자 폭을 재서 자리를 정하는 두 그림은 웹폰트가 온 뒤 다시 그린다 */
+  if (f && document.fonts && (id === 'latency' || id === 'uptime')) document.fonts.ready.then(() => { if (NEED[id].every(k => DATA[k] != null)) { svg.replaceChildren(); f(svg); } });
+});
 
 /* ============ 교차 참조 (장 순서로 계산) ============ */
 (function () {
   const slides = [...document.querySelectorAll('.slide')];
-  const pad = n => String(n).padStart(2, '0');
   const idx = {};
-  slides.forEach((s, i) => { if (s.dataset.id) idx[s.dataset.id] = i + 1; });
+  slides.forEach((s, i) => { if (s.dataset.id) idx[s.dataset.id] = s.dataset.title || s.querySelector('.kick')?.textContent || ''; });
   slides.forEach((s, i) => {
-    s.querySelectorAll('[data-ref]').forEach(e => { const p = idx[e.dataset.ref]; if (p) e.textContent = `p.${pad(p)}`; });
+    s.querySelectorAll('[data-ref]').forEach(e => { const p = idx[e.dataset.ref]; e.textContent = p || ''; });
   });
 })();
 
-/* ============ 내비게이션 ============ */
+})();
+
+/* 앞 단위가 숫자와 다른 토막에 적힌 곳까지 한 번 더 살핀다. 세로줄이 붙은 글이 없으면 아무 일도 하지 않는다. */
 (function () {
-  const slides = [...document.querySelectorAll('.slide')];
-  let cur = Math.max(0, slides.findIndex(s => s.classList.contains('active')));
-  window.showSlide = function (i) {
-    i = Math.max(0, Math.min(slides.length - 1, i | 0));
-    slides[cur].classList.remove('active');
-    slides[i].classList.add('active');
-    cur = i;
-  };
-  document.addEventListener('keydown', e => {
-    const t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); showSlide(cur + 1); }
-    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); showSlide(cur - 1); }
-    else if (e.key === 'Home') { e.preventDefault(); showSlide(0); }
-    else if (e.key === 'End') { e.preventDefault(); showSlide(slides.length - 1); }
-  });
-  const frame = document.querySelector('.sl-frame');
-  frame.addEventListener('click', e => {
-    if (e.target.closest('.sl-fs, a, button, input, select, textarea, label, [role="button"]')) return;
-    const r = frame.getBoundingClientRect();
-    showSlide(e.clientX - r.left > r.width / 2 ? cur + 1 : cur - 1);
-  });
+  const w = document.createTreeWalker(document.body, 4); let n;
+  while ((n = w.nextNode())) if (n.data.includes('|') && n.parentElement.closest('.slide') && !n.parentElement.closest('script,style')) { const s = window.lead1(n.data); if (s !== n.data) n.data = s; }
+})();
+/* 이름이나 단위가 길어 글자가 여백선이나 판의 가장자리를 넘거나 옆 글자와 부딪히면 그 글자만 줄인다.
+   다 줄여도 모자라면 두 줄로 나누고, 여백선을 넘은 글자는 안쪽으로 민다.
+   16px보다 작게(1600px 화면 기준), 그리고 원래 크기의 0.7배보다 작게는 줄이지 않는다. 부딪히지 않으면 아무 일도 하지 않는다. */
+(function () {
+  const EDGE = 0.95, SKIP = '.cover';
+  function fit() {
+    document.querySelectorAll('.slide').forEach(slide => { const old = slide.getAttribute('style'); slide.style.transition = 'none'; slide.style.visibility = 'visible'; one(slide); if (old === null) slide.removeAttribute('style'); else slide.setAttribute('style', old); });
+  }
+  function one(slide) {
+      if (SKIP && slide.matches(SKIP)) return;
+      const F = slide.getBoundingClientRect(), U = F.width / 1600; if (!F.width) return;
+      const plates = [...slide.querySelectorAll('svg rect')].filter(e => { const c = getComputedStyle(e); return !e.closest('defs,pattern,mask,clipPath') && (c.stroke !== 'none' || c.fill !== 'none' && +c.fillOpacity > 0.05 && +c.opacity > 0.05); });
+      for (let turn = 0; turn < 4; turn++) {
+        const seen = new Map(), w = document.createTreeWalker(slide, 4); let n;
+        while ((n = w.nextNode())) {
+          const p = n.parentElement; if (!n.data.trim() || p.closest('script,style,title,desc,defs,h1,h2')) continue;
+          const e = p.closest('svg text') || p, g = document.createRange(); if (seen.has(e)) continue; g.selectNodeContents(e); const q = g.getBoundingClientRect(), c = getComputedStyle(e), m = e.getScreenCTM && e.getScreenCTM();
+          if (!q.width || c.visibility === 'hidden' || +c.opacity === 0 || m && Math.abs(m.b) > 0.02 || !m && q.height > parseFloat(c.fontSize) * 1.9) continue;
+          const a = m ? c.textAnchor : /right|end/.test(c.textAlign) || Math.abs(e.parentElement.getBoundingClientRect().right - q.right) < 2 && getComputedStyle(e.parentElement).justifyContent === 'space-between' && e.previousElementSibling ? 'end' : c.textAlign === 'center' ? 'middle' : 'start';
+          const now = parseFloat(c.fontSize) * (m ? m.a : 1) / U, floor = Math.min(1, Math.max(0.7 * (e.fitFrom || (e.fitFrom = now)), Math.min(16, now)) / now), k = q.height * 0.18;
+          seen.set(e, { e, m, a, floor, l: q.left, r: q.right, t: q.top + k, b: q.bottom - k, w: q.width, s: 1, now, need: 1 });
+        }
+        const T = [...seen.values()], cut = (x, room) => { x.need = Math.min(x.need, room / x.w); x.s = Math.min(x.s, Math.max(x.floor, room / x.w)); };
+        const L = F.left + F.width * 0.038, R = F.left + F.width * EDGE, within = (x, l, r) => cut(x, x.a === 'end' ? x.r - l : x.a === 'middle' ? 2 * Math.min((x.l + x.r) / 2 - l, r - (x.l + x.r) / 2) : r - x.l);
+        T.forEach(x => {
+          if (x.r > R + 2 && x.l < R || x.l < L - 2 && x.r > L) within(x, L, R);
+          const at = x.a === 'end' ? x.r - 1 : x.a === 'middle' ? (x.l + x.r) / 2 : x.l + 1, mid = (x.t + x.b) / 2;
+          plates.forEach(e => { const q = e.getBoundingClientRect(); if (q.width < 24 * U || q.height < 12 * U || at < q.left || at > q.right || mid < q.top || mid > q.bottom || x.l >= q.left - 3 && x.r <= q.right + 3) return; within(x, q.left + 4 * U, q.right - 4 * U); });
+        });
+        T.forEach((x, i) => T.slice(i + 1).forEach(y => {
+          if (x.e.contains(y.e) || y.e.contains(x.e)) return;
+          const W = Math.min(x.r, y.r) - Math.max(x.l, y.l), h = Math.min(x.b, y.b) - Math.max(x.t, y.t); if (W < 2 || h < 2 || h < 0.4 * Math.min(x.b - x.t, y.b - y.t)) return;
+          const [l, r] = x.l <= y.l ? [x, y] : [y, x], gap = 6 * U;
+          if (l.a === 'start' && r.a === 'start') cut(l, r.l - gap - l.l);
+          else if (l.a === 'end' && r.a === 'end') cut(r, r.r - gap - l.r);
+          else if (l.a !== 'end' || r.a !== 'start') { const s = (l.w + r.w - (W + gap) * (l.a === 'middle' || r.a === 'middle' ? 2 : 1)) / (l.w + r.w); cut(l, l.w * s); cut(r, r.w * s); }
+        }));
+        const work = T.filter(x => x.s < 0.995 || x.need < 0.97); if (!work.length) return;
+        work.forEach(x => {
+          const push = (x.r > R + 2 ? R - x.r : x.l < L - 2 ? L - x.l : 0) / U, word = x.e.textContent.trim();
+          if (x.need < x.floor * 0.97 && x.s > 0.97) {
+            if (!x.e.fitCut && x.need > 0.3 && word.length > 5 && !x.e.childElementCount && !/^[\d.,+−%\s-]+$/.test(word)) {
+              x.e.fitCut = 1; const half = word.length / 2, gaps = breaks(word).filter(i => i > 1 && Math.abs(i - half) < half * 0.6).sort((a, b) => Math.abs(a - half) - Math.abs(b - half)), at = gaps.length ? gaps[0] : Math.ceil(half), rows = [word.slice(0, at), word.slice(at).trim()];
+              if (x.m) { const cx = x.e.getAttribute('x') || 0; x.e.textContent = ''; rows.forEach((s, i) => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); p.setAttribute('x', cx); p.setAttribute('dy', i ? '1.08em' : '-0.54em'); p.textContent = s; x.e.append(p); }); }
+              else { x.e.style.whiteSpace = 'pre-line'; x.e.style.lineHeight = '1.15'; x.e.textContent = rows.join('\n'); }
+              return;
+            }
+            if (push && Math.abs(push) < 90 && !x.e.fitPush) { x.e.fitPush = 1; if (x.m) x.e.setAttribute('transform', `translate(${push * U / x.m.a} 0) ${x.e.getAttribute('transform') || ''}`); else x.e.style.translate = push / 16 + 'cqw 0'; }
+            return;
+          }
+          if (!x.m) { x.e.style.fontSize = x.now * x.s / 16 + 'cqw'; return; }
+          const o = x.e.getBBox(), px = x.a === 'end' ? o.x + o.width : x.a === 'middle' ? o.x + o.width / 2 : o.x, py = o.y + o.height * 0.78;
+          x.e.setAttribute('transform', `${x.e.getAttribute('transform') || ''} translate(${px * (1 - x.s)} ${py * (1 - x.s)}) scale(${x.s})`);
+        });
+      }
+  }
+  const run = () => requestAnimationFrame(fit); document.readyState === 'complete' ? run() : addEventListener('load', run); if (document.fonts) document.fonts.ready.then(run); window.fitIn = fit;
+})();
+/* 띄어쓰기가 없는 일본어와 중국어는 낱말 경계에서 나눈다. 구두점은 앞 토막에, 단위는 앞 숫자에 붙인다. */
+function breaks(word) {
+  if (/[\u3040-\u30ff\u3400-\u9fff]/.test(word) && window.Intl && Intl.Segmenter) return [...new Intl.Segmenter(document.documentElement.lang || 'ja', { granularity: 'word' }).segment(word)].filter(p => p.index && !/^[\s、。，．,.!?）)」』】％%・ー〜~:：]/.test(p.segment) && !/[\d（(「『【$¥£€・]$/.test(word.slice(0, p.index))).map(p => p.index);
+  return [...word].map((c, i) => c === ' ' ? i : -1);
+}
+/* 항목이 많거나 값이 커서 글자가 화면을 넘으면 그 그림이나 묶음만 줄여 화면 안에 둔다. 넘지 않으면 아무 일도 하지 않는다. */
+(function () {
+  function texts(box) { const out = [], w = document.createTreeWalker(box, 4); let n; while ((n = w.nextNode())) { if (!n.data.trim() || n.parentElement.closest('script,style,title,desc,defs')) continue; const g = document.createRange(); g.selectNodeContents(n); const q = g.getBoundingClientRect(); if (q.width) out.push([n, q]); } return out; }
+  function keep() {
+    document.querySelectorAll('.slide').forEach(slide => {
+      for (let turn = 0; turn < 3; turn++) {
+        const F = slide.getBoundingClientRect(); if (!F.width) return;
+        const off = q => Math.max(F.left - q.left, q.right - F.right, F.top - q.top, q.bottom - F.bottom) > 1, homes = new Set();
+        texts(slide).forEach(([n, q]) => { if (!off(q)) return; let e = n.parentElement.ownerSVGElement || n.parentElement; if (!n.parentElement.ownerSVGElement) while (e.parentElement !== slide && !e.parentElement.matches('[data-hd="body"]') && !e.parentElement.querySelector(':scope > svg')) e = e.parentElement; homes.add(e); });
+        if (!homes.size) return;
+        homes.forEach(e => {
+          const list = texts(e).map(t => t[1]), l = Math.min(...list.map(q => q.left)), r = Math.max(...list.map(q => q.right)), t = Math.min(...list.map(q => q.top)), b = Math.max(...list.map(q => q.bottom));
+          const L = F.left + F.width * 0.02, R = F.right - F.width * 0.02, T = F.top + F.height * 0.02, D = F.bottom - F.height * 0.05, s = Math.min(1, (R - L) / (r - l), (D - Math.max(T, Math.min(t, F.top + F.height * 0.3))) / (b - t));
+          const x = Math.max(L, Math.min(l, R - (r - l) * s)), y = Math.max(T, Math.min(t, D - (b - t) * s)), o = e.getBoundingClientRect(), old = getComputedStyle(e).transform;
+          e.style.transformOrigin = '0 0'; e.style.transform = `translate(${(x - o.left - (l - o.left) * s) / F.width * 100}cqw, ${(y - o.top - (t - o.top) * s) / F.width * 100}cqw) scale(${s})` + (old === 'none' ? '' : ' ' + old);
+        });
+      }
+    });
+  }
+  const run = () => requestAnimationFrame(keep); document.readyState === 'complete' ? run() : addEventListener('load', run); if (document.fonts) document.fonts.ready.then(run); window.keepIn = keep;
 })();
 </script>
 <!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
@@ -1038,6 +1207,7 @@ document.querySelectorAll('svg.ch[data-chart]').forEach(svg => { const f = CHART
       if (W.scrollY !== y) W.scrollTo(0, y);
     }
     mark(s, true);
+    setTimeout(tidy, 0);
   }
   function onIO(entries) {
     entries.forEach(function (en) {
@@ -1120,20 +1290,49 @@ document.querySelectorAll('svg.ch[data-chart]').forEach(svg => { const f = CHART
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
-  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 위아래 화살표, 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
   W.addEventListener('keydown', function (e) {
     if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
     var k = e.key, n = slides().length, t = e.target;
-    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
-    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
-    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
-    else if (k === 'PageUp' || k === ' ') step(-1);
+    if ((k === ' ' || k === 'Enter') && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End|Enter)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === 'ArrowDown' || k === 'Enter' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === 'ArrowUp' || k === ' ') step(-1);
     else if (k === 'Home') presGo(0);
     else if (k === 'End') presGo(n - 1);
     else return;
     e.preventDefault(); e.stopImmediatePropagation();
     show(); setTimeout(sync, 400);
   }, true);
+  /* 발표 모드의 마우스, 터치, 리모컨. 템플릿 리스너보다 앞선다. 왼쪽 4분의 1을 누르면 이전, 나머지는 다음이다. */
+  function presenting(t) { return !scrollOn && frame && !(t && t.closest && t.closest('.sl-nav')); }
+  function hot(t) {
+    if (!t || !t.closest) return false;
+    if (t.closest('a, button, input, select, textarea, label, summary, [role="button"], [data-go], [contenteditable="true"]')) return true;
+    return getComputedStyle(t).cursor === 'pointer';
+  }
+  W.addEventListener('click', function (e) {
+    if (!e.isTrusted || !presenting(e.target) || hot(e.target)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    moved = true;
+    var r = frame.getBoundingClientRect();
+    step(e.clientX < r.left + r.width * 0.25 ? -1 : 1); show();
+  }, true);
+  var wheelAt = 0, touch = null;
+  W.addEventListener('wheel', function (e) {
+    if (!presenting(e.target) || e.ctrlKey || Math.abs(e.deltaY) < 8) return;
+    e.stopImmediatePropagation();
+    if (Date.now() - wheelAt < 450) return;
+    wheelAt = Date.now(); moved = true; step(e.deltaY > 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
+  W.addEventListener('touchstart', function (e) { touch = presenting(e.target) && e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { capture: true, passive: true });
+  W.addEventListener('touchend', function (e) {
+    if (!touch) return;
+    var x = e.changedTouches[0].clientX - touch[0], y = e.changedTouches[0].clientY - touch[1];
+    touch = null;
+    if (Math.abs(x) < 50 || Math.abs(x) < Math.abs(y) * 1.5) return;
+    moved = true; step(x < 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });
@@ -1144,6 +1343,60 @@ document.querySelectorAll('svg.ch[data-chart]').forEach(svg => { const f = CHART
     if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
     if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
   });
+
+  /* 화면 낭독기. 장마다 번호와 제목을 읽고, 이름 없는 차트에는 장 제목과 차트 속 글자를 이름으로 붙인다. */
+  function name() {
+    var l = slides();
+    l.forEach(function (s, i) {
+      var h = s.querySelector('h1, h2, [data-hd="title"]');
+      var title = (h ? h.innerText || h.textContent : s.getAttribute('data-title') || '').replace(/\s+/g, ' ').trim();
+      s.setAttribute('role', 'group');
+      s.setAttribute('aria-roledescription', window.slWord.slide);
+      if (!s.hasAttribute('aria-label') && !s.hasAttribute('aria-labelledby')) s.setAttribute('aria-label', (i + 1) + ' / ' + l.length + (title ? ', ' + title : ''));
+      var W0 = s.clientWidth * s.clientHeight;
+      Array.prototype.forEach.call(s.querySelectorAll('svg'), function (g) {
+        if (g.closest('[role="img"]') || (g.parentElement && g.parentElement.closest('svg'))) return;
+        var words = Array.prototype.map.call(g.querySelectorAll('text'), function (t) { return t.textContent.trim(); }).filter(Boolean);
+        var r = g.getBoundingClientRect();
+        if (words.length < 3 || r.width * r.height < W0 * 0.03) { if (!words.length && !g.hasAttribute('aria-label')) g.setAttribute('aria-hidden', 'true'); return; }
+        if (g.hasAttribute('aria-label') || g.closest('[aria-hidden="true"]') && g.closest('[aria-hidden="true"]') !== g) return;
+        g.removeAttribute('aria-hidden');
+        g.setAttribute('role', 'img');
+        g.setAttribute('aria-label', (title ? title + '. ' : '') + window.slWord.chart + words.join(', ').slice(0, 600));
+      });
+    });
+  }
+  W.addEventListener('load', function () { setTimeout(name, 0); });
+  /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  function fitTitles() {
+    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    slides().forEach(function (s) {
+      if (s.hasAttribute('data-hd-skip')) return;
+      var h = s.querySelector('[data-hd="title"]');
+      if (!h || !h.getClientRects().length) return;
+      var under = [s.querySelector('[data-hd="sub"]'), s.querySelector('[data-hd="body"]')].filter(function (e) {
+        return e && e.getClientRects().length && e.textContent.trim();
+      })[0];
+      var S = s.getBoundingClientRect(), W = S.width;
+      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      function bad() {
+        var b = box(h);
+        if (b.right > S.right - pad + 2) return true;
+        return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
+      }
+      if (!bad()) return;
+      var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
+      h.style.whiteSpace = 'normal';
+      h.style.lineHeight = '1.2';
+      h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
+      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+    });
+  }
+  function tidy() { try { fitTitles(); name(); } catch (e) {} }
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });
+  W.addEventListener('beforeprint', function () { setTimeout(fitTitles, 0); });
 
   function sync() {
     var l = scrollOn ? list : slides(), c = 0;

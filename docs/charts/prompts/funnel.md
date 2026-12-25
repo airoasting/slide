@@ -75,13 +75,15 @@
   - {}에서 빠짐
   - 가는 띠는 실제 수
   - 남은 몫
+  - 단계
   - 막대마다 앞 {}가 {}%
   - 막대마다 앞 {}이 {}%
+  - 막대마다 앞 단계가 100%
   - 막대에 못 적은 빠진 수: {} {}
-  - 실제 {}
+  - 실제 수
   - 앞 {}에서 빠진 몫
+  - 앞 단계에서 빠진 몫
   - 오른쪽 띠는 실제 수
-  - 인원
   - 출처
   - 통과율
 - 이 밖에 그리는 코드 안의 따옴표에 든 한글(자료 없음, 확인 필요, 목표, 평균, 기타 등)도 내 데이터에서 나올 만하면 words에 더한다. 완성 HTML을 열어 볼 수 있으면 브라우저 콘솔의 "words에 없는 말"이 비었는지 보고, 남은 말을 더한다.
@@ -148,7 +150,7 @@ body { margin: 0; padding: clamp(0px, 3vw, 32px); background: #fff; }
 const spec = {
   encoding: {"label":"단계","value":"인원"},
   options: {"unit":"명","highlight":"서류 합격"},
-  card: {"title":"하반기 공채 단계별 인원","subtitle":"2026년 하반기 신입 공채(명)","takeaway":"서류 심사가 통과율 25.8%로 단계 가운데 가장 큰 병목임","source":"가상 데이터","key":"25.8%"},
+  card: {"title":"하반기 공채 단계별 인원","subtitle":"2026년 하반기 신입 공채(명)","takeaway":"서류 심사 통과율이 25.8%로 다섯 단계 가운데 가장 낮음","source":"가상 데이터","key":"25.8%"},
   data: [
     {"단계":"지원","인원":2400},
     {"단계":"서류 합격","인원":620},
@@ -328,7 +330,7 @@ function funnel(c) {
   const step = (h - 22) / rows.length, bh = Math.min(34, step * (slim ? .46 : .56)), grew = v.some((q, i) => i && q != null && v[i - 1] != null && q > v[i - 1]), px = w - side + 8, abs = scale(0, most, slim ? left : px, slim ? w - right : w);
   c.key(['sand', '남은 몫'], ['hatch', '앞 단계에서 빠진 몫'], ['note', '막대마다 앞 단계가 100%'], ['note', `${slim ? '가는 띠' : '오른쪽 띠'}는 실제 수`], grew && ['note', '앞 단계보다 늘어난 곳은 통과율을 내지 않음']);
   const rateOf = i => !i || v[i] == null ? null : v[i - 1] ? v[i] > v[i - 1] ? null : v[i] / v[i - 1] * 100 : null;
-  let out = text(slim ? w : w - side - 14, 8, '통과율', { size: 12, weight: 700, at: 'end', fill: K.sub }) + (slim ? '' : text(px, 8, `실제 ${u.trim() === '명' ? '인원' : '수'}`, { size: 12, weight: 700, fill: K.sub }));
+  let out = text(slim ? w : w - side - 14, 8, '통과율', { size: 12, weight: 700, at: 'end', fill: K.sub }) + (slim ? '' : text(px, 8, '실제 수', { size: 12, weight: 700, fill: K.sub }));
   const hid = [];
   rows.forEach((r, i) => {
     const y = 22 + step * (i + .5) - (slim ? 4 : 0), on = hot(c, r[e.label]), before = i ? v[i - 1] : null, rate = rateOf(i), n = num(v[i], u), pen = on ? 'var(--sc-on-red)' : K.ink, lost = before == null || v[i] == null ? null : before - v[i];

@@ -1,9 +1,10 @@
 <!DOCTYPE html>
+<!-- 직접 고칠 때: 글은 화면에 보이는 문장을 찾아 바꾼다. 제목은 40자까지다. 차트는 숫자와 그림을 함께 바꿔야 하므로 AI에게 맡긴다. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IR 로드쇼 - AI ROASTING</title>
+<title>투자 유치 설명회 발표</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
   :root {
@@ -17,9 +18,9 @@
     --coral: #E8503A;      /* 결론 눈금. 도형에만 쓴다 */
     --coral-ink: #B4301C;  /* 밝은 바탕 위 결론 글자 */
     --coral-lift: #FF917C; /* 가지색 바탕 위 결론 글자 */
-    --f-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --f-sans: 'Pretendard Variable', Pretendard, SL Malgun, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { padding: 0; margin: 0; box-sizing: border-box; }
   html, body { background: #1A0E22; }
   body { font-family: var(--f-sans); color: var(--aubergine); word-break: keep-all; -webkit-font-smoothing: antialiased; }
   .sl-frame { background: var(--lilac); }
@@ -34,24 +35,24 @@
   .agenda, .ledger, .hc, .col, .q, .top, .src, .slide svg text { font-variant-numeric: tabular-nums; }
 
   /* 상단 크롬 */
-  .top { position: absolute; top: 3.4cqh; left: 5cqw; right: 5cqw; display: flex; justify-content: space-between; align-items: center; font-size: 0.95cqw; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; }
+  .top { position: absolute; top: 3.4cqh; left: 5cqw; right: 5cqw; display: flex; justify-content: space-between; align-items: center; font-size: 1cqw; letter-spacing: .06em; font-weight: 500; }
   .top .kick { display: flex; align-items: center; gap: 1.2cqw; }
   .top .kick b { font-weight: 700; }
   .top .meta { color: var(--fg2); }
 
   /* 하단 크롬: 출처. 슬라이드 안에는 진행 레일이나 장 번호를 두지 않는다 */
-  .src { position: absolute; left: 5cqw; right: 5cqw; bottom: 8.2cqh; font-size: 0.75cqw; font-weight: 400; letter-spacing: .02em; color: var(--fg2); }
+  .src { position: absolute; left: 5cqw; right: 5cqw; bottom: 4.6cqh; font-size: .9cqw; font-weight: 400; letter-spacing: .02em; color: var(--fg2); }
 
   /* 본문 영역과 제목 */
   .body { position: absolute; top: 10.5cqh; left: 5cqw; right: 5cqw; bottom: 13cqh; }
-  /* 콘텐츠 장: 헤더 블록 높이(--hd-h)를 고정해 본문 시작선(30.2cqh)과 끝선(87cqh)이 모든 장에서 같음 */
-  .body.hdb { top: 7.4cqh; --hd-h: 22.8cqh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--hd-h) minmax(0, 1fr); }
+  /* 콘텐츠 장: 헤더 블록 높이(--hd-h)를 고정해 본문 시작선(25.4cqh)과 끝선(87cqh)이 모든 장에서 같음 */
+  .body.hdb { bottom: 10.6cqh; top: 7.4cqh; --hd-h: 18cqh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--hd-h) minmax(0, 1fr); }
   .hd { min-height: 0; display: flex; flex-direction: column; padding-bottom: 5.1cqh; }
   .hd .sub { margin-top: auto; white-space: nowrap; }
   .cnt { position: relative; min-height: 0; }
   .hl { font-weight: 900; font-size: 2.95cqw; line-height: 1.1; letter-spacing: -0.045em; }
   .sub { font-size: 1.5cqw; line-height: 1.45; color: var(--fg); font-weight: 700; letter-spacing: -0.015em; }
-  .cap { font-size: 0.95cqw; letter-spacing: .04em; font-weight: 500; color: var(--fg2); }
+  .cap { font-size: 1cqw; letter-spacing: .04em; font-weight: 500; color: var(--fg2); }
   .caprow { display: flex; justify-content: space-between; gap: 2cqw; }
 
   /* 시그니처 1: 눈금. 스크립트가 .tk의 --n(눈금 수)을 읽어 SVG로 찍는다. 폭 = --n × --u(눈금 간격).
@@ -66,7 +67,6 @@
   .rec { display: block; color: var(--aubergine); }
   .tape { --fg: var(--aubergine); --fg2: var(--haze); --line: var(--seam); --hit: var(--coral-ink); position: relative; background: var(--slip); color: var(--aubergine); border-top: 1px solid var(--seam); border-bottom: 1px solid var(--seam); }
   .night .tape { border-color: var(--slip); }
-  .feed { position: absolute; left: 0; right: 0; bottom: 1.7cqh; height: 3.9cqh; padding: .75cqh 0; }
 
   /* 띠 조각: 각진 종이. 오른쪽 끝만 톱니칼로 끊은 자국이 있고, 안쪽 칸은 절취선으로 나눈다 */
   .slip { --fg: var(--aubergine); --fg2: var(--haze); --line: var(--seam); --hit: var(--coral-ink); position: relative; background: var(--slip); color: var(--aubergine); margin-right: .5cqw; }
@@ -78,9 +78,14 @@
   /* 이름 길이별 크기: JS가 글자 수를 세어 붙임. 3자 이하 기본 17.5cqw, 4~5자 wm-m 11cqw, 6자 이상 wm-l 7.5cqw 2줄 */
   .wordmark.wm-m { font-size: 11cqw; letter-spacing: -0.05em; top: 20cqh; }
   .wordmark.wm-l { font-size: 7.5cqw; line-height: 1; letter-spacing: -0.04em; white-space: normal; overflow-wrap: anywhere; width: 46cqw; top: 14cqh; }
+  .wordmark.wm-x { font-size: 4.4cqw; line-height: 1.12; letter-spacing: -0.04em; white-space: normal; width: 46cqw; top: 16cqh; } /* 13자 이상 */
+  /* 회사 이름을 비우면 제목이 왼쪽 위 자리를 채움 */
   .cover-txt { position: absolute; left: 54.6cqw; right: 5cqw; bottom: 58.4cqh; }
-  .cover-h { margin-top: 1.6cqh; font-weight: 900; font-size: 3.2cqw; line-height: 1.2; letter-spacing: -0.045em; }
+  .cover-h { margin-top: 1.4cqh; font-weight: 900; font-size: 3.3cqw; white-space: nowrap; line-height: 1.2; letter-spacing: -0.045em; }
   .cover-sub { margin-top: 1.2cqh; font-size: 1.35cqw; line-height: 1.45; font-weight: 500; color: var(--fg2); }
+  .wordmark:empty, .kick .co:empty { display: none; }
+  .wordmark:empty + .cover-txt, .top + .cover-txt { left: 5cqw; bottom: 57.5cqh; }
+  .wordmark:empty + .cover-txt .cover-h, .top + .cover-txt .cover-h { font-size: 5.2cqw; line-height: 1.14; }
   .cover-tape { position: absolute; left: 0; right: 0; top: 46cqh; height: 22cqh; padding: 2.6cqh 0; }
   .cover-key { position: absolute; left: 5cqw; right: 5cqw; top: 70cqh; }
   .cover-figs { position: absolute; left: 5cqw; right: 5cqw; top: 76.4cqh; display: grid; grid-template-columns: 1fr 1fr 1fr .82fr; }
@@ -88,7 +93,7 @@
   .cfig:first-child { padding-left: 0; border-left: 0; }
   .cfig .v { font-weight: 800; font-size: 4.6cqw; line-height: 1.1; letter-spacing: -.03em; margin-top: .6cqh; }
   .cfig .v small { font-size: 1.5cqw; letter-spacing: 0; margin-left: .3cqw; }
-  .cfig .lab { font-size: 1.1cqw; font-weight: 600; }
+  .cfig .lab { font-size: 1.125cqw; font-weight: 600; }
   .cfig.hit .v { color: var(--hit); }
   .cfig.end { display: flex; flex-direction: column; justify-content: space-between; padding-bottom: .6cqh; }
   .cfig.end b { display: block; font-size: 1.25cqw; font-weight: 700; margin-top: .6cqh; }
@@ -97,107 +102,107 @@
   .sum-grid { display: grid; grid-template-columns: 31.25cqw 1fr; gap: 5cqw; height: 100%; }
   .sum-left { display: flex; flex-direction: column; justify-content: space-between; }
   .sum-big { display: flex; align-items: flex-end; justify-content: space-between; margin-top: .6cqh; }
-  .sum-big .n { font-weight: 800; font-size: 6.4cqw; line-height: 1; letter-spacing: -.04em; color: var(--hit); }
+  .sum-big .n { font-weight: 800; font-size: 6.4cqw; line-height: 1; letter-spacing: -.04em; color: var(--hit); white-space: nowrap; }
   .sum-big .n small { font-size: 1.5cqw; margin-left: .3cqw; letter-spacing: 0; }
-  .sum-big .from { font-size: 1.1cqw; line-height: 1.5; text-align: right; padding-bottom: .6cqh; }
+  .sum-big .from { font-size: 1.125cqw; line-height: 1.5; text-align: right; padding-bottom: .6cqh; }
   .roll { --u: .625cqw; margin-top: 1.8cqh; display: grid; gap: .8cqh; }
   .roll .r { display: flex; align-items: center; gap: .7cqw; }
   .roll .t { display: flex; height: 5.4cqh; padding: .7cqh 0; background: var(--slip); border: 1px solid var(--seam); border-width: 1px 0; }
-  .sum-note p { font-size: 1.12cqw; line-height: 1.6; color: var(--fg2); }
+  .sum-note p { font-size: 1.15cqw; line-height: 1.6; color: var(--fg2); }
   .sum-note p + p { margin-top: .5cqh; }
   .sum-note em { font-style: normal; color: var(--fg); font-weight: 700; }
   .agenda { width: 100%; height: 100%; border-collapse: collapse; }
-  .agenda th { text-align: left; color: var(--fg2); font-weight: 500; font-size: 0.95cqw; letter-spacing: .04em; padding: 1.2cqh 0; }
+  .agenda th { text-align: left; color: var(--fg2); font-weight: 500; font-size: 1cqw; letter-spacing: .04em; padding: 1.2cqh 0; }
   .agenda th:first-child, .agenda td:first-child { padding-left: 1.6cqw; }
   .agenda th:last-child, .agenda td:last-child { padding-right: 1.4cqw; }
   .agenda td { border-top: .14cqw dashed var(--line); vertical-align: middle; }
-  .agenda .no { font-size: 1.1cqw; color: var(--fg2); width: 5cqw; font-weight: 700; }
+  .agenda .no { font-size: 1.125cqw; color: var(--fg2); width: 5cqw; font-weight: 700; }
   .agenda .what { font-size: 1.7cqw; font-weight: 700; letter-spacing: -.02em; }
-  .agenda .lead { color: var(--fg2); font-size: 1.1cqw; margin-top: .3cqh; }
+  .agenda .lead { color: var(--fg2); font-size: 1.125cqw; margin-top: .3cqh; }
   .agenda .fig { text-align: right; font-weight: 700; font-size: 3.4cqw; letter-spacing: -.02em; }
-  .agenda .fig small { font-size: 1.1cqw; margin-left: .2cqw; letter-spacing: 0; color: var(--fg2); }
-  .agenda .st { text-align: right; width: 8cqw; font-size: 1.05cqw; font-weight: 600; color: var(--fg2); }
+  .agenda .fig small { font-size: 1.125cqw; margin-left: .2cqw; letter-spacing: 0; color: var(--fg2); }
+  .agenda .st { text-align: right; width: 8cqw; font-size: 1.125cqw; font-weight: 600; color: var(--fg2); }
   .agenda .st.ok { color: var(--fg); font-weight: 700; }
   .agenda tr.go { --fg: var(--lilac); --fg2: var(--mist); background: var(--aubergine); color: var(--lilac); }
   .agenda tr.go td { border-top-color: var(--aubergine); }
 
   /* 03 문제: 테이프의 빈 구간 140눈금 = 정지 140시간 */
-  .halt { --u: .46875cqw; margin: 0 -5cqw; height: 21cqh; display: flex; overflow: hidden; }
+  .halt { margin: 0 -5cqw; height: 22.4cqh; display: flex; overflow: hidden; }
   .halt .run { height: 100%; padding: 2.4cqh 0; flex: none; overflow: hidden; }
+  .halt .run .rec { color: var(--seam); opacity: .45; } /* 가동 구간은 배경이다. 140시간보다 먼저 보이지 않게 옅게 둔다 */
   .halt .run.l { width: 5cqw; display: flex; justify-content: flex-end; }
   .halt .run.r { flex: 1; }
-  .halt .hole { position: relative; width: calc(140 * var(--u)); flex: none; }
+  .halt .hole { position: relative; width: 65.6cqw; flex: none; }
   .halt .hole .n { position: absolute; left: 1.4cqw; top: 1.6cqh; font-weight: 900; font-size: 8cqw; line-height: 1; letter-spacing: -.045em; color: var(--hit); }
   .halt .hole .n small { font-size: 3cqw; font-weight: 800; letter-spacing: -.03em; margin-left: .4cqw; }
   .halt .hole .cap { position: absolute; right: 1.4cqw; top: 3cqh; text-align: right; line-height: 1.7; }
   .halt .hole .cap b { display: block; font-size: 1.2cqw; font-weight: 700; color: var(--fg); letter-spacing: 0; }
   .halt .hole .tk { position: absolute; left: 0; bottom: 0; height: 3.4cqh; }
-  .prob-grid { display: grid; grid-template-columns: 29cqw minmax(0, 1fr); gap: 5cqw; margin-top: 4cqh; height: 31.6cqh; }
+  .prob-grid { display: grid; grid-template-columns: 29cqw minmax(0, 1fr); gap: 5cqw; margin-top: 4.2cqh; height: 34.6cqh; }
   .ledger { display: grid; grid-template-rows: 1fr 1fr 1.15fr; }
   .ledger .t { display: grid; grid-template-columns: 1.8cqw 1fr auto; align-items: center; padding: 0 1.4cqw; font-size: 1.15cqw; font-weight: 600; }
   .ledger .t b { font-size: 2.5cqw; font-weight: 800; letter-spacing: -.02em; }
-  .ledger .t b small { font-size: 1.1cqw; margin-left: .2cqw; letter-spacing: 0; }
+  .ledger .t b small { font-size: 1.125cqw; margin-left: .2cqw; letter-spacing: 0; }
   .ledger .t.res { border-top: .2cqw solid var(--fg); font-weight: 700; }
   .ledger .t.res b { font-size: 3.2cqw; }
-  .qrows { margin-top: 1.4cqh; display: grid; gap: .9cqh; }
-  .q { display: flex; align-items: center; gap: .5cqw; height: 3.9cqh; }
-  .q span { width: 5cqw; font-size: 1.05cqw; font-weight: 600; }
-  .q i { --n: 8; --u: .9cqw; --w: 34; width: 7.2cqw; height: 100%; }
-  .q i.f, .key i.f { padding: .5cqh 0; background: var(--slip); border: 1px solid var(--faint); }
-  .q i.o, .key i.o { border: .14cqw dashed var(--fg2); }
-  .q b { margin-left: .6cqw; font-size: 1.4cqw; font-weight: 800; }
-  .key { display: flex; gap: 2.4cqw; margin-top: 1.6cqh; font-size: 1.05cqw; font-weight: 600; }
+  .hits-n { display: flex; align-items: center; gap: 1.8cqw; margin-top: 1.4cqh; font-size: 1.5cqw; line-height: 1.4; font-weight: 700; }
+  .hits-n b { font-size: 7cqw; line-height: 1; font-weight: 900; letter-spacing: -.045em; color: var(--coral-ink); white-space: nowrap; }
+  .hits-n b small { font-size: 2.2cqw; margin-left: .5cqw; letter-spacing: 0; }
+  .pay text { paint-order: stroke; stroke: var(--slip); stroke-width: 7px; stroke-linejoin: round; } /* 점선과 눈금이 글자를 지나지 않게 */
+  .hits { display: flex; gap: .4cqw; height: 6.4cqh; margin-top: 1.8cqh; }
+  .hits i { --n: 4; --w: 34; flex: 1 1 0; width: auto; min-width: 0; height: 100%; }
+  .hits i.f, .key i.f { padding: .5cqh 0; background: var(--slip); border: 1px solid var(--faint); }
+  .hits i.o, .key i.o { border: .14cqw dashed var(--fg2); }
+  .key { display: flex; gap: 2.4cqw; margin-top: 1.6cqh; font-size: 1.125cqw; font-weight: 600; }
   .key span { display: inline-flex; align-items: center; gap: .6cqw; }
   .key i { --n: 4; --u: .6cqw; width: 2.4cqw; height: 1.9cqh; padding: 0 !important; }
-  .insight { margin-top: 1.5cqh; font-size: 1.3cqw; line-height: 1.5; font-weight: 700; letter-spacing: -.01em; }
 
   /* 04 트랙션: 세워 놓은 띠, 1눈금 = 1억 원 */
   .tr-grid { display: grid; grid-template-columns: 1fr 25cqw; gap: 4cqw; height: 100%; }
-  .stand { position: relative; --u: .694444cqh; margin: 7.3cqh 0 0 2.4cqw; height: calc(64 * var(--u)); display: grid; grid-template-columns: repeat(7, 1fr); gap: 2.4cqw; align-items: end; padding: 0 1cqw; }
+  .stand { position: relative; --u: .78cqh; margin: 7.6cqh 0 0 2.4cqw; height: 50cqh; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2.4cqw; align-items: end; padding: 0 1cqw; }
   .stand::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; border-top: .14cqw solid var(--fg); }
   .stand .lv { position: absolute; left: 0; right: 0; bottom: calc(var(--v) * var(--u)); border-top: 1px dashed var(--line); }
-  .stand .lv span { position: absolute; right: 100%; margin-right: .5cqw; top: -1.2cqh; font-size: 0.95cqw; font-weight: 600; color: var(--fg2); }
+  .stand .lv span { position: absolute; right: 100%; margin-right: .5cqw; top: -1.2cqh; font-size: 1cqw; font-weight: 600; color: var(--fg2); }
   .col { position: relative; background: var(--slip); box-shadow: 0 0 0 1px var(--seam); padding: 0 .5cqw; }
-  .col b { position: absolute; bottom: 100%; left: 0; right: 0; text-align: center; margin-bottom: .6cqh; font-weight: 700; font-size: 1.6cqw; }
-  .col span { position: absolute; top: 100%; left: -1cqw; right: -1cqw; text-align: center; margin-top: 1.1cqh; font-size: 0.95cqw; font-weight: 600; }
+  .col b { position: absolute; bottom: 100%; left: 50%; right: auto; text-align: center; margin-bottom: .6cqh; font-weight: 700; font-size: 1.6cqw; transform: translateX(-50%); padding: 0 .3cqw; line-height: 1.1; background: var(--lilac); }
+  .col span { position: absolute; top: 100%; left: -1cqw; right: -1cqw; text-align: center; margin-top: 1.1cqh; font-size: 1cqw; font-weight: 600; }
   .col.hit b { color: var(--hit); font-size: 2.6cqw; font-weight: 800; margin-bottom: .2cqh; }
   .stats { display: grid; grid-auto-rows: 1fr; height: 100%; }
   .stat { padding: 0 1.6cqw; display: flex; flex-direction: column; justify-content: center; }
   .stat .v { font-weight: 800; font-size: 3.4cqw; line-height: 1.1; letter-spacing: -.03em; margin-top: .3cqh; }
   .stat .v small { font-size: 1.2cqw; margin-left: .25cqw; letter-spacing: 0; }
-  .stat p { font-size: 1.05cqw; color: var(--fg2); line-height: 1.45; margin-top: .3cqh; }
+  .stat p { font-size: 1.125cqw; color: var(--fg2); line-height: 1.45; margin-top: .3cqh; }
 
   /* 05 시장: 210눈금 띠에서 74눈금을 잘라 확대 */
-  .tam-lab { position: relative; height: 10.6cqh; }
+  .tam-lab { position: relative; height: 11.6cqh; }
   .tam-lab div { position: absolute; bottom: 1cqh; line-height: 1.35; }
   .tam-lab b { display: block; font-weight: 800; font-size: 2.4cqw; line-height: 1.15; letter-spacing: -.03em; color: var(--fg); }
   .tam-lab .som b { color: var(--hit); }
-  .tam { --u: calc(90cqw / 210); display: flex; height: 7.6cqh; padding: 1cqh 0; }
-  .zoom { display: block; width: 100%; height: 5.4cqh; }
-  .sam { --u: calc(90cqw / 74); display: flex; }
+  .tam { display: flex; height: 7.6cqh; padding: 1cqh 0; }
+  .zoom { display: block; width: 100%; height: 6cqh; }
+  .sam { display: flex; }
   .sam .seg { width: calc(var(--n) * var(--u)); flex: none; }
-  .sam .seg .st { height: 9.4cqh; padding: 1.2cqh 0; background: var(--slip); border: 1px solid var(--seam); border-width: 1px 0; }
+  .sam .seg .st { height: 10.4cqh; padding: 1.2cqh 0; background: var(--slip); border: 1px solid var(--seam); border-width: 1px 0; }
   .sam .seg + .seg { border-left: .14cqw dashed var(--haze); }
   .sam .seg .x { padding: 1.4cqh .8cqw 0 .9cqw; }
   .sam .seg:first-child .x { padding-left: 0; }
   .sam .nm { font-size: 1.3cqw; font-weight: 700; letter-spacing: -.02em; }
   .sam .vv { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; }
-  .sam .vv small { font-size: 1.1cqw; font-weight: 600; color: var(--fg2); margin-left: .5cqw; letter-spacing: 0; }
-  .sam p { font-size: 1.02cqw; line-height: 1.45; color: var(--fg2); margin-top: .5cqh; }
+  .sam .vv small { font-size: 1.125cqw; font-weight: 600; color: var(--fg2); margin-left: .5cqw; letter-spacing: 0; }
+  .sam p { font-size: 1.125cqw; line-height: 1.45; color: var(--fg2); margin-top: .5cqh; }
 
   /* 06 경쟁: 비용 띠와 경보 선행일 띠 */
   .cp { height: 100%; display: grid; grid-template-rows: auto repeat(4, 1fr); }
   .cp-row { display: grid; grid-template-columns: 25.6cqw 45cqw 1fr; gap: 2.2cqw; align-items: center; border-top: .14cqw dashed var(--line); }
   .cp-row.hd-row { border: 0; padding-bottom: 1.2cqh; align-items: end; line-height: 1.5; }
   .cp .nm { font-size: 1.35cqw; font-weight: 800; letter-spacing: -.02em; }
-  .cp p { font-size: 1.05cqw; line-height: 1.45; color: var(--fg2); margin-top: .4cqh; }
+  .cp p { font-size: 1.125cqw; line-height: 1.45; color: var(--fg2); margin-top: .4cqh; }
   .ms { display: flex; align-items: center; gap: .8cqw; }
   .ms .st { height: 5.2cqh; padding: .8cqh 0; background: var(--slip); box-shadow: 0 0 0 1px var(--seam); flex: none; }
-  .ms.cost { --u: .375cqw; }
-  .ms.day { --u: 1cqw; }
+  .cp > i { display: none; }
   .ms b { font-size: 1.35cqw; font-weight: 700; white-space: nowrap; }
   .cp-row.me .ms.cost b { color: var(--hit); font-size: 1.7cqw; font-weight: 800; }
-  .diff { position: absolute; right: calc(100% - 98 * .375cqw); display: flex; align-items: center; gap: .6cqw; font-size: 1.05cqw; font-weight: 600; white-space: nowrap; width: 14.6cqw; }
+  .diff { position: absolute; right: calc(100% - 36.75cqw); display: flex; align-items: center; gap: .6cqw; font-size: 1.125cqw; font-weight: 600; white-space: nowrap; width: 14.6cqw; }
   .diff::before, .diff::after { content: ""; flex: 1; border-top: .14cqw solid var(--fg2); }
   .diff::after { height: 2cqh; border-right: .14cqw solid var(--fg2); margin-top: 2cqh; }
   .cp-row .ms { position: relative; }
@@ -205,103 +210,110 @@
   /* 07 단위경제: 달마다 눈금 하나, 높이 = 누적 매출총이익 */
   .ue-grid { display: grid; grid-template-columns: 61cqw 1fr; gap: 3.4cqw; height: 100%; }
   .ue-board { padding: 2cqh 1.6cqw 1.2cqh; }
-  .ue-board svg { display: block; width: 100%; height: 47.8cqh; margin-top: 2cqh; overflow: visible; }
+  .ue-board svg { display: block; width: 100%; height: 52cqh; margin-top: 2cqh; overflow: visible; }
   .stat .v.hit { color: var(--hit); }
   .ue-grid .stat .v { font-size: 2.7cqw; }
 
   /* 08 로드맵: 달 눈금 테이프와 분기 이정표 */
-  .plan { --u: calc(90cqw / 33); height: 100%; }
-  .plan .tape { margin: 1.4cqh -5cqw 0 0; height: 16.6cqh; }
+  .plan { --u: calc(90cqw / 33); --even: 21; height: 100%; } /* --even = 손익분기까지 개월 수. HTML의 style에서 바꾸면 산호색 눈금의 시작과 강조할 이정표가 함께 바뀜 */
+  .plan .tape { margin: 1.4cqh -5cqw 0 0; height: 18.4cqh; }
   .plan .tape .tk { position: absolute; left: 0; bottom: 0; height: 3.2cqh; }
-  .plan .tape .rec { position: absolute; left: calc(21 * var(--u)); right: 0; top: 1.8cqh; bottom: 5cqh; color: var(--coral); }
+  .plan .tape .run { position: absolute; left: calc((var(--even) - .5) * var(--u)); bottom: auto; top: 1.8cqh; height: 11.6cqh; color: var(--coral); }
+  /* 달 눈금의 가운데가 그 달의 끝(이정표 세로선)에 오게 반 칸 옮긴다. 띠와 이정표가 한 시간축을 쓴다 */
+  .plan .tape .dim { left: calc(var(--u) * .5); }
   .plan .now { position: absolute; left: 1.2cqw; top: 3.4cqh; font-size: 1.25cqw; font-weight: 700; }
-  .marks { display: grid; grid-template-columns: repeat(5, calc(6 * var(--u))); margin-left: calc(3 * var(--u)); height: 35.4cqh; }
+  .marks { display: grid; grid-template-columns: repeat(5, calc(6 * var(--u))); margin-left: calc(3 * var(--u)); height: 38.2cqh; }
   .mk { border-left: .14cqw dashed var(--line); padding: 4cqh 1.2cqw 0 1.1cqw; }
-  .mk .when { font-size: 1.1cqw; font-weight: 600; color: var(--fg2); }
+  .mk .when { font-size: 1.125cqw; font-weight: 600; color: var(--fg2); }
   .mk .arr { font-weight: 800; font-size: 4.2cqw; line-height: 1.2; letter-spacing: -.03em; }
-  .mk .arr small { font-size: 1.1cqw; font-weight: 600; color: var(--fg2); margin-left: .25cqw; letter-spacing: 0; }
-  .mk .st { --u: .7cqw; width: fit-content; height: 4.4cqh; padding: .7cqh 0; margin: .9cqh 0 2cqh; background: var(--slip); }
+  .mk .arr small { font-size: 1.125cqw; font-weight: 600; color: var(--fg2); margin-left: .25cqw; letter-spacing: 0; }
+  .mk .st { width: fit-content; height: 2.4cqh; margin: 1.4cqh 0 2.4cqh; }
+  .mk .st .tk { background: var(--slip); } .mk .st .tk.on { background: var(--coral); } .mk .st .tk svg { visibility: hidden; } /* 이정표의 막대는 ARR이다. 달 눈금과 섞이지 않게 눈금 없이 채운다 */
   .mk .what { text-wrap: balance; font-size: 1.2cqw; line-height: 1.5; font-weight: 500; }
   .mk.hit { border-left: .2cqw solid var(--coral); }
   .mk.hit .arr { color: var(--hit); }
   .mk.hit .when, .mk.hit .what { color: var(--fg); font-weight: 700; }
 
   /* 09 자금 사용처: 120눈금 띠를 네 조각으로 끊음 */
-  .fund { --u: .7345cqw; display: flex; gap: .62cqw; height: 20.6cqh; }
+  .fund { display: flex; gap: .62cqw; height: 24cqh; }
   .fund .s { width: calc(var(--n) * var(--u)); height: 100%; flex: none; background: var(--slip); display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 0 0 1px var(--seam); }
   .fund .s b { padding: 1.2cqh 0 0 .9cqw; font-weight: 800; font-size: 2.8cqw; line-height: 1.1; letter-spacing: -.03em; }
   .fund .s .tk { height: 7.6cqh; }
   .fund .s.hit b { color: var(--hit); font-size: 4.8cqw; }
   .fund-scale { margin-top: 1.1cqh; }
-  .fund-run { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 3.2cqh; height: 8.4cqh; }
-  .fund-run div { display: flex; align-items: center; justify-content: space-between; gap: .6cqw; padding: 0 1.4cqw; font-size: 1.05cqw; font-weight: 500; }
+  .fund-run { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 3.4cqh; height: 9.2cqh; }
+  .fund-run div { display: flex; align-items: center; justify-content: space-between; gap: .6cqw; padding: 0 1.4cqw; font-size: 1.125cqw; font-weight: 500; }
   .fund-run div + div { border-left: .14cqw dashed var(--line); }
   .fund-run b { font-weight: 800; font-size: 2.1cqw; letter-spacing: -.02em; white-space: nowrap; }
-  .fund-run b small { font-size: 1cqw; margin-left: .2cqw; letter-spacing: 0; }
-  .fund-tbl { margin-top: 3.8cqh; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4cqw; }
+  .fund-run b small { font-size: 1.125cqw; margin-left: .2cqw; letter-spacing: 0; }
+  .fund-tbl { margin-top: 4.2cqh; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4cqw; }
   .fund-tbl .nm { font-size: 1.45cqw; font-weight: 800; letter-spacing: -.02em; }
   .fund-tbl .v { margin-top: .4cqh; font-weight: 700; font-size: 2.5cqw; line-height: 1.2; letter-spacing: -.02em; }
-  .fund-tbl .v small { font-size: 1.05cqw; margin-left: .2cqw; letter-spacing: 0; }
-  .fund-tbl .v em { font-style: normal; font-size: 1.05cqw; font-weight: 600; color: var(--fg2); margin-left: .6cqw; letter-spacing: 0; }
-  .fund-tbl p { text-wrap: balance; font-size: 1.1cqw; line-height: 1.5; margin-top: .6cqh; color: var(--fg2); font-weight: 500; }
+  .fund-tbl .v small { font-size: 1.125cqw; margin-left: .2cqw; letter-spacing: 0; }
+  .fund-tbl .v em { font-style: normal; font-size: 1.125cqw; font-weight: 600; color: var(--fg2); margin-left: .6cqw; letter-spacing: 0; }
+  .fund-tbl p { text-wrap: balance; font-size: 1.125cqw; line-height: 1.5; margin-top: .6cqh; color: var(--fg2); font-weight: 500; }
 
   /* 10 팀: 경력 띠와 평균선 */
   .tm-grid { display: grid; grid-template-columns: 26cqw 1fr; gap: 4.4cqw; height: 100%; }
   .tm-l { display: flex; flex-direction: column; justify-content: space-between; }
-  .tm-avg .n { font-weight: 900; font-size: 9.6cqw; line-height: 1.05; letter-spacing: -.045em; color: var(--hit); margin-top: .4cqh; }
+  .tm-avg .n { font-weight: 900; font-size: 9.6cqw; line-height: 1.05; letter-spacing: -.045em; color: var(--hit); margin: 1.4cqh 0; line-height: 1.2; }
   .tm-avg .n small { font-size: 2.6cqw; font-weight: 800; margin-left: .4cqw; }
-  .hc { --u: .3125cqw; }
-  .hc-row { display: grid; grid-template-columns: 6cqw 1fr auto; align-items: center; height: 6.8cqh; font-size: 1.1cqw; font-weight: 600; }
+    .hc-row { display: grid; grid-template-columns: 6cqw 1fr auto; align-items: center; height: 6.8cqh; font-size: 1.125cqw; font-weight: 600; }
   .hc-row .tk { height: 2.6cqh; }
   .hc-row b { font-weight: 700; font-size: 1.8cqw; }
-  .hc-row b small { font-size: 0.95cqw; margin-left: .15cqw; }
+  .hc-row b small { font-size: 1cqw; margin-left: .15cqw; }
   .hc-row.sum { border-top: .2cqw solid var(--fg) !important; grid-template-columns: 1fr auto; font-weight: 700; }
-  .crew { position: relative; --u: 1.25cqw; height: 100%; display: grid; grid-template-rows: auto repeat(4, 1fr); }
+  .crew { position: relative; height: 100%; display: grid; grid-template-rows: auto repeat(4, 1fr); }
   .mate { display: grid; grid-template-columns: 9.4cqw 23.6cqw 5.4cqw minmax(0, 1fr); align-items: center; border-top: .14cqw dashed var(--line); }
   .crew .caprow { padding-bottom: 1.2cqh; }
-  .mate .role { font-size: 0.95cqw; color: var(--fg2); font-weight: 500; }
+  .mate .role { font-size: 1cqw; color: var(--fg2); font-weight: 500; }
   .mate .nm { font-size: 1.8cqw; font-weight: 800; letter-spacing: -.03em; margin-top: .2cqh; }
   .mate .yr { font-weight: 800; font-size: 1.8cqw; white-space: nowrap; }
-  .mate .yr small { font-size: 1cqw; margin-left: .1cqw; }
+  .mate .yr small { font-size: 1.125cqw; margin-left: .1cqw; }
   .mate .st { width: fit-content; height: 5.4cqh; padding: .8cqh 0; background: var(--slip); box-shadow: 0 0 0 1px var(--seam); }
-  .mate p { text-wrap: balance; font-size: 1.05cqw; line-height: 1.45; color: var(--fg2); }
+  .mate p { text-wrap: balance; font-size: 1.125cqw; line-height: 1.45; color: var(--fg2); }
   .mate p.own { color: var(--fg); font-weight: 600; margin-top: .3cqh; }
-  .avg { position: absolute; left: calc(9.4cqw + 15 * var(--u)); top: 3.6cqh; bottom: 0; border-left: .2cqw solid var(--coral); }
+  .avg { position: absolute; left: calc(9.4cqw + var(--avg) * var(--u)); top: 3.6cqh; bottom: 0; border-left: .2cqw solid var(--coral); }
 
   /* 11 투자 조건: 채운 80눈금과 빈 40눈금 */
-  .round { --u: .75cqw; display: flex; height: 19cqh; margin: 1.2cqh 0 0; border-left: 1px solid var(--seam); border-right: 1px solid var(--seam); }
+  .round { display: flex; height: 21cqh; margin: 1.2cqh 0 0; border-left: 1px solid var(--seam); border-right: 1px solid var(--seam); }
   .round .p { width: calc(var(--n) * var(--u)); display: flex; flex-direction: column; justify-content: space-between; }
-  .round .p b { padding: 1.6cqh 0 0 1cqw; font-size: 1.6cqw; font-weight: 700; letter-spacing: -.02em; }
+  .round .p b { padding: 1.6cqh 0 0 1cqw; font-size: 1.45cqw; white-space: nowrap; font-weight: 700; letter-spacing: -.02em; }
   .round .p .tk { height: 9.6cqh; }
   .round .p + .p { border-left: .14cqw dashed var(--haze); }
   .round .p.open b { font-size: 5.6cqw; line-height: 1.05; font-weight: 900; letter-spacing: -.045em; color: var(--hit); padding-top: 1.6cqh; }
   .round .p.open b small { font-size: 2.2cqw; margin-left: .3cqw; letter-spacing: -.02em; }
   .round .p.open .tk { height: 4cqh; }
-  .round-lab { display: grid; grid-template-columns: 45cqw 15cqw 30cqw; margin-top: 1.1cqh; font-size: 1.05cqw; font-weight: 600; color: var(--fg2); }
-  .terms { margin-top: 3.4cqh; height: 26.6cqh; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; }
+  .round-lab { display: grid; grid-template-columns: 45cqw 15cqw 30cqw; margin-top: 1.1cqh; font-size: 1.125cqw; font-weight: 600; color: var(--fg2); }
+  .terms { margin-top: 3.4cqh; height: 29.2cqh; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; }
   .terms > div { display: flex; flex-direction: column; justify-content: center; padding: 0 1.8cqw; }
   .terms > div:not(:nth-child(3n + 1)) { border-left: .14cqw dashed var(--line); }
   .terms > div:nth-child(n + 4) { border-top: .14cqw dashed var(--line); }
   .terms .v { font-size: 2.7cqw; font-weight: 800; letter-spacing: -.03em; line-height: 1.25; }
   .terms .v.w { font-size: 1.7cqw; line-height: 2; }
-  .terms .v small { font-size: 1.1cqw; margin-left: .2cqw; letter-spacing: 0; }
+  .terms .v small { font-size: 1.125cqw; margin-left: .2cqw; letter-spacing: 0; }
   .terms .hit .cap { color: var(--fg); font-weight: 700; }
 
-  /* 12 클로징 */
-  .cl-h { font-weight: 900; font-size: 4.9cqw; line-height: 1.22; letter-spacing: -0.05em; }
-  .cl-sub { margin-top: 1.6cqh; font-weight: 500; color: var(--fg2); }
-  .cl-tape { position: absolute; left: 0; right: 0; top: 43.4cqh; height: 8cqh; padding: 1.4cqh 0; }
-  .cl-steps { position: absolute; left: 0; right: 0; top: 45.8cqh; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6cqw; }
-  .step { padding: 2cqh 1.6cqw; min-height: 21cqh; }
-  .step .d { display: flex; align-items: baseline; justify-content: space-between; font-weight: 800; font-size: 3.2cqw; line-height: 1.1; letter-spacing: -.03em; }
-  .step .d small { font-size: 1.1cqw; font-weight: 600; letter-spacing: 0; color: var(--fg2); }
-  .step .t { font-size: 1.5cqw; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; margin-top: .8cqh; }
-  .step p { text-wrap: balance; font-size: 1.1cqw; color: var(--fg2); line-height: 1.5; margin-top: .4cqh; font-weight: 500; }
-  .step.hit .d { color: var(--hit); }
-  .step.hit .d small { color: var(--hit); font-weight: 700; }
-  .contact { position: absolute; left: 0; right: 0; bottom: -4cqh; display: flex; justify-content: space-between; align-items: flex-end; }
-  .contact .who { font-size: 1.4cqw; font-weight: 700; margin-top: .4cqh; }
-  .contact .lock { font-weight: 700; font-size: 1.05cqw; letter-spacing: .08em; }
+  /* 12 마무리: 모집액 전체를 한 띠로 놓고, 남은 몫을 최소 참여 금액씩 빈 칸으로 끊음 */
+  .cl-h { position: absolute; left: 5cqw; top: 9cqh; font-weight: 900; font-size: 3.7cqw; line-height: 1.2; letter-spacing: -0.045em; white-space: nowrap; }
+  .cl-sub { position: absolute; left: 5cqw; top: 18.6cqh; color: var(--fg2); }
+  .cl-tape { position: absolute; left: 0; right: 0; top: 28cqh; height: 38cqh; display: flex; }
+  .cl-tape .in { position: relative; flex: none; padding: 5cqh 0 0 5cqw; display: flex; flex-direction: column; justify-content: space-between; }
+  .cl-tape .in b { font-size: 1.6cqw; font-weight: 700; }
+  .cl-tape .in b em { display: block; font-style: normal; font-weight: 900; font-size: 5.6cqw; line-height: 1.1; letter-spacing: -.045em; }
+  .cl-tape .in .rec { height: 16cqh; margin-left: -5cqw; }
+  .cl-tape .left { flex: 1; display: flex; }
+  .cl-tape .left i { flex: 1; border-left: .16cqw dashed var(--coral); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 1.6cqh; font-style: normal; font-size: 1.125cqw; font-weight: 700; color: var(--coral-ink); }
+  .cl-tape .ask { position: absolute; top: 5cqh; right: 5cqw; text-align: right; font-size: 1.6cqw; font-weight: 700; background: var(--slip); padding: 0 .6cqw 0 1.4cqw; }
+  .cl-tape .ask em { display: block; font-style: normal; font-weight: 900; font-size: 8cqw; line-height: 1.1; letter-spacing: -.045em; color: var(--coral-ink); }
+  .cl-tape .ask em small { font-size: 2.6cqw; letter-spacing: -.02em; }
+  .cl-terms { position: absolute; left: 5cqw; right: 5cqw; top: 72cqh; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .cl-terms > div { padding: 0 1.6cqw; border-left: .14cqw dashed var(--line); }
+  .cl-terms > div:first-child { padding-left: 0; border-left: 0; }
+  .cl-terms b { display: block; margin-top: .6cqh; font-size: 1.9cqw; font-weight: 800; letter-spacing: -.03em; line-height: 1.3; }
+  .cl-terms p { margin-top: .8cqh; font-size: 1.125cqw; line-height: 1.5; color: var(--fg2); }
+  .cl-terms .hit b { color: var(--hit); }
+  .contact { position: absolute; left: 5cqw; bottom: 4cqh; font-size: 1.125cqw; font-weight: 500; color: var(--fg2); }
 
   /* 테이프가 왼쪽부터 찍혀 나오는 진입 움직임 */
   .slide.active .tk svg, .slide.active .rec svg { animation: print-x .7s cubic-bezier(.3,.6,.3,1) both; }
@@ -309,7 +321,7 @@
   @keyframes print-x { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
   @keyframes print-y { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 
-  @media (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: reduce) { /* 움직임 줄이기 설정 */
     .slide, .slide.active { transition: none; }
     .slide.active .tk svg, .slide.active .rec svg { animation: none; }
   }
@@ -317,13 +329,13 @@
     html, body { background: none; }
     .slide { position: relative !important; opacity: 1 !important; visibility: visible !important; transform: none !important; width: 100%; height: 100cqh; break-after: page; transition: none !important; }
     .tk svg, .rec svg { animation: none !important; }
-    /* 인쇄용 밝은 팔레트: 가지색 장은 흰 종이에 가지색 글자로 찍는다 */
-    .slide.night { --fg: var(--aubergine); --fg2: var(--haze); --line: var(--seam); --hit: var(--coral-ink); background: #FFFFFF; }
-    .night .tape { border-color: var(--seam); }
-    .night .step, .night .mk .st { box-shadow: 0 0 0 1px var(--seam); }
   }
 </style>
 <style id="sl-169">
+  /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @media (max-height: 500px) { html.sl-scroll { --sl-pad: 4px !important; } }
   /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
      슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
   html, body { height: 100%; }
@@ -365,13 +377,40 @@
   function fit() {
     var w = root.clientWidth || innerWidth, h = innerHeight;
     var k = Math.min(w / 1600, h / 900);
-    var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+    var side = lim(12, w * 0.04, 56), pad = h < 500 ? 4 : lim(16, w * 0.04, 56);
     var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
     root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
     root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
   }
   fit();
   addEventListener('resize', fit);
+})();
+</script>
+<style id="sl-lang">
+  /* 다른 언어 (slide-library 공통). <html lang>을 ja나 zh-CN으로 바꾸면 한자가 있는 글꼴과 그 언어의 줄바꿈을 쓴다. */
+  .sl-frame:lang(ja), .sl-frame:lang(ja) * { font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif !important; word-break: normal !important; line-break: strict; }
+  .sl-frame:lang(zh), .sl-frame:lang(zh) * { font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif !important; word-break: normal !important; line-break: strict; }
+  @supports (word-break: auto-phrase) { .sl-frame:lang(ja), .sl-frame:lang(ja) * { word-break: auto-phrase !important; } }
+</style>
+<script id="sl-lang-js">
+/* 조작 바와 화면 낭독기의 말 (slide-library 공통). <html lang>을 따른다. */
+window.slWord = (function () {
+  var all = {
+    ko: { bar: '슬라이드 조작', prev: '이전 슬라이드', prevTip: '이전 (←)', next: '다음 슬라이드', nextTip: '다음 (→)', full: '전체화면', fullTip: '전체화면 (F)', slide: '슬라이드', chart: '차트 값: ' },
+    en: { bar: 'Slide controls', prev: 'Previous slide', prevTip: 'Previous (←)', next: 'Next slide', nextTip: 'Next (→)', full: 'Full screen', fullTip: 'Full screen (F)', slide: 'slide', chart: 'Chart values: ' },
+    ja: { bar: 'スライドの操作', prev: '前のスライド', prevTip: '前へ (←)', next: '次のスライド', nextTip: '次へ (→)', full: '全画面表示', fullTip: '全画面表示 (F)', slide: 'スライド', chart: 'グラフの値: ' },
+    zh: { bar: '幻灯片控制', prev: '上一张', prevTip: '上一张 (←)', next: '下一张', nextTip: '下一张 (→)', full: '全屏', fullTip: '全屏 (F)', slide: '幻灯片', chart: '图表数值: ' }
+  };
+  var lang = (document.documentElement.lang || 'ko').slice(0, 2), w = all[lang] || all.en;
+  if (lang !== 'ko') document.addEventListener('DOMContentLoaded', function () {
+    [['.sl-nav', 'bar'], ['.sl-nav-prev', 'prev', 'prevTip'], ['.sl-nav-next', 'next', 'nextTip'], ['.sl-fs-btn', 'full', 'fullTip']].forEach(function (a) {
+      var e = document.querySelector(a[0]);
+      if (!e) return;
+      e.setAttribute('aria-label', w[a[1]]);
+      if (a[2]) e.title = w[a[2]];
+    });
+  });
+  return w;
 })();
 </script>
 </head>
@@ -381,35 +420,35 @@
 <!-- 01 · 표지 (테이프의 빈 구간이 오른쪽으로 갈수록 줄어든다. 도식이며 실측값이 아니다) -->
 <section class="slide night active" data-title="표지" data-hd-skip>
   <div class="top">
-    <div class="kick"><b>AI ROASTING</b><span>IR ROADSHOW · 시리즈 B</span></div>
-    <div class="meta">2026.12.09 · 서울 · 가상 기업 예시</div>
+    <div class="kick"><b class="co">차곡</b><span>투자 설명회</span></div>
+    <div class="meta">2026년 12월 9일(수) · 서울</div>
   </div>
   <div class="wordmark">차곡</div>
   <div class="cover-txt">
-    <div class="cap">CHAGOK · 설비 예지보전 SaaS</div>
-    <h1 class="cover-h">시리즈 B 투자 제안</h1>
-    <p class="cover-sub">차곡은 중소 공장의 설비 고장을 평균 9일 전에 예측하는 플랫폼임</p>
+    <div class="cap">설비 고장 예측 구독 서비스</div>
+    <h1 class="cover-h">시리즈 B 120억 원 중<br>남은 40억 원을 모집함</h1>
+    <p class="cover-sub">중소 공장의 설비 고장을 평균 9일 전에 알려 줌</p>
   </div>
-  <div class="tape cover-tape" role="img" aria-label="가동 기록 테이프 도식. 정지를 뜻하는 빈 구간이 오른쪽으로 갈수록 줄어듦"><i class="rec" style="height:100%" data-rec="11,-27,9,-21,12,-16,13,-12,14,-8,15,-5,17,-3,19,-1,37"></i></div>
-  <div class="cover-key cap caprow"><span>가동 기록 테이프(도식) · 눈금 = 가동, 빈 구간 = 정지</span></div>
+  <div class="tape cover-tape" role="img" aria-label="가동 기록 테이프 도식. 정지를 뜻하는 빈 구간이 오른쪽으로 갈수록 줄어듦"><i class="rec" style="height:100%" data-rec="6,-12,5,-10,6,-8,7,-6,8,-4,8,-3,9,-2,10,-1,18"></i></div>
+  <div class="cover-key cap caprow"><span>설비 가동 기록(도식) · 눈금 = 가동, 빈 구간 = 정지</span></div>
   <div class="cover-figs">
-    <div class="cfig hit"><div class="cap">ARR</div><div class="v">64<small>억 원</small></div><div class="lab">연간 반복 매출</div></div>
-    <div class="cfig"><div class="cap">CUSTOMERS</div><div class="v">212<small>곳</small></div><div class="lab">고객 공장</div></div>
-    <div class="cfig"><div class="cap">NRR</div><div class="v">128<small>%</small></div><div class="lab">순매출 유지율</div></div>
-    <div class="cfig end"><div><div class="cap">로드쇼 지표</div><b>2026 Q3 기준</b></div><div><div class="cap">CG-B120</div><b>투자 라운드 진행 중</b></div></div>
+    <div class="cfig hit"><div class="cap">연간 반복 매출(ARR)</div><div class="v">64<small>억 원</small></div><div class="lab">1년 전 31억 원</div></div>
+    <div class="cfig"><div class="cap">고객 공장</div><div class="v">212<small>곳</small></div><div class="lab">1년 전 96곳</div></div>
+    <div class="cfig"><div class="cap">순매출 유지율</div><div class="v">128<small>%</small></div><div class="lab">기존 고객의 매출이 28% 늘어남</div></div>
+    <div class="cfig end"><div><div class="cap">숫자 기준</div><b>2026년 9월 말</b></div><div><div class="cap">참여 의향 마감</div><b>12월 18일(금)</b></div></div>
   </div>
 </section>
 
-<!-- 02 · 요약과 아젠다 (항목 번호는 순서 번호이고 쪽 번호가 아님) -->
+<!-- 02 · 요약 (항목 번호는 순서 번호이고 쪽 번호가 아님) -->
 <section class="slide" data-title="요약">
   <div class="top">
-    <div class="kick"><span>요약과 아젠다 · AGENDA</span></div>
-    <div class="meta">차곡 · 시리즈 B 로드쇼</div>
+    <div class="kick"><span>요약</span></div>
+    <div class="meta"><span class="co">차곡</span> · 시리즈 B 투자 설명회</div>
   </div>
   <div class="body hdb">
     <header class="hd">
-      <h2 class="hl" data-hd="title">2028년 2분기에 ARR 170억 원과 손익분기를 달성할 계획임</h2>
-      <p class="sub" data-hd="sub">시리즈 B 로드쇼 아젠다 5개의 핵심 숫자와 상태(2026년 9월 말 기준)</p>
+      <h2 class="hl" data-hd="title">2028년 2분기에 ARR 170억 원과 손익분기를 이루고자 함</h2>
+      <p class="sub" data-hd="sub">투자 판단에 쓸 핵심 숫자 5개(ARR = 연간 반복 매출, 2026년 9월 말 기준)</p>
     </header>
     <div class="cnt" data-hd="body">
       <div class="sum-grid">
@@ -417,26 +456,21 @@
           <div>
             <div class="cap">2028년 2분기 목표 ARR</div>
             <div class="sum-big"><div class="n">170<small>억 원</small></div><p class="from">2026년 3분기 64억 원에서<br>투자 120억 원으로 확대</p></div>
-            <!-- 1눈금 = 1억 원, 한 줄 50눈금. 짙은 눈금 64개 = 현재 ARR, 산호색 106개 = 목표까지 늘릴 ARR -->
-            <div class="roll" role="img" aria-label="눈금 170개 중 64개가 현재 ARR, 106개가 목표까지 늘릴 ARR">
-              <div class="r"><div class="t"><i class="tk" style="--n:50"></i></div></div>
-              <div class="r"><div class="t"><i class="tk" style="--n:14"></i><i class="tk on" style="--n:36"></i></div></div>
-              <div class="r"><div class="t"><i class="tk on" style="--n:50"></i></div></div>
-              <div class="r"><div class="t"><i class="tk on" style="--n:20"></i></div><span class="cap">1눈금 = 1억 원 · 짙은 눈금 = 현재 64억 원</span></div>
-            </div>
+            <!-- data-now = 현재 값, data-goal = 목표 값. 짙은 눈금은 현재, 산호색은 늘릴 몫 -->
+            <div class="roll" role="img" aria-label="목표 170 가운데 현재 64" data-now="64" data-goal="170" data-unit="억 원"></div>
           </div>
           <div class="sum-note">
-            <p><em>제품.</em> 진동·전류 센서와 AI 모델로 설비 고장을 평균 9일 전에 경보함.</p>
-            <p><em>고객.</em> 직원 50~300명 규모의 금속·부품·식품 공장임.</p>
+            <p><em>제품.</em> 진동·전류 센서와 AI 모델로 설비 고장을 평균 9일 전에 알림.</p>
+            <p><em>고객.</em> 직원 50~300명 규모의 금속·부품·식품 공장에 공급함.</p>
           </div>
         </div>
         <div class="slip"><table class="agenda">
-          <thead><tr><th>번호</th><th>아젠다</th><th style="text-align:right">핵심 숫자</th><th style="text-align:right">상태</th></tr></thead>
+          <thead><tr><th>번호</th><th>항목</th><th style="text-align:right">핵심 숫자</th><th style="text-align:right">상태</th></tr></thead>
           <tbody>
             <tr><td class="no">01</td><td><div class="what">문제</div><div class="lead">공장당 연간 정지 중앙값</div></td><td class="fig">140<small>시간</small></td><td class="st ok">실측</td></tr>
-            <tr><td class="no">02</td><td><div class="what">트랙션</div><div class="lead">2026년 3분기 ARR</div></td><td class="fig">64<small>억 원</small></td><td class="st ok">실측</td></tr>
-            <tr><td class="no">03</td><td><div class="what">단위경제</div><div class="lead">CAC 회수 기간</div></td><td class="fig">14.4<small>개월</small></td><td class="st ok">실측</td></tr>
-            <tr><td class="no">04</td><td><div class="what">로드맵</div><div class="lead">월 손익분기 시점</div></td><td class="fig">28 Q2</td><td class="st">목표</td></tr>
+            <tr><td class="no">02</td><td><div class="what">매출 성장</div><div class="lead">2026년 3분기 ARR</div></td><td class="fig">64<small>억 원</small></td><td class="st ok">실측</td></tr>
+            <tr><td class="no">03</td><td><div class="what">고객당 수익</div><div class="lead">고객 공장 1곳 확보 비용의 회수 기간</div></td><td class="fig">14.4<small>개월</small></td><td class="st ok">실측</td></tr>
+            <tr><td class="no">04</td><td><div class="what">성장 계획</div><div class="lead">월 손익분기 시점</div></td><td class="fig">2028<small>년 2분기</small></td><td class="st">목표</td></tr>
             <tr class="go"><td class="no">05</td><td><div class="what">투자 조건</div><div class="lead">시리즈 B 모집 총액</div></td><td class="fig">120<small>억 원</small></td><td class="st">모집 중</td></tr>
           </tbody>
         </table></div>
@@ -444,25 +478,25 @@
     </div>
   </div>
   <div class="src">출처: 차곡 경영지원실 IR 자료, 2026년 9월 말 기준</div>
-  <div class="tape feed" aria-hidden="true"><i class="rec" style="height:100%" data-rec="26,-34,40,-30,52,-28,44,-24,42"></i></div>
 </section>
 
 <!-- 03 · 문제 -->
-<section class="slide" data-title="문제" data-hd-nosub>
+<section class="slide" data-title="문제">
   <div class="top">
-    <div class="kick"><span>문제 · PROBLEM</span></div>
-    <div class="meta">차곡 · 시리즈 B 로드쇼</div>
+    <div class="kick"><span>문제</span></div>
+    <div class="meta"><span class="co">차곡</span> · 시리즈 B 투자 설명회</div>
   </div>
   <div class="body hdb">
     <header class="hd">
-      <h2 class="hl" data-hd="title">고객 공장 212곳의 연간 정지 시간 중앙값은 140시간임</h2>
+      <h2 class="hl" data-hd="title">고객 공장 212곳은 한 해에 140시간(중앙값)을 멈춤</h2>
+      <p class="sub" data-hd="sub">공장당 비계획 정지 시간과 연 손실, 표본 공장의 정지 횟수(2025년)</p>
     </header>
     <div class="cnt" data-hd="body">
       <!-- 빈 구간 폭 = 정지 시간(시간) × --u. 1눈금 = 1시간. 양옆 눈금은 가동 구간 표시이고 길이는 값이 아님 -->
-      <div class="tape halt" role="img" aria-label="가동 눈금 사이의 빈 구간이 눈금 140개, 정지 140시간">
-        <div class="run l"><i class="rec" style="width:calc(10 * var(--u));flex:none" data-rec="10"></i></div>
-        <div class="hole"><div class="n">140<small>시간</small></div><div class="cap"><b>공장당 연간 비계획 정지 · 212곳 중앙값</b>1눈금 = 1시간 · 정지 시간을 한 구간으로 모아 그림</div><i class="tk on" style="--n:140"></i></div>
-        <div class="run r"><i class="rec" style="width:calc(64 * var(--u));height:100%" data-rec="64"></i></div>
+      <div class="tape halt" data-fit="max" data-len="65.6" data-base="1" data-unit="시간" data-id="halt" role="img" aria-label="가동 눈금 사이의 빈 구간이 눈금 140개, 정지 140시간">
+        <div class="run l"><i class="rec" style="width:4.7cqw;flex:none" data-rec="5"></i></div>
+        <div class="hole"><div class="n">140<small>시간</small></div><div class="cap"><b>공장당 연간 비계획 정지 · 212곳 중앙값</b><span data-tick="halt"></span> · 정지 시간을 한 구간으로 모아 그림</div><i class="tk on" style="--n:140"></i></div>
+        <div class="run r"><i class="rec" style="width:30cqw;height:100%" data-rec="32"></i></div>
       </div>
       <div class="prob-grid">
         <div class="slip ledger perf">
@@ -471,212 +505,184 @@
           <div class="t res"><span>=</span><span>공장당 연 손실</span><b>5.3<small>억 원</small></b></div>
         </div>
         <div>
-          <div class="caprow cap"><span>표본 공장 1곳의 분기별 비계획 정지 · 1조각 = 정지 1회</span><span>2025.01 ~ 2025.12</span></div>
-          <!-- 분기마다 .q 하나. i.f = 2주 전 진동 이상이 기록된 정지, i.o = 사전 신호 없던 정지. b = 분기 합계(f + o).
-               합계 검산: f 3 + 4 + 4 + 3 = 14회, o 1 + 1 + 0 + 1 = 3회, 전체 17회 -->
-          <div class="qrows" role="img" aria-label="분기별 정지 4, 5, 4, 4회 중 사전 신호가 있던 정지 14회, 없던 정지 3회">
-            <div class="q"><span>1분기</span><i class="tk f"></i><i class="tk f"></i><i class="tk f"></i><i class="o"></i><b>4회</b></div>
-            <div class="q"><span>2분기</span><i class="tk f"></i><i class="tk f"></i><i class="tk f"></i><i class="tk f"></i><i class="o"></i><b>5회</b></div>
-            <div class="q"><span>3분기</span><i class="tk f"></i><i class="tk f"></i><i class="tk f"></i><i class="tk f"></i><b>4회</b></div>
-            <div class="q"><span>4분기</span><i class="tk f"></i><i class="tk f"></i><i class="tk f"></i><i class="o"></i><b>4회</b></div>
-          </div>
-          <div class="key"><span><i class="tk f"></i>2주 전 진동 이상 기록 14회</span><span><i class="o"></i>사전 신호 없음 3회</span></div>
-          <p class="insight">표본 공장 1곳의 정지 17회 중 14회(82%)는 2주 전부터 진동 이상이 기록됨.</p>
+          <div class="caprow cap"><span>표본 공장 1곳의 비계획 정지 · 1조각 = 정지 1회</span><span>2025년</span></div>
+          <!-- data-total = 전체 정지, data-now = 2주 전 진동 이상이 기록된 정지. 큰 숫자와 문장은 같은 값으로 함께 고친다 -->
+          <p class="hits-n"><b>14<small>회</small></b><span>전체 정지 17회 중 82%는<br>2주 전부터 진동 이상이 기록됨</span></p>
+          <div class="hits" data-total="17" data-now="14" role="img" aria-label="표본 공장의 정지 17회 중 사전 신호가 있던 정지 14회, 없던 정지 3회"></div>
+          <div class="key"><span><i class="tk f"></i>2주 전 진동 이상 기록</span><span><i class="o"></i>사전 신호 없음 3회</span></div>
         </div>
       </div>
     </div>
   </div>
   <div class="src">출처: 차곡 고객 공장 212곳의 도입 전 설비 로그, 2025년, 차곡 데이터팀 분석</div>
-  <div class="tape feed" aria-hidden="true"><i class="rec" style="height:100%" data-rec="34,-28,46,-26,58,-22,50,-20,36"></i></div>
 </section>
 
-<!-- 04 · 트랙션 -->
-<section class="slide" data-title="트랙션" data-hd-nosub>
+<!-- 04 · 매출 성장 -->
+<section class="slide" data-title="매출 성장">
   <div class="top">
-    <div class="kick"><span>트랙션 · TRACTION</span></div>
-    <div class="meta">차곡 · 시리즈 B 로드쇼</div>
+    <div class="kick"><span>매출 성장</span></div>
+    <div class="meta"><span class="co">차곡</span> · 시리즈 B 투자 설명회</div>
   </div>
   <div class="body hdb">
     <header class="hd">
-      <h2 class="hl" data-hd="title">ARR은 6개 분기 만에 3.6배로 증가해 64억 원임</h2>
+      <h2 class="hl" data-hd="title">ARR이 6개 분기 만에 18억 원에서 64억 원으로 늘어남</h2>
+      <p class="sub" data-hd="sub">분기 말 ARR 추이와 고객 유지 지표(억 원, 곳, %, 2025년 1분기~2026년 3분기)</p>
     </header>
     <div class="cnt" data-hd="body">
       <div class="tr-grid">
         <div>
-          <div class="caprow cap"><span>분기 말 ARR · 단위 억 원 · 1눈금 = 1억 원</span><span>2025 Q1 ~ 2026 Q3</span></div>
+          <div class="caprow cap"><span>분기 말 ARR · 단위 억 원 · <span data-tick="stand"></span></span><span>2025년 1분기~2026년 3분기</span></div>
           <!-- 띠 높이 = 값(억 원) × --u. 눈금선 .lv도 같은 식으로 --v에 값을 적음 -->
-          <div class="stand">
-            <div class="lv" style="--v:20"><span>20</span></div><div class="lv" style="--v:40"><span>40</span></div><div class="lv" style="--v:60"><span>60</span></div>
-            <div class="col"><b>18</b><i class="tk up" style="--n:18;--i:0"></i><span>25 Q1</span></div>
-            <div class="col"><b>24</b><i class="tk up" style="--n:24;--i:1"></i><span>25 Q2</span></div>
-            <div class="col"><b>31</b><i class="tk up" style="--n:31;--i:2"></i><span>25 Q3</span></div>
-            <div class="col"><b>39</b><i class="tk up" style="--n:39;--i:3"></i><span>25 Q4</span></div>
-            <div class="col"><b>47</b><i class="tk up" style="--n:47;--i:4"></i><span>26 Q1</span></div>
-            <div class="col"><b>56</b><i class="tk up" style="--n:56;--i:5"></i><span>26 Q2</span></div>
-            <div class="col hit"><b>64</b><i class="tk up on" style="--n:64;--i:6"></i><span>26 Q3</span></div>
+          <div class="stand" data-fit="max" data-len="50" data-lu="cqh" data-base="1" data-unit="억 원" data-id="stand">
+            <div class="col"><b>18</b><i class="tk up" style="--n:18;--i:0"></i><span>25년 1분기</span></div>
+            <div class="col"><b>24</b><i class="tk up" style="--n:24;--i:1"></i><span>25년 2분기</span></div>
+            <div class="col"><b>31</b><i class="tk up" style="--n:31;--i:2"></i><span>25년 3분기</span></div>
+            <div class="col"><b>39</b><i class="tk up" style="--n:39;--i:3"></i><span>25년 4분기</span></div>
+            <div class="col"><b>47</b><i class="tk up" style="--n:47;--i:4"></i><span>26년 1분기</span></div>
+            <div class="col"><b>56</b><i class="tk up" style="--n:56;--i:5"></i><span>26년 2분기</span></div>
+            <div class="col hit"><b>64</b><i class="tk up on" style="--n:64;--i:6"></i><span>26년 3분기</span></div>
           </div>
         </div>
         <div class="slip stats perf">
-          <div class="stat"><div class="cap">고객 공장</div><div class="v">212<small>곳</small></div><p>1년 전 96곳의 2.2배임</p></div>
-          <div class="stat"><div class="cap">NRR · 순매출 유지율</div><div class="v">128<small>%</small></div><p>기존 공장의 1년 전 대비 매출 비율임</p></div>
-          <div class="stat"><div class="cap">연간 고객 이탈률</div><div class="v">4.2<small>%</small></div><p>1년 전 96곳 중 4곳 이탈, 3곳은 폐업·이전임</p></div>
+          <div class="stat"><div class="cap">고객 공장</div><div class="v">212<small>곳</small></div><p>1년 전 96곳에서 2.2배로 늘어남</p></div>
+          <div class="stat"><div class="cap">순매출 유지율</div><div class="v">128<small>%</small></div><p>1년 전 고객의 매출이 28% 늘어남</p></div>
+          <div class="stat"><div class="cap">연간 고객 이탈률</div><div class="v">4.2<small>%</small></div><p>1년 전 96곳 중 4곳이 떠남. 3곳은 폐업·이전</p></div>
         </div>
       </div>
     </div>
   </div>
   <div class="src">출처: 차곡 재무팀 월간 결산, 2026년 9월 말 기준</div>
-  <div class="tape feed" aria-hidden="true"><i class="rec" style="height:100%" data-rec="40,-22,62,-20,56,-18,66,-16,20"></i></div>
 </section>
 
 <!-- 05 · 시장 -->
 <section class="slide" data-title="시장">
   <div class="top">
-    <div class="kick"><span>시장 · MARKET</span></div>
-    <div class="meta">차곡 · 시리즈 B 로드쇼</div>
+    <div class="kick"><span>시장</span></div>
+    <div class="meta"><span class="co">차곡</span> · 시리즈 B 투자 설명회</div>
   </div>
   <div class="body hdb">
     <header class="hd">
-      <h2 class="hl" data-hd="title">우선 공략 시장은 5개 업종, 연 7,400억 원 규모임</h2>
-      <p class="sub" data-hd="sub">TAM, SAM, SOM 규모와 SAM 업종별 구성(억 원, 2026년 추정)</p>
+      <h2 class="hl" data-hd="title">먼저 공략할 5개 업종이 한 해 7,400억 원을 씀</h2>
+      <p class="sub" data-hd="sub">설비 보전 지출의 전체 규모와 업종별 구성(억 원, 2026년 추정)</p>
     </header>
     <div class="cnt" data-hd="body">
       <!-- 띠 길이 = 금액 ÷ 100억 원 × --u. 위 띠는 TAM 210눈금(SOM 5.2 + SAM 나머지 68.8 + TAM 나머지 136),
            아래 띠는 SAM 74눈금을 무대 폭으로 확대한 것(23 + 18 + 14 + 11 + 8) -->
       <div class="tam-lab cap">
-        <div class="som" style="left:0">SOM · 2030년 목표 · SAM의 7%<b>520억 원</b></div>
-        <div style="left:21cqw">SAM · 5개 업종<b>7,400억 원</b></div>
-        <div style="right:0;text-align:right">TAM · 국내 중소 공장 전체<b>2.1조 원</b></div>
+        <div class="som" style="left:0">2030년 목표 · 우선 업종의 7%<b>520억 원</b></div>
+        <div style="left:21cqw">우선 공략 5개 업종<b>7,400억 원</b></div>
+        <div style="right:0;text-align:right">국내 중소 공장 전체<b>2.1조 원</b></div>
       </div>
-      <div class="tape tam" role="img" aria-label="TAM 2.1조 원, SAM 7,400억 원, SOM 520억 원의 길이 비교"><i class="tk on" style="--n:5.2"></i><i class="tk" style="--n:68.8"></i><i class="tk dim" style="--n:136"></i></div>
+      <div class="tape tam" data-fit="sum" data-len="90" data-base="100" data-unit="억 원" role="img" aria-label="전체 2.1조 원, 우선 업종 7,400억 원, 2030년 목표 520억 원의 길이 비교"><i class="tk on" style="--n:5.2"></i><i class="tk" style="--n:68.8"></i><i class="tk dim" style="--n:136"></i></div>
       <svg class="zoom" viewBox="0 0 210 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H74L210 10H0Z" fill="var(--seam)" opacity=".45"/></svg>
-      <div class="sam">
+      <div class="sam" data-fit="sum" data-len="90" data-base="100" data-unit="억 원" data-id="sam">
         <div class="seg" style="--n:23"><div class="st"><i class="tk" style="--n:23;--w:27"></i></div><div class="x"><div class="nm">금속 가공</div><div class="vv">2,300<small>31%</small></div><p>프레스·절삭 설비 비중이 높음</p></div></div>
         <div class="seg" style="--n:18"><div class="st"><i class="tk" style="--n:18;--w:27"></i></div><div class="x"><div class="nm">자동차 부품</div><div class="vv">1,800<small>24%</small></div><p>완성차 납기 지연 위약 조항이 있음</p></div></div>
-        <div class="seg" style="--n:14"><div class="st"><i class="tk" style="--n:14;--w:27"></i></div><div class="x"><div class="nm">플라스틱 사출</div><div class="vv">1,400<small>19%</small></div><p>금형 온도 이상이 주요 고장 유형임</p></div></div>
+        <div class="seg" style="--n:14"><div class="st"><i class="tk" style="--n:14;--w:27"></i></div><div class="x"><div class="nm">플라스틱 사출</div><div class="vv">1,400<small>19%</small></div><p>금형 온도 이상이 주요 고장 유형</p></div></div>
         <div class="seg" style="--n:11"><div class="st"><i class="tk" style="--n:11;--w:27"></i></div><div class="x"><div class="nm">식품 제조</div><div class="vv">1,100<small>15%</small></div><p>냉동·살균 설비가 24시간 가동됨</p></div></div>
-        <div class="seg" style="--n:8"><div class="st"><i class="tk" style="--n:8;--w:27"></i></div><div class="x"><div class="nm">전자 부품</div><div class="vv">800<small>11%</small></div><p>SMT 라인의 소형 모터가 많음</p></div></div>
+        <div class="seg" style="--n:8"><div class="st"><i class="tk" style="--n:8;--w:27"></i></div><div class="x"><div class="nm">전자 부품</div><div class="vv">800<small>11%</small></div><p>조립 라인의 소형 모터가 많음</p></div></div>
       </div>
-      <div class="caprow cap" style="position:absolute;left:0;right:0;bottom:0"><span>아래 띠 · SAM 업종별 구성 · 연간 지출 여력</span><span>1눈금 = 100억 원 · 단위 억 원 · 비중</span></div>
+      <div class="caprow cap" style="position:absolute;left:0;right:0;bottom:0"><span>아래 띠 = 우선 업종을 넓힌 것 · 단위 억 원과 비중</span><span>아래 띠 <span data-tick="sam"></span></span></div>
     </div>
   </div>
-  <div class="src">출처: 중소 제조업 설비 보전 지출 조사(가상), 2026년, 차곡 전략팀 추정 · 띠 길이는 금액에 비례함</div>
-  <div class="tape feed" aria-hidden="true"><i class="rec" style="height:100%" data-rec="52,-18,70,-16,64,-14,60,-12,14"></i></div>
+  <div class="src">출처: 중소 제조업 설비 보전 지출 조사, 2026년, 차곡 전략팀 추정 · 띠 길이는 금액에 비례함</div>
 </section>
 
 <!-- 06 · 경쟁 -->
 <section class="slide" data-title="경쟁">
   <div class="top">
-    <div class="kick"><span>경쟁 · COMPETITION</span></div>
-    <div class="meta">차곡 · 시리즈 B 로드쇼</div>
+    <div class="kick"><span>경쟁</span></div>
+    <div class="meta"><span class="co">차곡</span> · 시리즈 B 투자 설명회</div>
   </div>
   <div class="body hdb">
     <header class="hd">
-      <h2 class="hl" data-hd="title">차곡의 공장당 연 비용은 글로벌 솔루션의 3분의 1 수준임</h2>
+      <h2 class="hl" data-hd="title">공장당 연 비용을 대기업용 제품의 3분의 1로 낮춤</h2>
       <p class="sub" data-hd="sub">유형별 공장당 연 비용과 고장 경보 선행일(만 원, 일, 2026년 3분기)</p>
     </header>
     <div class="cnt" data-hd="body">
       <!-- 비용 띠 = 연 비용(만 원) ÷ 100 × --u, 선행일 띠 = 일수 × --u. 비용 차이 = 9,800 − 3,020 = 6,780만 원 -->
-      <div class="cp">
-        <div class="cp-row hd-row cap"><span>유형</span><span>공장당 연 비용(만 원) · 1눈금 = 100만 원</span><span>고장 경보 선행일(일)<br>1눈금 = 1일</span></div>
-        <div class="cp-row me"><div><div class="nm">차곡 · 구독형</div><p>센서 설치 2일, 공장당 월 구독료로 과금함. 경보 선행일은 A보다 2일 짧은 9일임</p></div><div class="ms cost"><div class="st"><i class="tk on" style="--n:30.2"></i></div><b>3,020만 원</b><span class="diff">비용 차이 6,780만 원</span></div><div class="ms day"><div class="st"><i class="tk" style="--n:9;--w:32"></i></div><b>9일</b></div></div>
-        <div class="cp-row"><div><div class="nm">A 글로벌 EAM형</div><p>본사 IT 조직이 있는 대기업용, 구축 6개월 이상임</p></div><div class="ms cost"><div class="st"><i class="tk" style="--n:98"></i></div><b>9,800만 원</b></div><div class="ms day"><div class="st"><i class="tk" style="--n:11;--w:32"></i></div><b>11일</b></div></div>
-        <div class="cp-row"><div><div class="nm">B 국내 SI 구축형</div><p>공장별 맞춤 구축이며 모델 갱신은 별도 계약임</p></div><div class="ms cost"><div class="st"><i class="tk" style="--n:65"></i></div><b>6,500만 원</b></div><div class="ms day"><div class="st"><i class="tk" style="--n:6;--w:32"></i></div><b>6일</b></div></div>
+      <div class="cp"><i hidden data-fit="max" data-of=".ms.cost" data-len="36.75" data-base="100" data-unit="만 원" data-id="cost"></i><i hidden data-fit="max" data-of=".ms.day" data-len="11" data-base="1" data-unit="일" data-id="day"></i>
+        <div class="cp-row hd-row cap"><span>유형</span><span>공장당 연 비용 · <span data-tick="cost"></span></span><span>고장을 미리 알리는 날<br><span data-tick="day"></span></span></div>
+        <div class="cp-row me"><div><div class="nm">차곡 · 구독형</div><p>설치 2일, 월 구독료로 받음. 경보는 A보다 2일 늦음</p></div><div class="ms cost"><div class="st"><i class="tk on" style="--n:30.2"></i></div><b>3,020만 원</b><span class="diff">비용 차이 6,780만 원</span></div><div class="ms day"><div class="st"><i class="tk" style="--n:9;--w:32"></i></div><b>9일</b></div></div>
+        <div class="cp-row"><div><div class="nm">A 대기업 통합형</div><p>본사 IT 조직이 있는 대기업용, 구축에 6개월 이상 걸림</p></div><div class="ms cost"><div class="st"><i class="tk" style="--n:98"></i></div><b>9,800만 원</b></div><div class="ms day"><div class="st"><i class="tk" style="--n:11;--w:32"></i></div><b>11일</b></div></div>
+        <div class="cp-row"><div><div class="nm">B 맞춤 구축형</div><p>공장마다 새로 만들고 갱신은 따로 계약함</p></div><div class="ms cost"><div class="st"><i class="tk" style="--n:65"></i></div><b>6,500만 원</b></div><div class="ms day"><div class="st"><i class="tk" style="--n:6;--w:32"></i></div><b>6일</b></div></div>
         <div class="cp-row"><div><div class="nm">C 센서 단품형</div><p>임계치 알람만 제공하고 고장 예측 모델은 없음</p></div><div class="ms cost"><div class="st"><i class="tk" style="--n:9"></i></div><b>900만 원</b></div><div class="ms day"><div class="st"><i class="tk" style="--n:2;--w:32"></i></div><b>2일</b></div></div>
       </div>
     </div>
   </div>
   <div class="src">출처: 경쟁사 공개 가격표와 고객 공장 인터뷰 38건, 2026년 3분기, 차곡 전략팀 정리 · 경쟁사는 유형명으로 표기함</div>
-  <div class="tape feed" aria-hidden="true"><i class="rec" style="height:100%" data-rec="58,-14,82,-12,70,-10,74"></i></div>
 </section>
 
-<!-- 07 · 단위경제 -->
-<section class="slide" data-title="단위경제" data-hd-nosub>
+<!-- 07 · 고객당 수익 -->
+<section class="slide" data-title="고객당 수익">
   <div class="top">
-    <div class="kick"><span>단위경제 · UNIT ECONOMICS</span></div>
-    <div class="meta">차곡 · 시리즈 B 로드쇼</div>
+    <div class="kick"><span>고객당 수익</span></div>
+    <div class="meta"><span class="co">차곡</span> · 시리즈 B 투자 설명회</div>
   </div>
   <div class="body hdb">
     <header class="hd">
-      <h2 class="hl" data-hd="title">공장 1곳의 획득 비용은 14.4개월 만에 회수됨</h2>
+      <h2 class="hl" data-hd="title">고객 공장 1곳 확보 비용을 14.4개월 만에 회수함</h2>
+      <p class="sub" data-hd="sub">공장 1곳의 누적 매출총이익과 확보 비용(만 원, 계약 후 36개월)</p>
     </header>
     <div class="cnt" data-hd="body">
       <div class="ue-grid">
         <div class="slip ue-board">
-          <div class="caprow cap"><span>유지 공장 1곳의 누적 매출총이익 · 만 원 · 1눈금 = 1개월</span><span>계약 후 경과 개월</span></div>
-          <!-- 좌표: x = 70 + 개월 × 25 (36개월 → 970), y = 420 − 금액(만 원) × 0.05 (2,000 → 320)
-               눈금 m의 높이 = 월 이익 181만 원 × m. 회수점 = 2,600 ÷ 181 = 14.4개월 → (430, 290)
-               축 아래 테이프는 회수 전 14.4개월을 빈 구간으로, 회수 뒤를 가동 눈금으로 찍음 -->
-          <svg viewBox="0 8 990 472" role="img" aria-label="달마다 쌓인 누적 매출총이익이 14.4개월에 CAC 2,600만 원을 넘는 눈금 차트">
-            <g stroke="var(--seam)" stroke-width="1" stroke-dasharray="3 5"><line x1="70" y1="320.0" x2="970" y2="320.0"/><line x1="70" y1="220.0" x2="970" y2="220.0"/><line x1="70" y1="120.0" x2="970" y2="120.0"/><line x1="70" y1="20.0" x2="970" y2="20.0"/></g>
-            <g fill="var(--haze)" font-size="18" text-anchor="end"><text x="58" y="426.0">0</text><text x="58" y="326.0">2,000</text><text x="58" y="226.0">4,000</text><text x="58" y="126.0">6,000</text><text x="58" y="26.0">8,000</text></g>
-            <g fill="var(--haze)" font-size="18" text-anchor="middle"><text x="70" y="476">0</text><text x="220" y="476">6</text><text x="370" y="476">12</text><text x="520" y="476">18</text><text x="670" y="476">24</text><text x="820" y="476">30</text><text x="970" y="476">36</text></g>
-            <path d="M92.0 420V410.9h6V420zM117.0 420V401.9h6V420zM142.0 420V392.9h6V420zM167.0 420V383.8h6V420zM192.0 420V374.8h6V420zM217.0 420V365.7h6V420zM242.0 420V356.6h6V420zM267.0 420V347.6h6V420zM292.0 420V338.6h6V420zM317.0 420V329.5h6V420zM342.0 420V320.4h6V420zM367.0 420V311.4h6V420zM392.0 420V302.4h6V420zM417.0 420V293.3h6V420z" fill="var(--faint)"/>
-            <path d="M442.0 420V284.2h6V420zM467.0 420V275.2h6V420zM492.0 420V266.1h6V420zM517.0 420V257.1h6V420zM542.0 420V248.0h6V420zM567.0 420V239.0h6V420zM592.0 420V229.9h6V420zM617.0 420V220.9h6V420zM642.0 420V211.8h6V420zM667.0 420V202.8h6V420zM692.0 420V193.8h6V420zM717.0 420V184.7h6V420zM742.0 420V175.6h6V420zM767.0 420V166.6h6V420zM792.0 420V157.6h6V420zM817.0 420V148.5h6V420zM842.0 420V139.4h6V420zM867.0 420V130.4h6V420zM892.0 420V121.3h6V420zM917.0 420V112.3h6V420zM942.0 420V103.2h6V420zM967.0 420V94.2h6V420z" fill="var(--aubergine)"/>
-            <rect x="70" y="420" width="900" height="2" fill="var(--aubergine)"/>
-            <rect x="70" y="428" width="900" height="22" fill="var(--lilac)"/>
-            <path d="M433.0 431h2v16h-2zM438.0 431h2v16h-2zM443.0 431h2v16h-2zM448.0 431h2v16h-2zM453.0 431h2v16h-2zM458.0 431h2v16h-2zM463.0 431h2v16h-2zM468.0 431h2v16h-2zM473.0 431h2v16h-2zM478.0 431h2v16h-2zM483.0 431h2v16h-2zM488.0 431h2v16h-2zM493.0 431h2v16h-2zM498.0 431h2v16h-2zM503.0 431h2v16h-2zM508.0 431h2v16h-2zM513.0 431h2v16h-2zM518.0 431h2v16h-2zM523.0 431h2v16h-2zM528.0 431h2v16h-2zM533.0 431h2v16h-2zM538.0 431h2v16h-2zM543.0 431h2v16h-2zM548.0 431h2v16h-2zM553.0 431h2v16h-2zM558.0 431h2v16h-2zM563.0 431h2v16h-2zM568.0 431h2v16h-2zM573.0 431h2v16h-2zM578.0 431h2v16h-2zM583.0 431h2v16h-2zM588.0 431h2v16h-2zM593.0 431h2v16h-2zM598.0 431h2v16h-2zM603.0 431h2v16h-2zM608.0 431h2v16h-2zM613.0 431h2v16h-2zM618.0 431h2v16h-2zM623.0 431h2v16h-2zM628.0 431h2v16h-2zM633.0 431h2v16h-2zM638.0 431h2v16h-2zM643.0 431h2v16h-2zM648.0 431h2v16h-2zM653.0 431h2v16h-2zM658.0 431h2v16h-2zM663.0 431h2v16h-2zM668.0 431h2v16h-2zM673.0 431h2v16h-2zM678.0 431h2v16h-2zM683.0 431h2v16h-2zM688.0 431h2v16h-2zM693.0 431h2v16h-2zM698.0 431h2v16h-2zM703.0 431h2v16h-2zM708.0 431h2v16h-2zM713.0 431h2v16h-2zM718.0 431h2v16h-2zM723.0 431h2v16h-2zM728.0 431h2v16h-2zM733.0 431h2v16h-2zM738.0 431h2v16h-2zM743.0 431h2v16h-2zM748.0 431h2v16h-2zM753.0 431h2v16h-2zM758.0 431h2v16h-2zM763.0 431h2v16h-2zM768.0 431h2v16h-2zM773.0 431h2v16h-2zM778.0 431h2v16h-2zM783.0 431h2v16h-2zM788.0 431h2v16h-2zM793.0 431h2v16h-2zM798.0 431h2v16h-2zM803.0 431h2v16h-2zM808.0 431h2v16h-2zM813.0 431h2v16h-2zM818.0 431h2v16h-2zM823.0 431h2v16h-2zM828.0 431h2v16h-2zM833.0 431h2v16h-2zM838.0 431h2v16h-2zM843.0 431h2v16h-2zM848.0 431h2v16h-2zM853.0 431h2v16h-2zM858.0 431h2v16h-2zM863.0 431h2v16h-2zM868.0 431h2v16h-2zM873.0 431h2v16h-2zM878.0 431h2v16h-2zM883.0 431h2v16h-2zM888.0 431h2v16h-2zM893.0 431h2v16h-2zM898.0 431h2v16h-2zM903.0 431h2v16h-2zM908.0 431h2v16h-2zM913.0 431h2v16h-2zM918.0 431h2v16h-2zM923.0 431h2v16h-2zM928.0 431h2v16h-2zM933.0 431h2v16h-2zM938.0 431h2v16h-2zM943.0 431h2v16h-2zM948.0 431h2v16h-2zM953.0 431h2v16h-2zM958.0 431h2v16h-2zM963.0 431h2v16h-2zM968.0 431h2v16h-2z" fill="var(--aubergine)"/>
-            <text x="250" y="445" fill="var(--aubergine)" font-size="17" font-weight="600" text-anchor="middle">회수 구간</text>
-            <line x1="70" y1="290" x2="430" y2="290" stroke="var(--aubergine)" stroke-width="2" stroke-dasharray="7 5"/>
-            <text x="76" y="278" fill="var(--aubergine)" font-size="19" font-weight="600">CAC 2,600만 원</text>
-            <line x1="430" y1="196" x2="430" y2="450" stroke="var(--coral)" stroke-width="4"/>
-            <text x="420" y="184" fill="var(--coral-ink)" font-size="44" font-weight="800" letter-spacing="-1.5" text-anchor="end">14.4개월</text>
-            <text x="420" y="140" fill="var(--aubergine)" font-size="19" font-weight="600" text-anchor="end">회수 시점</text>
-            <text x="973" y="76" fill="var(--aubergine)" font-size="19" font-weight="600" text-anchor="end">36개월 누적 6,520만 원</text>
-          </svg>
+          <div class="caprow cap"><span>공장 1곳에서 쌓이는 매출총이익(만 원) · 1눈금 = 1개월</span><span>계약 후 경과 개월</span></div>
+          <!-- data-gain = 월 이익, data-cost = 확보 비용, data-months = 보여 줄 개월 수. 눈금 높이와 회수 시점은 스크립트가 계산함 -->
+          <svg class="pay" viewBox="0 8 990 472" role="img" aria-label="달마다 쌓인 매출총이익이 확보 비용을 넘는 시점" data-gain="181" data-cost="2600" data-months="36" data-unit="만 원"></svg>
         </div>
         <div class="slip stats perf">
-          <div class="stat"><div class="cap">ARPA · 공장당 연 매출</div><div class="v">3,020<small>만 원</small></div><p>ARR 64억 원 ÷ 공장 212곳</p></div>
+          <div class="stat"><div class="cap">공장당 연 매출</div><div class="v">3,020<small>만 원</small></div><p>ARR 64억 원 ÷ 공장 212곳</p></div>
           <div class="stat"><div class="cap">매출총이익률</div><div class="v">72<small>%</small></div><p>월 이익 181만 원 기준</p></div>
-          <div class="stat"><div class="cap">CAC · 공장 1곳 획득 비용</div><div class="v">2,600<small>만 원</small></div><p>영업·설치 인건비 포함</p></div>
-          <div class="stat"><div class="cap">LTV / CAC · 5년, 이탈 반영</div><div class="v">3.8<small>배</small></div><p>5년 이익 1억 3만 원, 연 이탈 4.2% 반영</p></div>
+          <div class="stat"><div class="cap">고객 공장 1곳 확보 비용</div><div class="v">2,600<small>만 원</small></div><p>영업·설치 인건비 포함</p></div>
+          <div class="stat"><div class="cap">5년 이익 ÷ 확보 비용</div><div class="v">3.8<small>배</small></div><p>5년 이익 약 1억 원, 연 이탈 4.2% 반영</p></div>
         </div>
       </div>
     </div>
   </div>
-  <div class="src">출처: 차곡 재무팀 코호트 분석, 2024 Q1 ~ 2026 Q3 계약 공장 기준 · LTV는 ARPA 고정, NRR 128% 확장분 제외</div>
-  <div class="tape feed" aria-hidden="true"><i class="rec" style="height:100%" data-rec="66,-11,90,-9,84,-8,52"></i></div>
+  <div class="src">출처: 차곡 재무팀, 2024년 1분기~2026년 3분기 계약 공장 기준 · 5년 이익은 공장당 매출을 고정하고 매출 확대분을 뺀 값</div>
 </section>
 
-<!-- 08 · 로드맵 (실적에서 계획으로 넘어가는 구분 장) -->
-<section class="slide night" data-title="로드맵">
+<!-- 08 · 성장 계획 (실적에서 계획으로 넘어가는 구분 장) -->
+<section class="slide night" data-title="성장 계획">
   <div class="top">
-    <div class="kick"><span>로드맵 · ROADMAP</span></div>
-    <div class="meta">차곡 · 시리즈 B 로드쇼</div>
+    <div class="kick"><span>성장 계획</span></div>
+    <div class="meta"><span class="co">차곡</span> · 시리즈 B 투자 설명회</div>
   </div>
   <div class="body hdb">
     <header class="hd">
-      <h2 class="hl" data-hd="title">2028년 2분기에 월 손익분기 도달을 목표로 함</h2>
+      <h2 class="hl" data-hd="title">2028년 2분기에 월 손익분기에 도달하고자 함</h2>
       <p class="sub" data-hd="sub">분기 말 목표 ARR과 이정표(억 원, 2026년 4분기~2028년 4분기)</p>
     </header>
     <div class="cnt" data-hd="body">
-      <!-- 가로 위치 = 2026년 9월 말 이후 개월 수 × --u. 이정표는 3, 9, 15, 21, 27개월. 가동 눈금은 손익분기(21개월)부터 찍음.
-           이정표 안의 작은 띠는 1눈금 = ARR 10억 원 -->
-      <div class="plan">
-        <div class="caprow cap"><span>테이프 1눈금 = 1개월 · 빈 구간 = 손익분기 전, 촘촘한 눈금 = 손익분기 뒤</span><span>이정표 띠 1눈금 = ARR 10억 원</span></div>
+      <!-- 가로 위치 = 2026년 9월 말 이후 개월 수 × --u. 이정표는 data-m의 3, 9, 15, 21, 27개월. 산호색 눈금은 --even(손익분기까지 21개월)부터 32개월까지 한 달에 하나씩 찍고,
+           data-m이 --even과 같은 이정표를 강조함. 손익분기 달을 바꾸면 --even과 함께 제목, 이정표의 글, 마무리의 "손익분기가 늦으면" 칸을 고침.
+           이정표 안의 막대 길이는 --n × 10억 원 -->
+      <div class="plan" style="--even:21">
+        <div class="caprow cap"><span>1눈금 = 1개월(이정표 세로선도 같은 축) · 산호색 눈금 = 손익분기부터의 달</span><span>이정표 막대 길이 = 분기 말 ARR</span></div>
         <div class="tape">
-          <div class="now">현재 · 2026 Q3 ARR 64억</div>
-          <i class="rec" data-rec="108"></i>
-          <i class="tk dim" style="--n:33;--w:12"></i>
+          <div class="now">현재 · 2026년 3분기 ARR 64억 원</div>
+          <i class="tk run"></i>
+          <i class="tk dim" style="--n:32;--w:12"></i>
         </div>
-        <div class="marks">
-          <div class="mk"><div class="when">2026 Q4</div><div class="arr">72<small>억 원</small></div><div class="st"><i class="tk" style="--n:7.2"></i></div><div class="what">베트남 협력 공장 2곳 파일럿 시작</div></div>
-          <div class="mk"><div class="when">2027 Q2</div><div class="arr">100<small>억 원</small></div><div class="st"><i class="tk" style="--n:10"></i></div><div class="what">예측 모델 v3 출시, 경보 정확도 90% 목표</div></div>
-          <div class="mk"><div class="when">2027 Q4</div><div class="arr">140<small>억 원</small></div><div class="st"><i class="tk" style="--n:14"></i></div><div class="what">베트남 정식 출시, 고객 공장 450곳</div></div>
-          <div class="mk hit"><div class="when">2028 Q2</div><div class="arr">170<small>억 원</small></div><div class="st"><i class="tk on" style="--n:17"></i></div><div class="what">월 손익분기 도달, 현재 ARR의 2.7배</div></div>
-          <div class="mk"><div class="when">2028 Q4</div><div class="arr">200<small>억 원</small></div><div class="st"><i class="tk" style="--n:20"></i></div><div class="what">시리즈 C 또는 상장 준비 착수</div></div>
+        <div class="marks"><i hidden style="display:none" data-fit="max" data-of=".mk .st" data-len="14" data-base="10" data-unit="억 원" data-id="marks"></i>
+          <div class="mk" data-m="3"><div class="when">2026년 4분기</div><div class="arr">72<small>억 원</small></div><div class="st"><i class="tk" style="--n:7.2"></i></div><div class="what">베트남 협력 공장 2곳에서 시범 운영</div></div>
+          <div class="mk" data-m="9"><div class="when">2027년 2분기</div><div class="arr">100<small>억 원</small></div><div class="st"><i class="tk" style="--n:10"></i></div><div class="what">새 예측 모델 출시, 경보 정확도 90% 목표</div></div>
+          <div class="mk" data-m="15"><div class="when">2027년 4분기</div><div class="arr">140<small>억 원</small></div><div class="st"><i class="tk" style="--n:14"></i></div><div class="what">베트남 정식 출시, 고객 공장 450곳</div></div>
+          <div class="mk hit" data-m="21"><div class="when">2028년 2분기</div><div class="arr">170<small>억 원</small></div><div class="st"><i class="tk on" style="--n:17"></i></div><div class="what">월 손익분기 도달, 현재 ARR의 2.7배</div></div>
+          <div class="mk" data-m="27"><div class="when">2028년 4분기</div><div class="arr">200<small>억 원</small></div><div class="st"><i class="tk" style="--n:20"></i></div><div class="what">시리즈 C 또는 상장 준비 착수</div></div>
         </div>
       </div>
     </div>
   </div>
   <div class="src">출처: 차곡 2027~2028 사업계획, 2026년 11월 이사회 승인안 · ARR은 분기 말 목표치</div>
-  <div class="tape feed" aria-hidden="true"><i class="rec" style="height:100%" data-rec="74,-8,104,-7,96,-6,25"></i></div>
 </section>
 
 <!-- 09 · 자금 사용처 -->
 <section class="slide" data-title="자금 사용처">
   <div class="top">
-    <div class="kick"><span>자금 사용처 · USE OF FUNDS</span></div>
-    <div class="meta">차곡 · 시리즈 B 로드쇼</div>
+    <div class="kick"><span>자금 사용처</span></div>
+    <div class="meta"><span class="co">차곡</span> · 시리즈 B 투자 설명회</div>
   </div>
   <div class="body hdb">
     <header class="hd">
@@ -685,41 +691,40 @@
     </header>
     <div class="cnt" data-hd="body">
       <!-- 조각 폭 = 금액(억 원) × --u. 1눈금 = 1억 원, 합계 120눈금 -->
-      <div class="fund" role="img" aria-label="자금 120억 원 배정. 제품·AI 개발 48억, 국내 영업 36억, 베트남 24억, 운영자금 12억">
+      <div class="fund" data-fit="sum" data-len="88.14" data-base="1" data-unit="억 원" data-id="fund" role="img" aria-label="자금 120억 원 배정. 제품·AI 개발 48억, 국내 영업 36억, 베트남 24억, 운영자금 12억">
         <div class="s hit" style="--n:48"><b>48억</b><i class="tk on" style="--n:48"></i></div>
         <div class="s" style="--n:36"><b>36억</b><i class="tk" style="--n:36"></i></div>
         <div class="s" style="--n:24"><b>24억</b><i class="tk" style="--n:24"></i></div>
         <div class="s" style="--n:12"><b>12억</b><i class="tk" style="--n:12"></i></div>
       </div>
-      <div class="fund-scale cap caprow"><span>1눈금 = 1억 원</span><span>30개월 집행 · 손익분기 뒤 잔액 30억 원은 베트남 확장과 운영 예비비로 사용</span><span>120억 원</span></div>
+      <div class="fund-scale cap caprow"><span data-tick="fund"></span><span>30개월 집행 · 손익분기 뒤 잔액 30억 원은 베트남 확장과 운영 예비비로 사용</span><span>120억 원</span></div>
       <!-- 집행 검산: 2027.01~2028.06 18개월 × 5억 = 90억, 손익분기 뒤 2028.07~2029.06 12개월 × 2.5억 = 30억, 합계 120억. 손익분기 시점 잔액 = 120 − 90 = 30억 (베트남 확장과 운영 예비비로 사용) -->
       <div class="slip fund-run">
         <div><span>손익분기 전 월 집행</span><b>5<small>억 원</small></b></div>
         <div><span>손익분기 뒤 월 집행</span><b>2.5<small>억 원</small></b></div>
-        <div><span>손익분기 2028.06까지</span><b>18<small>개월</small></b></div>
+        <div><span>2028년 6월까지</span><b>18<small>개월</small></b></div>
         <div><span>손익분기 시점 잔액</span><b>30<small>억 원</small></b></div>
       </div>
       <div class="fund-tbl">
-        <div><div class="nm">제품·AI 개발</div><div class="v">48<small>억 원</small><em>40%</em></div><p>예측 모델 v3, 센서 원가 절감, 데이터 엔지니어 14명 채용에 사용함</p></div>
-        <div><div class="nm">국내 영업 확장</div><div class="v">36<small>억 원</small><em>30%</em></div><p>영남·충청 거점 2곳 개설, 설치 인력 2배 확충에 사용함</p></div>
-        <div><div class="nm">베트남 진출</div><div class="v">24<small>억 원</small><em>20%</em></div><p>현지 법인 설립과 협력 공장 파일럿 운영에 사용함</p></div>
-        <div><div class="nm">운영자금</div><div class="v">12<small>억 원</small><em>10%</em></div><p>손익분기 전 6개월분 고정비 예비 자금임</p></div>
+        <div><div class="nm">제품·AI 개발</div><div class="v">48<small>억 원</small><em>40%</em></div><p>새 예측 모델, 센서 원가 절감, 데이터 엔지니어 14명 채용</p></div>
+        <div><div class="nm">국내 영업 확장</div><div class="v">36<small>억 원</small><em>30%</em></div><p>영남·충청 거점 2곳 개설, 설치 인력 2배 확충</p></div>
+        <div><div class="nm">베트남 진출</div><div class="v">24<small>억 원</small><em>20%</em></div><p>현지 법인 설립과 협력 공장 시범 운영</p></div>
+        <div><div class="nm">운영자금</div><div class="v">12<small>억 원</small><em>10%</em></div><p>손익분기 전 고정비 예비 자금</p></div>
       </div>
     </div>
   </div>
   <div class="src">출처: 차곡 시리즈 B 자금 집행 계획, 2026년 11월 이사회 승인안</div>
-  <div class="tape feed" aria-hidden="true"><i class="rec" style="height:100%" data-rec="88,-6,120,-5,101"></i></div>
 </section>
 
 <!-- 10 · 팀 -->
 <section class="slide" data-title="팀">
   <div class="top">
-    <div class="kick"><span>팀 · TEAM</span></div>
-    <div class="meta">차곡 · 시리즈 B 로드쇼</div>
+    <div class="kick"><span>팀</span></div>
+    <div class="meta"><span class="co">차곡</span> · 시리즈 B 투자 설명회</div>
   </div>
   <div class="body hdb">
     <header class="hd">
-      <h2 class="hl" data-hd="title">경영진 4명의 설비·산업 AI 경력은 평균 15년임</h2>
+      <h2 class="hl" data-hd="title">경영진 4명이 설비와 산업 AI에서 평균 15년을 일함</h2>
       <p class="sub" data-hd="sub">경영진 경력과 부문별 인원(년, 명, 2026년 11월 기준)</p>
     </header>
     <div class="cnt" data-hd="body">
@@ -730,7 +735,7 @@
             <div class="n">15<small>년</small></div>
             <p class="cap">(18 + 14 + 16 + 12) ÷ 4명</p>
           </div>
-          <div class="hc perf">
+          <div class="hc perf" data-fit="max" data-len="12.8" data-base="1" data-unit="명" data-id="hc">
             <div class="hc-row"><span>연구개발</span><i class="tk" style="--n:41"></i><b>41<small>명</small></b></div>
             <div class="hc-row"><span>영업·설치</span><i class="tk" style="--n:33"></i><b>33<small>명</small></b></div>
             <div class="hc-row"><span>경영지원</span><i class="tk" style="--n:12"></i><b>12<small>명</small></b></div>
@@ -738,117 +743,85 @@
           </div>
         </div>
         <!-- 경력 띠 = 연수 × --u. 평균선 .avg의 left도 같은 식(15 × --u) -->
-        <div class="crew">
-          <div class="caprow cap"><span>경력 1눈금 = 1년 · 인원 1눈금 = 1명 · 세로선 = 평균 15년</span></div>
-          <div class="mate"><div><div class="role">CEO · 공동창업</div><div class="nm">서도현</div></div><div class="st"><i class="tk" style="--n:18;--w:26"></i></div><div class="yr">18<small>년</small></div><div><p>중견 공작기계사 설비보전팀장 출신임</p><p class="own">고객 공장 영업과 이사회 담당</p></div></div>
-          <div class="mate"><div><div class="role">CTO · 공동창업</div><div class="nm">류하은</div></div><div class="st"><i class="tk" style="--n:14;--w:26"></i></div><div class="yr">14<small>년</small></div><div><p>진동 신호처리 박사, 산업 AI 연구소 책임연구원 출신임</p><p class="own">예측 모델과 데이터 플랫폼 담당</p></div></div>
-          <div class="mate"><div><div class="role">COO</div><div class="nm">문태석</div></div><div class="st"><i class="tk" style="--n:16;--w:26"></i></div><div class="yr">16<small>년</small></div><div><p>자동차 부품사 생산기술 이사 출신임</p><p class="own">센서 설치와 베트남 진출 담당</p></div></div>
-          <div class="mate"><div><div class="role">CFO</div><div class="nm">배지원</div></div><div class="st"><i class="tk" style="--n:12;--w:26"></i></div><div class="yr">12<small>년</small></div><div><p>벤처캐피털 심사역 출신, 2025년 합류함</p><p class="own">재무, IR, 시리즈 B 실무 담당</p></div></div>
+        <div class="crew" data-fit="max" data-len="22.5" data-base="1" data-unit="년" data-id="crew">
+          <div class="caprow cap"><span>경력 <span data-tick="crew"></span> · 인원 <span data-tick="hc"></span> · 세로선 = 평균</span></div>
+          <div class="mate"><div><div class="role">대표 · 공동창업</div><div class="nm">서도현</div></div><div class="st"><i class="tk" style="--n:18;--w:26"></i></div><div class="yr">18<small>년</small></div><div><p>중견 공작기계사 설비보전팀장 출신</p><p class="own">고객 공장 영업과 이사회 담당</p></div></div>
+          <div class="mate"><div><div class="role">기술 총괄 · 공동창업</div><div class="nm">류하은</div></div><div class="st"><i class="tk" style="--n:14;--w:26"></i></div><div class="yr">14<small>년</small></div><div><p>진동 신호처리 박사, 산업 AI 연구소 책임연구원 출신</p><p class="own">예측 모델과 데이터 플랫폼 담당</p></div></div>
+          <div class="mate"><div><div class="role">운영 총괄</div><div class="nm">문태석</div></div><div class="st"><i class="tk" style="--n:16;--w:26"></i></div><div class="yr">16<small>년</small></div><div><p>자동차 부품사 생산기술 이사 출신</p><p class="own">센서 설치와 베트남 진출 담당</p></div></div>
+          <div class="mate"><div><div class="role">재무 총괄</div><div class="nm">배지원</div></div><div class="st"><i class="tk" style="--n:12;--w:26"></i></div><div class="yr">12<small>년</small></div><div><p>벤처캐피털 심사역 출신, 2025년 합류함</p><p class="own">재무와 투자자 소통 담당</p></div></div>
           <div class="avg"></div>
         </div>
       </div>
     </div>
   </div>
-  <div class="src">출처: 차곡 인사팀 인원 현황, 2026년 11월 기준 · 경영진 이름은 가상 예시임</div>
-  <div class="tape feed" aria-hidden="true"><i class="rec" style="height:100%" data-rec="104,-4,130,-3,79"></i></div>
+  <div class="src">출처: 차곡 인사팀 인원 현황, 2026년 11월 기준</div>
 </section>
 
 <!-- 11 · 투자 조건 -->
 <section class="slide" data-title="투자 조건">
   <div class="top">
-    <div class="kick"><span>투자 조건 · THE ASK</span></div>
-    <div class="meta">차곡 · 시리즈 B 로드쇼</div>
+    <div class="kick"><span>투자 조건</span></div>
+    <div class="meta"><span class="co">차곡</span> · 시리즈 B 투자 설명회</div>
   </div>
   <div class="body hdb">
     <header class="hd">
-      <h2 class="hl" data-hd="title">시리즈 B 120억 원 중 남은 모집액은 40억 원임</h2>
-      <p class="sub" data-hd="sub">시리즈 B 라운드 구성과 주요 투자 조건(억 원, %, 텀시트 초안 v2)</p>
+      <h2 class="hl" data-hd="title">시리즈 B 120억 원 중 80억 원을 확약받고 40억 원이 남음</h2>
+      <p class="sub" data-hd="sub">시리즈 B 라운드 구성과 주요 투자 조건(억 원, %, 조건 합의서 초안)</p>
     </header>
     <div class="cnt" data-hd="body">
-      <div class="caprow cap"><span>라운드 구성 · 총 120억 원 · 1눈금 = 1억 원</span><span>빈 구간 = 남은 모집액 · 이번 로드쇼</span></div>
+      <div class="caprow cap"><span>라운드 구성 · 총 120억 원 · <span data-tick="round"></span></span><span>빈 구간 = 남은 모집액</span></div>
       <!-- 칸 폭 = 금액(억 원) × --u. 확약분 60 + 20은 눈금을 채우고, 남은 40은 비운 채 아래에 산호색 자를 둠 -->
-      <div class="tape round" role="img" aria-label="120억 원 중 리드 60억, 기존 20억 확약, 남은 40억은 빈 구간">
-        <div class="p" style="--n:60"><b>리드 60억</b><i class="tk" style="--n:60"></i></div>
-        <div class="p" style="--n:20"><b>기존 20억</b><i class="tk" style="--n:20"></i></div>
+      <div class="tape round" data-fit="sum" data-len="90" data-base="1" data-unit="억 원" data-id="round" role="img" aria-label="120억 원 중 대표 투자자 60억, 기존 투자자 20억 확약, 남은 40억은 빈 구간">
+        <div class="p" style="--n:60"><b>대표 투자자 60억</b><i class="tk" style="--n:60"></i></div>
+        <div class="p" style="--n:20"><b>기존 투자자 20억</b><i class="tk" style="--n:20"></i></div>
         <div class="p open" style="--n:40"><b>40<small>억 원</small></b><i class="tk on" style="--n:40"></i></div>
       </div>
-      <div class="round-lab"><span>리드 투자사 1곳, 확약서 수령</span><span>기존 투자자, 확약</span><span>이번 로드쇼에서 모집</span></div>
+      <div class="round-lab"><span>대표 투자자 1곳, 확약서 받음</span><span>기존 투자자, 확약</span><span>이번 설명회에서 모집</span></div>
       <div class="slip terms">
         <div><div class="cap">투자 방식</div><div class="v w">상환전환우선주(RCPS)</div></div>
         <div><div class="cap">투자 전 기업가치</div><div class="v">680<small>억 원</small></div></div>
         <div><div class="cap">투자 후 기업가치</div><div class="v">800<small>억 원</small></div></div>
-        <div><div class="cap">라운드 전체 지분율 (120억)</div><div class="v">15.0<small>%</small></div></div>
-        <div class="hit"><div class="cap">남은 40억 지분율</div><div class="v">5.0<small>%</small></div></div>
+        <div><div class="cap">전체 120억 원의 지분율</div><div class="v">15.0<small>%</small></div></div>
+        <div class="hit"><div class="cap">남은 40억 원의 지분율</div><div class="v">5.0<small>%</small></div></div>
         <div><div class="cap">최소 참여 금액</div><div class="v">5<small>억 원</small></div></div>
       </div>
     </div>
   </div>
-  <div class="src">출처: 차곡 시리즈 B 텀시트 초안 v2, 2026년 11월 · 지분율 = 금액 ÷ 투자 후 기업가치 · 조건은 실사 결과에 따라 바뀔 수 있음</div>
-  <div class="tape feed" aria-hidden="true"><i class="rec" style="height:100%" data-rec="150,-2,168"></i></div>
+  <div class="src">출처: 차곡 시리즈 B 조건 합의서 초안, 2026년 11월 · 지분율 = 금액 ÷ 투자 후 기업가치 · 조건은 실사 결과에 따라 바뀔 수 있음</div>
 </section>
 
-<!-- 12 · 클로징 (빈 구간이 없는 테이프로 닫음) -->
-<section class="slide night" data-title="클로징" data-hd-skip>
+<!-- 12 · 마무리. data-total = 모집 총액, data-left = 남은 금액, data-min = 최소 참여 금액. 칸 수와 폭은 스크립트가 계산함 -->
+<section class="slide night" data-title="마무리" data-hd-skip>
   <div class="top">
-    <div class="kick"><span>다음 단계 · NEXT STEPS</span></div>
-    <div class="meta">차곡 · 시리즈 B 로드쇼</div>
+    <div class="kick"><span>참여 요청</span></div>
+    <div class="meta"><span class="co">차곡</span> · 시리즈 B 투자 설명회</div>
   </div>
-  <div class="tape cl-tape" aria-hidden="true"><i class="rec" style="height:100%" data-rec="320"></i></div>
-  <div class="body">
-    <h2 class="cl-h">참여 의향서는<br>12월 18일까지 접수함</h2>
-    <p class="sub cl-sub">투자 계약과 클로징은 2027년 1월 29일이며, 최소 참여 금액은 5억 원임</p>
-    <div class="cl-steps">
-      <div class="slip step"><div class="d">12.11<small>금요일</small></div><div class="t">실사 자료실 개방</div><p>재무, 계약, 코호트 원자료를 공개함. 권한은 IR 메일로 신청함.</p></div>
-      <div class="slip step hit"><div class="d">12.18<small>금요일</small></div><div class="t">참여 의향서 마감</div><p>참여 금액과 조건 의견을 접수함.</p></div>
-      <div class="slip step"><div class="d">01.29<small>2027</small></div><div class="t">투자 계약과 클로징</div><p>납입 후 2월부터 베트남 법인 설립에 착수함.</p></div>
-    </div>
-    <div class="contact">
-      <div><div class="cap">IR 문의 · CFO 사무실</div><div class="who">ir@chagok.example · 02-0000-0000</div></div>
-      <div class="lock">AI ROASTING</div>
-    </div>
+  <h2 class="cl-h">12월 18일까지 남은 40억 원의 참여 의향을 요청함</h2>
+  <p class="sub cl-sub">한 칸이 최소 참여 금액 5억 원이고, 여덟 칸이 비어 있음</p>
+  <div class="tape cl-tape" data-total="120" data-left="40" data-min="5" role="img" aria-label="모집 총액 120억 원 가운데 80억 원은 확약되고 40억 원이 남음">
+    <div class="in"><b>확약받은 금액<em>80억 원</em></b><i class="rec" data-rec="80"></i></div>
+    <div class="left"></div>
+    <div class="ask">남은 금액<em>40<small>억 원</small></em></div>
   </div>
+  <div class="cl-terms">
+    <div class="hit"><div class="cap">참여 의향 마감</div><b>12월 18일(금)</b><p>실사 자료는 12월 11일(금)에 공개</p></div>
+    <div><div class="cap">5억 원의 지분</div><b>0.63%</b><p>투자 후 기업가치 800억 원 기준</p></div>
+    <div><div class="cap">계약과 납입</div><b>2027년 1월 29일(금)</b><p>2월에 베트남 법인 설립 시작</p></div>
+    <div><div class="cap">손익분기가 6개월 늦으면</div><b>추가 투자 없이 버팀</b><p>남겨 둔 30억 원 = 월 5억 원 × 6개월</p></div>
+  </div>
+  <div class="contact">투자 문의 · 재무 총괄 · ir@chagok.example · 02-0000-0000</div>
 </section>
 
 </div>
 <script>
+/* 그림의 좌표와 크기가 숫자가 아니면 0으로 둔다. 너비와 높이는 음수가 될 수 없다. */
+function sane(k, v) { if (/href$/.test(k)) return v; if (/NaN|Infinity/.test(v)) v = String(v).replace(/-?(NaN|Infinity)/g, '0'); return /^(width|height|r|rx|ry)$/.test(k) && parseFloat(v) < 0 ? 0 : v; }
 (function () {
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
   var total = slides.length;
   var cur = 0;
 
   // 슬라이드 안에는 진행 레일, 장 번호, 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다
-
-  // 표지 워드마크 크기: 글자 수로 자동 지정 (3자 이하 기본, 4~5자 wm-m, 6자 이상 wm-l)
-  Array.prototype.forEach.call(document.querySelectorAll('.wordmark'), function (w) {
-    var n = w.textContent.replace(/\s/g, '').length;
-    if (n >= 6) w.classList.add('wm-l'); else if (n >= 4) w.classList.add('wm-m');
-  });
-
-  // 시그니처: 눈금과 가동 기록 테이프. 값은 HTML의 --n, data-rec에만 적고 여기서는 그리기만 한다
-  function draw(el, w, h, d) {
-    el.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '"/></svg>';
-  }
-  // 값 눈금: 1칸 = 10단위 폭, 눈금 굵기는 --w(기본 40, 간격 대비 %). 열 번째마다 온 길이, 나머지는 72%
-  Array.prototype.forEach.call(document.querySelectorAll('.tk'), function (el) {
-    var n = parseFloat(getComputedStyle(el).getPropertyValue('--n')) || 0, up = el.classList.contains('up');
-    var w = (parseFloat(getComputedStyle(el).getPropertyValue('--w')) || 40) / 10, o = 5 - w / 2;
-    var d = '';
-    for (var k = 0; k < Math.round(n); k++) {
-      var len = (k + 1) % 10 === 0 ? 100 : 72;
-      d += up ? 'M0 ' + ((n - k) * 10 - 5 - w / 2).toFixed(2) + 'h' + len + 'v' + w + 'h-' + len + 'z' : 'M' + (k * 10 + o).toFixed(2) + ' 100v-' + len + 'h' + w + 'v' + len + 'z';
-    }
-    if (up) draw(el, 100, n * 10, d); else draw(el, n * 10, 100, d);
-  });
-  // 가동 기록: 양수는 이어서 찍는 눈금 수, 음수는 비우는 칸 수
-  Array.prototype.forEach.call(document.querySelectorAll('.rec[data-rec]'), function (el) {
-    var x = 0, d = '';
-    el.getAttribute('data-rec').split(',').forEach(function (s) {
-      var v = parseInt(s, 10);
-      for (var k = 0; k < v; k++) d += 'M' + ((x + k) * 10 + 3) + ' 0h4v100h-4z';
-      x += Math.abs(v);
-    });
-    draw(el, x * 10, 100, d);
-  });
 
   function showSlide(i) {
     i = Math.max(0, Math.min(total - 1, i));
@@ -858,10 +831,192 @@
   }
   window.showSlide = showSlide;
 
+  // 그림마다 따로 돌린다. 한 장을 빼거나 값이 틀려도 나머지 장은 그려진다
+  function scene(name, fn) { try { fn(); } catch (e) { console.info('건너뛴 그림: ' + name + ' ' + e.message); } }
+  var all = function (q, el) { return Array.prototype.slice.call((el || document).querySelectorAll(q)); };
+/* 다른 언어: 한자와 가나는 넓게 센다. kan은 글의 길이를 한글 글자 수로 어림하고, tomak은 줄을 나눌 토막과 잇는 글자를 돌려준다(일본어와 중국어는 낱말 단위, 구두점과 숫자 뒤 단위는 앞에 붙인다). */
+const HANJA = /[\u3000-\u9fff\uf900-\ufaff\uff00-\uff60]/;
+const kan = t => { t = String(t); return HANJA.test(t) ? [...t].reduce((n, c) => n + (HANJA.test(c) ? 1.15 : 0.72), 0) : /[가-힣]/.test(t) || !/[A-Za-z]{3}/.test(t) ? t.length : t.length * 0.72; };
+const tomak = t => {
+  t = String(t); if (!HANJA.test(t)) return [t.split(' '), ' '];
+  const cut = window.Intl && Intl.Segmenter ? [...new Intl.Segmenter(document.documentElement.lang || 'ja', { granularity: 'word' }).segment(t)].map(s => s.segment) : [...t];
+  return [cut.reduce((a, w) => { const k = a.length - 1; if (k >= 0 && (/^[\s、。，．・：；！？）」』】％%),.:;!?ーぁぃぅぇぉっゃゅょァィゥェォッャュョ々]/.test(w) || /[\d（「『【(]$/.test(a[k]))) a[k] += w; else a.push(w); return a; }, []), ''];
+};
+/* 다른 언어로 만든 덱에서만 돈다. 앞 이름표가 길어져 같은 줄의 다음 글에 닿으면 앞 글의 실제 폭만큼 뒤 글을 밀고, 자리가 없으면 두 글을 14px까지 함께 줄인다. */
+function bikida() {
+  document.querySelectorAll('.slide').forEach(slide => {
+    const F = slide.getBoundingClientRect(), u = F.width / 1600; if (!u) return;
+    /* 긴 제목이 점검에서 왼쪽 위로 옮겨졌으면 제자리로 돌리고, 장 밖으로 나가면 글자를 줄인다 */
+    slide.querySelectorAll('h1, h2, [data-hd="title"]').forEach(h => { h.style.removeProperty('translate'); const g = document.createRange(); g.selectNodeContents(h); const q = g.getBoundingClientRect(), room = F.right - 56 * u - q.left; if (q.width > room && room > 0) h.style.fontSize = parseFloat(getComputedStyle(h).fontSize) * Math.max(0.55, room / q.width) / F.width * 100 + 'cqw'; });
+    const box = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }, seen = new Set(), all = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT); let n;
+    while ((n = all.nextNode())) { const e = n.parentNode.closest('svg text') || n.parentNode; if (n.data.trim() && !e.closest('h1, h2, style, script, [data-hd="title"], [aria-hidden="true"] .bead') && getComputedStyle(e).writingMode === 'horizontal-tb') seen.add(e); }
+    seen.forEach(e => { if (/^translate\([^)]*\) $/.test(e.getAttribute('transform') || '')) e.removeAttribute('transform'); }); /* 점검이 안쪽으로 옮긴 글자는 제자리로 돌려놓고 크기로 맞춘다 */
+    const list = [...seen], isSvg = e => !!e.ownerSVGElement, small = (e, k) => { const z = parseFloat(getComputedStyle(e).fontSize), m = isSvg(e) ? e.getScreenCTM().a : 1, next = Math.max(14 * u, z * m * k); if (next >= z * m) return false; e.style.fontSize = isSvg(e) ? next / m + 'px' : next / F.width * 100 + 'cqw'; return true; };
+    for (let turn = 0; turn < 12; turn++) {
+      let hit = 0; const R = list.map(box);
+      for (let i = 0; i < list.length; i++) for (let j = 0; j < list.length; j++) {
+        const a = R[i], b = R[j], A = list[i], B = list[j];
+        if (i === j || !a.width || !b.width || a.left > b.left || a.left === b.left && i > j || A.contains(B) || B.contains(A)) continue;
+        const tallest = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top), lap = a.right + 6 * u - b.left; if (tallest < Math.min(a.height, b.height) * 0.45 || lap <= 0.5 || a.right - b.left < -5 * u) continue;
+        const anchor = getComputedStyle(B).textAnchor; let room = 0;
+        if (isSvg(B) && anchor === 'start' && !B.hasAttribute('transform') && B.hasAttribute('x')) { const end = R.reduce((m, c, k) => k !== j && k !== i && c.width && c.left >= b.right - 1 && Math.min(c.bottom, b.bottom) - Math.max(c.top, b.top) > 0 ? Math.min(m, c.left - 10 * u) : m, F.right - 78 * u); room = end - b.right; }
+        if (room >= lap && lap < 260 * u) { B.setAttribute('x', +B.getAttribute('x') + (lap + 6 * u) / B.getScreenCTM().a); hit++; }
+        else { const p = small(A, 0.94), q = small(B, 0.94); if (p || q) hit++; }
+        R[i] = box(A); R[j] = box(B);
+      }
+      if (!hit) break;
+    }
+    for (const e of list) { const q = box(e), over = q.right - (F.right - 20 * u); if (isSvg(e) && over > 0 && q.width > over) small(e, getComputedStyle(e).textAnchor === 'middle' ? 1 - 2 * over / q.width : 1 - over / q.width); } /* 장 밖으로 나가는 그림 글자 */
+    /* 상자나 막대 안에서 시작한 글이 상자 밖으로 나가면 들어갈 만큼 줄인다 */
+    const shapes = [...slide.querySelectorAll('svg rect, svg path')].filter(p => p.getAttribute('fill') !== 'none').map(p => [p, p.getBoundingClientRect()]).filter(([, q]) => q.width > 70 * u && q.height > 18 * u && q.width < F.width * 0.6);
+    for (const e of list) {
+      if (!isSvg(e)) continue; const q = box(e), mid = (q.top + q.bottom) / 2, c = (q.left + q.right) / 2, start = getComputedStyle(e).textAnchor === 'start';
+      const hold = shapes.filter(([p, r]) => p.compareDocumentPosition(e) & 4 && r.top < mid && r.bottom > mid && (start ? r.left <= q.left && r.right > q.left + 40 * u : r.left < c && r.right > c)).sort((a, b) => a[1].width - b[1].width)[0]; if (!hold) continue;
+      const room = start ? hold[1].right - 8 * u - q.left : hold[1].width - 12 * u; if (q.width > room && room > q.width * 0.6) small(e, room / q.width);
+    }
+  });
+}
+if (!/^ko/.test(document.documentElement.lang || 'ko') && document.fonts) document.fonts.ready.then(() => setTimeout(bikida, 40));
+/* 앞 단위: 단위 자리에 '$|'나 '$|M'처럼 적으면 | 앞의 말이 부호 뒤, 숫자 앞으로 간다. 예: -4.8과 '$|M'은 -$4.8M */
+const apdan = t => t.replace(/([\d][\d.,]*)\s*((?:[A-Z]{0,3}[$£€¥₩]|[A-Z]{3} ?))\|/g, '$2$1').replace(/((?:[A-Z]{0,3}[$£€¥₩]|[A-Z]{3} ?))\|/g, '$1');
+queueMicrotask(() => { const all = document.createTreeWalker(document.querySelector('.sl-frame') || document.body, NodeFilter.SHOW_TEXT); let n, last; while ((n = all.nextNode())) { if (n.data.includes('|') && !/SCRIPT|STYLE/.test(n.parentNode.tagName)) { const m = n.data.match(/^\s*((?:[A-Z]{0,3}[$£€¥₩]|[A-Z]{3} ?))\|/); if (m && last && last.parentNode === n.parentNode.parentNode && /\d$/.test(last.data)) { last.data = last.data.replace(/[\d][\d.,]*$/, v => m[1] + v); n.data = n.data.replace(m[0], ''); } else n.data = apdan(n.data); } last = n; } });
+  /* 코드가 그림에 찍는 말. 왼쪽은 이름표이므로 두고, 영문 덱이면 오른쪽만 바꾼다. {0}, {1}은 값이 들어갈 자리다 */
+  var WORDS = {
+    '1눈금 = {0}': '1눈금 = {0}', '짙은 눈금 = 현재 {0}': '짙은 눈금 = 현재 {0}', '{0}억': '{0}억', '확보 비용 {0}': '확보 비용 {0}', '{0}개월': '{0}개월', '회수 시점': '회수 시점',
+    '{0}개월 안에 회수하지 못함': '{0}개월 안에 회수하지 못함', '{0}개월 누적 {1}': '{0}개월 누적 {1}', '이익이 없어 회수 시점을 계산하지 못함': '이익이 없어 회수 시점을 계산하지 못함', '자료 없음': '자료 없음'
+  };
+  var mal = function (k, a, b) { return (WORDS[k] == null ? k : WORDS[k]).replace('{0}', a).replace('{1}', b); };
+  var num = function (v) { return (+(+v).toFixed(2)).toLocaleString('ko-KR'); };
+  var valueOf = function (el) { var v = parseFloat(getComputedStyle(el).getPropertyValue('--n')); return v > 0 ? v : 0; }; // 음수와 빈 값은 0칸
+  // 1, 2, 5에 10의 거듭제곱을 곱한 값 가운데 v 이상인 가장 작은 값
+  var nice = function (v) { if (!(v > 0)) return 1; var p = Math.pow(10, Math.floor(Math.log10(v) + 1e-9)); return [1, 2, 5, 10].map(function (k) { return k * p; }).filter(function (k) { return k >= v - 1e-9; })[0]; };
+
+  // 표지 이름 크기: 3자 이하 기본, 4~5자 wm-m, 6~12자 wm-l, 13자 이상 wm-x
+  scene('표지 이름', function () { all('.wordmark').forEach(function (w) {
+    var n = Math.round(kan(w.textContent.replace(/\s/g, '')));
+    if (n >= 13) w.classList.add('wm-x'); else if (n >= 6) w.classList.add('wm-l'); else if (n >= 4) w.classList.add('wm-m');
+  }); });
+
+  // 배율. data-fit="sum"은 조각의 합을, "max"는 가장 긴 조각을 data-len에 맞춘다.
+  // 눈금이 촘촘해지면 한 눈금의 값을 1, 2, 5, 10배로 올리고 [data-tick]의 안내도 함께 바꾼다
+  /* 좁은 칸의 글자: 칸 너비를 재어 글자를 16px까지 줄이고, 그래도 넘치면 줄을 바꾸거나 이웃 자리로 비켜 놓는다. */
+  function spread(w, least) { /* 너비 합은 그대로 두고 least보다 좁은 칸을 넓힌 너비 */
+    var sum = w.reduce(function (a, b) { return a + b; }, 0), low = Math.min(least, sum / w.length), need = 0, spare = 0;
+    w.forEach(function (n) { if (n < low) need += low - n; else spare += n - low; });
+    return need ? w.map(function (n) { return n < low ? low : n - (n - low) * need / spare; }) : w;
+  }
+  function settle(g, w) {
+    var px = document.querySelector('.slide.active').getBoundingClientRect().width / 100 || 16;
+    if (g.classList.contains('sam')) {
+      var wide = spread(w, 9.7), at = 0, to = 0;
+      if (wide !== w) all('.seg', g).forEach(function (s, i) { var x = s.querySelector('.x'), st = s.querySelector('.st'); if (i) { s.style.borderLeft = '0'; st.style.borderLeft = '.14cqw dashed var(--haze)'; } x.style.width = wide[i] + 'cqw'; x.style.marginLeft = to - at + 'cqw'; at += w[i]; to += wide[i]; });
+      return;
+    }
+    all('b', g).forEach(function (b, i) {
+      var pen = document.createElement('canvas').getContext('2d'), f = parseFloat(getComputedStyle(b).fontSize) / px, room = w[i] - (g.classList.contains('fund') ? 1.1 : 1.3), cs = getComputedStyle(b), unit = b.querySelector('small');
+      pen.font = cs.fontWeight + ' 100px ' + cs.fontFamily;
+      function len(t) { return pen.measureText(t).width / 100; }
+      var all1 = unit ? len(b.firstChild.data) + len(unit.textContent) * 0.42 : len(b.textContent), word1 = Math.max.apply(null, tomak(b.textContent)[0].map(len));
+      if (all1 * f <= room) return;
+      if (all1 * 1.05 <= room && f > 1.6) { b.style.fontSize = Math.max(1, room / all1 / 1.04) + 'cqw'; return; }
+      if (word1 <= room && !unit && b.textContent.indexOf(' ') > 0) { b.style.whiteSpace = 'normal'; b.style.fontSize = Math.max(1, Math.min(f, room / word1 / 1.04)) + 'cqw'; b.style.lineHeight = 1.25; return; }
+      if (all1 <= room) { b.style.fontSize = Math.max(1, room / all1 / 1.04) + 'cqw'; return; }
+      b.style.visibility = 'hidden'; /* 한 글자 너비도 없는 칸: 값은 아래 표나 이름표에 있다 */
+    });
+  }
+  all('[data-fit]').forEach(function (g) { scene('배율 ' + (g.dataset.id || ''), function () {
+    var hosts = g.dataset.of ? all(g.dataset.of, g.parentNode) : [g], items = [], lu = g.dataset.lu || 'cqw';
+    hosts.forEach(function (h) { items = items.concat(all('.tk', h)); });
+    var v = items.map(valueOf), size = g.dataset.fit === 'sum' ? v.reduce(function (a, b) { return a + b; }, 0) : Math.max.apply(null, v);
+    var u = +g.dataset.len / (size || 1), step = nice((lu === 'cqh' ? 0.75 : 0.6) / u); if (step < 1) step = 1;
+    hosts.forEach(function (h) { h.style.setProperty('--u', u + lu); });
+    /* 칸의 너비는 눈금의 값을 따른다. 한쪽의 --n만 고쳐도 칸과 눈금이 어긋나지 않는다 */
+    if (g.dataset.fit === 'sum') items.forEach(function (el) { var p = el.closest('.s, .p, .seg'); if (p && p !== el) p.style.setProperty('--n', valueOf(el)); });
+    items.forEach(function (el) { el.dataset.step = step; });
+    all('[data-tick="' + g.dataset.id + '"]').forEach(function (c) { c.textContent = mal('1눈금 = {0}', num(step * (+g.dataset.base || 1)) + (g.dataset.unit || '')); });
+    if (g.classList.contains('crew') && v.length) g.style.setProperty('--avg', v.reduce(function (a, b) { return a + b; }, 0) / v.length);
+    if (g.classList.contains('stand')) { var top = Math.max.apply(null, v), gap = nice(top / 5); for (var y = gap; y <= top; y += gap) g.insertAdjacentHTML('afterbegin', '<div class="lv" style="--v:' + y + '"><span>' + num(y) + '</span></div>'); }
+    if (g.classList.contains('round')) { var lab = document.querySelector('.round-lab'); all('.p', g).forEach(function (p, i) { var none = !(v[i] > 0); p.style.display = none ? 'none' : ''; if (lab && lab.children[i]) lab.children[i].style.display = none ? 'none' : ''; }); /* 0원인 칸은 이름까지 뺀다 */ var kept = v.filter(function (n) { return n > 0; }); if (lab) lab.style.gridTemplateColumns = spread(kept.map(function (n) { return n * u; }), 9).map(function (n) { return n + 'cqw'; }).join(' '); }
+    if (g.dataset.fit === 'sum') settle(g, v.map(function (n) { return n * u; }));
+    if (g.classList.contains('tam')) { var z = document.querySelector('.zoom path'); if (z) z.setAttribute('d', 'M0 0H' + (v[0] + v[1]) / (size || 1) * 210 + 'L210 10H0Z'); }
+  }); });
+
+  // 02 현재와 목표: 한 줄 50눈금
+  scene('현재와 목표', function () { all('.roll').forEach(function (el) {
+    var now = +el.dataset.now, goal = +el.dataset.goal, step = nice(goal / 200); if (step < 1 && goal >= 40) step = 1;
+    var row = 50 * step, h = '';
+    for (var s = 0; s < goal; s += row) { var e = Math.min(goal, s + row), a = Math.max(0, Math.min(e, now) - s), b = e - s - a; h += '<div class="r"><div class="t">' + (a ? '<i class="tk" style="--n:' + a / step + '"></i>' : '') + (b ? '<i class="tk on" style="--n:' + b / step + '"></i>' : '') + '</div></div>'; }
+    el.innerHTML = h + '<div class="cap">' + mal('1눈금 = {0}', num(step) + el.dataset.unit) + ' · ' + mal('짙은 눈금 = 현재 {0}', num(now) + el.dataset.unit) + '</div>';
+  }); });
+
+  // 08 성장 계획: 손익분기 달(--even) 하나로 산호색 눈금의 수와 강조할 이정표를 정한다
+  scene('성장 계획', function () { all('.plan').forEach(function (el) {
+    var even = parseFloat(getComputedStyle(el).getPropertyValue('--even')) || 0, dim = el.querySelector('.tk.dim'), run = el.querySelector('.tk.run'), all33 = dim ? valueOf(dim) : 32;
+    if (run) { run.style.setProperty('--n', Math.max(0, all33 - even + 1)); run.style.setProperty('--w', 34); run.dataset.from = even - 1; }
+    all('.mk[data-m]', el).forEach(function (m) { var on = +m.dataset.m === even; m.classList.toggle('hit', on); all('.st .tk', m).forEach(function (t) { t.classList.toggle('on', on); }); });
+  }); });
+
+  // 눈금과 가동 기록. 값은 HTML의 --n, data-rec에만 적고 여기서는 그리기만 한다
+  function draw(el, w, h, d) {
+    el.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '"/></svg>';
+  }
+  // 값 눈금: 1칸 = 10단위 폭, 눈금 굵기는 --w(기본 40, 간격 대비 %). 열 번째마다 온 길이, 나머지는 72%
+  // 03 정지 횟수: 정지 1회 = 1조각. 40회를 넘으면 전체를 40조각으로 나눈다
+  scene('정지 횟수', function () { all('.hits').forEach(function (el) {
+    var total = Math.max(0, +el.dataset.total || 0), now = Math.max(0, Math.min(total, +el.dataset.now || 0)), n = Math.min(40, Math.round(total)), hit = total ? Math.round(now / total * n) : 0, h = '';
+    for (var i = 0; i < n; i++) h += i < hit ? '<i class="tk f"></i>' : '<i class="o"></i>';
+    el.innerHTML = h;
+  }); });
+
+  scene('눈금', function () { all('.tk').forEach(function (el) {
+    var n = valueOf(el) / (+el.dataset.step || 1), up = el.classList.contains('up'); if (!n) { el.innerHTML = ''; return; }
+    var w = (parseFloat(getComputedStyle(el).getPropertyValue('--w')) || 40) / 10, o = 5 - w / 2;
+    var d = '';
+    for (var k = 0; k < Math.min(2000, Math.ceil(n)) && k * 10 + o + w <= n * 10 + 0.01; k++) { /* 온전히 들어가는 눈금만 */
+      var len = (k + 1 + (+el.dataset.from || 0)) % 10 === 0 ? 100 : 72;
+      d += up ? 'M0 ' + ((n - k) * 10 - 5 - w / 2).toFixed(2) + 'h' + len + 'v' + w + 'h-' + len + 'z' : 'M' + (k * 10 + o).toFixed(2) + ' 100v-' + len + 'h' + w + 'v' + len + 'z';
+    }
+    if (up) draw(el, 100, n * 10, d); else draw(el, n * 10, 100, d);
+  }); });
+
+  // 12 남은 칸: 모집 총액에서 남은 몫의 폭과 칸 수를 계산한다. 12칸이 넘으면 칸의 글자를 뺀다
+  scene('남은 칸', function () { all('.cl-tape').forEach(function (el) {
+    var total = +el.dataset.total, left = Math.max(0, +el.dataset.left), min = +el.dataset.min || left, done = Math.max(0.3, Math.min(0.75, (total - left) / total)), n = Math.min(24, Math.max(1, Math.round(left / min))), h = '';
+    var got = el.querySelector('.in'); got.style.width = done * 100 + 'cqw'; got.style.display = total - left > 0 ? '' : 'none'; /* 확약이 아직 없으면 확약 칸을 없애고 빈칸이 전체 폭을 쓴다 */
+    for (var i = 0; i < n; i++) h += '<i>' + (n <= 9 ? mal('{0}억', num(min)) : '') + '</i>';
+    el.querySelector('.left').innerHTML = h;
+  }); });
+
+  // 가동 기록: 양수는 이어서 찍는 눈금 수, 음수는 비우는 칸 수
+  scene('가동 기록', function () { all('.rec[data-rec]').forEach(function (el) {
+    var x = 0, d = '';
+    el.getAttribute('data-rec').split(',').forEach(function (s) {
+      var v = parseInt(s, 10) || 0;
+      for (var k = 0; k < v; k++) d += 'M' + ((x + k) * 10 + 3) + ' 0h4v100h-4z';
+      x += Math.abs(v);
+    });
+    draw(el, x * 10, 100, d);
+  }); });
+
+  // 07 회수 시점: 달마다 눈금 하나, 높이 = 월 이익 × 개월 수
+  scene('회수 시점', function () { all('.pay').forEach(function (el) {
+    var gain = +el.dataset.gain, cost = +el.dataset.cost, months = +el.dataset.months || 36, unit = el.dataset.unit || '';
+    if (!(gain > 0) || !(cost > 0)) { el.innerHTML = '<text x="495" y="240" text-anchor="middle" font-size="26" font-weight="700" fill="var(--aubergine)">' + mal('이익이 없어 회수 시점을 계산하지 못함') + '</text>'; return; }
+    var pay = cost / gain, top = Math.max(gain * months, cost) , gap = nice(top / 5), max = Math.ceil(top / gap) * gap, X = function (m) { return 90 + m * 880 / months; }, Y = function (v) { return 420 - v / max * 400; }, w = Math.min(9, 880 / months * 0.3), h = '', m, v;
+    for (v = 0; v <= max + 1e-9; v += gap) h += (v ? '<line x1="90" y1="' + Y(v) + '" x2="970" y2="' + Y(v) + '" stroke="var(--seam)" stroke-dasharray="3 5"/>' : '') + '<text x="78" y="' + (Y(v) + 6) + '" fill="var(--haze)" font-size="18" text-anchor="end">' + num(v) + '</text>';
+    var stepM = Math.max(1, Math.round(months / 6)); for (m = 0; m <= months; m += stepM) h += '<text x="' + X(m) + '" y="452" fill="var(--haze)" font-size="18" text-anchor="middle">' + m + '</text>';
+    for (m = 1; m <= months; m++) h += '<rect x="' + (X(m) - w / 2) + '" y="' + Y(gain * m) + '" width="' + w + '" height="' + (420 - Y(gain * m)) + '" fill="var(' + (m < pay ? '--faint' : '--aubergine') + ')"/>';
+    h += '<rect x="90" y="420" width="880" height="2" fill="var(--aubergine)"/><line x1="90" y1="' + Y(cost) + '" x2="' + X(Math.min(pay, months)) + '" y2="' + Y(cost) + '" stroke="var(--aubergine)" stroke-width="2" stroke-dasharray="7 5"/><text x="96" y="' + (Y(cost) - 12) + '" fill="var(--aubergine)" font-size="19" font-weight="600">' + mal('확보 비용 {0}', num(cost) + unit) + '</text>';
+    if (pay <= months) { var px = X(pay), end = pay < months * 0.32, ty = Math.max(66, Y(cost) - 92); h += '<line x1="' + px + '" y1="' + ty + '" x2="' + px + '" y2="422" stroke="var(--coral)" stroke-width="4"/><text x="' + (px - 10) + '" y="' + (ty + 14) + '" fill="var(--coral-ink)" font-size="44" font-weight="800" letter-spacing="-1.5" text-anchor="end">' + mal('{0}개월', num(pay.toFixed(1))) + '</text><text x="' + (px - 10) + '" y="' + (ty - 30) + '" fill="var(--aubergine)" font-size="19" font-weight="600" text-anchor="end">' + mal('회수 시점') + '</text>'; }
+    else h += '<text x="960" y="' + (Y(cost) - 12) + '" fill="var(--coral-ink)" font-size="22" font-weight="700" text-anchor="end">' + mal('{0}개월 안에 회수하지 못함', months) + '</text>';
+    h += '<text x="973" y="' + Math.max(30, Y(gain * months) - 14) + '" fill="var(--aubergine)" font-size="19" font-weight="600" text-anchor="end">' + mal('{0}개월 누적 {1}', months, num(Math.round(gain * months)) + unit) + '</text>';
+    el.innerHTML = h;
+  }); });
+
   document.addEventListener('keydown', function (e) {
     var t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (t && (/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName) || t.isContentEditable)) return; /* 입력 중에는 넘기지 않음 */
+    if (e.altKey || e.ctrlKey || e.metaKey) return; /* 단축키는 브라우저에 맡김 */
     var k = e.key;
     if (k === 'ArrowRight' || k === ' ' || k === 'Spacebar' || k === 'PageDown') { e.preventDefault(); showSlide(cur + 1); }
     else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); showSlide(cur - 1); }
@@ -874,6 +1029,29 @@
     var r = frame.getBoundingClientRect();
     if (e.clientX - r.left > r.width / 2) showSlide(cur + 1); else showSlide(cur - 1);
   });
+})();
+
+/* 마지막 점검. 계산하지 못한 숫자는 "자료 없음"으로 바꾸고, 장 밖으로 나간 글자는 안쪽 끝으로 옮긴다.
+   보통의 자료에서는 아무것도 바꾸지 않는다. 바꾼 글자가 있으면 콘솔에 개수를 남긴다. */
+(function tidy() {
+  var bad = 0, moved = 0;
+  function walk(slide, fn) { var w = document.createTreeWalker(slide, 4), list = [], n; while ((n = w.nextNode())) if (n.data.trim() && !/^(STYLE|SCRIPT|TITLE)$/i.test(n.parentNode.tagName)) list.push(n); list.forEach(fn); }
+  function box(n) { var g = document.createRange(); g.selectNodeContents(n); return g.getBoundingClientRect(); }
+  function out(q, f) { return q.width && (q.left < f.left - 2 || q.right > f.right + 2 || q.top < f.top - 2 || q.bottom > f.bottom + 2); }
+  function pull(n, slide) {
+    var f = slide.getBoundingClientRect(), q = box(n), e = n.parentNode, pad = f.width * 0.012; if (!f.width || !out(q, f)) return;
+    var svg = e.ownerSVGElement, t = svg ? e.closest('text') : e; if (!t) return; moved++;
+    if (q.width > f.width - pad * 2) { t.style.fontSize = parseFloat(getComputedStyle(t).fontSize) * (f.width - pad * 2) / q.width * 0.98 + 'px'; q = box(n); }
+    var dx = q.left < f.left + pad ? f.left + pad - q.left : q.right > f.right - pad ? f.right - pad - q.right : 0, dy = q.top < f.top + pad ? f.top + pad - q.top : q.bottom > f.bottom - pad ? f.bottom - pad - q.bottom : 0;
+    if (!svg) { var was = (t.style.translate || '0 0').split(' ').map(parseFloat); t.style.translate = ((was[0] || 0) + dx) + 'px ' + ((was[1] || 0) + dy) + 'px'; return; }
+    var m = t.parentNode.getScreenCTM(); if (!m) return; m = m.inverse();
+    t.setAttribute('transform', 'translate(' + (m.a * dx + m.c * dy) + ' ' + (m.b * dx + m.d * dy) + ') ' + (t.getAttribute('transform') || ''));
+  }
+  function run() { document.querySelectorAll('.slide').forEach(function (s) {
+    walk(s, function (n) { if (/NaN|Infinity|undefined/.test(n.data)) { bad++; n.data = '자료 없음'; } });
+    walk(s, function (n) { pull(n, s); });
+  }); if (bad || moved) console.info('점검: 자료 없음 ' + bad + '개, 안으로 옮긴 글자 ' + moved + '개'); }
+  run();
 })();
 </script>
 <!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
@@ -1025,6 +1203,7 @@
       if (W.scrollY !== y) W.scrollTo(0, y);
     }
     mark(s, true);
+    setTimeout(tidy, 0);
   }
   function onIO(entries) {
     entries.forEach(function (en) {
@@ -1107,20 +1286,49 @@
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
   });
   guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
-  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 위아래 화살표, 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
   W.addEventListener('keydown', function (e) {
     if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
     var k = e.key, n = slides().length, t = e.target;
-    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
-    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
-    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
-    else if (k === 'PageUp' || k === ' ') step(-1);
+    if ((k === ' ' || k === 'Enter') && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End|Enter)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === 'ArrowDown' || k === 'Enter' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === 'ArrowUp' || k === ' ') step(-1);
     else if (k === 'Home') presGo(0);
     else if (k === 'End') presGo(n - 1);
     else return;
     e.preventDefault(); e.stopImmediatePropagation();
     show(); setTimeout(sync, 400);
   }, true);
+  /* 발표 모드의 마우스, 터치, 리모컨. 템플릿 리스너보다 앞선다. 왼쪽 4분의 1을 누르면 이전, 나머지는 다음이다. */
+  function presenting(t) { return !scrollOn && frame && !(t && t.closest && t.closest('.sl-nav')); }
+  function hot(t) {
+    if (!t || !t.closest) return false;
+    if (t.closest('a, button, input, select, textarea, label, summary, [role="button"], [data-go], [contenteditable="true"]')) return true;
+    return getComputedStyle(t).cursor === 'pointer';
+  }
+  W.addEventListener('click', function (e) {
+    if (!e.isTrusted || !presenting(e.target) || hot(e.target)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    moved = true;
+    var r = frame.getBoundingClientRect();
+    step(e.clientX < r.left + r.width * 0.25 ? -1 : 1); show();
+  }, true);
+  var wheelAt = 0, touch = null;
+  W.addEventListener('wheel', function (e) {
+    if (!presenting(e.target) || e.ctrlKey || Math.abs(e.deltaY) < 8) return;
+    e.stopImmediatePropagation();
+    if (Date.now() - wheelAt < 450) return;
+    wheelAt = Date.now(); moved = true; step(e.deltaY > 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
+  W.addEventListener('touchstart', function (e) { touch = presenting(e.target) && e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { capture: true, passive: true });
+  W.addEventListener('touchend', function (e) {
+    if (!touch) return;
+    var x = e.changedTouches[0].clientX - touch[0], y = e.changedTouches[0].clientY - touch[1];
+    touch = null;
+    if (Math.abs(x) < 50 || Math.abs(x) < Math.abs(y) * 1.5) return;
+    moved = true; step(x < 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
   ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
     guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
   });
@@ -1131,6 +1339,60 @@
     if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
     if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
   });
+
+  /* 화면 낭독기. 장마다 번호와 제목을 읽고, 이름 없는 차트에는 장 제목과 차트 속 글자를 이름으로 붙인다. */
+  function name() {
+    var l = slides();
+    l.forEach(function (s, i) {
+      var h = s.querySelector('h1, h2, [data-hd="title"]');
+      var title = (h ? h.innerText || h.textContent : s.getAttribute('data-title') || '').replace(/\s+/g, ' ').trim();
+      s.setAttribute('role', 'group');
+      s.setAttribute('aria-roledescription', window.slWord.slide);
+      if (!s.hasAttribute('aria-label') && !s.hasAttribute('aria-labelledby')) s.setAttribute('aria-label', (i + 1) + ' / ' + l.length + (title ? ', ' + title : ''));
+      var W0 = s.clientWidth * s.clientHeight;
+      Array.prototype.forEach.call(s.querySelectorAll('svg'), function (g) {
+        if (g.closest('[role="img"]') || (g.parentElement && g.parentElement.closest('svg'))) return;
+        var words = Array.prototype.map.call(g.querySelectorAll('text'), function (t) { return t.textContent.trim(); }).filter(Boolean);
+        var r = g.getBoundingClientRect();
+        if (words.length < 3 || r.width * r.height < W0 * 0.03) { if (!words.length && !g.hasAttribute('aria-label')) g.setAttribute('aria-hidden', 'true'); return; }
+        if (g.hasAttribute('aria-label') || g.closest('[aria-hidden="true"]') && g.closest('[aria-hidden="true"]') !== g) return;
+        g.removeAttribute('aria-hidden');
+        g.setAttribute('role', 'img');
+        g.setAttribute('aria-label', (title ? title + '. ' : '') + window.slWord.chart + words.join(', ').slice(0, 600));
+      });
+    });
+  }
+  W.addEventListener('load', function () { setTimeout(name, 0); });
+  /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  function fitTitles() {
+    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    slides().forEach(function (s) {
+      if (s.hasAttribute('data-hd-skip')) return;
+      var h = s.querySelector('[data-hd="title"]');
+      if (!h || !h.getClientRects().length) return;
+      var under = [s.querySelector('[data-hd="sub"]'), s.querySelector('[data-hd="body"]')].filter(function (e) {
+        return e && e.getClientRects().length && e.textContent.trim();
+      })[0];
+      var S = s.getBoundingClientRect(), W = S.width;
+      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      function bad() {
+        var b = box(h);
+        if (b.right > S.right - pad + 2) return true;
+        return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
+      }
+      if (!bad()) return;
+      var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
+      h.style.whiteSpace = 'normal';
+      h.style.lineHeight = '1.2';
+      h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
+      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+    });
+  }
+  function tidy() { try { fitTitles(); name(); } catch (e) {} }
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });
+  W.addEventListener('beforeprint', function () { setTimeout(fitTitles, 0); });
 
   function sync() {
     var l = scrollOn ? list : slides(), c = 0;

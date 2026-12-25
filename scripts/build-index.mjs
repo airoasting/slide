@@ -2,7 +2,7 @@
 /**
  * 템플릿 색인을 만든다. 각 폴더의 template.json에서 고르는 데 필요한 칸만 모아
  * docs/index.json 하나로 묶는다. 에이전트는 이 파일만 읽고 후보를 고른다.
- * 이어서 사이트 카드와 README의 장수, 소개 글을 같은 값으로 맞춘다.
+ * 이어서 사이트 카드와 README의 이름, 장수, 소개 글을 같은 값으로 맞춘다.
  *
  * 실행: node scripts/build-index.mjs
  */
@@ -26,11 +26,11 @@ const index = { schema_version: 1, generated_at: new Date().toISOString(), templ
 writeFileSync(new URL('docs/index.json', HOME), `${JSON.stringify(index, null, 2)}\n`);
 console.log(`docs/index.json: 템플릿 ${cards.length}종`);
 
-// 사이트 카드의 장수(slides)와 소개 글(tagline), README의 소개 글을 template.json에 맞춘다. 손으로 고치지 않는다.
+// 사이트 카드의 이름, 장수, 소개 글, 분위기, 용도와 README의 이름, 소개 글을 template.json에 맞춘다. 손으로 고치지 않는다.
 const PAGE_PATH = new URL('docs/index.html', HOME);
 const page = readFileSync(PAGE_PATH, 'utf8');
 let synced = page;
-for (const { slug, slide_count, tagline } of cards) {
+for (const { slug, slide_count, tagline, name, mood = [], occasion = [] } of cards) {
   const card = new RegExp(`(\\{slug:"${slug}",[\\s\\S]*?\\bslides:)\\d+`);
   if (!card.test(synced)) {
     console.error(`${slug}: docs/index.html에 카드가 없다`);
@@ -39,19 +39,26 @@ for (const { slug, slide_count, tagline } of cards) {
   synced = synced.replace(card, `$1${slide_count}`);
   const line = new RegExp(`(\\{slug:"${slug}",[\\s\\S]*?\\btagline:")[^"]*`);
   synced = synced.replace(line, (_, head) => head + tagline.replace(/"/g, "'"));
+  synced = synced.replace(new RegExp(`(\\{slug:"${slug}", name:")[^"]*`), (_, head) => head + name);
+  for (const [key, list] of [['mood', mood], ['occasion', occasion]]) {
+    const field = new RegExp(`(\\{slug:"${slug}",[\\s\\S]*?\\b${key}:)\\[[^\\]]*\\]`);
+    if (list.length) synced = synced.replace(field, (_, head) => head + JSON.stringify(list));
+  }
 }
 if (synced !== page) {
   writeFileSync(PAGE_PATH, synced, 'utf8');
-  console.log('Synced slide counts and taglines in docs/index.html.');
+  console.log('Synced names, slide counts, taglines, mood and occasion in docs/index.html.');
 }
 
 const README_PATH = new URL('README.md', HOME);
 const readme = readFileSync(README_PATH, 'utf8');
 let intro = readme;
-for (const { slug, tagline } of cards) {
+for (const { slug, tagline, name } of cards) {
   const quote = new RegExp(`(\\(\\./docs/templates/${slug}/\\)(?:(?!\\n#|\\n> )[\\s\\S])*\\n> )[^\\n]*`);
   if (!quote.test(intro)) console.warn(`${slug}: README에 소개 글이 없다`);
   intro = intro.replace(quote, (_, head) => head + tagline);
+  intro = intro.replace(new RegExp(`### \\[[^\\n(]*? \\(([^\\n]*)\\)\\]\\(\\./docs/templates/${slug}/\\)`), (_, en) => `### [${name} (${en})](./docs/templates/${slug}/)`);
+  intro = intro.replace(new RegExp(`(screenshots/${slug}-\\d+\\.png"[^>]*alt=")[^"]*( 슬라이드 \\d+")`, 'g'), (_, a, b) => a + name + b);
 }
 if (intro !== readme) {
   writeFileSync(README_PATH, intro, 'utf8');

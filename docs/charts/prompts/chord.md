@@ -2,10 +2,10 @@
 
 아래 완성 HTML과 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
 
-- 쓰임: 상자마다 보낸 양과 받은 양을 적고, 결론이 되는 공급만 활 모양 띠에 색과 숫자를 주는 차트
+- 쓰임: 왼쪽에서 보낸 금액이 굵기가 다른 관을 따라 아래의 받는 곳으로 내려가는 차트
 - 잘 맞는 경우: 사업부 사이 내부 거래처럼 양방향으로 주고받는 관계를 볼 때 잘 맞습니다.
 - 맞지 않는 경우: 그룹이 10개를 넘을 때는 맞지 않습니다. 이때는 히트맵이 낫습니다.
-- 엑셀 기본 차트와 다른 점: 곧은 자 위에 그룹을 세우고, 상자 안의 검은 띠로 보낸 몫과 받은 몫을 가른다. 누가 물으면 이대로 답한다.
+- 엑셀 기본 차트와 다른 점: 둥글게 두르지 않고 왼쪽에서 아래로 꺾이는 관으로 잇는다. 꺾이는 자리마다 금액을 적어 모든 거래를 읽는다. 누가 물으면 이대로 답한다.
 
 ## 내 데이터의 모양
 
@@ -21,7 +21,7 @@
 - 부록의 완성 HTML을 옮기고 spec과 head의 title만 내 데이터로 바꾼다. "그리는 코드"와 style은 줄이거나 고치지 않는다(언어는 words와 lang으로 바꾸고, 슬라이드에 넣을 때, 색을 바꿀 때, 음수가 있을 때만 아래 안내대로 바꾼다). 눈금, 비율, 라벨 자리, 화면 크기에 맞춘 배치는 코드가 계산한다.
 - 데이터의 필드 이름을 바꾸면 encoding도 함께 바꾼다. 지금은 source는 공급, target은 수요, value는 금액이다.
 - 단위는 options.unit에 적는다. highlight에는 예시와 같은 종류의 이름(항목이면 항목, 계열이면 계열)을 데이터와 똑같이 적는다. 결론이 전체 합계나 추세라면 거기에 가장 크게 영향을 준 이름을 고른다.
-- 한 행이 한쪽에서 다른 쪽으로 간 금액이다. highlight에 적은 곳이 내보낸 몫만 빨갛고 자 위쪽 활로 그려진다. 나머지는 자 아래쪽에 그려진다. 거래가 없는 곳도 0인 행을 넣으면 "거래 없음"으로 적힌다. 활의 굵기가 금액이고 뾰족한 끝이 받는 쪽이다. 상자에는 보낸 금액과 받은 금액이 적힌다. 참여 주체는 8곳까지다.
+- 한 행이 한쪽에서 다른 쪽으로 간 금액이다. 왼쪽이 보내는 곳, 아래가 받는 곳이고 관의 굵기가 금액이다. highlight에 적은 곳이 보낸 관만 빨갛다. 보내는 곳 7곳, 받는 곳 6곳까지다. 그보다 많거나 안에서 쓴 양이 있으면 상자를 띠로 잇는 그림으로 바뀌고, 그때도 8곳까지다.
 
 ## 숫자를 다루는 법
 
@@ -72,8 +72,14 @@
 - 그리는 코드가 만드는 한글은 코드를 고치지 말고 spec 맨 앞에 words를 넣어 바꾼다. 왼쪽은 한글, 오른쪽은 옮긴 글이다. {}는 숫자나 이름이 들어가는 자리이고, 순서가 바뀌면 {1}, {2}로 적는다. 예: words: { "{}까지": "to {}", "{}이 {}보다 큼": "{1} exceeds {2}", "%p": "pp" }. 아래 말을 모두 옮겨 넣는다. 조사만 다른 말은 이름의 받침에 따라 둘 다 나오므로 모두 넣는다.
   - {} {}, 전체의 {}%
   - {}에서 {}
+  - 공급
+  - 관의 굵기가 {}. 왼쪽에서 보내고 아래에서 받음
+  - 관의 굵기가 금액. 왼쪽에서 보내고 아래에서 받음
+  - 금액
   - 띠의 뾰족한 끝이 받는 쪽
+  - 받음
   - 받음 {}
+  - 보냄
   - 보냄 {}
   - 보냄 {}, 받음 {}
   - 줄여 적은 이름: {}
@@ -158,6 +164,14 @@ const spec = {
 
 // 2. 그리는 코드. 고치지 않고 그대로 옮긴다.
 const K = {"red":"var(--sc-red)","rose":"var(--sc-rose)","gold":"var(--sc-gold)","ink":"var(--sc-ink)","sub":"var(--sc-sub)","edge":"var(--sc-edge)","sand":"var(--sc-sand)","cross":"var(--sc-cross)","paper":"var(--sc-paper)","hatch":"url(#sc-hatch)"};
+function apart(items, low, high, room = 8) {
+  const list = items.map(p => ({ ...p })).sort((a, b) => a.x - b.x);
+  let edge = low;
+  list.forEach(p => { p.x = Math.max(p.x, edge + p.w / 2); edge = p.x + p.w / 2 + room; });
+  edge = high;
+  [...list].reverse().forEach(p => { p.x = Math.min(p.x, edge - p.w / 2); edge = p.x - p.w / 2 - room; });
+  return list;
+}
 function box(x, y, w, h, tone = 'sand', label = '') {
   if (w < 0) { x += w; w = -w; }
   if (h < 0) { y += h; h = -h; }
@@ -283,6 +297,46 @@ function wrap(s, width, size = 13, weight = 600, max = 2) {
   (wrap.cut ??= []).push([cut[max - 1], String(s)]);
   return cut;
 }
+function arches(c) {
+  const { w, h, e, u } = c, kept = parts(c, e.value, e.source, ' 거래. 합계에서 뺌').filter(r => r[e.value] > 0), self = kept.filter(r => r[e.source] === r[e.target]).map(r => `${r[e.source]} ${num(r[e.value], u)}`), rows = kept.filter(r => r[e.source] !== r[e.target]), names = uniq(rows.flatMap(r => [r[e.source], r[e.target]])), out = n => total(rows.filter(r => r[e.source] === n).map(r => r[e.value])), sum = n => out(n) + total(rows.filter(r => r[e.target] === n).map(r => r[e.value])), tall = w < 480, picked = names.filter(n => hot(c, n)), rank = Object.fromEntries(names.map((n, i) => [n, i]));
+  const idle = uniq(c.rows.flatMap(r => [r[e.source], r[e.target]])).filter(n => !names.includes(n) && c.rows.every(r => (r[e.source] !== n && r[e.target] !== n) || r[e.value] === 0));
+  // 참여자를 자 하나에 나란히 세운다. 결론에 해당하는 공급은 자의 한쪽에, 나머지는 반대쪽에 띠로 넘긴다.
+  const side = r => picked.length ? hot(c, r[e.source]) : rank[r[e.source]] < rank[r[e.target]], along = tall ? h : w, band = tall ? 84 : names.some(n => textWidth(n, 13, 800) > 78) ? 82 : 68, says = n => [`보냄 ${num(out(n))}`, `받음 ${num(sum(n) - out(n))}`], mid = tall ? w * .5 : h * (picked.length ? .6 : .5), full = Object.fromEntries(names.map(n => [n, wrap(n, tall ? band - 6 : 78, 13, 800, 2)])), packed = tall && total(names.map(n => full[n].length * 16 + 42)) > along * .8, labels = packed ? Object.fromEntries(names.map(n => [n, wrap(n, band - 6, 13, 800, 1)])) : full, dense = !tall && total(names.map(n => Math.max(...labels[n].map(s => textWidth(s, 13, 800)), ...says(n).map(s => textWidth(s, 12, 600))) + 20)) > along, need = n => packed ? Math.min(20, (along - 8 * (names.length - 1)) * .7 / names.length) : tall ? labels[n].length * 16 + 34 : Math.max(...labels[n].map(s => textWidth(s, 13, 800)), ...(dense ? [] : says(n).map(s => textWidth(s, 12, 600)))) + 12;
+  let unit = (along - 8 * (names.length - 1)) / total(names.map(sum));
+  for (let i = 0; i < 6; i++) { const small = names.filter(n => sum(n) * unit < need(n)); unit = (along - 8 * (names.length - 1) - total(small.map(need))) / (total(names.filter(n => !small.includes(n)).map(sum)) || 1); }
+  unit = Math.max(unit, along * .02 / total(names.map(sum)));
+  const at = {}; let p = 0;
+  names.forEach(n => { const s = sum(n) * unit, cell = Math.max(s, need(n)); at[n] = { a: p, b: p + cell, m: p + cell / 2, s }; p += cell + 8; });
+  const every = total(rows.map(r => r[e.value]));
+  if (tall) c.room(names.length * 78);
+  c.key(picked.length ? ['red', `${picked.join(', ')} 공급, 전체의 ${percent(total(picked.map(out)) / every * 100)}`] : ['sand', '한쪽은 앞에서 뒤로, 다른 쪽은 뒤에서 앞으로'], ['note', '띠의 뾰족한 끝이 받는 쪽'], self.length && ['note', `안에서 쓴 양: ${self.join(', ')}`], idle.length && ['note', `거래 없음: ${idle.join(', ')}`]);
+  // 띠가 서로 엇갈리지 않게 왼쪽 상대는 가까운 순서로, 오른쪽 상대는 먼 순서로 자리를 준다
+  const ends = new Map(rows.map(r => [r, {}]));
+  [true, false].forEach(up => names.forEach(n => {
+    const list = rows.filter(r => !!side(r) === up && (r[e.source] === n || r[e.target] === n)).map(r => ({ r, i: rows.indexOf(r), from: r[e.source] === n, o: rank[r[e.source] === n ? r[e.target] : r[e.source]] })), left = list.filter(q => q.o < rank[n]).sort((a, b) => b.o - a.o || b.i - a.i), right = list.filter(q => q.o > rank[n]).sort((a, b) => b.o - a.o || a.i - b.i);
+    let k = at[n].m - total(list.map(q => q.r[e.value])) * unit / 2;
+    [...left, ...right].forEach(q => { const t = q.r[e.value] * unit; ends.get(q.r)[q.from ? 's' : 't'] = [k, k + t]; k += t; });
+  }));
+  const bands = rows.filter(r => r[e.source] !== r[e.target]).map(r => { const { s, t } = ends.get(r), [L, Q] = s[0] < t[0] ? [s, t] : [t, s]; return { r, s, t, L, Q, up: !!side(r), rad: (Q[1] - L[0]) / 2 }; }), room = up => up ? mid - band / 2 - 16 : (tall ? w : h) - mid - band / 2 - 16, P = (a, d, up) => { const q = up ? mid - band / 2 - d : mid + band / 2 + d; return tall ? [q, a] : [a, q]; };
+  const tags = [], larger = rows.filter(r => !side(r)).sort((a, b) => b[e.value] - a[e.value]).slice(0, 3);
+  let svg = [...bands].sort((a, b) => b.rad - a.rad).map(q => {
+    const { L, Q, up, r, t } = q, k = room(up) / Math.max(...bands.filter(x => x.up === up).map(x => x.rad)), f = Math.min(k, 1.15), o = [(Q[1] - L[0]) / 2, 0], i = [Math.max(.1, (Q[0] - L[1]) / 2), 0], xy = a => P(a, 0, up).map(v => v.toFixed(3)).join(' '), arc = (rad, turn) => { const [rx, ry] = tall ? [rad * f, rad] : [rad, rad * f]; return `A${(rx * .9999).toFixed(3)} ${(ry * .9999).toFixed(3)} 0 0 ${turn}`; }, sweep = up !== tall ? 1 : 0, note = `${r[e.source]}에서 ${r[e.target]}|${num(r[e.value], u)}`, on = picked.length ? up : false, th = t[1] - t[0], tipH = Math.min(7, 3 + th * .3), M = (t[0] + t[1]) / 2;
+    // 강조가 있으면 그 띠와, 나머지 가운데 큰 세 개에 숫자를 적는다
+    if (on || (!picked.length && th > 5) || (picked.length && larger.includes(r))) tags.push({ r, a: (L[0] + Q[1]) / 2, d: tall ? Math.min((o[0] + i[0]) / 2 * f, Math.max(o[0] * f - textWidth(num(r[e.value]), 14, 800) / 2 - 5, 0)) + (th * f > 30 ? 0 : 4) : (o[0] + i[0]) / 2 * f, up, s: num(r[e.value]), on, th: (o[0] - i[0]) * f });
+    return `<path d="M${xy(L[0])}${arc(o[0], sweep)} ${xy(Q[1])}L${xy(Q[0])}${arc(i[0], 1 - sweep)} ${xy(L[1])}Z" fill="${on ? K.red : K.sand}" fill-opacity="${picked.length && !on ? .6 : .9}" stroke="${on ? K.paper : K.edge}" stroke-width=".9"${tip(note)}/>`
+      + [t[0], t[1]].map(x => `<path d="${points([P(x + (x < M ? -.8 : .8), -.5, up), P(M, -.5, up), P(x + (x < M ? -.8 : .8), tipH, up)], true)}" fill="${K.paper}"/>`).join('');
+  }).join('');
+  svg += names.map(n => {
+    const { a, b, m } = at[n], on = hot(c, n), [x, y] = P(a, 0, true), [tx, ty] = tall ? [mid, m] : [m, mid], cell = b - a, list = dense ? says(n).every(s => textWidth(s, 12, 600) < cell - 6) ? says(n) : [] : !packed || cell >= labels[n].length * 16 + 32 ? says(n) : [], k = labels[n].length * 16, z = ty - (k + list.length * 15) / 2, pen = on ? 'var(--sc-on-red)' : K.ink;
+    return box(x, y, tall ? band : cell, tall ? cell : band, on ? 'red' : 'paper', `${n}|보냄 ${num(out(n), u)}, 받음 ${num(sum(n) - out(n), u)}`) + text(tx, z + k / 2, labels[n], { size: 13, weight: 800, at: 'middle', fill: pen }) + (list.length ? text(tx, z + k + list.length * 7.5, list, { size: 12, weight: 600, at: 'middle', fill: pen }) : '');
+  }).join('');
+  // 숫자가 서로 겹치면 띠를 따라 옆으로 비켜 적고, 그래도 겹치면 굵은 띠의 숫자만 남긴다
+  const put = [];
+  tags.sort((a, b) => b.on - a.on || b.th - a.th).forEach(q => { const tw = textWidth(q.s, 14, 800), ok = [0, -20, 20, -34, 34].map(d => P(q.a + d, Math.max(q.d - (d ? Math.abs(d) * .08 : 0), tall ? tw / 2 + 9 : 9), q.up)).find(([x, y]) => !put.some(p => Math.abs(p.x - x) < (p.w + tw) / 2 + 2 && Math.abs(p.y - y) < 15)); if (ok) put.push({ ...q, x: ok[0], y: ok[1], w: tw }); });
+  const mute = bands.filter(q => (!picked.length || q.up) && !put.some(p => p.r === q.r));
+  if (mute.length) c.key(['note', tall && mute.length > 2 ? `작은 거래 ${mute.length}건의 값은 띠를 누르면 보임` : `숫자를 못 적은 거래: ${mute.slice(0, 2).map(q => `${q.r[e.source]}에서 ${q.r[e.target]} ${num(q.r[e.value])}`).join(', ')}${mute.length > 2 ? ` 외 ${mute.length - 2}건` : ''}`]);
+  return svg + put.map(q => { const { x, y } = q, inside = q.th > (tall ? q.w + 4 : 17); return text(x, y, q.s, { size: q.on ? 14 : 12, weight: q.on ? 800 : 600, at: 'middle', fill: q.on && inside ? 'var(--sc-on-red)' : K.ink, halo: !(q.on && inside) }); }).join('');
+}
 function bubble(c) {
   const tall = c.w < 480, rows = filled(c, [c.e.x, c.e.y, c.e.size], c.e.label).sort((a, b) => b[c.e.size] - a[c.e.size]), book = tall ? roster(rows.map((q, i) => ({ n: i + 1, s: q[c.e.label], v: num(q[c.e.size]), on: hot(c, q[c.e.label]) })), c.w) : null, whole = c.h, tiny = [];
   // 좁은 화면에서는 더미에 번호만 달고 이름과 크기는 아래 목록에 적는다
@@ -322,45 +376,30 @@ function bubble(c) {
   if (tiny.length) c.key(['note', `번호로 적은 곳: ${tiny.slice(0, 8).join(', ')}${tiny.length > 8 ? ` 외 ${tiny.length - 8}곳` : ''}`]);
   return out + rows.map((q, i) => [hot(c, q[e.label]), piles[i].svg]).sort((a, b) => a[0] - b[0]).map(p => p[1]).join('') + pins + names + (book ? book.draw(whole - book.h) : '');
 }
-function chord(c) {
-  const { w, h, e, u } = c, kept = parts(c, e.value, e.source, ' 거래. 합계에서 뺌').filter(r => r[e.value] > 0), self = kept.filter(r => r[e.source] === r[e.target]).map(r => `${r[e.source]} ${num(r[e.value], u)}`), rows = kept.filter(r => r[e.source] !== r[e.target]), names = uniq(rows.flatMap(r => [r[e.source], r[e.target]])), out = n => total(rows.filter(r => r[e.source] === n).map(r => r[e.value])), sum = n => out(n) + total(rows.filter(r => r[e.target] === n).map(r => r[e.value])), tall = w < 480, picked = names.filter(n => hot(c, n)), rank = Object.fromEntries(names.map((n, i) => [n, i]));
-  const idle = uniq(c.rows.flatMap(r => [r[e.source], r[e.target]])).filter(n => !names.includes(n) && c.rows.every(r => (r[e.source] !== n && r[e.target] !== n) || r[e.value] === 0));
-  // 참여자를 자 하나에 나란히 세운다. 결론에 해당하는 공급은 자의 한쪽에, 나머지는 반대쪽에 띠로 넘긴다.
-  const side = r => picked.length ? hot(c, r[e.source]) : rank[r[e.source]] < rank[r[e.target]], along = tall ? h : w, band = tall ? 84 : names.some(n => textWidth(n, 13, 800) > 78) ? 82 : 68, says = n => [`보냄 ${num(out(n))}`, `받음 ${num(sum(n) - out(n))}`], mid = tall ? w * .5 : h * (picked.length ? .6 : .5), full = Object.fromEntries(names.map(n => [n, wrap(n, tall ? band - 6 : 78, 13, 800, 2)])), packed = tall && total(names.map(n => full[n].length * 16 + 42)) > along * .8, labels = packed ? Object.fromEntries(names.map(n => [n, wrap(n, band - 6, 13, 800, 1)])) : full, need = n => packed ? Math.min(20, (along - 8 * (names.length - 1)) * .7 / names.length) : tall ? labels[n].length * 16 + 34 : Math.max(...labels[n].map(s => textWidth(s, 13, 800)), ...says(n).map(s => textWidth(s, 12, 600))) + 12;
-  let unit = (along - 8 * (names.length - 1)) / total(names.map(sum));
-  for (let i = 0; i < 6; i++) { const small = names.filter(n => sum(n) * unit < need(n)); unit = (along - 8 * (names.length - 1) - total(small.map(need))) / (total(names.filter(n => !small.includes(n)).map(sum)) || 1); }
-  unit = Math.max(unit, along * .02 / total(names.map(sum)));
-  const at = {}; let p = 0;
-  names.forEach(n => { const s = sum(n) * unit, cell = Math.max(s, need(n)); at[n] = { a: p, b: p + cell, m: p + cell / 2, s }; p += cell + 8; });
-  const every = total(rows.map(r => r[e.value]));
-  if (tall) c.room(names.length * 78);
-  c.key(picked.length ? ['red', `${picked.join(', ')} 공급, 전체의 ${percent(total(picked.map(out)) / every * 100)}`] : ['sand', '한쪽은 앞에서 뒤로, 다른 쪽은 뒤에서 앞으로'], ['note', '띠의 뾰족한 끝이 받는 쪽'], self.length && ['note', `안에서 쓴 양: ${self.join(', ')}`], idle.length && ['note', `거래 없음: ${idle.join(', ')}`]);
-  // 띠가 서로 엇갈리지 않게 왼쪽 상대는 가까운 순서로, 오른쪽 상대는 먼 순서로 자리를 준다
-  const ends = new Map(rows.map(r => [r, {}]));
-  [true, false].forEach(up => names.forEach(n => {
-    const list = rows.filter(r => !!side(r) === up && (r[e.source] === n || r[e.target] === n)).map(r => ({ r, i: rows.indexOf(r), from: r[e.source] === n, o: rank[r[e.source] === n ? r[e.target] : r[e.source]] })), left = list.filter(q => q.o < rank[n]).sort((a, b) => b.o - a.o || b.i - a.i), right = list.filter(q => q.o > rank[n]).sort((a, b) => b.o - a.o || a.i - b.i);
-    let k = at[n].m - total(list.map(q => q.r[e.value])) * unit / 2;
-    [...left, ...right].forEach(q => { const t = q.r[e.value] * unit; ends.get(q.r)[q.from ? 's' : 't'] = [k, k + t]; k += t; });
-  }));
-  const bands = rows.filter(r => r[e.source] !== r[e.target]).map(r => { const { s, t } = ends.get(r), [L, Q] = s[0] < t[0] ? [s, t] : [t, s]; return { r, s, t, L, Q, up: !!side(r), rad: (Q[1] - L[0]) / 2 }; }), room = up => up ? mid - band / 2 - 16 : (tall ? w : h) - mid - band / 2 - 16, P = (a, d, up) => { const q = up ? mid - band / 2 - d : mid + band / 2 + d; return tall ? [q, a] : [a, q]; };
-  const tags = [], larger = rows.filter(r => !side(r)).sort((a, b) => b[e.value] - a[e.value]).slice(0, 3);
-  let svg = [...bands].sort((a, b) => b.rad - a.rad).map(q => {
-    const { L, Q, up, r, t } = q, k = room(up) / Math.max(...bands.filter(x => x.up === up).map(x => x.rad)), f = Math.min(k, 1.15), o = [(Q[1] - L[0]) / 2, 0], i = [Math.max(.1, (Q[0] - L[1]) / 2), 0], xy = a => P(a, 0, up).map(v => v.toFixed(3)).join(' '), arc = (rad, turn) => { const [rx, ry] = tall ? [rad * f, rad] : [rad, rad * f]; return `A${(rx * .9999).toFixed(3)} ${(ry * .9999).toFixed(3)} 0 0 ${turn}`; }, sweep = up !== tall ? 1 : 0, note = `${r[e.source]}에서 ${r[e.target]}|${num(r[e.value], u)}`, on = picked.length ? up : false, th = t[1] - t[0], tipH = Math.min(7, 3 + th * .3), M = (t[0] + t[1]) / 2;
-    // 강조가 있으면 그 띠와, 나머지 가운데 큰 세 개에 숫자를 적는다
-    if (on || (!picked.length && th > 5) || (picked.length && larger.includes(r))) tags.push({ r, a: (L[0] + Q[1]) / 2, d: tall ? Math.min((o[0] + i[0]) / 2 * f, Math.max(o[0] * f - textWidth(num(r[e.value]), 14, 800) / 2 - 5, 0)) + (th * f > 30 ? 0 : 4) : (o[0] + i[0]) / 2 * f, up, s: num(r[e.value]), on, th: (o[0] - i[0]) * f });
-    return `<path d="M${xy(L[0])}${arc(o[0], sweep)} ${xy(Q[1])}L${xy(Q[0])}${arc(i[0], 1 - sweep)} ${xy(L[1])}Z" fill="${on ? K.red : K.sand}" fill-opacity="${picked.length && !on ? .6 : .9}" stroke="${on ? K.paper : K.edge}" stroke-width=".9"${tip(note)}/>`
-      + [t[0], t[1]].map(x => `<path d="${points([P(x + (x < M ? -.8 : .8), -.5, up), P(M, -.5, up), P(x + (x < M ? -.8 : .8), tipH, up)], true)}" fill="${K.paper}"/>`).join('');
-  }).join('');
-  svg += names.map(n => {
-    const { a, b, m } = at[n], on = hot(c, n), [x, y] = P(a, 0, true), [tx, ty] = tall ? [mid, m] : [m, mid], cell = b - a, list = !packed || cell >= labels[n].length * 16 + 32 ? says(n) : [], k = labels[n].length * 16, z = ty - (k + list.length * 15) / 2, pen = on ? 'var(--sc-on-red)' : K.ink;
-    return box(x, y, tall ? band : cell, tall ? cell : band, on ? 'red' : 'paper', `${n}|보냄 ${num(out(n), u)}, 받음 ${num(sum(n) - out(n), u)}`) + text(tx, z + k / 2, labels[n], { size: 13, weight: 800, at: 'middle', fill: pen }) + (list.length ? text(tx, z + k + list.length * 7.5, list, { size: 12, weight: 600, at: 'middle', fill: pen }) : '');
-  }).join('');
-  // 숫자가 서로 겹치면 띠를 따라 옆으로 비켜 적고, 그래도 겹치면 굵은 띠의 숫자만 남긴다
-  const put = [];
-  tags.sort((a, b) => b.on - a.on || b.th - a.th).forEach(q => { const tw = textWidth(q.s, 14, 800), ok = [0, -20, 20, -34, 34].map(d => P(q.a + d, Math.max(q.d - (d ? Math.abs(d) * .08 : 0), tall ? tw / 2 + 9 : 9), q.up)).find(([x, y]) => !put.some(p => Math.abs(p.x - x) < (p.w + tw) / 2 + 2 && Math.abs(p.y - y) < 15)); if (ok) put.push({ ...q, x: ok[0], y: ok[1], w: tw }); });
-  const mute = bands.filter(q => (!picked.length || q.up) && !put.some(p => p.r === q.r));
-  if (mute.length) c.key(['note', tall && mute.length > 2 ? `작은 거래 ${mute.length}건의 값은 띠를 누르면 보임` : `숫자를 못 적은 거래: ${mute.slice(0, 2).map(q => `${q.r[e.source]}에서 ${q.r[e.target]} ${num(q.r[e.value])}`).join(', ')}${mute.length > 2 ? ` 외 ${mute.length - 2}건` : ''}`]);
-  return svg + put.map(q => { const { x, y } = q, inside = q.th > (tall ? q.w + 4 : 17); return text(x, y, q.s, { size: q.on ? 14 : 12, weight: q.on ? 800 : 600, at: 'middle', fill: q.on && inside ? 'var(--sc-on-red)' : K.ink, halo: !(q.on && inside) }); }).join('');
+function chord(c) { return pipes(c) ?? arches(c); }
+function pipes(c) {
+  const { w, h, e, u } = c, kept = c.rows.filter(r => r[e.value] > 0);
+  if (c.rows.some(r => r[e.value] == null || r[e.value] < 0) || kept.some(r => r[e.source] === r[e.target])) return null;
+  const sum = (k, n) => total(kept.filter(r => r[e[k]] === n).map(r => r[e.value])), from = uniq(kept.map(r => r[e.source])).sort((a, b) => hot(c, b) - hot(c, a) || sum('source', b) - sum('source', a)), into = uniq(kept.map(r => r[e.target])), small = w < 480, of = (s, t) => total(kept.filter(r => r[e.source] === s && r[e.target] === t).map(r => r[e.value]));
+  if (from.length < 2 || into.length < 2 || from.length > 7 || into.length > 6) return null;
+  // 가로 관이 세로 관을 건너는 양이 가장 적은 순서로 받는 곳을 세운다
+  const orders = l => l.length < 2 ? [l] : l.flatMap((v, i) => orders([...l.slice(0, i), ...l.slice(i + 1)]).map(q => [v, ...q])), cost = l => total(from.map((s, i) => { const last = Math.max(...l.map((t, j) => of(s, t) ? j : -1)); return total(l.slice(0, last).map((t, j) => total(from.slice(0, i).map(q => of(q, t))) * total(l.slice(j + 1).map(q => of(s, q))))); }));
+  const cols = orders(into).reduce((a, b) => cost(b) < cost(a) - 1e-9 ? b : a), left = Math.min(w * .3, Math.max(...from.map(n => textWidth(n, 13, 800)), ...from.map(n => textWidth(num(sum('source', n)), 13, 700)), textWidth('보냄', 12, 700)) + 10), vw = Math.max(...kept.map(r => textWidth(num(r[e.value]), 13, 800))) + 8, foot = 54, head = 16;
+  if (small) c.room(head + foot + from.length * 58);
+  const all = total(kept.map(r => r[e.value])), need = (s, k) => Math.max(sum('source', s) * k + 20, 38), names = cols.map(n => wrap(n, (w - left) / cols.length - 4, 13, 800, 2)), room = w - left - 6 - cols.length * vw;
+  let k = Math.min(room, h) / all; while (k > 0 && total(from.map(s => need(s, k))) > h - head - foot) k *= .97;
+  if (!(k > 0) || Math.max(...kept.map(r => r[e.value])) * k < 12 || total(from.map(s => need(s, 0))) > h - head - foot || names.some(n => n.some(s => s.includes('…')))) return null;
+  const thick = v => Math.max(2.5, v * k), slack = (w - left - 6 - total(cols.map(n => Math.max(sum('target', n) * k, 4) + vw))) / cols.length, spare = (h - head - foot - total(from.map(s => need(s, k)))) / from.length;
+  let X = left + 2; const colAt = Object.fromEntries(cols.map(n => { X += vw + slack; const a = X; X += Math.max(sum('target', n) * k, 4); return [n, a]; }));
+  let Y = head; const rowAt = Object.fromEntries(from.map(s => { const a = Y; Y += need(s, k) + spare; return [s, a]; })), end = h - foot, put = [], fills = Object.fromEntries(cols.map(n => [n, sum('target', n) * k]));
+  from.forEach(s => { let low = rowAt[s] + Math.max(sum('source', s) * k, 4); cols.forEach(t => { const v = of(s, t); if (!v) return; const d = thick(v); low -= v * k; fills[t] -= v * k; put.push({ s, t, v, d, y: low + v * k / 2, x: colAt[t] + fills[t] + v * k / 2, on: hot(c, s) }); }); });
+  c.key(from.some(s => hot(c, s)) && ['red', `${from.filter(s => hot(c, s)).join(', ')} 공급, 전체의 ${percent(total(put.filter(p => p.on).map(p => p.v)) / all * 100)}`], ['note', '관의 굵기가 금액. 왼쪽에서 보내고 아래에서 받음']);
+  const bent = p => { const r = Math.min(9, p.d) + p.d / 2, low = end - 9; return `M${(left + 2).toFixed(1)} ${p.y.toFixed(1)}H${(p.x - r).toFixed(1)}A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${p.x.toFixed(1)} ${(p.y + r).toFixed(1)}V${low.toFixed(1)}`; };
+  const tube = p => `<path d="${bent(p)}" fill="none" stroke="${K.paper}" stroke-width="${(p.d + 3).toFixed(1)}"/><path d="${bent(p)}" fill="none" stroke="${p.on ? K.red : K.edge}" stroke-width="${p.d.toFixed(1)}"${tip(`${p.s}에서 ${p.t}|${num(p.v, u)}`)}/>` + (p.on ? '' : `<path d="${bent(p)}" fill="none" stroke="${K.sand}" stroke-width="${Math.max(.5, p.d - 1.8).toFixed(1)}" pointer-events="none"/>`) + `<path d="${points([[p.x - Math.max(5, p.d / 2 + 1), end - 10], [p.x + Math.max(5, p.d / 2 + 1), end - 10], [p.x, end + 1]], true)}" fill="${p.on ? K.red : K.edge}" stroke="${K.paper}" stroke-width=".8"/>`;
+  return [...put].sort((a, b) => a.on - b.on || from.indexOf(b.s) - from.indexOf(a.s) || b.x - a.x).map(tube).join('')
+    + put.map(p => { const big = p.d > 20 && p.d > textWidth(num(p.v), 13, 800) + 4; return text(p.x - p.d / 2 - 5, p.y + p.d / 2 + 10, num(p.v), { size: 13, weight: p.on ? 800 : 700, at: 'end', fill: p.on ? K.red : K.ink, halo: true }); }).join('')
+    + text(0, 5, '보냄', { size: 12, weight: 700, fill: K.sub }) + from.map(s => { const y = rowAt[s] + Math.max(sum('source', s) * k, 4) / 2, on = hot(c, s), m = Math.max(y, rowAt[s] + 12); return text(0, m, [wrap(s, left - 6, 13, 800, 1)[0], num(sum('source', s))], { size: 13, weight: on ? 800 : 700, fill: on ? K.red : K.ink }); }).join('')
+    + text(0, end + 14, '받음', { size: 12, weight: 700, fill: K.sub }) + apart(cols.map((n, i) => ({ n, i, x: colAt[n] + sum('target', n) * k / 2, w: Math.max(...names[i].map(s => textWidth(s, 13, 800)), textWidth(num(sum('target', n)), 13, 600)) })), left - 6, w, 4).map(p => { const l = names[p.i]; return text(p.x, end + 14 + (l.length - 1) * 8, l, { weight: 800, at: 'middle' }) + text(p.x, end + 14 + l.length * 16, num(sum('target', p.n)), { size: 13, weight: 600, at: 'middle' }); }).join('');
 }
 function plane(c, xs, ys, left = 46, room = .1, foot = false) {
   const { w, h, o } = c, px = (Math.max(...xs) - Math.min(...xs)) * room || Math.abs(xs[0]) * .5 || 1, py = (Math.max(...ys) - Math.min(...ys)) * room * 1.2 || Math.abs(ys[0]) * .5 || 1, xt = ticks(Math.min(...xs) - px, Math.max(...xs) + px, w < 480 ? 4 : 6), least = foot ? 0 : Math.min(...ys) - py, yt = ticks(least, Math.max(...ys) + py, 5);
