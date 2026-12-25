@@ -1,0 +1,53 @@
+{
+  "slug": "soft-neumorph",
+  "name": "UX 디자인 리뷰",
+  "tagline": "청회색 바탕에 양각과 음각 그림자로 입체감을 표현한 촉각형 디자인입니다.",
+  "mood": [
+    "부드러운",
+    "촉각적인",
+    "현대적인",
+    "정제된",
+    "디지털"
+  ],
+  "occasion": [
+    "프로덕트 디자인 리뷰",
+    "디자인 시스템 발표",
+    "테크 제품 런칭",
+    "UX 리서치 공유",
+    "스타트업 피치"
+  ],
+  "tone": [
+    "차분한",
+    "감각적인",
+    "디자인 중심",
+    "현대적인"
+  ],
+  "formality": "medium-high",
+  "density": "medium",
+  "palette": {
+    "bg": "#E8ECF1",
+    "fg": "#2D3748",
+    "highlight": "#FFFFFF",
+    "shadow": "#A3B1C6",
+    "indigo": "#5B6FED",
+    "coral": "#F4A261",
+    "mint": "#43AA8B",
+    "lavender": "#9D7FE0",
+    "sky": "#5BC0EB",
+    "description": "청회색 바탕 하나에 흰 빛과 청회색 그늘로 양각과 음각을 만들고, 인디고·코랄·민트·라벤더·하늘색은 그라데이션 채움에만 씀."
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "light",
+  "best_for": "디자인 시스템 / 프로덕트 디자인 / UX 리서치 / 테크 제품 런칭 / 디지털 스타트업 피치처럼 촉각적이고 현대적인 디지털 인터페이스 무드가 필요한 발표.",
+  "avoid_for": "전통적 권위가 필요한 정중 IR · 학술 / 강한 에디토리얼 그래픽 톤이 필요한 매거진형 덱.",
+  "slide_count": 10,
+  "navigation": "window.showSlide, 화살표, Home, End",
+  "aliases": [
+    "뉴모피즘",
+    "양각 음각 디자인",
+    "부드러운 입체 UI"
+  ]
+}

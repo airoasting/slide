@@ -1,0 +1,20 @@
+{
+  "name": "slide-library",
+  "description": "Create business presentations using 50 reusable HTML templates and 50 chart types, or extract design rules from existing PDF and PowerPoint decks.",
+  "version": "2.7.0",
+  "author": {
+    "name": "AI Roasting",
+    "url": "https://airoasting.com/"
+  },
+  "homepage": "https://slide.airoasting.com/",
+  "repository": "https://github.com/airoasting/slide",
+  "license": "MIT",
+  "keywords": [
+    "slides",
+    "presentations",
+    "business",
+    "charts",
+    "design",
+    "agent-skills"
+  ]
+}

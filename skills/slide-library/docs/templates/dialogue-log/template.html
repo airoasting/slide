@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고객 리서치 보고 - AI ROASTING</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root { --air: #DCEAF3; --deep: #12283D; --talk: #FFFFFF; --ask: #55718A; --hush: #3E566B; --seam: #A9C0D0; --point: #C03418; --face: 'Pretendard Variable', Pretendard, system-ui, sans-serif; }
+html, body { margin: 0; background: var(--air); color: var(--deep); font-family: var(--face); font-variant-numeric: tabular-nums; word-break: keep-all; }
+.slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; overflow: hidden; background: var(--air); color: var(--deep); }
+.slide.active { opacity: 1; visibility: visible; }
+.slide h1, .slide h2, .slide p { margin: 0; }
+.cue { position: absolute; left: 0; top: 8.2cqh; width: 3.6cqw; height: 3.9cqh; background: var(--ask); clip-path: polygon(0 0, 100% 0, 74% 100%, 0 100%); }
+.claim { position: absolute; left: 5cqw; right: 5cqw; top: 6.9cqh; font-size: 2.875cqw; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; white-space: nowrap; }
+.scope { position: absolute; left: 5cqw; right: 5cqw; top: 14.7cqh; font-size: 1.5cqw; font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; white-space: nowrap; }
+.log { position: absolute; left: 5cqw; top: 23.5cqh; width: 90cqw; height: 66.667cqh; }
+.log svg, .whole { display: block; width: 100%; height: 100%; overflow: visible; }
+.whole { position: absolute; inset: 0; }
+.origin { position: absolute; left: 5cqw; bottom: 4cqh; max-width: 74cqw; font-size: 0.75cqw; line-height: 1.4; color: var(--hush); }
+.b-talk { fill: var(--talk); stroke: var(--deep); stroke-width: 1.6; }
+.b-ask { fill: var(--ask); stroke: var(--ask); stroke-width: 1.6; }
+.b-point { fill: var(--point); stroke: var(--point); stroke-width: 1.6; }
+.b-mute { fill: none; stroke: var(--deep); stroke-width: 1.8; stroke-dasharray: 7 6; }
+.b-deep { fill: var(--deep); stroke: var(--deep); stroke-width: 1.6; }
+.span { fill: none; stroke: var(--deep); stroke-width: 2; }
+.span.thin { stroke: var(--seam); stroke-width: 1.4; }
+.span.hot { stroke: var(--point); stroke-width: 3; }
+.w { fill: var(--deep); font-family: var(--face); font-weight: 600; letter-spacing: -0.015em; }
+.w.k { font-weight: 800; letter-spacing: -0.03em; }
+.w.s { fill: var(--hush); }
+.w.on { fill: var(--talk); }
+.w.hot { fill: var(--point); }
+.opening h1 { position: absolute; left: 17.4cqw; top: 24.4cqh; font-size: 7.7cqw; font-weight: 900; line-height: 1.08; letter-spacing: -0.028em; white-space: nowrap; }
+.opening .gist { position: absolute; left: 17.8cqw; top: 55.4cqh; font-size: 1.75cqw; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+.opening .who { position: absolute; left: 17.8cqw; top: 60.6cqh; font-size: 1.15cqw; font-weight: 600; line-height: 1.5; color: var(--hush); }
+.voice { background: var(--deep); }
+.voice .b-talk, .voice .b-point { stroke: var(--talk); }
+.voice .w.pale { fill: #C6D8E4; }
+.voice .origin { color: #C6D8E4; }
+.ending .ask { position: absolute; left: 5cqw; top: 9cqh; font-size: 4.3cqw; font-weight: 900; line-height: 1.16; letter-spacing: -0.045em; white-space: nowrap; }
+.ending .why { position: absolute; left: 5.2cqw; top: 29cqh; font-size: 1.5cqw; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap; }
+@media print { .sl-nav { display: none !important; } .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1; visibility: visible; break-after: page; } .slide:last-child { break-after: auto; } }
+</style>
+<style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
+  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
+<style id="sl-fit">
+  /* 축소 무대 (slide-library 공통). 칸이 1600px보다 좁으면 슬라이드를 1600×900으로 그린 뒤 통째로 줄인다.
+     글자 크기의 px 하한이 작은 화면에서 넘치지 않게 한다. 배율은 바로 아래 스크립트가 정하고, 인쇄에는 걸리지 않는다. */
+  @media screen {
+    html.sl-fit:not(.sl-scroll) .sl-frame { left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important; margin: -450px 0 0 -800px !important; width: 1600px !important; height: 900px !important; transform: scale(var(--sl-k, 1)) !important; transform-origin: 50% 50% !important; }
+    html.sl-fit-cell.sl-scroll body { overflow-x: clip !important; }
+    html.sl-fit-cell.sl-scroll .sl-frame { width: 1600px !important; margin: 0 calc(50% - 800px) !important; }
+    html.sl-fit-cell.sl-scroll .sl-cell { width: 1600px; height: 900px; aspect-ratio: auto; transform: scale(var(--sl-kc, 1)); transform-origin: 50% 0; margin-bottom: calc(900px * (var(--sl-kc, 1) - 1)); }
+  }
+</style>
+<script id="sl-fit-js">
+/* 축소 무대 배율 (slide-library 공통). 발표 모드는 창에, 스크롤 모드는 칸에 맞춘다. */
+(function () {
+  var root = document.documentElement;
+  function lim(min, v, max) { return Math.max(min, Math.min(v, max)); }
+  function fit() {
+    var w = root.clientWidth || innerWidth, h = innerHeight;
+    var k = Math.min(w / 1600, h / 900);
+    var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+    var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
+    root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
+    root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
+  }
+  fit();
+  addEventListener('resize', fit);
+})();
+</script>
+</head>
+<body>
+<div class="sl-frame">
+<section class="slide opening active" data-id="cover" data-hd-skip>
+  <svg class="whole" id="art-cover" viewBox="0 0 1600 900" role="img" aria-label="해지 고객 07 인터뷰의 발화 36회를 시간순으로 좌우에 쌓은 발화 띠"></svg>
+  <h1>구독 해지 원인<br>고객 리서치 보고</h1>
+  <p class="gist">설문 640명과 인터뷰 24명의 답변으로 원인을 찾고 과제 3건을 제안함</p>
+  <p class="who">볕들세탁 고객경험팀<br>2026년 10월 22일(목) 경영회의</p>
+</section>
+
+<section class="slide" data-id="answers">
+  <i class="cue"></i>
+  <h2 class="claim" data-hd="title">진행 알림으로 3개월 유지율을 66%에서 80%로 높일 계획임</h2>
+  <p class="scope" data-hd="sub">경영진 질문 4개와 조사 결과 요약(2026년 9월 조사 기준)</p>
+  <div class="log" data-hd="body"><svg id="art-answers" viewBox="0 0 1440 600" role="img" aria-label="질문 네 개와 답 네 개를 좌우로 주고받는 띠"></svg></div>
+  <p class="origin">출처: 볕들세탁 고객 설문(2026년 9월, 640명), 신규 고객 시범 운영 기록(2026년 6~9월, 2,400명)</p>
+</section>
+
+<section class="slide" data-id="people">
+  <i class="cue"></i>
+  <h2 class="claim" data-hd="title">설문 640명과 인터뷰 24명으로 해지 원인을 확인함</h2>
+  <p class="scope" data-hd="sub">유지 고객과 해지 고객의 설문 응답자 수(명)와 인터뷰 답변 시간(분, 1명당 50분 진행)</p>
+  <div class="log" data-hd="body"><svg id="art-people" viewBox="0 0 1440 600" role="img" aria-label="설문 응답자 구성과 인터뷰 24명의 답변 시간"></svg></div>
+  <p class="origin">주: 인터뷰 참여자는 설문 응답자와 겹치지 않음. 해지 고객은 2026년 4~9월에 해지한 고객임. 출처: 볕들세탁 고객 리서치(2026년 9월 7일~10월 2일)</p>
+</section>
+
+<section class="slide" data-id="record">
+  <i class="cue"></i>
+  <h2 class="claim" data-hd="title">진행 확인 질문에 요금 질문보다 6.2배 길게 답함</h2>
+  <p class="scope" data-hd="sub">해지 고객 07 인터뷰의 발화 길이(초, 30분~42분 구간 발화 24회, 위에서 아래로 시간순)</p>
+  <div class="log" data-hd="body"><svg id="art-record" viewBox="0 0 1440 600" role="img" aria-label="질문과 답변 24회의 길이를 시간순으로 쌓은 대화 기록"></svg></div>
+  <p class="origin">주: 발화 사이의 침묵은 앞 발화에 포함함. 출처: 볕들세탁 인터뷰 녹취록(2026년 9월 16일)</p>
+</section>
+
+<section class="slide voice" data-id="voice" data-hd-skip>
+  <svg class="whole" id="art-voice" viewBox="0 0 1600 900" role="img" aria-label="해지 고객 07의 답변 인용"></svg>
+  <p class="origin">주: 인용은 녹취록에서 옮기고 개인정보를 지움. 출처: 볕들세탁 인터뷰 녹취록(2026년 9월 7일~10월 2일)</p>
+</section>
+
+<section class="slide" data-id="reasons">
+  <i class="cue"></i>
+  <h2 class="claim" data-hd="title">해지 고객 240명 중 110명이 진행 상황 확인 불가로 해지함</h2>
+  <p class="scope" data-hd="sub">해지 사유별 설문 응답자 수(명, 주된 사유 1개 선택)와 인터뷰 언급자 수(14명 중, 복수 집계)</p>
+  <div class="log" data-hd="body"><svg id="art-reasons" viewBox="0 0 1440 600" role="img" aria-label="해지 사유 여섯 가지의 응답자 수와 언급자 수"></svg></div>
+  <p class="origin">출처: 볕들세탁 해지 고객 설문(2026년 9월, 240명), 해지 고객 인터뷰(2026년 9월 7일~10월 2일, 14명)</p>
+</section>
+
+<section class="slide" data-id="journey">
+  <i class="cue"></i>
+  <h2 class="claim" data-hd="title">불만 520건 중 57%가 안내가 없는 세탁 단계에서 발생함</h2>
+  <p class="scope" data-hd="sub">이용 1회 72시간의 단계별 회사 안내 횟수(회)와 고객 불만 건수(건, 2026년 9월 설문)</p>
+  <div class="log" data-hd="body"><svg id="art-journey" viewBox="0 0 1440 600" role="img" aria-label="이용 단계별 회사 안내 횟수와 고객 불만 건수"></svg></div>
+  <p class="origin">주: 줄 높이는 단계별 소요 시간에 비례함. 안내 횟수는 기본 서비스 기준임. 출처: 볕들세탁 고객 설문 주관식 응답(640명, 520건), 알림 발송 기록</p>
+</section>
+
+<section class="slide" data-id="retention">
+  <i class="cue"></i>
+  <h2 class="claim" data-hd="title">진행 알림을 받은 신규 고객의 3개월 유지율이 17%p 높음</h2>
+  <p class="scope" data-hd="sub">2026년 6월 가입 고객 2,400명의 가입 후 월별 유지율(%, 9월 30일 기준)</p>
+  <div class="log" data-hd="body"><svg id="art-retention" viewBox="0 0 1440 600" role="img" aria-label="진행 알림 제공 고객과 미제공 고객의 유지율 비교"></svg></div>
+  <p class="origin">주: 가입할 때 두 집단에 1,200명씩 무작위로 나눔. 출처: 볕들세탁 신규 고객 시범 운영 기록(2026년 6월 1일~9월 30일)</p>
+</section>
+
+<section class="slide" data-id="plan">
+  <i class="cue"></i>
+  <h2 class="claim" data-hd="title">과제 3건에 1억 8,000만 원을 들여 2027년 4월까지 적용할 계획임</h2>
+  <p class="scope" data-hd="sub">과제별 적용 기간(2026년 11월~2027년 6월), 비용(만 원), 위험과 대응</p>
+  <div class="log" data-hd="body"><svg id="art-plan" viewBox="0 0 1440 600" role="img" aria-label="과제 세 건의 일정과 비용"></svg></div>
+  <p class="origin">주: 비용은 부가가치세를 뺀 견적 기준임. 출처: 볕들세탁 고객경험팀 실행 계획안(2026년 10월)</p>
+</section>
+
+<section class="slide ending" data-id="request" data-hd-skip>
+  <svg class="whole" id="art-request" viewBox="0 0 1600 900" role="img" aria-label="후속 일정 세 건과 유지율 목표"></svg>
+  <h2 class="ask">10월 29일 투자심의에서<br>1억 8,000만 원 승인을 요청함</h2>
+  <p class="why">월 신규 고객 2,000명 기준, 유지율이 14%p 오르면 3개월 뒤 유지 고객이 280명 늘어남</p>
+  <p class="origin">주: 목표는 2027년 3월 가입 고객의 3개월 유지율이며 6월 30일에 측정함. 출처: 볕들세탁 시범 운영 기록, 고객경험팀 실행 계획안</p>
+</section>
+</div>
+<script>
+/* 덱의 숫자는 여기에만 둔다. 발화 기록은 [질문 초, 답변 초] 쌍을 시간순으로 적는다. */
+const DATA = {
+  record: {
+    draft: false,
+    start: 1800,
+    before: [[58, 64], [21, 118], [33, 92], [14, 104]],
+    topics: [
+      { name: '요금', turns: [[18, 14], [15, 11], [22, 16], [12, 15]] },
+      { name: '수거 시간', turns: [[16, 28], [14, 34], [11, 25]] },
+      { name: '진행 확인', turns: [[9, 88], [6, 74], [8, 126], [5, 65], [7, 81]] }
+    ],
+    after: [[26, 98], [44, 38]],
+    point: { topic: 2, turn: 2 }
+  },
+  answers: [
+    { ask: '해지의 주된 사유', say: '해지 고객 240명 중 110명이 진행 상황 확인 불가를 꼽음', num: '46%' },
+    { ask: '불만이 생기는 단계', say: '불만 520건 중 296건이 안내가 없는 세탁 단계에서 발생함', num: '57%' },
+    { ask: '진행 알림의 효과', say: '알림을 받은 신규 고객의 3개월 유지율이 83%로 더 높음', num: '+17%p', point: true },
+    { ask: '실행 과제와 비용', say: '과제 3건을 2027년 4월까지 적용할 계획임', num: '1.8억 원' }
+  ],
+  survey: { stay: 400, left: 240 },
+  minutes: { stay: [37, 35, 34, 33, 31, 30, 29, 28, 26, 25], left: [44, 43, 42, 41, 40, 39, 39, 38, 37, 36, 35, 34, 33, 31] },
+  reasons: [
+    { name: '진행 상황 확인 불가', n: 110, said: 11, point: true },
+    { name: '요금 부담', n: 43, said: 4 },
+    { name: '얼룩과 훼손', n: 34, said: 3 },
+    { name: '수거 시간 불편', n: 26, said: 5 },
+    { name: '이사와 생활 변화', n: 17, said: 2 },
+    { name: '기타', n: 10, said: 1 }
+  ],
+  journey: [
+    { name: '접수', hours: 8, notice: 2, gripe: 34 },
+    { name: '수거', hours: 8, notice: 2, gripe: 78 },
+    { name: '세탁과 검수', hours: 40, notice: 0, gripe: 296, parts: [['옷의 위치 확인 불가', 171], ['완료 시점 안내 없음', 84], ['지연 사유 안내 없음', 41]] },
+    { name: '배송', hours: 8, notice: 3, gripe: 73 },
+    { name: '정산', hours: 8, notice: 1, gripe: 39 }
+  ],
+  retention: { each: 1200, months: [[1, 94, 91], [2, 88, 78], [3, 83, 66]] },
+  plan: {
+    first: '2026-11-01', last: '2027-07-01',
+    tasks: [
+      { name: '단계별 진행 알림', team: '제품본부', from: '2026-11-02', to: '2027-01-29', cost: 8000, risk: ['알림이 많아 수신을 끌 수 있어', '세탁 단계 4건으로 제한함'], point: true },
+      { name: '지연 안내 상담 기준', team: '고객상담실', from: '2026-12-01', to: '2027-01-29', cost: 4000, risk: ['상담량이 늘 수 있어', '지연 6시간 이상만 연락함'] },
+      { name: '옷 위치 조회 화면', team: '제품본부', from: '2027-02-08', to: '2027-04-30', cost: 6000, risk: ['효과가 작을 수 있어', '2월 3일 점검 뒤 착수함'] }
+    ],
+    checks: [['2027-02-03', '2월 3일 점검'], ['2027-06-30', '6월 30일 측정']]
+  },
+  request: {
+    steps: [
+      { day: '10월 29일(목)', act: '투자심의에 과제 3건과 비용 상정', point: true },
+      { day: '11월 2일(월)', act: '신규 고객부터 단계별 진행 알림 적용 시작' },
+      { day: '2월 3일(수)', act: '11월 가입 고객의 2개월 유지율이 83% 미만이면 조회 화면 보류' }
+    ],
+    rate: [['현재 3개월 유지율', 66], ['2027년 6월 목표', 80]]
+  }
+};
+
+const NS = 'http://www.w3.org/2000/svg';
+const canvasOf = key => document.getElementById('art-' + key);
+const total = list => list.reduce((a, b) => a + b, 0);
+const comma = n => n.toLocaleString('ko-KR');
+const clock = s => `${Math.floor(s / 60)}분 ${String(s % 60).padStart(2, '0')}초`;
+
+function put(host, tag, attrs) {
+  const node = document.createElementNS(NS, tag);
+  Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+  return host.appendChild(node);
+}
+/* 발화 띠: 곧은 끝이 0, 비스듬한 끝의 가운데가 값이다. side 'L'은 왼쪽에서, 'R'은 오른쪽에서 나온다. */
+function band(host, side, x, y, len, h, tone) {
+  const k = h * 0.24, d = side === 'L' ? 1 : -1, tip = x + d * len;
+  put(host, 'polygon', { class: 'b-' + tone, points: `${x},${y} ${tip + k},${y} ${tip - k},${y + h} ${x},${y + h}` });
+  return tip;
+}
+/* 이음 띠: 양 끝이 모두 비스듬하다. 기간, 구성비 조각, 개수 한 칸에 쓴다. */
+function link(host, x1, x2, y, h, tone, lean = 0.24) {
+  const k = h * lean;
+  put(host, 'polygon', { class: 'b-' + tone, points: `${x1 + k},${y} ${x2 + k},${y} ${x2 - k},${y + h} ${x1 - k},${y + h}` });
+}
+function word(host, x, y, text, size, cls = '', anchor = 'start') {
+  const node = put(host, 'text', { x, y, class: 'w ' + cls, 'text-anchor': anchor, style: `font-size:${size}px` });
+  node.textContent = text;
+  return node;
+}
+/* 한 줄에 크기가 다른 글을 잇는다. parts = [[글, 크기, 클래스, 앞 간격], ...] */
+function phrase(host, x, y, parts) {
+  const line = put(host, 'text', { x, y, class: 'w' });
+  parts.forEach(([text, size, cls = '', gap = 0]) => { put(line, 'tspan', { class: 'w ' + cls, dx: gap, style: `font-size:${size}px` }).textContent = text; });
+}
+const path = (host, d, cls = '') => put(host, 'path', { d, class: 'span ' + cls });
+/* 구간 표시: 여러 띠를 한 묶음으로 가리키는 세로 괄호 */
+const mark = (host, x, y1, y2, cls = '', lip = 12) => path(host, `M${x + lip} ${y1}H${x}V${y2}H${x + lip}`, cls);
+
+/* 표지: 한 줄 = 발화 1회, 길이 = 초 */
+(function cover() {
+  const s = canvasOf('cover'), r = DATA.record, mid = r.topics.flatMap(t => t.turns);
+  const pairs = [...r.before, ...mid, ...r.after], row = 900 / (pairs.length * 2), px = 1270 / Math.max(...pairs.flat());
+  const hit = r.before.length + total(r.topics.slice(0, r.point.topic).map(t => t.turns.length)) + r.point.turn;
+  pairs.forEach(([q, a], i) => {
+    band(s, 'L', -4, i * 2 * row + 2.5, q * px + 4, row - 5, 'ask');
+    band(s, 'R', 1604, (i * 2 + 1) * row + 2.5, a * px + 4, row - 5, i === hit ? 'point' : 'talk');
+  });
+})();
+
+/* 요약: 질문은 왼쪽 끝에서, 답은 오른쪽 끝에서 나온다. 글 띠의 길이는 글의 양을 따른다. */
+(function answers() {
+  const s = canvasOf('answers'), step = 600 / DATA.answers.length;
+  DATA.answers.forEach((d, i) => {
+    const y = i * step, long = d.say.length * 25 + d.num.length * 30 + 180;
+    band(s, 'L', -84, y, 84 + d.ask.length * 28 + 60, 58, 'ask');
+    word(s, 0, y + 39, d.ask, 29, 'on');
+    const tip = band(s, 'R', 1524, y + 62, long, 78, d.point ? 'point' : 'talk'), on = d.point ? ' on' : '';
+    phrase(s, tip + 44, y + 116, [[d.num, 46, 'k' + on], [d.say, 30, on, 22]]);
+  });
+})();
+
+/* 응답자: 두 고객군이 비스듬한 이음선에서 만나는 한 띠 + 1명 = 띠 1개 */
+(function people() {
+  const s = canvasOf('people'), { stay, left } = DATA.survey, all = stay + left, split = -80 + 1600 * stay / all, h = 100;
+  link(s, -140, split, 0, h, 'ask');
+  link(s, split, 1580, 0, h, 'talk');
+  word(s, 0, 64, `유지 고객 ${stay}명`, 40, 'k on');
+  word(s, split + 50, 64, `해지 고객 ${left}명`, 40, 'k');
+  word(s, split - 40, 62, `설문 ${all}명`, 22, 'on', 'end');
+  const top = 172, row = (600 - top) / DATA.minutes.left.length, px = 12.2;
+  const side = (list, d, tone, first) => {
+    const avg = total(list) / list.length;
+    list.forEach((m, i) => {
+      const y = top + i * row, tip = band(s, d, d === 'L' ? -84 : 1524, y, m * px + 4, row - 7, tone);
+      word(s, d === 'L' ? tip + 14 : tip - 14, y + 18, m + '분', 17, i ? 's' : '', d === 'L' ? 'start' : 'end');
+    });
+    return avg;
+  };
+  const a = side(DATA.minutes.stay, 'L', 'ask'), b = side(DATA.minutes.left, 'R', 'talk');
+  word(s, 0, 146, `인터뷰 유지 고객 ${DATA.minutes.stay.length}명`, 22, 'k');
+  word(s, 1440, 146, `인터뷰 해지 고객 ${DATA.minutes.left.length}명`, 22, 'k', 'end');
+  word(s, 680, 226, '1명당 평균 답변 시간', 20, 's', 'middle');
+  [[a, '유지 고객', 570], [b, '해지 고객', 790]].forEach(([v, name, x]) => {
+    word(s, x, 296, v.toFixed(1) + '분', 52, 'k', 'middle');
+    word(s, x, 330, name, 20, 's', 'middle');
+  });
+  const low = top + DATA.minutes.stay.length * row, sum = total([...DATA.minutes.stay, ...DATA.minutes.left]);
+  word(s, 0, low + 42, `전체 대화 ${comma(50 * 24)}분 중 고객 답변이 ${sum}분(${Math.round(sum / 12)}%)임`, 22, 'k');
+  word(s, 0, low + 74, '띠 1개 = 1명, 길이 = 답변 시간, 답변이 긴 순서', 18, 's');
+})();
+
+/* 대화 기록: 표지와 같은 원장에서 12분만 확대 */
+(function record() {
+  const s = canvasOf('record'), r = DATA.record, n = total(r.topics.map(t => t.turns.length)) * 2, head = 26, row = (600 - head) / n, px = 6.7;
+  let i = 0, at = r.start;
+  r.topics.forEach((t, ti) => {
+    const y0 = head + i * row, begin = at, hot = ti === r.point.topic;
+    t.turns.forEach(([q, a], k) => {
+      band(s, 'L', -84, head + i++ * row + 2.5, 84 + q * px, row - 5, 'ask');
+      at += q;
+      const y = head + i++ * row + 2.5, big = hot && k === r.point.turn, tip = band(s, 'R', 1524, y, 84 + a * px, row - 5, big ? 'point' : 'talk');
+      word(s, tip - 12, y + 16, a + '초', 16, big ? 'k hot' : 's', 'end');
+      if (big) word(s, tip + 22, y + 15.5, clock(at) + '에 시작한 답변', 15, 'on');
+      at += a;
+    });
+    const y1 = head + i * row, avg = total(t.turns.map(p => p[1])) / t.turns.length, cy = (y0 + y1) / 2;
+    if (ti) path(s, `M0 ${y0}H1440`, 'thin');
+    mark(s, 212, y0 + 8, y1 - 8);
+    word(s, 236, cy - 24, t.name, 27, 'k');
+    word(s, 236, cy + 42, Math.round(avg) + '초', 66, 'k' + (hot ? ' hot' : ''));
+    word(s, 396, cy + 15, '평균 답변', 17, 's');
+    word(s, 396, cy + 40, clock(begin) + '부터', 17, 's');
+  });
+  word(s, 1440, 14, '고객 답변', 19, 'k', 'end');
+  word(s, 0, 14, '질문', 19, 'k');
+})();
+
+/* 인용: 고객이 한 말을 화면에서 가장 큰 띠로 놓는다. */
+(function voice() {
+  const s = canvasOf('voice');
+  word(s, 80, 92, '해지 고객 14명 중 11명이 옷의 위치를 알 수 없었다고 답함', 30, 'k on');
+  band(s, 'L', -4, 142, 590, 62, 'ask');
+  word(s, 80, 183, '맡기신 다음에는 어떠셨어요?', 27, 'on');
+  const lines = [['“수거해 간 다음부터는', 1080, 'talk'], ['제 옷이 어디 있는지', 960, 'talk'], ['알 길이 없었어요.”', 1240, 'point']];
+  lines.forEach(([text, len, tone], i) => {
+    const y = 226 + i * 134, tip = band(s, 'R', 1604, y, len, 122, tone);
+    word(s, tip + 66, y + 90, text, 84, 'k' + (tone === 'point' ? ' on' : ''));
+  });
+  word(s, 80, 556, '해지 고객 07', 24, 'k on');
+  word(s, 80, 587, '9월 16일(수) 인터뷰', 18, 'pale');
+  const r = DATA.record, flat = r.topics.flatMap((t, i) => i < r.point.topic ? t.turns.flat() : i === r.point.topic ? [...t.turns.slice(0, r.point.turn).flat(), t.turns[r.point.turn][0]] : []);
+  word(s, 80, 613, r.draft ? '가안 인용' : clock(r.start + total(flat)) + ' 시점', 18, 'pale');
+  [['“늦는 건 괜찮아요. 늦는다고 말만 해 주면요.”', '해지 고객 03', 80], ['“알림이 오니까 따로 물어볼 일이 없더라고요.”', '유지 고객 18, 진행 알림 시범 이용', 830]].forEach(([q, who, x]) => {
+    path(s, `M${x} 688H${x + 690}`).style.stroke = '#C6D8E4';
+    word(s, x, 737, q, 30, 'k on');
+    word(s, x, 773, who, 18, 'pale');
+  });
+})();
+
+/* 해지 사유: 왼쪽 띠 = 설문 응답자 수, 오른쪽 칸 = 인터뷰 14명 중 언급한 사람 */
+(function reasons() {
+  const s = canvasOf('reasons'), sum = total(DATA.reasons.map(d => d.n)), row = 560 / DATA.reasons.length, x0 = 250, px = 560 / DATA.reasons[0].n, h = Math.min(62, row - 24);
+  word(s, x0, 12, `설문 응답자 ${sum}명`, 19, 'k');
+  word(s, 1040, 12, `인터뷰 ${DATA.minutes.left.length}명 중 언급`, 19, 'k');
+  DATA.reasons.forEach((d, i) => {
+    const y = 40 + i * row, base = y + h / 2 + 8;
+    word(s, 0, base, d.name, 24, 'k');
+    const tip = band(s, 'L', x0, y, d.n * px, h, d.point ? 'point' : 'talk');
+    phrase(s, tip + 24, base + 5, [[Math.round(d.n / sum * 100) + '%', 38, 'k' + (d.point ? ' hot' : '')], [d.n + '명', 21, 's', 14]]);
+    for (let c = 0; c < DATA.minutes.left.length; c++) link(s, 1046 + c * 23.4, 1061 + c * 23.4, y + (h - 34) / 2, 34, c < d.said ? (d.point ? 'point' : 'ask') : 'talk');
+    word(s, 1440, base, d.said + '명', 24, 'k', 'end');
+    if (i) path(s, `M0 ${y - (row - h) / 2}H1440`, 'thin');
+  });
+})();
+
+/* 이용 단계: 왼쪽은 회사가 한 말(안내), 오른쪽은 고객이 한 말(불만). 줄 높이 = 소요 시간 */
+(function journey() {
+  const s = canvasOf('journey'), ax = 560, scale = 560 / total(DATA.journey.map(d => d.hours)), px = 651.2 / Math.max(...DATA.journey.map(d => d.gripe)), h = 36, all = total(DATA.journey.map(d => d.gripe));
+  word(s, ax - 26, 14, `회사 안내 ${total(DATA.journey.map(d => d.notice))}회`, 19, 'k', 'end');
+  word(s, ax + 26, 14, `고객 불만 ${all}건`, 19, 'k');
+  word(s, 0, 14, '단계와 소요 시간', 19, 'k');
+  let y = 40;
+  DATA.journey.forEach((d, i) => {
+    const tall = d.hours * scale, by = d.parts ? y + 34 : y + (tall - h) / 2, base = by + 26;
+    if (i) path(s, `M0 ${y}H1440`, 'thin');
+    word(s, 0, base, d.name, 25, 'k');
+    word(s, 142, base, d.hours + '시간', 19, 's');
+    for (let c = 0; c < d.notice; c++) link(s, ax - 88 - c * 82, ax - 20 - c * 82, by, h, 'ask');
+    const tip = band(s, 'L', ax, d.parts ? by - 10 : by, d.gripe * px, d.parts ? 66 : h, d.parts ? 'point' : 'talk');
+    if (d.parts) {
+      word(s, tip + 28, by + 38, d.gripe + '건', 44, 'k hot');
+      word(s, ax + 26, by + 33, `전체 불만의 ${Math.round(d.gripe / all * 100)}%`, 25, 'k on');
+      link(s, ax - 268, ax - 40, y + 26, tall - 52, 'mute', 0.06);
+      word(s, ax - 154, y + tall / 2 - 4, '안내 0회', 32, 'k', 'middle');
+      word(s, ax - 154, y + tall / 2 + 28, `${d.hours}시간 동안 없음`, 18, 's', 'middle');
+      const gap = Math.min(54, (tall - 106) / d.parts.length), bar = Math.min(h, gap - 8), from = y + 104 + Math.max(0, Math.min(12, gap - 42));
+      d.parts.forEach(([name, n], k) => {
+        const py = from + k * gap, t = band(s, 'L', ax, py, n * px, bar, 'talk');
+        word(s, Math.max(t, ax) + 20, py + bar / 2 + 8, `${name} ${n}건`, 21, k ? 's' : '');
+      });
+    } else word(s, tip + 20, base, d.gripe + '건', 23, 'k');
+    y += tall;
+  });
+  path(s, `M${ax} 34V600`);
+})();
+
+/* 유지율: 화면 왼쪽 끝이 0%, 띠 끝이 유지율 */
+(function retention() {
+  const s = canvasOf('retention'), { each, months } = DATA.retention, px = 11.4, x0 = -80, row = 624 / months.length, h = (row - 48) / 2;
+  path(s, `M${x0 + 100 * px} 0V600`, 'thin');
+  word(s, x0 + 100 * px + 10, 14, '100%', 17, 's');
+  months.forEach(([m, on, off], i) => {
+    const y = i * row, last = i === months.length - 1, c = y + h / 2, c2 = c + h + 6;
+    const a = band(s, 'L', x0 - 4, y, on * px + 4, h, last ? 'point' : 'ask'), b = band(s, 'L', x0 - 4, y + h + 6, off * px + 4, h, 'talk');
+    word(s, 0, c + 11, `가입 ${m}개월`, 27, 'k on');
+    word(s, 170, c + 10, '진행 알림 제공', 22, 'on');
+    word(s, a - 34, c + 17, on + '%', 48, 'k on', 'end');
+    word(s, 170, c2 + 10, '진행 알림 없음', 22);
+    word(s, b - 34, c2 + 17, off + '%', 48, 'k', 'end');
+    const my = c2;
+    if (!last) word(s, Math.max(b + 34, (a + b) / 2), my + 9, `${on - off}%p`, 26, 'k');
+    else {
+      path(s, `M${b + 26} ${my + 24}H${a - 2}M${b + 26} ${my + 14}v20M${a - 2} ${my + 14}v20`, 'hot');
+      word(s, (a + b) / 2 + 12, my + 6, `${on - off}%p`, 44, 'k hot', 'middle');
+      word(s, 1116, y + 34, '3개월 유지 고객', 20, 'k');
+      word(s, 1116, y + 66, `알림 제공 ${comma(each * on / 100)}명`, 20, '');
+      word(s, 1116, y + 96, `알림 없음 ${comma(each * off / 100)}명`, 20, 's');
+    }
+  });
+  word(s, 1116, 60, '비교 조건', 20, 'k');
+  ['두 집단 각 1,200명', '요금과 수거 조건 동일', '세탁 단계 알림 4건 추가'].forEach((t, i) => word(s, 1116, 92 + i * 30, t, 20, 's'));
+})();
+
+/* 계획: 띠의 자리 = 기간, 아래 이음 띠 = 비용 구성 */
+(function plan() {
+  const s = canvasOf('plan'), p = DATA.plan, day = t => Date.parse(t) / 864e5, x1 = 300, x2 = 1050, d0 = day(p.first), X = t => x1 + (day(t) - d0) / (day(p.last) - d0) * (x2 - x1);
+  const [y0, m0] = p.first.split('-').map(Number), [y9, m9] = p.last.split('-').map(Number);
+  for (let m = 0; m < (y9 - y0) * 12 + m9 - m0; m++) {
+    const t = new Date(Date.UTC(y0, m0 - 1 + m, 1)), x = X(t.toISOString().slice(0, 10));
+    path(s, `M${x} 28V382`, 'thin');
+    word(s, x + 8, 16, `${t.getUTCMonth() ? '' : t.getUTCFullYear() % 100 + '년 '}${t.getUTCMonth() + 1}월`, 19, 's');
+  }
+  word(s, 0, 16, '과제와 담당', 19, 'k');
+  word(s, 1090, 16, '위험과 대응', 19, 'k');
+  p.tasks.forEach((t, i) => path(s, `M0 ${28 + i * 354 / p.tasks.length}H1440`, 'thin'));
+  path(s, 'M0 382H1440', 'thin');
+  p.checks.forEach(([t, label]) => {
+    path(s, `M${X(t)} 28V396`, '');
+    word(s, X(t), 420, label, 19, 'k', 'middle');
+  });
+  p.tasks.forEach((t, i) => {
+    const step = 354 / p.tasks.length, y = 28 + i * step, c = y + step / 2;
+    word(s, 0, c - 4, t.name, 26, 'k');
+    word(s, 0, c + 27, t.team, 19, 's');
+    link(s, X(t.from), X(t.to), c - 31, 62, t.point ? 'point' : 'talk');
+    word(s, (X(t.from) + X(t.to)) / 2, c + 7, [t.from, t.to].map(v => +v.slice(5, 7) + '월 ' + +v.slice(8) + '일').join('~'), X(t.to) - X(t.from) < 230 ? 17 : 21, t.point ? 'on' : '', 'middle');
+    t.risk.forEach((line, k) => word(s, 1090, c - 5 + k * 29, line, 20, k ? '' : 's'));
+  });
+  const sum = total(p.tasks.map(t => t.cost)), y = 482, h = 90;
+  word(s, 0, 462, '비용 구성(만 원)', 19, 'k');
+  let at = -80;
+  p.tasks.forEach((t, i) => {
+    const w = 1372 * t.cost / sum;
+    link(s, i ? at : at - 40, at + w, y, h, t.point ? 'point' : i === 1 ? 'ask' : 'talk');
+    const c = i ? at + 44 : 0, on = i < 2 ? ' on' : '';
+    word(s, c, y + 38, t.name, 21, on);
+    word(s, c, y + 72, comma(t.cost), 32, 'k' + on);
+    at += w;
+  });
+  word(s, 1322, y + 36, '합계', 19, 's');
+  word(s, 1322, y + 70, comma(sum), 32, 'k');
+})();
+
+/* 마무리: 왼쪽은 할 일, 오른쪽은 유지율. 유지율 띠는 오른쪽 끝이 0%다. */
+(function request() {
+  const s = canvasOf('request'), top = 336, row = 98, h = 84, wide = [900, 1010, 1240];
+  DATA.request.steps.forEach((d, i) => {
+    const y = top + i * 2 * row * 0.98;
+    band(s, 'L', -4, y, wide[i], h, d.point ? 'point' : 'ask');
+    word(s, 80, y + 54, d.day, 32, 'k on');
+    word(s, 316, y + 53, d.act, 26, 'on');
+  });
+  DATA.request.rate.forEach(([name, v], i) => {
+    const y = top + (i * 2 + 1) * row * 0.98, tip = band(s, 'R', 1604, y, v * 11 + 4, h, 'talk');
+    phrase(s, tip + 50, y + 60, [[v + '%', 50, 'k'], [name, 27, '', 24]]);
+  });
+})();
+
+/* 장 넘김: 화살표, 스페이스, PageUp과 PageDown, Home과 End, 무대 좌우 누르기 */
+(function pager() {
+  const stage = document.querySelector('.sl-frame'), pages = Array.from(stage.querySelectorAll('.slide'));
+  const last = pages.length - 1, typing = 'input, textarea, select, [contenteditable="true"]';
+  let at = 0;
+  window.showSlide = n => { at = Math.min(last, Math.max(0, n)); pages.forEach((p, k) => p.classList.toggle('active', k === at)); };
+  const jump = { ArrowRight: () => at + 1, ArrowDown: () => at + 1, PageDown: () => at + 1, ' ': () => at + 1, ArrowLeft: () => at - 1, ArrowUp: () => at - 1, PageUp: () => at - 1, Home: () => 0, End: () => last };
+  document.addEventListener('keydown', ev => {
+    if (!jump[ev.key] || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest?.(typing)) return;
+    if (ev.key === ' ' && ev.target.closest?.('button, a')) return;
+    ev.preventDefault(); window.showSlide(jump[ev.key]());
+  });
+  stage.addEventListener('click', ev => {
+    if (ev.target.closest('.sl-fs, a, button, [role="button"], ' + typing)) return;
+    const box = stage.getBoundingClientRect(); window.showSlide(at + (ev.clientX > box.left + box.width / 2 ? 1 : -1));
+  });
+})();
+</script>
+<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
+  <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <span class="sl-nav-count" aria-live="polite"><span class="sl-nav-cur">1</span> / <span class="sl-nav-total">1</span></span>
+  <button class="sl-nav-btn sl-nav-next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+  <span class="sl-nav-div" aria-hidden="true"></span>
+  <button class="sl-nav-btn sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
+  @media screen {
+    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+    html.sl-black body::before, html.sl-black body::after { display: none !important; }
+  }
+  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+  .sl-nav-btn:focus { outline: none; }
+  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
+     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
+  @media screen {
+    html.sl-pending .sl-frame { visibility: hidden; }
+    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+  }
+  @media print { .sl-cell { display: contents !important; } .sl-nav { display: none !important; } }
+</style>
+<script>
+(function () {
+  var d = document, root = d.documentElement, W = window;
+  var bar = d.querySelector('.sl-nav');
+  var frame = d.querySelector('.sl-frame');
+  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+
+  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
+  if (frame) {
+    var cs = getComputedStyle(d.body);
+    var bg = cs.backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+      frame.style.backgroundImage = cs.backgroundImage;
+      frame.style.backgroundSize = cs.backgroundSize;
+      frame.style.backgroundRepeat = cs.backgroundRepeat;
+      frame.style.backgroundPosition = cs.backgroundPosition;
+    }
+    root.classList.add('sl-black');
+  }
+
+  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
+  var C = W.SL_SCROLL || {};
+  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
+  if (canScroll) root.classList.add('sl-pending');
+
+  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
+  function slides() {
+    var scope = frame || d;
+    var all = scope.querySelectorAll(C.slides || '.slide');
+    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+  }
+  function shown(el) {
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+  }
+  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+
+  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
+  function presIndex() {
+    var l = slides(), i;
+    if (C.current) return clamp(C.current(), l.length);
+    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+    return 0;
+  }
+  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+  function presGo(i) {
+    if (C.go) return C.go(i);
+    if (typeof W.showSlide === 'function') return W.showSlide(i);
+    var n = slides().length, k;
+    for (k = 0; k < n; k++) key('ArrowLeft', 37);
+    for (k = 0; k < i; k++) key('ArrowRight', 39);
+  }
+
+  /* ===== 스크롤 모드 ===== */
+  function mark(s, on) {
+    if (act) s.classList.toggle(act, on);
+    s.classList.toggle('sl-seen', on);
+  }
+  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
+  function reveal(k) {
+    if (seen[k]) return;
+    seen[k] = true;
+    var s = list[k];
+    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+    if (fn) {
+      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
+      var els = [];
+      list.forEach(function (el, j) {
+        els.push(el);
+        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+      });
+      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+      var y = W.scrollY, url = location.href;
+      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
+      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+      els.forEach(function (el, j) {
+        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+      });
+      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+      if (W.scrollY !== y) W.scrollTo(0, y);
+    }
+    mark(s, true);
+  }
+  function onIO(entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+    });
+  }
+  function scrollCur() {
+    var n = cells.length;
+    if (!n) return 0;
+    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+    var h = cells[0].getBoundingClientRect().height;
+    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+    return c;
+  }
+  function toCell(i, smooth) {
+    var c = cells[clamp(i, cells.length)];
+    if (!c) return;
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function enterScroll(i) {
+    if (scrollOn || !canScroll) return;
+    list = slides();
+    if (!list.length) return;
+    scrollOn = true;
+    if (seen.length !== list.length) seen = list.map(function () { return false; });
+    i = clamp(i, list.length);
+    seen[i] = true;
+    cells = list.map(function (s) {
+      var c = d.createElement('div');
+      c.className = 'sl-cell';
+      if (cellBg) c.style.cssText = cellBg;
+      s.parentNode.insertBefore(c, s);
+      c.appendChild(s);
+      return c;
+    });
+    root.classList.add('sl-scroll');
+    list.forEach(function (s, k) { mark(s, seen[k]); });
+    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+    cells.forEach(function (c) { io.observe(c); });
+    toCell(i, false);
+    cur = i;
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function leaveScroll() {
+    if (!scrollOn) return;
+    var i = scrollCur();
+    io.disconnect();
+    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+    cells = [];
+    scrollOn = false;
+    root.classList.remove('sl-scroll');
+    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+    W.scrollTo(0, 0);
+    presGo(i);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function scrollStep(dir) {
+    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+    aim = clamp(base + dir, cells.length);
+    aimAt = Date.now();
+    toCell(aim, true);
+  }
+  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+
+  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
+  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+  guard('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key;
+    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+    e.stopImmediatePropagation();
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+  });
+  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
+  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+  });
+  guard('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+    var go = t.closest('[data-go]');
+    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+  });
+
+  function sync() {
+    var l = scrollOn ? list : slides(), c = 0;
+    if (scrollOn) c = cur;
+    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+    curEl.textContent = l.length ? c + 1 : 0;
+    totalEl.textContent = l.length;
+    prevBtn.disabled = c <= 0;
+    nextBtn.disabled = c >= l.length - 1;
+  }
+  function step(dir) {
+    if (scrollOn) { scrollStep(dir); return; }
+    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+    setTimeout(sync, 60); setTimeout(sync, 400);
+  }
+  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
+  function toggleFs() {
+    if (!hasFsApi) {
+      if (!canScroll) return;
+      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+      root.classList.toggle('sl-fake', fake);
+      return;
+    }
+    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+  function onFs() {
+    if (isFs()) leaveScroll();
+    else if (!fake) enterScroll(presIndex());
+  }
+  d.addEventListener('fullscreenchange', onFs);
+  d.addEventListener('webkitfullscreenchange', onFs);
+  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+
+  var timer = null;
+  function show() {
+    sync();
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  d.addEventListener('mousemove', show, { passive: true });
+  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+  d.addEventListener('keydown', function (e) {
+    setTimeout(sync, 60); setTimeout(sync, 400);
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'Escape' && fake) toggleFs();
+  });
+  var ticking = 0;
+  W.addEventListener('scroll', function () {
+    if (!scrollOn || ticking) return;
+    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+  }, { passive: true });
+  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
+  var pending = 0;
+  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+  d.addEventListener('transitionend', later, true);
+  W.addEventListener('load', sync);
+
+  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
+  function start() {
+    list = slides();
+    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+    if (canScroll && !isFs()) {
+      var fc = getComputedStyle(frame);
+      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+      enterScroll(h ? h - 1 : presIndex());
+    }
+    root.classList.remove('sl-pending');
+    sync();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+</body>
+</html>

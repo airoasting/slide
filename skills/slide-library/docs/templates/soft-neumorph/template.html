@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UX 디자인 리뷰 - AI ROASTING</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+<style>
+  /* 1. 토큰. 청회색 바탕 하나에 빛(흰색)과 그늘(청회색)로 양각과 음각을 만든다. */
+  :root {
+    --bg: #E8ECF1; --bg-soft: #EEF1F5; --bg-deep: #DDE3EB;
+    --fg: #2D3748; --fg-soft: #4A5568; --fg-mute: #596780;
+    --indigo: #5B6FED; --indigo-deep: #4453C4;
+    --coral: #F4A261; --coral-deep: #A8480F; --sand: #F2C57C;
+    --mint: #43AA8B; --mint-deep: #256B56;
+    --lavender: #9D7FE0; --lavender-deep: #6E4FB8;
+    --sky: #5BC0EB;
+    --light: #FFFFFF; --shade: #A3B1C6; --shade-xs: #B5C2D6; --shade-in: #C5D2E3;
+    /* 양각 다섯 단계. 숫자가 클수록 높이 솟는다. */
+    --up-1: 3px 3px 6px var(--shade-xs), -3px -3px 6px var(--light);
+    --up-2: 5px 5px 10px var(--shade), -5px -5px 10px var(--light);
+    --up-3: 8px 8px 16px var(--shade), -8px -8px 16px var(--light);
+    --up-4: 12px 12px 24px var(--shade), -12px -12px 24px var(--light);
+    --up-5: 18px 18px 36px var(--shade), -18px -18px 36px var(--light);
+    /* 음각 세 단계. 숫자가 클수록 깊이 들어간다. */
+    --in-1: inset 3px 3px 6px var(--shade-in), inset -3px -3px 6px var(--light);
+    --in-2: inset 5px 5px 10px var(--shade-in), inset -5px -5px 10px var(--light);
+    --in-3: inset 8px 8px 16px var(--shade-in), inset -8px -8px 16px var(--light);
+    --face: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+    --pill: 9999px;
+    /* 헤더와 콘텐츠 영역. 1600x900 기준 헤더 0~216px, 콘텐츠 216~836px, 꼬리말 836~900px */
+    --hd-h: 13.5cqw; --ft-h: 4cqw; --hd-pt: 3cqw; --px: 4.5cqw; --pr: 6.5cqw;
+  }
+
+  /* 2. 무대와 장 */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--fg); font-family: var(--face); word-break: keep-all; }
+  body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 15% 20%, rgba(91, 111, 237, 0.05) 0%, transparent 45%), radial-gradient(ellipse at 85% 80%, rgba(244, 162, 97, 0.04) 0%, transparent 40%); }
+  .pages { position: relative; z-index: 1; height: 100%; }
+  .slide { position: absolute; inset: 0; overflow: hidden; transition: opacity 600ms ease; }
+  .slide:not(.active) { opacity: 0; pointer-events: none; }
+  .hint { position: fixed; left: 2.25rem; bottom: 1.75rem; z-index: 100; font-size: 15px; font-weight: 500; letter-spacing: 0.12em; color: var(--fg-mute); }
+
+  /* 3. 표면. 그림자는 여기 모인 목록에서만 정한다. 새 부품은 맞는 높이의 줄에 이름을 더한다. */
+  .chip, .fact, .tick { background: var(--bg); box-shadow: var(--up-1); }
+  .opener, .badge, .stage, .care, .btn.quiet { background: var(--bg); box-shadow: var(--up-2); }
+  .ball, .stop > .knob, .stat { background: var(--bg); box-shadow: var(--up-3); }
+  .face, .meter { background: var(--bg); box-shadow: var(--up-4); }
+  .rim, .say, .dash { background: var(--bg); box-shadow: var(--up-5); }
+  .word, .lane, .initials, .delta, .link, .drop, .led, .screen-name, .kpi, .switch-row { background: var(--bg); box-shadow: var(--in-1); }
+  .ball.sunk, .well, .rail, .tray, .days { background: var(--bg); box-shadow: var(--in-2); }
+  .groove { background: var(--bg); box-shadow: var(--in-3); }
+  .chip, .opener, .badge, .word, .lane, .fill, .delta, .rail, .rail > i, .link, .link::after, .drop, .drop::after, .screen-name, .btn, .switch { border-radius: var(--pill); }
+  .ball, .pip, .rim, .groove, .core, .well, .sign, .mark, .initials, .knob, .knob > b, .tick, .led { border-radius: 50%; }
+  .rim, .groove, .core, .well, .sign, .mark, .initials, .knob, .knob > b, .letter, .tick { display: flex; align-items: center; justify-content: center; }
+
+  /* 4. 채움. 원과 막대의 색은 --a에서 --b로 흐른다. 글자는 -deep 색만 쓴다. */
+  .to-lav { --a: var(--indigo); --b: var(--lavender); }
+  .to-sand { --a: var(--coral); --b: var(--sand); }
+  .to-sky { --a: var(--mint); --b: var(--sky); }
+  .to-indigo { --a: var(--sky); --b: var(--indigo); }
+  .to-coral { --a: var(--lavender); --b: var(--coral); }
+  .deep-lav { --a: var(--indigo-deep); --b: var(--lavender-deep); }
+  .deep-mix { --a: var(--lavender-deep); --b: var(--coral-deep); }
+  .deep-coral { --a: var(--coral-deep); --b: var(--coral-deep); }
+  .deep-mint { --a: var(--mint-deep); --b: var(--mint-deep); }
+  .sign, .mark, .letter, .core, .knob > b, .stage.main, .btn { background: linear-gradient(135deg, var(--a), var(--b)); color: #fff; }
+  .ink { --turn: 135deg; background: linear-gradient(var(--turn), var(--a), var(--b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ink.flat { --turn: 120deg; font-weight: 800; }
+
+  /* 5. 헤더, 콘텐츠 영역, 꼬리말(콘텐츠 장 공통). 표지와 마무리는 data-hd-skip */
+  .slide.hd-slide { display: grid; grid-template: var(--hd-h) minmax(0, 1fr) var(--ft-h) / 100%; }
+  .hd { grid-row: 1; position: relative; z-index: 2; display: flex; flex-flow: column; min-height: 0; overflow: hidden; padding: var(--hd-pt) var(--pr) 3cqw var(--px); }
+  .hd-title { max-width: 80%; font-size: 2.8cqw; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+  .hd-sub { margin-top: auto; font-size: 1.5cqw; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; }
+  .hd > .chip { position: absolute; top: var(--hd-pt); right: var(--pr); }
+  .area { grid-row: 2; position: relative; z-index: 1; min-height: 0; display: flex; flex-flow: column; justify-content: center; padding: 1.5cqw var(--pr) 1.5cqw var(--px); }
+  .ft { grid-row: 3; position: relative; z-index: 1; display: flex; align-items: center; justify-content: flex-end; padding: 0 calc(var(--pr) + 6cqw) 0 var(--px); font-size: 0.75cqw; color: var(--fg-mute); }
+
+  /* 6. 두루 쓰는 부품 */
+  .chip, .opener, .badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.1rem; font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--fg-soft); }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+  .pip { width: 6px; height: 6px; background: var(--dot, var(--indigo)); }
+  .balls { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .ball { position: absolute; width: var(--d); height: var(--d); }
+
+  /* 7. 표지와 마무리. 가운데 한 줄로 세운 글 묶음 */
+  .cover.slide, .ask.slide { display: grid; place-content: center; padding: 3.5rem 4.5rem; }
+  .mid { position: relative; z-index: 2; display: flex; flex-flow: column; align-items: center; gap: 1.75rem; text-align: center; }
+  .opener { gap: 0.65rem; padding: 0.7rem 1.5rem; font-weight: 600; }
+  .opener > i { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, var(--indigo), var(--lavender)); box-shadow: 0 0 12px rgba(91, 111, 237, 0.5); }
+  .mid h1 { font-size: clamp(3.4rem, 8.5cqw, 7.5rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.035em; }
+  .mid h1 > span { background: linear-gradient(135deg, var(--indigo-deep) 0%, var(--lavender-deep) 60%, var(--coral-deep) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .under { max-width: 900px; font-size: 26px; line-height: 1.6; color: var(--fg-mute); }
+  .facts { display: flex; gap: 1rem; margin-top: 1.5rem; }
+  .fact { border-radius: 14px; padding: 0.65rem 1.1rem; font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: 0.08em; color: var(--fg-soft); }
+  .ask .mid { max-width: 760px; }
+  .ask .opener > i { background: linear-gradient(135deg, var(--coral), var(--lavender)); box-shadow: 0 0 12px rgba(244, 162, 97, 0.5); }
+  .mid h2 { font-size: clamp(2.6rem, 6.5cqw, 5.4rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.035em; }
+  .mid h2 > span { background: linear-gradient(135deg, var(--coral-deep), var(--lavender-deep) 60%, var(--indigo-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .plea { max-width: 860px; font-size: 24px; line-height: 1.7; color: var(--fg-soft); }
+  .btns { display: flex; gap: 1rem; margin-top: 0.5rem; }
+  .btn { border: 0; padding: 0.95rem 2rem; font: 700 18px var(--face); cursor: pointer; box-shadow: 0 10px 24px rgba(91, 111, 237, 0.35), inset 0 -3px 6px rgba(0, 0, 0, 0.15), inset 0 3px 6px rgba(255, 255, 255, 0.2); }
+  .btn.quiet { background: var(--bg); color: var(--fg); box-shadow: var(--up-2); }
+  .mid .chips { justify-content: center; gap: 0.85rem; margin-top: 2rem; }
+
+  /* 8. 다이얼. 솟은 테, 파인 홈, 솟은 코어 세 겹 */
+  .gauge .area { display: grid; grid-template-columns: 1.05fr 1fr; gap: 4rem; align-items: center; padding-right: 9cqw; }
+  .words { display: flex; flex-flow: column; gap: 1.5rem; }
+  .words > p { max-width: 92%; font-size: 23px; line-height: 1.65; color: var(--fg-soft); }
+  .words > .chips { margin-top: 0.5rem; }
+  .dial { position: relative; display: grid; place-items: center; height: 460px; }
+  .rim { width: 380px; height: 380px; }
+  .groove { width: 290px; height: 290px; }
+  .core { width: 175px; height: 175px; flex-flow: column; box-shadow: var(--up-3), inset 0 -8px 20px rgba(0, 0, 0, 0.15), inset 0 8px 20px rgba(255, 255, 255, 0.2); }
+  .core > b { font-size: 3.2rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+  .core > span { margin-top: 0.5rem; font-size: 16px; font-weight: 500; opacity: 0.85; }
+  .badge { position: absolute; padding: 0.6rem 1.1rem; font-weight: 600; }
+  .badge > .pip { width: 8px; height: 8px; }
+
+  /* 9. 세 표면 카드 */
+  .faces .area > div { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2rem; }
+  .face { position: relative; display: flex; flex-flow: column; gap: 1.25rem; min-height: 420px; padding: 2.5rem 2rem; border-radius: 32px; }
+  .order { position: absolute; top: 1.6rem; right: 1.8rem; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--fg-mute); }
+  .well { width: 76px; height: 76px; }
+  .sign { width: 50px; height: 50px; font-size: 1.25rem; font-weight: 700; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18), inset 0 -3px 6px rgba(0, 0, 0, 0.15), inset 0 3px 6px rgba(255, 255, 255, 0.25); }
+  .face h3 { font-size: 28px; font-weight: 700; line-height: 1.2; }
+  .face p { font-size: 20px; line-height: 1.6; color: var(--fg-soft); }
+  .word-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: auto; padding-top: 0.5rem; }
+  .word { padding: 0.35rem 0.85rem; font-size: 16px; font-weight: 500; letter-spacing: 0.08em; color: var(--fg-soft); }
+
+  /* 10. 가로 막대. 막대 폭은 --w(%) */
+  .bars .area { gap: 2.5rem; }
+  .bars .chips { justify-content: flex-end; gap: 0.75rem; }
+  .meter { display: grid; gap: 1.9rem; padding: 2.75rem 2.5rem; border-radius: 36px; }
+  .meter > div { display: grid; grid-template-columns: 210px 1fr 90px; align-items: center; gap: 1.25rem; }
+  .task { font-size: 20px; font-weight: 600; }
+  .task small { display: block; margin-top: 0.2rem; font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--fg-mute); }
+  .lane { position: relative; height: 26px; overflow: hidden; }
+  .fill { position: absolute; inset: 4px; width: calc(var(--w) - 8px); background: linear-gradient(90deg, var(--a), var(--b)); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15), inset 0 -2px 4px rgba(0, 0, 0, 0.12), inset 0 2px 4px rgba(255, 255, 255, 0.25); }
+  .rate { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  .bars.active .fill { animation: pour 900ms ease-in-out calc(var(--i) * 120ms + 100ms) backwards; }
+  @keyframes pour { from { width: 0; } }
+
+  /* 11. 인용 카드 */
+  .quote .area { align-items: center; }
+  .say { position: relative; z-index: 2; max-width: 920px; display: flex; flex-flow: column; align-items: flex-start; gap: 1.75rem; padding: 3rem 4rem; border-radius: 40px; }
+  .mark { width: 64px; height: 64px; padding-top: 0.5rem; font-size: 2.2rem; font-weight: 800; line-height: 1; box-shadow: 0 6px 14px rgba(91, 111, 237, 0.35), inset 0 -3px 6px rgba(0, 0, 0, 0.15), inset 0 3px 6px rgba(255, 255, 255, 0.25); }
+  .say blockquote { font-size: clamp(1.7rem, 3.4cqw, 2.85rem); font-weight: 600; line-height: 1.35; letter-spacing: -0.02em; }
+  .say .ink { --a: var(--indigo-deep); --b: var(--coral-deep); }
+  .speaker { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; }
+  .initials { width: 44px; height: 44px; font-size: 0.95rem; font-weight: 700; color: var(--indigo); }
+  .speaker b { display: block; font-size: 20px; font-weight: 600; }
+  .speaker span { display: block; font-size: 17px; font-variant-numeric: tabular-nums; color: var(--fg-mute); }
+
+  /* 12. 단계. 파인 레일 위에 솟은 손잡이. 단계 수 --n과 끝난 단계 수 --done은 스크립트가 센다. */
+  .stops { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.25rem; padding-top: 1rem; }
+  .rail { --end: calc((100% + 1.25rem) / var(--n, 5) / 2 - 30.5px); position: absolute; top: 53px; left: var(--end); right: var(--end); height: 14px; }
+  .rail > i { position: absolute; inset: 3px; width: max(0px, calc((100% - 41px) * (var(--done, 4) - 1) / (var(--n, 5) - 1) - 35px)); background: linear-gradient(90deg, var(--indigo), var(--lavender), var(--coral)); box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.12), inset 0 2px 4px rgba(255, 255, 255, 0.25); }
+  .stop { position: relative; z-index: 1; display: flex; flex-flow: column; align-items: center; gap: 1rem; text-align: center; }
+  .knob { width: 88px; height: 88px; }
+  .knob > b { width: 56px; height: 56px; font-size: 20px; font-weight: 700; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18), inset 0 -2px 4px rgba(0, 0, 0, 0.15), inset 0 2px 4px rgba(255, 255, 255, 0.25); }
+  .knob > b.deep-mint { box-shadow: none; }
+  .knob > b.yet { background: var(--bg); color: var(--fg-mute); box-shadow: var(--in-2); }
+  .stop h3 { font-size: 26px; font-weight: 700; }
+  .stop p { max-width: 230px; font-size: 20px; line-height: 1.6; color: var(--fg-soft); }
+  .stop time { margin-top: 0.25rem; font-size: 18px; font-variant-numeric: tabular-nums; color: var(--fg-mute); }
+
+  /* 13. 지표 카드. 장이 열리면 왼쪽부터 차례로 떠오르고 숫자가 0에서 올라간다. */
+  .quad { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .stat { position: relative; overflow: hidden; display: flex; flex-flow: column; gap: 1.4rem; min-height: 440px; padding: 2.5rem 2rem 2.25rem; border-radius: 28px; opacity: 0; transform: translateY(24px); transition: opacity 600ms ease, transform 600ms ease; }
+  .stats.active .stat { opacity: 1; transform: none; transition-delay: calc(var(--i) * 120ms + 100ms); }
+  .stat::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; border-radius: 28px 28px 0 0; background: linear-gradient(90deg, var(--a), var(--b)); }
+  .stat h3 { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .count { font-size: 76px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+  .stat p { font-size: 20px; line-height: 1.6; color: var(--fg-soft); }
+  .delta { display: inline-flex; align-items: center; align-self: flex-start; gap: 0.35rem; margin-top: auto; padding: 0.5rem 1.1rem; font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--mint-deep); }
+  .delta.worse { color: var(--coral-deep); } /* 지표가 나빠졌을 때만 쓴다 */
+  .delta > i { font-style: normal; line-height: 1; }
+
+  /* 14. 배포 흐름. 파인 쟁반 위에 단계 네 개와 관리 항목 세 개 */
+  .tray { display: flex; flex-flow: column; align-items: center; gap: 1.5rem; padding: 2.25rem 2.5rem; border-radius: 36px; }
+  .line { display: flex; align-items: center; gap: 1.25rem; }
+  .stage { display: flex; flex-flow: column; gap: 0.3rem; min-width: 220px; padding: 1rem 1.5rem; border-radius: 18px; }
+  .stage b { font-size: 21px; font-weight: 700; }
+  .stage span { font-size: 16px; font-variant-numeric: tabular-nums; color: var(--fg-mute); }
+  .stage.main { background: linear-gradient(135deg, var(--a), var(--b)); box-shadow: 0 8px 20px rgba(91, 111, 237, 0.3), inset 0 -3px 6px rgba(0, 0, 0, 0.15), inset 0 3px 6px rgba(255, 255, 255, 0.2); }
+  .stage.main span { color: #fff; }
+  .link { position: relative; flex: none; width: 50px; height: 6px; }
+  .link::after { content: ''; position: absolute; inset: 1px; width: 70%; background: linear-gradient(90deg, var(--indigo), var(--lavender)); box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.1), inset 0 1px 2px rgba(255, 255, 255, 0.2); }
+  .drop { position: relative; width: 6px; height: 38px; }
+  .drop::after { content: ''; position: absolute; inset: 1px; height: 70%; background: linear-gradient(180deg, var(--lavender), var(--coral)); }
+  .cares { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.5rem; width: 100%; max-width: 1180px; }
+  .care { display: flex; flex-flow: column; align-items: flex-start; gap: 0.55rem; padding: 1.25rem 1.4rem; border-radius: 22px; }
+  .letter { width: 32px; height: 32px; border-radius: 10px; font-size: 15px; font-weight: 700; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18), inset 0 -2px 4px rgba(0, 0, 0, 0.15), inset 0 2px 4px rgba(255, 255, 255, 0.25); }
+  .care h3 { font-size: 22px; font-weight: 700; }
+  .care p { font-size: 19px; line-height: 1.6; color: var(--fg-soft); }
+
+  /* 15. 대시보드 */
+  .board .area { display: grid; grid-template-columns: 1fr 1.05fr; gap: 4rem; align-items: center; }
+  .board .words > p { font-size: 22px; line-height: 1.6; }
+  .checks { display: grid; gap: 0.85rem; margin-top: 0.5rem; list-style: none; }
+  .checks li { display: flex; align-items: center; gap: 0.85rem; font-size: 20px; font-weight: 500; }
+  .tick { flex: none; width: 28px; height: 28px; font-size: 15px; font-style: normal; font-weight: 800; color: var(--indigo); }
+  .dash { position: relative; display: flex; flex-flow: column; gap: 1.25rem; padding: 1.75rem; border-radius: 36px; }
+  .bezel { display: flex; align-items: center; gap: 0.45rem; }
+  .led { width: 11px; height: 11px; }
+  .screen-name { margin-left: auto; padding: 0.4rem 1rem; font-size: 16px; font-variant-numeric: tabular-nums; letter-spacing: 0.05em; color: var(--fg-mute); }
+  .kpis { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .kpi { padding: 0.85rem 1rem; border-radius: 18px; }
+  .kpi h4 { font-size: 16px; font-weight: 400; font-variant-numeric: tabular-nums; letter-spacing: 0.1em; color: var(--fg-mute); }
+  .kpi p { margin-top: 0.25rem; font-size: 1.25rem; font-weight: 700; }
+  .note { margin-bottom: -0.4rem; font-size: 16px; color: var(--fg-soft); }
+  .days { display: flex; align-items: flex-end; gap: 0.5rem; height: 180px; padding: 1.25rem 1.4rem; border-radius: 22px; }
+  .days > i { flex: 1; height: var(--h); min-height: 20px; border-radius: 8px 8px 4px 4px; background: linear-gradient(180deg, var(--a), var(--b)); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15), inset 0 -2px 4px rgba(0, 0, 0, 0.12), inset 0 2px 4px rgba(255, 255, 255, 0.2); }
+  .switch-row { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1.1rem; border-radius: 18px; font-size: 16px; font-weight: 600; }
+  .switch { position: relative; width: 52px; height: 28px; background: linear-gradient(135deg, var(--indigo), var(--lavender)); box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.2); }
+  .switch::after { content: ''; position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); }
+
+  /* 16. 인쇄. 모든 장을 한 쪽씩 늘어놓고, 막대와 지표 카드는 움직임이 끝난 상태로 찍는다. */
+  @media print {
+    html, body { height: auto; overflow: visible; }
+    body::before, .hint, .sl-nav { display: none !important; }
+    .pages { height: auto; }
+    .slide, .slide:not(.active) { position: relative; inset: auto; height: 100cqh; opacity: 1; transition: none; break-after: page; }
+    .slide .fill { animation: none; }
+    .slide .stat { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+<style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
+  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
+<style id="sl-fit">
+  /* 축소 무대 (slide-library 공통). 칸이 1600px보다 좁으면 슬라이드를 1600×900으로 그린 뒤 통째로 줄인다.
+     글자 크기의 px 하한이 작은 화면에서 넘치지 않게 한다. 배율은 바로 아래 스크립트가 정하고, 인쇄에는 걸리지 않는다. */
+  @media screen {
+    html.sl-fit:not(.sl-scroll) .sl-frame { left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important; margin: -450px 0 0 -800px !important; width: 1600px !important; height: 900px !important; transform: scale(var(--sl-k, 1)) !important; transform-origin: 50% 50% !important; }
+    html.sl-fit-cell.sl-scroll body { overflow-x: clip !important; }
+    html.sl-fit-cell.sl-scroll .sl-frame { width: 1600px !important; margin: 0 calc(50% - 800px) !important; }
+    html.sl-fit-cell.sl-scroll .sl-cell { width: 1600px; height: 900px; aspect-ratio: auto; transform: scale(var(--sl-kc, 1)); transform-origin: 50% 0; margin-bottom: calc(900px * (var(--sl-kc, 1) - 1)); }
+  }
+</style>
+<script id="sl-fit-js">
+/* 축소 무대 배율 (slide-library 공통). 발표 모드는 창에, 스크롤 모드는 칸에 맞춘다. */
+(function () {
+  var root = document.documentElement;
+  function lim(min, v, max) { return Math.max(min, Math.min(v, max)); }
+  function fit() {
+    var w = root.clientWidth || innerWidth, h = innerHeight;
+    var k = Math.min(w / 1600, h / 900);
+    var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+    var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
+    root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
+    root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
+  }
+  fit();
+  addEventListener('resize', fit);
+})();
+</script>
+</head>
+<body>
+<div class="sl-frame">
+
+<div class="pages">
+
+  <!-- 1 · 표지 -->
+  <section class="slide cover active" data-hd-skip>
+    <div class="balls" aria-hidden="true">
+      <span class="ball" style="--d: 240px; top: -60px; left: -60px"></span>
+      <span class="ball sunk" style="--d: 160px; top: 18%; right: 8%"></span>
+      <span class="ball" style="--d: 120px; bottom: 14%; left: 12%"></span>
+      <span class="ball sunk" style="--d: 320px; bottom: -120px; right: -80px"></span>
+    </div>
+    <div class="mid">
+      <div class="opener">
+        <i></i>
+        UX 디자인 리뷰
+      </div>
+      <h1>
+        가계부 앱 모아<br>
+        <span>디자인 시스템 개편</span>
+      </h1>
+      <p class="under">버튼을 그림자로 구분한 시안에서 지출 등록 성공률이 98%로 상승함</p>
+      <div class="facts">
+        <div class="fact">제품 디자인팀</div>
+        <div class="fact">2026년 5월 26일</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · 핵심 결과. 왼쪽 글, 오른쪽 세 겹 다이얼 -->
+  <section class="slide gauge hd-slide">
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title">개편 시안의 지출 등록 성공률이 <span class="ink flat deep-lav">98%</span>로 상승함</h2>
+      <p class="hd-sub" data-hd="sub">지출 등록 과제 성공률(%, 참가자 50명, 2026년 4월)</p>
+      <div class="chip"><span class="pip"></span>핵심 결과</div>
+    </header>
+    <div class="area" data-hd="body">
+      <div class="words">
+        <p>기존 화면은 버튼과 정보 영역의 모양이 비슷해 참가자 50명 중 38명만 지출을 등록함.</p>
+        <p>개편 시안은 그림자 깊이로 두 영역을 구분함. 같은 과제에서 50명 중 49명이 등록을 마침.</p>
+        <div class="chips">
+          <div class="chip">기존 76%</div>
+          <div class="chip">개편 98%</div>
+          <div class="chip">차이 +22%p</div>
+        </div>
+      </div>
+      <div class="dial">
+        <div class="rim">
+          <div class="groove">
+            <div class="core deep-lav">
+              <b>98</b>
+              <span>과제 성공률(%)</span>
+            </div>
+          </div>
+        </div>
+        <div class="badge" style="top: 4%; right: -4%"><span class="pip" style="--dot: var(--indigo)"></span>양각</div>
+        <div class="badge" style="bottom: 8%; left: -8%"><span class="pip" style="--dot: var(--coral)"></span>음각</div>
+        <div class="badge" style="top: 44%; right: -6%"><span class="pip" style="--dot: var(--mint)"></span>평면</div>
+      </div>
+    </div>
+    <footer class="ft">출처: 모아 사용성 테스트 결과, 2026년 4월 (가상 데이터)</footer>
+  </section>
+
+  <!-- 3 · 세 표면 카드 -->
+  <section class="slide faces hd-slide">
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title">모든 화면 요소를 양각, 음각, 평면 세 표면으로 구분함</h2>
+      <p class="hd-sub" data-hd="sub">표면 3종의 적용 기준과 대표 컴포넌트(2026년 개편안)</p>
+      <div class="chip"><span class="pip"></span>설계 원칙</div>
+    </header>
+    <div class="area" data-hd="body">
+      <div>
+        <div class="face to-lav">
+          <span class="order">01</span>
+          <div class="well"><div class="sign">↑</div></div>
+          <h3>양각 표면</h3>
+          <p>버튼과 선택 카드처럼 사용자가 직접 누르는 요소에 적용함. 바깥쪽 그림자로 표시함.</p>
+          <div class="word-row">
+            <span class="word">버튼</span>
+            <span class="word">선택 카드</span>
+            <span class="word">메뉴</span>
+          </div>
+        </div>
+        <div class="face to-sand">
+          <span class="order">02</span>
+          <div class="well"><div class="sign">↓</div></div>
+          <h3>음각 표면</h3>
+          <p>입력창과 진행 막대처럼 값을 담는 요소에 적용함. 안쪽 그림자로 표시함.</p>
+          <div class="word-row">
+            <span class="word">입력창</span>
+            <span class="word">진행 막대</span>
+            <span class="word">검색창</span>
+          </div>
+        </div>
+        <div class="face to-sky">
+          <span class="order">03</span>
+          <div class="well"><div class="sign">≡</div></div>
+          <h3>평면 표면</h3>
+          <p>본문과 보조 정보, 배경에 적용함. 화면 면적의 60% 이상을 평면으로 유지함.</p>
+          <div class="word-row">
+            <span class="word">본문</span>
+            <span class="word">보조 정보</span>
+            <span class="word">배경</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="ft">출처: 모아 디자인 시스템 지침, 2026년 (가상 데이터)</footer>
+  </section>
+
+  <!-- 4 · 과제별 가로 막대 -->
+  <section class="slide bars hd-slide">
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title">과제 5개의 성공률이 모두 기존 화면보다 상승함</h2>
+      <p class="hd-sub" data-hd="sub">과제별 성공률(%, 개편 시안 기준, 2026년 4월)</p>
+    </header>
+    <div class="area" data-hd="body">
+        <div class="chips">
+          <div class="chip"><span class="pip" style="--dot: var(--indigo)"></span>막대: 개편 시안</div>
+          <div class="chip"><span class="pip" style="--dot: var(--coral)"></span>참가자 50명</div>
+          <div class="chip"><span class="pip" style="--dot: var(--mint)"></span>평균 70%에서 87%</div>
+        </div>
+      <div class="meter">
+        <div>
+          <div class="task">지출 등록<small>기존 76%, +22%p</small></div>
+          <div class="lane"><div class="fill to-lav" style="--w: 98%; --i: 0"></div></div>
+          <div class="rate">98%</div>
+        </div>
+        <div>
+          <div class="task">예산 설정<small>기존 72%, +22%p</small></div>
+          <div class="lane"><div class="fill to-sand" style="--w: 94%; --i: 1"></div></div>
+          <div class="rate">94%</div>
+        </div>
+        <div>
+          <div class="task">영수증 첨부<small>기존 70%, +18%p</small></div>
+          <div class="lane"><div class="fill to-sky" style="--w: 88%; --i: 2"></div></div>
+          <div class="rate">88%</div>
+        </div>
+        <div>
+          <div class="task">분류 변경<small>기존 64%, +18%p</small></div>
+          <div class="lane"><div class="fill to-indigo" style="--w: 82%; --i: 3"></div></div>
+          <div class="rate">82%</div>
+        </div>
+        <div>
+          <div class="task">월간 보고서 확인<small>기존 66%, +8%p</small></div>
+          <div class="lane"><div class="fill to-coral" style="--w: 74%; --i: 4"></div></div>
+          <div class="rate">74%</div>
+        </div>
+      </div>
+    </div>
+    <footer class="ft">출처: 모아 사용성 테스트 결과, 2026년 4월 (가상 데이터)</footer>
+  </section>
+
+  <!-- 5 · 인용 카드 -->
+  <section class="slide quote hd-slide">
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title">사용자가 누를 수 있는 요소에만 바깥쪽 그림자를 적용함</h2>
+      <p class="hd-sub" data-hd="sub">제품 디자인 책임자가 설명한 적용 원칙(2026년 4월 인터뷰)</p>
+    </header>
+    <div class="balls" aria-hidden="true">
+      <span class="ball sunk" style="--d: 200px; top: 42%; left: 3%"></span>
+      <span class="ball" style="--d: 280px; bottom: -80px; right: -60px"></span>
+      <span class="ball" style="--d: 90px; top: 25%; right: 18%"></span>
+    </div>
+    <div class="area" data-hd="body">
+    <div class="say">
+      <div class="mark to-lav">&ldquo;</div>
+      <blockquote>
+        사용자는 설명을 읽기 전에 <span class="ink flat">모양으로 버튼을 구분합니다</span>. 그래서 누를 수 있는 요소에만 바깥쪽 그림자를 적용했습니다.
+      </blockquote>
+      <div class="speaker">
+        <div class="initials">JG</div>
+        <div>
+          <b>정기훈</b>
+          <span>제품 디자인 책임자 · 2026년 4월</span>
+        </div>
+      </div>
+    </div>
+    </div>
+    <footer class="ft">출처: 사내 디자인 원칙 인터뷰, 2026년 4월 (가상 인물)</footer>
+  </section>
+
+  <!-- 6 · 적용 5단계 -->
+  <section class="slide route hd-slide">
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title">9주간 검증을 마치고 10주차에 전체 사용자로 확대할 계획임</h2>
+      <p class="hd-sub" data-hd="sub">개편안 적용 5단계와 기간(주차, 2026년 3월 30일 시작)</p>
+    </header>
+    <div class="area" data-hd="body">
+      <div class="stops">
+        <div class="rail"><i></i></div>
+        <div class="stop">
+          <div class="knob"><b class="deep-lav">01</b></div>
+          <h3>조사</h3>
+          <p>사용자 20명을 인터뷰해 불편 사항을 정리함</p>
+          <time>1~2주차</time>
+        </div>
+        <div class="stop">
+          <div class="knob"><b class="deep-mix">02</b></div>
+          <h3>정의</h3>
+          <p>개선 과제 5개와 성공 기준을 확정함</p>
+          <time>3주차</time>
+        </div>
+        <div class="stop">
+          <div class="knob"><b class="deep-coral">03</b></div>
+          <h3>시안 검증</h3>
+          <p>참가자 50명으로 사용성 테스트를 진행함</p>
+          <time>4~6주차</time>
+        </div>
+        <div class="stop">
+          <div class="knob"><b class="deep-mint">04</b></div>
+          <h3>시범 적용</h3>
+          <p>사용자 10%에게 적용하고 지표를 확인함</p>
+          <time>7~9주차(진행 중)</time>
+        </div>
+        <div class="stop">
+          <div class="knob"><b class="yet">05</b></div>
+          <h3>전체 적용</h3>
+          <p>승인 후 전체 사용자에게 적용함</p>
+          <time>10주차부터</time>
+        </div>
+      </div>
+    </div>
+    <footer class="ft">출처: 모아 디자인 시스템 적용 계획, 2026년 5월 (가상 데이터)</footer>
+  </section>
+
+  <!-- 7 · 지표 카드 4개 -->
+  <section class="slide stats hd-slide">
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title">시범 적용 2주 동안 핵심 지표 4종이 모두 개선됨</h2>
+      <p class="hd-sub" data-hd="sub">시범 적용 사용자 10%의 지표와 적용 전 대비 변화(2026년 5월 11~22일)</p>
+    </header>
+    <div class="area" data-hd="body">
+      <div class="quad">
+        <div class="stat to-lav" style="--i: 0">
+          <h3>지출 등록 완료율</h3>
+          <div class="count ink deep-lav">91.4%</div>
+          <p>등록 화면을 연 사용자 중 저장까지 마친 비율. 적용 전 78.8%.</p>
+          <div class="delta"><i>▲</i> +12.6%p</div>
+        </div>
+        <div class="stat to-sand" style="--i: 1">
+          <h3>평균 등록 시간</h3>
+          <div class="count ink deep-coral">18초</div>
+          <p>지출 1건을 입력하고 저장하는 데 걸린 시간. 적용 전 24초.</p>
+          <div class="delta"><i>▼</i> -25%</div>
+        </div>
+        <div class="stat to-sky" style="--i: 2">
+          <h3>주간 재방문율</h3>
+          <div class="count ink deep-mint">64.2%</div>
+          <p>전주에 앱을 쓴 사용자 중 다시 방문한 비율. 적용 전 59.1%.</p>
+          <div class="delta"><i>▲</i> +5.1%p</div>
+        </div>
+        <div class="stat to-coral" style="--i: 3">
+          <h3>입력 수정률</h3>
+          <div class="count ink deep-mix">3.1%</div>
+          <p>저장한 뒤 1시간 안에 내역을 수정한 비율. 적용 전 4.9%.</p>
+          <div class="delta"><i>▼</i> -1.8%p</div>
+        </div>
+      </div>
+    </div>
+    <footer class="ft">출처: 모아 제품 지표 집계, 2026년 5월 22일 (가상 데이터)</footer>
+  </section>
+
+  <!-- 8 · 배포 흐름 -->
+  <section class="slide pipe hd-slide">
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title">디자인 변경을 4단계로 자동 배포해 하루 안에 반영함</h2>
+      <p class="hd-sub" data-hd="sub">디자인 시스템 배포 4단계와 관리 항목 3종</p>
+    </header>
+    <div class="area" data-hd="body">
+      <div class="tray">
+        <div class="line">
+          <div class="stage">
+            <b>디자인 기준값 등록</b>
+            <span>색상, 간격, 그림자</span>
+          </div>
+          <i class="link"></i>
+          <div class="stage">
+            <b>코드 변환</b>
+            <span>iOS, Android</span>
+          </div>
+          <i class="link"></i>
+          <div class="stage main deep-lav">
+            <b>공통 컴포넌트</b>
+            <span>24종 한곳에서 관리</span>
+          </div>
+          <i class="link"></i>
+          <div class="stage">
+            <b>앱 배포</b>
+            <span>매일 1회 반영</span>
+          </div>
+        </div>
+        <i class="drop"></i>
+        <div class="cares">
+          <div class="care">
+            <b class="letter to-lav">A</b>
+            <h3>색상과 그림자</h3>
+            <p>색상 8종과 그림자 3단계만 사용해 화면별 차이를 없앰.</p>
+          </div>
+          <div class="care">
+            <b class="letter to-sand">B</b>
+            <h3>컴포넌트 24종</h3>
+            <p>버튼, 카드, 입력창을 공통 컴포넌트로 교체함.</p>
+          </div>
+          <div class="care">
+            <b class="letter to-sky">C</b>
+            <h3>접근성 점검</h3>
+            <p>글자 명도 대비 4.5대 1 이상을 배포 전에 점검함.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="ft">출처: 모아 디자인 시스템 지침, 2026년 (가상 데이터)</footer>
+  </section>
+
+  <!-- 9 · 운영 대시보드 -->
+  <section class="slide board hd-slide">
+    <header class="hd">
+      <h2 class="hd-title" data-hd="title">시범 적용 지표를 대시보드 한 화면에서 매일 점검함</h2>
+      <p class="hd-sub" data-hd="sub">운영 대시보드 화면과 점검 기능 4종(2026년 5월 22일 기준)</p>
+      <div class="chip"><span class="pip"></span>운영 점검</div>
+    </header>
+    <div class="area" data-hd="body">
+      <div class="words">
+        <p>제품 디자인팀이 시범 적용 지표를 매일 오전 10시에 확인함.</p>
+        <ul class="checks">
+          <li><i class="tick">✓</i>핵심 지표 3종을 1시간마다 갱신함</li>
+          <li><i class="tick">✓</i>일별 지출 등록 건수를 7일 단위로 표시함</li>
+          <li><i class="tick">✓</i>문제가 생기면 기존 화면으로 즉시 전환함</li>
+          <li><i class="tick">✓</i>지표가 기준을 벗어나면 담당자에게 알림</li>
+        </ul>
+      </div>
+      <div class="dash">
+        <div class="bezel">
+          <i class="led"></i><i class="led"></i><i class="led"></i>
+          <span class="screen-name">시범 적용 현황</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi">
+            <h4>등록 완료율</h4>
+            <p><span class="ink deep-lav">91.4%</span></p>
+          </div>
+          <div class="kpi">
+            <h4>등록 시간</h4>
+            <p><span class="ink deep-coral">18초</span></p>
+          </div>
+          <div class="kpi">
+            <h4>입력 수정률</h4>
+            <p><span class="ink deep-mint">3.1%</span></p>
+          </div>
+        </div>
+        <div class="note">일별 지출 등록 건수(최근 7일, 최대값 대비)</div>
+        <div class="days">
+          <i class="to-lav" style="--h: 38%"></i>
+          <i class="to-coral" style="--h: 56%"></i>
+          <i class="to-sand" style="--h: 72%"></i>
+          <i class="to-sky" style="--h: 48%"></i>
+          <i class="to-indigo" style="--h: 84%"></i>
+          <i style="--a: var(--indigo); --b: var(--mint); --h: 65%"></i>
+          <i style="--a: var(--lavender); --b: var(--indigo); --h: 92%"></i>
+        </div>
+        <div class="switch-row">
+          <span>시범 적용(사용자 10%) 사용 중</span>
+          <i class="switch"></i>
+        </div>
+      </div>
+    </div>
+    <footer class="ft">출처: 모아 운영 대시보드, 2026년 5월 22일 (가상 데이터)</footer>
+  </section>
+
+  <!-- 10 · 마무리. 승인 요청 -->
+  <section class="slide ask" data-hd-skip>
+    <div class="balls" aria-hidden="true">
+      <span class="ball" style="--d: 300px; top: -100px; right: -80px"></span>
+      <span class="ball sunk" style="--d: 180px; bottom: 12%; left: 8%"></span>
+      <span class="ball" style="--d: 90px; top: 20%; left: 15%"></span>
+      <span class="ball sunk" style="--d: 130px; bottom: -30px; right: 22%"></span>
+    </div>
+    <div class="mid">
+      <div class="opener">
+        <i></i>
+        승인 요청
+      </div>
+      <h2>
+        <span>전체 사용자 적용</span><br>
+        승인 요청
+      </h2>
+      <p class="plea">6월 2일 디자인 리뷰에서 전체 사용자 적용 여부를 결정함.<br>각 부서는 5월 29일까지 제품 디자인팀에 의견을 제출함.</p>
+      <div class="btns">
+        <button class="btn deep-lav">의견 제출</button>
+        <button class="btn quiet">보고서 내려받기</button>
+      </div>
+      <div class="chips">
+        <div class="chip">design@moa.example</div>
+        <div class="chip">moa.example/design</div>
+        <div class="chip">제품 디자인팀</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="hint">방향키로 탐색</div>
+
+<script>
+/* 장 넘김: 화살표, 스페이스, PageUp과 PageDown, Home과 End, 무대 좌우 누르기 */
+(function pager() {
+  const stage = document.querySelector('.sl-frame'), pages = Array.from(stage.querySelectorAll('.slide'));
+  const last = pages.length - 1, typing = 'input, textarea, select, [contenteditable="true"]';
+  let at = 0;
+  window.showSlide = n => { at = Math.min(last, Math.max(0, n)); pages.forEach((p, k) => p.classList.toggle('active', k === at)); };
+  const jump = { ArrowRight: () => at + 1, ArrowDown: () => at + 1, PageDown: () => at + 1, ' ': () => at + 1, ArrowLeft: () => at - 1, ArrowUp: () => at - 1, PageUp: () => at - 1, Home: () => 0, End: () => last };
+  document.addEventListener('keydown', ev => {
+    if (!jump[ev.key] || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest?.(typing)) return;
+    if (ev.key === ' ' && ev.target.closest?.('button, a')) return;
+    ev.preventDefault(); window.showSlide(jump[ev.key]());
+  });
+  stage.addEventListener('click', ev => {
+    if (ev.target.closest('.sl-fs, a, button, [role="button"], ' + typing)) return;
+    const box = stage.getBoundingClientRect(); window.showSlide(at + (ev.clientX > box.left + box.width / 2 ? 1 : -1));
+  });
+})();
+
+/* 레일의 끝과 채운 길이. .yet이 아닌 단계까지 채운다. */
+document.querySelectorAll('.stops').forEach(s => {
+  const all = s.querySelectorAll('.stop').length;
+  s.style.setProperty('--n', all); s.style.setProperty('--done', all - s.querySelectorAll('.yet').length);
+});
+
+/* 지표 장이 열릴 때마다 숫자를 0에서 원래 값까지 올린다. 원래 글자는 data-goal에 남긴다. */
+(function rollNumbers() {
+  const page = document.querySelector('.stats'), counts = page ? [...page.querySelectorAll('.count')] : [];
+  const open = window.showSlide; let run = 0;
+  counts.forEach(c => { c.dataset.goal = c.textContent.trim(); });
+  window.showSlide = n => {
+    open(n); const mine = ++run, began = performance.now();
+    counts.forEach(c => { c.textContent = c.dataset.goal; });
+    if (!page || !page.classList.contains('active')) return;
+    const draw = now => {
+      if (mine !== run) return;
+      let left = false;
+      counts.forEach((c, i) => {
+        const part = Math.min(1, Math.max(0, (now - began - 250 - i * 130) / 1100)), goal = c.dataset.goal;
+        left = left || part < 1;
+        c.textContent = part === 1 ? goal : goal.replace(/\d[\d,]*(\.\d+)?/, v => { const places = (v.split('.')[1] || '').length; return (v.replace(/,/g, '') * (1 - (1 - part) ** 3)).toLocaleString('ko-KR', { minimumFractionDigits: places, maximumFractionDigits: places, useGrouping: v.includes(',') }); });
+      });
+      if (left) requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  };
+})();
+</script>
+
+</div>
+<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
+  <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <span class="sl-nav-count" aria-live="polite"><span class="sl-nav-cur">1</span> / <span class="sl-nav-total">1</span></span>
+  <button class="sl-nav-btn sl-nav-next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+  <span class="sl-nav-div" aria-hidden="true"></span>
+  <button class="sl-nav-btn sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
+  @media screen {
+    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+    html.sl-black body::before, html.sl-black body::after { display: none !important; }
+  }
+  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+  .sl-nav-btn:focus { outline: none; }
+  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
+     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
+  @media screen {
+    html.sl-pending .sl-frame { visibility: hidden; }
+    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+  }
+  @media print { .sl-cell { display: contents !important; } }
+</style>
+<script>
+(function () {
+  var d = document, root = d.documentElement, W = window;
+  var bar = d.querySelector('.sl-nav');
+  var frame = d.querySelector('.sl-frame');
+  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+
+  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
+  if (frame) {
+    var cs = getComputedStyle(d.body);
+    var bg = cs.backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+      frame.style.backgroundImage = cs.backgroundImage;
+      frame.style.backgroundSize = cs.backgroundSize;
+      frame.style.backgroundRepeat = cs.backgroundRepeat;
+      frame.style.backgroundPosition = cs.backgroundPosition;
+    }
+    root.classList.add('sl-black');
+  }
+
+  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
+  var C = W.SL_SCROLL || {};
+  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
+  if (canScroll) root.classList.add('sl-pending');
+
+  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
+  function slides() {
+    var scope = frame || d;
+    var all = scope.querySelectorAll(C.slides || '.slide');
+    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+  }
+  function shown(el) {
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+  }
+  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+
+  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
+  function presIndex() {
+    var l = slides(), i;
+    if (C.current) return clamp(C.current(), l.length);
+    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+    return 0;
+  }
+  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+  function presGo(i) {
+    if (C.go) return C.go(i);
+    if (typeof W.showSlide === 'function') return W.showSlide(i);
+    var n = slides().length, k;
+    for (k = 0; k < n; k++) key('ArrowLeft', 37);
+    for (k = 0; k < i; k++) key('ArrowRight', 39);
+  }
+
+  /* ===== 스크롤 모드 ===== */
+  function mark(s, on) {
+    if (act) s.classList.toggle(act, on);
+    s.classList.toggle('sl-seen', on);
+  }
+  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
+  function reveal(k) {
+    if (seen[k]) return;
+    seen[k] = true;
+    var s = list[k];
+    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+    if (fn) {
+      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
+      var els = [];
+      list.forEach(function (el, j) {
+        els.push(el);
+        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+      });
+      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+      var y = W.scrollY, url = location.href;
+      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
+      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+      els.forEach(function (el, j) {
+        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+      });
+      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+      if (W.scrollY !== y) W.scrollTo(0, y);
+    }
+    mark(s, true);
+  }
+  function onIO(entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+    });
+  }
+  function scrollCur() {
+    var n = cells.length;
+    if (!n) return 0;
+    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+    var h = cells[0].getBoundingClientRect().height;
+    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+    return c;
+  }
+  function toCell(i, smooth) {
+    var c = cells[clamp(i, cells.length)];
+    if (!c) return;
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function enterScroll(i) {
+    if (scrollOn || !canScroll) return;
+    list = slides();
+    if (!list.length) return;
+    scrollOn = true;
+    if (seen.length !== list.length) seen = list.map(function () { return false; });
+    i = clamp(i, list.length);
+    seen[i] = true;
+    cells = list.map(function (s) {
+      var c = d.createElement('div');
+      c.className = 'sl-cell';
+      if (cellBg) c.style.cssText = cellBg;
+      s.parentNode.insertBefore(c, s);
+      c.appendChild(s);
+      return c;
+    });
+    root.classList.add('sl-scroll');
+    list.forEach(function (s, k) { mark(s, seen[k]); });
+    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+    cells.forEach(function (c) { io.observe(c); });
+    toCell(i, false);
+    cur = i;
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function leaveScroll() {
+    if (!scrollOn) return;
+    var i = scrollCur();
+    io.disconnect();
+    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+    cells = [];
+    scrollOn = false;
+    root.classList.remove('sl-scroll');
+    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+    W.scrollTo(0, 0);
+    presGo(i);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function scrollStep(dir) {
+    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+    aim = clamp(base + dir, cells.length);
+    aimAt = Date.now();
+    toCell(aim, true);
+  }
+  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+
+  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
+  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+  guard('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key;
+    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+    e.stopImmediatePropagation();
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+  });
+  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
+  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+  });
+  guard('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+    var go = t.closest('[data-go]');
+    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+  });
+
+  function sync() {
+    var l = scrollOn ? list : slides(), c = 0;
+    if (scrollOn) c = cur;
+    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+    curEl.textContent = l.length ? c + 1 : 0;
+    totalEl.textContent = l.length;
+    prevBtn.disabled = c <= 0;
+    nextBtn.disabled = c >= l.length - 1;
+  }
+  function step(dir) {
+    if (scrollOn) { scrollStep(dir); return; }
+    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+    setTimeout(sync, 60); setTimeout(sync, 400);
+  }
+  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
+  function toggleFs() {
+    if (!hasFsApi) {
+      if (!canScroll) return;
+      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+      root.classList.toggle('sl-fake', fake);
+      return;
+    }
+    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+  function onFs() {
+    if (isFs()) leaveScroll();
+    else if (!fake) enterScroll(presIndex());
+  }
+  d.addEventListener('fullscreenchange', onFs);
+  d.addEventListener('webkitfullscreenchange', onFs);
+  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+
+  var timer = null;
+  function show() {
+    sync();
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  d.addEventListener('mousemove', show, { passive: true });
+  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+  d.addEventListener('keydown', function (e) {
+    setTimeout(sync, 60); setTimeout(sync, 400);
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'Escape' && fake) toggleFs();
+  });
+  var ticking = 0;
+  W.addEventListener('scroll', function () {
+    if (!scrollOn || ticking) return;
+    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+  }, { passive: true });
+  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
+  var pending = 0;
+  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+  d.addEventListener('transitionend', later, true);
+  W.addEventListener('load', sync);
+
+  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
+  function start() {
+    list = slides();
+    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+    if (canScroll && !isFs()) {
+      var fc = getComputedStyle(frame);
+      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+      enterScroll(h ? h - 1 : presIndex());
+    }
+    root.classList.remove('sl-pending');
+    sync();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+</body>
+</html>

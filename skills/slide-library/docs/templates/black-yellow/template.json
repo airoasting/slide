@@ -1,0 +1,46 @@
+{
+  "slug": "black-yellow",
+  "name": "브랜드 리뉴얼 제안",
+  "tagline": "먹색과 종이빛 장에 꿀빛 노랑 하나로 강조하고, 비중과 개수를 육각형 벌집 칸으로 세어 읽는 제안서입니다.",
+  "mood": [
+    "선명한",
+    "단단한",
+    "그래픽적인"
+  ],
+  "occasion": [
+    "스튜디오 소개서",
+    "크리에이티브 제안",
+    "브랜드 쇼케이스",
+    "아트디렉션 리뷰"
+  ],
+  "tone": [
+    "대담한",
+    "명료한",
+    "담백한"
+  ],
+  "formality": "medium",
+  "density": "high",
+  "palette": {
+    "bg": "#15130F",
+    "bg_alt": "#231F18",
+    "fg": "#FFFBEF",
+    "accent": "#FFC21A",
+    "bg_light": "#FFFBEF",
+    "description": "따뜻한 먹색 바탕과 흰 종이빛 바탕을 번갈아 쓰고, 꿀빛 노랑 하나로 강조함. 비교 대상과 보조 글자는 회갈색임."
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "dark",
+  "best_for": "스튜디오 소개서, 크리에이티브 제안, 브랜드 쇼케이스처럼 강한 인상을 남겨야 하는 발표에 적합함.",
+  "avoid_for": "조용하고 격식 있는 기관 보고에는 색 대비가 지나치게 강함.",
+  "slide_count": 18,
+  "navigation": "inline keyboard handler",
+  "aliases": [
+    "벌집 제안서",
+    "브랜드 리뉴얼 제안서",
+    "리브랜딩 제안",
+    "육각형 템플릿"
+  ]
+}

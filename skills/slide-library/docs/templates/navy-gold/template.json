@@ -1,0 +1,45 @@
+{
+  "slug": "navy-gold",
+  "name": "격식형 전략 검토",
+  "tagline": "검푸른 남색 바탕에 건물 정면의 기둥과 처마, 계단으로 값과 단계를 보여 주는 격식형 보고서 디자인입니다. 이사회, 투자심의, 정책 보고에 어울립니다.",
+  "mood": [
+    "묵직한",
+    "격식 있는",
+    "반듯한"
+  ],
+  "occasion": [
+    "투자자 발표",
+    "이사회 보고",
+    "컨설팅 보고서",
+    "법률·정책 보고"
+  ],
+  "tone": [
+    "격식 있는",
+    "신중한",
+    "권위 있는"
+  ],
+  "formality": "high",
+  "density": "high",
+  "palette": {
+    "bg": "#0B1B3A",
+    "bg_alt": "#16294F",
+    "fg": "#E8EDF6",
+    "accent": "#D9A32B",
+    "bg_light": "#EEF1F6",
+    "description": "검푸른 남색 바탕과 흰빛 청회색 밝은 장, 놋쇠빛 금색 강조 하나. 차트 보조 계열은 남색 돌 네 단계"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "mixed",
+  "best_for": "투자자 발표, 이사회 보고, 컨설팅 보고서처럼 신뢰와 격식이 필요한 자리에 적합함.",
+  "avoid_for": "가볍고 빠른 분위기의 발표에는 남색과 금색 배색이 무거움.",
+  "slide_count": 20,
+  "navigation": "inline keyboard handler",
+  "aliases": [
+    "기둥 보고서",
+    "이사회 전략 보고",
+    "전략 검토"
+  ]
+}

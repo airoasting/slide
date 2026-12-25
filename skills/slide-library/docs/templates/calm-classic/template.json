@@ -1,0 +1,45 @@
+{
+  "slug": "calm-classic",
+  "name": "연간 사업 검토",
+  "tagline": "따뜻한 본 페이퍼와 먹색 단계, 장 다이얼과 각주 꼬리말로 차분하면서도 근거가 촘촘한 경영 보고 디자인입니다.",
+  "mood": [
+    "차분한",
+    "고전적인",
+    "절제된"
+  ],
+  "occasion": [
+    "투자 논거 보고",
+    "백서",
+    "자문 보고서",
+    "리서치 보고서",
+    "전시 기획서"
+  ],
+  "tone": [
+    "차분한",
+    "절제된",
+    "신뢰감 있는"
+  ],
+  "formality": "high",
+  "density": "high",
+  "palette": {
+    "bg_primary": "#EDE8E0",
+    "bg_secondary": "#E2DBD1",
+    "text_primary": "#1A1A1A",
+    "text_secondary": "#5A5A5A",
+    "accent": "#8A8178",
+    "line": "#B8B0A4",
+    "description": "warm bone and stone neutrals only; no saturated color; the entire system runs on tonal contrast and typography"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "light",
+  "best_for": "투자 논거, 백서, 자문 보고서처럼 차분하게 읽히는 문서형 발표에 적합함.",
+  "avoid_for": "강한 색이나 긴박한 분위기가 필요한 발표에는 맞지 않음.",
+  "slide_count": 18,
+  "navigation": "keyboard handler (arrows, Home, End) with shared bottom-right nav bar; in-slide chapter dial instead of page numbers",
+  "aliases": [
+    "Calm Classic"
+  ]
+}

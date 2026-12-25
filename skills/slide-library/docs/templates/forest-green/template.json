@@ -1,0 +1,46 @@
+{
+  "slug": "forest-green",
+  "name": "브랜드 전략 제안",
+  "tagline": "위에서 내려다본 전나무 숲과 등고선 위에 노란 우듬지 하나로 결론을 짚어 주는 디자인입니다.",
+  "mood": [
+    "깊은 숲 같은",
+    "차분한",
+    "단단한"
+  ],
+  "occasion": [
+    "지속가능성 보고",
+    "웰니스 브랜드 제안",
+    "아웃도어 브랜드 전략",
+    "자문 보고서"
+  ],
+  "tone": [
+    "차분한",
+    "따뜻한",
+    "근거 중심의"
+  ],
+  "formality": "medium-high",
+  "density": "medium",
+  "palette": {
+    "bg": "#0C3B2E",
+    "bg_alt": "#124838",
+    "fg": "#E6EFD9",
+    "accent": "#F0A81C",
+    "bg_light": "#EAF0E0",
+    "description": "전나무 청록 녹색과 이끼빛 옅은 장, 연둣빛 보조색에 열매 노랑 하나를 강조로 씀"
+  },
+  "typography": {
+    "family": "Pretendard Variable",
+    "style": "Pretendard 하나로 통일함. 위계는 굵기와 크기로 만들고, 숫자는 tabular-nums로 자릿수를 맞춤."
+  },
+  "scheme": "mixed",
+  "best_for": "지속가능성, 웰니스, 아웃도어 브랜드의 전략 제안과 근거를 차례로 설명하는 자문 보고서에 적합함.",
+  "avoid_for": "네온 색이나 빠른 전개가 필요한 발표에는 맞지 않음.",
+  "slide_count": 17,
+  "navigation": "inline keyboard handler",
+  "aliases": [
+    "숲 지도",
+    "우듬지와 등고선",
+    "브랜드 전환 제안",
+    "경영회의 승인 요청"
+  ]
+}

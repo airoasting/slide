@@ -1,0 +1,62 @@
+{
+  "slug": "commercial-review",
+  "name": "분기 영업 리뷰",
+  "aliases": [
+    "커머셜 리뷰",
+    "QBR",
+    "분기 영업 리뷰",
+    "세일즈 리뷰",
+    "영업 실적 보고",
+    "파이프라인 리뷰",
+    "GTM 리뷰"
+  ],
+  "tagline": "모든 장 상단의 시세 띠에 핵심 지표 7개를 고정하고 분기 수주, 커버리지, ARR, 차기 전망을 수치로 보고하는 영업 리뷰 덱입니다.",
+  "mood": [
+    "숫자 중심의",
+    "단단한",
+    "시세판 같은",
+    "절제된",
+    "결정 지향의"
+  ],
+  "occasion": [
+    "분기 영업 리뷰(QBR)",
+    "CEO 파이프라인 점검",
+    "영업 포캐스트 콜",
+    "GTM 전략 회의",
+    "연간 영업 계획 중간 점검"
+  ],
+  "tone": [
+    "직설적",
+    "실적 중심",
+    "임원급",
+    "실행 지향"
+  ],
+  "formality": "high",
+  "density": "medium",
+  "palette": {
+    "bg": "#FAF9F6",
+    "accent": "#0B7A75",
+    "accent_tint": "#DCEFEC",
+    "panel": "#FFFFFF",
+    "ink": "#17181C",
+    "ink2": "#41434A",
+    "muted": "#63656C",
+    "faint": "#8C8D92",
+    "line": "#DAD7CF",
+    "bar": "#B4B0A7",
+    "bar2": "#D6D2C9",
+    "tape": "#10393B",
+    "tape_accent": "#5FD3C6",
+    "description": "따뜻한 흰 종이 위 잉크와 웜그레이 막대로 그리고, 결론 값 하나와 부족분 빗금에만 원장 틸을 쓴다. 맨 위 시세 띠와 표지만 페트롤 바탕이다"
+  },
+  "typography": {
+    "display": "Pretendard Variable",
+    "body": "Pretendard Variable",
+    "style": "Pretendard 하나, 헤드라인 740(44.8px)과 서브타이틀 700(24px, 검정), 본문 400, 주석과 출처 12px, 시세 띠와 큰 수치는 600 tabular-nums"
+  },
+  "scheme": "mixed",
+  "best_for": "CRO, 영업본부장이 CEO와 경영위원에게 분기 수주 실적, 세그먼트와 채널 구성, 파이프라인 커버리지, 영업 주기, 거래 집중도, ARR 증감과 해지, 다음 분기 전망을 보고하고 승인을 받는 자리에 맞음. 목표 대비 진도와 상한 대비 실적이 핵심인 B2B 영업 리뷰에 적합함.",
+  "avoid_for": "목표 수치가 없는 브랜드 캠페인, 감성 스토리텔링, 투자 유치 피치, 회의 전에 혼자 읽는 장문 사전 배포 자료에는 맞지 않음.",
+  "slide_count": 10,
+  "navigation": "click"
+}

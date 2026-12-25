@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>크리에이티브 전략 제안 - AI ROASTING</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root { --wall: #FAFAF6; --wall-low: #F1EFE6; --cord: #1E222B; --hush: #565B64; --seam: #D5D2C6; --lagoon: #006D77; --apricot: #F2A65A; --apricot-edge: #B0621B; --heather: #8D86B8; --berry: #9C1B54; --face: 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--wall); color: var(--cord); font-family: var(--face); font-variant-numeric: tabular-nums; word-break: keep-all; }
+h1, h2, p, ol, dl, dd, dt { margin: 0; padding: 0; }
+ol { list-style: none; }
+.slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; overflow: hidden; background: radial-gradient(120% 130% at 22% 0%, #FFFFFF 0%, var(--wall) 45%, var(--wall-low) 100%); }
+.slide.active { opacity: 1; visibility: visible; }
+.claim-tag { position: absolute; left: 5cqw; top: 4.5cqh; font-size: 1cqw; font-weight: 600; color: var(--hush); line-height: 1.4; }
+.claim { position: absolute; left: 5cqw; right: 5cqw; top: 8.2cqh; font-size: 2.85cqw; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; white-space: nowrap; }
+.scope { position: absolute; left: 5cqw; right: 5cqw; top: 16.4cqh; font-size: 1.5cqw; font-weight: 700; letter-spacing: -0.015em; line-height: 1.4; white-space: nowrap; }
+.wallspace { position: absolute; left: 5cqw; right: 5cqw; top: 25.6cqh; height: 64.6cqh; }
+.wallspace > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.origin { position: absolute; left: 5cqw; right: 20cqw; bottom: 4cqh; font-size: 0.78cqw; line-height: 1.5; color: var(--hush); }
+.cut { stroke-linejoin: round; stroke-width: 1.5; }
+.cut-ad { fill: var(--lagoon); stroke: var(--lagoon); }
+.cut-use { fill: var(--berry); stroke: var(--berry); }
+.cut-co { fill: var(--apricot); stroke: var(--apricot-edge); }
+.cut-mem { fill: var(--heather); stroke: var(--heather); }
+.cut-low { fill: #B7B4A8; stroke: #85827A; }
+.sheen { fill: url(#paper-curl); }
+.cord { stroke: var(--cord); stroke-width: 1.3; fill: none; }
+.beam { stroke: var(--cord); stroke-width: 5; stroke-linecap: round; fill: none; }
+.knot { fill: var(--wall); stroke: var(--cord); stroke-width: 2.2; }
+.slit { stroke: var(--wall); stroke-width: 3; stroke-linecap: round; fill: none; opacity: 0.8; }
+.seam { stroke: var(--seam); stroke-width: 1.2; fill: none; }
+.on-wall { opacity: 0.13; filter: blur(2.5px); }
+.on-wall * { stroke: var(--cord) !important; }
+.on-wall .cut { fill: var(--cord) !important; }
+.on-wall .sheen, .on-wall .slit { display: none; }
+svg text { font-family: var(--face); fill: var(--cord); letter-spacing: -0.01em; }
+svg text.soft { fill: var(--hush); }
+svg text.berry { fill: var(--berry); }
+svg text.pale { fill: #FFFFFF; }
+.ceiling-cover { position: absolute; inset: 0; width: 100%; height: 100%; }
+.house { position: absolute; left: 5cqw; top: 6.2cqh; font-size: 1.5cqw; font-weight: 800; }
+.house small { display: block; margin-top: 0.6cqh; font-size: 1cqw; font-weight: 500; color: var(--hush); }
+.cover-word { position: absolute; left: 5cqw; bottom: 8cqh; width: 40cqw; }
+.cover-word h1 { font-size: 5.1cqw; font-weight: 900; letter-spacing: -0.045em; line-height: 1.12; }
+.cover-word .lead { margin-top: 2.6cqh; font-size: 1.45cqw; font-weight: 700; line-height: 1.5; }
+.cover-word .how { margin-top: 1.4cqh; font-size: 1cqw; line-height: 1.6; color: var(--hush); }
+.brief-list { position: absolute; left: 57.5cqw; right: 0; top: 0; bottom: 0; display: grid; grid-template-rows: repeat(4, 1fr); }
+.brief-list li { display: grid; grid-template-columns: 5.6cqw 1fr; align-content: center; border-top: 1.5px solid var(--seam); }
+.brief-list b { font-size: 1.15cqw; font-weight: 700; color: var(--hush); line-height: 1.6; }
+.brief-list strong { font-size: 1.4cqw; font-weight: 800; line-height: 1.35; }
+.brief-list span { grid-column: 2; margin-top: 0.8cqh; font-size: 1.06cqw; line-height: 1.5; }
+.brief-list .pick strong { color: var(--berry); }
+.voices { position: absolute; left: 0; top: 0; width: 25cqw; bottom: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.voices .sum { font-size: 6.4cqw; font-weight: 900; letter-spacing: -0.05em; line-height: 1; color: var(--berry); }
+.voices .sum-note { margin-top: 1.4cqh; font-size: 1.25cqw; font-weight: 700; line-height: 1.5; }
+.voices dt { padding-top: 1.7cqh; border-top: 1.5px solid var(--seam); font-size: 1.1cqw; font-weight: 700; }
+.voices dd { padding: 0.5cqh 0 1.7cqh; font-size: 1.02cqw; line-height: 1.55; }
+.guard { position: absolute; left: 0; right: 0; bottom: 0; height: 19.4cqh; display: grid; grid-template-rows: 3.8cqh repeat(3, 1fr); }
+.guard > div { display: grid; grid-template-columns: 22cqw 34cqw 1fr; align-items: center; border-top: 1.2px solid var(--seam); font-size: 1.03cqw; line-height: 1.35; }
+.guard > .cap { border-top: 0; font-size: 0.98cqw; font-weight: 600; color: var(--hush); }
+.guard b { font-weight: 700; }
+.ending { position: absolute; left: 5cqw; top: 9cqh; width: 36cqw; bottom: 9cqh; display: flex; flex-direction: column; }
+.ending h2 { font-size: 3.1cqw; font-weight: 900; letter-spacing: -0.04em; line-height: 1.26; }
+.ending .day { margin-top: 2.4cqh; font-size: 1.3cqw; font-weight: 700; line-height: 1.5; }
+.ending ol { margin-top: auto; }
+.ending li { display: grid; grid-template-columns: 3.4cqw 1fr; padding: 2cqh 0; border-top: 1.5px solid var(--seam); }
+.ending li i { font-style: normal; font-size: 1.5cqw; font-weight: 800; color: var(--hush); }
+.ending li b { font-size: 1.3cqw; font-weight: 800; line-height: 1.4; }
+.ending li span { grid-column: 2; margin-top: 0.5cqh; font-size: 1.04cqw; line-height: 1.5; }
+@media print { .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1; visibility: visible; break-after: page; container-type: size; } .slide:last-of-type { break-after: auto; } }
+</style>
+<style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
+  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
+<style id="sl-fit">
+  /* 축소 무대 (slide-library 공통). 칸이 1600px보다 좁으면 슬라이드를 1600×900으로 그린 뒤 통째로 줄인다.
+     글자 크기의 px 하한이 작은 화면에서 넘치지 않게 한다. 배율은 바로 아래 스크립트가 정하고, 인쇄에는 걸리지 않는다. */
+  @media screen {
+    html.sl-fit:not(.sl-scroll) .sl-frame { left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important; margin: -450px 0 0 -800px !important; width: 1600px !important; height: 900px !important; transform: scale(var(--sl-k, 1)) !important; transform-origin: 50% 50% !important; }
+    html.sl-fit-cell.sl-scroll body { overflow-x: clip !important; }
+    html.sl-fit-cell.sl-scroll .sl-frame { width: 1600px !important; margin: 0 calc(50% - 800px) !important; }
+    html.sl-fit-cell.sl-scroll .sl-cell { width: 1600px; height: 900px; aspect-ratio: auto; transform: scale(var(--sl-kc, 1)); transform-origin: 50% 0; margin-bottom: calc(900px * (var(--sl-kc, 1) - 1)); }
+  }
+</style>
+<script id="sl-fit-js">
+/* 축소 무대 배율 (slide-library 공통). 발표 모드는 창에, 스크롤 모드는 칸에 맞춘다. */
+(function () {
+  var root = document.documentElement;
+  function lim(min, v, max) { return Math.max(min, Math.min(v, max)); }
+  function fit() {
+    var w = root.clientWidth || innerWidth, h = innerHeight;
+    var k = Math.min(w / 1600, h / 900);
+    var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+    var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
+    root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
+    root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
+  }
+  fit();
+  addEventListener('resize', fit);
+})();
+</script>
+</head>
+<body>
+<div class="sl-frame">
+<section class="slide active" data-id="cover" data-hd-skip>
+  <svg class="ceiling-cover" id="art-cover" viewBox="0 0 1600 900" role="img" aria-label="2027년 예산 24.0억 원의 항목 10개를 종이 조각으로 매단 모빌"></svg>
+  <p class="house">도담결<small>생활 식기 브랜드 · 브랜드전략실</small></p>
+  <div class="cover-word">
+    <h1>2027 브랜드<br>콘텐츠 전략 제안</h1>
+    <p class="lead">예산 24.0억 원을 유지하고 6.0억 원을 재배분함</p>
+    <p class="how">조각 1개는 예산 항목 1개, 넓이는 금액 · 2026년 12월 10일(목) 경영회의</p>
+  </div>
+</section>
+
+<section class="slide" data-id="brief">
+  <p class="claim-tag">핵심 요약</p>
+  <h2 class="claim" data-hd="title">할인 광고 6.0억 원을 사용법 콘텐츠와 협업에 옮길 것을 제안함</h2>
+  <p class="scope" data-hd="sub">할인 광고와 그 외 콘텐츠의 예산 비중(%, 억 원, 2026년 집행 예상과 2027년 제안)</p>
+  <div class="wallspace" data-hd="body">
+    <svg id="art-brief" viewBox="0 0 1440 582" role="img" aria-label="할인 광고 비중이 60%에서 35%로 줄면서 받침점이 오른쪽으로 옮겨 간 막대 두 개"></svg>
+    <ol class="brief-list">
+      <li><b>문제</b><strong>재구매율이 24%로 13%p 하락</strong><span>2025년 1분기부터 2026년 3분기까지의 변화임</span></li>
+      <li><b>원인</b><strong>휴면 고객 69%가 사용법 정보 부족을 선택</strong><span>가격을 이유로 든 고객은 17%임</span></li>
+      <li class="pick"><b>제안</b><strong>사용법 콘텐츠 예산을 8.4억 원으로 확대</strong><span>협업은 4.8억 원으로 늘리고 총예산은 24.0억 원을 유지함</span></li>
+      <li><b>조건</b><strong>6월 30일에 재구매율 26% 달성 여부를 확인</strong><span>미달하면 하반기 재배분 3.0억 원의 집행을 보류함</span></li>
+    </ol>
+  </div>
+  <p class="origin">주: 그 외 콘텐츠는 사용법 콘텐츠, 협업, 회원 채널의 합계임. 출처: 도담결 재무팀 마케팅 예산 원장(2026년 11월 30일 기준)</p>
+</section>
+
+<section class="slide" data-id="trend">
+  <p class="claim-tag">근거 1 · 고객</p>
+  <h2 class="claim" data-hd="title">재구매율이 7개 분기 동안 37%에서 24%로 하락함</h2>
+  <p class="scope" data-hd="sub">구매 후 6개월 안에 다시 구매한 고객 비율(%, 분기별, 2025년 1분기~2026년 3분기)</p>
+  <div class="wallspace" data-hd="body"><svg id="art-trend" viewBox="0 0 1440 582" role="img" aria-label="목표 40%에서 부족한 만큼 실이 길어지는 분기별 재구매율"></svg></div>
+  <p class="origin">주: 분기 말 기준으로 직전 6개월을 집계함. 출처: 도담결 회원 구매 기록(2025년 1월~2026년 9월)</p>
+</section>
+
+<section class="slide" data-id="payoff">
+  <p class="claim-tag">근거 2 · 예산 효과</p>
+  <h2 class="claim" data-hd="title">재구매 매출의 38%가 예산 15%인 사용법 콘텐츠에서 발생함</h2>
+  <p class="scope" data-hd="sub">콘텐츠 유형별 예산 비중과 재구매 매출 비중(%, 2026년 1~9월)</p>
+  <div class="wallspace" data-hd="body"><svg id="art-payoff" viewBox="0 0 1440 582" role="img" aria-label="유형별 예산 비중과 재구매 매출 비중을 좌우 종이띠 길이로 비교한 그림"></svg></div>
+  <p class="origin">주: 재구매 매출 72.0억 원을 구매 직전에 본 콘텐츠 기준으로 나눔. 출처: 도담결 온라인몰 유입 기록, 재무팀 예산 원장</p>
+</section>
+
+<section class="slide" data-id="cause">
+  <p class="claim-tag">원인</p>
+  <h2 class="claim" data-hd="title">휴면 고객의 69%가 다시 사지 않은 이유로 사용법 정보 부족을 꼽음</h2>
+  <p class="scope" data-hd="sub">휴면 고객이 재구매하지 않은 가장 큰 이유(명, 420명 단일 응답, 2026년 10월)</p>
+  <div class="wallspace" data-hd="body">
+    <div class="voices">
+      <div><p class="sum">69%</p><p class="sum-note">420명 중 290명이 관리법이나 상차림 정보 부족을 선택함</p></div>
+      <dl>
+        <dt>관리법 응답에서 많이 나온 내용</dt><dd>얼룩 제거, 식기세척기 사용, 겹쳐 보관하는 방법</dd>
+        <dt>상차림 응답에서 많이 나온 내용</dt><dd>가진 그릇과 맞추는 색, 인원별로 필요한 개수</dd>
+        <dt>예산에 주는 의미</dt><dd>할인율을 높여도 응답 290명의 이유는 해소되지 않음</dd>
+      </dl>
+    </div>
+    <svg id="art-cause" viewBox="0 0 1440 582" role="img" aria-label="휴면 이유 네 가지의 응답 수를 넓이로 나타낸 모빌"></svg>
+  </div>
+  <p class="origin">주: 휴면 고객은 마지막 구매 후 12개월이 지난 회원임. 출처: 도담결 휴면 고객 온라인 설문(2026년 10월 12~23일, 응답 420명)</p>
+</section>
+
+<section class="slide" data-id="options">
+  <p class="claim-tag">대안 비교</p>
+  <h2 class="claim" data-hd="title">6.0억 원을 옮기는 C안이 79점으로 세 안 중 가장 높음</h2>
+  <p class="scope" data-hd="sub">재배분 규모별 가중 점수(점, 100점 만점, 2026년 12월 평가)</p>
+  <div class="wallspace" data-hd="body"><svg id="art-options" viewBox="0 0 1440 582" role="img" aria-label="세 안의 기준별 가중 점수를 줄마다 매단 조각 넓이로 비교한 그림"></svg></div>
+  <p class="origin">주: 가중 점수 = 배점 × 5점 척도 점수 ÷ 5. 출처: 도담결 브랜드전략실, 재무팀, 영업팀 공동 평가(2026년 12월 3일)</p>
+</section>
+
+<section class="slide" data-id="allocation">
+  <p class="claim-tag">제안 · 예산 배분</p>
+  <h2 class="claim" data-hd="title">2027년 예산의 35%인 8.4억 원을 사용법 콘텐츠에 배분함</h2>
+  <p class="scope" data-hd="sub">유형과 항목별 예산(억 원, 총 24.0억 원, 2027년 연간)</p>
+  <div class="wallspace" data-hd="body"><svg id="art-allocation" viewBox="0 0 1440 582" role="img" aria-label="2027년 예산 항목 10개를 금액에 비례한 넓이로 매단 모빌"></svg></div>
+  <p class="origin">주: 괄호는 총예산 대비 비중과 2026년 대비 증감임. 출처: 도담결 재무팀 마케팅 예산 원장, 브랜드전략실 2027년 배분안</p>
+</section>
+
+<section class="slide" data-id="calendar">
+  <p class="claim-tag">실행 계획</p>
+  <h2 class="claim" data-hd="title">6월 30일 점검 결과로 하반기 3.0억 원의 집행을 결정함</h2>
+  <p class="scope" data-hd="sub">과제별 실행 기간과 점검일(월 단위, 2027년 1~12월)</p>
+  <div class="wallspace" data-hd="body"><svg id="art-calendar" viewBox="0 0 1440 582" role="img" aria-label="월이 적힌 막대에 과제 기간만큼 긴 종이띠를 매단 일정"></svg></div>
+  <p class="origin">출처: 도담결 브랜드전략실 2027년 실행 계획(2026년 12월 기준)</p>
+</section>
+
+<section class="slide" data-id="risk">
+  <p class="claim-tag">위험과 효과</p>
+  <h2 class="claim" data-hd="title">2027년 매출 순효과를 +4.8억 원으로 추정함</h2>
+  <p class="scope" data-hd="sub">재배분에 따른 분기별 매출 감소와 증가(억 원, 2026년 대비, 2027년 추정)</p>
+  <div class="wallspace" data-hd="body">
+    <svg id="art-risk" viewBox="0 0 1440 582" role="img" aria-label="분기마다 매출 감소와 증가를 양쪽에 매단 막대 네 개"></svg>
+    <div class="guard">
+      <div class="cap"><span>위험</span><span>확인 지표와 기준</span><span>대응</span></div>
+      <div><b>신규 구매 감소가 예상보다 큼</b><span>분기 매출 감소액 5.0억 원 초과</span><span>검색 광고에 최대 0.6억 원을 먼저 되돌림</span></div>
+      <div><b>재구매 개선이 늦어짐</b><span>6월 30일 재구매율 26% 미만</span><span>하반기 재배분 3.0억 원의 집행을 보류함</span></div>
+      <div><b>영상 제작이 밀림</b><span>월 공개 편수 3편 미만이 2개월 지속</span><span>상차림 영상 일부를 외부 제작으로 돌림</span></div>
+    </div>
+  </div>
+  <p class="origin">주: 증가 14.4억 원은 2026년 재구매 매출 예상 96.0억 원의 15%임. 출처: 도담결 재무팀 추정(2026년 12월)</p>
+</section>
+
+<section class="slide" data-id="close" data-hd-skip>
+  <svg class="ceiling-cover" id="art-close" viewBox="0 0 1600 900" role="img" aria-label="담당 인력 12명을 팀별 인원에 비례한 넓이로 매단 모빌"></svg>
+  <div class="ending">
+    <h2>이번 회의에서 승인하면<br>첫 상차림 영상을<br>1월 11일에 공개할 예정임</h2>
+    <p class="day">담당 인력은 증원 없이 12명으로 운영함</p>
+    <ol>
+      <li><i>1</i><b>예산 6.0억 원 재배분 승인</b><span>할인 광고 14.4억 원을 8.4억 원으로 조정함</span></li>
+      <li><i>2</i><b>담당 인력 12명의 역할 확정</b><span>콘텐츠팀 6명, 마케팅팀 4명, 회원팀 2명으로 배치함</span></li>
+      <li><i>3</i><b>6월 30일 판단 기준 확정</b><span>재구매율이 26%에 못 미치면 3.0억 원의 집행을 보류함</span></li>
+    </ol>
+  </div>
+  <p class="origin">출처: 도담결 브랜드전략실, 인사팀 2027년 배치안(2026년 12월 기준)</p>
+</section>
+</div>
+<script>
+/* 차트 숫자는 모두 DATA에 둔다. v는 조각의 넓이가 되고, 막대의 받침점은 v로 계산된다.
+   종류(kind): ad 할인 광고(원), use 사용법 콘텐츠(잎), co 협업(반원), mem 회원 채널(고리), low 강조하지 않는 값(물방울) */
+const DATA = {
+  /* 그림 안에 찍히는 이름표. 주제를 바꾸면 여기와 아래 숫자만 고친다. */
+  words: {
+    brief: { before: '2026년 집행 예상', after: '2027년 제안', first: '할인 광고', rest: '그 외' },
+    trend: '실 길이는 목표에서 모자란 폭', payoff: ['예산 비중', '재구매 매출 비중', '매출 비중 ÷ 예산 비중'],
+    options: ['평가 기준', '판단 근거', '가중 점수 합계'], risk: ['감소', '증가', '순효과', '누적'], calendar: ['점검일', '경영회의 보고'],
+    cause: ['사용법 정보 부족', '그 밖의 이유'], money: '억'
+  },
+  /* 2027년 예산 원장(억 원). 표지와 배분 장이 함께 쓴다. */
+  budget: [
+    { kind: 'ad', name: '할인 광고', last: 14.4, items: [['검색 광고', 3.6], ['쇼핑몰 배너', 3.0], ['시즌 행사', 1.8]] },
+    { kind: 'use', name: '사용법 콘텐츠', last: 3.6, items: [['상차림 영상', 4.2], ['그릇 관리법', 2.4], ['매장 시연', 1.8]] },
+    { kind: 'co', name: '협업', last: 3.6, items: [['식당 협업', 3.0], ['작가 한정판', 1.8]] },
+    { kind: 'mem', name: '회원 채널', last: 2.4, items: [['회원 소식지', 1.4], ['회원 모임', 1.0]] }
+  ],
+  /* unit은 값의 단위, grid는 눈금 간격. 소수가 있으면 한 자리까지 쓴다 */
+  trend: { unit: '%', grid: 5, goal: 40, floor: 22, rows: [['2025년 1분기', 37], ['2분기', 36], ['3분기', 35], ['4분기', 33], ['2026년 1분기', 30], ['2분기', 27], ['3분기', 24]] },
+  trendNotes: [['16%p', '목표와의 차이', '2025년 1분기에는 3%p였음'], ['9%p', '최근 3개 분기의 하락 폭', '2025년 4분기 33%에서 24%로 낮아짐'], ['45% → 60%', '할인 광고 예산 비중', '2025년과 2026년을 비교한 값임']],
+  payoff: [['use', '사용법 콘텐츠', 15, 38], ['co', '협업', 15, 21], ['mem', '회원 채널', 10, 13], ['ad', '할인 광고', 60, 28]],
+  cause: [['use', '관리법을 모름', 164], ['use', '상차림을 모름', 126], ['low', '가격이 부담됨', 71], ['low', '배송과 기타', 59]],
+  /* 배점 합은 100, 점수는 5점 척도 */
+  options: {
+    plans: [['A안', '현행 유지'], ['B안', '3.0억 원 재배분'], ['C안', '6.0억 원 재배분']], pick: 2,
+    rows: [['재구매율 개선', 40, [1, 3, 5], '사용법 콘텐츠 예산이 2.3배가 됨'], ['단기 매출 방어', 25, [5, 4, 3], '상반기 매출 순효과는 −4.1억 원임'], ['실행 용이성', 20, [5, 4, 3], '영상 48편을 새로 제작해야 함'], ['제작 역량 확보', 15, [1, 3, 4], '콘텐츠팀이 3명에서 6명이 됨']]
+  },
+  calendar: {
+    lanes: [['ad', '할인 광고 축소', '마케팅팀', 0, 3, '집행액을 월별로 조정'], ['use', '그릇 관리법 자료', '콘텐츠팀', 1, 6, '자료 30종 제작과 배포'], ['use', '상차림 영상', '콘텐츠팀', 0, 12, '월 4편, 연간 48편 공개'], ['co', '식당 협업', '마케팅팀', 3, 11, '식당 6곳과 공동 상차림 운영'], ['mem', '회원 소식지 개편', '회원팀', 2, 12, '격주 발송, 관리법 자료 연결']],
+    checks: [[3, '3월 31일(수)', '1차 점검', '공개 12편 확인'], [6, '6월 30일(수)', '2차 점검', '하반기 3.0억 원 결정'], [9, '9월 30일(목)', '3차 점검', '2028년 예산안 반영']], key: 1
+  },
+  risk: [['1분기', 4.0, 0.8], ['2분기', 2.8, 1.9], ['3분기', 1.6, 4.7], ['4분기', 1.2, 7.0]],
+  crew: [['use', '콘텐츠팀', 6, ['영상 48편과 관리법 자료 제작', '1월 11일(월) 첫 영상 공개']], ['ad', '마케팅팀', 4, ['할인 광고 조정과 식당 협업', '12월 28일(월) 식당 계약안 제출']], ['mem', '회원팀', 2, ['소식지와 재구매율 집계', '12월 17일(목) 집계 기준 확정']]]
+};
+
+const total = Math.round(DATA.budget.reduce((s, g) => s + g.items.reduce((t, i) => t + i[1], 0), 0) * 1e6) / 1e6;
+/* 총액이 달라도 조각의 전체 넓이가 같도록 배율을 총액 24 기준으로 환산한다 */
+const perTotal = u => u * 24 / total;
+const one = n => n.toFixed(1);
+const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n).toFixed(1);
+const node = (name, at, box) => { const e = document.createElementNS('http://www.w3.org/2000/svg', name); for (const k in at) e.setAttribute(k, at[k]); if (box) box.append(e); return e; };
+
+/* 무대 한 장에 그림 층(paper)과 글자 층(words)을 만든다. hangShadow가 그림 층을 복사해 벽 그림자를 깐다. */
+function wall(id) {
+  const svg = document.getElementById(id);
+  if (!document.getElementById('paper-curl')) {
+    const lg = node('linearGradient', { id: 'paper-curl', x1: 0, y1: 0, x2: 1, y2: 1 }, node('defs', {}, svg));
+    node('stop', { offset: 0, 'stop-color': '#fff', 'stop-opacity': 0.16 }, lg); node('stop', { offset: 0.55, 'stop-color': '#fff', 'stop-opacity': 0 }, lg); node('stop', { offset: 1, 'stop-color': '#000', 'stop-opacity': 0.1 }, lg);
+  }
+  return { svg, back: node('g', {}, svg), paper: node('g', {}, svg), words: node('g', {}, svg) };
+}
+function hangShadow(w, dx = 14, dy = 16) { const c = w.paper.cloneNode(true); c.setAttribute('class', 'on-wall'); c.setAttribute('transform', `translate(${dx} ${dy})`); c.setAttribute('aria-hidden', 'true'); w.svg.insertBefore(c, w.paper); }
+function say(w, x, y, str, size, o = {}) { const t = node('text', { x, y, 'text-anchor': o.to || 'middle', class: o.tone || '', style: `font-size:${size}px;font-weight:${o.wt || 500}` }, w.words); t.textContent = str; return t; }
+const cord = (w, x1, y1, x2, y2) => node('path', { d: `M${x1} ${y1}L${x2} ${y2}`, class: 'cord' }, w.paper);
+const beam = (w, x1, x2, y) => node('path', { d: `M${x1} ${y}H${x2}`, class: 'beam' }, w.paper);
+const knot = (w, x, y, r = 5) => node('circle', { cx: x, cy: y, r, class: 'knot' }, w.paper);
+const cap = (w, x, y = 0) => node('path', { d: `M${x - 16} ${y}H${x + 16}`, class: 'beam' }, w.paper);
+const seam = (w, d) => node('path', { d, class: 'seam' }, w.back);
+
+/* 오린 종이 조각. 넓이(px²)를 받아 정확히 그 넓이의 윤곽을 만든다. (0,0)이 실에 매달린 점이다.
+   half 반너비, tall 높이, mid 글자를 놓을 높이 */
+const CUTS = {
+  ad(a) { const r = Math.sqrt(a / Math.PI); return { half: r, tall: 2 * r, mid: r, d: `M0 0A${r} ${r} 0 1 1 0 ${2 * r}A${r} ${r} 0 1 1 0 0Z` }; },
+  use(a) { const t = 65 * Math.PI / 180, p = Math.sqrt(a / (2 * (t - Math.sin(t) * Math.cos(t)))), h = 2 * p * Math.sin(t); return { half: p * (1 - Math.cos(t)), tall: h, mid: h / 2, d: `M0 0A${p} ${p} 0 0 1 0 ${h}A${p} ${p} 0 0 1 0 0Z` }; },
+  co(a) { const r = Math.sqrt(2 * a / Math.PI); return { half: r, tall: r, mid: r * 0.42, d: `M${-r} 0H${r}A${r} ${r} 0 0 1 ${-r} 0Z` }; },
+  mem(a) { const r = Math.sqrt(a / (0.75 * Math.PI)), q = r / 2; return { half: r, tall: 2 * r, mid: r, hole: q, d: `M0 0A${r} ${r} 0 1 1 0 ${2 * r}A${r} ${r} 0 1 1 0 0ZM0 ${r - q}A${q} ${q} 0 1 0 0 ${r + q}A${q} ${q} 0 1 0 0 ${r - q}Z` }; },
+  low(a) { const k = 1.9, b = Math.acos(1 / k), r = Math.sqrt(a / (Math.PI - b + Math.sqrt(k * k - 1))), x = r * Math.sin(b), y = k * r - r * Math.cos(b); return { half: r, tall: (k + 1) * r, mid: k * r, d: `M0 0L${x} ${y}A${r} ${r} 0 1 1 ${-x} ${y}Z` }; }
+};
+function snip(w, kind, area, x, y, slit) {
+  const c = CUTS[kind](area), g = node('g', { transform: `translate(${x} ${y})` }, w.paper);
+  node('path', { d: c.d, class: `cut cut-${kind}`, 'fill-rule': 'evenodd' }, g); node('path', { d: c.d, class: 'sheen', 'fill-rule': 'evenodd' }, g);
+  if (slit && kind === 'use') node('path', { d: `M0 ${c.tall * 0.24}V${c.tall * 0.8}`, class: 'slit' }, g);
+  return c;
+}
+
+/* 균형 계산. 조각 { v, kind, drop, wide } 또는 막대 { kids, drop, gap, spots, span }.
+   막대의 받침점 = Σ(무게 × 위치) ÷ Σ무게. 양쪽의 무게 × 팔 길이가 같아진다. */
+const BALANCE = [];
+function weigh(n, u) {
+  if (!n.kids) { const c = CUTS[n.kind](n.v * u); n.w = n.v; n.l = n.r = Math.max(c.half, (n.wide || 0) / 2); n.h = n.drop + c.tall + (n.foot || 0); return n; }
+  n.kids.forEach(k => weigh(k, u));
+  let at = 0; n.spots = n.kids.map((k, i) => (at += i ? n.kids[i - 1].r + k.l + (n.gap ?? 24) : 0));
+  if (n.span) n.spots = n.spots.map(p => p * n.span / at);
+  n.w = n.kids.reduce((s, k) => s + k.w, 0); n.pivot = n.kids.reduce((s, k, i) => s + k.w * n.spots[i], 0) / n.w;
+  n.l = Math.max(...n.kids.map((k, i) => n.pivot - n.spots[i] + k.l)); n.r = Math.max(...n.kids.map((k, i) => n.spots[i] - n.pivot + k.r)); n.h = n.drop + Math.max(...n.kids.map(k => k.h));
+  return n;
+}
+function hang(w, n, x, y, u, tell) {
+  const y2 = y + n.drop; cord(w, x, y, x, y2);
+  if (!n.kids) { const c = snip(w, n.kind, n.v * u, x, y2, n.slit); if (tell) tell(n, x, y2, c); return; }
+  const from = x - n.pivot; n.kids.forEach((k, i) => hang(w, k, from + n.spots[i], y2, u, tell));
+  beam(w, from + n.spots[0], from + n.spots[n.spots.length - 1], y2); knot(w, x, y2);
+  BALANCE.push(Math.abs(n.kids.reduce((s, k, i) => s + k.w * (n.spots[i] - n.pivot), 0)));
+  if (tell) tell(n, x, y2, null);
+}
+/* 상자에 들어가는 가장 큰 넓이 배율(px² ÷ 값 1)을 찾는다. */
+function fitScale(tree, wide, tall, top) { let u = top; while (u > 1 && (weigh(tree, u), tree.l + tree.r > wide || tree.h > tall)) u *= 0.985; return u; }
+
+const pieces = DATA.budget.flatMap(g => g.items.map(([name, v]) => ({ name, v, kind: g.kind })));
+
+(function cover() {
+  const w = wall('art-cover'), p = (i, drop) => ({ ...pieces[i], drop, slit: true });
+  /* 금액이 표본과 같으면 아래 손배치, 다르면 큰 조각부터 좌우로 번갈아 매다는 자동 배치 */
+  const auto = () => { const order = pieces.map((_, i) => i).sort((a, b) => pieces[b].v - pieces[a].v); return order.slice(0, -1).reduceRight((rest, i, n) => ({ drop: 58, link: true, gap: 10, kids: n % 2 ? [rest, p(i, 46)] : [p(i, 46), rest] }), p(order[order.length - 1], 46)); };
+  const hand = pieces.map(k => k.v).join() === '3.6,3,1.8,4.2,2.4,1.8,3,1.8,1.4,1';
+  const tree = !hand ? auto() : { drop: 47, span: 469, kids: [p(0, 202), { drop: 62, span: 393, kids: [
+    { drop: 82, span: 131, kids: [p(8, 36), { drop: 92, span: 164, kids: [
+      { drop: 158, span: 127, kids: [p(7, 36), { drop: 200, span: 243, kids: [p(6, 36), p(1, 43)] }] },
+      { drop: 75, span: 148, kids: [p(5, 36), p(9, 70)] }] }] },
+    { drop: 50, span: 145, kids: [p(2, 36), { drop: 327, span: 180, kids: [p(4, 151), p(3, 38)] }] }] }] };
+  const u = hand ? 8600 : fitScale(tree, 960, 850, perTotal(14000));
+  if (!hand) { const more = (850 - weigh(tree, u).h) / (pieces.length - 1); (function longer(n) { if (n.link) { n.drop += more; n.kids.forEach(longer); } })(tree); }
+  weigh(tree, u);
+  hang(w, tree, hand ? 1070 : 1570 - tree.r, -8, u); hangShadow(w, 24, 26);
+})();
+
+(function brief() {
+  const w = wall('art-brief'), u = perTotal(1240), len = 520, x0 = 86, base = 296;
+  const W0 = DATA.words.brief, sets = [[W0.before, DATA.budget.map(g => g.last)], [W0.after, DATA.budget.map(g => g.items.reduce((s, i) => s + i[1], 0))]];
+  const at = sets.map(([, v]) => x0 + len * (total - v[0]) / total);
+  sets.forEach(([label, v], i) => {
+    const y = i * base, pct = Math.round(v[0] / total * 100), rest = { drop: 34, gap: 14, kids: DATA.budget.slice(1).map((g, k) => ({ kind: g.kind, v: v[k + 1], drop: 24 })) };
+    const t = { drop: 26, span: len, kids: [{ kind: 'ad', v: v[0], drop: 26 }, rest] };
+    cap(w, at[i], y); weigh(t, u);
+    hang(w, t, at[i], y, u, (n, x, yy, c) => {
+      if (!c) { if (n === rest) { say(w, x + 14, yy - 11, `${W0.rest} ${100 - pct}%`, 20, { to: 'start', wt: 800 }); } return; }
+      if (n.kind === 'ad') { say(w, x, yy + c.mid + 6, pct + '%', 32, { wt: 800, tone: 'pale' }); say(w, x, yy + c.mid + 30, one(n.v) + DATA.words.money, 18, { wt: 600, tone: 'pale' }); return; }
+      const ring = n.kind === 'mem'; say(w, x, yy + c.mid + (ring ? 5 : 7), one(n.v), ring ? 15 : 20, { wt: 800, tone: n.kind === 'use' ? 'pale' : '' });
+    });
+    say(w, 190, y + 112, label, 22, { to: 'start', wt: 800 }); say(w, 190, y + 140, `${W0.first} ${pct} : ${W0.rest} ${100 - pct}`, 18, { to: 'start', wt: 600, tone: 'soft' });
+  });
+  hangShadow(w, 12, 14);
+  const y = base - 14, dir = Math.sign(at[1] - at[0]), tip = at[1] - 26 * dir;
+  if (Math.abs(at[1] - at[0]) > 40) node('path', { d: `M${at[0]} ${y}H${tip}M${tip - 9 * dir} ${y - 6}L${tip} ${y}L${tip - 9 * dir} ${y + 6}`, class: 'cord' }, w.words);
+  say(w, at[0] - 12 * (dir || 1), y + 6, `받침점 이동 폭 ${Math.abs(Math.round(sets[0][1][0] / total * 100) - Math.round(sets[1][1][0] / total * 100))}%p`, 17, { to: dir < 0 ? 'start' : 'end', wt: 700 });
+})();
+
+(function trend() {
+  const w = wall('art-trend'), { unit, grid, goal, floor, rows } = DATA.trend, dot = [goal, grid, ...rows.map(q => q[1])].some(v => v % 1) ? 1 : 0, short = v => v.toFixed(dot) + unit.split(' ')[0], top = 34, px = 420 / (goal - floor), x0 = 120, step = 852 / (rows.length - 1), mid = x0 + step * (rows.length >> 1), yOf = v => top + (goal - v) * px, end = x0 + step * (rows.length - 1);
+  for (let n = 1, v; (v = goal - n * grid) > floor + 1e-6; n++) { seam(w, `M52 ${yOf(v)}H${end + 60}`); say(w, 40, yOf(v) + 6, short(v), 17, { to: 'end', wt: 600, tone: 'soft' }); }
+  say(w, 40, top + 6, short(goal), 17, { to: 'end', wt: 700 }); say(w, 56, 14, `목표 ${goal.toFixed(dot)}${unit} · ${DATA.words.trend}`, 17, { to: 'start', wt: 700 });
+  rows.forEach(([q, v], i) => {
+    const x = x0 + step * i, y = yOf(v), hot = i === rows.length - 1;
+    cord(w, x, top, x, y); const c = snip(w, 'low', 5200, x, y); w.paper.lastChild.firstChild.setAttribute('class', `cut cut-${hot ? 'use' : 'ad'}`);
+    say(w, x, y + c.mid + 9, short(v), short(v).length > 3 ? 22 : 25, { wt: 800, tone: 'pale' });
+    say(w, x, 572, q, 17, { wt: hot ? 800 : 600, tone: hot ? '' : 'soft' });
+  });
+  beam(w, 52, end + 60, top); cap(w, mid); cord(w, mid, 0, mid, top); knot(w, mid, top);
+  DATA.trendNotes.forEach(([big, head, line], i) => {
+    const y = 34 + i * 182; seam(w, `M1090 ${y}H1440`);
+    say(w, 1090, y + 60, big, 42, { to: 'start', wt: 800, tone: i ? '' : 'berry' }); say(w, 1090, y + 96, head, 20, { to: 'start', wt: 700 }); say(w, 1090, y + 126, line, 17, { to: 'start' });
+  });
+  hangShadow(w);
+})();
+
+(function payoff() {
+  const w = wall('art-payoff'), px = 8.2, L = 620, R = 850, high = 70, gap = 128, top = 70;
+  beam(w, L - 90, R + 90, 34); cap(w, 735); cord(w, 735, 0, 735, 34); knot(w, 735, 34);
+  say(w, L - 112, 40, DATA.words.payoff[0], 20, { to: 'end', wt: 700 }); say(w, R + 112, 40, DATA.words.payoff[1], 20, { to: 'start', wt: 700 }); say(w, 1440, 40, DATA.words.payoff[2], 17, { to: 'end', wt: 600, tone: 'soft' });
+  DATA.payoff.forEach(([kind, name, a, b], i) => {
+    const y = top + i * gap, up = i ? y - gap + high : 34;
+    [L - 40, R + 40].forEach(x => cord(w, x, up, x, y));
+    [[L - a * px, a], [R, b]].forEach(([x, v]) => { node('rect', { x, y, width: v * px, height: high, class: `cut cut-${kind}` }, w.paper); node('rect', { x, y, width: v * px, height: high, class: 'sheen' }, w.paper); });
+    const tone = kind === 'co' || kind === 'mem' ? '' : 'pale';
+    say(w, L - Math.min(a * px, 96) / 2, y + 45, a + '%', 28, { wt: 800, tone }); say(w, R + Math.min(b * px, 96) / 2, y + 45, b + '%', 28, { wt: 800, tone });
+    say(w, 735, y + 43, name, 21, { wt: 700 });
+    say(w, 1440, y + 48, (b / a).toFixed(1) + '배', 34, { to: 'end', wt: 800, tone: i ? '' : 'berry' });
+    if (i) seam(w, `M0 ${y - 29}H1440`);
+  });
+  hangShadow(w, 10, 12);
+})();
+
+(function cause() {
+  const w = wall('art-cause'), all = DATA.cause.reduce((s, r) => s + r[2], 0), leaf = ([kind, name, v], drop) => ({ kind, name, v, drop, wide: 150, foot: 64 }), leaves = (rows, drops) => rows.map((q, i) => leaf(q, drops[i % 2]));
+  /* 잎(use)으로 표시한 이유와 나머지를 두 묶음으로 나눈다 */
+  const main = DATA.cause.filter(q => q[0] === 'use'), rest = DATA.cause.filter(q => q[0] !== 'use');
+  const tree = { drop: 30, gap: 60, kids: [{ drop: 60, gap: 40, tag: DATA.words.cause[0], kids: leaves(main, [44, 74]) }, { drop: 130, gap: 40, tag: DATA.words.cause[1], kids: leaves(rest, [60, 34]) }] };
+  const u = fitScale(tree, 960, 578, 400), x = 1440 - tree.r;
+  cap(w, x);
+  hang(w, tree, x, 0, u, (n, px, y, c) => {
+    if (c) { const pale = n.kind === 'use' ? 'pale' : ''; say(w, px, y + c.mid + 10, String(n.v) + '명', 34, { wt: 800, tone: pale }); say(w, px, y + c.tall + 32, n.name, 21, { wt: 700 }); say(w, px, y + c.tall + 58, Math.round(n.v / all * 100) + '%', 19, { wt: 700, tone: n.kind === 'use' ? 'berry' : 'soft' }); }
+    else if (n.tag) say(w, px + 14, y - 16, `${n.tag} ${n.w}명`, 19, { to: 'start', wt: 700 });
+  });
+  hangShadow(w);
+})();
+
+(function options() {
+  const w = wall('art-options'), { plans, rows, pick } = DATA.options, xs = [420, 650, 880], top = 34, first = 106, pitch = 104, sums = plans.map((_, j) => rows.reduce((s, r) => s + r[1] * r[2][j] / 5, 0));
+  const pivot = xs.reduce((s, x, j) => s + x * sums[j], 0) / sums.reduce((a, b) => a + b, 0);
+  const second = plans.map((_, j) => j).filter(j => j !== pick).sort((a, b) => sums[b] - sums[a])[0];
+  BALANCE.push(Math.abs(xs.reduce((s, x, j) => s + (x - pivot) * sums[j], 0)));
+  cap(w, pivot); cord(w, pivot, 0, pivot, top);
+  say(w, 0, 80, DATA.words.options[0], 17, { to: 'start', wt: 600, tone: 'soft' }); say(w, 1080, 80, `${plans[pick][0]} ${DATA.words.options[1]}`, 17, { to: 'start', wt: 600, tone: 'soft' });
+  rows.forEach(([name, pts, sc, why], i) => {
+    const y = first + i * pitch; seam(w, `M0 ${y}H1440`);
+    say(w, 0, y + 46, name, 21, { to: 'start', wt: 700 }); say(w, 0, y + 74, `배점 ${pts}`, 17, { to: 'start', tone: 'soft' }); say(w, 1080, y + 60, why, 18, { to: 'start' });
+  });
+  seam(w, `M0 ${first + rows.length * pitch}H1440`);
+  plans.forEach(([p, note], j) => {
+    const x = xs[j], hot = j === pick, foot = first + rows.length * pitch;
+    cord(w, x, top, x, foot);
+    say(w, x + 14, 66, p, 22, { to: 'start', wt: 800, tone: hot ? 'berry' : '' }); say(w, x + 14, 90, note, 16, { to: 'start', wt: 600, tone: 'soft' });
+    rows.forEach(([, pts, sc], i) => { const v = pts * sc[j] / 5, y = first + i * pitch + pitch / 2, r = Math.sqrt(v * 118 / Math.PI); snip(w, hot ? 'use' : 'ad', v * 118, x, y - (hot ? CUTS.use(v * 118).tall / 2 : r)); say(w, x + r + 14, y + 7, `${v}점`, 20, { to: 'start', wt: 700 }); });
+    say(w, x, foot + 46, `${sums[j]}점`, hot ? 40 : 30, { wt: 800, tone: hot ? 'berry' : '' });
+  });
+  say(w, 0, first + rows.length * pitch + 42, DATA.words.options[2], 21, { to: 'start', wt: 700 }); say(w, 1080, first + rows.length * pitch + 42, `2위 ${plans[second][0]}과의 차이 ${sums[pick] - sums[second]}점`, 20, { to: 'start', wt: 700 });
+  beam(w, xs[0], xs[2], top); knot(w, pivot, top); hangShadow(w, 10, 12);
+})();
+
+(function allocation() {
+  const w = wall('art-allocation'), drops = { ad: [44, 236, 44], use: [40, 238, 62], co: [40, 216], mem: [44, 208] }, tuck = { ad: -42, use: -14, co: -46, mem: -20 };
+  const groups = DATA.budget.map((g, n) => ({ g, drop: [112, 78, 92, 126][n] ?? 110, gap: tuck[g.kind] ?? -20, kids: g.items.map(([name, v], i) => ({ v, name, kind: g.kind, drop: drops[g.kind]?.[i] ?? 44 + (i % 2) * 190, wide: 0, foot: 32 })) }));
+  groups.filter(t => t.g.kind === 'use' && t.kids.length === 3).forEach(t => { t.kids = [t.kids[1], t.kids[2], t.kids[0]]; t.kids.forEach((k, i) => { k.drop = drops.use[i]; }); });
+  const tree = groups.slice(0, -1).reduceRight((rest, t, n) => ({ drop: [24, 34, 28][n] ?? 26, gap: n > 1 ? 84 : 76, kids: [t, rest] }), groups[groups.length - 1]);
+  const u = fitScale(tree, 1440, 578, perTotal(6000)), x = tree.l + (1440 - tree.l - tree.r) / 2;
+  cap(w, x);
+  hang(w, tree, x, 0, u, (n, px, y, c) => {
+    if (c) { const pale = n.kind === 'ad' || n.kind === 'use' ? 'pale' : '', ring = n.kind === 'mem'; say(w, px, y + c.mid + (ring ? 6 : 9), one(n.v), ring ? 18 : 26, { wt: 800, tone: pale }); say(w, px, y + c.tall + 25, n.name, 18, { wt: 600 }); }
+    else if (n.g) { const hot = n.g.kind === 'use'; say(w, px + 13, y - 38, `${n.g.name} ${one(n.w)}${DATA.words.money}`, 20, { to: 'start', wt: 800, tone: hot ? 'berry' : '' }); say(w, px + 13, y - 15, `(${Math.round(n.w / total * 100)}%, ${signed(n.w - n.g.last)}${DATA.words.money})`, 16, { to: 'start', wt: 600, tone: 'soft' }); }
+  });
+  hangShadow(w);
+})();
+
+(function calendar() {
+  const w = wall('art-calendar'), { lanes, checks, key } = DATA.calendar, x0 = 250, mon = (1440 - x0) / 12, top = 44, high = 52, pitch = 76, first = 76, foot = first + lanes.length * pitch + 8;
+  for (let m = 0; m < 12; m++) say(w, x0 + mon * (m + 0.5), 24, `${m + 1}월`, 18, { wt: 600 });
+  checks.forEach(([m, day, head, line], i) => {
+    const x = x0 + mon * m, hot = i === key; cord(w, x, top, x, foot);
+    const c = snip(w, hot ? 'use' : 'ad', hot ? 2600 : 1500, x, foot); say(w, x + c.half + 14, foot + 22, `${day} ${head}`, 19, { to: 'start', wt: 800, tone: hot ? 'berry' : '' }); say(w, x + c.half + 14, foot + 48, line, 17, { to: 'start', wt: hot ? 700 : 500 });
+  });
+  say(w, 0, foot + 22, DATA.words.calendar[0], 20, { to: 'start', wt: 700 }); say(w, 0, foot + 48, DATA.words.calendar[1], 16, { to: 'start', tone: 'soft' });
+  lanes.forEach(([, , , a, b], i) => [x0 + mon * a + 17, x0 + mon * b - 17].forEach(q => cord(w, q, top, q, first + i * pitch)));
+  lanes.forEach(([kind, name, team, a, b, note], i) => {
+    const y = first + i * pitch, x = x0 + mon * a + 5, wide = mon * (b - a) - 10; seam(w, `M0 ${y + high + 12}H1440`);
+    node('rect', { x, y, width: wide, height: high, class: `cut cut-${kind}` }, w.paper); node('rect', { x, y, width: wide, height: high, class: 'sheen' }, w.paper);
+    say(w, x + 24, y + 33, note, 18, { to: 'start', wt: 700, tone: kind === 'ad' || kind === 'use' ? 'pale' : '' });
+    say(w, 0, y + 22, name, 20, { to: 'start', wt: 700 }); say(w, 0, y + 46, team, 16, { to: 'start', tone: 'soft' });
+  });
+  beam(w, x0, 1440, top); hangShadow(w, 8, 10);
+})();
+
+(function risk() {
+  const w = wall('art-risk'), u = 1500, col = 360, y = 64; let sum = 0;
+  DATA.risk.forEach(([q, down, up], i) => {
+    const mid = col * i + 170, span = 176, t = { drop: 0, span, kids: [{ v: down, kind: 'low', drop: 26 }, { v: up, kind: 'use', drop: 26 }] }; weigh(t, u);
+    const x = mid - span / 2 + t.pivot, net = up - down; sum += net; cap(w, x); cord(w, x, 0, x, y);
+    hang(w, t, x, y, u, (n, px, yy, c) => { if (!c) return; const inside = c.half > 33; say(w, px, y - 11, DATA.words.risk[n.kind === 'low' ? 0 : 1], 16, { wt: 600, tone: 'soft' }); say(w, px, inside ? yy + c.mid + 8 : yy + c.tall + 24, (n.kind === 'low' ? '−' : '+') + one(n.v), 23, { wt: 800, tone: inside && n.kind === 'use' ? 'pale' : '' }); });
+    if (i) seam(w, `M${col * i - 10} 24V380`);
+    say(w, mid - 160, 18, q, 20, { to: 'start', wt: 800 });
+    say(w, mid - 160, 316, DATA.words.risk[2], 17, { to: 'start', tone: 'soft' }); say(w, mid - 160, 350, signed(net) + DATA.words.money, 27, { to: 'start', wt: 800 });
+    say(w, mid + 160, 316, DATA.words.risk[3], 17, { to: 'end', tone: 'soft' }); say(w, mid + 160, 350, signed(sum) + DATA.words.money, 27, { to: 'end', wt: 800, tone: i === 3 ? 'berry' : '' });
+  });
+  hangShadow(w, 10, 12);
+})();
+
+(function close() {
+  const w = wall('art-close'), [a, b, c] = DATA.crew.map(([kind, name, v, lines], i) => ({ kind, name, v, lines, drop: [120, 90, 70][i], wide: 290 }));
+  const tree = { drop: 84, span: 470, kids: [a, { drop: 236, span: 310, kids: [b, c] }] };
+  /* 전체 인원이 차지하는 넓이와 왼쪽 끝(x 635)을 고정한다 */
+  const u = 108000 / DATA.crew.reduce((s, q) => s + q[2], 0); weigh(tree, u); hang(w, tree, 635 + tree.l, -8, u, (n, x, y, s) => {
+    if (!s) return; const ring = n.kind === 'mem';
+    say(w, x, y + s.mid + (ring ? 11 : 18), n.v + '명', ring ? 32 : 52, { wt: 800, tone: ring ? '' : 'pale' });
+    say(w, x, y + s.tall + 36, n.name, 24, { wt: 800 }); n.lines.forEach((l, i) => say(w, x, y + s.tall + 66 + i * 26, l, 17, { wt: i ? 700 : 500 }));
+  });
+  hangShadow(w, 22, 24);
+})();
+
+/* 장 넘김: 화살표, 스페이스, PageUp과 PageDown, Home과 End, 무대 좌우 누르기 */
+(function pager() {
+  const stage = document.querySelector('.sl-frame'), pages = Array.from(stage.querySelectorAll('.slide'));
+  const last = pages.length - 1, typing = 'input, textarea, select, [contenteditable="true"]';
+  let at = 0;
+  window.showSlide = n => { at = Math.min(last, Math.max(0, n)); pages.forEach((p, k) => p.classList.toggle('active', k === at)); };
+  const jump = { ArrowRight: () => at + 1, ArrowDown: () => at + 1, PageDown: () => at + 1, ' ': () => at + 1, ArrowLeft: () => at - 1, ArrowUp: () => at - 1, PageUp: () => at - 1, Home: () => 0, End: () => last };
+  document.addEventListener('keydown', ev => {
+    if (!jump[ev.key] || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest?.(typing)) return;
+    if (ev.key === ' ' && ev.target.closest?.('button, a')) return;
+    ev.preventDefault(); window.showSlide(jump[ev.key]());
+  });
+  stage.addEventListener('click', ev => {
+    if (ev.target.closest('.sl-fs, a, button, [role="button"], ' + typing)) return;
+    const box = stage.getBoundingClientRect(); window.showSlide(at + (ev.clientX > box.left + box.width / 2 ? 1 : -1));
+  });
+})();
+</script>
+<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
+  <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <span class="sl-nav-count" aria-live="polite"><span class="sl-nav-cur">1</span> / <span class="sl-nav-total">1</span></span>
+  <button class="sl-nav-btn sl-nav-next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+  <span class="sl-nav-div" aria-hidden="true"></span>
+  <button class="sl-nav-btn sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
+  @media screen {
+    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+    html.sl-black body::before, html.sl-black body::after { display: none !important; }
+  }
+  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+  .sl-nav-btn:focus { outline: none; }
+  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
+     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
+  @media screen {
+    html.sl-pending .sl-frame { visibility: hidden; }
+    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+  }
+  @media print { .sl-cell { display: contents !important; } .sl-nav { display: none !important; } }
+</style>
+<script>
+(function () {
+  var d = document, root = d.documentElement, W = window;
+  var bar = d.querySelector('.sl-nav');
+  var frame = d.querySelector('.sl-frame');
+  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+
+  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
+  if (frame) {
+    var cs = getComputedStyle(d.body);
+    var bg = cs.backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+      frame.style.backgroundImage = cs.backgroundImage;
+      frame.style.backgroundSize = cs.backgroundSize;
+      frame.style.backgroundRepeat = cs.backgroundRepeat;
+      frame.style.backgroundPosition = cs.backgroundPosition;
+    }
+    root.classList.add('sl-black');
+  }
+
+  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
+  var C = W.SL_SCROLL || {};
+  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
+  if (canScroll) root.classList.add('sl-pending');
+
+  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
+  function slides() {
+    var scope = frame || d;
+    var all = scope.querySelectorAll(C.slides || '.slide');
+    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+  }
+  function shown(el) {
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+  }
+  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+
+  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
+  function presIndex() {
+    var l = slides(), i;
+    if (C.current) return clamp(C.current(), l.length);
+    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+    return 0;
+  }
+  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+  function presGo(i) {
+    if (C.go) return C.go(i);
+    if (typeof W.showSlide === 'function') return W.showSlide(i);
+    var n = slides().length, k;
+    for (k = 0; k < n; k++) key('ArrowLeft', 37);
+    for (k = 0; k < i; k++) key('ArrowRight', 39);
+  }
+
+  /* ===== 스크롤 모드 ===== */
+  function mark(s, on) {
+    if (act) s.classList.toggle(act, on);
+    s.classList.toggle('sl-seen', on);
+  }
+  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
+  function reveal(k) {
+    if (seen[k]) return;
+    seen[k] = true;
+    var s = list[k];
+    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+    if (fn) {
+      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
+      var els = [];
+      list.forEach(function (el, j) {
+        els.push(el);
+        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+      });
+      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+      var y = W.scrollY, url = location.href;
+      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
+      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+      els.forEach(function (el, j) {
+        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+      });
+      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+      if (W.scrollY !== y) W.scrollTo(0, y);
+    }
+    mark(s, true);
+  }
+  function onIO(entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+    });
+  }
+  function scrollCur() {
+    var n = cells.length;
+    if (!n) return 0;
+    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+    var h = cells[0].getBoundingClientRect().height;
+    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+    return c;
+  }
+  function toCell(i, smooth) {
+    var c = cells[clamp(i, cells.length)];
+    if (!c) return;
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function enterScroll(i) {
+    if (scrollOn || !canScroll) return;
+    list = slides();
+    if (!list.length) return;
+    scrollOn = true;
+    if (seen.length !== list.length) seen = list.map(function () { return false; });
+    i = clamp(i, list.length);
+    seen[i] = true;
+    cells = list.map(function (s) {
+      var c = d.createElement('div');
+      c.className = 'sl-cell';
+      if (cellBg) c.style.cssText = cellBg;
+      s.parentNode.insertBefore(c, s);
+      c.appendChild(s);
+      return c;
+    });
+    root.classList.add('sl-scroll');
+    list.forEach(function (s, k) { mark(s, seen[k]); });
+    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+    cells.forEach(function (c) { io.observe(c); });
+    toCell(i, false);
+    cur = i;
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function leaveScroll() {
+    if (!scrollOn) return;
+    var i = scrollCur();
+    io.disconnect();
+    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+    cells = [];
+    scrollOn = false;
+    root.classList.remove('sl-scroll');
+    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+    W.scrollTo(0, 0);
+    presGo(i);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function scrollStep(dir) {
+    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+    aim = clamp(base + dir, cells.length);
+    aimAt = Date.now();
+    toCell(aim, true);
+  }
+  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+
+  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
+  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+  guard('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key;
+    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+    e.stopImmediatePropagation();
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+  });
+  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
+  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+  });
+  guard('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+    var go = t.closest('[data-go]');
+    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+  });
+
+  function sync() {
+    var l = scrollOn ? list : slides(), c = 0;
+    if (scrollOn) c = cur;
+    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+    curEl.textContent = l.length ? c + 1 : 0;
+    totalEl.textContent = l.length;
+    prevBtn.disabled = c <= 0;
+    nextBtn.disabled = c >= l.length - 1;
+  }
+  function step(dir) {
+    if (scrollOn) { scrollStep(dir); return; }
+    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+    setTimeout(sync, 60); setTimeout(sync, 400);
+  }
+  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
+  function toggleFs() {
+    if (!hasFsApi) {
+      if (!canScroll) return;
+      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+      root.classList.toggle('sl-fake', fake);
+      return;
+    }
+    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+  function onFs() {
+    if (isFs()) leaveScroll();
+    else if (!fake) enterScroll(presIndex());
+  }
+  d.addEventListener('fullscreenchange', onFs);
+  d.addEventListener('webkitfullscreenchange', onFs);
+  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+
+  var timer = null;
+  function show() {
+    sync();
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  d.addEventListener('mousemove', show, { passive: true });
+  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+  d.addEventListener('keydown', function (e) {
+    setTimeout(sync, 60); setTimeout(sync, 400);
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'Escape' && fake) toggleFs();
+  });
+  var ticking = 0;
+  W.addEventListener('scroll', function () {
+    if (!scrollOn || ticking) return;
+    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+  }, { passive: true });
+  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
+  var pending = 0;
+  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+  d.addEventListener('transitionend', later, true);
+  W.addEventListener('load', sync);
+
+  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
+  function start() {
+    list = slides();
+    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+    if (canScroll && !isFs()) {
+      var fc = getComputedStyle(frame);
+      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+      enterScroll(h ? h - 1 : presIndex());
+    }
+    root.classList.remove('sl-pending');
+    sync();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+</body>
+</html>
