@@ -1,5 +1,5 @@
 /** 차트 한 장의 틀. 결론을 맨 위에 크게 적고, 제목과 단위는 그 위에 작게 둔다. */
-import { K, box, esc, line, uniq, wrap } from './kit.mjs';
+import { K, box, esc, line, say, textWidth, uniq, wrap } from './kit.mjs';
 
 /** 색은 모두 여기 있는 변수로 바꾼다. 템플릿에 맞출 때도 이 변수만 덮어쓴다. */
 export const CSS = `
@@ -8,6 +8,8 @@ export const CSS = `
 @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
 .sc { --sc-paper: #FFFDF8; --sc-ink: #1F1B1C; --sc-sub: #665D57; --sc-edge: #8C7D68; --sc-sand: #EADFC7; --sc-cross: #D3C6AC; --sc-red: #CF331F; --sc-on-red: #FFFFFF; --sc-rose: #F7D4C8; --sc-gold: #F8BF41; --sc-on-gold: #1F1B1C; --sc-s1: #FBEDE2; --sc-s2: #F4C9B4; --sc-s3: #EA9C81; --sc-s4: #DE6E52; --sc-s5: #A92415; --sc-on-step: #1F1B1C;
   box-sizing: border-box; display: flex; flex-direction: column; height: 100%; padding: 20px 24px 14px; background: var(--sc-paper); color: var(--sc-ink); font-family: "Pretendard Variable", Pretendard, "SL Malgun", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break: keep-all; position: relative; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.sc:lang(ja) { font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif; word-break: normal; }
+.sc:lang(zh) { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; word-break: normal; }
 .sc.is-dark { --sc-paper: #1B1718; --sc-ink: #F6EFE2; --sc-sub: #BDB0A2; --sc-edge: #96866F; --sc-sand: #4A4034; --sc-cross: #4D443A; --sc-red: #FF6B50; --sc-on-red: #1B1718; --sc-rose: #5B2A20; --sc-gold: #F8BF41; --sc-on-gold: #1F1B1C; --sc-s1: #3A2822; --sc-s2: #5F3327; --sc-s3: #8E4130; --sc-s4: #C7533B; --sc-s5: #FF8A70; --sc-on-step: #F6EFE2; }
 .sc p { margin: 0; text-wrap: pretty; }
 .sc .sc-topic { font-size: 13px; line-height: 1.5; font-weight: 400; color: var(--sc-sub); }
@@ -71,11 +73,12 @@ export function tune(root) {
 
 /** 칸 하나에 차트를 그리고, 칸의 크기가 바뀌면 다시 그린다. draw는 이 차트를 그리는 함수다. */
 export function mount(host, spec, draw, { height, dark = false } = {}) {
-  const card = spec.card, o = spec.options ?? {}, keep = s => esc(s).replace(/([억만천]) (?=원)/g, '$1\u00a0').replace(/([%)])(?=[가-힣])/g, '$1\u2060'), say = keep(card?.takeaway), key = keep(card?.key);
+  const card = spec.card, o = spec.options ?? {}, keep = s => esc(s).replace(/([억만천]) (?=원)/g, '$1\u00a0').replace(/([%)])(?=[가-힣])/g, '$1\u2060'), head = keep(card?.takeaway), key = keep(card?.key);
+  say.words = spec.words; say.left = new Set();
   host.innerHTML = `<div class="sc${dark ? ' is-dark' : ''}${card ? '' : ' is-bare'}"${height ? ` style="height:${height}px"` : ''}>
-${card ? `<p class="sc-topic"><b>${esc(card.title)}</b>${keep(card.subtitle)}</p><p class="sc-say">${key ? say.replace(key, `<em>${key}</em>`) : say}</p>` : ''}
+${card ? `<p class="sc-topic"><b>${esc(card.title)}</b>${keep(card.subtitle)}</p><p class="sc-say">${key ? head.replace(key, `<em>${key}</em>`) : head}</p>` : ''}
 <div class="sc-key"></div><div class="sc-plot"></div>
-${card ? `<p class="sc-from">출처: ${esc(card.source || '확인 필요')}${card.note ? `. ${esc(card.note)}` : ''}</p>` : ''}</div>`;
+${card ? `<p class="sc-from">${esc('출처')}: ${esc(card.source || '확인 필요')}${card.note ? `. ${esc(card.note)}` : ''}</p>` : ''}</div>`;
   // 숫자 칸의 빈 글자와 자리표시 글자는 빈 값으로, 쉼표가 든 숫자는 숫자로 읽는다
   const loss = v => String(v).replace(/^\s*(?:[△▲−–]\s*([\d,.]+)|\(\s*([\d,.]+)\s*\))\s*$/, '-$1$2'), plain = { test: v => /^\s*[-+]?[\d,]+(\.\d+)?\s*$/.test(loss(v)) }, void0 = /^\s*(-|–|—|N\/A|미정|자료 없음|)\s*$/i, enc = spec.encoding ?? {}, values = ['value', 'size', 'low', 'high', 'base', 'actual', 'target', 'fixed', 'price', 'variable', 'plan', 'rate', 'rank', 'lon', 'lat', ...(enc.value ? [] : ['y'])].flatMap(k => enc[k] ?? []);
   const digits = new Set(spec.data.flatMap(r => Object.keys(r).filter(k => typeof r[k] === 'number')).concat(values.filter(k => spec.data.every(r => typeof r[k] !== 'string' || plain.test(r[k]) || void0.test(r[k])))));
@@ -99,6 +102,7 @@ ${card ? `<p class="sc-from">출처: ${esc(card.source || '확인 필요')}${car
       if (++spent > 12) return;
       last = size;
       wrap.cut = [];
+      say.words = spec.words; textWidth.face = getComputedStyle(root).fontFamily;
       const inner = draw({ w, h, rows, e: spec.encoding ?? {}, o, u: o.unit ?? '', key: (...list) => keys.push(...list.filter(Boolean)), room: px => { need = Math.max(need, px); } });
       if (/NaN|Infinity/.test(inner.replace(/data-tip="[^"]*"|>[^<]*</g, ''))) throw new Error('숫자 칸에 글자가 있거나 계산할 수 없는 값이 있습니다. 쉼표와 단위를 빼고 숫자만 적어 주세요.');
       // 좁아서 줄여 적은 이름은 범례에 온전히 적는다. 손으로 두드리지 않아도 읽힌다.
@@ -113,7 +117,7 @@ ${card ? `<p class="sc-from">출처: ${esc(card.source || '확인 필요')}${car
       if (card && w < 480 && plot.clientHeight < Math.min(need, 1400) - 2) host.style.minHeight = `${Math.ceil(host.clientHeight + Math.min(need, 1400) - plot.clientHeight)}px`;
     }
   };
-  try { paint(); } catch (error) { plot.textContent = error.message; throw error; }
+  try { paint(); if (spec.words && say.left?.size) console.warn(`words에 없는 말: ${JSON.stringify([...say.left])}`); } catch (error) { plot.textContent = error.message; throw error; }
   const watch = new ResizeObserver(paint);
   watch.observe(plot);
   // 글꼴이 늦게 도착하면 글자 폭이 달라지므로 다시 재어 그린다

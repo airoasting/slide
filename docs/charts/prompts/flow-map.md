@@ -2,10 +2,10 @@
 
 아래 완성 HTML과 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
 
-- 쓰임: 결론이 되는 흐름만 물량만큼 차선을 깔고 나머지는 선 하나로 합쳐, 차선을 세어 읽는 지도
+- 쓰임: 물량만큼 차선을 깔아 방향을 보이고, 옆 목록에 같은 자로 잰 길이를 붙여 크기를 비교하는 지도
 - 잘 맞는 경우: 공장에서 물류센터로 가는 물량처럼 어디서 어디로 얼마나 가는지가 중요할 때 잘 맞습니다.
 - 맞지 않는 경우: 양만 중요하고 자리에 뜻이 없을 때는 맞지 않습니다. 이때는 생키 다이어그램이나 코드 다이어그램이 낫습니다.
-- 엑셀 기본 차트와 다른 점: 물량만큼 차선을 나란히 깔아, 굵기를 짐작하지 않고 차선을 센다. 누가 물으면 이대로 답한다.
+- 엑셀 기본 차트와 다른 점: 물량만큼 차선을 나란히 깔고, 거리에 속지 않게 목록에도 같은 자로 잰 길이를 붙인다. 누가 물으면 이대로 답한다.
 
 ## 내 데이터의 모양
 
@@ -18,7 +18,7 @@
 ## 만드는 법
 
 - 결과는 그대로 열리는 HTML 파일 하나다. 외부 스크립트, 외부 스타일, 차트 라이브러리를 쓰지 않는다.
-- 부록의 완성 HTML을 옮기고 spec과 head의 title만 내 데이터로 바꾼다. "그리는 코드"와 style은 줄이거나 고치지 않는다(슬라이드에 넣을 때, 색을 바꿀 때, 음수가 있을 때만 아래 안내대로 바꾼다). 눈금, 비율, 라벨 자리, 화면 크기에 맞춘 배치는 코드가 계산한다.
+- 부록의 완성 HTML을 옮기고 spec과 head의 title만 내 데이터로 바꾼다. "그리는 코드"와 style은 줄이거나 고치지 않는다(언어는 words와 lang으로 바꾸고, 슬라이드에 넣을 때, 색을 바꿀 때, 음수가 있을 때만 아래 안내대로 바꾼다). 눈금, 비율, 라벨 자리, 화면 크기에 맞춘 배치는 코드가 계산한다.
 - 데이터의 필드 이름을 바꾸면 encoding도 함께 바꾼다. 지금은 source는 출발, target은 도착, value는 물량이다.
 - 단위는 options.unit에 적는다. highlight에는 예시와 같은 종류의 이름(항목이면 항목, 계열이면 계열)을 데이터와 똑같이 적는다. 결론이 전체 합계나 추세라면 거기에 가장 크게 영향을 준 이름을 고른다.
 - places에 출발지와 도착지의 [경도, 위도]를 적고 highlight에 강조할 [출발, 도착] 짝을 적는다. 강조한 흐름만 차선으로 그려지고 나머지는 선 하나로 합쳐진다. 위경도를 모르는 곳은 지어내지 말고 나에게 묻는다.
@@ -66,6 +66,31 @@
 - 회사 색이 노란색에 가까우면 기준선 색 --sc-gold를 다른 색으로 바꿔 서로 뚜렷이 다르게 한다. 색은 결론 하나에만 쓰고 항목마다 다른 색을 칠하지 않는다.
 - 흑백으로 인쇄해도 빗금, 연한 면, 진한 면, 검정으로 구별된다. 인쇄할 때는 브라우저의 "배경 그래픽"을 켜라고 알려 준다.
 
+## 언어
+
+- 결과물은 내가 이 글과 데이터에 쓴 언어로 만든다. 언어를 따로 말하면 그것을 따른다. 이 안내가 한국어라는 이유로 한국어로 만들지 않는다. 내 데이터와 하고 싶은 말이 비어 있거나 한국어면 한국어로 만들고 아래 규칙은 건너뛴다.
+- 한국어가 아니면 card, 항목 이름, 단위, options의 글을 모두 그 언어로 옮기고, 필드 이름을 옮기면 encoding도 똑같이 맞추고, html의 lang(en, ja, zh-Hans 등)과 title도 바꾼다. 사람과 회사의 이름은 알려진 표기가 없으면 그대로 옮겨 적고 답변에 알린다.
+- 그리는 코드가 만드는 한글은 코드를 고치지 말고 spec 맨 앞에 words를 넣어 바꾼다. 왼쪽은 한글, 오른쪽은 옮긴 글이다. {}는 숫자나 이름이 들어가는 자리이고, 순서가 바뀌면 {1}, {2}로 적는다. 예: words: { "{}까지": "to {}", "{}이 {}보다 큼": "{1} exceeds {2}", "%p": "pp" }. 아래 말을 모두 옮겨 넣는다. 조사만 다른 말은 이름의 받침에 따라 둘 다 나오므로 모두 넣는다.
+  - {} {}의 {}%
+  - {}에서 {}
+  - {}의 {}%
+  - 광주
+  - 대전
+  - 도착
+  - 부산
+  - 울릉도와 독도
+  - 줄여 적은 이름: {}아산, {}용인, {}김포, {}대전, {}광주, {}창원, {}부산, {}칠곡, {} {}의 {}%, {}, {}, {}, {}, {}, {}, {}, {}
+  - 차선 하나가 {}, 남는 양은 가는 차선
+  - 출발
+  - 출처
+- 이 밖에 그리는 코드 안의 따옴표에 든 한글(자료 없음, 확인 필요, 목표, 평균, 기타 등)도 내 데이터에서 나올 만하면 words에 더한다. 완성 HTML을 열어 볼 수 있으면 브라우저 콘솔의 "words에 없는 말"이 비었는지 보고, 남은 말을 더한다.
+- 시점은 2026-09나 2026-09-01처럼 적고 words에 "{}월", "{}월 {}일"을 그 언어의 표기로 넣는다. 영어는 "1월": "Jan", "1월 {}일": "Jan {}"부터 "12월": "Dec", "12월 {}일": "Dec {}"까지 달마다 따로 넣는다. "'{}.{}월"이 목록에 있으면 "'{}.1월": "Jan '{}"처럼 넣는다.
+- 글꼴은 코드가 lang을 보고 고른다. 일본어는 "Noto Sans JP", 중국어 간체는 "Noto Sans SC"가 앞에 서고 시스템 글꼴이 뒤를 받친다. Pretendard에는 이 언어의 한자가 없으니 앞에 두지 않는다. 바깥 글꼴 파일은 불러오지 않는다.
+- 억, 만을 million, billion, 億, 万으로 바꿀 때는 값도 다시 계산한다. 1억은 100 million(0.1 billion)이고 1億이다. 12.6억 원은 ₩1,260M이나 ₩1.26B이고(한 차트에서는 하나만 쓴다) 일본어로는 12.6億ウォン이다. data의 값, goal과 기준값, 결론과 부제의 숫자를 모두 같은 단위로 맞춘다. 눈금은 코드가 이 값으로 다시 매긴다. 통화는 내가 환산을 청하지 않으면 바꾸지 않는다.
+- unit은 숫자 뒤에 붙는다. 영어 단위는 " hours"처럼 앞에 빈칸을 넣고, 숫자 앞에 놓을 기호는 "₩{}M"처럼 {}로 자리를 적는다.
+- 영어는 한국어보다 길다. 글자 크기를 줄이지 말고 문구를 줄인다. 항목 이름은 16자, 범례는 30자, 결론은 80자 안팎으로 쓴다. 일본어와 중국어는 항목 이름 10자, 결론 35자 안팎으로 쓰고, 숫자가 줄 끝에서 갈라지지 않게 words의 옮긴 글에서 마디 사이에 빈칸을 둔다.
+- 영어 결론은 동사가 있는 한 문장으로, 일본어 결론은 체언이나 "～した" 꼴로 끝낸다. "~함"으로 끝내라는 규칙은 한국어에만 적용한다.
+
 ## 데이터가 없을 때
 
 이 글 끝에 내 데이터가 없으면 되묻기 전에, 예시 데이터로 부록과 같은 차트를 먼저 그린다. 그다음 어떤 항목과 값을 주면 되는지 두세 줄로 알려 준다.
@@ -87,6 +112,8 @@ body { margin: 0; padding: clamp(0px, 3vw, 32px); background: #fff; }
 @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
 .sc { --sc-paper: #FFFDF8; --sc-ink: #1F1B1C; --sc-sub: #665D57; --sc-edge: #8C7D68; --sc-sand: #EADFC7; --sc-cross: #D3C6AC; --sc-red: #CF331F; --sc-on-red: #FFFFFF; --sc-rose: #F7D4C8; --sc-gold: #F8BF41; --sc-on-gold: #1F1B1C; --sc-s1: #FBEDE2; --sc-s2: #F4C9B4; --sc-s3: #EA9C81; --sc-s4: #DE6E52; --sc-s5: #A92415; --sc-on-step: #1F1B1C;
   box-sizing: border-box; display: flex; flex-direction: column; height: 100%; padding: 20px 24px 14px; background: var(--sc-paper); color: var(--sc-ink); font-family: "Pretendard Variable", Pretendard, "SL Malgun", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break: keep-all; position: relative; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.sc:lang(ja) { font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif; word-break: normal; }
+.sc:lang(zh) { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; word-break: normal; }
 .sc p { margin: 0; text-wrap: pretty; }
 .sc .sc-topic { font-size: 13px; line-height: 1.5; font-weight: 400; color: var(--sc-sub); }
 .sc .sc-topic b { font-size: inherit; color: var(--sc-ink); font-weight: 700; margin-right: 8px; }
@@ -144,7 +171,7 @@ function box(x, y, w, h, tone = 'sand', label = '') {
 function crosses(xs, ys) {
   return `<path d="${xs.flatMap(x => ys.map(y => `M${(x - 4).toFixed(1)} ${y.toFixed(1)}h8m-4 -4v8`)).join('')}" stroke="${K.cross}" fill="none"/>`;
 }
-function esc(s) { return String(s ?? '').replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m]); }
+function esc(s) { const t = say(s); if (say.words && /[가-힣]/.test(t) && !say.bits?.has(t)) (say.left ??= new Set()).add(t); return t.replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m]); }
 function filled(c, fields, name, why = '') {
   const gone = c.rows.filter(r => fields.some(f => r[f] == null)), names = uniq(gone.map(r => r[name]).filter(v => v != null));
   if (gone.length === c.rows.length) throw new Error('자료 없음: 그릴 값이 하나도 없습니다.');
@@ -160,9 +187,9 @@ function line(x1, y1, x2, y2, color = K.ink, width = 1, dash = '') {
 function minus(a, b) { return a == null || b == null ? null : a - b; }
 function num(v, unit = '', digits, fixed = false) {
   if (v == null || v === '' || Number.isNaN(+v)) return '자료 없음';
-  return (+v).toLocaleString('ko-KR', { maximumFractionDigits: digits ?? precision(v), minimumFractionDigits: fixed ? digits : 0 }).replace(/^-0$/, '0') + unit;
+  return (+v).toLocaleString('ko-KR', { maximumFractionDigits: digits ?? precision(v), minimumFractionDigits: fixed ? digits : 0 }).replace(/^-0$/, '0').replace(/^(-?)(.*)$/, (_, sign, n) => sign + (unit.includes('{}') ? unit.replace('{}', () => n) : n + unit));
 }
-function other(name) { return /^(기타|그 밖|그 외|나머지)/.test(String(name)); }
+function other(name) { return /^(기타|그 밖|그 외|나머지|others?\b|その他|其他)/i.test(String(name)); }
 function part(c, v, all) { return c.u === '%' && Math.abs(all - 100) <= 3 ? v : v / all * 100; }
 function percent(v) { return num(v, '%', [0, 50, 100].some(t => Math.abs(v - t) > 1e-9 && Math.abs(v - t) < .5) ? 1 : 0); }
 function pile(x, y, v, unit, cell, tone, label, cols) {
@@ -193,6 +220,25 @@ function ruler(x1, y1, x2, y2, s, width) {
   const x = flat ? Math.max(x1, x2) - w : Math.max(0, Math.min(width - w, x1 - w / 2)), y = flat ? y1 - 24 : Math.min(y1, y2) - 10;
   return band + `<rect x="${x.toFixed(1)}" y="${(y - (flat ? 0 : 11)).toFixed(1)}" width="${w.toFixed(1)}" height="21" fill="${K.gold}" stroke="${K.ink}"/>` + text(x + w / 2, y + (flat ? 10.5 : -.5), s, { size: 12, weight: 700, at: 'middle', fill: 'var(--sc-on-gold)' });
 }
+function say(s) {
+  s = String(s ?? '').replace(/\{\}/g, '');
+  const words = say.words, pp = words?.['%p'];
+  const last = t => pp ? t.split('%p').join(pp) : t; // %p는 다른 말을 다 옮긴 뒤에 바꾼다
+  if (!words || !/[가-힣]/.test(s)) return last(s);
+  if (s.includes('|')) return s.split('|').map(say).join('|');
+  if (say.from !== words) {
+    say.from = words; say.memo = new Map();
+    say.rules = Object.keys(words).filter(k => k.includes('{}')).sort((a, b) => b.replace(/\{\}/g, '').length - a.replace(/\{\}/g, '').length).map(k => [new RegExp(`^${k.split('{}').map(q => q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.+?)')}$`), words[k]]);
+    say.plain = Object.keys(words).filter(k => !k.includes('{}')).sort((a, b) => b.length - a.length);
+  }
+  if (say.memo.has(s)) return say.memo.get(s);
+  let out = words[s];
+  if (out == null) for (const [rule, to] of say.rules) { const m = s.match(rule); if (m) { let n = 0; out = to.replace(/\{(\d?)\}/g, (_, k) => say(m[k || ++n])); break; } }
+  out ??= say.plain.reduce((t, k) => t.split(k).join(words[k]), s);
+  out = last(out);
+  say.memo.set(s, out);
+  return out;
+}
 function scale(a, b, from, to) { return v => from + (v - a) / (b - a || 1) * (to - from); }
 function shape(list, tone, label = '', width = 1) {
   return `<path d="${points(list, true)}" fill="${K[tone] ?? tone}" stroke="${tone === 'red' ? K.red : K.edge}" stroke-width="${width}" stroke-linejoin="round"${tip(label)}/>`;
@@ -205,8 +251,8 @@ function text(x, y, s, { size = 13, weight = 500, at = 'start', fill = K.ink, ha
 }
 function textWidth(s, size = 13, weight = 600) {
   const pen = textWidth.pen ??= document.createElement('canvas').getContext('2d');
-  pen.font = `${weight} ${size}px "Pretendard Variable", Pretendard, "SL Malgun", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif`;
-  return pen.measureText(String(s)).width;
+  pen.font = `${weight} ${size}px ${textWidth.face ?? '"Pretendard Variable", Pretendard, "SL Malgun", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'}`;
+  return pen.measureText(say(s)).width;
 }
 function tickText(marks, at, y, say, width, low = 0) {
   const long = Math.max(...marks.map(m => textWidth(say(m), 12, 500))) + 8, gapX = marks.length > 1 ? Math.abs(at(marks[1]) - at(marks[0])) : Infinity, every = Math.max(1, Math.ceil(long / (gapX || 1)));
@@ -224,6 +270,7 @@ function tip(s) { return s ? ` data-tip="${esc(s)}"` : ''; }
 function total(list) { return list.reduce((a, b) => a + (+b || 0), 0); }
 function uniq(list) { return [...new Set(list)]; }
 function wrap(s, width, size = 13, weight = 600, max = 2) {
+  s = say(s);
   const out = [''];
   for (const word of String(s).split(' ')) {
     const last = out.at(-1), next = last ? last + ' ' + word : word;
@@ -241,6 +288,7 @@ function wrap(s, width, size = 13, weight = 600, max = 2) {
     if (piece.length === 1 && up?.length > 3 && word.endsWith(up + piece)) { out[out.length - 2] = up.slice(0, -1); piece = up.at(-1) + piece; }
     out[out.length - 1] = piece;
   }
+  if (say.words && /[가-힣]/.test(s)) { (say.left ??= new Set()).add(s); out.forEach(q => q !== s && (say.bits ??= new Set()).add(q)); }
   if (out.length <= max) return out;
   const cut = out.slice(0, max);
   let end = cut[max - 1];
@@ -252,7 +300,8 @@ function wrap(s, width, size = 13, weight = 600, max = 2) {
 }
 const ISLETS = [[130.87,37.5],[131.87,37.24]];
 const KOREA = {"서울":[[[127.12,37.55],[127.19,37.54],[127.14,37.46],[126.96,37.43],[126.79,37.55],[127.05,37.68]]],"부산":[[[128.96,35.13],[129.07,35.27],[129.2,35.16],[129,35.05]]],"대구":[[[128.74,35.85],[128.56,35.77],[128.47,35.85],[128.53,35.97],[128.69,36.01]]],"인천":[[[126.6,37.55],[126.76,37.51],[126.72,37.38],[126.61,37.38]],[[126.56,37.51],[126.44,37.42],[126.36,37.47]]],"대전":[[[127.48,36.38],[127.32,36.23],[127.22,36.46],[127.35,36.48]]],"울산":[[[129.27,35.32],[129,35.47],[129.01,35.58],[129.18,35.68],[129.46,35.61]]],"세종":[[[127.22,36.46],[127.06,36.46],[127.08,36.64],[127.25,36.65],[127.21,36.54],[127.36,36.54],[127.35,36.48]]],"경기":[[[126.97,38.21],[127.18,38.07],[127.31,38.14],[127.63,37.88],[127.54,37.61],[127.83,37.51],[127.61,37.13],[127.26,36.88],[126.96,36.91],[127.04,36.99],[126.91,36.93],[126.82,37],[126.91,37.01],[126.89,37.1],[126.75,37.05],[126.87,37.18],[126.67,37.16],[126.67,37.26],[126.87,37.27],[126.72,37.38],[126.76,37.51],[126.6,37.55],[126.53,37.77],[126.75,37.64],[126.67,37.94]],[[127.12,37.55],[127.05,37.68],[126.79,37.55],[126.96,37.43],[127.14,37.46],[127.19,37.54]],[[126.51,37.6],[126.37,37.63],[126.41,37.82],[126.52,37.77]]],"강원":[[[129.42,36.62],[129.28,36.63],[129.29,36.82],[129.1,36.92],[129.18,37.02],[128.8,37.09],[128.76,37],[128.65,37.02],[128.19,37.2],[127.61,37.13],[127.83,37.51],[127.54,37.61],[127.63,37.88],[127.31,38.14],[127.18,38.07],[126.97,38.21],[127.16,38.31],[128.11,38.32],[128.37,38.62],[128.64,38.13],[129.33,37.28],[129.43,37.06]]],"충북":[[[127.61,37.13],[128.19,37.2],[128.65,37.02],[128.43,36.79],[128.06,36.78],[128.06,36.68],[127.95,36.7],[127.79,36.57],[127.89,36.48],[127.84,36.25],[128.03,36.16],[127.88,36.01],[127.62,36.03],[127.47,36.2],[127.48,36.38],[127.35,36.48],[127.36,36.54],[127.21,36.54],[127.25,36.65],[127.34,36.77],[127.26,36.88]]],"충남":[[[126.41,36.46],[126.34,36.44],[126.34,36.6]],[[126.96,36.91],[127.26,36.88],[127.34,36.77],[127.25,36.65],[127.08,36.64],[127.06,36.46],[127.22,36.46],[127.32,36.23],[127.48,36.38],[127.47,36.2],[127.62,36.03],[127.43,35.99],[127.31,36.12],[127.11,36.06],[127.06,36.13],[126.81,36.05],[126.69,36],[126.49,36.13],[126.6,36.17],[126.5,36.42],[126.62,36.47],[126.5,36.45],[126.48,36.75],[126.42,36.61],[126.34,36.74],[126.3,36.58],[126.27,36.72],[126.18,36.67],[126.13,36.76],[126.31,36.97],[126.28,36.8],[126.36,36.79],[126.42,36.92],[126.35,37],[126.44,37],[126.48,36.84],[126.52,36.95],[126.58,36.9],[126.5,37.05],[126.63,36.91],[126.68,37],[126.8,36.96],[126.85,36.75],[126.86,36.87]]],"전북":[[[126.81,36.05],[127.06,36.13],[127.11,36.06],[127.31,36.12],[127.43,35.99],[127.62,36.03],[127.88,36.01],[127.91,35.89],[127.71,35.73],[127.62,35.28],[127.13,35.28],[127.07,35.43],[126.98,35.38],[126.89,35.46],[126.59,35.29],[126.58,35.39],[126.44,35.37],[126.49,35.53],[126.69,35.53],[126.47,35.64],[126.66,35.79],[126.78,35.76],[126.7,35.85],[126.84,35.89],[126.52,35.97]]],"경북":[[[128.65,37.02],[128.76,37],[128.8,37.09],[129.18,37.02],[129.1,36.92],[129.29,36.82],[129.28,36.63],[129.42,36.62],[129.38,36.04],[129.45,35.99],[129.56,36.08],[129.59,36.02],[129.46,35.61],[129.18,35.68],[129.01,35.58],[128.22,35.61],[128.14,35.78],[127.91,35.89],[127.88,36.01],[128.03,36.16],[127.84,36.25],[127.89,36.48],[127.79,36.57],[127.95,36.7],[128.06,36.68],[128.06,36.78],[128.43,36.79]],[[128.74,35.85],[128.69,36.01],[128.53,35.97],[128.47,35.85],[128.56,35.77]]],"경남":[[[127.62,35.28],[127.71,35.73],[127.91,35.89],[128.14,35.78],[128.22,35.61],[129.01,35.58],[129,35.47],[129.27,35.32],[129.2,35.16],[129.07,35.27],[128.96,35.13],[128.76,35.08],[128.6,35.21],[128.65,35.06],[128.48,35.1],[128.37,35.01],[128.5,35.02],[128.41,34.84],[128.34,34.95],[128.06,34.93],[128.07,35.08],[127.81,34.96]],[[128.07,34.82],[128.06,34.7],[127.89,34.71],[127.83,34.87],[127.9,34.94],[127.92,34.84]],[[128.75,34.87],[128.58,34.71],[128.6,34.84],[128.49,34.87],[128.65,34.89],[128.7,35.03]]],"제주":[[[126.95,33.48],[126.84,33.31],[126.61,33.24],[126.27,33.2],[126.16,33.3],[126.48,33.52],[126.79,33.56]]],"전남광주":[[[126.44,35.37],[126.58,35.39],[126.59,35.29],[126.89,35.46],[126.98,35.38],[127.07,35.43],[127.13,35.28],[127.62,35.28],[127.81,34.96],[127.58,34.93],[127.65,34.82],[127.78,34.85],[127.64,34.62],[127.52,34.89],[127.36,34.82],[127.5,34.59],[127.35,34.59],[127.44,34.54],[127.34,34.45],[127.13,34.54],[127.36,34.7],[127.25,34.77],[126.9,34.42],[126.78,34.59],[126.73,34.43],[126.52,34.29],[126.47,34.47],[126.54,34.56],[126.39,34.53],[126.27,34.64],[126.3,34.75],[126.38,34.6],[126.47,34.6],[126.38,34.71],[126.62,34.63],[126.36,34.75],[126.67,34.81],[126.57,34.9],[126.51,34.78],[126.37,34.79],[126.44,34.98],[126.31,34.94],[126.37,35.02],[126.25,35.12],[126.34,35.16],[126.42,35.02],[126.45,35.1],[126.31,35.23]],[[126.38,34.5],[126.21,34.36],[126.1,34.4],[126.25,34.58]]]};
-function bar(c) {
+function bar(c) { return stairs(c) ?? barRows(c); }
+function barRows(c) {
   const { w, h, e, u } = c, rows = [...c.rows.filter(r => !other(r[c.e.label])), ...c.rows.filter(r => other(r[c.e.label]))], val = r => r[e.value], names = rows.map(r => r[e.label]), d = places(rows.map(val)), say = v => num(v, u, d, d === 1), { goal, name: aim } = goalOf(c), top = goal == null ? 0 : 26, stars = rows.filter(r => hot(c, r[e.label]));
   // 기준선이 있으면 강조한 막대의 값 옆에 기준과의 차이를 적는다
   const tag = r => say(val(r)) + (goal != null && w >= 480 && val(r) != null && hot(c, r[e.label]) ? ` (${gap(+(val(r) - goal).toFixed(d || 1), u)})` : '');
@@ -329,6 +378,38 @@ function redKey(c, stars, all, goal, name) {
   if (stars.length && why) c.key(['red', why]);
 }
 function stacks(names, room, w) { return w < 480 && names.some(n => wrap(n, room - 12, 14, 700, 9).length > 2); }
+function stairs(c) {
+  const { w, h, rows, e, u, o } = c, v = rows.map(r => r[e.value]), names = rows.map(r => r[e.label]), n = rows.length, wide = w >= 480, dp = places(v), stars = rows.filter(r => hot(c, r[e.label]));
+  if (n < 3 || n > (wide ? 10 : 9) || o.goal != null || o.max != null || e.low != null || e.high != null || names.some(other) || v.some((q, i) => q == null || q < 0 || (i && q > v[i - 1])) || !v[0]) return null;
+  const say = (q, unit = '') => num(q, unit, dp, dp === 1), drop = i => +(v[i - 1] - v[i]).toFixed(dp), lead = o.gap && stars.length === 1 && hot(c, names[0]) && v[0] > v[1], big = lead ? gap(+(v[0] - v[1]).toFixed(dp), u) : '';
+  if (wide) {
+    const cw = w / n, foot = 40, y = scale(0, v[0], h - foot, 30);
+    if (names.some(s => wrap(s, cw - 6, 13, 700, 9).length > 2) || v.some(q => textWidth(say(q), 15, 800) > cw - 6) || (lead && y(v[1]) - y(v[0]) < 26 && textWidth(big, 15, 800) > cw)) return null;
+    if (!lead) redKey(c, stars.map(r => r[e.value]), v, null, '');
+    c.key(['note', `층마다 적은 숫자는 바로 위 순위와의 차이${u.trim() ? `(${u.trim()})` : ''}`]);
+    return rows.map((r, i) => {
+      const x = cw * i, on = hot(c, names[i]), top = y(v[i]), tall = h - foot - top, cut = lead && !i, mid = x + cw / 2;
+      return box(x, top, cw, tall, cut ? 'rose' : on ? 'red' : 'sand', `${names[i]}|${num(v[i], u)}`)
+        + (cut ? box(x, top, cw, y(v[1]) - top, 'red', `${names[0]}|${big} 앞섬`) + (y(v[1]) - top >= 24 ? text(mid, (top + y(v[1])) / 2, textWidth(big, 15, 800) < cw - 6 ? big : gap(+(v[0] - v[1]).toFixed(dp)), { size: 15, weight: 800, at: 'middle', fill: 'var(--sc-on-red)' }) : text(mid, y(v[1]) + 13, big, { size: 13, weight: 800, at: 'middle', fill: K.red })) : '')
+        + (i && !(lead && i === 1) && tall > 30 ? text(mid, top + 14, drop(i) ? say(-drop(i)) : '같음', { size: 12, weight: 600, at: 'middle', fill: on ? 'var(--sc-on-red)' : K.sub }) : '')
+        + text(mid, top - 13, say(v[i]), { size: i ? 15 : 17, weight: 800, at: 'middle' })
+        + text(mid, h - foot + 19, wrap(names[i], cw - 6, 13, 700, 2), { size: 13, weight: on ? 800 : 600, at: 'middle' });
+    }).join('') + `<path d="M0 ${(h - foot).toFixed(1)}${v.map((q, i) => `V${y(q).toFixed(1)}H${(cw * (i + 1)).toFixed(1)}`).join('')}V${(h - foot).toFixed(1)}" fill="none" stroke="${K.ink}" stroke-width="2.5" pointer-events="none"/>` + line(0, h - foot, w, h - foot, K.ink, 2.5);
+  }
+  const left = Math.max(...names.map(s => textWidth(s, 13, 700))) + 12, right = Math.max(...v.map(q => textWidth(say(q, u), 13, 800))) + 10;
+  if (left > w * .34) return null;
+  if (!lead) redKey(c, stars.map(r => r[e.value]), v, null, '');
+  c.key(['note', `막대 안의 숫자는 바로 위 순위와의 차이${u.trim() ? `(${u.trim()})` : ''}`]);
+  c.room(8 + n * 34);
+  const x = scale(0, v[0], left, w - right), step = (h - 8) / n;
+  return rows.map((r, i) => {
+    const t = 4 + step * i, on = hot(c, names[i]), end = x(v[i]), cut = lead && !i, W = end - x(v[1]);
+    return box(left, t, end - left, step, cut ? 'rose' : on ? 'red' : 'sand', `${names[i]}|${num(v[i], u)}`)
+      + (cut ? box(x(v[1]), t, W, step, 'red', `${names[0]}|${big} 앞섬`) + [big, gap(+(v[0] - v[1]).toFixed(dp))].filter(s => textWidth(s, 13, 800) < W - 6).slice(0, 1).map(s => text(x(v[1]) + W / 2, t + step / 2, s, { size: 13, weight: 800, at: 'middle', fill: 'var(--sc-on-red)' })).join('') : '')
+      + (i && !(lead && i === 1) && end - left > 44 ? text(end - 6, t + step / 2, drop(i) ? say(-drop(i)) : '같음', { size: 12, weight: 600, at: 'end', fill: on ? 'var(--sc-on-red)' : K.sub }) : '')
+      + text(left - 8, t + step / 2, names[i], { size: 13, weight: on ? 800 : 600, at: 'end' }) + text(end + 7, t + step / 2, say(v[i], u), { size: 13, weight: 800 });
+  }).join('') + `<path d="M${left.toFixed(1)} 4${v.map((q, i) => `H${x(q).toFixed(1)}V${(4 + step * (i + 1)).toFixed(1)}`).join('')}H${left.toFixed(1)}" fill="none" stroke="${K.ink}" stroke-width="2" pointer-events="none"/>` + line(left, 4, left, 4 + step * n, K.ink, 2.5);
+}
 function tag(x, y, s) { const w = textWidth(s, 12, 800) + 14; return `<rect x="${(x - w).toFixed(1)}" y="${(y - 11).toFixed(1)}" width="${w.toFixed(1)}" height="21" fill="${K.red}"/>` + text(x - w / 2, y - .5, s, { size: 12, weight: 800, at: 'middle', fill: 'var(--sc-on-red)' }); }
 function bubble(c) {
   const tall = c.w < 480, rows = filled(c, [c.e.x, c.e.y, c.e.size], c.e.label).sort((a, b) => b[c.e.size] - a[c.e.size]), book = tall ? roster(rows.map((q, i) => ({ n: i + 1, s: q[c.e.label], v: num(q[c.e.size]), on: hot(c, q[c.e.label]) })), c.w) : null, whole = c.h, tiny = [];
@@ -337,7 +418,7 @@ function bubble(c) {
   const { w, h, e, u, o } = c, top = rows[0][e.size];
   if (rows.at(-1)[e.size] < 0 || !top) throw new Error('크기가 될 값에 음수가 있거나 모두 0입니다. 음수는 넓이로 그릴 수 없으니 막대 차트나 산점도를 쓰세요.');
   const { x, y, svg } = plane(c, rows.map(r => r[e.x]), rows.map(r => r[e.y]), 46, w < 480 ? .2 : .13), R = Math.min(w, h) * (w < 480 ? .085 : .13), t = ticks(0, top, w < 480 ? 16 : 26), unit = t[1] - t[0], base = Math.sqrt(Math.PI * R * R / (top / unit)), fit = k => rows.map(q => pile(x(q[e.x]), y(q[e.y]), q[e.size], unit, base * k, 'sand', '').area), clash = l => l.some((a, i) => l.some((b, j) => j > i && a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3])), cell = base * ([1, .9, .8, .7, .6].find(k => !clash(fit(k))) ?? .8), xu = o.xUnit ?? '', yu = o.yUnit ?? '', below = rows.some(q => q[e.x] < 0);
-  c.key(['sand', `벽돌 하나가 ${e.size} ${num(unit, u)}`], below && ['hatch', `${e.x} 0 아래`], tall && ['note', `이름 옆 숫자는 ${e.size}(${u.trim()})`]);
+  c.key(['sand', `벽돌 하나가 ${e.size} ${num(unit, u)}`], tall && ['note', `이름 옆 숫자는 ${e.size}(${u.trim()})`]);
   let out = (below ? `<rect x="46" y="24" width="${(Math.min(w, x(0)) - 46).toFixed(1)}" height="${h - 68}" fill="${K.hatch}" opacity=".45"/>` : '') + svg, names = '';
   if (below && x(0) <= w) out += ruler(x(0), 24, x(0), h - 44, `${c.e.x} 0`, w);
   // 겹치는 더미는 빈 자리로 조금 밀고, 제자리를 점으로 이어 둔다
@@ -347,7 +428,6 @@ function bubble(c) {
     set.push([a + go[0], b + go[1], bw, bh]);
     return go;
   });
-  c.key(['mark-empty', '더미 가운데 점이 제자리']);
   if (moved.some(([p, r]) => p || r)) c.key(['note', '겹친 더미는 옆으로 밀고 제자리를 검은 점으로 이음']);
   // 더미 한가운데의 흰 점이 그 제품의 가로세로 자리다
   const pins = rows.map((q, i) => { const [p, r] = moved[i], X = x(q[e.x]), Y = y(q[e.y]); return p || r ? line(X, Y, X + p, Y + r, K.ink, 1.2) + `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="3" fill="${K.ink}"/>` : `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="3.4" fill="${K.paper}" stroke="${K.ink}" stroke-width="1.6"/>`; }).join('');
@@ -355,10 +435,10 @@ function bubble(c) {
   rows.forEach((q, i) => {
     const [a, b, bw, bh] = piles[i].area, full = q[e.label], on = hot(c, full), list = tall ? [String(i + 1)] : [wrap(full, w * .34, 13, 800, 1)[0], num(q[e.size], u)], tw = Math.max(...list.map(s => textWidth(s, 13, 800))), hh = list.length * 8;
     // 이름은 더미의 네 변 가운데 빈 쪽에 바짝 붙인다
-    const best = [[a + bw + 6, b + bh / 2, 0], [a - tw - 6, b + bh / 2, 1], [a + bw / 2 - tw / 2, b + bh + 4 + hh, 2], [a + bw / 2 - tw / 2, b - 4 - hh, 3], [a, b + bh + 4 + hh, 4], [a + bw - tw, b - 4 - hh, 5], [a + bw + 6, b, 6], [a + bw + 6, b + bh, 7], [a - tw - 6, b, 8], [a - tw - 6, b + bh, 9], ...[-44, -28, 28, 44].flatMap(d => [[a + bw + 14, b + bh / 2 + d, 14], [a - tw - 14, b + bh / 2 + d, 15]])].map(([p, r, k]) => [p, r, (p < 48 || p + tw > w || r < 40 || r > h - 62 ? 60 : 0) + used.filter((z, j) => j !== i && p - 2 < z[0] + z[2] && p + tw + 2 > z[0] && r - hh < z[1] + z[3] && r + hh > z[1]).length * 20 + k]).reduce((m, s) => s[2] < m[2] ? s : m);
+    const best = [[a + bw + 6, b + bh / 2, 0], [a - tw - 6, b + bh / 2, 1], [a + bw / 2 - tw / 2, b + bh + 4 + hh, 2], [a + bw / 2 - tw / 2, b - 4 - hh, 3], [a, b + bh + 4 + hh, 4], [a + bw - tw, b - 4 - hh, 5], [a + bw + 6, b, 6], [a + bw + 6, b + bh, 7], [a - tw - 6, b, 8], [a - tw - 6, b + bh, 9], ...(below && q[e.x] < 0 ? [[Math.min(a, x(0) - tw - 6), b + bh + 4 + hh, 1], [Math.min(a, x(0) - tw - 6), b - 4 - hh, 1.5]] : []), ...[-44, -28, 28, 44].flatMap(d => [[a + bw + 14, b + bh / 2 + d, 14], [a - tw - 14, b + bh / 2 + d, 15]])].map(([p, r, k]) => [p, r, (p < 48 || p + tw > w || r < 40 || r > h - 62 ? 60 : 0) + used.filter((z, j) => j !== i && p - 2 < z[0] + z[2] && p + tw + 2 > z[0] && r - hh < z[1] + z[3] && r + hh > z[1]).length * 20 + (below && q[e.x] < 0 && p + tw / 2 > x(0) ? 18 : 0) + k]).reduce((m, s) => s[2] < m[2] ? s : m);
     if (!tall && !on && best[2] >= 20) {
       // 이름이 들어갈 자리가 없으면 번호를 지시선으로 더미 밖에 뺀다
-      const no = String(tiny.length + 1), nw = textWidth(no, 12, 800), r = Math.max(bw, bh) / 2, p = seat(a + bw / 2, b + bh / 2, r, nw, used.filter((_, j) => j !== i), [50, 28, w, h - 50]);
+      const no = String(i + 1), nw = textWidth(no, 12, 800), r = Math.max(bw, bh) / 2, p = seat(a + bw / 2, b + bh / 2, r, nw, used.filter((_, j) => j !== i), [50, 28, w, h - 50]);
       tiny.push(`${no} ${full} ${num(q[e.size], u)}`); used.push([p.a, p.b - 8, nw, 16]);
       names += p.lead + text(p.a, p.b, no, { size: 12, weight: 800, halo: true }); return;
     }
@@ -401,14 +481,14 @@ function flowMap(c) {
   const taken = spots.map(n => { const [x, y] = map.at(...o.places[n]); return [x - 7, y - 7, 14, 14]; });
   // 차선이 지나는 자리도 이미 찬 자리로 보아 이름이 피하게 한다
   const lanes = rows.flatMap(r => { const [a, b] = map.at(...o.places[r[e.source]]), [p, q] = map.at(...o.places[r[e.target]]), L = Math.hypot(p - a, q - b) || 1, s = Math.max(5, Math.ceil((r[e.value] ?? 0) / lane) * pitch); return Array.from({ length: Math.floor(L / 9) }, (_, k) => [a + (p - a) * k * 9 / L - s / 2, b + (q - b) * k * 9 / L - s / 2, s, s]); });
-  const pins = spots.map((n, i) => { const [x, y] = map.at(...o.places[n]), s = wrap(brief(n), w * .2, 12, 700, 1)[0], tw = textWidth(s, 12, 700), p = seat(x, y, 7, tw, [...taken.filter((_, k) => k !== i), ...lanes], [0, 0, w - side - 10, h]); taken.push([p.a, p.b - 8, tw, 16]); return p.lead + (from.includes(n) ? `<rect x="${(x - 7).toFixed(1)}" y="${(y - 7).toFixed(1)}" width="14" height="14" fill="${K.ink}" stroke="${K.paper}" stroke-width="2"/>` : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${K.paper}" stroke="${K.ink}" stroke-width="2"/>`) + text(p.a, p.b, s, { size: 12, weight: 700, halo: true }); }).join('');
-  c.key(['ink', '출발'], ['mark-circle', '도착'], ['red', o.highlightLabel ?? '강조한 흐름'], ['note', `차선 하나가 ${num(lane, u)}, 남는 양은 가는 차선`], calm && ['line-edge', '그 밖의 흐름'], rows.some(r => r[e.value] == null) && ['none', '점선은 자료 없음']);
+  const pins = spots.map((n, i) => { const [x, y] = map.at(...o.places[n]), g = spots.length <= 10 ? total(rows.filter(r => lead(r) && r[e.target] === n).map(r => r[e.value] ?? 0)) : 0, s = wrap(brief(n), w * .2, 12, 700, 1)[0] + (g ? ` ${num(g)}` : ''), tw = textWidth(s, 12, 700), p = seat(x, y, 7, tw, [...taken.filter((_, k) => k !== i), ...lanes], [0, 0, w - side - 10, h]); taken.push([p.a, p.b - 8, tw, 16]); return p.lead + (from.includes(n) ? `<rect x="${(x - 7).toFixed(1)}" y="${(y - 7).toFixed(1)}" width="14" height="14" fill="${K.ink}" stroke="${K.paper}" stroke-width="2"/>` : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${K.paper}" stroke="${K.ink}" stroke-width="2"/>`) + text(p.a, p.b, s, { size: 12, weight: g ? 800 : 700, halo: true, fill: g ? K.red : K.ink }); }).join('');
+  c.key(['ink', '출발'], ['mark-circle', '도착'], ['red', o.highlightLabel ?? '강조한 흐름'], ['note', `차선 하나가 ${num(lane, u)}, 남는 양은 가는 차선`], rows.some(r => r[e.value] == null) && ['none', '점선은 자료 없음']);
   // 좁은 화면에서 출발과 도착이 한 줄에 안 들어가면 카드의 키를 늘려 두 줄로 적는다
   if (w < 480 && rows.some(r => textWidth(`${brief(r[e.source])}에서 ${brief(r[e.target])}`, 13, 800) > side - textWidth(num(r[e.value]), 14, 800) - 8)) c.room(top + rows.length * 36);
   // 목록 위의 자는 전체에서 결론 흐름이 차지하는 몫이다
   let run = 0;
   const gauge = !bar ? '' : [...pool].sort((a, b) => lead(b) - lead(a)).map(r => { const t = (r[e.value] ?? 0) / all * side, X = x0 + run; run += t; return box(X, 18, t, 14, lead(r) ? 'red' : 'sand', `${r[e.source]}에서 ${r[e.target]}|${pool === rows ? '전체' : org[0]}의 ${num((r[e.value] ?? 0) / all * 100, '%', 0)}`); }).join('') + Array.from({ length: 9 }, (_, k) => line(x0 + side * (k + 1) / 10, 32, x0 + side * (k + 1) / 10, k === 4 ? 39 : 36, K.ink)).join('') + text(x0, 8, wrap(`${pool === rows ? '전체' : `${org[0]} 출발`}의 ${percent(share / all * 100)}`, side, 14, 800, 1), { size: 14, weight: 800, fill: K.red });
-  return map.svg + way.join('') + pins + gauge + rows.map((r, i) => { const y = top + step * (i + .5), on = lead(r); const room = side - textWidth(num(r[e.value], w < 480 ? '' : u), 14, 800) - 8; return (step < 34 ? text(x0, y, (all => textWidth(all, 13, 800) <= room ? all : wrap(`${brief(r[e.target])}(으)로`, room, 13, 800, 1))(`${brief(r[e.source])}에서 ${brief(r[e.target])}`), { size: 13, weight: on ? 800 : 600 }) : text(x0, y - 8, wrap(r[e.source], room, 12, 600, 1), { size: 12, fill: K.sub }) + text(x0, y + 8, wrap(r[e.target], room, 14, 800, 1), { size: 14, weight: on ? 800 : 600 })) + text(w, y, num(r[e.value], w < 480 ? '' : u), { size: 14, weight: on ? 800 : 500, at: 'end' }) + line(x0, y + step / 2, w, y + step / 2, K.cross) + (on ? `<rect x="${x0 - 9}" y="${(y - step * .34).toFixed(1)}" width="4" height="${(step * .68).toFixed(1)}" fill="${K.red}"/>` : ''); }).join('');
+  return map.svg + way.join('') + pins + gauge + rows.map((r, i) => { const y = top + step * (i + .5) - (step < 34 ? 4 : 5), on = lead(r); const room = side - textWidth(num(r[e.value], w < 480 ? '' : u), 14, 800) - 8; return (step < 34 ? text(x0, y, (all => textWidth(all, 13, 800) <= room ? all : wrap(`${brief(r[e.target])}(으)로`, room, 13, 800, 1))(`${brief(r[e.source])}에서 ${brief(r[e.target])}`), { size: 13, weight: on ? 800 : 600 }) : text(x0, y - 9, wrap(r[e.source], room, 12, 600, 1), { size: 12, fill: K.sub }) + text(x0, y + 6, wrap(r[e.target], room, 14, 800, 1), { size: 14, weight: on ? 800 : 600 })) + text(w, y, num(r[e.value], w < 480 ? '' : u), { size: 14, weight: on ? 800 : 500, at: 'end' }) + line(x0, y + step / 2, w, y + step / 2, K.cross) + (r[e.value] ? ruled(scale(0, max, x0, w), 0, r[e.value], y + step / 2 - 4, 5, on ? 'red' : 'sand', `${r[e.source]}에서 ${r[e.target]}|${num(r[e.value], u)}`, lots) : '') + (on ? `<rect x="${x0 - 9}" y="${(y - step * .34).toFixed(1)}" width="4" height="${(step * .68).toFixed(1)}" fill="${K.red}"/>` : ''); }).join('');
 }
 function inKorea(list) {
   const lost = list.filter(([, a, b]) => !(a > 124 && a < 132 && b > 33 && b < 39)).map(p => p[0]);
@@ -423,9 +503,9 @@ function korea(w, h, x0 = 0, fill = () => K.sand, note = () => '', view = [125.9
   const middle = n => { const r = KOREA[n][0], X = r.map(p => p[0]), Y = r.map(p => p[1]); return at((Math.min(...X) + Math.max(...X)) / 2, (Math.min(...Y) + Math.max(...Y)) / 2); };
   return { at, svg: view[2] > 33.2 ? `<svg x="0" y="0" width="${w.toFixed(1)}" height="${h.toFixed(1)}" style="overflow:hidden">${svg}<rect x=".5" y=".5" width="${(w - 1).toFixed(1)}" height="${(h - 1).toFixed(1)}" fill="none" stroke="${K.edge}" stroke-dasharray="3 4"/></svg>` : svg + islets, middle };
 }
-function plane(c, xs, ys, left = 46, room = .1) {
-  const { w, h, o } = c, px = (Math.max(...xs) - Math.min(...xs)) * room || Math.abs(xs[0]) * .5 || 1, py = (Math.max(...ys) - Math.min(...ys)) * room * 1.2 || Math.abs(ys[0]) * .5 || 1, xt = ticks(Math.min(...xs) - px, Math.max(...xs) + px, w < 480 ? 4 : 6), yt = ticks(Math.min(...ys) - py, Math.max(...ys) + py, 5);
-  const x = scale(Math.min(...xs) - px, Math.max(...xs) + px, left, w), y = scale(Math.min(...ys) - py, Math.max(...ys) + py, h - 44, 24);
+function plane(c, xs, ys, left = 46, room = .1, foot = false) {
+  const { w, h, o } = c, px = (Math.max(...xs) - Math.min(...xs)) * room || Math.abs(xs[0]) * .5 || 1, py = (Math.max(...ys) - Math.min(...ys)) * room * 1.2 || Math.abs(ys[0]) * .5 || 1, xt = ticks(Math.min(...xs) - px, Math.max(...xs) + px, w < 480 ? 4 : 6), least = foot ? 0 : Math.min(...ys) - py, yt = ticks(least, Math.max(...ys) + py, 5);
+  const x = scale(Math.min(...xs) - px, Math.max(...xs) + px, left, w), y = scale(least, Math.max(...ys) + py, h - 44, 24);
   const svg = crosses(xt.map(x), yt.map(y)) + xt.map(t => text(x(t), h - 30, num(t), { size: 12, at: 'middle', fill: K.sub })).join('') + yt.map(t => text(left - 8, y(t), num(t), { size: 12, at: 'end', fill: K.sub })).join('') + line(left, h - 44, w, h - 44, K.ink, 2) + line(left, 24, left, h - 44, K.ink, 2) + text(w, h - 10, o.xLabel ?? c.e.x, { weight: 700, at: 'end' }) + (name => { const near = o.refX?.label && x(o.refX.value) - textWidth(o.refX.label, 12, 700) / 2 - 12 < textWidth(name, 13, 700); if (near) c.key(['note', `세로축은 ${name}`]); return near ? '' : text(0, 9, name, { weight: 700 }); })(o.yLabel ?? c.e.y);
   return { x, y, svg };
 }
@@ -473,11 +553,12 @@ function tune(root) {
   root.classList.toggle('is-pale', contrast(red, paper) < 3);
 }
 function mount(host, spec, draw, { height, dark = false } = {}) {
-  const card = spec.card, o = spec.options ?? {}, keep = s => esc(s).replace(/([억만천]) (?=원)/g, '$1\u00a0').replace(/([%)])(?=[가-힣])/g, '$1\u2060'), say = keep(card?.takeaway), key = keep(card?.key);
+  const card = spec.card, o = spec.options ?? {}, keep = s => esc(s).replace(/([억만천]) (?=원)/g, '$1\u00a0').replace(/([%)])(?=[가-힣])/g, '$1\u2060'), head = keep(card?.takeaway), key = keep(card?.key);
+  say.words = spec.words; say.left = new Set();
   host.innerHTML = `<div class="sc${dark ? ' is-dark' : ''}${card ? '' : ' is-bare'}"${height ? ` style="height:${height}px"` : ''}>
-${card ? `<p class="sc-topic"><b>${esc(card.title)}</b>${keep(card.subtitle)}</p><p class="sc-say">${key ? say.replace(key, `<em>${key}</em>`) : say}</p>` : ''}
+${card ? `<p class="sc-topic"><b>${esc(card.title)}</b>${keep(card.subtitle)}</p><p class="sc-say">${key ? head.replace(key, `<em>${key}</em>`) : head}</p>` : ''}
 <div class="sc-key"></div><div class="sc-plot"></div>
-${card ? `<p class="sc-from">출처: ${esc(card.source || '확인 필요')}${card.note ? `. ${esc(card.note)}` : ''}</p>` : ''}</div>`;
+${card ? `<p class="sc-from">${esc('출처')}: ${esc(card.source || '확인 필요')}${card.note ? `. ${esc(card.note)}` : ''}</p>` : ''}</div>`;
   // 숫자 칸의 빈 글자와 자리표시 글자는 빈 값으로, 쉼표가 든 숫자는 숫자로 읽는다
   const loss = v => String(v).replace(/^\s*(?:[△▲−–]\s*([\d,.]+)|\(\s*([\d,.]+)\s*\))\s*$/, '-$1$2'), plain = { test: v => /^\s*[-+]?[\d,]+(\.\d+)?\s*$/.test(loss(v)) }, void0 = /^\s*(-|–|—|N\/A|미정|자료 없음|)\s*$/i, enc = spec.encoding ?? {}, values = ['value', 'size', 'low', 'high', 'base', 'actual', 'target', 'fixed', 'price', 'variable', 'plan', 'rate', 'rank', 'lon', 'lat', ...(enc.value ? [] : ['y'])].flatMap(k => enc[k] ?? []);
   const digits = new Set(spec.data.flatMap(r => Object.keys(r).filter(k => typeof r[k] === 'number')).concat(values.filter(k => spec.data.every(r => typeof r[k] !== 'string' || plain.test(r[k]) || void0.test(r[k])))));
@@ -501,6 +582,7 @@ ${card ? `<p class="sc-from">출처: ${esc(card.source || '확인 필요')}${car
       if (++spent > 12) return;
       last = size;
       wrap.cut = [];
+      say.words = spec.words; textWidth.face = getComputedStyle(root).fontFamily;
       const inner = draw({ w, h, rows, e: spec.encoding ?? {}, o, u: o.unit ?? '', key: (...list) => keys.push(...list.filter(Boolean)), room: px => { need = Math.max(need, px); } });
       if (/NaN|Infinity/.test(inner.replace(/data-tip="[^"]*"|>[^<]*</g, ''))) throw new Error('숫자 칸에 글자가 있거나 계산할 수 없는 값이 있습니다. 쉼표와 단위를 빼고 숫자만 적어 주세요.');
       // 좁아서 줄여 적은 이름은 범례에 온전히 적는다. 손으로 두드리지 않아도 읽힌다.
@@ -515,7 +597,7 @@ ${card ? `<p class="sc-from">출처: ${esc(card.source || '확인 필요')}${car
       if (card && w < 480 && plot.clientHeight < Math.min(need, 1400) - 2) host.style.minHeight = `${Math.ceil(host.clientHeight + Math.min(need, 1400) - plot.clientHeight)}px`;
     }
   };
-  try { paint(); } catch (error) { plot.textContent = error.message; throw error; }
+  try { paint(); if (spec.words && say.left?.size) console.warn(`words에 없는 말: ${JSON.stringify([...say.left])}`); } catch (error) { plot.textContent = error.message; throw error; }
   const watch = new ResizeObserver(paint);
   watch.observe(plot);
   // 글꼴이 늦게 도착하면 글자 폭이 달라지므로 다시 재어 그린다

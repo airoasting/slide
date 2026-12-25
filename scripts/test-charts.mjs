@@ -30,6 +30,9 @@ const EXTRA = {
   'segmented+짝수': { type: 'segmented', encoding: { label: '응답', value: '명', row: '문항' }, options: { unit: '명', highlight: '재택 유지' }, data: [['재택 유지', 20, 15, 52, 71], ['사무실 이전', 60, 30, 18, 12], ['주 4일제', 31, 22, 40, 65]].flatMap(([q, ...v]) => ['반대', '다소 반대', '다소 찬성', '찬성'].map((s, k) => ({ 문항: q, 응답: s, 명: v[k] }))) },
   'bullet+22행': { type: 'bullet', encoding: { label: '지점', value: '실적', target: '목표' }, options: { unit: '억 원', highlight: '성수' }, data: places22.map((d, i) => ({ 지점: d, 실적: +(40 + ((i * 37) % 60) * (1 + (i % 3) * .2)).toFixed(1), 목표: 60 + (i * 13) % 40 })) },
   'bar+22행': { type: 'bar', encoding: { label: '지점', value: '달성률' }, options: { unit: '%', highlight: '강남' }, data: places22.map((d, i) => ({ 지점: d, 달성률: +(128 - i * 3.1).toFixed(1) })) },
+  'dumbbell+9항목': { type: 'dumbbell', encoding: { label: '지점', start: '전', end: '후' }, options: { unit: '%', highlight: '성수' }, data: places22.slice(0, 9).map((d, i) => ({ 지점: d, 전: 70 + i * 2, 후: 74 + ((i * 5) % 11) })) },
+  'parallel+강조 없음': { type: 'parallel', encoding: { label: '후보' }, options: { dimensions: ['가격', '품질', '납기'], invert: ['가격'] }, data: [['가', 12, 80, 90], ['나', 15, 88, 82], ['다', 11, 71, 95]].map(([후보, 가격, 품질, 납기]) => ({ 후보, 가격, 품질, 납기 })) },
+  'tree+세 단계': { type: 'tree', encoding: { id: '조직', parent: '상위', label: '조직', value: '인원' }, options: { unit: '명', highlight: '개발팀' }, data: [['대표', null, null], ['제품본부', '대표', null], ['지원본부', '대표', null], ['개발팀', '제품본부', null], ['디자인팀', '제품본부', 8], ['앱파트', '개발팀', 12], ['서버파트', '개발팀', 9], ['인사팀', '지원본부', 5]].map(([조직, 상위, 인원]) => ({ 조직, 상위, ...(인원 ? { 인원 } : {}) })) },
   'lollipop+22행': { type: 'lollipop', encoding: { label: '지점', value: '점수' }, options: { unit: '점', highlight: '전주' }, data: places22.map((d, i) => ({ 지점: d, 점수: +(92 - i * 1.7).toFixed(1) })) },
   'bar+목표선': { type: 'bar', encoding: { label: '지점', value: '달성률' }, options: { unit: '%', goal: 100, highlight: '전주' }, data: places22.map((d, i) => ({ 지점: d, 달성률: +(128 - i * 3.1).toFixed(1) })) },
   'bar+강조 까닭': { type: 'bar', encoding: { label: '지점', value: '매출' }, options: { unit: '억 원', highlight: ['서초', '마포'], highlightLabel: '올해 새로 연 지점' }, data: places22.slice(0, 8).map((d, i) => ({ 지점: d, 매출: 124 - i * 6 })) },
@@ -171,6 +174,15 @@ function onDeck([ids, paper]) {
 const SIZES = [[1100, 560], [1000, 520], [860, 540], [760, 520], [720, 500], [680, 460], [640, 500], [600, 500], [560, 500], [520, 500], [480, 470], [440, 500], [390, 440], [375, 440], [375, 520], [335, 480]], lines = [];
 for (const [W, H] of SIZES) for (const id of ids) lines.push(...await first.evaluate(crossed, [W, H, id, !!ON_LINE[id.split('+')[0]]]));
 fail.push(...lines);
+// 낱말 표: 옮긴 말이 정확히 들어가고, 옮긴 차트 다음에 그린 한국어 차트에 섞이지 않는지 본다
+fail.push(...await first.evaluate(() => {
+  const draw = (words) => { const box = document.createElement('div'); box.style.cssText = 'width:860px;height:480px'; document.body.append(box); window.SlideCharts.render(box, { type: 'bar', words, data: [{ n: 'Seoul', v: 90 }, { n: 'Busan', v: 60 }, { n: 'Daegu', v: 40 }], encoding: { label: 'n', value: 'v' }, options: { unit: '{} pcs', highlight: 'Seoul' }, card: { title: 'Sales', takeaway: 'Seoul leads', source: 'Sample' } }); const s = box.querySelector('.sc').outerHTML; window.SlideCharts.destroy(box); box.remove(); return s; };
+  const plain = draw(), words = { 출처: 'Source' }, more = draw({ ...words, '층마다 적은 숫자는 바로 위 순위와의 차이({})': 'Gap to the rank above ({})' }), again = draw(), bad = [];
+  if (!more.includes('Source: Sample') || /[가-힣]/.test(more)) bad.push(`낱말 표 [영어] 옮기지 못한 말이 남음: ${more}`);
+  if (!more.includes('90 pcs')) bad.push(`낱말 표 [단위] 자리표가 듣지 않음: ${more}`);
+  if (plain !== again) bad.push('낱말 표 [한국어] 앞 차트의 말이 섞임');
+  return bad;
+}));
 const decks = []; for (const paper of ['#ffffff', '#f4efe4', '#111827', '#1b1718', '#0b3d2e']) decks.push(...await first.evaluate(onDeck, [ids, paper]));
 fail.push(...decks);
 console.log(`덱에 넣기 ${ids.length * 5}번에서 문제 ${decks.length}건`);

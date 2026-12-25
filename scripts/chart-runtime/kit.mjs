@@ -11,12 +11,34 @@
 
 export const K = { red: 'var(--sc-red)', rose: 'var(--sc-rose)', gold: 'var(--sc-gold)', ink: 'var(--sc-ink)', sub: 'var(--sc-sub)', edge: 'var(--sc-edge)', sand: 'var(--sc-sand)', cross: 'var(--sc-cross)', paper: 'var(--sc-paper)', hatch: 'url(#sc-hatch)' };
 
-export function esc(s) { return String(s ?? '').replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m]); }
+/** 화면에 나가는 글자는 모두 여기를 지난다. spec.words에 낱말 표가 있으면 코드가 만든 한글을 그 말로 바꾼다. 표의 {}는 숫자나 이름이 들어가는 자리이고, 옮긴 글에서 {1}, {2}로 순서를 바꿀 수 있다. */
+export function say(s) {
+  s = String(s ?? '').replace(/\{\}/g, '');
+  const words = say.words, pp = words?.['%p'];
+  const last = t => pp ? t.split('%p').join(pp) : t; // %p는 다른 말을 다 옮긴 뒤에 바꾼다
+  if (!words || !/[가-힣]/.test(s)) return last(s);
+  if (s.includes('|')) return s.split('|').map(say).join('|');
+  if (say.from !== words) {
+    say.from = words; say.memo = new Map();
+    say.rules = Object.keys(words).filter(k => k.includes('{}')).sort((a, b) => b.replace(/\{\}/g, '').length - a.replace(/\{\}/g, '').length).map(k => [new RegExp(`^${k.split('{}').map(q => q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.+?)')}$`), words[k]]);
+    say.plain = Object.keys(words).filter(k => !k.includes('{}')).sort((a, b) => b.length - a.length);
+  }
+  if (say.memo.has(s)) return say.memo.get(s);
+  let out = words[s];
+  if (out == null) for (const [rule, to] of say.rules) { const m = s.match(rule); if (m) { let n = 0; out = to.replace(/\{(\d?)\}/g, (_, k) => say(m[k || ++n])); break; } }
+  out ??= say.plain.reduce((t, k) => t.split(k).join(words[k]), s);
+  out = last(out);
+  say.memo.set(s, out);
+  return out;
+}
+
+/** 태그에 넣을 글자. 낱말 표가 있는데도 한글이 남으면 say.left에 모은다. 줄을 나눈 조각은 온전한 글로 이미 모았으므로 뺀다. */
+export function esc(s) { const t = say(s); if (say.words && /[가-힣]/.test(t) && !say.bits?.has(t)) (say.left ??= new Set()).add(t); return t.replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m]); }
 
 /** 숫자를 한국식 자릿수와 단위로 적는다. 빈 값은 0으로 채우지 않는다. */
 export function num(v, unit = '', digits, fixed = false) {
   if (v == null || v === '' || Number.isNaN(+v)) return '자료 없음';
-  return (+v).toLocaleString('ko-KR', { maximumFractionDigits: digits ?? precision(v), minimumFractionDigits: fixed ? digits : 0 }).replace(/^-0$/, '0') + unit;
+  return (+v).toLocaleString('ko-KR', { maximumFractionDigits: digits ?? precision(v), minimumFractionDigits: fixed ? digits : 0 }).replace(/^-0$/, '0').replace(/^(-?)(.*)$/, (_, sign, n) => sign + (unit.includes('{}') ? unit.replace('{}', () => n) : n + unit));
 }
 
 /** 두 값의 차이. 비율끼리의 차이는 %p로 적고, 한쪽이 비면 셈하지 않는다. */
@@ -24,12 +46,13 @@ export function gap(v, unit = '') { return (v > 0 ? '+' : '') + num(v, unit === 
 
 export function textWidth(s, size = 13, weight = 600) {
   const pen = textWidth.pen ??= document.createElement('canvas').getContext('2d');
-  pen.font = `${weight} ${size}px "Pretendard Variable", Pretendard, "SL Malgun", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif`;
-  return pen.measureText(String(s)).width;
+  pen.font = `${weight} ${size}px ${textWidth.face ?? '"Pretendard Variable", Pretendard, "SL Malgun", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'}`;
+  return pen.measureText(say(s)).width;
 }
 
 /** 어절 단위로 줄을 나눈다. 정한 줄 수를 넘으면 말줄임표를 붙이고, 온전한 이름을 wrap.cut에 남겨 범례에 적게 한다. */
 export function wrap(s, width, size = 13, weight = 600, max = 2) {
+  s = say(s);
   const out = [''];
   for (const word of String(s).split(' ')) {
     const last = out.at(-1), next = last ? last + ' ' + word : word;
@@ -47,6 +70,7 @@ export function wrap(s, width, size = 13, weight = 600, max = 2) {
     if (piece.length === 1 && up?.length > 3 && word.endsWith(up + piece)) { out[out.length - 2] = up.slice(0, -1); piece = up.at(-1) + piece; }
     out[out.length - 1] = piece;
   }
+  if (say.words && /[가-힣]/.test(s)) { (say.left ??= new Set()).add(s); out.forEach(q => q !== s && (say.bits ??= new Set()).add(q)); }
   if (out.length <= max) return out;
   const cut = out.slice(0, max);
   let end = cut[max - 1];
@@ -310,7 +334,7 @@ export function apart(items, low, high, room = 8) {
 export function percent(v) { return num(v, '%', [0, 50, 100].some(t => Math.abs(v - t) > 1e-9 && Math.abs(v - t) < .5) ? 1 : 0); }
 
 /** '기타'처럼 묶은 항목인가. 이런 항목은 값과 상관없이 맨 끝에 둔다. */
-export function other(name) { return /^(기타|그 밖|그 외|나머지)/.test(String(name)); }
+export function other(name) { return /^(기타|그 밖|그 외|나머지|others?\b|その他|其他)/i.test(String(name)); }
 
 /** 값만큼 벽돌을 쌓는다. 벽돌 하나가 unit이고, 모자란 몫은 마지막 벽돌을 그만큼 잘라 그린다. cols를 주면 그 폭의 탑이 된다. */
 export function pile(x, y, v, unit, cell, tone, label, cols) {
