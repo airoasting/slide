@@ -48,6 +48,16 @@ Write every word on the slides in English.
 
 The agent copies a template and fills it with your material instead of designing every page from scratch. You can name a template or ask for three cover options. The source is open to explore: [template catalog](./docs/index.json), [chart catalog](./docs/charts/index.json), [agent instructions](./AGENTS.md) and [content rules](./references/content-rules.md).
 
+### Install as an agent skill (optional)
+
+The open-source [skills CLI](https://github.com/vercel-labs/skills) can install the library in your current project. This command was tested with Codex; it copies the skill, instructions, templates and chart catalog into the project rather than installing globally.
+
+```sh
+npx skills add airoasting/slide --skill slide-library -a codex -p --copy
+```
+
+For other supported agents, use the appropriate agent option (such as `-a claude-code` for Claude Code). The full repository is roughly 150 MB; use the no-install route above if you just need one deck or chart. To opt out of the CLI's anonymous installation telemetry, add `--no-telemetry`.
+
 ## Reuse the design of a deck you already have
 
 The `slide-library` skill reads a PDF or PowerPoint file and writes down its colors, type, layout and copy rules, so that an AI can make new slides in the same design. The skill is written in Korean. See [`SKILL.md`](./SKILL.md).
