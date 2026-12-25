@@ -16,6 +16,16 @@
 
 [Open a sample consulting deck in your browser](https://slide.airoasting.com/templates/consulting-deck/template.html) or [download its complete design prompt](https://slide.airoasting.com/templates/consulting-deck/prompt-bundle.md). Attach the prompt to your AI assistant with your own topic and ask for a deck using that design. No repository clone is needed for this route.
 
+### Install as an agent skill (optional)
+
+The open-source [skills CLI](https://github.com/vercel-labs/skills) can install the library in your current project. This command was tested with Codex; it copies the skill, instructions, templates and chart catalog into the project rather than installing globally.
+
+```sh
+npx skills add airoasting/slide --skill slide-library -a codex -p --copy
+```
+
+For other supported agents, use the appropriate agent option (such as `-a claude-code` for Claude Code). The full repository is roughly 150 MB; use the no-install route above if you just need one deck or chart. To opt out of the CLI's anonymous installation telemetry, add `--no-telemetry`.
+
 ### Try it with your coding agent
 
 Paste this example into your agent. The original template examples and gallery are in Korean; specify the language you want for the final deck.
