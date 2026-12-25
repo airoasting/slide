@@ -6,6 +6,40 @@
   </a>
 </p>
 
+## Slide Library for AI agents
+
+**50 reusable HTML presentation templates and 50 charts for business decks.** Give Claude Code, Codex, or another coding agent a brief and a design reference to work with. The library is MIT-licensed and was built for real business presentations: strategy reviews, board reports, research, investor pitches, and workshops.
+
+[Browse the gallery](https://slide.airoasting.com/) · [Explore the charts](https://slide.airoasting.com/charts/) · [Agent instructions](./AGENTS.md) · [Skill](./SKILL.md) · [한국어 사용법](#한국어-사용법)
+
+### Try it with your coding agent
+
+Paste this example into your agent. The original template examples and gallery are in Korean; specify the language you want for the final deck.
+
+```text
+Clone https://github.com/airoasting/slide, read AGENTS.md,
+and use the consulting-deck template to create an HTML presentation.
+Topic: a quarterly business review with an executive decision on
+the next quarter's investment priorities.
+Use fictional data for this demo, and label it as such.
+```
+
+The agent copies a template and fills it with your material instead of designing every page from scratch. Choose a specific template or ask for three cover options. Open the resulting HTML in a browser to present it; use the browser's print dialog to save a PDF. PowerPoint export can be requested from your agent, subject to its available tools.
+
+| Strategy consulting | Executive data briefing | Scenario analysis |
+| :---: | :---: | :---: |
+| [![Strategy consulting](./docs/assets/screenshots/consulting-deck-2.png)](./docs/templates/consulting-deck/) | [![Executive data briefing](./docs/assets/screenshots/marker-brief-4.png)](./docs/templates/marker-brief/) | [![Scenario analysis](./docs/assets/screenshots/scenario-fork-5.png)](./docs/templates/scenario-fork/) |
+
+- **Reuse a design:** extract typography, colors, layout, and copy rules from a PDF or PowerPoint using the [slide-library skill](./SKILL.md).
+- **Build a chart:** choose from the [50 chart examples](https://slide.airoasting.com/charts/) and copy a prompt with the chart code.
+- **Explore the source:** [template catalog](./docs/index.json), [chart catalog](./docs/charts/index.json), and [content rules](./references/content-rules.md).
+
+If the library helps you create a deck, a GitHub star is a welcome way to support its development.
+
+---
+
+## 한국어 사용법
+
 🔗 **갤러리 바로 보기**: <https://slide.airoasting.com/>
 
 슬라이드 라이브러리는 컨설팅 회사 수준의 발표 자료를 디자이너 없이 AI로 만들 수 있게 돕는 슬라이드 디자인 모음입니다. 액션 타이틀로 결론부터 말하는 컨설팅 덱부터 이사회·IR, 분기 실적 리뷰, 개조식 추진계획, 리서치 브리핑, 브랜드 제안과 제품 카탈로그까지 50가지 디자인을 갖췄습니다. 원하는 스타일을 고르고 담을 내용을 알려 주시면, AI가 그 디자인 그대로 새 슬라이드를 완성합니다.
