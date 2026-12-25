@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * runtime.mjs와 ztd-charts, React를 묶어 docs/vendor/slide-charts.js를 만든다.
- * 갱신 기준: runtime.mjs, theme.mjs, ztd-charts 버전을 바꿨을 때.
+ * 이 폴더의 차트 코드를 묶어 docs/vendor/slide-charts.js를 만든다.
+ * 갱신 기준: kit, card, charts-*, korea, types, runtime 가운데 하나라도 고쳤을 때.
  * Run: cd scripts/chart-runtime && npm install && npm run build
  */
 import { build } from 'esbuild';
@@ -15,7 +15,7 @@ await build({
   bundle: true,
   minify: true,
   format: 'iife',
-  target: 'es2020',
-  define: { 'process.env.NODE_ENV': '"production"' },
-  banner: { js: '/* Slide Library chart runtime. Bundles ztd-charts (MIT, Junhan2) and React (MIT). See slide-charts.LICENSE.txt */' },
+  target: 'es2021',
+  charset: 'utf8',
+  banner: { js: '/* AI ROASTING Slide Library chart runtime. Source: scripts/chart-runtime */' },
 });

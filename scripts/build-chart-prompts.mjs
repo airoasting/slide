@@ -2,229 +2,312 @@
 /**
  * 차트마다 단독으로 작동하는 프롬프트 docs/charts/prompts/<id>.md를 만든다.
  *
- * 왜: 대화창 미리보기는 바깥 스크립트를 막는 곳이 많다. 차트 실행기(slide-charts.js)를
- * 불러오라고 적은 프롬프트는 그런 곳에서 빈 화면이 된다. 그래서 완성된 차트의 HTML과 SVG를
- * 그대로 담아, 받은 AI가 바깥 파일 없이 같은 모양을 다시 그리게 한다.
+ * 왜: 대화창 미리보기는 바깥 스크립트를 막는 곳이 많다. 그래서 차트를 그리는 코드 가운데
+ * 그 차트에 필요한 함수만 골라 완성 HTML 하나로 담는다. 받은 AI는 데이터만 바꾸면 된다.
  *
- * 갱신 기준: charts.js나 slide-charts.js를 고쳤으면 다시 돌린다.
+ * 갱신 기준: charts.js나 scripts/chart-runtime의 코드를 고쳤으면 다시 돌린다.
  * Run: node scripts/build-chart-prompts.mjs
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 import { chromium } from 'playwright';
+import * as kit from './chart-runtime/kit.mjs';
+import * as korea from './chart-runtime/korea.mjs';
+import * as compare from './chart-runtime/charts-compare.mjs';
+import * as trend from './chart-runtime/charts-trend.mjs';
+import * as relation from './chart-runtime/charts-relation.mjs';
+import { CSS, mount, swatch, tune } from './chart-runtime/card.mjs';
+import { TYPES } from './chart-runtime/types.mjs';
 
 const DOCS = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs');
 const OUT = join(DOCS, 'charts', 'prompts');
 const FENCE = '`````';
+const PARTS = { ...kit, ...korea, ...compare, ...trend, ...relation, swatch, tune, mount };
 
-const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1000, height: 900 }, reducedMotion: 'reduce' });
-await page.setContent('<!doctype html><body></body>');
-await page.addScriptTag({ path: join(DOCS, 'vendor', 'slide-charts.js') });
-await page.addScriptTag({ path: join(DOCS, 'charts', 'charts.js') });
+const ctx = { window: {} };
+vm.runInNewContext(readFileSync(join(DOCS, 'charts', 'charts.js'), 'utf8'), ctx);
+const library = ctx.window.CHART_LIBRARY;
 
-const charts = await page.evaluate(async () => {
-  const boxes = window.CHART_LIBRARY.map(c => {
-    if (c.spec.card) delete c.spec.card.number; // 사이트 안의 순번이라 결과물에 필요 없다
-    const box = document.createElement('div');
-    box.style.width = '720px';
-    document.body.appendChild(box);
-    window.SlideCharts.render(box, c.spec, { theme: 'light', locale: 'ko-KR', height: 340 });
-    return box;
-  });
-  // 지역을 하나씩 강조하면 그 지역의 테두리(칠 없는 선)가 한 번 더 그려진다. 그것으로 이름과 경계선을 짝짓는다.
-  const big = root => [...root.querySelectorAll('svg path')].filter(n => n.getAttribute('d').length > 60);
-  // 테두리에는 작은 섬이 빠지므로 가장 긴 조각(본토)으로 견준다
-  const mainland = n => n.getAttribute('d').split('Z').sort((a, b) => b.length - a.length)[0];
-  const korea = window.CHART_LIBRARY.find(c => c.type === 'choropleth').spec;
-  const outlines = korea.data.map(d => d[korea.encoding.region]).map(name => {
-    const box = document.createElement('div');
-    box.style.width = '720px';
-    document.body.appendChild(box);
-    window.SlideCharts.render(box, { ...korea, options: { ...korea.options, highlight: name } }, { theme: 'light', locale: 'ko-KR', height: 340 });
-    return [name, box];
-  });
-  await new Promise(r => setTimeout(r, 2500)); // 글자 폭을 재고 다시 그리는 차트가 있다
-  const nameOf = new Map(outlines.map(([name, box]) => [mainland(big(box).find(n => n.getAttribute('fill') === 'none')), name]));
+const source = (name) => typeof PARTS[name] === 'function' ? PARTS[name].toString() : `const ${name} = ${JSON.stringify(PARTS[name])};`;
 
-  const PAINT = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-opacity', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'opacity', 'font-size', 'font-weight', 'text-anchor'];
-  const DROP = ['tabindex', 'aria-roledescription', 'aria-describedby', 'aria-labelledby', 'aria-live', 'aria-atomic', 'role', 'class', 'aria-hidden'];
-
-  return window.CHART_LIBRARY.map((c, i) => {
-    const vars = {};
-    const themed = boxes[i].querySelector('[data-ztd-theme]');
-    for (const m of themed.getAttribute('style').matchAll(/--ztd-([\w-]+):\s*([^;]+)/g)) vars[m[1]] = m[2].trim();
-    const card = boxes[i].querySelector('.ztd-card').cloneNode(true);
-
-    // 조작 단추, 화면 낭독용 사본, 보이지 않는 마우스 영역은 그림에 필요 없다
-    card.querySelectorAll('.ztd-btn, .ztd-sr, desc').forEach(n => n.remove());
-    card.querySelectorAll('svg [fill="transparent"]').forEach(n => { if (!n.getAttribute('stroke') || n.getAttribute('stroke') === 'none') n.remove(); });
-    card.querySelectorAll('svg > title').forEach(n => n.remove());
-
-    // 지도는 지역 이름과 위경도 계산식을 함께 적어야 다른 데이터로 다시 그릴 수 있다
-    let project = '';
-    if (c.type === 'choropleth') {
-      const seen = new Set();
-      for (const n of big(card)) {
-        const name = nameOf.get(mainland(n));
-        if (!name) throw new Error('이름을 찾지 못한 경계선이 있다: ' + n.getAttribute('d').slice(0, 30));
-        n.setAttribute('data-region', name);
-        seen.add(name);
-      }
-      if (seen.size !== c.spec.data.length) throw new Error('지역 이름이 겹친다');
-    }
-    if (c.type === 'symbolMap' || c.type === 'flowMap') {
-      const dots = [...card.querySelectorAll('svg circle')].map(n => [+n.getAttribute('cx'), +n.getAttribute('cy')]);
-      const known = c.type === 'symbolMap' ? c.spec.data.map(d => [d[c.spec.encoding.lon], d[c.spec.encoding.lat]]) : Object.values(c.spec.options.places);
-      project = { dots, known };
-    }
-
-    // 색 이름을 줄이고 좌표를 소수 한 자리로 맞춘다
-    const short = s => s.replace(/var\(--ztd-([\w-]+)(?:,\s*(?:[^()]|\([^()]*\))*)?\)/g, 'var(--$1)').replace(/-?\d+\.\d{2,}/g, x => String(+(+x).toFixed(Math.abs(+x) < 1 ? 2 : 1)));
-    const ids = new Map();
-    const all = [card, ...card.querySelectorAll('*')];
-    all.forEach(n => { if (n.id) { ids.set(n.id, 'd' + (ids.size + 1)); } });
-    for (const n of all) {
-      for (const a of [...n.attributes]) {
-        if (DROP.includes(a.name)) { n.removeAttribute(a.name); continue; }
-        let v = short(a.value);
-        for (const [from, to] of ids) v = v.split(from).join(to);
-        n.setAttribute(a.name, v);
-      }
-      if (n.id && !card.innerHTML.includes('#' + n.id)) n.removeAttribute('id');
-      const st = (n.getAttribute('style') || '').split(/;\s*/).filter(d => d && !/^(pointer-events|touch-action|cursor|outline|-webkit)/.test(d) && !/^transition/.test(d) && !/^min-(width|height): 0/.test(d));
-      st.length ? n.setAttribute('style', st.join('; ')) : n.removeAttribute('style');
-    }
-
-    // 되풀이되는 모양은 클래스로 묶는다
-    const look = n => {
-      const d = [];
-      if (n.namespaceURI.endsWith('svg') && n.tagName !== 'svg') for (const p of PAINT) if (n.hasAttribute(p)) d.push(p + ': ' + n.getAttribute(p) + (p === 'font-size' && /^[\d.]+$/.test(n.getAttribute(p)) ? 'px' : ''));
-      if (n.getAttribute('style')) d.push(n.getAttribute('style'));
-      return d.join('; ');
-    };
-    const count = new Map();
-    all.forEach(n => { const k = look(n); if (k) count.set(k, (count.get(k) || 0) + 1); });
-    const names = new Map();
-    for (const n of all) {
-      const k = look(n);
-      if (!k || count.get(k) < 3) continue;
-      if (!names.has(k)) names.set(k, 'c' + (names.size + 1));
-      if (n.namespaceURI.endsWith('svg')) PAINT.forEach(p => n.removeAttribute(p));
-      n.removeAttribute('style');
-      n.setAttribute('class', names.get(k));
-    }
-
-    card.setAttribute('class', 'card');
-    const html = card.outerHTML.replace(/<(rect|path|line|circle|ellipse|polygon|polyline|stop|use)((?:\s[^<>]*)?)><\/\1>/g, '<$1$2/>').replace(/(<(?:g|text|path|rect|line|circle|header|footer|svg|p|div|section|ul|li)[\s>])/g, '\n$1').trim();
-    const used = html + [...names.keys()].join(' ');
-    const root = Object.entries(vars).filter(([k]) => used.includes('var(--' + k + ')')).map(([k, v]) => '  --' + k + ': ' + v + ';');
-    const rules = [...names].map(([k, n]) => '.' + n + ' { ' + k + ' }');
-    return { c, root, rules, html, project };
-  });
-});
-await browser.close();
-
-/** 숫자 배열과 짧은 객체는 한 줄로 붙여 데이터를 읽기 쉽게 한다. */
-function compact(v, pad = '') {
-  const flat = JSON.stringify(v);
-  if (v === null || typeof v !== 'object' || flat.length < 110) return flat;
-  const inner = pad + '  ';
-  const rows = Array.isArray(v) ? v.map(x => inner + compact(x, inner)) : Object.entries(v).map(([k, x]) => `${inner}${JSON.stringify(k)}: ${compact(x, inner)}`);
-  const [a, b] = Array.isArray(v) ? '[]' : '{}';
-  return `${a}\n${rows.join(',\n')}\n${pad}${b}`;
-}
-
-const EXTRA = {
-  barRace: '- 이 차트는 시점이 바뀌며 순위가 움직인다. 인라인 스크립트로 시점을 1초 간격으로 넘기고, 재생과 멈춤 단추를 둔다. 아래 HTML은 한 시점의 모습이다.',
-};
-const MAP = '- 지도 경계선(path의 d)은 아래 HTML에 있는 것을 그대로 옮긴다. 새로 그리거나 외부 지도 파일을 찾지 않는다. 바꾸는 것은 칠하는 색과 점, 선, 라벨이다. 아래 HTML에 없는 지역이나 나라가 필요하면 지도를 지어내지 말고 막대 차트로 바꾸자고 제안한다.';
-
-/** 예시 지점의 위경도와 화면 좌표로 x, y = a + b*경도 + c*위도 를 맞춘다. */
-function mapFormula({ dots, known }) {
-  const geo = [...known].sort((p, q) => q[1] - p[1]); // 북쪽부터
-  const xy = dots.slice(-known.length).sort((p, q) => p[1] - q[1]);
-  const fit = k => {
-    const m = [0, 1, 2].map(() => [0, 0, 0, 0]);
-    geo.forEach(([lon, lat], i) => { const r = [1, lon - 127, lat - 36]; r.forEach((u, y) => { r.forEach((v, x) => { m[y][x] += u * v; }); m[y][3] += u * xy[i][k]; }); });
-    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) if (i !== j) { const f = m[j][i] / m[i][i]; m[j] = m[j].map((v, x) => v - f * m[i][x]); }
-    return m.map((r, i) => r[3] / r[i]);
+/** 이 함수들이 부르는 함수를 끝까지 따라가 모은다 */
+function needed(names) {
+  const seen = new Set();
+  const visit = (name) => {
+    if (seen.has(name)) return;
+    seen.add(name);
+    const code = source(name);
+    for (const other of Object.keys(PARTS)) if (new RegExp(`(?<![\\w$'"-]|(?<!\\.\\.)\\.)${other}\\b(?!:)`).test(code)) visit(other);
   };
-  const [X, Y] = [fit(0), fit(1)];
-  const off = Math.max(...geo.map(([lon, lat], i) => Math.hypot(X[0] + X[1] * (lon - 127) + X[2] * (lat - 36) - xy[i][0], Y[0] + Y[1] * (lon - 127) + Y[2] * (lat - 36) - xy[i][1])));
-  if (off > 3) throw new Error(`지도 계산식의 오차가 크다: ${off}`);
-  const f = c => `${c[0].toFixed(1)} + ${c[1].toFixed(2)} * (경도 - 127) + ${c[2].toFixed(2)} * (위도 - 36)`.replace(/\+ -/g, '- ');
-  return `- 지점의 자리는 이 식으로 구한다. x = ${f(X)}, y = ${f(Y)}. 점과 선은 지도 path와 같은 g 안에 둔다. 위경도를 모르는 곳은 지어내지 말고 나에게 묻는다.`;
+  names.forEach(visit);
+  return Object.keys(PARTS).filter((n) => seen.has(n));
 }
 
-mkdirSync(OUT, { recursive: true });
-for (const { c, root, rules, html, project } of charts) {
-  const isMap = ['choropleth', 'symbolMap', 'flowMap'].includes(c.type);
-  const doc = `<!DOCTYPE html>
+const js = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
+const specText = (spec) => `const spec = {
+  encoding: ${js(spec.encoding)},
+  options: ${js(spec.options)},
+  card: ${js(spec.card)},
+  data: [
+${spec.data.map((r) => '    ' + js(r)).join(',\n')}
+  ]
+};`;
+
+/** 여러 계열을 쌓는 차트는 음수가 오면 필드 이름이 같은 다른 차트로 바꿀 수 있게 그 함수를 함께 담는다 */
+const INSTEAD = { 'stacked-bar': 'groupedBar', area: 'lineChart', stream: 'lineChart' };
+
+/** 이름과 값만 있는 구성비 차트는 음수가 오면 막대로 바꿀 수 있게 막대 함수를 함께 담는다 */
+const WITH_BAR = ['pie', 'donut', 'segmented', 'waffle', 'treemap'];
+
+function page(c) {
+  const fn = TYPES[c.type].name, dark = CSS.replace(/\n\.sc\.is-dark \{[^}]*\}/, '');
+  return `<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${c.spec.card?.title ?? c.name}</title>
+<title>${kit.esc(c.spec.card.title)}</title>
 <style>
-:root {
-${root.join('\n')}
-}
-body { margin: 0; padding: 24px; background: #fff; }
-svg { display: block; overflow: visible; }
-.card { max-width: 720px; margin: 0 auto; }
-${rules.join('\n')}
+body { margin: 0; padding: clamp(0px, 3vw, 32px); background: #fff; }
+#chart { max-width: 860px; height: 540px; margin: 0 auto; }
+${dark.trim()}
 </style>
 </head>
 <body>
-${html}
+<div id="chart"></div>
+<script>
+(() => {
+// 1. 내 데이터. 바꾸는 곳은 여기뿐이다.
+${specText(c.spec)}
+
+// 2. 그리는 코드. 고치지 않고 그대로 옮긴다.
+${needed([fn, 'mount', ...(WITH_BAR.includes(c.id) ? ['bar'] : INSTEAD[c.id] ? [INSTEAD[c.id]] : [])]).map(source).join('\n')}
+
+mount(document.getElementById('chart'), spec, ${fn});
+})();
+</script>
 </body>
 </html>`;
-  if (doc.includes(FENCE)) throw new Error(`${c.id}: 코드 블록이 깨진다`);
-  const text = `# ${c.name} 프롬프트
+}
 
-아래 차트와 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
+/** 차트마다 데이터를 바꿀 때 알아야 할 것 */
+const NOTES = {
+  histogram: '한 행이 표본 하나다. binWidth는 막대 하나의 구간 폭이고, threshold.value를 넘긴 표본만 빨갛다. 기준과 똑같은 값은 지킨 것으로 센다. 그런 값이 있으면 부제에 "48시간 정각은 지킴"처럼 적는다. 벽돌의 구간은 기준값에서 나뉜다. 기준이 없으면 threshold를 지운다. 평균과 중앙값의 차이가 궁금하다고 하면 options에 mean: true를 넣어 평균도 긋는다. 아주 긴 값 몇 개가 있으면 평균만 그쪽으로 끌려가고 중앙값은 거의 그대로라고 설명한다.',
+  'butterfly-bar': '넓은 화면에서는 가운데 자에 highlight 집단의 비중이 이어진다. encoding.y에 두 집단의 필드 이름을 넣는다. highlight에는 강조할 집단 이름을 적는다.',
+  box: '한 행이 표본 하나다. 가운데 절반과 중앙값은 코드가 계산한다. 표본이 10개가 안 되는 그룹은 상자 대신 값을 눈금으로 찍고 표본 수를 적는다. 평균도 보이려면 options에 mean: true를 넣는다. 평균이 중앙값보다 크면 위쪽에 유난히 큰 값이 있다는 뜻이다.',
+  beeswarm: '한 행이 사람이나 거래 하나다. goal은 목표값이고 없으면 지운다. 한 행이 벽돌 하나로 그려지고, goal이 있으면 달성 인원은 코드가 센다.',
+  ridgeline: '한 행이 표본 하나이고, 화면에서도 벽돌 하나가 표본 하나다. 검은 벽돌이 중앙값이 든 자리이고, 중앙값은 이름 밑에 적힌다. 그룹마다 20개는 있어야 모양을 읽을 수 있고, 10개가 안 되면 코드가 표본 수를 적는다. options.countLabel에 벽돌 하나를 부르는 말(예: 직원 1명)을 적는다.',
+  line: 'mark는 깃발을 꽂을 시점(x)과 글(label)이다. 여러 번이면 배열로 적는다. 예: mark: [{ "x": "2026-03", "label": "1차 요금 인상" }, { "x": "2026-09", "label": "2차 요금 인상" }]. x는 데이터의 시점과 글자까지 같아야 하고, 깃발은 세 개까지가 읽기 좋다. 두 선이 만나거나 꺾이는 시점이 없으면 지운다. 계열은 5개까지다. 빠진 달은 행을 만들지 않아도 된다. 날짜 간격대로 자리를 비우고 선을 끊는다. 원하면 두 가지를 더한다. 제도 시행이나 행사 기간을 칠하려면 options에 bands: [{ "from": 시점, "to": 시점, "label": 이름 }]을 넣는다. from을 빼면 처음부터, to를 빼면 끝까지 칠한다. 시행 전후를 가르려면 시행한 때부터 끝까지 한 구간만 칠한다. 깃발은 시점 위에만 꽂히므로 두 선이 시점 사이에서 만나면 바로 다음 시점에 꽂는다. 그 사이가 빈 달이면 언제 만났는지 모르므로 "8월부터 앞섬"처럼 확인된 시점만 적는다. 앞뒤로 값이 달라졌다고 그 일이 원인이라고 쓰지 않는다. 두 선의 차이를 채우려면 options에 between: [계열 이름, 계열 이름]을 넣는다.',
+  area: '값은 0 이상이어야 한다. 강조할 계열이 맨 아래에 깔린다. 양쪽 기둥은 처음과 마지막 시점의 구성비이고 코드가 계산한다.',
+  sparkline: 'highlight에 min을 넣으면 가장 낮은 때, max를 넣으면 가장 높은 때에 깃발을 꽂는다. 지켜야 할 최소선이 있으면 options.floor에 { "value": 값, "label": 이름 }을 적고, 없으면 floor를 지운다. 최저일 때의 여유나 모자란 금액은 코드가 적는다.',
+  'scenario-fan': '지난 기간은 실적만, 앞으로의 기간은 비관, 기준, 낙관만 채우고 나머지는 null로 둔다. goal.value는 한 기간의 목표다. 결론이 연간 합계라면 부제에 분기 값의 합이라고 적고, 전망의 가정은 card.note에 적는다. 비관에서 낙관까지가 눈금 기둥이고, 기준 전망에서 목표까지의 차이는 코드가 기둥 안에 칠하고 적는다.',
+  'gantt-timeline': '날짜는 2026-09-01처럼 적는다. 2026.9.1이나 9/1로 받았으면 이렇게 바꾼다. now는 오늘, lines는 출시일 같은 기준일이다. slack은 어떤 업무(from)가 끝난 뒤 기준일(to)까지의 여유이다. 남은 날과 여유는 모두 두 날짜의 차이로 코드가 세므로(1월 31일에서 3월 2일까지는 30일) label을 적지 않는다. 없으면 slack을 지운다. 기준일을 넘기면 "며칠 초과"로 나온다. 일정이 밀렸으면 행마다 당초 종료일을 넣고 encoding.due에 그 필드 이름을 적는다. 밀린 만큼 검은 띠와 날수가 붙는다. 여유 날수는 끝난 다음 날부터 기준일 전날까지 센다(1월 31일에 끝나고 기준일이 3월 2일이면 29일). 이때 highlight에는 기준일에 가장 큰 영향을 주는 업무를 적는다. 가장 늦어진 업무도 결론에 나오면 배열로 둘 다 적는다. 빗금은 지나간 날짜일 뿐 진척률이 아니다. 휴대폰에서도 볼 것이면 업무 이름을 10자 안팎으로 줄인다.',
+  timeline: '시작과 종료는 시각을 숫자로 적는다(14시 30분은 14.5). 딱 떨어지지 않는 분은 60으로 나눠 소수 넷째 자리까지 적는다(9시 10분은 9.1667). 정지 기록만 있으면 나머지 시간은 가동 행으로 채우고, 그렇게 했다고 알려 준다. highlight에는 상태 이름을 적는다. 어느 라인인지가 질문이면 결론 문장에 라인 이름과 합계를 적는다. 그때는 그 라인을 가장 오래 세운 상태를 highlight에 적는다. 라인마다 멈춘 합계는 코드가 계산한다. 분까지 적은 기록이면 그림에 "3시간 5분"처럼 나오므로 결론도 같은 꼴로 적는다. total에 적은 상태의 시간을 줄 끝에 합하고, 나머지 상태는 띠에서 오려 내 오른쪽에 모은다. 멈춘 시간이 아주 짧거나 하루 대부분이면 오려 내지 않고 띠에 그대로 칠한다.',
+  cohort: '한 행은 묶음 하나의 한 시점이다. 시작 시점(경과 0)의 행과 처음 인원이 꼭 있어야 한다. 비율은 코드가 계산하고, 칸이 찬 높이가 남은 비율이다. 아직 지나지 않은 시점은 행을 만들지 않는다. 휴대폰에서는 4번째 시점까지만 보이니 결론이 그 뒤라면 답변에 알려 준다. 비율이 10%보다 낮은 칸은 소수 한 자리까지 저절로 적힌다. 올해와 작년처럼 여러 묶음을 견주면 highlight에 묶음 이름을 배열로 모두 적는다. 그러면 나머지 묶음의 평균과 견준다. 몇 번째 시점으로 견줄지 정하려면 options.at에 그 시점의 숫자를 적고, 결론도 같은 시점으로 쓴다. 두 평균은 묶음마다의 비율을 단순 평균한 값이다. 반올림한 두 값의 차이가 실제와 어긋나면 범례가 소수 한 자리로 적으니, 결론에도 범례의 숫자를 그대로 쓴다.',
+  calendar: '날짜는 2026-11-11 모양으로 적는다. 가장 큰 날에 이름표가 붙는다. 여섯 달까지 어울린다. 달마다 합계와 요일별 하루 평균은 코드가 계산한다. 가장 큰 날은 같은 달의 같은 요일 평균과 견주어, 넘긴 몫만 빨갛게 세운다. 결론에 배수를 쓸 때도 이 기준으로 계산한다.',
+  bump: '순위는 1이 가장 높다. 순위가 없는 때는 그 행을 뺀다.',
+  stream: '값은 0 이상이어야 한다. 정확한 값보다 부풀고 줄어드는 모양을 볼 때만 쓴다. highlight 계열은 기준선 아래에 그려지고, 정점과 처음 값의 배수를 코드가 적는다. 처음 값이 0이면 배수 대신 값만 적힌다.',
+  'spark-table': 'metrics에 지표마다 단위를 적고, 낮을수록 좋은 지표에는 better를 down으로 적는다. 목표가 있으면 목표와의 차이(%)를 코드가 계산해 좋은 쪽을 오른쪽에 그린다. 나빠진 지표만 저절로 빨갛게 된다. 나빠진 지표가 셋 이상이면 options.highlight에 결론 지표 이름을 적는다. 그 지표만 채운 빨강이 되고 나머지는 빨간 테두리로 남는다.',
+  bullet: '행은 22개까지 그대로 들어간다. 행이 많으면 실적과 목표가 막대 오른쪽 칸으로 옮겨진다. 더 많으면 #chart의 height를 한 행에 20px씩 늘린다. 행마다 실적과 목표를 넣으면 달성률은 코드가 계산한다. 합계 행에는 합계를 true로 적고 맨 끝에 둔다. 넓은 화면에서는 항목마다 남고 모자란 금액이 이어져 합계의 차이와 만난다. 목표가 없는 항목은 목표를 null로 둔다. 합계의 실적과 목표는 목표가 있는 항목만 더하고, 뺀 항목을 부제에 적는다. 그래서 내 표의 합계와 달라지면 바뀐 까닭을 답변에 적는다. 100%에 조금 못 미치는 값을 100%로 올려 적지 않는다. 모자란 금액은 코드가 계산해 빗금 위에 적는다. 실적이 음수인 항목도 숫자를 그대로 넣는다. 달성률 대신 "적자"와 모자란 금액이 나온다.',
+  gauge: '행은 하나다. 계획이 없으면 계획 필드를 null로 둔다. 100을 넘으면 자가 저절로 길어지고 100% 자리에 굵은 선이 생긴다. 빨강과 큰 차이는 계획과 견준 것이다. "연간 목표를 넘겼나"가 질문이면 계획에 100을, options.targetLabel에 "연간 목표"를 적어 결론과 그림이 같은 값을 견주게 하고, 원래 계획의 값은 부제에 적는다.',
+  'break-even': '행은 하나다. 고정비 단위가 억 원이고 판매량 단위가 만 대면 단가와 변동비는 만 원으로 적어야 셈이 맞는다. 손익분기점은 코드가 계산한다.',
+  bar: '값이 큰 순서로 행을 정렬해서 넣는다. 그래야 바로 위 순위까지 모자란 몫이 이어진다. 분기나 연령대처럼 순서가 있는 항목은 그 순서를 지키고 gap을 지운다. gap을 true로 두고 highlight에 1위를 적으면 2위를 넘어선 만큼만 빨갛게 칠하고 차이를 적는다. 1위가 결론이 아니면 gap을 지운다. highlight는 하나가 기본이고, 여럿이 함께 결론이면 배열로 적되 options.highlightLabel에 무엇을 빨갛게 했는지 반드시 적는다. 예: highlightLabel: "올해 새로 연 지점". 범례에 그대로 나온다. 목표처럼 넘었는지 볼 기준이 하나면 options.goal에 값을 적는다. 예: goal: 100. 이름은 options.goalLabel에 적고, 적지 않으면 목표다. 그러면 노란 기준선이 서고 빗금은 바로 위 순위 대신 기준선까지 남은 몫을 잇는다. 이때 gap은 지운다. 달성률만 있으면 이 차트를, 실적과 목표 금액이 따로 있으면 불릿 차트를 쓴다. 항목은 기타를 포함해 22개까지 그대로 들어간다. 모두 보여 달라고 했는데 더 많으면 묶지 말고 #chart의 height를 한 항목에 20px씩 늘린다. 설문이나 표본 조사 값이면 행마다 범위의 아래 끝과 위 끝을 넣고 encoding의 low와 high에 그 필드 이름을 적는다. 막대에 95% 범위가 그려진다. 다른 범위면 options.rangeLabel에 이름을 적는다. 5점 만점처럼 끝이 정해진 값이면 options.max에 만점을 적는다. 범위가 없는데 지어내지 않는다. 범위가 겹치는 항목끼리는 차이가 있다고 단정하지 않는다.',
+  'grouped-bar': '계열은 두세 개까지다. 계열이 두 개면 앞 계열은 빈 틀, 뒤 계열은 틀을 채우는 벽돌로 그려지고, 맨 아래에 나중 계열에서 앞 계열을 뺀 값이 저절로 나온다. 뺄셈이 뜻이 없는 두 계열이면 options에 diff: false를 넣는다. 데이터에서 마지막 계열이 채운 막대로 그려지므로 계획을 먼저, 실적을 나중에 적는다. 매출과 이익률처럼 단위가 다른 비율을 함께 보이려면 행마다 그 행의 비율을 넣고 encoding.rate에 그 이름을, options.rateLabel에 부를 이름을 적는다. 막대 위에 따로 띠가 생기고 축은 섞이지 않는다. 같은 자리에서 계열마다 비율이 다르면 선이 계열 수만큼 그려진다. 계열이 넷 이상이면 큰 순서로 셋만 남기거나 히트맵을 제안한다. highlight에는 시점 이름(그 시점만 빨강)이나 계열 이름(그 계열 전체가 빨강) 가운데 하나를 적는다. 좁은 화면에서 자리가 모자라면 맨 아래 차이 띠는 빠지고 막대의 칠만 남는다.',
+  'stacked-bar': '값은 0 이상이어야 한다. highlight는 하나가 기본이다. 두 계열이 함께 결론이면 배열로 둘까지 적는다. 첫 계열은 빨갛고 둘째 계열은 붉은 줄을 댄 옅은 면이 된다. 둘이면 grow는 쓰지 않는다. grow를 true로 두면 마지막 막대에서 highlight 계열이 첫 막대보다 늘어난 몫만 빨갛게 칠한다. 늘어난 양이 결론일 때만 켜고, 음수가 있어 groupedBar로 바꿨으면 전체 합계를 부제에 적는다. 비중이나 합계가 결론이면 지운다. 강조할 계열이 맨 아래에 깔린다. 합계는 코드가 계산한다.',
+  waterfall: '첫 행과 마지막 행은 구분을 total로, 나머지는 delta로 적는다. 시작 값에 증감을 모두 더한 값이 마지막 값과 같은지 먼저 확인한다. 다르면 고치지 말고 차이를 부제와 답변에 함께 적는다. 요인 이름은 "수출"처럼 짧게, 길어도 11자 안으로 적는다. 더 길면 휴대폰에서 잘린다. highlight에 마지막 행의 이름을 적으면 처음보다 늘거나 준 몫만 빨갛고, 요인 하나가 결론이면 그 요인의 이름을 적는다.',
+  tornado: 'base는 기준 결과다. 나쁠 때와 좋을 때의 결과값을 적으면 폭이 큰 순서로 정렬된다. 어느 열에 적었든 기준보다 낮은 값은 왼쪽, 높은 값은 오른쪽에 그려진다. highlight 요인은 기준에서 더 멀리 벗어난 쪽이 빨갛고, 2위 요인보다 더 벗어난 몫만 진하다. 손해를 물었는데 이익 쪽이 더 길면 options에 side: "low"를 넣어 낮은 쪽을 칠한다. 오르내림이 이익인지 손해인지는 자료의 결과값으로만 판단한다.',
+  pareto: '정렬과 누적 비중은 코드가 계산한다. threshold는 80이 보통이다.',
+  lollipop: '항목은 22개까지 그대로 들어간다. 더 많으면 #chart의 height를 한 항목에 20px씩 늘린다. 평균에서 좌우로 꿴 알의 수가 평균과의 차이이고, 알 하나의 값은 코드가 정해 범례에 적는다. 평균은 행의 단순 평균이다. 인원 가중 평균이 필요하면 average를 false로 두고 부제에 적는다. 목표처럼 넘었는지 볼 기준이 하나면 options.goal에 값을 적는다. 예: goal: 100. 이름은 options.goalLabel에 적고, 적지 않으면 목표다. 그러면 평균 대신 기준선에서 알을 꿰어, 오른쪽이 넘은 만큼이고 왼쪽이 모자란 만큼이 된다. 이때 평균과의 차이는 보이지 않는다. 여럿을 강조하면 options.highlightLabel에 까닭을 적는다.',
+  dumbbell: '두 시점의 값을 한 행에 넣는다. 차이는 코드가 계산하고, 단위가 %면 %p로 적힌다. 자루의 눈금을 세어도 차이가 나온다.',
+  slope: '시점은 꼭 두 개여야 한다. 세 개 이상이면 라인 차트를 쓰자고 제안한다. 계열은 7개까지다. 단위가 %이고 시점마다 합이 100이면 폭이 비중인 띠로, 아니면 기울기로 그려진다.',
+  radar: '모든 항목의 만점이 같아야 한다. 만점이 다른 항목은 점수를 만점으로 나누고 100을 곱해 100점 만점으로 맞추고, 부제에 적는다. options.max에 만점을 적는다. 후보는 두 곳, 항목은 5~8개가 알맞다. 후보가 둘이고 highlight에 하나를 적으면 항목마다 앞선 폭만 굵게 칠하고, 점수 차를 큰 순서로 펼친 막대와 승패, 평균 차이가 옆에 나온다. "어디가 나아"를 물으면 승패와 평균 차이를 함께 본다. 둘이 엇갈리면 한쪽이 낫다고 단정하지 않고, 결론에 "3개 항목에서 앞서지만 평균은 0.8점 낮음"처럼 둘 다 적는다.',
+  pie: '항목은 5개까지다. 더 많으면 작은 것부터 기타로 묶거나, 끝의 함수를 bar로 바꿔 전부 보여 준다. 비중을 물었으면 bar에는 금액 대신 비율(%)을 계산해 넣는다. 기타가 1위보다 크면 결론에 "단일 항목 가운데"라고 밝힌다. 합계와 비율은 코드가 계산한다. highlight 항목이 오른쪽 반원부터 차고, 절반을 넘긴 만큼은 왼쪽 반원에 이어진다. 넘긴 폭이나 모자란 폭은 코드가 적는다. 과반에서 5%p 안쪽이면 모든 비율이 소수 한 자리로 나오므로 결론에도 소수 한 자리까지 적는다. highlight는 하나만 적는다.', donut: '항목은 5개까지다. 더 많으면 작은 것부터 기타로 묶는다. 눈금 하나가 1%이고 highlight 항목이 12시에서 시작한다. 그 항목이 끝나는 자리에 칸 수가 적힌다.', segmented: '이 차트는 두 가지로 쓴다. 구성비 하나면 부록 그대로 쓴다. 5점 척도처럼 부정에서 긍정으로 이어지는 응답이 문항마다 있으면 encoding에 row를 더한다. 그러면 문항마다 접는 자를 가운데 못에 걸어 부정은 왼쪽, 긍정은 오른쪽으로 펴고, 보통은 접어 자 밑에 넣는다. 이때 encoding은 {"label":"응답","value":"비율","row":"문항"}, options는 {"unit":"%","levels":["매우 불만","불만","보통","만족","매우 만족"],"highlight":"평가 투명성"}처럼 적고, 데이터는 {"문항":"평가 투명성","응답":"매우 불만","비율":21}처럼 문항과 응답의 짝마다 한 행이다. levels는 부정에서 긍정 순서다. highlight에는 결론이 되는 문항을 적고, 그 문항에서 더 큰 쪽이 빨갛다. 반대쪽이 결론이면 options.side에 low(부정)나 high(긍정)를 적는다. 양쪽을 부르는 말은 options.sides: ["불만", "만족"]처럼 바꾼다. 응답 수가 짝수면 보통 없이 반으로 나뉜다. 문항은 12개까지 그대로 들어가고, 더 많으면 #chart의 height를 한 문항에 28px씩 늘린다. 긍정이 높은 문항부터 넣으면 읽기 쉽다. 7점이나 10점 척도는 다섯 단계 이하로 묶고 묶은 기준을 부제에 적는다. 결론의 긍정 비율은 만족과 매우 만족의 합이고 보통은 넣지 않는다. 평균 점수만 받았으면 비율을 지어내지 말고 막대 차트로 그린다. 여기부터는 구성비 하나일 때의 안내다. 항목은 5개까지다. 항목끼리의 크기 비교가 목적이면 막대 차트가 더 빠르고, 이 차트는 위에서부터 더한 몫(누적)을 보일 때 낫다. 합계와 비율은 코드가 계산한다. 접는 자를 펼친 모양이라 큰 항목부터 아래로 한 마디씩 내려가고, 맨 위 자가 전체 100%다.',
+  waffle: '한 칸이 전체의 1%다. highlight 항목만 벽에 남고 나머지는 옆에 따로 쌓인다. 비율은 코드가 계산한다. 1%가 안 되는 항목은 반올림되어 한 칸이거나 칸이 없으니 이름표의 비율로 읽는다고 알려 준다.', marimekko: '묶음과 계열의 모든 조합을 넣는다. 묶음은 6개, 계열은 4개까지다. 전체 평균과 평균을 넘긴 몫은 코드가 계산한다.',
+  scatter: '한 행이 점 하나다. 묶음이 없으면 encoding에서 series를 지운다. 점이 12개 이하면 이름이 저절로 붙고, highlight에 점의 이름을 적어도 된다. 두 축의 단위가 다르면 unit 대신 xUnit과 yUnit을 적는다. refX는 세로 기준선이고 없으면 지운다. 네 구역으로 나누려면 refY: { "value": 값, "label": 이름 }과 zones: [왼쪽 위, 오른쪽 위, 왼쪽 아래, 오른쪽 아래]를 options에 더한다. 구역 이름은 8자 안팎으로 쓰고, 기준값을 어떻게 정했는지(평균, 목표) 부제에 적는다. 두 값이 함께 움직인다고 원인이라고 쓰지 않는다. 가로축이 날짜나 달이면 이 차트 대신 라인 차트를 제안한다.',
+  bubble: '크기 값은 0보다 커야 한다. 벽돌 하나가 얼마인지는 코드가 정해 범례에 적고, 벽돌 수를 세면 크기가 나온다. 가로와 세로의 단위는 xUnit과 yUnit에 적는다.', heatmap: '제목이 말하는 칸과 이름표가 붙은 칸이 같아야 한다. 적지 않으면 값이 가장 큰 칸에 이름표가 붙는다. 낮은 값이 결론이면 options에 focus: "min"을 넣는다. 다른 칸이 결론이면 options에 highlight로 그 칸의 가로와 세로 이름을 적는다. 예: highlight: ["5월", "의류"]. 줄 이름 하나만 적으면 그 줄에서 가장 큰 칸에 붙는다. 만족도처럼 척도가 정해진 값이면 min과 max에 척도의 양 끝을 적어 작은 차이가 크게 보이지 않게 한다. 빈 칸은 null로 둔다. 좁은 화면에서는 가로와 세로가 저절로 바뀐다.',
+  network: '한 행이 연결 하나다. highlight에 중심 노드를 적으면 그 노드가 가운데 긴 단자대가 되고 바로 이어진 곳이 위아래로 늘어선다. 선의 굵기가 값이고 모든 선이 같은 척도다. 중심 노드의 이름은 8자 안으로 줄인다. 노드는 15개까지다.',
+  parallel: 'dimensions에 축이 될 필드 이름을, dimensionLabels에 축 이름과 단위를 적는다. 낮을수록 좋은 축은 invert에 넣는다. 축은 6개까지다. highlight 후보의 순위는 코드가 축 아래에 적고, 1위인 축에는 2위와 벌어진 폭을 칠한다.',
+  'risk-matrix': '위험 이름은 14자 안팎으로 줄인다. 가능성과 영향은 1부터 5까지의 정수다. limit은 대응 기준 점수다. 점수의 근거를 부제나 답변에 적는다.',
+  funnel: '앞 단계부터 순서대로 적는다. 통과율은 코드가 계산한다. 막대마다 앞 단계가 100%이고, 실제 수는 따로 그린 가는 띠로 읽는다. 다음 단계가 더 크면 통과율 대신 "늘어남"이라고 표시된다. "가장 많이 빠지는 단계"를 물으면 빠진 수가 가장 큰 단계를 highlight에 적고, 통과율이 가장 낮은 단계가 따로 있으면 답변에 함께 알린다. 단계 이름은 10자 안팎으로 줄인다. 늘어난 까닭을 들었으면 부제에 적고, 듣지 못했으면 숫자를 확인하라고 알려 준다.',
+  sankey: '한 행이 흐름 하나다. 가운데 노드는 들어온 합과 나간 합이 같은지 먼저 확인한다. 되돌아가는 흐름은 넣지 않는다. 모든 층이 맨 위 자 하나를 함께 쓰므로 어느 층에서나 폭을 그대로 견줄 수 있다. highlight에는 결론이 되는 끝 노드를 적는다. layers에는 층 이름을 위에서부터 짧게(2~4자) 적고, 이름 붙일 말이 없으면 지운다. 끝까지 가지 못하고 거기서 멈춘 노드(이탈, 취소, 경쟁사 선택)는 options.stop에 이름을 적는다. 빗금이 되고 범례에 "여기서 멈춤"이 붙는다. 보류나 진행 중처럼 아직 끝나지 않은 노드는 적지 않는다.',
+  chord: '한 행이 한쪽에서 다른 쪽으로 간 금액이다. highlight에 적은 곳이 내보낸 몫만 빨갛고 자 위쪽 활로 그려진다. 나머지는 자 아래쪽에 그려진다. 거래가 없는 곳도 0인 행을 넣으면 "거래 없음"으로 적힌다. 활의 굵기가 금액이고 뾰족한 끝이 받는 쪽이다. 상자에는 보낸 금액과 받은 금액이 적힌다. 참여 주체는 8곳까지다.',
+  treemap: '묶음은 5개, 항목은 15개까지다. 값은 0보다 커야 한다. 너무 작아 이름이 안 들어가는 칸은 범례에 적힌다. highlight가 1위 항목이면 2위보다 큰 만큼만 빨갛다.', tree: '맨 위 조직의 상위는 null로 둔다. 본부는 6개까지, 단계는 세 단계까지다. 상위 조직의 인원은 코드가 더한다. 이름이 같은 팀이 둘이면 id를 다르게 적는다. 겸직처럼 같은 사람이 두 팀에 있으면 한쪽에만 넣거나(다른 쪽은 0, 이름 뒤에 겸직이라고 적는다) 양쪽에 넣고 부제에 몇 명이 두 번 세였는지 적는다. 맨 위 띠는 인원 비율대로 나뉜다. highlight에는 조직의 id나 이름을 적는다.',
+  sunburst: '묶음 이름과 항목 이름, 값을 한 행에 적는다. 항목은 15개까지다. highlight에는 묶음 하나를 적는다. 나머지 묶음의 항목은 "그 밖의 팀 몇 개"로 합쳐진다. 그 묶음이 떨어져 나와 12시에서 시작하고, 그 안의 항목이 옆에 곧은 막대로 펼쳐진다.',
+  'symbol-map': '벽돌 하나가 얼마인지는 코드가 정해 범례에 적는다. 경도와 위도를 숫자로 적는다. 도시 이름만 받았으면 시청 근처 좌표를 쓰고 부제에 "도시 중심에 표시"라고 적는다. 광주처럼 같은 이름의 도시가 둘이면 광역시로 그리고, 맞는지 답변에서 묻는다. 어디인지 알 수 없는 곳은 지어내지 말고 묻는다.',
+  'flow-map': 'places에 출발지와 도착지의 [경도, 위도]를 적고 highlight에 강조할 [출발, 도착] 짝을 적는다. 강조한 흐름만 차선으로 그려지고 나머지는 선 하나로 합쳐진다. 위경도를 모르는 곳은 지어내지 말고 나에게 묻는다.',
+};
+const SIDO = '지도는 우리나라 시도만 그린다. 시도 이름은 서울, 부산, 대구, 인천, 대전, 울산, 세종, 경기, 강원, 충북, 충남, 전북, 전남광주, 경북, 경남, 제주로 적는다. 서울특별시 같은 정식 이름도 이렇게 줄인다. 광주나 전남으로 나뉜 값이면 합쳐서 전남광주로 적고, 비율은 단순 평균을 내지 말고 나에게 원래 건수를 묻는다. 답을 받기 전에는 전남광주를 null로 두고, 부제에 "광주 89.5%, 전남 76.9%는 합산 전이라 지도에서 뺌"처럼 받은 두 값을 그대로 적는다. 이 두 값까지 놓고 보아도 맞는 말만 결론으로 쓴다. 시군구나 다른 나라의 값이면 지도를 지어내지 말고 막대 차트로 바꾸자고 제안한다.';
+
+/** 엑셀 기본 차트와 무엇이 다른지. 보고 자리에서 물으면 이 한 줄로 답한다. */
+const EDGE = {
+  histogram: '막대가 아니라 표본 하나가 벽돌 하나라서, 기준을 넘긴 건수를 직접 셀 수 있다.',
+  'butterfly-bar': '두 집단의 막대를 등지고 세워 연령대마다 어느 쪽이 많은지와 비중을 함께 읽는다.',
+  box: '상자 밑에 표본을 바코드처럼 찍어, 값이 몰린 곳과 표본 수를 숨기지 않는다.',
+  beeswarm: '목표선 위로 달성한 사람을, 아래로 못 미친 사람을 한 칸씩 쌓아 그룹마다 인원을 바로 견준다.',
+  ridgeline: '매끈한 곡선 대신 벽돌로 쌓아, 봉우리 높이가 실제 사람 수다.',
+  line: '두 선의 차이를 면으로 칠해, 언제 얼마나 벌어지고 뒤집혔는지 선을 따로 비교하지 않고 본다. 달마다의 차이는 아래 띠에 세운다.',
+  area: '양 끝에 처음과 마지막의 구성비 기둥이 서서, 규모와 비중의 변화를 한 장에서 읽는다.',
+  sparkline: '날마다 최소선까지의 여유를 막대로 세워, 가장 짧은 막대가 가장 위태로운 날이다.',
+  'scenario-fan': '때마다 기준 전망에서 목표까지 자를 세워 모자란 양을 적고, 그 합을 범례에 적는다.',
+  'gantt-timeline': '막대를 일주일 칸으로 잘라 기간을 세고, 오늘부터 기준일까지 남은 날을 자로 잰다.',
+  timeline: '멈춘 시간을 띠에서 오려 내 오른쪽 자에 모아, 언제 멈췄는지와 모두 얼마인지를 함께 읽는다.',
+  cohort: '색 농도 대신 칸이 찬 높이로 남은 비율을 보여 주고, 나머지 묶음의 평균을 넘긴 몫만 칠한다.',
+  calendar: '튀는 하루를 전체 평균이 아니라 같은 요일의 평균과 같은 자에서 견준다.',
+  bump: '처음 순위에서 오른 만큼 벽돌을 쌓아 몇 계단 올랐는지 센다.',
+  stream: '강조한 계열만 기준선 아래로 내려, 흔들리는 바닥 없이 정점이 처음의 몇 배인지 잰다.',
+  'spark-table': '단위가 다른 지표를 목표와의 차이(%)로 바꿔 자 하나에 올린다. 오른쪽이 목표보다 나은 쪽이다.',
+  bullet: '달성률 옆에 남고 모자란 금액을 이어 붙여, 전체 부족분이 어느 항목에서 났는지 보인다.',
+  gauge: '반원 계기판 대신 긴 자를 눕혀, 1% 차이도 눈금으로 읽는다.',
+  'break-even': '판매량을 칸으로 깔아, 고정비를 갚는 칸과 이익으로 남는 칸을 나눠 센다.',
+  bar: '막대마다 바로 위 순위까지 모자란 몫을 이어, 순위 사이가 붙어 있는지 벌어졌는지 보인다.',
+  'grouped-bar': '실적 막대에 계획 높이를 금으로 긋고, 넘긴 만큼과 모자란 만큼을 따로 칠한다.',
+  'stacked-bar': '마지막 막대에서 처음보다 늘어난 몫만 빨갛게 칠해 증가의 원인이 먼저 보인다.',
+  waterfall: '처음 막대의 끝을 마지막 막대까지 내려 긋고, 늘거나 준 몫만 칠해 순증감을 바로 잰다. 늘린 요인과 줄인 요인은 면과 빗금으로 갈려 흑백에서도 구별된다.',
+  tornado: '나쁠 때와 좋을 때를 기준값 양쪽에 같은 눈금으로 펼치고, 가장 위험한 가정이 2위보다 얼마나 더 흔들리는지 칠한다.',
+  pareto: '누적 곡선과 두 번째 축을 없애고, 누적 80%를 넘는 자리에 선을 그어 거기까지 센다.',
+  lollipop: '평균선 좌우에 크기가 정해진 주판알을 꿰어 평균과의 차이를 센다.',
+  dumbbell: '옮겨 간 폭만 떼어 오른쪽 자에 바닥을 맞춰 다시 재므로, 출발점이 달라도 폭을 견준다.',
+  slope: '선 대신 폭이 비중인 띠로 이어, 순위와 크기의 변화를 함께 본다.',
+  radar: '면적 대신 항목마다 앞선 폭만 칠하고, 점수 차를 큰 순서로 펼쳐 승패를 센다.',
+  pie: '원을 절반에서 둘로 갈라, 왼쪽 반원으로 넘어온 만큼이 과반을 넘긴 몫이다.',
+  donut: '눈금 100개를 다이얼처럼 둘러, 결론이 끝나는 자리의 숫자가 곧 비율이다.',
+  segmented: '100% 자를 마디마다 꺾어 내려, 몫의 크기와 거기까지의 누적을 함께 읽는다. 설문 문항이 여럿이면 보통을 접어 넣어, 부정과 긍정이 모두 가운데 0에서 시작한다.',
+  waffle: '벽에서 나머지 칸을 빼내 옆에 쌓아, 남은 칸과 빠진 칸을 따로 센다.',
+  marimekko: '전체 평균에 자를 긋고, 평균을 넘긴 몫만 빨갛게 칠한다.',
+  scatter: '기준선 양쪽의 평균을 긋고 그 차이를 자로 잰다. 축에는 점의 자리가 바코드로 찍힌다.',
+  bubble: '원의 넓이를 짐작하는 대신, 벽돌 수를 세어 크기를 읽는다.',
+  heatmap: '튀는 칸마다 그 줄의 평소 크기를 모서리로 겹쳐, 평소보다 얼마나 큰지 바로 본다.',
+  network: '얽힌 거미줄 대신 중심을 긴 단자대로 눕혀, 바로 이어진 곳의 수와 굵기를 센다.',
+  parallel: '축마다 눈금 자를 세우고 위쪽이 늘 유리하도록 방향을 맞춘 뒤, 축 아래에 순위를 달아 몇 번 1위인지 센다.',
+  'risk-matrix': '칸이 점수만큼 차오르고, 대응 기준이 계단 모양 선으로 지나간다.',
+  funnel: '단계마다 앞 단계를 100%로 다시 펼쳐, 인원이 줄어도 통과율을 같은 길이로 견준다.',
+  sankey: '모든 단계를 같은 자 위에 놓고, 단계를 건너뛰는 흐름은 옆 차선으로 곧게 내려 폭을 끝까지 견준다.',
+  chord: '곧은 자 위에 그룹을 세우고, 상자 안의 검은 띠로 보낸 몫과 받은 몫을 가른다.',
+  treemap: '선반 한 칸의 넓이가 전체의 1%라서 넓이를 짐작하지 않고 센다.',
+  tree: '맨 위 띠를 본부 크기대로 잘라 내려, 구조와 인원의 비율을 함께 본다.',
+  sunburst: '강조한 묶음을 떼어 내 그 안의 항목을 곧은 막대로 편다. 고리로는 견주기 어려운 크기를 1% 눈금으로 비교한다.',
+  choropleth: '지도 옆에 평균과의 차이를 막대로 이어, 색으로는 안 보이는 차이를 길이로 읽는다.',
+  'symbol-map': '지도에는 벽돌 탑을 세우고 목록에는 같은 벽돌을 눕혀, 멀리 떨어진 지점도 길이로 견준다.',
+  'tile-map': '면적이 다른 시도를 같은 크기 타일로 바꾸고, 타일마다 같은 자를 새겨 값의 자리를 읽는다.',
+  'flow-map': '물량만큼 차선을 나란히 깔아, 굵기를 짐작하지 않고 차선을 센다.',
+};
+
+/** 결론과 데이터를 적는 칸. 열 이름은 예시 데이터에서 가져온다. */
+function table(c) {
+  const rows = c.spec.data, used = JSON.stringify([c.spec.encoding, c.spec.options.dimensions]), cols = Object.keys(rows[0]).filter((k) => used.includes(`"${k}"`)), few = rows.slice(0, 2);
+  return `${cols.join(', ')}\n${few.map((r) => '- ' + cols.map((k) => r[k] ?? '(빈칸)').join(', ')).join('\n')}`;
+}
+
+function prompt(c, html) {
+  const e = Object.entries(c.spec.encoding).map(([k, v]) => `${k}${/^(label|group|lon|lat|target|type|sum|plan|name)$/.test(k) ? '은' : '는'} ${[].concat(v).join(', ')}`).join(', ');
+  const note = [NOTES[c.id], ['choropleth', 'tile-map'].includes(c.id) ? SIDO : '', c.id === 'choropleth' ? '노란 기준선은 시도 값을 그대로 더해 나눈 단순 평균이라 전국 평균과 다를 수 있다. 전국 평균을 받았으면 options.average에 그 값을 적는다.' : '', ['symbol-map', 'flow-map'].includes(c.id) ? '지도는 우리나라만 그린다. 다른 나라의 지점이면 막대 차트로 바꾸자고 제안한다.' : ''].filter(Boolean);
+  if (!note.length || !EDGE[c.id]) throw new Error(`${c.id}: 데이터 설명이 없다`);
+  return `# ${c.name} 프롬프트
+
+아래 완성 HTML과 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
 
 - 쓰임: ${c.summary}
 - 잘 맞는 경우: ${c.useWhen}
 - 맞지 않는 경우: ${c.avoidWhen}
+- 엑셀 기본 차트와 다른 점: ${EDGE[c.id]} 누가 물으면 이대로 답한다.
+
+## 내 데이터의 모양
+
+아래 열이 있으면 된다. 열 이름은 달라도 되고, 순서도 상관없다. 뜻이 같은 열을 찾아 맞춘다. 두 줄은 모양을 보여 주는 예시다.
+
+${table(c)}
 
 ## 만드는 법
 
-- 결과는 그대로 열리는 HTML 파일 하나다. 외부 스크립트, 외부 스타일, 차트 라이브러리를 쓰지 않는다. 인라인 SVG와 HTML로 그린다.
-- 부록의 완성 HTML이 디자인의 정본이다. 색, 글자 크기와 굵기, 여백, 눈금선, 라벨 위치, 카드 틀을 그대로 따른다.
-- 부록의 좌표는 예시 데이터의 것이다. 내 데이터로 바꿀 때는 좌표를 어림하지 말고, 데이터 배열과 눈금 계산식을 담은 인라인 스크립트로 SVG를 그린다. 눈금의 최솟값과 최댓값, 항목 수, 단위도 내 데이터에 맞춘다.
-- 스크립트는 전체를 (() => { ... })() 안에 넣는다. 바깥에 const top, name, status처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 빈 화면이 된다.
-- 막대와 면적의 길이는 0에서 시작한다. 라벨이 겹치거나 잘리면 위치를 옮기거나 줄을 나눈다.
-- 도형마다 <title>을 넣어 마우스를 올리면 이름과 값이 보이게 한다.
-${isMap ? MAP + '\n' : ''}${c.type === 'choropleth' ? '- 경계선마다 지역 이름이 data-region으로 적혀 있다. 그 이름으로 값을 찾아 칠한다.\n' : ''}${project ? mapFormula(project) + '\n' : ''}${EXTRA[c.type] ? EXTRA[c.type] + '\n' : ''}
+- 결과는 그대로 열리는 HTML 파일 하나다. 외부 스크립트, 외부 스타일, 차트 라이브러리를 쓰지 않는다.
+- 부록의 완성 HTML을 옮기고 spec과 head의 title만 내 데이터로 바꾼다. "그리는 코드"와 style은 줄이거나 고치지 않는다(슬라이드에 넣을 때, 색을 바꿀 때, 음수가 있을 때만 아래 안내대로 바꾼다). 눈금, 비율, 라벨 자리, 화면 크기에 맞춘 배치는 코드가 계산한다.
+- 데이터의 필드 이름을 바꾸면 encoding도 함께 바꾼다. 지금은 ${e}이다.
+- 단위는 options.unit에 적는다.${c.spec.options.highlight ? ' highlight에는 예시와 같은 종류의 이름(항목이면 항목, 계열이면 계열)을 데이터와 똑같이 적는다. 결론이 전체 합계나 추세라면 거기에 가장 크게 영향을 준 이름을 고른다.' : ''}
+${note.map((n) => '- ' + n).join('\n')}
+
+## 숫자를 다루는 법
+
+- 빈 값은 0으로 채우지 않고 null로 둔다. 화면에 "자료 없음"으로 나온다. 빈 값이 있는 항목은 순위와 증감을 말할 때 빼고, 뺐다고 부제에 적는다.
+- 빠진 달, 분기, 주차는 행을 지어내지 않는다. 시점 이름을 "2026년 3월", "2026년 2분기", "5주차"처럼 적으면 코드가 빈자리를 띄우고 빠졌다고 적는다.
+- 표에 단위가 다른 열(금액, 비율, 인원)이 섞여 있으면 이 차트에 맞는 열 하나만 쓰고, 쓰지 않은 열을 답변에 적는다. 억 원과 만 원처럼 크기만 다르면 한 단위로 맞춘다.
+- 합계나 소계 행은 항목으로 넣지 않는다. 항목의 합과 맞는지 확인하는 데만 쓴다(합계 행을 넣으라고 위에 적힌 차트는 예외다).
+- 회계 표의 △6.2, ▲6.2, (13.6)은 음수다. -6.2, -13.6으로 적는다. 증감률 칸의 ▲처럼 오름을 뜻하는지 헷갈리면 다른 칸과 맞춰 보고, 그래도 모르면 묻는다.
+- 숫자 칸에는 숫자만 적는다. "약 30"이나 "3억" 같은 글자가 섞이면 숫자로 바꾸고, 바꾼 기준을 답변에 적는다. "약"이나 "정도"가 붙은 값은 부제에 "약 표시는 어림값"처럼 어느 항목이 어림값인지 함께 적는다.
+- 단위는 가장 큰 값의 정수 자리가 네 자리를 넘지 않게 고른다(18,425백만 원이면 184.3억 원). 단위를 바꿔도 원래 자리의 숫자는 버리지 않는다(48,200명을 만 명으로 바꾸면 4.82). 사람 수나 건수처럼 세는 값, 그리고 큰 값과 작은 값의 차이가 백 배를 넘는 자료는 자리가 길어도 원래 단위로 둔다. 비율은 코드가 이 숫자로 계산하므로 미리 반올림하면 틀린다. 소수는 한 자리면 충분하고, 0.1이 안 되는 값이 있으면 한 단계 작은 단위로 모두 바꾼다. 1보다 작은 값은 0.45처럼 두 자리까지 둔다.
+- 이름이 20자를 넘으면 공통으로 되풀이되는 말을 부제로 옮기고 다른 부분이 남게 줄인다. 줄인 이름의 뜻을 답변에 적는다. 두 이름이 같아지면 안 된다.
+- 값 하나가 나머지보다 열 배 넘게 커도 축을 끊거나 값을 줄이지 않는다. 그 크기 차이가 결론이면 그대로 그리고, 나머지끼리의 비교가 결론이면 그 하나를 빼고 그린 뒤 뺀 항목과 값을 부제에 적는다.
+- 항목이 너무 많으면(위에 적힌 개수를 넘으면) 큰 순서로 남기고 나머지를 "기타 N곳"으로 묶는다(N은 묶은 개수이고, 사람이나 제품이면 명, 개로 적는다). 묶었다고 부제에 적는다. "기타"는 값이 커도 맨 끝에 두고 1위로 말하지 않는다.
+- 내 데이터가 "맞지 않는 경우"에 들면 그리기 전에 한 줄로 알려 주고, 거기 적힌 차트를 제안한다.
+- 받은 값이 이미 비율(%)이면 unit을 %로 두고 받은 숫자를 그대로 넣는다. 반올림 때문에 합이 99나 101이어도 고치지 않고, card.note에 "반올림해서 합이 100%와 다름"이라고 적는다.
+- 비율끼리의 차이는 %가 아니라 %p로 적는다.
+- 적자나 감소가 섞이면 증가율을 계산하지 않고 "흑자 전환", "적자 확대"처럼 적는다. 이 차트가 음수를 그릴 수 없으면(구성비, 누적, 크기 차트) 음수를 빼거나 0으로 바꾸지 않는다. ${WITH_BAR.includes(c.id) ? `맨 끝 줄의 ${TYPES[c.type].name}를 bar로만 바꾸면 0에서 갈라지는 가로 막대가 그려진다. 행은 값이 큰 순서로 넣는다.` : INSTEAD[c.id] ? `맨 끝 줄의 ${TYPES[c.type].name}를 ${INSTEAD[c.id]}로만 바꾸면 0 아래로도 그려지는 ${INSTEAD[c.id] === 'groupedBar' ? '묶은 막대가' : '라인 차트가'} 나온다.${INSTEAD[c.id] === 'groupedBar' ? ' grow는 지운다. highlight는 그대로 두면 그 계열 전체가, 시점 이름을 적으면 그 시점만 빨갛다.' : ''}` : '부록의 색과 글꼴로 0에서 갈라지는 막대를 대신 그린다.'} 바꾼 까닭을 한 줄로 알려 준다.
+- 받은 숫자가 서로 맞지 않으면(합계와 항목의 합, 시작과 끝) 고쳐 쓰지 말고 어디가 다른지 알려 준다.
+
 ## 글 쓰는 법
 
-- 제목은 명사구로 쓰고, 그 아래 줄에 기간과 단위를 적는다.
-- 맨 아래 결론은 데이터에서 다시 계산한 한 문장이다. "~함", "~임"으로 끝낸다. 예시의 문장과 숫자를 남기지 않는다.
-- 강조색(--accent)은 결론에 해당하는 항목에만 쓴다. 나머지는 중립색으로 둔다.
-- 출처를 적는다. 내가 알려 주지 않으면 "출처: 확인 필요"라고 쓰고, 없는 수치나 출처를 지어내지 않는다.
+- card.title은 명사구, card.subtitle은 기간과 단위다. 기간을 모르면 단위만 적고, 기간을 알려 달라고 답변에 적는다.
+- card.takeaway는 데이터에서 다시 계산한 결론 한 문장이다. "~함", "~임"으로 끝내고 40자 안팎으로 쓴다. 예시의 문장과 숫자를 남기지 않는다. 다 쓴 뒤 문장 속 숫자를 데이터와 한 번 더 맞춰 본다.
+- card.key는 takeaway 안의 핵심 숫자다. takeaway에 있는 글자와 똑같이 적어야 빨갛게 보인다.
+- card.source에 출처를 적는다. 내가 알려 주지 않으면 비워 둔다. 화면에 "확인 필요"로 나온다. 없는 수치나 출처를 지어내지 않는다.
+
+## 슬라이드에 넣을 때
+
+- 16:9 슬라이드에 넣어 달라고 하면 #chart의 max-width를 없애고 margin을 0으로 바꾼 뒤 너비와 높이를 넣을 자리에 맞춘다. 배경과 여백을 준 body의 style은 옮기지 않는다. 슬라이드 제목이 따로 있으면 spec에서 card를 지운다. 그러면 그림만 남는다. 범례와 출처도 함께 사라지므로 색의 뜻과 출처를 슬라이드 글에 한 줄씩 적는다.
+- 차트의 바탕을 그 장의 바탕색에 맞춘다. style의 .sc에서 --sc-paper를 그 장의 바탕색으로 바꾼다. 글자의 테두리와 빈칸이 이 색으로 칠해지므로, 그냥 두면 어두운 장에 흰 얼룩이 남는다. 바탕이 그러데이션이나 사진이면 차트가 놓일 자리에 단색 면을 깔고 그 색을 적는다.
+- 어두운 장이면 --sc-paper만 바꿔도 글자(--sc-ink), 작은 글자(--sc-sub), 테두리(--sc-edge), 막대(--sc-sand), 모눈(--sc-cross), 결론의 빨강을 코드가 밝은 쪽으로 맞춘다. 덱의 색으로 맞추려면 --sc-ink에 그 장의 글자색을, --sc-sand에 바탕보다 한 단계 밝은 색을 직접 적는다. 직접 적은 색은 코드가 바꾸지 않는다. 바탕이 빨강 계열이면 --sc-red를 흰색처럼 바탕에서 눈에 띄는 색으로 바꾼다.
+- 덱의 style에 svg text나 p에 거는 규칙이 있어도 차트의 글자색과 크기는 그대로 나온다. 덱의 규칙에 !important가 있으면 차트 칸을 그 규칙에서 뺀다. 다 넣은 뒤 빨간 글자와 막대 안의 흰 글자가 보이는지 확인한다.
+- 1280×720 화면에서 뒷자리까지 읽혀야 하면 글자를 키운다. #chart의 margin을 0으로 둔 채 너비와 높이를 넣을 자리의 3분의 2로 줄이고 transform: scale(1.5)와 transform-origin: 0 0을 준다. 글자가 18px 안팎이 되고 배치는 코드가 다시 맞춘다.
+- 1600×900이나 1920×1080처럼 더 큰 화면이면 칸을 넣을 자리의 절반으로 줄이고 scale(2)를 준다.
+- 큰 차트 하나로 한 장을 채우려면 결론, 근거 숫자, 가정이 모두 보여야 한다. 가정이나 뺀 항목은 card.note에 한 문장으로 적는다. 출처 옆에 나온다.
+
+## 색을 바꿀 때
+
+- 회사 색으로 바꿔 달라고 하면 .sc의 --sc-red 하나만 그 색으로 바꾼다(만드는 법의 "style은 고치지 않는다"의 예외다). 옅은 단계 색과 그 위의 글자색은 코드가 맞춘다. 연한 색을 주면 글자는 어둡게, 결론의 숫자는 밑줄 띠로 바뀐다.
+- 회사 색이 둘이면 더 진하고 눈에 띄는 색을 --sc-red에 넣는다. 다른 하나는 쓰지 않는 것이 기본이고, 색 하나만 쓴 까닭(결론만 눈에 띄게 하려는 것)을 답변에 알린다. 남색처럼 흰 바탕에서 글자로 읽힐 만큼 진할 때만 --sc-ink에 넣는다. 하늘색, 노랑, 연두처럼 밝은 색은 --sc-ink에 넣지 않는다.
+- 회사 색이 노란색에 가까우면 기준선 색 --sc-gold를 다른 색으로 바꿔 서로 뚜렷이 다르게 한다. 색은 결론 하나에만 쓰고 항목마다 다른 색을 칠하지 않는다.
+- 흑백으로 인쇄해도 빗금, 연한 면, 진한 면, 검정으로 구별된다. 인쇄할 때는 브라우저의 "배경 그래픽"을 켜라고 알려 준다.
 
 ## 데이터가 없을 때
 
 이 글 끝에 내 데이터가 없으면 되묻기 전에, 예시 데이터로 부록과 같은 차트를 먼저 그린다. 그다음 어떤 항목과 값을 주면 되는지 두세 줄로 알려 준다.
 
-## 예시 데이터
-
-${FENCE}json
-${compact(c.spec)}
-${FENCE}
-
 ## 부록. 완성 HTML
 
 ${FENCE}html
-${doc}
+${html}
 ${FENCE}
+
+## 하고 싶은 말
+
+비어 있으면 데이터에서 가장 뚜렷한 결론을 고른다. 적혀 있으면 데이터로 맞는지 확인한 뒤 그 말을 결론으로 쓴다. 데이터와 맞지 않으면 그대로 쓰지 말고 알려 준다.
+
+
 
 ## 내 데이터
 
 `;
-  writeFileSync(join(OUT, `${c.id}.md`), text, 'utf8');
 }
-console.log(`Wrote ${charts.length} chart prompts.`);
+
+// 프롬프트에 담을 HTML이 정말 그려지는지 하나씩 열어 본 다음 적는다
+const browser = await chromium.launch();
+mkdirSync(OUT, { recursive: true });
+const sizes = [];
+await Promise.all([0, 1, 2, 3].map(async (lane) => {
+  const tab = await browser.newPage({ viewport: { width: 1000, height: 720 } });
+  const errors = [];
+  tab.on('pageerror', (e) => errors.push(e.message));
+  for (const c of library.filter((_, i) => i % 4 === lane)) {
+    const html = page(c);
+    if (html.includes(FENCE)) throw new Error(`${c.id}: 코드 블록이 깨진다`);
+    await tab.setContent(html);
+    const marks = await tab.evaluate(() => document.querySelectorAll('.sc-plot svg *').length);
+    if (errors.length || marks < 10) throw new Error(`${c.id}: 완성 HTML이 그려지지 않는다. ${errors.join(' / ')}`);
+    const text = prompt(c, html);
+    writeFileSync(join(OUT, `${c.id}.md`), text, 'utf8');
+    sizes.push(text.length);
+  }
+}));
+await browser.close();
+console.log(`Wrote ${sizes.length} chart prompts. 글자 수 ${Math.min(...sizes)}~${Math.max(...sizes)}`);

@@ -21,21 +21,20 @@ if (!Array.isArray(lib)) throw new Error('charts.js가 window.CHART_LIBRARY 배�
 
 const ids = new Set();
 const charts = lib.map((c, i) => {
-  for (const k of ['id', 'type', 'name', 'group', 'level', 'summary', 'useWhen', 'avoidWhen', 'scene', 'spec']) {
+  for (const k of ['id', 'type', 'name', 'group', 'level', 'summary', 'aka', 'useWhen', 'avoidWhen', 'scene', 'spec']) {
     if (c[k] == null || c[k] === '') throw new Error(`${i + 1}번 차트에 ${k}가 없음`);
   }
   if (ids.has(c.id)) throw new Error(`id 중복: ${c.id}`);
   ids.add(c.id);
   return {
     no: i + 1, id: c.id, type: c.type, name: c.name, group: c.group, level: c.level,
-    summary: c.summary, useWhen: c.useWhen, avoidWhen: c.avoidWhen, scene: c.scene,
+    summary: c.summary, aka: c.aka, useWhen: c.useWhen, avoidWhen: c.avoidWhen, scene: c.scene, ...(c.plus ? { plus: c.plus } : {}),
     takeaway: c.spec.card && c.spec.card.takeaway || ''
   };
 });
 
 writeFileSync(OUT, JSON.stringify({
-  library: 'ztd-charts (MIT)',
-  bundle: 'docs/vendor/slide-charts.js',
+  runtime: 'docs/vendor/slide-charts.js',
   examples: 'docs/charts/charts.js',
   count: charts.length,
   charts

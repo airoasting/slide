@@ -16,55 +16,105 @@
   try { localStorage.removeItem('theme'); } catch (e) {}
   document.documentElement.setAttribute('data-theme', 'light');
 </script>
-<link rel="stylesheet" href="../assets/site.css?v=5" />
+<link rel="stylesheet" href="../assets/site.css?v=6" />
 <style>
   /* 차트 페이지에만 필요한 것. 나머지는 메인과 같은 site.css를 쓴다. */
   .catalog { background: var(--grid-lines), var(--chart-paper); background-size: 32px 32px; margin-top: 48px; border-top: 2px solid var(--ink); padding-top: 48px; }
+  .mended { margin: 0 0 20px; font-size: 16px; font-weight: 600; }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 20; padding: 10px 16px; background: var(--ink); color: #fff; border-radius: 12px; }
+  .skip:focus { top: 12px; }
   .picks { grid-template-columns: repeat(6, 1fr); margin-top: 28px; }
   .picks .kind { grid-column: span 2; cursor: pointer; }
   .picks .kind:nth-child(-n+2) { grid-column: span 3; }
   .picks .kind:nth-child(-n+2) .kind-box { height: 300px; }
   .grid.chart-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 24px; }
-  .chart-card { display: flex; flex-direction: column; cursor: default; background: #fff; border: 2px solid var(--chart); border-radius: 24px; overflow: hidden; perspective: none; transition: box-shadow .35s var(--ease), transform .35s var(--ease); scroll-margin-top: calc(var(--bar) + 16px); }
+  .chart-card { display: flex; flex-direction: column; cursor: default; background: #fff; border: 2px solid var(--chart); border-radius: 24px; overflow: hidden; perspective: none; transition: box-shadow .35s var(--ease), transform .35s var(--ease); scroll-margin-top: 4px; }
   .chart-card:hover { transform: translateY(-4px); box-shadow: 0 26px 36px -22px rgba(31, 27, 28, .5); }
   .chart-card:target, .chart-card.is-hit { box-shadow: 0 0 0 6px var(--ink); }
   .chart-card .chart-head { padding: 20px 24px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
   .chart-card .card-name { margin: 0; font-size: 24px; }
   .chart-card .pills { display: inline-flex; gap: 6px; }
-  .chart-card .pill { display: inline-flex; align-items: center; height: 30px; padding: 0 13px; border-radius: 999px; background: var(--chart-tint); color: var(--chart); font-size: 14px; font-weight: 700; }
+  .chart-card .pill { display: inline-flex; align-items: center; height: 30px; padding: 0 13px; border-radius: 999px; background: var(--chart-tint); color: #A3200F; font-size: 14px; font-weight: 700; }
   .chart-card .pill-basic { background: #FFF0C9; color: #6B4700; }
   .chart-card .pill-intermediate { background: #FBD9C9; color: #7A1F12; }
   .chart-card .pill-advanced { background: var(--ink); color: #fff; }
-  /* 모든 차트의 세로 길이를 같게: 상자 높이를 고정하고, 결론 문장은 상자 아래쪽에 붙인다 */
-  .chart-card .chart-box { height: 480px; padding: 8px; border-block: 1px solid rgba(31, 27, 28, .14); overflow: hidden; }
-  .chart-card .chart-box > div { height: 100%; }
-  .chart-card .chart-box .ztd-card { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
-  .chart-card .chart-box .ztd-card > header + div { flex: 0 0 auto; }
-  .chart-card .chart-box.is-centered .ztd-card > header + div { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
-  .chart-card .chart-box .ztd-card > header + div + * { margin-top: auto; }
-  .chart-card .chart-box .placeholder { height: 100%; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+  .chart-card .chart-box { height: 500px; border-block: 1px solid rgba(31, 27, 28, .14); overflow: hidden; background: #FFFDF8; }
+  .chart-card .chart-box .placeholder { height: 100%; font-size: 16px; display: flex; align-items: center; justify-content: center; color: var(--muted); }
   .chart-card .card-body { padding: 20px 24px; display: grid; gap: 10px; }
   .chart-card .card-tagline { display: block; margin: 0; font-size: 19px; line-height: 1.5; font-weight: 700; }
   .chart-card .scene { font-size: 16px; line-height: 1.6; color: var(--muted); }
+  .chart-card .need { font-size: 15px; line-height: 1.6; } .chart-card .need b { margin-right: 6px; padding: 2px 8px; border-radius: 6px; background: var(--chart-tint); color: #A3200F; font-size: 14px; }
+  .grid-note { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0; font-size: 19px; font-weight: 800; }
+  .names { margin-top: 14px; border-radius: 20px; background: #fff; border: 1px solid rgba(31, 27, 28, .14); }
+  .names summary { padding: 14px 24px; font-size: 16px; font-weight: 800; cursor: pointer; }
+  .names dl { margin: 0; padding: 0 24px 18px; display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; font-size: 15px; }
+  .names dt { font-weight: 800; padding-top: 6px; } .names dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0 14px; }
+  .names dd button { padding: 6px 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .chart-card .fits { display: grid; gap: 6px; }
   .chart-card .fit { display: grid; grid-template-columns: 24px 1fr; gap: 8px; font-size: 16px; line-height: 1.6; }
+  .chart-card .fit a { color: inherit; font-weight: 700; text-underline-offset: 3px; padding: 5px 0; }
+  .chart-card .card-name:focus { outline: none; }
+  .chart-card .card-name:focus-visible { outline: 3px solid var(--chart); outline-offset: 4px; border-radius: 4px; }
+  .chart-card .when summary { padding: 6px 0; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .chart-card .next { flex: 1 0 100%; margin: 4px 0 0; padding: 12px 16px; border-radius: 14px; background: #E4F4EC; color: #0B4A35; font-size: 16px; line-height: 1.55; }
+  .chart-card .next[hidden] { display: none; }
+  .asks { margin-top: 26px; }
+  .asks p { margin: 0 0 10px; font-size: 17px; font-weight: 800; }
+  .asks .chip { border-radius: 999px 999px 999px 4px; }
+  .grid.chart-grid { scroll-margin-top: 4px; }
+  .catalog-title { scroll-margin-top: 16px; }
   .chart-card .fit .mk { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; margin-top: 2px; color: #fff; }
   .chart-card .fit.good .mk { background: #047A53; }
+  .chart-card .fit.plus .mk { background: #F8BF41; color: var(--ink); font-size: 15px; }
   .chart-card .fit.bad .mk { background: var(--chart); }
   .chart-card .actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 24px 24px; margin-top: auto; }
   .chart-card .btn { height: 46px; border-radius: 999px; border-color: var(--chart); background: var(--chart); color: #fff; }
   .chart-card .btn.ghost { background: #fff; color: var(--chart); }
   .chart-card .btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
   .chart-card .btn.done { background: #047A53; border-color: #047A53; color: #fff; }
-  .chart-howto { margin-top: 28px; padding: 18px 24px; border-radius: 20px; background: var(--chart-tint); }
-  .chart-howto ol { margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.75; }
+  .chart-howto { margin-top: 24px; border-radius: 20px; background: var(--chart-tint); }
+  .chart-howto summary { padding: 16px 24px; font-size: 17px; font-weight: 800; cursor: pointer; }
+  .chart-howto ol { margin: 0; padding: 0 24px 18px 46px; font-size: 16px; line-height: 1.75; }
+  .search input::placeholder { text-overflow: ellipsis; }
   @media (max-width: 820px) {
     .picks .kind, .picks .kind:nth-child(-n+2) { grid-column: 1 / -1; }
     .picks .kind:nth-child(-n+2) .kind-box { height: 230px; }
+    .chart-card .chart-head, .chart-card .card-body, .chart-card .actions { padding-inline: 18px; }
+    /* 좁은 화면: 찾기 칸은 스크롤해도 위에 남는다 */
+    .controls, .controls-head { display: contents; }
+    .controls .catalog-title { margin: 56px var(--pad) 0; }
+    .controls .search { position: sticky; top: calc(var(--bar) + 8px); z-index: 40; margin: 16px var(--pad) 0; height: 52px; }
+    .controls .filter-group, .controls .asks, .controls .chart-howto { margin-inline: var(--pad); }
+    .grid.chart-grid, .chart-card { scroll-margin-top: 72px; }
+    .grid.chart-grid { gap: 16px; }
+    .chart-card .chart-head { padding-block: 12px 10px; flex-wrap: nowrap; }
+    .chart-card .card-name { font-size: 20px; }
+    .chart-card .pill { height: 26px; padding: 0 10px; font-size: 13px; white-space: nowrap; }
+    .chart-card .chart-box { height: 440px; }
+    .chart-card .actions { padding-block: 12px 0; margin-top: 0; }
+    .chart-card .actions .btn { flex: 1; justify-content: center; text-align: center; }
+    .chart-card .card-body { padding-block: 4px 8px; }
+    .chart-card .when summary { padding-block: 10px; }
+    .chart-card .fold { display: grid; gap: 10px; padding-bottom: 10px; }
+    .chart-card .fold .card-tagline { font-size: 17px; }
+    .chart-card .actions .btn { padding-inline: 14px; font-size: 15px; }
+    /* 질문은 석 줄로 접어 옆으로 넘긴다 */
+    .asks .chip-row { display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; grid-auto-columns: max-content; justify-content: start; }
+    .names { margin-inline: var(--pad); } .names dl { grid-template-columns: 1fr; padding-inline: 18px; gap: 2px; }
+  }
+  /* 인쇄: 고른 차트만 남긴다 */
+  @media print {
+    .topbar, .duo, .controls, .chart-card .actions, .site-footer, .section { display: none !important; }
+    .catalog { margin: 0; padding: 0; border: 0; background: none; }
+    .grid.chart-grid { display: block; }
+    .chart-card { break-inside: avoid; margin-bottom: 16px; box-shadow: none; }
+    .chart-card .chart-box { height: auto; overflow: visible; }
+    .chart-card .chart-box .sc { height: 440px; }
   }
 </style>
 </head>
 <body data-world="chart" id="top">
+<a class="skip" href="#catalog">차트 목록으로 바로 가기</a>
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -73,8 +123,8 @@
       <span class="brand-name">AI ROASTING</span>
     </a>
     <nav class="worlds" aria-label="라이브러리 고르기">
-      <a class="to-slide" href="../#catalog"><i aria-hidden="true"></i>슬라이드 <span>50</span></a>
-      <a class="to-chart" href="#catalog" aria-current="page"><i aria-hidden="true"></i>차트 <span>50</span></a>
+      <a class="to-slide" href="../"><i aria-hidden="true"></i>슬라이드 <span>50</span></a>
+      <a class="to-chart" href="#top" aria-current="page"><i aria-hidden="true"></i>차트 <span>50</span></a>
     </nav>
     <div class="topbar-meta">
       <a href="../#guide"><span class="guide-long">사용&nbsp;</span>가이드</a>
@@ -112,32 +162,39 @@
   <div class="kinds picks" id="featuredGrid"></div>
 </section>
 
-<section class="controls" id="catalog">
+<main>
+<section class="controls">
   <div class="controls-head">
-    <h2 class="section-title">차트 <em id="visibleCount" aria-live="polite">50</em>종</h2>
+    <h2 class="section-title catalog-title" id="catalog">차트 <em id="visibleCount">50</em>종</h2>
     <label class="search">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="searchInput" type="text" placeholder="차트 이름이나 용도로 검색" aria-label="차트 검색" autocomplete="off" />
+      <input id="searchInput" type="search" placeholder="예: 상위 10개 거래처, 꺾은선" aria-label="차트 검색" autocomplete="off" />
     </label>
   </div>
+  <div class="asks" id="asks"><p id="asksLabel">보고 자리에서 받는 질문으로 고르기</p><div class="chip-row" role="group" aria-labelledby="asksLabel"></div></div>
   <div class="filter-group" id="groupFilter" role="group" aria-label="카테고리로 고르기"><span class="filter-label">카테고리</span></div>
   <div class="filter-group" id="levelFilter" role="group" aria-label="난이도로 고르기"><span class="filter-label">난이도</span></div>
-  <div class="chart-howto">
+  <details class="names"><summary>이름으로 바로 가기</summary><dl id="names"></dl></details>
+  <details class="chart-howto">
+  <summary>차트 프롬프트 쓰는 법</summary>
   <ol>
     <li>차트를 골라 <b>프롬프트 복사</b>를 누릅니다.</li>
     <li>AI 채팅에 붙여 넣고 맨 끝 <b>내 데이터</b> 아래에 엑셀 표를 붙이면 같은 모양으로 다시 그려 줍니다. 프롬프트 하나에 필요한 것이 모두 들어 있습니다.</li>
-    <li>슬라이드에 넣을 때는 템플릿 이름도 함께 말합니다. 예: “전략 컨설팅 보고서 5번 슬라이드에 이 차트로”. <b>차트 코드 복사</b>는 차트 설정(JSON)만 복사하는 버튼으로, 개발자에게 넘길 때 씁니다.</li>
+    <li>슬라이드에 넣을 때는 템플릿 이름도 함께 말합니다. 예: “전략 컨설팅 보고서 5번 슬라이드에 이 차트로”. <b>차트 설정 복사</b>는 그림을 그리는 값(JSON)만 복사합니다. 개발자에게 넘길 때 씁니다.</li>
+    <li>받은 HTML 파일은 두 번 누르면 브라우저에서 열립니다. 인쇄에서 <b>PDF로 저장</b>을 고르거나 화면을 캡처하면 파워포인트에도 붙일 수 있습니다. 더 자세한 내용은 <a href="../#guide" target="_blank" rel="noopener">사용 가이드(새 창)</a>에 있습니다.</li>
   </ol>
-  </div>
+  </details>
 </section>
 
-<main class="catalog"><div class="grid chart-grid" id="grid" aria-live="polite"></div></main>
+<div class="catalog"><p class="mended" id="mended" hidden></p><div class="grid chart-grid" id="grid"></div></div>
+</main>
+<p class="sr" id="notice" role="status"></p>
 
 <footer class="site-footer">
   <p class="footer-brand">SLIDE · CHART LIBRARY</p>
   <p class="footer-desc footer-credit">슬라이드는 <a href="https://github.com/zarazhangrui/beautiful-html-templates" target="_blank" rel="noopener">beautiful-html-templates</a>(zarazhangrui), 차트는 <a href="https://github.com/Junhan2/ztd-charts" target="_blank" rel="noopener">ztd-charts</a>(Junhan2)에서 영감을 받았습니다. 회사명과 숫자는 모두 가상입니다.</p>
   <div class="footer-bottom">
-    <span>© 2026 AI ROASTING. All rights reserved.</span>
+    <span>© 2026 AI ROASTING</span>
     <div class="footer-bottom-right"><span>강정구 · Jayden Kang</span><div class="footer-social">
         <a href="https://www.linkedin.com/in/jayden-kang/" target="_blank" rel="noopener" aria-label="LinkedIn">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
@@ -150,8 +207,8 @@
 </footer>
 
 
-<script src="../vendor/slide-charts.js"></script>
-<script src="./charts.js"></script>
+<script src="../vendor/slide-charts.js?v=8"></script>
+<script src="./charts.js?v=8"></script>
 <script src="../assets/duo.js?v=4"></script>
 <script>
 (function () {
@@ -160,22 +217,108 @@
   var LEVELS = [['all', '전체'], ['basic', '기본'], ['intermediate', '중급'], ['advanced', '고급']];
   var LEVEL_KO = { basic: '기본', intermediate: '중급', advanced: '고급' };
   var GROUP_KO = {}; GROUPS.forEach(function (g) { GROUP_KO[g[0]] = g[1]; });
-  var FEATURED = ['waterfall', 'bullet', 'line', 'grouped-bar', 'treemap'];
+  var FEATURED = ['scenario-fan', 'bullet', 'waterfall', 'sparkline', 'bar'];
+  /* 회의에서 받는 질문마다 먼저 볼 차트 */
+  var ASKS = [['이익이 왜 달라졌습니까', 'waterfall tornado pareto'], ['목표까지 얼마나 남았습니까', 'bullet gauge spark-table'], ['내년은 어떻게 됩니까', 'scenario-fan break-even tornado'], ['어디에 집중해야 합니까', 'pareto treemap bubble'], ['고객이 어디서 빠집니까', 'funnel cohort sankey'], ['일정은 지켜집니까', 'gantt-timeline histogram timeline'], ['경쟁사보다 앞섭니까', 'bump radar marimekko'], ['무엇이 가장 위험합니까', 'risk-matrix tornado network'], ['어느 지역이 강합니까', 'choropleth tile-map symbol-map'], ['바꾸고 나서 좋아졌습니까', 'dumbbell slope line']];
+  /* 회의와 보고 자리에서 쓰는 말. 달리 불러도 같은 결과가 나오고, 먼저 볼 차트부터 보인다. */
+  var TALK = [[/(임원|경영진?|이사회|간부|주간|부서장)\s*(회의|보고)|이사회/g, '경영회의', 'spark-table bullet waterfall grouped-bar scenario-fan'], [/(월간|월례|월별)\s*(업무\s*|실적\s*|경영\s*)?보고(서)?|월\s*보고/g, '월간보고', 'spark-table grouped-bar bullet waterfall line'], [/(경영|사업|연간|내년도?|차년도)\s*(경영\s*|사업\s*)?계획(서)?/g, '경영계획', 'scenario-fan break-even tornado segmented gantt-timeline'], [/(원가|비용|경비)\s*(절감|감축)/g, '원가절감', 'waterfall pareto dumbbell donut'], [/(전년|작년|지난해)\s*(동기\s*|동월\s*)?(대비|비교)|전년비|YoY/gi, '전년대비', 'grouped-bar waterfall slope dumbbell line']];
+  var TALK_IDS = {}; TALK.forEach(function (t) { TALK_IDS[t[1]] = t[2].split(' '); });
+  function same(q) { return TALK.reduce(function (s, t) { return s.replace(t[0], ' ' + t[1] + ' '); }, q).trim(); }
+  var NARROW = matchMedia('(max-width: 820px)');
   var state = { group: 'all', level: 'all', q: '' };
-  var OPTS = { theme: 'light', locale: 'ko-KR', height: 280 };
+  var input = document.getElementById('searchInput'), notice = document.getElementById('notice');
 
-  var asked = new URLSearchParams(location.search).get('group');
-  if (asked && GROUP_KO[asked]) state.group = asked;
+  /* 고른 조건은 주소에 남긴다. 새로 고침, 뒤로 가기, 링크 공유에서 그대로 열린다. */
+  function readUrl() {
+    var p = new URLSearchParams(location.search), g = p.get('group'), l = p.get('level');
+    state.group = GROUP_KO[g] ? g : 'all'; state.level = LEVEL_KO[l] ? l : 'all'; state.q = p.get('q') || ''; input.value = state.q;
+  }
+  function writeUrl(push) {
+    var p = new URLSearchParams();
+    if (state.group !== 'all') p.set('group', state.group);
+    if (state.level !== 'all') p.set('level', state.level);
+    if (state.q) p.set('q', state.q);
+    var url = location.pathname + (String(p) ? '?' + p : '');
+    if (url !== location.pathname + location.search) history[push ? 'pushState' : 'replaceState'](null, '', url);
+  }
+  function reset() { state.group = 'all'; state.level = 'all'; state.q = ''; input.value = ''; syncChips(); draw(true); }
+  readUrl();
+  window.addEventListener('popstate', function () { readUrl(); syncChips(); draw(); jumpToHash(); });
+
+  /* 검색: 낱말마다 조사를 떼고, 이름, 별명, 설명 순서로 무겁게 센다 */
+  function squeeze(t) { return String(t).toLowerCase().replace(/[\s·,.()]/g, ''); }
+  var INDEX = LIB.map(function (c) { return { name: squeeze(c.name) + squeeze(c.id), aka: (c.aka || '').toLowerCase().split(' '), id: c.id, group: squeeze(GROUP_KO[c.group]), more: squeeze(c.summary + c.useWhen + c.scene), say: squeeze(c.spec.card.title + c.spec.card.takeaway) }; });
+  var RAW = {}, mended = []; // 조사를 떼기 전의 낱말과, 오타를 고쳐 찾은 낱말
+  function words(q) {
+    return same(q).toLowerCase().split(/[\s,]+/).map(function (raw) { var w = !TALK_IDS[raw] && raw.length > 2 ? raw.replace(/(으로|에서|까지|부터|이랑|하고|보다|처럼|[이가을를은는의에로도와과])$/, '') : raw; RAW[w] = raw; return w; })
+      .filter(function (w) { return w && !/^(\d+(개|곳|명|건|위|등|종)?|chart|charts|graph|plot|vs|versus|over|and|of|the|by|for|차트|그래프|보여|줘|비교하기|싶은|그려|그려줘|만들어|만들어줘|표|한|수|것)$/.test(w); });
+  }
+  /* 오타(꺽은선): 자모로 풀어 한두 획만 다른 별명을 찾는다 */
+  function jamo(w) { return w.normalize('NFD'); }
+  function apart(a, b) {
+    var row = Array.from({ length: b.length + 1 }, function (_, i) { return i; });
+    for (var i = 1; i <= a.length; i++) for (var j = 1, prev = row[0]++; j <= b.length; j++) { var keep = row[j]; row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] !== b[j - 1])); prev = keep; }
+    return row[b.length];
+  }
+  function mend(w) {
+    if (w.length < 2 || INDEX.some(function (x) { return x.name.indexOf(w) >= 0 || x.more.indexOf(w) >= 0 || x.say.indexOf(w) >= 0; }) || Object.keys(KNOWN).some(function (k) { return k.indexOf(w) >= 0 || (k.length > 1 && w.indexOf(k) === 0); })) return w;
+    var best = null;
+    [w, RAW[w] || w].forEach(function (v) { if (best) return; var a = jamo(v), room = Math.max(1, Math.floor(a.length / 4));
+    Object.keys(KNOWN).concat(LIB.map(function (c) { return squeeze(c.name); })).forEach(function (k) { if (k.length < 2) return; var d = apart(a, jamo(k)); if (d <= room) { room = d - .5; best = k; } }); });
+    if (best) mended.push([RAW[w] || w, best]);
+    return best || w;
+  }
+  /* 붙여 쓴 말(매출감소)은 별명에 있는 낱말로 나눈다. 별명에 그대로 있는 말은 나누지 않는다. */
+  var KNOWN = {}; INDEX.forEach(function (x) { x.aka.forEach(function (a) { if (a) KNOWN[a] = 1; }); });
+  Object.keys(TALK_IDS).forEach(function (k) { KNOWN[k] = 1; });
+  function split(list) {
+    return list.reduce(function (out, w) {
+      if (w.length < 4 || KNOWN[w]) return out.concat(w);
+      var inside = Object.keys(KNOWN).filter(function (k) { return w.indexOf(k) >= 0 && (k.length > 1 || k === '왜'); });
+      inside = inside.filter(function (k) { return !inside.some(function (o) { return o !== k && o.indexOf(k) >= 0; }); });
+      return out.concat(inside.length > 1 ? inside : w);
+    }, []);
+  }
+  function score(i, list, whole) {
+    var x = INDEX[i], n = whole && x.name.indexOf(whole) >= 0 ? 40 : 0;
+    x.aka.forEach(function (a) { if (a && (a === whole || (whole.length > 2 && a.indexOf(whole) >= 0))) n = Math.max(n, 30); });
+    if (whole && whole === x.group) n += 20;
+    list.forEach(function (w) {
+      if (TALK_IDS[w]) { var at = TALK_IDS[w].indexOf(x.id); if (at >= 0) n += 12 - at; return; }
+      if (x.id === w) n += 10;
+      if (x.name.indexOf(w) >= 0) n += 12;
+      else if (x.aka.some(function (a) { return a === w || (w.length > 1 && (a.indexOf(w) >= 0 || (a.length > 1 && w.indexOf(a) === 0))); })) n += 8;
+      else if (w.length > 1 && x.more.indexOf(w) >= 0) n += 3;
+      else if (w.length > 1 && x.say.indexOf(w) >= 0) n += 1;
+    });
+    return n;
+  }
+  function find(q) {
+    var ask = ASKS.filter(function (a) { return a[0] === q; })[0];
+    if (ask) return ask[1].split(' ').map(function (id) { var i = LIB.findIndex(function (c) { return c.id === id; }); return [LIB[i], i, 1]; });
+    var list = split(words(q)).map(mend), whole = TALK_IDS[same(q)] ? '' : squeeze(q), all = LIB.map(function (c, i) { return [c, i, score(i, list, whole)]; }).filter(function (p) { return p[2] > 0; });
+    var top = Math.max.apply(null, all.map(function (p) { return p[2]; }).concat(0));
+    return all.filter(function (p) { return p[2] >= top * .4; }).sort(function (a, b) { return b[2] - a[2] || a[1] - b[1]; });
+  }
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); }
 
   // 거르기를 모두 풀고 그 차트 카드로 간다
-  function openChart(i) {
-    state.group = 'all'; state.level = 'all'; state.q = ''; document.getElementById('searchInput').value = ''; syncChips(); draw();
-    var t = document.getElementById(LIB[i].id); if (!t) return;
+  function openChart(i, from) {
+    // 떠나는 카드의 자리를 남겨, 뒤로 가면 보던 차트로 돌아온다
+    if (from) history.replaceState(null, '', location.pathname + location.search + '#' + from);
+    var filtered = location.search; reset();
+    if (location.hash !== '#' + LIB[i].id) history[filtered ? 'replaceState' : 'pushState'](null, '', location.pathname + '#' + LIB[i].id);
+    show(document.getElementById(LIB[i].id));
+  }
+  function show(t) {
+    if (!t) return;
+    t.querySelector('.card-name').focus({ preventScroll: true });
     t.classList.add('is-hit'); setTimeout(function () { t.classList.remove('is-hit'); }, 2400);
     t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
+
+  function jumpToHash() { var i = LIB.findIndex(function (c) { return '#' + c.id === location.hash; }); if (i < 0) return; if (document.getElementById(LIB[i].id)) show(document.getElementById(LIB[i].id)); else openChart(i); }
 
   /* 추천 차트 5종: 카드 머리 없이 차트만 작게 그린다 */
   var fg = document.getElementById('featuredGrid');
@@ -187,9 +330,8 @@
     el.innerHTML = '<div class="kind-box"><div></div></div><div class="kind-name">' + esc(c.name) + '</div>';
     fg.appendChild(el);
     var spec = JSON.parse(JSON.stringify(c.spec)); delete spec.card;
-    spec.options = Object.assign({}, spec.options, { animate: false });
     var box = el.querySelector('.kind-box > div');
-    requestAnimationFrame(function () { try { window.SlideCharts.render(box, spec, Object.assign({ height: box.clientHeight || 160 }, OPTS)); } catch (e) { console.error(c.id, e); } });
+    requestAnimationFrame(function () { try { window.SlideCharts.render(box, spec, { height: box.clientHeight || 160 }); } catch (e) { console.error(c.id, e); } });
     function go() { openChart(i); }
     el.addEventListener('click', go);
     el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
@@ -204,17 +346,26 @@
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'chip'; b.dataset.kind = kind; b.dataset.value = g[0];
       b.innerHTML = g[1] + (kind === 'group' && g[0] !== 'all' ? '<b>' + n + '</b>' : '');
-      b.addEventListener('click', function () { state[kind] = g[0]; syncChips(); draw(); });
+      b.addEventListener('click', function () { state[kind] = g[0]; if (ASKS.some(function (a) { return a[0] === state.q; })) { state.q = ''; input.value = ''; } syncChips(); draw(true);
+        if (innerWidth <= 820) grid.scrollIntoView({ block: 'start' }); });
       wrap.appendChild(b);
     });
   }
   function syncChips() {
-    document.querySelectorAll('.controls .chip').forEach(function (b) { var on = state[b.dataset.kind] === b.dataset.value; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
+    document.querySelectorAll('.controls .chip').forEach(function (b) { var on = b.dataset.ask ? state.q === b.dataset.ask : state[b.dataset.kind] === b.dataset.value; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); if (on) { var row = b.parentNode; if (row.scrollWidth > row.clientWidth) row.scrollLeft = b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2; } });
   }
+  ASKS.forEach(function (a) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.ask = a[0]; b.textContent = a[0];
+    b.addEventListener('click', function () { var on = state.q === a[0]; state.group = 'all'; state.level = 'all'; state.q = on ? '' : a[0]; input.value = state.q; syncChips(); draw(true); if (!on) grid.querySelector('.card-name').focus({ preventScroll: true }); if (!on) grid.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+    document.querySelector('#asks .chip-row').appendChild(b);
+  });
+  document.getElementById('names').innerHTML = GROUPS.slice(1).map(function (g) { return '<dt>' + g[1] + '</dt><dd>' + LIB.map(function (c, i) { return c.group === g[0] ? '<button type="button" data-name="' + i + '">' + esc(c.name) + '</button>' : ''; }).join('') + '</dd>'; }).join('');
+  document.getElementById('names').addEventListener('click', function (e) { var b = e.target.closest('[data-name]'); if (b) openChart(+b.dataset.name); });
   addChips(document.getElementById('groupFilter'), GROUPS, 'group');
   addChips(document.getElementById('levelFilter'), LEVELS, 'level');
   syncChips();
-  document.getElementById('searchInput').addEventListener('input', function (e) { state.q = e.target.value.trim(); draw(); });
+  input.addEventListener('input', function () { state.q = input.value.trim(); syncChips(); draw(); });
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { input.blur(); if (innerWidth <= 820) grid.scrollIntoView({ block: 'start' }); } });
 
   /* 프롬프트: 차트마다 완성 HTML까지 담은 글이 prompts/에 있다(scripts/build-chart-prompts.mjs).
      누른 뒤에 받아 오면 사파리가 복사를 막으므로, 카드가 화면에 들어올 때 미리 받아 둔다. */
@@ -235,62 +386,26 @@
     });
   }
   function copy(text, btn, label) {
-    function done() { btn.classList.add('done'); btn.textContent = '복사됨'; setTimeout(function () { btn.classList.remove('done'); btn.textContent = label; }, 1600); }
+    function done() { btn.classList.add('done'); btn.textContent = '복사됨'; notice.textContent = label.replace(' 복사', '') + ' 복사를 마쳤습니다.' + (label === '프롬프트 복사' ? ' AI 채팅에 붙여 넣고 맨 끝 내 데이터 아래에 엑셀 표를 붙이세요.' : ''); if (label === '프롬프트 복사') btn.parentNode.querySelector('.next').hidden = false; setTimeout(function () { btn.classList.remove('done'); btn.textContent = label; }, 1600); }
     function fallback() { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) {} t.remove(); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
   }
 
   /* 카드: 화면에 들어올 때만 차트를 그린다 */
-  /* 상자 높이는 모두 같다. 그린 뒤 남는 높이만큼 차트를 키워 다시 그리고, 그래도 남으면(표처럼 높이를 따르지 않는 차트) 차트를 세로 가운데에 둔다. */
-
-  // 차트 아래 결론 문장은 한 줄로 둔다. 자리가 모자라면 글자를 줄이고(최소 12px), 그래도 넘치면 어절 단위로만 줄을 바꾼다.
-  function fitTake(box) {
-    box.querySelectorAll('.ztd-card > footer > span').forEach(function (s) {
-      if (!/font-weight:\s*800/.test(s.getAttribute('style') || '')) return;
-      var w = s.parentElement.clientWidth; if (!w) return;
-      s.style.fontSize = ''; s.style.whiteSpace = 'nowrap'; s.style.wordBreak = 'keep-all'; s.style.maxWidth = '100%';
-      var r = document.createRange(); r.selectNodeContents(s);
-      var need = r.getBoundingClientRect().width / (box.getBoundingClientRect().width / box.offsetWidth || 1);
-      if (need > w) {
-        var fs = parseFloat(getComputedStyle(s).fontSize);
-        var nf = Math.max(12, Math.floor(fs * w / need * 10) / 10 - 0.2);
-        s.style.fontSize = nf + 'px';
-        if (nf === 12 && r.getBoundingClientRect().width / (box.getBoundingClientRect().width / box.offsetWidth || 1) > w) s.style.whiteSpace = 'normal';
-      }
-    });
-  }
-  function watchTake(box) { if (box.__take) return; box.__take = 1; if (window.MutationObserver) new MutationObserver(function () { fitTake(box); }).observe(box, { childList: true, subtree: true }); }
   function render(box) {
-    watchTake(box);
+    if (io) io.unobserve(box);
     var c = LIB[+box.dataset.i];
     loadPrompt(c).catch(function () {});
-    var h = OPTS.height;
-    function draw() { try { window.SlideCharts.render(box, c.spec, Object.assign({}, OPTS, { height: h })); } catch (e) { console.error(c.id, e); } }
-    function slack() {
-      var card = box.querySelector('.ztd-card'); if (!card) return 0; fitTake(box);
-      var avail = box.clientHeight - 16;
-      var used = 0; Array.prototype.forEach.call(card.children, function (k) { used += k.offsetHeight; });
-      var cs = getComputedStyle(card); used += parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 12 * (card.children.length - 1);
-      return avail - used;
-    }
-    if (c.spec.type === 'sparkTable') {
-      // 표형 차트는 높이 대신 행 높이로 키운다. 56px에서 시작해 상자에 맞을 때까지 줄인다.
-      var rows = (c.spec.data || []).reduce(function (a, d) { a[d[c.spec.encoding && c.spec.encoding.label || 'label']] = 1; return a; }, {});
-      var nRows = Math.max(1, Object.keys(rows).length), rh = 56;
-      var base = c.spec;
-      var drawRh = function () { var sp = Object.assign({}, base, { options: Object.assign({}, base.options, { rowHeight: rh }) }); try { box.innerHTML = ''; window.SlideCharts.render(box, sp, Object.assign({}, OPTS, { height: undefined })); } catch (e) { console.error(c.id, e); } };
-      drawRh();
-      (function shrink(n) { requestAnimationFrame(function () { var sl = slack(); if (sl < 0 && rh > 32 && n < 6) { rh = Math.max(32, rh - Math.ceil(-sl / nRows) - 1); drawRh(); shrink(n + 1); } else box.classList.add('is-centered'); }); })(0);
-      return;
-    }
-    draw();
-    var tries = 0;
-    (function fit() {
-      requestAnimationFrame(function () {
-        var s = slack();
-        if (Math.abs(s) > 6 && tries < 3 && h + s > 120) { var before = box.querySelector('.ztd-card > header + div'); var bh = before ? before.offsetHeight : 0; h = Math.round(h + s); tries++; draw(); requestAnimationFrame(function () { var after = box.querySelector('.ztd-card > header + div'); if (after && Math.abs(after.offsetHeight - bh) > 2) fit(); else box.classList.add('is-centered'); }); }
-      });
-    })();
+    window.SlideCharts.render(box, c.spec);
+  }
+  /* 설명 안에 나오는 다른 차트 이름은 그 카드로 잇는다 */
+  var NAMES = LIB.map(function (c, i) { return [c.name, i]; }).sort(function (a, b) { return b[0].length - a[0].length; });
+  var NAME_RE = new RegExp(NAMES.map(function (n) { return n[0]; }).join('|'), 'g');
+  function linked(text, self) {
+    return esc(text).replace(NAME_RE, function (m, at, all) {
+      var i = NAMES.filter(function (n) { return n[0] === m; })[0][1];
+      return i === self || /[가-힣]/.test(all.charAt(at - 1)) ? m : '<a href="#' + LIB[i].id + '" data-go="' + i + '">' + m + '</a>';
+    });
   }
   // 카드 설명 한 줄도 가급적 한 줄로 둔다. 넘치면 19px에서 최소 14px까지 줄이고, 그래도 넘치면 어절 단위로 줄을 바꾼다.
   function fitLine(p) {
@@ -303,45 +418,66 @@
       if (p.scrollWidth > w) p.style.whiteSpace = 'normal';
     }
   }
-  window.addEventListener('resize', function () { document.querySelectorAll('.chart-box').forEach(fitTake); document.querySelectorAll('.chart-card .card-tagline').forEach(fitLine); });
+  window.addEventListener('resize', function () { document.querySelectorAll('.chart-card .card-tagline').forEach(fitLine); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { document.querySelectorAll('.chart-card .card-tagline').forEach(fitLine); });
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); render(e.target); } });
+    es.forEach(function (e) { if (e.isIntersecting) render(e.target); });
   }, { rootMargin: '300px 0px' }) : null;
 
   var grid = document.getElementById('grid');
-  function draw() {
-    var q = state.q.toLowerCase();
-    var list = LIB.map(function (c, i) { return [c, i]; }).filter(function (p) {
-      var c = p[0];
-      if (state.group !== 'all' && c.group !== state.group) return false;
-      if (state.level !== 'all' && c.level !== state.level) return false;
-      if (q && (c.name + ' ' + c.type + ' ' + c.summary + ' ' + c.useWhen + ' ' + c.scene).toLowerCase().indexOf(q) < 0) return false;
-      return true;
-    });
+  grid.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-go]');
+    if (a) { e.preventDefault(); var own = a.closest('.chart-card'); openChart(+a.dataset.go, own && own.id); }
+    if (e.target.closest('[data-reset]')) { reset(); input.focus(); }
+    if (e.target.closest('[data-all]')) reset();
+  });
+  // 인쇄할 때는 아직 화면에 들어오지 않은 차트도 모두 그린다
+  window.addEventListener('beforeprint', function () { document.querySelectorAll('.chart-box').forEach(function (b) { if (b.querySelector('.placeholder')) render(b); }); });
+  var saying, ready = false;
+  function draw(push) {
+    writeUrl(push); mended = [];
+    var found = words(state.q).length ? find(state.q) : LIB.map(function (c, i) { return [c, i]; });
+    var list = found.filter(function (p) { return (state.group === 'all' || p[0].group === state.group) && (state.level === 'all' || p[0].level === state.level); });
     document.getElementById('visibleCount').textContent = list.length;
-    grid.innerHTML = list.length ? '' : '<p class="empty">조건에 맞는 차트가 없습니다.</p>';
-    list.forEach(function (p) {
+    grid.innerHTML = '';
+    var fixed = document.getElementById('mended'); fixed.hidden = !mended.length; fixed.textContent = mended.map(function (m) { return '‘' + m[0] + '’'; }).join(', ') + ' 대신 ' + mended.map(function (m) { return '‘' + m[1] + '’'; }).join(', ') + '의 결과를 보여 드립니다.';
+    clearTimeout(saying); if (ready) saying = setTimeout(function () { notice.textContent = list.length ? '차트 ' + list.length + '종을 찾았습니다.' : '조건에 맞는 차트가 없습니다.'; }, 500); ready = true;
+    if (!list.length) {
+      var near = (found.length ? found : FEATURED.map(function (id) { var i = LIB.findIndex(function (c) { return c.id === id; }); return [LIB[i], i]; })).slice(0, 3);
+      grid.innerHTML = '<div class="empty">조건에 맞는 차트가 없습니다.<span class="empty-near"><br>' + (found.length ? '다른 갈래에 이런 차트가 있습니다.' : '많이 쓰는 차트부터 보셔도 됩니다.') + '<br>' + near.map(function (p) { return '<button class="chip" type="button" data-go="' + p[1] + '">' + esc(p[0].name) + '</button>'; }).join('') + '</span><button class="btn" type="button" data-reset>조건 지우기</button></div>';
+    }
+    // 질문으로 골랐거나 결과가 많으면 무엇부터 볼지 제목을 단다
+    var asked = ASKS.some(function (a) { return a[0] === state.q; }), many = !asked && state.q && list.length > 6;
+    function note(html) { var n = document.createElement('p'); n.className = 'grid-note'; n.innerHTML = html; grid.appendChild(n); }
+    if (asked && list.length) note('‘' + esc(state.q) + '’에 답하는 차트 ' + list.length + '종 <button class="chip" type="button" data-all>50종 모두 보기</button>');
+    if (many) note('먼저 볼 차트 3종');
+    list.forEach(function (p, order) {
+      if (many && order === 3) note('함께 볼 만한 차트 ' + (list.length - 3) + '종');
       var c = p[0], i = p[1];
       var el = document.createElement('article');
       el.className = 'card chart-card is-in'; el.id = c.id;
+      var about = '<p class="card-tagline">' + esc(c.summary) + '</p>' +
+          '<p class="scene">' + esc(c.scene) + '</p>' +
+          '<p class="need"><b>필요한 열</b> ' + esc(Object.keys(c.spec.data[0]).filter(function (k) { return JSON.stringify([c.spec.encoding, c.spec.options.dimensions]).indexOf('"' + k + '"') >= 0; }).join(', ')) + '</p>',
+        fits = '<div class="fits">' +
+            '<p class="fit good"><span class="mk" role="img" aria-label="잘 맞는 경우">✓</span><span>' + linked(c.useWhen, i) + '</span></p>' +
+            '<p class="fit bad"><span class="mk" role="img" aria-label="맞지 않는 경우">✕</span><span>' + linked(c.avoidWhen, i) + '</span></p>' +
+            (c.plus ? '<p class="fit plus"><span class="mk" role="img" aria-label="더할 수 있는 표시">+</span><span>' + esc(c.plus) + '</span></p>' : '') + '</div>',
+        setup = '<button class="btn ghost" type="button" data-act="spec" title="차트를 그리는 설정(JSON)만 복사합니다. 개발자에게 넘길 때 씁니다.">차트 설정 복사</button>',
+        body = '<div class="card-body">' + (NARROW.matches ? '<details class="when"><summary>설명과 맞는 때</summary><div class="fold">' + about + fits + setup + '</div></details>' : about + '<details class="when" open><summary>맞는 때와 맞지 않는 때</summary>' + fits + '</details>') + '</div>',
+        actions = '<div class="actions"><button class="btn" type="button" data-act="prompt">프롬프트 복사</button>' + (NARROW.matches ? '' : setup) +
+        '<button class="btn ghost" type="button" data-act="link" title="이 차트로 바로 오는 주소를 복사합니다.">링크 복사</button>' +
+        '<p class="next" hidden><b>다음 순서</b> AI 채팅에 붙여 넣고, 맨 끝 <b>내 데이터</b> 아래에 엑셀 표를 그대로 붙이세요. 글이 길어 첨부 파일로 바뀌면, 메시지 칸에 표를 붙여 함께 보내면 됩니다.</p></div>';
+      // 좁은 화면에서는 그림과 단추를 먼저 보이고 설명은 접는다
       el.innerHTML =
         '<div class="chart-head">' +
-          '<h3 class="card-name">' + esc(c.name) + '</h3><span class="pills"><span class="pill">' + esc(GROUP_KO[c.group]) + '</span><span class="pill pill-' + c.level + '">' + esc(LEVEL_KO[c.level]) + '</span></span>' +
+          '<h3 class="card-name" tabindex="-1">' + esc(c.name) + '</h3><span class="pills"><span class="pill">' + esc(GROUP_KO[c.group]) + '</span><span class="pill pill-' + c.level + '">' + esc(LEVEL_KO[c.level]) + '</span></span>' +
         '</div>' +
         '<div class="chart-box" data-i="' + i + '"><div class="placeholder">차트를 불러오는 중</div></div>' +
-        '<div class="card-body">' +
-          '<p class="card-tagline">' + esc(c.summary) + '</p>' +
-          '<p class="scene">' + esc(c.scene) + '</p>' +
-          '<div class="fits">' +
-            '<p class="fit good"><span class="mk" aria-label="잘 맞는 경우">✓</span><span>' + esc(c.useWhen) + '</span></p>' +
-            '<p class="fit bad"><span class="mk" aria-label="맞지 않는 경우">✕</span><span>' + esc(c.avoidWhen) + '</span></p>' +
-          '</div>' +
-        '</div>' +
-        '<div class="actions"><button class="btn" type="button" data-act="prompt">프롬프트 복사</button>' +
-        '<button class="btn ghost" type="button" data-act="spec" title="차트를 그리는 설정(JSON)만 복사합니다. 개발자에게 넘길 때 씁니다.">차트 코드 복사</button></div>';
+        (NARROW.matches ? actions + body : body + actions);
       el.querySelector('[data-act="prompt"]').addEventListener('click', function (e) { copyPrompt(c, e.currentTarget); });
-      el.querySelector('[data-act="spec"]').addEventListener('click', function (e) { copy(JSON.stringify(c.spec, null, 2), e.currentTarget, '차트 코드 복사'); });
+      el.querySelector('[data-act="spec"]').addEventListener('click', function (e) { copy(JSON.stringify(c.spec, null, 2), e.currentTarget, '차트 설정 복사'); });
+      el.querySelector('[data-act="link"]').addEventListener('click', function (e) { copy(location.origin + location.pathname + '#' + c.id, e.currentTarget, '링크 복사'); });
       grid.appendChild(el);
       fitLine(el.querySelector('.card-tagline'));
       var box = el.querySelector('.chart-box');
@@ -349,6 +485,7 @@
     });
   }
   draw();
+  NARROW.addEventListener('change', function () { draw(); });
 
   /* 첫 화면: 메인과 같은 두 세계. 종이는 메인의 템플릿 창으로, 점은 아래 카드로 간다. */
   var COVER = { 'strategy-atlas': 3 }; // 1번 장 그림이 없는 템플릿
@@ -357,11 +494,13 @@
       sheets: ts.map(function (t) { return { src: '../assets/thumbs/' + t.slug + '-' + (COVER[t.slug] || 1) + '.webp', name: t.name }; }),
       dots: LIB,
       onSheet: function (i) { location.href = '../#t=' + ts[i].slug; },
-      onDot: openChart
+      onDot: function (i) { openChart(i); }
     });
   });
   /* 추천 차트가 그려진 뒤 높이가 바뀌므로 잠시 뒤 한 번 더 맞춘다 */
-  if (location.hash) { var jump = function () { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }; jump(); setTimeout(jump, 400); }
+  if (location.hash) { jumpToHash(); setTimeout(jumpToHash, 400); }
+  // 조건이 담긴 주소로 들어오면 첫 화면을 건너뛰고 결과부터 보인다
+  else if (location.search) { var down = function () { document.getElementById('catalog').scrollIntoView({ block: 'start' }); }; down(); setTimeout(down, 400); }
 })();
 </script>
 </body>

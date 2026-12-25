@@ -1,39 +1,127 @@
 # 단계구분도 프롬프트
 
-아래 차트와 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
+아래 완성 HTML과 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
 
-- 쓰임: 실제 지도 위 지역을 수치 구간별 색으로 구분한 지도
+- 쓰임: 지역의 수치를 색으로 칠하고 시도 평균과의 차이를 옆 막대로 읽는 지도
 - 잘 맞는 경우: 어디가 높고 어디가 낮은지 지리적 패턴이 메시지일 때 잘 맞습니다.
-- 맞지 않는 경우: 면적이나 인구에 비례해 커지는 합계 값일 때는 맞지 않습니다. 넓은 지역이 실제보다 무거워 보입니다.
+- 맞지 않는 경우: 면적이나 인구에 비례해 커지는 합계일 때는 맞지 않습니다. 이때는 기호 지도나 타일 격자 지도가 낫습니다.
+- 엑셀 기본 차트와 다른 점: 지도 옆에 평균과의 차이를 막대로 이어, 색으로는 안 보이는 차이를 길이로 읽는다. 누가 물으면 이대로 답한다.
+
+## 내 데이터의 모양
+
+아래 열이 있으면 된다. 열 이름은 달라도 되고, 순서도 상관없다. 뜻이 같은 열을 찾아 맞춘다. 두 줄은 모양을 보여 주는 예시다.
+
+시도, 재구매율
+- 서울, 41.2
+- 부산, 38.5
 
 ## 만드는 법
 
-- 결과는 그대로 열리는 HTML 파일 하나다. 외부 스크립트, 외부 스타일, 차트 라이브러리를 쓰지 않는다. 인라인 SVG와 HTML로 그린다.
-- 부록의 완성 HTML이 디자인의 정본이다. 색, 글자 크기와 굵기, 여백, 눈금선, 라벨 위치, 카드 틀을 그대로 따른다.
-- 부록의 좌표는 예시 데이터의 것이다. 내 데이터로 바꿀 때는 좌표를 어림하지 말고, 데이터 배열과 눈금 계산식을 담은 인라인 스크립트로 SVG를 그린다. 눈금의 최솟값과 최댓값, 항목 수, 단위도 내 데이터에 맞춘다.
-- 스크립트는 전체를 (() => { ... })() 안에 넣는다. 바깥에 const top, name, status처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 빈 화면이 된다.
-- 막대와 면적의 길이는 0에서 시작한다. 라벨이 겹치거나 잘리면 위치를 옮기거나 줄을 나눈다.
-- 도형마다 <title>을 넣어 마우스를 올리면 이름과 값이 보이게 한다.
-- 지도 경계선(path의 d)은 아래 HTML에 있는 것을 그대로 옮긴다. 새로 그리거나 외부 지도 파일을 찾지 않는다. 바꾸는 것은 칠하는 색과 점, 선, 라벨이다. 아래 HTML에 없는 지역이나 나라가 필요하면 지도를 지어내지 말고 막대 차트로 바꾸자고 제안한다.
-- 경계선마다 지역 이름이 data-region으로 적혀 있다. 그 이름으로 값을 찾아 칠한다.
+- 결과는 그대로 열리는 HTML 파일 하나다. 외부 스크립트, 외부 스타일, 차트 라이브러리를 쓰지 않는다.
+- 부록의 완성 HTML을 옮기고 spec과 head의 title만 내 데이터로 바꾼다. "그리는 코드"와 style은 줄이거나 고치지 않는다(슬라이드에 넣을 때, 색을 바꿀 때, 음수가 있을 때만 아래 안내대로 바꾼다). 눈금, 비율, 라벨 자리, 화면 크기에 맞춘 배치는 코드가 계산한다.
+- 데이터의 필드 이름을 바꾸면 encoding도 함께 바꾼다. 지금은 region는 시도, value는 재구매율이다.
+- 단위는 options.unit에 적는다. highlight에는 예시와 같은 종류의 이름(항목이면 항목, 계열이면 계열)을 데이터와 똑같이 적는다. 결론이 전체 합계나 추세라면 거기에 가장 크게 영향을 준 이름을 고른다.
+- 지도는 우리나라 시도만 그린다. 시도 이름은 서울, 부산, 대구, 인천, 대전, 울산, 세종, 경기, 강원, 충북, 충남, 전북, 전남광주, 경북, 경남, 제주로 적는다. 서울특별시 같은 정식 이름도 이렇게 줄인다. 광주나 전남으로 나뉜 값이면 합쳐서 전남광주로 적고, 비율은 단순 평균을 내지 말고 나에게 원래 건수를 묻는다. 답을 받기 전에는 전남광주를 null로 두고, 부제에 "광주 89.5%, 전남 76.9%는 합산 전이라 지도에서 뺌"처럼 받은 두 값을 그대로 적는다. 이 두 값까지 놓고 보아도 맞는 말만 결론으로 쓴다. 시군구나 다른 나라의 값이면 지도를 지어내지 말고 막대 차트로 바꾸자고 제안한다.
+- 노란 기준선은 시도 값을 그대로 더해 나눈 단순 평균이라 전국 평균과 다를 수 있다. 전국 평균을 받았으면 options.average에 그 값을 적는다.
+
+## 숫자를 다루는 법
+
+- 빈 값은 0으로 채우지 않고 null로 둔다. 화면에 "자료 없음"으로 나온다. 빈 값이 있는 항목은 순위와 증감을 말할 때 빼고, 뺐다고 부제에 적는다.
+- 빠진 달, 분기, 주차는 행을 지어내지 않는다. 시점 이름을 "2026년 3월", "2026년 2분기", "5주차"처럼 적으면 코드가 빈자리를 띄우고 빠졌다고 적는다.
+- 표에 단위가 다른 열(금액, 비율, 인원)이 섞여 있으면 이 차트에 맞는 열 하나만 쓰고, 쓰지 않은 열을 답변에 적는다. 억 원과 만 원처럼 크기만 다르면 한 단위로 맞춘다.
+- 합계나 소계 행은 항목으로 넣지 않는다. 항목의 합과 맞는지 확인하는 데만 쓴다(합계 행을 넣으라고 위에 적힌 차트는 예외다).
+- 회계 표의 △6.2, ▲6.2, (13.6)은 음수다. -6.2, -13.6으로 적는다. 증감률 칸의 ▲처럼 오름을 뜻하는지 헷갈리면 다른 칸과 맞춰 보고, 그래도 모르면 묻는다.
+- 숫자 칸에는 숫자만 적는다. "약 30"이나 "3억" 같은 글자가 섞이면 숫자로 바꾸고, 바꾼 기준을 답변에 적는다. "약"이나 "정도"가 붙은 값은 부제에 "약 표시는 어림값"처럼 어느 항목이 어림값인지 함께 적는다.
+- 단위는 가장 큰 값의 정수 자리가 네 자리를 넘지 않게 고른다(18,425백만 원이면 184.3억 원). 단위를 바꿔도 원래 자리의 숫자는 버리지 않는다(48,200명을 만 명으로 바꾸면 4.82). 사람 수나 건수처럼 세는 값, 그리고 큰 값과 작은 값의 차이가 백 배를 넘는 자료는 자리가 길어도 원래 단위로 둔다. 비율은 코드가 이 숫자로 계산하므로 미리 반올림하면 틀린다. 소수는 한 자리면 충분하고, 0.1이 안 되는 값이 있으면 한 단계 작은 단위로 모두 바꾼다. 1보다 작은 값은 0.45처럼 두 자리까지 둔다.
+- 이름이 20자를 넘으면 공통으로 되풀이되는 말을 부제로 옮기고 다른 부분이 남게 줄인다. 줄인 이름의 뜻을 답변에 적는다. 두 이름이 같아지면 안 된다.
+- 값 하나가 나머지보다 열 배 넘게 커도 축을 끊거나 값을 줄이지 않는다. 그 크기 차이가 결론이면 그대로 그리고, 나머지끼리의 비교가 결론이면 그 하나를 빼고 그린 뒤 뺀 항목과 값을 부제에 적는다.
+- 항목이 너무 많으면(위에 적힌 개수를 넘으면) 큰 순서로 남기고 나머지를 "기타 N곳"으로 묶는다(N은 묶은 개수이고, 사람이나 제품이면 명, 개로 적는다). 묶었다고 부제에 적는다. "기타"는 값이 커도 맨 끝에 두고 1위로 말하지 않는다.
+- 내 데이터가 "맞지 않는 경우"에 들면 그리기 전에 한 줄로 알려 주고, 거기 적힌 차트를 제안한다.
+- 받은 값이 이미 비율(%)이면 unit을 %로 두고 받은 숫자를 그대로 넣는다. 반올림 때문에 합이 99나 101이어도 고치지 않고, card.note에 "반올림해서 합이 100%와 다름"이라고 적는다.
+- 비율끼리의 차이는 %가 아니라 %p로 적는다.
+- 적자나 감소가 섞이면 증가율을 계산하지 않고 "흑자 전환", "적자 확대"처럼 적는다. 이 차트가 음수를 그릴 수 없으면(구성비, 누적, 크기 차트) 음수를 빼거나 0으로 바꾸지 않는다. 부록의 색과 글꼴로 0에서 갈라지는 막대를 대신 그린다. 바꾼 까닭을 한 줄로 알려 준다.
+- 받은 숫자가 서로 맞지 않으면(합계와 항목의 합, 시작과 끝) 고쳐 쓰지 말고 어디가 다른지 알려 준다.
 
 ## 글 쓰는 법
 
-- 제목은 명사구로 쓰고, 그 아래 줄에 기간과 단위를 적는다.
-- 맨 아래 결론은 데이터에서 다시 계산한 한 문장이다. "~함", "~임"으로 끝낸다. 예시의 문장과 숫자를 남기지 않는다.
-- 강조색(--accent)은 결론에 해당하는 항목에만 쓴다. 나머지는 중립색으로 둔다.
-- 출처를 적는다. 내가 알려 주지 않으면 "출처: 확인 필요"라고 쓰고, 없는 수치나 출처를 지어내지 않는다.
+- card.title은 명사구, card.subtitle은 기간과 단위다. 기간을 모르면 단위만 적고, 기간을 알려 달라고 답변에 적는다.
+- card.takeaway는 데이터에서 다시 계산한 결론 한 문장이다. "~함", "~임"으로 끝내고 40자 안팎으로 쓴다. 예시의 문장과 숫자를 남기지 않는다. 다 쓴 뒤 문장 속 숫자를 데이터와 한 번 더 맞춰 본다.
+- card.key는 takeaway 안의 핵심 숫자다. takeaway에 있는 글자와 똑같이 적어야 빨갛게 보인다.
+- card.source에 출처를 적는다. 내가 알려 주지 않으면 비워 둔다. 화면에 "확인 필요"로 나온다. 없는 수치나 출처를 지어내지 않는다.
+
+## 슬라이드에 넣을 때
+
+- 16:9 슬라이드에 넣어 달라고 하면 #chart의 max-width를 없애고 margin을 0으로 바꾼 뒤 너비와 높이를 넣을 자리에 맞춘다. 배경과 여백을 준 body의 style은 옮기지 않는다. 슬라이드 제목이 따로 있으면 spec에서 card를 지운다. 그러면 그림만 남는다. 범례와 출처도 함께 사라지므로 색의 뜻과 출처를 슬라이드 글에 한 줄씩 적는다.
+- 차트의 바탕을 그 장의 바탕색에 맞춘다. style의 .sc에서 --sc-paper를 그 장의 바탕색으로 바꾼다. 글자의 테두리와 빈칸이 이 색으로 칠해지므로, 그냥 두면 어두운 장에 흰 얼룩이 남는다. 바탕이 그러데이션이나 사진이면 차트가 놓일 자리에 단색 면을 깔고 그 색을 적는다.
+- 어두운 장이면 --sc-paper만 바꿔도 글자(--sc-ink), 작은 글자(--sc-sub), 테두리(--sc-edge), 막대(--sc-sand), 모눈(--sc-cross), 결론의 빨강을 코드가 밝은 쪽으로 맞춘다. 덱의 색으로 맞추려면 --sc-ink에 그 장의 글자색을, --sc-sand에 바탕보다 한 단계 밝은 색을 직접 적는다. 직접 적은 색은 코드가 바꾸지 않는다. 바탕이 빨강 계열이면 --sc-red를 흰색처럼 바탕에서 눈에 띄는 색으로 바꾼다.
+- 덱의 style에 svg text나 p에 거는 규칙이 있어도 차트의 글자색과 크기는 그대로 나온다. 덱의 규칙에 !important가 있으면 차트 칸을 그 규칙에서 뺀다. 다 넣은 뒤 빨간 글자와 막대 안의 흰 글자가 보이는지 확인한다.
+- 1280×720 화면에서 뒷자리까지 읽혀야 하면 글자를 키운다. #chart의 margin을 0으로 둔 채 너비와 높이를 넣을 자리의 3분의 2로 줄이고 transform: scale(1.5)와 transform-origin: 0 0을 준다. 글자가 18px 안팎이 되고 배치는 코드가 다시 맞춘다.
+- 1600×900이나 1920×1080처럼 더 큰 화면이면 칸을 넣을 자리의 절반으로 줄이고 scale(2)를 준다.
+- 큰 차트 하나로 한 장을 채우려면 결론, 근거 숫자, 가정이 모두 보여야 한다. 가정이나 뺀 항목은 card.note에 한 문장으로 적는다. 출처 옆에 나온다.
+
+## 색을 바꿀 때
+
+- 회사 색으로 바꿔 달라고 하면 .sc의 --sc-red 하나만 그 색으로 바꾼다(만드는 법의 "style은 고치지 않는다"의 예외다). 옅은 단계 색과 그 위의 글자색은 코드가 맞춘다. 연한 색을 주면 글자는 어둡게, 결론의 숫자는 밑줄 띠로 바뀐다.
+- 회사 색이 둘이면 더 진하고 눈에 띄는 색을 --sc-red에 넣는다. 다른 하나는 쓰지 않는 것이 기본이고, 색 하나만 쓴 까닭(결론만 눈에 띄게 하려는 것)을 답변에 알린다. 남색처럼 흰 바탕에서 글자로 읽힐 만큼 진할 때만 --sc-ink에 넣는다. 하늘색, 노랑, 연두처럼 밝은 색은 --sc-ink에 넣지 않는다.
+- 회사 색이 노란색에 가까우면 기준선 색 --sc-gold를 다른 색으로 바꿔 서로 뚜렷이 다르게 한다. 색은 결론 하나에만 쓰고 항목마다 다른 색을 칠하지 않는다.
+- 흑백으로 인쇄해도 빗금, 연한 면, 진한 면, 검정으로 구별된다. 인쇄할 때는 브라우저의 "배경 그래픽"을 켜라고 알려 준다.
 
 ## 데이터가 없을 때
 
 이 글 끝에 내 데이터가 없으면 되묻기 전에, 예시 데이터로 부록과 같은 차트를 먼저 그린다. 그다음 어떤 항목과 값을 주면 되는지 두세 줄로 알려 준다.
 
-## 예시 데이터
+## 부록. 완성 HTML
 
-`````json
-{
-  "type": "choropleth",
-  "data": [
+`````html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시도별 고객 재구매율</title>
+<style>
+body { margin: 0; padding: clamp(0px, 3vw, 32px); background: #fff; }
+#chart { max-width: 860px; height: 540px; margin: 0 auto; }
+/* 윈도우에서 Pretendard가 없으면 맑은 고딕이 나오는데 폭이 약 14% 넓다. 글자가 겹치지 않게 Pretendard의 폭과 줄 높이에 맞춘다. */
+@font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+@font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+.sc { --sc-paper: #FFFDF8; --sc-ink: #1F1B1C; --sc-sub: #665D57; --sc-edge: #8C7D68; --sc-sand: #EADFC7; --sc-cross: #D3C6AC; --sc-red: #CF331F; --sc-on-red: #FFFFFF; --sc-rose: #F7D4C8; --sc-gold: #F8BF41; --sc-on-gold: #1F1B1C; --sc-s1: #FBEDE2; --sc-s2: #F4C9B4; --sc-s3: #EA9C81; --sc-s4: #DE6E52; --sc-s5: #A92415; --sc-on-step: #1F1B1C;
+  box-sizing: border-box; display: flex; flex-direction: column; height: 100%; padding: 20px 24px 14px; background: var(--sc-paper); color: var(--sc-ink); font-family: "Pretendard Variable", Pretendard, "SL Malgun", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break: keep-all; position: relative; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.sc p { margin: 0; text-wrap: pretty; }
+.sc .sc-topic { font-size: 13px; line-height: 1.5; font-weight: 400; color: var(--sc-sub); }
+.sc .sc-topic b { font-size: inherit; color: var(--sc-ink); font-weight: 700; margin-right: 8px; }
+.sc .sc-topic b::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; background: var(--sc-red); }
+.sc .sc-say { margin-top: 6px; font-size: 21px; line-height: 1.38; font-weight: 800; letter-spacing: -.01em; color: var(--sc-ink); }
+.sc .sc-say em { font-style: normal; color: var(--sc-red); }
+.sc .sc-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 13px; line-height: 20px; }
+.sc .sc-key span { display: inline-flex; align-items: center; gap: 6px; }
+.sc .sc-key svg { flex: none; }
+.sc .sc-key:empty { display: none; }
+.sc .sc-plot { flex: 1 1 0; min-height: 0; margin-top: 14px; }
+.sc .sc-plot svg { display: block; overflow: visible; font-family: inherit; }
+.sc .sc-plot text { font-family: inherit; letter-spacing: normal; }
+.sc .sc-from { margin-top: 10px !important; padding-top: 8px; border-top: 1px solid var(--sc-cross); font-size: 12px; line-height: normal; font-weight: 400; color: var(--sc-sub); }
+.sc .sc-tip { position: absolute; z-index: 2; padding: 6px 10px; background: var(--sc-ink); color: var(--sc-paper); font-size: 13px; line-height: 1.4; pointer-events: none; white-space: nowrap; }
+.sc .sc-tip b { display: block; font-weight: 800; }
+.sc [data-tip]:hover { filter: brightness(.93); }
+.sc.is-bare { padding: 0; background: none; }
+.sc.is-bare .sc-plot { margin-top: 0; }
+.sc.is-narrow { padding: 16px 14px 12px; }
+.sc.is-narrow .sc-say { font-size: 17px; }
+.sc.is-pale .sc-say em { color: inherit; background: linear-gradient(transparent 58%, var(--sc-red) 58%); }
+@media print { .sc { break-inside: avoid; height: auto !important; } .sc-plot { flex: none; } .sc-tip { display: none; } .sc { width: 100% !important; max-width: none !important; } .sc-plot svg { width: 100% !important; height: auto !important; max-width: 100%; max-height: 170mm; } }
+</style>
+</head>
+<body>
+<div id="chart"></div>
+<script>
+(() => {
+// 1. 내 데이터. 바꾸는 곳은 여기뿐이다.
+const spec = {
+  encoding: {"region":"시도","value":"재구매율"},
+  options: {"unit":"%","highlight":"강원"},
+  card: {"title":"시도별 고객 재구매율","subtitle":"2026년 1~11월 첫 구매 고객의 90일 내 재구매율(%)","takeaway":"강원 재구매율은 27.3%로 가장 낮아 최고인 세종과 16.3%p 차이가 남","source":"가상 데이터","key":"27.3%"},
+  data: [
     {"시도":"서울","재구매율":41.2},
     {"시도":"부산","재구매율":38.5},
     {"시도":"대구","재구매율":36.9},
@@ -50,164 +138,320 @@
     {"시도":"경북","재구매율":29.9},
     {"시도":"경남","재구매율":34.5},
     {"시도":"제주","재구매율":28.4}
-  ],
-  "encoding": {"region":"시도","value":"재구매율"},
-  "options": {"locale":"ko-KR","map":"kr-sido","highlight":"강원","unit":"%","colorSteps":5},
-  "card": {
-    "title": "시도별 고객 재구매율",
-    "subtitle": "2026년 1~11월 첫 구매 고객의 90일 내 재구매율(%)",
-    "takeaway": "강원 재구매율은 27.3%로 가장 낮아 최고인 세종과 16.3%p 차이가 남",
-    "source": "가상 데이터"
+  ]
+};
+
+// 2. 그리는 코드. 고치지 않고 그대로 옮긴다.
+const K = {"red":"var(--sc-red)","rose":"var(--sc-rose)","gold":"var(--sc-gold)","ink":"var(--sc-ink)","sub":"var(--sc-sub)","edge":"var(--sc-edge)","sand":"var(--sc-sand)","cross":"var(--sc-cross)","paper":"var(--sc-paper)","hatch":"url(#sc-hatch)"};
+function bounds(v) {
+  if (!v.length) throw new Error('자료 없음: 그릴 값이 하나도 없습니다.');
+  const lo = Math.min(...v), hi = Math.max(...v);
+  if (lo === hi) return lo > 0 ? [0, hi] : [lo, 0 || lo + 1];
+  const step = 10 ** Math.floor(Math.log10((hi - lo) / 2)), fix = q => +q.toFixed(8);
+  return [fix(Math.floor(lo / step + 1e-9) * step), fix(Math.ceil(hi / step - 1e-9) * step)];
+}
+function box(x, y, w, h, tone = 'sand', label = '') {
+  if (w < 0) { x += w; w = -w; }
+  if (h < 0) { y += h; h = -h; }
+  const line = { red: K.red, ink: K.ink, gold: K.ink }[tone] ?? K.edge;
+  return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${K[tone] ?? tone}" stroke="${line}"${tip(label)}/>`;
+}
+function crosses(xs, ys) {
+  return `<path d="${xs.flatMap(x => ys.map(y => `M${(x - 4).toFixed(1)} ${y.toFixed(1)}h8m-4 -4v8`)).join('')}" stroke="${K.cross}" fill="none"/>`;
+}
+function esc(s) { return String(s ?? '').replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m]); }
+function filled(c, fields, name, why = '') {
+  const gone = c.rows.filter(r => fields.some(f => r[f] == null)), names = uniq(gone.map(r => r[name]).filter(v => v != null));
+  if (gone.length === c.rows.length) throw new Error('자료 없음: 그릴 값이 하나도 없습니다.');
+  if (gone.length) c.key(['none', `자료 없음: ${names.length ? names.slice(0, 3).join(', ') + (names.length > 3 ? ` 외 ${names.length - 3}건` : '') : `${gone.length}건`}${why}`]);
+  return c.rows.filter(r => !gone.includes(r));
+}
+function gap(v, unit = '') { return (v > 0 ? '+' : '') + num(v, unit === '%' ? '%p' : unit); }
+function hot(c, name) { return [].concat(c.o.highlight ?? []).includes(name); }
+function line(x1, y1, x2, y2, color = K.ink, width = 1, dash = '') {
+  return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${width}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+}
+function num(v, unit = '', digits, fixed = false) {
+  if (v == null || v === '' || Number.isNaN(+v)) return '자료 없음';
+  return (+v).toLocaleString('ko-KR', { maximumFractionDigits: digits ?? precision(v), minimumFractionDigits: fixed ? digits : 0 }).replace(/^-0$/, '0') + unit;
+}
+function pile(x, y, v, unit, cell, tone, label, cols) {
+  const n = v / unit, k = cols ?? Math.max(1, Math.ceil(Math.sqrt(n) - 1e-9)), rows = Math.max(1, Math.ceil(n / k - 1e-9)), W = Math.min(k, Math.max(1, n)) * cell, x0 = x - W / 2, low = cols ? y : y + rows * cell / 2, edge = tone === 'red' ? K.paper : K.ink;
+  const svg = Array.from({ length: Math.ceil(n - 1e-9) }, (_, i) => `<rect x="${(x0 + (i % k) * cell).toFixed(1)}" y="${(low - (Math.floor(i / k) + 1) * cell).toFixed(1)}" width="${Math.max(1.5, Math.min(1, n - i) * cell).toFixed(1)}" height="${cell.toFixed(1)}" fill="${K[tone]}" stroke="${edge}" stroke-width=".9"/>`).join('');
+  return { svg: `<g${tip(label)}>${svg}</g>`, area: [x0, low - rows * cell, W, rows * cell] };
+}
+function places(list) { return Math.max(0, ...list.filter(v => v != null).map(precision)); }
+function points(list, close = false) { return 'M' + list.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + (close ? 'Z' : ''); }
+function precision(v) {
+  const a = Math.abs(v), d = (String(+(+v).toPrecision(12)).split('.')[1] ?? '').length;
+  if (a >= 1000) return 0;
+  if (d <= (a < 1 ? 4 : a < 100 ? 2 : 1)) return d;
+  let k = 1;
+  while (k < 4 && a < 1 && Math.abs(+(+v).toFixed(k) - v) > a * .05) k++;
+  return k;
+}
+function ruler(x1, y1, x2, y2, s, width) {
+  const band = line(x1, y1, x2, y2, K.gold, 6) + line(x1, y1, x2, y2, K.ink, 1.4);
+  if (!s) return band;
+  const w = textWidth(s, 12, 700) + 14, flat = Math.abs(y1 - y2) < 1;
+  const x = flat ? Math.max(x1, x2) - w : Math.max(0, Math.min(width - w, x1 - w / 2)), y = flat ? y1 - 24 : Math.min(y1, y2) - 10;
+  return band + `<rect x="${x.toFixed(1)}" y="${(y - (flat ? 0 : 11)).toFixed(1)}" width="${w.toFixed(1)}" height="21" fill="${K.gold}" stroke="${K.ink}"/>` + text(x + w / 2, y + (flat ? 10.5 : -.5), s, { size: 12, weight: 700, at: 'middle', fill: 'var(--sc-on-gold)' });
+}
+function scale(a, b, from, to) { return v => from + (v - a) / (b - a || 1) * (to - from); }
+function shade(v, min, max) {
+  const i = Math.max(0, Math.min(4, Math.floor((v - min) / (max - min || 1) * 5 + 1e-9)));
+  return { fill: `var(--sc-s${i + 1})`, ink: i > 3 ? 'var(--sc-on-red)' : 'var(--sc-on-step)' };
+}
+function shadeKey(x, y, min, max, unit, cell = 30) {
+  let out = '';
+  for (let i = 0; i < 5; i++) out += `<rect x="${x + i * cell}" y="${y}" width="${cell}" height="10" fill="var(--sc-s${i + 1})" stroke="${K.edge}"/>`;
+  return out + text(x, y + 21, num(min, unit), { size: 12, fill: K.sub }) + text(x + cell * 5, y + 21, num(max, unit), { size: 12, fill: K.sub, at: 'end' });
+}
+function text(x, y, s, { size = 13, weight = 500, at = 'start', fill = K.ink, halo = false } = {}) {
+  const rows = Array.isArray(s) ? s : [s], step = size * 1.25;
+  // 덱의 CSS(svg text { fill })가 속성을 이기므로 모양은 모두 인라인 style로 적는다
+  const css = `font-size:${size}px;font-weight:${weight};text-anchor:${at};fill:${fill}${halo ? `;stroke:${K.paper};stroke-width:4px;stroke-linejoin:round;paint-order:stroke` : ''}`;
+  return rows.map((r, i) => `<text x="${x.toFixed(1)}" y="${(y + (i - (rows.length - 1) / 2) * step).toFixed(1)}" dy=".35em" style="${css}">${esc(r)}</text>`).join('');
+}
+function textWidth(s, size = 13, weight = 600) {
+  const pen = textWidth.pen ??= document.createElement('canvas').getContext('2d');
+  pen.font = `${weight} ${size}px "Pretendard Variable", Pretendard, "SL Malgun", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif`;
+  return pen.measureText(String(s)).width;
+}
+function ticks(min, max, count = 4) {
+  const raw = (max - min || 1) / count, unit = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 5, 10].map(m => m * unit).find(s => s >= raw * .99);
+  const out = [];
+  for (let v = Math.ceil(min / step - 1e-9) * step; v <= max + step * 1e-6; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+function tip(s) { return s ? ` data-tip="${esc(s)}"` : ''; }
+function total(list) { return list.reduce((a, b) => a + (+b || 0), 0); }
+function uniq(list) { return [...new Set(list)]; }
+function wrap(s, width, size = 13, weight = 600, max = 2) {
+  const out = [''];
+  for (const word of String(s).split(' ')) {
+    const last = out.at(-1), next = last ? last + ' ' + word : word;
+    if (textWidth(next, size, weight) <= width) { out[out.length - 1] = next; continue; }
+    if (last) out.push('');
+    // 붙여 쓴 긴 이름은 본부, 센터 같은 말 앞에서 끊고, 한 글자만 남기지 않는다
+    const end = word.match(/^(.{2,}?)(사업본부|추진단|사업부|본부|부문|센터|지점|하우스|시스템|엔지니어링|소프트웨어|머티리얼즈|로지스틱스|이노베이션|솔루션)$/)?.slice(1);
+    if (end && end.every(q => textWidth(q, size, weight) <= width)) { out[out.length - 1] = end[0]; out.push(end[1]); continue; }
+    let piece = '';
+    for (const ch of word) {
+      if (piece && textWidth(piece + ch, size, weight) > width) { out[out.length - 1] = piece; out.push(''); piece = ''; }
+      piece += ch;
+    }
+    const up = out.at(-2);
+    if (piece.length === 1 && up?.length > 3 && word.endsWith(up + piece)) { out[out.length - 2] = up.slice(0, -1); piece = up.at(-1) + piece; }
+    out[out.length - 1] = piece;
   }
+  if (out.length <= max) return out;
+  const cut = out.slice(0, max);
+  let end = cut[max - 1];
+  const tail = String(s).match(/\d+\S{0,2}$/)?.[0] ?? '', rest = tail.length < 6 && textWidth('가…' + tail, size, weight) < width ? '…' + tail : '…';
+  while (end && textWidth(end + rest, size, weight) > width) end = end.slice(0, -1);
+  cut[max - 1] = end.trimEnd() + rest;
+  (wrap.cut ??= []).push([cut[max - 1], String(s)]);
+  return cut;
 }
-`````
-
-## 부록. 완성 HTML
-
-`````html
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>시도별 고객 재구매율</title>
-<style>
-:root {
-  --panel: #FFFAEF;
-  --ink: #3A2516;
-  --muted: #73593F;
-  --accent: #CF331F;
-  --line: #E8DCC2;
-  --font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, sans-serif;
-  --radius: 4px;
+const ISLETS = [[130.87,37.5],[131.87,37.24]];
+const KOREA = {"서울":[[[127.12,37.55],[127.19,37.54],[127.14,37.46],[126.96,37.43],[126.79,37.55],[127.05,37.68]]],"부산":[[[128.96,35.13],[129.07,35.27],[129.2,35.16],[129,35.05]]],"대구":[[[128.74,35.85],[128.56,35.77],[128.47,35.85],[128.53,35.97],[128.69,36.01]]],"인천":[[[126.6,37.55],[126.76,37.51],[126.72,37.38],[126.61,37.38]],[[126.56,37.51],[126.44,37.42],[126.36,37.47]]],"대전":[[[127.48,36.38],[127.32,36.23],[127.22,36.46],[127.35,36.48]]],"울산":[[[129.27,35.32],[129,35.47],[129.01,35.58],[129.18,35.68],[129.46,35.61]]],"세종":[[[127.22,36.46],[127.06,36.46],[127.08,36.64],[127.25,36.65],[127.21,36.54],[127.36,36.54],[127.35,36.48]]],"경기":[[[126.97,38.21],[127.18,38.07],[127.31,38.14],[127.63,37.88],[127.54,37.61],[127.83,37.51],[127.61,37.13],[127.26,36.88],[126.96,36.91],[127.04,36.99],[126.91,36.93],[126.82,37],[126.91,37.01],[126.89,37.1],[126.75,37.05],[126.87,37.18],[126.67,37.16],[126.67,37.26],[126.87,37.27],[126.72,37.38],[126.76,37.51],[126.6,37.55],[126.53,37.77],[126.75,37.64],[126.67,37.94]],[[127.12,37.55],[127.05,37.68],[126.79,37.55],[126.96,37.43],[127.14,37.46],[127.19,37.54]],[[126.51,37.6],[126.37,37.63],[126.41,37.82],[126.52,37.77]]],"강원":[[[129.42,36.62],[129.28,36.63],[129.29,36.82],[129.1,36.92],[129.18,37.02],[128.8,37.09],[128.76,37],[128.65,37.02],[128.19,37.2],[127.61,37.13],[127.83,37.51],[127.54,37.61],[127.63,37.88],[127.31,38.14],[127.18,38.07],[126.97,38.21],[127.16,38.31],[128.11,38.32],[128.37,38.62],[128.64,38.13],[129.33,37.28],[129.43,37.06]]],"충북":[[[127.61,37.13],[128.19,37.2],[128.65,37.02],[128.43,36.79],[128.06,36.78],[128.06,36.68],[127.95,36.7],[127.79,36.57],[127.89,36.48],[127.84,36.25],[128.03,36.16],[127.88,36.01],[127.62,36.03],[127.47,36.2],[127.48,36.38],[127.35,36.48],[127.36,36.54],[127.21,36.54],[127.25,36.65],[127.34,36.77],[127.26,36.88]]],"충남":[[[126.41,36.46],[126.34,36.44],[126.34,36.6]],[[126.96,36.91],[127.26,36.88],[127.34,36.77],[127.25,36.65],[127.08,36.64],[127.06,36.46],[127.22,36.46],[127.32,36.23],[127.48,36.38],[127.47,36.2],[127.62,36.03],[127.43,35.99],[127.31,36.12],[127.11,36.06],[127.06,36.13],[126.81,36.05],[126.69,36],[126.49,36.13],[126.6,36.17],[126.5,36.42],[126.62,36.47],[126.5,36.45],[126.48,36.75],[126.42,36.61],[126.34,36.74],[126.3,36.58],[126.27,36.72],[126.18,36.67],[126.13,36.76],[126.31,36.97],[126.28,36.8],[126.36,36.79],[126.42,36.92],[126.35,37],[126.44,37],[126.48,36.84],[126.52,36.95],[126.58,36.9],[126.5,37.05],[126.63,36.91],[126.68,37],[126.8,36.96],[126.85,36.75],[126.86,36.87]]],"전북":[[[126.81,36.05],[127.06,36.13],[127.11,36.06],[127.31,36.12],[127.43,35.99],[127.62,36.03],[127.88,36.01],[127.91,35.89],[127.71,35.73],[127.62,35.28],[127.13,35.28],[127.07,35.43],[126.98,35.38],[126.89,35.46],[126.59,35.29],[126.58,35.39],[126.44,35.37],[126.49,35.53],[126.69,35.53],[126.47,35.64],[126.66,35.79],[126.78,35.76],[126.7,35.85],[126.84,35.89],[126.52,35.97]]],"경북":[[[128.65,37.02],[128.76,37],[128.8,37.09],[129.18,37.02],[129.1,36.92],[129.29,36.82],[129.28,36.63],[129.42,36.62],[129.38,36.04],[129.45,35.99],[129.56,36.08],[129.59,36.02],[129.46,35.61],[129.18,35.68],[129.01,35.58],[128.22,35.61],[128.14,35.78],[127.91,35.89],[127.88,36.01],[128.03,36.16],[127.84,36.25],[127.89,36.48],[127.79,36.57],[127.95,36.7],[128.06,36.68],[128.06,36.78],[128.43,36.79]],[[128.74,35.85],[128.69,36.01],[128.53,35.97],[128.47,35.85],[128.56,35.77]]],"경남":[[[127.62,35.28],[127.71,35.73],[127.91,35.89],[128.14,35.78],[128.22,35.61],[129.01,35.58],[129,35.47],[129.27,35.32],[129.2,35.16],[129.07,35.27],[128.96,35.13],[128.76,35.08],[128.6,35.21],[128.65,35.06],[128.48,35.1],[128.37,35.01],[128.5,35.02],[128.41,34.84],[128.34,34.95],[128.06,34.93],[128.07,35.08],[127.81,34.96]],[[128.07,34.82],[128.06,34.7],[127.89,34.71],[127.83,34.87],[127.9,34.94],[127.92,34.84]],[[128.75,34.87],[128.58,34.71],[128.6,34.84],[128.49,34.87],[128.65,34.89],[128.7,35.03]]],"제주":[[[126.95,33.48],[126.84,33.31],[126.61,33.24],[126.27,33.2],[126.16,33.3],[126.48,33.52],[126.79,33.56]]],"전남광주":[[[126.44,35.37],[126.58,35.39],[126.59,35.29],[126.89,35.46],[126.98,35.38],[127.07,35.43],[127.13,35.28],[127.62,35.28],[127.81,34.96],[127.58,34.93],[127.65,34.82],[127.78,34.85],[127.64,34.62],[127.52,34.89],[127.36,34.82],[127.5,34.59],[127.35,34.59],[127.44,34.54],[127.34,34.45],[127.13,34.54],[127.36,34.7],[127.25,34.77],[126.9,34.42],[126.78,34.59],[126.73,34.43],[126.52,34.29],[126.47,34.47],[126.54,34.56],[126.39,34.53],[126.27,34.64],[126.3,34.75],[126.38,34.6],[126.47,34.6],[126.38,34.71],[126.62,34.63],[126.36,34.75],[126.67,34.81],[126.57,34.9],[126.51,34.78],[126.37,34.79],[126.44,34.98],[126.31,34.94],[126.37,35.02],[126.25,35.12],[126.34,35.16],[126.42,35.02],[126.45,35.1],[126.31,35.23]],[[126.38,34.5],[126.21,34.36],[126.1,34.4],[126.25,34.58]]]};
+const SIDO_ALIAS = {"전라남도":"전남광주","전남":"전남광주","광주":"전남광주","광주광역시":"전남광주","전남광주통합특별시":"전남광주","충청북도":"충북","충청남도":"충남","전라북도":"전북","경상북도":"경북","경상남도":"경남"};
+function bubble(c) {
+  const tall = c.w < 480, rows = filled(c, [c.e.x, c.e.y, c.e.size], c.e.label).sort((a, b) => b[c.e.size] - a[c.e.size]), book = tall ? roster(rows.map((q, i) => ({ n: i + 1, s: q[c.e.label], v: num(q[c.e.size]), on: hot(c, q[c.e.label]) })), c.w) : null, whole = c.h, tiny = [];
+  // 좁은 화면에서는 더미에 번호만 달고 이름과 크기는 아래 목록에 적는다
+  if (book) { c.room(book.h + 250); c = { ...c, h: c.h - Math.min(book.h, c.h * .5) }; }
+  const { w, h, e, u, o } = c, top = rows[0][e.size];
+  if (rows.at(-1)[e.size] < 0 || !top) throw new Error('크기가 될 값에 음수가 있거나 모두 0입니다. 음수는 넓이로 그릴 수 없으니 막대 차트나 산점도를 쓰세요.');
+  const { x, y, svg } = plane(c, rows.map(r => r[e.x]), rows.map(r => r[e.y]), 46, w < 480 ? .2 : .13), R = Math.min(w, h) * (w < 480 ? .085 : .13), t = ticks(0, top, w < 480 ? 16 : 26), unit = t[1] - t[0], base = Math.sqrt(Math.PI * R * R / (top / unit)), fit = k => rows.map(q => pile(x(q[e.x]), y(q[e.y]), q[e.size], unit, base * k, 'sand', '').area), clash = l => l.some((a, i) => l.some((b, j) => j > i && a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3])), cell = base * ([1, .9, .8, .7, .6].find(k => !clash(fit(k))) ?? .8), xu = o.xUnit ?? '', yu = o.yUnit ?? '', below = rows.some(q => q[e.x] < 0);
+  c.key(['sand', `벽돌 하나가 ${e.size} ${num(unit, u)}`], below && ['hatch', `${e.x} 0 아래`], tall && ['note', `이름 옆 숫자는 ${e.size}(${u.trim()})`]);
+  let out = (below ? `<rect x="46" y="24" width="${(Math.min(w, x(0)) - 46).toFixed(1)}" height="${h - 68}" fill="${K.hatch}" opacity=".45"/>` : '') + svg, names = '';
+  if (below && x(0) <= w) out += ruler(x(0), 24, x(0), h - 44, `${c.e.x} 0`, w);
+  // 겹치는 더미는 빈 자리로 조금 밀고, 제자리를 점으로 이어 둔다
+  const set = [], moved = rows.map((q, i) => {
+    const [a, b, bw, bh] = pile(x(q[e.x]), y(q[e.y]), q[e.size], unit, cell, 'sand', '').area, ring = [[0, 0], ...[12, 24, 36, 48, 60, 80].flatMap(d => [[1, 0], [-1, 0], [0, -1], [0, 1], [.7, -.7], [-.7, -.7], [.7, .7], [-.7, .7]].map(([p, r]) => [p * d, r * d]))];
+    const go = ring.find(([p, r]) => (!p && !r || a + p > 48 && a + p + bw < w && b + r > 26 && b + r + bh < h - 46) && !set.some(z => a + p < z[0] + z[2] + 2 && z[0] < a + p + bw + 2 && b + r < z[1] + z[3] + 2 && z[1] < b + r + bh + 2)) ?? [0, 0];
+    set.push([a + go[0], b + go[1], bw, bh]);
+    return go;
+  });
+  c.key(['mark-empty', '더미 가운데 점이 제자리']);
+  if (moved.some(([p, r]) => p || r)) c.key(['note', '겹친 더미는 옆으로 밀고 제자리를 검은 점으로 이음']);
+  // 더미 한가운데의 흰 점이 그 제품의 가로세로 자리다
+  const pins = rows.map((q, i) => { const [p, r] = moved[i], X = x(q[e.x]), Y = y(q[e.y]); return p || r ? line(X, Y, X + p, Y + r, K.ink, 1.2) + `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="3" fill="${K.ink}"/>` : `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="3.4" fill="${K.paper}" stroke="${K.ink}" stroke-width="1.6"/>`; }).join('');
+  const piles = rows.map((q, i) => pile(x(q[e.x]) + moved[i][0], y(q[e.y]) + moved[i][1], q[e.size], unit, cell, hot(c, q[e.label]) ? 'red' : 'sand', `${q[e.label]}|${e.x} ${num(q[e.x], xu)}, ${e.y} ${num(q[e.y], yu)}, ${e.size} ${num(q[e.size], u)}`)), used = piles.map(p => p.area).concat(below ? [[x(0) - 3, 0, 6, h]] : []);
+  rows.forEach((q, i) => {
+    const [a, b, bw, bh] = piles[i].area, full = q[e.label], on = hot(c, full), list = tall ? [String(i + 1)] : [wrap(full, w * .34, 13, 800, 1)[0], num(q[e.size], u)], tw = Math.max(...list.map(s => textWidth(s, 13, 800))), hh = list.length * 8;
+    // 이름은 더미의 네 변 가운데 빈 쪽에 바짝 붙인다
+    const best = [[a + bw + 6, b + bh / 2, 0], [a - tw - 6, b + bh / 2, 1], [a + bw / 2 - tw / 2, b + bh + 4 + hh, 2], [a + bw / 2 - tw / 2, b - 4 - hh, 3], [a, b + bh + 4 + hh, 4], [a + bw - tw, b - 4 - hh, 5], [a + bw + 6, b, 6], [a + bw + 6, b + bh, 7], [a - tw - 6, b, 8], [a - tw - 6, b + bh, 9], ...[-44, -28, 28, 44].flatMap(d => [[a + bw + 14, b + bh / 2 + d, 14], [a - tw - 14, b + bh / 2 + d, 15]])].map(([p, r, k]) => [p, r, (p < 48 || p + tw > w || r < 40 || r > h - 62 ? 60 : 0) + used.filter((z, j) => j !== i && p - 2 < z[0] + z[2] && p + tw + 2 > z[0] && r - hh < z[1] + z[3] && r + hh > z[1]).length * 20 + k]).reduce((m, s) => s[2] < m[2] ? s : m);
+    if (!tall && !on && best[2] >= 20) {
+      // 이름이 들어갈 자리가 없으면 번호를 지시선으로 더미 밖에 뺀다
+      const no = String(tiny.length + 1), nw = textWidth(no, 12, 800), r = Math.max(bw, bh) / 2, p = seat(a + bw / 2, b + bh / 2, r, nw, used.filter((_, j) => j !== i), [50, 28, w, h - 50]);
+      tiny.push(`${no} ${full} ${num(q[e.size], u)}`); used.push([p.a, p.b - 8, nw, 16]);
+      names += p.lead + text(p.a, p.b, no, { size: 12, weight: 800, halo: true }); return;
+    }
+    best[1] = Math.max(hh + 2, Math.min(h - hh - 2, best[1]));
+    used.push([best[0], best[1] - hh, tw, hh * 2]);
+    if (best[0] > a + bw + 10 || best[0] + tw < a - 10) names += best[0] > a ? line(a + bw, b + bh / 2, best[0] - 2, best[1], K.edge) : line(a, b + bh / 2, best[0] + tw + 2, best[1], K.edge);
+    names += text(best[0], best[1] - hh + 8, list[0], { weight: on ? 800 : 700, halo: true }) + (list[1] ? text(best[0], best[1] + 8, list[1], { size: 12, weight: on ? 800 : 500, halo: true }) : '');
+  });
+  if (tiny.length) c.key(['note', `번호로 적은 곳: ${tiny.slice(0, 8).join(', ')}${tiny.length > 8 ? ` 외 ${tiny.length - 8}곳` : ''}`]);
+  return out + rows.map((q, i) => [hot(c, q[e.label]), piles[i].svg]).sort((a, b) => a[0] - b[0]).map(p => p[1]).join('') + pins + names + (book ? book.draw(whole - book.h) : '');
 }
-body { margin: 0; padding: 24px; background: #fff; }
-svg { display: block; overflow: visible; }
-.card { max-width: 720px; margin: 0 auto; }
-.c1 { fill: var(--accent); opacity: 0.14 }
-.c2 { fill: var(--accent); opacity: 0.35 }
-.c3 { fill: var(--accent); opacity: 0.57 }
-.c4 { fill: var(--accent); opacity: 0.79 }
-.c5 { fill: var(--accent); opacity: 1 }
-.c6 { fill: var(--accent); stroke: var(--panel); stroke-width: 0.6; stroke-linejoin: round; opacity: 1 }
-.c7 { fill: var(--accent); stroke: var(--panel); stroke-width: 0.6; stroke-linejoin: round; opacity: 0.79 }
-.c8 { fill: var(--accent); stroke: var(--panel); stroke-width: 0.6; stroke-linejoin: round; opacity: 0.35 }
-.c9 { fill: var(--accent); stroke: var(--panel); stroke-width: 0.6; stroke-linejoin: round; opacity: 0.14 }
-.c10 { fill: var(--accent); stroke: var(--panel); stroke-width: 0.6; stroke-linejoin: round; opacity: 0.57 }
-.c11 { fill: var(--ink); font-size: 11px; font-weight: 500; text-anchor: start; font-variant-numeric: tabular-nums }
-.c12 { fill: var(--ink); font-size: 11px; font-weight: 600; text-anchor: end; font-variant-numeric: tabular-nums }
-</style>
-</head>
-<body>
-<section style="background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 20px 16px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box; font-family: var(--font); word-break: keep-all; text-wrap: balance" class="card">
-<header style="display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; align-items: center; gap: 10px"><h3 style="margin: 0px; font-size: 22px; font-weight: 800; color: var(--ink); letter-spacing: -0.5px; line-height: 1.3; flex: 1 1 0%; overflow: hidden; text-overflow: ellipsis">시도별 고객 재구매율</h3></div>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; min-height: 18px"><span style="font-size: 12.5px; color: var(--muted); line-height: 1.4">2026년 1~11월 첫 구매 고객의 90일 내 재구매율(%)</span></div></header>
-<div style="flex: 1 1 0%; display: flex; flex-direction: column; justify-content: center">
-<div aria-label="시도별 고객 재구매율" style="width: 100%; font-family: var(--font); color: var(--ink)">
-<svg viewBox="0 0 678 340" width="100%" preserveAspectRatio="xMidYMid meet" style="font-family: inherit">
-<g>
-<g>
-<rect x="396.6" y="3" width="12" height="9" rx="2" class="c1"/>
-<rect x="410.6" y="3" width="12" height="9" rx="2" class="c2"/>
-<rect x="424.6" y="3" width="12" height="9" rx="2" class="c3"/>
-<rect x="438.6" y="3" width="12" height="9" rx="2" class="c4"/>
-<rect x="452.6" y="3" width="12" height="9" rx="2" class="c5"/>
-<text x="392.6" y="7.5" dy="0.35em" font-size="10" fill="var(--muted)" text-anchor="end" font-weight="400" style="font-variant-numeric: tabular-nums">적음</text>
-<text x="490" y="7.5" dy="0.35em" font-size="10" fill="var(--muted)" text-anchor="end" font-weight="400" style="font-variant-numeric: tabular-nums">많음</text></g></g>
-<g transform="translate(0 22)">
-<g>
-<g>
-<path d="M192.6 64l3.3 -0.4 0.3 0.9 -0.1 0.8 -1.4 0.8 0 1 0.4 0.4 -1.2 1.9 -3.9 1.7 -0.6 -1.2 -3.9 1.1 -2 -0.1 -1.3 -1.8 -2.2 -1 -0.3 -1.7 -1.9 -2.7 0.7 -1.4 1.3 0.1 1.4 0.9 2.1 -1 0.4 -1.9 2 -0.1 2.7 -3.7 1.4 -0.3 1.7 0.1 0.8 1.4 0.7 3.2Z" fill-rule="evenodd" data-region="서울" class="c6"/>
-<path d="M169 63.8l4.5 -0.2 2.7 2.7 0 1.4 0.4 1.1 1.2 1.2 -1.2 2.7 -0.9 0.7 -1.5 0.4 -0.1 -0.4 -2.4 -0.3 -1.2 1.4 -1.1 -0.9 1.1 -2 -0.4 -0.6 -1.5 -0.9 0 -1.9 0.4 -0.8 1.7 -0.5 0.1 -0.5 -0.6 -0.2 -0.1 0.5 -1 0.1 -0.3 -1.7ZM167.1 65.8l0.9 1.4 -0.8 0.5 -2.7 0.8 -3 2.6 -0.9 -0.1 -0.3 -0.8 -0.4 -0.2 -0.4 -0.4 -0.7 0.5 -0.9 -0.3 -0.4 -1.4 0.2 -0.5 0.6 0.1 2.2 -1.4 2.5 -0.1 0.9 -0.5 0.4 -1.2 0.6 -0.2Z" fill-rule="evenodd" data-region="인천" class="c7"/>
-<path d="M196.7 127.6l-3.2 0.8 -4.2 -0.9 0.4 -1.2 0.7 -0.6 0 -8.9 1.1 -3 6.6 2.8 -1 1.9 0.1 1 -0.8 3.4 3.4 -0.6 3.5 0.2 -0.4 3.8 -1 -0.1Z" fill-rule="evenodd" data-region="세종" class="c6"/>
-<path d="M158.7 126.9l1.2 2.9 -3.2 -0.2 -0.1 -0.9 0.8 -1.1 -1.1 0.7 -0.6 -0.3 0.2 -0.8 0.9 -1.2 -0.3 -0.4 -0.7 0.7 -0.2 -0.5 -0.5 0.3 0.2 -3.5 -0.7 -3 1.3 -1.2 0.9 -0.3 0.6 1.4 -0.5 0.6 0.8 2.3 -0.1 1 1.1 1.5 -0.9 0 0.9 0.7ZM185 101.4l4 0.5 3.9 -1.6 2 0.9 1.8 1.5 2.1 0.3 0.4 0.9 1.1 1 0.8 1.6 0.6 0.4 0 1.2 0.7 1.6 -0.7 2.8 -0.9 0.1 -0.4 0.4 -2.3 3.6 -6.6 -2.8 -1.1 3 0 8.9 -0.7 0.6 -0.4 1.2 4.2 0.9 3.2 -0.8 3.3 5.6 0.2 4.2 0.9 3.2 2.3 -0.6 4 -2.7 1.5 -4.9 1.4 -1.4 1.3 0.6 -0.2 0.9 -0.8 0.6 -2 3.8 -0.5 2.2 0 3.2 1.5 -0.3 2.8 1.4 0.8 5.8 2 3.3 -2.3 2.1 -1.4 0.4 -2.4 0.3 -2.7 -0.4 -0.1 -1.7 -2.2 -1 -2.1 -3.8 -1.4 -1.3 -1.5 1.8 -7.6 1.9 -1 -1.6 0.5 -2.6 -1.7 -0.3 -4.9 1.5 -4.9 0.7 -2.2 2.6 -0.9 0.3 -1.8 1.3 -2.9 1 -0.7 -0.3 -0.6 -1.7 -1.5 -2.4 0.6 -0.5 -1.5 -0.9 -1 -1.8 -0.8 -0.4 -1 0.3 0 -0.6 -1 -0.7 -0.9 0.1 -0.5 1.5 -0.1 -2 1.6 -0.8 1.4 -0.4 2 0.6 -1.1 -1.6 -0.5 -0.4 -0.9 0 -0.7 -0.9 1.6 -3.8 0.7 -0.5 -0.5 -0.6 -2.7 -1.1 0.8 -0.6 2 -0.5 0.5 -0.5 -0.3 -0.8 -2.6 -0.5 -0.9 -1 0 -0.4 0.6 0 -0.7 -1.3 1.9 -0.7 0.9 -1.3 2.8 -1 -2.7 0 -0.7 0.3 -1 1.5 -0.8 0.1 -0.4 -0.5 -0.6 -2.9 1.5 -1.8 -1.1 0 -1 -0.7 -0.5 -3.2 2.5 -0.4 0.4 -1.3 -1.6 -1.5 1.1 -1.1 -0.4 -0.8 -1.1 -0.3 -0.2 -1 0.3 -0.7 1.1 -0.1 -0.9 -1.6 -2 1.8 0.4 0.8 -0.3 2.2 0.1 1.5 -1 1.8 -2.6 -1.3 0.6 -4.3 -0.5 -0.3 0.2 -1.4 -0.5 -0.7 -0.8 0.2 -0.9 2.3 -1 0 1.2 2.3 0.3 1 -0.5 0.4 0 0.5 0.8 1 -1.3 0.5 -1 1.1 -0.3 -1.6 0.7 -1.4 -1.3 -2.3 0.4 -1.1 -0.3 -1.6 -0.9 0.4 -1.2 1.6 -2.4 0.6 -0.6 -0.3 -0.4 -1.4 2.2 -0.2 0.5 -0.3 0 -0.9 -0.5 -0.9 -2 -1.1 -0.5 2.1 -0.8 1.2 -0.1 -3.3 1.3 -1.9 0.5 -1.3 0.8 2.1 1.3 0 -0.9 -1.7 1.3 0.5 0.5 -0.1 0.4 -0.7 -1.9 -0.5 0 -0.7 0.7 -1.2 -1 -0.9 0.1 -0.8 2 -1 -0.3 1.8 2.1 -0.1 0.4 -0.5 0.2 -4.5 1.1 -0.3 -0.1 2.1 0.7 2.8 -1 1.5 0.2 1.6 -1.2 1 0 0.4 0.4 0.9 1.1 -0.8 0.6 -0.1 1.3 1 -1.2 -3.4 0.5 -0.6 1.2 1.3 0.4 -0.8 1.4 -0.4 0 -0.4 -1.2 -0.5 1.1 -0.5 0.7 -1.1 0.2 -1.3 -0.4 -1 -1.6 -0.2 -1 -0.8 -0.2 -0.6 0.9 0.4 0.4 -0.9 -0.3 -0.5 -1.6 -0.3 0.8 -0.7 0.5 0 1.3 0.6 0 -1 2.4 0.3 0.4 0.8 -1 1.6 0.3 0.9 1.4 -0.7 0.5 1.3 -0.7 1.4 0 2.6 0.1 0.8 0.7 0.7 1.7 -6.1 1.4 1.3 0.8 1.6 0.7 0 -1 -2.6 -3 -3.2 0.2 -0.6 1.9 1.8 1.1 0.3 0.4 -0.3 -0.3 -0.8 -1.5 -0.6 -0.9 -0.9 -0.5 -2.3 1.6 0.4 4.1 3.2 0.5 0.8 -0.7 1.3 0.5 1.3 -0.1 1.4 0.7 -0.7 0.2 -2.4 0.7 -1.3 0.8 -0.3 3.5 0.8 1.8 1.5 0 1.3 -0.7 2.5 1.4 -1.5 0.5 -0.1 0.3 0.5 0.3 2.5 -0.4 1.6 0.9 3 -0.2 0.5 -0.7 0.2 0.3 0.9 0.7 0.4 0.9 -2.9 -0.3 -1.5 1.9 0.5 -2 -2.9 3.8 -1.2Z" fill-rule="evenodd" data-region="충남" class="c8"/>
-<path d="M177.3 151.1l2.2 -2.6 4.9 -0.7 4.9 -1.5 1.7 0.3 -0.5 2.6 1 1.6 7.6 -1.9 1.5 -1.8 1.4 1.3 2.1 3.8 2.2 1 0.1 1.7 2.7 0.4 2.4 -0.3 1.4 -0.4 2.3 -2.1 0.8 0.9 0.7 -0.5 1.5 1.3 3.3 1.5 3.2 -1.7 1.4 1 1.2 -1.1 1.9 3.2 -0.2 3.8 -1.8 1.8 -0.4 1.2 -2.3 1.2 -2.3 0.6 -0.9 1.9 -2.1 2 -0.7 3.3 -1.3 2.7 -1.7 4.9 0 1.5 1.2 0.5 0.7 2.7 0 1.5 0.4 1.1 0.7 0.5 -0.3 1.6 -2 2.3 -0.4 3 -1 1 -2.7 -2.2 -3 -1.1 -1.7 0.9 -1.4 1.5 -6.5 0.4 -1.5 -1 -3.3 0.3 -1.3 0.8 -1.8 -0.2 -1.1 -1.2 0.1 -2 -1 -1.1 -0.2 -1.1 0.4 -1.7 -1 -1.4 -1.4 0.1 -0.8 1 -0.4 1.6 -1.5 0 -2.2 -3 -2.2 -1.6 -0.9 -0.1 -0.8 0.9 -1.6 -0.2 -1.2 1.1 0 1.6 -1 1.1 0.1 1.2 -1 1.3 -3 1.5 -4.5 1.1 -1.1 -0.5 0.7 -5.2 -1.4 -0.4 -5.6 1.5 -0.8 -1.4 0.4 -1.4 2.1 -4.6 1.1 -1.5 4.8 -0.9 1.4 -1.6 1 -0.2 1.6 2.1 0.6 0.2 -0.9 -3.2 -0.7 -0.4 -6.8 1 -2.2 -1.5 0.2 -2.2 1.1 -0.5 1.8 -2 3.2 -1.7 1.4 -1.9 0.2 -1.6 1.6 -1.1 3.3 0.1 1.8 1.1 0.5 0.8 0.4 -1.8 -4.2 -2.9 0.1 -0.5 1.3 -0.9 3.2 0.2 1 -1.5 0.9 -0.2 -1.3 -1.2 -3.6 1.5 -5.7 -0.3 -0.1 -2.4 -1.8 -0.9 -2.1 0.3 -0.2 -1.8 8.9 -0.7 0.8 -0.5 0.8 0.3 5.9 -3.3 0.1 -0.8ZM150.8 178.3l-0.4 -0.6 0.7 -0.6 -0.2 -0.4 0.9 -0.5 1.2 -0.7 0.1 1Z" fill-rule="evenodd" data-region="전북" class="c8"/>
-<path d="M181.7 300.3l0.3 0.8 -1 0.8 0.3 1.1 -1.6 2 -1.6 1.4 -1.7 3.6 -2.9 0.2 -1.9 1.5 -4.9 0.7 -1.7 1.4 -6.7 0.6 -1.9 -0.6 -4.7 -0.1 -1.4 0.7 -0.9 1.5 -0.8 0.1 -0.8 -0.4 -1.1 -1.8 -1.4 -0.5 -1.4 -1.5 -0.5 -1.9 0.9 -2.3 1.4 -2 1.7 -0.9 1.5 -2.5 1.3 -0.3 0.6 -1.3 7.3 -2.1 1.3 -1 4.7 -0.4 3.2 -1.4 0.8 0.2 6.2 -0.7 1.5 0.3 1.2 1.4 2.4 1 0.7 0.7 0.9 2.5Z" fill-rule="evenodd" data-region="제주" class="c9"/>
-<path d="M159 190.1l5.6 -1.5 1.4 0.4 -0.7 5.2 1.1 0.5 4.5 -1.1 3 -1.5 1 -1.3 -0.1 -1.2 1 -1.1 0 -1.6 1.2 -1.1 1.6 0.2 0.8 -0.9 0.9 0.1 2.2 1.6 2.2 3 1.5 0 0.4 -1.6 0.8 -1 1.4 -0.1 1 1.4 -0.4 1.7 0.2 1.1 1 1.1 -0.1 2 1.1 1.2 1.8 0.2 1.3 -0.8 3.3 -0.3 1.5 1 6.5 -0.4 1.4 -1.5 1.7 -0.9 3 1.1 2.7 2.2 -0.2 1.3 1 1.1 0.4 1.6 0.2 3 0.6 1.2 2.2 1.9 1 2.4 2.9 3.2 0.7 2.9 -2.9 -0.2 -1.1 -1.7 0 1.4 -0.5 1.4 -2.3 2 -1 0.5 -0.7 -0.7 -0.9 -1.8 -0.7 -0.3 -0.5 0.7 -0.3 2.2 0.5 1 1.5 2.5 1.3 1.2 0.5 0.2 2.1 -1.7 2.7 0.1 0.9 -0.5 -1.2 6.5 -0.5 0.7 -1.7 0.5 -2.3 -0.9 -0.9 1.9 -0.7 0 0.7 1.6 0.3 2.6 -0.2 0.5 -1.3 -1.1 -2 -0.6 -0.5 -0.9 -0.2 -1.3 1.4 -3.6 -1.4 -3.2 -1 -0.4 0.2 -0.9 -0.6 -1.5 0.1 -1.8 -0.3 -0.6 -0.5 0.3 -1.3 2.7 -1.8 0.6 -3.9 0.2 2.9 1.4 0 0.4 -3 1.2 -0.2 0.7 0.4 0.4 0.9 -0.4 0.4 0.2 0.4 0.6 -0.5 0.4 0.6 2.3 2.9 2.3 1 1.4 -1.7 0 2 0.8 0.5 1.9 -1 0.8 -1.5 0.1 -2.9 -1.6 -2 0.9 -0.3 0.5 0.7 1.4 1 0.4 1.8 -0.4 1 0.8 -3.1 3.2 -0.8 -0.4 -1.4 1 0.1 1.1 0.6 0.6 -1.3 0 -2.6 -4 -1.8 -2 -2.4 1.1 0.3 0.9 -2.2 -0.8 -0.4 -0.9 0.3 -1.3 1.4 -0.9 1.9 -3 0.7 -0.3 -1 3.6 2.6 -0.5 0.7 -0.9 0 -1.8 -0.9 -1.5 -0.1 -0.9 1.7 -1.9 0.8 0.6 -0.2 1 0.3 0.8 0.9 0.7 0.8 -0.3 1.3 -2.4 -1.2 -2.5 -1.9 1.2 -0.9 -0.8 -1.2 -1.9 -2.3 4.3 -0.7 0.3 -2.4 -0.1 -1.7 2 -4.3 2.3 -0.2 1.8 -1 1.6 0.4 0.8 -2.7 2.5 0.1 2.4 -0.5 0.4 -1.3 -0.6 -0.4 0.5 0.1 1.8 -4.2 -1.9 -0.4 -1.2 0.3 -5.7 -0.3 -0.8 -0.5 -0.4 -0.5 0.1 -1.1 1.7 0.4 2 -1.4 0.5 1.2 2.1 -2.5 1.6 0.8 0.5 0 0.5 -1.8 -0.2 -0.4 1.3 -2.3 1 -1.6 5.6 -1.1 -0.3 -2.2 0.7 -0.6 -0.2 0.3 -2.7 -1 -0.5 -1.2 0 0.5 -1.8 0.5 -0.1 0.9 -1.8 -0.4 -0.8 -1.6 -0.4 0.4 -2.1 -0.1 -0.4 -0.7 0.3 0.2 -1.4 0.9 -0.8 2.5 -0.1 -0.5 -0.9 -0.8 -0.4 1.2 -1.1 0.1 -0.6 -0.6 -0.3 -1 0.8 -1.3 -0.4 -0.7 1.2 -2.3 0 -1.3 0.3 0 -0.9 -1.6 -1.2 -0.5 -0.9 -0.3 0.6 -0.7 0.3 -1.4 -1.2 -0.1 -0.6 0.5 -0.5 1 0 -0.2 -0.6 -2.3 -1.4 0 -1.7 1.1 -4.5 1.4 0.1 1.7 3 -0.5 0.5 -0.1 1.2 1.1 3.4 0.6 0.4 2.4 0.4 1 0.8 0.5 -0.1 0.4 -1 -1.8 -0.3 -1 -1.4 0.2 -1.3 -0.7 0.1 -0.3 0.8 -0.5 0.1 -0.4 -2.6 0.4 -0.8 -0.2 -1 1.2 -0.1 2 0.5 0.2 2 4 2.9 -0.8 -1.6 0.6 -0.2 3.4 1.6 1 -0.2 -1 -0.2 -2.3 -1.8 0.4 -0.4 -1 -0.8 -1.5 -2 -2.1 -0.7 -1.4 0.1 -1 -0.7 -1.2 0.3 -1.1 -0.4 -0.1 -0.5 1.3 -1.1 1.5 0.2 1.8 -0.8 2.2 1.7 0.7 -0.1 0.6 0.4 -0.1 -2.1 0.6 -0.8 1.2 -0.2 3.3 0.8 -0.3 -0.8 1.6 -0.4 -0.7 -0.8 -1.1 -0.2 -2.4 0.1 0 -1.9 0.7 -1.6 -0.4 -0.9 -0.6 -0.2 -1.3 1.1 0.3 2 -1.8 3.8 -0.9 0.1 -0.3 -0.4 0.7 -1.2 -0.7 -0.4 -1.5 0.8 -1.2 -0.4 -0.4 0.3 -0.1 0.6 -1.7 0.3 -0.5 -0.3 -0.2 -0.6 1.7 -2.1 0.3 -2.1 0.7 -1 -1 -1.5 -0.2 -2 1.9 -1.7 -1.7 -0.2 -1.4 0.8 0.2 1.8 -0.7 0.7 -0.8 -0.1 -1.4 -0.6 0.6 -0.4 -1.2 -1.7 0.5 -0.2 1.7 0.3 -0.1 -1.2 1.4 -1.4 -0.4 -1.2 -2.1 -2.6 -0.9 -0.4 0.3 1.3 -0.3 0.8 -0.7 0 -0.6 -0.9 0.4 -0.6 -1.1 -1.7 -0.2 -0.9 0.7 -0.8 1 -0.1 0.8 0.4 0.4 0.9 0.6 -0.3 0.7 -2 0.4 1.2 -0.3 2.3 0.5 0 0.4 1.3 2.2 0.8 -0.3 1.3 0.9 1.1 1.2 -2.7 0.2 -1.9 -1.8 -1.2 -0.5 -1.3 -1.5 -1.8 -0.4 -0.9 0.7 -1.4 -0.7 -0.8 0.1 -0.8 -2.6 0.3 0.6 -0.6 2.7 -0.4 -1 -0.5 1.1 -1.3 0.1 -2.5 1.5 -2.5 1 1.2 1.2 0.3ZM193.3 242.1l1.5 -0.2 1.4 0.4 0.5 1 -0.1 1.1 -0.7 0.8 -2.9 0.7 -2.4 -1.2 0.3 -0.8 -0.6 -0.8 1.4 -0.8ZM155.4 240.7l-0.4 2.5 -1.4 2.6 -0.4 0.4 -1.3 -1.3 -0.2 1.3 -4.6 2.4 -3.1 0.2 -0.1 -0.6 0.2 -0.4 0.5 -0.6 -0.2 -0.4 -1.4 -0.9 0 1.3 -1 -1.3 0.7 -1.9 1.3 -1.5 1.4 -0.1 0.7 -1.7 1.8 -1 0.2 -0.9 0.5 0.7 0.8 0.1 0.6 -0.4 0.3 -0.9 -0.3 -0.7 -1.2 -1 0.3 -0.5 1.6 0.4 1.2 0.9 0.7 1.1 1.4 -0.7ZM222.5 230.6l0.5 0.2 0.4 0.6 0.8 3.2 -0.5 1.7 -0.5 0.4 -0.5 0.1 -2.3 -2.1 -0.1 -0.6 0.2 -1.1 1.3 -1.3 0.4 -1.5 -0.7 -0.7 0 -0.5 1.2 -0.3 0.5 0.2 -0.2 1.2ZM137 227.8l0.7 1.2 -1 1.8 -0.4 0.3 -0.8 -0.1 -1.6 -0.8 -0.5 -1 0.4 -0.4 1.4 -0.6 1.2 -1.3ZM137.9 223.9l0 1.2 -1 -0.4 -0.4 0.5 -1.2 -0.1 -0.4 0.9 -0.7 1.2 -1.2 0.2 -0.4 -0.4 -0.1 -2.1 0.4 -0.6 0.5 -0.3 0.6 -0.2 0.7 0.3 2.7 -0.8ZM140.4 216.2l0.2 -0.7 0.5 -0.1 0.9 1 0.1 0.8 -0.5 1.5 -1.3 0.7 -1.1 -0.6 -2.1 0.3 2 -2.7 1.1 0.2ZM143.2 208.3l-2 -0.3 -0.6 -0.3 0.4 -1.9 0.3 -0.5 1.4 -0.6 0.6 -1.1 0.9 -0.6 1.7 0 -1.5 0.8 -0.3 0.5 0.1 1.2 0.7 1.1 -1.1 0.6ZM199.5 269.1l0.7 0.3 0 0.5 -1.3 -0.5 -0.3 -0.6 -0.5 -1.2 0.1 -0.7 0.7 -0.2 0 1.3ZM210.4 244.1l0.2 1 -1.9 1.2 -0.7 -1 -0.7 -0.5 -0.7 -0.8 0.1 -1.1 1.6 0.6 1.1 -0.5ZM222.5 241l0.5 0.5 -0.7 0.6 -0.7 -0.4 -1.1 -0.5 -1.6 -1.8 0.2 -0.5 1.7 -0.5 0.6 0.5 0.7 1.4 0 0.6ZM142.1 234.7l-0.1 2.2 -2 1.4 -0.5 0.1 -0.6 -0.2 1 -0.8 -1.1 -0.4 1.6 -0.5 0.8 -0.9 -1 -2.4 0.4 -0.3 1.5 1.3ZM139.1 236.2l-0.4 0.2 -0.4 -0.3 -0.2 -2.1 0.2 -1.1 0.5 -0.5 1.4 3 -0.1 0.6ZM111 228.5l0.6 0.2 -1.7 2.2 -0.7 1.1 -0.5 -0.2 -0.2 -1.7 0.3 -0.6 0.7 -1.2 0.8 -0.3 0.3 0.6ZM145.8 226.8l0.2 1.2 -0.3 0.5 -0.6 0.1 -1 -1.3 -1.3 0.3 -1.9 -3 2.3 0 1.1 0.8 1.1 0.2 0.4 0.5ZM145.6 223.4l-0.2 1.3 -0.9 0.4 -2.5 -1.5 1.6 -0.6 1.1 -0.5ZM141.4 221.5l-0.7 -1.2 0.2 -0.4 1.3 -0.4 0.8 0.3 0.1 -1 0.5 -0.5 1.1 0.2 0.3 0.7 -0.7 0.4 0.1 1.4 -1.1 0.5 -0.2 1.2 -0.9 0.2ZM149.5 216.3l-1 0.1 -0.3 -0.5 0.1 -0.6 1.5 0ZM146.4 208.5l0.2 1.2 -0.5 0.2 -0.9 -0.7 -0.4 0.1 -0.6 -0.4 -0.2 -0.4 0.8 -0.6ZM94.7 265.3l-1.7 -1.5 -0.1 -0.5 0.6 -0.9 1 0.8 0.6 1.4 -0.1 0.7ZM165.5 260l0.8 0.7 -1.2 -0.1 -0.4 0 -2.2 1.8 -0.9 -0.1 -0.5 -0.7 -0.1 -0.8 0.5 -0.9 0.9 -0.6 0.7 0 0.9 0.6ZM169 260.9l0.4 0.5 -0.4 0.1 -0.4 1.4 -0.4 0.1 -0.8 -0.6 0.3 -2.9 -0.4 -0.6 0.5 -0.5 1.2 0.4 0.1 0.6 -0.6 0.8ZM180.4 258.5l0.8 0.8 -0.6 1.5 -1.3 0.4 -0.9 -0.7 -0.7 0.2 -0.2 -0.8 0.3 -0.7 0.7 -1.3 0.6 -0.3 0.9 0.2ZM166.2 257.1l0.2 0.8 -0.5 1 -1.1 0.1 0.3 0.4 -1.4 -0.4 -0.5 -0.4 0.5 -1.6 0 -0.9ZM141.2 251.4l0 1.1 -1 0.6 -0.4 -0.4 -0.5 0.3 -1.3 -1 0.5 -1ZM177.9 252l-0.6 0.4 -0.7 -1.2 -1.8 0.1 -1.5 -0.7 1.3 -0.6 0.9 0.2 1.7 -0.8 0.8 0.3 1.4 0.2 0.4 0.3 -0.5 1.3ZM189.3 250.1l0.2 0.4 -1.5 -0.1 0.4 0.3 -1.7 1.2 0.3 -0.9 0.1 -0.4 -1.1 -0.2 -0.2 -0.8 -1.3 -0.2 1.2 -0.9 0.4 -0.5 1 1.3 1.5 0ZM173.6 252l0.1 1.1 -1.2 -0.5 -0.5 0.5 -2 -0.7 0.3 -1.2 -0.9 0.1 -1.2 -0.6 -0.5 -1.8 0.7 -2 1.6 -0.4 1.1 0.5 0.5 0.8 1.1 3.3ZM173.5 247.7l-0.4 -0.3 1.5 -2.3 1.9 -0.7 0.6 0.1 0.2 0.4 -0.1 0.7 1 1.2 0.1 0.4 -0.4 0 -1.3 -0.2 -1.6 0.9 -0.8 1.4ZM153.9 219.4l0.9 0.4 0.1 1.2 -1 0.8 -0.5 -0.2 0.3 -0.9 -1.5 -0.9 -2.7 0.6 -0.8 -0.6 1.9 -0.6 0.4 -0.7 0.7 -0.1 0.2 -0.8 -0.5 -1.1 0.5 -0.3 1.7 0.7 0.5 0.6 -1.3 1.2 0.1 0.6ZM149 208.7l-2.7 -1.3 -0.8 -1.5 0.3 -0.5 0.7 -0.2 0.5 0.2 0.4 0.3 0.9 -0.3 0.4 0.4 0.5 -0.1 0.1 0.4 -0.8 0.3 -0.2 0.5 0.5 0.6 1 0.3 0.7 1.7 -0.4 0.6 -0.7 -0.3Z" fill-rule="evenodd" data-region="전남광주" class="c8"/></g>
-<g>
-<path d="M208.9 132.4l-1.5 4.9 -4 2.7 -2.3 0.6 -0.9 -3.2 -0.2 -4.2 -3.3 -5.6 5.2 -1.4 1 0.1 0.1 0.9 0.9 1.2 -0.1 1 1.4 0.4 1.5 -0.3 0.6 -0.8 0.6 0.2 -0.1 0.6 0.6 0.3Z" fill-rule="evenodd" data-region="대전" class="c7"/>
-<path d="M186.2 25.5l3.2 1.9 2 3.5 0.6 0 2.1 1.9 1.6 0.8 0.6 -0.9 0.1 -1.9 0.4 -0.9 0.6 1.3 0.9 0.7 1 -0.2 1.7 -1.7 0.7 0 -0.5 2.1 0 1 1.4 1.1 1.8 0.5 1.9 -0.7 0.8 0.6 0.9 -0.3 0.7 1.6 0.2 2.7 0.6 1.6 1.2 0.8 2 0.1 0.7 1.6 1.7 0.6 1.1 1.7 -0.3 2.3 -0.5 0.9 -0.9 0.3 -2.4 1.7 -0.2 2.6 0.6 2.1 -1.3 1.6 0.5 0.7 1.2 -0.4 -0.8 4.2 1 0.9 1.3 -0.3 1.2 0.1 4.9 2.7 3.8 0.8 1.2 1.5 -0.5 1 -0.9 0.4 -1.5 2.1 0.3 1.3 -0.4 1.3 -4.9 11.1 -2.6 4.7 -1.4 1.7 -2.7 5 -1.2 0.8 -1.2 -0.6 -1.7 2.5 -1.2 0.5 -0.7 0.8 -0.4 1.7 -5.7 2 -2.1 -0.3 -1.8 -1.5 -2 -0.9 -3.9 1.6 -4 -0.5 1.8 -1.3 0.3 -1.5 -0.5 -0.8 2.1 -0.8 0.1 -0.7 -2.8 0.7 -0.4 0.6 0.1 1.8 -0.3 0.4 -1.1 0.4 -1.5 -0.3 -1.9 -1.1 -1.6 -1.6 -0.6 -1.6 2.8 -0.2 -0.6 -0.8 1 -0.1 0.8 0.5 -1.2 -3.2 0.3 -1.6 -0.5 -0.2 -0.4 0.5 -0.5 2.9 -0.5 0.2 -0.4 -0.4 -1.8 0.4 -2.2 -0.7 0 -3 0.5 -1 1.4 -1.2 3.3 -0.6 0.3 -1.5 -1.9 1 -1 -0.4 -0.3 -1.2 -2 1.2 -1.6 1.7 -1 0.5 -0.8 -0.3 0 -0.5 1 -1.5 -1.8 0.2 0.2 -1.4 1.7 -0.8 0.5 -0.8 -1.8 -0.3 -0.9 -2.1 0.6 -0.4 0.4 0.3 1.4 -0.3 1.9 0.8 0.7 -0.3 0 1.3 0.6 0.7 0.6 -0.2 0.4 -1.8 0.8 -1.1 1.4 0.5 1 -0.1 -0.9 -1.1 -1 -0.1 -0.3 -0.5 -1.8 0 -2.3 -0.6 -2 -1.6 -0.1 -0.7 1.5 -1.9 1.5 -0.4 0.9 -0.7 1.2 -2.7 -1.2 -1.2 -0.4 -1.1 0 -1.4 -2.7 -2.7 -4.5 0.2 -1.9 -3.4 -1.2 -8.7 0.2 -0.7 0.6 -0.1 2.5 0.9 2.1 -0.5 0.6 0.4 0.3 1.7 -0.4 3.3 1.4 1.1 2.9 0.9 -3.5 -2.8 1 -3.3 -0.6 -3 0.7 -2.1 -0.3 -0.4 -1.2 0.5 -0.2 -5 0.3 -1.4 2.5 -0.9 1.9 -1.4 4 -5.9 3.3 -3ZM192.6 64l0.4 -3 -0.7 -3.2 -0.8 -1.4 -1.7 -0.1 -1.4 0.3 -2.7 3.7 -2 0.1 -0.4 1.9 -2.1 1 -1.4 -0.9 -1.3 -0.1 -0.7 1.4 1.9 2.7 0.3 1.7 2.2 1 1.3 1.8 2 0.1 3.9 -1.1 0.6 1.2 3.9 -1.7 1.2 -1.9 -0.4 -0.4 0 -1 1.4 -0.8 0.1 -0.8 -0.3 -0.9ZM155.1 48.8l1.8 0.2 0.4 0.4 -0.3 1.1 -0.9 0.7 -1 0 -1.9 -0.5 -1.4 0.4 -0.1 -0.6 0.6 -1.7 0.6 -0.6 0.6 -0.2ZM157.8 55.1l1 0.9 0.1 0.6 -0.5 0.6 -0.9 0.1 -3.1 -2.5 0.4 -0.4 1.1 -2.3 0.5 0 0.3 1.7ZM164.7 60.9l-1.5 -0.8 -0.6 0.3 -2.4 0.1 -0.9 -0.4 -0.9 -1.3 1.4 -0.3 0.8 -0.9 -0.4 -0.4 -1.9 -4 0.4 -4 1.6 -1.4 0.8 -0.2 2.1 2.1 2 1.3 0.3 1 -0.4 1.5 0.6 1.7 0 2.5 0.6 1.2 -0.6 0.4ZM83.9 36.5l0.5 0.6 -0.2 0.9 -0.6 0.4 -0.9 -0.6 -1.4 0.2 0 0.6 1.2 0.6 -0.9 0.7 -1.9 -0.4 -1.3 -1.2 0.5 -2 1.2 0.5 2.5 -0.9ZM145.5 81.9l-0.4 0.2 0.6 -2.4 2.5 2.1 -0.8 0.9 -1 0.2ZM163.2 79.3l0.7 1.1 -0.7 0.4 -0.7 1.2 -1.5 -0.3 0 -1.5 0.3 -0.6 0.9 -0.4ZM169.2 80.8l0.2 0.8 -0.2 0.5 -2.4 1.9 -1.1 0.1 0.5 -1 0.1 -0.4 0.4 -1 -0.2 -1.6 -0.5 -1.1 0.7 0.4 0.8 -0.5 0.1 1ZM127.1 55.3l0.8 0.4 -0.1 0.7 -0.7 0.5 -0.4 -1.1 0.1 -0.4ZM82.8 44.2l0.5 0.6 -0.6 1.5 -0.4 0.2 -1 0.3 -0.1 -0.5 -0.4 -0.5 0.2 -0.4Z" fill-rule="evenodd" data-region="경기" class="c6"/>
-<path d="M215 88.6l4.9 -1.4 4.9 -0.6 -0.4 2.8 1.5 -0.4 1.4 0.1 0.8 0.5 1.6 -1.3 -0.3 -2.9 0.9 -1 2.3 -0.8 1.8 1.8 0 1.3 0.6 0.8 1.5 -0.4 2.5 -1.5 1.1 0.2 1.9 -1.3 6.1 1.6 -0.5 1.2 -1.4 0.9 -0.8 1.3 1.2 0.9 4.5 -0.9 0.4 0.5 -0.1 0.8 1.3 1.7 4 -0.6 2.3 1.7 2.5 0.3 1.8 1 -1.2 1 -0.5 -0.1 -0.5 0.2 -3 2.9 -0.9 0.3 -2.4 2.3 -2.1 3.6 0.9 1.1 -0.7 2.3 -3.8 1.6 -1.7 -0.5 -0.7 -1.4 -2.5 -2.2 -1.1 1.4 -0.5 1.9 -1.4 -0.2 -2.2 -0.9 -1.5 1.5 -0.9 0.1 -0.8 -0.6 -1.4 3.5 1.5 2.4 -3.3 -0.5 -1.8 -0.8 -1 1.5 -3 1.8 -0.4 1.8 -1.7 2.1 -1.4 0.5 0.5 1.3 1.8 0.3 2.3 3.4 -0.8 0.8 -0.5 1.3 -0.5 4.5 0.8 2 -0.7 1.3 -1 0.9 0.3 2.8 1.8 -0.4 1.2 0.3 2.2 1.6 2.4 -0.6 1.1 0.8 0.5 3 -2.1 -0.3 -1.2 1 0.2 3.3 -0.8 1.2 -0.4 1.5 -0.8 1.4 -2.3 1 -1.2 1.1 -1.4 -1 -3.2 1.7 -3.3 -1.5 -1.5 -1.3 -0.7 0.5 -0.8 -0.9 -2 -3.3 -0.8 -5.8 -2.8 -1.4 -1.5 0.3 0 -3.2 0.5 -2.2 2 -3.8 0.8 -0.6 0.2 -0.9 -1.3 -0.6 -1.4 1.4 -0.5 -2.6 -0.6 -0.3 0.1 -0.6 -0.6 -0.2 -0.6 0.8 -1.5 0.3 -1.4 -0.4 0.1 -1 -0.9 -1.2 -0.1 -0.9 0.4 -3.8 -3.5 -0.2 -3.4 0.6 0.8 -3.4 -0.1 -1 1 -1.9 2.3 -3.6 0.4 -0.4 0.9 -0.1 0.7 -2.8 -0.7 -1.6 0 -1.2 -0.6 -0.4 -0.8 -1.6 -1.1 -1 -0.4 -0.9 5.7 -2 0.4 -1.7 0.7 -0.8 1.2 -0.5 1.7 -2.5 1.2 0.6 1.2 -0.8 2.7 -5Z" fill-rule="evenodd" data-region="충북" class="c8"/></g>
-<g>
-<path d="M278.6 204.5l1.8 -2.7 0.4 -3.4 1.6 -1.5 1.1 -0.4 1.2 0 1 0.5 0.2 1.3 0.9 1.2 3 3.1 -0.2 0.5 -3.5 0.4 0.4 2.1 -0.2 0.7 -1.1 0.6 -1.8 -1.7 -1.2 1.3 -0.7 2.2 -0.4 0.3 -0.8 -1.2 0.1 1.8 -0.7 -0.5 -0.9 0.6 -0.4 -0.3 -0.4 -1.4Z" fill-rule="evenodd" data-region="부산" class="c7"/>
-<path d="M267.9 163l-0.8 0 -0.6 2.9 -1.1 0.7 -4.2 -0.9 -1.7 2.1 -0.5 -0.4 -1.4 -1.1 -1.2 -1.7 -0.7 -0.3 -0.3 -1.1 0.6 -0.9 1.5 -0.1 0.3 -1.2 -0.9 -0.1 1.3 -2.1 -0.3 -2.6 2.2 -1.9 5.5 -0.6 1.9 1.4 0.6 1 -0.3 2.3 0.9 1.1 0.2 1.8 -0.3 1Z" fill-rule="evenodd" data-region="대구" class="c10"/>
-<path d="M293 193.8l-1.5 -0.6 -1 -1 -0.4 -1.6 -3.5 -2.2 -3.4 -3.2 -2.8 -0.5 -0.8 -1.4 1.2 -2.4 -0.2 -2.3 2.3 -1.7 0.7 0 0.3 -0.6 -0.7 -1.5 1.6 -1.3 3.6 -0.9 3.3 1 0.4 0.7 0.2 1.7 0.5 0.4 0.8 0.1 4.4 -0.8 3.8 0.8 0.4 0.7 -0.5 5 -1.3 2 -0.7 0.4 -0.6 -2.3 -0.6 -1 -0.7 -0.2 -0.4 1.2 1.1 0.6 0.2 1.5 -0.2 0.8 -1.4 0.6 0.4 2.6 -0.8 1.5 0.7 0.9 -0.1 0.8 -1.8 0.8 -1.3 1.4Z" fill-rule="evenodd" data-region="울산" class="c10"/>
-<path d="M299.4 118.2l-2.1 -0.4 -1.4 0.7 -3.3 -1.1 0.5 -1.4 -0.7 -4.4 1.1 -3 -0.8 -0.8 0.2 -1.3 -3.4 -0.3 -2.1 -1 -0.8 -2.2 -1.5 -0.8 -1 -1.4 -0.2 -1.9 0.3 -1.4 1.7 -1 1.3 0.5 1.1 -0.8 -0.4 -1.3 -1.5 -0.9 -1.6 -0.3 -2.5 1 -1.7 -0.8 -1.8 -0.3 -1.1 0.2 -1 -0.7 -2.6 1.5 -0.1 -2 -1.7 -0.6 -0.6 -1.1 -1.3 -0.1 -1.2 0.6 -0.9 1 0.3 1.5 -0.4 2.5 -2.5 -0.4 -2.4 -1.1 -1.8 -1 -2.5 -0.3 -2.3 -1.7 -4 0.6 -1.3 -1.7 0.1 -0.8 -0.4 -0.5 -4.5 0.9 -1.2 -0.9 0.8 -1.3 1.4 -0.9 0.5 -1.2 -6.1 -1.6 -1.9 1.3 -1.1 -0.2 -2.5 1.5 -1.5 0.4 -0.6 -0.8 0 -1.3 -1.8 -1.8 -2.3 0.8 -0.9 1 0.3 2.9 -1.6 1.3 -0.8 -0.5 -1.4 -0.1 -1.5 0.4 0.4 -2.8 -4.9 0.6 -4.9 1.4 2.6 -4.7 4.9 -11.1 0.4 -1.3 -0.3 -1.3 1.5 -2.1 0.9 -0.4 0.5 -1 -1.2 -1.5 -3.8 -0.8 -4.9 -2.7 -1.2 -0.1 -1.3 0.3 -1 -0.9 0.8 -4.2 -1.2 0.4 -0.5 -0.7 1.3 -1.6 -0.6 -2.1 0.2 -2.6 2.4 -1.7 0.9 -0.3 0.5 -0.9 0.3 -2.3 -1.1 -1.7 -1.7 -0.6 -0.7 -1.6 -2 -0.1 -1.2 -0.8 -0.6 -1.6 -0.2 -2.7 -0.7 -1.6 -0.9 0.3 -0.8 -0.6 -1.9 0.7 -1.8 -0.5 -1.4 -1.1 0 -1 0.8 -1.8 -1 -0.3 -1.7 1.7 -1 0.2 -0.9 -0.7 -0.6 -1.3 -0.4 0.9 -0.1 1.9 -0.6 0.9 -1.6 -0.8 -2.1 -1.9 -0.6 0 -2 -3.5 -3.2 -1.9 2.8 -2.4 2.9 -1.8 3.1 -1.2 10 -0.6 4.3 1.4 4.1 -0.9 8.8 -0.7 1.5 1.6 0.6 0.2 3 -0.6 4.8 0.3 3.1 -0.2 3.1 -1.2 2.9 -1.9 3.5 -4 1.5 -3.4 0.2 -2.1 -0.5 -2.9 0.3 -0.8 3.8 -2.3 3.4 6.8 1.6 4.7 4 7.9 3.7 9.3 13 18.9 6.5 7.1 0.4 3.8 1.7 0.9 1.8 5.3 0.6 1 1.4 1.1 2.1 4.1 1.3 1.6 0.9 2.7 2.3 2.4 0.7 2 0.7 4.4 0.9 2.4 2.6 4 -0.9 2.5 0.8 7 2 7.2 0.2 2.4 -0.5 2.3Z" fill-rule="evenodd" data-region="강원" class="c9"/>
-<path d="M263.3 94.9l2.4 1.1 2.5 0.4 0.4 -2.5 -0.3 -1.5 0.9 -1 1.2 -0.6 1.3 0.1 0.6 1.1 1.7 0.6 0.1 2 2.6 -1.5 1 0.7 1.1 -0.2 1.8 0.3 1.7 0.8 2.5 -1 1.6 0.3 1.5 0.9 0.4 1.3 -1.1 0.8 -1.3 -0.5 -1.7 1 -0.3 1.4 0.2 1.9 1 1.4 1.5 0.8 0.8 2.2 2.1 1 3.4 0.3 -0.2 1.3 0.8 0.8 -1.1 3 0.7 4.4 -0.5 1.4 3.3 1.1 1.4 -0.7 2.1 0.4 1.2 7.1 -0.2 5 -0.3 1 -2 2.8 -0.3 8.2 0.2 1 0.8 0.9 0.7 3.6 0.6 0.5 -0.5 1.4 -1.7 1.1 -0.1 0.8 2.5 2.6 0.9 0.2 1.3 -1 3.5 -4.3 0.7 0.6 0.8 3.2 -2.3 4.6 -0.6 5.4 -1.2 3.5 0.1 2.2 -2.5 6.5 0.8 1.4 -3.8 -0.8 -4.4 0.8 -0.8 -0.1 -0.5 -0.4 -0.2 -1.7 -0.4 -0.7 -3.3 -1 -3.6 0.9 -1.6 1.3 0.7 1.5 -0.3 0.6 -0.7 0 -2.3 1.7 -1.4 0.4 -3.2 -1 -1.7 0.7 -1.1 1.2 -1.4 0.4 -1.5 1.2 -1.8 0 -3 -1.3 -3.5 0.6 -1.5 -1 -1.2 -1.4 -0.4 -3.2 -1.1 0.8 -1.1 1.7 -1.3 -0.3 -2.5 1.4 -1.4 -0.3 -2.5 -1.5 -5.6 -0.2 -0.8 -2.7 0.6 -1.3 0 -1.4 -1.3 -1.2 -0.5 -1 -1 -0.7 -0.6 -1.2 -0.9 -1 -1.3 -0.4 -2.6 -0.1 -1.4 -1 -2.2 -0.5 -0.2 -0.9 -1.8 -1.3 -0.4 -1.2 0.2 -3.8 -1.9 -3.2 2.3 -1 0.8 -1.4 0.4 -1.5 0.8 -1.2 -0.2 -3.3 1.2 -1 2.1 0.3 -0.5 -3 -1.1 -0.8 -2.4 0.6 -2.2 -1.6 -1.2 -0.3 -1.8 0.4 -0.3 -2.8 1 -0.9 0.7 -1.3 -0.8 -2 0.5 -4.5 0.5 -1.3 0.8 -0.8 -2.3 -3.4 -1.8 -0.3 -0.5 -1.3 1.4 -0.5 1.7 -2.1 0.4 -1.8 3 -1.8 1 -1.5 1.8 0.8 3.3 0.5 -1.5 -2.4 1.4 -3.5 0.8 0.6 0.9 -0.1 1.5 -1.5 2.2 0.9 1.4 0.2 0.5 -1.9 1.1 -1.4 2.5 2.2 0.7 1.4 1.7 0.5 3.8 -1.6 0.7 -2.3 -0.9 -1.1 2.1 -3.6 2.4 -2.3 0.9 -0.3 3 -2.9 0.5 -0.2 0.5 0.1ZM267.9 163l0.7 -0.7 0.3 -1 -0.2 -1.8 -0.9 -1.1 0.3 -2.3 -0.6 -1 -1.9 -1.4 -5.5 0.6 -2.2 1.9 0.3 2.6 -1.3 2.1 0.9 0.1 -0.3 1.2 -1.5 0.1 -0.6 0.9 0.3 1.1 0.7 0.3 1.2 1.7 1.4 1.1 0.5 0.4 1.7 -2.1 4.2 0.9 1.1 -0.7 0.6 -2.9ZM366.9 62.9l0.8 0.5 -0.1 1.6 -0.9 2.7 -0.9 0.4 -2.3 -0.8 -0.8 -0.9 -0.3 -1.1 0.4 -1 0.8 -0.5ZM410.7 78.2h1.6v1.6h-1.6Z" fill-rule="evenodd" data-region="경북" class="c9"/>
-<path d="M214.8 196.2l1 -1 0.4 -3 2 -2.3 0.3 -1.6 -0.7 -0.5 -0.4 -1.1 0 -1.5 -0.7 -2.7 -1.2 -0.5 0 -1.5 1.7 -4.9 1.3 -2.7 0.7 -3.3 2.1 -2 0.9 -1.9 2.3 -0.6 2.3 -1.2 0.4 -1.2 1.8 -1.8 0.4 1.2 1.8 1.3 0.2 0.9 2.2 0.5 1.4 1 2.6 0.1 1.3 0.4 0.9 1 0.6 1.2 1 0.7 0.5 1 1.3 1.2 0 1.4 -0.6 1.3 0.8 2.7 5.6 0.2 2.5 1.5 1.4 0.3 2.5 -1.4 1.3 0.3 1.1 -1.7 1.1 -0.8 0.4 3.2 1.2 1.4 1.5 1 3.5 -0.6 3 1.3 1.8 0 1.5 -1.2 1.4 -0.4 1.1 -1.2 1.7 -0.7 3.2 1 1.4 -0.4 0.2 2.3 -1.2 2.4 0.8 1.4 2.8 0.5 3.4 3.2 3.5 2.2 0.4 1.6 1 1 1.5 0.6 -0.3 1.8 -0.5 1.1 0.3 1.1 -2.7 4.8 -3 -3.1 -0.9 -1.2 -0.2 -1.3 -1 -0.5 -1.2 0 -1.1 0.4 -1.6 1.5 -0.4 3.4 -1.8 2.7 -2 3 -0.7 0.1 0 -2.4 -0.4 0 -0.7 2.4 -4.3 -0.1 -0.5 -1.6 -0.4 1.6 -0.5 0.2 -1.1 -0.5 -0.5 -1 -0.6 0 -0.7 0.6 -0.3 -2.8 -0.7 0.7 0 0.9 -2 -2 -1 0.4 0 -2.4 -0.7 -1.7 -1.2 1.5 0 0.6 1.2 3.3 1.2 1.8 -0.1 1.3 1.3 0.4 -0.9 0.3 -1.4 -0.1 -0.3 -1 -0.8 -0.8 -2.6 -0.8 -2.3 0.2 -0.4 0.3 0 0.4 0.6 0.7 -4.4 1.5 -0.3 1.5 -0.6 0.6 0 0.4 4.8 -2.5 0.8 -0.1 0.5 1.7 -0.3 1.5 -1.6 0.5 -1.5 -0.3 -0.3 0.6 1 1.3 -0.4 4 0.4 0.5 0.5 -0.2 0.4 -1.1 0.7 0.8 -1.9 2.8 -1 0.3 -1.5 -0.1 0 -0.9 1.4 -0.1 0.2 -0.4 -3 -0.3 -0.6 -0.2 -0.6 -1 -0.2 -0.4 1.6 -0.8 -1.1 -2.1 -1.5 2.2 -1.1 0.1 -1 -1.4 -1.6 -0.4 -0.8 1 -0.1 1.7 -3.2 -0.1 -0.8 -0.4 -0.2 -1.4 -2.9 -0.5 -0.1 -6 0.7 -2.7 -2.1 2.7 -1.1 0.1 0.8 2 -0.6 0.4 -1.2 0 -1.3 0.8 -0.8 -2 -0.5 -0.4 -0.7 3.4 -1 0.8 -2.2 -0.2 -0.7 0.3 -1.2 -0.7 -0.7 -2.9 -2.9 -3.2 -1 -2.4 -2.2 -1.9 -0.6 -1.2 -0.2 -3 -0.4 -1.6 -1 -1.1ZM236.2 223.1l0.3 0.7 -0.6 1.9 0.1 1.9 -0.6 0.5 0.3 1.2 -0.2 0.6 -0.7 0.1 -1.5 -0.7 -1.6 0.5 -1 -3.5 -0.8 -0.4 -0.6 0.4 -0.9 2.7 -0.7 0 -1.1 -0.5 -0.3 -0.5 -1.5 -6 0 -2.1 0.5 -1 1 -0.5 0.6 -1.7 1.3 -0.9 1.4 0.8 0.3 0.8 -0.4 1.5 -1.1 1.1 0.7 1.9 1.4 0.6 0.6 1.1 3.2 -0.9ZM268.5 219.9l-0.2 1.5 -0.5 0.4 -0.6 -0.3 1 3 -1.2 -0.2 -1.4 -0.8 -0.3 1.2 -1.1 1.7 1.8 1.3 -0.8 0.6 -4.5 1.2 1.6 -1.2 -0.9 -0.9 0.3 -1.5 -1.5 0.8 -0.4 -0.4 -0.2 -1.3 1.4 -0.5 0.7 -2.6 -0.7 -0.4 -0.4 0.6 -2.5 1.4 -1.8 -2.4 -0.2 -1.1 1.7 -1.8 2.4 -0.6 2.5 1 0.9 0.1 -1.4 -1.8 -0.2 -1.9 0.6 0 3.3 -1.9 -0.6 -1.1 0.3 -1 0.7 -0.6 0.8 0.4 0.3 0.4 -0.3 3.1 0.7 1.8 -0.9 3.4 1.4 -0.7ZM236.4 221.4l0.4 0.5 -0.5 0.2 -2.1 -0.6 -1.9 0.3 -0.7 -0.5 -0.4 -0.8 0.3 -0.9 1.5 -2.2 0.8 -0.2 0.2 0.6 -0.5 2.2 1.1 -1.4 0.5 -0.1 0.6 0.8ZM273 211l-0.2 1.2 -0.6 0.6 -0.4 -1.3 -0.5 -0.7 -0.2 -1.7 1.5 -0.3ZM246.9 233.3l0.1 0.4 -0.7 0.7 -1.1 0 -0.5 0.3 -0.6 0.3 0.1 -0.9 -0.6 -0.4 0.2 -0.9 0.5 -0.2 1.5 0.8ZM251.3 222.8l2 -0.4 0.4 0.4 0.1 1.5 -0.2 0.4 -0.7 -0.1 0.4 0.3 0.4 0.2 -0.7 1 -0.7 0 -0.6 -0.9 -0.4 0 0 -0.7 -0.8 -0.3 0.4 -0.4 0.1 -0.4 -0.5 -0.4 -1.7 -0.1 -0.1 -0.4 0.9 -0.6ZM244.3 221.9l1 1.2 -0.9 0.5 -0.2 0.6 -1.2 -0.7 -0.3 -0.4 1 -1.4Z" fill-rule="evenodd" data-region="경남" class="c10"/></g>
-<path d="M299.4 118.2l-2.1 -0.4 -1.4 0.7 -3.3 -1.1 0.5 -1.4 -0.7 -4.4 1.1 -3 -0.8 -0.8 0.2 -1.3 -3.4 -0.3 -2.1 -1 -0.8 -2.2 -1.5 -0.8 -1 -1.4 -0.2 -1.9 0.3 -1.4 1.7 -1 1.3 0.5 1.1 -0.8 -0.4 -1.3 -1.5 -0.9 -1.6 -0.3 -2.5 1 -1.7 -0.8 -1.8 -0.3 -1.1 0.2 -1 -0.7 -2.6 1.5 -0.1 -2 -1.7 -0.6 -0.6 -1.1 -1.3 -0.1 -1.2 0.6 -0.9 1 0.3 1.5 -0.4 2.5 -2.5 -0.4 -2.4 -1.1 -1.8 -1 -2.5 -0.3 -2.3 -1.7 -4 0.6 -1.3 -1.7 0.1 -0.8 -0.4 -0.5 -4.5 0.9 -1.2 -0.9 0.8 -1.3 1.4 -0.9 0.5 -1.2 -6.1 -1.6 -1.9 1.3 -1.1 -0.2 -2.5 1.5 -1.5 0.4 -0.6 -0.8 0 -1.3 -1.8 -1.8 -2.3 0.8 -0.9 1 0.3 2.9 -1.6 1.3 -0.8 -0.5 -1.4 -0.1 -1.5 0.4 0.4 -2.8 -4.9 0.6 -4.9 1.4 2.6 -4.7 4.9 -11.1 0.4 -1.3 -0.3 -1.3 1.5 -2.1 0.9 -0.4 0.5 -1 -1.2 -1.5 -3.8 -0.8 -4.9 -2.7 -1.2 -0.1 -1.3 0.3 -1 -0.9 0.8 -4.2 -1.2 0.4 -0.5 -0.7 1.3 -1.6 -0.6 -2.1 0.2 -2.6 2.4 -1.7 0.9 -0.3 0.5 -0.9 0.3 -2.3 -1.1 -1.7 -1.7 -0.6 -0.7 -1.6 -2 -0.1 -1.2 -0.8 -0.6 -1.6 -0.2 -2.7 -0.7 -1.6 -0.9 0.3 -0.8 -0.6 -1.9 0.7 -1.8 -0.5 -1.4 -1.1 0 -1 0.8 -1.8 -1 -0.3 -1.7 1.7 -1 0.2 -0.9 -0.7 -0.6 -1.3 -0.4 0.9 -0.1 1.9 -0.6 0.9 -1.6 -0.8 -2.1 -1.9 -0.6 0 -2 -3.5 -3.2 -1.9 2.8 -2.4 2.9 -1.8 3.1 -1.2 10 -0.6 4.3 1.4 4.1 -0.9 8.8 -0.7 1.5 1.6 0.6 0.2 3 -0.6 4.8 0.3 3.1 -0.2 3.1 -1.2 2.9 -1.9 3.5 -4 1.5 -3.4 0.2 -2.1 -0.5 -2.9 0.3 -0.8 3.8 -2.3 3.4 6.8 1.6 4.7 4 7.9 3.7 9.3 13 18.9 6.5 7.1 0.4 3.8 1.7 0.9 1.8 5.3 0.6 1 1.4 1.1 2.1 4.1 1.3 1.6 0.9 2.7 2.3 2.4 0.7 2 0.7 4.4 0.9 2.4 2.6 4 -0.9 2.5 0.8 7 2 7.2 0.2 2.4 -0.5 2.3Z" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round" pointer-events="none" data-region="강원"/></g></g>
-<g transform="translate(506 22)">
-<g>
-<g>
-<rect x="0" y="4.5" width="8" height="8" rx="2" class="c5"/>
-<text x="12" y="8.5" dy="0.35em" class="c11">1. 세종</text>
-<text x="170" y="8.5" dy="0.35em" class="c12">43.6%</text></g>
-<g>
-<rect x="0" y="21.5" width="8" height="8" rx="2" class="c5"/>
-<text x="12" y="25.5" dy="0.35em" class="c11">2. 서울</text>
-<text x="170" y="25.5" dy="0.35em" class="c12">41.2%</text></g>
-<g>
-<rect x="0" y="38.5" width="8" height="8" rx="2" class="c5"/>
-<text x="12" y="42.5" dy="0.35em" class="c11">3. 경기</text>
-<text x="170" y="42.5" dy="0.35em" class="c12">40.7%</text></g>
-<g>
-<rect x="0" y="55.5" width="8" height="8" rx="2" class="c4"/>
-<text x="12" y="59.5" dy="0.35em" class="c11">4. 인천</text>
-<text x="170" y="59.5" dy="0.35em" class="c12">39.8%</text></g>
-<g>
-<rect x="0" y="72.5" width="8" height="8" rx="2" class="c4"/>
-<text x="12" y="76.5" dy="0.35em" class="c11">5. 부산</text>
-<text x="170" y="76.5" dy="0.35em" class="c12">38.5%</text></g>
-<g>
-<rect x="0" y="89.5" width="8" height="8" rx="2" class="c4"/>
-<text x="12" y="93.5" dy="0.35em" class="c11">6. 대전</text>
-<text x="170" y="93.5" dy="0.35em" class="c12">37.4%</text></g>
-<g>
-<rect x="0" y="106.5" width="8" height="8" rx="2" class="c3"/>
-<text x="12" y="110.5" dy="0.35em" class="c11">7. 대구</text>
-<text x="170" y="110.5" dy="0.35em" class="c12">36.9%</text></g>
-<g>
-<rect x="0" y="123.5" width="8" height="8" rx="2" class="c3"/>
-<text x="12" y="127.5" dy="0.35em" class="c11">8. 울산</text>
-<text x="170" y="127.5" dy="0.35em" class="c12">35.2%</text></g>
-<g>
-<rect x="0" y="140.5" width="8" height="8" rx="2" class="c3"/>
-<text x="12" y="144.5" dy="0.35em" class="c11">9. 경남</text>
-<text x="170" y="144.5" dy="0.35em" class="c12">34.5%</text></g>
-<g>
-<rect x="0" y="157.5" width="8" height="8" rx="2" class="c2"/>
-<text x="12" y="161.5" dy="0.35em" class="c11">10. 충북</text>
-<text x="170" y="161.5" dy="0.35em" class="c12">33.1%</text></g>
-<g>
-<rect x="0" y="174.5" width="8" height="8" rx="2" class="c2"/>
-<text x="12" y="178.5" dy="0.35em" class="c11">11. 충남</text>
-<text x="170" y="178.5" dy="0.35em" class="c12">32.4%</text></g>
-<g>
-<rect x="0" y="191.5" width="8" height="8" rx="2" class="c2"/>
-<text x="12" y="195.5" dy="0.35em" class="c11">12. 전남광주</text>
-<text x="170" y="195.5" dy="0.35em" class="c12">31.8%</text></g>
-<g>
-<rect x="0" y="208.5" width="8" height="8" rx="2" class="c2"/>
-<text x="12" y="212.5" dy="0.35em" class="c11">13. 전북</text>
-<text x="170" y="212.5" dy="0.35em" class="c12">30.6%</text></g>
-<g>
-<rect x="0" y="225.5" width="8" height="8" rx="2" class="c1"/>
-<text x="12" y="229.5" dy="0.35em" class="c11">14. 경북</text>
-<text x="170" y="229.5" dy="0.35em" class="c12">29.9%</text></g>
-<g>
-<rect x="0" y="242.5" width="8" height="8" rx="2" class="c1"/>
-<text x="12" y="246.5" dy="0.35em" class="c11">15. 제주</text>
-<text x="170" y="246.5" dy="0.35em" class="c12">28.4%</text></g>
-<g>
-<rect x="0" y="259.5" width="8" height="8" rx="2" class="c1"/>
-<text x="12" y="263.5" dy="0.35em" font-size="11" fill="var(--ink)" text-anchor="start" font-weight="700" style="font-variant-numeric: tabular-nums">16. 강원</text>
-<text x="170" y="263.5" dy="0.35em" class="c12">27.3%</text></g></g></g></svg></div></div>
-<p style="margin: 0px; font-size: 12px; color: var(--muted); line-height: 1.4">출처: 가상 데이터</p>
-<footer style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px"><span style="font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; line-height: 1.3">강원 재구매율은 27.3%로 가장 낮아 최고인 세종과 16.3%p 차이가 남</span></footer></section>
+function choropleth(c) {
+  const { w, h, u } = c, rows = regions(c), known = rows.filter(r => r.v != null).sort((a, b) => b.v - a.v), v = known.map(r => r.v), [lo, hi] = bounds(v), tall = w < 480, side = tall ? w * .47 : Math.min(320, w * .46), mw = w - side - 14, of = n => rows.find(r => r.n === n)?.v, lead = [].concat(c.o.highlight ?? []).map(sido), map = korea(mw, h - 34, 0, n => of(n) == null ? K.hatch : shade(of(n), lo, hi).fill, n => `${n}|${num(of(n), u)}`), list = known.concat(rows.filter(r => r.v == null));
+  const mean = c.o.average ?? total(v) / v.length, dp = places(v), x0 = w - side, nw = tall ? 56 : 66, vw = Math.max(...v.map(q => textWidth(num(q, u, dp, true), 13, 800))) + 8, axis = x0 + nw + (w - vw - x0 - nw) * (Math.max(...v.map(q => mean - q), 0) / ((Math.max(...v.map(q => mean - q), 0) + Math.max(...v.map(q => q - mean), 0)) || 1)), k = (w - vw - x0 - nw) / ((Math.max(...v) - Math.min(...v)) || 1), top = 28, step = (h - top) / Math.max(rows.length, 1), row = i => top + step * (i + .5);
+  let out = map.svg + line(axis, top - 3, axis, h, K.gold, 5) + line(axis, top - 3, axis, h, K.ink, 1.2), s = `${c.o.average != null ? c.o.averageLabel ?? '전국 평균' : v.length === 17 || v.length === 16 ? '시도 단순 평균' : `${v.length}곳 단순 평균`} ${num(mean, u, dp)}`, sw = textWidth(s, 12, 700) + 14, sx = Math.max(x0, Math.min(w - sw, axis - sw / 2));
+  out += `<rect x="${sx.toFixed(1)}" y="2" width="${sw.toFixed(1)}" height="21" fill="${K.gold}" stroke="${K.ink}"/>` + text(sx + sw / 2, 12.5, s, { size: 12, weight: 700, at: 'middle', fill: 'var(--sc-on-gold)' });
+  out += list.map((r, i) => { const y = row(i), on = lead.includes(r.n), d = r.v == null ? 0 : (r.v - mean) * k; return (r.v == null ? '' : `<rect x="${Math.min(axis, axis + d).toFixed(1)}" y="${(y - step * .3).toFixed(1)}" width="${Math.max(1.5, Math.abs(d)).toFixed(1)}" height="${(step * .6).toFixed(1)}" fill="${shade(r.v, lo, hi).fill}" stroke="${on ? K.ink : K.edge}" stroke-width="${on ? 2.2 : .7}"${tip(`${r.n}|${num(r.v, u)}, 평균보다 ${gap(r.v - mean, u)}`)}/>`) + text(x0 + 4, y, r.n, { size: 13, weight: on ? 800 : 500 }) + text(w, y, num(r.v, r.v == null ? '' : u, dp, true), { size: 13, weight: on ? 800 : 500, at: 'end', fill: on ? K.red : K.ink }); }).join('');
+  lead.filter(n => KOREA[n]).forEach(n => {
+    const [x, y] = map.middle(n), i = list.findIndex(r => r.n === n), ty = i < 0 ? y : row(i), bend = x0 - 8;
+    out += `<path d="${KOREA[n].map(r => points(r.map(p => map.at(...p)), true)).join('')}" fill="none" stroke="${K.ink}" stroke-width="2.2" stroke-linejoin="round" pointer-events="none"/>` + `<path d="${points([[x, y], [bend, y], [bend, ty], [x0, ty]])}" fill="none" stroke="${K.red}" stroke-width="2"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${K.red}" stroke="${K.paper}" stroke-width="1.5"/>`;
+  });
+  return out + shadeKey(0, h - 28, lo, hi, u, Math.min(30, Math.floor((mw - 16) / 5)));
+}
+function korea(w, h, x0 = 0, fill = () => K.sand, note = () => '', view = [125.9, 130.45, 33.1, 38.65]) {
+  const lon = view.slice(0, 2), lat = view.slice(2), k = Math.min(w / ((lon[1] - lon[0]) * .806), h / (lat[1] - lat[0])), dx = x0 + (w - (lon[1] - lon[0]) * .806 * k) / 2, at = (a, b) => [dx + (a - lon[0]) * .806 * k, (lat[1] - b) * k];
+  const svg = Object.entries(KOREA).sort((a, b) => b[1][0].length - a[1][0].length).map(([n, rings]) => `<path d="${rings.map(r => points(r.map(p => at(...p)), true)).join('')}" fill="${fill(n)}" stroke="${K.paper}" stroke-width="2" stroke-linejoin="round"${tip(note(n))}/>`).join('');
+  const [ix, iy] = at(129.75, 37.75), far = .7 * .806 * k, tall = .7 * k, [[a0, b0], [a1, b1]] = ISLETS, islets = `<g${tip(note('경북') || '울릉도와 독도')}><rect x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" width="${far.toFixed(1)}" height="${tall.toFixed(1)}" fill="none" stroke="${K.edge}" stroke-width=".8"/>` + [[.3, .3, 6], [.3 + (a1 - a0) * .4, .3 + (b0 - b1) * 1.6, 4]].map(([u, v, s]) => `<rect x="${(ix + far * u - s / 2).toFixed(1)}" y="${(iy + tall * v - s / 2).toFixed(1)}" width="${s}" height="${s}" fill="${fill('경북')}" stroke="${K.edge}" stroke-width=".8"/>`).join('') + '</g>'; // 울릉도와 독도는 본토 가까이 옮긴 칸 안에 그린다
+  const middle = n => { const r = KOREA[n][0], X = r.map(p => p[0]), Y = r.map(p => p[1]); return at((Math.min(...X) + Math.max(...X)) / 2, (Math.min(...Y) + Math.max(...Y)) / 2); };
+  return { at, svg: view[2] > 33.2 ? `<svg x="0" y="0" width="${w.toFixed(1)}" height="${h.toFixed(1)}" style="overflow:hidden">${svg}<rect x=".5" y=".5" width="${(w - 1).toFixed(1)}" height="${(h - 1).toFixed(1)}" fill="none" stroke="${K.edge}" stroke-dasharray="3 4"/></svg>` : svg + islets, middle };
+}
+function plane(c, xs, ys, left = 46, room = .1) {
+  const { w, h, o } = c, px = (Math.max(...xs) - Math.min(...xs)) * room || Math.abs(xs[0]) * .5 || 1, py = (Math.max(...ys) - Math.min(...ys)) * room * 1.2 || Math.abs(ys[0]) * .5 || 1, xt = ticks(Math.min(...xs) - px, Math.max(...xs) + px, w < 480 ? 4 : 6), yt = ticks(Math.min(...ys) - py, Math.max(...ys) + py, 5);
+  const x = scale(Math.min(...xs) - px, Math.max(...xs) + px, left, w), y = scale(Math.min(...ys) - py, Math.max(...ys) + py, h - 44, 24);
+  const svg = crosses(xt.map(x), yt.map(y)) + xt.map(t => text(x(t), h - 30, num(t), { size: 12, at: 'middle', fill: K.sub })).join('') + yt.map(t => text(left - 8, y(t), num(t), { size: 12, at: 'end', fill: K.sub })).join('') + line(left, h - 44, w, h - 44, K.ink, 2) + line(left, 24, left, h - 44, K.ink, 2) + text(w, h - 10, o.xLabel ?? c.e.x, { weight: 700, at: 'end' }) + (name => { const near = o.refX?.label && x(o.refX.value) - textWidth(o.refX.label, 12, 700) / 2 - 12 < textWidth(name, 13, 700); if (near) c.key(['note', `세로축은 ${name}`]); return near ? '' : text(0, 9, name, { weight: 700 }); })(o.yLabel ?? c.e.y);
+  return { x, y, svg };
+}
+function regions(c) {
+  const rows = c.rows.map(r => ({ n: sido(r[c.e.region]), v: r[c.e.value] })), lost = rows.filter(r => !KOREA[r.n]).map(r => r.n), twice = uniq(rows.map(r => r.n)).find(n => rows.filter(r => r.n === n).length > 1);
+  if (lost.length) throw new Error(`지도에 없는 시도 이름입니다: ${lost.join(', ')}. 시군구나 다른 나라의 값이면 막대 차트를 쓰세요.`);
+  if (twice) throw new Error(`${twice}에 값이 둘 이상입니다. ${twice === '전남광주' ? '광주와 전남을 합친 값 하나로 적어 주세요. ' : ''}비율은 단순 평균을 내지 말고 원래 건수로 다시 셈합니다.`);
+  if (rows.some(r => r.v == null) || rows.length < Object.keys(KOREA).length) c.key(['none', '빗금은 자료 없음']);
+  return rows;
+}
+function roster(list, w) {
+  const two = list.every(p => textWidth(`${p.n} ${p.s} ${p.v}`, 12, 700) < w / 2 - 20), cols = two ? 2 : 1, lines = Math.ceil(list.length / cols), cw = w / cols;
+  return { h: lines * 17 + 6, draw: y => list.map((p, i) => { const X = Math.floor(i / lines) * cw, Y = y + 12 + (i % lines) * 17, vw = p.v ? textWidth(p.v, 12, 700) + 6 : 0; return text(X, Y, p.n, { size: 12, weight: 800, fill: p.on ? K.red : K.ink }) + text(X + 18, Y, wrap(p.s, cw - 32 - vw, 12, 700, 1), { size: 12, weight: p.on ? 800 : 500 }) + (p.v ? text(X + cw - (two ? 14 : 0), Y, p.v, { size: 12, weight: p.on ? 800 : 600, at: 'end' }) : ''); }).join('') };
+}
+function seat(X, Y, d, tw, taken, [x0, y0, x1, y1]) {
+  const all = [5, 18, 32, 48].flatMap(far => [0, 6, 3, 9, 1, 11, 5, 7, 2, 10, 4, 8].map((k, rank) => {
+    const t = k * Math.PI / 6, cos = Math.cos(t), sin = Math.sin(t), a = X + cos * (d + far) - (cos < -.3 ? tw : cos > .3 ? 0 : tw / 2), b = Y + sin * (d + far + (Math.abs(cos) < .3 ? 7 : 0));
+    const out = a < x0 || a + tw > x1 || b - 8 < y0 || b + 8 > y1, hits = taken.filter(p => a - 2 < p[0] + p[2] && a + tw + 2 > p[0] && b - 8 < p[1] + p[3] && b + 8 > p[1]).length;
+    return { a, b, score: (out ? 60 : 0) + hits * 10 + far * .12 + rank * .05, lead: far > 5 ? line(X + cos * d, Y + sin * d, X + cos * (d + far - 3), Y + sin * (d + far - 3), K.ink, 1) : '' };
+  }));
+  return all.reduce((m, s) => s.score < m.score ? s : m);
+}
+function sido(name) { const n = String(name).trim(), cut = n.replace(/(특별자치도|특별자치시|통합특별시|특별시|광역시|도|시)$/, ''); return SIDO_ALIAS[n] ?? SIDO_ALIAS[cut] ?? (KOREA[n] ? n : cut); }
+function swatch(kind) {
+  if (kind === 'note') return '';
+  const art = { 'line-red': line(0, 8, 20, 8, K.red, 4), 'line-ink': line(0, 8, 20, 8, K.ink, 4), 'line-edge': line(0, 8, 20, 8, K.edge, 2.5), 'line-gold': line(0, 8, 20, 8, K.gold, 6) + line(0, 8, 20, 8, K.ink, 1.4), 'none': `<rect x="1" y="1" width="14" height="14" fill="${K.paper}" stroke="${K.edge}" stroke-dasharray="3 2"/>` + line(5, 5, 11, 11, K.edge) + line(11, 5, 5, 11, K.edge), 'mark-circle': `<circle cx="8" cy="8" r="6" fill="${K.sand}" stroke="${K.ink}" stroke-width="1.5"/>`, 'arrow': `<path d="M3 2l11 6-11 6z" fill="${K.ink}"/>`, 'mark-empty': `<circle cx="8" cy="8" r="6" fill="${K.paper}" stroke="${K.ink}" stroke-width="1.5"/>`, 'none-dot': `<path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="${K.ink}" stroke-width="1.8"/>`, 'half': `<rect x="1" y="5" width="14" height="6" fill="${K.paper}" stroke="${K.ink}"/><rect x="1" y="5" width="8" height="6" fill="${K.ink}"/>`, 'bead': `<path d="M1 8l4-6h6l4 6-4 6H5z" fill="${K.sand}" stroke="${K.ink}"/>`, 'mark-dot': `<circle cx="8" cy="8" r="6" fill="${K.red}"/>`, 'mark-hatch': `<circle cx="8" cy="8" r="6" fill="${K.hatch}" stroke="${K.edge}"/>`, 'mark-diamond': `<path d="M8 1l7 7-7 7-7-7z" fill="${K.paper}" stroke="${K.ink}" stroke-width="1.5"/>` };
+  return `<svg style="width:${kind.startsWith('line') ? 20 : 16}px;height:16px" aria-hidden="true">${art[kind] ?? box(1, 1, 14, 14, kind) + (kind === 'rose' ? line(2.5, 1, 2.5, 15, K.red, 3) : '')}</svg>`;
+}
+function tune(root) {
+  const css = getComputedStyle(root), pen = tune.pen ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const read = name => { pen.fillStyle = '#000'; pen.fillStyle = css.getPropertyValue(name).trim(); pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  const mix = (a, b, k) => a.map((v, i) => Math.round(v * k + b[i] * (1 - k))), css3 = v => `rgb(${v.join(' ')})`, set = (n, v) => root.style.setProperty(n, v), same = (a, b) => a.every((v, i) => v === b[i]);
+  const light = v => { const [r, g, b] = v.map(q => (q /= 255) <= .03928 ? q / 12.92 : ((q + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }, contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+  const was = root.classList.contains('is-dark') ? { paper: [27, 23, 24], ink: [246, 239, 226], sub: [189, 176, 162], edge: [150, 134, 111], sand: [74, 64, 52], cross: [77, 68, 58], red: [255, 107, 80] } : { paper: [255, 253, 248], ink: [31, 27, 28], sub: [102, 93, 87], edge: [140, 125, 104], sand: [234, 223, 199], cross: [211, 198, 172], red: [207, 51, 31] }, kept = n => same(read('--sc-' + n), was[n]);
+  // 카드 없이 덱에 얹으면 그 장의 바탕색을 읽어 글자 테두리와 빈칸의 색으로 쓴다
+  if (root.classList.contains('is-bare') && kept('paper')) for (let box = root.parentElement; box; box = box.parentElement) { const color = getComputedStyle(box).backgroundColor; if (/^rgb\(/.test(color)) { set('--sc-paper', color); break; } }
+  const paper = read('--sc-paper'), moved = contrast(paper, was.paper) > 1.35, dim = light(paper) < .18;
+  if (moved) {
+    if (kept('ink')) set('--sc-ink', css3([[31, 27, 28], [246, 239, 226]].sort((a, b) => contrast(b, paper) - contrast(a, paper))[0]));
+    const pen = read('--sc-ink');
+    Object.entries({ sub: .74, edge: .55, sand: dim ? .24 : .16, cross: .26 }).forEach(([n, k]) => { if (kept(n)) set('--sc-' + n, css3(mix(pen, paper, k))); });
+    if (kept('red')) set('--sc-red', css3([[207, 51, 31], [255, 107, 80]].sort((a, b) => contrast(b, paper) - contrast(a, paper))[0]));
+  }
+  const red = read('--sc-red'), ink = read('--sc-ink');
+  if (!moved && same(red, was.red)) return;
+  const pale = contrast(red, [255, 255, 255]) < 3.6;
+  set('--sc-on-red', pale ? css3(contrast(red, ink) > 4 ? ink : [31, 27, 28]) : '#fff');
+  set('--sc-rose', css3(mix(red, paper, dim ? .32 : .2)));
+  [.1, .26, .45, .68, 1].forEach((k, i) => set(`--sc-s${i + 1}`, css3(i === 4 ? red : mix(red, paper, k))));
+  set('--sc-on-step', contrast(mix(red, paper, .68), ink) > 3 ? css3(ink) : '#fff');
+  root.classList.toggle('is-pale', contrast(red, paper) < 3);
+}
+function mount(host, spec, draw, { height, dark = false } = {}) {
+  const card = spec.card, o = spec.options ?? {}, keep = s => esc(s).replace(/([억만천]) (?=원)/g, '$1\u00a0').replace(/([%)])(?=[가-힣])/g, '$1\u2060'), say = keep(card?.takeaway), key = keep(card?.key);
+  host.innerHTML = `<div class="sc${dark ? ' is-dark' : ''}${card ? '' : ' is-bare'}"${height ? ` style="height:${height}px"` : ''}>
+${card ? `<p class="sc-topic"><b>${esc(card.title)}</b>${keep(card.subtitle)}</p><p class="sc-say">${key ? say.replace(key, `<em>${key}</em>`) : say}</p>` : ''}
+<div class="sc-key"></div><div class="sc-plot"></div>
+${card ? `<p class="sc-from">출처: ${esc(card.source || '확인 필요')}${card.note ? `. ${esc(card.note)}` : ''}</p>` : ''}</div>`;
+  // 숫자 칸의 빈 글자와 자리표시 글자는 빈 값으로, 쉼표가 든 숫자는 숫자로 읽는다
+  const loss = v => String(v).replace(/^\s*(?:[△▲−–]\s*([\d,.]+)|\(\s*([\d,.]+)\s*\))\s*$/, '-$1$2'), plain = { test: v => /^\s*[-+]?[\d,]+(\.\d+)?\s*$/.test(loss(v)) }, void0 = /^\s*(-|–|—|N\/A|미정|자료 없음|)\s*$/i, enc = spec.encoding ?? {}, values = ['value', 'size', 'low', 'high', 'base', 'actual', 'target', 'fixed', 'price', 'variable', 'plan', 'rate', 'rank', 'lon', 'lat', ...(enc.value ? [] : ['y'])].flatMap(k => enc[k] ?? []);
+  const digits = new Set(spec.data.flatMap(r => Object.keys(r).filter(k => typeof r[k] === 'number')).concat(values.filter(k => spec.data.every(r => typeof r[k] !== 'string' || plain.test(r[k]) || void0.test(r[k])))));
+  const tidy = v => typeof v === 'number' ? (Number.isFinite(v) ? v : null) : void0.test(v ?? '') ? null : plain.test(v) ? +loss(v).replace(/[,\s]/g, '') : v;
+  const rows = spec.data.map(r => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, digits.has(k) ? tidy(v) : v])));
+  const root = host.firstElementChild, plot = root.querySelector('.sc-plot'), legend = root.querySelector('.sc-key');
+  tune(root);
+  let last = '', tallest = 0, wide = 0, spent = 0, when = 0;
+  const wrong = rows.flatMap(r => Object.entries(r).filter(([k, v]) => digits.has(k) && typeof v === 'string')).map(([k, v]) => `${k} "${v}"`);
+  const paint = () => {
+    if (wrong.length) throw new Error(`숫자 칸에 글자가 있습니다: ${wrong.slice(0, 3).join(', ')}. 단위와 설명을 빼고 숫자만 적어 주세요.`);
+    root.classList.toggle('is-narrow', root.clientWidth < 480);
+    if (root.clientWidth >= 480) host.style.minHeight = '';
+    for (let pass = 0; pass < 8; pass++) {
+      const w = plot.clientWidth, h = Math.max(120, plot.clientHeight), size = w + 'x' + h, keys = [];
+      let need = 230;
+      if (!w || size === last) return;
+      const now = Date.now();
+      if (w !== wide || now - when > 500) { wide = w; spent = 0; }
+      when = now;
+      if (++spent > 12) return;
+      last = size;
+      wrap.cut = [];
+      const inner = draw({ w, h, rows, e: spec.encoding ?? {}, o, u: o.unit ?? '', key: (...list) => keys.push(...list.filter(Boolean)), room: px => { need = Math.max(need, px); } });
+      if (/NaN|Infinity/.test(inner.replace(/data-tip="[^"]*"|>[^<]*</g, ''))) throw new Error('숫자 칸에 글자가 있거나 계산할 수 없는 값이 있습니다. 쉼표와 단위를 빼고 숫자만 적어 주세요.');
+      // 좁아서 줄여 적은 이름은 범례에 온전히 적는다. 손으로 두드리지 않아도 읽힌다.
+      const short = uniq(wrap.cut.filter(([line]) => inner.includes(esc(line))).map(([, full]) => full));
+      if (short.length) keys.push(['note', `줄여 적은 이름: ${short.join(', ')}`]);
+      if (card) legend.innerHTML = keys.map(([kind, name]) => `<span>${swatch(kind)}${keep(name)}</span>`).join('');
+      // 범례 줄 수가 오락가락하면 그림 높이도 흔들리므로, 세 번째부터는 가장 높았던 범례에 맞춘다
+      legend.style.minHeight = pass > 1 ? `${tallest = Math.max(tallest, legend.offsetHeight)}px` : '';
+      if (pass < 2) tallest = legend.offsetHeight;
+      plot.innerHTML = `<svg style="position:static;width:${w}px;height:${h}px" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc([card?.title, card?.takeaway].filter(Boolean).join('. ') || '차트')}"><defs><pattern id="sc-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="${K.paper}"/><path d="M0 0v6" stroke="${K.edge}" stroke-width="2.4"/></pattern></defs>${inner}</svg>`;
+      // 좁은 화면에서 줄이 많아 눌리면 카드의 키를 늘린다
+      if (card && w < 480 && plot.clientHeight < Math.min(need, 1400) - 2) host.style.minHeight = `${Math.ceil(host.clientHeight + Math.min(need, 1400) - plot.clientHeight)}px`;
+    }
+  };
+  try { paint(); } catch (error) { plot.textContent = error.message; throw error; }
+  const watch = new ResizeObserver(paint);
+  watch.observe(plot);
+  // 글꼴이 늦게 도착하면 글자 폭이 달라지므로 다시 재어 그린다
+  const again = () => { last = ''; spent = 0; paint(); };
+  document.fonts?.addEventListener('loadingdone', again);
+  let bubble = null;
+  // 손가락은 가는 표시를 맞히기 어려우므로 둘레 14px까지 찾는다. 두드리면 떠 있고, 다른 곳을 두드리면 사라진다.
+  const near = ev => { const own = ev.target.closest?.('[data-tip]'); if (own || ev.pointerType !== 'touch') return own; for (const d of [7, 14]) for (const [a, b] of [[d, 0], [-d, 0], [0, d], [0, -d]]) { const hit = document.elementFromPoint(ev.clientX + a, ev.clientY + b)?.closest?.('[data-tip]'); if (hit && root.contains(hit)) return hit; } };
+  const show = ev => {
+    const s = near(ev)?.dataset.tip;
+    if (!s) { bubble?.remove(); bubble = null; return; }
+    if (!bubble) { bubble = document.createElement('div'); bubble.className = 'sc-tip'; root.append(bubble); }
+    const [name, value] = s.split('|'), r = root.getBoundingClientRect(), k = r.width / root.offsetWidth || 1;
+    bubble.innerHTML = value ? `<b>${esc(value)}</b>${esc(name)}` : esc(name);
+    bubble.style.left = Math.max(4, Math.min(root.clientWidth - bubble.offsetWidth - 4, (ev.clientX - r.left) / k - bubble.offsetWidth / 2)) + 'px';
+    bubble.style.top = Math.max(4, (ev.clientY - r.top) / k - bubble.offsetHeight - (ev.pointerType === 'touch' ? 26 : 14)) + 'px';
+  }, hide = () => { bubble?.remove(); bubble = null; }, away = ev => { if (!root.contains(ev.target)) hide(); };
+  root.addEventListener('pointermove', ev => { if (ev.pointerType !== 'touch') show(ev); });
+  root.addEventListener('pointerup', ev => { if (ev.pointerType === 'touch') show(ev); });
+  root.addEventListener('pointerleave', ev => { if (ev.pointerType !== 'touch') hide(); });
+  document.addEventListener('pointerdown', away);
+  return () => { watch.disconnect(); document.fonts?.removeEventListener('loadingdone', again); document.removeEventListener('pointerdown', away); host.replaceChildren(); };
+}
+
+mount(document.getElementById('chart'), spec, choropleth);
+})();
+</script>
 </body>
 </html>
 `````
+
+## 하고 싶은 말
+
+비어 있으면 데이터에서 가장 뚜렷한 결론을 고른다. 적혀 있으면 데이터로 맞는지 확인한 뒤 그 말을 결론으로 쓴다. 데이터와 맞지 않으면 그대로 쓰지 말고 알려 준다.
+
+
 
 ## 내 데이터
 

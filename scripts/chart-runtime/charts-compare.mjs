@@ -1,0 +1,757 @@
+/** 비교와 비율, KPI 차트. 함수마다 c(크기, 자료, 필드 이름, 설정)를 받아 SVG 조각을 돌려준다. */
+import { K, esc, num, gap, textWidth, wrap, text, slash, plate, tip, box, line, points, shape, trail, flag, ruler, scale, ticks, tickText, crosses, ruled, spread, places, josa, uniq, total, hot, tones, part, parts, precision, minus, filled, shortDate, timeAxis, apart, percent, other, skipped } from './kit.mjs';
+
+/** 막대와 롤리팝이 함께 쓰는 기준선. options.goal에 값, options.goalLabel에 이름(적지 않으면 목표)을 적는다. */
+export function goalOf(c) {
+  const goal = c.o.goal ?? null;
+  if (goal != null && !Number.isFinite(goal)) throw new Error('options.goal에는 숫자만 적습니다. 예: 100');
+  return { goal, name: c.o.goalLabel ?? '목표' }
+}
+export function goalKey(c, vals, goal, name, hatch) { const v = vals.filter(q => q != null), n = v.filter(q => q >= goal).length; c.key(hatch && ['hatch', `${name}까지 남은 몫`], ['note', `${name} 이상 ${n}개, 미만 ${v.length - n}개`]); }
+/** 빨강의 까닭. 손으로 적은 말을 먼저 쓰고, 없으면 기준에 못 미치거나 넘은 항목을 빠짐없이 강조했을 때만 스스로 적는다. */
+export function redKey(c, stars, all, goal, name) {
+  const same = f => stars.length > 1 && stars.every(v => v != null && f(v)) && all.filter(v => v != null && f(v)).length === stars.length, why = c.o.highlightLabel ?? (goal == null ? '' : same(v => v < goal) ? `${name} 미만` : same(v => v >= goal) ? `${name} 이상` : '');
+  if (stars.length && why) c.key(['red', why]);
+}
+
+/** 막대. 큰 순서로 세우고 막대마다 바로 위 순위까지 모자란 몫을 빗금으로 잇는다. 계단의 폭으로 순위 사이가 붙어 있는지 벌어졌는지 읽는다. */
+export function bar(c) {
+  const { w, h, e, u } = c, rows = [...c.rows.filter(r => !other(r[c.e.label])), ...c.rows.filter(r => other(r[c.e.label]))], val = r => r[e.value], names = rows.map(r => r[e.label]), d = places(rows.map(val)), say = v => num(v, u, d, d === 1), { goal, name: aim } = goalOf(c), top = goal == null ? 0 : 26, stars = rows.filter(r => hot(c, r[e.label]));
+  // 기준선이 있으면 강조한 막대의 값 옆에 기준과의 차이를 적는다
+  const tag = r => say(val(r)) + (goal != null && w >= 480 && val(r) != null && hot(c, r[e.label]) ? ` (${gap(+(val(r) - goal).toFixed(d || 1), u)})` : '');
+  const cap = Math.min(w * .34, Math.max(...names.map(n => textWidth(n, 14, 700))) + 14), above = stacks(names, cap, w), left = above ? 2 : cap, right = Math.max(...rows.map(r => textWidth(tag(r), 14, 800))) + 14;
+  if (w < 480) c.room((top ? 4 : 26) + top + rows.length * (above ? 44 : names.some(n => wrap(n, cap - 12, 14, 700).length > 1) ? 38 : 24));
+  const ends = r => [e.low, e.high].map(k => k == null ? null : r[k]), ranged = r => val(r) != null && ends(r).every(v => v != null), edge = rows.filter(ranged).flatMap(ends);
+  if (edge.length) c.key(['line-ink', c.o.rangeLabel ?? '95% 범위']);
+  const lo = Math.min(0, ...rows.map(val), ...edge, goal ?? 0), hi = Math.max(0, ...rows.map(val), ...edge, c.o.max ?? 0, goal ?? 0), room = lo < 0 ? right : 0;
+  const x = scale(lo, hi, left + room, w - right), step = (h - (top ? 4 : 26) - top) / rows.length, bh = above ? Math.min(20, step * (step < 32 ? .3 : .4)) : Math.min(34, step * .64), mid = i => top + step * (i + .5) + (above ? step / 2 - bh / 2 - 3 : 0), marks = ticks(lo, hi, w < 480 ? 4 : 7), size = step < 17 ? 12 : 14;
+  // 1위에서 2위를 넘는 만큼만 빨갛게 남긴다
+  const a = val(rows[0]), b = Math.max(...rows.slice(1).filter(r => !other(r[e.label]) && val(r) != null).map(val)), second = rows.findIndex((r, i) => i && !other(r[e.label]) && val(r) === b), lead = c.o.gap && goal == null && stars.length === 1 && !edge.length && second > 0 && hot(c, names[0]) && a > b && b >= 0 && x(a) - x(b) > 6;
+  if (lead) c.key(['rose', `2위 ${names[second]}만큼`], ['red', `앞선 만큼 ${gap(a - b, u)}`]);
+  // 큰 순서로 놓였을 때만 바로 위와의 차이를 잇는다
+  const ranks = rows.filter(r => !other(r[e.label])).map(val), stair = goal == null && !edge.length && ranks.length > 2 && ranks.every((v, i) => v != null && v >= 0 && (!i || v <= ranks[i - 1])), up = i => stair && i && !other(names[i]) && !(lead && i === 1) ? val(rows[i - 1]) : null;
+  if (stair) c.key(['hatch', '바로 위 순위까지 모자란 몫']);
+  const under = r => goal != null && val(r) != null && val(r) < goal && !other(r[e.label]);
+  if (goal != null) goalKey(c, rows.filter(r => !other(r[e.label])).map(val), goal, aim, !edge.length && rows.some(r => under(r) && val(r) >= 0));
+  if (goal != null && marks.length > 1) c.key(['note', `막대의 한 칸은 ${num(marks[1] - marks[0], u)}`]);
+  redKey(c, stars.map(val), rows.filter(r => !other(r[e.label])).map(val), goal, aim);
+  let out = '';
+  rows.forEach((r, i) => {
+    const y = mid(i), v = val(r), on = hot(c, r[e.label]);
+    if (above) out += text(6, y - bh / 2 - 9 - (step - bh > 38 ? (wrap(r[e.label], w - 8, 13, 700, 2).length - 1) * 8 : 0), wrap(r[e.label], w - 8, 13, 700, step - bh > 38 ? 2 : 1), { size: step < 32 ? 12 : 13, weight: on ? 800 : 600, halo: true });
+    else out += text(left - 10, y, wrap(r[e.label], left - 12, size, 700, step < 34 ? 1 : 2), { size, weight: on ? 800 : 600, at: 'end' });
+    if (v == null) { out += text(x(0) + 8, y, '자료 없음', { fill: K.sub }); return; }
+    out += ruled(x, 0, v, y - bh / 2, bh, lead && !i ? 'rose' : on ? 'red' : v < 0 ? 'hatch' : 'sand', `${r[e.label]}|${num(v, u)}${ranged(r) ? ` (${num(ends(r)[0])}~${num(ends(r)[1], u)})` : ''}`, marks);
+    let far = x(v);
+    if (up(i) != null && up(i) > v) { const t = Math.max(5, bh * .28); out += box(far, y - t / 2, x(up(i)) - far, t, 'hatch', `${names[i - 1]}까지|${num(up(i) - v, u)}`); far = x(up(i)); }
+    if (under(r) && v >= 0) { const t = Math.max(5, bh * .28); if (!edge.length) out += box(far, y - t / 2, x(goal) - far, t, 'hatch', `${aim}까지|${num(+(goal - v).toFixed(d || 1), u)}`); far = x(goal); }
+    if (ranged(r)) { const [a, b] = ends(r).map(x), t = Math.min(8, bh / 3); far = v < 0 ? Math.min(a, far) : Math.max(b, far); out += line(a, y, b, y, K.paper, 5) + [a, b].map(p => line(p, y - t, p, y + t, K.paper, 5)).join('') + line(a, y, b, y, K.ink, 2) + [a, b].map(p => line(p, y - t, p, y + t, K.ink, 2)).join(''); }
+    out += text(far + (v < 0 ? -8 : 8), y, tag(r), { size, weight: on ? 800 : 600, at: v < 0 ? 'end' : 'start' });
+  });
+  if (lead) {
+    const t = gap(a - b, u), tw = textWidth(t, 14, 800), W = x(a) - x(b), y = mid(0), inside = tw + 12 < W;
+    out += box(x(b), y - bh / 2, W, bh, 'red', `${names[0]}|${num(a - b, u)} 앞섬`) + (second === 1 ? line(x(b), y + bh / 2, x(b), mid(1) - bh / 2, K.red, 1.5, '3 3') : '') + (inside ? text(x(b) + W / 2, y, t, { size: 14, weight: 800, at: 'middle', fill: 'var(--sc-on-red)' }) : '');
+  }
+  // 너무 짧아 묻히는 막대도 끝이 보이도록 바닥선을 먼저 긋는다
+  return line(x(0) - 1, top, x(0) - 1, top + step * rows.length, K.ink, 2) + out + (goal == null ? '' : ruler(x(goal), top, x(goal), top + step * rows.length, `${aim} ${num(goal, u)}`, w)) + (marks.length > 1 && goal == null ? text(w, h - 7, `막대의 한 칸은 ${num(marks[1] - marks[0], u)}`, { size: 12, fill: K.sub, at: 'end' }) : '');
+}
+
+/** 좁은 화면에서 이름이 두 줄로도 안 들어가면 막대 위에 한 줄로 올린다 */
+export function stacks(names, room, w) { return w < 480 && names.some(n => wrap(n, room - 12, 14, 700, 9).length > 2); }
+
+/** 벽돌담. 한 단의 값이 정해져 있고, 단마다 이음매를 반 장씩 엇갈려 쌓는다. 끝 단은 남은 만큼만 잘라 그린다. */
+export function wall(at, from, to, side, size, unit, tone, label, upright) {
+  const lo = Math.min(from, to), hi = Math.max(from, to), pen = tone === 'red' ? K.paper : K.edge, first = Math.floor(lo / unit + 1e-9), last = Math.ceil(hi / unit - 1e-9);
+  const body = upright ? box(side, Math.min(at(lo), at(hi)), size, Math.abs(at(hi) - at(lo)), tone, label) : box(Math.min(at(lo), at(hi)), side, Math.abs(at(hi) - at(lo)), size, tone, label);
+  let d = '';
+  for (let k = first; k < last; k++) {
+    const a = at(Math.max(lo, k * unit)), b = at(Math.min(hi, (k + 1) * unit)), cuts = k % 2 ? [.25, .75] : [.5];
+    if (Math.abs(b - a) > 3) d += cuts.map(q => upright ? `M${(side + size * q).toFixed(1)} ${a.toFixed(1)}V${b.toFixed(1)}` : `M${a.toFixed(1)} ${(side + size * q).toFixed(1)}H${b.toFixed(1)}`).join('');
+    if (k > first) d += upright ? `M${side.toFixed(1)} ${a.toFixed(1)}h${size.toFixed(1)}` : `M${a.toFixed(1)} ${side.toFixed(1)}v${size.toFixed(1)}`;
+  }
+  return body + (d ? `<path pointer-events="none" d="${d}" stroke="${pen}" stroke-width="1" fill="none"/>` : '');
+}
+
+/** 계획과 실적처럼 짝을 이룬 두 값. 앞 계열은 빈 틀로 세우고 뒤 계열은 그 틀을 채우는 벽돌로 쌓는다. 틀을 넘친 벽돌과 못 채운 자리가 곧 차이다. */
+export function framed(c, { xs, find, base, last, lit, strip, picks }) {
+  const { w, h, u } = c, pairs = xs.map(x => ({ x, p: find(x, base) ?? null, v: find(x, last) ?? null, on: lit(x) })), all = pairs.flatMap(q => [q.p, q.v]).filter(v => v != null), lo = Math.min(0, ...all), hi = Math.max(0, ...all), gw = w / xs.length, wide = Math.max(...all.map(v => textWidth(num(v), 14, 800))), diff = c.o.diff !== false, flat = !strip && gw < wide + 8, dv = v => gap(v, u === '%' ? '%' : '');
+  const unitFor = px => { const span = hi - lo || 1; for (let k = Math.max(3, Math.floor(px / 13)); k > 2; k--) { const t = ticks(lo, hi, k), s = t[1] - t[0]; if (s / span * px >= 11) return s; } return span; };
+  const over = q => q.p == null || q.v == null ? false : q.p * q.v < 0 ? q.v > q.p : Math.abs(q.v) > Math.abs(q.p);
+  const draw = (q, at, side, size, unit, upright) => {
+    const say = `${q.x} ${last}|${num(q.v, u)}${q.p == null ? '' : `, ${base} ${num(q.p, u)}`}`, same = q.p != null && q.v != null && q.p * q.v >= 0, body = q.on ? 'rose' : 'sand', more = q.on ? 'red' : 'ink', pad = 5, a = at(0), b = at(q.p ?? 0), t0 = Math.min(a, b), len = Math.abs(a - b);
+    let out = q.p == null ? '' : `<rect x="${(upright ? side : t0).toFixed(1)}" y="${(upright ? t0 : side).toFixed(1)}" width="${(upright ? size : len).toFixed(1)}" height="${(upright ? len : size).toFixed(1)}" fill="${K.paper}" stroke="${K.ink}" stroke-width="1.6"${tip(`${q.x} ${base}|${num(q.p, u)}`)}/>`;
+    if (q.v != null && q.v !== 0) {
+      const full = same && over(q);
+      out += q.p == null || full || !same ? '' : (() => { const m = at(q.v), n = Math.abs(m - b); return n < 14 ? '' : `<rect x="${(upright ? side + pad : Math.min(m, b) + 2).toFixed(1)}" y="${(upright ? Math.min(m, b) + 2 : side + pad).toFixed(1)}" width="${(upright ? size - pad * 2 : n - 4).toFixed(1)}" height="${(upright ? n - 4 : size - pad * 2).toFixed(1)}" fill="none" stroke="${q.on ? K.red : K.edge}" stroke-width="${q.on ? 2 : 1.3}" stroke-dasharray="4 3" pointer-events="none"/>`; })();
+      out += wall(at, 0, full ? q.p : q.v, side + pad, size - pad * 2, unit, same || q.p == null ? body : over(q) ? more : body, say, upright) + (full ? wall(at, q.p, q.v, side + pad, size - pad * 2, unit, more, say, upright) : '');
+    }
+    // 틀의 끝을 굵게 그어 계획의 자리를 못 박는다
+    if (q.p) out += upright ? line(side - 5, b, side + size + 5, b, K.ink, 3) : line(b, side - 4, b, side + size + 4, K.ink, 3);
+    return out;
+  };
+  const key = unit => c.key(['paper', `빈 틀은 ${base}`], ['sand', `벽돌은 ${last}. 한 단이 ${num(unit, u)}`], pairs.some(q => q.on) ? ['red', `${picks.length && pairs.filter(over).every(q => q.on) ? '틀을 넘친 몫' : '강조한 차이'}`] : pairs.some(over) && ['ink', '틀을 넘친 몫']);
+  let out = '';
+  if (flat) {
+    const left = Math.min(w * .3, Math.max(...xs.map(n => textWidth(n, 13, 700))) + 12), room = wide + 12, tail = diff ? Math.max(...pairs.map(q => textWidth(dv(minus(q.v, q.p)), 13, 800))) + 14 : 0, x = scale(lo, hi, left + (lo < 0 ? room : 0), w - room - tail), step = h / xs.length, size = Math.min(34, step - 8), unit = unitFor(Math.abs(x(hi) - x(lo)));
+    c.room(xs.length * 34); key(unit);
+    if (diff) c.key(['note', `오른쪽 끝은 ${last}에서 ${josa(base, '을', '를')} 뺀 값`]);
+    pairs.forEach((q, i) => {
+      const y = step * (i + .5), d = minus(q.v, q.p), far = Math.max(q.v ?? 0, q.p ?? 0, 0);
+      out += (i ? line(0, step * i, w, step * i, K.cross) : '') + text(left - 8, y, wrap(q.x, left - 10, 13, 700), { weight: hot(c, q.x) ? 800 : 600, at: 'end' }) + draw(q, x, y - size / 2, size, unit, false) + text(q.v == null ? x(far) + 8 : q.v < 0 && far === 0 ? x(Math.min(q.v, q.p ?? 0)) - 8 : x(far) + 8, y, q.v == null ? '자료 없음' : num(q.v), { size: q.v == null ? 12 : 13, weight: q.v == null ? 500 : 800, at: q.v < 0 && far === 0 ? 'end' : 'start', fill: q.v == null ? K.sub : K.ink });
+      if (diff && d != null) out += text(w, y, dv(d), { weight: 800, at: 'end', fill: q.on ? K.red : K.sub });
+    });
+    return out + line(x(0), 0, x(0), h, K.ink, 2);
+  }
+  const fs = Math.max(...xs.map(x => textWidth(x, 14, 700))) > gw - 6 ? 12 : 14, tight = xs.some(x => String(x).split(' ').some(q => textWidth(q, fs, 700) > gw - 4)), lines = xs.map(x => wrap(tight ? shortDate(x, true) : x, gw - 4, fs, 700, 3)), foot = Math.max(...lines.map(l => l.length)) * fs * 1.25 + (diff ? 30 : 0);
+  if (strip) { c.room(strip + foot + 190); out += rateStrip(c, xs, gw, 0, strip); }
+  const y = scale(lo, hi, h - 12 - foot - (lo < 0 ? 34 : 0), strip + (c.o.flag ? 46 : 42)), size = Math.max(22, Math.min(104, gw * .66)), unit = unitFor(Math.abs(y(hi) - y(lo))), named = Math.max(...pairs.map(q => textWidth(`${base} ${num(q.p)}`, 12, 500))) < gw - 4;
+  key(unit);
+  if (!named) c.key(['note', `작은 숫자는 ${base}`]);
+  if (diff) c.key(['note', `맨 아래는 ${last}에서 ${josa(base, '을', '를')} 뺀 값`]);
+  pairs.forEach((q, i) => {
+    const mid = gw * (i + .5), top = y(Math.max(0, q.p ?? 0, q.v ?? 0)), low = y(Math.min(0, q.p ?? 0, q.v ?? 0)), under = Math.max(q.p ?? 0, q.v ?? 0) <= 0 && Math.min(q.p ?? 0, q.v ?? 0) < 0, d = minus(q.v, q.p), plan = q.p == null ? '' : `${named ? `${base} ` : ''}${num(q.p)}`;
+    out += draw(q, y, mid - size / 2, size, unit, true);
+    if (q.on && c.o.flag && !under) out += flag(mid, top, c.o.flag, w, { pole: 8 }) + (plan ? plate(mid, y(Math.max(0, q.p)) + 16, plan, { size: 12, at: 'middle' }) : '');
+    else out += text(mid, under ? low + 13 : top - (plan ? 28 : 13), q.v == null ? (gw < 60 ? '없음' : '자료 없음') : num(q.v), { size: q.v == null || wide > gw - 4 ? 12 : 15, weight: q.v == null ? 500 : 800, at: 'middle', fill: q.v == null ? K.sub : K.ink }) + (plan ? text(mid, under ? low + 28 : top - 12, plan, { size: 12, at: 'middle', fill: K.sub }) : '');
+    out += text(mid, h - 2 - foot + lines[i].length * fs * .625, lines[i], { size: fs, weight: hot(c, q.x) ? 800 : 600, at: 'middle' });
+    if (diff) out += box(gw * i + 3, h - 25, gw - 6, 24, q.on && d != null && (picks.length || d > 0) ? 'red' : 'paper') + text(mid, h - 12.5, d == null ? (gw < 60 ? '없음' : '자료 없음') : dv(d), { size: gw < 60 ? 12 : 14, weight: 800, at: 'middle', fill: q.on && d != null && (picks.length || d > 0) ? 'var(--sc-on-red)' : K.ink });
+  });
+  return out + line(0, y(0), w, y(0), K.ink, 2);
+}
+
+/** 묶은 막대. 계열이 둘이면 빈 틀과 벽돌로, 셋 이상이면 나란한 막대로 그린다. 좁은 화면에 막대가 많으면 가로로 눕힌다. */
+export function groupedBar(c) {
+  const { w, h, rows, e, u } = c, xs = uniq(rows.map(r => r[e.x])), ss = e.series ? uniq(rows.map(r => r[e.series])) : [e.y], picks = xs.filter(x => hot(c, x)), star = ss.find(s => hot(c, s)), last = star ?? ss.at(-1), lit = x => picks.length ? hot(c, x) : star != null;
+  skipped(c, timeAxis(xs).gone, '막대에 넣지 않음');
+  const find = (x, s) => rows.find(r => r[e.x] === x && (!e.series || r[e.series] === s))?.[e.y];
+  if (ss.length === 2) return framed(c, { xs, find, base: ss.find(s => s !== last), last, lit, picks, strip: e.rate ? Math.min(84, h * .28) : 0 });
+  const all = rows.map(r => r[e.y]).filter(v => v != null), lo = Math.min(0, ...all), hi = Math.max(0, ...all), marks = ticks(lo, hi, 5);
+  const tone = s => s === last ? 'sand' : ['hatch', 'ink', 'paper'][ss.indexOf(s) % 3], strip = e.rate ? Math.min(84, h * .28) : 0;
+  c.key(...(e.series || c.o.highlight != null ? ss.filter(s => picks.length || s !== star).map(s => [tone(s), s]) : []), c.o.highlight != null && ['red', `${picks.join(', ')} ${last}`.trim()], ss.length > 4 && ['none', '계열이 4개를 넘어 무늬가 되풀이됨']);
+  let out = '';
+  const wide = Math.max(...all.map(v => textWidth(num(v), 14, 800))), gw = w / xs.length;
+  if (!strip && gw * .78 / ss.length < wide * .87 + 5) {
+    const left = Math.min(w * .3, Math.max(...xs.map(n => textWidth(n, 13, 700))) + 12), room = wide + 12, x = scale(lo, hi, left + (lo < 0 ? room : 0), w - room), step = h / xs.length, bh = (step - 8) / ss.length;
+    xs.forEach((n, i) => {
+      const top = step * i + 4;
+      out += text(left - 8, top + (step - 8) / 2, wrap(n, left - 10, 13, 700), { weight: hot(c, n) ? 800 : 600, at: 'end' });
+      ss.forEach((s, k) => {
+        const v = find(n, s), y = top + bh * (k + .5), on = s === last && lit(n);
+        if (v == null) { out += bh > 11 ? text(x(0) + 6, y, '자료 없음', { size: 12, fill: K.sub }) : ''; return; }
+        out += ruled(x, 0, v, y - bh * .42, bh * .84, on ? 'red' : tone(s), `${n} ${s}|${num(v, u)}`, marks) + (bh > 11 || s === last ? text(x(v) + (v < 0 ? -6 : 6), y, num(v), { size: 12, weight: s === last ? 800 : 500, at: v < 0 ? 'end' : 'start', fill: s === last ? K.ink : K.sub }) : '');
+      });
+      if (i) out += line(0, step * i, w, step * i, K.cross);
+    });
+    return out + line(x(0), 0, x(0), h, K.ink, 2);
+  }
+  const fs = Math.max(...xs.map(x => textWidth(x, 14, 700))) > gw - 6 ? 12 : 14, tight = xs.some(x => String(x).split(' ').some(q => textWidth(q, fs, 700) > gw - 4)), lines = xs.map(x => wrap(tight ? shortDate(x, true) : x, gw - 4, fs, 700, 3)), foot = Math.max(...lines.map(l => l.length)) * fs * 1.25;
+  if (strip) c.room(strip + foot + 190);
+  const y = scale(lo, hi, h - 12 - foot - (lo < 0 ? 18 : 0), strip + (c.o.flag ? 46 : 26)), bw = Math.min(64, gw * .78 / ss.length), size = wide > bw - 2 ? 12 : 14;
+  if (strip) out += rateStrip(c, xs, gw, 0, strip);
+  xs.forEach((x, i) => {
+    const mid = gw * (i + .5);
+    ss.forEach((s, k) => {
+      const v = find(x, s), bx = mid + (k - ss.length / 2) * bw, on = s === last && lit(x);
+      if (v == null) { out += text(bx + bw / 2, y(0) - 18, bw < 56 ? ['자료', '없음'] : '자료 없음', { size: 12, at: 'middle', fill: K.sub }); return; }
+      out += ruled(y, 0, v, bx + 2, bw - 4, on ? 'red' : tone(s), `${x} ${s}|${num(v, u)}`, marks, true);
+      out += on && c.o.flag ? flag(bx + bw / 2, y(v), c.o.flag, w, { pole: 8 }) : text(bx + bw / 2, y(v) + (v < 0 ? 12 : -12), num(v), { size, weight: s === last ? 800 : 500, at: 'middle', fill: s === last ? K.ink : K.sub });
+    });
+    out += text(mid, h - 2 - foot + lines[i].length * fs * .625, lines[i], { size: fs, weight: hot(c, x) ? 800 : 600, at: 'middle' });
+  });
+  return out + line(0, y(0), w, y(0), K.ink, 2);
+}
+
+/** 처음과 마지막 사이에 늘고 준 몫을 막대에서 떼어 0에서 다시 세운다. 넓으면 오른쪽에 세로로, 좁으면 아래에 가로로 놓는다. */
+export function growth(c, { moves, ends, tone, x0, y0, w, h }) {
+  const v = moves.map(m => m.v), lo = Math.min(0, ...v), hi = Math.max(0, ...v), marks = ticks(lo, hi, 6), big = [...moves].sort((a, b) => b.v - a.v)[0], paint = m => m.on ? 'red' : tone[m.s], tip2 = m => `${m.s}|${ends[0]}에서 ${ends[1]} 사이 ${gap(m.v, c.u)}`;
+  if (c.w < 480) {
+    const left = Math.max(...moves.map(m => textWidth(m.s, 13, 700))) + 10, vw = Math.max(...moves.map(m => textWidth(gap(m.v), 13, 800))) + 10, x = scale(lo, hi || 1, x0 + left + (lo < 0 ? vw : 0), x0 + w - vw);
+    return { svg: text(x0, y0 + 9, `${ends[0]}에서 ${ends[1]} 사이 늘고 준 몫`, { weight: 700 }) + moves.map((m, i) => { const y = y0 + 34 + i * 24; return text(x0, y, m.s, { weight: m.on ? 800 : 600 }) + (m.v ? ruled(x, 0, m.v, y - 8, 16, paint(m), tip2(m), marks) : '') + text(x(m.v) + (m.v < 0 ? -6 : 6), y, gap(m.v), { weight: 800, at: m.v < 0 ? 'end' : 'start', fill: m.on ? K.red : K.ink }); }).join('') + line(x(0), y0 + 22, x(0), y0 + 22 + moves.length * 24, K.ink, 2) };
+  }
+  const slot = w / moves.length, bw = Math.min(52, slot - 12), low = h - 30, y = scale(lo, hi || 1, low - (lo < 0 ? 20 : 0), y0 + 62), names = moves.map(m => wrap(m.s, slot - 4, 12, 700, 1)), star = moves.findIndex(m => m.on), X = i => x0 + slot * (i + .5);
+  return { svg: text(x0, y0 + 14, [`${shortDate(ends[0])}에서 ${shortDate(ends[1])} 사이`, '늘고 준 몫만 다시 세움'], { weight: 700 }) + moves.map((m, i) => (m.v ? ruled(y, 0, m.v, X(i) - bw / 2, bw, paint(m), tip2(m), marks, true) : '') + text(X(i), y(m.v) + (m.v < 0 ? 12 : -12), gap(m.v), { size: m === big ? 16 : 13, weight: 800, at: 'middle', fill: m.on ? K.red : K.ink }) + text(X(i), h - 11, names[i], { size: 12, weight: m.on ? 800 : 600, at: 'middle' })).join('') + line(x0, y(0), x0 + w, y(0), K.ink, 2), at: star < 0 ? null : [X(star) - bw / 2, y(moves[star].v), y(0)] };
+}
+
+/** 누적 막대. 결론 계열을 바닥에 깔아 기준선에서 바로 견준다. */
+export function stackedBar(c) {
+  const { rows, e, u } = c, xs = uniq(rows.map(r => r[e.x]));
+  skipped(c, timeAxis(xs).gone, '막대에 넣지 않음');
+  parts(c, e.y, null, ', 그 막대의 합계는 확정 전');
+  const ss = uniq(rows.map(r => r[e.series])).sort((a, b) => hot(c, b) - hot(c, a)), tone = tones(c, ss), stars = ss.filter(s => hot(c, s));
+  // 강조가 둘이면 두 번째는 붉은 줄을 댄 옅은 면으로 갈라 놓는다
+  stars.slice(1).forEach(s => { tone[s] = 'rose'; });
+  const find = (x, s) => rows.find(r => r[e.x] === x && r[e.series] === s)?.[e.y] ?? null, sums = xs.map(x => total(ss.map(s => find(x, s))));
+  // grow를 켜면 처음과 마지막 사이의 변화를 계열마다 떼어 옆 자에 다시 세운다
+  const moves = c.o.grow && xs.length > 1 && ss.length > 1 ? ss.map(s => ({ s, on: hot(c, s), v: minus(find(xs.at(-1), s), find(xs[0], s)) })) : [], apart2 = moves.length > 0 && moves.length < 7 && moves.every(m => m.v != null) && moves.some(m => m.v), below = apart2 && c.w < 480, pw = apart2 && !below ? Math.min(230, Math.max(150, c.w * .3)) : 0, ph = below ? 34 + moves.length * 24 : 0, w = pw ? c.w - pw - 34 : c.w, h = c.h - ph;
+  if (below) c.room(ph + 270);
+  const y = scale(0, Math.max(...sums), h - 30, 26), gw = w / xs.length, bw = Math.min(96, gw * .6);
+  // grow를 켜면 마지막 막대에서 첫 막대보다 늘어난 몫만 빨갛게 남긴다
+  const ends = [xs[0], xs.at(-1)].map(x => find(x, ss[0])), more = c.o.grow && stars.length === 1 && hot(c, ss[0]) && xs.length > 1 ? minus(ends[1], ends[0]) : null, grown = more > 0 && y(0) - y(more) > 22;
+  if (grown || apart2) ss.filter(s => !hot(c, s)).forEach((s, k) => { tone[s] = ['hatch', 'sand', 'ink', 'paper'][k % 4]; });
+  const panel = apart2 ? growth(c, { moves, ends: [xs[0], xs.at(-1)], tone, x0: below ? 0 : w + 34, y0: below ? h + 6 : 0, w: below ? c.w : pw, h: c.h }) : null;
+  c.key(...ss.map(s => [grown && s === ss[0] ? 'rose' : tone[s], s]), grown && ['red', `${xs[0]}보다 늘어난 몫 ${gap(more, u)}`]);
+  let out = '', prev = null;
+  const tight = xs.some(x => textWidth(x, 14, 600) > gw - 4), mute = ss.filter((s, k) => k && xs.some(x => { const v = find(x, s); return v && y(0) - y(v) <= 13 && gw - bw <= textWidth(num(v), 12, 500) + 8; }));
+  if (mute.length) c.key(['note', `${mute.join(', ')} 숫자는 칸이 얇아 막대를 누르면 보임`]);
+  xs.forEach((x, i) => {
+    const bx = gw * (i + .5) - bw / 2, whole = ss.every(s => find(x, s) != null);
+    let base = 0;
+    const aside = [];
+    ss.forEach((s, k) => {
+      const v = find(x, s);
+      if (v == null) { if (!k) prev = null; return; }
+      const top = y(base + v), size = y(base) - top, share = whole && sums[i] ? `(${num(v / sums[i] * 100, '%', 0)})` : '';
+      const cut = grown && !k && i === xs.length - 1, soft = grown && !k;
+      out += box(bx, top, bw, size, soft ? 'rose' : tone[s], `${x} ${s}|${num(v, u)} ${share}`) + ((soft || tone[s] === 'rose') && size > 3 ? line(bx + 2.5, top + 1, bx + 2.5, top + size - 1, K.red, 5) : '') + (cut ? box(bx, top, bw, y(0) - y(more), 'red', `${s}|${xs[0]}보다 ${gap(more, u)}`) + text(bx + bw / 2, top + (y(0) - y(more)) / 2, [18, 14, 12].some(q => textWidth(gap(more), q, 800) < bw - 4) ? gap(more) : '', { size: [18, 14, 12].find(q => textWidth(gap(more), q, 800) < bw - 4) ?? 12, weight: 800, at: 'middle', fill: 'var(--sc-on-red)' }) + line(gw / 2 + bw / 2, y(ends[0]), bx, y(ends[0]), K.red, 1.5, '4 3') : '');
+      if (mute.includes(s)) {} else if (size > 20) out += text(bx + bw / 2, soft && v >= ends[0] && y(0) - y(ends[0]) > 20 ? (y(ends[0]) + y(0)) / 2 : top + size / 2, k || !share ? num(v) : bw < 84 && bw > textWidth(share, 12, 800) + 6 && (soft ? y(0) - y(ends[0]) : size) > 34 ? [num(v), share] : bw < 84 ? num(v) : `${num(v)} ${share}`, { size: w < 480 && !k ? 12 : 13, weight: k ? 500 : 800, at: 'middle', fill: soft ? K.ink : tone[s] === 'red' ? 'var(--sc-on-red)' : tone[s] === 'ink' ? K.paper : K.ink, halo: tone[s] === 'hatch' });
+      else if (size > 13) out += text(bx + bw / 2, top + size / 2, num(v), { size: 12, at: 'middle', fill: tone[s] === 'red' && !soft ? 'var(--sc-on-red)' : tone[s] === 'ink' ? K.paper : K.ink, halo: tone[s] === 'hatch' });
+      else if (v && (gw - bw) > textWidth(num(v), 12, 500) + 8) aside.push({ x: bx + bw + 4, y: top + size / 2, s: num(v) });
+      if (!k) { if (prev && !grown) out += line(prev[0], prev[1], bx, top, K.red, 1.5, '4 3'); prev = [bx + bw, top]; }
+      base += v;
+    });
+    out += spread(aside, 14, 8, h - 38).map(p => text(p.x, p.y, p.s, { size: 12, halo: true })).join('');
+    out += text(bx + bw / 2, base ? y(base) - 12 : h - 44, whole ? num(base, w < 480 ? '' : u) : base ? '합계 미정' : '자료 없음', { size: whole ? 14 : 12, weight: whole ? 800 : 600, at: 'middle', fill: whole ? K.ink : K.sub }) + text(bx + bw / 2, h - 11, wrap(tight ? shortDate(x, true) : x, gw + (tight ? 3 : -2), tight ? 12 : 14, 600, 1), { size: tight ? 12 : 14, weight: 600, at: 'middle' });
+  });
+  // 떼어 낸 자리와 다시 세운 자리를 점선으로 잇는다
+  if (panel?.at && grown) { const bx = gw * (xs.length - .5) + bw / 2, [px, top, low] = panel.at; out += line(bx, y(ends[1]), px, top, K.red, 1.3, '4 3') + line(bx, y(ends[0]), px, low, K.red, 1.3, '4 3'); }
+  return out + line(0, h - 30, w, h - 30, K.ink, 2) + (panel?.svg ?? '');
+}
+
+/** 나비형 막대. 가운데 이름을 두고 두 집단을 좌우로 펼친다. */
+export function butterfly(c) {
+  const { w, h, rows, e, u } = c, [a, b] = e.y, max = Math.max(...rows.flatMap(r => [r[a], r[b]]));
+  if (rows.some(r => r[a] < 0 || r[b] < 0)) throw new Error('음수가 있어 이 차트로 그릴 수 없습니다. 묶은 막대 차트를 쓰세요.');
+  const name = Math.max(...rows.map(r => textWidth(r[e.x], 14, 700))) + 22, focus = hot(c, a) ? a : b, inner = w >= 520 && rows.every(r => r[a] != null && r[b] != null && r[a] + r[b] > 0), pad = inner ? name : 0, mid = inner ? Math.min(170, w * .24) : name, side = pad + (w - pad - mid) / 2, room = Math.max(textWidth(num(max, u), 13, 700), 52) + 10;
+  const len = scale(0, max, 0, side - pad - room), step = (h - 34) / rows.length, bh = Math.min(48, step * .66), marks = ticks(0, max, 4), xa = v => side - len(v), xb = v => side + mid + len(v);
+  let out = text(side - 4, 10, a, { size: 14, weight: 800, at: 'end' }) + text(side + mid + 4, 10, b, { size: 14, weight: 800 });
+  // 자리가 넉넉하면 가운데에 비중을 재는 자를 세워 줄마다 어디쯤인지 잇는다
+  const px = p => side + 14 + (mid - 28) * p / 100, dots = inner ? rows.map((r, i) => [px(r[focus] / (r[a] + r[b]) * 100), 34 + step * (i + .5), r[focus] / (r[a] + r[b]) * 100]) : [];
+  if (inner) out += box(side, 26, mid, h - 26, 'paper') + text(side + mid / 2, 10, `${focus} 비중`, { weight: 700, at: 'middle', fill: K.sub }) + Array.from({ length: 11 }, (_, k) => line(px(k * 10), 26, px(k * 10), k % 5 ? 31 : 36, K.ink)).join('') + line(px(50), 36, px(50), h, K.edge, 1.2, '3 4') + trail(dots, K.red, 3);
+  dots.forEach(([x, y, p]) => { const s = num(p, '%', 0), sw = textWidth(s, 13, 800), left = p > 50 || x + 14 + sw > px(50) && x - 15 - sw > side; out += `<rect x="${(x - 6).toFixed(1)}" y="${(y - 6).toFixed(1)}" width="12" height="12" fill="${K.red}"/>` + text(left ? x - 11 : x < px(50) && x + 14 + sw > px(50) ? px(50) + 6 : x + 11, y, s, { weight: 800, at: left ? 'end' : 'start', halo: true }); });
+  rows.forEach((r, i) => {
+    const y = 34 + step * (i + .5), sum = inner || r[a] == null || r[b] == null ? 0 : r[a] + r[b], share = v => sum ? num(v / sum * 100, '%', 0) : '';
+    [[a, xa, 'end', -8], [b, xb, 'start', 8]].forEach(([s, x, at, d]) => {
+      if (r[s] == null) { out += text(x(0) + d, y, '자료 없음', { at, fill: K.sub }); return; }
+      out += ruled(x, 0, r[s], y - bh / 2, bh, hot(c, s) ? 'red' : 'sand', `${r[e.x]} ${s}|${num(r[s], u)}`, marks);
+      out += text(x(r[s]) + d, y - (sum ? 8 : 0), num(r[s], u), { weight: 700, at }) + (sum ? text(x(r[s]) + d, y + 9, share(r[s]), { size: 12, at, fill: K.sub }) : '');
+    });
+    out += inner ? text(0, y, r[e.x], { size: 14, weight: 700 }) : text(w / 2, y, r[e.x], { size: 14, weight: 700, at: 'middle' });
+  });
+  return out + line(side, 26, side, h, K.ink, 2) + line(side + mid, 26, side + mid, h, K.ink, 2);
+}
+
+/** 폭포. 위에서 아래로 한 줄씩 내려가며 앞줄의 끝에서 다음 줄이 시작한다. */
+export function waterfall(c) {
+  const { w, h, rows, e, u } = c;
+  let run = 0, open = false, miss = 0, vague = 0;
+  if (w < 480) c.room(rows.length * (rows.some(r => wrap(r[e.label], w * .32 - 12, 14, 700).length > 1) ? 40 : 32));
+  const dp = Math.min(2, places(rows.map(r => r[e.value]))), put = v => num(v, u, dp, true);
+  const steps = rows.map((r, i) => {
+    const sum = r[e.type] === 'total' || (i === 0 && r[e.type] == null), from = sum ? 0 : run, lost = !sum && r[e.value] == null;
+    if (sum && r[e.value] != null) { if (i && !open && Math.abs(r[e.value] - run) > 1.2 * 10 ** -Math.max(...rows.map(q => q[e.value] == null ? 0 : precision(q[e.value])))) miss = r[e.value] - run; if (i && open && Math.abs(r[e.value] - run) > 10 ** -dp * .6) vague = r[e.value] - run; open = false; }
+    if (lost) open = true;
+    run = sum ? r[e.value] ?? run : run + (r[e.value] ?? 0);
+    const v = sum ? run : r[e.value];
+    return { name: r[e.label], sum, from, to: run, v, say: lost ? '자료 없음' : sum ? put(v) + (open ? ' (미확정)' : '') : (v > 0 ? '+' : '') + put(v) };
+  });
+  if (open) c.key(['none', '빈 요인이 있어 합계는 확정 전']);
+  if (vague) c.key(['none', `빈 요인을 뺀 합은 마지막 값과 ${put(Math.abs(vague))} 다름`]);
+  if (miss) c.key(['none', `요인의 합이 마지막 값과 ${num(Math.abs(miss), u)} 다름`]);
+  const ends = steps.flatMap(s => [s.from, s.to]), lo = Math.min(0, ...ends), hi = Math.max(0, ...ends);
+  const left = Math.min(w * .32, Math.max(...steps.map(s => textWidth(s.name, 14, 700))) + 14), room = Math.max(...steps.map(s => textWidth(s.say, 14, 800))) + 12;
+  const x = scale(lo, hi, left + (lo < 0 ? 10 : 0), w - room), step = h / rows.length, bh = Math.min(32, step * .66), marks = ticks(lo, hi, 6);
+  const first = steps[0], tail = steps.at(-1), net = tail.sum && steps.length > 2 && hot(c, tail.name) && !open ? tail.to - first.to : 0, picks = steps.filter(s => !s.sum && hot(c, s.name));
+  c.key(['ink', '시작과 끝'], ['sand', '늘린 요인'], ['hatch', '줄인 요인'], picks.length && ['red', picks.map(s => s.name).join(', ') + (picks.some(s => s.v < 0) ? '(흰 빗금은 감소)' : '')], net && [net > 0 || tail.to < 0 ? 'red' : 'line-red', `${first.name}보다 ${net > 0 ? '늘어난' : '줄어든'} 몫 ${gap(+net.toFixed(6), u)}`]);
+  return (net ? line(x(first.to), step * .5 + bh / 2, x(first.to), step * (steps.length - .5) + bh / 2 + 5, K.red, 1.6, '4 3') : '') + steps.map((s, i) => {
+    const y = step * (i + .5), on = hot(c, s.name), end = Math.max(x(s.from), x(s.to));
+    return text(left - 10, y, wrap(s.name, left - 12, 14, 700), { size: 14, weight: on || s.sum ? 800 : 600, at: 'end' })
+      + (s.v == null ? '' : ruled(x, s.from, s.to, y - bh / 2, bh, s.sum ? 'ink' : on ? 'red' : s.v < 0 ? 'hatch' : 'sand', `${s.name}|${s.say}`, marks) + (on && !s.sum && s.v < 0 ? slash(Math.min(x(s.from), x(s.to)), y - bh / 2, Math.abs(x(s.from) - x(s.to)), bh) : ''))
+      // 시작 막대의 끝을 마지막 막대까지 내려 긋고, 넘치거나 모자란 만큼만 칠한다
+      + (net && s === tail ? (() => {
+        // 마지막 막대 안쪽은 칠하고, 비어 버린 쪽은 점선으로 남긴다
+        const t = tail.to, f = first.to, ins = net > 0 ? [Math.max(0, f), t] : [Math.min(0, f), t], gone = net > 0 ? [f, Math.min(0, t)] : [f, Math.max(0, t)], has = ([a, b]) => net > 0 ? b > a + 1e-9 : b < a - 1e-9, say = gap(+net.toFixed(6)), tw = textWidth(say, 14, 800), wide = ([a, b]) => Math.abs(x(a) - x(b)), put = ([a, b], fill) => wide([a, b]) > tw + 6 ? text((x(a) + x(b)) / 2, y, say, { size: 14, weight: 800, at: 'middle', fill }) : '';
+        const cell = ([a, b], style) => `<rect x="${Math.min(x(a), x(b)).toFixed(1)}" y="${(y - bh / 2).toFixed(1)}" width="${wide([a, b]).toFixed(1)}" height="${bh.toFixed(1)}" ${style} stroke="${K.red}" stroke-width="1.5"${tip(`${first.name}보다|${gap(+net.toFixed(6), u)}`)}/>`;
+        return (has(ins) ? cell(ins, `fill="${K.red}"`) : '') + (has(gone) ? cell(gone, `fill="${K.paper}" stroke-dasharray="4 3"`) : '') + (has(gone) && (!has(ins) || wide(gone) > wide(ins)) ? put(gone, K.red) : has(ins) ? put(ins, 'var(--sc-on-red)') : '');
+      })() : '')
+      + text((p => net && i && p < x(first.to) + 4 && p + textWidth(s.say, 14, 800) > x(first.to) - 4 ? x(first.to) + 8 : p)(Math.max(end, net && s === tail ? x(first.to) : 0, end < x(0) && x(0) - end < 60 ? x(0) : 0) + 8), y, s.say, { size: 14, weight: on || s.sum ? 800 : 600, halo: true })
+      + (i < steps.length - 1 ? line(x(s.to), y + (s.v == null ? 0 : bh / 2), x(s.to), y + step - bh / 2, K.ink, 1.2) : '');
+  }).join('') + line(x(0), 0, x(0), h, K.ink, 2);
+}
+
+/** 파레토. 막대는 건수, 오른쪽 칸은 누적 비중이다. 기준을 넘긴 줄 아래에 노란 자를 긋는다. */
+export function pareto(c) {
+  const { w, h, e, u } = c, rows = parts(c, e.value, e.label).sort((a, b) => other(a[e.label]) - other(b[e.label]) || b[e.value] - a[e.value]), all = total(rows.map(r => r[e.value])), most = Math.max(...rows.map(r => r[e.value])), goal = c.o.threshold ?? 80;
+  const left = Math.min(w * .3, Math.max(...rows.map(r => textWidth(r[e.label], 14, 700))) + 14), col = Math.min(150, w * .26), room = textWidth(num(most, u), 14, 700) + 22;
+  if (rows.some(r => wrap(r[e.label], left - 12, 14, 700).length > 1)) c.room(26 + rows.length * 40);
+  const x = scale(0, most, left, w - col - room), step = (h - 26) / rows.length, bh = Math.min(30, step * .64), marks = ticks(0, most, 5);
+  let run = 0, cut = null, out = text(w - col, 8, '누적 비중', { size: 12, weight: 700, fill: K.sub }) + text(left, 8, e.value, { size: 12, weight: 700, fill: K.sub });
+  rows.forEach((r, i) => {
+    const y = 26 + step * (i + .5), before = run;
+    run += r[e.value] / all * 100;
+    const on = cut == null && !other(r[e.label]);
+    if (cut == null && other(r[e.label])) c.key(['none', `${r[e.label]} ${num(r[e.value] / all * 100, '%', 0)}까지 더해야 ${goal}%에 닿음. 무엇이 들었는지 먼저 나누기`]);
+    out += text(left - 10, y, wrap(r[e.label], left - 12, 14, 700), { size: 14, weight: on ? 800 : 600, at: 'end' })
+      + ruled(x, 0, r[e.value], y - bh / 2, bh, on ? 'red' : 'sand', `${r[e.label]}|${num(r[e.value], u)} (${num(r[e.value] / all * 100, '%')})`, marks)
+      + text(x(r[e.value]) + 8, y, num(r[e.value], u), { size: 14, weight: on ? 800 : 600 });
+    const len = col - 50, cx = w - col;
+    out += box(cx, y - 5, len, 10, 'paper') + box(cx, y - 5, len * before / 100, 10, on ? 'rose' : 'sand') + box(cx + len * before / 100, y - 5, len * (run - before) / 100, 10, on ? 'red' : 'hatch') + text(w, y, num(run, '%', run < goal - 1e-9 && Math.round(run) >= goal ? 1 : 0), { size: 14, weight: on ? 800 : 500, at: 'end' });
+    if (cut == null && run >= goal - 1e-9) cut = 26 + step * (i + 1);
+  });
+  return out + line(left, 26, left, h, K.ink, 2) + (cut ? ruler(0, cut, w, cut, '') : '');
+}
+
+/** 롤리팝. 평균 자에서 좌우로 주판알을 꿴다. 알 하나의 크기가 정해져 있어 평균과의 차이를 세어 읽는다. */
+export function lollipop(c) {
+  const { w, h, rows, e, u } = c, vals = rows.map(r => r[e.value]).filter(v => v != null), { goal, name: aim } = goalOf(c), base = goal == null ? '평균' : aim, mean = goal != null ? goal : c.o.average === false || !vals.length ? null : total(vals) / vals.length, d = places(vals);
+  const cap = Math.min(w * .32, Math.max(...rows.map(r => textWidth(r[e.label], 14, 700))) + 14), above = stacks(rows.map(r => r[e.label]), cap, w), left = above ? 8 : cap, room = Math.max(...rows.map(r => textWidth(num(r[e.value], u, d, d === 1), 14, 800))) + 20, x = scale(Math.min(0, mean ?? 0, ...vals), Math.max(0, mean ?? 0, ...vals), left + (Math.min(...vals) < 0 ? 8 : 0), w - room - 8);
+  const top = mean == null ? 0 : 26, step = (h - top) / rows.length, from = mean ?? 0, longest = Math.max(...vals.map(v => Math.abs(v - from))), t = ticks(0, longest || 1, w < 480 ? 7 : 13), bead = t[1] - t[0] || longest, r0 = Math.min(9, step * .3);
+  if (above || rows.some(r => wrap(r[e.label], left - 12, 14, 700).length > 1)) c.room(top + rows.length * 38);
+  else if (w < 480) c.room(top + rows.length * 24);
+  const fs = step < 18 ? 12 : 14;
+  c.key(longest > 0 && ['bead', `알 하나가 ${num(bead, u)}`], mean != null && goal == null && ['note', '평균보다 많으면 오른쪽, 적으면 왼쪽에 꿰었음']);
+  if (goal != null) goalKey(c, vals, goal, aim, false);
+  redKey(c, rows.filter(r => hot(c, r[e.label])).map(r => r[e.value]), vals, goal, aim);
+  const beads = (v, y, tone, say) => { const n = Math.abs(v - from) / bead, way = v < from ? -1 : 1; return `<g${tip(say)}>` + Array.from({ length: Math.ceil(n - 1e-9) }, (_, k) => { const a = x(from + way * bead * k), b = x(from + way * bead * Math.min(n, k + 1)), wide = Math.abs(b - a), s = way * Math.min(4, wide * .3), g = way * Math.min(.6, wide * .1); return `<path d="${points([[a + g, y], [a + g + s, y - r0], [b - g - s, y - r0], [b - g, y], [b - g - s, y + r0], [a + g + s, y + r0]], true)}" fill="${K[tone]}" stroke="${tone === 'red' ? K.red : K.ink}" stroke-width="1"/>`; }).join('') + '</g>'; };
+  return (mean == null ? '' : ruler(x(mean), top, x(mean), h, `${base} ${num(mean, u)}`, w)) + rows.map((r, i) => {
+    const y = top + step * (i + .5) + (above ? step / 2 - 10 : 0), on = hot(c, r[e.label]), v = r[e.value], t0 = top + step * i, far = v == null || mean == null ? '' : gap(+(v - from).toFixed(d || 1), u), tw = textWidth(far, 13, 800), side = v < from ? -1 : 1, spot = v == null ? 0 : x(v) + side * 8, fits = side < 0 ? spot - tw > left : spot + tw < w - room + 6;
+    return (above ? text(0, (t0 + y - 7) / 2 + 1, wrap(r[e.label], w, 13, 700, step > 52 ? 2 : 1), { weight: on ? 800 : 600, halo: true }) : text(left - 10, y, wrap(r[e.label], left - 12, fs, 700, step < 34 ? 1 : 2), { size: fs, weight: on ? 800 : 600, at: 'end' })) + line(left, y, w - room + 6, y, K.cross, 1.4)
+      + (v == null ? '' : beads(v, y, on ? 'red' : v < from ? 'hatch' : 'sand', `${r[e.label]}|${num(v, u)}${far && `, ${base}보다 ${far}`}`) + (on && far && v !== from ? fits ? plate(spot, y, far, { weight: 800, at: side < 0 ? 'end' : 'start', fill: K.red }) : (side < 0 ? x(from) + 10 + tw < w - room + 14 : x(from) - 10 - tw > left) ? plate(x(from) - side * 10, y, far, { weight: 800, at: side < 0 ? 'start' : 'end', fill: K.red }) : (c.key(['red', `${r[e.label]}, ${base}보다 ${far}`]), '') : ''))
+      + text(w, y, num(v, u, d, d === 1), { size: v == null ? 12 : fs, weight: on ? 800 : 600, at: 'end', fill: v == null ? K.sub : K.ink });
+  }).join('') + (above ? rows.map((_, i) => line(x(0), top + step * (i + 1) - 20, x(0), top + step * (i + 1) - 2, K.ink, mean == null ? 2 : 1)).join('') : line(x(0), top, x(0), h, mean == null ? K.ink : K.edge, mean == null ? 2 : 1));
+}
+
+/** 덤벨. 처음 값에서 나중 값으로 화살표를 긋고, 옮겨 간 거리만 떼어 오른쪽 자에 0부터 다시 세운다. */
+export function dumbbell(c) {
+  const { w, h, rows, e, u } = c, [a, b] = [e.start, e.end], left = Math.min(w * .28, Math.max(...rows.map(r => textWidth(r[e.label], 14, 700))) + 16), side = w >= 480, col = side ? Math.min(196, Math.max(150, w * .3)) : 82, moves = rows.map(r => minus(r[b], r[a]) ?? 0), m0 = Math.min(0, ...moves), m1 = Math.max(0, ...moves), near0 = Math.max(...moves.map(v => textWidth(gap(v, u), 14, 800))) + 12, mx = scale(m0, m1 || (m0 ? 0 : 1), w - col + (side ? m0 < 0 ? near0 : 10 : 2), w - (side ? m1 > 0 || !m0 ? near0 : 8 : 2));
+  const all = rows.flatMap(r => [r[a], r[b]]).filter(v => v != null), pad = (Math.max(...all) - Math.min(...all)) * .1 || 1, x = scale(Math.min(...all) - pad, Math.max(...all) + pad, left + 12, w - col - 18), step = (h - 36) / rows.length;
+  if (w < 480) c.room(36 + rows.length * 42);
+  const marks = ticks(Math.min(...all) - pad, Math.max(...all) + pad, w < 480 ? 3 : 5), dp = places(all), notch = ticks(0, Math.max(...rows.map(r => Math.abs(minus(r[b], r[a]) ?? 0))), 8)[1], span = Math.abs(x(notch) - x(0));
+  c.key(['paper', a], ['arrow', b], span > 5 && ['note', `선의 눈금 한 칸은 ${num(notch, u === '%' ? '%p' : u)}`]);
+  let out = crosses(marks.map(x), rows.map((_, i) => 6 + step * (i + 1))) + tickText(marks, x, h - 10, m => num(m, u), w - col);
+  rows.forEach((r, i) => {
+    const y = 6 + step * (i + .5), on = hot(c, r[e.label]), color = on ? K.red : K.ink, [p, q] = [r[a], r[b]], move = minus(q, p), d = Math.sign(move) || 1;
+    out += text(left - 10, y, wrap(r[e.label], left - 12, 14, 700), { size: 14, weight: on ? 800 : 600, at: 'end' });
+    if (move != null) out += line(x(p), y, x(q) - d * 6, y, color, on ? 4 : 2);
+    if (move && span > 5) for (let k = 1; k * span < Math.abs(x(q) - x(p)) - 6; k++) if (k * span > 9) out += line(x(p) + d * k * span, y - (k % 5 ? 5 : 8), x(p) + d * k * span, y + (k % 5 ? 5 : 8), color, on ? 2 : 1.4);
+    const tight = p != null && move && Math.abs(x(p) - x(q)) < 20;
+    if (!tight) if (p != null) out += `<rect x="${(x(p) - 7).toFixed(1)}" y="${y - 7}" width="14" height="14" fill="${K.paper}" stroke="${color}" stroke-width="2"${tip(`${r[e.label]} ${a}|${num(p, u)}`)}/>`;
+    if (q != null) out += move ? `<path d="${points([[x(q) + d * 9, y], [x(q) - d * 7, y - 9], [x(q) - d * 7, y + 9]], true)}" fill="${color}"${tip(`${r[e.label]} ${b}|${num(q, u)}`)}/>` : `<rect x="${(x(q) - 4).toFixed(1)}" y="${y - 4}" width="8" height="8" fill="${color}"${tip(`${r[e.label]} ${b}|${num(q, u)}`)}/>`;
+    if (tight) out += line(Math.abs(x(p) - x(q)) < 10 ? x(q) - d * 10 : x(p), y - 11, Math.abs(x(p) - x(q)) < 10 ? x(q) - d * 10 : x(p), y + 11, color, 3);
+    const near = move != null && Math.abs(x(p) - x(q)) < 40;
+    out += (p == null || (near && !move) ? '' : text(x(p) - (near ? d * 4 : 0), y - 17, num(p, '', dp, true), { size: 12, at: near ? d > 0 ? 'end' : 'start' : 'middle', fill: K.sub })) + (q == null ? '' : text(x(q) + (near && move ? d * 4 : 0), y - 17, num(q, '', dp, true), { size: 12, weight: 700, at: near && move ? d > 0 ? 'start' : 'end' : 'middle' }));
+    // 옮겨 간 폭만 떼어 0에서 다시 세운다. 좁은 화면에서는 숫자를 막대 위에 올린다.
+    if (move == null) out += text(w, y, gap(move, u), { size: 13, at: 'end', fill: K.sub });
+    else out += ruled(mx, 0, move, side ? y - 10 : y + 2, side ? 20 : 11, on ? 'red' : 'sand', `${r[e.label]}|${gap(move, u)}`, Array.from({ length: Math.ceil((m1 - m0) / notch) + 1 }, (_, k) => (Math.floor(m0 / notch) + k) * notch)) + (side ? text(mx(move) + (move < 0 ? -8 : 8), y, gap(move, u), { size: 14, weight: on ? 800 : 600, at: move < 0 ? 'end' : 'start', fill: on ? K.red : K.ink }) : text(w, y - 9, gap(move, u), { size: 13, weight: on ? 800 : 600, at: 'end', fill: on ? K.red : K.ink }));
+  });
+  return out + line(mx(0), 6, mx(0), h - 30, K.ink, 2) + (s => text(Math.max(w - col + textWidth(s, 12, 700) / 2, Math.min(w - textWidth(s, 12, 700) / 2, mx(0) + (m0 < 0 ? 0 : textWidth(s, 12, 700) / 2))), h - 10, s, { size: 12, weight: 700, at: 'middle', fill: K.sub }))('옮겨 간 폭');
+}
+
+/** 슬로프. 두 시점 사이의 기울기로 순위가 바뀌는 자리를 보인다. */
+export function slope(c) {
+  const { w, h, e, u } = c, xs = uniq(c.rows.map(r => r[e.x]));
+  if (xs.length !== 2) throw new Error(`시점이 ${xs.length}개입니다. 이 차트는 시점 두 개만 견줍니다. 셋 이상이면 라인 차트를 쓰세요.`);
+  const rows = filled(c, [e.y], e.series), ss = uniq(rows.map(r => r[e.series])), find = (s, x) => rows.find(r => r[e.series] === s && r[e.x] === x)?.[e.y] ?? null;
+  const fs = w < 340 ? 12 : 14, vals = rows.map(r => r[e.y]), y = scale(Math.min(...vals), Math.max(...vals), h - 18, 48), name = (p, i) => { const v = num(p.v, u), s = wrap(p.s, w * .4 - textWidth(v, fs, 800) - (w < 340 ? 6 : 18), fs, 800, 1)[0]; return i ? `${v} ${s}` : `${s} ${v}`; };
+  // 두 시점 모두 합이 100%인 비중이면 띠의 폭이 비중이 되도록 순위대로 쌓는다
+  if (u === '%' && ss.length > 1 && xs.every(x => { const v = ss.map(s => find(s, x)); return v.every(q => q > 0) && Math.abs(total(v) - 100) < 1.6; })) {
+    const air = 8, H = h - 34 - air * (ss.length - 1), at = xs.map(x => { let y = 28, k = 0; return Object.fromEntries([...ss].sort((a, b) => find(b, x) - find(a, x)).map(s => { const t = H * find(s, x) / 100, o = { y, t, k: ++k }; y += t + air; return [s, o]; })); });
+    const says = xs.map((x, i) => spread(ss.map(s => ({ s, v: find(s, x), y: at[i][s].y + at[i][s].t / 2 })), 19, 36, h - 10)), side = Math.min(w * (w < 340 ? .37 : .4), Math.max(...says.flatMap((l, i) => l.map(p => textWidth(name(p, i), fs, 800)))) + 12), A = side + (w < 340 ? 16 : 24), B = w - side - (w < 340 ? 16 : 24), M = (A + B) / 2;
+    const band = s => { const [p, q] = at.map(l => l[s]); return `<path d="M${A} ${p.y.toFixed(1)}C${M} ${p.y.toFixed(1)} ${M} ${q.y.toFixed(1)} ${B} ${q.y.toFixed(1)}V${(q.y + q.t).toFixed(1)}C${M} ${(q.y + q.t).toFixed(1)} ${M} ${(p.y + p.t).toFixed(1)} ${A} ${(p.y + p.t).toFixed(1)}Z" fill="${hot(c, s) ? K.red : K.sand}" fill-opacity="${hot(c, s) ? .92 : .6}" stroke="${hot(c, s) ? K.red : K.edge}"${tip(`${s}|${num(find(s, xs[0]), u)}에서 ${num(find(s, xs[1]), u)}`)}/>`; };
+    c.key(['note', '띠의 폭은 비중, 네모 안은 순위']);
+    return xs.map((x, i) => text(i ? w : 0, 12, x, { size: 14, weight: 800, at: i ? 'end' : 'start' })).join('') + [...ss].sort((a, b) => hot(c, a) - hot(c, b)).map(band).join('')
+      + ss.map(s => at.map((l, i) => { const o = l[s], X = i ? B : side, on = hot(c, s), D = w < 340 ? 16 : 24; return box(X, o.y, D, o.t, on ? 'red' : 'paper') + (o.t > 9 ? text(X + D / 2, o.y + o.t / 2, String(o.k), { size: o.t > 13 ? 13 : 12, weight: 800, at: 'middle', fill: on ? 'var(--sc-on-red)' : K.ink }) : ''); }).join('')).join('')
+      + says.map((l, i) => l.map(p => text(i ? w - side + 8 : side - 8, p.y, name(p, i), { size: fs, weight: hot(c, p.s) ? 800 : 500, at: i ? 'start' : 'end' })).join('')).join('')
+      + [].concat(c.o.highlight ?? []).filter(s => ss.includes(s)).map(s => { const [p, q] = at.map(l => l[s]), y = (p.y + p.t / 2 + q.y + q.t / 2) / 2; return B - A > 130 ? flag(M, y, gap(minus(find(s, xs[1]), find(s, xs[0])), u), w, { pole: 26, left: q.y < p.y }) : ''; }).join('');
+  }
+  const ends = xs.map(x => spread(ss.filter(s => find(s, x) != null).map(s => ({ s, v: find(s, x), y: y(find(s, x)) })), 20, 44, h - 10)), side = Math.min(w * .42, Math.max(...ends.flatMap((l, i) => l.map(p => textWidth(name(p, i), fs, 800)))) + 18), x0 = side, x1 = w - side;
+  return [0, 1].map(i => line([x0, x1][i], 28, [x0, x1][i], h, K.ink, 2) + text([x0, x1][i], 12, xs[i], { size: 14, weight: 800, at: 'middle' })).join('')
+    + ss.map(s => { const on = hot(c, s), p = xs.map((x, i) => [[x0, x1][i], find(s, x)]).filter(q => q[1] != null).map(q => [q[0], y(q[1])]); return (p.length > 1 ? line(...p[0], ...p[1], on ? K.red : K.edge, on ? 5 : 2) : '') + p.map(([px, py]) => `<rect x="${(px - 6).toFixed(1)}" y="${(py - 6).toFixed(1)}" width="12" height="12" fill="${on ? K.red : K.sand}" stroke="${on ? K.red : K.ink}"/>`).join(''); }).join('')
+    + ends.map((list, i) => list.map(p => text(i ? x1 + 13 : x0 - 13, p.y, name(p, i), { size: fs, weight: hot(c, p.s) ? 800 : 500, at: i ? 'start' : 'end' })).join('')).join('')
+    + (x1 - x0 < 160 ? [] : [].concat(c.o.highlight ?? [])).map(s => { const a = find(s, xs[0]), b = find(s, xs[1]); return a == null || b == null ? '' : flag((x0 + x1) / 2, (y(a) + y(b)) / 2, gap(b - a, u), w, { pole: 16 }); }).join('');
+}
+
+/** 레이더. 두 후보의 점수를 항목 이름 옆에 함께 적는다. 빈 점수가 있는 후보는 면을 칠하지 않고 선만 잇는다. */
+export function radar(c) {
+  const { rows, e, u } = c, axes = uniq(rows.map(r => r[e.axis])), ss = uniq(rows.map(r => r[e.series])).sort((a, b) => hot(c, a) - hot(c, b)), max = c.o.max ?? 100, small = c.w < 480, duel = ss.length === 2 && hot(c, ss[1]) && !hot(c, ss[0]), bars = duel && c.w > 380 && c.h < 230, beside = duel && c.w > 620 && !bars, under = duel && small ? axes.length * 21 + 26 : 0, w = beside ? c.w * .6 : c.w, h = c.h - under;
+  if (under) c.room(under + 290);
+  const pairs = axes.map(a => ss.map(s => `${s} ${rows.find(r => r[e.axis] === a && r[e.series] === s)?.[e.value] ?? '없음'}`).join(' ')), long = Math.max(...pairs.map(t => textWidth(t, 13, 700))) + 14, cap = beside ? 128 : w * .27, brief = small || long > cap;
+  const find = (a, s) => rows.find(r => r[e.axis] === a && r[e.series] === s)?.[e.value] ?? null;
+  if (rows.some(r => r[e.value] > max || r[e.value] < 0)) throw new Error(`0부터 만점(${max}) 사이를 벗어난 점수가 있습니다. options.max를 확인하세요.`);
+  const side = small ? 34 : brief ? 88 : Math.max(88, Math.min(cap, long)), R = Math.min((w - side * 2) / 2, h / 2 - (small ? 54 : 46)), cx = w / 2, cy = h / 2, at = (i, v) => { const a = i / axes.length * Math.PI * 2 - Math.PI / 2; return [cx + Math.cos(a) * R * v / max, cy + Math.sin(a) * R * v / max]; };
+  c.key(...ss.map((s, k) => [hot(c, s) ? duel ? 'line-red' : 'red' : k ? ss.length > 2 && k > 1 ? 'line-edge' : 'line-ink' : rows.some(r => r[e.series] === s && r[e.value] == null) || axes.some(a => !rows.some(r => r[e.axis] === a && r[e.series] === s)) ? 'line-ink' : 'hatch', s]), duel && ['note', `축 위의 토막은 앞선 폭${beside || under || bars ? '' : `, 숫자는 ${ss[1]}에서 ${josa(ss[0], '을', '를')} 뺀 점수`}`], rows.some(r => r[e.value] == null) && ['none', '자료 없음인 항목은 선을 끊음']);
+  let out = [.25, .5, .75, 1].map(k => `<path d="${points(axes.map((_, i) => at(i, max * k)), true)}" fill="none" stroke="${k === 1 ? K.ink : K.cross}"/>`).join('') + axes.map((_, i) => { const t = i / axes.length * Math.PI * 2, u = [Math.cos(t), Math.sin(t)]; return line(cx, cy, ...at(i, max), K.edge) + Array.from({ length: 9 }, (_, k) => { const [x, y] = at(i, max * (k + 1) / 10), d = k === 4 ? 7 : 4; return line(x - u[0] * d, y - u[1] * d, x + u[0] * d, y + u[1] * d, K.edge); }).join(''); }).join('');
+  ss.forEach(s => {
+    const on = hot(c, s), v = axes.map(a => find(a, s)), p = v.map((q, i) => q == null ? [0, null] : at(i, q)), color = on ? K.red : ss.indexOf(s) > 1 ? K.edge : K.ink;
+    out += v.every(q => q != null) ? `<path d="${points(p, true)}" fill="${on ? duel ? 'none' : K.rose : s === ss[0] ? K.hatch : 'none'}" fill-opacity=".75" stroke="${color}" stroke-width="${on ? 3.5 : 1.5}" stroke-linejoin="round"/>` : trail([...p, p[0]], color, on ? 3.5 : 1.5);
+    out += p.map(([x, y], i) => y == null ? '' : `<rect x="${(x - 4).toFixed(1)}" y="${(y - 4).toFixed(1)}" width="8" height="8" fill="${color}"${tip(`${axes[i]} ${s}|${num(v[i], u)}`)}/>`).join('');
+  });
+  const plain = duel && !beside && !under;
+  if (brief && !bars && !plain) c.key(['note', `숫자는 ${ss.join(', ')} 순서`]);
+  // 두 후보면 축마다 앞선 폭만 굵게 칠해 어디서 얼마나 이겼는지 바로 센다
+  if (duel) axes.forEach((a, i) => { const [p, q] = ss.map(s => find(a, s)); if (p == null || q == null || p === q) return; out += line(...at(i, p), ...at(i, q), q > p ? K.red : K.ink, small ? 5 : 7); });
+  axes.forEach((a, i) => {
+    // 두 후보만 견주면 축 끝에는 점수 차이만 적는다
+    if (plain) { const [x, y] = at(i, max * (small ? 1.04 : 1.09)), d = minus(find(a, ss[1]), find(a, ss[0])), s = d == null ? '자료 없음' : gap(d), tw = Math.max(textWidth(a, 13, 700), textWidth(s, 16, 800)), mid = Math.abs(x - cx) < 6, at2 = mid ? 'middle' : x > cx ? 'start' : 'end', v = y < cy - R * .9 ? -16 : y > cy + R * .9 ? 14 : 0, X = mid ? x : x > cx ? Math.min(x, w - tw) : Math.max(x, tw); out += text(X, y + v - 9, a, { weight: 700, at: at2, halo: true }) + text(X, y + v + 9, s, { size: d == null ? 12 : 16, weight: 800, at: at2, fill: d == null ? K.sub : d > 0 ? K.red : K.ink, halo: true }); return; }
+    const [x, y] = at(i, max * (small ? 1.04 : 1.09)), says = ss.map(s => `${brief ? '' : `${s} `}${find(a, s) == null ? '없음' : num(find(a, s))}`), tw = Math.max(textWidth(a, 13, 700), textWidth(says.join(' '), small ? 12 : 13, 700)), best = Math.max(...ss.map(s => find(a, s) ?? -1));
+    const at2 = small || Math.abs(x - cx) < 6 ? 'middle' : x > cx ? 'start' : 'end', d = small ? (y <= cy ? -26 : 26) : y < cy - R * .9 ? -16 : y > cy + R * .9 ? 14 : 0, X = small ? Math.max(tw / 2, Math.min(w - tw / 2, x + Math.sign(Math.round(x - cx)) * 14)) : x;
+    out += text(X, y + d - 8, a, { weight: 700, at: at2, halo: small });
+    out += `<text x="${X.toFixed(1)}" y="${(y + d + 9).toFixed(1)}" dy=".35em" style="font-size:${small ? 12 : 13}px;font-weight:400;text-anchor:${at2};fill:${K.ink}${small ? `;stroke:${K.paper};stroke-width:4px;paint-order:stroke` : ''}">${ss.map((s, k) => `<tspan style="font-weight:${find(a, s) === best ? 800 : 400}">${esc(says[k])}</tspan>`).join(' ')}</text>`;
+  });
+  if (bars) out = '';
+  if (beside || under || bars) {
+    const gaps = axes.map(a => ({ a, d: minus(find(a, ss[1]), find(a, ss[0])) })).filter(p => p.d != null).sort((p, q) => q.d - p.d), wins = gaps.filter(p => p.d > 0).length, loss = gaps.filter(p => p.d < 0).length, x0 = beside ? w + 24 : 0, top = under ? h + 26 : 34, step = under ? 21 : Math.min(42, (h - top) / gaps.length), nw = Math.max(...gaps.map(p => textWidth(p.a, 13, 700))) + 34, big = Math.max(...gaps.map(p => Math.abs(p.d)), 1), down = Math.min(0, ...gaps.map(p => p.d)), up = Math.max(0, ...gaps.map(p => p.d)), x = scale(down, up || 1, x0 + nw + (down ? 32 : 0), c.w - Math.max(36, ...gaps.map(p => textWidth(gap(p.d), 13, 800) + 10)));
+    // 승패와 평균이 엇갈릴 수 있으니 평균 차이도 함께 적는다
+    const avg = +(total(gaps.map(p => p.d)) / gaps.length).toFixed(1), lean = avg ? `평균 ${gap(avg)}` : '평균 같음';
+    out += text(x0, top - 18, `${ss[1]} ${wins}승 ${loss}패${gaps.length > wins + loss ? ` ${gaps.length - wins - loss}무` : ''}, ${lean}`, { size: under ? 13 : 15, weight: 800 }) + gaps.map((p, i) => { const y = top + step * (i + .5), hh = Math.min(18, step * .56); return text(x0, y, p.a, { weight: 700 }) + (p.d ? ruled(x, 0, p.d, y - hh / 2, hh, p.d > 0 ? 'red' : 'ink', `${p.a}|${gap(p.d, u)}`, ticks(down, up, Math.max(2, Math.round(big / 5)))) : '') + text(x(p.d) + (p.d < 0 ? -6 : 6), y, gap(p.d), { size: 13, weight: 800, at: p.d < 0 ? 'end' : 'start' }); }).join('') + line(x(0), top, x(0), top + step * gaps.length, K.ink, 1.6);
+  }
+  return out;
+}
+
+/** 파이와 도넛의 오른쪽(좁으면 아래) 목록 */
+export function shareList(c, tone, x, y, w, room, digits = 0) {
+  const { rows, e, u } = c, all = total(rows.map(r => r[e.value]));
+  const whole = rows.map(r => part(c, r[e.value], all)), dot = !digits && whole.some(q => percent(q).includes('.')), sum = +total(whole.map(q => +percent(q).replace('%', ''))).toFixed(1);
+  if (!(u === '%' && part(c, 1, all) === 1) && !digits && !dot && sum !== 100 && whole.every(q => q >= .5)) c.key(['note', `반올림해서 비율의 합이 ${sum}%`]);
+  const vw = Math.max(78, Math.max(...rows.map(r => textWidth(num(r[e.value], u), 13, 500))) + 14);
+  if (dot) digits = 1;
+  return rows.map((r, i) => {
+    const cy = y + room * (i + .5), on = hot(c, r[e.label]), given = u === '%' && part(c, 1, all) === 1, share = part(c, r[e.value], all), v = given && !digits ? num(share, '%') : digits ? num(share, '%', digits) : percent(share);
+    return box(x, cy - 7, 14, 14, tone[r[e.label]]) + text(x + 24, cy, wrap(r[e.label], w - vw - 64, 14, on ? 800 : 500, room < 34 ? 1 : 2), { size: 14, weight: on ? 800 : 500 }) + text(given ? x + w : x + w - vw, cy, v, { size: on ? 18 : 14, weight: 800, at: 'end' }) + (given ? '' : text(x + w, cy, num(r[e.value], u), { size: 13, at: 'end', fill: K.sub })) + line(x, cy + room / 2, x + w, cy + room / 2, K.cross);
+  }).join('');
+}
+
+/** 파이. 원을 절반에서 둘로 갈라 놓는다. 오른쪽 반이 차고 왼쪽으로 넘어온 만큼이 절반을 넘긴 몫이다. */
+export function pie(c) {
+  c = { ...c, rows: parts(c, c.e.value, c.e.label) };
+  const { w, h, rows, e, u } = c, all = total(rows.map(r => r[e.value])), tone = tones(c, rows.map(r => r[e.label])), tall = w < 480, g = tall ? 20 : 30;
+  const room = Math.min(46, tall ? h * .36 / rows.length : h * .8 / rows.length), R = tall ? Math.min(w * .33, (h - room * rows.length) / 2 - 18) : Math.min(h / 2 - 12, w * .23), cx = tall ? w / 2 : R + g / 2 + 14, cy = tall ? R + 14 : h / 2;
+  if (rows.length > 5) c.key(['note', '항목이 5개를 넘어 무늬가 되풀이됨. 작은 항목은 기타로 묶기']);
+  if (part(c, 1, all) === 1 && Math.abs(all - 100) > 1e-6) c.key(['note', `반올림으로 비율의 합은 ${num(all, '%')}`]);
+  const lead = rows.filter(r => hot(c, r[e.label])), half = lead.length === 1 ? part(c, lead[0][e.value], all) : 0, first = Math.max(0, rows.indexOf(lead[0]));
+  // 절반에 가깝거나, 받은 비율에 소수가 있거나, 반올림한 합이 100이 아니면 모든 비율을 소수 한 자리로 맞춘다
+  const shares = rows.map(r => part(c, r[e.value], all)), odd = v => Math.abs(v - Math.round(v)) > .05, d = shares.some(odd) && (half && Math.abs(half - 50) < 5 || part(c, 1, all) === 1 || total(shares.map(Math.round)) !== 100) ? 1 : 0;
+  // 결론 조각은 늘 12시에서 시작한다. 50까지는 오른쪽 반원, 그 뒤는 왼쪽 반원에 그린다.
+  const spot = (q, k, side) => { const t = q / 50 * Math.PI - Math.PI / 2; return [cx + side * g / 2 + Math.cos(t) * k, cy + Math.sin(t) * k]; }, put = (q, k, side) => spot(q, k, side).map(v => v.toFixed(1)).join(' ');
+  let from = 0, out = '';
+  [...rows.slice(first), ...rows.slice(0, first)].forEach(r => {
+    const to = Math.min(100, from + r[e.value] / all * 100), on = hot(c, r[e.label]), share = part(c, r[e.value], all), pen = on ? 'var(--sc-on-red)' : tone[r[e.label]] === 'ink' ? K.paper : K.ink, name = d ? num(share, '%', 1) : percent(share);
+    const pieces = [[from, Math.min(50, to), 1], [Math.max(50, from), to, -1]].filter(([a, b]) => b - a > 1e-6);
+    pieces.forEach(([a, b, side]) => {
+      out += `<path d="M${put(a, 0, side)}L${put(a, R, side)}A${R.toFixed(1)} ${R.toFixed(1)} 0 0 1 ${put(b, R, side)}Z" fill="${K[tone[r[e.label]]]}" stroke="${on ? K.red : K.ink}" stroke-width="1.5" stroke-linejoin="round"${tip(`${r[e.label]}|${num(r[e.value], u)} (${num(share, '%')})`)}/>`;
+      out += `<path pointer-events="none" d="${Array.from({ length: 101 }, (_, q) => q).filter(q => q > a + .3 && q < b - .3).map(q => `M${put(q, R, side)}L${put(q, R - (q % 10 ? q % 5 ? 6 : 10 : 16), side)}`).join('')}" stroke="${pen}"/>`;
+    });
+    if (on) {
+      const [a, b, side] = [...pieces].sort((p, q) => q[1] - q[0] - p[1] + p[0])[0], wide = b - a, size = Math.min(38, R * .3, R * .68 / textWidth(name, 1, 800)), [X, Y] = spot((a + b) / 2, wide < 9 ? R + 20 : R * (wide > 40 ? .5 : .62), side);
+      out += text(X, Y, name, { size: wide < 9 ? 14 : Math.min(size, wide < 20 ? R * .17 : 99), weight: 800, at: 'middle', fill: wide < 9 ? K.red : 'var(--sc-on-red)', halo: wide < 9 });
+    }
+    from = to;
+  });
+  if (half) {
+    const far = half - 50, near = d || Math.abs(far) < 1 ? 1 : 0, s = Math.abs(far) < .05 ? '딱 절반' : far > 0 ? `절반을 넘긴 몫 +${num(far, '%p', near)}` : `절반까지 ${num(-far, '%p', near)}`;
+    // 넘친 조각에 글자가 온전히 들어갈 때만 안에 적는다. 안 들어가면 범례의 숫자로 읽는다.
+    const more = `+${num(far, '%p', d)}`, fs = Math.max(12, Math.min(20, R * .15)), deep = R * .6, slope = far / 50 * Math.PI, span = Math.min(slope < 1.5 ? (deep - fs / 2) * Math.tan(slope) : R, Math.sqrt((R * .9) ** 2 - (deep + fs / 2) ** 2));
+    if (far > 0 && half < 97 && span > textWidth(more, fs, 800) + 8) out += text(cx - g / 2 - span / 2, cy + deep, more, { size: fs, weight: 800, at: 'middle', fill: 'var(--sc-on-red)' });
+    if (far > .5) out += `<path d="M${put(50, R + 6, -1)}A${(R + 6).toFixed(1)} ${(R + 6).toFixed(1)} 0 0 1 ${put(half, R + 6, -1)}" fill="none" stroke="${K.red}" stroke-width="4"/>`;
+    if (far < -.5) out += `<path d="M${put(half, R + 6, 1)}A${(R + 6).toFixed(1)} ${(R + 6).toFixed(1)} 0 0 1 ${put(50, R + 6, 1)}" fill="none" stroke="${K.red}" stroke-width="3" stroke-dasharray="4 3"/>`;
+    c.key([far > .5 ? 'line-red' : 'note', s]);
+  }
+  c.key(['line-gold', '여기까지가 절반(50%)']);
+  out += ruler(cx, cy - R - 8, cx, cy + R + 8, '');
+  return out + (tall ? shareList(c, tone, 0, h - room * rows.length, w, room, d) : (X => shareList(c, tone, X, (h - room * rows.length) / 2, w - X, room, d))(cx + g / 2 + R + 44));
+}
+
+/** 도넛. 눈금 100개를 둥글게 세운 다이얼이다. 결론이 12시에서 시작하므로 끝나는 자리의 숫자가 곧 비율이다. */
+export function donut(c) {
+  c = { ...c, rows: parts(c, c.e.value, c.e.label) };
+  const { w, h, rows, e, u } = c, all = total(rows.map(r => r[e.value])), tone = tones(c, rows.map(r => r[e.label])), tall = w < 480;
+  const room = Math.min(44, tall ? h * .4 / rows.length : h * .84 / rows.length), R = tall ? Math.min(w * .32, (h - room * rows.length) / 2 - 28) : Math.min(h / 2 - 26, w * .22), cx = tall ? w / 2 : R + 30, cy = tall ? R + 24 : h / 2;
+  const given = part(c, 1, all) === 1 && u === '%', leads = rows.filter(r => hot(c, r[e.label])), main = leads[0] ?? rows[0];
+  if (rows.length > 5) c.key(['note', '항목이 5개를 넘어 무늬가 되풀이됨. 작은 항목은 기타로 묶기']);
+  if (given && Math.abs(all - 100) > 1e-6) c.key(['note', `반올림으로 비율의 합은 ${num(all, '%')}`]);
+  const exact = rows.map(r => r[e.value] / all * 100), count = exact.map(v => Math.floor(v + 1e-9)), order = exact.map((v, i) => [v - count[i], i]).sort((a, b) => b[0] - a[0]);
+  for (let k = 0, left = 100 - total(count); k < left; k++) count[order[k][1]]++;
+  const first = rows.indexOf(main), turned = [...rows.keys()].map(i => (i + first) % rows.length), cells = turned.flatMap(i => Array(count[i]).fill(rows[i])), at = (a, r) => [cx + Math.cos(a) * r, cy + Math.sin(a) * r], angle = q => (Math.floor(q / 10) * 36.4 + (q % 10) * 3.36 - .3) / 182 * Math.PI - Math.PI / 2, mark = count[first];
+  let out = '';
+  for (let i = 0; i < 100; i++) {
+    const r = cells[i], on = hot(c, r[e.label]), a = angle(i) + 1.68 / 182 * Math.PI, r0 = R * (on ? .64 : .76), r1 = on ? R + 5 : R;
+    out += shape([at(a - .0235, r0), at(a - .0235, r1), at(a + .0235, r1), at(a + .0235, r0)], tone[r[e.label]], `${r[e.label]}|${num(r[e.value], u)} (${num(part(c, r[e.value], all), '%')})`, .8);
+  }
+  // 열 칸마다 10, 20을 적고, 결론이 끝나는 자리에는 빨간 바늘을 댄다
+  const said = leads.length === 1 && mark > 0 && mark < 100, stop = angle(mark) - (mark % 10 ? 0 : .012);
+  for (let k = 1; k <= 10; k++) if (!said || Math.abs(k * 10 - mark) > 3) { const [X, Y] = at(k === 10 ? -Math.PI / 2 : angle(k * 10) - .012, R + 15); out += text(X, Y, k * 10, { size: 12, at: 'middle', fill: K.sub }); }
+  if (said) { const [X, Y] = at(stop, R + 17), [a, b] = at(stop, R * .58), [p, q] = at(stop, R + 8); out += line(a, b, p, q, K.ink, 2.5) + text(X, Y, mark, { size: 16, weight: 800, at: 'middle', fill: K.red, halo: true }); }
+  const none = rows.filter((_, i) => !count[i]);
+  c.key(['note', '한 칸이 1%, 둘레의 숫자는 12시부터 센 칸 수'], !given && ['note', `합계 ${num(all, u)}`], none.length && ['none', `칸이 없는 1% 미만: ${none.map(r => r[e.label]).join(', ')}`]);
+  const list = shareList(c, tone, tall ? 0 : R * 2 + 78, tall ? h - room * rows.length : (h - room * rows.length) / 2, tall ? w : w - R * 2 - 78, room), big = given ? num(main[e.value], u) : percent(main[e.value] / all * 100);
+  return out + text(cx, cy - R * .2, wrap(main[e.label], R * 1.05, 13, 700, 1), { weight: 700, at: 'middle' }) + text(cx, cy + R * .1, big, { size: Math.min(44, R * .36, R * 1.05 / textWidth(big, 1, 800)), weight: 800, at: 'middle', fill: hot(c, main[e.label]) ? K.red : K.ink }) + list;
+}
+
+/** 접는 자. 문항마다 자 하나를 가운데 못에 걸어 부정은 왼쪽, 긍정은 오른쪽으로 편다. 중립은 못에서 접어 자 밑에 넣으므로 양쪽의 길이가 모두 가운데 선에서 시작한다. */
+export function foldedRulers(c) {
+  const { w, h, rows, e } = c, seen = uniq(rows.map(r => r[e.label])), asks = uniq(rows.map(r => r[e.row]));
+  if (rows.some(r => r[e.value] < 0)) throw new Error('응답 비율이나 응답 수에 음수가 있습니다. 0 이상으로 적어 주세요.');
+  const lost = seen.filter(s => c.o.levels && !c.o.levels.includes(s));
+  if (lost.length) throw new Error(`options.levels에 없는 응답입니다: ${lost.join(', ')}`);
+  // 긍정에서 부정 순서로 적었으면 뒤집는다
+  let levels = (c.o.levels ?? seen).filter(s => seen.includes(s));
+  const good = s => /만족|그렇|동의|긍정|좋|찬성/.test(s) && !/불만|않|안 |아니|비동의|부정|반대|못/.test(s), point = levels.map(s => +(String(s).match(/^(\d+)점/)?.[1] ?? NaN));
+  if (good(levels[0]) && !good(levels.at(-1)) || point[0] > point.at(-1)) levels = [...levels].reverse();
+  if (levels.length < 2) throw new Error('부정과 긍정으로 나눌 응답이 둘 이상 있어야 합니다.');
+  const k = c.o.neutral ? levels.indexOf(c.o.neutral) : levels.length % 2 ? (levels.length - 1) / 2 : -1, mid = levels[k] ?? null, low = levels.slice(0, k < 0 ? levels.length / 2 : k).reverse(), up = levels.slice(k < 0 ? levels.length / 2 : k + 1), [no, yes] = c.o.sides ?? ['부정', '긍정'];
+  const tone = Object.fromEntries([...low.map((s, i) => [s, i && i === low.length - 1 ? 'ink' : 'hatch']), ...up.map((s, i) => [s, i && i === up.length - 1 ? 'edge' : 'sand']), [mid, 'paper']]);
+  const list = asks.map(q => { const own = levels.map(s => rows.find(r => r[e.row] === q && r[e.label] === s)?.[e.value] ?? null), all = total(own), p = own.some(v => v == null) || !all ? null : Object.fromEntries(levels.map((s, i) => [s, part(c, own[i], all)])), sum = l => p ? total(l.map(s => p[s])) : 0; return { q, p, a: sum(low), b: sum(up), m: p && mid ? p[mid] : 0 }; }), known = list.filter(r => r.p);
+  if (!known.length) throw new Error('자료 없음: 모든 응답이 채워진 문항이 하나도 없습니다.');
+  if (known.length < list.length) c.key(['none', '자료 없음: 응답이 빈 문항은 그리지 않음']);
+  const above = w < 480, cap = above ? 0 : Math.min(w * .34, Math.max(...asks.map(q => textWidth(q, 14, 700))) + 14), side = textWidth('100%', 15, 800) + 12, col = mid ? Math.max(textWidth(mid, 12, 700), 30) + 12 : 0;
+  if (above) c.room(46 + asks.length * 52);
+  const top = 46, step = (h - top) / asks.length, body = step - (above ? 18 : 0), bh = Math.min(30, body * (mid ? .56 : .66)), fold = mid ? Math.max(4, Math.min(10, bh * .34)) : 0, most = [Math.max(...known.map(r => Math.max(r.a, r.m / 2))), Math.max(...known.map(r => Math.max(r.b, r.m / 2)))], unit = (w - cap - col - side * 2) / (most[0] + most[1]), xc = cap + side + most[0] * unit, X = p => xc + p * unit;
+  const pen = t => t === 'red' ? 'var(--sc-on-red)' : t === 'ink' ? K.paper : t === 'edge' ? 'var(--sc-on-gold)' : K.ink, pct = v => num(v, '%', v && v < 1 ? 1 : 0), marks = ticks(-most[0], most[1], w < 480 ? 5 : 9), stars = list.filter(r => r.p && hot(c, r.q)), lead = r => (c.o.side ?? (r.a > r.b ? 'low' : 'high')) === 'low';
+  c.key(...levels.map(s => [hot(c, s) ? 'red' : tone[s], s === mid ? `${s}(막대 아래 가는 띠)` : s]), stars.length && ['line-red', uniq(stars.map(r => `${r.q} ${lead(r) ? no : yes} 응답`)).join(', ')]);
+  // 맨 위의 편 자: 가운데가 0이고 양쪽으로 잰다
+  let out = text(xc - 9, 8, no, { size: 13, weight: 800, at: 'end' }) + text(xc + 9, 8, yes, { size: 13, weight: 800 }) + (mid ? text(w, 8, mid, { size: 12, weight: 700, at: 'end', fill: K.sub }) : '') + tickText(marks, X, 24, m => num(Math.abs(m), '%'), w) + line(X(-most[0]), 36, X(most[1]), 36, K.ink, 1.6) + `<path d="${marks.map(m => `M${X(m).toFixed(1)} 36v6`).join('')}" stroke="${K.ink}"/>` + ruler(xc, 36, xc, h, '');
+  list.forEach((r, i) => {
+    const on = hot(c, r.q), y0 = top + step * i, y = y0 + (above ? 18 : 0) + (body - bh - (mid ? fold + 2 : 0)) / 2, yc = y + bh / 2;
+    out += above ? text(0, y - 10, wrap(r.q, xc - 8 > w * .5 ? xc - 8 : w, 13, 700, 1), { size: 13, weight: on ? 800 : 600, halo: true }) : text(cap - 10, yc, wrap(r.q, cap - 12, step < 34 ? 12 : 14, 700, step < 34 ? 1 : 2), { size: step < 34 ? 12 : 14, weight: on ? 800 : 600, at: 'end' });
+    if (!r.p) { out += text(xc + 10, yc, '자료 없음', { fill: K.sub }); return; }
+    [[low, -1], [up, 1]].forEach(([l, way]) => {
+      let run = 0;
+      const mine = on && lead(r) === way < 0, sum = way < 0 ? r.a : r.b;
+      l.forEach((s, j) => {
+        const v = r.p[s], a = Math.min(X(run * way), X((run + v) * way)), wide = v * unit, t = hot(c, s) ? 'red' : mine ? j === l.length - 1 ? 'red' : 'rose' : tone[s], from = run; run += v;
+        if (!v) return;
+        // 눈금은 가운데 못에서부터 5%마다 새긴다
+        const cuts = Array.from({ length: 20 }, (_, n) => (n + 1) * 5).filter(q => q > from + 1 && q < run - 1), inside = bh >= 20 && wide > textWidth(pct(v), 12, 700) + 8;
+        out += box(a, y, wide, bh, t, `${r.q} ${s}|${pct(v)}`) + (cuts.length ? `<path pointer-events="none" d="${cuts.map(q => `M${X(q * way).toFixed(1)} ${y.toFixed(1)}v${q % 10 ? 3 : 5}`).join('')}" stroke="${pen(t)}"/>` : '') + (inside ? text(a + wide / 2, yc + 3, pct(v), { size: 12, weight: 700, at: 'middle', fill: pen(t), halo: t === 'hatch' }) : '');
+      });
+      out += text(X(sum * way) + 7 * way, yc, pct(sum), { size: mine ? 15 : 13, weight: mine ? 800 : 700, at: way < 0 ? 'end' : 'start', fill: mine ? K.red : K.ink });
+    });
+    if (mid) {
+      const yf = y + bh + 2, pin = Math.min(3.5, fold * .6);
+      out += (r.m ? box(X(-r.m / 2), yf, r.m * unit, fold, 'paper', `${r.q} ${mid}|${pct(r.m)}`) : '') + line(xc, y + bh - 3, xc, yf + fold / 2, K.ink, 2) + [y + bh - 3, yf + fold / 2].map(q => `<circle cx="${xc.toFixed(1)}" cy="${q.toFixed(1)}" r="${pin.toFixed(1)}" fill="${K.paper}" stroke="${K.ink}" stroke-width="1.4"/>`).join('') + text(w, yc, pct(r.m), { size: 12, at: 'end', fill: K.sub });
+    }
+  });
+  return out;
+}
+
+/** 비율 막대. 100% 자 하나를 마디마다 꺾어 내린다. 문항이 여럿이면(encoding.row) 자를 하나씩 접어 건다. */
+export function segmented(c) {
+  if (c.e.row) return foldedRulers(c);
+  c = { ...c, rows: parts(c, c.e.value, c.e.label) };
+  const { w, h, rows, e, u } = c, all = total(rows.map(r => r[e.value])), tone = tones(c, rows.map(r => r[e.label])), X = scale(0, 1, 7, w - 7), top = 44, y0 = top + 22, step = Math.min(92, (h - y0) / rows.length), bh = Math.min(46, step * .62), marks = (a, b, y, long, color) => `<path pointer-events="none" d="${Array.from({ length: 99 }, (_, k) => k + 1).filter(k => X(k / 100) > a + 2 && X(k / 100) < b - 2).map(k => `M${X(k / 100).toFixed(1)} ${y.toFixed(1)}v${(long * (k % 10 ? k % 5 ? .4 : .65 : 1)).toFixed(1)}`).join('')}" stroke="${color}"/>`;
+  // 맨 위는 다 편 자, 아래는 그 자를 마디마다 꺾어 내린 것이다. 마디의 가로 자리는 편 자와 같다.
+  const said = [];
+  let run = 0, out = [0, 25, 50, 75, 100].map(p => text(X(p / 100), 9, num(p, '%'), { size: 12, at: p === 0 ? 'start' : p === 100 ? 'end' : 'middle', fill: K.sub })).join(''), pins = '';
+  rows.forEach((r, i) => {
+    const share = r[e.value] / all, on = hot(c, r[e.label]), t = tone[r[e.label]], a = X(run), b = X(run += share), y = y0 + step * i + (step - bh) / 2, pen = on ? 'var(--sc-on-red)' : t === 'ink' ? K.paper : K.ink, pct = num(share * 100, '%', share && share < .01 ? 1 : 0), note = `${r[e.label]}|${num(r[e.value], u)} (${num(share * 100, '%')})`;
+    out += box(a, 22, b - a, top - 22, t, note) + marks(a, b, 22, 12, pen);
+    // 내려오는 선은 위쪽 항목의 글자를 지나지 않게 그 밑에서 시작한다
+    pins += line(b, Math.max(top, ...said.filter(p => b > p[0] - 3 && b < p[1] + 3).map(p => p[2])), b, y + bh - 7, on ? K.red : K.edge, 1, '2 4');
+    out += box(a, y, b - a, bh, t, note) + marks(a, b, y, 11, pen);
+    const inside = b - a > textWidth(pct, on ? 26 : 17, 800) + 16, right = w - b >= a, x = right ? b + 14 : a - 14, at = right ? 'start' : 'end', room = (right ? w - b : a) - 16, tightRow = room < 46, big = inside ? '' : pct + ' ', name = wrap(r[e.label], room, 14, 800, 1)[0], amount = num(r[e.value], u);
+    if (inside) out += text((a + b) / 2, y + bh / 2 + 4, pct, { size: on ? 26 : 17, weight: 800, at: 'middle', fill: pen, halo: t === 'hatch' });
+    // 마디가 자를 거의 다 채우면 옆에 자리가 없으므로 마디 안에 적는다
+    if (tightRow) out += text(a + 12, y + bh / 2 + 4, wrap(`${r[e.label]} ${amount}`, (b - a) / 2 - 50, 13, 700, 2), { size: 13, weight: 700, fill: pen, halo: t === 'hatch' });
+    else out += text(x, y + bh / 2 - 9, name, { size: 14, weight: on ? 800 : 700, at }) + text(x, y + bh / 2 + 9, big + amount, { size: 13, weight: 500, at, fill: K.sub }), (tw => said.push([right ? x : x - tw, right ? x + tw : x, y + bh / 2 + 18]))(Math.max(textWidth(name, 14, 800), textWidth(big + amount, 13, 500)));
+    if (i < rows.length - 1) { const next = y0 + step * (i + 1) + (step - bh) / 2; pins += line(b, y + bh - 7, b, next + 7, K.ink, 3) + [y + bh - 7, next + 7].map(q => `<circle cx="${b.toFixed(1)}" cy="${q.toFixed(1)}" r="4.5" fill="${K.paper}" stroke="${K.ink}" stroke-width="1.6"/>`).join(''); }
+  });
+  return out + pins;
+}
+
+/** 와플. 백 칸짜리 벽에서 결론이 아닌 벽돌을 빼내 옆에 따로 쌓는다. 벽의 구멍과 옆의 벽돌 수가 같다. */
+export function waffle(c) {
+  c = { ...c, rows: parts(c, c.e.value, c.e.label) };
+  const { w, h, e, u } = c, rows = [...c.rows].sort((a, b) => hot(c, b[e.label]) - hot(c, a[e.label])), all = total(rows.map(r => r[e.value])), tone = tones(c, rows.map(r => r[e.label])), tall = w < 480, size = tall ? Math.min(w * .7, h * .52) : Math.min(h - 6, w * .46), gapY = size * .035, cell = (size - gapY) / 10, x0 = tall ? (w - size - 40) / 2 + 40 : 42, y0 = 3;
+  const exact = rows.map(r => r[e.value] / all * 100), count = exact.map(v => Math.floor(v + 1e-9)), order = exact.map((v, i) => [v - count[i], i]).sort((a, b) => b[0] - a[0]);
+  for (let k = 0, left = 100 - total(count); k < left; k++) count[order[k][1]]++;
+  const lead = rows[0], stay = r => r === lead || hot(c, r[e.label]), cells = rows.flatMap((r, i) => Array(count[i]).fill(r)), digits = exact.every(v => Math.abs(v - Math.round(v)) < .05) ? 0 : 1, none = rows.filter((_, i) => !count[i]), X = i => x0 + (i % 10) * cell + (i % 10 > 4 ? gapY : 0), Y = k => y0 + size - k * cell - (k > 5 ? gapY : 0), share = num(exact[0], '%', digits), away = rows.map((r, i) => ({ r, n: count[i], v: exact[i] })).filter(q => !stay(q.r));
+  if (none.length) c.key(['none', `칸을 채우지 못한 1% 미만: ${none.map(r => r[e.label]).join(', ')}`]);
+  if (away.length) c.key(['none', `벽에서 빠진 칸. 빼낸 벽돌은 ${tall ? '아래' : '오른쪽'}에 쌓음`]);
+  // 칸은 왼쪽 아래에서 시작해 한 줄에 열 개씩 올라간다
+  let out = cells.map((r, i) => { const [a, b, s] = [X(i) + 1.5, Y(Math.floor(i / 10) + 1) + 1.5, cell - 3], say = `${r[e.label]}|${num(r[e.value], u)}`; return stay(r) ? box(a, b, s, s, tone[r[e.label]], say) : `<rect x="${(a + 1).toFixed(1)}" y="${(b + 1).toFixed(1)}" width="${(s - 2).toFixed(1)}" height="${(s - 2).toFixed(1)}" fill="${K.paper}" stroke="${K.cross}" stroke-dasharray="3 3"${tip(say)}/>`; }).join('');
+  out += line(x0 - 7, Y(0), x0 - 7, Y(10), K.ink, 1.6) + Array.from({ length: 11 }, (_, k) => line(x0 - 7, Y(k), x0 - (k % 5 ? 13 : 18), Y(k), K.ink, k % 5 ? 1 : 1.6) + (k % 5 || (k * 10 - exact[0]) ** 2 < 60 ? '' : text(x0 - 21, Math.min(Y(k), y0 + size - 5) + (k === 10 ? 5 : 0), k * 10, { size: 12, at: 'end', fill: K.sub }))).join('');
+  // 1%가 안 되는 결론은 첫 칸을 그 몫만큼만 채운다
+  if (!count[0] && exact[0] > 0) out += box(X(0) + 1.5, Y(0) - 1.5 - (cell - 3) * Math.max(.12, exact[0]), cell - 3, (cell - 3) * Math.max(.12, exact[0]), 'red', `${lead[e.label]}|${num(lead[e.value], u)}`);
+  const top = Y(Math.floor(exact[0] / 10)) - (exact[0] % 10) / 10 * cell;
+  out += `<rect x="${(x0 - 11).toFixed(1)}" y="${top.toFixed(1)}" width="8" height="${(Y(0) - top).toFixed(1)}" fill="${K.red}"/>` + text(x0 - 16, Math.max(8, top), num(exact[0], '', 0), { size: 15, weight: 800, at: 'end', fill: K.red });
+  const lx = tall ? 0 : x0 + size + 44, side = w - lx, big = num(lead[e.value], u), y1 = tall ? size + 54 : h * .4, per = tall ? 20 : 10, given = u === '%' && part(c, 1, all) === 1;
+  out += tall ? text(0, size + 30, `${lead[e.label]} ${share}`, { size: 15, weight: 700 }) + text(w, size + 30, given ? '' : big, { size: 20, weight: 800, at: 'end', fill: K.red }) : text(lx, h * .07, wrap(`${lead[e.label]} ${share}`, side, 16, 700, 1), { size: 16, weight: 700 }) + text(lx, h * .22, big, { size: Math.min(72, w * .1, side / textWidth(big, 100, 800) * 96), weight: 800, fill: K.red });
+  if (tall) c.room(size + 60 + total(away.map(q => 28 + Math.ceil(q.n / per) * 14)));
+  const lines = total(away.map(q => Math.ceil(q.n / per))) || 1, s = Math.max(5, Math.min(cell, side / (per + .5), (h - y1 - away.length * 28) / lines));
+  let y = y1;
+  away.forEach(({ r, n, v }) => {
+    const say = `${num(v, '%', digits)}${given ? '' : `, ${num(r[e.value], u)}`}`;
+    out += text(lx, y + 8, wrap(r[e.label], side - textWidth(say, 14, 700) - 10, 14, 600, 1), { size: 14, weight: 600 }) + text(lx + side, y + 8, say, { size: 14, weight: 700, at: 'end' });
+    out += Array.from({ length: n }, (_, i) => box(lx + (i % per) * s + (i % 10 > 4 ? 2 : 0) + 1, y + 20 + Math.floor(i / per) * s, s - 2.5, s - 2.5, tone[r[e.label]], `${r[e.label]}|${num(r[e.value], u)}`)).join('');
+    y += 28 + Math.ceil(n / per) * s;
+  });
+  return out;
+}
+
+/** 마리메코. 굵기는 묶음의 크기, 길이는 묶음 안의 구성비다. 좁은 화면에서는 가로로 눕힌다. */
+export function marimekko(c) {
+  const { w, h, e, u } = c, open = c.rows.filter(r => r[c.e.value] == null).map(r => r[c.e.x]), some = parts(c, e.value, e.x, '. 그 묶음은 빼고 나머지로만 비율을 냄'), rows = some.filter(r => !open.includes(r[e.x])), xs = uniq(rows.map(r => r[e.x])), ss = uniq(rows.map(r => r[e.series])).sort((a, b) => hot(c, b) - hot(c, a)), tone = tones(c, ss), find = (x, s) => rows.find(r => r[e.x] === x && r[e.series] === s)?.[e.value] ?? 0;
+  const tall = w < 480, sums = xs.map(x => total(ss.map(s => find(x, s)))), all = total(sums), long = (tall ? h : w) - (xs.length - 1) * 4, name = (x, i) => wrap(x, Math.max(sums[i] / all * long, 30), 13, 700, 2), side = tall ? Math.max(...xs.map(n => textWidth(n, 13, 700))) + 44 : 0, top = tall ? 0 : xs.some((x, i) => name(x, i).length > 1) ? 62 : 42;
+  if (!xs.length) throw new Error('모든 묶음에 빈 값이 있어 비율을 낼 수 없습니다. 묶은 막대 차트를 쓰세요.');
+  // 결론 계열의 전체 평균에 노란 자를 대고, 평균을 넘은 몫만 빨갛게 남긴다
+  const avg = hot(c, ss[0]) && xs.length > 1 ? total(xs.map(x => find(x, ss[0]))) / all : null;
+  if (avg != null) ss.slice(1).forEach((s, k) => { tone[s] = ['hatch', 'sand', 'ink', 'paper'][k % 4]; });
+  c.key(...ss.map((s, k) => [avg != null && !k ? 'rose' : tone[s], s]), avg != null && ['red', '전체 평균보다 높은 몫'], avg != null && ['line-gold', `전체 평균 ${num(avg * 100, '%', 0)}`]);
+  let at = 0, out = '', heads = [], over = '';
+  const line80 = avg == null ? null : tall ? side + avg * (w - side) : h - avg * (h - top);
+  xs.forEach((n, i) => {
+    const thick = sums[i] / all * long, pct = num(sums[i] / all * 100, '%', sums[i] / all < .01 ? 1 : 0);
+    out += tall ? text(0, at + thick / 2, n, { weight: 700 }) + text(side - 8, at + thick / 2, pct, { weight: 800, at: 'end' }) : (heads.push({ x: at + thick / 2, w: Math.max(...name(n, i).map(s => textWidth(s, 13, 700))), s: name(n, i) }), text(at + thick / 2, top - 14, pct, { weight: 800, at: 'middle' }));
+    let base = tall ? side : h;
+    ss.forEach(s => {
+      const v = find(n, s), share = sums[i] ? v / sums[i] : 0, len = share * (tall ? w - side : h - top), t = tone[s], x = tall ? base : at, y = tall ? at : base - len, bw = tall ? len : thick, bh = tall ? thick : len;
+      base += tall ? len : -len;
+      const soft = avg != null && s === ss[0], cut = soft ? Math.max(0, share - avg) * (tall ? w - side : h - top) : 0;
+      if (v) out += box(x, y, bw, bh, soft ? 'rose' : t, `${n} ${s}|${num(v, u)} (${num(share * 100, '%', 0)})`) + (soft && (tall ? bh > 34 : bw > 52) ? line(tall ? x + 1 : x + 2.5, tall ? y + bh - 2.5 : y + 1, tall ? x + bw - 1 : x + 2.5, tall ? y + bh - 2.5 : y + bh - 1, K.red, 5) : '') + (cut ? (over += box(tall ? x + bw - cut : x, y, tall ? cut : bw, tall ? bh : cut, 'red', `${n} ${s}|평균보다 ${gap((share - avg) * 100, '%', 1)}`) + ((t, tw = textWidth(t, 13, 700), Y = h - Math.min(bh, avg * (h - top)) / 2) => tall || cut <= 5 ? '' : bw / 2 - 28 > tw ? text(x + bw / 2 + 24, Y, t, { size: 13, weight: 700 }) : bw > tw + 14 && avg * (h - top) > 64 ? text(x + bw / 2, Y + 19, t, { size: 13, weight: 700, at: 'middle' }) : '')(`평균보다 ${gap(Math.round((share - avg) * 1000) / 10, '%')}`), '') : '') + (soft ? (tall ? bw : bh) > 15 && bw > 24 ? text(tall ? x + Math.min(bw, avg * (w - side)) / 2 : x + bw / 2, tall ? y + bh / 2 : h - Math.min(bh, avg * (h - top)) / 2, num(share * 100, '%', 0), { size: bw > 34 ? 15 : 12, weight: 800, at: 'middle' }) : '' : bw > (avg != null && !tall ? 60 : 24) && bh > 13 ? text(tall && line80 != null && Math.abs(x + bw / 2 - line80) < 21 && bw > 50 ? line80 + 23 : x + bw / 2, !tall && line80 != null && Math.abs(y + bh / 2 - line80) < 12 && bh > 34 ? line80 - 14 : y + bh / 2, num(share * 100, '%', 0), { size: bw > 30 && bh > 15 ? 13 : 12, weight: t === 'red' ? 800 : 500, at: 'middle', fill: t === 'red' ? 'var(--sc-on-red)' : t === 'ink' ? K.paper : K.ink, halo: t === 'hatch' }) : '');
+    });
+    at += thick + 4;
+  });
+  apart(heads, 0, w, 6).forEach(p => { out += text(p.x, top > 50 ? 17 : 9, p.s, { weight: 700, at: 'middle' }); });
+  if (avg != null) { const q = tall ? side + avg * (w - side) : h - avg * (h - top); out += tall ? ruler(q, 0, q, h, '') : ruler(0, q, w, q, ''); out += over; }
+  return out + (tall ? line(side, 0, side, h, K.ink, 2) : line(0, h, w, h, K.ink, 2));
+}
+
+/** 민감도. 요인마다 나쁠 때와 좋을 때의 결과를 기준값 양쪽으로 펼치고, 폭이 큰 순서로 세운다. */
+export function tornado(c) {
+  const { w, h, e, u } = c, base = c.o.base;
+  if (base == null) throw new Error('기준 결과가 없습니다. options.base에 숫자로 적어 주세요.');
+  // 어느 열에 적었든 기준보다 낮은 값은 왼쪽, 높은 값은 오른쪽에 놓는다
+  const rows = c.rows.map(r => { const v = [r[e.low], r[e.high]].filter(q => q != null); return { n: r[e.label], range: r[e.range], v, lo: Math.min(base, ...v), hi: Math.max(base, ...v), lost: v.length < 2, miss: r[e.low] == null ? -1 : 1 }; }).sort((a, b) => a.lost - b.lost || (b.hi - b.lo) - (a.hi - a.lo)), all = rows.flatMap(r => [r.lo, r.hi]), left = Math.min(w * .3, Math.max(...rows.map(r => textWidth(r.n, 14, 700))) + 14), flat = r => !r.lost && (r.v.every(q => q < base) || r.v.every(q => q > base)), fs = w < 480 ? 12 : 14, pair = r => `${num(Math.min(...r.v))}~${num(Math.max(...r.v))}`, room = Math.max(...rows.map(r => flat(r) ? textWidth(pair(r), fs, 800) : Math.max(...r.v.map(v => textWidth(num(v), fs, 800)), 0)), rows.some(r => r.lost) ? 56 : 0) + 12;
+  c.room(28 + rows.length * (rows.some(r => r.range) ? 38 : 30));
+  const x = scale(Math.min(...all), Math.max(...all), left + room, w - room), top = 28, step = (h - top) / rows.length, bh = Math.min(38, step * .66), marks = ticks(Math.min(...all), Math.max(...all), 6);
+  // 결론 요인은 기준에서 벗어난 폭을 적고, 2위 요인보다 더 벗어난 몫만 진하게 남긴다
+  const main = rows.find(r => hot(c, r.n)), down = main && (c.o.side ? c.o.side === 'low' : base - main.lo >= (main.hi - base) * .75), reach = r => down ? base - r.lo : r.hi - base, next = main && [...rows].filter(r => r !== main).sort((a, b) => reach(b) - reach(a))[0], over = next && reach(next) > 0 && reach(main) > reach(next), edge = main && (down ? main.lo : main.hi), mark = over ? down ? next.lo : next.hi : base;
+  const ins = w < 480 ? 12 : 14, roomy = v => v !== base && Math.abs(x(v) - x(base)) > textWidth(gap(v - base), ins, 800) + 12;
+  c.key(['hatch', '기준보다 줄어듦'], ['sand', '기준보다 늘어남'], main && ['red', over ? `2위 ${next.n}보다 더 ${down ? '줄어드는' : '늘어나는'} 몫` : `${main.n}, 기준보다 ${gap(edge - base, u)}`]);
+  if (rows.some(r => r.v.some(v => roomy(v)))) c.key(['note', '막대 안은 기준과의 차이, 밖은 결과']);
+  [['낮음', -1], ['높음', 1]].forEach(([s, d]) => { const l = rows.filter(r => flat(r) && Math.sign(r.v[0] - base) === d).map(r => r.n); if (l.length) c.key(['note', `두 경우 모두 기준보다 ${s}: ${l.slice(0, 3).join(', ')}${l.length > 3 ? ` 외 ${l.length - 3}개` : ''}`]); });
+  return rows.map((r, i) => {
+    const y = top + step * (i + .5), on = r === main, same = flat(r), end = (v, d) => { return text(x(v) + d * 7, y, same ? pair(r) : num(v), { size: fs, weight: on && (d < 0) === down ? 800 : 500, halo: true, at: d < 0 ? 'end' : 'start' }); };
+    const side = (v, d) => { if (v === base) return ''; const red = on && (d < 0) === down, s = gap(v - base), fit = roomy(v), lines = fit ? [] : marks; return ruled(x, base, v, y - bh / 2, bh, red ? over ? 'rose' : 'red' : d < 0 ? 'hatch' : 'sand', `${r.n}|${num(v, u)}, 기준보다 ${gap(v - base, u)}`, lines) + (red && over ? ruled(x, mark, v, y - bh / 2, bh, 'red', `${next.n}보다 더|${gap(v - mark, u)}`, []) : '') + (fit ? ((X, o) => d < 0 && !red ? plate(X, y, s, o) : text(X, y, s, o))(x(red && over && Math.abs(x(mark) - x(base)) > textWidth(s, ins, 800) + 8 ? (base + mark) / 2 : (base + v) / 2), { size: ins, weight: red ? 800 : 600, at: 'middle', fill: red ? over ? K.ink : 'var(--sc-on-red)' : K.ink }) : '') + end(v, d); };
+    return text(left - 8, y, r.range ? [...wrap(r.n, left - 10, 13, 700, 1), r.range] : wrap(r.n, left - 10, 14, 700), { size: r.range ? 13 : 14, weight: on ? 800 : 600, at: 'end' }) + side(r.lo, -1) + side(r.hi, 1) + (same ? line(x(r.v[0] < base ? Math.max(...r.v) : Math.min(...r.v)), y - bh / 2, x(r.v[0] < base ? Math.max(...r.v) : Math.min(...r.v)), y + bh / 2, K.ink, 2) : '') + (r.lost ? r.v.length ? text(x(base) + (r.v[0] < base ? 9 : -9), y, '자료 없음', { size: 13, at: r.v[0] < base ? 'start' : 'end', fill: K.sub }) : text(x(base) + 9, y, '자료 없음', { size: 13, fill: K.sub }) : '');
+  }).join('') + (over ? (k => line(x(mark), top + step * (rows.indexOf(main) + .5) + bh / 2, x(mark), top + step * (k + .5) - bh / 2, K.red, 1.5, '4 3'))(rows.indexOf(next)) : '') + ruler(x(base), top, x(base), h, `기준 ${num(base, u)}`, w);
+}
+
+/** 불릿. 목표를 100%로 맞춘 축에서 달성률을 견주고, 옆에서는 남고 모자란 금액을 이어 붙여 전체의 모자란 금액이 어디서 나왔는지 보인다. */
+export function bullet(c) {
+  const { w, h, rows, e, u } = c, rate = r => r[e.value] == null || r[e.value] < 0 || !(r[e.target] > 0) ? null : r[e.value] / r[e.target] * 100, rates = rows.map(rate).filter(v => v != null), left = Math.min(w * .3, Math.max(...rows.map(r => textWidth(r[e.label], 14, 700))) + 14), bare = rows.filter(r => !r[e.sum] && r[e.target] == null && r[e.value] != null), sum = rows.find(r => r[e.sum]), diff = r => minus(r[e.value], r[e.target]);
+  if (sum && bare.length && Math.abs(total(rows.filter(r => !r[e.sum]).map(r => r[e.value])) - sum[e.value]) < 1e-6 * Math.abs(sum[e.value]) + 1e-9) c.key(['none', `${sum[e.label]} 실적에 목표 없는 ${bare.map(r => r[e.label]).join(', ')} 포함`]);
+  c.key((rates.some(v => v < 99.95) || rows.some(r => r[e.value] < 0 && r[e.target] > 0)) && ['hatch', '목표까지 모자란 만큼'], rows.some(r => r[e.value] < 0) && ['note', '적자는 달성률 대신 모자란 금액만 적음']);
+  let notes = '';
+  if (w < 480) c.room(28 + rows.length * (rows.some(r => wrap(r[e.label], left - 12, 14, 700).length > 1) ? 50 : 38));
+  // 넓은 화면에서는 금액 차이를 차례로 이어 붙인다. 합계 줄이 있으면 마지막 자리가 전체의 차이와 만난다.
+  const known = rows.filter(r => diff(r) != null), chain = sum && diff(sum) != null && Math.abs(total(known.filter(r => !r[e.sum]).map(diff)) - diff(sum)) < Math.abs(diff(sum)) * .001 + 1e-9, side = w >= 600 && known.length ? 176 : 0, end = side ? w - side - 24 : w, ends = [0], top = 28, step = (h - top) / rows.length;
+  if (side) { let run = 0; known.forEach(r => { if (chain && !r[e.sum]) run += diff(r); ends.push(chain && !r[e.sum] ? run : diff(r)); }); }
+  // 행이 많아 얇아지면 실적과 목표를 막대 위가 아니라 막대 오른쪽의 칸에 적는다
+  const said = r => { const aim = r[e.target] > 0; return `${r[e.value] == null ? '실적 자료 없음' : num(r[e.value], aim ? '' : u)} / ${aim ? num(r[e.target], u) : r[e.target] == null ? '목표 없음' : `목표 ${num(r[e.target], u)}`}`; };
+  const rest = r => rate(r) != null ? percent(rate(r)) : r[e.target] < 0 && r[e.value] != null ? `${w < 480 ? '' : '목표보다 '}${gap(r[e.value] - r[e.target], u)}` : r[e.value] < 0 ? '적자' : r[e.target] == null || r[e.value] == null ? '달성률 없음' : '계산 안 함';
+  const tight = step < 34, tail = tight ? Math.max(48, ...rows.map(r => rate(r) != null ? textWidth(rest(r), 14, 800) : textWidth(rest(r), 12, 500))) + 14 : 62, column = tight ? Math.max(...rows.map(r => textWidth(said(r), 12, 500))) + 16 : 0, listed = tight && end - tail - column - left > 80, gapW = tight ? Math.max(0, ...known.map(r => textWidth(gap(diff(r)), 12, 800))) + 10 : 8;
+  const z = scale(Math.min(...ends), Math.max(...ends), w - side + 8, w - gapW);
+  const x = scale(0, Math.max(110, ...rates), left, end - tail - (listed ? column : 0)), bh = Math.min(30, step * (tight ? .58 : .4)), drop = tight ? 0 : 8, marks = [20, 40, 60, 80];
+  let run = 0;
+  const owed = r => { const v = diff(r); if (!side || v == null) return ''; const own = r[e.sum] || !chain, a = own ? 0 : run, b = own ? v : run + v, i = rows.indexOf(r), j = rows.findIndex((q, k) => k > i && diff(q) != null), y = top + step * (i + .5) + drop, s = gap(v), tw = textWidth(s, 14, 800), on = hot(c, r[e.label]); if (!own) run = b; const half = (z(a) + z(b)) / 2, zero = z(0), m = Math.max(w - side + tw / 2, Math.min(w - tw / 2, Math.abs(half - zero) < tw / 2 + 4 ? zero + (half < zero ? -1 : 1) * (tw / 2 + 5) : half)); return ruled(z, a, b, y - bh / 2, bh, on ? 'red' : r[e.sum] ? 'ink' : v < 0 ? 'hatch' : 'sand', `${r[e.label]} 목표와의 차이|${gap(v, u)}`, []) + (tight ? text(w, y, s, { size: 12, weight: 800, at: 'end', fill: on ? K.red : K.ink }) : text(m, y - bh / 2 - 11, s, { size: 14, weight: 800, at: 'middle', fill: on ? K.red : K.ink, halo: true })) + (chain && !r[e.sum] && j > 0 ? line(z(b), y + bh / 2, z(b), y + step * (j - i) - bh / 2, K.ink, 1.2, '3 3') : ''); };
+  const shown = new Set(), draw = rows.map((r, i) => {
+    const y = top + step * (i + .5) + drop, on = hot(c, r[e.label]), p = rate(r), aim = r[e.target] > 0;
+    const say = said(r), red = r[e.value] < 0;
+    const sx = Math.max(0, Math.min(left + 4, end - textWidth(say, 13, 500)));
+    if (tight) notes += listed ? text(end - tail + 2, y, say, { size: 12, at: 'end', fill: K.sub }) : '';
+    else notes += (x(100) > sx - 6 && x(100) < sx + textWidth(say, 13, 500) + 6 ? plate : text)(sx, y - bh / 2 - 11, say, { size: 13, fill: K.sub, halo: true });
+    return text(left - 10, y, wrap(r[e.label], left - 12, tight ? 12 : 14, 700, tight ? 1 : 2), { size: tight ? 12 : 14, weight: on ? 800 : 600, at: 'end' })
+      + (aim ? box(x(0), y - bh / 2, x(100) - x(0), bh, red || p != null && p < 99.95 ? 'hatch' : 'paper') + (lack => !side && !tight && x(100) - x(Math.max(0, p)) > textWidth(lack, 13, 800) + 14 && (red || p != null) ? (shown.add(r), plate((x(Math.max(0, p)) + x(100)) / 2 - 1, y, lack, { size: 13, weight: 800, at: 'middle', fill: on ? K.red : K.ink })) : '')(gap(r[e.value] - r[e.target], u)) : '') + (p == null ? text(end, y, rest(r), { size: 12, at: 'end', fill: K.sub }) : ruled(x, 0, p, y - bh / 2, bh, on ? 'red' : r[e.sum] ? 'ink' : 'sand', `${r[e.label]}|${num(r[e.value], u)}, 목표의 ${percent(p)}`, marks) + text(end, y, percent(p), { size: tight ? 14 : 18, weight: 800, at: 'end' })) + owed(r);
+  }).join(''), hid = side ? [] : rows.filter(r => r[e.target] > 0 && r[e.value] != null && r[e.value] / r[e.target] < .9995 && !shown.has(r));
+  if (hid.length) c.key(['note', `모자란 금액: ${hid.slice(0, 4).map(r => `${r[e.label]} ${gap(r[e.value] - r[e.target], u)}`).join(', ')}${hid.length > 4 ? ` 외 ${hid.length - 4}곳` : ''}`]);
+  return (side ? line(z(0), top, z(0), h, K.ink, 2) : '') + draw + ruler(x(100), top, x(100), h, '목표 100%', w) + notes + line(x(0), top, x(0), h, K.ink, 2) + (side ? text(w, 9, wrap(`목표와의 차이${u.trim() ? `(${u.trim()})` : ''}`, side, 12, 700, 1), { size: 12, weight: 700, at: 'end', fill: K.sub }) : '');
+}
+
+/** 게이지. 긴 자 위에 지금 위치와 계획 위치를 함께 댄다. 값이 끝을 넘으면 자를 늘린다. */
+export function gauge(c) {
+  const { w, h, e, u } = c, r = c.rows[0], v = r[e.value], plan = r[e.target], label = c.o.targetLabel ?? '계획', big = Math.max(v ?? 0, plan ?? 0), max = big > (c.o.max ?? 100) ? ticks(0, big * 1.12, 5).at(-1) + (t => t[1] - t[0])(ticks(0, big * 1.12, 5)) : c.o.max ?? 100, x = scale(0, max, 6, w - 6), band = Math.min(110, h * .3), y = h - band - 44, off = gap(minus(v, plan), u), ds = Math.min(34, w * .44 / textWidth(off, 100, 800) * 100), fs = Math.min(86, w * .17, h * .24, (plan == null ? w * .62 : w - 20 - Math.max(textWidth(off, ds, 800), 84)) / textWidth(num(v, u), 100, 800) * 100), say = (y - 34) / 2;
+  let out = text(0, say, num(v, v == null ? '' : u), { size: v == null ? fs * .5 : fs, weight: 800, fill: v == null ? K.sub : plan == null ? K.red : K.ink });
+  out += plan == null ? text(w, say, `${label} 자료 없음`, { fill: K.sub, at: 'end' }) : text(w, say - 24, `${josa(label, '과', '와')}의 차이`, { fill: K.sub, at: 'end' }) + text(w, say + 10, off, { size: ds, weight: 800, at: 'end', fill: K.red });
+  out += box(x(0), y, x(max) - x(0), band, 'paper') + (v != null && plan > v ? box(x(Math.max(0, v)), y, x(plan) - x(Math.max(0, v)), band, 'red', `${label}까지|${num(plan - v, u === '%' ? '%p' : u)}`) : '') + (v > 0 ? box(x(0), y, x(v) - x(0), band, plan == null ? 'red' : 'sand', `${r[e.label] ?? '실적'}|${num(v, u)}`) + (plan != null && plan >= 0 && v > plan ? box(x(plan), y, x(v) - x(plan), band, 'red', `${label}보다 더|${gap(v - plan, u)}`) : '') : '');
+  if (v != null && plan != null && v !== plan) c.key(['sand', r[e.label] ?? '실적'], ['red', v < plan ? `${label}까지 모자란 몫` : `${label}보다 더 한 몫`]);
+  // 100%를 넘는 자에는 100% 자리를 꼭 적고 굵게 긋는다
+  const part = u === '%' && max > 100 ? [20, 25, 50, 100, 200, 500].find(s => max / s <= (w < 480 ? 4 : 7)) ?? max / 5 : null;
+  if (part) { for (let t = 0; t < max - 1e-6; t += part / 5) { const p = x(t), long = Math.abs(t / part - Math.round(t / part)) < 1e-6, on = v != null && (plan == null ? t < v : t > Math.min(v, plan) && t < Math.max(v, plan)); out += line(p, y, p, Math.abs(t - 100) < 1e-6 ? y + band : y + (long ? 20 : 9), on ? 'var(--sc-on-red)' : K.ink, Math.abs(t - 100) < 1e-6 ? 2.5 : long ? 1.6 : 1); } }
+  else for (let i = 0; i <= 50; i++) { const p = x(max * i / 50), long = i % 5 ? 9 : 20, at50 = max * i / 50, on = v != null && (plan == null ? at50 < v : at50 > Math.min(v, plan) && at50 < Math.max(v, plan)); if (i % 50) out += line(p, y, p, y + long, on ? 'var(--sc-on-red)' : K.ink, i % 5 ? 1 : 1.6); }
+  if (v < 0) out += text(x(0) + 10, y + band / 2, '0보다 작아 막대를 그리지 않음', { fill: K.sub });
+  out += tickText(part ? Array.from({ length: Math.floor(max / part + 1e-6) + 1 }, (_, i) => i * part) : [0, .2, .4, .6, .8, 1].map(k => max * k), x, y + band + 16, t => num(t, u), w);
+  return out + (plan != null ? ruler(x(plan), y - 14, x(plan), y + band, `${label} ${num(plan, u)}`, w) : '');
+}
+
+/** 지표 표. 단위가 다른 지표들을 목표와의 차이(%)라는 자 하나에 올려 견준다. 오른쪽이 목표보다 나은 쪽이다. 나빠진 지표만 빨갛다. 마지막 값이 비면 값이 있는 마지막 때를 기준으로 적는다. */
+export function scoreTable(c) {
+  const { w, h, rows, e } = c, names = uniq(rows.map(r => r[e.label])), tall = w < 480, top = 26, step = (h - top) / names.length, trend = c.o.trendLabel ?? '흐름';
+  if (tall) c.room(top + names.length * 48);
+  const at = tall ? { name: 0, now: w * .58, move: w * .58, x0: w * .68, x1: w - 6 } : { name: 0, x0: w * .19, x1: w * .38, now: w * .54, move: w * .68, goal: w, g0: w * .72 };
+  // 목표보다 나은 쪽을 오른쪽에 둔다. 낮을수록 좋은 지표는 방향을 뒤집는다.
+  const miles = tall ? {} : Object.fromEntries(names.map(n => { const own = rows.filter(r => r[e.label] === n), q = own.filter(r => r[e.value] != null).at(-1)?.[e.value], g = own.map(r => r[e.target]).filter(v => v != null).at(-1); return [n, q == null || !g ? null : (q - g) / Math.abs(g) * 100 * (c.o.metrics?.[n]?.better === 'down' ? -1 : 1)]; })), reach = Math.max(5, ...Object.values(miles).map(v => Math.min(100, Math.abs(v ?? 0)))), gx = scale(-reach, reach, at.g0 + 4, w - 4), gm = tall ? 0 : gx(0);
+  const axis = timeAxis(rows.map(r => r[e.x])), holes = names.some(n => { const have = rows.filter(r => r[e.label] === n && r[e.value] != null).length; return have && have < axis.xs.length; }), low = tall && step < 48;
+  let out = (tall ? [['지표', at.name, 'start'], ['지금과 변화', at.now, 'end'], [trend, at.x1, 'end']] : [['지표', at.name, 'start'], [trend, (at.x0 + at.x1) / 2, 'middle'], ['지금', at.now, 'end'], ['변화', at.move, 'end'], ['목표에 못 미침', gm - 8, 'end'], ['넘김', gm + 8, 'start']]).map(([s, x, a]) => text(x, 9, s, { size: 12, weight: 700, at: a, fill: K.sub })).join('') + line(0, top - 4, w, top - 4, K.ink, 2);
+  names.forEach((n, i) => {
+    const own = rows.filter(r => r[e.label] === n), list = axis.xs.map(x => own.find(r => r[e.x] === x) ?? { [e.x]: x }), m = c.o.metrics?.[n] ?? {}, u = m.unit ?? '', v = list.map(r => r[e.value]), y = top + step * (i + .5), known = v.map((q, k) => q == null ? -1 : k).filter(k => k >= 0), goal = list.map(r => r[e.target]).filter(q => q != null).at(-1);
+    out += text(at.name, y, wrap(n, tall ? w * .28 : w * .19, 15, 700), { size: 15, weight: 700 }) + line(0, top + step * (i + 1), w, top + step * (i + 1), K.cross);
+    if (!known.length) { out += text(at.now, y, '자료 없음', { at: 'end', fill: K.sub }); return; }
+    const end = known.at(-1), first = v[known[0]], now = v[end], d = now - first, worse = (m.better === 'down' ? d : -d) > 0, picked = c.o.highlight == null || hot(c, n), bad = worse && picked, late = end < v.length - 1 ? `${shortDate(list[end][e.x])} 기준` : '';
+    const range = [...known.map(k => v[k]), ...(goal == null ? [] : [goal])], sy = scale(Math.min(...range), Math.max(...range), y + step * .26, y - step * .26), sx = k => at.x0 + (at.x1 - at.x0) * (v.length > 1 ? axis.at(k) : 1), met = m.better === 'down' ? now <= goal : now >= goal;
+    const move = known.length < 2 ? '비교 없음' : u === '%' ? gap(d, '%') : first <= 0 || now < 0 ? gap(d, u) : gap(+(d / first * 100).toFixed(1), '%').replace('%p', '%');
+    if (goal != null) out += line(at.x0, sy(goal), at.x1, sy(goal), K.gold, 5);
+    out += trail(v.map((q, k) => [sx(k), q == null ? null : sy(q)]), bad ? K.red : K.ink, bad ? 3 : 2) + `<rect x="${(sx(end) - 4).toFixed(1)}" y="${(sy(now) - 4).toFixed(1)}" width="8" height="8" fill="${bad ? K.red : K.ink}"${tip(`${n}|${num(now, u)}`)}/>`;
+    out += text(at.now, tall ? y - (low ? 8 : 10) : y - (late ? 7 : 0), num(now, u), { size: low ? 14 : tall ? 16 : 20, weight: 800, at: 'end' }) + (late ? tall ? text(at.x1, y + step * .26 + 9, late, { size: 12, at: 'end', fill: K.sub }) : text(at.now, y + 13, late, { size: 12, at: 'end', fill: K.sub }) : '');
+    const ms = low ? 12 : 14, mh = low ? 17 : 24, mw = textWidth(move, ms, 800) + 14, my = tall ? y + (low ? 9 : 12) : y;
+    out += (bad ? box(at.move - mw, my - mh / 2, mw, mh, 'red') : worse ? `<rect x="${(at.move - mw).toFixed(1)}" y="${(my - mh / 2).toFixed(1)}" width="${mw.toFixed(1)}" height="${mh}" fill="none" stroke="${K.red}" stroke-width="1.5"/>` : '') + text(at.move - 7, my, move, { size: ms, weight: bad ? 800 : 600, at: 'end', fill: bad ? 'var(--sc-on-red)' : K.ink });
+    if (!tall) {
+      const m = miles[n], far = m == null ? 0 : Math.max(-reach, Math.min(reach, m)), s = goal == null ? '목표 없음' : `목표 ${num(goal, u)}${m == null ? met ? ', 달성' : ', 미달' : Math.abs(m) < .05 ? ', 딱 맞음' : `, ${num(Math.abs(m), '%', Math.abs(m) < 10 ? 1 : 0)} ${m > 0 ? '나음' : '미달'}`}`, tw = textWidth(s, 12, 600);
+      out += (m == null || !far ? '' : ruled(gx, 0, far, y - 17, 15, bad ? 'red' : m < 0 ? 'hatch' : 'sand', `${n}|${s}`, ticks(-reach, reach, 10))) + text(Math.max(at.g0 + tw / 2 - 4, Math.min(w - tw / 2, gm)), y + 13, wrap(s, w - at.g0 + 4, 12, 600, 1), { size: 12, weight: 600, at: 'middle', fill: goal == null ? K.sub : K.ink, halo: true });
+      out += line(gm, y - 22, gm, y + 2, K.gold, 5) + line(gm, y - 22, gm, y + 2, K.ink, 1.2);
+    }
+  });
+  c.key(rows.some(r => r[e.target] != null) && ['line-gold', '목표'], ['red', c.o.highlight == null ? '나빠진 지표' : `${[].concat(c.o.highlight).join(', ')}, 빨간 테두리도 나빠진 지표`], holes && ['none', '선이 끊긴 곳은 자료 없음']);
+  return out;
+}
+
+/** 손익분기. 매출선이 비용선을 넘는 자리에 깃발을 꽂고, 바닥에는 판매량을 칸으로 잘라 몇 칸이 고정비를 갚고 몇 칸이 이익으로 남는지 보인다. 팔수록 손해면 손익분기 없음으로 적는다. */
+export function breakEven(c) {
+  const { w, h, e, u } = c, r = c.rows[0], [fixed, price, cost] = [r[e.fixed], r[e.price], r[e.variable]], plan = r[e.plan], lost = [e.fixed, e.price, e.variable].filter(k => r[k] == null);
+  if (lost.length) throw new Error(`자료 없음: ${lost.join(', ')}. 이 값이 있어야 손익분기점을 셈할 수 있습니다.`);
+  if ([fixed, price, cost, plan].some(v => v < 0)) throw new Error('고정비, 단가, 변동비, 계획 판매량은 0 이상으로 적어 주세요.');
+  const ok = price > cost, bep = ok ? fixed / (price - cost) : null, max = c.o.max ?? ((Math.max(plan ?? 0, bep ?? 0) || (price ? fixed / price * 2 : 1)) * 1.35), sum = q => fixed + cost * q, most = Math.max(price * max, sum(max));
+  const left = Math.max(46, textWidth(num(ticks(0, most, 4).at(-1)), 12, 500) + 14), x = scale(0, max, left, w - 6), y = scale(0, ok ? Math.max(price * max, fixed) : most, h - (ok ? 58 : 44), 28), base = y(0), xt = ticks(0, max, w < 480 ? 4 : 6), yt = ticks(0, ok ? price * max : most, 4), uq = c.o.quantityUnit ?? '';
+  if (plan == null) c.key(['none', '계획 판매량은 자료 없음']);
+  let out = crosses(xt.map(x), yt.map(y)) + tickText(xt, x, base + 14, t => num(t), w) + yt.map(t => text(left - 8, y(t), num(t), { size: 12, at: 'end', fill: K.sub })).join('') + text(w - 6, ok ? base + 14 : h - 10, ok && x(xt.at(-1)) > w - 6 - textWidth(`판매량(${uq})`, 12, 500) - 14 ? '' : `판매량(${uq})`, { size: 12, at: 'end', fill: K.sub }) + (plan == null || x(plan) > 110 ? text(0, 10, u.trim(), { size: 12, fill: K.sub }) : (c.key(['note', `세로축 단위는 ${u.trim()}`]), ''));
+  out += ok ? shape([[x(0), y(0)], [x(bep), y(price * bep)], [x(0), y(fixed)]], 'hatch', '손실 구간') + shape([[x(bep), y(price * bep)], [x(max), y(price * max)], [x(max), y(sum(max))]], 'rose', '이익 구간') : shape([[x(0), y(0)], [x(max), y(price * max)], [x(max), y(sum(max))], [x(0), y(fixed)]], 'hatch', '손실 구간');
+  out += line(x(0), y(fixed), x(max), y(sum(max)), K.ink, 2.5) + line(x(0), y(0), x(max), y(price * max), K.red, 4) + line(left, y(0), w, y(0), K.ink, 2);
+  if (plan != null) { const left = price * plan - sum(plan), s = `${left < 0 ? '손실' : '이익'} ${num(Math.abs(left), u)}`, tw = textWidth(s, 13, 800); out += ruler(x(plan), 26, x(plan), y(0), `계획 ${num(plan, uq)}`, w) + line(x(plan), y(price * plan), x(plan), y(sum(plan)), K.red, 7) + text(Math.min(x(plan) + 10, w - (x(plan) + 10 + tw > w ? textWidth(num(Math.abs(left), u), 13, 800) : tw)), Math.min(y(0) - 24, y(Math.min(sum(plan), price * plan)) + 30), x(plan) + 10 + tw > w ? s.split(/ (.*)/).slice(0, 2) : s, { weight: 800, halo: true }); }
+  // 한 대가 남기는 돈은 늘 같다. 그래서 같은 크기의 칸으로 고정비를 갚은 칸과 이익으로 남은 칸을 센다.
+  if (ok) {
+    const top = base + 28, tall = 22, step = (q => q[1] - q[0])(ticks(0, max, w < 480 ? 14 : 26)), cut = (a, b) => Array.from({ length: Math.ceil(max / step) }, (_, k) => k * step).filter(q => q > a && q < b), paid = plan == null ? bep : Math.min(plan, bep), far = plan == null ? 0 : plan - bep, spare = `${far > 0 ? '여유' : '부족'} ${num(Math.abs(far), uq)}`, own = `고정비를 갚는 ${num(bep, uq)}`;
+    c.key(['note', `바닥의 한 칸은 ${num(step, uq)}`]);
+    out += (paid > 0 ? ruled(x, 0, paid, top, tall, 'hatch', `고정비를 갚는 몫|${num(paid, uq)}`, cut(0, paid)) : '') + (far > 0 ? ruled(x, bep, plan, top, tall, 'red', `이익으로 남는 몫|${num(far, uq)}, ${num(far * (price - cost), u)}`, cut(bep, plan)) : far < 0 ? `<rect x="${x(plan).toFixed(1)}" y="${top.toFixed(1)}" width="${(x(bep) - x(plan)).toFixed(1)}" height="${tall}" fill="${K.paper}" stroke="${K.red}" stroke-width="1.6" stroke-dasharray="4 3"${tip(`손익분기까지|${spare}`)}/>` : '');
+    const say = far > 0 ? own : `고정비를 갚은 ${num(paid, uq)}`, sw = textWidth(say, 12, 700), edge = x(Math.max(plan ?? 0, bep)) + 9, tw = textWidth(spare, 13, 800);
+    if (paid > 0 && sw + 14 < x(paid) - x(0)) out += plate((x(0) + x(paid)) / 2, top + tall / 2, say, { size: 12, weight: 700, at: 'middle' });
+    if (far) out += edge + tw < w ? text(edge, top + tall / 2, spare, { weight: 800, fill: K.red }) : (c.key([far > 0 ? 'red' : 'note', `손익분기까지 ${spare}`]), '');
+    out += line(x(bep), base + 21, x(bep), top + tall, K.red, 1.6, '3 3');
+  }
+  // 고정비는 두 선 사이에 들어갈 때만 안에 적고, 좁으면 비용선 위로 올린다
+  const said = `고정비 ${num(fixed, u)}`, sw = textWidth(said, 13, 600), q = (sw + 14) / (x(1) - x(0)), [hi, lo, low] = [y(sum(q)), y(price * q), y(fixed)], above = lo - low <= 26, fw = textWidth(`손익분기 ${num(bep ?? 0, uq)}`, 14, 800) + 30, own = w < 480 || (plan != null && x(plan) < x(0) + sw + 24) || (above && ok && x(bep) - fw < x(0) + sw + 14) ? (c.key(['note', said]), '') : text(x(0) + 8, lo - low > 26 ? (lo + low) / 2 : hi - 14, said, { weight: 600, halo: true });
+  out += (k => text(x(max * k), y(sum(max * k)) - 18, '총비용', { weight: 700, at: 'end', halo: true }))(w >= 480 ? .42 : ok && bep < max * .2 ? .6 : .26) + (low => text(low ? x(bep * .5) + 12 : x(max * (ok ? .87 : .52)) - 8, Math.min(y(0) - 14, low ? y(price * bep * .5) + 12 : y(price * max * (ok ? .87 : .52)) + (ok ? -12 : 18)), '매출', { weight: 800, at: low ? 'start' : 'end', halo: true }))(w < 480 && ok && bep > max * .3) + own;
+  return out + (ok ? flag(x(bep), y(price * bep), `손익분기 ${num(bep, uq)}`, w, { left: true, pole: 22 }) : text(left + 14, 52, wrap('손익분기 없음. 하나 팔 때마다 손해가 커집니다.', w - left - 24, 14, 800, 2), { size: 14, weight: 800, fill: K.red, halo: true }));
+}
+
+/** 묶은 막대 위에 따로 놓는 비율 칸. 금액과 비율을 한 축에 겹치지 않고 위아래로 나눠 견준다. */
+export function rateStrip(c, xs, gw, top, h) {
+  const { rows, e, o } = c, of = (x, s) => rows.find(r => r[e.x] === x && r[e.rate] != null && (s == null || r[e.series] === s))?.[e.rate] ?? null, ss = e.series ? uniq(rows.filter(r => r[e.rate] != null).map(r => r[e.series])) : [];
+  // 같은 자리에서 계열마다 비율이 다르면 계열마다 선을 따로 긋는다
+  const split = ss.length > 1 && xs.some(x => new Set(ss.map(s => of(x, s)).filter(v => v != null)).size > 1), sets = split ? ss : [null], u = o.rateUnit ?? '%', known = xs.flatMap(x => sets.map(s => of(x, s))).filter(v => v != null), d = places(known);
+  if (!known.length) return text(0, top + 9, `${o.rateLabel ?? e.rate} 자료 없음`, { size: 12, fill: K.sub });
+  if (split) c.key(['line-ink', `${o.rateLabel ?? e.rate} ${ss.at(-1)}`], ['line-edge', `${o.rateLabel ?? e.rate} ${ss.slice(0, -1).join(', ')}`]);
+  const y = scale(Math.min(...known), Math.max(...known), top + h - (split ? 24 : 12), top + 40);
+  return `<rect x="0" y="${top}" width="${c.w}" height="${h}" fill="${K.sand}" opacity=".35"/>` + text(8, top + 12, o.rateLabel ?? e.rate, { size: 12, weight: 700 }) + sets.map((s, k) => {
+    const last = k === sets.length - 1, v = xs.map(x => of(x, s)), p = v.map((q, i) => [gw * (i + .5), q == null ? null : y(q)]);
+    return trail(p, last ? K.ink : K.edge, last ? 2.5 : 2) + p.map(([a, b], i) => { if (b == null) return last ? text(a, top + h - 14, '자료 없음', { size: 12, at: 'middle', fill: K.sub }) : ''; const on = last && hot(c, xs[i]), rival = split ? sets.filter(q => q !== s).map(q => of(xs[i], q)).filter(q => q != null) : [], under = rival.length && v[i] < Math.max(...rival); return `<rect x="${(a - 5).toFixed(1)}" y="${(b - 5).toFixed(1)}" width="10" height="10" fill="${on ? K.red : last ? K.ink : K.edge}"/>` + text(a, b + (under ? 15 : -15), num(v[i], u, d, true), { size: last ? 13 : 12, weight: on ? 800 : last ? 700 : 500, at: 'middle', halo: true }); }).join('');
+  }).join('');
+}
