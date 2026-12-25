@@ -1,6 +1,6 @@
 ---
 name: slide-library
-description: 슬라이드 라이브러리. (1) 제작: 발표 주제·상황·무드를 말하면 50종 HTML 템플릿 중 톤이 맞는 것을 골라 덱을 만든다. 한국어 카피는 HTML 조립 전에 카피 게이트를 통과시킨다. (2) 추출: PDF·PPT 덱의 색·타이포·레이아웃·카피 규칙을 §1~§10 시스템 프롬프트로 역추출한다. (3) 차트: 데이터와 하고 싶은 말을 받으면 50종 차트 중 맞는 것을 골라 HTML 차트로 그리거나 덱 슬라이드에 넣는다. "슬라이드·발표자료·피치덱·IR 만들어줘", "템플릿 골라줘", 덱 파일 첨부 후 "디자인 추출·복제해줘", "이 데이터로 차트 그려줘", "어떤 차트가 맞아"에 발동한다. 단순 PDF 요약, 슬라이드 아닌 그래픽, 일반 문서에는 쓰지 않는다.
+description: "슬라이드 라이브러리. (1) 제작: 발표 주제·상황·무드를 말하면 50종 HTML 템플릿 중 톤이 맞는 것을 골라 덱을 만든다. 한국어 카피는 HTML 조립 전에 카피 게이트를 통과시킨다. (2) 추출: PDF·PPT 덱의 색·타이포·레이아웃·카피 규칙을 §1~§10 시스템 프롬프트로 역추출한다. (3) 차트: 데이터와 하고 싶은 말을 받으면 50종 차트 중 맞는 것을 골라 HTML 차트로 그리거나 덱 슬라이드에 넣는다. \"슬라이드·발표자료·피치덱·IR 만들어줘\", \"템플릿 골라줘\", 덱 파일 첨부 후 \"디자인 추출·복제해줘\", \"이 데이터로 차트 그려줘\", \"어떤 차트가 맞아\"에 발동한다. 단순 PDF 요약, 슬라이드 아닌 그래픽, 일반 문서에는 쓰지 않는다. Create HTML presentation decks from 50 templates, draw 50 types of charts, or extract reusable design rules from PDF and PowerPoint slides; not for ordinary documents or PDF summaries."
 compatibility: 추출 모드에 한해 PDF(네이티브 읽기 + 페이지 렌더링), PPTX(zip 해제로 테마·색·폰트 직접 조회). 색 샘플링에 Python Pillow, 폰트 조회에 pdffonts 권장(없어도 근사 가능). 선택 모드는 이 저장소의 docs/index.json과 docs/templates/를 사용한다.
 ---
 
