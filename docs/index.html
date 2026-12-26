@@ -1170,7 +1170,7 @@
     new IntersectionObserver(async (es, io) => {
       if (!es.some(e => e.isIntersecting)) return;
       io.disconnect();
-      try { await load('./vendor/slide-charts.js?v=7'); await load('./charts/charts.js?v=7'); } catch (e) { return; }
+      try { await load('./vendor/slide-charts.js?v=11'); await load('./charts/charts.js?v=11'); } catch (e) { return; }
       root.querySelectorAll('.kind').forEach((el, i) => {
         const [key, , id] = KINDS[i], of = window.CHART_LIBRARY.filter(c => c.group === key), c = of.find(x => x.id === id) || of[0];
         el.querySelector('.kind-n').textContent = of.length;
