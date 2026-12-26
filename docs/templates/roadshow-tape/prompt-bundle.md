@@ -1258,7 +1258,7 @@ return w;
     <div><div class="cap">계약과 납입</div><b>2027년 1월 29일(금)</b><p>2월에 베트남 법인 설립 시작</p></div>
     <div><div class="cap">손익분기가 6개월 늦으면</div><b>추가 투자 없이 버팀</b><p>남겨 둔 30억 원 = 월 5억 원 × 6개월</p></div>
   </div>
-  <div class="contact">투자 문의 · 재무 총괄 · ir@chagok.example · 02-0000-0000</div>
+  <div class="contact">투자 문의 · 재무 총괄 · <!--email_off-->ir@chagok.example<!--/email_off--> · 02-0000-0000</div>
 </section>
 
 </div>

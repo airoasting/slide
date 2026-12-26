@@ -858,7 +858,7 @@ return w;
     <li><b>2027.09</b><strong>남부 거점 집행 판단</strong><span>부산권 비중 18% 기준</span></li>
   </ol>
   <p class="late"><b>승인이 한 달 지연되면</b>2027년 반영 매출이 1.4억&nbsp;원 감소함</p>
-  <div class="foot"><p><span>문의: 전략기획실, strategy@haedam.example</span></p></div>
+  <div class="foot"><p><span>문의: 전략기획실, <!--email_off-->strategy@haedam.example<!--/email_off--></span></p></div>
 </section>
 
 <!-- 18 부록. 본문에서 뺀 계산식 -->
