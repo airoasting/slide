@@ -2,10 +2,10 @@
 
 아래 완성 HTML과 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
 
-- 쓰임: 큰 순서로 막대를 붙여 세워, 층 사이의 높이로 순위 간격을 읽는 계단
-- 잘 맞는 경우: 순위와 바로 위와의 차이가 결론일 때 잘 맞습니다. 평균과의 차이가 결론이면 롤리팝 차트를 고릅니다.
+- 쓰임: 큰 순서로 세운 막대에서 하위 항목을 이어 붙여, 모두 더해도 1위에 닿는지 대어 보는 차트
+- 잘 맞는 경우: 1위가 하위 여럿을 합친 것보다 큰지, 순위 사이가 얼마나 벌어졌는지 말할 때 잘 맞습니다. 평균과의 차이가 결론이면 롤리팝 차트를 고릅니다.
 - 맞지 않는 경우: 시간에 따른 흐름이 핵심일 때는 맞지 않습니다. 이때는 라인 차트가 낫습니다.
-- 엑셀 기본 차트와 다른 점: 막대를 붙여 계단으로 세우므로, 층의 높이가 곧 바로 위 순위와의 차이다. 누가 물으면 이대로 답한다.
+- 엑셀 기본 차트와 다른 점: 하위 항목을 끝과 끝을 맞대어 잇고 1위의 끝선을 내려, 몇 개를 더해야 1위가 되는지 눈으로 잰다. 누가 물으면 이대로 답한다.
 
 ## 내 데이터의 모양
 
@@ -21,7 +21,7 @@
 - 부록의 완성 HTML을 옮기고 spec과 head의 title만 내 데이터로 바꾼다. "그리는 코드"와 style은 줄이거나 고치지 않는다(언어는 words와 lang으로 바꾸고, 슬라이드에 넣을 때, 색을 바꿀 때, 음수가 있을 때만 아래 안내대로 바꾼다). 눈금, 비율, 라벨 자리, 화면 크기에 맞춘 배치는 코드가 계산한다.
 - 데이터의 필드 이름을 바꾸면 encoding도 함께 바꾼다. 지금은 label은 매장, value는 매출이다.
 - 단위는 options.unit에 적는다. highlight에는 예시와 같은 종류의 이름(항목이면 항목, 계열이면 계열)을 데이터와 똑같이 적는다. 결론이 전체 합계나 추세라면 거기에 가장 크게 영향을 준 이름을 고른다.
-- 값이 큰 순서로 행을 정렬해서 넣는다. 3~10개를 큰 순서로 넣으면 계단으로 그려지고, 그보다 많거나 기타가 있거나 순서가 다르면 가로 막대로 그려진다. 분기나 연령대처럼 순서가 있는 항목은 그 순서를 지키고 gap을 지운다. gap을 true로 두고 highlight에 1위를 적으면 2위를 넘어선 만큼만 빨갛게 칠하고 차이를 적는다. 1위가 결론이 아니면 gap을 지운다. highlight는 하나가 기본이고, 여럿이 함께 결론이면 배열로 적되 options.highlightLabel에 무엇을 빨갛게 했는지 반드시 적는다. 예: highlightLabel: "올해 새로 연 지점". 범례에 그대로 나온다. 목표처럼 넘었는지 볼 기준이 하나면 options.goal에 값을 적는다. 예: goal: 100. 이름은 options.goalLabel에 적고, 적지 않으면 목표다. 그러면 노란 기준선이 서고 빗금은 바로 위 순위 대신 기준선까지 남은 몫을 잇는다. 이때 gap은 지운다. 달성률만 있으면 이 차트를, 실적과 목표 금액이 따로 있으면 불릿 차트를 쓴다. 항목은 기타를 포함해 22개까지 그대로 들어간다. 모두 보여 달라고 했는데 더 많으면 묶지 말고 #chart의 height를 한 항목에 20px씩 늘린다. 설문이나 표본 조사 값이면 행마다 범위의 아래 끝과 위 끝을 넣고 encoding의 low와 high에 그 필드 이름을 적는다. 막대에 95% 범위가 그려진다. 다른 범위면 options.rangeLabel에 이름을 적는다. 5점 만점처럼 끝이 정해진 값이면 options.max에 만점을 적는다. 범위가 없는데 지어내지 않는다. 범위가 겹치는 항목끼리는 차이가 있다고 단정하지 않는다.
+- 값이 큰 순서로 행을 정렬해서 넣는다. 1위 하나가 하위 여럿을 합친 것보다 크다는 말이 결론이면 options에 chain: true를 넣고 highlight에 1위를 적는다. 1위를 넘지 않는 데까지 작은 쪽부터 이어 붙이고, 몇 개인지와 합계는 코드가 센다. 그 수와 합계를 제목에 똑같이 적는다. 두 개도 이을 수 없으면 계단이나 가로 막대로 바뀐다. 순위 사이의 차이가 결론이면 chain을 지운다. 이때 3~10개를 큰 순서로 넣으면 계단으로 그려지고, 그보다 많거나 기타가 있거나 순서가 다르면 가로 막대로 그려진다. 분기나 연령대처럼 순서가 있는 항목은 그 순서를 지키고 gap을 지운다. gap을 true로 두고 highlight에 1위를 적으면 2위를 넘어선 만큼만 빨갛게 칠하고 차이를 적는다. 1위가 결론이 아니면 gap을 지운다. highlight는 하나가 기본이고, 여럿이 함께 결론이면 배열로 적되 options.highlightLabel에 무엇을 빨갛게 했는지 반드시 적는다. 예: highlightLabel: "올해 새로 연 지점". 범례에 그대로 나온다. 목표처럼 넘었는지 볼 기준이 하나면 options.goal에 값을 적는다. 예: goal: 100. 이름은 options.goalLabel에 적고, 적지 않으면 목표다. 그러면 노란 기준선이 서고 빗금은 바로 위 순위 대신 기준선까지 남은 몫을 잇는다. 이때 gap은 지운다. 달성률만 있으면 이 차트를, 실적과 목표 금액이 따로 있으면 불릿 차트를 쓴다. 항목은 기타를 포함해 22개까지 그대로 들어간다. 모두 보여 달라고 했는데 더 많으면 묶지 말고 #chart의 height를 한 항목에 20px씩 늘린다. 설문이나 표본 조사 값이면 행마다 범위의 아래 끝과 위 끝을 넣고 encoding의 low와 high에 그 필드 이름을 적는다. 막대에 95% 범위가 그려진다. 다른 범위면 options.rangeLabel에 이름을 적는다. 5점 만점처럼 끝이 정해진 값이면 options.max에 만점을 적는다. 범위가 없는데 지어내지 않는다. 범위가 겹치는 항목끼리는 차이가 있다고 단정하지 않는다.
 
 ## 숫자를 다루는 법
 
@@ -70,17 +70,14 @@
 - 결과물은 내가 이 글과 데이터에 쓴 언어로 만든다. 언어를 따로 말하면 그것을 따른다. 이 안내가 한국어라는 이유로 한국어로 만들지 않는다. 내 데이터와 하고 싶은 말이 비어 있거나 한국어면 한국어로 만들고 아래 규칙은 건너뛴다.
 - 한국어가 아니면 card, 항목 이름, 단위, options의 글을 모두 그 언어로 옮기고, 필드 이름을 옮기면 encoding도 똑같이 맞추고, html의 lang(en, ja, zh-Hans 등)과 title도 바꾼다. 사람과 회사의 이름은 알려진 표기가 없으면 그대로 옮겨 적고 답변에 알린다.
 - 그리는 코드가 만드는 한글은 코드를 고치지 말고 spec 맨 앞에 words를 넣어 바꾼다. 왼쪽은 한글, 오른쪽은 옮긴 글이다. {}는 숫자나 이름이 들어가는 자리이고, 순서가 바뀌면 {1}, {2}로 적는다. 예: words: { "{}까지": "to {}", "{}이 {}보다 큼": "{1} exceeds {2}", "%p": "pp" }. 아래 말을 모두 옮겨 넣는다. 조사만 다른 말은 이름의 받침에 따라 둘 다 나오므로 모두 넣는다.
-  - +{} 앞섬
-  - {} 앞섬
+  - {}개를 이으면
   - {}까지
   - {}월 {}
-  - {}위 {}만큼
-  - 막대 안의 숫자는 바로 위 순위와의 차이({}). {}위는 {}위보다 앞선 몫
   - 막대의 한 칸은 {}
+  - 모자람
   - 바로 위 순위까지 모자란 몫
-  - 앞선 만큼 +{}
+  - 작은 쪽 {}개를 이어 붙임
   - 출처
-  - 층마다 적은 숫자는 바로 위 순위와의 차이({}). {}위는 {}위보다 앞선 몫
 - 이 밖에 그리는 코드 안의 따옴표에 든 한글(자료 없음, 확인 필요, 목표, 평균, 기타 등)도 내 데이터에서 나올 만하면 words에 더한다. 완성 HTML을 열어 볼 수 있으면 브라우저 콘솔의 "words에 없는 말"이 비었는지 보고, 남은 말을 더한다.
 - 시점은 2026-09나 2026-09-01처럼 적고 words에 "{}월", "{}월 {}일"을 그 언어의 표기로 넣는다. 영어는 "1월": "Jan", "1월 {}일": "Jan {}"부터 "12월": "Dec", "12월 {}일": "Dec {}"까지 달마다 따로 넣는다. "'{}.{}월"이 목록에 있으면 "'{}.1월": "Jan '{}"처럼 넣는다.
 - 글꼴은 코드가 lang을 보고 고른다. 일본어는 "Noto Sans JP", 중국어 간체는 "Noto Sans SC"가 앞에 서고 시스템 글꼴이 뒤를 받친다. Pretendard에는 이 언어의 한자가 없으니 앞에 두지 않는다. 바깥 글꼴 파일은 불러오지 않는다.
@@ -144,17 +141,17 @@ body { margin: 0; padding: clamp(0px, 3vw, 32px); background: #fff; }
 // 1. 내 데이터. 바꾸는 곳은 여기뿐이다.
 const spec = {
   encoding: {"label":"매장","value":"매출"},
-  options: {"unit":"억 원","highlight":"강남점","gap":true},
-  card: {"title":"매장별 월 매출","subtitle":"11월 매출(억 원)","takeaway":"강남점이 12.6억 원으로 1위이며 2위 판교점을 3.1억 원 앞섬","source":"가상 데이터","key":"3.1억 원"},
+  options: {"unit":"억 원","highlight":"강남점","chain":true},
+  card: {"title":"매장별 월 매출","subtitle":"11월 매출(억 원)","takeaway":"강남점 한 곳의 매출 12.6억 원이 하위 세 곳을 더한 11.9억 원보다 많음","source":"가상 데이터","key":"하위 세 곳을 더한 11.9억 원보다 많음"},
   data: [
     {"매장":"강남점","매출":12.6},
     {"매장":"판교점","매출":9.5},
     {"매장":"해운대점","매출":8.8},
     {"매장":"수원점","매출":7.9},
     {"매장":"대전점","매출":6.4},
-    {"매장":"광주점","매출":5.7},
-    {"매장":"청주점","매출":4.2},
-    {"매장":"원주점","매출":3.1}
+    {"매장":"광주점","매출":5.1},
+    {"매장":"청주점","매출":3.9},
+    {"매장":"원주점","매출":2.9}
   ]
 };
 
@@ -282,7 +279,7 @@ function wrap(s, width, size = 13, weight = 600, max = 2) {
   (wrap.cut ??= []).push([cut[max - 1], String(s)]);
   return cut;
 }
-function bar(c) { return stairs(c) ?? barRows(c); }
+function bar(c) { return relay(c) ?? stairs(c) ?? barRows(c); }
 function barRows(c) {
   const { w, h, e, u } = c, rows = [...c.rows.filter(r => !other(r[c.e.label])), ...c.rows.filter(r => other(r[c.e.label]))], val = r => r[e.value], names = rows.map(r => r[e.label]), d = places(rows.map(val)), say = v => num(v, u, d, d === 1), { goal, name: aim } = goalOf(c), top = goal == null ? 0 : 26, stars = rows.filter(r => hot(c, r[e.label]));
   // 기준선이 있으면 강조한 막대의 값 옆에 기준과의 차이를 적는다
@@ -333,6 +330,28 @@ function redKey(c, stars, all, goal, name) {
   const same = f => stars.length > 1 && stars.every(v => v != null && f(v)) && all.filter(v => v != null && f(v)).length === stars.length, why = c.o.highlightLabel ?? (goal == null ? '' : same(v => v < goal) ? `${name} 미만` : same(v => v >= goal) ? `${name} 이상` : '');
   if (stars.length && why) c.key(['red', why]);
 }
+function relay(c) {
+  const { w, h, rows, e, u, o } = c, v = rows.map(r => r[e.value]), names = rows.map(r => r[e.label]), n = rows.length, dp = places(v), say = (q, unit = '') => num(q, unit, dp, dp === 1);
+  if (!o.chain || n < 4 || n > 12 || e.low != null || names.some(other) || v.some((q, i) => !(q > 0) || (i && q > v[i - 1])) || !hot(c, names[0])) return null;
+  let k = 0, sum = 0;
+  while (k < n - 2 && sum + v[n - 1 - k] <= v[0] + 1e-9) { sum = +(sum + v[n - 1 - k]).toFixed(6); k++; }
+  const left = Math.min(w * .3, Math.max(...names.map(s => textWidth(s, 14, 800))) + 12), right = textWidth(say(v[0], u), 17, 800) + 12, x = scale(0, v[0], left, w - right), rest = +(v[0] - sum).toFixed(dp), tail = `${say(sum, u)}`, lead = `${k}개를 이으면`;
+  if (k < 2 || names.some(s => textWidth(s, 14, 800) > left - 10) || textWidth(say(v[n - 1]), 14, 800) + 8 > x(v[n - 1]) - left || left + Math.max(textWidth(lead, 13, 700), textWidth(tail, 17, 800)) + 14 > x(sum - v[n - 1])) return null;
+  c.room(n * 34 + 8);
+  c.key(['ink', `작은 쪽 ${k}개를 이어 붙임`]);
+  const step = h / n, bh = Math.min(30, step * .7), Y = i => step * (i + .5), from = n - k;
+  let run = 0;
+  const bars = rows.map((r, i) => {
+    const link = i >= from, a = link ? run : 0, on = !i, tone = on ? 'red' : link ? 'ink' : 'sand', X = x(a), end = x(a + v[i]), out = box(X, Y(i) - bh / 2, end - X, bh, tone, `${names[i]}|${num(v[i], u)}`);
+    if (link) run += v[i];
+    return (link && i > from ? line(X, Y(i - 1) + bh / 2, X, Y(i) - bh / 2, K.ink, 2) : '') + out + text(left - 10, Y(i), names[i], { size: 14, weight: on ? 800 : 600, at: 'end' })
+      + (link ? text((X + end) / 2, Y(i), say(v[i]), { size: 14, weight: 800, at: 'middle', fill: K.paper }) : text(end + 8, Y(i), say(v[i], on ? u : ''), { size: on ? 17 : 14, weight: 800, fill: on ? K.red : K.ink }));
+  }).join('');
+  const X = x(v[0]), Z = Y(n - 1), a = x(sum - v[n - 1]) - 10, miss = [`${say(rest, u)}`, '모자람'];
+  // 1위의 끝을 아래까지 내려, 이어 붙인 끝이 어디서 멎는지 본다
+  return line(X, Y(0) + bh / 2, X, Z + bh / 2, K.red, 1.8, '4 4') + bars + text(a, Z - 9, lead, { size: 13, weight: 700, at: 'end' }) + text(a, Z + 9, tail, { size: 17, weight: 800, at: 'end' })
+    + (rest > 0 ? text(X + 7, Z, miss, { size: 13, weight: 800, fill: K.red }) : text(X + 7, Z, '1위와 같음', { size: 13, weight: 800, fill: K.red }));
+}
 function stacks(names, room, w) { return w < 480 && names.some(n => wrap(n, room - 12, 14, 700, 9).length > 2); }
 function stairs(c) {
   const { w, h, rows, e, u, o } = c, v = rows.map(r => r[e.value]), names = rows.map(r => r[e.label]), n = rows.length, wide = w >= 480, dp = places(v), stars = rows.filter(r => hot(c, r[e.label]));
@@ -373,8 +392,11 @@ function bubble(c) {
   if (book) { c.room(book.h + 250); c = { ...c, h: c.h - Math.min(book.h, c.h * .5) }; }
   const { w, h, e, u, o } = c, top = rows[0][e.size];
   if (rows.at(-1)[e.size] < 0 || !top) throw new Error('크기가 될 값에 음수가 있거나 모두 0입니다. 음수는 넓이로 그릴 수 없으니 막대 차트나 산점도를 쓰세요.');
-  const { x, y, svg } = plane(c, rows.map(r => r[e.x]), rows.map(r => r[e.y]), 46, w < 480 ? .2 : .13), R = Math.min(w, h) * (w < 480 ? .085 : .13), t = ticks(0, top, w < 480 ? 16 : 26), unit = t[1] - t[0], base = Math.sqrt(Math.PI * R * R / (top / unit)), fit = k => rows.map(q => pile(x(q[e.x]), y(q[e.y]), q[e.size], unit, base * k, 'sand', '').area), clash = l => l.some((a, i) => l.some((b, j) => j > i && a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3])), cell = base * ([1, .9, .8, .7, .6].find(k => !clash(fit(k))) ?? .8), xu = o.xUnit ?? '', yu = o.yUnit ?? '', below = rows.some(q => q[e.x] < 0);
-  c.key(['sand', `벽돌 하나가 ${e.size} ${num(unit, u)}`], tall && ['note', `이름 옆 숫자는 ${e.size}(${u.trim()})`]);
+  const { x, y, svg } = plane(c, rows.map(r => r[e.x]), rows.map(r => r[e.y]), 46, w < 480 ? .2 : .13), R = Math.min(w, h) * (w < 480 ? .085 : .13), t = ticks(0, top, w < 480 ? 16 : 26), unit = t[1] - t[0], small = Math.min(1, ...rows.filter(q => q[e.x]).map(q => Math.abs(x(q[e.x]) - x(0)) / (R * .89 * Math.sqrt(q[e.size] / top) + 2))), base = Math.sqrt(Math.PI * R * R / (top / unit)) * Math.max(.6, small),
+    // 더미는 넓이가 크기인 정사각형이다. 모눈 한 칸이 단위 하나다
+    pile = (X, Y, v, one, side, kind, title) => { const s = Math.max(3, side * Math.sqrt(v / one)), a = X - s / 2, b = Y - s / 2, steps = Array.from({ length: Math.ceil(s / side - .02) - 1 }, (_, i) => side * (i + 1)); return { area: [a, b, s, s], svg: box(a, b, s, s, kind, title) + steps.map(d => line(a, b + s - d, a + s, b + s - d, kind === 'red' ? K.paper : K.edge, .8) + line(a + d, b, a + d, b + s, kind === 'red' ? K.paper : K.edge, .8)).join('') }; },
+    fit = k => rows.map(q => pile(x(q[e.x]), y(q[e.y]), q[e.size], unit, base * k, 'sand', '').area), clash = l => l.some((a, i) => l.some((b, j) => j > i && a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3])), cell = base * ([1, .9, .8, .7, .6].find(k => !clash(fit(k))) ?? .8), xu = o.xUnit ?? '', yu = o.yUnit ?? '', below = rows.some(q => q[e.x] < 0);
+  c.key(['sand', `모눈 한 칸이 ${e.size} ${num(unit, u)}`], tall && ['note', `이름 옆 숫자는 ${e.size}(${u.trim()})`]);
   let out = (below ? `<rect x="46" y="24" width="${(Math.min(w, x(0)) - 46).toFixed(1)}" height="${h - 68}" fill="${K.hatch}" opacity=".45"/>` : '') + svg, names = '';
   if (below && x(0) <= w) out += ruler(x(0), 24, x(0), h - 44, `${c.e.x} 0`, w);
   // 겹치는 더미는 빈 자리로 조금 밀고, 제자리를 점으로 이어 둔다
@@ -384,7 +406,7 @@ function bubble(c) {
     set.push([a + go[0], b + go[1], bw, bh]);
     return go;
   });
-  if (moved.some(([p, r]) => p || r)) c.key(['note', '겹친 더미는 옆으로 밀고 제자리를 검은 점으로 이음']);
+  if (moved.some(([p, r]) => p || r)) c.key(['note', '겹친 네모는 옆으로 밀고 제자리를 검은 점으로 이음']);
   // 더미 한가운데의 흰 점이 그 제품의 가로세로 자리다
   const pins = rows.map((q, i) => { const [p, r] = moved[i], X = x(q[e.x]), Y = y(q[e.y]); return p || r ? line(X, Y, X + p, Y + r, K.ink, 1.2) + `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="3" fill="${K.ink}"/>` : `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="3.4" fill="${K.paper}" stroke="${K.ink}" stroke-width="1.6"/>`; }).join('');
   const piles = rows.map((q, i) => pile(x(q[e.x]) + moved[i][0], y(q[e.y]) + moved[i][1], q[e.size], unit, cell, hot(c, q[e.label]) ? 'red' : 'sand', `${q[e.label]}|${e.x} ${num(q[e.x], xu)}, ${e.y} ${num(q[e.y], yu)}, ${e.size} ${num(q[e.size], u)}`)), used = piles.map(p => p.area).concat(below ? [[x(0) - 3, 0, 6, h]] : []);

@@ -2,10 +2,10 @@
 
 아래 완성 HTML과 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
 
-- 쓰임: 단계마다 이름을 단 층을 같은 자 위에 놓고, 잘려 나간 양과 남은 양을 보여 주는 흐름도
+- 쓰임: 폭은 건수, 길이는 살아남은 단계로 그려, 끝까지 간 몫만 바닥에 닿는 흐름도
 - 잘 맞는 경우: 영업 리드가 유입 경로에서 계약이나 이탈까지 어떻게 갈라지는지 볼 때 잘 맞습니다.
 - 맞지 않는 경우: 흐름이 되돌아오면 맞지 않습니다. 이때는 코드 다이어그램이 낫습니다. 순서대로 줄기만 하면 퍼널 차트가 간단합니다.
-- 엑셀 기본 차트와 다른 점: 모든 단계를 같은 자 위에 놓고, 단계를 건너뛰는 흐름은 옆 차선으로 곧게 내려 폭을 끝까지 견준다. 누가 물으면 이대로 답한다.
+- 엑셀 기본 차트와 다른 점: 떠난 몫은 떠난 단계에서 끊기고 끝까지 간 몫만 바닥에 닿아, 어디서 얼마나 잃었는지 빈 자리로 보인다. 누가 물으면 이대로 답한다.
 
 ## 내 데이터의 모양
 
@@ -21,7 +21,7 @@
 - 부록의 완성 HTML을 옮기고 spec과 head의 title만 내 데이터로 바꾼다. "그리는 코드"와 style은 줄이거나 고치지 않는다(언어는 words와 lang으로 바꾸고, 슬라이드에 넣을 때, 색을 바꿀 때, 음수가 있을 때만 아래 안내대로 바꾼다). 눈금, 비율, 라벨 자리, 화면 크기에 맞춘 배치는 코드가 계산한다.
 - 데이터의 필드 이름을 바꾸면 encoding도 함께 바꾼다. 지금은 source는 출발, target은 도착, value는 리드이다.
 - 단위는 options.unit에 적는다. highlight에는 예시와 같은 종류의 이름(항목이면 항목, 계열이면 계열)을 데이터와 똑같이 적는다. 결론이 전체 합계나 추세라면 거기에 가장 크게 영향을 준 이름을 고른다.
-- 한 행이 흐름 하나다. 가운데 노드는 들어온 합과 나간 합이 같은지 먼저 확인한다. 되돌아가는 흐름은 넣지 않는다. 모든 층이 맨 위 자 하나를 함께 쓰므로 어느 층에서나 폭을 그대로 견줄 수 있다. highlight에는 결론이 되는 끝 노드를 적는다. layers에는 층 이름을 위에서부터 짧게(2~4자) 적고, 이름 붙일 말이 없으면 지운다. 끝까지 가지 못하고 거기서 멈춘 노드(이탈, 취소, 경쟁사 선택)는 options.stop에 이름을 적는다. 빗금이 되고 범례에 "여기서 멈춤"이 붙는다. 보류나 진행 중처럼 아직 끝나지 않은 노드는 적지 않는다.
+- 한 행이 흐름 하나다. 가운데 노드는 들어온 합과 나간 합이 같은지 먼저 확인한다. 되돌아가는 흐름은 넣지 않는다. 폭은 건수다. 모든 유입이 한 단계로 모였다가 갈라지면 떠난 몫이 짧게 끊기는 그림이 되고, 줄기가 여럿이면 같은 자 위의 층으로 그려진다. highlight에는 결론이 되는 끝 노드를 적는다. layers에는 층 이름을 위에서부터 짧게(2~4자) 적고, 이름 붙일 말이 없으면 지운다. 끝까지 가지 못하고 거기서 멈춘 노드(이탈, 취소, 경쟁사 선택)는 options.stop에 이름을 적는다. 빗금이 되고 범례에 그 뜻이 붙는다. 보류나 진행 중처럼 아직 끝나지 않은 노드는 적지 않는다.
 
 ## 숫자를 다루는 법
 
@@ -72,9 +72,12 @@
 - 그리는 코드가 만드는 한글은 코드를 고치지 말고 spec 맨 앞에 words를 넣어 바꾼다. 왼쪽은 한글, 오른쪽은 옮긴 글이다. {}는 숫자나 이름이 들어가는 자리이고, 순서가 바뀌면 {1}, {2}로 적는다. 예: words: { "{}까지": "to {}", "{}이 {}보다 큼": "{1} exceeds {2}", "%p": "pp" }. 아래 말을 모두 옮겨 넣는다. 조사만 다른 말은 이름의 받침에 따라 둘 다 나오므로 모두 넣는다.
   - {}건
   - {}에서 {}
+  - 여기서 떠남
   - 여기서 멈춤
   - 점선은 {}의 폭. 위 칸 가운데 어디서 왔는지는 뜻하지 않음
   - 출처
+  - 폭이 {}수, 길이는 뜻 없음
+  - 폭이 건수, 길이는 뜻 없음
 - 이 밖에 그리는 코드 안의 따옴표에 든 한글(자료 없음, 확인 필요, 목표, 평균, 기타 등)도 내 데이터에서 나올 만하면 words에 더한다. 완성 HTML을 열어 볼 수 있으면 브라우저 콘솔의 "words에 없는 말"이 비었는지 보고, 남은 말을 더한다.
 - 시점은 2026-09나 2026-09-01처럼 적고 words에 "{}월", "{}월 {}일"을 그 언어의 표기로 넣는다. 영어는 "1월": "Jan", "1월 {}일": "Jan {}"부터 "12월": "Dec", "12월 {}일": "Dec {}"까지 달마다 따로 넣는다. "'{}.{}월"이 목록에 있으면 "'{}.1월": "Jan '{}"처럼 넣는다.
 - 글꼴은 코드가 lang을 보고 고른다. 일본어는 "Noto Sans JP", 중국어 간체는 "Noto Sans SC"가 앞에 서고 시스템 글꼴이 뒤를 받친다. Pretendard에는 이 언어의 한자가 없으니 앞에 두지 않는다. 바깥 글꼴 파일은 불러오지 않는다.
@@ -292,8 +295,11 @@ function bubble(c) {
   if (book) { c.room(book.h + 250); c = { ...c, h: c.h - Math.min(book.h, c.h * .5) }; }
   const { w, h, e, u, o } = c, top = rows[0][e.size];
   if (rows.at(-1)[e.size] < 0 || !top) throw new Error('크기가 될 값에 음수가 있거나 모두 0입니다. 음수는 넓이로 그릴 수 없으니 막대 차트나 산점도를 쓰세요.');
-  const { x, y, svg } = plane(c, rows.map(r => r[e.x]), rows.map(r => r[e.y]), 46, w < 480 ? .2 : .13), R = Math.min(w, h) * (w < 480 ? .085 : .13), t = ticks(0, top, w < 480 ? 16 : 26), unit = t[1] - t[0], base = Math.sqrt(Math.PI * R * R / (top / unit)), fit = k => rows.map(q => pile(x(q[e.x]), y(q[e.y]), q[e.size], unit, base * k, 'sand', '').area), clash = l => l.some((a, i) => l.some((b, j) => j > i && a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3])), cell = base * ([1, .9, .8, .7, .6].find(k => !clash(fit(k))) ?? .8), xu = o.xUnit ?? '', yu = o.yUnit ?? '', below = rows.some(q => q[e.x] < 0);
-  c.key(['sand', `벽돌 하나가 ${e.size} ${num(unit, u)}`], tall && ['note', `이름 옆 숫자는 ${e.size}(${u.trim()})`]);
+  const { x, y, svg } = plane(c, rows.map(r => r[e.x]), rows.map(r => r[e.y]), 46, w < 480 ? .2 : .13), R = Math.min(w, h) * (w < 480 ? .085 : .13), t = ticks(0, top, w < 480 ? 16 : 26), unit = t[1] - t[0], small = Math.min(1, ...rows.filter(q => q[e.x]).map(q => Math.abs(x(q[e.x]) - x(0)) / (R * .89 * Math.sqrt(q[e.size] / top) + 2))), base = Math.sqrt(Math.PI * R * R / (top / unit)) * Math.max(.6, small),
+    // 더미는 넓이가 크기인 정사각형이다. 모눈 한 칸이 단위 하나다
+    pile = (X, Y, v, one, side, kind, title) => { const s = Math.max(3, side * Math.sqrt(v / one)), a = X - s / 2, b = Y - s / 2, steps = Array.from({ length: Math.ceil(s / side - .02) - 1 }, (_, i) => side * (i + 1)); return { area: [a, b, s, s], svg: box(a, b, s, s, kind, title) + steps.map(d => line(a, b + s - d, a + s, b + s - d, kind === 'red' ? K.paper : K.edge, .8) + line(a + d, b, a + d, b + s, kind === 'red' ? K.paper : K.edge, .8)).join('') }; },
+    fit = k => rows.map(q => pile(x(q[e.x]), y(q[e.y]), q[e.size], unit, base * k, 'sand', '').area), clash = l => l.some((a, i) => l.some((b, j) => j > i && a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3])), cell = base * ([1, .9, .8, .7, .6].find(k => !clash(fit(k))) ?? .8), xu = o.xUnit ?? '', yu = o.yUnit ?? '', below = rows.some(q => q[e.x] < 0);
+  c.key(['sand', `모눈 한 칸이 ${e.size} ${num(unit, u)}`], tall && ['note', `이름 옆 숫자는 ${e.size}(${u.trim()})`]);
   let out = (below ? `<rect x="46" y="24" width="${(Math.min(w, x(0)) - 46).toFixed(1)}" height="${h - 68}" fill="${K.hatch}" opacity=".45"/>` : '') + svg, names = '';
   if (below && x(0) <= w) out += ruler(x(0), 24, x(0), h - 44, `${c.e.x} 0`, w);
   // 겹치는 더미는 빈 자리로 조금 밀고, 제자리를 점으로 이어 둔다
@@ -303,7 +309,7 @@ function bubble(c) {
     set.push([a + go[0], b + go[1], bw, bh]);
     return go;
   });
-  if (moved.some(([p, r]) => p || r)) c.key(['note', '겹친 더미는 옆으로 밀고 제자리를 검은 점으로 이음']);
+  if (moved.some(([p, r]) => p || r)) c.key(['note', '겹친 네모는 옆으로 밀고 제자리를 검은 점으로 이음']);
   // 더미 한가운데의 흰 점이 그 제품의 가로세로 자리다
   const pins = rows.map((q, i) => { const [p, r] = moved[i], X = x(q[e.x]), Y = y(q[e.y]); return p || r ? line(X, Y, X + p, Y + r, K.ink, 1.2) + `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="3" fill="${K.ink}"/>` : `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="3.4" fill="${K.paper}" stroke="${K.ink}" stroke-width="1.6"/>`; }).join('');
   const piles = rows.map((q, i) => pile(x(q[e.x]) + moved[i][0], y(q[e.y]) + moved[i][1], q[e.size], unit, cell, hot(c, q[e.label]) ? 'red' : 'sand', `${q[e.label]}|${e.x} ${num(q[e.x], xu)}, ${e.y} ${num(q[e.y], yu)}, ${e.size} ${num(q[e.size], u)}`)), used = piles.map(p => p.area).concat(below ? [[x(0) - 3, 0, 6, h]] : []);
@@ -325,17 +331,46 @@ function bubble(c) {
   if (tiny.length) c.key(['note', `번호로 적은 곳: ${tiny.slice(0, 8).join(', ')}${tiny.length > 8 ? ` 외 ${tiny.length - 8}곳` : ''}`]);
   return out + rows.map((q, i) => [hot(c, q[e.label]), piles[i].svg]).sort((a, b) => a[0] - b[0]).map(p => p[1]).join('') + pins + names + (book ? book.draw(whole - book.h) : '');
 }
-function plane(c, xs, ys, left = 46, room = .1, foot = false) {
-  const { w, h, o } = c, px = (Math.max(...xs) - Math.min(...xs)) * room || Math.abs(xs[0]) * .5 || 1, py = (Math.max(...ys) - Math.min(...ys)) * room * 1.2 || Math.abs(ys[0]) * .5 || 1, xt = ticks(Math.min(...xs) - px, Math.max(...xs) + px, w < 480 ? 4 : 6), least = foot ? 0 : Math.min(...ys) - py, yt = ticks(least, Math.max(...ys) + py, 5);
-  const x = scale(Math.min(...xs) - px, Math.max(...xs) + px, left, w), y = scale(least, Math.max(...ys) + py, h - 44, 24);
-  const svg = crosses(xt.map(x), yt.map(y)) + xt.map(t => text(x(t), h - 30, num(t), { size: 12, at: 'middle', fill: K.sub })).join('') + yt.map(t => text(left - 8, y(t), num(t), { size: 12, at: 'end', fill: K.sub })).join('') + line(left, h - 44, w, h - 44, K.ink, 2) + line(left, 24, left, h - 44, K.ink, 2) + text(w, h - 10, o.xLabel ?? c.e.x, { weight: 700, at: 'end' }) + (name => { const near = o.refX?.label && x(o.refX.value) - textWidth(o.refX.label, 12, 700) / 2 - 12 < textWidth(name, 13, 700); if (near) c.key(['note', `세로축은 ${name}`]); return near ? '' : text(0, 9, name, { weight: 700 }); })(o.yLabel ?? c.e.y);
-  return { x, y, svg };
+function drapes(c) {
+  const { w, h, e, u, o } = c, rows = c.rows.filter(r => r[e.value] > 0), ends = uniq(rows.flatMap(r => [r[e.source], r[e.target]])), into = n => rows.filter(r => r[e.target] === n), from = n => rows.filter(r => r[e.source] === n), sum = l => total(l.map(r => r[e.value])), small = w < 480, trunk = [];
+  if (rows.length !== c.rows.length) return null;
+  const mids = ends.filter(n => into(n).length && from(n).length), roots = ends.filter(n => !into(n).length);
+  let now = mids.find(n => into(n).every(r => roots.includes(r[e.source])));
+  while (now && !trunk.includes(now)) { trunk.push(now); const next = from(now).map(r => r[e.target]).filter(n => mids.includes(n)); if (next.length > 1) return null; now = next[0]; }
+  const all = trunk.length ? sum(into(trunk[0])) : 0, stop = n => [].concat(o.stop ?? []).includes(n), star = ends.filter(n => hot(c, n));
+  if (!trunk.length || trunk.length > 4 || trunk.length !== mids.length || roots.some(n => from(n).length !== 1 || from(n)[0][e.target] !== trunk[0]) || trunk.some((n, i) => (i && into(n).length !== 1) || Math.abs(sum(into(n)) - sum(from(n))) > all * .001) || star.length !== 1 || !from(trunk.at(-1)).some(r => r[e.target] === star[0]) || rows.some(r => !roots.includes(r[e.source]) && !mids.includes(r[e.target]) && into(r[e.target]).length > 1)) return null;
+  const stage = (o.layers ?? []).slice(0, trunk.length + 2), L = stage.length && !small ? Math.max(...stage.map(s => textWidth(s, 13, 700))) + 14 : 0, unit = (w - L - 1) / all, beam = small ? 26 : 28, pct = v => num(v / all * 100, '%', v / all < .01 ? 1 : 0), amount = v => `${num(v, u)}(${pct(v)})`;
+  const src = roots.map(n => ({ n, v: sum(from(n)) })), srcTags = src.map(q => [q.n, num(q.v, u)]), srcW = srcTags.map(l => Math.max(...l.map(s => textWidth(s, 12, 700))));
+  if (total(srcW.map(q => q + 8)) > w - L) return null;
+  c.room(small ? 150 + trunk.length * 130 : 120 + trunk.length * 90);
+  const top = 38, seg = 16, y0 = top + seg, span = (h - 3 - y0) / trunk.length, Y = i => y0 + span * i;
+  if (span < 118) return null;
+  let out = '', run = L;
+  const tags = src.map((q, i) => { const a = run; run += q.v * unit; out += box(a, top, q.v * unit, seg, 'sand', `${q.n}|${num(q.v, u)}`); return { x: a + q.v * unit / 2, own: a + q.v * unit / 2, w: srcW[i], l: srcTags[i] }; });
+  out += apart(tags, L, w, 8).map(p => text(p.x, 8, p.l[0], { size: 12, weight: 600, at: 'middle' }) + text(p.x, 24, p.l[1], { size: 12, weight: 800, at: 'middle' })).join('');
+  let bad = false;
+  trunk.forEach((n, i) => {
+    const yb = Y(i), low = yb + beam, floor = i < trunk.length - 1 ? Y(i + 1) : h - 3, list = from(n).map(r => ({ n: r[e.target], v: r[e.value] })), rank = q => mids.includes(q.n) ? 0 : star[0] === q.n ? 1 : stop(q.n) ? 3 : 2, row = list.sort((a, b) => rank(a) - rank(b) || a.v - b.v), W = sum(into(n)) * unit, short = low + Math.min(44, (floor - low) * .32);
+    let x = L; const under = [];
+    row.forEach(q => {
+      const bw = q.v * unit, r = rank(q), a = x; x += bw;
+      if (r < 2) out += `<rect x="${a.toFixed(1)}" y="${low.toFixed(1)}" width="${bw.toFixed(1)}" height="${(floor - low).toFixed(1)}" fill="${r ? K.red : K.sand}" stroke="${r ? K.red : K.edge}"${tip(`${q.n}|${amount(q.v)}`)}/>`;
+      else { out += r === 3 ? box(a, low, bw, short - low, 'hatch', `${q.n}|${amount(q.v)}`) : `<path d="M${a.toFixed(1)} ${low.toFixed(1)}V${short.toFixed(1)}M${(a + bw).toFixed(1)} ${low.toFixed(1)}V${short.toFixed(1)}M${a.toFixed(1)} ${short.toFixed(1)}H${(a + bw).toFixed(1)}" stroke="${K.edge}" stroke-width="1.2" stroke-dasharray="4 3" fill="none"/><rect x="${a.toFixed(1)}" y="${low.toFixed(1)}" width="${bw.toFixed(1)}" height="${(short - low).toFixed(1)}" fill="${K.sand}" fill-opacity=".5"${tip(`${q.n}|${amount(q.v)}`)}/>`; under.push({ ...q, a, bw }); }
+      if (r === 1 && bw > 58) out += text(a + bw / 2, floor - 60, [q.n, num(q.v, u)], { size: 15, weight: 800, at: 'middle', fill: 'var(--sc-on-red)' }) + text(a + bw / 2, floor - 20, pct(q.v), { size: Math.min(36, bw * .4), weight: 800, at: 'middle', fill: 'var(--sc-on-red)' });
+      else if (r === 1) { const X = a + bw + 10, big = small ? 34 : 40; out += text(X, floor - 48 - (small ? 0 : 4), `${q.n} ${num(q.v, u)}`, { size: 15, weight: 800 }) + text(X, floor - 20, pct(q.v), { size: big, weight: 800, fill: K.red }); }
+    });
+    // 떠난 몫의 이름은 천이 끊긴 아래에 적는다. 오른쪽 것부터 한 줄씩 내려 적어 서로 닿지 않는다
+    const wide = i === 0 && under.length === 1 && under[0].bw > 150;
+    under.reverse().forEach((q, j) => { const y = short + 14 + j * (wide ? 0 : 20), one = `${q.n} ${amount(q.v)}`, size = wide ? (small ? 15 : 18) : 13; const X = j || !wide ? q.a + 4 : q.a + 4; if (X + textWidth(one, size, 800) > w || y + 8 > floor - (i === trunk.length - 1 && !row.some(s => rank(s) === 1 && s.v * unit > 58) ? 60 : 0)) bad = true; out += (j ? line(q.a + 4, short, q.a + 4, y - 9, K.edge) : '') + text(X, y + (wide ? 3 : 0), one, { size, weight: 700 }); });
+    const t = [`${n} ${amount(sum(into(n)))}`, `${n} ${num(sum(into(n)), u)}`].find(s => textWidth(s, 14, 800) < W - 14); if (!t) bad = true;
+    out += box(L, yb, W, beam, 'ink', `${n}|${amount(sum(into(n)))}`) + text(L + 9, yb + beam / 2, t ?? '', { size: 14, weight: 800, fill: K.paper });
+  });
+  if (bad) return null;
+  if (L) out += stage.map((s, d) => text(0, d ? d > trunk.length ? h - 14 : Y(d - 1) + beam / 2 : top + seg / 2, s, { size: 13, weight: 700, fill: K.sub })).join('');
+  c.key(rows.some(r => stop(r[e.target])) && ['hatch', '여기서 떠남'], ['note', '폭이 건수, 길이는 뜻 없음']);
+  return out + line(L, h - 2, w, h - 2, K.ink, 2.4);
 }
-function roster(list, w) {
-  const two = list.every(p => textWidth(`${p.n} ${p.s} ${p.v}`, 12, 700) < w / 2 - 20), cols = two ? 2 : 1, lines = Math.ceil(list.length / cols), cw = w / cols;
-  return { h: lines * 17 + 6, draw: y => list.map((p, i) => { const X = Math.floor(i / lines) * cw, Y = y + 12 + (i % lines) * 17, vw = p.v ? textWidth(p.v, 12, 700) + 6 : 0; return text(X, Y, p.n, { size: 12, weight: 800, fill: p.on ? K.red : K.ink }) + text(X + 18, Y, wrap(p.s, cw - 32 - vw, 12, 700, 1), { size: 12, weight: p.on ? 800 : 500 }) + (p.v ? text(X + cw - (two ? 14 : 0), Y, p.v, { size: 12, weight: p.on ? 800 : 600, at: 'end' }) : ''); }).join('') };
-}
-function sankey(c) {
+function layered(c) {
   const { w, h, e, u } = c, rows = parts(c, e.value, e.source, '. 흐름에서 뺌').filter(r => r[e.value] > 0), names = uniq(rows.flatMap(r => [r[e.source], r[e.target]])), depth = {};
   const deep = (n, path = []) => { if (path.includes(n)) throw new Error(`흐름이 ${n}(으)로 되돌아옵니다. 되돌아가는 흐름은 빼거나 다른 이름으로 적어 주세요.`); return depth[n] ??= Math.max(0, ...rows.filter(r => r[e.target] === n).map(r => deep(r[e.source], [...path, n]) + 1)); };
   names.forEach(n => deep(n));
@@ -377,7 +412,7 @@ function sankey(c) {
   // 이름이 제 칸 밑에 온전히 들어가지 않으면 칸에 번호를 적고 범례에서 푼다. 이음선이 다른 글자를 지나가지 않게 한다.
   const moved = [], coded = [];
   layers.forEach((_, d) => { const row = loose.filter(p => p.d === d), seat = apart(row.map(p => ({ ...p })), L - 1, w, 6), away = row.some(p => { const q = seat.find(s => s.name === p.name); return Math.abs(q.x - p.home) > 12; }); row.sort((p, q) => p.home - q.home).forEach(p => { if (p.on || p.bw < 14 || !(away || d < cols - 1 && p.w > p.bw - 2)) return; coded.push(p.name); svg += text(p.home, p.cy, coded.length, { size: 12, weight: 800, at: 'middle', halo: p.dim }); loose.splice(loose.indexOf(p), 1); }); });
-  if (coded.length) c.room(top + total(gaps) + cols * 32);
+  c.room(top + total(gaps) + cols * (coded.length ? 32 : slim ? 16 : 20) + 2);
   if (coded.length) c.key(['note', coded.map((s, i) => `${i + 1} ${s}`).join(', ')]);
   // 한 줄에 다 못 적는 이름은 작은 것부터 범례로 옮긴다
   layers.forEach((_, d) => { const row = loose.filter(p => p.d === d).sort((p, q) => p.on - q.on || p.v - q.v); while (row.length && total(row.map(p => p.w + 8)) > w - L) { const p = row.shift(); moved.push(p.s.join(' ')); loose.splice(loose.indexOf(p), 1); } });
@@ -386,6 +421,17 @@ function sankey(c) {
   if (key.some(n => depth[n] > 1)) c.key(['note', `점선은 ${key[0]}의 폭. 위 칸 가운데 어디서 왔는지는 뜻하지 않음`]);
   return svg;
 }
+function plane(c, xs, ys, left = 46, room = .1, foot = false) {
+  const { w, h, o } = c, px = (Math.max(...xs) - Math.min(...xs)) * room || Math.abs(xs[0]) * .5 || 1, py = (Math.max(...ys) - Math.min(...ys)) * room * 1.2 || Math.abs(ys[0]) * .5 || 1, xt = ticks(Math.min(...xs) - px, Math.max(...xs) + px, w < 480 ? 4 : 6), least = foot ? 0 : Math.min(...ys) - py, yt = ticks(least, Math.max(...ys) + py, 5);
+  const x = scale(Math.min(...xs) - px, Math.max(...xs) + px, left, w), y = scale(least, Math.max(...ys) + py, h - 44, 24);
+  const svg = crosses(xt.map(x), yt.map(y)) + xt.map(t => text(x(t), h - 30, num(t), { size: 12, at: 'middle', fill: K.sub })).join('') + yt.map(t => text(left - 8, y(t), num(t), { size: 12, at: 'end', fill: K.sub })).join('') + line(left, h - 44, w, h - 44, K.ink, 2) + line(left, 24, left, h - 44, K.ink, 2) + text(w, h - 10, o.xLabel ?? c.e.x, { weight: 700, at: 'end' }) + (name => { const near = o.refX?.label && x(o.refX.value) - textWidth(o.refX.label, 12, 700) / 2 - 12 < textWidth(name, 13, 700); if (near) c.key(['note', `세로축은 ${name}`]); return near ? '' : text(0, 9, name, { weight: 700 }); })(o.yLabel ?? c.e.y);
+  return { x, y, svg };
+}
+function roster(list, w) {
+  const two = list.every(p => textWidth(`${p.n} ${p.s} ${p.v}`, 12, 700) < w / 2 - 20), cols = two ? 2 : 1, lines = Math.ceil(list.length / cols), cw = w / cols;
+  return { h: lines * 17 + 6, draw: y => list.map((p, i) => { const X = Math.floor(i / lines) * cw, Y = y + 12 + (i % lines) * 17, vw = p.v ? textWidth(p.v, 12, 700) + 6 : 0; return text(X, Y, p.n, { size: 12, weight: 800, fill: p.on ? K.red : K.ink }) + text(X + 18, Y, wrap(p.s, cw - 32 - vw, 12, 700, 1), { size: 12, weight: p.on ? 800 : 500 }) + (p.v ? text(X + cw - (two ? 14 : 0), Y, p.v, { size: 12, weight: p.on ? 800 : 600, at: 'end' }) : ''); }).join('') };
+}
+function sankey(c) { return drapes(c) ?? layered(c); }
 function seat(X, Y, d, tw, taken, [x0, y0, x1, y1]) {
   const all = [5, 18, 32, 48].flatMap(far => [0, 6, 3, 9, 1, 11, 5, 7, 2, 10, 4, 8].map((k, rank) => {
     const t = k * Math.PI / 6, cos = Math.cos(t), sin = Math.sin(t), a = X + cos * (d + far) - (cos < -.3 ? tw : cos > .3 ? 0 : tw / 2), b = Y + sin * (d + far + (Math.abs(cos) < .3 ? 7 : 0));

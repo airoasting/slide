@@ -1,20 +1,20 @@
-# Slide Library
+# Slide · Chart Library
 
 <p align="center">
-  <a href="./README.md">한국어</a> ·
   <b>English</b> ·
+  <a href="./README.md">한국어</a> ·
   <a href="./README.ja.md">日本語</a>
 </p>
 
 <p align="center">
   <a href="https://slide.airoasting.com/">
-    <img src="./docs/assets/og-image.png" alt="Slide Library: 50 slide templates and 50 charts for AI-made presentations" width="100%" />
+    <img src="./docs/assets/og-image.png" alt="Slide and Chart Library 100: 50 slide templates and 50 charts for AI-made presentations" width="100%" />
   </a>
 </p>
 
-Gallery: <https://slide.airoasting.com/>
+Gallery: [50 slide templates](https://slide.airoasting.com/) · [50 charts](https://slide.airoasting.com/charts/)
 
-Slide Library is a set of 50 slide designs and 50 charts that help you make consulting-grade presentations with AI, without a designer. It covers strategy reports, board papers, quarterly results, project status, market research, fundraising and proposals. Pick a style, tell the AI what you want to say, and it builds a new deck in that design.
+Slide · Chart Library is a set of 50 slide designs and 50 charts that help you make consulting-grade presentations with AI, without a designer. It covers strategy reports, board papers, quarterly results, project status, market research, fundraising and proposals. Pick a style, tell the AI what you want to say, and it builds a new deck in that design.
 
 ## Before you start: language
 
@@ -70,14 +70,121 @@ The `slide-library` skill reads a PDF or PowerPoint file and writes down its col
 
 The [chart page](https://slide.airoasting.com/charts/) has 50 charts for business reports, drawn with fictional data. Copy the prompt of the chart you like, paste it into your AI, and add your own data at the end. The chart code and design were made in this repository, with no external chart library.
 
-| Group | Charts |
-|---|---|
-| Distribution and trend (15) | [Histogram](https://slide.airoasting.com/charts/#histogram), [Butterfly bar](https://slide.airoasting.com/charts/#butterfly-bar), [Box plot](https://slide.airoasting.com/charts/#box), [Beeswarm](https://slide.airoasting.com/charts/#beeswarm), [Ridgeline](https://slide.airoasting.com/charts/#ridgeline), [Line](https://slide.airoasting.com/charts/#line), [Area](https://slide.airoasting.com/charts/#area), [Sparkline](https://slide.airoasting.com/charts/#sparkline), [Scenario fan](https://slide.airoasting.com/charts/#scenario-fan), [Gantt](https://slide.airoasting.com/charts/#gantt-timeline), [Timeline](https://slide.airoasting.com/charts/#timeline), [Cohort](https://slide.airoasting.com/charts/#cohort), [Calendar heatmap](https://slide.airoasting.com/charts/#calendar), [Bump](https://slide.airoasting.com/charts/#bump), [Streamgraph](https://slide.airoasting.com/charts/#stream) |
-| KPI (4) | [Metric table](https://slide.airoasting.com/charts/#spark-table), [Bullet](https://slide.airoasting.com/charts/#bullet), [Gauge](https://slide.airoasting.com/charts/#gauge), [Break-even](https://slide.airoasting.com/charts/#break-even) |
-| Comparison and share (15) | [Bar](https://slide.airoasting.com/charts/#bar), [Grouped bar](https://slide.airoasting.com/charts/#grouped-bar), [Stacked bar](https://slide.airoasting.com/charts/#stacked-bar), [Waterfall](https://slide.airoasting.com/charts/#waterfall), [Tornado (sensitivity)](https://slide.airoasting.com/charts/#tornado), [Pareto](https://slide.airoasting.com/charts/#pareto), [Lollipop](https://slide.airoasting.com/charts/#lollipop), [Dumbbell](https://slide.airoasting.com/charts/#dumbbell), [Slope](https://slide.airoasting.com/charts/#slope), [Radar](https://slide.airoasting.com/charts/#radar), [Pie](https://slide.airoasting.com/charts/#pie), [Donut](https://slide.airoasting.com/charts/#donut), [Segmented bar](https://slide.airoasting.com/charts/#segmented), [Waffle](https://slide.airoasting.com/charts/#waffle), [Marimekko](https://slide.airoasting.com/charts/#marimekko) |
-| Relationship and flow (9) | [Scatter](https://slide.airoasting.com/charts/#scatter), [Bubble](https://slide.airoasting.com/charts/#bubble), [Heatmap](https://slide.airoasting.com/charts/#heatmap), [Network](https://slide.airoasting.com/charts/#network), [Parallel coordinates](https://slide.airoasting.com/charts/#parallel), [Risk matrix](https://slide.airoasting.com/charts/#risk-matrix), [Funnel](https://slide.airoasting.com/charts/#funnel), [Sankey](https://slide.airoasting.com/charts/#sankey), [Chord](https://slide.airoasting.com/charts/#chord) |
-| Hierarchy (3) | [Treemap](https://slide.airoasting.com/charts/#treemap), [Tree](https://slide.airoasting.com/charts/#tree), [Sunburst](https://slide.airoasting.com/charts/#sunburst) |
-| Map (4) | [Choropleth](https://slide.airoasting.com/charts/#choropleth), [Symbol map](https://slide.airoasting.com/charts/#symbol-map), [Tile grid map](https://slide.airoasting.com/charts/#tile-map), [Flow map](https://slide.airoasting.com/charts/#flow-map) |
+### Distribution and trend (15)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#histogram"><img src="./docs/assets/charts/histogram.webp" alt="Histogram" width="100%" /><br />Histogram</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#butterfly-bar"><img src="./docs/assets/charts/butterfly-bar.webp" alt="Butterfly bar" width="100%" /><br />Butterfly bar</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#box"><img src="./docs/assets/charts/box.webp" alt="Box plot" width="100%" /><br />Box plot</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#beeswarm"><img src="./docs/assets/charts/beeswarm.webp" alt="Beeswarm" width="100%" /><br />Beeswarm</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#ridgeline"><img src="./docs/assets/charts/ridgeline.webp" alt="Ridgeline" width="100%" /><br />Ridgeline</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#line"><img src="./docs/assets/charts/line.webp" alt="Line" width="100%" /><br />Line</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#area"><img src="./docs/assets/charts/area.webp" alt="Area" width="100%" /><br />Area</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#sparkline"><img src="./docs/assets/charts/sparkline.webp" alt="Sparkline" width="100%" /><br />Sparkline</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#scenario-fan"><img src="./docs/assets/charts/scenario-fan.webp" alt="Scenario fan" width="100%" /><br />Scenario fan</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#gantt-timeline"><img src="./docs/assets/charts/gantt-timeline.webp" alt="Gantt" width="100%" /><br />Gantt</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#timeline"><img src="./docs/assets/charts/timeline.webp" alt="Timeline" width="100%" /><br />Timeline</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#cohort"><img src="./docs/assets/charts/cohort.webp" alt="Cohort" width="100%" /><br />Cohort</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#calendar"><img src="./docs/assets/charts/calendar.webp" alt="Calendar heatmap" width="100%" /><br />Calendar heatmap</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#bump"><img src="./docs/assets/charts/bump.webp" alt="Bump" width="100%" /><br />Bump</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#stream"><img src="./docs/assets/charts/stream.webp" alt="Streamgraph" width="100%" /><br />Streamgraph</a></td>
+  </tr>
+</table>
+
+### KPI (4)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#spark-table"><img src="./docs/assets/charts/spark-table.webp" alt="Metric table" width="100%" /><br />Metric table</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#bullet"><img src="./docs/assets/charts/bullet.webp" alt="Bullet" width="100%" /><br />Bullet</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#gauge"><img src="./docs/assets/charts/gauge.webp" alt="Gauge" width="100%" /><br />Gauge</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#break-even"><img src="./docs/assets/charts/break-even.webp" alt="Break-even" width="100%" /><br />Break-even</a></td>
+  </tr>
+</table>
+
+### Comparison and share (15)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#bar"><img src="./docs/assets/charts/bar.webp" alt="Bar" width="100%" /><br />Bar</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#grouped-bar"><img src="./docs/assets/charts/grouped-bar.webp" alt="Grouped bar" width="100%" /><br />Grouped bar</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#stacked-bar"><img src="./docs/assets/charts/stacked-bar.webp" alt="Stacked bar" width="100%" /><br />Stacked bar</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#waterfall"><img src="./docs/assets/charts/waterfall.webp" alt="Waterfall" width="100%" /><br />Waterfall</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#tornado"><img src="./docs/assets/charts/tornado.webp" alt="Tornado (sensitivity)" width="100%" /><br />Tornado (sensitivity)</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#pareto"><img src="./docs/assets/charts/pareto.webp" alt="Pareto" width="100%" /><br />Pareto</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#lollipop"><img src="./docs/assets/charts/lollipop.webp" alt="Lollipop" width="100%" /><br />Lollipop</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#dumbbell"><img src="./docs/assets/charts/dumbbell.webp" alt="Dumbbell" width="100%" /><br />Dumbbell</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#slope"><img src="./docs/assets/charts/slope.webp" alt="Slope" width="100%" /><br />Slope</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#radar"><img src="./docs/assets/charts/radar.webp" alt="Radar" width="100%" /><br />Radar</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#pie"><img src="./docs/assets/charts/pie.webp" alt="Pie" width="100%" /><br />Pie</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#donut"><img src="./docs/assets/charts/donut.webp" alt="Donut" width="100%" /><br />Donut</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#segmented"><img src="./docs/assets/charts/segmented.webp" alt="Segmented bar" width="100%" /><br />Segmented bar</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#waffle"><img src="./docs/assets/charts/waffle.webp" alt="Waffle" width="100%" /><br />Waffle</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#marimekko"><img src="./docs/assets/charts/marimekko.webp" alt="Marimekko" width="100%" /><br />Marimekko</a></td>
+  </tr>
+</table>
+
+### Relationship and flow (9)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#scatter"><img src="./docs/assets/charts/scatter.webp" alt="Scatter" width="100%" /><br />Scatter</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#bubble"><img src="./docs/assets/charts/bubble.webp" alt="Bubble" width="100%" /><br />Bubble</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#heatmap"><img src="./docs/assets/charts/heatmap.webp" alt="Heatmap" width="100%" /><br />Heatmap</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#network"><img src="./docs/assets/charts/network.webp" alt="Network" width="100%" /><br />Network</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#parallel"><img src="./docs/assets/charts/parallel.webp" alt="Parallel coordinates" width="100%" /><br />Parallel coordinates</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#risk-matrix"><img src="./docs/assets/charts/risk-matrix.webp" alt="Risk matrix" width="100%" /><br />Risk matrix</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#funnel"><img src="./docs/assets/charts/funnel.webp" alt="Funnel" width="100%" /><br />Funnel</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#sankey"><img src="./docs/assets/charts/sankey.webp" alt="Sankey" width="100%" /><br />Sankey</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#chord"><img src="./docs/assets/charts/chord.webp" alt="Chord" width="100%" /><br />Chord</a></td>
+  </tr>
+</table>
+
+### Hierarchy (3)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#treemap"><img src="./docs/assets/charts/treemap.webp" alt="Treemap" width="100%" /><br />Treemap</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#tree"><img src="./docs/assets/charts/tree.webp" alt="Tree" width="100%" /><br />Tree</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#sunburst"><img src="./docs/assets/charts/sunburst.webp" alt="Sunburst" width="100%" /><br />Sunburst</a></td>
+  </tr>
+</table>
+
+### Map (4)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#choropleth"><img src="./docs/assets/charts/choropleth.webp" alt="Choropleth" width="100%" /><br />Choropleth</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#symbol-map"><img src="./docs/assets/charts/symbol-map.webp" alt="Symbol map" width="100%" /><br />Symbol map</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#tile-map"><img src="./docs/assets/charts/tile-map.webp" alt="Tile grid map" width="100%" /><br />Tile grid map</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#flow-map"><img src="./docs/assets/charts/flow-map.webp" alt="Flow map" width="100%" /><br />Flow map</a></td>
+  </tr>
+</table>
 
 ## 50 templates
 

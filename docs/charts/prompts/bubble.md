@@ -2,17 +2,17 @@
 
 아래 완성 HTML과 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
 
-- 쓰임: 가로세로 자리에 벽돌 더미를 놓아 세 지표를 함께 읽는 차트
+- 쓰임: 가로세로 자리에 모눈을 그은 네모를 놓아, 칸 수로 크기까지 세는 차트
 - 잘 맞는 경우: 제품별 성장률, 이익률, 매출 규모처럼 세 지표를 함께 놓고 포트폴리오를 볼 때 잘 맞습니다.
 - 맞지 않는 경우: 항목이 열 개를 넘어 더미가 빽빽할 때는 맞지 않습니다. 이때는 산점도로 두 지표만 봅니다.
-- 엑셀 기본 차트와 다른 점: 원의 넓이를 짐작하는 대신, 벽돌 수를 세어 크기를 읽는다. 누가 물으면 이대로 답한다.
+- 엑셀 기본 차트와 다른 점: 원의 넓이를 짐작하는 대신, 네모에 그은 모눈을 세어 크기를 읽는다. 누가 물으면 이대로 답한다.
 
 ## 내 데이터의 모양
 
 아래 열이 있으면 된다. 열 이름은 달라도 되고, 순서도 상관없다. 뜻이 같은 열을 찾아 맞춘다. 두 줄은 모양을 보여 주는 예시다.
 
 제품, 성장률, 이익률, 매출
-- 프리미엄 냉장고, -3.2, 14.5, 364
+- 프리미엄 냉장고, -3.2, 17.5, 364
 - 무선 청소기, 24.6, 18.2, 248
 
 ## 만드는 법
@@ -21,7 +21,7 @@
 - 부록의 완성 HTML을 옮기고 spec과 head의 title만 내 데이터로 바꾼다. "그리는 코드"와 style은 줄이거나 고치지 않는다(언어는 words와 lang으로 바꾸고, 슬라이드에 넣을 때, 색을 바꿀 때, 음수가 있을 때만 아래 안내대로 바꾼다). 눈금, 비율, 라벨 자리, 화면 크기에 맞춘 배치는 코드가 계산한다.
 - 데이터의 필드 이름을 바꾸면 encoding도 함께 바꾼다. 지금은 x는 성장률, y는 이익률, size는 매출, label은 제품이다.
 - 단위는 options.unit에 적는다. highlight에는 예시와 같은 종류의 이름(항목이면 항목, 계열이면 계열)을 데이터와 똑같이 적는다. 결론이 전체 합계나 추세라면 거기에 가장 크게 영향을 준 이름을 고른다.
-- 크기 값은 0보다 커야 한다. 벽돌 하나가 얼마인지는 코드가 정해 범례에 적고, 벽돌 수를 세면 크기가 나온다. 가로와 세로의 단위는 xUnit과 yUnit에 적는다.
+- 크기 값은 0보다 커야 한다. 네모의 넓이가 크기다. 모눈 한 칸이 얼마인지는 코드가 정해 범례에 적는다. 가로와 세로의 단위는 xUnit과 yUnit에 적는다.
 
 ## 숫자를 다루는 법
 
@@ -70,10 +70,8 @@
 - 결과물은 내가 이 글과 데이터에 쓴 언어로 만든다. 언어를 따로 말하면 그것을 따른다. 이 안내가 한국어라는 이유로 한국어로 만들지 않는다. 내 데이터와 하고 싶은 말이 비어 있거나 한국어면 한국어로 만들고 아래 규칙은 건너뛴다.
 - 한국어가 아니면 card, 항목 이름, 단위, options의 글을 모두 그 언어로 옮기고, 필드 이름을 옮기면 encoding도 똑같이 맞추고, html의 lang(en, ja, zh-Hans 등)과 title도 바꾼다. 사람과 회사의 이름은 알려진 표기가 없으면 그대로 옮겨 적고 답변에 알린다.
 - 그리는 코드가 만드는 한글은 코드를 고치지 말고 spec 맨 앞에 words를 넣어 바꾼다. 왼쪽은 한글, 오른쪽은 옮긴 글이다. {}는 숫자나 이름이 들어가는 자리이고, 순서가 바뀌면 {1}, {2}로 적는다. 예: words: { "{}까지": "to {}", "{}이 {}보다 큼": "{1} exceeds {2}", "%p": "pp" }. 아래 말을 모두 옮겨 넣는다. 조사만 다른 말은 이름의 받침에 따라 둘 다 나오므로 모두 넣는다.
-  - 겹친 더미는 옆으로 밀고 제자리를 검은 점으로 이음
+  - 모눈 한 칸이 {} {}
   - 번호로 적은 곳: {} {} {}
-  - 번호로 적은 곳: {} {} {}, {} {} {}
-  - 벽돌 하나가 {} {}
   - 이름 옆 숫자는 {}({})
   - 출처
 - 이 밖에 그리는 코드 안의 따옴표에 든 한글(자료 없음, 확인 필요, 목표, 평균, 기타 등)도 내 데이터에서 나올 만하면 words에 더한다. 완성 HTML을 열어 볼 수 있으면 브라우저 콘솔의 "words에 없는 말"이 비었는지 보고, 남은 말을 더한다.
@@ -140,9 +138,9 @@ body { margin: 0; padding: clamp(0px, 3vw, 32px); background: #fff; }
 const spec = {
   encoding: {"x":"성장률","y":"이익률","size":"매출","label":"제품"},
   options: {"unit":"억 원","highlight":"프리미엄 냉장고","xLabel":"성장률(%)","yLabel":"이익률(%)"},
-  card: {"title":"제품 포트폴리오","subtitle":"제품별 성장률과 이익률(%), 벽돌은 매출(억 원)","takeaway":"매출 1위 프리미엄 냉장고는 매출이 3.2% 줄어듦","source":"가상 데이터","key":"3.2%"},
+  card: {"title":"제품 포트폴리오","subtitle":"제품별 성장률과 이익률(%), 네모 넓이는 매출(억 원)","takeaway":"매출 1위 프리미엄 냉장고는 매출이 3.2% 줄어듦","source":"가상 데이터","key":"3.2%"},
   data: [
-    {"제품":"프리미엄 냉장고","성장률":-3.2,"이익률":14.5,"매출":364},
+    {"제품":"프리미엄 냉장고","성장률":-3.2,"이익률":17.5,"매출":364},
     {"제품":"무선 청소기","성장률":24.6,"이익률":18.2,"매출":248},
     {"제품":"식기세척기","성장률":31.8,"이익률":9.4,"매출":122},
     {"제품":"공기청정기","성장률":4.1,"이익률":11.2,"매출":176},
@@ -274,8 +272,11 @@ function bubble(c) {
   if (book) { c.room(book.h + 250); c = { ...c, h: c.h - Math.min(book.h, c.h * .5) }; }
   const { w, h, e, u, o } = c, top = rows[0][e.size];
   if (rows.at(-1)[e.size] < 0 || !top) throw new Error('크기가 될 값에 음수가 있거나 모두 0입니다. 음수는 넓이로 그릴 수 없으니 막대 차트나 산점도를 쓰세요.');
-  const { x, y, svg } = plane(c, rows.map(r => r[e.x]), rows.map(r => r[e.y]), 46, w < 480 ? .2 : .13), R = Math.min(w, h) * (w < 480 ? .085 : .13), t = ticks(0, top, w < 480 ? 16 : 26), unit = t[1] - t[0], base = Math.sqrt(Math.PI * R * R / (top / unit)), fit = k => rows.map(q => pile(x(q[e.x]), y(q[e.y]), q[e.size], unit, base * k, 'sand', '').area), clash = l => l.some((a, i) => l.some((b, j) => j > i && a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3])), cell = base * ([1, .9, .8, .7, .6].find(k => !clash(fit(k))) ?? .8), xu = o.xUnit ?? '', yu = o.yUnit ?? '', below = rows.some(q => q[e.x] < 0);
-  c.key(['sand', `벽돌 하나가 ${e.size} ${num(unit, u)}`], tall && ['note', `이름 옆 숫자는 ${e.size}(${u.trim()})`]);
+  const { x, y, svg } = plane(c, rows.map(r => r[e.x]), rows.map(r => r[e.y]), 46, w < 480 ? .2 : .13), R = Math.min(w, h) * (w < 480 ? .085 : .13), t = ticks(0, top, w < 480 ? 16 : 26), unit = t[1] - t[0], small = Math.min(1, ...rows.filter(q => q[e.x]).map(q => Math.abs(x(q[e.x]) - x(0)) / (R * .89 * Math.sqrt(q[e.size] / top) + 2))), base = Math.sqrt(Math.PI * R * R / (top / unit)) * Math.max(.6, small),
+    // 더미는 넓이가 크기인 정사각형이다. 모눈 한 칸이 단위 하나다
+    pile = (X, Y, v, one, side, kind, title) => { const s = Math.max(3, side * Math.sqrt(v / one)), a = X - s / 2, b = Y - s / 2, steps = Array.from({ length: Math.ceil(s / side - .02) - 1 }, (_, i) => side * (i + 1)); return { area: [a, b, s, s], svg: box(a, b, s, s, kind, title) + steps.map(d => line(a, b + s - d, a + s, b + s - d, kind === 'red' ? K.paper : K.edge, .8) + line(a + d, b, a + d, b + s, kind === 'red' ? K.paper : K.edge, .8)).join('') }; },
+    fit = k => rows.map(q => pile(x(q[e.x]), y(q[e.y]), q[e.size], unit, base * k, 'sand', '').area), clash = l => l.some((a, i) => l.some((b, j) => j > i && a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3])), cell = base * ([1, .9, .8, .7, .6].find(k => !clash(fit(k))) ?? .8), xu = o.xUnit ?? '', yu = o.yUnit ?? '', below = rows.some(q => q[e.x] < 0);
+  c.key(['sand', `모눈 한 칸이 ${e.size} ${num(unit, u)}`], tall && ['note', `이름 옆 숫자는 ${e.size}(${u.trim()})`]);
   let out = (below ? `<rect x="46" y="24" width="${(Math.min(w, x(0)) - 46).toFixed(1)}" height="${h - 68}" fill="${K.hatch}" opacity=".45"/>` : '') + svg, names = '';
   if (below && x(0) <= w) out += ruler(x(0), 24, x(0), h - 44, `${c.e.x} 0`, w);
   // 겹치는 더미는 빈 자리로 조금 밀고, 제자리를 점으로 이어 둔다
@@ -285,7 +286,7 @@ function bubble(c) {
     set.push([a + go[0], b + go[1], bw, bh]);
     return go;
   });
-  if (moved.some(([p, r]) => p || r)) c.key(['note', '겹친 더미는 옆으로 밀고 제자리를 검은 점으로 이음']);
+  if (moved.some(([p, r]) => p || r)) c.key(['note', '겹친 네모는 옆으로 밀고 제자리를 검은 점으로 이음']);
   // 더미 한가운데의 흰 점이 그 제품의 가로세로 자리다
   const pins = rows.map((q, i) => { const [p, r] = moved[i], X = x(q[e.x]), Y = y(q[e.y]); return p || r ? line(X, Y, X + p, Y + r, K.ink, 1.2) + `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="3" fill="${K.ink}"/>` : `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="3.4" fill="${K.paper}" stroke="${K.ink}" stroke-width="1.6"/>`; }).join('');
   const piles = rows.map((q, i) => pile(x(q[e.x]) + moved[i][0], y(q[e.y]) + moved[i][1], q[e.size], unit, cell, hot(c, q[e.label]) ? 'red' : 'sand', `${q[e.label]}|${e.x} ${num(q[e.x], xu)}, ${e.y} ${num(q[e.y], yu)}, ${e.size} ${num(q[e.size], u)}`)), used = piles.map(p => p.area).concat(below ? [[x(0) - 3, 0, 6, h]] : []);

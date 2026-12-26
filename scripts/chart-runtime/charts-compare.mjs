@@ -15,7 +15,31 @@ export function redKey(c, stars, all, goal, name) {
 }
 
 /** 막대. 큰 순서로 세우고 막대마다 바로 위 순위까지 모자란 몫을 빗금으로 잇는다. 계단의 폭으로 순위 사이가 붙어 있는지 벌어졌는지 읽는다. */
-export function bar(c) { return stairs(c) ?? barRows(c); }
+export function bar(c) { return relay(c) ?? stairs(c) ?? barRows(c); }
+
+/** 이어 붙인 막대. 작은 항목들을 끝과 끝을 맞대어 이어, 모두 더해도 1위에 닿는지 같은 자 위에서 대어 본다. */
+export function relay(c) {
+  const { w, h, rows, e, u, o } = c, v = rows.map(r => r[e.value]), names = rows.map(r => r[e.label]), n = rows.length, dp = places(v), say = (q, unit = '') => num(q, unit, dp, dp === 1);
+  if (!o.chain || n < 4 || n > 12 || e.low != null || names.some(other) || v.some((q, i) => !(q > 0) || (i && q > v[i - 1])) || !hot(c, names[0])) return null;
+  let k = 0, sum = 0;
+  while (k < n - 2 && sum + v[n - 1 - k] <= v[0] + 1e-9) { sum = +(sum + v[n - 1 - k]).toFixed(6); k++; }
+  const left = Math.min(w * .3, Math.max(...names.map(s => textWidth(s, 14, 800))) + 12), right = textWidth(say(v[0], u), 17, 800) + 12, x = scale(0, v[0], left, w - right), rest = +(v[0] - sum).toFixed(dp), tail = `${say(sum, u)}`, lead = `${k}개를 이으면`;
+  if (k < 2 || names.some(s => textWidth(s, 14, 800) > left - 10) || textWidth(say(v[n - 1]), 14, 800) + 8 > x(v[n - 1]) - left || left + Math.max(textWidth(lead, 13, 700), textWidth(tail, 17, 800)) + 14 > x(sum - v[n - 1])) return null;
+  c.room(n * 34 + 8);
+  c.key(['ink', `작은 쪽 ${k}개를 이어 붙임`]);
+  const step = h / n, bh = Math.min(30, step * .7), Y = i => step * (i + .5), from = n - k;
+  let run = 0;
+  const bars = rows.map((r, i) => {
+    const link = i >= from, a = link ? run : 0, on = !i, tone = on ? 'red' : link ? 'ink' : 'sand', X = x(a), end = x(a + v[i]), out = box(X, Y(i) - bh / 2, end - X, bh, tone, `${names[i]}|${num(v[i], u)}`);
+    if (link) run += v[i];
+    return (link && i > from ? line(X, Y(i - 1) + bh / 2, X, Y(i) - bh / 2, K.ink, 2) : '') + out + text(left - 10, Y(i), names[i], { size: 14, weight: on ? 800 : 600, at: 'end' })
+      + (link ? text((X + end) / 2, Y(i), say(v[i]), { size: 14, weight: 800, at: 'middle', fill: K.paper }) : text(end + 8, Y(i), say(v[i], on ? u : ''), { size: on ? 17 : 14, weight: 800, fill: on ? K.red : K.ink }));
+  }).join('');
+  const X = x(v[0]), Z = Y(n - 1), a = x(sum - v[n - 1]) - 10, miss = [`${say(rest, u)}`, '모자람'];
+  // 1위의 끝을 아래까지 내려, 이어 붙인 끝이 어디서 멎는지 본다
+  return line(X, Y(0) + bh / 2, X, Z + bh / 2, K.red, 1.8, '4 4') + bars + text(a, Z - 9, lead, { size: 13, weight: 700, at: 'end' }) + text(a, Z + 9, tail, { size: 17, weight: 800, at: 'end' })
+    + (rest > 0 ? text(X + 7, Z, miss, { size: 13, weight: 800, fill: K.red }) : text(X + 7, Z, '1위와 같음', { size: 13, weight: 800, fill: K.red }));
+}
 
 /** 순위 계단. 막대를 서로 붙여 세워, 디딤판 사이의 높이가 바로 위 순위와의 차이가 되게 한다. 큰 순서로 놓인 3~10개일 때만 그린다. */
 export function stairs(c) {

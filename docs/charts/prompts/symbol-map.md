@@ -2,10 +2,10 @@
 
 아래 완성 HTML과 같은 모양으로 내 데이터를 그려 줘. 필요한 것은 이 글에 모두 있으니 다른 파일이나 URL을 찾지 않는다.
 
-- 쓰임: 지도의 제자리에서 벽돌 줄을 옆으로 끌어내, 위치와 크기를 한 줄에서 함께 읽는 지도
-- 잘 맞는 경우: 거점별 출고량, 매장별 매출처럼 값이 지점에 있고 절대량을 견줘야 할 때 잘 맞습니다.
+- 쓰임: 가까이 모인 거점을 한 막대로 잇고 나머지는 거리만큼 아래에 놓아, 물량이 한곳에 몰렸는지 보는 지도
+- 잘 맞는 경우: 거점별 출고량, 매장별 매출처럼 값이 지점에 있고, 가까이 모인 몇 곳이 큰 몫을 차지할 때 잘 맞습니다.
 - 맞지 않는 경우: 지역 전체의 비율일 때는 맞지 않습니다. 이때는 단계구분도가 낫습니다.
-- 엑셀 기본 차트와 다른 점: 지도 위에 크기를 겹쳐 그리지 않고, 제자리에서 끌어낸 벽돌 줄로 센다. 줄의 순서도 북쪽부터다. 누가 물으면 이대로 답한다.
+- 엑셀 기본 차트와 다른 점: 지도와 막대가 같은 거리 자를 쓴다. 거점을 컴퍼스로 돌려 내린 높이에 막대를 놓아, 가까이 모인 곳의 몫과 먼 곳의 몫을 한 줄에서 견준다. 누가 물으면 이대로 답한다.
 
 ## 내 데이터의 모양
 
@@ -21,7 +21,7 @@
 - 부록의 완성 HTML을 옮기고 spec과 head의 title만 내 데이터로 바꾼다. "그리는 코드"와 style은 줄이거나 고치지 않는다(언어는 words와 lang으로 바꾸고, 슬라이드에 넣을 때, 색을 바꿀 때, 음수가 있을 때만 아래 안내대로 바꾼다). 눈금, 비율, 라벨 자리, 화면 크기에 맞춘 배치는 코드가 계산한다.
 - 데이터의 필드 이름을 바꾸면 encoding도 함께 바꾼다. 지금은 lon은 경도, lat은 위도, size는 출고, label은 거점이다.
 - 단위는 options.unit에 적는다. highlight에는 예시와 같은 종류의 이름(항목이면 항목, 계열이면 계열)을 데이터와 똑같이 적는다. 결론이 전체 합계나 추세라면 거기에 가장 크게 영향을 준 이름을 고른다.
-- 벽돌 하나가 얼마인지는 코드가 정해 범례에 적는다. 거점은 12곳까지 북쪽부터 줄로 선다. 경도와 위도를 숫자로 적는다. 도시 이름만 받았으면 시청 근처 좌표를 쓰고 부제에 "도시 중심에 표시"라고 적는다. 광주처럼 같은 이름의 도시가 둘이면 광역시로 그리고, 맞는지 답변에서 묻는다. 어디인지 알 수 없는 곳은 지어내지 말고 묻는다.
+- 서로 가까운 거점 2~6곳이 큰 몫을 차지한다는 말이 결론이면 highlight에 그 거점들을 배열로 적는다. 모두 품는 가장 작은 원의 반경과 비중은 코드가 셈해 적으므로, 제목의 반경은 화면에 나온 값과 같게 적는다. 강조가 하나이거나 서로 멀면 북쪽부터 세운 벽돌 줄로 그려진다. 거점은 12곳까지가 알맞다. 경도와 위도를 숫자로 적는다. 도시 이름만 받았으면 시청 근처 좌표를 쓰고 부제에 "도시 중심에 표시"라고 적는다. 광주처럼 같은 이름의 도시가 둘이면 광역시로 그리고, 맞는지 답변에서 묻는다. 어디인지 알 수 없는 곳은 지어내지 말고 묻는다.
 - 지도는 우리나라만 그린다. 다른 나라의 지점이면 막대 차트로 바꾸자고 제안한다.
 
 ## 숫자를 다루는 법
@@ -71,9 +71,15 @@
 - 결과물은 내가 이 글과 데이터에 쓴 언어로 만든다. 언어를 따로 말하면 그것을 따른다. 이 안내가 한국어라는 이유로 한국어로 만들지 않는다. 내 데이터와 하고 싶은 말이 비어 있거나 한국어면 한국어로 만들고 아래 규칙은 건너뛴다.
 - 한국어가 아니면 card, 항목 이름, 단위, options의 글을 모두 그 언어로 옮기고, 필드 이름을 옮기면 encoding도 똑같이 맞추고, html의 lang(en, ja, zh-Hans 등)과 title도 바꾼다. 사람과 회사의 이름은 알려진 표기가 없으면 그대로 옮겨 적고 답변에 알린다.
 - 그리는 코드가 만드는 한글은 코드를 고치지 말고 spec 맨 앞에 words를 넣어 바꾼다. 왼쪽은 한글, 오른쪽은 옮긴 글이다. {}는 숫자나 이름이 들어가는 자리이고, 순서가 바뀌면 {1}, {2}로 적는다. 예: words: { "{}까지": "to {}", "{}이 {}보다 큼": "{1} exceeds {2}", "%p": "pp" }. 아래 말을 모두 옮겨 넣는다. 조사만 다른 말은 이름의 받침에 따라 둘 다 나오므로 모두 넣는다.
+  - {} ({}%), 중심에서 {}km
+  - {}, 중심에서 {}km
   - {}건
+  - 막대 길이는 {}
+  - 반경 {}km 안 {}곳
+  - 반경 {}km 안 {}곳, {}
   - 벽돌 하나가 {}
   - 빨간 {}곳이 전체의 {}%
+  - 아래로 갈수록 중심에서 멂
   - 울릉도와 독도
   - 위에서부터 북쪽
   - 출처
@@ -141,7 +147,7 @@ body { margin: 0; padding: clamp(0px, 3vw, 32px); background: #fff; }
 const spec = {
   encoding: {"lon":"경도","lat":"위도","size":"출고","label":"거점"},
   options: {"unit":"건","highlight":["평택","용인","김포"]},
-  card: {"title":"물류 거점별 하루 출고량","subtitle":"물류 계열사, 11월 일평균 출고(건)","takeaway":"평택, 용인, 김포 수도권 세 거점이 하루 출고 81,000건의 54%를 처리함","source":"가상 데이터","key":"54%"},
+  card: {"title":"물류 거점별 하루 출고량","subtitle":"물류 계열사, 11월 일평균 출고(건)","takeaway":"반경 39km 안에 모인 평택, 용인, 김포가 하루 출고 81,000건의 54%를 처리함","source":"가상 데이터","key":"54%"},
   data: [
     {"거점":"평택","경도":127.11,"위도":36.99,"출고":18400},
     {"거점":"용인","경도":127.18,"위도":37.24,"출고":15200},
@@ -282,8 +288,11 @@ function bubble(c) {
   if (book) { c.room(book.h + 250); c = { ...c, h: c.h - Math.min(book.h, c.h * .5) }; }
   const { w, h, e, u, o } = c, top = rows[0][e.size];
   if (rows.at(-1)[e.size] < 0 || !top) throw new Error('크기가 될 값에 음수가 있거나 모두 0입니다. 음수는 넓이로 그릴 수 없으니 막대 차트나 산점도를 쓰세요.');
-  const { x, y, svg } = plane(c, rows.map(r => r[e.x]), rows.map(r => r[e.y]), 46, w < 480 ? .2 : .13), R = Math.min(w, h) * (w < 480 ? .085 : .13), t = ticks(0, top, w < 480 ? 16 : 26), unit = t[1] - t[0], base = Math.sqrt(Math.PI * R * R / (top / unit)), fit = k => rows.map(q => pile(x(q[e.x]), y(q[e.y]), q[e.size], unit, base * k, 'sand', '').area), clash = l => l.some((a, i) => l.some((b, j) => j > i && a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3])), cell = base * ([1, .9, .8, .7, .6].find(k => !clash(fit(k))) ?? .8), xu = o.xUnit ?? '', yu = o.yUnit ?? '', below = rows.some(q => q[e.x] < 0);
-  c.key(['sand', `벽돌 하나가 ${e.size} ${num(unit, u)}`], tall && ['note', `이름 옆 숫자는 ${e.size}(${u.trim()})`]);
+  const { x, y, svg } = plane(c, rows.map(r => r[e.x]), rows.map(r => r[e.y]), 46, w < 480 ? .2 : .13), R = Math.min(w, h) * (w < 480 ? .085 : .13), t = ticks(0, top, w < 480 ? 16 : 26), unit = t[1] - t[0], small = Math.min(1, ...rows.filter(q => q[e.x]).map(q => Math.abs(x(q[e.x]) - x(0)) / (R * .89 * Math.sqrt(q[e.size] / top) + 2))), base = Math.sqrt(Math.PI * R * R / (top / unit)) * Math.max(.6, small),
+    // 더미는 넓이가 크기인 정사각형이다. 모눈 한 칸이 단위 하나다
+    pile = (X, Y, v, one, side, kind, title) => { const s = Math.max(3, side * Math.sqrt(v / one)), a = X - s / 2, b = Y - s / 2, steps = Array.from({ length: Math.ceil(s / side - .02) - 1 }, (_, i) => side * (i + 1)); return { area: [a, b, s, s], svg: box(a, b, s, s, kind, title) + steps.map(d => line(a, b + s - d, a + s, b + s - d, kind === 'red' ? K.paper : K.edge, .8) + line(a + d, b, a + d, b + s, kind === 'red' ? K.paper : K.edge, .8)).join('') }; },
+    fit = k => rows.map(q => pile(x(q[e.x]), y(q[e.y]), q[e.size], unit, base * k, 'sand', '').area), clash = l => l.some((a, i) => l.some((b, j) => j > i && a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3])), cell = base * ([1, .9, .8, .7, .6].find(k => !clash(fit(k))) ?? .8), xu = o.xUnit ?? '', yu = o.yUnit ?? '', below = rows.some(q => q[e.x] < 0);
+  c.key(['sand', `모눈 한 칸이 ${e.size} ${num(unit, u)}`], tall && ['note', `이름 옆 숫자는 ${e.size}(${u.trim()})`]);
   let out = (below ? `<rect x="46" y="24" width="${(Math.min(w, x(0)) - 46).toFixed(1)}" height="${h - 68}" fill="${K.hatch}" opacity=".45"/>` : '') + svg, names = '';
   if (below && x(0) <= w) out += ruler(x(0), 24, x(0), h - 44, `${c.e.x} 0`, w);
   // 겹치는 더미는 빈 자리로 조금 밀고, 제자리를 점으로 이어 둔다
@@ -293,7 +302,7 @@ function bubble(c) {
     set.push([a + go[0], b + go[1], bw, bh]);
     return go;
   });
-  if (moved.some(([p, r]) => p || r)) c.key(['note', '겹친 더미는 옆으로 밀고 제자리를 검은 점으로 이음']);
+  if (moved.some(([p, r]) => p || r)) c.key(['note', '겹친 네모는 옆으로 밀고 제자리를 검은 점으로 이음']);
   // 더미 한가운데의 흰 점이 그 제품의 가로세로 자리다
   const pins = rows.map((q, i) => { const [p, r] = moved[i], X = x(q[e.x]), Y = y(q[e.y]); return p || r ? line(X, Y, X + p, Y + r, K.ink, 1.2) + `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="3" fill="${K.ink}"/>` : `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="3.4" fill="${K.paper}" stroke="${K.ink}" stroke-width="1.6"/>`; }).join('');
   const piles = rows.map((q, i) => pile(x(q[e.x]) + moved[i][0], y(q[e.y]) + moved[i][1], q[e.size], unit, cell, hot(c, q[e.label]) ? 'red' : 'sand', `${q[e.label]}|${e.x} ${num(q[e.x], xu)}, ${e.y} ${num(q[e.y], yu)}, ${e.size} ${num(q[e.size], u)}`)), used = piles.map(p => p.area).concat(below ? [[x(0) - 3, 0, 6, h]] : []);
@@ -314,6 +323,40 @@ function bubble(c) {
   });
   if (tiny.length) c.key(['note', `번호로 적은 곳: ${tiny.slice(0, 8).join(', ')}${tiny.length > 8 ? ` 외 ${tiny.length - 8}곳` : ''}`]);
   return out + rows.map((q, i) => [hot(c, q[e.label]), piles[i].svg]).sort((a, b) => a[0] - b[0]).map(p => p[1]).join('') + pins + names + (book ? book.draw(whole - book.h) : '');
+}
+function compass(c) {
+  const { w, h, e, u } = c, small = w < 480, rows = c.rows.filter(r => r[e.size] > 0), picks = rows.filter(r => hot(c, r[e.label]));
+  inKorea(c.rows.map(r => [r[e.label], r[e.lon], r[e.lat]]));
+  if (rows.length !== c.rows.length || rows.length > 12 || picks.length < 2 || picks.length > 6 || picks.length === rows.length) return null;
+  if (small) c.room(330);
+  const head = small ? 30 : 0, mw = small ? w * .54 : Math.min(w * .44, h * .661), mh = Math.min(h - head, mw / .661), map = korea(mw, mh), k = map.at(127, 36)[1] - map.at(127, 37)[1], off = head + (small ? 14 : (h - mh) / 2), at = r => { const [a, b] = map.at(r[e.lon], r[e.lat]); return [a, b + off]; }, pts = picks.map(at), far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+  // 두 점이나 세 점이 정하는 원 가운데 결론 거점을 모두 품는 가장 작은 원
+  const rounds = pts.flatMap((p, i) => pts.slice(i + 1).flatMap((q, j) => [[(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], ...pts.slice(i + j + 2).map(s => { const d = 2 * (p[0] * (q[1] - s[1]) + q[0] * (s[1] - p[1]) + s[0] * (p[1] - q[1])), g = z => z[0] ** 2 + z[1] ** 2; return d ? [(g(p) * (q[1] - s[1]) + g(q) * (s[1] - p[1]) + g(s) * (p[1] - q[1])) / d, (g(p) * (s[0] - q[0]) + g(q) * (p[0] - s[0]) + g(s) * (q[0] - p[0])) / d] : null; })])).filter(Boolean), [cx, cy] = rounds.map(z => [z, Math.max(...pts.map(p => far(z, p)))]).sort((a, b) => a[1] - b[1])[0][0], R = Math.max(...pts.map(p => far([cx, cy], p))), km = px => px / k * 111.2;
+  const list = rows.map(r => { const p = at(r); return { r, p, d: far([cx, cy], p), v: r[e.size], on: picks.includes(r), n: r[e.label] }; }).sort((a, b) => b.on - a.on || a.d - b.d), all = total(list.map(q => q.v)), near = list.filter(q => !q.on), last = list.at(-1);
+  if (km(R) > 130 || near.some(q => q.d <= R) || last.d < R * 1.6) return null;
+  // 막대의 길이가 양이고 높낮이는 거리다. 결론 거점은 원 높이에서 한 줄로 잇는다
+  const X0 = mw + (small ? 12 : 34), sw = w - X0 - 2, thick = Math.max(R * 2, 30), T = 13, top = cy + thick / 2 + 8 + T / 2, most = total(picks.map(r => r[e.size])), long = v => v / most * sw, say = q => `${q.n} ${num(q.v, u)}`;
+  if (sw < 100 || near.some(q => long(q.v) + 6 + textWidth(say(q), 13, 700) > sw)) return null;
+  let edge = top - T - 5; near.forEach(q => { q.y = Math.max(cy + q.d, edge + T + 5); edge = q.y; });
+  edge = h - T / 2 - 1; [...near].reverse().forEach(q => { q.y = Math.min(q.y, edge); edge = q.y - T - 5; });
+  if (near[0].y < top - 1) return null;
+  c.key(['note', `막대 길이는 ${e.size}`], ['note', '아래로 갈수록 중심에서 멂']);
+  const ring = d => `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${d.toFixed(1)}" fill="none" stroke="${K.cross}" stroke-width="1.2"/>`, hundreds = [100, 200, 300, 400].map(q => q / 111.2 * k).filter(d => d > R * 1.3 && d < last.d + 8);
+  let out = `<g transform="translate(0 ${off.toFixed(1)})">${map.svg.replaceAll(`fill="${K.sand}"`, `fill="${K.cross}" fill-opacity=".6"`)}</g>` + `<svg x="0" y="${head}" width="${(mw + 4).toFixed(1)}" height="${(h - head).toFixed(1)}" viewBox="0 ${head} ${(mw + 4).toFixed(1)} ${(h - head).toFixed(1)}" style="overflow:hidden">${hundreds.map(ring).join('')}</svg>`;
+  out += near.map(q => `<path d="M${q.p.map(v => v.toFixed(1)).join(' ')}A${q.d.toFixed(1)} ${q.d.toFixed(1)} 0 0 ${q.p[0] > cx ? 1 : 0} ${cx.toFixed(1)} ${(cy + q.d).toFixed(1)}H${(X0 - (small ? 10 : 24)).toFixed(1)}L${X0.toFixed(1)} ${q.y.toFixed(1)}" fill="none" stroke="${K.ink}" stroke-width="1.1"/>`).join('') + line(cx, cy, cx, cy + last.d, K.ink, 1.4);
+  out += `<path d="M${cx.toFixed(1)} ${cy.toFixed(1)}H${X0.toFixed(1)}" stroke="${K.red}" stroke-width="1.8"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${R.toFixed(1)}" fill="${K.rose}" fill-opacity=".75" stroke="${K.red}" stroke-width="2.4"/>`;
+  out += list.map(q => `<circle cx="${q.p[0].toFixed(1)}" cy="${q.p[1].toFixed(1)}" r="${q.on ? 4.5 : 3.8}" fill="${q.on ? K.red : K.ink}" stroke="${K.paper}" stroke-width="1.3"${tip(`${q.n}|${num(q.v, u)}, 중심에서 ${num(km(q.d), 'km', 0)}`)}/>`).join('');
+  // 거리 글자는 저마다 제 원 위에 놓는다. 점이나 호에 닿으면 뺀다
+  out += hundreds.map(d => { const s = num(km(d), 'km', 0), lx = cx - 5 - textWidth(s, 12, 500); return lx < 0 || cy + d > h - 6 || near.some(q => (q.p[0] < cx && Math.abs(q.d - d) < 13) || (q.p[0] > lx - 6 && q.p[0] < cx + 4 && Math.abs(q.p[1] - cy - d) < 13)) ? '' : text(cx - 5, cy + d, s, { size: 12, at: 'end', fill: K.sub, halo: true }); }).join('');
+  let run = X0; const join = list.filter(q => q.on).map(q => { q.x = run; q.w = long(q.v); run += q.w; return q; }), y0 = cy - thick / 2, share = most / all, title = `반경 ${num(km(R), 'km', 0)} 안 ${picks.length}곳`, roomy = join.every(q => textWidth(q.n, 13, 800) < q.w - 4);
+  out += join.map(q => box(q.x, y0, q.w, thick, 'red', `${q.n}|${num(q.v, u)} (${percent(q.v / all * 100)})`)).join('') + join.slice(1).map(q => line(q.x, y0, q.x, y0 + thick, K.paper, 1.4)).join('');
+  if (roomy) out += join.map(q => text(q.x + q.w / 2, cy, q.n, { size: 13, weight: 800, at: 'middle', fill: 'var(--sc-on-red)' })).join('');
+  out += near.map(q => box(X0, q.y - T / 2, long(q.v), T, 'sand', `${q.n}|${num(q.v, u)} (${percent(q.v / all * 100)}), 중심에서 ${num(km(q.d), 'km', 0)}`) + text(X0 + long(q.v) + 6, q.y, say(q), { size: 13, weight: 700 })).join('') + line(X0, y0, X0, near.at(-1).y + T / 2, K.ink, 1.6);
+  const big = small ? 26 : 38, pc = percent(share * 100), pw = textWidth(pc, big, 800);
+  if (y0 - big < (small ? head - 14 : 0)) return null;
+  const rest = `${title}, ${num(most, u)}`, fits = pw + 10 + textWidth(rest, 14, 800) < sw;
+  out += text(X0, y0 - 6 - big * .5, pc, { size: big, weight: 800, fill: K.red });
+  return out + (small ? text(0, 10, title, { size: 14, weight: 800, fill: K.red }) + text(textWidth(title, 14, 800) + 10, 10, wrap(picks.map(r => r[e.label]).join(', '), w - textWidth(title, 14, 800) - 12, 14, 700, 1), { size: 14, weight: 700 }) : fits ? text(X0 + pw + 10, y0 - 14, rest, { size: 14, weight: 800 }) : '');
 }
 function drawnOut(c) {
   const { w, h, e, u } = c, small = w < 480;
@@ -365,7 +408,7 @@ function seat(X, Y, d, tw, taken, [x0, y0, x1, y1]) {
   }));
   return all.reduce((m, s) => s.score < m.score ? s : m);
 }
-function symbolMap(c) { return drawnOut(c) ?? towers(c); }
+function symbolMap(c) { return compass(c) ?? drawnOut(c) ?? towers(c); }
 function towers(c) {
   const { w, h, e, u } = c;
   inKorea(c.rows.map(r => [r[e.label], r[e.lon], r[e.lat]]));

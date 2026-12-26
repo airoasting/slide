@@ -1,24 +1,29 @@
-# 슬라이드 라이브러리 (Slide Library)
+# 슬라이드·차트 라이브러리 (Slide · Chart Library)
 
 <p align="center">
-  <b>한국어</b> ·
   <a href="./README.en.md">English</a> ·
+  <b>한국어</b> ·
   <a href="./README.ja.md">日本語</a>
 </p>
 
 <p align="center">
   <a href="https://slide.airoasting.com/">
-    <img src="./docs/assets/og-image.png" alt="슬라이드 라이브러리, AI에게 한 문장만 던지면 주제에 맞는 템플릿을 골라 슬라이드를 만들어 줍니다. 템플릿 50종, 차트 50종." width="100%" />
+    <img src="./docs/assets/og-image.png" alt="슬라이드·차트 라이브러리 100. 프롬프트를 복사해 붙여 넣으면 AI가 슬라이드와 차트를 만들어 줍니다. 슬라이드 50종, 차트 50종." width="100%" />
   </a>
 </p>
 
-🔗 **갤러리 바로 보기**: <https://slide.airoasting.com/>
+🔗 **갤러리 바로 보기**: [슬라이드 50종](https://slide.airoasting.com/) · [차트 50종](https://slide.airoasting.com/charts/)
 
-슬라이드 라이브러리는 컨설팅 회사 수준의 발표 자료를 디자이너 없이 AI로 만들 수 있게 돕는 슬라이드 디자인 모음입니다. 액션 타이틀로 결론부터 말하는 컨설팅 덱부터 이사회·IR, 분기 실적 리뷰, 개조식 추진계획, 리서치 브리핑, 브랜드 제안과 제품 카탈로그까지 50가지 디자인을 갖췄습니다. 원하는 스타일을 고르고 담을 내용을 알려 주시면, AI가 그 디자인 그대로 새 슬라이드를 완성합니다.
+슬라이드·차트 라이브러리는 컨설팅 회사 수준의 발표 자료를 디자이너 없이 AI로 만들 수 있게 돕는 디자인 모음입니다. 슬라이드 50종과 차트 50종, 모두 100종입니다.
+
+슬라이드는 액션 타이틀로 결론부터 말하는 컨설팅 덱부터 이사회·IR, 분기 실적 리뷰, 개조식 추진계획, 리서치 브리핑, 브랜드 제안과 제품 카탈로그까지 50가지 디자인을 갖췄습니다. 원하는 스타일을 고르고 담을 내용을 알려 주시면, AI가 그 디자인 그대로 새 슬라이드를 완성합니다.
+
+차트는 실적, 비용, 인력, 지역 판매처럼 경영 보고에 자주 나오는 장면을 50가지로 그렸습니다. 프롬프트를 복사하고 내 데이터를 붙이시면 같은 모양으로 다시 그려 드립니다. 차트만 따로 쓰셔도 되고, 만든 슬라이드에 넣으셔도 됩니다.
 
 ## 이럴 때 쓰면 좋습니다
 
 - 이사회 보고, IR, 전략 제안, 강연 자료를 짧은 시간에 만들어야 할 때
+- 숫자는 있는데 어떤 차트로 보여 줄지 정하기 어려울 때
 - 디자인 감각이나 별도 도구 없이도 일관된 완성도를 내고 싶을 때
 - 매번 처음부터 만들지 않고, 검증된 템플릿을 반복해서 쓰고 싶을 때
 
@@ -53,30 +58,137 @@ https://github.com/airoasting/slide 저장소를 클론하고, AGENTS.md를 따�
 
 결과물은 그 자료의 디자인 규칙을 담은 문서 한 편입니다. 이후로는 "이 설계도대로 새 슬라이드 만들어줘" 한마디면 같은 톤을 반복해서 쓰실 수 있습니다. 자세한 내용은 [`SKILL.md`](./SKILL.md)에 있습니다.
 
-## 차트 50종
-
-사이트 상단의 **차트** 메뉴(<https://slide.airoasting.com/charts/>)에 경영 보고에 바로 쓰는 차트 50종을 모았습니다. 실적, 비용, 파이프라인, 인력, 지역 판매 같은 장면을 가상 데이터로 그렸고, 카드마다 쓰는 장면과 쓸 때, 피할 때를 적었습니다. 마음에 드는 차트에서 **프롬프트 복사**를 눌러 AI 비서에게 붙여 넣고 맨 끝에 내 데이터를 붙이시면 같은 모양으로 다시 그려 드립니다. 완성된 차트의 코드가 프롬프트 안에 들어 있어 다른 파일은 필요 없습니다. 슬라이드를 만들 때 "이 데이터는 폭포 차트로"처럼 말씀하셔도 됩니다.
-
-여섯 갈래로 나누었습니다. 이름을 누르면 사이트에서 그 차트로 바로 갑니다.
-
-| 갈래 | 차트 |
-|---|---|
-| 분포와 추이 (15종) | [히스토그램](https://slide.airoasting.com/charts/#histogram), [나비형 막대 차트](https://slide.airoasting.com/charts/#butterfly-bar), [박스 플롯](https://slide.airoasting.com/charts/#box), [비스웜](https://slide.airoasting.com/charts/#beeswarm), [릿지라인](https://slide.airoasting.com/charts/#ridgeline), [라인 차트](https://slide.airoasting.com/charts/#line), [영역 차트](https://slide.airoasting.com/charts/#area), [스파크라인](https://slide.airoasting.com/charts/#sparkline), [시나리오 전망 차트](https://slide.airoasting.com/charts/#scenario-fan), [간트 차트](https://slide.airoasting.com/charts/#gantt-timeline), [타임라인](https://slide.airoasting.com/charts/#timeline), [코호트 차트](https://slide.airoasting.com/charts/#cohort), [캘린더 히트맵](https://slide.airoasting.com/charts/#calendar), [범프 차트](https://slide.airoasting.com/charts/#bump), [스트림그래프](https://slide.airoasting.com/charts/#stream) |
-| KPI (4종) | [지표 표](https://slide.airoasting.com/charts/#spark-table), [불릿 차트](https://slide.airoasting.com/charts/#bullet), [게이지](https://slide.airoasting.com/charts/#gauge), [손익분기 차트](https://slide.airoasting.com/charts/#break-even) |
-| 비교와 비율 (15종) | [막대 차트](https://slide.airoasting.com/charts/#bar), [묶은 막대 차트](https://slide.airoasting.com/charts/#grouped-bar), [누적 막대 차트](https://slide.airoasting.com/charts/#stacked-bar), [폭포 차트](https://slide.airoasting.com/charts/#waterfall), [민감도 차트](https://slide.airoasting.com/charts/#tornado), [파레토 차트](https://slide.airoasting.com/charts/#pareto), [롤리팝 차트](https://slide.airoasting.com/charts/#lollipop), [덤벨 차트](https://slide.airoasting.com/charts/#dumbbell), [슬로프 차트](https://slide.airoasting.com/charts/#slope), [레이더 차트](https://slide.airoasting.com/charts/#radar), [파이 차트](https://slide.airoasting.com/charts/#pie), [도넛 차트](https://slide.airoasting.com/charts/#donut), [비율 막대](https://slide.airoasting.com/charts/#segmented), [와플 차트](https://slide.airoasting.com/charts/#waffle), [마리메코 차트](https://slide.airoasting.com/charts/#marimekko) |
-| 관계와 흐름 (9종) | [산점도](https://slide.airoasting.com/charts/#scatter), [버블 차트](https://slide.airoasting.com/charts/#bubble), [히트맵](https://slide.airoasting.com/charts/#heatmap), [네트워크](https://slide.airoasting.com/charts/#network), [평행 좌표](https://slide.airoasting.com/charts/#parallel), [위험 지도](https://slide.airoasting.com/charts/#risk-matrix), [퍼널 차트](https://slide.airoasting.com/charts/#funnel), [생키 다이어그램](https://slide.airoasting.com/charts/#sankey), [코드 다이어그램](https://slide.airoasting.com/charts/#chord) |
-| 계층 (3종) | [트리맵](https://slide.airoasting.com/charts/#treemap), [트리](https://slide.airoasting.com/charts/#tree), [선버스트](https://slide.airoasting.com/charts/#sunburst) |
-| 지도 (4종) | [단계구분도](https://slide.airoasting.com/charts/#choropleth), [기호 지도](https://slide.airoasting.com/charts/#symbol-map), [타일 격자 지도](https://slide.airoasting.com/charts/#tile-map), [흐름 지도](https://slide.airoasting.com/charts/#flow-map) |
-
-차트를 그리는 코드와 디자인은 이 저장소에서 직접 만들었고 외부 차트 라이브러리를 쓰지 않습니다. 결론을 맨 위에 쓰고, 빨강은 결론에, 노란 자는 목표나 평균 같은 기준선에만 씁니다. 고르고 쓰는 규칙은 [`references/chart-rules.md`](./references/chart-rules.md)에 있습니다.
-
 ## 한국어 카피가 어색하게 나온다면
 
 AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집니다. 한 헤드라인에 두 주장을 `~고,`로 잇고, 지표가 사람처럼 "발목을 잡고" "재방문을 사지 못하는" 식입니다. 이 라이브러리는 HTML을 조립하기 전에 카피 게이트 다섯 줄을 통과시킵니다. 한 헤드라인에 주장 하나, 40자 이하, 무생물 주어에 사람 동사 금지, 은유 주어 금지, 조어 금지. 자세한 규칙은 [`references/content-rules.md`](./references/content-rules.md) §4.7에 있고, 정본은 [`korean` 스킬](https://github.com/airoasting/korean)의 `references/korean-rules.md`입니다. `korean` 스킬의 `count-patterns.py`로 덱 HTML을 재면 점수와 먼저 손볼 문장 3개가 나옵니다.
 
 ---
 
-## 📊 템플릿 갤러리
+## 📈 차트 갤러리 (50종)
+
+사이트 상단의 **차트** 메뉴(<https://slide.airoasting.com/charts/>)에 경영 보고에 바로 쓰는 차트 50종을 모았습니다. 실적, 비용, 파이프라인, 인력, 지역 판매 같은 장면을 가상 데이터로 그렸고, 카드마다 쓰는 장면과 쓸 때, 피할 때를 적었습니다. 마음에 드는 차트에서 **프롬프트 복사**를 눌러 AI 비서에게 붙여 넣고 맨 끝에 내 데이터를 붙이시면 같은 모양으로 다시 그려 드립니다. 완성된 차트의 코드가 프롬프트 안에 들어 있어 다른 파일은 필요 없습니다. 슬라이드를 만들 때 "이 데이터는 폭포 차트로"처럼 말씀하셔도 됩니다.
+
+여섯 갈래로 나누었습니다. 그림이나 이름을 누르면 사이트에서 그 차트로 바로 갑니다.
+
+### 분포와 추이 (15종)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#histogram"><img src="./docs/assets/charts/histogram.webp" alt="히스토그램" width="100%" /><br />히스토그램</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#butterfly-bar"><img src="./docs/assets/charts/butterfly-bar.webp" alt="나비형 막대 차트" width="100%" /><br />나비형 막대 차트</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#box"><img src="./docs/assets/charts/box.webp" alt="박스 플롯" width="100%" /><br />박스 플롯</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#beeswarm"><img src="./docs/assets/charts/beeswarm.webp" alt="비스웜" width="100%" /><br />비스웜</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#ridgeline"><img src="./docs/assets/charts/ridgeline.webp" alt="릿지라인" width="100%" /><br />릿지라인</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#line"><img src="./docs/assets/charts/line.webp" alt="라인 차트" width="100%" /><br />라인 차트</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#area"><img src="./docs/assets/charts/area.webp" alt="영역 차트" width="100%" /><br />영역 차트</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#sparkline"><img src="./docs/assets/charts/sparkline.webp" alt="스파크라인" width="100%" /><br />스파크라인</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#scenario-fan"><img src="./docs/assets/charts/scenario-fan.webp" alt="시나리오 전망 차트" width="100%" /><br />시나리오 전망 차트</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#gantt-timeline"><img src="./docs/assets/charts/gantt-timeline.webp" alt="간트 차트" width="100%" /><br />간트 차트</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#timeline"><img src="./docs/assets/charts/timeline.webp" alt="타임라인" width="100%" /><br />타임라인</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#cohort"><img src="./docs/assets/charts/cohort.webp" alt="코호트 차트" width="100%" /><br />코호트 차트</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#calendar"><img src="./docs/assets/charts/calendar.webp" alt="캘린더 히트맵" width="100%" /><br />캘린더 히트맵</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#bump"><img src="./docs/assets/charts/bump.webp" alt="범프 차트" width="100%" /><br />범프 차트</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#stream"><img src="./docs/assets/charts/stream.webp" alt="스트림그래프" width="100%" /><br />스트림그래프</a></td>
+  </tr>
+</table>
+
+### KPI (4종)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#spark-table"><img src="./docs/assets/charts/spark-table.webp" alt="지표 표" width="100%" /><br />지표 표</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#bullet"><img src="./docs/assets/charts/bullet.webp" alt="불릿 차트" width="100%" /><br />불릿 차트</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#gauge"><img src="./docs/assets/charts/gauge.webp" alt="게이지" width="100%" /><br />게이지</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#break-even"><img src="./docs/assets/charts/break-even.webp" alt="손익분기 차트" width="100%" /><br />손익분기 차트</a></td>
+  </tr>
+</table>
+
+### 비교와 비율 (15종)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#bar"><img src="./docs/assets/charts/bar.webp" alt="막대 차트" width="100%" /><br />막대 차트</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#grouped-bar"><img src="./docs/assets/charts/grouped-bar.webp" alt="묶은 막대 차트" width="100%" /><br />묶은 막대 차트</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#stacked-bar"><img src="./docs/assets/charts/stacked-bar.webp" alt="누적 막대 차트" width="100%" /><br />누적 막대 차트</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#waterfall"><img src="./docs/assets/charts/waterfall.webp" alt="폭포 차트" width="100%" /><br />폭포 차트</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#tornado"><img src="./docs/assets/charts/tornado.webp" alt="민감도 차트" width="100%" /><br />민감도 차트</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#pareto"><img src="./docs/assets/charts/pareto.webp" alt="파레토 차트" width="100%" /><br />파레토 차트</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#lollipop"><img src="./docs/assets/charts/lollipop.webp" alt="롤리팝 차트" width="100%" /><br />롤리팝 차트</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#dumbbell"><img src="./docs/assets/charts/dumbbell.webp" alt="덤벨 차트" width="100%" /><br />덤벨 차트</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#slope"><img src="./docs/assets/charts/slope.webp" alt="슬로프 차트" width="100%" /><br />슬로프 차트</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#radar"><img src="./docs/assets/charts/radar.webp" alt="레이더 차트" width="100%" /><br />레이더 차트</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#pie"><img src="./docs/assets/charts/pie.webp" alt="파이 차트" width="100%" /><br />파이 차트</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#donut"><img src="./docs/assets/charts/donut.webp" alt="도넛 차트" width="100%" /><br />도넛 차트</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#segmented"><img src="./docs/assets/charts/segmented.webp" alt="비율 막대" width="100%" /><br />비율 막대</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#waffle"><img src="./docs/assets/charts/waffle.webp" alt="와플 차트" width="100%" /><br />와플 차트</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#marimekko"><img src="./docs/assets/charts/marimekko.webp" alt="마리메코 차트" width="100%" /><br />마리메코 차트</a></td>
+  </tr>
+</table>
+
+### 관계와 흐름 (9종)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#scatter"><img src="./docs/assets/charts/scatter.webp" alt="산점도" width="100%" /><br />산점도</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#bubble"><img src="./docs/assets/charts/bubble.webp" alt="버블 차트" width="100%" /><br />버블 차트</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#heatmap"><img src="./docs/assets/charts/heatmap.webp" alt="히트맵" width="100%" /><br />히트맵</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#network"><img src="./docs/assets/charts/network.webp" alt="네트워크" width="100%" /><br />네트워크</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#parallel"><img src="./docs/assets/charts/parallel.webp" alt="평행 좌표" width="100%" /><br />평행 좌표</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#risk-matrix"><img src="./docs/assets/charts/risk-matrix.webp" alt="위험 지도" width="100%" /><br />위험 지도</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#funnel"><img src="./docs/assets/charts/funnel.webp" alt="퍼널 차트" width="100%" /><br />퍼널 차트</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#sankey"><img src="./docs/assets/charts/sankey.webp" alt="생키 다이어그램" width="100%" /><br />생키 다이어그램</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#chord"><img src="./docs/assets/charts/chord.webp" alt="코드 다이어그램" width="100%" /><br />코드 다이어그램</a></td>
+  </tr>
+</table>
+
+### 계층 (3종)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#treemap"><img src="./docs/assets/charts/treemap.webp" alt="트리맵" width="100%" /><br />트리맵</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#tree"><img src="./docs/assets/charts/tree.webp" alt="트리" width="100%" /><br />트리</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#sunburst"><img src="./docs/assets/charts/sunburst.webp" alt="선버스트" width="100%" /><br />선버스트</a></td>
+  </tr>
+</table>
+
+### 지도 (4종)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#choropleth"><img src="./docs/assets/charts/choropleth.webp" alt="단계구분도" width="100%" /><br />단계구분도</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#symbol-map"><img src="./docs/assets/charts/symbol-map.webp" alt="기호 지도" width="100%" /><br />기호 지도</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#tile-map"><img src="./docs/assets/charts/tile-map.webp" alt="타일 격자 지도" width="100%" /><br />타일 격자 지도</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#flow-map"><img src="./docs/assets/charts/flow-map.webp" alt="흐름 지도" width="100%" /><br />흐름 지도</a></td>
+  </tr>
+</table>
+
+차트를 그리는 코드와 디자인은 이 저장소에서 직접 만들었고 외부 차트 라이브러리를 쓰지 않습니다. 결론을 맨 위에 쓰고, 빨강은 결론에, 노란 자는 목표나 평균 같은 기준선에만 씁니다. 고르고 쓰는 규칙은 [`references/chart-rules.md`](./references/chart-rules.md)에 있습니다.
+
+## 📊 슬라이드 갤러리 (50종)
 
 총 50개 템플릿을 비슷한 용도끼리 열 묶음으로 나누어 정리했습니다. 순서는 사이트 카드 순서와 같습니다. 경영 리더가 가장 자주 서는 자리(전략 보고, 이사회, 실적 보고)를 앞에 두었고, 맨 앞은 전략 컨설팅 보고서입니다. 각 항목은 대표 슬라이드 세 장을 함께 보여 드립니다.
 
@@ -635,7 +747,7 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 
 ## 업데이트 내역
 
-- v2.8 (2026-12-27): 50종 모두 작은 글자를 키우고 흐린 글자를 진하게 했습니다. 연간 사업 검토는 새로 디자인했습니다. 줄어드는 값이 늘어나는 것처럼 보이던 그림과 제목이 그림과 맞지 않던 장도 바로잡았습니다. 사이트에서는 더 많은 낱말로 찾을 수 있고, 상세 창에서 바로 프롬프트를 복사할 수 있습니다. 차트는 그리는 코드와 디자인을 직접 새로 만들었고, 손익분기, 민감도, 시나리오, 위험 지도, 누적 막대가 쓰임이 적던 5종을 대신합니다. 브라우저에 따라 차트의 분홍색 면이 검게 칠해지던 문제도 고쳤습니다. 프롬프트는 사용자가 쓴 언어로 슬라이드와 차트를 만들고, 리드미는 영어와 일본어로도 읽을 수 있습니다.
+- v2.8 (2026-12-27): 50종 모두 작은 글자를 키우고 흐린 글자를 진하게 했습니다. 연간 사업 검토는 새로 디자인했습니다. 줄어드는 값이 늘어나는 것처럼 보이던 그림과 제목이 그림과 맞지 않던 장도 바로잡았습니다. 사이트에서는 더 많은 낱말로 찾을 수 있고, 상세 창에서 바로 프롬프트를 복사할 수 있습니다. 차트는 그리는 코드와 디자인을 직접 새로 만들었고, 손익분기, 민감도, 시나리오, 위험 지도, 누적 막대가 쓰임이 적던 5종을 대신합니다. 브라우저에 따라 차트의 분홍색 면이 검게 칠해지던 문제도 고쳤습니다. 프롬프트는 사용자가 쓴 언어로 슬라이드와 차트를 만들고, 리드미는 영어와 일본어로도 읽을 수 있습니다. 리드미에 차트 갤러리를 넣고 대표 이미지를 새로 그렸습니다.
 - v2.7 (2026-12-27): 템플릿 15종을 새 디자인으로 바꾸고 7종의 표지와 화면 구성을 고쳤습니다. 바뀐 템플릿은 다른 주제로도 덱이 완성되는지 시험했습니다. PDF로 저장할 때 조작 단추가 찍히던 문제도 고쳤습니다.
 - v2.6 (2026-12-27): 50종의 문장을 전문적인 보고 말투로 다듬고 숫자와 날짜의 모순을 고쳤습니다. 용도별로 고르는 메뉴를 넣고 발표 키를 고쳤습니다. 첫 화면은 슬라이드와 차트가 한눈에 갈리도록 새로 꾸몄습니다. 프롬프트는 100개 모두 그것만 붙여 넣어도 작동하도록 고쳤습니다.
 - v2.5 (2026-12-27): 템플릿 6종을 새로 디자인하고 3종의 배색을 바꿨습니다. 차트는 색과 디자인을 새로 입혔고, 깨진 스크린샷과 공유용 대표 이미지도 고쳤습니다. 작은 화면과 PDF에서 잘리던 문제를 고쳤습니다.
