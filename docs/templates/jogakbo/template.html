@@ -7,7 +7,7 @@
 <title>사업 범위와 비용 제안</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
-:root { --sosaek: #F6F2E7; --hayan: #FDFBF4; --mosi: #DADAD2; --meok: #1E2430; --yeonmeok: #565C66; --jjok: #24487A; --jjok-mid: #44648F; --jjok-yeon: #B3C4D6; --oksaek: #8FC1B5; --chija: #E9BC4B; --honghwa: #C2263F; --sol: #A9A698; --geul: 'Pretendard Variable', Pretendard, SL Malgun, -apple-system, system-ui, sans-serif; }
+:root { --sosaek: #F6F2E7; --hayan: #FDFBF4; --mosi: #DADAD2; --meok: #1E2430; --yeonmeok: #565C66; --jjok: #24487A; --jjok-mid: #375682; --jjok-yeon: #B3C4D6; --oksaek: #8FC1B5; --chija: #E9BC4B; --honghwa: #C2263F; --sol: #A9A698; --geul: 'Pretendard Variable', Pretendard, SL Malgun, -apple-system, system-ui, sans-serif; }
 html, body, .sl-frame, .sl-frame * { margin: 0; padding: 0; box-sizing: border-box; }
 body { background: var(--sosaek); color: var(--meok); font-family: var(--geul); font-variant-numeric: tabular-nums; word-break: keep-all; overflow: hidden; }
 .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; overflow: hidden; background: var(--sosaek); }
@@ -18,28 +18,43 @@ body { background: var(--sosaek); color: var(--meok); font-family: var(--geul); 
 .bopan { position: absolute; left: 5cqw; right: 5cqw; top: 23.3334cqh; bottom: 10.4444cqh; }
 .bo { display: block; width: 100%; height: 100%; overflow: visible; }
 .bo text { font-family: var(--geul); font-variant-numeric: tabular-nums; }
-.kkeut { position: absolute; left: 5cqw; right: 5cqw; top: 91.6cqh; display: flex; justify-content: space-between; gap: 3cqw; font-size: max(14px, 0.9cqw); line-height: 1.5; color: var(--yeonmeok); }
+.kkeut { position: absolute; left: 5cqw; right: 5cqw; top: 91.6cqh; display: flex; justify-content: space-between; gap: 3cqw; font-size: max(17px, 1.0625cqw); line-height: 1.5; color: var(--yeonmeok); }
 .kkeut b { font-weight: 600; flex: none; }
 .pyoji .bo, .maejeum .bo { position: absolute; inset: 0; }
 .pyoji-geul { position: absolute; left: 5cqw; top: 38.6cqh; width: 52cqw; }
 .pyoji-geul .duet { font-size: 1.3cqw; font-weight: 700; }
 .pyoji-geul h1 { margin-top: 1.5cqw; font-size: 5.7cqw; line-height: 1.1; font-weight: 850; letter-spacing: -0.045em; }
 .pyoji-geul .han-jul { margin-top: 1.9cqw; font-size: 1.62cqw; line-height: 1.5; font-weight: 600; letter-spacing: -0.015em; }
-.pyoji-geul .nal { margin-top: 1.5cqw; font-size: 1.125cqw; font-weight: 500; color: var(--yeonmeok); }
+.pyoji-geul .nal { margin-top: 1.5cqw; font-size: 1.25cqw; font-weight: 500; color: var(--yeonmeok); }
 .nunkum { position: absolute; right: 0; top: 0; width: 25.6cqw; }
 .jul { display: grid; align-items: center; border-bottom: 0.1cqw dashed var(--sol); }
-.nunkum .jul { grid-template-columns: 1fr var(--jari, 3.9cqw) var(--jari, 3.9cqw) calc(var(--jari, 3.9cqw) + 0.5cqw); height: 4.05cqw; font-size: 1.12cqw; font-weight: 600; }
+.nunkum .jul { grid-template-columns: 1fr var(--jari, 3.9cqw) var(--jari, 3.9cqw) calc(var(--jari, 3.9cqw) + 0.5cqw); height: 4.05cqw; font-size: 1.25cqw; font-weight: 600; }
 .nunkum .jul > :not(:first-child) { text-align: right; }
-.nunkum .jul.wi { height: 2.6cqw; font-size: 1.1cqw; color: var(--yeonmeok); }
+.nunkum .jul.wi { height: 2.6cqw; font-size: 1.25cqw; color: var(--yeonmeok); }
 .nunkum .jul.hap { font-weight: 800; border-bottom-style: solid; border-color: var(--meok); }
 .nunkum .jul.hap > :last-child { color: var(--honghwa); }
-.nujeok { margin-top: 1.25cqw; font-size: 1.125cqw; line-height: 1.6; font-weight: 500; }
-.nujeok strong { display: block; font-size: 1.2cqw; font-weight: 800; }
+.nujeok { margin-top: 1.25cqw; font-size: 1.25cqw; line-height: 1.6; font-weight: 500; }
+.nujeok strong { display: block; font-size: 1.25cqw; font-weight: 800; }
 .yocheong { position: absolute; left: 5cqw; top: 8.6cqh; font-size: var(--fit, 3.9cqw); line-height: 1.2; font-weight: 850; letter-spacing: -0.04em; white-space: nowrap; }
-.maejeum-chul { position: absolute; left: 5cqw; top: 95.2cqh; font-size: 0.9cqw; line-height: 1.4; color: var(--meok); }
+.maejeum-chul { position: absolute; left: 5cqw; top: 95.2cqh; font-size: 1.0625cqw; line-height: 1.4; color: var(--meok); }
 @media print { .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1; visibility: visible; container-type: size; break-after: page; break-inside: avoid; } .slide:last-of-type { break-after: auto; } }
 </style>
 <style id="sl-169">
+  /* 긴 제목은 옆으로 밀지 않고 두 줄로 접는다(fitTitles). */
+  [data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+  /* 한자와 가나는 한글 자간을 쓰면 빽빽하다. */
+  :root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+  /* 휴대전화를 세로로 들고 열면 돌려 보라고 한 번 알린다. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+    html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+    html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+    html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+  }
+  @keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @media print { html::after { display: none !important; } }
+  /* 여러 줄 글의 끝줄에 한 낱말만 남지 않게 한다. */
+  .sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
   /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
@@ -217,7 +232,7 @@ const DATA = {
   rest: ['납품 2일 전에도 예측 오차 12%가 남음', '설비 고장과 원료 불량은 이번 범위가 아님'], // 남는 이유
   loss: [ // 유형별 연간 손실(억 원). plants는 이천, 청주, 김해 순서, goal은 2029년 목표
     { name: '유통기한 경과 폐기', short: '폐기', plants: [10.6, 5.2, 3.4], goal: 8.2, dye: 'hong', why: '수요보다 많이 만들어 기한을 넘긴 완제품' },
-    { name: '긴급 생산 전환', short: '생산 전환', plants: [5.4, 3.3, 2.1], goal: 5.4, dye: 'chija', why: '당일 품목 변경에 따른\n라인 정지' },
+    { name: '긴급 생산 전환', short: '생산 전환', plants: [5.4, 3.3, 2.1], goal: 5.4, dye: 'chija', why: '당일 변경으로 라인 정지' },
     { name: '결품 위약금', short: '결품 위약금', plants: [2.6, 4.1, 1.7], goal: 3.4, dye: 'ok', why: '납품 수량 미달 배상' },
     { name: '긴급 배송', short: '긴급 배송', plants: [1.3, 1.1, 3.0], goal: 2.4, dye: 'yeon', why: '정기 배차 외 추가 운임' },
     { name: '원료 과다 재고', short: '원료 재고', plants: [1.7, 1.3, 1.2], goal: 2.6, dye: 'mosi', why: '보관료와 원료 폐기' }
@@ -263,7 +278,7 @@ const DATA = {
   /* 그림 안에 찍히는 말. 왼쪽은 이름표이므로 두고, 오른쪽만 주제에 맞게 바꾼다. {0}, {1}은 값이 들어갈 자리다. */
   words: {
     '월': '월', '일': '일', '억 원': '억 원', '현재': '현재', '줄이는 방법': '줄이는 방법', '남는 이유': '남는 이유', '일회성 비용': '일회성 비용', '과업': '과업',
-    '기간': '기간', '첫 적용': '첫 적용', '회수 시점': '회수 시점', '이 가운데 {0}가 {1}에서 발생함': '이 가운데 {0}가 {1}에서 발생함', '{0}부터 {1}주': '{0}부터 {1}주', '{0}까지': '{0}까지', '와 ': '와 ', '현재 확정 시점': '현재 확정 시점',
+    '기간': '기간', '첫 적용': '첫 적용', '회수 시점': '회수 시점', '승인 요청': '승인 요청', '이 가운데 {0}가 {1}에서 발생함': '이 가운데 {0}가 {1}에서 발생함', '{0}부터 {1}주': '{0}부터 {1}주', '{0}까지': '{0}까지', '와 ': '와 ', '현재 확정 시점': '현재 확정 시점',
     '제안 확정 시점': '제안 확정 시점', '합계(억 원)': '합계(억 원)', '공장 합계': '공장 합계', '없음': '없음', ', ': ', ', '%p': '%p', '자료 없음': '자료 없음', '이번 제안에 넣지 않은 일': '이번 제안에 넣지 않은 일',
     '무엇에 쓰는가': '무엇에 쓰는가', '언제 지급하는가': '언제 지급하는가',
     '목표': '목표', '감소': '감소', '두 조각보는 같은 축척이며, 빨간 땀이 두른 자리가 줄어드는 금액을 나타냄': '두 조각보는 같은 축척이며, 빨간 땀이 두른 자리가 줄어드는 금액을 나타냄', 
@@ -333,7 +348,7 @@ const mun = (k, ...v) => mal(k).replace(/\{(\d)\}/g, (_, i) => v[i] ?? '');
 const scene = fn => { DASI.push(fn); try { fn(); } catch (err) { console.info('건너뛴 그림:', fn.name, err.message); } };
 /* 물들인 천: 바탕색, 솔기(천이 두 겹이라 짙은 색), 위에 얹는 글자색 */
 const DYE = {
-  so: ['#FAF7EE', '#D8D2BF', '#1E2430'], mosi: ['#DADAD2', '#B0B1A8', '#1E2430'], jjok: ['#24487A', '#163157', '#FDFBF4'], mid: ['#44648F', '#35537D', '#FDFBF4'], yeon: ['#B3C4D6', '#869EB8', '#1E2430'],
+  so: ['#FAF7EE', '#D8D2BF', '#1E2430'], mosi: ['#DADAD2', '#B0B1A8', '#1E2430'], jjok: ['#24487A', '#163157', '#FDFBF4'], mid: ['#375682', '#2A466F', '#FDFBF4'], yeon: ['#B3C4D6', '#869EB8', '#1E2430'],
   ok: ['#8FC1B5', '#65A092', '#1E2430'], okyeon: ['#C6DCD3', '#9BBFB3', '#1E2430'], chija: ['#E9BC4B', '#C4932A', '#1E2430'], chijayeon: ['#F0DDA6', '#D2B768', '#1E2430'], hong: ['#C2263F', '#8F1529', '#FDFBF4']
 };
 const MEOK = '#1E2430', YEONMEOK = '#565C66', HONG = '#C2263F';
@@ -377,30 +392,32 @@ function nanum(text, size, weight, max) {
 }
 
 /* 너비에 맞는 글자 크기. julIn은 한 줄 전체를, julMal은 가장 긴 낱말을 맞춘다. min보다 작게 줄이지 않는다 */
-const julIn = (text, size, weight, max, min = 16) => Math.max(min, Math.min(size, Math.floor(size * max / (neobi(String(text), size, weight) || 1))));
-const julMal = (text, size, weight, max, min = 16) => julIn(tomak(text)[0].reduce((a, b) => neobi(a, size, weight) >= neobi(b, size, weight) ? a : b), size, weight, max, min);
+const julIn = (text, size, weight, max, min = 17) => Math.max(min, Math.min(size, Math.floor(size * max / (neobi(String(text), size, weight) || 1))));
+const julMal = (text, size, weight, max, min = 17) => julIn(tomak(text)[0].reduce((a, b) => neobi(a, size, weight) >= neobi(b, size, weight) ? a : b), size, weight, max, min);
 
-/* 모시 올: 굵기가 고르지 않은 실을 씨와 날로 그린 작은 천 한 장. 모든 조각에 겹쳐 깐다. */
-const OL = (() => {
+/* 모시 올: 굵기가 고르지 않은 실을 씨와 날로 그린 작은 천 한 장. 모든 조각에 겹쳐 깐다.
+   OLJIT은 흰 글이 놓이는 짙은 조각용이다. 밝은 실을 거의 빼서 글자와 바탕의 대비를 지킨다. */
+const olGeurim = balgeun => {
   let s = 20270114; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
   const c = document.createElement('canvas'); c.width = c.height = 512; const p = c.getContext('2d');
   for (const turn of [0, 1]) {
     p.save(); if (turn) { p.translate(512, 0); p.rotate(Math.PI / 2); }
     for (let q = 0; q < 512; q += 4) {
       p.fillStyle = `rgba(20,24,34,${0.015 + r() * r() * 0.13})`; p.fillRect(q, 0, 1 + r() * 1.6, 512);
-      p.fillStyle = `rgba(255,253,244,${0.05 + r() * 0.22})`; p.fillRect(q + 2.4, 0, 1.2, 512);
+      p.fillStyle = `rgba(255,253,244,${(0.05 + r() * 0.22) * balgeun})`; p.fillRect(q + 2.4, 0, 1.2, 512);
       if (r() > 0.5) { const h = 110 + r() * 230, a = r() * (512 - h), f = p.createLinearGradient(0, a, 0, a + h), o = 0.04 + r() * 0.08; [[0, 0], [0.35, o], [0.7, o], [1, 0]].forEach(([t, v]) => f.addColorStop(t, `rgba(40,36,30,${v})`)); p.fillStyle = f; p.fillRect(q - 0.3, a, 2.3, h); }
     }
     p.restore();
   }
   return c.toDataURL('image/png');
-})();
+};
+const OL = olGeurim(1), OLJIT = olGeurim(0.15);
 function hyeop(id) { const svg = $(id); put(svg, 'defs', {}); svg.dataset.n = 0; return svg; }
 /* 조각 모양으로 오린 올 무늬. 같은 그림을 되풀이해 놓으므로 인쇄 파일이 커지지 않는다. */
-function ol(svg, host, d, [x, y, w, h], turn, spill) {
+function ol(svg, host, d, [x, y, w, h], turn, spill, href = OL) {
   const id = `${svg.id}-ol${svg.dataset.n}`, size = 256, g = put(host, 'g', { 'clip-path': `url(#${id})` });
   put(put(svg.querySelector('defs'), 'clipPath', { id }), 'path', { d });
-  for (let a = x - spill - turn * 61; a < x + w + spill; a += size) for (let b = y - spill - turn * 37; b < y + h + spill; b += size) put(g, 'image', { href: OL, x: a, y: b, width: size, height: size, transform: turn % 2 ? `rotate(90 ${a + size / 2} ${b + size / 2})` : 'rotate(0)' });
+  for (let a = x - spill - turn * 61; a < x + w + spill; a += size) for (let b = y - spill - turn * 37; b < y + h + spill; b += size) put(g, 'image', { href, x: a, y: b, width: size, height: size, transform: turn % 2 ? `rotate(90 ${a + size / 2} ${b + size / 2})` : 'rotate(0)' });
 }
 
 /* 조각 하나. wrap은 천의 늘어짐(표지만), open은 바깥 가장자리(솔기 대신 단으로 마감) */
@@ -410,7 +427,7 @@ function jogak(svg, host, c, dye, { wrap = (x, y) => [x, y], open = '', alpha = 
   const quad = (a, b, p, q) => 'M' + [...line(a, b, p, b), ...line(p, b, p, q), ...line(p, q, a, q), ...line(a, q, a, b)].map(v => v.map(u => +u.toFixed(2)).join(' ')).join('L') + 'Z';
   const g = put(host, 'g', {}), whole = quad(x, y, x + w, y + h);
   put(g, 'path', { d: whole, fill: face, 'fill-opacity': alpha });
-  ol(svg, g, whole, c, k, bent ? 24 : 0);
+  ol(svg, g, whole, c, k, bent ? 24 : 0, !bent && ink(dye) === DYE.jjok[2] ? OLJIT : OL);
   const side = { t: [x, y, x + w, y + sol], b: [x, y + h - sol, x + w, y + h], l: [x, y, x + sol, y + h], r: [x + w - sol, y, x + w, y + h] };
   for (const s in side) put(g, 'path', { d: quad(...side[s]), fill: seam, 'fill-opacity': open.includes(s) ? 0.55 : 0.82 });
   return { g, wrap };
@@ -489,13 +506,13 @@ scene(function yoyak() {
     /* 목록: 자리가 모자라면 줄 사이를 좁히고, 그래도 모자라면 한 줄로 잇는다 */
     const max = k[2] - half - 24, rows = lines.map(t => nanum(t, 20, 500, max)), n = sum(rows.map(r => r.length)), step = Math.min(40, (h - gap - 70) / Math.max(1, rows.length - 1 + (n - rows.length) * 0.7)), hx = k[0] + half;
     if (step >= 27 || rows.length < 2 && h > 110) { geuls(svg, hx, k[1] + gap, [head], 24, 700, color); let y = k[1] + gap + (foot ? 54 : 50); rows.forEach(r => { geuls(svg, hx, y, r, 20, 500, color, 'start', 1.35); y += step + (r.length - 1) * 27; }); }
-    else { const most = Math.max(1, Math.floor((h - 14) / 24)), fit = [lines, lines.slice(0, 1)].map(v => nanum(`${head}: ${v.join(mal(', '))}`, 18, 600, max)).find(v => v.length <= most); if (!fit) return; /* 문장을 중간에서 자르지 않는다 */ geuls(svg, hx, k[1] + Math.max(22, (h - fit.length * 24) / 2 + 18), fit, 18, 600, color, 'start', 1.33); }
+    else { const most = Math.max(1, Math.floor((h - 14) / 24)), fit = [lines, lines.slice(0, 1)].map(v => nanum(`${head}: ${v.join(mal(', '))}`, 20, 600, max)).find(v => v.length <= most); if (!fit) return; /* 문장을 중간에서 자르지 않는다 */ geuls(svg, hx, k[1] + Math.max(22, (h - fit.length * 24) / 2 + 18), fit, 20, 600, color, 'start', 1.33); }
   };
   pan(a, mun('줄이는 연 {0}', DATA.word), cut, 124, 56, lossSum ? mun('현재 {0} {1}의 {2}', DATA.word, don(eok(lossSum)), biyul(cut, lossSum)) : `${mun('현재 {0}', `${DATA.word} ${don(eok(lossSum))}`)}${mal(', ')}${mal('비율')} ${mal('자료 없음')}`, mal('줄이는 방법'), DATA.how, on);
   pan(b, mun('남는 연 {0}', DATA.word), goalSum, 88, 54, '', mal('남는 이유'), DATA.rest, MEOK);
   const cx = c[0] + 34, oc = ink('jjok'), cw = c[2] - 50; if (cw < 70) return; /* 비용이 0이거나 아주 작으면 글 자리가 없어 08에서만 적는다 */
   geul(svg, cx, 56, mal('일회성 비용'), julIn(mal('일회성 비용'), 24, 700, cw), 700, oc); geul(svg, cx - 3, 160, don(eok(cost)), julIn(don(eok(cost)), 88, 800, Math.max(cw, 60)), 800, oc);
-  [[mal('과업'), mun('{0}개, {1}', DATA.tasks.length, inil(sum(DATA.tasks.map(t => t.ours + t.yours))))], [mal('기간'), mun('{0}부터 {1}주', nalja(0), DATA.weeks)], [mal('첫 적용'), `${DATA.cutover[0][0]}${mal(', ')}${nalja((DATA.cutover[0][1] - 1) * 7)}`], [mal('회수 시점'), DATA.payback]].forEach(([k, v], i) => { const y = 250 + i * 84; geul(svg, cx, y, k, 18, 500, oc); const row = cw < 150 ? nanum(v, 18, 700, cw).slice(0, 2) : [v]; geuls(svg, cx, y + (row.length > 1 ? 24 : 32), row, row.length > 1 ? 18 : julIn(v, 25, 700, cw), 700, oc, 'start', 1.15); });
+  [[mal('과업'), mun('{0}개, {1}', DATA.tasks.length, inil(sum(DATA.tasks.map(t => t.ours + t.yours))))], [mal('기간'), mun('{0}부터 {1}주', nalja(0), DATA.weeks)], [mal('첫 적용'), `${DATA.cutover[0][0]}${mal(', ')}${nalja((DATA.cutover[0][1] - 1) * 7)}`], [mal('회수 시점'), DATA.payback], ...(DATA.decisions?.length ? [[mal('승인 요청'), mun('{0}까지', DATA.decisions[DATA.decisions.length - 1][3])]] : [])].forEach(([k, v], i, l) => { const y = 250 + i * (l.length > 4 ? 72 : 84); geul(svg, cx, y, k, 20, 500, oc); const row = cw < 150 ? nanum(v, 20, 700, cw).slice(0, 2) : [v]; geuls(svg, cx, y + (row.length > 1 ? 24 : 32), row, row.length > 1 ? 18 : julIn(v, 25, 700, cw), 700, oc, 'start', 1.15); });
 });
 
 /* 03 문제: 손실 유형 다섯 조각 */
@@ -504,7 +521,7 @@ scene(function munje() {
   const eopda = DATA.loss.filter(l => l.v == null).map(l => l.name), cells = mareum(namu(DATA.loss.filter(l => l.v != null).map((l, i) => ({ ...l, dye: i ? l.dye : 'hong' })), 1440, 596), box);
   itda(svg, cells, box); if (eopda.length) geul(svg, 38, 330, `${eopda.join(mal(', '))} ${mal('자료 없음')}`, 21, 600, ink('hong')); /* 값이 없는 유형은 조각으로 만들지 않고 이름만 적는다 */
   cells.forEach(({ leaf: l, box: [x, y, w, h] }, i) => {
-    const o = ink(l.dye), big = i === 0, p = big ? 38 : 26, W = Math.max(24, w - p - 14), top = Math.max(...l.plants), why = nanum(l.why, 18, 500, W);
+    const o = ink(l.dye), big = i === 0, p = big ? 38 : 26, W = Math.max(24, w - p - 14), top = Math.max(...l.plants), why = nanum(l.why, 20, 500, W);
     /* 이름은 조각 너비에 맞춰 줄이고, 그래도 길면 나눈다. 늘어난 줄만큼 아래 글을 내린다 */
     const ns = julMal(l.name, big ? 30 : 24, 700, W, 18), irum = julIn(l.name, big ? 30 : 24, 700, W, 20) > 20 || neobi(l.name, 20, 700) <= W ? [l.name] : nanum(l.name, ns, 700, W), is = irum.length > 1 ? ns : julIn(l.name, big ? 30 : 24, 700, W, 18), more = (irum.length - 1) * is * 1.2, pct = biyul(l.v, lossSum, 1);
     let s = julIn(won(l.v), big ? 150 : i < 3 ? 72 : 50, 800, W, 24); if (!big) s = Math.max(24, Math.min(s, h - more - 58 - 62 - why.length * 28));
@@ -515,7 +532,7 @@ scene(function munje() {
     geul(svg, x + p + lead, y + more + (big ? 276 : 58 + s + (flat ? 0 : 40)), `${mal('억 원')}${mal(', ')}${pct}`, julIn(`${mal('억 원')}${mal(', ')}${pct}`, big ? 26 : 20, 600, W - lead), 600, o);
     const kku = big ? nanum(l.why, 21, 500, W) : why;
     if (big) geuls(svg, x + p, y + h - 78 - (kku.length - 1) * 35.7, [...kku, l.v ? mun('이 가운데 {0}가 {1}에서 발생함', biyul(top, l.v), DATA.plants[l.plants.indexOf(top)]) : `${mal('공장별 비중')} ${mal('자료 없음')}`], 21, 500, o, 'start', 1.7);
-    else if (roomy) geuls(svg, x + p, y + h - 30 - (why.length - 1) * 28, why, 18, 500, o);
+    else if (roomy) geuls(svg, x + p, y + h - 30 - (why.length - 1) * 28, why, 20, 500, o);
   });
 });
 
@@ -526,10 +543,10 @@ scene(function wonin() {
   const pct = v => v == null ? mal('자료 없음') : su(v, 1).replace(/\.0$/, '') + '%', date = i => mun('{0}일 전', DATA.error.length - i);
   const cheon = (x, y, s, v, dye) => { const e = Math.sqrt(Math.min(100, plus(v)) / 100) * s; jogak(svg, host, [x, y, s, s], 'mosi', { open: 'tblr' }); if (e > 3) { const c = [x, y + s - e, e, e]; jogak(svg, host, c, dye, { open: 'bl', sol: Math.min(4, e / 6) }); ttam(host, c, { open: 'b' }); put(host, 'path', { d: `M${x + 4} ${y + s - e}H${x + e - 3}`, fill: 'none', stroke: '#FDFBF4', 'stroke-width': 3, 'stroke-dasharray': '2 7', 'stroke-opacity': 0.88 }); } return e; };
   const keun = (x, i, dye, color, when) => { const v = DATA.error[i], e = cheon(x, top0, S, v, dye), t = pct(v), inside = e > 104;
-    geul(svg, x, 24, date(i), 28, 800, color); geul(svg, x, 54, when, 19, 700, color);
+    geul(svg, x, 24, date(i), 28, 800, color); geul(svg, x, 54, when, 20, 700, color);
     if (inside) geul(svg, x + 14, top0 + S - e / 2 + 24, t, julIn(t, 68, 800, e - 26), 800, ink(dye)); else geul(svg, x + e + 14, top0 + S - 20, t, v == null ? 26 : 56, 800, color); return e; };
   const e0 = keun(0, nowAt, 'hong', HONG, mal('현재 확정 시점'));
-  geul(svg, 18, top0 + 34, mal('천 한 장 = 수요 100%'), 19, 700); geul(svg, 18, top0 + 62, mal('색 조각 = 빗나간 몫'), 19, 600);
+  geul(svg, 18, top0 + 34, mal('천 한 장 = 수요 100%'), 20, 700); geul(svg, 18, top0 + 62, mal('색 조각 = 빗나간 몫'), 20, 600);
   if (nowAt !== goalAt) {
     keun(bx, goalAt, 'jjok', DYE.jjok[0], mal('제안 확정 시점'));
     const a = DATA.error[nowAt], b = DATA.error[goalAt], my = top0 + S / 2 + 30, mx = (S + bx) / 2, gap = a == null || b == null ? null : +(a - b).toFixed(1);
@@ -538,22 +555,22 @@ scene(function wonin() {
   }
   /* 나머지 시점은 작은 천으로 한 줄에 둔다 */
   const rest = DATA.error.map((v, i) => i).filter(i => i !== nowAt && i !== goalAt), col = 874 / Math.max(1, rest.length), s = Math.min(92, col - 16);
-  if (rest.length) geul(svg, 0, 436, mal('다른 날에 확정할 때'), 19, 700, YEONMEOK);
+  if (rest.length) geul(svg, 0, 436, mal('다른 날에 확정할 때'), 20, 700, YEONMEOK);
   rest.forEach((i, j) => { const x = j * col, y = 452, wideCol = col - s > 66; cheon(x, y, s, DATA.error[i], 'yeon'); const t = pct(DATA.error[i]);
-    if (wideCol) { geul(svg, x + s + 10, y + 34, date(i), julIn(date(i), 18, 600, col - s - 30), 600); geul(svg, x + s + 10, y + 68, t, julIn(t, 26, 800, col - s - 30), 800); }
+    if (wideCol) { geul(svg, x + s + 10, y + 34, date(i), julIn(date(i), 20, 600, col - s - 30), 600); geul(svg, x + s + 10, y + 68, t, julIn(t, 26, 800, col - s - 30), 800); }
     else geul(svg, x, y + s + 24, `${DATA.error.length - i}: ${t}`, julIn(`${DATA.error.length - i}: ${t}`, 17, 700, col - 6), 700); });
   const lx = 960, top = 56, unit = (596 - top) / sum(DATA.lead.map(d => d.days));
   geul(svg, lx, 22, DATA.leadTitle, 24, 700);
-  const box = [lx, top, 132, 596 - top], parts = mareum(['y', ...DATA.lead.filter(d => d.days > 0).map(d => [d.days, d])], box), biin = DATA.lead.filter(d => d.days == null).map(d => d.name); if (biin.length) geul(svg, lx, 48, `${biin.join(mal(', '))} ${mal('자료 없음')}`, 18, 600, YEONMEOK); itda(svg, parts, box);
+  const box = [lx, top, 132, 596 - top], parts = mareum(['y', ...DATA.lead.filter(d => d.days > 0).map(d => [d.days, d])], box), biin = DATA.lead.filter(d => d.days == null).map(d => d.name); if (biin.length) geul(svg, lx, 48, `${biin.join(mal(', '))} ${mal('자료 없음')}`, 20, 600, YEONMEOK); itda(svg, parts, box);
   parts.forEach(({ leaf: d, box: [x, y, w, h] }) => { geul(svg, x + w / 2, y + h / 2 + 13, mun('{0}일', d.days), 36, 800, ink(d.dye), 'middle'); geul(svg, x + w + 28, y + (d.days > 1 ? 44 : 38), d.name, 23, 700);
-    geuls(svg, x + w + 28, y + (d.days > 1 ? 80 : 68), d.note, 19, 500, MEOK, 'start', 1.45); });
+    geuls(svg, x + w + 28, y + (d.days > 1 ? 80 : 68), d.note, 20, 500, MEOK, 'start', 1.45); });
 });
 
 /* 05 공장: 정사각 조각의 넓이로 읽는 표 */
 scene(function gongjang() {
   const svg = hyeop('bo-plants'), head = 74, row = (596 - head) / DATA.plants.length, name = 190, few = DATA.loss.filter(l => Math.min(...l.plants) < (DATA.small ?? 0)), kind = few.length > 1 ? [...DATA.loss.filter(l => !few.includes(l)), { short: DATA.etc, dye: few[0].dye, v: sum(few.map(l => l.v)), plants: DATA.plants.map((_, i) => sum(few.map(l => l.plants[i]))) }] : DATA.loss, col = 990 / kind.length, peak = peakOf(kind.flatMap(l => l.plants)), k = (Math.min(row, col) - 26) ** 2 / peak, end = 1180;
-  kind.forEach((l, j) => { const x = name + col * (j + 0.5); geul(svg, x, 26, l.short ?? l.name, julIn(l.short ?? l.name, 21, 700, col - 8), 700, MEOK, 'middle'); geul(svg, x, 54, won(l.v), 19, 500, YEONMEOK, 'middle'); });
-  geul(svg, 0, 54, mal('합계(억 원)'), 19, 500, YEONMEOK); geul(svg, 1420, 26, mal('공장 합계'), 21, 700, MEOK, 'end'); geul(svg, 1420, 54, won(lossSum), 19, 500, YEONMEOK, 'end');
+  kind.forEach((l, j) => { const x = name + col * (j + 0.5); geul(svg, x, 26, l.short ?? l.name, julIn(l.short ?? l.name, 21, 700, col - 8), 700, MEOK, 'middle'); geul(svg, x, 54, won(l.v), 20, 500, YEONMEOK, 'middle'); });
+  geul(svg, 0, 54, mal('합계(억 원)'), 20, 500, YEONMEOK); geul(svg, 1420, 26, mal('공장 합계'), 21, 700, MEOK, 'end'); geul(svg, 1420, 54, won(lossSum), 20, 500, YEONMEOK, 'end');
   const box = [0, head, 1440, 596 - head];
   itda(svg, mareum(['y', ...DATA.plants.map(() => [1, ['x', [end, 'so'], [1440 - end, 'mosi']]])], box), box);
   DATA.plants.forEach((p, i) => {
@@ -566,7 +583,7 @@ scene(function gongjang() {
       put(g, 'rect', { x: c[0] + 6, y: c[1] + 6, width: s - 12, height: s - 12, fill: 'none', stroke: ink(dye), 'stroke-opacity': hot ? 1 : 0.55, 'stroke-width': hot ? 2.2 : 1.3, 'stroke-dasharray': '5 4' });
       if (inside) geul(g, cx, mid + (hot ? 15 : 10), won(v), hot ? 44 : 28, 800, ink(dye), 'middle'); else geul(g, cx + s / 2 + 10, mid + 9, won(v), 25, 700);
     });
-    geul(svg, 1420, mid + 4, won(all), 42, 800, MEOK, 'end'); geul(svg, 1420, mid + 36, mun('전체의 {0}', biyul(all, lossSum)), 19, 500, MEOK, 'end');
+    geul(svg, 1420, mid + 4, won(all), 42, 800, MEOK, 'end'); geul(svg, 1420, mid + 36, mun('전체의 {0}', biyul(all, lossSum)), 20, 500, MEOK, 'end');
   });
 });
 
@@ -577,15 +594,15 @@ scene(function beomwi() {
   itda(svg, cells, box);
   cells.forEach(({ leaf: l, box: [x, y, w, h] }) => {
     const o = ink(l.dye); if (l.v == null) return; const flat = h < 56; if (h < 20 && l.you) return; /* 얇은 조각은 숫자를 높이에 맞추고, 글이 들어가지 않으면 천만 남긴다 */ const s = Math.min(flat ? Math.max(16, h * 0.7) : 99, julIn(su(l.v), w < 120 ? 28 : 38, 800, w - 22)), apart = l.v > 99 ? 84 : 58, need = neobi(su(l.v), s, 800), gap = need + 4 > apart ? need + 10 : apart; if (h >= 20) geul(svg, x + 16, flat ? y + h / 2 + s * 0.36 : y + 20 + s * 0.8, su(l.v), s, 800, o);
-    const who = l.you ? DATA.yours : DATA.ours; if (w > 150 && h >= 24 && neobi(who, 19, 600) < Math.min(w - 110, w - gap - 24)) geul(svg, x + 16 + gap, flat ? y + h / 2 + 7 : y + 48, who, 19, 600, o);
+    const who = l.you ? DATA.yours : DATA.ours; if (w > 150 && h >= 24 && neobi(who, 20, 600) < Math.min(w - 110, w - gap - 24)) geul(svg, x + 16 + gap, flat ? y + h / 2 + 7 : y + 48, who, 20, 600, o);
     if (l.you) return;
     const n = l.t.name, ns = Math.min(...n.map(t => julIn(t, 20, 700, w - 6))); geuls(svg, x + 2, n.length > 1 ? 18 : 42, n, ns, 700, MEOK, 'start', 1.2);
-    const what = l.t.what.flatMap(t => nanum(t, 18, 500, Math.max(40, w - 22)));
-    if (h > 70 + what.length * 27) geuls(svg, x + 16, y + h - 22 - (what.length - 1) * 27, what, 18, 500, o);
+    const what = l.t.what.flatMap(t => nanum(t, 20, 500, Math.max(40, w - 22)));
+    if (h > 70 + what.length * 27) geuls(svg, x + 16, y + h - 22 - (what.length - 1) * 27, what, 20, 500, o);
   });
   const ours = sum(DATA.tasks.map(t => t.ours)), yours = sum(DATA.tasks.map(t => t.yours));
-  const both = `${DATA.ours} ${inil(ours)}${mal(', ')}${DATA.yours} ${inil(yours)}`; geul(svg, 0, 532, both, Math.min(21, 21 * 830 / neobi(both, 21, 700)), 700); geul(svg, 0, 566, DATA.scopeNote, julIn(DATA.scopeNote, 19, 500, 840), 500);
-  geul(svg, 864, 532, mal('이번 제안에 넣지 않은 일'), 21, 700); geul(svg, 864, 566, DATA.excluded, julIn(DATA.excluded, 19, 500, 576), 500);
+  const both = `${DATA.ours} ${inil(ours)}${mal(', ')}${DATA.yours} ${inil(yours)}`; geul(svg, 0, 532, both, Math.min(21, 21 * 830 / neobi(both, 21, 700)), 700); geul(svg, 0, 566, DATA.scopeNote, julIn(DATA.scopeNote, 20, 500, 840), 500);
+  geul(svg, 864, 532, mal('이번 제안에 넣지 않은 일'), 21, 700); geul(svg, 864, 566, DATA.excluded, julIn(DATA.excluded, 20, 500, 576), 500);
 });
 
 /* 07 일정: 이어 붙여 가는 순서. 너비 = 주, 높이 = 주당 인일, 넓이 = 인일 */
@@ -618,14 +635,14 @@ scene(function iljeong() {
     if (h < 40 || w < 60) return;
     geul(svg, x + 18, y + (low ? 34 : 42), i + 1, 30, 800, o);
     /* 좁은 조각: 이름이 아래 글에 닿으면 번호 옆으로 올리고, 그래도 닿으면 기간을 뺀다(기간은 아래 눈금으로 읽는다) */
-    if (thin) { const latin = /[A-Za-z]{3}/.test(t.full) && !/[가-힣]/.test(t.full), name = latin ? nanum(t.full, 16, 700, Math.max(40, w - 24)) : HANJA.test(t.full) ? nanum(t.full, 19, 700, Math.max(40, w - 24)) : t.full.split(' '), tail = latin && neobi(all, 16, 600) > w - 24 ? nanum(all, 16, 600, w - 24) : [all], foot = y + h - (low ? 38 : 50) - 18 - (tail.length - 1) * 24, over = side => y + (side ? 32 : 76) + (name.length - 1) * 23.75 > foot, room = w - 48 - 6, narrow = Math.max(...name.map(s => neobi(s, 16, 700))) <= room, side = low || over(false) && narrow, num = i + 1 > 9 ? 16 : 0; geuls(svg, x + (side ? 48 + num : 18), y + (side ? 32 : 76), name, Math.min(...name.map(s => julIn(s, 19, 700, w - (side ? 54 + num : 24)))), 700, o, 'start', 1.25); if (h > 96 && !over(side)) geuls(svg, x + 18, y + h - (low ? 38 : 50) - (tail.length - 1) * 24, [...tail, weeks], Math.min(...tail.map(s => julIn(s, 18, 600, w - 24))), 600, o, 'start', low ? 1.3 : 1.5); return; }
+    if (thin) { const latin = /[A-Za-z]{3}/.test(t.full) && !/[가-힣]/.test(t.full), name = latin ? nanum(t.full, 16, 700, Math.max(40, w - 24)) : HANJA.test(t.full) ? nanum(t.full, 20, 700, Math.max(40, w - 24)) : t.full.split(' '), tail = latin && neobi(all, 16, 600) > w - 24 ? nanum(all, 16, 600, w - 24) : [all], foot = y + h - (low ? 38 : 50) - 18 - (tail.length - 1) * 24, over = side => y + (side ? 32 : 76) + (name.length - 1) * 23.75 > foot, room = w - 48 - 6, narrow = Math.max(...name.map(s => neobi(s, 16, 700))) <= room, side = low || over(false) && narrow, num = i + 1 > 9 ? 16 : 0; geuls(svg, x + (side ? 48 + num : 18), y + (side ? 32 : 76), name, Math.min(...name.map(s => julIn(s, 20, 700, w - (side ? 54 + num : 24)))), 700, o, 'start', 1.25); if (h > 96 && !over(side)) geuls(svg, x + 18, y + h - (low ? 38 : 50) - (tail.length - 1) * 24, [...tail, weeks], Math.min(...tail.map(s => julIn(s, 20, 600, w - 24))), 600, o, 'start', low ? 1.3 : 1.5); return; }
     geul(svg, x + 48, y + (low ? 33 : 41), t.full, 24, 700, o);
     if (h > 96) geul(svg, x + 18, y + h - (low ? 38 : 52), when, 20, 600, o);
-    if (h > 66) geul(svg, x + 18, y + h - (low ? 13 : 24), `${weeks}${mal(', ')}${all}`, 18, 500, o);
+    if (h > 66) geul(svg, x + 18, y + h - (low ? 13 : 24), `${weeks}${mal(', ')}${all}`, 20, 500, o);
   });
   const day = d => (d - ilja(0)) / 864e5 / 7 * wk, end = ilja(DATA.weeks * 7 - 3);
   put(svg, 'path', { d: `M0 ${floor + 12}H1440`, stroke: MEOK, 'stroke-width': 1.5 });
-  for (let m = 1; ; m++) { const first = new Date(Date.UTC(ilja(0).getUTCFullYear(), ilja(0).getUTCMonth() + m, 1)); if (!(first <= end) || m > 60) break; const x = day(first), month = 30.4 / 7 * wk; put(svg, 'path', { d: `M${x} ${floor + 12}v9`, stroke: MEOK, 'stroke-width': 1.5 }); if (x + 6 + neobi(dal(first), 19, 600) <= 1440 && !((m - 1) % Math.ceil((neobi(dal(first), 19, 600) + 10) / month))) geul(svg, x + 6, floor + 40, dal(first), 19, 600); }
+  for (let m = 1; ; m++) { const first = new Date(Date.UTC(ilja(0).getUTCFullYear(), ilja(0).getUTCMonth() + m, 1)); if (!(first <= end) || m > 60) break; const x = day(first), month = 30.4 / 7 * wk; put(svg, 'path', { d: `M${x} ${floor + 12}v9`, stroke: MEOK, 'stroke-width': 1.5 }); if (x + 6 + neobi(dal(first), 20, 600) <= 1440 && !((m - 1) % Math.ceil((neobi(dal(first), 20, 600) + 10) / month))) geul(svg, x + 6, floor + 40, dal(first), 20, 600); }
   let hyu = null;
   if (DATA.holiday) {
     const { name, from, days } = DATA.holiday, a = new Date(from + 'T00:00:00Z'), b = new Date(+a + (days - 1) * 864e5), same = a.getUTCMonth() === b.getUTCMonth(), x = day(a);
@@ -637,8 +654,8 @@ scene(function iljeong() {
   const busy = weekly.flatMap((v, i) => v > peak - 0.01 ? [i + 1] : []), runs = busy.filter(w => !busy.includes(w - 1)).map(a => { let b = a; while (busy.includes(b + 1)) b++; return a === b ? mun('{0}주차', a) : mun('{0}~{1}주차', a, b); });
   const most = peak ? mun('주당 최대 투입 {0}({1}명), {2}', mun('{0}인일', eok(peak)), Math.ceil(peak / 5 - 0.001), runs.join(mal('와 '))) : `${mal('주당 최대 투입')} ${mal('자료 없음')}`, last = `${nalja(DATA.weeks * 7 - 3)} ${DATA.finish}`;
   /* 아랫줄의 세 글은 실제 폭을 재어 서로 닿지 않게 놓는다 */
-  const lead = julIn(most, 19, 600, hyu ? 1440 - neobi(last, 19, 600) - neobi(hyu.text, 19, 700) - 48 : 1380 - neobi(last, 19, 600)); geul(svg, 0, floor + 72, most, lead, 600); geul(svg, 1440, floor + 72, last, 19, 600, MEOK, 'end');
-  if (hyu) { const half = neobi(hyu.text, 19, 700) / 2, a = neobi(most, lead, 600) + 24 + half, b = 1440 - neobi(last, 19, 600) - 24 - half; geul(svg, Math.min(b, Math.max(a, Math.min(1090, Math.max(590, hyu.x)))), floor + 72, hyu.text, 19, 700, MEOK, 'middle'); }
+  const lead = julIn(most, 20, 600, hyu ? 1440 - neobi(last, 20, 600) - neobi(hyu.text, 20, 700) - 48 : 1380 - neobi(last, 20, 600)); geul(svg, 0, floor + 72, most, lead, 600); geul(svg, 1440, floor + 72, last, 20, 600, MEOK, 'end');
+  if (hyu) { const half = neobi(hyu.text, 20, 700) / 2, a = neobi(most, lead, 600) + 24 + half, b = 1440 - neobi(last, 20, 600) - 24 - half; geul(svg, Math.min(b, Math.max(a, Math.min(1090, Math.max(590, hyu.x)))), floor + 72, hyu.text, 20, 700, MEOK, 'middle'); }
 });
 
 /* 08 비용: 같은 길이의 띠 두 줄 */
@@ -650,22 +667,23 @@ scene(function biyong() {
   const jageun = l => l.v < (DATA.least ?? 0) || /[A-Za-z]{3}/.test(l.n) && l.v * px < Math.max(...l.n.split(' ').map(s => neobi(s, 16, 600))) + 12;
   const mukda = list => list.filter(l => l.v > 0).reduce((out, l) => { const last = out[out.length - 1]; if (last && (jageun(l) || jageun(last))) { last.v += l.v; last.n += ', ' + l.n; } else out.push({ ...l }); return out; }, []);
   const items = [...mukda(labor.map((v, i) => ({ dye: i % 2 ? 'jjok' : 'mid', v, n: DATA.tasks[i].short }))), ...mukda(DATA.extras.map(([n, v, dye]) => ({ dye, v, n })))];
+  const jari = Math.max(JARI, ...items.map(l => (String(+l.v.toFixed(3)).split('.')[1] || '').length)); // 한 띠의 금액은 가장 긴 소수 자리에 맞춘다
   const cells = mareum(['x', ...items.map(l => [l.v, l])], one);
   itda(svg, cells, one);
   cells.forEach(({ leaf: l, box: [x, y, w, h] }) => {
-    const o = ink(l.dye), p = w < 66 ? 8 : w < 100 ? 10 : 16, base = w < 100 ? 16 : 19, tight = neobi(tomak(l.n)[0].reduce((a, b) => a.length >= b.length ? a : b), 16, 600) > w - p - 6 ? 6 : p, z = julMal(l.n, base, 600, w - tight - 6);
-    const v = String(+l.v.toFixed(3)).includes('.') && JARI ? su(l.v, String(+l.v.toFixed(3)).split('.')[1].length) : won(l.v);
-    geuls(svg, x + tight, y + 36, nanum(l.n, z, 600, Math.max(20, w - tight - 6)), z, 600, o, 'start', 1.25); geul(svg, x + tight - 1, y + h - 24, v, julIn(v, w > 180 ? 42 : w < 66 ? 21 : 25, 800, w - tight - 2), 800, o);
+    const o = ink(l.dye), p = w < 66 ? 8 : w < 100 ? 10 : 16, base = w < 100 ? 17 : 19, tight = neobi(tomak(l.n)[0].reduce((a, b) => a.length >= b.length ? a : b), 16, 600) > w - p - 6 ? 6 : p, z = julMal(l.n, base, 600, w - tight - 6);
+    const v = su(l.v, jari);
+    geuls(svg, x + tight, y + 36, nanum(l.n, z, 600, Math.max(20, w - tight - 6)), z, 600, o, 'start', 1.25); geul(svg, x + tight - 1, y + h - 24, v, julIn(v, w > 180 ? 42 : w < 66 ? 21 : 25, 800, w - tight - 14), 800, o);
   });
   /* 금액을 모르는 항목은 0으로 그리지 않고 오른쪽 위에 이름만 적는다 */
-  const moreum = (list, y) => { if (list.length) geul(svg, 1440, y, `${list.join(mal(', '))} ${mal('자료 없음')}`, 19, 600, YEONMEOK, 'end'); };
+  const moreum = (list, y) => { if (list.length) geul(svg, 1440, y, `${list.join(mal(', '))} ${mal('자료 없음')}`, 20, 600, YEONMEOK, 'end'); };
   moreum(DATA.extras.filter(e => e[1] == null).map(e => e[0]), 24); moreum(DATA.pay.filter(p => p.v == null).map(p => p.name), 314);
   geul(svg, 0, 314, mal('언제 지급하는가'), 24, 700);
   const pays = mareum(['x', ...DATA.pay.filter(p => p.v != null).map(p => [p.v, p])], two); itda(svg, pays, two);
-  pays.forEach(({ leaf: p, box: [x, y, w, h] }) => { const o = ink(p.dye); const head = `${p.name} ${biyul(p.v, all)}`, money = don(won(p.v)), one = neobi(head, 24, 700) + neobi(p.when, 20, 600) + 60 <= w, note = p.note.flatMap(t => nanum(t, 19, 500, Math.max(60, w - 12)));
+  pays.forEach(({ leaf: p, box: [x, y, w, h] }) => { const o = ink(p.dye); const head = `${p.name} ${biyul(p.v, all)}`, money = don(won(p.v)), one = neobi(head, 24, 700) + neobi(p.when, 20, 600) + 60 <= w, note = p.note.flatMap(t => nanum(t, 20, 500, Math.max(60, w - 12)));
     geul(svg, x + 22, y + 40, head, julIn(head, 24, 700, w - 30), 700, o);
     /* 이름과 지급 시점이 한 줄에 들어가지 않으면 시점을 아랫줄로 내린다 */
-    if (one) geul(svg, x + w - 22, y + 40, p.when, 20, 600, o, 'end'); else geul(svg, x + 22, y + 68, p.when, julIn(p.when, 18, 600, w - 30), 600, o);
+    if (one) geul(svg, x + w - 22, y + 40, p.when, 20, 600, o, 'end'); else geul(svg, x + 22, y + 68, p.when, julIn(p.when, 20, 600, w - 30), 600, o);
     geul(svg, x + 19, y + h - 26, money, julIn(money, 64, 800, w - 34, 20), 800, o); geuls(svg, x + 2, y + h + 38, note.slice(0, 4), note.length > 3 ? 17 : 19, 500, MEOK, 'start', note.length > 3 ? 1.4 : 1.6); });
 });
 
@@ -673,7 +691,7 @@ scene(function biyong() {
 scene(function hyogwa() {
   const svg = hyeop('bo-effect'), side = 452, k = side * side / peakOf([lossSum, goalSum]), big = Math.sqrt(plus(lossSum) * k), small = Math.sqrt(plus(goalSum) * k), room = side - small, top = 62, gap = 74, rx = side + gap;
   const draw = (key, x, y, s) => { const box = [x, y, s, s], cells = mareum(namu(DATA.loss.map(l => ({ ...l, v: l[key] ?? l.v })), s + 1, s), box); itda(svg, cells, box);
-    cells.forEach(({ leaf: l, box: [a, b, w, h] }) => { if (w < 20 || h < 20) return; const o = ink(l.dye), t = l.short ?? l.name, fit = w > kan(t) * 17 + 18, z = s > 400 ? 32 : 25; const zs = julMal(t, s > 400 ? 18 : 16, 600, w - 16), words = fit || neobi(t, zs, 600) <= w - 16 ? [t] : nanum(t, zs, 600, Math.max(24, w - 16)); if (b + 28 + (words.length - 1) * 20 + z + 2 > b + h - 4) { if (h > z + 12) geul(svg, a + 8, b + h / 2 + z * 0.35, won(l.v), julIn(won(l.v), z, 800, w - 14), 800, o); return; } geuls(svg, a + 12, b + 28, words, zs, 600, o, 'start', 1.2); geul(svg, a + 11, b + 28 + (words.length - 1) * 20 + z + 2, won(l.v), julIn(won(l.v), z, 800, w - 14), 800, o); }); };
+    cells.forEach(({ leaf: l, box: [a, b, w, h] }) => { if (w < 20 || h < 20) return; const o = ink(l.dye), t = l.short ?? l.name, fit = w > kan(t) * 19 + 18, z = s > 400 ? 32 : 25; const zs = julMal(t, s > 400 ? 19 : 18, 600, w - 16), words = fit || neobi(t, zs, 600) <= w - 16 ? [t] : nanum(t, zs, 600, Math.max(24, w - 16)); if (b + 28 + (words.length - 1) * 20 + z + 2 > b + h - 4) { if (h > z + 12) geul(svg, a + 8, b + h / 2 + z * 0.35, won(l.v), julIn(won(l.v), z, 800, w - 14), 800, o); return; } geuls(svg, a + 12, b + 28, words, zs, 600, o, 'start', 1.2); geul(svg, a + 11, b + 28 + (words.length - 1) * 20 + z + 2, won(l.v), julIn(won(l.v), z, 800, w - 14), 800, o); }); };
   geul(svg, 0, 26, mun('현재 {0}', don(eok(lossSum))), 30, 800); geul(svg, rx, 26, mun('목표 {0}', don(eok(goalSum))), 30, 800);
   draw('v', 0, top + side - big, big); draw('goal', rx, top + side - small, small);
   const y0 = top + side - small;
@@ -682,7 +700,7 @@ scene(function hyogwa() {
   if (room >= 132) { geul(svg, rx + 22, top + 48, mun('줄어드는 {0}', DATA.word), 22, 700, HONG); geul(svg, rx + 19, top + 112, drop, 62, 800, HONG); }
   else if (room >= 44) geul(svg, rx + 18, top + room / 2 + 9, `${mun('줄어드는 {0}', DATA.word)} ${drop}`, 24, 800, HONG);
   else geul(svg, rx + side, 26, goalSum > lossSum ? mun('{0} 늘어남', don(eok(goalSum - lossSum))) : mun('{0} 감소', drop), 24, 800, HONG, 'end');
-  geul(svg, 0, top + side + 40, mal('두 조각보는 같은 축척이며, 빨간 땀이 두른 자리가 줄어드는 금액을 나타냄'), 19, 500);
+  geul(svg, 0, top + side + 40, mal('두 조각보는 같은 축척이며, 빨간 땀이 두른 자리가 줄어드는 금액을 나타냄'), 20, 500);
   let net = DATA.pay.some(p => p.v == null) ? NaN : -sum(DATA.pay.map(p => p.v)); /* 빈 값이 나온 해부터는 누적을 셈하지 않는다 */ const sign = v => (Math.abs(v) < 0.05 ? '' : v > 0 ? '+' : '-') + won(Math.abs(v));
   const run = DATA.saved.map((s, i) => { if (s == null || DATA.runCost[i] == null) net = NaN; net += s - DATA.runCost[i]; if (Number.isNaN(net)) return `${mun('{0}년', DATA.firstYear + i)} ${mal('자료 없음')}`; return `${mun('{0}년', DATA.firstYear + i)} ${sign(net)}`; });
   /* 금액의 자릿수가 많으면 숫자 칸을 넓힌다 */
@@ -706,11 +724,11 @@ scene(function maejeum() {
   cells.filter(c => c.leaf.no != null).forEach(({ leaf, box: [x, y, w, h] }) => {
     const [what, risk, who, when] = DATA.decisions[leaf.no], l = x + 14, t = y + 16, W = w - 28, H = h - 32, p = [[l, t], [l + W, t], [l + W, t + H], [l, t + H]], d = 'M' + p.map(q => q.join(' ')).join('L') + 'Z';
     put(svg, 'path', { d, fill: '#F6F2E7' }); hongTtam(svg, d, 3);
-    geul(svg, l + 24, t + 72, leaf.no + 1, 60, 800); geul(svg, l + W - 24, t + 50, mun('{0}까지', when), 26, 800, HONG, 'end'); geul(svg, l + W - 24, t + 82, who, 19, 600, MEOK, 'end');
+    geul(svg, l + 24, t + 72, leaf.no + 1, 60, 800); geul(svg, l + W - 24, t + 50, mun('{0}까지', when), 26, 800, HONG, 'end'); geul(svg, l + W - 24, t + 82, who, 20, 600, MEOK, 'end');
     let nz = 28, name = nanum(what, nz, 800, W - 48); while (name.length > 2 && nz > 22) name = nanum(what, --nz, 800, W - 48); geuls(svg, l + 24, t + 146, name, nz, 800, MEOK, 'start', 1.3); /* 세 줄이면 두 줄이 될 때까지 줄인다 */
-    geul(svg, l + 24, t + 252, mal('늦어지면'), 18, 600, YEONMEOK); geuls(svg, l + 24, t + 284, nanum(risk, 21, 600, W - 48), 21, 600, MEOK, 'start', 1.4);
+    geul(svg, l + 24, t + 252, mal('늦어지면'), 20, 600, YEONMEOK); geuls(svg, l + 24, t + 284, nanum(risk, 21, 600, W - 48), 21, 600, MEOK, 'start', 1.4);
   });
-  DATA.terms.forEach(([k, v], i, all) => { const x = 80 + i * 1220 / all.length; geul(svg, x, 716, k, 19, 600, YEONMEOK); geul(svg, x, 760, v, 32, 800); });
+  DATA.terms.forEach(([k, v], i, all) => { const x = 80 + i * 1220 / all.length; geul(svg, x, 716, k, 20, 600, YEONMEOK); geul(svg, x, 760, v, 32, 800); });
 });
 
 /* 긴 제목은 한 줄에 들어갈 만큼 줄인다. 본문 제목은 장의 너비, 마무리 제목은 오른쪽 조각 앞까지다. 들어가면 손대지 않는다 */
@@ -1055,8 +1073,36 @@ matchum(); if (document.fonts && document.fonts.ready) document.fonts.ready.then
   }
   W.addEventListener('load', function () { setTimeout(name, 0); });
   /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  /* 두 줄이 된 제목은 줄이기 전에 먼저 위의 빈 곳으로 올린다. 위에 다른 글자가 있으면 거기까지만 올린다. */
+  function lift(s, h, S, first) {
+    if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+    var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+      r.selectNodeContents(w.currentNode);
+      var b = r.getBoundingClientRect();
+      if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+    }
+    var up = Math.min(box(h).top - top, S.width * 0.024);
+    if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+  }
+  function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+  /* 두 줄 제목에 밀린 부제나 제목 자신이 다른 글자와 겹치는지 본다. */
+  function hits(s, h) {
+    var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+    if (u && u.textContent.trim()) a.push(box(u));
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+    }
+    return false;
+  }
+  function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
   function fitTitles() {
-    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    var low = 1, all = [];
     slides().forEach(function (s) {
       if (s.hasAttribute('data-hd-skip')) return;
       var h = s.querySelector('[data-hd="title"]');
@@ -1065,21 +1111,30 @@ matchum(); if (document.fonts && document.fonts.ready) document.fonts.ready.then
         return e && e.getClientRects().length && e.textContent.trim();
       })[0];
       var S = s.getBoundingClientRect(), W = S.width;
-      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      ['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
       var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
       function bad() {
         var b = box(h);
         if (b.right > S.right - pad + 2) return true;
+        if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+        if (b.height > first.height * 1.5 && hits(s, h)) return true;
         return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
       }
       if (!bad()) return;
       var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
       h.style.whiteSpace = 'normal';
       h.style.lineHeight = '1.2';
+      h.style.setProperty('text-wrap', 'balance');
       h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      if (bad()) h.style.lineHeight = '1.14';
+      if (bad()) lift(s, h, S, first);
       while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (k < 1) low = Math.min(low, k);
     });
+    /* 한 장이라도 줄었으면 크기가 같던 본문 제목을 모두 같은 크기로 맞춘다. */
+    if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
   }
   function tidy() { try { fitTitles(); name(); } catch (e) {} }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

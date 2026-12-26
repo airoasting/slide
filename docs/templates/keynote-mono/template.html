@@ -14,8 +14,8 @@
     --ink: #141416;
     --mint: #008462;      /* 흰 무대의 결론 */
     --mint-hi: #3EE3B4;   /* 검은 무대의 결론 */
-    --ash: #B4B4BC;       /* 검은 무대 보조 글자 */
-    --ash-l: #595961;     /* 흰 무대 보조 글자 */
+    --ash: #D0D0D8;       /* 검은 무대 보조 글자 */
+    --ash-l: #42424A;     /* 흰 무대 보조 글자 */
     --font: 'Pretendard Variable', Pretendard, SL Malgun, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   }
   *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,7 +34,7 @@
   .title { font-size: 2.95cqw; font-weight: 700; letter-spacing: -.032em; line-height: 1.2; white-space: nowrap; }
   .sub { position: absolute; top: 9.1cqh; left: 0; font-size: 1.45cqw; font-weight: 500; line-height: 1.4; letter-spacing: -.012em; color: var(--mute); white-space: nowrap; }
   .bd { position: absolute; left: 0; right: 0; top: 25cqh; bottom: 10.4cqh; }
-  .foot { position: absolute; left: 6.25cqw; bottom: 3.8cqh; width: 72cqw; font-size: .92cqw; line-height: 1.45; color: var(--mute); z-index: 2; }
+  .foot { position: absolute; left: 6.25cqw; bottom: 3.8cqh; width: 72cqw; font-size: 1.0625cqw; line-height: 1.45; color: var(--mute); z-index: 2; }
   /* 조명 그림은 무대 전체(1600 × 900)를 좌표로 쓴다. .bd 안에 있어도 무대 왼쪽 위가 원점이다 */
   .rig { position: absolute; left: 0; top: 0; width: 100cqw; height: 100cqh; display: block; }
   .bd > .rig { top: -25cqh; }
@@ -57,6 +57,13 @@
   .vow li:last-child { color: var(--key); }
   .vow-note { position: absolute; left: 6.25cqw; top: 38cqh; width: 40cqw; font-size: 1.45cqw; line-height: 1.6; color: var(--mute); }
 
+  /* 06 고객의 말 */
+  .said { position: absolute; left: 43cqw; top: 9cqh; }
+  .said p { font-size: 3.4cqw; font-weight: 700; letter-spacing: -.04em; line-height: 1.42; white-space: nowrap; }
+  .said p:last-child { color: var(--key); }
+  .said p:first-child { text-indent: -.45em; }
+  .said-by { position: absolute; left: 43cqw; top: 41cqh; font-size: 1.5cqw; line-height: 1.5; color: var(--mute); }
+
   /* 04 제품 한 장. DATA.product.photo에 주소를 넣으면 그림 대신 사진이 자리를 채운다 */
   .shot { position: absolute; left: 44cqw; right: 0; top: -25cqh; height: 100cqh; overflow: hidden; background: linear-gradient(#F1F1F4, #DCDCE2); }
   .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -69,7 +76,7 @@
   .talk p { max-width: 84%; font-size: 1.5cqw; line-height: 1.45; padding: .95cqw 1.35cqw; border-radius: 1.3cqw; background: #EEEEF2; align-self: flex-start; }
   .talk p.me { background: #1D1D21; color: #fff; align-self: flex-end; }
   .talk p.ok { background: #DDF3EC; color: #00513C; font-weight: 700; }
-  .talk p small { display: block; font-size: 1.1cqw; font-weight: 600; color: #595961; margin-bottom: .15cqw; }
+  .talk p small { display: block; font-size: 1.15cqw; font-weight: 600; color: #42424A; margin-bottom: .15cqw; }
   .talk p.ok small { color: #00513C; }
   .feat { position: absolute; left: 6.25cqw; top: 3cqh; width: 33cqw; list-style: none; }
   .feat li { padding: 2.5cqh 0 2.7cqh; border-top: 2px solid var(--fg); }
@@ -90,6 +97,21 @@
 }
 </style>
 <style id="sl-169">
+  /* 긴 제목은 옆으로 밀지 않고 두 줄로 접는다(fitTitles). */
+  [data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+  /* 한자와 가나는 한글 자간을 쓰면 빽빽하다. */
+  :root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+  /* 휴대전화를 세로로 들고 열면 돌려 보라고 한 번 알린다. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+    html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+    html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+    html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+  }
+  @keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @media print { html::after { display: none !important; } }
+  /* 여러 줄 글의 끝줄에 한 낱말만 남지 않게 한다. */
+  .sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
   /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
@@ -230,24 +252,28 @@ window.slWord = (function () {
     <p class="foot" id="after-foot"></p>
   </section>
 
-  <!-- 06 추이 -->
-  <section class="slide" data-title="구독 비중">
+  <!-- 06 고객의 말 -->
+  <section class="slide" data-title="고객의 말">
     <header class="hd">
-      <h2 class="title" data-hd="title">구독은 3년 만에 매출의 32%가 됐습니다</h2>
-      <p class="sub" data-hd="sub">연결 매출 가운데 구독 매출의 비중(%, 2023~2026년, 2026년은 잠정치)</p>
+      <h2 class="title" data-hd="title">시범 고객은 이렇게 말했습니다</h2>
+      <p class="sub" data-hd="sub">시범 3개 팀에 배송지 변경을 문의한 고객의 말(2026년 10월)</p>
     </header>
-    <div class="bd" data-hd="body"><svg class="rig" id="rig-share" viewBox="0 0 1600 900" role="img"></svg></div>
-    <p class="foot">출처: 결온 재무실. 2026년 매출 4,820억 원 가운데 구독 1,542억 원, 2023년 3,560억 원 가운데 320억 원입니다.</p>
+    <div class="bd" data-hd="body">
+      <svg class="rig" id="rig-voice" viewBox="0 0 1600 900" role="img"></svg>
+      <blockquote class="said"><p>“물류팀에 물어볼 일도</p><p>그분이 대신 물어봐 주셨어요.</p><p>저는 한 번만 말했습니다.”</p></blockquote>
+      <p class="said-by">배송지를 바꾼 고객, 상담 2팀 담당자가 끝까지 맡은 문의</p>
+    </div>
+    <p class="foot">출처: 결온 고객경험실 시범 고객 인터뷰, 2026년 10월(가상 인용)</p>
   </section>
 
-  <!-- 07 목표 -->
-  <section class="slide" data-title="목표">
+  <!-- 07 추이와 목표 -->
+  <section class="slide" data-title="구독 비중">
     <header class="hd">
-      <h2 class="title" data-hd="title">2028년 목표는 매출의 절반을 구독으로 채우는 것입니다</h2>
-      <p class="sub" data-hd="sub">연결 매출 가운데 구독 매출의 비중(%, 2026년 잠정치와 2027~2028년 목표)</p>
+      <h2 class="title" data-hd="title">9%에서 32%로 큰 구독, 2028년 목표는 50%입니다</h2>
+      <p class="sub" data-hd="sub">연결 매출 가운데 구독 매출의 비중(%, 2026년은 잠정치, 2028년은 목표)</p>
     </header>
-    <div class="bd" data-hd="body"><svg class="rig" id="rig-goal" viewBox="0 0 1600 900" role="img"></svg></div>
-    <p class="foot">출처: 결온 경영기획실 중기 계획, 2026년 12월</p>
+    <div class="bd" data-hd="body"><svg class="rig" id="rig-share" viewBox="0 0 1600 900" role="img"></svg></div>
+    <p class="foot">출처: 결온 재무실, 경영기획실 중기 계획. 2026년은 매출 4,820억 원 가운데 1,542억 원이고, 2027년 목표는 40%입니다.</p>
   </section>
 
   <!-- 08 투자 -->
@@ -316,11 +342,10 @@ const DATA = {
             { by: '물류팀 확인', t: '출고 전이라 바꿀 수 있습니다.' }, { by: '담당자', t: '새 주소로 바꿨습니다. 토요일에 도착합니다.', ok: true } ],
     points: [ ['맡은 사람과 끝나는 시각', '문의를 남기면 화면 맨 위에 바로 나옵니다'], ['부서 확인도 한 대화 안에서', '담당자가 묻고 답을 가져옵니다'], ['바뀌면 이유부터', '담당자가 바뀔 때는 먼저 알려 드립니다'] ]
   },
-  share: { rule: '빛의 폭 = 매출에서 구독이 차지하는 비중(네 해가 같은 눈금)', shrink: '폭을 줄인 비율', unit: '%', alt: '구독 비중이 해마다 넓어짐',
+  voice: { alt: '조명 하나 아래에 고객과 담당자가 나란히 서 있음' },   // 인용문은 HTML에 있음
+  share: { rule: '빛의 폭 = 매출에서 구독이 차지하는 비중(세 해가 같은 눈금)', shrink: '폭을 줄인 비율', unit: '%', alt: '구독 비중의 추이와 목표',
     items: [   // 결론을 바꾸려면 key: 순번(0부터). 없으면 마지막
-      { v: 9, l: '2023년' }, { v: 14, l: '2024년' }, { v: 21, l: '2025년' }, { v: 32, l: '2026년' } ] },
-  goal: { rule: ['무대 바닥 전체 = 매출 100%', '무대 바닥 전체 = {n}%, 흰 눈금 = 100%'], unit: '%', alt: '구독 비중의 현재와 목표',
-    items: [ { v: 32, l: '2026년' }, { v: 40, l: '2027년 목표' }, { v: 50, l: '2028년 목표' } ] },   // 작은 값부터
+      { v: 9, l: '2023년' }, { v: 32, l: '2026년' }, { v: 50, l: '2028년 목표' } ] },
   money: { rule: '무대 바닥 전체 = ', unit: '억 원', alt: '2027년 투자 배분', key: 0,
     items: [ { nm: '구독 서비스', v: 280, d: ['구독 고객을 62만 명에서', '100만 명으로 늘립니다'] },
              { nm: '직영 물류', v: 210, d: ['다음 날 도착하는 주문을', '38%에서 80%로 늘립니다'] },
@@ -427,7 +452,10 @@ put('rig-after', 'time', d => {
   if (li) li.innerHTML = d.points.map(p => `<li><b>${esc(p[0])}</b><span>${esc(p[1])}</span></li>`).join('');
 })();
 
-/* 06 추이: 해마다 조명 하나. 폭의 합이 바닥을 넘으면 모두 같은 비율로 줄이고 눈금 문장에 배율을 적음 */
+/* 06 고객의 말: 조명 하나 아래 두 사람. 표지처럼 이 장의 빛은 폭에 뜻이 없다 */
+put('rig-voice', 'voice', d => ({ alt: d.alt, svg: lamp(100, 460, 236, 720) + person(278, 724, 190, { hollow: true, fill: '#17171a' }) + person(382, 724, 190, { c: 'on' }) }));
+
+/* 07 추이와 목표: 해마다 조명 하나. 폭의 합이 바닥을 넘으면 모두 같은 비율로 줄이고 눈금 문장에 배율을 적음 */
 put('rig-share', 'share', d => {
   const it = d.items, mag = p => Math.abs(p.v || 0), n = it.length, key = hot(d, n), least = Math.min(6.6, 80 / n), need = k => it.reduce((a, p) => a + Math.max(least, mag(p) * k), 0);
   let k = 1; while (need(k) + 2 * (n - 1) > 100 && k > .001) k *= .98;
@@ -435,18 +463,6 @@ put('rig-share', 'share', d => {
   let x = X0, s = say(X0, 250, d.rule + (k < 1 ? ` · ${d.shrink} ${Math.round(k * 100)}%` : ''), 21, { a: 'start', c: 'c-mute' }) + floor(680);
   it.forEach((p, i) => { const w = mag(p) * k * SPAN / 100, room = Math.max(least * SPAN / 100, w); x += (room - w) / 2; const on = i === key, z = p.v == null ? 22 : on ? Math.min(96, Math.max(40, w * .3)) : Math.min(60, Math.max(28, w * .44));
     s += beam(p.v, x, Math.max(3, w), 300, 680, { key: on, dim: on ? 1 : .8 }) + say(x + w / 2, 640, p.v == null ? none : glue(num(p.v), d.unit), z, { w: on ? 700 : 600, c: on ? 'c-key' : 'c-fg' }) + say(x + w / 2, 744, p.l, n > 6 ? 19 : 24, { w: on ? 700 : 500, c: on ? 'c-fg' : 'c-mute' }); x += w + (room - w) / 2 + gap * SPAN / 100; });
-  return { svg: s, alt: `${d.alt}: ${it.map(p => p.l + ' ' + amt(p.v, d.unit)).join(WORDS.comma)}` };
-});
-
-/* 07 목표: 조명 하나가 넓어짐. 가운데를 맞춘 빛 여러 겹, 아래에 폭을 재는 선. 100을 넘는 값이 있으면 바닥 전체가 최댓값이 되고 100 자리에 눈금을 둠 */
-put('rig-goal', 'goal', d => {
-  const it = d.items, n = it.length, cx = X0 + SPAN / 2, y = 566, key = hot(d, n), whole = d.full || 100, full = Math.max(whole, ...it.map(p => p.v || 0)), W = v => Math.max(0, v) / full * SPAN; let s = floor(y);
-  if (full > whole) s += `<path d="M${cut(cx - W(whole) / 2)} ${y - 14}v28M${cut(cx + W(whole) / 2)} ${y - 14}v28" class="l-fg" stroke-width="3"/>` + say(cx + W(whole) / 2, y - 24, glue(num(whole), d.unit), 20, { c: 'c-mute' });
-  it.filter(p => p.v != null).sort((a, b) => b.v - a.v).forEach((p, j, all) => { const w = W(p.v), small = n > 1 && p === it[0]; s += w ? lamp(cx - w / 2, w, 236, y, { key: !small, dim: small ? 1 : j ? .5 : .9 }) : ''; });
-  s += say(X0, 250, d.rule[full > whole ? 1 : 0].replace('{n}', num(full)), 21, { a: 'start', c: 'c-mute' });
-  it.forEach((p, i) => { const w = W(p.v || 0), step = Math.min(58, 200 / n), yy = y + 60 + i * step, on = i === key, t = `${p.l} ${amt(p.v, d.unit)}`, z = Math.min(on ? 38 : 26, step * .8), half = wide(t, z) / 2 + 16;
-    const ln = w / 2 > half + 10 ? `M${cut(cx - w / 2)} ${cut(yy)}H${cut(cx - half)}M${cut(cx + half)} ${cut(yy)}H${cut(cx + w / 2)}` : '', ends = w / 2 > half ? `M${cut(cx - w / 2)} ${cut(yy - 10)}v20M${cut(cx + w / 2)} ${cut(yy - 10)}v20` : '';
-    s += (p.v == null ? '' : `<path d="${ln}${ends}" class="${on ? 'l-key' : 'l-mute'}" fill="none" stroke-width="${on ? 4 : 2}"/>`) + say(cx, yy + z * .35, t, z, { w: on ? 700 : 600, c: on ? 'c-key' : 'c-fg' }); });
   return { svg: s, alt: `${d.alt}: ${it.map(p => p.l + ' ' + amt(p.v, d.unit)).join(WORDS.comma)}` };
 });
 
@@ -817,8 +833,36 @@ settleAll(); if (document.fonts) document.fonts.ready.then(settleAll);   /* 웹�
   }
   W.addEventListener('load', function () { setTimeout(name, 0); });
   /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  /* 두 줄이 된 제목은 줄이기 전에 먼저 위의 빈 곳으로 올린다. 위에 다른 글자가 있으면 거기까지만 올린다. */
+  function lift(s, h, S, first) {
+    if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+    var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+      r.selectNodeContents(w.currentNode);
+      var b = r.getBoundingClientRect();
+      if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+    }
+    var up = Math.min(box(h).top - top, S.width * 0.024);
+    if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+  }
+  function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+  /* 두 줄 제목에 밀린 부제나 제목 자신이 다른 글자와 겹치는지 본다. */
+  function hits(s, h) {
+    var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+    if (u && u.textContent.trim()) a.push(box(u));
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+    }
+    return false;
+  }
+  function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
   function fitTitles() {
-    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    var low = 1, all = [];
     slides().forEach(function (s) {
       if (s.hasAttribute('data-hd-skip')) return;
       var h = s.querySelector('[data-hd="title"]');
@@ -827,21 +871,30 @@ settleAll(); if (document.fonts) document.fonts.ready.then(settleAll);   /* 웹�
         return e && e.getClientRects().length && e.textContent.trim();
       })[0];
       var S = s.getBoundingClientRect(), W = S.width;
-      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      ['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
       var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
       function bad() {
         var b = box(h);
         if (b.right > S.right - pad + 2) return true;
+        if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+        if (b.height > first.height * 1.5 && hits(s, h)) return true;
         return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
       }
       if (!bad()) return;
       var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
       h.style.whiteSpace = 'normal';
       h.style.lineHeight = '1.2';
+      h.style.setProperty('text-wrap', 'balance');
       h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      if (bad()) h.style.lineHeight = '1.14';
+      if (bad()) lift(s, h, S, first);
       while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (k < 1) low = Math.min(low, k);
     });
+    /* 한 장이라도 줄었으면 크기가 같던 본문 제목을 모두 같은 크기로 맞춘다. */
+    if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
   }
   function tidy() { try { fitTitles(); name(); } catch (e) {} }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

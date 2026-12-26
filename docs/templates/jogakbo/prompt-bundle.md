@@ -11,17 +11,24 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 새로 짠 장에서는 덱의 본문 잉크색을 쓴다. 부록 A에 이미 있는 헤더는 색, 굵기, 간격을 그대로 쓴다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
-10. 주석, 출처, 각주는 1600×900 기준 14px 이상으로 하고(부록 A의 크기를 그대로 쓴다. 굵기 400, 보조 회색), 그 밖의 읽는 글자는 라벨과 눈금까지 16px 이상이다. 자리가 모자라면 글자를 줄이지 말고 문구를 덜어 낸다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
-11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A에 나오는 회사와 부서 이름은 모두 지어낸 견본이므로 결과물에 남기지 않는다. `<title>`, 그림의 `aria-label`, 스크립트 안의 글자까지 찾아 바꾼다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
-12. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가상 데이터임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.
-13. 사용자가 주제를 하나라도 주면 되묻지 말고 첫 답에서 완성된 HTML을 낸다. 본문의 "모호하면 한 번 되묻는다", "자료를 먼저 요청한다", "이런 발표에는 이 템플릿을 고르지 않는다"보다 이 규칙이 앞선다. 주제가 템플릿의 원래 쓰임과 다르거나 숫자가 적어도, 받은 내용으로 채울 수 있는 레이아웃을 골라 만들고 맞지 않는 장과 그 스크립트는 뺀다. 장은 `<section>`을 지워서 뺀다. 그 장의 그리기 함수는 그릴 자리가 없으면 스스로 건너뛰므로 그대로 두어도 된다. 함수를 지울 때는 그것을 부르는 줄도 함께 지우고, 다른 장이 함께 쓰는 함수인지 먼저 확인한다. 사용자가 숫자를 하나도 주지 않고 주제만 주었으면 가상 데이터로 끝까지 채우고, 표지와 출처 줄에 가상 데이터라고 적는다. 숫자를 일부라도 주었으면 주지 않은 숫자는 지어내지 않고 빼거나 "확인 필요"로 적는다. 본문이 다르게 말해도 이 기준을 따른다. 장수가 없으면 내용에 맞게 정한다. 더 받으면 좋은 자료는 HTML 뒤에 세 줄 안으로 적는다.
+10. 주석, 출처, 각주는 1600×900 기준 17px로 하고(부록 A의 크기를 그대로 쓴다. 굵기 400, 보조 회색), 그 밖의 읽는 글자는 라벨과 눈금까지 16px 이상이다. 자리가 모자라면 글자를 줄이지 말고 문구를 덜어 낸다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
+11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A에 나오는 회사와 부서 이름은 모두 지어낸 견본이므로 결과물에 남기지 않는다. `<title>`, 그림의 `aria-label`, 스크립트 안의 글자까지 찾아 바꾼다. 사용자가 자료를 주면서 회사 이름만 빠뜨렸으면 그 요소를 지우고, 주제만 주었을 때는 가상의 이름을 정해 넣는다. 본문에 이와 다른 말이 있어도 이 규칙을 따른다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
+12. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가안임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.
+13. 사용자가 주제를 하나라도 주면 되묻지 말고 첫 답에서 완성된 HTML을 낸다. 본문의 "모호하면 한 번 되묻는다", "자료를 먼저 요청한다", "이런 발표에는 이 템플릿을 고르지 않는다"보다 이 규칙이 앞선다. 주제가 템플릿의 원래 쓰임과 다르거나 숫자가 적어도, 받은 내용으로 채울 수 있는 레이아웃을 골라 만들고 맞지 않는 장과 그 스크립트는 뺀다. 장은 `<section>`을 지워서 뺀다. 그 장의 그리기 함수는 그릴 자리가 없으면 스스로 건너뛰므로 그대로 두어도 된다. 함수를 지울 때는 그것을 부르는 줄도 함께 지우고, 다른 장이 함께 쓰는 함수인지 먼저 확인한다. 사용자가 숫자를 하나도 주지 않고 주제만 주었으면 가안으로 끝까지 채우고, 표지와 출처 줄에 가안이라고 적는다. 숫자를 일부라도 주었으면 주지 않은 숫자는 지어내지 않고 빼거나 "확인 필요"로 적는다. 본문이 다르게 말해도 이 기준을 따른다. 장수가 없으면 내용에 맞게 정한다. 더 받으면 좋은 자료는 HTML 뒤에 세 줄 안으로 적는다.
 14. 결과를 한 번에 낼 분량이 걱정되면 쓰지 않는 슬라이드의 HTML은 뺀다. `<style>`과 스크립트는 줄이거나 "나머지는 같음"이라고 생략하지 않는다. 예외는 뺀 장에만 쓰던 그리기 함수, 그 호출, 쓰지 않는 `DATA` 항목이고, 이것은 분량을 줄이려고 함께 지울 수 있다. 여러 장이 함께 쓰는 함수는 남긴다. 답이 중간에 끊겨 이어 쓸 때는 앞 답의 마지막 글자 바로 다음 글자부터 쓴다. 이미 쓴 글자를 한 글자도 되풀이하지 않고, 인사말이나 코드 블록 표시도 새로 붙이지 않는다. 앞뒤 답을 그대로 이어 붙였을 때 한 파일이 되어야 한다. 파일을 다룰 수 있는 환경이면 부록 A를 파일로 저장한 뒤 고친다.
-15. 덱의 언어는 사용자가 말한 언어를 따르고, 말하지 않았으면 사용자가 내용을 쓴 언어를 따른다. 이 문서가 한국어라는 까닭으로 한국어 덱을 내지 않는다. HTML 앞뒤의 설명도 같은 언어로 쓴다. 한국어가 아니면 다음을 지킨다. (가) 보이는 글을 모두 그 언어로 쓰고 `<html lang>`을 바꾼다. 스크립트가 만드는 조사, 날짜, 단위, 낱말(예: "부터", "개", "억 원", "목표")과 `<title>`, `aria-label`까지 바꾸고, 다 만든 뒤 한글이 한 글자라도 남았는지 찾아본다. 조사를 붙이는 함수는 빈 글자를 내게 한다. 그리기 함수 안에 박힌 `%p`는 영어 pp, 일본어 ポイント로 바꾼다. 코드가 값과 단위를 붙여 쓰므로 영어 단위는 앞에 빈칸을 넣어 적는다(" min"). 조작 바의 말은 영어, 일본어, 중국어면 공용 코드가 바꾸므로 고치지 않는다. (나) `~함`·`~임`과 합니다체 규칙은 적용하지 않는다. 영어 헤드라인은 주어와 동사가 있는 짧은 문장(sentence case, 마침표 없음)으로, 일본어 보고서의 헤드라인은 체언이나 「〜した」「〜する」로 끝내고, 말하는 덱은 「です・ます」로 쓴다. (다) Pretendard에는 한자가 없다. `<html lang="ja">`나 `<html lang="zh-CN">`으로 바꾸면 공용 코드(`sl-lang`)가 글꼴, 줄바꿈, 조작 바의 말을 그 언어로 바꾼다. 일본어면 `<head>`에 `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap">`를, 중국어 간체면 `Noto+Sans+SC`로 같은 줄을 더한다. 영어는 Pretendard를 그대로 쓴다. 일본어 문장부호는 "、。（）：・〜"를 쓰고, 주와 출처는 「注：」「出典：」으로 적는다. Pretendard 하나만 쓰라는 규칙과 스크립트를 그대로 두라는 규칙보다 이 항목이 앞선다. (라) 사용자가 준 통화와 값을 지킨다. 환산을 청하지 않으면 통화를 바꾸지 않는다. 단위 이름을 바꾸면 값도 다시 계산한다(1,200억 원은 KRW 120 billion, 1,200億ウォン. 3만 명은 30,000 people). 그림의 한 칸 값, 눈금, 최댓값도 새 단위에 맞춘다. 통화 기호는 값 앞에, 음수 부호 뒤에 붙인다(-$3.3M). 단위를 뒤에만 붙이는 함수는 앞말도 받게 고치고, 고치기 어려우면 단위를 비우고 부제에 "USD million"처럼 적는다. 백만을 m 하나로 줄이면 미터로 읽히므로 £110M처럼 쓴다. 숫자 옆 단위가 길면 이름 쪽으로 옮긴다. (마) 영어는 한국어보다 길다. 헤드라인은 60자 안팎, 이름표는 두세 낱말로 줄이고, 넘치면 글자를 작게 하지 말고 문구를 줄인다. 한 글자씩 세로로 쌓거나 낱말 중간에서 끊지 않는다. 항목 이름은 짧게 쓰고 정식 이름은 주석에 적는다. 코드가 항목 이름을 이어 만드는 헤드라인도 60자 안팎인지 보고, 넘으면 직접 쓴 짧은 문장으로 바꾼다. 일본어의 숫자와 단위(6か月, 180万円)는 `white-space: nowrap`으로 묶는다. 화면을 볼 수 있으면 장마다 찍어 겹침과 잘림을 확인하고 고친 뒤에 낸다. 볼 수 없으면 가장 긴 이름표와 헤드라인을 먼저 줄인다.
-16. 글자를 크게 해 달라고 하면 화면을 통째로 확대하지 않는다. 한 장의 항목 수를 절반으로 줄여 장을 나누고, 본문 24px 이상, 이름표와 표 20px 이상, 주석 16px 이상(1600×900 기준)으로 키운다. 그림 안 글자를 키우면 이름표가 이웃과 겹치지 않는지 다시 본다.
-17. 스크립트를 새로 더할 때는 전체를 `(() => { ... })()` 안에 넣는다. 바깥에 `const top`, `name`, `status`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.
-18. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
+15. 덱의 언어는 사용자가 말한 언어를 따르고, 말하지 않았으면 사용자가 내용을 쓴 언어를 따른다. 이 문서가 한국어라는 까닭으로 한국어 덱을 내지 않는다. HTML 앞뒤의 설명도 같은 언어로 쓴다. 한국어가 아니면 다음을 지킨다.
+   - 보이는 글을 모두 그 언어로 쓰고 `<html lang>`을 바꾼다. 스크립트가 만드는 조사, 날짜, 단위, 낱말(예: "부터", "개", "억 원", "목표")과 `<title>`, `aria-label`까지 바꾸고, 다 만든 뒤 한글이 한 글자라도 남았는지 찾아본다. 조사를 붙이는 함수는 빈 글자를 내게 한다. 그리기 함수 안에 박힌 `%p`는 영어 pp, 일본어 ポイント, 중국어 个百分点으로 바꾼다. 코드가 값과 단위를 붙여 쓰므로 영어 단위는 앞에 빈칸을 넣어 적는다(" min"). 조작 바의 말은 영어, 일본어, 중국어면 공용 코드가 바꾸므로 고치지 않는다.
+   - `~함`·`~임`과 합니다체 규칙은 적용하지 않는다. 영어 헤드라인은 주어와 동사가 있는 짧은 문장(sentence case, 마침표 없음)으로, 일본어 보고서의 헤드라인은 체언이나 「〜した」「〜する」로 끝내고, 말하는 덱은 「です・ます」로 쓴다. 중국어 헤드라인은 주어와 동사가 있는 단정문으로 쓰고 끝에 마침표를 찍지 않으며 28자 안팎으로 맞춘다.
+   - Pretendard에는 한자가 없다. `<html lang="ja">`나 `<html lang="zh-CN">`으로 바꾸면 공용 코드(`sl-lang`)가 글꼴, 줄바꿈, 조작 바의 말을 그 언어로 바꾼다. 일본어면 `<head>`에 `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap">`를, 중국어 간체면 `Noto+Sans+SC`로 같은 줄을 더한다. 영어는 Pretendard를 그대로 쓴다. 일본어 문장부호는 "、。（）：・〜"를 쓰고, 주와 출처는 「注：」「出典：」으로 적는다. 중국어 간체는 "，。（）：、"를 쓰고 「注：」「来源：」으로 적는다. 그리기 함수 안에 박힌 반각 쉼표와 괄호도 전각으로 바꾼다. Pretendard 하나만 쓰라는 규칙과 스크립트를 그대로 두라는 규칙보다 이 항목이 앞선다.
+   - 사용자가 준 통화와 값을 지킨다. 환산을 청하지 않으면 통화를 바꾸지 않는다. 단위 이름을 바꾸면 값도 다시 계산한다(1,200억 원은 KRW 120 billion, 1,200億ウォン, 1,200亿韩元. 억은 중국어 亿, 만은 万이다. 3만 명은 30,000 people). 그림의 한 칸 값, 눈금, 최댓값도 새 단위에 맞춘다. 통화 기호는 값 앞에, 음수 부호 뒤에 붙인다(-$3.3M). 단위를 뒤에만 붙이는 함수는 앞말도 받게 고치고, 고치기 어려우면 단위를 비우고 부제에 "USD million"처럼 적는다. 백만을 m 하나로 줄이면 미터로 읽히므로 £110M처럼 쓴다. 숫자 옆 단위가 길면 이름 쪽으로 옮긴다.
+   - 영어는 한국어보다 길다. 헤드라인은 65자 안으로 써야 원래 크기의 한 줄에 들어간다. 사용자가 더 긴 제목을 원하면 두 줄까지 쓰며, 공용 코드가 두 줄로 접고 모든 장의 제목 크기를 하나로 맞춘다. 이름표는 두세 낱말로 줄이고, 넘치면 글자를 작게 하지 말고 문구를 줄인다. 한 글자씩 세로로 쌓거나 낱말 중간에서 끊지 않는다. 항목 이름은 짧게 쓰고 정식 이름은 주석에 적는다. 코드가 항목 이름을 이어 만드는 헤드라인도 60자 안팎인지 보고, 넘으면 직접 쓴 짧은 문장으로 바꾼다. 일본어와 중국어의 숫자와 단위(6か月, 180万円, 45亿元)는 `white-space: nowrap`으로 묶는다. 화면을 볼 수 있으면 장마다 찍어 겹침과 잘림을 확인하고 고친 뒤에 낸다. 볼 수 없으면 가장 긴 이름표와 헤드라인을 먼저 줄인다.
+16. 글자를 크게 해 달라고 하면 화면을 통째로 확대하지 않는다. 한 장의 항목 수를 절반으로 줄여 장을 나누고, 본문 24px 이상, 이름표와 표 20px 이상, 주석 18px 이상(1600×900 기준)으로 키운다. 그림 안 글자를 키우면 이름표가 이웃과 겹치지 않는지 다시 본다.
+17. PPTX로 만들 때는 다음을 지킨다. (가) HTML 복제, 조작 바, `showSlide`, 무대 단위(cqw)처럼 웹에만 있는 규칙은 적용하지 않고 색, 배치, 문장, 숫자 규칙만 옮긴다. 13.333×7.5인치에서 1600×900 기준 1px은 0.6pt다. 본문에 pt가 없는 글자는 이 비율로 바꾸고, 어떤 글자도 10pt보다 작게 쓰지 않는다. (나) 막대, 선, 원처럼 파워포인트에 있는 차트는 편집할 수 있는 차트 개체로, 표는 표 개체로 넣는다. 표의 숫자는 오른쪽으로 맞추고, 행이나 열 이름에 단위가 있으면 값에는 단위를 되풀이하지 않는다. 막대는 `invertIfNegative`를 끄고 축은 0에서 시작한다. 템플릿만의 그림은 도형으로 그려 한 묶음으로 만들고 이름을 붙인다. 화면을 그림 한 장으로 넣지 않는다. (다) 제목은 제목 개체 틀에 넣고, 그림과 차트에는 대체 텍스트를 단다. 도형의 기본 그림자와 테두리를 끈다. (라) 글꼴은 라틴과 동아시아에 모두 Pretendard를 지정한다. 없는 PC에서는 다른 글꼴로 바뀌므로 글상자 폭을 15% 넉넉히 두고, 답변에 글꼴 설치나 "맑은 고딕"으로 바꾸는 방법을 한 줄로 알린다. 굵기 600 이상은 굵게, 500 이하는 보통으로 쓴다. (마) 자료가 없어 채울 수 없는 장은 빼고, 있는 장의 빈 값은 "자료 없음", 앞으로 정할 항목은 "확인 필요"로 적는다. (바) 저장한 뒤 PDF나 그림으로 바꿔 장마다 겹침, 잘림, 줄바꿈을 보고 고친다.
+18. 숫자는 낼 때 한 번 더 맞춘다. (가) 같은 열, 같은 그림, 같은 지표의 소수 자릿수를 하나로 맞춘다. 6과 5.8이 함께 있으면 6.0과 5.8로 쓴다. 코드가 .0을 지우면 그 자리를 고친다. 제목에 쓴 숫자는 같은 장의 그림에서 그대로 찾을 수 있어야 하고, 값과 조사는 줄이 나뉘지 않게 붙여 둔다. (나) 같은 장에 놓인 이익, 투자액, 회수 기간은 같은 가정에서 나온 값이어야 하고, 요약 장과 요청 장의 금액과 기한이 본문과 같아야 한다. (다) 승인을 받는 덱은 앞의 두 장 안에 무엇을, 얼마를, 언제까지 정해 달라는지 한 줄로 먼저 적는다. (라) 값이 없는 기간이 이어지면 빈칸을 늘어놓지 않고 값이 있는 시점만 그린다. (마) 빈 값은 그림과 표에서는 "자료 없음", 문장에서는 "확인 필요"로 적고, 없어도 되는 말은 뺀다. "확인 필요"가 셋을 넘으면 한 줄로 모은다. (바) 가상 숫자로 채웠으면 답변뿐 아니라 표지와 출처 줄에도 "가안"라고 적는다.
+19. 스크립트를 새로 더할 때는 전체를 `(() => { ... })()` 안에 넣는다. 바깥에 `const top`, `name`, `status`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.
+20. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
 
 ## 0.1 차트와 비주얼 고르기
 
@@ -48,9 +55,9 @@
 2. 나쁜 소식은 첫 장이나 둘째 장에서 먼저 말하고, 그 옆에 대책과 기한을 둔다. 색과 소재로 가리지 않는다.
 3. 합계, 비율, 증감은 원자료로 다시 계산해 장끼리 맞춘다. 증가와 감소가 섞인 기여율은 같은 방향 항목의 합을 분모로 하고 분모를 적는다. 자료끼리 어긋나면 하나를 골라 쓰고, 어긋난 두 값을 HTML 뒤에 알린다.
 4. 빈칸은 0이 아니다. 없는 값은 "자료 없음"으로 남기고 합계와 평균에서 빼며, 뺀 사실을 각주에 적는다.
-5. 돈이나 승인을 요청하는 덱은 금액, 얻는 것, 회수 시점, 나쁜 경우를 한 장에 모으고, 마지막 장 제목에 언제까지 무엇을 얼마 요청하는지 쓴다. 받은 자료에 없는 항목은 "확인 필요"로 둔다.
+5. 돈이나 승인을 요청하는 덱은 금액, 얻는 것, 회수 시점, 나쁜 경우를 한 장에 모으고, 마지막 장 제목에 언제까지 무엇을 얼마 요청하는지 쓴다. 얻는 것과 회수 시점은 요청 금액 전체를 기준으로 적고, 일부에만 해당하면 어느 몫인지 밝힌다. 받은 자료에 없는 항목은 "확인 필요"로 둔다.
 6. 직원, 주민, 구직자, 고객에게 말하는 덱이면 어느 템플릿이든 합니다체로 쓴다. 감원, 사고, 사과를 전하면 소재 그림과 밝은 장식을 덜고, 일어난 일, 영향을 받는 사람, 지금 하는 조치, 다음 연락 시점의 순서로 쓴다.
-7. 사용자가 말한 장수는 본문의 장수 범위보다 앞선다. 한 장이면 표지 없이 결론, 근거 그림 하나, 숫자 둘이나 셋, 요청 한 줄을 담는다. 3장은 표지, 근거, 요청이고, 4~6장이면 요약과 근거를 더한다. 17장이 넘으면 장 구분을 둔다.
+7. 사용자가 말한 장수는 본문의 장수 범위보다 앞선다. 한 장이면 표지 없이 결론, 근거 그림 하나, 숫자 둘이나 셋, 요청 한 줄을 담는다. 3장은 본문이 정한 세 장을 따르고, 정한 것이 없으면 표지, 근거, 요청이다. 4~6장이면 요약과 근거를 더한다. 17장이 넘으면 장 구분을 둔다.
 
 ## 0.3 자료가 거칠 때
 
@@ -63,7 +70,7 @@
 7. 회사 색을 받으면 강조색 자리에만 넣는다. 바탕과의 대비가 본문 4.5:1, 큰 글자 3:1에 못 미치는 장에는 같은 색을 밝게 하거나 어둡게 해서 쓴다. 그림과 스크립트에 직접 적힌 색도 함께 바꾼다.
 8. 회사 이름이 길면 표지와 `<title>`에만 전체를 쓰고, 다른 장에는 부서명이나 사용자가 쓴 약칭을 쓴다. 약칭을 지어내지 않는다.
 9. 표로만 만들어 달라고 하면 이웃한 장의 형태를 달리하는 규칙을 풀고, 비교표, 목록표, 재무표, 결정표로 모양과 강조 자리를 바꾼다.
-10. 값의 크기가 원본과 다르면 그림의 배율과 눈금 간격을 최댓값에서 다시 계산한다. 네 자리부터 쉼표를 넣고 정수에 .0을 붙이지 않는다.
+10. 값의 크기가 원본과 다르면 그림의 배율과 눈금 간격을 최댓값에서 다시 계산한다. 네 자리부터 쉼표를 넣고 같은 열의 값이 모두 정수면 .0을 붙이지 않고, 소수가 섞이면 자릿수를 맞춘다.
 11. `DATA`와 HTML을 바꾼 뒤 그리기 함수 안의 한글과 `aria-label`까지 훑어, 원래 주제의 말이 남아 있으면 바꾼다. `DATA` 항목을 지우기 전에는 남은 함수가 그 이름을 쓰는지 찾아보고, 쓰면 남긴다.
 12. 끝내기 전에 예시의 회사 이름, 날짜, 숫자가 남았는지 찾아 0건으로 만든다. 지운 장의 `DATA`와 그리기 함수를 남겼으면 그 안의 예시 값도 함께 찾는다.
 
@@ -77,7 +84,7 @@
 - 고객사, 문제, 제안 범위, 일정, 비용, 기대 효과를 적은 자연어 브리프
 - 주제 한 줄
 
-주제만 받아도 되묻지 않는다. 회사, 숫자, 날짜를 가안으로 정해 10장을 끝까지 완성하고, 답변에서 가안으로 정한 항목을 한 줄로 알린다. 산출물은 HTML이 기본이고, 사용자가 "PPT", "파워포인트", ".pptx"라고 말할 때만 §10으로 만든다.
+주제만 받아도 되묻지 않는다. 회사, 숫자, 날짜를 가안으로 정해 10장을 끝까지 완성하고, 답변에서 가안으로 정한 항목을 세 줄 안으로 알린다. 산출물은 HTML이 기본이고, 사용자가 "PPT", "파워포인트", ".pptx"라고 말할 때만 §10으로 만든다.
 
 이 템플릿의 정체성은 네 가지다.
 
@@ -100,7 +107,7 @@
 | `--meok` | `#1E2430` | 글자, 축, 합계 선(먹색) |
 | `--yeonmeok` | `#565C66` | 출처, 표 머리, 합계 보조 글 |
 | `--jjok` | `#24487A` | 쪽빛 조각, 제안사의 몫, 제안하는 시점 |
-| `--jjok-mid` | `#44648F` | 쪽빛 조각이 이웃할 때 번갈아 쓰는 중간 쪽빛 |
+| `--jjok-mid` | `#375682` | 쪽빛 조각이 이웃할 때 번갈아 쓰는 중간 쪽빛. 흰 글과 7:1 |
 | `--jjok-yeon` | `#B3C4D6` | 옅은 쪽빛 조각 |
 | `--oksaek` | `#8FC1B5` | 옥색 조각 |
 | `--chija` | `#E9BC4B` | 치자색 조각 |
@@ -114,7 +121,7 @@ SVG 조각의 색은 `app.js` 부분의 `DYE`에서 고른다. 값은 [바탕, �
 | `so` | `#FAF7EE` | `#D8D2BF` | `#1E2430` |
 | `mosi` | `#DADAD2` | `#B0B1A8` | `#1E2430` |
 | `jjok` | `#24487A` | `#163157` | `#FDFBF4` |
-| `mid` | `#44648F` | `#35537D` | `#FDFBF4` |
+| `mid` | `#375682` | `#2A466F` | `#FDFBF4` |
 | `yeon` | `#B3C4D6` | `#869EB8` | `#1E2430` |
 | `ok` | `#8FC1B5` | `#65A092` | `#1E2430` |
 | `okyeon` | `#C6DCD3` | `#9BBFB3` | `#1E2430` |
@@ -137,12 +144,12 @@ SVG 조각의 색은 `app.js` 부분의 `DYE`에서 고른다. 값은 [바탕, �
 | 마무리 제목 | `.yocheong` | 850, 3.9cqw(62px), 두 줄 |
 | 조각의 큰 값 | `geul()` | 800, 25~150px. 조각이 클수록 크게 |
 | 조각 이름 | `geul()` | 600~700, 16~30px |
-| 조각 설명 | `geuls()` | 500, 18~21px |
-| 표 | `.jul` | 600, 1.12cqw(18px). 머리 1.1cqw |
-| 출처와 문서 이름 | `.kkeut` | 0.9cqw(14.4px), 최소 14px |
+| 조각 설명 | `geuls()` | 500, 20~21px |
+| 표 | `.jul` | 600, 1.25cqw(20px). 머리도 1.25cqw |
+| 출처와 문서 이름 | `.kkeut` | 1.0625cqw(17px), 최소 17px |
 
 - 글꼴은 Pretendard 하나다. 숫자는 `tabular-nums`로 자릿수를 맞춘다. 다른 언어로 만들 때는 §0의 언어 규칙이 앞선다.
-- 글자는 14px보다 작게 쓰지 않고, 읽는 글은 16px 이상으로 쓴다. 16px 미만은 출처와 문서 이름뿐이다. 조각이 작아 글자가 들어가지 않으면 줄이지 말고 조각 밖 오른쪽에 적는다.
+- 글자는 어디서나 17px 이상으로 쓴다. 출처와 문서 이름도 17px로 쓴다. 조각이 작아 글자가 들어가지 않으면 줄이지 말고 조각 밖 오른쪽에 적는다.
 - SVG는 viewBox 1440×596이 본문 상자와 꼭 맞아서 1 단위가 1600×900 화면의 1px이다. 표지와 마무리는 1600×900이다.
 
 ### 2.3 격자
@@ -158,7 +165,7 @@ SVG 조각의 색은 `app.js` 부분의 `DYE`에서 고른다. 값은 [바탕, �
 | 함수 | 하는 일 |
 |---|---|
 | `hyeop(id)` | 그림판을 준비한다. 조각을 그리기 전에 SVG마다 한 번 부른다 |
-| `OL`, `ol(...)` | 굵기가 고르지 않은 모시 올을 캔버스로 한 번 그려 조각 모양으로 오려 깐다. 정해진 씨앗 값이라 언제나 같은 무늬다 |
+| `OL`, `OLJIT`, `ol(...)` | 굵기가 고르지 않은 모시 올을 캔버스로 한 번 그려 조각 모양으로 오려 깐다. 정해진 씨앗 값이라 언제나 같은 무늬다. 흰 글이 놓이는 짙은 조각에는 밝은 실을 거의 뺀 `OLJIT`을 써서 대비를 지킨다 |
 | `jogak(svg, host, [x, y, w, h], dye, opt)` | 조각 하나. 바탕, 올, 네 변의 짙은 솔기 띠를 그린다. `open`에 적은 변(`t`, `b`, `l`, `r`)은 솔기 대신 옅은 단이 된다 |
 | `ttam(host, box, opt)` | 오른쪽과 아래 솔기를 가로지르는 짧고 비스듬한 땀을 9 간격으로 놓는다 |
 | `mareum(tree, box)` | 이음 나무를 값에 비례한 네모로 나눈다. 결과는 `{ leaf, box }` 목록이다 |
@@ -185,7 +192,7 @@ SVG 조각의 색은 `app.js` 부분의 `DYE`에서 고른다. 값은 [바탕, �
 | # | `data-id` | 용도 | 그림 | 데이터 |
 |---|---|---|---|---|
 | 01 | `cover` | 표지 | 화면을 넘치는 조각보가 빛에 비치고, 왼쪽의 넓은 소색 조각에 제목을 둔다. 홍화색은 작은 조각 하나다 | `pyoji()`의 `tree` |
-| 02 | `summary` | 제안 요약 | 줄이는 손실, 남는 손실, 일회성 비용을 한 축척으로 이은 비대칭 조각보 | `loss`, `pay` |
+| 02 | `summary` | 제안 요약 | 줄이는 손실, 남는 손실, 일회성 비용을 한 축척으로 이은 비대칭 조각보. 비용 조각 맨 아래에 승인 기한을 적는다(`decisions` 마지막 줄의 날짜) | `loss`, `pay`, `decisions` |
 | 03 | `problem` | 문제의 비중 | 유형 다섯 개를 본문 전체에 이은 큰 조각보. 가장 큰 조각이 결론이다 | `loss` |
 | 04 | `cause` | 원인 | 천 한 장을 수요 전체(100%)로 보고 빗나간 몫을 덧댄 조각의 넓이로 보임. 현재와 제안 시점은 큰 천 두 장, 나머지 시점은 작은 천 한 줄. 오른쪽은 걸리는 날짜를 나눈 세로 띠 | `error`, `errorNow`, `errorGoal`, `lead` |
 | 05 | `plants` | 어디부터 시작할지 | 행 3개, 열 4개의 표에 정사각 조각을 놓고. 작은 유형은 `small`과 `etc`로 한 조각에 묶고 넓이로 읽는다. 오른쪽은 행 합계 | `plants`, `loss[].plants` |
@@ -260,7 +267,7 @@ SVG 조각의 색은 `app.js` 부분의 `DYE`에서 고른다. 값은 [바탕, �
 - 영문 덱이면 `DATA.monthNames`에 달 이름 12개를 적는다. 날짜가 `Mar 22`처럼 나온다.
 - `words`의 `{0}`, `{1}`은 값이 들어가는 자리다. 오른쪽 문장을 옮길 때 자리는 남기고 순서만 바꾼다. 예: `'{0}부터 {1}주'`는 `'{1} weeks from {0}'`이다. 조사와 단위도 `words`에 있으므로 오른쪽 값을 모두 옮긴다. 기간은 `'{0}~{1}'`에서 바꾼다. 영어는 `'{0} to {1}'`이다. 연휴가 하루면 `holiday.days`를 1로 적고, 날짜는 하나만 찍힌다. 단위는 숫자가 든 문장째 적혀 있어 앞에도 뒤에도 놓을 수 있다. 예: `'{0}억 원'`은 `'USD {0}M'`, `'{0}~{1}주차'`는 `'Weeks {0}~{1}'`, `'{0}일 전'`은 `'{0} days before'`다.
 - 07의 전환일 선은 `cutover`의 주차에서 계산한 날짜에 서고, 이름표만 빈 쪽으로 비킨다. 전환일이 달력의 끝에 있어도 선을 옮기지 않는다.
-- 소수 자리와 쉼표는 코드가 맞추므로 `DATA`에는 숫자만 적는다. 조각보다 긴 낱말은 줄을 나누거나 글자를 줄여 맞춘다.
+- 소수 자리와 쉼표는 코드가 맞추므로 `DATA`에는 숫자만 적는다. 비용 띠(08)의 금액은 가장 긴 소수 자리로 맞춘다. 조각보다 긴 낱말은 줄을 나누거나 글자를 줄여 맞춘다.
 - 한 장에 들어가는 수: 03의 `loss` 5개, 04의 `lead` 5개, 05의 `plants` 3곳, 06과 07의 `tasks` 6개, 10의 `terms` 5개와 `decisions` 4개. `cutover`는 6번, `error`는 13일까지 확인했다. 이 수는 견본과 같은 길이의 글로 잰 값이므로 글이 길면 더 줄인다. 넘으면 비슷한 항목을 묶거나 장을 나눈다.
 - 회사 이름이 12자를 넘으면 표지와 `title`에만 전체 이름을 쓰고, 머리글과 꼬리글에는 부서 이름이나 사용자가 쓴 줄임말을 쓴다.
 
@@ -313,7 +320,7 @@ SVG 조각의 색은 `app.js` 부분의 `DYE`에서 고른다. 값은 [바탕, �
 
 - HTML 요청에는 완성된 단일 HTML 파일 하나를 낸다. 외부 요청은 Pretendard CDN뿐이다. "나머지는 동일" 같은 생략을 하지 않는다. 다른 언어로 만들 때는 §0의 언어 규칙이 앞선다.
 - 길이가 부족하면 장 수나 문장을 줄여서라도 닫는 태그까지 완성한다. 조작 막대와 무대 블록은 줄이지 않는다.
-- 사용자에게 보내는 답변은 높임말로, 결과와 가안 항목만 짧게 적는다.
+- 답변은 전체 HTML, 한 줄 요약, 필요하면 가안으로 채운 값과 빈 값을 세 줄 안으로 적는다. 높임말로 쓴다.
 
 점검표
 
@@ -324,7 +331,7 @@ SVG 조각의 색은 `app.js` 부분의 `DYE`에서 고른다. 값은 [바탕, �
 5. 본문 제목이 한 줄이고 40자 이내이며 숫자를 담았는가.
 6. 부제에 단위, 기준 시점, 넓이의 뜻이 있는가.
 7. 제목, 부제, 본문 시작선이 모든 본문 장에서 같은가.
-8. 본문 글자 16px, 출처 14px 이상이고 솔기나 다른 글자와 겹치지 않는가.
+8. 글자가 모두 17px 이상이고 솔기나 다른 글자와 겹치지 않는가.
 9. 이웃한 장의 그림이 서로 다른가.
 10. 숫자가 있는 장에 `출처:`가 있는가.
 11. 날짜와 요일, 기간의 주 수가 맞는가.
@@ -337,7 +344,7 @@ SVG 조각의 색은 `app.js` 부분의 `DYE`에서 고른다. 값은 [바탕, �
 
 - `python-pptx`로 13.333in × 7.5in 문서를 만든다. 슬라이드를 통째로 이미지로 넣지 않는다.
 - 색은 §2.1의 값을 그대로 쓴다. 바탕 `F6F2E7`, 글자 `1E2430`, 결론 `C2263F`다. 글꼴은 Latin과 East Asian 모두 `Pretendard`로 지정한다.
-- 크기 환산은 1600px = 13.333in, 1px = 0.6pt다. 제목 27pt, 부제 14.5pt, 본문 11pt 이상, 출처 8.5pt다.
+- 크기 환산은 1600px = 13.333in, 1px = 0.6pt다. 제목 27pt, 부제 14.5pt, 본문 11pt 이상, 출처 10pt다.
 - 조각은 외곽선이 없는 사각형으로 그리고 위치와 크기를 `mareum`과 같은 식으로 계산한다. 조각마다 이름과 값을 도형 안 글로 넣는다.
 - 솔기는 두 조각의 경계에 놓는 0.06in 사각형(솔기 색)과, 그 위의 0.75pt 파선(`FDFBF4`)으로 만든다. 올 무늬는 생략한다. 무늬를 그림 파일로 덮으면 편집이 어렵다.
 
@@ -404,7 +411,7 @@ SVG 조각의 색은 `app.js` 부분의 `DYE`에서 고른다. 값은 [바탕, �
 <title>사업 범위와 비용 제안</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
-:root { --sosaek: #F6F2E7; --hayan: #FDFBF4; --mosi: #DADAD2; --meok: #1E2430; --yeonmeok: #565C66; --jjok: #24487A; --jjok-mid: #44648F; --jjok-yeon: #B3C4D6; --oksaek: #8FC1B5; --chija: #E9BC4B; --honghwa: #C2263F; --sol: #A9A698; --geul: 'Pretendard Variable', Pretendard, SL Malgun, -apple-system, system-ui, sans-serif; }
+:root { --sosaek: #F6F2E7; --hayan: #FDFBF4; --mosi: #DADAD2; --meok: #1E2430; --yeonmeok: #565C66; --jjok: #24487A; --jjok-mid: #375682; --jjok-yeon: #B3C4D6; --oksaek: #8FC1B5; --chija: #E9BC4B; --honghwa: #C2263F; --sol: #A9A698; --geul: 'Pretendard Variable', Pretendard, SL Malgun, -apple-system, system-ui, sans-serif; }
 html, body, .sl-frame, .sl-frame * { margin: 0; padding: 0; box-sizing: border-box; }
 body { background: var(--sosaek); color: var(--meok); font-family: var(--geul); font-variant-numeric: tabular-nums; word-break: keep-all; overflow: hidden; }
 .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; overflow: hidden; background: var(--sosaek); }
@@ -415,28 +422,39 @@ body { background: var(--sosaek); color: var(--meok); font-family: var(--geul); 
 .bopan { position: absolute; left: 5cqw; right: 5cqw; top: 23.3334cqh; bottom: 10.4444cqh; }
 .bo { display: block; width: 100%; height: 100%; overflow: visible; }
 .bo text { font-family: var(--geul); font-variant-numeric: tabular-nums; }
-.kkeut { position: absolute; left: 5cqw; right: 5cqw; top: 91.6cqh; display: flex; justify-content: space-between; gap: 3cqw; font-size: max(14px, 0.9cqw); line-height: 1.5; color: var(--yeonmeok); }
+.kkeut { position: absolute; left: 5cqw; right: 5cqw; top: 91.6cqh; display: flex; justify-content: space-between; gap: 3cqw; font-size: max(17px, 1.0625cqw); line-height: 1.5; color: var(--yeonmeok); }
 .kkeut b { font-weight: 600; flex: none; }
 .pyoji .bo, .maejeum .bo { position: absolute; inset: 0; }
 .pyoji-geul { position: absolute; left: 5cqw; top: 38.6cqh; width: 52cqw; }
 .pyoji-geul .duet { font-size: 1.3cqw; font-weight: 700; }
 .pyoji-geul h1 { margin-top: 1.5cqw; font-size: 5.7cqw; line-height: 1.1; font-weight: 850; letter-spacing: -0.045em; }
 .pyoji-geul .han-jul { margin-top: 1.9cqw; font-size: 1.62cqw; line-height: 1.5; font-weight: 600; letter-spacing: -0.015em; }
-.pyoji-geul .nal { margin-top: 1.5cqw; font-size: 1.125cqw; font-weight: 500; color: var(--yeonmeok); }
+.pyoji-geul .nal { margin-top: 1.5cqw; font-size: 1.25cqw; font-weight: 500; color: var(--yeonmeok); }
 .nunkum { position: absolute; right: 0; top: 0; width: 25.6cqw; }
 .jul { display: grid; align-items: center; border-bottom: 0.1cqw dashed var(--sol); }
-.nunkum .jul { grid-template-columns: 1fr var(--jari, 3.9cqw) var(--jari, 3.9cqw) calc(var(--jari, 3.9cqw) + 0.5cqw); height: 4.05cqw; font-size: 1.12cqw; font-weight: 600; }
+.nunkum .jul { grid-template-columns: 1fr var(--jari, 3.9cqw) var(--jari, 3.9cqw) calc(var(--jari, 3.9cqw) + 0.5cqw); height: 4.05cqw; font-size: 1.25cqw; font-weight: 600; }
 .nunkum .jul > :not(:first-child) { text-align: right; }
-.nunkum .jul.wi { height: 2.6cqw; font-size: 1.1cqw; color: var(--yeonmeok); }
+.nunkum .jul.wi { height: 2.6cqw; font-size: 1.25cqw; color: var(--yeonmeok); }
 .nunkum .jul.hap { font-weight: 800; border-bottom-style: solid; border-color: var(--meok); }
 .nunkum .jul.hap > :last-child { color: var(--honghwa); }
-.nujeok { margin-top: 1.25cqw; font-size: 1.125cqw; line-height: 1.6; font-weight: 500; }
-.nujeok strong { display: block; font-size: 1.2cqw; font-weight: 800; }
+.nujeok { margin-top: 1.25cqw; font-size: 1.25cqw; line-height: 1.6; font-weight: 500; }
+.nujeok strong { display: block; font-size: 1.25cqw; font-weight: 800; }
 .yocheong { position: absolute; left: 5cqw; top: 8.6cqh; font-size: var(--fit, 3.9cqw); line-height: 1.2; font-weight: 850; letter-spacing: -0.04em; white-space: nowrap; }
-.maejeum-chul { position: absolute; left: 5cqw; top: 95.2cqh; font-size: 0.9cqw; line-height: 1.4; color: var(--meok); }
+.maejeum-chul { position: absolute; left: 5cqw; top: 95.2cqh; font-size: 1.0625cqw; line-height: 1.4; color: var(--meok); }
 @media print { .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1; visibility: visible; container-type: size; break-after: page; break-inside: avoid; } .slide:last-of-type { break-after: auto; } }
 </style>
 <style id="sl-169">
+[data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+:root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+@media (max-width: 600px) and (orientation: portrait) {
+html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+}
+@keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@media print { html::after { display: none !important; } }
+.sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
 @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
 @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
 @media (max-height: 500px) { html.sl-scroll { --sl-pad: 4px !important; } }
@@ -604,7 +622,7 @@ const DATA = {
   rest: ['납품 2일 전에도 예측 오차 12%가 남음', '설비 고장과 원료 불량은 이번 범위가 아님'], // 남는 이유
   loss: [ // 유형별 연간 손실(억 원). plants는 이천, 청주, 김해 순서, goal은 2029년 목표
     { name: '유통기한 경과 폐기', short: '폐기', plants: [10.6, 5.2, 3.4], goal: 8.2, dye: 'hong', why: '수요보다 많이 만들어 기한을 넘긴 완제품' },
-    { name: '긴급 생산 전환', short: '생산 전환', plants: [5.4, 3.3, 2.1], goal: 5.4, dye: 'chija', why: '당일 품목 변경에 따른\n라인 정지' },
+    { name: '긴급 생산 전환', short: '생산 전환', plants: [5.4, 3.3, 2.1], goal: 5.4, dye: 'chija', why: '당일 변경으로 라인 정지' },
     { name: '결품 위약금', short: '결품 위약금', plants: [2.6, 4.1, 1.7], goal: 3.4, dye: 'ok', why: '납품 수량 미달 배상' },
     { name: '긴급 배송', short: '긴급 배송', plants: [1.3, 1.1, 3.0], goal: 2.4, dye: 'yeon', why: '정기 배차 외 추가 운임' },
     { name: '원료 과다 재고', short: '원료 재고', plants: [1.7, 1.3, 1.2], goal: 2.6, dye: 'mosi', why: '보관료와 원료 폐기' }
@@ -650,7 +668,7 @@ const DATA = {
   /* 그림 안에 찍히는 말. 왼쪽은 이름표이므로 두고, 오른쪽만 주제에 맞게 바꾼다. {0}, {1}은 값이 들어갈 자리다. */
   words: {
     '월': '월', '일': '일', '억 원': '억 원', '현재': '현재', '줄이는 방법': '줄이는 방법', '남는 이유': '남는 이유', '일회성 비용': '일회성 비용', '과업': '과업',
-    '기간': '기간', '첫 적용': '첫 적용', '회수 시점': '회수 시점', '이 가운데 {0}가 {1}에서 발생함': '이 가운데 {0}가 {1}에서 발생함', '{0}부터 {1}주': '{0}부터 {1}주', '{0}까지': '{0}까지', '와 ': '와 ', '현재 확정 시점': '현재 확정 시점',
+    '기간': '기간', '첫 적용': '첫 적용', '회수 시점': '회수 시점', '승인 요청': '승인 요청', '이 가운데 {0}가 {1}에서 발생함': '이 가운데 {0}가 {1}에서 발생함', '{0}부터 {1}주': '{0}부터 {1}주', '{0}까지': '{0}까지', '와 ': '와 ', '현재 확정 시점': '현재 확정 시점',
     '제안 확정 시점': '제안 확정 시점', '합계(억 원)': '합계(억 원)', '공장 합계': '공장 합계', '없음': '없음', ', ': ', ', '%p': '%p', '자료 없음': '자료 없음', '이번 제안에 넣지 않은 일': '이번 제안에 넣지 않은 일',
     '무엇에 쓰는가': '무엇에 쓰는가', '언제 지급하는가': '언제 지급하는가',
     '목표': '목표', '감소': '감소', '두 조각보는 같은 축척이며, 빨간 땀이 두른 자리가 줄어드는 금액을 나타냄': '두 조각보는 같은 축척이며, 빨간 땀이 두른 자리가 줄어드는 금액을 나타냄', 
@@ -720,7 +738,7 @@ const mun = (k, ...v) => mal(k).replace(/\{(\d)\}/g, (_, i) => v[i] ?? '');
 const scene = fn => { DASI.push(fn); try { fn(); } catch (err) { console.info('건너뛴 그림:', fn.name, err.message); } };
 /* 물들인 천: 바탕색, 솔기(천이 두 겹이라 짙은 색), 위에 얹는 글자색 */
 const DYE = {
-  so: ['#FAF7EE', '#D8D2BF', '#1E2430'], mosi: ['#DADAD2', '#B0B1A8', '#1E2430'], jjok: ['#24487A', '#163157', '#FDFBF4'], mid: ['#44648F', '#35537D', '#FDFBF4'], yeon: ['#B3C4D6', '#869EB8', '#1E2430'],
+  so: ['#FAF7EE', '#D8D2BF', '#1E2430'], mosi: ['#DADAD2', '#B0B1A8', '#1E2430'], jjok: ['#24487A', '#163157', '#FDFBF4'], mid: ['#375682', '#2A466F', '#FDFBF4'], yeon: ['#B3C4D6', '#869EB8', '#1E2430'],
   ok: ['#8FC1B5', '#65A092', '#1E2430'], okyeon: ['#C6DCD3', '#9BBFB3', '#1E2430'], chija: ['#E9BC4B', '#C4932A', '#1E2430'], chijayeon: ['#F0DDA6', '#D2B768', '#1E2430'], hong: ['#C2263F', '#8F1529', '#FDFBF4']
 };
 const MEOK = '#1E2430', YEONMEOK = '#565C66', HONG = '#C2263F';
@@ -764,30 +782,32 @@ function nanum(text, size, weight, max) {
 }
 
 /* 너비에 맞는 글자 크기. julIn은 한 줄 전체를, julMal은 가장 긴 낱말을 맞춘다. min보다 작게 줄이지 않는다 */
-const julIn = (text, size, weight, max, min = 16) => Math.max(min, Math.min(size, Math.floor(size * max / (neobi(String(text), size, weight) || 1))));
-const julMal = (text, size, weight, max, min = 16) => julIn(tomak(text)[0].reduce((a, b) => neobi(a, size, weight) >= neobi(b, size, weight) ? a : b), size, weight, max, min);
+const julIn = (text, size, weight, max, min = 17) => Math.max(min, Math.min(size, Math.floor(size * max / (neobi(String(text), size, weight) || 1))));
+const julMal = (text, size, weight, max, min = 17) => julIn(tomak(text)[0].reduce((a, b) => neobi(a, size, weight) >= neobi(b, size, weight) ? a : b), size, weight, max, min);
 
-/* 모시 올: 굵기가 고르지 않은 실을 씨와 날로 그린 작은 천 한 장. 모든 조각에 겹쳐 깐다. */
-const OL = (() => {
+/* 모시 올: 굵기가 고르지 않은 실을 씨와 날로 그린 작은 천 한 장. 모든 조각에 겹쳐 깐다.
+   OLJIT은 흰 글이 놓이는 짙은 조각용이다. 밝은 실을 거의 빼서 글자와 바탕의 대비를 지킨다. */
+const olGeurim = balgeun => {
   let s = 20270114; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
   const c = document.createElement('canvas'); c.width = c.height = 512; const p = c.getContext('2d');
   for (const turn of [0, 1]) {
     p.save(); if (turn) { p.translate(512, 0); p.rotate(Math.PI / 2); }
     for (let q = 0; q < 512; q += 4) {
       p.fillStyle = `rgba(20,24,34,${0.015 + r() * r() * 0.13})`; p.fillRect(q, 0, 1 + r() * 1.6, 512);
-      p.fillStyle = `rgba(255,253,244,${0.05 + r() * 0.22})`; p.fillRect(q + 2.4, 0, 1.2, 512);
+      p.fillStyle = `rgba(255,253,244,${(0.05 + r() * 0.22) * balgeun})`; p.fillRect(q + 2.4, 0, 1.2, 512);
       if (r() > 0.5) { const h = 110 + r() * 230, a = r() * (512 - h), f = p.createLinearGradient(0, a, 0, a + h), o = 0.04 + r() * 0.08; [[0, 0], [0.35, o], [0.7, o], [1, 0]].forEach(([t, v]) => f.addColorStop(t, `rgba(40,36,30,${v})`)); p.fillStyle = f; p.fillRect(q - 0.3, a, 2.3, h); }
     }
     p.restore();
   }
   return c.toDataURL('image/png');
-})();
+};
+const OL = olGeurim(1), OLJIT = olGeurim(0.15);
 function hyeop(id) { const svg = $(id); put(svg, 'defs', {}); svg.dataset.n = 0; return svg; }
 /* 조각 모양으로 오린 올 무늬. 같은 그림을 되풀이해 놓으므로 인쇄 파일이 커지지 않는다. */
-function ol(svg, host, d, [x, y, w, h], turn, spill) {
+function ol(svg, host, d, [x, y, w, h], turn, spill, href = OL) {
   const id = `${svg.id}-ol${svg.dataset.n}`, size = 256, g = put(host, 'g', { 'clip-path': `url(#${id})` });
   put(put(svg.querySelector('defs'), 'clipPath', { id }), 'path', { d });
-  for (let a = x - spill - turn * 61; a < x + w + spill; a += size) for (let b = y - spill - turn * 37; b < y + h + spill; b += size) put(g, 'image', { href: OL, x: a, y: b, width: size, height: size, transform: turn % 2 ? `rotate(90 ${a + size / 2} ${b + size / 2})` : 'rotate(0)' });
+  for (let a = x - spill - turn * 61; a < x + w + spill; a += size) for (let b = y - spill - turn * 37; b < y + h + spill; b += size) put(g, 'image', { href, x: a, y: b, width: size, height: size, transform: turn % 2 ? `rotate(90 ${a + size / 2} ${b + size / 2})` : 'rotate(0)' });
 }
 
 /* 조각 하나. wrap은 천의 늘어짐(표지만), open은 바깥 가장자리(솔기 대신 단으로 마감) */
@@ -797,7 +817,7 @@ function jogak(svg, host, c, dye, { wrap = (x, y) => [x, y], open = '', alpha = 
   const quad = (a, b, p, q) => 'M' + [...line(a, b, p, b), ...line(p, b, p, q), ...line(p, q, a, q), ...line(a, q, a, b)].map(v => v.map(u => +u.toFixed(2)).join(' ')).join('L') + 'Z';
   const g = put(host, 'g', {}), whole = quad(x, y, x + w, y + h);
   put(g, 'path', { d: whole, fill: face, 'fill-opacity': alpha });
-  ol(svg, g, whole, c, k, bent ? 24 : 0);
+  ol(svg, g, whole, c, k, bent ? 24 : 0, !bent && ink(dye) === DYE.jjok[2] ? OLJIT : OL);
   const side = { t: [x, y, x + w, y + sol], b: [x, y + h - sol, x + w, y + h], l: [x, y, x + sol, y + h], r: [x + w - sol, y, x + w, y + h] };
   for (const s in side) put(g, 'path', { d: quad(...side[s]), fill: seam, 'fill-opacity': open.includes(s) ? 0.55 : 0.82 });
   return { g, wrap };
@@ -876,13 +896,13 @@ scene(function yoyak() {
     /* 목록: 자리가 모자라면 줄 사이를 좁히고, 그래도 모자라면 한 줄로 잇는다 */
     const max = k[2] - half - 24, rows = lines.map(t => nanum(t, 20, 500, max)), n = sum(rows.map(r => r.length)), step = Math.min(40, (h - gap - 70) / Math.max(1, rows.length - 1 + (n - rows.length) * 0.7)), hx = k[0] + half;
     if (step >= 27 || rows.length < 2 && h > 110) { geuls(svg, hx, k[1] + gap, [head], 24, 700, color); let y = k[1] + gap + (foot ? 54 : 50); rows.forEach(r => { geuls(svg, hx, y, r, 20, 500, color, 'start', 1.35); y += step + (r.length - 1) * 27; }); }
-    else { const most = Math.max(1, Math.floor((h - 14) / 24)), fit = [lines, lines.slice(0, 1)].map(v => nanum(`${head}: ${v.join(mal(', '))}`, 18, 600, max)).find(v => v.length <= most); if (!fit) return; /* 문장을 중간에서 자르지 않는다 */ geuls(svg, hx, k[1] + Math.max(22, (h - fit.length * 24) / 2 + 18), fit, 18, 600, color, 'start', 1.33); }
+    else { const most = Math.max(1, Math.floor((h - 14) / 24)), fit = [lines, lines.slice(0, 1)].map(v => nanum(`${head}: ${v.join(mal(', '))}`, 20, 600, max)).find(v => v.length <= most); if (!fit) return; /* 문장을 중간에서 자르지 않는다 */ geuls(svg, hx, k[1] + Math.max(22, (h - fit.length * 24) / 2 + 18), fit, 20, 600, color, 'start', 1.33); }
   };
   pan(a, mun('줄이는 연 {0}', DATA.word), cut, 124, 56, lossSum ? mun('현재 {0} {1}의 {2}', DATA.word, don(eok(lossSum)), biyul(cut, lossSum)) : `${mun('현재 {0}', `${DATA.word} ${don(eok(lossSum))}`)}${mal(', ')}${mal('비율')} ${mal('자료 없음')}`, mal('줄이는 방법'), DATA.how, on);
   pan(b, mun('남는 연 {0}', DATA.word), goalSum, 88, 54, '', mal('남는 이유'), DATA.rest, MEOK);
   const cx = c[0] + 34, oc = ink('jjok'), cw = c[2] - 50; if (cw < 70) return; /* 비용이 0이거나 아주 작으면 글 자리가 없어 08에서만 적는다 */
   geul(svg, cx, 56, mal('일회성 비용'), julIn(mal('일회성 비용'), 24, 700, cw), 700, oc); geul(svg, cx - 3, 160, don(eok(cost)), julIn(don(eok(cost)), 88, 800, Math.max(cw, 60)), 800, oc);
-  [[mal('과업'), mun('{0}개, {1}', DATA.tasks.length, inil(sum(DATA.tasks.map(t => t.ours + t.yours))))], [mal('기간'), mun('{0}부터 {1}주', nalja(0), DATA.weeks)], [mal('첫 적용'), `${DATA.cutover[0][0]}${mal(', ')}${nalja((DATA.cutover[0][1] - 1) * 7)}`], [mal('회수 시점'), DATA.payback]].forEach(([k, v], i) => { const y = 250 + i * 84; geul(svg, cx, y, k, 18, 500, oc); const row = cw < 150 ? nanum(v, 18, 700, cw).slice(0, 2) : [v]; geuls(svg, cx, y + (row.length > 1 ? 24 : 32), row, row.length > 1 ? 18 : julIn(v, 25, 700, cw), 700, oc, 'start', 1.15); });
+  [[mal('과업'), mun('{0}개, {1}', DATA.tasks.length, inil(sum(DATA.tasks.map(t => t.ours + t.yours))))], [mal('기간'), mun('{0}부터 {1}주', nalja(0), DATA.weeks)], [mal('첫 적용'), `${DATA.cutover[0][0]}${mal(', ')}${nalja((DATA.cutover[0][1] - 1) * 7)}`], [mal('회수 시점'), DATA.payback], ...(DATA.decisions?.length ? [[mal('승인 요청'), mun('{0}까지', DATA.decisions[DATA.decisions.length - 1][3])]] : [])].forEach(([k, v], i, l) => { const y = 250 + i * (l.length > 4 ? 72 : 84); geul(svg, cx, y, k, 20, 500, oc); const row = cw < 150 ? nanum(v, 20, 700, cw).slice(0, 2) : [v]; geuls(svg, cx, y + (row.length > 1 ? 24 : 32), row, row.length > 1 ? 18 : julIn(v, 25, 700, cw), 700, oc, 'start', 1.15); });
 });
 
 /* 03 문제: 손실 유형 다섯 조각 */
@@ -891,7 +911,7 @@ scene(function munje() {
   const eopda = DATA.loss.filter(l => l.v == null).map(l => l.name), cells = mareum(namu(DATA.loss.filter(l => l.v != null).map((l, i) => ({ ...l, dye: i ? l.dye : 'hong' })), 1440, 596), box);
   itda(svg, cells, box); if (eopda.length) geul(svg, 38, 330, `${eopda.join(mal(', '))} ${mal('자료 없음')}`, 21, 600, ink('hong')); /* 값이 없는 유형은 조각으로 만들지 않고 이름만 적는다 */
   cells.forEach(({ leaf: l, box: [x, y, w, h] }, i) => {
-    const o = ink(l.dye), big = i === 0, p = big ? 38 : 26, W = Math.max(24, w - p - 14), top = Math.max(...l.plants), why = nanum(l.why, 18, 500, W);
+    const o = ink(l.dye), big = i === 0, p = big ? 38 : 26, W = Math.max(24, w - p - 14), top = Math.max(...l.plants), why = nanum(l.why, 20, 500, W);
     /* 이름은 조각 너비에 맞춰 줄이고, 그래도 길면 나눈다. 늘어난 줄만큼 아래 글을 내린다 */
     const ns = julMal(l.name, big ? 30 : 24, 700, W, 18), irum = julIn(l.name, big ? 30 : 24, 700, W, 20) > 20 || neobi(l.name, 20, 700) <= W ? [l.name] : nanum(l.name, ns, 700, W), is = irum.length > 1 ? ns : julIn(l.name, big ? 30 : 24, 700, W, 18), more = (irum.length - 1) * is * 1.2, pct = biyul(l.v, lossSum, 1);
     let s = julIn(won(l.v), big ? 150 : i < 3 ? 72 : 50, 800, W, 24); if (!big) s = Math.max(24, Math.min(s, h - more - 58 - 62 - why.length * 28));
@@ -902,7 +922,7 @@ scene(function munje() {
     geul(svg, x + p + lead, y + more + (big ? 276 : 58 + s + (flat ? 0 : 40)), `${mal('억 원')}${mal(', ')}${pct}`, julIn(`${mal('억 원')}${mal(', ')}${pct}`, big ? 26 : 20, 600, W - lead), 600, o);
     const kku = big ? nanum(l.why, 21, 500, W) : why;
     if (big) geuls(svg, x + p, y + h - 78 - (kku.length - 1) * 35.7, [...kku, l.v ? mun('이 가운데 {0}가 {1}에서 발생함', biyul(top, l.v), DATA.plants[l.plants.indexOf(top)]) : `${mal('공장별 비중')} ${mal('자료 없음')}`], 21, 500, o, 'start', 1.7);
-    else if (roomy) geuls(svg, x + p, y + h - 30 - (why.length - 1) * 28, why, 18, 500, o);
+    else if (roomy) geuls(svg, x + p, y + h - 30 - (why.length - 1) * 28, why, 20, 500, o);
   });
 });
 
@@ -913,10 +933,10 @@ scene(function wonin() {
   const pct = v => v == null ? mal('자료 없음') : su(v, 1).replace(/\.0$/, '') + '%', date = i => mun('{0}일 전', DATA.error.length - i);
   const cheon = (x, y, s, v, dye) => { const e = Math.sqrt(Math.min(100, plus(v)) / 100) * s; jogak(svg, host, [x, y, s, s], 'mosi', { open: 'tblr' }); if (e > 3) { const c = [x, y + s - e, e, e]; jogak(svg, host, c, dye, { open: 'bl', sol: Math.min(4, e / 6) }); ttam(host, c, { open: 'b' }); put(host, 'path', { d: `M${x + 4} ${y + s - e}H${x + e - 3}`, fill: 'none', stroke: '#FDFBF4', 'stroke-width': 3, 'stroke-dasharray': '2 7', 'stroke-opacity': 0.88 }); } return e; };
   const keun = (x, i, dye, color, when) => { const v = DATA.error[i], e = cheon(x, top0, S, v, dye), t = pct(v), inside = e > 104;
-    geul(svg, x, 24, date(i), 28, 800, color); geul(svg, x, 54, when, 19, 700, color);
+    geul(svg, x, 24, date(i), 28, 800, color); geul(svg, x, 54, when, 20, 700, color);
     if (inside) geul(svg, x + 14, top0 + S - e / 2 + 24, t, julIn(t, 68, 800, e - 26), 800, ink(dye)); else geul(svg, x + e + 14, top0 + S - 20, t, v == null ? 26 : 56, 800, color); return e; };
   const e0 = keun(0, nowAt, 'hong', HONG, mal('현재 확정 시점'));
-  geul(svg, 18, top0 + 34, mal('천 한 장 = 수요 100%'), 19, 700); geul(svg, 18, top0 + 62, mal('색 조각 = 빗나간 몫'), 19, 600);
+  geul(svg, 18, top0 + 34, mal('천 한 장 = 수요 100%'), 20, 700); geul(svg, 18, top0 + 62, mal('색 조각 = 빗나간 몫'), 20, 600);
   if (nowAt !== goalAt) {
     keun(bx, goalAt, 'jjok', DYE.jjok[0], mal('제안 확정 시점'));
     const a = DATA.error[nowAt], b = DATA.error[goalAt], my = top0 + S / 2 + 30, mx = (S + bx) / 2, gap = a == null || b == null ? null : +(a - b).toFixed(1);
@@ -925,22 +945,22 @@ scene(function wonin() {
   }
   /* 나머지 시점은 작은 천으로 한 줄에 둔다 */
   const rest = DATA.error.map((v, i) => i).filter(i => i !== nowAt && i !== goalAt), col = 874 / Math.max(1, rest.length), s = Math.min(92, col - 16);
-  if (rest.length) geul(svg, 0, 436, mal('다른 날에 확정할 때'), 19, 700, YEONMEOK);
+  if (rest.length) geul(svg, 0, 436, mal('다른 날에 확정할 때'), 20, 700, YEONMEOK);
   rest.forEach((i, j) => { const x = j * col, y = 452, wideCol = col - s > 66; cheon(x, y, s, DATA.error[i], 'yeon'); const t = pct(DATA.error[i]);
-    if (wideCol) { geul(svg, x + s + 10, y + 34, date(i), julIn(date(i), 18, 600, col - s - 30), 600); geul(svg, x + s + 10, y + 68, t, julIn(t, 26, 800, col - s - 30), 800); }
+    if (wideCol) { geul(svg, x + s + 10, y + 34, date(i), julIn(date(i), 20, 600, col - s - 30), 600); geul(svg, x + s + 10, y + 68, t, julIn(t, 26, 800, col - s - 30), 800); }
     else geul(svg, x, y + s + 24, `${DATA.error.length - i}: ${t}`, julIn(`${DATA.error.length - i}: ${t}`, 17, 700, col - 6), 700); });
   const lx = 960, top = 56, unit = (596 - top) / sum(DATA.lead.map(d => d.days));
   geul(svg, lx, 22, DATA.leadTitle, 24, 700);
-  const box = [lx, top, 132, 596 - top], parts = mareum(['y', ...DATA.lead.filter(d => d.days > 0).map(d => [d.days, d])], box), biin = DATA.lead.filter(d => d.days == null).map(d => d.name); if (biin.length) geul(svg, lx, 48, `${biin.join(mal(', '))} ${mal('자료 없음')}`, 18, 600, YEONMEOK); itda(svg, parts, box);
+  const box = [lx, top, 132, 596 - top], parts = mareum(['y', ...DATA.lead.filter(d => d.days > 0).map(d => [d.days, d])], box), biin = DATA.lead.filter(d => d.days == null).map(d => d.name); if (biin.length) geul(svg, lx, 48, `${biin.join(mal(', '))} ${mal('자료 없음')}`, 20, 600, YEONMEOK); itda(svg, parts, box);
   parts.forEach(({ leaf: d, box: [x, y, w, h] }) => { geul(svg, x + w / 2, y + h / 2 + 13, mun('{0}일', d.days), 36, 800, ink(d.dye), 'middle'); geul(svg, x + w + 28, y + (d.days > 1 ? 44 : 38), d.name, 23, 700);
-    geuls(svg, x + w + 28, y + (d.days > 1 ? 80 : 68), d.note, 19, 500, MEOK, 'start', 1.45); });
+    geuls(svg, x + w + 28, y + (d.days > 1 ? 80 : 68), d.note, 20, 500, MEOK, 'start', 1.45); });
 });
 
 /* 05 공장: 정사각 조각의 넓이로 읽는 표 */
 scene(function gongjang() {
   const svg = hyeop('bo-plants'), head = 74, row = (596 - head) / DATA.plants.length, name = 190, few = DATA.loss.filter(l => Math.min(...l.plants) < (DATA.small ?? 0)), kind = few.length > 1 ? [...DATA.loss.filter(l => !few.includes(l)), { short: DATA.etc, dye: few[0].dye, v: sum(few.map(l => l.v)), plants: DATA.plants.map((_, i) => sum(few.map(l => l.plants[i]))) }] : DATA.loss, col = 990 / kind.length, peak = peakOf(kind.flatMap(l => l.plants)), k = (Math.min(row, col) - 26) ** 2 / peak, end = 1180;
-  kind.forEach((l, j) => { const x = name + col * (j + 0.5); geul(svg, x, 26, l.short ?? l.name, julIn(l.short ?? l.name, 21, 700, col - 8), 700, MEOK, 'middle'); geul(svg, x, 54, won(l.v), 19, 500, YEONMEOK, 'middle'); });
-  geul(svg, 0, 54, mal('합계(억 원)'), 19, 500, YEONMEOK); geul(svg, 1420, 26, mal('공장 합계'), 21, 700, MEOK, 'end'); geul(svg, 1420, 54, won(lossSum), 19, 500, YEONMEOK, 'end');
+  kind.forEach((l, j) => { const x = name + col * (j + 0.5); geul(svg, x, 26, l.short ?? l.name, julIn(l.short ?? l.name, 21, 700, col - 8), 700, MEOK, 'middle'); geul(svg, x, 54, won(l.v), 20, 500, YEONMEOK, 'middle'); });
+  geul(svg, 0, 54, mal('합계(억 원)'), 20, 500, YEONMEOK); geul(svg, 1420, 26, mal('공장 합계'), 21, 700, MEOK, 'end'); geul(svg, 1420, 54, won(lossSum), 20, 500, YEONMEOK, 'end');
   const box = [0, head, 1440, 596 - head];
   itda(svg, mareum(['y', ...DATA.plants.map(() => [1, ['x', [end, 'so'], [1440 - end, 'mosi']]])], box), box);
   DATA.plants.forEach((p, i) => {
@@ -953,7 +973,7 @@ scene(function gongjang() {
       put(g, 'rect', { x: c[0] + 6, y: c[1] + 6, width: s - 12, height: s - 12, fill: 'none', stroke: ink(dye), 'stroke-opacity': hot ? 1 : 0.55, 'stroke-width': hot ? 2.2 : 1.3, 'stroke-dasharray': '5 4' });
       if (inside) geul(g, cx, mid + (hot ? 15 : 10), won(v), hot ? 44 : 28, 800, ink(dye), 'middle'); else geul(g, cx + s / 2 + 10, mid + 9, won(v), 25, 700);
     });
-    geul(svg, 1420, mid + 4, won(all), 42, 800, MEOK, 'end'); geul(svg, 1420, mid + 36, mun('전체의 {0}', biyul(all, lossSum)), 19, 500, MEOK, 'end');
+    geul(svg, 1420, mid + 4, won(all), 42, 800, MEOK, 'end'); geul(svg, 1420, mid + 36, mun('전체의 {0}', biyul(all, lossSum)), 20, 500, MEOK, 'end');
   });
 });
 
@@ -964,15 +984,15 @@ scene(function beomwi() {
   itda(svg, cells, box);
   cells.forEach(({ leaf: l, box: [x, y, w, h] }) => {
     const o = ink(l.dye); if (l.v == null) return; const flat = h < 56; if (h < 20 && l.you) return; /* 얇은 조각은 숫자를 높이에 맞추고, 글이 들어가지 않으면 천만 남긴다 */ const s = Math.min(flat ? Math.max(16, h * 0.7) : 99, julIn(su(l.v), w < 120 ? 28 : 38, 800, w - 22)), apart = l.v > 99 ? 84 : 58, need = neobi(su(l.v), s, 800), gap = need + 4 > apart ? need + 10 : apart; if (h >= 20) geul(svg, x + 16, flat ? y + h / 2 + s * 0.36 : y + 20 + s * 0.8, su(l.v), s, 800, o);
-    const who = l.you ? DATA.yours : DATA.ours; if (w > 150 && h >= 24 && neobi(who, 19, 600) < Math.min(w - 110, w - gap - 24)) geul(svg, x + 16 + gap, flat ? y + h / 2 + 7 : y + 48, who, 19, 600, o);
+    const who = l.you ? DATA.yours : DATA.ours; if (w > 150 && h >= 24 && neobi(who, 20, 600) < Math.min(w - 110, w - gap - 24)) geul(svg, x + 16 + gap, flat ? y + h / 2 + 7 : y + 48, who, 20, 600, o);
     if (l.you) return;
     const n = l.t.name, ns = Math.min(...n.map(t => julIn(t, 20, 700, w - 6))); geuls(svg, x + 2, n.length > 1 ? 18 : 42, n, ns, 700, MEOK, 'start', 1.2);
-    const what = l.t.what.flatMap(t => nanum(t, 18, 500, Math.max(40, w - 22)));
-    if (h > 70 + what.length * 27) geuls(svg, x + 16, y + h - 22 - (what.length - 1) * 27, what, 18, 500, o);
+    const what = l.t.what.flatMap(t => nanum(t, 20, 500, Math.max(40, w - 22)));
+    if (h > 70 + what.length * 27) geuls(svg, x + 16, y + h - 22 - (what.length - 1) * 27, what, 20, 500, o);
   });
   const ours = sum(DATA.tasks.map(t => t.ours)), yours = sum(DATA.tasks.map(t => t.yours));
-  const both = `${DATA.ours} ${inil(ours)}${mal(', ')}${DATA.yours} ${inil(yours)}`; geul(svg, 0, 532, both, Math.min(21, 21 * 830 / neobi(both, 21, 700)), 700); geul(svg, 0, 566, DATA.scopeNote, julIn(DATA.scopeNote, 19, 500, 840), 500);
-  geul(svg, 864, 532, mal('이번 제안에 넣지 않은 일'), 21, 700); geul(svg, 864, 566, DATA.excluded, julIn(DATA.excluded, 19, 500, 576), 500);
+  const both = `${DATA.ours} ${inil(ours)}${mal(', ')}${DATA.yours} ${inil(yours)}`; geul(svg, 0, 532, both, Math.min(21, 21 * 830 / neobi(both, 21, 700)), 700); geul(svg, 0, 566, DATA.scopeNote, julIn(DATA.scopeNote, 20, 500, 840), 500);
+  geul(svg, 864, 532, mal('이번 제안에 넣지 않은 일'), 21, 700); geul(svg, 864, 566, DATA.excluded, julIn(DATA.excluded, 20, 500, 576), 500);
 });
 
 /* 07 일정: 이어 붙여 가는 순서. 너비 = 주, 높이 = 주당 인일, 넓이 = 인일 */
@@ -1005,14 +1025,14 @@ scene(function iljeong() {
     if (h < 40 || w < 60) return;
     geul(svg, x + 18, y + (low ? 34 : 42), i + 1, 30, 800, o);
     /* 좁은 조각: 이름이 아래 글에 닿으면 번호 옆으로 올리고, 그래도 닿으면 기간을 뺀다(기간은 아래 눈금으로 읽는다) */
-    if (thin) { const latin = /[A-Za-z]{3}/.test(t.full) && !/[가-힣]/.test(t.full), name = latin ? nanum(t.full, 16, 700, Math.max(40, w - 24)) : HANJA.test(t.full) ? nanum(t.full, 19, 700, Math.max(40, w - 24)) : t.full.split(' '), tail = latin && neobi(all, 16, 600) > w - 24 ? nanum(all, 16, 600, w - 24) : [all], foot = y + h - (low ? 38 : 50) - 18 - (tail.length - 1) * 24, over = side => y + (side ? 32 : 76) + (name.length - 1) * 23.75 > foot, room = w - 48 - 6, narrow = Math.max(...name.map(s => neobi(s, 16, 700))) <= room, side = low || over(false) && narrow, num = i + 1 > 9 ? 16 : 0; geuls(svg, x + (side ? 48 + num : 18), y + (side ? 32 : 76), name, Math.min(...name.map(s => julIn(s, 19, 700, w - (side ? 54 + num : 24)))), 700, o, 'start', 1.25); if (h > 96 && !over(side)) geuls(svg, x + 18, y + h - (low ? 38 : 50) - (tail.length - 1) * 24, [...tail, weeks], Math.min(...tail.map(s => julIn(s, 18, 600, w - 24))), 600, o, 'start', low ? 1.3 : 1.5); return; }
+    if (thin) { const latin = /[A-Za-z]{3}/.test(t.full) && !/[가-힣]/.test(t.full), name = latin ? nanum(t.full, 16, 700, Math.max(40, w - 24)) : HANJA.test(t.full) ? nanum(t.full, 20, 700, Math.max(40, w - 24)) : t.full.split(' '), tail = latin && neobi(all, 16, 600) > w - 24 ? nanum(all, 16, 600, w - 24) : [all], foot = y + h - (low ? 38 : 50) - 18 - (tail.length - 1) * 24, over = side => y + (side ? 32 : 76) + (name.length - 1) * 23.75 > foot, room = w - 48 - 6, narrow = Math.max(...name.map(s => neobi(s, 16, 700))) <= room, side = low || over(false) && narrow, num = i + 1 > 9 ? 16 : 0; geuls(svg, x + (side ? 48 + num : 18), y + (side ? 32 : 76), name, Math.min(...name.map(s => julIn(s, 20, 700, w - (side ? 54 + num : 24)))), 700, o, 'start', 1.25); if (h > 96 && !over(side)) geuls(svg, x + 18, y + h - (low ? 38 : 50) - (tail.length - 1) * 24, [...tail, weeks], Math.min(...tail.map(s => julIn(s, 20, 600, w - 24))), 600, o, 'start', low ? 1.3 : 1.5); return; }
     geul(svg, x + 48, y + (low ? 33 : 41), t.full, 24, 700, o);
     if (h > 96) geul(svg, x + 18, y + h - (low ? 38 : 52), when, 20, 600, o);
-    if (h > 66) geul(svg, x + 18, y + h - (low ? 13 : 24), `${weeks}${mal(', ')}${all}`, 18, 500, o);
+    if (h > 66) geul(svg, x + 18, y + h - (low ? 13 : 24), `${weeks}${mal(', ')}${all}`, 20, 500, o);
   });
   const day = d => (d - ilja(0)) / 864e5 / 7 * wk, end = ilja(DATA.weeks * 7 - 3);
   put(svg, 'path', { d: `M0 ${floor + 12}H1440`, stroke: MEOK, 'stroke-width': 1.5 });
-  for (let m = 1; ; m++) { const first = new Date(Date.UTC(ilja(0).getUTCFullYear(), ilja(0).getUTCMonth() + m, 1)); if (!(first <= end) || m > 60) break; const x = day(first), month = 30.4 / 7 * wk; put(svg, 'path', { d: `M${x} ${floor + 12}v9`, stroke: MEOK, 'stroke-width': 1.5 }); if (x + 6 + neobi(dal(first), 19, 600) <= 1440 && !((m - 1) % Math.ceil((neobi(dal(first), 19, 600) + 10) / month))) geul(svg, x + 6, floor + 40, dal(first), 19, 600); }
+  for (let m = 1; ; m++) { const first = new Date(Date.UTC(ilja(0).getUTCFullYear(), ilja(0).getUTCMonth() + m, 1)); if (!(first <= end) || m > 60) break; const x = day(first), month = 30.4 / 7 * wk; put(svg, 'path', { d: `M${x} ${floor + 12}v9`, stroke: MEOK, 'stroke-width': 1.5 }); if (x + 6 + neobi(dal(first), 20, 600) <= 1440 && !((m - 1) % Math.ceil((neobi(dal(first), 20, 600) + 10) / month))) geul(svg, x + 6, floor + 40, dal(first), 20, 600); }
   let hyu = null;
   if (DATA.holiday) {
     const { name, from, days } = DATA.holiday, a = new Date(from + 'T00:00:00Z'), b = new Date(+a + (days - 1) * 864e5), same = a.getUTCMonth() === b.getUTCMonth(), x = day(a);
@@ -1024,8 +1044,8 @@ scene(function iljeong() {
   const busy = weekly.flatMap((v, i) => v > peak - 0.01 ? [i + 1] : []), runs = busy.filter(w => !busy.includes(w - 1)).map(a => { let b = a; while (busy.includes(b + 1)) b++; return a === b ? mun('{0}주차', a) : mun('{0}~{1}주차', a, b); });
   const most = peak ? mun('주당 최대 투입 {0}({1}명), {2}', mun('{0}인일', eok(peak)), Math.ceil(peak / 5 - 0.001), runs.join(mal('와 '))) : `${mal('주당 최대 투입')} ${mal('자료 없음')}`, last = `${nalja(DATA.weeks * 7 - 3)} ${DATA.finish}`;
   /* 아랫줄의 세 글은 실제 폭을 재어 서로 닿지 않게 놓는다 */
-  const lead = julIn(most, 19, 600, hyu ? 1440 - neobi(last, 19, 600) - neobi(hyu.text, 19, 700) - 48 : 1380 - neobi(last, 19, 600)); geul(svg, 0, floor + 72, most, lead, 600); geul(svg, 1440, floor + 72, last, 19, 600, MEOK, 'end');
-  if (hyu) { const half = neobi(hyu.text, 19, 700) / 2, a = neobi(most, lead, 600) + 24 + half, b = 1440 - neobi(last, 19, 600) - 24 - half; geul(svg, Math.min(b, Math.max(a, Math.min(1090, Math.max(590, hyu.x)))), floor + 72, hyu.text, 19, 700, MEOK, 'middle'); }
+  const lead = julIn(most, 20, 600, hyu ? 1440 - neobi(last, 20, 600) - neobi(hyu.text, 20, 700) - 48 : 1380 - neobi(last, 20, 600)); geul(svg, 0, floor + 72, most, lead, 600); geul(svg, 1440, floor + 72, last, 20, 600, MEOK, 'end');
+  if (hyu) { const half = neobi(hyu.text, 20, 700) / 2, a = neobi(most, lead, 600) + 24 + half, b = 1440 - neobi(last, 20, 600) - 24 - half; geul(svg, Math.min(b, Math.max(a, Math.min(1090, Math.max(590, hyu.x)))), floor + 72, hyu.text, 20, 700, MEOK, 'middle'); }
 });
 
 /* 08 비용: 같은 길이의 띠 두 줄 */
@@ -1037,22 +1057,23 @@ scene(function biyong() {
   const jageun = l => l.v < (DATA.least ?? 0) || /[A-Za-z]{3}/.test(l.n) && l.v * px < Math.max(...l.n.split(' ').map(s => neobi(s, 16, 600))) + 12;
   const mukda = list => list.filter(l => l.v > 0).reduce((out, l) => { const last = out[out.length - 1]; if (last && (jageun(l) || jageun(last))) { last.v += l.v; last.n += ', ' + l.n; } else out.push({ ...l }); return out; }, []);
   const items = [...mukda(labor.map((v, i) => ({ dye: i % 2 ? 'jjok' : 'mid', v, n: DATA.tasks[i].short }))), ...mukda(DATA.extras.map(([n, v, dye]) => ({ dye, v, n })))];
+  const jari = Math.max(JARI, ...items.map(l => (String(+l.v.toFixed(3)).split('.')[1] || '').length)); // 한 띠의 금액은 가장 긴 소수 자리에 맞춘다
   const cells = mareum(['x', ...items.map(l => [l.v, l])], one);
   itda(svg, cells, one);
   cells.forEach(({ leaf: l, box: [x, y, w, h] }) => {
-    const o = ink(l.dye), p = w < 66 ? 8 : w < 100 ? 10 : 16, base = w < 100 ? 16 : 19, tight = neobi(tomak(l.n)[0].reduce((a, b) => a.length >= b.length ? a : b), 16, 600) > w - p - 6 ? 6 : p, z = julMal(l.n, base, 600, w - tight - 6);
-    const v = String(+l.v.toFixed(3)).includes('.') && JARI ? su(l.v, String(+l.v.toFixed(3)).split('.')[1].length) : won(l.v);
-    geuls(svg, x + tight, y + 36, nanum(l.n, z, 600, Math.max(20, w - tight - 6)), z, 600, o, 'start', 1.25); geul(svg, x + tight - 1, y + h - 24, v, julIn(v, w > 180 ? 42 : w < 66 ? 21 : 25, 800, w - tight - 2), 800, o);
+    const o = ink(l.dye), p = w < 66 ? 8 : w < 100 ? 10 : 16, base = w < 100 ? 17 : 19, tight = neobi(tomak(l.n)[0].reduce((a, b) => a.length >= b.length ? a : b), 16, 600) > w - p - 6 ? 6 : p, z = julMal(l.n, base, 600, w - tight - 6);
+    const v = su(l.v, jari);
+    geuls(svg, x + tight, y + 36, nanum(l.n, z, 600, Math.max(20, w - tight - 6)), z, 600, o, 'start', 1.25); geul(svg, x + tight - 1, y + h - 24, v, julIn(v, w > 180 ? 42 : w < 66 ? 21 : 25, 800, w - tight - 14), 800, o);
   });
   /* 금액을 모르는 항목은 0으로 그리지 않고 오른쪽 위에 이름만 적는다 */
-  const moreum = (list, y) => { if (list.length) geul(svg, 1440, y, `${list.join(mal(', '))} ${mal('자료 없음')}`, 19, 600, YEONMEOK, 'end'); };
+  const moreum = (list, y) => { if (list.length) geul(svg, 1440, y, `${list.join(mal(', '))} ${mal('자료 없음')}`, 20, 600, YEONMEOK, 'end'); };
   moreum(DATA.extras.filter(e => e[1] == null).map(e => e[0]), 24); moreum(DATA.pay.filter(p => p.v == null).map(p => p.name), 314);
   geul(svg, 0, 314, mal('언제 지급하는가'), 24, 700);
   const pays = mareum(['x', ...DATA.pay.filter(p => p.v != null).map(p => [p.v, p])], two); itda(svg, pays, two);
-  pays.forEach(({ leaf: p, box: [x, y, w, h] }) => { const o = ink(p.dye); const head = `${p.name} ${biyul(p.v, all)}`, money = don(won(p.v)), one = neobi(head, 24, 700) + neobi(p.when, 20, 600) + 60 <= w, note = p.note.flatMap(t => nanum(t, 19, 500, Math.max(60, w - 12)));
+  pays.forEach(({ leaf: p, box: [x, y, w, h] }) => { const o = ink(p.dye); const head = `${p.name} ${biyul(p.v, all)}`, money = don(won(p.v)), one = neobi(head, 24, 700) + neobi(p.when, 20, 600) + 60 <= w, note = p.note.flatMap(t => nanum(t, 20, 500, Math.max(60, w - 12)));
     geul(svg, x + 22, y + 40, head, julIn(head, 24, 700, w - 30), 700, o);
     /* 이름과 지급 시점이 한 줄에 들어가지 않으면 시점을 아랫줄로 내린다 */
-    if (one) geul(svg, x + w - 22, y + 40, p.when, 20, 600, o, 'end'); else geul(svg, x + 22, y + 68, p.when, julIn(p.when, 18, 600, w - 30), 600, o);
+    if (one) geul(svg, x + w - 22, y + 40, p.when, 20, 600, o, 'end'); else geul(svg, x + 22, y + 68, p.when, julIn(p.when, 20, 600, w - 30), 600, o);
     geul(svg, x + 19, y + h - 26, money, julIn(money, 64, 800, w - 34, 20), 800, o); geuls(svg, x + 2, y + h + 38, note.slice(0, 4), note.length > 3 ? 17 : 19, 500, MEOK, 'start', note.length > 3 ? 1.4 : 1.6); });
 });
 
@@ -1060,7 +1081,7 @@ scene(function biyong() {
 scene(function hyogwa() {
   const svg = hyeop('bo-effect'), side = 452, k = side * side / peakOf([lossSum, goalSum]), big = Math.sqrt(plus(lossSum) * k), small = Math.sqrt(plus(goalSum) * k), room = side - small, top = 62, gap = 74, rx = side + gap;
   const draw = (key, x, y, s) => { const box = [x, y, s, s], cells = mareum(namu(DATA.loss.map(l => ({ ...l, v: l[key] ?? l.v })), s + 1, s), box); itda(svg, cells, box);
-    cells.forEach(({ leaf: l, box: [a, b, w, h] }) => { if (w < 20 || h < 20) return; const o = ink(l.dye), t = l.short ?? l.name, fit = w > kan(t) * 17 + 18, z = s > 400 ? 32 : 25; const zs = julMal(t, s > 400 ? 18 : 16, 600, w - 16), words = fit || neobi(t, zs, 600) <= w - 16 ? [t] : nanum(t, zs, 600, Math.max(24, w - 16)); if (b + 28 + (words.length - 1) * 20 + z + 2 > b + h - 4) { if (h > z + 12) geul(svg, a + 8, b + h / 2 + z * 0.35, won(l.v), julIn(won(l.v), z, 800, w - 14), 800, o); return; } geuls(svg, a + 12, b + 28, words, zs, 600, o, 'start', 1.2); geul(svg, a + 11, b + 28 + (words.length - 1) * 20 + z + 2, won(l.v), julIn(won(l.v), z, 800, w - 14), 800, o); }); };
+    cells.forEach(({ leaf: l, box: [a, b, w, h] }) => { if (w < 20 || h < 20) return; const o = ink(l.dye), t = l.short ?? l.name, fit = w > kan(t) * 19 + 18, z = s > 400 ? 32 : 25; const zs = julMal(t, s > 400 ? 19 : 18, 600, w - 16), words = fit || neobi(t, zs, 600) <= w - 16 ? [t] : nanum(t, zs, 600, Math.max(24, w - 16)); if (b + 28 + (words.length - 1) * 20 + z + 2 > b + h - 4) { if (h > z + 12) geul(svg, a + 8, b + h / 2 + z * 0.35, won(l.v), julIn(won(l.v), z, 800, w - 14), 800, o); return; } geuls(svg, a + 12, b + 28, words, zs, 600, o, 'start', 1.2); geul(svg, a + 11, b + 28 + (words.length - 1) * 20 + z + 2, won(l.v), julIn(won(l.v), z, 800, w - 14), 800, o); }); };
   geul(svg, 0, 26, mun('현재 {0}', don(eok(lossSum))), 30, 800); geul(svg, rx, 26, mun('목표 {0}', don(eok(goalSum))), 30, 800);
   draw('v', 0, top + side - big, big); draw('goal', rx, top + side - small, small);
   const y0 = top + side - small;
@@ -1069,7 +1090,7 @@ scene(function hyogwa() {
   if (room >= 132) { geul(svg, rx + 22, top + 48, mun('줄어드는 {0}', DATA.word), 22, 700, HONG); geul(svg, rx + 19, top + 112, drop, 62, 800, HONG); }
   else if (room >= 44) geul(svg, rx + 18, top + room / 2 + 9, `${mun('줄어드는 {0}', DATA.word)} ${drop}`, 24, 800, HONG);
   else geul(svg, rx + side, 26, goalSum > lossSum ? mun('{0} 늘어남', don(eok(goalSum - lossSum))) : mun('{0} 감소', drop), 24, 800, HONG, 'end');
-  geul(svg, 0, top + side + 40, mal('두 조각보는 같은 축척이며, 빨간 땀이 두른 자리가 줄어드는 금액을 나타냄'), 19, 500);
+  geul(svg, 0, top + side + 40, mal('두 조각보는 같은 축척이며, 빨간 땀이 두른 자리가 줄어드는 금액을 나타냄'), 20, 500);
   let net = DATA.pay.some(p => p.v == null) ? NaN : -sum(DATA.pay.map(p => p.v)); /* 빈 값이 나온 해부터는 누적을 셈하지 않는다 */ const sign = v => (Math.abs(v) < 0.05 ? '' : v > 0 ? '+' : '-') + won(Math.abs(v));
   const run = DATA.saved.map((s, i) => { if (s == null || DATA.runCost[i] == null) net = NaN; net += s - DATA.runCost[i]; if (Number.isNaN(net)) return `${mun('{0}년', DATA.firstYear + i)} ${mal('자료 없음')}`; return `${mun('{0}년', DATA.firstYear + i)} ${sign(net)}`; });
   /* 금액의 자릿수가 많으면 숫자 칸을 넓힌다 */
@@ -1093,11 +1114,11 @@ scene(function maejeum() {
   cells.filter(c => c.leaf.no != null).forEach(({ leaf, box: [x, y, w, h] }) => {
     const [what, risk, who, when] = DATA.decisions[leaf.no], l = x + 14, t = y + 16, W = w - 28, H = h - 32, p = [[l, t], [l + W, t], [l + W, t + H], [l, t + H]], d = 'M' + p.map(q => q.join(' ')).join('L') + 'Z';
     put(svg, 'path', { d, fill: '#F6F2E7' }); hongTtam(svg, d, 3);
-    geul(svg, l + 24, t + 72, leaf.no + 1, 60, 800); geul(svg, l + W - 24, t + 50, mun('{0}까지', when), 26, 800, HONG, 'end'); geul(svg, l + W - 24, t + 82, who, 19, 600, MEOK, 'end');
+    geul(svg, l + 24, t + 72, leaf.no + 1, 60, 800); geul(svg, l + W - 24, t + 50, mun('{0}까지', when), 26, 800, HONG, 'end'); geul(svg, l + W - 24, t + 82, who, 20, 600, MEOK, 'end');
     let nz = 28, name = nanum(what, nz, 800, W - 48); while (name.length > 2 && nz > 22) name = nanum(what, --nz, 800, W - 48); geuls(svg, l + 24, t + 146, name, nz, 800, MEOK, 'start', 1.3); /* 세 줄이면 두 줄이 될 때까지 줄인다 */
-    geul(svg, l + 24, t + 252, mal('늦어지면'), 18, 600, YEONMEOK); geuls(svg, l + 24, t + 284, nanum(risk, 21, 600, W - 48), 21, 600, MEOK, 'start', 1.4);
+    geul(svg, l + 24, t + 252, mal('늦어지면'), 20, 600, YEONMEOK); geuls(svg, l + 24, t + 284, nanum(risk, 21, 600, W - 48), 21, 600, MEOK, 'start', 1.4);
   });
-  DATA.terms.forEach(([k, v], i, all) => { const x = 80 + i * 1220 / all.length; geul(svg, x, 716, k, 19, 600, YEONMEOK); geul(svg, x, 760, v, 32, 800); });
+  DATA.terms.forEach(([k, v], i, all) => { const x = 80 + i * 1220 / all.length; geul(svg, x, 716, k, 20, 600, YEONMEOK); geul(svg, x, 760, v, 32, 800); });
 });
 
 /* 긴 제목은 한 줄에 들어갈 만큼 줄인다. 본문 제목은 장의 너비, 마무리 제목은 오른쪽 조각 앞까지다. 들어가면 손대지 않는다 */
@@ -1419,8 +1440,34 @@ g.setAttribute('aria-label', (title ? title + '. ' : '') + window.slWord.chart +
 });
 }
 W.addEventListener('load', function () { setTimeout(name, 0); });
-function fitTitles() {
+function lift(s, h, S, first) {
+if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+while (w.nextNode()) {
+if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+r.selectNodeContents(w.currentNode);
+var b = r.getBoundingClientRect();
+if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+}
+var up = Math.min(box(h).top - top, S.width * 0.024);
+if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+}
+function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+function hits(s, h) {
+var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+if (u && u.textContent.trim()) a.push(box(u));
+while (w.nextNode()) {
+var n = w.currentNode, p = n.parentElement;
+if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+r.selectNodeContents(n);
+var b = r.getBoundingClientRect();
+if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+}
+return false;
+}
 function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+function fitTitles() {
+var low = 1, all = [];
 slides().forEach(function (s) {
 if (s.hasAttribute('data-hd-skip')) return;
 var h = s.querySelector('[data-hd="title"]');
@@ -1429,21 +1476,29 @@ var under = [s.querySelector('[data-hd="sub"]'), s.querySelector('[data-hd="body
 return e && e.getClientRects().length && e.textContent.trim();
 })[0];
 var S = s.getBoundingClientRect(), W = S.width;
-['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
 var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
 function bad() {
 var b = box(h);
 if (b.right > S.right - pad + 2) return true;
+if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+if (b.height > first.height * 1.5 && hits(s, h)) return true;
 return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
 }
 if (!bad()) return;
 var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
 h.style.whiteSpace = 'normal';
 h.style.lineHeight = '1.2';
+h.style.setProperty('text-wrap', 'balance');
 h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+if (bad()) h.style.lineHeight = '1.14';
+if (bad()) lift(s, h, S, first);
 while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+if (k < 1) low = Math.min(low, k);
 });
+if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
 }
 function tidy() { try { fitTitles(); name(); } catch (e) {} }
 if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

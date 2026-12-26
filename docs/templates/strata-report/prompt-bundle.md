@@ -11,17 +11,24 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 새로 짠 장에서는 덱의 본문 잉크색을 쓴다. 부록 A에 이미 있는 헤더는 색, 굵기, 간격을 그대로 쓴다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
-10. 주석, 출처, 각주는 1600×900 기준 14px 이상으로 하고(부록 A의 크기를 그대로 쓴다. 굵기 400, 보조 회색), 그 밖의 읽는 글자는 라벨과 눈금까지 16px 이상이다. 자리가 모자라면 글자를 줄이지 말고 문구를 덜어 낸다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
-11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A에 나오는 회사와 부서 이름은 모두 지어낸 견본이므로 결과물에 남기지 않는다. `<title>`, 그림의 `aria-label`, 스크립트 안의 글자까지 찾아 바꾼다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
-12. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가상 데이터임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.
-13. 사용자가 주제를 하나라도 주면 되묻지 말고 첫 답에서 완성된 HTML을 낸다. 본문의 "모호하면 한 번 되묻는다", "자료를 먼저 요청한다", "이런 발표에는 이 템플릿을 고르지 않는다"보다 이 규칙이 앞선다. 주제가 템플릿의 원래 쓰임과 다르거나 숫자가 적어도, 받은 내용으로 채울 수 있는 레이아웃을 골라 만들고 맞지 않는 장과 그 스크립트는 뺀다. 장은 `<section>`을 지워서 뺀다. 그 장의 그리기 함수는 그릴 자리가 없으면 스스로 건너뛰므로 그대로 두어도 된다. 함수를 지울 때는 그것을 부르는 줄도 함께 지우고, 다른 장이 함께 쓰는 함수인지 먼저 확인한다. 사용자가 숫자를 하나도 주지 않고 주제만 주었으면 가상 데이터로 끝까지 채우고, 표지와 출처 줄에 가상 데이터라고 적는다. 숫자를 일부라도 주었으면 주지 않은 숫자는 지어내지 않고 빼거나 "확인 필요"로 적는다. 본문이 다르게 말해도 이 기준을 따른다. 장수가 없으면 내용에 맞게 정한다. 더 받으면 좋은 자료는 HTML 뒤에 세 줄 안으로 적는다.
+10. 주석, 출처, 각주는 1600×900 기준 17px로 하고(부록 A의 크기를 그대로 쓴다. 굵기 400, 보조 회색), 그 밖의 읽는 글자는 라벨과 눈금까지 16px 이상이다. 자리가 모자라면 글자를 줄이지 말고 문구를 덜어 낸다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
+11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A에 나오는 회사와 부서 이름은 모두 지어낸 견본이므로 결과물에 남기지 않는다. `<title>`, 그림의 `aria-label`, 스크립트 안의 글자까지 찾아 바꾼다. 사용자가 자료를 주면서 회사 이름만 빠뜨렸으면 그 요소를 지우고, 주제만 주었을 때는 가상의 이름을 정해 넣는다. 본문에 이와 다른 말이 있어도 이 규칙을 따른다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
+12. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가안임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.
+13. 사용자가 주제를 하나라도 주면 되묻지 말고 첫 답에서 완성된 HTML을 낸다. 본문의 "모호하면 한 번 되묻는다", "자료를 먼저 요청한다", "이런 발표에는 이 템플릿을 고르지 않는다"보다 이 규칙이 앞선다. 주제가 템플릿의 원래 쓰임과 다르거나 숫자가 적어도, 받은 내용으로 채울 수 있는 레이아웃을 골라 만들고 맞지 않는 장과 그 스크립트는 뺀다. 장은 `<section>`을 지워서 뺀다. 그 장의 그리기 함수는 그릴 자리가 없으면 스스로 건너뛰므로 그대로 두어도 된다. 함수를 지울 때는 그것을 부르는 줄도 함께 지우고, 다른 장이 함께 쓰는 함수인지 먼저 확인한다. 사용자가 숫자를 하나도 주지 않고 주제만 주었으면 가안으로 끝까지 채우고, 표지와 출처 줄에 가안이라고 적는다. 숫자를 일부라도 주었으면 주지 않은 숫자는 지어내지 않고 빼거나 "확인 필요"로 적는다. 본문이 다르게 말해도 이 기준을 따른다. 장수가 없으면 내용에 맞게 정한다. 더 받으면 좋은 자료는 HTML 뒤에 세 줄 안으로 적는다.
 14. 결과를 한 번에 낼 분량이 걱정되면 쓰지 않는 슬라이드의 HTML은 뺀다. `<style>`과 스크립트는 줄이거나 "나머지는 같음"이라고 생략하지 않는다. 예외는 뺀 장에만 쓰던 그리기 함수, 그 호출, 쓰지 않는 `DATA` 항목이고, 이것은 분량을 줄이려고 함께 지울 수 있다. 여러 장이 함께 쓰는 함수는 남긴다. 답이 중간에 끊겨 이어 쓸 때는 앞 답의 마지막 글자 바로 다음 글자부터 쓴다. 이미 쓴 글자를 한 글자도 되풀이하지 않고, 인사말이나 코드 블록 표시도 새로 붙이지 않는다. 앞뒤 답을 그대로 이어 붙였을 때 한 파일이 되어야 한다. 파일을 다룰 수 있는 환경이면 부록 A를 파일로 저장한 뒤 고친다.
-15. 덱의 언어는 사용자가 말한 언어를 따르고, 말하지 않았으면 사용자가 내용을 쓴 언어를 따른다. 이 문서가 한국어라는 까닭으로 한국어 덱을 내지 않는다. HTML 앞뒤의 설명도 같은 언어로 쓴다. 한국어가 아니면 다음을 지킨다. (가) 보이는 글을 모두 그 언어로 쓰고 `<html lang>`을 바꾼다. 스크립트가 만드는 조사, 날짜, 단위, 낱말(예: "부터", "개", "억 원", "목표")과 `<title>`, `aria-label`까지 바꾸고, 다 만든 뒤 한글이 한 글자라도 남았는지 찾아본다. 조사를 붙이는 함수는 빈 글자를 내게 한다. 그리기 함수 안에 박힌 `%p`는 영어 pp, 일본어 ポイント로 바꾼다. 코드가 값과 단위를 붙여 쓰므로 영어 단위는 앞에 빈칸을 넣어 적는다(" min"). 조작 바의 말은 영어, 일본어, 중국어면 공용 코드가 바꾸므로 고치지 않는다. (나) `~함`·`~임`과 합니다체 규칙은 적용하지 않는다. 영어 헤드라인은 주어와 동사가 있는 짧은 문장(sentence case, 마침표 없음)으로, 일본어 보고서의 헤드라인은 체언이나 「〜した」「〜する」로 끝내고, 말하는 덱은 「です・ます」로 쓴다. (다) Pretendard에는 한자가 없다. `<html lang="ja">`나 `<html lang="zh-CN">`으로 바꾸면 공용 코드(`sl-lang`)가 글꼴, 줄바꿈, 조작 바의 말을 그 언어로 바꾼다. 일본어면 `<head>`에 `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap">`를, 중국어 간체면 `Noto+Sans+SC`로 같은 줄을 더한다. 영어는 Pretendard를 그대로 쓴다. 일본어 문장부호는 "、。（）：・〜"를 쓰고, 주와 출처는 「注：」「出典：」으로 적는다. Pretendard 하나만 쓰라는 규칙과 스크립트를 그대로 두라는 규칙보다 이 항목이 앞선다. (라) 사용자가 준 통화와 값을 지킨다. 환산을 청하지 않으면 통화를 바꾸지 않는다. 단위 이름을 바꾸면 값도 다시 계산한다(1,200억 원은 KRW 120 billion, 1,200億ウォン. 3만 명은 30,000 people). 그림의 한 칸 값, 눈금, 최댓값도 새 단위에 맞춘다. 통화 기호는 값 앞에, 음수 부호 뒤에 붙인다(-$3.3M). 단위를 뒤에만 붙이는 함수는 앞말도 받게 고치고, 고치기 어려우면 단위를 비우고 부제에 "USD million"처럼 적는다. 백만을 m 하나로 줄이면 미터로 읽히므로 £110M처럼 쓴다. 숫자 옆 단위가 길면 이름 쪽으로 옮긴다. (마) 영어는 한국어보다 길다. 헤드라인은 60자 안팎, 이름표는 두세 낱말로 줄이고, 넘치면 글자를 작게 하지 말고 문구를 줄인다. 한 글자씩 세로로 쌓거나 낱말 중간에서 끊지 않는다. 항목 이름은 짧게 쓰고 정식 이름은 주석에 적는다. 코드가 항목 이름을 이어 만드는 헤드라인도 60자 안팎인지 보고, 넘으면 직접 쓴 짧은 문장으로 바꾼다. 일본어의 숫자와 단위(6か月, 180万円)는 `white-space: nowrap`으로 묶는다. 화면을 볼 수 있으면 장마다 찍어 겹침과 잘림을 확인하고 고친 뒤에 낸다. 볼 수 없으면 가장 긴 이름표와 헤드라인을 먼저 줄인다.
-16. 글자를 크게 해 달라고 하면 화면을 통째로 확대하지 않는다. 한 장의 항목 수를 절반으로 줄여 장을 나누고, 본문 24px 이상, 이름표와 표 20px 이상, 주석 16px 이상(1600×900 기준)으로 키운다. 그림 안 글자를 키우면 이름표가 이웃과 겹치지 않는지 다시 본다.
-17. 스크립트를 새로 더할 때는 전체를 `(() => { ... })()` 안에 넣는다. 바깥에 `const top`, `name`, `status`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.
-18. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
+15. 덱의 언어는 사용자가 말한 언어를 따르고, 말하지 않았으면 사용자가 내용을 쓴 언어를 따른다. 이 문서가 한국어라는 까닭으로 한국어 덱을 내지 않는다. HTML 앞뒤의 설명도 같은 언어로 쓴다. 한국어가 아니면 다음을 지킨다.
+   - 보이는 글을 모두 그 언어로 쓰고 `<html lang>`을 바꾼다. 스크립트가 만드는 조사, 날짜, 단위, 낱말(예: "부터", "개", "억 원", "목표")과 `<title>`, `aria-label`까지 바꾸고, 다 만든 뒤 한글이 한 글자라도 남았는지 찾아본다. 조사를 붙이는 함수는 빈 글자를 내게 한다. 그리기 함수 안에 박힌 `%p`는 영어 pp, 일본어 ポイント, 중국어 个百分点으로 바꾼다. 코드가 값과 단위를 붙여 쓰므로 영어 단위는 앞에 빈칸을 넣어 적는다(" min"). 조작 바의 말은 영어, 일본어, 중국어면 공용 코드가 바꾸므로 고치지 않는다.
+   - `~함`·`~임`과 합니다체 규칙은 적용하지 않는다. 영어 헤드라인은 주어와 동사가 있는 짧은 문장(sentence case, 마침표 없음)으로, 일본어 보고서의 헤드라인은 체언이나 「〜した」「〜する」로 끝내고, 말하는 덱은 「です・ます」로 쓴다. 중국어 헤드라인은 주어와 동사가 있는 단정문으로 쓰고 끝에 마침표를 찍지 않으며 28자 안팎으로 맞춘다.
+   - Pretendard에는 한자가 없다. `<html lang="ja">`나 `<html lang="zh-CN">`으로 바꾸면 공용 코드(`sl-lang`)가 글꼴, 줄바꿈, 조작 바의 말을 그 언어로 바꾼다. 일본어면 `<head>`에 `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap">`를, 중국어 간체면 `Noto+Sans+SC`로 같은 줄을 더한다. 영어는 Pretendard를 그대로 쓴다. 일본어 문장부호는 "、。（）：・〜"를 쓰고, 주와 출처는 「注：」「出典：」으로 적는다. 중국어 간체는 "，。（）：、"를 쓰고 「注：」「来源：」으로 적는다. 그리기 함수 안에 박힌 반각 쉼표와 괄호도 전각으로 바꾼다. Pretendard 하나만 쓰라는 규칙과 스크립트를 그대로 두라는 규칙보다 이 항목이 앞선다.
+   - 사용자가 준 통화와 값을 지킨다. 환산을 청하지 않으면 통화를 바꾸지 않는다. 단위 이름을 바꾸면 값도 다시 계산한다(1,200억 원은 KRW 120 billion, 1,200億ウォン, 1,200亿韩元. 억은 중국어 亿, 만은 万이다. 3만 명은 30,000 people). 그림의 한 칸 값, 눈금, 최댓값도 새 단위에 맞춘다. 통화 기호는 값 앞에, 음수 부호 뒤에 붙인다(-$3.3M). 단위를 뒤에만 붙이는 함수는 앞말도 받게 고치고, 고치기 어려우면 단위를 비우고 부제에 "USD million"처럼 적는다. 백만을 m 하나로 줄이면 미터로 읽히므로 £110M처럼 쓴다. 숫자 옆 단위가 길면 이름 쪽으로 옮긴다.
+   - 영어는 한국어보다 길다. 헤드라인은 65자 안으로 써야 원래 크기의 한 줄에 들어간다. 사용자가 더 긴 제목을 원하면 두 줄까지 쓰며, 공용 코드가 두 줄로 접고 모든 장의 제목 크기를 하나로 맞춘다. 이름표는 두세 낱말로 줄이고, 넘치면 글자를 작게 하지 말고 문구를 줄인다. 한 글자씩 세로로 쌓거나 낱말 중간에서 끊지 않는다. 항목 이름은 짧게 쓰고 정식 이름은 주석에 적는다. 코드가 항목 이름을 이어 만드는 헤드라인도 60자 안팎인지 보고, 넘으면 직접 쓴 짧은 문장으로 바꾼다. 일본어와 중국어의 숫자와 단위(6か月, 180万円, 45亿元)는 `white-space: nowrap`으로 묶는다. 화면을 볼 수 있으면 장마다 찍어 겹침과 잘림을 확인하고 고친 뒤에 낸다. 볼 수 없으면 가장 긴 이름표와 헤드라인을 먼저 줄인다.
+16. 글자를 크게 해 달라고 하면 화면을 통째로 확대하지 않는다. 한 장의 항목 수를 절반으로 줄여 장을 나누고, 본문 24px 이상, 이름표와 표 20px 이상, 주석 18px 이상(1600×900 기준)으로 키운다. 그림 안 글자를 키우면 이름표가 이웃과 겹치지 않는지 다시 본다.
+17. PPTX로 만들 때는 다음을 지킨다. (가) HTML 복제, 조작 바, `showSlide`, 무대 단위(cqw)처럼 웹에만 있는 규칙은 적용하지 않고 색, 배치, 문장, 숫자 규칙만 옮긴다. 13.333×7.5인치에서 1600×900 기준 1px은 0.6pt다. 본문에 pt가 없는 글자는 이 비율로 바꾸고, 어떤 글자도 10pt보다 작게 쓰지 않는다. (나) 막대, 선, 원처럼 파워포인트에 있는 차트는 편집할 수 있는 차트 개체로, 표는 표 개체로 넣는다. 표의 숫자는 오른쪽으로 맞추고, 행이나 열 이름에 단위가 있으면 값에는 단위를 되풀이하지 않는다. 막대는 `invertIfNegative`를 끄고 축은 0에서 시작한다. 템플릿만의 그림은 도형으로 그려 한 묶음으로 만들고 이름을 붙인다. 화면을 그림 한 장으로 넣지 않는다. (다) 제목은 제목 개체 틀에 넣고, 그림과 차트에는 대체 텍스트를 단다. 도형의 기본 그림자와 테두리를 끈다. (라) 글꼴은 라틴과 동아시아에 모두 Pretendard를 지정한다. 없는 PC에서는 다른 글꼴로 바뀌므로 글상자 폭을 15% 넉넉히 두고, 답변에 글꼴 설치나 "맑은 고딕"으로 바꾸는 방법을 한 줄로 알린다. 굵기 600 이상은 굵게, 500 이하는 보통으로 쓴다. (마) 자료가 없어 채울 수 없는 장은 빼고, 있는 장의 빈 값은 "자료 없음", 앞으로 정할 항목은 "확인 필요"로 적는다. (바) 저장한 뒤 PDF나 그림으로 바꿔 장마다 겹침, 잘림, 줄바꿈을 보고 고친다.
+18. 숫자는 낼 때 한 번 더 맞춘다. (가) 같은 열, 같은 그림, 같은 지표의 소수 자릿수를 하나로 맞춘다. 6과 5.8이 함께 있으면 6.0과 5.8로 쓴다. 코드가 .0을 지우면 그 자리를 고친다. 제목에 쓴 숫자는 같은 장의 그림에서 그대로 찾을 수 있어야 하고, 값과 조사는 줄이 나뉘지 않게 붙여 둔다. (나) 같은 장에 놓인 이익, 투자액, 회수 기간은 같은 가정에서 나온 값이어야 하고, 요약 장과 요청 장의 금액과 기한이 본문과 같아야 한다. (다) 승인을 받는 덱은 앞의 두 장 안에 무엇을, 얼마를, 언제까지 정해 달라는지 한 줄로 먼저 적는다. (라) 값이 없는 기간이 이어지면 빈칸을 늘어놓지 않고 값이 있는 시점만 그린다. (마) 빈 값은 그림과 표에서는 "자료 없음", 문장에서는 "확인 필요"로 적고, 없어도 되는 말은 뺀다. "확인 필요"가 셋을 넘으면 한 줄로 모은다. (바) 가상 숫자로 채웠으면 답변뿐 아니라 표지와 출처 줄에도 "가안"라고 적는다.
+19. 스크립트를 새로 더할 때는 전체를 `(() => { ... })()` 안에 넣는다. 바깥에 `const top`, `name`, `status`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.
+20. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
 
 ## 0.1 차트와 비주얼 고르기
 
@@ -48,9 +55,9 @@
 2. 나쁜 소식은 첫 장이나 둘째 장에서 먼저 말하고, 그 옆에 대책과 기한을 둔다. 색과 소재로 가리지 않는다.
 3. 합계, 비율, 증감은 원자료로 다시 계산해 장끼리 맞춘다. 증가와 감소가 섞인 기여율은 같은 방향 항목의 합을 분모로 하고 분모를 적는다. 자료끼리 어긋나면 하나를 골라 쓰고, 어긋난 두 값을 HTML 뒤에 알린다.
 4. 빈칸은 0이 아니다. 없는 값은 "자료 없음"으로 남기고 합계와 평균에서 빼며, 뺀 사실을 각주에 적는다.
-5. 돈이나 승인을 요청하는 덱은 금액, 얻는 것, 회수 시점, 나쁜 경우를 한 장에 모으고, 마지막 장 제목에 언제까지 무엇을 얼마 요청하는지 쓴다. 받은 자료에 없는 항목은 "확인 필요"로 둔다.
+5. 돈이나 승인을 요청하는 덱은 금액, 얻는 것, 회수 시점, 나쁜 경우를 한 장에 모으고, 마지막 장 제목에 언제까지 무엇을 얼마 요청하는지 쓴다. 얻는 것과 회수 시점은 요청 금액 전체를 기준으로 적고, 일부에만 해당하면 어느 몫인지 밝힌다. 받은 자료에 없는 항목은 "확인 필요"로 둔다.
 6. 직원, 주민, 구직자, 고객에게 말하는 덱이면 어느 템플릿이든 합니다체로 쓴다. 감원, 사고, 사과를 전하면 소재 그림과 밝은 장식을 덜고, 일어난 일, 영향을 받는 사람, 지금 하는 조치, 다음 연락 시점의 순서로 쓴다.
-7. 사용자가 말한 장수는 본문의 장수 범위보다 앞선다. 한 장이면 표지 없이 결론, 근거 그림 하나, 숫자 둘이나 셋, 요청 한 줄을 담는다. 3장은 표지, 근거, 요청이고, 4~6장이면 요약과 근거를 더한다. 17장이 넘으면 장 구분을 둔다.
+7. 사용자가 말한 장수는 본문의 장수 범위보다 앞선다. 한 장이면 표지 없이 결론, 근거 그림 하나, 숫자 둘이나 셋, 요청 한 줄을 담는다. 3장은 본문이 정한 세 장을 따르고, 정한 것이 없으면 표지, 근거, 요청이다. 4~6장이면 요약과 근거를 더한다. 17장이 넘으면 장 구분을 둔다.
 
 ## 0.3 자료가 거칠 때
 
@@ -63,7 +70,7 @@
 7. 회사 색을 받으면 강조색 자리에만 넣는다. 바탕과의 대비가 본문 4.5:1, 큰 글자 3:1에 못 미치는 장에는 같은 색을 밝게 하거나 어둡게 해서 쓴다. 그림과 스크립트에 직접 적힌 색도 함께 바꾼다.
 8. 회사 이름이 길면 표지와 `<title>`에만 전체를 쓰고, 다른 장에는 부서명이나 사용자가 쓴 약칭을 쓴다. 약칭을 지어내지 않는다.
 9. 표로만 만들어 달라고 하면 이웃한 장의 형태를 달리하는 규칙을 풀고, 비교표, 목록표, 재무표, 결정표로 모양과 강조 자리를 바꾼다.
-10. 값의 크기가 원본과 다르면 그림의 배율과 눈금 간격을 최댓값에서 다시 계산한다. 네 자리부터 쉼표를 넣고 정수에 .0을 붙이지 않는다.
+10. 값의 크기가 원본과 다르면 그림의 배율과 눈금 간격을 최댓값에서 다시 계산한다. 네 자리부터 쉼표를 넣고 같은 열의 값이 모두 정수면 .0을 붙이지 않고, 소수가 섞이면 자릿수를 맞춘다.
 11. `DATA`와 HTML을 바꾼 뒤 그리기 함수 안의 한글과 `aria-label`까지 훑어, 원래 주제의 말이 남아 있으면 바꾼다. `DATA` 항목을 지우기 전에는 남은 함수가 그 이름을 쓰는지 찾아보고, 쓰면 남긴다.
 12. 끝내기 전에 예시의 회사 이름, 날짜, 숫자가 남았는지 찾아 0건으로 만든다. 지운 장의 `DATA`와 그리기 함수를 남겼으면 그 안의 예시 값도 함께 찾는다.
 
@@ -84,7 +91,7 @@
 
 이 템플릿의 정체성은 "지층 단면으로 읽는 시장"이다. 얼음빛 바탕, 청회색 층 다섯 단계, 두께가 값에 비례하는 층, 땅속으로 판 시추공, 그리고 결론을 실은 주홍 층 하나가 한 덱을 묶는다. 장마다 왼쪽 가장자리의 시추 기둥이 지금 깊이(장 위치)를 보인다. 예시 덱은 가상의 그룹 전략조직 「다온 전략연구센터」가 그룹 경영위원회에 보고하는 「국내 콜드체인 물류 연간 리포트 2026」이다.
 
-읽는 법은 하나다. 층의 두께가 값이다. 시간에 따라 이어지는 값은 층 단면, 항목끼리 견주는 값은 지표면에서 아래로 판 시추공으로 그리고, 한 그림 안에서는 같은 배율을 쓴다. 시추공은 깊을수록 값이 크다. 이웃한 시추공의 같은 층은 띠로 이어 단면도로 읽는다. 늘어난 몫은 이어진 층, 줄어든 몫은 점선 빈칸, 아직 오지 않은 때는 빗금이나 옅은 범위 층이다. 이 뜻은 표지 부제에 한 번 적는다("층의 두께가 매출임").
+읽는 법은 하나다. 층의 두께가 값이다. 시간에 따라 이어지는 값은 아래에서 위로 쌓은 층(표지, 03, 05, 06, 10), 항목끼리 견주는 값은 지표면에서 아래로 판 시추공(07, 09)으로 그리고, 한 그림 안에서는 같은 배율을 쓴다. 성장은 언제나 위로 올라가게 그린다. 시추공은 깊을수록 값이 크다. 해마다 세운 기둥(03)만 같은 층을 띠로 잇고, 이어지는 값이 아닌 권역(07)은 잇지 않는다. 늘어난 몫은 이어진 층, 줄어든 몫은 점선 빈칸, 아직 오지 않은 때는 빗금이나 옅은 범위 층이다. 이 뜻은 표지 부제에 한 번 적는다("층의 두께가 매출임").
 
 다른 업종에서는 층에 담는 것만 바꾼다.
 
@@ -140,19 +147,19 @@
 | 서브타이틀 (명사형 1줄) | `.head .sub` | 22 / 700 / 행간 1.4 / 자간 -0.015em / `--abyss` |
 | 기록 패널 큰 숫자 | `.log .log-v` | 96 / 700 / 자간 -.045em / `--vein` |
 | 층 위 큰 배수 (6장) | `.ch .x4` | 150 / 800 / `--vein` |
-| 표 이름, 값 | `.lr dt` / `.lr dd` | 17 / 400, 20 / 600 |
-| 키커 | `.kick` | 17 / 600 / `--ink-2` |
-| 축·라벨 | `.ch .ax` | 16.7 / `--ink-3` |
-| 데이터 라벨 | `.ch .val` | 18 / 600 (`.big` 24 / 700) |
-| 층 안 글자 | `.ch .in` | 18 / 700 / 흰색 (`.d`는 `--abyss`) |
-| 항목 이름, 사건 | `.ch .nm`, `.ch .evt` | 20, 19 / 700 |
-| 범례, 보조 라벨 | `.ch .lg` | 17 / `--ink-2` |
-| 러닝 타이틀, 패널 머리 | `.run`, `.log-k` | 16.7, 17 / `--ink-3` |
-| 주석과 출처 | `.src` | 14.4 / 400 / `--ink-3` (기반암 위는 `--bed-1`) |
-| 요약 주상도 | `.col-t` / `.col-k` / `.col-v` / `.col-i` | 25 / 20 / 42 / 19, 행 높이 82 |
-| 실행 단계 층 | `.bed-a` / `.bed-n`·`.bed-d` / `.bed-o` | 25 / 20 / 18 |
+| 표 이름, 값 | `.lr dt` / `.lr dd` | 20 / 400, 21 / 600 |
+| 키커 | `.kick` | 20 / 600 / `--ink-2` |
+| 축·라벨 | `.ch .ax` | 20 / `--ink-3` |
+| 데이터 라벨 | `.ch .val` | 20 / 600 (`.big` 24 / 700) |
+| 층 안 글자 | `.ch .in` | 20 / 700 / 흰색 (`.d`는 `--abyss`) |
+| 항목 이름, 사건 | `.ch .nm`, `.ch .evt` | 21, 20 / 700 |
+| 범례, 보조 라벨 | `.ch .lg` | 20 / `--ink-2` |
+| 러닝 타이틀, 패널 머리 | `.run`, `.log-k` | 17, 20 / `--ink-3` |
+| 주석과 출처 | `.src` | 17 / 400 / `--ink-3` (기반암 위는 `--bed-1`) |
+| 요약 주상도 | `.col-t` / `.col-k` / `.col-v` / `.col-i` | 25 / 21 / 42 / 20, 행 높이 82 |
+| 실행 단계 층 | `.bed-a` / `.bed-n`·`.bed-d` / `.bed-o` | 25 / 21 / 20 |
 
-- 투사 가독성 하한: 1600×900 화면에서 글자는 14px보다 작게 쓰지 않고, 읽는 글은 16px 이상으로 둔다. 축, 범례, 데이터 라벨, 표, SVG 안 글자까지 16.5 이상, 본문은 17 이상이다. 주석과 출처만 14.4px, 굵기 400, `--ink-3`으로 모든 장에서 같게 쓴다(`.src` 한 곳에서 정한다). 글자가 안 들어가면 줄이지 말고 라벨을 합치거나 뺀다.
+- 투사 가독성 하한: 1600×900 화면에서 글자는 어디서나 16px 이상으로 둔다. 축, 범례, 데이터 라벨, 표, SVG 안 글자까지 18 이상, 설명과 표는 20 이상이다. 주석과 출처는 17px, 굵기 400, `--ink-3`으로 모든 장에서 같게 쓴다(`.src` 한 곳에서 정한다). 글자가 안 들어가면 줄이지 말고 라벨을 합치거나 뺀다.
 - 숫자와 단위: 단위가 낱말이면 띄운다("13.6조 원", "128만 톤", "54억 원"). `%`, `%p`, `개월`, `곳`, `명` 같은 셈 단위는 붙인다. 한 덱 안에서 섞지 않는다.
 
 - 단위(`조 원`, `%`, `만 톤`)는 큰 숫자 옆 `<small>`에 Pretendard 600 `--ink-2`로 붙인다. 숫자만 주홍이다.
@@ -182,7 +189,7 @@
 시그니처는 지층 단면과 시추공이다. 네 가지 모양으로 쓴다.
 
 - 층 단면(`layer()`): 시간에 따라 이어지는 값이다. 층의 두께가 값이다.
-- 시추공(`well()`): 지표면(`ground()`)에서 아래로 판 기둥이다. 깊이가 합계이고 층의 두께가 구분별 값이다. 이웃한 시추공의 같은 층은 `seamTie()`로 잇는다. 끝의 짙은 비트와 지표면 위 시추탑(`rig()`)은 자리를 가리킬 뿐 깊이에 넣지 않는다.
+- 시추공(`well()`): 지표면(`ground()`)에서 아래로 판 기둥이다. 깊이가 합계이고 층의 두께가 구분별 값이다. 끝의 짙은 비트와 지표면 위 시추탑(`rig()`)은 자리를 가리킬 뿐 깊이에 넣지 않는다.
 - 코어 시료 막대(`core()`): 항목이나 시점을 따로 비교하는 세로 기둥이다. 기둥을 층으로 나누고, 층의 높이가 값이다.
 - 시추 기둥(`.depth`): 모든 장의 왼쪽 가장자리에 서는 얇은 기둥이다. 장 수만큼 층을 나누고, 지나온 장은 층 색, 지금 장은 `--abyss` 층과 오른쪽 돌출부, 남은 장은 빈 구멍으로 그린다. 숫자는 적지 않는다.
 
@@ -199,7 +206,7 @@
 |---|---|---|
 | 01 표지 | 구분별 매출 단면, 2019~2030 | 의약·바이오 매출 |
 | 02 요약 | 주상도의 층 하나가 분석 항목 하나 (높이는 같고 값이 아님) | 결론 행 (수요 구성) |
-| 03 시장 규모 | 해마다 판 시추공의 깊이가 시장 규모, 층이 구분별 매출 | 의약·바이오 매출 |
+| 03 시장 규모 | 해마다 쌓은 기둥의 높이가 시장 규모, 층이 구분별 매출 | 의약·바이오 매출 |
 | 04 시장 구조 | 2023년과 2026년 기둥의 회사별 점유율 | 합산 점유율 상승분 4.2%p |
 | 05 수요 구성 | 구분별 비중 | 의약·바이오 비중 |
 | 06 의약·바이오 성장 | 의약·바이오 매출, 구분별 배수 | 의약·바이오 |
@@ -231,11 +238,11 @@
 |---|---|---|---|---|
 | 1 | 표지 | `.slide.cover`, `.cover-title`, 전폭 SVG `cover` | 화면 아래 절반을 채운 층 단면 + 시추 눈금 자 3개 | 리포트 제목, 핵심 숫자, 보고 맥락 |
 | 2 | 요약 | `.column > .col-row × 7`, `.col-row.on` | 시추 주상도 (층 + 장 이름 + 문장 + 값) | 요약과 목차를 겸함 |
-| 3 | 시장 규모 | `.log`, `.log-rows`, `.defn`, SVG `size` | 해마다 지표면에서 판 시추공. 같은 층을 이은 단면도. 첫 시추공 왼쪽 눈금에 `한 칸 1조 원`을 붙이고, 그 아래에 "깊을수록 시장이 큼"(`words.deep`)과 아래 화살표를 둔다 | 규모의 추이와 구성, 배수, 산정 방식 |
+| 3 | 시장 규모 | `.log`, `.log-rows`, `.defn`, SVG `size` | 표지와 같은 순서로 아래에서 위로 쌓은 기둥. 이웃한 해의 같은 층은 `seamTie()`로 잇는다. 첫 기둥 왼쪽 눈금의 맨 아래 칸에 `한 칸 1조 원`을 붙인다 | 규모의 추이와 구성, 배수, 산정 방식 |
 | 4 | 시장 구조 | SVG `share`(`.tie`), `.log` | 두 시점 기둥을 층끼리 이은 대비 단면 | 경쟁 구도, 집중도 변화 |
 | 5 | 수요 구성 | 왼쪽 `.log`, SVG `mix` | 100% 층 단면 + 직접 라벨 | 구성비 변화 |
 | 6 | 의약·바이오 성장 | SVG `seam`(`.x4`), `.log`, SVG `multiple` | 전폭 주홍 층 + 표 + 배수 코어 | 덱의 리듬을 끊는 핵심 숫자 하나 |
-| 7 | 공급 입지 | 왼쪽 `.log`, `.keys`, SVG `supply` | 권역별 시추공을 신규가 두꺼운 순서로 세운다. 신규분(`b4`, 강조 지역은 주홍)이 모두 지표면에서 시작해 두께를 곧장 견준다. 기존분은 가장 옅은 층(`b1`)이다 | 지역별 용량, 신규분 |
+| 7 | 공급 입지 | 왼쪽 `.log`, `.keys`, SVG `supply` | 권역별 시추공을 신규가 두꺼운 순서로 세운다. 신규분(`b4`, 강조 지역은 주홍)이 모두 지표면에서 시작해 두께를 곧장 견준다. 신규 값은 모두 기둥 오른쪽에 적고 띠로 잇지 않는다. 기존분은 가장 옅은 층(`b1`)이다 | 지역별 용량, 신규분 |
 | 8 | 성장 흐름 | SVG `growth`(`.evt`) | 상자에 눕힌 코어 하나. 칸의 폭이 성장률이고 사건은 그 날짜 자리에 꽂는다. 주홍 띠는 저점보다 늘어난 몫이고 범례(`words.gain`)로 적는다 | 변곡점과 시점 |
 | 9 | 설비 가동 | SVG `util`(`.soil`, `.rock`, `.gone`), `.log` | 지표면에서 판 시추공. 기준선 아래는 기반암이라 기준을 넘은 시추공만 암반에 박힌다 | 항목별 변화 폭과 기준선 |
 | 10 | 2030 전망 | 왼쪽 `.log`, SVG `forecast`(`.bt`, `.base`) | 관측 층 + 전망 범위 층 | 예측과 시나리오 범위 |
@@ -302,7 +309,7 @@
 ### 4.6 표지와 마무리
 
 - 표지: 키커(한글 한 줄), 두 줄 명사구 제목, 근거 한 문장 부제(예: "시장 규모는 2019년 6.8조 원에서 2026년 13.6조 원으로 2배로 커짐. 층의 두께가 매출임"), 화면 아래 절반의 층 단면, 시추 눈금 자 위의 값 3개(현재 값만 72px), 기반암 띠의 작성 조직과 보고 대상. 제목은 지층이 얕은 왼쪽 위에 두고 층과 겹치지 않게 한다. 부제는 결론 한 문장과 읽는 법 한 문장이다. "보고용 판독본", "잠정치임" 같은 안내는 부제에 넣지 않고 하단 `.src` 줄에 적는다.
-- 마무리: 두 줄 제목에 언제, 어디에, 무엇을 상정하거나 요청하는지 적는다. 금액을 받았으면 제목에 넣고, 받지 못했으면 넣지 않는다. 그 아래, 근거 한 문장, 근거 수치 3개(`.ev`, 하나만 `.on`. 작은 코어의 채움 높이 `--p`는 그 % 값), 실행 단계 층(번호·날짜·행동·담당), 문의처와 다음 보고 일정.
+- 마무리: 두 줄 제목에 언제, 어디에, 무엇을 상정하거나 요청하는지 적는다. 금액을 받았으면 제목에 넣고, 받지 못했으면 넣지 않는다. 투자 승인을 바로 요청하려면 산출 근거, 얻는 것, 회수 시점, 나쁜 경우가 덱에 있어야 한다. 없으면 예시 덱처럼 "투자안의 검토 착수"로 요청을 낮추고, 금액은 상한 가안이라고 적고, 투자안을 언제 상정하는지 일정에 넣는다. 요약 장의 부제에 같은 요청을 한 줄로 예고한다. 그 아래, 근거 한 문장, 근거 수치 3개(`.ev`, 하나만 `.on`. 작은 코어의 채움 높이 `--p`는 그 % 값), 실행 단계 층(번호·날짜·행동·담당), 문의처와 다음 보고 일정.
 - 실행 단계 층은 3~5개를 담는다. `.beds` 안에 `.bed`를 넣으면 층 높이가 276 / 행 수로 나뉘고 뒤의 단계 띠도 같은 수로 그려진다. 첫 단계만 주홍 층이다. `.bed-a`는 한 줄로 쓴다. 6단계 이상은 두 장으로 나눈다.
 - 마무리의 입지·투자 대상은 수요 근거(가동률, 수요 증가)가 장에 보일 때만 단정한다. 공급 증가만 보이면 "검토 후보"로 적는다(예시 덱: 충청권은 신규 공급의 50%이지만 권역 수요 자료가 없어 "검토 후보"로 둠). 패널 밖 사업자를 섞어 세지 않는다("그 외 사업자").
 
@@ -354,7 +361,7 @@
 - 08 사건은 5개가 알맞다. 앞뒤 사건이 다섯 달 안이면 줄(0과 1)을 번갈아 준다. 그래도 겹치면 사건을 줄인다.
 - 09 온도대는 8개까지다. 넘으면 두 장으로 나눈다.
 - 스크립트가 만드는 말, 조사, 날짜, 소수 자리는 `DATA` 아래 `TEXT`에 모여 있다. `locale`은 숫자 표기, `digits`는 소수 자리, `none`은 빈 값, `same`은 변화 없음이다. `{0}` 같은 자리에는 계산한 값이 들어가므로 지우지 않는다.
-- 요청 금액이 정해지지 않았으면 `DATA.ask.value`를 `null`로 둔다. 마무리 제목이 "요청 금액 자료 없음"으로 바뀌므로 답변에서 확인이 필요하다고 알린다.
+- 요청 금액이 정해지지 않았으면 `DATA.ask.value`를 `null`로 둔다. 마무리 제목이 "상한 가안 투자안의 자료 없음"으로 바뀌므로 답변에서 확인이 필요하다고 알린다.
 - 다른 언어로 만들 때는 HTML의 글, `DATA`의 글, `TEXT`를 모두 옮기고 그리는 코드는 고치지 않는다. 조사 자리는 빈 문자열로 둔다. 문장의 어순이 달라 조각으로 고치기 어려우면 `TEXT.say`에 완성된 문장을 넣는다. 이름은 화면의 `data-say` 값이다. Pretendard만 쓴다는 규칙과 스크립트를 그대로 두라는 규칙보다 §0의 언어 규칙이 앞선다.
   - 바꿀 자리는 여섯 곳이다. `<html lang>`과 `<title>`, 장마다 HTML에 적힌 제목, 부제, 출처, 그림의 `aria-label`, `DATA`의 이름과 낱말과 단위, `TEXT`의 `locale`과 문장 틀이다. 문장 틀의 `{0}`, `{1}`은 지우지 않고 어순에 맞게 자리만 옮긴다.
   - 영어는 단위 앞을 띄우고(`40 cases`), 일본어는 붙인다(`40件`). 만과 억으로 묶은 값은 영어에서 thousand, million으로 다시 환산하고 숫자와 단위를 함께 바꾼다. 영어 제목은 한국어보다 길어지므로 한 줄에 들어가는지 확인한다.
@@ -387,7 +394,7 @@
 ## 7. 작업 절차
 
 0. 환경 점검: HTML이 첨부됐는지, URL만 있는지, PPTX 모드인지 확인한다.
-1. 브리프에서 결론 하나와 근거 숫자를 먼저 뽑는다. 주제만 받아도 되묻지 않고 완성한다. 숫자를 하나도 받지 못했으면 가상 데이터로 채우고 표지와 출처 줄에 가상 데이터라고 적는다. 일부라도 받았으면 받지 않은 숫자는 지어내지 않고 빼거나 "확인 필요"로 적는다.
+1. 브리프에서 결론 하나와 근거 숫자를 먼저 뽑는다. 주제만 받아도 되묻지 않고 완성한다. 숫자를 하나도 받지 못했으면 가안으로 채우고 표지와 출처 줄에 가안이라고 적는다. 일부라도 받았으면 받지 않은 숫자는 지어내지 않고 빼거나 "확인 필요"로 적는다.
 2. 장마다 보여 줄 하나를 정하고 §3.1로 형식을 고른다. 인접 장의 형식이 겹치지 않는지 본다.
 3. 숫자 대조표를 만든다(합계, 비중, 배수, 성장률). 요약 장과 마무리 장까지 같은 값을 쓴다.
 4. 스크립트 맨 위 `DATA`에 새 값을 넣고, 제목과 기록 표가 새 값으로 바뀌었는지 읽는다. 주제가 바뀌면 `speak()`의 문장 틀을 고친다. 인과를 말하는 문장은 그 장의 데이터가 보여 줄 때만 쓰고, 아니면 사실 진술로 쓴다.
@@ -415,7 +422,7 @@
 
 ## 9. 출력 계약
 
-- HTML 모드: 전체 HTML 한 블록(```html) + 한 줄 요약. 기본 출력은 HTML 파일 하나다.
+- HTML 모드: 전체 HTML 한 블록(```html), 한 줄 요약, 필요하면 가안으로 채운 값과 빈 값을 세 줄 안. 기본 출력은 HTML 파일 하나다.
 - PPTX 모드: `.pptx` 파일 또는 만드는 Python 스크립트(```python) + 한 줄 요약 + 파일 경로.
 - 코드 안에 "여기 수정함" 같은 주석을 남기지 않는다.
 - 사용자에게 보내는 답변은 `~습니다` / `~입니다` 높임말로 쓴다. 이것은 채팅 답변 규칙이고, 슬라이드 카피는 `~함` / `~임`이다.
@@ -437,7 +444,7 @@
 12. 마무리에 결론, 근거 수치, 날짜, 담당, 다음 행동이 있는가.
 13. em dash, en dash, italic이 0개인가.
 14. 새 색, 새 폰트가 들어오지 않았는가.
-15. 1600×900에서 주석과 출처는 14.4px(굵기 400, `--ink-3`)로 같고, 그 밖에 16px 미만 글자가 없고, 보조 글자 대비가 4.5:1 이상인가.
+15. 1600×900에서 주석과 출처는 17px(굵기 400, `--ink-3`)로 같고, 그 밖에 16px 미만 글자가 없고, 보조 글자 대비가 4.5:1 이상인가.
 16. 계열 값과 단위, 그림 속 말이 모두 `DATA` 한 곳에 있고, 앞 업종의 말("조 원", "만 톤", "저점")이 남지 않았는가.
 17. 표지 제목은 명사구, 콘텐츠 장은 콘텐츠 영역 바로 위에 서브타이틀이 있는가(data-hd-nosub 장 제외).
 18. 민감도 장의 1%p당 영향이 구분별 매출 기반과 맞고, 제목이 변동 폭이 가장 큰 변수를 짚는가.
@@ -463,7 +470,7 @@ PPTX 모드에서는 다음을 더 본다.
 
 - 색: `--ice` RGB(0xED,0xF4,0xF6), `--abyss` (0x0B,0x34,0x45), `--ink-2` (0x35,0x53,0x5F), `--ink-3` (0x4A,0x66,0x72), `--bed-1` (0xD0,0xE0,0xE6), `--bed-2` (0xA9,0xC4,0xCF), `--bed-3` (0x7F,0xA4,0xB3), `--bed-4` (0x3F,0x6B,0x7E), `--bed-5` (0x1B,0x4A,0x5E), `--vein` (0xC2,0x3C,0x1C), `--rule` (0xB9,0xCE,0xD6). 새 색 금지.
 - 폰트: 모든 글자를 `Pretendard` 하나로 쓴다. `<a:latin>`과 `<a:ea>`를 모두 `Pretendard`로 지정한다. 굵기는 표지와 마무리 제목 ExtraBold, 큰 숫자와 장 제목 Bold, 라벨 SemiBold, 본문 Regular다.
-- 크기: 1600px 화면의 1px은 0.6pt다. 장 제목 26pt, 서브타이틀 13pt, 요약 행 문장 15pt, 본문 10~11pt, 라벨 9pt, 큰 숫자 58pt, 마무리 제목 37pt, 출처 9pt.
+- 크기: 1600px 화면의 1px은 0.6pt다. 장 제목 26pt, 서브타이틀 13pt, 요약 행 문장 15pt, 본문 11~12pt, 라벨 10pt 이상, 큰 숫자 58pt, 마무리 제목 37pt, 출처 10pt.
 - 1px 선은 0.75pt, 층 윗선은 1.25pt `--abyss`다. 층 단면은 `build_freeform`으로 만든 자유형 도형이고, 연도 자리의 점을 곧은 선으로 잇는다. 층 무늬는 생략하고 층 이름을 층 안에 적는다.
 - 시추 기둥은 장마다 왼쪽 0.24in에 폭 0.12in 사각형을 장 수만큼 쌓아 그린다.
 
@@ -473,7 +480,7 @@ PPTX 모드에서는 다음을 더 본다.
 |---|---|
 | 표지 | ice 바탕, 왼쪽 위 두 줄 제목 50pt, 아래 절반에 자유형 층 4개와 기반암 띠, 흰 사각형 눈금 자 3개 위에 값(현재 값 43pt) |
 | 요약 | 7행 표. 첫 열을 층 색으로 채우고 결론 행 전체를 주홍 바탕과 흰 글자로 |
-| 시장 규모 | 지표면 선에서 아래로 쌓은 사각형 기둥 8개, 같은 층을 잇는 자유형 띠(투명도 72%), 의약·바이오만 주홍 |
+| 시장 규모 | 바닥선에서 위로 쌓은 사각형 기둥 8개, 같은 층을 잇는 자유형 띠(투명도 72%), 의약·바이오만 주홍 |
 | 시장 구조 | 사각형을 쌓은 기둥 2개 + 층을 잇는 자유형 띠, 상승분에 주홍 막대 |
 | 수요 구성 | `AREA_STACKED_100` 또는 자유형 층, 의약·바이오만 주홍, 오른쪽 직접 라벨 |
 | 의약·바이오 성장 | 전폭 자유형 주홍 층, 큰 배수 Pretendard ExtraBold 90pt, 아래 왼쪽 4행 표, 오른쪽 `COLUMN_STACKED` 배수 기둥 |
@@ -552,7 +559,7 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
   --u: calc(100cqw / 1600);
   position: absolute; inset: 0; background: var(--ice); overflow: hidden;
   opacity: 0; visibility: hidden; transition: opacity .38s cubic-bezier(.2,.7,.2,1), visibility 0s linear .38s;
-  word-break: keep-all; font-size: calc(17.2 * var(--u)); font-variant-numeric: tabular-nums;
+  word-break: keep-all; font-size: calc(20 * var(--u)); font-variant-numeric: tabular-nums;
 }
 .slide.active { opacity: 1; visibility: visible; transition: opacity .38s cubic-bezier(.2,.7,.2,1); }
 .slide > * { position: absolute; }
@@ -564,10 +571,10 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
 .depth .lip { fill: none; stroke: var(--snow); stroke-width: 1.5; }
 
 /* chrome */
-.kick { font-size: calc(17.2 * var(--u)); color: var(--ink-2); font-weight: 600; }
-.top-right { right: calc(80 * var(--u)); top: calc(48 * var(--u)); }
-.run { font-size: calc(16.7 * var(--u)); color: var(--ink-3); }
-.src { font-size: calc(14.4 * var(--u)); font-weight: 400; color: var(--ink-3); max-width: calc(1240 * var(--u)); }
+.kick { font-size: calc(20 * var(--u)); color: var(--ink-2); font-weight: 600; }
+.top-right { right: calc(80 * var(--u)); top: calc(44 * var(--u)); }
+.run { font-size: calc(17 * var(--u)); color: var(--ink-3); }
+.src { font-size: calc(17 * var(--u)); font-weight: 400; color: var(--ink-3); max-width: calc(1240 * var(--u)); }
 
 /* headline. 헤더 블록 top 76, 높이 150. 콘텐츠 영역 .body는 244~834(설계 px) */
 .head .h { font-size: calc(44 * var(--u)); line-height: 1.2; font-weight: 700; letter-spacing: -.035em; color: var(--abyss); max-height: calc(44 * 1.2 * 2 * var(--u)); overflow: hidden; }
@@ -584,19 +591,19 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
 .on-rock { color: var(--bed-1); }
 
 /* 시추 기록 패널: 큰 값, 표, 메모 */
-.log-k { font-size: calc(17.2 * var(--u)); color: var(--ink-3); font-weight: 600; }
+.log-k { font-size: calc(20 * var(--u)); color: var(--ink-3); font-weight: 600; }
 .log-v { margin-top: calc(8 * var(--u)); font-weight: 700; font-size: calc(96 * var(--u)); line-height: 1; letter-spacing: -.045em; color: var(--vein); }
 .log-v small { font-size: calc(24 * var(--u)); font-weight: 600; letter-spacing: 0; color: var(--ink-2); margin-left: calc(8 * var(--u)); }
-.log-note, .note { font-size: calc(17.2 * var(--u)); line-height: 1.6; color: var(--ink-2); }
+.log-note, .note { text-wrap: balance; font-size: calc(20 * var(--u)); line-height: 1.5; color: var(--ink-2); }
 .log-note { margin-top: calc(18 * var(--u)); }
 .log-rows { margin-top: calc(24 * var(--u)); border-top: 2px solid var(--abyss); }
 .lr { display: flex; justify-content: space-between; align-items: baseline; padding: calc(12 * var(--u)) 0; border-bottom: 1px solid var(--rule); }
-.lr dt { font-size: calc(17.2 * var(--u)); color: var(--ink-2); }
-.lr dd { font-size: calc(19.8 * var(--u)); color: var(--abyss); font-weight: 600; }
+.lr dt { font-size: calc(20 * var(--u)); color: var(--ink-2); }
+.lr dd { white-space: nowrap; font-size: calc(21 * var(--u)); color: var(--abyss); font-weight: 600; }
 .lr.on dt, .lr.on dd { color: var(--vein); font-weight: 700; }
-.defn-k { font-size: calc(17.2 * var(--u)); color: var(--abyss); font-weight: 700; margin-bottom: calc(8 * var(--u)); }
-.defn p { font-size: calc(17.2 * var(--u)); line-height: 1.55; color: var(--ink-2); }
-.keys { margin-top: calc(24 * var(--u)); display: grid; gap: calc(10 * var(--u)); font-size: calc(17.2 * var(--u)); color: var(--ink-2); }
+.defn-k { font-size: calc(20 * var(--u)); color: var(--abyss); font-weight: 700; margin-bottom: calc(8 * var(--u)); }
+.defn p { font-size: calc(20 * var(--u)); line-height: 1.5; color: var(--ink-2); }
+.keys { margin-top: calc(24 * var(--u)); display: grid; gap: calc(10 * var(--u)); font-size: calc(20 * var(--u)); color: var(--ink-2); }
 .keys span { display: flex; align-items: center; gap: calc(10 * var(--u)); }
 .keys i { width: calc(28 * var(--u)); height: calc(16 * var(--u)); border-top: 2px solid var(--abyss); }
 .k-old { background: var(--bed-1); } .k-new { background: var(--bed-4); } .k-vein { background: var(--vein); }
@@ -604,12 +611,12 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
 /* 시추 주상도 (요약): 왼쪽 기둥의 층 하나가 오른쪽 한 행이다 */
 .column { display: flex; flex-direction: column; height: calc(574 * var(--u)); }
 .col-row { display: grid; grid-template-columns: calc(96 * var(--u)) calc(150 * var(--u)) 1fr calc(260 * var(--u)); align-items: center; flex: 1; max-height: calc(112 * var(--u)); border-bottom: 1px solid var(--rule); padding-right: calc(24 * var(--u)); }
-.col-i { text-align: center; font-size: calc(19.2 * var(--u)); font-weight: 700; color: var(--snow); }
+.col-i { text-align: center; font-size: calc(20 * var(--u)); font-weight: 700; color: var(--snow); }
 .col-i.d { color: var(--abyss); }
-.col-k { font-size: calc(19.8 * var(--u)); color: var(--ink-2); font-weight: 600; padding-left: calc(24 * var(--u)); }
+.col-k { font-size: calc(21 * var(--u)); color: var(--ink-2); font-weight: 600; padding-left: calc(24 * var(--u)); }
 .col-t { font-size: calc(25 * var(--u)); color: var(--abyss); letter-spacing: -.02em; }
 .col-v { text-align: right; font-size: calc(42 * var(--u)); font-weight: 700; letter-spacing: -.04em; color: var(--abyss); }
-.col-v small { font-size: calc(19.2 * var(--u)); font-weight: 600; letter-spacing: 0; margin-left: calc(6 * var(--u)); }
+.col-v small { font-size: calc(20 * var(--u)); font-weight: 600; letter-spacing: 0; margin-left: calc(6 * var(--u)); }
 .col-row.on { background: var(--vein); border-bottom-color: var(--vein); }
 .col-row.on > * { color: var(--snow); }
 .col-row.on .col-k, .col-row.on .col-t { font-weight: 700; }
@@ -620,25 +627,25 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
 .ev-c i { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--p) * 1%); background: var(--bed-4); border-top: 2px solid var(--abyss); }
 .ev-v { font-size: calc(54 * var(--u)); font-weight: 700; letter-spacing: -.045em; color: var(--abyss); }
 .ev-v small { font-size: calc(22 * var(--u)); color: var(--ink-2); margin-left: calc(4 * var(--u)); letter-spacing: 0; font-weight: 600; }
-.ev-k { font-size: calc(18.2 * var(--u)); line-height: 1.45; color: var(--ink-2); }
+.ev-k { font-size: calc(20 * var(--u)); line-height: 1.45; color: var(--ink-2); }
 .ev.on .ev-c i { background: var(--vein); } .ev.on .ev-v { color: var(--vein); }
 .beds { display: flex; flex-direction: column; }
 .bed { flex: 1; display: grid; grid-template-columns: calc(70 * var(--u)) calc(150 * var(--u)) 1fr calc(330 * var(--u)); align-items: center; padding: calc(8 * var(--u)) calc(80 * var(--u)) 0; color: var(--snow); }
-.bed-n, .bed-d { font-size: calc(19.8 * var(--u)); font-weight: 600; }
+.bed-n, .bed-d { font-size: calc(21 * var(--u)); font-weight: 600; }
 .bed-a { font-size: calc(25 * var(--u)); font-weight: 700; letter-spacing: -.02em; }
-.bed-o { font-size: calc(18.2 * var(--u)); text-align: right; }
+.bed-o { font-size: calc(20 * var(--u)); text-align: right; }
 
 /* svg 어휘 (viewBox 단위 = 1600 폭 기준 설계 px) */
 .ch { overflow: visible; }
 .ch .edge-lb { paint-order: stroke; stroke: var(--bed-1); stroke-width: 5px; stroke-linejoin: round; }
-.ch .ax { font-size: 16.7px; fill: var(--ink-3); }
-.ch .lg { font-size: 17.2px; fill: var(--ink-2); }
-.ch .val { font-size: 18.2px; fill: var(--abyss); font-weight: 600; }
+.ch .ax { font-size: 20px; fill: var(--ink-3); }
+.ch .lg { font-size: 20px; fill: var(--ink-2); }
+.ch .val { font-size: 20px; fill: var(--abyss); font-weight: 600; }
 .ch .big { font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
-.ch .nm { font-size: 19.8px; fill: var(--abyss); font-weight: 700; }
-.ch .in { font-size: 18.2px; font-weight: 700; fill: var(--snow); }
+.ch .nm { font-size: 21px; fill: var(--abyss); font-weight: 700; }
+.ch .in { font-size: 20px; font-weight: 700; fill: var(--snow); }
 .ch .in.d { fill: var(--abyss); }
-.ch .evt { font-size: 19.2px; fill: var(--abyss); font-weight: 700; }
+.ch .evt { font-size: 20px; fill: var(--abyss); font-weight: 700; }
 .ch .x4 { font-size: 150px; font-weight: 800; letter-spacing: -.05em; fill: var(--vein); }
 .ch .surf { font-size: 72px; font-weight: 800; letter-spacing: -.045em; fill: var(--abyss); }
 .ch .surf-2 { font-size: 34px; font-weight: 700; letter-spacing: -.03em; fill: var(--abyss); }
@@ -660,7 +667,7 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
 .ch .hole { fill: var(--snow); stroke: var(--abyss); stroke-width: 1.25; }
 .ch .gone { fill: none; stroke: var(--abyss); stroke-width: 1.5; stroke-dasharray: 5 4; }
 .ch .tie { opacity: .28; stroke: none; }
-.ch .rk { font-size: 17.2px; font-weight: 500; fill: var(--abyss); }
+.ch .rk { font-size: 20px; font-weight: 500; fill: var(--abyss); }
 .ch .halo-v { paint-order: stroke; stroke: var(--vein); stroke-width: 10px; stroke-linejoin: round; }
 .ch .vein-t { fill: var(--vein); }
 .ch .pick { fill: none; stroke: var(--abyss); stroke-width: 4; }
@@ -686,6 +693,17 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
 }
 </style>
 <style id="sl-169">
+[data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+:root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+@media (max-width: 600px) and (orientation: portrait) {
+html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+}
+@keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@media print { html::after { display: none !important; } }
+.sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
 @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
 @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
 @media (max-height: 500px) { html.sl-scroll { --sl-pad: 4px !important; } }
@@ -777,15 +795,15 @@ return w;
   <div class="src on-rock" style="left:calc(80 * var(--u));top:calc(866 * var(--u));">작성: 다온 전략연구센터 시장분석팀 · 보고 대상: 그룹 경영위원회 · 2026년 수치는 1~10월 실적 기반 잠정치</div>
 </section>
 <section class="slide" data-title="요약" data-id="summary">
-  <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">핵심 요약</div>
+  <div class="kick" style="left:calc(80 * var(--u));top:calc(42 * var(--u));">핵심 요약</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
-  <div class="head"><h2 class="h" data-hd="title" data-say="summary">시장 순증 6.8조 원 중 32%를 의약·바이오가 차지함</h2><p class="sub" data-hd="sub">분석 항목 7개의 핵심 수치(2026년 10월 잠정)</p></div>
+  <div class="head"><h2 class="h" data-hd="title" data-say="summary">시장 순증 6.8조 원 중 32%를 의약·바이오가 차지함</h2><p class="sub" data-hd="sub">핵심 수치 7개(2026년 10월 잠정)와 12월 경영위원회 승인 요청(초저온 창고 180억 원 투자안의 검토 착수)</p></div>
   <div class="body" data-hd="body">
     <div class="column" style="left:calc(80 * var(--u));top:calc(0 * var(--u));width:calc(1440 * var(--u));">
       <div class="col-row"><span class="col-i d" style="background:var(--bed-1);height:100%;display:grid;place-items:center;">01</span><span class="col-k">시장 규모</span><span class="col-t" data-say="r1">2026년 13.6조 원으로 2019년의 2배로 증가함</span><span class="col-v"><span data-say="mn">13.6</span><small>조 원</small></span></div>
       <div class="col-row"><span class="col-i d" style="background:var(--bed-2);height:100%;display:grid;place-items:center;">02</span><span class="col-k">시장 구조</span><span class="col-t" data-say="players">상위 5개사 합산 점유율은 3년간 4.2%p 상승함</span><span class="col-v"><span data-say="pNow">45.8</span><small>%</small></span></div>
-      <div class="col-row on"><span class="col-i" style="background:var(--vein);height:100%;display:grid;place-items:center;">03</span><span class="col-k">수요 구성</span><span class="col-t" data-say="r3">의약·바이오 비중은 22.1%로 2019년의 약 2배로 상승함</span><span class="col-v"><span data-say="leadShare">22.1</span><small>%</small></span></div>
+      <div class="col-row on"><span class="col-i" style="background:var(--vein);height:100%;display:grid;place-items:center;">03</span><span class="col-k">수요 구성</span><span class="col-t" data-say="r3">의약·바이오는 순증의 32%, 최근 매출의 22.1%를 차지함</span><span class="col-v"><span data-say="leadShare">22.1</span><small>%</small></span></div>
       <div class="col-row"><span class="col-i d" style="background:var(--bed-3);height:100%;display:grid;place-items:center;">04</span><span class="col-k">공급 입지</span><span class="col-t" data-say="supply">2023년 이후 증가한 창고 용량의 절반이 충청권에 위치함</span><span class="col-v"><span data-say="hotShare">50</span><small>%</small></span></div>
       <div class="col-row"><span class="col-i" style="background:var(--bed-4);height:100%;display:grid;place-items:center;">05</span><span class="col-k">성장 흐름</span><span class="col-t" data-say="growth">성장률은 2022년 7.9%를 저점으로 9.7%까지 회복함</span><span class="col-v"><span data-say="gNow">9.7</span><small>%</small></span></div>
       <div class="col-row"><span class="col-i" style="background:var(--bed-5);height:100%;display:grid;place-items:center;">06</span><span class="col-k">설비 가동</span><span class="col-t" data-say="util">초저온만 가동률 94%로 검토선 90%를 초과함</span><span class="col-v"><span data-say="uTop">94</span><small>%</small></span></div>
@@ -795,7 +813,7 @@ return w;
   <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 콜드체인 패널 412개사, 2026년 10월 잠정</div>
 </section>
 <section class="slide" data-title="시장 규모" data-id="size">
-  <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">시장 규모</div>
+  <div class="kick" style="left:calc(80 * var(--u));top:calc(42 * var(--u));">시장 규모</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
   <div class="head"><h2 class="h" data-hd="title" data-say="size">2026년 시장 규모는 13.6조 원으로 2019년의 2배로 증가함</h2><p class="sub" data-hd="sub">국내 콜드체인 시장 규모 추이(조 원, 2019~2026년)</p></div>
@@ -803,16 +821,16 @@ return w;
     <div class="log" style="left:calc(80 * var(--u));top:calc(26 * var(--u));width:calc(420 * var(--u));">
       <div class="log-k">2019~2026 시장 규모 배수</div>
       <div class="log-v" data-say="times">×2.0</div>
-      <dl class="log-rows"><div class="lr"><dt>2019년 시장 규모</dt><dd data-say="m0U">6.8조 원</dd></div><div class="lr on"><dt>2026년 시장 규모 (잠정)</dt><dd data-say="mnU">13.6조 원</dd></div><div class="lr"><dt>연평균 성장률</dt><dd data-say="cagr">10.4%</dd></div><div class="lr"><dt data-say="netK">7년 순증 규모</dt><dd data-say="net">6.8조 원</dd></div><div class="lr"><dt data-say="stepK">연 증가 폭 (2022년, 2026년)</dt><dd data-say="step">0.7, 1.2조 원</dd></div></dl>
+      <dl class="log-rows"><div class="lr"><dt>2019년 규모</dt><dd data-say="m0U">6.8조 원</dd></div><div class="lr"><dt>연평균 성장률</dt><dd data-say="cagr">10.4%</dd></div><div class="lr"><dt data-say="netK">7년 순증 규모</dt><dd data-say="net">6.8조 원</dd></div><div class="lr"><dt data-say="stepK">연 증가 폭 (2022년, 2026년)</dt><dd data-say="step">0.7, 1.2조 원</dd></div></dl>
     </div>
-    <div class="defn" style="left:calc(80 * var(--u));top:calc(448 * var(--u));width:calc(420 * var(--u));"><div class="defn-k">시장 정의와 산정 방식</div><p>온도 관리 화물의 보관, 운송, 유통가공 서비스 매출임. 화주 자가 물류는 제외함.</p><p>패널 412개사 매출에 비패널 추정분을 더해 산정함.</p></div>
+    <div class="defn" style="left:calc(80 * var(--u));top:calc(448 * var(--u));width:calc(420 * var(--u));"><div class="defn-k">시장 정의와 산정 방식</div><p>온도 관리 화물의 보관, 운송, 가공 매출임.<br>패널 412개사에 비패널 추정분을 더함.</p></div>
     <!-- 그림 "size", viewBox 960x560. 스크립트의 CHARTS.size이 DATA에서 그린다. 배율은 최댓값에서 계산한다 -->
     <svg class="ch" data-chart="size" viewBox="0 0 960 560" style="left:calc(560 * var(--u));top:calc(10 * var(--u));width:calc(960 * var(--u));height:calc(560 * var(--u));" aria-hidden="true"></svg>
   </div>
   <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 콜드체인 패널 412개사 매출 합산, 2026년 10월 잠정 (P: 잠정치)</div>
 </section>
 <section class="slide" data-title="시장 구조" data-id="players">
-  <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">시장 구조</div>
+  <div class="kick" style="left:calc(80 * var(--u));top:calc(42 * var(--u));">시장 구조</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
   <div class="head"><h2 class="h" data-hd="title" data-say="players">상위 5개사 합산 점유율은 3년간 4.2%p 상승함</h2><p class="sub" data-hd="sub" data-say="pSub">상위 5개사 시장 점유율(%, 2023년과 2026년)</p></div>
@@ -829,12 +847,12 @@ return w;
   <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 콜드체인 패널 412개사 매출, 각 사 공시와 면담 보정, 2026년 10월 잠정</div>
 </section>
 <section class="slide" data-title="수요 구성" data-id="mix">
-  <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">수요 구성</div>
+  <div class="kick" style="left:calc(80 * var(--u));top:calc(42 * var(--u));">수요 구성</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
   <div class="head"><h2 class="h" data-hd="title" data-say="mix">의약·바이오 비중은 2026년 22.1%로 2019년의 약 2배로 상승함</h2><p class="sub" data-hd="sub">수요 산업별 매출 비중(%, 2019~2026년)</p></div>
   <div class="body" data-hd="body">
-    <div class="log" style="left:calc(80 * var(--u));top:calc(34 * var(--u));width:calc(370 * var(--u));">
+    <div class="log" style="left:calc(80 * var(--u));top:calc(34 * var(--u));width:calc(396 * var(--u));">
       <div class="log-k" data-say="mixK">의약·바이오 비중 · 2026 잠정</div>
       <div class="log-v"><span data-say="leadShare">22.1</span><small>%</small></div>
       <div class="log-note" data-say="mixNote">2019년 11.8%에서 10.3%p 상승함. 7년 증가 배수는 의약·바이오 3.8배, 신선식품 1.6배임.</div>
@@ -846,7 +864,7 @@ return w;
   <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 콜드체인 패널, 화주 업종 기준 매출 분류, 2026년 10월 잠정</div>
 </section>
 <section class="slide" data-title="의약·바이오 성장" data-id="pharma">
-  <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">의약·바이오 성장</div>
+  <div class="kick" style="left:calc(80 * var(--u));top:calc(42 * var(--u));">의약·바이오 성장</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
   <div class="head"><h2 class="h" data-hd="title" data-say="pharma">의약·바이오 매출은 7년간 3.8배로 증가함</h2><p class="sub" data-hd="sub" data-say="phSub">의약·바이오 매출과 구분별 7년 증가 배수(조 원, 2019~2026년)</p></div>
@@ -863,7 +881,7 @@ return w;
   <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 콜드체인 패널, 화주 업종 기준 매출 분류, 2026년 10월 잠정</div>
 </section>
 <section class="slide" data-title="공급 입지" data-id="supply">
-  <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">공급 입지</div>
+  <div class="kick" style="left:calc(80 * var(--u));top:calc(42 * var(--u));">공급 입지</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
   <div class="head"><h2 class="h" data-hd="title" data-say="supply">2023년 이후 증가한 창고 용량의 절반이 충청권에 위치함</h2><p class="sub" data-hd="sub">권역별 냉동·냉장 창고 용량과 신규 용량(만 톤, 2023~2026년)</p></div>
@@ -881,7 +899,7 @@ return w;
   <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 냉동·냉장 창고 등록 데이터 정리, 2026년 9월 말 기준</div>
 </section>
 <section class="slide" data-title="성장 흐름" data-id="growth">
-  <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">성장 흐름</div>
+  <div class="kick" style="left:calc(80 * var(--u));top:calc(42 * var(--u));">성장 흐름</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
   <div class="head"><h2 class="h" data-hd="title" data-say="growth">성장률은 2022년 7.9%를 저점으로 9.7%까지 회복함</h2><p class="sub" data-hd="sub">연도별 시장 성장률과 주요 사건(%, 2020~2026년)</p></div>
@@ -892,7 +910,7 @@ return w;
   <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 콜드체인 패널 전년 대비 매출 증가율, 사건은 업계 공시와 보도 정리, 2026년 10월 잠정</div>
 </section>
 <section class="slide" data-title="설비 가동" data-id="util">
-  <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">설비 가동</div>
+  <div class="kick" style="left:calc(80 * var(--u));top:calc(42 * var(--u));">설비 가동</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
   <div class="head"><h2 class="h" data-hd="title" data-say="util">초저온만 가동률 94%로 검토선 90%를 초과함</h2><p class="sub" data-hd="sub">온도대별 창고 가동률(%, 2023년과 2026년)</p></div>
@@ -908,10 +926,10 @@ return w;
   <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 창고 운영사 표본 64곳 월평균 가동률, 2026년 1~9월</div>
 </section>
 <section class="slide" data-title="2030 전망" data-id="forecast">
-  <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">2030 전망</div>
+  <div class="kick" style="left:calc(80 * var(--u));top:calc(42 * var(--u));">2030 전망</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
-  <div class="head"><h2 class="h" data-hd="title" data-say="forecast">2030년 시장은 기준 19.0조 원, 범위 17.5~20.7조 원으로 전망됨</h2><p class="sub" data-hd="sub">2030년 시장 규모 전망과 시나리오 범위(조 원, 2019~2030년)</p></div>
+  <div class="head"><h2 class="h" data-hd="title" data-say="forecast">2030년 시장은 19.0조 원으로 커질 전망임</h2><p class="sub" data-hd="sub">2030년 시장 규모 전망과 시나리오 범위(조 원, 2019~2030년)</p></div>
   <div class="body" data-hd="body">
     <div class="log" style="left:calc(80 * var(--u));top:calc(34 * var(--u));width:calc(330 * var(--u));">
       <div class="log-k">2030년 시장 규모 · 기준</div>
@@ -924,7 +942,7 @@ return w;
   <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 수요 모형 v3, 구분별 2026년 매출에 연 성장률을 복리로 적용, 주홍 층은 두 성장률을 함께 낮추거나 높인 값, 2026년 11월</div>
 </section>
 <section class="slide" data-title="전망 민감도" data-id="sens">
-  <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">전망 민감도</div>
+  <div class="kick" style="left:calc(80 * var(--u));top:calc(42 * var(--u));">전망 민감도</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
   <div class="head"><h2 class="h" data-hd="title" data-say="sens">2030년 전망은 식품 성장률 가정에 따라 가장 크게 변동함</h2><p class="sub" data-hd="sub">성장률 가정별 2030년 시장 규모(조 원, 식품과 의약·바이오)</p></div>
@@ -935,13 +953,13 @@ return w;
     <svg class="ch" data-chart="swing" viewBox="0 0 480 380" style="left:calc(1040 * var(--u));top:calc(10 * var(--u));width:calc(480 * var(--u));height:calc(380 * var(--u));" aria-hidden="true"></svg>
     <p class="note" style="left:calc(1040 * var(--u));top:calc(438 * var(--u));width:calc(480 * var(--u));" data-say="sensNote">의약·바이오는 연 성장률 편차(14~40%)가 커서 가정 폭을 ±4%p로 넓게 설정함. 다만 매출 기반이 3.0조 원으로 작아 변동 폭은 1.4조 원으로 식품의 1.8조 원보다 작음.</p>
   </div>
-  <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 수요 모형 v3, 구분별 2026년 매출(<span data-say="sensBase">의약·바이오 3.0, 식품 9.3, 기타 1.3조 원</span>) 기준, 기타는 연 8% 고정, 2026년 11월. 변동 폭은 반올림 전 값으로 셈해 표의 값끼리 뺀 차와 0.1 다를 수 있음</div>
+  <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 수요 모형 v3, 구분별 2026년 매출(<span data-say="sensBase">의약·바이오 3.0, 식품 9.3, 기타 1.3조 원</span>) 기준, 기타는 연 8% 고정.<br>변동 폭은 반올림 전 값으로 계산해 표에서 뺀 차와 0.1 다를 수 있음(2026년 11월)</div>
 </section>
 <section class="slide closing" data-title="결론과 다음 단계" data-id="close" data-hd-skip>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   <div class="kick" style="left:calc(80 * var(--u));top:calc(130 * var(--u));">결론과 다음 단계</div>
-  <h2 class="close-title" style="left:calc(80 * var(--u));top:calc(164 * var(--u));width:calc(920 * var(--u));"><span data-say="askWhat">초저온 창고 확보</span>에<br><span data-say="askV">180억 원</span><span data-say="askEnd"> 투자를 요청함</span></h2>
-  <p class="cover-sub" style="left:calc(80 * var(--u));top:calc(336 * var(--u));width:calc(860 * var(--u));"><span data-say="uClose">초저온만 가동률 94%로 검토선 90%를 초과함.</span> 요청 금액은 <span data-say="askTerm">2027~2028년 투자</span>분이며 2026년 12월 경영위원회에 상정함. 거점 입지는 권역별 수요를 확인한 뒤 정함.</p>
+  <h2 class="close-title" style="left:calc(80 * var(--u));top:calc(164 * var(--u));width:calc(920 * var(--u));"><span data-say="askWhat">초저온 창고</span> <span data-say="askV">180억 원</span> 투자안의<br><span data-say="askEnd">검토 착수를 요청함</span></h2>
+  <p class="cover-sub" style="left:calc(80 * var(--u));top:calc(336 * var(--u));width:calc(860 * var(--u));"><span data-say="uClose">초저온만 가동률 94%로 검토선 90%를 초과함.</span> 이번에 승인받을 것은 검토 착수임. 180억 원은 <span data-say="askTerm">2027~2028년 투자</span>의 상한 가안이며, 집행은 2027년 2월에 따로 승인받음.</p>
   <div class="evid" style="left:calc(1020 * var(--u));top:calc(136 * var(--u));width:calc(500 * var(--u));">
     <div class="ev"><span class="ev-c"><i data-fill="leadShare" style="--p:22.1"></i></span><span class="ev-v"><span data-say="leadShare">22.1</span><small>%</small></span><span class="ev-k"><span data-say="leadShareK">의약·바이오 비중</span> <span class="pref" data-ref="mix" data-wrap></span></span></div>
     <div class="ev on"><span class="ev-c"><i data-fill="uTop" style="--p:94"></i></span><span class="ev-v"><span data-say="uTop">94</span><small>%</small></span><span class="ev-k"><span data-say="uTopK">초저온 창고 가동률</span> <span class="pref" data-ref="util" data-wrap></span></span></div>
@@ -951,9 +969,9 @@ return w;
   <!-- 그림 "beds", viewBox 1600x360. 스크립트의 CHARTS.beds이 DATA에서 그린다. 배율은 최댓값에서 계산한다 -->
     <svg class="ch" data-chart="beds" data-bleed viewBox="0 0 1600 360" style="left:calc(0 * var(--u));top:calc(540 * var(--u));width:calc(1600 * var(--u));height:calc(360 * var(--u));" aria-hidden="true"></svg>
   <div class="beds" style="left:0;top:calc(544 * var(--u));width:calc(1600 * var(--u));height:calc(276 * var(--u));">
-    <div class="bed"><span class="bed-n">01</span><span class="bed-d">2026.12</span><span class="bed-a">확보 규모, 투자 금액, 회수 기간을 담은 안건을 상정함</span><span class="bed-o">담당: 인프라투자팀</span></div>
+    <div class="bed"><span class="bed-n">01</span><span class="bed-d">2026.12</span><span class="bed-a">경영위원회에서 투자안의 검토 착수를 승인함</span><span class="bed-o">담당: 경영위원회</span></div>
     <div class="bed"><span class="bed-n">02</span><span class="bed-d">2027.01</span><span class="bed-a">권역별 초저온 수요와 거점 후보지를 비교함</span><span class="bed-o">담당: 물류사업부</span></div>
-    <div class="bed"><span class="bed-n">03</span><span class="bed-d">2027.02</span><span class="bed-a">2026년 연간 실적을 반영해 전망 범위를 갱신함</span><span class="bed-o">담당: 전략연구센터 시장분석팀</span></div>
+    <div class="bed"><span class="bed-n">03</span><span class="bed-d">2027.02</span><span class="bed-a">투자 금액, 회수 기간, 나쁜 경우를 담은 투자안을 상정함</span><span class="bed-o">담당: 인프라투자팀</span></div>
   </div>
   <div class="src on-rock" style="left:calc(80 * var(--u));top:calc(862 * var(--u));">문의: 다온 전략연구센터 시장분석팀 · 다음 보고 2027년 2월</div>
 </section>
@@ -995,7 +1013,7 @@ return w;
       market: '콜드체인', cap: '창고 용량', zone: '온도대', util: '가동률', area: '권역',   // 제목과 설명에 들어가는 업종 말
       now: '2026 잠정 시장 규모', from: '2019년', to: '2030 전망', tail: 'P',
       oldYear: '2023년', nowYear: '2026년', oldSum: '2023년 합산', nowSum: '2026년 잠정 합산', own: '그룹사', whole: '시장 전체', fresh: '신규',
-      event: '사건', low: '저점', gain: '저점보다 늘어난 몫', deep: ['깊을수록', '시장이 큼'], limit: '증설 검토선',
+      event: '사건', low: '저점', gain: '저점보다 늘어난 몫', limit: '증설 검토선',
       seen: '관측', ahead: '전망', seenArea: '관측 시장 규모', loArea: '보수 시나리오까지', hi: '낙관', mid: '기준', lo: '보수', range: '전망 구간 2027~2030', axis: '연도',
       rate: '연 성장률', cellOne: '한 칸', cellWide: '이 폭이', cell: '칸의 값: 2030년 시장 규모', swing: '2030년 규모의 변동 폭', standard: '기준 시나리오'
     },
@@ -1037,8 +1055,8 @@ return w;
     ],
     utilLine: 90, // 증설 검토선 %
     utilBad: 'above', // 기준을 넘으면 나쁜 지표는 'above', 못 미치면 나쁜 지표(출석률, 재고 정확도)는 'below'
-    // 마무리 장에서 요청하는 금액. 정해지지 않았으면 value를 null로 둔다
-    ask: { value: 180, unit: '억 원', what: '초저온 창고 확보', term: '2027~2028년 투자' },
+    // 마무리 장에서 검토를 요청하는 투자의 상한 가안. 정해지지 않았으면 value를 null로 둔다
+    ask: { value: 180, unit: '억 원', what: '초저온 창고', term: '2027~2028년 투자' },
     // 전망 모형: 2030년 규모 = Σ 구분별 2026년 매출 × (1 + 연 성장률)^4
     model: {
       base: { pharma: 3.0, food: 9.3, other: 1.3 }, // food = frozen + fresh
@@ -1074,11 +1092,11 @@ const TEXT = {
   say87: '증가한 ', say88: '[이/가] ', say89: '에 위치함.', say90: ' 신규 ', say91: '배임.', say92: ' 용량', say93: ' 신규 용량', say94: '에 미달함', say95: '[을/를] 초과함',
   say96: '{zone}별 {util}[을/를] 비교함', say97: '모든 {zone}의 {util}[이/가] 검토선 ', say98: '이상임', say99: '이하임', say100: '만', say101: '의', say102: ' {util}', say103: '%로 검토선 ',
   say104: '개 {zone}', say105: '의 {util}[이/가] 검토선 ', say106: ' 창고 {util}', say107: '검토선은 자료가 없음.', say108: '{util}[이/가] ', say109: '%를 넘으면 성수기 추가 물량을 수용하기 어려움.',
-  say110: '전망 끝', say111: '전망을 계산할 자료가 부족함', say112: ' 시장은 기준 ', say113: ', 범위 ', say114: '[으로/로] 전망됨', say115: '성장률 가정에 따른 전망의 변동을 계산함', say116: ' 전망은 ',
+  r3: '{0}[은/는] 순증의 {1}, 최근 매출의 {2}[을/를] 차지함', say110: '전망 끝', say111: '전망을 계산할 자료가 부족함', say112: ' 시장은 ', say112b: '[으로/로] 커질 전망임', say113: ', 범위 ', say114: '[으로/로] 전망됨', say115: '성장률 가정에 따른 전망의 변동을 계산함', say116: ' 전망은 ',
   say117: ' 성장률 가정에 따라 가장 크게 변동함', say118: '성장률이나 매출 기반에 빈 값이 있어 변동 폭을 견주지 않음.', say119: '은', say120: '는', say121: '연 성장률 편차(',
   say122: '%)가 커서 가정 폭을 ±', say123: '%p로 넓게 설정함. ', say124: '다만 ', say125: '가정 폭을 ±', say126: '%p로 설정함. ', say127: '매출 기반이 ', say128: '[으로/로] 작아',
   say129: '이고', say130: ' 변동 폭은 ', say131: '보다 작음.', say132: '[과/와] 비슷함.', say133: '기타',
-  ask1: ' 투자를 요청함', ask2: '요청 금액', 
+  ask1: '검토 착수를 요청함', ask2: '상한 가안', 
   // say: 계산해 만든 문장을 통째로 바꿀 때 쓴다. 예: say: { cover: 'Market review' }. 이름은 화면의 data-say 값이다
   gap: ' ', til: '~', lp: ' (', rp: ')', end: '.', dot: ' · ', x1: '×', x2: '', /* 문장을 잇는 부호. 일본어는 gap ''(빈 글자), til '〜', lp '（', rp '）', end '。', dot '・', x1 '', x2 '倍' */
   say: {},
@@ -1260,24 +1278,22 @@ var tame = (v, most) => Math.max(0, Math.min(most, isFinite(v) ? v : 0));
     },
     // 시장 규모: 해마다 지표면(y = 70)에서 판 시추공. 깊이 = 시장 규모, 층 두께 = 구분별 매출. 배율 = 440 ÷ 최댓값. 같은 층을 이어 단면도로 읽는다
     size: function () {
-      var D = DATA, n = D.years.length - 1, gy = 70, k = 440 / peak(D.market.concat(D.seg ? D.years.map(function (y, i) { return BEDS.reduce(function (a, b) { return a + up(D.seg[b.key][i]); }, 0); }) : [])), gap = 680 / (n || 1), w = Math.min(46, gap * 0.46), X = function (i) { return 124 + i * gap; }, s = '', tops = [];
-      var B = D.seg ? BEDS.slice().reverse() : [], known = B.length && D.years.map(function (y, i) { return ok(D.market[i]) && B.every(function (b) { return ok(D.seg[b.key][i]); }); });
-      D.years.forEach(function (yr, i) { // 층마다 [윗선, 아랫선]. 구분별 자료가 없는 해는 전체를 한 층으로 판다
-        var y = gy, v = D.market[i], r = known && known[i] ? B.map(function (b) { var h = up(D.seg[b.key][i]) * k, p = [y, y + h]; y += h; return p; }) : null; tops.push(ok(v) ? r || [[gy, gy + up(v) * k]] : null);
+      var D = DATA, n = D.years.length - 1, by = 512, k = 436 / peak(D.market.concat(D.seg ? D.years.map(function (y, i) { return BEDS.reduce(function (a, b) { return a + up(D.seg[b.key][i]); }, 0); }) : [])), gap = 644 / (n || 1), w = Math.min(46, gap * 0.46), X = function (i) { return 124 + i * gap; }, s = '', tops = [];
+      var B = D.seg ? BEDS : [], known = B.length && D.years.map(function (y, i) { return ok(D.market[i]) && B.every(function (b) { return ok(D.seg[b.key][i]); }); });
+      D.years.forEach(function (yr, i) { // 층마다 [윗선, 아랫선]. 표지와 같이 아래에서 위로 쌓는다. 구분별 자료가 없는 해는 전체를 한 층으로 쌓는다
+        var y = by, v = D.market[i], r = known && known[i] ? B.map(function (b) { var h = up(D.seg[b.key][i]) * k, p = [y - h, y]; y -= h; return p; }) : null; tops.push(ok(v) ? r || [[by - up(v) * k, by]] : null);
       });
-      for (var i = 1; i <= n; i++) if (tops[i] && tops[i - 1] && tops[i].length === tops[i - 1].length) tops[i].forEach(function (p, j) { s += seamTie(tops[i].length > 1 ? B[j].fill : 'b4', X(i - 1) + w, tops[i - 1][j], X(i), p); });
+      for (var i = 1; i <= n; i++) if (tops[i] && tops[i - 1] && tops[i].length === tops[i - 1].length) tops[i].forEach(function (p, j) { s += seamTie(tops[i].length > 1 ? B[j].fill : 'b4', X(i - 1) + w, tops[i - 1][j], X(i), p) + (j === tops[i].length - 1 ? '<line class="tk" x1="' + f1(X(i - 1) + w) + '" y1="' + f1(tops[i - 1][j][0]) + '" x2="' + f1(X(i)) + '" y2="' + f1(p[0]) + '"/>' : ''); });
       D.years.forEach(function (yr, i) {
-        var T = tops[i], v = D.market[i], end = i === n, c = X(i) + w / 2, bot = T ? T[T.length - 1][1] : gy;
-        if (T) s += well(X(i), w, gy, T.map(function (p, j) { return [T.length > 1 ? B[j].fill : 'b4', p[1] - p[0], T.length > 1 ? B[j].tex : 'tx-grain']; }));
-        s += rig(c, gy) + txt('ax', c, 34, name(yr) + (end ? W.tail : ''), 'middle') + txt((i === 0 || end ? 'val big' : 'val') + ' halo', c, bot + 32, amt(v), 'middle');
+        var T = tops[i], v = D.market[i], end = i === n, c = X(i) + w / 2, top = T ? T[T.length - 1][0] : by;
+        if (T) T.forEach(function (p, j) { s += core(T.length > 1 ? B[j].fill : 'b4', X(i), w, p[0], p[1], T.length > 1 ? B[j].tex : 'tx-grain'); });
+        s += txt('ax', c, by + 32, name(yr) + (end ? W.tail : ''), 'middle') + txt((i === 0 || end ? 'val big' : 'val') + ' halo', c, top - 16, amt(v), 'middle');
       });
-      // 층 이름은 마지막 시추공 바로 옆에 적는다
-      if (tops[n] && tops[n].length > 1) { var at = spread(tops[n].map(function (p) { return Math.max(gy + 22, (p[0] + p[1]) / 2); }), 26); B.forEach(function (b, j) { s += '<path class="tk" fill="none" d="M' + f1(X(n) + w) + ' ' + f1((tops[n][j][0] + tops[n][j][1]) / 2) + 'L' + f1(X(n) + w + 14) + ' ' + f1(at[j]) + '"/>' + txt('nm' + (b.lead ? ' vein-t' : ''), X(n) + w + 20, at[j] + 7, b.short || b.name); }); }
-      // 한 칸 = 얼마: 첫 시추공 왼쪽에 눈금을 새기고 첫 칸 하나에 값을 붙인다
-      if (D.market[0] > 0) { var p = pace(peak(D.market), 14), x0 = X(0) - 8; for (var q = 0; q <= D.market[0] + 1e-9; q += p) s += hline('tk', x0 - 7, x0, gy + q * k); s += vline('tk', x0, gy, gy + D.market[0] * k); if (p <= D.market[0]) s += vline('scale', x0 - 4, gy, gy + p * k) + txt('val', x0 - 14, gy + Math.max(26, p * k / 2 + 8), W.cellOne + ' ' + whole(p) + D.unit, 'end'); }
-      // 읽는 방향: 첫 시추공 왼쪽 빈자리에 깊이의 뜻과 아래 화살표를 둔다
-      if (peak(D.market) > 0 && W.deep) { var dy = gy + 96, ax = X(0) - 60; [].concat(W.deep).forEach(function (t, i) { s += txt('nm', X(0) - 22, dy + i * 27, t, 'end'); }); dy += [].concat(W.deep).length * 27 - 10; s += '<path class="edge" d="M' + f1(ax) + ' ' + dy + 'v88m-9 -11l9 12l9 -12"/>'; }
-      return ground(0, 960, gy) + s;
+      // 층 이름은 마지막 기둥 바로 옆에 적는다
+      if (tops[n] && tops[n].length > 1) { var at = spread(tops[n].map(function (p) { return (p[0] + p[1]) / 2; }), 26); B.forEach(function (b, j) { s += '<path class="tk" fill="none" d="M' + f1(X(n) + w) + ' ' + f1((tops[n][j][0] + tops[n][j][1]) / 2) + 'L' + f1(X(n) + w + 14) + ' ' + f1(at[j]) + '"/>' + txt('nm' + (b.lead ? ' vein-t' : ''), X(n) + w + 20, at[j] + 7, b.short || b.name); }); }
+      // 한 칸 = 얼마: 첫 기둥 왼쪽에 눈금을 새기고 맨 아래 칸 하나에 값을 붙인다
+      if (D.market[0] > 0) { var p = pace(peak(D.market), 14), x0 = X(0) - 8; for (var q = 0; q <= D.market[0] + 1e-9; q += p) s += hline('tk', x0 - 7, x0, by - q * k); s += vline('tk', x0, by - D.market[0] * k, by); if (p <= D.market[0]) s += vline('scale', x0 - 4, by - p * k, by) + txt('val', x0 - 14, by - Math.max(12, p * k / 2 - 7), W.cellOne + ' ' + whole(p) + D.unit, 'end'); }
+      return s + hline('axis', 0, 960, by);
     },
     // 점유율 대비: 왼쪽 기둥 이전, 오른쪽 기둥 지금. 배율 = 458 ÷ 두 합계 중 큰 값, 1위가 맨 위
     share: function () {
@@ -1322,7 +1338,9 @@ var tame = (v, most) => Math.max(0, Math.min(most, isFinite(v) ? v : 0));
       var s = layer(L.fill, D.years, zeros(v), v, X, Y, 6), at = function (i) { return i === 0 ? 'start' : i === n ? 'end' : 'middle'; };
       D.years.forEach(function (yr, i) {
         var x = X(yr) + (i === 0 ? 14 : i === n ? -14 : 0), tall = (v[i] || 0) * k > 44;
-        s += vline('cut', X(yr), Y(v[i]), 262) + txt(tall ? 'in big halo-v' : 'val halo', x, tall ? Y(v[i] / 2) + 8 : Y(v[i]) - 10, amt(v[i]) + (ok(v[i]) && (i === n || i === 0) ? D.unit : ''), at(i)) + txt('ax', X(yr), 286, name(yr) + (i === n ? W.tail : ''), at(i));
+        // 숫자가 놓인 높이에서는 연도 선을 끊어 소수점을 가리지 않는다
+        var ty = Y(v[i] / 2) + 8, cutTop = Y(v[i]);
+        s += (tall && i > 0 && i < n ? (ty - 24 > cutTop ? vline('cut', X(yr), cutTop, ty - 24) : '') + vline('cut', X(yr), ty + 10, 262) : vline('cut', X(yr), cutTop, 262)) + txt(tall ? 'in big halo-v' : 'val halo', x, tall ? Y(v[i] / 2) + 8 : Y(v[i]) - 10, amt(v[i]) + (ok(v[i]) && (i === n || i === 0) ? D.unit : ''), at(i)) + txt('ax', X(yr), 286, name(yr) + (i === n ? W.tail : ''), at(i));
       });
       return s + hline('axis', 80, 1520, 262) + (v[0] > 0 && ok(v[n]) ? txt('x4 halo', 72, 150, '×' + n1(v[n] / v[0])) : '');
     },
@@ -1339,14 +1357,13 @@ var tame = (v, most) => Math.max(0, Math.min(most, isFinite(v) ? v : 0));
     },
     // 권역 용량: 권역마다 지표면(y = 66)에서 판 시추공. 맨 위 층 = 신규, 그 아래 = 이전부터 있던 용량. 신규 층이 모두 지표면에서 시작해 두께를 곧장 견준다. 배율 = 420 ÷ 최댓값. 신규가 두꺼운 순서로 세운다
     supply: function () {
-      var gy = 66, G = DATA.regions.slice().sort(function (a, b) { return (up(b[2]) - up(a[2])) || (up(b[1]) - up(a[1])); }), s = '', k = 420 / peak(G.map(function (g) { return g[1]; })), gap = 914 / G.length, w = Math.min(96, gap * 0.52), slim = gap < 120, X = function (i) { return gap * i + (gap - w) / 2; };
+      var gy = 66, G = DATA.regions.slice().sort(function (a, b) { return (up(b[2]) - up(a[2])) || (up(b[1]) - up(a[1])); }), s = '', k = 420 / peak(G.map(function (g) { return g[1]; })), gap = 914 / G.length, w = Math.min(96, gap * 0.45), slim = gap < 120, X = function (i) { return gap * i + (gap - w) / 2; };
       var cut = G.map(function (g) { return ok(g[1]) && ok(g[2]) ? Math.min(up(g[1]), up(g[2])) * k : null; });
-      for (var i = 1; i < G.length; i++) if (cut[i] != null && cut[i - 1] != null) s += seamTie('b4', X(i - 1) + w, [gy, gy + cut[i - 1]], X(i), [gy, gy + cut[i]]) + seamTie('b1', X(i - 1) + w, [gy + cut[i - 1], gy + up(G[i - 1][1]) * k], X(i), [gy + cut[i], gy + up(G[i][1]) * k]);
       G.forEach(function (g, i) {
         var x = X(i), c = x + w / 2, on = g[3], hot = on ? ' vein-t' : '', add = cut[i] || 0, bot = gy + up(g[1]) * k;
         s += well(x, w, gy, [[on ? 'bv' : 'b4', add, on ? '' : 'tx-grain'], ['b1', up(g[1]) * k - add, '']]) + rig(c, gy, on) + txt((slim ? 'val' : 'nm') + hot, c, 30, g[0], 'middle');
-        // 신규 값은 층 안에, 얇으면 층 오른쪽 지표면 바로 아래에
-        s += add > 40 ? txt('in big' + (on ? ' halo-v' : ' halo-d'), c, gy + add / 2 + 9, '+' + whole(g[2]), 'middle') : txt((slim ? 'val' : 'val big') + ' halo' + hot, x + w + 6, gy + Math.max(28, add / 2 + 9), ok(g[2]) ? (g[2] > 0 ? '+' : '') + whole(g[2]) : NIL);
+        // 신규 값은 모두 기둥 오른쪽, 신규 층의 가운데 높이에 적는다. 권역은 이어지는 값이 아니므로 띠로 잇지 않는다
+        s += txt((slim ? 'val' : 'val big') + ' halo' + hot, x + w + 12, gy + Math.max(28, add / 2 + 9), ok(g[2]) ? (g[2] > 0 ? '+' : '') + whole(g[2]) : NIL);
         s += txt('val halo', c, bot + 32, whole(g[1]) + (slim || !ok(g[1]) ? '' : DATA.volume), 'middle');
       });
       return ground(0, 914, gy) + s;
@@ -1391,14 +1408,14 @@ var tame = (v, most) => Math.max(0, Math.min(most, isFinite(v) ? v : 0));
     },
     // 가동률: 온도대마다 지표면(y = 96)에서 판 시추공. 깊이 = 가동률, 배율 = 400 ÷ 100%. 기준선(utilLine) 아래는 기반암이라 기준을 넘은 시추공만 암반에 박힌다
     util: function () {
-      var gy = 96, H = 400, full = Math.max(100, peak([].concat.apply([], DATA.util.map(function (r) { return [r[2], r[3]]; })))), k = H / full, Y = function (p) { return gy + up(p) * k; }, s = '', t = DATA.utilLine, N = DATA.util.length, wide = 1080, gap = 960 / N, w = Math.min(110, gap * (N > 4 ? 0.4 : 0.46)), tight = N > 5;
+      var gy = 96, H = 400, full = Math.max(100, peak([].concat.apply([], DATA.util.map(function (r) { return [r[2], r[3]]; })))), k = H / full, Y = function (p) { return gy + up(p) * k; }, s = '', t = DATA.utilLine, N = DATA.util.length, wide = 1080, gap = 960 / N, w = Math.min(88, gap * (N > 4 ? 0.4 : 0.46)), tight = N > 5;
       s += rect('soil', 0, gy, wide, H); if (ok(t)) s += rect('rock', 0, Y(t), wide, gy + H - Y(t) + 34) + '<rect x="0" y="' + f1(Y(t)) + '" width="' + wide + '" height="' + f1(gy + H - Y(t) + 34) + '" fill="url(#tx-hatch)" opacity=".35"/>';
       s += ground(0, wide, gy);
       DATA.util.forEach(function (r, i) {
         var x = gap * (i + 0.5) - w / 2 + 74, c = x + w / 2, a = r[2], b = r[3], both = ok(a) && ok(b), on = ok(b) && ok(t) && (DATA.utilBad === 'below' ? b < t : b > t), hot = on ? ' vein-t' : '', more = both ? (up(b) - up(a)) * k : 0;
         if (ok(b)) { s += well(x, w, gy, more > 0 ? [['b4', up(a) * k, 'tx-grain'], [on ? 'bv' : 'b2', more, '']] : [[on ? 'bv' : 'b4', up(b) * k, on ? '' : 'tx-grain']]); if (more < -0.2) s += rect('gone', x, Y(b), w, -more); }
         // 이전 깊이 표시
-        if (ok(a)) s += hline('axis', x - 12, x, Y(a)) + txt('lg halo-s', x - 16, Y(a) + (ok(t) && a > t ? -8 : 6) - (ok(t) && Math.abs(a - t) * k < 14 ? 12 : 0), (tight ? '' : W.oldYear + ' ') + whole(a) + '%', 'end');
+        if (ok(a)) s += hline('axis', x - 12, x, Y(a)) + txt(ok(t) && a <= t && (t - a) * k < 14 ? 'lg' : 'lg halo-s', x - 16, Y(a) + (ok(t) && a > t ? -8 - ((a - t) * k < 14 ? 12 : 0) : 6 - (ok(t) ? Math.max(0, 8 - (t - a) * k) : 0)), (tight ? '' : W.oldYear + ' ') + whole(a) + '%', 'end');
         if (Math.abs(more) > 26) s += txt('in big' + (more < 0 ? ' d halo-s' : on ? ' halo-v' : ' d halo-b'), c, (Y(a) + Y(b)) / 2 + 9, signed(b - a, TEXT.pp, whole), 'middle');
         s += txt('nm' + hot, c, 20, r[0], 'middle') + (tight ? '' : txt('ax', c, 42, r[1] || '', 'middle')) + txt('surf-2' + hot, c, 82, whole(b) + (ok(b) ? '%' : ''), 'middle');
       });
@@ -1488,7 +1505,7 @@ var tame = (v, most) => Math.max(0, Math.min(most, isFinite(v) ? v : 0));
     if (D.seg && D.market && L) {
       var v = D.seg[L.key], share = function (a, b) { return ok(quot(a, b)) ? a / b * 100 : null; }, s0 = share(v[0], m0), sn = share(v[n], mn), sr = s0 > 0 ? quot(sn, s0) : null, near = ok(sr) && Math.round(sr) >= 2 && Math.abs(sr - Math.round(sr)) < 0.25 ? (Math.abs(sr - Math.round(sr)) < 0.05 ? '' : TEXT.say42) + Math.round(sr) + TEXT.swing3 : by(sr), N = L.name, ds = less(sn, s0), move = !ok(ds) ? (ok(sn) ? TEXT.say11 : '') : Math.abs(ds) < 0.05 ? TEXT.say8 + yy(0) + TEXT.say12 : TEXT.say8 + (ok(sr) ? yy(0) + TEXT.say13 + near + TEXT.say8 : '') + (ds > 0 ? TEXT.say36 : TEXT.say37), dv = less(v[n], v[0]), times = v[0] > 0 ? quot(v[n], v[0]) : null;
       if (net > 0 && dv > 0) put('summary', TEXT.say43 + A(net) + TEXT.say44 + whole(Math.round(dv / net * 100)) + TEXT.say45 + jo(N, TEXT.say46, TEXT.say47) + TEXT.say48); else put('summary', !ok(net) || !ok(dv) ? TEXT.say49 + N + TEXT.say50 : TEXT.say4 + A(Math.abs(net)) + (net < 0 ? TEXT.say51 : TEXT.say52) + N + TEXT.say53 + A(Math.abs(dv)) + (dv < 0 ? TEXT.say54 : TEXT.say55));
-      put('mix', N + TEXT.say56 + yy(n) + TEXT.gap + pct(sn) + move); put('r3', N + TEXT.say56 + pct(sn) + move); put('mixK', N + phrase(TEXT.say57, name(D.years[n]))); put('leadShare', n1(sn)); put('leadShareK', N + TEXT.say58);
+      put('mix', N + TEXT.say56 + yy(n) + TEXT.gap + pct(sn) + move); put('r3', net > 0 && dv > 0 ? phrase(TEXT.r3, N, whole(Math.round(dv / net * 100)) + '%', pct(sn)) : N + TEXT.say56 + pct(sn) + move); put('mixK', N + phrase(TEXT.say57, name(D.years[n]))); put('leadShare', n1(sn)); put('leadShareK', N + TEXT.say58);
       var rest = BEDS.filter(function (x) { return x !== L && ok(D.seg[x.key][n]) && ok(D.seg[x.key][0]); }).sort(function (x, y) { return D.seg[y.key][n] - D.seg[x.key][n]; })[0], rt = rest && D.seg[rest.key][0] > 0 ? quot(D.seg[rest.key][n], D.seg[rest.key][0]) : null;
       put('mixNote', !ok(ds) ? yy(0) + TEXT.say59 + pct(s0) + TEXT.sep + yy(n) + TEXT.say59 + pct(sn) + TEXT.end : yy(0) + TEXT.gap + pct(s0) + TEXT.say5 + (Math.abs(ds) < 0.05 ? TEXT.say60 : n1(Math.abs(ds)) + TEXT.pp + TEXT.gap + (ds > 0 ? TEXT.say61 : TEXT.say62)) + TEXT.gap + n + (times < 1 ? TEXT.downNote : TEXT.say63) + N + TEXT.gap + n1(times) + (ok(times) ? TEXT.swing3 : '') + (rest ? TEXT.sep + rest.name + TEXT.gap + n1(rt) + (ok(rt) ? TEXT.swing3 : '') : '') + TEXT.say2);
       var row = document.querySelector('[data-rows="mix"]'); if (row) row.innerHTML = BEDS.slice().reverse().sort(function (x, y) { return (y === L) - (x === L); }).filter(function (x, i) { return i < 1 || BEDS.length < 7 || ok(D.seg[x.key][n]) && D.seg[x.key][n] !== 0; }).slice(0, 6).map(function (x) { return '<div class="lr' + (x === L ? ' on' : '') + '"><dt>' + (x.short || x.name) + '</dt><dd>' + A(D.seg[x.key][n]) + '</dd></div>'; }).join('') + ('<div class="lr">' + '<dt>' + TEXT.say64 + '</dt>' + '<dd>') + A(mn) + '</dd></div>';
@@ -1509,7 +1526,7 @@ var tame = (v, most) => Math.max(0, Math.min(most, isFinite(v) ? v : 0));
     }
     if (MODEL) {
       var M = MODEL, e = M.base.length - 1, b1 = M.base[e], l1 = M.lo[e], h1 = M.hi[e], yE = D.labels ? TEXT.say110 : M.years[e] + TEXT.speak1, T = M.tornado, k0 = T[0][4], k1 = T[1] && T[1][4], mm = D.model;
-      put('forecast', !ok(b1) ? TEXT.say111 : yE + TEXT.say112 + A(b1) + (ok(l1) && ok(h1) ? TEXT.say113 + amt(l1) + TEXT.til + A(h1) : '') + TEXT.say114); put('r7', !ok(b1) ? TEXT.say111 : TEXT.grid2 + A(b1) + (ok(l1) && ok(h1) ? TEXT.say113 + amt(l1) + TEXT.til + A(h1) : '') + TEXT.say114); put('fMid', amt(b1)); put('fMidU', A(b1)); put('fHi', A(h1)); put('fLo', A(l1)); put('fRate', pct(M.cagr));
+      put('forecast', !ok(b1) ? TEXT.say111 : yE + TEXT.say112 + A(b1) + (b1 > M.base[0] ? TEXT.say112b : TEXT.say114)); put('r7', !ok(b1) ? TEXT.say111 : TEXT.grid2 + A(b1) + (ok(l1) && ok(h1) ? TEXT.say113 + amt(l1) + TEXT.til + A(h1) : '') + TEXT.say114); put('fMid', amt(b1)); put('fMidU', A(b1)); put('fHi', A(h1)); put('fLo', A(l1)); put('fRate', pct(M.cagr));
       put('sens', !T.every(function (x) { return ok(x[1]) && ok(x[2]); }) ? TEXT.say115 : yE + TEXT.say116 + mm.names[k0] + TEXT.say117);
       if (k1) {
         var w0 = less(T[0][2], T[0][1]), w1 = less(T[1][2], T[1][1]), ser = D.seg && D.seg[k1], gr = ser ? ser.slice(1).map(function (x, i) { return ser[i] > 0 && ok(x) ? (x / ser[i] - 1) * 100 : null; }).filter(ok) : [], wide = mm.swing[k1] > mm.swing[k0] && gr.length, small = mm.base[k1] < mm.base[k0];
@@ -1936,8 +1953,34 @@ g.setAttribute('aria-label', (title ? title + '. ' : '') + window.slWord.chart +
 });
 }
 W.addEventListener('load', function () { setTimeout(name, 0); });
-function fitTitles() {
+function lift(s, h, S, first) {
+if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+while (w.nextNode()) {
+if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+r.selectNodeContents(w.currentNode);
+var b = r.getBoundingClientRect();
+if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+}
+var up = Math.min(box(h).top - top, S.width * 0.024);
+if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+}
+function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+function hits(s, h) {
+var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+if (u && u.textContent.trim()) a.push(box(u));
+while (w.nextNode()) {
+var n = w.currentNode, p = n.parentElement;
+if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+r.selectNodeContents(n);
+var b = r.getBoundingClientRect();
+if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+}
+return false;
+}
 function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+function fitTitles() {
+var low = 1, all = [];
 slides().forEach(function (s) {
 if (s.hasAttribute('data-hd-skip')) return;
 var h = s.querySelector('[data-hd="title"]');
@@ -1946,21 +1989,29 @@ var under = [s.querySelector('[data-hd="sub"]'), s.querySelector('[data-hd="body
 return e && e.getClientRects().length && e.textContent.trim();
 })[0];
 var S = s.getBoundingClientRect(), W = S.width;
-['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
 var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
 function bad() {
 var b = box(h);
 if (b.right > S.right - pad + 2) return true;
+if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+if (b.height > first.height * 1.5 && hits(s, h)) return true;
 return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
 }
 if (!bad()) return;
 var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
 h.style.whiteSpace = 'normal';
 h.style.lineHeight = '1.2';
+h.style.setProperty('text-wrap', 'balance');
 h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+if (bad()) h.style.lineHeight = '1.14';
+if (bad()) lift(s, h, S, first);
 while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+if (k < 1) low = Math.min(low, k);
 });
+if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
 }
 function tidy() { try { fitTitles(); name(); } catch (e) {} }
 if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

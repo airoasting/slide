@@ -7,7 +7,7 @@
 <title>중장기 사업 전략 보고</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
-:root{--paper:#F2F1EC;--ink:#1F2523;--mute:#5A615D;--line:#C9C8BF;--ground:#E3E2DA;--hot:#D9472B;--hot-ink:#B33519;--sage:#C6D3BC;--sand:#EDD29B;--night:#1F2523}
+:root{--paper:#F2F1EC;--ink:#1F2523;--mute:#5A615D;--line:#C9C8BF;--ground:#E3E2DA;--hot:#D9472B;--hot-ink:#A12C13;--sage:#C6D3BC;--sand:#EDD29B;--night:#1F2523}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:'Pretendard Variable',Pretendard, SL Malgun,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;word-break:keep-all;color:var(--ink)}
@@ -26,8 +26,8 @@ svg text{font-family:inherit;fill:currentColor}
 .hd p{margin-top:1.1cqh;font-size:1.5cqw;line-height:1.45;font-weight:600;color:var(--mute)}
 .dark .hd p{color:#BDC2BB}
 .body{position:absolute;left:5cqw;right:5cqw;top:22.6cqh;bottom:11cqh}
-.foot{position:absolute;left:5cqw;right:5cqw;bottom:4cqh;display:flex;justify-content:space-between;gap:3cqw;font-size:.92cqw;line-height:1.45;color:var(--mute)}
-.foot b{font-size:1.02cqw;font-weight:700;white-space:nowrap;padding-right:9cqw}
+.foot{position:absolute;left:5cqw;right:5cqw;bottom:4cqh;display:flex;justify-content:space-between;gap:3cqw;font-size:1.0625cqw;line-height:1.45;color:var(--mute)}
+.foot b{font-size:1.0625cqw;font-weight:700;white-space:nowrap}
 .dark .foot{color:#BDC2BB}
 .two{display:grid;gap:3cqw}
 /* 건물 면: 왼쪽 면, 오른쪽 면, 지붕 순. 지금 = 회색, 결론 = 주황, 땅속 = 투자, 점선 = 매각이나 필요 수준 */
@@ -36,31 +36,46 @@ svg text{font-family:inherit;fill:currentColor}
 .d-l{fill:#4C5551}.d-r{fill:#2F3734}.d-t{fill:#6C7570}
 .fl2{stroke:#fff;stroke-width:3.4;fill:none}.fl{stroke:#fff;stroke-opacity:.55;stroke-width:1.3;fill:none}
 .ghost{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-dasharray:6 6}.dark .ghost{stroke:#C9CEC7}
-.need{fill:none;stroke:var(--hot);stroke-width:2;stroke-dasharray:7 6}
+.cutline{stroke:#fff;stroke-width:3;stroke-dasharray:6 5;fill:none}.need{fill:none;stroke:var(--hot);stroke-width:2;stroke-dasharray:7 6}
 .plot{fill:var(--ground)}.plot-hot{fill:#F3CFC2}.plot-sage{fill:var(--sage)}.plot-sand{fill:var(--sand)}.dark .plot{fill:#38413D}.dark .plot-hot{fill:#5E3A30}
 .rule{stroke:var(--line);stroke-width:1.6;fill:none}.base{stroke:var(--ink);stroke-width:3;fill:none}.hotline{stroke:var(--hot);stroke-width:3.4;fill:none}.badline{stroke:var(--mute);stroke-width:3;stroke-dasharray:9 7;fill:none}
-.t{font-size:20px;font-weight:600}.s{font-size:17px;font-weight:500;fill:var(--mute)}.h{font-size:24px;font-weight:700;letter-spacing:-.02em}.v{font-size:38px;font-weight:800;letter-spacing:-.045em}.g{font-size:64px;font-weight:800;letter-spacing:-.055em}
+.t{font-size:20px;font-weight:600}.s{font-size:20px;font-weight:500;fill:var(--mute)}.n{font-size:20px;font-weight:600}.h{font-size:24px;font-weight:700;letter-spacing:-.02em}.v{font-size:38px;font-weight:800;letter-spacing:-.045em}.g{font-size:64px;font-weight:800;letter-spacing:-.055em}
 .dark .s{fill:#BDC2BB}.dark .t,.dark .h,.dark .v{fill:#F2F1EC}
 .ho{fill:var(--hot-ink)}.dark .ho{fill:#F58F75}
 .col{display:flex;flex-direction:column;justify-content:center}
 .lst{border-top:4px solid var(--ink)}
-.lst li{padding:1.7cqh 0;border-bottom:1.5px solid var(--line);font-size:1.2cqw;line-height:1.55;font-weight:500}
+.lst li{padding:1.7cqh 0;border-bottom:1.5px solid var(--line);font-size:1.25cqw;line-height:1.55;font-weight:500}
 .lst b{display:block;font-size:2.4cqw;line-height:1.2;font-weight:800;letter-spacing:-.045em}.lst .key b{color:var(--hot-ink)}
 .stage{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw}
-.stage div{border-top:4px solid var(--ink);padding-top:1.4cqh;font-size:1.18cqw;line-height:1.6;font-weight:500}.stage div:last-child{border-top-color:var(--hot)}
+.stage div{border-top:4px solid var(--ink);padding-top:1.4cqh;font-size:1.25cqw;line-height:1.6;font-weight:500}.stage div:last-child{border-top-color:var(--hot)}
 .stage b{display:block;font-size:1.5cqw;line-height:1.45;font-weight:700}
 .ask{border-top:4px solid var(--hot)}
-.ask li{display:grid;grid-template-columns:6cqw 1fr;gap:1.4cqw;padding:2cqh 0;border-bottom:1.5px solid #48514C;font-size:1.2cqw;line-height:1.6;font-weight:500}
+.ask li{display:grid;grid-template-columns:6cqw 1fr;gap:1.4cqw;padding:2cqh 0;border-bottom:1.5px solid #48514C;font-size:1.25cqw;line-height:1.6;font-weight:500}
 .ask b{font-size:1.5cqw;font-weight:800;color:#F58F75}.ask strong{display:block;font-size:1.6cqw;line-height:1.4;font-weight:700}
 /* 표지 */
 .full{position:absolute;inset:0}
 .co{position:absolute;left:5cqw;top:7cqh;width:30cqw;font-size:1.35cqw;line-height:1.45;font-weight:700}
 .cv h1{position:absolute;left:5cqw;top:22cqh;font-size:5.6cqw;line-height:1.1;font-weight:800;letter-spacing:-.06em}
 .cv .lead{position:absolute;left:5cqw;top:47cqh;width:25cqw;font-size:1.45cqw;line-height:1.65;font-weight:500}
-.cv .meta{position:absolute;left:5cqw;bottom:7cqh;font-size:1.1cqw;line-height:1.75;font-weight:500;color:var(--mute)}
+.cv .meta{position:absolute;left:5cqw;bottom:7cqh;font-size:1.25cqw;line-height:1.75;font-weight:500;color:var(--mute)}
 svg .halo{paint-order:stroke;stroke:var(--paper);stroke-width:6px;stroke-linejoin:round}
 </style>
 <style id="sl-169">
+  /* 긴 제목은 옆으로 밀지 않고 두 줄로 접는다(fitTitles). */
+  [data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+  /* 한자와 가나는 한글 자간을 쓰면 빽빽하다. */
+  :root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+  /* 휴대전화를 세로로 들고 열면 돌려 보라고 한 번 알린다. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+    html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+    html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+    html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+  }
+  @keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @media print { html::after { display: none !important; } }
+  /* 여러 줄 글의 끝줄에 한 낱말만 남지 않게 한다. */
+  .sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
   /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
@@ -149,7 +164,7 @@ window.slWord = (function () {
 <div class="full"><svg id="c-cover" viewBox="0 0 1600 900"></svg></div>
 <p class="co">도담머티리얼즈</p>
 <h1 data-room="32">2030<br>전략 지도</h1>
-<p class="lead">실란트를 매각하고 2차전지와 반도체에 투자해 2030년 매출 1조 2,000억 원을 목표로 함.</p>
+<p class="lead">실란트를 매각하고<br>2차전지와 반도체에 투자해<br>2030년 매출 1조 2,000억 원 목표</p>
 <p class="meta">임원 전략 회의, 2026년 12월 18일<br>전략기획실</p>
 </section>
 <section class="slide " data-id="decide">
@@ -194,7 +209,7 @@ window.slWord = (function () {
 </section>
 <section class="slide " data-id="road">
 <header class="hd"><h2 data-hd="title">실란트는 2028년에 매각하고 증설 공장은 2028년부터 가동함</h2><p data-hd="sub">연도별 매출 구성과 단계별 실행 과제(2026~2030년 계획)</p></header>
-<div class="body" data-hd="body"><div style="position:absolute;left:0;right:0;top:0;height:69%"><svg id="c-road" viewBox="0 0 1440 410"></svg></div><div class="stage"><div><b>2027년, 정비</b>상반기에 매각 자문을 시작하고 하반기에 오창 증설 공장을 착공함</div><div><b>2028~2029년, 확장</b>오창 2라인과 평택 정제 설비를 가동하고 고객 인증 3건을 통과함</div><div><b>2030년, 전환</b>성장 구역 매출 비중을 36%에서 54%로 높임</div></div></div>
+<div class="body" data-hd="body"><div style="position:absolute;left:0;right:0;top:0;height:78%"><svg id="c-road" viewBox="0 0 1440 465"></svg></div><div class="stage"><div><b>2027년, 정비</b>상반기 매각 자문 시작, 하반기 오창 증설 공장 착공</div><div><b>2028~2029년, 확장</b>오창 2라인과 평택 정제 설비 가동, 고객 인증 3건 통과</div><div><b>2030년, 전환</b>성장 구역 매출 비중 36%에서 54%로 상승</div></div></div>
 <footer class="foot"><span>출처: 전략기획실 2030 실행 계획안(2026.12). 2027년 이후는 모두 계획임</span><b>도담머티리얼즈 2030 전략 지도</b></footer>
 </section>
 <section class="slide dark" data-id="close" data-hd-skip>
@@ -234,15 +249,17 @@ const ok = v => v !== null && v !== undefined && v !== '' && Number.isFinite(+v)
 const ends = (s, a, b) => { const c = s.replace(/[^\p{L}\p{N}%]+$/u, '').slice(-1), t = c >= '\uAC00' && c <= '\uD7A3' ? (c.charCodeAt(0) - 0xAC00) % 28 : /\d/.test(c) ? [21, 8, 0, 16, 0, 0, 1, 8, 8, 0][+c] : /[lr]/i.test(c) ? 8 : /[mn]/i.test(c) ? 4 : 0; return !t || (t === 8 && a.length > b.length) ? b : a; };
 const speak = (k, v = {}) => String(DATA.words[k] ?? k).replace(/\{(\w+)(?::([^/}]*)\/([^}]*))?\}/g, (_, n, a, b) => { const s = String(v[n] ?? ''); return s + (a === undefined ? '' : ends(s, a, b)); });
 /* 소수는 입력한 자리까지 그대로 보인다. 나눗셈으로 얻은 값만 자릿수 d를 따로 준다 */
-const num = (v, d = 6) => ok(v) ? Number(v).toLocaleString('ko-KR', { maximumFractionDigits: d }).replace('-', '−') : speak('none');
+/* 한 그림의 소수 자리는 가장 긴 값에 맞춘다(5와 4.2가 있으면 5.0과 4.2). m이 그 자릿수다 */
+const places = a => Math.max(0, ...a.filter(ok).map(v => (String(v).split('.')[1] || '').length));
+const num = (v, d = 6, m = 0) => ok(v) ? Number(v).toLocaleString('ko-KR', { minimumFractionDigits: m, maximumFractionDigits: Math.max(d, m) }).replace('-', '−') : speak('none');
 const signed = (v, d = 6) => !ok(v) ? speak('none') : +(+v).toFixed(d) === 0 ? speak('same') : (v > 0 ? '+' : '') + num(v, d);
 /* 빈 값(null)은 0이 아니다. 층을 쌓지 않고 단위 없이 '자료 없음'으로 적는다. 합계는 아는 값만 더하고, 비율은 모두 알 때만 낸다 */
-const amt = (v, u) => ok(v) ? frontUnit(num(v) + u) : speak('none'), known = a => a.length > 0 && a.every(ok), total = a => a.some(ok) ? sum(a) : null;
+const amt = (v, u, m = 0) => ok(v) ? /^억/.test(u) && v >= 1e4 && Number.isInteger(v) ? `${num(Math.floor(v / 1e4))}조${v % 1e4 ? ' ' + num(v % 1e4) + u : u.slice(1)}` : frontUnit(num(v, 6, m) + u) : speak('none'), known = a => a.length > 0 && a.every(ok), total = a => a.some(ok) ? sum(a) : null;
 const withUnit = (s, u) => s === speak('none') || s === speak('same') ? s : s + u;
 const sum = a => a.reduce((p, c) => p + (ok(c) ? +c : 0), 0);
 const top = (a, floor = 1) => Math.max(floor, ...a.filter(ok).map(Number));
 /* room을 주면 그 폭에 들어가도록 글자를 줄인다. 15보다 작아지지 않는다 */
-const SIZE = { g: 64, v: 38, h: 24, t: 20, s: 17 };
+const SIZE = { g: 64, v: 38, h: 24, t: 20, s: 20, n: 20 };
 /* 글자의 실제 폭을 재서 이름표 자리를 정한다. 글꼴이 늦게 오면 다 온 뒤에 다시 그린다 */
 const pen = document.createElement('canvas').getContext('2d'), faces = {}, face = cls => { const k = cls.split(' ')[0]; if (faces[k]) return faces[k]; const n = document.createElementNS('http://www.w3.org/2000/svg', 'text'), host = document.querySelector('.slide svg'); n.setAttribute('class', k); host.append(n); const s = getComputedStyle(n), z = SIZE[k] || 20; faces[k] = { n: /tabular/.test(s.fontVariantNumeric), w: s.fontWeight, f: s.fontFamily, g: (parseFloat(s.letterSpacing) || 0) / z }; n.remove(); return faces[k]; };
 const span = (s, cls = 't', z = SIZE[cls.split(' ')[0]] || 20) => { const o = face(cls), q = String(s ?? '').replace(/&\w+;/g, 'W').replace(/\d/g, o.n ? '0' : '$&'); pen.font = `${o.w} ${z}px ${o.f}`; return pen.measureText(q).width + q.length * o.g * z; };
@@ -266,8 +283,8 @@ function show(id, d, make) {
    zones를 표지와 2, 3, 4, 8, 9, 11장이 함께 쓰므로 매출과 투자를 고치면 모든 건물이 같이 바뀐다. */
 const DATA = {
   /* 그림 안에 코드가 적는 말. 다른 언어로 만들 때 여기를 함께 바꾼다 */
-  words: { pre: '$£€¥', sep: ', ', none: '자료 없음', same: '같음', skip: '(빈 칸 제외)', pair: '{a}에서 {b}', half: '지금 {a}, 목표 {b}', off: '성장률이나 역량 자료 없음: {list}', spot: '{x}%, {y}점', year: '{y}년', nth: '{y}년째', noOwn: '자사 몫 자료 없음', noInvest: '투자 자료 없음: {list}', more: '{list} 외 {n}곳', cutAt: '{y} 금액 자료 없음, 그 앞 해까지만 그림', back: '{y} 회수', never: '기간 안에 회수 못 함', deepBack: '최대 {v}까지 줄었다가 회수함', deep: '최대 {v}까지 줄어듦' },
-  per: 100, unit: '억 원', short: '억', now: '2026년', goal: '2030년',
+  words: { pre: '$£€¥', sep: ', ', none: '자료 없음', same: '같음', skip: '(빈 칸 제외)', pair: '{a}에서 {b}', half: '지금 {a}, 목표 {b}', off: '성장률이나 역량 자료 없음: {list}', spot: '{x}%, {y}점', share: '{p}%, {k}', year: '{y}년', nth: '{y}년째', noOwn: '자사 몫 자료 없음', noInvest: '투자 자료 없음: {list}', more: '{list} 외 {n}곳', cutAt: '{y} 금액 자료 없음, 그 앞 해까지만 그림', back: '{y} 회수', never: '기간 안에 회수 못 함', deep: '최대 {v}까지 줄어듦' },
+  per: 100, unit: '억 원', short: '억 원', now: '2026년', goal: '2030년',
   zones: [
     { key: 'coat', name: '산업용 코팅', kind: '성숙', plot: 'plot-sage', now: 4200, next: 4500, invest: 1500, margin: 9, growth: 2, power: 4.4 },
     { key: 'cell', name: '2차전지 소재', kind: '성장', plot: 'plot-hot', now: 1800, next: 4500, invest: 4500, margin: 14, growth: 18, power: 3.6, hot: 1 },
@@ -280,13 +297,13 @@ const DATA = {
     rows: [{ zone: 'cell', invest: 2100, big: '2,100억 원', name: '오창 증설 1차 투자', word: ['2차전지 매출을 2030년까지', '2,700억 원 늘리는 첫 투자임'] }, { zone: 'seal', gone: 1, big: '600억 원', name: '실란트 사업 매각', word: ['시장이 해마다 3% 줄어', '2028년까지 매각을 마침'] }, { zone: 'semi', add: 900, big: '20명', name: '고객 인증 전담조직', word: ['반도체 매출을 900억 원', '늘리는 데 필요한 조직임'] }] },
   nowView: { say: '산업용 코팅 4,200억 원이 전체 매출 8,000억 원의 52.5%임', key: '한 층 = 매출 {p}억 원, 굵은 선 = {q}억 원마다, 바닥 색 = 사업 성격', hot: 'coat', total: '합계 {t}억 원' },
   where: { say: '2차전지와 반도체가 성장률 10% 이상이면서 역량을 갖춘 구역임', x: ['시장 성장률(%)', -5, 25, 5], y: ['자사 역량(점)', 1, 5, 1], from: 10, area: '연 10% 넘게 성장하는 시장', key: '한 층 = 매출 {p}억 원' },
-  rival: { say: '2차전지는 4.2% 대 18%, 반도체는 5% 대 31%로 선두와 차이가 큼', key: '한 층 = 점유율 {p}%p. 왼쪽 자사, 오른쪽 상대 회사', per: 1, rows: [['산업용 코팅', 21, 15, '자사가 1.4배'], ['2차전지 소재', 4.2, 18, '선두가 4.3배', 1], ['반도체 케미컬', 5, 31, '선두가 6.2배', 1], ['친환경 포장재', 5, 12, '선두가 2.4배'], ['건축용 실란트', 6, 20, '선두가 3.3배']] },
-  battery: { say: '시장이 4.3조 원에서 8.3조 원으로 커지고 자사 점유율은 4.2%에서 5.4%로 올라야 함', key: '건물 하나 = 시장 전체, 한 층 = {p}조 원', zoom: '자사 몫만 {k}배로 확대', ownUnit: ['억', 10000], per: 0.1, unit: '조', rows: [['2024', 3.1], ['2025', 3.6], ['2026', 4.3, 0.18, '점유율 4.2%'], ['2027', 5], ['2028', 5.9], ['2029', 7], ['2030', 8.3, 0.45, '점유율 5.4%']], from: 3, plan: '전망' },
+  rival: { say: '2차전지는 4.2% 대 18.0%, 반도체는 5.0% 대 31.0%로 선두와 차이가 큼', key: '한 층 = 점유율 {p}%p. 왼쪽 자사, 오른쪽 상대 회사', per: 1, rows: [['산업용 코팅', 21, 15, '자사가 1.4배'], ['2차전지 소재', 4.2, 18, '선두가 4.3배', 1], ['반도체 케미컬', 5, 31, '선두가 6.2배', 1], ['친환경 포장재', 5, 12, '선두가 2.4배'], ['건축용 실란트', 6, 20, '선두가 3.3배']] },
+  battery: { say: '시장이 4.3조 원에서 8.3조 원으로 커지고 자사 점유율은 4.2%에서 5.4%로 올라야 함', key: '건물 하나 = 시장 전체, 한 층 = {p}조 원', zoom: '자사 몫만 {k}배로 확대', ownUnit: ['억 원', 10000], per: 0.1, unit: '조 원', rows: [['2024', 3.1], ['2025', 3.6], ['2026', 4.3, 0.18, '점유율 4.2%'], ['2027', 5], ['2028', 5.9], ['2029', 7], ['2030', 8.3, 0.45, '점유율 5.4%']], from: 3, plan: '전망' },
   gap: { say: '고객 인증 1.8점을 4.5점까지 올려야 해서 공백이 가장 큼', key: '한 층 = {p}점. 회색은 현재, 점선 층은 2029년까지 채울 몫', per: 1, full: 5, unit: '점', hot: '고객 인증', rows: [['고객 인증', 1.8, 4.5], ['초고순도 정제', 2.8, 4.6], ['품질 데이터 추적', 2.6, 4.2], ['클린룸 양산', 3.2, 4.4], ['기술 영업', 3.6, 4.2]] },
   path: { say: '2차전지 2,700억 원과 반도체 900억 원이 증가분 4,600억 원의 78%임', key: '한 층 = 매출 {p}억 원. 주황은 늘릴 몫, 점선은 매각할 몫' },
   invest: { say: '누적 현금은 2030년에 7,450억 원까지 줄었다가 2034년에 회수를 마침', key: '한 층 = {p}억 원. 땅속은 투자, 땅 위는 매출 증가', words: ['투자', '매출 증가', '이익률'], start: 2027, spend: [2600, 3000, 2700, 1700, 0, 0, 0, 0, 0, 0], earn: [0, 250, 800, 1500, 1900, 2100, 2200, 2200, 2200, 2200], rate: 9, bad: 20,
-    title: '누적 현금(억 원)', names: ['기준 전망', '영업현금이 20% 적을 때'], facts: ['순현재가치(NPV)', '회수 시점'] },
-  road: { say: '실란트가 2029년에 사라지고 2차전지와 반도체가 해마다 높아짐', key: '한 층 = 매출 {p}억 원. 왼쪽부터 코팅, 2차전지, 반도체, 포장재, 실란트', rows: [['2026년', [4200, 1800, 1100, 300, 600]], ['2027년', [4200, 2000, 1200, 300, 600]], ['2028년', [4300, 2700, 1400, 400, 300]], ['2029년', [4400, 3600, 1700, 700, 0]], ['2030년', [4500, 4500, 2000, 1000, 0]]] },
+    title: '누적 현금. 한 층 = {p}억 원, 땅속은 아직 회수하지 못한 몫', names: ['기준 전망', '점선 = 영업현금이 20% 적을 때'], facts: ['순현재가치(NPV)', '회수 시점'] },
+  road: { say: '실란트가 2029년에 사라지고 2차전지와 반도체가 해마다 높아짐', key: '한 층 = 매출 {p}억 원. 건물 순서는 해마다 같음(매출 단위 억 원)', names: ['코팅', '전지', '반도체', '포장재', '실란트'], rows: [['2026년', [4200, 1800, 1100, 300, 600]], ['2027년', [4200, 2000, 1200, 300, 600]], ['2028년', [4300, 2700, 1400, 400, 300]], ['2029년', [4400, 3600, 1700, 700, 0]], ['2030년', [4500, 4500, 2000, 1000, 0]]] },
   close: { say: '성장 구역 매출 비중이 2026년 36%에서 2030년 54%로 높아지는 목표임', key: '한 층 = 매출 {p}억 원', names: ['지금', '2030년 목표'], word: '성장 구역 {s}%' }
 };
 /* 다른 언어. 한국어 덱에서는 아무것도 바꾸지 않는다. frontUnit은 단위 앞에 적은 화폐 기호(words.pre)를 숫자 앞으로 옮긴다(1,200과 '$M'은 $1,200M). wordsOf는 띄어 쓰지 않는 일본어와 중국어를 낱말로 나누고, rateOf는 글자 수로 세는 폭을 언어에 맞춘다 */
@@ -329,8 +346,8 @@ if (zones.length) paint('c-cover', DATA.cover, (c, W, H) => {
 });
 
 paint('c-decide', DATA.decide, (c, W, H) => {
-  const rows = c.rows.filter(r => zone(r.zone)), cw = W / Math.max(1, rows.length), p = step(DATA.per, rows.flatMap(r => [pos(zone(r.zone).now) + pos(r.add) + pos(r.invest)]), 60), u = Math.min(6.6, 300 / Math.max(1, (top(rows.map(r => pos(zone(r.zone).now) + pos(r.add)), 0) + top(rows.map(r => pos(r.invest)), 0)) / p)), y = 40 + 62 + u * top(rows.map(r => (pos(zone(r.zone).now) + pos(r.add)) / p)), w = Math.min(74, cw * .17);
-  return rows.map((r, i) => { const z = zone(r.zone), x = cw * i + w * 1.4, n = pos(z.now) / p, tx = cw * i + w * 3; return (r.invest ? block(x, y, w, -r.invest / p, 0, u, 'h') : '') + plot(x, y, w, z.plot) + (!ok(z.now) ? '' : r.gone ? block(x, y, w, 0, n, u, 'ghost') : block(x, y, w, 0, n, u, 'a')) + (r.add && ok(z.now) ? block(x, y, w, n, n + r.add / p, u, 'h') : '') + text(tx, y - 20, z.name, 't', 'start', cw - w * 3 - 10) + text(tx, y + 8, amt(z.now, DATA.unit), 's') + (i ? '' : text(tx, y + 38, keyOf(c, p), 's', 'start', cw - w * 3 - 10)) + (r.invest ? text(tx, y + 78, c.invest, 't ho') : '') +
+  const rows = c.rows.filter(r => zone(r.zone)), cw = W / Math.max(1, rows.length), p = step(DATA.per, rows.flatMap(r => [pos(zone(r.zone).now) + pos(r.add) + pos(r.invest)]), 60), u = Math.min(20, 216 / Math.max(1, top(rows.map(r => pos(zone(r.zone).now) + pos(r.add)), 0) / p), 284 / Math.max(1, (top(rows.map(r => pos(zone(r.zone).now) + pos(r.add)), 0) + top(rows.map(r => pos(r.invest)), 0)) / p)), y = 40 + 62 + u * top(rows.map(r => (pos(zone(r.zone).now) + pos(r.add)) / p)), w = Math.min(74, cw * .17);
+  return rows.map((r, i) => { const z = zone(r.zone), x = cw * i + w * 1.4, n = pos(z.now) / p, tx = cw * i + w * 3; const under = r.invest ? block(x, y, w, -r.invest / p, 0, u, 'h') : '', thin = r.invest / p * u < w * .17 + 14; /* 투자가 작으면 바닥판에 가리므로 판 위에 그린다 */ return (thin ? '' : under) + plot(x, y, w, z.plot) + (thin ? under : '') + (!ok(z.now) ? '' : r.gone ? block(x, y, w, 0, n, u, 'ghost') : block(x, y, w, 0, n, u, 'a')) + (r.add && ok(z.now) ? block(x, y, w, n, n + r.add / p, u, 'h') : '') + text(tx, y - 20, z.name, 't', 'start', cw - w * 3 - 10) + text(tx, y + 8, amt(z.now, DATA.unit), 's') + (i ? '' : text(tx, y + 38, keyOf(c, p), 's', 'start', cw - w * 3 - 10)) + (r.invest ? text(tx, y + 78, c.invest, 't ho') : '') +
     line(cw * i, 418, cw * (i + 1) - 40, 418, 'base') + text(cw * i, 474, r.big, 'v ho', 'start', cw - 24) + text(cw * i, 510, r.name, 'h', 'start', cw - 24) + r.word.map((q, k) => text(cw * i, 544 + k * 28, q, 't', 'start', cw - 16)).join(''); }).join('');
 });
 
@@ -339,7 +356,7 @@ if (zones.length) paint('c-now', DATA.nowView, (c, W, H) => {
   u = Math.min(9.4, (y - w - 44) / Math.max(1, top(zones.map(z => z.now)) / p));
   /* 오른쪽 끝 건물이 높으면 합계를 왼쪽에 적고, 양쪽이 다 높으면 건물을 낮춘다 */
   const high = z => y - w - pos(z.now) / p * u < 78, left = high(zones.at(-1)) && !high(zones[0]); if (high(zones.at(-1)) && high(zones[0])) u = (y - w - 84) / Math.max(1, top(zones.map(z => z.now)) / p);
-  return zones.map((z, i) => { const x = cw * (i + .5), hot = z.key === c.hot; return plot(x, y, w, z.plot) + block(x, y, w, 0, pos(z.now) / p, u, hot ? 'h' : 'a', 'fl2') + text(x, y + 66, z.name, nm(z, cw, 'h'), 'middle', cw - 8) + text(x, y + 106, amt(z.now, U), (ok(z.now) ? 'v' : 'h') + (hot ? ' ho' : ''), 'middle', cw - 8) + text(x, y + 134, full ? `${num(z.now / t * 100, 1)}%, ${z.kind}` : z.kind, 't', 'middle', cw - 8); }).join('') + text(left ? 0 : W, 20, keyOf(c, p), 't', left ? 'start' : 'end') + text(left ? 0 : W, 60, c.total.replace(ok(t) ? '{t}' : /\{t\}.*/, num(t)) + (ok(t) && !known(zones.map(z => z.now)) ? skip : ''), 'h', left ? 'start' : 'end');
+  return zones.map((z, i) => { const x = cw * (i + .5), hot = z.key === c.hot; return plot(x, y, w, z.plot) + block(x, y, w, 0, pos(z.now) / p, u, hot ? 'h' : 'a', 'fl2') + text(x, y + 66, z.name, nm(z, cw, 'h'), 'middle', cw - 8) + text(x, y + 106, amt(z.now, U), (ok(z.now) ? 'v' : 'h') + (hot ? ' ho' : ''), 'middle', cw - 8) + text(x, y + 134, full ? speak('share', { p: num(z.now / t * 100, 1, 1), k: z.kind }) : z.kind, 't', 'middle', cw - 8); }).join('') + text(left ? 0 : W, 20, keyOf(c, p), 't', left ? 'start' : 'end') + text(left ? 0 : W, 60, c.total.replace(ok(t) ? '{t}' : /\{t\}.*/, num(t)) + (ok(t) && !known(zones.map(z => z.now)) ? skip : ''), 'h', left ? 'start' : 'end');
 });
 
 if (zones.length) paint('c-where', DATA.where, (c, W, H) => {
@@ -355,7 +372,7 @@ if (zones.length) paint('c-where', DATA.where, (c, W, H) => {
   const placed = [];
   return s + zones.filter(z => ok(z.growth) && ok(z.power)).sort((a, b) => b.power - a.power).map((z, i, list) => {
     /* 이름은 건물 오른쪽에 두고, 다른 건물과 이름, 눈금 글자, 구역 경계에 닿으면 왼쪽, 아래, 위, 더 먼 자리 순서로 옮긴다 */
-    const [x, y] = P(z.growth, z.power), name = z.name, more = speak('spot', { x: num(z.growth), y: num(z.power) }), wd = Math.max(span(name, z.hot ? 'h' : 't'), span(more, 's')), tall = pos(z.now) / p * u;
+    const [x, y] = P(z.growth, z.power), name = z.name, more = speak('spot', { x: num(z.growth, 6, places(zones.map(q => q.growth))), y: num(z.power, 6, places(zones.map(q => q.power))) }), wd = Math.max(span(name, z.hot ? 'h' : 't'), span(more, 's')), tall = pos(z.now) / p * u;
     if (!i) { placed.length = 0; list.forEach(q => { const [a, b] = P(q.growth, q.power); placed.push([a - 30, b + 14 - 28 - pos(q.now) / p * u, a + 30, b + 14, q]); }); }
     const spots = [[x + 38, y + 4, 'start'], [x - 38, y + 4, 'end'], [x, y + 42, 'middle'], [x, y - tall - 52, 'middle'], ...[-1, 1, -2, 2, -3, 3].flatMap(k => [[x + 38, y + 4 + k * 40, 'start'], [x - 38, y + 4 + k * 40, 'end']])], box = ([a, b, at]) => { const l = at === 'start' ? a : at === 'end' ? a - wd : a - wd / 2; return [l, b - 20, l + wd, b + 28]; };
     const meet = (m, o) => m[0] < o[2] && m[2] > o[0] && m[1] < o[3] && m[3] > o[1], cross = (m, [[a, b], [d, e]]) => { for (let k = 0; k <= 60; k++) { const px = a + (d - a) * k / 60, py = b + (e - b) * k / 60; if (px > m[0] - 2 && px < m[2] + 2 && py > m[1] && py < m[3]) return true; } return false; };
@@ -367,14 +384,14 @@ if (zones.length) paint('c-where', DATA.where, (c, W, H) => {
 });
 
 paint('c-rival', DATA.rival, (c, W, H) => {
-  const v = c.rows.flatMap(r => [r[1], r[2]]), p = step(c.per, v, 60), cw = W / Math.max(1, c.rows.length), w = Math.min(50, cw * .17), y = 462, u = Math.min(12, (y - w - 60) / Math.max(1, top(v) / p));
-  return text(0, 20, keyOf(c, p), 't') + c.rows.map(([n, a, b, t, hot], i) => { const x = cw * (i + .5), xa = x - w * 1.25, xb = x + w * 1.25, tip = (q, xx, cls) => text(xx, y - w - pos(q) / p * u - 12, amt(q, c.unit ?? '%'), (ok(q) ? 'h' : 's') + cls, 'middle', w * 2.4); return plot(xa, y, w) + plot(xb, y, w) + block(xa, y, w, 0, pos(a) / p, u, hot ? 'h' : 'a') + block(xb, y, w, 0, pos(b) / p, u, 'd') + tip(a, xa, hot ? ' ho' : '') + tip(b, xb, '') + text(x, y + 60, n, 'h', 'middle', cw - 8) + (ok(a) && ok(b) ? text(x, y + 100, t, hot ? 'h ho' : 't', 'middle', cw - 8) : ''); }).join('');
+  const v = c.rows.flatMap(r => [r[1], r[2]]), m = places(v), p = step(c.per, v, 60), cw = W / Math.max(1, c.rows.length), w = Math.min(50, cw * .17), y = 462, u = Math.min(12, (y - w - 60) / Math.max(1, top(v) / p));
+  return text(0, 20, keyOf(c, p), 't') + c.rows.map(([n, a, b, t, hot], i) => { const x = cw * (i + .5), xa = x - w * 1.25, xb = x + w * 1.25, tip = (q, xx, cls) => text(xx, y - w - pos(q) / p * u - 12, amt(q, c.unit ?? '%', m), (ok(q) ? 'h' : 's') + cls, 'middle', w * 2.4); return plot(xa, y, w) + plot(xb, y, w) + block(xa, y, w, 0, pos(a) / p, u, hot ? 'h' : 'a') + block(xb, y, w, 0, pos(b) / p, u, 'd') + tip(a, xa, hot ? ' ho' : '') + tip(b, xb, '') + text(x, y + 60, n, 'h', 'middle', cw - 8) + (ok(a) && ok(b) ? text(x, y + 100, t, hot ? 'h ho' : 't', 'middle', cw - 8) : ''); }).join('');
 });
 
 paint('c-battery', DATA.battery, (c, W, H) => {
   /* 자사 몫은 시장 건물 안에서 얇은 층이라, 오른쪽에 같은 폭의 건물로 떼어 k배 높이로 다시 세운다 */
   const mine = c.rows.filter(r => r[3]), known2 = mine.filter(r => ok(r[1]) && ok(r[2])), wz = mine.length ? Math.min(460, 90 + mine.length * 170) : 0, area = W - (wz ? wz + 50 : 0), v = c.rows.map(r => r[1]), p = step(c.per, v), cw = area / Math.max(1, c.rows.length), w = Math.min(58, cw * .36), y = 478, u = Math.min(9, (y - w - 74) / Math.max(1, top(v) / p)), big = top(known2.map(r => r[2]), 0), k = big > 0 ? [100, 50, 20, 10, 5, 2, 1].find(q => big * q / p * u <= y - 84 - 94) || 1 : 1, [ou, om] = c.ownUnit || [c.unit, 1];
-  let s = text(0, 20, keyOf(c, p), 't', 'start', area) + c.rows.map(([yr, t, own], i) => { const x = cw * (i + .5), n = pos(t) / p, o = Math.min(n, pos(own) / p); return plot(x, y, w) + (o ? block(x, y, w, 0, o, u, 'h') : '') + block(x, y, w, o, n, u, 'a') + text(x, y - w - n * u - 14, amt(t, c.unit), ok(t) ? 'h' : 's', 'middle', cw - 6) + text(x, y + 62, year(yr), 't', 'middle', cw - 6) + text(x, y + 88, ok(c.from) && i >= c.from ? c.plan : '', 's', 'middle'); }).join('');
+  let s = text(0, 20, keyOf(c, p), 't', 'start', area) + c.rows.map(([yr, t, own], i) => { const x = cw * (i + .5), n = pos(t) / p, o = Math.min(n, pos(own) / p); return plot(x, y, w) + (o ? block(x, y, w, 0, o, u, 'h') : '') + block(x, y, w, o, n, u, 'a') + text(x, y - w - n * u - 14, amt(t, c.unit, places(v)), ok(t) ? 'h' : 's', 'middle', cw - 6) + text(x, y + 62, year(yr), 't', 'middle', cw - 6) + text(x, y + 88, ok(c.from) && i >= c.from ? c.plan : '', 's', 'middle'); }).join('');
   if (!wz) return s;
   const x0 = W - wz, cz = wz / mine.length, wb = Math.min(74, cz * .34);
   s += line(x0 - 26, 0, x0 - 26, y + 96, 'rule') + text(x0, 20, c.zoom.replace('{k}', num(k)), 'h ho', 'start', wz);
@@ -397,19 +414,23 @@ paint('c-invest', DATA.invest, (c, W, H) => {
   /* 어느 해든 금액이 비면 그 뒤의 누적은 알 수 없으므로 앞 해까지만 그리고 회수와 순현재가치는 적지 않는다 */
   const holes = c.spend.map((q, i) => q === null || c.earn[i] === null), end = holes.includes(true) ? holes.indexOf(true) : c.spend.length, sure = end === c.spend.length, at = i => ok(c.start) ? c.start + i : i + 1, when = y => ok(c.start) ? year(y) : speak('nth', { y });
   const run = k => { let a = 0, npv = 0, back = null; const path = c.spend.slice(0, end).map((q, i) => { const f = (c.earn[i] || 0) * k - (q || 0), was = a; a += f; npv += f / (1 + c.rate / 100) ** (i + 1); if (was < 0 && a >= 0 && back === null) back = at(i); return a; }); return { path, npv: sure && ok(c.rate) ? npv : null, back }; };
-  const base = run(1), bad = ok(c.bad) ? run(1 - c.bad / 100) : { path: [], npv: null, back: null, none: 1 }, x0 = 800, n = c.spend.length, k = (W - x0) / Math.max(1, n), hi = Math.max(1, ...base.path, ...bad.path), lo = Math.min(-1, ...base.path, ...bad.path), y1 = sure ? 66 : 84, y2 = 378, Y = q => y1 + (hi - q) / (hi - lo) * (y2 - y1);
-  s += text(x0, 20, c.title, 't') + (sure ? '' : text(W, 46, speak('cutAt', { y: when(at(end)) }), 's', 'end')) + base.path.map((q, i) => rect(x0 + k * i + 4, Math.min(Y(q), Y(0)), k - 8, Math.abs(Y(q) - Y(0)), q < 0 ? 'd-l' : 'h-l') + text(x0 + k * (i + .5), 430, ok(c.start) ? k > 44 ? year(String(c.start + i).slice(2)) : String(c.start + i).slice(2) : `${i + 1}`, 's', 'middle')).join('') + line(x0, Y(0), W, Y(0), 'base') + (bad.path.length < 2 ? '' : `<path d="M${bad.path.map((q, i) => `${(x0 + k * (i + .5)).toFixed(1)} ${Y(q).toFixed(1)}`).join('L')}" class="badline"/>`);
-  /* 가장 낮은 해, 회수하는 해, 마지막 해의 막대에 값을 적는다. 가장 낮은 값은 점선에 닿지 않게 막대와 해 이름 사이에 둔다 */
-  const tell = [base.path.indexOf(Math.min(0, ...base.path)), base.path.findIndex((q, i) => i && q >= 0 && base.path[i - 1] < 0), base.path.length - 1];
-  s += [...new Set(tell)].filter(i => i >= 0).map(i => { const q = base.path[i], low = i === tell[0]; return text(x0 + k * (i + .5), q < 0 ? (low ? y2 : Y(q)) + 24 : Y(q) - 10, signed(q), 't', 'middle', low ? k * 1.6 : k); }).join('');
+  const base = run(1), bad = ok(c.bad) ? run(1 - c.bad / 100) : { path: [], npv: null, back: null, none: 1 }, x0 = 800, n = c.spend.length, k = (W - x0) / Math.max(1, n);
+  /* 해마다 건물 하나. 땅속 층은 아직 회수하지 못한 돈, 땅 위 층은 회수하고 남은 돈이다. 점선은 나쁜 경우가 닿는 깊이나 높이다 */
+  const both = [...base.path, ...bad.path], hi = Math.max(0, ...both), lo = Math.max(0, ...both.map(q => -q)), q2 = step(DATA.per, [hi, lo], 30), w2 = Math.min(26, k * .37), y1 = sure ? 72 : 92, y2 = 376, u2 = Math.min(18, (y2 - y1 - w2) / Math.max(1, (hi + lo) / q2)), g0 = y1 + w2 + hi / q2 * u2;
+  const deepest = base.path.indexOf(Math.min(0, ...base.path)), turn = base.path.findIndex((q, i) => i && q >= 0 && base.path[i - 1] < 0), few = n <= 5; /* 해가 여섯을 넘으면 가장 낮은 해, 회수하는 해, 마지막 해에만 값을 적는다 */
+  s += text(x0, 20, c.title.replace('{p}', num(q2)), 't', 'start', W - x0) + (sure ? '' : text(W, 46, speak('cutAt', { y: when(at(end)) }), 's', 'end')) + base.path.map((q, i) => {
+    const x = x0 + k * (i + .5), foot = n => `M${(x - w2).toFixed(1)} ${(g0 - Math.min(0, a) * u2 - w2 / 2).toFixed(1)}V${(g0 - n * u2 - w2 / 2).toFixed(1)}L${x.toFixed(1)} ${(g0 - n * u2).toFixed(1)}L${(x + w2).toFixed(1)} ${(g0 - n * u2 - w2 / 2).toFixed(1)}V${(g0 - Math.min(0, a) * u2 - w2 / 2).toFixed(1)}`, a = q / q2, d = bad.path.length ? bad.path[i] / q2 : a, lowest = Math.min(0, a, d), highest = Math.max(0, a, d);
+    return block(x, g0, w2, a, 0, u2, 'd') + (d < Math.min(0, a) ? `<path d="${foot(d)}" class="ghost"/>` : '') + plot(x, g0, w2) + block(x, g0, w2, 0, a, u2, 'h') + (d > a ? block(x, g0, w2, Math.max(0, a), d, u2, 'ghost') : a > 0 && d > 0 && d < a ? line(x - w2, g0 - d * u2 - w2 / 2, x, g0 - d * u2, 'cutline') + line(x, g0 - d * u2, x + w2, g0 - d * u2 - w2 / 2, 'cutline') : '') +
+      (few || [deepest, turn, base.path.length - 1].includes(i) ? text(x, q < 0 ? g0 - lowest * u2 + 24 : g0 - highest * u2 - w2 - 10, signed(q), 't' + (q < 0 ? '' : ' ho'), 'middle', few ? k - 4 : k * 1.8) : '') + text(x, 430, ok(c.start) ? k > 44 ? year(String(c.start + i).slice(2)) : String(c.start + i).slice(2) : `${i + 1}`, 's', 'middle');
+  }).join('');
   [[c.names[0], base, 'ho'], [c.names[1], bad, '']].forEach(([t, r, cls], i) => { const x = x0 + i * 330; s += line(x, 452, x + 300, 452, i ? 'badline' : 'hotline') + text(x, 482, t, 't', 'start', 310) + text(x, 526, r.none || (!sure && !r.back) ? speak('none') : r.back ? speak('back', { y: when(r.back) }) : speak('never'), (r.back ? 'v ' : 'h ') + cls) + text(x, 562, `${c.facts[0]} ${withUnit(signed(r.npv, 0), DATA.unit)}`, 't', 'start', 310); });
   const deep = -Math.min(0, ...base.path);
-  return s + (sure && deep > 0 ? text(x0, 590, speak(base.back ? 'deepBack' : 'deep', { v: num(deep) + DATA.unit }), 's') : '');
+  return s + (sure && deep > 0 && !base.back ? text(x0, 590, speak('deep', { v: num(deep) + DATA.unit }), 's') : '');
 });
 
 paint('c-road', DATA.road, (c, W, H) => {
-  const v = c.rows.flatMap(r => r[1]), p = step(DATA.per, v), cw = W / Math.max(1, c.rows.length), m = Math.max(1, ...c.rows.map(r => r[1].length)), bw = (cw - 44) / m, w = Math.min(24, bw * .46), y = H - 46, u = Math.min(6, (y - w - 52) / Math.max(1, top(v) / p));
-  return text(0, 20, keyOf(c, p), 't') + c.rows.map(([n, l], i) => { const x0 = cw * i; return l.map((q, j) => { const x = x0 + bw * (j + .5), was = !ok(q) ? 0 : i ? pos(c.rows[i - 1][1][j]) : pos(q), hot = zones[j] && zones[j].hot; return plot(x, y, w) + (pos(q) ? block(x, y, w, 0, q / p, u, hot ? 'h' : 'a') : was ? block(x, y, w, 0, was / p, u, 'ghost') : ''); }).join('') + line(x0, H - 28, x0 + cw - 44, H - 28, 'rule') + text(x0, H - 2, `${n} ${amt(total(l), U)}${l.some(ok) && !known(l) ? skip : ''}`, 'h' + (i === c.rows.length - 1 ? ' ho' : ''), 'start', cw - 12); }).join('');
+  const v = c.rows.flatMap(r => r[1]), p = step(DATA.per, v), n = c.rows.length, full = i => n <= 3 || i === 0 || i === n - 1 || i === Math.floor((n - 1) / 2), few = c.rows.filter((_, i) => !full(i)).length, slim = few ? W / n * .67 : 0, wide = (W - slim * few) / Math.max(1, n - few), wd = i => full(i) ? wide : slim, m = Math.max(1, ...c.rows.map(r => r[1].length)), w = Math.min(24, ((slim || wide) - 16) / m * .5), y = H - 104, u = Math.min(6, (y - w - 52) / Math.max(1, top(v) / p));
+  return text(0, 20, keyOf(c, p), 't') + c.rows.map(([n, l], i) => { /* 이름과 값은 첫해, 가운데 해, 마지막 해에만 적고 그 칸을 넓힌다 */ const cw = wd(i), bw = (cw - 16) / m, x0 = c.rows.slice(0, i).reduce((a, _, k) => a + wd(k), 0); return l.map((q, j) => { const x = x0 + bw * (j + .5), was = !ok(q) ? 0 : i ? pos(c.rows[i - 1][1][j]) : pos(q), hot = zones[j] && zones[j].hot; return plot(x, y, w) + (pos(q) ? block(x, y, w, 0, q / p, u, hot ? 'h' : 'a') : was ? block(x, y, w, 0, was / p, u, 'ghost') : '') + (!full(i) ? '' : text(x, y + 34, (c.names || [])[j] ?? zones[j]?.name ?? '', 'n' + (hot ? ' ho' : ''), 'middle', bw - 5) + text(x, y + 59, num(q), 'n' + (hot ? ' ho' : ''), 'middle', bw - 5)); }).join('') + line(x0, H - 33, x0 + cw - 20, H - 33, 'rule') + text(x0, H - 4, `${n} ${amt(total(l), U)}${l.some(ok) && !known(l) ? skip : ''}`, (full(i) ? 'h' : 't') + (i === c.rows.length - 1 ? ' ho' : ''), 'start', full(i) ? cw - 12 : cw - 26); }).join('');
 });
 
 if (zones.length) paint('c-close', DATA.close, (c, W, H) => {
@@ -763,8 +784,36 @@ if (document.fonts) document.fonts.ready.then(() => { jobs.forEach(q => show(...
   }
   W.addEventListener('load', function () { setTimeout(name, 0); });
   /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  /* 두 줄이 된 제목은 줄이기 전에 먼저 위의 빈 곳으로 올린다. 위에 다른 글자가 있으면 거기까지만 올린다. */
+  function lift(s, h, S, first) {
+    if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+    var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+      r.selectNodeContents(w.currentNode);
+      var b = r.getBoundingClientRect();
+      if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+    }
+    var up = Math.min(box(h).top - top, S.width * 0.024);
+    if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+  }
+  function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+  /* 두 줄 제목에 밀린 부제나 제목 자신이 다른 글자와 겹치는지 본다. */
+  function hits(s, h) {
+    var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+    if (u && u.textContent.trim()) a.push(box(u));
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+    }
+    return false;
+  }
+  function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
   function fitTitles() {
-    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    var low = 1, all = [];
     slides().forEach(function (s) {
       if (s.hasAttribute('data-hd-skip')) return;
       var h = s.querySelector('[data-hd="title"]');
@@ -773,21 +822,30 @@ if (document.fonts) document.fonts.ready.then(() => { jobs.forEach(q => show(...
         return e && e.getClientRects().length && e.textContent.trim();
       })[0];
       var S = s.getBoundingClientRect(), W = S.width;
-      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      ['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
       var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
       function bad() {
         var b = box(h);
         if (b.right > S.right - pad + 2) return true;
+        if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+        if (b.height > first.height * 1.5 && hits(s, h)) return true;
         return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
       }
       if (!bad()) return;
       var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
       h.style.whiteSpace = 'normal';
       h.style.lineHeight = '1.2';
+      h.style.setProperty('text-wrap', 'balance');
       h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      if (bad()) h.style.lineHeight = '1.14';
+      if (bad()) lift(s, h, S, first);
       while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (k < 1) low = Math.min(low, k);
     });
+    /* 한 장이라도 줄었으면 크기가 같던 본문 제목을 모두 같은 크기로 맞춘다. */
+    if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
   }
   function tidy() { try { fitTitles(); name(); } catch (e) {} }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

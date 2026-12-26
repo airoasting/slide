@@ -33,28 +33,39 @@ body { overflow: hidden; font-family: var(--letter); word-break: keep-all; -webk
 .scope { position: absolute; left: 6cqw; top: 18.6cqh; font-size: 1.5cqw; font-weight: 700; line-height: 1.35; white-space: nowrap; }
 .floor { position: absolute; left: 6cqw; right: 6cqw; top: 26.6667cqh; bottom: 11.1111cqh; }
 .floor svg { width: 100%; height: 100%; }
-.cite { position: absolute; left: 6cqw; right: 6cqw; bottom: 4.2cqh; display: flex; justify-content: space-between; gap: 3cqw; font-size: 1cqw; line-height: 1.4; color: var(--dim); }
-.cite b { flex: none; max-width: 24cqw; margin-right: 7cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cite { position: absolute; left: 6cqw; right: 6cqw; bottom: 4.2cqh; display: flex; justify-content: space-between; gap: 3cqw; font-size: 1.0625cqw; line-height: 1.4; color: var(--dim); }
+.cite b { flex: none; max-width: 24cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .duo { display: grid; grid-template-columns: 1fr 19cqw; gap: 4cqw; }
 .facts { display: grid; grid-auto-rows: 1fr; background: var(--patch); }
 .facts div { margin: 0 1.8cqw; display: flex; flex-direction: column; justify-content: center; }
 .facts div + div { border-top: 2px solid var(--line); }
 .facts b { font-size: 3.1cqw; font-weight: 850; line-height: 1.1; letter-spacing: -0.04em; }
 .facts b small { font-size: 0.45em; letter-spacing: 0; }
-.facts span { margin-top: 1cqh; font-size: 1.2cqw; font-weight: 600; line-height: 1.45; color: var(--dim); }
+.facts span { text-wrap: balance; margin-top: 1cqh; font-size: 1.3cqw; font-weight: 600; line-height: 1.45; color: var(--dim); }
 .opening svg { position: absolute; right: 0; top: 0; width: 54cqw; height: 100cqh; }
 .opening .title { position: absolute; left: 6cqw; top: 14cqh; width: 46cqw; }
 .opening .by { width: 42cqw; font-size: 1.3cqw; font-weight: 700; line-height: 1.45; color: var(--dim); }
 .opening h1 { margin-top: 3cqh; font-size: 6.2cqw; font-weight: 900; line-height: 1.1; letter-spacing: -0.05em; }
 .opening .lead { width: 37cqw; margin-top: 3.2cqh; font-size: 1.5cqw; font-weight: 600; line-height: 1.55; }
-.opening .key { position: absolute; left: 6cqw; bottom: 8cqh; width: 37cqw; padding-top: 2cqh; border-top: 2px solid var(--line); font-size: 1.2cqw; font-weight: 700; line-height: 1.5; color: var(--dim); }
-.sums { width: 100%; border-collapse: collapse; font-size: 1.25cqw; line-height: 1.4; }
-.sums td { padding: 1.5cqh 1cqw 1.5cqh 0; border-bottom: 1.5px solid var(--line); vertical-align: top; }
-.sums td:first-child { width: 17cqw; font-weight: 800; }
-.sums td:last-child { width: 13cqw; padding-right: 0; font-weight: 850; text-align: right; }
+.opening .key { position: absolute; left: 6cqw; bottom: 8cqh; width: 37cqw; padding-top: 2cqh; border-top: 2px solid var(--line); font-size: 1.25cqw; font-weight: 700; line-height: 1.5; color: var(--dim); }
 @media print { html, body { overflow: visible; } .slide { position: relative !important; opacity: 1 !important; visibility: visible !important; width: 1600px; height: 900px; break-after: page; } .sl-nav { display: none !important; } }
 </style>
 <style id="sl-169">
+  /* 긴 제목은 옆으로 밀지 않고 두 줄로 접는다(fitTitles). */
+  [data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+  /* 한자와 가나는 한글 자간을 쓰면 빽빽하다. */
+  :root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+  /* 휴대전화를 세로로 들고 열면 돌려 보라고 한 번 알린다. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+    html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+    html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+    html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+  }
+  @keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @media print { html::after { display: none !important; } }
+  /* 여러 줄 글의 끝줄에 한 낱말만 남지 않게 한다. */
+  .sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
   /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
@@ -145,16 +156,16 @@ window.slWord = (function () {
   <div class="title">
     <p class="by">두레결 디자인 · 2026년 12월 9일 제안</p>
     <h1>브랜드 리뉴얼<br><em>12주 제안</em></h1>
-    <p class="lead">한결제과 제품 11종이 로고 4종을 섞어 씀. 12주 동안 2억 4,000만 원으로 하나의 체계로 묶는 안을 제안함.</p>
+    <p class="lead">한결제과 제품 11종이 로고 4종을 섞어 씀. 12주 동안 2억&nbsp;4,000만&nbsp;원으로 하나의 체계로 묶는 안을 제안함.</p>
   </div>
-  <p class="key">벌집 칸 하나가 단위 하나임. 채운 칸을 세면 값이 되고, 빈 칸은 남은 몫이나 줄어든 몫임</p>
+  <p class="key">벌집 칸 하나가 단위 하나임. 채운 칸은 값,<br>빈 칸은 남은 몫이나 줄어든 몫임</p>
 </section>
 <section class="slide day" data-id="brief">
   <span class="where">요약</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
   <h2 class="claim" data-hd="title"><em>2억 4,000만 원</em>으로 로고 4종을 1종으로 묶음</h2>
-  <p class="scope" data-hd="sub">서비스별 제안 금액(칸 하나 = 1,000만 원, 부가세 별도)</p>
-  <div class="floor duo" data-hd="body"><svg data-fig="brief" viewBox="0 0 1040 560" role="img" aria-label="아이덴티티 1억 1,000만, 자사몰 7,000만, 캠페인 6,000만 원"></svg><div class="facts"><div><b>8<small>억 원</small></b><span>손익분기 매출(더 팔아야 할 매출). 2026년 매출 1,840억 원의 0.4%</span></div><div><b>-2.4<small>억 원</small></b><span>매출이 그대로일 때의 손실. 한 번에 끝나는 비용임</span></div></div></div>
-  <p class="cite"><span>주: 공헌이익률 30%로 계산함(2.4억 ÷ 0.3 = 8억 원). 인지도 상승이 매출로 이어진다는 보장은 없음. 산식은 부록</span><b>두레결 디자인</b></p>
+  <p class="scope" data-hd="sub">서비스별 제안 금액(칸 하나 = 1,000만 원, 부가세 별도), 회신 요청 기한 12월 16일</p>
+  <div class="floor duo" data-hd="body"><svg data-fig="brief" viewBox="0 0 1040 560" role="img" aria-label="아이덴티티 1억 1,000만 원, 자사몰 7,000만 원, 캠페인 6,000만 원"></svg><div class="facts"><div><b>8.0<small>억 원</small></b><span>손익분기 매출(더 팔아야 할 매출). 2026년 매출 1,840억 원의 0.4%</span></div><div><b>-2.4<small>억 원</small></b><span>매출이 그대로일 때의 손실. 한 번에 끝나는 비용임</span></div></div></div>
+  <p class="cite"><span>주: 공헌이익률 30%로 계산함(2.4억 원 ÷ 0.3 = 8억 원). 인지도 상승이 매출로 이어진다는 보장은 없음. 산식은 부록</span><b>두레결 디자인</b></p>
 </section>
 <section class="slide night" data-id="logos">
   <span class="where">진단 · 로고</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
@@ -173,9 +184,9 @@ window.slWord = (function () {
 <section class="slide night" data-id="voices">
   <span class="where">진단 · 인터뷰</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
   <h2 class="claim" data-hd="title">48명 중 <em>31명</em>이 한결 제품을 다른 회사 것으로 답함</h2>
-  <p class="scope" data-hd="sub">한결 제품 5개의 제조사를 물은 결과(칸 하나 = 1명, 2026년 11월)</p>
-  <div class="floor" data-hd="body"><svg data-fig="voices" viewBox="0 0 1408 560" role="img" aria-label="2개 이상 틀림 31명, 1개 틀림 9명, 모두 맞힘 8명"></svg></div>
-  <p class="cite"><span>“봉지를 뒤집어 보기 전에는 한결 과자인 줄 몰랐습니다.” 20대 쌀과자 구매자. 출처: 진단 인터뷰(2026.11)</span><b>두레결 디자인</b></p>
+  <p class="scope" data-hd="sub">인터뷰에서 한결 제품 5개의 제조사를 물은 결과(명, 2026년 11월)</p>
+  <div class="floor" data-hd="body"><svg data-fig="voices" viewBox="0 0 1408 560" role="img" aria-label="20대 쌀과자 구매자의 말: 봉지를 뒤집어 보기 전에는 한결 과자인 줄 몰랐습니다. 2개 이상 틀림 31명, 1개 틀림 9명, 모두 맞힘 8명"></svg></div>
+  <p class="cite"><span>주: 2개 이상 틀린 사람을 다른 회사 것으로 답한 사람으로 셈. 출처: 진단 인터뷰 48명(2026.11)</span><b>두레결 디자인</b></p>
 </section>
 <section class="slide day" data-id="before">
   <span class="where">제안 · 바꿀 체계</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
@@ -184,33 +195,33 @@ window.slWord = (function () {
   <div class="floor" data-hd="body"><svg data-fig="before" viewBox="0 0 1408 560" role="img" aria-label="로고 4에서 1, 주색 9에서 3, 서체 5에서 2, 패키지 틀 11에서 3"></svg></div>
   <p class="cite"><span>주: 신제품 패키지 제작은 7주에서 2주, 매대에서 제품을 찾는 시간은 14초에서 8초가 목표임. 출처: 패키지 전수 검토(2026.12)</span><b>두레결 디자인</b></p>
 </section>
-<section class="slide night" data-id="team">
-  <span class="where">근거 · 투입</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
-  <h2 class="claim" data-hd="title">팀원 12명이 <em>맡은 주차</em>에 이 일만 함</h2>
-  <p class="scope" data-hd="sub">역할별 투입 주차(칸 하나 = 1주, 채운 칸 = 투입)</p>
-  <div class="floor" data-hd="body"><svg data-fig="team" viewBox="0 0 1408 560" role="img" aria-label="전략 1~4주, 아이덴티티 4~8주, 패키지 6~10주, 캠페인 7~12주, 디지털 5~12주"></svg></div>
-  <p class="cite"><span>주: 디렉터 2명은 다른 일을 함께 맡음(주당 30%와 60%). 팀원은 담당 주차 밖에서 다른 일을 함. 출처: 인력 계획(2026.12)</span><b>두레결 디자인</b></p>
-</section>
-<section class="slide day" data-id="case">
+<section class="slide night" data-id="case">
   <span class="where">근거 · 사례</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
   <h2 class="claim" data-hd="title">온담식품의 인지도가 리뉴얼 뒤 1년 동안 <em>19%p</em> 오름</h2>
   <p class="scope" data-hd="sub">분기별 보조 인지도(칸 하나 = 2%, 분기마다 400명)</p>
   <div class="floor" data-hd="body"><svg data-fig="case" viewBox="0 0 1408 560" role="img" aria-label="2024년 4분기 22%에서 2025년 4분기 41%로 오름"></svg></div>
   <p class="cite"><span>주: 같은 기간 광고비도 늘어 리뉴얼만의 효과로 볼 수 없음. 고객 동의를 받아 공개함. 출처: 온담식품 추적 조사(2025.12)</span><b>두레결 디자인</b></p>
 </section>
-<section class="slide night" data-id="again">
+<section class="slide day" data-id="again">
   <span class="where">근거 · 재계약</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
   <h2 class="claim" data-hd="title">고객 23곳 중 <em>19곳</em>이 다시 계약함</h2>
   <p class="scope" data-hd="sub">산업별 고객과 재계약(칸 하나 = 고객 1곳, 빈 칸 = 재계약 없음)</p>
   <div class="floor duo" data-hd="body"><svg data-fig="again" viewBox="0 0 1040 560" role="img" aria-label="식품 9곳 중 8, 유통 7곳 중 6, 금융 4곳 중 3, 그 밖 3곳 중 2"></svg><div class="facts"><div><b>96<small>%</small></b><span>납기 준수율. 최근 3년 110건 중 106건</span></div><div><b>6<small>명</small></b><span>온담식품 리뉴얼에 참여한 이번 팀원</span></div></div></div>
   <p class="cite"><span>주: 재계약하지 않은 4곳은 사업 철수 2곳, 사내 팀 신설 2곳. 출처: 계약 기록(2024~2026.11)</span><b>두레결 디자인</b></p>
 </section>
-<section class="slide day" data-id="weeks">
+<section class="slide night" data-id="weeks">
   <span class="where">실행 · 일정</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
   <h2 class="claim" data-hd="title">확정 회의 <em>3번</em>을 거쳐 12주 안에 납품함</h2>
   <p class="scope" data-hd="sub">과제별 주차(칸 하나 = 1주, 2027년 1월 6일~3월 30일)</p>
   <div class="floor" data-hd="body"><svg data-fig="weeks" viewBox="0 0 1408 560" role="img" aria-label="4주 전략 확정, 8주 아이덴티티 확정, 12주 최종 납품"></svg></div>
   <p class="cite"><span>주: 확정 회의가 1주 늦어지면 뒤 일정도 1주씩 늦어짐. 출처: 작업 계획(2026.12)</span><b>두레결 디자인</b></p>
+</section>
+<section class="slide day" data-id="team">
+  <span class="where">실행 · 투입</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
+  <h2 class="claim" data-hd="title">팀원 12명이 <em>맡은 주차</em>에 이 일만 함</h2>
+  <p class="scope" data-hd="sub">역할별 투입 주차(칸 하나 = 1주, 채운 칸 = 투입)</p>
+  <div class="floor" data-hd="body"><svg data-fig="team" viewBox="0 0 1408 560" role="img" aria-label="전략 1~4주, 아이덴티티 4~8주, 패키지 6~10주, 캠페인 7~12주, 디지털 5~12주"></svg></div>
+  <p class="cite"><span>주: 디렉터 2명은 다른 일을 함께 맡음(주당 30%와 60%). 팀원은 담당 주차 밖에서 다른 일을 함. 출처: 인력 계획(2026.12)</span><b>두레결 디자인</b></p>
 </section>
 <section class="slide night" data-id="goals">
   <span class="where">실행 · 목표</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
@@ -229,9 +240,9 @@ window.slWord = (function () {
 <section class="slide night" data-id="sums">
   <span class="where">부록 · 계산 근거</span><span class="meet">한결제과 브랜드 리뉴얼 제안</span>
   <h2 class="claim" data-hd="title">손익분기 매출 <em>8억 원</em>과 목표치의 계산 근거를 적음</h2>
-  <p class="scope" data-hd="sub">가정과 산식(2026년 12월 기준)</p>
-  <div class="floor" data-hd="body"><table class="sums"><tbody><tr><td>손익분기 매출</td><td>2억 4,000만 원 ÷ 공헌이익률 30%. 공헌이익 = 매출에서 변동비를 뺀 이익</td><td>8억 원</td></tr><tr><td>매출 대비 비중</td><td>8억 원 ÷ 2026년 매출 전망 1,840억 원</td><td>0.4%</td></tr><tr><td>전체 인지도 목표</td><td>지금 33% + 12%p. 경쟁 3사 평균과 같은 수준</td><td>45%</td></tr><tr><td>20대 인지도 목표</td><td>지금 18% + 12%p. 경쟁사와의 격차 23%p 중 절반을 줄임</td><td>30%</td></tr><tr><td>회사 인지 응답률 목표</td><td>로고 D 제품 3종의 평균(16%)이 나머지 8종의 평균(53%)에 닿은 값. 제품별 비율을 단순 평균함</td><td>53%</td></tr><tr><td>제안 밖의 일</td><td>영상 제작과 월 단위 운영. 아이덴티티 확정 뒤 2027년 하반기에 따로 견적함</td><td>별도</td></tr></tbody></table></div>
-  <p class="cite"><span>주: 공헌이익률 30%는 제안사의 가정임. 한결제과의 실제 값으로 바꾸어 다시 계산함. 출처: 두레결 디자인(2026.12)</span><b>두레결 디자인</b></p>
+  <p class="scope" data-hd="sub">손익분기 매출 8억 원의 구성(칸 하나 = 1,000만 원, 꿀색 칸 = 공헌이익 30%)</p>
+  <div class="floor" data-hd="body"><svg data-fig="sums" viewBox="0 0 1408 560" role="img" aria-label="매출 8억 원 가운데 공헌이익 30%인 2억 4,000만 원이 제안 금액과 같음. 매출 대비 0.4%, 전체 인지도 목표 45%, 20대 30%, 회사 인지 응답률 53%의 산식"></svg></div>
+  <p class="cite"><span>주: 공헌이익률 30%는 제안사의 가정임. 한결제과의 실제 값으로 바꾸어 다시 계산함. 영상 제작과 월 단위 운영은 따로 견적함. 출처: 두레결 디자인(2026.12)</span><b>두레결 디자인</b></p>
 </section>
 </div>
 <script>
@@ -259,14 +270,16 @@ const DATA = {
   brief: { cell: 1000, unit: '만 원', pick: '아이덴티티', rows: [{ name: '아이덴티티', note: '로고, 색, 서체, 패키지 틀', v: 11000, text: '1억 1,000만 원' }, { name: '자사몰', note: '화면 24개와 구축', v: 7000 }, { name: '캠페인', note: '출시 캠페인과 매대 홍보물', v: 6000 }] },
   logos: { unit: '%', count: '종', pick: 'D', groups: [{ name: 'A', note: '1998년', items: [['보리건빵', 64], ['양갱', 52]] }, { name: 'B', note: '2009년', items: [['카스텔라', 47], ['웨하스', 39]] }, { name: 'C', note: '2016년', items: [['버터쿠키', 71], ['초코칩', 58], ['약과', 33], ['선물세트', 61]] }, { name: 'D', note: '2021년 이후', items: [['쌀과자', 22], ['감자칩', 15], ['젤리', 12]] }] },
   ages: { cell: 5, unit: '%', names: ['한결제과', '경쟁 3사 평균'], pick: '20대', rows: [{ name: '20대', a: 18, b: 41 }, { name: '30대', a: 29, b: 44 }, { name: '40대', a: 38, b: 46 }, { name: '50대 이상', a: 47, b: 49 }] },
-  voices: { unit: '명', parts: [{ name: '2개 이상 틀림', n: 31 }, { name: '1개 틀림', n: 9 }, { name: '모두 맞힘', n: 8 }] },
+  voices: { unit: '명', quote: ['“봉지를 뒤집어 보기 전에는', '한결 과자인 줄 몰랐습니다.”'], who: '20대 쌀과자 구매자', parts: [{ name: '2개 이상 틀림', n: 31 }, { name: '1개 틀림', n: 9 }, { name: '모두 맞힘', n: 8 }] },
   before: { join: '에서', unit: '개', rows: [{ name: '로고', note: '변형 4개로 씀', unit: '종', from: 4, to: 1 }, { name: '주색', note: '노랑, 먹색, 크림', from: 9, to: 3 }, { name: '서체', note: '제목용, 본문용', unit: '종', from: 5, to: 2 }, { name: '패키지 틀', note: '봉지, 상자, 선물', from: 11, to: 3 }] },
-  team: { count: 12, tail: '주', rows: [{ name: '브랜드 전략 2명', note: '경력 평균 9년', from: 1, to: 4 }, { name: '아이덴티티 3명', note: '7년', from: 4, to: 8 }, { name: '패키지 2명', note: '6년', from: 6, to: 10 }, { name: '캠페인 2명', note: '8년', from: 7, to: 12 }, { name: '디지털 3명', note: '6년', from: 5, to: 12 }], total: '합계' },
-  case: { cell: 2, unit: '%', cols: 4, pick: '2025년 4분기', rows: [{ name: '2024년 4분기', note: '리뉴얼 전', v: 22 }, { name: '2025년 1분기', note: '제품 6종 교체', v: 25 }, { name: '2025년 2분기', note: '제품 8종 교체', v: 31 }, { name: '2025년 3분기', note: '캠페인 시작', v: 36 }, { name: '2025년 4분기', note: '캠페인 지속', v: 41 }] },
+  case: { cell: 2, unit: '%', cols: 3, pick: '2025년 4분기', rows: [{ name: '2024년 4분기', note: '리뉴얼 전', v: 22 }, { name: '2025년 1분기', note: '제품 6종 교체', v: 25 }, { name: '2025년 2분기', note: '제품 8종 교체', v: 31 }, { name: '2025년 3분기', note: '캠페인 시작', v: 36 }, { name: '2025년 4분기', note: '캠페인 지속', v: 41 }] },
   again: { unit: '곳', rows: [{ name: '식품', all: 9, v: 8 }, { name: '유통', all: 7, v: 6 }, { name: '금융', all: 4, v: 3 }, { name: '공공과 교육', all: 3, v: 2 }] },
   weeks: { count: 12, tail: '주', gates: [4, 8, 12], rows: [{ name: '진단과 전략', note: '4주차에 전략 확정', from: 1, to: 4 }, { name: '아이덴티티와 틀', note: '8주차에 아이덴티티 확정', from: 4, to: 8 }, { name: '패키지 11종 적용', note: '교정쇄 승인', from: 9, to: 10 }, { name: '자사몰', note: '화면 디자인과 구축', from: 5, to: 12 }, { name: '캠페인', note: '12주차에 최종 납품', from: 7, to: 12 }] },
+  team: { count: 12, tail: '주', rows: [{ name: '브랜드 전략 2명', note: '경력 평균 9년', from: 1, to: 4 }, { name: '아이덴티티 3명', note: '7년', from: 4, to: 8 }, { name: '패키지 2명', note: '6년', from: 6, to: 10 }, { name: '캠페인 2명', note: '8년', from: 7, to: 12 }, { name: '디지털 3명', note: '6년', from: 5, to: 12 }], total: '합계' },
   goals: { cell: 5, unit: '%', rows: [{ name: '전체 인지도', note: '이름을 듣고 아는 비율', now: 33, goal: 45 }, { name: '20대 인지도', note: '격차 23%p의 절반', now: 18, goal: 30 }, { name: '회사 인지 응답률', note: '매대에서 알아본 비율', now: 43, goal: 53 }] },
   decide: { cell: 1000, unit: '만 원', rows: [{ name: '착수', when: '1월 6일', cond: '계약 체결', v: 7200 }, { name: '전략 확정', when: '2월 2일', cond: '4주차 회의 통과', v: 4800 }, { name: '아이덴티티 확정', when: '3월 2일', cond: '8주차 회의 통과', v: 7200 }, { name: '최종 납품', when: '3월 30일', cond: '검수 완료', v: 4800 }], asks: ['범위와 금액 회신', '결정권자 2명 지정', '12월 23일 계약'] },
+  /* all은 전체, v는 그 안에서 채울 몫이다 */
+  sums: { cell: 1000, all: 80000, v: 24000, tell: ['공헌이익 2억 4,000만 원 = 제안 금액', '변동비 5억 6,000만 원 = 매출의 70%'], rows: [{ name: '매출 대비 비중', v: '0.4%', how: '8억 원 ÷ 2026년 매출 전망 1,840억 원' }, { name: '전체 인지도 목표', v: '45%', how: '지금 33% + 12%p. 경쟁 3사 평균과 같은 수준' }, { name: '20대 인지도 목표', v: '30%', how: '지금 18% + 12%p. 격차 23%p의 절반을 줄임' }, { name: '회사 인지 응답률 목표', v: '53%', how: '로고 D 3종(16%)이 나머지 8종 평균에 닿은 값' }] },
 };
 const SVGNS = 'http://www.w3.org/2000/svg';
 /* 도형 하나를 그려 host에 넣는다 */
@@ -345,10 +358,13 @@ scene('ages', (g, d, w, h) => {
   [[V.honey, d.names[0]], [V.cell, d.names[1]]].forEach(([c, t], i) => { cell(g, 14 + left + i * 220, 15, 13, { fill: c, edge: i ? null : V.rim }); say(g, left + 38 + i * 220, 22, t, snug(t, i ? 400 : 172, 21), { w: 800 }); });
   d.rows.forEach((q, i) => { const y = 40 + i * row, hot = q.name === d.pick; if (i) rule(g, y, w); say(g, 0, y + row / 2 + 10, q.name, snug(q.name, left - 14, 28), { w: 850 }); [q.a, q.b].forEach((v, k) => { const yy = y + (row - r * 4) / 2 + k * r * 2; comb(g, left, yy, (v || 0) / unit, 0, r, 99, { fill: k ? V.cell : V.honey, blank: V.rim }); say(g, left + Math.ceil((v || 0) / unit) * r * S3 + 16, yy + r + Math.min(10, r * 0.5), amount(v, d.unit), Math.max(16, Math.min(none(v) ? 22 : k ? 26 : 32, r * 1.7)), { w: 900, c: hot && !k ? V.glow : k ? V.dim : V.ink }); }); });
 });
+/* 쉬어 가는 장: 칸을 세지 않고 고객의 말 하나를 크게 보인다. quote는 줄마다 한 토막씩 적는다. 조사 결과는 아래에 글로만 적는다 */
 scene('voices', (g, d, w, h) => {
-  const all = total(d.parts.map(p => Math.ceil((p.n || 0) - 1e-6))), f = fit(all, w, h - 130), used = Math.min(all, f.cols) * f.r * S3 + f.r * S3 / 2, x = (w - used) / 2; let i = 0;
-  d.parts.forEach((p, k) => { for (let n = 0; n < Math.ceil((p.n || 0) - 1e-6); n++, i++) { const part = Math.min(1, p.n - n), row = Math.floor(i / f.cols), cx = x + (i % f.cols + 0.5 + (row % 2) / 2) * f.r * S3; cell(g, cx, f.r + row * 1.5 * f.r, f.r, k === d.parts.length - 1 && k ? { part: 0, edge: V.dim } : { ...(k ? { fill: V.cell } : {}), ...(part < 1 ? { part } : {}) }); } });
-  d.parts.forEach((p, k) => { const at = k * w / d.parts.length; cell(g, at + 26, h - 52, 24, k === 0 ? {} : k === d.parts.length - 1 ? { part: 0, edge: V.dim } : { fill: V.cell }); const t = amount(p.n, d.unit), big = none(p.n) ? 26 : 50, slot = w / d.parts.length, nx = broad(t, big) + 14, wrap = 66 + nx + broad(p.name, 24) > slot; say(g, at + 66, h - (wrap ? 48 : 34), t, wrap ? Math.min(34, big) : big, { w: 900, c: k ? V.ink : V.glow }); say(g, at + 66 + (wrap ? 0 : nx), h - (wrap ? 20 : 38), p.name, wrap ? snug(p.name, slot - 74, 22) : 24, { w: 750 }); });
+  const lines = [d.quote || []].flat(), size = Math.min(112, 270 / Math.max(1, lines.length), ...lines.map(q => (w - 20) / broad(q, 1))), slot = w / Math.max(1, d.parts.length), low = h - 118;
+  lines.forEach((q, i) => say(g, 0, 40 + size * (0.85 + i * 1.28), q, size, { w: 900, c: V.glow }));
+  if (d.who) say(g, 4, 40 + size * (0.85 + (lines.length - 1) * 1.28) + 72, d.who, 30, { w: 700, c: V.dim });
+  put(g, 'path', { d: `M0 ${low}H${w}`, stroke: V.line, 'stroke-width': 2 });
+  d.parts.forEach((p, k) => { const t = amount(p.n, d.unit), big = none(p.n) ? 26 : 64, nx = broad(t, big) + 14, tight = nx + broad(p.name, 26) > slot - 16; say(g, k * slot, low + (tight ? 58 : 82), t, tight ? Math.min(44, big) : big, { w: 900, c: k ? V.ink : V.glow }); say(g, k * slot + (tight ? 0 : nx), low + (tight ? 96 : 78), p.name, tight ? snug(p.name, slot - 16, 24) : 26, { w: 750 }); });
 });
 scene('before', (g, d, w, h) => {
   const row = h / d.rows.length, left = 260, right = 300, peak = most(d.rows.flatMap(q => [q.from, q.to])) || 1, r = Math.min(62, (w - left - right) / S3 / Math.ceil(peak), (row - 16) / 2);
@@ -359,7 +375,7 @@ const span = (g, d, w, h) => {
   for (let k = 1; k <= count; k++) say(g, x + (k - 0.5) * W, 22, k + d.tail, snug(k + d.tail, W - 2, 20), { a: 'm', w: (d.gates || []).includes(k) ? 900 : 700, c: (d.gates || []).includes(k) ? V.glow : V.dim });
   d.rows.forEach((q, i) => { const y = 40 + i * row + row / 2; rule(g, 40 + i * row, w); const open = none(q.from) || none(q.to), note = open ? `${q.note}${WORDS.comma}${WORDS.period} ${NODATA}` : q.note; say(g, 0, y - 2, q.name, snug(q.name, left - 10, 27 * slim), { w: 850 }); say(g, 0, y + 28 * slim, note, snug(note, left - 10, 20 * slim), { c: V.dim }); for (let k = 1; k <= count; k++) { const on = !open && k >= q.from && k <= q.to, gate = on && (d.gates || []).includes(k) && k === q.to; cell(g, x + (k - 0.5) * W, y, r, on ? { fill: d.gates && !gate ? V.cell : V.honey, edge: V.ground } : { part: 0 }); if (gate && r > 26) say(g, x + (k - 0.5) * W, y + 8, d.gateName || WORDS.gate, snug(d.gateName || WORDS.gate, r * 1.6, Math.min(22, r * 0.5)), { a: 'm', w: 850, c: V.soot }); } });
 };
-scene('team', span); scene('weeks', span);
+scene('weeks', span); scene('team', span);
 scene('case', (g, d, w, h) => {
   const unit = cellOf(d, d.rows.map(q => q.v)), cols = d.cols || 4, col = w / d.rows.length, peak = Math.max(1, Math.ceil(most(d.rows.map(q => Math.abs(q.v || 0))) / unit)), low = h - 84, r = Math.min((col - 40) / S3 / (cols + 0.5), (low - 64) / (2 + (Math.ceil(peak / cols) - 1) * 1.5));
   d.rows.forEach((q, i) => { const x = i * col, hot = q.name === d.pick, n = (q.v || 0) / unit, c = Math.ceil(Math.abs(n) - 1e-9); let top = low; for (let k = 0; k < c; k++) { const line = Math.floor(k / cols), cy = low - r - line * 1.5 * r; top = Math.min(top, cy - r); cell(g, x + (k % cols + 0.5 + (line % 2) / 2) * r * S3, cy, r, n < 0 ? { part: 0, edge: V.ink, dash: '5 4' } : { part: Math.min(1, n - k), fill: hot ? V.honey : V.cell, edge: hot ? V.rim : n - k < 1 ? V.cell : null }); }
@@ -369,6 +385,12 @@ scene('again', (g, d, w, h) => { const row = h / d.rows.length, left = 200, peak
 scene('goals', (g, d, w, h) => {
   const row = h / d.rows.length, left = 270, unit = cellOf(d, d.rows.flatMap(q => [q.goal, q.now])), peak = most(d.rows.flatMap(q => [q.goal, q.now])) / unit || 1, r = Math.min(40, (w - left - 200) / S3 / Math.ceil(peak), (row - 30) / 2);
   d.rows.forEach((q, i) => { const y = i * row + row / 2, W = r * S3, n = (q.now || 0) / unit, m = (q.goal || 0) / unit; if (i) rule(g, i * row, w); say(g, 0, y - 4, q.name, snug(q.name, left - 14, 28), { w: 850 }); say(g, 0, y + 28, q.note, snug(q.note || '', left - 14, 20), { c: V.dim }); for (let k = 0; k < Math.ceil(Math.max(m, n) - 1e-9); k++) { const cx = left + (k + 0.5) * W; /* 목표가 지금보다 낮으면 줄일 칸을 빈 점선 칸으로 보인다 */ cell(g, cx, y, r, !none(q.goal) && m < n && k >= m - 1e-9 ? { part: 0, edge: V.cell, dash: '6 5' } : n - k >= 1 ? { fill: V.cell } : { part: Math.max(0, n - k), fill: V.cell, edge: none(q.goal) ? V.cell : V.honey, dash: none(q.now) ? '6 5' : null }); } const names = d.names || [WORDS.now, WORDS.goal], bare = none(q.goal), big = bare ? `${names[0]} ${amount(q.now, d.unit)}` : amount(q.goal, d.unit); say(g, w - 10, y + 2, big, snug(big, 190, bare ? 30 : 54), { a: 'r', w: 900, c: bare ? V.ink : V.glow }); say(g, w - 10, y + 36, bare ? `${names[1]} ${NODATA}` : `${names[0]} ${amount(q.now, d.unit)}`, 22, { a: 'r', w: 750, c: V.dim }); });
+});
+/* 부록: 전체 칸 가운데 채운 칸이 제안 금액이다. 아래 줄은 값, 이름, 산식 */
+scene('sums', (g, d, w, h) => {
+  const unit = cellOf(d, [d.all]), n = (d.v || 0) / unit, all = (d.all || 0) / unit, f = fit(Math.max(n, all), w, 250, 44); for (let i = 0; i < Math.ceil(all - 1e-9); i++) { const line = Math.floor(i / f.cols), p = Math.max(0, Math.min(1, n - i)); cell(g, (i % f.cols + 0.5 + (line % 2) / 2) * f.r * S3, f.r + line * 1.5 * f.r, f.r, p >= 1 ? {} : { part: p, fill: p ? V.honey : null, edge: V.dim }); }
+  d.tell.forEach((t, i) => { const x = i * w / 2; cell(g, x + 16, 296, 15, i ? { part: 0, edge: V.dim } : {}); say(g, x + 42, 304, t, snug(t, w / 2 - 60, 24), { w: 800, c: i ? V.ink : V.glow }); });
+  const col = w / d.rows.length; rule(g, 340, w); d.rows.forEach((q, i) => { const x = i * col; say(g, x, 410, q.v, 54, { w: 900 }); say(g, x, 450, q.name, snug(q.name, col - 30, 24), { w: 850, c: V.glow }); tell(g, x, 486, q.how, 20, col - 50, { c: V.dim }); });
 });
 scene('decide', (g, d, w, h) => {
   const col = w / d.rows.length, top = 230, unit = cellOf(d, d.rows.map(q => q.v)), peak = Math.ceil(most(d.rows.map(q => q.v)) / unit) || 1, f = fit(peak, col - 50, top - 10, 60);
@@ -718,8 +740,36 @@ let seen = false; const finish = () => { if (seen) return; seen = true; headFit(
   }
   W.addEventListener('load', function () { setTimeout(name, 0); });
   /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  /* 두 줄이 된 제목은 줄이기 전에 먼저 위의 빈 곳으로 올린다. 위에 다른 글자가 있으면 거기까지만 올린다. */
+  function lift(s, h, S, first) {
+    if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+    var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+      r.selectNodeContents(w.currentNode);
+      var b = r.getBoundingClientRect();
+      if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+    }
+    var up = Math.min(box(h).top - top, S.width * 0.024);
+    if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+  }
+  function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+  /* 두 줄 제목에 밀린 부제나 제목 자신이 다른 글자와 겹치는지 본다. */
+  function hits(s, h) {
+    var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+    if (u && u.textContent.trim()) a.push(box(u));
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+    }
+    return false;
+  }
+  function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
   function fitTitles() {
-    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    var low = 1, all = [];
     slides().forEach(function (s) {
       if (s.hasAttribute('data-hd-skip')) return;
       var h = s.querySelector('[data-hd="title"]');
@@ -728,21 +778,30 @@ let seen = false; const finish = () => { if (seen) return; seen = true; headFit(
         return e && e.getClientRects().length && e.textContent.trim();
       })[0];
       var S = s.getBoundingClientRect(), W = S.width;
-      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      ['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
       var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
       function bad() {
         var b = box(h);
         if (b.right > S.right - pad + 2) return true;
+        if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+        if (b.height > first.height * 1.5 && hits(s, h)) return true;
         return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
       }
       if (!bad()) return;
       var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
       h.style.whiteSpace = 'normal';
       h.style.lineHeight = '1.2';
+      h.style.setProperty('text-wrap', 'balance');
       h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      if (bad()) h.style.lineHeight = '1.14';
+      if (bad()) lift(s, h, S, first);
       while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (k < 1) low = Math.min(low, k);
     });
+    /* 한 장이라도 줄었으면 크기가 같던 본문 제목을 모두 같은 크기로 맞춘다. */
+    if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
   }
   function tidy() { try { fitTitles(); name(); } catch (e) {} }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

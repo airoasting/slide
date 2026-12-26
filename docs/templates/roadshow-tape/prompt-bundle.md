@@ -11,17 +11,24 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 새로 짠 장에서는 덱의 본문 잉크색을 쓴다. 부록 A에 이미 있는 헤더는 색, 굵기, 간격을 그대로 쓴다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
-10. 주석, 출처, 각주는 1600×900 기준 14px 이상으로 하고(부록 A의 크기를 그대로 쓴다. 굵기 400, 보조 회색), 그 밖의 읽는 글자는 라벨과 눈금까지 16px 이상이다. 자리가 모자라면 글자를 줄이지 말고 문구를 덜어 낸다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
-11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A에 나오는 회사와 부서 이름은 모두 지어낸 견본이므로 결과물에 남기지 않는다. `<title>`, 그림의 `aria-label`, 스크립트 안의 글자까지 찾아 바꾼다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
-12. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가상 데이터임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.
-13. 사용자가 주제를 하나라도 주면 되묻지 말고 첫 답에서 완성된 HTML을 낸다. 본문의 "모호하면 한 번 되묻는다", "자료를 먼저 요청한다", "이런 발표에는 이 템플릿을 고르지 않는다"보다 이 규칙이 앞선다. 주제가 템플릿의 원래 쓰임과 다르거나 숫자가 적어도, 받은 내용으로 채울 수 있는 레이아웃을 골라 만들고 맞지 않는 장과 그 스크립트는 뺀다. 장은 `<section>`을 지워서 뺀다. 그 장의 그리기 함수는 그릴 자리가 없으면 스스로 건너뛰므로 그대로 두어도 된다. 함수를 지울 때는 그것을 부르는 줄도 함께 지우고, 다른 장이 함께 쓰는 함수인지 먼저 확인한다. 사용자가 숫자를 하나도 주지 않고 주제만 주었으면 가상 데이터로 끝까지 채우고, 표지와 출처 줄에 가상 데이터라고 적는다. 숫자를 일부라도 주었으면 주지 않은 숫자는 지어내지 않고 빼거나 "확인 필요"로 적는다. 본문이 다르게 말해도 이 기준을 따른다. 장수가 없으면 내용에 맞게 정한다. 더 받으면 좋은 자료는 HTML 뒤에 세 줄 안으로 적는다.
+10. 주석, 출처, 각주는 1600×900 기준 17px로 하고(부록 A의 크기를 그대로 쓴다. 굵기 400, 보조 회색), 그 밖의 읽는 글자는 라벨과 눈금까지 16px 이상이다. 자리가 모자라면 글자를 줄이지 말고 문구를 덜어 낸다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
+11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A에 나오는 회사와 부서 이름은 모두 지어낸 견본이므로 결과물에 남기지 않는다. `<title>`, 그림의 `aria-label`, 스크립트 안의 글자까지 찾아 바꾼다. 사용자가 자료를 주면서 회사 이름만 빠뜨렸으면 그 요소를 지우고, 주제만 주었을 때는 가상의 이름을 정해 넣는다. 본문에 이와 다른 말이 있어도 이 규칙을 따른다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
+12. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가안임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.
+13. 사용자가 주제를 하나라도 주면 되묻지 말고 첫 답에서 완성된 HTML을 낸다. 본문의 "모호하면 한 번 되묻는다", "자료를 먼저 요청한다", "이런 발표에는 이 템플릿을 고르지 않는다"보다 이 규칙이 앞선다. 주제가 템플릿의 원래 쓰임과 다르거나 숫자가 적어도, 받은 내용으로 채울 수 있는 레이아웃을 골라 만들고 맞지 않는 장과 그 스크립트는 뺀다. 장은 `<section>`을 지워서 뺀다. 그 장의 그리기 함수는 그릴 자리가 없으면 스스로 건너뛰므로 그대로 두어도 된다. 함수를 지울 때는 그것을 부르는 줄도 함께 지우고, 다른 장이 함께 쓰는 함수인지 먼저 확인한다. 사용자가 숫자를 하나도 주지 않고 주제만 주었으면 가안으로 끝까지 채우고, 표지와 출처 줄에 가안이라고 적는다. 숫자를 일부라도 주었으면 주지 않은 숫자는 지어내지 않고 빼거나 "확인 필요"로 적는다. 본문이 다르게 말해도 이 기준을 따른다. 장수가 없으면 내용에 맞게 정한다. 더 받으면 좋은 자료는 HTML 뒤에 세 줄 안으로 적는다.
 14. 결과를 한 번에 낼 분량이 걱정되면 쓰지 않는 슬라이드의 HTML은 뺀다. `<style>`과 스크립트는 줄이거나 "나머지는 같음"이라고 생략하지 않는다. 예외는 뺀 장에만 쓰던 그리기 함수, 그 호출, 쓰지 않는 `DATA` 항목이고, 이것은 분량을 줄이려고 함께 지울 수 있다. 여러 장이 함께 쓰는 함수는 남긴다. 답이 중간에 끊겨 이어 쓸 때는 앞 답의 마지막 글자 바로 다음 글자부터 쓴다. 이미 쓴 글자를 한 글자도 되풀이하지 않고, 인사말이나 코드 블록 표시도 새로 붙이지 않는다. 앞뒤 답을 그대로 이어 붙였을 때 한 파일이 되어야 한다. 파일을 다룰 수 있는 환경이면 부록 A를 파일로 저장한 뒤 고친다.
-15. 덱의 언어는 사용자가 말한 언어를 따르고, 말하지 않았으면 사용자가 내용을 쓴 언어를 따른다. 이 문서가 한국어라는 까닭으로 한국어 덱을 내지 않는다. HTML 앞뒤의 설명도 같은 언어로 쓴다. 한국어가 아니면 다음을 지킨다. (가) 보이는 글을 모두 그 언어로 쓰고 `<html lang>`을 바꾼다. 스크립트가 만드는 조사, 날짜, 단위, 낱말(예: "부터", "개", "억 원", "목표")과 `<title>`, `aria-label`까지 바꾸고, 다 만든 뒤 한글이 한 글자라도 남았는지 찾아본다. 조사를 붙이는 함수는 빈 글자를 내게 한다. 그리기 함수 안에 박힌 `%p`는 영어 pp, 일본어 ポイント로 바꾼다. 코드가 값과 단위를 붙여 쓰므로 영어 단위는 앞에 빈칸을 넣어 적는다(" min"). 조작 바의 말은 영어, 일본어, 중국어면 공용 코드가 바꾸므로 고치지 않는다. (나) `~함`·`~임`과 합니다체 규칙은 적용하지 않는다. 영어 헤드라인은 주어와 동사가 있는 짧은 문장(sentence case, 마침표 없음)으로, 일본어 보고서의 헤드라인은 체언이나 「〜した」「〜する」로 끝내고, 말하는 덱은 「です・ます」로 쓴다. (다) Pretendard에는 한자가 없다. `<html lang="ja">`나 `<html lang="zh-CN">`으로 바꾸면 공용 코드(`sl-lang`)가 글꼴, 줄바꿈, 조작 바의 말을 그 언어로 바꾼다. 일본어면 `<head>`에 `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap">`를, 중국어 간체면 `Noto+Sans+SC`로 같은 줄을 더한다. 영어는 Pretendard를 그대로 쓴다. 일본어 문장부호는 "、。（）：・〜"를 쓰고, 주와 출처는 「注：」「出典：」으로 적는다. Pretendard 하나만 쓰라는 규칙과 스크립트를 그대로 두라는 규칙보다 이 항목이 앞선다. (라) 사용자가 준 통화와 값을 지킨다. 환산을 청하지 않으면 통화를 바꾸지 않는다. 단위 이름을 바꾸면 값도 다시 계산한다(1,200억 원은 KRW 120 billion, 1,200億ウォン. 3만 명은 30,000 people). 그림의 한 칸 값, 눈금, 최댓값도 새 단위에 맞춘다. 통화 기호는 값 앞에, 음수 부호 뒤에 붙인다(-$3.3M). 단위를 뒤에만 붙이는 함수는 앞말도 받게 고치고, 고치기 어려우면 단위를 비우고 부제에 "USD million"처럼 적는다. 백만을 m 하나로 줄이면 미터로 읽히므로 £110M처럼 쓴다. 숫자 옆 단위가 길면 이름 쪽으로 옮긴다. (마) 영어는 한국어보다 길다. 헤드라인은 60자 안팎, 이름표는 두세 낱말로 줄이고, 넘치면 글자를 작게 하지 말고 문구를 줄인다. 한 글자씩 세로로 쌓거나 낱말 중간에서 끊지 않는다. 항목 이름은 짧게 쓰고 정식 이름은 주석에 적는다. 코드가 항목 이름을 이어 만드는 헤드라인도 60자 안팎인지 보고, 넘으면 직접 쓴 짧은 문장으로 바꾼다. 일본어의 숫자와 단위(6か月, 180万円)는 `white-space: nowrap`으로 묶는다. 화면을 볼 수 있으면 장마다 찍어 겹침과 잘림을 확인하고 고친 뒤에 낸다. 볼 수 없으면 가장 긴 이름표와 헤드라인을 먼저 줄인다.
-16. 글자를 크게 해 달라고 하면 화면을 통째로 확대하지 않는다. 한 장의 항목 수를 절반으로 줄여 장을 나누고, 본문 24px 이상, 이름표와 표 20px 이상, 주석 16px 이상(1600×900 기준)으로 키운다. 그림 안 글자를 키우면 이름표가 이웃과 겹치지 않는지 다시 본다.
-17. 스크립트를 새로 더할 때는 전체를 `(() => { ... })()` 안에 넣는다. 바깥에 `const top`, `name`, `status`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.
-18. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
+15. 덱의 언어는 사용자가 말한 언어를 따르고, 말하지 않았으면 사용자가 내용을 쓴 언어를 따른다. 이 문서가 한국어라는 까닭으로 한국어 덱을 내지 않는다. HTML 앞뒤의 설명도 같은 언어로 쓴다. 한국어가 아니면 다음을 지킨다.
+   - 보이는 글을 모두 그 언어로 쓰고 `<html lang>`을 바꾼다. 스크립트가 만드는 조사, 날짜, 단위, 낱말(예: "부터", "개", "억 원", "목표")과 `<title>`, `aria-label`까지 바꾸고, 다 만든 뒤 한글이 한 글자라도 남았는지 찾아본다. 조사를 붙이는 함수는 빈 글자를 내게 한다. 그리기 함수 안에 박힌 `%p`는 영어 pp, 일본어 ポイント, 중국어 个百分点으로 바꾼다. 코드가 값과 단위를 붙여 쓰므로 영어 단위는 앞에 빈칸을 넣어 적는다(" min"). 조작 바의 말은 영어, 일본어, 중국어면 공용 코드가 바꾸므로 고치지 않는다.
+   - `~함`·`~임`과 합니다체 규칙은 적용하지 않는다. 영어 헤드라인은 주어와 동사가 있는 짧은 문장(sentence case, 마침표 없음)으로, 일본어 보고서의 헤드라인은 체언이나 「〜した」「〜する」로 끝내고, 말하는 덱은 「です・ます」로 쓴다. 중국어 헤드라인은 주어와 동사가 있는 단정문으로 쓰고 끝에 마침표를 찍지 않으며 28자 안팎으로 맞춘다.
+   - Pretendard에는 한자가 없다. `<html lang="ja">`나 `<html lang="zh-CN">`으로 바꾸면 공용 코드(`sl-lang`)가 글꼴, 줄바꿈, 조작 바의 말을 그 언어로 바꾼다. 일본어면 `<head>`에 `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap">`를, 중국어 간체면 `Noto+Sans+SC`로 같은 줄을 더한다. 영어는 Pretendard를 그대로 쓴다. 일본어 문장부호는 "、。（）：・〜"를 쓰고, 주와 출처는 「注：」「出典：」으로 적는다. 중국어 간체는 "，。（）：、"를 쓰고 「注：」「来源：」으로 적는다. 그리기 함수 안에 박힌 반각 쉼표와 괄호도 전각으로 바꾼다. Pretendard 하나만 쓰라는 규칙과 스크립트를 그대로 두라는 규칙보다 이 항목이 앞선다.
+   - 사용자가 준 통화와 값을 지킨다. 환산을 청하지 않으면 통화를 바꾸지 않는다. 단위 이름을 바꾸면 값도 다시 계산한다(1,200억 원은 KRW 120 billion, 1,200億ウォン, 1,200亿韩元. 억은 중국어 亿, 만은 万이다. 3만 명은 30,000 people). 그림의 한 칸 값, 눈금, 최댓값도 새 단위에 맞춘다. 통화 기호는 값 앞에, 음수 부호 뒤에 붙인다(-$3.3M). 단위를 뒤에만 붙이는 함수는 앞말도 받게 고치고, 고치기 어려우면 단위를 비우고 부제에 "USD million"처럼 적는다. 백만을 m 하나로 줄이면 미터로 읽히므로 £110M처럼 쓴다. 숫자 옆 단위가 길면 이름 쪽으로 옮긴다.
+   - 영어는 한국어보다 길다. 헤드라인은 65자 안으로 써야 원래 크기의 한 줄에 들어간다. 사용자가 더 긴 제목을 원하면 두 줄까지 쓰며, 공용 코드가 두 줄로 접고 모든 장의 제목 크기를 하나로 맞춘다. 이름표는 두세 낱말로 줄이고, 넘치면 글자를 작게 하지 말고 문구를 줄인다. 한 글자씩 세로로 쌓거나 낱말 중간에서 끊지 않는다. 항목 이름은 짧게 쓰고 정식 이름은 주석에 적는다. 코드가 항목 이름을 이어 만드는 헤드라인도 60자 안팎인지 보고, 넘으면 직접 쓴 짧은 문장으로 바꾼다. 일본어와 중국어의 숫자와 단위(6か月, 180万円, 45亿元)는 `white-space: nowrap`으로 묶는다. 화면을 볼 수 있으면 장마다 찍어 겹침과 잘림을 확인하고 고친 뒤에 낸다. 볼 수 없으면 가장 긴 이름표와 헤드라인을 먼저 줄인다.
+16. 글자를 크게 해 달라고 하면 화면을 통째로 확대하지 않는다. 한 장의 항목 수를 절반으로 줄여 장을 나누고, 본문 24px 이상, 이름표와 표 20px 이상, 주석 18px 이상(1600×900 기준)으로 키운다. 그림 안 글자를 키우면 이름표가 이웃과 겹치지 않는지 다시 본다.
+17. PPTX로 만들 때는 다음을 지킨다. (가) HTML 복제, 조작 바, `showSlide`, 무대 단위(cqw)처럼 웹에만 있는 규칙은 적용하지 않고 색, 배치, 문장, 숫자 규칙만 옮긴다. 13.333×7.5인치에서 1600×900 기준 1px은 0.6pt다. 본문에 pt가 없는 글자는 이 비율로 바꾸고, 어떤 글자도 10pt보다 작게 쓰지 않는다. (나) 막대, 선, 원처럼 파워포인트에 있는 차트는 편집할 수 있는 차트 개체로, 표는 표 개체로 넣는다. 표의 숫자는 오른쪽으로 맞추고, 행이나 열 이름에 단위가 있으면 값에는 단위를 되풀이하지 않는다. 막대는 `invertIfNegative`를 끄고 축은 0에서 시작한다. 템플릿만의 그림은 도형으로 그려 한 묶음으로 만들고 이름을 붙인다. 화면을 그림 한 장으로 넣지 않는다. (다) 제목은 제목 개체 틀에 넣고, 그림과 차트에는 대체 텍스트를 단다. 도형의 기본 그림자와 테두리를 끈다. (라) 글꼴은 라틴과 동아시아에 모두 Pretendard를 지정한다. 없는 PC에서는 다른 글꼴로 바뀌므로 글상자 폭을 15% 넉넉히 두고, 답변에 글꼴 설치나 "맑은 고딕"으로 바꾸는 방법을 한 줄로 알린다. 굵기 600 이상은 굵게, 500 이하는 보통으로 쓴다. (마) 자료가 없어 채울 수 없는 장은 빼고, 있는 장의 빈 값은 "자료 없음", 앞으로 정할 항목은 "확인 필요"로 적는다. (바) 저장한 뒤 PDF나 그림으로 바꿔 장마다 겹침, 잘림, 줄바꿈을 보고 고친다.
+18. 숫자는 낼 때 한 번 더 맞춘다. (가) 같은 열, 같은 그림, 같은 지표의 소수 자릿수를 하나로 맞춘다. 6과 5.8이 함께 있으면 6.0과 5.8로 쓴다. 코드가 .0을 지우면 그 자리를 고친다. 제목에 쓴 숫자는 같은 장의 그림에서 그대로 찾을 수 있어야 하고, 값과 조사는 줄이 나뉘지 않게 붙여 둔다. (나) 같은 장에 놓인 이익, 투자액, 회수 기간은 같은 가정에서 나온 값이어야 하고, 요약 장과 요청 장의 금액과 기한이 본문과 같아야 한다. (다) 승인을 받는 덱은 앞의 두 장 안에 무엇을, 얼마를, 언제까지 정해 달라는지 한 줄로 먼저 적는다. (라) 값이 없는 기간이 이어지면 빈칸을 늘어놓지 않고 값이 있는 시점만 그린다. (마) 빈 값은 그림과 표에서는 "자료 없음", 문장에서는 "확인 필요"로 적고, 없어도 되는 말은 뺀다. "확인 필요"가 셋을 넘으면 한 줄로 모은다. (바) 가상 숫자로 채웠으면 답변뿐 아니라 표지와 출처 줄에도 "가안"라고 적는다.
+19. 스크립트를 새로 더할 때는 전체를 `(() => { ... })()` 안에 넣는다. 바깥에 `const top`, `name`, `status`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.
+20. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
 
 ## 0.1 차트와 비주얼 고르기
 
@@ -48,9 +55,9 @@
 2. 나쁜 소식은 첫 장이나 둘째 장에서 먼저 말하고, 그 옆에 대책과 기한을 둔다. 색과 소재로 가리지 않는다.
 3. 합계, 비율, 증감은 원자료로 다시 계산해 장끼리 맞춘다. 증가와 감소가 섞인 기여율은 같은 방향 항목의 합을 분모로 하고 분모를 적는다. 자료끼리 어긋나면 하나를 골라 쓰고, 어긋난 두 값을 HTML 뒤에 알린다.
 4. 빈칸은 0이 아니다. 없는 값은 "자료 없음"으로 남기고 합계와 평균에서 빼며, 뺀 사실을 각주에 적는다.
-5. 돈이나 승인을 요청하는 덱은 금액, 얻는 것, 회수 시점, 나쁜 경우를 한 장에 모으고, 마지막 장 제목에 언제까지 무엇을 얼마 요청하는지 쓴다. 받은 자료에 없는 항목은 "확인 필요"로 둔다.
+5. 돈이나 승인을 요청하는 덱은 금액, 얻는 것, 회수 시점, 나쁜 경우를 한 장에 모으고, 마지막 장 제목에 언제까지 무엇을 얼마 요청하는지 쓴다. 얻는 것과 회수 시점은 요청 금액 전체를 기준으로 적고, 일부에만 해당하면 어느 몫인지 밝힌다. 받은 자료에 없는 항목은 "확인 필요"로 둔다.
 6. 직원, 주민, 구직자, 고객에게 말하는 덱이면 어느 템플릿이든 합니다체로 쓴다. 감원, 사고, 사과를 전하면 소재 그림과 밝은 장식을 덜고, 일어난 일, 영향을 받는 사람, 지금 하는 조치, 다음 연락 시점의 순서로 쓴다.
-7. 사용자가 말한 장수는 본문의 장수 범위보다 앞선다. 한 장이면 표지 없이 결론, 근거 그림 하나, 숫자 둘이나 셋, 요청 한 줄을 담는다. 3장은 표지, 근거, 요청이고, 4~6장이면 요약과 근거를 더한다. 17장이 넘으면 장 구분을 둔다.
+7. 사용자가 말한 장수는 본문의 장수 범위보다 앞선다. 한 장이면 표지 없이 결론, 근거 그림 하나, 숫자 둘이나 셋, 요청 한 줄을 담는다. 3장은 본문이 정한 세 장을 따르고, 정한 것이 없으면 표지, 근거, 요청이다. 4~6장이면 요약과 근거를 더한다. 17장이 넘으면 장 구분을 둔다.
 
 ## 0.3 자료가 거칠 때
 
@@ -63,7 +70,7 @@
 7. 회사 색을 받으면 강조색 자리에만 넣는다. 바탕과의 대비가 본문 4.5:1, 큰 글자 3:1에 못 미치는 장에는 같은 색을 밝게 하거나 어둡게 해서 쓴다. 그림과 스크립트에 직접 적힌 색도 함께 바꾼다.
 8. 회사 이름이 길면 표지와 `<title>`에만 전체를 쓰고, 다른 장에는 부서명이나 사용자가 쓴 약칭을 쓴다. 약칭을 지어내지 않는다.
 9. 표로만 만들어 달라고 하면 이웃한 장의 형태를 달리하는 규칙을 풀고, 비교표, 목록표, 재무표, 결정표로 모양과 강조 자리를 바꾼다.
-10. 값의 크기가 원본과 다르면 그림의 배율과 눈금 간격을 최댓값에서 다시 계산한다. 네 자리부터 쉼표를 넣고 정수에 .0을 붙이지 않는다.
+10. 값의 크기가 원본과 다르면 그림의 배율과 눈금 간격을 최댓값에서 다시 계산한다. 네 자리부터 쉼표를 넣고 같은 열의 값이 모두 정수면 .0을 붙이지 않고, 소수가 섞이면 자릿수를 맞춘다.
 11. `DATA`와 HTML을 바꾼 뒤 그리기 함수 안의 한글과 `aria-label`까지 훑어, 원래 주제의 말이 남아 있으면 바꾼다. `DATA` 항목을 지우기 전에는 남은 함수가 그 이름을 쓰는지 찾아보고, 쓰면 남긴다.
 12. 끝내기 전에 예시의 회사 이름, 날짜, 숫자가 남았는지 찾아 0건으로 만든다. 지운 장의 `DATA`와 그리기 함수를 남겼으면 그 안의 예시 값도 함께 찾는다.
 
@@ -121,9 +128,9 @@
 - 굵기: 장 제목, 표지 워드마크, 한 장을 끌고 가는 큰 결론 숫자(3, 10, 11) 900, 지표 숫자와 단위 800, 차트 값과 표 항목 700, 라벨 600, 본문과 캡션 500.
 - 표, 계산표, 인원, 막대 값, 축처럼 숫자가 세로로 줄을 맞추는 곳은 `font-variant-numeric: tabular-nums`를 켠다. 큰 결론 숫자와 제목은 비례폭으로 둔다. 고정폭으로 두면 1로 시작하는 숫자의 왼쪽이 여백선에서 밀린다.
 - 키커와 캡션의 영문은 대문자로 쓰고 자간 0.04~0.08em을 준다.
-- 크기 기준 (16:9 무대, `cqw`): 장 제목 `.hl` 2.95cqw(행간 1.1, 한 줄 원칙), 서브타이틀 `.sub` 1.5cqw(1600×900에서 24px, 굵기 700, 자간 -0.015em, 글자색 `--fg`), 표지 워드마크 17.5cqw(회사명 길이 규칙은 아래 워드마크 줄을 따름), 표지 제목 3.2cqw, 마무리 제목 4.9cqw, 본문 1.125~1.35cqw(18px 이상), 캡션·축·표 머리글 최소 16px (1cqw). 출처는 14px(`.src` 0.875cqw, 굵기 400, 보조색). 세워 놓은 띠의 축 글자(`.lv span`, `.col span`)는 600으로 쓴다.
+- 크기 기준 (16:9 무대, `cqw`): 장 제목 `.hl` 2.95cqw(행간 1.1, 한 줄 원칙), 서브타이틀 `.sub` 1.5cqw(1600×900에서 24px, 굵기 700, 자간 -0.015em, 글자색 `--fg`), 표지 워드마크 17.5cqw(회사명 길이 규칙은 아래 워드마크 줄을 따름), 표지 제목 3.2cqw, 마무리 제목 4.9cqw, 본문 1.25~1.5cqw(20px 이상), 캡션·축·표 머리글 1.25cqw(20px). 출처는 17px(`.src` 1.0625cqw, 굵기 400, 보조색). 세워 놓은 띠의 축 글자(`.lv span`, `.col span`)는 600으로 쓴다.
 - 워드마크 크기 (회사명 글자 수): 3자 이하 17.5cqw(기본), 4~5자 약 11cqw(`.wordmark.wm-m`), 6자 이상은 영문 워드마크로 바꾸거나 7.5cqw 2줄(`.wordmark.wm-l`). 스크립트가 글자 수를 세어 클래스를 자동으로 붙이므로 손으로 크기를 고치지 않는다.
-- 투사 가독성 하한: 1600×900 창에서 글자는 14px보다 작게 쓰지 않고, 읽는 글은 16px 이상으로 쓴다. 캡션, 범례, 축 눈금, 차트 값, 표는 최소 16px (1cqw)이고(출처만 예외로 14px), 본문은 1.125cqw(18px) 이상이다. 고객당 수익 SVG 안 글자는 viewBox 990 폭 기준 18 이상으로 쓴다. 작은 글자가 넘치면 줄이지 말고 문장을 덜어 낸다.
+- 투사 가독성 하한: 1600×900 창에서 글자는 어디서나 16px 이상으로 쓴다. 캡션, 범례, 축 눈금, 표 머리글, 설명 글, 단위는 모두 1.25cqw(20px) 이상이고 출처만 17px이다. 마무리 장의 칸 금액(5억 원)만 1.15cqw까지 줄인다. 성장 계획의 이정표 설명은 1.5cqw(24px)로 두 줄까지 쓴다. 고객당 수익 SVG 안 글자는 viewBox 990 폭 기준 20 이상으로 쓴다. 작은 글자가 넘치면 줄이지 말고 문장을 덜어 낸다.
 - 보조 글자는 바탕과 4.5:1 이상 대비를 지킨다(라일락과 종이 위 `--haze`, 가지색 위 `--mist`).
 - 숫자 뒤 단위(억 원, 곳, %, 개월)는 숫자의 0.25~0.45배 크기로 붙인다.
 - 한국어 줄바꿈은 `word-break: keep-all`이다.
@@ -173,7 +180,7 @@
 | 5 | 시장: 띠와 확대 | 라일락 | `.tam-lab`, `.tape.tam > .tk`, `.zoom`, `.sam > .seg` | 전체 시장 띠 안의 우선 업종과 목표, 우선 업종만 무대 폭으로 넓혀 업종 5개로 끊은 띠 |
 | 6 | 경쟁: 두 단위의 띠 | 라일락 | `.cp > .cp-row(.me)`, `.ms.cost`, `.ms.day`, `.diff` | 유형별 연 비용 띠와 경보 선행일 띠, 자사와 최고가 유형의 비용 차이 |
 | 7 | 고객당 수익: 달 눈금 | 라일락 | `.ue-grid`, `.slip.ue-board > svg.pay`, `.stats > .stat` | 달마다 하나씩 자라는 누적 이익 눈금, 확보 비용 점선, 회수 시점, 지표 4개. 기간 안에 회수하지 못하면 그 사실을 붉은 글자로 적음 |
-| 8 | 성장 계획 테이프 | 가지색 | `.plan > .tape + .marks > .mk(.hit)`, `.mk > .st` | 달 눈금 테이프에서 손익분기 달부터 산호색 눈금을 하나씩 찍음. 달 눈금의 가운데와 이정표 세로선이 같은 시간축에 놓임. 분기 이정표 5곳과 목표 ARR 막대(눈금 없음) |
+| 8 | 성장 계획 테이프 | 가지색 | `.plan > .tape(.now, .grow, .key) + .marks > .mk(.hit)` | 현재 달부터 달마다 막대 하나를 세움. 높이 = 그 달의 목표 ARR, 손익분기 달부터 산호색. 막대 가운데와 이정표 세로선이 같은 시간축에 놓임. 아래에 분기 이정표 5곳, 테이프 오른쪽 빈자리에 읽는 법(`.key`) 세 줄 |
 | 9 | 자금: 끊은 띠 | 라일락 | `.fund > .s(.hit)`, `.fund-scale`, `.slip.fund-run`, `.fund-tbl` | 120눈금을 용도별 네 조각으로 끊음. 종이띠에 손익분기 전 월 집행액, 뒤 월 집행액, 손익분기까지 개월, 그때 잔액. 잔액의 용도는 띠 아래 가운데에 적음. 헤드라인은 "~에 배정함"처럼 동사로 끝냄 |
 | 10 | 팀: 경력 띠 | 라일락 | `.tm-avg`, `.hc.perf > .hc-row`, `.crew > .mate`, `.avg` | 평균 경력 큰 숫자, 부문별 인원 눈금, 경영진 4명의 경력 띠와 평균 세로선 |
 | 11 | 투자 조건: 남은 빈 구간 | 라일락 | `.tape.round > .p(.open)`, `.round-lab`, `.slip.terms > div(.hit)` | 확약된 80눈금과 비어 있는 40눈금, 3열 2행 조건표 |
@@ -218,12 +225,12 @@
 ### 4.3 숫자
 
 - 4자리 이상은 천 단위 쉼표를 찍는다(7,400억 원). 소수는 한 자리까지다.
-- 같은 숫자는 덱 전체에서 같은 표기로 쓴다. 기본 덱의 맞물림은 다음과 같다. ARR 64억 원 ÷ 공장 212곳 = 공장당 연 매출 3,020만 원, 3,020만 원 × 72% ÷ 12 = 월 이익 181만 원, 확보 비용 2,600만 원 ÷ 181만 원 = 14.4개월, 연 이탈률 = 이탈 4곳 ÷ 1년 전 고객 96곳 = 4.2%(분모는 반드시 1년 전 고객 수로 적음), 5년 이익 = 3,020만 원 × 72% × (1 + 0.958 + 0.958² + 0.958³ + 0.958⁴) = 약 1억 원(연 이탈 4.2% 반영, 기존 고객의 매출 확대분 제외), 약 1억 원 ÷ 2,600만 원 = 3.8배, 문제 장 정지 조각 14 + 3 = 17회, 손익분기 전 2027.01~2028.06 18개월 × 월 5억 원 = 90억 원, 손익분기 뒤 2028.07~2029.06 12개월 × 월 2.5억 원 = 30억 원, 합계 120억 원, 손익분기 시점 잔액 120 − 90 = 30억 원(베트남 확장과 운영 예비비로 사용), 요약 장 왼쪽 큰 숫자는 성장 계획 2028 Q2 목표 ARR 170억 원이고 그 아래 줄에 현재 64억 원과 투자 120억 원을 적음, 140시간 × 380만 원 = 5.3억 원, SAM 2,300 + 1,800 + 1,400 + 1,100 + 800 = 7,400억 원, 자금 48 + 36 + 24 + 12 = 120억 원, 모집 리드 60 + 기존 20 + 남은 40 = 120억 원, 라운드 전체 지분율 120 ÷ 800 = 15.0%, 남은 40억 지분율 40 ÷ 800 = 5.0%, 경영진 경력 (18 + 14 + 16 + 12) ÷ 4 = 15년, 인원 41 + 33 + 12 = 86명. LTV처럼 가정이 들어간 값은 측면 설명이나 출처에 가정(이탈률, 확장분 포함 여부)을 적는다. 하나를 바꾸면 연결된 장을 모두 고친다.
+- 같은 숫자는 덱 전체에서 같은 표기로 쓴다. 기본 덱의 맞물림은 다음과 같다. ARR 64억 원 ÷ 공장 212곳 = 공장당 연 매출 3,020만 원, 3,020만 원 × 72% ÷ 12 = 월 이익 181만 원, 확보 비용 2,600만 원 ÷ 181만 원 = 14.4개월, 연 이탈률 = 이탈 4곳 ÷ 1년 전 고객 96곳 = 4.2%(분모는 반드시 1년 전 고객 수로 적음), 5년 이익 = 3,020만 원 × 72% × (1 + 0.958 + 0.958² + 0.958³ + 0.958⁴) = 약 1억 원(연 이탈 4.2% 반영, 기존 고객의 매출 확대분 제외), 약 1억 원 ÷ 2,600만 원 = 3.8배, 문제 장 정지 조각 14 + 3 = 17회, 손익분기 전 2027.01~2028.06 18개월 × 월 5억 원 = 90억 원, 손익분기 뒤 2028.07~2029.06 12개월 × 월 2.5억 원 = 30억 원, 합계 120억 원, 손익분기 시점 잔액 120 − 90 = 30억 원(베트남 확장과 운영 예비비로 사용), 요약 장 왼쪽 큰 숫자는 성장 계획 2028 Q2 목표 ARR 170억 원이고 그 아래 줄에 현재 64억 원과 투자 120억 원을 적음, 140시간 × 380만 원 = 5.3억 원, SAM 2,300 + 1,800 + 1,400 + 1,100 + 800 = 7,400억 원, 자금 48 + 36 + 24 + 12 = 120억 원, 모집 리드 60 + 기존 20 + 남은 40 = 120억 원, 라운드 전체 지분율 120 ÷ 800 = 15.0%, 남은 40억 원 지분율 40 ÷ 800 = 5.0%, 경영진 경력 (18 + 14 + 16 + 12) ÷ 4 = 15년, 인원 41 + 33 + 12 = 86명. LTV처럼 가정이 들어간 값은 측면 설명이나 출처에 가정(이탈률, 확장분 포함 여부)을 적는다. 하나를 바꾸면 연결된 장을 모두 고친다.
 - 띠 길이는 `--n`(값)만 고치면 따라온다. 눈금 간격 `--u`는 `data-fit`이 있는 부모에서 스크립트가 계산한다. `sum`은 조각의 합을, `max`는 가장 긴 조각을 `data-len`에 맞춘다. `data-base`는 `--n` 1이 뜻하는 양, `data-unit`은 단위다.
   - 04는 억 원을 그대로 `--n`에 적고 세로 눈금선도 자동으로 정해진다. 1,000억 원이 넘어도 띠가 넘치지 않는다
-  - 05와 06의 비용은 `data-base="100"`이라 `--n:23`이 2,300이다. 08의 이정표 막대는 `data-base="10"`이다
+  - 05와 06의 비용은 `data-base="100"`이라 `--n:23`이 2,300이다.
   - 띠 옆에 적힌 숫자 글자는 HTML에 있으므로 `--n`과 함께 고친다. 음수와 빈 값은 띠 없이 숫자만 남는다. 손실은 `−30`처럼 적는다
-  - 08의 가로 위치 = 기준 시점 이후 개월 수 × `--u`(90cqw ÷ 33). 이정표 열은 6개월 간격 5개다
+  - 08의 가로 위치 = (기준 시점 이후 개월 수 + 0.5) × `--u`(90cqw ÷ 33.5). 막대 높이는 `.plan`의 `data-now`(현재 ARR)와 각 이정표의 `data-m`, `.arr` 숫자에서 스크립트가 계산하고, 이정표 사이의 달은 직선으로 잇는다. 그 사실을 출처 줄에 적는다. 이정표 열은 6개월 간격 5개다
   - 10의 평균선은 경력 띠의 평균에서 저절로 정해진다. 큰 평균 숫자와 계산식은 함께 고친다
 - 문제 장의 정지 횟수는 `.hits`의 `data-total`(전체 정지)과 `data-now`(사전 신호가 있던 정지)로 그린다. 조각 1개가 정지 1회이고 40회를 넘으면 전체를 40조각으로 나눈다. 이때 범례의 "1조각 = 정지 1회"를 고친다. `.hits-n`의 큰 숫자와 비율, 범례의 횟수도 같은 값으로 함께 고친다.
 - 첫 모집이라 확약이 아직 없으면 마무리 장 `.cl-tape`의 `data-left`를 `data-total`과 같게 두고, 투자 조건 장 `.tape.round`의 확약 칸은 `--n:0`으로 둔다. 확약 칸과 그 이름이 빠지고 남은 칸이 전체 폭을 쓴다. 제목과 부제의 "확약받고"도 함께 지운다.
@@ -234,7 +241,7 @@
 
 ### 4.4 출처
 
-- 데이터가 있는 장은 `.src`에 "출처: 원자료, 시점, 분석 주체" 한 줄을 둔다. 출처는 14px(0.875cqw), 굵기 400, 보조색이다. 사용자가 출처를 주지 않으면 "출처: 사용자 제공 데이터, 팀 분석"으로 쓴다. 출처를 지어내지 않는다.
+- 데이터가 있는 장은 `.src`에 "출처: 원자료, 시점, 분석 주체" 한 줄을 둔다. 출처는 17px(1.0625cqw), 굵기 400, 보조색이다. 사용자가 출처를 주지 않으면 "출처: 사용자 제공 데이터, 팀 분석"으로 쓴다. 출처를 지어내지 않는다.
 - 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
 - 진행 레일, 상단 키커 장 번호, 요약표 쪽 번호는 두지 않는다. 요약표 항목 번호 `td.no`은 01부터 순서대로 손으로 적는다. "/ 10" 같은 총 장 수를 적지 않는다.
 - 표지에는 `{회사 이름}` 록업을 둔다. 마무리 연락처 줄에도 같은 록업이 들어간다.
@@ -261,7 +268,7 @@
 - 값 `--n`, `data-base`, `data-unit`. "1눈금 = ..." 문구는 저절로 바뀐다. 회사 이름은 `.wordmark`와 `.co`에 있다. 이름이 13자를 넘어도 표지 글자가 저절로 작아진다
 - 띠에 붙은 값 글자, 07의 `data-gain`, `data-cost`, `data-months`, 분기별 정지 조각의 `i.f`, `i.o` 개수와 `b` 합계, 자금 장 `.fund-run`의 손익분기 전 월 집행액, 손익분기 뒤 월 집행액, 손익분기까지 개월, 손익분기 시점 잔액
 - 성장 계획 이정표 간격(`.marks`의 열 폭과 왼쪽 여백)과 각 이정표의 `data-m`(기준일부터 개월 수)
-- 손익분기 달은 08의 `.plan`에 적은 `--even`(개월 수) 하나로 바꾼다. 산호색 눈금의 시작과 개수, 강조할 이정표가 함께 바뀐다. 글은 스크립트가 고치지 않으므로 08의 제목과 이정표 설명, 02의 요약, 09의 부제, 표, `.fund-run`, `.fund-scale`, 12의 `손익분기가 6개월 늦으면` 칸에서 같은 달과 금액을 고친다. 끝나면 `손익분기`로 파일을 검색해 모두 확인한다
+- 손익분기 달은 08의 `.plan`에 적은 `--even`(개월 수) 하나로 바꾼다. 산호색 막대의 시작과 개수, 강조할 이정표가 함께 바뀐다. 글은 스크립트가 고치지 않으므로 08의 제목과 이정표 설명, 02의 요약, 09의 부제, 표, `.fund-run`, `.fund-scale`, 12의 `손익분기가 6개월 늦으면` 칸에서 같은 달과 금액을 고친다. 끝나면 `손익분기`로 파일을 검색해 모두 확인한다
 - 회사 이름이 없으면 `.wordmark`와 `.co`를 비운다. 표지 제목이 왼쪽 위로 옮겨 가며 커진다. 매출 성장의 띠 수(`.stand > .col`)는 5개에서 9개까지 저절로 나뉜다
 - 눈금은 온전히 들어가는 것만 그린다. 4.5눈금이면 4개를 그리고 띠의 길이는 4.5눈금으로 둔다
 
@@ -318,7 +325,7 @@
 - 마무리를 "감사합니다"로 닫기, 마감 날짜를 빼기, 계획이 늦어질 때의 이야기를 빼기.
 - "신규 지분율"처럼 라운드 전체 지분율과 잔여분 지분율을 섞어 적기. 어느 금액의 지분율인지 라벨에 밝힌다.
 - 표본 하나의 숫자를 전체 고객의 숫자처럼 제목에 쓰기.
-- 캡션과 축을 최소 16px (1cqw)보다 작게 줄이기(출처만 14px).
+- 캡션과 축을 최소 16px (1cqw)보다 작게 줄이기(출처는 17px).
 - 제목이 40자를 넘거나 `~습니다`로 끝나기.
 - em dash를 쓰기.
 - `vw`, `vh`로 크기를 잡기. 무대 단위는 `cqw`, `cqh`다.
@@ -326,8 +333,8 @@
 
 ## 9. 출력 계약
 
-- HTML 모드: 고친 전체 HTML 한 블록과 한 줄 요약을 돌려준다. 기본 출력은 HTML 파일 하나다.
-- PPTX 모드: `.pptx` 파일 또는 그것을 만드는 Python 스크립트, 한 줄 요약, 파일 경로를 돌려준다.
+- HTML 모드: 전체 HTML, 한 줄 요약, 필요하면 가안으로 채운 값과 빈 값을 세 줄 안으로 적는다. 기본 출력은 HTML 파일 하나다.
+- PPTX 모드: `.pptx` 파일이나 그것을 만드는 Python 스크립트, 한 줄 요약, 파일 경로, 필요하면 가안으로 채운 값과 빈 값을 세 줄 안으로 적는다.
 - 코드 안에 "여기 수정함" 같은 주석을 남기지 않는다.
 - 사용자에게 보내는 답변은 `~습니다`, `~입니다`로 쓴다. 이는 채팅 답변 규칙이고, 슬라이드 카피는 `~함`, `~임`을 유지한다.
 - 모든 장은 서로 다른 시각 형식을 쓴다.
@@ -337,7 +344,7 @@
 1. 표지 제목이 모집액과 남은 금액을 말하는가. 본문 장 제목이 동사로 끝나고 공백 빼고 40자 이내인가. 모든 콘텐츠 장에 서브타이틀이 있는가.
 2. 본문에 `~습니다`, `~입니다`, `~합니다`가 없는가(편지, 직접 인용, 사과, 감사, 끝인사는 예외).
 3. em dash와 en dash가 0개인가.
-4. 데이터 장마다 `출처:` 한 줄이 있고, 출처는 14px인가.
+4. 데이터 장마다 `출처:` 한 줄이 있고, 출처는 17px인가.
 5. §4.3 맞물림 숫자가 모든 장에서 같은가.
 6. 산호색이 장마다 결론 값 하나와 그 눈금에만 있는가. 글자에는 `--hit`을 썼는가.
 7. 이웃한 두 장의 시각 형식이 다른가. 가지색 바탕이 표지, 구분 장, 마무리에만 있는가.
@@ -345,7 +352,7 @@
 9. 새 색, 새 폰트가 없는가. 크기 단위가 `cqw`, `cqh`인가.
 10. 슬라이드가 `<div class="sl-frame">` 안에 있고, 처음 장 하나만 `active`인가.
 11. 마무리이 결론, 날짜가 있는 다음 단계 3개, 연락처로 닫히는가.
-12. 글자가 무대 밖으로 나가거나 잘리지 않는가. 1600×900에서 출처를 뺀 글자 가운데 최소 16px (1cqw)보다 작은 글자가 없는가.
+12. 글자가 무대 밖으로 나가거나 잘리지 않는가. 1600×900에서 글자 가운데 최소 16px (1cqw)보다 작은 글자가 없는가.
 13. 슬라이드 안에 쪽 번호, 키커 장 번호, 진행 레일이 없는가(쪽수는 조작 바에만 보인다). 요약표 항목이 절취선으로 나뉘어 있는가. 눈금을 쓴 차트마다 "1눈금 = ..." 문구와 축척 공식 주석이 있는가.
 14. 모든 콘텐츠 장의 서브타이틀이 종결 없는 명사형(대상, 단위, 기준 시점)인가. 헤드라인 top(67px, 47px, 굵기 900), 서브타이틀 top(148px, 24px, 굵기 700, 본문 글자색)과 콘텐츠까지 간격(46px), `.cnt` 시작선(229px)과 끝선(783px)이 1600×900에서 모든 콘텐츠 장에서 같은가. 헤드라인이 한 줄이고 서브타이틀과 29px 떨어져 있는가.
 15. 인쇄 시 배경색 유지(print-color-adjust: exact) 규칙을 지움 없이 둠
@@ -364,7 +371,7 @@ PPTX 모드에서는 다음을 더 본다.
 ### 10.1 도구와 크기
 
 - `python-pptx`를 쓴다. `prs.slide_width = Inches(13.333)`, `prs.slide_height = Inches(7.5)`로 16:9를 맞춘다.
-- 글자 크기(1cqw = 9.6pt): 장 제목 28pt, 서브타이틀 14pt, 본문 11~13pt, 표지 제목 31pt, 마무리 제목 47pt, 캡션 9.6pt, 출처 8.4pt.
+- 글자 크기(1cqw = 9.6pt): 장 제목 28pt, 서브타이틀 14pt, 본문 11~13pt, 표지 제목 31pt, 마무리 제목 47pt, 캡션과 출처 10pt. 10pt보다 작은 글자는 쓰지 않는다.
 - HTML 한 장을 PPTX 한 장으로 옮기고 순서를 유지한다.
 
 ### 10.2 토큰 매핑
@@ -390,7 +397,7 @@ PPTX 모드에서는 다음을 더 본다.
 | 시장 확대 띠 | 위 띠 210눈금, 사다리꼴 연결면, 아래 띠 74눈금을 5구간으로 나눔 |
 | 경쟁 두 단위의 띠 | 4행 표 배치, 비용 띠와 선행일 띠, 자사 비용 띠만 산호색 |
 | 고객당 수익 달 눈금 | 세로 눈금 36개, 확보 비용 점선, 14.4개월 산호색 세로선 |
-| 성장 계획 테이프 | 가지색 배경, 달 눈금 테이프, 손익분기 달부터만 산호색 눈금, 이정표 5열 |
+| 성장 계획 테이프 | 가지색 배경, 달마다 세운 막대(높이 = 목표 ARR), 손익분기 달부터만 산호색, 이정표 5열 |
 | 자금 끊은 띠 | 폭이 금액에 비례하는 종이 사각형 4개와 눈금, 아래 집행 띠와 4열 텍스트 |
 | 팀 경력 띠 | 왼쪽 평균 경력 숫자와 인원 표, 오른쪽 4행 경력 띠와 평균 세로선 |
 | 투자 조건 | 120눈금 테이프 가운데 40눈금은 비우고 숫자를 넣음, 아래 3열 2행 조건표 |
@@ -421,7 +428,7 @@ PPTX 모드에서는 다음을 더 본다.
 
 이 규칙은 템플릿의 시각 정체성을 지키기 위한 것이다. 사용자가 디자인 시스템 변경을 명시한 부분만 한정해서 우회한다. 그 밖에는 색, 폰트, 가동 기록 테이프, 눈금 부품, 띠 조각, 내비게이션 스크립트를 어떤 경우에도 보존한다.
 
-가상 값은 사용자가 주제만 주었을 때만 채우고 가안임을 알린다. 자료를 받았으면 자료에 없는 값은 지어내지 않고 `null`로 두거나 그 항목을 뺀다. 결론을 바꾸는 가정은 부제나 축 옆에 적고, 표지와 요약의 숫자는 본문과 같은 가정으로 쓴다. 자료에 없는 시점은 건너뛰어 붙이지 말고 자리를 비워 둔다.
+가안은 사용자가 주제만 주었을 때만 채우고 가안임을 알린다. 자료를 받았으면 자료에 없는 값은 지어내지 않고 `null`로 두거나 그 항목을 뺀다. 결론을 바꾸는 가정은 부제나 축 옆에 적고, 표지와 요약의 숫자는 본문과 같은 가정으로 쓴다. 자료에 없는 시점은 건너뛰어 붙이지 말고 자리를 비워 둔다.
 
 ## 부록. 공통 화면 규칙 (slide-library 50종 공통)
 
@@ -477,13 +484,13 @@ PPTX 모드에서는 다음을 더 본다.
   .agenda, .ledger, .hc, .col, .q, .top, .src, .slide svg text { font-variant-numeric: tabular-nums; }
 
   /* 상단 크롬 */
-  .top { position: absolute; top: 3.4cqh; left: 5cqw; right: 5cqw; display: flex; justify-content: space-between; align-items: center; font-size: 1cqw; letter-spacing: .06em; font-weight: 500; }
+  .top { position: absolute; top: 3.4cqh; left: 5cqw; right: 5cqw; display: flex; justify-content: space-between; align-items: center; font-size: 1.0625cqw; letter-spacing: .06em; font-weight: 500; }
   .top .kick { display: flex; align-items: center; gap: 1.2cqw; }
   .top .kick b { font-weight: 700; }
   .top .meta { color: var(--fg2); }
 
   /* 하단 크롬: 출처. 슬라이드 안에는 진행 레일이나 장 번호를 두지 않는다 */
-  .src { position: absolute; left: 5cqw; right: 5cqw; bottom: 4.6cqh; font-size: .9cqw; font-weight: 400; letter-spacing: .02em; color: var(--fg2); }
+  .src { position: absolute; left: 5cqw; right: 5cqw; bottom: 4.6cqh; font-size: 1.0625cqw; font-weight: 400; letter-spacing: .02em; color: var(--fg2); }
 
   /* 본문 영역과 제목 */
   .body { position: absolute; top: 10.5cqh; left: 5cqw; right: 5cqw; bottom: 13cqh; }
@@ -494,7 +501,7 @@ PPTX 모드에서는 다음을 더 본다.
   .cnt { position: relative; min-height: 0; }
   .hl { font-weight: 900; font-size: 2.95cqw; line-height: 1.1; letter-spacing: -0.045em; }
   .sub { font-size: 1.5cqw; line-height: 1.45; color: var(--fg); font-weight: 700; letter-spacing: -0.015em; }
-  .cap { font-size: 1cqw; letter-spacing: .04em; font-weight: 500; color: var(--fg2); }
+  .cap { font-size: 1.25cqw; letter-spacing: .04em; font-weight: 500; color: var(--fg2); }
   .caprow { display: flex; justify-content: space-between; gap: 2cqw; }
 
   /* 시그니처 1: 눈금. 스크립트가 .tk의 --n(눈금 수)을 읽어 SVG로 찍는다. 폭 = --n × --u(눈금 간격).
@@ -535,7 +542,7 @@ PPTX 모드에서는 다음을 더 본다.
   .cfig:first-child { padding-left: 0; border-left: 0; }
   .cfig .v { font-weight: 800; font-size: 4.6cqw; line-height: 1.1; letter-spacing: -.03em; margin-top: .6cqh; }
   .cfig .v small { font-size: 1.5cqw; letter-spacing: 0; margin-left: .3cqw; }
-  .cfig .lab { font-size: 1.125cqw; font-weight: 600; }
+  .cfig .lab { font-size: 1.25cqw; font-weight: 600; }
   .cfig.hit .v { color: var(--hit); }
   .cfig.end { display: flex; flex-direction: column; justify-content: space-between; padding-bottom: .6cqh; }
   .cfig.end b { display: block; font-size: 1.25cqw; font-weight: 700; margin-top: .6cqh; }
@@ -546,24 +553,24 @@ PPTX 모드에서는 다음을 더 본다.
   .sum-big { display: flex; align-items: flex-end; justify-content: space-between; margin-top: .6cqh; }
   .sum-big .n { font-weight: 800; font-size: 6.4cqw; line-height: 1; letter-spacing: -.04em; color: var(--hit); white-space: nowrap; }
   .sum-big .n small { font-size: 1.5cqw; margin-left: .3cqw; letter-spacing: 0; }
-  .sum-big .from { font-size: 1.125cqw; line-height: 1.5; text-align: right; padding-bottom: .6cqh; }
+  .sum-big .from { font-size: 1.25cqw; line-height: 1.5; text-align: right; padding-bottom: .6cqh; }
   .roll { --u: .625cqw; margin-top: 1.8cqh; display: grid; gap: .8cqh; }
   .roll .r { display: flex; align-items: center; gap: .7cqw; }
   .roll .t { display: flex; height: 5.4cqh; padding: .7cqh 0; background: var(--slip); border: 1px solid var(--seam); border-width: 1px 0; }
-  .sum-note p { font-size: 1.15cqw; line-height: 1.6; color: var(--fg2); }
+  .sum-note p { text-wrap: balance; font-size: 1.25cqw; line-height: 1.5; color: var(--fg2); }
   .sum-note p + p { margin-top: .5cqh; }
   .sum-note em { font-style: normal; color: var(--fg); font-weight: 700; }
   .agenda { width: 100%; height: 100%; border-collapse: collapse; }
-  .agenda th { text-align: left; color: var(--fg2); font-weight: 500; font-size: 1cqw; letter-spacing: .04em; padding: 1.2cqh 0; }
+  .agenda th { text-align: left; color: var(--fg2); font-weight: 500; font-size: 1.25cqw; letter-spacing: .04em; padding: 1.2cqh 0; }
   .agenda th:first-child, .agenda td:first-child { padding-left: 1.6cqw; }
   .agenda th:last-child, .agenda td:last-child { padding-right: 1.4cqw; }
   .agenda td { border-top: .14cqw dashed var(--line); vertical-align: middle; }
-  .agenda .no { font-size: 1.125cqw; color: var(--fg2); width: 5cqw; font-weight: 700; }
+  .agenda .no { font-size: 1.25cqw; color: var(--fg2); width: 5cqw; font-weight: 700; }
   .agenda .what { font-size: 1.7cqw; font-weight: 700; letter-spacing: -.02em; }
-  .agenda .lead { color: var(--fg2); font-size: 1.125cqw; margin-top: .3cqh; }
+  .agenda .lead { color: var(--fg2); font-size: 1.25cqw; margin-top: .3cqh; }
   .agenda .fig { text-align: right; font-weight: 700; font-size: 3.4cqw; letter-spacing: -.02em; }
-  .agenda .fig small { font-size: 1.125cqw; margin-left: .2cqw; letter-spacing: 0; color: var(--fg2); }
-  .agenda .st { text-align: right; width: 8cqw; font-size: 1.125cqw; font-weight: 600; color: var(--fg2); }
+  .agenda .fig small { font-size: 1.25cqw; margin-left: .2cqw; letter-spacing: 0; color: var(--fg2); }
+  .agenda .st { text-align: right; width: 8cqw; font-size: 1.25cqw; font-weight: 600; color: var(--fg2); }
   .agenda .st.ok { color: var(--fg); font-weight: 700; }
   .agenda tr.go { --fg: var(--lilac); --fg2: var(--mist); background: var(--aubergine); color: var(--lilac); }
   .agenda tr.go td { border-top-color: var(--aubergine); }
@@ -582,9 +589,9 @@ PPTX 모드에서는 다음을 더 본다.
   .halt .hole .tk { position: absolute; left: 0; bottom: 0; height: 3.4cqh; }
   .prob-grid { display: grid; grid-template-columns: 29cqw minmax(0, 1fr); gap: 5cqw; margin-top: 4.2cqh; height: 34.6cqh; }
   .ledger { display: grid; grid-template-rows: 1fr 1fr 1.15fr; }
-  .ledger .t { display: grid; grid-template-columns: 1.8cqw 1fr auto; align-items: center; padding: 0 1.4cqw; font-size: 1.15cqw; font-weight: 600; }
+  .ledger .t { display: grid; grid-template-columns: 1.8cqw 1fr auto; align-items: center; padding: 0 1.4cqw; font-size: 1.25cqw; font-weight: 600; }
   .ledger .t b { font-size: 2.5cqw; font-weight: 800; letter-spacing: -.02em; }
-  .ledger .t b small { font-size: 1.125cqw; margin-left: .2cqw; letter-spacing: 0; }
+  .ledger .t b small { font-size: 1.25cqw; margin-left: .2cqw; letter-spacing: 0; }
   .ledger .t.res { border-top: .2cqw solid var(--fg); font-weight: 700; }
   .ledger .t.res b { font-size: 3.2cqw; }
   .hits-n { display: flex; align-items: center; gap: 1.8cqw; margin-top: 1.4cqh; font-size: 1.5cqw; line-height: 1.4; font-weight: 700; }
@@ -595,7 +602,7 @@ PPTX 모드에서는 다음을 더 본다.
   .hits i { --n: 4; --w: 34; flex: 1 1 0; width: auto; min-width: 0; height: 100%; }
   .hits i.f, .key i.f { padding: .5cqh 0; background: var(--slip); border: 1px solid var(--faint); }
   .hits i.o, .key i.o { border: .14cqw dashed var(--fg2); }
-  .key { display: flex; gap: 2.4cqw; margin-top: 1.6cqh; font-size: 1.125cqw; font-weight: 600; }
+  .key { display: flex; gap: 2.4cqw; margin-top: 1.6cqh; font-size: 1.25cqw; font-weight: 600; }
   .key span { display: inline-flex; align-items: center; gap: .6cqw; }
   .key i { --n: 4; --u: .6cqw; width: 2.4cqw; height: 1.9cqh; padding: 0 !important; }
 
@@ -604,16 +611,16 @@ PPTX 모드에서는 다음을 더 본다.
   .stand { position: relative; --u: .78cqh; margin: 7.6cqh 0 0 2.4cqw; height: 50cqh; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2.4cqw; align-items: end; padding: 0 1cqw; }
   .stand::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; border-top: .14cqw solid var(--fg); }
   .stand .lv { position: absolute; left: 0; right: 0; bottom: calc(var(--v) * var(--u)); border-top: 1px dashed var(--line); }
-  .stand .lv span { position: absolute; right: 100%; margin-right: .5cqw; top: -1.2cqh; font-size: 1cqw; font-weight: 600; color: var(--fg2); }
+  .stand .lv span { position: absolute; right: 100%; margin-right: .5cqw; top: -1.2cqh; font-size: 1.25cqw; font-weight: 600; color: var(--fg2); }
   .col { position: relative; background: var(--slip); box-shadow: 0 0 0 1px var(--seam); padding: 0 .5cqw; }
   .col b { position: absolute; bottom: 100%; left: 50%; right: auto; text-align: center; margin-bottom: .6cqh; font-weight: 700; font-size: 1.6cqw; transform: translateX(-50%); padding: 0 .3cqw; line-height: 1.1; background: var(--lilac); }
-  .col span { position: absolute; top: 100%; left: -1cqw; right: -1cqw; text-align: center; margin-top: 1.1cqh; font-size: 1cqw; font-weight: 600; }
+  .col span { position: absolute; top: 100%; left: -1cqw; right: -1cqw; text-align: center; margin-top: 1.1cqh; font-size: 1.25cqw; font-weight: 600; }
   .col.hit b { color: var(--hit); font-size: 2.6cqw; font-weight: 800; margin-bottom: .2cqh; }
   .stats { display: grid; grid-auto-rows: 1fr; height: 100%; }
   .stat { padding: 0 1.6cqw; display: flex; flex-direction: column; justify-content: center; }
   .stat .v { font-weight: 800; font-size: 3.4cqw; line-height: 1.1; letter-spacing: -.03em; margin-top: .3cqh; }
   .stat .v small { font-size: 1.2cqw; margin-left: .25cqw; letter-spacing: 0; }
-  .stat p { font-size: 1.125cqw; color: var(--fg2); line-height: 1.45; margin-top: .3cqh; }
+  .stat p { text-wrap: balance; font-size: 1.25cqw; color: var(--fg2); line-height: 1.45; margin-top: .3cqh; }
 
   /* 05 시장: 210눈금 띠에서 74눈금을 잘라 확대 */
   .tam-lab { position: relative; height: 11.6cqh; }
@@ -630,21 +637,21 @@ PPTX 모드에서는 다음을 더 본다.
   .sam .seg:first-child .x { padding-left: 0; }
   .sam .nm { font-size: 1.3cqw; font-weight: 700; letter-spacing: -.02em; }
   .sam .vv { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; }
-  .sam .vv small { font-size: 1.125cqw; font-weight: 600; color: var(--fg2); margin-left: .5cqw; letter-spacing: 0; }
-  .sam p { font-size: 1.125cqw; line-height: 1.45; color: var(--fg2); margin-top: .5cqh; }
+  .sam .vv small { font-size: 1.25cqw; font-weight: 600; color: var(--fg2); margin-left: .5cqw; letter-spacing: 0; }
+  .sam p { text-wrap: balance; font-size: 1.25cqw; line-height: 1.45; color: var(--fg2); margin-top: .5cqh; }
 
   /* 06 경쟁: 비용 띠와 경보 선행일 띠 */
   .cp { height: 100%; display: grid; grid-template-rows: auto repeat(4, 1fr); }
   .cp-row { display: grid; grid-template-columns: 25.6cqw 45cqw 1fr; gap: 2.2cqw; align-items: center; border-top: .14cqw dashed var(--line); }
   .cp-row.hd-row { border: 0; padding-bottom: 1.2cqh; align-items: end; line-height: 1.5; }
   .cp .nm { font-size: 1.35cqw; font-weight: 800; letter-spacing: -.02em; }
-  .cp p { font-size: 1.125cqw; line-height: 1.45; color: var(--fg2); margin-top: .4cqh; }
+  .cp p { text-wrap: balance; font-size: 1.25cqw; line-height: 1.45; color: var(--fg2); margin-top: .4cqh; }
   .ms { display: flex; align-items: center; gap: .8cqw; }
   .ms .st { height: 5.2cqh; padding: .8cqh 0; background: var(--slip); box-shadow: 0 0 0 1px var(--seam); flex: none; }
   .cp > i { display: none; }
   .ms b { font-size: 1.35cqw; font-weight: 700; white-space: nowrap; }
   .cp-row.me .ms.cost b { color: var(--hit); font-size: 1.7cqw; font-weight: 800; }
-  .diff { position: absolute; right: calc(100% - 36.75cqw); display: flex; align-items: center; gap: .6cqw; font-size: 1.125cqw; font-weight: 600; white-space: nowrap; width: 14.6cqw; }
+  .diff { position: absolute; right: calc(100% - 36.75cqw); display: flex; align-items: center; gap: .6cqw; font-size: 1.25cqw; font-weight: 600; white-space: nowrap; width: 14.6cqw; }
   .diff::before, .diff::after { content: ""; flex: 1; border-top: .14cqw solid var(--fg2); }
   .diff::after { height: 2cqh; border-right: .14cqw solid var(--fg2); margin-top: 2cqh; }
   .cp-row .ms { position: relative; }
@@ -657,21 +664,21 @@ PPTX 모드에서는 다음을 더 본다.
   .ue-grid .stat .v { font-size: 2.7cqw; }
 
   /* 08 로드맵: 달 눈금 테이프와 분기 이정표 */
-  .plan { --u: calc(90cqw / 33); --even: 21; height: 100%; } /* --even = 손익분기까지 개월 수. HTML의 style에서 바꾸면 산호색 눈금의 시작과 강조할 이정표가 함께 바뀜 */
-  .plan .tape { margin: 1.4cqh -5cqw 0 0; height: 18.4cqh; }
-  .plan .tape .tk { position: absolute; left: 0; bottom: 0; height: 3.2cqh; }
-  .plan .tape .run { position: absolute; left: calc((var(--even) - .5) * var(--u)); bottom: auto; top: 1.8cqh; height: 11.6cqh; color: var(--coral); }
-  /* 달 눈금의 가운데가 그 달의 끝(이정표 세로선)에 오게 반 칸 옮긴다. 띠와 이정표가 한 시간축을 쓴다 */
-  .plan .tape .dim { left: calc(var(--u) * .5); }
-  .plan .now { position: absolute; left: 1.2cqw; top: 3.4cqh; font-size: 1.25cqw; font-weight: 700; }
-  .marks { display: grid; grid-template-columns: repeat(5, calc(6 * var(--u))); margin-left: calc(3 * var(--u)); height: 38.2cqh; }
-  .mk { border-left: .14cqw dashed var(--line); padding: 4cqh 1.2cqw 0 1.1cqw; }
-  .mk .when { font-size: 1.125cqw; font-weight: 600; color: var(--fg2); }
-  .mk .arr { font-weight: 800; font-size: 4.2cqw; line-height: 1.2; letter-spacing: -.03em; }
-  .mk .arr small { font-size: 1.125cqw; font-weight: 600; color: var(--fg2); margin-left: .25cqw; letter-spacing: 0; }
-  .mk .st { width: fit-content; height: 2.4cqh; margin: 1.4cqh 0 2.4cqh; }
-  .mk .st .tk { background: var(--slip); } .mk .st .tk.on { background: var(--coral); } .mk .st .tk svg { visibility: hidden; } /* 이정표의 막대는 ARR이다. 달 눈금과 섞이지 않게 눈금 없이 채운다 */
-  .mk .what { text-wrap: balance; font-size: 1.2cqw; line-height: 1.5; font-weight: 500; }
+  .plan { --u: calc(90cqw / 33.5); --even: 21; height: 100%; } /* --even = 손익분기까지 개월 수. HTML의 style에서 바꾸면 산호색 막대의 시작과 강조할 이정표가 함께 바뀜 */
+  .plan .tape { margin-right: -5cqw; height: 29cqh; }
+  /* m번째 달의 막대 가운데와 이정표 세로선이 모두 (m + .5) × --u에 놓인다 */
+  .plan .grow { position: absolute; left: 0; bottom: 0; height: 25cqh; color: var(--aubergine); }
+  .plan .grow .on { fill: var(--coral); }
+  .plan .now { position: absolute; left: 1.2cqw; top: 2.6cqh; font-size: 1.7cqw; line-height: 1.4; font-weight: 800; }
+  .plan .now span { display: block; font-size: 1.25cqw; font-weight: 500; }
+  .plan .key { position: absolute; left: calc(28.6 * var(--u)); bottom: 2.4cqh; display: grid; gap: .8cqh; font-size: 1.25cqw; line-height: 1.3; font-weight: 500; white-space: nowrap; }
+  .plan .key .k { color: var(--hit); font-weight: 700; }
+  .marks { display: grid; grid-template-columns: repeat(5, calc(6 * var(--u))); margin-left: calc(3.5 * var(--u)); height: 32cqh; }
+  .mk { border-left: .14cqw dashed var(--line); padding: 3.6cqh 1.2cqw 0 1.1cqw; }
+  .mk .when { font-size: 1.35cqw; font-weight: 600; color: var(--fg2); }
+  .mk .arr { font-weight: 800; font-size: 4.6cqw; line-height: 1.2; letter-spacing: -.03em; }
+  .mk .arr small { font-size: 1.25cqw; font-weight: 600; color: var(--fg2); margin-left: .25cqw; letter-spacing: 0; }
+  .mk .what { margin-top: 1.8cqh; text-wrap: balance; font-size: 1.5cqw; line-height: 1.5; font-weight: 500; }
   .mk.hit { border-left: .2cqw solid var(--coral); }
   .mk.hit .arr { color: var(--hit); }
   .mk.hit .when, .mk.hit .what { color: var(--fg); font-weight: 700; }
@@ -680,40 +687,41 @@ PPTX 모드에서는 다음을 더 본다.
   .fund { display: flex; gap: .62cqw; height: 24cqh; }
   .fund .s { width: calc(var(--n) * var(--u)); height: 100%; flex: none; background: var(--slip); display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 0 0 1px var(--seam); }
   .fund .s b { padding: 1.2cqh 0 0 .9cqw; font-weight: 800; font-size: 2.8cqw; line-height: 1.1; letter-spacing: -.03em; }
+  .fund .s b small { font-size: .5em; margin-left: .1em; letter-spacing: 0; }
   .fund .s .tk { height: 7.6cqh; }
   .fund .s.hit b { color: var(--hit); font-size: 4.8cqw; }
   .fund-scale { margin-top: 1.1cqh; }
   .fund-run { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 3.4cqh; height: 9.2cqh; }
-  .fund-run div { display: flex; align-items: center; justify-content: space-between; gap: .6cqw; padding: 0 1.4cqw; font-size: 1.125cqw; font-weight: 500; }
+  .fund-run div { display: flex; align-items: center; justify-content: space-between; gap: .6cqw; padding: 0 1.4cqw; font-size: 1.25cqw; font-weight: 500; }
   .fund-run div + div { border-left: .14cqw dashed var(--line); }
   .fund-run b { font-weight: 800; font-size: 2.1cqw; letter-spacing: -.02em; white-space: nowrap; }
-  .fund-run b small { font-size: 1.125cqw; margin-left: .2cqw; letter-spacing: 0; }
+  .fund-run b small { font-size: 1.25cqw; margin-left: .2cqw; letter-spacing: 0; }
   .fund-tbl { margin-top: 4.2cqh; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4cqw; }
   .fund-tbl .nm { font-size: 1.45cqw; font-weight: 800; letter-spacing: -.02em; }
   .fund-tbl .v { margin-top: .4cqh; font-weight: 700; font-size: 2.5cqw; line-height: 1.2; letter-spacing: -.02em; }
-  .fund-tbl .v small { font-size: 1.125cqw; margin-left: .2cqw; letter-spacing: 0; }
-  .fund-tbl .v em { font-style: normal; font-size: 1.125cqw; font-weight: 600; color: var(--fg2); margin-left: .6cqw; letter-spacing: 0; }
-  .fund-tbl p { text-wrap: balance; font-size: 1.125cqw; line-height: 1.5; margin-top: .6cqh; color: var(--fg2); font-weight: 500; }
+  .fund-tbl .v small { font-size: 1.25cqw; margin-left: .2cqw; letter-spacing: 0; }
+  .fund-tbl .v em { font-style: normal; font-size: 1.25cqw; font-weight: 600; color: var(--fg2); margin-left: .6cqw; letter-spacing: 0; }
+  .fund-tbl p { text-wrap: balance; font-size: 1.25cqw; line-height: 1.5; margin-top: .6cqh; color: var(--fg2); font-weight: 500; }
 
   /* 10 팀: 경력 띠와 평균선 */
   .tm-grid { display: grid; grid-template-columns: 26cqw 1fr; gap: 4.4cqw; height: 100%; }
   .tm-l { display: flex; flex-direction: column; justify-content: space-between; }
   .tm-avg .n { font-weight: 900; font-size: 9.6cqw; line-height: 1.05; letter-spacing: -.045em; color: var(--hit); margin: 1.4cqh 0; line-height: 1.2; }
   .tm-avg .n small { font-size: 2.6cqw; font-weight: 800; margin-left: .4cqw; }
-    .hc-row { display: grid; grid-template-columns: 6cqw 1fr auto; align-items: center; height: 6.8cqh; font-size: 1.125cqw; font-weight: 600; }
+    .hc-row { display: grid; grid-template-columns: 6cqw 1fr auto; align-items: center; height: 6.8cqh; font-size: 1.25cqw; font-weight: 600; }
   .hc-row .tk { height: 2.6cqh; }
   .hc-row b { font-weight: 700; font-size: 1.8cqw; }
-  .hc-row b small { font-size: 1cqw; margin-left: .15cqw; }
+  .hc-row b small { font-size: 1.25cqw; margin-left: .15cqw; }
   .hc-row.sum { border-top: .2cqw solid var(--fg) !important; grid-template-columns: 1fr auto; font-weight: 700; }
   .crew { position: relative; height: 100%; display: grid; grid-template-rows: auto repeat(4, 1fr); }
   .mate { display: grid; grid-template-columns: 9.4cqw 23.6cqw 5.4cqw minmax(0, 1fr); align-items: center; border-top: .14cqw dashed var(--line); }
   .crew .caprow { padding-bottom: 1.2cqh; }
-  .mate .role { font-size: 1cqw; color: var(--fg2); font-weight: 500; }
+  .mate .role { font-size: 1.25cqw; color: var(--fg2); font-weight: 500; }
   .mate .nm { font-size: 1.8cqw; font-weight: 800; letter-spacing: -.03em; margin-top: .2cqh; }
   .mate .yr { font-weight: 800; font-size: 1.8cqw; white-space: nowrap; }
-  .mate .yr small { font-size: 1.125cqw; margin-left: .1cqw; }
+  .mate .yr small { font-size: 1.25cqw; margin-left: .1cqw; }
   .mate .st { width: fit-content; height: 5.4cqh; padding: .8cqh 0; background: var(--slip); box-shadow: 0 0 0 1px var(--seam); }
-  .mate p { text-wrap: balance; font-size: 1.125cqw; line-height: 1.45; color: var(--fg2); }
+  .mate p { text-wrap: balance; font-size: 1.25cqw; line-height: 1.45; color: var(--fg2); }
   .mate p.own { color: var(--fg); font-weight: 600; margin-top: .3cqh; }
   .avg { position: absolute; left: calc(9.4cqw + var(--avg) * var(--u)); top: 3.6cqh; bottom: 0; border-left: .2cqw solid var(--coral); }
 
@@ -726,14 +734,14 @@ PPTX 모드에서는 다음을 더 본다.
   .round .p.open b { font-size: 5.6cqw; line-height: 1.05; font-weight: 900; letter-spacing: -.045em; color: var(--hit); padding-top: 1.6cqh; }
   .round .p.open b small { font-size: 2.2cqw; margin-left: .3cqw; letter-spacing: -.02em; }
   .round .p.open .tk { height: 4cqh; }
-  .round-lab { display: grid; grid-template-columns: 45cqw 15cqw 30cqw; margin-top: 1.1cqh; font-size: 1.125cqw; font-weight: 600; color: var(--fg2); }
+  .round-lab { display: grid; grid-template-columns: 45cqw 15cqw 30cqw; margin-top: 1.1cqh; font-size: 1.25cqw; font-weight: 600; color: var(--fg2); }
   .terms { margin-top: 3.4cqh; height: 29.2cqh; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; }
   .terms > div { display: flex; flex-direction: column; justify-content: center; padding: 0 1.8cqw; }
   .terms > div:not(:nth-child(3n + 1)) { border-left: .14cqw dashed var(--line); }
   .terms > div:nth-child(n + 4) { border-top: .14cqw dashed var(--line); }
   .terms .v { font-size: 2.7cqw; font-weight: 800; letter-spacing: -.03em; line-height: 1.25; }
   .terms .v.w { font-size: 1.7cqw; line-height: 2; }
-  .terms .v small { font-size: 1.125cqw; margin-left: .2cqw; letter-spacing: 0; }
+  .terms .v small { font-size: 1.25cqw; margin-left: .2cqw; letter-spacing: 0; }
   .terms .hit .cap { color: var(--fg); font-weight: 700; }
 
   /* 12 마무리: 모집액 전체를 한 띠로 놓고, 남은 몫을 최소 참여 금액씩 빈 칸으로 끊음 */
@@ -745,7 +753,7 @@ PPTX 모드에서는 다음을 더 본다.
   .cl-tape .in b em { display: block; font-style: normal; font-weight: 900; font-size: 5.6cqw; line-height: 1.1; letter-spacing: -.045em; }
   .cl-tape .in .rec { height: 16cqh; margin-left: -5cqw; }
   .cl-tape .left { flex: 1; display: flex; }
-  .cl-tape .left i { flex: 1; border-left: .16cqw dashed var(--coral); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 1.6cqh; font-style: normal; font-size: 1.125cqw; font-weight: 700; color: var(--coral-ink); }
+  .cl-tape .left i { flex: 1; border-left: .16cqw dashed var(--coral); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 1.6cqh; font-style: normal; font-size: 1.15cqw; letter-spacing: -.02em; white-space: nowrap; font-weight: 700; color: var(--coral-ink); }
   .cl-tape .ask { position: absolute; top: 5cqh; right: 5cqw; text-align: right; font-size: 1.6cqw; font-weight: 700; background: var(--slip); padding: 0 .6cqw 0 1.4cqw; }
   .cl-tape .ask em { display: block; font-style: normal; font-weight: 900; font-size: 8cqw; line-height: 1.1; letter-spacing: -.045em; color: var(--coral-ink); }
   .cl-tape .ask em small { font-size: 2.6cqw; letter-spacing: -.02em; }
@@ -753,9 +761,9 @@ PPTX 모드에서는 다음을 더 본다.
   .cl-terms > div { padding: 0 1.6cqw; border-left: .14cqw dashed var(--line); }
   .cl-terms > div:first-child { padding-left: 0; border-left: 0; }
   .cl-terms b { display: block; margin-top: .6cqh; font-size: 1.9cqw; font-weight: 800; letter-spacing: -.03em; line-height: 1.3; }
-  .cl-terms p { margin-top: .8cqh; font-size: 1.125cqw; line-height: 1.5; color: var(--fg2); }
+  .cl-terms p { text-wrap: balance; margin-top: .8cqh; font-size: 1.25cqw; line-height: 1.5; color: var(--fg2); }
   .cl-terms .hit b { color: var(--hit); }
-  .contact { position: absolute; left: 5cqw; bottom: 4cqh; font-size: 1.125cqw; font-weight: 500; color: var(--fg2); }
+  .contact { position: absolute; left: 5cqw; bottom: 4cqh; font-size: 1.25cqw; font-weight: 500; color: var(--fg2); }
 
   /* 테이프가 왼쪽부터 찍혀 나오는 진입 움직임 */
   .slide.active .tk svg, .slide.active .rec svg { animation: print-x .7s cubic-bezier(.3,.6,.3,1) both; }
@@ -774,6 +782,17 @@ PPTX 모드에서는 다음을 더 본다.
   }
 </style>
 <style id="sl-169">
+[data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+:root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+@media (max-width: 600px) and (orientation: portrait) {
+html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+}
+@keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@media print { html::after { display: none !important; } }
+.sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
 @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
 @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
 @media (max-height: 500px) { html.sl-scroll { --sl-pad: 4px !important; } }
@@ -892,7 +911,7 @@ return w;
             <div class="roll" role="img" aria-label="목표 170 가운데 현재 64" data-now="64" data-goal="170" data-unit="억 원"></div>
           </div>
           <div class="sum-note">
-            <p><em>제품.</em> 진동·전류 센서와 AI 모델로 설비 고장을 평균 9일 전에 알림.</p>
+            <p><em>제품.</em> 센서와 AI 모델로 설비 고장을 평균 9일 전에 알림.</p>
             <p><em>고객.</em> 직원 50~300명 규모의 금속·부품·식품 공장에 공급함.</p>
           </div>
         </div>
@@ -978,7 +997,7 @@ return w;
         <div class="slip stats perf">
           <div class="stat"><div class="cap">고객 공장</div><div class="v">212<small>곳</small></div><p>1년 전 96곳에서 2.2배로 늘어남</p></div>
           <div class="stat"><div class="cap">순매출 유지율</div><div class="v">128<small>%</small></div><p>1년 전 고객의 매출이 28% 늘어남</p></div>
-          <div class="stat"><div class="cap">연간 고객 이탈률</div><div class="v">4.2<small>%</small></div><p>1년 전 96곳 중 4곳이 떠남. 3곳은 폐업·이전</p></div>
+          <div class="stat"><div class="cap">연간 고객 이탈률</div><div class="v">4.2<small>%</small></div><p>1년 전 96곳 중 4곳이 떠남.<br>그중 3곳은 폐업이나 이전임</p></div>
         </div>
       </div>
     </div>
@@ -1012,7 +1031,7 @@ return w;
         <div class="seg" style="--n:18"><div class="st"><i class="tk" style="--n:18;--w:27"></i></div><div class="x"><div class="nm">자동차 부품</div><div class="vv">1,800<small>24%</small></div><p>완성차 납기 지연 위약 조항이 있음</p></div></div>
         <div class="seg" style="--n:14"><div class="st"><i class="tk" style="--n:14;--w:27"></i></div><div class="x"><div class="nm">플라스틱 사출</div><div class="vv">1,400<small>19%</small></div><p>금형 온도 이상이 주요 고장 유형</p></div></div>
         <div class="seg" style="--n:11"><div class="st"><i class="tk" style="--n:11;--w:27"></i></div><div class="x"><div class="nm">식품 제조</div><div class="vv">1,100<small>15%</small></div><p>냉동·살균 설비가 24시간 가동됨</p></div></div>
-        <div class="seg" style="--n:8"><div class="st"><i class="tk" style="--n:8;--w:27"></i></div><div class="x"><div class="nm">전자 부품</div><div class="vv">800<small>11%</small></div><p>조립 라인의 소형 모터가 많음</p></div></div>
+        <div class="seg" style="--n:8"><div class="st"><i class="tk" style="--n:8;--w:27"></i></div><div class="x"><div class="nm">전자 부품</div><div class="vv">800<small>11%</small></div><p>소형 모터가 많음</p></div></div>
       </div>
       <div class="caprow cap" style="position:absolute;left:0;right:0;bottom:0"><span>아래 띠 = 우선 업종을 넓힌 것 · 단위 억 원과 비중</span><span>아래 띠 <span data-tick="sam"></span></span></div>
     </div>
@@ -1035,10 +1054,10 @@ return w;
       <!-- 비용 띠 = 연 비용(만 원) ÷ 100 × --u, 선행일 띠 = 일수 × --u. 비용 차이 = 9,800 − 3,020 = 6,780만 원 -->
       <div class="cp"><i hidden data-fit="max" data-of=".ms.cost" data-len="36.75" data-base="100" data-unit="만 원" data-id="cost"></i><i hidden data-fit="max" data-of=".ms.day" data-len="11" data-base="1" data-unit="일" data-id="day"></i>
         <div class="cp-row hd-row cap"><span>유형</span><span>공장당 연 비용 · <span data-tick="cost"></span></span><span>고장을 미리 알리는 날<br><span data-tick="day"></span></span></div>
-        <div class="cp-row me"><div><div class="nm">차곡 · 구독형</div><p>설치 2일, 월 구독료로 받음. 경보는 A보다 2일 늦음</p></div><div class="ms cost"><div class="st"><i class="tk on" style="--n:30.2"></i></div><b>3,020만 원</b><span class="diff">비용 차이 6,780만 원</span></div><div class="ms day"><div class="st"><i class="tk" style="--n:9;--w:32"></i></div><b>9일</b></div></div>
-        <div class="cp-row"><div><div class="nm">A 대기업 통합형</div><p>본사 IT 조직이 있는 대기업용, 구축에 6개월 이상 걸림</p></div><div class="ms cost"><div class="st"><i class="tk" style="--n:98"></i></div><b>9,800만 원</b></div><div class="ms day"><div class="st"><i class="tk" style="--n:11;--w:32"></i></div><b>11일</b></div></div>
+        <div class="cp-row me"><div><div class="nm">차곡 · 구독형</div><p>설치 2일, 월 구독료. 경보는 A보다 2일 늦음</p></div><div class="ms cost"><div class="st"><i class="tk on" style="--n:30.2"></i></div><b>3,020만 원</b><span class="diff">비용 차이 6,780만 원</span></div><div class="ms day"><div class="st"><i class="tk" style="--n:9;--w:32"></i></div><b>9일</b></div></div>
+        <div class="cp-row"><div><div class="nm">A 대기업 통합형</div><p>대기업용으로 구축에 6개월 이상 걸림</p></div><div class="ms cost"><div class="st"><i class="tk" style="--n:98"></i></div><b>9,800만 원</b></div><div class="ms day"><div class="st"><i class="tk" style="--n:11;--w:32"></i></div><b>11일</b></div></div>
         <div class="cp-row"><div><div class="nm">B 맞춤 구축형</div><p>공장마다 새로 만들고 갱신은 따로 계약함</p></div><div class="ms cost"><div class="st"><i class="tk" style="--n:65"></i></div><b>6,500만 원</b></div><div class="ms day"><div class="st"><i class="tk" style="--n:6;--w:32"></i></div><b>6일</b></div></div>
-        <div class="cp-row"><div><div class="nm">C 센서 단품형</div><p>임계치 알람만 제공하고 고장 예측 모델은 없음</p></div><div class="ms cost"><div class="st"><i class="tk" style="--n:9"></i></div><b>900만 원</b></div><div class="ms day"><div class="st"><i class="tk" style="--n:2;--w:32"></i></div><b>2일</b></div></div>
+        <div class="cp-row"><div><div class="nm">C 센서 단품형</div><p>임계치 알람만 있고 예측 모델은 없음</p></div><div class="ms cost"><div class="st"><i class="tk" style="--n:9"></i></div><b>900만 원</b></div><div class="ms day"><div class="st"><i class="tk" style="--n:2;--w:32"></i></div><b>2일</b></div></div>
       </div>
     </div>
   </div>
@@ -1087,27 +1106,25 @@ return w;
       <p class="sub" data-hd="sub">분기 말 목표 ARR과 이정표(억 원, 2026년 4분기~2028년 4분기)</p>
     </header>
     <div class="cnt" data-hd="body">
-      <!-- 가로 위치 = 2026년 9월 말 이후 개월 수 × --u. 이정표는 data-m의 3, 9, 15, 21, 27개월. 산호색 눈금은 --even(손익분기까지 21개월)부터 32개월까지 한 달에 하나씩 찍고,
-           data-m이 --even과 같은 이정표를 강조함. 손익분기 달을 바꾸면 --even과 함께 제목, 이정표의 글, 마무리의 "손익분기가 늦으면" 칸을 고침.
-           이정표 안의 막대 길이는 --n × 10억 원 -->
-      <div class="plan" style="--even:21">
-        <div class="caprow cap"><span>1눈금 = 1개월(이정표 세로선도 같은 축) · 산호색 눈금 = 손익분기부터의 달</span><span>이정표 막대 길이 = 분기 말 ARR</span></div>
+      <!-- 가로 위치 = 2026년 9월 말 이후 개월 수 × --u. 막대 1개 = 1개월, 막대 높이 = 그 달의 목표 ARR. 스크립트가 data-now(현재 ARR)와 이정표의 data-m, .arr 숫자를 읽어 그리고, 이정표 사이의 달은 직선으로 이음.
+           --even(손익분기까지 21개월)부터 막대가 산호색이고, data-m이 --even과 같은 이정표를 강조함. 손익분기 달을 바꾸면 --even과 함께 제목, 이정표의 글, 마무리의 "손익분기가 늦으면" 칸을 고침 -->
+      <div class="plan" style="--even:21" data-now="64">
         <div class="tape">
-          <div class="now">현재 · 2026년 3분기 ARR 64억 원</div>
-          <i class="tk run"></i>
-          <i class="tk dim" style="--n:32;--w:12"></i>
+          <div class="now">현재 64억 원<span>2026년 3분기</span></div>
+          <i class="rec grow" role="img" aria-label="월별 목표 ARR. 현재 64억 원에서 2028년 2분기 170억 원, 2028년 4분기 200억 원으로 늘어남"></i>
+          <div class="key"><span>막대 1개 = 1개월</span><span>막대 높이 = 목표 ARR</span><span class="k">산호색 = 손익분기부터</span></div>
         </div>
-        <div class="marks"><i hidden style="display:none" data-fit="max" data-of=".mk .st" data-len="14" data-base="10" data-unit="억 원" data-id="marks"></i>
-          <div class="mk" data-m="3"><div class="when">2026년 4분기</div><div class="arr">72<small>억 원</small></div><div class="st"><i class="tk" style="--n:7.2"></i></div><div class="what">베트남 협력 공장 2곳에서 시범 운영</div></div>
-          <div class="mk" data-m="9"><div class="when">2027년 2분기</div><div class="arr">100<small>억 원</small></div><div class="st"><i class="tk" style="--n:10"></i></div><div class="what">새 예측 모델 출시, 경보 정확도 90% 목표</div></div>
-          <div class="mk" data-m="15"><div class="when">2027년 4분기</div><div class="arr">140<small>억 원</small></div><div class="st"><i class="tk" style="--n:14"></i></div><div class="what">베트남 정식 출시, 고객 공장 450곳</div></div>
-          <div class="mk hit" data-m="21"><div class="when">2028년 2분기</div><div class="arr">170<small>억 원</small></div><div class="st"><i class="tk on" style="--n:17"></i></div><div class="what">월 손익분기 도달, 현재 ARR의 2.7배</div></div>
-          <div class="mk" data-m="27"><div class="when">2028년 4분기</div><div class="arr">200<small>억 원</small></div><div class="st"><i class="tk" style="--n:20"></i></div><div class="what">시리즈 C 또는 상장 준비 착수</div></div>
+        <div class="marks">
+          <div class="mk" data-m="3"><div class="when">2026년 4분기</div><div class="arr">72<small>억 원</small></div><div class="what">베트남 협력 공장 2곳에서 시범 운영</div></div>
+          <div class="mk" data-m="9"><div class="when">2027년 2분기</div><div class="arr">100<small>억 원</small></div><div class="what">새 예측 모델 출시, 경보 정확도 90% 목표</div></div>
+          <div class="mk" data-m="15"><div class="when">2027년 4분기</div><div class="arr">140<small>억 원</small></div><div class="what">베트남 정식 출시, 고객 공장 450곳</div></div>
+          <div class="mk hit" data-m="21"><div class="when">2028년 2분기</div><div class="arr">170<small>억 원</small></div><div class="what">월 손익분기 도달, 현재 ARR의 2.7배</div></div>
+          <div class="mk" data-m="27"><div class="when">2028년 4분기</div><div class="arr">200<small>억 원</small></div><div class="what">시리즈 C 또는 상장 준비 착수</div></div>
         </div>
       </div>
     </div>
   </div>
-  <div class="src">출처: 차곡 2027~2028 사업계획, 2026년 11월 이사회 승인안 · ARR은 분기 말 목표치</div>
+  <div class="src">출처: 차곡 2027~2028 사업계획, 2026년 11월 이사회 승인안 · 이정표 사이의 달은 직선으로 이은 값</div>
 </section>
 
 <!-- 09 · 자금 사용처 -->
@@ -1123,14 +1140,14 @@ return w;
     </header>
     <div class="cnt" data-hd="body">
       <!-- 조각 폭 = 금액(억 원) × --u. 1눈금 = 1억 원, 합계 120눈금 -->
-      <div class="fund" data-fit="sum" data-len="88.14" data-base="1" data-unit="억 원" data-id="fund" role="img" aria-label="자금 120억 원 배정. 제품·AI 개발 48억, 국내 영업 36억, 베트남 24억, 운영자금 12억">
-        <div class="s hit" style="--n:48"><b>48억</b><i class="tk on" style="--n:48"></i></div>
-        <div class="s" style="--n:36"><b>36억</b><i class="tk" style="--n:36"></i></div>
-        <div class="s" style="--n:24"><b>24억</b><i class="tk" style="--n:24"></i></div>
-        <div class="s" style="--n:12"><b>12억</b><i class="tk" style="--n:12"></i></div>
+      <div class="fund" data-fit="sum" data-len="88.14" data-base="1" data-unit="억 원" data-id="fund" role="img" aria-label="자금 120억 원 배정. 제품·AI 개발 48억 원, 국내 영업 36억 원, 베트남 24억 원, 운영자금 12억">
+        <div class="s hit" style="--n:48"><b>48<small>억 원</small></b><i class="tk on" style="--n:48"></i></div>
+        <div class="s" style="--n:36"><b>36<small>억 원</small></b><i class="tk" style="--n:36"></i></div>
+        <div class="s" style="--n:24"><b>24<small>억 원</small></b><i class="tk" style="--n:24"></i></div>
+        <div class="s" style="--n:12"><b>12<small>억 원</small></b><i class="tk" style="--n:12"></i></div>
       </div>
       <div class="fund-scale cap caprow"><span data-tick="fund"></span><span>30개월 집행 · 손익분기 뒤 잔액 30억 원은 베트남 확장과 운영 예비비로 사용</span><span>120억 원</span></div>
-      <!-- 집행 검산: 2027.01~2028.06 18개월 × 5억 = 90억, 손익분기 뒤 2028.07~2029.06 12개월 × 2.5억 = 30억, 합계 120억. 손익분기 시점 잔액 = 120 − 90 = 30억 (베트남 확장과 운영 예비비로 사용) -->
+      <!-- 집행 검산: 2027.01~2028.06 18개월 × 5억 원 = 90억 원, 손익분기 뒤 2028.07~2029.06 12개월 × 2.5억 원 = 30억 원, 합계 120억 원. 손익분기 시점 잔액 = 120 − 90 = 30억 원 (베트남 확장과 운영 예비비로 사용) -->
       <div class="slip fund-run">
         <div><span>손익분기 전 월 집행</span><b>5<small>억 원</small></b></div>
         <div><span>손익분기 뒤 월 집행</span><b>2.5<small>억 원</small></b></div>
@@ -1139,7 +1156,7 @@ return w;
       </div>
       <div class="fund-tbl">
         <div><div class="nm">제품·AI 개발</div><div class="v">48<small>억 원</small><em>40%</em></div><p>새 예측 모델, 센서 원가 절감, 데이터 엔지니어 14명 채용</p></div>
-        <div><div class="nm">국내 영업 확장</div><div class="v">36<small>억 원</small><em>30%</em></div><p>영남·충청 거점 2곳 개설, 설치 인력 2배 확충</p></div>
+        <div><div class="nm">국내 영업 확장</div><div class="v">36<small>억 원</small><em>30%</em></div><p>영남·충청 거점 2곳,<br>설치 인력 2배 확충</p></div>
         <div><div class="nm">베트남 진출</div><div class="v">24<small>억 원</small><em>20%</em></div><p>현지 법인 설립과 협력 공장 시범 운영</p></div>
         <div><div class="nm">운영자금</div><div class="v">12<small>억 원</small><em>10%</em></div><p>손익분기 전 고정비 예비 자금</p></div>
       </div>
@@ -1178,7 +1195,7 @@ return w;
         <div class="crew" data-fit="max" data-len="22.5" data-base="1" data-unit="년" data-id="crew">
           <div class="caprow cap"><span>경력 <span data-tick="crew"></span> · 인원 <span data-tick="hc"></span> · 세로선 = 평균</span></div>
           <div class="mate"><div><div class="role">대표 · 공동창업</div><div class="nm">서도현</div></div><div class="st"><i class="tk" style="--n:18;--w:26"></i></div><div class="yr">18<small>년</small></div><div><p>중견 공작기계사 설비보전팀장 출신</p><p class="own">고객 공장 영업과 이사회 담당</p></div></div>
-          <div class="mate"><div><div class="role">기술 총괄 · 공동창업</div><div class="nm">류하은</div></div><div class="st"><i class="tk" style="--n:14;--w:26"></i></div><div class="yr">14<small>년</small></div><div><p>진동 신호처리 박사, 산업 AI 연구소 책임연구원 출신</p><p class="own">예측 모델과 데이터 플랫폼 담당</p></div></div>
+          <div class="mate"><div><div class="role">기술 · 공동창업</div><div class="nm">류하은</div></div><div class="st"><i class="tk" style="--n:14;--w:26"></i></div><div class="yr">14<small>년</small></div><div><p>진동 신호처리 박사, 산업 AI 연구소 책임연구원 출신</p><p class="own">예측 모델과 데이터 플랫폼 담당</p></div></div>
           <div class="mate"><div><div class="role">운영 총괄</div><div class="nm">문태석</div></div><div class="st"><i class="tk" style="--n:16;--w:26"></i></div><div class="yr">16<small>년</small></div><div><p>자동차 부품사 생산기술 이사 출신</p><p class="own">센서 설치와 베트남 진출 담당</p></div></div>
           <div class="mate"><div><div class="role">재무 총괄</div><div class="nm">배지원</div></div><div class="st"><i class="tk" style="--n:12;--w:26"></i></div><div class="yr">12<small>년</small></div><div><p>벤처캐피털 심사역 출신, 2025년 합류함</p><p class="own">재무와 투자자 소통 담당</p></div></div>
           <div class="avg"></div>
@@ -1203,9 +1220,9 @@ return w;
     <div class="cnt" data-hd="body">
       <div class="caprow cap"><span>라운드 구성 · 총 120억 원 · <span data-tick="round"></span></span><span>빈 구간 = 남은 모집액</span></div>
       <!-- 칸 폭 = 금액(억 원) × --u. 확약분 60 + 20은 눈금을 채우고, 남은 40은 비운 채 아래에 산호색 자를 둠 -->
-      <div class="tape round" data-fit="sum" data-len="90" data-base="1" data-unit="억 원" data-id="round" role="img" aria-label="120억 원 중 대표 투자자 60억, 기존 투자자 20억 확약, 남은 40억은 빈 구간">
-        <div class="p" style="--n:60"><b>대표 투자자 60억</b><i class="tk" style="--n:60"></i></div>
-        <div class="p" style="--n:20"><b>기존 투자자 20억</b><i class="tk" style="--n:20"></i></div>
+      <div class="tape round" data-fit="sum" data-len="90" data-base="1" data-unit="억 원" data-id="round" role="img" aria-label="120억 원 중 대표 투자자 60억 원, 기존 투자자 20억 원 확약, 남은 40억 원은 빈 구간">
+        <div class="p" style="--n:60"><b>대표 투자자 60억 원</b><i class="tk" style="--n:60"></i></div>
+        <div class="p" style="--n:20"><b>기존 투자자 20억 원</b><i class="tk" style="--n:20"></i></div>
         <div class="p open" style="--n:40"><b>40<small>억 원</small></b><i class="tk on" style="--n:40"></i></div>
       </div>
       <div class="round-lab"><span>대표 투자자 1곳, 확약서 받음</span><span>기존 투자자, 확약</span><span>이번 설명회에서 모집</span></div>
@@ -1314,7 +1331,7 @@ const apdan = t => t.replace(/([\d][\d.,]*)\s*((?:[A-Z]{0,3}[$£€¥₩]|[A-Z]{
 queueMicrotask(() => { const all = document.createTreeWalker(document.querySelector('.sl-frame') || document.body, NodeFilter.SHOW_TEXT); let n, last; while ((n = all.nextNode())) { if (n.data.includes('|') && !/SCRIPT|STYLE/.test(n.parentNode.tagName)) { const m = n.data.match(/^\s*((?:[A-Z]{0,3}[$£€¥₩]|[A-Z]{3} ?))\|/); if (m && last && last.parentNode === n.parentNode.parentNode && /\d$/.test(last.data)) { last.data = last.data.replace(/[\d][\d.,]*$/, v => m[1] + v); n.data = n.data.replace(m[0], ''); } else n.data = apdan(n.data); } last = n; } });
   /* 코드가 그림에 찍는 말. 왼쪽은 이름표이므로 두고, 영문 덱이면 오른쪽만 바꾼다. {0}, {1}은 값이 들어갈 자리다 */
   var WORDS = {
-    '1눈금 = {0}': '1눈금 = {0}', '짙은 눈금 = 현재 {0}': '짙은 눈금 = 현재 {0}', '{0}억': '{0}억', '확보 비용 {0}': '확보 비용 {0}', '{0}개월': '{0}개월', '회수 시점': '회수 시점',
+    '1눈금 = {0}': '1눈금 = {0}', '짙은 눈금 = 현재 {0}': '짙은 눈금 = 현재 {0}', '{0}억 원': '{0}억 원', '확보 비용 {0}': '확보 비용 {0}', '{0}개월': '{0}개월', '회수 시점': '회수 시점',
     '{0}개월 안에 회수하지 못함': '{0}개월 안에 회수하지 못함', '{0}개월 누적 {1}': '{0}개월 누적 {1}', '이익이 없어 회수 시점을 계산하지 못함': '이익이 없어 회수 시점을 계산하지 못함', '자료 없음': '자료 없음'
   };
   var mal = function (k, a, b) { return (WORDS[k] == null ? k : WORDS[k]).replace('{0}', a).replace('{1}', b); };
@@ -1381,11 +1398,19 @@ queueMicrotask(() => { const all = document.createTreeWalker(document.querySelec
     el.innerHTML = h + '<div class="cap">' + mal('1눈금 = {0}', num(step) + el.dataset.unit) + ' · ' + mal('짙은 눈금 = 현재 {0}', num(now) + el.dataset.unit) + '</div>';
   }); });
 
-  // 08 성장 계획: 손익분기 달(--even) 하나로 산호색 눈금의 수와 강조할 이정표를 정한다
+  // 08 성장 계획: 달마다 막대 하나, 높이 = 목표 ARR. 손익분기 달(--even)부터 산호색이고 같은 달의 이정표를 강조한다
   scene('성장 계획', function () { all('.plan').forEach(function (el) {
-    var even = parseFloat(getComputedStyle(el).getPropertyValue('--even')) || 0, dim = el.querySelector('.tk.dim'), run = el.querySelector('.tk.run'), all33 = dim ? valueOf(dim) : 32;
-    if (run) { run.style.setProperty('--n', Math.max(0, all33 - even + 1)); run.style.setProperty('--w', 34); run.dataset.from = even - 1; }
-    all('.mk[data-m]', el).forEach(function (m) { var on = +m.dataset.m === even; m.classList.toggle('hit', on); all('.st .tk', m).forEach(function (t) { t.classList.toggle('on', on); }); });
+    var even = parseFloat(getComputedStyle(el).getPropertyValue('--even')) || 0, box = el.querySelector('.grow'), d = ['', ''];
+    var pts = all('.mk[data-m]', el).map(function (m) { m.classList.toggle('hit', +m.dataset.m === even); return [+m.dataset.m, parseFloat(m.querySelector('.arr').textContent.replace(/[^\d.]/g, '')) || 0]; });
+    pts = [[0, Math.max(0, +el.dataset.now || 0)]].concat(pts).sort(function (a, b) { return a[0] - b[0]; });
+    var last = pts[pts.length - 1][0], top = Math.max.apply(null, pts.map(function (p) { return p[1]; })) || 1;
+    for (var m = 0; m <= last; m++) {
+      var i = 0; while (i < pts.length - 2 && pts[i + 1][0] < m) i++;
+      var a = pts[i], b = pts[i + 1] || a, v = b[0] > a[0] ? a[1] + (b[1] - a[1]) * (m - a[0]) / (b[0] - a[0]) : a[1];
+      d[m >= even ? 1 : 0] += 'M' + (m * 10 + 2.8) + ' 100v-' + (v / top * 100).toFixed(2) + 'h4.4V100z';
+    }
+    box.style.width = 'calc(' + (last + 1) + ' * var(--u))';
+    box.innerHTML = '<svg viewBox="0 0 ' + (last + 1) * 10 + ' 100" preserveAspectRatio="none" aria-hidden="true"><path d="' + d[0] + '"/><path class="on" d="' + d[1] + '"/></svg>';
   }); });
 
   // 눈금과 가동 기록. 값은 HTML의 --n, data-rec에만 적고 여기서는 그리기만 한다
@@ -1415,7 +1440,7 @@ queueMicrotask(() => { const all = document.createTreeWalker(document.querySelec
   scene('남은 칸', function () { all('.cl-tape').forEach(function (el) {
     var total = +el.dataset.total, left = Math.max(0, +el.dataset.left), min = +el.dataset.min || left, done = Math.max(0.3, Math.min(0.75, (total - left) / total)), n = Math.min(24, Math.max(1, Math.round(left / min))), h = '';
     var got = el.querySelector('.in'); got.style.width = done * 100 + 'cqw'; got.style.display = total - left > 0 ? '' : 'none'; /* 확약이 아직 없으면 확약 칸을 없애고 빈칸이 전체 폭을 쓴다 */
-    for (var i = 0; i < n; i++) h += '<i>' + (n <= 9 ? mal('{0}억', num(min)) : '') + '</i>';
+    for (var i = 0; i < n; i++) h += '<i>' + (n <= 9 ? mal('{0}억 원', num(min)) : '') + '</i>';
     el.querySelector('.left').innerHTML = h;
   }); });
 
@@ -1435,13 +1460,13 @@ queueMicrotask(() => { const all = document.createTreeWalker(document.querySelec
     var gain = +el.dataset.gain, cost = +el.dataset.cost, months = +el.dataset.months || 36, unit = el.dataset.unit || '';
     if (!(gain > 0) || !(cost > 0)) { el.innerHTML = '<text x="495" y="240" text-anchor="middle" font-size="26" font-weight="700" fill="var(--aubergine)">' + mal('이익이 없어 회수 시점을 계산하지 못함') + '</text>'; return; }
     var pay = cost / gain, top = Math.max(gain * months, cost) , gap = nice(top / 5), max = Math.ceil(top / gap) * gap, X = function (m) { return 90 + m * 880 / months; }, Y = function (v) { return 420 - v / max * 400; }, w = Math.min(9, 880 / months * 0.3), h = '', m, v;
-    for (v = 0; v <= max + 1e-9; v += gap) h += (v ? '<line x1="90" y1="' + Y(v) + '" x2="970" y2="' + Y(v) + '" stroke="var(--seam)" stroke-dasharray="3 5"/>' : '') + '<text x="78" y="' + (Y(v) + 6) + '" fill="var(--haze)" font-size="18" text-anchor="end">' + num(v) + '</text>';
-    var stepM = Math.max(1, Math.round(months / 6)); for (m = 0; m <= months; m += stepM) h += '<text x="' + X(m) + '" y="452" fill="var(--haze)" font-size="18" text-anchor="middle">' + m + '</text>';
+    for (v = 0; v <= max + 1e-9; v += gap) h += (v ? '<line x1="90" y1="' + Y(v) + '" x2="970" y2="' + Y(v) + '" stroke="var(--seam)" stroke-dasharray="3 5"/>' : '') + '<text x="78" y="' + (Y(v) + 6) + '" fill="var(--haze)" font-size="20" text-anchor="end">' + num(v) + '</text>';
+    var stepM = Math.max(1, Math.round(months / 6)); for (m = 0; m <= months; m += stepM) h += '<text x="' + X(m) + '" y="452" fill="var(--haze)" font-size="20" text-anchor="middle">' + m + '</text>';
     for (m = 1; m <= months; m++) h += '<rect x="' + (X(m) - w / 2) + '" y="' + Y(gain * m) + '" width="' + w + '" height="' + (420 - Y(gain * m)) + '" fill="var(' + (m < pay ? '--faint' : '--aubergine') + ')"/>';
-    h += '<rect x="90" y="420" width="880" height="2" fill="var(--aubergine)"/><line x1="90" y1="' + Y(cost) + '" x2="' + X(Math.min(pay, months)) + '" y2="' + Y(cost) + '" stroke="var(--aubergine)" stroke-width="2" stroke-dasharray="7 5"/><text x="96" y="' + (Y(cost) - 12) + '" fill="var(--aubergine)" font-size="19" font-weight="600">' + mal('확보 비용 {0}', num(cost) + unit) + '</text>';
-    if (pay <= months) { var px = X(pay), end = pay < months * 0.32, ty = Math.max(66, Y(cost) - 92); h += '<line x1="' + px + '" y1="' + ty + '" x2="' + px + '" y2="422" stroke="var(--coral)" stroke-width="4"/><text x="' + (px - 10) + '" y="' + (ty + 14) + '" fill="var(--coral-ink)" font-size="44" font-weight="800" letter-spacing="-1.5" text-anchor="end">' + mal('{0}개월', num(pay.toFixed(1))) + '</text><text x="' + (px - 10) + '" y="' + (ty - 30) + '" fill="var(--aubergine)" font-size="19" font-weight="600" text-anchor="end">' + mal('회수 시점') + '</text>'; }
+    h += '<rect x="90" y="420" width="880" height="2" fill="var(--aubergine)"/><line x1="90" y1="' + Y(cost) + '" x2="' + X(Math.min(pay, months)) + '" y2="' + Y(cost) + '" stroke="var(--aubergine)" stroke-width="2" stroke-dasharray="7 5"/><text x="96" y="' + (Y(cost) - 12) + '" fill="var(--aubergine)" font-size="21" font-weight="600">' + mal('확보 비용 {0}', num(cost) + unit) + '</text>';
+    if (pay <= months) { var px = X(pay), end = pay < months * 0.32, ty = Math.max(66, Y(cost) - 92); h += '<line x1="' + px + '" y1="' + ty + '" x2="' + px + '" y2="422" stroke="var(--coral)" stroke-width="4"/><text x="' + (px - 10) + '" y="' + (ty + 14) + '" fill="var(--coral-ink)" font-size="44" font-weight="800" letter-spacing="-1.5" text-anchor="end">' + mal('{0}개월', num(pay.toFixed(1))) + '</text><text x="' + (px - 10) + '" y="' + (ty - 30) + '" fill="var(--aubergine)" font-size="21" font-weight="600" text-anchor="end">' + mal('회수 시점') + '</text>'; }
     else h += '<text x="960" y="' + (Y(cost) - 12) + '" fill="var(--coral-ink)" font-size="22" font-weight="700" text-anchor="end">' + mal('{0}개월 안에 회수하지 못함', months) + '</text>';
-    h += '<text x="973" y="' + Math.max(30, Y(gain * months) - 14) + '" fill="var(--aubergine)" font-size="19" font-weight="600" text-anchor="end">' + mal('{0}개월 누적 {1}', months, num(Math.round(gain * months)) + unit) + '</text>';
+    h += '<text x="973" y="' + Math.max(30, Y(gain * months) - 14) + '" fill="var(--aubergine)" font-size="21" font-weight="600" text-anchor="end">' + mal('{0}개월 누적 {1}', months, num(Math.round(gain * months)) + unit) + '</text>';
     el.innerHTML = h;
   }); });
 
@@ -1773,8 +1798,34 @@ g.setAttribute('aria-label', (title ? title + '. ' : '') + window.slWord.chart +
 });
 }
 W.addEventListener('load', function () { setTimeout(name, 0); });
-function fitTitles() {
+function lift(s, h, S, first) {
+if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+while (w.nextNode()) {
+if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+r.selectNodeContents(w.currentNode);
+var b = r.getBoundingClientRect();
+if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+}
+var up = Math.min(box(h).top - top, S.width * 0.024);
+if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+}
+function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+function hits(s, h) {
+var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+if (u && u.textContent.trim()) a.push(box(u));
+while (w.nextNode()) {
+var n = w.currentNode, p = n.parentElement;
+if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+r.selectNodeContents(n);
+var b = r.getBoundingClientRect();
+if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+}
+return false;
+}
 function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+function fitTitles() {
+var low = 1, all = [];
 slides().forEach(function (s) {
 if (s.hasAttribute('data-hd-skip')) return;
 var h = s.querySelector('[data-hd="title"]');
@@ -1783,21 +1834,29 @@ var under = [s.querySelector('[data-hd="sub"]'), s.querySelector('[data-hd="body
 return e && e.getClientRects().length && e.textContent.trim();
 })[0];
 var S = s.getBoundingClientRect(), W = S.width;
-['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
 var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
 function bad() {
 var b = box(h);
 if (b.right > S.right - pad + 2) return true;
+if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+if (b.height > first.height * 1.5 && hits(s, h)) return true;
 return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
 }
 if (!bad()) return;
 var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
 h.style.whiteSpace = 'normal';
 h.style.lineHeight = '1.2';
+h.style.setProperty('text-wrap', 'balance');
 h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+if (bad()) h.style.lineHeight = '1.14';
+if (bad()) lift(s, h, S, first);
 while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+if (k < 1) low = Math.min(low, k);
 });
+if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
 }
 function tidy() { try { fitTitles(); name(); } catch (e) {} }
 if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

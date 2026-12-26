@@ -14,12 +14,12 @@ h1, h2, p, ol, dl, dd, dt { margin: 0; padding: 0; }
 ol { list-style: none; }
 .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; overflow: hidden; background: radial-gradient(120% 130% at 22% 0%, #FFFFFF 0%, var(--wall) 45%, var(--wall-low) 100%); }
 .slide.active { opacity: 1; visibility: visible; }
-.claim-tag { position: absolute; left: 5cqw; top: 4.5cqh; font-size: 1cqw; font-weight: 600; color: var(--hush); line-height: 1.4; }
+.claim-tag { position: absolute; left: 5cqw; top: 4.1cqh; font-size: 1.25cqw; font-weight: 600; color: var(--hush); line-height: 1.4; }
 .claim { position: absolute; left: 5cqw; right: 5cqw; top: 8.2cqh; font-size: 2.85cqw; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; white-space: nowrap; }
 .scope { position: absolute; left: 5cqw; right: 5cqw; top: 16.4cqh; font-size: 1.5cqw; font-weight: 700; letter-spacing: -0.015em; line-height: 1.4; white-space: nowrap; }
 .wallspace { position: absolute; left: 5cqw; right: 5cqw; top: 25.6cqh; height: 64.6cqh; }
 .wallspace > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.origin { position: absolute; left: 5cqw; right: 20cqw; bottom: 4cqh; font-size: 0.9cqw; line-height: 1.5; color: var(--hush); }
+.origin { position: absolute; left: 5cqw; right: 20cqw; bottom: 4cqh; font-size: 1.0625cqw; line-height: 1.5; color: var(--hush); }
 .cut { stroke-linejoin: round; stroke-width: 1.5; }
 .cut-ad { fill: var(--lagoon); stroke: var(--lagoon); }
 .cut-use { fill: var(--berry); stroke: var(--berry); }
@@ -42,27 +42,27 @@ svg text.berry { fill: var(--berry); }
 svg text.pale { fill: #FFFFFF; }
 .ceiling-cover { position: absolute; inset: 0; width: 100%; height: 100%; }
 .house { position: absolute; left: 5cqw; top: 6.2cqh; font-size: 1.5cqw; font-weight: 800; }
-.house small { display: block; margin-top: 0.6cqh; font-size: 1.125cqw; font-weight: 500; color: var(--hush); }
+.house small { display: block; margin-top: 0.6cqh; font-size: 1.25cqw; font-weight: 500; color: var(--hush); }
 .cover-word { position: absolute; left: 5cqw; bottom: 8cqh; width: 40cqw; }
 .cover-word h1 { font-size: 5.1cqw; font-weight: 900; letter-spacing: -0.045em; line-height: 1.12; }
 .cover-word .lead { margin-top: 2.6cqh; font-size: 1.45cqw; font-weight: 700; line-height: 1.5; }
-.cover-word .how { margin-top: 1.4cqh; font-size: 1.1cqw; line-height: 1.6; color: var(--hush); }
+.cover-word .how { margin-top: 1.4cqh; font-size: 1.25cqw; line-height: 1.6; color: var(--hush); }
 .brief-list { position: absolute; left: 57.5cqw; right: 0; top: 0; bottom: 0; display: grid; grid-template-rows: repeat(4, 1fr); }
 .brief-list li { display: grid; grid-template-columns: 5.6cqw 1fr; align-content: center; border-top: 1.5px solid var(--seam); }
-.brief-list b { font-size: 1.15cqw; font-weight: 700; color: var(--hush); line-height: 1.6; }
+.brief-list b { font-size: 1.25cqw; font-weight: 700; color: var(--hush); line-height: 1.6; }
 .brief-list strong { font-size: 1.4cqw; font-weight: 800; line-height: 1.35; }
-.brief-list span { grid-column: 2; margin-top: 0.8cqh; font-size: 1.125cqw; line-height: 1.5; }
+.brief-list span { grid-column: 2; margin-top: 0.8cqh; font-size: 1.25cqw; line-height: 1.5; }
 .brief-list .pick strong { color: var(--berry); }
 .voices { position: absolute; left: 0; top: 0; width: 25cqw; bottom: 0; display: flex; flex-direction: column; justify-content: space-between; }
 .voices .sum { font-size: 6.4cqw; font-weight: 900; letter-spacing: -0.05em; line-height: 1; color: var(--berry); }
-.voices .sum-note { margin-top: 1.4cqh; font-size: 1.25cqw; font-weight: 700; line-height: 1.5; }
-.voices dt { padding-top: 1.7cqh; border-top: 1.5px solid var(--seam); font-size: 1.15cqw; font-weight: 700; }
-.voices dd { padding: 0.5cqh 0 1.7cqh; font-size: 1.125cqw; line-height: 1.55; }
+.voices .sum-note { margin-top: 1.4cqh; font-size: 1.35cqw; font-weight: 700; line-height: 1.5; }
+.voices dt { padding-top: 1.7cqh; border-top: 1.5px solid var(--seam); font-size: 1.25cqw; font-weight: 700; }
+.voices dd { padding: 0.5cqh 0 1.7cqh; font-size: 1.25cqw; line-height: 1.55; }
 .guard { position: absolute; left: 66.5cqw; right: 0; top: 0; bottom: 0; display: grid; grid-auto-rows: 1fr; }
-.guard > div { border-top: 1.2px solid var(--seam); padding-top: 2cqh; font-size: 1.125cqw; line-height: 1.4; }
+.guard > div { border-top: 1.2px solid var(--seam); padding-top: 2cqh; font-size: 1.25cqw; line-height: 1.4; }
 .guard dl { display: grid; grid-template-columns: 3.4cqw 1fr; gap: 0.8cqh 0; margin-top: 1.4cqh; }
 .guard dt { font-weight: 700; color: var(--hush); }
-.guard b { font-size: 1.375cqw; font-weight: 800; }
+.guard b { font-size: 1.45cqw; font-weight: 800; }
 .ending { position: absolute; left: 5cqw; top: 9cqh; width: 36cqw; bottom: 9cqh; display: flex; flex-direction: column; }
 .ending h2 { font-size: 3.1cqw; font-weight: 900; letter-spacing: -0.04em; line-height: 1.26; }
 .ending .day { margin-top: 2.4cqh; font-size: 1.3cqw; font-weight: 700; line-height: 1.5; }
@@ -70,10 +70,25 @@ svg text.pale { fill: #FFFFFF; }
 .ending li { display: grid; grid-template-columns: 3.4cqw 1fr; padding: 2cqh 0; border-top: 1.5px solid var(--seam); }
 .ending li i { font-style: normal; font-size: 1.5cqw; font-weight: 800; color: var(--hush); }
 .ending li b { font-size: 1.3cqw; font-weight: 800; line-height: 1.4; }
-.ending li span { grid-column: 2; margin-top: 0.5cqh; font-size: 1.125cqw; line-height: 1.5; }
+.ending li span { grid-column: 2; margin-top: 0.5cqh; font-size: 1.25cqw; line-height: 1.5; }
 @media print { .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1; visibility: visible; break-after: page; container-type: size; } .slide:last-of-type { break-after: auto; } }
 </style>
 <style id="sl-169">
+  /* 긴 제목은 옆으로 밀지 않고 두 줄로 접는다(fitTitles). */
+  [data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+  /* 한자와 가나는 한글 자간을 쓰면 빽빽하다. */
+  :root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+  /* 휴대전화를 세로로 들고 열면 돌려 보라고 한 번 알린다. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+    html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+    html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+    html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+  }
+  @keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @media print { html::after { display: none !important; } }
+  /* 여러 줄 글의 끝줄에 한 낱말만 남지 않게 한다. */
+  .sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
   /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
@@ -163,7 +178,7 @@ window.slWord = (function () {
   <p class="house">도담결<small>생활 식기 브랜드, 브랜드전략실</small></p>
   <div class="cover-word">
     <h1>2027년 마케팅<br>예산 재배분 제안</h1>
-    <p class="lead">총예산 24.0억 원은 그대로 두고 할인 광고 6.0억 원을 옮김</p>
+    <p class="lead">할인 광고 6.0억 원의 재배분 승인을 요청함</p>
     <p class="how">조각 1개는 예산 항목 1개, 넓이는 금액. 2026년 12월 10일(목) 경영회의</p>
   </div>
 </section>
@@ -177,8 +192,8 @@ window.slWord = (function () {
     <ol class="brief-list">
       <li><b>문제</b><strong>재구매율이 24%로 13%p 하락</strong><span>2025년 1분기부터 2026년 3분기까지의 변화임</span></li>
       <li><b>이유</b><strong>휴면 고객 69%가 사용법 정보 부족을 선택</strong><span>가격을 이유로 든 고객은 17%임</span></li>
-      <li class="pick"><b>제안</b><strong>사용법 콘텐츠 예산을 8.4억 원으로 확대</strong><span>협업은 4.8억 원으로 늘리고 총예산은 24.0억 원을 유지함</span></li>
-      <li><b>조건</b><strong>6월 30일에 재구매율 26% 달성 여부를 확인</strong><span>미달하면 하반기 재배분 3.0억 원의 집행을 보류함</span></li>
+      <li class="pick"><b>제안</b><strong>사용법 콘텐츠 예산을 8.4억 원으로 확대</strong><span>12월 10일 회의에서 승인을 요청함. 총예산은 같음</span></li>
+      <li><b>조건</b><strong>6월 30일에 재구매율 26% 달성 여부를 확인</strong><span>미달하면 하반기 3.0억 원의 집행을 보류함</span></li>
     </ol>
   </div>
   <p class="origin">주: 그 외 콘텐츠는 사용법 콘텐츠, 협업, 회원 채널의 합계임. 출처: 도담결 재무팀 마케팅 예산 원장(2026년 11월 30일 기준)</p>
@@ -206,11 +221,11 @@ window.slWord = (function () {
   <p class="scope" data-hd="sub">휴면 고객이 재구매하지 않은 가장 큰 이유(명, 420명 단일 응답, 2026년 10월)</p>
   <div class="wallspace" data-hd="body">
     <div class="voices">
-      <div><p class="sum">69%</p><p class="sum-note">420명 중 290명이 관리법이나 상차림 정보 부족을 선택함</p></div>
+      <div><p class="sum">69%</p><p class="sum-note">420명 중 290명이 관리법이나<br>상차림 정보 부족을 선택함</p></div>
       <dl>
-        <dt>관리법 응답에서 많이 나온 내용</dt><dd>얼룩 제거, 식기세척기 사용, 겹쳐 보관하는 방법</dd>
+        <dt>관리법 응답에서 많이 나온 내용</dt><dd>얼룩 제거, 식기세척기 사용, 겹쳐 보관하기</dd>
         <dt>상차림 응답에서 많이 나온 내용</dt><dd>가진 그릇과 맞추는 색, 인원별로 필요한 개수</dd>
-        <dt>예산에 주는 의미</dt><dd>할인율을 높여도 응답 290명의 이유는 해소되지 않음</dd>
+        <dt>예산에 주는 의미</dt><dd>할인으로는 290명의 이유가 해소되지 않음</dd>
       </dl>
     </div>
     <svg id="art-cause" viewBox="0 0 1440 582" role="img" aria-label="휴면 이유 네 가지의 응답 수를 넓이로 나타낸 모빌"></svg>
@@ -244,17 +259,17 @@ window.slWord = (function () {
 
 <section class="slide" data-id="risk">
   <p class="claim-tag">위험과 효과</p>
-  <h2 class="claim" data-hd="title">매출이 3분기까지 누적 1.0억 원 줄고 4분기에 회복해 연간 4.8억 원 늘 전망임</h2>
+  <h2 class="claim" data-hd="title">매출이 2분기까지 누적 4.1억 원 줄고 이후 회복해 연간 4.8억 원 늘 전망임</h2>
   <p class="scope" data-hd="sub">재배분에 따른 분기별 매출 감소와 증가(억 원, 2026년 대비, 2027년 추정)</p>
   <div class="wallspace" data-hd="body">
-    <svg id="art-risk" viewBox="0 0 1440 582" role="img" aria-label="분기마다 감소와 증가를 양 끝에 매단 저울대 네 개. 순효과는 1분기 −3.2억, 2분기 −0.9억, 3분기 +3.1억, 4분기 +5.8억, 연간 누적 +4.8억"></svg>
+    <svg id="art-risk" viewBox="0 0 1440 582" role="img" aria-label="분기마다 감소와 증가를 양 끝에 매단 저울대 네 개. 순효과는 1분기 −3.2억 원, 2분기 −0.9억 원, 3분기 +3.1억 원, 4분기 +5.8억 원, 누적 최저점은 2분기 −4.1억 원, 연간 누적 +4.8억 원"></svg>
     <div class="guard">
-      <div><b>신규 구매 감소가 예상보다 큼</b><dl><dt>기준</dt><dd>분기 매출 감소액 5.0억 원 초과</dd><dt>대응</dt><dd>검색 광고에 최대 0.6억 원을 먼저 되돌림</dd></dl></div>
-      <div><b>재구매 개선이 늦어짐</b><dl><dt>기준</dt><dd>6월 30일 재구매율 26% 미만</dd><dt>대응</dt><dd>하반기 재배분 3.0억 원의 집행을 보류함</dd></dl></div>
-      <div><b>영상 제작이 밀림</b><dl><dt>기준</dt><dd>월 공개 편수 3편 미만이 2개월 지속</dd><dt>대응</dt><dd>상차림 영상 일부를 외부 제작으로 돌림</dd></dl></div>
+      <div><b>신규 구매 감소가 예상보다 큼</b><dl><dt>기준</dt><dd>분기 매출 감소액 5.0억 원 초과</dd><dt>대응</dt><dd>검색 광고에 0.6억 원까지 되돌림</dd></dl></div>
+      <div><b>재구매 개선이 늦어짐</b><dl><dt>기준</dt><dd>6월 30일 재구매율 26% 미만</dd><dt>대응</dt><dd>하반기 재배분 3.0억 원을 보류함</dd></dl></div>
+      <div><b>영상 제작이 밀림</b><dl><dt>기준</dt><dd>월 3편 미만 공개가 2개월 지속</dd><dt>대응</dt><dd>영상 일부를 외부에서 제작함</dd></dl></div>
     </div>
   </div>
-  <p class="origin">주: 증가 14.4억 원은 2026년 재구매 매출 예상 96.0억 원의 15%임. 증가가 절반(7.2억 원)에 그치면 연간 순효과는 −2.4억 원임. 출처: 도담결 재무팀 추정(2026년 12월)</p>
+  <p class="origin">주: 매출 기준이며 이익 효과는 추정하지 않음. 증가 합계 14.4억 원이 절반에 그치면 연간 순효과는 −2.4억 원임. 출처: 도담결 재무팀 추정(2026년 12월)</p>
 </section>
 
 <section class="slide" data-id="close" data-hd-skip>
@@ -263,8 +278,8 @@ window.slWord = (function () {
     <h2>12월 10일 회의에서<br>할인 광고 6.0억 원의<br>재배분 승인을 요청함</h2>
     <p class="day">승인하면 첫 상차림 영상을 1월 11일에 공개할 예정임</p>
     <ol>
-      <li><i>1</i><b>예산 6.0억 원 재배분 승인</b><span>2027년 매출은 4.8억 원 늘고, 재구매 증가가 절반에 그치면 2.4억 원 줄 전망임</span></li>
-      <li><i>2</i><b>증원 없이 12명의 역할 확정</b><span>콘텐츠팀 6명, 마케팅팀 4명, 회원팀 2명으로 배치함. 식당 계약안은 12월 28일까지 제출함</span></li>
+      <li><i>1</i><b>예산 6.0억 원 재배분 승인</b><span>2027년 매출은 4.8억 원 늘 전망임.<br>재구매 증가가 절반에 그치면 2.4억 원 줄어듦</span></li>
+      <li><i>2</i><b>증원 없이 12명의 역할 확정</b><span>콘텐츠팀 6명, 마케팅팀 4명, 회원팀 2명으로 배치함.<br>식당 계약안은 12월 28일까지 제출함</span></li>
       <li><i>3</i><b>6월 30일 판단 기준 확정</b><span>재구매율이 26%에 못 미치면 3.0억 원의 집행을 보류함</span></li>
     </ol>
   </div>
@@ -298,7 +313,7 @@ const DATA = {
     brief: { before: '2026년 집행 예상', after: '2027년 제안', first: '할인 광고', rest: '그 외' },
     trend: '실 길이는 목표에서 모자란 폭', payoff: ['예산', '재구매 매출'],
     options: ['평가 기준', '판단 근거', '가중 점수 합계'], risk: ['감소', '증가', '분기 순효과', '누적', '큰 금액 쪽이\n내려감'], close: ['축소', '확대', '억 원'], calendar: ['점검일', '경영회의 보고'],
-    cause: ['사용법 정보 부족', '그 밖의 이유'], money: '억', person: '명', point: '점', weight: '배점', month: '조각 1개 = 1개월', shift: '받침점 이동 폭', times: '매출 비중 ÷ 예산 비중', goal: '목표', gap: '2위와의 차이'
+    cause: ['사용법 정보 부족', '그 밖의 이유'], money: '억 원', person: '명', point: '점', weight: '배점', month: '조각 1개 = 1개월', shift: '받침점 이동 폭', times: '매출 비중 ÷ 예산 비중', goal: '목표', gap: '2위와의 차이'
   },
   /* 2027년 예산 원장(억 원). 표지와 배분 장이 함께 쓴다. */
   budget: [
@@ -309,7 +324,7 @@ const DATA = {
   ],
   /* unit은 값의 단위, grid는 눈금 간격. 소수가 있으면 한 자리까지 쓴다 */
   trend: { unit: '%', grid: 5, goal: 40, floor: 22, rows: [['2025년 1분기', 37], ['2분기', 36], ['3분기', 35], ['4분기', 33], ['2026년 1분기', 30], ['2분기', 27], ['3분기', 24]] },
-  trendNotes: [['16%p', '목표와의 차이', '2025년 1분기에는 3%p였음'], ['9%p', '최근 3개 분기의 하락 폭', '2025년 4분기 33%에서 24%로 낮아짐'], ['45% → 60%', '할인 광고 예산 비중', '2025년과 2026년을 비교한 값임']],
+  trendNotes: [['16%p', '목표와의 차이', '2025년 1분기에는 3%p였음'], ['9%p', '최근 3개 분기의 하락 폭', '2025년 4분기 33%에서 24%로 하락'], ['45%에서 60%로', '할인 광고 예산 비중', '2025년과 2026년 비교']],
   payoff: [['use', '사용법 콘텐츠', 15, 38], ['co', '협업', 15, 21], ['mem', '회원 채널', 10, 13], ['ad', '할인 광고', 60, 28]],
   cause: [['use', '관리법을 모름', 164], ['use', '상차림을 모름', 126], ['low', '가격이 부담됨', 71], ['low', '배송과 기타', 59]],
   /* 배점 합은 100, 점수는 5점 척도 */
@@ -319,7 +334,7 @@ const DATA = {
   },
   calendar: {
     months: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'],
-    lanes: [['ad', '할인 광고 축소', '마케팅팀', 0, 3, '집행액을 월별로 조정'], ['use', '그릇 관리법 자료', '콘텐츠팀', 1, 6, '자료 30종 제작과 배포'], ['use', '상차림 영상', '콘텐츠팀', 0, 12, '월 4편, 연간 48편 공개'], ['co', '식당 협업', '마케팅팀', 3, 11, '식당 6곳과 공동 상차림 운영'], ['mem', '회원 소식지 개편', '회원팀', 2, 12, '격주 발송, 관리법 자료 연결']],
+    lanes: [['ad', '할인 광고 축소', '마케팅팀', 0, 3, '월별 집행액 조정'], ['use', '그릇 관리법 자료', '콘텐츠팀', 1, 6, '자료 30종 제작과 배포'], ['use', '상차림 영상', '콘텐츠팀', 0, 12, '월 4편, 연간 48편'], ['co', '식당 협업', '마케팅팀', 3, 11, '식당 6곳과 상차림 운영'], ['mem', '회원 소식지 개편', '회원팀', 2, 12, '관리법 자료 격주 발송']],
     checks: [[3, '3월 31일(수)', '1차 점검', '공개 12편 확인'], [6, '6월 30일(수)', '2차 점검', '하반기 3.0억 원 결정'], [9, '9월 30일(목)', '3차 점검', '2028년 예산안 반영']], key: 1
   },
   risk: [['1분기', 4.0, 0.8], ['2분기', 2.8, 1.9], ['3분기', 1.6, 4.7], ['4분기', 1.2, 7.0]]
@@ -334,7 +349,7 @@ const TEXT = {
   trend1: '실 길이는 {0}에서 모자란 폭',
   payoff1: '배',
   close1: '작은 항목은 한 조각으로 묶음.', close2: '묶음: 작은 항목을 합쳐 추 하나로 달았고 합계는 같음. ',
-  units: ['억', '명', '점', '%', '%p', '배', '개', '원'],
+  units: ['억 원', '억', '명', '점', '%', '%p', '배', '개', '원'],
 };
 /* 받은 소수는 반올림하지 않고 그대로 적는다. 계산한 값만 정한 자리로 줄인다. */
 const GIVEN = new Set(); (function scan(o) { if (typeof o === 'number') GIVEN.add(Math.abs(o)); else if (o && typeof o === 'object') Object.values(o).forEach(scan); })(DATA);
@@ -479,33 +494,33 @@ show('art-brief', ['budget'], function brief() { if (!pieces.length) return;
     hang(w, t, at[i], y, u, (n, x, yy, c) => {
       if (blank) return;
       if (!c) { if (n === rest) { say(w, x + 14, yy - 11, `${W0.rest} ${left ?? NIL}%`, 20, { to: 'start', wt: 800 }); } return; }
-      if (n === t.kids[0]) { const out = c.half < 40 || !has(pct), top = out ? yy + c.tall + 22 : yy + c.mid; say(w, x, top + 6, (pct ?? NIL) + '%', out ? 22 : 32, { wt: 800, tone: out ? '' : 'pale' }); say(w, x, top + 30, one(n.v) + DATA.words.money, 18, { wt: 600, tone: out ? '' : 'pale' }); return; }
-      const ring = n.kind === 'mem', out = c.half < 5.5 * one(n.v).length; say(w, x, out ? yy + c.tall + 20 : yy + c.mid + (ring ? 5 : 7), one(n.v), ring ? 17 : out ? 18 : 20, { wt: 800, tone: !out && (n.kind === 'use' || n.kind === 'ad') ? 'pale' : '' });
+      if (n === t.kids[0]) { const out = c.half < 40 || !has(pct), top = out ? yy + c.tall + 22 : yy + c.mid; say(w, x, top + 6, (pct ?? NIL) + '%', out ? 22 : 32, { wt: 800, tone: out ? '' : 'pale' }); say(w, x, top + 32, one(n.v) + DATA.words.money, 20, { wt: 600, tone: out ? '' : 'pale' }); return; }
+      const out = n.kind === 'mem' || c.half < 5.5 * one(n.v).length; say(w, x, out ? yy + c.tall + 24 : yy + c.mid + 7, one(n.v), 20, { wt: 800, tone: !out && (n.kind === 'use' || n.kind === 'ad') ? 'pale' : '' });
     });
-    say(w, 190, y + 112, label, 22, { to: 'start', wt: 800 }); say(w, 190, y + 140, `${W0.first} ${pct ?? NIL} : ${W0.rest} ${left ?? NIL}`, 18, { to: 'start', wt: 600, tone: 'soft' });
+    say(w, 190, y + 112, label, 22, { to: 'start', wt: 800 }); say(w, 190, y + 140, `${W0.first} ${pct ?? NIL} : ${W0.rest} ${left ?? NIL}`, 20, { to: 'start', wt: 600, tone: 'soft' });
   });
   hangShadow(w, 12, 14);
   const y = base - 14, dir = Math.sign(at[1] - at[0]), tip = at[1] - 26 * dir;
   if (Math.abs(at[1] - at[0]) > 40 && sets.every(q => q[1].every(has))) node('path', { d: `M${at[0]} ${y}H${tip}M${tip - 9 * dir} ${y - 6}L${tip} ${y}L${tip - 9 * dir} ${y + 6}`, class: 'cord' }, w.words);
-  if (DATA.budget.length > 1) say(w, at[0] - 12 * (dir || 1), y + 6, `${W0.shift ?? DATA.words.shift} ${sets.every(q => q[1].every(has)) ? Math.abs(Math.round(plus(sets[0][1][0]) / sums[0] * 100) - Math.round(plus(sets[1][1][0]) / sums[1] * 100)) : NIL}${TEXT.pp}`, 18, { to: dir < 0 ? 'start' : 'end', wt: 700 });
+  if (DATA.budget.length > 1) say(w, at[0] - 12 * (dir || 1), y + 6, `${W0.shift ?? DATA.words.shift} ${sets.every(q => q[1].every(has)) ? Math.abs(Math.round(plus(sets[0][1][0]) / sums[0] * 100) - Math.round(plus(sets[1][1][0]) / sums[1] * 100)) : NIL}${TEXT.pp}`, 20, { to: dir < 0 ? 'start' : 'end', wt: 700 });
 });
 
 show('art-trend', ['trend'], function trend() {
   const w = wall('art-trend'), { unit, goal, rows } = DATA.trend, tick = Math.abs(DATA.trend.grid) || 1, seen = rows.map(q => q[1]).filter(v => v != null), high = Math.max(...(has(goal) ? [goal] : []), ...seen), floor = Math.min(DATA.trend.floor ?? Infinity, Math.min(...seen) - (high - Math.min(...seen)) * 0.12), grid = (high - floor) / tick > 9 ? tick * Math.ceil((high - floor) / tick / 6) : tick, dot = [goal, grid, ...rows.map(q => q[1])].some(v => v % 1) ? TEXT.digits : 0, short = v => (v < 0 ? '−' : '') + Math.abs(v).toLocaleString(TEXT.locale, { minimumFractionDigits: deep(v, dot), maximumFractionDigits: deep(v, dot) }) + unit.split(' ')[0], top = 34, px = 420 / (high - floor || 1), x0 = 120, step = 852 / Math.max(1, rows.length - 1), mid = x0 + step * (rows.length >> 1), yOf = v => top + (high - v) * px, end = x0 + step * (rows.length - 1);
   if (!seen.length) { say(w, 720, 291, NIL, 26, { wt: 700 }); return; }
-  for (let n = 1, v; (v = high - n * grid) > floor + 1e-6; n++) { seam(w, `M52 ${yOf(v)}H${end + 60}`); say(w, 40, yOf(v) + 6, short(v), 17, { to: 'end', wt: 600, tone: 'soft' }); }
-  say(w, 40, top + 6, short(high), 18, { to: 'end', wt: 700 }); say(w, 56, 14, `${has(goal) ? `${DATA.words.goal} ${short(goal)}. ` : ''}${!has(goal) || high > goal ? phrase(TEXT.trend1, short(high)) : DATA.words.trend}`, 18, { to: 'start', wt: 700 });
-  if (has(goal) && high > goal) { node('path', { d: `M52 ${yOf(goal)}H${end + 60}`, stroke: 'var(--berry)', 'stroke-width': 2, 'stroke-dasharray': '7 6', fill: 'none' }, w.back); say(w, end + 64, yOf(goal) - 8, DATA.words.goal, 18, { to: 'end', wt: 700, tone: 'berry' }); }
+  for (let n = 1, v; (v = high - n * grid) > floor + 1e-6; n++) { seam(w, `M52 ${yOf(v)}H${end + 60}`); say(w, 40, yOf(v) + 6, short(v), 20, { to: 'end', wt: 600, tone: 'soft' }); }
+  say(w, 40, top + 6, short(high), 20, { to: 'end', wt: 700 }); say(w, 56, 14, `${has(goal) ? `${DATA.words.goal} ${short(goal)}. ` : ''}${!has(goal) || high > goal ? phrase(TEXT.trend1, short(high)) : DATA.words.trend}`, 20, { to: 'start', wt: 700 });
+  if (has(goal) && high > goal) { node('path', { d: `M52 ${yOf(goal)}H${end + 60}`, stroke: 'var(--berry)', 'stroke-width': 2, 'stroke-dasharray': '7 6', fill: 'none' }, w.back); say(w, end + 64, yOf(goal) - 8, DATA.words.goal, 20, { to: 'end', wt: 700, tone: 'berry' }); }
   rows.forEach(([q, v], i) => {
     const x = x0 + step * i, y = yOf(v), hot = i === rows.length - 1;
-    say(w, x, step < 100 && i % 2 ? 594 : 572, q, step < 110 ? 16 : 18, { wt: hot ? 800 : 600, tone: hot ? '' : 'soft' }); if (v == null) { say(w, x, top + 40, NIL, 17, { tone: 'soft' }); return; }
+    say(w, x, step < 100 && i % 2 ? 594 : 572, q, step < 110 ? 16 : 20, { wt: hot ? 800 : 600, tone: hot ? '' : 'soft' }); if (v == null) { say(w, x, top + 40, NIL, 18, { tone: 'soft' }); return; }
     cord(w, x, top, x, y); const c = snip(w, 'low', 5200, x, y); w.paper.lastChild.firstChild.setAttribute('class', `cut cut-${hot ? 'use' : 'ad'}`);
     say(w, x, y + c.mid + 9, short(v), [25, 25, 25, 25, 22, 18, 15][Math.min(6, short(v).length)], { wt: 800, tone: 'pale' });
   });
   beam(w, 52, end + 60, top); cap(w, mid); cord(w, mid, 0, mid, top); knot(w, mid, top);
   (DATA.trendNotes || []).slice(0, 3).forEach(([big, head, line], i) => {
     const y = 34 + i * 182; seam(w, `M1090 ${y}H1440`);
-    say(w, 1090, y + 60, big, 42, { to: 'start', wt: 800, tone: i ? '' : 'berry' }); say(w, 1090, y + 96, head, 20, { to: 'start', wt: 700 }); say(w, 1090, y + 126, line, 18, { to: 'start' });
+    say(w, 1090, y + 60, big, 42, { to: 'start', wt: 800, tone: i ? '' : 'berry' }); say(w, 1090, y + 96, head, 20, { to: 'start', wt: 700 }); say(w, 1090, y + 126, line, 20, { to: 'start' });
   });
   hangShadow(w);
 });
@@ -521,12 +536,12 @@ show('art-payoff', ['payoff'], function payoff() {
     say(w, x + 14, col < 200 && i % 2 ? 44 : 66, name, Math.min(22, col / 8), { to: 'start', wt: 800, tone: hot ? 'berry' : '' });
     hang(w, t, x, y, u, (n, px, yy, c) => {
       if (!c) return; const inside = c.half > 34 && kind !== 'mem', pale = kind === 'use' || kind === 'ad';
-      say(w, px, 382, DATA.words.payoff[side], 18, { wt: 600, tone: 'soft' });
+      say(w, px, 382, DATA.words.payoff[side], 20, { wt: 600, tone: 'soft' });
       const label = n.v == null ? NIL : trim(n.v) + '%'; say(w, px, 410, label, n.v == null ? 18 : 27, { wt: 800, tone: hot && side ? 'berry' : '' }); side++;
     });
     if (i) seam(w, `M${col * i} 60V560`);
     say(w, mid, 500, a > 0 && b != null ? comma1(b / a) + TEXT.payoff1 : NIL, a > 0 && b != null ? Math.min(52, col / 4) : Math.min(26, col / 6), { wt: 900, tone: hot ? 'berry' : '' });
-    say(w, mid, 536, col < 200 && i ? '' : DATA.words.times, 18, { tone: 'soft', wt: 600 });
+    say(w, mid, 536, col < 200 && i ? '' : DATA.words.times, 20, { tone: 'soft', wt: 600 });
   });
   hangShadow(w, 12, 14);
 });
@@ -539,8 +554,8 @@ show('art-cause', ['cause'], function cause() {
   const u = fitScale(tree, 960, 578, 400), x = 1440 - tree.r, count = v => has(v) ? (+v.toFixed(deep(v, 0))).toLocaleString(TEXT.locale).replace('-', '−') : NIL;
   cap(w, x);
   hang(w, tree, x, 0, u, (n, px, y, c) => {
-    if (c) { const pale = n.kind === 'use' ? 'pale' : ''; say(w, px, y + c.mid + 10, (n.v == null ? NIL : n.v.toLocaleString(TEXT.locale).replace('-', '−')) + (n.v == null ? '' : DATA.words.person), c.half < 45 ? 20 : 34, { wt: 800, tone: c.half < 26 ? '' : pale }); say(w, px, y + c.tall + 32, n.name, 21, { wt: 700 }); say(w, px, y + c.tall + 58, has(n.v) ? Math.round(plus(n.v) / all * 100) + '%' : '', 19, { wt: 700, tone: n.kind === 'use' ? 'berry' : 'soft' }); }
-    else if (n.tag) say(w, px + 14, y - 16, `${n.tag} ${count(addUp(n.kids.map(k => k.v)))}${DATA.words.person}`, 19, { to: 'start', wt: 700 });
+    if (c) { const pale = n.kind === 'use' ? 'pale' : ''; say(w, px, y + c.mid + 10, (n.v == null ? NIL : n.v.toLocaleString(TEXT.locale).replace('-', '−')) + (n.v == null ? '' : DATA.words.person), c.half < 45 ? 20 : 34, { wt: 800, tone: c.half < 26 ? '' : pale }); say(w, px, y + c.tall + 32, n.name, 21, { wt: 700 }); say(w, px, y + c.tall + 58, has(n.v) ? Math.round(plus(n.v) / all * 100) + '%' : '', 20, { wt: 700, tone: n.kind === 'use' ? 'berry' : 'soft' }); }
+    else if (n.tag) say(w, px + 14, y - 16, `${n.tag} ${count(addUp(n.kids.map(k => k.v)))}${DATA.words.person}`, 20, { to: 'start', wt: 700 });
   });
   hangShadow(w);
 });
@@ -551,16 +566,16 @@ show('art-options', ['options'], function options() {
   const second = plans.map((_, j) => j).filter(j => j !== pick).filter(j => sure[j]).sort((a, b) => sums[b] - sums[a])[0];
   BALANCE.push(Math.abs(xs.reduce((s, x, j) => s + (x - pivot) * sums[j], 0)));
   cap(w, pivot); cord(w, pivot, 0, pivot, top);
-  say(w, 0, 80, DATA.words.options[0], 18, { to: 'start', wt: 600, tone: 'soft' }); say(w, 1080, 80, `${plans[pick] ? plans[pick][0] + ' ' : ''}${DATA.words.options[1]}`, 18, { to: 'start', wt: 600, tone: 'soft' });
+  say(w, 0, 80, DATA.words.options[0], 20, { to: 'start', wt: 600, tone: 'soft' }); say(w, 1080, 80, `${plans[pick] ? plans[pick][0] + ' ' : ''}${DATA.words.options[1]}`, 20, { to: 'start', wt: 600, tone: 'soft' });
   rows.forEach(([name, pts, sc, why], i) => {
     const y = first + i * pitch; seam(w, `M0 ${y}H1440`);
-    if (pitch < 60) say(w, 0, y + pitch / 2 + 6, `${name}${TEXT.sep}${DATA.words.weight} ${pts ?? NIL}`, 18, { to: 'start', wt: 700 }); else say(w, 0, y + Math.min(46, pitch / 2 - 4), name, 21, { to: 'start', wt: 700 }), say(w, 0, y + Math.min(74, pitch / 2 + 20), `${DATA.words.weight} ${pts ?? NIL}`, 18, { to: 'start', tone: 'soft' }); say(w, 1080, y + pitch / 2 + 7, why, 18, { to: 'start' });
+    if (pitch < 60) say(w, 0, y + pitch / 2 + 6, `${name}${TEXT.sep}${DATA.words.weight} ${pts ?? NIL}`, 20, { to: 'start', wt: 700 }); else say(w, 0, y + Math.min(46, pitch / 2 - 4), name, 21, { to: 'start', wt: 700 }), say(w, 0, y + Math.min(74, pitch / 2 + 20), `${DATA.words.weight} ${pts ?? NIL}`, 20, { to: 'start', tone: 'soft' }); say(w, 1080, y + pitch / 2 + 7, why, 20, { to: 'start' });
   });
   seam(w, `M0 ${first + rows.length * pitch}H1440`);
   plans.forEach(([p, note], j) => {
     const x = xs[j], hot = j === pick, foot = first + rows.length * pitch;
     cord(w, x, top, x, foot);
-    say(w, x + 14, 66, p, 22, { to: 'start', wt: 800, tone: hot ? 'berry' : '' }); say(w, x + 14, 90, note, 18, { to: 'start', wt: 600, tone: 'soft' });
+    say(w, x + 14, 66, p, 22, { to: 'start', wt: 800, tone: hot ? 'berry' : '' }); say(w, x + 14, 90, note, 20, { to: 'start', wt: 600, tone: 'soft' });
     rows.forEach(([, pts, sc], i) => { const v = pts * plus(sc[j]) / 5, y = first + i * pitch + pitch / 2, r = Math.sqrt(v * size / Math.PI); if (v > 0) snip(w, hot ? 'use' : 'ad', v * size, x, y - (hot ? CUTS.use(v * size).tall / 2 : r)); say(w, x + r + 14, y + 7, sc[j] == null || pts == null ? NIL : trim(pts * sc[j] / 5) + DATA.words.point, 20, { to: 'start', wt: 700 }); });
     say(w, x, foot + 46, sure[j] ? trim(sums[j]) + DATA.words.point : NIL, !sure[j] ? 20 : hot ? 40 : 30, { wt: 800, tone: hot ? 'berry' : '' });
   });
@@ -576,8 +591,8 @@ show('art-allocation', ['budget'], function allocation() { if (!pieces.length) r
   const u = fitScale(tree, 1440, 578, perTotal(6000)), x = tree.l + (1440 - tree.l - tree.r) / 2;
   cap(w, x);
   hang(w, tree, x, 0, u, (n, px, y, c) => {
-    if (c) { const pale = n.kind === 'ad' || n.kind === 'use' ? 'pale' : '', ring = n.kind === 'mem'; const slim = c.half < 24 + 5 * one(n.v).length && !ring; if (n.v !== 0) say(w, slim ? px + (n.v > 0 ? c.half + 8 : 0) : px, y + (n.v > 0 ? c.mid : -4) + (ring ? 6 : 9), one(n.v), ring ? 18 : slim ? 20 : 26, { wt: 800, tone: slim ? '' : pale, to: slim && n.v > 0 ? 'start' : 'middle' }); say(w, px, y + c.tall + 25, n.v === 0 ? `${n.name} 0` : n.name, 18, { wt: 600 }); }
-    else if (n.g) { const hot = n.g.kind === 'use'; say(w, px + 13, y - 38, `${n.g.name} ${one(cost(n.g))}${DATA.words.money}`, 20, { to: 'start', wt: 800, tone: hot ? 'berry' : '' }); say(w, px + 13, y - 15, `(${total > 0 && DATA.budget.every(sure) ? Math.round(n.w / total * 100) + '%' : NIL}${TEXT.sep}${signed(sure(n.g) ? less(cost(n.g), n.g.last) : null)})`, 18, { to: 'start', wt: 600, tone: 'soft' }); }
+    if (c) { const pale = n.kind === 'ad' || n.kind === 'use' ? 'pale' : '', ring = n.kind === 'mem'; const slim = c.half < 24 + 5 * one(n.v).length && !ring; if (n.v !== 0) say(w, slim ? px + (n.v > 0 ? c.half + 8 : 0) : px, y + (n.v > 0 ? c.mid : -4) + (ring ? 6 : 9), one(n.v), ring ? 20 : slim ? 20 : 26, { wt: 800, tone: slim ? '' : pale, to: slim && n.v > 0 ? 'start' : 'middle' }); say(w, px, y + c.tall + 25, n.v === 0 ? `${n.name} 0` : n.name, 20, { wt: 600 }); }
+    else if (n.g) { const hot = n.g.kind === 'use', name = `${n.g.name} ${one(cost(n.g))}${DATA.words.money}`, flip = px + 13 + name.length * 16 > 1440, lx = flip ? px - 13 : px + 13, to = flip ? 'end' : 'start'; /* 오른쪽 여백선을 넘으면 실의 왼쪽에 적는다 */ say(w, lx, y - 42, name, 21, { to, wt: 800, tone: hot ? 'berry' : '' }); say(w, lx, y - 15, `(${total > 0 && DATA.budget.every(sure) ? Math.round(n.w / total * 100) + '%' : NIL}${TEXT.sep}${signed(sure(n.g) ? less(cost(n.g), n.g.last) : null)})`, 20, { to, wt: 600, tone: 'soft' }); }
   });
   hangShadow(w);
 });
@@ -585,19 +600,19 @@ show('art-allocation', ['budget'], function allocation() { if (!pieces.length) r
 /* 08 과제마다 저울대 하나. 저울대의 길이가 기간이고, 매단 조각 1개가 1개월이다. 조각이 고르게 달려 있으므로 받침점은 기간의 가운데다. */
 show('art-calendar', ['calendar'], function calendar() {
   const w = wall('art-calendar'), { lanes, checks = [], key, months } = DATA.calendar, x0 = 330, mon = (1440 - x0) / months.length, top = 44, pitch = Math.min(84, 420 / lanes.length), first = 82, foot = first + lanes.length * pitch - 8, area = Math.min(620, (mon * 0.36) ** 2 * 3.1, (pitch - 36) ** 2 * 0.5);
-  months.forEach((m, i) => say(w, x0 + mon * (i + 0.5), 24, m, months.length > 13 ? 16 : 18, { wt: 600 }));
+  months.forEach((m, i) => say(w, x0 + mon * (i + 0.5), 24, m, months.length > 13 ? 16 : 20, { wt: 600 }));
   checks.forEach(([m, day, head, line], i) => {
     if (!has(m)) return;
     const x = x0 + mon * m, hot = i === key; node('path', { d: `M${x} ${top}V${foot}`, class: 'cord', 'stroke-dasharray': hot ? 'none' : '2 5' }, w.paper);
-    const c = snip(w, hot ? 'use' : 'ad', hot ? 2600 : 1500, x, foot), left = x > 1200; say(w, left ? x - c.half - 14 : x + c.half + 14, foot + 22, `${day} ${head}`, 19, { to: left ? 'end' : 'start', wt: 800, tone: hot ? 'berry' : '' }); say(w, left ? x - c.half - 14 : x + c.half + 14, foot + 48, line, 18, { to: left ? 'end' : 'start', wt: hot ? 700 : 500 });
+    const c = snip(w, hot ? 'use' : 'ad', hot ? 2600 : 1500, x, foot), left = x > 1200; say(w, left ? x - c.half - 14 : x + c.half + 14, foot + 22, `${day} ${head}`, 20, { to: left ? 'end' : 'start', wt: 800, tone: hot ? 'berry' : '' }); say(w, left ? x - c.half - 14 : x + c.half + 14, foot + 48, line, 20, { to: left ? 'end' : 'start', wt: hot ? 700 : 500 });
   });
-  if (checks.length) { say(w, 0, foot + 22, DATA.words.calendar[0], 20, { to: 'start', wt: 700 }); say(w, 0, foot + 48, DATA.words.calendar[1], 18, { to: 'start', tone: 'soft' }); }
-  say(w, 0, 24, DATA.words.month, 18, { to: 'start', wt: 700 });
+  if (checks.length) { say(w, 0, foot + 22, DATA.words.calendar[0], 20, { to: 'start', wt: 700 }); say(w, 0, foot + 48, DATA.words.calendar[1], 20, { to: 'start', tone: 'soft' }); }
+  say(w, 0, 24, DATA.words.month, 20, { to: 'start', wt: 700 });
   lanes.forEach(([kind, name, team, a, b, note], i) => {
     if (i) seam(w, `M0 ${first + i * pitch - 14}H${x0 - 26}`);
-    if (pitch < 48) say(w, 0, first + i * pitch + 10, `${name}${TEXT.sep}${team}`, 17, { to: 'start', wt: 700 }); else { say(w, 0, first + i * pitch + 12, name, 20, { to: 'start', wt: 700 }); say(w, 0, first + i * pitch + 38, `${team}${TEXT.sep}${note}`, 17, { to: 'start', tone: 'soft' }); }
+    if (pitch < 48) say(w, 0, first + i * pitch + 10, `${name}${TEXT.sep}${team}`, 18, { to: 'start', wt: 700 }); else { say(w, 0, first + i * pitch + 12, name, 20, { to: 'start', wt: 700 }); say(w, 0, first + i * pitch + 38, `${team}${TEXT.sep}${note}`, 20, { to: 'start', tone: 'soft' }); }
     /* 시작이나 끝을 모르는 과제는 저울대를 걸지 않는다. */
-    if (!has(a) || !has(b)) { say(w, x0 + 8, first + i * pitch + 12, NIL, 18, { to: 'start' }); return; }
+    if (!has(a) || !has(b)) { say(w, x0 + 8, first + i * pitch + 12, NIL, 20, { to: 'start' }); return; }
     const y = first + i * pitch, l = x0 + mon * a + 8, r = x0 + mon * b - 8, mid = (l + r) / 2;
     /* 바로 위에서 이 받침점을 덮는 저울대를 찾아 거기에 매단다. 없으면 맨 위 저울대에 매단다. */
     let up = i - 1; while (up >= 0 && !(has(lanes[up][3]) && has(lanes[up][4]) && x0 + mon * lanes[up][3] + 8 <= mid && mid <= x0 + mon * lanes[up][4] - 8)) up--;
@@ -623,18 +638,18 @@ show('art-risk', ['risk'], function risk() {
     cord(w, x, 16, x, pY); say(w, x + 12, 56, q, Math.max(16, 22 * f), { to: 'start', wt: 800 });
     [[a, 'low', -1], [b, 'use', 1]].forEach(([v, kind, s], k) => {
       const px = x + s * dx, py = pY + s * dy; if (has(v)) { cord(w, px, py, px, py + 22); snip(w, kind, plus(v) * u, px, py + 22); }
-      say(w, x + s * arm, tY, T[k], Math.max(16, 18 * f), { wt: 600, tone: 'soft' }); say(w, x + s * arm, tY + 28, one(v), Math.max(16, (has(v) ? 22 : 17) * f), { wt: 700 });
+      say(w, x + s * arm, tY, T[k], Math.max(16, 20 * f), { wt: 600, tone: 'soft' }); say(w, x + s * arm, tY + 28, one(v), Math.max(16, (has(v) ? 24 : 18) * f), { wt: 700 });
     });
     node('path', { d: `M${x - dx} ${pY - dy}L${x + dx} ${pY + dy}`, class: 'beam' }, w.paper); knot(w, x, pY, 6);
     run = has(run) && has(nets[i]) ? run + nets[i] : null;
     say(w, x, 472, signed(nets[i]), has(nets[i]) ? big : 18, { wt: 800, tone: nets[i] < 0 ? 'soft' : '' });
-    say(w, x, 548, signed(run), !has(run) ? 18 : last ? big : Math.max(16, 24 * f), { wt: last ? 900 : 700, tone: last && has(run) ? 'berry' : '' });
+    say(w, x, 548, signed(run), !has(run) ? 18 : last ? big : Math.max(16, 32 * f), { wt: last ? 900 : 800, tone: last && has(run) ? 'berry' : '' });
     if (i) seam(w, `M${x0 + col * i} 40V566`);
   });
   beam(w, x0, 940, 16); cap(w, (x0 + 940) / 2, 6);
   seam(w, `M0 424H940`); seam(w, `M0 500H940`);
-  say(w, 0, 468, T[2], 19, { to: 'start', wt: 700 }); say(w, 0, 545, T[3], 19, { to: 'start', wt: 700 });
-  T[4].split('\n').forEach((s, i) => say(w, 0, pY + 6 + i * 26, s, 18, { to: 'start', wt: 600, tone: 'soft' }));
+  say(w, 0, 468, T[2], 20, { to: 'start', wt: 700 }); say(w, 0, 545, T[3], 20, { to: 'start', wt: 700 });
+  T[4].split('\n').forEach((s, i) => say(w, 0, pY + 6 + i * 26, s, 20, { to: 'start', wt: 600, tone: 'soft' }));
   hangShadow(w, 12, 14);
 });
 
@@ -651,7 +666,7 @@ show('art-close', ['budget'], function close() {
     if (!c) return; const s = one(n.v), hot = n.v === big, f = Math.min(hot ? 104 : 60, c.half * 1.7 / (s.length * 0.56)), out = f < 26 || n.kind === 'mem', my = y + c.mid, tone = n.kind === 'ad' || n.kind === 'use' ? 'pale' : '';
     if (!out) { say(w, px, my + f * 0.3, s, f, { wt: 900, tone }); if (c.half > 60) say(w, px, my + f * 0.3 + Math.max(26, f * 0.42), T[2], Math.max(18, f * 0.32), { wt: 700, tone }); }
     say(w, px, y + c.tall + 36, `${n.g.name} ${n.g.d < 0 ? T[0] : T[1]}${out ? ' ' + s : ''}`, 22, { wt: 800 });
-    say(w, px, y + c.tall + 66, phrase(TEXT.move, one(n.g.from) + DATA.words.money, one(n.g.to) + DATA.words.money), 18, { wt: 600, tone: 'soft' });
+    say(w, px, y + c.tall + 66, phrase(TEXT.move, one(n.g.from) + DATA.words.money, one(n.g.to) + DATA.words.money), 20, { wt: 600, tone: 'soft' });
   });
   if (all.every(g => has(g.d)) && Math.abs(all.reduce((s, g) => s + g.d, 0)) < 1e-6) say(w, x + 18, 56, phrase(TEXT.hold, one(total) + DATA.words.money), 20, { to: 'start', wt: 700 });
   hangShadow(w, 22, 24);
@@ -1062,8 +1077,36 @@ function breaks(word) {
   }
   W.addEventListener('load', function () { setTimeout(name, 0); });
   /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  /* 두 줄이 된 제목은 줄이기 전에 먼저 위의 빈 곳으로 올린다. 위에 다른 글자가 있으면 거기까지만 올린다. */
+  function lift(s, h, S, first) {
+    if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+    var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+      r.selectNodeContents(w.currentNode);
+      var b = r.getBoundingClientRect();
+      if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+    }
+    var up = Math.min(box(h).top - top, S.width * 0.024);
+    if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+  }
+  function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+  /* 두 줄 제목에 밀린 부제나 제목 자신이 다른 글자와 겹치는지 본다. */
+  function hits(s, h) {
+    var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+    if (u && u.textContent.trim()) a.push(box(u));
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+    }
+    return false;
+  }
+  function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
   function fitTitles() {
-    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    var low = 1, all = [];
     slides().forEach(function (s) {
       if (s.hasAttribute('data-hd-skip')) return;
       var h = s.querySelector('[data-hd="title"]');
@@ -1072,21 +1115,30 @@ function breaks(word) {
         return e && e.getClientRects().length && e.textContent.trim();
       })[0];
       var S = s.getBoundingClientRect(), W = S.width;
-      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      ['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
       var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
       function bad() {
         var b = box(h);
         if (b.right > S.right - pad + 2) return true;
+        if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+        if (b.height > first.height * 1.5 && hits(s, h)) return true;
         return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
       }
       if (!bad()) return;
       var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
       h.style.whiteSpace = 'normal';
       h.style.lineHeight = '1.2';
+      h.style.setProperty('text-wrap', 'balance');
       h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      if (bad()) h.style.lineHeight = '1.14';
+      if (bad()) lift(s, h, S, first);
       while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (k < 1) low = Math.min(low, k);
     });
+    /* 한 장이라도 줄었으면 크기가 같던 본문 제목을 모두 같은 크기로 맞춘다. */
+    if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
   }
   function tidy() { try { fitTitles(); name(); } catch (e) {} }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

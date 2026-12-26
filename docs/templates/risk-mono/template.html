@@ -24,8 +24,8 @@ body { overflow: hidden; font-family: var(--letter); word-break: keep-all; -webk
 .lv i { width: 1.1cqw; height: 1.1cqw; border: 2px solid currentColor; }
 .lv[data-lv="1"] i:nth-child(3), .lv[data-lv="2"] i:nth-child(n+2), .lv[data-lv="3"] i { background: currentColor; }
 .lv[data-lv="4"] i { background: var(--signal); border-color: var(--signal); }
-.spine span { writing-mode: vertical-rl; font-size: 1cqw; letter-spacing: 0.08em; color: var(--g3); }
-.where { position: absolute; left: 9.2cqw; right: 4cqw; top: 5cqh; display: flex; justify-content: space-between; align-items: center; font-size: 1.125cqw; font-weight: 700; color: var(--g2); }
+.spine span { writing-mode: vertical-rl; font-size: 1.375cqw; font-weight: 700; letter-spacing: 0.06em; color: var(--paper); }
+.where { position: absolute; left: 9.2cqw; right: 4cqw; top: 5cqh; display: flex; justify-content: space-between; align-items: center; font-size: 1.25cqw; font-weight: 700; color: var(--g2); }
 .where span:first-child { max-width: 68cqw; }
 .badge { flex: none; white-space: nowrap; padding: 0.45cqh 0.8cqw; border: 2px solid var(--ink); font-weight: 800; color: var(--ink); }
 .badge.over { background: var(--signal); border-color: var(--signal); color: var(--paper); }
@@ -39,10 +39,10 @@ body { overflow: hidden; font-family: var(--letter); word-break: keep-all; -webk
 .facts div { border-top: 2px solid var(--ink); padding-top: 1.8cqh; }
 .facts b { display: block; font-size: 3.4cqw; font-weight: 850; line-height: 1.1; letter-spacing: -0.04em; }
 .facts b small { font-size: 0.45em; letter-spacing: 0; margin-left: 0.15em; }
-.facts span { display: block; margin-top: 1cqh; font-size: 1.25cqw; font-weight: 600; line-height: 1.45; color: var(--g1); }
+.facts span { display: block; text-wrap: balance; margin-top: 1cqh; font-size: 1.25cqw; font-weight: 600; line-height: 1.45; color: var(--g1); }
 .over { color: var(--signal); }
-.cite { position: absolute; left: 9.2cqw; right: 4cqw; bottom: 4.2cqh; display: flex; justify-content: space-between; gap: 3cqw; font-size: 1cqw; line-height: 1.4; color: var(--g2); }
-.cite b { flex: none; max-width: 24cqw; margin-right: 8cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
+.cite { position: absolute; left: 9.2cqw; right: 4cqw; bottom: 4.2cqh; display: flex; justify-content: space-between; gap: 3cqw; font-size: 1.0625cqw; line-height: 1.4; color: var(--g2); }
+.cite b { flex: none; max-width: 24cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
 /* 표지 */
 .front .where { color: var(--ink); }
 .front h1 { position: absolute; left: 9.2cqw; top: 15cqh; font-size: 6cqw; font-weight: 900; line-height: 1.06; letter-spacing: -0.045em; }
@@ -57,6 +57,21 @@ body { overflow: hidden; font-family: var(--letter); word-break: keep-all; -webk
 @media print { html, body { overflow: visible; } .slide { position: relative !important; opacity: 1 !important; visibility: visible !important; width: 1600px; height: 900px; break-after: page; } }
 </style>
 <style id="sl-169">
+  /* 긴 제목은 옆으로 밀지 않고 두 줄로 접는다(fitTitles). */
+  [data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+  /* 한자와 가나는 한글 자간을 쓰면 빽빽하다. */
+  :root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+  /* 휴대전화를 세로로 들고 열면 돌려 보라고 한 번 알린다. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+    html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+    html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+    html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+  }
+  @keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @media print { html::after { display: none !important; } }
+  /* 여러 줄 글의 끝줄에 한 낱말만 남지 않게 한다. */
+  .sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
   /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
@@ -146,9 +161,9 @@ window.slWord = (function () {
   <aside class="spine" aria-hidden="true"><div class="lv" data-lv="4"><i></i><i></i><i></i></div><span>세온정밀 리스크관리위원회</span></aside>
   <p class="where"><span>세온정밀 전사리스크관리팀 · 2026년 12월 10일</span><span class="badge">대외비</span></p>
   <h1>2026년 4분기<br>리스크와 사고 보고</h1>
-  <p class="lead">공급망이 한도를 13억 원 넘었고, 10월 화재로 27억 원을 잃음.<br>재발을 막을 개선 예산 54억 원의 승인을 요청함.</p>
-  <div class="floor"><svg data-fig="cover" viewBox="0 0 1389 333" role="img" aria-label="전사 한도 1,200억 원 중 1,020억 원을 써서 여유가 180억 원 남음"></svg></div>
-  <p class="cite"><span>꺾쇠의 길이 = 한도까지 남은 여유. 붉은 꺾쇠 = 한도를 넘은 만큼. 이 문서의 모든 그림을 같은 방법으로 읽음</span></p>
+  <p class="lead">공급망이 한도를 13억 원 초과하고 10월 화재로 27억 원의 손실이 발생함.<br>재발 방지를 위한 개선 예산 54억 원의 승인을 요청함.</p>
+  <div class="floor"><svg data-fig="cover" viewBox="0 0 1389 333" role="img" aria-label="공급망은 한도 150억 원을 13억 원 초과하고, 화재 손실 27억 원은 분기 허용액 40억 원의 대부분을 차지함"></svg></div>
+  <p class="cite"><span>꺾쇠의 길이 = 한도까지 남은 여유. 붉은 꺾쇠 = 한도를 넘은 만큼. 두 막대는 한도가 달라 눈금도 다름</span></p>
 </section>
 <section class="slide " data-id="brief">
   <aside class="spine" aria-hidden="true"><div class="lv" data-lv="4"><i></i><i></i><i></i></div><span>세온정밀 리스크관리위원회</span></aside>
@@ -156,7 +171,7 @@ window.slWord = (function () {
   <h2 class="claim" data-hd="title">공급망이 한도를 9% 넘어 조치가 필요함</h2>
   <p class="scope" data-hd="sub">이번 분기에 기준을 넘은 세 곳과 요청 사항(2026년 11월 30일 기준)</p>
   <div class="floor" data-hd="body"><svg data-fig="brief" viewBox="0 0 1389 570" role="img" aria-label="공급망 한도, 화재 인지 시간, 미흡 통제 수가 모두 기준을 넘음"></svg></div>
-  <p class="cite"><span>주: 줄마다 눈금이 다르고, 굵은 세로선이 한도임. 출처: 한도 모니터링, 화재 조사 보고, 내부감사(2026.11)</span><b>세온정밀 · 2026년 4분기</b></p>
+  <p class="cite"><span>주: 줄마다 단위가 달라 눈금도 다름. 회색 바탕 = 눈금의 끝까지, 굵은 세로선 = 한도. 출처: 한도 모니터링, 화재 조사 보고, 내부감사(2026.11)</span><b>세온정밀 · 2026년 4분기</b></p>
 </section>
 <section class="slide " data-id="limits">
   <aside class="spine" aria-hidden="true"><div class="lv" data-lv="4"><i></i><i></i><i></i></div><span>세온정밀 리스크관리위원회</span></aside>
@@ -187,7 +202,7 @@ window.slWord = (function () {
   <p class="where"><span>손실 사건</span><span class="badge near">경보</span></p>
   <h2 class="claim" data-hd="title">두 달 손실 38억 원으로 분기 허용액까지 2억 원만 남음</h2>
   <p class="scope" data-hd="sub">사건별 손실과 분기 허용액 40억 원까지 남은 여유(억 원, 2026년 10~11월)</p>
-  <div class="floor duo" data-hd="body"><svg data-fig="losses" viewBox="0 0 1021 570" role="img" aria-label="화재 27억 원을 포함한 5건의 누적 손실이 38억 원임"></svg><div class="facts"><div><b>71<small>%</small></b><span>손실 38억 원 가운데 화재 27억 원의 비중</span></div><div><b>27<small>억 원</small></b><span>설비 손상 19억 원과 가동 중단 3일 8억 원</span></div></div></div>
+  <div class="floor duo" data-hd="body"><svg data-fig="losses" viewBox="0 0 1021 570" role="img" aria-label="화재 27억 원을 포함한 5건의 누적 손실이 38억 원임"></svg><div class="facts"><div><b>71<small>%</small></b><span>손실 38억 원 가운데 화재의 몫</span></div><div><b>27<small>억 원</small></b><span>설비 손상 19억&nbsp;원, 가동&nbsp;중단(3일) 8억&nbsp;원</span></div></div></div>
   <p class="cite"><span>주: 손실액은 보험 회수 전 기준. 보험금은 2027년 1월 확정 예정. 출처: 손실 사건 대장(2026.11.30)</span><b>세온정밀 · 2026년 4분기</b></p>
 </section>
 <section class="slide " data-id="course">
@@ -195,16 +210,16 @@ window.slWord = (function () {
   <p class="where"><span>사고 경위 · 구미 2공장 화재</span><span class="badge over">초과 20분</span></p>
   <h2 class="claim" data-hd="title">화재를 23분 뒤에야 알아 기준 3분을 넘김</h2>
   <p class="scope" data-hd="sub">2026년 10월 7일 새벽, 발화부터 완진까지 단계별 소요와 기준(분)</p>
-  <div class="floor duo" data-hd="body"><svg data-fig="course" viewBox="0 0 1021 570" role="img" aria-label="인지 단계만 기준을 20분 넘고 나머지 네 단계는 기준 안에서 끝남"></svg><div class="facts"><div><b>0<small>명</small></b><span>사망과 중상. 연기를 마신 1명은 당일 귀가함</span></div><div><b class=over>20<small>분</small></b><span>인지 단계의 초과. 감지기가 작동하지 않아 순찰 직원이 발견함</span></div></div></div>
+  <div class="floor duo" data-hd="body"><svg data-fig="course" viewBox="0 0 1021 570" role="img" aria-label="인지 단계만 기준을 20분 넘고 나머지 네 단계는 기준 안에서 끝남"></svg><div class="facts"><div><b>0<small>명</small></b><span>사망과 중상.<br>연기를 마신 1명은 당일 귀가함</span></div><div><b class=over>20<small>분</small></b><span>인지 단계의 초과. 감지기가 작동하지 않아 순찰 직원이 발견함</span></div></div></div>
   <p class="cite"><span>주: 발화 시각은 화재 조사 추정. 총 168분 = 23 + 2 + 9 + 38 + 96. 출처: 소방 기록, 공장 출입 기록, 화재 조사 보고(2026.11)</span><b>세온정밀 · 2026년 4분기</b></p>
 </section>
 <section class="slide " data-id="prevent">
   <aside class="spine" aria-hidden="true"><div class="lv" data-lv="3"><i></i><i></i><i></i></div><span>세온정밀 리스크관리위원회</span></aside>
   <p class="where"><span>원인과 재발 방지</span><span class="badge near">경보</span></p>
   <h2 class="claim" data-hd="title">감지기를 7개월간 점검하지 않아 네 가지 조치를 시행함</h2>
-  <p class="scope" data-hd="sub">사고 당시와 조치 뒤 목표를 같은 기준에 견줌(굵은 세로선 = 기준)</p>
+  <p class="scope" data-hd="sub">사고 당시 값과 조치 뒤 목표(굵은 세로선 = 기준, 회색 바탕 = 눈금 끝까지)</p>
   <div class="floor" data-hd="body"><svg data-fig="prevent" viewBox="0 0 1389 570" role="img" aria-label="네 지표 모두 사고 당시 기준을 넘었고 조치 뒤 기준 안으로 들어옴"></svg></div>
-  <p class="cite"><span>주: 줄마다 눈금이 다름. 조치 뒤 값은 목표이며 2027년 3월 위원회에서 실측값으로 보고함. 출처: 화재 조사 보고, 재발 방지 계획(2026.12)</span><b>세온정밀 · 2026년 4분기</b></p>
+  <p class="cite"><span>주: 줄마다 눈금 끝이 다름. 조치 뒤 값은 목표이며 2027년 3월 위원회에서 실측값으로 보고함. 출처: 화재 조사 보고, 재발 방지 계획(2026.12)</span><b>세온정밀 · 2026년 4분기</b></p>
 </section>
 <section class="slide " data-id="controls">
   <aside class="spine" aria-hidden="true"><div class="lv" data-lv="3"><i></i><i></i><i></i></div><span>세온정밀 리스크관리위원회</span></aside>
@@ -253,17 +268,20 @@ window.slWord = (function () {
 /* 이 덱의 값은 모두 여기 있다. 항목을 더하거나 빼면 줄 높이와 눈금이 다시 계산된다 */
 const DATA = {
   /* 여유와 초과를 부르는 말. 달성률처럼 높을수록 좋은 값은 limits.better를 'high'로 바꾸면 미달이 붉어진다 */
-  words: { room: '여유', over: '초과', short: '미달', met: '충족', limit: '기준' },
-  cover: { used: 1020, limit: 1200, unit: '억 원', roomName: '한도까지 남은 여유', overName: '한도를 넘은 만큼', usedName: '사용', limitName: '전사 한도' },
+  words: { room: '여유', over: '초과', short: '미달', met: '충족', limit: '기준', end: '눈금 끝' },
+  cover: { used: 1020, limit: 1200, unit: '억 원', roomName: '한도까지 남은 여유', overName: '한도를 넘은 만큼', usedName: '사용', limitName: '전사 한도',
+    /* 가장 먼저 알릴 두 곳. part가 있으면 그 값을 크게 적고, 없으면 한도와의 차이를 크게 적는다. items를 지우면 전사 한도 하나만 크게 그린다 */
+    items: [ { name: '공급망 한도 초과', now: 163, limit: 150, nowName: '사용', limitName: '한도' },
+      { name: '10월 화재 손실', part: 27, restName: '그 밖', now: 38, limit: 40, nowName: '분기 누적 손실', limitName: '허용액' } ] },
   brief: {
     rows: [
       { name: '공급망 위험자본', now: 163, limit: 150, unit: '억 원', limitName: '한도' },
       { name: '화재 인지 시간', now: 23, limit: 3, unit: '분', limitName: '기준' },
       { name: '미흡 통제', now: 7, limit: 5, unit: '개', limitName: '허용' },
     ],
-    ask: '요청: 개선 예산 54억 원, 헤지 비율 하한 상향, 공급망 초과의 2027년 3월까지 한시 승인',
+    ask: '12월 10일 의결 요청: 개선 예산 54억 원, 헤지 비율 하한 상향, 공급망 초과의 2027년 3월까지 한시 승인',
   },
-  limits: { max: 120, warn: 90, unit: '억 원', short: '억', better: 'low', edgeName: '한도 100%', warnName: '경보', rows: [
+  limits: { max: 120, warn: 90, unit: '억 원', short: '억 원', better: 'low', edgeName: '한도 100%', warnName: '경보', rows: [
     { name: '공급망', used: 163, limit: 150, before: 98 }, { name: '원자재 가격', used: 282, limit: 300, before: 88 },
     { name: '운영·안전', used: 228, limit: 250, before: 84 }, { name: '환율', used: 146, limit: 200, before: 76 },
     { name: '거래처 신용', used: 121, limit: 180, before: 70 }, { name: 'IT·사이버', used: 80, limit: 120, before: 62 } ] },
@@ -277,7 +295,7 @@ const DATA = {
     { name: '공급 중단', note: '6주', v: -260 }, { name: '원화 강세', note: '15%', v: -150 } ] },
   losses: { limit: 40, limitName: '분기 허용액', rows: [
     { day: '10.07', name: '구미 2공장 화재', v: 27 }, { day: '10.21', name: '랜섬웨어 차단', v: 1 }, { day: '11.04', name: '니켈 납기 지연', v: 6 },
-    { day: '11.12', name: '셀 케이스 불량 반품', v: 3 }, { day: '11.25', name: '협력사 작업자 부상', v: 1 } ] },
+    { day: '11.12', name: '셀 케이스 불량 반품', v: 3 }, { day: '11.25', name: '협력사 작업자 부상', note: '경상 1명, 11월 30일 복귀함', v: 1 } ] },
   course: { start: '02:14', startName: '발화(추정)', unit: '분', rows: [
     { name: '인지', took: 23, limit: 3 }, { name: '신고와 대피', took: 2, limit: 3 }, { name: '소방 도착', took: 9, limit: 10 },
     { name: '초진', took: 38, limit: 40 }, { name: '완진', took: 96, limit: 100 } ] },
@@ -290,7 +308,7 @@ const DATA = {
     { name: '공급망', bad: 3, weak: 2, good: 3 }, { name: '공장 안전', bad: 2, weak: 1, good: 7 }, { name: '원자재 헤지', bad: 1, weak: 1, good: 4 },
     { name: 'IT·정보보호', bad: 1, weak: 1, good: 6 }, { name: '재무 보고', bad: 0, weak: 1, good: 9 } ] },
   /* from과 to는 months의 칸 번호(0부터). to는 끝나는 달 */
-  plan: { months: ['26.12', '27.01', '02', '03', '04', '05', '06'], due: 6, unit: '개월', money: '억', dueName: '기한 6월 30일', rows: [
+  plan: { months: ['26.12', '27.01', '02', '03', '04', '05', '06'], due: 6, unit: '개월', money: '억 원', dueName: '기한 6월 30일', rows: [
     { name: '공급처 이원화와 안전재고', who: '구매본부', cost: 28, from: 0, to: 6 }, { name: '감지·소화 설비 교체', who: '생산본부', cost: 14, from: 0, to: 3 },
     { name: '생산 데이터 백업 분산', who: 'IT실', cost: 6, from: 1, to: 5 }, { name: '작업허가 전산화', who: '안전환경팀', cost: 4, from: 1, to: 4 },
     { name: '헤지 정책 개정', who: '재무실', cost: 2, from: 0, to: 6 } ] },
@@ -314,10 +332,10 @@ const FULL = /[\u3000-\u9fff\uf900-\ufaff\uff00-\uff60]/, pieces = s => { s = St
 const broad = (words, size) => [...String(words)].reduce((sum, c) => sum + (FULL.test(c) ? 1 : /[가-힣]/.test(c) ? 0.87 : /[MWmw]/.test(c) ? 0.9 : c === '$' ? 0.68 : c === '%' ? 0.92 : /[0-9A-Z+]/.test(c) ? 0.63 : /[ .,·:()]/.test(c) ? 0.3 : 0.6), 0) * size;
 /* 글 한 줄. o.w 굵기, o.c 색, o.a 정렬(l, m, r) */
 const say = (host, x, y, words, size = 18, o = {}) => put(host, 'text', { x, y, 'font-size': size, 'font-weight': o.w || 600, fill: o.c || 'currentColor', 'text-anchor': { l: 'start', m: 'middle', r: 'end' }[o.a || 'l'], 'letter-spacing': size > 34 ? '-0.03em' : null }, words);
-/* 폭에 맞춰 줄을 나눈 글. 쓴 줄 수를 돌려준다 */
-const tell = (host, x, y, words, size, room, o = {}) => { const rows = [''], [bits, sp] = pieces(words); bits.forEach(w => { const last = rows.length - 1, next = rows[last] ? rows[last] + sp + w : w; if (rows[last] && broad(next, size) > room) rows.push(w); else rows[last] = next; }); rows.forEach((r, i) => say(host, x, y + i * size * (o.lh || 1.4), r, size, o)); return rows.length; };
+/* 폭에 맞춰 줄을 나눈 글. 줄 수가 같으면 줄 길이를 고르게 맞춰 끝줄에 한 낱말만 남지 않는다. 쓴 줄 수를 돌려준다 */
+const tell = (host, x, y, words, size, room, o = {}) => { const rows = [''], [bits, sp] = pieces(words); bits.forEach(w => { const last = rows.length - 1, next = rows[last] ? rows[last] + sp + w : w; if (rows[last] && broad(next, size) > room) rows.push(w); else rows[last] = next; }); if (rows.length > 1 && !o.even) { for (let cut = room - 6; cut > room * 0.5; cut -= 6) { let n = 1, at = ''; bits.forEach(w => { const next = at ? at + sp + w : w; if (at && broad(next, size) > cut) { n++; at = w; } else at = next; }); if (n > rows.length) return tell(host, x, y, words, size, cut + 6, { ...o, even: true }); } } rows.forEach((r, i) => say(host, x, y + i * size * (o.lh || 1.4), r, size, o)); return rows.length; };
 /* 그림에 스스로 쓰는 낱말. 바꾸려면 DATA.words에 같은 이름으로 적는다 */
-const WORDS = { none: '자료 없음', same: '같음', total: '누계', pts: '%p', comma: ', ', ...DATA.words }, NODATA = WORDS.none, none = v => v == null || v === '' || !Number.isFinite(+v);
+const WORDS = { none: '자료 없음', same: '같음', total: '누계', pts: '%p', comma: ', ', end: '눈금 끝', ...DATA.words }, NODATA = WORDS.none, none = v => v == null || v === '' || !Number.isFinite(+v);
 /* 단위는 숫자가 있을 때만 붙인다 */
 const amount = (v, unit = '') => none(v) ? NODATA : glue(comma(v), unit);
 /* 적은 소수는 반올림하지 않고 그대로 보인다. 6자리는 더하기에서 생기는 오차만 지운다 */
@@ -343,6 +361,9 @@ function clamp(host, at, edge, base, o = {}) {
   put(host, 'path', { d: line(0), fill: 'none', stroke: hue, 'stroke-width': t });
   if (over && b - a > 26) put(host, 'path', { d: line(d * 0.45), fill: 'none', stroke: hue, 'stroke-width': t / 2 });
 }
+/* 줄마다 단위가 다른 그림의 눈금. 끝값은 가장 큰 값을 넘는 깔끔한 수이고, 회색 바탕이 0부터 끝값까지다. 0은 바탕 왼쪽 아래에, 끝값은 바탕 오른쪽 끝에서 내린 짧은 선 옆에 "눈금 끝 25분"처럼 적는다 */
+const tidy = v => { const p = 10 ** Math.floor(Math.log10(v || 1)); return (Math.round([1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(m => m * p >= v - 1e-9) * p * 1e6) / 1e6); };
+const scale = (g, x, span, y, end, unit, hue, ink, foot) => { say(g, x, y, '0', 20, { c: hue }); put(g, 'path', { d: `M${x + span} ${foot}V${y}`, stroke: ink, 'stroke-width': 2 }); say(g, x + span + 24, y, `${WORDS.end} ${amount(end, unit)}`, 20, { w: 700, c: ink }); };
 /* 여유를 말로. v는 좋은 쪽으로 남은 만큼이라 음수면 기준을 어긴 것이다. high는 높을수록 좋은 값이다 */
 const slack = (v, unit, high) => none(v) ? NODATA : `${v < 0 ? (high ? WORDS.short : WORDS.over) : high ? WORDS.over : WORDS.room} ${amount(Math.abs(v), unit === '%' ? WORDS.pts : unit)}`; /* 비율끼리의 차이는 %p */
 /* 기준까지 남은 만큼. better가 'high'면 기준보다 높은 쪽이 여유다 */
@@ -352,6 +373,22 @@ const percent = p => (Math.round(p) === 100 && p !== 100 ? p.toFixed(1) : Math.r
 
 /* 한도(limit)가 null이면 어느 장이든 한도선, 꺾쇠, 판정을 그리지 않고 값만 적는다 */
 scene('cover', (g, d, w) => {
+  if (d.items?.length) {
+    const gap = 70, col = (w - gap * (d.items.length - 1)) / d.items.length;
+    d.items.forEach((r, i) => {
+      const x0 = i * (col + gap), free = none(r.limit), room = spare(r.now, r.limit, r.better), over = room < 0, k = col / (most([r.now, r.part, r.limit]) || 1), x = x0 + Math.max(0, r.now || 0) * k, e = free ? x : x0 + r.limit * k, cut = none(r.part) ? null : x0 + r.part * k, fill = (a, b, c) => { if (b - a > 0.5) put(g, 'rect', { x: a, y: 92, width: b - a, height: 60, fill: c }); };
+      const big = none(r.part) ? (room == null ? amount(r.now, d.unit) : amount(Math.abs(room), d.unit)) : amount(r.part, d.unit), size = Math.min(84, col / (broad(big, 1) + broad(r.name, 1) * 0.31 + 0.3));
+      say(g, x0 - 3, 66, big, size, { w: 900, c: none(r.part) && over ? C.signal : C.ink }); say(g, x0 + col, 64, r.name, Math.min(26, size), { a: 'r', w: 800 });
+      put(g, 'rect', { x: x0, y: 92, width: col, height: 60, fill: C.g4 }); fill(x0, Math.min(cut ?? x, e), C.ink); if (cut != null) fill(cut, Math.min(x, e), C.g3); fill(e, x, over ? C.signal : C.g3);
+      if (cut != null && Math.min(x, e) - cut > 130) say(g, cut + 16, 129, `${r.restName} ${amount(r.now - r.part, d.unit)}`, 20, { w: 700 });
+      if (!free) put(g, 'path', { d: `M${e} 82V194`, stroke: C.ink, 'stroke-width': 6 }); if (room != null) clamp(g, x, e, 164, { depth: 26, thick: 8, over });
+      say(g, x0, 190, `${r.nowName} ${amount(r.now, d.unit)}${free ? '' : WORDS.comma + `${r.limitName} ${amount(r.limit, d.unit)}`}`, 22, { w: 700, c: C.g1 });
+    });
+    const room = spare(d.used, d.limit, d.better); put(g, 'path', { d: `M0 250H${w}`, stroke: C.ink, 'stroke-width': 2 });
+    say(g, 0, 294, `${none(d.limit) ? '' : `${d.limitName} ${amount(d.limit, d.unit)}${WORDS.comma}`}${d.usedName} ${amount(d.used, d.unit)}${d.limit > 0 && !none(d.used) ? `(${percent(d.used / d.limit * 100)})` : ''}`, 24, { w: 700 });
+    if (room != null) say(g, w, 294, slack(room, d.unit, d.better === 'high'), 24, { a: 'r', w: 800, c: room < 0 ? C.signal : C.ink });
+    return;
+  }
   const k = w / (most([d.used, d.limit]) || 1), at = Math.max(0, d.used || 0) * k, free = none(d.limit), edge = free ? at : Math.max(0, d.limit) * k, room = spare(d.used, d.limit, d.better), over = room < 0, hue = over ? C.signal : C.ink;
   if (!free) say(g, 0, 26, `${d.usedName} ${amount(d.used, d.unit)}`, 24, { w: 800 }); if (!free) say(g, w, 26, `${d.limitName} ${amount(d.limit, d.unit)}`, 24, { a: 'r', w: 800 });
   if (at > 0) put(g, 'rect', { x: 0, y: 48, width: Math.min(at, edge), height: 96, fill: C.ink }); if (!free && at > edge) put(g, 'rect', { x: edge, y: 48, width: at - edge, height: 96, fill: over ? C.signal : C.g3 });
@@ -365,12 +402,12 @@ scene('cover', (g, d, w) => {
 scene('brief', (g, d, w, h) => {
   const foot = 84, row = (h - foot) / d.rows.length, left = 300, span = 700;
   d.rows.forEach((r, i) => {
-    const y = i * row, free = none(r.limit), k = span / (most([r.now, r.limit * 1.15]) || 1), high = r.better === 'high', room = spare(r.now, r.limit, r.better), over = room < 0;
-    if (i) put(g, 'path', { d: `M0 ${y}H${w}`, stroke: C.g4, 'stroke-width': 2 });
+    const y = i * row, free = none(r.limit), end = tidy(most([r.now, (r.limit || 0) * 1.02])), k = span / (end || 1), high = r.better === 'high', room = spare(r.now, r.limit, r.better), over = room < 0;
+    if (i) put(g, 'path', { d: `M0 ${y}H${w}`, stroke: C.ink, 'stroke-width': 2 });
     say(g, 0, y + row * (free ? 0.5 : 0.42), r.name, snug(r.name, left - 16, Math.min(28, row * 0.3)), { w: 800 }); if (!free) say(g, 0, y + row * 0.42 + Math.min(34, row * 0.36), `${r.limitName} ${amount(r.limit, r.unit)}`, 20, { c: C.g2 });
     const x = left + Math.max(0, r.now || 0) * k, e = free ? x : left + Math.max(0, r.limit) * k, top = y + row * 0.2, bar = row * 0.3;
     /* 줄마다 단위가 달라서 견줄 한도가 없으면 막대를 그리지 않는다 */
-    if (!free) put(g, 'rect', { x: left, y: top, width: Math.min(x, e) - left, height: bar, fill: C.ink });
+    if (!free) { put(g, 'rect', { x: left, y: top, width: span, height: bar, fill: C.g4 }); scale(g, left, span, y + row * 0.85, end, r.unit, C.g2, C.ink, top + bar); put(g, 'rect', { x: left, y: top, width: Math.min(x, e) - left, height: bar, fill: C.ink }); }
     if (!free && x > e) put(g, 'rect', { x: e, y: top, width: x - e, height: bar, fill: over ? C.signal : C.g3 });
     if (!free) put(g, 'path', { d: `M${e} ${top - 12}V${top + bar + Math.min(34, row * 0.3)}`, stroke: C.ink, 'stroke-width': 6 });
     if (room != null) clamp(g, x, e, top + bar + 10, { depth: Math.min(22, row * 0.2), thick: 5, over });
@@ -381,19 +418,19 @@ scene('brief', (g, d, w, h) => {
 
 scene('limits', (g, d, w, h) => {
   const rate = r => none(r.used) || !(r.limit > 0) ? null : r.used / r.limit * 100, any = d.rows.some(r => r.limit > 0), left = 210, right = 170, top = 34, max = most([d.max, 100, ...d.rows.map(r => none(rate(r)) ? null : rate(r) * 1.08)]), k = (w - left - right) / max, row = (h - top) / d.rows.length, edge = left + 100 * k;
-  if (any) [0, 50, d.warn].filter(v => !none(v)).forEach(v => say(g, left + v * k, 18, v + '%' + (v === d.warn ? ' ' + d.warnName : ''), 17, { a: v ? 'r' : 'l', c: C.g2 })); if (any) say(g, edge + 8, 18, d.edgeName, 17, { w: 800 });
+  if (any) [0, 50, d.warn].filter(v => !none(v)).forEach(v => say(g, left + v * k, 18, v + '%' + (v === d.warn ? ' ' + d.warnName : ''), 20, { a: v ? 'r' : 'l', c: C.g2 })); if (any) say(g, edge + 8, 18, d.edgeName, 20, { w: 800 });
   if (any && !none(d.warn)) put(g, 'path', { d: `M${left + d.warn * k} ${top}V${h}`, stroke: C.g2, 'stroke-width': 2, 'stroke-dasharray': '6 6' });
   d.rows.forEach((r, i) => {
     const y = top + i * row, p = rate(r), high = d.better === 'high', room = spare(r.used, r.limit, d.better), x = left + Math.max(0, p || 0) * k, over = room < 0, bar = row * 0.4, by = y + row * 0.17;
     if (i) put(g, 'path', { d: `M0 ${y}H${w}`, stroke: C.g4, 'stroke-width': 2 });
-    say(g, 0, y + row * 0.44, r.name, snug(r.name, left - 14, Math.min(23, row * 0.44)), { w: 800 }); if (!none(r.limit)) say(g, 0, y + row * 0.44 + Math.min(25, row * 0.42), `${comma(r.used)} / ${amount(r.limit, d.unit)}`, snug(`${comma(r.used)} / ${amount(r.limit, d.unit)}`, left - 14, 17), { c: C.g2 });
+    say(g, 0, y + row * 0.44, r.name, snug(r.name, left - 14, Math.min(23, row * 0.44)), { w: 800 }); if (!none(r.limit)) say(g, 0, y + row * 0.44 + Math.min(25, row * 0.42), `${comma(r.used)} / ${amount(r.limit, d.unit)}`, snug(`${comma(r.used)} / ${amount(r.limit, d.unit)}`, left - 14, 20), { c: C.g2 });
     if (none(p)) { if (!any && r.used > 0) put(g, 'rect', { x: left, y: by, width: r.used / most(d.rows.map(q => q.used)) * (w - left - right - 20), height: bar, fill: C.ink }); say(g, w, y + row * 0.6, amount(r.used, d.short), none(r.used) ? 24 : 34, { a: 'r', w: 850, c: none(r.used) ? C.g2 : C.ink }); return; }
     put(g, 'rect', { x: left, y: by, width: Math.min(x, edge) - left, height: bar, fill: (high ? over : !none(d.warn) && p >= d.warn) ? C.ink : C.g3 });
     if (x > edge) put(g, 'rect', { x: edge, y: by, width: x - edge, height: bar, fill: high ? C.g3 : C.signal });
     if (!none(r.before)) { const px = left + r.before * k; put(g, 'path', { d: `M${px - 8} ${y + 3}H${px + 8}L${px} ${y + 14}Z`, fill: C.g2 }); }
     clamp(g, x, edge, y + row * 0.62, { depth: 15, over });
     const told = slack(room, d.short, high);
-    line(g, Math.max(x, edge) + 14, y + row * 0.72, told, 19, w - broad(percent(p), 40) - Math.max(x, edge) - 22, { w: 800, c: over ? C.signal : C.ink });
+    line(g, Math.max(x, edge) + 14, y + row * 0.72, told, 20, w - broad(percent(p), 40) - Math.max(x, edge) - 22, { w: 800, c: over ? C.signal : C.ink });
     say(g, w, y + row * 0.6, percent(p), 40, { a: 'r', w: 850, c: over ? C.signal : C.ink });
   });
   if (any) put(g, 'path', { d: `M${edge} ${top - 6}V${h}`, stroke: C.ink, 'stroke-width': 5 });
@@ -401,11 +438,11 @@ scene('limits', (g, d, w, h) => {
 
 scene('risks', (g, d, w, h) => {
   const score = r => none(r.odds) || none(r.harm) ? null : r.odds * r.harm, free = none(d.limit), left = 390, right = 150, max = most([d.max, d.limit, ...d.rows.map(score)]) || 1, k = (w - left - right) / max, row = (h - 24) / d.rows.length, edge = left + (d.limit || 0) * k;
-  if (!free) say(g, edge, 12, `${d.limitName} ${amount(d.limit, d.unit)}`, 18, { a: 'm', w: 800 });
+  if (!free) say(g, edge, 12, `${d.limitName} ${amount(d.limit, d.unit)}`, 20, { a: 'm', w: 800 });
   d.rows.forEach((r, i) => {
     const y = 24 + i * row, p = score(r), blank = none(p), room = free || blank ? null : d.limit - p, x = left + (p || 0) * k, hot = room != null && room <= 0;
     if (i) put(g, 'path', { d: `M0 ${y}H${w}`, stroke: C.g4, 'stroke-width': 1.5 });
-    say(g, 0, y + row * 0.6, r.id, 20, { w: 850 }); const sum = `${comma(r.odds)} × ${comma(r.harm)}`; say(g, 50, y + row * 0.6, r.name, snug(r.name, left - 82 - broad(sum, 18), 21), { w: 700 }); if (!blank) say(g, left - 20, y + row * 0.6, sum, 18, { a: 'r', c: C.g2 });
+    say(g, 0, y + row * 0.6, r.id, 20, { w: 850 }); const sum = `${comma(r.odds)} × ${comma(r.harm)}`; say(g, 50, y + row * 0.6, r.name, snug(r.name, left - 82 - broad(sum, 20), 21), { w: 700 }); if (!blank) say(g, left - 20, y + row * 0.6, sum, 20, { a: 'r', c: C.g2 });
     for (let c = 0; c < p; c++) put(g, 'rect', { x: left + c * k + 1.5, y: y + row * 0.16, width: Math.max(1, k * Math.min(1, p - c) - 3), height: row * 0.38, fill: !free && c >= d.limit ? C.signal : hot ? C.ink : C.g3 });
     if (room != null) clamp(g, x, edge, y + row * 0.62, { depth: 12 });
     line(g, w, y + row * 0.62, room == null ? amount(p, d.unit) : slack(room, d.unit), 22, w - Math.max(x, edge) - 16, { a: 'r', w: 800, c: blank ? C.g2 : room < 0 ? C.signal : C.ink });
@@ -427,11 +464,11 @@ scene('stress', (g, d, w, h) => {
       clamp(g, y, fy, x + wide + 10, { upright: true, depth: 22, thick: 5, over });
       /* 여유가 좁으면 글을 꺾쇠 위(미달이면 아래)로 뺀다. 하한선과 겹치지 않게 한다 */
       const gap = Math.abs(y - fy), ty = gap > 90 ? (y + fy) / 2 + 2 : over ? Math.max(y, fy) + 54 : y - 40, tx = x + wide + (gap > 90 ? 26 + 16 * fit : 10);
-      say(g, tx, ty, over ? WORDS.short : WORDS.room, 18, { c: C.g2 }); say(g, tx, ty + 32, comma(Math.abs(room)), snug(comma(Math.abs(room)), x + col - tx - 4, Math.max(20, 34 * fit)), { w: 850, c: over ? C.signal : C.ink });
+      say(g, tx, ty, over ? WORDS.short : WORDS.room, 20, { c: C.g2 }); say(g, tx, ty + 32, comma(Math.abs(room)), snug(comma(Math.abs(room)), x + col - tx - 4, Math.max(20, 34 * fit)), { w: 850, c: over ? C.signal : C.ink });
     }
     if (!i && !blank) say(g, x + wide / 2, y - 12, comma(levels[i]), 26, { a: 'm', w: 850 });
     if (last && !dark) { const deep = free ? 0 : fy - y, tall = Math.abs(Y(0) - y); if (tall < 60 || steps.length === 1) { if (steps.length > 1) say(g, x + wide + 10, y + 12, told(levels[i]), 34, { w: 850 }); } else say(g, x + wide / 2, levels[i] < 0 ? y - 14 : free ? y + 44 : deep > 56 || fy < y ? y + 44 : fy + 42, told(levels[i]), snug(told(levels[i]), wide - 6, 34), { a: 'm', w: 850, c: C.paper }); }
-    say(g, x, low + 32, s.name, Math.max(17, Math.min(22, 22 * (fit + 0.15))), { w: 800 }); say(g, x, low + 58, s.note, Math.max(16, Math.min(18, 18 * (fit + 0.15))), { c: C.g2 });
+    say(g, x, low + 32, s.name, Math.max(17, Math.min(22, 22 * (fit + 0.15))), { w: 800 }); say(g, x, low + 58, s.note, Math.max(16, Math.min(20, 20 * (fit + 0.15))), { c: C.g2 });
   });
   if (base < 0 || lost) put(g, 'path', { d: `M0 ${Y(0)}H${w}`, stroke: C.ink, 'stroke-width': 2 });
   if (!free) { put(g, 'path', { d: `M0 ${fy}H${w}`, stroke: C.ink, 'stroke-width': 5 }); say(g, w, fy + 28, `${d.floorName} ${comma(d.floor)}`, 20, { a: 'r', w: 800 }); }
@@ -440,15 +477,15 @@ scene('stress', (g, d, w, h) => {
 scene('losses', (g, d, w, h) => {
   const left = 285, right = 120, free = none(d.limit), sums = []; let run = 0; d.rows.forEach(r => sums.push(run += r.v || 0));
   const k = (w - left - right) / (most([d.limit, ...sums]) || 1), row = (h - 34) / d.rows.length, edge = left + (d.limit || 0) * k; run = 0;
-  if (!free) say(g, edge, 16, `${d.limitName} ${comma(d.limit)}`, 19, { a: 'm', w: 800 });
+  if (!free) say(g, edge, 16, `${d.limitName} ${comma(d.limit)}`, 20, { a: 'm', w: 800 });
   d.rows.forEach((r, i) => {
     const y = 34 + i * row, x0 = left + Math.max(0, run) * k; run += r.v || 0; const x = left + Math.max(0, run) * k, room = free ? null : d.limit - run, bar = row * 0.4, a = Math.min(x0, x), len = Math.abs(x - x0), back = r.v < 0;
     if (i) put(g, 'path', { d: `M0 ${y}H${w}`, stroke: C.g4, 'stroke-width': 2 });
-    if (row > 70) { say(g, 0, y + row * 0.36, r.day, 18, { c: C.g2, w: 700 }); say(g, 0, y + row * 0.36 + 30, r.name, snug(r.name, left - 14, 22), { w: 800 }); } else { say(g, 0, y + row * 0.55, r.day, 16, { c: C.g2, w: 700 }); say(g, 58, y + row * 0.55, r.name, snug(r.name, left - 70, 18), { w: 800 }); }
+    if (row > 70) { say(g, 0, y + row * 0.36, r.day, 20, { c: C.g2, w: 700 }); say(g, 0, y + row * 0.36 + 30, r.name, snug(r.name, left - 14, 22), { w: 800 }); if (r.note && row > 98) say(g, 0, y + row * 0.36 + 57, r.note, snug(r.note, left - 14, 20), { c: C.g1 }); } else { say(g, 0, y + row * 0.55, r.day, 16, { c: C.g2, w: 700 }); say(g, 58, y + row * 0.55, r.name, snug(r.name, left - 70, 18), { w: 800 }); }
     put(g, 'rect', { x: left, y: y + row * 0.14, width: a - left, height: bar, fill: C.g4 }); put(g, 'rect', { x: a, y: y + row * 0.14, width: len, height: bar, fill: back ? 'none' : room < 0 ? C.signal : C.ink, stroke: back ? C.ink : null, 'stroke-width': back ? 3 : null, 'stroke-dasharray': back ? '8 6' : null });
     const inside = !back && len > 60, near = a - left < (none(r.v) ? 130 : 70); say(g, inside ? a + 16 : near ? Math.max(x0, x) + 12 : a - 10, y + row * 0.14 + bar / 2 + 9, comma(r.v), none(r.v) ? 20 : Math.min(26, row * 0.42), { w: 850, c: inside ? C.paper : C.ink, a: inside || near ? 'l' : 'r' });
     if (none(r.v)) return;
-    if (!free) clamp(g, x, edge, y + row * 0.62, { depth: 16 }); const thin = row < 70, sum = comma(free ? run : Math.abs(room)), big = thin ? 22 : 34; say(g, w, y + row * (thin ? 0.55 : 0.5), sum, big, { a: 'r', w: 850, c: room < 0 ? C.signal : C.ink }); say(g, thin ? w - broad(sum, big) - 10 : w, thin ? y + row * 0.55 : y + row * 0.5 + 25, free ? d.sumName || WORDS.total : room < 0 ? WORDS.over : WORDS.room, 17, { a: 'r', c: C.g2 });
+    if (!free) clamp(g, x, edge, y + row * 0.62, { depth: 16 }); const thin = row < 70, sum = comma(free ? run : Math.abs(room)), big = thin ? 22 : 34; say(g, w, y + row * (thin ? 0.55 : 0.5), sum, big, { a: 'r', w: 850, c: room < 0 ? C.signal : C.ink }); say(g, thin ? w - broad(sum, big) - 10 : w, thin ? y + row * 0.55 : y + row * 0.5 + 25, free ? d.sumName || WORDS.total : room < 0 ? WORDS.over : WORDS.room, 20, { a: 'r', c: C.g2 });
   });
   if (!free) put(g, 'path', { d: `M${edge} 26V${h}`, stroke: C.ink, 'stroke-width': 5 });
 });
@@ -465,8 +502,8 @@ scene('course', (g, d, w, h) => {
     put(g, 'rect', { x: left, y: y + row * 0.16, width: Math.min(x, e) - left, height: bar, fill: C.ink }); if (!free && x > e) put(g, 'rect', { x: e, y: y + row * 0.16, width: x - e, height: bar, fill: over ? C.signal : C.g3 });
     if (!free) put(g, 'path', { d: `M${e} ${y + row * 0.08}V${y + row * 0.86}`, stroke: C.ink, 'stroke-width': 4 }); if (room != null) clamp(g, x, e, y + row * 0.6, { depth: 14, over });
     if (!free) {
-      const far = Math.max(x, e) + 14, tag = `${WORDS.limit} ${amount(r.limit, d.unit)}` + (room == null ? '' : WORDS.comma + slack(room, d.unit, high)), flip = far + broad(tag, 19) > w - right + 40;
-      say(g, flip ? Math.min(x, e) - 14 : far, y + row * 0.62 + 12, tag, 19, { w: 700, a: flip ? 'r' : 'l', c: over ? C.signal : C.g1 });
+      const far = Math.max(x, e) + 14, tag = `${WORDS.limit} ${amount(r.limit, d.unit)}` + (room == null ? '' : WORDS.comma + slack(room, d.unit, high)), flip = far + broad(tag, 20) > w - right + 40;
+      say(g, flip ? Math.min(x, e) - 14 : far, y + row * 0.62 + 12, tag, 20, { w: 700, a: flip ? 'r' : 'l', c: over ? C.signal : C.g1 });
     }
     say(g, w, y + row * 0.58, amount(r.took, d.unit), none(r.took) ? 24 : 34, { a: 'r', w: 850, c: over ? C.signal : C.ink });
   });
@@ -474,31 +511,33 @@ scene('course', (g, d, w, h) => {
 
 /* 한 기준에 두 값(이전, 이후)을 위아래로 견준다. 재발 방지와 의결 장이 함께 쓴다. end는 값 글자의 오른쪽 끝이고, 값이 길면 막대를 그만큼 줄인다 */
 function versus(g, r, x0, y, most0, end, row, tone) {
-  const span = Math.min(most0, end - x0 - 24 - Math.max(...[r.a, r.b].map(v => broad(amount(v, r.unit), none(v) ? 22 : 28))) * 1.12), free = none(r.limit), k = span / (most([r.a, r.b, r.limit * 1.12]) || 1), e = x0 + (r.limit || 0) * k, bar = row * 0.2;
-  [[r.a, r.an, 0.06], [r.b, r.bn, 0.5]].forEach(([v, label, at], n) => {
+  const span = Math.min(most0, end - x0 - 24 - Math.max(...[r.a, r.b].map(v => broad(amount(v, r.unit), none(v) ? 22 : 28))) * 1.12), free = none(r.limit), end1 = tidy(most([r.a, r.b, (r.limit || 0) * 1.02])), k = span / (end1 || 1), e = x0 + (r.limit || 0) * k, bar = row * 0.18;
+  [[r.a, r.an, 0.05], [r.b, r.bn, 0.43]].forEach(([v, label, at], n) => {
     const top = y + row * at, x = x0 + Math.max(0, v || 0) * k, over = spare(v, r.limit, r.better) < 0;
-    if (v > 0) put(g, 'rect', { x: x0, y: top, width: (free ? x : Math.min(x, e)) - x0, height: bar, fill: n ? tone.ink : tone.soft }); if (!free && x > e) put(g, 'rect', { x: e, y: top, width: x - e, height: bar, fill: over ? C.signal : n ? tone.ink : tone.soft });
+    put(g, 'rect', { x: x0, y: top, width: span, height: bar, fill: tone.track }); if (v > 0) put(g, 'rect', { x: x0, y: top, width: (free ? x : Math.min(x, e)) - x0, height: bar, fill: n ? tone.ink : tone.soft }); if (!free && x > e) put(g, 'rect', { x: e, y: top, width: x - e, height: bar, fill: over ? C.signal : n ? tone.ink : tone.soft });
     if (!free && !none(v)) clamp(g, x, e, top + bar + 4, { depth: 12, hue: tone.ink, over });
-    say(g, x0 - 16, top + bar - 4, label, 18, { a: 'r', w: 700, c: tone.dim }); say(g, x0 + span + 24, top + bar - 1, amount(v, r.unit), none(v) ? 22 : 28, { w: 850, c: over ? tone.hot : none(v) ? tone.dim : tone.ink });
+    say(g, x0 - 16, top + bar - 4, label, 20, { a: 'r', w: 700, c: tone.dim }); say(g, x0 + span + 24, top + bar - 1, amount(v, r.unit), none(v) ? 22 : 28, { w: 850, c: over ? tone.hot : none(v) ? tone.dim : tone.ink });
   });
-  if (!free) { put(g, 'path', { d: `M${e} ${y}V${y + row * 0.84}`, stroke: tone.ink, 'stroke-width': 4 }); say(g, e + 8, y + row * 0.93, `${WORDS.limit} ${amount(r.limit, r.unit)}`, 17, { c: tone.dim, a: 'l' }); }
+  if (!free) { put(g, 'path', { d: `M${e} ${y}V${y + row * 0.76}`, stroke: tone.ink, 'stroke-width': 4 }); const tag = `${WORDS.limit} ${amount(r.limit, r.unit)}`, tight = e + 20 + broad(tag, 20) > x0 + span;
+    say(g, tight ? e - 8 : e + 8, y + row * 0.85, tag, 20, { c: tone.ink, w: 700, a: tight ? 'r' : 'l' }); }
+  scale(g, x0, span, y + row * 0.85, end1, r.unit, tone.dim, tone.ink, y + row * 0.61);
 }
 scene('prevent', (g, d, w, h) => {
   const row = h / d.rows.length;
   d.rows.forEach((r, i) => {
-    const y = i * row; if (i) put(g, 'path', { d: `M0 ${y - 4}H${w}`, stroke: C.g4, 'stroke-width': 2 });
-    say(g, 0, y + row * 0.44, r.name, snug(r.name, 326 - Math.max(broad(d.wasName, 18), broad(d.goalName, 18)), Math.min(24, row * 0.44)), { w: 800 });
-    versus(g, { a: r.was, an: d.wasName, b: r.goal, bn: d.goalName, limit: r.limit, unit: r.unit, better: r.better }, 350, y + 6, 430, 946, row - 8, { ink: C.ink, soft: C.g3, dim: C.g2, hot: C.signal });
-    say(g, 960, y + row * 0.42, r.act, 24, { w: 800 }); say(g, 960, y + row * 0.42 + Math.min(32, row * 0.36), r.who, Math.min(19, Math.max(16, row * 0.27)), { c: C.g2 });
+    const y = i * row; if (i) put(g, 'path', { d: `M0 ${y - 1}H${w}`, stroke: C.ink, 'stroke-width': 2 });
+    say(g, 0, y + row * 0.44, r.name, snug(r.name, 326 - Math.max(broad(d.wasName, 20), broad(d.goalName, 20)), Math.min(24, row * 0.44)), { w: 800 });
+    versus(g, { a: r.was, an: d.wasName, b: r.goal, bn: d.goalName, limit: r.limit, unit: r.unit, better: r.better }, 350, y + 6, 430, 946, row - 8, { ink: C.ink, soft: C.g3, dim: C.g2, hot: C.signal, track: C.g4 });
+    say(g, 960, y + row * 0.42, r.act, 24, { w: 800 }); say(g, 960, y + row * 0.42 + Math.min(32, row * 0.36), r.who, Math.min(20, Math.max(16, row * 0.27)), { c: C.g2 });
   });
 });
 
 scene('controls', (g, d, w, h) => {
   const free = none(d.limit), parts = r => [r.bad, r.weak, r.good], left = 220, right = 190, cell = Math.min(82, (w - left - right) / (most(d.rows.map(r => total(parts(r)))) || 1)), row = (h - 30) / d.rows.length, edge = left + (d.limit || 0) * cell;
-  if (!free) say(g, edge, 16, `${d.limitName} ${amount(d.limit, d.unit)}`, 19, { a: 'm', w: 800 });
+  if (!free) say(g, edge, 16, `${d.limitName} ${amount(d.limit, d.unit)}`, 20, { a: 'm', w: 800 });
   d.rows.forEach((r, i) => {
     const y = 30 + i * row, side = Math.max(2, Math.min(cell - 10, row * 0.56)), all = total(parts(r)), bad = r.bad || 0, room = free || none(r.bad) ? null : d.limit - r.bad; if (i) put(g, 'path', { d: `M0 ${y}H${w}`, stroke: C.g4, 'stroke-width': 2 });
-    say(g, 0, y + row * 0.44, r.name, snug(r.name, left - 14, Math.min(24, row * 0.44)), { w: 800 }); say(g, 0, y + row * 0.44 + Math.min(28, row * 0.42), `${d.countName} ${amount(parts(r).some(none) ? null : all, d.unit)}`, 18, { c: C.g2 });
+    say(g, 0, y + row * 0.44, r.name, snug(r.name, left - 14, Math.min(24, row * 0.44)), { w: 800 }); say(g, 0, y + row * 0.44 + Math.min(28, row * 0.42), `${d.countName} ${amount(parts(r).some(none) ? null : all, d.unit)}`, 20, { c: C.g2 });
     /* 소수는 칸을 나눠 그 몫만큼만 칠한다 */ const cuts = [bad, bad + (r.weak || 0), all, free ? 0 : d.limit]; for (let c = 0; c < all - 1e-6; c++) [c, ...cuts.filter(v => v > c + 1e-6 && v < c + 1 - 1e-6).sort((p, q) => p - q)].forEach((a, n, L) => { if (a >= all - 1e-6) return; const b = L[n + 1] ?? c + 1; put(g, 'rect', { x: left + c * cell + 5 + (a - c) * side, y: y + row * 0.12, width: side * (b - a), height: side, fill: a < bad - 1e-6 ? (free || a < d.limit ? C.ink : C.signal) : a < cuts[1] - 1e-6 ? C.g3 : C.paper, stroke: a < bad - 1e-6 ? 'none' : C.ink, 'stroke-width': 2 }); });
     if (room != null) clamp(g, left + bad * cell, edge, y + row * 0.76, { depth: 14 });
     line(g, w, y + row * 0.56, room == null ? amount(r.bad, d.unit) : slack(room, d.unit), none(r.bad) ? 22 : 28, w - left - all * cell - 14, { a: 'r', w: 850, c: room < 0 ? C.signal : C.ink });
@@ -508,10 +547,10 @@ scene('controls', (g, d, w, h) => {
 
 scene('plan', (g, d, w, h) => {
   const free = none(d.due), left = 420, right = 130, k = (w - left - right) / d.months.length, row = (h - 40) / d.rows.length, edge = left + ((d.due || 0) + 1) * k;
-  d.months.forEach((m, i) => { const x = left + i * k + 4, wall = Math.min(x + k - 8, free ? w : w - broad(d.dueName, 18) - 16); if (wall - x > 14) say(g, x, 18, m, snug(m, wall - x, 18), { c: C.g2, w: 700 }); }); if (!free) say(g, w, 18, d.dueName, 18, { a: 'r', w: 800 });
+  d.months.forEach((m, i) => { const x = left + i * k + 4, wall = Math.min(x + k - 8, free ? w : w - broad(d.dueName, 20) - 16); if (wall - x > 14) say(g, x, 18, m, snug(m, wall - x, 20), { c: C.g2, w: 700 }); }); if (!free) say(g, w, 18, d.dueName, 20, { a: 'r', w: 800 });
   d.rows.forEach((r, i) => {
     const y = 40 + i * row, open = none(r.from) || none(r.to), x0 = left + (r.from || 0) * k, x = left + ((r.to || 0) + 1) * k, room = free || none(r.to) ? null : d.due - r.to; put(g, 'path', { d: `M0 ${y}H${w}`, stroke: C.g4, 'stroke-width': 2 });
-    say(g, 0, y + row * 0.44, r.name, snug(r.name, left - 44 - (r.cost === undefined ? 0 : broad(amount(r.cost, d.money), none(r.cost) ? 18 : 24) * 1.04), Math.min(23, row * 0.44)), { w: 800 }); say(g, 0, y + row * 0.44 + Math.min(28, row * 0.42), r.who, 18, { c: C.g2 }); if (r.cost !== undefined) say(g, left - 30, y + row * 0.5, amount(r.cost, d.money), none(r.cost) ? 18 : 24, { a: 'r', w: 850 });
+    say(g, 0, y + row * 0.44, r.name, snug(r.name, left - 44 - (r.cost === undefined ? 0 : broad(amount(r.cost, d.money), none(r.cost) ? 18 : 24) * 1.04), Math.min(23, row * 0.44)), { w: 800 }); say(g, 0, y + row * 0.44 + Math.min(28, row * 0.42), r.who, 20, { c: C.g2 }); if (r.cost !== undefined) say(g, left - 30, y + row * 0.5, amount(r.cost, d.money), none(r.cost) ? 18 : 24, { a: 'r', w: 850 });
     if (!open) put(g, 'rect', { x: x0, y: y + row * 0.2, width: Math.max(0, x - x0), height: row * 0.34, fill: free || room > 0 ? C.g3 : C.ink }); if (room != null) clamp(g, x, edge, y + row * 0.6, { depth: 18, thick: 5 });
     line(g, w, y + row * 0.58, room != null ? slack(room, d.unit) : amount(open ? null : r.to - r.from + 1, d.unit), 24, free ? right : w - edge - 12, { a: 'r', w: 850, c: room < 0 ? C.signal : C.ink });
   });
@@ -536,7 +575,7 @@ scene('decide', (g, d, w, h) => {
     const y = i * row; if (i) put(g, 'path', { d: `M0 ${y - 8}H${w}`, stroke: 'var(--g2)', 'stroke-width': 2 });
     say(g, 0, y + row * 0.5, r.no, Math.min(64, row * 0.5), { w: 900, c: C.paper }); tell(g, 80, y + row * 0.36, r.ask, row < 130 ? 21 : 27, 430, { w: 800, c: C.paper, lh: row < 130 ? 1.25 : 1.4 });
     say(g, 560, y + row * 0.2, r.name, 20, { w: 700, c: C.g3 });
-    versus(g, { a: r.now, an: d.wasName, b: r.goal, bn: d.goalName, limit: r.limit, unit: r.unit, better: r.better }, 800, y + 14, 440, w, row * 0.84, { ink: C.paper, soft: C.g3, dim: C.g3, hot: 'var(--signal-lit)' });
+    versus(g, { a: r.now, an: d.wasName, b: r.goal, bn: d.goalName, limit: r.limit, unit: r.unit, better: r.better }, 800, y + 14, 440, w, row * 0.84, { ink: C.paper, soft: C.g3, dim: C.g3, hot: 'var(--signal-lit)', track: C.g1 });
   });
 });
 /* 마지막 손질. 도형이 글자를 덮으면 글자를 위로 올리고, 선이 글자를 지나가면 바탕색 판을 깔고, 바탕과 글자색이 비슷하면 그림에 쓴 색 가운데 가장 잘 보이는 색으로 바꾼다. 문제가 없는 글자는 건드리지 않는다 */
@@ -877,8 +916,36 @@ settleAll(); if (document.fonts) document.fonts.ready.then(settleAll);   /* 웹�
   }
   W.addEventListener('load', function () { setTimeout(name, 0); });
   /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  /* 두 줄이 된 제목은 줄이기 전에 먼저 위의 빈 곳으로 올린다. 위에 다른 글자가 있으면 거기까지만 올린다. */
+  function lift(s, h, S, first) {
+    if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+    var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+      r.selectNodeContents(w.currentNode);
+      var b = r.getBoundingClientRect();
+      if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+    }
+    var up = Math.min(box(h).top - top, S.width * 0.024);
+    if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+  }
+  function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+  /* 두 줄 제목에 밀린 부제나 제목 자신이 다른 글자와 겹치는지 본다. */
+  function hits(s, h) {
+    var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+    if (u && u.textContent.trim()) a.push(box(u));
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+    }
+    return false;
+  }
+  function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
   function fitTitles() {
-    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    var low = 1, all = [];
     slides().forEach(function (s) {
       if (s.hasAttribute('data-hd-skip')) return;
       var h = s.querySelector('[data-hd="title"]');
@@ -887,21 +954,30 @@ settleAll(); if (document.fonts) document.fonts.ready.then(settleAll);   /* 웹�
         return e && e.getClientRects().length && e.textContent.trim();
       })[0];
       var S = s.getBoundingClientRect(), W = S.width;
-      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      ['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
       var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
       function bad() {
         var b = box(h);
         if (b.right > S.right - pad + 2) return true;
+        if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+        if (b.height > first.height * 1.5 && hits(s, h)) return true;
         return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
       }
       if (!bad()) return;
       var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
       h.style.whiteSpace = 'normal';
       h.style.lineHeight = '1.2';
+      h.style.setProperty('text-wrap', 'balance');
       h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      if (bad()) h.style.lineHeight = '1.14';
+      if (bad()) lift(s, h, S, first);
       while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (k < 1) low = Math.min(low, k);
     });
+    /* 한 장이라도 줄었으면 크기가 같던 본문 제목을 모두 같은 크기로 맞춘다. */
+    if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
   }
   function tidy() { try { fitTitles(); name(); } catch (e) {} }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

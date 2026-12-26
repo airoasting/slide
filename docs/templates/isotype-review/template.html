@@ -7,7 +7,7 @@
 <title>인력 계획과 퇴직 공백 보고 - 누리정밀</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
-:root { --wall: #E6EAED; --dado: #A8BBC9; --board: #2A3238; --plate: #F7F2E4; --ink: #1B2227; --mute: #4C575F; --line: #B7C1C8; --back: #C93A22; --mark: #2C67A6; --steel: #97A5AE; --sans: 'Pretendard Variable', Pretendard, SL Malgun, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+:root { --wall: #E6EAED; --dado: #A8BBC9; --board: #2A3238; --plate: #F7F2E4; --ink: #1B2227; --mute: #4C575F; --line: #B7C1C8; --back: #C93A22; --back-ink: #A92C17; --mark: #2C67A6; --steel: #97A5AE; --sans: 'Pretendard Variable', Pretendard, SL Malgun, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body { background: var(--wall); color: var(--ink); font-family: var(--sans); font-weight: 500; letter-spacing: -0.012em; font-variant-numeric: tabular-nums; word-break: keep-all; }
 .slide { position: absolute; inset: 0; overflow: hidden; background: var(--wall); opacity: 0; visibility: hidden; }
@@ -16,21 +16,37 @@ body { background: var(--wall); color: var(--ink); font-family: var(--sans); fon
 .gate .unit { position: absolute; left: 5cqw; top: 14.2cqh; font-size: 1.5cqw; font-weight: 700; line-height: 1.25; white-space: nowrap; }
 .hall { position: absolute; left: 5cqw; top: 22.9cqh; width: 90cqw; height: 66.9cqh; }
 .hall > svg, .whole { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.src { position: absolute; left: 5cqw; right: 18cqw; bottom: 3.6cqh; font-size: 0.9cqw; line-height: 1.4; color: var(--mute); }
+.src { position: absolute; left: 5cqw; right: 18cqw; bottom: 3.6cqh; font-size: 1.0625cqw; line-height: 1.4; color: var(--mute); }
 svg text { font-family: var(--sans); fill: var(--ink); letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
+svg tspan { letter-spacing: 0; word-spacing: 0.14em; }
 svg .mute { fill: var(--mute); }
-svg .red { fill: var(--back); }
+svg .red { fill: var(--back-ink); }
 svg .pale { fill: var(--plate); }
 .door { background: linear-gradient(var(--wall) 66%, var(--dado) 66%); }
 .door .words { position: absolute; left: 5cqw; right: 5cqw; top: 69.6cqh; display: grid; grid-template-columns: 1fr 34cqw; column-gap: 3cqw; }
 .door h1 { font-size: 5.6cqw; font-weight: 900; line-height: 1.1; letter-spacing: -0.05em; }
 .door .claim { padding-top: 0.8cqh; font-size: 1.75cqw; font-weight: 700; line-height: 1.45; }
-.door .firm { margin-top: 1.6cqh; font-size: 1.15cqw; font-weight: 700; }
+.door .firm { margin-top: 1.6cqh; font-size: 1.25cqw; font-weight: 700; }
 .night { background: var(--board); color: var(--plate); }
 .night .src { color: #C3CDD3; }
 @media print { .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1; visibility: visible; container-type: size; break-after: page; } .slide:last-child { break-after: auto; } }
 </style>
 <style id="sl-169">
+  /* 긴 제목은 옆으로 밀지 않고 두 줄로 접는다(fitTitles). */
+  [data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+  /* 한자와 가나는 한글 자간을 쓰면 빽빽하다. */
+  :root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+  /* 휴대전화를 세로로 들고 열면 돌려 보라고 한 번 알린다. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+    html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+    html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+    html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+  }
+  @keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @media print { html::after { display: none !important; } }
+  /* 여러 줄 글의 끝줄에 한 낱말만 남지 않게 한다. */
+  .sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
   /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
@@ -140,13 +156,13 @@ window.slWord = (function () {
   <p class="src">주: 재직 인원에는 촉탁 240명이 들어 있음. 출처: 누리정밀 인사 자료(2026년 10월 말)</p>
 </section>
 <section class="slide gate" data-id="years">
-  <h2 data-hd="title">자동화와 직무 전환 뒤에도 2031년 60명이 모자람</h2><p class="unit" data-hd="sub">채용 뒤 남는 누적 공백과 대책별 충당 인원(명, 연말 기준, 고리 하나 = 20명)</p>
-  <div class="hall" data-hd="body"><svg id="years-board" viewBox="0 0 1440 602" role="img" aria-label="연말 부족은 2027년 40명, 2028년 96명, 2029년 0명, 2030년 16명, 2031년 60명"></svg></div>
+  <h2 data-hd="title">자동화와 직무 전환 뒤에도 2031년 60명이 모자람</h2><p class="unit" data-hd="sub">채용 뒤 비는 자리 15칸의 해마다 변화(명, 연말 기준, 고리 하나 = 20명, 같은 위치 = 같은 자리)</p>
+  <div class="hall" data-hd="body"><svg id="years-board" viewBox="0 0 1440 602" role="img" aria-label="같은 자리 15칸을 해마다 다시 그림. 연말 부족은 2027년 40명, 2028년 96명, 2029년 0명, 2030년 16명, 2031년 60명"></svg></div>
   <p class="src">주: 용접 자동화는 2029년부터, 직무 전환은 배치 3.4년 뒤부터 셈. 출처: 누리정밀 생산기술팀 공정 분석(2026년 9월)</p>
 </section>
 <section class="slide gate" data-id="fill">
-  <h2 data-hd="title">남는 60명은 숙련 퇴직자 재고용으로 메울 계획임</h2><p class="unit" data-hd="sub">2031년 말 공백 300명을 메우는 구성(명, 고리 하나 = 20명)</p>
-  <div class="hall" data-hd="body"><svg id="fill-board" viewBox="0 0 1440 602" role="img" aria-label="공백 300명을 자동화 180명분, 직무 전환 60명, 재고용 60명으로 메움"></svg></div>
+  <h2 data-hd="title">남는 60명은 숙련 퇴직자 재고용으로 메울 계획임</h2><p class="unit" data-hd="sub">2031년 말 공백 300명을 메우는 구성(명, 새로 건 명찰 하나 = 20명, 줄 = 옮긴 자리)</p>
+  <div class="hall" data-hd="body"><svg id="fill-board" viewBox="0 0 1440 602" role="img" aria-label="공백 300명을 자동화 180명분, 물류와 지원에서 옮긴 60명, 퇴직 명찰을 다시 건 재고용 60명으로 메움. 2032년 이후 전력화할 60명은 합계에 넣지 않고 따로 보임"></svg></div>
   <p class="src">출처: 누리정밀 생산기술팀, 인사기획실 추정(2026년 11월)</p>
 </section>
 <section class="slide gate night" data-id="voice">
@@ -157,12 +173,12 @@ window.slWord = (function () {
 <section class="slide gate" data-id="plan">
   <h2 data-hd="title">용접 자동화를 2027년 6월에 착공해야 2028년 말에 가동할 수 있음</h2><p class="unit" data-hd="sub">대책별 실행 일정과 연말 부족 인원(명, 2027~2031년)</p>
   <div class="hall" data-hd="body"><svg id="plan-board" viewBox="0 0 1440 602" role="img" aria-label="2027년 6월 착공, 2028년 12월 가동, 2029년 6월 검사 자동화, 2030년 재고용 시작"></svg></div>
-  <p class="src">출처: 누리정밀 투자 계획안(2026년 11월), 인사기획실 교육 계획</p>
+  <p class="src">주: 2029~2030년에 배치하는 60명은 2032년부터 한 사람 몫을 함. 출처: 누리정밀 투자 계획안(2026년 11월), 인사기획실 교육 계획</p>
 </section>
 <section class="slide gate" data-id="ask">
   <h2 data-hd="title">12월 18일에 용접 자동화 투자 86억 원의 승인을 요청함</h2><p class="unit" data-hd="sub">투자 금액과 효과, 나쁜 경우, 함께 정할 일(억 원, 명)</p>
   <div class="hall" data-hd="body"><svg id="ask-board" viewBox="0 0 1440 602" role="img" aria-label="86억 원을 투자해 120명분을 충당하고 가동 뒤 2년에 회수할 전망"></svg></div>
-  <p class="src">주: 회수 기간 = 86 ÷ (줄어드는 인건비 60 − 운영비 17). 인건비는 1명에 연 5,000만 원으로 셈. 출처: 누리정밀 재무팀, 생산기술팀 투자 계획안(2026년 11월)</p>
+  <p class="src">주: 회수 기간 = 86 ÷ (인건비 60 − 운영비 17), 인건비는 1명에 연 5,000만 원임. 127명 = 2028년 말 96명 + 2029년 상반기 증가 31명. 출처: 누리정밀 재무팀(2026년 11월)</p>
 </section>
 </div>
 <script>
@@ -194,8 +210,8 @@ const DATA = {
   /* 명찰 종류: on 재직, contract 촉탁, off 퇴직(돌려 건 회색 뒷면), join 채용, move 직무 전환, back 재고용, machine 자동화, gap 못 채운 자리(붉은 테두리) */
   cover: { keyName: '명찰 하나', groups: [['남는 정규직', 'on', 1560], ['촉탁', 'contract', 240], ['2031년까지 퇴직', 'off', 600]] },
   summary: { left: '퇴직 자리', groups: [['채용으로 채움', 'join', 300], ['빈자리로 남음', 'gap', 300]], key: 1,
-    says: [['2028년 말 96명', '자동화 가동 전이라 재고용과 외주로 메워야 함'], ['2031년 말 60명', '자동화와 직무 전환을 모두 해도 모자랄 전망임'], ['이번 회의', '용접 자동화 86억 원의 승인을 요청함']] },
-  scale: { rows: [['2021~2025년 실적', 280], ['2027~2031년 전망', 600]], key: 1, ratio: ['2.1배', '생산직 네 명 가운데 한 명이 5년 안에 퇴직함'], skill: ['근속 10년이 넘는 숙련자', 534, '퇴직 600명의 89%로, 나가는 사람 대부분이 숙련자임'] },
+    says: [['2028년 말 96명', '자동화 가동 전이라 재고용과 외주로 메워야 함'], ['2031년 말 60명', '자동화와 직무 전환을 모두 해도 모자랄 전망임'], ['12월 18일 승인 요청', '용접 자동화 1단계 투자 86억 원']] },
+  scale: { rows: [['2021~2025년 실적', 280], ['2027~2031년 전망', 600]], key: 1, ratio: ['2.1배', '생산직 4명 중 1명이 5년 안에 퇴직함'], skill: ['근속 10년이 넘는 숙련자', 534, '퇴직 600명의 89%임'] },
   ages: { rows: [['60세 이상', 'contract', 240], ['55~59세', 'off', 600], ['50~54세', 'on', 384], ['40대', 'on', 576], ['30대', 'on', 384], ['20대', 'on', 216]], key: 1, notes: ['35%', '55세 이상 840명', '20대는 9%인 216명임'] },
   plants: { rows: [['북부공장', 800, 260], ['남부공장', 640, 160], ['서부공장', 560, 120], ['동부공장', 400, 60]], key: 0, staff: '생산직', leave: '퇴직', share: '전체 퇴직의' },
   /* 연도별: need 채용 뒤 남는 누적 공백, fills는 [종류, 인원]. 부족 = need − fills 합계 */
@@ -205,12 +221,13 @@ const DATA = {
     { name: '2029년', need: 158, fills: [['machine', 180]] },
     { name: '2030년', need: 226, fills: [['machine', 180], ['move', 30]] },
     { name: '2031년', need: 300, fills: [['machine', 180], ['move', 60]] }],
-    legend: [['machine', '자동화'], ['move', '직무 전환'], ['gap', '모자란 자리']] },
+    legend: [['still', '아직 비지 않은 자리'], ['gap', '모자란 자리'], ['machine', '자동화가 메운 자리'], ['move', '직무 전환이 메운 자리']] },
+  /* from과 to를 적으면 명찰이 떠난 자리와 새로 걸린 자리를 줄로 잇는다. left는 떠난 자리에 남는 모양이다 */
   fill: { groups: [
-    { kind: 'machine', name: '자동화', n: 180, note: '용접 120명분은 2029년부터, 외관 검사 60명분은 2029년 6월부터 충당함' },
-    { kind: 'move', name: '직무 전환', n: 60, note: '물류와 지원에서 30명씩 두 차례 옮겨 2031년까지 한 사람 몫을 하게 함' },
-    { kind: 'back', name: '퇴직자 재고용', n: 60, key: true, note: '숙련 퇴직자 534명 중 희망자를 2년 계약으로 다시 고용함. 연 30억 원' }],
-    later: { kind: 'move', name: '2032년 이후 전력화', n: 60, note: '2029~2030년에 배치하는 직무 전환 60명. 이때 재고용을 줄임' },
+    { kind: 'machine', name: '자동화', n: 180, to: '생산직 자리', note: '용접 120명분은 2029년부터, 검사 60명분은 6월부터 충당함' },
+    { kind: 'move', name: '직무 전환', n: 60, from: '물류와 지원', to: '생산직 자리', left: 'line', note: '30명씩 두 차례 배치해 2031년까지 한 사람 몫을 하게 함' },
+    { kind: 'back', name: '퇴직자 재고용', n: 60, key: true, from: '퇴직 명찰', to: '생산직 자리', left: 'off', note: '숙련 퇴직자 534명 중 희망자를 2년 계약으로 고용함. 연 30억 원' }],
+    later: { kind: 'move', name: '2032년부터 한 사람 몫', n: 60, note: '2029~2030년에 배치하며 합계에 넣지 않음. 이때 재고용을 줄임' },
     warn: '직무 전환으로 물류와 지원에 생기는 빈자리 120명의 충원 계획은 2027년 3월 말까지 따로 보고함' },
   voice: { per: 1, groups: [['3년 이상', 'on', 31], ['3년 미만', 'line', 11]], quote: ['조건표는 문서로 남지만,', '소리로 불량을 가려내는 감각은', '옆에서 3년은 배워야 익힙니다.'], who: '북부공장 용접반 반장, 58세', times: [['용접', '4.1년'], ['설비 보전', '3.6년'], ['조립', '3.2년'], ['검사', '2.6년']], timesTitle: '공정별 평균 전수 기간(전체 3.4년)' },
   /* 일정: at은 연도 소수(2027년 6월 = 2027.42). lane은 줄 번호, to가 있으면 기간이다 */
@@ -220,11 +237,11 @@ const DATA = {
     { lane: 0, at: 2029.42, to: 2032, kind: 'machine', date: '2029년 6월', name: '검사 자동화 가동' },
     { lane: 1, at: 2027.5, to: 2028, kind: 'move', date: '2027년 7월', name: '30명' },
     { lane: 1, at: 2028, to: 2029, kind: 'move', date: '2028년 1월', name: '30명 배치' },
-    { lane: 1, at: 2029, to: 2032, kind: 'move', date: '2029~2030년', name: '60명 배치, 2032년부터 전력화' },
+    { lane: 1, at: 2029, to: 2032, kind: 'move', date: '2029~2030년', name: '60명 배치' },
     { lane: 2, at: 2027.25, to: 2029, kind: 'back', date: '2027년 4월', name: '재고용 36명, 외주 60명' },
     { lane: 2, at: 2030.5, to: 2032, kind: 'back', date: '2030년 7월', name: '재고용 60명' }], shortTitle: '재고용 전 연말 부족', short: [40, 96, 0, 16, 60] },
   ask: { amount: ['86', '억 원', '용접 자동화 1단계 투자'], more: '전체 110억 원 중 나머지 24억 원(검사 자동화)은 2028년 상반기에 다시 올림',
-    rows: [['얻는 것', '용접 120명분을 2029년부터 충당하고 연 43억 원을 줄일 전망임'], ['회수 시점', '가동 뒤 2년인 2030년 12월로 전망함'], ['나쁜 경우', '가동이 6개월 늦으면 부족이 127명까지 늘고 절감액 21.5억 원이 사라짐']],
+    rows: [['얻는 것', '용접 120명분을 2029년부터 충당하고 연 43억 원을 줄일 전망임'], ['회수 시점', '가동 뒤 2년인 2030년 12월로 전망함'], ['나쁜 경우', '가동이 6개월 늦으면 부족이 127명까지 늘고 절감액 21.5억 원이 사라짐']],
     todoTitle: '함께 정할 일', todo: [['back', '재고용 36명과 외주 60명', '2028년 부족 96명 보완, 생산본부장', '2027년 3월 말'], ['on', '전수 담당 반장 31명 지정', '후임 62명 배정, 생산본부장', '2027년 2월 말'], ['move', '직무 전환 1차 30명 선발', '물류와 지원 대상, 인사기획실장', '2027년 6월 말']] }
 };
 /* 다른 언어. 한국어 덱에서는 아무것도 바꾸지 않는다. frontUnit은 단위 앞에 적은 화폐 기호(words.pre)를 숫자 앞으로 옮긴다(1,200과 '$M'은 $1,200M). wordsOf는 띄어 쓰지 않는 일본어와 중국어를 낱말로 나누고, rateOf는 글자 수로 세는 폭을 언어에 맞춘다 */
@@ -250,12 +267,12 @@ const num = v => (!has(v) ? NONE : (+v).toLocaleString('ko-KR', { maximumFractio
 const head = v => (has(v) ? num(v) + W.unit : NONE);
 /* per가 비었거나 0이면 가장 큰 묶음이 명찰 80개 안팎이 되게 스스로 정한다 */
 if (!(W.per > 0)) { const m = Math.max(1, ...(DATA.cover ? DATA.cover.groups.map(g => g[2] || 0) : [])) / 80; W.per = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(u => u >= m) || Math.ceil(m); }
-const put = (x, y, s, size = 18, weight = 500, side = 'start', cls = '', room = 0) => `<text x="${x}" y="${y}" text-anchor="${side}" class="${cls}" style="font-size:${snug(s, size, weight, room)}px;font-weight:${weight}">${frontUnit(s)}</text>`;
+const put = (x, y, s, size = 20, weight = 500, side = 'start', cls = '', room = 0) => `<text x="${x}" y="${y}" text-anchor="${side}" class="${cls}" style="font-size:${snug(s, size, weight, room)}px;font-weight:${weight}">${frontUnit(s)}</text>`;
 const rule = (x1, y1, x2, y2, c = INK, w = 2, dash = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
 const pane = (x, y, w, h, c, more = '') => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" fill="${c}" ${more}/>`;
 const fold = (str, max) => { const out = [''], g = glueOf(str || ''), k = rateOf(str || ''); wordsOf(str || '').forEach(q => { const t = out[out.length - 1]; if (t && (t + g + q).length * k > max) out.push(q); else out[out.length - 1] = t ? t + g + q : q; }); return out; };
 const lines = (x, y, str, max, size, gap, weight = 500, cls = '') => fold(str, max).map((t, i) => put(x, y + i * gap, t, size, weight, 'start', cls)).join('');
-const big = (x, y, v, u, full, side = 'start', cls = '', room = 0) => { const need = room && has(v) ? broad(num(v), full, 800) + 3 + broad(u, Math.max(17, full * 0.42), 700) : 0, size = need > room ? Math.max(20, full * room / need) : full; return !has(v) ? put(x, y, NONE, Math.min(26, size), 800, side, cls) : put(x, y, `${num(v)}<tspan style="font-size:${Math.max(17, size * 0.42)}px;font-weight:700" dx="3">${u}</tspan>`, size, 800, side, cls); };
+const big = (x, y, v, u, full, side = 'start', cls = '', room = 0) => { const need = room && has(v) ? broad(num(v), full, 800) + 3 + broad(u, Math.max(20, full * 0.42), 700) : 0, size = need > room ? Math.max(20, full * room / need) : full; return !has(v) ? put(x, y, NONE, Math.min(26, size), 800, side, cls) : put(x, y, `${num(v)}<tspan style="font-size:${Math.max(20, size * 0.42)}px;font-weight:700" dx="3">${u}</tspan>`, size, 800, side, cls); };
 /* 명찰 하나. 좌표계는 폭 20, 높이 34다. part가 1보다 작으면 오른쪽을 잘라 인원에 맞춘다 */
 const FACE = {
   on: `<rect x="1" y="5" width="18" height="28" rx="1.5" fill="${PLATE}"/><path d="M5 16h10M5 21h10M5 26h6" stroke="${INK}" stroke-width="1.7"/>`,
@@ -266,10 +283,13 @@ const FACE = {
   back: `<rect x="2" y="6" width="16" height="26" rx="1.5" fill="${PLATE}" stroke="${TURN}" stroke-width="2.8"/><path d="M6 17h8M6 22h8M6 27h5" stroke="${INK}" stroke-width="1.7"/>`,
   machine: `<rect x="1" y="5" width="18" height="28" fill="${STEEL}"/><path d="M5 10h.1M15 10h.1M5 28h.1M15 28h.1" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><rect x="5" y="15" width="10" height="8" fill="${INK}"/>`,
   line: `<rect x="2" y="6" width="16" height="26" rx="1.5" fill="none" stroke="${PLATE}" stroke-width="1.9"/>`,
+  still: `<rect x="2" y="6" width="16" height="26" rx="1.5" fill="${PLATE}" fill-opacity=".13"/>`,
   gap: `<rect x="2" y="6" width="16" height="26" rx="1.5" fill="${BACK}" fill-opacity=".3" stroke="${BACK}" stroke-width="2.2" stroke-dasharray="3.4 2"/>`
 };
 const hook = `<path d="M10 0v5.5a2 2 0 0 0 4 0" fill="none" stroke="#E3C57A" stroke-width="1.9" stroke-linecap="round"/>`;
 const tag = (x, y, w, kind, part = 1) => `<svg x="${x}" y="${y}" width="${w * part}" height="${w * 1.7}" viewBox="0 0 ${20 * part} 34" preserveAspectRatio="none" overflow="hidden">${FACE[kind]}${hook}</svg>`;
+/* 한 자리 안의 일부: 자리의 a에서 b까지만 그 종류로 그린다(0~1) */
+const slice = (x, y, w, kind, a, b) => `<svg x="${x + w * a}" y="${y}" width="${w * (b - a)}" height="${w * 1.7}" viewBox="${20 * a} 0 ${20 * (b - a)} 34" preserveAspectRatio="none" overflow="hidden">${FACE[kind]}</svg>`, bareHook = (x, y, w) => `<svg x="${x}" y="${y}" width="${w}" height="${w * 1.7}" viewBox="0 0 20 34">${hook}</svg>`;
 /* 명찰 줄: groups [[종류, 인원]]을 차례로 건다. 인원이 per로 나누어떨어지지 않으면 그 묶음의 끝 명찰을 자른다 */
 function hang(x, y, cols, groups, w, o = {}) {
   const per = o.per > 0 ? o.per : W.per, gx = o.gx || w * 1.12, gy = o.gy || w * 2; let k = 0, s = '';
@@ -309,7 +329,7 @@ paint('scale', 'scale-board', d => {
 /* 04 연령: 한 줄이 한 연령대 */
 paint('ages', 'ages-board', d => {
   const mx = Math.max(1, ...d.rows.map(r => r[2] || 0)), sum = allOf(d.rows.map(r => r[2])), n = d.rows.length, h = 602 / n, w = Math.min(44, (890 - Math.max(60, ...d.rows.map(r => broad(head(r[2]), 22, 800) - 26))) / (Math.ceil(mx / W.per) * 1.1), (h - 14) / 1.75); let s = panel(130, 0, 1010, 602);
-  d.rows.forEach(([name, kind, v], i) => { const y = i * h, key = i === d.key; s += put(0, y + h / 2 + 7, name, 22, key ? 900 : 600, 'start', '', 122) + (i ? rule(130, y, 1140, y, '#fff', 1, '2 6') : '') + hang(156, y + (h - w * 1.7) / 2, 999, [[kind, v]], w, { gx: w * 1.1 }) + put(1064, y + h / 2 + 8, head(v), 22, 800, 'end', 'pale') + put(1124, y + h / 2 + 8, share(v, sum), 18, 500, 'end', 'pale'); });
+  d.rows.forEach(([name, kind, v], i) => { const y = i * h, key = i === d.key; s += put(0, y + h / 2 + 7, name, 22, key ? 900 : 600, 'start', '', 122) + (i ? rule(130, y, 1140, y, '#fff', 1, '2 6') : '') + hang(156, y + (h - w * 1.7) / 2, 999, [[kind, v]], w, { gx: w * 1.1 }) + put(1064, y + h / 2 + 8, head(v), 22, 800, 'end', 'pale') + put(1124, y + h / 2 + 8, share(v, sum), 20, 500, 'end', 'pale'); });
   const x = 1190, top = d.rows[d.key] || [...d.rows].sort((a, b) => (b[2] || 0) - (a[2] || 0))[0]; s += rule(x, 2, 1440, 2, INK, 3) + put(x, 34, top[0], 20, 700, 'start', '', 250) + big(x, 100, top[2], W.unit, 64, 'start', '', 250) + put(x, 134, share(top[2], sum) && speak('ofAll', { p: share(top[2], sum) }), 20, 600, 'start', '', 250);
   return s + rule(x, 306, 1440, 306, INK, 1.5) + put(x, 380, d.notes[0], 64, 800, 'start', '', 250) + d.notes.slice(1).map((t, i) => put(x, 420 + i * 32, t, 20, 600, 'start', '', 250)).join('');
 });
@@ -320,39 +340,46 @@ paint('plants', 'plants-board', d => {
   d.rows.forEach(([name, all, off], i) => { const x = (i % per) * (wide + gap), y = Math.floor(i / per) * (room + 154), key = i === d.key, fs = two ? 30 : 54; s += panel(x, y, wide, room + 24) + hang(x + 18 + (wide - 36 - cols * w * 1.12) / 2, y + 20, cols, [['off', off || 0], ['on', has(all) && has(off) ? all - off : 0]], w);
     const t = y + room + 24, team = `${d.staff} ${head(all)}`;
     /* 두 줄로 놓일 때는 이름, 인원, 퇴직 수를 왼쪽에 붙여 한 덩어리로 읽히게 한다 */
-    if (two) { const lead = Math.min(wide * 0.6, Math.max(broad(name, 19, 800), broad(team, 17, 600))) + 18; s += put(x, t + 30, name, 19, 800, 'start', '', wide * 0.6) + put(x, t + 54, team, 17, 600, 'start', '', wide * 0.6) + big(x + lead, t + 50, off, W.unit, 36, 'start', '', wide - lead); }
-    else { const lead = Math.max(broad(name, 24, 800), broad(team, 17, 600)); s += big(x, t + fs + 16, off, W.unit, key ? fs * 1.2 : fs, 'start', '', Math.max(110, wide - lead - 14)) + put(x + wide, t + 44, name, 24, 800, 'end', '', wide - 120) + put(x + wide, t + 72, team, 17, 600, 'end', '', wide - 120); }
-    s += (two ? '' : rule(x, t + 94, x + wide, t + 94, LINE, 1.5) + put(x, t + 126, share(off, all) && speak('leaveRate', { s: d.staff, p: share(off, all), l: d.leave }), 19, 600, 'start', '', wide) + put(x, t + 156, share(off, out) && speak('leaveShare', { t: d.share, p: share(off, out) }), 19, 600, 'start', '', wide)); });
+    if (two) { const lead = Math.min(wide * 0.6, Math.max(broad(name, 20, 800), broad(team, 20, 600))) + 18; s += put(x, t + 30, name, 20, 800, 'start', '', wide * 0.6) + put(x, t + 54, team, 20, 600, 'start', '', wide * 0.6) + big(x + lead, t + 50, off, W.unit, 36, 'start', '', wide - lead); }
+    else { const lead = Math.max(broad(name, 24, 800), broad(team, 20, 600)); s += big(x, t + fs + 16, off, W.unit, key ? fs * 1.2 : fs, 'start', '', Math.max(110, wide - lead - 14)) + put(x + wide, t + 44, name, 24, 800, 'end', '', wide - 120) + put(x + wide, t + 72, team, 20, 600, 'end', '', wide - 120); }
+    s += (two ? '' : rule(x, t + 94, x + wide, t + 94, LINE, 1.5) + put(x, t + 126, share(off, all) && speak('leaveRate', { s: d.staff, p: share(off, all), l: d.leave }), 20, 600, 'start', '', wide) + put(x, t + 156, share(off, out) && speak('leaveShare', { t: d.share, p: share(off, out) }), 20, 600, 'start', '', wide)); });
   return s;
 });
 
-/* 06 연도별 부족: 필요한 고리를 대책으로 채우고 남은 고리가 부족이다 */
+/* 06 연도별 부족: 같은 자리를 해마다 같은 위치에 그린다. 자리가 비고, 대책이 그 자리를 메우고, 남은 자리가 부족이다 */
 paint('years', 'years-board', d => {
   /* 공백이나 대책 인원을 모르면 부족을 판정하지 않는다 */
-  const n = d.rows.length, cw = 1440 / n, nameOf = k => (d.legend.find(q => q[0] === k) || [])[1] || '', sets = d.rows.map(r => { const have = r.fills.length ? allOf(r.fills.map(f => f[1])) : 0, gap = has(r.need) && has(have) ? Math.max(0, r.need - have) : null; let left = has(r.need) ? r.need : Infinity; const fs = r.fills.map(([k, v]) => { const u = Math.min(left, v || 0); left -= u; return [k, u]; }); return { gap, list: [...fs, ['gap', gap || 0]].filter(q => q[1] > 0) }; });
-  /* 묶음마다 새 줄에서 시작하고 이름을 바로 위에 적는다. 가장 붐비는 해에 맞춰 명찰 크기를 하나로 정한다 */
-  let cols = 1, w = 0; for (let c = 1; c <= 24; c++) { const z = Math.min(56, (cw - 44) / (c * 1.12), ...sets.map(o => (366 - o.list.length * 34) / (Math.max(1, o.list.reduce((a, q) => a + Math.ceil(q[1] / W.per / c - 1e-6), 0)) * 1.95))); if (z > w) { w = z; cols = c; } }
-  w = Math.max(6, w); let s = panel(0, 0, 1440, 400);
-  d.rows.forEach((r, i) => { const x = i * cw, { gap, list } = sets[i]; let y = 18; s += i ? rule(x, 20, x, 380, '#fff', 1, '2 6') : '';
-    list.forEach(q => { s += put(x + 22, y + 18, nameOf(q[0]), 18, 700, 'start', 'pale', cw - 34) + hang(x + 22, y + 28, cols, [q], w, { gy: w * 1.95 }); y += 34 + Math.ceil(q[1] / W.per / cols - 1e-6) * w * 1.95; });
-    s += put(x + 20, 440, r.name, 22, 800, 'start', '', cw - 26) + (gap || gap === null ? big(x + 20, 504, gap, n > 5 ? W.unit : `${W.unit} ${W.short}`, n > 5 ? 40 : 54, 'start', 'red', cw - 26) : put(x + 20, 500, W.enough, 26, 800, 'start', '', cw - 26)) + put(x + 20, 540, `${d.needName} ${head(r.need)}`, 18, 600, 'start', '', cw - 26) + (i ? rule(x, 420, x, 545, LINE, 1.5) : ''); });
+  const n = d.rows.length, cw = 1440 / n, sets = d.rows.map(r => { const have = r.fills.length ? allOf(r.fills.map(f => f[1])) : 0, gap = has(r.need) && has(have) ? Math.max(0, r.need - have) : null; let left = has(r.need) ? r.need : Infinity; const fs = r.fills.map(([k, v]) => { const u = Math.min(left, v || 0); left -= u; return [k, u]; }); return { gap, list: [...fs, ['gap', gap || 0]].filter(q => q[1] > 0) }; });
+  /* 자리의 수는 공백이 가장 큰 해에 맞춘다. 모든 해가 같은 칸 배열을 쓴다 */
+  const seats = Math.max(1, ...sets.map(o => Math.ceil(o.list.reduce((a, q) => a + q[1], 0) / W.per - 1e-6))); let cols = 1, w = 0; for (let c = 1; c <= seats; c++) { const z = Math.min(64, (cw - 44) / (c * 1.12), 306 / (Math.ceil(seats / c) * 1.9)); if (z > w) { w = z; cols = c; } }
+  const gx = (cw - 44) / cols, gy = Math.min(w * 2.4, 306 / Math.ceil(seats / cols)), used = new Set(sets.flatMap(o => o.list.map(q => q[0]))); let s = panel(0, 0, 1440, 400);
+  d.rows.forEach((r, i) => { const x = i * cw, { gap, list } = sets[i], ends_ = []; let at = 0; list.forEach(([kind, v]) => { ends_.push([kind, at, at += v / W.per]); }); s += i ? rule(x, 20, x, 326, '#fff', 1, '2 6') : '';
+    for (let q = 0; q < seats; q++) { const px = x + 22 + (q % cols) * gx + (gx - w) / 2, py = 22 + Math.floor(q / cols) * gy; if (at < q + 1 - 1e-6) { used.add('still'); s += slice(px, py, w, 'still', Math.min(1, Math.max(0, at - q)), 1); } ends_.forEach(([kind, a, b]) => { const lo = Math.max(0, a - q), hi = Math.min(1, b - q); if (hi - lo > 1e-6) s += slice(px, py, w, kind, lo, hi); }); s += bareHook(px, py, w); }
+    s += put(x + 20, 440, r.name, 22, 800, 'start', '', cw - 26) + (gap || gap === null ? big(x + 20, 504, gap, n > 5 ? W.unit : `${W.unit} ${W.short}`, n > 5 ? 40 : 54, 'start', 'red', cw - 26) : put(x + 20, 500, W.enough, 26, 800, 'start', '', cw - 26)) + put(x + 20, 540, `${d.needName} ${head(r.need)}`, 20, 600, 'start', '', cw - 26) + (i ? rule(x, 420, x, 545, LINE, 1.5) : ''); });
+  const keys = d.legend.filter(q => used.has(q[0])), fs = Math.min(20, 20 * 1380 / keys.reduce((a, q) => a + broad(q[1], 20, 700) + 74, 0)); let kx = 26; keys.forEach(([kind, t]) => { s += slice(kx, 346, 22, kind, 0, 1) + put(kx + 32, 373, t, fs, 700, 'start', 'pale'); kx += broad(t, fs, 700) + 74; });
   return s;
 });
 
-/* 07 공백을 메우는 구성 */
+/* 07 공백을 메우는 구성: 옮겨 온 명찰은 떠난 자리와 새 자리를 함께 보인다. later는 합계에 들지 않으므로 떼어서 작게 둔다 */
 paint('fill', 'fill-board', d => {
-  const all = d.later ? [...d.groups, d.later] : d.groups, gap = 14, units = all.map(g => Math.max(3, Math.ceil(g.n / W.per / 3))), su = units.reduce((a, b) => a + b, 0), one = (1440 - gap * (all.length - 1) - 36 * all.length) / su, w = Math.min(62, one / 1.12, 330 / 6.1); let x = 0, s = '';
-  all.forEach((g, i) => { const later = g === d.later, bw = units[i] * one + 36, c = Math.max(1, Math.ceil(g.n / W.per / 3)); s += later ? pane(x, 0, bw, 356, 'none', `stroke="${BOARD}" stroke-width="2.4" stroke-dasharray="7 6"`) : panel(x, 0, bw, 356);
-    s += hang(x + (bw - c * one) / 2 + (one - w) / 2, 24, c, [[g.kind, g.n]], w, { gx: one, gy: 108 });
-    s += big(x, 424, g.n, W.unit, g.key ? 60 : 44, 'start', '', bw) + put(x, 460, g.name, 23, 800, 'start', '', bw) + lines(x, 492, g.note, Math.floor(bw / 15.4), all.length > 5 ? 16 : 17.5, all.length > 5 ? 21 : 25); x += bw + gap; });
-  return s + put(0, 596, d.warn, 17.5, 700, 'start', '', 1440);
+  const all = d.groups, gap = 14, room = d.later ? 1120 : 1440, units = all.map(g => Math.max(3, Math.ceil(g.n / W.per / 3))), su = units.reduce((a, b) => a + b, 0), one = (room - gap * (all.length - 1) - 36 * all.length) / su, top = 50, step = 88, w = Math.min(45, one / 1.12), fs = all.length > 5 ? 16 : 20; let x = 0, s = '';
+  all.forEach((g, i) => { const bw = units[i] * one + 36, c = Math.max(1, Math.ceil(g.n / W.per / 3)); s += panel(x, 0, bw, 324);
+    const rows = Math.ceil(g.n / W.per - 1e-6), trail = g.from && c === 1 && bw > 230;
+    /* 옮겨 온 명찰은 떠난 자리를 왼쪽에, 새 자리를 오른쪽에 걸고 같은 사람을 줄로 잇는다 */
+    if (trail) { const x1 = x + 30, x2 = x + bw - 30 - w; s += put(x1, 34, g.from, 20, 700, 'start', 'pale', bw / 2 - 36) + put(x + bw - 30, 34, g.to, 20, 700, 'end', 'pale', bw / 2 - 36); for (let r = 0; r < rows; r++) { const y = top + r * step, part = Math.min(1, g.n / W.per - r), a = x1 + w + 8, b = x2 - 8, m = y + w * 0.62; s += tag(x1, y, w, g.left || 'line', part) + `<path d="M${a} ${m}Q${(a + b) / 2} ${m + 36} ${b} ${m}" fill="none" stroke="#E3C57A" stroke-width="3"/><circle cx="${a}" cy="${m}" r="5" fill="#E3C57A"/><circle cx="${b}" cy="${m}" r="5" fill="#E3C57A"/>` + tag(x2, y, w, g.kind, part); } }
+    else s += (g.to ? put(x + bw / 2, 34, g.to, 20, 700, 'middle', 'pale', bw - 40) : '') + hang(x + (bw - c * one) / 2 + (one - w) / 2, top, c, [[g.kind, g.n]], w, { gx: one, gy: step });
+    s += big(x, 388, g.n, W.unit, g.key ? 58 : 44, 'start', '', bw) + put(x, 422, g.name, 23, 800, 'start', '', bw) + lines(x, 454, g.note, Math.floor(bw / (fs * 0.86)), fs, fs + 7); x += bw + gap; });
+  /* 합계는 앞 묶음만 더한다. 더한 범위를 줄로 묶어 보인다 */
+  const sum = allOf(all.map(g => g.n)), parts = all.map(g => num(g.n)).join(' + '); s += `<path d="M1.5 500V512H${room - 1.5}V500" fill="none" stroke="${INK}" stroke-width="3"/>` + put(room / 2, 547, `${W.total} ${head(sum)}${sum === null ? '' : `(${parts})`}`, 28, 800, 'middle', '', room);
+  const q = d.later; if (q) { const x0 = 1200, bw = 240, lw = 28, rows = Math.ceil(q.n / W.per - 1e-6), per = Math.max(1, Math.ceil(rows / 3)), hgt = 188; s += pane(x0, 0, bw, hgt, 'none', `stroke="${BOARD}" stroke-width="2" stroke-dasharray="7 6"`) + hang(x0 + (bw - per * lw * 1.4) / 2 + lw * 0.2, 14, per, [[q.kind, q.n]], lw, { gx: lw * 1.4, gy: 56 }) + big(x0, hgt + 46, q.n, W.unit, 32, 'start', '', bw) + put(x0, hgt + 78, q.name, 20, 800, 'start', '', bw) + lines(x0, hgt + 108, q.note, 14, 20, 27); }
+  return s + put(0, 598, d.warn, 20, 700, 'start', '', 1440);
 });
 
 /* 08 현장의 말 */
 paint('voice', 'voice-board', d => {
   const g = d.groups.map(q => [q[1], q[2]]), n = Math.max(1, count(g, d.per)), [cols, w] = sizeOf(n, 660, 372, 52), gw = Math.min(250, 660 / g.length); let s = put(0, 60, '“', 90, 900, 'start', 'pale') + d.quote.map((t, i) => put(0, 110 + i * 56, t, 38, 700, 'start', 'pale', 750)).join('') + put(0, 130 + d.quote.length * 56, d.who, 20, 600, 'start', 'pale');
   s += hang(780, 0, cols, g, w, { per: d.per, gx: 660 / cols }); let x = 780; d.groups.forEach(q => { s += tag(x, 388, 26, q[1]) + big(x + 38, 430, q[2], W.unit, gw < 200 ? 32 : 44, 'start', 'pale', gw - 44) + put(x + 38, 462, q[0], gw < 200 ? 17 : 20, 600, 'start', 'pale', gw - 44); x += gw; });
-  s += put(0, 420, d.timesTitle, 19, 700, 'start', 'pale', 740); const cw = 700 / d.times.length; d.times.forEach((t, i) => { s += rule(i * cw, 440, i * cw + cw - 16, 440, STEEL, 2) + put(i * cw, 494, t[1] ?? NONE, t[1] == null ? 20 : Math.min(40, cw / 3.4), 800, 'start', 'pale', cw - 14) + put(i * cw, 526, t[0], cw < 120 ? 16 : 18, 600, 'start', 'pale', cw - 14); });
+  s += put(0, 420, d.timesTitle, 20, 700, 'start', 'pale', 740); const cw = 700 / d.times.length; d.times.forEach((t, i) => { s += rule(i * cw, 440, i * cw + cw - 16, 440, STEEL, 2) + put(i * cw, 494, t[1] ?? NONE, t[1] == null ? 20 : Math.min(40, cw / 3.4), 800, 'start', 'pale', cw - 14) + put(i * cw, 526, t[0], cw < 120 ? 16 : 20, 600, 'start', 'pale', cw - 14); });
   return s;
 });
 
@@ -362,17 +389,17 @@ paint('plan', 'plan-board', d => {
   const X = t => 170 + (t - from) / (to - from) * 1270, h = 420 / d.lanes.length, n = Math.round(to - from); let s = panel(150, 40, 1290, 420);
   for (let i = 0; i <= n; i++) { const x = X(from + i); if (i < n) s += put(x + 6, 24, ticks ? ticks[i] : speak('year', { y: from + i }), 20, 800, 'start', '', 1270 / n - 10); if (i && i < n) s += rule(x, 48, x, 452, '#fff', 1, '2 6'); }
   d.lanes.forEach((t, i) => { s += lines(0, 40 + i * h + h / 2, t, 6, 21, 28, 800) + (i ? rule(150, 40 + i * h, 1440, 40 + i * h, '#fff', 1) : ''); });
-  d.items.filter(q => has(q.at) && has(q.lane)).forEach(q => { const x = X(q.at), y = 40 + q.lane * h, end = X(Math.min(to, q.to || q.at)) - 6, next = Math.min(1434, ...d.items.filter(o => o.lane === q.lane && o.at > q.at).map(o => X(o.at))) - x - 10; s += rule(x + 8, y + 26, end, y + 26, q.key ? '#E3C57A' : STEEL, q.key ? 7 : 4) + tag(x, y + 26, 28, q.kind) + put(x + 4, y + 98, q.date, 16.5, 600, 'start', 'pale', next) + put(x + 4, y + 124, q.name, 18, 800, 'start', 'pale', next); });
-  s += lines(0, 502, d.shortTitle, 7, 19, 25, 700); const mx = Math.max(1, ...d.short.map(v => v || 0)); d.short.slice(0, n).forEach((v, i) => { const x = X(from + i) + 6; s += v > 0 ? big(x, 516, v, W.unit, 26 + 26 * v / mx, 'start', 'red', 1270 / n - 12) : put(x, 512, v == null ? NONE : W.enough, 20, 700, 'start', '', 1270 / n - 12); s += hangDark(x, 540, v || 0); });
+  d.items.filter(q => has(q.at) && has(q.lane)).forEach(q => { const x = X(q.at), y = 40 + q.lane * h, end = X(Math.min(to, q.to || q.at)) - 6, next = Math.min(1434, ...d.items.filter(o => o.lane === q.lane && o.at > q.at).map(o => X(o.at))) - x - 10; s += rule(x + 8, y + 26, end, y + 26, q.key ? '#E3C57A' : STEEL, q.key ? 7 : 4) + tag(x, y + 26, 28, q.kind) + put(x + 4, y + 98, q.date, 20, 600, 'start', 'pale', next) + put(x + 4, y + 124, q.name, 20, 800, 'start', 'pale', next); });
+  s += lines(0, 502, d.shortTitle, 7, 20, 27, 700); const mx = Math.max(1, ...d.short.map(v => v || 0)); d.short.slice(0, n).forEach((v, i) => { const x = X(from + i) + 6; s += v > 0 ? big(x, 516, v, W.unit, 26 + 26 * v / mx, 'start', 'red', 1270 / n - 12) : put(x, 512, v == null ? NONE : W.enough, 20, 700, 'start', '', 1270 / n - 12); s += hangDark(x, 540, v || 0); });
   return s;
 });
 function hangDark(x, y, v) { let s = '', left = v / W.per, i = 0; while (left > 0.001) { const p = Math.min(1, left); s += `<rect x="${x + i * 25}" y="${y}" width="${20 * p}" height="32" fill="none" stroke="${BACK}" stroke-width="2" stroke-dasharray="4 3"/>`; left -= p; i++; } return s; }
 
 /* 10 요청 */
 paint('ask', 'ask-board', d => {
-  let s = panel(0, 0, 640, 602) + put(36, 60, d.amount[2], 24, 700, 'start', 'pale', 570) + (d.amount[0] == null ? put(36, 180, NONE, 60, 800, 'start', 'pale') : put(36, 200, `${d.amount[0]}<tspan style="font-size:46px;font-weight:800" dx="8">${d.amount[1]}</tspan>`, Math.min(150, 560 / String(d.amount[0]).length, 150 * (560 - broad(d.amount[1], 46, 800)) / broad(d.amount[0], 150, 900)), 900, 'start', 'pale')) + lines(36, 246, d.more, 34, 17.5, 26, 500, 'pale');
-  const rh = Math.min(94, 282 / d.rows.length), rs = rh < 70 ? 16 : 19; d.rows.forEach((r, i) => { const y = 316 + i * rh, m = y + Math.min(32, rh * 0.45); s += rule(36, y - 6, 604, y - 6, STEEL, 1.5) + put(36, m, r[0], Math.min(20, rs + 1), 800, 'start', 'pale', 122) + lines(166, m, r[1], rh < 70 ? 30 : 24, rs, rh < 70 ? 20 : 28, 600, 'pale'); });
-  s += put(700, 30, d.todoTitle, 22, 800); const h = 540 / d.todo.length; d.todo.forEach((t, i) => { const y = 50 + i * h, k = Math.min(1, h / 165), at = v => y + v * k; s += rule(700, y, 1440, y, INK, i ? 1.5 : 3) + pane(700, at(24), 76 * k, 122 * k, BOARD, 'rx="3"') + tag(700 + 8 * k, at(30), 60 * k, t[0]) + put(806, at(62), t[1], Math.max(19, 27 * k), 800, 'start', '', k < 0.75 ? 480 : 634) + put(806, at(98), t[2], Math.max(16, 19 * k), 600, 'start', '', 634) + put(k < 0.75 ? 1440 : 806, k < 0.75 ? at(62) : at(134), t[3], Math.max(18, 24 * k), 800, k < 0.75 ? 'end' : 'start', ''); });
+  let s = panel(0, 0, 640, 602) + put(36, 60, d.amount[2], 24, 700, 'start', 'pale', 570) + (d.amount[0] == null ? put(36, 180, NONE, 60, 800, 'start', 'pale') : put(36, 200, `${d.amount[0]}<tspan style="font-size:46px;font-weight:800" dx="8">${d.amount[1]}</tspan>`, Math.min(150, 560 / String(d.amount[0]).length, 150 * (560 - broad(d.amount[1], 46, 800)) / broad(d.amount[0], 150, 900)), 900, 'start', 'pale')) + lines(36, 254, d.more, 32, 20, 29, 500, 'pale');
+  const rh = Math.min(94, 282 / d.rows.length), rs = rh < 70 ? 16 : 20; d.rows.forEach((r, i) => { const y = 316 + i * rh, m = y + Math.min(32, rh * 0.45); s += rule(36, y - 6, 604, y - 6, STEEL, 1.5) + put(36, m, r[0], Math.min(20, rs + 1), 800, 'start', 'pale', 122) + lines(166, m, r[1], rh < 70 ? 30 : 24, rs, rh < 70 ? 20 : 28, 600, 'pale'); });
+  s += put(700, 30, d.todoTitle, 22, 800); const h = 540 / d.todo.length; d.todo.forEach((t, i) => { const y = 50 + i * h, k = Math.min(1, h / 165), at = v => y + v * k; s += rule(700, y, 1440, y, INK, i ? 1.5 : 3) + pane(700, at(24), 76 * k, 122 * k, BOARD, 'rx="3"') + tag(700 + 8 * k, at(30), 60 * k, t[0]) + put(806, at(62), t[1], Math.max(19, 27 * k), 800, 'start', '', k < 0.75 ? 480 : 634) + put(806, at(98), t[2], Math.max(16, 20 * k), 600, 'start', '', 634) + put(k < 0.75 ? 1440 : 806, k < 0.75 ? at(62) : at(134), t[3], Math.max(20, 24 * k), 800, k < 0.75 ? 'end' : 'start', ''); });
   return s;
 });
 /* 마지막 손질. 선이 지나가는 글자에는 바탕 판을 깔고, 바탕과 대비가 모자란 글자는 색을 바꾼다. 도형에 가린 글자는 맨 앞으로 옮긴다 */
@@ -720,8 +747,36 @@ if (document.fonts) document.fonts.ready.then(() => { jobs.forEach(q => draw(...
   }
   W.addEventListener('load', function () { setTimeout(name, 0); });
   /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  /* 두 줄이 된 제목은 줄이기 전에 먼저 위의 빈 곳으로 올린다. 위에 다른 글자가 있으면 거기까지만 올린다. */
+  function lift(s, h, S, first) {
+    if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+    var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+      r.selectNodeContents(w.currentNode);
+      var b = r.getBoundingClientRect();
+      if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+    }
+    var up = Math.min(box(h).top - top, S.width * 0.024);
+    if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+  }
+  function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+  /* 두 줄 제목에 밀린 부제나 제목 자신이 다른 글자와 겹치는지 본다. */
+  function hits(s, h) {
+    var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+    if (u && u.textContent.trim()) a.push(box(u));
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+    }
+    return false;
+  }
+  function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
   function fitTitles() {
-    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    var low = 1, all = [];
     slides().forEach(function (s) {
       if (s.hasAttribute('data-hd-skip')) return;
       var h = s.querySelector('[data-hd="title"]');
@@ -730,21 +785,30 @@ if (document.fonts) document.fonts.ready.then(() => { jobs.forEach(q => draw(...
         return e && e.getClientRects().length && e.textContent.trim();
       })[0];
       var S = s.getBoundingClientRect(), W = S.width;
-      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      ['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
       var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
       function bad() {
         var b = box(h);
         if (b.right > S.right - pad + 2) return true;
+        if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+        if (b.height > first.height * 1.5 && hits(s, h)) return true;
         return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
       }
       if (!bad()) return;
       var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
       h.style.whiteSpace = 'normal';
       h.style.lineHeight = '1.2';
+      h.style.setProperty('text-wrap', 'balance');
       h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      if (bad()) h.style.lineHeight = '1.14';
+      if (bad()) lift(s, h, S, first);
       while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (k < 1) low = Math.min(low, k);
     });
+    /* 한 장이라도 줄었으면 크기가 같던 본문 제목을 모두 같은 크기로 맞춘다. */
+    if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
   }
   function tidy() { try { fitTitles(); name(); } catch (e) {} }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

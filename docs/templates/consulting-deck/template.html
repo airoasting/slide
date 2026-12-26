@@ -19,21 +19,21 @@ html, body { background: var(--paper); color: var(--ink); font-family: 'Pretenda
 .fig .m { fill: var(--dim); }
 .fig .w { fill: #fff; }
 .fig .s { fill: var(--sign); }
-/* 색: 콘크리트 회색 위에 흙탕물 하나. 신호색은 원금선, 막힌 문, 모자란 양에만 쓴다 */
-:root { --paper: #F7F5F0; --ink: #211D17; --dim: #5F574A; --water: #8A5A12; --deep: #5C3A08; --shoal: #EBD7AC; --stone: #E2DDD2; --pier: #A69C8A; --sign: #1B2A86; }
+/* 색: 콘크리트 회색 위에 맑은 푸른 물 하나. 신호색은 원금선, 막힌 문, 모자란 양에만 쓴다 */
+:root { --paper: #F7F5F0; --ink: #211D17; --dim: #5F574A; --water: #17679E; --deep: #0C446C; --shoal: #BCDDEE; --stone: #E2DDD2; --pier: #A69C8A; --sign: #A3370B; }
 .head { position: absolute; left: 5cqw; right: 5cqw; top: 3.25cqw; }
 .head h2 { font-size: var(--fit, 2.875cqw); line-height: 3.75cqw; font-weight: 750; letter-spacing: -.022em; white-space: nowrap; }
 .head div { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 2.125cqw; }
 .head p { font-size: var(--fit, 1.5cqw); line-height: 2.125cqw; font-weight: 700; letter-spacing: -.012em; }
-.head span { font-size: 1.0625cqw; line-height: 1.75cqw; color: var(--deep); font-weight: 600; padding-left: 1.625cqw; position: relative; white-space: nowrap; }
+.head span { font-size: 1.25cqw; line-height: 1.75cqw; color: var(--deep); font-weight: 600; padding-left: 1.625cqw; position: relative; white-space: nowrap; }
 .head span::before { content: ''; position: absolute; left: 0; top: 0.3125cqw; width: 1cqw; height: 1.125cqw; border: 0.125cqw solid var(--ink); border-top: 0; background: linear-gradient(var(--paper) 45%, var(--water) 45%); }
 .field { position: absolute; left: 5cqw; right: 5cqw; top: 14.25cqw; height: 36.25cqw; }
-.foot { position: absolute; left: 5cqw; width: 79.375cqw; top: 51.5cqw; font-size: 1cqw; line-height: 1.4375cqw; color: var(--dim); }
+.foot { position: absolute; left: 5cqw; width: 79.375cqw; top: 51.5cqw; font-size: 1.0625cqw; line-height: 1.4375cqw; color: var(--dim); }
 .full { position: absolute; inset: 0; }
 .fig .stone { fill: var(--stone); } .fig .pier { fill: var(--pier); } .fig .water { fill: var(--water); } .fig .shoal { fill: var(--shoal); } .fig .card { fill: var(--paper); }
 .fig .face { stroke: var(--deep); stroke-width: 4; } .fig .door { fill: var(--ink); } .fig .alarm { fill: var(--sign); } .fig .flow { stroke: #fff; stroke-opacity: .5; stroke-width: 2; } .fig .gauge { stroke: #fff; stroke-width: 3; fill: none; } .fig .bed { stroke: var(--ink); stroke-width: 3; }
 .fig .line { stroke: var(--ink); stroke-width: 1.5; fill: none; } .fig .hair { stroke: var(--pier); stroke-width: 1; }
-.fig .mark { stroke: var(--sign); stroke-width: 3.5; stroke-dasharray: 11 7; fill: none; } .fig .d { fill: var(--deep); }
+.fig .halo { stroke: var(--paper); stroke-width: 5.5; fill: none; } .fig .mark { stroke: var(--sign); stroke-width: 3.5; stroke-dasharray: 11 7; fill: none; } .fig .d { fill: var(--deep); }
 .fig .boat { fill: var(--paper); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
 /* 표지 */
 .mast { position: absolute; left: 5cqw; top: 4.125cqw; width: 70cqw; }
@@ -42,14 +42,14 @@ html, body { background: var(--paper); color: var(--ink); font-family: 'Pretenda
 .mast p { font-size: 1.5625cqw; line-height: 2.375cqw; font-weight: 500; margin-top: 1.5cqw; }
 /* 위험 표: 행마다 문 세 짝 */
 .gates { display: grid; grid-template-columns: 14.75cqw repeat(3, 1fr) 15.625cqw; grid-template-rows: 1.875cqw; grid-auto-rows: 1fr; column-gap: 1.25cqw; row-gap: 0.75cqw; height: 31.75cqw; }
-.gates > em { font-style: normal; font-size: 1.0625cqw; font-weight: 700; color: var(--dim); }
+.gates > em { font-style: normal; font-size: 1.25cqw; font-weight: 700; color: var(--dim); }
 .gates .risk { border-top: 0.125cqw solid var(--ink); padding-top: 0.5625cqw; }
 .gates b { display: block; font-size: 1.375cqw; line-height: 1.875cqw; font-weight: 700; }
-.gates .risk span, .gates .left span { font-size: 1.0625cqw; line-height: 1.5625cqw; display: block; color: var(--dim); }
-.gates .door { background: var(--stone); border: 0.5cqw solid var(--ink); border-bottom: 0; padding: 0 1cqw; display: flex; align-items: center; font-size: 1.125cqw; line-height: 1.625cqw; }
+.gates .risk span, .gates .left span { font-size: 1.25cqw; line-height: 1.5625cqw; display: block; color: var(--dim); }
+.gates .door { background: var(--stone); border: 0.5cqw solid var(--ink); border-bottom: 0; padding: 0 1cqw; display: flex; align-items: center; font-size: 1.25cqw; line-height: 1.625cqw; text-wrap: balance; }
 .gates .left { background: var(--water); color: #fff; padding: 0.625cqw 1.125cqw; display: flex; flex-direction: column; justify-content: center; }
 .gates .left span { color: #fff; }
-.after { margin-top: 1.125cqw; font-size: 1.1875cqw; line-height: 1.75cqw; } .after b { color: var(--deep); }
+.after { margin-top: 1.125cqw; font-size: 1.25cqw; line-height: 1.75cqw; } .after b { color: var(--deep); }
 /* 마지막 장과 장 구분: 물이 가득 찬 갑실 */
 .brim { background: var(--water); color: #fff; }
 .brim h2 { position: absolute; left: 5cqw; top: 4.125cqw; font-size: var(--fit, 3cqw); line-height: 3.875cqw; font-weight: 750; letter-spacing: -.022em; }
@@ -57,6 +57,21 @@ html, body { background: var(--paper); color: var(--ink); font-family: 'Pretenda
 .brim ol { position: absolute; left: 5cqw; right: 5cqw; top: 16.25cqw; font-size: 2cqw; line-height: 4.75cqw; font-weight: 600; list-style-position: inside; }
 </style>
 <style id="sl-169">
+  /* 긴 제목은 옆으로 밀지 않고 두 줄로 접는다(fitTitles). */
+  [data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+  /* 한자와 가나는 한글 자간을 쓰면 빽빽하다. */
+  :root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+  /* 휴대전화를 세로로 들고 열면 돌려 보라고 한 번 알린다. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+    html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+    html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+    html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+  }
+  @keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @media print { html::after { display: none !important; } }
+  /* 여러 줄 글의 끝줄에 한 낱말만 남지 않게 한다. */
+  .sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
   /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
@@ -149,7 +164,7 @@ window.slWord = (function () {
     </div>
   </section>
   <section class="slide" data-id="ask">
-    <header class="head"><h2 data-hd="title">1,350억 원을 투자해 2030년부터 이익을 연 880억 원 높일 계획임</h2><div><p data-hd="sub">금액, 이익, 회수 시점, 나쁜 경우와 오늘 정할 3가지(억 원)</p><span>문이 올라간 높이 = 금액, 네 문의 눈금이 같음</span></div></header>
+    <header class="head"><h2 data-hd="title">1,350억 원을 투자해 2030년부터 이익을 연 880억 원 높일 계획임</h2><div><p data-hd="sub">2026년 12월 이사회 승인 요청 3건과 투자의 결과(억 원)</p><span>문이 올라간 높이 = 금액, 네 문의 눈금이 같음</span></div></header>
     <div class="field" data-hd="body"><svg class="fig" id="f-ask" viewBox="0 0 1440 580"></svg></div>
     <p class="foot">주: 이익은 총효과 1,180억 원에서 운영비 300억 원을 뺀 세전 금액. 순현재가치(NPV)는 5년간 현금을 지금 가치로 바꾼 합(할인율 9%).<br>출처: 팀 재무 모델(2026년 11월). 가상 기업의 예시 수치</p>
   </section>
@@ -274,7 +289,7 @@ const DATA = {
     note: 'AI 전담 인력, 임직원 5,900명의 1.5%', duty: [['전략실이 정하는 것', ['플랫폼과 모델의 사용 기준', '데이터 접근 권한과 보안', '관문 4개와 통제 12개']], ['전담팀이 책임지는 것', ['과제 선정과 효과 달성', '업무 절차를 새로 짜고 적용', '주간 사용률과 품질 지표']]] },
   stress: { base: 1543, baseName: '기준안', alarm: '손실로 바뀜', note: '가장 크게 흔드는 것은 효과 크기임. 6개월마다 효과를 확인하고, 조건에 못 미치면 다음 단계 예산을 집행하지 않음',
     /* 이름, 조건, 나쁜 경우, 좋은 경우(없으면 null) */
-    rows: [['할인율', '11%, 7%', 1421, 1678], ['지출', '20% 초과, 10% 절감', 1229, 1700], ['효과가 늦게 나옴', '6개월 지연', 1052, null], ['효과 크기', '계획의 80%, 120%', 921, 2166], ['효과 크기', '계획의 60%', 298, null], ['두 가지가 겹침', '효과 60%, 지출 20% 초과', -16, null]] },
+    rows: [['할인율', '11%, 7%', 1421, 1678], ['지출', '20% 초과, 10% 절감', 1229, 1700], ['효과가 늦게 나옴', '6개월 지연', 1052, null], ['효과 크기', '계획의 80%, 120%', 921, 2166], ['효과가 60%에 그침', '단일 조건 중 최저', 298, null], ['두 가지가 겹침', '효과 60%, 지출 20% 초과', -16, null]] },
   /* months는 전체 달 수, quarters의 칸 수는 자유. 구간은 [시작 전까지 지난 달, 끝나는 달, 이름, 짙기 0 준비 1 시범 2 확산] */
   plan: { months: 18, quarters: ['2027년 1분기', '2분기', '3분기', '4분기', '2028년 1분기', '2분기'], note: ['통과 기준', '미달이면 문을 닫고', '다음 예산을 보류함'],
     rows: [['관리 체계', [[0, 3, 'AI 정책과 관문 수립', 1], [3, 18, '운영위원회 분기 점검', 0]]], ['플랫폼과 데이터', [[0, 6, '플랫폼 1단계 구축', 1], [6, 15, '데이터 통합 2단계', 2]]], ['1단계 과제 5개', [[0, 2, '설계', 0], [2, 6, '시범', 1], [6, 12, '전사 확산', 2]]], ['2단계 과제 3개', [[6, 12, '설계와 시범', 1], [12, 18, '전사 확산', 2]]], ['3단계 과제 4개', [[12, 18, '설계와 시범', 1]]], ['교육', [[2, 18, '사무·기술직 2,800명 직무별 교육', 0]]]],
@@ -286,7 +301,7 @@ const DATA = {
 const NS = 'http://www.w3.org/2000/svg';
 const put = (box, tag, at, text) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); if (text != null) n.textContent = text; box.append(n); return n; };
 /* 글자: 자리, 크기, 모양(b 굵게, m 흐리게, w 흰색, s 신호색), 맞춤 */
-const say = (box, x, y, text, size = 18, look = '', side = 'start') => put(box, 'text', { x, y, 'font-size': size, class: look, 'text-anchor': side }, text);
+const say = (box, x, y, text, size = 20, look = '', side = 'start') => put(box, 'text', { x, y, 'font-size': size, class: look, 'text-anchor': side }, text);
 /* 한글 폭을 어림해 줄을 나눈다. 마지막 줄의 y를 돌려준다 */
 /* 한자와 가나. 폭을 1로 센다 */
 const CJK = /[\u3000-\u9fff\uf900-\ufaff\uff00-\uff60]/, LOCALE = document.documentElement.lang || 'ko';
@@ -298,7 +313,7 @@ const joined = (n, unit) => { const u = String(unit ?? ''), at = u.indexOf('#');
 const latin = c => /[fijlrtI'|!]/.test(c) ? .33 : /[.,:;()·~]/.test(c) ? .32 : c === '-' ? .45 : /[mwMW%]/.test(c) ? .88 : /[A-Z]/.test(c) ? .68 : /\d/.test(c) ? .64 : .6;
 const wide = (text, size) => [...String(text)].reduce((sum, c) => sum + (CJK.test(c) ? 1 : /[가-힣□○※]/.test(c) ? .88 : c === ' ' ? .24 : /^ko/.test(LOCALE) ? /[.,()·:~\-]/.test(c) ? .34 : /[A-Z%]/.test(c) ? .74 : .66 : latin(c)), 0) * size;
 const fold = (text, room, size) => pieces(text).reduce((rows, word) => { const last = rows.at(-1); if (last && wide(last + word, size) <= room) rows[rows.length - 1] = last + word; else rows.push(word.trimStart()); return rows; }, []);
-const para = (box, x, y, text, room, size = 18, look = '', side = 'start', gap = 1.45) => { const rows = fold(text, room, size); rows.forEach((r, i) => say(box, x, y + i * size * gap, r, size, look, side)); return y + (rows.length - 1) * size * gap; };
+const para = (box, x, y, text, room, size = 20, look = '', side = 'start', gap = 1.45) => { let rows = fold(text, room, size); /* 줄 수를 그대로 두고 폭을 좁혀 줄 길이를 고르게 맞춘다. 끝줄에 한 낱말만 남지 않는다 */ if (rows.length > 1) for (let cut = room - 4; cut > room * .5; cut -= 4) { const next = fold(text, cut, size); if (next.length > rows.length || next.some(r => wide(r, size) > cut)) break; rows = next; } rows.forEach((r, i) => say(box, x, y + i * size * gap, r, size, look, side)); return y + (rows.length - 1) * size * gap; };
 /* 자리에 맞춰 글자를 줄인다. 16보다 작아지지 않는다 */
 const snug = (text, room, size) => Math.max(16, Math.min(size, room / (wide(text, 1) || 1)));
 /* 나란한 이름은 가장 긴 것에 맞춰 같은 크기로 쓴다 */
@@ -340,7 +355,7 @@ draw('f-cover', 'cash', d => d.zero + ': ' + running(d.years.slice(0, d.coverYea
   const zero = y(0);
   sums.forEach((v, i) => { if (has(v)) pool(g, i * w, w, y(v), bed); });
   sums.forEach((v, i) => { if (!i || !has(v)) return; const a = y(v), b = y(sums[i - 1]), top = Math.min(a, b) - 34; flat(g, 'pier', i * w - 9, top, 18, bed - top); flat(g, 'door', i * w - 5, top, 10, Math.abs(a - b) + 60); });
-  rule(g, 'mark', 0, zero, 1600, zero);
+  rule(g, 'halo', 0, zero, 1600, zero); rule(g, 'mark', 0, zero, 1600, zero);
   sums.forEach((v, i) => { const x = i ? i * w + 30 : 80, dark = has(v) ? 'w' : ''; let t = Math.min(y(v) + 40, 836); if (i && zero > t - 24 && zero < t + 50) t = zero + 36; say(g, x, t, i ? years[i - 1].year + d.end : d.start, 20, dark); const big = i && v !== 0 ? amount(v, 1) : DATA.zero; say(g, x, t + 40, big, snug(big, i === sums.length - 1 ? w - 128 : w - 50, has(v) ? 34 : 26), dark + ' b'); });
   const zs = snug(d.zero, w - 205, 20); say(g, 80, zero - 58, d.zero, zs, 's b');
   const at = d.cross ? years.findIndex(r => r.year === d.cross.key) : -1; if (at >= 0 && has(sums[at + 1]) && zero - y(sums[at + 1]) > 105) say(g, (at + 1) * w + 30, Math.max(zero + 34, y(sums[at + 1]) + 128), d.cross.text, snug(d.cross.text, at === sums.length - 2 ? w - 110 : w - 50, 20), 'w');
@@ -349,16 +364,16 @@ draw('f-cover', 'cash', d => d.zero + ': ' + running(d.years.slice(0, d.coverYea
 
 draw('f-ask', 'ask', d => d.tanks.map(t => `${t[0]} ${amount(t[1])}`).join(', ') + '. ' + d.pass, (g, d) => {
   const n = d.tanks.length, w = 900 / n, top = 72, tall = 66, y = gauge(d.tanks.map(t => t[1]), top + tall + 12, 470), zero = y(0), ns = even(d.tanks.map(t => t[0]), w - 12, 22);
-  d.tanks.forEach(([name, v, note], i) => { const x = i * w + 8, r = w - 16, m = x + r / 2; raise(g, x, r, v, y, top, tall, won(v), { hot: name === d.key, size: 44 }); say(g, m, 512, name, ns, 'b', 'middle'); para(g, m, 542, note, w - 14, 17, 'm', 'middle', 1.3); });
+  d.tanks.forEach(([name, v, note], i) => { const x = i * w + 8, r = w - 16, m = x + r / 2; raise(g, x, r, v, y, top, tall, won(v), { hot: name === d.key, size: 44 }); say(g, m, 512, name, ns, 'b', 'middle'); para(g, m, 542, note, w - 14, 20, 'm', 'middle', 1.3); });
   const first = d.tanks.findIndex(t => t[1] > 0 && zero - y(t[1]) > 120); /* 첫 값에 높이 재는 자를 붙인다 */ if (first >= 0) { const v = d.tanks[first][1], x = first * w + 40, t = y(v) + 8, b = zero - 4; put(g, 'path', { class: 'gauge', d: `M${x - 9} ${t}h18M${x} ${t}V${b}M${x - 9} ${b}h18` }); para(g, x + 20, (t + b) / 2 - 4, d.scale, w - 78, snug(d.scale, (w - 78) * 1.8, 21), 'w b'); }
-  rule(g, 'bed', -7, zero, 907, zero); say(g, 0, 40, d.pass, 24, 'd b'); say(g, 900, 40, caption(DATA.unit), 17, 'm', 'end');
+  rule(g, 'bed', -7, zero, 907, zero); say(g, 0, 40, d.pass, 24, 'd b'); say(g, 900, 40, caption(DATA.unit), 20, 'm', 'end');
   say(g, 990, 40, d.title, 24, 'b'); const gap = 500 / d.gates.length;
   d.gates.forEach(([name, text], i) => { const t = 70 + i * gap; const up = fold(text, 360, 20).length > 2 ? 18 : 0; /* 설명이 세 줄이면 위로 올려 구분선을 비운다 */ lift(g, 1024, t + 18, t + gap - 34, 0, 34); say(g, 1080, t + gap / 2 - 18 - up, name, 30, 'b'); para(g, 1080, t + gap / 2 + 14 - up, text, 360, 20); rule(g, 'hair', 990, t + gap - 14, 1440, t + gap - 14); });
 });
 
 draw('f-gap', 'gap', d => d.rows.map(r => `${r[0]} ${d.us} ${won(r[1])}, ${d.them} ${won(r[2])}`).join(' / '), (g, d) => {
   const n = d.rows.length, w = 980 / n, bed = 520, y = gauge(d.rows.flatMap(r => [r[1], r[2]]), 128, bed), zero = y(0), one = level(d.rows.flatMap(r => [r[1], r[2]]));
-  flat(g, 'water', 0, 8, 22, 18); say(g, 32, 24, d.us, 18, 'b'); const x2 = 60 + wide(d.us, 18); flat(g, 'shoal', x2, 8, 22, 18); say(g, x2 + 32, 24, d.them, 18);
+  flat(g, 'water', 0, 8, 22, 18); say(g, 32, 24, d.us, 20, 'b'); const x2 = 60 + wide(d.us, 20); flat(g, 'shoal', x2, 8, 22, 18); say(g, x2 + 32, 24, d.them, 20);
   d.rows.forEach(([name, a, b], i) => { const x = i * w + 6, h = (w - 26) / 2, hot = name === d.key, m = x + h + 7;
     [[a, x, 'water', 'w b'], [b, x + h + 14, 'shoal', 'd b']].forEach(([v, px, look, ink]) => { if (v < 0) flat(g, look, px, zero, h, y(v) - zero); else pool(g, px, h, y(v), zero, look); const small = Math.abs(y(v) - zero) < 46; say(g, px + h / 2, small ? Math.min(y(v), zero) - 12 : v < 0 ? y(v) - 14 : y(v) + 36, one(v), snug(one(v), h - 4, 24), small ? 'b' : ink, 'middle'); });
     if (has(a) && has(b)) lift(g, m, Math.min(y(a), y(b)) - 14, zero, 0, 8); say(g, m, bed + 34, name, 19, hot ? 'b' : '', 'middle');
@@ -382,7 +397,7 @@ draw('f-proof', 'proof', d => d.items.map(r => `${r[0]}: ${has(r[2]) ? d.words[r
 draw('f-value', 'value', d => (d.start ? `${d.start.name} ${won(d.start.value)}, ` : '') + d.rows.map(r => `${r[0]} ${won(r[1], 1)}`).join(', ') + `, ${d.total} ${amount(d.start && !has(d.start.value) ? null : has(total(d.rows)) || d.start ? total(d.rows) + (d.start ? d.start.value : 0) : null)}`, (g, d) => {
   if (!d.start) { /* 항목마다 문 하나, 오른쪽에 합계. lead.count만큼을 진한 물로 강조한다 */
     const n = d.rows.length, W = 1070, w = W / n, bed = 452, top = 6, tall = 58, y = gauge(d.rows.map(r => r[1]), top + tall + 12, bed), zero = y(0), sum = total(d.rows), full = sum > 0 && d.rows.every(r => has(r[1])), lead = d.lead && d.lead.count < n ? d.lead.count : 0;
-    d.rows.forEach(([name, v, c], i) => { const x = i * w + 7, m = i * w + w / 2; raise(g, x, w - 14, v, y, top, tall, won(v), { size: 38, look: i < lead ? 'water' : 'shoal' }); say(g, m, bed + 36, name, snug(name, w - 8, 22), 'b', 'middle'); if (has(c)) { say(g, m, bed + 68, `${d.cost} ${won(c)}`, snug(`${d.cost} ${won(c)}`, w - 6, 17), 'm', 'middle'); if (has(v) && c) say(g, m, bed + 98, `${d.rate} ${(v / c * 100).toFixed(1)}%`, snug(`${d.rate} ${(v / c * 100).toFixed(1)}%`, w - 6, 19), '', 'middle'); } });
+    d.rows.forEach(([name, v, c], i) => { const x = i * w + 7, m = i * w + w / 2; raise(g, x, w - 14, v, y, top, tall, won(v), { size: 38, look: i < lead ? 'water' : 'shoal' }); say(g, m, bed + 36, name, snug(name, w - 8, 22), 'b', 'middle'); if (has(c)) { say(g, m, bed + 68, `${d.cost} ${won(c)}`, snug(`${d.cost} ${won(c)}`, w - 6, 20), 'm', 'middle'); if (has(v) && c) say(g, m, bed + 98, `${d.rate} ${(v / c * 100).toFixed(1)}%`, snug(`${d.rate} ${(v / c * 100).toFixed(1)}%`, w - 6, 20), '', 'middle'); } });
     rule(g, 'bed', 0, zero, W, zero); let t = 6; const block = (name, big, more, hot) => { rule(g, 'line', 1116, t, 1440, t); say(g, 1116, t + 36, name, snug(name, 320, 22), 'b'); say(g, 1116, t + 96, big, snug(big, 320, hot ? 60 : 44), hot ? 'd b' : 'b'); if (more) para(g, 1116, t + 134, more, 320, 20, 'm'); t += 194; };
     block(d.total, amount(sum), full ? d.net : ''); if (lead && full) { const part = total(d.rows.slice(0, lead)); block(d.lead.text, amount(part)); block(d.lead.share, Math.round(part / sum * 100) + '%', '', 1); }
     return; }
@@ -391,9 +406,9 @@ draw('f-value', 'value', d => (d.start ? `${d.start.name} ${won(d.start.value)},
   const cut = move > 0 && first >= move * 5 ? first - move : 0, edge = steps.flat().concat(first, all ?? 0).map(v => v - cut), y0 = gauge(edge, 70, bed), y = v => y0(v - cut), zero = cut ? bed : y(0), one = (x, v, name, note) => { if (!has(v)) { say(g, x + w / 2, zero - 18, DATA.none, snug(DATA.none, w - 8, 24), 'b', 'middle'); say(g, x + w / 2, bed + 36, name, snug(name, w - 8, 21), 'b', 'middle'); return; } if (v < 0) flat(g, 'door', x, zero, w, y(v) - zero); else pool(g, x, w, y(v), zero); say(g, x + w / 2, Math.min(y(v), zero) - 18, won(v), snug(won(v), w - 8, 40), 'd b', 'middle'); say(g, x + w / 2, bed + 36, name, snug(name, w - 8, 21), 'b', 'middle'); if (note && zero - y(v) > 130) para(g, x + w / 2, y(v) + 60, note, w - 40, 20, 'w', 'middle'); };
   let at = 0; if (d.start) { one(0, lost ? null : first, d.start.name); at = 1; }
   d.rows.forEach(([name, v, c], i) => { const x = (at + i) * w, m = x + w / 2, [was, now] = steps[i], down = v < 0; flat(g, 'shoal', x, y(Math.min(was, now)), w, Math.max(0, zero - y(Math.min(was, now)))); if (down) { put(g, 'rect', { class: 'mark', x: x + 6, y: y(was), width: w - 12, height: y(now) - y(was) }); rule(g, 'face', x, y(now), x + w, y(now)); } else pool(g, x, w, y(now), y(was));
-    say(g, m, y(Math.max(was, now)) - 18, won(v, 1), snug(won(v, 1), w - 8, has(v) ? 32 : 22), down ? 's b' : 'b', 'middle'); if (has(v) && i && !cut && !lost && zero - y(was) > 40) say(g, m, zero - 18, `${DATA.sum} ${won(now)}`, 18, 'd', 'middle');
-    say(g, m, bed + 36, name, snug(name, w - 8, 21), 'b', 'middle'); if (has(c)) { say(g, m, bed + 68, `${d.cost} ${won(c)}`, snug(`${d.cost} ${won(c)}`, w - 6, 17), 'm', 'middle'); if (has(v) && c) say(g, m, bed + 98, `${d.rate} ${(v / c * 100).toFixed(1)}%`, snug(`${d.rate} ${(v / c * 100).toFixed(1)}%`, w - 6, 19), '', 'middle'); } });
-  const paid = d.rows.filter(r => has(r[1])), cost = paid.length && paid.every(r => has(r[2])) ? paid.reduce((a, r) => a + r[2], 0) : null; one(1440 - w, all, d.total, d.net); if (cost) { say(g, 1440 - w / 2, bed + 68, `${d.cost} ${won(cost)}`, 17, 'm', 'middle'); say(g, 1440 - w / 2, bed + 98, `${d.rate} ${(add / cost * 100).toFixed(1)}%`, 19, '', 'middle'); }
+    say(g, m, y(Math.max(was, now)) - 18, won(v, 1), snug(won(v, 1), w - 8, has(v) ? 32 : 22), down ? 's b' : 'b', 'middle'); if (has(v) && i && !cut && !lost && zero - y(was) > 40) say(g, m, zero - 18, `${DATA.sum} ${won(now)}`, 20, 'd', 'middle');
+    say(g, m, bed + 36, name, snug(name, w - 8, 21), 'b', 'middle'); if (has(c)) { say(g, m, bed + 68, `${d.cost} ${won(c)}`, snug(`${d.cost} ${won(c)}`, w - 6, 20), 'm', 'middle'); if (has(v) && c) say(g, m, bed + 98, `${d.rate} ${(v / c * 100).toFixed(1)}%`, snug(`${d.rate} ${(v / c * 100).toFixed(1)}%`, w - 6, 20), '', 'middle'); } });
+  const paid = d.rows.filter(r => has(r[1])), cost = paid.length && paid.every(r => has(r[2])) ? paid.reduce((a, r) => a + r[2], 0) : null; one(1440 - w, all, d.total, d.net); if (cost) { say(g, 1440 - w / 2, bed + 68, `${d.cost} ${won(cost)}`, 17, 'm', 'middle'); say(g, 1440 - w / 2, bed + 98, `${d.rate} ${(add / cost * 100).toFixed(1)}%`, 20, '', 'middle'); }
   for (let i = 0; i < n; i++) { const s = steps[i - at], v = s ? Math.max(...s) : i ? all ?? 0 : first; pier(g, i * w, y(v) - 10, bed, 10); }
   rule(g, 'bed', 0, zero, 1440, zero); if (cut) { put(g, 'path', { class: 'line', d: 'M0 ' + (bed - 14) + Array.from({ length: 48 }, (_, i) => `q15 ${i % 2 ? 12 : -12} 30 0`).join('') }); say(g, 0, 24, `${d.cut} ${won(cut)}`, 17, 'm'); }
   if (d.lead && d.lead.count && !d.start && d.rows.length > d.lead.count && all > 0 && d.rows.every(r => has(r[1]))) { const part = total(d.rows.slice(0, d.lead.count)); say(g, 12, 40, `${d.lead.text} ${amount(part)}`, 24, 'd b'); say(g, 12, 70, `${d.lead.share} ${Math.round(part / all * 100)}%`, 20); }
@@ -405,33 +420,35 @@ draw('f-ready', 'ready', d => d.rows.map(r => `${r[0]} ${d.now} ${amount(r[2], 0
     flat(g, 'stone', x, y(full), r, bed - y(full)); if (has(now)) pool(g, x, r, y(now), bed);
     if (has(goal)) { rule(g, 'mark', x, y(goal), x + r, y(goal)); say(g, x + 10, Math.max(20, Math.min(bed - 6, y(goal) + (under ? -12 : 24))), `${d.goal} ${one(goal)}`, 19, under ? 's b' : 'w b'); }
     const gapText = lack > 0 ? `${joined(one(lack), d.unit)} ${d.short}` : d.done; if (lack === null) ; else if (lack > .45 * f) say(g, x + r / 2, y(now) - 18, gapText, snug(gapText, r - 16, hot ? 32 : 25), hot ? 's b' : 'b', 'middle'); else say(g, x + 14, y(Math.min(now, goal)) + 74, gapText, snug(gapText, r - 24, 20), 'w b');
-    say(g, x + 14, !has(now) ? bed - 20 : now < .7 * f ? Math.min(y(now), bed) - 54 : (under ? y(now) : y(goal) + 12) + 40, `${d.now} ${one(now)}`, snug(has(now) ? d.now + ' 0.0' : `${d.now} ${DATA.none}`, r - 24, has(now) ? 26 : 20), !has(now) || now < .7 * f ? 'b' : 'w b'); if (has(peer) && !slim && (!has(goal) || Math.abs(peer - goal) > .2 * f)) { rule(g, 'line', x + r - 26, y(peer), x + r, y(peer)); say(g, x + r - 32, y(peer) + 6, `${d.peer} ${one(peer)}`, 16, 'm', 'end'); }
-    pier(g, x, y(full), bed, 10); pier(g, x + r, y(full), bed, 10); say(g, x, bed + 40, name, snug(name, r + 10, 24), 'b'); para(g, x, bed + 72, note, r + 14, 18, 'm', 'start', 1.35); });
-  rule(g, 'bed', 0, bed, 1440, bed); say(g, 0, 32, d.note, 17, 'm');
+    say(g, x + 14, !has(now) ? bed - 20 : now < .7 * f ? Math.min(y(now), bed) - 54 : (under ? y(now) : y(goal) + 12) + 40, `${d.now} ${one(now)}`, snug(has(now) ? d.now + ' 0.0' : `${d.now} ${DATA.none}`, r - 24, has(now) ? 26 : 20), !has(now) || now < .7 * f ? 'b' : 'w b'); if (has(peer) && !slim && (!has(goal) || Math.abs(peer - goal) > .2 * f)) { rule(g, 'line', x + r - 26, y(peer), x + r, y(peer)); say(g, x + r - 32, y(peer) + 6, `${d.peer} ${one(peer)}`, 20, 'm', 'end'); }
+    pier(g, x, y(full), bed, 10); pier(g, x + r, y(full), bed, 10); say(g, x, bed + 40, name, snug(name, r + 10, 24), 'b'); para(g, x, bed + 72, note, r + 14, 20, 'm', 'start', 1.35); });
+  rule(g, 'bed', 0, bed, 1440, bed); say(g, 0, 32, d.note, 20, 'm');
 });
 
 draw('f-tasks', 'tasks', d => d.groups.map(s => `${s.name} ${s.rows.length}, ${amount(total(s.rows))}`).join(', '), (g, d) => {
   const rows = d.groups.flatMap(s => s.rows), all = total(rows), whole = all > 0 && rows.every(r => has(r[1])), one = level(rows.map(r => r[2])), sill = 56, w = (1440 - sill * (d.groups.length - 1)) / rows.length, bed = 430, top = 108, tall = 42, y = gauge(rows.map(r => r[1]), top + tall + 10, bed), zero = y(0); let x = 0;
   d.groups.forEach((s, k) => { const sum = total(s.rows), from = x, hot = s.name === d.key;
-    s.rows.forEach(([name, v, ease]) => { const m = x + w / 2; raise(g, x + 4, w - 8, v, y, top, tall, won(v), { size: 27, look: hot ? 'water' : 'shoal' }); if (has(ease) && zero - y(v) > 62) say(g, m, y(v) + 30, one(ease), 21, hot ? 'w b' : 'd b', 'middle'); para(g, m, bed + 32, name, w - 12, 17, '', 'middle', 1.35); x += w; });
-    rule(g, 'line', from + 4, 84, x - 4, 84); say(g, from + 4, 28, `${s.name} · ${s.gate}`, snug(`${s.name} · ${s.gate}`, x - from + 40, 19), 'b'); const t = amount(sum) + (whole ? `, ${Math.round(sum / all * 100)}%` : ''); say(g, from + 4, 66, t, snug(t, x - from + 30, hot ? 32 : 26), hot ? 'd b' : 'b');
+    s.rows.forEach(([name, v, ease]) => { const m = x + w / 2; raise(g, x + 4, w - 8, v, y, top, tall, won(v), { size: 27, look: hot ? 'water' : 'shoal' }); if (has(ease) && zero - y(v) > 62) say(g, m, y(v) + 30, one(ease), 21, hot ? 'w b' : 'd b', 'middle'); para(g, m, bed + 32, name, w - 8, 20, '', 'middle', 1.35); x += w; });
+    rule(g, 'line', from + 4, 84, x - 4, 84); say(g, from + 4, 28, `${s.name} · ${s.gate}`, snug(`${s.name} · ${s.gate}`, x - from + 40, 20), 'b'); const t = amount(sum) + (whole ? `, ${Math.round(sum / all * 100)}%` : ''); say(g, from + 4, 66, t, snug(t, x - from + 30, hot ? 32 : 26), hot ? 'd b' : 'b');
     if (k < d.groups.length - 1) { rule(g, 'line', x + sill / 2, 14, x + sill / 2, bed + 96); x += sill; } });
-  rule(g, 'bed', 0, zero, 1440, zero); say(g, 0, bed + 134, d.note, snug(d.note, 1440, 19), 'm');
+  rule(g, 'bed', 0, zero, 1440, zero); say(g, 0, bed + 134, d.note, snug(d.note, 1440, 20), 'm');
 });
 
 draw('f-stages', 'stages', d => d.rows.map(r => `${r.name}: ${r.when}, ${r.gate.join(', ')}, ${amount(r.value)}`).join(' / '), (g, d) => {
-  const n = d.rows.length, sill = Math.min(220, 660 / n), w = (1440 - sill * n) / n, bed = 474, all = d.rows.reduce((a, r) => a + Math.max(0, r.value), 0), y = gauge([all], 92, bed), tight = n > 4 ? 17 : 19; let x = 0, sum = 0, sure = true;
+  const n = d.rows.length, sill = Math.min(220, 660 / n), w = (1440 - sill * n) / n, bed = 474, all = d.rows.reduce((a, r) => a + Math.max(0, r.value), 0), y = gauge([all], 92, bed), tight = n > 4 ? 17 : 20; let x = 0, sum = 0, sure = true;
+  /* 투자액은 모든 물이 넉넉히 깊을 때만 물 안에 적는다. 하나라도 얕으면 모두 물 위의 누적 옆에 한 줄로 적는다 */
+  const roomy = d.rows.every(r => bed - y(Math.max(0, r.value)) > (wide(r.what, 16) <= w - 36 ? 110 : 130));
   d.rows.forEach(r => { const was = sum, m = x + sill * .92; sum += Math.max(0, r.value); sure = sure && has(r.value); const top = y(sum), deep = y(was) - top;
     flat(g, 'shoal', x, was ? y(was) : bed - 20, m - x, was ? bed - y(was) : 20); flat(g, 'shoal', m, y(was), x + sill + w - m, bed - y(was)); pool(g, m, x + sill + w - m, top, y(was)); lift(g, m, top - 14, bed, 0, 22);
     const deepGate = r.gate.reduce((a, s) => a + 27 + (fold(s, Math.max(100, sill * .92 - 30), tight).length - 1) * tight * 1.3, 13); /* 조건 글이 길면 아래 물에 닿지 않게 올린다 */ const t = Math.max(26, Math.min(y(was) - Math.max(92, deepGate), top + 6)), side = m - 30; say(g, side, t, r.when, snug(r.when, sill * .92 - 34, 21), 's b', 'end'); let low = t + 3; r.gate.forEach((s, k) => { low = para(g, side, low + 27, s, Math.max(100, sill * .92 - 30), tight, k ? '' : 'b', 'end', 1.3); });
-    const tx = m + 38, room = w - 36; if (sure) say(g, tx, top - 18, `${DATA.sum} ${won(sum)}`, 22, 'd b'); const shallow = deep < 48; say(g, tx, shallow ? top - (sure ? 48 : 18) : top + 36, `${r.name} ${won(r.value, 1)}`, snug(`${r.name} ${won(r.value, 1)}`, room, shallow ? 24 : 30), shallow ? 'b' : 'w b'); let ly = top + 64; if (deep > 74) { if (wide(r.what, 16) <= room) say(g, tx, ly, r.what, snug(r.what, room, 19), 'w'); else if (deep > 96) ly = para(g, tx, ly - 4, r.what, room, 16, 'w', 'start', 1.25); else say(g, tx, ly, r.what, Math.max(12, room / wide(r.what, 1)), 'w'); } const cost = `${d.add} ${won(r.invest)}`; if (deep > ly - top + 30) say(g, tx, ly + 26, cost, 19, 'w'); else { /* 물이 얕으면 투자를 물 위로 뺀다. 누적 글 옆에 자리가 없으면 한 줄 더 올린다 */ const past = sure ? wide(`${DATA.sum} ${won(sum)}`, 22) + 16 : room, beside = wide(cost, 17) <= room - past; say(g, tx + (beside ? past : 0), beside ? top - 18 : top - (shallow ? 78 : 48) + (sure ? 0 : 30 * !shallow), cost, 17, ''); }
+    const tx = m + 38, room = w - 36; if (sure) say(g, tx, top - 18, `${DATA.sum} ${won(sum)}`, 22, 'd b'); const shallow = deep < 48; say(g, tx, shallow ? top - (sure ? 48 : 18) : top + 36, `${r.name} ${won(r.value, 1)}`, snug(`${r.name} ${won(r.value, 1)}`, room, shallow ? 24 : 30), shallow ? 'b' : 'w b'); let ly = top + 64; if (deep > 74) { if (wide(r.what, 16) <= room) say(g, tx, ly, r.what, snug(r.what, room, 20), 'w'); else if (deep > 96) ly = para(g, tx, ly - 4, r.what, room, 16, 'w', 'start', 1.25); else say(g, tx, ly, r.what, Math.max(12, room / wide(r.what, 1)), 'w'); } const cost = `${d.add} ${won(r.invest)}`; if (roomy) say(g, tx, ly + 26, cost, 20, 'w'); else { /* 물이 얕으면 투자를 물 위로 뺀다. 누적 글 옆에 자리가 없으면 한 줄 더 올린다 */ const past = sure ? wide(`${DATA.sum} ${won(sum)}`, 22) + 16 : room, beside = wide(cost, 20) <= room - past; say(g, tx + (beside ? past : 0), beside ? top - 18 : top - (shallow ? 78 : 48) + (sure ? 0 : 30 * !shallow), cost, 20, 'b'); }
     x += sill + w; });
-  flat(g, 'door', 0, bed, 1440, 76); const t = `${d.base[0]} ${amount(d.base[1])}`; say(g, 24, bed + 47, t, 26, 'w b'); say(g, 60 + wide(t, 26), bed + 46, d.base[2], 19, 'w');
+  flat(g, 'door', 0, bed, 1440, 76); const t = `${d.base[0]} ${amount(d.base[1])}`; say(g, 24, bed + 47, t, 26, 'w b'); say(g, 60 + wide(t, 26), bed + 46, d.base[2], 20, 'w');
 });
 
 draw('f-team', 'team', d => `${d.head} ${amount(total(d.core), 0, d.unit)}, ${d.crew} ${amount(total(d.teams), 0, d.unit)}`, (g, d) => {
-  const core = total(d.core), crew = total(d.teams), W = 920, gap = 12, blank = 100, voids = list => list.filter(r => !(r[1] > 0)).length * blank, k = Math.min((W - voids(d.core)) / (core || 1), (W - gap * (d.teams.length - 1) - voids(d.teams)) / (crew || 1)), span = v => v > 0 ? v * k : blank, all = has(d.count) ? d.count : d.count === 'core' ? core : d.count === 'crew' ? crew : has(core) || has(crew) ? core + crew : null, tall = 128, t1 = 150, t2 = 392, card = (x, t, w, name, v, look, ink) => { const told = amount(v, 0, d.unit); if (v > 0) pool(g, x, w, t, t + tall, look); else { flat(g, 'stone', x + 2, t, w - 4, tall); ink = ''; } say(g, x + 12, t + 48, told, snug(told, w - 16, 28), ink + ' b'); para(g, x + 12, t + 80, name, w - 16, 18, ink, 'start', 1.3); };
-  flat(g, 'door', 0, 4, W, 74); say(g, 22, 34, d.board[0], 21, 'w b'); say(g, 22, 62, d.board[1], 18, 'w');
+  const core = total(d.core), crew = total(d.teams), W = 920, gap = 12, blank = 100, voids = list => list.filter(r => !(r[1] > 0)).length * blank, k = Math.min((W - voids(d.core)) / (core || 1), (W - gap * (d.teams.length - 1) - voids(d.teams)) / (crew || 1)), span = v => v > 0 ? v * k : blank, all = has(d.count) ? d.count : d.count === 'core' ? core : d.count === 'crew' ? crew : has(core) || has(crew) ? core + crew : null, tall = 128, t1 = 150, t2 = 392, card = (x, t, w, name, v, look, ink) => { const told = amount(v, 0, d.unit); if (v > 0) pool(g, x, w, t, t + tall, look); else { flat(g, 'stone', x + 2, t, w - 4, tall); ink = ''; } say(g, x + 12, t + 48, told, snug(told, w - 16, 28), ink + ' b'); para(g, x + 12, t + 80, name, w - 16, 20, ink, 'start', 1.3); };
+  flat(g, 'door', 0, 4, W, 74); say(g, 22, 34, d.board[0], 21, 'w b'); say(g, 22, 62, d.board[1], 20, 'w');
   say(g, 0, t1 - 18, `${d.head} ${amount(core, 0, d.unit)}`, 26, 'b'); let x = 0;
   d.core.forEach(([name, v], i) => { card(x, t1, span(v), name, v, 'water', 'w'); if (i) flat(g, 'card', x - 1, t1, 2, tall); x += span(v); }); const edge = x;
   x = 0; d.teams.forEach(([name, v]) => { const w = span(v), m = x + w / 2; if (m + 14 < edge) { flat(g, 'shoal', m - 14, t1 + tall, 28, t2 - t1 - tall); lift(g, m, t1 + tall + 34, t1 + tall + 82, 1, 28); } card(x, t2, w, name, v, 'shoal', 'd'); x += w + gap; });
@@ -444,12 +461,12 @@ draw('f-cash', 'cash', d => running(d.years).map((v, i) => `${d.years[i].year} $
   const sums = running(d.years), n = d.years.length, left = Math.max(130, Math.min(220, wide(d.zero, 16) + 26)), w = (1440 - left) / n, bed = 440, y = gauge(sums, 44, bed - 34), zero = y(0);
   sums.forEach((v, i) => { const x = left + i * w; if (has(v)) pool(g, x, w, y(v), bed); say(g, x + w / 2, Math.min(y(v), zero) - 16, won(v, 1), snug(won(v, 1), w - 28, has(v) ? 34 : 22), v < 0 ? 's b' : 'd b', 'middle'); });
   sums.forEach((v, i) => { if (!has(v)) return; const was = i ? sums[i - 1] : 0, top = Math.min(y(v), y(was)) - 16, x = left + i * w; pier(g, x, top, bed, 12); flat(g, 'door', x - 4, top, 8, Math.abs(y(v) - y(was)) + 34); });
-  rule(g, 'mark', 0, zero, 1440, zero); const line = fold(d.zero, left - 20, 16); if (line.length > 1) line.forEach((t, i) => say(g, 0, zero - 14 - (line.length - 1 - i) * 20, t, 16, 's b')); else say(g, 0, zero - 14, d.zero, snug(d.zero, left - 26, 19), 's b'); say(g, 0, zero + 28, DATA.zero, 19, 's b');
-  const at = d.cross ? d.years.findIndex(r => r.year === d.cross.key) : -1; if (at >= 0 && has(sums[at]) && zero - y(sums[at]) > 74) { const m = left + (at + .5) * w; say(g, m, y(sums[at]) + 36, d.cross.text, snug(d.cross.text, w - 16, 20), 'w b', 'middle'); say(g, m, y(sums[at]) + 62, d.cross.note, snug(d.cross.note, w - 16, 18), 'w', 'middle'); }
+  rule(g, 'halo', left, zero, 1440, zero); rule(g, 'mark', 0, zero, 1440, zero); const line = fold(d.zero, left - 20, 16); if (line.length > 1) line.forEach((t, i) => say(g, 0, zero - 14 - (line.length - 1 - i) * 20, t, 16, 's b')); else say(g, 0, zero - 14, d.zero, snug(d.zero, left - 26, 20), 's b'); say(g, 0, zero + 28, DATA.zero, 20, 's b');
+  const at = d.cross ? d.years.findIndex(r => r.year === d.cross.key) : -1; if (at >= 0 && has(sums[at]) && zero - y(sums[at]) > 74) { const m = left + (at + .5) * w; say(g, m, y(sums[at]) + 36, d.cross.text, snug(d.cross.text, w - 16, 20), 'w b', 'middle'); say(g, m, y(sums[at]) + 62, d.cross.note, snug(d.cross.note, w - 16, 20), 'w', 'middle'); }
   rule(g, 'bed', 0, bed, 1440, bed); d.rows.forEach((t, k) => say(g, 0, bed + 68 + k * 32, t, 18, k === 2 ? 'b' : 'm'));
   d.years.forEach((r, i) => { const m = left + (i + .5) * w; say(g, m, bed + 34, r.year, 20, 'b', 'middle'); [won(r.into), won(has(r.out) ? -r.out : null), won(flow(r), 1)].forEach((t, k) => say(g, m, bed + 68 + k * 32, t, 19, k === 2 ? 'b' : '', 'middle')); });
   /* 왼쪽 칸의 물이 낮을 때만 위쪽 빈자리에 요약 숫자를 얹는다 */
-  const facts = (d.facts || []).slice(0, 3), roof = 42 + facts.length * 56; if (sums.every((v, i) => left + i * w > 600 || Math.min(y(v), zero) - 54 > roof)) { const fx = Math.max(200, ...facts.map(f => wide(f[0], 30) + 24)); facts.forEach(([big, text], i) => { say(g, 0, 42 + i * 56, big, 30, 'b'); say(g, fx, 40 + i * 56, text, 18); }); }
+  const facts = (d.facts || []).slice(0, 3), roof = 42 + facts.length * 56; if (sums.every((v, i) => left + i * w > 600 || Math.min(y(v), zero) - 54 > roof)) { const fx = Math.max(200, ...facts.map(f => wide(f[0], 30) + 24)); facts.forEach(([big, text], i) => { say(g, 0, 42 + i * 56, big, 30, 'b'); say(g, fx, 40 + i * 56, text, 20); }); }
 });
 
 draw('f-stress', 'stress', d => `${d.baseName} ${won(d.base)}. ` + d.rows.map(r => `${r[0]}(${r[1]}) ${won(r[2])}`).join(', '), (g, d) => {
@@ -457,21 +474,21 @@ draw('f-stress', 'stress', d => `${d.baseName} ${won(d.base)}. ` + d.rows.map(r 
   d.rows.forEach(([name, note, low, high], i) => { const x = left + i * w + 10, r = w - 20, m = x + r / 2;
     flat(g, 'stone', x, 20, r, zero - 20); if (has(high)) { const t = low < 0 ? Math.min(y(high) - 12, zero - 92) : y(high) - 12; flat(g, 'shoal', x, y(high), r, zero - y(high)); rule(g, 'line', x, y(high), x + r, y(high)); say(g, m, has(d.base) && t > b - 26 && t < b + 20 ? b - 16 : t, won(high), 21, 'd b', 'middle'); }
     if (!has(low)) say(g, m, zero - 20, DATA.none, 22, 'b', 'middle'); else if (low < 0) { flat(g, 'door', x, zero, r, y(low) - zero); say(g, m, zero - 52, won(low), 36, 's b', 'middle'); say(g, m, zero - 20, d.alarm, 20, 's b', 'middle'); } else { pool(g, x, r, y(low), zero); if (zero - y(low) > 70) say(g, m, y(low) + 44, won(low), snug(won(low), r - 8, 32), 'w b', 'middle'); else { const t = y(low) - 16; say(g, m, has(d.base) && b > t - 34 && b < t + 8 ? b - 12 : t, won(low), 36, 'b', 'middle'); } }
-    pier(g, x, 20, zero, 8); pier(g, x + r, 20, zero, 8); say(g, m, 468, name, snug(name, r + 14, 21), 'b', 'middle'); para(g, m, 498, note, r + 6, 18, 'm', 'middle', 1.3); });
-  if (has(d.base)) { rule(g, 'mark', 0, b, 1440, b); say(g, 0, b - 12, d.baseName, 19, 's b'); say(g, 0, b + 30, won(d.base), 24, 's b'); } rule(g, 'bed', left, zero, 1440, zero); say(g, 0, 566, d.note, 20, 'b');
+    pier(g, x, 20, zero, 8); pier(g, x + r, 20, zero, 8); say(g, m, 468, name, snug(name, r + 14, 21), 'b', 'middle'); para(g, m, 498, note, r + 6, 20, 'm', 'middle', 1.3); });
+  if (has(d.base)) { rule(g, 'halo', left, b, 1440, b); rule(g, 'mark', 0, b, 1440, b); say(g, 0, b - 12, d.baseName, 20, 's b'); say(g, 0, b + 30, won(d.base), 24, 's b'); } rule(g, 'bed', left, zero, 1440, zero); say(g, 0, 566, d.note, 20, 'b');
 });
 
 draw('f-plan', 'plan', d => d.gates.map(r => `${r[1]}: ${r[2].join(', ')}`).join(' / '), (g, d) => {
   /* 시점이 없는 점검은 자리를 정할 수 없어 그리지 않는다 */
-  const gates = d.gates.filter(r => has(r[0])), months = d.months || Math.max(1, ...gates.map(r => r[0]), ...d.rows.flatMap(r => r[1].map(s => s[1] || 0))), left = 190, k = (1440 - left - 14) / months, n = d.rows.length, top = 44, h = Math.min(62, 378 / n), end = top + n * h, part = months / d.quarters.length, size = h < 48 ? 16 : 18, ns = even(d.rows.map(r => r[0]), left - 10, 20);
-  d.quarters.forEach((t, i) => { const x = left + i * part * k; say(g, x + 6, 24, t, snug(t, part * k - 8, 18), 'b'); rule(g, 'hair', x, 34, x, end); });
+  const gates = d.gates.filter(r => has(r[0])), months = d.months || Math.max(1, ...gates.map(r => r[0]), ...d.rows.flatMap(r => r[1].map(s => s[1] || 0))), left = 190, k = (1440 - left - 14) / months, n = d.rows.length, top = 44, h = Math.min(62, 378 / n), end = top + n * h, part = months / d.quarters.length, size = h < 48 ? 16 : 20, ns = even(d.rows.map(r => r[0]), left - 10, 20);
+  d.quarters.forEach((t, i) => { const x = left + i * part * k; say(g, x + 6, 24, t, snug(t, part * k - 8, 20), 'b'); rule(g, 'hair', x, 34, x, end); });
   d.rows.forEach(([name, runs], i) => { const y = top + i * h, pad = h / 6; const open = runs.some(r => !has(r[0]) || !has(r[1])); say(g, 0, y + h / 2 + (open ? -2 : 7), name, ns, 'b'); if (open) say(g, 0, y + h / 2 + 17, `${runs.filter(r => !has(r[0]) || !has(r[1])).map(r => r[2])[0]} ${DATA.none}`, 16, 'm'); rule(g, 'hair', 0, y, 1440, y); runs.forEach(([a, b, text, deep]) => { if (!has(a) || !has(b)) return; const x = left + a * k + 1, w = (b - a) * k - 2; flat(g, deep ? 'water' : 'shoal', x, y + pad, w, h - pad * 2); if (deep === 1) flat(g, 'shoal', x, y + h - pad - 6, w, 6); const cuts = [a, ...gates.map(r => r[0]).filter(m => m > a && m < b), b], spot = cuts.findIndex((m, j) => j < cuts.length - 1 && (cuts[j + 1] - m) * k > wide(text, size) + 26); if (spot >= 0) { say(g, left + cuts[spot] * k + 14, y + h / 2 + 5, text, size, deep ? 'w b' : 'd'); return; }
       /* 막대 안에 한 줄로 들어가지 않으면 오른쪽 빈자리, 줄인 글자, 두 줄 순서로 자리를 찾는다 */
       const next = Math.min(1440, ...runs.filter(r => r[0] >= b && r[2] !== text).map(r => left + r[0] * k)), wall = Math.min(next, ...gates.map(r => left + r[0] * k - 6).filter(q => q > x + w + 12)), long = cuts.slice(1).map((m, j) => [(m - cuts[j]) * k, cuts[j]]).sort((p, q) => q[0] - p[0])[0], fit = (long[0] - 22) / wide(text, 1);
       if (x + w + 12 + wide(text, size) <= wall) say(g, x + w + 12, y + h / 2 + 5, text, size, 'd'); else if (fit >= 16) say(g, left + long[1] * k + 10, y + h / 2 + 5, text, Math.min(size, fit), deep ? 'w b' : 'd'); else { const rows = fold(text, long[0] - 18, 16); rows.slice(0, 2).forEach((q, j) => say(g, left + long[1] * k + 10, y + h / 2 + (rows.length > 1 ? (deep === 1 ? -7 : -4) + j * 17 : 5), q, 16, deep ? 'w b' : 'd')); } }); });
   rule(g, 'hair', 0, end, 1440, end); let from = left;
-  gates.forEach(([m, when, list]) => { const x = left + m * k, room = Math.min(x - from - 24, 400); flat(g, 'door', x - 5, 34, 10, end - 14); rule(g, 'line', x - 5, end + 20, x - room, end + 20); say(g, x - 14, end + 54, when, snug(when, room, 24), 's b', 'end'); list.forEach((t, j) => say(g, x - 14, end + 84 + j * 28, t, snug(t, room, 19), '', 'end')); from = x; });
-  d.note.forEach((t, i) => say(g, 0, end + 54 + i * 29, t, i ? 18 : 20, i ? 'm' : 'b'));
+  gates.forEach(([m, when, list]) => { const x = left + m * k, room = Math.min(x - from - 24, 400); flat(g, 'door', x - 5, 34, 10, end - 14); rule(g, 'line', x - 5, end + 20, x - room, end + 20); say(g, x - 14, end + 54, when, snug(when, room, 24), 's b', 'end'); list.forEach((t, j) => say(g, x - 14, end + 84 + j * 28, t, snug(t, room, 20), '', 'end')); from = x; });
+  d.note.forEach((t, i) => say(g, 0, end + 54 + i * 29, t, 20, i ? 'm' : 'b'));
 });
 
 draw('f-close', 'close', d => d.gates.map(r => `${r[0]}: ${r[1]}, ${r[3]}`).join(' / '), (g, d) => {
@@ -480,7 +497,7 @@ draw('f-close', 'close', d => d.gates.map(r => `${r[0]}: ${r[1]}, ${r[3]}`).join
     say(g, x + 40, top + 68, name, 44, 'b'); const y = para(g, x + 40, top + 114, ask, r - 70, 24, 'd b', 'start', 1.3); para(g, x + 40, y + 44, how, r - 80, 20); rule(g, 'line', x + 40, top + 290, x + r - 40, top + 290); say(g, x + 40, top + 324, first, fs, 'b'); });
   rule(g, 'face', 0, 652, 1600, 652); const f = 1440 / d.facts.length;
   d.facts.forEach(([name, v], i) => { say(g, 80 + i * f, 716, name, 20, 'w'); say(g, 80 + i * f, 754, v, snug(v, f - 20, 27), 'w b'); });
-  boat(g, 1550, 643, .75); say(g, 80, 838, d.note, 16, 'w');
+  boat(g, 1550, 643, .75); say(g, 80, 838, d.note, 17, 'w');
 });
 /* 마지막 손질. 도형이 글자를 덮으면 글자를 위로 올리고, 선이 글자를 지나가면 바탕색 판을 깔고, 바탕과 글자색이 비슷하면 그림에 쓴 색 가운데 가장 잘 보이는 색으로 바꾼다. 문제가 없는 글자는 건드리지 않는다 */
 const settle = svg => {
@@ -829,8 +846,36 @@ settleAll(); /* 웹폰트가 늦게 오면 글자 폭이 달라지므로 한 번
   }
   W.addEventListener('load', function () { setTimeout(name, 0); });
   /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  /* 두 줄이 된 제목은 줄이기 전에 먼저 위의 빈 곳으로 올린다. 위에 다른 글자가 있으면 거기까지만 올린다. */
+  function lift(s, h, S, first) {
+    if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+    var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+      r.selectNodeContents(w.currentNode);
+      var b = r.getBoundingClientRect();
+      if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+    }
+    var up = Math.min(box(h).top - top, S.width * 0.024);
+    if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+  }
+  function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+  /* 두 줄 제목에 밀린 부제나 제목 자신이 다른 글자와 겹치는지 본다. */
+  function hits(s, h) {
+    var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+    if (u && u.textContent.trim()) a.push(box(u));
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+    }
+    return false;
+  }
+  function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
   function fitTitles() {
-    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    var low = 1, all = [];
     slides().forEach(function (s) {
       if (s.hasAttribute('data-hd-skip')) return;
       var h = s.querySelector('[data-hd="title"]');
@@ -839,21 +884,30 @@ settleAll(); /* 웹폰트가 늦게 오면 글자 폭이 달라지므로 한 번
         return e && e.getClientRects().length && e.textContent.trim();
       })[0];
       var S = s.getBoundingClientRect(), W = S.width;
-      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      ['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
       var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
       function bad() {
         var b = box(h);
         if (b.right > S.right - pad + 2) return true;
+        if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+        if (b.height > first.height * 1.5 && hits(s, h)) return true;
         return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
       }
       if (!bad()) return;
       var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
       h.style.whiteSpace = 'normal';
       h.style.lineHeight = '1.2';
+      h.style.setProperty('text-wrap', 'balance');
       h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      if (bad()) h.style.lineHeight = '1.14';
+      if (bad()) lift(s, h, S, first);
       while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (k < 1) low = Math.min(low, k);
     });
+    /* 한 장이라도 줄었으면 크기가 같던 본문 제목을 모두 같은 크기로 맞춘다. */
+    if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
   }
   function tidy() { try { fitTitles(); name(); } catch (e) {} }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

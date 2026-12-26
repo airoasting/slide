@@ -11,17 +11,24 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 새로 짠 장에서는 덱의 본문 잉크색을 쓴다. 부록 A에 이미 있는 헤더는 색, 굵기, 간격을 그대로 쓴다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
-10. 주석, 출처, 각주는 1600×900 기준 14px 이상으로 하고(부록 A의 크기를 그대로 쓴다. 굵기 400, 보조 회색), 그 밖의 읽는 글자는 라벨과 눈금까지 16px 이상이다. 자리가 모자라면 글자를 줄이지 말고 문구를 덜어 낸다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
-11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A에 나오는 회사와 부서 이름은 모두 지어낸 견본이므로 결과물에 남기지 않는다. `<title>`, 그림의 `aria-label`, 스크립트 안의 글자까지 찾아 바꾼다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
-12. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가상 데이터임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.
-13. 사용자가 주제를 하나라도 주면 되묻지 말고 첫 답에서 완성된 HTML을 낸다. 본문의 "모호하면 한 번 되묻는다", "자료를 먼저 요청한다", "이런 발표에는 이 템플릿을 고르지 않는다"보다 이 규칙이 앞선다. 주제가 템플릿의 원래 쓰임과 다르거나 숫자가 적어도, 받은 내용으로 채울 수 있는 레이아웃을 골라 만들고 맞지 않는 장과 그 스크립트는 뺀다. 장은 `<section>`을 지워서 뺀다. 그 장의 그리기 함수는 그릴 자리가 없으면 스스로 건너뛰므로 그대로 두어도 된다. 함수를 지울 때는 그것을 부르는 줄도 함께 지우고, 다른 장이 함께 쓰는 함수인지 먼저 확인한다. 사용자가 숫자를 하나도 주지 않고 주제만 주었으면 가상 데이터로 끝까지 채우고, 표지와 출처 줄에 가상 데이터라고 적는다. 숫자를 일부라도 주었으면 주지 않은 숫자는 지어내지 않고 빼거나 "확인 필요"로 적는다. 본문이 다르게 말해도 이 기준을 따른다. 장수가 없으면 내용에 맞게 정한다. 더 받으면 좋은 자료는 HTML 뒤에 세 줄 안으로 적는다.
+10. 주석, 출처, 각주는 1600×900 기준 17px로 하고(부록 A의 크기를 그대로 쓴다. 굵기 400, 보조 회색), 그 밖의 읽는 글자는 라벨과 눈금까지 16px 이상이다. 자리가 모자라면 글자를 줄이지 말고 문구를 덜어 낸다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
+11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A에 나오는 회사와 부서 이름은 모두 지어낸 견본이므로 결과물에 남기지 않는다. `<title>`, 그림의 `aria-label`, 스크립트 안의 글자까지 찾아 바꾼다. 사용자가 자료를 주면서 회사 이름만 빠뜨렸으면 그 요소를 지우고, 주제만 주었을 때는 가상의 이름을 정해 넣는다. 본문에 이와 다른 말이 있어도 이 규칙을 따른다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
+12. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가안임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.
+13. 사용자가 주제를 하나라도 주면 되묻지 말고 첫 답에서 완성된 HTML을 낸다. 본문의 "모호하면 한 번 되묻는다", "자료를 먼저 요청한다", "이런 발표에는 이 템플릿을 고르지 않는다"보다 이 규칙이 앞선다. 주제가 템플릿의 원래 쓰임과 다르거나 숫자가 적어도, 받은 내용으로 채울 수 있는 레이아웃을 골라 만들고 맞지 않는 장과 그 스크립트는 뺀다. 장은 `<section>`을 지워서 뺀다. 그 장의 그리기 함수는 그릴 자리가 없으면 스스로 건너뛰므로 그대로 두어도 된다. 함수를 지울 때는 그것을 부르는 줄도 함께 지우고, 다른 장이 함께 쓰는 함수인지 먼저 확인한다. 사용자가 숫자를 하나도 주지 않고 주제만 주었으면 가안으로 끝까지 채우고, 표지와 출처 줄에 가안이라고 적는다. 숫자를 일부라도 주었으면 주지 않은 숫자는 지어내지 않고 빼거나 "확인 필요"로 적는다. 본문이 다르게 말해도 이 기준을 따른다. 장수가 없으면 내용에 맞게 정한다. 더 받으면 좋은 자료는 HTML 뒤에 세 줄 안으로 적는다.
 14. 결과를 한 번에 낼 분량이 걱정되면 쓰지 않는 슬라이드의 HTML은 뺀다. `<style>`과 스크립트는 줄이거나 "나머지는 같음"이라고 생략하지 않는다. 예외는 뺀 장에만 쓰던 그리기 함수, 그 호출, 쓰지 않는 `DATA` 항목이고, 이것은 분량을 줄이려고 함께 지울 수 있다. 여러 장이 함께 쓰는 함수는 남긴다. 답이 중간에 끊겨 이어 쓸 때는 앞 답의 마지막 글자 바로 다음 글자부터 쓴다. 이미 쓴 글자를 한 글자도 되풀이하지 않고, 인사말이나 코드 블록 표시도 새로 붙이지 않는다. 앞뒤 답을 그대로 이어 붙였을 때 한 파일이 되어야 한다. 파일을 다룰 수 있는 환경이면 부록 A를 파일로 저장한 뒤 고친다.
-15. 덱의 언어는 사용자가 말한 언어를 따르고, 말하지 않았으면 사용자가 내용을 쓴 언어를 따른다. 이 문서가 한국어라는 까닭으로 한국어 덱을 내지 않는다. HTML 앞뒤의 설명도 같은 언어로 쓴다. 한국어가 아니면 다음을 지킨다. (가) 보이는 글을 모두 그 언어로 쓰고 `<html lang>`을 바꾼다. 스크립트가 만드는 조사, 날짜, 단위, 낱말(예: "부터", "개", "억 원", "목표")과 `<title>`, `aria-label`까지 바꾸고, 다 만든 뒤 한글이 한 글자라도 남았는지 찾아본다. 조사를 붙이는 함수는 빈 글자를 내게 한다. 그리기 함수 안에 박힌 `%p`는 영어 pp, 일본어 ポイント로 바꾼다. 코드가 값과 단위를 붙여 쓰므로 영어 단위는 앞에 빈칸을 넣어 적는다(" min"). 조작 바의 말은 영어, 일본어, 중국어면 공용 코드가 바꾸므로 고치지 않는다. (나) `~함`·`~임`과 합니다체 규칙은 적용하지 않는다. 영어 헤드라인은 주어와 동사가 있는 짧은 문장(sentence case, 마침표 없음)으로, 일본어 보고서의 헤드라인은 체언이나 「〜した」「〜する」로 끝내고, 말하는 덱은 「です・ます」로 쓴다. (다) Pretendard에는 한자가 없다. `<html lang="ja">`나 `<html lang="zh-CN">`으로 바꾸면 공용 코드(`sl-lang`)가 글꼴, 줄바꿈, 조작 바의 말을 그 언어로 바꾼다. 일본어면 `<head>`에 `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap">`를, 중국어 간체면 `Noto+Sans+SC`로 같은 줄을 더한다. 영어는 Pretendard를 그대로 쓴다. 일본어 문장부호는 "、。（）：・〜"를 쓰고, 주와 출처는 「注：」「出典：」으로 적는다. Pretendard 하나만 쓰라는 규칙과 스크립트를 그대로 두라는 규칙보다 이 항목이 앞선다. (라) 사용자가 준 통화와 값을 지킨다. 환산을 청하지 않으면 통화를 바꾸지 않는다. 단위 이름을 바꾸면 값도 다시 계산한다(1,200억 원은 KRW 120 billion, 1,200億ウォン. 3만 명은 30,000 people). 그림의 한 칸 값, 눈금, 최댓값도 새 단위에 맞춘다. 통화 기호는 값 앞에, 음수 부호 뒤에 붙인다(-$3.3M). 단위를 뒤에만 붙이는 함수는 앞말도 받게 고치고, 고치기 어려우면 단위를 비우고 부제에 "USD million"처럼 적는다. 백만을 m 하나로 줄이면 미터로 읽히므로 £110M처럼 쓴다. 숫자 옆 단위가 길면 이름 쪽으로 옮긴다. (마) 영어는 한국어보다 길다. 헤드라인은 60자 안팎, 이름표는 두세 낱말로 줄이고, 넘치면 글자를 작게 하지 말고 문구를 줄인다. 한 글자씩 세로로 쌓거나 낱말 중간에서 끊지 않는다. 항목 이름은 짧게 쓰고 정식 이름은 주석에 적는다. 코드가 항목 이름을 이어 만드는 헤드라인도 60자 안팎인지 보고, 넘으면 직접 쓴 짧은 문장으로 바꾼다. 일본어의 숫자와 단위(6か月, 180万円)는 `white-space: nowrap`으로 묶는다. 화면을 볼 수 있으면 장마다 찍어 겹침과 잘림을 확인하고 고친 뒤에 낸다. 볼 수 없으면 가장 긴 이름표와 헤드라인을 먼저 줄인다.
-16. 글자를 크게 해 달라고 하면 화면을 통째로 확대하지 않는다. 한 장의 항목 수를 절반으로 줄여 장을 나누고, 본문 24px 이상, 이름표와 표 20px 이상, 주석 16px 이상(1600×900 기준)으로 키운다. 그림 안 글자를 키우면 이름표가 이웃과 겹치지 않는지 다시 본다.
-17. 스크립트를 새로 더할 때는 전체를 `(() => { ... })()` 안에 넣는다. 바깥에 `const top`, `name`, `status`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.
-18. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
+15. 덱의 언어는 사용자가 말한 언어를 따르고, 말하지 않았으면 사용자가 내용을 쓴 언어를 따른다. 이 문서가 한국어라는 까닭으로 한국어 덱을 내지 않는다. HTML 앞뒤의 설명도 같은 언어로 쓴다. 한국어가 아니면 다음을 지킨다.
+   - 보이는 글을 모두 그 언어로 쓰고 `<html lang>`을 바꾼다. 스크립트가 만드는 조사, 날짜, 단위, 낱말(예: "부터", "개", "억 원", "목표")과 `<title>`, `aria-label`까지 바꾸고, 다 만든 뒤 한글이 한 글자라도 남았는지 찾아본다. 조사를 붙이는 함수는 빈 글자를 내게 한다. 그리기 함수 안에 박힌 `%p`는 영어 pp, 일본어 ポイント, 중국어 个百分点으로 바꾼다. 코드가 값과 단위를 붙여 쓰므로 영어 단위는 앞에 빈칸을 넣어 적는다(" min"). 조작 바의 말은 영어, 일본어, 중국어면 공용 코드가 바꾸므로 고치지 않는다.
+   - `~함`·`~임`과 합니다체 규칙은 적용하지 않는다. 영어 헤드라인은 주어와 동사가 있는 짧은 문장(sentence case, 마침표 없음)으로, 일본어 보고서의 헤드라인은 체언이나 「〜した」「〜する」로 끝내고, 말하는 덱은 「です・ます」로 쓴다. 중국어 헤드라인은 주어와 동사가 있는 단정문으로 쓰고 끝에 마침표를 찍지 않으며 28자 안팎으로 맞춘다.
+   - Pretendard에는 한자가 없다. `<html lang="ja">`나 `<html lang="zh-CN">`으로 바꾸면 공용 코드(`sl-lang`)가 글꼴, 줄바꿈, 조작 바의 말을 그 언어로 바꾼다. 일본어면 `<head>`에 `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap">`를, 중국어 간체면 `Noto+Sans+SC`로 같은 줄을 더한다. 영어는 Pretendard를 그대로 쓴다. 일본어 문장부호는 "、。（）：・〜"를 쓰고, 주와 출처는 「注：」「出典：」으로 적는다. 중국어 간체는 "，。（）：、"를 쓰고 「注：」「来源：」으로 적는다. 그리기 함수 안에 박힌 반각 쉼표와 괄호도 전각으로 바꾼다. Pretendard 하나만 쓰라는 규칙과 스크립트를 그대로 두라는 규칙보다 이 항목이 앞선다.
+   - 사용자가 준 통화와 값을 지킨다. 환산을 청하지 않으면 통화를 바꾸지 않는다. 단위 이름을 바꾸면 값도 다시 계산한다(1,200억 원은 KRW 120 billion, 1,200億ウォン, 1,200亿韩元. 억은 중국어 亿, 만은 万이다. 3만 명은 30,000 people). 그림의 한 칸 값, 눈금, 최댓값도 새 단위에 맞춘다. 통화 기호는 값 앞에, 음수 부호 뒤에 붙인다(-$3.3M). 단위를 뒤에만 붙이는 함수는 앞말도 받게 고치고, 고치기 어려우면 단위를 비우고 부제에 "USD million"처럼 적는다. 백만을 m 하나로 줄이면 미터로 읽히므로 £110M처럼 쓴다. 숫자 옆 단위가 길면 이름 쪽으로 옮긴다.
+   - 영어는 한국어보다 길다. 헤드라인은 65자 안으로 써야 원래 크기의 한 줄에 들어간다. 사용자가 더 긴 제목을 원하면 두 줄까지 쓰며, 공용 코드가 두 줄로 접고 모든 장의 제목 크기를 하나로 맞춘다. 이름표는 두세 낱말로 줄이고, 넘치면 글자를 작게 하지 말고 문구를 줄인다. 한 글자씩 세로로 쌓거나 낱말 중간에서 끊지 않는다. 항목 이름은 짧게 쓰고 정식 이름은 주석에 적는다. 코드가 항목 이름을 이어 만드는 헤드라인도 60자 안팎인지 보고, 넘으면 직접 쓴 짧은 문장으로 바꾼다. 일본어와 중국어의 숫자와 단위(6か月, 180万円, 45亿元)는 `white-space: nowrap`으로 묶는다. 화면을 볼 수 있으면 장마다 찍어 겹침과 잘림을 확인하고 고친 뒤에 낸다. 볼 수 없으면 가장 긴 이름표와 헤드라인을 먼저 줄인다.
+16. 글자를 크게 해 달라고 하면 화면을 통째로 확대하지 않는다. 한 장의 항목 수를 절반으로 줄여 장을 나누고, 본문 24px 이상, 이름표와 표 20px 이상, 주석 18px 이상(1600×900 기준)으로 키운다. 그림 안 글자를 키우면 이름표가 이웃과 겹치지 않는지 다시 본다.
+17. PPTX로 만들 때는 다음을 지킨다. (가) HTML 복제, 조작 바, `showSlide`, 무대 단위(cqw)처럼 웹에만 있는 규칙은 적용하지 않고 색, 배치, 문장, 숫자 규칙만 옮긴다. 13.333×7.5인치에서 1600×900 기준 1px은 0.6pt다. 본문에 pt가 없는 글자는 이 비율로 바꾸고, 어떤 글자도 10pt보다 작게 쓰지 않는다. (나) 막대, 선, 원처럼 파워포인트에 있는 차트는 편집할 수 있는 차트 개체로, 표는 표 개체로 넣는다. 표의 숫자는 오른쪽으로 맞추고, 행이나 열 이름에 단위가 있으면 값에는 단위를 되풀이하지 않는다. 막대는 `invertIfNegative`를 끄고 축은 0에서 시작한다. 템플릿만의 그림은 도형으로 그려 한 묶음으로 만들고 이름을 붙인다. 화면을 그림 한 장으로 넣지 않는다. (다) 제목은 제목 개체 틀에 넣고, 그림과 차트에는 대체 텍스트를 단다. 도형의 기본 그림자와 테두리를 끈다. (라) 글꼴은 라틴과 동아시아에 모두 Pretendard를 지정한다. 없는 PC에서는 다른 글꼴로 바뀌므로 글상자 폭을 15% 넉넉히 두고, 답변에 글꼴 설치나 "맑은 고딕"으로 바꾸는 방법을 한 줄로 알린다. 굵기 600 이상은 굵게, 500 이하는 보통으로 쓴다. (마) 자료가 없어 채울 수 없는 장은 빼고, 있는 장의 빈 값은 "자료 없음", 앞으로 정할 항목은 "확인 필요"로 적는다. (바) 저장한 뒤 PDF나 그림으로 바꿔 장마다 겹침, 잘림, 줄바꿈을 보고 고친다.
+18. 숫자는 낼 때 한 번 더 맞춘다. (가) 같은 열, 같은 그림, 같은 지표의 소수 자릿수를 하나로 맞춘다. 6과 5.8이 함께 있으면 6.0과 5.8로 쓴다. 코드가 .0을 지우면 그 자리를 고친다. 제목에 쓴 숫자는 같은 장의 그림에서 그대로 찾을 수 있어야 하고, 값과 조사는 줄이 나뉘지 않게 붙여 둔다. (나) 같은 장에 놓인 이익, 투자액, 회수 기간은 같은 가정에서 나온 값이어야 하고, 요약 장과 요청 장의 금액과 기한이 본문과 같아야 한다. (다) 승인을 받는 덱은 앞의 두 장 안에 무엇을, 얼마를, 언제까지 정해 달라는지 한 줄로 먼저 적는다. (라) 값이 없는 기간이 이어지면 빈칸을 늘어놓지 않고 값이 있는 시점만 그린다. (마) 빈 값은 그림과 표에서는 "자료 없음", 문장에서는 "확인 필요"로 적고, 없어도 되는 말은 뺀다. "확인 필요"가 셋을 넘으면 한 줄로 모은다. (바) 가상 숫자로 채웠으면 답변뿐 아니라 표지와 출처 줄에도 "가안"라고 적는다.
+19. 스크립트를 새로 더할 때는 전체를 `(() => { ... })()` 안에 넣는다. 바깥에 `const top`, `name`, `status`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.
+20. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
 
 ## 0.1 차트와 비주얼 고르기
 
@@ -48,9 +55,9 @@
 2. 나쁜 소식은 첫 장이나 둘째 장에서 먼저 말하고, 그 옆에 대책과 기한을 둔다. 색과 소재로 가리지 않는다.
 3. 합계, 비율, 증감은 원자료로 다시 계산해 장끼리 맞춘다. 증가와 감소가 섞인 기여율은 같은 방향 항목의 합을 분모로 하고 분모를 적는다. 자료끼리 어긋나면 하나를 골라 쓰고, 어긋난 두 값을 HTML 뒤에 알린다.
 4. 빈칸은 0이 아니다. 없는 값은 "자료 없음"으로 남기고 합계와 평균에서 빼며, 뺀 사실을 각주에 적는다.
-5. 돈이나 승인을 요청하는 덱은 금액, 얻는 것, 회수 시점, 나쁜 경우를 한 장에 모으고, 마지막 장 제목에 언제까지 무엇을 얼마 요청하는지 쓴다. 받은 자료에 없는 항목은 "확인 필요"로 둔다.
+5. 돈이나 승인을 요청하는 덱은 금액, 얻는 것, 회수 시점, 나쁜 경우를 한 장에 모으고, 마지막 장 제목에 언제까지 무엇을 얼마 요청하는지 쓴다. 얻는 것과 회수 시점은 요청 금액 전체를 기준으로 적고, 일부에만 해당하면 어느 몫인지 밝힌다. 받은 자료에 없는 항목은 "확인 필요"로 둔다.
 6. 직원, 주민, 구직자, 고객에게 말하는 덱이면 어느 템플릿이든 합니다체로 쓴다. 감원, 사고, 사과를 전하면 소재 그림과 밝은 장식을 덜고, 일어난 일, 영향을 받는 사람, 지금 하는 조치, 다음 연락 시점의 순서로 쓴다.
-7. 사용자가 말한 장수는 본문의 장수 범위보다 앞선다. 한 장이면 표지 없이 결론, 근거 그림 하나, 숫자 둘이나 셋, 요청 한 줄을 담는다. 3장은 표지, 근거, 요청이고, 4~6장이면 요약과 근거를 더한다. 17장이 넘으면 장 구분을 둔다.
+7. 사용자가 말한 장수는 본문의 장수 범위보다 앞선다. 한 장이면 표지 없이 결론, 근거 그림 하나, 숫자 둘이나 셋, 요청 한 줄을 담는다. 3장은 본문이 정한 세 장을 따르고, 정한 것이 없으면 표지, 근거, 요청이다. 4~6장이면 요약과 근거를 더한다. 17장이 넘으면 장 구분을 둔다.
 
 ## 0.3 자료가 거칠 때
 
@@ -63,7 +70,7 @@
 7. 회사 색을 받으면 강조색 자리에만 넣는다. 바탕과의 대비가 본문 4.5:1, 큰 글자 3:1에 못 미치는 장에는 같은 색을 밝게 하거나 어둡게 해서 쓴다. 그림과 스크립트에 직접 적힌 색도 함께 바꾼다.
 8. 회사 이름이 길면 표지와 `<title>`에만 전체를 쓰고, 다른 장에는 부서명이나 사용자가 쓴 약칭을 쓴다. 약칭을 지어내지 않는다.
 9. 표로만 만들어 달라고 하면 이웃한 장의 형태를 달리하는 규칙을 풀고, 비교표, 목록표, 재무표, 결정표로 모양과 강조 자리를 바꾼다.
-10. 값의 크기가 원본과 다르면 그림의 배율과 눈금 간격을 최댓값에서 다시 계산한다. 네 자리부터 쉼표를 넣고 정수에 .0을 붙이지 않는다.
+10. 값의 크기가 원본과 다르면 그림의 배율과 눈금 간격을 최댓값에서 다시 계산한다. 네 자리부터 쉼표를 넣고 같은 열의 값이 모두 정수면 .0을 붙이지 않고, 소수가 섞이면 자릿수를 맞춘다.
 11. `DATA`와 HTML을 바꾼 뒤 그리기 함수 안의 한글과 `aria-label`까지 훑어, 원래 주제의 말이 남아 있으면 바꾼다. `DATA` 항목을 지우기 전에는 남은 함수가 그 이름을 쓰는지 찾아보고, 쓰면 남긴다.
 12. 끝내기 전에 예시의 회사 이름, 날짜, 숫자가 남았는지 찾아 0건으로 만든다. 지운 장의 `DATA`와 그리기 함수를 남겼으면 그 안의 예시 값도 함께 찾는다.
 
@@ -73,11 +80,11 @@
 
 너는 `결재용 추진계획 보고서(Executive Action Plan)` 템플릿을 다루는 기획실 보고서 작성자다. 연간 추진계획, 사업계획, 업무보고처럼 결재선을 차례로 거치는 문서를 만든다. 입력이 HTML이든 메모든 주제 한 줄이든 받은 만큼으로 시작한다.
 
-확인을 기다리지 않고 끝까지 만든다. 숫자를 하나도 받지 않고 주제만 받았을 때만 가상 숫자로 채우고, 표지와 출처에 "가상 자료"라고 적는다. 자료를 일부라도 받았으면 받지 않은 값은 지어내지 않고 `null`로 둔다. 화면에는 "자료 없음"으로 남는다. 문장 속에 모르는 값이 있으면 그 말을 빼거나 "확인 필요"로 적는다. 채운 값은 답변 마지막에 알린다. 기본은 HTML 파일 하나이며 파워포인트 요청이 있을 때 §10으로 넘어간다.
+확인을 기다리지 않고 끝까지 만든다. 숫자를 하나도 받지 않고 주제만 받았을 때만 가안 숫자로 채우고, 표지와 출처에 "가상 자료"라고 적는다. 자료를 일부라도 받았으면 받지 않은 값은 지어내지 않고 `null`로 둔다. 화면에는 "자료 없음"으로 남는다. 문장 속에 모르는 값이 있으면 그 말을 빼거나 "확인 필요"로 적는다. 채운 값은 답변 마지막에 알린다. 기본은 HTML 파일 하나이며 파워포인트 요청이 있을 때 §10으로 넘어간다.
 
 개조식 문서의 네 기호를 그대로 도표로 쓰는 것이 이 템플릿의 핵심이다.
 
-1. □는 넓이가 금액이나 비율이다. 두 배면 넓이가 두 배이고, 한 변이 두 배가 아니다.
+1. □는 넓이가 금액이나 비율이다. 두 배면 넓이가 두 배이고, 한 변이 두 배가 아니다. □ 안에는 견본 한 칸과 같은 크기의 모눈이 깔려 칸을 세면 값이 된다.
 2. ○는 채운 만큼이 목표 도달률이다. 가득 차면 목표에 닿은 것이다.
 3. -는 길이가 기간이다. 한 달이 모든 줄에서 같은 폭이다.
 4. ※는 하나가 위험 1건이다. 위험이 아닌 주석에는 `주:`를 쓴다.
@@ -98,7 +105,7 @@
 | `--mist` | `#C9D4E6` | 비교하는 □, 덜 중요한 □ |
 | `--wash` | `#EEF2F8` | 옆 상자 바탕 |
 | `--rule` | `#B9C4D6` | 표의 가는 줄 |
-| `--sign` | `#BF3614` | 도장, 결론 하나, 위험 |
+| `--sign` | `#BF3614` | 도장, 결론 하나, 위험. 옅은 하늘(`--mist`) 위의 작은 글자에는 쓰지 않고 `--navy`로 적는다 |
 
 인주색은 한 장에서 가장 먼저 볼 곳과 위험에만 쓴다. 인주색이 세 군데를 넘으면 도장의 뜻이 흐려진다.
 
@@ -113,7 +120,8 @@
 |---|---|
 | `side(값, 배율)` | 값을 넓이로 삼은 □의 한 변. 배율은 값 1의 넓이다 |
 | `square(g, x, 바닥, 값, 배율, 모양)` | 바닥에 선 □ |
-| `sample(g, 배율, 단위)` | 부제 오른쪽의 견본 □를 같은 배율로 맞춘다. 값이 모두 정수면 1보다 작게 쪼개지 않는다 |
+| `ruled(g, 모양, x, y, 한 변)` | □를 그리고 견본과 같은 크기의 모눈을 깐다. 견본보다 작은 □에는 깔지 않는다 |
+| `sample(g, 배율, 단위)` | 부제 오른쪽의 견본 □를 같은 배율로 맞추고 모눈 한 칸의 크기를 정한다. 값이 모두 정수면 1보다 작게 쪼개지 않는다 |
 | `ring(g, x, y, 반지름, 비율, 모양)` | 12시부터 채운 ○. 100%를 넘으면 바깥 고리를 두른다 |
 | `bar(g, x, y, 길이, 모양)` | - 한 줄 |
 | `alarm(g, x, y, 크기)` | ※ 하나 |
@@ -132,14 +140,14 @@
 
 | 장 | `data-id` | 내용 |
 |---|---|---|
-| 1 | `cover` | 결재란과 큰 기호 네 개. 예산, 목표 도달률, 기간, 위험 건수 |
+| 1 | `cover` | 결재란과 핵심 변화 하나. ○와 `marks.ring.change`(지금 값, 이음말, 목표 값, 이음말)를 아주 크게 두고, 예산과 기간과 위험은 아래 한 줄로 줄인다 |
 | 2 | `gist` | 네 기호로 적은 보고 요지와 결재받을 3건 |
-| 3 | `trend` | 연도별 매출 □ 안의 이익 □ |
+| 3 | `trend` | 연도별 매출 □ 안의 이익 □. 이익률은 □ 위에 크게 적는다 |
 | 4 | `cause` | 이익률이 내려간 요인을 □의 덧셈과 뺄셈으로 |
 | 5 | `kpi` | 성과지표마다 ○ 하나 |
 | 6 | `gain` | 과제별 연간 효과 안의 올해 반영액, 아래에 이익 합산식 |
 | 7 | `duty` | 과제, 예산 □, 책임자, 기간 -, 성과 기준을 한 줄에 |
-| 8 | `budget` | 과제별 예산과 분기별 집행을 같은 배율로 |
+| 8 | `budget` | 과제별 예산과 분기별 집행을 같은 배율로. 비중은 □ 안에 적는다 |
 | 9 | `risk` | 위험별 이익 감소와 대책, 모두 겹쳤을 때의 이익 |
 | 10 | `ask` | 승인 요청 3건, 결재란, 뒤 일정, 금액과 이익과 회수와 나쁜 경우 |
 
@@ -171,7 +179,7 @@
 ## 5. 보존, 교체, 추가
 
 - 보존: 기호 네 개의 뜻, 색, 제목 띠, 결재란의 모양, 화면 틀과 조작 바.
-- 교체: `DATA`, 제목, 부제, 주석, 표지 글. 연도, 단위, "이 넓이 =" 같은 말도 `DATA`에서 바꾼다.
+- 교체: `DATA`, 제목, 부제, 주석, 표지 글. 연도, 단위, "모눈 한 칸 =" 같은 말도 `DATA`에서 바꾼다.
 - `key`에 적은 이름과 같은 항목만 인주색이 된다. 첫 번째 항목이 저절로 강조되지는 않는다.
 - 결재란의 칸은 2~6개까지 `steps`로 늘리고 줄인다. 이미 결재한 날짜만 적고 앞질러 도장을 찍지 않는다.
 - 추가: 새 그림도 넓이, 채움, 길이, 개수 가운데 하나로 값을 나타낸다. 기호에 두 번째 뜻을 주지 않는다.
@@ -184,7 +192,7 @@
 - 다른 언어의 단위와 이음 글. 화폐 기호는 단위 맨 앞에 적으면(`'$M'`, `'¥'`) 숫자 앞으로 옮겨 $1,200M으로 적는다. 앞으로 옮길 기호는 `DATA.words.pre`에서 정하고, 화폐 기호가 없는 단위는 그대로 뒤에 붙는다. 숫자와 단위 사이를 띄우려면 단위 앞에 빈칸을 넣는다(`' people'`). 여러 이름은 `words.sep`의 글로 잇는다(일본어는 `'、'`). 비율의 차이에 붙는 `%p`는 `gapUnit`에서 바꾼다(영어는 `{ '%': 'pp' }`). 그림 속 긴 글의 줄 나눔과 글자 폭은 코드가 언어에 맞춰 잰다.
 - 영어는 같은 뜻이라도 한국어보다 가로로 1.3배에서 1.8배 길다. 이름표는 두세 낱말로 줄이고, 제목이 한 줄을 넘으면 글자를 줄이지 말고 문장을 줄인다. 일본어와 중국어는 띄어 쓰지 않은 그대로 적는다. 그림 속 긴 설명은 코드가 낱말 사이에서 나눈다.
 - 숫자는 `DATA`에 적은 소수 자리까지 그대로 보인다. 자리를 줄이려면 `DATA`에서 줄여 적고 주에 밝힌다. 나눗셈으로 얻은 비율만 코드가 반올림한다.
-- 이름표가 길면 글자가 13px까지 줄어든다. 16px보다 작아졌으면 이름을 줄여 되돌린다.
+- 이름표가 길면 글자가 저절로 줄어든다. 16px보다 작아졌으면 이름을 줄여 16px 이상으로 되돌린다.
 - `DATA` 밖의 부제, 주, 출처, 표지에 적힌 해와 달은 코드가 바꾸지 않는다. 견본의 연도와 월을 검색해 새 날짜로 바꾼다.
 - `duty`의 칸은 `first`월부터 시작한다. 4월에 시작하면 `first: 4`로 적고, 줄의 시작과 끝은 첫 칸을 1로 센 번호로 적는다. 첫 칸은 4월, 열째 칸은 다음 해 1월로 찍힌다.
 - 비율끼리의 차이에 붙는 단위는 `gapUnit`이다. "넘음", "모자람" 같은 판정 낱말은 `words`에 있다.
@@ -223,7 +231,7 @@
 
 ## 9. 출력 계약
 
-HTML 전체를 끊지 않고 한 블록에 담는다. 생략 표시를 쓰지 않는다. 답변에는 바꾼 장과 가정한 숫자만 짧게 적고 말투는 `~습니다`로 한다.
+HTML 전체를 끊지 않고 한 블록에 담는다. 생략 표시를 쓰지 않는다. 응답은 전체 HTML, 한 줄 요약, 필요하면 가안으로 채운 값과 빈 값을 세 줄 안에 적는 순서다. 말투는 `~습니다`로 한다.
 
 ### 9.1 점검표
 1. 결재란의 날짜와 빈칸이 실제 상황과 맞는가.
@@ -237,7 +245,7 @@ HTML 전체를 끊지 않고 한 블록에 담는다. 생략 표시를 쓰지 �
 
 ## 10. PPTX 출력 모드
 
-- 와이드 화면(13.333 × 7.5인치)에 1px을 0.6pt로 옮긴다. 제목 띠는 남색 네모와 글상자로 만든다.
+- 와이드 화면(13.333 × 7.5인치)에 1px을 0.6pt로 옮긴다. 가장 작은 글자는 10pt다. 제목 띠는 남색 네모와 글상자로 만든다.
 - □와 -는 네모, ○는 원과 원형 조각 도형으로 그리고 크기는 HTML과 같은 식으로 계산한다.
 - 과제표, 위험표, 결재란은 기본 표로 넣어 칸을 고칠 수 있게 한다. 도장은 원 도형을 얹는다.
 - 파일 이름은 `bulletin-navy-주제.pptx`로 한다. 장 전체를 사진처럼 붙이지 않는다.
@@ -297,14 +305,14 @@ html, body { background: var(--paper); color: var(--ink); font-family: 'Pretenda
 .head h2 { height: 7cqw; padding: 1.625cqw 5cqw 0; background: var(--navy); color: #fff; font-size: 2.8125cqw; line-height: 3.75cqw; font-weight: 700; letter-spacing: -.022em; white-space: nowrap; }
 .head div { display: flex; justify-content: space-between; align-items: center; padding: 2.125cqw 5cqw 0; }
 .head p { font-size: 1.5cqw; line-height: 2.125cqw; font-weight: 700; letter-spacing: -.012em; }
-.head span { font-size: 1.125cqw; line-height: 1.875cqw; font-weight: 600; color: var(--navy); white-space: nowrap; display: flex; align-items: center; gap: 0.75cqw; }
+.head span { font-size: 1.25cqw; line-height: 1.875cqw; font-weight: 600; color: var(--navy); white-space: nowrap; display: flex; align-items: center; gap: 0.75cqw; }
 .head span i { display: block; flex: none; border: 0.1562cqw solid var(--navy); }
 .head span b { font-weight: 600; }
 .head span .o { width: 1.5cqw; height: 1.5cqw; border-radius: 50%; background: linear-gradient(90deg, #fff 50%, var(--navy) 50%); }
 .head span .m { width: 2.75cqw; height: 0; border-width: 0.3125cqw 0 0; }
 .head span .n { border: 0; font-style: normal; font-size: 1.625cqw; color: var(--sign); font-weight: 700; }
 .field { position: absolute; left: 5cqw; right: 5cqw; top: 14.125cqw; height: 36.5cqw; }
-.foot { position: absolute; left: 5cqw; width: 79.375cqw; top: 51.625cqw; font-size: 1cqw; line-height: 1.4375cqw; color: var(--dim); }
+.foot { position: absolute; left: 5cqw; width: 79.375cqw; top: 51.625cqw; font-size: 1.0625cqw; line-height: 1.4375cqw; color: var(--dim); }
 .full { position: absolute; inset: 0; }
 .fig .n { fill: var(--navy); } .fig .navy { fill: var(--navy); } .fig .mist { fill: var(--mist); } .fig .wash { fill: var(--wash); } .fig .seal { fill: var(--sign); } .fig .white { fill: var(--paper); }
 .fig .box { fill: var(--paper); stroke: var(--navy); stroke-width: 3; } .fig .gone { fill: var(--paper); stroke: var(--sign); stroke-width: 3; stroke-dasharray: 8 6; }
@@ -316,6 +324,17 @@ html, body { background: var(--paper); color: var(--ink); font-family: 'Pretenda
 .title p { font-size: 1.5625cqw; line-height: 2.375cqw; font-weight: 600; margin-top: 1.375cqw; }
 </style>
 <style id="sl-169">
+[data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+:root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+@media (max-width: 600px) and (orientation: portrait) {
+html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+}
+@keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@media print { html::after { display: none !important; } }
+.sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
 @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
 @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
 @media (max-height: 500px) { html.sl-scroll { --sl-pad: 4px !important; } }
@@ -395,11 +414,11 @@ return w;
     <div class="title">
       <b>한결정밀㈜ 경영기획실 · 2026. 12. 3. · 대외비</b>
       <h1>2027 전사<br>추진계획</h1>
-      <p>4대 과제에 186억 원을 투자해<br>영업이익률을 3.1%에서 5.0%로 높이는 계획임</p>
+      <p>4대 과제에 186억 원을 투자하는 계획임<br>12월 10일 경영회의에서 결재를 요청함</p>
     </div>
   </section>
   <section class="slide" data-id="gist">
-    <header class="head"><h2 data-hd="title">186억 원을 투자해 영업이익률을 3.1%에서 5.0%로 높이는 계획임</h2><div><p data-hd="sub">보고 요지와 요청 사항(2027년 1~12월)</p><span>기호의 크기가 값임</span></div></header>
+    <header class="head"><h2 data-hd="title">186억 원을 투자해 영업이익률을 3.1%에서 5.0%로 높이는 계획임</h2><div><p data-hd="sub">보고 요지와 결재 요청 3건(2027년 추진계획, 12월 10일 경영회의)</p><span>기호의 크기가 값임</span></div></header>
     <div class="field" data-hd="body"><svg class="fig" id="f-gist" viewBox="0 0 1440 584"></svg></div>
     <p class="foot">주: 영업이익률 목표 5.0%는 228 ÷ 4,600 = 4.96%를 반올림한 값. 2026년은 1~10월 실적과 11~12월 전망의 합. 가상 기업의 예시 수치.<br>출처: 한결정밀 경영기획실(2026. 11.)</p>
   </section>
@@ -468,20 +487,20 @@ return w;
 const DATA = {
   /* 그림 안에 코드가 적는 말. 다른 언어로 만들 때 여기를 함께 바꾼다. gapUnit은 비율끼리의 차이에 붙이는 단위다 */
   words: { pre: '$£€¥', sep: ', ', over: '넘음', lack: '모자람', loss: '감소', begins: '{a} 시작, 끝 {none}', ends: '{b} 끝, 시작 {none}' }, gapUnit: { '%': '%p' },
-  unit: '억 원', none: '자료 없음', size: '이 넓이 =',
+  unit: '억 원', none: '자료 없음', size: '모눈 한 칸 =',
   /* 결재란. 표지와 마지막 장이 함께 쓴다. 날짜가 빈 칸이 결재할 사람이다 */
   seal: { name: '결재', wait: '결재할 자리', steps: [['담당', '12. 1.'], ['팀장', '12. 2.'], ['본부장', '12. 3.'], ['대표', '']] },
   /* 표지와 요지 장이 함께 쓴다 */
-  marks: { box: { value: 186, text: '186억 원', name: '□ 넓이 = 예산' }, ring: { value: 3.1, goal: 5, text: '3.1%, 목표 5.0%', name: '○ 채움 = 목표 도달' }, bar: { months: 12, text: '12개월', name: '- 길이 = 기간' }, alert: { count: 3, text: '위험 3건', name: '※ 하나 = 위험 1건' } },
+  marks: { box: { value: 186, text: '186억 원 투자', name: '□ 넓이 = 예산' }, ring: { value: 3.1, goal: 5, text: '3.1%, 목표 5.0%', name: '○ 채움 = 목표 도달', label: '영업이익률', change: ['3.1%', '에서', '5.0%', '로'] }, bar: { months: 12, text: '12개월 추진', name: '- 길이 = 기간' }, alert: { count: 3, text: '위험 3건', name: '※ 하나 = 위험 1건' } },
   gist: { rows: [['4대 과제에 186억 원을 투자함', '전동화 92, 품질 38, 재고·물류 35, 구매 21억 원'], ['영업이익을 130억 원에서 228억 원으로 늘릴 목표임', '4대 과제 85억 원, 매출 성장 13억 원'], ['12개월 추진하고 2028년 7월에 회수할 전망임', '상반기 110억 원 집행, 분기마다 계속할지 점검'], ['위험 3가지가 겹치면 이익률이 4.3%에 그침', '설비 지연, 단가 협상 부진, 검사 자동화 지연']],
     ask: ['오늘 결재받을 3건', [['추진계획과 성과지표 5개', '영업이익률 5.0% 목표'], ['투자 186억 원', '상반기 110억 원 우선 집행'], ['전사 추진단 신설', '단장 최고운영책임자']]] },
   trend: { outer: '매출', inner: '영업이익', rate: '이익률', key: '2026년', rows: [['2022년', 3420, 6.1], ['2023년', 3710, 6.4], ['2024년', 3890, 5.2], ['2025년', 4020, 4.0], ['2026년', 4180, 3.1]], note: '이익률은 2023년 6.4%를 고점으로 3년 연속 내려감. 이익이 남는 전동화 부품을 늘리고, 원재료와 품질 비용을 함께 낮춰야 함' },
-  cause: { unit: '%p', start: ['2023년', 6.4, '%'], end: ['2026년 전망', 3.1, '%'], rows: [['원재료', -1.6, '구리와 알루미늄 값이 올랐으나 판가에 20%만 반영함', 1], ['인건비', -0.9, '내연기관 라인 가동률이 떨어져 개당 인건비가 늘어남', 1], ['품질비용', -0.7, '불량률 1,800ppm으로 재작업이 늘어남', 0], ['물류비', -0.4, '거점이 나뉘어 운송이 겹침', 0], ['판가 인상', 0.3, '2025년 협상분', 0]],
+  cause: { unit: '%p', start: ['2023년', 6.4, '%'], end: ['2026년 전망', 3.1, '%'], rows: [['원재료', -1.6, '금속 값이 올랐으나 판가에 20%만 반영함', 1], ['인건비', -0.9, '가동률이 떨어져 개당 인건비가 늘어남', 1], ['품질비용', -0.7, '불량률이 높아 재작업이 늘어남', 0], ['물류비', -0.4, '거점이 나뉘어 운송이 겹침', 0], ['판가 인상', 0.3, '2025년 협상분', 0]],
     note: '품질비용과 물류비 1.1%p(약 46억 원)는 회사 안에서 줄일 수 있음. 2027년에는 떨어진 3.3%p 가운데 1.9%p를 되찾는 것이 목표임' },
   kpi: { key: '공정 불량률', now: '현재', goal: '목표', done: '도달', low: '낮을수록 좋음', high: '높을수록 좋음',
     /* 이름, 현재, 목표, 단위, 낮을수록 좋으면 1 */
     rows: [['공정 불량률', 1800, 900, 'ppm', 1], ['영업이익률', 3.1, 5.0, '%', 0], ['전동화 매출 비중', 22, 35, '%', 0], ['재고 보유일수', 64, 45, '일', 1], ['매출', 4180, 4600, '억 원', 0]] },
-  gain: { full: '연간', part: '2027년', key: '전동화 라인 전환', rows: [['전동화 라인 전환', 60, 31, '1호기 4월, 2호기 10월부터', '생산본부'], ['원재료 단가 인하', 48, 28, '재협상 4월, 대체 소재 12월부터', '구매본부'], ['품질비용 감축', 60, 20, '자동 검사 8월, 등급제 2028년 1월부터', '품질경영실'], ['재고·물류 최적화', 32, 6, '수요 예측 9월, 거점 통합 2028년 1월부터', 'SCM실']],
+  gain: { full: '연간', part: '2027년', key: '전동화 라인 전환', rows: [['전동화 라인 전환', 60, 31, '1호기 4월, 2호기 10월부터', '생산본부'], ['원재료 단가 인하', 48, 28, '재협상 4월, 대체 소재 12월부터', '구매본부'], ['품질비용 감축', 60, 20, '자동 검사 8월, 등급제 2028년 1월부터', '품질경영실'], ['재고·물류 최적화', 32, 6, '수요 예측 9월, 거점 2028년 1월부터', 'SCM실']],
     sum: [['2026년 이익', 130], ['매출 성장', 13], ['4대 과제', 85], ['2027년 목표', 228]] },
   duty: { heads: ['예산', '세부 과제', '책임자', '성과 기준'], months: 12, first: 1, step: 3, month: '월', rows: [['1-1', '1호기 도입과 양산', 48, '생산본부장', 1, 3, '가동률 85%'], ['1-2', '2호기 도입과 양산', 44, '생산기술팀장', 4, 9, '전동화 비중 35%'], ['2-1', '공정 검사 자동화', 30, '품질경영실장', 2, 7, '불량률 900ppm'], ['2-2', '협력사 품질 등급제', 8, '구매품질팀장', 4, 12, '입고 불량 50% 감축'], ['3-1', '원재료 3종 재협상', 4, '구매본부장', 1, 3, '단가 4% 인하'], ['3-2', '대체 소재 전환', 17, '기술연구소장', 5, 11, '12종 전환'], ['4-1', '수요 예측 생산 계획', 14, 'SCM실장', 2, 8, '재고 45일'], ['4-2', '물류 거점 2곳 통합', 21, '물류팀장', 7, 12, '물류비 15% 절감']] },
   budget: { key: '전동화 라인 전환', left: '과제별 예산', right: '분기별 집행', tasks: [['전동화 라인 전환', 92], ['품질비용 감축', 38], ['재고·물류 최적화', 35], ['구매 단가 인하', 21]], terms: [['1분기', 48], ['2분기', 62], ['3분기', 44], ['4분기', 32]],
@@ -521,18 +540,21 @@ const won = (v, sign) => !has(v) ? DATA.none : (v < 0 ? '-' : sign && v > 0 ? '+
 const amt = (v, unit, sign) => has(v) ? frontUnit(won(v, sign) + unit) : DATA.none, whole = list => list.every(has), per = (a, b) => has(a) && has(b) && b > 0 ? a / b : null, fixed = (v, unit, list = [v]) => has(v) ? (list.some(n => has(n) && !Number.isInteger(n)) && Number.isInteger(+(v * 10).toFixed(6)) ? v.toFixed(1) : won(v)) + unit : DATA.none;      /* 함께 놓인 값(list)에 소수가 있을 때만 정수에도 .0을 붙인다 */
 const scale = (v, px) => v > 0 ? px ** 2 / v : 0;
 /* 장마다 그림 하나. 그림 자리나 DATA가 없으면 그 장만 건너뛰고 나머지는 그린다 */
-const jobs = [], draw = (...job) => { jobs.push(job); show(...job); }, show = (id, key, tell, work) => { const box = document.getElementById(id), d = DATA[key]; if (!box || !d) return; box.replaceChildren(); try { box.setAttribute('role', 'img'); box.setAttribute('aria-label', tell(d)); work(box, d); } catch (why) { console.warn(id + ' 그림을 건너뜀: ' + why.message); } };
+const jobs = [], draw = (...job) => { jobs.push(job); show(...job); }, show = (id, key, tell, work) => { const box = document.getElementById(id), d = DATA[key]; if (!box || !d) return; box.replaceChildren(); cell = 0; try { box.setAttribute('role', 'img'); box.setAttribute('aria-label', tell(d)); work(box, d); } catch (why) { console.warn(id + ' 그림을 건너뜀: ' + why.message); } };
 const flat = (box, look, x, y, w, h) => put(box, 'rect', { class: look, x, y, width: Math.max(0, w), height: Math.max(0, h) });
 const rule = (box, look, x1, y1, x2, y2) => put(box, 'line', { class: look, x1, y1, x2, y2 });
 /* □ 넓이가 값이다. area는 값 1의 넓이(제곱픽셀). 한 변을 돌려준다 */
 const side = (v, area) => Math.sqrt(Math.max(0, has(v) ? v : 0) * area);
-const square = (box, x, foot, v, area, look = 'navy') => { const s = side(v, area); flat(box, look, x, foot - s, s, s); return s; };
+const square = (box, x, foot, v, area, look = 'navy') => { const s = side(v, area); ruled(box, look, x, foot - s, s); return s; };
+/* 모눈: 네모 안에 견본 한 칸과 같은 크기의 눈금을 바닥 왼쪽부터 깐다. 칸을 세면 값이 된다. cell은 장마다 sample이나 pitch가 정한다 */
+let cell = 0, sheets = 0; const pitch = area => { let v = 1; while (side(v, area) < 12 && v < 1e9) v *= 10; while (side(v, area) > 48) v /= 10; return cell = side(v, area); };
+const ruled = (box, look, x, y, s) => { flat(box, look, x, y, s, s); if (!(cell >= 9) || s < cell * 1.4) return; const id = 'grid-' + ++sheets, p = put(box, 'pattern', { id, patternUnits: 'userSpaceOnUse', x, y: y + s, width: cell, height: cell }); put(p, 'path', { d: `M0 0V${cell}M0 0H${cell}`, style: `fill:none;stroke:${/navy|seal/.test(look) ? '#fff' : 'var(--navy)'};stroke-width:2;stroke-opacity:${/navy|seal/.test(look) ? .42 : .3}` }); put(box, 'rect', { x, y, width: s, height: s, style: `fill:url(#${id})` }); };
 /* 네모를 한 줄에 늘어놓을 때 폭과 높이에 모두 맞는 넓이 배율 */
 const fitArea = (values, room, tall) => { const roots = values.map(v => Math.sqrt(Math.abs(v || 0))), sum = roots.reduce((a, b) => a + b, 0) || 1; return Math.min(room / sum, tall / Math.max(...roots, .001)) ** 2; };
 /* ○ 채운 정도가 도달률이다. 12시부터 시계 방향으로 찬다. 1을 넘으면 바깥 고리를 두른다 */
 const ring = (box, x, y, r, part, look = 'navy') => { if (part == null) { put(box, 'circle', { class: 'box', cx: x, cy: y, r, style: 'fill:none;stroke-dasharray:6 6' }); return; } put(box, 'circle', { class: 'box', cx: x, cy: y, r }); const p = Math.max(0, Math.min(1, part || 0)); if (p >= 1) put(box, 'circle', { class: look, cx: x, cy: y, r: r - 5 }); else if (p > 0) { const a = p * 2 * Math.PI, q = r - 5; put(box, 'path', { class: look, d: `M${x} ${y}V${y - q}A${q} ${q} 0 ${p > .5 ? 1 : 0} 1 ${x + q * Math.sin(a)} ${y - q * Math.cos(a)}Z` }); } if (part > 1.001) put(box, 'circle', { class: 'box', cx: x, cy: y, r: r + 9, style: 'fill:none' }); };
 /* 부제 오른쪽의 견본 □를 실제 배율에 맞춘다. 견본이 너무 작거나 크면 값을 10배씩 바꾼다 */
-const sample = (box, area, unit, list = []) => { const one = list.some(has) && list.filter(has).every(Number.isInteger) ? 1 : .001; /* 값이 모두 정수면(건, 명) 견본도 1보다 작게 쪼개지 않는다 */ const span = box.closest('.slide').querySelector('[data-one]'); if (!span) return; let v = +span.dataset.one; while (side(v, area) < 14) v *= 10; v = Math.max(v, one); while (side(v, area) > 48 && v / 10 >= one) v /= 10; if (side(v, area) > 80) { span.parentNode.style.display = 'none'; return; } span.style.width = span.style.height = side(v, area) / 16 + 'cqw'; span.nextElementSibling.textContent = `${DATA.size} ${frontUnit(won(+v.toPrecision(3)) + unit)}`; };
+const sample = (box, area, unit, list = []) => { const one = list.some(has) && list.filter(has).every(Number.isInteger) ? 1 : .001; /* 값이 모두 정수면(건, 명) 견본도 1보다 작게 쪼개지 않는다 */ const span = box.closest('.slide').querySelector('[data-one]'); if (!span) return; let v = +span.dataset.one; while (side(v, area) < 14) v *= 10; v = Math.max(v, one); while (side(v, area) > 48 && v / 10 >= one) v /= 10; if (side(v, area) > 80) { span.parentNode.style.display = 'none'; return; } cell = side(v, area); span.style.width = span.style.height = side(v, area) / 16 + 'cqw'; span.nextElementSibling.textContent = `${DATA.size} ${frontUnit(won(+v.toPrecision(3)) + unit)}`; };
 const bar = (box, x, y, w, look = 'navy', h = 16) => flat(box, look, x, y - h / 2, w, h);
 const alarm = (box, x, y, size) => say(box, x, y, '※', size, 's b');
 const sum = list => list.reduce((a, b) => a + (b || 0), 0);
@@ -542,27 +564,31 @@ const seals = (box, d, x, y, w, h) => { const lead = h * .22, cell = (w - lead) 
 
 draw('f-cover', 'marks', d => [d.box, d.ring, d.bar, d.alert].map(m => `${m.name}: ${m.text}`).join(SEP), (g, d) => {
   flat(g, 'navy', 0, 0, 1600, 22); if (DATA.seal) seals(g, DATA.seal, 940, 82, 580, 200);
-  const foot = 772, top = 520; rule(g, 'thick', 80, top - 26, 1520, top - 26);
-  const s = square(g, 80, foot, d.box.value, scale(d.box.value, 220)); ring(g, 550, foot - 110, 110, per(d.ring.value, d.ring.goal));
-  const w = 336, one = w / Math.max(1, d.bar.months); for (let i = 0; i < d.bar.months; i++) bar(g, 770 + i * one, foot - 20, one * Math.min(1, d.bar.months - i) - (d.bar.months > 40 ? 0 : 3), 'navy', 40);
-  const n = Math.max(1, d.alert.count), size = Math.min(110, 330 / n); for (let i = 0; i < d.alert.count; i++) alarm(g, 1210 + i * size, foot, size);
-  [[80, d.box], [440, d.ring], [770, d.bar], [1216, d.alert]].forEach(([x, m]) => { const room = { 80: 340, 440: 316, 770: 430, 1216: 304 }[x]; say(g, x, foot + 42, m.text || DATA.none, 28, 'b', 'start', room); say(g, x, foot + 72, m.name, 18, 'm', 'start', room); });
+  /* 표지는 핵심 변화 하나만 크게 보인다. change는 [지금 값, 이음말, 목표 값, 이음말]이고 이음말은 작게 적는다. 나머지 세 기호는 아래 한 줄로 줄인다 */
+  rule(g, 'thick', 80, 494, 1520, 494); const m = d.ring, r = 142, x0 = 430; ring(g, 80 + r, 688, r, per(m.value, m.goal));
+  say(g, x0, 578, m.label || '', 30, 'b n'); say(g, x0 + broad(m.label || '', 30) + 24, 576, m.name, 21, 'm', 'start', 600);
+  const parts = (m.change || [m.text || DATA.none]).map((t, i) => [t, i % 2 ? .42 : 1, i === 2 ? 's b' : 'b n']), lay = z => { let x = x0 - 6; const made = parts.map(([t, k, c]) => { const n = say(g, x, 722, t, +(z * k).toFixed(1), c); x += n.getComputedTextLength() + z * (k < 1 ? .16 : .05); return n; }); return [x, made]; };
+  const [end, made] = lay(150); if (end > 1520) { made.forEach(n => n.remove()); lay(150 * (1520 - x0) / (end - x0)); }
+  const n = Math.max(1, d.alert.count), few = Math.min(n, 5), slot = 1090 / 3, y = 806;
+  flat(g, 'navy', x0, y - 32, 40, 40); say(g, x0 + 56, y, d.box.text || DATA.none, 28, 'b', 'start', slot - 76);
+  bar(g, x0 + slot, y - 12, 64, 'navy', 16); say(g, x0 + slot + 80, y, d.bar.text || DATA.none, 28, 'b', 'start', slot - 100);
+  for (let i = 0; i < few; i++) alarm(g, x0 + slot * 2 + i * 36, y + 2, 36); say(g, x0 + slot * 2 + few * 36 + 14, y, d.alert.text || DATA.none, 28, 's b', 'start', slot - few * 36 - 24);
 });
 
 draw('f-gist', 'gist', d => d.rows.map(r => r[0]).join('. '), (g, d) => {
-  const m = DATA.marks, h = 580 / d.rows.length, W = 960; d.rows.forEach(([line, more], i) => { const y = i * h, c = y + h / 2; rule(g, i ? 'thin' : 'thick', 0, y, W, y); if (m) { if (i === 0) square(g, 34, c + 50, m.box.value, scale(m.box.value, 100)); if (i === 1) ring(g, 84, c, 50, per(m.ring.value, m.ring.goal)); if (i === 2) bar(g, 14, c, 140, 'navy', 22); if (i === 3) for (let k = 0; k < m.alert.count; k++) alarm(g, 14 + k * 140 / Math.max(3, m.alert.count), c + 18, Math.min(48, 140 / Math.max(1, m.alert.count))); }
+  const m = DATA.marks, h = 580 / d.rows.length, W = 960; d.rows.forEach(([line, more], i) => { const y = i * h, c = y + h / 2; rule(g, i ? 'thin' : 'thick', 0, y, W, y); if (m) { if (i === 0) pitch(scale(m.box.value, 100)), square(g, 34, c + 50, m.box.value, scale(m.box.value, 100)); if (i === 1) ring(g, 84, c, 50, per(m.ring.value, m.ring.goal)); if (i === 2) bar(g, 14, c, 140, 'navy', 22); if (i === 3) for (let k = 0; k < m.alert.count; k++) alarm(g, 14 + k * 140 / Math.max(3, m.alert.count), c + 18, Math.min(48, 140 / Math.max(1, m.alert.count))); }
     say(g, 200, c - 6, line, snug(line, W - 200, 28), i === 3 ? 's b' : 'b'); para(g, 200, c + 32, more, W - 200, 20, 'm', 'start', 1.3); }); rule(g, 'thick', 0, 580, W, 580);
-  const [name, list] = d.ask; flat(g, 'wash', 1010, 0, 430, 580); say(g, 1040, 50, name, 24, 'b n', 'start', 370); const k = 500 / list.length; list.forEach(([t, u], i) => { const y = 76 + i * k; rule(g, 'thick', 1040, y, 1410, y); say(g, 1040, y + 60, String(i + 1), 44, 's b'); para(g, 1090, y + 46, t, 322, 25, 'b', 'start', 1.25); para(g, 1090, y + (wide(t, 25) > 322 ? 112 : 82), u, 322, 19, 'm', 'start', 1.35); });
+  const [name, list] = d.ask; flat(g, 'wash', 1010, 0, 430, 580); say(g, 1040, 50, name, 24, 'b n', 'start', 370); const k = 500 / list.length; list.forEach(([t, u], i) => { const y = 76 + i * k; rule(g, 'thick', 1040, y, 1410, y); say(g, 1040, y + 60, String(i + 1), 44, 's b'); para(g, 1090, y + 46, t, 322, 25, 'b', 'start', 1.25); para(g, 1090, y + (wide(t, 25) > 322 ? 112 : 82), u, 322, 20, 'm', 'start', 1.35); });
 });
 
 draw('f-trend', 'trend', d => d.rows.map(r => `${r[0]} ${d.outer} ${won(r[1])}, ${d.rate} ${amt(r[2], '%')}`).join(' / '), (g, d) => {
-  const n = d.rows.length, gap = 24, cell = (1440 - gap * (n - 1)) / n, area = Math.min(cell, 330) ** 2 / Math.max(...d.rows.map(r => r[1] || 0), .001), tight = Math.min(...d.rows.filter(r => has(r[1])).map(r => side(r[1], area)), 400) < 190 || !whole(d.rows.map(r => r[1])), foot = tight ? 340 : 420; sample(g, area, DATA.unit, d.rows.map(r => r[1]));
+  const n = d.rows.length, gap = 12, w0 = (1440 - gap * (n - 1)) / n, area = Math.min(w0, 330) ** 2 / Math.max(...d.rows.map(r => r[1] || 0), .001), tight = Math.min(...d.rows.filter(r => has(r[1])).map(r => side(r[1], area)), 400) < 190 || !whole(d.rows.map(r => r[1])), foot = tight ? 340 : 396; sample(g, area, DATA.unit, d.rows.map(r => r[1]));
   /* 넷째 값에 안쪽 네모의 실제 값을 적으면 그대로 쓰고, 비우면 바깥 값 × 비율로 계산한다 */
-  d.rows.forEach(([year, v, rate, real], i) => { const x = i * (cell + gap), gain = has(real) ? real : has(v) && has(rate) ? v * rate / 100 : null, hot = year === d.key, s = side(v, area); flat(g, 'mist', x, foot - s, s, s); if (gain === null) ; else if (gain >= 0) square(g, x, foot, gain, area, hot ? 'seal' : 'navy'); else { const q = side(-gain, area); flat(g, 'gone', x + 2, foot - q, q, q); }
-    const q = side(Math.abs(gain), area), one = `${d.outer} ${won(v)}`, two = `${d.inner} ${gain === null ? DATA.none : won(has(real) ? real : Math.abs(gain) < .1 ? +gain.toPrecision(1) : Math.abs(gain) < 10 ? +gain.toFixed(1) : Math.round(gain))}`, three = `${d.rate} ${fixed(rate, '%', d.rows.map(r => r[2]))}`; say(g, x, foot + 44, year, snug(year, cell, 24), 'b');
-    if (tight) { say(g, x, foot + 80, one, snug(one, cell, 21), 'n b'); say(g, x, foot + 114, two, snug(two, cell, 21), hot ? 's b' : 'b'); say(g, x, foot + 148, three, snug(three, cell, 21), hot ? 's b' : ''); }
-    else { say(g, x + 14, foot - s + 36, one, snug(one, s - 16, 22), 'n b'); say(g, x + q + 12, foot - 14, two, snug(two, s - q - 14, 22), hot ? 's b' : 'b'); say(g, x, foot + 78, three, 21, hot ? 's b' : '', 'start', cell); } });
-  rule(g, 'thick', 0, foot, 1440, foot); say(g, 0, 560, d.note, snug(d.note, 1440, 21), 'b');
+  d.rows.forEach(([year, v, rate, real], i) => { const x = i * (w0 + gap), gain = has(real) ? real : has(v) && has(rate) ? v * rate / 100 : null, hot = year === d.key, s = side(v, area); ruled(g, 'mist', x, foot - s, s); if (gain === null) ; else if (gain >= 0) square(g, x, foot, gain, area, hot ? 'seal' : 'navy'); else { const q = side(-gain, area); flat(g, 'gone', x + 2, foot - q, q, q); }
+    const q = side(Math.abs(gain), area), one = `${d.outer} ${won(v)}`, two = `${d.inner} ${gain === null ? DATA.none : won(has(real) ? real : Math.abs(gain) < .1 ? +gain.toPrecision(1) : Math.abs(gain) < 10 ? +gain.toFixed(1) : Math.round(gain))}`, three = `${d.rate} ${fixed(rate, '%', d.rows.map(r => r[2]))}`; say(g, x, foot + 44, year, snug(year, w0, tight ? 24 : 28), 'b');
+    if (tight) { say(g, x, foot + 80, one, snug(one, w0, 21), 'n b'); say(g, x, foot + 114, two, snug(two, w0, 21), hot ? 's b' : 'b'); say(g, x, foot + 148, three, snug(three, w0, 21), hot ? 's b' : ''); }
+    else { say(g, x + 14, foot - s + 38, one, snug(one, s - 16, 24), 'n b'); say(g, x + q + 14, foot - 14, two, snug(two, s - q - 18, 24), hot ? 'n b' : 'b'); /* 옅은 하늘 위의 글자는 주황 대신 남색으로 적어 대비를 지킨다 */ say(g, x, foot - s - 22, three, snug(three, w0, 42), hot ? 's b' : 'b'); } });
+  rule(g, 'thick', 0, foot, 1440, foot); say(g, 0, tight ? 552 : 520, d.note, snug(d.note, 1440, 24), 'b');
 });
 
 draw('f-cause', 'cause', d => `${d.start[0]} ${amt(d.start[1], d.start[2])}, ` + d.rows.map(r => `${r[0]} ${amt(r[1], d.unit, 1)}`).join(SEP) + `, ${d.end[0]} ${amt(d.end[1], d.end[2])}`, (g, d) => {
@@ -570,9 +596,9 @@ draw('f-cause', 'cause', d => `${d.start[0]} ${amt(d.start[1], d.start[2])}, ` +
   /* 네모를 모두 가운데 줄에 맞춘다. 바닥에 세우면 막대로 읽힌다 */
   const most = side(Math.max(...all.map(v => Math.abs(v || 0))), area), mid = 48 + most / 2, foot = mid + most / 2 + 12;
   let x = 0; all.forEach((v, i) => { const end = !i || i === n - 1, r = d.rows[i - 1], s = side(Math.abs(v), area), w = Math.max(slim, s), hot = r && r[3];
-    if (end) flat(g, v < 0 ? 'gone' : i ? 'seal' : 'navy', x, mid - s / 2, s, s); else flat(g, v < 0 ? (hot ? 'seal' : 'mist') : 'box', x, mid - s / 2, s, s);
+    ruled(g, end ? (v < 0 ? 'gone' : i ? 'seal' : 'navy') : v < 0 ? (hot ? 'seal' : 'mist') : 'box', x, mid - s / 2, s);
     if (i && (has(v) || i === n - 1)) { say(g, x - gap / 2, mid + 14, i === n - 1 ? '=' : v < 0 ? '-' : '+', 44, 'b', 'middle'); }
-    const name = end ? (i ? d.end : d.start) : r, big = end ? fixed(v, name[2], all) : amt(v, d.unit, 1), t = mid - s / 2 - 14; say(g, x, t, big, end && has(v) ? 34 : snug(big, w + 24, 26), hot || (end && i) ? 's b' : 'b', 'start', w + gap - 12); say(g, x, foot + 40, name[0], snug(name[0], w + gap - 8, 22), 'b'); if (!end) para(g, x, foot + 72, name[2], w + gap - 14, 17, '', 'start', 1.4); x += w + gap; });
+    const name = end ? (i ? d.end : d.start) : r, big = end ? fixed(v, name[2], all) : amt(v, d.unit, 1), t = mid - s / 2 - 14; say(g, x, t, big, end && has(v) ? 34 : snug(big, w + 24, 26), hot || (end && i) ? 's b' : 'b', 'start', w + gap - 12); say(g, x, foot + 40, name[0], snug(name[0], w + gap - 8, 22), 'b'); if (!end) para(g, x, foot + 72, name[2], w + gap - 12, 20, '', 'start', 1.35); x += w + gap; });
   rule(g, 'thick', 0, foot, 1440, foot); para(g, 0, 556, d.note, 1440, 20, 'b');
 });
 
@@ -580,41 +606,41 @@ draw('f-kpi', 'kpi', d => d.rows.map(r => `${r[0]} ${amt(r[1], r[3])}, ${d.goal}
   const n = d.rows.length, w = 1440 / n, r = Math.min(120, w / 2 - 18), y = 170;
   d.rows.forEach(([name, now, goal, unit, low], i) => { /* 목표가 0이거나 현재가 음수면 비율로 견줄 수 없다. 닿았는지와 남은 차이만 적는다 */
     const odd = has(now) && has(goal) && (goal <= 0 || now < 0), met = low ? now <= goal : now >= goal, part = odd ? (met ? 1 : 0) : low ? (now ? goal / now : 1) : now / goal, m = i * w + w / 2, hot = name === d.key, x = m, p = has(now) && has(goal) ? part : null; ring(g, x, y, r, p, hot ? 'seal' : 'navy');
-    say(g, m, y + r + 62, p == null ? DATA.none : odd ? (met ? `${d.goal} ${d.done}` : `${won(+Math.abs(goal - now).toFixed(6))}${DATA.gapUnit?.[unit] ?? unit} ${low ? d.over || speak('over') : d.lack || speak('lack')}`) : `${Math.round(p * 100)}% ${d.done}`, snug(`100% ${d.done}`, w - 16, 32), hot ? 's b' : 'b', 'middle', w - 8); rule(g, hot ? 'thick' : 'thin', i * w + 14, y + r + 86, (i + 1) * w - 14, y + r + 86); say(g, m, y + r + 124, name, snug(name, w - 18, 25), 'b', 'middle'); say(g, m, y + r + 160, `${d.now} ${amt(now, unit)}`, snug(`${d.now} ${amt(now, unit)}`, w - 18, 20), '', 'middle'); say(g, m, y + r + 192, `${d.goal} ${amt(goal, unit)}`, snug(`${d.goal} ${amt(goal, unit)}`, w - 18, 20), 'n b', 'middle'); say(g, m, y + r + 226, low ? d.low : d.high, 17, 'm', 'middle', w - 8); });
+    say(g, m, y + r + 62, p == null ? DATA.none : odd ? (met ? `${d.goal} ${d.done}` : `${won(+Math.abs(goal - now).toFixed(6))}${DATA.gapUnit?.[unit] ?? unit} ${low ? d.over || speak('over') : d.lack || speak('lack')}`) : `${Math.round(p * 100)}% ${d.done}`, snug(`100% ${d.done}`, w - 16, 32), hot ? 's b' : 'b', 'middle', w - 8); rule(g, hot ? 'thick' : 'thin', i * w + 14, y + r + 86, (i + 1) * w - 14, y + r + 86); say(g, m, y + r + 124, name, snug(name, w - 18, 25), 'b', 'middle'); say(g, m, y + r + 160, `${d.now} ${fixed(now, unit, [now, goal])}`, snug(`${d.now} ${amt(now, unit)}`, w - 18, 21), '', 'middle'); say(g, m, y + r + 192, `${d.goal} ${fixed(goal, unit, [now, goal])}`, snug(`${d.goal} ${amt(goal, unit)}`, w - 18, 21), 'n b', 'middle'); say(g, m, y + r + 226, low ? d.low : d.high, 20, 'm', 'middle', w - 8); });
 });
 
 draw('f-gain', 'gain', d => d.rows.map(r => `${r[0]} ${d.full} ${amt(r[1], DATA.unit)}, ${d.part} ${amt(r[2], DATA.unit)}`).join(' / '), (g, d) => {
   const n = d.rows.length, w = 1440 / n, foot = 320, area = fitArea(d.rows.map(r => Math.max(r[1] || 0, Math.abs(r[2] || 0))), (w - 60) * 9, Math.min(250, w - 40)); sample(g, area, DATA.unit, d.rows.flatMap(r => [r[1], r[2]]));
-  d.rows.forEach(([name, full, part, when, who], i) => { const x = i * w, s = side(full, area), hot = name === d.key; flat(g, 'box', x + 2, foot - s, s, s); const q = square(g, x + 2, foot, part, area, hot ? 'seal' : 'navy'); if (part < 0) flat(g, 'gone', x + 2, foot - side(-part, area), side(-part, area), side(-part, area)); say(g, Math.max(s, q) > 60 ? x + 2 : x + s + 16, foot - (Math.max(s, q) > 60 ? Math.max(s, q) + 14 : 60), `${d.full} ${won(full)}`, 20, 'm', 'start', Math.max(s, q) > 60 ? w - 16 : w - s - 26); if (q > 70) { say(g, x + 16, foot - 18, won(part, 1), snug(won(part, 1), q - 20, 40), 'w b'); } else say(g, x + Math.max(s, q) + 16, foot - 10, won(part, 1), snug(won(part, 1), Math.max(90, w - s - 24), has(part) ? 32 : 20), 'b'); say(g, x, foot + 40, name, snug(name, w - 20, 24), 'b'); const low = para(g, x, foot + 72, when, w - 24, 18, '', 'start', 1.35); say(g, x, Math.max(foot + 124, low + 25), who, 18, 'm', 'start', w - 16); });
-  const t = 500; rule(g, 'thick', 0, t - 26, 1440, t - 26); const k = d.sum.length, cw = 1440 / k; d.sum.forEach(([name, v], i) => { const end = i === k - 1; if (i && (end || has(v))) say(g, i * cw - 44, t + 50, end ? '=' : v < 0 ? '-' : '+', 40, 'b', 'middle'); say(g, i * cw, t + 12, name, 19, 'm', 'start', cw - 60); say(g, i * cw, t + 58, !has(v) ? DATA.none : won(i && !end ? Math.abs(v) : v), has(v) ? 44 : 26, end ? 's b' : 'b', 'start', cw - 64); });
+  d.rows.forEach(([name, full, part, when, who], i) => { const x = i * w, s = side(full, area), hot = name === d.key; ruled(g, 'box', x + 2, foot - s, s); const q = square(g, x + 2, foot, part, area, hot ? 'seal' : 'navy'); if (part < 0) flat(g, 'gone', x + 2, foot - side(-part, area), side(-part, area), side(-part, area)); say(g, Math.max(s, q) > 60 ? x + 2 : x + s + 16, foot - (Math.max(s, q) > 60 ? Math.max(s, q) + 14 : 60), `${d.full} ${won(full)}`, 20, 'm', 'start', Math.max(s, q) > 60 ? w - 16 : w - s - 26); if (q > 70) { say(g, x + 16, foot - 18, won(part, 1), snug(won(part, 1), q - 20, 40), 'w b'); } else say(g, x + Math.max(s, q) + 16, foot - 10, won(part, 1), snug(won(part, 1), Math.max(90, w - s - 24), has(part) ? 32 : 20), 'b'); say(g, x, foot + 40, name, snug(name, w - 20, 24), 'b'); const low = para(g, x, foot + 72, when, w - 24, 20, '', 'start', 1.35); say(g, x, Math.max(foot + 124, low + 25), who, 20, 'm', 'start', w - 16); });
+  const t = 500; rule(g, 'thick', 0, t - 26, 1440, t - 26); const k = d.sum.length, cw = 1440 / k; d.sum.forEach(([name, v], i) => { const end = i === k - 1; if (i && (end || has(v))) say(g, i * cw - 44, t + 50, end ? '=' : v < 0 ? '-' : '+', 40, 'b', 'middle'); say(g, i * cw, t + 12, name, 20, 'm', 'start', cw - 60); say(g, i * cw, t + 58, !has(v) ? DATA.none : won(i && !end ? Math.abs(v) : v), has(v) ? 44 : 26, end ? 's b' : 'b', 'start', cw - 64); });
 });
 
 draw('f-duty', 'duty', d => d.rows.map(r => `${r[1]} ${has(r[4]) && has(r[5]) ? `${((d.first || 1) + r[4] - 2) % 12 + 1}~${((d.first || 1) + r[5] - 2) % 12 + 1}${d.month}` : DATA.none}`).join(SEP), (g, raw) => {
   const d = { ...raw, months: Math.ceil(Math.max(raw.months > 0 ? raw.months : 1, ...raw.rows.map(r => r[5] || 0))), step: raw.step > 0 ? raw.step : 3 }, month = v => ((d.first || 1) - 1 + v - 1) % 12 + 1;      /* 칸 번호 1이 몇 월인지는 first가 정한다 */
   const n = d.rows.length, top = 46, h = (580 - top) / n, x0 = 590, k = 620 / d.months, area = Math.min(h - 12, 58) ** 2 / Math.max(...d.rows.map(r => r[2] || 0), 1), f = Math.min(20, Math.max(16, h * .34));
-  d.heads.forEach((t, i) => say(g, [0, 120, 440, 1234][i], 26, t, 18, 'b n', 'start', [112, 310, 146, 206][i])); for (let m = 0; m < d.months; m++) if (d.months <= 18 || !(m % d.step)) say(g, x0 + (m + .5) * k, 26, month(m + 1) + (m ? '' : d.month), 17, 'm', 'middle'); rule(g, 'thick', 0, top - 6, 1440, top - 6);
+  d.heads.forEach((t, i) => say(g, [0, 120, 440, 1234][i], 26, t, 20, 'b n', 'start', [112, 310, 146, 206][i])); for (let m = 0; m < d.months; m++) if (d.months <= 18 || !(m % d.step)) say(g, x0 + (m + .5) * k, 26, month(m + 1) + (m ? '' : d.month), 20, 'm', 'middle'); rule(g, 'thick', 0, top - 6, 1440, top - 6);
   for (let m = d.step; m < d.months + 1; m += d.step) rule(g, 'cut', x0 + m * k, top, x0 + m * k, 580);
   d.rows.forEach(([code, name, cost, who, from, to, kpi], i) => { const y = top + i * h, c = y + h / 2, late = has(to) && to >= d.months; if (i) rule(g, 'thin', 0, y - 3, 1440, y - 3); const s = side(cost, area); flat(g, 'navy', 0, c - s / 2 - 3, s, s); say(g, has(cost) ? 66 : 0, c + 4, won(cost), has(cost) ? snug(won(cost), 46, f) : 16, 'b', 'start', has(cost) ? 50 : 112); say(g, 120, c + 4, code, f, 'n b', 'start', 40); say(g, 164, c + 4, name, snug(name, 268, f), 'b'); say(g, 440, c + 4, who, snug(who, 140, f)); if (has(from) && has(to)) bar(g, x0 + (from - 1) * k + 2, c - 3, (to - from + 1) * k - 4, late ? 'seal' : 'navy', Math.min(18, h * .3)); else say(g, x0 + 4, c + 4, has(from) ? speak('begins', { a: month(from) + d.month, none: DATA.none }) : has(to) ? speak('ends', { b: month(to) + d.month, none: DATA.none }) : DATA.none, 17, 'm'); say(g, 1234, c + 4, kpi, snug(kpi, 206, f), late ? 's b' : ''); });
 });
 
 draw('f-budget', 'budget', d => `${d.left}: ` + d.tasks.map(r => `${r[0]} ${won(r[1])}`).join(SEP) + `. ${d.right}: ` + d.terms.map(r => `${r[0]} ${won(r[1])}`).join(SEP), (g, d) => {
-  const all = whole(d.tasks.map(r => r[1])) ? sum(d.tasks.map(r => r[1])) : null, gap = 26, W = 960, slim = 92; let area = 620; const need = list => sum(list.map(r => Math.max(slim, side(r[1], area)))) + gap * (list.length - 1), tall = list => Math.max(30, ...list.map(r => side(r[1], area))); area = 240 ** 2 / Math.max(...d.tasks.map(r => r[1]), ...d.terms.map(r => r[1] * 1.5), .1); while (need(d.tasks) > W || need(d.terms) > W || tall(d.tasks) + tall(d.terms) > 420) area *= .98; sample(g, area, DATA.unit, [...d.tasks, ...d.terms].map(r => r[1]));
-  const line = (list, foot, title, share) => { let x = 0; const mid = foot - 10 - tall(list) / 2; list.forEach(([name, v]) => { const s = side(v, area), w = Math.max(slim, s), hot = name === d.key; flat(g, share ? (hot ? 'seal' : 'navy') : 'mist', x, mid - s / 2, s, s); if (s > 60) say(g, x + s / 2, mid + 12, won(v), snug(won(v), s - 18, 36), share ? 'w b' : 'n b', 'middle'); else say(g, x + s + (has(v) ? 8 : 0), mid + 8, won(v), has(v) ? 24 : 18, 'b'); para(g, x, foot + 28, share && all > 0 ? `${name} ${Math.round(v / all * 100)}%` : name, w + gap - 8, 18, hot ? 's b' : '', 'start', 1.25); x += w + gap; }); rule(g, 'thick', 0, foot, W, foot); };
-  const f1 = tall(d.tasks) + 44; say(g, 0, 20, d.left, 20, 'b n'); line(d.tasks, f1, d.left, 1); const f2 = f1 + 86 + tall(d.terms) + 18; say(g, 0, f1 + 82, d.right, 20, 'b n'); line(d.terms, Math.min(550, f2), d.right, 0);
+  const all = whole(d.tasks.map(r => r[1])) ? sum(d.tasks.map(r => r[1])) : null, gap = 46, W = 960, slim = 140; let area = 620; const need = list => sum(list.map(r => Math.max(slim, side(r[1], area)))) + gap * (list.length - 1), tall = list => Math.max(30, ...list.map(r => side(r[1], area))); area = 240 ** 2 / Math.max(...d.tasks.map(r => r[1]), ...d.terms.map(r => r[1] * 1.5), .1); while (need(d.tasks) > W || need(d.terms) > W || tall(d.tasks) + tall(d.terms) > 392) area *= .98; sample(g, area, DATA.unit, [...d.tasks, ...d.terms].map(r => r[1]));
+  const line = (list, foot, title, share) => { let x = 0; const mid = foot - 10 - tall(list) / 2; list.forEach(([name, v]) => { const s = side(v, area), w = Math.max(slim, s), hot = name === d.key; ruled(g, share ? (hot ? 'seal' : 'navy') : 'mist', x, mid - s / 2, s); /* 비중은 네모 안 숫자 밑에 적는다 */ const pct = share && all > 0 ? `${Math.round(v / all * 100)}%` : ''; if (s > 60) { say(g, x + s / 2, mid + (pct ? 2 : 13), won(v), snug(won(v), s - 18, s > 110 ? 40 : 30), share ? 'w b' : 'n b', 'middle'); if (pct) say(g, x + s / 2, mid + (s > 110 ? 32 : 25), pct, s > 110 ? 22 : 18, 'w b', 'middle'); } else say(g, x + s + (has(v) ? 8 : 0), mid + 8, pct ? `${won(v)}, ${pct}` : won(v), has(v) ? 22 : 18, 'b'); para(g, x, foot + 30, name, w + gap - 8, 20, hot ? 's b' : '', 'start', 1.25); x += w + gap; }); rule(g, 'thick', 0, foot, W, foot); };
+  const f1 = tall(d.tasks) + 44; say(g, 0, 20, d.left, 20, 'b n'); line(d.tasks, f1, d.left, 1); const f2 = f1 + 94 + tall(d.terms) + 18; say(g, 0, f1 + 82, d.right, 20, 'b n'); line(d.terms, Math.min(550, f2), d.right, 0);
   const h = 580 / d.facts.length; d.facts.forEach(([big, more], i) => { rule(g, i ? 'thin' : 'thick', 1030, i * h + 2, 1440, i * h + 2); say(g, 1030, i * h + 64, big, snug(big, 410, 36), 'b'); para(g, 1030, i * h + 104, more, 400, 20); });
 });
 
 draw('f-risk', 'risk', d => d.rows.map(r => `${r[0]} ${amt(r[1], `${DATA.unit} ${speak('loss')}`)}`).join(SEP) + `. ${d.end} ${amt(whole([d.start[1], ...d.rows.map(r => r[1])]) ? d.start[1] - sum(d.rows.map(r => r[1])) : null, DATA.unit)}`, (g, d) => {
   const left = whole([d.start[1], ...d.rows.map(r => r[1])]) ? +(d.start[1] - sum(d.rows.map(r => r[1]))).toFixed(6) : null, all = [d.start[1], ...d.rows.map(r => r[1]), left], n = all.length, gap = Math.min(70, 400 / n), foot = 246, area = fitArea(all, Math.max(300, 1440 - gap * n - 110 * d.rows.length), 210), room = Math.min(90, (1440 - gap * (n - 1) - sum(all.map(v => side(Math.abs(v), area)))) / n); let x = 0; sample(g, area, DATA.unit, all);
-  all.forEach((v, i) => { const end = !i || i === n - 1, s = side(Math.abs(v), area), w = s > 120 ? s : Math.max(n > 6 ? 0 : end ? 160 : 120, s + room); if (i) say(g, x - gap / 2, foot - 24, end ? '=' : v < 0 ? '+' : '-', 40, 'b', 'middle'); flat(g, end ? (i ? (v < 0 ? 'gone' : 'seal') : 'navy') : 'gone', x, foot - s, s, s); const big = won(v); if (s > 120) say(g, x + 14, foot - 18, big, snug(big, s - 22, 40), end && v >= 0 ? 'w b' : 's b'); else say(g, x + s + 8, foot - 8, big, has(v) ? snug(big, 84, 28) : 18, 's b'); say(g, x, foot + 32, end ? (i ? d.end : d.start[0]) : `※ ${i}`, 20, end ? 'b' : 's b', 'start', w + (i === n - 1 ? 0 : gap - 40)); if (end && s > 120 && d.sales > 0) say(g, x + 14, foot - 62, `${d.rate} ${(v / d.sales * 100).toFixed(1)}%`, snug(d.rate + ' 00.0%', s - 22, 21), 'w'); x += w + gap; });
-  rule(g, 'thick', 0, foot, 1440, foot); const X = [0, 520, 690, 1180], top = 344, h = Math.min(76, 232 / d.rows.length); d.heads.forEach((t, i) => say(g, X[i], top - 12, t, 18, 'b n', 'start', [510, 160, 480, 260][i])); rule(g, 'thick', 0, top, 1440, top);
-  d.rows.forEach(([name, v, plan, when], i) => { const y = top + i * h, c = y + h / 2 + 7; if (i) rule(g, 'thin', 0, y, 1440, y); alarm(g, 0, c + 3, 30); say(g, 44, c, name, snug(name, 460, 22), 'b'); say(g, X[1], c, has(v) ? won(-v, 1) : DATA.none, has(v) ? 24 : 18, 's b', 'start', 160); say(g, X[2], c, plan, snug(plan, 470, 20)); say(g, X[3], c, when, snug(when, 255, 20), 'b'); });
+  all.forEach((v, i) => { const end = !i || i === n - 1, s = side(Math.abs(v), area), w = s > 120 ? s : Math.max(n > 6 ? 0 : end ? 160 : 120, s + room); if (i) say(g, x - gap / 2, foot - 24, end ? '=' : v < 0 ? '+' : '-', 40, 'b', 'middle'); ruled(g, end ? (i ? (v < 0 ? 'gone' : 'seal') : 'navy') : 'gone', x, foot - s, s); const big = fixed(v, '', all); if (s > 120) say(g, x + 14, foot - 18, big, snug(big, s - 22, 40), end && v >= 0 ? 'w b' : 's b'); else say(g, x + s + 8, foot - 8, big, has(v) ? snug(big, 84, 28) : 18, 's b'); say(g, x, foot + 32, end ? (i ? d.end : d.start[0]) : `※ ${i}`, 20, end ? 'b' : 's b', 'start', w + (i === n - 1 ? 0 : gap - 40)); if (end && s > 120 && d.sales > 0) say(g, x + 14, foot - 62, `${d.rate} ${(v / d.sales * 100).toFixed(1)}%`, snug(d.rate + ' 00.0%', s - 22, 21), 'w'); x += w + gap; });
+  rule(g, 'thick', 0, foot, 1440, foot); const even = v => '-' + fixed(Math.abs(v), '', all), X = [0, 520, 690, 1180], top = 344, h = Math.min(76, 232 / d.rows.length); d.heads.forEach((t, i) => say(g, X[i], top - 12, t, 20, 'b n', 'start', [510, 160, 480, 260][i])); rule(g, 'thick', 0, top, 1440, top);
+  d.rows.forEach(([name, v, plan, when], i) => { const y = top + i * h, c = y + h / 2 + 7; if (i) rule(g, 'thin', 0, y, 1440, y); alarm(g, 0, c + 3, 30); say(g, 44, c, name, snug(name, 460, 22), 'b'); say(g, X[1], c, has(v) ? (v > 0 ? even(v) : won(-v, 1)) : DATA.none, has(v) ? 24 : 18, 's b', 'start', 160); say(g, X[2], c, plan, snug(plan, 470, 20)); say(g, X[3], c, when, snug(when, 255, 20), 'b'); });
 });
 
 draw('f-ask', 'ask', d => d.rows.map(r => r[0]).join(SEP), (g, d) => {
   const h = 336 / d.rows.length; d.rows.forEach(([t, u], i) => { const y = i * h; rule(g, i ? 'thin' : 'thick', 0, y + 2, 800, y + 2); const z = Math.min(1, h / 84), c = y + h / 2; say(g, 0, c + 22 * z, String(i + 1), 56 * z, 's b'); say(g, 62, c - 4 * z, t, snug(t, 730, Math.max(18, 28 * z)), 'b'); say(g, 62, c + 32 * z, u, snug(u, 730, Math.max(16, 20 * z))); });
-  if (DATA.seal) seals(g, DATA.seal, 870, 2, 568, 200); const [name, list] = d.next; say(g, 870, 250, name, 20, 'b n'); rule(g, 'thick', 870, 264, 1440, 264); const k = Math.min(48, 180 / list.length); list.forEach(([a, b, c], i) => { const y = 264 + i * k; if (i) rule(g, 'thin', 870, y, 1440, y); say(g, 870, y + k / 2 + 7, a, 19, 'b', 'start', 108); say(g, 984, y + k / 2 + 7, b, snug(b, 440 - broad(c, 18, ''), 19)); say(g, 1440, y + k / 2 + 7, c, 18, 'm', 'end'); });
-  flat(g, 'navy', 0, 470, 1440, 110); const f = 1440 / d.facts.length; d.facts.forEach(([a, b], i) => { say(g, 28 + i * f, 508, a, 19, 'w', 'start', f - 40); say(g, 28 + i * f, 550, b, snug(b, f - 40, 30), 'w b'); });
+  if (DATA.seal) seals(g, DATA.seal, 870, 2, 568, 200); const [name, list] = d.next; say(g, 870, 250, name, 20, 'b n'); rule(g, 'thick', 870, 264, 1440, 264); const k = Math.min(48, 180 / list.length); list.forEach(([a, b, c], i) => { const y = 264 + i * k; if (i) rule(g, 'thin', 870, y, 1440, y); say(g, 870, y + k / 2 + 7, a, 20, 'b', 'start', 108); say(g, 984, y + k / 2 + 7, b, snug(b, 440 - broad(c, 20, ''), 19)); say(g, 1440, y + k / 2 + 7, c, 20, 'm', 'end'); });
+  flat(g, 'navy', 0, 470, 1440, 110); const f = 1440 / d.facts.length; d.facts.forEach(([a, b], i) => { say(g, 28 + i * f, 508, a, 20, 'w', 'start', f - 40); say(g, 28 + i * f, 550, b, snug(b, f - 40, 30), 'w b'); });
 });
 /* 마지막 손질. 선이 지나가는 글자에는 바탕 판을 깔고, 바탕과 대비가 모자란 글자는 색을 바꾼다. 도형에 가린 글자는 맨 앞으로 옮긴다 */
 const settle = svg => {
@@ -938,8 +964,34 @@ g.setAttribute('aria-label', (title ? title + '. ' : '') + window.slWord.chart +
 });
 }
 W.addEventListener('load', function () { setTimeout(name, 0); });
-function fitTitles() {
+function lift(s, h, S, first) {
+if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+while (w.nextNode()) {
+if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+r.selectNodeContents(w.currentNode);
+var b = r.getBoundingClientRect();
+if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+}
+var up = Math.min(box(h).top - top, S.width * 0.024);
+if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+}
+function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+function hits(s, h) {
+var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+if (u && u.textContent.trim()) a.push(box(u));
+while (w.nextNode()) {
+var n = w.currentNode, p = n.parentElement;
+if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+r.selectNodeContents(n);
+var b = r.getBoundingClientRect();
+if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+}
+return false;
+}
 function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+function fitTitles() {
+var low = 1, all = [];
 slides().forEach(function (s) {
 if (s.hasAttribute('data-hd-skip')) return;
 var h = s.querySelector('[data-hd="title"]');
@@ -948,21 +1000,29 @@ var under = [s.querySelector('[data-hd="sub"]'), s.querySelector('[data-hd="body
 return e && e.getClientRects().length && e.textContent.trim();
 })[0];
 var S = s.getBoundingClientRect(), W = S.width;
-['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
 var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
 function bad() {
 var b = box(h);
 if (b.right > S.right - pad + 2) return true;
+if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+if (b.height > first.height * 1.5 && hits(s, h)) return true;
 return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
 }
 if (!bad()) return;
 var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
 h.style.whiteSpace = 'normal';
 h.style.lineHeight = '1.2';
+h.style.setProperty('text-wrap', 'balance');
 h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+if (bad()) h.style.lineHeight = '1.14';
+if (bad()) lift(s, h, S, first);
 while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+if (k < 1) low = Math.min(low, k);
 });
+if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
 }
 function tidy() { try { fitTitles(); name(); } catch (e) {} }
 if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

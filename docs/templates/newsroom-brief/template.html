@@ -17,18 +17,37 @@ body { background: var(--paper); color: var(--ink); font-family: var(--sans); fo
 .page .unit { position: absolute; left: 5cqw; top: 14.2cqh; font-size: 1.5cqw; font-weight: 700; line-height: 1.25; white-space: nowrap; }
 .sheet { position: absolute; left: 5cqw; top: 22.9cqh; width: 90cqw; height: 66.9cqh; }
 .sheet > svg, .whole { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.src { position: absolute; left: 5cqw; right: 18cqw; bottom: 3.6cqh; font-size: 0.9cqw; line-height: 1.4; color: var(--mute); }
+.src { position: absolute; left: 5cqw; right: 18cqw; bottom: 3.6cqh; font-size: 1.0625cqw; line-height: 1.4; color: var(--mute); }
 svg text { font-family: var(--sans); fill: var(--ink); letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
+svg tspan { letter-spacing: 0; word-spacing: 0.14em; }
 svg .mute { fill: var(--mute); }
 svg .blue { fill: var(--blue); }
 svg .pale { fill: var(--white); }
 .nameplate { position: absolute; left: 5cqw; right: 5cqw; top: 3.4cqh; display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 1.2cqh; border-bottom: 6px solid var(--ink); }
 .nameplate strong { font-size: 6.4cqw; font-weight: 900; line-height: 1; letter-spacing: -0.06em; }
-.nameplate span { font-size: 1.2cqw; font-weight: 700; line-height: 1.5; text-align: right; }
+.nameplate span { font-size: 1.25cqw; font-weight: 700; line-height: 1.5; text-align: right; }
 .front h1 { position: absolute; left: 5cqw; right: 5cqw; top: 19.2cqh; font-size: 3.6cqw; font-weight: 800; line-height: 1.2; letter-spacing: -0.045em; }
+.front .lede { position: absolute; left: 5cqw; right: 5cqw; top: 28.2cqh; font-size: 1.65cqw; font-weight: 700; line-height: 1.3; }
 @media print { .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1; visibility: visible; container-type: size; break-after: page; } .slide:last-child { break-after: auto; } }
+/* 긴 제목이 머리 선 위로 올라가지 않는 자리(cqw) */
+[data-hd="title"] { --hd-top: 3; }
 </style>
 <style id="sl-169">
+  /* 긴 제목은 옆으로 밀지 않고 두 줄로 접는다(fitTitles). */
+  [data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+  /* 한자와 가나는 한글 자간을 쓰면 빽빽하다. */
+  :root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+  /* 휴대전화를 세로로 들고 열면 돌려 보라고 한 번 알린다. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+    html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+    html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+    html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+  }
+  @keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @media print { html::after { display: none !important; } }
+  /* 여러 줄 글의 끝줄에 한 낱말만 남지 않게 한다. */
+  .sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
   /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
@@ -115,8 +134,9 @@ window.slWord = (function () {
 <div class="sl-frame">
 <section class="slide front active" data-id="cover" data-hd-skip>
   <div class="nameplate"><strong>다솜신문</strong><span>다솜물류 사내 소식 · 2026년 11월호<br>12월 1일(화) 발행</span></div>
-  <h1>연간 목표까지 420억 원 남았습니다</h1>
-  <svg class="whole" id="cover-page" viewBox="0 0 1600 900" role="img" aria-label="달마다 기사 한 단. 단의 길이가 월 매출이고 12월 단은 목표까지 필요한 420억 원만큼 비어 있습니다"></svg>
+  <h1>12월 22일부터 다섯 센터가 두 시간 더 엽니다</h1>
+  <p class="lede">늘어난 근무에는 수당과 대체 휴무를 드립니다. 근무 희망일은 12월 18일까지 알려 주세요.</p>
+  <svg class="whole" id="cover-page" viewBox="0 0 1600 900" role="img" aria-label="올해 매출 기사. 달마다 기사 한 단. 단의 길이가 월 매출이고 12월 단은 목표까지 필요한 420억 원만큼 비어 있습니다"></svg>
 </section>
 <section class="slide page" data-id="brief">
   <h2 data-hd="title">이번 달에는 세 가지를 먼저 읽어 주세요</h2><p class="unit" data-hd="sub">11월호 주요 소식과 관련 직원 수(기사 넓이 = 직원 수)</p>
@@ -125,12 +145,12 @@ window.slWord = (function () {
 </section>
 <section class="slide page" data-id="sales">
   <h2 data-hd="title">12월에 420억 원을 채우면 연간 목표에 닿습니다</h2><p class="unit" data-hd="sub">월 매출과 12월에 필요한 매출(억 원, 단의 길이 = 매출)</p>
-  <div class="sheet" data-hd="body"><svg id="sales-page" viewBox="0 0 1440 602" role="img" aria-label="지난해 12월 381억, 올해 11월 412억, 올해 12월 필요 420억 원"></svg></div>
+  <div class="sheet" data-hd="body"><svg id="sales-page" viewBox="0 0 1440 602" role="img" aria-label="지난해 12월 381억 원, 올해 11월 412억 원, 올해 12월 필요 420억 원"></svg></div>
   <p class="src">주: 11월 매출은 마감 전 잠정치입니다. 출처: 다솜물류 재무팀(2026년 11월 30일)</p>
 </section>
 <section class="slide page" data-id="deals">
   <h2 data-hd="title">11월에 새 계약 네 건, 186억 원을 맡았습니다</h2><p class="unit" data-hd="sub">11월에 맺은 계약(억 원, 계약 총액, 기사의 줄 수 = 금액)</p>
-  <div class="sheet" data-hd="body"><svg id="deals-page" viewBox="0 0 1440 602" role="img" aria-label="신선식품 82억, 생활용품 51억, 의약품 34억, 전자부품 19억 원"></svg></div>
+  <div class="sheet" data-hd="body"><svg id="deals-page" viewBox="0 0 1440 602" role="img" aria-label="신선식품 82억 원, 생활용품 51억 원, 의약품 34억 원, 전자부품 19억 원"></svg></div>
   <p class="src">주: 여러 해에 나누어 매출이 되는 금액입니다. 출처: 다솜물류 영업본부(2026년 11월 30일)</p>
 </section>
 <section class="slide page" data-id="weeks">
@@ -189,10 +209,10 @@ window.slWord = (function () {
 const DATA = {
   words: { pre: '$£€¥', sep: ', ', skip: '(빈 칸 제외)', gapUnit: { '%': '%p' }, perLine: '한 줄', tick: '눈금 하나', person: '한 사람', none: '자료 없음', same: '같음' },
   /* need는 아직 오지 않아 비워 둔 단이다. 목표가 없는 소식이면 need와 marks를 뺀다 */
-  cover: { unit: '억 원', names: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'], values: [352, 338, 371, 368, 379, 374, 381, 394, 403, 408, 412], need: 420, marks: [10], caption: '단의 길이 = 월 매출, 빈 단 = 12월에 필요한 매출' },
+  cover: { unit: '억 원', names: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'], values: [352, 338, 371, 368, 379, 374, 381, 394, 403, 408, 412], need: 420, marks: [10], head: '11월까지 매출 4,180억 원, 연간 목표까지 420억 원', caption: '단의 길이 = 월 매출, 빈 단 = 12월에 필요한 매출' },
   /* size가 넓이다. 첫 기사를 왼쪽에 크게, 나머지를 오른쪽에 쌓는다 */
-  brief: { unit: '명', items: [['연말 특별 운영', 520, '12월 22일부터 31일까지 다섯 센터가 운영 시간을 두 시간 늘립니다. 근무 희망일은 12월 18일까지 받습니다.'], ['매출 마감', 150, '12월 31일 정오까지 전표를 올려 주세요.'], ['냉장 차량 교체', 90, '12월 15일에 새 차 6대가 들어옵니다.']], who: '관련 직원' },
-  sales: { unit: '억 원', key: 2, rows: [['지난해 12월', 381], ['올해 11월', 412], ['올해 12월 필요', 420, 'blank']], says: [['4,180억 원', '11월까지 누적 매출입니다. 연간 목표는 4,600억 원입니다.'], ['10.2% 더', '지난해 12월보다 39억 원을 더 해야 합니다.'], ['고맙습니다', '올해 누적 매출은 지난해보다 10.6% 늘었습니다.']] },
+  brief: { unit: '명', items: [['연말 특별 운영', 520, '12월 22일부터 31일까지 다섯 센터가 운영 시간을 두 시간 늘립니다. 근무 희망일은 12월 18일까지 받습니다.'], ['매출 마감', 150, '12월 31일 정오까지 전표를 올려\u00a0주세요.'], ['냉장 차량 교체', 90, '12월 15일에 새 차 6대가\u00a0들어옵니다.']], who: '관련 직원' },
+  sales: { unit: '억 원', key: 2, rows: [['지난해 12월', 381], ['올해 11월', 412], ['올해 12월 필요', 420, 'blank']], says: [['4,180억 원', '11월까지 누적 매출입니다. 연간 목표는 4,600억 원입니다.'], ['10.2% 더', '지난해 12월보다 39억 원을 더\u00a0해야\u00a0합니다.'], ['고맙습니다', '올해 누적 매출은 지난해보다\u00a010.6%\u00a0늘었습니다.']] },
   deals: { unit: '억 원', key: 0, rows: [['신선식품 새벽 배송', 82, '새 고객, 2027년 3월 시작'], ['생활용품 통합 물류', 51, '기존 고객, 3년 연장'], ['의약품 냉장 운송', 34, '기존 고객, 노선 추가'], ['전자부품 창고 운영', 19, '기존 고객, 김해센터']] },
   weeks: { unit: '건', names: ['1주', '2주', '3주', '4주', '5주', '6주', '7주', '8주', '9주', '10주', '11주', '12주'], values: [24, 26, 23, 25, 22, 24, 16, 11, 9, 7, 6, 6], marks: [0, 11], split: 6, splitName: '실시간 관제를 시작한 때', before: '관제 전 6주 평균', after: '관제 뒤 6주 평균' },
   centers: { unit: '건', key: 3, names: ['10월', '11월'], less: '줄었습니다', more: '늘었습니다', rows: [['대전', 31, 14], ['평택', 32, 19], ['칠곡', 30, 20], ['이천', 48, 21], ['김해', 54, 36]], note: '김해센터에는 12월 8일부터 2교대와 새 동료 9명을 더해 일손을 돕습니다.' },
@@ -242,13 +262,13 @@ function copy(x, y, w, v, per, gap, o = {}) {
     { const ws = WORDS[i % 5]; let at = 0, j = 0; while (at < len - 0.5) { let l = Math.min(ws[j % 6] * k, len - at); if (len - at - l < 9 * k) l = len - at; s += `<rect x="${(x + at).toFixed(1)}" y="${(yy - th / 2).toFixed(1)}" width="${l.toFixed(1)}" height="${th.toFixed(1)}" fill="${c}"/>`; at += l + 5 * k; j++; } } }
   return s;
 }
-const legend = (x, y, per, u, side = 'end') => { const t = `${W.perLine} = ${num(per)}${u}`; return put(x, y, t, 18, 700, side); };
+const legend = (x, y, per, u, side = 'end') => { const t = `${W.perLine} = ${num(per)}${u}`; return put(x, y, t, 20, 700, side); };
 
 /* 01 표지: 달마다 한 단 */
 paint('cover', 'cover-page', d => {
-  const all = d.need == null ? d.values : [...d.values, d.need], n = all.length, cw = 1440 / n, per = perOf(top(all), 45), gap = 450 / (top(all) / per); let s = '';
-  all.forEach((v, i) => { const x = 80 + i * cw, w = cw - Math.min(18, cw * 0.2), need = i === d.values.length, key = need || (d.marks || []).includes(i), fs = !has(v) ? Math.min(20, w / 4) : Math.min(need || key ? 38 : 27, w / Math.max(2.2, num(v).length * 0.62)); s += (i ? rule(x - Math.min(9, cw * 0.1), 272, x - Math.min(9, cw * 0.1), 824, LINE, 1.5) : '') + put(x, 292, d.names[i], Math.min(20, cw * 0.24), 700, 'start', '', w) + put(x, 336, num(v), fs, 800, 'start', key ? 'blue' : '', w) + copy(x, 354, w, v, per, gap, { blank: need, color: key ? BLUE : PRINT }); });
-  return s + put(80, 872, d.caption, 18, 700, 'start', '', 1100) + legend(1520, 872, per, d.unit);
+  const all = d.need == null ? d.values : [...d.values, d.need], n = all.length, cw = 1440 / n, per = perOf(top(all), 45), gap = 372 / (top(all) / per); let s = rule(80, 316, 1520, 316, INK, 3) + put(80, 358, d.head || '', 28, 800, 'start', '', 1440);
+  all.forEach((v, i) => { const x = 80 + i * cw, w = cw - Math.min(18, cw * 0.2), need = i === d.values.length, key = need || (d.marks || []).includes(i), fs = !has(v) ? Math.min(20, w / 4) : Math.min(need || key ? 38 : 27, w / Math.max(2.2, num(v).length * 0.62)); s += (i ? rule(x - Math.min(9, cw * 0.1), 384, x - Math.min(9, cw * 0.1), 828, LINE, 1.5) : '') + put(x, 398, d.names[i], Math.min(20, cw * 0.24), 700, 'start', '', w) + put(x, 438, num(v), fs, 800, 'start', key ? 'blue' : '', w) + copy(x, 454, w, v, per, gap, { blank: need, color: key ? BLUE : PRINT }); });
+  return s + put(80, 872, d.caption, 20, 700, 'start', '', 1100) + legend(1520, 872, per, d.unit);
 });
 
 /* 02 주요 소식: 상자의 넓이가 관련 직원 수다 */
@@ -271,15 +291,15 @@ paint('sales', 'sales-page', d => {
 /* 04 계약: 기사 넷. 줄 수가 금액이다 */
 paint('deals', 'deals-page', d => {
   const n = d.rows.length, two = n > 5, per2 = two ? Math.ceil(n / 2) : n, cw = 1440 / per2, room = two ? 130 : 370, mx = top(d.rows.map(r => r[1])), per = perOf(mx, two ? 14 : 24), gap = room / (mx / per); let s = '';
-  d.rows.forEach(([name, v, note], i) => { const x = (i % per2) * cw, y = Math.floor(i / per2) * 300, key = i === d.key; s += (i % per2 ? rule(x - 16, y, x - 16, y + (two ? 270 : 570), LINE, 1.5) : '') + put(x, y + 26, name, Math.min(26, cw / 11), 800, 'start', '', cw - 26) + put(x, y + 58, note, Math.min(19, cw / 15), 600, 'start', '', cw - 26) + big(x, y + (two ? 108 : 140), v, d.unit, two ? 40 : key ? 72 : 54, 'start', key ? 'blue' : '', cw - 26) + copy(x, y + (two ? 126 : 172), cw - 32, v, per, gap, { color: key ? BLUE : PRINT }); });
+  d.rows.forEach(([name, v, note], i) => { const x = (i % per2) * cw, y = Math.floor(i / per2) * 300, key = i === d.key; s += (i % per2 ? rule(x - 16, y, x - 16, y + (two ? 270 : 570), LINE, 1.5) : '') + put(x, y + 26, name, Math.min(26, cw / 11), 800, 'start', '', cw - 26) + put(x, y + 58, note, Math.min(20, cw / 15), 600, 'start', '', cw - 26) + big(x, y + (two ? 108 : 140), v, d.unit, two ? 40 : key ? 72 : 54, 'start', key ? 'blue' : '', cw - 26) + copy(x, y + (two ? 126 : 172), cw - 32, v, per, gap, { color: key ? BLUE : PRINT }); });
   return s + legend(1424, 596, per, d.unit);
 });
 
 /* 05 주별 변화 */
 paint('weeks', 'weeks-page', d => {
   const n = d.values.length, cw = 1440 / n, mx = top(d.values), per = perOf(mx, 30), gap = 360 / (mx / per), avg = a => { const q = a.filter(v => v != null); return q.length ? Math.round(q.reduce((x, y) => x + y, 0) / q.length * 10) / 10 : null; }, part = a => unit(avg(a), d.unit) + (avg(a) !== null && !a.every(has) ? speak('skip') : ''), cut = d.split; let s = '';
-  d.values.forEach((v, i) => { const x = i * cw, w = cw - Math.min(20, cw * 0.2), key = d.marks.includes(i), late = cut != null && i >= cut; s += put(x, 78, d.names[i], Math.min(19, cw * 0.3), 700, 'start', '', cw - 4) + put(x, 124, num(v), Math.min(!has(v) ? 16 : key ? 50 : 32, w / Math.max(1.6, num(v).length * (has(v) ? 0.62 : 0.9))), 800, 'start', late ? 'blue' : '', cw - 4) + copy(x, 142, w, v, per, gap, { color: late ? BLUE : PRINT }); });
-  if (cut != null && cut > 0 && cut < n) { const x = cut * cw - 10; s += rule(x, 0, x, 540, BLUE, 3) + put(x + 14, 26, d.splitName, 21, 800, 'start', 'blue', 1420 - x - 14) + rule(0, 540, x - 14, 540, INK, 2) + rule(x + 14, 540, 1420, 540, INK, 2) + put(0, 584, `${d.before} ${part(d.values.slice(0, cut))}`, 24, 800, 'start', '', x - 20) + put(x + 14, 584, `${d.after} ${part(d.values.slice(cut))}`, 24, 800, 'start', 'blue', 1390 - x - broad(`${W.perLine} = ${num(per)}${d.unit}`, 18, 700)); }
+  d.values.forEach((v, i) => { const x = i * cw, w = cw - Math.min(20, cw * 0.2), key = d.marks.includes(i), late = cut != null && i >= cut; s += put(x, 78, d.names[i], Math.min(20, cw * 0.3), 700, 'start', '', cw - 4) + put(x, 124, num(v), Math.min(!has(v) ? 16 : key ? 50 : 32, w / Math.max(1.6, num(v).length * (has(v) ? 0.62 : 0.9))), 800, 'start', late ? 'blue' : '', cw - 4) + copy(x, 142, w, v, per, gap, { color: late ? BLUE : PRINT }); });
+  if (cut != null && cut > 0 && cut < n) { const x = cut * cw - 10; s += rule(x, 0, x, 540, BLUE, 3) + put(x + 14, 26, d.splitName, 21, 800, 'start', 'blue', 1420 - x - 14) + rule(0, 540, x - 14, 540, INK, 2) + rule(x + 14, 540, 1420, 540, INK, 2) + put(0, 584, `${d.before} ${part(d.values.slice(0, cut))}`, 24, 800, 'start', '', x - 20) + put(x + 14, 584, `${d.after} ${part(d.values.slice(cut))}`, 24, 800, 'start', 'blue', 1390 - x - broad(`${W.perLine} = ${num(per)}${d.unit}`, 20, 700)); }
   return s + legend(1420, 584, per, d.unit);
 });
 
@@ -287,8 +307,8 @@ paint('weeks', 'weeks-page', d => {
 paint('centers', 'centers-page', d => {
   const n = d.rows.length, cw = 1440 / n, mx = top(d.rows.flatMap(r => [r[1], r[2]])), per = perOf(mx, 56), gap = 380 / (mx / per); let s = '';
   d.rows.forEach(([name, a, b], i) => { const x = i * cw, w = (cw - 34) / 2, key = i === d.key, diff = a == null || b == null ? null : b - a, fs = Math.min(38, w / Math.max(1.4, num(b).length * 0.62)); s += (i ? rule(x - 14, 0, x - 14, 530, LINE, 1.5) : '') + put(x, 26, name, 25, 800, 'start', '', cw - 30) + put(x, 60, diff == null ? W.none : diff === 0 ? W.same : `${num(+Math.abs(diff).toFixed(6))}${W.gapUnit?.[d.unit] ?? d.unit} ${diff < 0 ? d.less : d.more}`, Math.max(16, Math.min(20, cw / 12)), 700, 'start', key ? 'blue' : '', cw - 26);
-    [[a, 1, d.names[0]], [b, 0, d.names[1]]].forEach(([v, blank, m], j) => { const px = x + j * (w + 8); s += put(px, 92, m, 16.5, 600, 'start', '', w) + put(px, 132, num(v), v == null ? Math.min(20, w / 4.2) : j ? fs : fs * 0.8, 800, 'start', j && key ? 'blue' : '', w + 2) + copy(px, 148, w, v, per, gap, { blank, color: j && key ? BLUE : PRINT, th: Math.max(3, gap * 0.52) }); }); });
-  return s + rule(0, 552, 1440, 552, INK, 3) + put(0, 588, d.note, 22, 700, 'start', '', 1420 - broad(`${W.perLine} = ${num(per)}${d.unit}`, 18, 700)) + legend(1440, 588, per, d.unit);
+    [[a, 1, d.names[0]], [b, 0, d.names[1]]].forEach(([v, blank, m], j) => { const px = x + j * (w + 8); s += put(px, 92, m, 20, 600, 'start', '', w) + put(px, 132, num(v), v == null ? Math.min(20, w / 4.2) : j ? fs : fs * 0.8, 800, 'start', j && key ? 'blue' : '', w + 2) + copy(px, 148, w, v, per, gap, { blank, color: j && key ? BLUE : PRINT, th: Math.max(3, gap * 0.52) }); }); });
+  return s + rule(0, 552, 1440, 552, INK, 3) + put(0, 588, d.note, 22, 700, 'start', '', 1420 - broad(`${W.perLine} = ${num(per)}${d.unit}`, 20, 700)) + legend(1440, 588, per, d.unit);
 });
 
 /* 07 현장의 말 */
@@ -300,7 +320,7 @@ paint('voice', 'voice-page', d => {
     if (w === null) { s += `<rect x="1" y="${py}" width="200" height="${ph}" fill="none" stroke="${LINE}" stroke-width="2" stroke-dasharray="6 6"/>`; return; } if (w < 1) { s += rule(0, py, 0, py + ph, INK, 3); return; }
     s += `<rect x="0" y="${py}" width="${w}" height="${ph}" fill="${c}"/>` + rule(0, road, w, road, WHITE, 2.5); for (let q = tick; q * k < w - 1; q += tick) s += rule(q * k, road, q * k, py + ph, WHITE, 2.5);
     if (z > 14) s += `<g fill="${WHITE}" transform="translate(${w * 0.06} ${road - z})"><rect width="${z * 1.35}" height="${z * 0.8}"/><path d="M${z * 1.42} ${z * 0.8}V${z * 0.26}H${z * 1.78}L${z * 2.02} ${z * 0.52}V${z * 0.8}Z"/><circle cx="${z * 0.34}" cy="${z * 0.83}" r="${z * 0.17}" stroke="${c}" stroke-width="3"/><circle cx="${z * 1.66}" cy="${z * 0.83}" r="${z * 0.17}" stroke="${c}" stroke-width="3"/></g>`; });
-  s += put(556, 598, `${d.tick || W.tick} = ${num(tick)}${d.unit}`, 18, 700, 'end') + rule(600, 0, 600, 602, INK, 3) + d.quote.map((t, i) => put(650, 78 + i * 74, (i ? '' : '“') + t + (i === d.quote.length - 1 ? '”' : ''), 50, 800, 'start', '', 800)).join('');
+  s += put(556, 598, `${d.tick || W.tick} = ${num(tick)}${d.unit}`, 20, 700, 'end') + rule(600, 0, 600, 602, INK, 3) + d.quote.map((t, i) => put(650, 78 + i * 74, (i ? '' : '“') + t + (i === d.quote.length - 1 ? '”' : ''), 50, 800, 'start', '', 800)).join('');
   const y = 78 + d.quote.length * 74; return s + put(650, y - 6, d.who, 22, 700) + rule(650, y + 70, 1440, y + 70, INK, 2) + put(650, y + 116, d.how[0], 25, 800) + lines(650, y + 156, d.how[1], 40, 22, 35, 600);
 });
 
@@ -310,18 +330,18 @@ paint('people', 'people-page', d => {
   const n = d.rows.length, sum = d.rows.reduce((a, r) => a + Math.max(0, r[1] || 0), 0) || 1, per = d.per && sum / d.per <= 48 ? d.per : perOf(sum, 48), gap = Math.min(26, 160 / n), blank = d.rows.filter(r => !(r[1] > 0)).length, least = Math.min(130, 1440 / n - gap), free = 1440 - gap * (n - 1);
   /* 좁은 칸은 이름이 들어갈 폭만 남기고 나머지를 사람 수로 나눈다. 사진의 폭은 언제나 사람 수에 비례한다 */
   let u = free / sum; for (let q = 0; q < 60 && d.rows.reduce((a, r) => a + Math.max(least, Math.max(0, r[1] || 0) * u), 0) > free + 0.5; q++) u *= 0.96;
-  let s = '', x = 0; d.rows.forEach(([name, v, note], i) => { const w = Math.max(0, v || 0) * u, slot = Math.max(least, w), key = i === 0, c = key ? BLUE : PRINT, one = per * u, m = Math.max(0, v || 0) / per, fig = Math.min(one * 0.86, 96), py = 214, ph = 276, foot = py + ph;
-    s += put(x, 28, name, 27, 800, 'start', '', slot) + big(x, 96, v, d.unit, 60, 'start', key ? 'blue' : '', slot) + fold(note, Math.max(5, Math.floor(slot / 17))).slice(0, 3).map((t, j) => put(x, 132 + j * 26, t, 18, 600, 'start', '', slot)).join('');
+  let s = '', x = 0; d.rows.forEach(([name, v, note], i) => { const w = Math.max(0, v || 0) * u, slot = Math.max(least, w), key = i === 0, c = key ? BLUE : PRINT, one = per * u, m = Math.max(0, v || 0) / per, fig = Math.min(one * 1.7, slot / 1.3, 104), py = 214, ph = 252, foot = py + ph;
+    s += put(x, 28, name, 27, 800, 'start', '', slot) + big(x, 96, v, d.unit, 60, 'start', key ? 'blue' : '', slot) + fold(note, Math.max(5, Math.floor(slot / 17))).slice(0, 3).map((t, j) => put(x, 132 + j * 26, t, 20, 600, 'start', '', slot)).join('');
     if (!has(v)) s += `<rect x="${x + 1}" y="${py}" width="${slot - 2}" height="${ph}" fill="none" stroke="${LINE}" stroke-width="2" stroke-dasharray="6 6"/>`; else if (!(v > 0)) s += rule(x, foot, x + slot, foot, INK, 2);
-    else { s += `<svg x="${x}" y="${py}" width="${w}" height="${ph}" viewBox="0 0 ${w} ${ph}"><rect width="${w}" height="${ph}" fill="${c}"/>`; for (let j = 0; j < m - 1e-6; j++) { const cx = (j + 0.5) * one, r = fig * 0.23, y0 = ph - fig * 1.55 - (j % 2 ? fig * 0.5 : 0); s += `<g fill="${WHITE}" opacity="${j % 2 ? 0.72 : 1}"><circle cx="${cx}" cy="${y0}" r="${r}"/><path d="M${cx - fig * 0.42} ${ph}V${y0 + r * 2.5}Q${cx - fig * 0.42} ${y0 + r * 1.35} ${cx} ${y0 + r * 1.35}T${cx + fig * 0.42} ${y0 + r * 2.5}V${ph}Z"/></g>`; } s += '</svg>'; }
+    else { s += `<svg x="${x}" y="${py}" width="${w}" height="${ph}" viewBox="0 0 ${w} ${ph}"><rect width="${w}" height="${ph}" fill="${c}"/>`; const total = Math.ceil(m - 1e-6), half = fig * 0.45, seats = Array.from({ length: total }, (_, j) => j); /* 뒷줄을 먼저 그리고 앞줄을 겹쳐 그린다 */ for (const j of [...seats.filter(j => j % 2), ...seats.filter(j => !(j % 2))]) { const cx = total < 2 ? w / 2 : half + (w - half * 2) * j / (total - 1), r = fig * 0.23, y0 = ph - fig * 1.55 - (j % 2 ? fig * 0.5 : 0); s += `<g fill="${WHITE}" opacity="${j % 2 ? 0.72 : 1}"><circle cx="${cx}" cy="${y0}" r="${r}"/><path d="M${cx - fig * 0.42} ${ph}V${y0 + r * 2.5}Q${cx - fig * 0.42} ${y0 + r * 1.35} ${cx} ${y0 + r * 1.35}T${cx + fig * 0.42} ${y0 + r * 2.5}V${ph}Z"/></g>`; } s += '</svg>'; }
     x += slot + gap; });
-  return s + rule(0, 520, 1440, 520, INK, 3) + put(0, 568, d.ask, 25, 700, 'start', '', 1400 - broad(`${W.person} = ${num(per)}${d.unit}`, 18, 700)) + put(1440, 568, `${W.person} = ${num(per)}${d.unit}`, 18, 700, 'end');
+  return s + rule(0, 508, 1440, 508, INK, 3) + put(0, 556, d.ask, 25, 700, 'start', '', 1400 - broad(`${W.person} = ${num(per)}${d.unit}`, 20, 700)) + put(1440, 556, `${W.person} = ${num(per)}${d.unit}`, 20, 700, 'end');
 });
 
 /* 09 일정: 한 단이 한 주, 한 줄이 하루 */
 paint('cal', 'calendar-page', d => {
   const first = (new Date(d.year, d.month - 1, 1).getDay() + 6) % 7, last = new Date(d.year, d.month, 0).getDate(), weeks = Math.ceil((first + last) / 7), cw = 1440 / weeks, rh = 62; let s = '';
-  for (let i = 1; i <= last; i++) { const c = Math.floor((first + i - 1) / 7), r = (first + i - 1) % 7, x = c * cw, y = r * rh, on = d.band && i >= d.band[0] && i <= d.band[1], ev = (d.events || []).filter(e => e[0] === i).map(e => e[1]).join(SEP), nx = Math.max(48, 12 + broad('00', 25, 800)), dx = Math.max(78, nx + 12 + broad(d.days[r], 17, 600)), off = r > 4 || (d.holidays || []).includes(i), cls = on ? 'pale' : ''; s += (on ? `<rect x="${x}" y="${y}" width="${cw - 14}" height="${rh - 5}" fill="${BLUE}"/>` : rule(x, y, x + cw - 14, y, LINE, 1.5)) + put(x + 12, y + 38, i, 25, off ? 500 : 800, 'start', cls) + put(x + nx, y + 37, d.days[r], 17, 600, 'start', cls) + (ev ? put(x + dx, y + 38, ev, Math.min(19.5, (cw - 22 - dx) / (runOf(ev) * 0.93)), 800, 'start', cls, cw - 18 - dx) : on && i === d.band[0] ? put(x + dx, y + 38, d.band[2], 19.5, 800, 'start', cls, cw - 18 - dx) : ''); }
+  for (let i = 1; i <= last; i++) { const c = Math.floor((first + i - 1) / 7), r = (first + i - 1) % 7, x = c * cw, y = r * rh, on = d.band && i >= d.band[0] && i <= d.band[1], ev = (d.events || []).filter(e => e[0] === i).map(e => e[1]).join(SEP), nx = Math.max(48, 22 + broad('00', 25, 800)), dx = Math.max(78, nx + 12 + broad(d.days[r], 20, 600)), off = r > 4 || (d.holidays || []).includes(i), cls = on ? 'pale' : ''; s += (on ? `<rect x="${x}" y="${y}" width="${cw - 14}" height="${rh - 5}" fill="${BLUE}"/>` : rule(x, y, x + cw - 14, y, LINE, 1.5)) + put(x + 12, y + 38, i, 25, off ? 500 : 800, 'start', cls) + put(x + nx, y + 37, d.days[r], 20, 600, 'start', cls) + (ev ? put(x + dx, y + 38, ev, Math.min(19.5, (cw - 22 - dx) / (runOf(ev) * 0.93)), 800, 'start', cls, cw - 18 - dx) : on && i === d.band[0] ? put(x + dx, y + 38, d.band[2], 19.5, 800, 'start', cls, cw - 18 - dx) : ''); }
   return s + rule(0, 462, 1440, 462, INK, 3) + (!d.notice ? '' : put(0, 510, d.notice[0], 25, 800, 'start', '', 250) + lines(260, 510, d.notice[1], 62, 22, 36, 600));
 });
 
@@ -674,8 +694,36 @@ if (document.fonts) document.fonts.ready.then(() => { jobs.forEach(q => draw(...
   }
   W.addEventListener('load', function () { setTimeout(name, 0); });
   /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  /* 두 줄이 된 제목은 줄이기 전에 먼저 위의 빈 곳으로 올린다. 위에 다른 글자가 있으면 거기까지만 올린다. */
+  function lift(s, h, S, first) {
+    if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+    var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+      r.selectNodeContents(w.currentNode);
+      var b = r.getBoundingClientRect();
+      if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+    }
+    var up = Math.min(box(h).top - top, S.width * 0.024);
+    if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+  }
+  function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+  /* 두 줄 제목에 밀린 부제나 제목 자신이 다른 글자와 겹치는지 본다. */
+  function hits(s, h) {
+    var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+    if (u && u.textContent.trim()) a.push(box(u));
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+    }
+    return false;
+  }
+  function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
   function fitTitles() {
-    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    var low = 1, all = [];
     slides().forEach(function (s) {
       if (s.hasAttribute('data-hd-skip')) return;
       var h = s.querySelector('[data-hd="title"]');
@@ -684,21 +732,30 @@ if (document.fonts) document.fonts.ready.then(() => { jobs.forEach(q => draw(...
         return e && e.getClientRects().length && e.textContent.trim();
       })[0];
       var S = s.getBoundingClientRect(), W = S.width;
-      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      ['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
       var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
       function bad() {
         var b = box(h);
         if (b.right > S.right - pad + 2) return true;
+        if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+        if (b.height > first.height * 1.5 && hits(s, h)) return true;
         return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
       }
       if (!bad()) return;
       var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
       h.style.whiteSpace = 'normal';
       h.style.lineHeight = '1.2';
+      h.style.setProperty('text-wrap', 'balance');
       h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      if (bad()) h.style.lineHeight = '1.14';
+      if (bad()) lift(s, h, S, first);
       while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (k < 1) low = Math.min(low, k);
     });
+    /* 한 장이라도 줄었으면 크기가 같던 본문 제목을 모두 같은 크기로 맞춘다. */
+    if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
   }
   function tidy() { try { fitTitles(); name(); } catch (e) {} }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

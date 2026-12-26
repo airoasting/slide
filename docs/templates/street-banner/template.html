@@ -13,16 +13,18 @@ body { margin: 0; background: var(--air); color: var(--dye); font-family: var(--
 .slide { position: absolute; inset: 0; overflow: hidden; opacity: 0; visibility: hidden; background: var(--air); }
 .slide.active { opacity: 1; visibility: visible; }
 .slide.coral { background: var(--street); }
-.lane-tag { position: absolute; left: 5cqw; top: 3.6cqh; font-size: 1cqw; line-height: 1.3; font-weight: 700; }
+.lane-tag { position: absolute; left: 5cqw; top: 3.6cqh; font-size: 1.0625cqw; line-height: 1.3; font-weight: 700; }
 .lane-tag b { font-weight: 500; margin-left: 0.9cqw; }
 .headline { position: absolute; left: 5cqw; width: 90cqw; top: 7.6cqh; font-size: 2.85cqw; line-height: 1.2; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
 .caption { position: absolute; left: 5cqw; width: 90cqw; top: 15.9cqh; font-size: 1.5cqw; line-height: 1.25; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap; }
 /* 제목 자리: 네 귀에 고리를 단 현수막 천 */
 .headline::before { content: ''; position: absolute; z-index: -1; left: -2.4cqw; right: -2.4cqw; top: -5.6cqh; height: 18.4cqh; background: radial-gradient(circle at 0.75cqw 1.35cqh, var(--dye) 0.28cqw, #0000 0.3cqw), radial-gradient(circle at calc(100% - 0.75cqw) 1.35cqh, var(--dye) 0.28cqw, #0000 0.3cqw), radial-gradient(circle at 0.75cqw calc(100% - 1.35cqh), var(--dye) 0.28cqw, #0000 0.3cqw), radial-gradient(circle at calc(100% - 0.75cqw) calc(100% - 1.35cqh), var(--dye) 0.28cqw, #0000 0.3cqw), var(--cloth); border: 0.13cqw solid var(--dye); }
 .slide { isolation: isolate; }
+.ask-tag { position: absolute; right: 5cqw; top: 3.4cqh; height: 15.4cqh; padding: 0 1.6cqw; display: grid; align-content: center; row-gap: 0.3cqh; background: var(--flag); border: 0.125cqw solid var(--dye); font-size: 1.25cqw; line-height: 1.35; font-weight: 600; white-space: nowrap; }
+.ask-tag b { font-size: 1.75cqw; font-weight: 800; letter-spacing: -0.02em; }
 .span { position: absolute; left: 5cqw; width: 90cqw; top: 24.6cqh; height: 65.4cqh; }
 .span > svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.curb { position: absolute; left: 5cqw; bottom: 3.6cqh; width: 74cqw; font-size: 1cqw; line-height: 1.5; color: var(--washed); }
+.curb { position: absolute; left: 5cqw; bottom: 3.6cqh; width: 74cqw; font-size: 1.0625cqw; line-height: 1.5; color: var(--washed); }
 .coral .curb { color: var(--dye); }
 .coral.paved .curb { color: var(--cloth); }
 .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -32,14 +34,14 @@ body { margin: 0; background: var(--air); color: var(--dye); font-family: var(--
 .w9 { font-weight: 900; }
 /* 표지 */
 .big-print { position: absolute; left: 6.6cqw; top: 10.4cqh; width: 86.8cqw; text-align: center; font-size: 12.7cqw; line-height: 1.06; font-weight: 900; letter-spacing: -0.026em; white-space: nowrap; }
-.pavement { position: absolute; left: 5cqw; right: 5cqw; bottom: 3.4cqh; display: flex; align-items: baseline; gap: 2.6cqw; color: var(--cloth); font-size: 1.12cqw; font-weight: 500; }
+.pavement { position: absolute; left: 5cqw; right: 5cqw; bottom: 3.4cqh; display: flex; align-items: baseline; gap: 2.6cqw; color: var(--cloth); font-size: 1.25cqw; font-weight: 500; }
 .pavement span { flex: none; }
 .pavement strong { min-width: 0; font-size: 1.75cqw; font-weight: 800; letter-spacing: -0.02em; }
 /* 일정과 위험 */
 .stack { display: flex; flex-direction: column; justify-content: space-between; }
 .stack > svg { display: block; width: 100%; height: 57%; overflow: visible; }
-.hem { width: 100%; border-collapse: collapse; font-size: 1.12cqw; line-height: 1.35; }
-.hem th { text-align: left; font-size: 1.1cqw; font-weight: 600; color: var(--washed); padding: 0 1cqw 0.9cqh 0; }
+.hem { width: 100%; border-collapse: collapse; font-size: 1.25cqw; line-height: 1.35; }
+.hem th { text-align: left; font-size: 1.25cqw; font-weight: 600; color: var(--washed); padding: 0 1cqw 0.9cqh 0; }
 .hem td { border-top: 1.5px solid var(--dye); padding: 1.35cqh 1cqw 1.35cqh 0; font-weight: 500; }
 .hem td:first-child { font-weight: 800; }
 /* 마무리 */
@@ -51,12 +53,27 @@ body { margin: 0; background: var(--air); color: var(--dye); font-family: var(--
 .asks li { display: grid; grid-template-columns: 1fr 11.6cqw; align-content: center; column-gap: 2cqw; }
 .asks li + li { border-top: 1.5px dashed var(--dye); }
 .asks h3 { font-size: 1.95cqw; line-height: 1.3; font-weight: 800; letter-spacing: -0.025em; }
-.asks p { margin-top: 1cqh; font-size: 1.2cqw; line-height: 1.5; font-weight: 500; }
-.asks .due { align-self: center; font-size: 1.15cqw; line-height: 1.5; font-weight: 500; }
+.asks p { margin-top: 1cqh; font-size: 1.25cqw; line-height: 1.5; font-weight: 500; }
+.asks .due { align-self: center; font-size: 1.25cqw; line-height: 1.5; font-weight: 500; }
 .asks .due b { display: block; font-size: 1.7cqw; line-height: 1.35; font-weight: 800; white-space: nowrap; }
 @media print { body { overflow: visible; } .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1; visibility: visible; break-after: page; } .slide:last-of-type { break-after: auto; } .sl-nav { display: none; } }
 </style>
 <style id="sl-169">
+  /* 긴 제목은 옆으로 밀지 않고 두 줄로 접는다(fitTitles). */
+  [data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+  /* 한자와 가나는 한글 자간을 쓰면 빽빽하다. */
+  :root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+  /* 휴대전화를 세로로 들고 열면 돌려 보라고 한 번 알린다. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+    html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+    html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+    html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+  }
+  @keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @media print { html::after { display: none !important; } }
+  /* 여러 줄 글의 끝줄에 한 낱말만 남지 않게 한다. */
+  .sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
   /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
@@ -150,6 +167,7 @@ window.slWord = (function () {
   <p class="lane-tag">핵심 요약<b>빈 통 장보기 캠페인</b></p>
   <h2 class="headline" data-hd="title">첫 구매 고객이 8,400명으로 목표보다 20% 많음</h2>
   <p class="caption" data-hd="sub">핵심 지표 4개의 목표 대비 실적(%, 2026년 9월 7일~10월 18일)</p>
+  <p class="ask-tag"><span>승인 요청</span><b>예산 5,400만 원 재배분</b><span>11월 26일 경영회의에서 결정</span></p>
   <div class="span" data-hd="body"><svg id="goal-art" viewBox="0 0 1440 590" role="img" aria-label="도달 117%, 첫 구매 120%, 재구매율 110%, 1명당 비용 83%"></svg></div>
   <p class="curb">출처: 솔담마켓 마케팅팀 캠페인 집계(2026년 11월 20일). 재구매율은 첫 구매 후 4주 기준이며 11월 15일에 마감함.</p>
 </section>
@@ -185,7 +203,7 @@ window.slWord = (function () {
   <p class="lane-tag">함께 나타난 차이 2<b>동네별 설치 지점</b></p>
   <h2 class="headline" data-hd="title">300m 안에 많이 건 동네일수록 현수막 1장당 첫 구매가 많음</h2>
   <p class="caption" data-hd="sub">동네별 300m 안 설치 비중과 장당 첫 구매 고객(%, 명, 6개 점포, 2026년 9월 7일~10월 18일)</p>
-  <div class="span" data-hd="body"><svg id="towns-art" viewBox="0 0 1440 590" role="img" aria-label="300m 안 비중이 75%인 물빛동은 장당 35명, 19%인 새길동은 14.5명"></svg></div>
+  <div class="span" data-hd="body"><svg id="towns-art" viewBox="0 0 1440 590" role="img" aria-label="300m 안 비중이 75%인 물빛동은 장당 35.0명, 19%인 새길동은 14.5명"></svg></div>
   <p class="curb">출처: 솔담마켓 현수막 설치 대장, 지점별 확인 번호 집계(2026년 10월). 거리 말고 동네별 점포 크기와 유동 인구도 다름.</p>
 </section>
 <section class="slide" data-id="plan">
@@ -468,9 +486,9 @@ show('goal-art', ['goals'], function goals() {
     if (w > gap) rope(g, x + gap, y + 22, x + w, y + 24);
     if (w > 4) banner(g, x, y + 40, w, H, d.lead ? HUE.flag : HUE.street, { up: 16, vents: w > gap ? [[0.06, 0.8], [0.94, 0.8]] : null });
     const size = Math.min(slim ? 34 : 56, H * 0.6), room = w > size * d.show.length * 0.62; ink(g, room ? x + w / 2 : x + w + 14, y + 40 + H * 0.66, d.show, size, { side: room ? 'middle' : 'start', heft: 'w9' });
-    ink(g, x + 18, y + nameY, d.name, slim ? 21 : 24, { heft: 'w8' }); ink(g, x + 18, y + aimY, d.aimShow, 18, { heft: 'w5', hue: HUE.washed });
-    ink(g, x + 660, y + 94, rate == null ? NIL : comma(rate * 100) + '%', rate == null ? 26 : 46, { side: 'end', heft: 'w9' }); ink(g, x + 660, y + 122, d.low ? W.low : W.rate, 18, { side: 'end', hue: HUE.washed });
-    if (!i) ink(g, gap > 380 ? x + gap - 16 : 560, y + nameY, W.scale, 18, { side: 'end', hue: HUE.washed });
+    ink(g, x + 18, y + nameY, d.name, slim ? 21 : 24, { heft: 'w8' }); ink(g, x + 18, y + aimY, d.aimShow, 20, { heft: 'w5', hue: HUE.washed });
+    ink(g, x + 660, y + 94, rate == null ? NIL : comma(rate * 100) + '%', rate == null ? 26 : 46, { side: 'end', heft: 'w9' }); ink(g, x + 660, y + 122, d.low ? W.low : W.rate, 20, { side: 'end', hue: HUE.washed });
+    if (!i) ink(g, gap > 380 ? x + gap - 16 : 560, y + nameY, W.scale, 20, { side: 'end', hue: HUE.washed });
   });
 });
 
@@ -480,7 +498,7 @@ show('reach-art', ['channels'], function reach() {
   const x0 = 196, room = 990, pitch = 540 / rows.length, most = Math.max(4, rows[0].reach || 0), k = room / most, h = Math.min(74, pitch - 34);
   /* 눈금은 1, 2, 5 단위 가운데 네 칸을 넘지 않는 가장 작은 간격 */
   const ten = 10 ** Math.floor(Math.log10(most / 4)), tick = [1, 2, 5, 10].map(m => m * ten).find((t, i, all) => most / t <= 4 || most / t <= 5 && most / (all[i + 1] || t * 2) < 2.5);
-  for (let v = 0; v <= most; v += tick) { rope(g, x0 + v * k, 4, x0 + v * k, 552, 1, HUE.seam); ink(g, x0 + v * k, 580, v < TEXT.manUnit ? comma(v) : comma(v / TEXT.manUnit) + TEXT.won1, 17, { side: 'middle', hue: HUE.washed }); }
+  for (let v = 0; v <= most; v += tick) { rope(g, x0 + v * k, 4, x0 + v * k, 552, 1, HUE.seam); ink(g, x0 + v * k, 580, v < TEXT.manUnit ? comma(v) : comma(v / TEXT.manUnit) + TEXT.won1, 20, { side: 'middle', hue: HUE.washed }); }
   lamp(g, x0, 2, 552, { arm: 0 }); lamp(g, 1424, 26, 552, { arm: -1 });
   rows.forEach((d, i) => {
     const y = 14 + i * pitch, w = Math.max(0, d.reach || 0) * k, lead = DATA.reachKey ? d.key === DATA.reachKey : i === 0, tight = w < 24 + comma(d.reach).length * 22;
@@ -490,7 +508,7 @@ show('reach-art', ['channels'], function reach() {
     ink(g, tight ? x0 + w + 22 : x0 + 24, y + 18 + h * 0.66, comma(d.reach), Math.min(38, h * 0.62), { heft: 'w9' });
     ink(g, x0 + w + (tight ? 50 + comma(d.reach).length * Math.min(38, h * 0.62) * 0.6 : 22), y + 18 + h * 0.62, d.reach == null || !all ? '' : comma(d.reach / all * 100) + '%', 25, { heft: 'w8' });
   });
-  ink(g, 1396, 500, W.reach, 19, { side: 'end' }); ink(g, 1396, 540, comma(all) + W.person, 36, { side: 'end', heft: 'w9' });
+  ink(g, 1396, 500, W.reach, 20, { side: 'end' }); ink(g, 1396, 540, comma(all) + W.person, 36, { side: 'end', heft: 'w9' });
 });
 
 /* 04 전환: 기둥 사이 줄 = 앞 단계 100%, 천의 폭 = 다음 단계로 이어진 비율 */
@@ -510,7 +528,7 @@ show('steps-art', ['steps'], function steps() {
     banner(g, mid - w / 2, y, w, 232, d.lead ? HUE.flag : HUE.cloth, { up: 29, behind: HUE.street, vents: w > 120 ? [[0.25, 0.16], [0.75, 0.16], [0.25, 0.84], [0.75, 0.84]] : w > 60 ? [[0.5, 0.16], [0.5, 0.84]] : null });
     }
     ink(g, mid, 468, has(rate) ? comma(rate * 100) + '%' : NIL, has(rate) ? Math.min(gap < 240 ? 46 : 58, gap / 3.2) : 30, { side: 'middle', heft: 'w9' });
-    ink(g, mid, 502, list[i - 1].name + TEXT.steps1 + d.name, 18, { side: 'middle', heft: 'w8' }); ink(g, mid, 530, d.how || '', 18, { side: 'middle', heft: 'w5' });
+    ink(g, mid, 502, list[i - 1].name + TEXT.steps1 + d.name, 20, { side: 'middle', heft: 'w8' }); ink(g, mid, 530, d.how || '', 20, { side: 'middle', heft: 'w5' });
   });
 });
 
@@ -538,11 +556,11 @@ show('spend-art', ['channels'], function spend() {
     if (!one || !fits) aside.push(`${d.name} ${W.put} ${top}${TEXT.sep}${W.result} ${low}${TEXT.sep}${cost}`);
     a += w; b += v;
   });
-  ink(g, 0, y1 + 50, W.put, 25, { heft: 'w8' }); ink(g, 0, y1 + 82, budget(put1), 19, { hue: HUE.washed });
-  ink(g, 0, y2 + 50, DATA.words.result, 25, { heft: 'w8' }); ink(g, 0, y2 + 82, comma(put2) + W.person, 19, { hue: HUE.washed });
-  ink(g, 0, 532, DATA.words.result, 19, { heft: 'w8' }); ink(g, 0, 558, DATA.words.cost, 19, { heft: 'w8' });
-  ink(g, x0 + room, 584, W.mean + ' ' + won(pair.length && won1 ? paid * TEXT.moneyUnit / won1 : null), 18, { side: 'end', hue: HUE.washed });
-  if (aside.length) ink(g, 0, 584, aside.slice(0, 2).join(' / '), 17, { hue: HUE.washed });
+  ink(g, 0, y1 + 50, W.put, 25, { heft: 'w8' }); ink(g, 0, y1 + 82, budget(put1), 20, { hue: HUE.washed });
+  ink(g, 0, y2 + 50, DATA.words.result, 25, { heft: 'w8' }); ink(g, 0, y2 + 82, comma(put2) + W.person, 20, { hue: HUE.washed });
+  ink(g, 0, 532, DATA.words.result, 20, { heft: 'w8' }); ink(g, 0, 558, DATA.words.cost, 20, { heft: 'w8' });
+  ink(g, x0 + room, 584, W.mean + ' ' + won(pair.length && won1 ? paid * TEXT.moneyUnit / won1 : null), 20, { side: 'end', hue: HUE.washed });
+  if (aside.length) ink(g, 0, 584, aside.slice(0, 2).join(' / '), 20, { hue: HUE.washed });
 });
 
 /* 06 거리 단면: 가로축 = 점포와의 거리 구간, 천의 폭 = 장당 첫 구매 */
@@ -558,7 +576,7 @@ show('street-art', ['bands'], function street() {
     rope(g, mid - w / 2 + 6, y + 134, x, y + 156, 1.8); rope(g, mid + w / 2 - 6, y + 134, x + gap, y + 156, 1.8);
     banner(g, mid - w / 2, y, w, 140, d.near ? HUE.flag : HUE.cloth, { up: 28, behind: HUE.street, vents: big ? [[0.12, 0.85], [0.88, 0.85]] : null });
     ink(g, mid, big ? y + 90 : y + 202, comma(per(d)) + W.person, big ? 62 : 42, { side: 'middle', heft: 'w9' });
-    ink(g, mid, floor + 34, d.zone, 23, { side: 'middle', heft: 'w8', hue: HUE.cloth }); ink(g, mid, floor + 62, `${comma(d.sheets)}${DATA.words.count}${TEXT.sep}${comma(d.first)}${W.person}`, 18, { side: 'middle', hue: HUE.cloth });
+    ink(g, mid, floor + 34, d.zone, 23, { side: 'middle', heft: 'w8', hue: HUE.cloth }); ink(g, mid, floor + 62, `${comma(d.sheets)}${DATA.words.count}${TEXT.sep}${comma(d.first)}${W.person}`, 20, { side: 'middle', hue: HUE.cloth });
   });
   for (let i = 0; i <= list.length; i++) lamp(g, x0 + gap * i, 6, floor + 4, { arm: i === list.length ? -1 : 1, thick: 9, z: 1.15 });
   tree(g, 476, floor, 104, HUE.dye); tree(g, 1392, floor, 118, HUE.dye); tree(g, 770, floor, 92, HUE.dye);
@@ -573,17 +591,19 @@ show('street-art', ['bands'], function street() {
 /* 07 동네별: 두 기둥 사이 = 설치한 현수막 100%, 색 천 = 점포 300m 안에 건 비중, 흰 천 = 300m 밖 */
 show('towns-art', ['towns'], function towns() {
   const g = art('towns-art'), hung = d => Math.max(0, d.near || 0) + Math.max(0, d.far || 0), yieldOf = d => has(d.near) && has(d.far) && has(d.first) && d.near + d.far ? d.first / (d.near + d.far) : null, list = [...DATA.towns].sort((a, b) => big(yieldOf(b)) - big(yieldOf(a))), pitch = 534 / list.length, h = Math.min(58, pitch - 26), x0 = 180, room = 880, small = h < 40;
-  ink(g, x0, 20, W.near, 19, { heft: 'w8' }); ink(g, x0 + room, 20, W.far, 19, { side: 'end', heft: 'w8' }); ink(g, 1440, 20, phrase(TEXT.towns1, W.count, W.result), 19, { side: 'end', heft: 'w8' });
+  ink(g, x0, 20, W.near, 20, { heft: 'w8' }); ink(g, x0 + room, 20, W.far, 20, { side: 'end', heft: 'w8' }); ink(g, 1440, 20, phrase(TEXT.towns1, W.count, W.result), 20, { side: 'end', heft: 'w8' });
   lamp(g, x0, 34, 584, { arm: 0 }); lamp(g, x0 + room, 34, 584, { arm: 0 });
+  // 한 곳이라도 소수가 있으면 모두 소수 첫째 자리까지 적는다
+  const split = list.some(d => { const v = yieldOf(d); return v != null && Math.abs(v - Math.round(v)) >= 0.05; }), even = v => heads(v).replace(/^(\d[\d,]*)(?![\d.,])/, split ? '$1.0' : '$1');
   list.forEach((d, i) => {
     const y = 44 + i * pitch, all = has(d.near) && has(d.far) ? d.near + d.far : null, cut = hung(d) ? room * Math.max(0, d.near || 0) / hung(d) : 0, mid = y + 14 + h * 0.66, pct = all ? comma(d.near / all * 100) + '%' : NIL;
     wire(g, x0, y, x0 + room, y, 2);
     if (d.far > 0) banner(g, x0 + cut, y + 14, room - cut, h, HUE.cloth, { up: 12, dip: 4 });
     if (d.near > 0) banner(g, x0, y + 14, cut, h, d.lead ? HUE.flag : HUE.street, { up: 12, dip: 4 });
     ink(g, 0, mid, d.name, 26, { heft: 'w8' });
-    if (cut > 90) ink(g, x0 + 22, mid, pct, small ? 24 : 34, { heft: 'w9' }); if (cut > 190) ink(g, x0 + (small ? 94 : 124), mid, comma(d.near) + W.count, 19, { heft: 'w6' });
-    if (room - cut > 90) ink(g, x0 + room - 22, mid, comma(d.far) + W.count, 19, { side: 'end' });
-    ink(g, 1440, mid + 2, heads(yieldOf(d)), small ? 28 : 40, { side: 'end', heft: 'w9' });
+    if (cut > 90) ink(g, x0 + 22, mid, pct, small ? 24 : 34, { heft: 'w9' }); if (cut > 160) ink(g, x0 + (small ? 94 : 124), mid, comma(d.near) + W.count, 20, { heft: 'w6' });
+    if (room - cut > 90) ink(g, x0 + room - 22, mid, comma(d.far) + W.count, 20, { side: 'end' });
+    ink(g, 1440, mid + 2, even(yieldOf(d)), small ? 28 : 40, { side: 'end', heft: 'w9' });
     if (i) rope(g, x0 + room + 40, y - 2, 1440, y - 2, 1, HUE.seam);
   });
 });
@@ -596,8 +616,8 @@ show('plan-art', ['channels'], function plan() {
   /* 1명당 비용(unit)을 모르면 계산값을 비운다 */
   const yields = d => d.unit && has(d.next) ? d.next * TEXT.moneyUnit / d.unit : null;
   const cols = [[0, 'start', W.item], [312, 'end', DATA.words.was], [1010, 'start', ''], [1150, 'end', DATA.words.next], [1290, 'end', W.result + ' ' + W.done], [1440, 'end', W.result + ' ' + W.calc]];
-  cols.forEach(([x, side, t]) => t && ink(g, x, 18, t, 18, { side, hue: HUE.washed }));
-  ink(g, axis - 22, 18, W.less, 18, { side: 'end', hue: HUE.washed }); ink(g, axis + 22, 18, W.more, 18, { hue: HUE.washed });
+  cols.forEach(([x, side, t]) => t && ink(g, x, 18, t, 20, { side, hue: HUE.washed }));
+  ink(g, axis - 22, 18, W.less, 20, { side: 'end', hue: HUE.washed }); ink(g, axis + 22, 18, W.more, 20, { hue: HUE.washed });
   rows.forEach((d, i) => {
     const y = 40 + i * pitch, gap = move(d), w = Math.abs(gap || 0) * k, up = gap > 0, base = y + 22 + Math.min(50, pitch - 40) * 0.72;
     rope(g, 0, y + pitch - 6, 1440, y + pitch - 6, 1, HUE.seam);
@@ -612,7 +632,7 @@ show('plan-art', ['channels'], function plan() {
   rope(g, 0, 500, 1440, 500, 3);
   ink(g, 0, 542, W.sum, 25, { heft: 'w8' }); ink(g, 312, 542, comma(total(rows, 'spend')), 25, { side: 'end', heft: 'w8' }); ink(g, 1150, 542, comma(total(rows, 'next')), 25, { side: 'end', heft: 'w8' }); ink(g, 1290, 542, comma(total(rows, 'first')), 25, { side: 'end', heft: 'w8' }); ink(g, 1440, 542, comma(sum), 25, { side: 'end', heft: 'w8' });
   ink(g, axis, 542, '0', 20, { side: 'middle', heft: 'w8' });
-  ink(g, 1440, 580, !DATA.nextGoal ? '' : !sure ? `${W.goal} ${comma(DATA.nextGoal)}${W.person}` : Math.round(sum - DATA.nextGoal) ? phrase(TEXT.yields3, W.goal, comma(DATA.nextGoal), W.person, W.calc, comma(Math.abs(sum - DATA.nextGoal)), W.person, sum < DATA.nextGoal ? TEXT.yields1 : TEXT.yields2) : phrase(TEXT.yields4, W.goal, comma(DATA.nextGoal), W.person, W.calc), 19, { side: 'end' });
+  ink(g, 1440, 580, !DATA.nextGoal ? '' : !sure ? `${W.goal} ${comma(DATA.nextGoal)}${W.person}` : Math.round(sum - DATA.nextGoal) ? phrase(TEXT.yields3, W.goal, comma(DATA.nextGoal), W.person, W.calc, comma(Math.abs(sum - DATA.nextGoal)), W.person, sum < DATA.nextGoal ? TEXT.yields1 : TEXT.yields2) : phrase(TEXT.yields4, W.goal, comma(DATA.nextGoal), W.person, W.calc), 20, { side: 'end' });
 });
 
 /* 09 일정: 기둥 = 매월 1일, 천의 폭 = 기간(시작일 0시부터 종료일 24시) */
@@ -620,17 +640,17 @@ show('schedule-art', ['jobs', 'months'], function schedule() {
   const g = art('schedule-art'), at = (m, d) => Date.UTC(DATA.year || 2027, m - 1, d) / 864e5, span = DATA.months.filter(has), first = span[0], end = span[span.length - 1] + 1;
   if (!span.length) return;
   const x0 = 190, k = 1244 / (at(end, 1) - at(first, 1)), px = v => x0 + (v - at(first, 1)) * k, pitch = 292 / DATA.jobs.length;
-  for (let m = first; m <= end; m++) { lamp(g, px(at(m, 1)), 28, 330, { arm: 0, thick: 4, z: 0.7, hue: HUE.washed }); if (m < end) ink(g, px(at(m, 1)) + 12, 18, m + TEXT.schedule1, 19, { heft: 'w8' }); }
+  for (let m = first; m <= end; m++) { lamp(g, px(at(m, 1)), 28, 330, { arm: 0, thick: 4, z: 0.7, hue: HUE.washed }); if (m < end) ink(g, px(at(m, 1)) + 12, 18, m + TEXT.schedule1, 20, { heft: 'w8' }); }
   DATA.jobs.forEach((d, i) => {
     /* 날짜를 모르는 일은 천을 걸지 않고 이름과 '자료 없음'만 적는다. */
-    if (![...d.from, ...d.to].every(has)) { ink(g, 0, 71 + i * pitch, d.name, 22, { heft: 'w8' }); ink(g, x0 + 16, 71 + i * pitch, NIL, 19); return; }
+    if (![...d.from, ...d.to].every(has)) { ink(g, 0, 71 + i * pitch, d.name, 22, { heft: 'w8' }); ink(g, x0 + 16, 71 + i * pitch, NIL, 20); return; }
     const y = 34 + i * pitch, l = px(at(...d.from)), w = px(at(...d.to) + 1) - l, mid = l + w / 2;
     wire(g, x0, y, px(at(end, 1)), y, 1, 1.6);
     banner(g, l, y + 11, w, Math.min(38, pitch - 14), d.lead ? HUE.flag : HUE.street, { up: 10, dip: 3 });
     ink(g, 0, y + 37, d.name, 22, { heft: 'w8' }); const dates = `${d.from.join('.')}~${d.to.join('.')}`;
     /* 천이 좁으면 기간을 천 왼쪽 바깥에 적는다. */
-    if (w > 130) ink(g, mid, y + 36, dates, 19, { side: 'middle', heft: 'w8' }); else ink(g, l - 14, y + 36, dates, 19, { side: 'end', heft: 'w8' });
-    if (d.mark) { const over = l + w + 16 + d.mark.length * 18 > 1434; ink(g, over ? l - 14 : l + w + 16, y + 36, d.mark, 19, { side: over ? 'end' : 'start', heft: 'w8' }); }
+    if (w > 130) ink(g, mid, y + 36, dates, 20, { side: 'middle', heft: 'w8' }); else ink(g, l - 14, y + 36, dates, 20, { side: 'end', heft: 'w8' });
+    if (d.mark) { const over = l + w + 16 + d.mark.length * 18 > 1434; ink(g, over ? l - 14 : l + w + 16, y + 36, d.mark, 20, { side: over ? 'end' : 'start', heft: 'w8' }); }
   });
 });
 
@@ -1046,8 +1066,36 @@ function breaks(word) {
   }
   W.addEventListener('load', function () { setTimeout(name, 0); });
   /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  /* 두 줄이 된 제목은 줄이기 전에 먼저 위의 빈 곳으로 올린다. 위에 다른 글자가 있으면 거기까지만 올린다. */
+  function lift(s, h, S, first) {
+    if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+    var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+      r.selectNodeContents(w.currentNode);
+      var b = r.getBoundingClientRect();
+      if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+    }
+    var up = Math.min(box(h).top - top, S.width * 0.024);
+    if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+  }
+  function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+  /* 두 줄 제목에 밀린 부제나 제목 자신이 다른 글자와 겹치는지 본다. */
+  function hits(s, h) {
+    var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+    if (u && u.textContent.trim()) a.push(box(u));
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+    }
+    return false;
+  }
+  function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
   function fitTitles() {
-    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    var low = 1, all = [];
     slides().forEach(function (s) {
       if (s.hasAttribute('data-hd-skip')) return;
       var h = s.querySelector('[data-hd="title"]');
@@ -1056,21 +1104,30 @@ function breaks(word) {
         return e && e.getClientRects().length && e.textContent.trim();
       })[0];
       var S = s.getBoundingClientRect(), W = S.width;
-      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      ['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
       var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
       function bad() {
         var b = box(h);
         if (b.right > S.right - pad + 2) return true;
+        if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+        if (b.height > first.height * 1.5 && hits(s, h)) return true;
         return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
       }
       if (!bad()) return;
       var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
       h.style.whiteSpace = 'normal';
       h.style.lineHeight = '1.2';
+      h.style.setProperty('text-wrap', 'balance');
       h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      if (bad()) h.style.lineHeight = '1.14';
+      if (bad()) lift(s, h, S, first);
       while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (k < 1) low = Math.min(low, k);
     });
+    /* 한 장이라도 줄었으면 크기가 같던 본문 제목을 모두 같은 크기로 맞춘다. */
+    if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
   }
   function tidy() { try { fitTitles(); name(); } catch (e) {} }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

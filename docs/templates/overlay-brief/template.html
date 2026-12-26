@@ -26,12 +26,12 @@ svg text{font-family:inherit;fill:currentColor}
 .hd p{margin-top:1.1cqh;font-size:1.5cqw;line-height:1.45;font-weight:600;color:var(--mute)}
 .dark .hd p{color:#B7C6BF}
 /* 범례는 모든 본문 장의 같은 자리에 둔다: 회색 = 지금, 청록 = 계획, 자주 빗금 = 피해 */
-.key{position:absolute;left:4.8cqw;top:20.6cqh;display:flex;gap:2.2cqw;font-size:1.1cqw;line-height:1.4;font-weight:700}
+.key{position:absolute;left:4.8cqw;top:20.6cqh;display:flex;gap:2.2cqw;font-size:1.25cqw;line-height:1.4;font-weight:700}
 .key span{display:flex;align-items:center;gap:.6cqw}
 .key i{width:2.2cqw;height:1.1cqw;background:var(--now)}.key .p i{background:var(--plan)}.key .bad i{background:repeating-linear-gradient(135deg,var(--harm) 0 .16cqw,transparent .16cqw .42cqw);border:.12cqw solid var(--harm)}
 .body{position:absolute;left:4.8cqw;right:4.8cqw;top:26cqh;bottom:10.8cqh}
-.foot{position:absolute;left:4.8cqw;right:4.8cqw;bottom:3.8cqh;display:flex;justify-content:space-between;gap:3cqw;font-size:.92cqw;line-height:1.45;color:var(--mute)}
-.foot b{font-size:1.02cqw;font-weight:700;white-space:nowrap;padding-right:9cqw}
+.foot{position:absolute;left:4.8cqw;right:4.8cqw;bottom:3.8cqh;display:flex;justify-content:space-between;gap:3cqw;font-size:1.0625cqw;line-height:1.45;color:var(--mute)}
+.foot b{font-size:1.0625cqw;font-weight:700;white-space:nowrap}
 .dark .foot{color:#B7C6BF}
 .two{display:grid;gap:3cqw}
 .now{fill:var(--now)}.plan{fill:var(--plan)}.sheet{fill:var(--sheet)}.water{fill:#D8E3E2}.home{fill:#D5D9CF}
@@ -40,9 +40,9 @@ svg text{font-family:inherit;fill:currentColor}
 .gone{fill:none;stroke:var(--now-ink);stroke-width:1.8;stroke-dasharray:7 6}
 .hz{stroke:var(--harm);stroke-width:2.6}.hz-b{fill:none;stroke:var(--harm);stroke-width:2.4}
 .rule{stroke:var(--line);stroke-width:1.6;fill:none}.base{stroke:var(--ink);stroke-width:3;fill:none}.gap{fill:none;stroke:var(--paper,#EFF1EC);stroke-width:10}.gap-e{fill:none;stroke:var(--ink);stroke-width:1.6}.lim{stroke:var(--harm);stroke-width:3;fill:none;stroke-dasharray:12 7}
-.lane{stroke:#fff;stroke-width:3;stroke-dasharray:20 16;fill:none}
-.t{font-size:21px;font-weight:600}.s{font-size:18px;font-weight:500;fill:var(--mute)}.h{font-size:25px;font-weight:700;letter-spacing:-.02em}.v{font-size:42px;font-weight:800;letter-spacing:-.045em}.g{font-size:92px;font-weight:800;letter-spacing:-.06em}
-.pl{fill:var(--plan)}.ha{fill:var(--harm)}.nw{fill:var(--now-ink)}.on{fill:#fff}
+.grid{stroke:#fff;stroke-opacity:.34;stroke-width:1.2;fill:none}.lane{stroke:#fff;stroke-width:3;stroke-dasharray:20 16;fill:none}
+.t{font-size:21px;font-weight:600}.s{font-size:20px;font-weight:500;fill:var(--mute)}.h{font-size:25px;font-weight:700;letter-spacing:-.02em}.v{font-size:42px;font-weight:800;letter-spacing:-.045em}.g{font-size:92px;font-weight:800;letter-spacing:-.06em}
+#o-map .h{font-size:22.6px;letter-spacing:0}#o-map .t{font-size:22.6px}.pl{fill:var(--plan)}.ha{fill:var(--harm)}.nw{fill:var(--now-ink)}.on{fill:#fff}
 .col{display:flex;flex-direction:column;justify-content:center}
 .say{padding:2.2cqh 0;border-top:1.5px solid var(--line);font-size:1.3cqw;line-height:1.6;font-weight:500}
 .say:first-child{border-top:4px solid var(--plan)}
@@ -53,13 +53,31 @@ svg text{font-family:inherit;fill:currentColor}
 .co{position:absolute;left:4.8cqw;top:7cqh;width:31cqw;font-size:1.35cqw;line-height:1.45;font-weight:700}
 .cv h1{position:absolute;left:4.8cqw;top:23cqh;font-size:5cqw;line-height:1.14;font-weight:800;letter-spacing:-.06em}
 .cv .lead{position:absolute;left:4.8cqw;top:46cqh;width:29cqw;font-size:1.5cqw;line-height:1.6;font-weight:500}
-.cv .meta{position:absolute;left:4.8cqw;bottom:7cqh;font-size:1.15cqw;line-height:1.7;font-weight:500;color:var(--mute)}
+.cv .meta{position:absolute;left:4.8cqw;bottom:7cqh;font-size:1.25cqw;line-height:1.7;font-weight:500;color:var(--mute)}
+/* 마무리: 두 단의 첫 줄과 칸 높이를 맞춰 제목 바로 아래부터 채운다 */
+.fin{grid-template-columns:1fr 1fr;top:20.5cqh;bottom:11.5cqh}.fin .col{justify-content:stretch}.fin .col>*{flex:1;display:grid;grid-template-rows:repeat(3,1fr)}
+.fin .when li,.fin .qa li{padding:2.8cqh 0;font-size:1.75cqw;align-content:start}.fin .when li{grid-template-columns:12.5cqw 1fr}.fin .when b{font-size:2.5cqw}.fin .qa b{font-size:2.1cqw;margin-bottom:.4cqh}
 .qa li{padding:2.2cqh 0;border-top:1.5px solid #3B4E48;font-size:1.45cqw;line-height:1.6;font-weight:500}.qa li:first-child{border-top:4px solid #58C2B7}
 .qa b{display:block;font-size:1.75cqw;line-height:1.45;font-weight:700}
 .when li{display:grid;grid-template-columns:12cqw 1fr;gap:1.4cqw;align-items:baseline;padding:2.1cqh 0;border-top:1.5px solid #3B4E48;font-size:1.45cqw;line-height:1.55;font-weight:500}.when li:first-child{border-top:4px solid #58C2B7}
 .when b{font-size:2.3cqw;line-height:1.2;font-weight:800;letter-spacing:-.04em;color:#7FD6CB;white-space:nowrap}
 </style>
 <style id="sl-169">
+  /* 긴 제목은 옆으로 밀지 않고 두 줄로 접는다(fitTitles). */
+  [data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+  /* 한자와 가나는 한글 자간을 쓰면 빽빽하다. */
+  :root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+  /* 휴대전화를 세로로 들고 열면 돌려 보라고 한 번 알린다. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+    html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+    html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+    html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+  }
+  @keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @media print { html::after { display: none !important; } }
+  /* 여러 줄 글의 끝줄에 한 낱말만 남지 않게 한다. */
+  .sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
   /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
@@ -148,11 +166,11 @@ window.slWord = (function () {
 <div class="full"><svg id="o-cover" viewBox="0 0 1600 900"></svg></div>
 <p class="co">가온시, 가람로지스</p>
 <h1 data-room="31">가온 북부<br>물류허브 계획</h1>
-<p class="lead">새 진입로가 생기면 집 앞 화물차가 하루 2,700대 줄어들 전망입니다. 공사 소음과 먼지는 2027년 2월부터 10개월 동안 가장 심합니다.</p>
+<p class="lead">새 진입로가 생기면 집 앞 화물차가 하루 2,700대 줄어들 전망입니다. 공사 소음과 먼지는 2027년 2월부터 10개월 동안 가장 심합니다. 의견은 12월 18일까지 받습니다.</p>
 <p class="meta">2차 주민 설명회, 2026년 12월 4일<br>새봄동 주민센터 3층</p>
 </section>
 <section class="slide " data-id="change">
-<header class="hd"><h2 data-hd="title">집 앞 화물차는 줄지만 지역 전체 화물차와 공사 소음은 늘어납니다</h2><p data-hd="sub">좋아지는 것과 나빠지는 것을 같은 기준으로 비교했습니다(개장 첫해 평일 예측)</p></header>
+<header class="hd"><h2 data-hd="title">집 앞 화물차는 줄지만 지역 전체 화물차와 공사 소음은 늘어납니다</h2><p data-hd="sub">좋아지는 것과 나빠지는 것의 비교(개장 첫해 평일 예측)</p></header>
 <div class="key"><span><i></i>지금</span><span class="p"><i></i>계획, 개장 후(예측)</span><span class="bad"><i></i>불편과 피해</span></div>
 <div class="body" data-hd="body"><svg id="o-change" viewBox="0 0 1446 569"></svg></div>
 <footer class="foot"><span>주: 예측값은 교통영향평가 초안(2026.10)의 값이며 확정된 수치가 아닙니다</span><b>가온 북부 물류허브 주민 설명회</b></footer>
@@ -184,12 +202,12 @@ window.slWord = (function () {
 <section class="slide " data-id="asks">
 <header class="hd"><h2 data-hd="title">주민 요청 12건 중 9건은 반영했고 3건은 대안을 준비했습니다</h2><p data-hd="sub">1차 설명회(2026년 9월) 요청에 따라 바뀐 계획과 대안</p></header>
 <div class="key"><span><i></i>지금</span><span class="p"><i></i>계획, 개장 후(예측)</span></div>
-<div class="body" data-hd="body"><div class="two" style="grid-template-columns:55cqw 1fr;height:100%"><svg id="o-asks" viewBox="0 0 880 569"></svg><div class="col"><div class="say bad"><b>대안을 준비한 3건</b></div><div class="say">진입로를 지하로 내려 달라는 요청에는 공사가 2년 길어져 저소음 하역장으로 답합니다.</div><div class="say">건물 높이를 30m로 낮추는 대신 외벽에 나무와 덩굴을 심습니다.</div><div class="say">주민 채용 50% 의무는 목표 40%로 정하고 해마다 결과를 공개합니다.</div></div></div></div>
+<div class="body" data-hd="body"><div class="two" style="grid-template-columns:55cqw 1fr;height:100%"><svg id="o-asks" viewBox="0 0 880 569"></svg><div class="col"><div class="say bad"><b>대안을 준비한 3건</b></div><div class="say">진입로를 지하로 내려 달라는 요청에는 공사가 2년 길어져 저소음 하역장으로 답합니다.</div><div class="say">건물 높이를 30m로 낮추는 대신<br>외벽에 나무와 덩굴을 심습니다.</div><div class="say">주민 채용 50% 의무는 목표 40%로 정하고<br>해마다 결과를 공개합니다.</div></div></div></div>
 <footer class="foot"><span>주: 반영한 9건 가운데 수치가 바뀐 5건을 그렸습니다. 나머지 4건은 설명회 자료집에 있습니다. 출처: 1차 설명회 의견 처리표</span><b>가온 북부 물류허브 주민 설명회</b></footer>
 </section>
 <section class="slide " data-id="options">
-<header class="hd"><h2 data-hd="title">지하 진입로는 밤에 더 조용하지만 공사가 2년 길어집니다</h2><p data-hd="sub">지상과 지하 진입로를 네 가지 기준으로 포개어 비교했습니다(예측)</p></header>
-<div class="key"><span><i></i>지금</span></div>
+<header class="hd"><h2 data-hd="title">지하 진입로는 밤에 더 조용하지만 공사가 2년 길어집니다</h2><p data-hd="sub">지상과 지하 진입로의 네 가지 기준별 비교(예측)</p></header>
+<div class="key"></div>
 <div class="body" data-hd="body"><svg id="o-options" viewBox="0 0 1446 569"></svg></div>
 <footer class="foot"><span>주: 큰 글씨는 두 안 가운데 더 나은 값입니다. 출처: 실시계획 초안, 진입로 지하화 검토서(2026.11)</span><b>가온 북부 물류허브 주민 설명회</b></footer>
 </section>
@@ -200,21 +218,21 @@ window.slWord = (function () {
 <footer class="foot"><span>주: 세금 620억 원은 가온시 420억 원과 국비 200억 원입니다. 출처: 사업비 추정서(2026.10), 가온시 중기지방재정계획</span><b>가온 북부 물류허브 주민 설명회</b></footer>
 </section>
 <section class="slide " data-id="shares">
-<header class="hd"><h2 data-hd="title">방음창 지원금은 새봄동이 한 집 300만 원으로 가장 많습니다</h2><p data-hd="sub">동네별 한 집 방음창 지원금(만 원, 지금 제도와 2027년 계획)</p></header>
+<header class="hd"><h2 data-hd="title">방음창 지원금은 새봄동이 한 집 300만 원으로 가장 많습니다</h2><p data-hd="sub">동네별 방음창 지원금(지금 제도와 2027년 계획)</p></header>
 <div class="key"><span><i></i>지금</span><span class="p"><i></i>2027년 계획</span></div>
 <div class="body" data-hd="body"><svg id="o-shares" viewBox="0 0 1446 569"></svg></div>
 <footer class="foot"><span>주: 합계 24억 2,500만 원은 새 진입로 사업비 620억 원에 들어 있습니다. 출처: 소음 대책 계획 초안(2026.11)</span><b>가온 북부 물류허브 주민 설명회</b></footer>
 </section>
 <section class="slide " data-id="works">
-<header class="hd"><h2 data-hd="title">2027년 2월부터 10개월은 소음과 먼지가 가장 심합니다</h2><p data-hd="sub">공사 일정 위에 불편이 생기는 기간을 포갰습니다(2026년 9월~2029년 6월)</p></header>
+<header class="hd"><h2 data-hd="title">2027년 2월부터 10개월은 소음과 먼지가 가장 심합니다</h2><p data-hd="sub">공사 일정과 불편이 생기는 기간(2026년 9월~2029년 6월)</p></header>
 <div class="key"><span class="p"><i></i>계획, 개장 후(예측)</span><span class="bad"><i></i>불편과 피해</span></div>
 <div class="body" data-hd="body"><svg id="o-works" viewBox="0 0 1446 569"></svg></div>
 <footer class="foot"><span>주: 측정소 3곳의 소음과 먼지 결과를 매달 공개합니다. 기준을 넘으면 그날 공사를 멈춥니다. 출처: 공정 계획 초안(2026.11)</span><b>가온 북부 물류허브 주민 설명회</b></footer>
 </section>
 <section class="slide dark" data-id="close" data-hd-skip>
-<header class="hd"><h2>12월 18일까지 의견을 주시면 반영 여부와 이유를 알려 드리겠습니다</h2><p>1월 최종안에 넣을 의견을 받습니다</p></header>
-<div class="body two" style="grid-template-columns:1fr 1fr;top:23cqh"><div class="col"><ol class="when"><li><b>12월 18일</b><span>의견 접수를 마감합니다. 새봄동 주민센터 의견함과 시 누리집에서 받습니다.</span></li><li><b>1월 중</b><span>3차 설명회에서 의견마다 반영 여부와 이유를 설명해 드립니다.</span></li><li><b>2월</b><span>허가를 받으면 토목 공사를 시작합니다. 받지 못하면 미루고 다시 알려 드립니다.</span></li></ol></div>
-<div class="col"><ul class="qa"><li><b>밤에도 화물차가 다니나요?</b>다닙니다. 집 앞 도로는 밤 10시부터 아침 6시까지 300대에서 148대로 줄어들 전망입니다.</li><li><b>아이들 등굣길은 안전한가요?</b>아침 7~9시에는 집 앞 화물차 통행을 막고 신호를 5곳으로 늘립니다.</li><li><b>주민 일자리가 생기나요?</b>640명 가운데 40%인 256명을 주민으로 뽑는 것이 목표입니다.</li></ul></div></div>
+<header class="hd"><h2>12월 18일까지 의견을 주시면 반영 여부와 이유를 알려 드리겠습니다</h2><p>1월 최종안에 넣을 의견의 접수와 답변 일정</p></header>
+<div class="body two fin"><div class="col"><ol class="when"><li><b>12월 18일</b><span>의견 접수를 마감합니다.<br>주민센터와 시 누리집에서 받습니다.</span></li><li><b>1월 중</b><span>3차 설명회에서 의견마다<br>반영 여부와 이유를 설명해 드립니다.</span></li><li><b>2월</b><span>허가를 받으면 공사를 시작합니다.<br>받지 못하면 미루고 다시 알려 드립니다.</span></li></ol></div>
+<div class="col"><ul class="qa"><li><b>밤에도 화물차가 다니나요?</b>다닙니다. 집 앞 도로는 밤 10시부터 아침 6시까지<br>300대에서 148대로 줄어들 전망입니다.</li><li><b>아이들 등굣길은 안전한가요?</b>아침 7~9시에는 집 앞 화물차 통행을 막고<br>신호를 5곳으로 늘립니다.</li><li><b>주민 일자리가 생기나요?</b>640명 가운데 40%인 256명을<br>주민으로 뽑는 것이 목표입니다.</li></ul></div></div>
 <footer class="foot"><span>문의: 가온시 물류정책과, 새봄동 주민센터. 회사와 수치는 모두 가상입니다</span><b>가온 북부 물류허브 주민 설명회</b></footer>
 </section>
 </div>
@@ -253,7 +271,7 @@ const withUnit = (s, u) => s === speak('none') || s === speak('same') ? s : s + 
 const sum = a => a.reduce((p, c) => p + (ok(c) ? +c : 0), 0);
 const top = (a, floor = 1) => Math.max(floor, ...a.filter(ok).map(Number));
 /* room을 주면 그 폭에 들어가도록 글자를 줄인다. 15보다 작아지지 않는다 */
-const SIZE = { g: 92, v: 42, h: 25, t: 21, s: 18 };
+const SIZE = { g: 92, v: 42, h: 25, t: 21, s: 20 };
 const FACE = { g: [800, -.06], v: [800, -.045], h: [700, -.02], t: [600, 0], s: [500, 0] }, pen = document.createElement('canvas').getContext('2d'), family = getComputedStyle(document.querySelector('.slide') || document.body).fontFamily;
 /* 글자의 실제 폭을 잰다. 이름표를 막대 안에 둘지 밖에 둘지 이 폭으로 정한다. 글꼴이 늦게 오면 다 온 뒤에 다시 그린다 */
 const wide = (s, cls = 't') => { const c = cls.split(' ')[0], z = SIZE[c] || 20, [w, gap] = FACE[c] || [600, 0], q = String(s ?? '').replace(/&\w+;/g, 'W'); pen.font = `${w} ${z}px ${family}`; return pen.measureText(q).width + q.length * gap * z; };
@@ -288,8 +306,8 @@ const DATA = {
   bigUnit: { of: '만 원', per: 10000, whole: '{a}억 원', rest: '{a}억 {b}만 원' },
   unit: '대',
   roads: [ /* path는 1000x640 지도 안의 길 모양 */
-    { name: '가온대로', now: 1600, after: 440, path: 'M60 470H940', at: [90, 440] },
-    { name: '새봄로', now: 1300, after: 510, path: 'M330 40V600', at: [100, 590] },
+    { name: '가온대로', now: 1600, after: 440, path: 'M60 470H940', at: [576, 540] },
+    { name: '새봄로', now: 1300, after: 510, path: 'M330 40V600', at: [78, 590] },
     { name: '늘봄로', now: 800, after: 310, path: 'M560 250V600', at: [576, 590] },
     { name: '버들로', now: 500, after: 240, path: 'M60 250H760', at: [90, 232] }
   ],
@@ -310,12 +328,13 @@ const DATA = {
   asks: { say: '방음벽, 신호, 측정소, 녹지, 주민 채용 목표가 모두 처음 계획보다 늘어남', heads: ['처음 계획', '바뀐 계획'],
     rows: [['방음벽 길이', 0.8, 1.4, 'km'], ['신호 고치는 곳', 2, 5, '곳'], ['소음과 먼지 측정소', 1, 3, '곳'], ['완충 녹지 폭', 20, 35, 'm'], ['주민 채용 목표', 30, 40, '%']] },
   /* 두 안 비교. 첫째 안은 채운 띠, 둘째 안은 비치는 띠로 같은 축척에 포갠다. 줄마다 [이름, 지금 또는 null, 첫째 안, 둘째 안, 단위, 작을수록 좋으면 1] */
-  options: { say: '지하 진입로는 밤에 더 조용하지만 사업비가 760억 원 늘고 공사가 24개월 길어짐', names: ['지상 진입로(지금 계획)', '지하 진입로(주민 요청)'], same: '두 안이 같음',
+  options: { say: '지하 진입로는 밤에 더 조용하지만 사업비가 760억 원 늘고 공사가 24개월 길어짐', names: ['지상 진입로(지금 계획)', '지하 진입로(주민 요청)'], now: '지금', same: '두 안이 같음',
     rows: [['새 진입로 사업비', null, 620, 1380, '억 원', 1], ['진입로 공사 기간', null, 13, 37, '개월', 1], ['새봄동의 시끄러운 밤 시간', 6, 1, 0, '시간', 1], ['집 앞 화물차', 4200, 1500, 1500, '대', 1]] },
   /* 대상별 금액. 줄마다 [대상, 그 수, 지금 금액, 계획 금액]. bad를 1로 두면 늘어나는 몫을 부담으로 보고 자주 빗금으로 그린다. 단위가 '만 원'이면 1억이 넘는 값을 억과 만으로 나눠 적는다 */
   shares: { say: '한 집 방음창 지원금은 새봄동 300만 원, 버들동 250만 원, 늘봄동 150만 원임', unit: '만 원', count: '집', bad: 0, heads: ['동네', '한 집 지원금', '지금', '계획', '모두 더하면'],
+    key: '종이 높이 = 한 집 지원금, 폭 = 집 수, 넓이 = 모두 더한 금액. 한 칸 = {q}에 {v}씩', each: '한 집 {v}', whole: '모두 {v}',
     rows: [['새봄동', 420, 120, 300], ['버들동', 310, 100, 250], ['늘봄동', 260, 80, 150]] },
-  money: { say: '새 진입로 620억 원을 가온시 420억 원과 국비 200억 원으로 냄', unit: '억 원', short: '억', heads: ['쓰는 곳', '돈을 내는 곳'], uses: [['허브 건물과 설비', 1860], ['새 진입로', 620]], pays: [['가람로지스', 1860], ['가온시', 420, 1], ['국비', 200, 1]], tax: '세금 {t}억 원' },
+  money: { say: '새 진입로 620억 원을 가온시 420억 원과 국비 200억 원으로 냄', unit: '억 원', short: '억 원', heads: ['쓰는 곳', '돈을 내는 곳'], uses: [['허브 건물과 설비', 1860], ['새 진입로', 620]], pays: [['가람로지스', 1860], ['가온시', 420, 1], ['국비', 200, 1]], tax: '세금 {t}억 원' },
   works: { say: '토목 공사를 하는 2027년 2월부터 11월까지 소음과 먼지가 가장 심함', start: [2026, 9], end: [2029, 6],
     rows: [['허가 협의와 최종안', [2026, 9], [2027, 1]], ['토목 공사', [2027, 2], [2027, 11]], ['진입로 공사', [2027, 6], [2028, 6]], ['허브 건물 공사', [2027, 10], [2028, 12]], ['시험 운영', [2029, 1], [2029, 2]], ['개장', [2029, 3], [2029, 6]]],
     harm: [{ from: [2027, 2], to: [2027, 11], name: '가장 심한 10개월', strong: 1 }, { from: [2027, 12], to: [2028, 12], name: '남는 불편 13개월' }], tail: '집 앞 화물차가 줄어듭니다' }
@@ -343,7 +362,7 @@ function mapOf(c, words) {
   s += roads.map(r => road(r.path, w(r.after), 'r-plan')).join('') + (fresh ? road(fresh.path, w(freshSum), 'r-plan') + thin(fresh.path, freshSum) : '');
   if (c.hub && known(c.hub.box)) { const [x, y, a, b] = c.hub.box; s += rect(x, y, a, b, 'plan') + text(x + a / 2, y + b / 2 + 9, c.hub.name, 'h on', 'middle', a - 12); }
   const tag = (px, py, t, cls) => rect(px - 8, py - 24, Math.max(runOf(t) * 14 + 20, wide(t, cls) + 16), 34, 'sheet') + text(px, py, t, cls);
-  if (words) s += roads.filter(r => known(r.at)).map(r => tag(r.at[0], r.at[1] - (r.path.includes('V') ? 0 : w(r.now) / 2), `${r.name} ${pair(r.now, r.after, '')}`, 't')).join('');
+  if (words) s += roads.filter(r => known(r.at)).map(r => tag(r.at[0], r.at[1] - (r.path.includes('V') ? 0 : w(r.now) / 2), `${r.name} ${pair(r.now, r.after, '')}`, 'h')).join('');
   if (fresh && known(fresh.at)) s += tag(fresh.at[0], fresh.at[1], words ? `${fresh.name} ${num(freshSum)}` : fresh.name, 'h pl');
   return s;
 }
@@ -391,7 +410,7 @@ paint('o-noise', DATA.noise, (c, W, H) => {
   return c.rows.map(([n, a, b], i) => {
     const x0 = (pw + gap) * i, cw = pw / Math.max(1, c.hours.length), worse = v => ok(v) && (c.low ? v < c.limit : v > c.limit), cnt = q => q.filter(worse).length, some = q => q.some(ok) ? `${cnt(q)}` : null;
     let s = text(x0, 28, n, 'h', 'start', pw) + (!some(a) || !some(b) ? text(x0, 66, !some(a) && !some(b) ? speak('none') : !some(a) ? speak('noNow') : speak('noPlan'), 't nw', 'start', pw) : !lim ? '' : text(x0, 66, c.over.replace('{a}', cnt(a)).replace('{b}', cnt(b)) + (known([...a, ...b]) ? '' : speak('skip')), 't ' + (cnt(b) ? 'ha' : 'pl'), 'start', pw));
-    c.hours.forEach((t, j) => { const x = x0 + cw * j, p = a[j], q = b[j]; if (!ok(p) && !ok(q) && cw > 30) s += text(x + cw / 2, y0 - 10, speak('gap'), 's', 'middle', cw - 2); if (ok(p)) s += rect(x + 1, Y(p), cw - 2, y0 - Y(p), 'now'); if (ok(q)) { s += rect(x + cw * .2, Y(q), cw * .6, y0 - Y(q), 'plan'); if (lim && worse(q)) s += (c.low ? hz(x + cw * .2, Y(c.limit), cw * .6, Y(q) - Y(c.limit), 9) : rect(x + cw * .2, Y(q), cw * .6, Y(c.limit) - Y(q), 'sheet') + hz(x + cw * .2, Y(q), cw * .6, Y(c.limit) - Y(q), 9)) + text(x + cw / 2, c.low ? Y(Math.max(c.limit, ok(p) ? p : q)) - 10 : p - q > 3.4 ? Y(q) - 8 : Math.min(Y(q), ok(p) ? Y(p) : Y(q)) - 10, num(q), 'h ha', 'middle', cw - 2); } s += cw > 26 ? text(x + cw / 2, y0 + 28, t, 's', 'middle') : ''; });
+    c.hours.forEach((t, j) => { const x = x0 + cw * j, p = a[j], q = b[j]; if (!ok(p) && !ok(q) && cw > 30) s += text(x + cw / 2, y0 - 10, speak('gap'), 's', 'middle', cw - 2); if (ok(p)) s += rect(x + 1, Y(p), cw - 2, y0 - Y(p), 'now'); if (ok(q)) { s += rect(x + cw * .2, Y(q), cw * .6, y0 - Y(q), 'plan'); if (lim && worse(q)) s += (c.low ? hz(x + cw * .2, Y(c.limit), cw * .6, Y(q) - Y(c.limit), 9) : rect(x + cw * .2, Y(q), cw * .6, Y(c.limit) - Y(q), 'sheet') + hz(x + cw * .2, Y(q), cw * .6, Y(c.limit) - Y(q), 9)) + text(x + cw / 2, (c.low ? Y(q) : Y(c.limit)) + 31, num(q), 'h on', 'middle', cw * .6 - 4); } s += cw > 26 ? text(x + cw / 2, y0 + 28, t, 's', 'middle') : ''; });
     return s + (lim ? line(x0, Y(c.limit), x0 + pw, Y(c.limit), 'lim') : '') + line(x0, y0, x0 + pw, y0, 'base') + cut(x0, pw) + (i || !lim ? '' : rect(x0 + 6, Y(c.limit) + 8, Math.max(116, wide(`${c.limitWord} ${num(c.limit)}${c.unit}`, 't') + 16), 30, 'sheet') + text(x0 + 14, Y(c.limit) + 30, `${c.limitWord} ${num(c.limit)}${c.unit}`, 't ha'));
   }).join('') + (t => text(W, c.rows.length > 3 || pw - wide(c.rows.at(-1)?.[0], 'h') < wide(t, 's') + 20 ? 96 : 28, t, 's', 'end'))(speak('axis', { v: num(Math.floor(lo)) + c.unit }));
 });
@@ -402,8 +421,8 @@ paint('o-money', DATA.money, (c, W, H) => {
   const plus = a => sum(a.map(r => Math.max(0, r[1] || 0))), t = Math.max(plus(c.uses), plus(c.pays), 1e-9), k = W / t, U = c.short ?? c.unit ?? '', taxed = c.pays.filter(r => r[2]).map(r => r[1]), tax = total(taxed); const ends = []; let x = 0, u = 0, s = text(0, 28, c.heads[0], 'h nw') + text(0, 282, c.heads[1], 'h pl');
   /* 칸 안에 들어가는 글자 크기를 큰 것부터 고른다. 이름이 들어가지 않는 좁은 칸은 칸 밖에 이름과 금액을 적고 줄로 잇는다 */
   const pick = (q, room, sizes) => sizes.find(z => wide(q, z) <= room), up = [], down = [];
-  c.uses.forEach(([n, v]) => { const w = Math.max(0, v || 0) * k, a = pick(n, w - 36, ['h', 't']), b = pick(num(v) + U, w - 36, ['v', 'h', 't']); s += rect(u + 2, 52, Math.max(w - 4, w ? 2 : 0), 176, 'now'); if (a && b) s += text(u + 24, 92, n, a) + text(u + 24, b === 'v' ? 142 : 128, num(v) + U, b); else up.push({ x: u + w / 2, cell: w, t: `${n} ${amt(v, U)}` }); u += w; ends.push(u); });
-  c.pays.forEach(([n, v, g]) => { const w = Math.max(0, v || 0) * k, a = pick(n, w - 42, ['h', 't']), b = pick(num(v) + U, w - 42, ['v', 'h', 't']); s += rect(x + 2, 300, Math.max(w - 4, w ? 2 : 0), 176, 'plan'); if (a && b) s += text(x + 24, 340, n, a + ' on') + text(x + 24, b === 'v' ? 390 : 376, num(v) + U, b + ' on'); else down.push({ x: x + w / 2, cell: w, t: `${n} ${amt(v, U)}` }); if (g) s += rect(x + 2, 460, Math.max(w - 4, 0), 16, 'sheet') + hz(x + 2, 460, Math.max(w - 4, 0), 16, 9); x += w; });
+  c.uses.forEach(([n, v]) => { const w = Math.max(0, v || 0) * k, a = pick(n, w - 36, ['h', 't']), b = pick(num(v) + U, w - 36, ['v', 'h', 't']); s += rect(u + 2, 52, Math.max(w - 4, w ? 2 : 0), 176, 'now'); if (a && b) s += text(u + 16, 92, n, a) + text(u + 16, b === 'v' ? 142 : 128, num(v) + U, b); else up.push({ x: u + w / 2, cell: w, t: `${n} ${amt(v, U)}` }); u += w; ends.push(u); });
+  c.pays.forEach(([n, v, g]) => { const w = Math.max(0, v || 0) * k, a = pick(n, w - 26, ['h', 't']), b = pick(num(v) + U, w - 26, ['v', 'h', 't']); s += rect(x + 2, 300, Math.max(w - 4, w ? 2 : 0), 176, 'plan'); if (a && b) s += text(x + 16, 340, n, a + ' on') + text(x + 16, b === 'v' ? 390 : 376, num(v) + U, b + ' on'); else down.push({ x: x + w / 2, cell: w, t: `${n} ${amt(v, U)}` }); if (g) s += rect(x + 2, 460, Math.max(w - 4, 0), 16, 'sheet') + hz(x + 2, 460, Math.max(w - 4, 0), 16, 9); x += w; });
   const tell = (list, y, edge, lo) => { const cls = sum(list.map(q => wide(q.t, 't') + 18)) > W - lo ? 's' : 't'; return spread(list.map(q => ({ ...q, w: wide(q.t, cls) })), lo, W).map(q => text(q.at, y, q.t, cls) + (q.cell ? line(q.x, edge, Math.min(q.at + q.w, Math.max(q.at, q.x)), edge < y ? y - 19 : y + 6, 'rule') : '')).join(''); };
   s += tell(up, 28, 52, wide(c.heads[0], 'h') + 30) + tell(down, 506, 476, 0) + ends.filter(q => q > 1 && q < W - 1).map(q => line(q, 236, q, 292, 'rule')).join('');
   return s + (taxed.length ? text(W, H - 8, (ok(tax) ? c.tax.replace('{t}', num(tax)) : c.tax.replace(/\{t\}.*/, () => speak('none'))) + (ok(tax) && !known(taxed) ? speak('skip') : ''), (down.length ? 'h' : 'v') + ' ha', 'end') : '');
@@ -413,6 +432,8 @@ paint('o-money', DATA.money, (c, W, H) => {
 paint('o-options', DATA.options, (c, W, H) => {
   const x0 = Math.min(380, Math.max(200, ...c.rows.map(r => wide(r[0], 'h') + 34))), c2 = W, c1 = W - 290, xe = c1 - 44 - Math.max(186, ...c.rows.map(r => Math.min(220, wide(cash(r[2], r[4]), 'v')))), n2 = wide(c.names[1], 't'), n1 = Math.min(c1 - 20, c2 - n2 - 64), rh = (H - 62) / Math.max(1, c.rows.length), h = Math.min(56, rh * .5);
   let s = rect(n1 - 4 - wide(c.names[0], 't') - 34, 6, 24, 18, 'plan') + text(n1, 23, c.names[0], 't pl', 'end') + rect(c2 - wide(c.names[1], 't') - 34, 6, 24, 18, 'alt') + text(c2, 23, c.names[1], 't pl', 'end');
+  /* 지금의 범례도 두 안의 이름 옆에 모은다 */
+  if (c.now && c.rows.some(r => ok(r[1]))) { const e = n1 - wide(c.names[0], 't') - 34 - 44; s += rect(e - wide(c.now, 't') - 34, 6, 24, 18, 'now') + text(e, 23, c.now, 't', 'end'); }
   s += c.rows.map(([n, now, a, b, u, low], i) => {
     const y = 48 + rh * i, m = y + rh / 2, k = (xe - x0) / top([now, a, b], 1e-9), both = ok(a) && ok(b), win = !both || a === b ? 0 : (a < b) === !!low ? 1 : 2, cls = j => !both || a === b ? 'h' : win === j ? 'v pl' : 'h nw', y2 = m + 10;
     return line(0, y, W, y, i ? 'rule' : 'base') + text(0, ok(now) && rh > 74 ? m - 2 : m + 9, n, 'h', 'start', x0 - 20) + (ok(now) && rh > 74 ? text(0, m + 26, speak('now', { v: cash(now, u) }), 's') : '') +
@@ -422,8 +443,27 @@ paint('o-options', DATA.options, (c, W, H) => {
   return s;
 });
 
-/* 대상별 금액: 지금 금액 위에 계획 금액을 포갠다. 부담이 늘어나는 자료면 늘어난 몫만 빗금으로 잇는다 */
+/* 대상별 금액을 모눈종이로 잰다. 높이가 하나의 금액, 폭이 대상의 수라서 넓이가 모두 더한 금액이다. 계획 종이 위에 지금 종이를 왼쪽 아래를 맞춰 포갠다.
+   대상의 수나 금액이 비었거나, 음수이거나, 종이가 좁아 글자가 들어가지 않으면 null을 돌려주고 아래의 표로 그린다 */
+const sheets = (c, W, H) => {
+  const full = c.rows.length && c.rows.every(r => r[1] > 0 && ok(r[2]) && r[2] >= 0 && r[3] > 0), gap = 60; if (!full || !c.key) return null;
+  const kx = (W - gap * (c.rows.length - 1)) / sum(c.rows.map(r => r[1])), base = 502, ky = 392 / top(c.rows.flatMap(r => [r[2], r[3]]), 1e-9), fit = k => { for (let p = -3; p < 9; p++) for (const m of [1, 2, 5]) if (m * 10 ** p * k >= 12) return +(m * 10 ** p).toFixed(6); return 1e9; }, qs = fit(kx), vs = fit(ky), whole = r => speak2(c.whole, r[1] * r[3], c.unit);
+  if (c.rows.some(r => r[1] * kx < Math.max(wide(whole(r), 'h') + 40, wide(speak2(c.each, r[3], c.unit), 'v'), wide(`${r[0]} ${amt(r[1], c.count)}`, 'h') + 10))) return null;
+  const t = sum(c.rows.map(r => r[1] * r[3])), sumText = c.all ? `${c.all} ${cash(t, c.unit)}` : speak('sum', { v: cash(t, c.unit) }); let x = 0;
+  return text(0, 22, c.key.replace('{q}', amt(qs, c.count)).replace('{v}', cash(vs, c.unit)), 't', 'start', W - wide(sumText, 'h') - 40) + text(W, 22, sumText, 'h', 'end') + c.rows.map(r => {
+    const [n, q, a, b] = r, w = q * kx, ha = a * ky, hb = b * ky, x0 = x, tall = Math.max(ha, hb); x += w + gap; let g = '';
+    /* 지금 종이는 양옆을 6씩 들여, 아래에 계획 종이가 깔려 있음을 보인다. 금액은 높이로 잰다 */
+    const more = b >= a, back = more ? (c.bad ? rect(x0, base - ha, w, ha, 'now') + hz(x0, base - hb, w, hb - ha) : rect(x0, base - hb, w, hb, 'plan') + rect(x0 + 6, base - ha, w - 12, ha, 'now')) : rect(x0, base - ha, w, ha, 'now') + rect(x0, base - hb, w, hb, 'plan');
+    for (let v = qs; v < q - 1e-6; v += qs) g += line(x0 + v * kx, base - tall, x0 + v * kx, base, 'grid'); for (let v = vs; v < tall / ky - 1e-6; v += vs) g += line(x0, base - v * ky, x0 + w, base - v * ky, 'grid');
+    const free = Math.abs(hb - ha), on = c.bad && more ? 'h ha' : more ? 'h on' : 'h', low = Math.min(ha, hb), front = more ? speak('now', { v: cash(a, c.unit) }) : whole(r);
+    return back + g + (more ? free >= 44 ? text(x0 + 20, base - hb + Math.min(44, free / 2 + 9), whole(r), on) : '' : free >= 44 ? text(x0 + 20, base - ha + Math.min(44, free / 2 + 9), speak('now', { v: cash(a, c.unit) }), 't') : '') + (low >= 40 ? text(x0 + 20, base - low + Math.min(40, low / 2 + 8), front, more ? 't' : 'h on') : '') + (more ? '' : dash(x0, base - ha, w, ha - hb)) +
+      text(x0, base - tall - 16, speak2(c.each, b, c.unit), 'v' + (c.bad ? ' ha' : ' pl')) + text(x0, base + 38, n, 'h') + text(x0 + wide(n, 'h') + 14, base + 38, amt(q, c.count), 't nw');
+  }).join('') + line(0, base, W, base, 'base');
+};
+const speak2 = (frame, v, u) => String(frame ?? '{v}').replace('{v}', cash(v, u));
+/* 대상별 금액의 표: 지금 금액 위에 계획 금액을 포갠다. 부담이 늘어나는 자료면 늘어난 몫만 빗금으로 잇는다 */
 paint('o-shares', DATA.shares, (c, W, H) => {
+  const paper = sheets(c, W, H); if (paper) return paper;
   const all = c.rows.map(r => ok(r[1]) && ok(r[3]) ? r[1] * r[3] : null), sumUp = c.rows.some(r => ok(r[1])), rh = (H - 40 - (sumUp ? 62 : 0)) / Math.max(1, c.rows.length), x0 = Math.min(400, Math.max(200, ...c.rows.map(r => wide(r[0], 'h') + wide(amt(r[1], c.count), 's') + 48))), x4 = W, x3 = sumUp ? W - 280 : W, x2 = x3 - Math.max(250, ...c.rows.map(r => Math.min(330, wide(cash(r[3], c.unit), 'v')) + 34)), xe = x2 - 170, k = (xe - x0) / top(c.rows.flatMap(r => [r[2], r[3]]), 1e-9), h = Math.min(62, rh * .5), t = total(all);
   return text(0, 22, c.heads[0], 's') + text(x0, 22, c.heads[1], 's') + text(x2, 22, c.heads[2], 's', 'end') + text(x3, 22, c.heads[3], 's', 'end') + (sumUp ? text(x4, 22, c.heads[4], 's', 'end') : '') + c.rows.map(([n, q, a, b], i) => {
     const y = 40 + rh * i, m = y + rh / 2, p = Math.max(0, a || 0) * k, e = Math.max(0, b || 0) * k, both = ok(a) && ok(b), low = rh < 60;
@@ -796,8 +836,36 @@ if (document.fonts) document.fonts.ready.then(() => { jobs.forEach(q => show(...
   }
   W.addEventListener('load', function () { setTimeout(name, 0); });
   /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  /* 두 줄이 된 제목은 줄이기 전에 먼저 위의 빈 곳으로 올린다. 위에 다른 글자가 있으면 거기까지만 올린다. */
+  function lift(s, h, S, first) {
+    if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+    var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+      r.selectNodeContents(w.currentNode);
+      var b = r.getBoundingClientRect();
+      if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+    }
+    var up = Math.min(box(h).top - top, S.width * 0.024);
+    if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+  }
+  function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+  /* 두 줄 제목에 밀린 부제나 제목 자신이 다른 글자와 겹치는지 본다. */
+  function hits(s, h) {
+    var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+    if (u && u.textContent.trim()) a.push(box(u));
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+    }
+    return false;
+  }
+  function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
   function fitTitles() {
-    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    var low = 1, all = [];
     slides().forEach(function (s) {
       if (s.hasAttribute('data-hd-skip')) return;
       var h = s.querySelector('[data-hd="title"]');
@@ -806,21 +874,30 @@ if (document.fonts) document.fonts.ready.then(() => { jobs.forEach(q => show(...
         return e && e.getClientRects().length && e.textContent.trim();
       })[0];
       var S = s.getBoundingClientRect(), W = S.width;
-      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      ['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
       var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
       function bad() {
         var b = box(h);
         if (b.right > S.right - pad + 2) return true;
+        if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+        if (b.height > first.height * 1.5 && hits(s, h)) return true;
         return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
       }
       if (!bad()) return;
       var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
       h.style.whiteSpace = 'normal';
       h.style.lineHeight = '1.2';
+      h.style.setProperty('text-wrap', 'balance');
       h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      if (bad()) h.style.lineHeight = '1.14';
+      if (bad()) lift(s, h, S, first);
       while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (k < 1) low = Math.min(low, k);
     });
+    /* 한 장이라도 줄었으면 크기가 같던 본문 제목을 모두 같은 크기로 맞춘다. */
+    if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
   }
   function tidy() { try { fitTitles(); name(); } catch (e) {} }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

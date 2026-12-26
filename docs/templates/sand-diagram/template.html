@@ -27,8 +27,8 @@ svg text{font-family:inherit;fill:currentColor}
 .hd p{margin-top:1.5cqh;font-size:1.5cqw;line-height:1.45;font-weight:600;color:var(--muted)}
 .night .hd p{color:#CDBFA6}
 .body{position:absolute;left:5.5cqw;right:5.5cqw;top:24.5cqh;bottom:11.5cqh}
-.foot{position:absolute;left:5.5cqw;right:5.5cqw;bottom:4cqh;display:flex;justify-content:space-between;gap:3cqw;font-size:.92cqw;line-height:1.45;color:var(--muted)}
-.foot b{font-size:1.02cqw;font-weight:600;white-space:nowrap;padding-right:9cqw}
+.foot{position:absolute;left:5.5cqw;right:5.5cqw;bottom:4cqh;display:flex;justify-content:space-between;gap:3cqw;font-size:1.0625cqw;line-height:1.45;color:var(--muted)}
+.foot b{font-size:1.0625cqw;font-weight:600;white-space:nowrap}
 .night .foot{color:#C4B599}
 .two{display:grid;gap:3.4cqw;align-items:stretch}
 /* 모래알: 채운 알은 남는 시간, 빈 알은 없어지는 시간, 네모 알은 결재선 밖으로 옮기는 시간, 주황 알은 결론 */
@@ -37,10 +37,10 @@ svg text{font-family:inherit;fill:currentColor}
 .ground{stroke:var(--ink);stroke-width:3;fill:none}.night .ground{stroke:#E6D9BF}
 .wall{fill:var(--dune)}.thin{stroke:var(--rule);stroke-width:1.6;fill:none}.dash{stroke:var(--muted);stroke-width:2;stroke-dasharray:6 6;fill:none}.hotline{stroke:var(--terra);stroke-width:2.4;fill:none}
 .flow{fill:#B8A27A}.flow-hot{fill:var(--terra)}
-.lb{font-size:20px;font-weight:600}.sm{font-size:17px;font-weight:500;fill:var(--muted)}.nm{font-size:22px;font-weight:700}.v{font-size:34px;font-weight:700;letter-spacing:-.02em}.big{font-size:58px;font-weight:700;letter-spacing:-.04em}.hot{fill:var(--terra-ink)}.on{fill:#FFF8EA}
+.lb{font-size:20px;font-weight:600}.sm{font-size:20px;font-weight:500;fill:var(--muted)}.nm{font-size:22px;font-weight:700}.v{font-size:34px;font-weight:700;letter-spacing:-.02em}.big{font-size:58px;font-weight:700;letter-spacing:-.04em}.hot{fill:var(--terra-ink)}.on{fill:#FFF8EA}
 .night .sm{fill:#C4B599}.night .hot{fill:#F0A27A}
 .side{display:flex;flex-direction:column;justify-content:center;gap:2.6cqh}
-.side .k{font-size:1.15cqw;font-weight:600;color:var(--muted)}
+.side .k{font-size:1.25cqw;font-weight:600;color:var(--muted)}
 .side .n{font-size:5.6cqw;line-height:1;font-weight:700;letter-spacing:-.05em}
 .side .n small{font-size:1.7cqw;letter-spacing:0;margin-left:.4cqw}
 .side p{font-size:1.25cqw;line-height:1.6;font-weight:500}
@@ -53,7 +53,7 @@ svg text{font-family:inherit;fill:currentColor}
 .co{position:absolute;left:5.5cqw;top:7cqh;font-size:1.35cqw;font-weight:700}
 .cv h1{position:absolute;left:5.5cqw;top:22cqh;font-size:5.4cqw;line-height:1.16;font-weight:700;letter-spacing:-.05em}
 .cv .lead{position:absolute;left:5.5cqw;top:49cqh;width:34cqw;font-size:1.5cqw;line-height:1.6;font-weight:500}
-.cv .meta{position:absolute;left:5.5cqw;bottom:7cqh;font-size:1.1cqw;line-height:1.7;color:var(--muted);font-weight:500}
+.cv .meta{position:absolute;left:5.5cqw;bottom:7cqh;font-size:1.25cqw;line-height:1.7;color:var(--muted);font-weight:500}
 .full{position:absolute;inset:0}
 /* 요약, 마무리의 줄 */
 .asks li{display:grid;grid-template-columns:8.6cqw 1fr;gap:1.4cqw;padding:2.3cqh 0;border-top:1px solid var(--rule);align-items:baseline}
@@ -61,14 +61,34 @@ svg text{font-family:inherit;fill:currentColor}
 .asks b{font-size:1.3cqw;font-weight:700}.asks span{font-size:1.3cqw;line-height:1.55;font-weight:500}
 .asks strong{display:block;font-size:1.65cqw;line-height:1.4;font-weight:700;letter-spacing:-.02em}
 .night .asks li{border-top-color:#6B5D47}
-.promise{display:flex;flex-direction:column;justify-content:center;gap:3cqh}
-.promise h3{margin:0;font-size:3.1cqw;line-height:1.32;font-weight:700;letter-spacing:-.04em;color:var(--terra-ink)}
-.promise p{font-size:1.3cqw;line-height:1.65;font-weight:500}
-.promise blockquote{margin:0;padding:1.8cqh 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);font-size:1.35cqw;line-height:1.55;font-weight:600}
+/* 사람 장: 당사자의 질문을 가장 크게, 답을 그 아래에 둔다 */
+.voice{display:flex;flex-direction:column;justify-content:space-between}
+.voice blockquote{margin:0}
+.voice .k{font-size:1.25cqw;font-weight:600;color:var(--muted)}
+.voice .q{margin-top:1.2cqh;margin-left:-.4em;font-size:4.9cqw;line-height:1.25;font-weight:700;letter-spacing:-.045em;white-space:nowrap}
+.ask-a{display:grid;grid-template-columns:32cqw 1fr;gap:3cqw;align-items:center;padding:3cqh 0;border-top:3px solid var(--ink);border-bottom:1px solid var(--rule)}
+.ask-a .yes{font-size:2.9cqw;line-height:1.3;font-weight:700;letter-spacing:-.04em;color:var(--terra-ink)}
+.ask-a li{display:grid;grid-template-columns:4.4cqw 1fr;font-size:1.4cqw;line-height:1.7;font-weight:500}.ask-a b{font-weight:700}
+.voice svg{height:auto}
 @media print{.night{background:var(--night)}}
 .pour{stroke:var(--dune)}.pour-hot{stroke:#D9A183}
 </style>
 <style id="sl-169">
+  /* 긴 제목은 옆으로 밀지 않고 두 줄로 접는다(fitTitles). */
+  [data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+  /* 한자와 가나는 한글 자간을 쓰면 빽빽하다. */
+  :root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+  /* 휴대전화를 세로로 들고 열면 돌려 보라고 한 번 알린다. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+    html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+    html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+    html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+  }
+  @keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @media print { html::after { display: none !important; } }
+  /* 여러 줄 글의 끝줄에 한 낱말만 남지 않게 한다. */
+  .sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
   /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
@@ -171,11 +191,11 @@ window.slWord = (function () {
 </section>
 <section class="slide " data-id="symptom">
 <header class="hd"><h2 data-hd="title">3년 사이 생산본부 몰입도가 14점 떨어져 하락 폭이 가장 큼</h2><p data-hd="sub">본부별 조직 몰입도가 잃은 점수(100점 만점, 2023년과 2026년)</p></header>
-<div class="body" data-hd="body"><div class="two" style="grid-template-columns:63cqw 1fr;height:100%"><svg id="g-lost" viewBox="0 0 1008 576"></svg><div class="side"><p class="k">2026년 퇴사자 192명 중</p><p class="n warm">118<small>명</small></p><p>생산본부 소속임. 생산본부 이직률은 15.5%로 전사 13.0%보다 높음.</p><p>몰입도와 이직의 인과는 아직 확인하지 않음.</p></div></div></div>
+<div class="body" data-hd="body"><div class="two" style="grid-template-columns:63cqw 1fr;height:100%"><svg id="g-lost" viewBox="0 0 1008 576"></svg><div class="side"><p class="k">2026년 퇴사자 192명 중</p><p class="n warm">118<small>명</small></p><p>생산본부 소속임. 생산본부 이직률은 15.5%⁠로 전사 13.0%⁠보다 높음.</p><p>몰입도와 이직의 인과는 아직 확인하지 않음.</p></div></div></div>
 <footer class="foot"><span>주: 전사 점수는 63점에서 54점으로 하락함(인원 가중 평균). 출처: 청람식품 연례 조직문화 설문(2023~2026)</span><b>청람식품 조직 진단 2026</b></footer>
 </section>
 <section class="slide ivory" data-id="survey">
-<header class="hd"><h2 data-hd="title">몰입을 좌우하는 8개 항목 중 의사결정 속도가 가장 뒤처짐</h2><p data-hd="sub">항목별 청람식품 점수와 업계 중앙값(점, 2026년)</p></header>
+<header class="hd"><h2 data-hd="title">몰입 관련 8개 항목 중 의사결정 속도의 업계 격차가 가장 큼</h2><p data-hd="sub">항목별 청람식품 점수와 업계 중앙값(점, 2026년)</p></header>
 <div class="body" data-hd="body"><svg id="g-neck" viewBox="0 0 1424 576"></svg></div>
 <footer class="foot"><span>출처: 전 직원 설문 1,212명(응답률 81.9%), 식품 제조업 14개사 중앙값</span><b>청람식품 조직 진단 2026</b></footer>
 </section>
@@ -195,21 +215,22 @@ window.slWord = (function () {
 <footer class="foot"><span>출처: 청람식품 인사 데이터(2026.10 기준 1,480명), 조직개발 TF 설계안</span><b>청람식품 조직 진단 2026</b></footer>
 </section>
 <section class="slide ivory" data-id="bridge">
-<header class="hd"><h2 data-hd="title">줄어드는 11일 중 6.9일은 빨라지고 4.1일은 결재선 밖으로 옮겨짐</h2><p data-hd="sub">결재 한 건의 대기 시간이 가는 곳(일, 현재 19일에서 목표 8일)</p></header>
+<header class="hd"><h2 data-hd="title">줄어드는 11.0일 중 6.9일은 빨라지고 4.1일은 결재선 밖으로 옮겨짐</h2><p data-hd="sub">결재 한 건의 대기 시간이 가는 곳(일, 현재 19.0일에서 목표 8.0일)</p></header>
 <div class="body" data-hd="body"><svg id="g-where" viewBox="0 0 1424 576"></svg></div>
-<footer class="foot"><span>주: 같은 기준으로 비교하면 19일에서 12.1일로 줄어드는 목표임. 출처: 전자결재 로그(2026.01~09), 조직개발 TF 설계안</span><b>청람식품 조직 진단 2026</b></footer>
+<footer class="foot"><span>주: 결재선 밖으로 옮긴 4.1일을 더해 비교하면 19.0일에서 12.1일로 줄어드는 목표임. 출처: 전자결재 로그(2026.01~09), 조직개발 TF 설계안</span><b>청람식품 조직 진단 2026</b></footer>
 </section>
 <section class="slide " data-id="people">
-<header class="hd"><h2 data-hd="title">보직이 바뀌는 54명의 74%가 우려함, 1월에 한 명씩 면담함</h2><p data-hd="sub">변화안에 대한 집단별 우려 응답(%, 2026년 11월)</p></header>
-<div class="body" data-hd="body"><div class="two" style="grid-template-columns:47cqw 1fr;height:100%"><svg id="g-people" viewBox="0 0 752 576"></svg><div class="promise"><h3>보상은 2년간 유지함<br>1월에 한 명씩 면담함</h3>
-<blockquote>"직책이 없어지면 보상도 줄어드는 것 아닌가"<br>보직 전환 대상자가 가장 많이 한 질문임</blockquote>
-<p>보직이 없어지는 54명은 책임 직급으로 전환함. 면담에서 맡을 일과 경력 방향을 본인에게 먼저 묻고, 답을 받은 뒤 발령함.</p></div></div></div>
-<footer class="foot"><span>주: "변화안이 나에게 불리함"에 동의한 비율이며 54명은 전원 응답함. 출처: 변화안 설명 후 설문(2026.11, 1,034명), 본부장은 면담 6명</span><b>청람식품 조직 진단 2026</b></footer>
+<header class="hd"><h2 data-hd="title">보직이 바뀌는 54명의 74%가 변화안을 우려함</h2><p data-hd="sub">당사자의 질문과 회사의 답, 집단별 우려 응답(%, 2026년 11월)</p></header>
+<div class="body voice" data-hd="body">
+<blockquote class="ask-q"><p class="k">보직 전환 대상자가 가장 많이 한 질문</p><p class="q">“직책이 없어지면 보상도 줄어드는 것 아닌가”</p></blockquote>
+<div class="ask-a"><p class="yes">보상은 2년간 유지함</p><ul><li><b>직급</b>54명 모두 책임 직급으로 전환함</li><li><b>면담</b>1월에 맡을 일과 경력 방향을 먼저 묻고, 답을 받은 뒤 발령함</li></ul></div>
+<svg id="g-people" viewBox="0 0 1424 200"></svg></div>
+<footer class="foot"><span>주: “변화안이 나에게 불리함”에 동의한 비율이며 54명은 전원 응답함. 출처: 변화안 설명 후 설문(2026.11, 1,034명), 본부장은 면담 6명</span><b>청람식품 조직 진단 2026</b></footer>
 </section>
 <section class="slide " data-id="quick">
-<header class="hd"><h2 data-hd="title">90일 안에 단기 과제 4개로 대기 5일을 먼저 줄이는 목표임</h2><p data-hd="sub">단기 과제별 단축 목표와 실행 부담(일, 10점 척도, 2027년 1분기)</p></header>
+<header class="hd"><h2 data-hd="title">90일 안에 단기 과제 4개로 대기 5.0일을 먼저 줄이는 목표임</h2><p data-hd="sub">단기 과제별 단축 목표와 실행 부담(일, 10점 척도, 2027년 1분기)</p></header>
 <div class="body" data-hd="body"><svg id="g-quick" viewBox="0 0 1424 576"></svg></div>
-<footer class="foot"><span>주: 단축 일수는 TF 추정 목표이며 합계 5일임. 실행 부담은 TF와 본부장 6명의 합의 점수임. 출처: 과제 평가 워크숍(2026.11)</span><b>청람식품 조직 진단 2026</b></footer>
+<footer class="foot"><span>주: 단축 일수는 TF 추정 목표이며 합계 5.0일임. 실행 부담은 TF와 본부장 6명의 합의 점수임. 출처: 과제 평가 워크숍(2026.11)</span><b>청람식품 조직 진단 2026</b></footer>
 </section>
 <section class="slide night" data-id="road">
 <header class="hd"><h2 data-hd="title">2027년 한 해 동안 네 번에 나눠 19일을 8일까지 줄이는 계획임</h2><p data-hd="sub">단계별 결재 대기 목표(일, 2027년 1~12월)</p></header>
@@ -253,15 +274,17 @@ const ok = v => v !== null && v !== undefined && v !== '' && Number.isFinite(+v)
 const ends = (s, a, b) => { const c = s.replace(/[^\p{L}\p{N}%]+$/u, '').slice(-1), t = c >= '\uAC00' && c <= '\uD7A3' ? (c.charCodeAt(0) - 0xAC00) % 28 : /\d/.test(c) ? [21, 8, 0, 16, 0, 0, 1, 8, 8, 0][+c] : /[lr]/i.test(c) ? 8 : /[mn]/i.test(c) ? 4 : 0; return !t || (t === 8 && a.length > b.length) ? b : a; };
 const speak = (k, v = {}) => String(DATA.words[k] ?? k).replace(/\{(\w+)(?::([^/}]*)\/([^}]*))?\}/g, (_, n, a, b) => { const s = String(v[n] ?? ''); return s + (a === undefined ? '' : ends(s, a, b)); });
 /* 소수는 입력한 자리까지 그대로 보인다. 나눗셈으로 얻은 값만 자릿수 d를 따로 준다 */
-const num = (v, d = 6) => ok(v) ? Number(v).toLocaleString('ko-KR', { maximumFractionDigits: d }).replace('-', '−') : speak('none');
+const num = (v, d = 6, m = 0) => ok(v) ? Number(v).toLocaleString('ko-KR', { minimumFractionDigits: m, maximumFractionDigits: Math.max(d, m) }).replace('-', '−') : speak('none');
 const signed = (v, d = 6) => !ok(v) ? speak('none') : +(+v).toFixed(d) === 0 ? speak('same') : (v > 0 ? '+' : '') + num(v, d);
 /* 빈 값(null)은 0이 아니다. 모래알을 쌓지 않고 '자료 없음'으로 적는다. 합계는 아는 값만 더하고, 비율은 모두 알 때만 낸다 */
-const amt = (v, u) => ok(v) ? frontUnit(num(v) + u) : speak('none'), known = a => a.length > 0 && a.every(ok), total = a => a.some(ok) ? sum(a) : null;
+/* decs는 같은 그림 안에서 가장 긴 소수 자릿수. amt의 셋째 값으로 넘기면 모두 그 자리까지 적는다 */
+const decs = a => Math.max(0, ...a.filter(ok).map(v => (String(+(+v).toFixed(6)).split('.')[1] || '').length));
+const amt = (v, u, m = 0) => ok(v) ? frontUnit(num(v, 6, m) + u) : speak('none'), known = a => a.length > 0 && a.every(ok), total = a => a.some(ok) ? sum(a) : null;
 const withUnit = (s, u) => s === speak('none') || s === speak('same') ? s : s + u;
 const sum = a => a.reduce((p, c) => p + (ok(c) ? +c : 0), 0);
 const top = (a, floor = 1) => Math.max(floor, ...a.filter(ok).map(Number));
 /* room을 주면 그 폭에 들어가도록 글자를 줄인다. 15보다 작아지지 않는다 */
-const SIZE = { big: 58, v: 34, nm: 22, lb: 20, sm: 17 };
+const SIZE = { big: 58, v: 34, nm: 22, lb: 20, sm: 20 };
 /* 글자의 실제 폭을 재서 이름표 자리를 정한다. 글꼴이 늦게 오면 다 온 뒤에 다시 그린다 */
 const pen = document.createElement('canvas').getContext('2d'), faces = {}, face = cls => { const k = cls.split(' ')[0]; if (faces[k]) return faces[k]; const n = document.createElementNS('http://www.w3.org/2000/svg', 'text'), host = document.querySelector('.slide svg'); n.setAttribute('class', k); host.append(n); const s = getComputedStyle(n), z = SIZE[k] || 20; faces[k] = { n: /tabular/.test(s.fontVariantNumeric), w: s.fontWeight, f: s.fontFamily, g: (parseFloat(s.letterSpacing) || 0) / z }; n.remove(); return faces[k]; };
 const span = (s, cls = 't', z = SIZE[cls.split(' ')[0]] || 20) => { const o = face(cls), q = String(s ?? '').replace(/&\w+;/g, 'W').replace(/\d/g, o.n ? '0' : '$&'); pen.font = `${o.w} ${z}px ${o.f}`; return pen.measureText(q).width + q.length * o.g * z; };
@@ -284,11 +307,11 @@ function show(id, d, make) {
 /* 모래알 하나 = DATA.unit(0.1일). 사람, 건수, 점수를 셀 때는 그 장에 적은 단위를 쓴다. */
 const DATA = {
   /* 그림 안에 코드가 적는 말. 다른 언어로 만들 때 여기를 함께 바꾼다 */
-  words: { pre: '$£€¥', none: '자료 없음', same: '같음', skip: '(빈 칸 제외)', day: '일', score: '점', heads: '{n}명', pair: '{a}에서 {b:으로/로}', old: '이전 {v}', now: '지금 {v}', lack: '{name}, 자료 없음', noWorry: '{name} 자료 없음', span: '{a}~{b}월', since: '{a}월부터', until: '{b}월까지', noWhen: '시점 자료 없음', noTotal: '줄이는 시간의 합계는 자료 없음', partTotal: '. 자료 없는 과제는 뺀 합계임' },
+  words: { pre: '$£€¥', none: '자료 없음', same: '같음', skip: '(빈 칸 제외)', day: '일', score: '점', heads: '{n}명', pair: '{a}에서 {b:으로/로}', old: '이전 {v}', now: '지금 {v}', lack: '{name}, 자료 없음', span: '{a}~{b}월', since: '{a}월부터', until: '{b}월까지', noWhen: '시점 자료 없음', noTotal: '줄이는 시간의 합계는 자료 없음', partTotal: '. 자료 없는 과제는 뺀 합계임' },
   gapUnit: { '%': '%p' }, /* 비율끼리의 차이에 붙이는 단위 */
   unit: 0.1,
   cover: { say: '지금 19일의 모래더미와 목표 8일의 모래더미', key: '모래알 하나 = {u}일',
-    now: { days: 19, hot: 8.2, name: '지금 19일', hotName: '본부장 승인 8.2일' }, goal: { days: 8, name: '목표 8일', note: '같은 기준 12.1일' } },
+    now: { days: 19, hot: 8.2, name: '지금 19일', hotName: '본부장 승인 8.2일' }, goal: { days: 8, name: '목표 8일', note: '4.1일은 결재선 밖으로 옮김' } },
   /* 두 덩이만 둔다. 지금 값 전체가 더미 하나이고, 남는 몫을 아래에 깐다. 나머지 내역은 note에 글로 적는다 */
   summary: { say: '지금 19일의 모래더미에서 11일을 덜어 내면 8일이 남음', top: '지금 19일', key: '모래알 하나 = {u}일',
     parts: [{ days: 8, cls: 'g', name: '남는 8일', note: ['1년 뒤 목표'] }, { days: 11, cls: 'g-off', name: '덜어 낼 11일', note: ['빨라짐 6.9일', '결재선 밖으로 옮김 4.1일'], hot: 1 }] },
@@ -300,24 +323,24 @@ const DATA = {
     steps: [['기안', 1.2], ['팀장 검토', 2.1], ['부서 협의', 3.4], ['본부장 승인', 8.2], ['재무 검토', 2.6], ['대표 결재', 1.5]], hot: '본부장 승인',
     note: ['두 번째로 긴 협의 대기의 2.4배임', '보완 요청 회송이 건당 1.8회 발생함'] },
   split: { say: '품의 100건 중 45건을 팀장이, 55건을 본부장 이상이 결정함', key: '모래알 하나 = 품의 {u}건', unit: '건', total: '품의 100건', before: '지금은 모두 본부장 이상을 거침',
-    ways: [{ n: 45, cls: 'g-hot', name: '팀장이 결정', note: '본부장 단계를 거치지 않음', items: ['예산 집행(5천만 원 이하)', '팀 안의 인력 재배치', '결원 충원 채용', '협력사 단가 조정(3% 이내)'] },
-           { n: 55, cls: 'g', name: '본부장 이상이 결정', note: '본부장 대기 목표는 건당 6.0일', items: ['신제품 출시 일정(대표에서 본부장으로)', '조직 신설과 폐지(경영위원회 유지)', '한도를 넘는 예산, 채용, 단가'] }] },
+    ways: [{ n: 45, cls: 'g-hot', name: '팀장이 결정', note: '본부장을 거치지 않음', items: ['예산 집행(5,000만 원 이하)', '팀 안의 인력 재배치', '결원 충원 채용', '협력사 단가 조정(3% 이내)'] },
+           { n: 55, cls: 'g', name: '본부장 이상이 결정', note: '건당 대기 목표 6.0일', items: ['신제품 출시 일정(대표에서 본부장으로)', '조직 신설과 폐지(경영위원회 유지)', '한도를 넘는 예산, 채용, 단가'] }] },
   line: { say: '결재 관문이 여섯 개에서 세 개로 줄어듦', key: '좁은 목 하나 = 결재 관문 하나',
     rows: [{ name: '지금', count: '6단계', gates: ['기안', '팀장', '부서 협의', '본부장', '재무', '대표'], hot: '본부장' },
            { name: '변경 후', count: '3단계', gates: ['매니저 기안', '팀장', '본부장'], side: ['가장 긴 본부장 대기는', '8.2일에서 3.3일로 줄이는 목표임'] }],
     notes: [['협의', '승인 전에 미리 마침'], ['재무 검토', '결재 뒤 사후 점검으로 옮김'], ['대표 결재', '대상 6%만 별도 처리함'], ['직급', '부장과 차장은 팀장으로, 과장과 대리는 책임으로, 주임과 사원은 매니저로 합침']] },
-  where: { say: '현재 19일 중 8일은 남고 6.9일은 빨라지고 4.1일은 결재선 밖으로 옮겨짐', key: '모래알 하나 = {u}일',
+  where: { say: '현재 19.0일 중 8.0일은 남고 6.9일은 빨라지고 4.1일은 결재선 밖으로 옮겨짐', key: '모래알 하나 = {u}일',
     heaps: [{ name: '빨라져서 없어짐', cls: 'g-off', parts: [['본부장 승인', 4.9, '8.2일에서 3.3일로'], ['부서 협의', 2.0, '3.4일에서 1.4일로']] },
             { name: '결재선 밖으로 옮김', cls: 'g-move', parts: [['재무 검토', 2.6, '결재 뒤 사후 점검'], ['대표 결재', 1.5, '대상 6%만 별도 처리']] },
             { name: '결재선에 남음', cls: 'g', parts: [['기안', 1.2, '그대로'], ['팀장 검토', 2.1, '그대로'], ['부서 협의', 1.4, '승인 전 완료'], ['본부장 승인', 3.3, '목표']] }] },
-  people: { say: '보직이 바뀌는 54명 중 40명이 우려함', key: '모래알 하나 = {u}명', more: '다른 집단의 우려', name: '보직이 바뀌는 관리자 54명', all: 54, worry: 40, yes: '우려 40명(74%)', no: '그 밖 14명',
-    others: [['본부장', '6명', 50, '권한 축소'], ['신임 팀장', '152명', 41, '책임 부담'], ['일반 구성원', '1,268명', 26, '현장은 그대로일 우려']] },
+  people: { say: '보직 전환 대상자 54명의 74%가 우려해 네 집단 가운데 가장 높음', key: '막대의 길이 = 변화안을 우려한 비율', unit: '%', hot: '보직 전환 대상자',
+    rows: [['보직 전환 대상자', '54명', 74, '보상 감소'], ['본부장', '6명', 50, '권한 축소'], ['신임 팀장', '152명', 41, '책임 부담'], ['일반 구성원', '1,268명', 26, '현장은 그대로일 우려']] },
   quick: { say: '단기 과제 네 개로 5.0일을 줄이는 목표이며 결재 단계 임시 지침이 2.2일로 가장 큼', key: '모래알 하나 = {u}일', hot: '결재 단계 임시 지침', heads: ['끝내는 때', '맡는 곳', '실행 부담'], foot: '합계 {t}일을 줄여 1분기 말 14일로 낮추는 목표임. 전결 한도만 규정을 고치고 나머지 3개는 지침과 회의 운영을 바꿈',
     rows: [['결재 단계 임시 지침', 2.2, '1월 2주', '경영기획팀', 1.8], ['팀장 전결 한도 상향', 1.6, '2월 1주', '재무팀', 2.2], ['협의 부서 2곳 이하로 제한', 0.9, '2월 3주', '경영기획팀', 1.0], ['주간 보고 회의 축소', 0.3, '3월 4주', '각 본부', 2.0]] },
   road: { say: '결재 대기 목표가 1월 19일에서 12월 8일로 줄어듦', key: '모래알 하나 = {u}일. 더미가 놓인 자리가 목표 시점임',
     points: [[1, 19, '지금'], [3, 14, '1분기 말'], [5, 12, '5월 말'], [9, 10, '9월 말'], [11.1, 8, '12월 말']],
     phases: [[0, 2, '설계와 공유', '54명 면담, 임시 지침'], [2, 5, '시범 운영', '생산본부, 영업본부'], [5, 10, '전사 확대', '5월 말 시범 평가를 통과한 뒤'], [10, 12, '정착과 평가', '11월 설문']] },
-  close: { say: '1년 뒤 결재 대기 목표 8일', days: 8, name: '1년 뒤 목표 8일', note: '지금 19일, 같은 기준으로는 12.1일', facts: ['의사결정 속도 점수 38점에서 50점(목표)', '몰입도와 이직률은 분기마다 관찰함'] }
+  close: { say: '1년 뒤 결재 대기 목표 8일', days: 8, name: '1년 뒤 목표 8일', note: '지금 19일. 4.1일은 결재선 밖으로 옮김', facts: ['의사결정 속도 점수 38점에서 50점(목표)', '몰입도와 이직률은 분기마다 관찰함'] }
 };
 /* 다른 언어. 한국어 덱에서는 아무것도 바꾸지 않는다. frontUnit은 단위 앞에 적은 화폐 기호(words.pre)를 숫자 앞으로 옮긴다(1,200과 '$M'은 $1,200M). wordsOf는 띄어 쓰지 않는 일본어와 중국어를 낱말로 나누고, rateOf는 글자 수로 세는 폭을 언어에 맞춘다 */
 const KOREAN = /^ko/i.test(document.documentElement.lang || 'ko'), SEP = DATA.words.sep ?? ', ', MID = DATA.words.mid ?? '·';
@@ -378,9 +401,12 @@ paint('g-sum', DATA.summary, (c, W, H) => {
 });
 
 paint('g-lost', DATA.lost, (c, W, H) => {
-  const cell = W / c.rows.length, diff = c.rows.map(r => ok(r.was) && ok(r.now) ? r.now - r.was : null), ns = (scaleTo(diff.map(v => Math.abs(v || 0)), 1), diff.map(v => ok(v) ? grains(Math.abs(v)) : 0)), d = Math.min(58, (cell - 24) / Math.max(1, ...ns.map(wide)), 330 / Math.max(1, ...ns.map(n => rowsFor(n).length)) / .866), floor = 420;
+  /* 칸의 폭은 더미의 폭을 따른다. 같은 폭으로 나누면 가장 큰 더미가 알의 지름을 묶어 모두 작아진다 */
+  const least = Math.min(196, W / c.rows.length), diff = c.rows.map(r => ok(r.was) && ok(r.now) ? r.now - r.was : null), ns = (scaleTo(diff.map(v => Math.abs(v || 0)), 1), diff.map(v => ok(v) ? grains(Math.abs(v)) : 0)), room = d => ns.map(n => Math.max(least, wide(n) * d + 24)), floor = 436;
+  let d = Math.min(72, 370 / Math.max(1, ...ns.map(n => rowsFor(n).length)) / .866); while (d > 4 && sum(room(d)) > W + .5) d -= .5;
+  const cells = room(d).map(w => w + (W - sum(room(d))) / c.rows.length);
   return c.rows.map((r, i) => {
-    const x = cell * (i + .5), hot = r.name === c.hot;
+    const cell = cells[i], x = sum(cells.slice(0, i)) + cell / 2, hot = r.name === c.hot;
     return heap(x, floor, d, [[ns[i], (c.low ? diff[i] < 0 : diff[i] > 0) ? 'g-off' : hot ? 'g-hot' : 'g-mid']]) + text(x, floor + 64, withUnit(signed(diff[i]), gapOf(c.unit)), (ok(diff[i]) ? 'big' : 'nm') + (hot ? ' hot' : ''), 'middle', cell - 10) + text(x, floor + 104, r.name + c.dept + (ok(r.people) ? ' ' + speak('heads', { n: num(r.people) }) : ''), 'nm', 'middle', cell - 8) + text(x, floor + 134, ok(r.was) && ok(r.now) ? (cell < 150 ? `${num(r.was)}, ${num(r.now)}` : speak('pair', { a: num(r.was) + c.unit, b: num(r.now) + c.unit })) : ok(r.was) || ok(r.now) ? speak(ok(r.was) ? 'old' : 'now', { v: num(ok(r.was) ? r.was : r.now) + c.unit }) : '', 'sm', 'middle', cell - 8);
   }).join('') + line(0, floor + 2, W, floor + 2, 'ground') + text(0, 22, keyOf(c), 'lb');
 });
@@ -445,19 +471,21 @@ paint('g-line', DATA.line, (c, W, H) => {
 paint('g-where', DATA.where, (c, W, H) => {
   scaleTo(c.heaps.flatMap(h => h.parts.map(p => p[1])), DATA.unit);
   const most = Math.max(...c.heaps.map(h => h.parts.length)), step = Math.min(36, 148 / Math.max(1, most)), ns = c.heaps.map(h => sum(h.parts.map(p => grains(p[1])))), apart = 40, room = (W - apart * (c.heaps.length - 1)) / c.heaps.length, cell = room + 16,      // 묶음 사이를 40 띄운다
-     d = Math.min(26, (cell - 60) / Math.max(1, ...ns.map(wide)), 262 / Math.max(1, ...ns.map(n => rowsFor(n).length)) / .866), floor = 316;
+     d = Math.min(26, (cell - 60) / Math.max(1, ...ns.map(wide)), 262 / Math.max(1, ...ns.map(n => rowsFor(n).length)) / .866), floor = 316, m = decs(c.heaps.flatMap(h => h.parts.map(p => p[1])));
   return text(0, 22, keyOf(c), 'lb') + c.heaps.map((h, i) => {
     const x = (room + apart) * i - 8, cx = x + cell / 2, last = i === c.heaps.length - 1, tot = total(h.parts.map(p => p[1])), u = c.unit || speak('day'), part = tot !== null && !known(h.parts.map(p => p[1])), tight = cell < 330;
-    return heap(cx, floor, d, [[ns[i], h.cls]]) + line(x + 8, floor + 2, x + cell - 8, floor + 2, 'ground') + text(x + 8, floor + (tight ? 74 : 66), amt(tot, u) + (part ? speak('skip') : ''), (part || tot === null || tight ? 'v' : 'big') + (last ? ' hot' : ''), 'start', cell * (tight ? .95 : .55)) + text(tight ? x + 8 : x + cell - 8, floor + (tight ? 30 : 60), h.name, 'nm', tight ? 'start' : 'end', cell * (tight ? .95 : .42)) +
-      h.parts.map((p, k) => { const y = floor + 112 + k * step; return line(x + 8, y - step * .7, x + cell - 8, y - step * .7, 'thin') + text(x + 8, y, p[0] + ' ' + amt(p[1], u), step < 26 ? 'sm' : 'lb', 'start', cell * (tight ? .95 : .55)) + (tight ? '' : text(x + cell - 8, y, p[2], 'sm', 'end', cell * .4)); }).join('');
+    return heap(cx, floor, d, [[ns[i], h.cls]]) + line(x + 8, floor + 2, x + cell - 8, floor + 2, 'ground') + text(x + 8, floor + (tight ? 74 : 66), amt(tot, u, m) + (part ? speak('skip') : ''), (part || tot === null || tight ? 'v' : 'big') + (last ? ' hot' : ''), 'start', cell * (tight ? .95 : .55)) + text(tight ? x + 8 : x + cell - 8, floor + (tight ? 30 : 60), h.name, 'nm', tight ? 'start' : 'end', cell * (tight ? .95 : .42)) +
+      h.parts.map((p, k) => { const y = floor + 112 + k * step; return line(x + 8, y - step * .7, x + cell - 8, y - step * .7, 'thin') + text(x + 8, y, p[0] + ' ' + amt(p[1], u, m), step < 26 ? 'sm' : 'lb', 'start', cell * (tight ? .95 : .55)) + (tight ? '' : text(x + cell - 8, y, p[2], 'sm', 'end', cell * .4)); }).join('');
   }).join('');
 });
 
+/* 사람은 모래알로 세지 않고 집단별 비율만 막대로 견준다 */
 paint('g-people', DATA.people, (c, W, H) => {
-  scaleTo([c.all], 1);
-  const d = Math.min(44, 500 / Math.max(1, wide(grains(c.all))), 316 / Math.max(1, rowsFor(grains(c.all)).length) / .866), floor = 366, cx = 260, k = c.others.length, gap = Math.min(40, 128 / Math.max(1, k - 1));
-  return text(0, 22, keyOf(c), 'lb') + heap(cx, floor, d, ok(c.all) && ok(c.worry) ? [[Math.min(grains(c.all), grains(c.worry)), 'g-hot'], [grains(c.all) - grains(c.worry), 'g-off']] : [[grains(c.all), 'g-off']]) + line(0, floor + 2, W, floor + 2, 'ground') + text(W, 150, ok(c.all) && ok(c.worry) ? c.no : '', 'nm', 'end') + text(W, floor - 70, ok(c.worry) ? c.yes : speak('noWorry', { name: String(c.yes).split(' ')[0] }), 'v hot', 'end', W - cx - wide(grains(c.all)) * d / 2 + 24) + text(W, floor - 34, c.name, 'lb', 'end', W - cx - wide(grains(c.all)) * d / 2 + 4) +
-    text(0, floor + 50, c.more, 'lb') + c.others.map((o, i) => { const y = floor + 92 + i * gap, w = 250; return text(0, y, o[0] + ' ' + (o[1] || ''), gap < 30 ? 'sm' : 'lb', 'start', 212) + rect(220, y - 16, w, 16, 'wall') + rect(220, y - 16, w * Math.min(100, Math.max(0, o[2] || 0)) / 100, 16, 'flow') + text(484, y, amt(o[2], '%'), ok(o[2]) && gap >= 30 ? 'nm' : 'sm') + text(W, y, o[3], 'sm', 'end', W - 570); }).join('');
+  const cell = W / c.rows.length, w = cell - 40, most = Math.max(100, top(c.rows.map(r => r[2]))), m = decs(c.rows.map(r => r[2]));
+  return text(0, 20, c.key, 'lb') + c.rows.map(([name, count, v, why], i) => {
+    const x = cell * i, hot = name === c.hot ? ' hot' : '';
+    return text(x, 78, name + ' ' + (count || ''), 'nm' + hot, 'start', w) + rect(x, 94, w, 22, 'wall') + rect(x, 94, w * Math.max(0, v || 0) / most, 22, hot ? 'flow-hot' : 'flow') + text(x, 162, amt(v, c.unit, m), (ok(v) ? 'v' : 'lb') + hot) + text(x, 194, why || '', 'sm', 'start', w);
+  }).join('');
 });
 
 paint('g-quick', DATA.quick, (c, W, H) => {
@@ -466,8 +494,8 @@ paint('g-quick', DATA.quick, (c, W, H) => {
   return text(0, 22, keyOf(c), 'lb') + text(1090, 22, c.heads[0], 'sm', 'start', 112) + text(1210, 22, c.heads[1], 'sm', 'start', W - 1300) + text(W, 22, c.heads[2], 'sm', 'end') + c.rows.map((r, i) => {
     const y = 40 + row * (i + .5), hot = r[0] === c.hot; let s = line(0, 40 + row * i, W, 40 + row * i, i ? 'thin' : 'ground') + text(0, y + 8, r[0], 'nm' + (hot ? ' hot' : ''), 'start', x0 - 20);
     for (let k = 0; k < grains(r[1]); k++) s += grain(x0 + d * (k + .5), y, d, hot ? 'g-hot' : 'g');
-    return s + text(x0 + d * grains(r[1]) + 14, y + 12, amt(r[1], u), (ok(r[1]) ? 'v' : 'lb') + (hot ? ' hot' : ''), 'start', 1076 - x0 - d * grains(r[1])) + text(1090, y + 7, r[2], 'lb', 'start', 112) + text(1210, y + 7, r[3], 'lb', 'start', W - 1290) + text(W, y + 7, amt(r[4], c.score || speak('score')), 'lb', 'end');
-  }).join('') + line(0, H - 50, W, H - 50, 'ground') + text(0, H - 12, tot === null ? speak('noTotal') : c.foot.replace('{t}', num(tot)) + (part ? speak('partTotal') : ''), 'lb');
+    return s + text(x0 + d * grains(r[1]) + 14, y + 12, amt(r[1], u, decs(c.rows.map(r => r[1]))), (ok(r[1]) ? 'v' : 'lb') + (hot ? ' hot' : ''), 'start', 1076 - x0 - d * grains(r[1])) + text(1090, y + 7, r[2], 'lb', 'start', 112) + text(1210, y + 7, r[3], 'lb', 'start', W - 1290) + text(W, y + 7, amt(r[4], c.score || speak('score'), decs(c.rows.map(r => r[4]))), 'lb', 'end');
+  }).join('') + line(0, H - 50, W, H - 50, 'ground') + text(0, H - 12, tot === null ? speak('noTotal') : c.foot.replace('{t}', num(tot, 6, decs(c.rows.map(r => r[1])))) + (part ? speak('partTotal') : ''), 'lb');
 });
 
 paint('g-road', DATA.road, (raw, W, H) => {
@@ -834,8 +862,36 @@ if (document.fonts) document.fonts.ready.then(() => { jobs.forEach(q => show(...
   }
   W.addEventListener('load', function () { setTimeout(name, 0); });
   /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  /* 두 줄이 된 제목은 줄이기 전에 먼저 위의 빈 곳으로 올린다. 위에 다른 글자가 있으면 거기까지만 올린다. */
+  function lift(s, h, S, first) {
+    if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+    var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+      r.selectNodeContents(w.currentNode);
+      var b = r.getBoundingClientRect();
+      if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+    }
+    var up = Math.min(box(h).top - top, S.width * 0.024);
+    if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+  }
+  function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+  /* 두 줄 제목에 밀린 부제나 제목 자신이 다른 글자와 겹치는지 본다. */
+  function hits(s, h) {
+    var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+    if (u && u.textContent.trim()) a.push(box(u));
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+    }
+    return false;
+  }
+  function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
   function fitTitles() {
-    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    var low = 1, all = [];
     slides().forEach(function (s) {
       if (s.hasAttribute('data-hd-skip')) return;
       var h = s.querySelector('[data-hd="title"]');
@@ -844,21 +900,30 @@ if (document.fonts) document.fonts.ready.then(() => { jobs.forEach(q => show(...
         return e && e.getClientRects().length && e.textContent.trim();
       })[0];
       var S = s.getBoundingClientRect(), W = S.width;
-      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      ['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
       var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
       function bad() {
         var b = box(h);
         if (b.right > S.right - pad + 2) return true;
+        if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+        if (b.height > first.height * 1.5 && hits(s, h)) return true;
         return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
       }
       if (!bad()) return;
       var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
       h.style.whiteSpace = 'normal';
       h.style.lineHeight = '1.2';
+      h.style.setProperty('text-wrap', 'balance');
       h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      if (bad()) h.style.lineHeight = '1.14';
+      if (bad()) lift(s, h, S, first);
       while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (k < 1) low = Math.min(low, k);
     });
+    /* 한 장이라도 줄었으면 크기가 같던 본문 제목을 모두 같은 크기로 맞춘다. */
+    if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
   }
   function tidy() { try { fitTitles(); name(); } catch (e) {} }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

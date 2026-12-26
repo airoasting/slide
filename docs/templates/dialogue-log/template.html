@@ -18,7 +18,7 @@ html, body { margin: 0; background: var(--air); color: var(--deep); font-family:
 .log { position: absolute; left: 5cqw; top: 23.5cqh; width: 90cqw; height: 66.667cqh; }
 .log svg, .whole { display: block; width: 100%; height: 100%; overflow: visible; }
 .whole { position: absolute; inset: 0; }
-.origin { position: absolute; left: 5cqw; bottom: 4cqh; max-width: 74cqw; font-size: 0.9cqw; line-height: 1.4; color: var(--hush); }
+.origin { position: absolute; left: 5cqw; bottom: 4cqh; max-width: 74cqw; font-size: 1.0625cqw; line-height: 1.4; color: var(--hush); }
 .b-talk { fill: var(--talk); stroke: var(--deep); stroke-width: 1.6; }
 .b-ask { fill: var(--ask); stroke: var(--ask); stroke-width: 1.6; }
 .b-point { fill: var(--point); stroke: var(--point); stroke-width: 1.6; }
@@ -35,7 +35,7 @@ html, body { margin: 0; background: var(--air); color: var(--deep); font-family:
 .w.hot { fill: var(--point); }
 .opening h1 { position: absolute; left: 17.4cqw; top: 24.4cqh; font-size: 7.7cqw; font-weight: 900; line-height: 1.08; letter-spacing: -0.028em; white-space: nowrap; }
 .opening .gist { position: absolute; left: 17.8cqw; top: 55.4cqh; font-size: 1.75cqw; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
-.opening .who { position: absolute; left: 17.8cqw; top: 60.6cqh; font-size: 1.15cqw; font-weight: 600; line-height: 1.5; color: var(--hush); }
+.opening .who { position: absolute; left: 17.8cqw; top: 60.6cqh; font-size: 1.25cqw; font-weight: 600; line-height: 1.5; color: var(--hush); }
 .voice { background: var(--deep); }
 .voice .b-talk, .voice .b-point { stroke: var(--talk); }
 .voice .w.pale { fill: #C6D8E4; }
@@ -45,6 +45,21 @@ html, body { margin: 0; background: var(--air); color: var(--deep); font-family:
 @media print { .sl-nav { display: none !important; } .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1; visibility: visible; break-after: page; } .slide:last-child { break-after: auto; } }
 </style>
 <style id="sl-169">
+  /* 긴 제목은 옆으로 밀지 않고 두 줄로 접는다(fitTitles). */
+  [data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+  /* 한자와 가나는 한글 자간을 쓰면 빽빽하다. */
+  :root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+  /* 휴대전화를 세로로 들고 열면 돌려 보라고 한 번 알린다. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+    html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+    html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+    html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+  }
+  @keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @media print { html::after { display: none !important; } }
+  /* 여러 줄 글의 끝줄에 한 낱말만 남지 않게 한다. */
+  .sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
   /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
@@ -236,14 +251,14 @@ const DATA = {
       { name: '진행 확인', turns: [[9, 88], [6, 74], [8, 126], [5, 65], [7, 81]] }
     ],
     after: [[26, 98], [44, 38]],
-    point: { topic: 2, turn: 2 }
+    point: { topic: 2, turn: 2, note: '요금의 6.2배' }
   },
   /* v는 띠의 길이가 되는 비율이다. 단위가 다른 답은 v를 적지 않으면 띠 없이 숫자만 놓인다. v가 하나도 없으면 글을 담은 띠로 그린다 */
   answers: [
     { ask: '해지의 주된 사유', say: '해지 고객 240명 중 110명이 진행 상황 확인 불가를 꼽음', num: '46%', v: 46 },
     { ask: '불만이 생기는 단계', say: '불만 520건 중 296건이 안내가 없는 세탁 단계에서 발생함', num: '57%', v: 57 },
     { ask: '진행 알림의 효과', say: '알림을 받은 신규 고객의 3개월 유지율이 83%로 더 높음', num: '+17%p', v: 17, point: true },
-    { ask: '실행 과제와 비용', say: '과제 3건을 2027년 4월까지 적용할 계획임', num: '1.8억 원' }
+    { ask: '실행 과제와 비용', say: '과제 3건의 비용을 10월 29일까지 승인 요청함', num: '1.8억 원' }
   ],
   survey: { stay: 400, left: 240 },
   minutes: { each: 50, stay: [37, 35, 34, 33, 31, 30, 29, 28, 26, 25], left: [44, 43, 42, 41, 40, 39, 39, 38, 37, 36, 35, 34, 33, 31] },
@@ -447,7 +462,7 @@ scene(function people() {
     const known = list.filter(v => v != null), avg = known.length ? total(known) / known.length : null;
     list.forEach((m, i) => {
       const y = top + i * row, tip = band(s, d, d === 'L' ? -84 : 1524, y, m * px + 4, row - 7, tone);
-      word(s, d === 'L' ? tip + 14 : tip - 14, y + 18, m + mal('분'), 18, i ? 's' : '', d === 'L' ? 'start' : 'end');
+      word(s, d === 'L' ? tip + 14 : tip - 14, y + 18, m + mal('분'), 20, i ? 's' : '', d === 'L' ? 'start' : 'end');
     });
     return avg;
   };
@@ -461,7 +476,7 @@ scene(function people() {
   });
   const low = top + DATA.minutes.stay.length * row, sum = total([...DATA.minutes.stay, ...DATA.minutes.left]), talk = DATA.minutes.each * [...DATA.minutes.stay, ...DATA.minutes.left].filter(v => v != null).length; /* 답변 시간을 모르는 사람은 대화 시간에서도 뺀다 */
   word(s, 0, low + 42, `${mal('전체 대화')} ${comma(talk)}${mal('분 중 고객이')} ${comma(sum)}${mal('분')}(${share(sum, talk)})${mal('을 말함')}`, 22, 'k');
-  word(s, 0, low + 74, mal('띠 1개 = 1명, 길이 = 답변 시간, 답변이 긴 순서'), 18, 's');
+  word(s, 0, low + 74, mal('띠 1개 = 1명, 길이 = 답변 시간, 답변이 긴 순서'), 20, 's');
 });
 
 /* 대화 기록: 표지와 같은 원장에서 12분만 확대. 주제마다 평균 질문(왼쪽)과 평균 답변(오른쪽)을 굵은 띠로, 답변 하나하나는 아래 가는 띠로 둔다. */
@@ -474,16 +489,18 @@ scene(function record() {
     if (i) path(s, `M0 ${y - 14}H1440`, 'thin');
     const tip = band(s, 'L', -84, y, 84 + plus(t.ask) * px, bar, 'pale'); word(s, tip + 20, y + bar / 2 + 7, t.ask == null ? mal('자료 없음') : Math.round(t.ask) + mal('초'), 22, 'k');
     const edge = band(s, 'R', 1524, y, 84 + plus(t.say) * px, bar, hot ? 'point' : 'talk'), big = t.say == null ? 24 : 84;
-    word(s, edge - 24, y + bar / 2 + big * 0.35, t.say == null ? mal('자료 없음') : Math.round(t.say) + mal('초'), big, 'k' + (hot ? ' hot' : ''), 'end');
-    word(s, 262, y + bar / 2 - 2, name, name.length > 8 ? 22 : 29, 'k'); word(s, 262, y + bar / 2 + 26, mun('{0}부터', clock(begin)), 18, 's');
+    const num = word(s, edge - 24, y + bar / 2 + big * 0.35, t.say == null ? mal('자료 없음') : Math.round(t.say) + mal('초'), big, 'k' + (hot ? ' hot' : ''), 'end');
+    /* 주제 이름은 답변 숫자 바로 앞에 붙여 한눈에 한 줄로 읽히게 한다 */
+    const near = edge - 24 - (num.getComputedTextLength() || 200) - 36;
+    word(s, near, y + bar / 2 - 2, name, name.length > 8 ? 22 : 29, 'k', 'end'); word(s, near, y + bar / 2 + 28, mun('{0}부터', clock(begin)) + (hot && r.point.note ? mal(', ') + r.point.note : ''), 21, 's', 'end');
     t.turns.forEach(([q, a], k) => {
       at += plus(q); const big = hot && k === r.point.turn, ty = y + bar + 14 + k * (thin + 3), end = band(s, 'R', 1524, ty, 84 + plus(a) * px, thin, big ? 'point' : 'talk');
-      if (big) word(s, end - 14, ty + thin / 2 + 7, `${a == null ? mal('자료 없음') : a + mal('초')}${mal(', ')}${clock(at)}${mal('에 시작한 답변')}`, 18, 'k hot', 'end');
+      if (big) word(s, end - 14, ty + thin / 2 + 7, `${a == null ? mal('자료 없음') : a + mal('초')}${mal(', ')}${clock(at)}${mal('에 시작한 답변')}`, 20, 'k hot', 'end');
       at += plus(a);
     });
   });
-  word(s, 1440, 16, `${mal('고객의 평균 답변')} (${mal('가는 띠 = 답변 1회')})`, 19, 'k', 'end');
-  word(s, 0, 16, mal('평균 질문'), 19, 'k');
+  word(s, 1440, 16, `${mal('고객의 평균 답변')} (${mal('가는 띠 = 답변 1회')})`, 20, 'k', 'end');
+  word(s, 0, 16, mal('평균 질문'), 20, 'k');
 });
 
 /* 인용: 고객이 한 말을 화면에서 가장 큰 띠로 놓는다. */
@@ -498,22 +515,22 @@ scene(function voice() {
     word(s, tip + 66, y + 90, text, 84, 'k' + (tone === 'point' ? ' on' : ''));
   });
   word(s, 80, 556, Q.who, 24, 'k on');
-  word(s, 80, 587, Q.when, 18, 'pale');
+  word(s, 80, 587, Q.when, 20, 'pale');
   const r = DATA.record, flat = r.topics.flatMap((t, i) => i < r.point.topic ? t.turns.flat() : i === r.point.topic ? [...t.turns.slice(0, r.point.turn).flat(), (t.turns[r.point.turn] || [0])[0]] : []);
-  word(s, 80, 613, r.draft ? mal('가안 인용') : clock(r.start + total(flat)) + (' ' + mal('시점')), 18, 'pale');
+  word(s, 80, 613, r.draft ? mal('가안 인용') : clock(r.start + total(flat)) + (' ' + mal('시점')), 20, 'pale');
   (Q.more || []).slice(0, 2).forEach(([q, who], i) => {
     const x = [80, 830][i];
     path(s, `M${x} 688H${x + 690}`).style.stroke = '#C6D8E4';
     word(s, x, 737, q, 30, 'k on');
-    word(s, x, 773, who, 18, 'pale');
+    word(s, x, 773, who, 20, 'pale');
   });
 });
 
 /* 해지 사유: 왼쪽 띠 = 설문 응답자 수, 오른쪽 칸 = 인터뷰 14명 중 언급한 사람 */
 scene(function reasons() {
   const s = canvasOf('reasons'), sum = total(DATA.reasons.map(d => d.n)), row = 560 / DATA.reasons.length, x0 = 250, px = 560 / peak(DATA.reasons.map(d => d.n)), h = Math.min(62, row - 24), few = sum < 30, by = DATA.reasonsBy || (few ? 'count' : 'share');
-  word(s, x0, 12, `${mal('설문 응답자')} ${sum}${mal('명')}`, 19, 'k');
-  word(s, 1040, 12, `${mal('인터뷰')} ${DATA.minutes.left.length}${mal('명 중 언급')}`, 19, 'k');
+  word(s, x0, 12, `${mal('설문 응답자')} ${sum}${mal('명')}`, 20, 'k');
+  word(s, 1040, 12, `${mal('인터뷰')} ${DATA.minutes.left.length}${mal('명 중 언급')}`, 20, 'k');
   DATA.reasons.forEach((d, i) => {
     const y = 40 + i * row, base = y + h / 2 + 8;
     word(s, 0, base, d.name, 24, 'k');
@@ -529,26 +546,26 @@ scene(function reasons() {
 /* 이용 단계: 왼쪽은 회사가 한 말(안내), 오른쪽은 고객이 한 말(불만). 줄 높이 = 소요 시간 */
 scene(function journey() {
   const s = canvasOf('journey'), ax = 560, some = total(DATA.journey.map(d => Math.max(0, d.hours))), long = d => some && d.hours == null ? some * (d.parts ? 0.8 : 0.1) : some ? Math.max(d.hours, d.parts ? (some - Math.max(0, d.hours)) * 0.72 : some * 0.03) : d.parts ? 3 : 1, /* 글이 들어갈 높이는 남긴다 */ scale = 560 / total(DATA.journey.map(long)), px = 651.2 / peak(DATA.journey.map(d => d.gripe)), h = 36, all = total(DATA.journey.map(d => d.gripe));
-  word(s, ax - 26, 14, `${mal('회사 안내')} ${total(DATA.journey.map(d => d.notice))}${mal('회')}`, 19, 'k', 'end');
-  word(s, ax + 26, 14, `${mal('고객 불만')} ${all}${mal('건')}`, 19, 'k');
-  word(s, 0, 14, mal('단계와 소요 시간'), 19, 'k');
+  word(s, ax - 26, 14, `${mal('회사 안내')} ${total(DATA.journey.map(d => d.notice))}${mal('회')}`, 20, 'k', 'end');
+  word(s, ax + 26, 14, `${mal('고객 불만')} ${all}${mal('건')}`, 20, 'k');
+  word(s, 0, 14, mal('단계와 소요 시간'), 20, 'k');
   let y = 40;
   DATA.journey.forEach((d, i) => {
     const tall = long(d) * scale, by = d.parts ? y + 34 : y + (tall - h) / 2, base = by + 26;
     if (i) path(s, `M0 ${y}H1440`, 'thin');
     word(s, 0, base, d.name, 25, 'k');
-    word(s, 142, base, d.hours + mal('시간'), 19, 's');
+    word(s, 142, base, d.hours + mal('시간'), 20, 's');
     /* 안내가 네 번을 넘으면 칸을 하나만 그리고 횟수를 적는다. */
     const many = d.notice > 4;
     for (let c = 0; c < (d.parts ? 0 : many ? 1 : d.notice); c++) link(s, ax - 88 - c * 82, ax - 20 - c * 82, by, h, 'ask');
-    if (many && !d.parts) word(s, ax - 112, base, d.notice + mal('회'), 19, 's', 'end');
+    if (many && !d.parts) word(s, ax - 112, base, d.notice + mal('회'), 20, 's', 'end');
     const tip = band(s, 'L', ax, d.parts ? by - 10 : by, d.gripe * px, d.parts ? 66 : h, d.parts ? 'point' : 'talk');
     if (d.parts) {
       word(s, Math.max(tip + 28, d.gripe * px > 240 ? 0 : ax + 270), by + 38, d.gripe + mal('건'), 44, 'k hot');
       word(s, ax + 26, by + 33, `${mal('전체 불만의')} ${d.gripe == null ? mal('자료 없음') : share(d.gripe, all)}`, 25, tip > ax + 240 ? 'k on' : 'k');
       link(s, ax - 268, ax - 40, y + 26, tall - 52, 'mute', 0.06);
       word(s, ax - 154, y + tall / 2 - 4, `${mal('안내')} ${d.notice}${mal('회')}`, 32, 'k', 'middle');
-      word(s, ax - 154, y + tall / 2 + 28, d.hours == null ? '' : d.notice || d.notice == null ? `${d.hours}${mal('시간 기준')}` : `${d.hours}${mal('시간 동안 없음')}`, 18, 's', 'middle');
+      word(s, ax - 154, y + tall / 2 + 28, d.hours == null ? '' : d.notice || d.notice == null ? `${d.hours}${mal('시간 기준')}` : `${d.hours}${mal('시간 동안 없음')}`, 20, 's', 'middle');
       const gap = Math.min(54, (tall - 106) / d.parts.length), bar = Math.min(h, gap - 8), from = y + 104 + Math.max(0, Math.min(12, gap - 42));
       d.parts.forEach(([name, n], k) => {
         const py = from + k * gap, t = band(s, 'L', ax, py, n * px, bar, 'talk');
@@ -564,7 +581,7 @@ scene(function journey() {
 scene(function retention() {
   const s = canvasOf('retention'), { each, months } = DATA.retention, full = peak(months.flatMap(v => [v[1], v[2]]), 100), px = 1140 / full, x0 = -80, row = 624 / months.length, h = (row - 48) / 2;
   path(s, `M${x0 + 1140} 0V600`, 'thin');
-  word(s, x0 + 1150, 14, comma(full) + '%', 18, 's');
+  word(s, x0 + 1150, 14, comma(full) + '%', 20, 's');
   months.forEach(([m, on, off], i) => {
     const y = i * row, last = i === months.length - 1, c = y + h / 2, c2 = c + h + 6;
     const a = band(s, 'L', x0 - 4, y, on * px + 4, h, last ? 'point' : 'ask'), b = band(s, 'L', x0 - 4, y + h + 6, off * px + 4, h, 'talk');
@@ -596,23 +613,23 @@ scene(function plan() {
   for (let m = 0; m < (y9 - y0) * 12 + m9 - m0; m++) {
     const t = new Date(Date.UTC(y0, m0 - 1 + m, 1)), x = X(t.toISOString().slice(0, 10));
     path(s, `M${x} 28V382`, 'thin');
-    word(s, x + 8, 16, DATA.monthNames ? `${DATA.monthNames[t.getUTCMonth()]}${t.getUTCMonth() ? '' : ' ' + t.getUTCFullYear()}` : `${t.getUTCMonth() ? '' : t.getUTCFullYear() % 100 + (mal('년') + ' ')}${t.getUTCMonth() + 1}${mal('월')}`, 19, 's');
+    word(s, x + 8, 16, DATA.monthNames ? `${DATA.monthNames[t.getUTCMonth()]}${t.getUTCMonth() ? '' : ' ' + t.getUTCFullYear()}` : `${t.getUTCMonth() ? '' : t.getUTCFullYear() % 100 + (mal('년') + ' ')}${t.getUTCMonth() + 1}${mal('월')}`, 20, 's');
   }
-  word(s, 0, 16, mal('과제와 담당'), 19, 'k');
-  word(s, 1090, 16, mal('위험과 대응'), 19, 'k');
+  word(s, 0, 16, mal('과제와 담당'), 20, 'k');
+  word(s, 1090, 16, mal('위험과 대응'), 20, 'k');
   p.tasks.forEach((t, i) => path(s, `M0 ${28 + i * 354 / p.tasks.length}H1440`, 'thin'));
   path(s, 'M0 382H1440', 'thin');
   /* 점검일 이름표는 이웃과 닿으면 오른쪽으로 비킨다 */
   let clear = -Infinity;
   [...p.checks].sort((a, b) => day(a[0]) - day(b[0])).forEach(([t, label]) => {
     path(s, `M${X(t)} 28V396`, '');
-    const e = word(s, X(t), 420, label, 19, 'k', 'middle'), half = (e?.getComputedTextLength?.() || kan(label) * 15) / 2, x = Math.max(X(t), clear + half + 16);
+    const e = word(s, X(t), 420, label, 20, 'k', 'middle'), half = (e?.getComputedTextLength?.() || kan(label) * 15) / 2, x = Math.max(X(t), clear + half + 16);
     if (x > X(t)) e?.setAttribute('x', x); clear = x + half;
   });
   p.tasks.forEach((t, i) => {
     const step = 354 / p.tasks.length, y = 28 + i * step, c = y + step / 2;
     word(s, 0, c - 4, t.name, 26, 'k');
-    word(s, 0, c + 27, t.team, 19, 's');
+    word(s, 0, c + 27, t.team, 20, 's');
     link(s, X(t.from), X(t.to), c - 31, 62, t.point ? 'point' : 'talk');
     const date = word(s, (X(t.from) + X(t.to)) / 2, c + 7, [t.from, t.to].map(v => DATA.monthNames ? `${DATA.monthNames[+v.slice(5, 7) - 1]} ${+v.slice(8)}` : +v.slice(5, 7) + (mal('월') + ' ') + +v.slice(8) + mal('일')).join('~'), X(t.to) - X(t.from) < 230 ? 18 : 21, t.point ? 'on' : '', 'middle');
     /* 기간이 짧아 날짜가 띠의 빗변에 닿으면 띠 밖에 적는다 */
@@ -620,7 +637,7 @@ scene(function plan() {
     t.risk.forEach((line, k) => word(s, 1090, c - 5 + k * 29, line, 20, k ? '' : 's'));
   });
   const sum = total(p.tasks.map(t => t.cost)), some = total(p.tasks.map(t => Math.max(0, t.cost))), thin = some * 0.24, room = total(p.tasks.map(t => t.cost == null ? thin : Math.max(0, t.cost))), y = 482, /* 값이 없는 과제는 이름이 들어갈 만큼만 폭을 둔다 */ h = 90;
-  { const free = p.tasks.filter(t => t.cost != null && !(t.cost > 0)); word(s, 0, 462, mal('비용 구성(만 원)') + (some ? free.map(t => `, ${t.name} ${comma(t.cost)}`).join('') : ''), 19, 'k'); } /* 비용이 0인 과제는 띠 대신 위에 적는다 */
+  { const free = p.tasks.filter(t => t.cost != null && !(t.cost > 0)); word(s, 0, 462, mal('비용 구성(만 원)') + (some ? free.map(t => `, ${t.name} ${comma(t.cost)}`).join('') : ''), 20, 'k'); } /* 비용이 0인 과제는 띠 대신 위에 적는다 */
   let at = -80;
   p.tasks.filter(t => !some || t.cost == null || t.cost > 0).forEach((t, i) => {
     const w = 1372 * (some ? (t.cost == null ? thin : Math.max(0, t.cost)) / room : 1 / p.tasks.length);
@@ -630,7 +647,7 @@ scene(function plan() {
     word(s, c, y + 72, comma(t.cost), 32, 'k' + on);
     at += w;
   });
-  word(s, 1322, y + 36, mal('합계'), 19, 's');
+  word(s, 1322, y + 36, mal('합계'), 20, 's');
   word(s, 1322, y + 70, comma(sum), 32, 'k');
 });
 
@@ -985,8 +1002,36 @@ scene(function request() {
   }
   W.addEventListener('load', function () { setTimeout(name, 0); });
   /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  /* 두 줄이 된 제목은 줄이기 전에 먼저 위의 빈 곳으로 올린다. 위에 다른 글자가 있으면 거기까지만 올린다. */
+  function lift(s, h, S, first) {
+    if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+    var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+      r.selectNodeContents(w.currentNode);
+      var b = r.getBoundingClientRect();
+      if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+    }
+    var up = Math.min(box(h).top - top, S.width * 0.024);
+    if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+  }
+  function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+  /* 두 줄 제목에 밀린 부제나 제목 자신이 다른 글자와 겹치는지 본다. */
+  function hits(s, h) {
+    var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+    if (u && u.textContent.trim()) a.push(box(u));
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+    }
+    return false;
+  }
+  function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
   function fitTitles() {
-    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    var low = 1, all = [];
     slides().forEach(function (s) {
       if (s.hasAttribute('data-hd-skip')) return;
       var h = s.querySelector('[data-hd="title"]');
@@ -995,21 +1040,30 @@ scene(function request() {
         return e && e.getClientRects().length && e.textContent.trim();
       })[0];
       var S = s.getBoundingClientRect(), W = S.width;
-      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      ['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
       var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
       function bad() {
         var b = box(h);
         if (b.right > S.right - pad + 2) return true;
+        if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+        if (b.height > first.height * 1.5 && hits(s, h)) return true;
         return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
       }
       if (!bad()) return;
       var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
       h.style.whiteSpace = 'normal';
       h.style.lineHeight = '1.2';
+      h.style.setProperty('text-wrap', 'balance');
       h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      if (bad()) h.style.lineHeight = '1.14';
+      if (bad()) lift(s, h, S, first);
       while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (k < 1) low = Math.min(low, k);
     });
+    /* 한 장이라도 줄었으면 크기가 같던 본문 제목을 모두 같은 크기로 맞춘다. */
+    if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
   }
   function tidy() { try { fitTitles(); name(); } catch (e) {} }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

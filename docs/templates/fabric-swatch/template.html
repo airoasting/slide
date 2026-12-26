@@ -14,13 +14,13 @@
   .slide.active { opacity: 1; visibility: visible; }
   .loom { position: absolute; width: 0; height: 0; overflow: hidden; }
   .spine { position: absolute; left: 0; top: 0; width: 2.75cqw; height: 100cqh; }
-  .tabline { position: absolute; left: 5.5cqw; top: 3.3cqh; font-size: 1cqw; line-height: 1.2; font-weight: 500; color: var(--graphite); }
+  .tabline { position: absolute; left: 5.5cqw; top: 3.3cqh; font-size: 1.0625cqw; line-height: 1.2; font-weight: 500; color: var(--graphite); }
   .tabline b { margin-right: .7cqw; font-weight: 700; color: var(--ink); }
   .claim { position: absolute; left: 5.5cqw; right: 5.5cqw; top: 6.9cqh; font-size: 2.875cqw; line-height: 1.15; font-weight: 800; letter-spacing: -.025em; white-space: nowrap; }
   .scope { position: absolute; left: 5.5cqw; right: 5.5cqw; top: 15.8cqh; font-size: 1.5cqw; line-height: 1.25; font-weight: 700; letter-spacing: -.015em; white-space: nowrap; }
   .table-top { position: absolute; left: 5.5cqw; width: 89cqw; top: 24.45cqh; height: 66.45cqh; }
   .table-top > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .selvage-note { position: absolute; left: 5.5cqw; width: 74cqw; bottom: 3.2cqh; font-size: .9cqw; line-height: 1.4; color: var(--graphite); }
+  .selvage-note { position: absolute; left: 5.5cqw; width: 74cqw; bottom: 3.2cqh; font-size: 1.0625cqw; line-height: 1.4; color: var(--graphite); }
   .slide svg text { font-family: var(--gothic); font-weight: 600; fill: var(--ink); letter-spacing: -.01em; }
   .slide svg .w5 { font-weight: 500; }
   .slide svg .w8 { font-weight: 800; letter-spacing: -.025em; }
@@ -37,7 +37,7 @@
   .cover-ttl span { display: block; background-image: repeating-linear-gradient(118deg, #22242A 0 .13cqw, #41444E .13cqw .17cqw); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .cover-house { position: absolute; left: 14.2cqw; top: 31.8cqh; font-size: 1.35cqw; font-weight: 700; }
   .cover-claim { position: absolute; left: 14.2cqw; top: 65.2cqh; font-size: 1.5cqw; font-weight: 700; letter-spacing: -.015em; white-space: nowrap; }
-  .cover-date { position: absolute; left: 14.2cqw; top: 69.9cqh; font-size: 1.125cqw; font-weight: 500; color: var(--graphite); }
+  .cover-date { position: absolute; left: 14.2cqw; top: 69.9cqh; font-size: 1.25cqw; font-weight: 500; color: var(--graphite); }
 
   .findings { position: absolute; left: 48.5cqw; right: 0; top: 0; bottom: 0; display: grid; grid-template-rows: repeat(4, 1fr); list-style: none; }
   .findings li { display: grid; grid-template-columns: 13.6cqw 1fr; column-gap: 1.6cqw; align-items: center; border-top: 1.5px dashed var(--graphite); }
@@ -45,20 +45,21 @@
   .findings .measure { color: var(--ink); font-size: 3.1cqw; line-height: 1; font-weight: 800; letter-spacing: -.035em; white-space: nowrap; }
   .findings .measure small { margin-left: .15cqw; font-size: 1.4cqw; font-weight: 700; letter-spacing: -.01em; }
   .findings h3 { margin-bottom: .45cqw; font-size: 1.3cqw; line-height: 1.3; font-weight: 700; }
-  .findings p { font-size: 1.125cqw; line-height: 1.5; font-weight: 500; color: var(--graphite); text-wrap: balance; }
+  .findings p { font-size: 1.25cqw; line-height: 1.5; font-weight: 500; color: var(--graphite); text-wrap: balance; }
+  .slide .findings p { text-wrap-style: balance; }
   .findings .ask .measure, .findings .ask h3 { color: var(--azalea); }
 
-  .order-sheet { width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; font-size: 1.2cqw; }
+  .order-sheet { width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; font-size: 1.3cqw; }
   .order-sheet th { padding: 0 .6cqw; text-align: right; font-weight: 600; }
   .order-sheet td { padding: 0 .6cqw; text-align: right; font-weight: 600; white-space: nowrap; }
-  .order-sheet thead th { height: 7cqh; font-size: 1.1cqw; line-height: 1.35; vertical-align: bottom; padding-bottom: 1cqh; color: var(--graphite); border-bottom: 2px solid var(--ink); }
+  .order-sheet thead th { height: 7cqh; font-size: 1.25cqw; line-height: 1.35; vertical-align: bottom; padding-bottom: 1cqh; color: var(--graphite); border-bottom: 2px solid var(--ink); }
   .order-sheet tbody tr { border-bottom: 1.5px dashed var(--selvage); }
   .order-sheet .goods, .order-sheet .cloth { text-align: left; }
   .order-sheet .goods { padding-left: 0; font-size: 1.35cqw; font-weight: 700; }
-  .order-sheet .goods small { display: block; margin-top: .2cqh; font-size: 1.1cqw; font-weight: 500; color: var(--graphite); }
+  .order-sheet .goods small { display: block; margin-top: .2cqh; font-size: 1.25cqw; font-weight: 500; color: var(--graphite); }
   .order-sheet .cloth svg { display: block; width: 100%; height: auto; overflow: visible; }
   .order-sheet .was { color: var(--graphite); font-weight: 500; }
-  .order-sheet thead .goods { font-size: 1.1cqw; font-weight: 600; }
+  .order-sheet thead .goods { font-size: 1.25cqw; font-weight: 600; }
   .order-sheet tfoot th, .order-sheet tfoot td { height: 10cqh; font-size: 1.45cqw; font-weight: 800; border-top: 2px solid var(--ink); }
   .order-sheet .seal { color: var(--azalea); }
   .order-sheet .seal span { display: inline-block; padding: .55cqh .6cqw; border: 3px dashed var(--azalea); }
@@ -66,14 +67,14 @@
   .hazards { position: absolute; left: 58.5cqw; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; }
   .hazards h3 { font-size: 1.35cqw; line-height: 1.3; font-weight: 700; padding-bottom: 1.4cqh; border-bottom: 2px solid var(--ink); }
   .hazards dl { flex: 1; display: grid; grid-template-rows: repeat(3, 1fr); }
-  .hazards dl > div { display: grid; align-content: center; grid-template-columns: 4.6cqw 1fr; row-gap: .9cqh; font-size: 1.125cqw; line-height: 1.45; border-bottom: 1.5px dashed var(--selvage); }
+  .hazards dl > div { display: grid; align-content: center; grid-template-columns: 4.6cqw 1fr; row-gap: .9cqh; font-size: 1.25cqw; line-height: 1.45; border-bottom: 1.5px dashed var(--selvage); }
   .hazards dt { grid-column: 1 / 3; font-size: 1.3cqw; font-weight: 700; }
   .hazards dd { font-weight: 500; }
   .hazards .cue { font-weight: 700; color: var(--graphite); }
 
   .close-ttl { position: absolute; left: 7.4cqw; top: 20.6cqh; width: 38cqw; font-size: 3.1cqw; line-height: 1.22; font-weight: 900; letter-spacing: -.035em; }
   .close-ttl em { font-style: normal; color: var(--azalea); }
-  .bill { position: absolute; left: 7.4cqw; top: 43.5cqh; width: 36cqw; border-collapse: collapse; font-size: 1.2cqw; }
+  .bill { position: absolute; left: 7.4cqw; top: 43.5cqh; width: 36cqw; border-collapse: collapse; font-size: 1.28cqw; }
   .bill th { padding: 1.15cqh 0; text-align: left; font-weight: 500; }
   .bill td { padding: 1.15cqh 0; text-align: right; font-weight: 700; }
   .bill .key th, .bill .key td { font-weight: 800; }
@@ -82,9 +83,9 @@
   .steps { position: absolute; left: 55.5cqw; width: 39cqw; top: 16cqh; height: 70cqh; display: grid; grid-template-rows: repeat(5, 1fr); list-style: none; }
   .steps li { display: grid; grid-template-columns: 11.4cqw 1fr; align-content: center; column-gap: 1.4cqw; padding-left: 4.6cqw; }
   .steps time { grid-row: 1 / 3; align-self: center; font-size: 1.9cqw; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; }
-  .steps time small { margin-left: .3cqw; font-size: 1.125cqw; font-weight: 600; letter-spacing: 0; }
+  .steps time small { margin-left: .3cqw; font-size: 1.25cqw; font-weight: 600; letter-spacing: 0; }
   .steps b { font-size: 1.3cqw; line-height: 1.4; font-weight: 700; }
-  .steps span { font-size: 1.125cqw; line-height: 1.4; font-weight: 500; color: var(--graphite); }
+  .steps span { font-size: 1.25cqw; line-height: 1.4; font-weight: 500; color: var(--graphite); }
   .steps li:first-child time { color: var(--azalea); }
   .close-note { left: 55.5cqw; width: 30cqw; }
 
@@ -93,6 +94,21 @@
   @media print { .sl-nav { display: none !important; } .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1; visibility: visible; break-after: page; break-inside: avoid; background-color: var(--linen); } .slide:last-of-type { break-after: auto; } }
 </style>
 <style id="sl-169">
+  /* 긴 제목은 옆으로 밀지 않고 두 줄로 접는다(fitTitles). */
+  [data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+  /* 한자와 가나는 한글 자간을 쓰면 빽빽하다. */
+  :root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+  /* 휴대전화를 세로로 들고 열면 돌려 보라고 한 번 알린다. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+    html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+    html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+    html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+  }
+  @keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @media print { html::after { display: none !important; } }
+  /* 여러 줄 글의 끝줄에 한 낱말만 남지 않게 한다. */
+  .sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
   /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
@@ -195,20 +211,20 @@ window.slWord = (function () {
     <svg id="fan-svg" viewBox="0 0 1424 598" role="img" aria-label="품목군 다섯 개의 매출을 견본 길이로 그린 그림"></svg>
     <ul class="findings">
       <li><p class="measure"><span data-say="m1">95.7</span><small>%</small></p><div><h3>매출 계획 달성률</h3><p data-say="t1">계획 420.0억&nbsp;원보다 18.2억&nbsp;원 적고, 전년 378.0억&nbsp;원보다 6.3% 많음</p></div></li>
-      <li><p class="measure"><span data-say="m2">76.2</span><small>%</small></p><div><h3>시즌 소진율</h3><p data-say="t2">입고 500.0천&nbsp;장 중 381.2천&nbsp;장을 판매해 목표 80%에 미달함</p></div></li>
-      <li><p class="measure"><span data-say="m3">102</span><small>일</small></p><div><h3>시즌 말 재고 일수</h3><p data-say="t3">남은 118.8천&nbsp;장의 원가는 47.2억&nbsp;원이고 이 중 40%가 코트임</p></div></li>
-      <li class="ask"><p class="measure"><span data-say="m4">169.7</span><small>억&nbsp;원</small></p><div><h3>2027년 발주 예산 요청</h3><p data-say="t4">초도 발주 비중을 80.6%에서 67.2%로 낮추는 안임</p></div></li>
+      <li><p class="measure"><span data-say="m2">76.2</span><small>%</small></p><div><h3>시즌 소진율</h3><p data-say="t2">입고&nbsp;500.0천&nbsp;장, 판매&nbsp;381.2천&nbsp;장. 목표 80%에 미달함</p></div></li>
+      <li><p class="measure"><span data-say="m3">102</span><small>일</small></p><div><h3>시즌 말 재고 일수</h3><p data-say="t3">남은 118.8천&nbsp;장의 원가는 47.2억&nbsp;원, 이 중 40%가 코트임</p></div></li>
+      <li class="ask"><p class="measure"><span data-say="m4">169.7</span><small>억&nbsp;원</small></p><div><h3>2027년 발주 예산, 3월 5일까지 승인 요청</h3><p data-say="t4">첫 발주 비중을 80.6%에서 67.2%로 낮추는 안임</p></div></li>
     </ul>
   </div>
-  <p class="selvage-note">주: 초도는 시즌 전에 확정하는 첫 발주, 리오더는 시즌 중 추가 발주임. 출처: 결마루 어패럴 판매·재고 원장(2027년 2월 10일 마감)</p>
+  <p class="selvage-note">주: 첫 발주는 시즌 전에 확정하는 발주, 리오더는 시즌 중 추가 발주임. 출처: 결마루 어패럴 판매·재고 원장(2027년 2월 10일 마감)</p>
 </section>
 
 <section class="slide" data-id="mix" data-weave="denim">
   <p class="tabline"><b>매출 구성</b>2026 가을·겨울 시즌 결산</p>
   <h2 class="claim" data-hd="title" data-say="mix">매출이 는 네 품목군의 증가 합 33.0억 원 중 데님이 21.1억 원을 차지함</h2>
-  <p class="scope" data-hd="sub">품목군별 매출과 전년 대비 증감(억 원, 매장과 온라인 합계, 시즌 6개월 누적)</p>
+  <p class="scope" data-hd="sub">품목군별 매출과 전년 대비 증감(억 원, 매장과 온라인 합계, 시즌 6개월 누적), <span data-say="mixMark">눈금 1칸 20억 원</span></p>
   <div class="table-top" data-hd="body"><svg id="mix-svg" viewBox="0 0 1424 598" role="img" aria-label="2025년과 2026년 품목군별 매출을 견본 폭으로 비교한 그림"></svg></div>
-  <p class="selvage-note">주: 견본의 폭이 매출이고 높이에는 뜻이 없음. <span data-say="mixNote">증가 합 33.0억 원에서 코트의 감소 9.2억 원을 뺀 순증은 23.8억 원임.</span> 출처: 결마루 어패럴 판매 원장(각 연도 8월 1일~다음 해 1월 31일)</p>
+  <p class="selvage-note">주: 견본의 폭이 매출임. <span data-say="mixNote">증가 합 33.0억 원에서 코트의 감소 9.2억 원을 뺀 순증은 23.8억 원임.</span> 출처: 결마루 어패럴 판매 원장(각 연도 8월~다음 해 1월)</p>
 </section>
 
 <section class="slide" data-id="sellthrough" data-weave="denim">
@@ -236,24 +252,24 @@ window.slWord = (function () {
 </section>
 
 <section class="slide" data-id="cause" data-weave="denim">
-  <p class="tabline"><b>관찰</b>초도 발주와 소진율</p>
-  <h2 class="claim" data-hd="title" data-say="cause">초도 비중이 가장 낮은 데님(60%)이 소진율은 가장 높음(88%)</h2>
-  <p class="scope" data-hd="sub">품목군별 초도 발주 비중(%, 가로)과 소진율(%, 세로), 견본 넓이는 입고량</p>
-  <div class="table-top" data-hd="body"><svg id="cause-svg" viewBox="0 0 1424 598" role="img" aria-label="초도 발주 비중과 소진율의 관계를 견본 다섯 장의 위치로 그린 그림"></svg></div>
-  <p class="selvage-note">주: 초도 비중 = 시즌 전 확정 발주량 ÷ 시즌 총입고량. 출처: 결마루 어패럴 발주·판매 원장(2026 가을·겨울 시즌)</p>
+  <p class="tabline"><b>관찰</b>첫 발주와 소진율</p>
+  <h2 class="claim" data-hd="title" data-say="cause">첫 발주 비중이 가장 낮은 데님(60%)이 소진율은 가장 높음(88%)</h2>
+  <p class="scope" data-hd="sub">품목군별 첫 발주 비중(%, 가로)과 소진율(%, 세로), 견본 넓이는 입고량</p>
+  <div class="table-top" data-hd="body"><svg id="cause-svg" viewBox="0 0 1424 598" role="img" aria-label="첫 발주 비중과 소진율의 관계를 견본 다섯 장의 위치로 그린 그림"></svg></div>
+  <p class="selvage-note">주: 첫 발주 비중 = 시즌 전 확정 발주량 ÷ 시즌 총입고량. 출처: 결마루 어패럴 발주·판매 원장(2026 가을·겨울 시즌)</p>
 </section>
 
 <section class="slide" data-id="plan" data-weave="all">
   <p class="tabline"><b>2027 발주안</b>품목군별 계획</p>
   <h2 class="claim" data-hd="title" data-say="plan">시즌 말 잔량을 118.8천 장에서 85.2천 장으로 줄이는 안을 제안함</h2>
-  <p class="scope" data-hd="sub">품목군별 발주량, 초도 비중, 목표 소진율, 예상 매출과 잔량, 2027 가을·겨울 시즌</p>
+  <p class="scope" data-hd="sub">품목군별 발주량, 첫 발주 비중, 목표 소진율, 예상 매출과 잔량, 2027 가을·겨울 시즌</p>
   <div class="table-top" data-hd="body"><table class="order-sheet" id="order-sheet"></table></div>
   <p class="selvage-note">주: 예상 매출은 2026 시즌 품목군별 평균 판매 단가를 그대로 적용함. 출처: 결마루 어패럴 상품기획본부 발주 계획안(2027년 2월)</p>
 </section>
 
 <section class="slide" data-id="gate" data-weave="all">
   <p class="tabline"><b>입고 일정과 위험</b>2027 가을·겨울 시즌</p>
-  <h2 class="claim" data-hd="title" data-say="gate">초도 입고량을 403.0천 장에서 322.5천 장으로 20% 줄일 계획을 세움</h2>
+  <h2 class="claim" data-hd="title" data-say="gate">첫 발주 입고량을 403.0천 장에서 322.5천 장으로 20% 줄일 계획을 세움</h2>
   <p class="scope" data-hd="sub">월말 누적 입고량(천 장), 2026년 실적과 2027년 계획, 8월~다음 해 1월</p>
   <div class="table-top" data-hd="body">
     <svg id="gate-svg" viewBox="0 0 1424 598" role="img" aria-label="월말 누적 입고량을 2026년 실적과 2027년 계획으로 비교한 선 그림"></svg>
@@ -266,7 +282,7 @@ window.slWord = (function () {
       </dl>
     </div>
   </div>
-  <p class="selvage-note">주: 초도는 10월 말까지, 리오더는 11월부터 입고함. 소진율은 누적 입고량 기준임. 출처: 결마루 어패럴 입고 원장, 2027년 발주 계획안</p>
+  <p class="selvage-note">주: 첫 발주는 10월 말까지, 리오더는 11월부터 입고함. 소진율은 누적 입고량 기준임. 출처: 결마루 어패럴 입고 원장, 2027년 발주 계획안</p>
 </section>
 
 <section class="slide close" data-id="close" data-hd-skip>
@@ -275,7 +291,7 @@ window.slWord = (function () {
   <table class="bill" id="bill"></table>
   <h3 class="steps-ttl">승인 후 일정</h3>
   <ol class="steps" id="steps"></ol>
-  <p class="selvage-note close-note">주: 비교 금액은 매출에서 발주 예산을 뺀 값임. 출처: 결마루 어패럴 발주 계획안(2027년 2월)</p>
+  <p class="selvage-note close-note">주: 비교 금액은 매출에서 발주 예산을 뺀 값임.<br>출처: 결마루 어패럴 발주 계획안(2027년 2월)</p>
 </section>
 </div>
 <script>
@@ -298,13 +314,13 @@ window.slWord = (function () {
 })();
 
 /* 숫자는 모두 여기에서 고친다. 매출, 소진율, 잔량, 재고 일수, 합계는 아래 값으로 계산한다.
-   goods: 천 장(stocked 입고, sold 판매, first 초도, lastMonth 1월 판매), 천 원(price 평균 판매 단가, cost 원가), 억 원(before 전년 매출)
-   next: 2027년 발주량(천 장), 초도 비중(%), 목표 소진율(%) */
+   goods: 천 장(stocked 입고, sold 판매, first 첫 발주, lastMonth 1월 판매), 천 원(price 평균 판매 단가, cost 원가), 억 원(before 전년 매출)
+   next: 2027년 발주량(천 장), 첫 발주 비중(%), 목표 소진율(%) */
 const DATA = {
   /* 그림과 표 안에 찍히는 기간 이름 */
   words: { now: '2026년', next: '2027년', term: '시즌', last: '2025',
     qty: '천 장', money: '억 원', area: '㎡', yield: '만 원', yieldBase: 10000,
-    shop: '매장', online: '온라인몰', item: '품목군', rate: '소진율', left: '잔량', leftCost: '잔량 원가', stocked: '입고', first: '초도', again: '리오더', order: '발주', checkDay: '9월 30일', store: '점' },
+    shop: '매장', online: '온라인몰', item: '품목군', rate: '소진율', left: '잔량', leftCost: '잔량 원가', stocked: '입고', first: '첫 발주', again: '리오더', order: '발주', checkDay: '9월 30일', store: '점' },
   /* cloth는 원단 무늬, plain은 결만 다른 단색. 의류가 아니면 plain으로 바꾼다 */
   look: 'cloth',
   goods: [
@@ -326,8 +342,8 @@ const DATA = {
   weakStores: 3,
   inbound: { months: ['8월', '9월', '10월', '11월', '12월', '1월'], was: [180, 310, 403, 455, 488, 500], plan: [130, 225, 322.5, 410, 460, 480], cut: 2 },
   steps: [
-    { date: '3월 5일', day: '금', task: '발주 예산과 초도 비중 확정', owner: '경영회의' },
-    { date: '3월 19일', day: '금', task: '코트와 팬츠 초도 발주량 축소', owner: '상품기획본부' },
+    { date: '3월 5일', day: '금', task: '발주 예산과 첫 발주 비중 확정', owner: '경영회의' },
+    { date: '3월 19일', day: '금', task: '코트와 팬츠 첫 발주량 축소', owner: '상품기획본부' },
     { date: '4월 16일', day: '금', task: '하위 3개 점 면적 조정안 제출', owner: '영업본부' },
     { date: '6월 25일', day: '금', task: '리오더용 원단 예약 완료', owner: '소싱팀' },
     { date: '9월 30일', day: '목', task: '1차 리오더 수량 확정', owner: '상품기획본부' }
@@ -345,9 +361,9 @@ const TEXT = {
   say6: '매출이 계획에 {0} 못 미쳐', say7: '매출이 계획을 {0} 넘어', say8: '{order} 예산을 {0}[으로/로] 정할 것을 제안함', say9: '줄일', say10: '늘릴', say11: '유지할',
   say12: '{order} 예산을 {0}[으로/로] {1} 것을 제안함', say13: '계획 {0}, 전년 {1}. 매출에 빈 값이 있어 비교하지 않음', say14: '매출 계획은 자료가 없음', say15: '계획 {0}',
   say16: '보다 {0} 적고', say17: '보다 {0} 많고', say18: '[과/와] 같고', say19: ', 전년 {0}', say20: '보다 {0} 적음', say21: '보다 {0} 많음', say22: '[과/와] 같음',
-  say23: ', 전년 매출은 자료가 없음', say24: '입고량이나 판매량에 빈 값이 있어 {rate}[을/를] 계산하지 않음', say25: '입고 {0} 중 {1}[을/를] 판매함', say26: '입고 {0} 중 {1}[을/를] 판매해 목표 {2}%',
-  say27: '[을/를] 충족함', say28: '에 미달함', say29: '{left}이나 원가에 빈 값이 있어 합계를 내지 않음', say30: '남은 {0}의 원가는 {1}', say31: '이고 이 중 {0}%가 {1}임', say32: '임',
-  say33: '{first} {order} 비중은 자료가 없음', say34: '{first} {order} 비중을 {0}%로 유지하는 안임', say35: '낮추는', say36: '높이는', say37: '{first} {order} 비중을 {0}%에서 {1}%로 {2} 안임',
+  say23: ', 전년 매출은 자료가 없음', say24: '입고량이나 판매량에 빈 값이 있어 {rate}[을/를] 계산하지 않음', say25: '입고 {0} 중 {1}[을/를] 판매함', say26: '입고\u00a0{0}, 판매\u00a0{1}. 목표 {2}%\u2060',
+  say27: '[을/를] 충족함', say28: '에 미달함', say29: '{left}이나 원가에 빈 값이 있어 합계를 내지 않음', say30: '남은 {0}의 원가는 {1}', say31: ', 이 중 {0}%\u2060가 {1}임', say32: '임',
+  say33: '{first} 비중은 자료가 없음', say34: '{first} 비중을 {0}%로 유지하는 안임', say35: '낮추는', say36: '높이는', say37: '{first} 비중을 {0}%\u2060에서 {1}%\u2060로 {2} 안임',
   say38: '{0} {item}', say39: '{item}별 매출과 전년 대비 증감을 비교함', say40: '매출이 는 {item}[이/가] 없고 합계가 {0} 줄어듦', say41: '모든 {item}의 매출이 전년과 같음',
   say42: '{0} 한 {item}만 매출이 {1} 늘어남', say43: '이', say44: '가', say45: '매출이 는 {0} {item}의 증가 합 {1} 중 {2} {3}[을/를] 차지함', say46: '값이 빈 {item}[이/가] 있어 합계를 내지 않음.',
   say47: '합계는 전년과 같음.', say48: '순증', say49: '순감', say50: '증가 합 {0}에서 {1}의 감소 {2}[을/를] 뺀 {3}[은/는] {4}임.', say51: '전년 대비 {0}[은/는] {1}임.',
@@ -366,13 +382,13 @@ const TEXT = {
   risk6: '추가 비용 {0}[을/를] 예산에 반영함', risk7: '추가 비용은 계산하지 못함', risk8: '{0} 수요 감소', risk9: '{1} {0} {2} {3}% 미만', risk10: '{0} {again} {1}[을/를] 절반으로 줄임',
   risk11: '{0} {again}[을/를] 절반으로 줄임',
   fan1: '짧은 견본: {0}', fan2: '견본의 길이 = 고리에서 잰 매출', fan3: '무늬 = {0}(모든 장 공통)',
-  mix1: '증가 합 {0}', mix2: '감소 합 {0}', mix3: '순증감 {0}', mix4: '비중 ', mix5: '폭이 좁은 견본: {0}', mix6: '눈금 1칸 = {0}{1}',
+  mix1: '증가 합 {0}', mix2: '감소 합 {0}', mix3: '순증감 {0}', mix4: '비중 ', mix5: '폭이 좁은 견본: {0}', mix6: '눈금 1칸 {0}{1}',
   sellthrough1: '목표 {0}%', sellthrough2: '전체 {0}', sellthrough3: '목표까지 부족한 판매량', sellthrough4: '목표를 넘긴 판매량', sellthrough5: '{0} 말 {1}',
   sellthrough6: '폭이 좁은 견본의 {0}: {1}', sellthrough7: '수량 단위: {0}. 무늬가 있는 부분 = 판매량, 점선 부분 = {1}',
   stock1: '일', stock2: '판매 없음', stock3: '기준 {0}일', stock4: '전체 평균 {0}{1}', stock5: '합계',
   stores1: '무늬 = 매출 1위 {0}', stores2: '{0}개 {1} 평균 {2}{3}',
   store1: '하위 {0}개 {1}의 비중', store2: '면적', store3: '매출', store4: '견본의 넓이 = 매출. 라벨 = {0}당 매출({1})', store5: '매출 합계 {0}{1}, 면적 합계 {2}{3}', store6: '신규',
-  cause1: '{0} {1} 비중', cause2: '{0} 목표 {1}%', cause3: '전체 {0} 비중', cause4: '{0} {1}{2} 중', cause5: '{0}[으로/로] 남긴 수량', cause6: '해석의 한계',
+  cause1: '{0} 비중', cause2: '{0} 목표 {1}%', cause3: '전체 {0} 비중', cause4: '{0} {1}{2} 중', cause5: '{0}[으로/로] 남긴 수량', cause6: '해석의 한계',
   cause7: '한 {0}, {1}개 {2}의 결과로', cause8: '인과를 단정하기 어려움.', cause9: '다른 조건의 영향은', cause10: '분리하지 않음.',
   orderSheet1: '{0}량({1}, 견본 길이)', orderSheet2: '위 {0}, 아래 {1}', orderSheet3: '증감률', orderSheet4: '{0} 비중', orderSheet5: '목표', orderSheet6: '예상 매출',
   orderSheet7: '예상 {0}',
@@ -542,7 +558,7 @@ function ruler(g, x, y, len, from, to, major, minor, dir = 'x', unit = '') {
   for (let i = 0; i <= n; i++) {
     const v = from + i * minor, at = len * i / n, big = Math.abs(v / major - Math.round(v / major)) < 1e-6, t = big ? 11 : 6;
     if (flat) line(g, x + at, y, x + at, y + t, { 'stroke-width': big ? 1.6 : 1 }); else line(g, x, y - at, x - t, y - at, { 'stroke-width': big ? 1.6 : 1 });
-    if (big) flat ? say(g, x + at, y + 48, tidy(v) + (i === n ? unit : ''), 16, 'mid dim') : say(g, x - thick - 8, y - at + 6, tidy(v) + (i === n ? unit : ''), 16, 'end dim');
+    if (big) flat ? say(g, x + at, y + 50, tidy(v) + (i === n ? unit : ''), 20, 'mid dim') : say(g, x - thick - 8, y - at + 6, tidy(v) + (i === n ? unit : ''), 20, 'end dim');
   }
 }
 const at = id => document.getElementById(id);
@@ -572,7 +588,7 @@ show('cover-cloth', [], function cover() {
 
 /* 02 부채꼴 견본: 고리에서 끝까지의 길이가 매출 */
 show('fan-svg', [], function fan() {
-  const g = at('fan-svg'), cx = 44, cy = 299, k = 670 / Math.max(1e-9, ...DATA.goods.map(v => up(v.sales))), order = [], small = [], tall = [...DATA.goods].sort((a, b) => (b.sales ?? -1) - (a.sales ?? -1));
+  const g = at('fan-svg'), cx = 44, cy = 299, k = 670 / Math.max(1e-9, ...DATA.goods.map(v => up(v.sales))), order = [], small = [], tags = [], tall = [...DATA.goods].sort((a, b) => (b.sales ?? -1) - (a.sales ?? -1));
   tall.forEach((v, i) => i % 2 ? order.unshift(v) : order.push(v)); // 긴 견본을 가운데, 짧은 견본을 바깥에
   /* 벌리는 각도. 뒤에 그린 이웃이 앞 견본의 이름표를 덮지 않을 만큼 벌리되, 바깥 견본이 그림 밖으로 나가지 않게 한다 */
   const span = v => Math.max(190, up(v.sales) * k), mid = (order.length - 1) / 2; let spread = 100 / order.length;
@@ -585,10 +601,12 @@ show('fan-svg', [], function fan() {
     const b = sew(g, 'g', { transform: `rotate(${i * spread} ${cx} ${cy})` }), len = Math.max(190, up(v.sales) * k), real = up(v.sales) * k;
     if (real > 4) swatch(b, cx - 24, cy - 41, real + 24, 82, v.weave, 9, 3);
     if (real < 175) { small.push(`${v.name} ${f1(v.sales)}`); return; }
-    tagOn(b, cx + len - 160, cy - 29, 148, 58); say(b, cx + len - 86, cy - 6, `${v.name} ${v.cloth}`.trim(), `${v.name} ${v.cloth}`.length > 11 ? 14 : 16, 'mid'); say(b, cx + len - 86, cy + 19, `${f1(v.sales)}${T.money}`, 21, 'mid w8');
+    tags.push([v, cx + (len - 86) * Math.cos(i * spread * Math.PI / 180), cy + (len - 86) * Math.sin(i * spread * Math.PI / 180)]);
   });
+  /* 이름표는 견본이 기울어도 수평으로 단다. 견본을 모두 깐 다음에 놓는다 */
+  tags.forEach(([v, x, y]) => { tagOn(g, x - 74, y - 31, 148, 62); say(g, x, y - 6, `${v.name} ${v.cloth}`.trim(), `${v.name} ${v.cloth}`.length > 11 ? 16 : 20, 'mid'); say(g, x, y + 20, `${f1(v.sales)}${T.money}`, 22, 'mid w8'); });
   sew(g, 'circle', { cx, cy, r: 19, fill: SELVAGE, stroke: INK, 'stroke-width': 2 }); sew(g, 'circle', { cx, cy, r: 8, fill: INK });
-  if (small.length) say(g, 0, 546, phrase(TEXT.fan1, small.join(TEXT.sep)), 16, 'dim'); say(g, 0, 572, TEXT.fan2, 18, 'dim'); say(g, 0, 598, phrase(TEXT.fan3, T.item), 18, 'dim');
+  if (small.length) say(g, 0, 546, phrase(TEXT.fan1, small.join(TEXT.sep)), 16, 'dim'); say(g, 0, 572, TEXT.fan2, 20, 'dim'); say(g, 0, 598, phrase(TEXT.fan3, T.item), 20, 'dim');
 });
 
 /* 03 매출 구성: 폭 = 매출. 배율 = (1424 - 라벨 폭 - 틈) ÷ 두 해 가운데 큰 합계 */
@@ -596,27 +614,27 @@ show('mix-svg', [], function mix() {
   const g = at('mix-svg'), left = 142, gap = 16, now = entire(DATA.goods, v => v.sales), was = entire(DATA.goods, v => v.before), k = (1424 - left - gap * (DATA.goods.length - 1)) / Math.max(sum(DATA.goods, v => up(v.sales)), sum(DATA.goods, v => up(v.before)), 1e-9), mark = tick(Math.max(sum(DATA.goods, v => up(v.sales)), sum(DATA.goods, v => up(v.before)), 1), 40);
   const row = (y, h, pick, big) => { let x = left; return DATA.goods.map(v => { const w = up(pick(v)) * k; if (w > 3) swatch(g, x, y, w, h, v.weave); for (let t = 0; t * mark <= pick(v); t++) line(g, x + t * mark * k, y + h + 14, x + t * mark * k, y + h + (t % 5 ? 20 : 25), { 'stroke-width': t % 5 ? 1 : 1.8 }); line(g, x, y + h + 14, x + w, y + h + 14, { 'stroke-width': 1.2 }); const o = { x, w }; x += w + gap; return o; }); };
   const a = row(14, 296, v => v.sales), b = row(452, 104, v => v.before);
-  say(g, 0, 44, `${parseInt(DATA.words.now)} ${DATA.words.term}`, 20); say(g, 0, 78, f1(now), 34, 'w8'); say(g, 0, 102, T.money, 18, 'dim');
-  say(g, 0, 478, `${DATA.words.last} ${DATA.words.term}`, 20); say(g, 0, 512, f1(was), 34, 'w8'); say(g, 0, 536, T.money, 18, 'dim');
+  say(g, 0, 44, `${parseInt(DATA.words.now)} ${DATA.words.term}`, 20); say(g, 0, 78, f1(now), 34, 'w8'); say(g, 0, 102, T.money, 20, 'dim');
+  say(g, 0, 478, `${DATA.words.last} ${DATA.words.term}`, 20); say(g, 0, 512, f1(was), 34, 'w8'); say(g, 0, 536, T.money, 20, 'dim');
   const ups = entire(DATA.goods, v => has(v.up) ? Math.max(0, v.up) : null), downs = entire(DATA.goods, v => has(v.up) ? Math.min(0, v.up) : null), net = entire(DATA.goods, v => v.up);
-  say(g, 0, 356, phrase(TEXT.mix1, f1(ups)), 18); say(g, 0, 380, phrase(TEXT.mix2, f1(less(0, downs))), 18); say(g, 0, 408, phrase(TEXT.mix3, signed(net)), 18, 'w8');
+  say(g, 0, 356, phrase(TEXT.mix1, f1(ups)), 20); say(g, 0, 380, phrase(TEXT.mix2, f1(less(0, downs))), 20); say(g, 0, 408, phrase(TEXT.mix3, signed(net)), 20, 'w8');
   const small = [];
   DATA.goods.forEach((v, i) => {
     if (a[i].w < 62) { small.push(`${v.name} ${f1(v.sales)}(${signed(v.up)})`); return; }
     const p = a[i], q = b[i], c = p.x + p.w / 2, d = q.x + q.w / 2, lead = v.id === DATA.lead.mix, hot = lead ? ' hot' : '';
-    const tw = Math.min(140, p.w - 6), slim = tw < 116; if (tw > 58) { tagOn(g, c - tw / 2, 100, tw, 124); say(g, c, 130, v.name, slim ? 16 : 20, 'mid'); say(g, c, 168, f1(v.sales), slim ? 20 : 33, 'mid w8'); say(g, c, 200, (slim ? '' : TEXT.mix4) + pc(mul(quot(v.sales, now), 100)), slim ? 16 : 18, 'mid dim'); } else say(g, c, 336, v.name, 16, 'mid');
-    say(g, c, 376, !has(v.up) ? NIL : more(v.up, p.w < 110 ? '' : T.money), p.w < 110 ? 18 : 24, 'mid w8' + hot); say(g, c, 401, v.before && has(v.sales) ? more((v.sales / v.before - 1) * 100, '%') : '', 18, 'mid' + (hot || ' dim'));
+    const tw = Math.min(140, p.w - 6), slim = tw < 116; if (tw > 58) { tagOn(g, c - tw / 2, 100, tw, 124); say(g, c, 130, v.name, slim ? 16 : 20, 'mid'); say(g, c, 168, f1(v.sales), slim ? 20 : 33, 'mid w8'); say(g, c, 200, (slim ? '' : TEXT.mix4) + pc(mul(quot(v.sales, now), 100)), slim ? 16 : 20, 'mid dim'); } else say(g, c, 336, v.name, 16, 'mid');
+    say(g, c, 376, !has(v.up) ? NIL : more(v.up, p.w < 110 ? '' : T.money), p.w < 110 ? 18 : 24, 'mid w8' + hot); say(g, c, 401, v.before && has(v.sales) ? more((v.sales / v.before - 1) * 100, '%') : '', 20, 'mid' + (hot || ' dim'));
     line(g, c, 412, d, 442, { stroke: GRAPHITE, 'stroke-width': 1.2, 'stroke-dasharray': '4 4' });
-    if (q.w > 60) { tagOn(g, d - Math.min(84, q.w - 4) / 2, 486, Math.min(84, q.w - 4), 36); say(g, d, 511, f1(v.before), q.w < 88 ? 16 : 19, 'mid'); }
+    if (q.w > 60) { tagOn(g, d - Math.min(84, q.w - 4) / 2, 486, Math.min(84, q.w - 4), 36); say(g, d, 511, f1(v.before), q.w < 88 ? 16 : 20, 'mid'); }
     if (lead) stitch(g, p.x, 14, p.w, 296, 8);
   });
   if (small.length) say(g, 1424, 602, phrase(TEXT.mix5, small.join(TEXT.sep)), 16, 'end dim');
-  say(g, left, 602, phrase(TEXT.mix6, mark.toLocaleString(TEXT.locale), T.money), 18, 'dim');
+  document.querySelectorAll('[data-say="mixMark"]').forEach(e => { e.textContent = phrase(TEXT.mix6, mark.toLocaleString(TEXT.locale), T.money); });
 });
 
 /* 04 소진율: 폭 = 입고량, 높이 = 소진율, 넓이 = 판매량 */
 show('sold-svg', [], function sellthrough() {
-  const g = at('sold-svg'), x0 = 78, base = 520, H = 500, gap = 30, room = 1080, total = entire(DATA.goods, v => v.stocked), k = (room - gap * (DATA.goods.length - 1)) / Math.max(1e-9, sum(DATA.goods, v => up(v.stocked)));
+  const g = at('sold-svg'), x0 = 88, base = 520, H = 500, gap = 30, room = 1080, total = entire(DATA.goods, v => v.stocked), k = (room - gap * (DATA.goods.length - 1)) / Math.max(1e-9, sum(DATA.goods, v => up(v.stocked)));
   ruler(g, x0, base, H, 0, 100, 20, 5, 'y', '%');
   let x = x0 + 34; const small = [];
   DATA.goods.forEach(v => {
@@ -624,26 +642,26 @@ show('sold-svg', [], function sellthrough() {
     offcut(g, x, base - H, w, H); if (h > 3) swatch(g, x, base - h, w, h, v.weave);
     if (w < 66) { small.push(`${v.name} ${whole(v.rate)}%`); x += w + gap; return; }
     const slim = w < 112, tw = slim ? w - 2 : 106; tagOn(g, c - tw / 2, base - 214, tw, 94); say(g, c, base - 184, v.name, slim ? 16 : 20, 'mid'); say(g, c, base - 144, whole(v.rate) + '%', slim ? 24 : 34, 'mid w8' + (lead ? ' hot' : ''));
-    say(g, c, base - H + 28, v.left < 0 ? '' : slim ? f1(v.left) : `${T.left} ${f1(v.left)}`, slim ? 16 : 18, 'mid' + (h > H - 38 ? ' clear' : '')); say(g, c, base + 32, slim ? f1(v.stocked) : `${T.stocked} ${f1(v.stocked)}`, slim ? 16 : 18, 'mid');
+    say(g, c, base - H + 28, v.left < 0 ? '' : slim ? f1(v.left) : `${T.left} ${f1(v.left)}`, slim ? 16 : 20, 'mid' + (h > H - 38 ? ' clear' : '')); say(g, c, base + 32, slim ? f1(v.stocked) : `${T.stocked} ${f1(v.stocked)}`, slim ? 16 : 20, 'mid');
     if (lead) stitch(g, x, base - H, w, H, 10); x += w + gap;
   });
   const y = base - H * tame(DATA.sellGoal, 100) / 100, end = x - gap + 20, sold = entire(DATA.goods, v => v.sold), rx = 1228;
-  if (has(DATA.sellGoal)) { cutLine(g, x0 + 26, y, end, y); say(g, end + 8, y + 7, phrase(TEXT.sellthrough1, DATA.sellGoal), 19, 'w8'); }
-  say(g, rx, 224, phrase(TEXT.sellthrough2, T.rate), 19); say(g, rx, 276, pc(mul(quot(entire(DATA.goods, v => v.sold), entire(DATA.goods, v => v.stocked)), 100)), entire(DATA.goods, v => v.left) == null ? 26 : 48, 'w8');
-  const lack = less(mul(entire(DATA.goods, v => v.stocked), DATA.sellGoal, 0.01), entire(DATA.goods, v => v.sold)); if (has(lack)) say(g, rx, 330, lack > 0 ? TEXT.sellthrough3 : TEXT.sellthrough4, 18, 'dim'), say(g, rx, 362, f1(Math.abs(lack)) + T.qty, 26, 'w8');
-  say(g, rx, 412, phrase(TEXT.sellthrough5, T.term, T.left), 18, 'dim'); say(g, rx, 444, f1(entire(DATA.goods, v => v.left)) + T.qty, 26, 'w8');
+  if (has(DATA.sellGoal)) { cutLine(g, x0 + 26, y, end, y); say(g, end + 8, y + 7, phrase(TEXT.sellthrough1, DATA.sellGoal), 20, 'w8'); }
+  say(g, rx, 224, phrase(TEXT.sellthrough2, T.rate), 20); say(g, rx, 276, pc(mul(quot(entire(DATA.goods, v => v.sold), entire(DATA.goods, v => v.stocked)), 100)), entire(DATA.goods, v => v.left) == null ? 26 : 48, 'w8');
+  const lack = less(mul(entire(DATA.goods, v => v.stocked), DATA.sellGoal, 0.01), entire(DATA.goods, v => v.sold)); if (has(lack)) say(g, rx, 330, lack > 0 ? TEXT.sellthrough3 : TEXT.sellthrough4, 20, 'dim'), say(g, rx, 362, f1(Math.abs(lack)) + T.qty, 26, 'w8');
+  say(g, rx, 412, phrase(TEXT.sellthrough5, T.term, T.left), 20, 'dim'); say(g, rx, 444, f1(entire(DATA.goods, v => v.left)) + T.qty, 26, 'w8');
   if (small.length) say(g, x0 + 34, 574, phrase(TEXT.sellthrough6, T.rate, small.join(TEXT.sep)), 16);
-  say(g, x0 + 34, 598, phrase(TEXT.sellthrough7, T.qty, T.left), 18, 'dim');
+  say(g, x0 + 34, 598, phrase(TEXT.sellthrough7, T.qty, T.left), 20, 'dim');
 });
 
 /* 05 재고 일수: 길이 = 일수 */
 show('stock-svg', [], function stock() {
   const g = at('stock-svg'), x0 = 120, list = [...DATA.goods].sort((a, b) => (b.days ?? (b.idle ? 1e9 : -1e9)) - (a.days ?? (a.idle ? 1e9 : -1e9))), most = Math.max(1, DATA.stockLimit * 1.2, ...list.map(v => v.days || 0)), major = most <= 240 ? 30 : tick(most, 7), full = Math.ceil(most * 1.02 / (major / 3)) * major / 3, k = 920 / full, cols = [1226, 1424], step = 460 / list.length, top = 74, tall = Math.min(62, step - 16);
-  ruler(g, x0, 0, 920, 0, full, major, major / 3, 'x'); say(g, x0 + 932, 21, TEXT.stock1, 18, 'dim');
-  say(g, cols[0], 22, `${T.left}(${T.qty})`, 18, 'end'); say(g, cols[1], 22, `${T.leftCost}(${T.money})`, 18, 'end');
+  ruler(g, x0, 0, 920, 0, full, major, major / 3, 'x'); say(g, x0 + 932, 21, TEXT.stock1, 20, 'dim');
+  say(g, cols[0], 22, `${T.left}(${T.qty})`, 20, 'end'); say(g, cols[1], 22, `${T.leftCost}(${T.money})`, 20, 'end');
   list.forEach((v, i) => {
     const y = top + i * step, w = up(v.days) * k, lead = v.id === DATA.lead.stock, hot = lead ? ' hot' : '';
-    say(g, 0, y + 28, v.name, 22, 'w8'); say(g, 0, y + 51, v.cloth, 18, 'dim'); if (w > 3) swatch(g, x0, y, w, tall, v.weave);
+    say(g, 0, y + 28, v.name, 22, 'w8'); say(g, 0, y + 51, v.cloth, 20, 'dim'); if (w > 3) swatch(g, x0, y, w, tall, v.weave);
     const tx = w > 132 ? x0 + 12 : x0 + w + 16; tagOn(g, tx, y + tall / 2 - 22, 108, 44); say(g, tx + 54, y + tall / 2 + 10, v.days == null ? (v.idle ? TEXT.stock2 : NIL) : whole(v.days) + TEXT.stock1, v.days == null ? 18 : 29, 'mid w8' + hot);
     say(g, cols[0], y + 41, f1(v.left), 25, 'end'); say(g, cols[1], y + 41, f1(v.leftCost), 25, 'end' + (lead ? ' w8 hot' : ''));
     line(g, 1090, y + tall + 10, 1424, y + tall + 10, { stroke: SELVAGE, 'stroke-dasharray': '4 4' }); if (lead) stitch(g, x0, y, w, tall, 8);
@@ -651,7 +669,7 @@ show('stock-svg', [], function stock() {
   const cx = x0 + up(DATA.stockLimit) * k, left = entire(DATA.goods, v => v.left), y = top + list.length * step + 20;
   if (has(DATA.stockLimit)) cutLine(g, cx, y - 14, cx, top - 12);
   const days = quot(entire(DATA.goods, v => v.left), quot(entire(DATA.goods, v => v.lastMonth), DATA.monthDays));
-  if (has(DATA.stockLimit)) say(g, cx + 20, y + 14, phrase(TEXT.stock3, DATA.stockLimit), 19, 'w8');
+  if (has(DATA.stockLimit)) say(g, cx + 20, y + 14, phrase(TEXT.stock3, DATA.stockLimit), 20, 'w8');
   say(g, cx > 560 && cx < 990 ? 330 : 760, y + 28, phrase(TEXT.stock4, whole(days), ok(days) ? TEXT.stock1 : ''), 21); say(g, 1090, y + 28, TEXT.stock5, 21); say(g, cols[0], y + 28, f1(left), 25, 'end w8'); say(g, cols[1], y + 28, f1(entire(DATA.goods, v => v.leftCost)), 25, 'end w8');
 });
 
@@ -659,28 +677,28 @@ show('stock-svg', [], function stock() {
 show('store-svg', ['stores'], function stores() {
   const host = at('store-svg'), g = sew(host, 'g', { transform: 'translate(0 44)' }), list = DATA.stores, high = Math.max(1e-9, ...list.map(s => up(s.yield))), unit = tick(high, 4), peak = high * 1.04, gap = 16, x0 = 86, top = 32, area = entire(list, s => s.area), k = (1424 - x0 - 24 - gap * (list.length - 1)) / Math.max(1e-9, sum(list, s => up(s.area))), ky = 428 / peak, cash = s => quot(mul(s.area, s.yield), T.yieldBase), total = entire(list, cash), pair = list.filter(s => has(cash(s))), avg = mul(quot(sum(pair, cash), sum(pair, s => s.area)), T.yieldBase), y = top + up(avg) * ky;
   /* 무늬 읽는 법을 견본 위에 먼저 둔다 */
-  let lx = x0; const kinds = DATA.goods.filter(v => list.some(s => s.top === v.id)); say(host, lx, 18, phrase(TEXT.stores1, T.item), 18, 'w8'); lx += 220; kinds.forEach(v => { swatch(host, lx, 1, 30, 22, v.weave, 7, 2); say(host, lx + 40, 18, v.name, 18); lx += 66 + v.name.length * 18; });
+  let lx = x0; const kinds = DATA.goods.filter(v => list.some(s => s.top === v.id)); say(host, lx, 18, phrase(TEXT.stores1, T.item), 20, 'w8'); lx += 220; kinds.forEach(v => { swatch(host, lx, 1, 30, 22, v.weave, 7, 2); say(host, lx + 40, 18, v.name, 20); lx += 66 + v.name.length * 18; });
   sew(g, 'rect', { x: x0, y: 4, width: 1424 - x0, height: 14, fill: INK });
-  for (let v = 0; v <= high; v += unit) { line(g, x0 - 12, top + v * ky, x0, top + v * ky); say(g, x0 - 20, top + v * ky + 6, v.toLocaleString(TEXT.locale), 16, 'end dim'); }
+  for (let v = 0; v <= high; v += unit) { line(g, x0 - 12, top + v * ky, x0, top + v * ky); say(g, x0 - 20, top + v * ky + 6, v.toLocaleString(TEXT.locale), 20, 'end dim'); }
   line(g, x0, top, x0, top + peak * ky);
   let x = x0 + 24, from = 0; const weak = list.length - DATA.weakStores;
   list.forEach((s, i) => {
     const w = up(s.area) * k, h = up(s.yield) * ky, c = x + w / 2; if (i === weak) from = x;
     [.2, .8].forEach(p => sew(g, 'rect', { x: x + w * p - 7, y: 0, width: 14, height: 42, fill: SELVAGE, stroke: INK, 'stroke-width': 1.4 }));
     swatch(g, x, top, w, h, byId(s.top).weave); [.2, .8].forEach(p => sew(g, 'rect', { x: x + w * p - 7, y: 0, width: 14, height: 42, fill: SELVAGE, stroke: INK, 'stroke-width': 1.4 }));
-    const slim = w < 108, tw = slim ? w - 4 : 104; tagOn(g, c - tw / 2, top + 24, tw, 88); say(g, c, top + 52, s.name, slim ? 16 : 18, 'mid'); say(g, c, top + 86, whole(s.yield), slim ? 22 : 28, 'mid w8');
-    const foot = top + h + 30, near = foot > y && foot < y + 26; say(g, c, near ? y + 27 : foot, slim ? f1(cash(s)) : `${f1(cash(s))}${T.money.split(' ')[0]}${TEXT.sep}${whole(s.area)}${T.area}`, slim ? 16 : 18, 'mid'); x += w + gap;
+    const slim = w < 108, tw = slim ? w - 4 : 104; tagOn(g, c - tw / 2, top + 24, tw, 88); say(g, c, top + 52, s.name, slim ? 16 : 20, 'mid'); say(g, c, top + 86, whole(s.yield), slim ? 22 : 28, 'mid w8');
+    const foot = top + h + 26, near = foot > y && foot < y + 26; say(g, c, near ? y + 27 : foot, slim ? f1(cash(s)) : `${f1(cash(s))}${T.money}`, slim ? 16 : 20, 'mid'); if (!slim) say(g, c, (near ? y + 27 : foot) + 22, whole(s.area) + T.area, 20, 'mid dim'); x += w + gap;
   });
-  const end = x - gap, low = list.slice(weak); const edge = top + Math.max(0, ...low.map(s => up(s.yield))) * ky + 48;
+  const end = x - gap, low = list.slice(weak); const edge = top + Math.max(0, ...low.map(s => up(s.yield))) * ky + 72;
   if (DATA.weakStores && low.length) sew(g, 'path', { d: `M${from - 8} ${top - 6}V${edge}H${end + 8}V${top - 6}`, fill: 'none', stroke: AZALEA, 'stroke-width': 3.2, 'stroke-dasharray': '11 6' });
-  if (has(avg)) line(g, x0, y, end, y, { stroke: LABEL, 'stroke-width': 5 }), line(g, x0, y, end, y, { 'stroke-width': 2, 'stroke-dasharray': '10 5' }), say(g, end + 8, y + (Math.abs(top + up(list[list.length - 1].yield) * ky - y) < 30 ? 74 : 26), phrase(TEXT.stores2, pair.length, T.store, whole(avg), T.yield), 18, 'end w8');
-  const pct = v => ok(v) ? Math.round(v * 100) + '%' : NIL, bx = Math.max(x0, Math.min(from - 10, 1424 - 440)), roomy = DATA.weakStores && edge - 48 < 372; /* 하위 매장도 길면 비중 막대를 놓을 자리가 없어 제목의 숫자로만 말한다. */
+  if (has(avg)) line(g, x0, y, end, y, { stroke: LABEL, 'stroke-width': 5 }), line(g, x0, y, end, y, { 'stroke-width': 2, 'stroke-dasharray': '10 5' }), say(g, end + 8, Math.max(y, DATA.weakStores ? edge : 0) + 28, phrase(TEXT.stores2, pair.length, T.store, whole(avg), T.yield), 20, 'end w8');
+  const pct = v => ok(v) ? Math.round(v * 100) + '%' : NIL, bx = Math.max(x0, Math.min(from - 10, 1424 - 440)), roomy = DATA.weakStores && edge - 72 < 372; /* 하위 매장도 길면 비중 막대를 놓을 자리가 없어 제목의 숫자로만 말한다. */
   if (roomy) say(g, bx, 416, phrase(TEXT.store1, low.length, T.store), 20, 'w8');
-  if (roomy) [[TEXT.store2, quot(entire(low, s => s.area), entire(list, s => s.area)), ''], [TEXT.store3, quot(entire(low, cash), entire(list, cash)), ' hot']].forEach(([n, v, hot], i) => { const yy = 434 + i * 52; say(g, bx, yy + 27, n, 18); offcut(g, bx + 50, yy, 370, 38); if (v > 0) sew(g, 'path', { d: pinked(bx + 50, yy, 370 * v, 38), fill: GRAPHITE }); say(g, end + 4, yy + 29, pct(v), 28, 'end w8' + hot); });
-  say(g, x0 + 24, 522, phrase(TEXT.store4, T.area, T.yield), 18, 'dim'); say(g, x0 + 24, 546, phrase(TEXT.store5, f1(total), T.money, whole(area), T.area), 18, 'dim');
+  if (roomy) [[TEXT.store2, quot(entire(low, s => s.area), entire(list, s => s.area)), ''], [TEXT.store3, quot(entire(low, cash), entire(list, cash)), ' hot']].forEach(([n, v, hot], i) => { const yy = 434 + i * 52; say(g, bx, yy + 27, n, 20); offcut(g, bx + 50, yy, 370, 38); if (v > 0) sew(g, 'path', { d: pinked(bx + 50, yy, 370 * v, 38), fill: GRAPHITE }); say(g, end + 4, yy + 29, pct(v), 28, 'end w8' + hot); });
+  say(host, 1424, 18, phrase(TEXT.store4, T.area, T.yield), 20, 'end dim'); say(g, x0 + 24, 546, phrase(TEXT.store5, f1(total), T.money, whole(area), T.area), 20, 'dim');
 });
 
-/* 07 초도 비중과 소진율: 위치 = 두 비율, 넓이 = 입고량 */
+/* 07 첫 발주 비중과 소진율: 위치 = 두 비율, 넓이 = 입고량 */
 show('cause-svg', [], function cause() {
   const g = at('cause-svg'), x0 = 92, base = 528, W = 1010, H = 520, five = (v, up) => (up ? Math.ceil : Math.floor)(v / 5) * 5, spots = DATA.goods.filter(v => has(v.firstRate) && has(v.rate)), xs = spots.length ? spots.map(v => v.firstRate) : [50], ys = [...spots.map(v => v.rate), DATA.sellGoal].filter(has).concat(spots.length || has(DATA.sellGoal) ? [] : [50]),
     xa = Math.max(0, five(Math.min(...xs) - 6)), xb = Math.max(100, five(Math.max(...xs), true)), ya = Math.max(0, five(Math.min(...ys) - 4)), yb = Math.max(ya + 20, five(Math.max(...ys) + 5, true)), X = v => x0 + (v - xa) / (xb - xa) * W, Y = v => base - (v - ya) / (yb - ya) * H, xm = xb - xa > 120 ? tick(xb - xa, 6) : xb - xa > 60 ? 20 : 10, ym = yb - ya > 120 ? tick(yb - ya, 8) : yb - ya > 50 ? 10 : 5;
@@ -688,25 +706,25 @@ show('cause-svg', [], function cause() {
   for (let v = xa + 5; v <= xb; v += xm / 2) line(g, X(v), base, X(v), base - H, { stroke: SELVAGE, 'stroke-width': .8 });
   for (let v = ya + 5; v <= yb; v += ym) line(g, x0, Y(v), x0 + W, Y(v), { stroke: SELVAGE, 'stroke-width': .8 });
   ruler(g, x0, base, W, xa, xb, xm, xm / 5, 'x', '%'); ruler(g, x0, base, H, ya, yb, ym, ym / 5, 'y', '%');
-  say(g, x0 + W - 10, base - 12, phrase(TEXT.cause1, T.first, T.order), 18, 'over end'); say(g, x0 + 12, base - H + 24, T.rate, 18, 'clear paper');
-  if (has(DATA.sellGoal)) cutLine(g, x0 + 34, Y(DATA.sellGoal), x0 + W, Y(DATA.sellGoal)), say(g, x0 + W - 10, Y(DATA.sellGoal) - 12, phrase(TEXT.cause2, T.rate, DATA.sellGoal), 18, 'over end');
+  say(g, x0 + W - 10, base - 12, phrase(TEXT.cause1, T.first, T.order), 20, 'over end'); say(g, x0 + 12, base - H + 24, T.rate, 20, 'clear paper');
+  if (has(DATA.sellGoal)) cutLine(g, x0 + 34, Y(DATA.sellGoal), x0 + W, Y(DATA.sellGoal)), say(g, x0 + W - 10, Y(DATA.sellGoal) - 12, phrase(TEXT.cause2, T.rate, DATA.sellGoal), 20, 'over end');
   const area = 96 / Math.sqrt(Math.max(1e-9, ...DATA.goods.map(v => up(v.stocked))));
   /* 견본을 먼저 모두 깔고 이름표를 나중에 적는다. 이름표가 다른 견본이나 이름표에 닿으면 오른쪽, 왼쪽, 아래, 위에서 빈자리를 찾고, 없으면 떨어진 빈자리에 적고 선으로 잇는다 */
   const shown = spots.filter(v => v.stocked > 0).map(v => { const s = Math.sqrt(v.stocked) * area; return { v, s, cx: X(v.firstRate), cy: Y(v.rate) }; }), taken = [];
   shown.forEach(({ v, s, cx, cy }) => swatch(g, cx - s / 2, cy - s / 2, s, s, v.weave));
-  const seat = (v, lx, ly, end, own) => { const w = Math.max(82, [...v.name].length * 21), b = [end ? lx - w : lx, ly - 24, end ? lx : lx + w, ly + 27], hit = (p, q) => p[0] < q[2] && p[2] > q[0] && p[1] < q[3] && p[3] > q[1]; return { b, free: b[0] > x0 + 4 && b[2] < x0 + W - 4 && b[1] > base - H && b[3] < base - 4 && !shown.some(o => (own || o.v !== v) && hit(b, [o.cx - o.s / 2, o.cy - o.s / 2, o.cx + o.s / 2, o.cy + o.s / 2])) && !taken.some(q => hit(b, q)) }; };
+  const seat = (v, lx, ly, end, own) => { const w = Math.max(82, [...v.name].length * 21), b = [end ? lx - w : lx, ly - 24, end ? lx : lx + w, ly + 27], hit = (p, q) => p[0] < q[2] && p[2] > q[0] && p[1] < q[3] && p[3] > q[1]; return { b, free: b[0] > x0 + 4 && b[2] < x0 + W - 4 && b[1] > base - H && b[3] < base - 4 && !shown.some(o => (own || o.v !== v) && hit(b, [o.cx - o.s / 2, o.cy - o.s / 2 - (o.v !== v ? 12 : 0), o.cx + o.s / 2, o.cy + o.s / 2 + (o.v !== v ? 12 : 0)])) && !taken.some(q => hit(b, q)) }; };
   shown.forEach(({ v, s, cx, cy }) => {
     const lead = v.id === DATA.lead.cause;
     const bx = cx + s / 2 + 8, right = bx + 96 < x0 + W && !spots.some(o => { const r = Math.sqrt(up(o.stocked)) * area / 2; return o !== v && X(o.firstRate) + r > bx && X(o.firstRate) - r < bx + 96 && Y(o.rate) + r > cy - 38 && Y(o.rate) - r < cy + 8; }), spot = [right ? cx + s / 2 + (lead ? 24 : 14) : cx - s / 2 - 14, right && !lead ? cy - 16 : cy, !right];
-    let pick = spot; if (!seat(v, ...spot).free) { const near = [[cx + s / 2 + 14, cy, false], [cx - s / 2 - 14, cy, true], [cx - 40, cy + s / 2 + 28, false], [cx - 40, cy - s / 2 - 32, false]]; for (let r = 60; r <= 300; r += 40) near.push([cx - 40, cy + s / 2 + r, false], [cx - s / 2 - r, cy + r / 2, true], [cx - 40, cy - s / 2 - r, false], [cx + s / 2 + r, cy + r / 2, false]); pick = near.find(p => seat(v, ...p, true).free) || spot; const far = near.indexOf(pick); if (far > 3) { const b = seat(v, ...pick).b; line(g, cx, cy, Math.max(b[0], Math.min(b[2], cx)), b[1] > cy ? b[1] : b[3] < cy ? b[3] : cy, { stroke: GRAPHITE, 'stroke-width': 1.5 }); } }
-    const [lx, ly, toEnd] = pick, a = toEnd ? 'over end ' : 'over '; taken.push(seat(v, lx, ly, toEnd).b); say(g, lx, ly - 4, v.name, 21, a + 'w8' + (lead ? ' hot' : '')); say(g, lx, ly + 21, `${Math.round(v.firstRate)}%, ${Math.round(v.rate)}%`, 18, a); if (lead) stitch(g, cx - s / 2, cy - s / 2, s, s, 9);
+    let pick = spot; if (!seat(v, ...spot).free) { const near = [[cx + s / 2 + 14, cy, false], [cx - s / 2 - 14, cy, true], [cx + s / 2 + 14, cy + 18, false], [cx - s / 2 - 14, cy + 18, true], [cx - 40, cy + s / 2 + 28, false], [cx - 40, cy - s / 2 - 32, false]]; for (let r = 60; r <= 300; r += 40) near.push([cx - 40, cy + s / 2 + r, false], [cx - s / 2 - r, cy + r / 2, true], [cx - 40, cy - s / 2 - r, false], [cx + s / 2 + r, cy + r / 2, false]); pick = near.find(p => seat(v, ...p, true).free) || spot; const far = near.indexOf(pick); if (far > 5) { const b = seat(v, ...pick).b; line(g, cx, cy, Math.max(b[0], Math.min(b[2], cx)), b[1] > cy ? b[1] : b[3] < cy ? b[3] : cy, { stroke: GRAPHITE, 'stroke-width': 1.5 }); } }
+    const [lx, ly, toEnd] = pick, a = toEnd ? 'over end ' : 'over '; taken.push(seat(v, lx, ly, toEnd).b); say(g, lx, ly - 4, v.name, 21, a + 'w8' + (lead ? ' hot' : '')); say(g, lx, ly + 21, `${Math.round(v.firstRate)}%, ${Math.round(v.rate)}%`, 20, a); if (lead) stitch(g, cx - s / 2, cy - s / 2, s, s, 9);
   });
   const rx = 1150, first = entire(DATA.goods, v => v.first), all = entire(DATA.goods, v => v.stocked);
-  say(g, rx, 24, phrase(TEXT.cause3, T.first), 19); say(g, rx, 78, pc(mul(quot(entire(DATA.goods, v => v.first), entire(DATA.goods, v => v.stocked)), 100)), 48, 'w8'); say(g, rx, 108, phrase(TEXT.cause4, T.stocked, f1(all), T.qty), 18, 'dim'); say(g, rx, 132, `${T.first} ${f1(first)}${T.qty}`, 18, 'dim');
+  say(g, rx, 24, phrase(TEXT.cause3, T.first), 20); say(g, rx, 78, pc(mul(quot(entire(DATA.goods, v => v.first), entire(DATA.goods, v => v.stocked)), 100)), 48, 'w8'); say(g, rx, 108, phrase(TEXT.cause4, T.stocked, f1(all), T.qty), 20, 'dim'); say(g, rx, 132, `${T.first} ${f1(first)}${T.qty}`, 20, 'dim');
   line(g, rx, 168, 1424, 168, { stroke: GRAPHITE, 'stroke-dasharray': '5 5' });
-  say(g, rx, 204, phrase(TEXT.cause5, T.again), 19); [...DATA.goods].sort((a, b) => (a.firstRate ?? 1e9) - (b.firstRate ?? 1e9)).forEach((v, i) => { const y = 226 + i * Math.min(38, 200 / DATA.goods.length); swatch(g, rx, y, 26, 26, v.weave, 7, 2); say(g, rx + 40, y + 20, v.name, 18); say(g, 1424, y + 20, f1(less(v.stocked, v.first)) + T.qty, 18, 'end'); });
+  say(g, rx, 204, phrase(TEXT.cause5, T.again), 20); [...DATA.goods].sort((a, b) => (a.firstRate ?? 1e9) - (b.firstRate ?? 1e9)).forEach((v, i) => { const y = 226 + i * Math.min(38, 200 / DATA.goods.length); swatch(g, rx, y, 26, 26, v.weave, 7, 2); say(g, rx + 40, y + 20, v.name, 20); say(g, 1424, y + 20, f1(less(v.stocked, v.first)) + T.qty, 20, 'end'); });
   line(g, rx, 440, 1424, 440, { stroke: GRAPHITE, 'stroke-dasharray': '5 5' });
-  say(g, rx, 476, TEXT.cause6, 19); [phrase(TEXT.cause7, DATA.words.term, DATA.goods.length, T.item), TEXT.cause8, DATA.caveat || TEXT.cause9, TEXT.cause10].forEach((t, i) => say(g, rx, 504 + i * 25, t, 18, 'dim'));
+  say(g, rx, 476, TEXT.cause6, 20); [phrase(TEXT.cause7, DATA.words.term, DATA.goods.length, T.item), TEXT.cause8, DATA.caveat || TEXT.cause9, TEXT.cause10].forEach((t, i) => say(g, rx, 504 + i * 25, t, 20, 'dim'));
 });
 
 /* 08 발주안 표 */
@@ -721,8 +739,8 @@ show('order-sheet', [], function orderSheet() {
 show('gate-svg', ['inbound'], function gate() {
   const g = at('gate-svg'), d = DATA.inbound, x0 = 66, base = 536, W = 790, H = 506, X = i => x0 + 88 + i * (W - 168) / Math.max(1, d.months.length - 1), top = Math.max(1, ...d.was, ...d.plan), unit = tick(top, 5), full = Math.ceil(top / unit) * unit, Y = v => base - up(v) / full * H, c = Math.min(d.cut ?? d.months.length, d.months.length - 1);
   if (has(d.cut)) sew(g, 'rect', { x: X(c), y: 0, width: x0 + W - X(c), height: base, fill: PAPER });
-  for (let v = 0; v <= full; v += unit) { line(g, x0, Y(v), x0 + W, Y(v), { stroke: v ? SELVAGE : INK, 'stroke-width': v ? 1 : 1.6 }); say(g, x0 - 12, Y(v) + 6, v.toLocaleString(TEXT.locale), 16, 'end dim'); }
-  d.months.forEach((m, i) => { line(g, X(i), base, X(i), base + 8); say(g, X(i), base + 28, m, 18, 'mid'); });
+  for (let v = 0; v <= full; v += unit) { line(g, x0, Y(v), x0 + W, Y(v), { stroke: v ? SELVAGE : INK, 'stroke-width': v ? 1 : 1.6 }); say(g, x0 - 12, Y(v) + 6, v.toLocaleString(TEXT.locale), 20, 'end dim'); }
+  d.months.forEach((m, i) => { line(g, X(i), base, X(i), base + 8); say(g, X(i), base + 28, m, 20, 'mid'); });
   /* 땀 하나 = piece. 0에서 시작해 달마다 늘어난 양을 땀의 개수로 놓는다. 많이 들어온 달일수록 땀이 많고 촘촘하다. 나머지는 짧은 땀 하나로 남는다 */
   const piece = tick(top, 50), thread = (vals, color, w) => vals.reduce((from, v, i) => {
     if (!has(v)) return from;
@@ -734,11 +752,11 @@ show('gate-svg', ['inbound'], function gate() {
   /* 가로선이 숫자를 지나지 않게 둘레를 바탕색으로 비운다. 재단선 오른쪽은 옷본 종이 색이다. */
   const clear = (i, edge) => i > edge ? ' clear paper' : ' clear';
   thread(d.was, GRAPHITE, 2.6); thread(d.plan, INK, 6);
-  const f = d.plan.findIndex(v => v > 0); if (f >= 0) { const L = Math.hypot(X(f) - x0, base - Y(d.plan[f])), h = Math.min(0.5, d.plan[f] / piece / 2) * L * piece / d.plan[f]; line(g, x0 + (X(f) - x0) / L * h + 7, base - (base - Y(d.plan[f])) / L * h, X(0) + 14, base - 32, { stroke: INK, 'stroke-width': 1.6 }); say(g, X(0) + 20, base - 26, phrase(TEXT.gate3, piece.toLocaleString(TEXT.locale) + T.qty), 19, 'w8 clear'); }
-  d.was.forEach((v, i) => { if (has(v)) sew(g, 'rect', { x: X(i) - 5, y: Y(v) - 5, width: 10, height: 10, fill: LABEL, stroke: GRAPHITE, 'stroke-width': 2 }); say(g, X(i) - 10, Y(v) - 14, f1(v), 18, 'end dim' + clear(i, c)); });
+  const f = d.plan.findIndex(v => v > 0); if (f >= 0) { const L = Math.hypot(X(f) - x0, base - Y(d.plan[f])), h = Math.min(0.5, d.plan[f] / piece / 2) * L * piece / d.plan[f]; line(g, x0 + (X(f) - x0) / L * h + 7, base - (base - Y(d.plan[f])) / L * h, X(0) + 14, base - 32, { stroke: INK, 'stroke-width': 1.6 }); say(g, X(0) + 20, base - 26, phrase(TEXT.gate3, piece.toLocaleString(TEXT.locale) + T.qty), 20, 'w8 clear'); }
+  d.was.forEach((v, i) => { if (has(v)) sew(g, 'rect', { x: X(i) - 5, y: Y(v) - 5, width: 10, height: 10, fill: LABEL, stroke: GRAPHITE, 'stroke-width': 2 }); say(g, X(i) - 10, Y(v) - 14, f1(v), 20, 'end dim' + clear(i, c)); });
   d.plan.forEach((v, i) => { const hot = i === c && has(d.cut); if (has(v)) sew(g, 'path', { d: pinked(X(i) - 10, Y(v) - 10, 20, 20, 7, 2), fill: hot ? AZALEA : INK }); say(g, X(i) + 16, Y(v) + (has(v) ? 30 : -34), f1(v), hot && has(v) ? 26 : 19, 'w8' + (hot ? ' hot' : '') + clear(i, c - 1)); });
-  if (has(d.cut)) say(g, X(c) - 16, base - 14, `${T.first} ${T.stocked}`, 18, 'end'), say(g, X(c) + 16, base - 14, `${T.again} ${T.stocked} ${f1(less(d.plan[d.plan.length - 1], d.plan[c]))}${T.qty}`, 18);
-  line(g, x0 + 2, 588, x0 + 44, 588, { stroke: GRAPHITE, 'stroke-width': 2.6, 'stroke-dasharray': '10 6', 'stroke-linecap': 'round' }); say(g, x0 + 54, 594, DATA.words.now + TEXT.gate1, 18); line(g, x0 + 192, 588, x0 + 234, 588, { 'stroke-width': 6, 'stroke-dasharray': '10 11', 'stroke-linecap': 'round' }); say(g, x0 + 244, 594, DATA.words.next + TEXT.gate2, 18);
+  if (has(d.cut)) say(g, X(c) - 16, base - 14, T.first, 20, 'end'), say(g, X(c) + 16, base - 14, `${T.again} ${T.stocked} ${f1(less(d.plan[d.plan.length - 1], d.plan[c]))}${T.qty}`, 20);
+  line(g, x0 + 2, 588, x0 + 44, 588, { stroke: GRAPHITE, 'stroke-width': 2.6, 'stroke-dasharray': '10 6', 'stroke-linecap': 'round' }); say(g, x0 + 54, 594, DATA.words.now + TEXT.gate1, 20); line(g, x0 + 192, 588, x0 + 234, 588, { 'stroke-width': 6, 'stroke-dasharray': '10 11', 'stroke-linecap': 'round' }); say(g, x0 + 244, 594, DATA.words.next + TEXT.gate2, 20);
 });
 
 /* 10 마무리 */
@@ -1164,8 +1182,36 @@ function breaks(word) {
   }
   W.addEventListener('load', function () { setTimeout(name, 0); });
   /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  /* 두 줄이 된 제목은 줄이기 전에 먼저 위의 빈 곳으로 올린다. 위에 다른 글자가 있으면 거기까지만 올린다. */
+  function lift(s, h, S, first) {
+    if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+    var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+      r.selectNodeContents(w.currentNode);
+      var b = r.getBoundingClientRect();
+      if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+    }
+    var up = Math.min(box(h).top - top, S.width * 0.024);
+    if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+  }
+  function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+  /* 두 줄 제목에 밀린 부제나 제목 자신이 다른 글자와 겹치는지 본다. */
+  function hits(s, h) {
+    var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+    if (u && u.textContent.trim()) a.push(box(u));
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+    }
+    return false;
+  }
+  function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
   function fitTitles() {
-    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    var low = 1, all = [];
     slides().forEach(function (s) {
       if (s.hasAttribute('data-hd-skip')) return;
       var h = s.querySelector('[data-hd="title"]');
@@ -1174,21 +1220,30 @@ function breaks(word) {
         return e && e.getClientRects().length && e.textContent.trim();
       })[0];
       var S = s.getBoundingClientRect(), W = S.width;
-      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      ['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
       var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
       function bad() {
         var b = box(h);
         if (b.right > S.right - pad + 2) return true;
+        if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+        if (b.height > first.height * 1.5 && hits(s, h)) return true;
         return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
       }
       if (!bad()) return;
       var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
       h.style.whiteSpace = 'normal';
       h.style.lineHeight = '1.2';
+      h.style.setProperty('text-wrap', 'balance');
       h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      if (bad()) h.style.lineHeight = '1.14';
+      if (bad()) lift(s, h, S, first);
       while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (k < 1) low = Math.min(low, k);
     });
+    /* 한 장이라도 줄었으면 크기가 같던 본문 제목을 모두 같은 크기로 맞춘다. */
+    if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
   }
   function tidy() { try { fitTitles(); name(); } catch (e) {} }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

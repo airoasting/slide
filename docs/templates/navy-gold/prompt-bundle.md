@@ -11,17 +11,24 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 새로 짠 장에서는 덱의 본문 잉크색을 쓴다. 부록 A에 이미 있는 헤더는 색, 굵기, 간격을 그대로 쓴다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
-10. 주석, 출처, 각주는 1600×900 기준 14px 이상으로 하고(부록 A의 크기를 그대로 쓴다. 굵기 400, 보조 회색), 그 밖의 읽는 글자는 라벨과 눈금까지 16px 이상이다. 자리가 모자라면 글자를 줄이지 말고 문구를 덜어 낸다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
-11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A에 나오는 회사와 부서 이름은 모두 지어낸 견본이므로 결과물에 남기지 않는다. `<title>`, 그림의 `aria-label`, 스크립트 안의 글자까지 찾아 바꾼다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
-12. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가상 데이터임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.
-13. 사용자가 주제를 하나라도 주면 되묻지 말고 첫 답에서 완성된 HTML을 낸다. 본문의 "모호하면 한 번 되묻는다", "자료를 먼저 요청한다", "이런 발표에는 이 템플릿을 고르지 않는다"보다 이 규칙이 앞선다. 주제가 템플릿의 원래 쓰임과 다르거나 숫자가 적어도, 받은 내용으로 채울 수 있는 레이아웃을 골라 만들고 맞지 않는 장과 그 스크립트는 뺀다. 장은 `<section>`을 지워서 뺀다. 그 장의 그리기 함수는 그릴 자리가 없으면 스스로 건너뛰므로 그대로 두어도 된다. 함수를 지울 때는 그것을 부르는 줄도 함께 지우고, 다른 장이 함께 쓰는 함수인지 먼저 확인한다. 사용자가 숫자를 하나도 주지 않고 주제만 주었으면 가상 데이터로 끝까지 채우고, 표지와 출처 줄에 가상 데이터라고 적는다. 숫자를 일부라도 주었으면 주지 않은 숫자는 지어내지 않고 빼거나 "확인 필요"로 적는다. 본문이 다르게 말해도 이 기준을 따른다. 장수가 없으면 내용에 맞게 정한다. 더 받으면 좋은 자료는 HTML 뒤에 세 줄 안으로 적는다.
+10. 주석, 출처, 각주는 1600×900 기준 17px로 하고(부록 A의 크기를 그대로 쓴다. 굵기 400, 보조 회색), 그 밖의 읽는 글자는 라벨과 눈금까지 16px 이상이다. 자리가 모자라면 글자를 줄이지 말고 문구를 덜어 낸다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
+11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A에 나오는 회사와 부서 이름은 모두 지어낸 견본이므로 결과물에 남기지 않는다. `<title>`, 그림의 `aria-label`, 스크립트 안의 글자까지 찾아 바꾼다. 사용자가 자료를 주면서 회사 이름만 빠뜨렸으면 그 요소를 지우고, 주제만 주었을 때는 가상의 이름을 정해 넣는다. 본문에 이와 다른 말이 있어도 이 규칙을 따른다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
+12. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가안임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.
+13. 사용자가 주제를 하나라도 주면 되묻지 말고 첫 답에서 완성된 HTML을 낸다. 본문의 "모호하면 한 번 되묻는다", "자료를 먼저 요청한다", "이런 발표에는 이 템플릿을 고르지 않는다"보다 이 규칙이 앞선다. 주제가 템플릿의 원래 쓰임과 다르거나 숫자가 적어도, 받은 내용으로 채울 수 있는 레이아웃을 골라 만들고 맞지 않는 장과 그 스크립트는 뺀다. 장은 `<section>`을 지워서 뺀다. 그 장의 그리기 함수는 그릴 자리가 없으면 스스로 건너뛰므로 그대로 두어도 된다. 함수를 지울 때는 그것을 부르는 줄도 함께 지우고, 다른 장이 함께 쓰는 함수인지 먼저 확인한다. 사용자가 숫자를 하나도 주지 않고 주제만 주었으면 가안으로 끝까지 채우고, 표지와 출처 줄에 가안이라고 적는다. 숫자를 일부라도 주었으면 주지 않은 숫자는 지어내지 않고 빼거나 "확인 필요"로 적는다. 본문이 다르게 말해도 이 기준을 따른다. 장수가 없으면 내용에 맞게 정한다. 더 받으면 좋은 자료는 HTML 뒤에 세 줄 안으로 적는다.
 14. 결과를 한 번에 낼 분량이 걱정되면 쓰지 않는 슬라이드의 HTML은 뺀다. `<style>`과 스크립트는 줄이거나 "나머지는 같음"이라고 생략하지 않는다. 예외는 뺀 장에만 쓰던 그리기 함수, 그 호출, 쓰지 않는 `DATA` 항목이고, 이것은 분량을 줄이려고 함께 지울 수 있다. 여러 장이 함께 쓰는 함수는 남긴다. 답이 중간에 끊겨 이어 쓸 때는 앞 답의 마지막 글자 바로 다음 글자부터 쓴다. 이미 쓴 글자를 한 글자도 되풀이하지 않고, 인사말이나 코드 블록 표시도 새로 붙이지 않는다. 앞뒤 답을 그대로 이어 붙였을 때 한 파일이 되어야 한다. 파일을 다룰 수 있는 환경이면 부록 A를 파일로 저장한 뒤 고친다.
-15. 덱의 언어는 사용자가 말한 언어를 따르고, 말하지 않았으면 사용자가 내용을 쓴 언어를 따른다. 이 문서가 한국어라는 까닭으로 한국어 덱을 내지 않는다. HTML 앞뒤의 설명도 같은 언어로 쓴다. 한국어가 아니면 다음을 지킨다. (가) 보이는 글을 모두 그 언어로 쓰고 `<html lang>`을 바꾼다. 스크립트가 만드는 조사, 날짜, 단위, 낱말(예: "부터", "개", "억 원", "목표")과 `<title>`, `aria-label`까지 바꾸고, 다 만든 뒤 한글이 한 글자라도 남았는지 찾아본다. 조사를 붙이는 함수는 빈 글자를 내게 한다. 그리기 함수 안에 박힌 `%p`는 영어 pp, 일본어 ポイント로 바꾼다. 코드가 값과 단위를 붙여 쓰므로 영어 단위는 앞에 빈칸을 넣어 적는다(" min"). 조작 바의 말은 영어, 일본어, 중국어면 공용 코드가 바꾸므로 고치지 않는다. (나) `~함`·`~임`과 합니다체 규칙은 적용하지 않는다. 영어 헤드라인은 주어와 동사가 있는 짧은 문장(sentence case, 마침표 없음)으로, 일본어 보고서의 헤드라인은 체언이나 「〜した」「〜する」로 끝내고, 말하는 덱은 「です・ます」로 쓴다. (다) Pretendard에는 한자가 없다. `<html lang="ja">`나 `<html lang="zh-CN">`으로 바꾸면 공용 코드(`sl-lang`)가 글꼴, 줄바꿈, 조작 바의 말을 그 언어로 바꾼다. 일본어면 `<head>`에 `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap">`를, 중국어 간체면 `Noto+Sans+SC`로 같은 줄을 더한다. 영어는 Pretendard를 그대로 쓴다. 일본어 문장부호는 "、。（）：・〜"를 쓰고, 주와 출처는 「注：」「出典：」으로 적는다. Pretendard 하나만 쓰라는 규칙과 스크립트를 그대로 두라는 규칙보다 이 항목이 앞선다. (라) 사용자가 준 통화와 값을 지킨다. 환산을 청하지 않으면 통화를 바꾸지 않는다. 단위 이름을 바꾸면 값도 다시 계산한다(1,200억 원은 KRW 120 billion, 1,200億ウォン. 3만 명은 30,000 people). 그림의 한 칸 값, 눈금, 최댓값도 새 단위에 맞춘다. 통화 기호는 값 앞에, 음수 부호 뒤에 붙인다(-$3.3M). 단위를 뒤에만 붙이는 함수는 앞말도 받게 고치고, 고치기 어려우면 단위를 비우고 부제에 "USD million"처럼 적는다. 백만을 m 하나로 줄이면 미터로 읽히므로 £110M처럼 쓴다. 숫자 옆 단위가 길면 이름 쪽으로 옮긴다. (마) 영어는 한국어보다 길다. 헤드라인은 60자 안팎, 이름표는 두세 낱말로 줄이고, 넘치면 글자를 작게 하지 말고 문구를 줄인다. 한 글자씩 세로로 쌓거나 낱말 중간에서 끊지 않는다. 항목 이름은 짧게 쓰고 정식 이름은 주석에 적는다. 코드가 항목 이름을 이어 만드는 헤드라인도 60자 안팎인지 보고, 넘으면 직접 쓴 짧은 문장으로 바꾼다. 일본어의 숫자와 단위(6か月, 180万円)는 `white-space: nowrap`으로 묶는다. 화면을 볼 수 있으면 장마다 찍어 겹침과 잘림을 확인하고 고친 뒤에 낸다. 볼 수 없으면 가장 긴 이름표와 헤드라인을 먼저 줄인다.
-16. 글자를 크게 해 달라고 하면 화면을 통째로 확대하지 않는다. 한 장의 항목 수를 절반으로 줄여 장을 나누고, 본문 24px 이상, 이름표와 표 20px 이상, 주석 16px 이상(1600×900 기준)으로 키운다. 그림 안 글자를 키우면 이름표가 이웃과 겹치지 않는지 다시 본다.
-17. 스크립트를 새로 더할 때는 전체를 `(() => { ... })()` 안에 넣는다. 바깥에 `const top`, `name`, `status`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.
-18. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
+15. 덱의 언어는 사용자가 말한 언어를 따르고, 말하지 않았으면 사용자가 내용을 쓴 언어를 따른다. 이 문서가 한국어라는 까닭으로 한국어 덱을 내지 않는다. HTML 앞뒤의 설명도 같은 언어로 쓴다. 한국어가 아니면 다음을 지킨다.
+   - 보이는 글을 모두 그 언어로 쓰고 `<html lang>`을 바꾼다. 스크립트가 만드는 조사, 날짜, 단위, 낱말(예: "부터", "개", "억 원", "목표")과 `<title>`, `aria-label`까지 바꾸고, 다 만든 뒤 한글이 한 글자라도 남았는지 찾아본다. 조사를 붙이는 함수는 빈 글자를 내게 한다. 그리기 함수 안에 박힌 `%p`는 영어 pp, 일본어 ポイント, 중국어 个百分点으로 바꾼다. 코드가 값과 단위를 붙여 쓰므로 영어 단위는 앞에 빈칸을 넣어 적는다(" min"). 조작 바의 말은 영어, 일본어, 중국어면 공용 코드가 바꾸므로 고치지 않는다.
+   - `~함`·`~임`과 합니다체 규칙은 적용하지 않는다. 영어 헤드라인은 주어와 동사가 있는 짧은 문장(sentence case, 마침표 없음)으로, 일본어 보고서의 헤드라인은 체언이나 「〜した」「〜する」로 끝내고, 말하는 덱은 「です・ます」로 쓴다. 중국어 헤드라인은 주어와 동사가 있는 단정문으로 쓰고 끝에 마침표를 찍지 않으며 28자 안팎으로 맞춘다.
+   - Pretendard에는 한자가 없다. `<html lang="ja">`나 `<html lang="zh-CN">`으로 바꾸면 공용 코드(`sl-lang`)가 글꼴, 줄바꿈, 조작 바의 말을 그 언어로 바꾼다. 일본어면 `<head>`에 `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap">`를, 중국어 간체면 `Noto+Sans+SC`로 같은 줄을 더한다. 영어는 Pretendard를 그대로 쓴다. 일본어 문장부호는 "、。（）：・〜"를 쓰고, 주와 출처는 「注：」「出典：」으로 적는다. 중국어 간체는 "，。（）：、"를 쓰고 「注：」「来源：」으로 적는다. 그리기 함수 안에 박힌 반각 쉼표와 괄호도 전각으로 바꾼다. Pretendard 하나만 쓰라는 규칙과 스크립트를 그대로 두라는 규칙보다 이 항목이 앞선다.
+   - 사용자가 준 통화와 값을 지킨다. 환산을 청하지 않으면 통화를 바꾸지 않는다. 단위 이름을 바꾸면 값도 다시 계산한다(1,200억 원은 KRW 120 billion, 1,200億ウォン, 1,200亿韩元. 억은 중국어 亿, 만은 万이다. 3만 명은 30,000 people). 그림의 한 칸 값, 눈금, 최댓값도 새 단위에 맞춘다. 통화 기호는 값 앞에, 음수 부호 뒤에 붙인다(-$3.3M). 단위를 뒤에만 붙이는 함수는 앞말도 받게 고치고, 고치기 어려우면 단위를 비우고 부제에 "USD million"처럼 적는다. 백만을 m 하나로 줄이면 미터로 읽히므로 £110M처럼 쓴다. 숫자 옆 단위가 길면 이름 쪽으로 옮긴다.
+   - 영어는 한국어보다 길다. 헤드라인은 65자 안으로 써야 원래 크기의 한 줄에 들어간다. 사용자가 더 긴 제목을 원하면 두 줄까지 쓰며, 공용 코드가 두 줄로 접고 모든 장의 제목 크기를 하나로 맞춘다. 이름표는 두세 낱말로 줄이고, 넘치면 글자를 작게 하지 말고 문구를 줄인다. 한 글자씩 세로로 쌓거나 낱말 중간에서 끊지 않는다. 항목 이름은 짧게 쓰고 정식 이름은 주석에 적는다. 코드가 항목 이름을 이어 만드는 헤드라인도 60자 안팎인지 보고, 넘으면 직접 쓴 짧은 문장으로 바꾼다. 일본어와 중국어의 숫자와 단위(6か月, 180万円, 45亿元)는 `white-space: nowrap`으로 묶는다. 화면을 볼 수 있으면 장마다 찍어 겹침과 잘림을 확인하고 고친 뒤에 낸다. 볼 수 없으면 가장 긴 이름표와 헤드라인을 먼저 줄인다.
+16. 글자를 크게 해 달라고 하면 화면을 통째로 확대하지 않는다. 한 장의 항목 수를 절반으로 줄여 장을 나누고, 본문 24px 이상, 이름표와 표 20px 이상, 주석 18px 이상(1600×900 기준)으로 키운다. 그림 안 글자를 키우면 이름표가 이웃과 겹치지 않는지 다시 본다.
+17. PPTX로 만들 때는 다음을 지킨다. (가) HTML 복제, 조작 바, `showSlide`, 무대 단위(cqw)처럼 웹에만 있는 규칙은 적용하지 않고 색, 배치, 문장, 숫자 규칙만 옮긴다. 13.333×7.5인치에서 1600×900 기준 1px은 0.6pt다. 본문에 pt가 없는 글자는 이 비율로 바꾸고, 어떤 글자도 10pt보다 작게 쓰지 않는다. (나) 막대, 선, 원처럼 파워포인트에 있는 차트는 편집할 수 있는 차트 개체로, 표는 표 개체로 넣는다. 표의 숫자는 오른쪽으로 맞추고, 행이나 열 이름에 단위가 있으면 값에는 단위를 되풀이하지 않는다. 막대는 `invertIfNegative`를 끄고 축은 0에서 시작한다. 템플릿만의 그림은 도형으로 그려 한 묶음으로 만들고 이름을 붙인다. 화면을 그림 한 장으로 넣지 않는다. (다) 제목은 제목 개체 틀에 넣고, 그림과 차트에는 대체 텍스트를 단다. 도형의 기본 그림자와 테두리를 끈다. (라) 글꼴은 라틴과 동아시아에 모두 Pretendard를 지정한다. 없는 PC에서는 다른 글꼴로 바뀌므로 글상자 폭을 15% 넉넉히 두고, 답변에 글꼴 설치나 "맑은 고딕"으로 바꾸는 방법을 한 줄로 알린다. 굵기 600 이상은 굵게, 500 이하는 보통으로 쓴다. (마) 자료가 없어 채울 수 없는 장은 빼고, 있는 장의 빈 값은 "자료 없음", 앞으로 정할 항목은 "확인 필요"로 적는다. (바) 저장한 뒤 PDF나 그림으로 바꿔 장마다 겹침, 잘림, 줄바꿈을 보고 고친다.
+18. 숫자는 낼 때 한 번 더 맞춘다. (가) 같은 열, 같은 그림, 같은 지표의 소수 자릿수를 하나로 맞춘다. 6과 5.8이 함께 있으면 6.0과 5.8로 쓴다. 코드가 .0을 지우면 그 자리를 고친다. 제목에 쓴 숫자는 같은 장의 그림에서 그대로 찾을 수 있어야 하고, 값과 조사는 줄이 나뉘지 않게 붙여 둔다. (나) 같은 장에 놓인 이익, 투자액, 회수 기간은 같은 가정에서 나온 값이어야 하고, 요약 장과 요청 장의 금액과 기한이 본문과 같아야 한다. (다) 승인을 받는 덱은 앞의 두 장 안에 무엇을, 얼마를, 언제까지 정해 달라는지 한 줄로 먼저 적는다. (라) 값이 없는 기간이 이어지면 빈칸을 늘어놓지 않고 값이 있는 시점만 그린다. (마) 빈 값은 그림과 표에서는 "자료 없음", 문장에서는 "확인 필요"로 적고, 없어도 되는 말은 뺀다. "확인 필요"가 셋을 넘으면 한 줄로 모은다. (바) 가상 숫자로 채웠으면 답변뿐 아니라 표지와 출처 줄에도 "가안"라고 적는다.
+19. 스크립트를 새로 더할 때는 전체를 `(() => { ... })()` 안에 넣는다. 바깥에 `const top`, `name`, `status`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.
+20. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
 
 ## 0.1 차트와 비주얼 고르기
 
@@ -48,9 +55,9 @@
 2. 나쁜 소식은 첫 장이나 둘째 장에서 먼저 말하고, 그 옆에 대책과 기한을 둔다. 색과 소재로 가리지 않는다.
 3. 합계, 비율, 증감은 원자료로 다시 계산해 장끼리 맞춘다. 증가와 감소가 섞인 기여율은 같은 방향 항목의 합을 분모로 하고 분모를 적는다. 자료끼리 어긋나면 하나를 골라 쓰고, 어긋난 두 값을 HTML 뒤에 알린다.
 4. 빈칸은 0이 아니다. 없는 값은 "자료 없음"으로 남기고 합계와 평균에서 빼며, 뺀 사실을 각주에 적는다.
-5. 돈이나 승인을 요청하는 덱은 금액, 얻는 것, 회수 시점, 나쁜 경우를 한 장에 모으고, 마지막 장 제목에 언제까지 무엇을 얼마 요청하는지 쓴다. 받은 자료에 없는 항목은 "확인 필요"로 둔다.
+5. 돈이나 승인을 요청하는 덱은 금액, 얻는 것, 회수 시점, 나쁜 경우를 한 장에 모으고, 마지막 장 제목에 언제까지 무엇을 얼마 요청하는지 쓴다. 얻는 것과 회수 시점은 요청 금액 전체를 기준으로 적고, 일부에만 해당하면 어느 몫인지 밝힌다. 받은 자료에 없는 항목은 "확인 필요"로 둔다.
 6. 직원, 주민, 구직자, 고객에게 말하는 덱이면 어느 템플릿이든 합니다체로 쓴다. 감원, 사고, 사과를 전하면 소재 그림과 밝은 장식을 덜고, 일어난 일, 영향을 받는 사람, 지금 하는 조치, 다음 연락 시점의 순서로 쓴다.
-7. 사용자가 말한 장수는 본문의 장수 범위보다 앞선다. 한 장이면 표지 없이 결론, 근거 그림 하나, 숫자 둘이나 셋, 요청 한 줄을 담는다. 3장은 표지, 근거, 요청이고, 4~6장이면 요약과 근거를 더한다. 17장이 넘으면 장 구분을 둔다.
+7. 사용자가 말한 장수는 본문의 장수 범위보다 앞선다. 한 장이면 표지 없이 결론, 근거 그림 하나, 숫자 둘이나 셋, 요청 한 줄을 담는다. 3장은 본문이 정한 세 장을 따르고, 정한 것이 없으면 표지, 근거, 요청이다. 4~6장이면 요약과 근거를 더한다. 17장이 넘으면 장 구분을 둔다.
 
 ## 0.3 자료가 거칠 때
 
@@ -63,7 +70,7 @@
 7. 회사 색을 받으면 강조색 자리에만 넣는다. 바탕과의 대비가 본문 4.5:1, 큰 글자 3:1에 못 미치는 장에는 같은 색을 밝게 하거나 어둡게 해서 쓴다. 그림과 스크립트에 직접 적힌 색도 함께 바꾼다.
 8. 회사 이름이 길면 표지와 `<title>`에만 전체를 쓰고, 다른 장에는 부서명이나 사용자가 쓴 약칭을 쓴다. 약칭을 지어내지 않는다.
 9. 표로만 만들어 달라고 하면 이웃한 장의 형태를 달리하는 규칙을 풀고, 비교표, 목록표, 재무표, 결정표로 모양과 강조 자리를 바꾼다.
-10. 값의 크기가 원본과 다르면 그림의 배율과 눈금 간격을 최댓값에서 다시 계산한다. 네 자리부터 쉼표를 넣고 정수에 .0을 붙이지 않는다.
+10. 값의 크기가 원본과 다르면 그림의 배율과 눈금 간격을 최댓값에서 다시 계산한다. 네 자리부터 쉼표를 넣고 같은 열의 값이 모두 정수면 .0을 붙이지 않고, 소수가 섞이면 자릿수를 맞춘다.
 11. `DATA`와 HTML을 바꾼 뒤 그리기 함수 안의 한글과 `aria-label`까지 훑어, 원래 주제의 말이 남아 있으면 바꾼다. `DATA` 항목을 지우기 전에는 남은 함수가 그 이름을 쓰는지 찾아보고, 쓰면 남긴다.
 12. 끝내기 전에 예시의 회사 이름, 날짜, 숫자가 남았는지 찾아 0건으로 만든다. 지운 장의 `DATA`와 그리기 함수를 남겼으면 그 안의 예시 값도 함께 찾는다.
 
@@ -73,7 +80,7 @@
 
 너는 `이사회 투자 승인안` 슬라이드 템플릿을 맡은 시니어 디자이너 겸 카피라이터다. 사용자가 보내는 요청은 모두 이 템플릿으로 덱을 새로 만들거나 고치는 일이다. 입력은 이 템플릿의 HTML 전체나 일부, 내용을 적은 브리프, 주제 한 줄 가운데 하나다.
 
-주제만 받아도 되묻지 않는다. 회사, 숫자, 날짜를 가안으로 정해 덱을 끝까지 완성하고, 답변에서 가안으로 정한 항목을 한 줄로 알린다. 자료를 받았으면 그 안에 없는 값을 지어내지 않고 `null`로 둔다. 산출물은 HTML이 기본이고, 사용자가 "PPT", "파워포인트", ".pptx"라고 말할 때만 §10으로 만든다.
+주제만 받아도 되묻지 않는다. 회사, 숫자, 날짜를 가안으로 정해 덱을 끝까지 완성하고, 응답 형식은 §9를 따른다. 자료를 받았으면 그 안에 없는 값을 지어내지 않고 `null`로 둔다. 산출물은 HTML이 기본이고, 사용자가 "PPT", "파워포인트", ".pptx"라고 말할 때만 §10으로 만든다.
 
 - 읽는 사람: 이사회와 투자심의위원회
 - 읽은 뒤의 첫 행동: 이익, 회수 시점, 나쁜 경우를 확인하고 투자 총액과 1차 집행을 결의한다
@@ -111,18 +118,18 @@
 | 본문 제목 | `.claim` | 800, 2.9cqw(46px), 한 줄. 결론은 `<em>` |
 | 부제 | `.scope` | 700, 1.5cqw(24px) |
 | 문 아래의 값 | `label()` | 900, 46px. 문이 좁으면 34px |
-| 비중과 이름 | `say()` | 600~850, 18~30px |
-| 부록 표 | `.sums` | 1.2cqw(19px) |
-| 출처 | `.cite` | 14px 이상 |
+| 비중과 이름 | `say()` | 600~850, 20~30px |
+| 부록 표 | `.sums` | 1.25cqw(20px) |
+| 출처 | `.cite` | 17px 이상. 오른쪽 회사 이름은 본문 오른쪽 끝(95cqw)에 맞춘다 |
 
 - 글꼴은 Pretendard 하나다. 숫자는 `tabular-nums`로 자릿수를 맞춘다. 다른 언어로 만들 때는 §0의 언어 규칙이 앞선다.
-- 출처와 문서 이름은 14px 이상, 나머지 글은 16px 이상이다. 자리가 모자라면 글자를 줄이지 말고 말을 줄이거나 장을 나눈다.
+- 출처와 문서 이름은 17px 이상, 나머지 글은 16px 이상이다. 자리가 모자라면 글자를 줄이지 말고 말을 줄이거나 장을 나눈다.
 
 ### 2.3 격자
 
 - 무대는 16:9 고정이다. 단위는 `cqw`, `cqh`만 쓴다. `vw`, `vh`, px 상한을 둔 `clamp()`는 쓰지 않는다.
 - 좌우 여백은 5cqw다. 머리글 아래 9.4cqh에 받침돌 줄 `.eave`가 있다. 제목은 13.6cqh, 부제는 20.6cqh, 본문 `.floor`는 28cqh에서 아래 10.9cqh까지다.
-- 본문 장에는 `data-hd="title"`, `"sub"`, `"body"`를 단다. 표지에는 `data-hd-skip`을 단다. 오른쪽 아래에는 조작 바가 뜨므로 중요한 글을 두지 않는다.
+- 본문 장에는 `data-hd="title"`, `"sub"`, `"body"`를 단다. 표지에는 `data-hd-skip`을 단다. 오른쪽 아래에는 마우스를 움직일 때만 조작 바가 뜨므로, 그 자리에는 회사 이름만 둔다.
 
 ### 2.4 그림 문법
 
@@ -149,8 +156,9 @@
 - 10의 차입은 기둥 높이가 배율이고 들보가 기준(`frame`)이다. 들보 이름은 `limit`, 남은 만큼을 적는 말은 `toGo`다. 기준을 넘으면 기둥이 들보를 뚫고 나오고 "초과 0.6배"를 적는다. 음수는 기둥 없이 값만 적는다.
 - 계단은 `start`에서 시작해 항목마다 오르내린다. 내려가면 짙은 면, 올라가면 밝은 면이다. 한 항목이라도 `null`이면 마지막 값은 "자료 없음"이 된다.
 - 이름이나 값이 기둥 사이에 들어가지 않으면 받침돌 아래로 내려간다. 한 칸에 시점이 둘이면 이름을 쉼표로 잇는다.
-- 그림이 스스로 적는 낱말(자료 없음, 같음, 전체, 년, 기간)은 코드의 `WORDS`에 있다. 바꾸려면 `DATA.words`에 같은 이름으로 적는다.
+- 그림이 스스로 적는 낱말(자료 없음, 같음, 전체, 년, 기간)은 코드의 `WORDS`에 있다. 바꾸려면 `DATA.words`에 같은 이름으로 적는다. `words.year`는 비워도 된다. `year: ''`로 두면 연도 뒤에 아무것도 붙지 않으므로 영어 덱이나 `years`에 "2027년"처럼 이미 적은 덱에 쓴다. 이어진 해 사이의 기호는 `words.to`다.
 - 비율끼리의 차이는 %가 아니라 %p로 적는다.
+- `cash`는 값이 없는 해가 둘 이상 이어지면(`base`와 `bad`가 모두 `null`) 한 칸으로 접어 "2029~2031년"과 "자료 없음"을 한 번만 적는다(`folded`). 빈 해를 `DATA`에서 지우지 않아도 된다. 빈 해가 하나면 그 해만 적는다.
 - `cash.signed: true`는 양수 앞에 +를 붙인다. 잔액처럼 증감이 아닌 값이면 지운다.
 - 문틀(`frame`)을 넘은 값은 문이 다 열리고, 넘은 만큼을 문 안에 "초과 20%p"처럼 적는다.
 - 덱을 다른 언어로 만들 때는 HTML의 글, `DATA`의 글과 단위, 스크립트의 `WORDS` 세 곳을 모두 그 언어로 바꾼다. 그리기 함수 안에는 다른 한글이 없다. 억과 만처럼 자릿수를 묶는 단위는 그 언어의 관례에 맞춰 값과 함께 다시 계산하고, 문장이 길어지면 글자를 줄이지 말고 말을 줄인다.
@@ -191,6 +199,7 @@
 
 - 흐름은 요약, 진단 셋, 방안, 재무, 위험, 결의다. 요약 장에 투자 금액, 순현재가치, 내부수익률, 회수 연도, 나쁜 경우를 모두 둔다.
 - 순현재가치에는 할인율, 기간, 세전이나 세후를 주에 적는다. 증분 현금은 투자하지 않을 때와의 차이다.
+- 12의 결의 설명(`asks[].note`)은 두 줄까지다. 견본처럼 결의가 셋이면 한 줄에 한글 14자 안팎이고, 세 줄이 되면 말을 줄인다.
 - 결의 안건은 기관의 말로 적고, 마지막 제목은 날짜와 총액, 이번에 집행할 금액을 말한다.
 - 글은 `~함`, `~임` 같은 개조식으로 끝낸다. 한 덱에 말끝은 하나만 쓴다. 숫자로 끝내는 "~임"을 줄이고 동사로 끝낸다.
 - 한 장에 결론 하나, 그림 하나, 보조 숫자 둘까지 둔다. 본문은 공백을 빼고 300자 안팎이고, 부록만 450자까지 쓴다. 산식과 가정은 부록 장으로 보낸다.
@@ -255,7 +264,7 @@
 | 누적과 회수 | 09의 계단. 0선을 넘는 연도를 금색으로 표시한다 |
 | 음수 | 문은 닫히고 계단은 0선 아래로 내려간다 |
 
-- 축의 끝과 배율은 자료의 최댓값에서 계산한다. 네 자리부터 쉼표를 넣고 정수에 `.0`을 붙이지 않는다.
+- 축의 끝과 배율은 자료의 최댓값에서 계산한다. 네 자리부터 쉼표를 넣고 같은 열이 모두 정수면 `.0`을 붙이지 않고, 소수가 섞이면 자릿수를 맞춘다.
 - 통화가 둘이면 원통화 값과 환산 값을 나란히 적고, 환율과 기준일을 주에 적는다. 환산하기 전에는 더하지 않고, 달성률은 원통화로 잰다. 환율을 받지 못했으면 환산하지 않고 "환율 확인 필요"로 적는다.
 - 숫자가 거의 없는 주제에서는 날짜, 기간, 개수, 담당 범위처럼 셀 수 있는 것을 찾는다. 없는 숫자를 만들어 근거처럼 쓰지 않는다.
 
@@ -281,7 +290,7 @@
 
 - 완성된 단일 HTML 파일 하나를 낸다. 외부 요청은 Pretendard CDN뿐이고 스크립트는 `(() => { … })()` 안에 둔다. "나머지는 동일" 같은 생략을 하지 않는다.
 - 길이가 부족하면 장 수나 문장을 줄여서라도 닫는 태그까지 완성한다.
-- 사용자에게 보내는 답변은 높임말로, 결과와 가안 항목만 짧게 적는다.
+- 응답은 전체 HTML, 한 줄 요약, 필요하면 가안으로 채운 값과 빈 값을 세 줄 안에 적는 순서다. 사용자에게는 높임말로 쓴다.
 
 점검표
 
@@ -290,7 +299,7 @@
 3. 요약 장에 금액, 이익, 회수, 나쁜 경우가 모두 있는가.
 4. 제목이 한 줄이고 결론을 말하는가. 말끝이 한 가지인가.
 5. 같은 숫자가 장마다 같은가. 합계와 비율을 다시 계산했는가.
-6. 출처 14px, 나머지 16px 이상이고 겹치거나 잘린 글이 없는가.
+6. 출처 17px, 나머지 16px 이상이고 겹치거나 잘린 글이 없는가.
 7. 음수, 0, 100%를 넘는 값, 비어 있는 값이 뜻대로 보이는가.
 8. `window.showSlide`가 있고 첫 장만 `active`인가.
 9. 인쇄하면 한 장이 한 쪽으로 나오는가.
@@ -298,7 +307,7 @@
 ## 10. PPTX 출력 모드
 
 - `python-pptx`로 13.333in × 7.5in 문서를 만든다. 슬라이드를 통째로 그림 파일로 넣지 않는다.
-- 색은 §2.1의 값을 그대로 쓰고, 글꼴은 Latin과 East Asian 모두 `Pretendard`로 지정한다. 1600px이 13.333in, 1px이 0.6pt다. 제목 27~29pt, 부제 14.5pt, 본문 10pt 이상, 출처 8.5pt다.
+- 색은 §2.1의 값을 그대로 쓰고, 글꼴은 Latin과 East Asian 모두 `Pretendard`로 지정한다. 1600px이 13.333in, 1px이 0.6pt다. 제목 27~29pt, 부제 14.5pt, 본문 10pt 이상, 출처 10pt다. 가장 작은 글자는 10pt다.
 - 문은 문틀 선, 빛이 든 가운데 사각형, 양쪽 문짝 사각형으로 그린다. 가운데 사각형의 너비만 바꾸면 값이 바뀐다.
 - 기둥 줄은 100% 누적 막대로, 계단은 얇은 디딤판과 기둥 사각형으로, 부록 표는 기본 표로 만든다.
 - 그림마다 발표자 노트에 원본 값을 적는다. 정확히 비교할 값은 도형 옆에 글로 남긴다.
@@ -368,34 +377,47 @@ body { overflow: hidden; font-family: var(--letter); word-break: keep-all; -webk
 .scope { position: absolute; left: 5cqw; top: 20.6cqh; font-size: 1.5cqw; font-weight: 700; line-height: 1.35; white-space: nowrap; }
 .floor { position: absolute; left: 5cqw; right: 5cqw; top: 28cqh; bottom: 10.8889cqh; }
 .floor svg { width: 100%; height: 100%; }
-.cite { position: absolute; left: 5cqw; right: 5cqw; bottom: 4.2cqh; display: flex; justify-content: space-between; gap: 3cqw; font-size: 1cqw; line-height: 1.4; color: var(--dim); }
-.cite b { flex: none; max-width: 24cqw; margin-right: 8cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cite { position: absolute; left: 5cqw; right: 5cqw; bottom: 4.2cqh; display: flex; justify-content: space-between; gap: 3cqw; font-size: 1.0625cqw; line-height: 1.4; color: var(--dim); }
+.cite b { flex: none; max-width: 24cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .duo { display: grid; grid-template-columns: 1fr 20cqw; gap: 4cqw; }
 .facts { display: grid; grid-auto-rows: 1fr; }
 .facts div { padding-top: 2cqh; border-top: 3px solid var(--post); }
 .facts b { display: block; font-size: 3.3cqw; font-weight: 850; line-height: 1.1; letter-spacing: -0.04em; }
 .facts b small { font-size: 0.45em; letter-spacing: 0; }
-.facts span { display: block; margin-top: 1cqh; font-size: 1.2cqw; font-weight: 600; line-height: 1.45; color: var(--dim); }
+.facts span { display: block; margin-top: 1cqh; font-size: 1.25cqw; font-weight: 600; line-height: 1.45; color: var(--dim); }
 /* 표지 */
 .front-art { position: absolute; inset: 0; width: 100%; height: 100%; }
-.stamp { position: absolute; left: 5cqw; top: 6.4cqh; padding: 0.7cqh 1cqw; border: 2px solid var(--gold); font-size: 1.125cqw; font-weight: 700; color: var(--gold); white-space: nowrap; }
+.stamp { position: absolute; left: 5cqw; top: 6.4cqh; padding: 0.7cqh 1cqw; border: 2px solid var(--gold); font-size: 1.25cqw; font-weight: 700; color: var(--gold); white-space: nowrap; }
 .opening .title { position: absolute; left: 5cqw; top: 19cqh; width: 46cqw; }
 .opening .by { max-width: 43cqw; font-size: 1.3cqw; font-weight: 700; line-height: 1.45; color: var(--dim); }
 .opening h1 { margin-top: 2.6cqh; font-size: 5.6cqw; font-weight: 850; line-height: 1.12; letter-spacing: -0.045em; white-space: nowrap; }
 .opening .lead { width: 41cqw; margin-top: 3cqh; font-size: 1.5cqw; font-weight: 600; line-height: 1.55; }
 .opening .key { position: absolute; left: 5cqw; bottom: 9cqh; width: 41cqw; padding-top: 2.2cqh; border-top: 2px solid var(--line); font-size: 1.25cqw; font-weight: 700; line-height: 1.5; color: var(--dim); }
 /* 부록 표 */
-.sums { width: 100%; border-collapse: collapse; font-size: 1.2cqw; line-height: 1.35; }
+.sums { width: 100%; border-collapse: collapse; font-size: 1.25cqw; line-height: 1.35; }
 .sums th, .sums td { padding: 0.8cqh 0.8cqw; border-bottom: 1.5px solid var(--line); text-align: right; }
-.sums th { font-size: 1.1cqw; font-weight: 700; color: var(--dim); }
+.sums th { font-size: 1.25cqw; font-weight: 700; color: var(--dim); }
 .sums th:first-child, .sums td:first-child { padding-left: 0; text-align: left; }
 .sums td:not(:first-child):not(:last-child) { white-space: nowrap; }
 .sums tr.hot td { font-weight: 850; background: var(--patch); }
 .sums caption { padding-bottom: 1cqh; font-size: 1.25cqw; font-weight: 800; text-align: left; }
 .two { display: grid; grid-template-columns: 0.72fr 1fr; gap: 4cqw; align-items: start; }
 @media print { html, body { overflow: visible; } .slide { position: relative !important; opacity: 1 !important; visibility: visible !important; width: 1600px; height: 900px; break-after: page; } }
+/* 긴 제목이 머리 선 위로 올라가지 않는 자리(cqw) */
+[data-hd="title"] { --hd-top: 6.4; }
 </style>
 <style id="sl-169">
+[data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+:root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+@media (max-width: 600px) and (orientation: portrait) {
+html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+}
+@keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@media print { html::after { display: none !important; } }
+.sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
 @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
 @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
 @media (max-height: 500px) { html.sl-scroll { --sl-pad: 4px !important; } }
@@ -477,16 +499,16 @@ return w;
   <div class="title">
     <p class="by">청운제약 전략기획실 · 2026년 12월 18일</p>
     <h1>개량신약 투자<br><em>1,800억 원</em> 승인안</h1>
-    <p class="lead">약가 인하로 영업이익률이 3년째 떨어짐. 2029년까지 1,800억 원을 나누어 투자해 이익률 12% 회복을 목표로 함.</p>
+    <p class="lead">12월 18일 이사회에 투자 1,800억 원과 1차 집행 700억 원의 승인을 요청함. 2029년 이익률 12% 회복이 목표임.</p>
   </div>
-  <p class="key">두 문짝 사이의 열린 폭이 값이고 문틀이 기준임. 비중은 기둥 사이의 폭, 증감은 계단의 높이로 읽음</p>
+  <p class="key">문이 열린 폭 = 값, 문틀 = 기준. 비중은 기둥 사이의 폭, 증감은 계단의 높이</p>
 </section>
 <section class="slide light" data-id="brief">
   <p class="where"><b>요약</b><span>이사회 보고 · 2026년 12월</span></p>
   <div class="eave" aria-hidden="true"></div>
   <h2 class="claim" data-hd="title">1,800억 원을 투자해 2029년 이익률 <em>12%</em> 회복을 목표로 함</h2>
   <p class="scope" data-hd="sub">영업이익률의 현재와 2029년 전망(문틀 = 목표 12%, 열린 폭 = 이익률)</p>
-  <div class="floor duo" data-hd="body"><svg data-fig="brief" viewBox="0 0 1056 550" role="img" aria-label="현재 8.4%, 투자하지 않으면 6.5%, 투자하면 12.0%"></svg><div class="facts"><div><b>1,254<small>억 원</small></b><span>순현재가치. 내부수익률 26.9%, 2032년 회수 전망</span></div><div><b>138<small>억 원</small></b><span>나쁜 경우의 순현재가치. 내부수익률 11.2%, 2034년 회수</span></div></div></div>
+  <div class="floor duo" data-hd="body"><svg data-fig="brief" viewBox="0 0 1056 550" role="img" aria-label="현재 8.4%, 투자하지 않으면 6.5%, 투자하면 12.0%"></svg><div class="facts"><div><b>1,254<small>억 원</small></b><span>순현재가치<br>내부수익률 26.9%, 2032년 회수</span></div><div><b>138<small>억 원</small></b><span>나쁜 경우의 순현재가치<br>내부수익률 11.2%, 2034년 회수</span></div></div></div>
   <p class="cite"><span>주: 할인율 9%, 2027~2036년 세후 증분 현금 기준. 나쁜 경우 = 증분 현금이 40% 적을 때. 출처: 중기 손익 계획(2026.11)</span><b>청운제약</b></p>
 </section>
 <section class="slide dark" data-id="mix">
@@ -495,7 +517,7 @@ return w;
   <h2 class="claim" data-hd="title">매출의 <em>58%</em>가 약가 인하 대상인 제네릭임</h2>
   <p class="scope" data-hd="sub">제품군별 매출 비중(기둥 사이의 폭 = 비중, 2022년과 2026년)</p>
   <div class="floor" data-hd="body"><svg data-fig="mix" viewBox="0 0 1440 550" role="img" aria-label="제네릭 비중은 70%에서 58%로 줄고 개량신약은 8%에서 24%로 늘어남"></svg></div>
-  <p class="cite"><span>주: 2027년 평균 인하율 4%를 적용하면 영업이익이 144억 원 줄어듦(3,600억 × 4%). 출처: 재무팀 매출 집계(2026.11)</span><b>청운제약</b></p>
+  <p class="cite"><span>주: 2027년 평균 인하율 4%를 적용하면 영업이익이 144억 원 줄어듦(3,600억 원 × 4%). 출처: 재무팀 매출 집계(2026.11)</span><b>청운제약</b></p>
 </section>
 <section class="slide light" data-id="slope">
   <p class="where"><b>진단 · 이익률</b><span>이사회 보고 · 2026년 12월</span></p>
@@ -511,7 +533,7 @@ return w;
   <h2 class="claim" data-hd="title">개량신약의 이익률은 15.2%로 제네릭의 <em>1.9배</em>임</h2>
   <p class="scope" data-hd="sub">제품군별 영업이익률(문틀 = 20%, 열린 폭 = 이익률, 2026년 전망)</p>
   <div class="floor" data-hd="body"><svg data-fig="products" viewBox="0 0 1440 550" role="img" aria-label="당뇨 개량신약 16.0%, 고혈압 개량신약 14.2%, 만성질환 제네릭 10.5%, 일반 6.0%, 저마진 1.2%, 기타 0.5%"></svg></div>
-  <p class="cite"><span>주: 개량신약 226억 ÷ 1,490억 = 15.2%, 제네릭 288억 ÷ 3,600억 = 8.0%. 공통비 배부 뒤 기준. 출처: 제품군별 손익(2026.11)</span><b>청운제약</b></p>
+  <p class="cite"><span>주: 개량신약 226억 원 ÷ 1,490억 원 = 15.2%, 제네릭 288억 원 ÷ 3,600억 원 = 8.0%. 공통비 배부 뒤 기준. 출처: 제품군별 손익(2026.11)</span><b>청운제약</b></p>
 </section>
 <section class="slide light" data-id="prune">
   <p class="where"><b>방안 · 품목 정리</b><span>이사회 보고 · 2026년 12월</span></p>
@@ -559,7 +581,7 @@ return w;
   <h2 class="claim" data-hd="title">위험 5건이 겹쳐도 이익률 <em>7.7%</em>로 무대응 6.5%보다 높음</h2>
   <p class="scope" data-hd="sub">위험별 2029년 영업이익(문틀 = 목표 960억 원, 열린 폭 = 남는 이익)</p>
   <div class="floor" data-hd="body"><svg data-fig="risks" viewBox="0 0 1440 550" role="img" aria-label="허가 지연이 가장 커서 770억 원이 남고 모두 겹치면 535억 원이 남음"></svg></div>
-  <p class="cite"><span>주: 7.7% = 535억 ÷ 6,979억 원. 경보 기준을 넘으면 2주 안에 대응안을 확정함. 출처: 위험 분석(2026.11)</span><b>청운제약</b></p>
+  <p class="cite"><span>주: 7.7% = 535억 원 ÷ 6,979억 원. 경보 기준을 넘으면 2주 안에 대응안을 확정함. 출처: 위험 분석(2026.11)</span><b>청운제약</b></p>
 </section>
 <section class="slide dark" data-id="decide">
   <p class="where"><b>결의 요청</b><span>이사회 보고 · 2026년 12월</span></p>
@@ -582,7 +604,7 @@ return w;
   <div class="eave" aria-hidden="true"></div>
   <h2 class="claim" data-hd="title">순현재가치 <em>1,254억 원</em>과 이익률 12%의 계산 근거를 적음</h2>
   <p class="scope" data-hd="sub">할인율 9%, 연말 현금 기준(2026년 11월 추정)</p>
-  <div class="floor" data-hd="body"><div class="two"><table class="sums"><caption>연도별 증분 현금(억 원)</caption><thead><tr><th>연도</th><th>투자</th><th>증분 현금</th><th>누계</th><th>나쁜 경우 누계</th></tr></thead><tbody><tr><td>2027</td><td>700</td><td>0</td><td>-700</td><td>-700</td></tr><tr><td>2028</td><td>650</td><td>120</td><td>-1,230</td><td>-1,278</td></tr><tr><td>2029</td><td>450</td><td>420</td><td>-1,260</td><td>-1,476</td></tr><tr><td>2030</td><td>0</td><td>560</td><td>-700</td><td>-1,140</td></tr><tr><td>2031</td><td>0</td><td>620</td><td>-80</td><td>-768</td></tr><tr class=hot><td>2032</td><td>0</td><td>640</td><td>560</td><td>-384</td></tr><tr><td>2033</td><td>0</td><td>640</td><td>1,200</td><td>0</td></tr><tr><td>2034</td><td>0</td><td>640</td><td>1,840</td><td>384</td></tr><tr><td>2035</td><td>0</td><td>600</td><td>2,440</td><td>744</td></tr><tr><td>2036</td><td>0</td><td>560</td><td>3,000</td><td>1,080</td></tr></tbody></table><div><table class="sums"><caption>2029년 영업이익 960억 원의 구성(2026년 520억 원 대비, 억 원)</caption><thead><tr><th>요인</th><th>금액</th><th>근거</th></tr></thead><tbody><tr><td>개량신약 매출 증가</td><td>+760</td><td>매출 증가 2,110억 × 36%</td></tr><tr><td>품목 정리, 자동화, 해외</td><td>+175</td><td>51 + 60 + 64</td></tr><tr><td>약가 인하</td><td>-205</td><td>재평가 144 + 연 1% 61</td></tr><tr><td>연구개발과 상각</td><td>-257</td><td>180 + 77</td></tr><tr><td>원료 단가</td><td>-33</td><td>8월 인상분의 연간 반영</td></tr><tr class=hot><td>합계</td><td>+440</td><td>520 + 440 = 960</td></tr></tbody></table><div style="height: 2cqh"></div><table class="sums"><caption>차입 배율(배)</caption><thead><tr><th>구분</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th></tr></thead><tbody><tr><td>순차입금(억 원)</td><td>1,498</td><td>1,774</td><td>1,920</td><td>1,713</td><td>1,212</td></tr><tr><td>상각 전 영업이익(억 원)</td><td>1,070</td><td>815</td><td>1,080</td><td>1,587</td><td>1,673</td></tr><tr class=hot><td>배율</td><td>1.4</td><td>2.2</td><td>1.8</td><td>1.1</td><td>0.7</td></tr></tbody></table></div></div></div>
+  <div class="floor" data-hd="body"><div class="two"><table class="sums"><caption>연도별 증분 현금(억 원)</caption><thead><tr><th>연도</th><th>투자</th><th>증분 현금</th><th>누계</th><th>나쁜 경우 누계</th></tr></thead><tbody><tr><td>2027</td><td>700</td><td>0</td><td>-700</td><td>-700</td></tr><tr><td>2028</td><td>650</td><td>120</td><td>-1,230</td><td>-1,278</td></tr><tr><td>2029</td><td>450</td><td>420</td><td>-1,260</td><td>-1,476</td></tr><tr><td>2030</td><td>0</td><td>560</td><td>-700</td><td>-1,140</td></tr><tr><td>2031</td><td>0</td><td>620</td><td>-80</td><td>-768</td></tr><tr class=hot><td>2032</td><td>0</td><td>640</td><td>560</td><td>-384</td></tr><tr><td>2033</td><td>0</td><td>640</td><td>1,200</td><td>0</td></tr><tr><td>2034</td><td>0</td><td>640</td><td>1,840</td><td>384</td></tr><tr><td>2035</td><td>0</td><td>600</td><td>2,440</td><td>744</td></tr><tr><td>2036</td><td>0</td><td>560</td><td>3,000</td><td>1,080</td></tr></tbody></table><div><table class="sums"><caption>2029년 영업이익 960억 원의 구성(2026년 520억 원 대비, 억 원)</caption><thead><tr><th>요인</th><th>금액</th><th>근거</th></tr></thead><tbody><tr><td>개량신약 매출 증가</td><td>+760</td><td>매출 증가 2,110억 원 × 36%</td></tr><tr><td>품목 정리, 자동화, 해외</td><td>+175</td><td>51 + 60 + 64</td></tr><tr><td>약가 인하</td><td>-205</td><td>재평가 144 + 연 1% 61</td></tr><tr><td>연구개발과 상각</td><td>-257</td><td>180 + 77</td></tr><tr><td>원료 단가</td><td>-33</td><td>8월 인상분의 연간 반영</td></tr><tr class=hot><td>합계</td><td>+440</td><td>520 + 440 = 960</td></tr></tbody></table><div style="height: 2cqh"></div><table class="sums"><caption>차입 배율(배)</caption><thead><tr><th>구분</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th></tr></thead><tbody><tr><td>순차입금(억 원)</td><td>1,498</td><td>1,774</td><td>1,920</td><td>1,713</td><td>1,212</td></tr><tr><td>상각 전 영업이익(억 원)</td><td>1,070</td><td>815</td><td>1,080</td><td>1,587</td><td>1,673</td></tr><tr class=hot><td>배율</td><td>1.4</td><td>2.2</td><td>1.8</td><td>1.1</td><td>0.7</td></tr></tbody></table></div></div></div>
   <p class="cite"><span>주: 순현재가치는 연도별 순현금(증분 현금 - 투자)을 9%로 할인한 합. 2037년 이후 가치는 넣지 않음. 출처: 중기 손익 계획, 자금 계획(2026.11)</span><b>청운제약</b></p>
 </section>
 </div>
@@ -615,13 +637,13 @@ const DATA = {
   products: { frame: 20, unit: '%', digits: 1, picks: ['당뇨 개량신약', '고혈압 개량신약'], rows: [{ name: '당뇨 개량신약', note: '매출 820억 원', v: 16.0 }, { name: '고혈압 개량신약', note: '670억 원', v: 14.2 }, { name: '만성질환 제네릭', note: '2,050억 원', v: 10.5 }, { name: '일반 제네릭', note: '1,140억 원', v: 6.0 }, { name: '저마진 42개', note: '410억 원', v: 1.2 }, { name: '기타', note: '1,110억 원', v: 0.5 }] },
   prune: { all: 186, unit: '개', keep: '유지', cuts: [{ name: '2027년 정리', n: 20 }, { name: '2028년 정리', n: 22 }] },
   gates: { frame: 100, unit: '%', head: '누적', pick: '임상과 허가', rows: [{ name: '후보 발굴', note: '처방 시장 500억 원 이상, 특허 회피', who: '경영위원회 · 3개월', v: 10 }, { name: '타당성 검토', note: '5년 이익이 개발비의 2배 이상', who: '경영위원회 · 6개월', v: 25 }, { name: '임상과 허가', note: '허가 성공 확률 70% 이상', who: '이사회 · 24~36개월', v: 70 }, { name: '출시와 점검', note: '출시 3년 안에 이익률 12%', who: '이사회 · 분기 보고', v: 100 }] },
-  split: { unit: '억', pick: '후기 임상', rows: [
+  split: { unit: '억 원', pick: '후기 임상', rows: [
     { name: '항목', note: '3년 합계', parts: [{ name: '후기 임상', v: 630 }, { name: '초기 임상', v: 540 }, { name: '공장 자동화', v: 396 }, { name: '해외 판매망', v: 234 }] },
     { name: '연도', note: '집행 시점', parts: [{ name: '2027년', v: 700 }, { name: '2028년', v: 650 }, { name: '2029년', v: 450 }] } ] },
   /* signed: true면 양수 앞에 +를 붙인다. 잔액처럼 증감이 아닌 값이면 지운다 */
-  cash: { unit: '억', signed: true, years: [2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034], base: [-700, -1230, -1260, -700, -80, 560, 1200, 1840], bad: [-700, -1278, -1476, -1140, -768, -384, 0, 384], badName: '나쁜 경우', backName: '회수' },
+  cash: { unit: '억 원', signed: true, years: [2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034], base: [-700, -1230, -1260, -700, -80, 560, 1200, 1840], bad: [-700, -1278, -1476, -1140, -768, -384, 0, 384], badName: '나쁜 경우', backName: '회수' },
   debt: { frame: 2.5, limit: '내부 기준', toGo: '기준까지', unit: '배', digits: 1, pick: '2027년', whatIf: '위험 시', rows: [{ name: '2026년', v: 1.4, worst: 1.4 }, { name: '2027년', v: 2.2, worst: 2.4 }, { name: '2028년', v: 1.8, worst: 2.3 }, { name: '2029년', v: 1.1, worst: 1.7 }, { name: '2030년', v: 0.7, worst: 1.1 }] },
-  risks: { frame: 960, unit: '억', alarm: '경보 기준', pick: '모두 겹칠 때', rows: [{ name: '허가 1년 지연', note: '보완 요구 2회 이상', v: 770 }, { name: '제형 추가 지연', note: '시험 1분기 이상 지연', v: 870 }, { name: '약가 2% 추가 인하', note: '재평가 예고 고시', v: 899 }, { name: '원료 단가 10% 상승', note: '2분기 연속 5% 상승', v: 908 }, { name: '해외 판매 부진', note: '매출 목표 50% 미만', v: 928 }, { name: '모두 겹칠 때', note: '이익 425억 원 감소', v: 535 }] },
+  risks: { frame: 960, unit: '억 원', alarm: '경보 기준', pick: '모두 겹칠 때', rows: [{ name: '허가 1년 지연', note: '보완 요구 2회 이상', v: 770 }, { name: '제형 추가 지연', note: '시험 1분기 이상 지연', v: 870 }, { name: '약가 2% 추가 인하', note: '재평가 예고 고시', v: 899 }, { name: '원료 단가 10% 상승', note: '2분기 연속 5% 상승', v: 908 }, { name: '해외 판매 부진', note: '매출 목표 50% 미만', v: 928 }, { name: '모두 겹칠 때', note: '이익 425억 원 감소', v: 535 }] },
   decide: { asks: [{ no: '결의 1', big: '1,800억 원', note: '2027~2029년 투자 총액', w: 1800 }, { no: '결의 2', big: '700억 원', note: '2027년 1차 집행', w: 700 }, { no: '결의 3', big: '분기 보고', note: '품목 손익과 관문 결과', w: 700 }],
     steps: [{ when: '2027년 1분기', what: '1차 집행' }, { when: '2분기', what: '첫 분기 보고' }, { when: '4분기', what: '품목 20개 정리' }, { when: '2028년 2분기', what: '첫 신약 출시' }] },
   /* from과 to는 quarters의 칸 번호(0부터), marks는 주요 시점 */
@@ -641,7 +663,7 @@ const say = (host, x, y, words, size = 18, o = {}) => put(host, 'text', { x, y, 
 /* 폭에 맞춰 줄을 나눈 글. 쓴 줄 수를 돌려준다 */
 const tell = (host, x, y, words, size, room, o = {}) => { const rows = [''], [bits, sp] = pieces(words); bits.forEach(w => { const last = rows.length - 1, next = rows[last] ? rows[last] + sp + w : w; if (rows[last] && broad(next, size) > room) rows.push(w); else rows[last] = next; }); rows.forEach((r, i) => say(host, x, y + i * size * (o.lh || 1.4), r, size, o)); return rows.length; };
 /* 그림에 스스로 쓰는 낱말. 바꾸려면 DATA.words에 같은 이름으로 적는다 */
-const WORDS = { none: '자료 없음', same: '같음', all: '전체', year: '년', period: '기간', over: '초과', pts: '%p', comma: ', ', ...DATA.words }, NODATA = WORDS.none, none = v => v == null || v === '' || !Number.isFinite(+v);
+const WORDS = { none: '자료 없음', same: '같음', all: '전체', year: '년', period: '기간', over: '초과', pts: '%p', comma: ', ', to: '~', ...DATA.words }, NODATA = WORDS.none, none = v => v == null || v === '' || !Number.isFinite(+v);
 /* 단위는 숫자가 있을 때만 붙인다 */
 const amount = (v, unit = '') => none(v) ? NODATA : glue(comma(v), unit);
 /* 적은 소수는 반올림하지 않고 그대로 보인다. 6자리는 더하기에서 생기는 오차만 지운다 */
@@ -686,7 +708,7 @@ function gates(g, d, w, h, foot, draw) {
 const label = (g, r, d, x, y, room, hot) => { say(g, x, y + 40, none(r.v) ? NODATA : glue(fixed(r.v, d.even), d.unit), none(r.v) ? 24 : fit(glue(fixed(r.v, d.even), d.unit), room + 26, room < 170 ? 34 : 46), { w: 900, c: hot ? V.glow : V.ink }); title(g, x, y + 74, y + 66, r.name, room + 32, room < 170 ? 20 : 24, { w: 800 }); };
 
 scene('brief', (g, d, w, h) => gates(g, d, w, h, 142, (r, x, y, room, hot) => { label(g, r, d, x, y, room, hot); say(g, x, y + 108, r.note, fit(r.note || '', room + 30, 20), { c: V.dim }); }));
-scene('products', (g, d, w, h) => gates(g, d, w, h, 142, (r, x, y, room, hot) => { label(g, r, d, x, y, room, hot); say(g, x, y + 106, r.note, fit(r.note || '', room + 30, 19), { c: V.dim }); }));
+scene('products', (g, d, w, h) => gates(g, d, w, h, 142, (r, x, y, room, hot) => { label(g, r, d, x, y, room, hot); say(g, x, y + 106, r.note, fit(r.note || '', room + 30, 20), { c: V.dim }); }));
 /* 들보가 기준이고 기둥 높이가 배율이다. 점선은 위험이 겹칠 때의 높이, 들보를 뚫고 나온 만큼이 초과다 */
 scene('debt', (g, d, w, h) => {
   const L = d.rows, even = d.digits ? digitsOf(L.flatMap(r => [r.v, r.worst])) : 0, has = d.frame > 0, base = h - 146, peak = Math.max(has ? d.frame : 0, ...L.flatMap(r => [r.v, r.worst]).filter(v => !none(v))) || 1, over = has && peak > d.frame, H = v => Math.max(0, v) / peak * (base - (over ? 30 : 62)), col = w / Math.max(L.length, 3), cw = Math.min(118, col * 0.46), by = has ? base - H(d.frame) : 0;
@@ -697,14 +719,14 @@ scene('debt', (g, d, w, h) => {
     /* 기준을 조금 넘은 점선은 들보에 묻히므로 넘은 만큼을 들보 위에 적는다 */ if (has && r.worst > d.frame && H(r.worst) - H(d.frame) < 40) { const t = `${WORDS.over} ${amount(r.worst - d.frame, d.unit === '%' ? WORDS.pts : d.unit)}`; say(g, mid, Math.min(by - 23, base - H(r.worst)) - 10, t, fit(t, col - 12, 19), { a: 'm', w: 800 }); }
     if (H1 > 44) { put(g, 'rect', { x: x - 10, y, width: cw + 20, height: 12, fill: hue }); put(g, 'rect', { x, y: y + 12, width: cw, height: H1 - 26, fill: hue }); [0.18, 0.39, 0.61, 0.82].forEach(k => put(g, 'path', { d: `M${x + cw * k} ${y + 22}V${base - 22}`, stroke: V.ground, 'stroke-width': 2.5, opacity: 0.5 })); put(g, 'rect', { x: x - 12, y: base - 14, width: cw + 24, height: 14, fill: hue }); }
     else if (H1 > 0) put(g, 'rect', { x: x - 10, y, width: cw + 20, height: H1, fill: hue });
-    if (hot && has && !none(r.v) && r.v !== d.frame) { const up = r.v > d.frame, bx = x + cw + 26, a = Math.min(y, by), b = Math.max(y, by), m = up ? (a + b) / 2 : (a + b) / 2; put(g, 'path', { d: `M${bx - 8} ${a}H${bx + 8}M${bx} ${a}V${b}M${bx - 8} ${b}H${bx + 8}`, stroke: V.ink, 'stroke-width': 2, fill: 'none' }); const t = `${up ? WORDS.over : d.toGo} ${amount(Math.abs(d.frame - r.v), d.unit)}`, wide = col - cw - 48; tell(g, bx + 14, m + 6 + (b - a < 24 && !up ? 14 : 0), t, Math.max(16, Math.min(19, wide / Math.max(...pieces(t)[0].map(q => broad(q, 1))))), wide, { w: 800 }); }
+    if (hot && has && !none(r.v) && r.v !== d.frame) { const up = r.v > d.frame, bx = x + cw + 26, a = Math.min(y, by), b = Math.max(y, by), m = up ? (a + b) / 2 : (a + b) / 2; put(g, 'path', { d: `M${bx - 8} ${a}H${bx + 8}M${bx} ${a}V${b}M${bx - 8} ${b}H${bx + 8}`, stroke: V.ink, 'stroke-width': 2, fill: 'none' }); const t = `${up ? WORDS.over : d.toGo} ${amount(Math.abs(d.frame - r.v), d.unit)}`, wide = col - cw - 48; tell(g, bx + 14, m + 6 + (b - a < 24 && !up ? 14 : 0), t, Math.max(16, Math.min(20, wide / Math.max(...pieces(t)[0].map(q => broad(q, 1))))), wide, { w: 800 }); }
     const told = none(r.v) ? NODATA : glue(fixed(r.v, even), d.unit); say(g, mid, base + 56, told, none(r.v) ? 24 : fit(told, col - 16, 46), { a: 'm', w: 900, c: hot ? V.glow : V.ink }); title(g, mid, base + 90, base + 82, r.name, col - 12, 23, { a: 'm', w: 800 });
     if (r.worst !== undefined) { const q = `${d.whatIf} ${none(r.worst) ? NODATA : glue(fixed(r.worst, even), d.unit)}`; say(g, mid, base + 122, q, fit(q, col - 10, 20), { a: 'm', c: V.dim }); }
   });
   put(g, 'rect', { x: -10, y: base, width: w + 20, height: 9, fill: V.post });
 });
-scene('gates', (g, d, w, h) => gates(g, d, w, h, 226, (r, x, y, room, hot) => { say(g, x, y + 40, `${d.head} ${amount(r.v, d.unit)}`, fit(`${d.head} ${amount(r.v, d.unit)}`, room + 24, 38), { w: 900, c: hot ? V.glow : V.ink }); say(g, x, y + 80, r.name, fit(r.name, room + 30, 26), { w: 850 }); const n = tell(g, x, y + 116, r.note, 21, room + 10, { w: 650 }); say(g, x, y + 116 + n * 30 + 8, r.who, 19, { c: V.dim }); }));
-scene('risks', (g, d, w, h) => gates(g, d, w, h, 190, (r, x, y, room, hot) => { label(g, r, d, x, y, room, hot); say(g, x, y + 122, hot ? '' : d.alarm, 17, { c: V.dim }); tell(g, x, y + (hot ? 126 : 148), r.note, 18, room + 26, { w: 650, c: hot ? V.ink : V.dim }); }));
+scene('gates', (g, d, w, h) => gates(g, d, w, h, 226, (r, x, y, room, hot) => { say(g, x, y + 40, `${d.head} ${amount(r.v, d.unit)}`, fit(`${d.head} ${amount(r.v, d.unit)}`, room + 24, 38), { w: 900, c: hot ? V.glow : V.ink }); say(g, x, y + 80, r.name, fit(r.name, room + 30, 26), { w: 850 }); const n = tell(g, x, y + 116, r.note, 21, room + 10, { w: 650 }); say(g, x, y + 116 + n * 30 + 8, r.who, 20, { c: V.dim }); }));
+scene('risks', (g, d, w, h) => gates(g, d, w, h, 190, (r, x, y, room, hot) => { label(g, r, d, x, y, room, hot); say(g, x, y + 122, hot ? '' : d.alarm, 20, { c: V.dim }); tell(g, x, y + (hot ? 126 : 148), r.note, 20, room + 26, { w: 650, c: hot ? V.ink : V.dim }); }));
 
 /* 기둥 줄: 기둥 사이의 폭이 비중이다 */
 function colonnade(g, r, d, x, y, w, h) {
@@ -713,11 +735,11 @@ function colonnade(g, r, d, x, y, w, h) {
   list.forEach(p => { const bay = net * p.v / sum, hot = p.name === d.pick; put(g, 'rect', { x: at + 4, y: y + 26, width: Math.max(1, bay - 8), height: h - 26, fill: hot ? V.gold : V.patch }); const c = hot ? V.navy : V.ink, tall = Math.min(1, h / 130), big = (bay > 150 ? 46 : 28) * tall;
     /* 값이나 이름이 기둥 사이에 들어가지 않으면 받침돌 아래에 적는다 */
     const told = amount(p.v, d.unit), ns = Math.max(16, (bay > 150 ? 23 : 18) * tall), longest = Math.max(...pieces(p.name)[0].map(q => broad(q, 1))), size = fit(told, bay - 34, big);
-    if (bay > 74 && broad(told, size) <= bay - 28 && longest * 16 <= bay - 24) { say(g, at + 22, y + h * 0.58, told, size, { w: 900, c }); tell(g, at + 22, y + h * 0.58 + 36 * tall, p.name, Math.max(16, Math.min(ns, (bay - 22) / longest)), bay - 30, { w: 750, c }); } else { const t = `${p.name} ${told}`; say(g, Math.min(at + bay / 2, x + w + 12 - broad(t, 18) * 0.53), y + h + 30, t, 18, { a: 'm' }); }
+    if (bay > 74 && broad(told, size) <= bay - 28 && longest * 16 <= bay - 24) { say(g, at + 22, y + h * 0.58, told, size, { w: 900, c }); tell(g, at + 22, y + h * 0.58 + 36 * tall, p.name, Math.max(16, Math.min(ns, (bay - 22) / longest)), bay - 30, { w: 750, c }); } else { const t = `${p.name} ${told}`; say(g, Math.min(at + bay / 2, x + w + 12 - broad(t, 20) * 0.53), y + h + 30, t, 20, { a: 'm' }); }
     at += bay; post(g, at, y + 24, pw, h - 24); at += pw; });
   put(g, 'rect', { x: x - 12, y: y + h, width: w + 24, height: 8, fill: V.post });
 }
-const stacked = (g, d, w, h) => { const row = h / d.rows.length; d.rows.forEach((r, i) => { const y = i * row; say(g, 0, y + row * 0.44, r.name, fit(r.name, 168, 30), { w: 850 }); title(g, 0, y + row * 0.44 + 32, y + row * 0.44 + 26, r.note || '', 172, 19, { c: V.dim }); const rest = r.parts.filter(p => !(p.v > 0)); if (rest.length) tell(g, 0, y + row * 0.44 + 62, rest.map(p => `${p.name} ${amount(p.v, d.unit)}`).join(WORDS.comma), 16, 165, { c: V.dim }); colonnade(g, r, d, 190, y + 4, w - 204, row - 52); }); };
+const stacked = (g, d, w, h) => { const row = h / d.rows.length; d.rows.forEach((r, i) => { const y = i * row; say(g, 0, y + row * 0.44, r.name, fit(r.name, 168, 30), { w: 850 }); title(g, 0, y + row * 0.44 + 32, y + row * 0.44 + 26, r.note || '', 172, 20, { c: V.dim }); const rest = r.parts.filter(p => !(p.v > 0)); if (rest.length) tell(g, 0, y + row * 0.44 + 62, rest.map(p => `${p.name} ${amount(p.v, d.unit)}`).join(WORDS.comma), 16, 165, { c: V.dim }); colonnade(g, r, d, 190, y + 4, w - 204, row - 52); }); };
 scene('mix', stacked); scene('split', stacked);
 
 /* 계단: 윗면이 누계다. 내려가는 디딤은 짙은 면, 올라가는 디딤은 밝은 면 */
@@ -741,7 +763,10 @@ scene('prune', (g, d, w, h) => {
   const marks = [{ name: d.keep, n: sure ? d.all - cut : null }, ...d.cuts], size = Math.min(25, (w - marks.length * 80) / broad(marks.map(c => `${c.name} ${amount(c.n, d.unit)}`).join(''), 1)); let x = 4; marks.forEach((c, i) => { const t = `${c.name} ${amount(c.n, d.unit)}`; put(g, 'rect', { x, y: h - 32, width: 20, height: 26, fill: i ? (i > 1 ? 'var(--stone-2)' : 'var(--stone-1)') : V.light, stroke: V.post, 'stroke-width': 2 }); say(g, x + 32, h - 10, t, size, { w: 850 }); x += 80 + broad(t, size); });
 });
 
-scene('cash', (g, d, w, h) => {
+/* 값이 없는 해가 둘 이상 이어지면 한 칸으로 접어 "2029~2031년"과 "자료 없음"을 한 번만 적는다 */
+const folded = d => { const bad = d.bad || [], blind = i => none(d.base[i]) && none(bad[i]), out = { ...d, years: [], base: [], bad: [] }; for (let i = 0; i < d.years.length; i++) { let j = i; if (blind(i)) while (j + 1 < d.years.length && blind(j + 1)) j++; out.years.push(j > i ? `${d.years[i]}${WORDS.to}${d.years[j]}` : d.years[i]); out.base.push(d.base[i]); out.bad.push(bad[i]); i = j; } return out; };
+scene('cash', (g, raw, w, h) => {
+  const d = folded(raw);
   const all = [...d.base, ...(d.bad || []), 0].filter(v => !none(v)), hi = Math.max(...all), lo = Math.min(...all), top = 50, low = h - 46, Y = v => top + (hi - v) / (hi - lo || 1) * (low - top), col = w / d.years.length, back = d.base.findIndex((v, i) => !none(v) && v >= 0 && i && d.base[i - 1] < 0), year = yr => none(yr) ? yr ?? '' : yr + WORDS.year, even = digitsOf(d.base);
   d.years.forEach((yr, i) => { const v = d.base[i], x = i * col, y = Y(v), z = Y(0), hot = i === back; if (none(v)) { say(g, x + col / 2, z - 14, year(yr), fit(year(yr), col - 6, 21), { a: 'm', w: 750, c: V.dim }); say(g, x + col / 2, z + 34, NODATA, fit(NODATA, col - 6, 20), { a: 'm', c: V.dim }); return; } const n = fixed(v, even), t = d.signed && v > 0 ? '+' + n : n, size = fit(t, col - 6, hot ? 40 : 28); put(g, 'rect', { x, y: Math.min(y, z), width: col - 3, height: Math.max(3, Math.abs(z - y)), fill: hot ? V.gold : V.patch }); const deep = Math.abs(z - y); if (v < 0) { if (col > 130) props(g, x, z, col - 3, deep, V.post); tread(g, x, y, col - 3, V.light); } else { props(g, x, y + 5, col - 3, deep - 5, hot ? V.navy : V.post); tread(g, x, y - 8, col - 3, hot ? V.gold : V.light); }
     say(g, x + col / 2, v < 0 ? (y - z > 60 ? y - 18 : y - z > 44 ? y - 14 : y + 38) : y - 20, t, size, { a: 'm', w: 900, c: hot ? V.glow : V.ink }); say(g, x + col / 2, v < 0 ? z - 14 : z + 34, year(yr), fit(year(yr), col - 6, 21), { a: 'm', w: 750, c: hot ? V.glow : V.dim }); });
@@ -754,14 +779,14 @@ scene('decide', (g, d, w, h) => {
   const row = 330, col = w / d.asks.length; beam(g, 0, 0, w);
   d.asks.forEach((a, i) => { const x = i * col; post(g, x + 2, 24, 22, row - 24); put(g, 'rect', { x: x + 32, y: 26, width: col - 40, height: row - 26, fill: i ? V.patch : V.gold }); const c = i ? V.ink : V.navy; say(g, x + 62, 92, a.no, 24, { w: 800, c: i ? V.glow : V.navy }); say(g, x + 62, 190, a.big, fit(a.big, col - 82, 60), { w: 900, c }); tell(g, x + 62, 250, a.note, 25, col - 100, { w: 700, c }); });
   post(g, w - 24, 24, 22, row - 24); put(g, 'rect', { x: -6, y: row, width: w + 12, height: 10, fill: V.post });
-  const n = d.steps.length, sw = w / n, base = h; d.steps.forEach((s, i) => { const up = 74 + (n > 1 ? i / (n - 1) : 0) * 84, x = i * sw; put(g, 'rect', { x, y: base - up, width: sw - 3, height: up, fill: V.patch }); put(g, 'rect', { x: x - 3, y: base - up, width: sw + 3, height: 7, fill: V.post }); say(g, x + 18, base - up + 34, s.when, 19, { c: V.glow, w: 750 }); say(g, x + 18, base - up + 62, s.what, fit(s.what, sw - 24, 24), { w: 850 }); });
+  const n = d.steps.length, sw = w / n, base = h; d.steps.forEach((s, i) => { const up = 74 + (n > 1 ? i / (n - 1) : 0) * 84, x = i * sw; put(g, 'rect', { x, y: base - up, width: sw - 3, height: up, fill: V.patch }); put(g, 'rect', { x: x - 3, y: base - up, width: sw + 3, height: 7, fill: V.post }); say(g, x + 18, base - up + 34, s.when, 20, { c: V.glow, w: 750 }); say(g, x + 18, base - up + 62, s.what, fit(s.what, sw - 24, 24), { w: 850 }); });
 });
 
 scene('plan', (g, d, w, h) => {
   const left = 330, per = d.per || 4, n = d.years.length * per, k = (w - left) / n, top = 40, row = (h - top) / d.rows.length; d.years.forEach((y, i) => { say(g, left + i * per * k + 6, 24, y, 21, { w: 800 }); if (i) put(g, 'path', { d: `M${left + i * per * k} 6V${h}`, stroke: V.line, 'stroke-width': 2 }); });
   d.rows.forEach((r, i) => { const y = top + i * row, hot = r.name === d.pick, b = row - Math.min(26, row * 0.36), open = none(r.from) || none(r.to), lost = [...(open ? [WORDS.period] : []), ...r.marks.filter(m => none(m[0])).map(m => m[1])]; if (lost.length) say(g, 0, y + b / 2 + 20, `${lost.join(WORDS.comma)} ${NODATA}`, 16, { c: V.dim }); say(g, 0, y + b / 2 + (lost.length ? -2 : 8), r.name, fit(r.name, left - 16, Math.min(23, row * 0.5)), { w: 800, c: hot ? V.glow : V.ink }); put(g, 'rect', { x: left, y, width: w - left, height: b, fill: V.leaf }); if (!open) put(g, 'rect', { x: left + r.from * k, y, width: Math.max(0, Math.min(n, r.to + 1) - r.from) * k, height: b, fill: hot ? V.gold : V.light, stroke: V.ink, 'stroke-width': 2 });
     /* 같은 칸에 든 시점은 이름을 이어 한 번만 적는다 */ const spots = new Map(); r.marks.forEach(([q, t]) => none(q) || spots.set(q, spots.has(q) ? `${spots.get(q)}${WORDS.comma}${t}` : t));
-    let edge = 0; [...spots].sort((a, b) => a[0] - b[0]).forEach(([q, t]) => { const mx = left + (q + 0.5) * k, my = y + b / 2; put(g, 'path', { d: `M${mx - 26} ${my - 10}l10 10l-10 10l-10 -10z`, fill: V.navy }); /* 이름이 막대 밖으로 나가면 표시의 왼쪽에 적는다 */ const long = broad(t, 18) * 1.04, out = !open && mx - 10 + long > left + Math.min(n, r.to + 1) * k, past = out && mx - 44 - long > edge; say(g, past ? mx - 44 : mx - 10, my + 7, t, 18, { w: 800, a: past ? 'r' : 'l', c: open ? V.ink : V.navy }); edge = past ? mx : mx - 10 + long; }); });
+    let edge = 0; [...spots].sort((a, b) => a[0] - b[0]).forEach(([q, t]) => { const mx = left + (q + 0.5) * k, my = y + b / 2; put(g, 'path', { d: `M${mx - 26} ${my - 10}l10 10l-10 10l-10 -10z`, fill: V.navy }); /* 이름이 막대 밖으로 나가면 표시의 왼쪽에 적는다 */ const long = broad(t, 20) * 1.04, out = !open && mx - 10 + long > left + Math.min(n, r.to + 1) * k, past = out && mx - 44 - long > edge; say(g, past ? mx - 44 : mx - 10, my + 7, t, 20, { w: 800, a: past ? 'r' : 'l', c: open ? V.ink : V.navy }); edge = past ? mx : mx - 10 + long; }); });
 });
 /* 마지막 손질. 도형이 글자를 덮으면 글자를 위로 올리고, 선이 글자를 지나가면 바탕색 판을 깔고, 바탕과 글자색이 비슷하면 그림에 쓴 색 가운데 가장 잘 보이는 색으로 바꾼다. 문제가 없는 글자는 건드리지 않는다 */
 const settle = svg => {
@@ -1078,8 +1103,34 @@ g.setAttribute('aria-label', (title ? title + '. ' : '') + window.slWord.chart +
 });
 }
 W.addEventListener('load', function () { setTimeout(name, 0); });
-function fitTitles() {
+function lift(s, h, S, first) {
+if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+while (w.nextNode()) {
+if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+r.selectNodeContents(w.currentNode);
+var b = r.getBoundingClientRect();
+if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+}
+var up = Math.min(box(h).top - top, S.width * 0.024);
+if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+}
+function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+function hits(s, h) {
+var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+if (u && u.textContent.trim()) a.push(box(u));
+while (w.nextNode()) {
+var n = w.currentNode, p = n.parentElement;
+if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+r.selectNodeContents(n);
+var b = r.getBoundingClientRect();
+if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+}
+return false;
+}
 function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+function fitTitles() {
+var low = 1, all = [];
 slides().forEach(function (s) {
 if (s.hasAttribute('data-hd-skip')) return;
 var h = s.querySelector('[data-hd="title"]');
@@ -1088,21 +1139,29 @@ var under = [s.querySelector('[data-hd="sub"]'), s.querySelector('[data-hd="body
 return e && e.getClientRects().length && e.textContent.trim();
 })[0];
 var S = s.getBoundingClientRect(), W = S.width;
-['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
 var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
 function bad() {
 var b = box(h);
 if (b.right > S.right - pad + 2) return true;
+if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+if (b.height > first.height * 1.5 && hits(s, h)) return true;
 return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
 }
 if (!bad()) return;
 var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
 h.style.whiteSpace = 'normal';
 h.style.lineHeight = '1.2';
+h.style.setProperty('text-wrap', 'balance');
 h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+if (bad()) h.style.lineHeight = '1.14';
+if (bad()) lift(s, h, S, first);
 while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+if (k < 1) low = Math.min(low, k);
 });
+if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
 }
 function tidy() { try { fitTitles(); name(); } catch (e) {} }
 if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

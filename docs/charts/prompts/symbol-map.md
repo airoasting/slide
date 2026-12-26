@@ -71,17 +71,19 @@
 - 결과물은 내가 이 글과 데이터에 쓴 언어로 만든다. 언어를 따로 말하면 그것을 따른다. 이 안내가 한국어라는 이유로 한국어로 만들지 않는다. 내 데이터와 하고 싶은 말이 비어 있거나 한국어면 한국어로 만들고 아래 규칙은 건너뛴다.
 - 한국어가 아니면 card, 항목 이름, 단위, options의 글을 모두 그 언어로 옮기고, 필드 이름을 옮기면 encoding도 똑같이 맞추고, html의 lang(en, ja, zh-Hans 등)과 title도 바꾼다. 사람과 회사의 이름은 알려진 표기가 없으면 그대로 옮겨 적고 답변에 알린다.
 - 그리는 코드가 만드는 한글은 코드를 고치지 말고 spec 맨 앞에 words를 넣어 바꾼다. 왼쪽은 한글, 오른쪽은 옮긴 글이다. {}는 숫자나 이름이 들어가는 자리이고, 순서가 바뀌면 {1}, {2}로 적는다. 예: words: { "{}까지": "to {}", "{}이 {}보다 큼": "{1} exceeds {2}", "%p": "pp" }. 아래 말을 모두 옮겨 넣는다. 조사만 다른 말은 이름의 받침에 따라 둘 다 나오므로 모두 넣는다.
+  - + 표시는 {}곳을 감싼 원의 중심
   - {} ({}%), 중심에서 {}km
   - {}, 중심에서 {}km
   - {}건
   - 막대 길이는 {}
-  - 반경 {}km 안 {}곳
   - 반경 {}km 안 {}곳, {}
+  - 번호는 중심에서 가까운 차례, 점선은 100km마다
+  - 번호는 중심에서 가까운 차례, 점선은 {}km마다
   - 벽돌 하나가 {}
   - 빨간 {}곳이 전체의 {}%
-  - 아래로 갈수록 중심에서 멂
   - 울릉도와 독도
   - 위에서부터 북쪽
+  - 지도의 점을 중심에서 먼 만큼 아래로 돌려 내림
   - 출처
 - 이 밖에 그리는 코드 안의 따옴표에 든 한글(자료 없음, 확인 필요, 목표, 평균, 기타 등)도 내 데이터에서 나올 만하면 words에 더한다. 완성 HTML을 열어 볼 수 있으면 브라우저 콘솔의 "words에 없는 말"이 비었는지 보고, 남은 말을 더한다.
 - 시점은 2026-09나 2026-09-01처럼 적고 words에 "{}월", "{}월 {}일"을 그 언어의 표기로 넣는다. 영어는 "1월": "Jan", "1월 {}일": "Jan {}"부터 "12월": "Dec", "12월 {}일": "Dec {}"까지 달마다 따로 넣는다. "'{}.{}월"이 목록에 있으면 "'{}.1월": "Jan '{}"처럼 넣는다.
@@ -163,6 +165,20 @@ const spec = {
 
 // 2. 그리는 코드. 고치지 않고 그대로 옮긴다.
 const K = {"red":"var(--sc-red)","rose":"var(--sc-rose)","gold":"var(--sc-gold)","ink":"var(--sc-ink)","sub":"var(--sc-sub)","edge":"var(--sc-edge)","sand":"var(--sc-sand)","cross":"var(--sc-cross)","paper":"var(--sc-paper)","hatch":"url(#sc-hatch)"};
+function apart(items, low, high, room = 8) {
+  const list = items.map(p => ({ ...p })).sort((a, b) => a.x - b.x);
+  let edge = low;
+  list.forEach(p => { p.x = Math.max(p.x, edge + p.w / 2); edge = p.x + p.w / 2 + room; });
+  edge = high;
+  [...list].reverse().forEach(p => { p.x = Math.min(p.x, edge - p.w / 2); edge = p.x - p.w / 2 - room; });
+  return list;
+}
+function axisNames(names, xs, y, size = 12) {
+  names = names.map(n => wrap(n, 128, size, 500, 1)[0]);
+  const widest = Math.max(...names.map(n => textWidth(n, size, 500))) + 10, room = Math.abs((xs.at(-1) - xs[0]) / (xs.length - 1 || 1)), every = Math.max(1, Math.ceil(widest / (room || 1)));
+  let edge = Infinity;
+  return names.map((_, k) => names.length - 1 - k).filter(i => (names.length - 1 - i) % every === 0).map(i => { const half = textWidth(names[i], size, 500) / 2; if (xs[i] + half > edge - 6) return ''; edge = xs[i] - half; return text(Math.max(half, xs[i]), y, names[i], { size, at: 'middle', fill: K.sub }); }).join('');
+}
 function box(x, y, w, h, tone = 'sand', label = '') {
   if (w < 0) { x += w; w = -w; }
   if (h < 0) { y += h; h = -h; }
@@ -172,6 +188,7 @@ function box(x, y, w, h, tone = 'sand', label = '') {
 function crosses(xs, ys) {
   return `<path d="${xs.flatMap(x => ys.map(y => `M${(x - 4).toFixed(1)} ${y.toFixed(1)}h8m-4 -4v8`)).join('')}" stroke="${K.cross}" fill="none"/>`;
 }
+function day(s) { return Date.parse(String(s).length === 7 ? s + '-01' : s) / 864e5; }
 function esc(s) { const t = say(s); if (say.words && /[가-힣]/.test(t) && !say.bits?.has(t)) (say.left ??= new Set()).add(t); return t.replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m]); }
 function filled(c, fields, name, why = '') {
   const gone = c.rows.filter(r => fields.some(f => r[f] == null)), names = uniq(gone.map(r => r[name]).filter(v => v != null));
@@ -179,20 +196,43 @@ function filled(c, fields, name, why = '') {
   if (gone.length) c.key(['none', `자료 없음: ${names.length ? names.slice(0, 3).join(', ') + (names.length > 3 ? ` 외 ${names.length - 3}건` : '') : `${gone.length}건`}${why}`]);
   return c.rows.filter(r => !gone.includes(r));
 }
+function flag(x, y, s, width, { down = false, pole = 12, left = false } = {}) {
+  const w = textWidth(s, 13, 800) + 24, h = 25;
+  const turn = left ? x - w >= 0 : x + w > width;
+  const d = turn && x - w >= 0 ? -1 : 1, slide = d === 1 ? Math.max(0, x + w - width) : 0;
+  const top = down ? y + pole : y - pole - h, x0 = x - slide;
+  const tail = [[x0, top], [x0 + d * w, top], [x0 + d * (w - 7), top + h / 2], [x0 + d * w, top + h], [x0, top + h]];
+  return line(x, y, x, down ? top + h : top, K.red, 2) + `<path d="${points(tail, true)}" fill="${K.red}"/>` + text(x0 + d * (w - 5) / 2, top + h / 2, s, { size: 13, weight: 800, at: 'middle', fill: 'var(--sc-on-red)' });
+}
+function gap(v, unit = '') { return (v > 0 ? '+' : '') + num(v, unit === '%' ? '%p' : unit); }
 function hot(c, name) { return [].concat(c.o.highlight ?? []).includes(name); }
 function josa(s, a, b) { const z = String(s).replace(/\)$/, '').at(-1) ?? '', k = z.charCodeAt(0) - 44032; return s + (/[LMNR013678]/.test(z) || (k >= 0 && k < 11172 && k % 28) ? a : b); }
 function line(x1, y1, x2, y2, color = K.ink, width = 1, dash = '') {
   return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${width}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
 }
+function minus(a, b) { return a == null || b == null ? null : a - b; }
 function num(v, unit = '', digits, fixed = false) {
   if (v == null || v === '' || Number.isNaN(+v)) return '자료 없음';
   return (+v).toLocaleString('ko-KR', { maximumFractionDigits: digits ?? precision(v), minimumFractionDigits: fixed ? digits : 0 }).replace(/^-0$/, '0').replace(/^(-?)(.*)$/, (_, sign, n) => sign + (unit.includes('{}') ? unit.replace('{}', () => n) : n + unit));
+}
+function parts(c, field, name, why = '(비율에서 뺌)') {
+  if (c.rows.some(r => r[field] < 0)) throw new Error('음수가 있어 이 차트로 그릴 수 없습니다. 막대 차트나 폭포 차트를 쓰세요.');
+  const rows = filled(c, [field], name, why), words = Object.keys(rows[0]).filter(k => rows.some(r => typeof r[k] === 'string'));
+  if (!total(rows.map(r => r[field]))) throw new Error('값이 모두 0이라 비율을 나눌 수 없습니다.');
+  // 이름이 합계이고 값이 나머지의 합과 같으면 합계 행이 섞인 것이다
+  const sum = rows.find(r => words.some(k => /^(합계|소계|총계|총합|전체|계|total)$/i.test(r[k] ?? '') && [rows.filter(q => q !== r), rows.filter(q => q !== r && words.every(j => j === k || q[j] === r[j]))].some(list => list.length > 1 && Math.abs(total(list.map(q => q[field])) - r[field]) <= r[field] * .01)));
+  if (sum) throw new Error('합계 행이 섞여 있어 비율이 틀어집니다. 합계와 소계 행을 빼고 다시 넣어 주세요.');
+  return rows;
 }
 function percent(v) { return num(v, '%', [0, 50, 100].some(t => Math.abs(v - t) > 1e-9 && Math.abs(v - t) < .5) ? 1 : 0); }
 function pile(x, y, v, unit, cell, tone, label, cols) {
   const n = v / unit, k = cols ?? Math.max(1, Math.ceil(Math.sqrt(n) - 1e-9)), rows = Math.max(1, Math.ceil(n / k - 1e-9)), W = Math.min(k, Math.max(1, n)) * cell, x0 = x - W / 2, low = cols ? y : y + rows * cell / 2, edge = tone === 'red' ? K.paper : K.ink;
   const svg = Array.from({ length: Math.ceil(n - 1e-9) }, (_, i) => `<rect x="${(x0 + (i % k) * cell).toFixed(1)}" y="${(low - (Math.floor(i / k) + 1) * cell).toFixed(1)}" width="${Math.max(1.5, Math.min(1, n - i) * cell).toFixed(1)}" height="${cell.toFixed(1)}" fill="${K[tone]}" stroke="${edge}" stroke-width=".9"/>`).join('');
   return { svg: `<g${tip(label)}>${svg}</g>`, area: [x0, low - rows * cell, W, rows * cell] };
+}
+function plate(x, y, s, o = {}) {
+  const w = textWidth(s, o.size ?? 13, o.weight ?? 500) + 6, a = o.at === 'end' ? x - w + 3 : o.at === 'middle' ? x - w / 2 : x - 3;
+  return `<rect x="${a.toFixed(1)}" y="${(y - 9).toFixed(1)}" width="${w.toFixed(1)}" height="18" fill="${K.paper}" pointer-events="none"/>` + text(x, y, s, o);
 }
 function points(list, close = false) { return 'M' + list.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + (close ? 'Z' : ''); }
 function precision(v) {
@@ -203,12 +243,23 @@ function precision(v) {
   while (k < 4 && a < 1 && Math.abs(+(+v).toFixed(k) - v) > a * .05) k++;
   return k;
 }
+function ruled(at, from, to, y, h, tone, label, marks, upright = false) {
+  const a = at(from), b = at(to), lo = Math.min(a, b), hi = Math.max(a, b);
+  const body = upright ? box(y, lo, h, hi - lo, tone, label) : box(lo, y, hi - lo, h, tone, label);
+  const cut = marks.map(at).filter(p => p > lo + 3 && p < hi - 3);
+  return body + (cut.length ? `<path pointer-events="none" d="${cut.map(p => upright ? `M${y.toFixed(1)} ${p.toFixed(1)}h${h.toFixed(1)}` : `M${p.toFixed(1)} ${y.toFixed(1)}v${h.toFixed(1)}`).join('')}" stroke="${K.paper}" stroke-width="1.5" opacity=".75"/>` : '');
+}
 function ruler(x1, y1, x2, y2, s, width) {
   const band = line(x1, y1, x2, y2, K.gold, 6) + line(x1, y1, x2, y2, K.ink, 1.4);
   if (!s) return band;
   const w = textWidth(s, 12, 700) + 14, flat = Math.abs(y1 - y2) < 1;
   const x = flat ? Math.max(x1, x2) - w : Math.max(0, Math.min(width - w, x1 - w / 2)), y = flat ? y1 - 24 : Math.min(y1, y2) - 10;
   return band + `<rect x="${x.toFixed(1)}" y="${(y - (flat ? 0 : 11)).toFixed(1)}" width="${w.toFixed(1)}" height="21" fill="${K.gold}" stroke="${K.ink}"/>` + text(x + w / 2, y + (flat ? 10.5 : -.5), s, { size: 12, weight: 700, at: 'middle', fill: 'var(--sc-on-gold)' });
+}
+function runs(list, ok) {
+  const out = [[]];
+  list.forEach((v, i) => ok(v, i) ? out.at(-1).push(i) : out.push([]));
+  return out.filter(r => r.length);
 }
 function say(s) {
   s = String(s ?? '').replace(/\{\}/g, '');
@@ -230,6 +281,21 @@ function say(s) {
   return out;
 }
 function scale(a, b, from, to) { return v => from + (v - a) / (b - a || 1) * (to - from); }
+function shape(list, tone, label = '', width = 1) {
+  return `<path d="${points(list, true)}" fill="${K[tone] ?? tone}" stroke="${tone === 'red' ? K.red : K.edge}" stroke-width="${width}" stroke-linejoin="round"${tip(label)}/>`;
+}
+function shortDate(s, year = false) {
+  const m = String(s).match(/^(\d{2})(\d{2})-(\d\d)(?:-(\d\d))?$/);
+  if (!m) return year ? String(s).replace(/^\d\d(\d\d)년 ?(\d\d?)(분기|월)$/, (_, y, q, k) => `'${y}.${q}${k === '분기' ? 'Q' : ''}`) : String(s);
+  return year ? `'${m[2]}.${+m[3]}${m[4] ? `.${+m[4]}` : ''}` : `${+m[3]}월${m[4] ? ` ${+m[4]}일` : ''}`;
+}
+function skipped(c, gone, say = '비워 둠') { if (gone.length) c.key(['none', `빠진 때: ${gone.slice(0, 3).map(s => shortDate(s, true)).join(', ')}${gone.length > 3 ? ` 외 ${gone.length - 3}곳` : ''}. ${say}`]); }
+function spread(items, room, low, high) {
+  const list = [...items].sort((a, b) => a.y - b.y);
+  list.forEach((p, i) => { p.y = Math.max(p.y, i ? list[i - 1].y + room : low); });
+  for (let i = list.length - 1; i >= 0; i--) list[i].y = Math.min(list[i].y, i === list.length - 1 ? high : list[i + 1].y - room);
+  return items;
+}
 function text(x, y, s, { size = 13, weight = 500, at = 'start', fill = K.ink, halo = false } = {}) {
   const rows = Array.isArray(s) ? s : [s], step = size * 1.25;
   // 덱의 CSS(svg text { fill })가 속성을 이기므로 모양은 모두 인라인 style로 적는다
@@ -248,8 +314,36 @@ function ticks(min, max, count = 4) {
   for (let v = Math.ceil(min / step - 1e-9) * step; v <= max + step * 1e-6; v += step) out.push(+v.toFixed(10));
   return out;
 }
+function timeAxis(list) {
+  const raw = uniq(list), two = v => String(v).padStart(2, '0');
+  if (raw.length > 1 && raw.every(s => /^\d{4}-\d\d-\d\d$/.test(s))) {
+    const xs = raw.sort(), n = xs.map(day), step = Math.min(...n.slice(1).map((v, i) => v - n[i])), iso = d => new Date(d * 864e5).toISOString().slice(0, 10), rest = d => [0, 6].includes(new Date(d * 864e5).getUTCDay()), weekend = n.some(rest), many = (n.at(-1) - n[0]) / step;
+    const all = many <= 400 && n.every(v => (v - n[0]) % step === 0) ? Array.from({ length: many + 1 }, (_, i) => n[0] + i * step).filter(d => step > 1 || weekend || !rest(d) || n.includes(d)).map(iso) : xs, years = xs[0].slice(0, 4) !== xs.at(-1).slice(0, 4);
+    return { xs: all, at: i => (day(all[i]) - n[0]) / (n.at(-1) - n[0]), names: all.map(s => shortDate(s, years)), gone: all.filter(s => !xs.includes(s)) };
+  }
+  const kinds = [[/^(\d{4})-(\d\d)$/, 12, (y, q) => `${y}-${two(q)}`], [/^(\d{4})년 ?([1-4])분기$/, 4, (y, q) => `${y}년 ${q}분기`], [/^()([1-4])분기$/, 4, (y, q) => `${q}분기`], [/^(\d{4})년 ?(\d\d?)월$/, 12, (y, q) => `${y}년 ${q}월`], [/^()(\d\d?)월$/, 12, (y, q) => `${q}월`], [/^()(\d+)주차$/, 1e4, (y, q) => `${q}주차`], [/^()(\d{4})년$/, 1e4, (y, q) => `${q}년`]];
+  const kind = kinds.find(k => raw.every(s => k[0].test(s))), order = s => { const m = String(s).match(kind[0]); return m[1] * kind[1] + +m[2]; };
+  if (kind && kind[0].source.startsWith('^(\\d{4})')) raw.sort((a, b) => order(a) - order(b));
+  const n = kind ? raw.map(order) : [], step = Math.min(...n.slice(1).map((v, i) => v - n[i]));
+  if (!kind || raw.length < 2 || step < 1) return { xs: raw, at: i => i / (raw.length - 1 || 1), names: raw.map(s => shortDate(s)), gone: [] };
+  const same = raw.length > 2 && n.every(v => (v - n[0]) % step === 0) && (n.at(-1) - n[0]) / step < 400, all = same ? Array.from({ length: (n.at(-1) - n[0]) / step + 1 }, (_, i) => { const v = n[0] + i * step, y = Math.ceil(v / kind[1]) - 1; return raw[n.indexOf(v)] ?? kind[2](y, v - y * kind[1]); }) : raw;
+  const years = all[0].slice(0, 4) !== all.at(-1).slice(0, 4);
+  return { xs: all, at: i => (order(all[i]) - n[0]) / (n.at(-1) - n[0]), names: all.map(s => shortDate(s, years)), gone: all.filter(s => !raw.includes(s)) };
+}
 function tip(s) { return s ? ` data-tip="${esc(s)}"` : ''; }
+function tones(c, names) {
+  const rest = ['sand', 'hatch', 'ink', 'paper'];
+  let i = 0;
+  return Object.fromEntries(names.map(n => [n, hot(c, n) ? 'red' : rest[i++ % 4]]));
+}
 function total(list) { return list.reduce((a, b) => a + (+b || 0), 0); }
+function trail(list, color = K.edge, width = 2, dash = '') {
+  const runs = [[]];
+  for (const p of list) p[1] == null || Number.isNaN(p[1]) ? runs.push([]) : runs.at(-1).push(p);
+  return runs.filter(r => r.length).map(r => r.length === 1
+    ? `<circle cx="${r[0][0].toFixed(1)}" cy="${r[0][1].toFixed(1)}" r="${width + 1}" fill="${color}"/>`
+    : `<path d="${points(r)}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`).join('');
+}
 function uniq(list) { return [...new Set(list)]; }
 function wrap(s, width, size = 13, weight = 600, max = 2) {
   s = say(s);
@@ -282,8 +376,253 @@ function wrap(s, width, size = 13, weight = 600, max = 2) {
 }
 const ISLETS = [[130.87,37.5],[131.87,37.24]];
 const KOREA = {"서울":[[[127.12,37.55],[127.19,37.54],[127.14,37.46],[126.96,37.43],[126.79,37.55],[127.05,37.68]]],"부산":[[[128.96,35.13],[129.07,35.27],[129.2,35.16],[129,35.05]]],"대구":[[[128.74,35.85],[128.56,35.77],[128.47,35.85],[128.53,35.97],[128.69,36.01]]],"인천":[[[126.6,37.55],[126.76,37.51],[126.72,37.38],[126.61,37.38]],[[126.56,37.51],[126.44,37.42],[126.36,37.47]]],"대전":[[[127.48,36.38],[127.32,36.23],[127.22,36.46],[127.35,36.48]]],"울산":[[[129.27,35.32],[129,35.47],[129.01,35.58],[129.18,35.68],[129.46,35.61]]],"세종":[[[127.22,36.46],[127.06,36.46],[127.08,36.64],[127.25,36.65],[127.21,36.54],[127.36,36.54],[127.35,36.48]]],"경기":[[[126.97,38.21],[127.18,38.07],[127.31,38.14],[127.63,37.88],[127.54,37.61],[127.83,37.51],[127.61,37.13],[127.26,36.88],[126.96,36.91],[127.04,36.99],[126.91,36.93],[126.82,37],[126.91,37.01],[126.89,37.1],[126.75,37.05],[126.87,37.18],[126.67,37.16],[126.67,37.26],[126.87,37.27],[126.72,37.38],[126.76,37.51],[126.6,37.55],[126.53,37.77],[126.75,37.64],[126.67,37.94]],[[127.12,37.55],[127.05,37.68],[126.79,37.55],[126.96,37.43],[127.14,37.46],[127.19,37.54]],[[126.51,37.6],[126.37,37.63],[126.41,37.82],[126.52,37.77]]],"강원":[[[129.42,36.62],[129.28,36.63],[129.29,36.82],[129.1,36.92],[129.18,37.02],[128.8,37.09],[128.76,37],[128.65,37.02],[128.19,37.2],[127.61,37.13],[127.83,37.51],[127.54,37.61],[127.63,37.88],[127.31,38.14],[127.18,38.07],[126.97,38.21],[127.16,38.31],[128.11,38.32],[128.37,38.62],[128.64,38.13],[129.33,37.28],[129.43,37.06]]],"충북":[[[127.61,37.13],[128.19,37.2],[128.65,37.02],[128.43,36.79],[128.06,36.78],[128.06,36.68],[127.95,36.7],[127.79,36.57],[127.89,36.48],[127.84,36.25],[128.03,36.16],[127.88,36.01],[127.62,36.03],[127.47,36.2],[127.48,36.38],[127.35,36.48],[127.36,36.54],[127.21,36.54],[127.25,36.65],[127.34,36.77],[127.26,36.88]]],"충남":[[[126.41,36.46],[126.34,36.44],[126.34,36.6]],[[126.96,36.91],[127.26,36.88],[127.34,36.77],[127.25,36.65],[127.08,36.64],[127.06,36.46],[127.22,36.46],[127.32,36.23],[127.48,36.38],[127.47,36.2],[127.62,36.03],[127.43,35.99],[127.31,36.12],[127.11,36.06],[127.06,36.13],[126.81,36.05],[126.69,36],[126.49,36.13],[126.6,36.17],[126.5,36.42],[126.62,36.47],[126.5,36.45],[126.48,36.75],[126.42,36.61],[126.34,36.74],[126.3,36.58],[126.27,36.72],[126.18,36.67],[126.13,36.76],[126.31,36.97],[126.28,36.8],[126.36,36.79],[126.42,36.92],[126.35,37],[126.44,37],[126.48,36.84],[126.52,36.95],[126.58,36.9],[126.5,37.05],[126.63,36.91],[126.68,37],[126.8,36.96],[126.85,36.75],[126.86,36.87]]],"전북":[[[126.81,36.05],[127.06,36.13],[127.11,36.06],[127.31,36.12],[127.43,35.99],[127.62,36.03],[127.88,36.01],[127.91,35.89],[127.71,35.73],[127.62,35.28],[127.13,35.28],[127.07,35.43],[126.98,35.38],[126.89,35.46],[126.59,35.29],[126.58,35.39],[126.44,35.37],[126.49,35.53],[126.69,35.53],[126.47,35.64],[126.66,35.79],[126.78,35.76],[126.7,35.85],[126.84,35.89],[126.52,35.97]]],"경북":[[[128.65,37.02],[128.76,37],[128.8,37.09],[129.18,37.02],[129.1,36.92],[129.29,36.82],[129.28,36.63],[129.42,36.62],[129.38,36.04],[129.45,35.99],[129.56,36.08],[129.59,36.02],[129.46,35.61],[129.18,35.68],[129.01,35.58],[128.22,35.61],[128.14,35.78],[127.91,35.89],[127.88,36.01],[128.03,36.16],[127.84,36.25],[127.89,36.48],[127.79,36.57],[127.95,36.7],[128.06,36.68],[128.06,36.78],[128.43,36.79]],[[128.74,35.85],[128.69,36.01],[128.53,35.97],[128.47,35.85],[128.56,35.77]]],"경남":[[[127.62,35.28],[127.71,35.73],[127.91,35.89],[128.14,35.78],[128.22,35.61],[129.01,35.58],[129,35.47],[129.27,35.32],[129.2,35.16],[129.07,35.27],[128.96,35.13],[128.76,35.08],[128.6,35.21],[128.65,35.06],[128.48,35.1],[128.37,35.01],[128.5,35.02],[128.41,34.84],[128.34,34.95],[128.06,34.93],[128.07,35.08],[127.81,34.96]],[[128.07,34.82],[128.06,34.7],[127.89,34.71],[127.83,34.87],[127.9,34.94],[127.92,34.84]],[[128.75,34.87],[128.58,34.71],[128.6,34.84],[128.49,34.87],[128.65,34.89],[128.7,35.03]]],"제주":[[[126.95,33.48],[126.84,33.31],[126.61,33.24],[126.27,33.2],[126.16,33.3],[126.48,33.52],[126.79,33.56]]],"전남광주":[[[126.44,35.37],[126.58,35.39],[126.59,35.29],[126.89,35.46],[126.98,35.38],[127.07,35.43],[127.13,35.28],[127.62,35.28],[127.81,34.96],[127.58,34.93],[127.65,34.82],[127.78,34.85],[127.64,34.62],[127.52,34.89],[127.36,34.82],[127.5,34.59],[127.35,34.59],[127.44,34.54],[127.34,34.45],[127.13,34.54],[127.36,34.7],[127.25,34.77],[126.9,34.42],[126.78,34.59],[126.73,34.43],[126.52,34.29],[126.47,34.47],[126.54,34.56],[126.39,34.53],[126.27,34.64],[126.3,34.75],[126.38,34.6],[126.47,34.6],[126.38,34.71],[126.62,34.63],[126.36,34.75],[126.67,34.81],[126.57,34.9],[126.51,34.78],[126.37,34.79],[126.44,34.98],[126.31,34.94],[126.37,35.02],[126.25,35.12],[126.34,35.16],[126.42,35.02],[126.45,35.1],[126.31,35.23]],[[126.38,34.5],[126.21,34.36],[126.1,34.4],[126.25,34.58]]]};
-function bubble(c) {
-  const tall = c.w < 480, rows = filled(c, [c.e.x, c.e.y, c.e.size], c.e.label).sort((a, b) => b[c.e.size] - a[c.e.size]), book = tall ? roster(rows.map((q, i) => ({ n: i + 1, s: q[c.e.label], v: num(q[c.e.size]), on: hot(c, q[c.e.label]) })), c.w) : null, whole = c.h, tiny = [];
+function growth(c, { moves, ends, tone, x0, y0, w, h }) {
+  const v = moves.map(m => m.v), lo = Math.min(0, ...v), hi = Math.max(0, ...v), marks = ticks(lo, hi, 6), big = [...moves].sort((a, b) => b.v - a.v)[0], word = lo < 0 ? hi > 0 ? '늘고 준 몫' : '줄어든 몫' : '늘어난 몫', paint = m => m.on ? 'red' : tone[m.s], tip2 = m => `${m.s}|${ends[0]}에서 ${ends[1]} 사이 ${gap(m.v, c.u)}`;
+  if (c.w < 480) {
+    const left = Math.max(...moves.map(m => textWidth(m.s, 13, 700))) + 10, vw = Math.max(...moves.map(m => textWidth(gap(m.v), 13, 800))) + 10, x = scale(lo, hi || 1, x0 + left + (lo < 0 ? vw : 0), x0 + w - vw);
+    return { svg: text(x0, y0 + 9, `${ends[0]}에서 ${ends[1]} 사이 ${word}(눈금은 따로)`, { weight: 700 }) + moves.map((m, i) => { const y = y0 + 34 + i * 24; return text(x0, y, m.s, { weight: m.on ? 800 : 600 }) + (m.v ? ruled(x, 0, m.v, y - 8, 16, paint(m), tip2(m), marks) : '') + text(x(m.v) + (m.v < 0 ? -6 : 6), y, gap(m.v), { weight: 800, at: m.v < 0 ? 'end' : 'start', fill: m.on ? K.red : K.ink }); }).join('') + line(x(0), y0 + 22, x(0), y0 + 22 + moves.length * 24, K.ink, 2) };
+  }
+  const slot = w / moves.length, bw = Math.min(52, slot - 12), low = h - 30, y = scale(lo, hi || 1, low - (lo < 0 ? 20 : 0), y0 + 62), names = moves.map(m => wrap(m.s, slot - 4, 12, 700, 1)), star = moves.findIndex(m => m.on), X = i => x0 + slot * (i + .5);
+  return { svg: text(x0, y0 + 14, [`${shortDate(ends[0])}에서 ${shortDate(ends[1])} 사이`, `${word}, 눈금은 따로`], { weight: 700 }) + moves.map((m, i) => (m.v ? ruled(y, 0, m.v, X(i) - bw / 2, bw, paint(m), tip2(m), marks, true) : '') + text(X(i), y(m.v) + (m.v < 0 ? 12 : -12), gap(m.v), { size: m === big ? 16 : 13, weight: 800, at: 'middle', fill: m.on ? K.red : K.ink }) + text(X(i), h - 11, names[i], { size: 12, weight: m.on ? 800 : 600, at: 'middle' })).join('') + line(x0, y(0), x0 + w, y(0), K.ink, 2), at: star < 0 ? null : [X(star) - bw / 2, y(moves[star].v), y(0)] };
+}
+function piles(c) {
+  const { rows, e, u } = c, xs = uniq(rows.map(r => r[e.x]));
+  skipped(c, timeAxis(xs).gone, '막대에 넣지 않음');
+  parts(c, e.y, null, ', 그 막대의 합계는 확정 전');
+  const ss = uniq(rows.map(r => r[e.series])).sort((a, b) => hot(c, b) - hot(c, a)), tone = tones(c, ss), stars = ss.filter(s => hot(c, s));
+  // 강조가 둘이면 두 번째는 붉은 줄을 댄 옅은 면으로 갈라 놓는다
+  stars.slice(1).forEach(s => { tone[s] = 'rose'; });
+  const find = (x, s) => rows.find(r => r[e.x] === x && r[e.series] === s)?.[e.y] ?? null, sums = xs.map(x => total(ss.map(s => find(x, s))));
+  // grow를 켜면 처음과 마지막 사이의 변화를 계열마다 떼어 옆 자에 다시 세운다
+  const moves = c.o.grow && xs.length > 1 && ss.length > 1 ? ss.map(s => ({ s, on: hot(c, s), v: minus(find(xs.at(-1), s), find(xs[0], s)) })) : [], apart2 = moves.length > 0 && moves.length < 7 && moves.every(m => m.v != null) && moves.some(m => m.v), below = apart2 && c.w < 480, pw = apart2 && !below ? Math.min(230, Math.max(150, c.w * .3)) : 0, ph = below ? 34 + moves.length * 24 : 0, w = pw ? c.w - pw - 34 : c.w, h = c.h - ph;
+  if (below) c.room(ph + 270);
+  const y = scale(0, Math.max(...sums), h - 30, 26), gw = w / xs.length, bw = Math.min(96, gw * .6);
+  // grow를 켜면 마지막 막대에서 첫 막대보다 늘어난 몫만 빨갛게 남긴다
+  const ends = [xs[0], xs.at(-1)].map(x => find(x, ss[0])), more = c.o.grow && stars.length === 1 && hot(c, ss[0]) && xs.length > 1 ? minus(ends[1], ends[0]) : null, grown = more > 0 && y(0) - y(more) > 22;
+  if (grown || apart2) ss.filter(s => !hot(c, s)).forEach((s, k) => { tone[s] = ['hatch', 'sand', 'ink', 'paper'][k % 4]; });
+  const panel = apart2 ? growth(c, { moves, ends: [xs[0], xs.at(-1)], tone, x0: below ? 0 : w + 34, y0: below ? h + 6 : 0, w: below ? c.w : pw, h: c.h }) : null;
+  c.key(...ss.map(s => [grown && s === ss[0] ? 'rose' : tone[s], s]), grown && ['red', `${xs[0]}보다 늘어난 몫 ${gap(more, u)}`]);
+  let out = '', prev = null;
+  const tight = xs.some(x => textWidth(x, 14, 600) > gw - 4), mute = ss.filter((s, k) => k && xs.some(x => { const v = find(x, s); return v && y(0) - y(v) <= 13 && gw - bw <= textWidth(num(v), 12, 500) + 8; }));
+  if (mute.length) c.key(['note', `${mute.join(', ')} 숫자는 칸이 얇아 막대를 누르면 보임`]);
+  xs.forEach((x, i) => {
+    const bx = gw * (i + .5) - bw / 2, whole = ss.every(s => find(x, s) != null);
+    let base = 0;
+    const aside = [];
+    ss.forEach((s, k) => {
+      const v = find(x, s);
+      if (v == null) { if (!k) prev = null; return; }
+      const top = y(base + v), size = y(base) - top, share = whole && sums[i] ? `(${num(v / sums[i] * 100, '%', 0)})` : '';
+      const cut = grown && !k && i === xs.length - 1, soft = grown && !k;
+      out += box(bx, top, bw, size, soft ? 'rose' : tone[s], `${x} ${s}|${num(v, u)} ${share}`) + ((soft || tone[s] === 'rose') && size > 3 ? line(bx + 2.5, top + 1, bx + 2.5, top + size - 1, K.red, 5) : '') + (cut ? box(bx, top, bw, y(0) - y(more), 'red', `${s}|${xs[0]}보다 ${gap(more, u)}`) + text(bx + bw / 2, top + (y(0) - y(more)) / 2, [18, 14, 12].some(q => textWidth(gap(more), q, 800) < bw - 4) ? gap(more) : '', { size: [18, 14, 12].find(q => textWidth(gap(more), q, 800) < bw - 4) ?? 12, weight: 800, at: 'middle', fill: 'var(--sc-on-red)' }) + line(gw / 2 + bw / 2, y(ends[0]), bx, y(ends[0]), K.red, 1.5, '4 3') + (gw - bw > textWidth(share || num(v), 12, 800) + 11 && size > 50 && y(0) - y(more) > 26 ? line(bx - 4, top, bx - 4, y(ends[0]) - 4, K.ink, 1.4) + text(bx - 8, (top + y(ends[0])) / 2, share ? [num(v), share] : num(v), { size: share ? 12 : 13, weight: 800, at: 'end' }) : (c.key(['note', `${x} ${s} ${num(v, u)}${share && ` ${share}`}`]), '')) : '');
+      if (mute.includes(s)) {} else if (size > 20) out += text(bx + bw / 2, soft && v >= ends[0] && y(0) - y(ends[0]) > 20 ? (y(ends[0]) + y(0)) / 2 : top + size / 2, cut && y(0) - y(ends[0]) > 20 ? num(ends[0]) : k || !share ? num(v) : bw < 84 && bw > textWidth(share, 12, 800) + 6 && (soft ? y(0) - y(ends[0]) : size) > 34 ? [num(v), share] : bw < 84 ? num(v) : `${num(v)} ${share}`, { size: w < 480 && !k ? 12 : 13, weight: k ? 500 : 800, at: 'middle', fill: soft ? K.ink : tone[s] === 'red' ? 'var(--sc-on-red)' : tone[s] === 'ink' ? K.paper : K.ink, halo: tone[s] === 'hatch' });
+      else if (size > 13) out += text(bx + bw / 2, top + size / 2, num(v), { size: 12, at: 'middle', fill: tone[s] === 'red' && !soft ? 'var(--sc-on-red)' : tone[s] === 'ink' ? K.paper : K.ink, halo: tone[s] === 'hatch' });
+      else if (v && (gw - bw) > textWidth(num(v), 12, 500) + 8) aside.push({ x: bx + bw + 4, y: top + size / 2, s: num(v) });
+      if (!k) { if (prev && !grown) out += line(prev[0], prev[1], bx, top, K.red, 1.5, '4 3'); prev = [bx + bw, top]; }
+      base += v;
+    });
+    out += spread(aside, 14, 8, h - 38).map(p => text(p.x, p.y, p.s, { size: 12, halo: true })).join('');
+    out += text(bx + bw / 2, base ? y(base) - 12 : h - 44, whole ? num(base, w < 480 ? '' : u) : base ? '합계 미정' : '자료 없음', { size: whole ? 14 : 12, weight: whole ? 800 : 600, at: 'middle', fill: whole ? K.ink : K.sub }) + text(bx + bw / 2, h - 11, wrap(tight ? shortDate(x, true) : x, gw + (tight ? 3 : -2), tight ? 12 : 14, 600, 1), { size: tight ? 12 : 14, weight: 600, at: 'middle' });
+  });
+  // 떼어 낸 자리와 다시 세운 자리를 점선으로 잇는다
+  if (panel?.at && grown) { const bx = gw * (xs.length - .5) + bw / 2, [px, top, low] = panel.at; out += line(bx, y(ends[1]), px, top, K.red, 1.3, '4 3') + line(bx, y(ends[0]), px, low, K.red, 1.3, '4 3'); }
+  return out + line(0, h - 30, w, h - 30, K.ink, 2) + (panel?.svg ?? '');
+}
+function area(c) { return wedge(c) ?? layers(c); }
+function between(c, xs, find, x, y) {
+  if (!c.o.between) return '';
+  const [a, b] = c.o.between, seen = new Set(), lost = [a, b].find(s => !c.rows.some(r => r[c.e.series] === s));
+  if (lost) throw new Error(`between에 적은 계열이 data에 없습니다: ${lost}`);
+  const out = xs.slice(1).map((q, k) => {
+    const [a0, b0, a1, b1] = [find(xs[k], a), find(xs[k], b), find(q, a), find(q, b)];
+    if ([a0, b0, a1, b1].some(v => v == null)) return '';
+    const d0 = a0 - b0, d1 = a1 - b1, t = d0 * d1 < 0 ? d0 / (d0 - d1) : null, X = [x(k), x(k + 1)], note = `${shortDate(q)} ${a}과 ${b}의 차이|${gap(d1, c.u)}`, fill = (list, d) => { if (!d) return ''; const tone = d > 0 ? 'rose' : 'hatch'; seen.add(tone); return `<path d="${points(list, true)}" fill="${K[tone]}"${tip(note)}/>`; };
+    if (t == null) return fill([[X[0], y(a0)], [X[1], y(a1)], [X[1], y(b1)], [X[0], y(b0)]], d0 || d1);
+    const meet = [X[0] + (X[1] - X[0]) * t, y(a0 + (a1 - a0) * t)];
+    return fill([[X[0], y(a0)], meet, [X[0], y(b0)]], d0) + fill([meet, [X[1], y(a1)], [X[1], y(b1)]], d1);
+  }).join('');
+  c.key(seen.has('rose') && ['rose', `${a} 쪽이 높음`], seen.has('hatch') && ['hatch', `${b} 쪽이 높음`]);
+  return out;
+}
+function ladder(c, xs, find, x, y) {
+  const [a, b] = c.o.between, d = xs.map(q => minus(find(q, a), find(q, b))), room = Math.abs(x(1) - x(0)), wide = Math.min(24, room * .5), last = xs.length - 1, most = Math.max(...d.map(v => textWidth(v == null ? '' : gap(v), 13, 800))) + 6, fs = most < room ? 13 : 12, turn = d.findIndex((v, i) => i && v != null && d[i - 1] != null && v * d[i - 1] < 0), held = [];
+  // 자리가 모자라면 마지막과 순위가 뒤집힌 앞뒤를 먼저 적고, 남는 자리에 나머지를 적는다
+  uniq([last, turn, turn - 1, 0, ...d.map((_, i) => i)]).forEach(i => { if (d[i] == null) return; const q = textWidth(gap(d[i]), fs, 800) / 2; if (held.every(p => Math.abs(p.x - x(i)) > p.q + q + 1)) held.push({ i, x: x(i), q }); });
+  c.key(d.some(v => v < 0) && ['hatch', `${b}에 뒤진 폭`], d.some(v => v > 0) && ['red', `앞선 폭`], ['note', `맨 아래 숫자는 ${a}에서 ${josa(b, '을', '를')} 뺀 값`]);
+  return d.map((v, i) => {
+    if (v == null) return '';
+    const p = y(find(xs[i], a)), q = y(find(xs[i], b)), top = Math.min(p, q), tall = Math.abs(p - q), on = held.some(p => p.i === i), X = x(i);
+    return (v ? box(X - wide / 2, top, wide, tall, v > 0 ? 'red' : 'hatch', `${shortDate(xs[i])} ${a}과 ${b}의 차이|${gap(v, c.u)}`) : '') + (!on ? '' : text(X, c.h + 11, gap(v), { size: fs, weight: 800, at: 'middle', fill: v > 0 ? K.red : K.ink }));
+  }).join('');
+}
+function layers(c) {
+  parts(c, c.e.y, c.e.x, '. 그때는 비워 둠');
+  const { w, h, rows, e, u } = c, axis = timeAxis(rows.map(r => r[e.x])), xs = axis.xs, ss = uniq(rows.map(r => r[e.series])).sort((a, b) => hot(c, b) - hot(c, a)), tone = Object.assign(tones(c, ss), Object.fromEntries(ss.filter(s => hot(c, s)).slice(1).map(s => [s, 'rose']))), find = (x, s) => rows.find(r => r[e.x] === x && r[e.series] === s)?.[e.y] ?? null;
+  const whole = xs.map(x => ss.every(s => find(x, s) != null)), spans = runs(xs, (_, i) => whole[i]), sums = xs.map((x, i) => whole[i] ? total(ss.map(s => find(x, s))) : 0);
+  if (!spans.length) throw new Error('모든 계열의 값이 함께 있는 시점이 없어 쌓을 수 없습니다. 라인 차트를 쓰세요.');
+  if (xs.length < 2) throw new Error('시점이 하나뿐입니다. 구성만 견줄 때는 비율 막대나 누적 막대 차트를 쓰세요.');
+  if (axis.gone.length) c.key(['none', `빠진 때 ${axis.gone.length}곳은 비워 둠`]);
+  const yt = ticks(0, Math.max(...sums), 4), post = w < 480 ? 34 : 46, axisW = textWidth(num(yt.at(-1)), 12, 500) + 12, left = axisW, right = Math.max(...ss.map(s => textWidth(s, 14, 800))) + 18 + post, x = i => left + post + 10 + (w - left - post - 10 - right) * axis.at(i), y = scale(0, Math.max(...sums), h - 30, 24), first = spans[0][0], end = spans.at(-1).at(-1);
+  let base = xs.map(() => 0), names = [], out = yt.map(t => text(left + post + 4, y(t), num(t), { size: 12, at: 'end', fill: K.sub }) + line(left + post + 6, y(t), left + post + 10, y(t), K.edge)).join('') + axisNames(axis.names, xs.map((_, i) => x(i)), h - 11);
+  ss.forEach((s, k) => {
+    const top = base.map((b, i) => b + (whole[i] ? find(xs[i], s) : 0));
+    out += spans.map(p => { const q = p.length > 1 ? p.map(i => [x(i), i]) : [[x(p[0]) - 4, p[0]], [x(p[0]) + 4, p[0]]]; return shape([...q.map(([X, i]) => [X, y(top[i])]), ...q.map(([X, i]) => [X, y(base[i])]).reverse()], tone[s], `${s}|${shortDate(xs[p.at(-1)])} ${num(find(xs[p.at(-1)], s), u)}`); }).join('');
+    base = top;
+  });
+  if ([first, end].some(i => total(ss.map(s => Math.round(find(xs[i], s) / sums[i] * 100))) !== 100)) c.key(['note', '비중은 반올림해 합이 100%가 아닐 수 있음']);
+  // 양 끝에 100%짜리 자를 세워, 가운데의 양과 따로 비중을 잰다
+  [[first, 0], [end, x(end) + 10]].forEach(([i, X], side) => {
+    let run = 0;
+    out += text(X + post / 2, 11, [`${shortDate(xs[i])} 비중`, shortDate(xs[i])].find(s => textWidth(s, 12, 700) <= post + 10) ?? '비중', { size: 12, weight: 700, at: 'middle', fill: K.sub });
+    ss.forEach((s, k) => {
+      const v = find(xs[i], s) / sums[i], t = v * (h - 54), Y = h - 30 - run - t, on = hot(c, s) || !k; run += t;
+      out += box(X, Y, post, t, tone[s], `${shortDate(xs[i])} ${s}|${num(v * 100, '%')}`) + (on ? '' : t > 15 ? text(X + post / 2, Y + t / 2, num(v * 100, '%', 0), { size: 12, at: 'middle', fill: tone[s] === 'ink' ? K.paper : K.ink, halo: tone[s] === 'hatch' }) : '');
+      if (on) out += t > 15 ? text(X + post / 2, Y + t / 2, num(v * 100, '%', 0), { size: Math.min(t - 3, post > 40 ? 18 : 14), weight: 800, at: 'middle', fill: tone[s] === 'red' ? 'var(--sc-on-red)' : K.ink }) : plate(X + post / 2, Y - 11, num(v * 100, '%', 0), { size: 14, weight: 800, at: 'middle', fill: K.red });
+      if (side) names.push({ s, y: Y + t / 2 });
+    });
+    out += `<path pointer-events="none" d="${Array.from({ length: 9 }, (_, k) => `M${side ? X : X + post} ${(h - 30 - (h - 54) * (k + 1) / 10).toFixed(1)}h${(side ? 1 : -1) * (k === 4 ? 9 : 5)}`).join('')}" stroke="${K.ink}"/>`;
+  });
+  return out + spread(names, 20, 30, h - 36).map(p => text(x(end) + post + 16, p.y, p.s, { size: 14, weight: hot(c, p.s) ? 800 : 600, halo: true })).join('') + line(0, h - 30, post, h - 30, K.ink, 2) + line(x(first), h - 30, x(end) + post + 10, h - 30, K.ink, 2);
+}
+function lines(c) {
+  const { rows, e, u } = c, axis = timeAxis(rows.map(r => r[e.x])), xs = axis.xs, rungs = c.o.between && !c.o.bands && xs.length > 2 && xs.length <= 16 && c.o.between.every(s => rows.some(r => r[e.series] === s)), band = !rungs && c.o.between && c.h > 230 && xs.length <= 24 ? 62 : 0, w = c.w, h = c.h - band - (rungs ? 22 : 0); c = { ...c, h }; const ss = e.series ? uniq(rows.map(r => r[e.series])) : [''], find = (x, s) => rows.find(r => r[e.x] === x && (!e.series || r[e.series] === s))?.[e.y] ?? null;
+  const vals = rows.map(r => r[e.y]).filter(v => v != null);
+  const marks = [].concat(c.o.mark ?? []);
+  if (w < 480 && marks.length > 1) c.room(320);
+  if (!vals.length) throw new Error('자료 없음: 그릴 값이 하나도 없습니다.');
+  c.key((axis.gone.length || rows.some(r => r[e.y] == null)) && ['none', (l => `선이 끊긴 곳은 자료 없음(${l.slice(0, 3).join(', ')}${l.length > 3 ? ` 외 ${l.length - 3}곳` : ''})`)(axis.gone.map(s => shortDate(s, true)).concat(rows.filter(r => r[e.y] == null).map(r => `${shortDate(r[e.x], true)}${e.series ? ` ${r[e.series]}` : ''}`)))]);
+  const lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * .08 || Math.abs(hi) * .1 || 1, yt = ticks(lo < 0 ? lo - pad : Math.max(0, lo - pad), hi + pad, 4);
+  const left = Math.max(...yt.map(t => textWidth(num(t), 12, 500))) + (rungs ? 26 : 12), lastOf = s => xs.map(q => find(q, s)).findLast(v => v != null) ?? null, right = Math.max(...ss.map(s => textWidth(`${s} ${num(lastOf(s))}`.trim(), 14, 800)), 30) + 20;
+  const x = i => left + (w - left - right) * axis.at(i), y = scale(Math.min(yt[0], lo - pad), Math.max(yt.at(-1), hi + pad), h - 30, c.o.bands || marks.length > 1 ? 72 : 44);
+  if (lo > 0 && y(0) > h - 24 && (c.o.between || (hi - lo) / hi < .25)) c.key(['note', '세로축은 0부터가 아님']);
+  // 좁으면 달을 숫자만 적어 빠지는 달이 없게 한다
+  const tight = rungs && axis.names.every(s => /^\d+월$/.test(s)) && x(1) - x(0) < 34 && x(1) - x(0) > 15;
+  let out = periods(c, xs, x, left, w - right) + (rungs ? ladder(c, xs, find, x, y) : between(c, xs, find, x, y)) + crosses(xs.map((_, i) => x(i)), yt.map(y)) + yt.map(t => text(left - (rungs ? 24 : 10), y(t), num(t), { size: 12, at: 'end', fill: K.sub })).join('') + (tight ? axis.names.map((s, i) => text(x(i), h - 11, i ? s.replace('월', '') : s, { size: 12, at: 'middle', fill: K.sub })).join('') : axisNames(axis.names, xs.map((_, i) => x(i)), h - 11));
+  if (lo < 0) out += line(left, y(0), w - right, y(0), K.ink, 1.5);
+  const ends = [], others = ss.filter(s => !hot(c, s));
+  [...ss].sort((a, b) => hot(c, a) - hot(c, b)).forEach(s => {
+    const on = hot(c, s) || ss.length === 1, p = xs.map((q, i) => { const v = find(q, s); return [x(i), v == null ? null : y(v)]; }), end = p.findLastIndex(q => q[1] != null);
+    if (end < 0) { c.key(['none', `자료 없음: ${s}`]); return; }
+    ends.push({ s, end, y: p[end][1] });
+    out += trail(p, on ? K.red : K.edge, on ? 4 : 2.5, on ? '' : ['', '8 5', '2 5', '14 5 2 5'][others.indexOf(s) % 4]) + p.map(([px, py], i) => py == null ? '' : `<rect x="${(px - 5).toFixed(1)}" y="${(py - 5).toFixed(1)}" width="10" height="10" fill="${on ? K.red : K.edge}" opacity="${i === end ? 1 : 0}"${tip(`${shortDate(xs[i])} ${s}|${num(find(xs[i], s), u)}`)}/>`).join('');
+  });
+  if (e.series) uniq(ends.map(p => p.end)).forEach(k => { out += spread(ends.filter(p => p.end === k), 20, 12, h - 34).map(p => text(x(k) + (rungs ? 18 : 14), p.y, `${p.s} ${num(lastOf(p.s))}`, { size: 14, weight: hot(c, p.s) ? 800 : 600, halo: true })).join(''); });
+  // 강조한 선은 처음 값도 적어, 얼마에서 얼마로 갔는지 축을 보지 않고 읽게 한다
+  const main = ss.length === 1 ? ss[0] : ss.find(s => hot(c, s)), b0 = main == null ? -1 : xs.findIndex(q => find(q, main) != null), e0 = main == null ? -1 : xs.findLastIndex(q => find(q, main) != null);
+  const first = [];
+  if (rungs && b0 >= 0 && b0 < e0) { const v0 = find(xs[b0], main), tw = textWidth(num(v0), 14, 800), side = Math.min(24, (x(1) - x(0)) * .5) / 2 + 5, high = main !== c.o.between[0]; if (!high && x(1) - x(0) > tw + side * 2 && y(v0) - y(find(xs[1], main) ?? v0) < 14) { out += text(x(b0) + side, y(v0) - 19, num(v0), { size: 14, weight: 800, fill: K.red, halo: true }); first.push([x(b0) + side, y(v0) - 28, x(b0) + side + tw, y(v0) - 10]); } else c.key(['note', `${main} 첫 값 ${num(v0, u)}`]); }
+  else if (b0 >= 0 && b0 < e0) { const v0 = find(xs[b0], main), next = xs.slice(b0 + 1).map(q => find(q, main)).find(v => v != null), near = d => ss.some(s => { const v = s === main ? null : find(xs[b0], s); return v != null && (y(v0) - y(v)) * d > 0 && Math.abs(y(v0) - y(v)) < 34; }), rise = y(v0) - y(next) > 6, up = rise ? near(-1) && !near(1) : !near(1), Y0 = y(v0) + (up ? -16 : 17); first.push([x(b0) + 5, Y0 - 9, x(b0) + 5 + textWidth(num(v0), 14, 800), Y0 + 9]); out += text(x(b0) + 5, y(v0) + (up ? -16 : 17), num(v0), { size: 14, weight: 800, fill: K.red, halo: true }); }
+  if (ss.length === 1 && e0 >= 0 && !e.series) out += text(x(e0) + 12, y(find(xs[e0], main)), num(find(xs[e0], main)), { size: 14, weight: 800, fill: K.red, halo: true });
+  if (band) {
+    const [a, b] = c.o.between, d = xs.map(q => minus(find(q, a), find(q, b))), room = xs.length > 1 ? x(1) - x(0) : 60, most = Math.max(...d.map(v => Math.abs(v ?? 0))) || 1, full = room > Math.max(...d.map(v => textWidth(v == null ? '' : gap(v), 12, 800))) + 5, mid = h + 30, amp = 14;
+    // 차이의 크기를 달마다 위아래로 세워, 언제 뒤집혔고 얼마나 벌어졌는지 읽는다
+    out += line(left - 4, mid, w - right + 6, mid, K.ink, 1.4) + d.map((v, i) => v == null ? '' : box(x(i) - Math.min(16, room * .3), v > 0 ? mid - amp * v / most : mid, Math.min(32, room * .6), amp * Math.abs(v) / most, v > 0 ? 'red' : 'hatch', `${shortDate(xs[i])} 차이|${gap(v, u)}`) + (full || i === 0 || i === xs.length - 1 ? text(x(i), v > 0 ? mid - amp * v / most - 9 : mid + amp * Math.abs(v) / most + 9, gap(v), { size: 12, weight: 800, at: 'middle', fill: v > 0 ? K.red : K.ink }) : '')).join('');
+    c.key(['note', `맨 아래는 ${a}에서 ${josa(b, '을', '를')} 뺀 값`]);
+  }
+  // 깃발이 여럿이면 앞의 깃발과 겹치지 않는 높이와 방향을 찾고, 자리가 없으면 범례에 적는다
+  const spots = marks.map(m => ({ m, i: xs.indexOf(m.x), v: find(m.x, m.series ?? ss.find(s => hot(c, s)) ?? ss[0]) })), miss = spots.filter(p => p.i < 0 || p.v == null), put = [], W = w - right;
+  if (miss.length) c.key(['note', `값이 없어 깃발을 못 꽂은 시점: ${miss.map(p => `${p.m.x} ${p.m.label ?? ''}`.trim()).join(', ')}`]);
+  // 깃발이 선을 덮지 않도록 위아래와 좌우를 바꿔 가며 가장 빈 자리를 고른다
+  const way = ss.flatMap(s => { const p = xs.map((q, i) => [x(i), find(q, s)]); return p.flatMap(([a, v], i) => { const [b, z] = p[i + 1] ?? []; return v == null || z == null ? [] : Array.from({ length: 13 }, (_, k) => [a + (b - a) * k / 12, y(v) + (y(z) - y(v)) * k / 12]); }); });
+  return out + spots.filter(p => !miss.includes(p)).sort((a, b) => a.i - b.i).map(({ m, i, v }) => {
+    const X = x(i), Y = y(v), tw = textWidth(m.label, 13, 800) + 24, hit = (a, b) => a[0] < b[2] + 3 && a[2] > b[0] - 3 && a[1] < b[3] + 3 && a[3] > b[1] - 3;
+    const area = ({ left, pole, down }) => { const l = left ? X >= tw : X + tw > W && X >= tw, a = l ? X - tw : Math.min(X, W - tw), t = down ? Y + pole : Y - pole - 25; return [a, t, a + tw, t + 25]; };
+    const all = [16, 7, 30, 46, 62, 80].flatMap(pole => [false, true].flatMap(down => [true, false].map(left => ({ left, pole, down })))).filter(s => { const b = area(s); return b[0] >= 0 && b[1] >= (c.o.bands ? 26 : 0) && b[3] < h - 32 && put.every(q => !hit(b, q) && !hit([X, Math.min(Y, b[1]), X, Math.max(Y, b[3])], q)); });
+    const cost = s => { const b = area(s); return way.filter(([a, t]) => a > b[0] - 2 && a < b[2] + 2 && t > b[1] - 4 && t < b[3] + 4).length * 10 + (first.some(q => hit(b, q)) ? 400 : 0) + (s.down ? 8 : 0) + (s.left ? 0 : 3) + s.pole * .3; }, seat = all.sort((a, b) => cost(a) - cost(b))[0];
+    if (!seat) { c.key(['note', `${shortDate(m.x)}: ${m.label}`]); return ''; }
+    put.push(area(seat), [X - 1, Math.min(Y, area(seat)[1]), X + 1, Math.max(Y, area(seat)[3])]);
+    return flag(X, Y, m.label, W, seat);
+  }).join('');
+}
+function periods(c, xs, x, left, end) {
+  return (c.o.bands ?? []).map((b, n) => {
+    const i = b.from == null ? 0 : xs.indexOf(b.from), j = b.to == null ? xs.length - 1 : xs.indexOf(b.to);
+    if (i < 0 || j < 0) throw new Error(`bands에 적은 시점이 data에 없습니다: ${i < 0 ? b.from : b.to}`);
+    const a = x(i), z = x(j), tw = textWidth(b.label, 13, 700);
+    return `<rect x="${a.toFixed(1)}" y="22" width="${Math.max(2, z - a).toFixed(1)}" height="${(c.h - 52).toFixed(1)}" fill="${K.sand}" opacity="${n % 2 ? .9 : .45}"/>` + (b.from == null ? '' : line(a, 22, a, c.h - 30, K.ink, 1.5, '5 4')) + (b.to == null ? '' : line(z, 22, z, c.h - 30, K.ink, 1.5, '5 4')) + text(Math.max(0, Math.min(a, end - tw)), 10, b.label, { weight: 700 });
+  }).join('');
+}
+function wedge(c) {
+  const { w, h, rows, e, u } = c, axis = timeAxis(rows.map(r => r[e.x])), xs = axis.xs, n = xs.length, names = uniq(rows.map(r => r[e.series])), star = names.filter(s => hot(c, s)), find = (x, s) => rows.find(r => r[e.x] === x && r[e.series] === s)?.[e.y] ?? null, small = w < 480;
+  if (star.length !== 1 || names.length < 2 || names.length > 5 || n < 4 || n > 16 || axis.gone.length || rows.some(r => !(r[e.y] >= 0) || r[e.y] == null) || xs.some(x => names.some(s => find(x, s) == null))) return null;
+  const sums = xs.map(x => total(names.map(s => find(x, s)))); if (sums.some(v => !v)) return null;
+  const rate = (i, s) => find(xs[i], s) / sums[i], others = names.filter(s => s !== star[0]).sort((a, b) => rate(n - 1, b) - rate(n - 1, a)), order = [others[0], star[0], ...others.slice(1)], first = rate(0, star[0]), last = rate(n - 1, star[0]), top = small ? 38 : 34, rh = (h - top) / n;
+  if (small) c.room(top + n * 24);
+  if (last < first * 1.3 || last < .12 || last > .8 || rh < (small ? 15 : 17)) return null;
+  const lw = Math.max(...axis.names.map(s => textWidth(s, 13, 700))) + 10, sumsText = sums.map(v => num(v)), head = small ? '전체' : `전체(${u.trim() || e.y})`, rw = Math.max(textWidth(head, 12, 700), ...sumsText.map(s => textWidth(s, 13, 600))) + 12, X = v => lw + (w - lw - rw) * v, air = Math.min(4, rh * .14), tone = Object.fromEntries([[star[0], 'red'], ...others.map((s, i) => [s, ['sand', 'hatch', 'ink', 'paper'][i]])]);
+  const edge = (i, j) => total(order.slice(0, j).map(s => rate(i, s))), mid = (i, k, j) => (edge(i, j) + edge(Math.max(0, Math.min(n - 1, k)), j)) / 2, pct = v => num(v * 100, '%', 0);
+  if ([0, n - 1].some(i => total(order.map(s => Math.round(rate(i, s) * 100))) !== 100)) c.key(['note', '비중은 반올림해 합이 100%가 아닐 수 있음']);
+  c.key(['note', '널 한 줄이 한 시점의 100%']);
+  let out = text(w, top - 12, head, { size: 12, weight: 700, at: 'end', fill: K.sub }) + apart(order.map((s, j) => { const l = wrap(s, small ? 58 : 130, small ? 12 : 14, 800, 2); return { s, l, x: X((edge(0, j) + edge(0, j + 1)) / 2), w: Math.max(...l.map(q => textWidth(q, small ? 12 : 14, 800))) }; }), lw, w - rw + 4, 6).map(p => text(p.x, top - 12 - (p.l.length - 1) * 7.5, p.l, { size: small ? 12 : 14, weight: 800, at: 'middle', fill: p.s === star[0] ? K.red : K.ink })).join('');
+  xs.forEach((x, i) => {
+    const y = top + rh * i, y1 = y + rh - air, m = (y + y1) / 2, ends = i === 0 || i === n - 1;
+    order.forEach((s, j) => {
+      const v = rate(i, s); if (!v) return;
+      const side = k => [[X(mid(i, i - 1, k)), y], [X(edge(i, k)), m], [X(mid(i, i + 1, k)), y1]], on = s === star[0], cx = X((edge(i, j) + edge(i, j + 1)) / 2), t = tone[s], say = pct(v), fs = (on ? ends ? [Math.min(20, rh - 4), 14, 13] : [13] : [12]).find(q => textWidth(say, q, 800) + (small ? 1 : 3) < v * (w - lw - rw)) ?? 12;
+      out += shape([...side(j), ...side(j + 1).reverse()], t, `${axis.names[i]} ${s}|${num(find(x, s), u)} (${say})`) + ((on || ends) && textWidth(say, fs, 800) + (small ? 0 : 3) < v * (w - lw - rw) ? text(cx, m, say, { size: fs, weight: on ? 800 : 600, at: 'middle', fill: on ? 'var(--sc-on-red)' : t === 'ink' ? K.paper : K.ink, halo: t === 'hatch' }) : '');
+    });
+    out += text(0, m, axis.names[i], { weight: ends ? 800 : 500, fill: ends ? K.ink : K.sub }) + text(w, m, sumsText[i], { weight: ends ? 800 : 500, at: 'end', fill: ends ? K.ink : K.sub });
+  });
+  return out;
+}
+function bubble(c) { return lots(c) ?? grid(c); }
+function compass(c) {
+  const { w, h, e, u } = c, small = w < 480, rows = c.rows.filter(r => r[e.size] > 0), picks = rows.filter(r => hot(c, r[e.label]));
+  inKorea(c.rows.map(r => [r[e.label], r[e.lon], r[e.lat]]));
+  if (rows.length !== c.rows.length || rows.length > 12 || picks.length < 2 || picks.length > 6 || picks.length === rows.length) return null;
+  if (small) c.room(290);
+  const head = small ? 50 : 0, mw = small ? w * .46 : Math.min(w * .44, h * .661), mh = Math.min(h - head, mw / .661), map = korea(mw, mh), k = map.at(127, 36)[1] - map.at(127, 37)[1], off = head + (small ? 14 : (h - mh) / 2), at = r => { const [a, b] = map.at(r[e.lon], r[e.lat]); return [a, b + off]; }, pts = picks.map(at), far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+  // 두 점이나 세 점이 정하는 원 가운데 결론 거점을 모두 품는 가장 작은 원
+  const rounds = pts.flatMap((p, i) => pts.slice(i + 1).flatMap((q, j) => [[(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], ...pts.slice(i + j + 2).map(s => { const d = 2 * (p[0] * (q[1] - s[1]) + q[0] * (s[1] - p[1]) + s[0] * (p[1] - q[1])), g = z => z[0] ** 2 + z[1] ** 2; return d ? [(g(p) * (q[1] - s[1]) + g(q) * (s[1] - p[1]) + g(s) * (p[1] - q[1])) / d, (g(p) * (s[0] - q[0]) + g(q) * (p[0] - s[0]) + g(s) * (q[0] - p[0])) / d] : null; })])).filter(Boolean), [cx, cy] = rounds.map(z => [z, Math.max(...pts.map(p => far(z, p)))]).sort((a, b) => a[1] - b[1])[0][0], R = Math.max(...pts.map(p => far([cx, cy], p))), km = px => px / k * 111.2;
+  const list = rows.map(r => { const p = at(r); return { r, p, d: far([cx, cy], p), v: r[e.size], on: picks.includes(r), n: r[e.label] }; }).sort((a, b) => b.on - a.on || (a.on ? b.v - a.v : a.d - b.d)), all = total(list.map(q => q.v)), near = list.filter(q => !q.on), last = list.at(-1);
+  if (km(R) > 130 || near.some(q => q.d <= R) || last.d < R * 1.6) return null;
+  // 막대의 길이가 양이고 높낮이는 거리다. 결론 거점은 원 높이에서 한 줄로 잇는다
+  const X0 = mw + (small ? 12 : 34), sw = w - X0 - 2, thick = small ? 26 : 44, T = 15, top = cy + thick / 2 + 8 + T / 2, most = total(picks.map(r => r[e.size])), long = v => v / most * sw, km2 = q => `(${num(km(q.d), 'km', 0)})`, plain = q => `${q.n} ${num(q.v, u)}`, tight = small && near.every(q => long(q.v) + 6 + textWidth(`${q.n} ${num(q.v)}${km2(q)}`, 12, 700) < sw), say = q => tight ? `${q.n} ${num(q.v)}${km2(q)}` : plain(q);
+  if (sw < 100 || near.some(q => long(q.v) + 6 + textWidth(say(q), tight ? 12 : 13, 700) > sw)) return null;
+  let edge = top - T - 5; if (small) near.forEach((q, i) => { q.y = top + 4 + i * Math.min(26, (h - top - T / 2 - 5) / Math.max(1, near.length - 1)); }); else near.forEach(q => { q.y = Math.max(cy + q.d, edge + T + 5); edge = q.y; });
+  edge = h - T / 2 - 1; if (!small) [...near].reverse().forEach(q => { q.y = Math.min(q.y, edge); edge = q.y - T - 5; });
+  if (near[0].y < top - 1) return null;
+  const ring = d => `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${d.toFixed(1)}" fill="none" stroke="${K.cross}" stroke-width="1" stroke-dasharray="2 4"/>`, hundreds = [100, 200, 300, 400].map(q => q / 111.2 * k).filter(d => d > R * 1.3 && d < last.d + 8);
+  let out = `<g transform="translate(0 ${off.toFixed(1)})">${map.clear(cy - off).replaceAll(`fill="${K.sand}"`, `fill="${K.cross}" fill-opacity=".6"`)}</g>` + `<svg x="0" y="${head}" width="${(mw + 4).toFixed(1)}" height="${(h - head).toFixed(1)}" viewBox="0 ${head} ${(mw + 4).toFixed(1)} ${(h - head).toFixed(1)}" style="overflow:hidden">${hundreds.map(ring).join('')}</svg>`;
+  if (!small) out += near.map(q => `<path d="M${q.p.map(v => v.toFixed(1)).join(' ')}A${q.d.toFixed(1)} ${q.d.toFixed(1)} 0 0 ${q.p[0] > cx ? 1 : 0} ${cx.toFixed(1)} ${(cy + q.d).toFixed(1)}H${(X0 - (small ? 10 : 24)).toFixed(1)}L${X0.toFixed(1)} ${q.y.toFixed(1)}" fill="none" stroke="${K.edge}" stroke-width="1"/>`).join('') + line(cx, cy, cx, cy + last.d, K.edge, 1.2);
+  out += `<path d="M${cx.toFixed(1)} ${cy.toFixed(1)}H${X0.toFixed(1)}" stroke="${K.red}" stroke-width="1.8"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${R.toFixed(1)}" fill="${K.rose}" fill-opacity=".75" stroke="${K.red}" stroke-width="2.4"/>`;
+  out += list.map(q => `<circle cx="${q.p[0].toFixed(1)}" cy="${q.p[1].toFixed(1)}" r="${q.on ? 4.5 : 3.8}" fill="${q.on ? K.red : K.ink}" stroke="${K.paper}" stroke-width="1.3"${tip(`${q.n}|${num(q.v, u)}, 중심에서 ${num(km(q.d), 'km', 0)}`)}/>`).join('');
+  if (small) { const spots = near.map((q, i) => ({ i, a: q.p[0], b: q.p[1] })); for (let t = 0; t < 40; t++) spots.forEach((p, i) => { const push = (a, b, room) => { const dx = p.a - a, dy = p.b - b, l = Math.hypot(dx, dy) || 1; if (l < room) { p.a += dx / l * (room - l) / 2; p.b += (dy || 1) / l * (room - l) / 2; } }; spots.forEach((o, j) => { if (j !== i) push(o.a, o.b, 18); }); push(cx, cy, R + 11); p.a = Math.max(9, Math.min(X0 - 24, p.a)); p.b = Math.min(h - 9, p.b); }); out += [...spots.map(p => [p.a, p.b, p.i]), ...near.map((q, i) => [X0 - 11, q.y, i])].map(([a, b, i]) => `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="8.5" fill="${K.ink}" stroke="${K.paper}" stroke-width="1.2"/>` + text(a, b, String(i + 1), { size: 12, weight: 800, at: 'middle', fill: K.paper })).join(''); }
+  out += line(cx - 5, cy, cx + 5, cy, K.ink, 2) + line(cx, cy - 5, cx, cy + 5, K.ink, 2);
+  // 거리 글자는 저마다 제 원 위에 놓는다. 점이나 호에 닿으면 뺀다
+  out += hundreds.map(d => { const s = num(km(d), 'km', 0); if (small) return ''; const lx = cx - 5 - textWidth(s, 12, 500); const free = cy + d < h - 6 && near.every(q => Math.abs(q.d - d) > 12 && !(q.p[0] < cx + 50 && q.p[0] > cx - 6 && Math.abs(q.p[1] - cy - d) < 13)); return lx < 0 && free ? text(cx + 5, cy + d, s, { size: 12, fill: K.sub, halo: true }) : lx < 0 || cy + d > h - 6 || near.some(q => (q.p[0] < cx && Math.abs(q.d - d) < 13) || (q.p[0] > lx - 6 && q.p[0] < cx + 4 && Math.abs(q.p[1] - cy - d) < 13)) ? '' : text(cx - 5, cy + d, s, { size: 12, at: 'end', fill: K.sub, halo: true }); }).join('');
+  let run = X0; const join = list.filter(q => q.on).map(q => { q.x = run; q.w = long(q.v); run += q.w; return q; }), y0 = cy - thick / 2, share = most / all, title = `반경 ${num(km(R), 'km', 0)} 안 ${picks.length}곳`, roomy = join.every(q => textWidth(q.n, 13, 800) < q.w - 4);
+  out += join.map(q => box(q.x, y0, q.w, thick, 'red', `${q.n}|${num(q.v, u)} (${percent(q.v / all * 100)})`)).join('') + join.slice(1).map(q => line(q.x, y0, q.x, y0 + thick, K.paper, 1.4)).join('');
+  if (roomy) out += join.map(q => text(q.x + q.w / 2, cy, !small && thick > 38 && textWidth(num(q.v, u), 13, 800) < q.w - 4 ? [q.n, num(q.v, u)] : q.n, { size: 13, weight: 800, at: 'middle', fill: 'var(--sc-on-red)' })).join('');
+  out += near.map(q => box(X0, q.y - T / 2, long(q.v), T, 'sand', `${q.n}|${num(q.v, u)} (${percent(q.v / all * 100)}), 중심에서 ${num(km(q.d), 'km', 0)}`) + text(X0 + long(q.v) + 6, q.y, say(q), { size: tight ? 12 : 13, weight: 700 }) + (s => near.every(z => long(z.v) + 14 + textWidth(say(z), 13, 700) + textWidth(num(km(z.d), 'km', 0), 12, 500) < sw) ? text(w, q.y, s, { size: 12, at: 'end', fill: K.sub }) : '')(num(km(q.d), 'km', 0))).join('') + line(X0, y0, X0, near.at(-1).y + T / 2, K.ink, 1.6);
+  const big = small ? 26 : Math.max(22, Math.min(38, y0 - 4)), pc = percent(share * 100), pw = textWidth(pc, big, 800);
+  if (y0 - big < (small ? head - 14 : 0)) return null;
+  c.key(['note', `막대 길이는 ${e.size}`], ['note', small ? '번호는 중심에서 가까운 차례, 점선은 100km마다' : '지도의 점을 중심에서 먼 만큼 아래로 돌려 내림'], ['note', `+ 표시는 ${picks.length}곳을 감싼 원의 중심`]);
+  const rest = `${title}, ${num(most, u)}`, fits = pw + 10 + textWidth(rest, 14, 800) < sw;
+  out += text(X0, y0 - 6 - big * .5, pc, { size: big, weight: 800, fill: K.red });
+  return out + (small ? text(0, 10, wrap(rest, w, 14, 800, 1), { size: 14, weight: 800, fill: K.red }) + text(0, 30, wrap(join.map(q => `${q.n} ${num(q.v)}`).join(', '), w, 13, 700, 1), { size: 13, weight: 700 }) : fits ? text(X0 + pw + 10, y0 - 14, rest, { size: 14, weight: 800 }) : '');
+}
+function drawnOut(c) {
+  const { w, h, e, u } = c, small = w < 480;
+  inKorea(c.rows.map(r => [r[e.label], r[e.lon], r[e.lat]]));
+  if (c.rows.length > 24 || c.rows.some(r => r[e.size] < 0)) return null;
+  const rows = [...c.rows].sort((a, b) => b[e.lat] - a[e.lat] || a[e.lon] - b[e.lon]), picks = rows.filter(r => hot(c, r[e.label])), every = total(rows.map(r => r[e.size])), top = Math.max(...rows.map(r => r[e.size] ?? 0)), say = r => r[e.size] == null ? '자료 없음' : num(r[e.size], u);
+  if (!top) return null;
+  c.room(26 + rows.length * (small ? 40 : 21));
+  const share = picks.length && picks.length < rows.length ? total(picks.map(r => r[e.size])) / every * 100 : 0, head = share ? 28 : 4, step = (h - head) / rows.length;
+  if (step < (small ? 34 : 19)) return null;
+  const mw = small ? w * .36 : Math.min(w * .36, h * .662), map = korea(mw, Math.min(h - (small ? 40 : 0), mw / .661)), x0 = mw + (small ? 18 : 34), nw = small ? 0 : Math.min(110, Math.max(...rows.map(r => textWidth(r[e.label], 14, 800))) + 12), xb = x0 + nw, vw = Math.max(...rows.map(r => textWidth(say(r), 14, 800))) + 10, t = ticks(0, top, small ? 12 : 20), unit = t[1] - t[0], long = w - xb - (small ? 0 : vw), cell = Math.min(long / (top / unit), 18), bh = Math.min(small ? 12 : 18, step * .56), dy = (h - Math.min(h, mw / .661)) / 2;
+  if (long < 60 || rows.some(r => textWidth(r[e.label], 14, 800) > (small ? w - x0 - vw : nw))) return null;
+  c.key(['sand', `벽돌 하나가 ${num(unit, u)}`], ['note', '위에서부터 북쪽']);
+  const spot = rows.map((r, i) => { const [x, y] = map.at(r[e.lon], r[e.lat]); return { r, x, y: y + dy, Y: head + step * (i + .5) + (small ? 8 : 0), on: hot(c, r[e.label]) }; });
+  const lead = p => `<path d="${points([[p.x, p.y], [mw + 4, p.Y], [x0 - 5, p.Y]])}" fill="none" stroke="${p.on ? K.red : K.edge}" stroke-width="${p.on ? 2 : 1.2}" pointer-events="none"/>`;
+  return `<g transform="translate(0 ${dy.toFixed(1)})">${map.svg.replaceAll(`fill="${K.sand}"`, `fill="${K.cross}" fill-opacity=".55"`)}</g>` + spot.filter(p => !p.on).map(lead).join('') + spot.filter(p => p.on).map(lead).join('')
+    + spot.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.on ? 5 : 3.5}" fill="${p.on ? K.red : K.ink}" stroke="${K.paper}" stroke-width="1.5"/>`).join('')
+    + (share ? text(x0, 9, wrap(`${picks.length > 1 ? `빨간 ${picks.length}곳이` : josa(picks[0][e.label], '이', '가')} 전체의 ${percent(share)}`, w - x0, 15, 800, 1), { size: 15, weight: 800, fill: K.red }) : '')
+    + spot.map(({ r, Y, on }) => { const n = (r[e.size] ?? 0) / unit, y = Y - bh / 2; return `<g${tip(`${r[e.label]}|${say(r)}`)}>` + Array.from({ length: Math.ceil(n - 1e-9) }, (_, i) => `<rect x="${(xb + cell * i).toFixed(1)}" y="${y.toFixed(1)}" width="${(Math.min(1, n - i) * cell).toFixed(1)}" height="${bh.toFixed(1)}" fill="${on ? K.red : K.sand}" stroke="${on ? K.paper : K.edge}"/>`).join('') + '</g>' + (small ? text(x0, Y - 17, r[e.label], { size: 14, weight: on ? 800 : 700 }) + text(w, Y - 17, say(r), { size: 14, weight: on ? 800 : 500, at: 'end' }) : text(x0, Y, r[e.label], { size: 14, weight: on ? 800 : 700, fill: on ? K.red : K.ink }) + text(xb + n * cell + 8, Y, say(r), { size: 14, weight: on ? 800 : 600 })); }).join('');
+}
+function grid(c) {
+  const tall = c.w < 480, rows = filled(c, [c.e.x, c.e.y, c.e.size], c.e.label).sort((a, b) => b[c.e.size] - a[c.e.size]), book = tall ? roster(rows.map((q, i) => ({ n: i + 1, s: q[c.e.label], v: [num(q[c.e.size]), num(q[c.e.x], c.o.xUnit ?? ''), num(q[c.e.y], c.o.yUnit ?? '')].join(' / '), on: hot(c, q[c.e.label]) })), c.w) : null, whole = c.h, tiny = [];
   // 좁은 화면에서는 더미에 번호만 달고 이름과 크기는 아래 목록에 적는다
   if (book) { c.room(book.h + 250); c = { ...c, h: c.h - Math.min(book.h, c.h * .5) }; }
   const { w, h, e, u, o } = c, top = rows[0][e.size];
@@ -292,7 +631,7 @@ function bubble(c) {
     // 더미는 넓이가 크기인 정사각형이다. 모눈 한 칸이 단위 하나다
     pile = (X, Y, v, one, side, kind, title) => { const s = Math.max(3, side * Math.sqrt(v / one)), a = X - s / 2, b = Y - s / 2, steps = Array.from({ length: Math.ceil(s / side - .02) - 1 }, (_, i) => side * (i + 1)); return { area: [a, b, s, s], svg: box(a, b, s, s, kind, title) + steps.map(d => line(a, b + s - d, a + s, b + s - d, kind === 'red' ? K.paper : K.edge, .8) + line(a + d, b, a + d, b + s, kind === 'red' ? K.paper : K.edge, .8)).join('') }; },
     fit = k => rows.map(q => pile(x(q[e.x]), y(q[e.y]), q[e.size], unit, base * k, 'sand', '').area), clash = l => l.some((a, i) => l.some((b, j) => j > i && a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3])), cell = base * ([1, .9, .8, .7, .6].find(k => !clash(fit(k))) ?? .8), xu = o.xUnit ?? '', yu = o.yUnit ?? '', below = rows.some(q => q[e.x] < 0);
-  c.key(['sand', `모눈 한 칸이 ${e.size} ${num(unit, u)}`], tall && ['note', `이름 옆 숫자는 ${e.size}(${u.trim()})`]);
+  c.key(['sand', `모눈 한 칸이 ${e.size} ${num(unit, u)}`], tall && ['note', `이름 옆은 ${e.size}(${u.trim()}) / ${e.x} / ${e.y}`]);
   let out = (below ? `<rect x="46" y="24" width="${(Math.min(w, x(0)) - 46).toFixed(1)}" height="${h - 68}" fill="${K.hatch}" opacity=".45"/>` : '') + svg, names = '';
   if (below && x(0) <= w) out += ruler(x(0), 24, x(0), h - 44, `${c.e.x} 0`, w);
   // 겹치는 더미는 빈 자리로 조금 밀고, 제자리를 점으로 이어 둔다
@@ -324,59 +663,6 @@ function bubble(c) {
   if (tiny.length) c.key(['note', `번호로 적은 곳: ${tiny.slice(0, 8).join(', ')}${tiny.length > 8 ? ` 외 ${tiny.length - 8}곳` : ''}`]);
   return out + rows.map((q, i) => [hot(c, q[e.label]), piles[i].svg]).sort((a, b) => a[0] - b[0]).map(p => p[1]).join('') + pins + names + (book ? book.draw(whole - book.h) : '');
 }
-function compass(c) {
-  const { w, h, e, u } = c, small = w < 480, rows = c.rows.filter(r => r[e.size] > 0), picks = rows.filter(r => hot(c, r[e.label]));
-  inKorea(c.rows.map(r => [r[e.label], r[e.lon], r[e.lat]]));
-  if (rows.length !== c.rows.length || rows.length > 12 || picks.length < 2 || picks.length > 6 || picks.length === rows.length) return null;
-  if (small) c.room(330);
-  const head = small ? 30 : 0, mw = small ? w * .54 : Math.min(w * .44, h * .661), mh = Math.min(h - head, mw / .661), map = korea(mw, mh), k = map.at(127, 36)[1] - map.at(127, 37)[1], off = head + (small ? 14 : (h - mh) / 2), at = r => { const [a, b] = map.at(r[e.lon], r[e.lat]); return [a, b + off]; }, pts = picks.map(at), far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
-  // 두 점이나 세 점이 정하는 원 가운데 결론 거점을 모두 품는 가장 작은 원
-  const rounds = pts.flatMap((p, i) => pts.slice(i + 1).flatMap((q, j) => [[(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], ...pts.slice(i + j + 2).map(s => { const d = 2 * (p[0] * (q[1] - s[1]) + q[0] * (s[1] - p[1]) + s[0] * (p[1] - q[1])), g = z => z[0] ** 2 + z[1] ** 2; return d ? [(g(p) * (q[1] - s[1]) + g(q) * (s[1] - p[1]) + g(s) * (p[1] - q[1])) / d, (g(p) * (s[0] - q[0]) + g(q) * (p[0] - s[0]) + g(s) * (q[0] - p[0])) / d] : null; })])).filter(Boolean), [cx, cy] = rounds.map(z => [z, Math.max(...pts.map(p => far(z, p)))]).sort((a, b) => a[1] - b[1])[0][0], R = Math.max(...pts.map(p => far([cx, cy], p))), km = px => px / k * 111.2;
-  const list = rows.map(r => { const p = at(r); return { r, p, d: far([cx, cy], p), v: r[e.size], on: picks.includes(r), n: r[e.label] }; }).sort((a, b) => b.on - a.on || a.d - b.d), all = total(list.map(q => q.v)), near = list.filter(q => !q.on), last = list.at(-1);
-  if (km(R) > 130 || near.some(q => q.d <= R) || last.d < R * 1.6) return null;
-  // 막대의 길이가 양이고 높낮이는 거리다. 결론 거점은 원 높이에서 한 줄로 잇는다
-  const X0 = mw + (small ? 12 : 34), sw = w - X0 - 2, thick = Math.max(R * 2, 30), T = 13, top = cy + thick / 2 + 8 + T / 2, most = total(picks.map(r => r[e.size])), long = v => v / most * sw, say = q => `${q.n} ${num(q.v, u)}`;
-  if (sw < 100 || near.some(q => long(q.v) + 6 + textWidth(say(q), 13, 700) > sw)) return null;
-  let edge = top - T - 5; near.forEach(q => { q.y = Math.max(cy + q.d, edge + T + 5); edge = q.y; });
-  edge = h - T / 2 - 1; [...near].reverse().forEach(q => { q.y = Math.min(q.y, edge); edge = q.y - T - 5; });
-  if (near[0].y < top - 1) return null;
-  c.key(['note', `막대 길이는 ${e.size}`], ['note', '아래로 갈수록 중심에서 멂']);
-  const ring = d => `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${d.toFixed(1)}" fill="none" stroke="${K.cross}" stroke-width="1.2"/>`, hundreds = [100, 200, 300, 400].map(q => q / 111.2 * k).filter(d => d > R * 1.3 && d < last.d + 8);
-  let out = `<g transform="translate(0 ${off.toFixed(1)})">${map.svg.replaceAll(`fill="${K.sand}"`, `fill="${K.cross}" fill-opacity=".6"`)}</g>` + `<svg x="0" y="${head}" width="${(mw + 4).toFixed(1)}" height="${(h - head).toFixed(1)}" viewBox="0 ${head} ${(mw + 4).toFixed(1)} ${(h - head).toFixed(1)}" style="overflow:hidden">${hundreds.map(ring).join('')}</svg>`;
-  out += near.map(q => `<path d="M${q.p.map(v => v.toFixed(1)).join(' ')}A${q.d.toFixed(1)} ${q.d.toFixed(1)} 0 0 ${q.p[0] > cx ? 1 : 0} ${cx.toFixed(1)} ${(cy + q.d).toFixed(1)}H${(X0 - (small ? 10 : 24)).toFixed(1)}L${X0.toFixed(1)} ${q.y.toFixed(1)}" fill="none" stroke="${K.ink}" stroke-width="1.1"/>`).join('') + line(cx, cy, cx, cy + last.d, K.ink, 1.4);
-  out += `<path d="M${cx.toFixed(1)} ${cy.toFixed(1)}H${X0.toFixed(1)}" stroke="${K.red}" stroke-width="1.8"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${R.toFixed(1)}" fill="${K.rose}" fill-opacity=".75" stroke="${K.red}" stroke-width="2.4"/>`;
-  out += list.map(q => `<circle cx="${q.p[0].toFixed(1)}" cy="${q.p[1].toFixed(1)}" r="${q.on ? 4.5 : 3.8}" fill="${q.on ? K.red : K.ink}" stroke="${K.paper}" stroke-width="1.3"${tip(`${q.n}|${num(q.v, u)}, 중심에서 ${num(km(q.d), 'km', 0)}`)}/>`).join('');
-  // 거리 글자는 저마다 제 원 위에 놓는다. 점이나 호에 닿으면 뺀다
-  out += hundreds.map(d => { const s = num(km(d), 'km', 0), lx = cx - 5 - textWidth(s, 12, 500); return lx < 0 || cy + d > h - 6 || near.some(q => (q.p[0] < cx && Math.abs(q.d - d) < 13) || (q.p[0] > lx - 6 && q.p[0] < cx + 4 && Math.abs(q.p[1] - cy - d) < 13)) ? '' : text(cx - 5, cy + d, s, { size: 12, at: 'end', fill: K.sub, halo: true }); }).join('');
-  let run = X0; const join = list.filter(q => q.on).map(q => { q.x = run; q.w = long(q.v); run += q.w; return q; }), y0 = cy - thick / 2, share = most / all, title = `반경 ${num(km(R), 'km', 0)} 안 ${picks.length}곳`, roomy = join.every(q => textWidth(q.n, 13, 800) < q.w - 4);
-  out += join.map(q => box(q.x, y0, q.w, thick, 'red', `${q.n}|${num(q.v, u)} (${percent(q.v / all * 100)})`)).join('') + join.slice(1).map(q => line(q.x, y0, q.x, y0 + thick, K.paper, 1.4)).join('');
-  if (roomy) out += join.map(q => text(q.x + q.w / 2, cy, q.n, { size: 13, weight: 800, at: 'middle', fill: 'var(--sc-on-red)' })).join('');
-  out += near.map(q => box(X0, q.y - T / 2, long(q.v), T, 'sand', `${q.n}|${num(q.v, u)} (${percent(q.v / all * 100)}), 중심에서 ${num(km(q.d), 'km', 0)}`) + text(X0 + long(q.v) + 6, q.y, say(q), { size: 13, weight: 700 })).join('') + line(X0, y0, X0, near.at(-1).y + T / 2, K.ink, 1.6);
-  const big = small ? 26 : 38, pc = percent(share * 100), pw = textWidth(pc, big, 800);
-  if (y0 - big < (small ? head - 14 : 0)) return null;
-  const rest = `${title}, ${num(most, u)}`, fits = pw + 10 + textWidth(rest, 14, 800) < sw;
-  out += text(X0, y0 - 6 - big * .5, pc, { size: big, weight: 800, fill: K.red });
-  return out + (small ? text(0, 10, title, { size: 14, weight: 800, fill: K.red }) + text(textWidth(title, 14, 800) + 10, 10, wrap(picks.map(r => r[e.label]).join(', '), w - textWidth(title, 14, 800) - 12, 14, 700, 1), { size: 14, weight: 700 }) : fits ? text(X0 + pw + 10, y0 - 14, rest, { size: 14, weight: 800 }) : '');
-}
-function drawnOut(c) {
-  const { w, h, e, u } = c, small = w < 480;
-  inKorea(c.rows.map(r => [r[e.label], r[e.lon], r[e.lat]]));
-  if (c.rows.length > 24 || c.rows.some(r => r[e.size] < 0)) return null;
-  const rows = [...c.rows].sort((a, b) => b[e.lat] - a[e.lat] || a[e.lon] - b[e.lon]), picks = rows.filter(r => hot(c, r[e.label])), every = total(rows.map(r => r[e.size])), top = Math.max(...rows.map(r => r[e.size] ?? 0)), say = r => r[e.size] == null ? '자료 없음' : num(r[e.size], u);
-  if (!top) return null;
-  c.room(26 + rows.length * (small ? 40 : 21));
-  const share = picks.length && picks.length < rows.length ? total(picks.map(r => r[e.size])) / every * 100 : 0, head = share ? 28 : 4, step = (h - head) / rows.length;
-  if (step < (small ? 34 : 19)) return null;
-  const mw = small ? w * .36 : Math.min(w * .36, h * .662), map = korea(mw, Math.min(h - (small ? 40 : 0), mw / .661)), x0 = mw + (small ? 18 : 34), nw = small ? 0 : Math.min(110, Math.max(...rows.map(r => textWidth(r[e.label], 14, 800))) + 12), xb = x0 + nw, vw = Math.max(...rows.map(r => textWidth(say(r), 14, 800))) + 10, t = ticks(0, top, small ? 12 : 20), unit = t[1] - t[0], long = w - xb - (small ? 0 : vw), cell = Math.min(long / (top / unit), 18), bh = Math.min(small ? 12 : 18, step * .56), dy = (h - Math.min(h, mw / .661)) / 2;
-  if (long < 60 || rows.some(r => textWidth(r[e.label], 14, 800) > (small ? w - x0 - vw : nw))) return null;
-  c.key(['sand', `벽돌 하나가 ${num(unit, u)}`], ['note', '위에서부터 북쪽']);
-  const spot = rows.map((r, i) => { const [x, y] = map.at(r[e.lon], r[e.lat]); return { r, x, y: y + dy, Y: head + step * (i + .5) + (small ? 8 : 0), on: hot(c, r[e.label]) }; });
-  const lead = p => `<path d="${points([[p.x, p.y], [mw + 4, p.Y], [x0 - 5, p.Y]])}" fill="none" stroke="${p.on ? K.red : K.edge}" stroke-width="${p.on ? 2 : 1.2}" pointer-events="none"/>`;
-  return `<g transform="translate(0 ${dy.toFixed(1)})">${map.svg.replaceAll(`fill="${K.sand}"`, `fill="${K.cross}" fill-opacity=".55"`)}</g>` + spot.filter(p => !p.on).map(lead).join('') + spot.filter(p => p.on).map(lead).join('')
-    + spot.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.on ? 5 : 3.5}" fill="${p.on ? K.red : K.ink}" stroke="${K.paper}" stroke-width="1.5"/>`).join('')
-    + (share ? text(x0, 9, wrap(`${picks.length > 1 ? `빨간 ${picks.length}곳이` : josa(picks[0][e.label], '이', '가')} 전체의 ${percent(share)}`, w - x0, 15, 800, 1), { size: 15, weight: 800, fill: K.red }) : '')
-    + spot.map(({ r, Y, on }) => { const n = (r[e.size] ?? 0) / unit, y = Y - bh / 2; return `<g${tip(`${r[e.label]}|${say(r)}`)}>` + Array.from({ length: Math.ceil(n - 1e-9) }, (_, i) => `<rect x="${(xb + cell * i).toFixed(1)}" y="${y.toFixed(1)}" width="${(Math.min(1, n - i) * cell).toFixed(1)}" height="${bh.toFixed(1)}" fill="${on ? K.red : K.sand}" stroke="${on ? K.paper : K.edge}"/>`).join('') + '</g>' + (small ? text(x0, Y - 17, r[e.label], { size: 14, weight: on ? 800 : 700 }) + text(w, Y - 17, say(r), { size: 14, weight: on ? 800 : 500, at: 'end' }) : text(x0, Y, r[e.label], { size: 14, weight: on ? 800 : 700, fill: on ? K.red : K.ink }) + text(xb + n * cell + 8, Y, say(r), { size: 14, weight: on ? 800 : 600 })); }).join('');
-}
 function inKorea(list) {
   const lost = list.filter(([, a, b]) => !(a > 124 && a < 132 && b > 33 && b < 39)).map(p => p[0]);
   const empty = list.filter(p => p[1] == null || p[2] == null).map(p => p[0]);
@@ -385,10 +671,41 @@ function inKorea(list) {
 }
 function korea(w, h, x0 = 0, fill = () => K.sand, note = () => '', view = [125.9, 130.45, 33.1, 38.65]) {
   const lon = view.slice(0, 2), lat = view.slice(2), k = Math.min(w / ((lon[1] - lon[0]) * .806), h / (lat[1] - lat[0])), dx = x0 + (w - (lon[1] - lon[0]) * .806 * k) / 2, at = (a, b) => [dx + (a - lon[0]) * .806 * k, (lat[1] - b) * k];
-  const svg = Object.entries(KOREA).sort((a, b) => b[1][0].length - a[1][0].length).map(([n, rings]) => `<path d="${rings.map(r => points(r.map(p => at(...p)), true)).join('')}" fill="${fill(n)}" stroke="${K.paper}" stroke-width="2" stroke-linejoin="round"${tip(note(n))}/>`).join('');
+  const zoomed = view[2] > 33.2, sea = r => { const X = r.map(p => p[0]), Y = r.map(p => p[1]); return Math.min(Math.max(...X) - Math.min(...X), Math.max(...Y) - Math.min(...Y)) < 46; };
+  // 확대한 지도는 자잘한 섬을 빼고 해안선의 모서리를 둥글린다
+  const coast = r => { const l = r.map(p => at(...p)), q = l.filter((p, i) => !i || Math.hypot(p[0] - l[i - 1][0], p[1] - l[i - 1][1]) > .5), m = q.map((p, i) => { const z = q[(i + 1) % q.length]; return [(p[0] + z[0]) / 2, (p[1] + z[1]) / 2]; }), f = p => p.map(v => v.toFixed(1)).join(' '); return `M${f(m.at(-1))}` + q.map((p, i) => `Q${f(p)} ${f(m[i])}`).join('') + 'Z'; };
+  const svg = Object.entries(KOREA).sort((a, b) => b[1][0].length - a[1][0].length).map(([n, rings]) => `<path d="${zoomed ? rings.filter((r, i) => !i || !sea(r.map(p => at(...p)))).map(coast).join('') : rings.map(r => points(r.map(p => at(...p)), true)).join('')}" fill="${fill(n)}" stroke="${K.paper}" stroke-width="2" stroke-linejoin="round"${tip(note(n))}/>`).join('');
   const [ix, iy] = at(129.75, 37.75), far = .7 * .806 * k, tall = .7 * k, [[a0, b0], [a1, b1]] = ISLETS, islets = `<g${tip(note('경북') || '울릉도와 독도')}><rect x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" width="${far.toFixed(1)}" height="${tall.toFixed(1)}" fill="none" stroke="${K.edge}" stroke-width=".8"/>` + [[.3, .3, 6], [.3 + (a1 - a0) * .4, .3 + (b0 - b1) * 1.6, 4]].map(([u, v, s]) => `<path d="${points([[-.5, -.1], [-.1, -.5], [.45, -.3], [.5, .2], [0, .5]].map(([a, b]) => [ix + far * u + a * s * 1.3, iy + tall * v + b * s * 1.3]), true)}" fill="${fill('경북')}" stroke="${K.edge}" stroke-width=".8"/>`).join('') + '</g>'; // 울릉도와 독도는 본토 가까이 옮긴 칸 안에 그린다
+  const nudge = q => { const up = q > iy - 5 && q < iy + tall + 5 ? q > iy + tall / 2 ? q - 6 - iy - tall : q + 6 - iy : 0; return iy + up < 0 ? q + 6 - iy : up; };
   const middle = n => { const r = KOREA[n][0], X = r.map(p => p[0]), Y = r.map(p => p[1]); return at((Math.min(...X) + Math.max(...X)) / 2, (Math.min(...Y) + Math.max(...Y)) / 2); };
-  return { at, svg: view[2] > 33.2 ? `<svg x="0" y="0" width="${w.toFixed(1)}" height="${h.toFixed(1)}" style="overflow:hidden">${svg}<rect x=".5" y=".5" width="${(w - 1).toFixed(1)}" height="${(h - 1).toFixed(1)}" fill="none" stroke="${K.edge}" stroke-dasharray="3 4"/></svg>` : svg + islets, middle };
+  return { at, svg: view[2] > 33.2 ? `<svg x="0" y="0" width="${w.toFixed(1)}" height="${h.toFixed(1)}" style="overflow:hidden">${svg}<rect x=".5" y=".5" width="${(w - 1).toFixed(1)}" height="${(h - 1).toFixed(1)}" fill="none" stroke="${K.edge}" stroke-dasharray="3 4"/></svg>` : svg + islets, middle, clear: q => svg + islets.replace('<g', `<g transform="translate(0 ${nudge(q).toFixed(1)})"`) };
+}
+function lots(c) {
+  const { w, h, e, u, o } = c, rows = c.rows.filter(r => r[e.size] > 0 && r[e.x] != null && r[e.y] != null).sort((a, b) => a[e.x] - b[e.x]), n = rows.length, small = w < 600, xu = o.xUnit ?? '%', yu = o.yUnit ?? '%';
+  if (!o.growth || n !== c.rows.length || n < 3 || n > 10 || rows.some(r => r[e.y] <= 0 || r[e.x] <= -60 || r[e.x] > 300)) return null;
+  const now = r => r[e.size], was = r => now(r) / (1 + r[e.x] / 100), land = r => Math.max(now(r), was(r)), all = total(rows.map(land)), high = Math.max(...rows.map(r => r[e.y])), money = r => num(now(r) * r[e.y] / 100, '', 0), said = r => `${r[e.label]}|${e.x} ${num(r[e.x], xu)}, ${e.y} ${num(r[e.y], yu)}, ${e.size} ${num(now(r), u)}`, cut = rows.findIndex(r => r[e.x] >= 0);
+  if (small) c.room(44 + n * 44);
+  const lead = small ? 0 : 52, span = small ? h - 34 : w - 4 - lead, air = small ? 8 : 12, extra = cut > 0 ? small ? 18 : 14 : 0, k = (span - air * (n - 1) - extra) / all, seats = [];
+  if (k * Math.min(...rows.map(now)) < (small ? 11 : 24)) return null;
+  let run = small ? 26 : 2 + lead; rows.forEach((r, i) => { if (i && i === cut) run += extra; seats.push({ r, a: run, b: run + now(r) * k, c: run + land(r) * k }); run += land(r) * k + air; });
+  const say = l => Math.max(...l.map(s => textWidth(s, 13, 800))), gap3 = Math.max(44, say(rows.map(r => num(r[e.x], xu))) + 9), gapP = gap3 + say(rows.map(r => num(now(r)))) + 9, gutter = gapP + Math.max(textWidth('이익', 12, 600), say(rows.map(money))) + say(rows.map(r => num(r[e.y], yu))) + 13;
+  const names = Math.max(...rows.map(r => textWidth(r[e.label], 13, 800))), left = small ? Math.min(w * .26, names) + 8 : 0, base = h - 106, reach = small ? scale(0, high, 0, Math.max(1, w - left - gutter)) : scale(0, high, 0, base - 48);
+  if (small && w - left - gutter < 50) return null;
+  const lift = rows.some(r => hot(c, r[e.label]) && r[e.x] < 0);
+  c.key(['sand', `${small ? '세로' : '가로'} 폭이 ${e.size}, ${small ? '길이' : '높이'}가 ${e.y}, 넓이가 이익`], rows.some(r => r[e.x] > 0) && ['hatch', '한 해 동안 늘어난 몫'], rows.some(r => r[e.x] < 0) && [lift ? 'red' : 'none', '줄어든 몫']);
+  const area = (a, b, t, kind, name) => small ? box(left, a, t, b - a, kind, name) : box(a, base - t, b - a, t, kind, name), ghost = (a, b, t, on) => `<rect x="${(small ? left : a).toFixed(1)}" y="${(small ? a : base - t).toFixed(1)}" width="${(small ? t : b - a).toFixed(1)}" height="${(small ? b - a : t).toFixed(1)}" fill="${on ? K.red : K.paper}" stroke="${on ? K.red : K.ink}" stroke-width="1.2"${on ? '' : ' stroke-dasharray="2.5 2.5"'}/>`;
+  let out = seats.map(({ r, a, b, c: z }) => { const t = reach(r[e.y]), on = hot(c, r[e.label]), old = a + was(r) * k; return area(a, b, t, on ? r[e.x] < 0 ? 'rose' : 'red' : 'sand', said(r)) + (r[e.x] > 0 && b - old > 1.5 ? area(old, b, t, 'hatch', said(r)) : '') + (r[e.x] < 0 ? ghost(b, Math.max(z, b + 4), t, on || lift) : ''); }).join('');
+  if (small) out += seats.map(({ r, a, b }) => { const on = hot(c, r[e.label]), m = (a + b) / 2, fill = on ? K.red : K.ink, weight = on ? 800 : 700; return text(0, m, wrap(r[e.label], left - 8, 12.5, 700, b - a > 28 ? 2 : 1), { size: 12.5, weight }) + text(left + reach(r[e.y]) + 6, m, num(r[e.y], yu), { size: 12.5, weight }) + text(w - gapP, m, money(r), { size: 12.5, weight, at: 'end' }) + text(w - gap3, m, num(now(r)), { size: 12.5, weight: 600, at: 'end', fill: K.sub }) + text(w, m, num(r[e.x], xu), { size: 13, weight: 800, at: 'end', fill }); }).join('') + [[left, e.y, 'start'], [w - gapP, '이익', 'end'], [w - gap3, `${e.size}(${u.trim()})`, 'end'], [w, e.x, 'end']].map(([x, s, at], i) => text(x, 9, i === 2 ? e.size : s, { size: 12, weight: 600, at, fill: K.sub })).join('') + line(left, 20, left, h - 6, K.ink, 2.4);
+  else {
+    const tags = seats.map(({ r, a, b, c: z }) => { const l = wrap(r[e.label], 66, 13, 700, 2); return { r, x: (a + b) / 2, m: (a + b) / 2, l, w: Math.max(...l.map(s => textWidth(s, 13, 800)), textWidth(num(now(r), u), 12, 600), textWidth(num(r[e.x], xu), hot(c, r[e.label]) ? 20 : 15, 800)) }; });
+    if (total(tags.map(t => t.w + 10)) > w - lead) return null;
+    const deep = Math.max(...tags.map(t => t.l.length)) * 16, line3 = [deep + 20, deep + 39, deep + 55], earn = (r, q) => num(now(r) * r[e.y] / 100, q, 0), coinU = tags.every(t => textWidth(earn(t.r, u), 12, 800) <= t.w + 4) ? u : '';
+    out += seats.map(({ r, a, b }) => { const t = reach(r[e.y]), on = hot(c, r[e.label]); return text((a + b) / 2, base - t - 12, num(r[e.y], yu), { size: on ? 18 : 14, weight: 800, at: 'middle' }); }).join('') + line(lead, base, w, base, K.ink, 3) + text(0, base - 12, wrap(e.y, lead - 4, 12, 700, 1), { size: 12, weight: 700, fill: K.sub });
+    out += [e.x, e.size, '이익'].map((s, i) => text(0, base + line3[i], wrap(s, lead - 4, 12, 700, 1), { size: 12, weight: 700, fill: K.sub })).join('') + apart(tags, lead, w, 10).map(t => { const on = hot(c, t.r[e.label]); return line(t.m, base + 2, t.x, base + 9, K.edge, 1) + text(t.x, base + line3[0], num(t.r[e.x], xu), { size: on ? 20 : 15, weight: 800, at: 'middle', fill: on ? K.red : K.ink }) + text(t.x, base + line3[1], num(now(t.r), u), { size: 12, weight: 600, at: 'middle', fill: K.sub }) + text(t.x, base + line3[2], earn(t.r, coinU), { size: 12, weight: 800, at: 'middle' }) + text(t.x, base + 18 + (t.l.length - 1) * 8, t.l, { size: 13, weight: on ? 800 : 600, at: 'middle' }); }).join('');
+  }
+  // 줄어든 쪽과 늘어난 쪽을 가르는 선
+  if (cut > 0) { const p = seats[cut].a - (air + extra) / 2; out += small ? ruler(0, p, w, p, '') + (s => `<rect x="0" y="${(p - 10).toFixed(1)}" width="${(textWidth(s, 12, 700) + 12).toFixed(1)}" height="20" fill="${K.gold}" stroke="${K.ink}"/>` + text(6, p, s, { size: 12, weight: 700, fill: 'var(--sc-on-gold)' }))(`${e.x} 0`) : ruler(p, 24, p, base, `${e.x} 0`, w); }
+  return out;
 }
 function plane(c, xs, ys, left = 46, room = .1, foot = false) {
   const { w, h, o } = c, px = (Math.max(...xs) - Math.min(...xs)) * room || Math.abs(xs[0]) * .5 || 1, py = (Math.max(...ys) - Math.min(...ys)) * room * 1.2 || Math.abs(ys[0]) * .5 || 1, xt = ticks(Math.min(...xs) - px, Math.max(...xs) + px, w < 480 ? 4 : 6), least = foot ? 0 : Math.min(...ys) - py, yt = ticks(least, Math.max(...ys) + py, 5);

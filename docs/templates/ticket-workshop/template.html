@@ -30,7 +30,7 @@
   .slide.active { opacity: 1; visibility: visible; }
 
   /* 크롬: 키커, 제목, 부제, 바닥글 */
-  .kicker { position: absolute; left: 5cqw; top: 2.7cqh; display: flex; align-items: center; gap: .9cqw; font-size: max(16px, 1.02cqw); font-weight: 600; line-height: 1; letter-spacing: .1em; color: var(--muted); }
+  .kicker { position: absolute; left: 5cqw; top: 2.7cqh; display: flex; align-items: center; gap: .9cqw; font-size: max(17px, 1.0625cqw); font-weight: 600; line-height: 1; letter-spacing: .1em; color: var(--muted); }
   .kicker span { letter-spacing: 0; color: var(--ink); }
   .hd { position: absolute; left: 5cqw; right: 5cqw; top: 7.4cqh; height: 16.8cqh; display: flex; flex-direction: column; }
   .ttl { font-weight: 800; font-size: 2.8cqw; line-height: 1.15; letter-spacing: -0.025em; max-height: calc(2.8cqw * 1.15 * 2); overflow: hidden; }
@@ -39,10 +39,10 @@
   .body { position: absolute; left: 5cqw; right: 5cqw; top: 26cqh; bottom: 10.5cqh; }
   .body > svg.full { width: 100%; height: 100%; display: block; overflow: visible; }
   .foot { position: absolute; left: 5cqw; right: 5cqw; bottom: 3.4cqh; display: flex; justify-content: space-between; align-items: flex-end; gap: 3cqw; color: var(--muted); }
-  /* 주석과 출처는 14.4px(1600x900 기준), 굵기 400, 보조색. 16px보다 작은 글자는 여기뿐이다 */
-  .foot .src { line-height: 1.4; max-width: 74cqw; font-size: 0.9cqw; font-weight: 400; }
+  /* 주석과 출처는 17px(1600x900 기준), 굵기 400, 보조색. 본문과 이름표는 18px 이상으로 쓴다 */
+  .foot .src { line-height: 1.4; max-width: 74cqw; font-size: 1.0625cqw; font-weight: 400; }
   .foot .src b { font-weight: 400; color: var(--ink); }
-  .foot .doc { white-space: nowrap; font-size: max(16px, 1cqw); font-weight: 500; line-height: 1; letter-spacing: .04em; }
+  .foot .doc { white-space: nowrap; font-size: max(17px, 1.0625cqw); font-weight: 500; line-height: 1.4; letter-spacing: .04em; }
 
   /* 번호표(SVG): 위쪽 두 모서리를 자르고 가운데 위에 구멍을 뚫은 표. 기울기와 그림자는 없음 */
   .tg { fill: var(--card); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; fill-rule: evenodd; }
@@ -57,8 +57,8 @@
   .cord.keep { stroke: var(--keep); stroke-width: 2; }
 
   /* SVG 글자 */
-  .t { font-family: var(--sans); fill: var(--ink); font-size: 18px; font-weight: 500; }
-  .t.lb { font-weight: 600; font-size: 18px; letter-spacing: .04em; fill: var(--muted); }
+  .t { font-family: var(--sans); fill: var(--ink); font-size: 20px; font-weight: 500; }
+  .t.lb { font-weight: 600; font-size: 20px; letter-spacing: .04em; fill: var(--muted); }
   .t.nt { font-weight: 600; font-size: 22px; letter-spacing: -0.01em; }
   .t.b { font-weight: 700; }
   .t.xb { font-weight: 800; }
@@ -68,19 +68,19 @@
 
   /* 결정표: 왼쪽을 뾰족하게 자르고 구멍을 뚫은 가로 표. 결정 번호에만 쓴다 */
   .dnum, .kicker .sec { position: relative; display: inline-block; font-weight: 700; line-height: 1; letter-spacing: 0; white-space: nowrap; color: var(--card); background: var(--ink); clip-path: polygon(0 30%, .5em 0, 100% 0, 100% 100%, .5em 100%, 0 70%); }
-  .dnum { font-size: 1.12cqw; padding: .5em .7em .5em 1.55em; }
+  .dnum { font-size: 1.25cqw; padding: .5em .7em .5em 1.55em; }
   .kicker .sec { padding: .42em .6em .42em 1.4em; }
   .dnum::before, .kicker .sec::before { content: ''; position: absolute; left: .55em; top: 50%; width: .42em; height: .42em; margin-top: -.21em; border-radius: 50%; background: var(--board); }
 
   /* 01 표지 */
-  .cover .lockup { position: absolute; left: 5cqw; top: 6cqh; font-size: max(16px, 1.04cqw); font-weight: 700; line-height: 1; letter-spacing: .16em; display: flex; gap: 1.4cqw; }
+  .cover .lockup { position: absolute; left: 5cqw; top: 6cqh; font-size: max(17px, 1.0625cqw); font-weight: 700; line-height: 1; letter-spacing: .16em; display: flex; gap: 1.4cqw; }
   .cover .lockup span { color: var(--muted); font-weight: 600; letter-spacing: .06em; }
   .cover-meta { position: absolute; left: 5cqw; top: 14.4cqh; width: 38cqw; border-top: 2px solid var(--ink); }
   .cover-meta div { display: grid; grid-template-columns: 10cqw 1fr; align-items: baseline; padding: 1.35cqh 0; border-bottom: 1px solid var(--line); }
-  .cover-meta dt { font-size: max(16px, 1.02cqw); font-weight: 600; line-height: 1.2; letter-spacing: .08em; color: var(--muted); }
-  .cover-meta dd { font-size: 1.15cqw; font-weight: 600; line-height: 1.2; }
+  .cover-meta dt { font-size: 1.25cqw; font-weight: 600; line-height: 1.2; letter-spacing: .08em; color: var(--muted); }
+  .cover-meta dd { font-size: 1.25cqw; font-weight: 600; line-height: 1.2; }
   .cover-l { position: absolute; left: 5cqw; bottom: 7.6cqh; width: 46cqw; }
-  .cover-kick { font-size: max(16px, 1.02cqw); font-weight: 600; line-height: 1; letter-spacing: .1em; color: var(--muted); }
+  .cover-kick { font-size: 1.25cqw; font-weight: 600; line-height: 1; letter-spacing: .1em; color: var(--muted); }
   .cover-ttl { margin-top: 2.6cqh; font-weight: 900; font-size: 5.8cqw; line-height: 1.14; white-space: nowrap; letter-spacing: -0.035em; }
   .cover-sub { margin-top: 3cqh; font-size: 1.5cqw; line-height: 1.55; font-weight: 500; }
   .cover-art { position: absolute; right: 0; top: 0; width: 50cqw; height: 100cqh; overflow: visible; }
@@ -88,22 +88,22 @@
   /* 04 회의 시간: 아래 줄 합계와 목표 */
   .meet { height: 100%; display: flex; flex-direction: column; }
   .meet svg { width: 100%; flex: 1; min-height: 0; overflow: visible; }
-  .meet-b { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 2cqh; font-size: 1.12cqw; font-weight: 500; color: var(--muted); }
+  .meet-b { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 2cqh; font-size: 1.25cqw; font-weight: 500; color: var(--muted); }
   .target { display: flex; align-items: center; gap: .8cqw; font-size: 1.25cqw; font-weight: 700; color: var(--ink); }
 
   /* 05 고리 묶음 + 문제 정의 표 */
   .split5 { display: grid; grid-template-columns: 60cqw 1fr; gap: 3cqw; height: 100%; }
   .split5 > svg { width: 100%; height: 100%; overflow: visible; }
   .pdef { align-self: center; }
-  .pdef .lab { font-size: max(16px, 1.02cqw); font-weight: 600; line-height: 1; color: var(--muted); }
+  .pdef .lab { font-size: 1.25cqw; font-weight: 600; line-height: 1; color: var(--muted); }
   /* 큰 번호표: 배경은 스크립트가 그리는 SVG(.tg)이고 상자 크기에 맞춰 늘어남 */
   .q { margin-top: 1.6cqh; position: relative; isolation: isolate; padding: 5.4cqh 1.6cqw 2.6cqh; font-size: 1.55cqw; font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; }
   .tgbox { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: -1; }
   .steps { margin-top: 2.4cqh; }
-  .steps li { list-style: none; display: grid; grid-template-columns: 5cqw 1fr; align-items: baseline; padding: 1.2cqh 0; border-bottom: 1px solid var(--line); font-size: 1.15cqw; font-weight: 600; }
+  .steps li { list-style: none; display: grid; grid-template-columns: 5cqw 1fr; align-items: baseline; padding: 1.2cqh 0; border-bottom: 1px solid var(--line); font-size: 1.25cqw; font-weight: 600; }
   .steps li b { font-size: 1.7cqw; font-weight: 800; }
-  .steps li small { display: block; color: var(--muted); font-size: 1.06cqw; font-weight: 500; margin-top: .4cqh; }
-  .pnote { margin-top: 2cqh; font-size: 1.12cqw; font-weight: 600; line-height: 1.45; }
+  .steps li small { display: block; color: var(--muted); font-size: 1.25cqw; font-weight: 500; margin-top: .4cqh; }
+  .pnote { margin-top: 2cqh; font-size: 1.25cqw; font-weight: 600; line-height: 1.45; }
 
   /* 08 결정 기록지: 한 행이 뜯는 선이 있는 가로 표 한 장. 오른쪽 조각이 확인 시점 */
   .ledger { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 1cqh; }
@@ -111,24 +111,24 @@
   .lg-row.slip { position: relative; background: var(--card); --s: 11cqw; --n: .55cqw;
     clip-path: polygon(0 26%, .9cqw 0, calc(100% - var(--s) - var(--n)) 0, calc(100% - var(--s)) var(--n), calc(100% - var(--s) + var(--n)) 0, 100% 0, 100% 100%, calc(100% - var(--s) + var(--n)) 100%, calc(100% - var(--s)) calc(100% - var(--n)), calc(100% - var(--s) - var(--n)) 100%, .9cqw 100%, 0 74%); }
   .lg-row.slip::before { content: ''; position: absolute; left: 1.1cqw; top: 50%; width: .7cqw; height: .7cqw; margin-top: -.35cqw; border-radius: 50%; background: var(--board); border: 1.5px solid var(--ink); }
-  .lg-row.head { min-height: 0; font-size: max(16px, 1.02cqw); font-weight: 600; line-height: 1.2; color: var(--muted); }
+  .lg-row.head { min-height: 0; font-size: 1.25cqw; font-weight: 600; line-height: 1.2; color: var(--muted); }
   .lg-row .what { font-size: 1.3cqw; font-weight: 700; line-height: 1.35; }
-  .lg-row .what small { display: block; font-size: 1.06cqw; font-weight: 500; color: var(--muted); margin-top: .3cqh; }
-  .lg-row .who { font-size: 1.15cqw; font-weight: 600; }
-  .lg-row .who small { display: block; margin-top: .3cqh; font-size: 1.02cqw; font-weight: 500; line-height: 1.35; color: var(--muted); }
-  .lg-row .kpi { font-size: 1.12cqw; line-height: 1.4; }
+  .lg-row .what small { display: block; font-size: 1.25cqw; font-weight: 500; color: var(--muted); margin-top: .3cqh; }
+  .lg-row .who { font-size: 1.25cqw; font-weight: 600; }
+  .lg-row .who small { display: block; margin-top: .3cqh; font-size: 1.25cqw; font-weight: 500; line-height: 1.35; color: var(--muted); }
+  .lg-row .kpi { font-size: 1.25cqw; line-height: 1.4; }
   .lg-row .when { align-self: stretch; display: flex; align-items: center; margin: .9cqw 0; padding-left: 1.6cqw; border-left: 2px dotted var(--line); font-size: 1.35cqw; font-weight: 800; color: var(--keep); white-space: nowrap; }
   .lg-row.head .when-h { padding-left: calc(1.6cqw + 2px); }
-  .lg-note { margin-top: .4cqh; font-size: 1.12cqw; font-weight: 600; color: var(--muted); }
+  .lg-note { margin-top: .4cqh; font-size: 1.25cqw; font-weight: 600; color: var(--muted); }
 
   /* 10 마무리 */
   .big-art { position: absolute; inset: 0; width: 100%; height: 100%; }
   .close-ttl { position: absolute; left: 5cqw; right: 5cqw; top: 23cqh; text-align: center; font-weight: 900; font-size: 4cqw; line-height: 1.2; letter-spacing: -0.035em; white-space: nowrap; color: var(--card); }
   .close-sub { position: absolute; left: 5cqw; right: 5cqw; top: 33.4cqh; text-align: center; font-size: 1.5cqw; line-height: 1.5; font-weight: 600; letter-spacing: -0.015em; color: var(--card); }
-  .dstrip h3 { font-size: max(16px, 1.02cqw); font-weight: 600; line-height: 1; color: var(--muted); }
+  .dstrip h3 { font-size: 1.25cqw; font-weight: 600; line-height: 1; color: var(--muted); }
   .dstrip { position: absolute; left: 5cqw; right: 5cqw; bottom: 11.5cqh; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1.6cqw; padding-top: 2.2cqh; border-top: 2px solid var(--ink); }
   .dstrip h3 { position: absolute; left: 0; top: -3.6cqh; }
-  .dstrip .w { margin-top: 1.4cqh; font-size: 1.12cqw; font-weight: 700; line-height: 1.38; }
+  .dstrip .w { margin-top: 1.4cqh; font-size: 1.25cqw; font-weight: 700; line-height: 1.38; }
 
   @media print {
     body { background: none; }
@@ -136,6 +136,21 @@
   }
 </style>
 <style id="sl-169">
+  /* 긴 제목은 옆으로 밀지 않고 두 줄로 접는다(fitTitles). */
+  [data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+  /* 한자와 가나는 한글 자간을 쓰면 빽빽하다. */
+  :root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+  /* 휴대전화를 세로로 들고 열면 돌려 보라고 한 번 알린다. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+    html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+    html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+    html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+  }
+  @keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @media print { html::after { display: none !important; } }
+  /* 여러 줄 글의 끝줄에 한 낱말만 남지 않게 한다. */
+  .sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
   /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
@@ -227,7 +242,7 @@ window.slWord = (function () {
   <div class="cover-l">
     <div class="cover-kick">2027 경영 우선순위 임원 워크숍 결과</div>
     <h1 class="cover-ttl">31개 과제를<br>3대 과제로 묶음</h1>
-    <p class="cover-sub">19개는 3대 과제에 넣고 9개는 12월 말에 끝냄.<br>3개는 부서로 넘김</p>
+    <p class="cover-sub">19개는 3대 과제에 넣고 3개는 부서로 넘김.<br>9개는 12월 31일까지 종료 보고서를 요청함</p>
   </div>
   <dl class="cover-meta">
     <div><dt>참석</dt><dd>라온정밀 임원 24명</dd></div>
@@ -244,7 +259,7 @@ window.slWord = (function () {
   <div class="kicker"><b class="sec"></b><span>2일 일정</span></div>
   <div class="hd">
     <h2 class="ttl" data-hd="title">이틀 동안 10시간을 써서 결정 5건을 정함</h2>
-    <p class="sub" data-hd="sub">세션별 시간 배분과 산출물(시간, 2026년 12월 10~11일)</p>
+    <p class="sub" data-hd="sub">세션별 시간과 산출물(시간, 2026년 12월 10~11일)</p>
   </div>
   <!-- 시간 번호표: 번호표 1장 = 1시간, 간격 = (1440 − 90 × (일수 − 1)) ÷ 총 시간, 날 사이 간격 90 -->
   <div class="body" data-hd="body"><svg class="full" id="agenda-svg" viewBox="0 0 1440 571" preserveAspectRatio="xMidYMid meet"></svg></div>
@@ -325,7 +340,7 @@ window.slWord = (function () {
     <h2 class="ttl" data-hd="title">과제 9개를 12월 말에 끝내고 인력 42명을 3대 과제로 옮김</h2>
     <p class="sub" data-hd="sub">진행 과제 31개의 분류 결과와 옮기는 인력(개, 명, 2026년 11월 목록 기준)</p>
   </div>
-  <!-- 옮겨 걸기: 번호표 1장 = 과제 1개, 왼쪽 걸이판의 번호가 오른쪽 가로대에 그대로 나옴. 가로대 간격 = 571 ÷ 분류 수 -->
+  <!-- 옮겨 걸기: 왼쪽 큰 번호표 한 장은 과제 전체의 수이고, 오른쪽에서는 번호표 1장 = 과제 1개. 가로대 간격 = 571 ÷ 분류 수 -->
   <div class="body" data-hd="body"><svg class="full" id="sort-svg" viewBox="0 0 1440 571" preserveAspectRatio="xMidYMid meet"></svg></div>
   <div class="foot"><span class="src"><b>주:</b> 옮기는 인력 42명 = 18 + 14 + 10. 중단 이유 = 다른 과제와 겹침 5개, 담당 임원 없음 4개. <b>출처:</b> 경영기획실 전사 과제 목록, 워크숍 연습 3 기록지(2026.12.11)</span><span class="doc"><span class="co">라온정밀</span> · 2027 임원 워크숍</span></div>
 </section>
@@ -415,7 +430,7 @@ function sane(k, v) { if (/href$/.test(k)) return v; if (/NaN|Infinity/.test(v))
 const DATA = {
   /* 표지: mode 'narrow' = 과제 전부를 걸고 front 자리의 번호표만 두 칸 크기로 채움. front는 [행, 열](0부터, 열은 0~6)이고 과제 번호는 걸린 순서로 계산함.
      mode 'single' = 줄이지 않는 덱용으로 to 하나만 큰 번호표에 둠.
-     line을 비우면 buckets의 kind별 개수로 "31개 전부를 편입 19, 이관 3, 중단 9로 분류함"을 만듦 */
+     line을 비우면 buckets의 kind별 개수로 "31개 = 편입 19 + 이관 3 + 중단 9"를 만듦 */
   cover: { mode: 'narrow', to: 3, dec: 'priority', toLabel: '3대 우선 과제', front: [[0, 3], [2, 0], [2, 5]], fromNote: '워크숍 전에 진행 중이던 전사 과제', toNote: '선정 결과', line: '' },
   /* 결정 기록 요약 줄의 기준 시점: 이 날짜까지 확인할 결정 수를 셈 */
   ledgerCut: { due: '2027-03-31', label: '3월 말' },
@@ -481,7 +496,7 @@ const DATA = {
   monthNames: null, // 영문 덱이면 달 이름 12개. 예: ['Jan', 'Feb', …]
   words: {
     '으로': '으로', '로': '로', '{0} 실행 계획서 제출 뒤 {1}부터 {2}주 간격으로 {3}번 점검': '{0} 실행 계획서 제출 뒤 {1}부터 {2}주 간격으로 {3}번 점검',
-    '결정': '결정', '개': '개', '편입': '편입', '이관': '이관', '개 전부를': '개 전부를', '분류함': '분류함', '번호표 1장 = 1시간': '번호표 1장 = 1시간', '번호표 1장 = 30분': '번호표 1장 = 30분', '분': '분', ', 남는 시간도 1장': ', 남는 시간도 1장', '시': '시', '시작': '시작', '시간': '시간', '명': '명', '명확함': '명확함',
+    '결정': '결정', '개': '개', '편입': '편입', '이관': '이관', '번호표 1장 = 1시간': '번호표 1장 = 1시간', '번호표 1장 = 30분': '번호표 1장 = 30분', '분': '분', ', 남는 시간도 1장': ', 남는 시간도 1장', '시': '시', '시작': '시작', '시간': '시간', '명': '명', '명확함': '명확함',
     '{0} 10명 중 약 {1}명': '{0} 10명 중 약 {1}명', '번호표 1장 = 회의 시간의 1%': '번호표 1장 = 회의 시간의 1%', '월': '월',
     '구멍 1개 = 1표, 합계': '구멍 1개 = 1표, 합계', '표': '표', '세 과제 합계': '세 과제 합계', '나머지': '나머지', '개 과제 합계': '개 과제 합계', '진행 과제': '진행 과제', '중단': '중단', '건 중': '건 중', '건은': '건은',
     '까지 확인 예정': '까지 확인 예정', '1차 점검': '1차 점검', '일 경영회의': '일 경영회의', '준비': '준비', '실행': '실행', '점검과 확인 (월/일)': '점검과 확인 (월/일)', '일': '일', '실행 계획서 제출 뒤': '실행 계획서 제출 뒤',
@@ -654,9 +669,9 @@ scene(function cover() {
   let lx = X0;
   kinds.forEach(k => {
     tag(s, lx, ly + 48, 22, 30, KIND_CLS[k.k] || '', { c: 5, r: 2.4, hy: 7 });
-    T(s, lx + 30, ly + 70, 'b', `${k.k} ${k.k === mal('편입') ? Math.max(0, k.n - nf) : k.n}`, { 'font-size': 18 }); lx += k.k === mal('편입') ? 112 : 100;
+    T(s, lx + 30, ly + 70, 'b', `${k.k} ${k.k === mal('편입') ? Math.max(0, k.n - nf) : k.n}`, { 'font-size': 20 }); lx += k.k === mal('편입') ? 122 : 110;
   });
-  T(s, lx + 4, ly + 70, 'm', C.line || `${n}${mal('개 전부를')} ${kinds.map(k => `${k.k} ${k.n}`).join(mal(', '))}${ro(kinds[kinds.length - 1].n)} ${mal('분류함')}`, { 'font-size': 18 });
+  T(s, lx + 4, ly + 70, 'm', C.line || `${n}${mal('개')} = ${kinds.map(k => `${k.k} ${k.n}`).join(' + ')}`, { 'font-size': 20 });
 });
 
 /* ---------- 02 아젠다: 번호표 1장 = 1시간 ---------- */
@@ -685,18 +700,18 @@ scene(function agenda() {
       const tx = bx + j * p;
       tag(s, tx, TY, w, TH, a.acc ? 'keep' : '', { c: 22, r: 7, hy: 20, rail: RY });
       T(s, tx + w / 2, TY + 88, 'xb' + (a.acc ? ' on' : ''), hm(h0 + j * per), { 'font-size': Math.min(42, w * 1.5 / String(hm(h0 + j * per)).length), 'letter-spacing': -1, ...mid });
-      if (!clock) T(s, tx + w / 2, TY + 114, a.acc ? 'on' : 'm', mal('시'), { 'font-size': 18, ...mid });
+      if (!clock) T(s, tx + w / 2, TY + 114, a.acc ? 'on' : 'm', mal('시'), { 'font-size': 20, ...mid });
     }
     el('path', { class: 'cord' + k.replace(' k', ' keep'), d: `M${bx} 212 V220 H${bx + bw} V212` }, s);
     T(s, bx, 256, 'xb' + k, `${a.id}. ${a.name}`, { 'font-size': 25 });
-    T(s, bx, 286, 'm', `${a.start} ${mal('시작')} · ${span(a.h)}`, { 'font-size': 18 });
+    T(s, bx, 286, 'm', `${a.start} ${mal('시작')} · ${span(a.h)}`, { 'font-size': 20 });
     T(s, bx, 326, 'nt', a.mode);
-    T(s, bx, 354, 'm', a.method, { 'font-size': 18 });
+    T(s, bx, 354, 'm', a.method, { 'font-size': 20 });
     el('path', { class: 'cord soft', d: `M${bx} 378 H${bx + bw}` }, s);
     T(s, bx, 440, 'xb' + k, a.out, { 'font-size': 54, 'letter-spacing': -1.5 });
     if (a.acc) decTag(s, Math.max(bx + 104, bx + tw(a.out, 54) * 0.97 + 12), 406, DATA.decisions.length > 1 ? `${decLabel(DATA.decisions[0].id)}~${pad(DATA.decisions.length)}` : decLabel(DATA.decisions[0]?.id), 17);
-    T(s, bx, 474, 'b', a.outTxt[0], { 'font-size': 19 });
-    T(s, bx, 502, 'm', a.outTxt[1], { 'font-size': 18 });
+    T(s, bx, 474, 'b', a.outTxt[0], { 'font-size': 20 });
+    T(s, bx, 502, 'm', a.outTxt[1], { 'font-size': 20 });
   });
   /* 문제 정의와 투표를 묶은 시간 */
   if (A.length > 2) { const L = xs[1], R = xs[2] + wide(A[2]) - 18, m = (L + R) / 2, txt = `${DATA.notes.span} ${span(full(A[1].h, A[2].h) ? A[1].h + A[2].h : null)}`, hw = tw(txt, 22) / 2 + 18;
@@ -713,7 +728,7 @@ scene(function clarity() {
   const none = o => !full(o.n, o.yes), pct = o => o.n > 0 ? Math.round(o.yes / o.n * 100) : 0, X0 = 40, SW = 1360, sy = 92, sx = v => X0 + within(v * 10, 0, 1000) / 1000 * SW, BW = 330, BH = 218, by = 150;
   const cut = (t, w, fs) => Math.min(fs, w / Math.max(1, tw(t, 1)));
   rail(s, X0, X0 + SW, sy);
-  for (let v = 0; v <= 100; v += 25) { el('path', { class: 'cord', d: `M${sx(v)} ${sy} V${sy - 10}` }, s); T(s, sx(v), sy - 20, 'm', `${v}%`, { 'font-size': 18, ...mid }); }
+  for (let v = 0; v <= 100; v += 25) { el('path', { class: 'cord', d: `M${sx(v)} ${sy} V${sy - 10}` }, s); T(s, sx(v), sy - 20, 'm', `${v}%`, { 'font-size': 20, ...mid }); }
   const ok = two.filter(v => !none(v[0])).sort((a, b) => pct(a[0]) - pct(b[0])), at = new Map(ok.map(v => [v[0], sx(pct(v[0]))]));
   if (ok.length === 2) { /* 두 표가 겹치지 않게 가운데에서 똑같이 벌린다 */
     let [a, b] = ok.map(v => at.get(v[0])); const lack = BW + 210 - (b - a);
@@ -763,7 +778,7 @@ scene(function meeting() {
       tag(s, x + (j >> 1) * P, ry + 9, W, TH, p.acc ? 'keep' : cls[i], { c: 5, r: 2.8, hy: 10, rail: ry });
     }
     T(s, x, 428, 'xb' + k, p.k, { 'font-size': 26 });
-    T(s, x, 458, 'm', p.s, { 'font-size': 18 });
+    T(s, x, 458, 'm', p.s, { 'font-size': 20 });
     if (p.h !== undefined) T(s, x + w, 428, 'b', p.h == null ? mal('자료 없음') : `${unit[0]}${p.h}${unit[1]}`, { 'font-size': 22, 'text-anchor': 'end' });
     x += cols[i] * P + G;
   });
@@ -779,7 +794,8 @@ scene(function clusters() {
   /* 배율: 가로와 세로에 모두 들어가는 가장 큰 값(최대 1) */
   let k = 1;
   const PX = 40, PY = 48;
-  k = Math.min(k, (RX - 40) / (nc(list[0].n, 1) * PX), ...rest.map(c => (CW - 16) / (nc(c.n) * PX)));
+  /* 맨 오른쪽 번호표도 가로대 안에 들어온다 */
+  k = Math.min(k, (RX - 45) / (nc(list[0].n, 1) * PX), ...rest.map(c => (CW - 17) / (nc(c.n) * PX)));
   const rowH = r => Math.max(...rest.slice(r * 3, r * 3 + 3).map(c => h(c.n, nc(c.n), PY)));
   let sum = 0; for (let r = 0; r < rows; r++) sum += rowH(r);
   k = Math.min(k, (566 - rows * (HEAD + FAN) - (rows - 1) * 14) / sum, (571 - 206) / h(list[0].n, nc(list[0].n, 1), PY));
@@ -798,9 +814,9 @@ scene(function clusters() {
   const M = list[0];
   rail(s, 0, RX - 50, HEAD);
   T(s, 0, 24, 'b' + (M.acc ? ' k' : ''), M.k, { 'font-size': 25 });
-  const b = bunch(M, 4, HEAD, 1);
+  const b = bunch(M, 1, HEAD, 1);
   T(s, -3, b + 82, 'xb' + (M.acc ? ' k' : ''), `${M.n}${mal('개')}`, { 'font-size': 76, 'letter-spacing': -3 });
-  T(s, 0, 564, 'm', DATA.notes.clusterKey, { 'font-size': 18 });
+  T(s, 0, 564, 'm', DATA.notes.clusterKey, { 'font-size': 20 });
   let y = HEAD;
   for (let r = 0; r < rows; r++) {
     rest.slice(r * 3, r * 3 + 3).forEach((c, i) => {
@@ -808,7 +824,7 @@ scene(function clusters() {
       rail(s, x, x + CW - 22, y);
       T(s, x, y - 22, 'b', c.k, { 'font-size': 20 });
       T(s, x + CW - 22, y - 22, 'xb', `${c.n}${mal('개')}`, { 'font-size': 24, 'text-anchor': 'end' });
-      bunch(c, x + 4, y);
+      bunch(c, x + 1, y);
     });
     y += HEAD + FAN + rowH(r) * k + 14;
   }
@@ -829,7 +845,7 @@ scene(function vote() {
     T(s, cx, TY + 60, 'xb' + (acc ? ' on' : ''), `${v}${mal('표')}`, { 'font-size': acc ? 27 : 22, ...mid });
     el('path', { d: `M${x + 10} ${TY + HD - 12} H${x + W - 10}`, fill: 'none', stroke: acc ? 'var(--card)' : 'var(--line)', 'stroke-width': 1.2 }, s);
     /* 과제 이름: 19px, 띄어쓰기에서 두 줄. 6자 이내 약칭 */
-    (HANJA.test(lab) ? [tomak(lab)[0]].flatMap(a => a.length > 1 ? [a.slice(0, Math.ceil(a.length / 2)).join(''), a.slice(Math.ceil(a.length / 2)).join('')] : a) : lab.split(' ')).forEach((p, j) => T(s, cx, TY + TH + 32 + j * 25, 'b', p, { 'font-size': 19, ...mid }));
+    (HANJA.test(lab) ? [tomak(lab)[0]].flatMap(a => a.length > 1 ? [a.slice(0, Math.ceil(a.length / 2)).join(''), a.slice(Math.ceil(a.length / 2)).join('')] : a) : lab.split(' ')).forEach((p, j) => T(s, cx, TY + TH + 32 + j * 25, 'b', p, { 'font-size': 20, ...mid }));
   });
   const by = TY + TH + 76, R3 = 2 * P + W;
   el('path', { class: 'cord keep', d: `M0 ${by} V${by + 9} H${R3} V${by}` }, s);
@@ -841,36 +857,31 @@ scene(function vote() {
 /* ---------- 07 연습 3: 과제 옮겨 걸기 ---------- */
 scene(function sort() {
   const s = byId('sort-svg'), B = DATA.buckets, I = BOARD.items, RH = 571 / B.length;
-  /* 왼쪽: 분류 전 걸이판. 번호 순서대로 7장씩 */
-  T(s, -4, 84, 'xb', String(I.length), { 'font-size': 108, 'letter-spacing': -4 });
-  T(s, 146, 52, 'b', mal('진행 과제'), { 'font-size': 23 });
-  T(s, 146, 82, 'm', DATA.notes.asof, { 'font-size': 18 });
-  const lr = Math.ceil(I.length / 7), lp = Math.min(82, 440 / lr);
-  for (let r = 0; r < lr; r++) rail(s, 0, 384, 130 + r * lp);
-  I.forEach((t, i) => {
-    const x = 2 + (i % 7) * 55, ry = 130 + Math.floor(i / 7) * lp;
-    tag(s, x, ry + 7, 47, lp - 20, t.cls === 'stop' ? 'stop' : '', { c: 10, r: 3.4, hy: 10, rail: ry });
-    T(s, x + 23.5, ry + 7 + (lp - 20) / 2 + 15, 'b' + (t.cls === 'stop' ? ' m' : ''), pad(t.no), { 'font-size': 18, ...mid });
-  });
+  /* 왼쪽: 분류 전 과제 전체를 큰 번호표 한 장으로 적는다. 번호는 오른쪽에서만 센다 */
+  const my = 571 / 2, LW = 188, LH = 236, ly = my - LH / 2;
+  rail(s, 0, LW + 8, ly - 12);
+  tag(s, 4, ly, LW, LH, '', { c: 36, r: 11, hy: 30, rail: ly - 12 });
+  T(s, 4 + LW / 2, ly + 142, 'xb', String(I.length), { 'font-size': Math.min(104, 176 / (String(I.length).length * .62)), 'letter-spacing': -3, ...mid });
+  [[mal('진행 과제'), 24, 'b', 180], [DATA.notes.asof, 20, 'm', 212]].forEach(([t, z, c, y]) => T(s, 4 + LW / 2, ly + y, c, t, { 'font-size': Math.max(16, Math.min(z, z * (LW - 14) / tw(t, z))), ...mid }));
   /* 가운데: 분류로 갈라지는 줄 */
-  const SX = 424, NX = 520, my = 571 / 2;
-  el('path', { class: 'cord', d: `M396 ${my} H${SX + 26}` }, s);
+  const SX = 212, NX = 290, x0 = 672, TX = NX + 98, room = x0 - TX - 14, fit = (t, z) => Math.max(16, Math.min(z, z * room / Math.max(1, tw(String(t), z))));
+  el('path', { class: 'cord', d: `M${LW + 4} ${my} H${SX + 26}` }, s);
   B.forEach((b, i) => {
     const y = i * RH, cy = y + RH / 2, stop = b.kind === mal('중단');
     if (b.acc) el('rect', { x: NX - 10, y: y + 1, width: 1440 - NX + 10, height: RH - 2, fill: 'var(--card)', stroke: 'var(--ink)', 'stroke-width': 2.5 }, s);
     el('path', { class: 'cord', style: b.acc ? 'stroke-width:3px' : '', d: `M${SX + 26} ${my} V${cy} H${NX - 12} M${NX - 22} ${cy - 7} L${NX - 12} ${cy} L${NX - 22} ${cy + 7}` }, s);
-    T(s, NX + 46, cy + (b.acc ? 25 : 18), 'xb', b.n, { 'font-size': b.acc ? 72 : 50, 'letter-spacing': -2, ...mid });
-    T(s, NX + 100, cy - (b.owner ? 20 : 6), 'b', b.name, { 'font-size': b.acc ? 26 : 22 });
-    T(s, NX + 100, cy + (b.owner ? 10 : 24), 'm', b.note, { 'font-size': 18 }); if (b.owner) T(s, NX + 100, cy + 37, 'b', b.owner, { 'font-size': 18 });
-    if (b.dec) decTag(s, Math.max(NX + 164, NX + 100 + tw(b.name, b.acc ? 26 : 22) + 14), cy - 45, decLabel(b.dec), 17);
+    T(s, NX + 46, cy + (b.acc ? 25 : 21), 'xb', b.n, { 'font-size': b.acc ? 72 : 58, 'letter-spacing': -2, ...mid });
+    const ns = fit(b.name, b.owner ? 27 : 28); T(s, TX, cy - (b.owner ? 20 : 5), 'b', b.name, { 'font-size': ns });
+    T(s, TX, cy + (b.owner ? 11 : 28), 'm', b.note, { 'font-size': fit(b.note, 22) }); if (b.owner) T(s, TX, cy + 41, 'b', b.owner, { 'font-size': fit(b.owner, 22) });
+    if (b.dec) decTag(s, TX + tw(b.name, ns) + 18, cy - 46, decLabel(b.dec), 18);
     /* 오른쪽 가로대: 앞 번호표(표지의 3장)를 맨 앞에 검 */
     const it = I.filter(t => t.b === b).sort((p, q) => q.front - p.front || p.no - q.no);
-    const x0 = 868, lines = Math.max(1, Math.ceil(it.length / 16)), row = Math.ceil(it.length / lines), tp = Math.min(62, (1424 - x0) / Math.max(1, row)), w = tp - 8, drop = (RH - 18) / lines, h = drop - 26, face = Math.min(21, w * 0.84); /* 한 가로대에 16장까지 걸고 넘으면 가로대를 늘린다 */
+    const lines = Math.max(1, Math.ceil(it.length / 16)), row = Math.ceil(it.length / lines), tp = Math.min(83, (1428 - x0) / Math.max(1, row)), w = tp - 9, drop = (RH - 18) / lines, h = drop - 24, face = Math.min(29, w * 0.62, h * 0.5); /* 한 가로대에 16장까지 걸고 넘으면 가로대를 늘린다 */
     for (let r = 0; r < lines; r++) rail(s, x0 - 4, 1424, y + 18 + r * drop);
     it.forEach((t, j) => {
       const x = x0 + (j % row) * tp, ry = y + 18 + Math.floor(j / row) * drop;
-      tag(s, x, ry + 7, w, h, t.cls, { c: 11, r: 4, hy: 12, rail: ry });
-      T(s, x + w / 2, ry + 7 + h / 2 + 18, 'b' + (t.front ? ' on' : stop ? ' m' : ''), pad(t.no), { 'font-size': face, ...mid });
+      tag(s, x, ry + 7, w, h, t.cls, { c: Math.min(13, w * .2), r: 4.5, hy: 13, rail: ry });
+      T(s, x + w / 2, ry + 7 + 20 + (h - 20) / 2 + face * .36, 'b' + (t.front ? ' on' : stop ? ' m' : ''), pad(t.no), { 'font-size': Math.max(16, face), ...mid });
     });
   });
 });
@@ -897,7 +908,7 @@ scene(function closing() {
     el('path', { d: `M${x + (i ? 9 : 0)} ${CUT + 8} H${x + w - (i < n - 1 ? 9 : 0)} V${BOT} H${x + (i ? 9 : 0)} Z`, fill: 'var(--card)', stroke: first ? 'var(--keep)' : 'var(--line)', 'stroke-width': first ? 4 : 1.5 }, s);
     T(s, x + 36, CUT + 82, 'xb' + (first ? ' k' : ''), day, { 'font-size': 46, 'letter-spacing': -1.5 });
     T(s, x + 36, CUT + 136, 'b', what, { 'font-size': Math.min(27, (w - 70) / tw(what, 1)) });
-    T(s, x + 36, CUT + 170, 'm', who, { 'font-size': 19 });
+    T(s, x + 36, CUT + 170, 'm', who, { 'font-size': 20 });
     if (dec) decTag(s, x + 36, CUT + 192, decLabel(dec), 17);
   });
   el('path', { d: `M${L} ${CUT + 4} H${R}`, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-dasharray': '2 9', 'stroke-linecap': 'round' }, s);
@@ -921,13 +932,13 @@ scene(function road() {
   /* 현재 */
   const nx = X(DATA.now);
   el('path', { class: 'cord', style: 'stroke-width:2.5px', d: `M${nx} 34 V${END}` }, s);
-  T(s, nx + 9, 50, 'b', DATA.notes.now, { 'font-size': 18 });
+  T(s, nx + 9, 50, 'b', DATA.notes.now, { 'font-size': 20 });
   let first = null;
   DATA.lanes.forEach((ln, i) => {
     const y = L0 + i * LH, by = y + 22;
     el('path', { class: 'cord soft', d: `M0 ${y} H1440` }, s);
     T(s, 0, y + 40, 'b', ln.k, { 'font-size': 21 });
-    T(s, 0, y + 67, 'm', ln.o, { 'font-size': 18 });
+    T(s, 0, y + 67, 'm', ln.o, { 'font-size': 20 });
     if (ln.prep) el('rect', { x: X(ln.prep[0]), y: by - 7, width: X(ln.prep[1]) - X(ln.prep[0]), height: 14, fill: 'var(--card)', stroke: 'var(--ink)', 'stroke-width': 1.5 }, s);
     if (ln.run) el('rect', { x: X(ln.run[0]), y: by - 7, width: X(ln.run[1]) - X(ln.run[0]), height: 14, fill: 'var(--tint)', stroke: 'var(--ink)', 'stroke-width': 1.5 }, s);
     else el('path', { class: 'rail', d: `M${X0} ${by} H1440` }, s);
@@ -936,7 +947,7 @@ scene(function road() {
       if (f && !first) first = m;
       tag(s, x - w / 2, by + 7, w, h, f ? 'keep' : '', { c: 12, r: 4, hy: 11, rail: by });
       T(s, x, by + h - 5, 'b' + (f ? ' on' : ''), `${mo(m[0])}/${m[1]}`, { 'font-size': 20, ...mid });
-      if (ln.markTxt) T(s, x > 1200 ? x - w / 2 - 12 : x + w / 2 + 12, by + h - 6, 'b', ln.markTxt[j], { 'font-size': 18, 'text-anchor': x > 1200 ? 'end' : 'start', style: 'paint-order:stroke;stroke:var(--board);stroke-width:7px;stroke-linejoin:round' });
+      if (ln.markTxt) T(s, x > 1200 ? x - w / 2 - 12 : x + w / 2 + 12, by + h - 6, 'b', ln.markTxt[j], { 'font-size': 20, 'text-anchor': x > 1200 ? 'end' : 'start', style: 'paint-order:stroke;stroke:var(--board);stroke-width:7px;stroke-linejoin:round' });
     });
   });
   if (first) T(s, Math.min(X(first) - 32, 1160), 50, 'b k', `${mal('1차 점검')}${mal(', ')}${DATA.monthNames ? DATA.monthNames[mo(first[0]) - 1] : mo(first[0]) + mal('월')} ${first[1]}${mal('일 경영회의')}`, { 'font-size': 20, style: 'paint-order:stroke;stroke:var(--board);stroke-width:7px;stroke-linejoin:round' });
@@ -944,16 +955,16 @@ scene(function road() {
   /* 범례 */
   const ly = 562;
   el('rect', { x: 1006, y: ly - 7, width: 40, height: 14, fill: 'var(--card)', stroke: 'var(--ink)', 'stroke-width': 1.5 }, s);
-  T(s, 1056, ly + 6, 'm', mal('준비'), { 'font-size': 18 });
+  T(s, 1056, ly + 6, 'm', mal('준비'), { 'font-size': 20 });
   el('rect', { x: 1112, y: ly - 7, width: 40, height: 14, fill: 'var(--tint)', stroke: 'var(--ink)', 'stroke-width': 1.5 }, s);
-  T(s, 1162, ly + 6, 'm', mal('실행'), { 'font-size': 18 });
+  T(s, 1162, ly + 6, 'm', mal('실행'), { 'font-size': 20 });
   tag(s, 1218, ly - 14, 22, 28, '', { c: 5, r: 2.4, hy: 7 });
-  T(s, 1250, ly + 6, 'm', mal('점검과 확인 (월/일)'), { 'font-size': 18 });
+  T(s, 1250, ly + 6, 'm', mal('점검과 확인 (월/일)'), { 'font-size': 20 });
   /* 왼쪽 아래 요약: 첫 레인의 준비 끝(계획서 제출)과 점검 간격을 DATA.lanes에서 계산 */
   const l0 = DATA.lanes.find(l => !l.markTxt), md = ([m, d]) => DATA.monthNames ? `${DATA.monthNames[mo(m) - 1]} ${d}` : `${mo(m)}${mal('월')} ${d}${mal('일')}`;
   const dt = v => { const [m, d] = spot(v); return new Date(yr(m), mo(m) - 1, d); };
   const wk = Math.round((dt(l0.marks[1]) - dt(l0.marks[0])) / 864e5 / 7);
-  T(s, 0, ly + 6, 'b', mun('{0} 실행 계획서 제출 뒤 {1}부터 {2}주 간격으로 {3}번 점검', md(l0.prep[1]), md(l0.marks[0]), wk, l0.marks.length), { 'font-size': 19 });
+  T(s, 0, ly + 6, 'b', mun('{0} 실행 계획서 제출 뒤 {1}부터 {2}주 간격으로 {3}번 점검', md(l0.prep[1]), md(l0.marks[0]), wk, l0.marks.length), { 'font-size': 20 });
 });
 
 /* ---------- 큰 번호표 배경, 결정 번호, 키커 번호 ---------- */
@@ -1312,8 +1323,36 @@ scene(function chrome() {
   }
   W.addEventListener('load', function () { setTimeout(name, 0); });
   /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  /* 두 줄이 된 제목은 줄이기 전에 먼저 위의 빈 곳으로 올린다. 위에 다른 글자가 있으면 거기까지만 올린다. */
+  function lift(s, h, S, first) {
+    if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+    var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+      r.selectNodeContents(w.currentNode);
+      var b = r.getBoundingClientRect();
+      if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+    }
+    var up = Math.min(box(h).top - top, S.width * 0.024);
+    if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+  }
+  function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+  /* 두 줄 제목에 밀린 부제나 제목 자신이 다른 글자와 겹치는지 본다. */
+  function hits(s, h) {
+    var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+    if (u && u.textContent.trim()) a.push(box(u));
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+    }
+    return false;
+  }
+  function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
   function fitTitles() {
-    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    var low = 1, all = [];
     slides().forEach(function (s) {
       if (s.hasAttribute('data-hd-skip')) return;
       var h = s.querySelector('[data-hd="title"]');
@@ -1322,21 +1361,30 @@ scene(function chrome() {
         return e && e.getClientRects().length && e.textContent.trim();
       })[0];
       var S = s.getBoundingClientRect(), W = S.width;
-      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      ['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
       var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
       function bad() {
         var b = box(h);
         if (b.right > S.right - pad + 2) return true;
+        if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+        if (b.height > first.height * 1.5 && hits(s, h)) return true;
         return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
       }
       if (!bad()) return;
       var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
       h.style.whiteSpace = 'normal';
       h.style.lineHeight = '1.2';
+      h.style.setProperty('text-wrap', 'balance');
       h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      if (bad()) h.style.lineHeight = '1.14';
+      if (bad()) lift(s, h, S, first);
       while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (k < 1) low = Math.min(low, k);
     });
+    /* 한 장이라도 줄었으면 크기가 같던 본문 제목을 모두 같은 크기로 맞춘다. */
+    if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
   }
   function tidy() { try { fitTitles(); name(); } catch (e) {} }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

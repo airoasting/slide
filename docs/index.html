@@ -27,7 +27,7 @@
     document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="./assets/site.css?v=8" />
+<link rel="stylesheet" href="./assets/site.css?v=9" />
 </head>
 <body data-world="slide" id="top">
 
@@ -134,7 +134,7 @@
     <div class="prompt-head">
       <div class="modal-eyebrow" id="promptEyebrow">프롬프트</div>
       <h2 class="prompt-title" id="promptTitle">시스템 프롬프트</h2>
-      <p class="prompt-lede">복사해서 Claude, ChatGPT, Codex 대화창에 붙여 넣거나 .md 파일로 첨부한 다음, 만들 내용을 이어서 말씀하세요. 디자인 규칙과 원본 템플릿이 함께 들어 있어 다른 파일이나 URL은 필요 없습니다. 파워포인트 파일이 필요하면 "파워포인트로 만들어줘"라고 덧붙이세요.</p>
+      <p class="prompt-lede">복사해서 Claude, ChatGPT, Codex 대화창에 붙여 넣거나 .md 파일로 첨부한 다음, 만들 내용을 이어서 말씀하세요. 디자인 규칙과 원본 템플릿이 함께 들어 있어 다른 파일이나 URL은 필요 없습니다. 파워포인트 파일이 필요하면 "파워포인트로 만들어줘", 다른 언어가 필요하면 "영어로 만들어줘", 글자가 작으면 "글자를 크게 해줘"라고 덧붙이세요.</p>
       <div class="prompt-actions">
         <button class="btn btn-primary" id="promptCopy">
           프롬프트 복사
@@ -171,7 +171,7 @@
         <div>
           <h3>용도로 좁히기</h3>
           <p>검색창에 "이사회", "카탈로그", "워크숍"처럼 떠오르는 단어를 입력하거나, <strong>용도</strong>·<strong>컬러</strong> 필터로 후보를 좁힙니다.</p>
-          <p class="note">예: 투자 설명회라면 용도 "투자 유치"를 고르면 5종만 남습니다.</p>
+          <p class="note">예: 투자 설명회라면 용도 "투자 유치"를 고르면 3종만 남습니다.</p>
         </div>
       </div>
 
@@ -198,7 +198,7 @@
         <div>
           <h3>AI 대화창에 붙여 넣고 내용 말하기</h3>
           <p>Claude, ChatGPT, Codex 대화창에 붙여 넣고 주제와 청중, 넣을 숫자를 이어서 말합니다. 붙여 넣기에 너무 길다고 나오면 "프롬프트 보기"에서 <strong>.md 파일로 받기</strong>를 눌러 파일로 첨부합니다.</p>
-          <p class="note">파워포인트 파일이 필요하면 "파워포인트로 만들어줘"라고 덧붙이세요.</p>
+          <p class="note">파워포인트 파일이 필요하면 "파워포인트로 만들어줘", 다른 언어가 필요하면 "영어로 만들어줘", 글자가 작으면 "글자를 크게 해줘"라고 덧붙이세요.</p>
         </div>
       </div>
 
@@ -630,12 +630,12 @@
   const grid = document.getElementById('grid');
   const visibleCountEl = document.getElementById('visibleCount');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const sameWord = (x) => x.replace(/임원\s*회의/g, '경영회의').replace(/워크샵/g, '워크숍').replace(/사업\s*계획|경영\s*계획|(내년|차년도|새해)\s*(사업\s*)?계획/g, '사업계획').replace(/프리젠테이션/g, '프레젠테이션');
+  const sameWord = (x) => x.replace(/(임원|대표이사|대표님?|사장님?|경영진|팀장|본부장)\s*(회의|보고)/g, '경영회의').replace(/워크샵/g, '워크숍').replace(/사업\s*계획|경영\s*계획|(내년|차년도|새해)\s*(사업\s*)?계획/g, '사업계획').replace(/프리젠테이션/g, '프레젠테이션');
   const squeeze = (x) => sameWord(x.toLowerCase()).replace(/[\s·,]+/g, '');
   const thumb = (t, s) => `./assets/thumbs/${t.slug}-${s}.webp`;
 
   // 별명은 검색에, 맞지 않는 자리는 상세 창에 쓴다
-  const politely = (x) => x.replace(/무거움(?=\.|$)/g, '무겁습니다').replace(/음(?=\.|$)/g, '습니다').replace(/함(?=\.|$)/g, '합니다').replace(/임(?=\.|$)/g, '입니다').replace(/고름(?=\.|$)/g, '고릅니다');
+  const politely = (x) => x.replace(/무거움(?=\.|$)/g, '무겁습니다').replace(/고름(?=\.|$)/g, '고릅니다').replace(/보여 줌(?=\.|$)/g, '보여 줍니다').replace(/씀(?=\.|$)/g, '씁니다').replace(/만듦(?=\.|$)/g, '만듭니다').replace(/않음\((.*?) 권장\)(?=\.|$)/g, '않습니다. $1 권합니다').replace(/나음(?=\.|$)/g, '낫습니다').replace(/음(?=\.|$)/g, '습니다').replace(/함(?=\.|$)/g, '합니다').replace(/임(?=\.|$)/g, '입니다');
   fetch('./index.json').then(r => r.json()).then(j => (j.templates || []).forEach(t => {
     const i = TEMPLATES.findIndex(x => x.slug === t.slug);
     if (!cards[i]) return;
@@ -658,11 +658,13 @@
   // -------- 추천 5종: 가리킨 칸이 넓어진다 --------
   (function renderFeatured() {
     const root = document.getElementById('featuredGrid');
-    ['consulting-deck', 'horizon-board', 'quarter-trace', 'keynote-mono', 'vista-cinema'].forEach((slug, n) => {
+    // 숫자는 접힌 칸에서 보일 자리(그림 폭의 %)다
+    [['consulting-deck', 84], ['horizon-board', 68], ['quarter-trace', 77], ['keynote-mono', 43], ['vista-cinema', 60]].forEach(([slug, look], n) => {
       const idx = TEMPLATES.findIndex(t => t.slug === slug), t = TEMPLATES[idx];
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'pick-item' + (n ? '' : ' is-on');
+      b.style.setProperty('--look', `-${look}%`);
       b.innerHTML = `<img loading="lazy" src="./assets/screenshots/${slug}-${t.shots[0]}.png" alt="" /><span class="pick-label">${t.name}</span>`;
       const on = () => root.querySelectorAll('.pick-item').forEach(x => x.classList.toggle('is-on', x === b));
       b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') on(); });
@@ -711,7 +713,7 @@
     card.tabIndex = 0;
     card.setAttribute('role', 'button');
     card.setAttribute('aria-label', `${t.name} 자세히 보기`);
-    card.dataset.search = [t.name, t.nameEn, t.tagline, ...(t.mood || []), ...(t.occasion || []), t.group.words, schemeWords[t.scheme]].map(squeeze).join('|');
+    card.dataset.search = [t.name, t.nameEn, t.slug, t.slug.replace(/-/g, ''), t.tagline, ...(t.mood || []), ...(t.occasion || []), t.group.words, schemeWords[t.scheme]].map(squeeze).join('|');
     card.innerHTML = `
       <div class="card-frame">${t.shots.map((s, n) => `<img class="${n ? '' : 'is-active'}" loading="lazy" src="${thumb(t, s)}" alt="${t.name} 슬라이드 ${s}" />`).join('')}</div>
       <div class="card-pager" aria-hidden="true">${t.shots.map((_, n) => `<span class="${n ? '' : 'is-active'}"></span>`).join('')}</div>
@@ -746,35 +748,50 @@
   });
   catalogMain.addEventListener('pointerleave', () => catalogMain.style.removeProperty('--glow'));
 
+  const langNote = document.createElement('p');
+  langNote.className = 'empty lang-note hidden';
+  langNote.textContent = '모든 템플릿은 다른 언어로도 만들 수 있습니다. 프롬프트를 붙여 넣은 뒤 "영어로 만들어 주세요"처럼 덧붙이세요.';
   const empty = document.createElement('p');
   empty.className = 'empty hidden';
+  const nearNote = document.createElement('p');
+  nearNote.className = 'empty lang-note hidden';
+  grid.prepend(nearNote);
   empty.innerHTML = '맞는 템플릿이 없습니다.<span class="empty-near"></span><button class="btn btn-ghost" type="button">조건 지우기</button>';
   empty.querySelector('button').addEventListener('click', clearFilters);
   grid.appendChild(empty);
+  grid.prepend(langNote);
 
-  // 같은 갈래에서 바로 옆에 놓인 둘을 비슷한 템플릿으로 권한다
+  // 이름과 용도에 쓴 낱말이 많이 겹치는 둘을 비슷한 템플릿으로 권한다. 드문 낱말일수록 크게 치고, 갈래가 같으면 조금 더한다
+  const STOP = /^(보고|보고서|자료|발표|회의|점검|리뷰|공유|사전|정기|덱|및|와|과)$/;
+  const wordsOf = (t) => new Set([t.name, ...(t.occasion || [])].join(' ').split(/[\s,·()]+/).map(w => w.replace(/(과|와|의|을|를)$/, '')).filter(w => w.length > 1 && !STOP.test(w)));
+  const wordSets = TEMPLATES.map(wordsOf), often = {};
+  wordSets.forEach(set => set.forEach(w => { often[w] = (often[w] || 0) + 1; }));
+  // 낱말만으로 어긋나는 것은 짝을 직접 정한다
+  const PAIR = Object.fromEntries('infra-ledger horizon-board quarter-trace|risk-mono marker-brief townhall-letter|board-preread navy-gold horizon-board|board-game switch-grid olive-modern|isotype-review sand-diagram type-block|scenario-fork strategy-atlas bulletin-navy|marker-brief dialogue-log risk-mono|impact-blocks receipt-review switch-grid|metro-platform pmo-status jogakbo|navy-library binder-note ticket-workshop|soft-neumorph bw-typo black-yellow'.split('|').map(r => { const [k, ...v] = r.split(' '); return [k, v]; }));
   function neighbors(t) {
-    const kin = TEMPLATES.filter(x => x.group === t.group), at = kin.indexOf(t);
-    return [1, 2].map(k => kin[(at + k) % kin.length]).filter((x, i, all) => x !== t && all.indexOf(x) === i);
+    if (PAIR[t.slug]) return PAIR[t.slug].map(k => TEMPLATES.find(x => x.slug === k));
+    const mine = wordSets[TEMPLATES.indexOf(t)];
+    return TEMPLATES.map((x, i) => [[...wordSets[i]].reduce((n, w) => n + (mine.has(w) ? 1 / often[w] : 0), 0) + (x.group === t.group ? 0.3 : 0), i])
+      .filter(([, i]) => TEMPLATES[i] !== t).sort((p, q) => q[0] - p[0] || p[1] - q[1]).slice(0, 2).map(([, i]) => TEMPLATES[i]);
   }
 
   // -------- FILTERS --------
   const state = { scheme: 'all', group: 'all', q: '' };
   // 띄어 쓴 낱말은 모두 들어맞아야 한다. 어느 템플릿에나 해당하는 말(PPT, 템플릿)은 빼고 찾는다.
   // 붙여 쓴 말(이사회보고)도 띄어 쓴 말과 같게 찾는다.
-  const queryWords = (q) => sameWord(q.replace(/m\s*&\s*a/gi, '인수합병')).replace(/(원가|비용)\s*절감/g, '원가절감').replace(/(고객|소비자)\s*(불만|클레임)/g, '고객불만').replace(/경쟁사?\s*(비교|분석)?(?=\s|$)/g, '경쟁사').replace(/해외\s*진출|글로벌\s*진출/g, '해외진출').replace(/전년\s*대비/g, '전년대비').replace(/중대\s*재해/g, '중대재해').replace(/회사\s*소개서?/g, '회사소개').replace(/재발\s*방지/g, '재발방지').replace(/([가-힣]{2,})(보고서|보고|발표|회의)(?=\s|$)/g, '$1 $2').split(/\s+/).map(w => w.replace(/(하는|하기|했다|했어요?|합니다|해야|받아야|스러운|스럽게|하게|에서|으로|에게)$/, '') || w).filter(w => w && !/^(ppt|pptx|파워포인트|슬라이드|템플릿|발표자료|자료|내일|오늘|모레|이번|이번주|다음주|급한|급|빨리|함|한다|해요|만들|만들어|만들어줘|필요한|필요|위한|관련|용|좋은|쓸|왜|좀|제일|가장)$/.test(w));
+  const queryWords = (q) => sameWord(q.replace(/m\s*&\s*a/gi, '인수합병')).replace(/(원가|비용)\s*절감/g, '원가절감').replace(/(고객|소비자)\s*(불만|클레임)/g, '고객불만').replace(/경쟁사?\s*(비교|분석)?(?=\s|$)/g, '경쟁사').replace(/해외\s*진출|글로벌\s*진출/g, '해외진출').replace(/전년\s*대비/g, '전년대비').replace(/중대\s*재해/g, '중대재해').replace(/회사\s*소개서?/g, '회사소개').replace(/재발\s*방지/g, '재발방지').replace(/([가-힣]{2,})(보고서|보고|발표|회의)(?=\s|$)/g, '$1 $2').split(/\s+/).map(w => w.replace(/(하는|하기|했다|했어요?|합니다|해야|받아야|스러운|스럽게|하게|에서|으로|에게)$/, '') || w).filter(w => w && !/^(ppt|pptx|파워포인트|슬라이드|템플릿|발표자료|발표|자료|내일|오늘|모레|이번|이번주|다음주|급한|급|빨리|함|한다|해요|만들|만들어|만들어줘|필요한|필요|위한|관련|용|좋은|쓸|받을|할|때|증액|왜|좀|제일|가장|영어|영문|영어로|영어판|일본어|일본어로|일어|중국어|중국어로|외국어|영어자료|english|japanese|chinese)$/.test(w));
 
   // 경영자가 쓰는 말을 템플릿 설명에 있는 말로 잇는다. 왼쪽 낱말로 찾으면 오른쪽 낱말도 함께 찾는다.
   const LIKE = [
-    ['사과 사과문 사고 안전사고 재발방지 위기 장애', '리스크 전직원타운홀'], ['감원 희망퇴직 구조조정', '전직원타운홀'], ['벤처 엔젤', '스타트업 벤처'], ['지연 지체 연기', '지연 진척 pmo'],
+    ['사과 사과문 사고 안전사고 재발방지 위기 장애', '리스크 전직원타운홀'], ['감원 희망퇴직 구조조정 해고 권고사직', '전직원타운홀'], ['인건비 퇴사 이직 퇴직 정원', '인력계획 퇴직'], ['보안 해킹 개인정보', '플랫폼 시스템 it 리스크'], ['벤처 엔젤', '스타트업 벤처'], ['지연 지체 연기', '지연 진척 pmo'],
     ['교육 연수 강의 강연 특강 세미나 신입 온보딩 매뉴얼', '교육'], ['채용 구직 리크루팅', '채용'], ['공지 안내 사내공지', '타운홀 뉴스레터'],
     ['주주총회 주총', '이사회 의결'], ['주간회의 주간보고 주간 주례 월례', '주간 월간 진척'], ['회사소개', '제안서 투자유치'],
-    ['제조 공장 생산 현장 품질', '원인분석 현장 공정'], ['원가 비용 손익 영업이익 이익 수익성', '실적 손익 결산'], ['매출 판매 영업', '실적 영업 매출'],
+    ['제조 공장 생산 현장 품질', '원인분석 현장 공정'], ['원가 비용 손익 영업이익 이익 수익성 적자 흑자 손실', '실적 손익 결산'], ['매출 판매 영업', '실적 영업 매출'],
     ['예산 투자안 품의 결재 승인', '승인 의결 결재'], ['조직개편 인사 인력', '조직 인사 인력'], ['신년사 비전선포 시무식', '키노트 비전 신년사'],
-    ['신사업 사업계획 중장기', '전략 사업계획 신사업'], ['프로젝트 진척 일정 pmo', '프로젝트 진척 pmo'], ['고객 소비자 설문 인터뷰', '고객 리서치 인터뷰'],
+    ['신사업 사업계획 중장기', '전략 사업계획 신사업'], ['프로젝트 진척 일정 pmo 로드맵 추진계획 마일스톤', '프로젝트 진척 pmo'], ['고객 소비자 설문 인터뷰', '고객 리서치 인터뷰'],
     ['트렌드 동향 전망 시장', '시장 트렌드 전망'], ['회의 임원회의 경영회의', '경영회의 경영진'], ['시스템 it 전산 플랫폼 ai', '플랫폼 시스템 it ai'],
     ['kpi okr 핵심지표 성과지표', '핵심지표 월간지표 달성률'], ['원가절감', '손익 업무효율화 수익성'], ['경쟁사', '시장분석 산업분석 영업'], ['고객불만 클레임 voc', '해지 고객조사'],
-    ['인수합병 인수 합병 매각', '컨설팅 의결'], ['해외진출', '시장규모 신사업 중장기'], ['임금 급여 연봉 보상', '인력계획 전직원타운홀'], ['중대재해 산재', '리스크 전직원타운홀'], ['전년대비 전년', '분기실적 연간'],
+    ['벤치마킹', '시장분석 산업분석'], ['인수합병 인수 합병 매각', '컨설팅 의결'], ['해외진출', '시장규모 신사업 중장기'], ['임금 급여 연봉 보상', '인력계획 전직원타운홀'], ['중대재해 산재', '리스크 전직원타운홀'], ['전년대비 전년', '분기실적 연간'],
     ['임원 대표이사 대표 사장 상사 본부장', '경영회의 경영진 이사회'], ['하락 감소 부진 악화 떨어진 줄었나', '하락 감소 원인'], ['충원 신규채용 증원', '채용 인력계획'],
     ['심플 미니멀 단순 간단 simple', '간결한 담백한 절제된'], ['깔끔 깨끗 정갈', '정돈된 단정한 담백한'], ['고급 세련 럭셔리 프리미엄', '절제된 정교한 묵직한'], ['화려 튀 강렬 눈에띄 임팩트', '대담한 선명한 극적인'],
     ['귀여 재미 재밌 발랄', '경쾌한 활기찬 친근한'], ['전문 프로페셔널 진지 격식', '신뢰감있는 격식있는 분석적'], ['부드러 포근', '따뜻한 다정한'],
@@ -810,24 +827,35 @@
     // 모든 낱말에 맞는 것이 없으면 가장 많은 낱말에 맞는 것만 보여 준다. 절반도 못 맞히면 없다고 알린다.
     const hits = cards.map(c => words.filter(w => exact ? fits(c, w) : alike(w).some(x => fits(c, x))).length);
     const need = Math.max(Math.ceil(words.length / 2), ...hits);
+    // 비슷한 말로 넓혀 찾았으면 이름과 용도에 많이 맞는 순서로 6종까지만 보인다
+    const rank = cards.map((c, i) => { const t = TEMPLATES[i], main = [t.name, ...(t.occasion || []), ...(t.aliases || [])].map(squeeze).join('|'); return words.reduce((n, w) => n + new Set(alike(w).filter(x => fits(c, x))).size + 2 * new Set(alike(w).filter(x => main.includes(x))).size, 0); });
+    const wide = words.length && !exact, ok = (c, i) => hits[i] >= need && (state.scheme === 'all' || c.dataset.scheme === state.scheme) && (state.group === 'all' || c.dataset.group === state.group);
+    const all = wide ? cards.map((c, i) => ok(c, i) ? i : -1).filter(i => i >= 0) : [];
+    const top = wide && all.length > 8 ? new Set(all.sort((a, b) => rank[b] - rank[a] || a - b).slice(0, 6)) : null;
     cards.forEach((card, i) => {
       const matchScheme = state.scheme === 'all' || card.dataset.scheme === state.scheme;
       const matchGroup = state.group === 'all' || card.dataset.group === state.group;
-      const matchSearch = !words.length || hits[i] >= need;
+      const matchSearch = !words.length || (hits[i] >= need && (!top || top.has(i)));
       const show = matchScheme && matchGroup && matchSearch;
       card.classList.toggle('hidden', !show);
       if (show) visible++;
     });
+    // 찾는 말이 있으면 갈래 대신 잘 맞는 순서로 놓는다
+    const line = cards.map((c, i) => i).sort((a, b) => rank[b] - rank[a] || a - b);
+    line.forEach((i, k) => { cards[i].style.order = words.length ? k + 1 : ''; });
     visibleCountEl.textContent = visible;
+    nearNote.classList.toggle('hidden', !top);
+    if (top) nearNote.textContent = `검색어와 가장 가까운 ${top.size}종입니다. 업종은 프롬프트에서 바꿀 수 있으니, 보고하는 상황으로 찾으면 더 정확합니다.`;
+    langNote.classList.toggle('hidden', !/영어|영문|일본어|일어|중국어|외국어|english|japanese|chinese/.test(state.q));
     Object.entries(heads).forEach(([key, head]) => {
       const n = cards.filter(c => c.dataset.group === key && !c.classList.contains('hidden')).length;
-      head.classList.toggle('hidden', !n);
+      head.classList.toggle('hidden', !n || !!words.length);
       head.querySelector('span').textContent = n;
     });
     empty.classList.toggle('hidden', visible > 0);
     if (!visible) {
       const near = nearest(words), box = empty.querySelector('.empty-near');
-      box.textContent = near.length ? ' 가까운 템플릿은 다음과 같습니다.' : ' 다른 낱말로 찾아 보세요.';
+      box.textContent = near.length ? ' 가까운 템플릿은 다음과 같습니다.' : ' 모든 템플릿은 업종을 바꿔 쓸 수 있습니다. "분기 실적", "투자 유치"처럼 보고하는 상황으로 찾아 보세요.';
       near.forEach(i => {
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'chip'; b.textContent = TEMPLATES[i].name;
@@ -1112,7 +1140,7 @@
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
-  const COPIED = '복사했습니다. AI 대화창에 붙여 넣고 이어서 쓰세요. 예: "3분기 실적, 임원회의용, 5장, 아래 숫자로 만들어 주세요." 너무 길다고 나오면 .md 파일로 첨부하면 됩니다.';
+  const COPIED = '복사했습니다. AI 대화창에 붙여 넣고 이어서 쓰세요. 예: "3분기 실적, 임원회의용, 5장, 아래 숫자로 만들어 주세요." 다른 언어가 필요하면 "영어로 만들어 주세요"라고 덧붙이세요. 너무 길다고 나오면 .md 파일로 첨부하면 됩니다.';
   async function copyPrompt(text) {
     try {
       await navigator.clipboard.writeText(text);
@@ -1170,7 +1198,7 @@
     new IntersectionObserver(async (es, io) => {
       if (!es.some(e => e.isIntersecting)) return;
       io.disconnect();
-      try { await load('./vendor/slide-charts.js?v=11'); await load('./charts/charts.js?v=11'); } catch (e) { return; }
+      try { await load('./vendor/slide-charts.js?v=12'); await load('./charts/charts.js?v=12'); } catch (e) { return; }
       root.querySelectorAll('.kind').forEach((el, i) => {
         const [key, , id] = KINDS[i], of = window.CHART_LIBRARY.filter(c => c.group === key), c = of.find(x => x.id === id) || of[0];
         el.querySelector('.kind-n').textContent = of.length;

@@ -35,15 +35,15 @@
   "formality": "high",
   "density": "high",
   "palette": {
-    "bg": "#F5F7F6",
-    "accent": "#0B6C80",
-    "deep": "#07475A",
-    "shoal": "#B7D8DD",
-    "stone": "#D6DDDC",
-    "pier": "#8FA0A3",
-    "sign": "#B8400F",
-    "ink": "#13272E",
-    "description": "콘크리트 회색 바탕에 청록 물 한 색을 쓰고, 주황은 원금선, 막힌 문, 모자란 양에만 쓰는 배색"
+    "bg": "#F7F5F0",
+    "accent": "#17679E",
+    "deep": "#0C446C",
+    "shoal": "#BCDDEE",
+    "stone": "#E2DDD2",
+    "pier": "#A69C8A",
+    "sign": "#A3370B",
+    "ink": "#211D17",
+    "description": "따뜻한 흰 바탕에 파란 물 한 색을 쓰고, 주황은 원금선, 막힌 문, 모자란 양에만 쓰는 배색"
   },
   "typography": {
     "family": "Pretendard Variable",

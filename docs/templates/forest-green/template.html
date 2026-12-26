@@ -37,32 +37,44 @@ body { overflow: hidden; font-family: var(--letter); word-break: keep-all; -webk
 .scope { position: absolute; left: 7.5cqw; top: 18.4cqh; font-size: 1.5cqw; font-weight: 700; line-height: 1.35; white-space: nowrap; }
 .floor { position: absolute; left: 7.5cqw; right: 7.5cqw; top: 26.6667cqh; bottom: 11.1111cqh; }
 .floor svg { width: 100%; height: 100%; }
-.cite { position: absolute; left: 7.5cqw; right: 7.5cqw; bottom: 4.4cqh; display: flex; justify-content: space-between; gap: 3cqw; font-size: 1cqw; line-height: 1.4; color: var(--dim); }
-.cite b { flex: none; max-width: 24cqw; margin-right: 5cqw; color: var(--glow); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.duo { display: grid; grid-template-columns: 1fr 20cqw; gap: 3.5cqw; }
-.facts { display: grid; grid-auto-rows: 1fr; gap: 2cqh; }
-.facts div { display: flex; flex-direction: column; justify-content: center; padding: 0 1.8cqw; background: var(--patch); border-radius: 1.6cqw 0.9cqw 1.9cqw 1cqw; }
-.facts b { font-size: 3cqw; font-weight: 850; line-height: 1.1; letter-spacing: -0.03em; }
-.facts b small { font-size: 0.45em; letter-spacing: 0; }
-.facts span { margin-top: 0.8cqh; font-size: 1.2cqw; font-weight: 600; line-height: 1.45; color: var(--dim); }
+.cite { position: absolute; left: 7.5cqw; right: 7.5cqw; bottom: 4.4cqh; display: flex; justify-content: space-between; gap: 3cqw; font-size: 1.0625cqw; line-height: 1.4; color: var(--dim); }
+.cite b { flex: none; max-width: 24cqw; color: var(--glow); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.duo { display: flex; flex-direction: column; justify-content: space-between; }
+.duo svg { height: 82.5%; }
+/* 숲 아래 한 줄. 큰 숫자 옆에 설명을 두 줄까지 붙인다. 상자를 두르지 않는다 */
+.facts { display: grid; grid-template-columns: 0.95fr 1.08fr 1fr; gap: 3cqw; }
+.facts div { display: flex; align-items: center; gap: 1.3cqw; }
+.facts b { flex: none; font-size: 2.75cqw; font-weight: 850; line-height: 1.1; letter-spacing: -0.03em; }
+.facts b small { margin-left: 0.15em; font-size: 0.5em; letter-spacing: 0; }
+.facts span { font-size: 1.3cqw; font-weight: 600; line-height: 1.4; color: var(--dim); }
 /* 표지 */
 .opening .title { position: absolute; left: 5cqw; top: 8cqh; width: 50cqw; }
 .opening .by { font-size: 1.125cqw; font-weight: 700; color: var(--dim); }
 .opening h1 { margin-top: 7cqh; font-size: 6cqw; font-weight: 900; line-height: 1.08; letter-spacing: -0.045em; }
-.opening .lead { width: 46cqw; margin-top: 3.4cqh; font-size: 1.55cqw; font-weight: 600; line-height: 1.55; }
+.opening .lead { width: 46cqw; margin-top: 3.4cqh; font-size: 1.55cqw; font-weight: 600; line-height: 1.55; text-wrap: balance; }
 .opening .rule { width: 42cqw; margin-top: 3cqh; padding-top: 2cqh; border-top: 2px solid var(--line); font-size: 1.25cqw; font-weight: 700; line-height: 1.5; color: var(--dim); }
 .wish { position: absolute; width: 20cqw; transform: translate(-50%, -50%); text-align: center; font-size: 1.2cqw; font-weight: 700; line-height: 1.4; color: var(--mist); }
 .wish b { display: block; white-space: nowrap; font-size: 3.6cqw; font-weight: 900; line-height: 1.15; letter-spacing: -0.04em; }
 .wish.pick { color: var(--fir); }
 .wish.pick b { font-size: 4.6cqw; }
-/* 부록 */
-.sums { width: 100%; border-collapse: collapse; font-size: 1.15cqw; line-height: 1.45; }
-.sums td { padding: 1.35cqh 1cqw 1.35cqh 0; border-bottom: 1.5px solid var(--line); vertical-align: top; }
-.sums td:first-child { width: 17cqw; font-weight: 800; }
-.sums td:last-child { width: 13cqw; padding-right: 0; text-align: right; font-weight: 850; }
 @media print { html, body { overflow: visible; } .slide { position: relative !important; opacity: 1 !important; visibility: visible !important; width: 1600px; height: 900px; break-after: page; } }
 </style>
 <style id="sl-169">
+  /* 긴 제목은 옆으로 밀지 않고 두 줄로 접는다(fitTitles). */
+  [data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+  /* 한자와 가나는 한글 자간을 쓰면 빽빽하다. */
+  :root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+  /* 휴대전화를 세로로 들고 열면 돌려 보라고 한 번 알린다. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+    html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+    html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+    html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+  }
+  @keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @media print { html::after { display: none !important; } }
+  /* 여러 줄 글의 끝줄에 한 낱말만 남지 않게 한다. */
+  .sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
   /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
@@ -153,7 +165,7 @@ window.slWord = (function () {
   <div class="title">
     <p class="by">솔길 경영회의 보고 · 2026년 12월 18일</p>
     <h1>2027년 광고 예산<br><em>전환 제안</em></h1>
-    <p class="lead">광고비를 2.1배로 늘리는 동안 재구매율은 1%p만 오름. 광고비 126억 원 가운데 40억 원을 함께 걷고 달리는 고객 모임(크루) 운영으로 옮기는 안을 제안함.</p>
+    <p class="lead">3년 새 광고비는 2.1배로 늘고 재구매율은 1%p만 오름.<br>광고비 40억 원을 함께 걷고 달리는 고객 모임(크루)<br>운영으로 옮길 것을 제안함.</p>
     <p class="rule">나무 한 그루가 값 하나임. 노란 나무는 크루의 몫, 밑동은 줄어든 몫임</p>
   </div>
   <div class="wish pick" style="left: 70.12%; top: 29.1%"><span>승인 요청</span><b>40억 원</b><span>광고비 안에서 이동</span></div>
@@ -165,7 +177,7 @@ window.slWord = (function () {
   <p class="where"><b>요약</b><span>솔길 경영회의 · 2026년 12월</span></p>
   <h2 class="claim" data-hd="title">광고비 <em>40억 원</em>을 고객 모임으로 옮기는 안을 요청함</h2>
   <p class="scope" data-hd="sub">2027년 광고비 126억 원의 배분(나무 1그루 = 1억 원, 노란 나무 = 크루 운영)</p>
-  <div class="floor duo" data-hd="body"><svg data-fig="brief" viewBox="0 0 984 560" role="img" aria-label="126그루 가운데 40그루가 크루 운영으로 옮겨 감"></svg><div class="facts"><div><b>44.5<small>억 원</small></b><span>2028년 매출 증가 목표. 공헌이익으로는 18억 원</span></div><div><b>-12<small>억 원</small></b><span>효과가 없을 때 2027년 공헌이익. 6월 말에 확대를 멈춤</span></div></div></div>
+  <div class="floor duo" data-hd="body"><svg data-fig="brief" viewBox="0 0 1360 462" role="img" aria-label="126그루 가운데 40그루가 크루 운영으로 옮겨 감"></svg><div class="facts"><div><b><em>12월 18일</em></b><span>경영회의<br>승인 요청일</span></div><div><b>+44.5<small>억 원</small></b><span>2028년 매출 목표<br>공헌이익 18억 원 증가</span></div><div><b>-12<small>억 원</small></b><span>효과가 없을 때 2027년 이익<br>6월 말에 확대 중단</span></div></div></div>
   <p class="cite"><span>주: 공헌이익 = 매출에서 변동비를 뺀 이익(매출의 40%). 총액 126억 원은 늘지 않음. 출처: 솔그늘 파트너스 예산안(2026.12)</span><b>솔그늘 파트너스</b></p>
 </section>
 <section class="slide moss" data-id="yield">
@@ -173,14 +185,14 @@ window.slWord = (function () {
   <p class="where"><b>진단 · 광고 효율</b><span>솔길 경영회의 · 2026년 12월</span></p>
   <h2 class="claim" data-hd="title">광고비 1원당 매출이 3년 새 <em>41%</em> 줄어듦</h2>
   <p class="scope" data-hd="sub">광고비 1원이 만든 매출(나무 1그루 = 1원, 밑동 = 2023년보다 줄어든 1원, 2023~2026년)</p>
-  <div class="floor" data-hd="body"><svg data-fig="yield" viewBox="0 0 1360 560" role="img" aria-label="광고비 1원당 매출이 20.0원에서 15.7원, 13.4원, 11.8원으로 줄어듦"></svg></div>
-  <p class="cite"><span>주: 1원당 매출 = 매출 ÷ 광고비. 2026년은 1~10월 실적을 연간으로 환산. 출처: 솔길 손익 보고(2023~2026년)</span><b>솔그늘 파트너스</b></p>
+  <div class="floor" data-hd="body"><svg data-fig="yield" viewBox="0 0 1360 560" role="img" aria-label="광고비 1원당 매출이 20.0원에서 15.7원, 13.4원, 11.8원으로 줄고, 1년 재구매율은 23%에서 24%로 1%p 오름"></svg></div>
+  <p class="cite"><span>주: 1원당 매출 = 매출 ÷ 광고비. 2026년은 1~10월 실적을 연간으로 환산. 출처: 솔길 손익 보고, 고객 관리 자료(2023~2026년)</span><b>솔그늘 파트너스</b></p>
 </section>
 <section class="slide fir" data-id="repeat">
   <svg class="wild" data-wild="ridge" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" data-bleed></svg>
   <p class="where"><b>진단 · 유입 경로</b><span>솔길 경영회의 · 2026년 12월</span></p>
   <h2 class="claim" data-hd="title">크루가 소개한 고객은 100명 중 <em>41명</em>이 다시 구매함</h2>
-  <p class="scope" data-hd="sub">유입 경로별 1년 재구매 고객(나무 1그루 = 첫 구매 고객 100명 중 1명, 2026년)</p>
+  <p class="scope" data-hd="sub">유입 경로별로 첫 구매 고객 100명 중 1년 안에 다시 산 고객(명, 2026년)</p>
   <div class="floor" data-hd="body"><svg data-fig="repeat" viewBox="0 0 1360 560" role="img" aria-label="크루 소개 41명, 매장 방문 29명, 검색 광고 20명, SNS 광고 16명, 할인 행사 12명"></svg></div>
   <p class="cite"><span>주: 크루 소개는 스스로 참여한 고객이라 선택 효과가 섞일 수 있음. 출처: 솔길 고객 관리 자료(2026.10)</span><b>솔그늘 파트너스</b></p>
 </section>
@@ -197,7 +209,7 @@ window.slWord = (function () {
   <p class="where"><b>제안 · 예산 이동</b><span>솔길 경영회의 · 2026년 12월</span></p>
   <h2 class="claim" data-hd="title">매체 세 곳에서 <em>40억 원</em>을 옮기고 총액은 그대로 둠</h2>
   <p class="scope" data-hd="sub">2026년 광고비와 2027년 이동분(나무 1그루 = 1억 원, 밑동 = 옮겨 간 1억 원)</p>
-  <div class="floor" data-hd="body"><svg data-fig="move" viewBox="0 0 1360 560" role="img" aria-label="SNS 20억, 검색 8억, 할인 행사 12억 원이 줄고 크루 운영 40억 원이 생김"></svg></div>
+  <div class="floor" data-hd="body"><svg data-fig="move" viewBox="0 0 1360 560" role="img" aria-label="SNS 20억 원, 검색 8억 원, 할인 행사 12억 원이 줄고 크루 운영 40억 원이 생김"></svg></div>
   <p class="cite"><span>주: 재구매율이 낮은 할인 행사(12%)와 SNS(16%)를 먼저 줄임. 출처: 마케팅 집행 내역(2026년), 예산안(2026.12)</span><b>솔그늘 파트너스</b></p>
 </section>
 <section class="slide moss" data-id="tasks">
@@ -205,7 +217,7 @@ window.slWord = (function () {
   <p class="where"><b>제안 · 쓰임</b><span>솔길 경영회의 · 2026년 12월</span></p>
   <h2 class="claim" data-hd="title">40억 원 가운데 <em>12.6억 원</em>을 크루 120개 운영에 씀</h2>
   <p class="scope" data-hd="sub">과제별 2027년 예산과 연말 목표(나무 1그루 = 1억 원)</p>
-  <div class="floor" data-hd="body"><svg data-fig="tasks" viewBox="0 0 1360 560" role="img" aria-label="크루 운영 12.6억, 집결지 9.0억, 소개 할인 8.4억, 신제품 4.2억, 예비비 4.0억, 측정 1.8억 원"></svg></div>
+  <div class="floor" data-hd="body"><svg data-fig="tasks" viewBox="0 0 1360 560" role="img" aria-label="크루 운영 12.6억 원, 집결지 9.0억 원, 소개 할인 8.4억 원, 신제품 4.2억 원, 예비비 4.0억 원, 측정 1.8억 원"></svg></div>
   <p class="cite"><span>주: 예비비는 관문에 미달하거나 위험에 대응할 때만 씀. 산식은 부록에 있음. 출처: 솔그늘 파트너스 예산안(2026.12)</span><b>솔그늘 파트너스</b></p>
 </section>
 <section class="slide fir" data-id="pilot">
@@ -236,15 +248,15 @@ window.slWord = (function () {
   <svg class="wild" data-wild="ridge" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" data-bleed></svg>
   <p class="where"><b>실행 · 위험</b><span>솔길 경영회의 · 2026년 12월</span></p>
   <h2 class="claim" data-hd="title">위험 다섯이 모두 겹치면 매출 증가분이 <em>모두 사라짐</em></h2>
-  <p class="scope" data-hd="sub">위험별 2028년 매출 감소와 경보 기준(밑동 1개 = 매출 1억 원)</p>
+  <p class="scope" data-hd="sub">위험별 2028년 매출 감소와 경보 기준(억 원, 대응이 없을 때의 추정)</p>
   <div class="floor" data-hd="body"><svg data-fig="risks" viewBox="0 0 1360 560" role="img" aria-label="다섯 위험의 합계는 48억 원으로 목표 44.5억 원보다 큼"></svg></div>
-  <p class="cite"><span>주: 합계 48억 원은 목표 44.5억 원보다 3.5억 원 많음. 대응이 없을 때의 단순 합산임. 출처: 솔그늘 파트너스 위험 분석(2026.12)</span><b>솔그늘 파트너스</b></p>
+  <p class="cite"><span>주: 합계는 다섯 위험의 감소액을 단순히 더한 값. 출처: 솔그늘 파트너스 위험 분석(2026.12)</span><b>솔그늘 파트너스</b></p>
 </section>
 <section class="slide fir" data-id="decide">
   <svg class="wild" data-wild="verdict" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" data-bleed></svg>
   <p class="where"><b>승인 요청</b><span>솔길 경영회의 · 2026년 12월</span></p>
   <h2 class="claim" data-hd="title">12월 18일, 크루 운영 예산 <em>40억 원</em>의 승인을 요청함</h2>
-  <p class="scope" data-hd="sub">승인하면 1월 13일에 시작하고 6월 30일에 첫 효과를 판정함</p>
+  <p class="scope" data-hd="sub">승인할 세 가지(2027년 1월 13일 시작, 6월 30일 첫 효과 판정)</p>
   <div class="floor" data-hd="body"><svg data-fig="decide" viewBox="0 0 1360 560" role="img" aria-label="예산 40억 원, 핵심 지표 변경, 집결지 18곳의 승인을 요청함"></svg></div>
   <p class="cite"><span>주: 2028년 예산 약 45억 원은 2027년 4분기 관문 뒤 따로 요청함</span><b>솔그늘 파트너스</b></p>
 </section>
@@ -252,9 +264,9 @@ window.slWord = (function () {
   <svg class="wild" data-wild="ridge" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" data-bleed></svg>
   <p class="where"><b>부록 · 계산 근거</b><span>솔길 경영회의 · 2026년 12월</span></p>
   <h2 class="claim" data-hd="title">매출 44.5억 원과 이익 18억 원의 계산 근거를 적음</h2>
-  <p class="scope" data-hd="sub">목표와 예산에 쓴 가정과 산식(2026년 12월 기준)</p>
-  <div class="floor" data-hd="body"><table class="sums"><tbody><tr><td>재구매율 목표 27.6%</td><td>24% + 신규 고객 구성 변화 1.6%p + 집결지 매장 효과 2.0%p</td><td>+3.6%p</td></tr><tr><td>2028년 매출 증가</td><td>늘어난 재구매 고객 × 24만 원 - 신규 고객 감소분 7.4억 원</td><td>44.5억 원</td></tr><tr><td>2028년 공헌이익</td><td>매출 증가 44.5억 원 × 공헌이익률 40% = 17.8억 원, 반올림</td><td>18억 원</td></tr><tr><td>고객 1명 이익, 계획 단가</td><td>3년 구매액 74만 원 × 40% - 확보 비용 11.9만 원. 광고 고객은 31만 원 × 40% - 9.4만 원 = 3.0만 원</td><td>17.7만 원</td></tr><tr><td>효과가 없을 때</td><td>매출 감소 약 31억 원 × 40%. 6월 말 확대 중단, 연 집행 최대 28.2억 원</td><td>-12억 원</td></tr><tr><td>크루 운영비</td><td>분기별 크루 수 합계 336개 × 375만 원</td><td>12.6억 원</td></tr><tr><td>소개 할인</td><td>3.36만 건 × 2.5만 원</td><td>8.4억 원</td></tr><tr><td>신제품 선지급</td><td>분기별 크루 수 합계 336개 × 125만 원</td><td>4.2억 원</td></tr></tbody></table></div>
-  <p class="cite"><span>주: 단가와 효과는 가정임. 첫 관문(2027년 6월 30일)에서 실측값으로 바꿈. 출처: 솔길 손익 보고, 시범 분석(2026.11)</span><b>솔그늘 파트너스</b></p>
+  <p class="scope" data-hd="sub">2028년 재구매 매출 증가 51.9억 원의 구성(나무와 밑동 1개 = 1억 원, 소수는 반올림)</p>
+  <div class="floor" data-hd="body"><svg data-fig="sums" viewBox="0 0 1360 560" role="img" aria-label="재구매 매출 증가 51.9억 원에서 신규 고객 감소분 7.4억 원을 빼면 44.5억 원이고, 그 40%인 17.8억 원이 공헌이익임. 아래에 재구매율 목표와 예산 단가의 산식"></svg></div>
+  <p class="cite"><span>주: 336개 = 분기별 크루 수의 합. 단가와 효과는 가정이며 2027년 6월 30일 관문에서 실측값으로 바꿈. 출처: 솔길 손익 보고, 시범 분석(2026.11)</span><b>솔그늘 파트너스</b></p>
 </section>
 </div>
 <script>
@@ -279,8 +291,8 @@ window.slWord = (function () {
 /* 이 덱의 값은 모두 여기 있다. unit은 나무 한 그루의 값이다 */
 const DATA = {
   brief: { unit: 1, parts: [{ name: '광고', v: 86, tone: 'wood' }, { name: '크루 운영', v: 40, tone: 'fruit' }], money: '억 원' },
-  yield: { unit: 1, money: '억 원', names: ['광고비', '1원당 매출', '매출'], per: '원', rows: [
-    { name: '2023년', cost: 60, each: 20.0, sales: 1200 }, { name: '2024년', cost: 82, each: 15.7, sales: 1290 }, { name: '2025년', cost: 104, each: 13.4, sales: 1390 }, { name: '2026년', cost: 126, each: 11.8, sales: 1488 } ] },
+  yield: { unit: 1, money: '억 원', names: ['광고비', '1원당 매출', '매출', '1년 재구매율'], per: '원', rows: [
+    { name: '2023년', cost: 60, each: 20.0, sales: 1200, again: 23 }, { name: '2024년', cost: 82, each: 15.7, sales: 1290, again: 23 }, { name: '2025년', cost: 104, each: 13.4, sales: 1390, again: 24 }, { name: '2026년', cost: 126, each: 11.8, sales: 1488, again: 24 } ] },
   repeat: { of: 100, unit: '명', pick: '크루 소개', rows: [{ name: '할인 행사', v: 12 }, { name: 'SNS 광고', v: 16 }, { name: '검색 광고', v: 20 }, { name: '매장 방문', v: 29 }, { name: '크루 소개', v: 41 }] },
   worth: { unit: 1, money: '만 원', base: '광고 유입', times: '광고의', rows: [
     { name: '광고 유입', note: 'SNS와 검색 평균', v: 3.0, tone: 'wood' }, { name: '크루 소개', note: '2027년 계획 단가', v: 17.7, tone: 'fruit' }, { name: '크루 소개', note: '2026년 시범 단가', v: 26.5, tone: 'sprout' } ] },
@@ -290,17 +302,20 @@ const DATA = {
     { name: '신제품 선지급', v: 4.2, goal: '사전 검증 4회', who: '상품기획팀' }, { name: '관문 예비비', v: 4.0, goal: '미달과 위험 대응', who: '경영기획팀' }, { name: '측정과 공개', v: 1.8, goal: '재구매율 26.7%', who: '경영기획팀' } ] },
   pilot: { unit: '%', tail: '첫 구매', names: ['시범 매장', '비교 매장'], rows: [['3월', 15, 13], ['4월', 19, 14], ['5월', 22, 13], ['6월', 25, 14], ['7월', 27, 14], ['8월', 28, 14]] },
   growth: { unit: 6, count: '개', labels: ['누적 집행', '다음으로 가는 조건'], money: '억 원', rows: [
-    { name: '2026년 4분기', v: 30, spent: 0, gate: '경영회의 예산 승인' }, { name: '2027년 1분기', v: 48, spent: 5.9, gate: '크루 리더 이탈률 15% 이하' }, { name: '2분기', v: 72, spent: 14.1, gate: '집결지 90일 재구매율 20% 이상' },
-    { name: '3분기', v: 96, spent: 24.8, gate: '만족도 70점 이상 크루 80%' }, { name: '4분기', v: 120, spent: 36.0, gate: '전체 90일 재구매율 17% 이상' } ] },
+    { name: '2026년 4분기', v: 30, spent: 0, gate: ['경영회의', '예산 승인'] }, { name: '2027년 1분기', v: 48, spent: 5.9, gate: ['크루 리더 이탈률', '15% 이하'] }, { name: '2분기', v: 72, spent: 14.1, gate: ['집결지 90일 재구매율', '20% 이상'] },
+    { name: '3분기', v: 96, spent: 24.8, gate: ['만족도 70점 이상 크루', '80% 이상'] }, { name: '4분기', v: 120, spent: 36.0, gate: ['전체 90일 재구매율', '17% 이상'] } ] },
   payoff: { unit: 1, money: '억 원', names: ['매출', '공헌이익'], sides: [
     { name: '성공할 때', note: '2028년 목표, 재구매율 27.6%', sales: 44.5, profit: 18 }, { name: '효과가 없을 때', note: '2027년 6월에 확대 중단', sales: -31, profit: -12 } ] },
-  risks: { unit: 1, minus: true, heads: ['경보 기준', '담당'], rows: [
+  risks: { minus: true, heads: ['위험', '매출 감소(억 원)', '경보 기준', '담당'], total: { name: '합계', alarm: '목표 증가분 44.5억 원보다 3.5억 원 많음' }, rows: [
     { name: '신규 고객이 더 줄어듦', v: 16, alarm: '월 신규가 계획의 90% 미만 2개월', who: '마케팅팀' }, { name: '크루 리더 이탈', v: 10, alarm: '분기 이탈률 15% 초과', who: '영업본부' }, { name: '크루마다 다른 품질', v: 9, alarm: '70점 미만 크루 20% 초과', who: '고객관리팀' },
     { name: '야외 활동 사고', v: 9, alarm: '분기 사고 신고 3건 이상', who: '매장운영팀' }, { name: '소개 할인 남용', v: 4, alarm: '1건당 할인 3만 원 초과', who: '고객관리팀' } ] },
   decide: { rows: [
-    { no: '1', big: '40억 원', name: '2027년 크루 운영 예산', note: '광고비 126억 원 안에서 옮기고 총액은 늘리지 않음', trees: 40 },
+    { no: '1', big: '40억 원', name: '2027년 크루 운영 예산', note: '총액 126억 원 안에서 광고비를 옮김', trees: 40 },
     { no: '2', big: '1년 재구매율', name: '마케팅 핵심 지표 변경', note: '도달 대신 재구매율을 분기마다 공개함. 2028년 목표 27.6%', trees: 27.6 },
     { no: '3', big: '18곳', name: '주말 집결지로 쓸 매장', note: '예산 9억 원은 40억 원에 포함됨', trees: 18 } ] },
+  sums: { unit: 1, money: '억 원', parts: [{ name: '공헌이익(매출의 40%)', v: 17.8, tone: 'sprout' }, { name: '변동비', v: 26.7, tone: 'wood' }, { name: '신규 고객 감소분', v: 7.4, tone: 'stump' }], rows: [
+    { v: '27.6%', name: '1년 재구매율 목표', how: '24.0% + 고객 구성 1.6%p + 집결지 2.0%p' }, { v: '17.7만 원', name: '크루 고객 1명의 이익', how: '3년 구매액 74만 원 × 40% - 11.9만 원' }, { v: '-12억 원', name: '효과가 없을 때의 이익', how: '매출 감소 약 31억 원 × 40%' },
+    { v: '12.6억 원', name: '크루 운영비', how: '336개 × 375만 원' }, { v: '8.4억 원', name: '소개 할인', how: '3.36만 건 × 2.5만 원' }, { v: '4.2억 원', name: '신제품 선지급', how: '336개 × 125만 원' } ] },
 };
 const SVGNS = 'http://www.w3.org/2000/svg';
 /* 도형 하나를 그려 host에 넣는다 */
@@ -434,23 +449,26 @@ scene('yield', (g, d, w, h) => {
   L.forEach((r, i) => {
     const x = i * col, n = (r.each || 0) / unit, gone = Math.max(0, Math.ceil(base / unit - 1e-6) - Math.ceil(Math.max(0, n) - 1e-6)), top = 24 + Math.max(0, 270 - deep) / 2; if (i) put(g, 'path', { d: `M${x - 24} 0V${h}`, stroke: LINE, 'stroke-width': 1.5 });
     if (!none(r.each)) rows(g, x, top, n < 0 ? -n : Math.ceil(n - 1e-6) + gone, cols, R, k => n < 0 ? 'loss' : k < n ? ['wood', Math.min(1, n - k)] : 'stump');
-    const told = none(r.each) ? NODATA : glue(even(r.each), d.per), size = snug(told, wide, none(r.each) ? 28 : 56), next = broad(told, size) + 14; say(g, x, 352, r.name, 24, { w: 850 }); say(g, x, 422, told, size, { w: 900 }); if (next + broad(d.names[1], 18) <= wide + 14) say(g, x + next, 420, d.names[1], 18, { c: DIM });
-    [[d.names[0], r.cost], [d.names[2], r.sales]].forEach(([a, v], k) => { const s = Math.max(16, 20 * slim); say(g, x, 480 + k * 44, a, s, { c: DIM }); say(g, x + wide, 480 + k * 44, amount(v, d.money), s, { a: 'r', w: 800 }); });
+    const told = none(r.each) ? NODATA : glue(even(r.each), d.per), size = snug(told, wide, none(r.each) ? 28 : 56), next = broad(told, size) + 14; say(g, x, 330, r.name, 24, { w: 850 }); say(g, x, 396, told, size, { w: 900 }); if (next + broad(d.names[1], 20) <= wide + 22) say(g, x + next, 394, d.names[1], 20, { c: DIM });
+    /* again은 그해의 1년 재구매율(%)이다. 네 해에 하나도 없으면 줄을 만들지 않는다 */
+    [[d.names[0], r.cost, d.money], [d.names[2], r.sales, d.money], ...(L.some(q => !none(q.again)) ? [[d.names[3], r.again, '%']] : [])].forEach(([a, v, u], k) => { const s = Math.max(16, 21 * slim); say(g, x, 454 + k * 44, a, s, { c: k > 1 ? GLOW : DIM, w: k > 1 ? 800 : 600 }); say(g, x + wide, 454 + k * 44, amount(v, u), s, { a: 'r', w: 800, c: k > 1 ? GLOW : INK }); });
   });
 });
 
+/* 쉬어 가는 장: 나무를 세지 않는다. pick 하나를 크게 적고 나머지는 큰 값부터 글로만 견준다 */
 scene('repeat', (g, d, w, h) => {
-  const of = d.of || 100, col = w / d.rows.length, side = Math.min(col - 34, h - 150), r = side / 10 / 2.06, up = (h - side - 130) / 2;
-  d.rows.forEach((q, i) => { const x = i * col, hot = q.name === d.pick, word = amount(q.v, typeof d.unit === 'string' ? d.unit : ''); if (!none(q.v)) rows(g, x, up, of, 10, r, k => k < q.v ? [hot ? 'fruit' : 'sprout', Math.min(1, q.v - k)] : 'bare'); say(g, x, up + side + 76, word, Math.min(none(q.v) ? 28 : 64, (col - 20) / broad(word, 1)), { w: 900, c: hot ? GLOW : INK }); say(g, x, up + side + 116, q.name, Math.max(16, Math.min(25, (col - 14) / broad(q.name, 1))), { w: 800 }); });
+  const unit = typeof d.unit === 'string' ? d.unit : '', hot = d.rows.find(r => r.name === d.pick) || d.rows[0], rest = d.rows.filter(r => r !== hot).sort((a, b) => (none(b.v) ? -1 : b.v) - (none(a.v) ? -1 : a.v)), word = amount(hot.v, unit), left = 860, row = Math.min(118, h / Math.max(1, rest.length)), top = (h - row * rest.length) / 2, even = level(d.rows.map(r => r.v));
+  say(g, -10, 350, word, none(hot.v) ? 90 : Math.min(340, 780 / broad(word, 1)), { w: 900, c: GLOW }); say(g, 0, 492, hot.name, snug(hot.name, 780, 44), { w: 850 });
+  rest.forEach((r, i) => { const y = top + i * row, z = Math.min(1, row / 90); put(g, 'path', { d: `M${left} ${y}H${w}`, stroke: LINE, 'stroke-width': 1.5 }); say(g, left, y + row / 2 + 10, r.name, snug(r.name, 300, 30 * z), { w: 700, c: DIM }); say(g, w, y + row / 2 + 18, none(r.v) ? NODATA : glue(even(r.v), unit), none(r.v) ? 22 : 54 * z, { a: 'r', w: 900 }); });
 });
 
 scene('worth', (g, d, w, h) => {
-  const row = h / d.rows.length, slim = Math.min(1, row / 84), left = 250, right = 270, peak = most(d.rows.map(r => Math.abs(r.v) / d.unit)), fit = room(peak, w - left - right, row - Math.min(40, row * 0.22), 34), base = d.rows.find(r => r.name === d.base);
+  const row = h / d.rows.length, slim = Math.min(1, row / 84), left = 250, right = 270, peak = most(d.rows.map(r => Math.abs(r.v) / d.unit)), fit = room(peak, w - left - right, row - Math.min(40, row * 0.22), 34), base = d.rows.find(r => r.name === d.base), even = level(d.rows.map(r => r.v));
   d.rows.forEach((r, i) => {
     /* 줄이 좁으면 두 줄 글을 한 덩어리로 보고 줄 가운데에 놓는다 */
     const y = i * row, pair = (top, low) => { const H = top * 0.74 + (low ? 7 + low * 0.74 : 0), at = y + (row - H) / 2 + top * 0.74; return [at, at + 7 + low * 0.74]; }, ns = snug(r.name, left - 14, Math.max(17, 28 * slim)), [n1, n2] = slim === 1 && r.note ? [y + row / 2, y + row / 2 + 32] : pair(ns, r.note ? 16 : 0); if (i) rule(g, y, w); say(g, 0, n1, r.name, ns, { w: 850 }); if (r.note) say(g, 0, n2, r.note, snug(r.note, left - 14, Math.max(16, 20 * slim)), { c: DIM });
     const n = (r.v || 0) / d.unit, deep = Math.ceil(Math.abs(n) / fit.cols) * fit.r * 2.06; if (n > 0) rows(g, left, y + (row - deep) / 2, n, fit.cols, fit.r, r.tone); else rows(g, left, y + (row - deep) / 2, -n, fit.cols, fit.r, 'loss');
-    const blank = none(r.v), ratio = base && r !== base && base.v > 0 && r.v > 0, told = amount(r.v, d.money), vs = snug(told, right - 20, (blank ? 26 : 44) * Math.max(0.6, slim)), rs = ratio ? Math.max(16, 24 * slim) : 0, [v1, v2] = slim === 1 ? [y + row / 2 + 6, y + row / 2 + 42] : pair(vs, rs); say(g, w, v1, told, vs, { a: 'r', w: 900, c: blank ? DIM : r.tone === 'fruit' ? GLOW : INK }); if (ratio) { const more = `${d.times} ${glue(comma(+(r.v / base.v).toFixed(1)), WORDS.times)}`; say(g, w, v2, more, snug(more, right - 20, rs), { a: 'r', w: 800, c: r.tone === 'fruit' ? GLOW : DIM }); }
+    const blank = none(r.v), ratio = base && r !== base && base.v > 0 && r.v > 0, told = blank ? NODATA : glue(even(r.v), d.money), vs = snug(told, right - 20, (blank ? 26 : 44) * Math.max(0.6, slim)), rs = ratio ? Math.max(16, 24 * slim) : 0, [v1, v2] = slim === 1 ? [y + row / 2 + 6, y + row / 2 + 42] : pair(vs, rs); say(g, w, v1, told, vs, { a: 'r', w: 900, c: blank ? DIM : r.tone === 'fruit' ? GLOW : INK }); if (ratio) { const more = `${d.times} ${glue(comma(+(r.v / base.v).toFixed(1)), WORDS.times)}`; say(g, w, v2, more, snug(more, right - 20, rs), { a: 'r', w: 800, c: r.tone === 'fruit' ? GLOW : DIM }); }
   });
 });
 
@@ -481,13 +499,13 @@ scene('pilot', (g, d, w, h) => {
 });
 
 scene('growth', (g, d, w, h) => {
-  const col = Math.min(w / d.rows.length, 460), peak = most(d.rows.map(r => r.v / d.unit)), low = 290, slim = Math.min(1, col / 200), fit = room(peak, col - 40, low - 70, 26);
+  const col = Math.min(w / d.rows.length, 460), peak = most(d.rows.map(r => r.v / d.unit)), low = 290, slim = Math.min(1, col / 200), fit = room(peak, col - 40, low - 70, 26), even = level(d.rows.map(r => r.spent));
   d.rows.forEach((r, i) => {
     const x = i * col, n = (r.v || 0) / d.unit, hot = d.pick ? r.name === d.pick : i === d.rows.length - 1; for (let k = 0; k < Math.ceil(n - 1e-6); k++) tree(g, x + fit.r + (k % fit.cols) * fit.r * 2.06, low - fit.r - Math.floor(k / fit.cols) * fit.r * 2.06, fit.r, hot ? 'fruit' : i ? 'wood' : 'sprout', Math.min(1, n - k));
     say(g, x, low - Math.ceil(n / fit.cols) * fit.r * 2.06 - 18, amount(r.v, d.count), none(r.v) ? 24 * slim : 42 * slim, { w: 900, c: hot ? GLOW : INK });
     put(g, 'path', { d: `M${x} ${low + 10}H${x + col - 26}`, stroke: INK, 'stroke-width': 3 }); say(g, x, low + 48, r.name, Math.max(16, 23 * slim), { w: 850 });
-    say(g, x, low + 80 + 14 * slim, d.labels[0], Math.max(16, 17 * slim), { c: DIM }); say(g, x + col - 30, low + (slim < 0.8 ? 112 : 94), amount(r.spent, d.money), none(r.spent) ? 17 : Math.max(17, 22 * slim), { a: 'r', w: 800 });
-    put(g, 'rect', { x, y: low + 124, width: col - 26, height: 134, rx: 16, fill: 'var(--patch)' }); say(g, x + 18, low + 158, d.labels[1], 17, { w: 800, c: GLOW }); tell(g, x + 18, low + 192, r.gate, Math.max(16, 21 * slim), col - 64, { w: 750 });
+    say(g, x, low + 80 + 14 * slim, d.labels[0], Math.max(16, 19 * slim), { c: DIM }); say(g, x + col - 30, low + (slim < 0.8 ? 112 : 94), none(r.spent) ? NODATA : glue(even(r.spent), d.money), none(r.spent) ? 17 : Math.max(17, 22 * slim), { a: 'r', w: 800 });
+    put(g, 'rect', { x, y: low + 124, width: col - 26, height: 134, rx: 16, fill: 'var(--patch)' }); say(g, x + 18, low + 156, d.labels[1], 18, { w: 800, c: GLOW }); /* 조건은 [지표, 기준]이다. 글 하나로 적으면 폭에 맞춰 줄을 나눈다 */ const [gate, bar] = [r.gate].flat(); if (bar) { say(g, x + 18, low + 192, gate, snug(gate, col - 58, 21), { w: 750 }); say(g, x + 18, low + 234, bar, snug(bar, col - 58, 30), { w: 900 }); } else tell(g, x + 18, low + 192, gate, Math.max(16, 21 * slim), col - 64, { w: 750 });
   });
 });
 
@@ -502,15 +520,24 @@ scene('payoff', (g, d, w, h) => {
 
 /* minus가 참이면 줄어들 금액으로 보고 빼기표를 붙인다. 건수나 점수처럼 줄어드는 값이 아니면 뺀다 */
 scene('risks', (g, d, w, h) => {
-  const top = 36, row = (h - top) / d.rows.length, slim = Math.min(1, row / 60), left = 250, mid = 850, fit = room(most(d.rows.map(r => Math.abs(r.v) / d.unit)), mid - left - 110, row - Math.min(14, row * 0.2), 17);
-  say(g, mid + 60, 18, d.heads[0], 18, { c: DIM, w: 700 }); say(g, w, 18, d.heads[1], 18, { a: 'r', c: DIM, w: 700 });
-  d.rows.forEach((r, i) => { const y = top + i * row, n = Math.abs(r.v || 0) / d.unit, deep = Math.ceil(n / fit.cols) * fit.r * 2.06; rule(g, y, w); say(g, 0, y + row / 2 + 8, r.name, snug(r.name, left - 14, 24 * slim), { w: 850 }); rows(g, left, y + (row - deep) / 2, n, fit.cols, fit.r, 'loss'); say(g, mid, y + row / 2 + 12 * slim, d.minus && r.v ? signed(-r.v) : comma(r.v), none(r.v) ? 21 : 38 * slim, { a: 'r', w: 900 }); say(g, mid + 60, y + row / 2 + 8, r.alarm, snug(r.alarm || '', w - mid - 78 - broad(r.who || '', 20 * slim), 21 * slim), { w: 700 }); say(g, w, y + row / 2 + 8, r.who, 20 * slim, { a: 'r', c: DIM }); });
+  /* 이 장은 나무를 심지 않고 표로만 적는다. total을 적으면 맨 아래에 합계 줄이 생기고, 값은 코드가 더한다 */
+  const top = 44, n = d.rows.length + (d.total ? 1 : 0), row = (h - top) / n, slim = Math.min(1, row / 60), mid = 560, more = 660, even = level(d.rows.map(r => r.v)), told = v => none(v) ? NODATA : (d.minus && v ? '-' : '') + even(v);
+  [[0, 'l'], [mid, 'r'], [more, 'l'], [w, 'r']].forEach(([x, a], i) => say(g, x, 24, d.heads[i], 20, { a, c: DIM, w: 700 }));
+  const list = [...d.rows, ...(d.total ? [{ ...d.total, v: total(d.rows.map(r => r.v)), sum: true }] : [])];
+  list.forEach((r, i) => { const y = top + i * row, at = y + row / 2, c = r.sum ? GLOW : INK, who = Math.max(16, 22 * slim), free = w - more - (r.who ? broad(r.who, who) + 24 : 0); put(g, 'path', { d: `M0 ${y}H${w}`, stroke: r.sum || !i ? INK : LINE, 'stroke-width': r.sum || !i ? 3 : 1.5 }); say(g, 0, at + 9, r.name, snug(r.name, 380, 28 * slim), { w: 850, c }); say(g, mid, at + 14 * slim, told(r.v), none(r.v) ? 21 : 44 * slim, { a: 'r', w: 900, c }); say(g, more, at + 9, r.alarm, snug(r.alarm || '', free, 26 * slim), { w: r.sum ? 850 : 700, c }); if (r.who) say(g, w, at + 9, r.who, who, { a: 'r', c: DIM }); });
 });
 
 /* trees가 없으면 나무를 심지 않고 설명을 넓게 쓴다 */
 scene('decide', (g, d, w, h) => {
   const row = h / d.rows.length, slim = Math.min(1, row / 110), bare = d.rows.every(r => !(r.trees > 0));
   d.rows.forEach((r, i) => { const y = i * row; if (i) rule(g, y, w); say(g, 0, y + row / 2 + 20 * slim, r.no, 60 * slim, { w: 900, c: GLOW }); say(g, 80, y + row / 2 - 8, r.big, Math.min(46 * slim, 330 / broad(r.big, 1)), { w: 900 }); say(g, 80, y + row / 2 + 34 * slim, r.name, Math.min(22, 330 / broad(r.name, 1)), { w: 700, c: DIM }); tell(g, 430, y + row / 2 - 4, r.note, Math.max(18, 23 * slim), bare ? w - 470 : 380, { w: 650 }); if (!(r.trees > 0)) return; const fit = room(r.trees, 420, row - 36 * slim, 18), deep = Math.ceil(r.trees / fit.cols) * fit.r * 2.06; rows(g, 860, y + (row - deep) / 2, r.trees, fit.cols, fit.r, i ? 'wood' : 'fruit'); });
+});
+/* 부록: 앞에서부터 이익, 나머지 매출, 신규 고객 감소분을 한 숲에 심는다. 아래는 값, 이름, 산식 */
+scene('sums', (g, d, w, h) => {
+  const n = d.parts.map(p => (p.v || 0) / d.unit), all = total(n), ends = n.map((_, i) => total(n.slice(0, i + 1))), fit = room(all, w, 150, 40), col = w / d.parts.length;
+  d.parts.forEach((p, i) => { const x = i * col; if (p.tone === 'stump') stump(g, x + 14, 14, 15); else tree(g, x + 14, 14, 15, p.tone); say(g, x + 40, 23, `${p.name} ${amount(p.v, d.money)}`, snug(`${p.name} ${amount(p.v, d.money)}`, col - 56, 25), { w: 850 }); });
+  rows(g, 0, 56, all, fit.cols, fit.r, k => d.parts[Math.max(0, ends.findIndex(e => k + 0.5 < e))].tone);
+  const cols = 3, top = 236, row = (h - top) / Math.ceil(d.rows.length / cols), cw = w / cols; d.rows.forEach((q, i) => { const x = i % cols * cw, y = top + Math.floor(i / cols) * row; if (i % cols === 0) rule(g, y, w); say(g, x, y + 58, q.v, 42, { w: 900 }); say(g, x, y + 93, q.name, snug(q.name, cw - 30, 23), { w: 800, c: GLOW }); say(g, x, y + 126, q.how, snug(q.how, cw - 30, 20), { c: DIM }); });
 });
 /* 표지의 요청 숫자가 길면 나무 안에 들어가게 줄인다 */
 document.querySelectorAll('.wish b').forEach(b => { const max = b.parentNode.classList.contains('pick') ? [14.5, 4.6] : [12.5, 3.6], size = max[0] / broad(b.textContent, 1); if (size < max[1]) b.style.fontSize = size.toFixed(2) + 'cqw'; });
@@ -867,8 +894,36 @@ settleAll(); if (document.fonts) document.fonts.ready.then(settleAll);   /* 웹�
   }
   W.addEventListener('load', function () { setTimeout(name, 0); });
   /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  /* 두 줄이 된 제목은 줄이기 전에 먼저 위의 빈 곳으로 올린다. 위에 다른 글자가 있으면 거기까지만 올린다. */
+  function lift(s, h, S, first) {
+    if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+    var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+      r.selectNodeContents(w.currentNode);
+      var b = r.getBoundingClientRect();
+      if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+    }
+    var up = Math.min(box(h).top - top, S.width * 0.024);
+    if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+  }
+  function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+  /* 두 줄 제목에 밀린 부제나 제목 자신이 다른 글자와 겹치는지 본다. */
+  function hits(s, h) {
+    var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+    if (u && u.textContent.trim()) a.push(box(u));
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+    }
+    return false;
+  }
+  function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
   function fitTitles() {
-    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    var low = 1, all = [];
     slides().forEach(function (s) {
       if (s.hasAttribute('data-hd-skip')) return;
       var h = s.querySelector('[data-hd="title"]');
@@ -877,21 +932,30 @@ settleAll(); if (document.fonts) document.fonts.ready.then(settleAll);   /* 웹�
         return e && e.getClientRects().length && e.textContent.trim();
       })[0];
       var S = s.getBoundingClientRect(), W = S.width;
-      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      ['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
       var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
       function bad() {
         var b = box(h);
         if (b.right > S.right - pad + 2) return true;
+        if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+        if (b.height > first.height * 1.5 && hits(s, h)) return true;
         return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
       }
       if (!bad()) return;
       var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
       h.style.whiteSpace = 'normal';
       h.style.lineHeight = '1.2';
+      h.style.setProperty('text-wrap', 'balance');
       h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      if (bad()) h.style.lineHeight = '1.14';
+      if (bad()) lift(s, h, S, first);
       while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (k < 1) low = Math.min(low, k);
     });
+    /* 한 장이라도 줄었으면 크기가 같던 본문 제목을 모두 같은 크기로 맞춘다. */
+    if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
   }
   function tidy() { try { fitTitles(); name(); } catch (e) {} }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

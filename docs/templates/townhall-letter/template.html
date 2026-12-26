@@ -7,7 +7,7 @@
 <title>전 직원 타운홀 - 여울로지스</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
-:root { --bg: #EEF1EA; --ink: #1F2E29; --soft: #46584F; --rack: #2F4D44; --slot: #D8E1D8; --mail: #FFFDF6; --edge: #7C8B82; --key: #A63A20; --thin: #B4C0B6; --face: 'Pretendard Variable', Pretendard, SL Malgun, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+:root { --bg: #EEF1EA; --ink: #1F2E29; --soft: #46584F; --rack: #2F4D44; --slot: #D8E1D8; --mail: #FFFDF6; --edge: #7C8B82; --key: #A63A20; --good: #1F6B4A; --thin: #B4C0B6; --face: 'Pretendard Variable', Pretendard, SL Malgun, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 .slide { position: absolute; inset: 0; overflow: hidden; background: var(--bg); visibility: hidden; opacity: 0; }
 .slide.active { visibility: visible; opacity: 1; }
@@ -15,33 +15,33 @@
 .art text { font-family: var(--face); font-variant-numeric: tabular-nums; }
 
 body { overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--face); font-variant-numeric: tabular-nums; word-break: keep-all; }
-.from { position: absolute; left: 5cqw; top: 4cqh; width: 70cqw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.05cqw; font-weight: 600; color: var(--soft); }
+.from { position: absolute; left: 5cqw; top: 4cqh; width: 70cqw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.0625cqw; font-weight: 600; color: var(--soft); }
 .word { position: absolute; left: 5cqw; top: 8.4cqh; width: 90cqw; font-size: 3cqw; line-height: 1.15; font-weight: 800; letter-spacing: -0.035em; white-space: nowrap; }
 .about { position: absolute; left: 5cqw; top: 16.3cqh; width: 90cqw; font-size: 1.45cqw; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
 .inside { position: absolute; left: 0; top: 24cqh; width: 100cqw; height: 63cqh; pointer-events: none; }
 .inside > * { position: absolute; }
-.ps { position: absolute; left: 5cqw; bottom: 5.4cqh; font-size: 1.2cqw; line-height: 1.35; font-weight: 600; }
+.ps { position: absolute; left: 5cqw; bottom: 5.4cqh; font-size: 1.25cqw; line-height: 1.35; font-weight: 600; }
 .ps b { margin-right: 0.6cqw; font-weight: 800; }
-.src { position: absolute; left: 5cqw; bottom: 2.6cqh; font-size: 1cqw; line-height: 1.3; font-weight: 500; color: var(--soft); }
+.src { position: absolute; left: 5cqw; bottom: 2.6cqh; font-size: 1.0625cqw; line-height: 1.3; font-weight: 500; color: var(--soft); }
 .speak { font-size: 1.5cqw; line-height: 1.5; font-weight: 700; padding-left: 1.2cqw; border-left: 4px solid var(--rack); }
-.speak span { display: block; margin-top: 0.8cqh; font-size: 1.1cqw; font-weight: 500; color: var(--soft); }
-.fact { font-size: 1.15cqw; line-height: 1.45; font-weight: 500; }
+.speak span { display: block; margin-top: 0.8cqh; font-size: 1.25cqw; font-weight: 500; color: var(--soft); }
+.fact { font-size: 1.25cqw; line-height: 1.45; font-weight: 500; }
 .fact b { display: block; font-size: 2.5cqw; line-height: 1.2; font-weight: 800; letter-spacing: -0.03em; }
 .fact + .fact { margin-top: 2.4cqh; padding-top: 2cqh; border-top: 1px solid var(--thin); }
 .fact.lead b { font-size: 4.6cqw; line-height: 1.05; }
-.hold { list-style: none; font-size: 1.2cqw; line-height: 1.4; }
+.hold { list-style: none; font-size: 1.25cqw; line-height: 1.4; }
 .hold li { display: grid; grid-template-columns: 7.5cqw 1fr; align-items: baseline; padding: 1cqh 0; border-top: 1px solid var(--thin); font-weight: 500; }
 .hold li b { font-size: 1.5cqw; font-weight: 800; }
-.cap { font-size: 1.15cqw; font-weight: 700; }
+.cap { font-size: 1.25cqw; font-weight: 700; }
 .sign { font-size: 1.7cqw; font-weight: 800; }
 .cover .sheet { position: absolute; left: 17cqw; top: 37cqh; }
 .cover .sheet p { font-size: 1.9cqw; font-weight: 600; }
 .cover h1 { margin-top: 0.8cqh; font-size: 5.6cqw; line-height: 1.08; font-weight: 800; letter-spacing: -0.045em; white-space: nowrap; }
 .cover .gist { margin-top: 2.4cqh; }
-.cover dl { position: absolute; left: 17cqw; bottom: 16cqh; display: flex; gap: 3cqw; font-size: 1.2cqw; }
+.cover dl { position: absolute; left: 17cqw; bottom: 16cqh; display: flex; gap: 3cqw; font-size: 1.25cqw; }
 .cover dt { font-weight: 500; color: var(--soft); }
 .cover dd { margin-top: 0.4cqh; font-weight: 700; }
-.cover .back { position: absolute; left: 11cqw; top: 15cqh; width: 40cqw; font-size: 1.2cqw; line-height: 1.5; font-weight: 600; }
+.cover .back { position: absolute; left: 11cqw; top: 15cqh; width: 40cqw; font-size: 1.25cqw; line-height: 1.5; font-weight: 600; }
 /* 무거운 안내: 봉투, 우표, 칸을 쓰지 않고 글만 놓는 장 */
 .quiet { background: var(--mail); }
 .quiet .word { top: 12cqh; white-space: normal; width: 74cqw; line-height: 1.3; }
@@ -53,6 +53,21 @@ body { overflow: hidden; background: var(--bg); color: var(--ink); font-family: 
 @media print { html, body { width: 1600px; height: auto; overflow: visible; } .slide { position: relative; inset: auto; width: 1600px; height: 900px; container-type: size; visibility: visible; opacity: 1; break-after: page; } .slide:last-of-type { break-after: auto; } }
 </style>
 <style id="sl-169">
+  /* 긴 제목은 옆으로 밀지 않고 두 줄로 접는다(fitTitles). */
+  [data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+  /* 한자와 가나는 한글 자간을 쓰면 빽빽하다. */
+  :root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+  /* 휴대전화를 세로로 들고 열면 돌려 보라고 한 번 알린다. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+    html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+    html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+    html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+  }
+  @keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @media print { html::after { display: none !important; } }
+  /* 여러 줄 글의 끝줄에 한 낱말만 남지 않게 한다. */
+  .sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
   /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
@@ -158,7 +173,7 @@ window.slWord = (function () {
   <svg class="art" id="a-half" role="img" aria-label="하반기 매출 1,421억 원이 목표 1,480억 원보다 59억 원 적습니다"></svg>
   <p class="from" data-k="firm">여울로지스</p>
   <h2 class="word" data-hd="title" data-none="하반기 매출을 말씀드리겠습니다"><span data-k="halfHead">하반기 매출은 1,421억 원, 목표의 96.0%입니다</span></h2>
-  <p class="about" data-hd="sub">반기 매출과 하반기 목표(억 원, 2026년). 봉투가 찬 만큼이 매출입니다</p>
+  <p class="about" data-hd="sub">반기 매출과 하반기 목표(억 원, 2026년, 찬 봉투 = 매출)</p>
   <div class="inside" data-hd="body"><div style="left:73.5cqw;top:1cqh;width:21.5cqw"><div class="fact lead"><b><span data-k="h2Rate">96.0%</span></b><span data-k="h2Gap">목표보다 59억 원 적습니다</span></div><div class="fact"><b><span data-k="h2Diff">+109억 원</span></b>상반기 대비<span data-if>, <span data-k="h2Growth">+8.3%</span></span></div><div class="fact"><b><span data-k="year">2,733</span><span data-k="money">억 원</span></b>2026년 한 해 매출</div></div></div>
   <p class="ps"><b>추신.</b>매출과 목표는 매달 둘째 주 사내 게시판에 공개합니다.</p>
   <p class="src">출처: 재무팀 2026년 가결산(2027년 1월 8일, 감사 전)</p>
@@ -168,7 +183,7 @@ window.slWord = (function () {
   <svg class="art" id="a-mix" role="img" aria-label="콜드체인 칸이 236억 원에서 341억 원으로 넓어졌습니다"></svg>
   <p class="from" data-k="firm">여울로지스</p>
   <h2 class="word" data-hd="title" data-none="사업별 매출을 말씀드리겠습니다"><span data-k="mixHead">콜드체인 매출 비중이 18.0%에서 24.0%로 올랐습니다</span></h2>
-  <p class="about" data-hd="sub">사업별 매출과 비중(억 원, 2026년 상반기와 하반기). 칸의 폭이 매출입니다</p>
+  <p class="about" data-hd="sub">사업별 매출과 비중(억 원, 2026년 상반기와 하반기, 칸의 폭 = 매출)</p>
   <div class="inside" data-hd="body"></div>
   <p class="ps"><b>추신.</b>3월 동탄 2센터가 문을 열면 콜드체인 물량은 더 늘어날 것으로 예상합니다.</p>
   <p class="src">출처: 재무팀 사업별 매출 가결산(2027년 1월 8일). 비중 = 사업 매출 ÷ 반기 매출</p>
@@ -188,8 +203,8 @@ window.slWord = (function () {
   <svg class="art" id="a-recs" role="img" aria-label="콜드체인센터가 100명당 45.7통으로 가장 많습니다"></svg>
   <p class="from" data-k="firm">여울로지스</p>
   <h2 class="word" data-hd="title" data-none="동료 추천서를 전해 드리겠습니다"><span data-k="recsHead">인원에 비해 추천을 가장 많이 받은 곳은 콜드체인센터입니다</span></h2>
-  <p class="about" data-hd="sub">팀별 동료 추천서(통, 2026년 7~12월)<span data-k="recsSub">. 칸의 폭이 인원이라, 높이 찬 칸이 인원에 비해 많은 곳입니다</span></p>
-  <div class="inside" data-hd="body"><p class="speak" style="left:46cqw;top:52cqh;width:49cqw">"12월 한파 때 동탄센터가 냉동차 31대를 한 대도 늦지 않게 내보냈습니다."<span>현장운영팀 동료의 추천서에서</span></p></div>
+  <p class="about" data-hd="sub">팀별 동료 추천서(통, 2026년 7~12월<span data-k="recsSub">, 칸의 폭 = 인원, 찬 높이 = 인원에 비한 추천서 수</span>)</p>
+  <div class="inside" data-hd="body"><p class="speak" style="left:46cqw;top:52cqh;width:49cqw">“12월 한파 때 동탄센터가 냉동차 31대를 한 대도 늦지 않게 내보냈습니다.”<span>현장운영팀 동료의 추천서에서</span></p></div>
   <p class="ps"><b>추신.</b>추천서 <span data-k="recsAll">312</span>통은 사내 게시판 감사 편지함에 모두 올렸습니다.</p>
   <p class="src">출처: 인사팀 동료 추천 제도 집계(2026년 7~12월)</p>
 </section>
@@ -198,7 +213,7 @@ window.slWord = (function () {
   <svg class="art" id="a-bridge" role="img" aria-label="영업이익이 계획 57억 원에서 34억 원 줄고 7억 원 늘어 30억 원이 됐습니다"></svg>
   <p class="from" data-k="firm">여울로지스</p>
   <h2 class="word" data-hd="title" data-none="하반기 영업이익을 말씀드리겠습니다"><span data-k="profitHead">하반기 영업이익은 30억 원, 계획의 52.6%입니다</span></h2>
-  <p class="about" data-hd="sub">계획에서 실적까지 이렇게 달라졌습니다(억 원, 2026년 하반기 영업이익)</p>
+  <p class="about" data-hd="sub">계획에서 실적까지 영업이익의 변화(억 원, 2026년 하반기)</p>
   <div class="inside" data-hd="body"><div style="left:65cqw;top:1.4cqh;width:30cqw"><p class="speak">계획과 연료비 계약은 경영진이 결정했습니다. 실적 미달은 경영진의 책임입니다.<span>대표이사</span></p><div style="margin-top:4cqh"><div class="fact"><b><span data-k="margin">2.1%</span></b>영업이익률<span data-if>. 계획은 <span data-k="marginPlan">3.9%</span>였습니다</span></div><div class="fact"><b><span data-k="downSum">−34억 원</span></b>이익을 줄인 요인의 합계입니다. <span data-if>늘린 요인은 <span data-k="upSum">+7억 원</span>입니다. </span>택배는 물량이 늘었지만 단가가 내려 매출은 줄었습니다</div></div></div></div>
   <p class="ps"><b>추신.</b>연료비 계약 방식 변경안은 2월 경영회의에서 확정할 예정입니다.</p>
   <p class="src">출처: 재무팀 손익 가결산(2027년 1월 8일, 감사 전)</p>
@@ -215,10 +230,10 @@ window.slWord = (function () {
 </section>
 
 <section class="slide" id="s-wish">
-  <svg class="art" id="a-wish" role="img" aria-label="오배송과 사고는 절반 가까이 줄이고 개선 제안은 한 사람에 한 건으로 늘려 달라는 답장 엽서 세 장"></svg>
+  <svg class="art" id="a-wish" role="img" aria-label="오배송률은 0.15%까지 낮추고, 사고 23건의 원인을 모두 고치고, 개선 제안은 한 사람에 한 건으로 늘려 달라는 답장 엽서 세 장"></svg>
   <p class="from" data-k="firm">여울로지스</p>
   <h2 class="word" data-hd="title">2027년 상반기에 <span data-k="wishN">세</span> 가지를 부탁드립니다</h2>
-  <p class="about" data-hd="sub">하반기 실적과 상반기 한도, 목표. 엽서의 빈칸을 채워 다음 타운홀에서 함께 펴 봅니다</p>
+  <p class="about" data-hd="sub">하반기 실적과 상반기 목표, 내가 바꿀 한 가지를 적는 답장 엽서(2027년 1~6월)</p>
   <div class="inside" data-hd="body"></div>
   <p class="ps"><b>추신.</b>사고 보고는 처벌이 아니라 고치는 자료로만 씁니다.</p>
   <p class="src">출처: 품질팀 오배송 집계, 안전팀 사고 대장, 혁신팀 제안 시스템(2026년 7~12월)</p>
@@ -228,7 +243,7 @@ window.slWord = (function () {
   <svg class="art" id="a-next" role="img" aria-label="1월 20일 설명회부터 4월 16일 다음 타운홀까지의 약속"></svg>
   <p class="from" data-k="firm">여울로지스</p>
   <h2 class="word" data-hd="title">세 가지 부탁의 결과는 <span data-k="nextDay">4월 16일</span> 타운홀에서 말씀드리겠습니다</h2>
-  <p class="about" data-hd="sub">다음 일정(2027년 1~4월). 칸 하나가 한 주입니다</p>
+  <p class="about" data-hd="sub">다음 일정(2027년 1~4월, 칸 하나 = 한 주)</p>
   <div class="inside" data-hd="body"><p class="sign" style="right:5cqw;top:56cqh">대표이사 드림</p></div>
   <p class="ps"><b>추신.</b>질문은 사내 메신저 #타운홀-질문에서 익명으로도 받습니다.</p>
   <p class="src">출처: 인사팀 사내소통 파트 일정(2027년 1월 15일 기준)</p>
@@ -289,24 +304,25 @@ const DATA = {
   // 연간 영업이익 [상반기, 하반기]. 하반기 값은 bridge의 계획, 실적과 같아야 한다
   profit: { plan: [60, 57], actual: [52, 30] },
   payout: null,                                  // 성과급 지급률(%). null이면 연간 달성률에서 소수점 아래를 버린다
-  // 부탁드릴 일(1~4개). low = 낮을수록 좋은 값. each = 봉투 한 통의 값
+  // 부탁드릴 일(1~4개). low = 낮을수록 좋은 값. each = 봉투 한 통의 값.
+  // fix = 일어난 일을 모두 고치는 부탁. 사고처럼 신고가 줄면 안 되는 값에는 한도 대신 fix를 쓰고, 그 자리에 적을 한 문장을 넣는다
   wishes: [
     { name: '오배송률 낮추기', act: '모든 허브에서 출고 전 바코드를 다시 확인합니다', now: 0.31, goal: 0.15, unit: '%', d: 2, low: true, each: 0.01, eachWord: '출고 1만 건당 1건', nowName: '하반기', goalName: '상반기 한도' },
-    { name: '경미한 사고 줄이기', act: '아차 사고도 그날 보고하고 매주 함께 봅니다', now: 23, goal: 12, unit: '건', d: 0, low: true, each: 1, eachWord: '1건', nowName: '하반기', goalName: '상반기 한도' },
+    { name: '사고 원인 모두 고치기', act: '아차 사고도 그날 알려 주시면 매주 함께 고칩니다', now: 23, goal: 23, unit: '건', d: 0, each: 1, eachWord: '고칠 원인 1건', nowName: '하반기 사고', goalName: '상반기에 고칠 원인', fix: '신고 건수에는 한도를 두지 않습니다' },
     { name: '개선 제안 한 사람에 한 건', act: '반기마다 고칠 점을 한 건씩 적어 냅니다', now: 434, goal: 'people', unit: '건', d: 0, each: 40, eachWord: '40건', nowName: '하반기', goalName: '상반기 목표' }
   ],
   // 다음 약속(1~6개). from = 첫 칸의 월요일, weeks = 칸 수. key = 다음 타운홀
   next: { from: '2027-01-18', weeks: 13, list: [
-    { day: '2027-01-20', name: '팀별 설명회', note: '팀장이 팀별 변화와 성과급 계산을 설명합니다' },
-    { day: '2027-01-22', name: '답변 공개', note: '그날 답하지 못한 질문의 답을 올립니다' },
-    { day: '2027-01-29', name: '성과급 지급', note: '기준 지급액의 {payout}%를 현금으로 드립니다' },
-    { day: '2027-04-16', name: '다음 타운홀', note: '1분기 결과와 세 가지 부탁의 결과를 말씀드립니다', key: true } ] },
+    { day: '2027-01-20', name: '팀별 설명회', note: '팀별 변화와 성과급을 설명합니다' },
+    { day: '2027-01-22', name: '답변 공개', note: '남은 질문의 답을 올립니다' },
+    { day: '2027-01-29', name: '성과급 지급', note: '기준 지급액의 {payout}%를 드립니다' },
+    { day: '2027-04-16', name: '다음 타운홀', note: '세 가지 부탁의 결과를 전합니다', key: true } ] },
   // 그림 안의 말
   /* 화면에 나오는 말은 모두 여기에 있다. {n} 자리에는 값이 들어가고, {n:으로/로}는 앞말의 받침에 맞는 조사를 고른다. 다른 언어로 만들 때는 조사 없이 적는다 */
   words: { pre: '$£€¥', sep: ', ', none: '자료 없음', dash: '변화 없음', topic: '하반기 매출', earn: '하반기 영업이익', what: '매출', counts: ['한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟'], date: '{m}월 {d}일', month: '{m}월', weekNo: '{k}주',
     halfFull: '{topic:은/는} {n}, 목표의 {pct}입니다', halfPlain: '{topic:은/는} {n}입니다', less: '목표보다 {n} 적습니다', plus: '목표보다 {n} 많습니다',
     mixPlain: '{name} {what} 비중은 {b}입니다', mixUp: '{name} {what} 비중이 {a}에서 {b:으로/로} 올랐습니다', mixDown: '{name} {what} 비중이 {a}에서 {b:으로/로} 내렸습니다', mixEven: '{name} {what} 비중이 {a}에서 {b:으로/로} 이어졌습니다', move: '{a}에서 {b:으로/로}',
-    recsHead: '인원에 비해 추천을 가장 많이 받은 곳은 {name}입니다', recsHeadAll: '동료 추천서를 가장 많이 받은 곳은 {name}입니다', recsSub: '. 칸의 폭이 인원이라, 높이 찬 칸이 인원에 비해 많은 곳입니다', recsSubAll: '. 칸마다 추천서 수를 적었습니다', headNone: '인원 {none}',
+    recsHead: '인원에 비해 추천을 가장 많이 받은 곳은 {name}입니다', recsHeadAll: '동료 추천서를 가장 많이 받은 곳은 {name}입니다', recsSub: ', 칸의 폭 = 인원, 찬 높이 = 인원에 비한 추천서 수', recsSubAll: ', 칸의 숫자 = 추천서 수', headNone: '인원 {none}',
     earnLoss: '하반기에 영업손실 {n:을/를} 냈습니다', earnFull: '{earn:은/는} {n}, 계획의 {pct}입니다', earnPlain: '{earn:은/는} {n}입니다',
     one: '봉투 1통', target: '목표', short: '목표까지 남은 몫', over: '목표를 넘긴 몫', same: '목표와 같습니다', width: '칸의 폭 = 시간', min: '분', start: '시작', recsRule: '큰 숫자는 100명당 추천서 수', cutMail: '빗금 봉투', gapMail: '점선 봉투', extra: '기준보다 더 드리는 몫', sum: '합계', recs: '통', head: '명', out: '줄어든 이익', loss: '영업손실', paid: '드리는 몫', unpaid: '드리지 못하는 몫', tenth: '기준 지급액의 10%', cut: '줄일 몫', more: '늘릴 몫', met: '이미 지키고 있습니다', mine: '내가 바꿀 한 가지' }
 };
@@ -416,12 +432,12 @@ if (D.talk) Object.assign(K, { talkMin: whole(D.talk, t => t.min) ? num(total(D.
 fillIn(K); frontSpans(); fitHeads(3);
 
 /* ---------- 분류함과 봉투 ----------
-   mail: 봉투 한 통. kind = full(찬 봉투), key(강조), gap(비어 있는 몫, 점선), cut(빼낸 몫, 빗금). part = 0~1로 자른 폭 */
+   mail: 봉투 한 통. kind = full(찬 봉투), good(짙은 초록, 잘된 일과 약속), key(붉은색, 어려운 소식), gap(비어 있는 몫, 점선), cut(빼낸 몫, 빗금), more와 less(앞으로 늘릴 몫과 줄일 몫, 초록 점선과 빗금). part = 0~1로 자른 폭 */
 const mail = (g, x, y, w, h, kind = 'full', part = 1) => {
-  const e = part < 1 ? w * part : w, line = kind === 'key' ? 'mail' : kind === 'full' ? 'edge' : 'key', body = kind === 'key' ? 'key' : kind === 'full' ? 'mail' : '';
-  block(g, x, y, e, h, body, { stroke: `var(--${kind === 'full' ? 'edge' : 'key'})`, 'stroke-width': 1.4, ...(kind === 'gap' ? { 'stroke-dasharray': '4 3' } : {}) });
-  if (kind === 'cut') rule(g, x + 1, y + h - 1, x + e - 1, y + 1, 'key', 1.6);
-  else if (kind !== 'gap' && part >= 1) add(g, 'path', { d: `M${x + 1} ${y + 1}L${x + w / 2} ${y + h * 0.56}L${x + w - 1} ${y + 1}`, fill: 'none', stroke: `var(--${line})`, 'stroke-width': 1.4 });
+  const e = part < 1 ? w * part : w, solid = kind === 'key' || kind === 'good', line = solid ? 'mail' : kind === 'full' ? 'edge' : 'key', body = solid ? kind : kind === 'full' ? 'mail' : '', tone = kind === 'full' ? 'edge' : /good|more|less/.test(kind) ? 'good' : 'key', dashed = kind === 'gap' || kind === 'more', cut = kind === 'cut' || kind === 'less';
+  block(g, x, y, e, h, body, { stroke: `var(--${tone})`, 'stroke-width': 1.4, ...(dashed ? { 'stroke-dasharray': '4 3' } : {}) });
+  if (cut) rule(g, x + 1, y + h - 1, x + e - 1, y + 1, tone, 1.6);
+  else if (!dashed && part >= 1) add(g, 'path', { d: `M${x + 1} ${y + 1}L${x + w / 2} ${y + h * 0.56}L${x + w - 1} ${y + 1}`, fill: 'none', stroke: `var(--${line})`, 'stroke-width': 1.4 });
 };
 /* 칸 바닥부터 왼쪽에서 오른쪽으로 봉투를 꽂는다. lots = [개수, 종류] 목록. 돌려주는 값은 맨 윗줄의 y */
 const fill = (g, x, floor, lots, cols, pw, ph) => {
@@ -441,7 +457,7 @@ const rack = (g, x, y, h, widths, bar = 8) => {
 /* 표지: 우표와 소인은 이 장에만 둔다 */
 draw('a-cover', [D.stamp], g => {
   block(g, 0, 0, 1600, 900, 'rack'); block(g, 110, 80, 1380, 740, 'mail'); const s = add(g, 'g', { class: 'post' }), x = 1240, y = 128, w = 182, h = 218;
-  block(s, x, y, w, h, 'key'); for (let k = 0; k <= 10; k++) [y, y + h].forEach(q => add(s, 'circle', { cx: x + w * k / 10, cy: q, r: 5.4, fill: 'var(--mail)' })); for (let k = 0; k <= 12; k++) [x, x + w].forEach(q => add(s, 'circle', { cx: q, cy: y + h * k / 12, r: 5.4, fill: 'var(--mail)' }));
+  block(s, x, y, w, h, 'good'); for (let k = 0; k <= 10; k++) [y, y + h].forEach(q => add(s, 'circle', { cx: x + w * k / 10, cy: q, r: 5.4, fill: 'var(--mail)' })); for (let k = 0; k <= 12; k++) [x, x + w].forEach(q => add(s, 'circle', { cx: q, cy: y + h * k / 12, r: 5.4, fill: 'var(--mail)' }));
   for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) { block(s, x + 22 + c * 47, y + 24 + r * 32, 43, 28, 'mail', { opacity: 0.94 }); }
   if (has(people)) put(s, x + w / 2, y + h - 24, `${num(people, 0)}${W.head}`, 27, 800, 'mail', 'middle', w - 30);
   const p = add(s, 'g', { fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3, opacity: 0.86 }); [68, 58].forEach(r => add(p, 'circle', { cx: 1196, cy: 310, r }));
@@ -455,41 +471,43 @@ draw('a-talk', [D.talk], g => {
     flow(g, x + 14, 274, t.name, w - 24, 22, 800, t.key ? 'key' : 'ink'); put(g, x + w / 2, 240 + h - 20, amt(t.min, W.min, 0), 21, 800, t.key ? 'mail' : 'ink', 'middle', w - 26); });
   if (!D.ask) return; const y = 512, [[x, w]] = rack(g, 88, y, 150, [ask ? ask * unit : 1424]);
   put(g, x + 22, y + 48, `${D.ask.name} ${amt(D.ask.min, W.min, 0)}`, 26, 800, 'ink', 'start', w - 44); flow(g, x + 22, y + 90, D.ask.note, w - 44, 20, 600);
-  put(g, 80, 712, W.width, 18, 700, 'soft');
+  put(g, 80, 712, W.width, 20, 700, 'soft');
 });
-/* 매출: 봉투 한 통 = each. 목표에 모자란 몫은 점선 봉투, 넘긴 몫은 붉은 봉투 */
+/* 매출: 봉투 한 통 = each. 목표에 모자란 몫은 점선 봉투, 넘긴 몫은 초록 봉투 */
 draw('a-half', [H], g => {
   const top = Math.max(H.h1 || 0, H.h2 || 0, H.target || 0, 0.1), each = H.each && top / H.each <= 180 ? H.each : roomy(top, 160), cols = 26, pw = 39, w = cols * pw + 12, rows = Math.ceil(top / each / cols), ph = Math.min(32, 192 / rows), h = Math.max(150, rows * ph + 12);
   [[H.n1, H.h1, 250], [H.n2, H.h2, 250 + h + 62]].forEach(([name, v, y], k) => {
     rack(g, 88, y, h, [w]); const floor = y + h - 4, x = 94;
     if (!has(v)) { put(g, x + w / 2 - 6, y + h / 2 + 8, NONE, 22, 700, 'soft', 'middle'); }
     else if (!k || !has(H.target)) fill(g, x, floor, [[v / each, 'full']], cols, pw, ph);
-    else fill(g, x, floor, v < H.target ? [[v / each, 'full'], [(H.target - v) / each, 'gap']] : [[H.target / each, 'full'], [(v - H.target) / each, 'key']], cols, pw, ph);
-    put(g, 80, y - 20, `${name} ${won(v)}`, 24, 800, 'ink', 'start', w - 420); if (k && has(v) && has(H.target) && near(v - H.target)) put(g, 88 + w, y - 20, `${v < H.target ? W.short : W.over} ${num(v - H.target)}`, 20, 800, 'key', 'end');
+    else fill(g, x, floor, v < H.target ? [[v / each, 'full'], [(H.target - v) / each, 'gap']] : [[H.target / each, 'full'], [(v - H.target) / each, 'good']], cols, pw, ph);
+    put(g, 80, y - 20, `${name} ${won(v)}`, 24, 800, 'ink', 'start', w - 420); if (k && has(v) && has(H.target) && near(v - H.target)) put(g, 88 + w, y - 20, `${v < H.target ? W.short : W.over} ${num(v - H.target)}`, 20, 800, v < H.target ? 'key' : 'good', 'end');
   });
-  put(g, 80, 250 + h * 2 + 62 + 44, `${W.one} = ${amt(each, D.money, each < 1 ? 1 : 0)}`, 18, 700, 'soft');
+  put(g, 80, 250 + h * 2 + 62 + 44, `${W.one} = ${amt(each, D.money, each < 1 ? 1 : 0)}`, 20, 700, 'soft');
 });
 /* 구성: 칸막이가 옮겨 간 만큼 비중이 바뀐 것이다. 칸의 폭 = 매출 */
+/* 비중이 내려갔으면 붉은색, 올랐거나 견줄 값이 없으면 초록이다 */
+const toneOf = m => { const a = shareOf(m, 'h1') ?? m.h1, b = shareOf(m, 'h2') ?? m.h2; return has(a) && has(b) && b < a ? 'key' : 'good'; };
 draw('a-mix', [M], g => {
   const most = Math.max(mix1 || 0, mix2 || 0) || 1, each = roomy(most, 150), unit = 1424 / most, pw = 38, ph = 29, h = 172;
   [['h1', H ? H.n1 : '', mix1, 278], ['h2', H ? H.n2 : '', mix2, 540]].forEach(([key, name, sum, y], r) => {
     const set = M.filter(m => m[key] > 0), slots = !set.length ? [] : rack(g, 88, y, h, set.map(m => m[key] * unit));
-    set.forEach((m, k) => { const [x, w] = slots[k], cols = Math.max(1, Math.floor((w - 4) / pw)); fill(g, x + (w - cols * pw) / 2, y + h - 3, [[m[key] / each, m.key ? 'key' : 'full']], cols, pw, Math.min(ph, (h - 8) / Math.ceil(m[key] / each / cols)));
-      put(g, x, y - 20, `${m.name} ${has(shareOf(m, key)) ? amt(shareOf(m, key), '%', 1) : amt(m[key])}`, 23, 800, m.key ? 'key' : 'ink', 'start', w - 6); if (r) { put(g, x, y + h + 40, has(m.h1) ? diff(m.h2 - m.h1, D.money) : amt(m.h2, D.money), 24, 800, m.key ? 'key' : 'ink', 'start', w); put(g, x, y + h + 68, has(m.h1) ? speak('move', { a: amt(m.h1), b: amt(m.h2) }) : `${H ? H.n1 : ''} ${NONE}`, 18, 500, 'soft', 'start', w); } });
+    set.forEach((m, k) => { const [x, w] = slots[k], cols = Math.max(1, Math.floor((w - 4) / pw)); fill(g, x + (w - cols * pw) / 2, y + h - 3, [[m[key] / each, m.key ? toneOf(m) : 'full']], cols, pw, Math.min(ph, (h - 8) / Math.ceil(m[key] / each / cols)));
+      put(g, x, y - 20, `${m.name} ${has(shareOf(m, key)) ? amt(shareOf(m, key), '%', 1) : amt(m[key])}`, 23, 800, m.key ? toneOf(m) : 'ink', 'start', w - 6); if (r) { put(g, x, y + h + 40, has(m.h1) ? diff(m.h2 - m.h1, D.money) : amt(m.h2, D.money), 24, 800, m.key ? toneOf(m) : 'ink', 'start', w); put(g, x, y + h + 68, has(m.h1) ? speak('move', { a: amt(m.h1), b: amt(m.h2) }) : `${H ? H.n1 : ''} ${NONE}`, 20, 500, 'soft', 'start', w); } });
     const lost = M.filter(m => !has(m[key])).map(m => m.name);
-    put(g, 1520, y - 52, `${name} ${W.sum} ${num(sum)}${lost.length && set.length ? `(${NONE}: ${lost.join(SEP)})` : ''}`, 18, 700, 'soft', 'end');
+    put(g, set.length ? 96 + total(set, m => m[key]) * unit : 1520, y - 52, `${name} ${W.sum} ${num(sum)}${lost.length && set.length ? `(${NONE}: ${lost.join(SEP)})` : ''}`, 20, 700, 'soft', 'end');
   });
-  put(g, 1520, 800, `${W.one} = ${amt(each, D.money, each < 1 ? 1 : 0)}`, 18, 700, 'soft', 'end');
+  put(g, 80, 226, `${W.one} = ${amt(each, D.money, each < 1 ? 1 : 0)}`, 20, 700, 'soft');
 });
 /* 일정: 줄이 조직, 칸이 달이다. 바뀌는 날짜를 적은 봉투가 그 달 칸에 있다 */
 draw('a-teams', [D.teams, D.months], g => {
   const known = D.months.filter(has), lead1 = known[0] ?? 1, turn = m => (Number(m) - lead1 + 12) % 12, months = [...new Set([...known, ...T.map(t => t.month).filter(has)].map(Number))].sort((a, b) => turn(a) - turn(b)), top = 268, rowH = Math.min(100, 500 / T.length), x0 = 850, w = 662 / Math.max(1, months.length);
   months.forEach((m, k) => put(g, x0 + w * (k + 0.5), top - 24, speak('month', { m }), 20, 800, 'ink', 'middle', w - 6)); block(g, x0 - 8, top - 8, 678, rowH * T.length + 8, 'rack');
   T.forEach((t, r) => {
-    const y = top + rowH * r, mid = y + rowH / 2 - 4; put(g, 80, mid - 2, t.name, 24, 800, t.key ? 'key' : 'ink', 'start', 210); put(g, 80, mid + 26, amt(t.n, W.head, 0), 18, 600, 'soft', 'start', 210);
+    const y = top + rowH * r, mid = y + rowH / 2 - 4; put(g, 80, mid - 2, t.name, 24, 800, t.key ? 'good' : 'ink', 'start', 210); put(g, 80, mid + 26, amt(t.n, W.head, 0), 20, 600, 'soft', 'start', 210);
     flow(g, 310, rowH > 70 ? mid - 4 : mid + 6, t.change, 500, 20, 600); if (r) rule(g, 80, y - 4, x0 - 24, y - 4, 'thin', 1);
     if (!has(t.month)) put(g, 838, mid + 6, NONE, 17, 600, 'soft', 'end');
-    months.forEach((m, k) => { const x = x0 + w * k + (k ? 4 : 0); block(g, x, y, w - (k ? 4 : 0), rowH - 8, 'slot'); if (Number(m) === Number(t.month)) { const mw = Math.min(w - 14, 124), mh = Math.min(rowH - 22, 70), mx = x0 + w * (k + 0.5) - mw / 2 + 2, my = y + rowH - 12 - mh; mail(g, mx, my, mw, mh, t.key ? 'key' : 'full'); block(g, mx + 8, my + mh - 32, mw - 16, 26, t.key ? 'key' : 'mail'); put(g, mx + mw / 2, my + mh - 12, t.when, 19, 800, t.key ? 'mail' : 'ink', 'middle', mw - 10); } });
+    months.forEach((m, k) => { const x = x0 + w * k + (k ? 4 : 0); block(g, x, y, w - (k ? 4 : 0), rowH - 8, 'slot'); if (Number(m) === Number(t.month)) { const mw = Math.min(w - 14, 124), mh = Math.min(rowH - 22, 70), mx = x0 + w * (k + 0.5) - mw / 2 + 2, my = y + rowH - 12 - mh; mail(g, mx, my, mw, mh, t.key ? 'good' : 'full'); block(g, mx + 8, my + mh - 32, mw - 16, 26, t.key ? 'good' : 'mail'); put(g, mx + mw / 2, my + mh - 12, t.when, 20, 800, t.key ? 'mail' : 'ink', 'middle', mw - 10); } });
   });
 });
 /* 추천서: 봉투 한 통이 추천서 한 통, 칸의 폭이 인원이다. 좁은 칸이 높이 차면 인원에 비해 많은 것이다 */
@@ -497,46 +515,49 @@ draw('a-recs', [mostTeam], g => {
   const known = T.filter(t => t.n > 0), flat = !known.length, size = t => flat ? 1 : t.n, set = flat ? T : known, unit = 1424 / total(set, size), top = 262, h = 300, sum = total(set, t => t.recs) || 0, each = roomy(sum, 420);
   let pw = 34; const need = p => Math.max(...set.map(t => Math.ceil((t.recs || 0) / each / Math.max(1, Math.floor((size(t) * unit - 8) / p))) * p * 0.74)); while (pw > 9 && need(pw) > h - 6) pw--;
   const slots = rack(g, 88, top, h, set.map(t => size(t) * unit));     // 인원을 하나도 모르면 칸 폭을 같게 두고 추천서 수만 견준다
-  set.forEach((t, k) => { const [x, w] = slots[k], cols = Math.max(1, Math.floor(w / pw)), on = t === mostTeam; fill(g, x + (w - cols * pw) / 2, top + h - 2, [[(t.recs || 0) / each, on ? 'key' : 'full']], cols, pw, pw * 0.74);
-    put(g, x, top - 22, t.name, 20, 800, on ? 'key' : 'ink', 'start', w - 6); put(g, x, top + h + 52, flat ? amt(t.recs, W.recs, 0) : amt(near(perHead(t), 1), '', 1), on ? 42 : 30, 800, on ? 'key' : 'ink', 'start', w); if (w >= 90) put(g, x, top + h + 82, flat ? '' : `${amt(t.recs, W.recs, 0)}, ${num(t.n, 0)}${W.head}`, 18, 600, 'soft', 'start', w); });
-  const slim = [...set.filter((t, k) => slots[k][1] < 90), ...(flat ? [] : T.filter(t => !(t.n > 0)))]; if (slim.length) put(g, 80, top + h + 150, slim.map(t => `${t.name} ${amt(t.recs, W.recs, 0)}, ${has(t.n) ? num(t.n, 0) + W.head : speak('headNone')}`).join(' / '), 18, 600, 'soft', 'start', 620);   // 좁은 칸의 숫자는 아래에 모아 적는다
-  put(g, 80, top + h + 118, `${W.one} = ${num(each, each < 1 ? 1 : 0)}${W.recs}${flat ? '' : `. ${W.recsRule}`}`, 18, 700, 'soft');
+  set.forEach((t, k) => { const [x, w] = slots[k], cols = Math.max(1, Math.floor(w / pw)), on = t === mostTeam; fill(g, x + (w - cols * pw) / 2, top + h - 2, [[(t.recs || 0) / each, on ? 'good' : 'full']], cols, pw, pw * 0.74);
+    put(g, x, top - 22, t.name, 20, 800, on ? 'good' : 'ink', 'start', w - 6); put(g, x, top + h + 52, flat ? amt(t.recs, W.recs, 0) : amt(near(perHead(t), 1), '', 1), on ? 42 : 30, 800, on ? 'good' : 'ink', 'start', w); if (w >= 90) put(g, x, top + h + 82, flat ? '' : `${amt(t.recs, W.recs, 0)}, ${num(t.n, 0)}${W.head}`, 20, 600, 'soft', 'start', w - 10); });
+  const slim = [...set.filter((t, k) => slots[k][1] < 90), ...(flat ? [] : T.filter(t => !(t.n > 0)))]; if (slim.length) put(g, 80, top + h + 150, slim.map(t => `${t.name} ${amt(t.recs, W.recs, 0)}, ${has(t.n) ? num(t.n, 0) + W.head : speak('headNone')}`).join(' / '), 20, 600, 'soft', 'start', 620);   // 좁은 칸의 숫자는 아래에 모아 적는다
+  put(g, 80, top + h + 118, `${W.one} = ${num(each, each < 1 ? 1 : 0)}${W.recs}${flat ? '' : `. ${W.recsRule}`}`, 20, 700, 'soft');
 });
 /* 증감: 빠진 봉투는 빗금, 들어온 봉투는 그대로 센다. 적자면 비어 있는 봉투로 남는다 */
 draw('a-bridge', [B], g => {
-  const set = [{ name: B.planName, v: B.plan, kind: B.plan < 0 ? 'gap' : 'full' }, ...B.moves.map(m => ({ ...m, kind: m.v < 0 ? 'cut' : 'full', step: true })), { name: B.endName, v: profitEnd, kind: profitEnd < 0 ? 'gap' : 'key', end: true }];
+  const endTone = !has(B.plan) || profitEnd < B.plan ? 'key' : 'good';   // 계획보다 적으면 붉은색
+  const set = [{ name: B.planName, v: B.plan, kind: B.plan < 0 ? 'gap' : 'full' }, ...B.moves.map(m => ({ ...m, kind: m.v < 0 ? 'cut' : 'full', step: true })), { name: B.endName, v: profitEnd, kind: profitEnd < 0 ? 'gap' : endTone, end: true }];
   const most = Math.max(...set.map(s => Math.abs(s.v || 0)), 0.1), each = roomy(most, 60), slotW = 920 / set.length, cols = 5, pw = Math.min(30, (slotW - 14) / cols), ph = 26, h = 330, top = 250, slots = rack(g, 88, top, h, set.map(() => slotW));
-  set.forEach((s, k) => { const [x, w] = slots[k], mid = x + w / 2, ink = s.end ? 'key' : 'ink'; fill(g, mid - cols * pw / 2, top + h - 3, [[Math.abs(s.v) / each, s.kind]], cols, pw, ph);
-    put(g, mid, top + h + 52, s.step ? diff(s.v) : amt(s.v), !has(s.v) ? 20 : s.end ? 38 : 30, 800, ink, 'middle', w); flow(g, mid, top + h + 82, s.v < 0 && s.end ? W.loss : s.name, w - 4, 18, 700, ink, 'middle', 1.3); });
-  put(g, 80, top + h + 148, `${W.one} = ${amt(each, D.money, each < 1 ? 1 : 0)}. ${W.cutMail} = ${W.out}${profitEnd < 0 ? `, ${W.gapMail} = ${W.loss}` : ''}`, 18, 700, 'soft');
+  set.forEach((s, k) => { const [x, w] = slots[k], mid = x + w / 2, ink = s.end ? endTone : 'ink'; fill(g, mid - cols * pw / 2, top + h - 3, [[Math.abs(s.v) / each, s.kind]], cols, pw, ph);
+    put(g, mid, top + h + 52, s.step ? diff(s.v) : amt(s.v), !has(s.v) ? 20 : s.end ? 38 : 30, 800, ink, 'middle', w); flow(g, mid, top + h + 82, s.v < 0 && s.end ? W.loss : s.name, w - 4, 20, 700, ink, 'middle', 1.3); });
+  put(g, 80, top + h + 148, `${W.one} = ${amt(each, D.money, each < 1 ? 1 : 0)}. ${W.cutMail} = ${W.out}${profitEnd < 0 ? `, ${W.gapMail} = ${W.loss}` : ''}`, 20, 700, 'soft');
 });
 /* 성과급: 봉투 한 통이 기준 지급액의 10% */
 draw('a-pay', [P || payout], g => {
   if (!has(payout)) { rack(g, 88, 256, 150, [1424]); put(g, 800, 340, NONE, 26, 700, 'soft', 'middle'); return; }
   const n = Math.max(10, Math.ceil(payout / 10)), w = 1424 / n, slots = rack(g, 88, 256, 150, Array(n).fill(w)), mw = Math.min(124, w - 18), mh = mw * 0.66;
-  slots.forEach(([x, q], k) => { const part = Math.max(0, Math.min(1, payout / 10 - k)), mx = x + (q - mw) / 2, my = 256 + 140 - mh; if (part < 1 && k < 10) mail(g, mx, my, mw, mh, 'gap'); if (part) mail(g, mx, my, mw, mh, k < 10 ? 'full' : 'key', part); });
-  put(g, 80, 232, `${W.one} = ${W.tenth}`, 18, 700, 'soft');
-  put(g, 88, 450, `${W.paid} ${num(payout, 0)}%`, 24, 800); if (payout < 100) put(g, 1512, 450, `${W.unpaid} ${num(100 - payout, 0)}%`, 24, 800, 'key', 'end'); else if (payout > 100) put(g, 1512, 450, `${W.extra} ${num(payout - 100, 0)}%`, 24, 800, 'key', 'end');
+  slots.forEach(([x, q], k) => { const part = Math.max(0, Math.min(1, payout / 10 - k)), mx = x + (q - mw) / 2, my = 256 + 140 - mh; if (part < 1 && k < 10) mail(g, mx, my, mw, mh, 'gap'); if (part) mail(g, mx, my, mw, mh, k < 10 ? 'full' : 'good', part); });
+  put(g, 80, 232, `${W.one} = ${W.tenth}`, 20, 700, 'soft');
+  put(g, 88, 450, `${W.paid} ${num(payout, 0)}%`, 24, 800); if (payout < 100) put(g, 1512, 450, `${W.unpaid} ${num(100 - payout, 0)}%`, 24, 800, 'key', 'end'); else if (payout > 100) put(g, 1512, 450, `${W.extra} ${num(payout - 100, 0)}%`, 24, 800, 'good', 'end');
 });
 /* 부탁: 빈칸을 채우는 답장 엽서 */
 draw('a-wish', [D.wishes], g => {
   const n = D.wishes.length, gap = 26, w = (1440 - gap * (n - 1)) / n;
+  /* 봉투의 크기: 카드 폭 안에서 높이 240을 넘지 않는 가장 큰 값. 세 장의 봉투를 같은 크기로 둔다 */
+  const sizes = D.wishes.map(a => { const goal = a.goal === 'people' ? people : a.goal, most = has(a.now) ? Math.max(a.now, goal || 0) : 0, each = a.each && most / a.each <= 48 ? a.each : roomy(most, 40), n = Math.max(1, Math.ceil(most / each - 1e-9)); let p = 84; while (p > 24 && Math.ceil(n / Math.floor((w - 52) / p)) * p * .8 > 240) p--; return p; }), pitches = sizes.map(() => Math.min(...sizes));
   D.wishes.forEach((a, k) => {
     const x = 80 + (w + gap) * k, goal = a.goal === 'people' ? people : a.goal, ok = has(a.now) && has(goal), most = has(a.now) ? Math.max(a.now, goal || 0) : 0, each = a.each && most / a.each <= 48 ? a.each : roomy(most, 40), gapV = ok ? near(goal - a.now) : 0, met = a.low ? gapV >= 0 : gapV <= 0, u = v => amt(v, a.unit, a.d);
-    block(g, x, 224, w, 552, 'mail', { stroke: 'var(--edge)', 'stroke-width': 1.5 }); put(g, x + 26, 270, a.name, 27, 800, 'ink', 'start', w - 52); flow(g, x + 26, 306, a.act, w - 52, 19, 500);
-    const cols = Math.floor((w - 52) / 44), floor = 562; if (has(a.now)) fill(g, x + 26, floor, !ok || met ? [[a.now / each, 'full']] : a.low ? [[goal / each, 'full'], [-gapV / each, 'cut']] : [[a.now / each, 'full'], [gapV / each, 'gap']], cols, 44, Math.min(38, 210 / Math.max(1, Math.ceil(most / each / cols))));
-    put(g, x + 26, 596, `${W.one} = ${a.each === each ? a.eachWord : u(each)}`, 17, 600, 'soft', 'start', w - 52); put(g, x + 26, 640, `${a.nowName} ${u(a.now)}, ${a.goalName} ${u(goal)}`, 21, 800, 'ink', 'start', w - 52);
-    put(g, x + 26, 670, !ok ? '' : met ? W.met : `${a.low ? W.cut : W.more} ${num(gapV, a.d)}${D.gapUnit?.[a.unit] ?? a.unit}`, 20, 800, met ? 'ink' : 'key', 'start', w - 52); put(g, x + 26, 710, W.mine, 18, 700, 'ink', 'start', w - 52); rule(g, x + 26, 750, x + w - 26, 750, 'ink', 1.5);
+    block(g, x, 224, w, 582, 'mail', { stroke: 'var(--edge)', 'stroke-width': 1.5 }); put(g, x + 26, 274, a.name, 29, 800, 'ink', 'start', w - 52); flow(g, x + 26, 312, a.act, w - 52, 21, 500);
+    const pitch = pitches[k], cols = Math.floor((w - 52) / pitch), floor = 606; if (has(a.now)) fill(g, x + 26, floor, a.fix ? [[a.now / each, 'more']] : !ok || met ? [[a.now / each, 'full']] : a.low ? [[goal / each, 'full'], [-gapV / each, 'less']] : [[a.now / each, 'full'], [gapV / each, 'more']], cols, pitch, pitch * .8);
+    put(g, x + 26, 642, `${W.one} = ${a.each === each ? a.eachWord : u(each)}`, 20, 600, 'soft', 'start', w - 52); put(g, x + 26, 686, `${a.nowName} ${u(a.now)}, ${a.goalName} ${u(goal)}`, 24, 800, 'ink', 'start', w - 52);
+    put(g, x + 26, 718, a.fix || (!ok ? '' : met ? W.met : `${a.low ? W.cut : W.more} ${num(gapV, a.d)}${D.gapUnit?.[a.unit] ?? a.unit}`), 22, 800, a.fix || !met ? 'good' : 'ink', 'start', w - 52); put(g, x + 26, 758, W.mine, 20, 700, 'ink', 'start', w - 52); rule(g, x + 26, 792, x + w - 26, 792, 'ink', 1.5);
   });
 });
 /* 다음 일정: 칸 하나가 한 주다 */
 draw('a-next', [D.next], g => {
   const day = s => Date.parse(s + 'T00:00:00Z') / 864e5, monday = v => v - (v + 3) % 7, a = Math.min(...D.next.list.map(s => monday(day(s.day))), D.next.from ? day(D.next.from) : 1e9), n = Math.max(D.next.weeks || 1, ...D.next.list.map(s => Math.floor((day(s.day) - a) / 7) + 1)), w = 1424 / n, top = 268, h = 130, slots = rack(g, 88, top, h, Array(n).fill(w)), held = {}, m = D.next.list.length, col = 1440 / m;
-  slots.forEach(([x, q], k) => { const d = new Date((a + k * 7) * 864e5); put(g, x + q / 2, top - 22, k === 0 || d.getUTCDate() <= 7 ? speak('month', { m: d.getUTCMonth() + 1 }) : speak('weekNo', { k: Math.ceil(d.getUTCDate() / 7) }), 17, d.getUTCDate() <= 7 || !k ? 800 : 500, d.getUTCDate() <= 7 || !k ? 'ink' : 'soft', 'middle', w - 4); });
+  slots.forEach(([x, q], k) => { const d = new Date((a + k * 7) * 864e5); put(g, x + q / 2, top - 22, k === 0 || d.getUTCDate() <= 7 ? speak('month', { m: d.getUTCMonth() + 1 }) : speak('weekNo', { k: Math.ceil(d.getUTCDate() / 7) }), 20, d.getUTCDate() <= 7 || !k ? 800 : 500, d.getUTCDate() <= 7 || !k ? 'ink' : 'soft', 'middle', w - 4); });
   D.next.list.forEach((s, k) => {
     const at = Math.max(0, Math.min(n - 1, Math.floor((day(s.day) - a) / 7))), [x, q] = slots[at], up = held[at] = (held[at] || 0) + 1, mw = Math.min(86, q - 14), mh = 40, mx = x + (q - mw) / 2, my = top + h - 4 - up * (mh + 5), cx = 80 + col * k, on = s === last;
-    mail(g, mx, my, mw, mh, on ? 'key' : 'full'); const px = x + q / 2 + (up - 1) * 16; add(g, 'path', { d: `M${px} ${top + h + 8}V${top + h + 34 + (m - k) * 9}H${cx + 12}V${top + h + 98}`, fill: 'none', stroke: `var(--${on ? 'key' : 'rack'})`, 'stroke-width': 2.5 });
-    const y = top + h + 134; put(g, cx, y, kor(s.day), 32, 800, on ? 'key' : 'ink', 'start', col - 30); put(g, cx, y + 36, s.name, 23, 800, 'ink', 'start', col - 30); const note = String(s.note || ''), holes = [...note.matchAll(/\{(\w+)\}/g)]; if (!holes.some(z => !has(K[z[1]]) && !K[z[1]])) flow(g, cx, y + 68, note.replace(/\{(\w+)\}/g, (z, key) => K[key]), col - 40, 19, 500);   // 채울 값이 없는 설명은 적지 않는다
+    mail(g, mx, my, mw, mh, on ? 'good' : 'full'); const px = x + q / 2 + (up - 1) * 16; add(g, 'path', { d: `M${px} ${top + h + 8}V${top + h + 34 + (m - k) * 9}H${cx + 12}V${top + h + 98}`, fill: 'none', stroke: `var(--${on ? 'good' : 'rack'})`, 'stroke-width': 2.5 });
+    const y = top + h + 134; put(g, cx, y, kor(s.day), 32, 800, on ? 'good' : 'ink', 'start', col - 30); put(g, cx, y + 36, s.name, 23, 800, 'ink', 'start', col - 30); const note = String(s.note || ''), holes = [...note.matchAll(/\{(\w+)\}/g)]; if (!holes.some(z => !has(K[z[1]]) && !K[z[1]])) flow(g, cx, y + 68, note.replace(/\{(\w+)\}/g, (z, key) => K[key]), col - 40, 20, 500);   // 채울 값이 없는 설명은 적지 않는다
   });
 });
 /* 마지막 손질. 선이 지나가는 글자에는 바탕 판을 깔고, 바탕과 대비가 모자란 글자는 색을 바꾼다. 도형에 가린 글자는 맨 앞으로 옮긴다 */
@@ -884,8 +905,36 @@ if (document.fonts) document.fonts.ready.then(() => { jobs.forEach(job => show(.
   }
   W.addEventListener('load', function () { setTimeout(name, 0); });
   /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  /* 두 줄이 된 제목은 줄이기 전에 먼저 위의 빈 곳으로 올린다. 위에 다른 글자가 있으면 거기까지만 올린다. */
+  function lift(s, h, S, first) {
+    if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+    var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+      r.selectNodeContents(w.currentNode);
+      var b = r.getBoundingClientRect();
+      if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+    }
+    var up = Math.min(box(h).top - top, S.width * 0.024);
+    if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+  }
+  function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+  /* 두 줄 제목에 밀린 부제나 제목 자신이 다른 글자와 겹치는지 본다. */
+  function hits(s, h) {
+    var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+    if (u && u.textContent.trim()) a.push(box(u));
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+    }
+    return false;
+  }
+  function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
   function fitTitles() {
-    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    var low = 1, all = [];
     slides().forEach(function (s) {
       if (s.hasAttribute('data-hd-skip')) return;
       var h = s.querySelector('[data-hd="title"]');
@@ -894,21 +943,30 @@ if (document.fonts) document.fonts.ready.then(() => { jobs.forEach(job => show(.
         return e && e.getClientRects().length && e.textContent.trim();
       })[0];
       var S = s.getBoundingClientRect(), W = S.width;
-      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      ['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
       var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
       function bad() {
         var b = box(h);
         if (b.right > S.right - pad + 2) return true;
+        if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+        if (b.height > first.height * 1.5 && hits(s, h)) return true;
         return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
       }
       if (!bad()) return;
       var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
       h.style.whiteSpace = 'normal';
       h.style.lineHeight = '1.2';
+      h.style.setProperty('text-wrap', 'balance');
       h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      if (bad()) h.style.lineHeight = '1.14';
+      if (bad()) lift(s, h, S, first);
       while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (k < 1) low = Math.min(low, k);
     });
+    /* 한 장이라도 줄었으면 크기가 같던 본문 제목을 모두 같은 크기로 맞춘다. */
+    if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
   }
   function tidy() { try { fitTitles(); name(); } catch (e) {} }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

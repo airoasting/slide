@@ -31,7 +31,7 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
   --u: calc(100cqw / 1600);
   position: absolute; inset: 0; background: var(--ice); overflow: hidden;
   opacity: 0; visibility: hidden; transition: opacity .38s cubic-bezier(.2,.7,.2,1), visibility 0s linear .38s;
-  word-break: keep-all; font-size: calc(17.2 * var(--u)); font-variant-numeric: tabular-nums;
+  word-break: keep-all; font-size: calc(20 * var(--u)); font-variant-numeric: tabular-nums;
 }
 .slide.active { opacity: 1; visibility: visible; transition: opacity .38s cubic-bezier(.2,.7,.2,1); }
 .slide > * { position: absolute; }
@@ -43,10 +43,10 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
 .depth .lip { fill: none; stroke: var(--snow); stroke-width: 1.5; }
 
 /* chrome */
-.kick { font-size: calc(17.2 * var(--u)); color: var(--ink-2); font-weight: 600; }
-.top-right { right: calc(80 * var(--u)); top: calc(48 * var(--u)); }
-.run { font-size: calc(16.7 * var(--u)); color: var(--ink-3); }
-.src { font-size: calc(14.4 * var(--u)); font-weight: 400; color: var(--ink-3); max-width: calc(1240 * var(--u)); }
+.kick { font-size: calc(20 * var(--u)); color: var(--ink-2); font-weight: 600; }
+.top-right { right: calc(80 * var(--u)); top: calc(44 * var(--u)); }
+.run { font-size: calc(17 * var(--u)); color: var(--ink-3); }
+.src { font-size: calc(17 * var(--u)); font-weight: 400; color: var(--ink-3); max-width: calc(1240 * var(--u)); }
 
 /* headline. 헤더 블록 top 76, 높이 150. 콘텐츠 영역 .body는 244~834(설계 px) */
 .head .h { font-size: calc(44 * var(--u)); line-height: 1.2; font-weight: 700; letter-spacing: -.035em; color: var(--abyss); max-height: calc(44 * 1.2 * 2 * var(--u)); overflow: hidden; }
@@ -63,19 +63,19 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
 .on-rock { color: var(--bed-1); }
 
 /* 시추 기록 패널: 큰 값, 표, 메모 */
-.log-k { font-size: calc(17.2 * var(--u)); color: var(--ink-3); font-weight: 600; }
+.log-k { font-size: calc(20 * var(--u)); color: var(--ink-3); font-weight: 600; }
 .log-v { margin-top: calc(8 * var(--u)); font-weight: 700; font-size: calc(96 * var(--u)); line-height: 1; letter-spacing: -.045em; color: var(--vein); }
 .log-v small { font-size: calc(24 * var(--u)); font-weight: 600; letter-spacing: 0; color: var(--ink-2); margin-left: calc(8 * var(--u)); }
-.log-note, .note { font-size: calc(17.2 * var(--u)); line-height: 1.6; color: var(--ink-2); }
+.log-note, .note { text-wrap: balance; font-size: calc(20 * var(--u)); line-height: 1.5; color: var(--ink-2); }
 .log-note { margin-top: calc(18 * var(--u)); }
 .log-rows { margin-top: calc(24 * var(--u)); border-top: 2px solid var(--abyss); }
 .lr { display: flex; justify-content: space-between; align-items: baseline; padding: calc(12 * var(--u)) 0; border-bottom: 1px solid var(--rule); }
-.lr dt { font-size: calc(17.2 * var(--u)); color: var(--ink-2); }
-.lr dd { font-size: calc(19.8 * var(--u)); color: var(--abyss); font-weight: 600; }
+.lr dt { font-size: calc(20 * var(--u)); color: var(--ink-2); }
+.lr dd { white-space: nowrap; font-size: calc(21 * var(--u)); color: var(--abyss); font-weight: 600; }
 .lr.on dt, .lr.on dd { color: var(--vein); font-weight: 700; }
-.defn-k { font-size: calc(17.2 * var(--u)); color: var(--abyss); font-weight: 700; margin-bottom: calc(8 * var(--u)); }
-.defn p { font-size: calc(17.2 * var(--u)); line-height: 1.55; color: var(--ink-2); }
-.keys { margin-top: calc(24 * var(--u)); display: grid; gap: calc(10 * var(--u)); font-size: calc(17.2 * var(--u)); color: var(--ink-2); }
+.defn-k { font-size: calc(20 * var(--u)); color: var(--abyss); font-weight: 700; margin-bottom: calc(8 * var(--u)); }
+.defn p { font-size: calc(20 * var(--u)); line-height: 1.5; color: var(--ink-2); }
+.keys { margin-top: calc(24 * var(--u)); display: grid; gap: calc(10 * var(--u)); font-size: calc(20 * var(--u)); color: var(--ink-2); }
 .keys span { display: flex; align-items: center; gap: calc(10 * var(--u)); }
 .keys i { width: calc(28 * var(--u)); height: calc(16 * var(--u)); border-top: 2px solid var(--abyss); }
 .k-old { background: var(--bed-1); } .k-new { background: var(--bed-4); } .k-vein { background: var(--vein); }
@@ -83,12 +83,12 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
 /* 시추 주상도 (요약): 왼쪽 기둥의 층 하나가 오른쪽 한 행이다 */
 .column { display: flex; flex-direction: column; height: calc(574 * var(--u)); }
 .col-row { display: grid; grid-template-columns: calc(96 * var(--u)) calc(150 * var(--u)) 1fr calc(260 * var(--u)); align-items: center; flex: 1; max-height: calc(112 * var(--u)); border-bottom: 1px solid var(--rule); padding-right: calc(24 * var(--u)); }
-.col-i { text-align: center; font-size: calc(19.2 * var(--u)); font-weight: 700; color: var(--snow); }
+.col-i { text-align: center; font-size: calc(20 * var(--u)); font-weight: 700; color: var(--snow); }
 .col-i.d { color: var(--abyss); }
-.col-k { font-size: calc(19.8 * var(--u)); color: var(--ink-2); font-weight: 600; padding-left: calc(24 * var(--u)); }
+.col-k { font-size: calc(21 * var(--u)); color: var(--ink-2); font-weight: 600; padding-left: calc(24 * var(--u)); }
 .col-t { font-size: calc(25 * var(--u)); color: var(--abyss); letter-spacing: -.02em; }
 .col-v { text-align: right; font-size: calc(42 * var(--u)); font-weight: 700; letter-spacing: -.04em; color: var(--abyss); }
-.col-v small { font-size: calc(19.2 * var(--u)); font-weight: 600; letter-spacing: 0; margin-left: calc(6 * var(--u)); }
+.col-v small { font-size: calc(20 * var(--u)); font-weight: 600; letter-spacing: 0; margin-left: calc(6 * var(--u)); }
 .col-row.on { background: var(--vein); border-bottom-color: var(--vein); }
 .col-row.on > * { color: var(--snow); }
 .col-row.on .col-k, .col-row.on .col-t { font-weight: 700; }
@@ -99,25 +99,25 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
 .ev-c i { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--p) * 1%); background: var(--bed-4); border-top: 2px solid var(--abyss); }
 .ev-v { font-size: calc(54 * var(--u)); font-weight: 700; letter-spacing: -.045em; color: var(--abyss); }
 .ev-v small { font-size: calc(22 * var(--u)); color: var(--ink-2); margin-left: calc(4 * var(--u)); letter-spacing: 0; font-weight: 600; }
-.ev-k { font-size: calc(18.2 * var(--u)); line-height: 1.45; color: var(--ink-2); }
+.ev-k { font-size: calc(20 * var(--u)); line-height: 1.45; color: var(--ink-2); }
 .ev.on .ev-c i { background: var(--vein); } .ev.on .ev-v { color: var(--vein); }
 .beds { display: flex; flex-direction: column; }
 .bed { flex: 1; display: grid; grid-template-columns: calc(70 * var(--u)) calc(150 * var(--u)) 1fr calc(330 * var(--u)); align-items: center; padding: calc(8 * var(--u)) calc(80 * var(--u)) 0; color: var(--snow); }
-.bed-n, .bed-d { font-size: calc(19.8 * var(--u)); font-weight: 600; }
+.bed-n, .bed-d { font-size: calc(21 * var(--u)); font-weight: 600; }
 .bed-a { font-size: calc(25 * var(--u)); font-weight: 700; letter-spacing: -.02em; }
-.bed-o { font-size: calc(18.2 * var(--u)); text-align: right; }
+.bed-o { font-size: calc(20 * var(--u)); text-align: right; }
 
 /* svg 어휘 (viewBox 단위 = 1600 폭 기준 설계 px) */
 .ch { overflow: visible; }
 .ch .edge-lb { paint-order: stroke; stroke: var(--bed-1); stroke-width: 5px; stroke-linejoin: round; }
-.ch .ax { font-size: 16.7px; fill: var(--ink-3); }
-.ch .lg { font-size: 17.2px; fill: var(--ink-2); }
-.ch .val { font-size: 18.2px; fill: var(--abyss); font-weight: 600; }
+.ch .ax { font-size: 20px; fill: var(--ink-3); }
+.ch .lg { font-size: 20px; fill: var(--ink-2); }
+.ch .val { font-size: 20px; fill: var(--abyss); font-weight: 600; }
 .ch .big { font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
-.ch .nm { font-size: 19.8px; fill: var(--abyss); font-weight: 700; }
-.ch .in { font-size: 18.2px; font-weight: 700; fill: var(--snow); }
+.ch .nm { font-size: 21px; fill: var(--abyss); font-weight: 700; }
+.ch .in { font-size: 20px; font-weight: 700; fill: var(--snow); }
 .ch .in.d { fill: var(--abyss); }
-.ch .evt { font-size: 19.2px; fill: var(--abyss); font-weight: 700; }
+.ch .evt { font-size: 20px; fill: var(--abyss); font-weight: 700; }
 .ch .x4 { font-size: 150px; font-weight: 800; letter-spacing: -.05em; fill: var(--vein); }
 .ch .surf { font-size: 72px; font-weight: 800; letter-spacing: -.045em; fill: var(--abyss); }
 .ch .surf-2 { font-size: 34px; font-weight: 700; letter-spacing: -.03em; fill: var(--abyss); }
@@ -139,7 +139,7 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
 .ch .hole { fill: var(--snow); stroke: var(--abyss); stroke-width: 1.25; }
 .ch .gone { fill: none; stroke: var(--abyss); stroke-width: 1.5; stroke-dasharray: 5 4; }
 .ch .tie { opacity: .28; stroke: none; }
-.ch .rk { font-size: 17.2px; font-weight: 500; fill: var(--abyss); }
+.ch .rk { font-size: 20px; font-weight: 500; fill: var(--abyss); }
 .ch .halo-v { paint-order: stroke; stroke: var(--vein); stroke-width: 10px; stroke-linejoin: round; }
 .ch .vein-t { fill: var(--vein); }
 .ch .pick { fill: none; stroke: var(--abyss); stroke-width: 4; }
@@ -165,6 +165,21 @@ body { overflow: hidden; color: var(--abyss); font-family: var(--sans); -webkit-
 }
 </style>
 <style id="sl-169">
+  /* 긴 제목은 옆으로 밀지 않고 두 줄로 접는다(fitTitles). */
+  [data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+  /* 한자와 가나는 한글 자간을 쓰면 빽빽하다. */
+  :root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+  /* 휴대전화를 세로로 들고 열면 돌려 보라고 한 번 알린다. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+    html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+    html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+    html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+  }
+  @keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @media print { html::after { display: none !important; } }
+  /* 여러 줄 글의 끝줄에 한 낱말만 남지 않게 한다. */
+  .sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
   /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
@@ -266,15 +281,15 @@ window.slWord = (function () {
   <div class="src on-rock" style="left:calc(80 * var(--u));top:calc(866 * var(--u));">작성: 다온 전략연구센터 시장분석팀 · 보고 대상: 그룹 경영위원회 · 2026년 수치는 1~10월 실적 기반 잠정치</div>
 </section>
 <section class="slide" data-title="요약" data-id="summary">
-  <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">핵심 요약</div>
+  <div class="kick" style="left:calc(80 * var(--u));top:calc(42 * var(--u));">핵심 요약</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
-  <div class="head"><h2 class="h" data-hd="title" data-say="summary">시장 순증 6.8조 원 중 32%를 의약·바이오가 차지함</h2><p class="sub" data-hd="sub">분석 항목 7개의 핵심 수치(2026년 10월 잠정)</p></div>
+  <div class="head"><h2 class="h" data-hd="title" data-say="summary">시장 순증 6.8조 원 중 32%를 의약·바이오가 차지함</h2><p class="sub" data-hd="sub">핵심 수치 7개(2026년 10월 잠정)와 12월 경영위원회 승인 요청(초저온 창고 180억 원 투자안의 검토 착수)</p></div>
   <div class="body" data-hd="body">
     <div class="column" style="left:calc(80 * var(--u));top:calc(0 * var(--u));width:calc(1440 * var(--u));">
       <div class="col-row"><span class="col-i d" style="background:var(--bed-1);height:100%;display:grid;place-items:center;">01</span><span class="col-k">시장 규모</span><span class="col-t" data-say="r1">2026년 13.6조 원으로 2019년의 2배로 증가함</span><span class="col-v"><span data-say="mn">13.6</span><small>조 원</small></span></div>
       <div class="col-row"><span class="col-i d" style="background:var(--bed-2);height:100%;display:grid;place-items:center;">02</span><span class="col-k">시장 구조</span><span class="col-t" data-say="players">상위 5개사 합산 점유율은 3년간 4.2%p 상승함</span><span class="col-v"><span data-say="pNow">45.8</span><small>%</small></span></div>
-      <div class="col-row on"><span class="col-i" style="background:var(--vein);height:100%;display:grid;place-items:center;">03</span><span class="col-k">수요 구성</span><span class="col-t" data-say="r3">의약·바이오 비중은 22.1%로 2019년의 약 2배로 상승함</span><span class="col-v"><span data-say="leadShare">22.1</span><small>%</small></span></div>
+      <div class="col-row on"><span class="col-i" style="background:var(--vein);height:100%;display:grid;place-items:center;">03</span><span class="col-k">수요 구성</span><span class="col-t" data-say="r3">의약·바이오는 순증의 32%, 최근 매출의 22.1%를 차지함</span><span class="col-v"><span data-say="leadShare">22.1</span><small>%</small></span></div>
       <div class="col-row"><span class="col-i d" style="background:var(--bed-3);height:100%;display:grid;place-items:center;">04</span><span class="col-k">공급 입지</span><span class="col-t" data-say="supply">2023년 이후 증가한 창고 용량의 절반이 충청권에 위치함</span><span class="col-v"><span data-say="hotShare">50</span><small>%</small></span></div>
       <div class="col-row"><span class="col-i" style="background:var(--bed-4);height:100%;display:grid;place-items:center;">05</span><span class="col-k">성장 흐름</span><span class="col-t" data-say="growth">성장률은 2022년 7.9%를 저점으로 9.7%까지 회복함</span><span class="col-v"><span data-say="gNow">9.7</span><small>%</small></span></div>
       <div class="col-row"><span class="col-i" style="background:var(--bed-5);height:100%;display:grid;place-items:center;">06</span><span class="col-k">설비 가동</span><span class="col-t" data-say="util">초저온만 가동률 94%로 검토선 90%를 초과함</span><span class="col-v"><span data-say="uTop">94</span><small>%</small></span></div>
@@ -284,7 +299,7 @@ window.slWord = (function () {
   <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 콜드체인 패널 412개사, 2026년 10월 잠정</div>
 </section>
 <section class="slide" data-title="시장 규모" data-id="size">
-  <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">시장 규모</div>
+  <div class="kick" style="left:calc(80 * var(--u));top:calc(42 * var(--u));">시장 규모</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
   <div class="head"><h2 class="h" data-hd="title" data-say="size">2026년 시장 규모는 13.6조 원으로 2019년의 2배로 증가함</h2><p class="sub" data-hd="sub">국내 콜드체인 시장 규모 추이(조 원, 2019~2026년)</p></div>
@@ -292,16 +307,16 @@ window.slWord = (function () {
     <div class="log" style="left:calc(80 * var(--u));top:calc(26 * var(--u));width:calc(420 * var(--u));">
       <div class="log-k">2019~2026 시장 규모 배수</div>
       <div class="log-v" data-say="times">×2.0</div>
-      <dl class="log-rows"><div class="lr"><dt>2019년 시장 규모</dt><dd data-say="m0U">6.8조 원</dd></div><div class="lr on"><dt>2026년 시장 규모 (잠정)</dt><dd data-say="mnU">13.6조 원</dd></div><div class="lr"><dt>연평균 성장률</dt><dd data-say="cagr">10.4%</dd></div><div class="lr"><dt data-say="netK">7년 순증 규모</dt><dd data-say="net">6.8조 원</dd></div><div class="lr"><dt data-say="stepK">연 증가 폭 (2022년, 2026년)</dt><dd data-say="step">0.7, 1.2조 원</dd></div></dl>
+      <dl class="log-rows"><div class="lr"><dt>2019년 규모</dt><dd data-say="m0U">6.8조 원</dd></div><div class="lr"><dt>연평균 성장률</dt><dd data-say="cagr">10.4%</dd></div><div class="lr"><dt data-say="netK">7년 순증 규모</dt><dd data-say="net">6.8조 원</dd></div><div class="lr"><dt data-say="stepK">연 증가 폭 (2022년, 2026년)</dt><dd data-say="step">0.7, 1.2조 원</dd></div></dl>
     </div>
-    <div class="defn" style="left:calc(80 * var(--u));top:calc(448 * var(--u));width:calc(420 * var(--u));"><div class="defn-k">시장 정의와 산정 방식</div><p>온도 관리 화물의 보관, 운송, 유통가공 서비스 매출임. 화주 자가 물류는 제외함.</p><p>패널 412개사 매출에 비패널 추정분을 더해 산정함.</p></div>
+    <div class="defn" style="left:calc(80 * var(--u));top:calc(448 * var(--u));width:calc(420 * var(--u));"><div class="defn-k">시장 정의와 산정 방식</div><p>온도 관리 화물의 보관, 운송, 가공 매출임.<br>패널 412개사에 비패널 추정분을 더함.</p></div>
     <!-- 그림 "size", viewBox 960x560. 스크립트의 CHARTS.size이 DATA에서 그린다. 배율은 최댓값에서 계산한다 -->
     <svg class="ch" data-chart="size" viewBox="0 0 960 560" style="left:calc(560 * var(--u));top:calc(10 * var(--u));width:calc(960 * var(--u));height:calc(560 * var(--u));" aria-hidden="true"></svg>
   </div>
   <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 콜드체인 패널 412개사 매출 합산, 2026년 10월 잠정 (P: 잠정치)</div>
 </section>
 <section class="slide" data-title="시장 구조" data-id="players">
-  <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">시장 구조</div>
+  <div class="kick" style="left:calc(80 * var(--u));top:calc(42 * var(--u));">시장 구조</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
   <div class="head"><h2 class="h" data-hd="title" data-say="players">상위 5개사 합산 점유율은 3년간 4.2%p 상승함</h2><p class="sub" data-hd="sub" data-say="pSub">상위 5개사 시장 점유율(%, 2023년과 2026년)</p></div>
@@ -318,12 +333,12 @@ window.slWord = (function () {
   <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 콜드체인 패널 412개사 매출, 각 사 공시와 면담 보정, 2026년 10월 잠정</div>
 </section>
 <section class="slide" data-title="수요 구성" data-id="mix">
-  <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">수요 구성</div>
+  <div class="kick" style="left:calc(80 * var(--u));top:calc(42 * var(--u));">수요 구성</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
   <div class="head"><h2 class="h" data-hd="title" data-say="mix">의약·바이오 비중은 2026년 22.1%로 2019년의 약 2배로 상승함</h2><p class="sub" data-hd="sub">수요 산업별 매출 비중(%, 2019~2026년)</p></div>
   <div class="body" data-hd="body">
-    <div class="log" style="left:calc(80 * var(--u));top:calc(34 * var(--u));width:calc(370 * var(--u));">
+    <div class="log" style="left:calc(80 * var(--u));top:calc(34 * var(--u));width:calc(396 * var(--u));">
       <div class="log-k" data-say="mixK">의약·바이오 비중 · 2026 잠정</div>
       <div class="log-v"><span data-say="leadShare">22.1</span><small>%</small></div>
       <div class="log-note" data-say="mixNote">2019년 11.8%에서 10.3%p 상승함. 7년 증가 배수는 의약·바이오 3.8배, 신선식품 1.6배임.</div>
@@ -335,7 +350,7 @@ window.slWord = (function () {
   <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 콜드체인 패널, 화주 업종 기준 매출 분류, 2026년 10월 잠정</div>
 </section>
 <section class="slide" data-title="의약·바이오 성장" data-id="pharma">
-  <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">의약·바이오 성장</div>
+  <div class="kick" style="left:calc(80 * var(--u));top:calc(42 * var(--u));">의약·바이오 성장</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
   <div class="head"><h2 class="h" data-hd="title" data-say="pharma">의약·바이오 매출은 7년간 3.8배로 증가함</h2><p class="sub" data-hd="sub" data-say="phSub">의약·바이오 매출과 구분별 7년 증가 배수(조 원, 2019~2026년)</p></div>
@@ -352,7 +367,7 @@ window.slWord = (function () {
   <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 콜드체인 패널, 화주 업종 기준 매출 분류, 2026년 10월 잠정</div>
 </section>
 <section class="slide" data-title="공급 입지" data-id="supply">
-  <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">공급 입지</div>
+  <div class="kick" style="left:calc(80 * var(--u));top:calc(42 * var(--u));">공급 입지</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
   <div class="head"><h2 class="h" data-hd="title" data-say="supply">2023년 이후 증가한 창고 용량의 절반이 충청권에 위치함</h2><p class="sub" data-hd="sub">권역별 냉동·냉장 창고 용량과 신규 용량(만 톤, 2023~2026년)</p></div>
@@ -370,7 +385,7 @@ window.slWord = (function () {
   <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 냉동·냉장 창고 등록 데이터 정리, 2026년 9월 말 기준</div>
 </section>
 <section class="slide" data-title="성장 흐름" data-id="growth">
-  <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">성장 흐름</div>
+  <div class="kick" style="left:calc(80 * var(--u));top:calc(42 * var(--u));">성장 흐름</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
   <div class="head"><h2 class="h" data-hd="title" data-say="growth">성장률은 2022년 7.9%를 저점으로 9.7%까지 회복함</h2><p class="sub" data-hd="sub">연도별 시장 성장률과 주요 사건(%, 2020~2026년)</p></div>
@@ -381,7 +396,7 @@ window.slWord = (function () {
   <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 콜드체인 패널 전년 대비 매출 증가율, 사건은 업계 공시와 보도 정리, 2026년 10월 잠정</div>
 </section>
 <section class="slide" data-title="설비 가동" data-id="util">
-  <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">설비 가동</div>
+  <div class="kick" style="left:calc(80 * var(--u));top:calc(42 * var(--u));">설비 가동</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
   <div class="head"><h2 class="h" data-hd="title" data-say="util">초저온만 가동률 94%로 검토선 90%를 초과함</h2><p class="sub" data-hd="sub">온도대별 창고 가동률(%, 2023년과 2026년)</p></div>
@@ -397,10 +412,10 @@ window.slWord = (function () {
   <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 창고 운영사 표본 64곳 월평균 가동률, 2026년 1~9월</div>
 </section>
 <section class="slide" data-title="2030 전망" data-id="forecast">
-  <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">2030 전망</div>
+  <div class="kick" style="left:calc(80 * var(--u));top:calc(42 * var(--u));">2030 전망</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
-  <div class="head"><h2 class="h" data-hd="title" data-say="forecast">2030년 시장은 기준 19.0조 원, 범위 17.5~20.7조 원으로 전망됨</h2><p class="sub" data-hd="sub">2030년 시장 규모 전망과 시나리오 범위(조 원, 2019~2030년)</p></div>
+  <div class="head"><h2 class="h" data-hd="title" data-say="forecast">2030년 시장은 19.0조 원으로 커질 전망임</h2><p class="sub" data-hd="sub">2030년 시장 규모 전망과 시나리오 범위(조 원, 2019~2030년)</p></div>
   <div class="body" data-hd="body">
     <div class="log" style="left:calc(80 * var(--u));top:calc(34 * var(--u));width:calc(330 * var(--u));">
       <div class="log-k">2030년 시장 규모 · 기준</div>
@@ -413,7 +428,7 @@ window.slWord = (function () {
   <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 수요 모형 v3, 구분별 2026년 매출에 연 성장률을 복리로 적용, 주홍 층은 두 성장률을 함께 낮추거나 높인 값, 2026년 11월</div>
 </section>
 <section class="slide" data-title="전망 민감도" data-id="sens">
-  <div class="kick" style="left:calc(80 * var(--u));top:calc(50 * var(--u));">전망 민감도</div>
+  <div class="kick" style="left:calc(80 * var(--u));top:calc(42 * var(--u));">전망 민감도</div>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   
   <div class="head"><h2 class="h" data-hd="title" data-say="sens">2030년 전망은 식품 성장률 가정에 따라 가장 크게 변동함</h2><p class="sub" data-hd="sub">성장률 가정별 2030년 시장 규모(조 원, 식품과 의약·바이오)</p></div>
@@ -424,13 +439,13 @@ window.slWord = (function () {
     <svg class="ch" data-chart="swing" viewBox="0 0 480 380" style="left:calc(1040 * var(--u));top:calc(10 * var(--u));width:calc(480 * var(--u));height:calc(380 * var(--u));" aria-hidden="true"></svg>
     <p class="note" style="left:calc(1040 * var(--u));top:calc(438 * var(--u));width:calc(480 * var(--u));" data-say="sensNote">의약·바이오는 연 성장률 편차(14~40%)가 커서 가정 폭을 ±4%p로 넓게 설정함. 다만 매출 기반이 3.0조 원으로 작아 변동 폭은 1.4조 원으로 식품의 1.8조 원보다 작음.</p>
   </div>
-  <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 수요 모형 v3, 구분별 2026년 매출(<span data-say="sensBase">의약·바이오 3.0, 식품 9.3, 기타 1.3조 원</span>) 기준, 기타는 연 8% 고정, 2026년 11월. 변동 폭은 반올림 전 값으로 셈해 표의 값끼리 뺀 차와 0.1 다를 수 있음</div>
+  <div class="src" style="left:calc(80 * var(--u));top:calc(846 * var(--u));">출처: 다온 전략연구센터 수요 모형 v3, 구분별 2026년 매출(<span data-say="sensBase">의약·바이오 3.0, 식품 9.3, 기타 1.3조 원</span>) 기준, 기타는 연 8% 고정.<br>변동 폭은 반올림 전 값으로 계산해 표에서 뺀 차와 0.1 다를 수 있음(2026년 11월)</div>
 </section>
 <section class="slide closing" data-title="결론과 다음 단계" data-id="close" data-hd-skip>
   <div class="top-right"><span class="run">다온 전략연구센터 · 콜드체인 시장 리포트 2026</span></div>
   <div class="kick" style="left:calc(80 * var(--u));top:calc(130 * var(--u));">결론과 다음 단계</div>
-  <h2 class="close-title" style="left:calc(80 * var(--u));top:calc(164 * var(--u));width:calc(920 * var(--u));"><span data-say="askWhat">초저온 창고 확보</span>에<br><span data-say="askV">180억 원</span><span data-say="askEnd"> 투자를 요청함</span></h2>
-  <p class="cover-sub" style="left:calc(80 * var(--u));top:calc(336 * var(--u));width:calc(860 * var(--u));"><span data-say="uClose">초저온만 가동률 94%로 검토선 90%를 초과함.</span> 요청 금액은 <span data-say="askTerm">2027~2028년 투자</span>분이며 2026년 12월 경영위원회에 상정함. 거점 입지는 권역별 수요를 확인한 뒤 정함.</p>
+  <h2 class="close-title" style="left:calc(80 * var(--u));top:calc(164 * var(--u));width:calc(920 * var(--u));"><span data-say="askWhat">초저온 창고</span> <span data-say="askV">180억 원</span> 투자안의<br><span data-say="askEnd">검토 착수를 요청함</span></h2>
+  <p class="cover-sub" style="left:calc(80 * var(--u));top:calc(336 * var(--u));width:calc(860 * var(--u));"><span data-say="uClose">초저온만 가동률 94%로 검토선 90%를 초과함.</span> 이번에 승인받을 것은 검토 착수임. 180억 원은 <span data-say="askTerm">2027~2028년 투자</span>의 상한 가안이며, 집행은 2027년 2월에 따로 승인받음.</p>
   <div class="evid" style="left:calc(1020 * var(--u));top:calc(136 * var(--u));width:calc(500 * var(--u));">
     <div class="ev"><span class="ev-c"><i data-fill="leadShare" style="--p:22.1"></i></span><span class="ev-v"><span data-say="leadShare">22.1</span><small>%</small></span><span class="ev-k"><span data-say="leadShareK">의약·바이오 비중</span> <span class="pref" data-ref="mix" data-wrap></span></span></div>
     <div class="ev on"><span class="ev-c"><i data-fill="uTop" style="--p:94"></i></span><span class="ev-v"><span data-say="uTop">94</span><small>%</small></span><span class="ev-k"><span data-say="uTopK">초저온 창고 가동률</span> <span class="pref" data-ref="util" data-wrap></span></span></div>
@@ -440,9 +455,9 @@ window.slWord = (function () {
   <!-- 그림 "beds", viewBox 1600x360. 스크립트의 CHARTS.beds이 DATA에서 그린다. 배율은 최댓값에서 계산한다 -->
     <svg class="ch" data-chart="beds" data-bleed viewBox="0 0 1600 360" style="left:calc(0 * var(--u));top:calc(540 * var(--u));width:calc(1600 * var(--u));height:calc(360 * var(--u));" aria-hidden="true"></svg>
   <div class="beds" style="left:0;top:calc(544 * var(--u));width:calc(1600 * var(--u));height:calc(276 * var(--u));">
-    <div class="bed"><span class="bed-n">01</span><span class="bed-d">2026.12</span><span class="bed-a">확보 규모, 투자 금액, 회수 기간을 담은 안건을 상정함</span><span class="bed-o">담당: 인프라투자팀</span></div>
+    <div class="bed"><span class="bed-n">01</span><span class="bed-d">2026.12</span><span class="bed-a">경영위원회에서 투자안의 검토 착수를 승인함</span><span class="bed-o">담당: 경영위원회</span></div>
     <div class="bed"><span class="bed-n">02</span><span class="bed-d">2027.01</span><span class="bed-a">권역별 초저온 수요와 거점 후보지를 비교함</span><span class="bed-o">담당: 물류사업부</span></div>
-    <div class="bed"><span class="bed-n">03</span><span class="bed-d">2027.02</span><span class="bed-a">2026년 연간 실적을 반영해 전망 범위를 갱신함</span><span class="bed-o">담당: 전략연구센터 시장분석팀</span></div>
+    <div class="bed"><span class="bed-n">03</span><span class="bed-d">2027.02</span><span class="bed-a">투자 금액, 회수 기간, 나쁜 경우를 담은 투자안을 상정함</span><span class="bed-o">담당: 인프라투자팀</span></div>
   </div>
   <div class="src on-rock" style="left:calc(80 * var(--u));top:calc(862 * var(--u));">문의: 다온 전략연구센터 시장분석팀 · 다음 보고 2027년 2월</div>
 </section>
@@ -484,7 +499,7 @@ window.slWord = (function () {
       market: '콜드체인', cap: '창고 용량', zone: '온도대', util: '가동률', area: '권역',   // 제목과 설명에 들어가는 업종 말
       now: '2026 잠정 시장 규모', from: '2019년', to: '2030 전망', tail: 'P',
       oldYear: '2023년', nowYear: '2026년', oldSum: '2023년 합산', nowSum: '2026년 잠정 합산', own: '그룹사', whole: '시장 전체', fresh: '신규',
-      event: '사건', low: '저점', gain: '저점보다 늘어난 몫', deep: ['깊을수록', '시장이 큼'], limit: '증설 검토선',
+      event: '사건', low: '저점', gain: '저점보다 늘어난 몫', limit: '증설 검토선',
       seen: '관측', ahead: '전망', seenArea: '관측 시장 규모', loArea: '보수 시나리오까지', hi: '낙관', mid: '기준', lo: '보수', range: '전망 구간 2027~2030', axis: '연도',
       rate: '연 성장률', cellOne: '한 칸', cellWide: '이 폭이', cell: '칸의 값: 2030년 시장 규모', swing: '2030년 규모의 변동 폭', standard: '기준 시나리오'
     },
@@ -526,8 +541,8 @@ window.slWord = (function () {
     ],
     utilLine: 90, // 증설 검토선 %
     utilBad: 'above', // 기준을 넘으면 나쁜 지표는 'above', 못 미치면 나쁜 지표(출석률, 재고 정확도)는 'below'
-    // 마무리 장에서 요청하는 금액. 정해지지 않았으면 value를 null로 둔다
-    ask: { value: 180, unit: '억 원', what: '초저온 창고 확보', term: '2027~2028년 투자' },
+    // 마무리 장에서 검토를 요청하는 투자의 상한 가안. 정해지지 않았으면 value를 null로 둔다
+    ask: { value: 180, unit: '억 원', what: '초저온 창고', term: '2027~2028년 투자' },
     // 전망 모형: 2030년 규모 = Σ 구분별 2026년 매출 × (1 + 연 성장률)^4
     model: {
       base: { pharma: 3.0, food: 9.3, other: 1.3 }, // food = frozen + fresh
@@ -563,11 +578,11 @@ const TEXT = {
   say87: '증가한 ', say88: '[이/가] ', say89: '에 위치함.', say90: ' 신규 ', say91: '배임.', say92: ' 용량', say93: ' 신규 용량', say94: '에 미달함', say95: '[을/를] 초과함',
   say96: '{zone}별 {util}[을/를] 비교함', say97: '모든 {zone}의 {util}[이/가] 검토선 ', say98: '이상임', say99: '이하임', say100: '만', say101: '의', say102: ' {util}', say103: '%로 검토선 ',
   say104: '개 {zone}', say105: '의 {util}[이/가] 검토선 ', say106: ' 창고 {util}', say107: '검토선은 자료가 없음.', say108: '{util}[이/가] ', say109: '%를 넘으면 성수기 추가 물량을 수용하기 어려움.',
-  say110: '전망 끝', say111: '전망을 계산할 자료가 부족함', say112: ' 시장은 기준 ', say113: ', 범위 ', say114: '[으로/로] 전망됨', say115: '성장률 가정에 따른 전망의 변동을 계산함', say116: ' 전망은 ',
+  r3: '{0}[은/는] 순증의 {1}, 최근 매출의 {2}[을/를] 차지함', say110: '전망 끝', say111: '전망을 계산할 자료가 부족함', say112: ' 시장은 ', say112b: '[으로/로] 커질 전망임', say113: ', 범위 ', say114: '[으로/로] 전망됨', say115: '성장률 가정에 따른 전망의 변동을 계산함', say116: ' 전망은 ',
   say117: ' 성장률 가정에 따라 가장 크게 변동함', say118: '성장률이나 매출 기반에 빈 값이 있어 변동 폭을 견주지 않음.', say119: '은', say120: '는', say121: '연 성장률 편차(',
   say122: '%)가 커서 가정 폭을 ±', say123: '%p로 넓게 설정함. ', say124: '다만 ', say125: '가정 폭을 ±', say126: '%p로 설정함. ', say127: '매출 기반이 ', say128: '[으로/로] 작아',
   say129: '이고', say130: ' 변동 폭은 ', say131: '보다 작음.', say132: '[과/와] 비슷함.', say133: '기타',
-  ask1: ' 투자를 요청함', ask2: '요청 금액', 
+  ask1: '검토 착수를 요청함', ask2: '상한 가안', 
   // say: 계산해 만든 문장을 통째로 바꿀 때 쓴다. 예: say: { cover: 'Market review' }. 이름은 화면의 data-say 값이다
   gap: ' ', til: '~', lp: ' (', rp: ')', end: '.', dot: ' · ', x1: '×', x2: '', /* 문장을 잇는 부호. 일본어는 gap ''(빈 글자), til '〜', lp '（', rp '）', end '。', dot '・', x1 '', x2 '倍' */
   say: {},
@@ -749,24 +764,22 @@ var tame = (v, most) => Math.max(0, Math.min(most, isFinite(v) ? v : 0));
     },
     // 시장 규모: 해마다 지표면(y = 70)에서 판 시추공. 깊이 = 시장 규모, 층 두께 = 구분별 매출. 배율 = 440 ÷ 최댓값. 같은 층을 이어 단면도로 읽는다
     size: function () {
-      var D = DATA, n = D.years.length - 1, gy = 70, k = 440 / peak(D.market.concat(D.seg ? D.years.map(function (y, i) { return BEDS.reduce(function (a, b) { return a + up(D.seg[b.key][i]); }, 0); }) : [])), gap = 680 / (n || 1), w = Math.min(46, gap * 0.46), X = function (i) { return 124 + i * gap; }, s = '', tops = [];
-      var B = D.seg ? BEDS.slice().reverse() : [], known = B.length && D.years.map(function (y, i) { return ok(D.market[i]) && B.every(function (b) { return ok(D.seg[b.key][i]); }); });
-      D.years.forEach(function (yr, i) { // 층마다 [윗선, 아랫선]. 구분별 자료가 없는 해는 전체를 한 층으로 판다
-        var y = gy, v = D.market[i], r = known && known[i] ? B.map(function (b) { var h = up(D.seg[b.key][i]) * k, p = [y, y + h]; y += h; return p; }) : null; tops.push(ok(v) ? r || [[gy, gy + up(v) * k]] : null);
+      var D = DATA, n = D.years.length - 1, by = 512, k = 436 / peak(D.market.concat(D.seg ? D.years.map(function (y, i) { return BEDS.reduce(function (a, b) { return a + up(D.seg[b.key][i]); }, 0); }) : [])), gap = 644 / (n || 1), w = Math.min(46, gap * 0.46), X = function (i) { return 124 + i * gap; }, s = '', tops = [];
+      var B = D.seg ? BEDS : [], known = B.length && D.years.map(function (y, i) { return ok(D.market[i]) && B.every(function (b) { return ok(D.seg[b.key][i]); }); });
+      D.years.forEach(function (yr, i) { // 층마다 [윗선, 아랫선]. 표지와 같이 아래에서 위로 쌓는다. 구분별 자료가 없는 해는 전체를 한 층으로 쌓는다
+        var y = by, v = D.market[i], r = known && known[i] ? B.map(function (b) { var h = up(D.seg[b.key][i]) * k, p = [y - h, y]; y -= h; return p; }) : null; tops.push(ok(v) ? r || [[by - up(v) * k, by]] : null);
       });
-      for (var i = 1; i <= n; i++) if (tops[i] && tops[i - 1] && tops[i].length === tops[i - 1].length) tops[i].forEach(function (p, j) { s += seamTie(tops[i].length > 1 ? B[j].fill : 'b4', X(i - 1) + w, tops[i - 1][j], X(i), p); });
+      for (var i = 1; i <= n; i++) if (tops[i] && tops[i - 1] && tops[i].length === tops[i - 1].length) tops[i].forEach(function (p, j) { s += seamTie(tops[i].length > 1 ? B[j].fill : 'b4', X(i - 1) + w, tops[i - 1][j], X(i), p) + (j === tops[i].length - 1 ? '<line class="tk" x1="' + f1(X(i - 1) + w) + '" y1="' + f1(tops[i - 1][j][0]) + '" x2="' + f1(X(i)) + '" y2="' + f1(p[0]) + '"/>' : ''); });
       D.years.forEach(function (yr, i) {
-        var T = tops[i], v = D.market[i], end = i === n, c = X(i) + w / 2, bot = T ? T[T.length - 1][1] : gy;
-        if (T) s += well(X(i), w, gy, T.map(function (p, j) { return [T.length > 1 ? B[j].fill : 'b4', p[1] - p[0], T.length > 1 ? B[j].tex : 'tx-grain']; }));
-        s += rig(c, gy) + txt('ax', c, 34, name(yr) + (end ? W.tail : ''), 'middle') + txt((i === 0 || end ? 'val big' : 'val') + ' halo', c, bot + 32, amt(v), 'middle');
+        var T = tops[i], v = D.market[i], end = i === n, c = X(i) + w / 2, top = T ? T[T.length - 1][0] : by;
+        if (T) T.forEach(function (p, j) { s += core(T.length > 1 ? B[j].fill : 'b4', X(i), w, p[0], p[1], T.length > 1 ? B[j].tex : 'tx-grain'); });
+        s += txt('ax', c, by + 32, name(yr) + (end ? W.tail : ''), 'middle') + txt((i === 0 || end ? 'val big' : 'val') + ' halo', c, top - 16, amt(v), 'middle');
       });
-      // 층 이름은 마지막 시추공 바로 옆에 적는다
-      if (tops[n] && tops[n].length > 1) { var at = spread(tops[n].map(function (p) { return Math.max(gy + 22, (p[0] + p[1]) / 2); }), 26); B.forEach(function (b, j) { s += '<path class="tk" fill="none" d="M' + f1(X(n) + w) + ' ' + f1((tops[n][j][0] + tops[n][j][1]) / 2) + 'L' + f1(X(n) + w + 14) + ' ' + f1(at[j]) + '"/>' + txt('nm' + (b.lead ? ' vein-t' : ''), X(n) + w + 20, at[j] + 7, b.short || b.name); }); }
-      // 한 칸 = 얼마: 첫 시추공 왼쪽에 눈금을 새기고 첫 칸 하나에 값을 붙인다
-      if (D.market[0] > 0) { var p = pace(peak(D.market), 14), x0 = X(0) - 8; for (var q = 0; q <= D.market[0] + 1e-9; q += p) s += hline('tk', x0 - 7, x0, gy + q * k); s += vline('tk', x0, gy, gy + D.market[0] * k); if (p <= D.market[0]) s += vline('scale', x0 - 4, gy, gy + p * k) + txt('val', x0 - 14, gy + Math.max(26, p * k / 2 + 8), W.cellOne + ' ' + whole(p) + D.unit, 'end'); }
-      // 읽는 방향: 첫 시추공 왼쪽 빈자리에 깊이의 뜻과 아래 화살표를 둔다
-      if (peak(D.market) > 0 && W.deep) { var dy = gy + 96, ax = X(0) - 60; [].concat(W.deep).forEach(function (t, i) { s += txt('nm', X(0) - 22, dy + i * 27, t, 'end'); }); dy += [].concat(W.deep).length * 27 - 10; s += '<path class="edge" d="M' + f1(ax) + ' ' + dy + 'v88m-9 -11l9 12l9 -12"/>'; }
-      return ground(0, 960, gy) + s;
+      // 층 이름은 마지막 기둥 바로 옆에 적는다
+      if (tops[n] && tops[n].length > 1) { var at = spread(tops[n].map(function (p) { return (p[0] + p[1]) / 2; }), 26); B.forEach(function (b, j) { s += '<path class="tk" fill="none" d="M' + f1(X(n) + w) + ' ' + f1((tops[n][j][0] + tops[n][j][1]) / 2) + 'L' + f1(X(n) + w + 14) + ' ' + f1(at[j]) + '"/>' + txt('nm' + (b.lead ? ' vein-t' : ''), X(n) + w + 20, at[j] + 7, b.short || b.name); }); }
+      // 한 칸 = 얼마: 첫 기둥 왼쪽에 눈금을 새기고 맨 아래 칸 하나에 값을 붙인다
+      if (D.market[0] > 0) { var p = pace(peak(D.market), 14), x0 = X(0) - 8; for (var q = 0; q <= D.market[0] + 1e-9; q += p) s += hline('tk', x0 - 7, x0, by - q * k); s += vline('tk', x0, by - D.market[0] * k, by); if (p <= D.market[0]) s += vline('scale', x0 - 4, by - p * k, by) + txt('val', x0 - 14, by - Math.max(12, p * k / 2 - 7), W.cellOne + ' ' + whole(p) + D.unit, 'end'); }
+      return s + hline('axis', 0, 960, by);
     },
     // 점유율 대비: 왼쪽 기둥 이전, 오른쪽 기둥 지금. 배율 = 458 ÷ 두 합계 중 큰 값, 1위가 맨 위
     share: function () {
@@ -811,7 +824,9 @@ var tame = (v, most) => Math.max(0, Math.min(most, isFinite(v) ? v : 0));
       var s = layer(L.fill, D.years, zeros(v), v, X, Y, 6), at = function (i) { return i === 0 ? 'start' : i === n ? 'end' : 'middle'; };
       D.years.forEach(function (yr, i) {
         var x = X(yr) + (i === 0 ? 14 : i === n ? -14 : 0), tall = (v[i] || 0) * k > 44;
-        s += vline('cut', X(yr), Y(v[i]), 262) + txt(tall ? 'in big halo-v' : 'val halo', x, tall ? Y(v[i] / 2) + 8 : Y(v[i]) - 10, amt(v[i]) + (ok(v[i]) && (i === n || i === 0) ? D.unit : ''), at(i)) + txt('ax', X(yr), 286, name(yr) + (i === n ? W.tail : ''), at(i));
+        // 숫자가 놓인 높이에서는 연도 선을 끊어 소수점을 가리지 않는다
+        var ty = Y(v[i] / 2) + 8, cutTop = Y(v[i]);
+        s += (tall && i > 0 && i < n ? (ty - 24 > cutTop ? vline('cut', X(yr), cutTop, ty - 24) : '') + vline('cut', X(yr), ty + 10, 262) : vline('cut', X(yr), cutTop, 262)) + txt(tall ? 'in big halo-v' : 'val halo', x, tall ? Y(v[i] / 2) + 8 : Y(v[i]) - 10, amt(v[i]) + (ok(v[i]) && (i === n || i === 0) ? D.unit : ''), at(i)) + txt('ax', X(yr), 286, name(yr) + (i === n ? W.tail : ''), at(i));
       });
       return s + hline('axis', 80, 1520, 262) + (v[0] > 0 && ok(v[n]) ? txt('x4 halo', 72, 150, '×' + n1(v[n] / v[0])) : '');
     },
@@ -828,14 +843,13 @@ var tame = (v, most) => Math.max(0, Math.min(most, isFinite(v) ? v : 0));
     },
     // 권역 용량: 권역마다 지표면(y = 66)에서 판 시추공. 맨 위 층 = 신규, 그 아래 = 이전부터 있던 용량. 신규 층이 모두 지표면에서 시작해 두께를 곧장 견준다. 배율 = 420 ÷ 최댓값. 신규가 두꺼운 순서로 세운다
     supply: function () {
-      var gy = 66, G = DATA.regions.slice().sort(function (a, b) { return (up(b[2]) - up(a[2])) || (up(b[1]) - up(a[1])); }), s = '', k = 420 / peak(G.map(function (g) { return g[1]; })), gap = 914 / G.length, w = Math.min(96, gap * 0.52), slim = gap < 120, X = function (i) { return gap * i + (gap - w) / 2; };
+      var gy = 66, G = DATA.regions.slice().sort(function (a, b) { return (up(b[2]) - up(a[2])) || (up(b[1]) - up(a[1])); }), s = '', k = 420 / peak(G.map(function (g) { return g[1]; })), gap = 914 / G.length, w = Math.min(96, gap * 0.45), slim = gap < 120, X = function (i) { return gap * i + (gap - w) / 2; };
       var cut = G.map(function (g) { return ok(g[1]) && ok(g[2]) ? Math.min(up(g[1]), up(g[2])) * k : null; });
-      for (var i = 1; i < G.length; i++) if (cut[i] != null && cut[i - 1] != null) s += seamTie('b4', X(i - 1) + w, [gy, gy + cut[i - 1]], X(i), [gy, gy + cut[i]]) + seamTie('b1', X(i - 1) + w, [gy + cut[i - 1], gy + up(G[i - 1][1]) * k], X(i), [gy + cut[i], gy + up(G[i][1]) * k]);
       G.forEach(function (g, i) {
         var x = X(i), c = x + w / 2, on = g[3], hot = on ? ' vein-t' : '', add = cut[i] || 0, bot = gy + up(g[1]) * k;
         s += well(x, w, gy, [[on ? 'bv' : 'b4', add, on ? '' : 'tx-grain'], ['b1', up(g[1]) * k - add, '']]) + rig(c, gy, on) + txt((slim ? 'val' : 'nm') + hot, c, 30, g[0], 'middle');
-        // 신규 값은 층 안에, 얇으면 층 오른쪽 지표면 바로 아래에
-        s += add > 40 ? txt('in big' + (on ? ' halo-v' : ' halo-d'), c, gy + add / 2 + 9, '+' + whole(g[2]), 'middle') : txt((slim ? 'val' : 'val big') + ' halo' + hot, x + w + 6, gy + Math.max(28, add / 2 + 9), ok(g[2]) ? (g[2] > 0 ? '+' : '') + whole(g[2]) : NIL);
+        // 신규 값은 모두 기둥 오른쪽, 신규 층의 가운데 높이에 적는다. 권역은 이어지는 값이 아니므로 띠로 잇지 않는다
+        s += txt((slim ? 'val' : 'val big') + ' halo' + hot, x + w + 12, gy + Math.max(28, add / 2 + 9), ok(g[2]) ? (g[2] > 0 ? '+' : '') + whole(g[2]) : NIL);
         s += txt('val halo', c, bot + 32, whole(g[1]) + (slim || !ok(g[1]) ? '' : DATA.volume), 'middle');
       });
       return ground(0, 914, gy) + s;
@@ -880,14 +894,14 @@ var tame = (v, most) => Math.max(0, Math.min(most, isFinite(v) ? v : 0));
     },
     // 가동률: 온도대마다 지표면(y = 96)에서 판 시추공. 깊이 = 가동률, 배율 = 400 ÷ 100%. 기준선(utilLine) 아래는 기반암이라 기준을 넘은 시추공만 암반에 박힌다
     util: function () {
-      var gy = 96, H = 400, full = Math.max(100, peak([].concat.apply([], DATA.util.map(function (r) { return [r[2], r[3]]; })))), k = H / full, Y = function (p) { return gy + up(p) * k; }, s = '', t = DATA.utilLine, N = DATA.util.length, wide = 1080, gap = 960 / N, w = Math.min(110, gap * (N > 4 ? 0.4 : 0.46)), tight = N > 5;
+      var gy = 96, H = 400, full = Math.max(100, peak([].concat.apply([], DATA.util.map(function (r) { return [r[2], r[3]]; })))), k = H / full, Y = function (p) { return gy + up(p) * k; }, s = '', t = DATA.utilLine, N = DATA.util.length, wide = 1080, gap = 960 / N, w = Math.min(88, gap * (N > 4 ? 0.4 : 0.46)), tight = N > 5;
       s += rect('soil', 0, gy, wide, H); if (ok(t)) s += rect('rock', 0, Y(t), wide, gy + H - Y(t) + 34) + '<rect x="0" y="' + f1(Y(t)) + '" width="' + wide + '" height="' + f1(gy + H - Y(t) + 34) + '" fill="url(#tx-hatch)" opacity=".35"/>';
       s += ground(0, wide, gy);
       DATA.util.forEach(function (r, i) {
         var x = gap * (i + 0.5) - w / 2 + 74, c = x + w / 2, a = r[2], b = r[3], both = ok(a) && ok(b), on = ok(b) && ok(t) && (DATA.utilBad === 'below' ? b < t : b > t), hot = on ? ' vein-t' : '', more = both ? (up(b) - up(a)) * k : 0;
         if (ok(b)) { s += well(x, w, gy, more > 0 ? [['b4', up(a) * k, 'tx-grain'], [on ? 'bv' : 'b2', more, '']] : [[on ? 'bv' : 'b4', up(b) * k, on ? '' : 'tx-grain']]); if (more < -0.2) s += rect('gone', x, Y(b), w, -more); }
         // 이전 깊이 표시
-        if (ok(a)) s += hline('axis', x - 12, x, Y(a)) + txt('lg halo-s', x - 16, Y(a) + (ok(t) && a > t ? -8 : 6) - (ok(t) && Math.abs(a - t) * k < 14 ? 12 : 0), (tight ? '' : W.oldYear + ' ') + whole(a) + '%', 'end');
+        if (ok(a)) s += hline('axis', x - 12, x, Y(a)) + txt(ok(t) && a <= t && (t - a) * k < 14 ? 'lg' : 'lg halo-s', x - 16, Y(a) + (ok(t) && a > t ? -8 - ((a - t) * k < 14 ? 12 : 0) : 6 - (ok(t) ? Math.max(0, 8 - (t - a) * k) : 0)), (tight ? '' : W.oldYear + ' ') + whole(a) + '%', 'end');
         if (Math.abs(more) > 26) s += txt('in big' + (more < 0 ? ' d halo-s' : on ? ' halo-v' : ' d halo-b'), c, (Y(a) + Y(b)) / 2 + 9, signed(b - a, TEXT.pp, whole), 'middle');
         s += txt('nm' + hot, c, 20, r[0], 'middle') + (tight ? '' : txt('ax', c, 42, r[1] || '', 'middle')) + txt('surf-2' + hot, c, 82, whole(b) + (ok(b) ? '%' : ''), 'middle');
       });
@@ -977,7 +991,7 @@ var tame = (v, most) => Math.max(0, Math.min(most, isFinite(v) ? v : 0));
     if (D.seg && D.market && L) {
       var v = D.seg[L.key], share = function (a, b) { return ok(quot(a, b)) ? a / b * 100 : null; }, s0 = share(v[0], m0), sn = share(v[n], mn), sr = s0 > 0 ? quot(sn, s0) : null, near = ok(sr) && Math.round(sr) >= 2 && Math.abs(sr - Math.round(sr)) < 0.25 ? (Math.abs(sr - Math.round(sr)) < 0.05 ? '' : TEXT.say42) + Math.round(sr) + TEXT.swing3 : by(sr), N = L.name, ds = less(sn, s0), move = !ok(ds) ? (ok(sn) ? TEXT.say11 : '') : Math.abs(ds) < 0.05 ? TEXT.say8 + yy(0) + TEXT.say12 : TEXT.say8 + (ok(sr) ? yy(0) + TEXT.say13 + near + TEXT.say8 : '') + (ds > 0 ? TEXT.say36 : TEXT.say37), dv = less(v[n], v[0]), times = v[0] > 0 ? quot(v[n], v[0]) : null;
       if (net > 0 && dv > 0) put('summary', TEXT.say43 + A(net) + TEXT.say44 + whole(Math.round(dv / net * 100)) + TEXT.say45 + jo(N, TEXT.say46, TEXT.say47) + TEXT.say48); else put('summary', !ok(net) || !ok(dv) ? TEXT.say49 + N + TEXT.say50 : TEXT.say4 + A(Math.abs(net)) + (net < 0 ? TEXT.say51 : TEXT.say52) + N + TEXT.say53 + A(Math.abs(dv)) + (dv < 0 ? TEXT.say54 : TEXT.say55));
-      put('mix', N + TEXT.say56 + yy(n) + TEXT.gap + pct(sn) + move); put('r3', N + TEXT.say56 + pct(sn) + move); put('mixK', N + phrase(TEXT.say57, name(D.years[n]))); put('leadShare', n1(sn)); put('leadShareK', N + TEXT.say58);
+      put('mix', N + TEXT.say56 + yy(n) + TEXT.gap + pct(sn) + move); put('r3', net > 0 && dv > 0 ? phrase(TEXT.r3, N, whole(Math.round(dv / net * 100)) + '%', pct(sn)) : N + TEXT.say56 + pct(sn) + move); put('mixK', N + phrase(TEXT.say57, name(D.years[n]))); put('leadShare', n1(sn)); put('leadShareK', N + TEXT.say58);
       var rest = BEDS.filter(function (x) { return x !== L && ok(D.seg[x.key][n]) && ok(D.seg[x.key][0]); }).sort(function (x, y) { return D.seg[y.key][n] - D.seg[x.key][n]; })[0], rt = rest && D.seg[rest.key][0] > 0 ? quot(D.seg[rest.key][n], D.seg[rest.key][0]) : null;
       put('mixNote', !ok(ds) ? yy(0) + TEXT.say59 + pct(s0) + TEXT.sep + yy(n) + TEXT.say59 + pct(sn) + TEXT.end : yy(0) + TEXT.gap + pct(s0) + TEXT.say5 + (Math.abs(ds) < 0.05 ? TEXT.say60 : n1(Math.abs(ds)) + TEXT.pp + TEXT.gap + (ds > 0 ? TEXT.say61 : TEXT.say62)) + TEXT.gap + n + (times < 1 ? TEXT.downNote : TEXT.say63) + N + TEXT.gap + n1(times) + (ok(times) ? TEXT.swing3 : '') + (rest ? TEXT.sep + rest.name + TEXT.gap + n1(rt) + (ok(rt) ? TEXT.swing3 : '') : '') + TEXT.say2);
       var row = document.querySelector('[data-rows="mix"]'); if (row) row.innerHTML = BEDS.slice().reverse().sort(function (x, y) { return (y === L) - (x === L); }).filter(function (x, i) { return i < 1 || BEDS.length < 7 || ok(D.seg[x.key][n]) && D.seg[x.key][n] !== 0; }).slice(0, 6).map(function (x) { return '<div class="lr' + (x === L ? ' on' : '') + '"><dt>' + (x.short || x.name) + '</dt><dd>' + A(D.seg[x.key][n]) + '</dd></div>'; }).join('') + ('<div class="lr">' + '<dt>' + TEXT.say64 + '</dt>' + '<dd>') + A(mn) + '</dd></div>';
@@ -998,7 +1012,7 @@ var tame = (v, most) => Math.max(0, Math.min(most, isFinite(v) ? v : 0));
     }
     if (MODEL) {
       var M = MODEL, e = M.base.length - 1, b1 = M.base[e], l1 = M.lo[e], h1 = M.hi[e], yE = D.labels ? TEXT.say110 : M.years[e] + TEXT.speak1, T = M.tornado, k0 = T[0][4], k1 = T[1] && T[1][4], mm = D.model;
-      put('forecast', !ok(b1) ? TEXT.say111 : yE + TEXT.say112 + A(b1) + (ok(l1) && ok(h1) ? TEXT.say113 + amt(l1) + TEXT.til + A(h1) : '') + TEXT.say114); put('r7', !ok(b1) ? TEXT.say111 : TEXT.grid2 + A(b1) + (ok(l1) && ok(h1) ? TEXT.say113 + amt(l1) + TEXT.til + A(h1) : '') + TEXT.say114); put('fMid', amt(b1)); put('fMidU', A(b1)); put('fHi', A(h1)); put('fLo', A(l1)); put('fRate', pct(M.cagr));
+      put('forecast', !ok(b1) ? TEXT.say111 : yE + TEXT.say112 + A(b1) + (b1 > M.base[0] ? TEXT.say112b : TEXT.say114)); put('r7', !ok(b1) ? TEXT.say111 : TEXT.grid2 + A(b1) + (ok(l1) && ok(h1) ? TEXT.say113 + amt(l1) + TEXT.til + A(h1) : '') + TEXT.say114); put('fMid', amt(b1)); put('fMidU', A(b1)); put('fHi', A(h1)); put('fLo', A(l1)); put('fRate', pct(M.cagr));
       put('sens', !T.every(function (x) { return ok(x[1]) && ok(x[2]); }) ? TEXT.say115 : yE + TEXT.say116 + mm.names[k0] + TEXT.say117);
       if (k1) {
         var w0 = less(T[0][2], T[0][1]), w1 = less(T[1][2], T[1][1]), ser = D.seg && D.seg[k1], gr = ser ? ser.slice(1).map(function (x, i) { return ser[i] > 0 && ok(x) ? (x / ser[i] - 1) * 100 : null; }).filter(ok) : [], wide = mm.swing[k1] > mm.swing[k0] && gr.length, small = mm.base[k1] < mm.base[k0];
@@ -1448,8 +1462,36 @@ if (document.fonts) document.fonts.ready.then(function () {
   }
   W.addEventListener('load', function () { setTimeout(name, 0); });
   /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  /* 두 줄이 된 제목은 줄이기 전에 먼저 위의 빈 곳으로 올린다. 위에 다른 글자가 있으면 거기까지만 올린다. */
+  function lift(s, h, S, first) {
+    if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+    var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+      r.selectNodeContents(w.currentNode);
+      var b = r.getBoundingClientRect();
+      if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+    }
+    var up = Math.min(box(h).top - top, S.width * 0.024);
+    if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+  }
+  function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+  /* 두 줄 제목에 밀린 부제나 제목 자신이 다른 글자와 겹치는지 본다. */
+  function hits(s, h) {
+    var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+    if (u && u.textContent.trim()) a.push(box(u));
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+    }
+    return false;
+  }
+  function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
   function fitTitles() {
-    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    var low = 1, all = [];
     slides().forEach(function (s) {
       if (s.hasAttribute('data-hd-skip')) return;
       var h = s.querySelector('[data-hd="title"]');
@@ -1458,21 +1500,30 @@ if (document.fonts) document.fonts.ready.then(function () {
         return e && e.getClientRects().length && e.textContent.trim();
       })[0];
       var S = s.getBoundingClientRect(), W = S.width;
-      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      ['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
       var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
       function bad() {
         var b = box(h);
         if (b.right > S.right - pad + 2) return true;
+        if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+        if (b.height > first.height * 1.5 && hits(s, h)) return true;
         return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
       }
       if (!bad()) return;
       var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
       h.style.whiteSpace = 'normal';
       h.style.lineHeight = '1.2';
+      h.style.setProperty('text-wrap', 'balance');
       h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      if (bad()) h.style.lineHeight = '1.14';
+      if (bad()) lift(s, h, S, first);
       while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (k < 1) low = Math.min(low, k);
     });
+    /* 한 장이라도 줄었으면 크기가 같던 본문 제목을 모두 같은 크기로 맞춘다. */
+    if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
   }
   function tidy() { try { fitTitles(); name(); } catch (e) {} }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

@@ -10,7 +10,7 @@
 * { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
 html, body { background: var(--paper); color: var(--ink); font-family: 'Pretendard Variable', Pretendard, SL Malgun, sans-serif; word-break: keep-all; -webkit-font-smoothing: antialiased; }
-.slide { position: absolute; inset: 0; width: 100cqw; height: 100cqh; overflow: hidden; background: var(--paper); font-size: 1.125cqw; line-height: 1.5; font-variant-numeric: tabular-nums; visibility: hidden; }
+.slide { position: absolute; inset: 0; width: 100cqw; height: 100cqh; overflow: hidden; background: var(--paper); font-size: 1.25cqw; line-height: 1.5; font-variant-numeric: tabular-nums; visibility: hidden; }
 .slide.active { visibility: visible; }
 @media print { .slide { position: relative; inset: auto; visibility: visible; break-after: page; } .slide:last-child { break-after: auto; } }
 .fig { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -25,12 +25,12 @@ html, body { background: var(--paper); color: var(--ink); font-family: 'Pretenda
 .head h2 { font-size: 2.875cqw; line-height: 3.75cqw; font-weight: 700; letter-spacing: -.024em; white-space: nowrap; }
 .head div { display: flex; justify-content: space-between; align-items: center; margin-top: 2.125cqw; }
 .head p { font-size: 1.5cqw; line-height: 2.125cqw; font-weight: 700; letter-spacing: -.012em; }
-.head span { font-size: 1.125cqw; line-height: 1.875cqw; font-weight: 600; color: var(--sign); white-space: nowrap; }
+.head span { font-size: 1.25cqw; line-height: 1.875cqw; font-weight: 600; color: var(--sign); white-space: nowrap; }
 .field { position: absolute; left: 5cqw; right: 5cqw; top: 14.5cqw; height: 36.25cqw; }
-.foot { position: absolute; left: 5cqw; width: 79.375cqw; top: 51.75cqw; font-size: 1cqw; line-height: 1.4375cqw; color: var(--dim); }
+.foot { position: absolute; left: 5cqw; width: 79.375cqw; top: 51.75cqw; font-size: 1.0625cqw; line-height: 1.4375cqw; color: var(--dim); }
 .full { position: absolute; inset: 0; }
 .fig .clay { fill: var(--clay); } .fig .shade { fill: var(--shade); } .fig .well { fill: var(--well); } .fig .lit { fill: var(--lit); } .fig .press { fill: var(--press); } .fig .edge { fill: var(--edge); } .fig .paper { fill: var(--paper); }
-.fig .thin { stroke: var(--shade); stroke-width: 1.5; } .fig .thick { stroke: var(--ink); stroke-width: 3; } .fig .cut { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 9 7; } .fig .ring { fill: none; stroke: var(--ink); stroke-width: 3; }
+#f-pilot .clay { fill: #E2E7EE; } .fig .thin { stroke: var(--shade); stroke-width: 1.5; } .fig .thick { stroke: var(--ink); stroke-width: 3; } .fig .cut { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 9 7; } .fig .deep { fill: var(--well); } .fig .mark { stroke: #fff; stroke-width: 3; } .fig .coil { fill: none; stroke: var(--press); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; } .fig .ring { fill: none; stroke: var(--ink); stroke-width: 3; }
 /* 표지 */
 .title { position: absolute; left: 5cqw; top: 4.125cqw; width: 47.5cqw; }
 .title b { font-size: 1.3125cqw; font-weight: 700; color: var(--dim); }
@@ -38,6 +38,21 @@ html, body { background: var(--paper); color: var(--ink); font-family: 'Pretenda
 .title p { font-size: 1.625cqw; line-height: 2.5cqw; font-weight: 600; margin-top: 1.25cqw; }
 </style>
 <style id="sl-169">
+  /* 긴 제목은 옆으로 밀지 않고 두 줄로 접는다(fitTitles). */
+  [data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+  /* 한자와 가나는 한글 자간을 쓰면 빽빽하다. */
+  :root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+  /* 휴대전화를 세로로 들고 열면 돌려 보라고 한 번 알린다. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+    html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+    html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+    html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+  }
+  @keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @media print { html::after { display: none !important; } }
+  /* 여러 줄 글의 끝줄에 한 낱말만 남지 않게 한다. */
+  .sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
   /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
@@ -127,18 +142,18 @@ window.slWord = (function () {
     <div class="title">
       <b>가계부 앱 모아 · 제품 디자인팀 · 2026년 5월 26일</b>
       <h1>지출 등록 화면<br>개편 리뷰</h1>
-      <p>지출 등록 실패율을 24%에서 2%로 낮춘 개편안을<br>전체 사용자에게 적용할지 결정하는 자리임</p>
+      <p>지출 등록 실패율을 24%에서 2%로 낮춘 개편안을<br>6월 2일까지 전체 사용자 적용 승인을 요청함</p>
     </div>
   </section>
   <section class="slide" data-id="people">
     <header class="head"><h2 data-hd="title">지출 등록에 실패한 사람이 50명 중 12명에서 1명으로 줄어듦</h2><div><p data-hd="sub">같은 과제를 두 화면에서 수행한 결과(참가자 50명, 2026년 4월)</p><span>솟은 돌기 = 성공한 1명, 꺼진 자리 = 실패한 1명</span></div></header>
     <div class="field" data-hd="body"><svg class="fig" id="f-people" viewBox="0 0 1440 580"></svg></div>
-    <p class="foot">주: 같은 참가자가 두 화면을 모두 썼고, 순서는 절반씩 바꿈. 성공은 도움 없이 저장까지 마친 경우. 가상 데이터.<br>출처: 모아 사용성 테스트(2026년 4월)</p>
+    <p class="foot">주: 같은 참가자가 두 화면을 모두 썼고, 순서는 절반씩 바꿈. 성공은 도움 없이 저장까지 마친 경우. 숫자는 가안.<br>출처: 모아 사용성 테스트(2026년 4월)</p>
   </section>
   <section class="slide" data-id="why">
     <header class="head"><h2 data-hd="title">실패한 12명 가운데 7명이 안내 상자를 저장 버튼으로 착각함</h2><div><p data-hd="sub">기존 화면에서 지출 등록에 실패한 이유(명, 관찰 기록과 사후 인터뷰)</p><span>꺼진 자리 하나 = 실패한 1명</span></div></header>
     <div class="field" data-hd="body"><svg class="fig" id="f-why" viewBox="0 0 1440 580"></svg></div>
-    <p class="foot">주: 한 사람이 여러 이유를 말하면 처음 멈춘 지점의 이유로 분류함. 가상 데이터.<br>출처: 모아 사용성 테스트 관찰 기록(2026년 4월)</p>
+    <p class="foot">주: 한 사람이 여러 이유를 말하면 처음 멈춘 지점의 이유로 분류함. 숫자는 가안.<br>출처: 모아 사용성 테스트 관찰 기록(2026년 4월)</p>
   </section>
   <section class="slide" data-id="screen">
     <header class="head"><h2 data-hd="title">누르는 곳만 솟게 하고 보라색을 칠해 저장 버튼을 구분함</h2><div><p data-hd="sub">지출 등록 화면의 개편 전후 비교</p><span>솟음 = 누르는 곳, 꺼짐 = 넣는 곳, 평평함 = 읽는 곳</span></div></header>
@@ -146,19 +161,19 @@ window.slWord = (function () {
     <p class="foot">주: 화면은 설명에 필요한 요소만 남긴 약도. 글자와 배경의 명도 대비는 4.5 대 1 이상을 지킴.<br>출처: 모아 디자인 시스템 지침(2026년 개편안)</p>
   </section>
   <section class="slide" data-id="tasks">
-    <header class="head"><h2 data-hd="title">과제 5개의 실패율이 모두 낮아졌으나 보고서 확인은 26%가 남음</h2><div><p data-hd="sub">과제별 실패율(%, 참가자 50명, 2026년 4월)</p><span>눌린 깊이 = 실패율, 얕을수록 좋음</span></div></header>
+    <header class="head"><h2 data-hd="title">과제 5개의 실패율이 모두 낮아졌으나 보고서 확인은 26%가 남음</h2><div><p data-hd="sub">과제별 실패율(%, 참가자 50명, 2026년 4월)</p><span>단추 윗면의 깊이 = 실패율, 용수철 = 다시 올라온 만큼</span></div></header>
     <div class="field" data-hd="body"><svg class="fig" id="f-tasks" viewBox="0 0 1440 580"></svg></div>
-    <p class="foot">주: 실패율 = 100% - 성공률. 5개 과제의 평균 성공률은 69.6%에서 87.2%로 높아짐. 가상 데이터.<br>출처: 모아 사용성 테스트(2026년 4월)</p>
+    <p class="foot">주: 실패율 = 100% - 성공률. 5개 과제의 평균 성공률은 69.6%에서 87.2%로 높아짐. 숫자는 가안.<br>출처: 모아 사용성 테스트(2026년 4월)</p>
   </section>
   <section class="slide" data-id="pilot">
     <header class="head"><h2 data-hd="title">시범 사용자의 지표 4종이 같은 기간 대조군보다 모두 좋음</h2><div><p data-hd="sub">시범 적용과 대조군 비교(각 12,000명, 2026년 5월 11~22일)</p><span>눌린 깊이 = 대조군을 100으로 본 값, 얕을수록 좋음</span></div></header>
     <div class="field" data-hd="body"><svg class="fig" id="f-pilot" viewBox="0 0 1440 580"></svg></div>
-    <p class="foot">주: 신규와 기존 사용자 비율을 맞춰 무작위로 나눔. 버튼의 색, 위치, 문구를 함께 바꿨으므로 각각의 몫은 알 수 없음. 가상 데이터.<br>출처: 모아 제품 지표 집계(2026년 5월 22일)</p>
+    <p class="foot">주: 신규와 기존 사용자 비율을 맞춰 무작위로 나눔. 버튼의 색, 위치, 문구를 함께 바꿨으므로 각각의 몫은 알 수 없음. 숫자는 가안.<br>출처: 모아 제품 지표 집계(2026년 5월 22일)</p>
   </section>
   <section class="slide" data-id="daily">
-    <header class="head"><h2 data-hd="title">시범 적용 12일 동안 미완료율이 되돌림 기준 12%를 넘지 않음</h2><div><p data-hd="sub">시범 사용자의 일별 등록 미완료율(%, 2026년 5월 11~22일)</p><span>막대 높이 = 미완료율(바닥 0%), 점선 = 되돌림 기준</span></div></header>
+    <header class="head"><h2 data-hd="title">등록을 끝내지 못한 비율이 12일 내내 되돌림 기준 12%보다 낮음</h2><div><p data-hd="sub">시범 사용자 가운데 저장하지 않은 비율(%, 날짜별, 2026년 5월 11~22일)</p><span>단추 윗면의 깊이 = 끝내지 못한 비율, 얕을수록 좋음</span></div></header>
     <div class="field" data-hd="body"><svg class="fig" id="f-daily" viewBox="0 0 1440 580"></svg></div>
-    <p class="foot">주: 미완료율은 등록 화면을 연 사용자 가운데 저장하지 않은 비율. 12일 평균 8.6%, 같은 기간 대조군은 21.2%. 가상 데이터.<br>출처: 모아 운영 대시보드(2026년 5월 22일)</p>
+    <p class="foot">주: 등록 화면을 연 사용자 가운데 저장하지 않은 비율. 12일 평균 8.6%, 같은 기간 대조군은 21.2%. 숫자는 가안.<br>출처: 모아 운영 대시보드(2026년 5월 22일)</p>
   </section>
   <section class="slide" data-id="plan">
     <header class="head"><h2 data-hd="title">9주차까지 시범 적용을 마치고 10주차부터 넓혀 갈 계획임</h2><div><p data-hd="sub">추진 단계와 기간(주차, 2026년 3월 30일 시작)</p><span>꺼진 단추 = 끝난 주, 솟은 단추 = 남은 주</span></div></header>
@@ -168,7 +183,7 @@ window.slWord = (function () {
   <section class="slide" data-id="ask">
     <header class="head"><h2 data-hd="title">6월 2일 리뷰에서 개편안의 전체 사용자 적용 승인을 요청함</h2><div><p data-hd="sub">승인 요청 내용과 적용 조건</p><span>보라색 = 결정할 것</span></div></header>
     <div class="field" data-hd="body"><svg class="fig" id="f-ask" viewBox="0 0 1440 580"></svg></div>
-    <p class="foot">주: 지표 4종은 등록 완료율, 등록 시간, 주간 재방문율, 입력 수정률. 적용 폭과 되돌림 기준은 제품 디자인팀 제안. 가상 데이터.<br>출처: 모아 디자인 시스템 적용 계획(2026년 5월)</p>
+    <p class="foot">주: 지표 4종은 등록을 끝내지 못한 비율, 등록 시간, 다시 오지 않은 비율, 입력을 고친 비율. 적용 폭과 되돌림 기준은 제품 디자인팀 제안. 숫자는 가안.<br>출처: 모아 디자인 시스템 적용 계획(2026년 5월)</p>
   </section>
 </div>
 <script>
@@ -204,12 +219,12 @@ const DATA = {
   screen: { rows: [['기존 화면', '모두 같은 상자라 무엇을 누를지 알기 어려움', [['box', '오늘 지출을 기록해 주세요'], ['box', '금액'], ['box', '분류'], ['box', '저장'], ['box', '이번 달 누적 482,000원']]], ['개편안', '저장 버튼 하나만 솟아 있고 색이 있음', [['read', '오늘 지출을 기록해 주세요'], ['input', '금액'], ['input', '분류'], ['read', '이번 달 누적 482,000원'], ['press', '저장']]]],
     rules: [['press', '누르는 곳', '솟게 하고 보라색을 칠함'], ['input', '넣는 곳', '안으로 꺼지게 함'], ['read', '읽는 곳', '평평하게 두고 상자를 없앰']] },
   tasks: { unit: '%', step: 10, axis: '깊을수록 실패가 많음', old: '기존 화면', now: '개편안', diff: '%p', key: '월간 보고서 확인', rows: [['지출 등록', 24, 2], ['예산 설정', 28, 6], ['영수증 첨부', 30, 12], ['분류 변경', 36, 18], ['월간 보고서 확인', 34, 26]] },
-  /* 이름, 단위, 대조군, 시범, 설명. 모두 작을수록 좋은 값으로 바꿔 적는다 */
-  pilot: { axis: '깊을수록 나쁨', old: '대조군', now: '시범 적용', rows: [['등록 미완료율', '%', 21.2, 8.6, '완료율 78.8%에서 91.4%로'], ['평균 등록 시간', '초', 24, 18, '지출 1건을 입력하고 저장하는 시간'], ['주간 미방문율', '%', 40.9, 35.8, '재방문율 59.1%에서 64.2%로'], ['입력 수정률', '%', 4.9, 3.1, '저장 뒤 1시간 안에 고친 비율']] },
-  daily: { unit: '%', limit: 12, line: '되돌림 기준', rows: [['11일', 9.8], ['12일', 9.4], ['13일', 9.1], ['14일', 8.9], ['15일', 8.7], ['16일', 8.5], ['17일', 8.4], ['18일', 8.3], ['19일', 8.2], ['20일', 8.1], ['21일', 8.0], ['22일', 7.8]],
+  /* 이름, 단위, 대조군, 시범, 설명. 모두 작을수록 좋은 값으로 바꿔 적고, 이름은 "미완료율"보다 "끝내지 못한 비율"처럼 풀어 쓴다 */
+  pilot: { axis: '깊을수록 나쁨', old: '대조군', now: '시범 적용', rows: [['등록을 끝내지 못한 비율', '%', 21.2, 8.6, '등록 화면을 연 사용자 기준'], ['등록에 걸린 시간', '초', 24, 18, '지출 1건의 평균'], ['다시 오지 않은 비율', '%', 40.9, 35.8, '1주 동안 앱을 열지 않은 사용자'], ['입력을 고친 비율', '%', 4.9, 3.1, '저장한 뒤 1시간 안에 수정']] },
+  daily: { unit: '%', step: 4, axis: '깊을수록 나쁨', limit: 12, line: '되돌림 기준', rows: [['11일', 9.8], ['12일', 9.4], ['13일', 9.1], ['14일', 8.9], ['15일', 8.7], ['16일', 8.5], ['17일', 8.4], ['18일', 8.3], ['19일', 8.2], ['20일', 8.1], ['21일', 8.0], ['22일', 7.8]],
     facts: [['매일 오전 10시', '제품 디자인팀이 지표 4종을 확인함'], ['기준을 이틀 넘으면', '기존 화면으로 되돌리고 원인을 찾음'], ['되돌리는 시간', '설정만 바꾸므로 1시간 안에 끝남']] },
   plan: { weeks: 14, now: 9, unit: '주', mark: '이번 주', rows: [['조사', 1, 2, '사용자 20명 인터뷰'], ['정의', 3, 3, '개선 과제 5개 확정'], ['시안 검증', 4, 6, '참가자 50명 시험'], ['시범 적용', 7, 9, '사용자 10%에 적용'], ['전체 적용', 10, 12, '30%, 60%, 100%로 확대'], ['보고서 화면 보완', 11, 14, '실패율 26%를 15%로 낮출 목표']] },
-  ask: { button: ['전체 사용자 적용', '6월 2일 결정'], rows: [['무엇을', '지출 등록 화면 개편안을 전체 사용자에게 적용함'], ['언제', '10주차 30%, 11주차 60%, 12주차 100%로 넓힘'], ['필요한 사람', '앱 개발자 2명과 디자이너 1명, 3주'], ['나쁜 경우', '미완료율이 이틀 연속 12%를 넘으면 1시간 안에 기존 화면으로 되돌림'], ['남은 과제', '보고서 확인 화면은 14주차까지 따로 보완함']],
+  ask: { button: ['전체 사용자 적용', '6월 2일 결정'], rows: [['무엇을', '지출 등록 화면 개편안을 전체 사용자에게 적용함'], ['언제', '10주차 30%, 11주차 60%, 12주차 100%로 넓힘'], ['필요한 사람', '앱 개발자 2명과 디자이너 1명, 3주'], ['나쁜 경우', '끝내지 못한 비율이 이틀 연속 12%를 넘으면 1시간 안에 되돌림'], ['남은 과제', '보고서 확인 화면은 14주차까지 따로 보완함']],
     next: [['5월 29일', '각 부서가 의견을 냄'], ['6월 2일', '디자인 리뷰에서 결정함'], ['6월 3일', '사용자 30%에 적용함']] }
 };
 /* 다른 언어. 한국어 덱에서는 아무것도 바꾸지 않는다. frontUnit은 단위 앞에 적은 화폐 기호(words.pre)를 숫자 앞으로 옮긴다(1,200과 '$M'은 $1,200M). wordsOf는 띄어 쓰지 않는 일본어와 중국어를 낱말로 나누고, rateOf는 글자 수로 세는 폭을 언어에 맞춘다 */
@@ -230,11 +245,11 @@ const put = (box, tag, at, text) => { const n = document.createElementNS(NS, tag
 /* 실제 글자 폭. room을 주면 그 폭에 들어가도록 글자를 줄인다. 13보다 작아지지 않는다. 글꼴이 늦게 오면 다 온 뒤에 다시 그린다 */
 const pen = document.createElement('canvas').getContext('2d'), family = getComputedStyle(document.querySelector('.slide') || document.body).fontFamily, broad = (text, size, look = 'b') => { pen.font = `${/\bb\b/.test(look) ? 800 : 500} ${size}px ${family}`; return pen.measureText(String(text ?? '')).width; };
 const trim = (text, room, size, look, least = 13) => { const w = room > 0 ? broad(text, size, look) : 0; return room > 0 && w > room ? Math.max(least, +(size * room / w).toFixed(1)) : size; };
-const say = (box, x, y, text, size = 18, look = '', side = 'start', room = 0) => put(box, 'text', { x, y, 'font-size': trim(text, room, size, look), class: look, 'text-anchor': side }, text);
+const say = (box, x, y, text, size = 20, look = '', side = 'start', room = 0) => put(box, 'text', { x, y, 'font-size': trim(text, room, size, look), class: look, 'text-anchor': side }, text);
 /* 한글 폭을 어림해 줄을 나눈다. 마지막 줄의 y를 돌려준다 */
 const wide = (text, size) => [...String(text)].reduce((sum, c) => sum + (/[\u3000-\u9fff\uf900-\ufaff\uff00-\uff60]/.test(c) ? 1 : /[가-힣□○※]/.test(c) ? .88 : c === ' ' ? .24 : /[.,()·:~\-]/.test(c) ? .34 : /[A-Z%]/.test(c) ? .74 : KOREAN ? .66 : .58), 0) * size;
 const fold = (text, room, size) => wordsOf(text).reduce((rows, word) => { const last = rows.at(-1), g = glueOf(String(text)); if (last && wide(last + g + word, size) <= room) rows[rows.length - 1] = last + g + word; else rows.push(word); return rows; }, []);
-const para = (box, x, y, text, room, size = 18, look = '', side = 'start', gap = 1.45) => { const rows = fold(text, room, size); rows.forEach((r, i) => say(box, x, y + i * size * gap, r, size, look, side)); return y + (rows.length - 1) * size * gap; };
+const para = (box, x, y, text, room, size = 20, look = '', side = 'start', gap = 1.45) => { const rows = fold(text, room, size); rows.forEach((r, i) => say(box, x, y + i * size * gap, r, size, look, side)); return y + (rows.length - 1) * size * gap; };
 /* 자리에 맞춰 글자를 줄인다. 16보다 작아지지 않는다 */
 const snug = (text, room, size) => trim(text, room + 6, Math.max(16, Math.min(size, room / (wide(text, 1) || 1))), 'b');
 const has = v => typeof v === 'number' && Number.isFinite(v);
@@ -258,7 +273,7 @@ const even = (list, most) => [1, .5, .2, .1].find(u => list.every(v => !has(v) |
 const nice = v => { const p = 10 ** Math.floor(Math.log10(Math.max(v, 1e-9))); return [1, 2, 5, 10].map(k => k * p).find(s => v / s <= 5); };
 
 /* 왼쪽 축: 아래로 갈수록 나쁘다는 뜻을 화살표와 큰 글자로 적는다 */
-const axis = (g, x, y, h, text, size = 26, lying = false) => { if (!text) return; rule(g, 'thick', x, y, x, y + h - 12); put(g, 'path', { class: 'tip', d: `M${x - 11} ${y + h - 16}L${x} ${y + h}L${x + 11} ${y + h - 16}Z` }); if (lying) { say(g, 0, y - 14, text, 24, 'b', 'start', 1400); return; } const z = trim(text, h - 20, size, 'b'); put(g, 'text', { x: 0, y: 0, 'font-size': z, class: 'b', 'text-anchor': 'middle', transform: `translate(${x - 18} ${y + h / 2}) rotate(-90)` }, text); };
+const axis = (g, x, y, h, text, size = 26) => { if (!text) return; rule(g, 'thick', x, y, x, y + h - 12); put(g, 'path', { class: 'tip', d: `M${x - 11} ${y + h - 16}L${x} ${y + h}L${x + 11} ${y + h - 16}Z` }); const z = trim(text, h - 20, size, 'b'); put(g, 'text', { x: 0, y: 0, 'font-size': z, class: 'b', 'text-anchor': 'middle', transform: `translate(${x - 18} ${y + h / 2}) rotate(-90)` }, text); };
 
 draw('f-cover', 'cover', d => d.rows.map(r => `${r[0]} ${d.name} ${amt(r[1], d.unit)}`).join(SEP), (g, d) => {
   const top = 496, n = d.rows.length, max = Math.max(...d.rows.map(r => r[1] || 0), .001), k = 290 / max; flat(g, 'clay', 0, top, 1600, 404); const x0 = d.axis ? 130 : 80, room = 1520 - x0, cell = room / n + 60 / n; axis(g, 84, top + 8, 330, d.axis);
@@ -267,29 +282,45 @@ draw('f-cover', 'cover', d => d.rows.map(r => `${r[0]} ${d.name} ${amt(r[1], d.u
 
 draw('f-people', 'people', d => d.rows.map(r => `${r[0]} ${has(r[1]) && has(r[2]) ? speak('ofAll', { all: won(r[1]) + d.unit, n: won(r[2]) + d.unit, word: d.ok }) : DATA.none}`).join(SEP), (g, d) => {
   const n = d.rows.length, gap = 60, w = (1440 - gap * (n - 1)) / n, pers = [];
-  d.rows.forEach(([name, all, ok, hot], i) => { const x = i * (w + gap), known = has(all) && has(ok), bad = known ? all - ok : null, tidy = nice(all / 60 * 1.7), per = all <= 200 ? even(d.rows.flatMap(r => [r[1], r[2]]), 200) : Math.max(2, tidy), count = (known && pers.push(per), known) ? Math.round(all / per) || (all > 0 ? 1 : 0) : 0, up = ok >= all ? count : ok > 0 ? Math.max(1, Math.min(count - 1, Math.round(ok / per))) : 0; flat(g, 'clay', x, 0, w, 420, 18); const area = [w - 50, 372]; if (!known) say(g, x + w / 2, 218, DATA.none, 26, 'm', 'middle'); let cols = 1; while (Math.ceil(count / cols) * (area[0] / cols) > area[1]) cols++; const step = area[0] / cols, rows = Math.ceil(count / cols), y0 = 24 + (area[1] - rows * step) / 2; for (let j = 0; j < count; j++) knob(g, x + 25 + (j % cols + .5) * step, y0 + (Math.floor(j / cols) + .5) * step, step * .34, j < up, hot ? 'press' : 'lit');
+  d.rows.forEach(([name, all, ok, hot], i) => { const x = i * (w + gap), known = has(all) && has(ok), bad = known ? all - ok : null, tidy = nice(all / 60 * 1.7), per = all <= 200 ? even(d.rows.flatMap(r => [r[1], r[2]]), 200) : Math.max(2, tidy), count = (known && pers.push(per), known) ? Math.round(all / per) || (all > 0 ? 1 : 0) : 0, up = ok >= all ? count : ok > 0 ? Math.max(1, Math.min(count - 1, Math.round(ok / per))) : 0; flat(g, 'clay', x, 0, w, 420, 20); const area = [w - 50, 372]; if (!known) say(g, x + w / 2, 218, DATA.none, 26, 'm', 'middle'); let cols = 1; while (Math.ceil(count / cols) * (area[0] / cols) > area[1]) cols++; const step = area[0] / cols, rows = Math.ceil(count / cols), y0 = 24 + (area[1] - rows * step) / 2; for (let j = 0; j < count; j++) knob(g, x + 25 + (j % cols + .5) * step, y0 + (Math.floor(j / cols) + .5) * step, step * .34, j < up, hot ? 'press' : 'lit');
     const big = `${d.fail} ${amt(bad, d.unit)}`, rest = known ? speak('ofAll', { all: won(all) + d.unit, n: won(ok) + d.unit, word: d.ok }) + (all > 0 ? `(${r1(ok / all * 100)}%)` : '') : [has(all) ? d.all ? `${d.all} ${won(all)}${d.unit}` : speak('joined', { n: won(all) + d.unit }) : '', has(ok) ? `${d.ok} ${won(ok)}${d.unit}` : ''].join(''); say(g, x, 478, name, 24, 'b', 'start', known && per !== 1 ? w - 180 : w); if (known && per !== 1) say(g, x + w, 478, `${d.each} ${won(per)}${d.unit}`, 20, 'm', 'end'); say(g, x, n > 2 ? 532 : 542, big, snug(big, n > 2 ? w : w * .55, n > 2 ? 48 : 56), hot ? 's b' : 'b'); say(g, n > 2 ? x : x + w, n > 2 ? 568 : 542, rest, n > 2 ? 19 : 22, '', n > 2 ? 'start' : 'end', n > 2 ? w : w - 14 - broad(big, snug(big, w * .55, 56))); });
   if (pers.length) reread(g, pers, d.unit);
 });
 
 draw('f-why', 'why', d => d.rows.map(r => `${r[0]} ${amt(r[1], d.unit)}`).join(SEP), (g, d) => {
-  const n = d.rows.length, h = 540 / n, top = Math.max(...d.rows.map(r => r[1] || 0), 1), per = top > 40 ? Math.max(2, nice(top / 10)) : even(d.rows.map(r => r[1]), 40), most = Math.ceil(top / per - 1e-6), X = [0, 640, 1000]; reread(g, [per], d.unit); d.heads.forEach((t, i) => say(g, X[i], 18, i || per === 1 ? t : `${t}(${DATA.people?.each || speak('each')} ${won(per)}${d.unit})`, 18, 'b m', 'start', [630, 350, 440][i])); rule(g, 'thick', 0, 32, 1440, 32);
+  const n = d.rows.length, h = 540 / n, top = Math.max(...d.rows.map(r => r[1] || 0), 1), per = top > 40 ? Math.max(2, nice(top / 10)) : even(d.rows.map(r => r[1]), 40), most = Math.ceil(top / per - 1e-6), X = [0, 640, 1000]; reread(g, [per], d.unit); d.heads.forEach((t, i) => say(g, X[i], 18, i || per === 1 ? t : `${t}(${DATA.people?.each || speak('each')} ${won(per)}${d.unit})`, 20, 'b m', 'start', [630, 350, 440][i])); rule(g, 'thick', 0, 32, 1440, 32);
   d.rows.forEach(([name, v, words, fix], i) => { const y = 36 + i * h, c = y + h / 2, hot = name === d.key; if (i) rule(g, 'thin', 0, y, 1440, y); say(g, 0, c - Math.min(38, Math.max(2, (h - 84) * .4)), `${name} ${amt(v, d.unit)}`, snug(`${name} ${amt(v, d.unit)}`, 600, 28), hot ? 's b' : 'b'); const step = Math.min(78, 590 / most, h * .6), r = step * .4; for (let j = 0, m = v > 0 ? v / per : 0, cy = c + (h < 120 ? h * .27 : 24); j < m - 1e-6; j++) { const part = Math.min(1, m - j); let into = g; if (part < 1 - 1e-6) { const id = `cut${i}`; put(put(g, 'clipPath', { id }), 'rect', { x: j * step - 6, y: cy - r - 10, width: (r * 2 + 12) * part, height: r * 2 + 24 }); into = put(g, 'g', { 'clip-path': `url(#${id})` }); } knob(into, r + j * step, cy, r, 0); }      /* 남은 몫은 단추를 그만큼만 보인다 */
     para(g, X[1], c + 6, words, 330, 21); para(g, X[2], c + 6, fix, 430, 21, hot ? 'b' : ''); });
 });
 
 draw('f-screen', 'screen', d => d.rows.map(r => `${r[0]}: ${r[1]}`).join('. '), (g, d) => {
-  const n = d.rows.length, gap = 60, w = Math.min(400, 1070 / n - gap); d.rows.forEach(([name, note, list], i) => { const x = i * (w + gap), last = i === n - 1; flat(g, 'shade', x, 0, w, 480, 34); flat(g, 'paper', x + 5, 5, w - 10, 470, 30); const h = 430 / list.length, b = Math.min(64, h - 16); list.forEach(([kind, text], j) => { const y = 26 + j * h + (h - b) / 2; slab(g, kind, x + 32, y, w - 64, b); say(g, kind === 'press' ? x + w / 2 : x + (kind === 'read' ? 34 : 52), y + b / 2 + 7, text, snug(text, w - 100, 20), kind === 'press' ? 'w b' : kind === 'input' ? 'm' : '', kind === 'press' ? 'middle' : 'start'); }); say(g, x, 522, name, 24, last ? 's b' : 'b', 'start', w + 40); para(g, x, 554, note, w + 30, 19, '', 'start', 1.3); });
+  const n = d.rows.length, gap = 60, w = Math.min(400, 1070 / n - gap); d.rows.forEach(([name, note, list], i) => { const x = i * (w + gap), last = i === n - 1; flat(g, 'shade', x, 0, w, 480, 34); flat(g, 'paper', x + 5, 5, w - 10, 470, 30); const h = 430 / list.length, b = Math.min(64, h - 16); list.forEach(([kind, text], j) => { const y = 26 + j * h + (h - b) / 2; slab(g, kind, x + 32, y, w - 64, b); say(g, kind === 'press' ? x + w / 2 : x + (kind === 'read' ? 34 : 52), y + b / 2 + 7, text, snug(text, w - 100, 20), kind === 'press' ? 'w b' : kind === 'input' ? 'm' : '', kind === 'press' ? 'middle' : 'start'); }); say(g, x, 522, name, 24, last ? 's b' : 'b', 'start', w + 40); para(g, x, 554, note, w + 30, 20, '', 'start', 1.3); });
   const x = n * (w + gap) + 10, h = 480 / d.rules.length, room = 1440 - x; d.rules.forEach(([kind, name, note], i) => { const y = i * h; rule(g, i ? 'thin' : 'thick', x, y + 1, 1440, y + 1); if (kind === 'read') { rule(g, 'thick', x + 4, y + 52, x + 110, y + 52); rule(g, 'thick', x + 4, y + 72, x + 80, y + 72); } else slab(g, kind, x + 2, y + 34, 112, 50); say(g, x + 146, y + 60, name, 36, kind === 'press' ? 's b' : 'b', 'start', room - 146); para(g, x + 146, y + 100, note, room - 150, 24, '', 'start', 1.35); });
 });
 
-/* 전후 두 단추를 나란히 눌러 깊이를 견준다. above면 값과 이름, 나쁜 방향을 면 위에 적는다 */
-const pairs = (g, rows, d, k, top, tall, above = false) => { const n = rows.length, left = d.axis ? 104 : 0, cell = (1440 - left) / n; flat(g, 'clay', left, top, 1440 - left, tall); if (above) axis(g, 40, 36, top + tall - 40, d.axis, 28, true); else axis(g, 40, top + 4, tall - 8, d.axis, 28); if (left && d.step > 0) for (let v = 0, q = d.step; v * k < tall - 20 && v <= q * 40; v += q * Math.max(1, Math.ceil(44 / (q * k)))) say(g, left - 8, top + v * k + 7, won(v) + (d.unit || ''), 18, 'b m', 'end', 48); rows.forEach(({ name, a, b, da, db, note, hot }, i) => { const x = left + i * cell + 10, w = (cell - 44) / 2; [[a, da, 'shade', d.old], [b, db, 'press', d.now]].forEach(([t, v, look, who], j) => { const at = x + j * (w + 8); if (!has(v)) { say(g, at + w / 2, top + 30, DATA.none, snug(DATA.none, w, 18), 'm', 'middle'); return; } well(g, at, top, w, v * k, look); const y = above ? top - 90 : top + Math.max(0, v) * k; say(g, at + w / 2, y + 52, t, snug(t, w - 4, 28), 'b', 'middle'); if (has(v) && n <= 6) say(g, at + w / 2, y + 78, who, snug(who, w - 4, 17), '', 'middle'); });
-  const long = note && wide(note, 18) > cell - 20; if (above) { const z = snug(name, cell - 24 - (note ? wide(note, 18) + 12 : 0), 24); say(g, x, top - 78, name, z, hot ? 's b' : 'b'); if (note) say(g, x + cell - 24, top - 78, note, 18, '', 'end'); return; } say(g, x, top - (long ? 62 : 44), name, snug(name, cell - 20, 24), hot ? 's b' : 'b'); if (note) para(g, x, top - (long ? 36 : 16), note, cell - 20, long ? 16 : 18, '', 'start', 1.3); }); };
+/* 전후 두 단추를 나란히 눌러 깊이를 견준다 */
+const pairs = (g, rows, d, k, top, tall) => { const n = rows.length, left = d.axis ? 104 : 0, cell = (1440 - left) / n; flat(g, 'clay', left, top, 1440 - left, tall); axis(g, 40, top + 4, tall - 8, d.axis, 28); if (left && d.step > 0) for (let v = 0, q = d.step; v * k < tall - 20 && v <= q * 40; v += q * Math.max(1, Math.ceil(44 / (q * k)))) say(g, left - 8, top + v * k + 7, won(v) + (d.unit || ''), 20, 'b m', 'end', 48); rows.forEach(({ name, a, b, da, db, note, hot }, i) => { const x = left + i * cell + 10, w = (cell - 44) / 2; [[a, da, 'shade', d.old], [b, db, 'press', d.now]].forEach(([t, v, look, who], j) => { const at = x + j * (w + 8); if (!has(v)) { say(g, at + w / 2, top + 30, DATA.none, snug(DATA.none, w, 20), 'm', 'middle'); return; } well(g, at, top, w, v * k, look); const y = top + Math.max(0, v) * k; say(g, at + w / 2, y + 54, t, snug(t, w - 4, 34), look === 'press' ? 's b' : 'b', 'middle'); if (has(v) && n <= 6) say(g, at + w / 2, y + 82, who, snug(who, w - 4, 20), '', 'middle'); });
+  const long = note && wide(note, 20) > cell - 20; say(g, x, top - (long ? 62 : 44), name, snug(name, cell - 20, 24), hot ? 's b' : 'b'); if (note) para(g, x, top - (long ? 36 : 16), note, cell - 20, 20, '', 'start', 1.3); }); };
 
 draw('f-tasks', 'tasks', d => d.rows.map(r => `${r[0]} ${d.old} ${amt(r[1], d.unit)}, ${d.now} ${amt(r[2], d.unit)}`).join(SEP), (g, d) => {
-  const max = Math.max(...d.rows.flatMap(r => [r[1] || 0, r[2] || 0]), .001), top = 160, k = 330 / max;
-  pairs(g, d.rows.map(([name, a, b]) => ({ name, a: won(a) + d.unit, b: won(b) + d.unit, da: a, db: b, note: has(a) && has(b) ? (a === b ? DATA.same : `${minus(+(b - a).toFixed(6))}${d.diff}`) : '', hot: name === d.key })), d, k, top, 410, true);
+  /* 구멍 하나에 단추 하나. 회색 단추는 예전에 눌려 있던 자리, 보라 단추는 지금 자리다. 깊이는 단추 윗면으로 재고, 용수철이 그 사이를 민다 */
+  const n = d.rows.length, left = d.axis ? 116 : 0, cell = (1440 - left) / n, w = Math.min(230, cell - 34), top = 92, tall = 488, cap = 46, max = Math.max(...d.rows.flatMap(r => [r[1] || 0, r[2] || 0]), .001), k = (tall - cap - 34) / max;
+  flat(g, 'clay', left, top, 1440 - left, tall); axis(g, 40, top + 4, tall - 8, d.axis, 26);
+  if (left && d.step > 0) for (let v = 0, q = d.step; v * k < tall - 20 && v <= q * 40; v += q * Math.max(1, Math.ceil(44 / (q * k)))) say(g, left - 10, top + v * k + 7, won(v) + (d.unit || ''), 20, 'b m', 'end', 56);
+  d.rows.forEach(([name, a, b], i) => {
+    const x = left + i * cell + (cell - w) / 2, c = x + w / 2, A = has(a) ? Math.max(0, a) * k : null, B = has(b) ? Math.max(0, b) * k : null, deep = Math.max(A ?? 0, B ?? 0), hot = name === d.key;
+    say(g, x, 28, name, snug(name, w, 26), hot ? 's b' : 'b'); say(g, x, 62, has(a) && has(b) ? (a === b ? DATA.same : `${minus(+(b - a).toFixed(6))}${d.diff}`) : '', 22, hot ? 's b' : '');
+    const lid = (y, look, text, tone) => { flat(g, look, x, y, w, cap, 8); if (look === 'press') { flat(g, 'edge', x, y + cap - 7, w, 7, 3); } if (text) say(g, c, y + 28, text, snug(text, w - 16, 21), tone, 'middle'); };
+    if (A === null && B === null) { say(g, c, top + 40, DATA.none, 20, 'm', 'middle'); return; }
+    flat(g, 'paper', x, top - 2, w, deep + cap + 2); flat(g, 'shade', x, top, 5, deep + cap); /* 구멍과 왼쪽 그늘 */
+    const low = `${d.old} ${amt(a, d.unit)}`, now = `${d.now} ${amt(b, d.unit)}`, room = A === null || B === null ? 0 : A - B - cap;
+    if (room >= 14) { const turns = Math.max(1, Math.round(room / 26)), h = room / turns; for (const at of [c - w * .27, c + w * .27]) put(g, 'path', { class: 'coil', d: `M${at - 20} ${r1(top + B + cap)}` + [...Array(turns)].map((_, j) => `L${at + 20} ${r1(top + B + cap + h * (j + .5))}L${at - 20} ${r1(top + B + cap + h * (j + 1))}`).join('') }); }
+    if (A !== null && (B === null || room >= -4)) lid(top + A, 'shade', low, 'b');
+    if (B !== null) lid(top + B, 'press', now, 'w b');
+    /* 두 단추가 겹치면 예전 자리는 점선으로 긋고 값은 구멍 아래에 적는다 */
+    if (A !== null && B !== null && room < -4) { const met = A >= B && A <= B + cap; for (const [p, q] of met ? [[x, x + 20], [x + w - 20, x + w]] : [[x, x + w]]) rule(g, met ? 'mark' : 'cut', p, top + A, q, top + A); say(g, c, top + deep + cap + 26, low, snug(low, w, 20), 'b', 'middle'); }
+    if (A === null) say(g, c, top + deep + cap + 26, low, snug(low, w, 20), 'm', 'middle'); if (B === null) say(g, c, top + deep + cap + 26, now, snug(now, w, 20), 'm', 'middle');
+  });
 });
 
 draw('f-pilot', 'pilot', d => d.rows.map(r => `${r[0]} ${d.old} ${amt(r[2], r[1])}, ${d.now} ${amt(r[3], r[1])}`).join(' / '), (g, d) => {
@@ -298,21 +329,26 @@ draw('f-pilot', 'pilot', d => d.rows.map(r => `${r[0]} ${d.old} ${amt(r[2], r[1]
 });
 
 draw('f-daily', 'daily', d => d.rows.map(r => `${r[0]} ${amt(r[1], d.unit)}`).join(SEP) + (has(d.limit) ? `, ${d.line} ${won(d.limit)}${d.unit}` : ''), (g, d) => {
-  /* 바닥이 0이고 막대가 위로 선다. 값이 줄면 막대도 낮아진다. 값 글자는 막대 위에 두고 기준선이 지나면 막대 안으로 옮긴다 */
-  const n = d.rows.length, W = 980, cell = W / n, max = Math.max(d.limit || 0, ...d.rows.map(r => r[1] || 0), .001), top = 20, base = 530, k = 420 / max, every = Math.ceil(n / 14), whole = d.rows.every(r => !has(r[1]) || Number.isInteger(r[1])), bar = has(d.limit) ? base - Math.max(0, d.limit) * k : null;
-  flat(g, 'clay', 0, top, W, base - top);
-  d.rows.forEach(([day, v], i) => { const x = i * cell, over = has(v) && has(d.limit) && (d.floor ? v < d.limit : v > d.limit), b = Math.min(64, cell * .72), h = Math.max(0, v || 0) * k; if (has(v)) { flat(g, 'shade', x + (cell - b) / 2 + 4, base - h + 4, b, Math.max(0, h - 4)); flat(g, over ? 'edge' : 'press', x + (cell - b) / 2, base - h, b, h); } });
-  rule(g, 'thick', 0, base, W, base); if (bar !== null) rule(g, 'cut', 0, bar, W, bar);
-  d.rows.forEach(([day, v], i) => { const x = i * cell + cell / 2; if (i % every) return; say(g, x, base + 30, day, 17, 'm', 'middle', cell * every - 4); if (!has(v)) { if (n <= 12) say(g, x, base - 16, DATA.none, 16, 'm', 'middle'); return; } const y = base - Math.max(0, v) * k - 12, hit = bar !== null && Math.abs(y - 7 - bar) < 17; say(g, x, hit ? Math.max(bar, y + 12) + 28 : y, whole ? won(v) : r1(v) === v ? v.toFixed(1) : won(v), snug('00.0', cell * every - 6, 20), hit && Math.max(0, v) * k > 60 ? 'w b' : 'b', 'middle'); });
-  if (bar !== null) say(g, 10, bar - 14 - Math.max(0, ...d.rows.map(([, v], i) => i * cell < broad(`${d.line} ${won(d.limit)}${d.unit}`, 24) + 20 && has(v) && v * k > d.limit * k - 40 ? v * k - d.limit * k + 34 : 0)), `${d.line} ${won(d.limit)}${d.unit}`, 24, 'b', 'start', W - 20);
+  /* 하루가 구멍 하나다. 단추 윗면의 깊이가 값이고 위 끝이 0이다. 기준보다 깊은 곳은 짙은 바닥으로 칠해, 단추가 거기까지 눌리면 기준을 넘은 날이다 */
+  const n = d.rows.length, left = d.axis ? 104 : 0, W = 980, cell = (W - left) / n, top = 40, tall = 520, b = Math.min(64, cell * .84), cap = Math.min(46, Math.max(16, b * .72)), max = Math.max(d.limit || 0, ...d.rows.map(r => r[1] || 0), .001), k = (tall - cap - 62) / max, every = Math.ceil(n / 14), digits = Math.max(0, ...d.rows.filter(r => has(r[1])).map(r => (String(r[1]).split('.')[1] || '').length)), fine = v => won(v).includes('.') || !digits ? won(v) : v.toFixed(digits), bar = has(d.limit) ? top + Math.max(0, d.limit) * k : null;
+  flat(g, 'clay', left, top, W - left, tall); if (bar !== null && !d.floor) flat(g, 'deep', left, bar, W - left, top + tall - bar);
+  axis(g, 40, top + 4, tall - 8, d.axis, 26); if (left && d.step > 0) for (let v = 0, q = d.step; v * k < tall - 20 && v <= q * 40; v += q * Math.max(1, Math.ceil(44 / (q * k)))) say(g, left - 8, top + v * k + 7, won(v) + (d.unit || ''), 20, 'b m', 'end', 48);
+  if (bar !== null) rule(g, 'cut', left, bar, W, bar);
+  d.rows.forEach(([day, v], i) => {
+    const x = left + i * cell + (cell - b) / 2, c = x + b / 2, y = top + Math.max(0, v || 0) * k, show = !(i % every), over = has(v) && has(d.limit) && (d.floor ? v < d.limit : v > d.limit); if (show) say(g, c, 24, day, 20, 'm', 'middle', cell * every - 4);
+    if (!has(v)) { if (show) say(g, c, top + 32, DATA.none, snug(DATA.none, cell * every - 6, 18), 'm', 'middle'); return; }
+    flat(g, 'paper', x, top - 2, b, y - top + cap + 2); flat(g, 'shade', x, top, Math.min(5, b * .12), y - top + cap); flat(g, over ? 'edge' : 'press', x, y, b, cap, Math.min(8, b * .2)); if (!over) flat(g, 'edge', x, y + cap - 7, b, 7, 3);
+    /* 단추가 좁으면 값을 구멍 안, 단추 바로 위에 적는다 */
+    if (b >= 46) say(g, c, y + 27, fine(v), snug(fine(v), b - 8, 22), 'w b', 'middle'); else if (show) say(g, c, y - 10 < top + 18 ? y + cap + 22 : y - 10, fine(v), snug(fine(v), cell * every - 6, 20), 'b', 'middle'); });
+  if (bar !== null) say(g, left + 14, !d.floor && d.rows.every(r => !(r[1] > d.limit)) ? bar + 36 : top + tall - 18, `${d.line} ${won(d.limit)}${d.unit}`, 24, 'b', 'start', W - left - 28);
   const h = 550 / d.facts.length; d.facts.forEach(([a, b], i) => { const y = i * h; rule(g, i ? 'thin' : 'thick', 1040, y + 2, 1440, y + 2); say(g, 1040, y + 58, a, snug(a, 400, 30), 'b'); para(g, 1040, y + 96, b, 390, 21); });
 });
 
 draw('f-plan', 'plan', d => d.rows.map(r => `${r[0]} ${span(r, d.unit)}`).join(SEP), (g, raw) => {
   const d = { ...raw, weeks: Math.ceil(Math.max(raw.weeks > 0 ? raw.weeks : 1, ...raw.rows.map(r => r[2] || 0))) };
   const n = d.rows.length, x0 = 480, k = 960 / d.weeks, top = 60, h = 510 / n, every = Math.ceil(d.weeks / 20); if (d.now >= 1 && d.now <= d.weeks) { flat(g, 'clay', x0 + (d.now - 1) * k, 0, k, 575, 8); }
-  for (let i = 0; i < d.weeks; i++) if (!(i % every)) say(g, x0 + (i + .5) * k, 34, String(i + 1) + (i ? '' : d.unit), 19, i + 1 === d.now ? 'b' : 'm', 'middle'); rule(g, 'thick', 0, top - 8, 1440, top - 8);
-  d.rows.forEach(([name, from, to, note], i) => { const y = top + i * h, c = y + h / 2, b = Math.min(40, h - 14); if (i) rule(g, 'thin', 0, y - 4, 1440, y - 4); const known = has(from) && has(to), live = known && has(d.now) && d.now >= from && d.now <= to; say(g, 0, c - (h > 60 ? 6 : -6), name, snug(name, h > 60 ? 440 : 200, 24), live ? 's b' : 'b'); say(g, h > 60 ? 0 : 215, c + (h > 60 ? 24 : 6), note, snug(note, h > 60 ? 450 : 255, 19), 'm'); if (!known) say(g, x0 + 5, c + 6, has(from) ? speak('begins', { a: from + d.unit, none: DATA.none }) : has(to) ? speak('ends', { b: to + d.unit, none: DATA.none }) : DATA.none, 18, 'm'); else for (let w = from; w < Math.min(to, d.weeks) + 1 - 1e-6; w++) slab(g, has(d.now) && w < d.now ? 'input' : 'press', x0 + (w - 1) * k + 5, c - b / 2 - 4, k * Math.min(1, to + 1 - w) - 10, b); });
+  for (let i = 0; i < d.weeks; i++) if (!(i % every)) say(g, x0 + (i + .5) * k, 34, String(i + 1) + (i ? '' : d.unit), 20, i + 1 === d.now ? 'b' : 'm', 'middle'); rule(g, 'thick', 0, top - 8, 1440, top - 8);
+  d.rows.forEach(([name, from, to, note], i) => { const y = top + i * h, c = y + h / 2, b = Math.min(40, h - 14); if (i) rule(g, 'thin', 0, y - 4, 1440, y - 4); const known = has(from) && has(to), live = known && has(d.now) && d.now >= from && d.now <= to; say(g, 0, c - (h > 60 ? 6 : -6), name, snug(name, h > 60 ? 440 : 200, 24), live ? 's b' : 'b'); say(g, h > 60 ? 0 : 215, c + (h > 60 ? 24 : 6), note, snug(note, h > 60 ? 450 : 255, 20), 'm'); if (!known) say(g, x0 + 5, c + 6, has(from) ? speak('begins', { a: from + d.unit, none: DATA.none }) : has(to) ? speak('ends', { b: to + d.unit, none: DATA.none }) : DATA.none, 20, 'm'); else for (let w = from; w < Math.min(to, d.weeks) + 1 - 1e-6; w++) slab(g, has(d.now) && w < d.now ? 'input' : 'press', x0 + (w - 1) * k + 5, c - b / 2 - 4, k * Math.min(1, to + 1 - w) - 10, b); });
 });
 
 draw('f-ask', 'ask', d => `${d.button.join(SEP)}. ` + d.rows.map(r => `${r[0]}: ${r[1]}`).join(SEP), (g, d) => {
@@ -665,8 +701,36 @@ if (document.fonts) document.fonts.ready.then(() => { jobs.forEach(job => show(.
   }
   W.addEventListener('load', function () { setTimeout(name, 0); });
   /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  /* 두 줄이 된 제목은 줄이기 전에 먼저 위의 빈 곳으로 올린다. 위에 다른 글자가 있으면 거기까지만 올린다. */
+  function lift(s, h, S, first) {
+    if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+    var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+      r.selectNodeContents(w.currentNode);
+      var b = r.getBoundingClientRect();
+      if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+    }
+    var up = Math.min(box(h).top - top, S.width * 0.024);
+    if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+  }
+  function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+  /* 두 줄 제목에 밀린 부제나 제목 자신이 다른 글자와 겹치는지 본다. */
+  function hits(s, h) {
+    var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+    if (u && u.textContent.trim()) a.push(box(u));
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+    }
+    return false;
+  }
+  function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
   function fitTitles() {
-    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    var low = 1, all = [];
     slides().forEach(function (s) {
       if (s.hasAttribute('data-hd-skip')) return;
       var h = s.querySelector('[data-hd="title"]');
@@ -675,21 +739,30 @@ if (document.fonts) document.fonts.ready.then(() => { jobs.forEach(job => show(.
         return e && e.getClientRects().length && e.textContent.trim();
       })[0];
       var S = s.getBoundingClientRect(), W = S.width;
-      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      ['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
       var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
       function bad() {
         var b = box(h);
         if (b.right > S.right - pad + 2) return true;
+        if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+        if (b.height > first.height * 1.5 && hits(s, h)) return true;
         return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
       }
       if (!bad()) return;
       var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
       h.style.whiteSpace = 'normal';
       h.style.lineHeight = '1.2';
+      h.style.setProperty('text-wrap', 'balance');
       h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      if (bad()) h.style.lineHeight = '1.14';
+      if (bad()) lift(s, h, S, first);
       while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (k < 1) low = Math.min(low, k);
     });
+    /* 한 장이라도 줄었으면 크기가 같던 본문 제목을 모두 같은 크기로 맞춘다. */
+    if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
   }
   function tidy() { try { fitTitles(); name(); } catch (e) {} }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

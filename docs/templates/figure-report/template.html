@@ -16,7 +16,7 @@ body { background: var(--mist); color: var(--ink); font-family: var(--sans); fon
 .room .unit { position: absolute; left: 5cqw; top: 14.2cqh; font-size: 1.5cqw; font-weight: 700; line-height: 1.25; white-space: nowrap; }
 .floor { position: absolute; left: 5cqw; top: 22.9cqh; width: 90cqw; height: 66.9cqh; }
 .floor > svg, .whole { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.src { position: absolute; left: 5cqw; right: 18cqw; bottom: 3.6cqh; font-size: 0.9cqw; line-height: 1.4; color: var(--mute); }
+.src { position: absolute; left: 5cqw; right: 18cqw; bottom: 3.6cqh; font-size: 1.0625cqw; line-height: 1.4; color: var(--mute); }
 svg text { font-family: var(--sans); fill: var(--ink); letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
 svg .mute { fill: var(--mute); }
 svg .red { fill: var(--red); }
@@ -25,10 +25,25 @@ svg .pale { fill: var(--silk); }
 .front .top { position: absolute; left: 5cqw; right: 5cqw; top: 6cqh; display: grid; grid-template-columns: 1fr 33cqw; column-gap: 3cqw; }
 .front h1 { font-size: 5.6cqw; font-weight: 900; line-height: 1.1; letter-spacing: -0.05em; }
 .front .claim { padding-top: 0.6cqh; font-size: 1.75cqw; font-weight: 700; line-height: 1.45; }
-.front .firm { margin-top: 1.6cqh; font-size: 1.15cqw; font-weight: 700; }
+.front .firm { margin-top: 1.4cqh; font-size: 1.25cqw; font-weight: 700; }
 @media print { .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1; visibility: visible; container-type: size; break-after: page; } .slide:last-child { break-after: auto; } }
 </style>
 <style id="sl-169">
+  /* 긴 제목은 옆으로 밀지 않고 두 줄로 접는다(fitTitles). */
+  [data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+  /* 한자와 가나는 한글 자간을 쓰면 빽빽하다. */
+  :root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+  /* 휴대전화를 세로로 들고 열면 돌려 보라고 한 번 알린다. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+    html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+    html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+    html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+  }
+  @keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @media print { html::after { display: none !important; } }
+  /* 여러 줄 글의 끝줄에 한 낱말만 남지 않게 한다. */
+  .sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
   /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
@@ -118,12 +133,12 @@ window.slWord = (function () {
   <div class="top"><h1>반려동물 헬스케어<br>시장 전망 2030</h1><div><p class="claim">시장은 3.6조 원에서 6.4조 원으로 커질 전망이며, 보험과 디지털이 가장 빠르게 늘어남</p><p class="firm">새솔산업연구원 · 2026년 11월</p></div></div>
 </section>
 <section class="slide room" data-id="summary">
-  <h2 data-hd="title">2030년까지 늘어날 2.8조 원의 최대 38%가 보험과 디지털에서 나옴</h2><p class="unit" data-hd="sub">부문별 시장 증가액(조 원, 2025~2030년 전망, 폭의 높이 = 증가액). 겹친 금액을 빼면 38%가 24%로 낮아짐</p>
-  <div class="floor" data-hd="body"><svg id="summary-screen" viewBox="0 0 1440 602" role="img" aria-label="증가액은 진료 1.10조, 보험 0.71조, 처방식 0.63조, 디지털 0.36조 원"></svg></div>
-  <p class="src">주: 보험금으로 낸 진료비는 진료와 보험 양쪽에 잡혀 금액이 겹침. 출처: 새솔산업연구원 시장 모형(2026년 11월)</p>
+  <h2 data-hd="title">펫보험이 0.71조 원 늘어 진료 다음으로 크게 늘어날 전망임</h2><p class="unit" data-hd="sub">2030년까지 늘어날 2.8조 원의 부문별 금액(조 원, 2025~2030년 전망, 가운데 눈금 = 금액, 겹친 금액 포함)</p>
+  <div class="floor" data-hd="body"><svg id="summary-screen" viewBox="0 0 1440 602" role="img" aria-label="증가액은 진료 1.10조 원, 보험 0.71조 원, 처방식 0.63조 원, 디지털 0.36조 원"></svg></div>
+  <p class="src">주: 보험금으로 낸 진료비는 진료와 보험 양쪽에 잡힘. 겹친 금액을 빼면 보험과 디지털의 몫은 38%에서 24%로 낮아짐. 출처: 새솔산업연구원 시장 모형(2026년 11월)</p>
 </section>
 <section class="slide room" data-id="market">
-  <h2 data-hd="title">시장은 2025년 3.6조 원에서 2030년 6.4조 원으로 커질 전망임</h2><p class="unit" data-hd="sub">반려동물 헬스케어 시장 규모(조 원, 폭 가운데 눈금의 높이 = 규모, 점선 = 전망)</p>
+  <h2 data-hd="title">시장은 2025년 3.6조 원에서 2030년 6.4조 원으로 커질 전망임</h2><p class="unit" data-hd="sub">반려동물 헬스케어 시장 규모(조 원, 가운데 눈금 = 규모, 점선 = 전망)</p>
   <div class="floor" data-hd="body"><svg id="market-screen" viewBox="0 0 1440 602" role="img" aria-label="2021년 2.1조 원, 2025년 3.6조 원, 2030년 6.4조 원 전망"></svg></div>
   <p class="src">주: 2025년까지는 소비자 지출 추정이고 2026년부터 전망임. 물가 상승을 포함함. 출처: 새솔산업연구원 시장 모형(2026년 11월)</p>
 </section>
@@ -133,13 +148,13 @@ window.slWord = (function () {
   <p class="src">주: 2030년은 전망임. 출처: 새솔산업연구원 시장 모형(2026년 11월)</p>
 </section>
 <section class="slide room" data-id="age">
-  <h2 data-hd="title">11세가 넘으면 한 해 진료비가 어릴 때의 3.3배로 늘어남</h2><p class="unit" data-hd="sub">반려견 나이별 연간 진료비와 큰 항목 둘(만 원, 2025년, 폭의 높이 = 진료비)</p>
-  <div class="floor" data-hd="body"><svg id="age-screen" viewBox="0 0 1440 602" role="img" aria-label="연간 진료비는 0~2세 38만, 3~6세 41만, 7~10세 74만, 11세 이상 127만 원"></svg></div>
+  <h2 data-hd="title">11세가 넘으면 한 해 진료비가 어릴 때의 3.3배로 늘어남</h2><p class="unit" data-hd="sub">반려견 나이별 연간 진료비와 큰 항목 둘(만 원, 2025년, 가운데 눈금 = 진료비)</p>
+  <div class="floor" data-hd="body"><svg id="age-screen" viewBox="0 0 1440 602" role="img" aria-label="연간 진료비는 0~2세 38만 원, 3~6세 41만 원, 7~10세 74만 원, 11세 이상 127만 원"></svg></div>
   <p class="src">주: 진료를 한 번이라도 받은 반려견의 평균임. 출처: 새솔산업연구원 보호자 조사(2026년 8월, 2,400가구)</p>
 </section>
 <section class="slide room" data-id="change">
-  <h2 data-hd="title">보험료와 만성질환 지출이 늘고 예방 진료는 줄어듦</h2><p class="unit" data-hd="sub">보호자 한 가구의 연간 지출 변화(만 원, 2023~2025년, 위로 펴면 증가, 아래로 펴면 감소)</p>
-  <div class="floor" data-hd="body"><svg id="change-screen" viewBox="0 0 1440 602" role="img" aria-label="보험료 9만, 만성질환 8만, 처방식 5만, 건강 앱 2만 원 늘고 예방 진료 3만, 용품 6만 원 줄어듦"></svg></div>
+  <h2 data-hd="title">보험료와 만성질환 지출이 늘고 예방 진료는 줄어듦</h2><p class="unit" data-hd="sub">보호자 한 가구의 연간 지출 변화(만 원, 2023~2025년, 가운데 눈금 = 변화, 위는 증가, 아래는 감소)</p>
+  <div class="floor" data-hd="body"><svg id="change-screen" viewBox="0 0 1440 602" role="img" aria-label="보험료 9만 원, 만성질환 8만 원, 처방식 5만 원, 건강 앱 2만 원 늘고 예방 진료 3만 원, 용품 6만 원 줄어듦"></svg></div>
   <p class="src">출처: 새솔산업연구원 보호자 조사(2024년 8월, 2026년 8월, 각 2,400가구)</p>
 </section>
 <section class="slide room" data-id="insure">
@@ -149,16 +164,16 @@ window.slWord = (function () {
 </section>
 <section class="slide room" data-id="price">
   <h2 data-hd="title">같은 스케일링도 병원에 따라 2.4배까지 차이가 남</h2><p class="unit" data-hd="sub">진료 항목별 최저, 중앙, 최고 가격(만 원, 2026년 8월, 폭의 높이 = 최저 가격의 몇 배)</p>
-  <div class="floor" data-hd="body"><svg id="price-screen" viewBox="0 0 1440 602" role="img" aria-label="스케일링은 최저 15만, 중앙 24만, 최고 36만 원으로 2.4배 차이"></svg></div>
+  <div class="floor" data-hd="body"><svg id="price-screen" viewBox="0 0 1440 602" role="img" aria-label="스케일링은 최저 15만 원, 중앙 24만 원, 최고 36만 원으로 2.4배 차이"></svg></div>
   <p class="src">주: 중형견 기준임. 모든 항목의 최저 가격을 같은 높이로 둠. 출처: 새솔산업연구원 동물병원 가격 조사(2026년 8월, 180곳)</p>
 </section>
 <section class="slide room" data-id="cases">
-  <h2 data-hd="title">보험 가입이 더디면 2030년 시장은 5.6조 원에 머물 전망임</h2><p class="unit" data-hd="sub">세 가지 경우의 2030년 시장 규모(조 원, 전망, 폭의 높이 = 규모)</p>
-  <div class="floor" data-hd="body"><svg id="cases-screen" viewBox="0 0 1440 602" role="img" aria-label="더딘 경우 5.6조, 기준 6.4조, 빠른 경우 7.3조 원"></svg></div>
+  <h2 data-hd="title">보험 가입이 더디면 2030년 시장은 5.6조 원에 머물 전망임</h2><p class="unit" data-hd="sub">세 가지 경우의 2030년 시장 규모(조 원, 전망, 가운데 눈금 = 규모)</p>
+  <div class="floor" data-hd="body"><svg id="cases-screen" viewBox="0 0 1440 602" role="img" aria-label="더딘 경우 5.6조 원, 기준 6.4조 원, 빠른 경우 7.3조 원"></svg></div>
   <p class="src">주: 세 경우 모두 반려동물 수는 860만 마리로 같게 봄. 출처: 새솔산업연구원 시장 모형(2026년 11월)</p>
 </section>
 <section class="slide room" data-id="next">
-  <h2 data-hd="title">2027년 3월까지 보험사 두 곳과 청구 서식을 맞추고 세 제안을 시작함</h2><p class="unit" data-hd="sub">제안과 첫 행동, 시작 시점(2027년, 네 폭 = 네 분기)</p>
+  <h2 data-hd="title">동물병원은 2027년 3월까지 보험사 두 곳과 청구 서식을 맞춰야 함</h2><p class="unit" data-hd="sub">제안과 첫 행동, 시작 시점(2027년, 네 폭 = 네 분기)</p>
   <div class="floor" data-hd="body"><svg id="next-screen" viewBox="0 0 1440 602" role="img" aria-label="1분기 보험 연계 진료, 2분기 노령견 관리, 3분기 가격 공개"></svg></div>
   <p class="src">출처: 새솔산업연구원(2026년 11월)</p>
 </section>
@@ -188,7 +203,7 @@ window.slWord = (function () {
    색 이름은 blue, red, pine, green 네 가지다. */
 const DATA = {
   /* 그림 안에 코드가 적는 말. 다른 언어로 만들 때 여기를 함께 바꾼다 */
-  words: { pre: '$£€¥', sep: ', ', none: '자료 없음', same: '같음', skip: '(빈 칸 제외)', part: '증가액의 {p}', lost: '빈 부문: {list}', versus: '{b}보다 {v}', starts: '{who}, {when} 시작' },
+  words: { pre: '$£€¥', sep: ', ', none: '자료 없음', same: '같음', skip: '(빈 칸 제외)', part: '증가액의 {p}', lost: '빈 부문: {list}', versus: '{b}보다 {v}', times: '{b}의 {v}배', starts: '{who}, {when} 시작' },
   /* 표지와 market 장이 함께 쓴다. forecast는 전망이 시작되는 차례(0부터)이고, 전망이 없으면 null이다 */
   market: { unit: '조 원', names: ['2021', '2022', '2023', '2024', '2025', '2026', '2027', '2028', '2029', '2030'], values: [2.1, 2.4, 2.8, 3.2, 3.6, 4.1, 4.6, 5.2, 5.8, 6.4], forecast: 5, marks: [4, 9], caption: '폭의 높이 = 시장 규모(조 원), 2026년부터 전망',
     notes: [[0, 4, '연평균 14.4% 증가'], [4, 9, '연평균 12.2% 증가 전망']] },
@@ -197,10 +212,10 @@ const DATA = {
   age: { unit: '만 원', key: 3, rows: [['0~2세', 38, [['예방·검진', 18], ['소화기', 7]]], ['3~6세', 41, [['예방·검진', 12], ['피부·귀', 9]]], ['7~10세', 74, [['종양·만성', 15], ['관절', 14]]], ['11세 이상', 127, [['종양·만성', 42], ['관절', 27]]]], restName: '그 밖',
     /* 항목마다 색이 하나다. 어느 나이대에 나와도 같은 색을 쓰고, 여기 적은 순서대로 아래부터 쌓는다. 적지 않은 항목은 옅은 회녹색으로 칠한다 */
     colors: { '종양·만성': 'var(--red)', '관절': '#E58D78', '예방·검진': '#8FB0A8', '소화기': '#DDBF78', '피부·귀': '#B9C4DE' } },
-  change: { unit: '만 원', rows: [['보험료', 9], ['만성질환 진료', 8], ['처방식', 5], ['건강 앱', 2], ['예방 진료', -3], ['용품', -6]], same: '같음', total: '한 가구 합계', says: ['늘어난 돈은 24만 원이고 그중 9만 원이 보험료임', '예방 진료가 줄면 병을 늦게 찾을 수 있어 확인이 필요함'] },
+  change: { unit: '만 원', rows: [['보험료', 9], ['만성질환 진료', 8], ['처방식', 5], ['건강 앱', 2], ['예방 진료', -3], ['용품', -6]], same: '같음', total: '한 가구 합계', says: ['늘어난 돈은 24만 원이고 그중 9만\u00a0원이 보험료임', '예방 진료가 줄면 병을 늦게 찾을 수 있어 확인이 필요함'] },
   insure: { unit: '%', rows: [['2025년', 10.4, '820만 마리 중 85만 마리'], ['2030년 전망', 23.3, '860만 마리 중 200만 마리']], color: 'red', restName: '가입하지 않음', says: ['가입하지 않은 까닭', [['보험료가 부담됨', 41], ['보장 범위를 모름', 33], ['필요를 못 느낌', 26]], '%'] },
   price: { unit: '만 원', labels: ['최저', '중앙', '최고'], key: 2, times: '배', rows: [['예방접종', [3.5, 4.5, 6]], ['혈액검사', [6, 9, 13]], ['스케일링', [15, 24, 36]], ['피부 진료', [4, 6, 9]], ['중성화', [18, 27, 40]], ['MRI', [55, 80, 120]]] },
-  cases: { unit: '조 원', key: 0, rows: [['보험 가입이 더딤', 5.6, [['보험 가입률', '16%'], ['디지털 이용률', '12%']]], ['기준', 6.4, [['보험 가입률', '23.3%'], ['디지털 이용률', '18%']]], ['보험 가입이 빠름', 7.3, [['보험 가입률', '30%'], ['디지털 이용률', '25%']]]], base: 1, now: ['2025년', 3.6], watch: ['먼저 볼 신호', '2027년 상반기 신규 가입이 월 2만 건을 밑돌면 더딘 경우로 바꿔 봄'] },
+  cases: { unit: '조 원', key: 0, rows: [['보험 가입이 더딤', 5.6, [['보험 가입률', '16.0%'], ['디지털 이용률', '12%']]], ['기준', 6.4, [['보험 가입률', '23.3%'], ['디지털 이용률', '18%']]], ['보험 가입이 빠름', 7.3, [['보험 가입률', '30.0%'], ['디지털 이용률', '25%']]]], base: 1, now: ['2025년', 3.6], watch: ['먼저 볼 신호', '2027년 상반기 신규 가입이 월\u00a02만\u00a0건을 밑돌면 더딘 경우로 봄'] },
   next: { start: '시작', periods: ['1분기', '2분기', '3분기', '4분기'], rows: [
     { at: 0, name: '보험 연계 진료', who: '동물병원', first: '보험사 두 곳과 청구 서식을 맞춤', color: 'red' },
     { at: 1, name: '노령견 만성질환 관리', who: '동물병원', first: '7세부터 검진 주기를 6개월로 줄임', color: 'blue' },
@@ -225,13 +240,15 @@ const pen = document.createElement('canvas').getContext('2d'), family = getCompu
 const jobs = [], paint = (key, id, fn) => { jobs.push([key, id, fn]); draw(key, id, fn); }, draw = (key, id, fn) => { const el = document.getElementById(id); if (!el || DATA[key] == null) return; try { el.innerHTML = fn(DATA[key]); } catch (e) { console.warn(id, e.message); } };
 /* 빈 값(null)은 0이 아니다. 폭을 세우지 않고 '자료 없음'으로 적으며, 짝이 되는 값이 비면 비율, 배수, 차이를 적지 않는다 */
 const NONE = speak('none'), has = v => v != null && v !== '' && Number.isFinite(+v), whole = list => list.length > 0 && list.every(has), total = list => { const got = list.filter(has); return got.length ? got.reduce((a, v) => a + +v, 0) : null; }, tall = (v, k) => (has(v) ? v * k : null);
-const num = (v, d = 6) => (!has(v) ? NONE : (+v).toLocaleString('ko-KR', { maximumFractionDigits: d }).replace('-', '−'));
+/* decs는 같은 그림이나 같은 항목 안에서 가장 긴 소수 자릿수. num의 셋째 값으로 넘기면 모두 그 자리까지 적는다 */
+const decs = list => Math.max(0, ...list.filter(has).map(v => (String(+(+v).toFixed(6)).split('.')[1] || '').length));
+const num = (v, d = 6, m = 0) => (!has(v) ? NONE : (+v).toLocaleString('ko-KR', { minimumFractionDigits: m, maximumFractionDigits: Math.max(d, m) }).replace('-', '−'));
 const signed = (v, zero = speak('same')) => (!has(v) ? NONE : v === 0 ? zero : (v > 0 ? '+' : '') + num(v));
 const put = (x, y, s, size = 18, weight = 500, side = 'start', cls = '', room = 0) => `<text x="${x}" y="${y}" text-anchor="${side}" class="${cls}" style="font-size:${snug(s, size, weight, room)}px;font-weight:${weight}">${frontUnit(s)}</text>`;
 const rule = (x1, y1, x2, y2, c = INK, w = 2, dash = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
 const fold = (str, max) => { const out = [''], g = glueOf(str || ''), k = rateOf(str || ''); wordsOf(str || '').forEach(q => { const t = out[out.length - 1]; if (t && (t + g + q).length * k > max) out.push(q); else out[out.length - 1] = t ? t + g + q : q; }); return out; };
 const lines = (x, y, str, max, size, gap, weight = 500, cls = '') => fold(str, max).map((t, i) => put(x, y + i * gap, t, size, weight, 'start', cls)).join('');
-const big = (x, y, v, u, full, side = 'start', cls = '', room = 0) => { const need = room && v !== NONE ? broad(v, full, 800) + 3 + broad(u, Math.max(17, full * 0.42), 700) : 0, size = need > room ? Math.max(20, full * room / need) : full; return v === NONE ? put(x, y, NONE, Math.min(26, size), 700, side) : put(x, y, `${v}<tspan style="font-size:${Math.max(17, size * 0.42)}px;font-weight:700" dx="3">${u}</tspan>`, size, 800, side, cls); };
+const big = (x, y, v, u, full, side = 'start', cls = '', room = 0) => { const need = room && v !== NONE ? broad(v, full, 800) + 3 + broad(u, Math.max(20, full * 0.42), 700) : 0, size = need > room ? Math.max(20, full * room / need) : full; return v === NONE ? put(x, y, NONE, Math.min(26, size), 700, side) : put(x, y, `${v}<tspan style="font-size:${Math.max(Math.min(20, size), size * 0.42)}px;font-weight:700" dx="3">${u}</tspan>`, size, 800, side, cls); };
 const top = a => Math.max(...a.filter(v => v != null).map(v => Math.abs(v)), 1e-9);
 /* 병풍 한 폭. 바닥선 y에서 h만큼 세운다. 접힌 각은 위아래를 같은 만큼 어슷하게 밀 뿐이라
    폭 안 어디서 재도 세로 길이가 h다. up이면 오른쪽이 뒤로 간다. h가 음수면 아래로 펼친다 */
@@ -243,6 +260,8 @@ function leaf(x, y, w, h, up, o = {}) {
   if (!up && !o.dash && !o.flat) s += `<path d="${p}" fill="#231A1C" fill-opacity=".09"/>`;
   return s;
 }
+/* 윗변이 비스듬하므로 폭 가운데의 짧은 눈금이 값을 읽는 높이다. 음수면 아랫변에 놓는다 */
+function notch(x, y, w, h, k = Math.min(16, w * 0.14)) { const c = x + w / 2, r = Math.min(18, w * 0.2), t = y - k / 2 - h; return Math.abs(h) > 6 ? rule(c - r, t, c + r, t, C.lac, 7) : ''; }
 /* 폭 안을 아래에서부터 몫만큼 칠한다. parts는 [[몫, 색]]이고 몫의 합이 h와 같은 자다 */
 function fillLeaf(x, y, w, k1, up, parts, skew) { const k = skew, a = up ? 0 : -k, b = up ? -k : 0; let at = 0, s = ''; parts.forEach(([v, c]) => { const h = v * k1; if (h > 0) s += `<path d="M${x} ${y + a - at}L${x + w} ${y + b - at}V${y + b - at - h}L${x} ${y + a - at - h}Z" fill="${c}"/>`; at += Math.max(0, h); }); return s; }
 /* 폭을 왼쪽부터 몫만큼 칠한 병풍 한 틀. 한 폭이 10%다 */
@@ -259,13 +278,13 @@ paint('market', 'cover-screen', d => {
   d.values.forEach((v, i) => { const x = 80 + i * cw, up = i % 2 === 0, key = d.marks.includes(i), h = has(v) ? Math.max(0, v * k) : null, sk = Math.min(16, cw * 0.14); s += leaf(x, 812, cw, h, up, { fill: i < dark ? (key ? C.red : C.silk) : (key ? C.blue : '#CFE3DC'), trim: 6 });
     if (v < 0) s += put(x + cw / 2, 790, num(v), Math.min(28, cw * 0.3), 800, 'middle');
     if (h > 80 && cw > 50) s += put(x + cw / 2, 812 - sk / 2 - h + 52, num(v), Math.min(40, cw * 1.35 / num(v).length), 800, 'middle', key ? 'pale' : '', cw - 8); s += n < 14 || i % 2 === 0 ? put(x + cw / 2, 852, d.names[i], Math.min(22, cw * 0.24), 700, 'middle', 'pale', cw - 4) : ''; });
-  return s + put(1520, 884, d.caption || '', 17, 600, 'end', 'pale');
+  return s + put(1520, 884, d.caption || '', 20, 600, 'end', 'pale');
 });
 
 /* 02 요약 */
 paint('summary', 'summary-screen', d => {
   const n = d.rows.length, cw = 900 / n, vals = d.rows.map(r => r[1]), neg = Math.max(0, ...vals.map(v => -v)), k = 400 / Math.max(neg + Math.max(0, ...vals), 1e-9), y0 = 500 - neg * k, sum = whole(vals) && !neg ? total(vals) : null; let s = '';
-  d.rows.forEach(([name, v, c], i) => { const key = d.key.includes(i), x = i * cw; s += leaf(x, y0, cw, tall(v, k), i % 2 === 0, { fill: key ? C[c] : C.silk }) + big(x + cw / 2, y0 - Math.max(0, v || 0) * k - 26, num(v), d.unit, key ? 46 : 34, 'middle', key && c === 'red' ? 'red' : '', cw - 8) + put(x + cw / 2, 540, name, 21, key ? 800 : 600, 'middle', '', cw - 8) + put(x + cw / 2, 570, sum > 0 ? speak('part', { p: num(v / sum * 100, 0) + '%' }) : '', 18, 500, 'middle', '', cw - 8); });
+  d.rows.forEach(([name, v, c], i) => { const key = d.key.includes(i), x = i * cw; s += leaf(x, y0, cw, tall(v, k), i % 2 === 0, { fill: key ? C[c] : C.silk }) + notch(x, y0, cw, (v || 0) * k) + big(x + cw / 2, y0 - Math.max(0, v || 0) * k - 26, num(v, 6, decs(vals)), d.unit, key ? 46 : 34, 'middle', key && c === 'red' ? 'red' : '', cw - 8) + put(x + cw / 2, 540, name, 21, key ? 800 : 600, 'middle', '', cw - 8) + put(x + cw / 2, 570, sum > 0 ? speak('part', { p: num(v / sum * 100, 0) + '%' }) : '', 20, 500, 'middle', '', cw - 8); });
   s += put(980, 24, d.sayTitle, 20, 800); const h = 560 / d.says.length; d.says.forEach((q, i) => { const y = 42 + i * h; s += rule(980, y, 1440, y, INK, i ? 1.5 : 3) + put(980, y + 60, q[0], 38, 800, 'start', '', 460) + lines(980, y + 98, q[1], 25, 20, 29, 600); });
   return s;
 });
@@ -274,7 +293,7 @@ paint('summary', 'summary-screen', d => {
 /* 접힌 폭은 윗변이 비스듬하다. 가운데의 짧은 눈금이 값을 읽는 높이다 */
 paint('market', 'market-screen', d => {
   const n = d.values.length, cw = 1440 / n, neg = Math.max(0, ...d.values.map(v => -v)), k = 400 / Math.max(neg + Math.max(0, ...d.values), 1e-9), y0 = 470 - neg * k, f = d.forecast == null ? n : d.forecast; let s = '';
-  d.values.forEach((v, i) => { const x = i * cw, key = d.marks.includes(i), up = i % 2 === 0, h = Math.max(0, v || 0) * k; s += leaf(x, y0, cw, tall(v, k), up, { fill: i >= f ? (key ? '#DCE1F5' : 'none') : key ? C.red : C.silk, dash: i >= f }) + (h > 6 ? rule(x + cw / 2 - Math.min(18, cw * 0.2), y0 - Math.min(16, cw * 0.14) / 2 - h, x + cw / 2 + Math.min(18, cw * 0.2), y0 - Math.min(16, cw * 0.14) / 2 - h, C.lac, 7) : '') + (key || n < 9 || i % 2 === 0 || cw > 90 ? (key ? big(x + cw / 2, y0 - h - 28, num(v), d.unit, Math.min(46, cw * 0.34), 'middle', i < f ? 'red' : '', cw * 1.5) : put(x + cw / 2, y0 - h - 26, num(v), has(v) ? Math.min(26, cw * 0.24) : 16, 700, 'middle', '', cw - 6)) : '') + (cw > 60 || i % 2 === 0 ? put(x + cw / 2, 504, d.names[i], Math.min(20, Math.max(16, cw * 0.2)), key ? 800 : 600, 'middle', '', cw - 6) : ''); });
+  d.values.forEach((v, i) => { const x = i * cw, key = d.marks.includes(i), up = i % 2 === 0, h = Math.max(0, v || 0) * k; s += leaf(x, y0, cw, tall(v, k), up, { fill: i >= f ? (key ? '#DCE1F5' : 'none') : key ? C.red : C.silk, dash: i >= f }) + notch(x, y0, cw, h) + (key || n < 9 || i % 2 === 0 || cw > 90 ? (key ? big(x + cw / 2, y0 - h - 28, num(v), d.unit, Math.min(46, cw * 0.34), 'middle', i < f ? 'red' : '', cw * 1.5) : put(x + cw / 2, y0 - h - 26, num(v), has(v) ? Math.min(26, cw * 0.24) : 16, 700, 'middle', '', cw - 6)) : '') + (cw > 60 || i % 2 === 0 ? put(x + cw / 2, 504, d.names[i], Math.min(20, Math.max(16, cw * 0.2)), key ? 800 : 600, 'middle', '', cw - 6) : ''); });
   (d.notes || []).forEach(([a, b, t]) => { if (a > b) [a, b] = [b, a]; if (b >= n || !has(d.values[a]) || !has(d.values[b])) return; const x1 = (a + 0.5) * cw + 4, x2 = (b + 0.5) * cw - 4; s += rule(x1, 536, x2, 536, INK, 2.5) + rule(x1, 528, x1, 544, INK, 2.5) + rule(x2, 528, x2, 544, INK, 2.5) + put((x1 + x2) / 2, 574, t, 22, 700, 'middle', '', Math.max(120, x2 - x1)); });
   return s;
 });
@@ -282,10 +301,10 @@ paint('market', 'market-screen', d => {
 /* 04 비중 */
 paint('mix', 'mix-screen', d => {
   const n = d.rows.length, h = 520 / n, ph = Math.min(120, h - 46); let s = '', lx = 0; const lost = d.rows.filter(r => !whole(r[1])).map(r => r[0]); if (lost.length) s += put(1440, 19, speak('lost', { list: lost.join(SEP) }), 17, 600, 'end');
-  d.parts.forEach(([t, c]) => { s += `<rect x="${lx}" y="2" width="20" height="20" fill="${C[c]}"/>` + put(lx + 30, 19, t, 19, 700); lx += Math.max(62 + runOf(t) * 18, 50 + broad(t, 19, 700)); });
+  d.parts.forEach(([t, c]) => { s += `<rect x="${lx}" y="2" width="20" height="20" fill="${C[c]}"/>` + put(lx + 30, 19, t, 20, 700); lx += Math.max(62 + runOf(t) * 19, 50 + broad(t, 20, 700)); });
   d.rows.forEach(([name, vals], i) => { const y = 56 + i * h + ph + 12, share = whole(d.key.map(q => vals[q])) ? total(d.key.map(q => vals[q])) : null, low = h < 110, all = whole(vals) && total(vals) > 0 && Math.abs(total(vals) - 100) > 1.5 ? total(vals) / 100 : 1; let at = 0; /* 합이 100이 아닌 자료(금액, 인원)는 몫으로 바꿔 칠하고 숫자는 그대로 적는다 */ s += lines(0, y - ph / 2 - 4, name, 6, 22, 28, 800) + hundred(130, y, 1040, ph, vals.some(has) ? vals.map((v, j) => [(v || 0) / all, C[(d.parts[j] || d.parts[0])[1]]]) : null);
-    vals.forEach((v, j) => { if (!has(v)) return; const x = 130 + (at + v / all / 2) * 10.4; s += put(x, y + 28, num(v), 18, d.key.includes(j) ? 800 : 600, 'middle', '', Math.max(40, v / all * 10.4 - 4)); at += v / all; });
-    s += big(1440, y - ph / 2 + 10, num(share, 0), d.unit, low ? 32 : i === n - 1 ? 64 : 44, 'end', i === n - 1 ? 'red' : '', 250) + put(1440, y - ph / 2 + (low ? 32 : 42), d.keyName, low ? 16 : 18, 600, 'end', '', 250); });
+    vals.forEach((v, j) => { if (!has(v)) return; const x = 130 + (at + v / all / 2) * 10.4; s += put(x, y + 28, num(v, 6, decs(d.rows.flatMap(r => r[1]))), 20, d.key.includes(j) ? 800 : 600, 'middle', '', Math.max(40, v / all * 10.4 - 4)); at += v / all; });
+    s += big(1440, y - ph / 2 + 10, num(share, 0), d.unit, low ? 32 : i === n - 1 ? 64 : 44, 'end', i === n - 1 ? 'red' : '', 250) + put(1440, y - ph / 2 + (low ? 32 : 42), d.keyName, low ? 16 : 20, 600, 'end', '', 250); });
   return s;
 });
 
@@ -295,15 +314,15 @@ paint('age', 'age-screen', d => {
   /* 같은 항목은 어느 나이대에서나 같은 색, 같은 차례로 쌓는다. 차례는 colors에 적은 순서이고, 그늘을 얹지 않아 색이 달라 보이지 않는다 */
   d.rows.forEach(([name, v, raw], i) => { const parts = [...(raw || [])].sort((a, b) => rank(a) - rank(b)), x = i * cw, up = i % 2 === 0, key = i === d.key, w = cw, y = 550, yl = y - sk * (up ? 0.12 : 0.88) + 7, yr = y - sk * (up ? 0.9 : 0.1) + 7; s += leaf(x, y, w, tall(v, k), up, { skew: sk, flat: 1 }) + (has(v) ? fillLeaf(x, y, w, k, up, parts.map((p, j) => [Math.max(0, Math.min(p[1] || 0, v - parts.slice(0, j).reduce((a, q) => a + (q[1] || 0), 0))), (d.colors || {})[p[0]] || C.line]), sk) : '') + leaf(x, y, w, tall(v, k), up, { skew: sk, fill: 'none', flat: 1 }); let at = 0;
     if (has(v)) parts.forEach((p, j) => { const h = Math.max(0, Math.min(p[1] * k, v * k - at)); if (h >= 22) s += put(x + 22, yl - at - h / 2, p[0], Math.min(21, cw * 0.09), 700, 'start', (d.colors || {})[p[0]] === C.red ? 'pale' : '', w - 54 - broad(num(p[1]), Math.min(24, cw * 0.1), 800)) + put(x + w - 22, yr - at - h / 2, num(p[1]), Math.min(24, cw * 0.1), 800, 'end', (d.colors || {})[p[0]] === C.red ? 'pale' : ''); at += h; });
-    const rest = has(v) && parts.every(p => has(p[1])) ? v - parts.reduce((a, p) => a + p[1], 0) : 0; if (rest * k > 26) s += put(x + 22, yl - at - rest * k / 2, d.restName, 18, 500, 'start', '', w - 60 - broad(num(rest), 20, 600)) + put(x + w - 22, yr - at - rest * k / 2, num(rest), 20, 600, 'end');
-    s += big(x + w / 2, y - (v || 0) * k - 30, num(v), d.unit, key ? 68 : 40, 'middle', key ? 'red' : '', w - 10) + put(x + w / 2, 590, name, 23, 800, 'middle', '', w - 10); });
+    const rest = has(v) && parts.every(p => has(p[1])) ? v - parts.reduce((a, p) => a + p[1], 0) : 0; if (rest * k > 26) s += put(x + 22, yl - at - rest * k / 2, d.restName, 20, 500, 'start', '', w - 60 - broad(num(rest), 20, 600)) + put(x + w - 22, yr - at - rest * k / 2, num(rest), 20, 600, 'end');
+    s += notch(x, y, w, (v || 0) * k, sk) + big(x + w / 2, y - (v || 0) * k - 30, num(v), d.unit, key ? 68 : 40, 'middle', key ? 'red' : '', w - 10) + put(x + w / 2, 590, key && i && d.rows[0][1] > 0 && has(v) ? name + SEP + speak('times', { b: d.rows[0][0], v: num(v / d.rows[0][1], 1, 1) }) : name, 23, 800, 'middle', '', w - 10); });
   return s;
 });
 
 /* 06 증감: 0선에서 위와 아래로 펼친다 */
 paint('change', 'change-screen', d => {
   const n = d.rows.length, vals = d.rows.map(r => r[1]), pos = Math.max(0, ...vals), neg = Math.max(0, ...vals.map(v => -v)), k = 450 / Math.max(pos + neg, 1e-9), y0 = 62 + pos * k, cw = 1010 / n, sum = total(vals); let s = '';
-  d.rows.forEach(([name, v], i) => { const x = i * cw, w = cw; s += leaf(x, y0, w, tall(v, k), i % 2 === 0, { fill: v < 0 ? '#C9D6D1' : v === top(vals) ? C.red : C.silk, skew: Math.min(9, w * 0.08) }) + put(x + w / 2, v < 0 ? y0 - v * k + 36 : y0 - (v || 0) * k - 22, signed(v, d.same), has(v) ? Math.min(38, w * 0.3) : 18, 800, 'middle', v === top(vals) ? 'red' : '', w - 6) + fold(name, Math.max(4, Math.floor(w / 21))).map((t, j) => put(x + w / 2, v < 0 ? y0 - 24 - (fold(name, Math.max(4, Math.floor(w / 21))).length - 1 - j) * 24 : y0 + 30 + j * 24, t, 19, 700, 'middle', '', w - 4)).join(''); });
+  d.rows.forEach(([name, v], i) => { const x = i * cw, w = cw; s += leaf(x, y0, w, tall(v, k), i % 2 === 0, { fill: v < 0 ? '#C9D6D1' : v === top(vals) ? C.red : C.silk, skew: Math.min(9, w * 0.08) }) + notch(x, y0, w, (v || 0) * k, Math.min(9, w * 0.08)) + put(x + w / 2, v < 0 ? y0 - v * k + 44 : y0 - (v || 0) * k - 22, signed(v, d.same), has(v) ? Math.min(38, w * 0.3) : 18, 800, 'middle', v === top(vals) ? 'red' : '', w - 6) + fold(name, Math.max(4, Math.floor(w / 21))).map((t, j) => put(x + w / 2, v < 0 ? y0 - 24 - (fold(name, Math.max(4, Math.floor(w / 21))).length - 1 - j) * 24 : y0 + 30 + j * 24, t, 20, 700, 'middle', '', w - 4)).join(''); });
   s += rule(0, y0, 1010, y0, C.lac, 5) + put(1080, 30, d.total + (whole(vals) || !has(sum) ? '' : speak('skip')), 21, 800, 'start', '', 360) + rule(1080, 48, 1440, 48, INK, 3) + big(1080, 132, signed(sum, d.same), sum ? d.unit : '', 76, 'start', '', 360); d.says.forEach((t, i) => { const y = 200 + i * 170; s += rule(1080, y, 1440, y, INK, 1.5) + lines(1080, y + 40, t, 20, 21, 31, 600); });
   return s;
 });
@@ -311,7 +330,7 @@ paint('change', 'change-screen', d => {
 /* 07 가입률 */
 paint('insure', 'insure-screen', d => {
   const n = d.rows.length, h = 602 / n, ph = Math.min(160, h - 80); let s = '';
-  d.rows.forEach(([name, v, note], i) => { const y = i * h + ph + 72; s += put(0, y - ph - 34, name, 24, 800) + hundred(0, y, 900, ph, !has(v) ? null : [[Math.max(0, Math.min(100, v || 0)), C[d.color]]]) + big(930, y - ph + 62, num(v), v == null ? '' : d.unit, v == null ? 34 : 60, 'start', 'red', 215) + lines(930, y - ph + 98, note, 11, 18, 26, 600); });
+  d.rows.forEach(([name, v, note], i) => { const y = i * h + ph + 72; s += put(0, y - ph - 34, name, 24, 800) + hundred(0, y, 900, ph, !has(v) ? null : [[Math.max(0, Math.min(100, v || 0)), C[d.color]]]) + big(930, y - ph + 62, num(v), v == null ? '' : d.unit, v == null ? 34 : 60, 'start', 'red', 215) + lines(930, y - ph + 98, note, 11, 20, 28, 600); });
   const x = 1160; s += put(x, 28, d.says[0], 20, 800, 'start', '', 280); const mx = top(d.says[1].map(r => r[1])), sh = 560 / d.says[1].length; d.says[1].forEach((r, i) => { const y = 44 + i * sh; s += rule(x, y, 1440, y, INK, i ? 1.5 : 3) + put(x, y + 40, r[0], 20, 700, 'start', '', 280) + big(x, y + 100, num(r[1]), d.says[2], 28 + 26 * (r[1] || 0) / mx, 'start', '', 280); });
   return s;
 });
@@ -319,16 +338,16 @@ paint('insure', 'insure-screen', d => {
 /* 08 가격 차이: 항목마다 세 폭 병풍. 높이는 최저 가격을 1로 둔 배수라 항목끼리도 견준다. 최저가 비거나 0이면 그 항목만 최고 가격에 맞춘다 */
 paint('price', 'price-screen', d => {
   const n = d.rows.length, per = n > 6 ? Math.ceil(n / 2) : n, two = n > 6, gap = 34, w = (1440 - gap * (per - 1)) / per, H = two ? 150 : 350, most = Math.max(1, ...d.rows.map(q => q[1][0] > 0 ? top(q[1]) / q[1][0] : 1)); let s = '';
-  d.rows.forEach(([name, v], i) => { const x = (i % per) * (w + gap), y = (two ? 200 : 420) + Math.floor(i / per) * 305, k = v[0] > 0 ? H / most / v[0] : H / top(v), cw = w / v.length, key = i === d.key; v.forEach((q, j) => { const last = j === v.length - 1; s += leaf(x + j * cw, y, cw, tall(q, k), j % 2 === 0, { fill: key && last ? C.red : C.silk, skew: 7, trim: 4 }) + put(x + (j + 0.5) * cw, y - (q || 0) * k - 16, num(q), has(q) ? Math.min(24, cw * 0.36) : 16, 700, 'middle', '', cw - 3) + (two ? '' : put(x + (j + 0.5) * cw, y + 28, d.labels[j], 17, 600, 'middle', '', cw - 3)); });
+  d.rows.forEach(([name, v], i) => { const x = (i % per) * (w + gap), y = (two ? 200 : 420) + Math.floor(i / per) * 305, k = v[0] > 0 ? H / most / v[0] : H / top(v), cw = w / v.length, m = decs(v), key = i === d.key; v.forEach((q, j) => { const last = j === v.length - 1; s += leaf(x + j * cw, y, cw, tall(q, k), j % 2 === 0, { fill: key && last ? C.red : C.silk, skew: 7, trim: 4 }) + put(x + (j + 0.5) * cw, y - (q || 0) * k - 16, num(q, 6, m), has(q) ? Math.min(24, cw * 0.36) : 16, 700, 'middle', '', cw - 3) + (two ? '' : put(x + (j + 0.5) * cw, y + 28, d.labels[j], 20, 600, 'middle', '', cw - 3)); });
     const r = v[0] > 0 && has(v[v.length - 1]) ? num(v[v.length - 1] / v[0], 1) : null; s += r === null ? put(x, two ? y + 34 : y + 86, name, two ? 20 : 22, 800) + (two ? '' : rule(x, y + 50, x + w, y + 50, INK, 1.5)) : two ? put(x, y + 34, name, 20, 800, 'start', '', w - 14 - broad(`${r}${d.times}`, 24, 800)) + put(x + w, y + 34, `${r}${d.times}`, 24, 800, 'end', key ? 'red' : '') : rule(x, y + 50, x + w, y + 50, INK, key ? 3 : 1.5) + put(x, y + 86, name, 22, 800, 'start', '', w) + big(x, y + 154, r, d.times, key ? 64 : 44, 'start', key ? 'red' : '', w); });
   return s;
 });
 
 /* 09 경우 */
 paint('cases', 'cases-screen', d => {
-  const n = d.rows.length, cw = 1040 / n, all = [...d.rows.map(r => r[1]), d.now[1]], neg = Math.max(0, ...all.map(v => -v)), k = 330 / Math.max(neg + Math.max(0, ...all), 1e-9), y0 = 420 - neg * k, base = d.rows[d.base] ? d.rows[d.base][1] : null, yn = y0 - (d.now[1] || 0) * k, fs = Math.min(21, cw / 11); let s = '';
-  d.rows.forEach(([name, v, facts], i) => { const x = i * cw, key = i === d.key, diff = has(v) && has(base) ? v - base : null; s += leaf(x, y0, cw, tall(v, k), i % 2 === 0, { fill: key ? C.red : C.silk }) + big(x + cw / 2, y0 - Math.max(0, v * k) - 30, num(v), d.unit, key ? 60 : 44, 'middle', key ? 'red' : '', cw - 10) + (i !== d.base && diff !== null && v * k > 70 ? put(x + cw / 2, y0 - v * k + 46, speak('versus', { b: d.rows[d.base][0], v: signed(Math.round(diff * 1e6) / 1e6) }), fs, 700, 'middle', key ? 'pale' : '', cw - 24) : '') + put(x + 4, 462, name, Math.min(23, cw / 9), 800, 'start', '', cw - 12); facts.forEach((f, j) => { s += put(x + 4, 498 + j * 30, f[0], cw < 220 ? 16 : 19, 600, 'start', '', cw - 44 - broad(f[1] ?? NONE, cw < 220 ? 16 : 21, 800)) + put(x + cw - (cw < 220 ? 10 : 30), 498 + j * 30, f[1] ?? NONE, cw < 220 ? 16 : 21, 800, 'end'); }); });
-  s += (has(d.now[1]) ? rule(0, yn, 1080, yn, C.lac, 3, '9 6') + put(1096, yn + 7, `${d.now[0]} ${num(d.now[1])}${d.unit}`, 21, 800, 'start', '', 344) : '') + rule(1096, 452, 1440, 452, INK, 3) + put(1096, 488, d.watch[0], 21, 800, 'start', '', 344) + lines(1096, 520, d.watch[1], 21, 19, 28, 600);
+  const n = d.rows.length, cw = 1040 / n, all = [...d.rows.map(r => r[1]), d.now[1]], neg = Math.max(0, ...all.map(v => -v)), k = 330 / Math.max(neg + Math.max(0, ...all), 1e-9), y0 = 420 - neg * k, base = d.rows[d.base] ? d.rows[d.base][1] : null, yn = y0 - Math.min(16, cw * 0.14) / 2 - (d.now[1] || 0) * k, fs = Math.min(21, cw / 11); let s = '';
+  d.rows.forEach(([name, v, facts], i) => { const x = i * cw, key = i === d.key, diff = has(v) && has(base) ? v - base : null; s += leaf(x, y0, cw, tall(v, k), i % 2 === 0, { fill: key ? C.red : C.silk }) + notch(x, y0, cw, (v || 0) * k) + big(x + cw / 2, y0 - Math.max(0, v * k) - 30, num(v), d.unit, key ? 60 : 44, 'middle', key ? 'red' : '', cw - 10) + (i !== d.base && diff !== null && v * k > 70 ? put(x + cw / 2, y0 - v * k + 46, speak('versus', { b: d.rows[d.base][0], v: signed(Math.round(diff * 1e6) / 1e6) }), fs, 700, 'middle', key ? 'pale' : '', cw - 24) : '') + put(x + 4, 462, name, Math.min(23, cw / 9), 800, 'start', '', cw - 12); facts.forEach((f, j) => { s += put(x + 4, 498 + j * 30, f[0], cw < 220 ? 16 : 20, 600, 'start', '', cw - 44 - broad(f[1] ?? NONE, cw < 220 ? 16 : 21, 800)) + put(x + cw - (cw < 220 ? 10 : 30), 498 + j * 30, f[1] ?? NONE, cw < 220 ? 16 : 21, 800, 'end'); }); });
+  s += (has(d.now[1]) ? rule(0, yn, 1080, yn, C.lac, 3, '9 6') + put(1096, yn + 7, `${d.now[0]} ${num(d.now[1])}${d.unit}`, 21, 800, 'start', '', 344) : '') + rule(1096, 452, 1440, 452, INK, 3) + put(1096, 488, d.watch[0], 21, 800, 'start', '', 344) + lines(1096, 520, d.watch[1], 21, 20, 29, 600);
   return s;
 });
 
@@ -685,8 +704,36 @@ if (document.fonts) document.fonts.ready.then(() => { jobs.forEach(q => draw(...
   }
   W.addEventListener('load', function () { setTimeout(name, 0); });
   /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  /* 두 줄이 된 제목은 줄이기 전에 먼저 위의 빈 곳으로 올린다. 위에 다른 글자가 있으면 거기까지만 올린다. */
+  function lift(s, h, S, first) {
+    if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+    var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+      r.selectNodeContents(w.currentNode);
+      var b = r.getBoundingClientRect();
+      if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+    }
+    var up = Math.min(box(h).top - top, S.width * 0.024);
+    if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+  }
+  function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+  /* 두 줄 제목에 밀린 부제나 제목 자신이 다른 글자와 겹치는지 본다. */
+  function hits(s, h) {
+    var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+    if (u && u.textContent.trim()) a.push(box(u));
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+    }
+    return false;
+  }
+  function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
   function fitTitles() {
-    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    var low = 1, all = [];
     slides().forEach(function (s) {
       if (s.hasAttribute('data-hd-skip')) return;
       var h = s.querySelector('[data-hd="title"]');
@@ -695,21 +742,30 @@ if (document.fonts) document.fonts.ready.then(() => { jobs.forEach(q => draw(...
         return e && e.getClientRects().length && e.textContent.trim();
       })[0];
       var S = s.getBoundingClientRect(), W = S.width;
-      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      ['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
       var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
       function bad() {
         var b = box(h);
         if (b.right > S.right - pad + 2) return true;
+        if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+        if (b.height > first.height * 1.5 && hits(s, h)) return true;
         return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
       }
       if (!bad()) return;
       var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
       h.style.whiteSpace = 'normal';
       h.style.lineHeight = '1.2';
+      h.style.setProperty('text-wrap', 'balance');
       h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      if (bad()) h.style.lineHeight = '1.14';
+      if (bad()) lift(s, h, S, first);
       while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (k < 1) low = Math.min(low, k);
     });
+    /* 한 장이라도 줄었으면 크기가 같던 본문 제목을 모두 같은 크기로 맞춘다. */
+    if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
   }
   function tidy() { try { fitTitles(); name(); } catch (e) {} }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });

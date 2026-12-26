@@ -22,7 +22,7 @@ body { background-color: var(--counter); color: var(--ink); font-family: var(--s
 .hd { isolation: isolate; }
 .till { position: absolute; left: 5cqw; width: 90cqw; top: 22.9cqh; height: 66.9cqh; }
 .till > svg.roll { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.source { position: absolute; left: 5cqw; right: 18cqw; bottom: 4.1cqh; font-size: 0.9cqw; font-weight: 400; line-height: 1.4; color: var(--fade); }
+.source { position: absolute; left: 5cqw; right: 18cqw; bottom: 4.1cqh; font-size: 1.0625cqw; font-weight: 400; line-height: 1.4; color: var(--fade); }
 svg.backing { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: -1; }
 [data-slip] { position: absolute; z-index: 0; }
 svg text { font-family: var(--sans); fill: var(--ink); letter-spacing: -0.012em; font-variant-numeric: tabular-nums; }
@@ -51,7 +51,7 @@ svg .rev { fill: var(--paper); }
 .bill .r { display: grid; grid-template-columns: 1fr 7.6cqw 7.6cqw 7.6cqw; align-items: baseline; height: var(--row, 5.7cqh); font-size: 1.25cqw; font-weight: 600; }
 .bill .r > b { text-align: right; font-weight: 600; }
 .bill .r > .lead { margin-right: -2.6cqw; padding-right: 0; }
-.bill .r.top { font-size: 1.125cqw; color: var(--fade); height: 4.6cqh; border-bottom: 2px solid var(--ink); margin-bottom: 1cqh; }
+.bill .r.top { font-size: 1.25cqw; color: var(--fade); height: 4.6cqh; border-bottom: 2px solid var(--ink); margin-bottom: 1cqh; }
 .bill .r.sum { border-top: 2px solid var(--ink); padding-top: 0.9cqh; height: 6cqh; font-weight: 800; }
 .bill .r.sum > b { font-weight: 800; }
 .bill .r.end { border-top: 6px double var(--ink); padding-top: 0.7cqh; height: 8.6cqh; font-size: 2.1cqw; font-weight: 800; color: var(--blue); }
@@ -63,15 +63,15 @@ svg .rev { fill: var(--paper); }
 .asks div { flex: 1; border-bottom: 2px dotted var(--ink); display: flex; flex-direction: column; justify-content: center; }
 .asks div:last-child { border-bottom: 0; }
 .asks h4 { font-size: 1.5cqw; font-weight: 800; }
-.asks p { margin-top: 0.7cqh; font-size: 1.125cqw; line-height: 1.5; }
+.asks p { margin-top: 0.7cqh; font-size: 1.25cqw; line-height: 1.5; }
 .asks p b { font-weight: 800; }
 /* 대안 계산서 */
 .choice { inset: 0; padding: 2.4cqh 3cqw 0; }
-.choice .o { display: grid; grid-template-columns: 5.4cqw 14cqw 27.6cqw 7cqw 7cqw 13.5cqw 9.5cqw; align-items: center; height: var(--row, 11.5cqh); border-bottom: 2px dotted var(--thread); font-size: 1.12cqw; }
+.choice .o { display: grid; grid-template-columns: 5.4cqw 14cqw 27.6cqw 7cqw 7cqw 13.5cqw 9.5cqw; align-items: center; height: var(--row, 11.5cqh); border-bottom: 2px dotted var(--thread); font-size: 1.25cqw; }
 .choice .o > * { padding-right: 1cqw; }
-.choice .o.top { height: 5cqh; font-size: 1.1cqw; font-weight: 600; color: var(--fade); border-bottom: 2px solid var(--ink); }
+.choice .o.top { height: 5cqh; font-size: 1.25cqw; font-weight: 600; color: var(--fade); border-bottom: 2px solid var(--ink); }
 .choice .o .n { text-align: right; font-weight: 700; font-size: 1.35cqw; }
-.choice .o.top .n { font-size: 1.1cqw; font-weight: 600; }
+.choice .o.top .n { font-size: 1.25cqw; font-weight: 600; }
 .choice .o h4 { font-size: 1.35cqw; font-weight: 800; }
 .choice .o p { line-height: 1.45; }
 .choice .o .stamp { justify-self: start; padding: 0.35cqh 0.7cqw; border: 2px solid var(--ink); font-weight: 800; }
@@ -97,11 +97,26 @@ svg .rev { fill: var(--paper); }
 .finish .plan li:last-child { border-bottom: 0; }
 .finish .plan time { font-size: 1.35cqw; font-weight: 800; }
 .finish .plan h4 { font-size: 1.3cqw; font-weight: 700; }
-.finish .plan p { margin-top: 0.4cqh; font-size: 1.125cqw; color: var(--fade); }
+.finish .plan p { margin-top: 0.4cqh; font-size: 1.25cqw; color: var(--fade); }
 .finish svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; }
 @media print { .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1; visibility: visible; container-type: size; break-after: page; } .slide:last-child { break-after: auto; } }
 </style>
 <style id="sl-169">
+  /* 긴 제목은 옆으로 밀지 않고 두 줄로 접는다(fitTitles). */
+  [data-hd="title"], :has(> [data-hd="title"]) { translate: none !important; }
+  /* 한자와 가나는 한글 자간을 쓰면 빽빽하다. */
+  :root:is(:lang(zh), :lang(ja)) .sl-frame :is(h1, h2, h3, p, [data-hd]) { letter-spacing: -0.01em !important; }
+  /* 휴대전화를 세로로 들고 열면 돌려 보라고 한 번 알린다. */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.sl-scroll::after { content: '가로로 돌리면 글자가 크게 보입니다'; position: fixed; z-index: 2147483000; left: 0; right: 0; bottom: 0; padding: 6px 12px; text-align: center; background: rgba(20, 20, 20, .88); color: #fff; font: 600 13px/1.3 Pretendard, sans-serif; white-space: nowrap; pointer-events: none; animation: sl-turn 6s forwards; }
+    html.sl-scroll:lang(en)::after { content: 'Rotate your phone for larger text'; }
+    html.sl-scroll:lang(ja)::after { content: '横向きにすると大きく表示されます'; }
+    html.sl-scroll:lang(zh)::after { content: '横屏查看，文字更大'; }
+  }
+  @keyframes sl-turn { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @media print { html::after { display: none !important; } }
+  /* 여러 줄 글의 끝줄에 한 낱말만 남지 않게 한다. */
+  .sl-frame :is(p, li, dd, td, figcaption, blockquote) { text-wrap-style: pretty; }
   /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
   @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
@@ -199,7 +214,7 @@ window.slWord = (function () {
   <header class="hd"><h2 data-hd="title">영업이익이 36억 원에서 24억 원으로 줄어 3개 방안을 제안함</h2><p class="unit" data-hd="sub">항목별 손익과 전년 대비 증감(억 원, 2026년 1~12월 누계)</p></header>
   <div class="till" data-hd="body">
     <div class="bill" data-slip="880x602 b" id="bill"></div>
-    <div class="asks" id="asks"><h3>이번 회의에서 결정할 3건</h3></div>
+    <div class="asks" id="asks"><h3>1월 19일 결정 요청: 3건, 실행 비용 2억 원</h3></div>
   </div>
   <p class="source">출처: 재무팀 2026년 결산(가결산, 2027년 1월 12일 마감). 이익률의 증감은 %p.</p>
 </section>
@@ -236,7 +251,7 @@ window.slWord = (function () {
 <section class="slide" data-id="risk">
   <header class="hd"><h2 data-hd="title">세 위험이 모두 나타나면 2027년 영업이익은 18.9억 원에 그칠 전망임</h2><p class="unit" data-hd="sub">2027년 목표 이익 40억 원에 대한 위험별 감소액(억 원, 단순 합산)</p></header>
   <div class="till" data-hd="body"><svg class="roll" id="risk-roll" viewBox="0 0 1440 602" role="img" aria-label="목표 이익에서 위험별 감소액을 잘라 낸 영수증"></svg></div>
-  <p class="source">출처: 재무팀 민감도 분석(2027년 1월). 주: 2026년 원지 매입액 160억 원 기준이며 위험 사이의 상쇄는 제외함. A 거래처 11.6 = 단가 연동 효과 7.0 + 2026년 이익 0.6 + 남는 고정비 4.0.</p>
+  <p class="source">출처: 재무팀 민감도 분석(2027년 1월). 주: 원지 매입액 160억 원 기준이며 상쇄는 제외함. A 거래처 11.6 = 단가 연동 7.0 + 이익 0.6 + 고정비 4.0.</p>
 </section>
 <section class="slide finish" data-id="close" data-hd-skip>
   <svg class="scene" id="close-scene" data-bleed viewBox="0 0 1600 900" aria-hidden="true"></svg>
@@ -270,7 +285,7 @@ const DATA = {
   /* 바탕: 'calm'은 회백색(기본), 'rise'는 이익이 는 해에 고르는 연분홍 */
   mood: 'calm',
   /* 금액 단위와 손익 항목의 이름, 그림 안의 말 */
-  unit: '억 원', unitShort: '억',
+  unit: '억 원', unitShort: '억 원',
   words: { in: '매출', cost: '비용', costSum: '비용 합계', left: '영업이익', rate: '영업이익률', effect: '이익 효과', mix: '매출 구성비', sum: '합계', client: '거래처' },
   /* 비교 기간, 보고 기간, 다음 기간, 비교 기간을 부르는 말. 표 머리와 그림 라벨이 여기서 나온다. 예: '2025년 상반기' */
   period: { was: '2025년', now: '2026년', next: '2027년', prev: '전년' },
@@ -292,9 +307,9 @@ const DATA = {
   clients: [['A 거래처', 96, 0.6], ['B 거래처', 60, 3.6], ['C 거래처', 48, 3.8], ['D 거래처', 36, 2.9], ['E 거래처', 24, 2.1], ['그 밖의 209곳', 216, 11.0]],
   contract: [['단가 기준', '2025년 1월 고정'], ['원지 가격 연동', '조항 없음'], ['계약 만료', '2027년 3월 31일']],
   options: [
-    { pick: true, name: '단가 연동 계약', what: 'A 거래처 재계약 때 분기별 원지 가격을 단가에 반영함', gain: 7.0, cost: 0.3, start: '4월 1일' },
-    { pick: true, name: '원지 분산 구매', what: '공급사를 1곳에서 3곳으로 늘리고 반기 단위로 가격을 고정함', gain: 6.0, cost: 1.0, start: '5월 3일' },
-    { pick: true, name: '배송비 기준 변경', what: '30만 원 미만 주문에 배송비를 청구하고 묶음 배송을 적용함', gain: 5.0, cost: 0.7, start: '3월 2일' },
+    { pick: true, name: '단가 연동 계약', what: '분기별 원지 가격을 A 거래처 단가에 반영함', gain: 7.0, cost: 0.3, start: '4월 1일' },
+    { pick: true, name: '원지 분산 구매', what: '공급사를 3곳으로 늘리고 반기마다 가격을 고정함', gain: 6.0, cost: 1.0, start: '5월 3일' },
+    { pick: true, name: '배송비 기준 변경', what: '30만 원 미만 주문은 배송비 청구, 묶음 배송 적용', gain: 5.0, cost: 0.7, start: '3월 2일' },
     { pick: false, name: '자동 포장 설비', what: '투자 회수 기간이 6년으로 길어 2028년에 재검토함', gain: 3.0, cost: 18.0, start: '미정' }
   ],
   asks: [['A 거래처와 단가 연동 재계약', '원지 가격을 분기마다 단가에 반영함'], ['원지 공급사를 3곳으로 확대', '반기 단위로 매입 가격을 고정함'], ['소량 주문의 배송비 기준 변경', '30만 원 미만 주문에 배송비를 청구함']],
@@ -325,7 +340,7 @@ const TEXT = {
   riskRoll1: '남는 {0}', riskRoll2: '위험', riskRoll3: '발생 조건과 대응', riskRoll4: '감소액({0})', riskRoll5: '대응: ', riskRoll6: '감소액 합계',
   riskRoll7: ' 목표에서 감소액을 뺀 이익',
   risky1: '위험 {0}가지가 모두 나타나면 {1}{2}', risky2: '{0}개 방안의 {1}', risky3: ' 목표',
-  units: ['억 원', '억', '만 원', '원', '%', '%p', '건', '곳'],
+  units: ['억 원', '만 원', '원', '%', '%p', '건', '곳'],
 };
 /* 받은 소수는 반올림하지 않고 그대로 적는다. 계산한 값만 정한 자리로 줄인다. */
 const GIVEN = new Set(); (function scan(o) { if (typeof o === 'number') GIVEN.add(Math.abs(o)); else if (o && typeof o === 'object') Object.values(o).forEach(scan); })(DATA);
@@ -456,20 +471,20 @@ show('sales-roll', ['sales'], function salesRolls() {
     for (let k = 0; k < now; k++) { const fresh = k + 0.5 >= was; box(g, x + 18, y0 + k * pitch + (fresh ? 1.5 : 4), (w - 36) * Math.min(1, now - k), fresh ? 9 : 4, fresh ? (key ? BLUE : INK) : THREAD); }
     if (low) box(g, x, top + h, w, low, 'none', { stroke: FADE, 'stroke-width': 1.8, 'stroke-dasharray': '7 5' });
     if (has(a) && has(b)) tear(g, x, y0 + was * pitch - 0.5, x + w + 10, y0 + was * pitch - 0.5);
-    const beside = n < 5; word(g, beside ? x + w + 14 : x, beside ? y0 + (was + now) / 2 * pitch + 7 : top + h + low + 124, !has(less(b, a)) ? TEXT.none : Math.abs(b - a) < 0.05 ? TEXT.same : (b < a ? '−' : '+') + label(b - a) + DATA.unitShort, key && beside ? 26 : 20, 800, key ? 'key' : '');
+    const beside = n < 5; word(g, beside ? x + w + 14 : x, beside ? y0 + (was + now) / 2 * pitch + 7 : top + h + low + 124, !has(less(b, a)) ? TEXT.none : Math.abs(b - a) < 0.05 ? TEXT.same : (b < a ? '−' : '+') + label(b - a) + DATA.unitShort, key && beside ? 23 : 20, 800, key ? 'key' : '');
     word(g, x, top + h + low + 32, name, 22, 700); word(g, x, top + h + low + 68, debt(b) + label(b) + U, n > 6 ? 24 : 32, 800, key ? 'key' : '');
   });
   mouth(g, 0, 0, 1440); 
   /* 한 줄의 금액을 가장 긴 종이의 첫 줄에 직접 붙인다 */
-  { const k = Math.max(0, DATA.sales.findIndex(r => r[2] === Math.max(...DATA.sales.map(q => q[2] || 0)))), x = k * slot + w; if (pos(DATA.sales[k][2]) >= perLine) { mark(g, 'path', { d: `M${x - 14} ${top + 5 + pitch}H${x + 12}`, stroke: INK, 'stroke-width': 2.4, fill: 'none' }); word(g, x + 16, top + 12 + pitch, phrase(TEXT.salesRolls1, count(perLine), U), Math.min(20, (slot - w) / 6.6), 800); } }
+  { const k = Math.max(0, DATA.sales.findIndex(r => r[2] === Math.max(...DATA.sales.map(q => q[2] || 0)))), x = k * slot + w; if (pos(DATA.sales[k][2]) >= perLine) { mark(g, 'path', { d: `M${x - 14} ${top + 5 + pitch}H${x + 12}`, stroke: INK, 'stroke-width': 2.4, fill: 'none' }); word(g, x + 16, top + 12 + pitch, phrase(TEXT.salesRolls1, count(perLine), U), Math.min(20, (slot - w) / 6.4), 800); } }
   /* 셋째와 넷째 종이가 길면 구성비 종이와 부딪히므로 비중을 금액 옆에 적는다. */
   if (n !== 4 || DATA.sales.slice(2).some(r => Math.max(r[1], r[2]) / perLine * pitch > 230)) {
-    DATA.sales.forEach(([, a, b], i) => word(g, i * slot, top + Math.max(0, a, b) / perLine * pitch + 10 + 96, phrase(TEXT.salesRolls2, pct(share(b, BOOK.s26))), 18, 600, 'soft'));
+    DATA.sales.forEach(([, a, b], i) => word(g, i * slot, top + Math.max(0, a, b) / perLine * pitch + 10 + 96, phrase(TEXT.salesRolls2, pct(share(b, BOOK.s26))), 20, 600, 'soft'));
     return;
   }
   const x = slot * 2, r = 1440, y = 352; slip(g, x, y, r - x, 250, 'tb');
-  word(g, x + 28, y + 42, W.mix, 18, 700); word(g, r - 28, y + 42, NOW, 18, 700, '', 'end'); mark(g, 'line', { x1: x + 28, x2: r - 28, y1: y + 56, y2: y + 56, stroke: INK, 'stroke-width': 2 });
-  DATA.sales.forEach(([name, , b], i) => entry(g, x + 28, r - 28, y + 86 + i * 32, name, pct(share(b, BOOK.s26)), 19));
+  word(g, x + 28, y + 42, W.mix, 20, 700); word(g, r - 28, y + 42, NOW, 20, 700, '', 'end'); mark(g, 'line', { x1: x + 28, x2: r - 28, y1: y + 56, y2: y + 56, stroke: INK, 'stroke-width': 2 });
+  DATA.sales.forEach(([name, , b], i) => entry(g, x + 28, r - 28, y + 86 + i * 32, name, pct(share(b, BOOK.s26)), 20));
   twin(g, x + 28, r - 28, y + 198); entry(g, x + 28, r - 28, y + 232, W.sum, `${debt(BOOK.s26)}${label(BOOK.s26)}${U} (${DATA.period.prev} ${debt(BOOK.s25)}${label(BOOK.s25)}${U})`, 20, { w: 800, vw: 800 });
 });
 
@@ -481,16 +496,16 @@ show('month-roll', ['monthSales', 'monthProfit', 'slots', 'groups'], function mo
     const n = lines[m], x0 = x, found = ends.findIndex(e => m < e), q = found < 0 ? ends.length - 1 : found, last = q === ends.length - 1; while (q >= qs.length) qs.push([x0, 0, [], []]);
     for (let i = 0; i < n; i++) mark(g, 'line', { x1: x0 + (i + 0.5) * step, x2: x0 + (i + 0.5) * step, y1: 62, y2: 226, stroke: INK, 'stroke-width': step * 0.56 });
     x += n ? n * step : least; const mid = (x0 + x) / 2, p = DATA.monthProfit[m];
-    word(g, mid, 46, debt(v) + label(v), many > 14 ? 17 : 21, 700, '', 'middle'); word(g, mid, 256, DATA.slots[m], 18, 600, 'soft', 'middle');
+    word(g, mid, 46, debt(v) + label(v), many > 14 ? 17 : 21, 700, '', 'middle'); word(g, mid, 256, DATA.slots[m], 20, 600, 'soft', 'middle');
     /* 이익은 기준선 위로 채우고, 손실은 기준선 아래에 파선 윤곽으로 그린다. */
     if (p < 0) box(g, x0, base + 2, x - x0, -p * tall, 'none', { stroke: last ? BLUE : INK, 'stroke-width': 2, 'stroke-dasharray': '7 5' }); else box(g, x0, base - pos(p) * tall, x - x0, pos(p) * tall, last ? BLUE : INK);
     word(g, mid, p < 0 ? base - p * tall + 22 : base - pos(p) * tall - 9, minus(p), 20, 700, last ? 'key' : '', 'middle');
     qs[q][1] = x; qs[q][2].push(v); qs[q][3].push(p); x += gap + (ends.includes(m + 1) ? 18 : 0);
   });
-  word(g, L, 304, `${W.left}(${U.trim()})`, 18, 700); word(g, 1440 - L, 304, phrase(TEXT.mid1, W.in, count(perStroke), U), 18, 700, '', 'end'); mark(g, 'line', { x1: L, x2: 1440 - L, y1: base + 1, y2: base + 1, stroke: INK, 'stroke-width': 2 });
+  word(g, L, 304, `${W.left}(${U.trim()})`, 20, 700); word(g, 1440 - L, 304, phrase(TEXT.mid1, W.in, count(perStroke), U), 20, 700, '', 'end'); mark(g, 'line', { x1: L, x2: 1440 - L, y1: base + 1, y2: base + 1, stroke: INK, 'stroke-width': 2 });
   twin(g, L, 1440 - L, 492);
   /* 이익률은 매출과 이익이 모두 있는 달만 짝지어 구한다. */
-  qs.forEach(([a, b, ss, pp], q) => { const s = ss.length ? addUp(ss) : null, pair = ss.map((v, i) => [v, pp[i]]).filter(r => has(r[0]) && has(r[1])), key = q === ends.length - 1 ? 'key' : ''; word(g, a, 532, `${DATA.groups[q][0]} ${W.in} ${debt(s)}${label(s)}${U}`, 18, 600, 'soft'); entry(g, a, b, 574, TEXT.mid2, pct(pair.length ? share(total(pair, 1), total(pair, 0)) : null), ends.length > 4 ? 20 : 28, { w: 800, vw: 800, tone: key }); if (q) tear(g, a - 16.5, 14, a - 16.5, 588, THREAD); });
+  qs.forEach(([a, b, ss, pp], q) => { const s = ss.length ? addUp(ss) : null, pair = ss.map((v, i) => [v, pp[i]]).filter(r => has(r[0]) && has(r[1])), key = q === ends.length - 1 ? 'key' : ''; word(g, a, 532, `${DATA.groups[q][0]} ${W.in} ${debt(s)}${label(s)}${U}`, 20, 600, 'soft'); entry(g, a, b, 574, TEXT.mid2, pct(pair.length ? share(total(pair, 1), total(pair, 0)) : null), ends.length > 4 ? 20 : 28, { w: 800, vw: 800, tone: key }); if (q) tear(g, a - 16.5, 14, a - 16.5, 588, THREAD); });
 });
 
 /* 05 매출 1만 원: 종이 전체 길이 = 1만 원 */
@@ -508,12 +523,12 @@ show('tenk-roll', ['sales', 'costs'], function tenThousand() {
     const a = now[i], b = was[i], on = i === key, slim = a[1] < 100, d = a[2] - b[2], tight = slim ? 8 : 20, loss = i === n - 1 && a[2] < 0, narrow = a[1] < 44;
     if (i) { if (!on) box(g, a[0] - 7, A, 7, AH, FOLD); tear(g, a[0], A, a[0], A + AH); tear(g, b[0], B, b[0], B + BH); }
     if (i === n - 1) return;
-    if (!narrow) { word(g, a[0] + tight, A + 34, slim ? r[0].slice(0, breaks(r[0]).find(k => k > 1) ?? r[0].length) : r[0], slim ? 17 : 21, 700, on ? 'rev' : ''); word(g, a[0] + tight, A + (i ? 70 : 78), won(a[2]) + (slim ? '' : TEXT.one1), a[1] < 60 ? Math.max(16, (a[1] - 14) / won(a[2]).length / 0.62) : i || a[1] < 190 ? 25 : 40, 800, on ? 'rev' : ''); }
+    if (!narrow) { word(g, a[0] + tight, A + 34, slim ? r[0].slice(0, breaks(r[0]).find(k => k > 1) ?? r[0].length) : r[0], slim ? 20 : 21, 700, on ? 'rev' : ''); word(g, a[0] + tight, A + (i ? 70 : 78), won(a[2]) + (slim ? '' : TEXT.one1), a[1] < 60 ? Math.max(16, (a[1] - 14) / won(a[2]).length / 0.62) : i || a[1] < 190 ? 25 : 40, 800, on ? 'rev' : ''); }
     if (b[1] >= 44) word(g, b[0] + (slim ? 8 : 20), B + 66, won(b[2]) + (b[1] < 100 ? '' : TEXT.one1), b[1] < 60 ? Math.max(16, Math.min(22, (b[1] - 12) / won(b[2]).length / 0.6)) : b[1] < 100 ? 22 : 25, 700, on ? 'rev' : '');
     const mid = (a[0] + b[0]) / 2 + (slim ? 14 : 20); if (!narrow) word(g, mid, 383, isNaN(d) ? TEXT.none : Math.round(d) ? (d > 0 ? '+' : '−') + won(Math.abs(d)) + (slim ? '' : TEXT.one1) : TEXT.same, slim ? 20 : 24, 800, on ? 'key deep' : '');
   });
   /* 글자가 들어가지 않는 좁은 칸은 빠뜨리지 않고 그림 위에 이름과 금액을 적는다 */
-  const lost = rows.filter((r, i) => i < n - 1 && now[i][1] < 44); if (lost.length) word(g, 734, 32, lost.map(r => `${r[0]} ${wonly(now[rows.indexOf(r)][2]) ? won(now[rows.indexOf(r)][2]) + TEXT.one1 : TEXT.none}`).join(TEXT.sep), 18, 700, '', 'middle');
+  const lost = rows.filter((r, i) => i < n - 1 && now[i][1] < 44); if (lost.length) word(g, 734, 32, lost.map(r => `${r[0]} ${wonly(now[rows.indexOf(r)][2]) ? won(now[rows.indexOf(r)][2]) + TEXT.one1 : TEXT.none}`).join(TEXT.sep), 20, 700, '', 'middle');
   /* 마지막 칸은 이익이다. 손실이면 매출 1만 원의 끝에 절취선을 긋고 넘은 금액을 적는다. */
   const cell = (list, y, h, tone) => {
     const v = list[n - 1], x = v[2] < 0 ? X + L : v[0], w = v[2] < 0 ? wide(list) - L : v[1], text = (v[2] < 0 ? '−' : '') + won(Math.abs(v[2]));
@@ -535,11 +550,11 @@ show('bridge-roll', ['sales', 'costs'], function bridgeBill() {
   const list = COSTS.map(([n, a, b]) => ({ n, a, b, d: has(k) && has(a) ? less(a * k, b) : null })).sort((p, q) => p.d - q.d), pitch = Math.min(90, 426 / (list.length + 1)), tall = Math.min(44, pitch - 14);
   /* 지나는 값 가운데 가장 작은 값과 0을 왼쪽 끝에 맞춘다. 손실이면 0선이 안쪽으로 들어온다. */
   let run = base; const stops = [0, base, ...list.map(r => run += r.d), BOOK.p26], low = Math.min(...stops), unit = 760 / ((Math.max(...stops) - low) * 1.05 || 1), P = v => X + (v - low) * unit;
-  slip(g, 0, 0, 1440, 602, 'b'); word(g, L, 42, TEXT.row1, 18, 600, 'soft'); word(g, M, 42, phrase(TEXT.bridgeBill1, U), 18, 600, 'soft', 'end'); word(g, X, 42, TEXT.bridgeBill2, 18, 600, 'soft'); mark(g, 'line', { x1: L, x2: 1400, y1: 58, y2: 58, stroke: INK, 'stroke-width': 2 });
+  slip(g, 0, 0, 1440, 602, 'b'); word(g, L, 42, TEXT.row1, 20, 600, 'soft'); word(g, M, 42, phrase(TEXT.bridgeBill1, U), 20, 600, 'soft', 'end'); word(g, X, 42, TEXT.bridgeBill2, 20, 600, 'soft'); mark(g, 'line', { x1: L, x2: 1400, y1: 58, y2: 58, stroke: INK, 'stroke-width': 2 });
   if (low < 0) { mark(g, 'line', { x1: P(0), x2: P(0), y1: 62, y2: 588, stroke: FADE, 'stroke-width': 1.5 }); word(g, P(0) + 6, 584, '0', 16, 700, 'soft'); }
   let at = base, y = 68;
   const full = (name, v, tone) => { const a = P(Math.min(0, v)), w = Math.abs(v) * unit; v < 0 ? box(g, a, y + 13, w, tall, 'none', { stroke: INK, 'stroke-width': 2, 'stroke-dasharray': '7 5' }) : box(g, a, y + 13, w, tall, INK); word(g, w > 130 ? a + 16 : a + w + 12, y + 13 + tall / 2 + 8, minus(v) + U, 22, 800, w > 130 && v >= 0 ? 'rev' : ''); entry(g, L, M, y + 44, name, minus(v), 25, { w: 800, vw: 800 }); };
-  const badge = (x, cy, i, key) => { mark(g, 'circle', { cx: x, cy, r: 14, fill: key ? BLUE : PAPER, stroke: key ? PAPER : INK, 'stroke-width': 2 }); word(g, x, cy + 6, i + 1, 17, 800, key ? 'rev' : '', 'middle'); };
+  const badge = (x, cy, i, key) => { mark(g, 'circle', { cx: x, cy, r: 16, fill: key ? BLUE : PAPER, stroke: key ? PAPER : INK, 'stroke-width': 2 }); word(g, x, cy + 7, i + 1, 20, 800, key ? 'rev' : '', 'middle'); };
   full(WAS + TEXT.badge1, base);
   list.forEach(({ n, a, b, d }, i) => {
     y += pitch; const key = (DATA.costKey || []).includes(n), to = at + d, x1 = P(Math.min(at, to)), w = has(d) ? Math.max(20, Math.abs(d) * unit) : 0, mid = y + 13 + tall / 2, right = 1400 - x1 - w > 270;
@@ -549,7 +564,7 @@ show('bridge-roll', ['sales', 'costs'], function bridgeBill() {
     if (w) mark(g, 'path', { d: slipPath(x1, y + 13, w, tall, d < 0 ? 'l' : 'r', 6), fill: key ? BLUE : PAPER, stroke: key ? BLUE : INK, 'stroke-width': 2 });
     const note = has(d) ? phrase(TEXT.key5, W.in, rate(a, BOOK.s25), rate(b, BOOK.s26)) : `${WAS} ${rate(a, BOOK.s25)}${TEXT.sep}${NOW} ${rate(b, BOOK.s26)}`;
     /* 번호는 조각 옆이나 안에, 비율 글은 자리가 남는 쪽에 둔다. */
-    if (right) { badge(x1 + w + 24, mid, i, key); word(g, x1 + w + 48, mid + 7, note, 18, 600, 'soft'); } else { badge(x1 - 24, mid, i, key); word(g, x1 - 48, mid + 7, note, 18, 600, 'soft halo', 'end'); }
+    if (right) { badge(x1 + w + 24, mid, i, key); word(g, x1 + w + 48, mid + 7, note, 20, 600, 'soft'); } else { badge(x1 - 24, mid, i, key); word(g, x1 - 48, mid + 7, note, 20, 600, 'soft halo', 'end'); }
     at = to;
   });
   y += pitch; mark(g, 'line', { x1: P(at), x2: P(at), y1: y + 13 - pitch + tall, y2: y + 13, stroke: INK, 'stroke-width': 1.5 }); twin(g, L, M, y + 4); y += 6; full(NOW + TEXT.key6, BOOK.p26);
@@ -566,13 +581,15 @@ show('client-roll', ['clients'], function clientRolls() {
   seg.forEach((o, i) => {
     const ty = Math.max(la + slot, Math.min(o.ya + o.ha / 2 + 7, o.ya + 46)), tb = Math.max(lb + slot, Math.min(o.yb + o.hb / 2 + 7, o.yb + 46));
     if (i !== key || thin) la = ty; if (i !== key) lb = tb;
-    if (i !== key || o.ha < 50) { entry(g, P + 18, P + wide - 18, ty, o.n, pct(share(o.s, sumS)), 19, { tone: i !== key ? '' : thin ? 'key' : 'rev' }); if (i !== key) entry(g, Q + 18, Q + wide - 18, tb, o.n, part(o), 19); }
+    if (i !== key || o.ha < 50) { entry(g, P + 18, P + wide - 18, ty, o.n, pct(share(o.s, sumS)), 20, { tone: i !== key ? '' : thin ? 'key' : 'rev' }); if (i !== key) entry(g, Q + 18, Q + wide - 18, tb, o.n, part(o), 20); }
     else { word(g, P + 18, o.ya + Math.min(45, o.ha / 2 + 8), o.n, 24, 800, 'rev'); word(g, P + wide - 18, o.ya + (o.ha > 95 ? 87 : o.ha / 2 + 12), pct(share(o.s, sumS)), o.ha > 95 ? 40 : 28, 800, 'rev', 'end'); }
   });
-  seg.slice(1).forEach(o => { tear(g, P, o.ya, P + wide, o.ya); tear(g, Q, o.yb, Q + wide, o.yb); });
+  /* 높이 32보다 얇은 칸의 위아래는 양 끝에만 짧게 그어 글자가 점선에 끼지 않게 한다 */
+  const part2 = (x, y, thin2) => thin2 ? (tear(g, x, y, x + 13, y), tear(g, x + wide - 13, y, x + wide, y)) : tear(g, x, y, x + wide, y);
+  seg.slice(1).forEach((o, i) => { part2(P, o.ya, Math.min(o.ha, seg[i].ha) < 32); part2(Q, o.yb, Math.min(o.hb, seg[i].hb) < 32 && i !== key); });
   word(g, Q + wide + 12, Math.max(top + 22, seg[key].yb + seg[key].hb / 2 + 12), part(seg[key]), seg[key].p < 0 ? 20 : 32, 800, 'key');
   const x = 1020, r = 1440, y = top, A = DATA.clients[key], rest = DATA.clients.filter((c, i) => i !== key && has(c[1]) && has(c[2])); slip(g, x, y, r - x, H, 'tb'); word(g, x + 28, y + 50, A[0] + TEXT.part1, 22, 800); mark(g, 'line', { x1: x + 28, x2: r - 28, y1: y + 68, y2: y + 68, stroke: INK, 'stroke-width': 2 });
-  const facts = [[W.in, minus(A[1]) + U], [W.left, minus(A[2]) + U], ...(DATA.contract || [])].slice(0, 5); facts.forEach(([n, v], i) => entry(g, x + 28, r - 28, y + 118 + i * 58, n, v, 19));
+  const facts = [[W.in, minus(A[1]) + U], [W.left, minus(A[2]) + U], ...(DATA.contract || [])].slice(0, 5); facts.forEach(([n, v], i) => entry(g, x + 28, r - 28, y + 118 + i * 58, n, v, 20));
   twin(g, x + 28, r - 28, y + 398); entry(g, x + 28, r - 28, y + 450, A[0] + TEXT.part2, pct(share(A[2], A[1])), 23, { w: 800, vw: 800, tone: 'key' }); entry(g, x + 28, r - 28, y + 498, TEXT.part3, pct(rest.length ? share(total(rest, 2), total(rest, 1)) : null), 20, { w: 700, vw: 800 });
 });
 
@@ -591,18 +608,18 @@ const riskAgain = () => show('risk-roll', ['risks', 'options'], function riskRol
   if (left > 0) slip(g, X, y0, WD, left * unit, 'b'); mouth(g, X - 26, 0, WD + 52);
   if (left * unit > 150) { word(g, X + 26, y0 + 74, phrase(TEXT.riskRoll1, W.left), 20, 700); const big = word(g, X + 24, y0 + 140, one(left), 64, 800, 'key'); word(g, X + 34 + big.getComputedTextLength(), y0 + 140, U, 24, 800, 'key'); }
   const actual = y0 + BOOK.p26 * unit + (BOOK.p26 > left ? gap : 0);
-  [[T, TEXT.riskRoll2], [T + 300, TEXT.riskRoll3]].forEach(([x, s]) => word(g, x, 26, s, 18, 700, 'soft')); word(g, T + 270, 26, phrase(TEXT.riskRoll4, U), 18, 700, 'soft', 'end'); mark(g, 'line', { x1: T, x2: 1440, y1: 42, y2: 42, stroke: INK, 'stroke-width': 3 });
+  [[T, TEXT.riskRoll2], [T + 300, TEXT.riskRoll3]].forEach(([x, s]) => word(g, x, 26, s, 20, 700, 'soft')); word(g, T + 270, 26, phrase(TEXT.riskRoll4, U), 20, 700, 'soft', 'end'); mark(g, 'line', { x1: T, x2: 1440, y1: 42, y2: 42, stroke: INK, 'stroke-width': 3 });
   const slim = [], band = Math.min(140, 420 / DATA.risks.length); DATA.risks.forEach((r, i) => {
     y += gap; const h = pos(r.loss) * unit, m = y + h / 2, row = 42 + band * i, c = row + band / 2 + 6, sx = X + 14 * (i % 4 + 1); slip(g, sx, y, WD, h, h > 40 ? 'tb' : '', FOLD);
     if (h > 40) word(g, sx + 26, m + (Math.abs(m - actual) < 34 ? 40 : 10), fall(r.loss), 30, 800);
     else if (has(r.loss)) slim.push([sx + WD + 14, m + 8, fall(r.loss)]);
-    word(g, T, c + 7, r.name, r.name.length > 11 ? 19 : 23, 800); word(g, T + 270, c + 9, fall(r.loss), r.name.length > 9 ? 23 : 28, 800, '', 'end'); word(g, T + 300, c - (band > 90 ? 10 : 6), r.when, 19, 600); word(g, T + 300, c + (band > 90 ? 24 : 20), TEXT.riskRoll5 + r.act, 19, 500);
+    word(g, T, c + 7, r.name, r.name.length > 11 ? 20 : 23, 800); word(g, T + 270, c + 9, fall(r.loss), r.name.length > 9 ? 23 : 28, 800, '', 'end'); word(g, T + 300, c - (band > 90 ? 10 : 6), r.when, 20, 600); word(g, T + 300, c + (band > 90 ? 24 : 20), TEXT.riskRoll5 + r.act, 20, 500);
     dots(g, T + 2, 1438, row + band); y += h;
   });
   /* 얇은 조각은 숫자를 바로 오른쪽에 적는다. 조각이 이어져 얇으면 아래 것부터 위로 비킨다 */
   slim.reduceRight((low, [x, at, s]) => { const b = Math.min(at, low); word(g, x, b, s, 22, 800); return b - 24; }, 600);
   const z = 42 + band * DATA.risks.length; entry(g, T, 1440, z + 48, TEXT.riskRoll6, fall(cut) + U, 22, { w: 700, vw: 800, tone: 'onpink' }); twin(g, T, 1440, z + 70); entry(g, T, 1440, z + 122, NEXT + TEXT.riskRoll7, minus(left) + U, 28, { w: 800, vw: 800, tone: 'onpink key' });
-  if (BOOK.p26 > 0 && actual < 590) { tear(g, 0, actual, X + WD + 60, actual, INK); word(g, 0, actual - 12, NOW, 18, 700); word(g, 0, actual + 24, one(BOOK.p26) + U, 18, 700); }
+  if (BOOK.p26 > 0 && actual < 590) { tear(g, 0, actual, X + WD + 60, actual, INK); word(g, 0, actual - 12, NOW, 20, 700); word(g, 0, actual + 24, one(BOOK.p26) + U, 20, 700); }
 });
 /* 큰 숫자의 폭을 재서 단위를 붙이므로 웹폰트가 온 뒤 한 번 더 그린다 */
 riskAgain(); if (document.fonts) document.fonts.ready.then(riskAgain);
@@ -1017,8 +1034,36 @@ function breaks(word) {
   }
   W.addEventListener('load', function () { setTimeout(name, 0); });
   /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  /* 두 줄이 된 제목은 줄이기 전에 먼저 위의 빈 곳으로 올린다. 위에 다른 글자가 있으면 거기까지만 올린다. */
+  function lift(s, h, S, first) {
+    if (plate(h) || getComputedStyle(h).transform !== 'none' || ['::before', '::after'].some(function (p) { return !/^(none|normal)$/.test(getComputedStyle(h, p).content); })) return; /* 제목에 붙은 그림까지 움직이지 않는다 */
+    var top = S.top + S.width * (parseFloat(getComputedStyle(h).getPropertyValue('--hd-top')) || 1.75) / 100, w = d.createTreeWalker(s, 4), r = d.createRange();
+    while (w.nextNode()) {
+      if (!w.currentNode.data.trim() || h.contains(w.currentNode)) continue;
+      r.selectNodeContents(w.currentNode);
+      var b = r.getBoundingClientRect();
+      if (b.width && b.top < first.top && b.bottom < first.bottom && b.right > first.left) top = Math.max(top, b.bottom + S.width * 0.004);
+    }
+    var up = Math.min(box(h).top - top, S.width * 0.024);
+    if (up > 0) h.style.transform = 'translateY(' + -up / S.width * 100 + 'cqw)';
+  }
+  function plate(h) { return !/^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(h).backgroundColor); }
+  /* 두 줄 제목에 밀린 부제나 제목 자신이 다른 글자와 겹치는지 본다. */
+  function hits(s, h) {
+    var u = s.querySelector('[data-hd="sub"]'), a = [box(h)], w = d.createTreeWalker(s, 4), r = d.createRange();
+    if (u && u.textContent.trim()) a.push(box(u));
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (!n.data.trim() || h.contains(n) || (u && u.contains(n)) || /^(style|script|title|desc)$/i.test(p.tagName)) continue;
+      r.selectNodeContents(n);
+      var b = r.getBoundingClientRect();
+      if (b.width && a.some(function (q) { return b.left < q.right - 2 && b.right > q.left + 2 && b.top < q.bottom + 3 && b.bottom > q.top + 3; })) return true;
+    }
+    return false;
+  }
+  function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
   function fitTitles() {
-    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    var low = 1, all = [];
     slides().forEach(function (s) {
       if (s.hasAttribute('data-hd-skip')) return;
       var h = s.querySelector('[data-hd="title"]');
@@ -1027,21 +1072,30 @@ function breaks(word) {
         return e && e.getClientRects().length && e.textContent.trim();
       })[0];
       var S = s.getBoundingClientRect(), W = S.width;
-      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      ['white-space', 'font-size', 'max-width', 'line-height', 'transform', 'text-wrap'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
       var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      all.push([h, parseFloat(getComputedStyle(h).fontSize) / W * 100]);
       function bad() {
         var b = box(h);
         if (b.right > S.right - pad + 2) return true;
+        if (b.bottom > h.getBoundingClientRect().bottom + W * (plate(h) ? -0.009 : 0.004)) return true; /* 정해진 높이 밖으로 나가 잘린다 */
+        if (b.height > first.height * 1.5 && hits(s, h)) return true;
         return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
       }
       if (!bad()) return;
       var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
       h.style.whiteSpace = 'normal';
       h.style.lineHeight = '1.2';
+      h.style.setProperty('text-wrap', 'balance');
       h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      if (bad()) h.style.lineHeight = '1.14';
+      if (bad()) lift(s, h, S, first);
       while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
-      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (bad()) console.warn('제목이 깁니다. 줄이세요: ' + h.textContent.trim().slice(0, 40));
+      if (k < 1) low = Math.min(low, k);
     });
+    /* 한 장이라도 줄었으면 크기가 같던 본문 제목을 모두 같은 크기로 맞춘다. */
+    if (low < 1) all.forEach(function (a) { a[0].style.fontSize = a[1] * low + 'cqw'; });
   }
   function tidy() { try { fitTitles(); name(); } catch (e) {} }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });
