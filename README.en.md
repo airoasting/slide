@@ -200,7 +200,7 @@ The templates are sorted into ten groups by use. Three slides from each template
 
 | Template | Korean name on the site | Use it for |
 |---|---|---|
-| [Strategy Consulting Report](./docs/templates/consulting-deck/) | 전략 컨설팅 보고서 | Asking for approval of a large investment, with amounts and pass conditions |
+| [Strategy Consulting Report](./docs/templates/consulting-deck/) | 전략 컨설팅 보고서 | Asking for approval of a large investment, with conclusion headlines and familiar charts |
 | [Mid-Term Strategy](./docs/templates/strategy-atlas/) | 중장기 사업 전략 보고 | Setting investment and revenue targets for each business |
 | [Scenario Comparison](./docs/templates/scenario-fork/) | 사업계획 시나리오 비교 | Changing price, headcount and investment assumptions live in a meeting |
 | [Investment Approval](./docs/templates/navy-gold/) | 이사회 투자 승인안 | Showing the board the amount, the profit and the payback point |

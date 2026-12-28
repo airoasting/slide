@@ -186,7 +186,7 @@ https://github.com/airoasting/slide をクローンし、AGENTS.md に従って
 
 | テンプレート | サイトでの韓国語名 | 使う場面 |
 |---|---|---|
-| [戦略コンサルティング報告書](./docs/templates/consulting-deck/) | 전략 컨설팅 보고서 | 大型投資の承認を得る。累計額と通過条件を示す |
+| [戦略コンサルティング報告書](./docs/templates/consulting-deck/) | 전략 컨설팅 보고서 | 大型投資の承認を得る。結論の見出しとなじみのあるグラフで示す |
 | [中長期事業戦略の報告](./docs/templates/strategy-atlas/) | 중장기 사업 전략 보고 | 事業ごとの投資額と売上目標を決める |
 | [事業計画シナリオの比較](./docs/templates/scenario-fork/) | 사업계획 시나리오 비교 | 価格、人員、投資の前提を会議中に変えながら案を選ぶ |
 | [取締役会 投資承認案](./docs/templates/navy-gold/) | 이사회 투자 승인안 | 投資額、利益、回収時期を取締役会に示す |

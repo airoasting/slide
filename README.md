@@ -215,7 +215,7 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
   <img src="./docs/assets/screenshots/consulting-deck-11.png" width="32.5%" alt="전략 컨설팅 보고서 슬라이드 11" />
 </p>
 
-> 큰 투자의 승인을 받을 때 쓰는 보고서입니다. 금액은 수문이 올라간 높이로, 통과 조건은 열리고 닫힌 문으로 보여 줍니다.
+> 큰 투자의 승인을 받을 때 쓰는 보고서입니다. 제목마다 결론을 쓰고, 익숙한 차트 하나로 근거를 보여 줍니다.
 
 ### [중장기 사업 전략 보고 (Mid-Term Strategy)](./docs/templates/strategy-atlas/)
 
