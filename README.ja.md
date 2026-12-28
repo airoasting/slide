@@ -1,14 +1,14 @@
 # スライド・チャートライブラリ (Slide · Chart Library)
 
 <p align="center">
-  <a href="./README.en.md">English</a> ·
-  <a href="./README.md">한국어</a> ·
+  <a href="./README.md">English</a> ·
+  <a href="./README.ko.md">한국어</a> ·
   <b>日本語</b>
 </p>
 
 <p align="center">
   <a href="https://slide.airoasting.com/">
-    <img src="./docs/assets/og-image.png" alt="スライド・チャートライブラリ100。AIで作る発表資料のためのテンプレート50種とチャート50種" width="100%" />
+    <img src="./docs/assets/og-image-en.png" alt="スライド・チャートライブラリ100。AIで作る発表資料のためのテンプレート50種とチャート50種" width="100%" />
   </a>
 </p>
 
@@ -52,129 +52,9 @@ https://github.com/airoasting/slide をクローンし、AGENTS.md に従って
 @ファイル名.pdf このデザインでスライドを作れるように分析してください
 ```
 
-## チャート50種
-
-[チャートのページ](https://slide.airoasting.com/charts/)に、経営報告で使うチャート50種を架空のデータで描いて集めました。気に入ったチャートのプロンプトをコピーしてAIに貼り付け、最後に自分のデータを加えてください。チャートのコードとデザインはこのリポジトリで作ったもので、外部のチャートライブラリは使っていません。
-
-### 分布と推移 (15)
-
-<table>
-  <tr>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#histogram"><img src="./docs/assets/charts/histogram.webp" alt="ヒストグラム" width="100%" /><br />ヒストグラム</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#butterfly-bar"><img src="./docs/assets/charts/butterfly-bar.webp" alt="バタフライ棒グラフ" width="100%" /><br />バタフライ棒グラフ</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#box"><img src="./docs/assets/charts/box.webp" alt="箱ひげ図" width="100%" /><br />箱ひげ図</a></td>
-  </tr>
-  <tr>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#beeswarm"><img src="./docs/assets/charts/beeswarm.webp" alt="ビースウォーム" width="100%" /><br />ビースウォーム</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#ridgeline"><img src="./docs/assets/charts/ridgeline.webp" alt="リッジライン" width="100%" /><br />リッジライン</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#line"><img src="./docs/assets/charts/line.webp" alt="折れ線グラフ" width="100%" /><br />折れ線グラフ</a></td>
-  </tr>
-  <tr>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#area"><img src="./docs/assets/charts/area.webp" alt="面グラフ" width="100%" /><br />面グラフ</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#sparkline"><img src="./docs/assets/charts/sparkline.webp" alt="スパークライン" width="100%" /><br />スパークライン</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#scenario-fan"><img src="./docs/assets/charts/scenario-fan.webp" alt="シナリオ予測図" width="100%" /><br />シナリオ予測図</a></td>
-  </tr>
-  <tr>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#gantt-timeline"><img src="./docs/assets/charts/gantt-timeline.webp" alt="ガントチャート" width="100%" /><br />ガントチャート</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#timeline"><img src="./docs/assets/charts/timeline.webp" alt="タイムライン" width="100%" /><br />タイムライン</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#cohort"><img src="./docs/assets/charts/cohort.webp" alt="コホート図" width="100%" /><br />コホート図</a></td>
-  </tr>
-  <tr>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#calendar"><img src="./docs/assets/charts/calendar.webp" alt="カレンダーヒートマップ" width="100%" /><br />カレンダーヒートマップ</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#bump"><img src="./docs/assets/charts/bump.webp" alt="バンプチャート" width="100%" /><br />バンプチャート</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#stream"><img src="./docs/assets/charts/stream.webp" alt="ストリームグラフ" width="100%" /><br />ストリームグラフ</a></td>
-  </tr>
-</table>
-
-### KPI (4)
-
-<table>
-  <tr>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#spark-table"><img src="./docs/assets/charts/spark-table.webp" alt="指標表" width="100%" /><br />指標表</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#bullet"><img src="./docs/assets/charts/bullet.webp" alt="ブレットチャート" width="100%" /><br />ブレットチャート</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#gauge"><img src="./docs/assets/charts/gauge.webp" alt="ゲージ" width="100%" /><br />ゲージ</a></td>
-  </tr>
-  <tr>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#break-even"><img src="./docs/assets/charts/break-even.webp" alt="損益分岐図" width="100%" /><br />損益分岐図</a></td>
-  </tr>
-</table>
-
-### 比較と構成比 (15)
-
-<table>
-  <tr>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#bar"><img src="./docs/assets/charts/bar.webp" alt="棒グラフ" width="100%" /><br />棒グラフ</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#grouped-bar"><img src="./docs/assets/charts/grouped-bar.webp" alt="集合棒グラフ" width="100%" /><br />集合棒グラフ</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#stacked-bar"><img src="./docs/assets/charts/stacked-bar.webp" alt="積み上げ棒グラフ" width="100%" /><br />積み上げ棒グラフ</a></td>
-  </tr>
-  <tr>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#waterfall"><img src="./docs/assets/charts/waterfall.webp" alt="ウォーターフォール図" width="100%" /><br />ウォーターフォール図</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#tornado"><img src="./docs/assets/charts/tornado.webp" alt="感度分析図" width="100%" /><br />感度分析図</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#pareto"><img src="./docs/assets/charts/pareto.webp" alt="パレート図" width="100%" /><br />パレート図</a></td>
-  </tr>
-  <tr>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#lollipop"><img src="./docs/assets/charts/lollipop.webp" alt="ロリポップチャート" width="100%" /><br />ロリポップチャート</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#dumbbell"><img src="./docs/assets/charts/dumbbell.webp" alt="ダンベルチャート" width="100%" /><br />ダンベルチャート</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#slope"><img src="./docs/assets/charts/slope.webp" alt="スロープチャート" width="100%" /><br />スロープチャート</a></td>
-  </tr>
-  <tr>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#radar"><img src="./docs/assets/charts/radar.webp" alt="レーダーチャート" width="100%" /><br />レーダーチャート</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#pie"><img src="./docs/assets/charts/pie.webp" alt="円グラフ" width="100%" /><br />円グラフ</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#donut"><img src="./docs/assets/charts/donut.webp" alt="ドーナツグラフ" width="100%" /><br />ドーナツグラフ</a></td>
-  </tr>
-  <tr>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#segmented"><img src="./docs/assets/charts/segmented.webp" alt="構成比バー" width="100%" /><br />構成比バー</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#waffle"><img src="./docs/assets/charts/waffle.webp" alt="ワッフルチャート" width="100%" /><br />ワッフルチャート</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#marimekko"><img src="./docs/assets/charts/marimekko.webp" alt="マリメッコチャート" width="100%" /><br />マリメッコチャート</a></td>
-  </tr>
-</table>
-
-### 関係と流れ (9)
-
-<table>
-  <tr>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#scatter"><img src="./docs/assets/charts/scatter.webp" alt="散布図" width="100%" /><br />散布図</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#bubble"><img src="./docs/assets/charts/bubble.webp" alt="バブルチャート" width="100%" /><br />バブルチャート</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#heatmap"><img src="./docs/assets/charts/heatmap.webp" alt="ヒートマップ" width="100%" /><br />ヒートマップ</a></td>
-  </tr>
-  <tr>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#network"><img src="./docs/assets/charts/network.webp" alt="ネットワーク図" width="100%" /><br />ネットワーク図</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#parallel"><img src="./docs/assets/charts/parallel.webp" alt="平行座標" width="100%" /><br />平行座標</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#risk-matrix"><img src="./docs/assets/charts/risk-matrix.webp" alt="リスクマップ" width="100%" /><br />リスクマップ</a></td>
-  </tr>
-  <tr>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#funnel"><img src="./docs/assets/charts/funnel.webp" alt="ファネルチャート" width="100%" /><br />ファネルチャート</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#sankey"><img src="./docs/assets/charts/sankey.webp" alt="サンキー図" width="100%" /><br />サンキー図</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#chord"><img src="./docs/assets/charts/chord.webp" alt="コード図" width="100%" /><br />コード図</a></td>
-  </tr>
-</table>
-
-### 階層 (3)
-
-<table>
-  <tr>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#treemap"><img src="./docs/assets/charts/treemap.webp" alt="ツリーマップ" width="100%" /><br />ツリーマップ</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#tree"><img src="./docs/assets/charts/tree.webp" alt="ツリー図" width="100%" /><br />ツリー図</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#sunburst"><img src="./docs/assets/charts/sunburst.webp" alt="サンバースト図" width="100%" /><br />サンバースト図</a></td>
-  </tr>
-</table>
-
-### 地図 (4)
-
-<table>
-  <tr>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#choropleth"><img src="./docs/assets/charts/choropleth.webp" alt="階級区分図" width="100%" /><br />階級区分図</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#symbol-map"><img src="./docs/assets/charts/symbol-map.webp" alt="記号地図" width="100%" /><br />記号地図</a></td>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#tile-map"><img src="./docs/assets/charts/tile-map.webp" alt="タイル格子地図" width="100%" /><br />タイル格子地図</a></td>
-  </tr>
-  <tr>
-    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#flow-map"><img src="./docs/assets/charts/flow-map.webp" alt="流線図" width="100%" /><br />流線図</a></td>
-  </tr>
-</table>
-
 ## テンプレート50種
 
-用途ごとに十の分類に分けました。各テンプレートのスライド3枚は[韓国語版のREADME](./README.md)で見られます。
+用途ごとに十の分類に分けました。各テンプレートのスライド3枚は[韓国語版のREADME](./README.ko.md)で見られます。
 
 ### 1. 戦略と経営報告 (6)
 
@@ -335,6 +215,126 @@ https://github.com/airoasting/slide をクローンし、AGENTS.md に従って
 | [画面改善のレビュー](./docs/templates/soft-neumorph/) | 화면 개편 리뷰 | アプリ画面の変更前と変更後を比べる |
 | [発売後の成果と運営移行の報告](./docs/templates/board-game/) | 출시 성과와 운영 전환 보고 | 発売後に残った利用者と売上を報告し、運営予算の承認を得る |
 
+## チャート50種
+
+[チャートのページ](https://slide.airoasting.com/charts/)に、経営報告で使うチャート50種を架空のデータで描いて集めました。気に入ったチャートのプロンプトをコピーしてAIに貼り付け、最後に自分のデータを加えてください。チャートのコードとデザインはこのリポジトリで作ったもので、外部のチャートライブラリは使っていません。
+
+### 分布と推移 (15)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#histogram"><img src="./docs/assets/charts/histogram.webp" alt="ヒストグラム" width="100%" /><br />ヒストグラム</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#butterfly-bar"><img src="./docs/assets/charts/butterfly-bar.webp" alt="バタフライ棒グラフ" width="100%" /><br />バタフライ棒グラフ</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#box"><img src="./docs/assets/charts/box.webp" alt="箱ひげ図" width="100%" /><br />箱ひげ図</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#beeswarm"><img src="./docs/assets/charts/beeswarm.webp" alt="ビースウォーム" width="100%" /><br />ビースウォーム</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#ridgeline"><img src="./docs/assets/charts/ridgeline.webp" alt="リッジライン" width="100%" /><br />リッジライン</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#line"><img src="./docs/assets/charts/line.webp" alt="折れ線グラフ" width="100%" /><br />折れ線グラフ</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#area"><img src="./docs/assets/charts/area.webp" alt="面グラフ" width="100%" /><br />面グラフ</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#sparkline"><img src="./docs/assets/charts/sparkline.webp" alt="スパークライン" width="100%" /><br />スパークライン</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#scenario-fan"><img src="./docs/assets/charts/scenario-fan.webp" alt="シナリオ予測図" width="100%" /><br />シナリオ予測図</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#gantt-timeline"><img src="./docs/assets/charts/gantt-timeline.webp" alt="ガントチャート" width="100%" /><br />ガントチャート</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#timeline"><img src="./docs/assets/charts/timeline.webp" alt="タイムライン" width="100%" /><br />タイムライン</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#cohort"><img src="./docs/assets/charts/cohort.webp" alt="コホート図" width="100%" /><br />コホート図</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#calendar"><img src="./docs/assets/charts/calendar.webp" alt="カレンダーヒートマップ" width="100%" /><br />カレンダーヒートマップ</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#bump"><img src="./docs/assets/charts/bump.webp" alt="バンプチャート" width="100%" /><br />バンプチャート</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#stream"><img src="./docs/assets/charts/stream.webp" alt="ストリームグラフ" width="100%" /><br />ストリームグラフ</a></td>
+  </tr>
+</table>
+
+### KPI (4)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#spark-table"><img src="./docs/assets/charts/spark-table.webp" alt="指標表" width="100%" /><br />指標表</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#bullet"><img src="./docs/assets/charts/bullet.webp" alt="ブレットチャート" width="100%" /><br />ブレットチャート</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#gauge"><img src="./docs/assets/charts/gauge.webp" alt="ゲージ" width="100%" /><br />ゲージ</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#break-even"><img src="./docs/assets/charts/break-even.webp" alt="損益分岐図" width="100%" /><br />損益分岐図</a></td>
+  </tr>
+</table>
+
+### 比較と構成比 (15)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#bar"><img src="./docs/assets/charts/bar.webp" alt="棒グラフ" width="100%" /><br />棒グラフ</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#grouped-bar"><img src="./docs/assets/charts/grouped-bar.webp" alt="集合棒グラフ" width="100%" /><br />集合棒グラフ</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#stacked-bar"><img src="./docs/assets/charts/stacked-bar.webp" alt="積み上げ棒グラフ" width="100%" /><br />積み上げ棒グラフ</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#waterfall"><img src="./docs/assets/charts/waterfall.webp" alt="ウォーターフォール図" width="100%" /><br />ウォーターフォール図</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#tornado"><img src="./docs/assets/charts/tornado.webp" alt="感度分析図" width="100%" /><br />感度分析図</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#pareto"><img src="./docs/assets/charts/pareto.webp" alt="パレート図" width="100%" /><br />パレート図</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#lollipop"><img src="./docs/assets/charts/lollipop.webp" alt="ロリポップチャート" width="100%" /><br />ロリポップチャート</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#dumbbell"><img src="./docs/assets/charts/dumbbell.webp" alt="ダンベルチャート" width="100%" /><br />ダンベルチャート</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#slope"><img src="./docs/assets/charts/slope.webp" alt="スロープチャート" width="100%" /><br />スロープチャート</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#radar"><img src="./docs/assets/charts/radar.webp" alt="レーダーチャート" width="100%" /><br />レーダーチャート</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#pie"><img src="./docs/assets/charts/pie.webp" alt="円グラフ" width="100%" /><br />円グラフ</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#donut"><img src="./docs/assets/charts/donut.webp" alt="ドーナツグラフ" width="100%" /><br />ドーナツグラフ</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#segmented"><img src="./docs/assets/charts/segmented.webp" alt="構成比バー" width="100%" /><br />構成比バー</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#waffle"><img src="./docs/assets/charts/waffle.webp" alt="ワッフルチャート" width="100%" /><br />ワッフルチャート</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#marimekko"><img src="./docs/assets/charts/marimekko.webp" alt="マリメッコチャート" width="100%" /><br />マリメッコチャート</a></td>
+  </tr>
+</table>
+
+### 関係と流れ (9)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#scatter"><img src="./docs/assets/charts/scatter.webp" alt="散布図" width="100%" /><br />散布図</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#bubble"><img src="./docs/assets/charts/bubble.webp" alt="バブルチャート" width="100%" /><br />バブルチャート</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#heatmap"><img src="./docs/assets/charts/heatmap.webp" alt="ヒートマップ" width="100%" /><br />ヒートマップ</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#network"><img src="./docs/assets/charts/network.webp" alt="ネットワーク図" width="100%" /><br />ネットワーク図</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#parallel"><img src="./docs/assets/charts/parallel.webp" alt="平行座標" width="100%" /><br />平行座標</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#risk-matrix"><img src="./docs/assets/charts/risk-matrix.webp" alt="リスクマップ" width="100%" /><br />リスクマップ</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#funnel"><img src="./docs/assets/charts/funnel.webp" alt="ファネルチャート" width="100%" /><br />ファネルチャート</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#sankey"><img src="./docs/assets/charts/sankey.webp" alt="サンキー図" width="100%" /><br />サンキー図</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#chord"><img src="./docs/assets/charts/chord.webp" alt="コード図" width="100%" /><br />コード図</a></td>
+  </tr>
+</table>
+
+### 階層 (3)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#treemap"><img src="./docs/assets/charts/treemap.webp" alt="ツリーマップ" width="100%" /><br />ツリーマップ</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#tree"><img src="./docs/assets/charts/tree.webp" alt="ツリー図" width="100%" /><br />ツリー図</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#sunburst"><img src="./docs/assets/charts/sunburst.webp" alt="サンバースト図" width="100%" /><br />サンバースト図</a></td>
+  </tr>
+</table>
+
+### 地図 (4)
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#choropleth"><img src="./docs/assets/charts/choropleth.webp" alt="階級区分図" width="100%" /><br />階級区分図</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#symbol-map"><img src="./docs/assets/charts/symbol-map.webp" alt="記号地図" width="100%" /><br />記号地図</a></td>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#tile-map"><img src="./docs/assets/charts/tile-map.webp" alt="タイル格子地図" width="100%" /><br />タイル格子地図</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="https://slide.airoasting.com/charts/#flow-map"><img src="./docs/assets/charts/flow-map.webp" alt="流線図" width="100%" /><br />流線図</a></td>
+  </tr>
+</table>
+
 ## 参考にしたオープンソース
 
 次の二つから着想を得ました。
@@ -342,7 +342,7 @@ https://github.com/airoasting/slide をクローンし、AGENTS.md に従って
 - テンプレート: [zarazhangrui/beautiful-html-templates](https://github.com/zarazhangrui/beautiful-html-templates)
 - チャート: [Junhan2/ztd-charts](https://github.com/Junhan2/ztd-charts)
 
-更新履歴は[韓国語版のREADME](./README.md#업데이트-내역)にあります。
+更新履歴は[韓国語版のREADME](./README.ko.md#업데이트-내역)にあります。
 
 ## ライセンス
 

@@ -50,7 +50,7 @@ if (synced !== page) {
   console.log('Synced names, slide counts, taglines, mood and occasion in docs/index.html.');
 }
 
-const README_PATH = new URL('README.md', HOME);
+const README_PATH = new URL('README.ko.md', HOME);
 const readme = readFileSync(README_PATH, 'utf8');
 let intro = readme;
 for (const { slug, tagline, name } of cards) {
@@ -62,5 +62,5 @@ for (const { slug, tagline, name } of cards) {
 }
 if (intro !== readme) {
   writeFileSync(README_PATH, intro, 'utf8');
-  console.log('Synced taglines in README.md.');
+  console.log('Synced taglines in README.ko.md.');
 }

@@ -39,11 +39,11 @@ fi
 if [ -n "$need_index" ]; then
   # 카드와 README도 함께 맞춘다. 커밋하지 않은 다른 수정이 있으면 그 파일은 담지 않는다.
   git diff --quiet -- docs/index.html && page_clean=1 || page_clean=
-  git diff --quiet -- README.md && readme_clean=1 || readme_clean=
+  git diff --quiet -- README.ko.md && readme_clean=1 || readme_clean=
   node scripts/build-index.mjs || { echo "pre-commit: index.json 생성 실패" >&2; exit 1; }
   git add docs/index.json
   [ -n "$page_clean" ] && git add docs/index.html
-  [ -n "$readme_clean" ] && git add README.md
+  [ -n "$readme_clean" ] && git add README.ko.md
 fi
 
 exit 0
