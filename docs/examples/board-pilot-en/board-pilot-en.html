@@ -1,0 +1,655 @@
+<!doctype html>
+<!-- 직접 고칠 때: 글은 화면에 보이는 문장을 찾아 바꾼다. 제목은 40자까지다. 차트 숫자는 DATA에서 바꾸고, 제목과 부제의 숫자는 따로 바꾼다. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cedar Relay · Board pilot decision | Slide Library</title>
+<!-- Fully offline English demo. Uses installed Pretendard or browser system sans-serif. -->
+<style>
+* { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html, body { background: var(--paper); color: var(--ink); font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, Arial, sans-serif; word-break: normal; -webkit-font-smoothing: antialiased; }
+.slide { position: absolute; inset: 0; width: 100cqw; height: 100cqh; overflow: hidden; background: var(--paper); font-size: 1.125cqw; line-height: 1.5; font-variant-numeric: tabular-nums; visibility: hidden; }
+.slide.active { visibility: visible; }
+@media print { .slide { position: relative; inset: auto; visibility: visible; break-after: page; } .slide:last-child { break-after: auto; } }
+.fig { display: block; width: 100%; height: 100%; overflow: visible; }
+.fig text { font-family: inherit; fill: var(--ink); }
+.fig .b { font-weight: 700; }
+.fig .m { fill: var(--dim); }
+.fig .w { fill: #fff; }
+.fig .s { fill: var(--sign); }
+/* 색: 콘크리트 회색 위에 흙탕물 하나. 신호색은 원금선, 막힌 문, 모자란 양에만 쓴다 */
+:root { --paper: #F7F5F0; --ink: #211D17; --dim: #5F574A; --water: #8A5A12; --deep: #5C3A08; --shoal: #EBD7AC; --stone: #E2DDD2; --pier: #A69C8A; --sign: #1B2A86; }
+.head { position: absolute; left: 5cqw; right: 5cqw; top: 3.25cqw; }
+.head h2 { font-size: var(--fit, 2.875cqw); line-height: 3.75cqw; font-weight: 750; letter-spacing: -.022em; white-space: nowrap; }
+.head div { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 2.125cqw; }
+.head p { font-size: var(--fit, 1.5cqw); line-height: 2.125cqw; font-weight: 700; letter-spacing: -.012em; }
+.head span { font-size: 1.0625cqw; line-height: 1.75cqw; color: var(--deep); font-weight: 600; padding-left: 1.625cqw; position: relative; white-space: nowrap; }
+.head span::before { content: ''; position: absolute; left: 0; top: 0.3125cqw; width: 1cqw; height: 1.125cqw; border: 0.125cqw solid var(--ink); border-top: 0; background: linear-gradient(var(--paper) 45%, var(--water) 45%); }
+.field { position: absolute; left: 5cqw; right: 5cqw; top: 14.25cqw; height: 36.25cqw; }
+.foot { position: absolute; left: 5cqw; width: 79.375cqw; top: 51.5cqw; font-size: 1cqw; line-height: 1.4375cqw; color: var(--dim); }
+.full { position: absolute; inset: 0; }
+.fig .stone { fill: var(--stone); } .fig .pier { fill: var(--pier); } .fig .water { fill: var(--water); } .fig .shoal { fill: var(--shoal); } .fig .card { fill: var(--paper); }
+.fig .face { stroke: var(--deep); stroke-width: 4; } .fig .door { fill: var(--ink); } .fig .alarm { fill: var(--sign); } .fig .flow { stroke: #fff; stroke-opacity: .5; stroke-width: 2; } .fig .gauge { stroke: #fff; stroke-width: 3; fill: none; } .fig .bed { stroke: var(--ink); stroke-width: 3; }
+.fig .line { stroke: var(--ink); stroke-width: 1.5; fill: none; } .fig .hair { stroke: var(--pier); stroke-width: 1; }
+.fig .mark { stroke: var(--sign); stroke-width: 3.5; stroke-dasharray: 11 7; fill: none; } .fig .d { fill: var(--deep); }
+.fig .boat { fill: var(--paper); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+/* 표지 */
+.mast { position: absolute; left: 5cqw; top: 4.125cqw; width: 70cqw; }
+.mast b { font-size: 1.25cqw; font-weight: 700; }
+.mast h1 { font-size: 5.5cqw; line-height: 6.5cqw; letter-spacing: -.035em; font-weight: 800; margin-top: 2.125cqw; }
+.mast p { font-size: 1.5625cqw; line-height: 2.375cqw; font-weight: 500; margin-top: 1.5cqw; }
+/* 위험 표: 행마다 문 세 짝 */
+.gates { display: grid; grid-template-columns: 14.75cqw repeat(3, 1fr) 15.625cqw; grid-template-rows: 1.875cqw; grid-auto-rows: 1fr; column-gap: 1.25cqw; row-gap: 0.75cqw; height: 31.75cqw; }
+.gates > em { font-style: normal; font-size: 1.0625cqw; font-weight: 700; color: var(--dim); }
+.gates .risk { border-top: 0.125cqw solid var(--ink); padding-top: 0.5625cqw; }
+.gates b { display: block; font-size: 1.375cqw; line-height: 1.875cqw; font-weight: 700; }
+.gates .risk span, .gates .left span { font-size: 1.0625cqw; line-height: 1.5625cqw; display: block; color: var(--dim); }
+.gates .door { background: var(--stone); border: 0.5cqw solid var(--ink); border-bottom: 0; padding: 0 1cqw; display: flex; align-items: center; font-size: 1.125cqw; line-height: 1.625cqw; }
+.gates .left { background: var(--water); color: #fff; padding: 0.625cqw 1.125cqw; display: flex; flex-direction: column; justify-content: center; }
+.gates .left span { color: #fff; }
+.after { margin-top: 1.125cqw; font-size: 1.1875cqw; line-height: 1.75cqw; } .after b { color: var(--deep); }
+/* 마지막 장과 장 구분: 물이 가득 찬 갑실 */
+.brim { background: var(--water); color: #fff; }
+.brim h2 { position: absolute; left: 5cqw; top: 4.125cqw; font-size: var(--fit, 3cqw); line-height: 3.875cqw; font-weight: 750; letter-spacing: -.022em; }
+.brim p { position: absolute; left: 5cqw; top: 9.125cqw; font-size: 1.5cqw; font-weight: 600; }
+.brim ol { position: absolute; left: 5cqw; right: 5cqw; top: 16.25cqw; font-size: 2cqw; line-height: 4.75cqw; font-weight: 600; list-style-position: inside; }
+</style>
+<style id="sl-169">
+  /* 인터넷이 끊긴 윈도우 PC에서 맑은 고딕을 Pretendard 폭에 맞춘다. */
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 100 599; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"), local("MalgunGothicBold"); font-weight: 600 900; size-adjust: 87%; ascent-override: 109%; descent-override: 27.6%; line-gap-override: 0%; }
+  @media (max-height: 500px) { html.sl-scroll { --sl-pad: 4px !important; } }
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
+  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
+<style id="sl-fit">
+  /* 축소 무대 (slide-library 공통). 칸이 1600px보다 좁으면 슬라이드를 1600×900으로 그린 뒤 통째로 줄인다.
+     글자 크기의 px 하한이 작은 화면에서 넘치지 않게 한다. 배율은 바로 아래 스크립트가 정하고, 인쇄에는 걸리지 않는다. */
+  @media screen {
+    html.sl-fit:not(.sl-scroll) .sl-frame { left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important; margin: -450px 0 0 -800px !important; width: 1600px !important; height: 900px !important; transform: scale(var(--sl-k, 1)) !important; transform-origin: 50% 50% !important; }
+    html.sl-fit-cell.sl-scroll body { overflow-x: clip !important; }
+    html.sl-fit-cell.sl-scroll .sl-frame { width: 1600px !important; margin: 0 calc(50% - 800px) !important; }
+    html.sl-fit-cell.sl-scroll .sl-cell { width: 1600px; height: 900px; aspect-ratio: auto; transform: scale(var(--sl-kc, 1)); transform-origin: 50% 0; margin-bottom: calc(900px * (var(--sl-kc, 1) - 1)); }
+  }
+</style>
+<script id="sl-fit-js">
+/* 축소 무대 배율 (slide-library 공통). 발표 모드는 창에, 스크롤 모드는 칸에 맞춘다. */
+(function () {
+  var root = document.documentElement;
+  function lim(min, v, max) { return Math.max(min, Math.min(v, max)); }
+  function fit() {
+    var w = root.clientWidth || innerWidth, h = innerHeight;
+    var k = Math.min(w / 1600, h / 900);
+    var side = lim(12, w * 0.04, 56), pad = h < 500 ? 4 : lim(16, w * 0.04, 56);
+    var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
+    root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
+    root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
+  }
+  fit();
+  addEventListener('resize', fit);
+})();
+</script>
+<style id="sl-lang">
+  /* 다른 언어 (slide-library 공통). <html lang>을 ja나 zh-CN으로 바꾸면 한자가 있는 글꼴과 그 언어의 줄바꿈을 쓴다. */
+  .sl-frame:lang(ja), .sl-frame:lang(ja) * { font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif !important; word-break: normal !important; line-break: strict; }
+  .sl-frame:lang(zh), .sl-frame:lang(zh) * { font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif !important; word-break: normal !important; line-break: strict; }
+  @supports (word-break: auto-phrase) { .sl-frame:lang(ja), .sl-frame:lang(ja) * { word-break: auto-phrase !important; } }
+</style>
+<script id="sl-lang-js">
+/* 조작 바와 화면 낭독기의 말 (slide-library 공통). <html lang>을 따른다. */
+window.slWord = (function () {
+  var all = {
+    ko: { bar: '슬라이드 조작', prev: '이전 슬라이드', prevTip: '이전 (←)', next: '다음 슬라이드', nextTip: '다음 (→)', full: '전체화면', fullTip: '전체화면 (F)', slide: '슬라이드', chart: '차트 값: ' },
+    en: { bar: 'Slide controls', prev: 'Previous slide', prevTip: 'Previous (←)', next: 'Next slide', nextTip: 'Next (→)', full: 'Full screen', fullTip: 'Full screen (F)', slide: 'slide', chart: 'Chart values: ' },
+    ja: { bar: 'スライドの操作', prev: '前のスライド', prevTip: '前へ (←)', next: '次のスライド', nextTip: '次へ (→)', full: '全画面表示', fullTip: '全画面表示 (F)', slide: 'スライド', chart: 'グラフの値: ' },
+    zh: { bar: '幻灯片控制', prev: '上一张', prevTip: '上一张 (←)', next: '下一张', nextTip: '下一张 (→)', full: '全屏', fullTip: '全屏 (F)', slide: '幻灯片', chart: '图表数值: ' }
+  };
+  var lang = (document.documentElement.lang || 'ko').slice(0, 2), w = all[lang] || all.en;
+  if (lang !== 'ko') document.addEventListener('DOMContentLoaded', function () {
+    [['.sl-nav', 'bar'], ['.sl-nav-prev', 'prev', 'prevTip'], ['.sl-nav-next', 'next', 'nextTip'], ['.sl-fs-btn', 'full', 'fullTip']].forEach(function (a) {
+      var e = document.querySelector(a[0]);
+      if (!e) return;
+      e.setAttribute('aria-label', w[a[1]]);
+      if (a[2]) e.title = w[a[2]];
+    });
+  });
+  return w;
+})();
+</script>
+<style>
+.demo-kicker{font-size:1.25cqw;font-weight:700;color:var(--deep)}
+.demo-ask{position:absolute;left:5cqw;right:5cqw;top:31cqw;display:grid;grid-template-columns:1fr 1.1fr;gap:3cqw;border-top:.15cqw solid var(--ink);padding-top:1.5cqw}
+.demo-ask strong{display:block;font-size:4.5cqw;line-height:4.8cqw;font-weight:800;color:var(--deep)}
+.demo-ask small{display:block;font-size:1.3cqw;line-height:1.7cqw;color:var(--dim);max-width:35cqw}
+.budget{display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw;align-items:end;height:13.4cqw}
+.budget .chamber{position:relative;height:100%;border-left:.5cqw solid var(--pier);border-right:.5cqw solid var(--pier);border-bottom:.2cqw solid var(--ink);display:flex;flex-direction:column;justify-content:flex-end;text-align:center;background:var(--stone)}
+.budget .water{height:var(--ratio);min-height:4.7cqw;background:var(--water);color:white;border-top:.2cqw solid var(--deep);padding:.6cqw .3cqw;font-size:1.3cqw;font-weight:700}
+.budget .chamber span{position:absolute;bottom:-2cqw;left:-1cqw;right:-1cqw;font-size:1.08cqw;font-weight:700;line-height:1.4}
+.demo-flow{height:22cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw;align-items:stretch}
+.demo-flow article{position:relative;border-top:.18cqw solid var(--ink);padding:1.1cqw 1.15cqw;background:var(--stone);border-left:.45cqw solid var(--pier);border-right:.3cqw solid var(--pier)}
+.demo-flow article.hot{background:var(--shoal);border-color:var(--deep);border-top:.25cqw solid var(--deep)}
+.demo-flow b{font-size:1.65cqw;line-height:2.05cqw;display:block;margin-bottom:1.1cqw}
+.demo-flow .no{font-size:1cqw;color:var(--dim);display:block;margin-bottom:1.1cqw;font-weight:700}
+.demo-flow p{font-size:1.3cqw;line-height:1.8cqw}
+.demo-flow .flag{position:absolute;bottom:0;left:0;right:0;background:var(--water);color:white;padding:.8cqw;font-size:1.1cqw;font-weight:700;min-height:4.6cqw}
+.demo-flow article:not(:last-child)::after{content:'→';position:absolute;z-index:2;right:-1.42cqw;top:8.5cqw;color:var(--ink);font-weight:700;font-size:1.65cqw}
+.demo-note{margin-top:2.3cqw;border-top:.13cqw solid var(--ink);padding-top:1.3cqw;display:grid;grid-template-columns:1fr 3fr;gap:2cqw;font-size:1.4cqw;line-height:1.8cqw}
+.demo-note b{color:var(--deep)}
+.experiment{display:grid;grid-template-columns:16cqw 1fr 1fr 1fr;gap:1cqw;align-items:stretch;grid-template-rows:4.5cqw 8.7cqw 8.7cqw 5.5cqw}
+.experiment .lab{align-self:center;font-size:1.17cqw;font-weight:700;color:var(--dim)}
+.experiment .cap{border-top:.2cqw solid var(--ink);padding:.75cqw .8cqw;font-size:1.45cqw;font-weight:750;line-height:1.75cqw}
+.experiment .cell{background:var(--stone);border-left:.45cqw solid var(--pier);border-right:.45cqw solid var(--pier);padding:.9cqw .9cqw;font-size:1.25cqw;line-height:1.65cqw}
+.experiment .chosen{background:var(--shoal);border-color:var(--water)}
+.experiment .compare{background:var(--water);color:#fff;font-size:1.32cqw;font-weight:700;text-align:center;display:flex;align-items:center;justify-content:center;padding:.65cqw}
+.experiment .compare.dim{background:var(--stone);color:var(--ink)}
+.demo-gates{display:grid;grid-template-columns:15.5cqw 1.45fr 1fr 15cqw;gap:.75cqw 1cqw;grid-template-rows:2.3cqw repeat(4,6.4cqw);align-items:stretch}
+.demo-gates .col{font-size:1.1cqw;color:var(--dim);font-weight:700;align-self:end;border-bottom:.13cqw solid var(--ink);padding-bottom:.45cqw}
+.demo-gates .risk{border-top:.12cqw solid var(--ink);padding:.65cqw 0;font-size:1.4cqw;font-weight:750}
+.demo-gates .door{background:var(--stone);border:.38cqw solid var(--ink);border-bottom:0;padding:.65cqw .75cqw;display:flex;align-items:center;font-size:1.19cqw;line-height:1.55cqw}
+.demo-gates .owner{background:var(--shoal);padding:.8cqw;display:flex;align-items:center;font-size:1.18cqw;line-height:1.5cqw;color:var(--deep);font-weight:600}
+.demo-gates .answer{background:var(--water);color:white;padding:.7cqw;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.2cqw;font-weight:700}
+.demo-close{margin-top:1.1cqw;font-size:1.2cqw;line-height:1.6cqw}.demo-close strong{color:var(--deep)}
+.foot a{color:var(--sign);font-weight:700;text-decoration:underline;text-underline-offset:.1cqw}
+</style>
+<style>
+.demo-ask{grid-template-columns:1fr 1fr;top:31cqw;gap:4cqw}
+.demo-ask strong{font-size:3.95cqw;letter-spacing:-.035em;white-space:nowrap;line-height:4.8cqw}
+.demo-ask small{max-width:39cqw}
+.decision-panel{display:grid;grid-template-columns:1fr 1fr;gap:1cqw;align-self:start}
+.decision-panel article{min-height:10.2cqw;background:var(--stone);padding:1.1cqw;border-top:.22cqw solid var(--ink)}
+.decision-panel article:last-child{background:var(--shoal);border-color:var(--deep)}
+.decision-panel b{display:block;font-size:1.7cqw;line-height:2.1cqw;color:var(--deep);margin-bottom:.8cqw}
+.decision-panel p{font-size:1.2cqw;line-height:1.65cqw}
+</style>
+</head>
+<body>
+<div class="sl-frame">
+<section class="slide active" data-id="decision" data-hd-skip>
+  <div class="mast"><b>CEDAR RELAY · FICTIONAL BOARD BRIEF</b><h1>AI repeat-order<br>pilot</h1><p>Approve a limited trial, not a full rollout.</p></div>
+  <div class="demo-ask">
+    <div><span class="demo-kicker">Proposed spending cap</span><strong>KRW 120 million</strong><small>Proposed investment ceiling, not actual spending or forecast returns.</small></div>
+    <div class="decision-panel"><article><b>90 days</b><p>Test a bounded repeat-order workflow.</p></article><article><b>Day 90</b><p>Return to the board with evidence and a new decision.</p></article></div>
+  </div><p class="foot">Fictional brief. No baseline, measured savings, payback or interviews are supplied. <a href="https://github.com/airoasting/slide" target="_blank" rel="noopener noreferrer">Slide Library</a></p>
+</section>
+<section class="slide" data-id="baseline">
+ <header class="head"><h2 data-hd="title">Establish a baseline before testing</h2><div><p data-hd="sub">Proposed repeat-order workflow · validate with the team</p><span>Baseline not supplied</span></div></header>
+ <div class="field" data-hd="body"><div class="demo-flow">
+ <article><span class="no">01 · Request</span><b>Receive order</b><p>Identify order intent, product, quantity and eligibility.</p></article>
+ <article><span class="no">02 · Prepare</span><b>Prepare quote</b><p>Check price, inventory and approved terms.</p></article>
+ <article class="hot"><span class="no">03 · Review</span><b>Resolve exceptions</b><p>Route uncertain cases to an authorized reviewer.</p><p class="flag">Hypothesis to test: review time and rework.</p></article>
+ <article><span class="no">04 · Confirm</span><b>Confirm order</b><p>Record approval and completion against the agreed standard.</p></article></div>
+ <div class="demo-note"><b>Measure first</b><p>Record current acceptance, elapsed time, review and rework effort, exceptions and cost. Establish the baseline before judging improvement.</p></div></div>
+ <p class="foot">Proposed process map, not a description of Cedar Relay's actual operations. No baseline data available.</p>
+</section>
+<section class="slide" data-id="comparison">
+ <header class="head"><h2 data-hd="title">Compare redesign with agent assistance</h2><div><p data-hd="sub">Proposed pilot design · comparable eligible orders</p><span>Same acceptance standard</span></div></header>
+ <div class="field" data-hd="body"><div class="experiment">
+ <div></div><div class="cap">A · Current process</div><div class="cap">B · Redesign only</div><div class="cap">C · Redesign + agent</div>
+ <div class="lab">Repeat orders</div><div class="cell">Observe the existing process after its baseline is established.</div><div class="cell chosen">Apply the new workflow and explicit order rules.</div><div class="cell chosen">Use the same rules; delegate eligible drafting to an agent.</div>
+ <div class="lab">Exceptions</div><div class="cell">Record existing review and escalation.</div><div class="cell chosen">Route exceptions to authorized staff.</div><div class="cell chosen">Route exceptions to authorized staff; log agent fallbacks.</div>
+ <div class="lab">Compare</div><div class="compare dim">A → B: workflow effect</div><div class="compare" style="grid-column:span 2">B → C: incremental agent effect</div>
+ </div><p class="demo-close">Confirm sample size, matching and measurement plan before launch. Separate setup from operating cost.</p></div>
+ <p class="foot">All groups are proposed design choices. No sample size, outcomes, savings or vendor claims are supplied.</p>
+</section>
+<section class="slide" data-id="day90">
+ <header class="head"><h2 data-hd="title">Bring a decision back on Day 90</h2><div><p data-hd="sub">Proposed review criteria · set thresholds before launch</p><span>Do not assume returns</span></div></header>
+ <div class="field" data-hd="body"><div class="demo-gates">
+ <div class="col">Gate</div><div class="col">Evidence to collect</div><div class="col">Proposed owner</div><div class="col">If insufficient</div>
+ <div class="risk">Quality</div><div class="door">Acceptance and critical errors against the agreed standard.</div><div class="owner">Operations<br>Acceptance log</div><div class="answer">Rework</div>
+ <div class="risk">Effort</div><div class="door">Elapsed time, review, rework and fallback versus baseline and B.</div><div class="owner">Process lead<br>Time log</div><div class="answer">Redesign</div>
+ <div class="risk">Control</div><div class="door">Approval compliance, exceptions and unauthorized actions.</div><div class="owner">Risk lead<br>Approval log</div><div class="answer">Stop</div>
+ <div class="risk">Economics</div><div class="door">Actual pilot cost against the cap; cost per accepted order.</div><div class="owner">Finance<br>Cost and volume log</div><div class="answer">Hold</div>
+ </div><p class="demo-close"><strong>Today’s request:</strong> Approve the KRW 120 million pilot cap. Return on Day 90 to continue, revise or stop.</p></div>
+ <p class="foot">Measured results and payback are unavailable. <a href="https://github.com/airoasting/slide" target="_blank" rel="noopener noreferrer">Explore the Slide Library on GitHub.</a></p>
+</section>
+</div>
+<script>
+(()=>{const stage=document.querySelector('.sl-frame'),pages=[...stage.querySelectorAll('.slide')]; let at=0; const last=pages.length-1,typing='input,textarea,select,[contenteditable="true"]';window.showSlide=n=>{at=Math.min(last,Math.max(0,n));pages.forEach((p,k)=>p.classList.toggle('active',k===at));};const jump={ArrowRight:()=>at+1,ArrowDown:()=>at+1,PageDown:()=>at+1,' ':()=>at+1,ArrowLeft:()=>at-1,ArrowUp:()=>at-1,PageUp:()=>at-1,Home:()=>0,End:()=>last};document.addEventListener('keydown',ev=>{if(!jump[ev.key]||ev.ctrlKey||ev.metaKey||ev.altKey||ev.target.closest?.(typing)||document.documentElement.classList.contains('sl-scroll'))return;if(ev.key===' '&&ev.target.closest?.('button,a'))return;ev.preventDefault();window.showSlide(jump[ev.key]());});stage.addEventListener('click',ev=>{if(document.documentElement.classList.contains('sl-scroll')||ev.target.closest('.sl-fs,a,button,[role="button"],'+typing))return;const box=stage.getBoundingClientRect();window.showSlide(at+(ev.clientX>box.left+box.width/2?1:-1));});})();
+</script>
+<div class="sl-fs sl-nav" role="toolbar" aria-label="Slide controls">
+  <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="Previous slide" title="Previous (←)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <span class="sl-nav-count" aria-live="polite"><span class="sl-nav-cur">1</span> / <span class="sl-nav-total">1</span></span>
+  <button class="sl-nav-btn sl-nav-next" type="button" aria-label="Next slide" title="Next (→)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+  <span class="sl-nav-div" aria-hidden="true"></span>
+  <button class="sl-nav-btn sl-fs-btn" type="button" aria-label="Full screen" title="Full screen (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
+  @media screen {
+    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+    html.sl-black body::before, html.sl-black body::after { display: none !important; }
+  }
+  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+  .sl-nav-btn:focus { outline: none; }
+  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
+     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
+  @media screen {
+    html.sl-pending .sl-frame { visibility: hidden; }
+    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+  }
+  @media print { .sl-cell { display: contents !important; } .sl-nav { display: none !important; } }
+</style>
+<script>
+(function () {
+  var d = document, root = d.documentElement, W = window;
+  var bar = d.querySelector('.sl-nav');
+  var frame = d.querySelector('.sl-frame');
+  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+
+  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
+  if (frame) {
+    var cs = getComputedStyle(d.body);
+    var bg = cs.backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+      frame.style.backgroundImage = cs.backgroundImage;
+      frame.style.backgroundSize = cs.backgroundSize;
+      frame.style.backgroundRepeat = cs.backgroundRepeat;
+      frame.style.backgroundPosition = cs.backgroundPosition;
+    }
+    root.classList.add('sl-black');
+  }
+
+  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
+  var C = W.SL_SCROLL || {};
+  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
+  if (canScroll) root.classList.add('sl-pending');
+
+  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
+  function slides() {
+    var scope = frame || d;
+    var all = scope.querySelectorAll(C.slides || '.slide');
+    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+  }
+  function shown(el) {
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+  }
+  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+
+  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
+  function presIndex() {
+    var l = slides(), i;
+    if (C.current) return clamp(C.current(), l.length);
+    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+    return 0;
+  }
+  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+  function presGo(i) {
+    if (C.go) return C.go(i);
+    if (typeof W.showSlide === 'function') return W.showSlide(i);
+    var n = slides().length, k;
+    for (k = 0; k < n; k++) key('ArrowLeft', 37);
+    for (k = 0; k < i; k++) key('ArrowRight', 39);
+  }
+
+  /* ===== 스크롤 모드 ===== */
+  function mark(s, on) {
+    if (act) s.classList.toggle(act, on);
+    s.classList.toggle('sl-seen', on);
+  }
+  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
+  function reveal(k) {
+    if (seen[k]) return;
+    seen[k] = true;
+    var s = list[k];
+    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+    if (fn) {
+      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
+      var els = [];
+      list.forEach(function (el, j) {
+        els.push(el);
+        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+      });
+      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+      var y = W.scrollY, url = location.href;
+      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
+      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+      els.forEach(function (el, j) {
+        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+      });
+      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+      if (W.scrollY !== y) W.scrollTo(0, y);
+    }
+    mark(s, true);
+    setTimeout(tidy, 0);
+  }
+  function onIO(entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+    });
+  }
+  function scrollCur() {
+    var n = cells.length;
+    if (!n) return 0;
+    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+    var h = cells[0].getBoundingClientRect().height;
+    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+    return c;
+  }
+  function toCell(i, smooth) {
+    var c = cells[clamp(i, cells.length)];
+    if (!c) return;
+    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function enterScroll(i) {
+    if (scrollOn || !canScroll) return;
+    list = slides();
+    if (!list.length) return;
+    scrollOn = true;
+    if (seen.length !== list.length) seen = list.map(function () { return false; });
+    i = clamp(i, list.length);
+    seen[i] = true;
+    cells = list.map(function (s) {
+      var c = d.createElement('div');
+      c.className = 'sl-cell';
+      if (cellBg) c.style.cssText = cellBg;
+      s.parentNode.insertBefore(c, s);
+      c.appendChild(s);
+      return c;
+    });
+    root.classList.add('sl-scroll');
+    list.forEach(function (s, k) { mark(s, seen[k]); });
+    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+    cells.forEach(function (c) { io.observe(c); });
+    toCell(i, false);
+    cur = i;
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function leaveScroll() {
+    if (!scrollOn) return;
+    var i = scrollCur();
+    io.disconnect();
+    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+    cells = [];
+    scrollOn = false;
+    root.classList.remove('sl-scroll');
+    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+    W.scrollTo(0, 0);
+    presGo(i);
+    moved = false;
+    setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
+    W.dispatchEvent(new Event('resize'));
+    sync();
+  }
+  function scrollStep(dir) {
+    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+    aim = clamp(base + dir, cells.length);
+    aimAt = Date.now();
+    toCell(aim, true);
+  }
+  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+
+  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
+  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+  guard('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key;
+    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+    e.stopImmediatePropagation();
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+  });
+  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+  /* 발표 모드의 넘김 키는 여기서 한 번에 처리한다. 템플릿마다 듣는 키가 달라도 위아래 화살표, 리모컨(PageUp, PageDown), Space, Home, End가 똑같이 동작한다. */
+  W.addEventListener('keydown', function (e) {
+    if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    var k = e.key, n = slides().length, t = e.target;
+    if ((k === ' ' || k === 'Enter') && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+    if (/^(Arrow|Page)|^( |Home|End|Enter)$/.test(k)) moved = true;
+    if (k === 'PageDown' || k === 'ArrowDown' || k === 'Enter' || k === ' ' && !e.shiftKey) step(1);
+    else if (k === 'PageUp' || k === 'ArrowUp' || k === ' ') step(-1);
+    else if (k === 'Home') presGo(0);
+    else if (k === 'End') presGo(n - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    show(); setTimeout(sync, 400);
+  }, true);
+  /* 발표 모드의 마우스, 터치, 리모컨. 템플릿 리스너보다 앞선다. 왼쪽 4분의 1을 누르면 이전, 나머지는 다음이다. */
+  function presenting(t) { return !scrollOn && frame && !(t && t.closest && t.closest('.sl-nav')); }
+  function hot(t) {
+    if (!t || !t.closest) return false;
+    if (t.closest('a, button, input, select, textarea, label, summary, [role="button"], [data-go], [contenteditable="true"]')) return true;
+    return getComputedStyle(t).cursor === 'pointer';
+  }
+  W.addEventListener('click', function (e) {
+    if (!e.isTrusted || !presenting(e.target) || hot(e.target)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    moved = true;
+    var r = frame.getBoundingClientRect();
+    step(e.clientX < r.left + r.width * 0.25 ? -1 : 1); show();
+  }, true);
+  var wheelAt = 0, touch = null;
+  W.addEventListener('wheel', function (e) {
+    if (!presenting(e.target) || e.ctrlKey || Math.abs(e.deltaY) < 8) return;
+    e.stopImmediatePropagation();
+    if (Date.now() - wheelAt < 450) return;
+    wheelAt = Date.now(); moved = true; step(e.deltaY > 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
+  W.addEventListener('touchstart', function (e) { touch = presenting(e.target) && e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { capture: true, passive: true });
+  W.addEventListener('touchend', function (e) {
+    if (!touch) return;
+    var x = e.changedTouches[0].clientX - touch[0], y = e.changedTouches[0].clientY - touch[1];
+    touch = null;
+    if (Math.abs(x) < 50 || Math.abs(x) < Math.abs(y) * 1.5) return;
+    moved = true; step(x < 0 ? 1 : -1); show();
+  }, { capture: true, passive: true });
+  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+  });
+  guard('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+    var go = t.closest('[data-go]');
+    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+  });
+
+  /* 화면 낭독기. 장마다 번호와 제목을 읽고, 이름 없는 차트에는 장 제목과 차트 속 글자를 이름으로 붙인다. */
+  function name() {
+    var l = slides();
+    l.forEach(function (s, i) {
+      var h = s.querySelector('h1, h2, [data-hd="title"]');
+      var title = (h ? h.innerText || h.textContent : s.getAttribute('data-title') || '').replace(/\s+/g, ' ').trim();
+      s.setAttribute('role', 'group');
+      s.setAttribute('aria-roledescription', window.slWord.slide);
+      if (!s.hasAttribute('aria-label') && !s.hasAttribute('aria-labelledby')) s.setAttribute('aria-label', (i + 1) + ' / ' + l.length + (title ? ', ' + title : ''));
+      var W0 = s.clientWidth * s.clientHeight;
+      Array.prototype.forEach.call(s.querySelectorAll('svg'), function (g) {
+        if (g.closest('[role="img"]') || (g.parentElement && g.parentElement.closest('svg'))) return;
+        var words = Array.prototype.map.call(g.querySelectorAll('text'), function (t) { return t.textContent.trim(); }).filter(Boolean);
+        var r = g.getBoundingClientRect();
+        if (words.length < 3 || r.width * r.height < W0 * 0.03) { if (!words.length && !g.hasAttribute('aria-label')) g.setAttribute('aria-hidden', 'true'); return; }
+        if (g.hasAttribute('aria-label') || g.closest('[aria-hidden="true"]') && g.closest('[aria-hidden="true"]') !== g) return;
+        g.removeAttribute('aria-hidden');
+        g.setAttribute('role', 'img');
+        g.setAttribute('aria-label', (title ? title + '. ' : '') + window.slWord.chart + words.join(', ').slice(0, 600));
+      });
+    });
+  }
+  W.addEventListener('load', function () { setTimeout(name, 0); });
+  /* 제목이 길어지면 두 줄로 접고, 그래도 부제에 닿으면 조금씩 줄인다. 넘치지 않는 제목은 건드리지 않는다. */
+  function fitTitles() {
+    function box(e) { var r = d.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }
+    slides().forEach(function (s) {
+      if (s.hasAttribute('data-hd-skip')) return;
+      var h = s.querySelector('[data-hd="title"]');
+      if (!h || !h.getClientRects().length) return;
+      var under = [s.querySelector('[data-hd="sub"]'), s.querySelector('[data-hd="body"]')].filter(function (e) {
+        return e && e.getClientRects().length && e.textContent.trim();
+      })[0];
+      var S = s.getBoundingClientRect(), W = S.width;
+      ['white-space', 'font-size', 'max-width', 'line-height'].forEach(function (p) { h.style.setProperty(p, 'revert-layer'); h.style.removeProperty(p); });
+      var first = box(h), pad = Math.max(first.left - S.left, W * 0.03);
+      function bad() {
+        var b = box(h);
+        if (b.right > S.right - pad + 2) return true;
+        return !!under && b.bottom > box(under).top + 1 && b.left < box(under).right;
+      }
+      if (!bad()) return;
+      var f = parseFloat(getComputedStyle(h).fontSize) / W * 100, k = 1;
+      h.style.whiteSpace = 'normal';
+      h.style.lineHeight = '1.2';
+      h.style.maxWidth = (S.right - pad - first.left) / W * 100 + 'cqw';
+      while (bad() && k > 0.56) { k -= 0.04; h.style.fontSize = f * k + 'cqw'; }
+      if (bad()) console.warn('제목이 깁니다. 40자 안으로 줄이세요: ' + h.textContent.trim().slice(0, 40));
+    });
+  }
+  function tidy() { try { fitTitles(); name(); } catch (e) {} }
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { setTimeout(tidy, 60); });
+  W.addEventListener('beforeprint', function () { setTimeout(fitTitles, 0); });
+
+  function sync() {
+    var l = scrollOn ? list : slides(), c = 0;
+    if (scrollOn) c = cur;
+    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+    curEl.textContent = l.length ? c + 1 : 0;
+    totalEl.textContent = l.length;
+    prevBtn.disabled = c <= 0;
+    nextBtn.disabled = c >= l.length - 1;
+  }
+  function step(dir) {
+    if (scrollOn) { scrollStep(dir); return; }
+    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+    setTimeout(sync, 60); setTimeout(sync, 400);
+  }
+  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
+  function toggleFs() {
+    if (!hasFsApi) {
+      if (!canScroll) return;
+      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+      root.classList.toggle('sl-fake', fake);
+      return;
+    }
+    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+  function onFs() {
+    if (isFs()) leaveScroll();
+    else if (!fake) enterScroll(presIndex());
+  }
+  d.addEventListener('fullscreenchange', onFs);
+  d.addEventListener('webkitfullscreenchange', onFs);
+  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+
+  var timer = null;
+  function show() {
+    sync();
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  d.addEventListener('mousemove', show, { passive: true });
+  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+  d.addEventListener('keydown', function (e) {
+    setTimeout(sync, 60); setTimeout(sync, 400);
+    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+    if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 'Escape' && fake) toggleFs();
+  });
+  var ticking = 0;
+  W.addEventListener('scroll', function () {
+    if (!scrollOn || ticking) return;
+    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+  }, { passive: true });
+  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
+  var pending = 0;
+  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+  d.addEventListener('transitionend', later, true);
+  W.addEventListener('load', sync);
+
+  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
+  function start() {
+    list = slides();
+    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+    if (canScroll && !isFs()) {
+      var fc = getComputedStyle(frame);
+      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+      enterScroll(h ? h - 1 : presIndex());
+    }
+    root.classList.remove('sl-pending');
+    sync();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+</body>
+</html>

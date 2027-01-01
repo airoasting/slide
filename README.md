@@ -16,9 +16,24 @@ Gallery: [50 slide templates](https://slide.airoasting.com/) · [50 charts](http
 
 Slide · Chart Library is a set of 50 slide designs and 50 charts that help you make consulting-grade presentations with AI, without a designer. It covers strategy reports, board papers, quarterly results, project status, market research, fundraising and proposals. Pick a style, tell the AI what you want to say, and it builds a new deck in that design.
 
+## Try an English board deck — no installation
+
+**From a short brief to four reviewable slides.** Explore a fictional 90-day AI pilot with a KRW 120 million spending cap, a proposed comparison design, and a Day 90 decision. Missing evidence stays missing: no invented ROI, interviews or savings.
+
+<p>
+  <a href="https://airoasting.github.io/slide/examples/board-pilot-en/board-pilot-en.html"><img src="./docs/examples/board-pilot-en/preview-decision.png" width="49%" alt="English board deck: proposed KRW 120 million pilot cap" /></a>
+  <a href="https://airoasting.github.io/slide/examples/board-pilot-en/board-pilot-en.html"><img src="./docs/examples/board-pilot-en/preview-review.png" width="49%" alt="English board deck: proposed review criteria and decision gates" /></a>
+</p>
+
+1. [Open the finished English deck](https://airoasting.github.io/slide/examples/board-pilot-en/board-pilot-en.html) in a browser.
+2. [Download the starter ZIP](https://airoasting.github.io/slide/examples/board-pilot-en/slide-board-demo-en.zip) (HTML, source brief, full template prompt and review notes).
+3. Attach the prompt and brief to your AI, replace the brief with your own, and open the generated HTML.
+
+This is a reviewed fictional example, not a claim that every model will reproduce it. [Read the input brief](./docs/examples/board-pilot-en/brief.md) · [Review notes](./docs/examples/board-pilot-en/QA.md). If this is useful, consider starring the repository.
+
 ## Before you start: language
 
-The site, the sample slides and the prompts are written in Korean. You need two buttons. "Copy prompt" is the first button on each chart card, and the first one in the window that opens when you click a template. "View prompt" is the third button in that template window. The prompts follow the language you write in, so describe your topic in English and the slides or chart will come out in English. If any Korean remains, add this line.
+The main gallery, its original sample slides and prompts are written in Korean; the example above is in English. You need two buttons. "Copy prompt" is the first button on each chart card, and the first one in the window that opens when you click a template. "View prompt" is the third button in that template window. The prompts follow the language you write in, so describe your topic in English and the slides or chart will come out in English. If any Korean remains, add this line.
 
 > Write every word on the slides in English, and use English number and currency formats.
 
@@ -30,7 +45,7 @@ We made test decks in English with six of the 50 slide templates and seven of th
 2. Press the copy prompt button, paste the prompt into Claude, ChatGPT or Codex, then add your topic, your audience and your numbers. If the prompt is too long to paste, download it as an .md file from the prompt window and attach it.
 3. Open the HTML file you receive in a browser. Press `F` for full screen and use the arrow keys to move. If the AI answers with code only, paste all of it into a text editor and save it with a name ending in `.html`. For a PDF, print from Chrome and choose "Save as PDF". If you need PowerPoint, ask the AI for a PowerPoint file.
 
-You can also try it without cloning anything: [open a sample consulting deck](https://slide.airoasting.com/templates/consulting-deck/template.html) or [download its full prompt](https://slide.airoasting.com/templates/consulting-deck/prompt-bundle.md) and attach it to your AI with your own topic.
+You can also try it without cloning anything: [open the original Korean consulting sample](https://slide.airoasting.com/templates/consulting-deck/template.html) or [download its full prompt](https://slide.airoasting.com/templates/consulting-deck/prompt-bundle.md) and attach it to your AI with your own topic.
 
 An example request:
 
