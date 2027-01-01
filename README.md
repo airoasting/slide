@@ -21,12 +21,12 @@ Slide · Chart Library is a set of 50 slide designs and 50 charts that help you 
 **From a short brief to four reviewable slides.** Explore a fictional 90-day AI pilot with a KRW 120 million spending cap, a proposed comparison design, and a Day 90 decision. Missing evidence stays missing: no invented ROI, interviews or savings.
 
 <p>
-  <a href="https://airoasting.github.io/slide/examples/board-pilot-en/board-pilot-en.html"><img src="./docs/examples/board-pilot-en/preview-decision.png" width="49%" alt="English board deck: proposed KRW 120 million pilot cap" /></a>
-  <a href="https://airoasting.github.io/slide/examples/board-pilot-en/board-pilot-en.html"><img src="./docs/examples/board-pilot-en/preview-review.png" width="49%" alt="English board deck: proposed review criteria and decision gates" /></a>
+  <a href="https://slide.airoasting.com/examples/board-pilot-en/board-pilot-en.html"><img src="./docs/examples/board-pilot-en/preview-decision.png" width="49%" alt="English board deck: proposed KRW 120 million pilot cap" /></a>
+  <a href="https://slide.airoasting.com/examples/board-pilot-en/board-pilot-en.html"><img src="./docs/examples/board-pilot-en/preview-review.png" width="49%" alt="English board deck: proposed review criteria and decision gates" /></a>
 </p>
 
-1. [Open the finished English deck](https://airoasting.github.io/slide/examples/board-pilot-en/board-pilot-en.html) in a browser.
-2. [Download the starter ZIP](https://airoasting.github.io/slide/examples/board-pilot-en/slide-board-demo-en.zip) (HTML, source brief, full template prompt and review notes).
+1. [Open the finished English deck](https://slide.airoasting.com/examples/board-pilot-en/board-pilot-en.html) in a browser.
+2. [Download the starter ZIP](https://slide.airoasting.com/examples/board-pilot-en/slide-board-demo-en.zip) (HTML, source brief, full template prompt and review notes).
 3. Attach the prompt and brief to your AI, replace the brief with your own, and open the generated HTML.
 
 This is a reviewed fictional example, not a claim that every model will reproduce it. [Read the input brief](./docs/examples/board-pilot-en/brief.md) · [Review notes](./docs/examples/board-pilot-en/QA.md). If this is useful, consider starring the repository.
